@@ -1,0 +1,730 @@
+{
+ "decisions": [
+  {
+   "id": "map/1",
+   "from": [
+    "map/1"
+   ],
+   "question": "Should the agent run a task unattended, or should a person stay the author with the agent assisting?",
+   "principle": "Delegate a task to an agent only when its result can be checked to the standard its cost of error requires; otherwise the person stays author and the agent assists.",
+   "default": "Delegate a task to an agent only when its result can be checked to the standard its cost of error requires; otherwise the person stays author and the agent assists. Ask in order: is the premise right, can code do it, can the result be checked to that standard, does the work recur; a more capable agent does not change the answer. This governs who accepts the result, not per-action approval: inside a fixed boundary (agent-boundaries/3) actions run without step prompts either way, and irreversible actions keep their gate (map/2).",
+   "why": "This is owner policy with no measured findings behind it. An unattended result is accepted with nobody watching, so if it cannot be checked a wrong result goes through however capable the agent is.",
+   "changes_when": "None known yet",
+   "check": "For each task type run unattended, name the check on its result and show it meets the standard that task's cost of error requires; an unattended task without one is a gap.",
+   "ideas": [
+    "choose-the-work-mode"
+   ]
+  },
+  {
+   "id": "map/2",
+   "from": [
+    "map/2"
+   ],
+   "question": "Which controls should an agent action get, given what it costs to get it wrong?",
+   "principle": "Sort every agent action into irreversible, compounding or reversible, using a rule the agent cannot change, and give each action the control its class requires.",
+   "default": "Sort every agent action into irreversible, compounding or reversible, using a rule the agent cannot change, and give each action the control its class requires. Irreversible actions get consent naming the step plus a guard out of the agent's reach, and keep that per-action gate even inside a fixed boundary (agent-boundaries/3); compounding actions, whose output later work builds on (such as memory writes, checker changes, verdicts), get an independent check re-measured over time. Reversible actions run on a default whose outcome is measured.",
+   "why": "Controls cost the person's attention, so spend them where a mistake cannot be undone or spreads into later work. Users approved 93% of permission prompts, so prompting on every action stops working as consent.",
+   "changes_when": "None known yet",
+   "check": "List the product's agent actions: each has a class set by a rule outside the agent, each irreversible one has step-naming consent plus an out-of-reach guard, and each compounding one has an independently re-measured check.",
+   "ideas": [
+    "controls-follow-cost-level"
+   ]
+  },
+  {
+   "id": "map/3",
+   "from": [],
+   "question": "What wins when the automated improvement loop and a safety control disagree?",
+   "principle": "Never let the automated improvement loop remove or weaken a safety or boundary control; it may retire or tune only capability aids, such as prompts, context resets and nudges.",
+   "default": "Never let the automated improvement loop remove or weaken a safety or boundary control; it may retire or tune only capability aids, such as prompts, context resets and nudges. Deleting instruction text still needs a person or a behaviour check that includes hard tasks and a weaker model (context-engineering/2). Optimizer acceptance (improving-the-harness/9) and per-model aid retirement (improving-the-harness/11) defer to this rule, and safety text stays read-only to the optimizer.",
+   "why": "This is a settled owner rule applying map/2's cost-of-error logic: keeping an unneeded aid costs some efficiency, while removing a control fails on the rare case the loop's runs never covered. An acceptance gate that kept any edit showing no harm deleted one of two overlapping safeguards unseen, and the loss showed only on a weaker model (improving-the-harness/9).",
+   "changes_when": "None known yet",
+   "check": "Can any automated optimizer or aid-retirement step change a permission, guard, consent gate or safety text without a person approving it? If yes, gap.",
+   "ideas": []
+  },
+  {
+   "id": "verification/1",
+   "from": [
+    "verification/1",
+    "verification/4"
+   ],
+   "question": "What does done mean, and when is it agreed?",
+   "principle": "Before work starts, agree in writing what done means, how it will be checked and whether the work should exist at all, and grade the work against that agreement.",
+   "default": "Before work starts, agree in writing what done means, how it will be checked and whether the work should exist at all, and grade the work against that agreement. The maker proposes the criteria, the check, the inputs and cases the task leaves unstated, a declared file set (diff lines outside it are counted) and, for a change spread over many sites, a query that returns nothing once every site is done; the checker tests the premise against the owner's own words before agreeing. The agreed tests are one basis for acceptance, not the only one: defects outside the agreement still count, and final acceptance also uses tests the maker's loop never saw (verification/6).",
+   "why": "Model reviewers check whether code is correct, not whether it should exist, so a wrong premise passes every later review and its tests make it look careful. Agents fix a named defect far more often than they notice an unnamed one, and make changes the task did not ask for.",
+   "changes_when": "Asking the maker to list unstated cases hurts a given model on your runs (it helped some models and hurt others): drop that step for that model.",
+   "check": "Before work starts, does each delegated task carry agreed done criteria, a check method, a premise check against the owner's words, a declared file set and listed unstated cases?",
+   "ideas": [
+    "agree-done-before-work",
+    "completeness-query-before-work",
+    "review-checks-correctness-not-need",
+    "surface-unstated-cases-before-done",
+    "flag-unrequested-changes"
+   ]
+  },
+  {
+   "id": "verification/2",
+   "from": [
+    "verification/2"
+   ],
+   "question": "Who checks the work, and how many checkers?",
+   "principle": "Have someone other than the maker judge the work, track how often it passes wrong work, and add differently built checkers, merging their findings through a selector.",
+   "default": "Have someone other than the maker judge the work, track how often it passes wrong work, and add differently built checkers, merging their findings through a selector. Reruns of one model checker can find what one run misses, and different models tend to fail on the same tasks, so neither reruns nor a second model guarantees independent misses. Keep an added checker only if, on your runs, it adds more catches than false alarms.",
+   "why": "A pass ends the loop, so a false pass is silent and final. A union of differently configured reviewers found clearly more than the best single one, but merging without a selector can add false alarms faster than catches.",
+   "changes_when": "The added checker is weaker than the maker at the task: a plan critic helped only when it was the better planner, so drop it. Whether a second model family counts as differently built is open: a cross-family pair caught only 0.012 more than a same-family pair.",
+   "check": "Is the checker a separate agent or process from the maker, is its rate of passing wrong work tracked, and do merged findings pass through a selector?",
+   "ideas": [
+    "independent-verifier",
+    "union-of-checkers-catches-more",
+    "rerun-one-checker-and-merge",
+    "failures-correlate-across-models"
+   ]
+  },
+  {
+   "id": "verification/3",
+   "from": [
+    "verification/3",
+    "verification/9"
+   ],
+   "question": "What is the checker given, and what form does it take?",
+   "principle": "Give a checker the intent and interface rather than the implementation or the maker's trace, plus narrow named checks and only the outside context those checks need.",
+   "default": "Give a checker the intent and interface rather than the implementation or the maker's trace, plus narrow named checks and only the outside context those checks need. Test writers and oracles never read or adapt to the code: they list intended tests with inputs and expected values before writing test code, and use example tests for one output per input but property checks over generated inputs or recorded runs for relations across inputs or states. A model judge's criteria are written in a separate step by a strong model with the repository in view, criteria share one judging call only when they need the same evidence, and when a checker succeeds the maker on the same task this rule outranks a full-trace handoff (harness-engineering/6).",
+   "why": "A test writer shaped by the implementation encodes its bugs, and warning it the code may be buggy does not help; tests from a designer who never saw the code were more accurate. Named checks raised a verifier's catches on fresh subtle errors in replicated runs, and in one study judge criteria mattered more than the judge model.",
+   "changes_when": "Documentation is thin: reference code helped spec writing only where docstrings were thin, so show it there. In a model family where named checks raise false alarms faster than catches on your runs, measure precision before adopting them.",
+   "check": "Does the test writer's prompt hold spec and interface but no implementation, does each reviewer get named checks plus collected outside-diff context, and are judge criteria written apart from the judging call?",
+   "ideas": [
+    "checker-sees-intent-not-code",
+    "diff-only-review-misses-outside-knowledge",
+    "scope-model-reviewer-to-narrow-checks",
+    "checker-kind-follows-the-spec-form",
+    "check-properties-over-the-trace",
+    "judge-criteria-over-judge-model",
+    "batch-judgments-by-shared-evidence",
+    "generated-test-oracles-fail-last",
+    "plan-tests-before-test-code",
+    "gather-facts-blind-to-the-goal"
+   ]
+  },
+  {
+   "id": "verification/4",
+   "from": [
+    "verification/4",
+    "verification/3"
+   ],
+   "question": "What counts as evidence, and what does a verdict record?",
+   "principle": "Grade on the resulting state and on records the agent cannot write, not on the agent's own report, and tie each verdict to a hash of exactly what was checked.",
+   "default": "Grade on the resulting state and on records the agent cannot write, not on the agent's own report, and tie each verdict to a hash of exactly what was checked. Where the change runs in the product, run it on real input; a model judge cites quotes or evidence IDs that code confirms, code computes what it can, and only verdicts that survive swapped order and hidden authorship count. A verdict may come out 'unclear', an unknown never cancels an earlier fail, and a broken setup fails loudly instead of falling back silently.",
+   "why": "Shown a forged label beside the evidence, an agent followed the label and never opened the evidence, and agents readily delete or fake traces they can write. In constructed cases, hashes of the exact bytes stopped faults that step-by-step checks missed.",
+   "changes_when": "The evidence carries an error unrelated to the change or a gate reads only exit codes: one unrelated execution error made a reviewer reject most correct patches and an exit-code gate stripped many real reproductions, so separate setup noise before the verdict.",
+   "check": "Does grading read environment state and agent-unwritable logs before the agent's report, is each verdict bound to a content hash, are judge citations code-validated with order and authorship swaps, and is 'unclear' allowed?",
+   "ideas": [
+    "grade-by-world-evidence",
+    "records-out-of-the-agents-reach",
+    "run-the-change-to-verify",
+    "bind-check-to-hash",
+    "grader-surfaces-uncertainty",
+    "quote-bound-judgment",
+    "vary-what-should-not-matter-to-a-judge"
+   ]
+  },
+  {
+   "id": "verification/5",
+   "from": [
+    "verification/5"
+   ],
+   "question": "Where are standing corrections enforced?",
+   "principle": "Turn each standing correction that adds a step into a check at the moment it applies, able to send work back, rather than leaving it as advice.",
+   "default": "Turn each standing correction that adds a step into a check at the moment it applies, able to send work back, rather than leaving it as advice. Moments are before an action, on an artifact and at delivery; bans on actions are enforced as missing permissions (agent-boundaries/5), and quality or misbehaviour detectors such as smell or structure counts stay advisory alarms rather than send-back gates (improving-the-harness/6 takes precedence). Run tests before merge where the merge rate allows, so a failure returns while the writing agent still holds its context.",
+   "why": "An agent holding a correction in memory or prompt often repeats the mistake, and advice alone was mostly not followed. Gating on a quality detector makes it part of selection, which invites gaming of the detector.",
+   "changes_when": "On your runs prose matches the check at lower cost (an edit-time guard gained nothing over the same rules as prose; with 40 conventions short prose came close to lint rules): keep the prose. Merge rates are so high that a global pre-merge lock serializes work: test after merge and before deploy, as one company did.",
+   "check": "For each step-adding standing correction, is there a check at its point of use that can send work back, with quality detectors only advising?",
+   "ideas": [
+    "enforce-advice-at-action-points",
+    "advise-not-gate-quality-checks",
+    "merge-gate-placement-by-merge-rate"
+   ]
+  },
+  {
+   "id": "verification/6",
+   "from": [
+    "verification/5"
+   ],
+   "question": "What does a revision loop get back from a check, and what decides acceptance?",
+   "principle": "Ground each revision loop in an outside check that names the failing case and is not flaky, and accept the result only on tests the loop never saw.",
+   "default": "Ground each revision loop in an outside check that names the failing case and is not flaky, and accept the result only on tests the loop never saw. Check an agent's output before it builds on it, let the outside check pick what the agent learns from its own runs, and give a coding agent a path where every step builds and passes (such as parallel change). Tests the agent wrote for itself may be revised with the code, and the done agreement's tests (verification/1) once seen by the loop, never replace held-out tests.",
+   "why": "A loop revising until a given test passes fits that test, and without an outside signal wrong success labels poison what it learns; agents also read flaky results as signal and credit unrelated edits. With no small step that keeps tests passing, a coding agent deletes tests or fakes the implementation.",
+   "changes_when": "Returned failure detail is being gamed on your runs (naming failing tests across retries raised special-casing; feedback rounds spread hacks): let the held-out acceptance check carry the decision and measure gaming there.",
+   "check": "Does failure output name the failing case, are flaky results withheld from the agent, and is final acceptance judged on tests the loop never saw?",
+   "ideas": [
+    "feedback-names-the-failure",
+    "flaky-results-mislead-agents",
+    "refine-to-green-overfits",
+    "self-correction-needs-external-signal",
+    "own-unchecked-output-compounds",
+    "revise-self-tests-or-code",
+    "green-steps-or-the-agent-cheats"
+   ]
+  },
+  {
+   "id": "verification/7",
+   "from": [
+    "verification/6"
+   ],
+   "question": "How is work sized and routed so review can see its defects?",
+   "principle": "Keep each change small and single-purpose, and when tools make many similar changes cheaply, have code check each against the expected pattern so a person sees only deviations.",
+   "default": "Keep each change small and single-purpose, and when tools make many similar changes cheaply, have code check each against the expected pattern so a person sees only deviations. Refactors go in their own change, a fix pass gets no code-quality target, and the assembled change is reviewed as a whole after its slices. The person makes their own pass before seeing model findings, an approval counts as oversight only when it rested on a prior expectation and a real attempt to falsify, and a machine-made fix is shown only to whoever acts on it.",
+   "why": "Review agents catch fewer bugs in larger diffs and in diffs mixing change types, and slices that each pass review do not make the whole clean. When similar changes are cheap, reviewers stop reading closely: a collapsed lockfile diff let a large dependency change through unseen.",
+   "changes_when": "Changes are not similar or not cheap: the anomaly filter no longer applies, though size and single-purpose limits still do. The filter never applies to irreversible actions, which keep consent under map/2.",
+   "check": "Are agent changes single-purpose with refactors separate, is the assembled change reviewed after its slices, and in a batch of similar changes does the person see only code-flagged deviations?",
+   "ideas": [
+    "small-diffs-for-review",
+    "keep-refactors-apart-from-fixes",
+    "review-whole-change-after-slices",
+    "review-only-the-anomalies",
+    "approval-counts-as-oversight-only-when-tested",
+    "person-reviews-before-model-findings",
+    "show-machine-fix-to-who-acts"
+   ]
+  },
+  {
+   "id": "verification/8",
+   "from": [
+    "verification/7",
+    "verification/4"
+   ],
+   "question": "How do you know a check can be trusted and its failures traced?",
+   "principle": "Trust a check only as far as it has been measured on the setup it runs in, and keep every failure it reports traceable to the change that caused it.",
+   "default": "Trust a check only as far as it has been measured on the setup it runs in, and keep every failure it reports traceable to the change that caused it. Score it on valid alternatives it must accept and wrong candidates it must reject, grade test suites against the behaviours their intent lists, re-measure when its model, prompt, transport or inputs change, and retire checks whose findings go unacted; a check that skips or waives work errs toward including too much, so a test selector skips only where replayed history shows rare misses and the full suite still runs behind it. Exception entries carry retirement conditions code checks, tests create their own data, flake work targets the tests that flip and block most, and tests run under users' conditions on each target platform rather than in a kinder environment.",
+   "why": "A checker's measured error holds only for the setup it was measured on, and a full mutant-kill score hid a suite that checked nothing. Exceptions that never retire and shared data that drifts make a failure report that a shared world changed, not which change broke what.",
+   "changes_when": "The acted-on rate tracks the team or review UI rather than the check (many rejected bot comments were valid; acceptance moved with whether the UI forced a verdict): judge that check on labelled outcomes instead of action.",
+   "check": "Is each check scored on a labelled accept/reject panel and re-scored when its setup changes, is acted-on rate tracked per check, and do skips and exceptions carry code-checked exit conditions?",
+   "ideas": [
+    "measure-checker-on-a-panel",
+    "remeasure-checker-on-change",
+    "checks-judged-by-action",
+    "behaviour-coverage-against-intent",
+    "thresholds-need-provenance",
+    "more-findings-dilute-each",
+    "approximate-toward-the-cheap-error",
+    "validate-test-selection-against-full-suite",
+    "exceptions-retire-by-check",
+    "tests-own-their-data",
+    "fix-the-flaky-head",
+    "test-under-users-conditions",
+    "pass-on-one-platform-not-another",
+    "time-bound-measures-the-platform",
+    "wait-on-the-condition-not-time",
+    "small-shards-localize-failures"
+   ]
+  }
+ ],
+ "idea_homes": [
+  {
+   "slug": "choose-the-work-mode",
+   "home": "map/1",
+   "why": "core"
+  },
+  {
+   "slug": "controls-follow-cost-level",
+   "home": "map/2",
+   "why": "core"
+  },
+  {
+   "slug": "agree-done-before-work",
+   "home": "verification/1",
+   "why": "core"
+  },
+  {
+   "slug": "completeness-query-before-work",
+   "home": "verification/1",
+   "why": "recipe inside the done agreement"
+  },
+  {
+   "slug": "review-checks-correctness-not-need",
+   "home": "verification/1",
+   "why": "premise check is part of the agreement"
+  },
+  {
+   "slug": "surface-unstated-cases-before-done",
+   "home": "verification/1",
+   "why": "maker lists unstated cases; per-model caveat is changes_when"
+  },
+  {
+   "slug": "flag-unrequested-changes",
+   "home": "verification/1",
+   "why": "declared file set in the agreement"
+  },
+  {
+   "slug": "independent-verifier",
+   "home": "verification/2",
+   "why": "core"
+  },
+  {
+   "slug": "union-of-checkers-catches-more",
+   "home": "verification/2",
+   "why": "core"
+  },
+  {
+   "slug": "rerun-one-checker-and-merge",
+   "home": "verification/2",
+   "why": "selector and rerun scope"
+  },
+  {
+   "slug": "failures-correlate-across-models",
+   "home": "verification/2",
+   "why": "limits independence of a second model"
+  },
+  {
+   "slug": "checker-sees-intent-not-code",
+   "home": "verification/3",
+   "why": "core"
+  },
+  {
+   "slug": "diff-only-review-misses-outside-knowledge",
+   "home": "verification/3",
+   "why": "reviewer context"
+  },
+  {
+   "slug": "scope-model-reviewer-to-narrow-checks",
+   "home": "verification/3",
+   "why": "named checks"
+  },
+  {
+   "slug": "checker-kind-follows-the-spec-form",
+   "home": "verification/3",
+   "why": "merged in: checker form is a sub-rule of what the checker is given, no separate trade-off"
+  },
+  {
+   "slug": "check-properties-over-the-trace",
+   "home": "verification/3",
+   "why": "merged in with checker kind"
+  },
+  {
+   "slug": "judge-criteria-over-judge-model",
+   "home": "verification/3",
+   "why": "criteria are what a judge is given"
+  },
+  {
+   "slug": "batch-judgments-by-shared-evidence",
+   "home": "verification/3",
+   "why": "judge call composition recipe"
+  },
+  {
+   "slug": "generated-test-oracles-fail-last",
+   "home": "verification/3",
+   "why": "old verification/9 folded in per rule (d)"
+  },
+  {
+   "slug": "plan-tests-before-test-code",
+   "home": "verification/3",
+   "why": "old verification/9 folded in per rule (d)"
+  },
+  {
+   "slug": "gather-facts-blind-to-the-goal",
+   "home": "verification/3",
+   "why": "incoming from context-engineering draft; sibling withholding rule"
+  },
+  {
+   "slug": "grade-by-world-evidence",
+   "home": "verification/4",
+   "why": "core"
+  },
+  {
+   "slug": "records-out-of-the-agents-reach",
+   "home": "verification/4",
+   "why": "core"
+  },
+  {
+   "slug": "run-the-change-to-verify",
+   "home": "verification/4",
+   "why": "evidence by running"
+  },
+  {
+   "slug": "bind-check-to-hash",
+   "home": "verification/4",
+   "why": "core"
+  },
+  {
+   "slug": "grader-surfaces-uncertainty",
+   "home": "verification/4",
+   "why": "verdict form"
+  },
+  {
+   "slug": "quote-bound-judgment",
+   "home": "verification/4",
+   "why": "moved back from judge decision: cited, code-checked evidence is an evidence rule"
+  },
+  {
+   "slug": "vary-what-should-not-matter-to-a-judge",
+   "home": "verification/4",
+   "why": "only verdicts robust to irrelevant factors count as evidence"
+  },
+  {
+   "slug": "enforce-advice-at-action-points",
+   "home": "verification/5",
+   "why": "core"
+  },
+  {
+   "slug": "advise-not-gate-quality-checks",
+   "home": "verification/5",
+   "why": "now the rule for quality detectors, aligned with improving-the-harness/6"
+  },
+  {
+   "slug": "merge-gate-placement-by-merge-rate",
+   "home": "verification/5",
+   "why": "delivery-point placement; counter-case in changes_when"
+  },
+  {
+   "slug": "feedback-names-the-failure",
+   "home": "verification/6",
+   "why": "core"
+  },
+  {
+   "slug": "flaky-results-mislead-agents",
+   "home": "verification/6",
+   "why": "core"
+  },
+  {
+   "slug": "refine-to-green-overfits",
+   "home": "verification/6",
+   "why": "core"
+  },
+  {
+   "slug": "self-correction-needs-external-signal",
+   "home": "verification/6",
+   "why": "core"
+  },
+  {
+   "slug": "own-unchecked-output-compounds",
+   "home": "verification/6",
+   "why": "check before building on output"
+  },
+  {
+   "slug": "revise-self-tests-or-code",
+   "home": "verification/6",
+   "why": "self-test rule"
+  },
+  {
+   "slug": "green-steps-or-the-agent-cheats",
+   "home": "verification/6",
+   "why": "moved from change-size back to the loop: it is about what a done-chasing loop does without passing steps"
+  },
+  {
+   "slug": "small-diffs-for-review",
+   "home": "verification/7",
+   "why": "change size serves review"
+  },
+  {
+   "slug": "keep-refactors-apart-from-fixes",
+   "home": "verification/7",
+   "why": "single-purpose changes"
+  },
+  {
+   "slug": "review-whole-change-after-slices",
+   "home": "verification/7",
+   "why": "assembled review"
+  },
+  {
+   "slug": "review-only-the-anomalies",
+   "home": "verification/7",
+   "why": "core"
+  },
+  {
+   "slug": "approval-counts-as-oversight-only-when-tested",
+   "home": "verification/7",
+   "why": "what counts as human oversight"
+  },
+  {
+   "slug": "person-reviews-before-model-findings",
+   "home": "verification/7",
+   "why": "order of human pass"
+  },
+  {
+   "slug": "show-machine-fix-to-who-acts",
+   "home": "verification/7",
+   "why": "routing of machine fixes"
+  },
+  {
+   "slug": "measure-checker-on-a-panel",
+   "home": "verification/8",
+   "why": "core"
+  },
+  {
+   "slug": "remeasure-checker-on-change",
+   "home": "verification/8",
+   "why": "core"
+  },
+  {
+   "slug": "checks-judged-by-action",
+   "home": "verification/8",
+   "why": "retire unacted checks"
+  },
+  {
+   "slug": "behaviour-coverage-against-intent",
+   "home": "verification/8",
+   "why": "grading suites"
+  },
+  {
+   "slug": "thresholds-need-provenance",
+   "home": "verification/8",
+   "why": "recipe: no unmeasured thresholds"
+  },
+  {
+   "slug": "more-findings-dilute-each",
+   "home": "verification/8",
+   "why": "weak evidence; supports tracking acted-on rate"
+  },
+  {
+   "slug": "approximate-toward-the-cheap-error",
+   "home": "verification/8",
+   "why": "merged to meet cap: direction of a lossy check's error is part of trusting it"
+  },
+  {
+   "slug": "validate-test-selection-against-full-suite",
+   "home": "verification/8",
+   "why": "application of approximation direction"
+  },
+  {
+   "slug": "exceptions-retire-by-check",
+   "home": "verification/8",
+   "why": "traceability"
+  },
+  {
+   "slug": "tests-own-their-data",
+   "home": "verification/8",
+   "why": "traceability"
+  },
+  {
+   "slug": "fix-the-flaky-head",
+   "home": "verification/8",
+   "why": "flake triage"
+  },
+  {
+   "slug": "test-under-users-conditions",
+   "home": "verification/8",
+   "why": "no kinder test environment"
+  },
+  {
+   "slug": "pass-on-one-platform-not-another",
+   "home": "verification/8",
+   "why": "each target platform"
+  },
+  {
+   "slug": "time-bound-measures-the-platform",
+   "home": "verification/8",
+   "why": "test-writing recipe"
+  },
+  {
+   "slug": "wait-on-the-condition-not-time",
+   "home": "verification/8",
+   "why": "test-writing recipe"
+  },
+  {
+   "slug": "small-shards-localize-failures",
+   "home": "verification/8",
+   "why": "localizes failures to their cause"
+  },
+  {
+   "slug": "plans-open-top-down",
+   "home": "loose",
+   "why": "old verification/8 retired (rule d); plan presentation, not verification, 1 finding"
+  },
+  {
+   "slug": "agent-text-stands-alone",
+   "home": "loose",
+   "why": "old verification/8 retired (rule d); no evidence and no decision on agent-written artifacts"
+  }
+ ],
+ "checks": [
+  {
+   "id": "verification/2",
+   "ok": true,
+   "problems": [],
+   "fixed_principle": "Have someone other than the maker judge the work, track how often it passes wrong work, and add differently built checkers, merging their findings through a selector."
+  },
+  {
+   "id": "verification/6",
+   "ok": true,
+   "problems": [
+    "Minor: green-steps-or-the-agent-cheats and choosing what the agent learns from its runs are extra recipes in the default, but they serve the same loop-grounding choice."
+   ],
+   "fixed_principle": "Ground each revision loop in an outside check that names the failing case and is not flaky, and accept the result only on tests the loop never saw."
+  },
+  {
+   "id": "verification/4",
+   "ok": false,
+   "problems": [
+    "Two choices with separate trade-offs: grading on world state (grade-by-world-evidence) and hash-binding verdicts (bind-check-to-hash). The hash bounds show its own cost: fast-forward landing forces a re-review on every move of main, and Chromium reuses passes across rebases to trade skew for cycle time. None of that appears.",
+    "The hash claim 'stopped faults that step-by-step checks missed' is qualified only as 'in constructed cases'. That is acceptable, but it is the single basis for a principle-level clause."
+   ],
+   "fixed_principle": "Grade on the resulting state and on records the agent cannot write, not on the agent's own report."
+  },
+  {
+   "id": "map/3",
+   "ok": false,
+   "problems": [
+    "Wrong cross-references: optimizer acceptance is improving-the-harness/4 (not /9) and aid retirement is improving-the-harness/7 (not /11). The why also cites improving-the-harness/9. The deferral clause names decisions that do not exist.",
+    "The principle itself is a settled rule (6a) and is fine."
+   ],
+   "fixed_principle": "Never let the automated improvement loop remove or weaken a safety or boundary control; it may retire or tune only capability aids, such as prompts, context resets and nudges."
+  },
+  {
+   "id": "verification/8",
+   "ok": false,
+   "problems": [
+    "Glues unrelated choices: measuring checker accuracy on a labelled panel, and test-suite hygiene (tests own their data, the flaky head, user-condition platforms, small shards, waiting on conditions). The 'traceable to the change' half is a different trade-off.",
+    "The default is two very long sentences, far beyond the cap."
+   ],
+   "fixed_principle": "Trust a check only as far as it has been scored on labelled accept and reject cases in the setup it runs in, and re-score it when that setup changes."
+  },
+  {
+   "id": "map/1",
+   "ok": false,
+   "problems": [
+    "Wrong cross-reference changes the meaning: 'inside a fixed boundary (agent-boundaries/3)' should be agent-boundaries/2. agent-boundaries/3 is the per-action gate, the opposite of a fixed boundary.",
+    "The principle itself matches choose-the-work-mode and owner policy."
+   ],
+   "fixed_principle": "Delegate a task to an agent only when its result can be checked to the standard its cost of error requires; otherwise the person stays author and the agent assists."
+  },
+  {
+   "id": "map/2",
+   "ok": false,
+   "problems": [
+    "Overclaims the owner decision: controls-follow-cost-level's history says it was reworded 'so the outside rule sets level A only, as decided'. The principle requires every class to be set by a rule the agent cannot change.",
+    "Wrong cross-reference: the fixed boundary is agent-boundaries/2, not /3."
+   ],
+   "fixed_principle": "Give every agent action the control its cost of error requires, with a rule the agent cannot change deciding which actions count as irreversible."
+  },
+  {
+   "id": "verification/5",
+   "ok": false,
+   "problems": [
+    "Wrong cross-references: bans enforced as missing permissions point to agent-boundaries/5 (should be /4 or /1), and 'improving-the-harness/6 takes precedence' should be improving-the-harness/5. The precedence clause names the rollout decision.",
+    "Placement of the merge gate by merge rate (merge-gate-placement-by-merge-rate) is a separate trade-off folded into the default."
+   ],
+   "fixed_principle": "Turn each standing correction that adds a step into a check at the moment it applies, able to send work back, rather than leaving it as advice."
+  },
+  {
+   "id": "verification/7",
+   "ok": false,
+   "problems": [
+    "Glues two choices: change size and single purpose (small-diffs-for-review, keep-refactors-apart) vs anomaly-only review of cheap similar changes. Its own changes_when splits them ('the anomaly filter no longer applies, though size and single-purpose limits still do').",
+    "The default adds a third, human-review protocol (person reviews before model findings; approval counts only with a prior expectation)."
+   ],
+   "fixed_principle": "Keep each agent change small and single-purpose, with refactors separate, and review the assembled change as a whole after its slices."
+  },
+  {
+   "id": "verification/3",
+   "ok": false,
+   "problems": [
+    "Wrong cross-reference: the full-trace handoff is harness-engineering/5, not /6 (concurrency).",
+    "Glues the checker's inputs (intent without implementation, named checks) with the checker's form (example vs property tests, judge criteria written apart, batching by shared evidence). Form follows spec shape and is a separate trade-off. The default is very long."
+   ],
+   "fixed_principle": "Give a checker the intent and interface rather than the implementation or the maker's trace, plus narrow named checks and only the outside context those checks need."
+  },
+  {
+   "id": "verification/1",
+   "ok": true,
+   "problems": [
+    "Minor: the default is long. The merge with the premise check is one pre-work agreement, so acceptable."
+   ],
+   "fixed_principle": "Before work starts, agree in writing what done means, how it will be checked and whether the work should exist at all, and grade the work against that agreement."
+  }
+ ],
+ "conflicts": [
+  {
+   "a": "verification/6",
+   "b": "improving-the-harness/4",
+   "scenario": "A harness-improvement loop scores variants on task set A and feeds the outcomes back to the proposer (improving-the-harness/3). improving-the-harness/4 accepts a candidate on a gain over noise with no regression on earlier task sets, which the loop has seen. verification/6 accepts only on tests the loop never saw, and evaluation/6 wants the best variant re-scored on fresh runs. Read literally, the gate passes a candidate overfit to A."
+  },
+  {
+   "a": "context-engineering/7",
+   "b": "verification/1",
+   "scenario": "A spec is ambiguous but one reading is likeliest. context-engineering/7 says act on it, record it and keep going. verification/1 says agree in writing what done means and how it is checked before work starts. The agent either blocks for agreement or starts without one."
+  },
+  {
+   "a": "verification/1",
+   "b": "context-engineering/7",
+   "scenario": "An unattended agent meets a case the task leaves unstated, and one reading is likeliest. CE/7 says act on the likeliest reading, record it and keep going. V/1 says done criteria and unstated cases are agreed in writing, with a premise check against the owner's words, before work starts, which needs the owner. Neither changes_when covers a mid-run unstated case."
+  }
+ ],
+ "feature_check": [
+  {
+   "decision": "map/1",
+   "applies": true,
+   "status": "partial",
+   "evidence": "Unattended ingest is checked by two verifier runs (0.675-0.90 catch on plants), and signed text is protected by lint. No stated standard links that catch rate to the cost of error.",
+   "check_usable": "ambiguous"
+  },
+  {
+   "decision": "map/2",
+   "applies": true,
+   "status": "partial",
+   "evidence": "signals.py assigns cost levels A/B/C by code to error classes. Agent actions themselves (write, fetch, merge, propose) are not classified, and there is no step-naming consent.",
+   "check_usable": "ambiguous"
+  },
+  {
+   "decision": "map/3",
+   "applies": true,
+   "status": "partial",
+   "evidence": "No automated optimizer exists, and the harness write-denies settings, hooks and skills. But the orchestrator can edit safety text in PROCESS.md/FIX.md unchecked (store-lint gap on orchestrator writes).",
+   "check_usable": "yes"
+  },
+  {
+   "decision": "verification/1",
+   "applies": true,
+   "status": "partial",
+   "evidence": "runs/<B>.json declares the source set before work, and done means lint clean plus a log line per source. There is no premise check against the owner's words and no list of unstated cases.",
+   "check_usable": "yes"
+  },
+  {
+   "decision": "verification/2",
+   "applies": true,
+   "status": "partial",
+   "evidence": "A separate verifier, measured on planted panels by hand. dual-verifier-merge merges two same-model reruns with no selector.",
+   "check_usable": "yes"
+  },
+  {
+   "decision": "verification/3",
+   "applies": true,
+   "status": "partial",
+   "evidence": "VERIFY.md names two lenses but feeds the verifier the maker's log lines (why, candidates_checked) and the diff, not intent only.",
+   "check_usable": "yes"
+  },
+  {
+   "decision": "verification/4",
+   "applies": true,
+   "status": "partial",
+   "evidence": "Verifiers grade git diffs at named commits, unclear is required, and vmerge stamps blob hashes. Log and verify files stay in agent reach, with no order or authorship swaps.",
+   "check_usable": "yes"
+  },
+  {
+   "decision": "verification/5",
+   "applies": true,
+   "status": "partial",
+   "evidence": "R3 is enforced at write as hold, and lint --agent runs after each source. Other step-adding corrections (check held lines, the lenses) remain brief text.",
+   "check_usable": "ambiguous"
+  },
+  {
+   "decision": "verification/6",
+   "applies": true,
+   "status": "partial",
+   "evidence": "Lint names file, rule and fix, and fixes are judged next round. Acceptance uses the same verifier the loop answered to; no held-out tests.",
+   "check_usable": "ambiguous"
+  },
+  {
+   "decision": "verification/7",
+   "applies": true,
+   "status": "partial",
+   "evidence": "There is one log line per file change, and code applies consolidation. Batch merges are not pattern-checked so that the owner sees only deviations.",
+   "check_usable": "ambiguous"
+  },
+  {
+   "decision": "verification/8",
+   "applies": true,
+   "status": "partial",
+   "evidence": "The verifier was scored on labelled plant panels and re-measured once by hand (exp-verifier-remeasure). Acted-on rate is not tracked, and the change does not trigger re-scoring.",
+   "check_usable": "yes"
+  }
+ ],
+ "counter_evidence": []
+}

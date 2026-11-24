@@ -1,0 +1,711 @@
+{
+ "decisions": [
+  {
+   "id": "harness-engineering/1",
+   "from": [
+    "harness-engineering/1",
+    "harness-engineering/12"
+   ],
+   "question": "Which steps run as code, and how is the seam where model output enters code built and tested?",
+   "principle": "Build each step's rule-based version first, add a model only where it beats it, and hand model answers to code through typed tool fields tested on real response shapes.",
+   "default": "Build each step's rule-based version first, add a model only where it beats it, and hand model answers to code through typed tool fields tested on real response shapes. Cheap code checks gate the paid model step, and a write that must persist (such as saving memory) runs as a harness command, not a model tool call. Test the surrounding code without model spend: assert the whole assembled prompt, build fakes from recorded real responses, and offer a dry-run mode; fakes test plumbing only, not what the model says.",
+   "why": "Text formats drift and model tool calls go missing silently by mode or model; one loop never read its done marker, so every task ran to the round cap. Code that reads model output is a large, weakly tested share of harnesses, and many of its branches check only presence or shape.",
+   "changes_when": "The input has no fixed form: rules phrased as facts escaped regex classifiers while model calls caught most, so no rule baseline exists and the model step stands on its own eval. The step needs free reasoning before its answer: constrained JSON scored worst on reasoning and strict schema cut a bug finder's recall, so let it reason in text and extract typed fields afterwards.",
+   "check": "Each model step beats a measured rule baseline or is recorded as having no fixed-form baseline; code reads model answers only from typed fields; prompt tests compare full rendered prompts and fakes come from recorded responses.",
+   "ideas": [
+    "deterministic-baseline-first",
+    "answers-code-reads-go-through-typed-tools",
+    "durable-writes-run-by-the-harness",
+    "assert-the-whole-assembled-prompt",
+    "test-model-output-readers-with-real-shapes",
+    "dry-run-without-the-model"
+   ]
+  },
+  {
+   "id": "harness-engineering/2",
+   "from": [
+    "harness-engineering/2"
+   ],
+   "question": "How much of the agent's procedure does the harness fix, and what is the unit of work?",
+   "principle": "Constrain what a capable agent may touch and check what it returns, rather than scripting its steps, stages or role pipeline.",
+   "default": "Constrain what a capable agent may touch and check what it returns, rather than scripting its steps, stages or role pipeline. For work longer than one context window, drive fresh sessions from an outside list of small units with done flags, one unit per session, and set a unit's flag from a check rather than the agent's claim.",
+   "why": "A fixed verification harness found fewer planted defects than an agent driving the tools, and a minimal one-session harness matched elaborate ones. Without an outside unit list an agent on long work attempts everything at once, and unattended loop agents declared units done while demos still failed.",
+   "changes_when": "Several agents must coordinate: a numbered coordination workflow beat a situational-awareness prompt. Token cost binds: one long session cost about six times a staged harness, and a minimal agent trailed a heavier scaffold on one benchmark.",
+   "check": "The harness fixes tool and permission scope plus output checks, not step order; work beyond one window runs as fresh sessions over an external unit list whose done flags are set by checks.",
+   "ideas": [
+    "dont-prescribe-the-investigation",
+    "one-unit-per-fresh-session",
+    "generation-unit-size-matters",
+    "refine-callees-before-callers",
+    "seed-the-loop-with-a-draft"
+   ]
+  },
+  {
+   "id": "harness-engineering/3",
+   "from": [
+    "harness-engineering/3"
+   ],
+   "question": "What tool surface does the agent get?",
+   "principle": "Offer a few task-shaped tools plus a shell for breadth, and promote an action to a typed tool whenever the harness must gate, render, audit or parallelize it.",
+   "default": "Offer a few task-shaped tools plus a shell for breadth, and promote an action to a typed tool whenever the harness must gate, render, audit or parallelize it. Every irreversible action is a typed tool behind a per-action gate (agent-boundaries/4), even inside a fixed boundary. Models measured to benefit may write and run small programs over their tools in one turn.",
+   "why": "Overlapping tools distract, and an opaque shell string gives the harness no action-specific hook to gate or audit. Scripting over tools keeps the model out of every loop iteration and keeps only printed results in context.",
+   "changes_when": "The model is weak: a 100-tool menu, runtime tool-writing and tool-making nudges hurt weak models but not strong ones, so consolidate harder and withhold code-mode; code-mode also batched only for agents already issuing parallel calls and raised output tokens on large edits. Never cut below the tools the task uses; a tool that hurts from step one can help after repeated failures. Where untrusted input, private data and outbound sending meet, agent-boundaries/8 takes precedence over breadth.",
+   "check": "Tool count tracks agent tasks, not API endpoints; every gated, audited or irreversible action is a typed tool; scripting over tools is enabled only for models measured to benefit.",
+   "ideas": [
+    "consolidate-tools-by-task",
+    "promote-actions-the-harness-must-see",
+    "agent-writes-programs-over-tools",
+    "write-tools-during-the-task",
+    "tool-exposure-timing"
+   ]
+  },
+  {
+   "id": "harness-engineering/4",
+   "from": [
+    "harness-engineering/4"
+   ],
+   "question": "Which model tier, how much extra compute, and what step and time caps does each run get?",
+   "principle": "Size model tier, extra inference compute and run caps from measurements on your own tasks, never from defaults, a router without held-out evidence, or the agent's own estimate.",
+   "default": "Size model tier, extra inference compute and run caps from measurements on your own tasks, never from defaults, a router without held-out evidence, or the agent's own estimate. Keep judgment roles on the strongest tier, move a narrow helper role to a cheaper model only after a per-role test clears it, and without a difficulty estimate validated on held-out tasks use one strong model at fixed effort. Set the step cap from the step counts successful runs need and a clock-time limit beside any working-time limit; an in-run cost prediction only raises an alert, and the limits are enforced outside the agent (agent-boundaries/5).",
+   "why": "A cap below what successful runs need decides the result while looking like a capability failure, and working time excludes retries and waits, so it does not bound clock time. A model picking its own effort did no better than random and one stronger model beat a router on agentic coding, while narrow helpers lost little on smaller models and cheap-tier reviewers missed planted defects.",
+   "changes_when": "A helper's output becomes the main model's working context (summarizer, compactor): a cheaper summarizer hurt most, so test the pairing end to end, by result rather than model family. A difficulty estimate predicts per-task gains on unseen tasks: then choose the compute method (parallel samples, verifier search, revision) per task, measuring sample coverage and selector accuracy separately.",
+   "check": "Each downgraded role, compute-routing rule and step cap traces to a measurement on your tasks; a wall-clock limit exists; self-predicted budgets only alert.",
+   "ideas": [
+    "size-the-step-cap",
+    "working-time-limit-needs-clock-limit",
+    "agent-predicts-own-remaining-cost",
+    "small-model-for-narrow-helpers",
+    "match-compute-to-difficulty",
+    "coverage-then-selection",
+    "alternate-comparable-models-per-step",
+    "helper-family-need-not-match"
+   ]
+  },
+  {
+   "id": "harness-engineering/5",
+   "from": [
+    "harness-engineering/5"
+   ],
+   "question": "When to add sub-agents, who changes the work, and what passes between them?",
+   "principle": "Add a sub-agent only where work separates, let one agent change each owned part, and give an agent continuing the work the full trace of earlier actions, not a summary.",
+   "default": "Add a sub-agent only where work separates, let one agent change each owned part, and give an agent continuing the work the full trace of earlier actions, not a summary. Separable means large reads the caller does not need, parts with clear owners, alternatives with selection, independent checking, or measured tool confusion. Call a specialist as a tool when the caller keeps the conversation and hand off when it should own the rest of the turn; a checker gets only the inputs verification/3 names, not the maker's trace.",
+   "why": "On small bounded tasks fan-out raised cost and lowered success, and parallel writers conflict because each action carries unstated choices. Rewritten or compressed handoffs deactivated blockers that passing the state directly kept.",
+   "changes_when": "The successor is stronger (inheriting a weaker model's raw trace did worse) or the run is fixated: a fixated run restarts from a short note under context-engineering/8, which takes precedence over passing the trace. A gatherer returns to its caller: reduce the return under context-engineering/6, keeping blockers. Very long decomposable builds: sixteen parallel writers built a compiler, and sub-agents gained only on the longest tasks.",
+   "check": "Each sub-agent maps to a listed separable kind; each owned part has one writer; continuing successors get the trace unless stronger or replacing a fixated run, and checkers get only their named inputs.",
+   "ideas": [
+    "fan-out-only-for-separable-work",
+    "single-writer-agents",
+    "share-full-traces-between-agents",
+    "agent-as-tool-or-handoff-by-turn-owner",
+    "same-model-swarms-fail-together"
+   ]
+  },
+  {
+   "id": "harness-engineering/6",
+   "from": [
+    "harness-engineering/8",
+    "harness-engineering/5",
+    "harness-engineering/6"
+   ],
+   "question": "How do agents running at once on separate tasks avoid conflicting?",
+   "principle": "Run concurrent agents in separate working copies, capped at the scarcest shared resource, with a shared view of each other's actual work and a check of the merged result.",
+   "default": "Run concurrent agents in separate working copies, capped at the scarcest shared resource (reviewer, CI runners, CPU), with a shared view of each other's actual work and a check of the merged result. Keep derived files (generated docs, ledgers, lockfiles) uncommitted, and hold claims as expiring leases so a vanished agent blocks no one.",
+   "why": "Concurrent agent pull requests often conflict, in source and in shared bookkeeping files, and messages alone did not carry coordination and could leave two agents below one. Lane limits can help through queueing at shared constraints (inferred from a human-team case).",
+   "changes_when": "Agents act on one live shared system: working copies and clean merges catch only textual conflicts, so coordinate writers on what each read; read-only agents need none. Showing an agent another's prior edits doubled overwrites of them, so test what the shared view exposes.",
+   "check": "Each parallel task has its own working copy; the launcher enforces a cap counted in the scarcest resource; the merged result is checked; agents see a shared task list or remote; claims expire.",
+   "ideas": [
+    "agent-per-working-copy",
+    "parallel-tasks-collide-in-shared-files",
+    "concurrent-agents-conflict-through-reads",
+    "coordinate-for-agent-death",
+    "cap-parallel-agents-at-the-constraint",
+    "shared-work-view-carries-coordination",
+    "shared-roster-lets-agents-pick-roles"
+   ]
+  },
+  {
+   "id": "harness-engineering/7",
+   "from": [
+    "harness-engineering/9",
+    "harness-engineering/6",
+    "harness-engineering/10"
+   ],
+   "question": "When does a running agent take input, interrupt people, and owe them a result?",
+   "principle": "Apply input sent to a busy agent at a safe point or queue it, never drop it; interrupt people only when needed or done; land automated fixes before people act.",
+   "default": "Apply input sent to a busy agent at a safe point or queue it, never drop it; interrupt people only when needed or done; land automated fixes before people act. Peer messages wait until the recipient is idle and arrive as one batch, owner alerts are deduplicated by event id, reminders go only to the party holding stalled work when nothing has moved, and stop or budget enforcement is an outside switch, never a message (agent-boundaries/5). Where an automated fix or answer races a person doing the work, measure how soon they act after the trigger and keep latency under it; if required checks cannot fit, deliver a suggestion rather than cut them (map/2).",
+   "why": "Idle-time delivery keeps agents from interrupting each other mid-task, and in one trial reminders that ignored recent activity drew most of the rejections. A fix or answer that arrives after the person has started the work themselves has no value (one repair-agent study).",
+   "changes_when": "The sender must interrupt now: abort the run and recheck state before injecting, rather than waiting for a safe point. The person would not do the task themselves: there is no race, so this rule sets no latency target.",
+   "check": "Mid-turn input is applied or queued and survives a failed steer; peer messages batch at idle; owner alerts fire only on need or end; racing fixes have a measured time-to-human-action target they meet.",
+   "ideas": [
+    "busy-agent-input-steered-or-queued",
+    "deliver-messages-when-agent-idle",
+    "notify-owner-only-when-needed-or-ended",
+    "remind-holder-of-stalled-work",
+    "deliver-before-the-human-acts",
+    "send-pre-turn-questions-at-arrival"
+   ]
+  },
+  {
+   "id": "harness-engineering/8",
+   "from": [
+    "harness-engineering/6",
+    "harness-engineering/11"
+   ],
+   "question": "How does the harness supervise the guards, processes and resources a running agent uses?",
+   "principle": "Supervise running work from outside its loop: treat a guard's or detector's silence as failure, verify each setting by its effect, and start and release runtime resources by demand.",
+   "default": "Supervise running work from outside its loop: treat a guard's or detector's silence as failure, verify each setting by its effect, and start and release runtime resources by demand. Check agent configuration with deterministic code, close a session only after its pending work is checked, judge liveness by process identity (pid plus start time) and by which descendant still holds a handle, and read a marker another party sets as proof only that its work started (completion is judged per verification/2). Keep session state outside the sandbox and create the sandbox when a tool call needs it; cap, idle-stop and restart helper processes, and refresh an idle prompt cache only when the chance of a request before expiry times a hit's saving clears a set threshold.",
+   "why": "A detector inside a parked loop cannot fire, one plan mode advertised safety yet blocked no writes, and an off switch wired as one term of an OR had no effect. Helpers such as language servers keep holding memory and files after the agent moves on, and a dead sandbox rebuilds without loss only if state lives outside it.",
+   "changes_when": "Cold start breaks correctness for a resource (a cold Kotlin language server missed in one dated run): pre-warm that resource rather than start it on demand. No condition is known that relaxes the silence rules; most rest on thin evidence and hold because the failures they prevent are silent.",
+   "check": "Each guard and detector has an external non-run signal and each setting an effect test; sessions close only after pending work is checked; sandboxes start on first tool call with state outside; helpers have caps and idle shutdown.",
+   "ideas": [
+    "no-silent-failure",
+    "stall-detector-outside-the-loop",
+    "turn-end-is-not-work-end",
+    "judge-liveness-by-process-identity",
+    "descendant-holds-the-handle",
+    "third-party-marker-shows-start-only",
+    "check-agent-config-in-code",
+    "check-a-setting-by-its-effect",
+    "provision-sandbox-on-demand",
+    "bound-helper-process-footprint",
+    "warm-cache-only-when-it-pays"
+   ]
+  },
+  {
+   "id": "harness-engineering/9",
+   "from": [
+    "harness-engineering/7"
+   ],
+   "question": "When work fails, what is redone and how?",
+   "principle": "When work fails, keep what succeeded: retry only on a cause classified from evidence, continue a live run with its state, and redo only the stage that failed.",
+   "default": "When work fails, keep what succeeded: retry only on a cause classified from evidence, continue a live run with its state, and redo only the stage that failed. Before a retry, check the world has not moved; run it in a fresh isolated process under a hard cap, and keep failed outputs out of reusable caches. Check each pipeline stage as it finishes and freeze it once accepted; a stalled run may lack a hypothesis rather than information, so an answer-free question at a plateau can steer it.",
+   "why": "Blind retries of a stalled agent burned hours for zero output, and a cold restart discards the exploration done and gets only the leftover budget. One check at the end, even with many retries, may recover nothing.",
+   "changes_when": "The model is weak or the run fixated: clearing a debug loop's history helped weak models, not strong ones, so restart from a short note per context-engineering/8. The failure cannot be classified (most failures left no usable symptom): no rule is known yet beyond labelling it unknown.",
+   "check": "The retry path classifies the cause from evidence and rechecks state; retries run isolated under a cap; failed outputs are not cached; accepted stages are frozen; live runs are not cold-restarted on a predicted failure.",
+   "ideas": [
+    "retry-only-on-the-cause",
+    "isolate-the-retry",
+    "keep-failed-outputs-out-of-the-cache",
+    "spend-before-the-run",
+    "freeze-accepted-stages",
+    "steer-stalls-with-questions"
+   ]
+  }
+ ],
+ "idea_homes": [
+  {
+   "slug": "deterministic-baseline-first",
+   "home": "harness-engineering/1",
+   "why": "core"
+  },
+  {
+   "slug": "answers-code-reads-go-through-typed-tools",
+   "home": "harness-engineering/1",
+   "why": "core of the code/model seam"
+  },
+  {
+   "slug": "durable-writes-run-by-the-harness",
+   "home": "harness-engineering/1",
+   "why": "a persistent write is a step code does; kept as scope, not split"
+  },
+  {
+   "slug": "keep-agent-operated-processes-as-code",
+   "home": "loose",
+   "why": "upheld misfile: environment legibility, not code vs model; 0 techniques, 0 findings, no decision fits"
+  },
+  {
+   "slug": "assert-the-whole-assembled-prompt",
+   "home": "harness-engineering/1",
+   "why": "old HE/12 merged: testing the seam without the model"
+  },
+  {
+   "slug": "test-model-output-readers-with-real-shapes",
+   "home": "harness-engineering/1",
+   "why": "originally cited in HE/1; now in the principle"
+  },
+  {
+   "slug": "dry-run-without-the-model",
+   "home": "harness-engineering/1",
+   "why": "old HE/12 merged; recipe"
+  },
+  {
+   "slug": "budget-risk-factors-per-task",
+   "home": "loose",
+   "why": "upheld misfile; 0 evidence, no harness decision fits"
+  },
+  {
+   "slug": "dont-prescribe-the-investigation",
+   "home": "harness-engineering/2",
+   "why": "core"
+  },
+  {
+   "slug": "one-unit-per-fresh-session",
+   "home": "harness-engineering/2",
+   "why": "default scope for long work"
+  },
+  {
+   "slug": "generation-unit-size-matters",
+   "home": "harness-engineering/2",
+   "why": "unit sizing; no default direction, stays an idea"
+  },
+  {
+   "slug": "refine-callees-before-callers",
+   "home": "harness-engineering/2",
+   "why": "recipe for ordering units in a loop"
+  },
+  {
+   "slug": "seed-the-loop-with-a-draft",
+   "home": "harness-engineering/2",
+   "why": "recipe for starting a unit loop"
+  },
+  {
+   "slug": "consolidate-tools-by-task",
+   "home": "harness-engineering/3",
+   "why": "core"
+  },
+  {
+   "slug": "promote-actions-the-harness-must-see",
+   "home": "harness-engineering/3",
+   "why": "core"
+  },
+  {
+   "slug": "agent-writes-programs-over-tools",
+   "home": "harness-engineering/3",
+   "why": "scope line, conditional on model"
+  },
+  {
+   "slug": "write-tools-during-the-task",
+   "home": "harness-engineering/3",
+   "why": "model-strength condition in changes_when"
+  },
+  {
+   "slug": "tool-exposure-timing",
+   "home": "harness-engineering/3",
+   "why": "in changes_when"
+  },
+  {
+   "slug": "extension-placement-sets-its-reach",
+   "home": "loose",
+   "why": "upheld misfile: extension architecture, not tool choice; 0 findings"
+  },
+  {
+   "slug": "size-the-step-cap",
+   "home": "harness-engineering/4",
+   "why": "caps merged with tier/compute as measured run budgets"
+  },
+  {
+   "slug": "working-time-limit-needs-clock-limit",
+   "home": "harness-engineering/4",
+   "why": "cap sizing"
+  },
+  {
+   "slug": "agent-predicts-own-remaining-cost",
+   "home": "harness-engineering/4",
+   "why": "advisory alert only; limits enforced per agent-boundaries/5"
+  },
+  {
+   "slug": "small-model-for-narrow-helpers",
+   "home": "harness-engineering/4",
+   "why": "tier per role"
+  },
+  {
+   "slug": "match-compute-to-difficulty",
+   "home": "harness-engineering/4",
+   "why": "against-evidence sets fixed-effort default"
+  },
+  {
+   "slug": "coverage-then-selection",
+   "home": "harness-engineering/4",
+   "why": "how extra samples are measured"
+  },
+  {
+   "slug": "alternate-comparable-models-per-step",
+   "home": "harness-engineering/4",
+   "why": "model choice per step; recipe"
+  },
+  {
+   "slug": "helper-family-need-not-match",
+   "home": "harness-engineering/4",
+   "why": "in changes_when: pair by result not family"
+  },
+  {
+   "slug": "learn-provider-limits-from-responses",
+   "home": "loose",
+   "why": "upheld misfile: provider route limits, not the run's caps or tiers; no decision fits"
+  },
+  {
+   "slug": "fan-out-only-for-separable-work",
+   "home": "harness-engineering/5",
+   "why": "core"
+  },
+  {
+   "slug": "single-writer-agents",
+   "home": "harness-engineering/5",
+   "why": "one writer per owned part"
+  },
+  {
+   "slug": "share-full-traces-between-agents",
+   "home": "harness-engineering/5",
+   "why": "scoped to continuing successors; checker and fixated-run exceptions stated"
+  },
+  {
+   "slug": "agent-as-tool-or-handoff-by-turn-owner",
+   "home": "harness-engineering/5",
+   "why": "scope line"
+  },
+  {
+   "slug": "same-model-swarms-fail-together",
+   "home": "harness-engineering/5",
+   "why": "supports limiting fan-out"
+  },
+  {
+   "slug": "agent-per-working-copy",
+   "home": "harness-engineering/6",
+   "why": "core"
+  },
+  {
+   "slug": "parallel-tasks-collide-in-shared-files",
+   "home": "harness-engineering/6",
+   "why": "core"
+  },
+  {
+   "slug": "concurrent-agents-conflict-through-reads",
+   "home": "harness-engineering/6",
+   "why": "changes_when for live shared systems"
+  },
+  {
+   "slug": "coordinate-for-agent-death",
+   "home": "harness-engineering/6",
+   "why": "expiring leases"
+  },
+  {
+   "slug": "cap-parallel-agents-at-the-constraint",
+   "home": "harness-engineering/6",
+   "why": "core"
+  },
+  {
+   "slug": "shared-work-view-carries-coordination",
+   "home": "harness-engineering/6",
+   "why": "core"
+  },
+  {
+   "slug": "shared-roster-lets-agents-pick-roles",
+   "home": "harness-engineering/6",
+   "why": "a form of shared view; 0 evidence, not cited in default"
+  },
+  {
+   "slug": "discount-restated-contributions",
+   "home": "loose",
+   "why": "reward design for shared-reward agent markets; no harness decision covers reward mechanisms"
+  },
+  {
+   "slug": "hacks-spread-between-agents",
+   "home": "loose",
+   "why": "upheld misfile: risk description with no action"
+  },
+  {
+   "slug": "busy-agent-input-steered-or-queued",
+   "home": "harness-engineering/7",
+   "why": "core"
+  },
+  {
+   "slug": "deliver-messages-when-agent-idle",
+   "home": "harness-engineering/7",
+   "why": "peer message timing"
+  },
+  {
+   "slug": "notify-owner-only-when-needed-or-ended",
+   "home": "harness-engineering/7",
+   "why": "owner interruption"
+  },
+  {
+   "slug": "remind-holder-of-stalled-work",
+   "home": "harness-engineering/7",
+   "why": "owner interruption"
+  },
+  {
+   "slug": "deliver-before-the-human-acts",
+   "home": "harness-engineering/7",
+   "why": "old HE/10 merged; scoped to automated fixes racing a person"
+  },
+  {
+   "slug": "send-pre-turn-questions-at-arrival",
+   "home": "harness-engineering/7",
+   "why": "latency recipe, not cited in default"
+  },
+  {
+   "slug": "no-silent-failure",
+   "home": "harness-engineering/8",
+   "why": "lead principle"
+  },
+  {
+   "slug": "stall-detector-outside-the-loop",
+   "home": "harness-engineering/8",
+   "why": "core"
+  },
+  {
+   "slug": "turn-end-is-not-work-end",
+   "home": "harness-engineering/8",
+   "why": "default scope"
+  },
+  {
+   "slug": "judge-liveness-by-process-identity",
+   "home": "harness-engineering/8",
+   "why": "recipe"
+  },
+  {
+   "slug": "descendant-holds-the-handle",
+   "home": "harness-engineering/8",
+   "why": "recipe"
+  },
+  {
+   "slug": "third-party-marker-shows-start-only",
+   "home": "harness-engineering/8",
+   "why": "completion deferred to verification/2"
+  },
+  {
+   "slug": "check-agent-config-in-code",
+   "home": "harness-engineering/8",
+   "why": "config check"
+  },
+  {
+   "slug": "check-a-setting-by-its-effect",
+   "home": "harness-engineering/8",
+   "why": "in principle"
+  },
+  {
+   "slug": "provision-sandbox-on-demand",
+   "home": "harness-engineering/8",
+   "why": "old HE/11 resources merged into supervision of runtime"
+  },
+  {
+   "slug": "bound-helper-process-footprint",
+   "home": "harness-engineering/8",
+   "why": "helper process lifecycle"
+  },
+  {
+   "slug": "warm-cache-only-when-it-pays",
+   "home": "harness-engineering/8",
+   "why": "keep-or-release of an idle session's resources"
+  },
+  {
+   "slug": "retry-only-on-the-cause",
+   "home": "harness-engineering/9",
+   "why": "core"
+  },
+  {
+   "slug": "isolate-the-retry",
+   "home": "harness-engineering/9",
+   "why": "recipe"
+  },
+  {
+   "slug": "keep-failed-outputs-out-of-the-cache",
+   "home": "harness-engineering/9",
+   "why": "recipe"
+  },
+  {
+   "slug": "spend-before-the-run",
+   "home": "harness-engineering/9",
+   "why": "continue live runs"
+  },
+  {
+   "slug": "freeze-accepted-stages",
+   "home": "harness-engineering/9",
+   "why": "redo only the failed stage"
+  },
+  {
+   "slug": "steer-stalls-with-questions",
+   "home": "harness-engineering/9",
+   "why": "stall recovery without restart"
+  }
+ ],
+ "checks": [
+  {
+   "id": "harness-engineering/5",
+   "ok": false,
+   "problems": [
+    "Three choices glued together: when to fan out, single writer per part, and what a successor inherits. Each has its own trade-off and its own changes_when clause.",
+    "Wrong cross-references in changes_when: 'context-engineering/8' does not exist (the fixation reset is context-engineering/6), and 'reduce the return under context-engineering/6' should be context-engineering/5. The precedence over the trace handoff is unresolved as written.",
+    "The why ('Rewritten or compressed handoffs deactivated blockers') supports only the third clause."
+   ],
+   "fixed_principle": "Add a sub-agent only where work separates (large reads the caller does not need, clear owners, alternatives with selection, independent checking), and let one agent write each owned part."
+  },
+  {
+   "id": "harness-engineering/6",
+   "ok": true,
+   "problems": [
+    "Minor: the cap at the scarcest resource is a separate throughput trade-off and its evidence is inferred from a human team. The shared-view clause is weakened by its own changes_when (showing prior edits doubled overwrites). Acceptable as one concurrency choice."
+   ],
+   "fixed_principle": "Run concurrent agents in separate working copies, capped at the scarcest shared resource, with a shared view of each other's actual work and a check of the merged result."
+  },
+  {
+   "id": "harness-engineering/7",
+   "ok": false,
+   "problems": [
+    "Glues three unrelated choices: input delivery to a busy agent, when to interrupt people, and latency budgets for automated fixes. Each has separate evidence and a separate changes_when.",
+    "deliver-before-the-human-acts rests on one repair-agent paper. 'Land automated fixes before people act' overstates it: the idea says measure the time to the person's next action and keep latency under it.",
+    "Wrong cross-reference: stop and budget enforcement is agent-boundaries/4, not /5."
+   ],
+   "fixed_principle": "Apply input sent to a busy agent at a safe point or queue it, never dropping it; a stop or budget signal is an outside switch, not a message."
+  },
+  {
+   "id": "harness-engineering/4",
+   "ok": false,
+   "problems": [
+    "The filed idea alternate-comparable-models-per-step says switching between comparable models per step can beat either alone. The default ('use one strong model at fixed effort') rules that out, so the decision contradicts one of its own ideas.",
+    "Three sizing choices (tier, compute method, step/clock caps) with separate evidence are glued under 'measure'. The step and clock caps (size-the-step-cap, working-time-limit-needs-clock-limit) are a different question from model routing.",
+    "Wrong cross-reference: 'enforced outside the agent (agent-boundaries/5)' should be agent-boundaries/4.",
+    "The default is very long."
+   ],
+   "fixed_principle": "Choose model tier and extra inference compute per role from measurements on your own tasks, not from defaults, an unvalidated router or the agent's own estimate."
+  },
+  {
+   "id": "harness-engineering/8",
+   "ok": false,
+   "problems": [
+    "Glues unrelated choices: treating guard silence as failure, verifying settings by effect, resource lifecycle (sandbox on demand, helper caps) and prompt-cache warming (warm-cache-only-when-it-pays, a cost trade-off with an unmeasured threshold).",
+    "The default is far beyond 'two short sentences'.",
+    "Wrong cross-reference: completion judged 'per verification/2' (who checks). World-state evidence is verification/4."
+   ],
+   "fixed_principle": "Supervise running work from outside its loop: treat a guard's or detector's silence as failure and verify each setting by its observed effect."
+  },
+  {
+   "id": "harness-engineering/2",
+   "ok": false,
+   "problems": [
+    "Scope dropped: dont-prescribe-the-investigation's bound says it was 'tested on read-only diagnosis with a single answer; work whose output needs independent acceptance was not tested'. The principle states it generally.",
+    "Contradicts itself inside: the principle says not to script stages, but the default then imposes an outside unit list with one unit per fresh session (one-unit-per-fresh-session), which is a fixed procedure. That sub-choice has its own trade-off and evidence, and its implementations are almost all unmeasured.",
+    "The why says 'a minimal one-session harness matched elaborate ones', while changes_when says 'a minimal agent trailed a heavier scaffold on one benchmark'. The Lita bound also reports minimal agents failing at the first step. The evidence is mixed, and the principle reads as settled."
+   ],
+   "fixed_principle": "For a capable model on investigative work, constrain what it may touch and check what it returns rather than scripting its steps or role pipeline."
+  },
+  {
+   "id": "harness-engineering/9",
+   "ok": false,
+   "problems": [
+    "changes_when points to 'context-engineering/8', which does not exist (the short-note reset is context-engineering/6), so the precedence for fixated runs is broken.",
+    "steer-stalls-with-questions is one run per arm with an expert human steerer, and the question-bank arm was not run. The default's 'can steer it' is acceptable, but it is a separate choice tucked in.",
+    "'Freeze accepted stages' assumes a staged pipeline, which conflicts with harness-engineering/2 (see conflicts)."
+   ],
+   "fixed_principle": "When work fails, keep what succeeded: retry only on a cause classified from evidence, continue a live run with its state, and redo only the stage that failed."
+  },
+  {
+   "id": "harness-engineering/1",
+   "ok": false,
+   "problems": [
+    "Glues separate choices, each with its own trade-off: rule baseline vs model (deterministic-baseline-first), the typed seam for model output (answers-code-reads-go-through-typed-tools; its changes_when trade-off is reasoning quality vs structure), and testing without paying for model calls (assert-the-whole-assembled-prompt, dry-run-without-the-model). The question itself is two questions joined by 'and'.",
+    "The default is principle plus three sentences, over the cap.",
+    "Conflicts with harness-engineering/2: deterministic-baseline-first carries Agentless's fixed localize/repair/validate pipeline (fixed-pipeline-matched-agents) as support, which is the scripted-stage design HE/2 rejects."
+   ],
+   "fixed_principle": "Build each step's rule-based version first and add a model call only where it measurably beats that baseline, with cheap code checks gating the paid model step."
+  },
+  {
+   "id": "harness-engineering/3",
+   "ok": false,
+   "problems": [
+    "Wrong cross-references: the per-action gate is agent-boundaries/3, not /4 (/4 is the out-of-reach mechanism). 'agent-boundaries/8 takes precedence' points to a decision that does not exist; the lethal-trifecta rule is agent-boundaries/6. The precedence clause therefore resolves nothing as written.",
+    "Code-mode (agent-writes-programs-over-tools) has its own trade-off (it batched only for agents already making parallel calls and raised output tokens) and sits as a third choice in the default.",
+    "Conflicts with agent-boundaries/1: a general shell 'for breadth' gives more than the task needs (see conflicts)."
+   ],
+   "fixed_principle": "Offer a few task-shaped tools, and make any action the harness must gate, render, audit or parallelize a typed tool rather than a shell string."
+  }
+ ],
+ "conflicts": [
+  {
+   "a": "harness-engineering/1",
+   "b": "harness-engineering/2",
+   "scenario": "An issue-triage agent: harness-engineering/1 says build each step's rule-based version first and add a model only where it beats it, which scripts the steps. harness-engineering/2 says constrain what a capable agent may touch and check its return rather than scripting its steps or stages. Neither changes_when says which governs a single-agent workflow with fixed-form inputs."
+  },
+  {
+   "a": "harness-engineering/1",
+   "b": "harness-engineering/2",
+   "scenario": "Issue-resolution agent: HE/1 says build the rule-based version first, and its idea carries Agentless's fixed localize/repair/validate pipeline as support. HE/2 says not to script steps or stages for a capable agent. Neither changes_when picks one for a capable model on a task where a fixed pipeline matched agents."
+  },
+  {
+   "a": "harness-engineering/3",
+   "b": "agent-boundaries/1",
+   "scenario": "A ticket-triage agent needs three lookups. HE/3 says add a shell for breadth; AB/1 says give only the tools the current task needs. HE/3's escape clause cites the nonexistent agent-boundaries/8, so nothing resolves which wins."
+  },
+  {
+   "a": "harness-engineering/3",
+   "b": "agent-boundaries/6",
+   "scenario": "A coding agent reads attacker-written issue text, holds repository secrets and has a shell that can reach the network. HE/3 gives the shell for breadth and defers to 'agent-boundaries/8', which does not exist. AB/6 requires removing one leg or ensuring untrusted input cannot trigger a side effect. The precedence is unresolved as written."
+  },
+  {
+   "a": "harness-engineering/2",
+   "b": "harness-engineering/9",
+   "scenario": "A capable agent running free investigation fails midway. HE/9 says check each pipeline stage, freeze accepted stages and redo only the failed stage, which presumes a scripted stage structure. HE/2 says not to script stages, so there is no stage to freeze or redo."
+  },
+  {
+   "a": "harness-engineering/5",
+   "b": "context-engineering/6",
+   "scenario": "A successor takes over a run after two failed corrections on one issue. HE/5 defers to 'context-engineering/8' (nonexistent) for fixated runs, and CE/6 defers to 'harness-engineering/6' (concurrency) for passing the trace. Their intent agrees, but as written neither precedence clause reaches the other, so full trace vs short note is unresolved."
+  }
+ ],
+ "feature_check": [
+  {
+   "decision": "harness-engineering/1",
+   "applies": true,
+   "status": "partial",
+   "evidence": "deterministic-baseline-first is met (lint, consolidate, index are code), and workflow-gates read schema-typed results. No rendered-prompt tests or recorded-response fakes were found.",
+   "check_usable": "ambiguous"
+  },
+  {
+   "decision": "harness-engineering/2",
+   "applies": true,
+   "status": "partial",
+   "evidence": "Sandbox, lint and verifiers constrain and check, and manifests plus lint --batch act as an external unit list. But PROCESS.md scripts per-source steps and a fixed extract/resolve/verify/fix pipeline.",
+   "check_usable": "ambiguous"
+  },
+  {
+   "decision": "harness-engineering/3",
+   "applies": true,
+   "status": "partial",
+   "evidence": "A few task-shaped CLIs (./sb find, log, propose, lint) plus shell. The gated writes (./sb log, propose) are shell commands checked by code, not typed tools.",
+   "check_usable": "ambiguous"
+  },
+  {
+   "decision": "harness-engineering/4",
+   "applies": true,
+   "status": "partial",
+   "evidence": "Low-effort clerk agents, a fixed 4-lane count and a budget guard. None of them traces to a measurement (parallel-lanes cap gap), and no wall-clock limit was seen.",
+   "check_usable": "yes"
+  },
+  {
+   "decision": "harness-engineering/5",
+   "applies": true,
+   "status": "partial",
+   "evidence": "Extractors are a separable fan-out, but four resolvers write one store, and resolvers get item summaries, not traces (two-stage-extraction, parallel-lanes).",
+   "check_usable": "yes"
+  },
+  {
+   "decision": "harness-engineering/6",
+   "applies": true,
+   "status": "partial",
+   "evidence": "Each lane has its own worktree, and the merge is linted and repaired. The cap is a constant 4, not the scarce resource, with no shared task list or expiring claims.",
+   "check_usable": "yes"
+  },
+  {
+   "decision": "harness-engineering/7",
+   "applies": true,
+   "status": "partial",
+   "evidence": "Owner alerts fire only on anomalies via the SessionStart hook (session_signals.py). Mid-turn input handling belongs to Claude Code, and no racing-fix target exists.",
+   "check_usable": "no"
+  },
+  {
+   "decision": "harness-engineering/8",
+   "applies": true,
+   "status": "partial",
+   "evidence": "sandbox_check.sh tests settings by effect, and session_signals.py treats capture not run as failure. The alert shows only when a session starts in this project, and helpers have no idle-shutdown record.",
+   "check_usable": "ambiguous"
+  },
+  {
+   "decision": "harness-engineering/9",
+   "applies": true,
+   "status": "partial",
+   "evidence": "Fix and repair redo only the judged stage. But workflow-gates.md says batch lane force-removes the worktree, so a kept lane restarts cold.",
+   "check_usable": "yes"
+  }
+ ],
+ "counter_evidence": []
+}

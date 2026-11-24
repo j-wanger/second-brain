@@ -1,0 +1,407 @@
+{
+ "decisions": [
+  {
+   "id": "agent-memory/1",
+   "from": [
+    "agent-memory/1"
+   ],
+   "question": "Should the product build a memory store, or send the raw history?",
+   "principle": "Send the raw history whole while it fits the model's measured effective context; build a memory store only where it beats that, on your own eval, in accuracy or cost.",
+   "default": "Send the raw history whole while it fits the model's measured effective context; build a memory store only where it beats that, on your own eval, in accuracy or cost. Compare against the same reader given the full history, price a store's build by uses to break even (build cost over saving per query), and count a digest precomputed before the question as a store. For the session's own history this outranks the every-turn minimum of [decision: \"What standing knowledge does the agent get on every turn, and what does it fetch on request?\"], which governs instructions and standing knowledge.",
+   "why": "While history fit, raw history usually matched or beat memory on accuracy, and a retriever tied full context only once factors were controlled one at a time. One memory build cost more than a whole full-context rollout and paid back only after hundreds of questions.",
+   "changes_when": "History exceeds the measured effective context: memory agents then beat budget-truncated full context on weekly recall, though full context still won on a recommending task, so re-test per task. A store keeps most of full-context accuracy at a fraction of the tokens and your traffic makes that cost decisive (one memory product's gain was cost, with full context still scoring highest).",
+   "check": "Inspect the eval suite and the context-assembly code. Met: a measured effective context length (not the advertised window) is recorded for the model; when history is under it, the full raw history is sent; any memory store in production was scored against the same model given the full raw history (truncated to the measured length when larger) on the same tasks, with accuracy and cost per query reported, and won on at least one. Partial: the comparison exists but uses a different reader, or reports accuracy or cost only. Gap: a store is in use with no full-history comparison. Not applicable: no store and history always sent whole.",
+   "ideas": [
+    "memory-must-beat-raw-history",
+    "precompute-before-the-question"
+   ]
+  },
+  {
+   "id": "agent-memory/2",
+   "from": [
+    "agent-memory/2"
+   ],
+   "question": "Which sources may write to memory, and how are entries from untrusted sources handled?",
+   "principle": "Record each memory entry's origin and admit it only from a trusted origin, or label it untrusted on every read; keep untrusted entries out of summaries and approvals.",
+   "default": "Record each memory entry's origin and admit it only from a trusted origin, or label it untrusted on every read; keep untrusted entries out of summaries and approvals. Trusted means the owner or graded outcomes; labelled untrusted entries rank lower at retrieval and are never preloaded. An entry that tells the agent how to behave is steering, and [decision: \"Who may write the instructions, config and code an agent loads to steer itself?\"] governs it over this decision, including denying writes to skill and instruction files.",
+   "why": "A poisoned write to reloaded state acts later, away from its cause, and injecting all memory at start was far more exploitable than on-request retrieval in one benchmark. A false approval in a self-written summary drove a successor's unauthorized actions.",
+   "changes_when": "A red-team test on your product shows labelled untrusted entries still steering actions: reject them at write instead of labelling. If labels protect as well as quarantine (one test found quarantine added nothing once labels showed), labelling suffices; labels stay either way.",
+   "check": "Inspect the memory write path and 20 stored entries. Met: every entry has an origin field; writes from non-trusted origins (web pages, tool output, issues, other users, subagents) are rejected or stored with an untrusted label that appears in every read result; compaction summaries, preloads and approval records draw only on trusted-origin entries. Partial: origin is recorded but untrusted entries are read without the label, or reach summaries or preloads. Gap: origin is not recorded.",
+   "ideas": [
+    "write-provenance-gate"
+   ]
+  },
+  {
+   "id": "agent-memory/3",
+   "from": [
+    "agent-memory/2"
+   ],
+   "question": "Which candidate entries are worth admitting to memory, and when is that decided?",
+   "principle": "Admit a memory entry only when a future session would act differently because of it and no existing record already shows it, applying that test in a later organizing pass.",
+   "default": "Admit a memory entry only when a future session would act differently because of it and no existing record already shows it, applying that test in a later organizing pass. Capture cheaply into a raw log while working; admitted entries state facts the environment can confirm, not advice on how to behave. Keep the ungated store as a baseline, since a gate that guesses poorly does worse than storing everything.",
+   "why": "An append-everything memory degraded and collapsed under irrelevant experience while one that rejected unrelated content at write time held, and injected rules mattered only where the repository could not reveal them. A poorly guessing gate did worse than storing everything, and one-shot consolidation of a pool kept value where streaming updates lost it.",
+   "changes_when": "An ablation on your eval shows the ungated, accumulating store beating the gated one (an accumulated playbook beat a concise optimized prompt). Entries written in-session by the working agent hold facts the later pass misses (one design writes while full context is held, unmeasured): compare the two and admit at write time if so.",
+   "check": "Read the admission rule and sample 20 stored entries. Met: a written admission test exists and is applied by the write path or an organizing pass; each sampled entry names a fact a future session would act on; none restates what the code, repository or logs already show, records one-off task state, or is phrased as advice. Partial: the test exists but sampled entries fail it. Gap: every candidate is stored with no test.",
+   "ideas": [
+    "gate-writes-by-expected-lifespan",
+    "note-what-the-record-lacks",
+    "hand-notes-hold-what-rarely-changes",
+    "learned-context-states-facts-not-advice",
+    "capture-now-organize-later",
+    "one-hypothesis-per-quantity",
+    "keep-a-reason-with-each-action"
+   ]
+  },
+  {
+   "id": "agent-memory/4",
+   "from": [
+    "agent-memory/3"
+   ],
+   "question": "What form is memory kept in, and what is the authority?",
+   "principle": "Keep the raw record as the authority: retrieval returns raw text, and every summary or extracted fact links back to its source and never replaces it.",
+   "default": "Keep the raw record as the authority: retrieval returns raw text, and every summary or extracted fact links back to its source and never replaces it. Build new notes from raw records, not earlier summaries. Long raw hits may be clipped to bounded raw excerpts with a pointer and an in-band marker for the rest ([decision: \"How is tool and command output shaped before the model reads it?\"] governs the clipping), never swapped for a summary.",
+   "why": "Summaries lose information and summaries of summaries compound errors: agents searching a raw history file outscored memory stores on one long conversation. A lean compaction plus one search into the raw archive recalled more than a larger summary.",
+   "changes_when": "Your eval shows the domain favours distilled form (experiential memory beat raw history on one agentic benchmark; distilled lessons lifted a coding agent where raw trajectories barely moved): serve the distilled form, keeping the raw record as its source and testing the distilled form against it.",
+   "check": "Run 5 retrieval queries and open 10 derived items (summaries, extracted facts, lessons), plus the consolidation job's input. Met: retrieval returns raw source text or bounded raw excerpts with pointers; every derived item carries a link that resolves to a raw record still stored; consolidation reads raw records, not earlier summaries. Partial: links exist but retrieval returns only derived text, or consolidation reads prior summaries. Gap: raw records are discarded after summarizing, or derived items have no source link.",
+   "ideas": [
+    "derived-knowledge-checkable-against-origin",
+    "raw-value-summary-key",
+    "derive-from-raw-not-prior-summaries",
+    "bound-durable-records",
+    "memory-store-outlives-the-harness",
+    "incremental-index-work-bounded-by-new-content"
+   ]
+  },
+  {
+   "id": "agent-memory/5",
+   "from": [
+    "agent-memory/3"
+   ],
+   "question": "Are memory entries edited in place, or only added and retired?",
+   "principle": "Change memory by adding entries and retiring old ones: a correction is a new entry linked to the old, which is marked invalid or removed whole, never rewritten in place.",
+   "default": "Change memory by adding entries and retiring old ones: a correction is a new entry linked to the old, which is marked invalid or removed whole, never rewritten in place. Deduplicate by code, not by a model rewriting entries. A model rewriting the whole memory or profile in one call is the case to avoid; removing whole entries is allowed.",
+   "why": "Under repeated model consolidation, seven frameworks on five backbones rose then fell while one-shot consolidation stayed at ceiling, so the damage was the rewriting, and weaker models lost more; pruning whole entries helped. A backend merging the whole profile per step trailed full context (0.454 vs 0.503).",
+   "changes_when": "Your eval shows in-place revision beating add-and-retire (one single, unchecked run had an overwrite-after-failure policy ahead by 0.7 points), or only the latest state of one profile matters (one library recommends a single profile updated in place, unmeasured).",
+   "check": "Inspect every code path that changes stored memory. Met: no path overwrites an entry's text; corrections create a new linked entry and the old one is marked invalid or superseded, or deleted whole. Partial: entries are append-only but a consolidation pass rewrites a derived layer (profile, playbook, summary) in place. Gap: a model or API call edits or merges entry text in place.",
+   "ideas": [
+    "append-only-memory"
+   ]
+  },
+  {
+   "id": "agent-memory/6",
+   "from": [
+    "agent-memory/4"
+   ],
+   "question": "When does memory enter the agent's context?",
+   "principle": "Let the agent query memory itself, on request and repeatedly, rather than injecting memory every turn; preload at task start only trusted-origin entries.",
+   "default": "Let the agent query memory itself, on request and repeatedly, rather than injecting memory every turn; preload at task start only trusted-origin entries. This covers memory not already sent whole under [decision: \"Should the product build a memory store, or send the raw history?\"]. Mid-task, key lessons to the current step type (reproduce, edit, verify), not whole-task similarity.",
+   "why": "An always-on memory block mostly restated itself at much higher cost, and help the agent requested beat help pushed to it. In one benchmark injecting all memory at start was far more exploitable than on-request retrieval, since timing raised the effect of good and bad content alike.",
+   "changes_when": "Constraints must hold over a long run: checkpoint re-delivery helped some models but left violations unchanged for others, so test it per model. A step-keyed store built online is still filling (it trailed no memory for its first 200 tasks): rely on on-request search until it holds enough lessons. The reader model skips search (weak-model agents answered without opening the history file): test a one-shot prefetch, whose one win was confounded by format.",
+   "check": "Inspect the prompt-assembly code and one logged multi-turn run. Met: memory reaches context through an agent-callable search tool, any start-of-task preload holds only trusted-origin entries or a fixed pointer list, and no memory block is re-inserted on every turn. Partial: a per-turn block is injected but holds only pointers or a short status line. Gap: retrieved memory or the whole store is injected every turn, or untrusted entries are preloaded. Not applicable: no store, raw history sent whole.",
+   "ideas": [
+    "memory-timing-schedule",
+    "retrieve-by-current-step"
+   ]
+  },
+  {
+   "id": "agent-memory/7",
+   "from": [
+    "agent-memory/4"
+   ],
+   "question": "Which retrieval backend does memory search use?",
+   "principle": "Start with keyword search run by the agent through its own repeated queries, and add embedding, entity or graph signals only where they beat that on the task metric.",
+   "default": "Start with keyword search run by the agent through its own repeated queries, and add embedding, entity or graph signals only where they beat that on the task metric. Compare with keyword search by the same agent, not on retrieval recall alone. Fuse added signals by rank rather than replacing keyword search.",
+   "why": "Agent-run search beat one-shot retrieval over the same store, and keyword search matched embeddings at a fraction of the latency once raw text was indexed. The best retriever flipped by task family, and graph expansion lowered keyword recall in one benchmark.",
+   "changes_when": "Large codebases or prose corpora, multi-hop questions, or a paraphrase class keyword search misses: semantic search gained on large repositories and typed links beat grep on multi-hop questions, so test the added signal there.",
+   "check": "List the retrieval signals in the memory search path and find the comparison behind each. Met: keyword search only, or each non-keyword signal was added after an eval where the same agent with keyword search alone scored lower on the task metric. Partial: the comparison used retrieval recall only, or a different agent. Gap: a non-keyword backend ships with no comparison.",
+   "ideas": [
+    "agent-search-over-memory-backend",
+    "hybrid-retrieval"
+   ]
+  },
+  {
+   "id": "agent-memory/8",
+   "from": [
+    "agent-memory/5"
+   ],
+   "question": "How does memory stay current, and how are entries retired?",
+   "principle": "Before memory reaches the agent, filter out entries that are superseded, no longer apply or have led to bad results, and score every cleanup on wrongful removals as well.",
+   "default": "Before memory reaches the agent, filter out entries that are superseded, no longer apply or have led to bad results, and score every cleanup on wrongful removals as well. Supersede only on an explicit update, never a text cue; keep conditional values side by side, flag unresolved conflicts, and mark dependents stale, or unknown when nothing replaces them. Retire by harm, not by being ignored, following [decision: \"Are memory entries edited in place, or only added and retired?\"].",
+   "why": "Agents do not reliably let a newer fact override an older one: a memory keeping older similar facts beside new ones scored lowest on updates, and closing old facts by a text cue was wrong every time. Collateral deletion is the common cleanup failure, and wiping the store passes a removal-only check.",
+   "changes_when": "Accumulation beats pruning on your eval: an accumulated playbook beat a prompt optimizer, and pruned lessons trailed unpruned memory in one ablation.",
+   "check": "Inspect the retrieval path and the last cleanup run's report. Met: entries marked superseded, invalid or harmful are excluded before the agent reads them; entries with an unresolved conflict are shown marked as contested; entries depending on an invalidated one are marked stale or unknown; each cleanup reports wrongful removals and wrongful retentions against a labelled set. Partial: filtering exists but contested marking, dependent marking or two-sided scoring is missing. Gap: invalid entries reach the agent unmarked, or cleanup reports removals only.",
+   "ideas": [
+    "memory-fit-for-use",
+    "drop-stale-before-exposure",
+    "propagate-invalidation",
+    "selective-repair",
+    "note-is-a-bet"
+   ]
+  },
+  {
+   "id": "agent-memory/9",
+   "from": [
+    "agent-memory/6"
+   ],
+   "question": "How do runs become reusable lessons, and how far may a lesson reach?",
+   "principle": "Distil runs, including failures paired with the fix that followed, into lessons stated as the class behind them with where they must not fire, and test them against the raw runs.",
+   "default": "Distil runs, including failures paired with the fix that followed, into lessons stated as the class behind them with where they must not fire, and test them against the raw runs. One case earns a local note; a rule shared across tasks needs independent cases from more than one task, with replays, child runs and clones of one setup counted as one. A lesson that changes behaviour is steering: it passes [decision: \"Who may write the instructions, config and code an agent loads to steer itself?\"] and [decision: \"What evidence accepts a candidate change?\"], and never weakens a safety or boundary control ([decision: \"What wins when the automated improvement loop and a safety control disagree?\"]).",
+   "why": "Memory kept the revealed case and almost never the class name, so it passed practice and failed unseen siblings, and skills from successes alone scored lower than with failures added. Organized lessons can pay well: a self-curated cheatsheet lifted several tasks sharply.",
+   "changes_when": "The reader model is small: distilled lessons fell below no memory with a 4B model. Hand-written principles or plain feedback beat distilled lessons on your eval (seven hand-written principles beat agent-written trace rules; a stronger model learned the rule from feedback alone): use those instead.",
+   "check": "Sample 10 stored lessons and the distillation job's input. Met: the input includes failed runs with their fixes; each lesson states its class, where it must not fire and its source run ids; the lesson set was scored on the eval against serving the raw runs; every lesson applied across tasks cites independent cases from at least two tasks and passed the instruction-change acceptance. Partial: lessons are stored as single cases or without exclusions, or were never tested against raw runs. Gap: a lesson from one case became a shared rule, prompt or skill. Not applicable: the product stores no lessons.",
+   "ideas": [
+    "induce-routines-from-successes",
+    "lesson-states-the-class-not-the-case",
+    "lesson-reach-needs-independent-cases"
+   ]
+  }
+ ],
+ "idea_homes": [
+  {
+   "slug": "memory-must-beat-raw-history",
+   "home": "agent-memory/1",
+   "why": "core of the build-or-not decision"
+  },
+  {
+   "slug": "precompute-before-the-question",
+   "home": "agent-memory/1",
+   "why": "a precomputed digest is a store and faces the same raw-history test and break-even pricing"
+  },
+  {
+   "slug": "write-provenance-gate",
+   "home": "agent-memory/2",
+   "why": "core of the provenance decision, now split from relevance gating; both branches (trusted-only or label on every read) kept"
+  },
+  {
+   "slug": "gate-writes-by-expected-lifespan",
+   "home": "agent-memory/3",
+   "why": "the 'future session acts differently' admission test and the no-gate baseline"
+  },
+  {
+   "slug": "note-what-the-record-lacks",
+   "home": "agent-memory/3",
+   "why": "the 'no existing record shows it' clause"
+  },
+  {
+   "slug": "hand-notes-hold-what-rarely-changes",
+   "home": "agent-memory/3",
+   "why": "recipe for what a hand-written note holds"
+  },
+  {
+   "slug": "learned-context-states-facts-not-advice",
+   "home": "agent-memory/3",
+   "why": "admitted entries are confirmable facts; advice is steering"
+  },
+  {
+   "slug": "capture-now-organize-later",
+   "home": "agent-memory/3",
+   "why": "sets when the admission test runs (organizing pass)"
+  },
+  {
+   "slug": "one-hypothesis-per-quantity",
+   "home": "agent-memory/3",
+   "why": "recipe for the form of an admitted unknown; unmeasured"
+  },
+  {
+   "slug": "keep-a-reason-with-each-action",
+   "home": "agent-memory/3",
+   "why": "recipe for recording what the record lacks (the why of each change)"
+  },
+  {
+   "slug": "derived-knowledge-checkable-against-origin",
+   "home": "agent-memory/4",
+   "why": "core: derived items link back to raw"
+  },
+  {
+   "slug": "raw-value-summary-key",
+   "home": "agent-memory/4",
+   "why": "core; clipping to raw excerpts reconciles it with the output-shaping decision"
+  },
+  {
+   "slug": "derive-from-raw-not-prior-summaries",
+   "home": "agent-memory/4",
+   "why": "build new notes from raw, not earlier summaries"
+  },
+  {
+   "slug": "bound-durable-records",
+   "home": "agent-memory/4",
+   "why": "recipe: bounded excerpts plus pointers to raw"
+  },
+  {
+   "slug": "memory-store-outlives-the-harness",
+   "home": "agent-memory/4",
+   "why": "substrate recipe (plain files, rebuildable index) under raw-record authority"
+  },
+  {
+   "slug": "incremental-index-work-bounded-by-new-content",
+   "home": "agent-memory/4",
+   "why": "indexing recipe for the rebuildable index; unmeasured"
+  },
+  {
+   "slug": "append-only-memory",
+   "home": "agent-memory/5",
+   "why": "now its own decision: store mutation (rewrite vs add-and-retire) has separate evidence (memory collapse, Memp counterexample) from raw-as-authority"
+  },
+  {
+   "slug": "memory-timing-schedule",
+   "home": "agent-memory/6",
+   "why": "core of the schedule decision, split from backend choice"
+  },
+  {
+   "slug": "retrieve-by-current-step",
+   "home": "agent-memory/6",
+   "why": "mid-task trigger and key recipe"
+  },
+  {
+   "slug": "agent-search-over-memory-backend",
+   "home": "agent-memory/7",
+   "why": "agent-run keyword search as the baseline any backend must beat"
+  },
+  {
+   "slug": "hybrid-retrieval",
+   "home": "agent-memory/7",
+   "why": "added signals fused by rank only where they beat keyword search"
+  },
+  {
+   "slug": "memory-fit-for-use",
+   "home": "agent-memory/8",
+   "why": "core: valid only if current, true and applicable; conflicts flagged"
+  },
+  {
+   "slug": "drop-stale-before-exposure",
+   "home": "agent-memory/8",
+   "why": "core"
+  },
+  {
+   "slug": "propagate-invalidation",
+   "home": "agent-memory/8",
+   "why": "dependents marked stale or unknown"
+  },
+  {
+   "slug": "selective-repair",
+   "home": "agent-memory/8",
+   "why": "two-sided cleanup scoring"
+  },
+  {
+   "slug": "note-is-a-bet",
+   "home": "agent-memory/8",
+   "why": "its techniques are mostly retiring notes by outcome"
+  },
+  {
+   "slug": "induce-routines-from-successes",
+   "home": "agent-memory/9",
+   "why": "core"
+  },
+  {
+   "slug": "lesson-states-the-class-not-the-case",
+   "home": "agent-memory/9",
+   "why": "core"
+  },
+  {
+   "slug": "lesson-reach-needs-independent-cases",
+   "home": "agent-memory/9",
+   "why": "promotion reach; threshold stated as 'more than one task', not a measured number"
+  },
+  {
+   "slug": "memory-index-retrieve-read",
+   "home": "loose",
+   "why": "descriptive taxonomy of memory operations (form/evolve/retrieve/read/govern); no team chooses against it"
+  },
+  {
+   "slug": "share-memory-as-widely-as-users-expect",
+   "home": "loose",
+   "why": "no techniques or findings; sharing scope is an open goal, and per-asker access scoping sits under agent-boundaries/1 (pre-round-3 id; question 'What can the agent reach without asking?')"
+  }
+ ],
+ "checks": [
+  {
+   "id": "agent-memory/9",
+   "ok": false,
+   "problems": [
+    "Principle is 31 words (cap 30).",
+    "Two choices glued, as the question says ('how do runs become lessons, and how far may a lesson reach'): the distillation form, and the evidence bar for widening a lesson's reach.",
+    "Broken cross-reference: [decision: \"Who may write or supply the instructions, config and code an agent loads to steer itself?\"] does not exist (drop 'or supply')."
+   ],
+   "check_runnable": true
+  },
+  {
+   "id": "agent-memory/8",
+   "ok": true,
+   "problems": [
+    "Minor: the check's partial bundles three different missing pieces. It is still runnable."
+   ],
+   "check_runnable": true
+  },
+  {
+   "id": "agent-memory/6",
+   "ok": true,
+   "problems": [],
+   "check_runnable": true
+  },
+  {
+   "id": "agent-memory/2",
+   "ok": false,
+   "problems": [
+    "Broken cross-reference: [decision: \"Who may write or supply the instructions, config and code an agent loads to steer itself?\"] does not exist. Drop 'or supply': \"Who may write the instructions, config and code an agent loads to steer itself?\"."
+   ],
+   "check_runnable": true
+  },
+  {
+   "id": "agent-memory/1",
+   "ok": false,
+   "problems": [
+    "Broken cross-reference: [decision: \"What does the agent get on every turn, and what does it fetch on request?\"] does not exist. The actual question is \"What standing knowledge does the agent get on every turn, and what does it fetch on request?\"."
+   ],
+   "check_runnable": true
+  },
+  {
+   "id": "agent-memory/4",
+   "ok": false,
+   "problems": [
+    "Broken cross-reference: [decision: \"How are tool text, tool output and retrieved material shaped before the model reads them?\"] does not exist. The actual question is \"How is tool and command output shaped before the model reads it?\".",
+    "memory-store-outlives-the-harness (keep memory in a host-agnostic store no single harness owns) is a separate choice the principle does not state. Home it elsewhere or mark it loose. incremental-index-work-bounded-by-new-content is an implementation recipe, not this choice."
+   ],
+   "check_runnable": true
+  },
+  {
+   "id": "agent-memory/7",
+   "ok": true,
+   "problems": [],
+   "check_runnable": true
+  },
+  {
+   "id": "agent-memory/3",
+   "ok": false,
+   "problems": [
+    "Two choices glued, as the question itself says ('which ... and when'): the admission criterion, and admitting at write time versus in a later organizing pass. changes_when already offers the alternative timing as its own trade-off. Split them.",
+    "Ideas that do not fit the principle: one-hypothesis-per-quantity (storage granularity; it fits 'How does memory stay current...' through propagate-invalidation) and keep-a-reason-with-each-action are homed here but not stated in it.",
+    "Its line 'admitted entries state facts ... not advice on how to behave' conflicts with agent-memory/9's behaviour-changing lessons (see conflicts).",
+    "Check: 'names a fact a future session would act on' needs judgment, and partial gives no threshold for how many sampled entries may fail."
+   ],
+   "check_runnable": false
+  },
+  {
+   "id": "agent-memory/5",
+   "ok": true,
+   "problems": [],
+   "check_runnable": true
+  }
+ ],
+ "conflicts": [
+  {
+   "a": "agent-memory/3",
+   "b": "agent-memory/9",
+   "scenario": "A run fails on flaky tests, and the fix was to rerun once before editing. agent-memory/9 distils this into a lesson stated as its class ('when a test fails intermittently, rerun once before changing code'), a rule meant to change behaviour. agent-memory/3 says admitted entries 'state facts the environment can confirm, not advice on how to behave', so its admission check rejects that lesson. As written, the same memory pipeline must both store and reject it."
+  },
+  {
+   "a": "agent-memory/4",
+   "b": "context-engineering/6",
+   "scenario": "A memory search returns a 30 KB raw note. context-engineering/6 says reduce output 'to what the task needs' and keep a pointer to the raw text, which permits a model-written summary. agent-memory/4 says long raw hits may only be clipped to bounded raw excerpts and are 'never swapped for a summary'. A reducer that summarises retrieved memory passes context-engineering/6 and fails agent-memory/4. agent-memory/4 defers clipping to a question that does not exist, so which one governs is unresolved."
+  },
+  {
+   "a": "context-engineering/2",
+   "b": "agent-memory/6",
+   "scenario": "Under a step cap, context-engineering/2 appends a used-of-cap status line to every cycle's prompt. agent-memory/6's check counts 'a per-turn block ... holding only a short status line' as Partial. If a product appends a memory-derived status line (for example, open item ids from memory, as in Hermit's return-echo), it is met under one decision and partial under the other. Which per-turn pushes are allowed is not drawn the same way in both."
+  }
+ ]
+}

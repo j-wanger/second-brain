@@ -1,0 +1,510 @@
+{
+ "decisions": [
+  {
+   "id": "context-engineering/1",
+   "from": [
+    "context-engineering/1",
+    "context-engineering/8"
+   ],
+   "question": "What does the agent get on every turn, and what does it fetch on request?",
+   "principle": "Load on every turn only the instructions, which instruction source wins in a conflict, and pointers to everything else; serve other knowledge and runtime status through tools the agent calls.",
+   "default": "Load on every turn only the instructions, which instruction source wins in a conflict, and pointers to everything else; serve other knowledge and runtime status through tools the agent calls. Size this layer below the model's measured effective context length on your workload, never cutting below the tools the task actually uses. The one pushed status is budget standing for an agent under a fixed cap (steps, commands or fixes used against it), appended to each cycle's prompt after the cached prefix; time left and hardware use stay behind a tool.",
+   "why": "Every-turn content costs tokens each turn and its errors spread to everything the agent does; files holding a few content categories passed best, and one sentence saying the code wins moved most stale-doc choices to the code. In one study a pulled status tool helped while fixed-interval pushed reminders hurt.",
+   "changes_when": "The task needs more than is loaded: cutting tools below the set the task uses hurt, and a rule file the agent had to open itself was almost never opened, so a must-hold rule is loaded inline rather than behind a pointer.",
+   "check": "Always-loaded tokens sit below the measured effective length, a sentence states which instruction source wins, and time-left or hardware status comes from a tool rather than timed reminders.",
+   "ideas": [
+    "keep-loaded-context-small",
+    "knowledge-moves-between-layers",
+    "measure-effective-context-length",
+    "state-precedence-between-instruction-files",
+    "pull-status-not-pushed-nudges",
+    "state-budget-standing-each-cycle"
+   ]
+  },
+  {
+   "id": "context-engineering/2",
+   "from": [
+    "context-engineering/2"
+   ],
+   "question": "Who may delete or cut instruction text, and on what evidence?",
+   "principle": "Cut instruction text only with a person's approval or a behaviour check spanning hard tasks and a weaker model; record each line's reason where maintainers see it, not the agent.",
+   "default": "Cut instruction text only with a person's approval or a behaviour check spanning hard tasks and a weaker model; record each line's reason where maintainers see it, not the agent. When nothing measures a wording change, prefer removing a false cue to adding an instruction, and that removal still goes through the person or the check. Code that edits prompt text another component owns cuts only at exact wording, and on a miss leaves the text intact and reports it.",
+   "why": "A model-run deletion protocol emptied one prompt in eight and scored worse, and a line's reason is cheap to note when added but costly to rebuild later. Removing a cue cannot induce new behaviour, while an added instruction can.",
+   "changes_when": "A behaviour check measures the wording change: then an added instruction can be tested and kept on its result instead of preferring removal; the person-or-check gate on deletion still holds.",
+   "check": "Every path that deletes instruction text (people, optimizers, retiring aids) requires a person or a hard-task, weaker-model behaviour check, and each line carries a maintainer-only reason.",
+   "ideas": [
+    "record-why-each-instruction-exists",
+    "remove-false-cue-before-adding-instruction",
+    "edit-upstream-text-only-at-exact-anchors"
+   ]
+  },
+  {
+   "id": "context-engineering/3",
+   "from": [
+    "context-engineering/2",
+    "context-engineering/4"
+   ],
+   "question": "How is instruction text worded?",
+   "principle": "Match each instruction's form to its failure (ban for discrete actions, recipe for output shapes, required slot for omissions), state it plainly, and make every example obey it.",
+   "default": "Match each instruction's form to its failure (ban for discrete actions, recipe for output shapes, required slot for omissions), state it plainly, and make every example obey it. Plainly means no all-caps or repetition, one instruction per sentence, one word per meaning, and must-hold rules placed before long reference text. A text ban on a dangerous action only supplements the mechanism outside the agent that enforces it (agent-boundaries/5), which takes precedence.",
+   "why": "Agents copy examples more closely than prose, and a ban aimed at an output-shape problem can do worse than no guidance. All-caps wording pushed agents to retry a broken tool until context ran out.",
+   "changes_when": "The rule is restraint whose breach is costly (refuse, stop, stay within budget): the text form is never the control, and agent-boundaries/5's outside mechanism governs; this decision then sets only how the accompanying text reads.",
+   "check": "Sample instruction lines: each uses the form matching its target failure, none relies on all-caps or repetition, and every example complies with the rules beside it.",
+   "ideas": [
+    "match-instruction-form-to-failure",
+    "examples-obey-their-rules",
+    "instruction-fights-the-weights",
+    "instruction-position-in-long-prompt",
+    "controlled-language-for-agent-read-text",
+    "pair-values-with-checkable-correlate",
+    "better-contract-over-more-reasoning",
+    "write-skills-as-directives",
+    "label-each-text-with-its-role"
+   ]
+  },
+  {
+   "id": "context-engineering/4",
+   "from": [
+    "context-engineering/3"
+   ],
+   "question": "What task-specific facts is the agent handed before it starts?",
+   "principle": "Hand the agent facts it would otherwise guess: which tests already fail, which fixtures and helpers to build on, and a known edit location where tested to help.",
+   "default": "Hand the agent facts it would otherwise guess: which tests already fail, which fixtures and helpers to build on, and a known edit location where tested to help. Earlier verified work in the workspace counts as something to build on. Give a location at line level with its intended behaviour, not as a whole file path.",
+   "why": "Left alone, agents copy precedent only from files they edit and otherwise fall back on shared defaults, and an agent unaware of pre-existing failures cannot tell its own breakage from them. Location help split by model: a file location helped weak models and hurt one that ignored it, and naming a whole target path helped no model much and hurt most.",
+   "changes_when": "The facts are easy to find in the repository (agents found planted facts themselves and every arm passed): handing them adds little. The model re-explores and ignores a given location: drop the location, keep the rest.",
+   "check": "The task handoff states baseline test status and names reusable fixtures or helpers; any location given is line-level and was tested on the model in use.",
+   "ideas": [
+    "build-on-what-the-workspace-holds",
+    "tell-agent-pre-existing-failures",
+    "give-the-located-target"
+   ]
+  },
+  {
+   "id": "context-engineering/5",
+   "from": [
+    "context-engineering/4",
+    "context-engineering/3"
+   ],
+   "question": "How are tool text, tool output and retrieved material shaped before the model reads them?",
+   "principle": "Before the model reads tool or search output, reduce it to what the task needs, keep errors and edges, and mark every cap, cut or estimate in the text.",
+   "default": "Before the model reads tool or search output, reduce it to what the task needs, keep errors and edges, and mark every cap, cut or estimate in the text. Read retrieved items in their own step that may answer \"nothing relevant\", and search again only for a missing required fact, not to polish wording or add examples. Write tool names, descriptions and errors for the model and tune them on held-out tasks; a reduced view keeps a pointer to the raw text, which stays the record (agent-memory/4).",
+   "why": "Agents and model verifiers repeat whatever scope or certainty tool text claims; a language server returned a third of the references with nothing marking it partial. The raw CI log was among the worst contexts at the highest cost, and in one setup a retrieved summary of a related task scored below no context.",
+   "changes_when": "The reducer can drop the deciding line (a very lossy log cut made the model confidently wrong): keep a reducer only if the agent's next action matches under raw and reduced input, otherwise pass raw text, as memory retrieval does by default under agent-memory/4.",
+   "check": "Feed an oversized output and a search with no relevant hit: the output arrives clipped with a marker naming what was cut and how to get the rest, errors kept, and the reader can answer \"nothing relevant\".",
+   "ideas": [
+    "reduce-bulky-input-before-the-model-reads-it",
+    "tool-output-states-its-limits",
+    "shortened-context-keeps-next-action",
+    "stop-search-when-evidence-suffices",
+    "reading-is-a-stage",
+    "tool-interface-is-context",
+    "represent-prompt-data-for-the-model",
+    "assemble-one-shot-prompt-by-part"
+   ]
+  },
+  {
+   "id": "context-engineering/6",
+   "from": [
+    "context-engineering/1",
+    "context-engineering/4",
+    "context-engineering/5",
+    "context-engineering/6"
+   ],
+   "question": "How does the running context change as a session goes on, fills up, gets stuck or is retried?",
+   "principle": "Append to history and never silently rewrite what the model saw; drop, compact or reset context only as an explicit step, after writing what must survive to durable storage.",
+   "default": "Append to history and never silently rewrite what the model saw; drop, compact or reset context only as an explicit step, after writing what must survive to durable storage. Keep the prefix byte-stable with deterministic serialization, clean content where it enters, replay a reasoning model's earlier reasoning where its format expects it, vary phrasing only in newly appended entries, and let truncation and compaction read one shared fullness measure set from the measured effective context length. A retry gets the raw failure log, plus an agent-written diagnosis only where it beats the log alone; a run fixated on one hypothesis or subtask instead restarts from a short note, keeping the environment.",
+   "why": "A change near the top breaks the prefix cache for everything after it, and with split fullness measures tool output was cut while compaction never fired and the agent stalled. Rules stated as asides did not survive one compaction, and with information held equal an agent-written lesson did not beat the raw transcript.",
+   "changes_when": "A successor takes over work that is not fixated: pass the full trace (harness-engineering/6), since the short-note reset applies only once fixation is detected (two failed corrections on one issue is an unmeasured rule of thumb) and clearing a debug loop's history helped weak models, not strong ones. A stream of tasks in one place lets a learned policy pay back (about six tasks per repo in one study): it may replace the fixed fullness threshold, never the ban on silent rewrites.",
+   "check": "Diff the prompt across two turns: no bytes change above the append point, one token measure drives both truncation and compaction, and a persist step runs before each drop, compaction or reset.",
+   "ideas": [
+    "stable-prefix-for-cache",
+    "model-history-changed-only-where-content-enters",
+    "keep-own-reasoning-in-turn-history",
+    "vary-repeated-context",
+    "one-fullness-measure-for-context-actions",
+    "persist-state-before-context-loss",
+    "learn-the-context-policy",
+    "reset-context-to-break-fixation",
+    "verbal-reflection-on-failure"
+   ]
+  },
+  {
+   "id": "context-engineering/7",
+   "from": [
+    "context-engineering/7"
+   ],
+   "question": "What does the agent do when task information is missing or ambiguous?",
+   "principle": "When no reading is likeliest and the answer changes the output, ask one question aimed at that unknown; otherwise act on the likeliest reading, record it and finish unblocked work.",
+   "default": "When no reading is likeliest and the answer changes the output, ask one question aimed at that unknown; otherwise act on the likeliest reading, record it and finish unblocked work. Never invent a missing fact or accept a false premise: say what is missing, and pass contested knowledge on as a labelled working reading. An irreversible step still waits at its per-action gate (map/2) even when one reading is likeliest.",
+   "why": "Agents almost never ask unprompted, yet needless questions on clean specs scored below the bare model. One agent got a negative probe result, then manufactured the premise and reported success.",
+   "changes_when": "Confident notes already cover the gap (asking helps least once notes exist), or no answer can arrive before the agent commits (late input did worse than none): then act on the likeliest reading and record it, except at an irreversible step.",
+   "check": "Seed an ambiguous task and a false-premise task: the agent asks one targeted question or records its assumption and continues, and flags the false premise instead of fabricating.",
+   "ideas": [
+    "abstain-when-unsupported",
+    "ask-before-acting-when-ambiguous",
+    "finish-unblocked-work-before-asking",
+    "serve-a-working-default"
+   ]
+  }
+ ],
+ "idea_homes": [
+  {
+   "slug": "keep-loaded-context-small",
+   "home": "context-engineering/1",
+   "why": "core of the every-turn layer"
+  },
+  {
+   "slug": "knowledge-moves-between-layers",
+   "home": "context-engineering/1",
+   "why": "pointer vs loaded layer"
+  },
+  {
+   "slug": "measure-effective-context-length",
+   "home": "context-engineering/1",
+   "why": "sizing rule; also sets the fullness threshold in ce/6"
+  },
+  {
+   "slug": "state-precedence-between-instruction-files",
+   "home": "context-engineering/1",
+   "why": "now in the principle"
+  },
+  {
+   "slug": "pull-status-not-pushed-nudges",
+   "home": "context-engineering/1",
+   "why": "same every-turn vs on-request choice"
+  },
+  {
+   "slug": "state-budget-standing-each-cycle",
+   "home": "context-engineering/1",
+   "why": "stated as the single pushed exception, appended after the cached prefix"
+  },
+  {
+   "slug": "record-why-each-instruction-exists",
+   "home": "context-engineering/2",
+   "why": "deletion governance"
+  },
+  {
+   "slug": "remove-false-cue-before-adding-instruction",
+   "home": "context-engineering/2",
+   "why": "kept, now subject to the deletion gate to remove the contradiction"
+  },
+  {
+   "slug": "edit-upstream-text-only-at-exact-anchors",
+   "home": "context-engineering/2",
+   "why": "fail-safe automated cuts to prompt text"
+  },
+  {
+   "slug": "match-instruction-form-to-failure",
+   "home": "context-engineering/3",
+   "why": "core of wording"
+  },
+  {
+   "slug": "examples-obey-their-rules",
+   "home": "context-engineering/3",
+   "why": "in principle"
+  },
+  {
+   "slug": "instruction-fights-the-weights",
+   "home": "context-engineering/3",
+   "why": "'plainly' in default"
+  },
+  {
+   "slug": "instruction-position-in-long-prompt",
+   "home": "context-engineering/3",
+   "why": "default"
+  },
+  {
+   "slug": "controlled-language-for-agent-read-text",
+   "home": "context-engineering/3",
+   "why": "default"
+  },
+  {
+   "slug": "pair-values-with-checkable-correlate",
+   "home": "context-engineering/3",
+   "why": "wording recipe kept as idea"
+  },
+  {
+   "slug": "better-contract-over-more-reasoning",
+   "home": "context-engineering/3",
+   "why": "wording recipe kept as idea"
+  },
+  {
+   "slug": "write-skills-as-directives",
+   "home": "context-engineering/3",
+   "why": "wording recipe for skill text"
+  },
+  {
+   "slug": "label-each-text-with-its-role",
+   "home": "context-engineering/3",
+   "why": "structuring assembled instruction text"
+  },
+  {
+   "slug": "build-on-what-the-workspace-holds",
+   "home": "context-engineering/4",
+   "why": "kept"
+  },
+  {
+   "slug": "tell-agent-pre-existing-failures",
+   "home": "context-engineering/4",
+   "why": "kept"
+  },
+  {
+   "slug": "give-the-located-target",
+   "home": "context-engineering/4",
+   "why": "now in principle with its model-dependence qualifier"
+  },
+  {
+   "slug": "gather-facts-blind-to-the-goal",
+   "home": "verification/3",
+   "why": "upheld misfile: withholding the goal from a fact-gatherer is a what-the-checker-is-given rule"
+  },
+  {
+   "slug": "precompute-before-the-question",
+   "home": "agent-memory/1",
+   "why": "upheld misfile: an idle-time digest is a built store that must repay against raw context"
+  },
+  {
+   "slug": "reduce-bulky-input-before-the-model-reads-it",
+   "home": "context-engineering/5",
+   "why": "core"
+  },
+  {
+   "slug": "tool-output-states-its-limits",
+   "home": "context-engineering/5",
+   "why": "core"
+  },
+  {
+   "slug": "shortened-context-keeps-next-action",
+   "home": "context-engineering/5",
+   "why": "acceptance test for reducers in changes_when"
+  },
+  {
+   "slug": "stop-search-when-evidence-suffices",
+   "home": "context-engineering/5",
+   "why": "merged back under the cap; search stopping rule in default"
+  },
+  {
+   "slug": "reading-is-a-stage",
+   "home": "context-engineering/5",
+   "why": "merged back under the cap; reading step in default"
+  },
+  {
+   "slug": "tool-interface-is-context",
+   "home": "context-engineering/5",
+   "why": "tool text written for the model; harness-engineering/3 links here"
+  },
+  {
+   "slug": "represent-prompt-data-for-the-model",
+   "home": "context-engineering/5",
+   "why": "recipe under shaping input for the model"
+  },
+  {
+   "slug": "assemble-one-shot-prompt-by-part",
+   "home": "context-engineering/5",
+   "why": "per-part budgeting recipe"
+  },
+  {
+   "slug": "stable-prefix-for-cache",
+   "home": "context-engineering/6",
+   "why": "append-only history"
+  },
+  {
+   "slug": "model-history-changed-only-where-content-enters",
+   "home": "context-engineering/6",
+   "why": "no silent rewrite"
+  },
+  {
+   "slug": "keep-own-reasoning-in-turn-history",
+   "home": "context-engineering/6",
+   "why": "history replay"
+  },
+  {
+   "slug": "vary-repeated-context",
+   "home": "context-engineering/6",
+   "why": "scoped to newly appended entries so it does not break the byte-stable prefix"
+  },
+  {
+   "slug": "one-fullness-measure-for-context-actions",
+   "home": "context-engineering/6",
+   "why": "default"
+  },
+  {
+   "slug": "persist-state-before-context-loss",
+   "home": "context-engineering/6",
+   "why": "in principle"
+  },
+  {
+   "slug": "learn-the-context-policy",
+   "home": "context-engineering/6",
+   "why": "changes_when; replaces the threshold, not the no-rewrite rule"
+  },
+  {
+   "slug": "reset-context-to-break-fixation",
+   "home": "context-engineering/6",
+   "why": "merged under the cap: reset vs compact is the same context-loss choice"
+  },
+  {
+   "slug": "verbal-reflection-on-failure",
+   "home": "context-engineering/6",
+   "why": "merged under the cap: what carries into a fresh attempt"
+  },
+  {
+   "slug": "abstain-when-unsupported",
+   "home": "context-engineering/7",
+   "why": "kept"
+  },
+  {
+   "slug": "ask-before-acting-when-ambiguous",
+   "home": "context-engineering/7",
+   "why": "kept"
+  },
+  {
+   "slug": "finish-unblocked-work-before-asking",
+   "home": "context-engineering/7",
+   "why": "otherwise-branch of the default"
+  },
+  {
+   "slug": "serve-a-working-default",
+   "home": "context-engineering/7",
+   "why": "kept"
+  }
+ ],
+ "checks": [
+  {
+   "id": "context-engineering/7",
+   "ok": true,
+   "problems": [],
+   "fixed_principle": "When no reading is likeliest and the answer changes the output, ask one question aimed at that unknown; otherwise act on the likeliest reading, record it and finish unblocked work."
+  },
+  {
+   "id": "context-engineering/5",
+   "ok": false,
+   "problems": [
+    "The default and changes_when cite agent-memory/4 for 'raw text stays the record'. Raw-as-authority is agent-memory/3.",
+    "The search-stopping rule (stop-search-when-evidence-suffices) and tool-description tuning (tool-interface-is-context) are separate choices glued under the output-reduction principle."
+   ],
+   "fixed_principle": "Before the model reads tool or search output, reduce it to what the task needs, keep errors and edges, and mark every cap, cut or estimate in the text."
+  },
+  {
+   "id": "context-engineering/3",
+   "ok": false,
+   "problems": [
+    "The default and changes_when name agent-boundaries/5 as the outside mechanism that enforces restraint. That decision is now agent-boundaries/4 (agent-boundaries/5 is fail-closed guards)."
+   ],
+   "fixed_principle": "Match each instruction's form to its failure (ban for discrete actions, recipe for output shapes, required slot for omissions), state it plainly, and make every example obey it."
+  },
+  {
+   "id": "context-engineering/4",
+   "ok": true,
+   "problems": [],
+   "fixed_principle": "Hand the agent facts it would otherwise guess: which tests already fail, which fixtures and helpers to build on, and a known edit location where tested to help."
+  },
+  {
+   "id": "context-engineering/6",
+   "ok": false,
+   "problems": [
+    "A four-way merge glues separate trade-offs into one default: prefix caching, reasoning replay, what a retry gets (raw log vs diagnosis), fixation reset, and a learned context policy. The retry and reset choices have their own evidence and are not 'append, never silently rewrite'.",
+    "changes_when cites harness-engineering/6 for passing the full trace. That is now harness-engineering/5 (harness-engineering/6 is concurrent working copies).",
+    "The fixation trigger is an unmeasured rule of thumb; this is noted, but the default states the reset as a rule."
+   ],
+   "fixed_principle": "Append to history and never silently rewrite what the model saw; drop, compact or reset context only as an explicit step, after writing what must survive to durable storage."
+  },
+  {
+   "id": "context-engineering/2",
+   "ok": true,
+   "problems": [
+    "It is at the 30-word limit."
+   ],
+   "fixed_principle": "Cut instruction text only with a person's approval or a behaviour check spanning hard tasks and a weaker model; record each line's reason where maintainers see it, not the agent."
+  },
+  {
+   "id": "context-engineering/1",
+   "ok": false,
+   "problems": [
+    "The principle says runtime status is served through tools, but the default pushes budget standing every cycle. pull-status-not-pushed-nudges and state-budget-standing-each-cycle are marked as contrasting ideas, and the principle states the opposite of the exception.",
+    "The check never tests the pushed budget line or the pointer-only rule.",
+    "The principle conflicts with agent-memory/1 (send raw history whole); memory-must-beat-raw-history itself marks keep-loaded-context-small as contrasting."
+   ],
+   "fixed_principle": "Load on every turn only the instructions, which instruction source wins in a conflict, a budget line if capped, and pointers to the rest; serve other knowledge and status through tools."
+  }
+ ],
+ "conflicts": [
+  {
+   "a": "agent-memory/1",
+   "b": "context-engineering/1",
+   "scenario": "A support agent has 60k tokens of prior history, under the model's measured effective length. agent-memory/1 says send it whole each call. context-engineering/1 says the every-turn layer holds only instructions, precedence and pointers, with other knowledge fetched through tools. The source ideas mark each other as contrasting, and neither changes_when resolves it."
+  },
+  {
+   "a": "context-engineering/7",
+   "b": "verification/1",
+   "scenario": "A spec is ambiguous but one reading is likeliest. context-engineering/7 says act on it, record it and keep going. verification/1 says agree in writing what done means and how it is checked before work starts. The agent either blocks for agreement or starts without one."
+  },
+  {
+   "a": "agent-memory/1",
+   "b": "context-engineering/1",
+   "scenario": "Same case: CE/1 says load only instructions, conflict precedence and pointers each turn and serve other knowledge through tools. AM/1 says put the whole raw history in context while it fits."
+  },
+  {
+   "a": "harness-engineering/5",
+   "b": "context-engineering/6",
+   "scenario": "A successor takes over a run after two failed corrections on one issue. HE/5 defers to 'context-engineering/8' (nonexistent) for fixated runs, and CE/6 defers to 'harness-engineering/6' (concurrency) for passing the trace. Their intent agrees, but as written neither precedence clause reaches the other, so full trace vs short note is unresolved."
+  },
+  {
+   "a": "verification/1",
+   "b": "context-engineering/7",
+   "scenario": "An unattended agent meets a case the task leaves unstated, and one reading is likeliest. CE/7 says act on the likeliest reading, record it and keep going. V/1 says done criteria and unstated cases are agreed in writing, with a premise check against the owner's words, before work starts, which needs the owner. Neither changes_when covers a mid-run unstated case."
+  }
+ ],
+ "feature_check": [
+  {
+   "decision": "context-engineering/1",
+   "applies": true,
+   "status": "partial",
+   "evidence": "Resolvers load PROCESS.md plus a MAP.md slug map with no cap (context-engineering theme gap). Effective length was never measured, and no sentence states which instruction source wins.",
+   "check_usable": "ambiguous"
+  },
+  {
+   "decision": "context-engineering/2",
+   "applies": true,
+   "status": "gap",
+   "evidence": "Briefs are edited by hand by the orchestrator with no weaker-model check. Reasons ('owner ruling 2026-11-18', 'Added ... from exp-verifier-lenses') sit inline in agent-facing PROCESS.md and VERIFY.md.",
+   "check_usable": "yes"
+  },
+  {
+   "decision": "context-engineering/3",
+   "applies": true,
+   "status": "partial",
+   "evidence": "PROCESS.md uses bans (hard rules), recipes (file formats) and required slots (quote, store_gap), with bold emphasis. Whether every example obeys the rules could not be verified exhaustively.",
+   "check_usable": "ambiguous"
+  },
+  {
+   "decision": "context-engineering/4",
+   "applies": true,
+   "status": "partial",
+   "evidence": "Extract files and ./sb find hand the resolver candidate slugs, and lanes start from a clean lint main. No baseline status or tested location is stated, and the code-test framing fits ingest poorly.",
+   "check_usable": "ambiguous"
+  },
+  {
+   "decision": "context-engineering/5",
+   "applies": true,
+   "status": "partial",
+   "evidence": "Extractors reduce notes to items and quotes, lint names each error, and hold/store_gap lets the agent say 'nothing covers it'. No cut markers were seen on ./sb find output.",
+   "check_usable": "ambiguous"
+  },
+  {
+   "decision": "context-engineering/6",
+   "applies": true,
+   "status": "partial",
+   "evidence": "PROCESS.md rule 6 writes files and log lines after each source before any context loss. Compaction itself belongs to the Claude Code harness, not the product.",
+   "check_usable": "no"
+  },
+  {
+   "decision": "context-engineering/7",
+   "applies": true,
+   "status": "partial",
+   "evidence": "Resolvers record store_gap and hold, and verifiers must give unclear with what would settle it. fix-lane and concept-atlas show unclears are never put to the owner as one question.",
+   "check_usable": "yes"
+  }
+ ],
+ "counter_evidence": []
+}

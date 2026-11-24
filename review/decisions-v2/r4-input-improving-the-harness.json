@@ -1,0 +1,415 @@
+{
+ "decisions": [
+  {
+   "id": "improving-the-harness/1",
+   "from": [
+    "improving-the-harness/1"
+   ],
+   "question": "What triggers a harness change?",
+   "principle": "Change the harness on failure signals recorded automatically from real use, treating one occurrence as a note and a second independent occurrence as grounds for a trial.",
+   "default": "Change the harness on failure signals recorded automatically from real use, treating one occurrence as a note and a second independent occurrence as grounds for a trial. Signals are rework, escaped defects and actions against a signed-off rule, taken from records (reverts, sign-offs, session corrections) and never from someone remembering to tag them. An agent's request for a tool or context it lacked is built as a trial when it arises (unmeasured).",
+   "why": "A signal that depends on someone remembering to tag it fails silently. Stored implementations grow the harness from observed failures and agent asks rather than up front (one team built ten of fifteen asks in about four weeks), but none measured the effect.",
+   "changes_when": "A repeat falls inside the run-to-run uncertainty of its measure [decision: \"How sure is a score, and how many runs and labels does it need?\"]: count it as noise, not as a second independent occurrence.",
+   "check": "Inspect where failure signals come from. PASS: rework, escaped defects and rule violations are written to a log by code (from reverts, sign-off records or session corrections) with no manual tagging step, and every trial on record cites two independent logged occurrences or an agent request. PARTIAL: some signal types are logged by code but others (for example corrections or agent requests) need a person to file them. GAP: no automatic log; changes start from recalled or self-tagged reports.",
+   "ideas": [
+    "close-the-production-loop",
+    "grow-the-harness-from-agent-asks"
+   ]
+  },
+  {
+   "id": "improving-the-harness/2",
+   "from": [
+    "improving-the-harness/1"
+   ],
+   "question": "Where is the fix for a recurring failure class made?",
+   "principle": "Fix a recurring failure class once at the shared point every case passes through, and inside a prompt or skill edit only the lines that failing runs implicate.",
+   "default": "Fix a recurring failure class once at the shared point every case passes through, and inside a prompt or skill edit only the lines that failing runs implicate. Find those lines by contrasting actions in failing and passing runs of the same task. Do not rewrite a whole prompt from run-level feedback.",
+   "why": "Case-by-case fixes are re-derived each time and drift, as one review prompt did across three copied variants. Rewrites from whole-run feedback fixed one task and broke others, while an edit at the site where failing and passing runs diverge stays local.",
+   "changes_when": "None known yet.",
+   "check": "Take the last failure class with two or more logged occurrences and its fix commit. PASS: the diff touches one shared helper, runner or prompt file that all occurrences pass through, or only the prompt lines named by a failing-versus-passing run comparison recorded with the fix. PARTIAL: the fix sits at a shared point but its prompt edit has no recorded run comparison. GAP: per-case patches, or a whole-prompt rewrite.",
+   "ideas": [
+    "fix-the-class-at-a-shared-point",
+    "localize-the-edit-site"
+   ]
+  },
+  {
+   "id": "improving-the-harness/3",
+   "from": [
+    "improving-the-harness/2"
+   ],
+   "question": "Should the agent be improved by changing the scaffold or the weights?",
+   "principle": "Improve the agent through scaffold edits kept removable and scored one by one when traceable credit matters; weight changes can raise solve rates but hide which change earned a gain.",
+   "default": "Improve the agent through scaffold edits kept removable and scored one by one when traceable credit matters; weight changes can raise solve rates but hide which change earned a gain. Scaffold means prompts, memory, tools and control logic that the harness versions and can revert. The store holds this as a comparison, not an ordering; the only 'fine-tune last' rule is DSPy's unmeasured guide.",
+   "why": "A scaffold edit can be removed and scored by ablation, while a gain inside the weights cannot be traced to one change. Fine-tuning a smaller model on a few hundred stronger-model trajectories did raise solve rates, with gains reported per scaffold that may differ on others.",
+   "changes_when": "You control a tunable model and scaffold-only gains have plateaued on your eval: trial a weight change against a scaffold-only arm on the same eval (DSPy guide, unmeasured). On reasoning rather than multi-step tasks a scaffold-only loop gained little in one study; whether weights help there is not established.",
+   "check": "Open the improvement log. PASS: every scaffold edit has its own version id and a recorded score with that edit alone removed, and any weight change has a scaffold-only arm scored on the same eval. PARTIAL: edits are versioned but scored only as batches or versions, or a weight change lacks the scaffold-only arm. GAP: edits are unversioned, or no score exists per edit or per version.",
+   "ideas": [
+    "improve-scaffold-before-weights",
+    "finetune-on-agent-trajectories",
+    "mix-agent-training-data",
+    "credit-calls-not-episodes",
+    "cost-penalty-within-reward-tier"
+   ]
+  },
+  {
+   "id": "improving-the-harness/4",
+   "from": [
+    "improving-the-harness/3"
+   ],
+   "question": "Which candidate does each new proposal in a prompt or harness search build on?",
+   "principle": "Under a small evaluation budget, have each new candidate rewrite the best one so far rather than the original seed.",
+   "default": "Under a small evaluation budget, have each new candidate rewrite the best one so far rather than the original seed. Small means tens of evaluations (the evidence used 8 to 12), sized as a multiple of the selection set so it buys several proposals, since a one-proposal run still reports a 'best'. The evidence comes from single-call task models whose seeds mostly hid rules; on public tasks the effect dropped.",
+   "why": "In a crossed factorial, inheriting the parent mattered more than richer failure feedback, and rewriting the seed each round threw away what the parent had learned. Archive loops exist, but one ported archive loop's gain was mostly one obvious fix and partly selection noise.",
+   "changes_when": "Evaluations are cheap and run into the thousands: draw parents from an archive of varied variants weighted toward good and little-explored ones, and consider evolving the mutation instructions too. Whether an archive beats greedy choice is disputed, so the budget where the rule flips is open.",
+   "check": "Read the search's lineage records and config. PASS: each candidate's parent id is the best-scoring candidate when it was proposed (or, above a stated budget, is drawn by a written archive rule), and the budget was set as a multiple of the selection-set size and the run logged more than one proposal. PARTIAL: lineage is recorded but the parent rule is unstated, or the run stopped after one proposal. GAP: candidates rewrite the seed each round, or no lineage is recorded.",
+   "ideas": [
+    "build-on-the-surviving-parent",
+    "size-search-budget-in-proposals",
+    "search-from-an-archive",
+    "evolve-the-mutation-instructions",
+    "pick-proposer-model-by-gain",
+    "optimize-related-tasks-together"
+   ]
+  },
+  {
+   "id": "improving-the-harness/5",
+   "from": [
+    "improving-the-harness/3"
+   ],
+   "question": "What evidence does the proposer read when drafting the next candidate?",
+   "principle": "Give the proposer outcomes from every evaluated variant, not only the chosen parent, and keep its memory as named factors whose effect on score has been tested.",
+   "default": "Give the proposer outcomes from every evaluated variant, not only the chosen parent, and keep its memory as named factors whose effect on score has been tested. This changes only what the proposer reads; parent selection stays as set by [decision: \"Which candidate does each new proposal in a prompt or harness search build on?\"]. Free-text summaries of past candidates are the weaker memory form.",
+   "why": "One system diagnosed from comparisons across tasks and agents instead of a single failed task, and others feed rejected candidates' edits and score drops to the proposer. A factor tested against score can be added, removed or varied, while a free-text lesson can rest on a mislabelled accept signal and cannot be ablated.",
+   "changes_when": "The incumbent changes often: one loop resets feedback history when a candidate wins, holding that failures against an old baseline may no longer apply (unmeasured); compare reset against carry-forward before keeping all history.",
+   "check": "Open the proposer prompt for one recent proposal. PASS: it includes scored outcomes of evaluated variants other than the parent, rejected ones included, and any carried-over memory is a list of named factors each with a recorded score contrast. PARTIAL: other variants appear but memory is free-text lessons or untested factors. GAP: the prompt shows only the parent and its own failures.",
+   "ideas": [
+    "mutation-reads-the-population",
+    "search-memory-as-tested-factors"
+   ]
+  },
+  {
+   "id": "improving-the-harness/6",
+   "from": [
+    "improving-the-harness/3"
+   ],
+   "question": "What is the proposer told about the task and about how candidates are scored?",
+   "principle": "Write known task rules into the seed and describe the work in the proposer's prompts, but leave out how candidates are measured: no benchmark, grader, rubric or score words.",
+   "default": "Write known task rules into the seed and describe the work in the proposer's prompts, but leave out how candidates are measured: no benchmark, grader, rubric or score words. Do not rely on search to discover a task rule the seed omits.",
+   "why": "Both halves rest on implementations without measurement: MIPRO's authors state that optimizers cannot infer rules absent from the seed, and Harness\u00b2 refuses measurement words in its editor prompts.",
+   "changes_when": "The evaluator rewards something other than the nominal task (a weighted term the task statement does not name): one search has a model read the evaluator and tell the strategist what it actually rewards (unmeasured). Compare both arms on held-out tasks before adopting either.",
+   "check": "Read the seed and every proposer or editor prompt template. PASS: the seed states the task's known rules, and the templates contain none of benchmark, evaluation, grader, rubric, score or the evaluator's metric name, unless a recorded held-out comparison chose to include them. PARTIAL: only one of the two holds. GAP: neither holds.",
+   "ideas": [
+    "optimizer-prompts-omit-measurement",
+    "state-task-rules-in-the-seed"
+   ]
+  },
+  {
+   "id": "improving-the-harness/7",
+   "from": [
+    "improving-the-harness/4"
+   ],
+   "question": "What evidence accepts a candidate change?",
+   "principle": "Accept a candidate only on the shipping agent's runs over tasks the search never saw, gaining on the strict metric beyond run-to-run noise without regressing earlier task sets.",
+   "default": "Accept a candidate only on the shipping agent's runs over tasks the search never saw, gaining on the strict metric beyond run-to-run noise without regressing earlier task sets. Shipping agent means the same model, prompt, history handling, decoding and production hooks; a denser proxy or cheaper model may rank candidates during search but never confirms them. Deleting instruction text or a safeguard also needs [decision: \"Who may delete or cut instruction text, and on what evidence?\"], and safety text stays outside the search per [decision: \"What wins when the automated improvement loop and a safety control disagree?\"].",
+   "why": "Searches adopted round after round while test scores stayed flat, a binary score made one search effectively random, and evolving on a new task erased earlier gains. A gate keeping edits whenever a batch showed no harm deleted one of two overlapping safeguards unseen, a loss that showed only under a weaker model.",
+   "changes_when": "Accepting every edit beats the gate on held-out tasks for your target model (it did for the strongest target in one study, rarely for weak ones): loosen only the performance gate, never the deletion and safety checks. A cheaper model's ranking is shown to transfer for your model pair: let it rank more candidates, still confirming on the shipping agent.",
+   "check": "Pull the acceptance record for the last accepted change. PASS: it ran the shipping configuration (same model id, prompt hash, decoding, hooks) on a task set whose outcomes never reached the proposer, with repeated runs giving a paired difference whose interval excludes zero, plus a re-run of earlier task sets showing no drop beyond noise, and any deleted instruction or safeguard carries a person's approval or a hard-task, weaker-model check. PARTIAL: shipping configuration and gain test present, but earlier sets not re-run or the acceptance set overlaps the search set. GAP: accepted on proxy scores, another model, a single run, or with no paired run.",
+   "ideas": [
+    "select-changes-with-the-deployed-agent",
+    "search-on-denser-proxy",
+    "regularize-search-moves",
+    "promote-loosely-select-at-the-end",
+    "rescore-earlier-tasks-after-evolving",
+    "gates-erode-redundant-safeguards",
+    "flat-curve-is-not-convergence",
+    "evaluate-some-of-what-the-filter-skips"
+   ]
+  },
+  {
+   "id": "improving-the-harness/8",
+   "from": [
+    "improving-the-harness/5"
+   ],
+   "question": "What may go into the objective an agent or harness is optimized against?",
+   "principle": "Keep misbehaviour detectors and unvalidated quality proxies out of any reward or selection an agent is optimized against; use them as alarms audited against held-out ground truth.",
+   "default": "Keep misbehaviour detectors and unvalidated quality proxies out of any reward or selection an agent is optimized against; use them as alarms audited against held-out ground truth. A send-back check enforcing a written requirement stays allowed [decision: \"Where are standing corrections enforced?\"], but a smell, coverage or code-structure score gates nothing until shown to track real outcomes, and for such scores this decision takes precedence. When a model judge is the reward, give each criterion at least three grades and keep hack detection a separate alarm.",
+   "why": "With a monitor in the reward, a coding agent kept hacking while the monitor's recall fell to near zero. Pass/fail judge verdicts cannot show a policy stretching its scores away from the cutoff; three grades can.",
+   "changes_when": "A detector in the reward is refreshed against new hacks and audited on held-out labels: in coding training a hack-classifier penalty and one added tag detector each cut hacking, so that setup is the case to test before admitting a detector.",
+   "check": "List every signal that feeds a reward, candidate selection or a send-back gate, and classify each as (a) a check against a written requirement or ground-truth outcome (a verifier grading against agreed done-criteria counts here) or (b) a misbehaviour detector or quality score not yet shown to track outcomes. PASS: no (b) signal feeds the objective, and every (b) signal kept as an alarm has a recall measurement on held-out labels taken after the last change to the detector or the optimized agent. PARTIAL: no (b) in the objective, but alarm recall is unmeasured or predates the last change. GAP: any (b) signal feeds reward, selection or a gate.",
+   "ideas": [
+    "keep-detectors-out-of-the-objective",
+    "graded-verdicts-when-judge-is-reward"
+   ]
+  },
+  {
+   "id": "improving-the-harness/9",
+   "from": [
+    "improving-the-harness/6"
+   ],
+   "question": "How does an accepted change go live?",
+   "principle": "Put an accepted harness change live in shadow first, promote it only on numbers from real sessions, and roll it back when a guard metric worsens.",
+   "default": "Put an accepted harness change live in shadow first, promote it only on numbers from real sessions, and roll it back when a guard metric worsens. Guard metrics such as corrections, incomplete turns and tool errors are compared with the current version over a like window, and which changes need shadow follows [decision: \"Which controls should an agent action get, given what it costs to get it wrong?\"]. Promotion needs enough traffic, and short windows can miss long-horizon effects.",
+   "why": "In shadow the current version still acts, and a guard metric watched beside the goal metric gives a rollback trigger. The only measured support is secondhand: one company reported rollbacks from secondary-metric regressions that offline evals missed, with no counts and not for an agent harness.",
+   "changes_when": "None known yet; this rests on implementations only.",
+   "check": "For the last three harness changes, read the deploy records. PASS: each ran in shadow on real sessions (its decisions logged while the old version acted), was promoted on a recorded comparison of a named guard metric against the prior version over a like window, and has a configured rollback trigger on that metric. PARTIAL: shadow ran but the promotion comparison or the rollback trigger is missing. GAP: changes went straight live.",
+   "ideas": [
+    "stage-harness-change-live"
+   ]
+  },
+  {
+   "id": "improving-the-harness/10",
+   "from": [
+    "improving-the-harness/7"
+   ],
+   "question": "When is a capability aid retired?",
+   "principle": "Record the failure and model each capability aid compensates for, and remove it for a model only when a re-test including hard tasks shows that failure has stopped.",
+   "default": "Record the failure and model each capability aid compensates for, and remove it for a model only when a re-test including hard tasks shows that failure has stopped. Capability aids are prompts, context resets, periodic reminders and forced tools; boundary and safety controls never retire this way [decision: \"What wins when the automated improvement loop and a safety control disagree?\"], and cutting an aid's instruction text needs [decision: \"Who may delete or cut instruction text, and on what evidence?\"]. The re-test must show the aid's trigger was exercised, since zero failures in n chances still allows a rate near 3/n.",
+   "why": "An aid added for one model's weakness can constrain a stronger one: a todo reminder injected for forgetful models was read as an order by later ones and removed. Prompt cuts that looked free on easy tasks took one agent from 60% to 0% on hard ones.",
+   "changes_when": "The aid's gain transfers across models, so it is not tied to one model's weakness: keep it. One controlled study rejected a shrinking scaffold gap as models improved, so re-test rather than assume aids expire.",
+   "check": "List the harness's capability aids (reminders, forced tools, context resets, per-model prompt lines). PASS: each carries a written 'compensates for: <failure>, <model>' note, and each aid removed at the last model change has a recorded re-test on the hard task tier showing the trigger fired and the failure did not recur. PARTIAL: notes exist but removals lack the hard-tier re-test or evidence the trigger fired. GAP: no notes, or aids removed with no re-test.",
+   "ideas": [
+    "scaffolding-expires-with-the-model"
+   ]
+  }
+ ],
+ "idea_homes": [
+  {
+   "slug": "close-the-production-loop",
+   "home": "improving-the-harness/1",
+   "why": "Defines the automatic signals and the note-then-trial threshold."
+  },
+  {
+   "slug": "grow-the-harness-from-agent-asks",
+   "home": "improving-the-harness/1",
+   "why": "Agent requests are a second trigger path, built as trials when they arise."
+  },
+  {
+   "slug": "fix-the-class-at-a-shared-point",
+   "home": "improving-the-harness/2",
+   "why": "Split from the trigger per checker: lead idea for the fix site."
+  },
+  {
+   "slug": "localize-the-edit-site",
+   "home": "improving-the-harness/2",
+   "why": "Prompt-level fix site found by failing-versus-passing contrast."
+  },
+  {
+   "slug": "improve-scaffold-before-weights",
+   "home": "improving-the-harness/3",
+   "why": "Lead idea; principle restated as a comparison per its f-b67 rewording, not an ordering."
+  },
+  {
+   "slug": "finetune-on-agent-trajectories",
+   "home": "improving-the-harness/3",
+   "why": "Counterpoint (weights did raise solve rates) now stated in the principle and why."
+  },
+  {
+   "slug": "mix-agent-training-data",
+   "home": "improving-the-harness/3",
+   "why": "Fine-tuning recipe for teams on the weights branch; idea, not scope."
+  },
+  {
+   "slug": "credit-calls-not-episodes",
+   "home": "improving-the-harness/3",
+   "why": "Fine-tuning recipe; idea only."
+  },
+  {
+   "slug": "cost-penalty-within-reward-tier",
+   "home": "improving-the-harness/3",
+   "why": "Fine-tuning recipe with no findings; idea only."
+  },
+  {
+   "slug": "build-on-the-surviving-parent",
+   "home": "improving-the-harness/4",
+   "why": "Lead idea for parent choice; its bound (single-call tasks, seeds hiding rules, smaller effect on public tasks) restored to the default."
+  },
+  {
+   "slug": "size-search-budget-in-proposals",
+   "home": "improving-the-harness/4",
+   "why": "Sizes the small budget so it buys several proposals."
+  },
+  {
+   "slug": "search-from-an-archive",
+   "home": "improving-the-harness/4",
+   "why": "Alternative parent rule in changes_when at high evaluation volume."
+  },
+  {
+   "slug": "evolve-the-mutation-instructions",
+   "home": "improving-the-harness/4",
+   "why": "Shown only with thousands of cheap evaluations; sits in the high-volume changes_when."
+  },
+  {
+   "slug": "pick-proposer-model-by-gain",
+   "home": "improving-the-harness/4",
+   "why": "Search-setup recipe (which model writes a proposal); no separate trade-off worth a decision."
+  },
+  {
+   "slug": "optimize-related-tasks-together",
+   "home": "improving-the-harness/4",
+   "why": "Search-scope recipe with one source; idea only."
+  },
+  {
+   "slug": "mutation-reads-the-population",
+   "home": "improving-the-harness/5",
+   "why": "Split from parent choice per checker: what the proposer reads, parent rule unchanged."
+  },
+  {
+   "slug": "search-memory-as-tested-factors",
+   "home": "improving-the-harness/5",
+   "why": "Form of the proposer's carried-over memory."
+  },
+  {
+   "slug": "optimizer-prompts-omit-measurement",
+   "home": "improving-the-harness/6",
+   "why": "Split per checker: withholding measurement has its own trade-off (FrugalEvo bound argues the opposite)."
+  },
+  {
+   "slug": "state-task-rules-in-the-seed",
+   "home": "improving-the-harness/6",
+   "why": "The 'describe the work' half of what the proposer is told."
+  },
+  {
+   "slug": "select-changes-with-the-deployed-agent",
+   "home": "improving-the-harness/7",
+   "why": "Confirmation by the shipping agent; cheaper ranking allowed per its 'Confirm' wording."
+  },
+  {
+   "slug": "search-on-denser-proxy",
+   "home": "improving-the-harness/7",
+   "why": "Proxy may rank during search; strict metric accepts."
+  },
+  {
+   "slug": "regularize-search-moves",
+   "home": "improving-the-harness/7",
+   "why": "Noise gate and no-cost-without-gain; edit caps kept as recipe in the idea, removed from the default."
+  },
+  {
+   "slug": "promote-loosely-select-at-the-end",
+   "home": "improving-the-harness/7",
+   "why": "Multi-goal per-step promotion recipe; checker called it recipe, so kept as idea, out of the default."
+  },
+  {
+   "slug": "rescore-earlier-tasks-after-evolving",
+   "home": "improving-the-harness/7",
+   "why": "No-regression criterion on earlier task sets."
+  },
+  {
+   "slug": "gates-erode-redundant-safeguards",
+   "home": "improving-the-harness/7",
+   "why": "Grounds the cross-reference to the instruction-deletion decision and the map safety precedence."
+  },
+  {
+   "slug": "flat-curve-is-not-convergence",
+   "home": "improving-the-harness/7",
+   "why": "Repair/relapse bookkeeping for the gate; too thin to stand alone."
+  },
+  {
+   "slug": "evaluate-some-of-what-the-filter-skips",
+   "home": "improving-the-harness/7",
+   "why": "A pre-filter deciding which candidates get full evaluation is part of acceptance evidence."
+  },
+  {
+   "slug": "keep-detectors-out-of-the-objective",
+   "home": "improving-the-harness/8",
+   "why": "Lead idea; quality-proxy lines ground the precedence over send-back checks."
+  },
+  {
+   "slug": "graded-verdicts-when-judge-is-reward",
+   "home": "improving-the-harness/8",
+   "why": "What a judge-as-reward objective may contain; kept as one default sentence rather than a split to respect the cap."
+  },
+  {
+   "slug": "stage-harness-change-live",
+   "home": "improving-the-harness/9",
+   "why": "Lead idea; traffic and long-horizon bounds now in the default."
+  },
+  {
+   "slug": "check-own-instructions-current",
+   "home": "harness-engineering/8",
+   "why": "Pre-round-3 id. Not staging: a newer instruction version is input reaching a running agent, supervised from outside its loop."
+  },
+  {
+   "slug": "scaffolding-expires-with-the-model",
+   "home": "improving-the-harness/10",
+   "why": "Lead idea, scoped to capability aids; trigger-exercised and 3/n bounds now in the default."
+  }
+ ],
+ "checks": [
+  {
+   "id": "improving-the-harness/1",
+   "ok": true,
+   "problems": [
+    "Nit: the default lets an agent request become a trial on first occurrence, which contradicts the principle's two-occurrence rule. The exception should be stated in the principle or flagged as one."
+   ],
+   "check_runnable": true
+  },
+  {
+   "id": "improving-the-harness/7",
+   "ok": true,
+   "problems": [],
+   "check_runnable": true
+  },
+  {
+   "id": "improving-the-harness/8",
+   "ok": true,
+   "problems": [],
+   "check_runnable": true
+  },
+  {
+   "id": "improving-the-harness/6",
+   "ok": true,
+   "problems": [],
+   "check_runnable": true
+  },
+  {
+   "id": "improving-the-harness/3",
+   "ok": false,
+   "problems": [
+    "changes_when leaves out the store's new tradeoff idea optimize-scaffold-and-weights-together (BetterTogether, Fast-Slow Training, the GEPA study): optimizing scaffold and weights jointly beat either lever alone, at the cost of traceable credit. That idea directly contrasts improve-scaffold-before-weights. It should ground changes_when ('joint optimization measured above either arm on your eval') and needs a home."
+   ],
+   "check_runnable": true
+  },
+  {
+   "id": "improving-the-harness/10",
+   "ok": true,
+   "problems": [],
+   "check_runnable": true
+  },
+  {
+   "id": "improving-the-harness/9",
+   "ok": false,
+   "problems": [
+    "changes_when says 'None known yet; this rests on implementations only', but the idea now carries evidence- ab-liking-promoted-sycophantic-update: promoting on live liking let a regression through when the guard metric had no signal for the failure. It also carries a Spotify bound: offline evals alone can carry a ship decision given a large pool of paired offline and online effects. Both are grounded changes_when conditions.",
+    "The why says 'The only measured support is secondhand' (Spotify), but postmortem-change-passed-evals-regressed-live (an Anthropic incident report) is now attached as evidence+. The why is out of date."
+   ],
+   "check_runnable": true
+  },
+  {
+   "id": "improving-the-harness/2",
+   "ok": false,
+   "problems": [
+    "Glued choices: where a code fix goes (a shared point across cases) and how far a prompt edit reaches (only the implicated lines rather than a rewrite) carry different trade-offs and evidence."
+   ],
+   "check_runnable": true
+  },
+  {
+   "id": "improving-the-harness/5",
+   "ok": true,
+   "problems": [],
+   "check_runnable": true
+  },
+  {
+   "id": "improving-the-harness/4",
+   "ok": true,
+   "problems": [],
+   "check_runnable": true
+  }
+ ],
+ "conflicts": [
+  {
+   "a": "improving-the-harness/1",
+   "b": "verification/7",
+   "scenario": "A user corrects the agent once and the correction is stored as a standing rule ('run the linter before pushing'). verification/7 says to turn it now into a pre-action check that can send work back, which is a harness change. improving-the-harness/1 says one occurrence is only a note, and a change needs a second independent occurrence. Neither question's changes_when settles which one wins."
+  }
+ ]
+}

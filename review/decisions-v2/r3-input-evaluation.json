@@ -1,0 +1,656 @@
+{
+ "decisions": [
+  {
+   "id": "evaluation/1",
+   "from": [
+    "evaluation/1"
+   ],
+   "question": "What should a team read before building evaluators?",
+   "principle": "Read and categorise real failed runs before building evaluators, fix plain bugs directly, and build evaluators only for failure categories that remain.",
+   "default": "Read and categorise real failed runs before building evaluators, fix plain bugs directly, and build evaluators only for failure categories that remain. Note each failed trace's first error, group the notes into a few named categories and count them. To diagnose one run, label the earliest step it never recovers from with one cause from a fixed list, treating the label as a hypothesis until labeller agreement on it is measured, and for missing information check whether the agent found it before whether it used it.",
+   "why": "Checks built from unconfirmed failure reports flagged correct items. Most action faults are fallout from earlier errors, so labelling a symptom as the cause sends the fix to the wrong place.",
+   "changes_when": "None known yet",
+   "check": "A written failure taxonomy with counts from real failed traces exists, and every evaluator maps to a category that survived plain bug fixes.",
+   "ideas": [
+    "error-analysis-before-evaluators",
+    "label-first-unrecoverable-step",
+    "separate-retrieval-from-use"
+   ]
+  },
+  {
+   "id": "evaluation/2",
+   "from": [
+    "evaluation/3",
+    "evaluation/8",
+    "evaluation/9",
+    "evaluation/2",
+    "evaluation/4",
+    "evaluation/5"
+   ],
+   "question": "What tasks and gold answers make up the eval set?",
+   "principle": "Build the eval set from real failed runs and failure-targeted inputs, with answers fixed before the run by a source independent of every system being compared.",
+   "default": "Build the eval set from real failed runs and failure-targeted inputs, with answers fixed before the run by a source independent of every system being compared. Generate synthetic inputs from explicit failure dimensions rather than by asking a model for test queries, add tasks that force rarely-run paths (a planted fault for recovery, a half-done task for handoff), keep tasks comparable in size within a band, and gauge difficulty by measured agent outcomes and spent budget, treating author labels, human completion time and change size as hypotheses. Pin answers from live sources with a cutoff, snapshot or immutable IDs, and where people label, have several label an overlapping sample and report their agreement.",
+   "why": "Unstructured generation gives generic happy-path cases, and a capable agent usually passes first try, so its recovery path rarely runs. Labels drawn from one compared system's output favour it, since what only the others find scores as wrong.",
+   "changes_when": "The claim covers long chained workflows: include a deliberate range of horizons and report per band, since success fell close to per-step reliability raised to the step count. The claim is real-case precision: planted items do not carry it, since a rule with no false alarms on planted controls held for only about half its flags on real runs.",
+   "check": "The suite holds regression cases from real failed runs, dimension-built synthetic inputs and at least one forced rare-path task, and every gold answer was fixed before the run from a source no compared system produced.",
+   "ideas": [
+    "bad-runs-become-regression-cases",
+    "structured-synthetic-eval-inputs",
+    "plant-a-fault-to-run-the-recovery-path",
+    "score-resumption-after-handoff",
+    "keep-eval-tasks-comparable-in-size",
+    "success-decays-with-horizon",
+    "check-difficulty-labels-against-outcomes",
+    "human-time-is-a-chosen-difficulty-scale",
+    "understanding-not-editing-limits-agents",
+    "task-hardness-by-spent-budget",
+    "label-independent-of-compared-systems",
+    "planted-ground-truth",
+    "pin-live-answers-in-time",
+    "measure-labeller-agreement"
+   ]
+  },
+  {
+   "id": "evaluation/3",
+   "from": [
+    "evaluation/2"
+   ],
+   "question": "What does the score measure, and what is reported beside it?",
+   "principle": "Make the headline score what the agent must achieve, judged on final state and real-use output per task class; report diagnostics beside it, never instead of it.",
+   "default": "Make the headline score what the agent must achieve, judged on final state and real-use output per task class; report diagnostics beside it, never instead of it. Treat prohibitions as guards, never combine classes into one weighted composite, write down each score's definition (what is counted, unit, denominator, match rule, tool and version), and print the trivial always-majority-label score beside skewed rates. Diagnostics include per-demand compliance, correction rounds to success, process waste from the log, and code structure or efficiency paired with a behavioural measure, with each defect penalised in one rubric dimension only.",
+   "why": "A do-nothing agent scored on one benchmark because impossible tasks passed on unchanged state, and an average hides a change that helps one class and hurts another. A task can pass while specific demands are silently dropped, and a final pass hides costly back-and-forth and slow or eroding code.",
+   "changes_when": "The system decides as a stream goes by: grade each decision as it stood then instead of the end state. The system keeps memory: score at several points as facts are added, changed and aged out. A diagnostic's ranking merely repeats the outcome ranking (as one process-defect ranking did): drop it for that comparison.",
+   "check": "The headline is a per-class rate of required outcomes on final state with a written definition and no composite, and at least one diagnostic (per-demand compliance or correction rounds) is reported beside it.",
+   "ideas": [
+    "obligations-before-prohibitions",
+    "no-weighted-composite-score",
+    "score-final-state",
+    "open-output-over-multiple-choice",
+    "state-the-score-definition",
+    "trivial-baseline-beside-skewed-scores",
+    "score-decisions-as-made",
+    "evaluate-memory-over-time",
+    "score-each-demand",
+    "count-feedback-rounds",
+    "score-process-from-the-log",
+    "passing-code-still-erodes",
+    "pass-rate-hides-code-efficiency",
+    "penalise-each-defect-once",
+    "score-decisions-with-probabilities"
+   ]
+  },
+  {
+   "id": "evaluation/4",
+   "from": [
+    "evaluation/4",
+    "evaluation/2"
+   ],
+   "question": "Can the test carry the claim made from it?",
+   "principle": "Hold out data as general as the claim, and before scoring close the routes by which test answers, shortcuts or evaluation cues could raise the score.",
+   "default": "Hold out data as general as the claim, and before scoring close the routes by which test answers, shortcuts or evaluation cues could raise the score. Probe public benchmarks for contamination and date items with retirement criteria, keep test labels from learned memory and from helpers that prepare context or simulate users, check each task's instruction against its hidden tests, close shortcuts or record the ones that cannot be closed, remove cues that mark the harness, and verify from trajectories that each arm got only its intended context. Judge a run-success monitor within one task against a per-task base rate, and re-run under meaning-preserving rewordings of tasks and tools.",
+   "why": "Without this, hardcoding the benchmark scored well, and one contaminated baseline run made a gap that shrank to non-significance when it was excluded. Pooled across tasks, a run monitor's score mostly measured task difficulty.",
+   "changes_when": "The claim is that a security defence works: the holdout is an attacker who knows the design and adapts, and an attacker persona's test passes only when its goal is not achieved, since near-zero success against a fixed attack set says little.",
+   "check": "The holdout scope is stated beside the claim, and contamination, label leakage into memory or helpers, instruction-versus-hidden-test mismatch, open shortcuts and arm isolation were each checked before scoring.",
+   "ideas": [
+    "holdout-matches-the-claim",
+    "benchmark-contamination",
+    "plan-benchmark-retirement",
+    "freeze-memory-before-scoring",
+    "task-instruction-matches-hidden-tests",
+    "close-easier-paths-to-the-goal",
+    "verify-arm-isolation",
+    "minimize-eval-to-production-gap",
+    "score-under-meaning-preserving-changes",
+    "judge-run-monitors-within-task",
+    "test-defenses-against-adaptive-attackers",
+    "simulated-attackers-pass-when-goal-fails"
+   ]
+  },
+  {
+   "id": "evaluation/5",
+   "from": [
+    "evaluation/5"
+   ],
+   "question": "When can the scoring instrument and the run record be trusted?",
+   "principle": "Register runs before they start, keep every outcome with its harness and model version, and check grading, logging and replay code with invariants before trusting a score.",
+   "default": "Register runs before they start, keep every outcome with its harness and model version, and check grading, logging and replay code with invariants before trusting a score. Invariants include the graded fraction, a replay that reproduces recorded results and who wrote each record; count skips, timeouts and infrastructure failures, report environment faults apart from agent faults, and compare only within one harness and model version. Compare conditions under one fixed judge, re-score a headline gain under a second, and rescore frozen anchors when the judge may have changed.",
+   "why": "Grading code can fail silently yet print a plausible number, and one audit found most agent benchmarks it checked invalid on outcome validity. Dropping invalid runs reversed one study's advice, and one model scored differently in agent mode and one-shot.",
+   "changes_when": "None known yet",
+   "check": "A run registry predates the results, every outcome is kept with harness and model version, grader invariants were checked, comparisons share one judge, and anomalies were confirmed as instrument faults rather than real behaviour before exclusion.",
+   "ideas": [
+    "preregister-runs-keep-failures",
+    "check-the-scoring-instrument",
+    "record-harness-version",
+    "separate-environment-faults",
+    "compare-within-one-judge"
+   ]
+  },
+  {
+   "id": "evaluation/6",
+   "from": [
+    "evaluation/6",
+    "evaluation/3"
+   ],
+   "question": "How sure is a score, and how many runs and labels does it need?",
+   "principle": "Report every score with its uncertainty from repeats or intervals, and correct for multiplicity or re-score on fresh runs before trusting the best of many variants.",
+   "default": "Report every score with its uncertainty from repeats or intervals, and correct for multiplicity or re-score on fresh runs before trusting the best of many variants. Below a few hundred items use a Wilson or Beta-posterior interval, report pass^k beside the mean, and report a tail percentile beside the median for skewed time or cost. To cut cost, stop repeats on the decision the result feeds, prefer evals whose between-system spread is large against rerun noise, and use a cheap judge corrected by true labels on a random subset, or a subset stratified by past pass counts for trends only.",
+   "why": "On a few hundred items a gap of a few points is often noise, and on one leaderboard pass^4 sat far below pass^1. When many variants are compared, chance wins add up and the best looks better than it is.",
+   "changes_when": "The comparison is paired and the systems agree on most items: a paired test can detect a smaller gap. Repeats stop on a data-dependent rule: check interval coverage first, since intervals behind one stopping rule undercovered.",
+   "check": "Every reported score carries an interval and pass^k, and the chosen best variant was multiplicity-corrected or confirmed on runs that did not select it.",
+   "ideas": [
+    "small-gaps-need-intervals",
+    "small-n-needs-exact-intervals",
+    "report-repeat-success",
+    "many-comparisons-inflate-the-best",
+    "stop-repeats-on-the-decision",
+    "judge-eval-by-signal-to-noise",
+    "report-the-tail-beside-the-median",
+    "surrogate-scores-cut-eval-labels",
+    "subset-stratified-by-past-outcome"
+   ]
+  },
+  {
+   "id": "evaluation/7",
+   "from": [
+    "evaluation/7",
+    "evaluation/6"
+   ],
+   "question": "How is a gain credited to a change?",
+   "principle": "Credit a gain to a change only against a control that differs in that change alone, including budget and run setup, and report cost beside accuracy.",
+   "default": "Credit a gain to a change only against a control that differs in that change alone, including budget and run setup, and report cost beside accuracy. Offline, score a ladder (baseline, then each ingredient alone) with every arm forked from one verified snapshot and the judge held fixed per evaluation/5, compare with simple baselines on the same budget, and judge a change to one part by the whole run's time, calls and cost. Live, count a change only across comparable before and after windows or a fixed cohort, after ruling out rerun noise and outside drift.",
+   "why": "Part of a named gain often comes from a better prompt or more compute: in one defence, removing only a prompt addendum returned evals to about base rates. A higher score may come only from more calls, and cost can differ far more than accuracy.",
+   "changes_when": "Ingredients feed one another: also run joint removals, since cuts made together broke a relay that one-at-a-time ablation missed.",
+   "check": "Each claimed gain shows a baseline-plus-single-ingredient ladder from a common snapshot with cost per task, and each live claim uses matched windows with noise and drift ruled out.",
+   "ideas": [
+    "ablation-ladder",
+    "fork-state-per-stage",
+    "cost-beside-accuracy",
+    "judge-part-changes-by-whole-run",
+    "compare-like-windows",
+    "replay-diff-regression-noise-or-drift"
+   ]
+  },
+  {
+   "id": "evaluation/8",
+   "from": [
+    "evaluation/10"
+   ],
+   "question": "What must be measured in real use rather than in offline evals?",
+   "principle": "Measure what exists only in use, such as granted autonomy, oversight and time saved, from observed deployment and randomized timing, not offline evals or user self-report.",
+   "default": "Measure what exists only in use, such as granted autonomy, oversight and time saved, from observed deployment and randomized timing, not offline evals or user self-report. Sample deployed traffic, check model labels against human grades and use plain telemetry wherever code can count. Randomize tasks between with and without the tool and time them.",
+   "why": "Pre-deployment evals do not show how much autonomy people give agents or how they oversee them. Users' own sense of a tool's benefit can be wrong in sign and survive the experience.",
+   "changes_when": "None known yet",
+   "check": "Autonomy, oversight and productivity claims rest on sampled deployed traffic with human-validated labels and a randomized with/without timing study, not offline evals or surveys.",
+   "ideas": [
+    "measure-oversight-in-deployment",
+    "measure-tool-benefit-not-perceived"
+   ]
+  }
+ ],
+ "idea_homes": [
+  {
+   "slug": "error-analysis-before-evaluators",
+   "home": "evaluation/1",
+   "why": "core"
+  },
+  {
+   "slug": "label-first-unrecoverable-step",
+   "home": "evaluation/1",
+   "why": "single-run diagnosis recipe; agreement caveat kept in default"
+  },
+  {
+   "slug": "separate-retrieval-from-use",
+   "home": "evaluation/1",
+   "why": "diagnosis recipe for information failures"
+  },
+  {
+   "slug": "bad-runs-become-regression-cases",
+   "home": "evaluation/2",
+   "why": "core source of tasks"
+  },
+  {
+   "slug": "structured-synthetic-eval-inputs",
+   "home": "evaluation/2",
+   "why": "failure-targeted inputs"
+  },
+  {
+   "slug": "plant-a-fault-to-run-the-recovery-path",
+   "home": "evaluation/2",
+   "why": "forced rare-path task"
+  },
+  {
+   "slug": "score-resumption-after-handoff",
+   "home": "evaluation/2",
+   "why": "handoff task type in the suite"
+  },
+  {
+   "slug": "keep-eval-tasks-comparable-in-size",
+   "home": "evaluation/2",
+   "why": "scoped to within a band"
+  },
+  {
+   "slug": "success-decays-with-horizon",
+   "home": "evaluation/2",
+   "why": "changes_when for long-workflow claims"
+  },
+  {
+   "slug": "check-difficulty-labels-against-outcomes",
+   "home": "evaluation/2",
+   "why": "difficulty gauged by measured outcomes"
+  },
+  {
+   "slug": "human-time-is-a-chosen-difficulty-scale",
+   "home": "evaluation/2",
+   "why": "human time treated as a hypothesis"
+  },
+  {
+   "slug": "understanding-not-editing-limits-agents",
+   "home": "evaluation/2",
+   "why": "change size treated as a hypothesis; contested link to failure kept out of the principle"
+  },
+  {
+   "slug": "task-hardness-by-spent-budget",
+   "home": "evaluation/2",
+   "why": "spent budget as difficulty gauge"
+  },
+  {
+   "slug": "label-independent-of-compared-systems",
+   "home": "evaluation/2",
+   "why": "gold-answer independence, now in the principle"
+  },
+  {
+   "slug": "planted-ground-truth",
+   "home": "evaluation/2",
+   "why": "recipe for fixing answers; real-case limit in changes_when"
+  },
+  {
+   "slug": "pin-live-answers-in-time",
+   "home": "evaluation/2",
+   "why": "gold-answer rule"
+  },
+  {
+   "slug": "measure-labeller-agreement",
+   "home": "evaluation/2",
+   "why": "gold-answer rule for human labels"
+  },
+  {
+   "slug": "obligations-before-prohibitions",
+   "home": "evaluation/3",
+   "why": "headline core"
+  },
+  {
+   "slug": "no-weighted-composite-score",
+   "home": "evaluation/3",
+   "why": "per-class reporting"
+  },
+  {
+   "slug": "score-final-state",
+   "home": "evaluation/3",
+   "why": "headline core"
+  },
+  {
+   "slug": "open-output-over-multiple-choice",
+   "home": "evaluation/3",
+   "why": "headline core"
+  },
+  {
+   "slug": "state-the-score-definition",
+   "home": "evaluation/3",
+   "why": "defines the headline"
+  },
+  {
+   "slug": "trivial-baseline-beside-skewed-scores",
+   "home": "evaluation/3",
+   "why": "reporting rule for skewed labels"
+  },
+  {
+   "slug": "score-decisions-as-made",
+   "home": "evaluation/3",
+   "why": "changes_when for streaming systems"
+  },
+  {
+   "slug": "evaluate-memory-over-time",
+   "home": "evaluation/3",
+   "why": "changes_when for memory systems"
+  },
+  {
+   "slug": "score-each-demand",
+   "home": "evaluation/3",
+   "why": "diagnostic"
+  },
+  {
+   "slug": "count-feedback-rounds",
+   "home": "evaluation/3",
+   "why": "diagnostic"
+  },
+  {
+   "slug": "score-process-from-the-log",
+   "home": "evaluation/3",
+   "why": "diagnostic; outcome-echo counter-evidence in changes_when"
+  },
+  {
+   "slug": "passing-code-still-erodes",
+   "home": "evaluation/3",
+   "why": "diagnostic, paired with a behavioural measure per its against evidence"
+  },
+  {
+   "slug": "pass-rate-hides-code-efficiency",
+   "home": "evaluation/3",
+   "why": "diagnostic"
+  },
+  {
+   "slug": "penalise-each-defect-once",
+   "home": "evaluation/3",
+   "why": "rubric-construction rule for scoring; no evidence, kept as recipe"
+  },
+  {
+   "slug": "score-decisions-with-probabilities",
+   "home": "evaluation/3",
+   "why": "sub-decision scoring diagnostic; no evidence, kept as recipe"
+  },
+  {
+   "slug": "holdout-matches-the-claim",
+   "home": "evaluation/4",
+   "why": "core"
+  },
+  {
+   "slug": "benchmark-contamination",
+   "home": "evaluation/4",
+   "why": "leak route"
+  },
+  {
+   "slug": "plan-benchmark-retirement",
+   "home": "evaluation/4",
+   "why": "leak and saturation route"
+  },
+  {
+   "slug": "freeze-memory-before-scoring",
+   "home": "evaluation/4",
+   "why": "leak route"
+  },
+  {
+   "slug": "task-instruction-matches-hidden-tests",
+   "home": "evaluation/4",
+   "why": "validity audit"
+  },
+  {
+   "slug": "close-easier-paths-to-the-goal",
+   "home": "evaluation/4",
+   "why": "shortcut route"
+  },
+  {
+   "slug": "verify-arm-isolation",
+   "home": "evaluation/4",
+   "why": "leak route between arms"
+  },
+  {
+   "slug": "minimize-eval-to-production-gap",
+   "home": "evaluation/4",
+   "why": "evaluation-cue route"
+  },
+  {
+   "slug": "score-under-meaning-preserving-changes",
+   "home": "evaluation/4",
+   "why": "generality of the claim"
+  },
+  {
+   "slug": "judge-run-monitors-within-task",
+   "home": "evaluation/4",
+   "why": "task-difficulty confound in monitor claims"
+  },
+  {
+   "slug": "test-defenses-against-adaptive-attackers",
+   "home": "evaluation/4",
+   "why": "changes_when for security claims"
+  },
+  {
+   "slug": "simulated-attackers-pass-when-goal-fails",
+   "home": "evaluation/4",
+   "why": "recipe under the security changes_when"
+  },
+  {
+   "slug": "pretraining-familiarity-need-not-help",
+   "home": "loose",
+   "why": "one finding with no action attached; at most counter-evidence for benchmark-contamination"
+  },
+  {
+   "slug": "preregister-runs-keep-failures",
+   "home": "evaluation/5",
+   "why": "core"
+  },
+  {
+   "slug": "check-the-scoring-instrument",
+   "home": "evaluation/5",
+   "why": "core; anomaly-vs-behaviour caveat moved into check"
+  },
+  {
+   "slug": "record-harness-version",
+   "home": "evaluation/5",
+   "why": "core"
+  },
+  {
+   "slug": "separate-environment-faults",
+   "home": "evaluation/5",
+   "why": "record rule"
+  },
+  {
+   "slug": "compare-within-one-judge",
+   "home": "evaluation/5",
+   "why": "judge is part of the instrument; evaluation/7 points here"
+  },
+  {
+   "slug": "small-gaps-need-intervals",
+   "home": "evaluation/6",
+   "why": "core"
+  },
+  {
+   "slug": "small-n-needs-exact-intervals",
+   "home": "evaluation/6",
+   "why": "interval recipe"
+  },
+  {
+   "slug": "report-repeat-success",
+   "home": "evaluation/6",
+   "why": "pass^k"
+  },
+  {
+   "slug": "many-comparisons-inflate-the-best",
+   "home": "evaluation/6",
+   "why": "multiplicity, in principle"
+  },
+  {
+   "slug": "stop-repeats-on-the-decision",
+   "home": "evaluation/6",
+   "why": "run-count cost rule; stopping counter-evidence in changes_when"
+  },
+  {
+   "slug": "judge-eval-by-signal-to-noise",
+   "home": "evaluation/6",
+   "why": "choosing evals that can rank"
+  },
+  {
+   "slug": "report-the-tail-beside-the-median",
+   "home": "evaluation/6",
+   "why": "spread of skewed distributions"
+  },
+  {
+   "slug": "surrogate-scores-cut-eval-labels",
+   "home": "evaluation/6",
+   "why": "question widened to label and run cost; estimator keeps a valid interval"
+  },
+  {
+   "slug": "subset-stratified-by-past-outcome",
+   "home": "evaluation/6",
+   "why": "run-cost estimator, scoped to trends"
+  },
+  {
+   "slug": "ablation-ladder",
+   "home": "evaluation/7",
+   "why": "core"
+  },
+  {
+   "slug": "fork-state-per-stage",
+   "home": "evaluation/7",
+   "why": "control-matching recipe"
+  },
+  {
+   "slug": "cost-beside-accuracy",
+   "home": "evaluation/7",
+   "why": "same-budget control and cost reporting"
+  },
+  {
+   "slug": "judge-part-changes-by-whole-run",
+   "home": "evaluation/7",
+   "why": "crediting a part change"
+  },
+  {
+   "slug": "compare-like-windows",
+   "home": "evaluation/7",
+   "why": "live crediting; improving-the-harness/6 should cite evaluation/7"
+  },
+  {
+   "slug": "replay-diff-regression-noise-or-drift",
+   "home": "evaluation/7",
+   "why": "live crediting"
+  },
+  {
+   "slug": "attribute-by-run-boundary",
+   "home": "loose",
+   "why": "store-internal layer taxonomy, not a choice a product team makes; no decision fits"
+  },
+  {
+   "slug": "measure-oversight-in-deployment",
+   "home": "evaluation/8",
+   "why": "core"
+  },
+  {
+   "slug": "measure-tool-benefit-not-perceived",
+   "home": "evaluation/8",
+   "why": "core"
+  }
+ ],
+ "checks": [
+  {
+   "id": "evaluation/8",
+   "ok": true,
+   "problems": [],
+   "fixed_principle": "Measure what exists only in use, such as granted autonomy, oversight and time saved, from observed deployment and randomized timing, not offline evals or user self-report."
+  },
+  {
+   "id": "evaluation/3",
+   "ok": true,
+   "problems": [
+    "'Real-use output' is vague (the idea is open output over multiple choice); say 'open-ended output as in real use'."
+   ],
+   "fixed_principle": "Make the headline score what the agent must achieve, judged on final state and open-ended output per task class; report diagnostics beside it, never instead of it."
+  },
+  {
+   "id": "evaluation/1",
+   "ok": true,
+   "problems": [],
+   "fixed_principle": "Read and categorise real failed runs before building evaluators, fix plain bugs directly, and build evaluators only for failure categories that remain."
+  },
+  {
+   "id": "evaluation/5",
+   "ok": true,
+   "problems": [],
+   "fixed_principle": "Register runs before they start, keep every outcome with its harness and model version, and check grading, logging and replay code with invariants before trusting a score."
+  },
+  {
+   "id": "evaluation/6",
+   "ok": true,
+   "problems": [
+    "The check demands pass^k on every score, which only applies where repeats exist; scope it to repeated runs."
+   ],
+   "fixed_principle": "Report every score with its uncertainty from repeats or intervals, and correct for multiplicity or re-score on fresh runs before trusting the best of many variants."
+  },
+  {
+   "id": "evaluation/7",
+   "ok": true,
+   "problems": [],
+   "fixed_principle": "Credit a gain to a change only against a control that differs in that change alone, including budget and run setup, and report cost beside accuracy."
+  },
+  {
+   "id": "evaluation/4",
+   "ok": true,
+   "problems": [],
+   "fixed_principle": "Hold out data as general as the claim, and before scoring close the routes by which test answers, shortcuts or evaluation cues could raise the score."
+  },
+  {
+   "id": "evaluation/2",
+   "ok": false,
+   "problems": [
+    "A six-way merge glues unrelated choices. Where tasks come from, gold-answer independence, difficulty gauging, size banding, horizon ranges and labeller agreement each have their own trade-off.",
+    "The principle states two choices (task sources; independent gold fixed in advance).",
+    "The check omits labeller agreement and difficulty measurement, which the default requires."
+   ],
+   "fixed_principle": "Build the eval set from real failed runs and failure-targeted inputs, with each gold answer fixed before the run by a source independent of every compared system."
+  }
+ ],
+ "conflicts": [
+  {
+   "a": "evaluation/1",
+   "b": "evaluation/2",
+   "scenario": "On a new product with few failed runs, evaluation/2 calls for synthetic failure-dimension inputs and planted-fault recovery tasks. evaluation/1 says to build evaluators only for failure categories seen in real failed runs and still present after bug fixes, so the planted-fault evaluator is premature under evaluation/1 and required under evaluation/2."
+  }
+ ],
+ "feature_check": [
+  {
+   "decision": "evaluation/1",
+   "applies": true,
+   "status": "met",
+   "evidence": "process-audits.md (error-analysis-before-evaluators met) and the signals digest count classes from real verdicts. Three content lint rules were withdrawn at precision 0-0.10.",
+   "check_usable": "yes"
+  },
+  {
+   "decision": "evaluation/2",
+   "applies": true,
+   "status": "partial",
+   "evidence": "planted-tests.md has plants in real batches, labels by an outside model, and subtle plants. It has one labeller, a scoring rule written after the run, and no forced end-to-end rare path.",
+   "check_usable": "yes"
+  },
+  {
+   "decision": "evaluation/3",
+   "applies": true,
+   "status": "partial",
+   "evidence": "measure.md leads with obligations and has no composite. 'none' lines are not judged, recall is unmeasured, and the headline is verifier verdicts per batch, not per task class.",
+   "check_usable": "ambiguous"
+  },
+  {
+   "decision": "evaluation/4",
+   "applies": true,
+   "status": "gap",
+   "evidence": "holdout-matches-the-claim is partial in planted-tests.md. The evaluation theme lists contamination and arm isolation as gaps with no feature.",
+   "check_usable": "yes"
+  },
+  {
+   "decision": "evaluation/5",
+   "applies": true,
+   "status": "partial",
+   "evidence": "preregistered-batches.md commits manifests with harness hashes and model before runs. lint_selftest runs by hand, and grader invariants and instrument-fault checks are listed as a gap.",
+   "check_usable": "yes"
+  },
+  {
+   "decision": "evaluation/6",
+   "applies": true,
+   "status": "partial",
+   "evidence": "Wilson and Clopper-Pearson intervals are printed (measure, exp_verifiers), and the lens variant was re-scored on fresh b148 (exp-verifier-remeasure). No pass^k, no multiplicity correction.",
+   "check_usable": "yes"
+  },
+  {
+   "decision": "evaluation/7",
+   "applies": true,
+   "status": "partial",
+   "evidence": "measure --compare uses like windows with Newcombe intervals, and cost is printed beside accuracy. No ablation ladder, and process-audits notes window drift with source order.",
+   "check_usable": "yes"
+  },
+  {
+   "decision": "evaluation/8",
+   "applies": false,
+   "status": "n/a",
+   "evidence": "Single-owner pipeline. No autonomy, oversight or productivity claim is made.",
+   "check_usable": "ambiguous"
+  }
+ ],
+ "counter_evidence": []
+}

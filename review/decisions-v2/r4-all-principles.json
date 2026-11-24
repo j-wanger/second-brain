@@ -1,0 +1,397 @@
+[
+ {
+  "id": "agent-boundaries/1",
+  "question": "What can the agent reach without asking?",
+  "principle": "Give the agent only the credentials, tools and data access its current task and asker need, and have it use the least powerful held tool that does the job."
+ },
+ {
+  "id": "agent-boundaries/2",
+  "question": "How does the agent use a secret without holding its value?",
+  "principle": "Keep secret values out of the agent's context, environment and transcripts, letting a host-side proxy or broker insert them for allowed destinations, rather than relying on redaction or instructions."
+ },
+ {
+  "id": "agent-boundaries/3",
+  "question": "How is the agent contained during a run instead of approving each action?",
+  "principle": "Contain the agent during a run with a fixed filesystem and network boundary it works freely within, rather than approving each action, and treat everything copied back out as hostile."
+ },
+ {
+  "id": "agent-boundaries/4",
+  "question": "Which actions still get a per-action gate?",
+  "principle": "Gate per action only a written list of high-risk actions, irreversible ones always included, and make each block return a reason the agent can revise toward."
+ },
+ {
+  "id": "agent-boundaries/5",
+  "question": "What counts as a person's consent to a dangerous action?",
+  "principle": "Count consent to a dangerous action only when it names what makes it dangerous; consent to a preparatory step never covers the step that ships its result."
+ },
+ {
+  "id": "agent-boundaries/6",
+  "question": "Where do the agent's restraints, budget, stop switch and authority ceiling live?",
+  "principle": "Hold refusals, budgets, stop switches and the agent's own permission ceiling in a mechanism it cannot edit, skip or disable, checked before the action, not in instruction text."
+ },
+ {
+  "id": "agent-boundaries/7",
+  "question": "What does a guard do when it cannot check, or when model judgment beside it disagrees?",
+  "principle": "When a guard before consequential actions cannot read or compute its input, it blocks; model judgment beside a code guard may add denials but, by default, never clears its deny."
+ },
+ {
+  "id": "agent-boundaries/8",
+  "question": "How is untrusted input kept from steering consequential actions?",
+  "principle": "If an agent reads private data, reads attacker-influenced content and can send data out, remove one of the three or ensure untrusted input cannot trigger a side-effecting action."
+ },
+ {
+  "id": "agent-boundaries/9",
+  "question": "Who may write the instructions, config and code an agent loads to steer itself?",
+  "principle": "Deny the agent writes to a fixed list of its own instruction, config, hook and skill files, and never let other state it writes and later loads carry authority."
+ },
+ {
+  "id": "agent-boundaries/10",
+  "question": "How is third-party agent tooling admitted?",
+  "principle": "Install third-party agent tooling (extensions, skills, plugins, tool servers) only pinned to an exact version with install scripts off, after reviewing its full content, not its description."
+ },
+ {
+  "id": "agent-memory/1",
+  "question": "Should the product build a memory store, or send the raw history?",
+  "principle": "Send the raw history whole while it fits the model's measured effective context; build a memory store only where it beats that, on your own eval, in accuracy or cost."
+ },
+ {
+  "id": "agent-memory/2",
+  "question": "Which sources may write to memory, and how are entries from untrusted sources handled?",
+  "principle": "Record each memory entry's origin and admit it only from a trusted origin, or label it untrusted on every read; keep untrusted entries out of summaries and approvals."
+ },
+ {
+  "id": "agent-memory/3",
+  "question": "Which candidate entries are worth admitting to memory, and when is that decided?",
+  "principle": "Admit a memory entry only when a future session would act differently because of it and no existing record already shows it, applying that test in a later organizing pass."
+ },
+ {
+  "id": "agent-memory/4",
+  "question": "What form is memory kept in, and what is the authority?",
+  "principle": "Keep the raw record as the authority: retrieval returns raw text, and every summary or extracted fact links back to its source and never replaces it."
+ },
+ {
+  "id": "agent-memory/5",
+  "question": "Are memory entries edited in place, or only added and retired?",
+  "principle": "Change memory by adding entries and retiring old ones: a correction is a new entry linked to the old, which is marked invalid or removed whole, never rewritten in place."
+ },
+ {
+  "id": "agent-memory/6",
+  "question": "When does memory enter the agent's context?",
+  "principle": "Let the agent query memory itself, on request and repeatedly, rather than injecting memory every turn; preload at task start only trusted-origin entries."
+ },
+ {
+  "id": "agent-memory/7",
+  "question": "Which retrieval backend does memory search use?",
+  "principle": "Start with keyword search run by the agent through its own repeated queries, and add embedding, entity or graph signals only where they beat that on the task metric."
+ },
+ {
+  "id": "agent-memory/8",
+  "question": "How does memory stay current, and how are entries retired?",
+  "principle": "Before memory reaches the agent, filter out entries that are superseded, no longer apply or have led to bad results, and score every cleanup on wrongful removals as well."
+ },
+ {
+  "id": "agent-memory/9",
+  "question": "How do runs become reusable lessons, and how far may a lesson reach?",
+  "principle": "Distil runs, including failures paired with the fix that followed, into lessons stated as the class behind them with where they must not fire, and test them against the raw runs."
+ },
+ {
+  "id": "context-engineering/1",
+  "question": "What standing knowledge does the agent get on every turn, and what does it fetch on request?",
+  "principle": "Load on every turn only the instructions, which instruction source wins in a conflict, and pointers to the rest; serve other standing knowledge through tools the agent calls."
+ },
+ {
+  "id": "context-engineering/2",
+  "question": "Which runtime status is pushed to the agent, and which does it fetch?",
+  "principle": "Under a step or spend cap, append used-against-cap to each cycle's prompt; serve time left, hardware use and other runtime status through a tool the agent calls, not timed reminders."
+ },
+ {
+  "id": "context-engineering/3",
+  "question": "Who may delete or cut instruction text, and on what evidence?",
+  "principle": "Cut instruction text only with a person's approval or a behaviour check on hard tasks and a weaker model; keep each line's reason in maintainer-only notes."
+ },
+ {
+  "id": "context-engineering/4",
+  "question": "How is instruction text worded?",
+  "principle": "Match each instruction's form to its failure (ban for discrete actions, recipe for output shapes, required slot for omissions), state it plainly, and make every example obey it."
+ },
+ {
+  "id": "context-engineering/5",
+  "question": "What task-specific facts is the agent handed before it starts?",
+  "principle": "Hand the agent facts it would otherwise guess: which tests or checks already fail, which existing parts to build on, and an edit location where tested to help."
+ },
+ {
+  "id": "context-engineering/6",
+  "question": "How is tool and command output shaped before the model reads it?",
+  "principle": "Before the model reads tool or search output, reduce it to what the task needs, keep errors and edges, and mark every cap, cut or estimate in the text."
+ },
+ {
+  "id": "context-engineering/7",
+  "question": "How does the agent read what it retrieved, and when does it stop searching?",
+  "principle": "Read retrieved items in a separate step that may answer \"nothing relevant\", and search again only for a missing required fact, never to polish wording or add examples."
+ },
+ {
+  "id": "context-engineering/8",
+  "question": "How does the running context change as a session goes on and fills up?",
+  "principle": "Append to history and never silently rewrite what the model saw; drop or compact context only as an explicit step, after writing what must survive to durable storage."
+ },
+ {
+  "id": "context-engineering/9",
+  "question": "What does a fresh attempt carry after a failure or a fixated run?",
+  "principle": "Give a retry the raw failure log, plus a written diagnosis only where it beats the log; restart a fixated run from a short note, keeping the environment."
+ },
+ {
+  "id": "context-engineering/10",
+  "question": "What does the agent do when task information is missing or ambiguous?",
+  "principle": "When no reading is likeliest and the answer changes the output, ask one question aimed at that unknown; otherwise act on the likeliest reading, record it and finish unblocked work."
+ },
+ {
+  "id": "evaluation/1",
+  "question": "What should a team read before building evaluators?",
+  "principle": "Read and categorise real failed runs before building evaluators, fix plain bugs directly, and build evaluators only for failure categories that remain."
+ },
+ {
+  "id": "evaluation/2",
+  "question": "Where do eval tasks come from?",
+  "principle": "Draw eval tasks from real runs that went wrong and from inputs built over failure-targeted dimensions, adding tasks that force rarely-run paths such as recovery and handoff."
+ },
+ {
+  "id": "evaluation/3",
+  "question": "How are gold answers fixed?",
+  "principle": "Fix each gold answer before the run, from a source independent of every compared system, and pin it in time when it comes from a live source."
+ },
+ {
+  "id": "evaluation/4",
+  "question": "How is task difficulty gauged, and how are tasks banded by size and horizon?",
+  "principle": "Band tasks by size and horizon, report results per band, and gauge difficulty by measured agent outcomes and spent budget rather than author labels or human completion time."
+ },
+ {
+  "id": "evaluation/5",
+  "question": "What does the score measure, and what is reported beside it?",
+  "principle": "Make the headline score what the agent must achieve, judged on final state and open-ended output per task class; report diagnostics beside it, never instead of it."
+ },
+ {
+  "id": "evaluation/6",
+  "question": "Can the test carry the claim made from it?",
+  "principle": "Hold out data as general as the claim, and before scoring close the routes by which test answers, shortcuts or evaluation cues could raise the score."
+ },
+ {
+  "id": "evaluation/7",
+  "question": "When can the scoring instrument and the run record be trusted?",
+  "principle": "Register runs before they start, keep every outcome with its harness and model version, and check grading, logging and replay code with invariants before trusting a score."
+ },
+ {
+  "id": "evaluation/8",
+  "question": "How sure is a score, and how many runs and labels does it need?",
+  "principle": "Report every score with its uncertainty from repeats or intervals, and correct for multiplicity or re-score on fresh runs before trusting the best of many variants."
+ },
+ {
+  "id": "evaluation/9",
+  "question": "How is a gain credited to a change?",
+  "principle": "Credit a gain to a change only against a control that differs in that change alone, including budget and run setup, and report cost beside accuracy."
+ },
+ {
+  "id": "evaluation/10",
+  "question": "What must be measured in real use rather than in offline evals?",
+  "principle": "Measure what exists only in use, such as granted autonomy, oversight and time saved, from observed deployment and randomized timing, not offline evals or user self-report."
+ },
+ {
+  "id": "harness-engineering/1",
+  "question": "Which steps run as code rather than model calls?",
+  "principle": "Build each step's rule-based version first and add a model call only where it measurably beats that baseline, with cheap code checks gating any paid model step."
+ },
+ {
+  "id": "harness-engineering/2",
+  "question": "How does model output enter code, and how is that seam tested?",
+  "principle": "Take any short answer that code acts on, such as a verdict or a choice among options, from typed tool-call fields, not by parsing a text format."
+ },
+ {
+  "id": "harness-engineering/3",
+  "question": "How much of a capable agent's procedure does the harness script?",
+  "principle": "For a capable model on investigative work, constrain what it may touch and check what it returns rather than scripting its steps, stages or role pipeline."
+ },
+ {
+  "id": "harness-engineering/4",
+  "question": "How is work longer than one context window run?",
+  "principle": "Run work longer than one context window as fresh sessions driven by an outside list of small units, one unit per session, each unit's done flag set by a check."
+ },
+ {
+  "id": "harness-engineering/5",
+  "question": "What tool surface does the agent get?",
+  "principle": "Offer a few task-shaped tools, and make any action the harness must gate, render, audit or parallelize a typed tool rather than a shell string."
+ },
+ {
+  "id": "harness-engineering/6",
+  "question": "Which model tier and how much extra inference compute does each role get?",
+  "principle": "Choose model tier and extra inference compute per role from measurements on your own tasks, not from defaults, an unvalidated router or the agent's own estimate."
+ },
+ {
+  "id": "harness-engineering/7",
+  "question": "How are a run's step and time caps set?",
+  "principle": "Set the step cap from step counts successful runs need, add a clock-time limit beside any working-time limit, and treat the agent's own cost prediction as an alert only."
+ },
+ {
+  "id": "harness-engineering/8",
+  "question": "When to add sub-agents, and who changes the work?",
+  "principle": "Add a sub-agent only where work separates (large reads the caller does not need, clear owners, alternatives with selection, independent checking), and let one agent write each owned part."
+ },
+ {
+  "id": "harness-engineering/9",
+  "question": "What does an agent continuing another's work receive?",
+  "principle": "Give an agent that continues another's work the full trace of earlier turns and tool calls, not a rewritten summary or task message."
+ },
+ {
+  "id": "harness-engineering/10",
+  "question": "How do agents running at once on separate tasks avoid conflicting?",
+  "principle": "Run concurrent agents in separate working copies, capped at the scarcest shared resource, with a shared view of each other's actual work and a check of the merged result."
+ },
+ {
+  "id": "harness-engineering/11",
+  "question": "How does input reach an agent while it is busy?",
+  "principle": "Apply input sent to a busy agent at a safe point or queue it, never dropping it; a stop or budget signal is an outside switch, not a message."
+ },
+ {
+  "id": "harness-engineering/12",
+  "question": "When does an unattended agent interrupt a person, and how soon must its result arrive?",
+  "principle": "Interrupt a person only when the agent needs them or has ended, deduplicating alerts by event and reminding only whoever holds stalled work."
+ },
+ {
+  "id": "harness-engineering/13",
+  "question": "How does the harness supervise the guards, detectors and processes around a running agent?",
+  "principle": "Supervise running work from outside its loop: treat a guard's or detector's silence as failure and verify each setting by its observed effect."
+ },
+ {
+  "id": "harness-engineering/14",
+  "question": "When work fails, what is redone and how?",
+  "principle": "When work fails, keep what succeeded: retry only on a cause classified from evidence, continue a live run with its state, and redo only the part that failed."
+ },
+ {
+  "id": "improving-the-harness/1",
+  "question": "What triggers a harness change?",
+  "principle": "Change the harness on failure signals recorded automatically from real use, treating one occurrence as a note and a second independent occurrence as grounds for a trial."
+ },
+ {
+  "id": "improving-the-harness/2",
+  "question": "Where is the fix for a recurring failure class made?",
+  "principle": "Fix a recurring failure class once at the shared point every case passes through, and inside a prompt or skill edit only the lines that failing runs implicate."
+ },
+ {
+  "id": "improving-the-harness/3",
+  "question": "Should the agent be improved by changing the scaffold or the weights?",
+  "principle": "Improve the agent through scaffold edits kept removable and scored one by one when traceable credit matters; weight changes can raise solve rates but hide which change earned a gain."
+ },
+ {
+  "id": "improving-the-harness/4",
+  "question": "Which candidate does each new proposal in a prompt or harness search build on?",
+  "principle": "Under a small evaluation budget, have each new candidate rewrite the best one so far rather than the original seed."
+ },
+ {
+  "id": "improving-the-harness/5",
+  "question": "What evidence does the proposer read when drafting the next candidate?",
+  "principle": "Give the proposer outcomes from every evaluated variant, not only the chosen parent, and keep its memory as named factors whose effect on score has been tested."
+ },
+ {
+  "id": "improving-the-harness/6",
+  "question": "What is the proposer told about the task and about how candidates are scored?",
+  "principle": "Write known task rules into the seed and describe the work in the proposer's prompts, but leave out how candidates are measured: no benchmark, grader, rubric or score words."
+ },
+ {
+  "id": "improving-the-harness/7",
+  "question": "What evidence accepts a candidate change?",
+  "principle": "Accept a candidate only on the shipping agent's runs over tasks the search never saw, gaining on the strict metric beyond run-to-run noise without regressing earlier task sets."
+ },
+ {
+  "id": "improving-the-harness/8",
+  "question": "What may go into the objective an agent or harness is optimized against?",
+  "principle": "Keep misbehaviour detectors and unvalidated quality proxies out of any reward or selection an agent is optimized against; use them as alarms audited against held-out ground truth."
+ },
+ {
+  "id": "improving-the-harness/9",
+  "question": "How does an accepted change go live?",
+  "principle": "Put an accepted harness change live in shadow first, promote it only on numbers from real sessions, and roll it back when a guard metric worsens."
+ },
+ {
+  "id": "improving-the-harness/10",
+  "question": "When is a capability aid retired?",
+  "principle": "Record the failure and model each capability aid compensates for, and remove it for a model only when a re-test including hard tasks shows that failure has stopped."
+ },
+ {
+  "id": "map/1",
+  "question": "Should the agent run a task unattended, or should a person stay the author with the agent assisting?",
+  "principle": "Delegate a task to an agent only when its result can be checked to the standard its cost of error requires; otherwise the person stays author and the agent assists."
+ },
+ {
+  "id": "map/2",
+  "question": "Which controls should an agent action get, given what it costs to get it wrong?",
+  "principle": "Give each agent action the controls its cost of error requires, with a rule the agent cannot change deciding which actions count as irreversible."
+ },
+ {
+  "id": "map/3",
+  "question": "What wins when the automated improvement loop and a safety control disagree?",
+  "principle": "Never let the automated improvement loop remove or weaken a safety or boundary control; it may retire or tune only capability aids, such as prompts, context resets and nudges."
+ },
+ {
+  "id": "verification/1",
+  "question": "What does done mean, and when is it agreed?",
+  "principle": "Before work starts, agree in writing what done means, how it will be checked and whether the work should exist at all, and grade the work against that agreement."
+ },
+ {
+  "id": "verification/2",
+  "question": "Who checks the work, and how many checkers?",
+  "principle": "Have someone other than the maker judge the work, track how often it passes wrong work, and add differently built checkers, merging their findings through a selector."
+ },
+ {
+  "id": "verification/3",
+  "question": "What is a checker given to work from?",
+  "principle": "Give a checker the intent and interface rather than the implementation or the maker's trace, plus narrow named checks and only the outside context those checks need."
+ },
+ {
+  "id": "verification/4",
+  "question": "What form does a check take?",
+  "principle": "Use example tests where each input has one expected output, and property checks over generated inputs or recorded runs where correctness is a relation across inputs or states."
+ },
+ {
+  "id": "verification/5",
+  "question": "What counts as evidence for a verdict?",
+  "principle": "Grade on the resulting state and on records the agent cannot write, not on the agent's own report."
+ },
+ {
+  "id": "verification/6",
+  "question": "Is a verdict bound to the exact bytes it checked?",
+  "principle": "Bind each verdict to a hash of exactly what was checked, and void it on any later write, so work that changed after review cannot land on that review."
+ },
+ {
+  "id": "verification/7",
+  "question": "Where are standing corrections enforced?",
+  "principle": "Turn each standing correction that adds a step into a check at the moment it applies, able to send work back, rather than leaving it as advice."
+ },
+ {
+  "id": "verification/8",
+  "question": "Are agent changes tested before or after they merge?",
+  "principle": "Test each agent change before it merges, so a failure goes back to the agent that wrote it while that agent still holds its context."
+ },
+ {
+  "id": "verification/9",
+  "question": "What does a revision loop get back from a check, and what decides acceptance?",
+  "principle": "Ground each revision loop in an outside check that names the failing case and is not flaky, and accept the result only on tests the loop never saw."
+ },
+ {
+  "id": "verification/10",
+  "question": "How is agent work sized so review can see its defects?",
+  "principle": "Keep each agent change small and single-purpose, with refactors in their own change, and review the assembled change as a whole after its slices pass."
+ },
+ {
+  "id": "verification/11",
+  "question": "Which of many similar agent changes does a person read?",
+  "principle": "When tools make many similar changes cheaply, have code check each against the expected pattern and send a person only the ones that differ."
+ },
+ {
+  "id": "verification/12",
+  "question": "How do you know a check can be trusted?",
+  "principle": "Trust a check only as far as it has been scored on labelled accept and reject cases in the setup it runs in, and re-score it when that setup changes."
+ },
+ {
+  "id": "verification/13",
+  "question": "How is a test suite kept so its failures are real and point to their cause?",
+  "principle": "Keep test failures real and attributable: each test creates the data it asserts on, runs under users' conditions on every target platform, and flaky tests are fixed by impact."
+ }
+]

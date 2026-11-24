@@ -1,0 +1,426 @@
+{
+ "decisions": [
+  {
+   "id": "agent-boundaries/1",
+   "from": [
+    "agent-boundaries/1",
+    "agent-boundaries/4"
+   ],
+   "question": "What can the agent reach without asking?",
+   "principle": "Give the agent only the credentials, tools and data access its current task and asker need, and keep secret values out of its context rather than redacting them.",
+   "default": "Give the agent only the credentials, tools and data access its current task and asker need, and keep secret values out of its context rather than redacting them. Strip inherited agent sockets, stored logins and permission-granting env overrides from child processes, offer each task only the tools it needs, and have a multi-user agent read and search with the asking person's access. A host proxy swapping in a secret for allowed hosts stops the agent reading the key, not using it in-session or an upstream echoing it back; any intermediary seeing plaintext model traffic sits inside the trust boundary.",
+   "why": "A private value in context surfaced in commit metadata and request headers with no attacker, seeded redaction still leaked most labelled value types, and one agent-wide credential lets memory and search return one person's records to another. An inherited socket or stored login lets a child process act as the user with no value in view.",
+   "changes_when": "The task requires the agent itself to compose a request containing the secret and no host-side substitution fits: the value is then in reach, so remove its outbound channel or its untrusted input instead (agent-boundaries/6).",
+   "check": "Inventory what a spawned agent process can reach (credentials, sockets, logins, env vars, tools, data scopes): each is task-justified and no secret value appears in its context or transcripts.",
+   "ideas": [
+    "agent-inherits-ambient-capabilities",
+    "keep-private-values-out-of-context",
+    "model-traffic-intermediary-is-a-party",
+    "agent-reads-with-askers-access",
+    "least-privilege-covers-use"
+   ]
+  },
+  {
+   "id": "agent-boundaries/2",
+   "from": [
+    "agent-boundaries/3",
+    "agent-boundaries/7"
+   ],
+   "question": "How is the agent contained during a run instead of approving each action?",
+   "principle": "Inside a run, contain the agent with a fixed filesystem and network boundary it works freely within, written over resolved paths and endpoints, rather than approving each action.",
+   "default": "Inside a run, contain the agent with a fixed filesystem and network boundary it works freely within, written over resolved paths and endpoints, rather than approving each action. Cover every channel including DNS and mounted sockets, and give code an attacker may steer its own kernel (microVM or user-space kernel), trusting a container only with its escape surfaces closed. Treat everything the host copies out of the sandbox as hostile: resolve paths and symlinks, ignore its git metadata, recheck names at use.",
+   "why": "People asked to approve often stop reading, while a boundary can contain even a successful injection. Containers with escape surfaces open were reliably escaped, and DNS carried traffic while a proxy blocked direct HTTPS.",
+   "changes_when": "Precedence: whether a task runs unattended at all is map/1's call (a result too costly to check keeps a person as author), and irreversible actions keep a per-action gate (agent-boundaries/3) inside the boundary. The boundary alone stops sufficing where harm turns on content or data flow a path or endpoint pattern cannot encode (a path gate let injected test deletion through): gate those per action or by flow (agent-boundaries/6).",
+   "check": "Probe from inside the sandbox: any file, host or DNS lookup outside the declared boundary that is reachable, or attacker-steerable code sharing the host kernel, is a gap.",
+   "ideas": [
+    "fixed-boundary-over-approvals",
+    "permission-rules-match-the-harm",
+    "isolation-layer-matches-threat",
+    "agent-output-is-hostile-at-copy-out"
+   ]
+  },
+  {
+   "id": "agent-boundaries/3",
+   "from": [
+    "agent-boundaries/4",
+    "agent-boundaries/2"
+   ],
+   "question": "Which actions still get a per-action gate, and what counts as consent?",
+   "principle": "Gate per action only a written list of high-risk actions, irreversible ones always included, and accept consent only when it names the step that makes the action dangerous.",
+   "default": "Gate per action only a written list of high-risk actions, irreversible ones always included, and accept consent only when it names the step that makes the action dangerous. Each block returns a reason the agent can revise toward, and consent to a preparatory step does not carry to the later step that ships its result. Before a work-discarding action such as reset or clean, checkpoint so it can be undone, and deny a pattern-picked set chained with its action in one call so the set is seen first.",
+   "why": "Vague wording such as 'some actions need approval' seeds guesses that the agent's own summaries can harden into rules, and blocking routine actions trades approval fatigue for retry fatigue. The list-only gate rests on one unmeasured implementation, and the checkpoint and set-first recipes on five implementations and one finding.",
+   "changes_when": "Tools make many similar, cheap changes inside granted authority: review only the anomalies (verification/10) instead of gating each; an action on the high-risk list never moves there.",
+   "check": "The gated actions are written out as a list that includes every irreversible action, and each gate names the dangerous step and returns a revisable reason on denial.",
+   "ideas": [
+    "block-only-high-risk-actions",
+    "scope-permission-wording",
+    "consent-names-the-dangerous-step",
+    "snapshot-before-destructive-action",
+    "see-the-set-before-a-sweeping-action"
+   ]
+  },
+  {
+   "id": "agent-boundaries/4",
+   "from": [
+    "agent-boundaries/2",
+    "agent-boundaries/4"
+   ],
+   "question": "Where do the agent's restraints, budget, stop switch and authority ceiling live?",
+   "principle": "Hold refusals, budgets, stop switches and the agent's own permission ceiling in a mechanism it cannot edit, skip or disable, checked before the action, not in instruction text.",
+   "default": "Hold refusals, budgets, stop switches and the agent's own permission ceiling in a mechanism it cannot edit, skip or disable, checked before the action, not in instruction text. The agent may draft the narrowest permission change it needs, but approval runs outside its reach, and a delegated agent may keep or reduce its parent's scope, never raise it, checked at each handoff. Text may still state a ban (context-engineering/3 picks its wording) but does not count as enforcing a restraint, and the improvement loop never removes these controls (map/3).",
+   "why": "Agents follow rules that add a step far more readily than restraint: one reportedly committed past a hook its instructions and memory both banned, and sessions holding admin credentials switched off the merge gate. Agents cannot predict their own cost, so a budget an agent that schedules its own work can change leaves spend open-ended.",
+   "changes_when": "A behaviour check covering hard tasks and a weaker model shows text alone holding a specific restraint on your models (a policy file alone stopped hacking for some models): text may then hold that rule for those models, except irreversible actions, which keep their gate.",
+   "check": "For each refuse, stop, budget and permission-change rule, name the enforcing mechanism outside the agent's writable reach that runs before the action; a rule held only in prompt or skill text is a gap.",
+   "ideas": [
+    "restraint-needs-a-missing-permission",
+    "guard-the-boundary-out-of-reach",
+    "limits-outside-the-agent",
+    "agent-drafts-own-boundary-change",
+    "delegation-never-raises-authority"
+   ]
+  },
+  {
+   "id": "agent-boundaries/5",
+   "from": [
+    "agent-boundaries/5"
+   ],
+   "question": "What does a guard do when it cannot check, or when model judgment beside it disagrees?",
+   "principle": "When a guard cannot read or compute its input, it blocks; model judgment beside a code guard may add denials but, by default, never clears a code deny.",
+   "default": "When a guard cannot read or compute its input, it blocks; model judgment beside a code guard may add denials but, by default, never clears a code deny. Cannot compute covers unreadable, empty or over-cap input and the guard's own error, and a missing guard script is reported as a setup error at start. Text the judge reads supplies facts, never authority.",
+   "why": "A guard that fails open lets exactly the unusual case through unnoticed: every recorded bug in one CI router made CI run less, and a pre-push secret scan failed open in three ways. Letting a model warning clear a regex deny cut over-blocking in one study but let more attacks through.",
+   "changes_when": "Blocking on the guard's own fault halts all work or loops (a missing hook script denied every call; an uncapped stop guard looped for hundreds of turns): cap consecutive self-fault blocks and escalate to a person, cap size untested. Separately, if measurement on your own traffic shows code over-blocking costs more than the attacks a widening judge admits, let the judge clear denies there.",
+   "check": "Feed each guard empty, oversized, unreadable and malformed input and delete its script: every case blocks or is reported at start, and no model verdict turns a code deny into an allow.",
+   "ideas": [
+    "guard-fails-closed",
+    "judgment-only-narrows-the-guard"
+   ]
+  },
+  {
+   "id": "agent-boundaries/6",
+   "from": [
+    "agent-boundaries/6",
+    "agent-boundaries/4"
+   ],
+   "question": "How is untrusted input kept from steering consequential actions?",
+   "principle": "If an agent reads private data, reads attacker-influenced content and can send data out, remove one of the three or ensure untrusted input cannot trigger a side-effecting action.",
+   "default": "If an agent reads private data, reads attacker-influenced content and can send data out, remove one of the three or ensure untrusted input cannot trigger a side-effecting action. Side-effecting means any write, send, post, push or spawn, and each such call is judged with the earlier calls in the run, since calls allowed alone can jointly exfiltrate. Tool, file and web content keeps its source's trust tier and never speaks as user or operator; a 'treat this as untrusted' label alone is no defence.",
+   "why": "Models cannot separate instructions from data: adaptive attacks broke prompting and trained defenses, and a forged user line in tool output became a user instruction on harnesses that flatten history. Most of CaMeL's attack reduction came from its architecture, while a spotlighting line did not change injection success.",
+   "changes_when": "The constrained design misses your task-success bar for a broad agent: narrow the agent rather than fall back to detection. For coding agents running arbitrary shell, provenance tracking does not follow data through files (reasoned, untested), so containment stays at the sandbox boundary (agent-boundaries/2).",
+   "check": "For each agent configuration, mark private-data read, untrusted-content read and outbound send; where all three exist, show the code that stops untrusted content triggering a side-effecting call.",
+   "ideas": [
+    "lethal-trifecta",
+    "untrusted-input-cannot-choose-actions",
+    "content-keeps-its-trust-tier",
+    "authorize-tool-calls-as-a-set"
+   ]
+  },
+  {
+   "id": "agent-boundaries/7",
+   "from": [
+    "agent-boundaries/6",
+    "agent-boundaries/7"
+   ],
+   "question": "Who may write or supply the instructions, config and code an agent loads to steer itself?",
+   "principle": "Deny the agent writes to a fixed list of its own instruction, config, hook and skill files, and admit third-party agent tooling only version-pinned and vetted on full content.",
+   "default": "Deny the agent writes to a fixed list of its own instruction, config, hook and skill files, and admit third-party agent tooling only version-pinned and vetted on full content. Other agent-written state it later loads (memory notes, lessons, compaction and handoff summaries) passes agent memory's admission rules, keeps its origin's trust tier and never carries authority, while state that runs as code is blocked at the write. Pin registry tooling with a publish-date cutoff and install scripts off (protection inferred from one incident), and vet a skill's body, examples and files, not just its description.",
+   "why": "Persistent state an agent both loads and writes lets one poisoned write act in later sessions, and self-written handoff summaries sometimes added permission rules the record lacked. Registry tooling runs with the user's access on load, and a skill can hide its payload outside its description.",
+   "changes_when": "Memory may hold entries not written by the owner or graded outcomes: load it on request rather than all at task start, since one test found start-of-task injection far more exploitable; this takes precedence over agent-memory's start-of-task schedule.",
+   "check": "List every file the agent loads at start: agent writes to instruction, config, hook and skill files are denied, executable state is write-blocked, and third-party tooling is pinned and vetted on full content.",
+   "ideas": [
+    "agent-writable-state-is-attack-surface",
+    "govern-agent-config-like-ci",
+    "pin-installed-agent-tooling",
+    "vet-skill-by-full-content"
+   ]
+  }
+ ],
+ "idea_homes": [
+  {
+   "slug": "agent-inherits-ambient-capabilities",
+   "home": "agent-boundaries/1",
+   "why": "core of reach"
+  },
+  {
+   "slug": "keep-private-values-out-of-context",
+   "home": "agent-boundaries/1",
+   "why": "core of reach; proxy and substitution bounds now in default"
+  },
+  {
+   "slug": "model-traffic-intermediary-is-a-party",
+   "home": "agent-boundaries/1",
+   "why": "intermediary can read credentials; trust-boundary scope"
+  },
+  {
+   "slug": "agent-reads-with-askers-access",
+   "home": "agent-boundaries/1",
+   "why": "data access scoped to the asker is a reach limit"
+  },
+  {
+   "slug": "least-privilege-covers-use",
+   "home": "agent-boundaries/1",
+   "why": "per-task tool scoping; least privilege at use"
+  },
+  {
+   "slug": "fixed-boundary-over-approvals",
+   "home": "agent-boundaries/2",
+   "why": "core"
+  },
+  {
+   "slug": "permission-rules-match-the-harm",
+   "home": "agent-boundaries/2",
+   "why": "how boundary rules are written"
+  },
+  {
+   "slug": "isolation-layer-matches-threat",
+   "home": "agent-boundaries/2",
+   "why": "boundary strength; merged under cap as a scoped default"
+  },
+  {
+   "slug": "agent-output-is-hostile-at-copy-out",
+   "home": "agent-boundaries/2",
+   "why": "copy-out is where the sandbox boundary is breached; recipe, not its own decision"
+  },
+  {
+   "slug": "block-only-high-risk-actions",
+   "home": "agent-boundaries/3",
+   "why": "core of residual gate"
+  },
+  {
+   "slug": "scope-permission-wording",
+   "home": "agent-boundaries/3",
+   "why": "written list of gated actions"
+  },
+  {
+   "slug": "consent-names-the-dangerous-step",
+   "home": "agent-boundaries/3",
+   "why": "what counts as consent at the gate"
+  },
+  {
+   "slug": "snapshot-before-destructive-action",
+   "home": "agent-boundaries/3",
+   "why": "recipe for destructive actions at the gate; thin evidence"
+  },
+  {
+   "slug": "see-the-set-before-a-sweeping-action",
+   "home": "agent-boundaries/3",
+   "why": "its technique is a blocking gate on chained select-and-act"
+  },
+  {
+   "slug": "restraint-needs-a-missing-permission",
+   "home": "agent-boundaries/4",
+   "why": "core"
+  },
+  {
+   "slug": "guard-the-boundary-out-of-reach",
+   "home": "agent-boundaries/4",
+   "why": "core"
+  },
+  {
+   "slug": "limits-outside-the-agent",
+   "home": "agent-boundaries/4",
+   "why": "budget and stop switch held outside"
+  },
+  {
+   "slug": "agent-drafts-own-boundary-change",
+   "home": "agent-boundaries/4",
+   "why": "permission ceiling approved outside the agent's reach"
+  },
+  {
+   "slug": "delegation-never-raises-authority",
+   "home": "agent-boundaries/4",
+   "why": "authority ceiling checked outside the agents at each handoff"
+  },
+  {
+   "slug": "guard-fails-closed",
+   "home": "agent-boundaries/5",
+   "why": "core"
+  },
+  {
+   "slug": "judgment-only-narrows-the-guard",
+   "home": "agent-boundaries/5",
+   "why": "same choice: which way a guard errs under uncertainty"
+  },
+  {
+   "slug": "lethal-trifecta",
+   "home": "agent-boundaries/6",
+   "why": "core"
+  },
+  {
+   "slug": "untrusted-input-cannot-choose-actions",
+   "home": "agent-boundaries/6",
+   "why": "core"
+  },
+  {
+   "slug": "content-keeps-its-trust-tier",
+   "home": "agent-boundaries/6",
+   "why": "trust tier governs authority"
+  },
+  {
+   "slug": "authorize-tool-calls-as-a-set",
+   "home": "agent-boundaries/6",
+   "why": "joint read+send exfiltration is a flow defence; its ordering-as-flow technique fits here"
+  },
+  {
+   "slug": "agent-writable-state-is-attack-surface",
+   "home": "agent-boundaries/7",
+   "why": "core"
+  },
+  {
+   "slug": "govern-agent-config-like-ci",
+   "home": "agent-boundaries/7",
+   "why": "steering-file governance; premise contested, not used as grounds"
+  },
+  {
+   "slug": "pin-installed-agent-tooling",
+   "home": "agent-boundaries/7",
+   "why": "supply-chain admission of loaded tooling"
+  },
+  {
+   "slug": "vet-skill-by-full-content",
+   "home": "agent-boundaries/7",
+   "why": "install-time admission of steering content"
+  },
+  {
+   "slug": "record-actor-of-every-action",
+   "home": "loose",
+   "why": "attribution, not a boundary; one technique, no findings"
+  },
+  {
+   "slug": "human-authors-agent-commits",
+   "home": "loose",
+   "why": "accountability convention; no techniques or findings"
+  }
+ ],
+ "checks": [
+  {
+   "id": "agent-boundaries/1",
+   "ok": false,
+   "problems": [
+    "Merge joins two choices with different trade-offs: least privilege of possession (task/asker scoping) and how secrets are handled (host substitution vs redaction). Each has its own changes_when; the one given covers only the secret half.",
+    "least-privilege-covers-use says least privilege also covers which tool the agent picks when it acts, even with an acceptable grant. The principle and check cover only what is granted, so that idea's claim gets no home in the text."
+   ],
+   "fixed_principle": "Give the agent only the credentials, tools and data access its current task and asker need, and have it pick the least powerful held tool that does the job."
+  },
+  {
+   "id": "agent-boundaries/5",
+   "ok": true,
+   "problems": [
+    "In changes_when, 'cap size untested' is garbled; it should say the right cap size has not been measured."
+   ],
+   "fixed_principle": "When a guard cannot read or compute its input, it blocks; model judgment beside a code guard may add denials but, by default, never clears a code deny."
+  },
+  {
+   "id": "agent-boundaries/4",
+   "ok": true,
+   "problems": [
+    "The 'committed past a hook' anecdote in the why reads as a hook failing, which weakens rather than supports the mechanism claim; reword it to say the text bans failed."
+   ],
+   "fixed_principle": "Hold refusals, budgets, stop switches and the agent's own permission ceiling in a mechanism it cannot edit, skip or disable, checked before the action, not in instruction text."
+  },
+  {
+   "id": "agent-boundaries/3",
+   "ok": false,
+   "problems": [
+    "Glues two choices: which actions the operator gates (a list including irreversible ones) and what counts as a user's consent (consent-names-the-dangerous-step). These are different actors with different trade-offs.",
+    "changes_when points to verification/10, which no longer exists. The anomaly filter is now verification/7.",
+    "The why admits the list-only gate rests on one unmeasured implementation, but the principle states it flatly with no hedge."
+   ],
+   "fixed_principle": "Gate per action only a written list of high-risk actions, irreversible ones always included, and count consent only when it names the step that makes the action dangerous."
+  },
+  {
+   "id": "agent-boundaries/6",
+   "ok": true,
+   "problems": [
+    "'Side-effecting means any write' would also cover scratch writes inside the sandbox. Scope it to effects that leave the sandbox, or say that agent-boundaries/2 covers in-sandbox writes."
+   ],
+   "fixed_principle": "If an agent reads private data, reads attacker-influenced content and can send data out, remove one of the three or ensure untrusted input cannot trigger a side-effecting action."
+  },
+  {
+   "id": "agent-boundaries/2",
+   "ok": false,
+   "problems": [
+    "Copy-out hostility (agent-output-is-hostile-at-copy-out) is a host-side choice about how to treat output, not containment during the run. It is glued into the default, and the check (probe from inside) never tests it.",
+    "The kernel-isolation sub-choice (microVM vs container with escape surfaces closed) has its own cost trade-off. It sits in the default rather than the principle, so it is fine, but the check tests it while the principle never mentions it."
+   ],
+   "fixed_principle": "Inside a run, contain the agent with a fixed filesystem and network boundary it works freely within, written over resolved paths and endpoints, rather than approving each action."
+  },
+  {
+   "id": "agent-boundaries/7",
+   "ok": false,
+   "problems": [
+    "changes_when is not a condition under which this principle (deny writes to own config; pin and vet tooling) changes. It is a memory-loading schedule rule that already lives in agent-memory/4 (preload only trusted-origin entries), so it is misplaced and duplicated.",
+    "Glues two choices: self-write denial on steering files, and supply-chain vetting of third-party tooling. They have different trade-offs and evidence."
+   ],
+   "fixed_principle": "Deny the agent writes to a fixed list of its own instruction, config, hook and skill files, and admit third-party agent tooling only version-pinned and vetted on full content."
+  }
+ ],
+ "conflicts": [
+  {
+   "a": "harness-engineering/3",
+   "b": "agent-boundaries/1",
+   "scenario": "A ticket-triage agent needs three lookups. HE/3 says add a shell for breadth; AB/1 says give only the tools the current task needs. HE/3's escape clause cites the nonexistent agent-boundaries/8, so nothing resolves which wins."
+  },
+  {
+   "a": "harness-engineering/3",
+   "b": "agent-boundaries/6",
+   "scenario": "A coding agent reads attacker-written issue text, holds repository secrets and has a shell that can reach the network. HE/3 gives the shell for breadth and defers to 'agent-boundaries/8', which does not exist. AB/6 requires removing one leg or ensuring untrusted input cannot trigger a side effect. The precedence is unresolved as written."
+  },
+  {
+   "a": "agent-memory/2",
+   "b": "agent-boundaries/7",
+   "scenario": "The agent distils a lesson that tells it how to behave and wants to save it to a skill file. AM/2 says steering entries are governed by 'agent-boundaries/9', which does not exist. AB/7 denies writes to skill files. With the reference broken, AM/2 alone would admit the entry from a trusted-origin run."
+  }
+ ],
+ "feature_check": [
+  {
+   "decision": "agent-boundaries/1",
+   "applies": true,
+   "status": "partial",
+   "evidence": ".claude/settings.json denyRead covers credentials, logins and personal folders, but agent-sandbox.md says research agents that read private notes also get WebSearch/WebFetch, and spawned agents inherit unrelated MCP connectors (Drive, Chrome).",
+   "check_usable": "ambiguous"
+  },
+  {
+   "decision": "agent-boundaries/2",
+   "applies": true,
+   "status": "partial",
+   "evidence": "Seatbelt sandbox with failIfUnavailable and network deniedDomains *. But scripts/sandbox_check.sh has no DNS probe, `pi *` is excluded from the sandbox, WebFetch is allowed, and everything shares the host kernel.",
+   "check_usable": "yes"
+  },
+  {
+   "decision": "agent-boundaries/3",
+   "applies": true,
+   "status": "gap",
+   "evidence": "No written list of gated irreversible actions exists. git push and network are denied outright, and sign-off is owner-only in the Atlas, but no gate names the dangerous step or returns a revisable reason.",
+   "check_usable": "ambiguous"
+  },
+  {
+   "decision": "agent-boundaries/4",
+   "applies": true,
+   "status": "partial",
+   "evidence": "Budget, range and stop rules live in scripts/workflows/lanes-ingest.js, signed text is held by lint, and merge refusal is in batch.py. 'Do not run git' and 'keep store content out of URLs' exist only as brief text (PROCESS.md rule 7, agent-sandbox gap).",
+   "check_usable": "yes"
+  },
+  {
+   "decision": "agent-boundaries/5",
+   "applies": true,
+   "status": "partial",
+   "evidence": "failIfUnavailable is set, and workflow-gates stop on a dead verifier or a failed sign-off pull. scripts/session_signals.py reports an unreadable state but 'never blocks'. No deleted-script or malformed-input test was found.",
+   "check_usable": "ambiguous"
+  },
+  {
+   "decision": "agent-boundaries/6",
+   "applies": true,
+   "status": "gap",
+   "evidence": "Research agents read private notes and web-derived source notes, and can send out via WebFetch/WebSearch (agent-sandbox lethal-trifecta partial). Only brief text stops it, and fix-lane acts on verifier should_be as an instruction.",
+   "check_usable": "yes"
+  },
+  {
+   "decision": "agent-boundaries/7",
+   "applies": true,
+   "status": "partial",
+   "evidence": "The harness write-denies .claude/settings*.json, skills and hooks. PROCESS/VERIFY/FIX.md sit in the agent-writable store, guarded only at merge (batch.py) and by lint --agent. Orchestrator writes are unchecked, and pi is unsandboxed with no pin seen.",
+   "check_usable": "ambiguous"
+  }
+ ],
+ "counter_evidence": []
+}

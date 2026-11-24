@@ -1,5 +1,7 @@
 # Handoff: 2026-11-24 → next session
 
+**Progress after the restarts (same day):** Jake confirmed no prompts and turned off the background-session worktree guard (`980145b6`). A second restart cut the web ingest mid-b183; its partial edits were reverted and the ingest relaunched clean (run `wf_e9d4e195-007`). If cut off again: `git checkout -- concepts log.jsonl`, delete untracked files under evidence/, concepts/, hubs/, relaunch; never resume a resolver mid-batch. Jake said YES to an eighth theme "review surface" and to a ~60-65 decision cap (FRAMEWORK §8d). Round-3 decision redraft running (run `wf_90da04fe-41f`; inputs `review/decisions-v2/r3-*`; cross-references by question text, not number). Order after it: ingest the 49 passing expansion items (`review/lenses/expand/wave.json`) → draft the review-surface theme and the new decisions (rollout judgement, second agent, loop stop, person in a running loop) from the new ideas → Atlas.
+
 Written at the end of a long session that was blocked by permission prompts. Jake found the cause; it needs a session restart. Check first: after the restart, run one compound shell command (e.g. a `for` loop) and one subagent shell command, and **ask Jake whether a prompt reached his phone** before running any shell-using workflow. One fast-finishing command is not proof (that mistake was made this session).
 
 ## State of the store

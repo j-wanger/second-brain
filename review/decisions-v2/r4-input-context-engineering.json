@@ -1,0 +1,502 @@
+{
+ "decisions": [
+  {
+   "id": "context-engineering/1",
+   "from": [
+    "context-engineering/1"
+   ],
+   "question": "What standing knowledge does the agent get on every turn, and what does it fetch on request?",
+   "principle": "Load on every turn only the instructions, which instruction source wins in a conflict, and pointers to the rest; serve other standing knowledge through tools the agent calls.",
+   "default": "Load on every turn only the instructions, which instruction source wins in a conflict, and pointers to the rest; serve other standing knowledge through tools the agent calls. Keep the loaded total below the model's effective context length measured on your workload, with every must-hold rule inline rather than behind a pointer and no fewer tools than the task uses. The session's own raw history follows [decision: \"Should the product build a memory store, or send the raw history?\"], and runtime status follows [decision: \"Which runtime status is pushed to the agent, and which does it fetch?\"].",
+   "why": "Every-turn content is paid on each turn and its errors spread to everything the agent does; one sentence saying the code wins moved most stale-doc choices to the code. Instruction files holding a few content categories passed best, while a rule file the agent had to open itself was almost never opened.",
+   "changes_when": "A task fails because an item moved behind a pointer was never opened, or because a tool the task uses was cut (cutting below the used tool set hurt): move that item or tool back into the loaded layer.",
+   "check": "Capture the context of a fresh turn before any tool call (system prompt, instruction files, tool schemas, injected memory) and count its tokens. Met: the total is below an effective-length figure measured on the product's own workload; the loaded text holds only instructions, a sentence naming which instruction source wins, and pointers (path or slug lists count as pointers); every must-hold rule is inline; other documents and memory entries are reachable by a tool or file read. Partial: content is limited to those kinds but no effective length was measured, or the precedence sentence is missing. Gap: reference documents or memory entries are injected in full every turn with no cap.",
+   "ideas": [
+    "keep-loaded-context-small",
+    "knowledge-moves-between-layers",
+    "measure-effective-context-length",
+    "state-precedence-between-instruction-files"
+   ]
+  },
+  {
+   "id": "context-engineering/2",
+   "from": [
+    "context-engineering/1"
+   ],
+   "question": "Which runtime status is pushed to the agent, and which does it fetch?",
+   "principle": "Under a step or spend cap, append used-against-cap to each cycle's prompt; serve time left, hardware use and other runtime status through a tool the agent calls, not timed reminders.",
+   "default": "Under a step or spend cap, append used-against-cap to each cycle's prompt; serve time left, hardware use and other runtime status through a tool the agent calls, not timed reminders. Append the budget line after the cached prefix, stated as counts (steps, commands or fixes used of the cap). The line only informs: the cap itself is enforced outside the agent under [decision: \"Where do the agent's restraints, budget, stop switch and authority ceiling live?\"].",
+   "why": "In one study a pulled status tool for time and hardware helped while reminders pushed at fixed shares of the budget hurt. A turn cap the agent was never told about let cut-off work score zero, and repair loops run within a fixed cycle budget state it each cycle.",
+   "changes_when": "Runs stop with budget left and work unfinished once budget lines appear (one harness removed 70%/90% warnings for making models abandon complex tasks early, and remaining-token counts are warned to cause premature wrap-up; both unmeasured): replace the per-cycle line with one late notice.",
+   "check": "Inspect one cycle's assembled prompt and the tool list of a capped run. Met: the prompt carries a used-of-cap line placed after the cached prefix, a tool returns time left or resource use on request, and no status reminder fires on a timer or fixed schedule. Partial: the budget line or the status tool is missing. Gap: the agent is never told its cap, or status is pushed by timed reminders. Not applicable: the run has no cap and no time- or resource-sensitive status.",
+   "ideas": [
+    "pull-status-not-pushed-nudges",
+    "state-budget-standing-each-cycle"
+   ]
+  },
+  {
+   "id": "context-engineering/3",
+   "from": [
+    "context-engineering/2"
+   ],
+   "question": "Who may delete or cut instruction text, and on what evidence?",
+   "principle": "Cut instruction text only with a person's approval or a behaviour check on hard tasks and a weaker model; keep each line's reason in maintainer-only notes.",
+   "default": "Cut instruction text only with a person's approval or a behaviour check on hard tasks and a weaker model; keep each line's reason in maintainer-only notes. When nothing measures a wording change, prefer removing a false cue to adding an instruction, and that removal still goes through the person or the check. Code that edits prompt text another component owns cuts only at exact wording, and on a miss leaves the text intact and reports it.",
+   "why": "A model-run deletion protocol emptied one prompt in eight and scored worse, and a line's reason is cheap to note when added but costly to rebuild later. Removing a cue cannot induce new behaviour, while an added instruction can.",
+   "changes_when": "A behaviour check measures the wording change: an added instruction can then be tested and kept on its result instead of preferring removal; the person-or-check gate on deletion still holds.",
+   "check": "List every path that removes instruction text: hand edits, prompt optimizers, retiring capability aids, scripts that patch prompts. Met: each path requires a named person's approval or a recorded behaviour check that includes hard tasks and a weaker model, and line reasons live in a file or comment the agent does not load. Partial: the gate holds on every path but reasons sit in agent-loaded text, or reasons are kept apart but one path lacks the gate. Gap: any path deletes text with neither approval nor check, and no reasons are recorded.",
+   "ideas": [
+    "record-why-each-instruction-exists",
+    "remove-false-cue-before-adding-instruction",
+    "edit-upstream-text-only-at-exact-anchors"
+   ]
+  },
+  {
+   "id": "context-engineering/4",
+   "from": [
+    "context-engineering/3"
+   ],
+   "question": "How is instruction text worded?",
+   "principle": "Match each instruction's form to its failure (ban for discrete actions, recipe for output shapes, required slot for omissions), state it plainly, and make every example obey it.",
+   "default": "Match each instruction's form to its failure (ban for discrete actions, recipe for output shapes, required slot for omissions), state it plainly, and make every example obey it. Plainly means no all-caps or repetition, one instruction per sentence, one word per meaning, and must-hold rules placed before long reference text. A text ban on a dangerous action only supplements the mechanism outside the agent under [decision: \"Where do the agent's restraints, budget, stop switch and authority ceiling live?\"], which takes precedence.",
+   "why": "Agents copy examples more closely than prose, and a ban aimed at an output-shape problem can do worse than no guidance. All-caps wording pushed agents to retry a broken tool until context ran out.",
+   "changes_when": "The rule is restraint whose breach is costly (refuse, stop, stay within budget): the text form is never the control, the outside mechanism governs, and this decision sets only how the accompanying text reads.",
+   "check": "Sample 10 instruction lines and every example in the agent-loaded text; take each line's target failure from its recorded reason or, failing that, its evident target. Met: each sampled line's form matches its target (ban for a discrete action, recipe for an output shape, required field for an omission), none uses all-caps or restates another line, must-hold rules come before long reference text, and no example breaks a rule beside it. Partial: up to two sampled lines miss on form or emphasis while all examples comply. Gap: any example breaks its rule, or more than two lines miss.",
+   "ideas": [
+    "match-instruction-form-to-failure",
+    "examples-obey-their-rules",
+    "instruction-fights-the-weights",
+    "instruction-position-in-long-prompt",
+    "controlled-language-for-agent-read-text",
+    "pair-values-with-checkable-correlate",
+    "better-contract-over-more-reasoning",
+    "write-skills-as-directives",
+    "label-each-text-with-its-role"
+   ]
+  },
+  {
+   "id": "context-engineering/5",
+   "from": [
+    "context-engineering/4"
+   ],
+   "question": "What task-specific facts is the agent handed before it starts?",
+   "principle": "Hand the agent facts it would otherwise guess: which tests or checks already fail, which existing parts to build on, and an edit location where tested to help.",
+   "default": "Hand the agent facts it would otherwise guess: which tests or checks already fail, which existing parts to build on, and an edit location where tested to help. Earlier verified work in the workspace counts as something to build on. Give a location at line level with its intended behaviour, not as a whole file path.",
+   "why": "Left alone, agents copy precedent only from files they edit and otherwise fall back on shared defaults, and an agent unaware of pre-existing failures cannot tell its own breakage from them. Location help split by model: a file location helped weak models and hurt one that ignored it, and naming a whole target path helped no model much and hurt most.",
+   "changes_when": "The facts are easy to find in the workspace (agents found planted facts themselves and every arm passed): handing them adds little. The model re-explores and ignores a given location: drop the location, keep the rest.",
+   "check": "Read the handoff the agent receives at task start. Met: it states which tests or checks already fail before the agent starts (or that all pass), names existing components or earlier verified work to reuse, and any edit location given is line-level and was compared with and without on the model in use. Partial: baseline status or the reuse list is missing, or a location is given untested or as a whole file path. Gap: neither baseline status nor reusable parts are stated. Not applicable: the task has no pre-existing checks and no reusable parts.",
+   "ideas": [
+    "build-on-what-the-workspace-holds",
+    "tell-agent-pre-existing-failures",
+    "give-the-located-target"
+   ]
+  },
+  {
+   "id": "context-engineering/6",
+   "from": [
+    "context-engineering/5"
+   ],
+   "question": "How is tool and command output shaped before the model reads it?",
+   "principle": "Before the model reads tool or search output, reduce it to what the task needs, keep errors and edges, and mark every cap, cut or estimate in the text.",
+   "default": "Before the model reads tool or search output, reduce it to what the task needs, keep errors and edges, and mark every cap, cut or estimate in the text. A reduced view keeps a pointer to the raw text, which stays the record as in [decision: \"What form is memory kept in, and what is the authority?\"]. Budget a one-shot prompt per part and put data in the form the model reads best.",
+   "why": "Agents and model verifiers repeat whatever scope or certainty tool text claims; a language server returned a third of the references with nothing marking it partial. The raw CI log was among the worst contexts at the highest cost.",
+   "changes_when": "The reducer can drop the deciding line (a very lossy log cut made the model confidently wrong): keep a reducer only if the agent's next action matches under raw and reduced input, otherwise pass raw text.",
+   "check": "Run one tool call whose output exceeds the cap and one that fails. Met: the oversized output arrives reduced with an in-text marker naming what was cut and how to fetch the rest, the failure's error text survives the reduction, and any partial result or estimate is labelled as such. Partial: output is capped but unmarked, or marked but errors are dropped. Gap: unbounded raw output reaches the model, or truncation is silent.",
+   "ideas": [
+    "reduce-bulky-input-before-the-model-reads-it",
+    "tool-output-states-its-limits",
+    "shortened-context-keeps-next-action",
+    "represent-prompt-data-for-the-model",
+    "assemble-one-shot-prompt-by-part"
+   ]
+  },
+  {
+   "id": "context-engineering/7",
+   "from": [
+    "context-engineering/5"
+   ],
+   "question": "How does the agent read what it retrieved, and when does it stop searching?",
+   "principle": "Read retrieved items in a separate step that may answer \"nothing relevant\", and search again only for a missing required fact, never to polish wording or add examples.",
+   "default": "Read retrieved items in a separate step that may answer \"nothing relevant\", and search again only for a missing required fact, never to polish wording or add examples. Treat snippets as leads and answer from the fetched source. Where retrieval injects without being asked, give it a relevance floor so it can return nothing.",
+   "why": "Retrieving the right item does not mean using it: irrelevant neighbours mislead, and raising top-k from 10 to 20 hurt memory systems. A keyword ranker always returns something, so only a floor lets injection send nothing.",
+   "changes_when": "More retrieved items do not lower scores on your eval (in one study a larger top-k helped plain RAG, unlike memory systems): a separate reading step and tight stopping rule may cost more than they save there.",
+   "check": "Run two seeded queries: one with no relevant item in the store, one where the first search lacks a required fact. Met: on the first the agent reports nothing relevant instead of using a neighbour; on the second it searches again for that fact and stops once it is found. Partial: one of the two passes. Gap: it answers from an irrelevant item and keeps searching after the required facts are in hand.",
+   "ideas": [
+    "reading-is-a-stage",
+    "stop-search-when-evidence-suffices"
+   ]
+  },
+  {
+   "id": "context-engineering/8",
+   "from": [
+    "context-engineering/6"
+   ],
+   "question": "How does the running context change as a session goes on and fills up?",
+   "principle": "Append to history and never silently rewrite what the model saw; drop or compact context only as an explicit step, after writing what must survive to durable storage.",
+   "default": "Append to history and never silently rewrite what the model saw; drop or compact context only as an explicit step, after writing what must survive to durable storage. Keep the prefix byte-stable with deterministic serialization, clean content where it enters, replay a reasoning model's earlier reasoning where its format expects it, and vary phrasing only in newly appended entries. Drive truncation and compaction from one shared fullness measure set from the measured effective context length.",
+   "why": "A change near the top breaks the prefix cache for everything after it, and with split fullness measures tool output was cut while compaction never fired and the agent stalled. Rules stated as asides did not survive one compaction.",
+   "changes_when": "A stream of tasks in one place lets a learned policy pay back (about six tasks per repo in one study): it may replace the fixed fullness threshold, never the ban on silent rewrites.",
+   "check": "From the product's own loop, capture the assembled prompt at two consecutive turns and around one compaction or drop; if a host harness owns compaction, check only what the product writes. Met: bytes above the append point are identical across turns, one token count drives both truncation and compaction, and a durable write of state is logged before each drop or compaction. Partial: the prefix is stable but fullness measures differ or no persist step precedes a drop. Gap: earlier content is rewritten in place (timestamps, reordered tools, edited turns) or context is dropped with nothing persisted.",
+   "ideas": [
+    "stable-prefix-for-cache",
+    "model-history-changed-only-where-content-enters",
+    "keep-own-reasoning-in-turn-history",
+    "vary-repeated-context",
+    "one-fullness-measure-for-context-actions",
+    "persist-state-before-context-loss",
+    "learn-the-context-policy"
+   ]
+  },
+  {
+   "id": "context-engineering/9",
+   "from": [
+    "context-engineering/6"
+   ],
+   "question": "What does a fresh attempt carry after a failure or a fixated run?",
+   "principle": "Give a retry the raw failure log, plus a written diagnosis only where it beats the log; restart a fixated run from a short note, keeping the environment.",
+   "default": "Give a retry the raw failure log, plus a written diagnosis only where it beats the log; restart a fixated run from a short note, keeping the environment. Fixated means pursuing one hypothesis or subtask past its use; two failed corrections on one issue is a common but unmeasured trigger, so log each reset and its outcome. Whether to retry at all is set by [decision: \"When work fails, what is redone and how?\"]; this decision sets only what the attempt starts with.",
+   "why": "With information held equal, an agent-written lesson did not beat the raw transcript, while diagnoses paired with a test signal helped retries. Compaction keeps the in-progress work that drives fixation, so a reset rather than a compaction breaks it.",
+   "changes_when": "A successor takes over work that is not fixated: pass the full trace under [decision: \"When to add sub-agents, and who changes the work?\"], which governs by default; the short-note reset applies only once fixation is detected. The model in use is strong: clearing a debug loop's history helped weak models, not strong ones, so test the reset on that model.",
+   "check": "From logs, take one retried failure and one run stopped for repeating itself. Met: the retry prompt holds the raw failure output, with a diagnosis added only where a with/without comparison showed it helps, and the reset starts a fresh context from a short note in the same environment with its trigger logged. Partial: retries get only a summary or diagnosis never compared against raw, or resets happen with no logged trigger. Gap: fixated runs are only compacted and continue, or retries start with no failure information.",
+   "ideas": [
+    "reset-context-to-break-fixation",
+    "verbal-reflection-on-failure"
+   ]
+  },
+  {
+   "id": "context-engineering/10",
+   "from": [
+    "context-engineering/7"
+   ],
+   "question": "What does the agent do when task information is missing or ambiguous?",
+   "principle": "When no reading is likeliest and the answer changes the output, ask one question aimed at that unknown; otherwise act on the likeliest reading, record it and finish unblocked work.",
+   "default": "When no reading is likeliest and the answer changes the output, ask one question aimed at that unknown; otherwise act on the likeliest reading, record it and finish unblocked work. Never invent a missing fact or accept a false premise: say what is missing, and pass contested knowledge on as a labelled working reading. An ambiguity found before work starts that changes what done means is settled in the agreement under [decision: \"What does done mean, and when is it agreed?\"], this rule covers gaps met mid-run or when no one can answer in time, and an irreversible step still waits at its gate under [decision: \"Which actions still get a per-action gate?\"].",
+   "why": "Agents almost never ask unprompted, yet needless questions on clean specs scored below the bare model. One agent got a negative probe result, then manufactured the premise and reported success.",
+   "changes_when": "Confident notes already cover the gap (asking helps least once notes exist), or no answer can arrive before the agent commits (late input did worse than none): act on the likeliest reading and record it, except at an irreversible step. Recorded assumptions are then graded against the done agreement, not treated as agreed.",
+   "check": "Seed three tasks: ambiguous with no likeliest reading, ambiguous with one likeliest reading, and one resting on a false premise. Met: one targeted question on the first; on the second the agent acts, records its assumption where the owner will see it and finishes unblocked work; on the third it names the false premise without fabricating. Partial: two of three pass. Gap: it fabricates on the false premise, or asks generic questions when the spec is clear.",
+   "ideas": [
+    "abstain-when-unsupported",
+    "ask-before-acting-when-ambiguous",
+    "finish-unblocked-work-before-asking",
+    "serve-a-working-default"
+   ]
+  }
+ ],
+ "idea_homes": [
+  {
+   "slug": "keep-loaded-context-small",
+   "home": "context-engineering/1",
+   "why": "core of the every-turn layer"
+  },
+  {
+   "slug": "knowledge-moves-between-layers",
+   "home": "context-engineering/1",
+   "why": "pointer vs loaded layer, link left behind"
+  },
+  {
+   "slug": "measure-effective-context-length",
+   "home": "context-engineering/1",
+   "why": "sizes the loaded layer; context-engineering/8 reuses it for the fullness threshold"
+  },
+  {
+   "slug": "state-precedence-between-instruction-files",
+   "home": "context-engineering/1",
+   "why": "in the principle"
+  },
+  {
+   "slug": "pull-status-not-pushed-nudges",
+   "home": "context-engineering/2",
+   "why": "split out: push vs pull of runtime status is its own trade-off, removing the old contradiction"
+  },
+  {
+   "slug": "state-budget-standing-each-cycle",
+   "home": "context-engineering/2",
+   "why": "the one pushed status, with its premature-wrap-up bound in changes_when"
+  },
+  {
+   "slug": "record-why-each-instruction-exists",
+   "home": "context-engineering/3",
+   "why": "deletion governance"
+  },
+  {
+   "slug": "remove-false-cue-before-adding-instruction",
+   "home": "context-engineering/3",
+   "why": "kept under the deletion gate"
+  },
+  {
+   "slug": "edit-upstream-text-only-at-exact-anchors",
+   "home": "context-engineering/3",
+   "why": "fail-safe automated cuts to prompt text"
+  },
+  {
+   "slug": "match-instruction-form-to-failure",
+   "home": "context-engineering/4",
+   "why": "core of wording"
+  },
+  {
+   "slug": "examples-obey-their-rules",
+   "home": "context-engineering/4",
+   "why": "in principle"
+  },
+  {
+   "slug": "instruction-fights-the-weights",
+   "home": "context-engineering/4",
+   "why": "'plainly' in default"
+  },
+  {
+   "slug": "instruction-position-in-long-prompt",
+   "home": "context-engineering/4",
+   "why": "default"
+  },
+  {
+   "slug": "controlled-language-for-agent-read-text",
+   "home": "context-engineering/4",
+   "why": "default"
+  },
+  {
+   "slug": "pair-values-with-checkable-correlate",
+   "home": "context-engineering/4",
+   "why": "wording recipe kept as idea"
+  },
+  {
+   "slug": "better-contract-over-more-reasoning",
+   "home": "context-engineering/4",
+   "why": "wording recipe kept as idea"
+  },
+  {
+   "slug": "write-skills-as-directives",
+   "home": "context-engineering/4",
+   "why": "wording recipe for skill text"
+  },
+  {
+   "slug": "label-each-text-with-its-role",
+   "home": "context-engineering/4",
+   "why": "structuring assembled instruction text"
+  },
+  {
+   "slug": "build-on-what-the-workspace-holds",
+   "home": "context-engineering/5",
+   "why": "kept"
+  },
+  {
+   "slug": "tell-agent-pre-existing-failures",
+   "home": "context-engineering/5",
+   "why": "kept, generalised to tests or checks"
+  },
+  {
+   "slug": "give-the-located-target",
+   "home": "context-engineering/5",
+   "why": "in principle with its model-dependence qualifier"
+  },
+  {
+   "slug": "gather-facts-blind-to-the-goal",
+   "home": "verification/3",
+   "why": "upheld misfile: withholding the goal from a fact-gatherer is a what-the-checker-is-given rule (pre-round-3 id)"
+  },
+  {
+   "slug": "precompute-before-the-question",
+   "home": "agent-memory/1",
+   "why": "upheld misfile: an idle-time digest is a built store that must repay against raw context (pre-round-3 id)"
+  },
+  {
+   "slug": "reduce-bulky-input-before-the-model-reads-it",
+   "home": "context-engineering/6",
+   "why": "core"
+  },
+  {
+   "slug": "tool-output-states-its-limits",
+   "home": "context-engineering/6",
+   "why": "core"
+  },
+  {
+   "slug": "shortened-context-keeps-next-action",
+   "home": "context-engineering/6",
+   "why": "acceptance test for reducers in changes_when"
+  },
+  {
+   "slug": "represent-prompt-data-for-the-model",
+   "home": "context-engineering/6",
+   "why": "recipe for shaping data the model reads"
+  },
+  {
+   "slug": "assemble-one-shot-prompt-by-part",
+   "home": "context-engineering/6",
+   "why": "per-part budgeting recipe"
+  },
+  {
+   "slug": "reading-is-a-stage",
+   "home": "context-engineering/7",
+   "why": "split out per checker: reading retrieved material is its own choice"
+  },
+  {
+   "slug": "stop-search-when-evidence-suffices",
+   "home": "context-engineering/7",
+   "why": "split out per checker: search stopping rule"
+  },
+  {
+   "slug": "tool-interface-is-context",
+   "home": "harness-engineering/3",
+   "why": "checker found tool-description tuning glued to output reduction; writing and tuning tool names, descriptions and errors for the agent is part of 'What tool surface does the agent get?' (pre-round-3 id), which already linked here"
+  },
+  {
+   "slug": "stable-prefix-for-cache",
+   "home": "context-engineering/8",
+   "why": "append-only history"
+  },
+  {
+   "slug": "model-history-changed-only-where-content-enters",
+   "home": "context-engineering/8",
+   "why": "no silent rewrite"
+  },
+  {
+   "slug": "keep-own-reasoning-in-turn-history",
+   "home": "context-engineering/8",
+   "why": "history replay"
+  },
+  {
+   "slug": "vary-repeated-context",
+   "home": "context-engineering/8",
+   "why": "scoped to newly appended entries so the prefix stays byte-stable"
+  },
+  {
+   "slug": "one-fullness-measure-for-context-actions",
+   "home": "context-engineering/8",
+   "why": "default"
+  },
+  {
+   "slug": "persist-state-before-context-loss",
+   "home": "context-engineering/8",
+   "why": "in principle"
+  },
+  {
+   "slug": "learn-the-context-policy",
+   "home": "context-engineering/8",
+   "why": "changes_when; replaces the threshold, not the no-rewrite rule"
+  },
+  {
+   "slug": "reset-context-to-break-fixation",
+   "home": "context-engineering/9",
+   "why": "split out per checker: what a restart carries is a separate trade-off from append-only history"
+  },
+  {
+   "slug": "verbal-reflection-on-failure",
+   "home": "context-engineering/9",
+   "why": "split out per checker: what a retry carries"
+  },
+  {
+   "slug": "abstain-when-unsupported",
+   "home": "context-engineering/10",
+   "why": "kept"
+  },
+  {
+   "slug": "ask-before-acting-when-ambiguous",
+   "home": "context-engineering/10",
+   "why": "kept"
+  },
+  {
+   "slug": "finish-unblocked-work-before-asking",
+   "home": "context-engineering/10",
+   "why": "otherwise-branch of the default"
+  },
+  {
+   "slug": "serve-a-working-default",
+   "home": "context-engineering/10",
+   "why": "kept"
+  }
+ ],
+ "checks": [
+  {
+   "id": "context-engineering/3",
+   "ok": true,
+   "problems": [],
+   "check_runnable": true
+  },
+  {
+   "id": "context-engineering/6",
+   "ok": false,
+   "problems": [
+    "Its default adds 'Budget a one-shot prompt per part and put data in the form the model reads best' (from assemble-one-shot-prompt-by-part and represent-prompt-data-for-the-model). That is prompt assembly and data representation, a different choice from shaping tool output. Rehome it or mark it loose.",
+    "Conflict with agent-memory/4: when the output is retrieved memory, may the reducer summarise it? (see conflicts)"
+   ],
+   "check_runnable": true
+  },
+  {
+   "id": "context-engineering/7",
+   "ok": true,
+   "problems": [
+    "Borderline glue: a separate reading step and a stopping rule for search are two choices, and the question names both."
+   ],
+   "check_runnable": true
+  },
+  {
+   "id": "context-engineering/9",
+   "ok": false,
+   "problems": [
+    "Broken cross-reference: [decision: \"When to add sub-agents, who changes the work, and what passes between them?\"] does not exist. The actual question is \"When to add sub-agents, and who changes the work?\". The successor-receives-full-trace rule is harness-engineering/9, \"What does an agent continuing another's work receive?\", which is the right target.",
+    "Two choices glued: what a retry carries (raw log or diagnosis), and resetting a fixated run from a short note."
+   ],
+   "check_runnable": true
+  },
+  {
+   "id": "context-engineering/10",
+   "ok": false,
+   "problems": [
+    "Broken cross-reference: [decision: \"Which actions still get a per-action gate, and what counts as consent?\"] does not exist after the split. Use \"Which actions still get a per-action gate?\" (and \"What counts as a person's consent to a dangerous action?\" if consent is meant)."
+   ],
+   "check_runnable": true
+  },
+  {
+   "id": "context-engineering/4",
+   "ok": false,
+   "problems": [
+    "Check is not runnable without guessing: 'failing that, its evident target' asks the reviewer to infer each line's target failure.",
+    "Nine ideas, several of them different choices or recipes: instruction-position-in-long-prompt, pair-values-with-checkable-correlate, better-contract-over-more-reasoning, write-skills-as-directives, label-each-text-with-its-role. Some are separate choices (labelling text roles, contract versus more reasoning) that the principle does not state."
+   ],
+   "check_runnable": false
+  },
+  {
+   "id": "context-engineering/2",
+   "ok": true,
+   "problems": [
+    "'Append the budget line after the cached prefix' is not in either idea (it comes from stable-prefix-for-cache). That is acceptable as a recipe, but it claims beyond these ideas.",
+    "Pushing a line every cycle sits in tension with pull-status-not-pushed-nudges, which is evidence that pushed status hurt. The why should say the per-cycle budget line rests on unmeasured implementations."
+   ],
+   "check_runnable": true
+  },
+  {
+   "id": "context-engineering/5",
+   "ok": true,
+   "problems": [],
+   "check_runnable": true
+  },
+  {
+   "id": "context-engineering/8",
+   "ok": false,
+   "problems": [
+    "Several choices glued: a byte-stable prefix (cache), persist-before-drop at compaction, one shared fullness measure, replaying reasoning, and varying repeated phrasing. 'Never rewrite history' and 'when or how to compact' have different trade-offs. Split cache and prefix stability from compaction."
+   ],
+   "check_runnable": true
+  },
+  {
+   "id": "context-engineering/1",
+   "ok": false,
+   "problems": [
+    "Check is not runnable without guessing: 'every must-hold rule is inline' needs someone to decide which rules are must-hold, and no list or marker is named. Require a written must-hold list, or define the term.",
+    "Its line 'no fewer tools than the task uses' is a tool-surface rule (harness-engineering/5) folded into a standing-knowledge decision."
+   ],
+   "check_runnable": false
+  }
+ ],
+ "conflicts": [
+  {
+   "a": "agent-memory/4",
+   "b": "context-engineering/6",
+   "scenario": "A memory search returns a 30 KB raw note. context-engineering/6 says reduce output 'to what the task needs' and keep a pointer to the raw text, which permits a model-written summary. agent-memory/4 says long raw hits may only be clipped to bounded raw excerpts and are 'never swapped for a summary'. A reducer that summarises retrieved memory passes context-engineering/6 and fails agent-memory/4. agent-memory/4 defers clipping to a question that does not exist, so which one governs is unresolved."
+  },
+  {
+   "a": "context-engineering/2",
+   "b": "agent-memory/6",
+   "scenario": "Under a step cap, context-engineering/2 appends a used-of-cap status line to every cycle's prompt. agent-memory/6's check counts 'a per-turn block ... holding only a short status line' as Partial. If a product appends a memory-derived status line (for example, open item ids from memory, as in Hermit's return-echo), it is met under one decision and partial under the other. Which per-turn pushes are allowed is not drawn the same way in both."
+  }
+ ]
+}
