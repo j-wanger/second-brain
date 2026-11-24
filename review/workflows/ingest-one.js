@@ -3,6 +3,9 @@ export const meta = {
   description: 'Ingest one preregistered batch: resolve and close, two independent verifiers, merge, fix. args: {batch, sources}',
   phases: [{ title: 'Resolve' }, { title: 'Verify' }, { title: 'Fix' }],
 }
+// SUCCESS IS NOT DECIDED HERE. Agent results (commit, lint_ok) are self-reports. The orchestrator must run
+// ./sb batch audit <B> after this workflow returns and treat the batch as done only if that audit exits 0.
+// This script stops early (ok:false, stopReason) when a required agent returns nothing or reports failure.
 const ROOT = '/Users/jwang/second-brain'
 const B = args.batch
 const SRC = args.sources
@@ -13,9 +16,14 @@ const r = await agent(`You are the resolver (ingest agent) for batch ${B} in the
 ${SRC} Decide by PROCESS.md: a condition under which a rule changes is usually a bound or mixed evidence on the idea that states it; a mechanism is a technique; a measured result is its own finding.
 Lessons from this week's verifiers: a finding's name AND statement keep every scope qualifier the source gives (model, task set, runs, product) and every hedge ("can", "in our setting"); names were the most common error; a caveat names which number it hedges; never attach an item that fits only by widening an idea's scope: hold it with a store_gap.
 If you create a new idea, list its slug in new_ideas (do not edit decisions/; the orchestrator places it). Run ./sb lint --agent after each source; finish with zero errors in store paths. Do not run git and do not edit scripts/, site/, decisions/ or review/. When done, run: ./sb batch close ${B} "<one-line report>" and return its commit and lint_ok. report: counts and judgement calls a verifier may question.`, { label: `resolve ${B}`, phase: 'Resolve', schema: OUT })
+if (!r) return { ok: false, stopReason: 'resolver returned nothing', resolve: r }
+if (!r.lint_ok || !r.commit) return { ok: false, stopReason: 'resolver reported lint failure or no commit', resolve: r }
 phase('Verify')
 const vp = k => `You are the verifier for batch ${B}. Working directory ${ROOT}. Follow VERIFY.md exactly for batch ${B}. Find its ingest commit: git log --format='%h %s' | grep '${B}: ingest' | head -1; judge by git show of it and read files as of it. ${SRC} Judge against the source notes; do not fetch the web. Check finding names as well as statements for dropped scope qualifiers and hedges. Cite log_line as the line number in log.jsonl now. Write only review/verify-${B}.${k}.jsonl. Do not run git commands that change anything. counts: "correct/wrong/unclear".`
 const [v1, v2] = await parallel([() => agent(vp(1), { label: `verify ${B} #1`, phase: 'Verify', schema: VOUT }), () => agent(vp(2), { label: `verify ${B} #2`, phase: 'Verify', schema: VOUT })])
+if (!v1 || !v2) return { ok: false, stopReason: `verifier run(s) returned nothing: ${[!v1 && 1, !v2 && 2].filter(Boolean).join(', ')}`, resolve: r, verify: [v1, v2] }
 phase('Fix')
 const f = await agent(`You are the fix agent for batch ${B} in the main store, working directory ${ROOT}. First run: ./sb batch vmerge ${B}. Then follow FIX.md exactly over review/verify-${B}.jsonl: fix every "wrong", log with batch "f-${B}" via ./sb log; settle "unclear" ones a source read can settle (sources are notes in sources/; do not fetch the web); leave owner rulings and say why. Run ./sb lint and finish with zero errors. Do not run git; do not edit scripts/, site/ or decisions/. Then run: ./sb batch fix ${B} "<one-line report>" and return its commit and lint_ok. new_ideas: any idea you created (usually none).`, { label: `fix ${B}`, phase: 'Fix', schema: OUT })
-return { resolve: r, verify: [v1, v2], fix: f }
+if (!f) return { ok: false, stopReason: 'fix agent returned nothing', resolve: r, verify: [v1, v2], fix: f }
+if (!f.lint_ok || !f.commit) return { ok: false, stopReason: 'fix agent reported lint failure or no commit', resolve: r, verify: [v1, v2], fix: f }
+return { ok: 'pending-audit', next: `./sb batch audit ${B}`, resolve: r, verify: [v1, v2], fix: f }

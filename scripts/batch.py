@@ -30,9 +30,10 @@ def commit(paths, msg):
     return sh('git', 'rev-parse', '--short', 'HEAD').stdout.strip()
 cmd, B = sys.argv[1], sys.argv[2]
 MATERIAL = ('new', 'refine', 'partial', 'attach', 'merge')  # log actions a verifier must judge
+VERDICTS = {'correct', 'wrong', 'unclear', 'accept', 'reject'}  # VERIFY.md: line verdicts, and accept/reject/unclear for hub proposals
 def runs_check(B, single=False):
     """The verifier run files of batch B: both review/verify-B.1.jsonl and .2.jsonl (one with single), every line valid
-    JSON with a verdict, each run non-empty, and together judging every material log line of B (log_line = 1-based line
+    JSON with a verdict, each run non-empty, and EACH run judging every material log line of B (log_line = 1-based line
     number in log.jsonl). Returns (problems, runs, material line numbers)."""
     probs, runs = [], []
     mat = set()
@@ -49,20 +50,25 @@ def runs_check(B, single=False):
         for f in files:
             if f not in present: probs.append(f'missing {os.path.relpath(f, ROOT)}')
     for f in present:
-        run, bad = [], []
+        run, bad, unknown, noline = [], [], [], []
         for n, l in enumerate(open(f), 1):
             if not l.strip(): continue
             try: v = json.loads(l)
             except ValueError: bad.append(n); continue
             if not isinstance(v, dict) or not v.get('verdict'): bad.append(n); continue
+            if v['verdict'] not in VERDICTS: unknown.append(f"{n}:{v['verdict']}"); continue
+            if v.get('action') not in ('missed', 'hub') and not str(v.get('log_line', '')).isdigit(): noline.append(n); continue
             run.append(v)
         rel = os.path.relpath(f, ROOT)
         if bad: probs.append(f'{rel}: lines without valid JSON or a verdict: {bad[:10]}')
+        if unknown: probs.append(f'{rel}: unknown verdicts (allowed {sorted(VERDICTS)}): {unknown[:10]}')
+        if noline: probs.append(f'{rel}: judgments without a numeric log_line: {noline[:10]}')
         if mat and not run: probs.append(f'{rel}: no verdicts ({len(mat)} material log lines to judge)')
+        # the two-run contract: EACH independent run judges every material line (their union is not enough)
+        own = {int(v['log_line']) for v in run if str(v.get('log_line', '')).isdigit()}
+        unj = sorted(mat - own)
+        if unj: probs.append(f'{rel}: {len(unj)} of {len(mat)} material log lines not judged by this run: {unj[:10]}')
         runs.append(run)
-    judged = {int(v['log_line']) for run in runs for v in run if str(v.get('log_line', '')).isdigit()}
-    unj = sorted(mat - judged)
-    if unj and runs: probs.append(f'{len(unj)} of {len(mat)} material log lines judged by no run: {unj[:10]}')
     return probs, runs, mat
 def commit_with(prefix):
     return next((l.split(' ', 1) for l in sh('git', 'log', '--format=%H %s').stdout.split('\n') if ' ' in l and l.split(' ', 1)[1].startswith(prefix)), None)
