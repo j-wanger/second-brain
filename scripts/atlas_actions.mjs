@@ -61,7 +61,7 @@ async function run(label, viewport, colorMode) {
     if (errors.length > e0) results.push({ run: label, name: name + ' (page errors)', ok: false, msg: errors.slice(e0).join(' | ') });
     if (shots) await page.screenshot({ path: path.join(shots, `${label}-${results.length}-${name.replace(/\W+/g, '_')}.png`) });
   };
-  const queue = () => page.evaluate(() => queue().map(n => n.id));
+  const queue = () => page.evaluate(() => queue().map(n => n.id)); const g_ = () => g();
   const needShown = s => s.k != null && !(s.k > .05) ? `graph zoom is ${s.k} (graph invisible)` : !s.selected ? 'nothing selected' : s.view !== 'graph' ? `view is ${s.view}` : !s.sheetOnScreen ? 'item panel not on screen' : !s.drawn ? `node ${s.selected} not drawn in the graph (hidden in ${s.colorBy} mode)` : '';
 
   await check('header "to read" opens first queue item', async () => {
@@ -147,6 +147,18 @@ async function run(label, viewport, colorMode) {
     const b = page.locator('#reader [data-tst]').first(); const want = await b.getAttribute('data-tst'); await act(b);
     const st = await page.evaluate(k => STATE[k]?.state || 'proposed', tk); if (st !== want) return `theme state ${st}, expected ${want}`;
     await act(page.locator('#reader [data-back]')); return (await page.evaluate(() => openTheme)) ? 'back did not close' : '';
+  });
+  await check('decision: open from a theme, sign it, back', async () => {
+    await act(page.locator('#vThemes')); await page.evaluate(() => { openTheme = THEMES.find(t => (t.decisions || []).length).slug; openDecision = null; renderThemes(); });
+    const l = page.locator('#reader [data-dec]').first(); const id = await l.getAttribute('data-dec'); await act(l);
+    if ((await page.evaluate(() => openDecision)) !== id) return 'decision did not open';
+    const b = page.locator('#reader [data-tst]').first(); const want = await b.getAttribute('data-tst'); await act(b);
+    const st = await page.evaluate(k => STATE[k]?.state || 'proposed', 'decision:' + id); if (st !== want) return `decision state ${st}, expected ${want}`;
+    const il = page.locator('#reader article [data-go^="c:"]').first();
+    if (await il.count()) { const g = await il.getAttribute('data-go'); await act(il); const s2 = await g_(); if (s2.selected !== g) return `idea link opened ${s2.selected}`; await act(page.locator('#vThemes')); }
+    await act(page.locator('#reader [data-dback]')); const still = await page.evaluate(() => openDecision);
+    await act(page.locator('#reader [data-back]'));  // leave the theme list showing, as the next check expects
+    return still ? 'back did not close the decision' : '';
   });
   await check('theme idea link opens the idea in the graph', async () => {
     await act(page.locator('#reader .card').nth(1));

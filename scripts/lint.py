@@ -242,6 +242,14 @@ for _f in sorted(glob.glob(P('themes', '*.md'))):
 for _s, _c in C.items():  # every live idea names one theme (owner decision 2026-11-18)
     if _c.live and _tp.theme_of(_c) not in _tp.THEMES: err(_c.path, f'theme "{_tp.theme_of(_c)}" must be one of {sorted(_tp.THEMES)} (see review/themes/theme-definitions.md)')
 
+# --- decisions (owner choice 2026-11-23): every live idea has one home decision. Warning until PROCESS.md makes placing a
+# new idea part of ingest (a harness change for the owner); then an error for new ideas.
+import decisions as _dcs
+if os.path.isdir(_dcs.DD):
+    _home = collections.Counter(s for _x in _dcs.load().values() for s in _x.get('ideas') or [])
+    for _s, _c in C.items():
+        if _c.live and _home[_s] != 1: warn(_c.path, f'idea has {_home[_s]} home decisions (decisions/*/*.md "ideas"); give it exactly one')
+
 # --- integrity (scripts/integrity.py): warnings only until each check's precision is measured
 import integrity as _ig
 for _r, _i, _e, _x in _ig.check(C, V):

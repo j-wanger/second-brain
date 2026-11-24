@@ -132,6 +132,10 @@ details summary { cursor: pointer; font-family: var(--f-mono); font-size: 10.5px
 .reader .meta { font: 11px var(--f-mono); color: var(--ink-3); display: flex; flex-wrap: wrap; gap: 4px 12px; }
 .reader .chips { display: flex; flex-wrap: wrap; gap: 4px; }
 .reader .chip { text-transform: none; letter-spacing: 0; background: none; font: 11px var(--f-mono); color: var(--ink-2); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; text-decoration: none; }
+.reader table.dec { width: 100%; border-collapse: collapse; margin: 6px 0 18px; font-size: 13.5px; }
+.reader table.dec th { text-align: left; font: 500 10.5px var(--f-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3); padding: 6px 8px 6px 0; border-bottom: 1px solid var(--line); }
+.reader table.dec td { padding: 7px 8px 7px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+@media (max-width: 820px) { .reader table.dec th:nth-child(2), .reader table.dec td:nth-child(2) { display: none; } }
 .reader .badge { font: 500 11px var(--f-mono); padding: 1px 7px; border-radius: 4px; border: 1px solid var(--line); color: var(--ink-2); }
 .reader .badge.agreed { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
 .reader article { max-width: 720px; margin: 0 auto; font-size: 15.5px; line-height: 1.65; }
@@ -594,7 +598,7 @@ function select(id, pan = true) {
 function renderAll() { paint(); renderSheet(); renderProgress(); if (view === 'themes') renderThemes(); }
 
 // ---------- themes: the top layer, one reading per theme ----------
-let view = 'themes', openTheme = null;
+let view = 'themes', openTheme = null, openDecision = null;
 const THEMES = DATA.themes || [];
 function setView(v, keepView = false) {
   view = v; document.getElementById('app').classList.toggle('v-themes', v === 'themes');
@@ -614,9 +618,9 @@ function goNode(id) {
   if (view !== 'graph') { setView('graph', true); if (!(d3.zoomTransform(svg.node()).k > .05)) fitTo(nodes.filter(visible), 0); }
   select(id);
 }
-function themeState(t) {
+function themeState(t, what = 'theme') {
   const st = stateOf(t); const dis = (db && !canWrite) ? 'disabled' : '';
-  const lab = { proposed: 'Proposed. You have not read this theme yet.', read: 'Read. Not yet agreed.', agreed: 'Agreed. You signed off on this reading.', reworded: 'Rewritten since you agreed. Read it again.' }[st.k];
+  const lab = { proposed: `Proposed. You have not read this ${what} yet.`, read: 'Read. Not yet agreed.', agreed: `Agreed. You signed off on this ${what === 'theme' ? 'reading' : what}.`, reworded: 'Rewritten since you agreed. Read it again.' }[st.k];
   return `<div class="state"><span class="lab">${lab}</span>
     ${st.k === 'proposed' ? `<button data-tst="read" ${dis}>Mark read</button>` : ''}
     ${st.k !== 'agreed' ? `<button class="primary" data-tst="agreed" ${dis}>Agree</button>` : ''}
@@ -634,16 +638,36 @@ function renderThemes() {
         <div class="chips">${x.hubs.slice(0, 3).map(h => `<span class="chip">${esc(h)}</span>`).join('')}${x.hubs.length > 3 ? `<span class="chip">+${x.hubs.length - 3} hubs</span>` : ''}</div>
         <div class="meta"><span>${x.isMap ? 'Above the seven: who owns which decision' : `${x.ideas} ideas, ${x.signedIdeas} signed`}</span><span>${x.cites} cited</span><span>${x.words} words</span><span class="badge ${k}">${k}</span></div></button>`; }).join('')}</div></div>`;
   } else {
+    const dec = openDecision && (t.decisions || []).find(d => d.id === openDecision);
+    if (dec) {
+      const projs = Object.keys(dec.roll || {}).sort();
+      el.innerHTML = `<article><button class="back" data-dback>← ${esc(t.name)}</button>
+        <div class="chips" style="margin:6px 0"><span class="chip">Decision ${esc(dec.id)}</span></div>
+        <h1>${esc(dec.question)}</h1>
+        ${themeState(dec, 'decision')}${dec.html}
+        <h3>How our projects stand</h3>${projs.length ? `<table class="dec"><thead><tr><th>Project</th><th>Met</th><th>Partial</th><th>Gap</th></tr></thead><tbody>${projs.map(p => `<tr><td>${esc(p)}</td><td>${dec.roll[p].met}</td><td>${dec.roll[p].partial}</td><td>${dec.roll[p].gap}</td></tr>`).join('')}</tbody></table><p class="note">Counts are feature checks citing this decision's ideas.</p>` : '<p class="empty">No feature cites these ideas yet.</p>'}
+        <h3>Ideas (${dec.ideas.length})</h3><ul>${dec.ideas.map(s => { const n = nodeById.get('c:' + s); return `<li><a class="nl" href="#" data-go="c:${esc(s)}">${esc(n ? n.label : s)}</a>${n && stateOf(n).k === 'agreed' ? ' <span class="empty">(agreed)</span>' : ''}</li>`; }).join('')}</ul>
+        <div class="hist">${(dec.history || []).map(esc).join('<br>')}</div></article>`;
+    } else {
+    const decs = t.decisions || [];
+    const sum = d => Object.values(d.roll || {}).reduce((a, r) => ({ met: a.met + r.met, partial: a.partial + r.partial, gap: a.gap + r.gap }), { met: 0, partial: 0, gap: 0 });
     el.innerHTML = `<article><button class="back" data-back>← All themes</button>
       <h1>${esc(t.name)}</h1><p class="lede">${esc(t.summary)}</p>
       <div class="chips" style="margin:0 0 14px">${t.hubs.map(h => `<a class="chip" href="#" data-go="hub:${esc(h)}">${esc(h)}</a>`).join('')}</div>
-      ${themeState(t)}${t.html}
+      ${themeState(t)}
+      ${decs.length ? `<h2>Decisions (${decs.length})</h2><table class="dec"><thead><tr><th>Decision</th><th>Ideas</th><th>Projects: met / partial / gap</th><th></th></tr></thead><tbody>${decs.map(d => { const c = sum(d); const k = stateOf(d).k;
+        return `<tr><td><a class="nl" href="#" data-dec="${esc(d.id)}">${esc(d.question)}</a></td><td>${d.ideas.length}</td><td>${c.met + c.partial + c.gap ? `${c.met} / ${c.partial} / ${c.gap}` : '<span class="empty">none yet</span>'}</td><td><span class="badge ${k}">${k}</span></td></tr>`; }).join('')}</tbody></table>` : ''}
+      ${t.html}
       <div class="hist">${t.history.map(esc).join('<br>')}</div></article>`;
+    }
   }
-  el.querySelectorAll('[data-theme]').forEach(b => b.onclick = () => { openTheme = b.dataset.theme; renderThemes(); el.scrollTop = 0; });
-  el.querySelectorAll('[data-back]').forEach(b => b.onclick = () => { openTheme = null; renderThemes(); el.scrollTop = 0; });
+  el.querySelectorAll('[data-theme]').forEach(b => b.onclick = () => { openTheme = b.dataset.theme; openDecision = null; renderThemes(); el.scrollTop = 0; });
+  el.querySelectorAll('[data-back]').forEach(b => b.onclick = () => { openTheme = null; openDecision = null; renderThemes(); el.scrollTop = 0; });
+  el.querySelectorAll('[data-dec]').forEach(b => b.onclick = ev => { ev.preventDefault(); openDecision = b.dataset.dec; renderThemes(); el.scrollTop = 0; });
+  el.querySelectorAll('[data-dback]').forEach(b => b.onclick = () => { openDecision = null; renderThemes(); el.scrollTop = 0; });
   el.querySelectorAll('[data-go]').forEach(b => b.onclick = ev => { ev.preventDefault(); goNode(b.dataset.go); });
-  el.querySelectorAll('[data-tst]').forEach(b => b.onclick = () => setState(t, b.dataset.tst));
+  const dec = t && openDecision && (t.decisions || []).find(d => d.id === openDecision);
+  el.querySelectorAll('[data-tst]').forEach(b => b.onclick = () => setState(dec || t, b.dataset.tst));
   if (t) el.scrollTop = y;
 }
 document.getElementById('vThemes').onclick = () => setView('themes');

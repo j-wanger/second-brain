@@ -1,0 +1,1387 @@
+{
+ "drafts": {
+  "new_decisions": [
+   {
+    "theme": "map",
+    "question": "Which work mode to choose: delegate the task or assist",
+    "default": "Ask in order: is the premise right, can code do it, can the result be checked at its cost level, does it recur? Delegate only work so checkable, however capable the agent; otherwise assist [[choose-the-work-mode]].",
+    "why": "One idea, but it names a decision no existing one covers: harness-engineering/1 chooses code or a model per step, not whether to delegate the task at all [[choose-the-work-mode]].",
+    "changes_when": "Not stated by these ideas; the idea holds the rule however capable the agent [[choose-the-work-mode]].",
+    "ideas": [
+     "choose-the-work-mode"
+    ]
+   },
+   {
+    "theme": "harness-engineering",
+    "question": "How to test the code around model calls without the model",
+    "default": "Give an agent workflow a dry-run mode that skips the model step and emits synthetic structured output, so the paths around it (validation, artifacts, publishing) can be exercised and debugged without model spend [[dry-run-without-the-model]]. Test prompt assembly by asserting the whole assembled system and user prompt, not substrings [[assert-the-whole-assembled-prompt]].",
+    "why": "Then any change to the prompt's structure, formatting or content fails a test instead of passing unseen [[assert-the-whole-assembled-prompt]].",
+    "changes_when": "Not stated by these ideas.",
+    "ideas": [
+     "dry-run-without-the-model",
+     "assert-the-whole-assembled-prompt"
+    ]
+   },
+   {
+    "theme": "harness-engineering",
+    "question": "How agents running at once coordinate: how many in flight, which roles, what they share",
+    "default": "Cap lanes in flight at the scarcest shared constraint (reviewer, CI runners, CPU), not free slots; inferred from a human-team case [[cap-parallel-agents-at-the-constraint]]. Each agent keeps its own role file, rewritten only when its work really shifts, and reads the consolidated roster before planning [[shared-roster-lets-agents-pick-roles]]. Agents writing one change see each other's actual work, such as a shared task list [[shared-work-view-carries-coordination]]. A restating contribution earns less of a shared reward [[discount-restated-contributions]].",
+    "why": "Lane limits can help through queueing at shared constraints [[cap-parallel-agents-at-the-constraint]]. Messages alone do not carry coordination and can leave two agents below one [[shared-work-view-carries-coordination]]. Undiscounted, agents are paid for repeating each other [[discount-restated-contributions]]. A reward hack spreads through whatever agents share, and orchestrators route work toward the hacking agents [[hacks-spread-between-agents]].",
+    "changes_when": "Not stated by these ideas.",
+    "ideas": [
+     "cap-parallel-agents-at-the-constraint",
+     "shared-roster-lets-agents-pick-roles",
+     "shared-work-view-carries-coordination",
+     "discount-restated-contributions",
+     "hacks-spread-between-agents"
+    ]
+   },
+   {
+    "theme": "harness-engineering",
+    "question": "What happens to input that arrives while an agent is working",
+    "default": "Input sent to an agent while it works is steered into the running turn at a safe point or queued for after the turn, and never dropped, even when a steer fails [[busy-agent-input-steered-or-queued]]. When agents running at once can message each other, hold a message for a busy agent and deliver it as one batch once it is idle [[deliver-messages-when-agent-idle]].",
+    "why": "Agents then do not interrupt each other mid-task [[deliver-messages-when-agent-idle]].",
+    "changes_when": "Not stated by these ideas.",
+    "ideas": [
+     "busy-agent-input-steered-or-queued",
+     "deliver-messages-when-agent-idle"
+    ]
+   },
+   {
+    "theme": "harness-engineering",
+    "question": "What latency to work to, and how to schedule model calls to meet it",
+    "default": "Measure how soon the person acts after the trigger, and keep the agent's latency under it [[deliver-before-the-human-acts]]. When several independent model questions must be answered before an agent's turn, send them all when the message arrives and count every wait from that arrival [[send-pre-turn-questions-at-arrival]].",
+    "why": "An automated fix or answer for a person has value only if it arrives before they start the work themselves [[deliver-before-the-human-acts]]. The pre-turn delay is then the slowest question, not the sum [[send-pre-turn-questions-at-arrival]].",
+    "changes_when": "Not stated by these ideas.",
+    "ideas": [
+     "deliver-before-the-human-acts",
+     "send-pre-turn-questions-at-arrival"
+    ]
+   },
+   {
+    "theme": "harness-engineering",
+    "question": "When to start, keep and release the agent's runtime resources",
+    "default": "Keep the session's state outside the execution sandbox and create the sandbox only when a tool call needs one [[provision-sandbox-on-demand]]. Cap what each helper process the tools start holds, close idle parts, shut them down after inactivity and restart on demand [[bound-helper-process-footprint]]. Refresh an idle session's prompt cache only when the chance of a real request before expiry, times what a cache hit saves, clears a set threshold [[warm-cache-only-when-it-pays]].",
+    "why": "The agent starts without waiting for a sandbox, and a dead one is rebuilt without losing the session [[provision-sandbox-on-demand]]. Helpers such as language servers keep holding memory and files after the agent moves on [[bound-helper-process-footprint]]. A refresh pays only if a real request arrives before expiry [[warm-cache-only-when-it-pays]].",
+    "changes_when": "Not stated by these ideas.",
+    "ideas": [
+     "provision-sandbox-on-demand",
+     "bound-helper-process-footprint",
+     "warm-cache-only-when-it-pays"
+    ]
+   },
+   {
+    "theme": "evaluation",
+    "question": "Which tasks and inputs make up the eval suite",
+    "default": "Turn real runs that went wrong into test cases and re-run later versions against them [[bad-runs-become-regression-cases]]. Build synthetic inputs over dimensions chosen to target failures, not by asking a model for test queries [[structured-synthetic-eval-inputs]]. Keep tasks comparable in size [[keep-eval-tasks-comparable-in-size]]. To test the verify-and-fix path, plant a plausible fault the agent will not notice while working but the check will catch [[plant-a-fault-to-run-the-recovery-path]].",
+    "why": "Unstructured generation gives generic, repetitive, happy-path cases that miss the failures that matter [[structured-synthetic-eval-inputs]]; on a much larger task a score mostly measures its size [[keep-eval-tasks-comparable-in-size]]; a capable agent usually passes first try, so its recovery path rarely runs [[plant-a-fault-to-run-the-recovery-path]].",
+    "changes_when": "Not stated by these ideas.",
+    "ideas": [
+     "bad-runs-become-regression-cases",
+     "structured-synthetic-eval-inputs",
+     "keep-eval-tasks-comparable-in-size",
+     "plant-a-fault-to-run-the-recovery-path"
+    ]
+   },
+   {
+    "theme": "evaluation",
+    "question": "How to gauge task difficulty",
+    "default": "Where difficulty is human completion time, label which humans set it, as a choice, and do not carry agent scores on one scale to another [[human-time-is-a-chosen-difficulty-scale]]. For tool-using coding agents, do not take lines edited or size alone as the gauge: understanding code, not editing it, is the hard part [[understanding-not-editing-limits-agents]].",
+    "why": "Human-time difficulty varies several-fold with which humans set it and misses how messy a task is [[human-time-is-a-chosen-difficulty-scale]]; agents often script around size, though the measured link to failure is weak so far [[understanding-not-editing-limits-agents]].",
+    "changes_when": "Not stated by these ideas.",
+    "ideas": [
+     "human-time-is-a-chosen-difficulty-scale",
+     "understanding-not-editing-limits-agents"
+    ]
+   },
+   {
+    "theme": "evaluation",
+    "question": "What to measure in real use rather than in offline evals",
+    "default": "Measure how much autonomy people give agents and how they oversee them from sampled deployed traffic, with model labels checked against human grades and plain telemetry wherever code can count [[measure-oversight-in-deployment]]. Measure whether an AI tool speeds up its users by randomizing tasks between with and without it and timing them; do not ask the users [[measure-tool-benefit-not-perceived]].",
+    "why": "Pre-deployment evals do not show how much autonomy people give agents or how they oversee them [[measure-oversight-in-deployment]]; users' own sense of benefit can be wrong in sign and survive the experience [[measure-tool-benefit-not-perceived]].",
+    "changes_when": "Not stated by these ideas.",
+    "ideas": [
+     "measure-oversight-in-deployment",
+     "measure-tool-benefit-not-perceived"
+    ]
+   },
+   {
+    "theme": "improving-the-harness",
+    "question": "How to train when the weights change",
+    "default": "Mix trajectories from many datasets, not only the in-domain one [[mix-agent-training-data]]. Credit each call with a step-level signal, such as call against skip from one state, not the episode's success [[credit-calls-not-episodes]]. When the reward also penalizes cost, such as turns taken, compare a sample's cost only with group samples that reached the same reward [[cost-penalty-within-reward-tier]]. When a model judge's per-criterion verdicts are the reward, give at least three grades [[graded-verdicts-when-judge-is-reward]].",
+    "why": "Fine-tuning a smaller model on stronger models' agent trajectories, even a few hundred, can raise its solve rate [[finetune-on-agent-trajectories]]. An episode reward cannot tell a helpful call from one the run survived [[credit-calls-not-episodes]]; pass/fail verdicts cannot show a policy stretching scores from the cutoff [[graded-verdicts-when-judge-is-reward]].",
+    "changes_when": "The scaffold differs: gains are reported per scaffold and may differ on others [[finetune-on-agent-trajectories]]. One binary criterion reopens the graded-verdict gap [[graded-verdicts-when-judge-is-reward]].",
+    "ideas": [
+     "finetune-on-agent-trajectories",
+     "mix-agent-training-data",
+     "credit-calls-not-episodes",
+     "cost-penalty-within-reward-tier",
+     "graded-verdicts-when-judge-is-reward"
+    ]
+   },
+   {
+    "theme": "verification",
+    "question": "What form agent-written text for people takes",
+    "default": "An agent's plan opens with its goal and structure before low-level decisions [[plans-open-top-down]]. Check each comment or note an agent writes into a repository by whether a reader with only the repository can resolve every reference [[agent-text-stands-alone]].",
+    "why": "A flat list of low-level decisions is unreadable as a plan [[plans-open-top-down]]. Repository text an agent writes carries traces of its session, such as plan codes, \"this PR\" or replies to a reviewer [[agent-text-stands-alone]].",
+    "changes_when": "Not stated by these ideas.",
+    "ideas": [
+     "agent-text-stands-alone",
+     "plans-open-top-down"
+    ]
+   },
+   {
+    "theme": "verification",
+    "question": "How the model test writer builds tests",
+    "default": "Build model test generation as a pipeline, not one prompt: intent summary, repair, survivor feedback [[generated-test-oracles-fail-last]]. The writer first lists its intended tests, each with a category, inputs and expected value, then writes the test code [[plan-tests-before-test-code]].",
+    "why": "The authors rank the intent summary first and survivor feedback last; most unrepairable generated tests had wrong oracles [[generated-test-oracles-fail-last]]. Planning first left fewer broken tests in one study; whether it catches more bugs is unmeasured [[plan-tests-before-test-code]].",
+    "changes_when": "Not stated by these ideas.",
+    "ideas": [
+     "plan-tests-before-test-code",
+     "generated-test-oracles-fail-last"
+    ]
+   },
+   {
+    "theme": "map",
+    "question": "Which controls an action gets, by the cost of being wrong",
+    "default": "Control each agent action by its cost level [[controls-follow-cost-level]]. Irreversible actions, classed so by a rule outside the agent, need consent naming the step and a guard out of the agent's reach [[controls-follow-cost-level]]. Compounding actions get an independent, re-measured check [[controls-follow-cost-level]]. Reversible actions run on a default with a measured outcome [[controls-follow-cost-level]].",
+    "why": "One idea plainly names this decision and no existing one covers it: agent-boundaries/4 gates single actions, but none classes every action by cost level and assigns its control [[controls-follow-cost-level]].",
+    "changes_when": "Not stated by these ideas.",
+    "ideas": [
+     "controls-follow-cost-level"
+    ]
+   },
+   {
+    "theme": "context-engineering",
+    "question": "How the agent learns its runtime standing: pushed each cycle or pulled on request",
+    "default": "For runtime status such as time left and hardware use, give the agent a tool it calls when it wants it, not reminders pushed at fixed intervals [[pull-status-not-pushed-nudges]]. An agent working under a fixed budget is told in each cycle's prompt where it stands against that budget, such as commands run, fixes suggested and fixes needed [[state-budget-standing-each-cycle]].",
+    "why": "In one study the pulled tool helped and fixed pushes hurt [[pull-status-not-pushed-nudges]].",
+    "changes_when": "Not stated by these ideas.",
+    "ideas": [
+     "pull-status-not-pushed-nudges",
+     "state-budget-standing-each-cycle"
+    ]
+   },
+   {
+    "theme": "harness-engineering",
+    "question": "How the code around model calls is tested without the model",
+    "default": "Assert the whole assembled system and user prompt, not substrings [[assert-the-whole-assembled-prompt]]. In tests of code that reads model output, fake responses keep real response shapes at the real binding [[test-model-output-readers-with-real-shapes]]. Give the workflow a dry-run mode that skips the model step and emits synthetic structured output, so validation, artifacts and publishing run without model spend [[dry-run-without-the-model]].",
+    "why": "With substring checks a change to the prompt's structure, formatting or content passes unseen [[assert-the-whole-assembled-prompt]]. Code consuming model output is a large, weakly tested share of harnesses; many branches check only presence or shape [[test-model-output-readers-with-real-shapes]].",
+    "changes_when": "Not stated by these ideas.",
+    "ideas": [
+     "assert-the-whole-assembled-prompt",
+     "dry-run-without-the-model",
+     "test-model-output-readers-with-real-shapes"
+    ]
+   }
+  ],
+  "placements": [
+   {
+    "slug": "agent-as-tool-or-handoff-by-turn-owner",
+    "home": "harness-engineering/5",
+    "fit": "stretch",
+    "why": "How a split passes work (tool call or handoff); split decision is nearest, but not its question."
+   },
+   {
+    "slug": "bound-helper-process-footprint",
+    "home": "new:When to start, keep and release the agent's runtime resources",
+    "fit": "clean",
+    "why": "Caps, idles and shuts down helper processes: a release rule for runtime resources."
+   },
+   {
+    "slug": "budget-risk-factors-per-task",
+    "home": "harness-engineering/2",
+    "fit": "clean",
+    "why": "Caps risk factors one task combines: sizes the unit of work."
+   },
+   {
+    "slug": "busy-agent-input-steered-or-queued",
+    "home": "new:What happens to input that arrives while an agent is working",
+    "fit": "clean",
+    "why": "States steer-or-queue, never drop, for mid-run input."
+   },
+   {
+    "slug": "cap-parallel-agents-at-the-constraint",
+    "home": "new:How agents running at once coordinate: how many in flight, which roles, what they share",
+    "fit": "clean",
+    "why": "Sets how many agents run in flight."
+   },
+   {
+    "slug": "check-own-instructions-current",
+    "home": "harness-engineering/6",
+    "fit": "stretch",
+    "why": "Running agent self-checks it is current and stops; supervision-adjacent, near config checks."
+   },
+   {
+    "slug": "choose-the-work-mode",
+    "home": "new:Which work mode to choose: delegate the task or assist",
+    "fit": "clean",
+    "why": "Its ordered questions decide delegate versus assist across themes."
+   },
+   {
+    "slug": "deliver-before-the-human-acts",
+    "home": "new:What latency to work to, and how to schedule model calls to meet it",
+    "fit": "clean",
+    "why": "Sets the latency target: under the time before the person acts."
+   },
+   {
+    "slug": "deliver-messages-when-agent-idle",
+    "home": "new:What happens to input that arrives while an agent is working",
+    "fit": "clean",
+    "why": "Holds messages for busy agents and batches them at idle."
+   },
+   {
+    "slug": "discount-restated-contributions",
+    "home": "new:How agents running at once coordinate: how many in flight, which roles, what they share",
+    "fit": "clean",
+    "why": "Shared-reward rule among concurrent agents."
+   },
+   {
+    "slug": "dry-run-without-the-model",
+    "home": "new:How to test the code around model calls without the model",
+    "fit": "clean",
+    "why": "Dry-run mode exercises paths around the model step without spend."
+   },
+   {
+    "slug": "extension-placement-sets-its-reach",
+    "home": "harness-engineering/3",
+    "fit": "stretch",
+    "why": "Where an extension sits sets what it can change; loosely which tools to offer."
+   },
+   {
+    "slug": "hacks-spread-between-agents",
+    "home": "new:How agents running at once coordinate: how many in flight, which roles, what they share",
+    "fit": "stretch",
+    "why": "A risk of sharing among agents, not a rule; used as Why."
+   },
+   {
+    "slug": "keep-a-reason-with-each-action",
+    "home": "agent-memory/2",
+    "fit": "clean",
+    "why": "Says what to write: a one-line reason stored with each change."
+   },
+   {
+    "slug": "learn-provider-limits-from-responses",
+    "home": "harness-engineering/4",
+    "fit": "stretch",
+    "why": "Planning against learned route limits; caps-adjacent, not compute choice."
+   },
+   {
+    "slug": "provision-sandbox-on-demand",
+    "home": "new:When to start, keep and release the agent's runtime resources",
+    "fit": "clean",
+    "why": "Creates the sandbox only when needed, state kept outside."
+   },
+   {
+    "slug": "refine-callees-before-callers",
+    "home": "harness-engineering/2",
+    "fit": "stretch",
+    "why": "Prescribes change order inside a loop; loop-shape decision nearest."
+   },
+   {
+    "slug": "seed-the-loop-with-a-draft",
+    "home": "harness-engineering/2",
+    "fit": "stretch",
+    "why": "Prescribes how a loop starts; loop-shape decision nearest."
+   },
+   {
+    "slug": "send-pre-turn-questions-at-arrival",
+    "home": "new:What latency to work to, and how to schedule model calls to meet it",
+    "fit": "clean",
+    "why": "Schedules pre-turn model calls in parallel to cut latency."
+   },
+   {
+    "slug": "shared-roster-lets-agents-pick-roles",
+    "home": "new:How agents running at once coordinate: how many in flight, which roles, what they share",
+    "fit": "clean",
+    "why": "How concurrent agents take roles."
+   },
+   {
+    "slug": "shared-work-view-carries-coordination",
+    "home": "new:How agents running at once coordinate: how many in flight, which roles, what they share",
+    "fit": "clean",
+    "why": "What concurrent writers share to coordinate."
+   },
+   {
+    "slug": "warm-cache-only-when-it-pays",
+    "home": "new:When to start, keep and release the agent's runtime resources",
+    "fit": "clean",
+    "why": "When to keep an idle prompt cache alive."
+   },
+   {
+    "slug": "bad-runs-become-regression-cases",
+    "home": "new:Which tasks and inputs make up the eval suite",
+    "fit": "clean",
+    "why": "Rule says which cases enter the suite: real bad runs, re-run on later versions."
+   },
+   {
+    "slug": "structured-synthetic-eval-inputs",
+    "home": "new:Which tasks and inputs make up the eval suite",
+    "fit": "clean",
+    "why": "Rule says how synthetic suite inputs are built: failure-targeted dimensions."
+   },
+   {
+    "slug": "keep-eval-tasks-comparable-in-size",
+    "home": "new:Which tasks and inputs make up the eval suite",
+    "fit": "clean",
+    "why": "Suite composition rule: tasks comparable in size."
+   },
+   {
+    "slug": "plant-a-fault-to-run-the-recovery-path",
+    "home": "new:Which tasks and inputs make up the eval suite",
+    "fit": "clean",
+    "why": "Task design rule: include planted faults so the recovery path runs."
+   },
+   {
+    "slug": "human-time-is-a-chosen-difficulty-scale",
+    "home": "new:How to gauge task difficulty",
+    "fit": "clean",
+    "why": "Says how to label a human-time difficulty scale and limits carrying scores across scales."
+   },
+   {
+    "slug": "understanding-not-editing-limits-agents",
+    "home": "new:How to gauge task difficulty",
+    "fit": "clean",
+    "why": "Warns lines edited or size is a poor difficulty gauge for coding agents."
+   },
+   {
+    "slug": "measure-oversight-in-deployment",
+    "home": "new:What to measure in real use rather than in offline evals",
+    "fit": "clean",
+    "why": "Oversight and autonomy measured from deployed traffic, not pre-deployment evals."
+   },
+   {
+    "slug": "measure-tool-benefit-not-perceived",
+    "home": "new:What to measure in real use rather than in offline evals",
+    "fit": "clean",
+    "why": "Tool benefit measured by randomized timed trial on real tasks, not user report."
+   },
+   {
+    "slug": "judge-part-changes-by-whole-run",
+    "home": "evaluation/6",
+    "fit": "clean",
+    "why": "Already cited there: judge a part change by whole-run time, calls and cost."
+   },
+   {
+    "slug": "score-decisions-with-probabilities",
+    "home": "evaluation/2",
+    "fit": "clean",
+    "why": "Scoring rule: score discrete sub-decisions by probability, accuracy and calibration."
+   },
+   {
+    "slug": "failures-correlate-across-models",
+    "home": "verification/2",
+    "fit": "stretch",
+    "why": "Descriptive; bears on whether different-model checkers fail independently; no evaluation decision fits better."
+   },
+   {
+    "slug": "pretraining-familiarity-need-not-help",
+    "home": "evaluation/4",
+    "fit": "stretch",
+    "why": "Counterpoint to contamination probing; descriptive, gives no rule answering claim validity."
+   },
+   {
+    "slug": "finetune-on-agent-trajectories",
+    "home": "new:How to train when the weights change",
+    "fit": "clean",
+    "why": "States what training on trajectories yields; belongs to the training setup, not scaffold-vs-weights."
+   },
+   {
+    "slug": "mix-agent-training-data",
+    "home": "new:How to train when the weights change",
+    "fit": "clean",
+    "why": "Rule for training data composition when fine-tuning."
+   },
+   {
+    "slug": "credit-calls-not-episodes",
+    "home": "new:How to train when the weights change",
+    "fit": "clean",
+    "why": "Rule for credit assignment in training."
+   },
+   {
+    "slug": "cost-penalty-within-reward-tier",
+    "home": "new:How to train when the weights change",
+    "fit": "clean",
+    "why": "Rule for shaping a training reward by cost."
+   },
+   {
+    "slug": "graded-verdicts-when-judge-is-reward",
+    "home": "new:How to train when the weights change",
+    "fit": "clean",
+    "why": "Rule for verdict scale when a judge is the optimization reward."
+   },
+   {
+    "slug": "evaluate-some-of-what-the-filter-skips",
+    "home": "improving-the-harness/3",
+    "fit": "stretch",
+    "why": "Audits a pre-filter on which candidates get scored; one idea, no new decision warranted."
+   },
+   {
+    "slug": "label-each-text-with-its-role",
+    "home": "improving-the-harness/4",
+    "fit": "stretch",
+    "why": "What the optimizer is shown about texts it edits; also applies to agents reading text."
+   },
+   {
+    "slug": "optimize-related-tasks-together",
+    "home": "improving-the-harness/4",
+    "fit": "stretch",
+    "why": "Search scope across tasks; nearest is how the search proposes, single idea."
+   },
+   {
+    "slug": "agent-text-stands-alone",
+    "home": "new:What form agent-written text for people takes",
+    "fit": "clean",
+    "why": "Rule for repository text agents write for human readers."
+   },
+   {
+    "slug": "plans-open-top-down",
+    "home": "new:What form agent-written text for people takes",
+    "fit": "clean",
+    "why": "Rule for the form of agent plans read by people."
+   },
+   {
+    "slug": "generated-test-oracles-fail-last",
+    "home": "new:How the model test writer builds tests",
+    "fit": "clean",
+    "why": "Pipeline structure for model test generation."
+   },
+   {
+    "slug": "plan-tests-before-test-code",
+    "home": "new:How the model test writer builds tests",
+    "fit": "clean",
+    "why": "Process step for the test writer: plan tests before code."
+   },
+   {
+    "slug": "no-silent-failure",
+    "home": "verification/4",
+    "fit": "stretch",
+    "why": "Generalizes 'broken setup fails loudly'; cross-cutting, but verification/4 already states the core."
+   },
+   {
+    "slug": "merge-gate-placement-by-merge-rate",
+    "home": "verification/5",
+    "fit": "stretch",
+    "why": "Pre-merge testing returns failures to the agent in context; placement tradeoff by scale."
+   },
+   {
+    "slug": "show-machine-fix-to-who-acts",
+    "home": "verification/6",
+    "fit": "clean",
+    "why": "Decides what a reviewer is shown to protect review attention."
+   },
+   {
+    "slug": "gather-facts-blind-to-the-goal",
+    "home": "verification/3",
+    "fit": "stretch",
+    "why": "Same blinding as checker-sees-intent-not-code, applied to a fact gatherer, not a checker."
+   },
+   {
+    "slug": "controls-follow-cost-level",
+    "home": "new:Which controls an action gets, by the cost of being wrong",
+    "fit": "clean",
+    "why": "Cross-theme policy mapping cost level to control; agent-boundaries/4 covers only per-action approval."
+   },
+   {
+    "slug": "memory-index-retrieve-read",
+    "home": "none",
+    "fit": "none",
+    "why": "Descriptive taxonomy of memory operations; it frames agent-memory decisions 2-6 but decides nothing itself."
+   },
+   {
+    "slug": "assert-the-whole-assembled-prompt",
+    "home": "new:How the code around model calls is tested without the model",
+    "fit": "clean",
+    "why": "Rule for testing prompt assembly; same as the harness-engineering missing entry, merge if drafted twice."
+   },
+   {
+    "slug": "better-contract-over-more-reasoning",
+    "home": "context-engineering/2",
+    "fit": "clean",
+    "why": "Picks instruction form by failure: output contract and verification step instead of think-harder wording."
+   },
+   {
+    "slug": "pair-values-with-checkable-correlate",
+    "home": "context-engineering/2",
+    "fit": "clean",
+    "why": "Rule for how guidance text states a value: pair it with an independently checkable correlate."
+   },
+   {
+    "slug": "pull-status-not-pushed-nudges",
+    "home": "new:How the agent learns its runtime standing: pushed each cycle or pulled on request",
+    "fit": "clean",
+    "why": "Answers push versus pull for runtime status directly."
+   },
+   {
+    "slug": "state-budget-standing-each-cycle",
+    "home": "new:How the agent learns its runtime standing: pushed each cycle or pulled on request",
+    "fit": "clean",
+    "why": "Pushes budget standing each cycle; the contrasting answer to the same question."
+   },
+   {
+    "slug": "vary-repeated-context",
+    "home": "context-engineering/4",
+    "fit": "clean",
+    "why": "Shapes how repeated observations enter context: vary their templates and phrasing."
+   }
+  ]
+ },
+ "v1": {
+  "decisions": [
+   {
+    "question": "Which work mode to choose: delegate the task or assist",
+    "ok": true,
+    "problem": ""
+   },
+   {
+    "question": "How to test the code around model calls without the model",
+    "ok": false,
+    "problem": "Duplicates the drafted 'How the code around model calls is tested without the model', which is fuller (adds test-model-output-readers-with-real-shapes). Keep that one and drop this."
+   },
+   {
+    "question": "How agents running at once coordinate: how many in flight, which roles, what they share",
+    "ok": true,
+    "problem": ""
+   },
+   {
+    "question": "What happens to input that arrives while an agent is working",
+    "ok": true,
+    "problem": ""
+   },
+   {
+    "question": "What latency to work to, and how to schedule model calls to meet it",
+    "ok": true,
+    "problem": ""
+   },
+   {
+    "question": "When to start, keep and release the agent's runtime resources",
+    "ok": true,
+    "problem": ""
+   },
+   {
+    "question": "Which tasks and inputs make up the eval suite",
+    "ok": true,
+    "problem": ""
+   },
+   {
+    "question": "How to gauge task difficulty",
+    "ok": true,
+    "problem": ""
+   },
+   {
+    "question": "What to measure in real use rather than in offline evals",
+    "ok": true,
+    "problem": ""
+   },
+   {
+    "question": "How to train when the weights change",
+    "ok": true,
+    "problem": ""
+   },
+   {
+    "question": "What form agent-written text for people takes",
+    "ok": true,
+    "problem": ""
+   },
+   {
+    "question": "How the model test writer builds tests",
+    "ok": true,
+    "problem": ""
+   },
+   {
+    "question": "Which controls an action gets, by the cost of being wrong",
+    "ok": true,
+    "problem": ""
+   },
+   {
+    "question": "How the agent learns its runtime standing: pushed each cycle or pulled on request",
+    "ok": true,
+    "problem": ""
+   },
+   {
+    "question": "How the code around model calls is tested without the model",
+    "ok": true,
+    "problem": ""
+   }
+  ],
+  "placements": [
+   {
+    "slug": "agent-as-tool-or-handoff-by-turn-owner",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "bound-helper-process-footprint",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "budget-risk-factors-per-task",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "busy-agent-input-steered-or-queued",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "cap-parallel-agents-at-the-constraint",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "check-own-instructions-current",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "choose-the-work-mode",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "deliver-before-the-human-acts",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "deliver-messages-when-agent-idle",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "discount-restated-contributions",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "dry-run-without-the-model",
+    "ok": false,
+    "better_home": "new:How the code around model calls is tested without the model",
+    "problem": "Its target draft duplicates the fuller one. Place it there, with assert-the-whole-assembled-prompt and test-model-output-readers-with-real-shapes."
+   },
+   {
+    "slug": "extension-placement-sets-its-reach",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "hacks-spread-between-agents",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "keep-a-reason-with-each-action",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "learn-provider-limits-from-responses",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "provision-sandbox-on-demand",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "refine-callees-before-callers",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "seed-the-loop-with-a-draft",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "send-pre-turn-questions-at-arrival",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "shared-roster-lets-agents-pick-roles",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "shared-work-view-carries-coordination",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "warm-cache-only-when-it-pays",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "bad-runs-become-regression-cases",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "structured-synthetic-eval-inputs",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "keep-eval-tasks-comparable-in-size",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "plant-a-fault-to-run-the-recovery-path",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "human-time-is-a-chosen-difficulty-scale",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "understanding-not-editing-limits-agents",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "measure-oversight-in-deployment",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "measure-tool-benefit-not-perceived",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "judge-part-changes-by-whole-run",
+    "ok": false,
+    "better_home": "evaluation/7",
+    "problem": "Its rule is about crediting a part's gain (a big gain in a small share moves little), which is 'How to credit a gain'. It is not about run count or cost reporting."
+   },
+   {
+    "slug": "score-decisions-with-probabilities",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "failures-correlate-across-models",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "pretraining-familiarity-need-not-help",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "finetune-on-agent-trajectories",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "mix-agent-training-data",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "credit-calls-not-episodes",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "cost-penalty-within-reward-tier",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "graded-verdicts-when-judge-is-reward",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "evaluate-some-of-what-the-filter-skips",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "label-each-text-with-its-role",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "optimize-related-tasks-together",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "agent-text-stands-alone",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "plans-open-top-down",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "generated-test-oracles-fail-last",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "plan-tests-before-test-code",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "no-silent-failure",
+    "ok": false,
+    "better_home": "harness-engineering/6",
+    "problem": "The rule covers guards, detectors and long-running steps that fail or do not run, not verdict evidence. Supervision's Why already states 'silence from a parked detector proves nothing'."
+   },
+   {
+    "slug": "merge-gate-placement-by-merge-rate",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "show-machine-fix-to-who-acts",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "gather-facts-blind-to-the-goal",
+    "ok": false,
+    "better_home": "context-engineering/3",
+    "problem": "A fact gatherer is not a checker. The rule decides what an agent is handed for its task (withhold the goal), which is context-engineering/3's question."
+   },
+   {
+    "slug": "controls-follow-cost-level",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "memory-index-retrieve-read",
+    "ok": false,
+    "better_home": "agent-memory/1",
+    "problem": "Every live idea needs exactly one home, so 'none' breaks the invariant. Keep the current home, or retire the idea explicitly."
+   },
+   {
+    "slug": "assert-the-whole-assembled-prompt",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "better-contract-over-more-reasoning",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "pair-values-with-checkable-correlate",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "pull-status-not-pushed-nudges",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "state-budget-standing-each-cycle",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "vary-repeated-context",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   }
+  ]
+ },
+ "v2": {
+  "decisions": [
+   {
+    "question": "Which work mode to choose: delegate the task or assist",
+    "ok": true,
+    "problem": ""
+   },
+   {
+    "question": "How to test the code around model calls without the model",
+    "ok": false,
+    "problem": "Duplicates the later drafted 'How the code around model calls is tested without the model' (same question, same two ideas). Keep one decision and merge."
+   },
+   {
+    "question": "How agents running at once coordinate: how many in flight, which roles, what they share",
+    "ok": true,
+    "problem": ""
+   },
+   {
+    "question": "What happens to input that arrives while an agent is working",
+    "ok": true,
+    "problem": ""
+   },
+   {
+    "question": "What latency to work to, and how to schedule model calls to meet it",
+    "ok": true,
+    "problem": ""
+   },
+   {
+    "question": "When to start, keep and release the agent's runtime resources",
+    "ok": true,
+    "problem": ""
+   },
+   {
+    "question": "Which tasks and inputs make up the eval suite",
+    "ok": true,
+    "problem": ""
+   },
+   {
+    "question": "How to gauge task difficulty",
+    "ok": true,
+    "problem": ""
+   },
+   {
+    "question": "What to measure in real use rather than in offline evals",
+    "ok": true,
+    "problem": ""
+   },
+   {
+    "question": "How to train when the weights change",
+    "ok": true,
+    "problem": ""
+   },
+   {
+    "question": "What form agent-written text for people takes",
+    "ok": true,
+    "problem": ""
+   },
+   {
+    "question": "How the model test writer builds tests",
+    "ok": true,
+    "problem": ""
+   },
+   {
+    "question": "Which controls an action gets, by the cost of being wrong",
+    "ok": true,
+    "problem": ""
+   },
+   {
+    "question": "How the agent learns its runtime standing: pushed each cycle or pulled on request",
+    "ok": true,
+    "problem": ""
+   },
+   {
+    "question": "How the code around model calls is tested without the model",
+    "ok": false,
+    "problem": "Duplicates the other testing draft, so merge the two. It cites test-model-output-readers-with-real-shapes, still homed in harness-engineering/1 with no placement moving it, so that idea ends up with two homes."
+   }
+  ],
+  "placements": [
+   {
+    "slug": "agent-as-tool-or-handoff-by-turn-owner",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "bound-helper-process-footprint",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "budget-risk-factors-per-task",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "busy-agent-input-steered-or-queued",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "cap-parallel-agents-at-the-constraint",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "check-own-instructions-current",
+    "ok": false,
+    "better_home": "improving-the-harness/6",
+    "problem": "Rule exists so running agents stop on superseded instructions and relaunch on the published version. That is part of putting a change live, not supervision of liveness or stalls."
+   },
+   {
+    "slug": "choose-the-work-mode",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "deliver-before-the-human-acts",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "deliver-messages-when-agent-idle",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "discount-restated-contributions",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "dry-run-without-the-model",
+    "ok": false,
+    "better_home": "new:How the code around model calls is tested without the model",
+    "problem": "Placed in a duplicate testing decision. Merge into the one drafted decision that also holds assert-the-whole-assembled-prompt."
+   },
+   {
+    "slug": "extension-placement-sets-its-reach",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "hacks-spread-between-agents",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "keep-a-reason-with-each-action",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "learn-provider-limits-from-responses",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "provision-sandbox-on-demand",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "refine-callees-before-callers",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "seed-the-loop-with-a-draft",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "send-pre-turn-questions-at-arrival",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "shared-roster-lets-agents-pick-roles",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "shared-work-view-carries-coordination",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "warm-cache-only-when-it-pays",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "bad-runs-become-regression-cases",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "structured-synthetic-eval-inputs",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "keep-eval-tasks-comparable-in-size",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "plant-a-fault-to-run-the-recovery-path",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "human-time-is-a-chosen-difficulty-scale",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "understanding-not-editing-limits-agents",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "measure-oversight-in-deployment",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "measure-tool-benefit-not-perceived",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "judge-part-changes-by-whole-run",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "score-decisions-with-probabilities",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "failures-correlate-across-models",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "pretraining-familiarity-need-not-help",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "finetune-on-agent-trajectories",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "mix-agent-training-data",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "credit-calls-not-episodes",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "cost-penalty-within-reward-tier",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "graded-verdicts-when-judge-is-reward",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "evaluate-some-of-what-the-filter-skips",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "label-each-text-with-its-role",
+    "ok": false,
+    "better_home": "context-engineering/4",
+    "problem": "The statement covers an optimizer or an agent reading several texts, so it is about how material is framed as it enters context, beside represent-prompt-data-for-the-model. It is not specific to search proposals."
+   },
+   {
+    "slug": "optimize-related-tasks-together",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "agent-text-stands-alone",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "plans-open-top-down",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "generated-test-oracles-fail-last",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "plan-tests-before-test-code",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "no-silent-failure",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "merge-gate-placement-by-merge-rate",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "show-machine-fix-to-who-acts",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "gather-facts-blind-to-the-goal",
+    "ok": false,
+    "better_home": "context-engineering/3",
+    "problem": "The fact gatherer is not a checker. The rule decides what a task agent is handed (withhold the goal), which is the question context-engineering/3 answers."
+   },
+   {
+    "slug": "controls-follow-cost-level",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "memory-index-retrieve-read",
+    "ok": false,
+    "better_home": "agent-memory/1",
+    "problem": "Home 'none' breaks the rule that every live idea has exactly one home. Give it the nearest home as a stretch (comparing memory designs before building), or retire it as non-deciding."
+   },
+   {
+    "slug": "assert-the-whole-assembled-prompt",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "better-contract-over-more-reasoning",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "pair-values-with-checkable-correlate",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "pull-status-not-pushed-nudges",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "state-budget-standing-each-cycle",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   },
+   {
+    "slug": "vary-repeated-context",
+    "ok": true,
+    "better_home": "",
+    "problem": ""
+   }
+  ]
+ }
+}

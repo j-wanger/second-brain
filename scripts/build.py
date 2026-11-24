@@ -227,6 +227,20 @@ if os.path.exists(_mf):  # the page above the seven (THEMES.md v3): first card, 
                        'summary': _summary, 'html': _md(_main.strip()[len(_summary):]), 'statement': _main.strip(), 'ideas': 0, 'signedIdeas': 0,
                        'cites': len(set(re.findall(r'\[\[([a-z0-9-]+)\]\]', _main))), 'words': len(re.sub(r'\[\[[^\]]+\]\]', 'x', _main).split()),
                        'history': [l[2:] for l in _d.lines('History')]})
+# decisions (owner choice 2026-11-23): each theme's design decisions, the unit features roll up to and the owner signs (db key decision:<id>)
+import decisions as _dc
+_gov = _dc.governance(); _dec_by = collections.defaultdict(list)
+for _id, _x in _dc.load().items():
+    _body = _x['body'].split('\n## History')[0].strip(); _ids = _x.get('ideas') or []
+    _roll = collections.defaultdict(lambda: {'met': 0, 'partial': 0, 'gap': 0})
+    for _s in _ids:
+        for _p, _st in _gov.get(_s, []):
+            if _st in ('met', 'partial', 'gap'): _roll[_p][_st] += 1
+    _dec_by[_x['theme']].append({'id': _id, 'sk': 'decision:' + _id, 'question': _x['question'], 'statement': _body, 'html': _md(re.sub(r'\n(?=\*\*(Default|Why|Changes when|Exception):)', '\n\n', _body)),
+                                 'ideas': _ids, 'governing': sum(1 for _s in _ids if _s in _gov), 'roll': dict(_roll), 'status': _x.get('status'),
+                                 'history': [l[2:] for l in _x['body'].split('\n## History', 1)[-1].strip().split('\n') if l.startswith('- ')]})
+for _th in _themes:
+    _th['decisions'] = sorted(_dec_by.get(_th['slug'], []), key=lambda d: [int(x) if x.isdigit() else x for x in re.split(r'(\d+)', d['id'])])
 data['themes'] = _themes
 data['shape'] = {'projects': _projs, 'rows': sorted((_hub_row(h) for h in H), key=lambda r: -r['ideas'])}
 os.makedirs(P('site'), exist_ok=True)

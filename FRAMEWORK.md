@@ -214,6 +214,15 @@ Above the problem hubs sit 7 themes, each a discipline: context engineering, age
 
 A theme file (`themes/<slug>.md`, brief in `THEMES.md`) is a long reading: an 80-word stance, a 900-1500 word strategy set out as the design decisions a builder makes, the tensions and open questions, and where the consumer projects stand. It cites every signed idea with its theme (lint checks) and states no idea more strongly than its statement. Themes are written from a pack of their ideas, checked by an independent verifier, revised, and checked again; the owner signs them off in the Atlas, which opens on them. A sign-off holds only while the text is unchanged. New ideas get a theme from the resolver (PROCESS step 5). When the ideas under a theme change, the theme is rewritten from a fresh pack (not yet automated).
 
+## 8d. Decisions: the governing layer (decided 2026-11-23, owner choice "a")
+
+Asked whether themes could become high-level design principles that govern product designs, with ideas and evidence under each, a dry run (`review/principles/`) showed a theme is a domain, not one principle, and a theme's decision sections are bundles of rules, not one-sentence principles. Owner chose: the addressable governing unit is the **decision** (`decisions/<theme>/<nn>-<slug>.md`): a question a product team decides, its Default / Why / Changes when, and the ideas whose home it is. Every live idea has exactly one home decision (`./sb decisions check`; a lint warning until placing a new idea is part of ingest). Ideas stay the unit features cite, because only an idea is specific enough to carry a check; a decision's standing is rolled up from its ideas' feature checks (`./sb decisions rollup`, shown in the Atlas). Decisions are signed off one by one (db key `decision:<id>`).
+
+- 49 decisions were extracted verbatim from the theme readings; `./sb decisions check` keeps them equal to their theme section until theme readings are generated from decisions.
+- 14 were added where ideas fit no decision: 12 inside themes, 2 cross-cutting policies under `decisions/map/` (work mode; controls by cost of being wrong). They were drafted only from their ideas' statements, each rule cited, and passed two independent verifiers; they are not yet in a theme reading.
+- 12 ideas are placed loosely (`loose:` in the decision file).
+- Open (owner): whether the reading queue moves from ideas to decisions; whether theme readings are regenerated from decisions (that resets theme sign-offs); whether PROCESS.md makes placing a new idea part of ingest.
+
 ## 9. Tried and set aside
 
 - **Six depth layers per concept** (what, why, how, limits, links, stance). Generic, and it filed the article without helping Jake learn it.
