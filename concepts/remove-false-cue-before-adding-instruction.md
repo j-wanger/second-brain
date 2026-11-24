@@ -14,7 +14,9 @@ When nothing measures how a wording change in model-facing text alters behaviour
 ## Implementations
 - sources/repos/tintinweb__pi-subagents.md: src/status-note.ts: two instructions tried in a subagent's status note were cut, and the tool the parent is steered away from is never named, since naming it only raises its salience (unmeasured)
 - sources/repos/bmad-code-org__BMAD-METHOD.md: an ambiguous "with-argument" clause in workflow help chaining led models to read help.md as skill calls; the fix removed the clause rather than adding guidance (the case to avoid, unmeasured)
+- sources/web/developers-openai-com-cookbook-examples-gpt-5-gpt-5-prompting-guide.md: Cursor found a 'be thorough' instruction counterproductive with GPT-5 and removed the maximize_ prefix and softened it rather than adding guidance; OpenAI reports removing contradictory instructions improved performance (vendor and partner anecdote, unmeasured)
 
 ## History
 - 2026-11-18 b160: created from the pi-subagents repo study
 - 2026-11-23 b180: refined with the BMAD-METHOD repo study's dropped ambiguous clause (removal lens, note item 33); statement unchanged
+- 2026-11-24 b189: refined with the GPT-5 prompting guide (Cursor's softened thoroughness instruction); statement unchanged

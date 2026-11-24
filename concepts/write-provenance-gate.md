@@ -42,6 +42,7 @@ Record where each memory entry came from. Accept writes only from trusted source
 - sources/repos/openai__openai-agents-python.md: memory consolidation weights user messages, explicit user adoption and validation evidence over assistant-authored recommendations, aims to reduce future user steering, and keeps the source's searchable wording (unmeasured)
 - sources/repos/razzant__ouroboros.md: prompts/SYSTEM.md; memory keeps apart what someone said, what was observed and what is inferred, dated and sourced; a correction is evidence about that moment, not a standing rule unless the person makes it one (unmeasured)
 - sources/repos/yunjeongiya__claude-code-workflow-kit.md: on finishing a feature, generalizable learnings from the work log are added to the instruction file only if the user approves (unmeasured)
+- sources/web/unit42-paloaltonetworks-com-indirect-prompt-injection-poisons-ai-longterm-memory.md: in a proof of concept, a webpage's hidden text steered session summarization into storing attacker instructions, which later sessions loaded into the orchestration prompt to exfiltrate conversation history (no rates; the case to avoid)
 
 ## History
 - 2026-11-15 b3: created from MPBench
@@ -86,3 +87,4 @@ Record where each memory entry came from. Accept writes only from trusted source
 - 2026-11-23 b180: demoted-quotes-became-memory (evidence+) attached from gbrain (removal lens); statement unchanged
 - 2026-11-23 b181: remembered-framing-kept-wrong-memory attached as evidence+ from the admit-only-what-rederives repo study; statement unchanged
 - 2026-11-24 f-b181: verifier b181 (log 23311): remembered-framing-kept-wrong-memory re-attached as mixed (was evidence+): it also limits a gate that trusts by source label; statement unchanged
+- 2026-11-24 b189: refined with Unit 42's memory-poisoning proof of concept (the case to avoid); statement unchanged

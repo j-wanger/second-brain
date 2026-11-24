@@ -14,6 +14,7 @@ A review surface for agent work can raise review speed, reviewer confidence or r
 
 ## Implementations
 - sources/web/arxiv-2602-16844.md: a trace-review interface for web-agent runs was tested on reviewers' speed, accuracy and confidence, and only accuracy showed it did not help
+- sources/web/claude-com-resources-articles-auto-mode-default-in-claude-code.md: Anthropic judged human review of permission prompts by testers' catch rate on one planted dangerous command per session, not by the everyday approval rate, which alone could not show review worked (vendor study)
 
 ## Notes
 - Both samples are small or crowd-based (n=12; N=199 on a nutrition-style task); neither planted errors, so the known verdicts came from the tasks' ground truth.
@@ -21,3 +22,4 @@ A review surface for agent work can raise review speed, reviewer confidence or r
 ## History
 - 2026-11-24 b187: created in the b187 promotion pass from two independent web sources (MSR 2026, Harvard CSCW 2021); closes holds log 23497 and 23494. Stated as accuracy on known verdicts, not detection of planted errors, per the f-b186 correction (log 23519). Theme review-surface (owner's new theme) is not yet in the lint's theme list, so verification stands in.
 - 2026-11-24 f-b187: verifier b187 (log 23524): made a child of measure-checker-on-a-panel, whose statement covers any checker; scoring a reviewer-plus-surface on known right and wrong items is that rule applied, so the statement and name now say only what this adds (speed, confidence and ratings mislead)
+- 2026-11-24 b189: refined with Anthropic's planted dangerous permission prompt study; statement unchanged
