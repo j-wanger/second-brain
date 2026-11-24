@@ -9,7 +9,7 @@ hubs:
   - {hub: unchecked-verdicts, role: primary}
 relations: []
 ---
-Have a model that writes tests first list its intended tests, each with a category, inputs and expected value, then write the test code. In one study this left fewer broken tests; whether it catches more bugs is unmeasured.
+Have a model that writes tests first list its intended tests, each with a category, inputs and expected value, then write the test code. In one study this left fewer broken tests; whether it catches more bugs is unclear.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2610-32548.md: ObligBench's intention-planning prompt asks for a JSON list of intended tests before code; the writers also see the source
@@ -23,3 +23,4 @@ Have a model that writes tests first list its intended tests, each with a catego
 - 2026-11-17 b97: refined with the TestEval repo study; statement unchanged
 - 2026-11-18 b147: refined with the OpenQodex repo study; statement unchanged
 - 2026-11-24 b182: refined with the compound-engineering repo study; statement unchanged
+- 2026-11-24 b184: scenarios-first-prompt-negligible-gain attached as mixed from a chain-of-thought unit-test prompting study; statement reworded 'is unmeasured' to 'is unclear', since a mutation-score comparison now exists and found no significant gain

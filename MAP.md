@@ -1,6 +1,6 @@
 # Store index (small)
 
-19 problem hubs, 333 ideas. Idea slugs only, by hub; indent = child idea. Statements are not listed here: run ./sb find "<what the item says>" and read each candidate file in full before deciding.
+19 problem hubs, 334 ideas. Idea slugs only, by hub; indent = child idea. Statements are not listed here: run ./sb find "<what the item says>" and read each candidate file in full before deciding.
 
 ## agent-changes-what-steers-it
 - agent-writable-state-is-attack-surface
@@ -347,6 +347,7 @@
 - helper-family-need-not-match
 - incremental-index-work-bounded-by-new-content
 - match-compute-to-difficulty
+- overlap-tool-work-with-generation
 - precompute-before-the-question
 - provision-sandbox-on-demand
 - seed-the-loop-with-a-draft

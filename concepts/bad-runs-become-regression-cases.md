@@ -17,6 +17,7 @@ Turn real runs of an agent or LLM app that went wrong into test cases, and re-ru
 - sources/repos/BoundaryML__baml.md: every LLM call is recorded and queryable with SQL, and a failing call's raw reply can be replayed through the parser as an offline test (unmeasured)
 - sources/repos/jisuzzzz__haechi.md: haechi keeps observed agent failures as evaluation inputs, not rules injected into later sessions, and changes guidance only after a frozen baseline-candidate comparison (unmeasured)
 - sources/repos/google-gemini__gemini-cli.md: the behavioral-eval guide asks to observe a failure, write a small eval (2-3 files) that reliably reproduces it, change the prompt or tool, then confirm it passes, since a fresh eval often asserts behaviour already there (unmeasured)
+- sources/web/anthropic-com-engineering-demystifying-evals-for-ai-agents.md: Anthropic's eval guide says 20-50 simple tasks drawn from real failures (bug tracker, support queue) is a great start, small samples sufficing while effects are large, and to test both directions since one-sided evals create one-sided optimization (unmeasured)
 
 ## History
 - 2026-11-17 f-b68: created (verifier b68, missed item at log 10541): b68's store_gap said no idea states that failed production runs should become regression cases, which makes the outcome new
@@ -26,3 +27,4 @@ Turn real runs of an agent or LLM app that went wrong into test cases, and re-ru
 - 2026-11-17 b120: distill-cases-from-traces (technique) attached from the agent-eval repo study; statement unchanged
 - 2026-11-17 b134: refined with the haechi repo study; statement unchanged
 - 2026-11-24 b182: refined with the Gemini CLI repo study; statement unchanged
+- 2026-11-24 b184: refined with Anthropic's agent-eval guide; statement unchanged

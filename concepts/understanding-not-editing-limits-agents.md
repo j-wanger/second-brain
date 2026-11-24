@@ -27,3 +27,4 @@ For tool-using coding agents, understanding code, not editing it, is the hard pa
 - 2026-11-17 b79: overlaps relation added to human-time-is-a-chosen-difficulty-scale (new, from the METR time horizon paper); statement unchanged
 - 2026-11-17 b79: lines-deleted-and-hunks-predicted-failure attached as evidence- from the issue-resolution difficulty paper; statement unchanged, since "can be a poor gauge" does not assert the disputed part as settled
 - 2026-11-23 b181: gold-edits-grew-agent-patches-lagged attached as evidence- from the APR agents study repo; statement unchanged, since "can be a poor gauge" does not assert the disputed part as settled
+- 2026-11-24 b184: patch-transformation-led-difficulty-predictors attached as evidence- from the DARE difficulty paper; statement unchanged, since "can be a poor gauge" does not assert the disputed part as settled
