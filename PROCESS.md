@@ -101,6 +101,8 @@ attached_to:
 - <date> <batch>: created, and why
 ```
 
+**Naming a finding (owner decision 2026-11-24).** Write the statement first, then derive the name from the statement alone: a short, fitting title that compresses it. The name may leave out detail (numbers, setting) but may never say more than the statement: keep every word that limits the claim's strength (which model, product, task set or group of people: "developers who...", "paid testers"; "self-reported", "simulated", "one run", "on one task family"; hedges: "can", "often", "some"; "for certain task types"). Do not add an absolute ("all", "any", "never"), a cause the statement does not state, or a stronger comparison ("last" for "behind two", "matched" for "scored close"). Before moving on, read the name against the statement and ask: would someone who reads only the name believe something the statement does not say? If yes, rewrite the name. On web batches b183-b189 this was the commonest wrong verdict (most were names, not statements), and two code checks could not catch it (sources/runs/exp-name-scope-check.md, exp-name-model-check.md).
+
 Quote YAML values that contain a colon followed by a space, or commas inside flow mappings.
 
 ## Limits (lint enforces them)
