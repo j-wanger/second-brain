@@ -11,3 +11,4 @@ At tool-server start, remove tools the licence or runtime cannot support, such a
 
 ## History
 - 2026-11-17 b119: created from the codescene-mcp-server repo study
+- 2026-11-23 b180: unreachable-browser-tools-looped-misdiagnosis (evidence+) attached from Cyrus (removal lens); statement unchanged

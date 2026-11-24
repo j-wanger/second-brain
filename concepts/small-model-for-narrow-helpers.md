@@ -27,6 +27,7 @@ A helper doing one narrow job for a main agent, such as returning the line range
 - sources/repos/githubnext__gh-cao.md: a token-optimizer prompt scores prompt sections for offloading to smaller-model sub-agents on independence, small-model adequacy, parallelism and size, recommending at most 3 and only when the gain is material (unmeasured)
 - sources/repos/kenn-io__agentsview.md: agentsview delegates past-conversation recall to a haiku sub-agent with two read tools that returns cited evidence of at most 1,000 words (unmeasured)
 - sources/repos/loversky02__Agent-as-a-Router.md: the router that picks a coding model per task is itself a cheap model, since it should cost less than the models it routes to (unmeasured)
+- bound: sources/repos/qybaihe__mu.md: a small local judge was removed from screening tool output, being slow there with wrong verdicts; a larger judge or code rules do it instead (unmeasured)
 
 ## History
 - 2026-11-16 f-fix-b55: created (verifier fix-b55, log 8953): the f-b51 drop of small-model-helper-enough carried the store_gap 'no idea covers sizing the model per helper role', which makes the outcome new; the superpowers line moved here from cost-beside-accuracy (verifier b57, log 8728)
@@ -54,3 +55,4 @@ A helper doing one narrow job for a main agent, such as returning the line range
 - 2026-11-18 c: cheapen-mechanics-not-judgment demoted to technique cheapen-mechanics-not-judgment, attached here ("Applied to cutting cost: move to a cheaper model only mechanical decisions" is the criterion for carrying out small-model-for-narrow-helpers's "Size models per role"; the per-role sizing choice is decided by the parent.)
 - 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed
 - 2026-11-23 b177: table-repair-false-accepts-by-model (mixed) attached from gbrain; statement unchanged
+- 2026-11-23 b180: bound from the mu repo study's dropped local judge on tool output (removal lens, note item 48); statement unchanged

@@ -29,3 +29,4 @@ Ending a turn stops all work until the user returns. So act on the likeliest rea
 - 2026-11-18 b144: refined with the nirecom/agents repo; statement unchanged
 - 2026-11-18 b144: refined with the nirecom/agents repo; statement unchanged
 - 2026-11-18 b163: refined with a second farol repo study; statement unchanged
+- 2026-11-23 b180: install-question-banner-missed-setup-target (evidence+) attached from gbrain (removal lens); statement unchanged

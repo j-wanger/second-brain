@@ -17,3 +17,4 @@ Write permission rules over what decides the harm, such as the resolved path, th
 
 ## History
 - 2026-11-19 b168: created by the promotion pass (theme gap: policy expressivity) from unmeasured techniques filed under four ideas; no stored finding counts how often a coarse rule over-blocked or leaked, so the statement names no consequence
+- 2026-11-23 b180: canary-substring-deny-leaked-by-each-route (evidence+) attached from failproofai (removal lens); statement unchanged

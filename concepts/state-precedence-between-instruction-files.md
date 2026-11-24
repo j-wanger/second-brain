@@ -70,3 +70,4 @@ When instruction files, or an instruction file and the existing code, can confli
 - 2026-11-16 p: owner accepted proposal state-precedence-between-instruction-files@b52; statement replaced
 - 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed
 - 2026-11-23 b177: judge-rubric-scale-beat-system-prompt (mixed) attached from agent-eval-harness; statement unchanged
+- 2026-11-23 b180: embedded-patterns-overrode-schema-instruction (evidence+) attached from OpenSpec (removal lens); statement unchanged

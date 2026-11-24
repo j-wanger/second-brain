@@ -90,6 +90,7 @@ A tool's name, description, parameters, output and error text are context the ag
 - sources/repos/voidzero-dev__vite-plus.md: shipped agent guidance points at version-matched docs installed with the package and separates look-alike commands agents confuse (vp dev versus vp run dev) (unmeasured)
 - sources/repos/voidzero-dev__vite-plus.md: in non-interactive mode a missing-argument error prints the full table of valid choices, so an agent can pick one and retry without a separate list command (unmeasured)
 - sources/repos/oraios__serena.md: code-editing tools dropped their 'minimal indentation' logic because models did not understand it, and empty-line insertion was handed mostly to the model (unmeasured; the case to avoid)
+- sources/repos/openclaw__openclaw.md: failed exec calls returned raw JSON error payloads, which models parroted back to users; timeouts and other failures now return plain text (the case to avoid, unmeasured)
 
 ## History
 - 2026-11-16 b49: created from Anthropic's writing-tools post; no idea covered tool design as context tuned by evaluation; hub proposal agent-misuses-its-tools
@@ -190,3 +191,4 @@ A tool's name, description, parameters, output and error text are context the ag
 - 2026-11-18 c: return-what-the-agent-would-forget demoted to technique return-what-the-agent-would-forget, attached here ("Make each action return the needed observation itself, such as the resulting screen" is a specific way to carry out tool-interface-is-context's rule that a tool's "output ... [is] context the agent reads" and is designed for the agent; its listed parent enforce-advice-at-action-points concerns corrections, not tool output.)
 - 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed
 - 2026-11-23 b178: refined with Serena's dropped minimal-indentation logic (removal lens, the case to avoid); statement unchanged
+- 2026-11-23 b180: refined with OpenClaw's dropped raw JSON error output (removal lens, note item 16); statement unchanged

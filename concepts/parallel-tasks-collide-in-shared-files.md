@@ -62,6 +62,7 @@ When agents work on separate tasks in one repository at once, their changes ofte
 - sources/repos/parcadei__Continuous-Claude-v3.md: every parallel implementer's prompt carries a type-ownership map, a search-before-create step and a type-check command it must pass before claiming done (unmeasured)
 - sources/repos/rm206__ParallACT_data_and_code.md: the grader scores contradictory pairs on the combined code against both agents' fail-to-pass tests together, since each patch can pass alone yet conflict when combined
 - sources/repos/wilsonzlin__fastrender.md: a generated capability backlog tells parallel agents to spread breadth-first across subsystems rather than pile onto one hotspot file, and says it is not a coordination mechanism (unmeasured)
+- sources/repos/garrytan__gbrain.md: agents sharing one checkout committed via pull --rebase --autostash and repo-wide adds; a crashed rebase left another agent's edits in its autostash for a repair to silently revert; commits now name paths (observed incident, the case to avoid)
 
 ## History
 - 2026-11-16 b33: created from the agent pull-request conflict study; no idea covered conflicts between parallel tasks (single-writer-agents is one task, and a verifier ruled cross-task ownership out of it); placed in missing-information as single-writer-agents is; hub proposal parallel-work-collides written
@@ -126,3 +127,4 @@ When agents work on separate tasks in one repository at once, their changes ofte
 - 2026-11-18 b153: Implementations line from the ParallACT repo study; statement unchanged
 - 2026-11-18 b163: refined with the FastRender repo study; statement unchanged
 - 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed
+- 2026-11-23 b180: refined with gbrain's dropped autostash commit in a shared checkout (removal lens, note item 48); statement unchanged

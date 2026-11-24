@@ -13,6 +13,8 @@ When nothing measures how a wording change in model-facing text alters behaviour
 
 ## Implementations
 - sources/repos/tintinweb__pi-subagents.md: src/status-note.ts: two instructions tried in a subagent's status note were cut, and the tool the parent is steered away from is never named, since naming it only raises its salience (unmeasured)
+- sources/repos/bmad-code-org__BMAD-METHOD.md: an ambiguous "with-argument" clause in workflow help chaining led models to read help.md as skill calls; the fix removed the clause rather than adding guidance (the case to avoid, unmeasured)
 
 ## History
 - 2026-11-18 b160: created from the pi-subagents repo study
+- 2026-11-23 b180: refined with the BMAD-METHOD repo study's dropped ambiguous clause (removal lens, note item 33); statement unchanged

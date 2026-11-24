@@ -26,3 +26,5 @@ No failure may be silent. Every guard, check, detector and long-running step mus
 - 2026-11-19 f-b173: History correction: the b173 line's 'four ideas' should read five (stall-detector-outside-the-loop, guard-fails-closed, grader-surfaces-uncertainty, obligations-before-prohibitions, check-the-scoring-instrument) (verifier b173, log 22998)
 - 2026-11-19 f-b173: dagger copy-out line kept here as its one outcome and removed from guard-fails-closed (verifier b173, log 23000)
 - 2026-11-22 b176: agent-reports-its-own-failures demoted to technique agent-reports-its-own-failures, attached here (second-source pass: one source (Cyrus); no second system has an agent report its own failures, and no-silent-failure's claim covers this way of making a deployed agent's failure visible; both verifiers accepted)
+- 2026-11-23 b180: background-sync-archived-under-it (evidence+) attached from OpenSpec (removal lens); statement unchanged
+- 2026-11-23 b180: git-error-read-as-nothing-to-reverify (evidence+) attached from Reticle (removal lens); statement unchanged

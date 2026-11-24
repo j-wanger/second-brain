@@ -24,3 +24,4 @@ Do not take a grader's or detector's thresholds as truth: a constant chosen with
 - 2026-11-17 b116: embedding-swap-at-fixed-cutoff (evidence+) attached from the Basic Memory repo note; statement unchanged
 - 2026-11-17 b128: refined with the pi-deadloop repo study; statement unchanged
 - 2026-11-23 b177: fixed-confidence-cutoff-split-models (evidence+) attached from gbrain; statement unchanged
+- 2026-11-23 b180: hold-cutoff-raised-on-split-corpus (evidence+) attached from pi-warden (removal lens); statement unchanged

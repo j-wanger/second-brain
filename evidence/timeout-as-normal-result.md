@@ -15,3 +15,4 @@ A wait on an agent returns a timeout as a normal result (success status, timed o
 - 2026-11-16 b36: created from Codeman
 - 2026-11-16 b65: Sources line from the Claude Code subagent background-stall issue
 - 2026-11-17 b130: Sources line from the Harbor repo study
+- 2026-11-23 b180: held-open-call-cut-by-client-timeout (evidence+) attached from Reticle (removal lens); statement unchanged

@@ -110,7 +110,7 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - sources/repos/vincentkoc__tokenjuice.md: a hook that only adds a compacted summary beside the original tool result keeps the original, so it saves no tokens; compaction must replace the result or rewrite the command (unmeasured)
 - bound: sources/repos/zealgoswami-lab__skillreducer.md: shrinking a skill's loaded text does not fix wrong procedures in it; that needs revision from traces, a separate tool (unmeasured)
 - sources/repos/zilliztech__claude-context.md: search returns at most 50 hits, each snippet cut to 5000 characters with its file path and line range, so the agent reads more only on demand (unmeasured)
-- sources/repos/nicobailon__pi-subagents.md: companion-package recommendations shown in session-start messages and subagent list output were removed one release later as too noisy for context (unmeasured; the case to avoid)
+- sources/repos/nicobailon__pi-subagents.md: companion-package recommendations shown in session-start messages and subagent list output were removed one release later as too noisy for context; view-only slash reports no longer enter later model requests (unmeasured; the case to avoid)
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of small-always-loaded-layer and bounded-recent-memory (their overlaps relation named it: "what is loaded every turn stays small because of context cost")
@@ -367,3 +367,4 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-23 b178: bounded with Reticle's dropped unadvertised capabilities tool (removal lens); statement unchanged
 - 2026-11-23 b177: grouped-skill-index-beat-flat-list (mixed) attached from gbrain; statement unchanged
 - 2026-11-23 f-b178: Reticle capabilities-tool bound line moved to the technique keep-frequent-tools-static (verifier b178, log 23072), which already states this technique with a line from the same repository; statement unchanged
+- 2026-11-23 b180: pi-subagents Implementations line extended with its dropped view-only reports in model requests (removal lens, note item 20); skill-trim-cut-blocking-child-calls (evidence+) attached (note item 18); statement unchanged
