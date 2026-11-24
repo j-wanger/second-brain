@@ -1,0 +1,538 @@
+{
+ "audits": [
+  {
+   "id": "harness-engineering/1",
+   "is_design_choice": "bundle",
+   "followable": "partly",
+   "checkable": "partly",
+   "check_sketch": "For each pipeline step, is there a rule-based baseline with a measured score, and does any model step beat it? Does every model answer that code consumes arrive as typed tool-call fields?",
+   "problems": [
+    "Bundles four separate choices: code vs model per step, typed handoff of model answers to code, who runs durable writes, and where processes live. Testing output readers is a fifth.",
+    "Default asserts typed tool answers without qualification. The idea's own against-evidence (JSON mode hurt reasoning, strict schema cut a bug finder's recall) gives a real Changes-when that the body leaves out.",
+    "'Where code can do a step' has no threshold. The baseline-first part can be followed; 'can do' cannot be checked without a measured bar such as 'matches the model within X on held-out cases'.",
+    "test-model-output-readers is cited here and is also the core of HE/12, so it is double-filed."
+   ],
+   "misfiled_ideas": [
+    {
+     "slug": "test-model-output-readers-with-real-shapes",
+     "why": "About testing harness code without the model, not about choosing code or model for a step",
+     "better_home": "harness-engineering/12"
+    },
+    {
+     "slug": "keep-agent-operated-processes-as-code",
+     "why": "About where a process is kept so the agent can operate it (environment legibility), not code vs model judgment. It has 0 techniques and 0 findings.",
+     "better_home": "none: needs new decision"
+    }
+   ],
+   "technique_fit": "Mixed. typed-session-graph and session-outcome-by-ending-rules carry out the baseline-first rule. repair-model-output-to-parse runs against typed answers: it salvages free text instead of forcing a tool call. provider-neutral-session-events is event normalization, not typed answers. trace-criteria-by-code-markers under durable-writes has nothing to do with harness-run writes.",
+   "verdict": "split",
+   "fix": "Split into (1a) 'Code or model per step': Default = build the rule baseline first, add a model step only when it beats the baseline on held-out cases, and let code checks gate the model step. Changes when = the input has no fixed form (declarative rules). (1b) 'How model output crosses into code': Default = typed tool fields for short answers code consumes, and harness-run commands for writes that must persist. Changes when = the step needs free reasoning before the answer (cite json-mode-skipped-reasoning and strict-schema-cut-finder-recall), in which case reasoning comes first and is extracted afterwards. Move test-model-output-readers to HE/12. Re-home keep-agent-operated-processes-as-code or drop it.",
+   "checker": {
+    "upheld": "partly",
+    "reason": "Upheld: the Default bundles code-vs-model, typed handoff, durable writes and where processes live. Changes-when says 'Typed answers and harness-run writes still hold', which ignores the theme's own tension (JSON mode skipped reasoning, code in JSON scored lower). Refuted: test-model-output-readers-with-real-shapes is not in this file's ideas list; it is only cited in the body, so it is not filed here and there is no double filing. keep-agent-operated-processes-as-code is filed here and is about environment legibility, not code vs model.",
+    "misfiles_upheld": [
+     "keep-agent-operated-processes-as-code"
+    ]
+   }
+  },
+  {
+   "id": "harness-engineering/2",
+   "is_design_choice": "bundle",
+   "followable": "partly",
+   "checkable": "partly",
+   "check_sketch": "Does the harness fix the model's step sequence or role pipeline, or only its tool and permission scope plus output checks? For work longer than one window, is there an external unit list with done flags driving fresh sessions?",
+   "problems": [
+    "Bundles two choices: how much procedure to prescribe, and the unit of work (generation size per call, units per session).",
+    "'Treat how much one call generates as a design choice to test' is not a default. It says only that the choice matters and gives no direction.",
+    "Against-evidence the body does not reflect: numbered-coordination-workflow-beat-awareness-prompt shows prescribed steps winning in coordination settings, so Changes-when should name that case.",
+    "budget-risk-factors-per-task is filed here but never mentioned in the body, and it has 0 evidence.",
+    "'freeze accepted stages' in Changes-when duplicates HE/7's Default."
+   ],
+   "misfiled_ideas": [
+    {
+     "slug": "budget-risk-factors-per-task",
+     "why": "About capping risk per task and ownership. Not cited in the body and has no evidence.",
+     "better_home": "drop"
+    }
+   ],
+   "technique_fit": "Weak. four-slot-task-brief prescribes the brief's form; it is compatible with the Default but does not show it. Under generation-unit-size-matters, continue-truncated-reply-by-prefill and continue-cut-reply-with-delivered-tail are about output-limit truncation, and random-span-edit-window is mutation-style edit windowing. None implements 'size the generation unit'. Techniques under one-unit-per-fresh-session fit.",
+   "verdict": "split",
+   "fix": "(2a) 'How much of the loop to prescribe': Default = constrain scope and check outputs, do not script steps. Changes when = several agents must coordinate (a numbered workflow beat awareness), or the model is weak. (2b) 'Unit of work': Default = for work beyond one window, an external list of small units drives fresh sessions; callee units are refined before callers; a loop may be seeded with a one-call draft. Drop generation-unit-size-matters from the Default, or state a direction (e.g. 'generate the whole module per call unless tests fail per function'). Drop the freeze-stages clause and point to HE/7.",
+   "checker": {
+    "upheld": "yes",
+    "reason": "The question title itself joins two choices: prescription and unit of work. 'Treat how much one call generates as a design choice to test' gives no direction. budget-risk-factors-per-task is filed but never cited, and its only relation, to controls-follow-cost-level, concerns risk grading, not prescription. 'freeze accepted stages' repeats HE/7's Default without citing it.",
+    "misfiles_upheld": [
+     "budget-risk-factors-per-task"
+    ]
+   }
+  },
+  {
+   "id": "harness-engineering/3",
+   "is_design_choice": "yes",
+   "followable": "yes",
+   "checkable": "yes",
+   "check_sketch": "Count tools against distinct agent tasks (no tool per endpoint). Is every action the harness gates or audits a typed tool rather than a shell string? Can the agent run a script over its tools in one turn?",
+   "problems": [
+    "Three related sub-choices under one tool-surface heading: granularity, shell vs typed, and programmatic tool calling. They are coherent enough to stay together but need one lead sentence.",
+    "write-tools-during-the-task is filed but not reflected in the body. Its model-strength dependence matches the existing Changes-when and should be stated.",
+    "agent-writes-programs-over-tools has against-evidence (it batched only for agents already issuing parallel calls; scripted edits raised output tokens with edit size). Neither is reflected in Changes-when."
+   ],
+   "misfiled_ideas": [
+    {
+     "slug": "extension-placement-sets-its-reach",
+     "why": "About where an extension sits in the architecture (proxy vs tool server), not which tools to offer",
+     "better_home": "none: needs new decision"
+    }
+   ],
+   "technique_fit": "Mostly fits. hide-tools-when-feature-off and catalog-plus-named-query-tools carry out consolidation, and code-mode-meta-tools and filter-tool-results-in-code carry out programs-over-tools. workflow-order-in-tool-description is tool-description content, which belongs to context engineering. scan-outbound-at-every-exit, the only technique under promote-actions, is output scanning and does not show promotion to a typed tool.",
+   "verdict": "reword",
+   "fix": "Add to Changes-when: runtime tool-writing and code-mode help strong models and hurt weak ones, and code-mode adds output cost on large edits. Mention write-tools-during-the-task in the body or demote it to loose. Move extension-placement-sets-its-reach out of this decision. Re-file scan-outbound-at-every-exit away from promote-actions.",
+   "checker": {
+    "upheld": "yes",
+    "reason": "write-tools-during-the-task is in the ideas list but absent from the body. extension-placement-sets-its-reach is already marked loose in the file and is not cited, which supports the misfile. The reword verdict is sound. I did not verify the code-mode against-evidence, but it does not change the verdict.",
+    "misfiles_upheld": [
+     "extension-placement-sets-its-reach"
+    ]
+   }
+  },
+  {
+   "id": "harness-engineering/4",
+   "is_design_choice": "bundle",
+   "followable": "partly",
+   "checkable": "partly",
+   "check_sketch": "Is the step cap derived from the step-count distribution of successful runs? Is there a wall-clock limit? Is each role's model tier justified by a per-role measurement? Is test-time compute chosen per task?",
+   "problems": [
+    "Bundles at least three choices: per-task compute allocation, model tier per role, and caps or limits. The body also adds agent budget self-prediction.",
+    "The Default is internally inconsistent. It tells the agent to predict its own remaining cost, while Changes-when says the agent's own estimate is not a method (agents-optimistic-about-own-budget).",
+    "The match-compute half cannot be followed by the body's own admission: it says to estimate difficulty, then admits 'the store has no method'. Against-evidence (self-routed effort matched random; one strong model beat a router) is not weighed.",
+    "'see Tensions' is store-internal plumbing, not a principle.",
+    "alternate-comparable-models-per-step and helper-family-need-not-match are filed but never cited."
+   ],
+   "misfiled_ideas": [
+    {
+     "slug": "coverage-then-selection",
+     "why": "About measuring sampled-attempt evaluation (coverage vs selector), which is a verification and evaluation choice, not compute or caps",
+     "better_home": "none: needs new decision"
+    },
+    {
+     "slug": "learn-provider-limits-from-responses",
+     "why": "About discovering a provider's real context and rate limits, not the agent's own caps",
+     "better_home": "none: needs new decision"
+    }
+   ],
+   "technique_fit": "Caps techniques (turn-budget-from-successes, rate-limit-wait-time-budget) fit. Under match-compute, verify-and-escalate-chain and stop-sampling-when-leader-settled fit, while the against-findings undercut per-task routing. Under small-model-for-narrow-helpers, compaction-strategy-changes-hurt-some-models goes against it (a cheaper summarizer hurt most).",
+   "verdict": "split",
+   "fix": "(4a) 'Caps': Default = step cap from the successful-run step counts and a clock limit beside any working-time limit. Changes when = no successful runs exist yet. (4b) 'Model per role': Default = cheap tiers for mechanical or narrow helpers only after a per-role measurement, and the strongest tier for judgment. Absorb alternate-comparable-models and helper-family. Changes when = a summarizer or compactor feeds the main model, since cheapening it hurt. (4c) 'Per-task compute': demote to an open tension until a difficulty estimator exists, or default to 'one strong model, fixed effort' per single-strong-model-beat-router. Remove agent-predicts-own-remaining-cost from the Default.",
+   "checker": {
+    "upheld": "partly",
+    "reason": "Upheld: the question title bundles compute, model tier and caps. Changes-when admits 'the store has no method' for difficulty, so the match-compute Default cannot be followed in that case. 'see Tensions' is store plumbing. alternate-comparable-models-per-step and helper-family-need-not-match are filed but not cited. The agent-predicts-own-remaining-cost Default does sit against the agents-optimistic-about-own-budget finding in Changes-when, a real tension, though it is about budget prediction, not difficulty estimation. Refuted: coverage-then-selection, measuring coverage apart from selection when spending extra inference compute on repeated attempts, fits 'how to spend extra compute'. learn-provider-limits-from-responses is already marked loose and concerns external limits, so its misfile stands.",
+    "misfiles_upheld": [
+     "learn-provider-limits-from-responses"
+    ]
+   }
+  },
+  {
+   "id": "harness-engineering/5",
+   "is_design_choice": "bundle",
+   "followable": "partly",
+   "checkable": "yes",
+   "check_sketch": "Does each sub-agent fall into one of the listed separable kinds? Does exactly one agent hold write access per task? Do handoffs pass the trace, not a rewritten summary? Does each parallel task run in its own worktree with a merged-result check?",
+   "problems": [
+    "Bundles: whether to fan out, single writer, handoff content (full traces), parallel isolation and merge, and swarm diversity.",
+    "The single-writer Default sits in tension with 'parallel tasks get their own working copy', which assumes many writers. The scope (one task vs many tasks) is not stated. parallel-writers-built-a-compiler contradicts single-writer outright.",
+    "The full-trace default has a stated exception in the idea (a stronger model taking over, raw-trace-hurt-escalation) that the body omits.",
+    "Changes-when on live shared state overlaps HE/8's coordination topic."
+   ],
+   "misfiled_ideas": [
+    {
+     "slug": "concurrent-agents-conflict-through-reads",
+     "why": "About how concurrently acting agents coordinate on shared state, which is HE/8's question",
+     "better_home": "harness-engineering/8"
+    },
+    {
+     "slug": "parallel-tasks-collide-in-shared-files",
+     "why": "About isolation and merge for agents running at once on separate tasks, not whether to split one task",
+     "better_home": "harness-engineering/8"
+    },
+    {
+     "slug": "agent-per-working-copy",
+     "why": "Same as above: isolation of parallel tasks",
+     "better_home": "harness-engineering/8"
+    }
+   ],
+   "technique_fit": "fan-out and single-writer techniques fit (self-contained-subagent-brief, read-only-follower, fenced-lease-writes). handoff-names-likely-wrong-assumption is a written handoff note, which goes against 'pass the full trace, not a copied task'.",
+   "verdict": "split",
+   "fix": "(5a) 'Whether to split one task and who writes': fan-out only for separable work, one writer per task, others review or gather, and agent-as-tool vs handoff by turn owner. Changes when = very long, decomposable builds where parallel writers succeeded (compiler case). (5b) 'What a handoff carries': full trace by default. Changes when = a stronger model takes over (raw trace hurt). Move working copies, merge collisions and read-conflicts to HE/8.",
+   "checker": {
+    "upheld": "partly",
+    "reason": "Upheld: the Default bundles fan-out, single writer, trace handoff, working copies and swarm diversity, and it also has an internal tension: the fan-out reason ('large reads the caller does not need') against 'pass each agent the full trace'. Refuted: single writer and working copies do not contradict each other. 'Parallel tasks' are separate tasks, and 'one agent changes the work' applies within a task, so the scope is readable. agent-per-working-copy and parallel-tasks-collide-in-shared-files fit 'who writes' when several tasks run at once. concurrent-agents-conflict-through-reads is used only as a Changes-when about live shared-state coordination, which plausibly belongs in HE/8. I could not read HE/8.",
+    "misfiles_upheld": [
+     "concurrent-agents-conflict-through-reads"
+    ]
+   }
+  },
+  {
+   "id": "harness-engineering/6",
+   "is_design_choice": "bundle",
+   "followable": "partly",
+   "checkable": "partly",
+   "check_sketch": "For each guard, detector and long step, is there an external signal when it fails or does not run? Is liveness judged by pid plus start time? Is each config setting verified by observed behaviour change?",
+   "problems": [
+    "A list of nine operational rules, not one principle. The unifying principle, no-silent-failure, is filed here but never cited in the Default.",
+    "Several ideas are technique-level (pid plus start time, descendant holding a pipe, third-party marker) and would be better as techniques under one principle.",
+    "'Changes when: the store names no condition...' and 'Most rest on thin evidence' describe the store, not the design.",
+    "Config checking (check-agent-config-in-code, check-a-setting-by-its-effect) is pre-run verification, not supervising running work.",
+    "coordinate-for-agent-death (leases) is multi-agent coordination.",
+    "remind-holder-of-stalled-work is filed but not cited."
+   ],
+   "misfiled_ideas": [
+    {
+     "slug": "coordinate-for-agent-death",
+     "why": "Expiring leases are a coordination choice among concurrent agents",
+     "better_home": "harness-engineering/8"
+    },
+    {
+     "slug": "check-agent-config-in-code",
+     "why": "Static verification of setup before or around a run, not supervising running work",
+     "better_home": "none: needs new decision"
+    },
+    {
+     "slug": "check-a-setting-by-its-effect",
+     "why": "Same: verifying configuration, not supervising work",
+     "better_home": "none: needs new decision"
+    }
+   ],
+   "technique_fit": "Liveness and process techniques fit (group-leader-tree-kill, settle-on-exit-plus-bounded-drain). Under check-a-setting-by-its-effect, grader-fixes-kept-the-ranking is about eval grading, not settings. Under check-agent-config, lint-doc-routing-front-matter is doc linting and a weak fit.",
+   "verdict": "split",
+   "fix": "(6a) 'Silence is never success': Default = every guard, detector and long step emits a visible signal on failure or non-run, observed from outside the loop it guards. Turn-end, liveness-by-identity, descendant handles and third-party markers become techniques under it. (6b) 'Verify agent configuration by effect, in code': Default = check each setting by the behaviour it changes. Changes when = the setting has no observable effect in test. (6c) Owner notification: notify only when needed or ended, and remind only the holder of stalled work. Move leases to HE/8. Replace the Changes-when sentence with a real condition or say 'none known'.",
+   "checker": {
+    "upheld": "yes",
+    "reason": "The Default is a list of operational rules. no-silent-failure and remind-holder-of-stalled-work are filed but not cited. The Changes-when ('the store names no condition... thin evidence') describes the store, not the design. The two config checks are verification of setup, not supervision of running work. Refuted: coordinate-for-agent-death. Expiring leases handle an agent dying mid-claim, which is a liveness and supervision concern, so the misfile is not clear.",
+    "misfiles_upheld": [
+     "check-agent-config-in-code",
+     "check-a-setting-by-its-effect"
+    ]
+   }
+  },
+  {
+   "id": "harness-engineering/7",
+   "is_design_choice": "bundle",
+   "followable": "partly",
+   "checkable": "yes",
+   "check_sketch": "Does the retry path classify the failure from evidence and recheck state before retrying? Do retries run in a fresh process? Are failed outputs excluded from caches? Are accepted pipeline stages frozen?",
+   "problems": [
+    "Bundles retry policy, continue vs restart, stage freezing, and how to steer a stall (steer-stalls-with-questions is about intervention content, a separate choice).",
+    "The retry-on-cause Default has no rule for the common case its own evidence names: most failures lack a usable symptom, and low-information failures look the same for flakes and real bugs. Changes-when needs 'when the cause cannot be classified, label it unknown and do not auto-retry beyond N'.",
+    "Stage freezing also appears in HE/2's Changes-when, so it has two homes.",
+    "The slug spend-before-the-run does not match its statement (continue instead of cold restart), which hurts readability."
+   ],
+   "misfiled_ideas": [
+    {
+     "slug": "steer-stalls-with-questions",
+     "why": "About how to prompt a stalled agent, not retry, continue or freeze",
+     "better_home": "none: needs new decision"
+    }
+   ],
+   "technique_fit": "Mostly fits (triage-red-test-by-ordered-rules defaulting to unknown, replay-passed-tests-as-noops, void-failed-judge-result-for-retry). sandbox-provisioned-per-tool-call under isolate-the-retry is about lazy sandbox creation and belongs to HE/11. opt-in-diff-overlay-restart is a restart and partly goes against continuation, though it keeps state as an overlay.",
+   "verdict": "reword",
+   "fix": "Add the unclassifiable-failure case to Changes-when (default to unknown, bounded retries, escalate). Make HE/7 the only home for freeze-accepted-stages and drop it from HE/2. Move steer-stalls-with-questions out. Re-file sandbox-provisioned-per-tool-call away from isolate-the-retry.",
+   "checker": {
+    "upheld": "partly",
+    "reason": "Upheld: the theme's own Tensions say most CI failures lack a usable symptom and 'what a retry does then has no idea yet', yet the decision's Changes-when ignores the unclassifiable case. Freezing stages is also stated in HE/2. Refuted: steer-stalls-with-questions. A stall is a failing run, and how to recover it (retry, continue, or steer with a question) fits 'when work fails', so it is not misfiled. I did not verify the slug mismatch for spend-before-the-run, and it is cosmetic.",
+    "misfiles_upheld": []
+   }
+  },
+  {
+   "id": "harness-engineering/8",
+   "is_design_choice": "bundle",
+   "followable": "partly",
+   "checkable": "partly",
+   "check_sketch": "Is the concurrency cap derived from the scarcest shared resource (reviewers, CI, CPU) and enforced in the launcher? Do co-writing agents see each other's actual work (task list, remote) rather than only messages?",
+   "problems": [
+    "Bundles concurrency cap, role self-selection, coordination medium, and reward design for contributions.",
+    "'inferred from a human-team case' is evidence commentary inside the Default.",
+    "Changes-when is 'Not stated', so there is nothing testable for when the defaults flip.",
+    "shared-roster-lets-agents-pick-roles has 0 techniques and 0 findings yet sits in the Default.",
+    "discount-restated-contributions applies only to shared-reward markets, a niche setting most agent products lack.",
+    "hacks-spread-between-agents is a risk description, not a choice.",
+    "prior-edit-history-doubled-overwrites goes against shared-work-view and is not reflected."
+   ],
+   "misfiled_ideas": [
+    {
+     "slug": "hacks-spread-between-agents",
+     "why": "Describes a risk with no default action. It could justify a choice about what agents share, but has none.",
+     "better_home": "drop"
+    },
+    {
+     "slug": "discount-restated-contributions",
+     "why": "Reward-mechanism design for agent markets or training, not harness coordination for a typical product",
+     "better_home": "none: needs new decision"
+    }
+   ],
+   "technique_fit": "Cap techniques fit well (count-live-children-for-slots, wip-limits-from-the-scarcest-role). Under shared-work-view, lead-prompt-integration-hard-rule is a prompt instruction, not a shared view, and shared-view-ranking-steers-contribution is a side-effect finding, not an implementation.",
+   "verdict": "split",
+   "fix": "(8a) 'How many agents in flight': cap at the scarcest shared constraint, enforced in the launcher. Changes when = no shared constraint binds (pure CPU-light independent tasks). (8b) 'What concurrent agents share and how they avoid conflict': shared view of actual work over messages, plus the moved-in ideas from HE/5 (working copies, derived files uncommitted, read-set coordination) and HE/6 (leases). Changes when = showing prior edits invites overwrites. Demote shared-roster to loose until it has evidence. Drop hacks-spread or turn it into a Changes-when on what to share.",
+   "checker": {
+    "upheld": "partly",
+    "reason": "I could not locate the decision file (added slug unknown; no Glob or Grep). From INDEX, hacks-spread-between-agents is a pure risk description with no action, so that misfile is upheld. The bundle, 'Not stated' Changes-when and roster-evidence claims are not verified. discount-restated-contributions is not verified.",
+    "misfiles_upheld": [
+     "hacks-spread-between-agents"
+    ]
+   }
+  },
+  {
+   "id": "harness-engineering/9",
+   "is_design_choice": "yes",
+   "followable": "partly",
+   "checkable": "yes",
+   "check_sketch": "Send input mid-turn: is it applied at a safe point or queued, and never lost, including when the steer fails? Is a peer message to a busy agent held and delivered as one batch at idle?",
+   "problems": [
+    "'Never dropped' is a goal no one would choose against. The real choice, steer vs queue, has no criterion in the Default.",
+    "The two clauses differ (user input can steer mid-turn, peer messages wait for idle), but the reason for the asymmetry is not stated.",
+    "Changes-when is not stated. abort-then-inject-for-send-now implies an urgent-interrupt case.",
+    "Both ideas have 0 findings and rest on techniques only."
+   ],
+   "misfiled_ideas": [],
+   "technique_fit": "steer-or-queue-never-drop, steer-skips-unstarted-tool-tail and inbox-envelope-with-sender-id fit. blocking-inbox-tool has the agent pull messages by blocking, which is not idle-time push delivery. ack-required-thread-messages is about acknowledgement, not timing.",
+   "verdict": "reword",
+   "fix": "Default: input from the owner steers the running turn at the next tool boundary; input from peers queues until the recipient is idle and arrives as one batch; nothing is dropped. Changes when: the sender marks input urgent or it invalidates the current action, in which case abort the run and recheck before injecting.",
+   "checker": {
+    "upheld": "partly",
+    "reason": "I could not locate the decision file. The claims about missing Changes-when, the unstated steer-vs-queue asymmetry and zero findings are not verified. The proposed reword is reasonable but cannot be confirmed against the text.",
+    "misfiles_upheld": []
+   }
+  },
+  {
+   "id": "harness-engineering/10",
+   "is_design_choice": "bundle",
+   "followable": "partly",
+   "checkable": "partly",
+   "check_sketch": "Has the team measured time-to-human-action after the trigger, and is p50 or p90 agent latency below it?",
+   "problems": [
+    "Two unrelated items. The latency target from human action time is a real product principle. Firing independent pre-turn calls concurrently is a standard concurrency technique that no one would choose against.",
+    "send-pre-turn-questions-at-arrival has 0 techniques and 0 findings.",
+    "Changes-when is not stated. An obvious case is work the person will not do themselves, where there is no race."
+   ],
+   "misfiled_ideas": [
+    {
+     "slug": "send-pre-turn-questions-at-arrival",
+     "why": "Implementation technique (parallelize independent calls), not a design choice",
+     "better_home": "drop"
+    }
+   ],
+   "technique_fit": "No techniques are sampled, so there is nothing to check.",
+   "verdict": "reword",
+   "fix": "Keep only the latency principle: Default = set the latency budget from measured time-to-human-action and ship only if the agent beats it. Changes when = the person would not do the task themselves, so value does not decay with delay. Demote send-pre-turn-questions to a technique.",
+   "checker": {
+    "upheld": "partly",
+    "reason": "I could not locate the decision file. Firing independent pre-turn calls concurrently does sound technique-level, but I could not verify whether the body leans on it or whether Changes-when is missing, so I did not uphold the misfile.",
+    "misfiles_upheld": []
+   }
+  },
+  {
+   "id": "harness-engineering/11",
+   "is_design_choice": "bundle",
+   "followable": "yes",
+   "checkable": "yes",
+   "check_sketch": "Is session state stored outside the sandbox, and is the sandbox created on first tool call? Do helper processes have caps and idle shutdown? Is the cache-refresh decision gated by expected value against a threshold?",
+   "problems": [
+    "Three resource policies under one heading, though they share one principle (lazy provision, release on idle, spend to keep warm only when it pays). The Default does not state that principle.",
+    "Changes-when is not stated. The bound-helper idea's own against-evidence (cold Kotlin language server missed) shows when idle shutdown and cold start cost correctness.",
+    "The cache-warming threshold is unspecified ('a set threshold')."
+   ],
+   "misfiled_ideas": [],
+   "technique_fit": "Fits: sandbox-provisioned-per-tool-call, idle-suspended-microvm-sandbox, cgroup-scope-per-spawn-tree, keep-cache-warm-across-idle.",
+   "verdict": "reword",
+   "fix": "Lead with one principle: keep state outside disposable runtimes, start resources lazily, release them on idle, and pay to keep one warm only when P(use before expiry) times savings exceeds cost. Changes when: cold start breaks correctness or latency (cold Kotlin language server); then prewarm that resource.",
+   "checker": {
+    "upheld": "partly",
+    "reason": "I could not locate the decision file. The bound-helper-process-footprint idea (INDEX) does support idle shutdown with restart on demand, which is consistent with the claimed principle. I could not verify the 'set threshold' wording or the missing Changes-when.",
+    "misfiles_upheld": []
+   }
+  },
+  {
+   "id": "harness-engineering/12",
+   "is_design_choice": "yes",
+   "followable": "yes",
+   "checkable": "yes",
+   "check_sketch": "Do prompt-assembly tests compare the full rendered prompt (snapshot or hash)? Are output-reader fakes built from recorded real responses? Is there a dry-run mode with no model spend?",
+   "problems": [
+    "Changes-when is not stated. Fakes test plumbing, not model behaviour, so behaviour that depends on model semantics still needs live evals.",
+    "Overlaps HE/1, which also cites test-model-output-readers-with-real-shapes."
+   ],
+   "misfiled_ideas": [],
+   "technique_fit": "Fits: prompt-render-hash-version, replay-recorded-model-run, shared-stored-output-fakes, fake-model-server-e2e. contract-test-per-hook-event tests hook contracts rather than model-output readers, a loose fit.",
+   "verdict": "keep",
+   "fix": "Optionally add Changes when: behaviour that depends on what the model says (not its shape) needs a live or recorded eval; fakes do not cover it. Make this the only home of test-model-output-readers-with-real-shapes.",
+   "checker": {
+    "upheld": "not-checked",
+    "reason": "",
+    "misfiles_upheld": []
+   }
+  }
+ ],
+ "conflicts": [
+  {
+   "a": "verification/2",
+   "b": "harness-engineering/6",
+   "tension": "v/2 says whoever judges whether work is done did not make it. h/6 says 'code reports [the marker], the agent judges completion'.",
+   "scenario": "A worker agent waits for its own CI run's marker and then declares its task complete. That follows h/6 and breaks v/2.",
+   "kind": "direct",
+   "resolution": "Reword h/6 to 'a checker other than the maker judges completion (v/2)', or state that the agent in h/6 is the supervisor.",
+   "checked": "no"
+  },
+  {
+   "a": "harness-engineering/5",
+   "b": "harness-engineering/8",
+   "tension": "h/5 says one agent changes the work and the others review or gather. h/8 says agents writing one change see each other's work through a shared task list.",
+   "scenario": "Two agents co-author one PR under h/8's shared task list, which breaks h/5's single-writer rule.",
+   "kind": "direct",
+   "resolution": "Define the unit: h/5 means one writer per owned part (h/5 already allows 'parts with clear owners'). h/8 then covers several writers on separately owned parts of one change. Reword h/8 to say so.",
+   "checked": "no"
+  },
+  {
+   "a": "harness-engineering/5",
+   "b": "context-engineering/4 / context-engineering/1",
+   "tension": "Pass each agent the full trace, not a compressed handoff, versus reduce bulky input before the model reads it and keep loaded context small.",
+   "scenario": "A gatherer sub-agent read 400k tokens of logs. h/5 hands the full trace to the writer, while ce/4 says reduce to what the task needs. h/5's own fan-out reason ('large reads the caller does not need') implies a reduced return, which conflicts with 'compressed handoffs deactivated blockers'.",
+   "kind": "direct",
+   "resolution": "Full trace for handoffs of the same work between writers or successors. For gatherer returns, reduce under ce/4's test (the next action matches under raw and reduced input), keeping blockers and trust tiers.",
+   "checked": "no"
+  },
+  {
+   "a": "harness-engineering/10",
+   "b": "verification/2 / verification/4",
+   "tension": "Keep agent latency under the time before the person acts, versus several independent checkers and running the change on real input.",
+   "scenario": "An auto-fix bot must deliver within 2 minutes, before the engineer starts. Running a checker union and running the change on real input takes 10 minutes. Neither decision has a Changes-when for this.",
+   "kind": "direct",
+   "resolution": "Let map/1 and map/2 decide. If the check cannot fit inside the latency budget at the action's cost level, deliver as assist (a suggestion) rather than an applied change, and do not cut the check.",
+   "checked": "no"
+  },
+  {
+   "a": "harness-engineering/11",
+   "b": "harness-engineering/10",
+   "tension": "Provision the sandbox and warm the cache only when it pays on cost, versus keep latency under human action time.",
+   "scenario": "A cold sandbox start plus a cold cache on the first tool call pushes delivery past the moment the person acts. h/11's warming threshold counts cost saved, not latency.",
+   "kind": "direct",
+   "resolution": "Add the latency deadline from h/10 to h/11's threshold: pre-warm when missing the deadline costs more than idle provisioning.",
+   "checked": "no"
+  },
+  {
+   "a": "harness-engineering/7",
+   "b": "context-engineering/5 / harness-engineering/2",
+   "tension": "Continuation beats restart, versus clear context and restart from a note, and fresh sessions per unit.",
+   "scenario": "An agent is 80 steps into a fixated debugging run. h/7 says continue with its state; ce/5 says reset.",
+   "kind": "resolved-by-changes-when",
+   "resolution": "h/7's Changes-when covers weak or fixated models and defers to ce/5. h/2's Changes-when covers work that spans windows.",
+   "checked": "not-checked"
+  },
+  {
+   "a": "agent-boundaries/6",
+   "b": "harness-engineering/3",
+   "tension": "Narrow agents and remove a leg of the trifecta, versus start with a shell for breadth.",
+   "scenario": "An agent reads untrusted web content and has a shell with network access, so all three legs are present.",
+   "kind": "resolved-by-changes-when",
+   "resolution": "h/3 promotes an action to a typed tool when the harness must gate it, and ab/3 bounds the shell's network. When the trifecta is present, ab/6 takes precedence over breadth.",
+   "checked": "not-checked"
+  },
+  {
+   "a": "harness-engineering/4",
+   "b": "agent-boundaries/2",
+   "tension": "The agent predicts its remaining cost and alerts, versus agents cannot predict their own cost, so budgets are held outside.",
+   "scenario": "A reader takes h/4 to mean the agent's own estimate can stand in for the outside budget.",
+   "kind": "apparent",
+   "resolution": "The prediction is an alert only and the limit stays outside (h/4 cites limits-outside-the-agent, and its Changes-when says the agent's estimate is not a method). Add 'advisory only' to h/4.",
+   "checked": "not-checked"
+  },
+  {
+   "a": "harness-engineering/1",
+   "b": "context-engineering/5",
+   "tension": "Durable writes run as a harness command, versus the agent writes what must survive to durable storage.",
+   "scenario": "Before compaction the agent writes its notes file through a model tool call.",
+   "kind": "apparent",
+   "resolution": "The agent writes the content and the harness performs the write. Say this in ce/5.",
+   "checked": "not-checked"
+  },
+  {
+   "a": "harness-engineering/2",
+   "b": "harness-engineering/1 / verification/5",
+   "tension": "Don't prescribe the investigation, versus use code for every step code can do and give the agent a path where every step compiles and passes.",
+   "scenario": "A reader takes h/1 and v/5 to mean scripting the agent's steps, which h/2 forbids.",
+   "kind": "resolved-by-scope",
+   "resolution": "h/1 covers harness steps around the model, and v/5 constrains what each returned step must satisfy. h/2 covers the model's own exploration.",
+   "checked": "not-checked"
+  },
+  {
+   "a": "harness-engineering/5",
+   "b": "verification/2",
+   "tension": "Copies of one model fail together, versus rerun one model checker and merge.",
+   "scenario": "A team treats three reruns of the same checker as independent verification.",
+   "kind": "apparent",
+   "resolution": "Reruns catch stochastic misses, not correlated blind spots. In v/2, rerunning adds to differently built checkers and does not replace them.",
+   "checked": "not-checked"
+  },
+  {
+   "a": "context-engineering/1 (stable prefix)",
+   "b": "context-engineering/1 (knowledge moves between layers) / harness-engineering/9",
+   "tension": "A byte-stable prefix for the cache, versus moving knowledge into the loaded layer and steering input into a running turn.",
+   "scenario": "A pointer is promoted into the prefix mid-session, which invalidates the cache.",
+   "kind": "resolved-by-scope",
+   "resolution": "Layer moves happen between sessions. Mid-session input is appended, never written into the prefix.",
+   "checked": "not-checked"
+  },
+  {
+   "a": "harness-engineering/9",
+   "b": "agent-boundaries/2",
+   "tension": "Hold a message for a busy agent until it is idle, versus a stop switch held outside the agent.",
+   "scenario": "An orchestrator sends 'stop, budget exhausted' as a message to a stalled agent, so it is never delivered.",
+   "kind": "resolved-by-scope",
+   "resolution": "Stop and budget enforcement is an outside switch, not a message. h/9 covers peer messages only.",
+   "checked": "not-checked"
+  }
+ ],
+ "overlaps": [
+  {
+   "ids": [
+    "agent-boundaries/2",
+    "harness-engineering/4"
+   ],
+   "why": "Limits held outside the agent, and agents cannot predict or are optimistic about their own cost. h/4 defers ownership to ab/2 but repeats the evidence."
+  },
+  {
+   "ids": [
+    "context-engineering/1",
+    "harness-engineering/3"
+   ],
+   "why": "Both cite below-hot-set-tool-cuts-hurt as a Changes-when."
+  },
+  {
+   "ids": [
+    "context-engineering/4",
+    "harness-engineering/3"
+   ],
+   "why": "tool-interface-is-context appears in both, and h/3 explicitly defers to ce/4."
+  },
+  {
+   "ids": [
+    "context-engineering/5",
+    "harness-engineering/2",
+    "harness-engineering/7"
+   ],
+   "why": "freeze-accepted-stages and reset-context-to-break-fixation are spread across three decisions."
+  },
+  {
+   "ids": [
+    "harness-engineering/1",
+    "harness-engineering/12"
+   ],
+   "why": "test-model-output-readers-with-real-shapes appears in both Defaults."
+  },
+  {
+   "ids": [
+    "context-engineering/8",
+    "harness-engineering/4"
+   ],
+   "why": "State budget standing each cycle, and the agent predicts remaining cost against budget, both inform the agent where it stands against its budget."
+  }
+ ]
+}

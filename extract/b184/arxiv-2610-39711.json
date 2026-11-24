@@ -1,0 +1,36 @@
+{
+ "source": "sources/web/arxiv-2610-39711.md",
+ "in_scope": true,
+ "summary": "web wave 1 (b184): web source note; quotes were re-fetched verbatim by an independent checker. Each item names the thin decision it was found for.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "In an A/B on one EKS cluster, a warm sandbox pool cut median grading acquisition from 6.2 s to 0.12 s but raised reserved sandbox vCPU-hours to 2.46 times on-demand (2,100 s idle timeout); training benefit inconclusive.",
+   "quote": "The per-run medians averaged 6.2 s for on-demand grading acquisition and 0.12 s with the pool",
+   "limits": "One EKS cluster; prewarming study has three pairs; RL grading workload, not interactive agents; replays fix trajectory timelines. The paper: \"Prewarming and reuse studies each have three pairs.\"",
+   "note_item": 1,
+   "lens": "web",
+   "candidates": [
+    "bound-helper-process-footprint",
+    "provision-sandbox-on-demand",
+    "warm-cache-only-when-it-pays"
+   ],
+   "decision": "harness-engineering/11 (condition): States the price of the bound on provision-sandbox-on-demand: a warm pool buys latency with reserved capacity; a shorter idle timeout keeps most hits at about half the idle cost."
+  },
+  {
+   "kind": "finding",
+   "text": "OpenSandbox left sandboxes running for 191 of 215 cancelled creates, and in a stress test 5,904 pods were removed only by garbage collection at teardown; Sandman's provider finishes creates after cancellation and runs cleanup on every exit.",
+   "quote": "OpenSandbox left sandboxes running for 191 of 215 cancelled creates.",
+   "limits": "One cluster; cancellation benchmark against open-source managers configured by the authors; Sandman itself has no periodic orphan sweep.",
+   "note_item": 2,
+   "lens": "web",
+   "candidates": [
+    "bound-helper-process-footprint",
+    "provision-sandbox-on-demand",
+    "warm-cache-only-when-it-pays"
+   ],
+   "decision": "harness-engineering/11 (supports): Bears on the release half of the decision: sandboxes created on demand leak when callers time out or cancel unless the provider cleans up on every exit path."
+  }
+ ],
+ "none_reason": null
+}

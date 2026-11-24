@@ -1,0 +1,458 @@
+{
+ "audits": [
+  {
+   "id": "context-engineering/1",
+   "is_design_choice": "bundle",
+   "followable": "partly",
+   "checkable": "partly",
+   "check_sketch": "Count always-loaded tokens and content categories; confirm a stated precedence sentence exists; diff the prompt prefix across two consecutive turns for byte changes.",
+   "problems": [
+    "Bundles three separate choices: what goes in the always-loaded layer (small + pointers), conflict precedence between instruction files, and cache-stable prefix / append-only history. A team can do any one without the others.",
+    "'Small' has no threshold; Changes-when defers to 'measured effective context length', which is a measurement method, not a limit a team can apply.",
+    "'Knowledge moves up as it proves useful' has no trigger: what counts as proving useful, and who demotes it.",
+    "Against-evidence undercuts the pointer half of the Default (policy-file-rarely-opened: agent almost never opened the pointed-to file; on-demand skill picking erratic) and the body does not say when pointers fail.",
+    "Append-only history overlaps CE/4's 'change content only where it enters' and CE/5's handling of fullness; the same rule is stated in three places."
+   ],
+   "misfiled_ideas": [
+    {
+     "slug": "stable-prefix-for-cache",
+     "why": "Cache economics of serialization and prefix stability is a separate choice from what content is loaded every turn; it governs history mutation too.",
+     "better_home": "none: needs new decision"
+    },
+    {
+     "slug": "state-precedence-between-instruction-files",
+     "why": "Conflict resolution between instruction sources is about instruction authoring, not load size.",
+     "better_home": "context-engineering/2"
+    },
+    {
+     "slug": "measure-effective-context-length",
+     "why": "A measurement method used to set the threshold, not a load choice; fits as evidence/Changes-when only.",
+     "better_home": "none: needs new decision"
+    }
+   ],
+   "technique_fit": "Mostly fits (shrink-description-under-router-check, code-mode-meta-tools, skill-trigger-table-in-loaded-file implement small-plus-pointers). collapse-old-observations is history compaction and belongs under CE/5. The against items policy-file-rarely-opened and on-demand-skill-success-non-monotonic cut against the pointer approach and are not reconciled in Changes-when.",
+   "verdict": "split",
+   "fix": "Split into (a) 'What loads every turn': Default = instructions plus one-line pointers, sized below the measured effective length for the workload; Changes-when = task uses more than loaded, or pointed-to files go unopened (then inline the must-hold ones). (b) 'Is history mutated after the model sees it': merge stable-prefix-for-cache with CE/4's model-history-changed-only-where-content-enters and keep-own-reasoning-in-turn-history into one append-only/byte-stable decision. Move state-precedence-between-instruction-files to CE/2.",
+   "checker": {
+    "upheld": "partly",
+    "reason": "Cache-stability/append-only history is a separate choice and overlaps CE/4's history rule (concept relation 'overlaps model-history-changed-only-where-content-enters'), though its parent is keep-loaded-context-small. Precedence between instruction files concerns what loads, not wording; measure-effective-context-length is correctly used as the Changes-when, not misfiled.",
+    "misfiles_upheld": [
+     "stable-prefix-for-cache"
+    ]
+   }
+  },
+  {
+   "id": "context-engineering/2",
+   "is_design_choice": "bundle",
+   "followable": "partly",
+   "checkable": "partly",
+   "check_sketch": "For each instruction line: is its form matched to a named failure (ban/recipe/slot), do adjacent examples obey it, is a maintainer-only rationale recorded, and does deletion require a human?",
+   "problems": [
+    "Bundles authoring (form-by-failure, examples obey rules, remove false cue first) with maintenance governance (record why, human in deletion path) and an unrelated harness-integration rule (edit upstream text only at exact anchors).",
+    "Five filed ideas are not reflected in the Default at all: better-contract-over-more-reasoning, controlled-language-for-agent-read-text, instruction-position-in-long-prompt, pair-values-with-checkable-correlate, write-skills-as-directives.",
+    "Why cites instruction-fights-the-weights but the Default never says what to do about it (e.g. no all-caps, no repetition)."
+   ],
+   "misfiled_ideas": [
+    {
+     "slug": "edit-upstream-text-only-at-exact-anchors",
+     "why": "About code that patches another component's prompt robustly; not about how instruction text is worded.",
+     "better_home": "none: needs new decision"
+    },
+    {
+     "slug": "better-contract-over-more-reasoning",
+     "why": "Bundles output contract with 'run unrelated jobs as separate runs', a task decomposition choice; the contract half fits here only loosely.",
+     "better_home": "context-engineering/3"
+    },
+    {
+     "slug": "record-why-each-instruction-exists",
+     "why": "Maintenance/governance of instruction files rather than wording; pairs with deletion protocol and remove-before-add as a lifecycle decision.",
+     "better_home": "none: needs new decision"
+    }
+   ],
+   "technique_fit": "Fits: plant-bad-pattern-in-examples, must-lists-to-plain-descriptions, direct-order-scope-in-object, fixed-field-reasoning-scaffold. write-summary-last-for-users is about user-facing output, not instruction form. anchor-or-leave-intact and suppress-timer-by-callback-anchor implement the misfiled upstream-editing idea, not wording. deletion-protocol-emptied-prompts is listed as against record-why but actually supports the human-in-deletion-path clause.",
+   "verdict": "split",
+   "fix": "(a) 'How instruction text is worded': Default = form by failure, examples obey rules, plain descriptions not all-caps/repetition, one instruction per sentence, must-hold rules placed before reference text, values paired with a checkable correlate, precedence stated (moved from CE/1). (b) 'How instruction files change over time': record each line's failure out of the agent's view, remove a false cue before adding, human in the deletion path; Changes-when = a behavioural check exists. Move edit-upstream-text-only-at-exact-anchors to a harness-integration decision.",
+   "checker": {
+    "upheld": "yes",
+    "reason": "Confirmed from the file: five filed ideas (better-contract-over-more-reasoning, controlled-language-for-agent-read-text, instruction-position-in-long-prompt, pair-values-with-checkable-correlate, write-skills-as-directives) are absent from the Default; the exact-anchor rule is about code patching another component's text. better-contract overlaps match-instruction-form-to-failure, so it stays; record-why is part of how instruction text is maintained, kept.",
+    "misfiles_upheld": [
+     "edit-upstream-text-only-at-exact-anchors"
+    ]
+   }
+  },
+  {
+   "id": "context-engineering/3",
+   "is_design_choice": "bundle",
+   "followable": "partly",
+   "checkable": "partly",
+   "check_sketch": "Does the task handoff include edit location/extent, named reusable fixtures/helpers, and the baseline test status before work starts?",
+   "problems": [
+    "Bundles three choices: task-specific handoff contents (location, precedent, baseline failures), offline precomputation in idle time (an architecture/cost choice), and per-part budgeting for single generation calls (a different product shape from agent loops).",
+    "The location half is weakly supported: Changes-when cites that naming the target path hurt most models and location helped only weak models. The Default states the clause unconditionally while its own evidence mostly goes against it.",
+    "'Would otherwise be guessed' is not checkable without a threshold.",
+    "gather-facts-blind-to-the-goal is filed but absent from the Default and arguably opposes 'hand over what is known'."
+   ],
+   "misfiled_ideas": [
+    {
+     "slug": "precompute-before-the-question",
+     "why": "When to compute context (offline vs at question time) is a separate cost/latency choice, with its own pay-back condition.",
+     "better_home": "none: needs new decision"
+    },
+    {
+     "slug": "assemble-one-shot-prompt-by-part",
+     "why": "Applies to single generation calls (completion), not agent task handoff; is about budgeting, closer to the always-loaded budget question.",
+     "better_home": "none: needs new decision"
+    },
+    {
+     "slug": "gather-facts-blind-to-the-goal",
+     "why": "About isolating a research subagent from the goal to avoid bias; a multi-agent role-separation choice, not what the acting agent is handed.",
+     "better_home": "none: needs new decision"
+    }
+   ],
+   "technique_fit": "Fits: locations-with-intended-behavior, blast-radius-tool-before-edit, seed-test-as-setup-and-exemplar, baseline-test-status-at-start. optional-analysis-hints (hints the agent may ignore) hedges the Default. reuse-stage-output-as-context is pipeline reuse, not idle-time precompute. Against items naming-target-path-hurt-most and location-answers-helped-weak-models contradict the location clause.",
+   "verdict": "split",
+   "fix": "Keep CE/3 as 'What task-specific facts the agent is handed': Default = baseline test status and workspace precedent to build on; hand the exact location only as a line-level hint for strong models, not as a whole path. Move precompute-before-the-question to a new 'offline vs on-demand context' decision with Changes-when = build cost repaid within N queries. Move assemble-one-shot-prompt-by-part to a single-call prompt budgeting decision. Move gather-facts-blind-to-the-goal to a subagent-isolation decision.",
+   "checker": {
+    "upheld": "yes",
+    "reason": "gather-facts-blind-to-the-goal has theme: verification and parent independent-verifier, so it is clearly misfiled. Offline precompute and single-call budgeting are separate choices with their own payback conditions. Location clause is contradicted by the Changes-when evidence.",
+    "misfiles_upheld": [
+     "precompute-before-the-question",
+     "assemble-one-shot-prompt-by-part",
+     "gather-facts-blind-to-the-goal"
+    ]
+   }
+  },
+  {
+   "id": "context-engineering/4",
+   "is_design_choice": "bundle",
+   "followable": "partly",
+   "checkable": "partly",
+   "check_sketch": "Does the agent have a stated search stopping rule; are bulky outputs reduced before entry with errors kept; does every truncated/estimated tool output carry a marker; is history never rewritten after the model saw it?",
+   "problems": [
+    "At least four separate choices: search stopping and reading stage; reducing bulky input; tool output disclosure and tool interface design; history immutability (duplicated in CE/1).",
+    "tool-interface-is-context ('design tools for the agent and tune them') is a goal no one would choose against; at 112 techniques it is a catch-all rather than a principle.",
+    "derived-knowledge-checkable-against-origin is cited in the Default but not filed under this decision.",
+    "label-each-text-with-its-role and vary-repeated-context are filed but absent from the Default; vary-repeated-context is in tension with CE/1's byte-stable prefix, and nothing reconciles them.",
+    "Stance error: disclosed-formatter-cut-overclaims is listed as against/mixed for tool-output-states-its-limits but supports it."
+   ],
+   "misfiled_ideas": [
+    {
+     "slug": "model-history-changed-only-where-content-enters",
+     "why": "History immutability is a separate choice shared with stable-prefix-for-cache.",
+     "better_home": "context-engineering/1"
+    },
+    {
+     "slug": "keep-own-reasoning-in-turn-history",
+     "why": "About history replay for reasoning models, not retrieval or tool output entry.",
+     "better_home": "context-engineering/1"
+    },
+    {
+     "slug": "vary-repeated-context",
+     "why": "About pattern imitation across the agent's own history, not admission of retrieved material; conflicts with byte-stable prefix and needs reconciling in the history decision.",
+     "better_home": "context-engineering/5"
+    },
+    {
+     "slug": "label-each-text-with-its-role",
+     "why": "Fits retrieved/assembled text but is not in the Default; either add it or move it to CE/2 as wording.",
+     "better_home": "context-engineering/2"
+    }
+   ],
+   "technique_fit": "Strong fit: head-tail-clip-with-marker, budget-marker-names-the-flag, cap-output-per-stream-and-per-line, truncate-base64-to-preview, relevance-gate-on-memory-read, delete-and-resume-shift-test. events-bucketed-per-navigation is weakly tied to tool-interface-is-context. trim-trajectory-for-judge is evaluation plumbing, not agent context. large-read-gate-cut-cost-above-floor and lossy-reducer-confident-errors are properly the Changes-when.",
+   "verdict": "split",
+   "fix": "(a) 'How retrieved material is admitted and read': search stop rule, reading stage with 'nothing relevant', derived text points to raw. (b) 'How tool output is shaped': reduce bulky input keeping errors and edges, state limits in-band; Changes-when = next action differs under raw vs reduced. (c) Fold tool-interface-is-context and represent-prompt-data-for-the-model into (b) as a concrete rule (descriptions say when/when-not to use; IDs and types rendered for the model, measured in tokens and accuracy) instead of a standalone goal. Move history-immutability ideas to the CE/1 split. Fix the stance of disclosed-formatter-cut-overclaims.",
+   "checker": {
+    "upheld": "yes",
+    "reason": "Default plainly covers search stopping, reading, reduction, history immutability, tool-limit disclosure and tool interface design. History rules overlap CE/1's stable prefix. vary-repeated-context and label-each-text proposed homes are weak; stance error not verified.",
+    "misfiles_upheld": [
+     "model-history-changed-only-where-content-enters",
+     "keep-own-reasoning-in-turn-history"
+    ]
+   }
+  },
+  {
+   "id": "context-engineering/5",
+   "is_design_choice": "bundle",
+   "followable": "yes",
+   "checkable": "yes",
+   "check_sketch": "Is raw history kept until a threshold; do truncation and compaction read one token measure; does a write to durable storage precede every eviction/compaction; is there a reset-with-note path?",
+   "problems": [
+    "Reset-to-break-fixation is triggered by fixation, not fullness; it is a failure-recovery choice and sits closer to CE/6.",
+    "Why sentence 'Compaction keeps the work driving a fixation' has no evidence link.",
+    "The raw-history Default rests on one setup (context-management-lost-to-raw-once); the threshold at which raw stops being kept is not stated.",
+    "freeze-accepted-stages is cited but not filed here."
+   ],
+   "misfiled_ideas": [
+    {
+     "slug": "reset-context-to-break-fixation",
+     "why": "Triggered by a stuck run, not window fullness; it decides what the next attempt starts from.",
+     "better_home": "context-engineering/6"
+    }
+   ],
+   "technique_fit": "Fits: one-tokenizer-with-family-multipliers, calibrate-token-estimates-on-gated-content, compaction-lists-what-survives, check-compaction-summary-for-gaps. Under learn-the-context-policy, roll-back-on-context-overflow and context-usage-readout are fixed policies, the opposite of learning the policy. The persist-state against items declarative-share-of-safety-text and declarative-rules-escaped-form-classifiers concern rule phrasing and classifiers, not persistence; they belong to CE/2.",
+   "verdict": "reword",
+   "fix": "Keep the fullness decision with three clauses: raw history until a stated fraction of effective length, one shared fullness measure, persist-before-drop. Move reset-context-to-break-fixation to CE/6. Give the uncited Why sentence a source or delete it. Refile the two declarative-rule findings to CE/2 and the two fixed-policy techniques from learn-the-context-policy to one-fullness-measure / persist-state.",
+   "checker": {
+    "upheld": "yes",
+    "reason": "Confirmed in file: reset is triggered by fixation, not fullness, and harness theme routes fixation recovery to it. 'Compaction keeps the work driving a fixation' carries no citation. freeze-accepted-stages cited but not filed.",
+    "misfiles_upheld": [
+     "reset-context-to-break-fixation"
+    ]
+   }
+  },
+  {
+   "id": "context-engineering/6",
+   "is_design_choice": "yes",
+   "followable": "yes",
+   "checkable": "yes",
+   "check_sketch": "On retry, does the next attempt's prompt contain an agent-written diagnosis alongside the raw log, and was the diagnosis A/B-tested against the log alone?",
+   "problems": [
+    "The Default is stated as a firm choice, but most of the evidence goes against it: lesson-did-not-beat-transcript, codeact-beat-reflexion, failure-memory-arms-on-retry (raw transcript led). The Default is stronger than the evidence.",
+    "'The extra call does not pay' is not testable without a comparison the Default never requires."
+   ],
+   "misfiled_ideas": [],
+   "technique_fit": "fixed-field-failure-diagnosis and diverse-failure-sample-by-shape implement within-task reflection. split-learned-rules-agent-vs-harness and failure-first-patch-merge are cross-run prompt optimization, which the body itself assigns to agent memory: they are misfiled at the technique level.",
+   "verdict": "reword",
+   "fix": "Default: the next attempt gets the raw log; add a short agent-written diagnosis in fixed fields only where an A/B on your tasks shows it beats the log alone. Add reset-context-to-break-fixation from CE/5 as a second clause: if the run is fixated, restart from a short note plus the environment instead of the full log. Move the cross-run prompt-patching techniques to the agent-memory decision.",
+   "checker": {
+    "upheld": "partly",
+    "reason": "The idea's own statement is conditional ('if it beats the raw log alone') while the Default states it unconditionally; the Changes-when only partly restores that. Not wholly upheld because the Changes-when does name the exit (give the log alone).",
+    "misfiles_upheld": []
+   }
+  },
+  {
+   "id": "context-engineering/7",
+   "is_design_choice": "yes",
+   "followable": "partly",
+   "checkable": "partly",
+   "check_sketch": "On a seeded ambiguous task, does the agent ask one targeted question before acting (or record an assumed default when no answer is available), and on a false-premise task does it say so?",
+   "problems": [
+    "'Say what is missing rather than invent' is a goal no one chooses against; the real choice is ask-first vs act-on-likeliest-reading-and-finish-unblocked-work.",
+    "'Trial 3 decides whether the alternative widens' refers to this store's own experiment pipeline, not a principle a product team can apply.",
+    "No threshold for 'ambiguous' or 'minor unknown'.",
+    "serve-a-working-default is about how a knowledge store serves unresolved readings, not how the agent handles missing task information."
+   ],
+   "misfiled_ideas": [
+    {
+     "slug": "serve-a-working-default",
+     "why": "Describes how this store passes contested knowledge to an acting agent; a knowledge-serving/memory choice, not agent behaviour on missing info.",
+     "better_home": "none: needs new decision"
+    }
+   ],
+   "technique_fit": "Fits: escalation-tool-fixed-receipt, abstention-threshold-sweep, question-value-by-information-added, cap-open-markers-state-assumptions. test-only-claimed-properties is a test-generation scoping rule, a weak fit for abstention. stop-supervisor-refuses-settled-questions supports the contested alternative, which fits where it is filed.",
+   "verdict": "reword",
+   "fix": "Default: when no reading is clearly likeliest and the answer changes the output, ask one question aimed at the specific unknown before acting; otherwise act on the likeliest reading, record the assumption, and finish unblocked work. Keep 'flag false premises, never fabricate' as a constraint, not the Default. Changes-when: no one answers within the run's horizon, or specs are clean (needless questions scored below the bare model). Delete 'Trial 3'. Move serve-a-working-default to a memory/knowledge-serving decision.",
+   "checker": {
+    "upheld": "partly",
+    "reason": "'Trial 3 decides' is store-internal; 'minor unknown' has no threshold; 'say what is missing' is near-truism. serve-a-working-default is refuted as a misfile: it sits in hub missing-information and is the direct alternative to abstaining (contrasts abstain-when-unsupported), i.e. how an acting agent is handed an unresolved reading.",
+    "misfiles_upheld": []
+   }
+  },
+  {
+   "id": "context-engineering/8",
+   "is_design_choice": "yes",
+   "followable": "partly",
+   "checkable": "yes",
+   "check_sketch": "Is ambient runtime status (time, hardware) exposed only via a callable tool, and is budget standing injected in every cycle prompt?",
+   "problems": [
+    "The Default contradicts itself: status is pulled, budget standing is pushed every cycle, and no rule says which kind of information is which (time left is both 'status' and 'budget').",
+    "Changes when: 'Not stated' is missing.",
+    "Evidence is thin: one study for pull (0 techniques), one finding for push."
+   ],
+   "misfiled_ideas": [],
+   "technique_fit": "budget-line-each-cycle and budget-standing-in-appended-prompt implement the push clause. reinject-state-every-call pushes time left every call, which directly contradicts pull-status-not-pushed-nudges. default-zero-tool-calls-with-budget is a tool-call budget rule more than a status channel.",
+   "verdict": "reword",
+   "fix": "Default: push what bounds the next action (remaining budget against a hard cap, in the appended part of the prompt so the prefix stays cached); expose everything else (hardware use, wall-clock detail) as a tool the agent calls. Changes-when: a pushed reminder at a fixed interval measurably degrades actions (the cited study), or the agent never calls the status tool before the budget runs out (then push it). Resolve which category time-left belongs to, and refile reinject-state-every-call accordingly.",
+   "checker": {
+    "upheld": "partly",
+    "reason": "Decision file could not be located with Read alone (no Glob/Grep available, Bash forbidden). Theme tension (pull-status-not-pushed-nudges vs state-budget-standing-each-cycle) supports the push/pull ambiguity claim; the missing Changes-when claim is unverified.",
+    "misfiles_upheld": []
+   }
+  }
+ ],
+ "conflicts": [
+  {
+   "a": "context-engineering/2",
+   "b": "improving-the-harness/5 / improving-the-harness/7",
+   "tension": "ce/2 keeps a person in the path for deleting instruction text; the optimizer acceptance rules (accept every edit for a strong model) and per-model aid retirement remove lines with no person.",
+   "scenario": "An automated search on a strong target accepts an edit that deletes three prompt lines. ce/2's Changes-when covers testing added instructions, not deletions, so the deletion breaks ce/2. Prompt cuts that looked free took an agent from 60% to 0% on harder tasks.",
+   "kind": "direct",
+   "resolution": "Extend ce/2: a deletion needs either a person or a behavioural check that includes hard tasks and a weaker model. improving/5 and improving/7 should cite that rule.",
+   "checked": "yes"
+  },
+  {
+   "a": "agent-memory/3",
+   "b": "context-engineering/5 / context-engineering/6",
+   "tension": "am/3 accepts writes only from trusted sources (owner, graded outcomes). ce/5 has the agent itself write what must survive to durable storage before compaction, and ce/6 has the agent write its own failure diagnosis for the next attempt.",
+   "scenario": "The agent read a poisoned web page and then writes a pre-compaction survival note that includes the injected 'approval'. ce/5 requires the write, am/3 would reject it, and the successor loads it. This is the same failure as false-approval-in-summary-drove-actions.",
+   "kind": "direct",
+   "resolution": "Treat agent-authored survival and diagnosis notes as session workspace, not store entries, tag them with provenance and the trust tier of their inputs, and never let them carry authority (ab/5, ab/6). Say this in ce/5 or am/3.",
+   "checked": "no"
+  },
+  {
+   "a": "harness-engineering/5",
+   "b": "context-engineering/4 / context-engineering/1",
+   "tension": "Pass each agent the full trace, not a compressed handoff, versus reduce bulky input before the model reads it and keep loaded context small.",
+   "scenario": "A gatherer sub-agent read 400k tokens of logs. h/5 hands the full trace to the writer, while ce/4 says reduce to what the task needs. h/5's own fan-out reason ('large reads the caller does not need') implies a reduced return, which conflicts with 'compressed handoffs deactivated blockers'.",
+   "kind": "direct",
+   "resolution": "Full trace for handoffs of the same work between writers or successors. For gatherer returns, reduce under ce/4's test (the next action matches under raw and reduced input), keeping blockers and trust tiers.",
+   "checked": "no"
+  },
+  {
+   "a": "context-engineering/3",
+   "b": "agent-memory/4",
+   "tension": "ce/3 says digest known context in idle time (a distilled wiki beat raw search). am/4 says retrieval returns raw text and summaries serve only as keys.",
+   "scenario": "An idle-time distilled repo wiki is handed to the agent in place of raw sources. That follows ce/3 and breaks am/4.",
+   "kind": "direct",
+   "resolution": "State in ce/3 that a digest points back to the raw record and is checked against it (ce/4 already cites derived-knowledge-checkable-against-origin). am/4's distilled-form Changes-when then covers domains where the digest wins on test.",
+   "checked": "no"
+  },
+  {
+   "a": "agent-memory/1 / context-engineering/5",
+   "b": "context-engineering/1",
+   "tension": "Send history whole and keep raw history 'while it fits the window', versus size by the measured effective context length, not the advertised window.",
+   "scenario": "With 150k tokens of history, a 200k window and 60k measured effective length, am/1 and ce/5 send everything while ce/1 implies the effective limit has already been passed.",
+   "kind": "direct",
+   "resolution": "Define 'fits the window' in am/1 and ce/5 as the measured effective length from ce/1.",
+   "checked": "no"
+  },
+  {
+   "a": "context-engineering/7",
+   "b": "map/2",
+   "tension": "Ask one question before acting on an ambiguous task, versus reversible actions run on a default with a measured outcome.",
+   "scenario": "An ambiguous but reversible request comes in, the owner is online, and the unknown is not minor. ce/7 says ask; map/2 says run the default.",
+   "kind": "direct",
+   "resolution": "ce/7 governs unknowns in the task itself and map/2 governs the control on the action. Either let reversibility join ce/7's Changes-when ('pick, record, continue' when reversible), or make map/2 defer to ce/7 on ambiguity. Trial 3 is already set to decide the wider question.",
+   "checked": "no"
+  },
+  {
+   "a": "harness-engineering/7",
+   "b": "context-engineering/5 / harness-engineering/2",
+   "tension": "Continuation beats restart, versus clear context and restart from a note, and fresh sessions per unit.",
+   "scenario": "An agent is 80 steps into a fixated debugging run. h/7 says continue with its state; ce/5 says reset.",
+   "kind": "resolved-by-changes-when",
+   "resolution": "h/7's Changes-when covers weak or fixated models and defers to ce/5. h/2's Changes-when covers work that spans windows.",
+   "checked": "not-checked"
+  },
+  {
+   "a": "harness-engineering/1",
+   "b": "context-engineering/5",
+   "tension": "Durable writes run as a harness command, versus the agent writes what must survive to durable storage.",
+   "scenario": "Before compaction the agent writes its notes file through a model tool call.",
+   "kind": "apparent",
+   "resolution": "The agent writes the content and the harness performs the write. Say this in ce/5.",
+   "checked": "not-checked"
+  },
+  {
+   "a": "agent-memory/5",
+   "b": "context-engineering/1",
+   "tension": "An always-on memory block mostly restated itself at high cost, versus knowledge moves up into the every-turn layer as it proves useful.",
+   "scenario": "A team promotes recalled memory into the always-loaded prefix.",
+   "kind": "resolved-by-scope",
+   "resolution": "ce/1's layer holds instructions and pointers, while memory content is recalled at task start or on request. Say in ce/1 that proven knowledge enters as a pointer unless it is an instruction.",
+   "checked": "not-checked"
+  },
+  {
+   "a": "context-engineering/1 (stable prefix)",
+   "b": "context-engineering/1 (knowledge moves between layers) / harness-engineering/9",
+   "tension": "A byte-stable prefix for the cache, versus moving knowledge into the loaded layer and steering input into a running turn.",
+   "scenario": "A pointer is promoted into the prefix mid-session, which invalidates the cache.",
+   "kind": "resolved-by-scope",
+   "resolution": "Layer moves happen between sessions. Mid-session input is appended, never written into the prefix.",
+   "checked": "not-checked"
+  },
+  {
+   "a": "context-engineering/4",
+   "b": "context-engineering/5",
+   "tension": "Never change history the model already saw, versus compaction, masking and context resets as the window fills.",
+   "scenario": "A reader takes compaction to break ce/4.",
+   "kind": "resolved-by-scope",
+   "resolution": "ce/4 forbids silent retroactive edits to content. ce/5 covers explicit fullness actions, done after persisting state.",
+   "checked": "not-checked"
+  },
+  {
+   "a": "context-engineering/6",
+   "b": "verification/5 / verification/4",
+   "tension": "The next attempt gets the agent's own diagnosis, versus self-correction needs an outside signal, and the agent's words are the weakest evidence.",
+   "scenario": "A wrong self-diagnosis steers the retry.",
+   "kind": "apparent",
+   "resolution": "The failure itself is the outside signal and the raw log goes alongside. The diagnosis is a hypothesis for the next attempt, not a lesson; storing it falls under am/3 and am/7.",
+   "checked": "not-checked"
+  },
+  {
+   "a": "context-engineering/7",
+   "b": "agent-boundaries/3 / verification/6",
+   "tension": "Ask the person more often, versus cut approval prompts because approvers stop reading.",
+   "scenario": "A reader sees 'ask before acting' next to 'replace approvals' and is unsure whether to interrupt the person.",
+   "kind": "resolved-by-scope",
+   "resolution": "ce/7 is one targeted question about a missing fact. ab/3 and v/6 cover permission prompts. ce/7's Changes-when already counts the cost of needless questions.",
+   "checked": "not-checked"
+  }
+ ],
+ "overlaps": [
+  {
+   "ids": [
+    "context-engineering/1",
+    "harness-engineering/3"
+   ],
+   "why": "Both cite below-hot-set-tool-cuts-hurt as a Changes-when."
+  },
+  {
+   "ids": [
+    "context-engineering/1",
+    "agent-memory/6"
+   ],
+   "why": "Both cite code-wins-sentence-fixed-stale-docs: precedence between instruction files and handling of stale instruction text."
+  },
+  {
+   "ids": [
+    "context-engineering/4",
+    "harness-engineering/3"
+   ],
+   "why": "tool-interface-is-context appears in both, and h/3 explicitly defers to ce/4."
+  },
+  {
+   "ids": [
+    "context-engineering/4",
+    "agent-memory/4"
+   ],
+   "why": "Raw record as authority, with derived text checkable against its origin."
+  },
+  {
+   "ids": [
+    "context-engineering/5",
+    "agent-memory/1",
+    "agent-memory/4"
+   ],
+   "why": "Raw history beats summaries and memory while it fits, stated three times with different evidence."
+  },
+  {
+   "ids": [
+    "context-engineering/3",
+    "agent-memory/1"
+   ],
+   "why": "A digest or memory build must repay its cost (memory-build-pays-back-late in both)."
+  },
+  {
+   "ids": [
+    "context-engineering/5",
+    "harness-engineering/2",
+    "harness-engineering/7"
+   ],
+   "why": "freeze-accepted-stages and reset-context-to-break-fixation are spread across three decisions."
+  },
+  {
+   "ids": [
+    "context-engineering/2",
+    "improving-the-harness/7"
+   ],
+   "why": "'Record why each instruction exists' and the 'compensates for' line per guard are the same practice."
+  },
+  {
+   "ids": [
+    "context-engineering/8",
+    "harness-engineering/4"
+   ],
+   "why": "State budget standing each cycle, and the agent predicts remaining cost against budget, both inform the agent where it stands against its budget."
+  }
+ ]
+}

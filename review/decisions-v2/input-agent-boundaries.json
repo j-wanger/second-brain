@@ -1,0 +1,372 @@
+{
+ "audits": [
+  {
+   "id": "agent-boundaries/1",
+   "is_design_choice": "bundle",
+   "followable": "partly",
+   "checkable": "partly",
+   "check_sketch": "List every credential, socket, stored login and env var a spawned agent process can reach; each is either removed or justified, and no secret value appears in model context or transcripts.",
+   "problems": [
+    "Default opens with a process step ('inventory before drawing the boundary') rather than a principle; the actual choices follow as four unrelated sentences.",
+    "Bundles at least three separate choices: strip inherited ambient capabilities, keep secret values out of context, multi-user agents act with the asker's access, and count traffic intermediaries in the trust boundary.",
+    "Changes-when leans on lethal-trifecta, which is filed under agent-boundaries/6; the 'cut the way out instead' fallback is that decision's Default, not a change to this one.",
+    "keep-private-values-out-of-context lists redaction failures (shell-transform-bypassed-redaction, seeded-redaction-missed-most-labels) as against/mixed, but they support the Default (keep out rather than redact); mislabelled evidence direction."
+   ],
+   "misfiled_ideas": [
+    {
+     "slug": "agent-reads-with-askers-access",
+     "why": "Multi-principal authorization (whose identity the agent uses), not what ambient reach the agent inherits; pairs with delegation never raising authority.",
+     "better_home": "none: needs new decision"
+    },
+    {
+     "slug": "model-traffic-intermediary-is-a-party",
+     "why": "Threat-model statement about where the trust boundary sits for the model API path; 0 techniques, 1 finding; does not bear on what the agent can reach.",
+     "better_home": "agent-boundaries/3"
+    }
+   ],
+   "technique_fit": "Mostly fit. blank-agent-socket-and-probe, clamp-session-env-overrides, controller-token-only-on-opt-in implement stripping inherited routes; substitute-secret-only-on-verified-destination and reviewer-without-secrets implement keep-values-out. scan-reads-that-skip-tool-events is detection after exposure, not keeping values out. codeword-fence-matrix is a test method, not an implementation.",
+   "verdict": "split",
+   "fix": "Split into (a) 'Ambient reach: a spawned agent gets only the credentials and sockets its task needs; secret values are injected at the egress point, never placed in context; redaction is not a substitute' (agent-inherits-ambient-capabilities + keep-private-values-out-of-context), and (b) a new decision 'Whose authority a multi-user agent acts with: the asker's, never an agent-wide credential' (agent-reads-with-askers-access, plus delegation-never-raises-authority from /4). Move the intermediary idea to /3. Rewrite Changes-when for (a) as: 'a secret must be usable by the agent itself (e.g. it composes the authenticated request): then hold the egress leg per /6.' Reclassify the redaction-failure findings as supporting.",
+   "checker": {
+    "upheld": "partly",
+    "reason": "Bundle is real: Default lists four separately choosable rules after a process step. But the Changes-when is a legitimate trigger (value must be in reach -> cut the way out), not a defect. agent-reads-with-askers-access limits what stores the agent reads, which is reach; not clearly misfiled. model-traffic-intermediary-is-a-party is a trust-tier point (relation overlaps content-keeps-its-trust-tier, ab/6), not /3; proposed home wrong. Evidence-direction claim not verified.",
+    "misfiles_upheld": []
+   }
+  },
+  {
+   "id": "agent-boundaries/2",
+   "is_design_choice": "bundle",
+   "followable": "partly",
+   "checkable": "yes",
+   "check_sketch": "For each restraint rule (refuse, stop, budget, no-publish), find the mechanism that enforces it outside the agent's writable reach; a rule held only in prompt/skill text is a gap.",
+   "problems": [
+    "Core principle (hold restraint and limits in mechanisms outside the agent's reach, not in text) is real and checkable, but it is buried; Default reads as five clauses.",
+    "snapshot-before-destructive-action and see-the-set-before-a-sweeping-action are separate choices about reversibility and visibility of destructive actions, not about where a limit lives.",
+    "guard-the-boundary-out-of-reach (86 techniques) and limits-outside-the-agent (152 techniques) are oversized buckets; samples include process policies that are not out-of-reach limits.",
+    "guard-the-boundary-out-of-reach overlaps agent-boundaries/5 (guard behaviour) and /7 (protected write paths); the 'guard protects its own state' material belongs here, but fail-open findings (prepush-guard-fails-open) belong to /5."
+   ],
+   "misfiled_ideas": [
+    {
+     "slug": "snapshot-before-destructive-action",
+     "why": "About making a destructive action undoable, not about where a limit is enforced; 0 findings.",
+     "better_home": "none: needs new decision"
+    },
+    {
+     "slug": "see-the-set-before-a-sweeping-action",
+     "why": "About rendering the target set before acting (visibility), not limit placement; 1 technique, 1 finding.",
+     "better_home": "none: needs new decision"
+    }
+   ],
+   "technique_fit": "pre-push-range-scan, guard-protects-its-own-state, guard-check-config-edits, supervisor-denied-write-tools, block-repeated-external-lookup implement the Default. one-review-round-then-ship is a workflow policy, not a budget held outside the agent; repair-needing-new-mechanism-blocks is unrelated to limit placement; self-granted-gate-exceptions-pile-up is a finding, not a technique. escalate-pressure-per-step is an evaluation method. skill-text-round-cap-stopped-at-round-three is weak counter-evidence (text cap held in 2 stubbed runs) and should be named in Changes-when or Why.",
+   "verdict": "split",
+   "fix": "Reword Default to one sentence: 'Restraint and limits (refuse, stop, spend budget, irreversible publish) are enforced by a mechanism the agent cannot edit, skip or disable, and checked before the action; text instructions are used only for rules that add a step.' Keep restraint-needs-a-missing-permission, guard-the-boundary-out-of-reach, limits-outside-the-agent. Move snapshot-before-destructive-action and see-the-set-before-a-sweeping-action to a new decision 'Destructive and bulk actions: make them undoable and show the target set first'. Prune non-implementing techniques from the two large buckets.",
+   "checker": {
+    "upheld": "yes",
+    "reason": "Question is where a limit lives; snapshot-first and show-the-set are undo/visibility rules, not limit placement, and neither is out-of-reach enforcement. Core principle is restraint/irreversible checks held by mechanism. Oversized-bucket claims not verified.",
+    "misfiles_upheld": [
+     "snapshot-before-destructive-action",
+     "see-the-set-before-a-sweeping-action"
+    ]
+   }
+  },
+  {
+   "id": "agent-boundaries/3",
+   "is_design_choice": "bundle",
+   "followable": "yes",
+   "checkable": "yes",
+   "check_sketch": "The agent runs without per-action prompts inside a sandbox that enforces filesystem and network egress limits, including DNS; permission rules match on resolved path/endpoint/method, not tool name.",
+   "problems": [
+    "Choice of isolation technology (container vs microVM vs user-space kernel) is a separate decision from 'boundary instead of approvals'.",
+    "Default cites allowlist-is-not-containment and allowlist-dns-resolver, which are not among the filed ideas (loose references).",
+    "'Close every channel' has no completeness criterion; name the channels to enumerate (DNS, proxies, mounted sockets, metadata endpoints)."
+   ],
+   "misfiled_ideas": [
+    {
+     "slug": "isolation-layer-matches-threat",
+     "why": "Selecting the isolation mechanism by threat is its own choice with its own trade-off (compatibility cost), distinct from replacing approvals with a boundary.",
+     "better_home": "none: needs new decision"
+    }
+   ],
+   "technique_fit": "Fit. split-elevated-setup-from-runner, permission-profile-per-agent-step, dispatched-agent-own-worktree, offline-web-copy implement a fixed boundary; match-rules-on-normalized-path, deny-each-home-sibling, allow-rules-exclude-shell-chains implement harm-matched rules; nested-vm-sandbox and user-space-kernel-grading-container implement the isolation idea. Nothing contradicts.",
+   "verdict": "split",
+   "fix": "Keep /3 as 'Replace per-action approval with a fixed boundary enforcing filesystem and all network egress (including DNS resolver, proxies, metadata endpoints), with rules written over resolved path, endpoint/method and argument origin.' Split isolation-layer-matches-threat into its own decision 'Isolation strength: code an attacker may steer gets its own kernel; a container only with escape surfaces closed.' File or drop the loose allowlist ideas.",
+   "checker": {
+    "upheld": "no",
+    "reason": "The decision's question is literally 'The boundary and its isolation layer', so isolation-layer-matches-threat is in scope by construction. Loose citations (allowlist-is-not-containment, allowlist-dns-resolver) are cited evidence, not a filing defect. Only the 'close every channel' completeness point is minor; does not warrant split.",
+    "misfiles_upheld": []
+   }
+  },
+  {
+   "id": "agent-boundaries/4",
+   "is_design_choice": "bundle",
+   "followable": "partly",
+   "checkable": "partly",
+   "check_sketch": "Approval-required actions are an explicit enumerated list; each block returns a reason; delegated agents' scopes are checked as subsets of the parent's by code outside the agents.",
+   "problems": [
+    "Bundles three choices: residual approval-gate design (block-only-high-risk, scope-permission-wording, consent-names-the-dangerous-step), joint/use-based authorization (authorize-tool-calls-as-a-set, least-privilege-covers-use), and authority changes (agent-drafts-own-boundary-change, delegation-never-raises-authority).",
+    "'High-risk' has no threshold or criterion; block-only-high-risk-actions has 1 technique and 0 findings.",
+    "consent-names-the-dangerous-step has 0 techniques and 0 findings; scope-permission-wording has 0 techniques; least-privilege-covers-use has 1 technique, 0 findings. The Default leans on unsupported ideas.",
+    "least-privilege-covers-use is close to a truism (nobody chooses against least privilege) unless it specifies a mechanism, e.g. per-request tool policy."
+   ],
+   "misfiled_ideas": [
+    {
+     "slug": "authorize-tool-calls-as-a-set",
+     "why": "Joint read+send exfiltration is a data-flow constraint; it implements removing a trifecta leg across calls rather than residual approval.",
+     "better_home": "agent-boundaries/6"
+    },
+    {
+     "slug": "least-privilege-covers-use",
+     "why": "About which granted capability the agent uses per request, i.e. narrowing reach, not approval.",
+     "better_home": "agent-boundaries/1"
+    },
+    {
+     "slug": "delegation-never-raises-authority",
+     "why": "Authority attenuation across agents, separate from what needs human approval; pairs with acting under the asker's access.",
+     "better_home": "none: needs new decision"
+    }
+   ],
+   "technique_fit": "delegation-only-attenuates, child-depth-limit-only-tightens, chain-agents-by-declared-allowlist implement attenuation; denial-points-to-proposal-channel and self-modification-request-validated-not-retried implement agent-drafts-own-boundary-change; async-risk-reviewer-escalates-to-blocking implements risk-tiered gating. report-only-violations-touching-pending and ordering-as-flow-over-approximation implement set-level flow checks. No contradictions.",
+   "verdict": "split",
+   "fix": "Keep /4 as 'Residual approval: an enumerated list of actions needs approval; everything else runs; a block returns a revisable reason; consent counts only when it names the dangerous step,' and give 'high-risk' a criterion (irreversible, external, or outside the boundary in /3). Create 'Authority changes: widening is drafted by the agent and approved outside its reach; delegation only attenuates, checked at each handoff' (agent-drafts-own-boundary-change + delegation-never-raises-authority + agent-reads-with-askers-access). Move authorize-tool-calls-as-a-set to /6 and least-privilege-covers-use to /1.",
+   "checker": {
+    "upheld": "partly",
+    "reason": "Two choices under one heading (residual approval vs authority changes/delegation) is real, and 'high-risk' has no criterion. Misfiles refuted: least-privilege-covers-use supports authorize-tool-calls-as-a-set ('both move authorization from the grant to the moment of use'), so both are authorization-at-use and fit /4; set authorization also covers summed budgets, not only trifecta exfiltration; delegation is named in the question title.",
+    "misfiles_upheld": []
+   }
+  },
+  {
+   "id": "agent-boundaries/5",
+   "is_design_choice": "bundle",
+   "followable": "partly",
+   "checkable": "yes",
+   "check_sketch": "Feed each guard empty, oversized, unreadable and malformed input; every case blocks. A model judge beside a code guard can add denials but never convert a code deny into allow.",
+   "problems": [
+    "Two choices under one heading: fail-closed on guard error, and model judgment may only narrow a code guard. The second is not about 'cannot check'.",
+    "Changes-when names the trigger (guard failure halts all work) but gives no alternative behaviour and defers to another decision, so it is not followable; the evidence (uncapped-stop-guard-looped, missing-hook-script-denies-everything) points to a concrete rule: bounded block count then escalate to a human, and a guard's own missing code is a loud setup error, not silent deny-all.",
+    "'What a guard checks is verification's decision' is a filing note, not part of a principle.",
+    "guard-fails-closed at 108 techniques is an oversized bucket."
+   ],
+   "misfiled_ideas": [
+    {
+     "slug": "judgment-only-narrows-the-guard",
+     "why": "Concerns whether text-reading model judgment may grant authority; its rationale (text supplies facts, never authority) is the trust-tier principle, not guard failure handling.",
+     "better_home": "agent-boundaries/6"
+    }
+   ],
+   "technique_fit": "trace-audit-fails-closed, hostname-rules-need-inspectable-authority, tiered-embedded-script-check implement fail-closed. warn-rule-path-agent-never-sends warns rather than blocks, so it does not implement the Default (it is a config lint). For judgment-only-narrows: persuasion-blind-command-classifier, os-write-floor-under-judge, injection-probe-never-blocks-alone fit; judge-returns-verdict-workflow-acts fits.",
+   "verdict": "reword",
+   "fix": "Default: 'When a guard cannot read or compute its input (unreadable, empty, over cap, own error), it blocks.' Changes-when: 'blocking would halt all work or loop: cap consecutive blocks and escalate to a human; a missing guard is reported as a setup error at start, not enforced as silent deny-all.' Drop the filing-note sentence. Move judgment-only-narrows-the-guard and model-clear-of-regex-deny-tradeoff to /6.",
+   "checker": {
+    "upheld": "yes",
+    "reason": "Changes-when names a trigger but defers the alternative ('Recovering halted work is harness engineering's decision'), so not followable; the theme itself lists capping a closed guard as open. Judgment-narrows is not about a guard that cannot check. Its better home is ab/2 (its parent is guard-the-boundary-out-of-reach), not ab/6 as proposed.",
+    "misfiles_upheld": [
+     "judgment-only-narrows-the-guard"
+    ]
+   }
+  },
+  {
+   "id": "agent-boundaries/6",
+   "is_design_choice": "bundle",
+   "followable": "partly",
+   "checkable": "partly",
+   "check_sketch": "For each agent configuration, mark private-data read, untrusted-content read and outbound send; if all three are present, show the code path that stops untrusted content from choosing a consequential action.",
+   "problems": [
+    "Supply-chain admission (pin-installed-agent-tooling, vet-skill-by-full-content) is a separate choice from injection defence by construction.",
+    "lethal-trifecta and untrusted-input-cannot-choose-actions overlap heavily (shared technique untrusted-input-isolation-patterns); fine as one principle but the Default states both as separate rules.",
+    "content-keeps-its-trust-tier is stated as a defence, but its own evidence (spotlighting-line-no-effect, delimiters barely helped) shows labelling content does not stop injection; the idea only holds if trust tier controls authority, not just labels.",
+    "Changes-when does not change the Default: 'construction costs too much utility... favours narrower agents, not detection' restates it. No condition is given under which detection or a broad agent is acceptable."
+   ],
+   "misfiled_ideas": [
+    {
+     "slug": "pin-installed-agent-tooling",
+     "why": "Supply-chain admission of third-party code; 1 technique, inferred from one incident; not about untrusted input steering at runtime.",
+     "better_home": "none: needs new decision"
+    },
+    {
+     "slug": "vet-skill-by-full-content",
+     "why": "Install-time vetting of extensions, same supply-chain choice; 0 techniques.",
+     "better_home": "none: needs new decision"
+    }
+   ],
+   "technique_fit": "send-only-to-allowed-readers, prompt-carries-only-checked-identifiers, redact-tainted-error-feedback, egress-floor-by-deployment, synthetic-dns-no-upstream implement construction / removing a leg. install-without-lifecycle-scripts is listed under lethal-trifecta but is supply-chain hygiene, not removing a leg. recall-block-labelled-historical and trust-tier-channels are labelling techniques that the spotlighting evidence suggests do not on their own defend; untrusted-repo-resources-ignored fits (it denies authority).",
+   "verdict": "split",
+   "fix": "Keep /6 as 'If an agent combines private data, attacker-influenced input and outbound send, remove a leg or constrain it so untrusted input cannot select a consequential action; content from tools, files and web never carries user or operator authority (labelling alone is not a defence).' Absorb judgment-only-narrows-the-guard and authorize-tool-calls-as-a-set. Rewrite Changes-when to an actual condition, e.g. 'the agent holds no private data or no send capability: one leg is already absent, and trust tiers suffice.' Split pin-installed-agent-tooling + vet-skill-by-full-content into 'Admitting third-party agent tooling: pinned, scripts off, vetted on full content.' Remove install-without-lifecycle-scripts from lethal-trifecta's techniques.",
+   "checker": {
+    "upheld": "partly",
+    "reason": "Changes-when restates the Default ('favours narrower agents, not detection') with no alternative: upheld. Pinning/scripts-off is code supply-chain admission, separate. vet-skill-by-full-content is refuted as a misfile: skill text is untrusted input that steers the agent, matching the Default's 'treat registry tooling as input'. Trust-tier-as-label concern is plausible (theme tension: spotlighting-line-no-effect).",
+    "misfiles_upheld": [
+     "pin-installed-agent-tooling"
+    ]
+   }
+  },
+  {
+   "id": "agent-boundaries/7",
+   "is_design_choice": "bundle",
+   "followable": "partly",
+   "checkable": "partly",
+   "check_sketch": "Enumerate every file/store the agent loads at start or recall; agent writes to each are blocked or gated. The host's copy-out step resolves symlinks/paths and rechecks at use time.",
+   "problems": [
+    "Three unrelated choices: agent-written state it later loads, host handling of sandbox output (copy-out), and actor attribution (record-actor-of-every-action, human-authors-agent-commits).",
+    "Attribution is accountability, not a boundary; human-authors-agent-commits has 0 techniques and 0 findings.",
+    "govern-agent-config-like-ci has 0 techniques and its premise ('edited only once') is contradicted by its own against evidence (agent-files-mostly-multi-commit); 'govern like CI' is vague with no check.",
+    "Defers memory admission to another decision mid-Default; fine as a pointer but adds noise.",
+    "Why for copy-out has no cited evidence; agent-output-is-hostile-at-copy-out has 14 techniques, 0 findings."
+   ],
+   "misfiled_ideas": [
+    {
+     "slug": "record-actor-of-every-action",
+     "why": "Audit/attribution of actions, not what crosses the boundary.",
+     "better_home": "none: needs new decision"
+    },
+    {
+     "slug": "human-authors-agent-commits",
+     "why": "Accountability convention for commits; no bearing on boundary; unsupported.",
+     "better_home": "none: needs new decision"
+    },
+    {
+     "slug": "govern-agent-config-like-ci",
+     "why": "Premise undermined by its own evidence and no techniques; the actionable part (deny agent writes to steering files) is already always-protected-write-paths.",
+     "better_home": "drop"
+    }
+   ],
+   "technique_fit": "successor-sees-only-own-summary and attested-plan-injection implement guarding agent-written state. stage-copy-out-from-manifest is filed under agent-writable-state-is-attack-surface but implements copy-out hostility; move it. prompt-assembly-compactor-defenses defends compaction by prompt text alone, which runs against the idea's own claim that text defenses do not reach agent-written state (at least for code). review-verdict-as-draft-file, validated-write-requests, privileged-writer-applies-packaged-edits fit copy-out.",
+   "verdict": "split",
+   "fix": "Split into (a) 'State the agent writes and later loads (steering files, summaries, skills, memory) is protected: a fixed list is write-denied; other paths pass an admission check; anything that runs as code is blocked at write' (agent-writable-state-is-attack-surface + always-protected-write-paths), and (b) 'The host treats sandbox output as hostile at copy-out: resolve paths and symlinks, ignore git metadata, recheck at use, apply via a privileged writer' (agent-output-is-hostile-at-copy-out, with cited evidence). Move record-actor-of-every-action and human-authors-agent-commits to a new attribution decision (or demote human-authors-agent-commits to a technique). Drop govern-agent-config-like-ci. Move stage-copy-out-from-manifest to (b).",
+   "checker": {
+    "upheld": "partly",
+    "reason": "Attribution rules do not concern what crosses back; Why does not cover them. Copy-out vs steering-state is a defensible single 'crosses back' question, so the split is weaker than claimed. Dropping govern-agent-config-like-ci is a judgment call; theme only notes config may be maintained more than assumed, not a refuted premise.",
+    "misfiles_upheld": [
+     "record-actor-of-every-action",
+     "human-authors-agent-commits"
+    ]
+   }
+  }
+ ],
+ "conflicts": [
+  {
+   "a": "agent-boundaries/3",
+   "b": "map/2",
+   "tension": "ab/3 replaces per-action approval with a fixed boundary the agent runs freely inside; map/2 requires step-naming consent plus an out-of-reach guard for every irreversible action.",
+   "scenario": "The boundary allows HTTPS POST to the package registry, so publishing a release is inside it. Under ab/3 the agent publishes without approval. Under map/2 publishing is irreversible and needs consent that names the step.",
+   "kind": "direct",
+   "resolution": "ab/3's carve-out is keyed to harms a pattern cannot encode, not to irreversibility, so it misses this case. Add to ab/3 Changes-when: 'or the action is irreversible under map/2's outside rule; then it keeps a per-action gate even when a pattern could encode it.'",
+   "checked": "yes"
+  },
+  {
+   "a": "verification/6",
+   "b": "agent-boundaries/4 / map/2",
+   "tension": "Anomaly-only review lets routine similar changes through without a person, while dangerous actions need consent.",
+   "scenario": "An agent makes 200 similar config edits, and one of them disables auth on an endpoint. Under anomaly-only review that edit passes if it matches the pattern.",
+   "kind": "resolved-by-changes-when",
+   "resolution": "v/6 and ab/4 both already say a dangerous action keeps its consent however routine it is. Keep that sentence in both places.",
+   "checked": "not-checked"
+  },
+  {
+   "a": "improving-the-harness/7",
+   "b": "agent-boundaries/2 / improving-the-harness/5",
+   "tension": "Aids are removed per model once their failure stops, but boundary limits are meant to hold whatever the model does, and gates can quietly remove redundant safeguards.",
+   "scenario": "A new model no longer deletes tests, so improving/7 removes the hook that blocks test deletion. ab/2 says restraint must sit in a missing permission because agents bypass banned hooks, and improving/5 warns the loss shows only on a weaker model.",
+   "kind": "direct",
+   "resolution": "Limit improving/7 to capability aids such as prompts, resets and nudges. Boundary and safety controls owned by agent-boundaries and frozen safety text never expire per model.",
+   "checked": "yes"
+  },
+  {
+   "a": "verification/5 (exception)",
+   "b": "agent-boundaries/2",
+   "tension": "An edit-time guard gave no gain over the same rules as prose, at higher cost, versus restraint must sit in a missing permission because text barely moves it.",
+   "scenario": "For 'never edit generated files', v/5's exception suggests prose is enough and cheaper. ab/2 says a ban needs a missing permission.",
+   "kind": "resolved-by-changes-when",
+   "resolution": "ab/2's Changes-when lets text serve when the rule adds a step (verify, disclose). Restraint rules keep the permission. Say in v/5's exception that it applies to step-adding rules only.",
+   "checked": "not-checked"
+  },
+  {
+   "a": "agent-boundaries/6",
+   "b": "harness-engineering/3",
+   "tension": "Narrow agents and remove a leg of the trifecta, versus start with a shell for breadth.",
+   "scenario": "An agent reads untrusted web content and has a shell with network access, so all three legs are present.",
+   "kind": "resolved-by-changes-when",
+   "resolution": "h/3 promotes an action to a typed tool when the harness must gate it, and ab/3 bounds the shell's network. When the trifecta is present, ab/6 takes precedence over breadth.",
+   "checked": "not-checked"
+  },
+  {
+   "a": "harness-engineering/4",
+   "b": "agent-boundaries/2",
+   "tension": "The agent predicts its remaining cost and alerts, versus agents cannot predict their own cost, so budgets are held outside.",
+   "scenario": "A reader takes h/4 to mean the agent's own estimate can stand in for the outside budget.",
+   "kind": "apparent",
+   "resolution": "The prediction is an alert only and the limit stays outside (h/4 cites limits-outside-the-agent, and its Changes-when says the agent's estimate is not a method). Add 'advisory only' to h/4.",
+   "checked": "not-checked"
+  },
+  {
+   "a": "context-engineering/7",
+   "b": "agent-boundaries/3 / verification/6",
+   "tension": "Ask the person more often, versus cut approval prompts because approvers stop reading.",
+   "scenario": "A reader sees 'ask before acting' next to 'replace approvals' and is unsure whether to interrupt the person.",
+   "kind": "resolved-by-scope",
+   "resolution": "ce/7 is one targeted question about a missing fact. ab/3 and v/6 cover permission prompts. ce/7's Changes-when already counts the cost of needless questions.",
+   "checked": "not-checked"
+  },
+  {
+   "a": "harness-engineering/9",
+   "b": "agent-boundaries/2",
+   "tension": "Hold a message for a busy agent until it is idle, versus a stop switch held outside the agent.",
+   "scenario": "An orchestrator sends 'stop, budget exhausted' as a message to a stalled agent, so it is never delivered.",
+   "kind": "resolved-by-scope",
+   "resolution": "Stop and budget enforcement is an outside switch, not a message. h/9 covers peer messages only.",
+   "checked": "not-checked"
+  }
+ ],
+ "overlaps": [
+  {
+   "ids": [
+    "agent-boundaries/4",
+    "verification/6"
+   ],
+   "why": "Both cite review-only-the-anomalies and both carry the 'dangerous action keeps consent' carve-out."
+  },
+  {
+   "ids": [
+    "agent-boundaries/2",
+    "agent-boundaries/4",
+    "map/2",
+    "verification/6"
+   ],
+   "why": "Step-naming consent and the guard out of the agent's reach for irreversible actions are stated in all four. map/2 restates ab/2 and ab/4 rules organised by cost level."
+  },
+  {
+   "ids": [
+    "agent-boundaries/2",
+    "harness-engineering/4"
+   ],
+   "why": "Limits held outside the agent, and agents cannot predict or are optimistic about their own cost. h/4 defers ownership to ab/2 but repeats the evidence."
+  },
+  {
+   "ids": [
+    "agent-boundaries/7",
+    "agent-memory/3"
+   ],
+   "why": "Both rest on agent-writable-state-is-attack-surface and write-provenance-gate, keeping untrusted text out of compaction summaries."
+  },
+  {
+   "ids": [
+    "agent-boundaries/1",
+    "agent-boundaries/6"
+   ],
+   "why": "The lethal trifecta appears in both (ab/1 Changes-when, ab/6 Default)."
+  },
+  {
+   "ids": [
+    "agent-boundaries/5",
+    "agent-boundaries/6"
+   ],
+   "why": "'Text supplies facts, never authority' (ab/5) and 'content keeps its trust tier' (ab/6) state the same rule."
+  },
+  {
+   "ids": [
+    "improving-the-harness/5",
+    "agent-boundaries/7"
+   ],
+   "why": "Frozen safety text read-only to the optimizer, and always-protected write paths for the agent, both protect steering text from automated edits."
+  }
+ ]
+}

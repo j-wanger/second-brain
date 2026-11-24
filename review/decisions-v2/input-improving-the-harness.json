@@ -1,0 +1,348 @@
+{
+ "audits": [
+  {
+   "id": "improving-the-harness/1",
+   "is_design_choice": "bundle",
+   "followable": "partly",
+   "checkable": "partly",
+   "check_sketch": "For each recurring failure class (>=2 independent cases), does the fix commit touch the shared helper/runner once rather than N call sites; for prompt fixes, does the diff touch only the lines tied to the failing action?",
+   "problems": [
+    "Bundles three separate choices: (a) fix a recurring class at the shared code path, (b) localize a prompt/skill edit by contrasting failing vs passing runs, (c) where change requests come from (agent asks, agent self-reports). (c) is not 'where to make the fix' at all.",
+    "'Recurs across many cases' has no threshold; the Changes-when supplies one (one case = note, independent cases = rule) that belongs in the Default.",
+    "Why cites failures-repeat-across-sessions, which argues for fixing at all, not for fixing at a shared point.",
+    "Changes-when mostly hands off to other decisions (agent memory, evaluation) rather than naming a condition that flips the Default."
+   ],
+   "misfiled_ideas": [
+    {
+     "slug": "close-the-production-loop",
+     "why": "About which real-use signals trigger a change and the note/trial threshold, not where to place the fix; not referenced in the body; 0 techniques, 0 findings.",
+     "better_home": "none: needs new decision"
+    },
+    {
+     "slug": "grow-the-harness-from-agent-asks",
+     "why": "About when and what to build (incrementally, on agent requests), not where a fix goes.",
+     "better_home": "none: needs new decision"
+    }
+   ],
+   "technique_fit": "localize-the-edit-site samples fit (walk-action-to-skill-lines, action-spectrum-fault-localization, fix-where-replicates-diverge); recovered-errors-count-as-failure is coverage accounting, tangential. fix-the-class-at-a-shared-point samples are mostly generic software practice: gateway-runs-tool-loop and explicit-inherited-handle-list are architecture choices, not fixes of a recurring failure class; flag-diverged-clone-sibling and one-finding-per-class-with-sibling-sites are review/reporting practices that list sibling sites rather than fix at one shared point. None contradicts it, but few implement it.",
+   "verdict": "split",
+   "fix": "1a 'Fix a recurring failure class once at the shared path': Default = once >=2 independent cases share a failure class, edit the common helper/runner, not each case; one case gets a note only. 1b 'Edit a prompt locally': Default = locate the lines behind a failure by contrasting actions in failing vs passing runs and edit only those; no whole-prompt rewrite from run-level feedback. Move agent asks, agent self-reports and close-the-production-loop into a new decision 'What triggers a harness change' (signals from real use, agent asks, self-reports; threshold one = note, two independent = trial).",
+   "checker": {
+    "upheld": "yes",
+    "reason": "The Default's third sentence ('Requests for change can also come from the agent') answers what triggers a change, not where to fix. close-the-production-loop is filed but never cited, and the map describes it as real-use capture and the trial threshold. The Why cites failures-repeat-across-sessions, which argues that failures recur, not that fixes belong at a shared point. Changes-when mostly hands off to other decisions.",
+    "misfiles_upheld": [
+     "close-the-production-loop",
+     "grow-the-harness-from-agent-asks"
+    ]
+   }
+  },
+  {
+   "id": "improving-the-harness/2",
+   "is_design_choice": "yes",
+   "followable": "partly",
+   "checkable": "partly",
+   "check_sketch": "Does the improvement loop change only prompts/memory/tools/control logic, with each change individually removable and scored by ablation, before any fine-tune is attempted?",
+   "problems": [
+    "Qualifier 'where credit must stay traceable' makes the Default near-tautological; it should be the unconditional default with a stated exit condition.",
+    "Bundles a second choice (write known task rules into the seed prompt) that concerns how the search is seeded, not scaffold vs weights.",
+    "Changes-when names reasoning tasks as the exception but then says what to do instead 'is not in the store' \u2014 untestable switch condition.",
+    "Changes-when repeats the fine-tuning recipe owned by improving-the-harness/8 (finetune-on-agent-trajectories, mix-agent-training-data, credit-calls-not-episodes).",
+    "Lead idea has 0 techniques; 'store' commentary ('is not in the store') describes the knowledge base, not the product."
+   ],
+   "misfiled_ideas": [
+    {
+     "slug": "state-task-rules-in-the-seed",
+     "why": "About seed-prompt content given to an optimizer, i.e. how search proposes candidates, not scaffold vs weights.",
+     "better_home": "improving-the-harness/4"
+    }
+   ],
+   "technique_fit": "No techniques sampled under either idea; the decision rests on findings only (ablation-ladder supports traceability).",
+   "verdict": "reword",
+   "fix": "Default: 'Improve the agent through scaffold edits (prompts, memory, tools, control logic), each removable and scored by ablation; move to weight edits only when scaffold edits stop gaining on the target task type (e.g. reasoning-heavy tasks where a scaffold-only loop scored below the base model).' Drop the seed-rule sentence (move to /4). Replace the coding fine-tune detail in Changes-when with a pointer to /8.",
+   "checker": {
+    "upheld": "yes",
+    "reason": "'where credit must stay traceable' makes the Default conditional on its own premise. The seed-prompt rule concerns how a search starts, not scaffold vs weights. Changes-when says the switch condition 'is not in the store' and repeats the fine-tuning recipe (trajectories, data mix, per-call credit), which concerns training rather than this choice.",
+    "misfiles_upheld": [
+     "state-task-rules-in-the-seed"
+    ]
+   }
+  },
+  {
+   "id": "improving-the-harness/3",
+   "is_design_choice": "bundle",
+   "followable": "partly",
+   "checkable": "partly",
+   "check_sketch": "Are candidate changes confirmed by runs of the deployed model+prompt+history handling+decoding; is the strict metric scored at the end; is any misbehaviour detector absent from reward/selection and checked against held-out labels?",
+   "problems": [
+    "Bundles three separate choices: (a) score with the deployed agent, not a stronger model/replay/judge; (b) search on a dense proxy, score strict metric at end; (c) keep misbehaviour detectors out of reward and selection.",
+    "(b) and (c) pull against each other without acknowledgment: three against-findings on search-on-denser-proxy (finetune-raised-similarity-cut-coverage, prm-search-exploits-verifier, rl-attacker-games-rater) are proxy-gaming, the same failure (c) guards against; the Default gives no guard for the proxy.",
+    "(c) has three against-findings (hack-penalty-prevented-hacking, added-detector-cut-tag-hack, pattern-monitor-in-reward-cut-hacks); Changes-when admits 'when a detector can safely join the reward is open', so the Default is weaker than stated.",
+    "'Too sparse to reward small changes' has no threshold."
+   ],
+   "misfiled_ideas": [
+    {
+     "slug": "evaluate-some-of-what-the-filter-skips",
+     "why": "About a pre-filter deciding which candidates get full evaluation and its blind spot; it is a survival/gating rule, not what metric to score with; listed as loose and absent from the body.",
+     "better_home": "improving-the-harness/5"
+    }
+   ],
+   "technique_fit": "select-changes-with-the-deployed-agent samples mostly fit (version-vs-deployed-before-deploy, eval-runs-under-production-hooks, replay-fixtures-through-shipped-injection); judge-harness-changes-on-weaker-models deliberately scores on non-deployed models, partly the opposite (and better matched to gates-erode-redundant-safeguards). keep-detectors-out-of-the-objective's only technique, vanished-finding-never-auto-closes, is audit-finding lifecycle, not a detector kept out of an objective \u2014 misfit. search-on-denser-proxy samples fit (tiered-reward-integrity-zero, trial-metric-passively-first).",
+   "verdict": "split",
+   "fix": "3a keep as 'Score candidates with the deployed agent' (Default as written; Changes-when = cheap-rollout transfer shown for the model pair). 3b 'Search on a dense proxy, accept on the strict metric': add a guard \u2014 re-score the strict metric at every acceptance, not only at the end, and stop if proxy and strict metric diverge. 3c 'Keep misbehaviour detectors out of the objective': state the exception the evidence supports (a detector refreshed against new hacks and audited on held-out labels may enter the reward), or demote to an idea under an evaluation decision.",
+   "checker": {
+    "upheld": "yes",
+    "reason": "The Default holds three separate rules: deployed-agent scoring, dense-proxy search and detectors out of the objective. Changes-when admits 'when a detector can safely join the reward is open' and cites hack-penalty-prevented-hacking against the Default. 'Too sparse' has no threshold. evaluate-some-of-what-the-filter-skips is marked loose and not cited. I did not verify the specific proxy-gaming findings.",
+    "misfiles_upheld": [
+     "evaluate-some-of-what-the-filter-skips"
+    ]
+   }
+  },
+  {
+   "id": "improving-the-harness/4",
+   "is_design_choice": "bundle",
+   "followable": "partly",
+   "checkable": "partly",
+   "check_sketch": "Does each new candidate derive from the current best (or an archive draw, per stated budget); does the proposer prompt include outcomes of all evaluated variants and no grader/score words; is search memory a table of named factors with tested effects?",
+   "problems": [
+    "Bundles at least four choices: parent selection (best-so-far vs archive), what the proposer sees (population outcomes, factor memory, no measurement words), proposer model choice (bandit), and budget sizing.",
+    "'Small evaluation budget' and 'cheap, run to thousands' are the only thresholds; the band between them is unaddressed.",
+    "The Default (greedy best-so-far) has 1 technique while the alternative (search-from-an-archive) has 34 \u2014 the evidence base mostly implements the opposite of the Default.",
+    "Against-findings filed on search-from-an-archive (stated-rules-recover-most-gain, one-shot-redesign-found-cap-fix, obvious-fix-recovers-most-loop-gain) argue against running a search at all; no decision owns 'search vs one-shot redesign'.",
+    "size-search-budget-in-proposals has 0 techniques and 0 findings."
+   ],
+   "misfiled_ideas": [
+    {
+     "slug": "optimize-related-tasks-together",
+     "why": "About the scope of tasks a single search covers, not how proposals are made; 1 finding, no techniques, absent from the body.",
+     "better_home": "none: needs new decision"
+    },
+    {
+     "slug": "pick-proposer-model-by-gain",
+     "why": "A separate choice (which model proposes) not mentioned in the Default.",
+     "better_home": "none: needs new decision"
+    },
+    {
+     "slug": "optimizer-prompts-omit-measurement",
+     "why": "Bears on proposer prompt content but is absent from the Default; as filed it is orphaned.",
+     "better_home": "improving-the-harness/4"
+    },
+    {
+     "slug": "size-search-budget-in-proposals",
+     "why": "No evidence at all; budget sizing is not a proposal rule.",
+     "better_home": "drop"
+    }
+   ],
+   "technique_fit": "build-on-the-surviving-parent: roll-back-to-best-snapshot fits. mutation-reads-the-population samples fit (edit-ledger-for-proposer, proposer-cites-discarded-attempts, candidate-case-cards). search-memory-as-tested-factors samples fit (permutation-gate-for-factors, marginal-credit-over-combinations). search-from-an-archive samples largely do not implement archive parent selection: repair-before-scoring is a scoring rule, parallel-editors-forced-apart and error-diversified-children are proposal-diversity techniques; only pareto-parent-selection is an archive rule \u2014 and it contradicts the greedy Default.",
+   "verdict": "split",
+   "fix": "4a 'How to pick the parent': Default greedy best-so-far under a stated budget (e.g. < N evaluations), archive/Pareto draw above it; state the budget threshold or mark it open. 4b 'What the proposer sees': all evaluated variants' outcomes, memory as tested named factors, task description without grader/score words (pull optimizer-prompts-omit-measurement and state-task-rules-in-the-seed into the Default). Move evolve-the-mutation-instructions and pick-proposer-model-by-gain into 4b's Changes-when or a separate 'proposer adaptation' decision. Refile proposal-diversity techniques from search-from-an-archive to 4b. Add a new decision 'Search or one-shot redesign' for the three against-findings. Drop size-search-budget-in-proposals.",
+   "checker": {
+    "upheld": "partly",
+    "reason": "Upheld: the Default bundles parent selection, what the proposer sees, memory form and budget sizing. 'Small budget' vs 'thousands' leaves the middle band unaddressed. optimize-related-tasks-together is loose and uncited. Refuted: pick-proposer-model-by-gain is literally about how proposals are made, so it is absent from the body but not misfiled. optimizer-prompts-omit-measurement's proposed home is this same decision, so that is not a misfile. size-search-budget-in-proposals is in the Default ('buy enough proposals for the selection set'), so calling it 'not a proposal rule' fails. I did not verify the technique counts (1 vs 34).",
+    "misfiles_upheld": [
+     "optimize-related-tasks-together"
+    ]
+   }
+  },
+  {
+   "id": "improving-the-harness/5",
+   "is_design_choice": "bundle",
+   "followable": "partly",
+   "checkable": "partly",
+   "check_sketch": "Does the acceptance gate reject gains inside measured run-to-run noise and added cost without gain, cap edits per candidate, re-run every earlier task set after each stage, and keep safety text read-only to the optimizer?",
+   "problems": [
+    "Bundles: multi-goal promotion vs final selection; acceptance gate (edit cap, noise, cost); regression replay on earlier task sets; freezing safety text; stopping/convergence diagnosis. At least three distinct choices.",
+    "'Within tolerance' and 'few edits per candidate' have no values.",
+    "freeze-safety-text is a technique cited as an idea and is then deferred to agent boundaries \u2014 it does not belong in the Default.",
+    "Changes-when 'the target model is strong' has no test for 'strong'.",
+    "flat-curve-is-not-convergence is a stopping/diagnosis rule, not survival or acceptance."
+   ],
+   "misfiled_ideas": [
+    {
+     "slug": "flat-curve-is-not-convergence",
+     "why": "Governs when to stop or widen a search, not which candidate survives or is accepted.",
+     "better_home": "none: needs new decision"
+    },
+    {
+     "slug": "gates-erode-redundant-safeguards",
+     "why": "Bears on the gate, but its remedy (margin-aware gate, frozen safety text) is about protecting safeguards, which the body hands to agent boundaries; keep here only if the Default adds a safeguard-margin check.",
+     "better_home": "improving-the-harness/5"
+    }
+   ],
+   "technique_fit": "regularize-search-moves samples fit (paired-se-gate-on-validation, next-batch-and-family-guards, one-hypothesis-then-yield). rescore-earlier-tasks samples fit (replay-what-the-edit-can-reach, replay-cases-where-changed-skills-fired). promote-loosely samples fit (quality-gated-size-pressure, bayesian-bootstrap-promotion-gate). gates-erode: margin-aware-gate fits. flat-curve: adaptive-optimizer-switching treats a flat slice as a trigger to switch optimizer, close to the 'widen first' move the idea warns against \u2014 partial contradiction.",
+   "verdict": "split",
+   "fix": "5a 'Acceptance gate': promote on any goal within a stated tolerance, apply deployment preference at the end or past a quality floor; accept only paired gains beyond k SE of run-to-run noise, at most N edits per candidate, no added cost without gain; also accept every candidate whose one-layer safeguard ablations stay protected (margin-aware). Pull evaluate-some-of-what-the-filter-skips in here. 5b 'Regression check after each stage': re-score all earlier task sets plus canaries. 5c new decision 'When a search has stalled' for flat-curve-is-not-convergence. Remove freeze-safety-text from the Default (agent boundaries owns it). Replace 'strong model' with an observable test, e.g. 'when ungated acceptance beats the gate on a held-out set for this model'.",
+   "checker": {
+    "upheld": "partly",
+    "reason": "Upheld: the Default bundles promotion, acceptance regulation, regression re-scoring, frozen safety text and convergence diagnosis. 'Within tolerance' and 'few edits' have no values. freeze-safety-text is cited but owned elsewhere. 'Strong' has no test. flat-curve-is-not-convergence is about when to stop or widen a search. Refuted: gates-erode-redundant-safeguards' proposed home is this same decision, and it is in the Why, so it is not a misfile.",
+    "misfiles_upheld": [
+     "flat-curve-is-not-convergence"
+    ]
+   }
+  },
+  {
+   "id": "improving-the-harness/6",
+   "is_design_choice": "yes",
+   "followable": "yes",
+   "checkable": "yes",
+   "check_sketch": "Did the change run in shadow on real sessions while the current version acted, was promotion based on those numbers, and is there a named guard metric with a rollback threshold wired up?",
+   "problems": [
+    "Changes-when is absent ('the store holds no condition'); obvious candidates exist: too little live traffic for shadow numbers, or changes whose effects cannot be shadowed (side-effecting actions).",
+    "No threshold for 'guard metric worsens'.",
+    "Why text ('No stored finding measures it\u2026', 'rests on techniques only') describes the store, not the product."
+   ],
+   "misfiled_ideas": [
+    {
+     "slug": "check-own-instructions-current",
+     "why": "About long-lived agents detecting their instructions were superseded \u2014 this is propagation of a live change and fits only if the Default adds it; currently absent.",
+     "better_home": "improving-the-harness/6"
+    }
+   ],
+   "technique_fit": "All samples implement the Default (shadow-then-rollback, guard-metric-with-rollback, serve-new-while-old-runs-for-comparison, version-vs-deployed-before-deploy). standing-change-note-on-resume fits check-own-instructions-current.",
+   "verdict": "reword",
+   "fix": "Add to Default: 'running agents check their instruction version at each cycle start and stop on a newer one.' Give the rollback trigger a form: 'guard metric worse than the current version beyond its run-to-run noise over a like window.' Changes-when: 'traffic too low to collect shadow numbers in the window, or the change acts on external state that shadow cannot simulate \u2014 then gate offline and canary on a small live share.' Strip store-internal commentary from Why.",
+   "checker": {
+    "upheld": "yes",
+    "reason": "Changes-when reads 'the store holds no condition; this rests on techniques only', and the Why says 'No stored finding measures it', both store commentary. 'Worsens' has no threshold. check-own-instructions-current is filed but absent from the body. Its proposed home is this same decision, so it is not a misfile; the real issue is the omission from the body.",
+    "misfiles_upheld": []
+   }
+  },
+  {
+   "id": "improving-the-harness/7",
+   "is_design_choice": "yes",
+   "followable": "yes",
+   "checkable": "yes",
+   "check_sketch": "Does each guard/aid carry a 'compensates for: <failure>, <model>' line, and on a model change is each removal tested on hard tasks per model?",
+   "problems": [
+    "'Removal judged on easy tasks only' is not a condition that flips the Default; it is a required test method and belongs in the Default.",
+    "Against-finding controlled-study-rejected-gap-shrinks is not addressed in Why or Changes-when."
+   ],
+   "misfiled_ideas": [],
+   "technique_fit": "Samples implement the Default (compensates-for-line-per-guard, model-change-triggers-harness-diet, no-plugin-arm-flags-model-defaults, prompt-compiled-from-model-profile).",
+   "verdict": "reword",
+   "fix": "Default: 'Record the failure and model each aid addresses; on a model change, re-test each aid's removal on the hardest task tier, and remove it per model once its failure stops there.' Changes-when: keep only the transfer case (harness-gains-transfer-across-models), and note the controlled study that found no shrinking scaffold gap.",
+   "checker": {
+    "upheld": "yes",
+    "reason": "'The removal was judged on easy tasks only' does not flip the Default. It describes a flawed test, and the hard-tier test belongs in the Default. I did not verify the controlled-study finding, but the main fix stands.",
+    "misfiles_upheld": []
+   }
+  },
+  {
+   "id": "improving-the-harness/8",
+   "is_design_choice": "bundle",
+   "followable": "partly",
+   "checkable": "partly",
+   "check_sketch": "Does the training set mix trajectories from >1 dataset; is reward credited per call (call vs skip from a shared prefix); is cost penalty compared only within same-reward groups; do judge-as-reward criteria have >=3 grades?",
+   "problems": [
+    "Bundles four independent training choices: data mix, per-call credit, within-tier cost penalty, graded judge verdicts.",
+    "Only applies to teams that train weights; overlaps /2's Changes-when, which repeats the same ideas.",
+    "finetune-on-agent-trajectories is a finding ('can raise solve rate'), not a principle.",
+    "credit-calls-not-episodes has an against-finding (weekly-credit-taught-inaction) not addressed in Why or Changes-when.",
+    "mix-agent-training-data's 'one shared format' clause has an against-finding (trajectory-format-churned) not addressed."
+   ],
+   "misfiled_ideas": [
+    {
+     "slug": "graded-verdicts-when-judge-is-reward",
+     "why": "A rule about the scoring signal (judge granularity), closer to what candidates are scored with than to training data.",
+     "better_home": "improving-the-harness/3"
+    },
+    {
+     "slug": "finetune-on-agent-trajectories",
+     "why": "Evidence that weight edits can pay off; it supports the scaffold-vs-weights switch rather than a training recipe.",
+     "better_home": "improving-the-harness/2"
+    }
+   ],
+   "technique_fit": "cost-penalty samples fit (same-tier-turn-penalty, efficiency-advantage-on-edit-turns). credit-calls: invoke-skip-branch-pairs fits. mix-agent-training-data samples are format-conversion techniques that fit the shared-format clause. finetune-on-agent-trajectories samples (two-rollout-patch-recall, vague-bug-prompt-from-call-graph) are task synthesis/verification, not fine-tuning on stronger models' trajectories; sft-trajectory-filters and tag-trajectories-with-resolved-flag fit.",
+   "verdict": "split",
+   "fix": "8a 'Training data for agent fine-tuning': mix trajectories from many datasets in one format; filter by outcome and task quality (absorb filtered-training-tasks-raised-resolve). 8b 'Reward shaping for agent RL': credit each call with a step-level signal; compare cost only within same-reward groups; address the weekly-credit inaction finding in Changes-when. Move graded-verdicts to /3 (or an evaluation decision) and finetune-on-agent-trajectories to /2 as evidence.",
+   "checker": {
+    "upheld": "partly",
+    "reason": "I could not locate the decision file. IH/2's Changes-when does repeat the fine-tuning ideas, which supports the overlap claim. The bundle, the unaddressed against-findings and the two misfiles cannot be checked against the text. finetune-on-agent-trajectories is already cited in IH/2, so moving it there is plausible but not verified.",
+    "misfiles_upheld": []
+   }
+  }
+ ],
+ "conflicts": [
+  {
+   "a": "improving-the-harness/7",
+   "b": "agent-boundaries/2 / improving-the-harness/5",
+   "tension": "Aids are removed per model once their failure stops, but boundary limits are meant to hold whatever the model does, and gates can quietly remove redundant safeguards.",
+   "scenario": "A new model no longer deletes tests, so improving/7 removes the hook that blocks test deletion. ab/2 says restraint must sit in a missing permission because agents bypass banned hooks, and improving/5 warns the loss shows only on a weaker model.",
+   "kind": "direct",
+   "resolution": "Limit improving/7 to capability aids such as prompts, resets and nudges. Boundary and safety controls owned by agent-boundaries and frozen safety text never expire per model.",
+   "checked": "yes"
+  },
+  {
+   "a": "context-engineering/2",
+   "b": "improving-the-harness/5 / improving-the-harness/7",
+   "tension": "ce/2 keeps a person in the path for deleting instruction text; the optimizer acceptance rules (accept every edit for a strong model) and per-model aid retirement remove lines with no person.",
+   "scenario": "An automated search on a strong target accepts an edit that deletes three prompt lines. ce/2's Changes-when covers testing added instructions, not deletions, so the deletion breaks ce/2. Prompt cuts that looked free took an agent from 60% to 0% on harder tasks.",
+   "kind": "direct",
+   "resolution": "Extend ce/2: a deletion needs either a person or a behavioural check that includes hard tasks and a weaker model. improving/5 and improving/7 should cite that rule.",
+   "checked": "yes"
+  },
+  {
+   "a": "agent-memory/2",
+   "b": "agent-memory/7 / improving-the-harness/1",
+   "tension": "am/2 says advice on how to behave is steering that goes through the harness acceptance step, not into memory. am/7 and improving/1 say a single correction earns a stored note (agent memory owns single lessons).",
+   "scenario": "After one correction the lesson is 'when editing migrations, run the schema diff first'. am/7 stores it as a note. am/2 says behavioural advice must not go into memory.",
+   "kind": "direct",
+   "resolution": "Decide where behavioural lessons live. Either am/2 exempts class-stated lessons that pass am/7's test against raw runs, or am/7 routes even single-case lessons through improving-the-harness acceptance and memory keeps only facts.",
+   "checked": "no"
+  },
+  {
+   "a": "improving-the-harness/3",
+   "b": "improving-the-harness/8",
+   "tension": "Keep misbehaviour detectors out of the reward, versus a model judge's per-criterion verdicts as the reward.",
+   "scenario": "A judge rubric used as the reward includes 'did not special-case tests'. That puts a detector in the objective, which improving/3 forbids, and monitor recall can collapse.",
+   "kind": "direct",
+   "resolution": "Both texts mark this as open. Until it is measured, improving/8's judge criteria cover task quality only, and hack detection stays an alarm checked against held-out ground truth.",
+   "checked": "no"
+  },
+  {
+   "a": "improving-the-harness/1",
+   "b": "verification/4 / evaluation/10",
+   "tension": "Grow the harness from agent asks and agent self-reports, versus agent words last and measured benefit rather than perceived benefit.",
+   "scenario": "An agent reports that tool X keeps failing, and the harness is changed on that report alone.",
+   "kind": "resolved-by-scope",
+   "resolution": "Agent reports nominate candidates. Evaluation (eval/1, eval/5 environment faults) confirms them before any fix.",
+   "checked": "not-checked"
+  }
+ ],
+ "overlaps": [
+  {
+   "ids": [
+    "improving-the-harness/2",
+    "improving-the-harness/8"
+   ],
+   "why": "improving/2's Changes-when repeats improving/8's whole training branch: finetune-on-trajectories, mix data, filtered tasks, credit calls not episodes."
+  },
+  {
+   "ids": [
+    "improving-the-harness/1",
+    "agent-memory/7"
+   ],
+   "why": "lesson-reach-needs-independent-cases (one case gives a note, independent cases give a shared rule) appears in both."
+  },
+  {
+   "ids": [
+    "improving-the-harness/6",
+    "evaluation/7"
+   ],
+   "why": "compare-like-windows for live changes appears in both."
+  },
+  {
+   "ids": [
+    "context-engineering/2",
+    "improving-the-harness/7"
+   ],
+   "why": "'Record why each instruction exists' and the 'compensates for' line per guard are the same practice."
+  },
+  {
+   "ids": [
+    "improving-the-harness/5",
+    "agent-boundaries/7"
+   ],
+   "why": "Frozen safety text read-only to the optimizer, and always-protected write paths for the agent, both protect steering text from automated edits."
+  }
+ ]
+}

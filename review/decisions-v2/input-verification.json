@@ -1,0 +1,502 @@
+{
+ "audits": [
+  {
+   "id": "map/1",
+   "is_design_choice": "bundle",
+   "followable": "partly",
+   "checkable": "partly",
+   "check_sketch": "For each task type the product hands to an agent unattended, is there a check of the result whose cost fits the task's cost of error? Any delegated task without one is a gap.",
+   "problems": [
+    "Four questions in one Default. 'Is the premise right' belongs to verification/1, and 'can code do it' belongs to harness-engineering/1, as the Why admits. Neither is part of the delegate-or-assist choice.",
+    "'Does it recur' has no stated effect on the choice: does recurrence push toward delegating or toward assisting?",
+    "'so checkable' points back to a clause the reader has to work out. No threshold is given for 'checked at its cost level'.",
+    "Changes when is empty, and 'however capable the agent' is said where Changes when should be.",
+    "No techniques and no findings: the Default has no evidence behind it."
+   ],
+   "misfiled_ideas": [],
+   "technique_fit": "No techniques are attached, so nothing shows the Default being put into practice.",
+   "verdict": "reword",
+   "fix": "Default: 'Delegate a task (the agent works unattended and returns a result) only when the result can be checked at a cost proportional to the cost of it being wrong; otherwise run in assist mode, where a person steers each step. Agent capability does not change this.' Drop the premise and code questions and point to verification/1 and harness-engineering/1 for those. Say what recurrence changes, for example 'recurring checkable work justifies building the check', or drop it. Changes when: the check becomes cheap, for example a test suite exists, so the task moves to delegate. Attach the evidence on checkability.",
+   "checker": {
+    "upheld": "partly",
+    "reason": "I could not locate the decision file, but its idea choose-the-work-mode carries the rule. The four questions in order bundle premise (verification/1) and code (deterministic-baseline-first, harness-engineering/1). The statement gives recurrence no stated effect; only the Notes say recurring work can earn a standing loop. The idea has one owner-policy source and no findings. I could not verify the empty Changes-when.",
+    "misfiles_upheld": []
+   }
+  },
+  {
+   "id": "map/2",
+   "is_design_choice": "yes",
+   "followable": "partly",
+   "checkable": "yes",
+   "check_sketch": "List the product's agent actions. Is each one classed as irreversible, compounding or reversible by a rule outside the agent, and does each irreversible one have step-named consent plus a guard the agent cannot reach?",
+   "problems": [
+    "'compounding' is not defined. A team cannot classify an action without a test, such as 'its output is used as input to later actions'.",
+    "Changes when says 'Not stated', but the attached against-finding (users approve 93% of permission prompts) is exactly a Changes when: consent turns into a rubber stamp when it is asked for too often.",
+    "The Why describes the store's own bookkeeping ('no existing one covers it'), not a reason."
+   ],
+   "misfiled_ideas": [],
+   "technique_fit": "Both samples put the Default into practice. independence-classes-by-risk grades how independent a check is by risk level. deterministic-risk-floor is a rule outside the agent that sets the class. Neither contradicts it.",
+   "verdict": "reword",
+   "fix": "Define the three classes: irreversible means it cannot be undone by the product; compounding means later steps build on its output; reversible means anything else. Changes when: 'If consent prompts are approved almost always (around 93% observed), they have stopped being consent. Cut prompting to irreversible steps, or replace the prompt with a guard.' Replace the Why with the cost-of-error rationale.",
+   "checker": {
+    "upheld": "partly",
+    "reason": "I could not locate the decision file. The idea controls-follow-cost-level does not define 'compounding' in its statement; only the Notes give examples (memory writes, checker changes, verdicts). Its related ideas fixed-boundary-over-approvals and block-only-high-risk-actions confirm that approvers stop reading, which supports adding a consent-fatigue Changes-when. I could not verify the 93% finding or the store-bookkeeping wording in the Why.",
+    "misfiles_upheld": []
+   }
+  },
+  {
+   "id": "verification/1",
+   "is_design_choice": "bundle",
+   "followable": "yes",
+   "checkable": "yes",
+   "check_sketch": "Before work starts, does each task carry a written done-definition and check method that the checker has signed off on, plus a zero-result query for multi-site changes?",
+   "problems": [
+    "It bundles two different choices: (a) agree on done and how it will be checked before work starts, and (b) check the premise against the owner's intent. Whether the work should exist is a separate decision, and map/1 also claims the premise question.",
+    "The completeness query is a technique-level special case of (a), not a principle at the same level.",
+    "'trial 5 decides' in Changes when refers to this store's own trial log. Another team cannot apply it.",
+    "surface-unstated-cases-before-done is filed here but the body never mentions it."
+   ],
+   "misfiled_ideas": [
+    {
+     "slug": "review-checks-correctness-not-need",
+     "why": "Its Default is about premise review against owner intent, not about defining done",
+     "better_home": "none: needs new decision"
+    },
+    {
+     "slug": "surface-unstated-cases-before-done",
+     "why": "It fits here (part of defining done) but is missing from the body. Either add it to the Default or move it.",
+     "better_home": "verification/1"
+    }
+   ],
+   "technique_fit": "agree-done-before-work samples fit: done items with evidence and checks written before the build. completeness-query samples fit only loosely. preview-mass-change-diffs previews diffs rather than writing a zero-result query, and coverage-ledger-of-units is a ledger, not a query. review-checks-correctness-not-need samples (simpler-alternative, owner verbatim turns, plan-time precedent) fit premise checking, which supports splitting it out.",
+   "verdict": "split",
+   "fix": "verification/1 Default: 'Before work starts, the maker proposes done-criteria and the check method, the checker agrees in writing, and grading uses only that agreement; the agreement lists the cases the task leaves unstated.' Keep the completeness query as an idea under it, not in the Default. Move premise checking into a new decision, 'Whether the work should exist', with review-checks-correctness-not-need as its idea, and reconcile it with map/1's first question. Replace 'trial 5 decides' with a condition another team could test.",
+   "checker": {
+    "upheld": "partly",
+    "reason": "Upheld: 'trial 5 decides' is store-internal. surface-unstated-cases-before-done is filed but absent from the body. The completeness query is technique-level. Refuted on the split: the owner-signed theme stance says 'Agree what done means before work starts, including whether the work should exist', so the premise check is a deliberate part of this decision, not a misfile. surface-unstated-cases' proposed home is this same decision, so it is not a misfile.",
+    "misfiles_upheld": []
+   }
+  },
+  {
+   "id": "verification/2",
+   "is_design_choice": "yes",
+   "followable": "yes",
+   "checkable": "yes",
+   "check_sketch": "Is the checker a different agent or process from the maker, is its false-pass rate tracked, and if several checkers run, does a selector filter their merged findings?",
+   "problems": [
+    "The against-evidence on unions is heavy: merged finder passes doubled the noise, a cross-family pair added 0.012, pooled suites added 4.5 points. Yet the Default still says to run several checkers without making a selector part of the Default. The selector sits only in Changes when.",
+    "independent-verifier has 114 techniques, and the sample shows it collecting things that have nothing to do with independence. It works as a magnet.",
+    "Saying 'not the maker' and 'how many' together is acceptable because the question asks both, but the plurality clause overclaims relative to its evidence."
+   ],
+   "misfiled_ideas": [],
+   "technique_fit": "union and rerun samples fit (rotated-order audits merged, loop until K dry rounds). independent-verifier samples mostly do not show maker/checker separation. caused-defects-never-deferred and flaky-list-from-base-commit are about triage policy and second-call-scores-suggestions is filtering. judge-sees-the-cited-span belongs under verification/4 quote-bound-judgment.",
+   "verdict": "reword",
+   "fix": "Default: 'The checker is not the maker and is measured by its false-pass rate. Add checkers built by different methods only with a selector that filters merged findings, and keep an added checker only if it raises catches more than false alarms on your runs.' Move the selector condition from Changes when into the Default. Re-file independent-verifier techniques that do not separate maker and checker.",
+   "checker": {
+    "upheld": "partly",
+    "reason": "The Default does say 'combine their findings' without a selector, and the selector appears only through the Changes-when 'Findings are merged with no selector', so the plurality clause overclaims. Partly refuted: the Changes-when already names both exceptions (no selector, weaker checker), so a team following the whole text would not merge blindly. I did not verify the magnet and technique-count claim.",
+    "misfiles_upheld": []
+   }
+  },
+  {
+   "id": "verification/3",
+   "is_design_choice": "bundle",
+   "followable": "partly",
+   "checkable": "partly",
+   "check_sketch": "Does the test writer's prompt contain the spec and interface but not the implementation, and is each reviewer given named checks and out-of-diff context?",
+   "problems": [
+    "At least three separate choices are bundled: (a) what inputs a checker sees (intent not code; out-of-diff context for reviewers), (b) how to build a model judge (criteria from a strong model, order/authorship swaps, batching by shared evidence), (c) which kind of checker suits the spec form (examples vs properties vs trace properties).",
+    "The against-evidence diff-only-beat-more-review-context directly contradicts the reviewer clause, and Changes when does not deal with it.",
+    "The Why and Changes when quote 'this store's runs', which another team cannot reproduce.",
+    "batch-judgments-by-shared-evidence and check-properties-over-the-trace are filed here but absent from the body."
+   ],
+   "misfiled_ideas": [
+    {
+     "slug": "batch-judgments-by-shared-evidence",
+     "why": "About building a model judge, not about what the checker is given",
+     "better_home": "none: needs new decision"
+    },
+    {
+     "slug": "judge-criteria-over-judge-model",
+     "why": "Model-judge construction, not checker input",
+     "better_home": "none: needs new decision"
+    },
+    {
+     "slug": "vary-what-should-not-matter-to-a-judge",
+     "why": "Model-judge construction (bias controls)",
+     "better_home": "none: needs new decision"
+    },
+    {
+     "slug": "checker-kind-follows-the-spec-form",
+     "why": "Choosing a checker kind is a separate choice from deciding its inputs",
+     "better_home": "none: needs new decision"
+    },
+    {
+     "slug": "check-properties-over-the-trace",
+     "why": "Same choice as checker-kind-follows-the-spec-form",
+     "better_home": "none: needs new decision"
+    }
+   ],
+   "technique_fit": "checker-sees-intent-not-code: rewrite-expectations-only-on-flag and claim-only-adversaries fit, while reject-tests-naming-invented-symbols and precondition-reraise-filter are test-validity filters, not input separation. scope-model-reviewer: narrow-roster-to-reporting-reviewers prunes reviewers rather than narrowing checks. split-review-bots-by-focus and security-review-asks-for-proof fit. vary-what-should-not-matter samples all fit.",
+   "verdict": "split",
+   "fix": "Split into (1) 'What the checker sees': test writers get intent and interface, not code; reviewers get named checks plus the out-of-diff context those checks need. State the contradiction with diff-only-beat-more-review-context in Changes when, for example: raw file dumps hurt, while targeted context helps. (2) 'How a model judge is built': judge-criteria, vary-what-should-not-matter, batch-by-shared-evidence. (3) 'Which checker kind': checker-kind-follows-the-spec-form and check-properties-over-the-trace. Remove 'this store's runs' wording.",
+   "checker": {
+    "upheld": "yes",
+    "reason": "The question asks what the checker is given, but the Default also chooses the checker's kind (spec form) and how a model judge is built (criteria model, order and authorship swaps). Those are different choices. batch-judgments-by-shared-evidence and check-properties-over-the-trace are filed but absent. The Why cites 'this store's runs'. I did not verify the diff-only against-evidence.",
+    "misfiles_upheld": [
+     "batch-judgments-by-shared-evidence",
+     "check-properties-over-the-trace",
+     "checker-kind-follows-the-spec-form",
+     "judge-criteria-over-judge-model",
+     "vary-what-should-not-matter-to-a-judge"
+    ]
+   }
+  },
+  {
+   "id": "verification/4",
+   "is_design_choice": "bundle",
+   "followable": "partly",
+   "checkable": "yes",
+   "check_sketch": "Does grading read environment state, plus logs the agent cannot write, before the agent's report? Is each verdict bound to a content hash, and can it come out as 'unclear'?",
+   "problems": [
+    "At least three separate choices are bundled: (a) the evidence hierarchy and record custody (world state over commands over words; records out of the agent's reach; run the change), (b) the form a verdict takes (quote-bound, hash-bound, 'unclear', loud failure), (c) which direction an approximate check should err, which is a general cost-of-error rule and closer to map/2.",
+    "validate-test-selection-against-full-suite is a single instance of approximate-toward-the-cheap-error put at principle level in Changes when.",
+    "flag-unrequested-changes is filed here but missing from the body.",
+    "approximate-toward-the-cheap-error has 24 techniques against only 2 findings, and its sample includes risk-tiered-supervisor-actions, which belongs to map/2."
+   ],
+   "misfiled_ideas": [
+    {
+     "slug": "approximate-toward-the-cheap-error",
+     "why": "A general rule for any lossy control (skips, waivers, labels), not specific to evidence or verdicts. It is the same cost-of-error logic as map/2.",
+     "better_home": "map/2"
+    },
+    {
+     "slug": "validate-test-selection-against-full-suite",
+     "why": "A single application of approximate-toward-the-cheap-error, too narrow for a principle",
+     "better_home": "map/2"
+    },
+    {
+     "slug": "flag-unrequested-changes",
+     "why": "Grading scope against a declared file set is part of what done means, not the evidence hierarchy",
+     "better_home": "verification/1"
+    }
+   ],
+   "technique_fit": "grade-by-world-evidence samples fit (observable conditions, measure the diff, probe-backed critic). bind-check-to-hash samples fit. grader-surfaces-uncertainty samples fit. quote-bound-judgment: verdict-from-severity-counts fits 'code computes verdicts', and point-of-use-memory-judge is unrelated. approximate-toward-the-cheap-error: compact-only-proven-success and advisory-hook-never-blocks fit, while risk-tiered-supervisor-actions is a map/2 technique.",
+   "verdict": "split",
+   "fix": "Split into (1) 'What counts as evidence': world state over commands over words, records outside the agent's reach, run the change on real input. (2) 'What a verdict says': hash-bound, citation-checked by code, three-valued with unclear, loud on broken setup. Move approximation direction and test-selection to map/2 or a new 'lossy checks' decision. Move flag-unrequested-changes to verification/1.",
+   "checker": {
+    "upheld": "partly",
+    "reason": "Upheld: approximation direction is a third choice beside the evidence hierarchy and verdict form. flag-unrequested-changes is filed but absent from the body. Partly refuted: 'what counts as evidence and what a verdict says' is the stated question, so pairing those two is intended. approximate-toward-the-cheap-error is a lossy-check rule; map/2 governs controls on agent actions, so it is not clearly the better home, and the map theme lists it separately under 'Direction of error'. validate-test-selection-against-full-suite is a verification-specific check and does not belong in map/2.",
+    "misfiles_upheld": [
+     "flag-unrequested-changes"
+    ]
+   }
+  },
+  {
+   "id": "verification/5",
+   "is_design_choice": "bundle",
+   "followable": "partly",
+   "checkable": "partly",
+   "check_sketch": "For each standing correction, is there a check at its action point that can send work back? Does failure output name the failing case? Is final acceptance judged on tests the loop never saw?",
+   "problems": [
+    "Several independent choices are bundled: (a) enforce corrections as checks at action points, (b) what feedback contains (the named failure, only results the check stands behind), (c) the stop rule and how learning is grounded (hidden tests, an external signal, checking own output before building on it), (d) task path design (green steps).",
+    "advise-not-gate-quality-checks is filed here and directly contradicts the Default ('a check that can send work back'). The body never mentions the contradiction.",
+    "The parenthetical '(Agent memory and improving the harness own what a lesson becomes)' is store routing, not design guidance.",
+    "enforce-advice-at-action-points has 138 techniques, a magnet, and its own against-evidence (guard-per-failure grew to 73 hooks; prose came near lint rules at 40 conventions) is not in Changes when."
+   ],
+   "misfiled_ideas": [
+    {
+     "slug": "advise-not-gate-quality-checks",
+     "why": "Contradicts the Default. It belongs as its explicit alternative or Changes when, not as a supporting idea.",
+     "better_home": "verification/5"
+    },
+    {
+     "slug": "green-steps-or-the-agent-cheats",
+     "why": "About how the task is decomposed, not how check results feed the loop",
+     "better_home": "none: needs new decision"
+    },
+    {
+     "slug": "merge-gate-placement-by-merge-rate",
+     "why": "About where in the pipeline a gate sits relative to merge throughput; loose here",
+     "better_home": "none: needs new decision"
+    }
+   ],
+   "technique_fit": "feedback-names-the-failure, flaky-results and refine-to-green samples fit. enforce-advice samples: block-stop-on-open-todos fits, while tag-rule-lines-guard-directive-fact and condense-repeated-denials are tangential. green-steps samples mostly do not give a green path: scope-fixer-edits-by-file-class and fixer-write-scope-by-file-type limit write scope, and block-test-weakening-edits blocks the cheat instead of providing green steps. self-correction samples: score-impacted-tests-by-link-type is test selection, unrelated.",
+   "verdict": "split",
+   "fix": "Split into (1) 'Where corrections are enforced': at action points as send-back checks. Put advise-not-gate in Changes when, along with the hook-growth and prose-near-rules evidence. (2) 'What feedback returns': the named failing case, only stable results. (3) 'What the loop stops on and learns from': hidden tests, an outside signal, check output before building on it. Move green-steps to a change-granularity decision. Drop the store-routing parenthetical.",
+   "checker": {
+    "upheld": "yes",
+    "reason": "The Default bundles enforcement point, feedback content, stopping and learning rules, and task-path design. The parenthetical '(Agent memory and improving the harness own what a lesson becomes)' is store routing. advise-not-gate-quality-checks is filed but not mentioned, against a Default of send-back checks. Its proposed home is this same decision, so I did not uphold it as a misfile. merge-gate-placement-by-merge-rate is already loose. Green steps concern task decomposition, and map conflict 3 treats them as an exception to prescription.",
+    "misfiles_upheld": [
+     "green-steps-or-the-agent-cheats",
+     "merge-gate-placement-by-merge-rate"
+    ]
+   }
+  },
+  {
+   "id": "verification/6",
+   "is_design_choice": "bundle",
+   "followable": "partly",
+   "checkable": "partly",
+   "check_sketch": "When a batch of similar automated changes arrives, does a person see only the ones code flagged as deviating from the expected pattern?",
+   "problems": [
+    "The anomaly-routing choice is a real choice. 'Count an approval as oversight only when tested' is a definition and a goal nobody would choose against, not a design choice. It needs a mechanism, such as 'require the approver to state an expected outcome before seeing the result'.",
+    "small-diffs-for-review is evidence about review agents catching fewer bugs, not about where human review goes.",
+    "Four filed ideas are absent from the body: keep-refactors-apart-from-fixes, person-reviews-before-model-findings, review-whole-change-after-slices, show-machine-fix-to-who-acts. The last two are real human-review routing choices.",
+    "review-whole-change-after-slices is in tension with the small-diffs clause, and the tension is not stated."
+   ],
+   "misfiled_ideas": [
+    {
+     "slug": "small-diffs-for-review",
+     "why": "About change size for review agents, not about routing human attention",
+     "better_home": "none: needs new decision"
+    },
+    {
+     "slug": "keep-refactors-apart-from-fixes",
+     "why": "About change granularity and purpose, not human review routing",
+     "better_home": "none: needs new decision"
+    },
+    {
+     "slug": "review-whole-change-after-slices",
+     "why": "About change granularity versus whole-change review",
+     "better_home": "none: needs new decision"
+    }
+   ],
+   "technique_fit": "review-only-the-anomalies samples fit (show the fix only after checks pass, deletion manifest, brief ranked by blast radius). rotate-and-audit-approval-streaks fits the oversight clause better. approval-counts-as-oversight has one sample, specific-follow-up-questions-nudge, and it is a weak fit because it nudges the user and does not test the approval.",
+   "verdict": "reword",
+   "fix": "Default: 'Spend human review only where code cannot check: code checks each change against its expected pattern and a person sees the deviations. The person forms their own judgment before seeing model findings, and a machine fix is shown only to whoever acts on it.' Rewrite the approval clause as a mechanism, for example that an approval counts only if the approver recorded an expectation first. Move small-diffs, keep-refactors-apart, review-whole-change-after-slices and small-shards-localize-failures from verification/7, plus green-steps from verification/5, into a new 'How large and single-purpose a change is' decision.",
+   "checker": {
+    "upheld": "partly",
+    "reason": "Upheld: four filed ideas are absent from the body (keep-refactors-apart-from-fixes, person-reviews-before-model-findings, review-whole-change-after-slices, show-machine-fix-to-who-acts). Refuted: the approval clause already states a mechanism-like test ('rested on an independent prior expectation and a real attempt to falsify'). 'Keep each change small and single-purpose' is explicitly in the Default, so the change-size ideas are part of this decision as written, not misfiled. A new change-granularity decision is an option, not a defect.",
+    "misfiles_upheld": []
+   }
+  },
+  {
+   "id": "verification/7",
+   "is_design_choice": "bundle",
+   "followable": "partly",
+   "checkable": "partly",
+   "check_sketch": "Is each checker scored on a panel of valid and invalid candidates, re-scored when its model or prompt changes, and is the acted-on rate tracked per check?",
+   "problems": [
+    "Two unrelated families are bundled: (a) measuring the checker (panel, re-measure on change, acted-on rate, behaviour coverage, thresholds provenance, more-findings-dilute), and (b) test-suite hygiene for attributable failures (exception expiry, tests own data, flaky head, users' conditions, platform, time bounds, waiting on conditions). (b) is general CI practice, not agent-product design.",
+    "time-bound-measures-the-platform and wait-on-the-condition-not-time are test-writing tips. They are techniques, not ideas worthy of a principle.",
+    "small-shards-localize-failures is about change granularity.",
+    "thresholds-need-provenance, more-findings-dilute-each, pass-on-one-platform-not-another, time-bound and wait-on-condition are filed here but absent from the body.",
+    "measure-checker-on-a-panel has 155 techniques, a magnet."
+   ],
+   "misfiled_ideas": [
+    {
+     "slug": "small-shards-localize-failures",
+     "why": "About change size and isolation, not checker trust",
+     "better_home": "none: needs new decision"
+    },
+    {
+     "slug": "time-bound-measures-the-platform",
+     "why": "A test-writing tip; it belongs as a technique under a test-hygiene idea",
+     "better_home": "drop"
+    },
+    {
+     "slug": "wait-on-the-condition-not-time",
+     "why": "A test-writing tip; it belongs as a technique under a test-hygiene idea",
+     "better_home": "drop"
+    }
+   ],
+   "technique_fit": "remeasure-checker samples fit (frozen anchors, a corpus that only adds). checks-judged-by-action: per-check-run-log and block-comments-like-past-downvotes fit, while one-finding-schema is plumbing. measure-checker-on-a-panel: score-checks-on-paired-faulty-clean-runs and known-answer-controls fit, while trace-guided-differential-test-prompt generates tests and does not score a checker. fix-the-flaky-head: assert-on-marked-lines and test-determinism-checklist do not rank flakes by impact.",
+   "verdict": "split",
+   "fix": "Keep verification/7 as 'Measuring the checker': panel scoring, re-measure on change, acted-on rate per check, behaviour coverage against intent, thresholds need provenance. Move the hygiene ideas (exceptions-retire-by-check, tests-own-their-data, fix-the-flaky-head, test-under-users-conditions, pass-on-one-platform-not-another) to a separate 'Keeping test failures attributable' decision, or demote them. Fold time-bound and wait-on-condition into that as techniques. Move small-shards to the change-granularity decision.",
+   "checker": {
+    "upheld": "yes",
+    "reason": "The Default joins checker measurement with test-suite hygiene ('Keep each failure attributable...'). Five filed ideas are absent from the body: thresholds-need-provenance, more-findings-dilute-each, pass-on-one-platform-not-another, time-bound and wait-on-condition. The last two are test-writing tips. Refuted: small-shards-localize-failures is in the Default as an attributability rule, so it is not misfiled as written.",
+    "misfiles_upheld": [
+     "time-bound-measures-the-platform",
+     "wait-on-the-condition-not-time"
+    ]
+   }
+  },
+  {
+   "id": "verification/8",
+   "is_design_choice": "bundle",
+   "followable": "yes",
+   "checkable": "partly",
+   "check_sketch": "Does every repository comment written by the agent resolve all its references using only repository content, with no plan codes, 'this PR' or reviewer replies?",
+   "problems": [
+    "Two unrelated choices: plan layout, and whether repository comments stand alone. Neither concerns verification.",
+    "'Plans open top-down' is close to a truism nobody would choose against. It rests on 1 finding and 0 techniques.",
+    "agent-text-stands-alone has 0 techniques and 0 findings.",
+    "Changes when: 'Not stated'."
+   ],
+   "misfiled_ideas": [
+    {
+     "slug": "plans-open-top-down",
+     "why": "Plan presentation, not verification; close to a truism",
+     "better_home": "drop"
+    },
+    {
+     "slug": "agent-text-stands-alone",
+     "why": "A check on agent output artifacts; could live as a check under a decision about agent-written artifacts",
+     "better_home": "none: needs new decision"
+    }
+   ],
+   "technique_fit": "No techniques are attached.",
+   "verdict": "retire",
+   "fix": "Retire the decision. Drop plans-open-top-down or keep it only as a style note. Re-file agent-text-stands-alone under a decision on agent-written artifacts and communication if one exists; otherwise hold it as a loose idea until it has evidence.",
+   "checker": {
+    "upheld": "partly",
+    "reason": "I could not locate the decision file (added slug unknown). The claims (plan layout and comment standalone, neither about verification, Changes-when 'Not stated') and the retire verdict cannot be checked against the text.",
+    "misfiles_upheld": []
+   }
+  },
+  {
+   "id": "verification/9",
+   "is_design_choice": "yes",
+   "followable": "yes",
+   "checkable": "yes",
+   "check_sketch": "Does the test generator run in stages (intent summary, plan of intended tests with expected values, code, repair, survivor feedback) rather than as a single prompt?",
+   "problems": [
+    "Too narrow for a principle: it is an implementation recipe for products that generate tests, at technique level.",
+    "The intent-summary stage is the same rule as verification/3's 'checker sees intent', and plan-tests-before-test-code is the same pattern as verification/1's agree-done-first.",
+    "The slug generated-test-oracles-fail-last does not match its statement (pipeline staging).",
+    "Changes when: 'Not stated'. The evidence is one study per idea, and the bug-catching effect is unmeasured."
+   ],
+   "misfiled_ideas": [
+    {
+     "slug": "generated-test-oracles-fail-last",
+     "why": "Supports the intent-first rule for test writers",
+     "better_home": "verification/3"
+    },
+    {
+     "slug": "plan-tests-before-test-code",
+     "why": "An instance of stating intended checks before writing them",
+     "better_home": "verification/3"
+    }
+   ],
+   "technique_fit": "Both samples (test plan required as first action; intended test list first) put plan-tests-before-test-code into practice. The pipeline idea has no techniques.",
+   "verdict": "demote",
+   "fix": "Demote both ideas to evidence under verification/3, as 'what the test writer is given and in what order'. Rename generated-test-oracles-fail-last to something like test-generation-as-staged-pipeline.",
+   "checker": {
+    "upheld": "partly",
+    "reason": "I could not locate the decision file. The overlap with verification/3's 'test writer gets intent and interface' (checker-sees-intent-not-code) is real at the idea level, but I could not verify the Changes-when, the slug mismatch or the demote verdict against the text.",
+    "misfiles_upheld": []
+   }
+  }
+ ],
+ "conflicts": [
+  {
+   "a": "agent-boundaries/3",
+   "b": "map/2",
+   "tension": "ab/3 replaces per-action approval with a fixed boundary the agent runs freely inside; map/2 requires step-naming consent plus an out-of-reach guard for every irreversible action.",
+   "scenario": "The boundary allows HTTPS POST to the package registry, so publishing a release is inside it. Under ab/3 the agent publishes without approval. Under map/2 publishing is irreversible and needs consent that names the step.",
+   "kind": "direct",
+   "resolution": "ab/3's carve-out is keyed to harms a pattern cannot encode, not to irreversibility, so it misses this case. Add to ab/3 Changes-when: 'or the action is irreversible under map/2's outside rule; then it keeps a per-action gate even when a pattern could encode it.'",
+   "checked": "yes"
+  },
+  {
+   "a": "verification/6",
+   "b": "agent-boundaries/4 / map/2",
+   "tension": "Anomaly-only review lets routine similar changes through without a person, while dangerous actions need consent.",
+   "scenario": "An agent makes 200 similar config edits, and one of them disables auth on an endpoint. Under anomaly-only review that edit passes if it matches the pattern.",
+   "kind": "resolved-by-changes-when",
+   "resolution": "v/6 and ab/4 both already say a dangerous action keeps its consent however routine it is. Keep that sentence in both places.",
+   "checked": "not-checked"
+  },
+  {
+   "a": "verification/2",
+   "b": "harness-engineering/6",
+   "tension": "v/2 says whoever judges whether work is done did not make it. h/6 says 'code reports [the marker], the agent judges completion'.",
+   "scenario": "A worker agent waits for its own CI run's marker and then declares its task complete. That follows h/6 and breaks v/2.",
+   "kind": "direct",
+   "resolution": "Reword h/6 to 'a checker other than the maker judges completion (v/2)', or state that the agent in h/6 is the supervisor.",
+   "checked": "no"
+  },
+  {
+   "a": "context-engineering/7",
+   "b": "map/2",
+   "tension": "Ask one question before acting on an ambiguous task, versus reversible actions run on a default with a measured outcome.",
+   "scenario": "An ambiguous but reversible request comes in, the owner is online, and the unknown is not minor. ce/7 says ask; map/2 says run the default.",
+   "kind": "direct",
+   "resolution": "ce/7 governs unknowns in the task itself and map/2 governs the control on the action. Either let reversibility join ce/7's Changes-when ('pick, record, continue' when reversible), or make map/2 defer to ce/7 on ambiguity. Trial 3 is already set to decide the wider question.",
+   "checked": "no"
+  },
+  {
+   "a": "harness-engineering/10",
+   "b": "verification/2 / verification/4",
+   "tension": "Keep agent latency under the time before the person acts, versus several independent checkers and running the change on real input.",
+   "scenario": "An auto-fix bot must deliver within 2 minutes, before the engineer starts. Running a checker union and running the change on real input takes 10 minutes. Neither decision has a Changes-when for this.",
+   "kind": "direct",
+   "resolution": "Let map/1 and map/2 decide. If the check cannot fit inside the latency budget at the action's cost level, deliver as assist (a suggestion) rather than an applied change, and do not cut the check.",
+   "checked": "no"
+  },
+  {
+   "a": "verification/5 (exception)",
+   "b": "agent-boundaries/2",
+   "tension": "An edit-time guard gave no gain over the same rules as prose, at higher cost, versus restraint must sit in a missing permission because text barely moves it.",
+   "scenario": "For 'never edit generated files', v/5's exception suggests prose is enough and cheaper. ab/2 says a ban needs a missing permission.",
+   "kind": "resolved-by-changes-when",
+   "resolution": "ab/2's Changes-when lets text serve when the rule adds a step (verify, disclose). Restraint rules keep the permission. Say in v/5's exception that it applies to step-adding rules only.",
+   "checked": "not-checked"
+  },
+  {
+   "a": "harness-engineering/2",
+   "b": "harness-engineering/1 / verification/5",
+   "tension": "Don't prescribe the investigation, versus use code for every step code can do and give the agent a path where every step compiles and passes.",
+   "scenario": "A reader takes h/1 and v/5 to mean scripting the agent's steps, which h/2 forbids.",
+   "kind": "resolved-by-scope",
+   "resolution": "h/1 covers harness steps around the model, and v/5 constrains what each returned step must satisfy. h/2 covers the model's own exploration.",
+   "checked": "not-checked"
+  },
+  {
+   "a": "harness-engineering/5",
+   "b": "verification/2",
+   "tension": "Copies of one model fail together, versus rerun one model checker and merge.",
+   "scenario": "A team treats three reruns of the same checker as independent verification.",
+   "kind": "apparent",
+   "resolution": "Reruns catch stochastic misses, not correlated blind spots. In v/2, rerunning adds to differently built checkers and does not replace them.",
+   "checked": "not-checked"
+  },
+  {
+   "a": "context-engineering/6",
+   "b": "verification/5 / verification/4",
+   "tension": "The next attempt gets the agent's own diagnosis, versus self-correction needs an outside signal, and the agent's words are the weakest evidence.",
+   "scenario": "A wrong self-diagnosis steers the retry.",
+   "kind": "apparent",
+   "resolution": "The failure itself is the outside signal and the raw log goes alongside. The diagnosis is a hypothesis for the next attempt, not a lesson; storing it falls under am/3 and am/7.",
+   "checked": "not-checked"
+  },
+  {
+   "a": "improving-the-harness/1",
+   "b": "verification/4 / evaluation/10",
+   "tension": "Grow the harness from agent asks and agent self-reports, versus agent words last and measured benefit rather than perceived benefit.",
+   "scenario": "An agent reports that tool X keeps failing, and the harness is changed on that report alone.",
+   "kind": "resolved-by-scope",
+   "resolution": "Agent reports nominate candidates. Evaluation (eval/1, eval/5 environment faults) confirms them before any fix.",
+   "checked": "not-checked"
+  },
+  {
+   "a": "context-engineering/7",
+   "b": "agent-boundaries/3 / verification/6",
+   "tension": "Ask the person more often, versus cut approval prompts because approvers stop reading.",
+   "scenario": "A reader sees 'ask before acting' next to 'replace approvals' and is unsure whether to interrupt the person.",
+   "kind": "resolved-by-scope",
+   "resolution": "ce/7 is one targeted question about a missing fact. ab/3 and v/6 cover permission prompts. ce/7's Changes-when already counts the cost of needless questions.",
+   "checked": "not-checked"
+  }
+ ],
+ "overlaps": [
+  {
+   "ids": [
+    "agent-boundaries/4",
+    "verification/6"
+   ],
+   "why": "Both cite review-only-the-anomalies and both carry the 'dangerous action keeps consent' carve-out."
+  },
+  {
+   "ids": [
+    "agent-boundaries/2",
+    "agent-boundaries/4",
+    "map/2",
+    "verification/6"
+   ],
+   "why": "Step-naming consent and the guard out of the agent's reach for irreversible actions are stated in all four. map/2 restates ab/2 and ab/4 rules organised by cost level."
+  }
+ ]
+}

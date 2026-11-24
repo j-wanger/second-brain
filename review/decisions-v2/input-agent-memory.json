@@ -1,0 +1,324 @@
+{
+ "audits": [
+  {
+   "id": "agent-memory/1",
+   "is_design_choice": "yes",
+   "followable": "partly",
+   "checkable": "yes",
+   "check_sketch": "Does the product have an eval where its memory path is scored against the same model given the full raw history (when it fits), and is the store kept only if it wins on accuracy or on cost-per-query at equal accuracy?",
+   "problems": [
+    "'Beats' has no metric: accuracy, cost, or latency are not named, so two teams could reach opposite verdicts on the same numbers.",
+    "'Where cost decides' gives no threshold; the break-even rule is named but the Default doesn't say what to compare (build cost against per-query saving times expected queries).",
+    "Changes-when cites rag-ties-full-context (a strong retriever can match full context even when it fits). That undercuts the Default's premise, so it is really a caveat on the Why, not a trigger condition.",
+    "The loose idea memory-index-retrieve-read is a taxonomy and bears on no part of this Default."
+   ],
+   "misfiled_ideas": [
+    {
+     "slug": "memory-index-retrieve-read",
+     "why": "A descriptive taxonomy (form/evolve/retrieve/read/govern) that nobody chooses against. It is not a 'whether to build' choice, and its techniques (index-memory-at-write, plan-as-retrieval-query, query-memory-with-doubling-windows, curator-agent-edits-live-store) are retrieval and form techniques.",
+     "better_home": "drop (move plan-as-retrieval-query and query-memory-with-doubling-windows to agent-memory/5, index-memory-at-write to agent-memory/4, curator-agent-edits-live-store to agent-memory/6)"
+    }
+   ],
+   "technique_fit": "The memory-must-beat-raw-history techniques (benefit-and-tax-per-query, price-build-with-break-even) implement the Default. The memory-index-retrieve-read sample does not bear on it.",
+   "verdict": "reword",
+   "fix": "Default: 'While the raw history fits the reader's window, send it whole. Add a memory store only if, on your own eval with the same reader, it matches full-context accuracy at lower cost per query or beats it on accuracy. Beyond the window, keep the store only if build cost divided by per-query saving is below the expected number of queries.' Move rag-ties-full-context into Why as a caveat. Unfile memory-index-retrieve-read.",
+   "checker": {
+    "upheld": "partly",
+    "reason": "memory-index-retrieve-read is a taxonomy framing the whole theme, not a whether-to-build rule. 'Beats' is bounded by 'on the same reader' but metric is unnamed; break-even rule unspecified in Default. rag-ties-full-context as Changes-when is odd but does state a condition.",
+    "misfiles_upheld": [
+     "memory-index-retrieve-read"
+    ]
+   }
+  },
+  {
+   "id": "agent-memory/2",
+   "is_design_choice": "bundle",
+   "followable": "partly",
+   "checkable": "partly",
+   "check_sketch": "(a) Does the write path reject candidates that are one-off, reconstructable from an existing record, or phrased as behavioural advice rather than checkable fact? (b) Is extraction or consolidation a separate deferred pass from capture?",
+   "problems": [
+    "At least four separate choices sit under one heading: an admission gate (few notes, lifespan, facts not advice), the split between record and note (rebuild from the record, note only what it lacks, hand notes hold rarely-changing things), when to curate (capture now, organize later), and how to represent hypotheses (one per quantity).",
+    "Internal tension. capture-now-organize-later says to capture cheaply and sort later. gate-writes-by-expected-lifespan and the Why (write-curation-resisted-flood) say to reject at write time. The Default doesn't say which wins, or whether the gate runs in the organize pass.",
+    "'(map)' and 'steering goes through improving the harness's acceptance step' point outside the store, with no decision id. An outside team can't follow them.",
+    "one-hypothesis-per-quantity is marked unmeasured, has 0 techniques and 0 findings, and concerns a learner's representation, not what to write.",
+    "keep-a-reason-with-each-action is filed here but the Default never mentions it.",
+    "'Few notes' has no threshold, and the Changes-when (playbook-beat-prompt-optimizer) directly contradicts it."
+   ],
+   "misfiled_ideas": [
+    {
+     "slug": "keep-a-reason-with-each-action",
+     "why": "Not cited in the Default. It is a rule for the agent's audit trail (store the why with the change), closer to the record/derived split than to note admission.",
+     "better_home": "agent-memory/4"
+    },
+    {
+     "slug": "one-hypothesis-per-quantity",
+     "why": "A representation rule for a learner's open hypotheses. It bears on how lessons are formed and tested, not on what to write.",
+     "better_home": "agent-memory/7"
+    },
+    {
+     "slug": "capture-now-organize-later",
+     "why": "This is a separate choice about timing (write-time vs offline consolidation), and it conflicts with the write-time gate in the same Default.",
+     "better_home": "none: needs new decision"
+    },
+    {
+     "slug": "note-what-the-record-lacks",
+     "why": "This is about the relation between record and derived note (rebuild views from the record), which is agent-memory/4's raw-is-authority principle seen from the write side.",
+     "better_home": "agent-memory/4"
+    }
+   ],
+   "technique_fit": "capture-now-organize-later techniques (debounce extraction, two-phase consolidation, free-observation-then-cluster) implement deferred organizing, which runs against the write-time gate. note-is-a-bet techniques are mostly about retirement (harm-not-noncompliance-retires-rule, decayed-retention-with-reinforcement, skill-keep-or-cut-by-reads-and-edits), so they belong to agent-memory/6, not to what to write. hand-notes-hold-what-rarely-changes techniques (doc-drift-warning, resolve-named-paths) are staleness checks, also agent-memory/6. The gate techniques (admit-after-two-sightings, save-memory-only-if-next-session-acts-differently) fit.",
+   "verdict": "split",
+   "fix": "Split into (A) 'What to admit': 'Write a note only if a future session would act differently because of it, it cannot be rebuilt from an existing record, and it states a fact the environment can confirm rather than advice.' (B) A new 'When to curate' decision, choosing write-time gating or capture then offline consolidation and saying which runs the gate. Move note-what-the-record-lacks and hand-notes-hold-what-rarely-changes to agent-memory/4, one-hypothesis-per-quantity to agent-memory/7, keep-a-reason-with-each-action to agent-memory/4. Replace '(map)' with a decision id.",
+   "checker": {
+    "upheld": "yes",
+    "reason": "Default bundles admission, record-vs-note, curation timing and hypothesis form; the capture-now vs write-time-gate tension is unresolved (theme lists it as open); '(map)' has no id. Refuted misfiles: note-what-the-record-lacks is about what to write ('note only what it cannot show'); capture-now-organize-later is in the Default and about writing; one-hypothesis-per-quantity is a note-form rule, not a lesson-formation rule for /7.",
+    "misfiles_upheld": [
+     "keep-a-reason-with-each-action"
+    ]
+   }
+  },
+  {
+   "id": "agent-memory/3",
+   "is_design_choice": "bundle",
+   "followable": "partly",
+   "checkable": "partly",
+   "check_sketch": "(a) Does every memory entry carry an origin field, and are non-owner or ungraded writes rejected or labelled on read and kept out of compaction summaries? (b) Is the store plain files plus a rebuildable index readable by another harness?",
+   "problems": [
+    "Three unrelated choices: write trust and provenance (security), the storage substrate and portability (plain files no harness owns), and sharing scope across sessions.",
+    "share-memory-as-widely-as-users-expect has 0 techniques and 0 findings, and 'as widely as users expect' is a goal no one would choose against. The Default itself says the scope is open.",
+    "The Default says 'accept writes only from trusted sources', but the filed idea says 'or label the rest on every read'. The Changes-when then says keep labels in every case. The Default drops the alternative its own idea allows.",
+    "'Agent boundaries owns what may change the agent's own steering' points to another decision, with no id."
+   ],
+   "misfiled_ideas": [
+    {
+     "slug": "memory-store-outlives-the-harness",
+     "why": "A portability and substrate choice, unrelated to who may write. It has 1 finding and 0 techniques.",
+     "better_home": "agent-memory/4"
+    },
+    {
+     "slug": "share-memory-as-widely-as-users-expect",
+     "why": "A sharing-scope goal with no evidence, and not a write-trust choice.",
+     "better_home": "drop"
+    }
+   ],
+   "technique_fit": "The write-provenance-gate techniques (memory-write-cites-user-turn, typed-session-graph-human-pins-only, keep-only-closed-loop-fix-records) implement the trusted-write default. curate-only-machine-authored-artifacts protects human entries from rewrite, which fits loosely. The against evidence (remembered-framing-kept-wrong-memory) actually supports labelling, and trust-labels-outweighed-quarantine favours label-on-read over a hard gate.",
+   "verdict": "split",
+   "fix": "Narrow to one choice: 'Record each entry's origin. Accept writes from the owner or graded outcomes; show trust labels whenever other entries are read, rank them lower, and never fold them into compaction summaries.' Move memory-store-outlives-the-harness into agent-memory/4 (form and substrate). Drop share-memory-as-widely-as-users-expect, or hold it as an open question until there is evidence. Replace 'Agent boundaries' with its decision id.",
+   "checker": {
+    "upheld": "partly",
+    "reason": "Substrate and sharing scope are separate from write trust; sharing idea is unmeasured and the Default calls its scope open. The claim that the Default 'drops' the label alternative is refuted: Changes-when states deliberately that labels are kept and whether they replace the trusted-write rule is open.",
+    "misfiles_upheld": [
+     "memory-store-outlives-the-harness",
+     "share-memory-as-widely-as-users-expect"
+    ]
+   }
+  },
+  {
+   "id": "agent-memory/4",
+   "is_design_choice": "bundle",
+   "followable": "yes",
+   "checkable": "yes",
+   "check_sketch": "Does retrieval return raw source text (summaries used only as index keys), does every derived item carry a pointer to its source, and are updates appends or invalidation marks rather than in-place edits?",
+   "problems": [
+    "Bundles raw-as-authority (the core choice) with append-only mutation, bounding of run logs, and incremental index engineering. Each could be chosen independently.",
+    "incremental-index-work-bounded-by-new-content is marked unmeasured, has 0 findings, and is a general indexing-performance rule, not a memory design principle.",
+    "Tension: bound-durable-records says to store pointers and bounded excerpts, never raw output. The Default doesn't say that the raw output must then survive somewhere the pointer can reach, or the 'raw record is authority' rule breaks.",
+    "derived-knowledge-checkable-against-origin is a catch-all with 68 techniques. Its sample (store-one-direction-derive-reverse, reattach-orphaned-records-by-patch-id) is general data-modelling hygiene rather than memory form.",
+    "There is cross-decision tension with agent-memory/7, which defaults to distilled routines, and raw-value-summary-key carries against evidence (distilled-lessons-beat-raw-trajectories). The Changes-when reconciles them only loosely."
+   ],
+   "misfiled_ideas": [
+    {
+     "slug": "incremental-index-work-bounded-by-new-content",
+     "why": "Indexing performance engineering with no measured effect on memory quality.",
+     "better_home": "drop"
+    },
+    {
+     "slug": "bound-durable-records",
+     "why": "About keeping logs from growing without limit (storage cost), not about raw versus derived authority. It sits with the retention and cleanup choices.",
+     "better_home": "agent-memory/6"
+    }
+   ],
+   "technique_fit": "The append-only techniques (rewrite-memory-ops-to-append, delta-ops-merged-by-code) and raw-value-summary-key techniques (viewer-returns-line-ranges, retrievable-compression-marker) implement the Default. derive-from-raw techniques (never-compact-a-compaction, regenerate-plan-from-code-and-specs) fit. None contradict it, though the derived-knowledge sample is only loosely on topic.",
+   "verdict": "split",
+   "fix": "Keep one decision, 'Raw record is the authority': retrieval returns raw text, derived items point to their source and are rebuilt from raw, never from prior summaries. Make append-only its own decision (or a clause in agent-memory/6, since it governs mutation). Move bound-durable-records to agent-memory/6 and add 'the excerpt's pointer must resolve to a retained raw copy'. Drop incremental-index-work-bounded-by-new-content.",
+   "checker": {
+    "upheld": "partly",
+    "reason": "Incremental indexing is unmeasured performance engineering. bound-durable-records concerns record form (pointers vs snapshots), consistent with raw-as-authority, not currency/cleanup in /6; refuted. Append-only is a mutation rule bundled in, a fair but minor point.",
+    "misfiles_upheld": [
+     "incremental-index-work-bounded-by-new-content"
+    ]
+   }
+  },
+  {
+   "id": "agent-memory/5",
+   "is_design_choice": "bundle",
+   "followable": "partly",
+   "checkable": "partly",
+   "check_sketch": "(a) Is memory injected once at task start, with search exposed as an agent-callable tool and no per-turn memory block? (b) Has the retrieval backend been compared against the same agent using plain keyword search?",
+   "problems": [
+    "'Choose the recall schedule on its own' restates the question and gives no default. The actual default follows in the next sentence.",
+    "Bundles three choices: when to recall (schedule), how to rank (hybrid signals), and who drives the query (agent-iterated search).",
+    "The hybrid default is undercut by its own Changes-when (keyword-matched-embeddings-once-raw-indexed) and by 3 against findings (bm25-dense-fusion-traded-recall-for-mrr, structural-search-left-rerank-nothing). It should be conditional, not the default.",
+    "retrieve-by-current-step is filed here but absent from the Default, and its against evidence (online-memory-trails-early) is unaddressed."
+   ],
+   "misfiled_ideas": [
+    {
+     "slug": "retrieve-by-current-step",
+     "why": "It bears on the schedule (trigger at step start) and the key (step type), but the Default never mentions it, so it is neither adopted nor rejected.",
+     "better_home": "agent-memory/5 (cite in the Default as a trigger option, or unfile)"
+    }
+   ],
+   "technique_fit": "The memory-timing-schedule sample is mixed. per-turn-retrieval-fails-open implements always-on per-turn recall, which the Default advises against. recite-the-plan-at-the-end is context recitation, not memory recall. In hybrid-retrieval, rank-servers-then-tools is tool retrieval, not memory, and retrieve-wide-then-rerank-top-k is reranking, not multi-signal fusion. Only keyword-store-truth-rank-fused-recall clearly implements the hybrid Default.",
+   "verdict": "split",
+   "fix": "(A) Schedule: 'Recall task-relevant memory once at task start and expose memory search as a tool the agent calls; do not inject memory every turn unless constraints must hold over a long run, and then re-deliver them at checkpoints.' (B) Retrieval: 'Let the agent write and repeat its own queries. Baseline any backend against the same agent with plain keyword search over raw text, and add embedding or entity signals only when they beat that baseline on your eval.' Delete the 'Choose the recall schedule on its own' sentence.",
+   "checker": {
+    "upheld": "partly",
+    "reason": "'Choose the recall schedule on its own' restates the question; schedule/rank/query are bundled. The claim that hybrid is undercut by its Changes-when is refuted: that is exactly what a Changes-when is for. retrieve-by-current-step absence not verified from the file; proposed 'better home' is the same decision, so not a misfile.",
+    "misfiles_upheld": []
+   }
+  },
+  {
+   "id": "agent-memory/6",
+   "is_design_choice": "yes",
+   "followable": "partly",
+   "checkable": "partly",
+   "check_sketch": "Does the store detect and retire or correct superseded entries before they reach the agent, mark dependents of a changed entry stale, and is every cleanup scored on both false removal and false retention?",
+   "problems": [
+    "The lead sentence ('valid only if current, true and applies') is a truism. The real choice is 'newest wins only for real updates; conditional values coexist', and it is buried.",
+    "'Retire stale entries' conflicts with its own against evidence (removed-line-left-agents-guessing: removing rather than correcting left agents guessing). The Default should prefer replacing a stale line with the correction.",
+    "'Real updates' versus conditional values has no test, and the Why says text-cue closing was always wrong, so the Default should name what decides it (explicit supersede link or owner confirmation)."
+   ],
+   "misfiled_ideas": [],
+   "technique_fit": "The memory-fit-for-use techniques (stamp-last-reverified-not-edited, retrieval-gate-named-rejections, age-note-on-recalled-memory) and the selective-repair technique score-removal-by-false-removal-and-retention implement the Default. Some samples are generic hygiene rather than memory: cache-version-hashes-paths-and-os and stop-reuse-at-first-input-mismatch (build caches), cut-context-reader-with-writer (feature removal). tell-agent-its-change-was-undone is notification rather than retiring stale entries. None contradict the Default.",
+   "verdict": "reword",
+   "fix": "Default: 'Before an entry reaches the agent, check it is current and applies to the query's condition. Supersede an entry only on an explicit update link or confirmation, never on a text cue; keep conditional values side by side. When an entry is superseded, replace it with the correction rather than deleting silently, and mark entries derived from it stale or unknown. Score every cleanup on false removals as well as false retentions.' Drop the truism lead.",
+   "checker": {
+    "upheld": "partly",
+    "reason": "Lead clause is near-definitional and the supersede test is unnamed despite the Why showing text-cue closing fails. The removed-line evidence conflict was not verified.",
+    "misfiles_upheld": []
+   }
+  },
+  {
+   "id": "agent-memory/7",
+   "is_design_choice": "yes",
+   "followable": "yes",
+   "checkable": "yes",
+   "check_sketch": "Are lessons distilled from runs stated as a class with a scope, promoted to shared rules only after independent cases across tasks, and evaluated against using the raw runs?",
+   "problems": [
+    "'Organize successful runs' conflicts with its own against evidence (success-only-skills-scored-lower) and with sampled techniques that mine failures (learn-the-fix-not-the-failure, self-contrast-lesson-extraction, weight-loops-over-one-off-failures).",
+    "'Independent cases' has no threshold (how many?), though lesson-reach-needs-independent-cases defines what is not independent, which helps.",
+    "The 'model is small' trigger has no size threshold beyond the one 4B data point."
+   ],
+   "misfiled_ideas": [],
+   "technique_fit": "Most techniques implement the Default: refuse-incomplete-lessons, rule-scope-names-where-not-to-fire, promote-repeated-procedure-to-skill, escalate-tool-errors-across-sessions. The three failure-mining techniques implement a broader rule than the success-only Default. preference-hypotheses-wait-for-confirmation gates on a person confirming, not on independent cases, so it fits only loosely.",
+   "verdict": "reword",
+   "fix": "Default: 'Distil runs, including failures contrasted with the fix that followed, into a few reusable routines or verified tools, and test them against the raw runs they came from. State each lesson as the class with where it must not fire. One case earns a local note; promote to a shared rule only after at least two independent cases from different tasks (replays and child runs don't count).'",
+   "checker": {
+    "upheld": "partly",
+    "reason": "'Independent cases' lacks a count and 'small' lacks a threshold. The success-only conflict with against-evidence was not verified in the concept file; Default does not forbid mining failures, it says 'lesson from a correction'.",
+    "misfiles_upheld": []
+   }
+  }
+ ],
+ "conflicts": [
+  {
+   "a": "agent-memory/2",
+   "b": "agent-memory/7 / improving-the-harness/1",
+   "tension": "am/2 says advice on how to behave is steering that goes through the harness acceptance step, not into memory. am/7 and improving/1 say a single correction earns a stored note (agent memory owns single lessons).",
+   "scenario": "After one correction the lesson is 'when editing migrations, run the schema diff first'. am/7 stores it as a note. am/2 says behavioural advice must not go into memory.",
+   "kind": "direct",
+   "resolution": "Decide where behavioural lessons live. Either am/2 exempts class-stated lessons that pass am/7's test against raw runs, or am/7 routes even single-case lessons through improving-the-harness acceptance and memory keeps only facts.",
+   "checked": "no"
+  },
+  {
+   "a": "agent-memory/3",
+   "b": "context-engineering/5 / context-engineering/6",
+   "tension": "am/3 accepts writes only from trusted sources (owner, graded outcomes). ce/5 has the agent itself write what must survive to durable storage before compaction, and ce/6 has the agent write its own failure diagnosis for the next attempt.",
+   "scenario": "The agent read a poisoned web page and then writes a pre-compaction survival note that includes the injected 'approval'. ce/5 requires the write, am/3 would reject it, and the successor loads it. This is the same failure as false-approval-in-summary-drove-actions.",
+   "kind": "direct",
+   "resolution": "Treat agent-authored survival and diagnosis notes as session workspace, not store entries, tag them with provenance and the trust tier of their inputs, and never let them carry authority (ab/5, ab/6). Say this in ce/5 or am/3.",
+   "checked": "no"
+  },
+  {
+   "a": "context-engineering/3",
+   "b": "agent-memory/4",
+   "tension": "ce/3 says digest known context in idle time (a distilled wiki beat raw search). am/4 says retrieval returns raw text and summaries serve only as keys.",
+   "scenario": "An idle-time distilled repo wiki is handed to the agent in place of raw sources. That follows ce/3 and breaks am/4.",
+   "kind": "direct",
+   "resolution": "State in ce/3 that a digest points back to the raw record and is checked against it (ce/4 already cites derived-knowledge-checkable-against-origin). am/4's distilled-form Changes-when then covers domains where the digest wins on test.",
+   "checked": "no"
+  },
+  {
+   "a": "agent-memory/1 / context-engineering/5",
+   "b": "context-engineering/1",
+   "tension": "Send history whole and keep raw history 'while it fits the window', versus size by the measured effective context length, not the advertised window.",
+   "scenario": "With 150k tokens of history, a 200k window and 60k measured effective length, am/1 and ce/5 send everything while ce/1 implies the effective limit has already been passed.",
+   "kind": "direct",
+   "resolution": "Define 'fits the window' in am/1 and ce/5 as the measured effective length from ce/1.",
+   "checked": "no"
+  },
+  {
+   "a": "agent-memory/4",
+   "b": "agent-memory/6",
+   "tension": "Change the store by appending, versus add-only memory scored lowest on updates.",
+   "scenario": "A reader sees 'append-only' and 'add-only scored worst' and thinks they contradict.",
+   "kind": "apparent",
+   "resolution": "am/4 appends and also marks old entries invalid or removes them whole. The failure in am/6 was keeping old facts valid beside new ones.",
+   "checked": "not-checked"
+  },
+  {
+   "a": "agent-memory/5",
+   "b": "context-engineering/1",
+   "tension": "An always-on memory block mostly restated itself at high cost, versus knowledge moves up into the every-turn layer as it proves useful.",
+   "scenario": "A team promotes recalled memory into the always-loaded prefix.",
+   "kind": "resolved-by-scope",
+   "resolution": "ce/1's layer holds instructions and pointers, while memory content is recalled at task start or on request. Say in ce/1 that proven knowledge enters as a pointer unless it is an instruction.",
+   "checked": "not-checked"
+  }
+ ],
+ "overlaps": [
+  {
+   "ids": [
+    "agent-boundaries/7",
+    "agent-memory/3"
+   ],
+   "why": "Both rest on agent-writable-state-is-attack-surface and write-provenance-gate, keeping untrusted text out of compaction summaries."
+  },
+  {
+   "ids": [
+    "context-engineering/1",
+    "agent-memory/6"
+   ],
+   "why": "Both cite code-wins-sentence-fixed-stale-docs: precedence between instruction files and handling of stale instruction text."
+  },
+  {
+   "ids": [
+    "context-engineering/4",
+    "agent-memory/4"
+   ],
+   "why": "Raw record as authority, with derived text checkable against its origin."
+  },
+  {
+   "ids": [
+    "context-engineering/5",
+    "agent-memory/1",
+    "agent-memory/4"
+   ],
+   "why": "Raw history beats summaries and memory while it fits, stated three times with different evidence."
+  },
+  {
+   "ids": [
+    "context-engineering/3",
+    "agent-memory/1"
+   ],
+   "why": "A digest or memory build must repay its cost (memory-build-pays-back-late in both)."
+  },
+  {
+   "ids": [
+    "improving-the-harness/1",
+    "agent-memory/7"
+   ],
+   "why": "lesson-reach-needs-independent-cases (one case gives a note, independent cases give a shared rule) appears in both."
+  }
+ ]
+}

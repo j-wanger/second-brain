@@ -1,0 +1,363 @@
+{
+ "audits": [
+  {
+   "id": "evaluation/1",
+   "is_design_choice": "bundle",
+   "followable": "yes",
+   "checkable": "partly",
+   "check_sketch": "Before any evaluator exists, is there a written failure taxonomy with counts from real failed traces, and does each evaluator map to a category that survived plain bug fixes?",
+   "problems": [
+    "Bundles two choices: (a) process order, meaning error analysis before you build evaluators, and (b) how to attribute one failed run (first unrecoverable step, then found-it vs used-it). (b) is diagnosis, not 'what to read before measuring'.",
+    "Changes-when covers only trace length. The idea's own against evidence (judges-name-symptom-not-cause, judges drift to later symptoms, human labels of the earliest error agree only moderately) shows step labels are unreliable even on short traces, so the Default overclaims.",
+    "counterfactual-rerun-attribution is cited like an idea but shows up as a technique in the label-first-unrecoverable-step sample."
+   ],
+   "misfiled_ideas": [
+    {
+     "slug": "separate-retrieval-from-use",
+     "why": "A rule for diagnosing a single failure, not a step taken before measuring. It belongs with the failure-attribution choice.",
+     "better_home": "none: needs new decision"
+    },
+    {
+     "slug": "label-first-unrecoverable-step",
+     "why": "An attribution method for one run. Splitting it out with separate-retrieval-from-use gives a coherent 'how to attribute a failure' decision.",
+     "better_home": "none: needs new decision"
+    }
+   ],
+   "technique_fit": "Mostly fits. group-failures-by-traceback-frames and group-tests-by-failing-run-set do grouping. sticky-recency-weighted-sample only samples traces and does no categorising. skill-finding-as-own-agent-task (under separate-retrieval-from-use) is an architecture technique, not a way to diagnose found-vs-used. None contradicts the Default.",
+   "verdict": "split",
+   "fix": "Split into two decisions. evaluation/1: 'Build evaluators only for failure categories found by reading and counting real failed traces; fix plain bugs directly.' New decision 'How to attribute one failure': label the earliest unrecoverable step with a cause from a fixed list, and check found-it before used-it. Its Changes-when should say: step labels are hypotheses whenever agreement is unmeasured or the trace is long; confirm with a rerun where you can.",
+   "checker": {
+    "upheld": "partly",
+    "reason": "Labelling each trace's first error is the step inside error analysis ('Note each one's first error'), so the split and both misfiles are refuted. The Changes-when narrowness stands: theme tensions say step labels agree only moderately regardless of length.",
+    "misfiles_upheld": []
+   }
+  },
+  {
+   "id": "evaluation/2",
+   "is_design_choice": "bundle",
+   "followable": "partly",
+   "checkable": "partly",
+   "check_sketch": "Is the headline a per-class obligation score on final state from open output, with a written definition, and is at least one diagnostic (per-demand, rounds or process) reported beside it?",
+   "problems": [
+    "At least four separate choices sit under one heading: headline metric form (obligations, per-class, final state, open output), score definition hygiene, diagnostics beside pass rate, and rules tied to one system shape (streaming, memory, code structure).",
+    "Six filed ideas are absent from the Default: judge-run-monitors-within-task, pass-rate-hides-code-efficiency, penalise-each-defect-once, score-decisions-with-probabilities, score-process-from-the-log and score-resumption-after-handoff.",
+    "The Default prescribes a deterministic code-structure measure, but its own against evidence (agent-human-pr-metrics-similar, static-quality-deltas-tiny-per-line, footprint-misreads-crafted-edits) says such measures barely separate cases or mislead. The Default does not acknowledge this.",
+    "penalise-each-defect-once and score-decisions-with-probabilities have zero techniques and zero findings."
+   ],
+   "misfiled_ideas": [
+    {
+     "slug": "judge-run-monitors-within-task",
+     "why": "Concerns whether a monitor evaluation is confounded by task difficulty. That is test validity, not what to score.",
+     "better_home": "evaluation/4"
+    },
+    {
+     "slug": "state-the-score-definition",
+     "why": "Record and instrument hygiene that makes numbers comparable. It fits the trust-the-record decision.",
+     "better_home": "evaluation/5"
+    },
+    {
+     "slug": "score-resumption-after-handoff",
+     "why": "Adds a task type to the suite (a half-done task handed over) more than it defines a score.",
+     "better_home": "evaluation/8"
+    },
+    {
+     "slug": "score-decisions-with-probabilities",
+     "why": "No evidence, and it is a scoring format for sub-decisions that the Default never mentions.",
+     "better_home": "drop"
+    },
+    {
+     "slug": "penalise-each-defect-once",
+     "why": "No evidence; it is a rubric-construction detail.",
+     "better_home": "drop"
+    }
+   ],
+   "technique_fit": "Mixed. Under obligations-before-prohibitions, multi-level-f1-for-localization and exact-status-map-reward are scoring schemes, not obligation-as-headline/prohibition-as-guard; only guard-metric-with-rollback and generated-test-every-path-asserts implement it. weak-model-handoff-oracle is filed under both passing-code-still-erodes and score-resumption-after-handoff. score-process-from-the-log carries against evidence (process-ranking-echoed-outcome, judge-excused-retry-loops) that the Default never weighs.",
+   "verdict": "split",
+   "fix": "Split into three. (A) 'Headline score': obligations as headline and prohibitions as guard, per class with no composite, judged on final state from open output; the trivial-baseline rule stays as its Changes-when. (B) 'Diagnostics beside the pass rate': per-demand compliance, correction rounds, process defects from the log, code structure and efficiency. Changes-when for B: a static structure metric alone does not separate cases, so pair it with a behavioural measure. (C) Move the shape-specific rules (streaming as-made, memory over time) into B as conditional clauses, or into a 'per system shape' decision. Move state-the-score-definition to evaluation/5.",
+   "checker": {
+    "upheld": "yes",
+    "reason": "Default bundles headline form, definition hygiene, diagnostics and shape-specific rules. Monitor confounding is test validity (/4); resumption adds a task type (/8). state-the-score-definition is in this Default and defines what is scored, so refuted. Drop proposals for the zero-evidence ideas not verified.",
+    "misfiles_upheld": [
+     "judge-run-monitors-within-task",
+     "score-resumption-after-handoff"
+    ]
+   }
+  },
+  {
+   "id": "evaluation/3",
+   "is_design_choice": "yes",
+   "followable": "yes",
+   "checkable": "yes",
+   "check_sketch": "Is every gold answer fixed before the run, from a source no compared system produced, pinned in time if live, and with inter-labeller agreement reported where humans labelled?",
+   "problems": [
+    "Findings sit inside the Default ('model judges could not tell injected bugs from historical ones', 'producer bias was small'). They belong in Why.",
+    "The Default favours planted items, but the planted-ground-truth against evidence (test-only-bug-generation-drifts, seeded-ambiguity-must-be-unresolvable with model-made seeds failing, undetected-mutants-mostly-real) says planted items need realism validation. It is not stated.",
+    "surrogate-scores-cut-eval-labels is filed here but not reflected in the Default."
+   ],
+   "misfiled_ideas": [
+    {
+     "slug": "surrogate-scores-cut-eval-labels",
+     "why": "It is about the cost and statistical efficiency of labelling (estimation with a cheap judge plus a gold subset), not where the answers come from.",
+     "better_home": "evaluation/6"
+    }
+   ],
+   "technique_fit": "Mostly fits. execution-validate-mined-defect and ground-truth-from-human-confirmed-bugs use mined real defects, not planted ones. They implement 'fix answers independent of compared systems' but not 'plant'. The Default should name mined-and-execution-validated items as an equal option.",
+   "verdict": "reword",
+   "fix": "Default: 'Fix gold answers before the run, from a source independent of every compared system: planted items in realistic filler, or mined real items validated by execution. Accept a planted item only if a gate shows it is observable and realistic. Pin live answers in time. Where humans label, measure their agreement and read any judge against it.' Move the injected-bugs and mutant-swap findings to Why.",
+   "checker": {
+    "upheld": "partly",
+    "reason": "Findings sit in the Default (injected-bugs, mutant-swap). Realism gate is partly covered by the Changes-when on real-case precision. Surrogate scoring concerns label cost and estimation, which is /6.",
+    "misfiles_upheld": [
+     "surrogate-scores-cut-eval-labels"
+    ]
+   }
+  },
+  {
+   "id": "evaluation/4",
+   "is_design_choice": "bundle",
+   "followable": "yes",
+   "checkable": "partly",
+   "check_sketch": "Is the holdout scope stated next to the claim, and was each of these checked and recorded before scoring: contamination probe, label isolation of memory and helpers, instruction vs hidden-test audit, closed shortcuts, arm isolation?",
+   "problems": [
+    "Two families of choice: (a) generalisation scope (holdout matches claim, contamination, retirement, meaning-preserving perturbation, horizon); (b) leakage and shortcut integrity (frozen memory, helpers see no labels, easier paths closed, instruction matches tests, arm isolation).",
+    "Filed but missing from the Default: minimize-eval-to-production-gap, score-under-meaning-preserving-changes, simulated-attackers-pass-when-goal-fails, success-decays-with-horizon.",
+    "pretraining-familiarity-need-not-help is a loose single finding stated as an idea. It is not a design rule."
+   ],
+   "misfiled_ideas": [
+    {
+     "slug": "success-decays-with-horizon",
+     "why": "Tells you to include long-horizon tasks. That is suite composition, not leakage or holdout.",
+     "better_home": "evaluation/8"
+    },
+    {
+     "slug": "pretraining-familiarity-need-not-help",
+     "why": "One finding, with no action attached. At most it is evidence on benchmark-contamination.",
+     "better_home": "drop"
+    },
+    {
+     "slug": "judge-run-monitors-within-task",
+     "why": "Currently under evaluation/2; pooling across tasks lets difficulty masquerade as monitor skill, which is a validity concern of this decision.",
+     "better_home": "evaluation/4"
+    }
+   ],
+   "technique_fit": "Fits. drop-leaky-or-underspecified-tasks (under benchmark-contamination) implements task-instruction-matches-hidden-tests rather than contamination probing. answer-id-leak-moved-one-question is mild counter-evidence on shortcut impact, not a contradiction.",
+   "verdict": "split",
+   "fix": "Split into (A) 'Generalisation scope': the holdout is as general as the claim, models are probed for contamination, the benchmark has dated items and written retirement criteria, scores hold under meaning-preserving changes, and adaptive attackers are used for security claims. (B) 'Leakage and shortcut integrity': no test labels in learned memory or helpers, easier routes closed or recorded, instruction audited against hidden tests, arm isolation verified from trajectories, harness cues removed. Move success-decays-with-horizon to evaluation/8.",
+   "checker": {
+    "upheld": "partly",
+    "reason": "Generalisation and leakage are both answers to 'can the test carry the claim', so the split is weak. Horizon is suite composition; the familiarity item is a single finding with no action.",
+    "misfiles_upheld": [
+     "success-decays-with-horizon",
+     "pretraining-familiarity-need-not-help"
+    ]
+   }
+  },
+  {
+   "id": "evaluation/5",
+   "is_design_choice": "bundle",
+   "followable": "yes",
+   "checkable": "yes",
+   "check_sketch": "Does a run registry predate the results, with every outcome kept (infra failures counted separately), harness+model version on each row, grader invariants checked, and comparisons made within one judge version?",
+   "problems": [
+    "Bundles (a) record discipline: preregister, keep failures, version stamps, environment faults apart; and (b) instrument validation: grader, logging and replay invariants, judge fixed or drift anchors.",
+    "anchors-separate-judge-drift and sparse-anchors-blame-the-system are cited in the Default but are not among the filed ideas.",
+    "check-the-scoring-instrument has 130 techniques and works as a catch-all.",
+    "record-harness-version has counter-evidence (harness-swap-no-more-chains) that the Why does not mention.",
+    "task-hardness-by-spent-budget is filed here and absent from the Default."
+   ],
+   "misfiled_ideas": [
+    {
+     "slug": "task-hardness-by-spent-budget",
+     "why": "It is about gauging task difficulty, not trusting the instrument or record.",
+     "better_home": "evaluation/9"
+    }
+   ],
+   "technique_fit": "Partly. Sampled techniques under check-the-scoring-instrument include text-then-nofollow-identity (path identity) and test-tier-list-check (build-config hygiene). These are generic engineering checks, not invariants on the grading, logging or costing code, which suggests technique misfiling. The preregister and harness-version samples fit.",
+   "verdict": "split",
+   "fix": "Split into (A) 'Keep a complete, versioned record': register runs before starting, keep every outcome, charge environment faults apart, stamp harness+model version, compare within one version. (B) 'Validate the instrument': check grader, replay and cost invariants, compare under one fixed judge, and rescore frozen anchors when the judge may change. Re-audit the 130 techniques under check-the-scoring-instrument and move the general hygiene ones out. Move task-hardness-by-spent-budget to evaluation/9.",
+   "checker": {
+    "upheld": "partly",
+    "reason": "Record and instrument both fall under the stated question 'whether to trust the instrument and the record'; split not needed. Difficulty gauging belongs in /9. Citing unfiled anchor ideas is citation, not a defect.",
+    "misfiles_upheld": [
+     "task-hardness-by-spent-budget"
+    ]
+   }
+  },
+  {
+   "id": "evaluation/6",
+   "is_design_choice": "bundle",
+   "followable": "yes",
+   "checkable": "yes",
+   "check_sketch": "Does every reported score carry an interval (Wilson/Beta when n<~300) and pass^k beside the mean, multiplicity accounted for when picking a best variant, and cost per task reported beside accuracy against a same-budget baseline?",
+   "problems": [
+    "Bundles statistical uncertainty (intervals, pass^k, multiplicity, stopping, subsets, signal-to-noise) with cost reporting (cost beside accuracy, whole-run judgement, tail percentiles).",
+    "many-comparisons-inflate-the-best is a statement of fact, not an action. The Default never says what to do: correct, hold out a confirmation run, or cross-fit.",
+    "judge-part-changes-by-whole-run is cited in this Default but filed under evaluation/7.",
+    "Filed but not in the Default: judge-eval-by-signal-to-noise, report-the-tail-beside-the-median, subset-stratified-by-past-outcome.",
+    "stop-repeats-on-the-decision carries three against findings (sequential tests save little unless the effect is large, intervals undercover after stopping). The Default does not warn about either."
+   ],
+   "misfiled_ideas": [
+    {
+     "slug": "judge-part-changes-by-whole-run",
+     "why": "A cost and latency reporting rule, cited here. Its filing under evaluation/7 (credit) does not match.",
+     "better_home": "evaluation/6"
+    },
+    {
+     "slug": "report-the-tail-beside-the-median",
+     "why": "Belongs with the cost and latency half once that half is split out.",
+     "better_home": "none: needs new decision"
+    },
+    {
+     "slug": "cost-beside-accuracy",
+     "why": "Belongs with the cost and latency half once that half is split out.",
+     "better_home": "none: needs new decision"
+    }
+   ],
+   "technique_fit": "Partly. Under cost-beside-accuracy, floor-on-item-sampling-probability is item-sampling statistics, not cost. fluid-beat-random-at-100-items and read-set-selection-ran-few-tests concern adaptive item and test selection, not cost-vs-accuracy, so they are misfiled evidence. small-gaps-need-intervals and report-repeat-success samples fit.",
+   "verdict": "split",
+   "fix": "(A) 'Report uncertainty': intervals on every score (Wilson/Beta below a few hundred items), pass^k beside the mean, correct for multiplicity or confirm the selected best on fresh runs, stop repeats on the decision the result feeds. Changes-when: paired tests on high-agreement systems, and a warning that intervals undercover after data-dependent stopping. (B) 'Report cost': cost per task beside accuracy against same-budget baselines under one run setup, whole-run effect for part changes, tail percentile beside the median. Re-file the sampling and selection techniques away from cost-beside-accuracy.",
+   "checker": {
+    "upheld": "partly",
+    "reason": "Confirmed: many-comparisons is stated as a fact with no action, and judge-part-changes is cited in /6's Default while filed under /7. Splitting cost from uncertainty is reasonable but optional; cost-beside-accuracy and report-the-tail misfiles depend on that split, so not upheld.",
+    "misfiles_upheld": [
+     "judge-part-changes-by-whole-run"
+    ]
+   }
+  },
+  {
+   "id": "evaluation/7",
+   "is_design_choice": "bundle",
+   "followable": "partly",
+   "checkable": "partly",
+   "check_sketch": "Does each claimed gain come with a ladder (baseline plus each ingredient alone) run from a common forked state, and does each live-change claim compare matched before/after windows with noise and drift ruled out?",
+   "problems": [
+    "Bundles offline credit (ablation ladder, forked state per stage) with live-change credit (comparable windows, replay noise vs drift) and a layer taxonomy (attribute-by-run-boundary).",
+    "attribute-by-run-boundary leans on this store's harness vs cross-run layer model. As written it describes the store's taxonomy more than a product principle, and its own evidence says coders often lack the facts to apply it.",
+    "A finding sits inside the Default ('fork time grows with disk size').",
+    "Changes-when admits 'no idea says when to test combinations'. That gives no testable condition.",
+    "judge-part-changes-by-whole-run is filed here but used in evaluation/6."
+   ],
+   "misfiled_ideas": [
+    {
+     "slug": "judge-part-changes-by-whole-run",
+     "why": "A cost reporting rule already cited in evaluation/6's Default.",
+     "better_home": "evaluation/6"
+    },
+    {
+     "slug": "attribute-by-run-boundary",
+     "why": "Store-specific layer taxonomy rather than a rule for crediting gains.",
+     "better_home": "demote"
+    }
+   ],
+   "technique_fit": "Partly. Under ablation-ladder, measure-forward-transfer is not ablation. Its against items (experience-memory-hurt-strong-models, online-memory-trails-early, memory-first-instruction-no-pass-gain) are domain results that a ladder revealed, not evidence against laddering, so they are misclassified as against. Under fork-state-per-stage, teacher-force-each-step is failure attribution and fits evaluation/1's attribution idea.",
+   "verdict": "split",
+   "fix": "(A) 'Credit offline gains by ablation': a baseline plus each ingredient alone, with every arm forked from one verified state. Changes-when: when ingredients share a pipeline (one feeds another), also run the joint removal. (B) 'Credit live changes': only across comparable windows or a fixed cohort, after ruling out rerun noise and world drift. Demote attribute-by-run-boundary to a store-internal convention. Move the disk-size finding to Why.",
+   "checker": {
+    "upheld": "partly",
+    "reason": "Changes-when admits 'no idea says when to test combinations', so no testable condition; fork-time finding sits in Default. attribute-by-run-boundary is a layer taxonomy, not a crediting rule; demotion is plausible but not a misfile to another decision.",
+    "misfiles_upheld": [
+     "judge-part-changes-by-whole-run"
+    ]
+   }
+  },
+  {
+   "id": "evaluation/8",
+   "is_design_choice": "yes",
+   "followable": "yes",
+   "checkable": "yes",
+   "check_sketch": "Does the suite contain regression cases from real bad runs, synthetic inputs generated from explicit failure-targeting dimensions, a size-distribution check, and at least one planted-fault task that exercises recovery?",
+   "problems": [
+    "Changes-when is absent.",
+    "keep-eval-tasks-comparable-in-size is in tension with long-horizon evidence (success-decays-with-horizon): a suite needs deliberately larger tasks to support claims about long work, scored per size band.",
+    "Thin evidence: three of four ideas have zero findings.",
+    "plant-a-fault-to-run-the-recovery-path overlaps planted-ground-truth in evaluation/3."
+   ],
+   "misfiled_ideas": [],
+   "technique_fit": "Partly. sample-eval-tasks-from-commit-history does not implement size-matching. decision-sized-prompt-eval is about sizing the eval to the decision, not about regression cases. The structured-synthetic techniques fit.",
+   "verdict": "reword",
+   "fix": "Add Changes-when: 'when the claim covers long workflows, include tasks across a deliberate size or horizon range and report per band, rather than keeping sizes uniform.' Take in success-decays-with-horizon (from evaluation/4) and score-resumption-after-handoff (from evaluation/2) as suite-composition ideas.",
+   "checker": {
+    "upheld": "partly",
+    "reason": "Decision file not located with Read alone; cannot confirm missing Changes-when. Size-uniformity vs long-horizon tension is plausible given success-decays-with-horizon.",
+    "misfiles_upheld": []
+   }
+  },
+  {
+   "id": "evaluation/9",
+   "is_design_choice": "yes",
+   "followable": "partly",
+   "checkable": "partly",
+   "check_sketch": "Are difficulty tiers validated against measured agent outcomes (success, turns, cost, budget spent) before results are reported by tier?",
+   "problems": [
+    "The Default is only negative ('do not carry human time across', 'do not use lines edited'). It never says what to use, though the filed idea check-difficulty-labels-against-outcomes supplies the positive rule.",
+    "understanding-not-editing-limits-agents is contradicted by its own evidence: lines deleted, hunk spread, gold size and function length were the strongest failure predictors. The Default asserts the contested claim anyway.",
+    "Changes-when is absent."
+   ],
+   "misfiled_ideas": [
+    {
+     "slug": "task-hardness-by-spent-budget",
+     "why": "Currently in evaluation/5; it is a difficulty-gauging rule.",
+     "better_home": "evaluation/9"
+    }
+   ],
+   "technique_fit": "Only one technique (one-axis-size-benchmark). It varies size and does not support 'size is a poor gauge'. The against findings contradict the Default.",
+   "verdict": "reword",
+   "fix": "Default: 'Gauge difficulty by measured agent outcomes (success, turns, cost, budget a serious attempt spent). Treat author labels, human completion time (labelled with which humans) and change size as hypotheses checked against those outcomes; a quick exit does not count as hard.' Drop or demote the claim that understanding, not editing, is the hard part to an open question, given the contrary findings.",
+   "checker": {
+    "upheld": "partly",
+    "reason": "Decision file not located with Read alone; claims about the negative-only Default and the contested 'understanding not editing' assertion are unverified.",
+    "misfiles_upheld": []
+   }
+  },
+  {
+   "id": "evaluation/10",
+   "is_design_choice": "yes",
+   "followable": "yes",
+   "checkable": "yes",
+   "check_sketch": "Are autonomy/oversight and productivity claims backed by sampled deployed traffic with validated labels and a randomized with/without timing study, not by offline evals or user surveys?",
+   "problems": [
+    "Two loosely related rules (oversight telemetry, productivity RCT) without a stated common principle.",
+    "Changes-when is absent.",
+    "Thin evidence: one technique each."
+   ],
+   "misfiled_ideas": [],
+   "technique_fit": "Fits. deployed-labelling-pipeline and randomize-per-task-with-forecast-covariate directly implement the two rules.",
+   "verdict": "reword",
+   "fix": "State the common principle as the Default: 'Quantities that exist only in use (how much autonomy people grant, how they oversee, whether the tool saves time) are measured from observed use, not offline evals or self-report. Oversight comes from sampled traffic with labels validated against humans and telemetry; benefit comes from randomized with/without timing.' Add Changes-when, e.g. 'when traffic is too small to sample, report the claim as unmeasured rather than substituting a survey'.",
+   "checker": {
+    "upheld": "partly",
+    "reason": "Not verified. I could not find the decision file: there is no Glob or Grep tool, Bash is forbidden, and the files the script added have slugs I could not guess. The idea-level claims fit what I could see (the productivity-RCT idea measure-tool-benefit-not-perceived exists), but I could not check whether Changes-when is absent or whether a common principle is missing.",
+    "misfiles_upheld": []
+   }
+  }
+ ],
+ "conflicts": [
+  {
+   "a": "improving-the-harness/1",
+   "b": "verification/4 / evaluation/10",
+   "tension": "Grow the harness from agent asks and agent self-reports, versus agent words last and measured benefit rather than perceived benefit.",
+   "scenario": "An agent reports that tool X keeps failing, and the harness is changed on that report alone.",
+   "kind": "resolved-by-scope",
+   "resolution": "Agent reports nominate candidates. Evaluation (eval/1, eval/5 environment faults) confirms them before any fix.",
+   "checked": "not-checked"
+  },
+  {
+   "a": "evaluation/1",
+   "b": "evaluation/3 / evaluation/8",
+   "tension": "Start from real failed traces, versus plant ground truth and build structured synthetic inputs.",
+   "scenario": "A team builds a planted benchmark before reading any real failures.",
+   "kind": "resolved-by-scope",
+   "resolution": "Real traces pick which categories to evaluate. Planting and synthesis build scoring for those categories. eval/3's Changes-when keeps real-case precision claims tied to real runs.",
+   "checked": "not-checked"
+  }
+ ],
+ "overlaps": [
+  {
+   "ids": [
+    "improving-the-harness/6",
+    "evaluation/7"
+   ],
+   "why": "compare-like-windows for live changes appears in both."
+  }
+ ]
+}
