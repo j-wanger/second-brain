@@ -85,3 +85,4 @@ Record where each memory entry came from. Accept writes only from trusted source
 - 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed
 - 2026-11-23 b180: demoted-quotes-became-memory (evidence+) attached from gbrain (removal lens); statement unchanged
 - 2026-11-23 b181: remembered-framing-kept-wrong-memory attached as evidence+ from the admit-only-what-rederives repo study; statement unchanged
+- 2026-11-24 f-b181: verifier b181 (log 23311): remembered-framing-kept-wrong-memory re-attached as mixed (was evidence+): it also limits a gate that trusts by source label; statement unchanged

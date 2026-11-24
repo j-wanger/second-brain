@@ -21,7 +21,7 @@ Input sent to an agent while it works is either steered into the running turn at
 - sources/repos/omnara-ai__omnara.md: input to a busy agent is queued for new work or steered in at the next model call ahead of queued input; at most 50 pending, with subagent and process notices exempt (unmeasured)
 - bound: sources/repos/NousResearch__hermes-agent.md: a gateway steer missing its window returns rejected, never queued (unmeasured)
 - bound: sources/repos/openclaw__openclaw.md: a steer past its 120-second deadline is requeued only if proven unconsumed, else not replayed; another person's steer can act with the turn owner's permissions, so an option queues it under its sender (unmeasured)
-- bound: sources/repos/qybaihe__mu.md: in one hive run, peer messages steered into sub-agents re-woke finished ones, one report became an 'Acknowledged' line and another ran 3 extra rounds; delivery moved to an inbox released only at turn ends with tool calls
+- sources/repos/qybaihe__mu.md: peer messages steered into sub-agents after their last turn re-woke finished ones; one report became an 'Acknowledged' line, another ran 3 extra rounds; fix: an inbox released only at turn ends with tool calls (the case to avoid)
 - sources/repos/eous__turnstone-memory.md: messages over 2000 characters (truncated) or with attachments skip the mid-turn steer queue and wait for a fresh turn; steered operator text still lands inside the last tool_result, where a vendor guide says it reads as injected (unmeasured)
 
 ## History
@@ -36,3 +36,4 @@ Input sent to an agent while it works is either steered into the running turn at
 - 2026-11-23 b181: bound line from the OpenClaw repo study (replay only a provably unconsumed steer; steering by a non-owner); steer-skips-unstarted-tool-tail attached as technique; statement unchanged
 - 2026-11-23 b181: bound line from the mu repo study (a final turn is not a safe point to steer into); statement unchanged
 - 2026-11-24 b182: refined with the turnstone-memory repo study (steer channel fidelity limits and placement); statement unchanged
+- 2026-11-24 f-b181: verifier b181 (log 23303): mu line changed from bound to the case to avoid: steering after the last turn is steering at an unsafe point, and the inbox fix realizes the idea; statement unchanged

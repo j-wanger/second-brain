@@ -1,5 +1,5 @@
 ---
-name: On 415 SWE-bench Verified tasks, gold edits grew with human-time difficulty but GPT-4o agents' patches grew far less
+name: On 415 SWE-bench Verified tasks, gold edits grew with human-time difficulty but two GPT-4o agents' patches (MASAI, Agentless) grew far less
 kind: finding
 attached_to:
   - {to: understanding-not-editing-limits-agents, as: evidence-}
@@ -11,3 +11,4 @@ On 415 SWE-bench Verified tasks with GPT-4o agents, gold diff size rose from 18.
 
 ## History
 - 2026-11-23 b181: created; edit size tracked the human-time buckets here, which cuts against size being a poor difficulty gauge
+- 2026-11-24 f-b181: verifier b181 (log 23258): name narrowed to the two agents whose numbers the note shows (MASAI, Agentless); statement unchanged
