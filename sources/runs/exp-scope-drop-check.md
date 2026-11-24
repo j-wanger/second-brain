@@ -2,10 +2,10 @@
 type: run
 id: exp-scope-drop-check
 preregistered: true
-tests: [deterministic-baseline-first, measure-the-checker-on-right-and-wrong]
+tests: [deterministic-baseline-first, measure-checker-on-a-panel]
 feature: process-audits
-artifacts: [scripts/scope_drop.py]
-status: planned
+artifacts: [review/runs/exp-scope-drop-check/scope_drop.py, review/runs/exp-scope-drop-check/sd177.txt, review/runs/exp-scope-drop-check/sd179.txt]
+status: done
 ---
 ## Question
 In b177 and b179 the verifiers' most common wrong verdict was a finding whose name or statement dropped a qualifier its source item carries: the model ("every Sonnet cell" stored as "every memory cell"), the tool ("any other Reticle route" as "any other route"), the measure ("retrieval" stored as "answers") or a hedge ("can shift" as "moved"). Brief wording did not stop it (b179's brief warned about it; 5 of its 9 wrongs were this). Can code that compares each new finding's name and statement with its own source item flag these before a verifier runs?
@@ -17,3 +17,19 @@ In b177 and b179 the verifiers' most common wrong verdict was a finding whose na
 
 ## Prediction
 4 to 6 of 8 positives flagged; 10% to 25% of negatives flagged (statements legitimately drop repository names and keep scope in the Sources line).
+
+## Results (2026-11-23)
+- As preregistered: 6 of 8 positives flagged (inside the predicted 4-6), but 37 of 78 correct lines flagged (47%, above the predicted 10-25% and far above the 15% bar). Not adopted.
+- All 37 false flags involve the model rule (one also the hedge rule): correct statements routinely leave the model to the Sources line, since a finding about one run names its setup there. A dropped model name alone does not separate an overreaching statement from a normal one.
+- Missed: 23118 (the source heading says "recall" but the statement's "lost" carries the overreach) and 23201 ("Reticle route" to "route": a tool name, which the check does not track because statements drop repository names by design).
+- Exploratory, not preregistered: requiring a universal word ("every", "only", ...) in the name or statement alongside a dropped model name flags 3 of 8 positives and 13 of 78 negatives (17%): fewer false flags, but it catches fewer than half and is still above the 15% bar. Not adopted either.
+
+## Limits
+Two batches from one lens, 8 positives: the catch rate's interval is wide. The positives were seen while designing the markers, which favours the check, and it still failed.
+
+## For each idea
+- deterministic-baseline-first: mixed: the code baseline was tried before adding a model step, and it does not separate the failure; this failure needs a reader of the claim, as the overstatement check also found (exp-overstate-check).
+- measure-checker-on-a-panel: supports: measured on known wrong and correct lines, the check's 47% false-flag rate would have been invisible from its 6-of-8 catch rate alone.
+
+## History
+- 2026-11-23: preregistered, run and written
