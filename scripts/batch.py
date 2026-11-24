@@ -2,6 +2,8 @@
 #   ./sb batch open  B [src ...]        (sources default to runs/plan.json) write runs/B.json (sources, process sha, start commit) and commit it
 #   ./sb batch close B "report"        regenerate INDEX, lint --batch B, record the outcome, commit the batch
 #   ./sb batch fix   B "report"        regenerate INDEX, lint, commit the verifier fixes (batch f-B) and review/verify-B.jsonl
+#   ./sb batch vmerge B [--single]     merge verify-B.1/.2.jsonl into verify-B.jsonl; fails unless both runs judge every material line
+#   ./sb batch audit B                 trusted end-of-workflow check: ingest and fix commits, verifier coverage, fixgap, lint (JSON; exit 1 on failure)
 # Commits only the store paths and this batch's extraction folder, so parallel extractors are not swept in.
 import sys, os, json, subprocess, hashlib, glob
 import datetime; TODAY = datetime.date.today().isoformat()
@@ -27,6 +29,43 @@ def commit(paths, msg):
     sh('git', 'commit', '-q', '-m', msg + TRAILER)
     return sh('git', 'rev-parse', '--short', 'HEAD').stdout.strip()
 cmd, B = sys.argv[1], sys.argv[2]
+MATERIAL = ('new', 'refine', 'partial', 'attach', 'merge')  # log actions a verifier must judge
+def runs_check(B, single=False):
+    """The verifier run files of batch B: both review/verify-B.1.jsonl and .2.jsonl (one with single), every line valid
+    JSON with a verdict, each run non-empty, and together judging every material log line of B (log_line = 1-based line
+    number in log.jsonl). Returns (problems, runs, material line numbers)."""
+    probs, runs = [], []
+    mat = set()
+    for i, l in enumerate(open(P('log.jsonl')), 1):
+        if l.strip():
+            x = json.loads(l)
+            if x.get('batch') == B and x.get('action') in MATERIAL: mat.add(i)
+    files = [P('review', f'verify-{B}.{k}.jsonl') for k in (1, 2)]
+    present = [f for f in files if os.path.exists(f)]
+    if single:
+        if not present: probs.append(f'no verifier run file review/verify-{B}.1.jsonl or .2.jsonl')
+        present = present[:1]
+    else:
+        for f in files:
+            if f not in present: probs.append(f'missing {os.path.relpath(f, ROOT)}')
+    for f in present:
+        run, bad = [], []
+        for n, l in enumerate(open(f), 1):
+            if not l.strip(): continue
+            try: v = json.loads(l)
+            except ValueError: bad.append(n); continue
+            if not isinstance(v, dict) or not v.get('verdict'): bad.append(n); continue
+            run.append(v)
+        rel = os.path.relpath(f, ROOT)
+        if bad: probs.append(f'{rel}: lines without valid JSON or a verdict: {bad[:10]}')
+        if mat and not run: probs.append(f'{rel}: no verdicts ({len(mat)} material log lines to judge)')
+        runs.append(run)
+    judged = {int(v['log_line']) for run in runs for v in run if str(v.get('log_line', '')).isdigit()}
+    unj = sorted(mat - judged)
+    if unj and runs: probs.append(f'{len(unj)} of {len(mat)} material log lines judged by no run: {unj[:10]}')
+    return probs, runs, mat
+def commit_with(prefix):
+    return next((l.split(' ', 1) for l in sh('git', 'log', '--format=%H %s').stdout.split('\n') if ' ' in l and l.split(' ', 1)[1].startswith(prefix)), None)
 mp = P('runs', f'{B}.json')
 
 def signals():  # capture failure signals after every close and fix (close-the-production-loop); a failed capture is loud
@@ -62,7 +101,7 @@ elif cmd == 'fix':
     if gap.returncode and os.environ.get('SB_FIXGAP_OK') != '1': sys.exit('unanswered verifier judgments (set SB_FIXGAP_OK=1 to commit anyway):\n' + gap.stdout)
     # bind-check-to-hash: a wrong verdict whose file changed after it was judged (another lane, a later batch) is listed,
     # since the fix was made against text the verifier never saw; checked against HEAD before this fix is committed
-    vf = P('review', f'verify-{B}.jsonl'); moved = []
+    vf = os.path.join(os.environ.get('SB_VERIFY_DIR') or P('review'), f'verify-{B}.jsonl'); moved = []  # SB_VERIFY_DIR: a lane reads main's verifier files
     for l in (open(vf) if os.path.exists(vf) else []):
         v = json.loads(l) if l.strip() else {}
         j = v.get('judged')
@@ -131,8 +170,11 @@ elif cmd == 'pull':  # ./sb batch pull DIR: DIR holds the Atlas database export 
     print(json.dumps({'ok': lint.returncode == 0, 'agreed': sum(1 for a in ag.values() if a['state'] == 'agreed'), 'applied': applied, 'hubs_signed': hubs_signed, 'themes': themes_signed, 'commit': h, 'lint': errs(lint)}))
     sys.exit(0 if lint.returncode == 0 else 1)
 elif cmd == 'vmerge':  # two independent verifier runs -> one verdict file: wrong if either says wrong (audit: one run catches ~7/10)
-    runs = [[json.loads(l) for l in open(P('review', f'verify-{B}.{k}.jsonl')) if l.strip()] for k in (1, 2) if os.path.exists(P('review', f'verify-{B}.{k}.jsonl'))]
-    if not runs: print(json.dumps({'batch': B, 'missing': True})); sys.exit(0)
+    # ./sb batch vmerge B [--single]: fails unless both runs exist, parse, have verdicts and together judge every material
+    # log line of B; --single merges one run on purpose and says so in the output
+    single = '--single' in sys.argv[3:]
+    probs, runs, mat = runs_check(B, single)
+    if probs: print(json.dumps({'batch': B, 'ok': False, 'missing': not runs, 'problems': probs})); sys.exit(f'vmerge {B} refused: ' + '; '.join(probs))
     RANK = {'wrong': 2, 'unclear': 1, 'correct': 0}
     judged, other = {}, []
     for k, run in enumerate(runs, 1):
@@ -162,12 +204,14 @@ elif cmd == 'vmerge':  # two independent verifier runs -> one verdict file: wron
             r = sh('git', 'rev-parse', f'{end}:{kind}/{c}.md', check=False)
             if r.returncode == 0: v['judged'] = {'commit': end[:12], 'file': f'{kind}/{c}.md', 'blob': r.stdout.strip()[:12]}; break
     with open(P('review', f'verify-{B}.jsonl'), 'w') as f:
-        for v in out: f.write(json.dumps(v, ensure_ascii=False) + '\n')
-    print(json.dumps({'batch': B, 'runs': len(runs), 'lines_both': both, 'agreement': round(agree / both, 3) if both else None, 'bound_to_blob': sum(1 for v in out if v.get('judged'))}))
+        for v in out: f.write(json.dumps({**v, 'mode': 'single'} if single else v, ensure_ascii=False) + '\n')
+    print(json.dumps({'batch': B, 'ok': True, 'runs': '1 (single mode)' if single else len(runs), 'material_lines': len(mat), 'lines_both': both, 'agreement': round(agree / both, 3) if both else None, 'bound_to_blob': sum(1 for v in out if v.get('judged'))}))
 elif cmd == 'vcount':  # verifier counts computed from the file, not from the verifier's own report
     vf = P('review', f'verify-{B}.jsonl')
-    if not os.path.exists(vf): print(json.dumps({'batch': B, 'missing': True})); sys.exit(0)
+    if not os.path.exists(vf): print(json.dumps({'batch': B, 'missing': True})); sys.exit(f'vcount {B}: no review/verify-{B}.jsonl (run vmerge)')
     V = [json.loads(l) for l in open(vf) if l.strip()]
+    _, _, mat = runs_check(B)
+    unj = sorted(mat - {int(v['log_line']) for v in V if str(v.get('log_line', '')).isdigit() and v.get('verdict')})
     c = {'correct': 0, 'wrong': 0, 'unclear': 0, 'missed': 0, 'hub_accept': 0, 'failures': {}}
     for v in V:
         if v.get('action') == 'missed': c['missed'] += 1
@@ -183,7 +227,9 @@ elif cmd == 'vcount':  # verifier counts computed from the file, not from the ve
     c['rate_B'] = round(sum(1 for v in wr if LV.get(v.get('failure'), 'B') == 'B') / j, 3) if j else 0
     c['rate_C'] = round(sum(1 for v in wr if LV.get(v.get('failure')) == 'C') / j, 3) if j else 0
     c['missed_rate'] = round(c['missed'] / (j + c['missed']), 3) if j + c['missed'] else 0
+    c['material_lines'] = len(mat); c['unjudged'] = unj[:20]
     print(json.dumps({'batch': B, **c}))
+    if unj: sys.exit(f'vcount {B}: {len(unj)} of {len(mat)} material log lines have no verdict in review/verify-{B}.jsonl')
 elif cmd == 'record':  # persist a round's diagnoses: ./sb batch record NAME < json
     x = json.loads(sys.stdin.read()); x['round'] = B
     with open(P('review', 'rounds.jsonl'), 'a') as f: f.write(json.dumps(x, ensure_ascii=False) + '\n')
@@ -243,9 +289,34 @@ elif cmd == 'merge':
         if changed: open(P(f), 'w').write('\n'.join(out)); deduped.append(f)
     sb('fitcap'); sb('index'); lint = sb('lint')
     extra = [f'extract/{n}' for n in merged] + ['review']
-    h = commit(STORE + extra, 'round: merged ' + ', '.join(merged) + '; INDEX regenerated')
-    for n in merged:
-        wt = os.path.join(os.path.dirname(ROOT), 'second-brain-lanes', n)
-        sh('git', 'worktree', 'remove', '--force', wt, check=False); sh('git', 'branch', '-D', f'lane-{n}', check=False)
-    print(json.dumps({'merged': merged, 'failed': failed, 'base': base, 'promoted_while_edited': resolved_props, 'commit': h, 'overlap': overlap, 'deduped': deduped, 'lint_ok': lint.returncode == 0, 'lint': errs(lint)}))
+    h = commit(STORE + extra, 'round: merged ' + ', '.join(merged) + '; INDEX regenerated' + ('' if lint.returncode == 0 else ' (lint errors; lanes kept)'))
+    lint_ok = lint.returncode == 0
+    if lint_ok:  # lane worktrees and branches are recovery state: removed only once the merged store lints clean
+        for n in merged:
+            wt = os.path.join(os.path.dirname(ROOT), 'second-brain-lanes', n)
+            sh('git', 'worktree', 'remove', '--force', wt, check=False); sh('git', 'branch', '-D', f'lane-{n}', check=False)
+    res = {'merged': merged, 'failed': failed, 'base': base, 'promoted_while_edited': resolved_props, 'commit': h, 'overlap': overlap, 'deduped': deduped, 'lint_ok': lint_ok, 'lint': errs(lint)}
+    if not lint_ok:
+        res['lanes_kept'] = [f'lane-{n}' for n in merged]
+        res['rollback'] = f'git reset --hard {base}  (the pre-merge commit; lane branches {", ".join("lane-" + n for n in merged)} are kept)'
+    print(json.dumps(res))
+    if not lint_ok: sys.exit(f'merge: lint errors on the merged store; lanes kept. Repair and commit, or roll back with: git reset --hard {base}')
     sys.exit(0 if not failed else 2)
+elif cmd == 'audit':  # ./sb batch audit B: the trusted check after an ingest workflow, in place of agents' reported commit/lint_ok
+    ck = {}
+    ing = commit_with(f'{B}: ingest'); ck['ingest_commit'] = {'ok': bool(ing), 'commit': ing[0][:12] if ing else None}
+    probs, runs, mat = runs_check(B); ck['verifier_runs'] = {'ok': not probs, 'material_lines': len(mat), 'problems': probs}
+    vf = P('review', f'verify-{B}.jsonl'); ok = os.path.exists(vf)
+    if ok:
+        try: vl = [json.loads(l) for l in open(vf) if l.strip()]; ok = bool(vl) or not mat
+        except ValueError: ok = False
+    ck['merged_verify_file'] = {'ok': ok}
+    fx = commit_with(f'f-{B}:'); ck['fix_commit'] = {'ok': bool(fx), 'commit': fx[0][:12] if fx else None}
+    g = sb('fixgap', B)
+    try: gj = json.loads(g.stdout.strip().split('\n')[-1])
+    except (ValueError, IndexError): gj = {}
+    ck['fixgap'] = {'ok': g.returncode == 0 and gj.get('unanswered') == 0, 'unanswered': gj.get('unanswered'), 'unclear_waiting_for_owner': gj.get('unclear_waiting_for_owner')}
+    lint = sb('lint'); ck['lint'] = {'ok': lint.returncode == 0, 'tail': [t for t in lint.stdout.strip().split('\n')[-1:] + lint.stderr.strip().split('\n')[-1:] if t]}
+    allok = all(v['ok'] for v in ck.values())
+    print(json.dumps({'batch': B, 'ok': allok, 'failed': [k for k, v in ck.items() if not v['ok']], 'checks': ck}))
+    sys.exit(0 if allok else 1)

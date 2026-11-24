@@ -14,6 +14,12 @@ export const meta = {
 // the verify files (./sb batch vcount); fix and merge-repair commits are verified like batches; each round's
 // diagnoses are written to review/rounds.jsonl; a token budget guard; a dead verifier stops the run.
 // v4: two independent verifier runs per item, merged by code (wrong if either says wrong); a single run caught ~7/10 planted errors.
+// v5 (Codex review, 2026-11-24): NOT the path in use (main-mode ingest is review/workflows/ingest-one.js; git worktree
+// add fails in the sandbox). Clerk results are agent-transcribed: an agent runs the commands and copies their output,
+// so ok/commit/lint values here are reports, not facts; re-check every batch with ./sb batch audit <B> (trusted runner)
+// before trusting them. A verifier pair is dead when either run is missing; fix lanes commit with ./sb batch fix (fixgap
+// completeness and changed-since-judged checks), reading main's verifier files via SB_VERIFY_DIR; the final round stops
+// with a stopReason when any required agent or clerk returned nothing or failed.
 // v3: each round starts by pulling the owner's sign-offs and proposal decisions from the Atlas; accepted proposals are applied by code.
 
 const ROOT = '/Users/jwang/second-brain'
@@ -105,7 +111,7 @@ for (let r = 0; r < rounds.length; r++) {
   const fixLane = fixName ? (async () => {
     const vs = await parallel(pending.flatMap(p => [() => verifier(p, 1), () => verifier(p, 2)]))
     pending.forEach((p, k) => { rec.vreport[p.id] = [vs[2 * k], vs[2 * k + 1]] })
-    const dead = pending.filter((p, k) => !vs[2 * k] && !vs[2 * k + 1]).map(p => p.id)
+    const dead = pending.filter((p, k) => !vs[2 * k] || !vs[2 * k + 1]).map(p => p.id)  // a pair with either run missing is dead
     const vc = await clerk(ROOT, pending.flatMap(p => [`${PY} vmerge ${p.id}`, `${PY} vcount ${p.id}`]), `count ${pending.map(p => p.id).join(',')}`)
     const counts = jsonLines(vc && vc.output).filter(x => x.batch && (x.judged !== undefined || x.missing))
     rec.agreement = jsonLines(vc && vc.output).filter(x => x.agreement !== undefined).map(x => ({ batch: x.batch, agreement: x.agreement }))
@@ -120,7 +126,8 @@ for (let r = 0; r < rounds.length; r++) {
       `You apply verifier judgments for ${todo.join(', ')}. Your working directory is the git worktree ${wt}: run every ./sb command there and edit only files there. Follow ${wt}/FIX.md exactly, once per name, reading each verifier file from ${ROOT}/review/verify-<name>.jsonl (log lines use batch "f-<name>"). Log-line numbers in those files refer to ${ROOT}/log.jsonl, whose lines your worktree also holds at the same numbers. Use ./sb log. Do not run git.`,
       { label: `fix ${todo.join(',')}`, phase: 'Fix', schema: FIXED })
     rec.fix = fx
-    const c = await clerk(wt, [`SB_ROOT=${wt} ${PY} commit ${q('verifier fixes for ' + todo.join(', '))}`], `commit ${fixName}`)
+    // batch fix per name: fixgap completeness and the changed-since-judged check gate the commit (generic commit skipped both)
+    const c = await clerk(wt, todo.map(id => `SB_ROOT=${wt} SB_VERIFY_DIR=${ROOT}/review ${PY} fix ${id} ${q('verifier fixes for ' + todo.join(', '))}`), `commit ${fixName}`)
     rec.fixCommit = commitOf(c)
     return c && c.ok ? fixName : null
   })() : null
@@ -173,8 +180,11 @@ if (!out.stopReason && pending.length) {
   const fx = await agent(
     `You apply verifier judgments for ${pending.map(p => p.id).join(', ')}. Working directory ${ROOT}. Follow ${ROOT}/FIX.md exactly, once per name (log lines use batch "f-<name>"). Use ./sb log. Do not run git.`,
     { label: `fix final`, phase: 'Fix', schema: FIXED })
-  const c = await clerk(ROOT, [`${PY} commit ${q('verifier fixes for ' + pending.map(p => p.id).join(', '))}`], 'commit final fixes')
-  out.rounds.push({ final: true, vcount: jsonLines(vc && vc.output), fix: fx, commit: commitOf(c), verifiersDead: vs.filter(v => !v).length })
+  const c = await clerk(ROOT, pending.map(p => `${PY} fix ${p.id} ${q('verifier fixes for ' + pending.map(p => p.id).join(', '))}`), 'commit final fixes')
+  const dead = vs.filter(v => !v).length
+  out.rounds.push({ final: true, vcount: jsonLines(vc && vc.output), fix: fx, commit: commitOf(c), verifiersDead: dead })
+  const fails = [dead && `${dead} verifier run(s) returned nothing`, !(vc && vc.ok) && 'vmerge/vcount failed', !fx && 'fix agent returned nothing', !(c && c.ok) && 'final batch fix failed'].filter(Boolean)
+  if (fails.length) out.stopReason = `final round: ${fails.join('; ')}${c ? ': ' + c.output.slice(-400) : ''}`
 }
 
 const all = out.rounds

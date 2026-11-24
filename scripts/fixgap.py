@@ -35,11 +35,13 @@ if os.path.exists(jf) and os.path.exists(cf):
         c, j = json.loads(c), json.loads(j)
         if j.get('status') in ('fixed', 'moot'): done.add((c['batch'], c['log_line'], c['should_be']))
 gaps, unclear, judged = [], [], 0
+VDIR = os.environ.get('SB_VERIFY_DIR') or P('review')  # a fix lane's worktree reads the verifier files of the main store
 for B in bs:
-    f = P('review', f'verify-{B}.jsonl')
+    f = os.path.join(VDIR, f'verify-{B}.jsonl')
+    K = re.sub(r'^(fix-|m-)', '', B)  # a fix or merge-repair commit's verifier (fix-bN, m-bN): its fix lines (f-fix-bN, f-m-bN) are keyed bN
     if not os.path.exists(f): continue
-    nums = (set().union(*[cited(x.get('why')) for x in fix[B]]) if fix[B] else set()) | hist[B]
-    concepts = {x.get('concept') for x in fix[B]}
+    nums = (set().union(*[cited(x.get('why')) for x in fix[K]]) if fix[K] else set()) | hist[K]
+    concepts = {x.get('concept') for x in fix[K]}
     for l in open(f):
         if not l.strip(): continue
         v = json.loads(l); vd = v.get('verdict')
@@ -54,7 +56,7 @@ for B in bs:
         orig = L[int(ln) - 1] if ln is not None and int(ln) <= len(L) else {}
         named = set(re.findall(r'[a-z0-9]+(?:-[a-z0-9]+)+', str(v.get('should_be', '')) + ' ' + str(v.get('why', ''))))
         ok = ((ln is not None and int(ln) in nums)
-              or any(x.get('concept') == (v.get('concept') or orig.get('concept')) and x.get('source') == orig.get('source') for x in fix[B] if orig)
+              or any(x.get('concept') == (v.get('concept') or orig.get('concept')) and x.get('source') == orig.get('source') for x in fix[K] if orig)
               or (ln is None and bool((concepts - {None}) & (named | {v.get('concept')}))))
         if not ok and (B, ln, str(v.get('should_be', ''))[:160]) not in done: gaps.append({'batch': B, 'log_line': ln, 'concept': v.get('concept'), 'verdict': vd, 'should_be': str(v.get('should_be', ''))[:160]})
 print(json.dumps({'batches': len(bs), 'wrong_or_missed': judged, 'unanswered': len(gaps), 'unclear_waiting_for_owner': len(unclear)}))

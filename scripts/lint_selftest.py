@@ -30,6 +30,16 @@ Q = dict(source='sources/runs/run-lanes-throughput.md', quote='Serial: 16 batche
 def fm_set(p, key, val):
     t = open(F(p)).read(); t = re.sub(rf'(?m)^{key}:.*$', f'{key}: {val}', t, count=1); open(F(p), 'w').write(t)
 
+def synthetic_idea(slug, sources):
+    # the test's own fixture (tests-own-their-data): a new unsigned idea citing exactly these sources, so a live idea
+    # gaining or losing sources cannot change what the A3 cases test
+    impl = ''.join(f'- {src}: selftest line describing what this source reports about the selftest idea (unmeasured)\n' for src in sources)
+    open(F(f'concepts/{slug}.md'), 'w').write(
+        '---\nname: Selftest idea\naliases: []\nkind: pattern\nparent: null\ntheme: harness-engineering\nhubs:\n'
+        '  - {hub: missing-information, role: primary}\nrelations: []\n---\n'
+        'A selftest idea states one claim in plain words so the admission rule has something to count.\n\n'
+        f'## Implementations\n{impl}\n## History\n- 2026-11-24 b999: created by lint_selftest\n')
+
 def add_avoid():
     # the unsigned idea closest to the cap gets a 38-word case-to-avoid line: under the old rule it would go over 250
     sys.path.insert(0, HERE); import importlib, store; os.environ['SB_ROOT'] = T; importlib.reload(store)
@@ -63,8 +73,9 @@ BAD = [
         logline(batch='b999', concept=UNSIGNED, action='attach', why='t', **Q),
         logline(batch='b999', concept=UNSIGNED, action='attach', why='t', source=IMPL_SRC, quote=IMPL_Q)), ('--batch', 'b999')),
     ('fix line quote not in the source', 'quote not found verbatim', lambda: logline(batch='f-b999', concept=UNSIGNED, action='attach', why='t', source=Q['source'], quote='words that are not in the record')),
-    ('new idea with one independent source (A3)', 'A3 selftest-one-source-idea', lambda: open(F('concepts/selftest-one-source-idea.md'), 'w').write(
-        open(F('concepts/plans-open-top-down.md')).read())),
+    ('new idea with one independent source (A3)', 'A3 selftest-one-source-idea', lambda: synthetic_idea('selftest-one-source-idea', [IMPL_SRC])),
+    ('new idea whose two sources are both own runs (A3: own runs count once)', 'A3 selftest-own-runs-idea', lambda: synthetic_idea(
+        'selftest-own-runs-idea', ['sources/runs/exp-verifier-subtle.md', 'sources/runs/exp-verifier-one-vs-two.md'])),
     ('extractor quote not in the source', 'item 1: quote not found verbatim', lambda: (os.makedirs(F('extract/b999'), exist_ok=True),
         open(F('extract/b999/x.json'), 'w').write(json.dumps({'source': Q['source'], 'items': [{'kind': 'finding', 'text': 't', 'quote': 'words that are not in the record'}]}))), ('--batch', 'b999')),
 ]
@@ -87,21 +98,21 @@ GOOD = [
     ('statement wording with hedges and no number (R2/R4 withdrawn)', lambda: edit(EV, stmt(EV), 'Ingest can reach most outcomes an outside labeller wrote in advance, in one round.')),
     ('agent rewrites a line of the source it logs', lambda: (edit(IMPL, IMPL_LINE, IMPL_LINE + ' (unmeasured)'),
         logline(batch='b999', concept='planted-ground-truth', action='refine', why='t', source=IMPL_SRC, quote=IMPL_Q)), ('--agent',)),
-    ('new idea with two independent sources', lambda: open(F('concepts/selftest-two-source-idea.md'), 'w').write(open(F('concepts/remind-holder-of-stalled-work.md')).read())),
+    ('new idea with two independent sources', lambda: synthetic_idea('selftest-two-source-idea', [IMPL_SRC, Q['source']])),
     ('fix line with no quote', lambda: logline(batch='f-b999', concept=UNSIGNED, action='attach', why='t', source=Q['source'])),
 ]
 results, ok = [], True
 base, r = lint()
-if base: print('baseline not clean; fix the store first:', base[:3]); sys.exit(2)
-for name, want, f, *a in BAD:
-    f(); errs, _ = lint(*(a[0] if a else ()))
-    hit = any(want in e for e in errs); ok &= hit
-    results.append({'case': name, 'kind': 'bad', 'pass': hit, 'errors': errs[:2]})
+if base or r.returncode: print('baseline not clean; fix the store first:', base[:3], f'exit {r.returncode}', r.stderr.strip()[-800:]); sys.exit(2)
+for name, want, f, *a in BAD:  # a bad case passes only when lint exits 1 (its error exit, not a crash) with the expected ERROR
+    f(); errs, r = lint(*(a[0] if a else ()))
+    hit = any(want in e for e in errs) and r.returncode == 1; ok &= hit
+    results.append({'case': name, 'kind': 'bad', 'pass': hit, 'errors': errs[:2] + ([] if hit else [f'exit {r.returncode}', r.stderr.strip()[-800:]])})
     sh('git', 'checkout', '-q', '--', '.', cwd=T); sh('git', 'clean', '-qfd', '--', 'runs', 'extract', 'concepts', cwd=T)
 for name, f, *a in GOOD:
-    f(); errs, _ = lint(*(a[0] if a else ()))
-    good = not errs; ok &= good
-    results.append({'case': name, 'kind': 'good', 'pass': good, 'errors': errs[:2]})
+    f(); errs, r = lint(*(a[0] if a else ()))
+    good = not errs and r.returncode == 0; ok &= good  # a crash (nonzero exit, no ERROR line) fails the case
+    results.append({'case': name, 'kind': 'good', 'pass': good, 'errors': errs[:2] + ([] if good else [f'exit {r.returncode}', r.stderr.strip()[-800:]])})
     sh('git', 'checkout', '-q', '--', '.', cwd=T); sh('git', 'clean', '-qfd', '--', 'concepts', cwd=T)
 shutil.rmtree(T, ignore_errors=True)
 for x in results: print(('ok   ' if x['pass'] else 'FAIL ') + f"{x['kind']:4} {x['case']}" + ('' if x['pass'] else f"  {x['errors']}"))

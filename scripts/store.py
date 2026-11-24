@@ -61,9 +61,10 @@ def same_repo_old_note(path):
     old = 'notes/items/gh-' + m.group(1).replace('__', '-').lower().replace('_', '-').replace('.', '-') + '.md'
     return old if os.path.exists(os.path.join(NOTES, old)) else None
 
+OWN_RUNS = 'own runs'  # RUNS.md: all own runs together count as one independent source (studies of one system)
 def independent_sources(doc):
-    """Source paths with an older note and a study note of one repository counted once."""
-    return {same_repo_old_note(s) or s for s in doc.sources()}
+    """Source identities: an older note and a study note of one repository count once; every sources/runs/ record is 'own runs'."""
+    return {OWN_RUNS if s.startswith('sources/runs/') else (same_repo_old_note(s) or s) for s in doc.sources()}
 
 def note_text(path):
     p = P(path) if path.startswith('sources/') else os.path.join(NOTES, path)  # repo study notes live in the store

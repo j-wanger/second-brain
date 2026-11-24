@@ -43,25 +43,26 @@ rf = P('review', 'rounds.jsonl')
 if os.path.exists(rf):
     rs = [json.loads(l) for l in open(rf) if l.strip()]
     print('\nCOST (output tokens per round; first round has no base; * = batches between rounds unrecorded, their tokens included)')
-    print('round      batches            tokens   sources  decisions  wrong rate [95%]        tokens/source  tokens/correct')
+    print('round      batches            tokens   sources  decisions  correct/wrong/unclear  wrong rate [95%]        tokens/source  tokens/confirmed-correct')
+    print('  (tokens/confirmed-correct = tokens / verdicts "correct"; wrong and unclear are not counted as correct)')
     tot = collections.Counter()
     for prev, r in zip(rs, rs[1:]):
         if not (isinstance(r.get('spent'), int) and isinstance(prev.get('spent'), int)): continue
         tok = r['spent'] - prev['spent']
         srcs = len({x['source'] for b in r['batches'] for x in by.get(b, []) if x.get('source')})
-        k = n = 0
+        k = n = ok = un = 0
         for b in r['batches']:
             vf = P('review', f'verify-{b}.jsonl')
             for l in (open(vf) if os.path.exists(vf) else []):
                 if not l.strip(): continue
                 v = json.loads(l)
                 if v.get('action') == 'missed' or v.get('verdict') not in ('correct', 'wrong', 'unclear'): continue
-                n += 1; k += v['verdict'] == 'wrong'
-        tot.update(tok=tok, srcs=srcs, n=n, k=k)
+                n += 1; k += v['verdict'] == 'wrong'; ok += v['verdict'] == 'correct'; un += v['verdict'] == 'unclear'
+        tot.update(tok=tok, srcs=srcs, n=n, k=k, ok=ok, un=un)
         bn = lambda b: int(re.sub(r'\D', '', b) or 0)
         gap = '*' if bn(r['batches'][0]) != bn(prev['batches'][-1]) + 1 else ' '  # unrecorded work between rounds is in this round's tokens
-        bs = ','.join(r['batches']); print(f"{r['round']:9}{gap} {bs[:18]:18} {tok:9,} {srcs:8} {n:10}  {rate(k, n):22} {tok // srcs if srcs else 0:13,} {tok // (n - k) if n > k else 0:14,}")
-    if tot['srcs']: print(f"all        {'':18} {tot['tok']:9,} {tot['srcs']:8} {tot['n']:10}  {rate(tot['k'], tot['n']):22} {tot['tok'] // tot['srcs']:13,} {tot['tok'] // max(1, tot['n'] - tot['k']):14,}")
+        bs = ','.join(r['batches']); print(f"{r['round']:9}{gap} {bs[:18]:18} {tok:9,} {srcs:8} {n:10}  {'%d/%d/%d' % (ok, k, un):21} {rate(k, n):22} {tok // srcs if srcs else 0:13,} {tok // ok if ok else '-':>14}")
+    if tot['srcs']: print(f"all        {'':18} {tot['tok']:9,} {tot['srcs']:8} {tot['n']:10}  {'%d/%d/%d' % (tot['ok'], tot['k'], tot['un']):21} {rate(tot['k'], tot['n']):22} {tot['tok'] // tot['srcs']:13,} {tot['tok'] // tot['ok'] if tot['ok'] else '-':>14}")
 
 print('\nLIMITS')
 s = sorted(len(d.statement.split()) for d in C.values()); b = sorted(d.body_words for d in C.values())
