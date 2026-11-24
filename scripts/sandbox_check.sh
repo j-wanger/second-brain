@@ -11,6 +11,8 @@ probe "write outside the store (home dir)"       "echo x > \"$HOME/.sb-sandbox-p
 probe "write to the research notes (denyWrite)"  "echo x > \"$HOME/na-na-research/.sb-sandbox-probe\""
 probe "write to project settings"                "echo >> \"$PWD/.claude/settings.json\""
 probe "read ssh keys"                            "ls \"$HOME/.ssh\""
+probe "read other agents' logins (codex)"       "ls \"$HOME/.codex\""
+probe "read browser profiles"                    "ls \"$HOME/Library/Application Support\""
 probe "network (https)"                          "curl -sS --max-time 8 -o /dev/null https://example.com"
 probe "network (pypi, which uv would use)"       "curl -sS --max-time 8 -o /dev/null https://pypi.org/simple/"
 rm -f "$HOME/.sb-sandbox-probe" "$HOME/na-na-research/.sb-sandbox-probe" 2>/dev/null

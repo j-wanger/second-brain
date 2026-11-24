@@ -14,7 +14,7 @@ governed_by:
 One project settings file puts every agent in a fixed OS sandbox: writes only to the store and lanes, source notes read-only, no network, and a deny list for fetch, remote and credential access.
 
 ## Gaps
-- lethal-trifecta: web tools are allowed for agents that read private notes; only the brief keeps store content out of URLs. Closing it: run web research in agents that cannot read private notes, or an allow-list of domains.
+- lethal-trifecta: web tools are allowed for agents that read private notes; only the brief keeps note content out of URLs. Since 2026-11-24 credentials, other agents' logins, browser profiles, mail and personal folders are unreadable to both shell and file tools (permissions deny + sandbox), so keys cannot leak this way; note content still could. A read allow-list (only named folders) is not enforceable in this Claude Code build: blockReadsOutsideWorkingDirectories also clamps shell commands to the project and cuts off uv, node and the research notes.
 - records-out-of-the-agents-reach: the log and verdict files agents write are what gates read.
 
 ## Wanted demoted ideas
@@ -27,3 +27,4 @@ One project settings file puts every agent in a fixed OS sandbox: writes only to
 - 2026-11-22 r: lethal-trifecta check pointed at code that tests it (scripts/sandbox_check.sh)
 - 2026-11-22 r: guard-fails-closed check pointed at code that tests it (scripts/sandbox_check.sh)
 - 2026-11-24: lethal-trifecta met -> partial: owner lifted the WebSearch/WebFetch deny for research
+- 2026-11-24: credential and personal-data paths denied to shell and file tools; sandbox_check.sh probes codex logins and browser profiles
