@@ -1,5 +1,5 @@
 ---
-name: In 95 failed runs of six multi-agent systems, evidence against the error was usually present but no agent acted on it
+name: In 95 failed runs of six multi-agent systems, evidence against the error was usually present, and in 88% of those runs no agent acted on it
 kind: finding
 attached_to:
   - {to: separate-retrieval-from-use, as: evidence+}
@@ -11,3 +11,4 @@ In 95 failed runs of six multi-agent systems, faults entered early (median 0.18 
 
 ## History
 - 2026-11-24 b186: created from the multi-agent failure-trajectory study
+- 2026-11-24 f-b186: verifier b186: name keeps 'in 88% of those runs' instead of reading as never acted on; statement and attach unchanged
