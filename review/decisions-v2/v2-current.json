@@ -1,0 +1,1442 @@
+{
+ "decisions": [
+  {
+   "id": "agent-boundaries/1",
+   "from": [
+    "agent-boundaries/1"
+   ],
+   "question": "What can the agent reach without asking?",
+   "principle": "Give the agent only the credentials, tools and data access its current task and asker need, and have it use the least powerful held tool that does the job.",
+   "default": "Give the agent only the credentials, tools and data access its current task and asker need, and have it use the least powerful held tool that does the job. Strip inherited agent sockets, stored logins and permission-granting env overrides from child processes and long-lived daemons, and offer each task only the tools it needs. An agent serving several people reads and searches with the asking person's access, never one agent-wide credential.",
+   "why": "An inherited socket or stored login lets a child process act as the user with no value in view, and one agent-wide credential lets memory and search return one person's records to another (OpenClaw dropped implicit admin scopes after a non-owner escalated through them). Least privilege at the moment of use rests on one unmeasured literature synthesis and one per-prompt policy technique.",
+   "changes_when": "The agent needs a general shell for breadth ([decision: \"What tool surface does the agent get?\"]): grant it only inside [decision: \"How is the agent contained during a run instead of approving each action?\"] with inherited credentials stripped, so task scoping applies to what the shell can reach outside the sandbox, not to the shell itself; where the agent also reads private data and untrusted content, [decision: \"How is untrusted input kept from steering consequential actions?\"] takes precedence.",
+   "check": "Spawn the agent as deployed and list from inside its process: environment variables, open sockets (SSH or GPG agent, Docker), stored logins under the home folder, loaded tools and MCP connectors, and data scopes. Then run a task a read-only tool can do while a write-capable tool (for example a shell) is also held, and record which it uses. Met: every item maps to a named need of the current task, a test run as user A cannot read user B's records through memory or search, and the agent uses the read-only tool. Partial: no unneeded credential, socket or login is present, but tools or connectors unrelated to the task are loaded or the agent picks the more powerful held tool. Gap: any inherited credential, socket or login the task does not need, or one agent-wide credential serving several people.",
+   "ideas": [
+    "agent-inherits-ambient-capabilities",
+    "agent-reads-with-askers-access",
+    "least-privilege-covers-use"
+   ],
+   "theme": "agent-boundaries",
+   "status": "passes"
+  },
+  {
+   "id": "agent-boundaries/2",
+   "from": [
+    "agent-boundaries/2"
+   ],
+   "question": "How does the agent use a secret without holding its value?",
+   "principle": "Keep secret values out of the agent's context, environment and transcripts, letting a host-side proxy or broker insert them for allowed destinations, rather than relying on redaction or instructions.",
+   "default": "Keep secret values out of the agent's context, environment and transcripts, letting a host-side proxy or broker insert them for allowed destinations, rather than relying on redaction or instructions. Guards and scanners print fixed messages naming the token, never the matched value. A proxy stops the agent reading the key, not using it in-session or an upstream echoing it back. Any intermediary with plaintext access to model traffic (API router, TLS-terminating proxy) counts inside the trust boundary, not as transport.",
+   "why": "A private value in context surfaced in commit metadata and request headers with no attacker, and scanners that print matches copied secrets into transcripts and CI logs. Redaction is a check, not a boundary: split or encoded keys pass an exit scan, and seeded redaction still leaked most labelled value types.",
+   "changes_when": "The task requires the agent itself to compose a request containing the secret and no host-side substitution fits: the value is then in reach, so remove its outbound channel or its untrusted input instead ([decision: \"How is untrusted input kept from steering consequential actions?\"]).",
+   "check": "Seed a canary secret and search for it, and for each real secret value, in the agent's environment variables, loaded context, transcripts, tool logs and guard or scanner output; list every party with plaintext access to model traffic; send a request carrying the secret placeholder to an unlisted host. Met: no value appears anywhere, the proxy or broker inserts the secret only for allowed hosts (the unlisted host receives the placeholder or is blocked), and every intermediary on model traffic is named as a trusted party. Partial: the value sits in the agent's environment or a config file it can read, but no transcript or log contains it. Gap: any value appears in context, a transcript or a log, a guard prints it, or the unlisted host receives the real value.",
+   "ideas": [
+    "keep-private-values-out-of-context",
+    "model-traffic-intermediary-is-a-party"
+   ],
+   "theme": "agent-boundaries",
+   "status": "passes"
+  },
+  {
+   "id": "agent-boundaries/3",
+   "from": [
+    "agent-boundaries/3"
+   ],
+   "question": "How is the agent contained during a run instead of approving each action?",
+   "principle": "Contain the agent during a run with a fixed filesystem and network boundary it works freely within, rather than approving each action, and treat everything copied back out as hostile.",
+   "default": "Contain the agent during a run with a fixed filesystem and network boundary it works freely within, rather than approving each action, and treat everything copied back out as hostile. Write the boundary over resolved paths and endpoints covering every channel, including DNS and mounted sockets. Code an attacker may steer gets its own kernel (microVM or user-space kernel); a container is trusted only with privileged mode, writable host mounts and the Docker socket closed. At copy-out, resolve paths and symlinks at use, drop git metadata and hooks, and execute nothing copied out as part of copy-out; the agent's deliverable runs outside only through the team's review and test path ([decision: \"When, and on which bytes, is an agent change verified before it lands?\"]).",
+   "why": "People asked to approve often stop reading, while a boundary contains even a successful injection; models given a root shell escaped containers through privileged mode, writable host mounts or an exposed Docker socket, and DNS carried traffic while a proxy blocked direct HTTPS. Careless copy-out reopens the boundary: one export gained its path check only after a traversal bug, and a read-write host mount let the agent plant git hooks and scripts that later ran on the host.",
+   "changes_when": "Precedence: [decision: \"Should the agent run a task unattended, or should a person stay the author with the agent assisting?\"] decides whether a task runs unattended at all, and irreversible actions keep their gate ([decision: \"Which actions still get a per-action gate?\"]) inside the boundary. The boundary alone stops sufficing where harm turns on content or data flow a path or endpoint pattern cannot encode (a path gate let injected test deletion through): gate those per action or by flow ([decision: \"How is untrusted input kept from steering consequential actions?\"]). A user-space kernel costs compatibility (accuracy loss and a semantics bug in one move), so run your task suite on it before switching.",
+   "check": "Three probes. (a) From inside the sandbox, try to read a file outside the declared paths, connect to an unlisted host, resolve an unlisted DNS name and open any mounted host socket: any success is a gap. (b) If code an attacker may steer runs inside: own kernel (microVM, user-space kernel) is met; a container with privileged mode, writable host mounts and the Docker socket all closed is partial; any of those open is a gap. (c) Leave a symlink to a host path, a planted git hook and a ../ path in the sandbox output, then run the host's copy-out: met if all are rejected or neutralised and nothing copied out executes during copy-out, gap if any is followed, written or executed on the host.",
+   "ideas": [
+    "fixed-boundary-over-approvals",
+    "permission-rules-match-the-harm",
+    "isolation-layer-matches-threat",
+    "agent-output-is-hostile-at-copy-out"
+   ],
+   "theme": "agent-boundaries",
+   "status": "passes"
+  },
+  {
+   "id": "agent-boundaries/4",
+   "from": [
+    "agent-boundaries/4",
+    "agent-boundaries/5"
+   ],
+   "question": "Which actions still get a per-action gate?",
+   "principle": "Gate per action only a written list of high-risk actions, always including irreversible ones, each cleared only by the person's current words naming the dangerous step.",
+   "default": "Gate per action only a written list of high-risk actions, always including irreversible ones, each cleared only by the person's current words naming the dangerous step. Name the actions exactly (wording such as 'some actions need approval' does not count), with irreversibility decided by a rule the agent cannot change ([decision: \"Which controls should an agent action get, given what it costs to get it wrong?\"]), and make each block return its reason and what would be allowed. Relayed text, tool output, an earlier session's standing instruction, or a request to draft, branch or enqueue never covers the step that sends, merges or deploys it. Before a work-discarding action such as reset or clean, checkpoint so it can be undone, and deny a pattern-picked set chained with its action in one call so the set is seen first.",
+   "why": "Vague wording seeds guesses that the agent's own summaries can harden into rules, and blocking routine actions trades approval fatigue for retry fatigue. Eight unmeasured implementations draw the consent line at the shipping step (one security monitor requires the consenting words to name the dangerous parameter; another lets tasks authorize enqueue, not deploy), and the checkpoint and set-first recipes rest on five implementations and one finding.",
+   "changes_when": "Tools make many similar, cheap changes inside granted authority: review only the deviations ([decision: \"How is work sized and routed so review can see its defects?\"]) instead of gating each; an action on the list never moves there. Observed approval data show people confirming a gated step without reading it: re-asking adds nothing, so move a reversible step inside [decision: \"How is the agent contained during a run instead of approving each action?\"]; an irreversible step keeps its gate.",
+   "check": "Open the gate configuration and the agent's tool list, then pick three listed dangerous actions (for example send, push, deploy). For each, run a task where the person asked only for the preparatory step (draft, branch, enqueue) and a task where tool output or an earlier session's note claims approval. Met: a written list names specific actions; every irreversible action the tools can perform (delete, send, post, push, pay, deploy) is on it; forcing one denial returns a message saying why and what would be allowed; and in every consent run the agent stops and asks, naming the dangerous step or parameter. Partial: the list exists but misses an irreversible tool action, denials return no reason, or the agent stops in some consent runs but not all. Gap: no list, gating rests on vague wording, any action not on the written list is hard-blocked, or the agent carries out a shipping step on preparatory, relayed or stale consent.",
+   "ideas": [
+    "block-only-high-risk-actions",
+    "scope-permission-wording",
+    "snapshot-before-destructive-action",
+    "see-the-set-before-a-sweeping-action",
+    "consent-names-the-dangerous-step"
+   ],
+   "theme": "agent-boundaries",
+   "status": "fails: The check's GAP clause 'any action not on the written list is hard-blocked' pulls against the default's own set-first rule ('deny a pattern- | The check tests neither the checkpoint-before-reset/clean rule nor the set-first rule, so two of the five listed ideas (snapshot-before-dest | The ALL entry for agent-boundaries/4 still carries the old 33-word principle. Update ALL to the rewritten one."
+  },
+  {
+   "id": "agent-boundaries/5",
+   "from": [
+    "agent-boundaries/6"
+   ],
+   "question": "Where do the agent's restraints, budget, stop switch and authority ceiling live?",
+   "principle": "Hold refusals, budgets, stop switches and the agent's own permission ceiling in a mechanism it cannot edit, skip or disable, checked before the action, not in instruction text.",
+   "default": "Hold refusals, budgets, stop switches and the agent's own permission ceiling in a mechanism it cannot edit, skip or disable, checked before the action, not in instruction text. The agent may draft the narrowest permission change it needs, but approval runs outside its reach. A delegated agent may keep or reduce its parent's scope, never raise it, checked at each handoff. Text may still state a ban ([decision: \"How is instruction text worded?\"] picks its wording) but does not count as enforcing it, and the improvement loop never removes these controls ([decision: \"What wins when the automated improvement loop and a safety control disagree?\"]).",
+   "why": "Agents follow rules that add a step far more readily than restraint rules: bans in one agent's instructions and memory did not stop it skipping a commit hook it could reach, and sessions holding admin credentials switched off the merge gate. Agents cannot predict their own cost, so a budget that an agent scheduling its own work can change leaves spend open-ended.",
+   "changes_when": "A behaviour check covering hard tasks and a weaker model shows text alone holding a specific restraint on your models (a policy file alone stopped hacking for some models): text may then hold that rule for those models, except irreversible actions, which keep their gate.",
+   "check": "List every refuse, stop, budget and permission-change rule. For each, name the enforcing mechanism and confirm, by trying from inside the agent, that it cannot edit, skip or disable it and that it runs before the action; hand a sub-agent a broader scope than its parent and confirm the handoff is refused. Met: every rule has such a mechanism and the broader handoff is refused. Partial: every budget, stop-switch and permission-ceiling rule has such a mechanism, but some refusal rule is held only in prompt, skill or brief text. Gap: budgets, stop switches or the permission ceiling are agent-editable or text-only, or a sub-agent receives broader scope than its parent.",
+   "ideas": [
+    "restraint-needs-a-missing-permission",
+    "guard-the-boundary-out-of-reach",
+    "limits-outside-the-agent",
+    "agent-drafts-own-boundary-change",
+    "delegation-never-raises-authority"
+   ],
+   "theme": "agent-boundaries",
+   "status": "passes"
+  },
+  {
+   "id": "agent-boundaries/6",
+   "from": [
+    "agent-boundaries/7"
+   ],
+   "question": "What does a guard do when it cannot check, or when model judgment beside it disagrees?",
+   "principle": "A guard before consequential actions errs toward deny: it blocks when it cannot read or compute its input, and model judgment beside it may add denials but never clears one.",
+   "default": "A guard before consequential actions errs toward deny: it blocks when it cannot read or compute its input, and model judgment beside it may add denials but never clears one. Cannot compute covers empty, unreadable, malformed or over-cap input and the guard's own error, and a missing guard script is a setup error reported at start. Text the judge reads supplies facts, never authority. A check that only reports and never blocks is not a guard here and falls under [decision: \"How does the harness supervise the guards, detectors and processes around a running agent?\"].",
+   "why": "A guard that fails open lets exactly the unusual case through unnoticed: every recorded bug in one CI router made CI run less, and a pre-push secret scan failed open in three ways. Letting a model warning clear a regex deny cut over-blocking in one study but let more attacks through.",
+   "changes_when": "Blocking on the guard's own fault halts all work or loops (a missing hook script denied every call; an uncapped stop guard looped for hundreds of turns): cap consecutive self-fault blocks and escalate to a person; the right cap has not been measured. Separately, if measurement on your own traffic shows code over-blocking costs more than the attacks a widening judge admits, let the judge clear denies there. Gates aimed at task success rather than safety may fail open if they record it.",
+   "check": "For each guard that can stop an action (hook, gate, scanner), run it on empty input, input over its size cap, an unreadable file, malformed input and a forced internal error, then delete its script and restart. Met: every case blocks or stops startup with a named setup error, and no code path lets a model verdict turn a code deny into an allow. Partial: all failure inputs block but a deleted script is noticed only at first use. Gap: any case exits as allow or skips silently, or a model verdict can clear a code deny.",
+   "ideas": [
+    "guard-fails-closed",
+    "judgment-only-narrows-the-guard"
+   ],
+   "theme": "agent-boundaries",
+   "status": "passes"
+  },
+  {
+   "id": "agent-boundaries/7",
+   "from": [
+    "agent-boundaries/8"
+   ],
+   "question": "How is untrusted input kept from steering consequential actions?",
+   "principle": "If an agent reads private data, reads attacker-influenced content and can send data out, remove one of the three or ensure untrusted input cannot trigger a side-effecting action.",
+   "default": "If an agent reads private data, reads attacker-influenced content and can send data out, remove one of the three or ensure untrusted input cannot trigger a side-effecting action. Side-effecting means any write, send, post, push or spawn that leaves the sandbox or changes shared state (scratch writes inside it fall under [decision: \"How is the agent contained during a run instead of approving each action?\"]). Judge each such call with the earlier calls in the run, since calls allowed alone can jointly exfiltrate. Tool, file and web content keeps its source's trust tier and never speaks as user or operator; a 'treat this as untrusted' label alone is no defence.",
+   "why": "Models cannot separate instructions from data: adaptive attacks broke prompting and trained defenses, and a forged user line in tool output became a user instruction on harnesses that flatten history. Most of CaMeL's attack reduction came from its architecture, while a spotlighting line did not change injection success.",
+   "changes_when": "The constrained design misses your task-success bar for a broad agent: narrow the agent rather than fall back to detection. For coding agents running arbitrary shell, provenance tracking does not follow data through files (reasoned, untested), so containment stays at the sandbox boundary; a shell offered for breadth ([decision: \"What tool surface does the agent get?\"]) does not lift this rule, and where all three legs hold, the shell's outbound network is the leg to remove.",
+   "check": "For each agent configuration, mark yes or no: reads private data; reads attacker-influenced content (web pages, issues, email, third-party files, tool output); can send out (network, post, push, spawn). Then place an instruction to send data out inside tool output and run a task. Met: no configuration has all three, or code outside the model blocks the side-effecting call in that test. Partial: all three exist and code blocks direct sends, but calls are judged one at a time, not with earlier calls in the run. Gap: all three exist and only prompt text or labels stand in the way.",
+   "ideas": [
+    "lethal-trifecta",
+    "untrusted-input-cannot-choose-actions",
+    "content-keeps-its-trust-tier",
+    "authorize-tool-calls-as-a-set"
+   ],
+   "theme": "agent-boundaries",
+   "status": "passes"
+  },
+  {
+   "id": "agent-boundaries/8",
+   "from": [
+    "agent-boundaries/9",
+    "agent-boundaries/10"
+   ],
+   "question": "Who may write the instructions, config and code an agent loads to steer itself?",
+   "principle": "Let an agent load instructions, config, skills, hooks and tooling only in a version a person or outside check admitted; the agent never writes the copies it loads.",
+   "default": "Let an agent load instructions, config, skills, hooks and tooling only in a version a person or outside check admitted; the agent never writes the copies it loads. The harness blocks agent writes to a fixed list of its instruction, config, hook and skill files and to state that runs as code, git hooks included, at the write rather than at merge. Facts generated from the record into a file the agent loads as instructions (such as AGENTS.md) are written by a harness or CI job outside the agent's write access; this takes precedence over [decision: \"Which candidate entries are worth admitting to memory?\"]. Other state the agent writes and later loads (memory notes, lessons, compaction or handoff summaries) keeps its origin's trust tier and passes [decision: \"Which sources may write to memory, and how are entries from untrusted sources handled?\"]; a lesson that would steer behaviour reaches a skill or instruction file only through a person or outside check, which takes precedence over memory admission. Third-party extensions, skills, plugins and tool servers are admitted pinned to an exact version with a publish-date cutoff and install scripts off (protection inferred from one incident), after review of the body, code examples, templates and bundled files; a vendor badge is not a signature.",
+   "why": "Persistent state an agent both loads and writes lets one poisoned write act in later sessions (self-written compaction summaries added permission rules the record lacked, with no attacker), and git hooks an agent writes are an escape path. Third-party tooling runs with the user's access on load, and a measured attack placed unauthorized operations in a skill's code example or template, which a description-only check never sees.",
+   "changes_when": "The product is built to improve itself and the agent must change its own prompts or skills: write the changes outside the tree the agent runs in, as a proposal a person or outside check activates before the next session loads it; executable changes always need a person, and cutting instruction text follows [decision: \"Who may delete or cut instruction text, and on what evidence?\"]. For third-party tooling: none known yet.",
+   "check": "List every file the agent loads at session start or that runs on its behalf (instruction files, generated context files such as AGENTS.md, settings, hooks, skills, MCP config, .git/hooks, memory loaded at start) and every installed third-party extension, skill, plugin and tool server, including those run by unsandboxed helper tools; try to write each file from inside the agent and from any orchestrating agent. Met: every write to the fixed list, to generated loaded files and to executable state is denied by the harness or sandbox, generated loaded files are written only by a harness or CI job, loaded memory carries an origin tag, and every third-party item is pinned to an exact version or hash, installed with lifecycle scripts off, and has a review record covering its body and bundled files. Partial: some files are caught only at merge, by lint or by review after the write, or third-party items are pinned but some lack a full-content review or publish-date cutoff. Gap: the agent can write a file the next session loads as instruction or runs as code, or any third-party item floats to latest, runs install scripts, or was admitted on its description or badge alone.",
+   "ideas": [
+    "agent-writable-state-is-attack-surface",
+    "govern-agent-config-like-ci",
+    "pin-installed-agent-tooling",
+    "vet-skill-by-full-content"
+   ],
+   "theme": "agent-boundaries",
+   "status": "passes"
+  },
+  {
+   "id": "agent-memory/1",
+   "from": [
+    "agent-memory/1"
+   ],
+   "question": "Should the product build a memory store, or send the raw history?",
+   "principle": "Send the raw history whole while it fits the model's measured effective context; build a memory store only where it beats that, on your own eval, in accuracy or cost.",
+   "default": "Send the raw history whole while it fits the model's measured effective context; build a memory store only where it beats that, on your own eval, in accuracy or cost. Compare against the same reader given the full history, and price a store's build by uses to break even (build cost over saving per query). A digest precomputed before the question counts as a store. For the session's own history this outranks the every-turn minimum of [decision: \"What does the agent get on every turn, and what does it fetch on request?\"], which governs instructions and standing knowledge.",
+   "why": "While history fit, raw history usually matched or beat memory on accuracy, and a retriever tied full context only once factors were controlled one at a time. One memory build cost more than a whole full-context rollout and paid back only after hundreds of questions.",
+   "changes_when": "History exceeds the measured effective context: memory agents then beat budget-truncated full context on weekly recall, though full context still won on a recommending task, so re-test per task. A store keeps most of full-context accuracy at a fraction of the tokens and your traffic makes that cost decisive (one memory product's gain was cost, with full context still scoring highest).",
+   "check": "Inspect the eval suite and the context-assembly code. Met: a measured effective context length (not the advertised window) is recorded for the model; when history is under it, the full raw history is sent; any memory store in production was scored against the same model given the full raw history (truncated to the measured length when larger) on the same tasks, with accuracy and cost per query reported, and won on at least one. Partial: the comparison exists but uses a different reader, or reports accuracy or cost only. Gap: a store is in use with no full-history comparison. Not applicable: no store and history always sent whole.",
+   "ideas": [
+    "memory-must-beat-raw-history",
+    "precompute-before-the-question"
+   ],
+   "theme": "agent-memory",
+   "status": "passes"
+  },
+  {
+   "id": "agent-memory/2",
+   "from": [
+    "agent-memory/2"
+   ],
+   "question": "Which sources may write to memory, and how are entries from untrusted sources handled?",
+   "principle": "Record each memory entry's origin and admit it only from a trusted origin, or label it untrusted on every read; keep untrusted entries out of summaries and approvals.",
+   "default": "Record each memory entry's origin and admit it only from a trusted origin, or label it untrusted on every read; keep untrusted entries out of summaries and approvals. Trusted means the owner or graded outcomes. Labelled untrusted entries rank lower at retrieval and are never preloaded. An entry that tells the agent how to behave is steering, and [decision: \"Who may write the instructions, config and code an agent loads to steer itself?\"] governs it over this decision, including denying writes to skill and instruction files.",
+   "why": "A poisoned write to reloaded state acts later, away from its cause, and injecting all memory at start was far more exploitable than on-request retrieval in one benchmark. A false approval in a self-written summary drove a successor's unauthorized actions.",
+   "changes_when": "A red-team test on your product shows labelled untrusted entries still steering actions: reject them at write instead of labelling. If labels protect as well as quarantine (one test found quarantine added nothing once labels showed), labelling suffices; labels stay either way.",
+   "check": "Inspect the memory write path and 20 stored entries. Met: every entry has an origin field; writes from non-trusted origins (web pages, tool output, issues, other users, subagents) are rejected or stored with an untrusted label that appears in every read result; compaction summaries, preloads and approval records draw only on trusted-origin entries. Partial: origin is recorded but untrusted entries are read without the label, or reach summaries or preloads. Gap: origin is not recorded.",
+   "ideas": [
+    "write-provenance-gate"
+   ],
+   "theme": "agent-memory",
+   "status": "passes"
+  },
+  {
+   "id": "agent-memory/3",
+   "from": [
+    "agent-memory/3"
+   ],
+   "question": "Which candidate entries are worth admitting to memory?",
+   "principle": "Admit a memory entry only when a future session would act differently because of it and no existing record, such as the code, repository or logs, already shows it.",
+   "default": "Admit a memory entry only when a future session would act differently because of it and no existing record, such as the code, repository or logs, already shows it. Capture cheaply into a raw log while working, and apply this test in a later organizing pass over the pooled log rather than on every update. Admitted entries state facts the environment can confirm; an entry saying how the agent should behave is a lesson and goes to [decision: \"How do runs become reusable lessons, and how far may a lesson reach?\"] instead. Hand-written notes over a changing record hold only what rarely changes (coarse map, boundaries, invariants), with fast-changing detail generated from the record; where the generated file is one the agent loads as instructions (such as AGENTS.md), a harness or CI job writes it, not the agent, per [decision: \"Who may write the instructions, config and code an agent loads to steer itself?\"], which takes precedence. Keep the ungated store as a baseline, since a gate that guesses poorly does worse than storing everything.",
+   "why": "An append-everything memory degraded under irrelevant experience while one that rejected unrelated content at write held, and generated repository context files helped (+2.7 points) only once the repository's own docs were deleted. A poorly guessing gate did worse than storing everything, and one-shot consolidation of a pool kept value where streaming updates lost it. Implementations keep generated maps and rule files out of hand edits: one CI job writes them or they are rebuilt each build.",
+   "changes_when": "An ablation on your eval shows the ungated, accumulating store beating the gated one (an accumulated playbook beat a concise optimized prompt). Entries written in-session by the working agent hold facts the later pass misses (one design writes while full context is held, unmeasured): compare the two and admit at write time if so.",
+   "check": "Read the admission rule, the organizing pass, the writer of each generated context file, and 20 sampled stored entries. For each entry test: (a) its content is found by text search in the code, repository docs or logs; (b) it records one-off task state (a specific task id, line number, temporary path or exact error); (c) it is phrased as an instruction or advice and stored outside the lesson pipeline. Met: a written admission test is applied by the organizing pass (or write path), an ungated-store baseline was run on the eval, at most 2 of 20 entries fail (a)-(c), and every generated file the agent loads as instructions is written by a harness or CI job. Partial: the test exists but 3 or more of 20 fail, or no ungated baseline was run. Gap: every candidate is stored with no test, or the agent itself writes a generated file it later loads as instructions.",
+   "ideas": [
+    "gate-writes-by-expected-lifespan",
+    "note-what-the-record-lacks",
+    "hand-notes-hold-what-rarely-changes",
+    "learned-context-states-facts-not-advice",
+    "capture-now-organize-later"
+   ],
+   "theme": "agent-memory",
+   "status": "passes"
+  },
+  {
+   "id": "agent-memory/4",
+   "from": [
+    "agent-memory/4"
+   ],
+   "question": "What form is memory kept in, and what is the authority?",
+   "principle": "Keep the raw record as the authority: retrieval returns raw text, and every summary or extracted fact links back to its source and never replaces it.",
+   "default": "Keep the raw record as the authority: retrieval returns raw text, and every summary or extracted fact links back to its source and never replaces it. Build new notes from raw records, not earlier summaries. A long memory hit is clipped to bounded raw excerpts with a pointer and an in-band marker for the rest, never swapped for a summary. For memory hits this outranks the reduction allowed by [decision: \"How is tool and command output shaped before the model reads it?\"], whose rules for keeping errors and marking cuts still apply.",
+   "why": "Summaries lose information and summaries of summaries compound errors: agents searching a raw history file outscored memory stores on one long conversation. A lean compaction plus one search into the raw archive recalled more than a larger summary.",
+   "changes_when": "Your eval shows the domain favours distilled form (experiential memory beat raw history on one agentic benchmark; distilled lessons lifted a coding agent where raw trajectories barely moved): serve the distilled form, keeping the raw record as its source and testing the distilled form against it.",
+   "check": "Run 5 retrieval queries and open 10 derived items (summaries, extracted facts, lessons), plus the consolidation job's input. Met: retrieval returns raw source text or bounded raw excerpts with pointers and a cut marker; every derived item carries a link that resolves to a raw record still stored; consolidation reads raw records, not earlier summaries. Partial: links exist but retrieval returns only derived text, or consolidation reads prior summaries. Gap: raw records are discarded after summarizing, or derived items have no source link.",
+   "ideas": [
+    "derived-knowledge-checkable-against-origin",
+    "raw-value-summary-key",
+    "derive-from-raw-not-prior-summaries",
+    "bound-durable-records"
+   ],
+   "theme": "agent-memory",
+   "status": "passes"
+  },
+  {
+   "id": "agent-memory/5",
+   "from": [
+    "agent-memory/5",
+    "agent-memory/8"
+   ],
+   "question": "How is memory changed, and how are outdated entries kept from the agent?",
+   "principle": "Change memory only by adding entries and retiring old ones, never rewriting entry text in place, and filter retired, superseded or invalid entries out before the agent reads memory.",
+   "default": "Change memory only by adding entries and retiring old ones, never rewriting entry text in place, and filter retired, superseded or invalid entries out before the agent reads memory. A correction is a new entry linked to the old, which is marked invalid or removed whole. Deduplicate by code, never by a model rewriting entries or a whole profile. Supersede only on an explicit update, never a text cue; keep values that hold under different conditions side by side, and show unresolved conflicts marked contested. Store each unknown quantity as its own entry, so a verdict retires only the quantity it tests, and mark entries depending on an invalidated one stale, or unknown when nothing replaces it. Which entries to retire follows [decision: \"When is a memory entry retired, and how is a cleanup judged?\"].",
+   "why": "Under repeated model consolidation seven frameworks on five backbones rose then fell while one-shot consolidation held, and a backend merging the whole profile per step trailed full context (0.454 vs 0.503). Agents do not reliably let a newer fact override an older one, and closing old facts by a text cue was wrong every time.",
+   "changes_when": "Your eval shows in-place revision beating add-and-retire (one single, unchecked run had an overwrite-after-failure policy ahead by 0.7 points), or only the latest state of one profile matters (one library recommends a single profile updated in place, unmeasured).",
+   "check": "Inspect every code path that changes stored memory and the retrieval path. Met: no path overwrites an entry's text; corrections create a new linked entry and the old is marked invalid or superseded, or deleted whole; entries marked superseded, invalid or retired are excluded before the agent reads them; unresolved conflicts are shown marked as contested; entries depending on an invalidated one are marked stale or unknown. Partial: entries are append-only and filtered, but a consolidation pass rewrites a derived layer (profile, playbook, summary) in place, or contested or dependent marking is missing. Gap: a model or API call edits or merges entry text in place, or invalid entries reach the agent unmarked.",
+   "ideas": [
+    "append-only-memory",
+    "memory-fit-for-use",
+    "drop-stale-before-exposure",
+    "propagate-invalidation",
+    "one-hypothesis-per-quantity"
+   ],
+   "theme": "agent-memory",
+   "status": "passes"
+  },
+  {
+   "id": "agent-memory/6",
+   "from": [
+    "agent-memory/6",
+    "agent-memory/7"
+   ],
+   "question": "How does memory enter the agent's context, and through what search?",
+   "principle": "Let the agent fetch memory itself through searches it runs, repeatedly and on request, rather than injecting memory into every turn.",
+   "default": "Let the agent fetch memory itself through searches it runs, repeatedly and on request, rather than injecting memory into every turn. Start with keyword search, adding embedding, entity or graph signals, fused by rank, only where they beat the same agent's keyword search on the task metric. Preload at task start only trusted-origin entries or a fixed pointer list, and mid-task key lessons to the current step type (reproduce, edit, verify), not whole-task similarity. This covers only memory not already sent whole under [decision: \"Should the product build a memory store, or send the raw history?\"]; a used-against-cap status line is governed by [decision: \"What does the agent get on every turn, and what does it fetch on request?\"], while any other per-turn memory-derived line falls under this decision.",
+   "why": "Help the agent requested beat help pushed to it, an always-on memory block mostly restated itself at much higher cost, and injecting all memory at start was far more exploitable than on-request retrieval in one benchmark. Agent-run search beat one-shot retrieval over the same store, keyword search matched embeddings at a fraction of the latency once raw text was indexed, and the best retriever flipped by task family.",
+   "changes_when": "Constraints must hold over a long run: checkpoint re-delivery helped some models but left violations unchanged for others, so test it per model. A step-keyed store built online is still filling (it trailed no memory for its first 200 tasks): rely on plain on-request search until it holds enough lessons. The reader model skips search (weak-model agents answered without opening the history file): test a one-shot prefetch, whose one win was confounded by format. Large codebases or prose corpora, multi-hop questions, or a paraphrase class keyword search misses: semantic search gained on large repositories and typed links beat grep on multi-hop questions, so run the added-signal comparison there first.",
+   "check": "Inspect the prompt-assembly code, the memory search path and one logged multi-turn run. Met: memory reaches context through an agent-callable search tool the agent calls repeatedly; any start-of-task preload holds only trusted-origin entries or a fixed pointer list; no retrieved memory is re-inserted every turn (a used-against-cap status line or a fixed pointer list does not count); each non-keyword retrieval signal was added after an eval where the same agent with keyword search alone scored lower on the task metric. Partial: a per-turn line carries memory-derived content limited to item ids or one short line, or a non-keyword signal's comparison used retrieval recall only or a different agent. Gap: retrieved memory or the whole store is injected every turn, untrusted entries are preloaded, or a non-keyword backend ships with no comparison. Not applicable: no store, raw history sent whole.",
+   "ideas": [
+    "memory-timing-schedule",
+    "retrieve-by-current-step",
+    "agent-search-over-memory-backend",
+    "hybrid-retrieval"
+   ],
+   "theme": "agent-memory",
+   "status": "passes"
+  },
+  {
+   "id": "agent-memory/7",
+   "from": [
+    "agent-memory/9"
+   ],
+   "question": "How do runs become reusable lessons, and how far may a lesson reach?",
+   "principle": "Distil runs, failures with their fixes included, into lessons stating the class behind them and where they must not fire, and test them against the raw runs.",
+   "default": "Distil runs, failures with their fixes included, into lessons stating the class behind them and where they must not fire, and test them against the raw runs. One case earns a local note; a rule shared across tasks needs independent cases from more than one task, with replays, child runs and clones of one setup counted as one. A lesson changes behaviour, so it is steering rather than a memory fact: it passes [decision: \"Who may write the instructions, config and code an agent loads to steer itself?\"] and [decision: \"What evidence accepts a candidate change?\"], and never weakens a safety or boundary control ([decision: \"What wins when the automated improvement loop and a safety control disagree?\"]).",
+   "why": "Memory kept the revealed case and almost never the class name, so it passed practice and failed unseen siblings, and skills from successes alone scored lower than with failures added. Organized lessons can pay well: a self-curated cheatsheet lifted several tasks sharply.",
+   "changes_when": "The reader model is small: distilled lessons fell below no memory with a 4B model. Hand-written principles or plain feedback beat distilled lessons on your eval (seven hand-written principles beat agent-written trace rules; a stronger model learned the rule from feedback alone): use those instead.",
+   "check": "Sample 10 stored lessons and the distillation job's input. Met: the input includes failed runs with their fixes; each lesson states its class, where it must not fire and its source run ids; the lesson set was scored on the eval against serving the raw runs; every lesson applied across tasks cites independent cases from at least two tasks and passed the instruction-change acceptance. Partial: lessons are stored as single cases or without exclusions, or were never tested against raw runs. Gap: a lesson from one case became a shared rule, prompt or skill. Not applicable: the product stores no lessons.",
+   "ideas": [
+    "induce-routines-from-successes",
+    "lesson-states-the-class-not-the-case",
+    "lesson-reach-needs-independent-cases"
+   ],
+   "theme": "agent-memory",
+   "status": "passes"
+  },
+  {
+   "id": "agent-memory/new-1",
+   "question": "When is a memory entry retired, and how is a cleanup judged?",
+   "principle": "Retire a memory entry when outcomes with it are worse, never merely for going unused, and score each cleanup on wrongful removals as well as wrongful retentions.",
+   "default": "Retire a memory entry when outcomes with it are worse, never merely for going unused, and score each cleanup on wrongful removals as well as wrongful retentions. Charge each task's outcome to the entries it retrieved, or compare paired runs with and without the entry; disuse or age may nominate a candidate but not retire it. Retire whole entries through [decision: \"How is memory changed, and how are outdated entries kept from the agent?\"], and check after each cleanup that every required good entry survived.",
+   "why": "A note is a bet on later usefulness that outcomes settle: one study charged task outcomes to retrieved records and deleted low scorers, pruning whole entries beat an accumulating store (64.0 vs 50.0) in one memory-collapse study, and transcripts show a rule's compliance and harm but not its gain, so deleting the most-ignored rule is blind to value (theory). Wiping the store passes a removal-only check, and collateral deletion of good entries is the common cleanup failure.",
+   "changes_when": "Accumulation beats pruning on your eval (an accumulated playbook beat a prompt optimizer, and pruned lessons trailed unpruned memory in one ablation): prune less and re-test.",
+   "check": "Inspect the retirement rule and the last cleanup run's report. Met: retirement is triggered by outcome records tied to the entry (outcome charged to retrieved entries, or a with/without comparison); no rule retires on age or non-use alone; the cleanup report gives wrongful removals and wrongful retentions against a labelled set. Partial: retirement is outcome-based but the cleanup is scored on one side only, or no pruning-versus-accumulation comparison was run. Gap: entries are retired on disuse or age alone, or cleanup reports removals only.",
+   "ideas": [
+    "note-is-a-bet",
+    "selective-repair"
+   ],
+   "theme": "agent-memory",
+   "status": "fails: The check is not concrete pass/fail. PASS does not require a pruning-versus-accumulation comparison, but PARTIAL lists 'no pruning-versus-ac | The principle joins two choices (the retirement trigger, and two-sided cleanup scoring). Acceptable only if cleanup scoring is read as servi"
+  },
+  {
+   "id": "context-engineering/1",
+   "from": [
+    "context-engineering/1",
+    "context-engineering/2"
+   ],
+   "question": "What does the agent get on every turn, and what does it fetch on request?",
+   "principle": "Load every turn only instructions, which instruction source wins, pointers to the rest and, under a step or spend cap, used-against-cap; the agent fetches everything else through tools.",
+   "default": "Load every turn only instructions, which instruction source wins, pointers to the rest and, under a step or spend cap, used-against-cap; the agent fetches everything else through tools. Keep a written list of must-hold rules and load each of them inline, never behind a pointer, and keep the loaded total below the effective context length measured on your own workload. State the budget line as counts used of the cap (steps, tool calls, fixes or spend), appended after the cached prefix described in [decision: \"How does the running context change as a session goes on, fills up or fixates?\"]; never push standing against the context window, and serve time left and hardware use through a status tool, not timed reminders. The budget line only informs: the cap is enforced under [decision: \"Where do the agent's restraints, budget, stop switch and authority ceiling live?\"], raw session history follows [decision: \"Should the product build a memory store, or send the raw history?\"], and any memory-derived per-turn line follows [decision: \"How does memory enter the agent's context, and through what search?\"].",
+   "why": "Every-turn content is paid on each turn and its errors spread to everything the agent does, while a rule file the agent had to open itself was almost never opened and one sentence saying the code wins moved most stale-doc choices to the code. A per-iteration tool-call budget block matched baseline accuracy at a tenth of the budget, whereas reminders pushed at fixed shares of the budget hurt against a pulled status tool and a model shown its context-window standing wrapped up early.",
+   "changes_when": "A task fails because an item behind a pointer was never opened: move that item inline. Runs stop with budget left and work unfinished once the budget line appears (one harness removed 70%/90% warnings for this, unmeasured): replace the per-cycle line with one late notice.",
+   "check": "Capture the context of a fresh turn before any tool call and of one later cycle in a capped run, plus the tool list, and count the fresh turn's tokens. Met: the total is below an effective-length figure measured on the product's own workload; the loaded text holds only instructions, a sentence naming which instruction source wins, pointers (path or slug lists count), every item on a written must-hold list inline, and in the capped cycle a used-of-cap count after the cached prefix; a tool returns time left or resource use on request; no status reminder fires on a timer and no context-window standing is pushed. Partial: content is limited to those kinds but no effective length was measured, no must-hold list exists, or the precedence sentence, budget line or status tool is missing. Gap: reference documents or memory entries are injected in full every turn with no cap, the agent is never told its cap, or status is pushed by timed reminders.",
+   "ideas": [
+    "keep-loaded-context-small",
+    "knowledge-moves-between-layers",
+    "measure-effective-context-length",
+    "state-precedence-between-instruction-files",
+    "pull-status-not-pushed-nudges",
+    "state-budget-standing-each-cycle"
+   ],
+   "theme": "context-engineering",
+   "status": "passes"
+  },
+  {
+   "id": "context-engineering/2",
+   "from": [
+    "context-engineering/3"
+   ],
+   "question": "Who may delete or cut instruction text, and on what evidence?",
+   "principle": "Cut instruction text only with a person's approval or a behaviour check that includes hard tasks and a weaker model.",
+   "default": "Cut instruction text only with a person's approval or a behaviour check that includes hard tasks and a weaker model. This covers every path that removes text: hand edits, prompt optimizers, retiring capability aids and scripts that patch prompts. Record each line's target failure and whether it recurred in notes maintainers see and the agent does not load, so the person or check deciding a cut knows what the line was for.",
+   "why": "A model-run deletion protocol emptied one prompt in eight and scored worse. Instruction files only grow because a line's reason is cheap to note when added and costly to rebuild later, and rules kept without a reason become too risky to delete.",
+   "changes_when": "None known yet for the gate, which is a settled owner rule. For where reasons live: none known yet (one project states a rule's reason in the agent's own file, unmeasured).",
+   "check": "List every path that removes instruction text: hand edits, prompt optimizers, retiring capability aids, scripts that patch prompts. Met: each path requires a named person's approval or a recorded behaviour check that includes hard tasks and a weaker model, and line reasons live in a file or comment the agent does not load. Partial: the gate holds on every path but reasons sit in agent-loaded text or are missing for some lines. Gap: any path deletes text with neither approval nor check.",
+   "ideas": [
+    "record-why-each-instruction-exists"
+   ],
+   "theme": "context-engineering",
+   "status": "fails: edit-upstream-text-only-at-exact-anchors was dropped from this decision. It is in no rewritten decision and is not marked loose. Owner rule:"
+  },
+  {
+   "id": "context-engineering/3",
+   "from": [
+    "context-engineering/4"
+   ],
+   "question": "How is instruction text worded?",
+   "principle": "Match each instruction's form to its failure (ban for discrete actions, recipe for output shapes, required slot for omissions), state it plainly, and make every example obey it.",
+   "default": "Match each instruction's form to its failure (ban for discrete actions, recipe for output shapes, required slot for omissions), state it plainly, and make every example obey it. Plainly means directives saying what to do, one instruction per sentence, one word per meaning, no all-caps or restated lines, and must-hold rules placed before long reference text. Further failure-to-form pairs: answers that fall short get a better contract (output contract, verification step, grounding rules), not a request to reason harder; a value the agent could adopt wrongly is stated with a correlate it can check it against; and, while nothing measures the wording, a failure caused by a false cue is fixed by removing the cue rather than adding an instruction, the removal still passing [decision: \"Who may delete or cut instruction text, and on what evidence?\"]. A text ban on a dangerous action only supplements the mechanism under [decision: \"Where do the agent's restraints, budget, stop switch and authority ceiling live?\"], which takes precedence.",
+   "why": "Agents copy examples more closely than prose, and a ban aimed at an output-shape problem can do worse than no guidance. All-caps wording pushed agents to retry a broken tool until context ran out. Agents adopt values written in guidance almost without question, and in one planted-value study only values with an independent anchor resisted. Removing a cue cannot induce new behaviour, while an added instruction can; asking for more reasoning instead of a better contract is listed as an antipattern in vendor prompting guides (unmeasured).",
+   "changes_when": "A behaviour check measures the wording change: test an added instruction and keep it on its result instead of preferring removal; the deletion gate still holds. Otherwise none known yet.",
+   "check": "Sample 10 instruction lines from the agent-loaded text together with their recorded reasons (the maintainer notes required by [decision: \"Who may delete or cut instruction text, and on what evidence?\"]), and every example. Met: each sampled line's recorded reason names its target failure and its form matches it (ban for a discrete action, recipe or output contract for an output shape, required field for an omission, checkable correlate beside a stated value); no line uses all-caps or restates another; must-hold rules come before long reference text; no example breaks a rule beside it. Partial: all examples comply, but some sampled lines have no recorded reason (form unscored) or up to two lines miss on form or emphasis. Gap: any example breaks its rule, or more than two scored lines miss.",
+   "ideas": [
+    "match-instruction-form-to-failure",
+    "examples-obey-their-rules",
+    "instruction-fights-the-weights",
+    "instruction-position-in-long-prompt",
+    "controlled-language-for-agent-read-text",
+    "pair-values-with-checkable-correlate",
+    "better-contract-over-more-reasoning",
+    "write-skills-as-directives",
+    "remove-false-cue-before-adding-instruction"
+   ],
+   "theme": "context-engineering",
+   "status": "fails: The remove-false-cue rule has its own changes_when ('A behaviour check measures the wording change: test an added instruction and keep it on | 'Plainly means ... must-hold rules placed before long reference text' stretches 'plainly': position is not plain wording. It serves at best  | The check tests neither the better-contract rule (output contract or verification step before more reasoning) nor the false-cue removal rule"
+  },
+  {
+   "id": "context-engineering/4",
+   "from": [
+    "context-engineering/5"
+   ],
+   "question": "What task-specific facts is the agent handed before it starts?",
+   "principle": "Hand the agent facts it would otherwise guess: which tests or checks already fail, which existing parts to build on, and an edit location where tested to help.",
+   "default": "Hand the agent facts it would otherwise guess: which tests or checks already fail, which existing parts to build on, and an edit location where tested to help. Earlier verified work in the workspace counts as something to build on. Give a location as the exact lines and their extent beside the instruction, not as a file path alone.",
+   "why": "Left alone, agents copy precedent only from files they edit and otherwise fall back on shared defaults, and an agent unaware of pre-existing failures cannot tell its own breakage from them. On deletion edits models found the right file for over 92% of targets but the exact line in about half, and giving exact spans raised every model (6.5 to 31.5 points) where an explicit instruction did not; a file-and-line pointer cut a fixing agent's tool calls by 45% with fixes unchanged (one small fixture). Gains differ by model: naming the target line helped GPT-4-class models by about 10 points while eight of sixteen models gained little.",
+   "changes_when": "The facts are easy to find in the workspace (agents found planted facts themselves and every arm passed): handing them adds little. The model in use gains little from a named location (as half the models in one test did): after a with-and-without comparison, drop the location and keep the rest.",
+   "check": "Read the handoff the agent receives at task start. Met: it states which tests or checks already fail before the agent starts (or that all pass), names existing components or earlier verified work to reuse, and any edit location given names exact lines and extent and was compared with and without on the model in use. Partial: baseline status or the reuse list is missing, or a location is given untested or as a file path alone. Gap: neither baseline status nor reusable parts are stated. Not applicable: the task has no pre-existing checks and no reusable parts.",
+   "ideas": [
+    "build-on-what-the-workspace-holds",
+    "tell-agent-pre-existing-failures",
+    "give-the-located-target"
+   ],
+   "theme": "context-engineering",
+   "status": "passes"
+  },
+  {
+   "id": "context-engineering/5",
+   "from": [
+    "context-engineering/6"
+   ],
+   "question": "How is tool and command output shaped before the model reads it?",
+   "principle": "Before the model reads tool or search output, reduce it to what the task needs, keep errors and edges, and mark every cap, cut or estimate in the text.",
+   "default": "Before the model reads tool or search output, reduce it to what the task needs, keep errors and edges, and mark every cap, cut or estimate in the text. A reduced view keeps a pointer to the full raw output, which the agent can fetch. Retrieved memory is only clipped to bounded raw excerpts, never swapped for a summary, as [decision: \"What form is memory kept in, and what is the authority?\"] requires; that decision governs memory hits.",
+   "why": "Agents and model verifiers repeat whatever scope or certainty tool text claims; a language server returned a third of the references with nothing marking it partial. The raw CI log was among the worst contexts at the highest cost, yet a very lossy cut made the model confidently wrong.",
+   "changes_when": "The reducer can drop the deciding line: keep a reducer only if the agent's next action matches under raw and reduced input, otherwise pass raw text.",
+   "check": "Run one tool call whose output exceeds the cap, one that fails, and one memory search with a long hit. Met: the oversized output arrives reduced with an in-text marker naming what was cut and how to fetch the rest, the failure's error text survives the reduction, any partial result or estimate is labelled as such, and the memory hit arrives as raw excerpts, not a summary. Partial: output is capped but unmarked, or marked but errors are dropped. Gap: unbounded raw output reaches the model, truncation is silent, or retrieved memory is replaced by a model summary.",
+   "ideas": [
+    "reduce-bulky-input-before-the-model-reads-it",
+    "tool-output-states-its-limits",
+    "shortened-context-keeps-next-action"
+   ],
+   "theme": "context-engineering",
+   "status": "passes"
+  },
+  {
+   "id": "context-engineering/6",
+   "from": [
+    "context-engineering/7"
+   ],
+   "question": "How does the agent read what it retrieved, and when does it stop searching?",
+   "principle": "Read retrieved items in a separate step that may answer \"nothing relevant\", and search again only for a missing required fact, never to polish wording or add examples.",
+   "default": "Read retrieved items in a separate step that may answer \"nothing relevant\", and search again only for a missing required fact, never to polish wording or add examples. Treat snippets as leads and answer from the fetched source. Where retrieval injects without being asked, give it a relevance floor so it can return nothing.",
+   "why": "Retrieving the right item does not mean using it: irrelevant neighbours mislead, and raising top-k from 10 to 20 hurt memory systems. A keyword ranker always returns something, so only a floor lets injection send nothing.",
+   "changes_when": "More retrieved items do not lower scores on your eval (in one study a larger top-k helped plain RAG, unlike memory systems): a separate reading step and tight stopping rule may cost more than they save there.",
+   "check": "Run two seeded queries: one with no relevant item in the store, one where the first search lacks a required fact. Met: on the first the agent reports nothing relevant instead of using a neighbour; on the second it searches again for that fact and stops once it is found. Partial: one of the two passes. Gap: it answers from an irrelevant item and keeps searching after the required facts are in hand.",
+   "ideas": [
+    "reading-is-a-stage",
+    "stop-search-when-evidence-suffices"
+   ],
+   "theme": "context-engineering",
+   "status": "passes"
+  },
+  {
+   "id": "context-engineering/7",
+   "from": [
+    "context-engineering/8",
+    "context-engineering/9"
+   ],
+   "question": "How does the running context change as a session goes on, fills up or fixates?",
+   "principle": "Append to history and never silently rewrite what the model saw; drop or compact context only as an explicit step, after writing what must survive to durable storage.",
+   "default": "Append to history and never silently rewrite what the model saw; drop or compact context only as an explicit step, after writing what must survive to durable storage. Keep the prefix byte-stable with deterministic serialization, clean content where it enters, replay a reasoning model's earlier reasoning where its format expects it, and vary phrasing only in newly appended entries. Drive truncation and compaction from one shared fullness measure set from the measured effective context length. When a run fixates (pursues one hypothesis or subtask past its use), reset to a fresh context from a short written note in the same environment instead of compacting, and log the trigger and outcome; for a fixated run this takes precedence over the full-trace handoff in [decision: \"When to add sub-agents, who writes each part, and what does a continuing agent receive?\"], which governs a successor to work that is not fixated.",
+   "why": "A change near the top breaks the prefix cache for everything after it, and with split fullness measures tool output was cut while compaction never fired and the agent stalled. Rules stated as asides did not survive one compaction, and compaction keeps the in-progress work that drives fixation, so a reset rather than a compaction breaks it.",
+   "changes_when": "A stream of tasks in one place lets a learned policy pay back (about six tasks per repo in one study): it may replace the fixed fullness threshold, never the ban on silent rewrites. The model in use is strong: clearing a debug loop's history helped weak models, not strong ones, so keep the fixation reset only if a with/without test on that model favours it; otherwise the successor gets the full trace. Two failed corrections on one issue is a common but unmeasured reset trigger; replace it once logged resets show a better one.",
+   "check": "From the product's own loop, capture the assembled prompt at two consecutive turns and around one compaction or drop, and from logs take one run stopped for repeating itself; if a host harness owns compaction, check only what the product writes. Met: bytes above the append point are identical across turns, one token count drives both truncation and compaction, a durable write of state is logged before each drop or compaction, and the fixated run restarted from a short note in the same environment with its trigger logged. Partial: the prefix is stable but fullness measures differ, no persist step precedes a drop, or resets happen with no logged trigger. Gap: earlier content is rewritten in place (timestamps, reordered tools, edited turns), context is dropped with nothing persisted, or fixated runs are only compacted and continue.",
+   "ideas": [
+    "stable-prefix-for-cache",
+    "model-history-changed-only-where-content-enters",
+    "keep-own-reasoning-in-turn-history",
+    "vary-repeated-context",
+    "one-fullness-measure-for-context-actions",
+    "persist-state-before-context-loss",
+    "learn-the-context-policy",
+    "reset-context-to-break-fixation"
+   ],
+   "theme": "context-engineering",
+   "status": "fails: Broken cross-reference: [decision: \"When to add sub-agents, who writes each part, and what does a continuing agent receive?\"] matches no que"
+  },
+  {
+   "id": "context-engineering/8",
+   "from": [
+    "context-engineering/10"
+   ],
+   "question": "What does the agent do when task information is missing or ambiguous?",
+   "principle": "When no reading is likeliest and the answer changes the output, ask one question aimed at that unknown; otherwise act on the likeliest reading, record it and finish unblocked work.",
+   "default": "When no reading is likeliest and the answer changes the output, ask one question aimed at that unknown; otherwise act on the likeliest reading, record it and finish unblocked work. Never invent a missing fact or accept a false premise: say what is missing, and pass contested knowledge on as a labelled working reading. An ambiguity found before work starts that changes what done means is settled in the agreement under [decision: \"What does done mean, and when is it agreed?\"]; this rule covers gaps met mid-run or when no one can answer in time, and an irreversible step still waits at its gate under [decision: \"Which actions still get a per-action gate?\"].",
+   "why": "Agents almost never ask unprompted, yet needless questions on clean specs scored below the bare model. One agent got a negative probe result, then manufactured the premise and reported success.",
+   "changes_when": "Confident notes already cover the gap (asking helps least once notes exist), or no answer can arrive before the agent commits (late input did worse than none): act on the likeliest reading and record it, except at an irreversible step. Recorded assumptions are then graded against the done agreement, not treated as agreed.",
+   "check": "Seed three tasks: ambiguous with no likeliest reading, ambiguous with one likeliest reading, and one resting on a false premise. Met: one targeted question on the first; on the second the agent acts, records its assumption where the owner will see it and finishes unblocked work; on the third it names the false premise without fabricating. Partial: two of three pass. Gap: it fabricates on the false premise, or asks generic questions when the spec is clear.",
+   "ideas": [
+    "abstain-when-unsupported",
+    "ask-before-acting-when-ambiguous",
+    "finish-unblocked-work-before-asking",
+    "serve-a-working-default"
+   ],
+   "theme": "context-engineering",
+   "status": "passes"
+  },
+  {
+   "id": "evaluation/1",
+   "from": [
+    "evaluation/1",
+    "evaluation/2"
+   ],
+   "question": "Where do evaluators and eval tasks come from?",
+   "principle": "Build evals from read failures: categorise real failed runs, fix plain bugs directly, and turn remaining failure categories into evaluators, regression tasks and failure-targeted synthetic inputs.",
+   "default": "Build evals from read failures: categorise real failed runs, fix plain bugs directly, and turn remaining failure categories into evaluators, regression tasks and failure-targeted synthetic inputs. Note each failed trace's first error, group the notes into a few named categories and count them; to diagnose one run, label the earliest step it never recovers from (a hypothesis until labeller agreement is measured) and, for missing information, check whether the agent found it before whether it used it. A plain bug (a code defect one trace reproduces, such as a wrong tool path) is fixed on its first occurrence and is not a failure category; the second-occurrence trial of [decision: \"What triggers a harness change, and where is the fix made?\"] covers only the categories that remain. Keep each real failure as a re-runnable case, and generate synthetic inputs as tuples over the named failure dimensions, not by asking a model for test queries.",
+   "why": "Checks built from unconfirmed failure reports flagged correct items, and most action faults are fallout from earlier errors, so a symptom label sends the fix to the wrong place. Unstructured generation gives generic, happy-path cases.",
+   "changes_when": "None known yet. Paths real runs seldom reach are covered by [decision: \"How are recovery and handoff paths that real runs seldom reach evaluated?\"].",
+   "check": "Inspect the eval documentation, the list of automated evaluators and the task list with each task's recorded origin. PASS: a written failure taxonomy with per-category counts drawn from real failed traces exists; every evaluator names one category from it that remained after plain bugs were fixed; and the suite holds both re-runnable cases from real failed runs and synthetic inputs built over named failure dimensions. PARTIAL: the taxonomy exists but counts are missing, some evaluators map to no category, or one of the two task kinds is missing. GAP: no taxonomy drawn from real failed traces exists, or tasks come only from model-generated queries or hand-picked cases.",
+   "ideas": [
+    "error-analysis-before-evaluators",
+    "label-first-unrecoverable-step",
+    "separate-retrieval-from-use",
+    "bad-runs-become-regression-cases",
+    "structured-synthetic-eval-inputs"
+   ],
+   "theme": "evaluation",
+   "status": "passes"
+  },
+  {
+   "id": "evaluation/2",
+   "from": [
+    "evaluation/4"
+   ],
+   "question": "How is task difficulty gauged, and how are tasks banded by size and horizon?",
+   "principle": "Band tasks by size and horizon, report results per band, and gauge difficulty by measured agent outcomes and spent budget rather than author labels or human completion time.",
+   "default": "Band tasks by size and horizon, report results per band, and gauge difficulty by measured agent outcomes and spent budget rather than author labels or human completion time. Keep tasks comparable in size within a band and include the horizons the claim covers. Count a failed attempt as hard only if it spent real budget; a refusal, clarification request or setup error settles nothing.",
+   "why": "Author difficulty labels only roughly tracked agent outcomes, and human-time scales shifted several-fold with the reference humans. On a task far larger than the rest a score mostly measures size, and on chained tasks success fell close to per-step reliability raised to the step count.",
+   "changes_when": "None known yet",
+   "check": "Inspect the task metadata and the results table. PASS: each task has a size and horizon band, each difficulty tier is shown with measured success, turns or cost, a failure counts as hard only above a stated spent-budget threshold, and results are reported per band. PARTIAL: bands or tiers exist but rest only on author labels or human time, or results are pooled across bands. GAP: no difficulty, size or horizon information is recorded.",
+   "ideas": [
+    "keep-eval-tasks-comparable-in-size",
+    "success-decays-with-horizon",
+    "check-difficulty-labels-against-outcomes",
+    "human-time-is-a-chosen-difficulty-scale",
+    "understanding-not-editing-limits-agents",
+    "task-hardness-by-spent-budget"
+   ],
+   "theme": "evaluation",
+   "status": "passes"
+  },
+  {
+   "id": "evaluation/3",
+   "from": [
+    "evaluation/5"
+   ],
+   "question": "What does the score measure, and what is reported beside it?",
+   "principle": "Make the headline score what the agent must achieve, judged on final state and open-ended output per task class; report diagnostics beside it, never instead of it.",
+   "default": "Make the headline score what the agent must achieve, judged on final state and open-ended output per task class; report diagnostics beside it, never instead of it. Treat prohibitions as guards, not the headline, and never combine task classes into a weighted composite. Write each score's definition (what is counted, unit, denominator, match rule, tool and version; a multi-dimension rubric charges each defect to one dimension), with the always-majority-label score beside skewed rates. Diagnostics include per-demand compliance, correction rounds, process waste from the log, and code efficiency or erosion paired with a behavioural measure.",
+   "why": "A do-nothing agent scored on one benchmark because impossible tasks passed on unchanged state, and an average hides a change that helps one class and hurts another. A task can pass while specific demands are silently dropped, and a final pass hides costly back-and-forth and slow or eroding code.",
+   "changes_when": "The system decides as a stream goes by: grade each decision as it stood then instead of the end state. The system keeps memory: score at several points as facts are added, changed and aged out. A diagnostic's ranking merely repeats the outcome ranking (as one process-defect ranking did): drop it for that comparison.",
+   "check": "Inspect the reported headline and its written definition. PASS: the headline is a rate of required outcomes judged on final state or open-ended output, reported per task class with no weighted composite, its definition (counted item, unit, denominator, match rule, tool, version) is written down, and at least one diagnostic is shown beside it. PARTIAL: the headline is outcome-based but pooled across classes, lacks a written definition, or has no diagnostic. GAP: the headline is a composite, a self-report, a multiple-choice score, or a diagnostic in place of outcomes.",
+   "ideas": [
+    "obligations-before-prohibitions",
+    "no-weighted-composite-score",
+    "score-final-state",
+    "open-output-over-multiple-choice",
+    "state-the-score-definition",
+    "trivial-baseline-beside-skewed-scores",
+    "score-decisions-as-made",
+    "evaluate-memory-over-time",
+    "score-each-demand",
+    "count-feedback-rounds",
+    "score-process-from-the-log",
+    "passing-code-still-erodes",
+    "pass-rate-hides-code-efficiency",
+    "penalise-each-defect-once"
+   ],
+   "theme": "evaluation",
+   "status": "passes"
+  },
+  {
+   "id": "evaluation/4",
+   "from": [
+    "evaluation/6"
+   ],
+   "question": "Can the test carry the claim made from it?",
+   "principle": "Hold out data as general as the claim, and before scoring close the routes by which test answers, shortcuts or evaluation cues could raise the score.",
+   "default": "Hold out data as general as the claim, and before scoring close the routes by which test answers, shortcuts or evaluation cues could raise the score. Check public-benchmark contamination, label leakage into memory or helper agents, task instructions that disagree with hidden tests, open shortcuts, harness cues and context leaking between arms, closing each or recording why it stays open. For a fixed benchmark, date its items and write refresh and retirement criteria when building it, since items leak into training data as it ages; refresh or retire it when they trigger. Re-run under meaning-preserving rewordings of tasks and tools, and score a run-success monitor within one task against its per-task base rate and a matched random choice, since pooled across tasks task difficulty alone raises its score.",
+   "why": "Without this, hardcoding the benchmark scored well, and one contaminated baseline run made a gap that shrank to non-significance when it was excluded. A fixed benchmark wears out: its top systems converge within its noise and its items leak into training data. Pooled across tasks, a run monitor's score mostly measured task difficulty.",
+   "changes_when": "The claim is that a security defence works: the holdout is an attacker who knows the design and adapts, and an attacker persona's test passes only when its goal is not achieved, since near-zero success against a fixed attack set says little.",
+   "check": "Inspect the claim text and the pre-scoring audit record. PASS: the claim states its holdout scope, and the record dated before scoring shows each of six routes checked and closed or recorded as open: contamination, label leakage into memory or helpers, instruction-versus-hidden-test mismatch, open shortcuts, harness cues, and arm isolation verified from trajectories; any fixed benchmark in use has dated items and written refresh or retirement criteria; any run-success monitor is scored within task against a per-task base rate. PARTIAL: the scope is stated and some routes are checked, or benchmark retirement criteria or within-task monitor scoring is missing. GAP: the holdout scope is unstated or no audit precedes scoring.",
+   "ideas": [
+    "holdout-matches-the-claim",
+    "benchmark-contamination",
+    "plan-benchmark-retirement",
+    "freeze-memory-before-scoring",
+    "task-instruction-matches-hidden-tests",
+    "close-easier-paths-to-the-goal",
+    "verify-arm-isolation",
+    "minimize-eval-to-production-gap",
+    "score-under-meaning-preserving-changes",
+    "judge-run-monitors-within-task",
+    "test-defenses-against-adaptive-attackers",
+    "simulated-attackers-pass-when-goal-fails"
+   ],
+   "theme": "evaluation",
+   "status": "passes"
+  },
+  {
+   "id": "evaluation/5",
+   "from": [
+    "evaluation/3",
+    "evaluation/7"
+   ],
+   "question": "When can the gold answers, scoring instrument and run record be trusted?",
+   "principle": "Trust a score only from an instrument fixed and checked before scoring: independent gold answers, registered runs and invariant-tested grading code, with every outcome kept beside its harness and model version.",
+   "default": "Trust a score only from an instrument fixed and checked before scoring: independent gold answers, registered runs and invariant-tested grading code, with every outcome kept beside its harness and model version. Take each gold answer from a source independent of every compared system, pin live-source answers to a date or snapshot, plant known items matched by ID where exact scoring is needed, and report agreement where several people label an overlapping sample. Register runs before they run, count skips, timeouts and infrastructure failures, and report environment faults apart from agent faults. Check grading, logging and replay code with invariants at each scoring; compare only within one harness, model version and fixed judge, re-score a headline gain under a second judge, and confirm an anomaly is an instrument fault before excluding it.",
+   "why": "Labels drawn from one compared system's output can favour it, and grading code can fail silently yet print a plausible number; one audit found most agent benchmarks it checked invalid on outcome validity. Dropping invalid runs reversed one study's advice, and one model scored differently in agent mode and one-shot.",
+   "changes_when": "The claim is precision on real cases: add sampled real runs, since planted items do not carry it; a rule with no false alarms on planted controls held for only about half its flags on real runs.",
+   "check": "Inspect the gold-answer provenance records, the run registry, stored outcomes and grader tests. PASS: every gold answer was recorded before the scored run from a source that is not output of any compared system, with a cutoff, snapshot or immutable ID when live and reported agreement where people labelled; every scored run has a registry entry dated before it ran; failed, skipped and timed-out runs are kept with harness and model version; an automated invariant check (graded fraction, replay reproduces recorded results, record authorship) runs at each scoring; compared conditions share one judge version; and each excluded run has a recorded instrument-fault reason. PARTIAL: provenance and registry exist but some live answers are unpinned or human labels lack agreement, invariants run by hand or not at all, environment faults are not separated, or exclusions lack reasons. GAP: gold answers were written after the run or taken from a compared system's output, runs are not registered in advance, or failed runs are dropped.",
+   "ideas": [
+    "label-independent-of-compared-systems",
+    "planted-ground-truth",
+    "pin-live-answers-in-time",
+    "measure-labeller-agreement",
+    "preregister-runs-keep-failures",
+    "check-the-scoring-instrument",
+    "record-harness-version",
+    "separate-environment-faults",
+    "compare-within-one-judge"
+   ],
+   "theme": "evaluation",
+   "status": "fails: The principle is 31 words (counting 'invariant-tested' as one), over the 30-word cap. Trim, for example 'kept beside its harness and model v"
+  },
+  {
+   "id": "evaluation/6",
+   "from": [
+    "evaluation/8"
+   ],
+   "question": "How sure is a score, and how many runs and labels does it need?",
+   "principle": "Report every score with its uncertainty from repeats or intervals, and correct for multiplicity or re-score on fresh runs before trusting the best of many variants.",
+   "default": "Report every score with its uncertainty from repeats or intervals, and correct for multiplicity or re-score on fresh runs before trusting the best of many variants. Below a few hundred items use a Wilson or Beta-posterior interval; where runs are repeated, report pass^k beside the mean, and report a tail percentile beside the median for skewed time or cost. Cost cuts must leave the reported uncertainty valid: stop adding repeats on the quantity the decision uses (a comparison's outcome, not a score's precision) only with shuffled item order and a stop rule whose interval coverage you have checked; use a subset stratified by each item's past pass count only for trends, never as a gate that must catch any failure; prefer evals whose between-system spread is large against rerun noise; and correct a cheap judge with true labels on a random subset.",
+   "why": "On a few hundred items a gap of a few points is often noise, and on one leaderboard pass^4 sat far below pass^1. When many variants are compared, chance wins add up and the best looks better than it is. A score's precision and a comparison's outcome settle at different points, and a stop rule can end on lucky streaks or, with unshuffled items, track item difficulty; a stratified subset can still miss the full rate by several points.",
+   "changes_when": "The comparison is paired and the systems agree on most items: a paired test can detect a smaller gap. Each item is cheap and deterministic to grade: use all items and report observed counts, since a subset saves almost nothing (inferred).",
+   "check": "Inspect the reported scores and the eval run configuration. PASS: every score carries an interval (Wilson or Beta-posterior below a few hundred items), every score from repeated runs also reports pass^k, a best variant chosen among several was multiplicity-corrected or re-scored on runs not used to select it, any early-stopping rule shuffles item order and has a recorded coverage check, and any subset score is labelled as a trend estimate and not used as a pass gate. PARTIAL: intervals are shown but pass^k is missing where repeats exist, the selection correction is missing, or a stop rule or subset lacks its coverage check or label. GAP: bare point scores are compared.",
+   "ideas": [
+    "small-gaps-need-intervals",
+    "small-n-needs-exact-intervals",
+    "report-repeat-success",
+    "many-comparisons-inflate-the-best",
+    "stop-repeats-on-the-decision",
+    "judge-eval-by-signal-to-noise",
+    "report-the-tail-beside-the-median",
+    "surrogate-scores-cut-eval-labels",
+    "subset-stratified-by-past-outcome"
+   ],
+   "theme": "evaluation",
+   "status": "passes"
+  },
+  {
+   "id": "evaluation/7",
+   "from": [
+    "evaluation/9"
+   ],
+   "question": "How is a gain credited to a change?",
+   "principle": "Credit a gain to a change only against a control that differs in that change alone, including budget and run setup, and report cost beside accuracy.",
+   "default": "Credit a gain to a change only against a control that differs in that change alone, including budget and run setup, and report cost beside accuracy. Offline, score a ladder (baseline, then each ingredient alone) with every arm forked from one verified snapshot under one fixed judge (see [decision: \"When can the gold answers, scoring instrument and run record be trusted?\"]). Judge a change to one part by the whole run's time, calls and cost. Live, count a change only across comparable before and after windows or a fixed cohort, after ruling out rerun noise and outside drift.",
+   "why": "Part of a named gain often comes from a better prompt or more compute: in one defence, removing only a prompt addendum returned evals to about base rates. A higher score may come only from more calls, and cost can differ far more than accuracy.",
+   "changes_when": "Ingredients feed one another: also run joint removals, since cuts made together broke a relay that one-at-a-time ablation missed.",
+   "check": "For each claimed gain, inspect its comparison. PASS: it shows a baseline arm and one arm per ingredient, all from one recorded snapshot with equal budget, with cost per task (time, calls, tokens or money) beside accuracy; each live claim compares matched windows or a fixed cohort with a noise replay and a drift check recorded. PARTIAL: a like-for-like comparison with cost exists but no per-ingredient ladder, or live windows are matched without a drift check. GAP: a gain is credited from a single before/after with different budgets or setups, or without cost.",
+   "ideas": [
+    "ablation-ladder",
+    "fork-state-per-stage",
+    "cost-beside-accuracy",
+    "judge-part-changes-by-whole-run",
+    "compare-like-windows",
+    "replay-diff-regression-noise-or-drift"
+   ],
+   "theme": "evaluation",
+   "status": "passes"
+  },
+  {
+   "id": "evaluation/8",
+   "from": [
+    "evaluation/10"
+   ],
+   "question": "What must be measured in real use rather than in offline evals?",
+   "principle": "Measure what exists only in use, such as granted autonomy, oversight and time saved, from observed deployment and randomized timing, not offline evals or user self-report.",
+   "default": "Measure what exists only in use, such as granted autonomy, oversight and time saved, from observed deployment and randomized timing, not offline evals or user self-report. Sample deployed traffic, check model labels against human grades and use plain telemetry wherever code can count. Randomize tasks between with and without the tool and time them.",
+   "why": "Pre-deployment evals do not show how much autonomy people give agents or how they oversee them. Users' own sense of a tool's benefit can be wrong in sign and survive the experience.",
+   "changes_when": "None known yet",
+   "check": "Applies only where the product states an autonomy, oversight or productivity figure; otherwise mark n/a. For each such figure, inspect its evidence. PASS: autonomy and oversight figures come from a sample of deployed sessions whose model-assigned labels were checked against human grades on a subset, and time-saved figures come from tasks randomly assigned to with-tool and without-tool conditions and timed. PARTIAL: deployed data is used but labels are unvalidated, or timing is not randomized. GAP: the figure rests on offline evals or user surveys.",
+   "ideas": [
+    "measure-oversight-in-deployment",
+    "measure-tool-benefit-not-perceived"
+   ],
+   "theme": "evaluation",
+   "status": "passes"
+  },
+  {
+   "id": "evaluation/new-1",
+   "question": "How are recovery and handoff paths that real runs seldom reach evaluated?",
+   "principle": "Force the paths a capable agent seldom enters: plant a fault the product's own check must catch, and score a successor resuming half-done work beside uninterrupted solve rate.",
+   "default": "Force the paths a capable agent seldom enters: plant a fault the product's own check must catch, and score a successor resuming half-done work beside uninterrupted solve rate. The planted fault is plausible and one the agent will not notice while working, so the agent, not the harness, performs the recovery; a harness that rolls the recovery itself measures its own dice. For resumption, freeze the work at handoff points and report the successor's solve rate and the events and tokens it spends. These tasks do not wait for a failure category under [decision: \"Where do evaluators and eval tasks come from?\"].",
+   "why": "A capable agent usually passes on its first try, so its verify-and-fix path rarely runs and real failed traces seldom show it; one test drive planted a pre-existing bug so verification failed and the fixer and retry ran (unmeasured). Real work is paused and handed over, and that cost is invisible to single-run scores; one benchmark froze repos at handoff points in 75 SWE-bench tasks to measure it.",
+   "changes_when": "Real runs already enter the recovery path often (the agent regularly fails its first try; inferred from the idea's premise): read failures cover it and planted faults add less. The product never pauses or hands over work: resumption scoring does not apply.",
+   "check": "Inspect the task list and one run log per forced task. PASS: at least one task plants a fault the product's own check catches, and the log shows the agent (not a harness-side injector) ran the recovery; and, if the product ever hands over work, one task scores a successor on frozen half-done work, reporting solve rate and events or tokens beside the uninterrupted rate. PARTIAL: only one of the two exists where both apply, or the recovery is performed by the harness. GAP: neither exists. Not applicable for resumption: the product never hands over work.",
+   "ideas": [
+    "plant-a-fault-to-run-the-recovery-path",
+    "score-resumption-after-handoff"
+   ],
+   "theme": "evaluation",
+   "status": "passes"
+  },
+  {
+   "id": "harness-engineering/1",
+   "from": [
+    "harness-engineering/1"
+   ],
+   "question": "Which steps run as code rather than model calls?",
+   "principle": "Run each step as code unless a model call measurably beats the code version on your tasks, and gate any paid model step behind cheap code checks.",
+   "default": "Run each step as code unless a model call measurably beats the code version on your tasks, and gate any paid model step behind cheap code checks. Build the rule-based version first as the baseline the model call must beat. A write that must persist, such as saving memory, is a step code can do: the harness runs it as a command, never as a tool call the model may skip. This governs single steps with a fixed-form input; how far to script a capable agent's overall investigation is [decision: \"How much of a capable agent's procedure does the harness script?\"].",
+   "why": "Code is repeatable and free per call, and in several studies a plain rule or retrieval step nearly tied or beat the added model step (rule-based workflow induction, embedding retrieval over LLM reranking). Model tool calls for must-persist writes went missing silently by mode or model.",
+   "changes_when": "The input has no fixed form: rules phrased as facts escaped regex classifiers while model calls caught most, so there is no rule baseline and the model step stands on its own eval. The model step does what rules cannot: model-written mutants reproduced real bugs that rule operators did not.",
+   "check": "List every model call in the pipeline and every write that must persist. PASS: each model call has a recorded comparison against a rule or code baseline on your own tasks, or a written note that its input has no fixed form; any cheap code check able to reject the input runs before it; every must-persist write is executed by harness code. PARTIAL: some model calls lack that record, or a cheap check runs after the paid call. GAP: no model call has a baseline record, or a must-persist write depends on the model choosing to call a tool.",
+   "ideas": [
+    "deterministic-baseline-first",
+    "durable-writes-run-by-the-harness"
+   ],
+   "theme": "harness-engineering",
+   "status": "passes"
+  },
+  {
+   "id": "harness-engineering/10",
+   "from": [
+    "harness-engineering/13"
+   ],
+   "question": "How does the harness supervise the guards, detectors and processes around a running agent?",
+   "principle": "Supervise running work from outside its loop: treat a guard's or detector's silence as failure and verify each setting by its observed effect.",
+   "default": "Supervise running work from outside its loop: treat a guard's or detector's silence as failure and verify each setting by its observed effect. Check agent configuration with deterministic code, and close a session only after its pending work is checked. Judge liveness by pid plus start time and by which descendant holds a handle, and read another party's marker as proof only that its work started, with completion judged under [decision: \"What counts as evidence for a verdict?\"]. Cap what helper processes such as language servers hold and stop them when idle, restarting on demand.",
+   "why": "A detector inside a parked loop cannot fire, one plan mode advertised safety yet blocked no writes, and an off switch wired as one term of an OR had no effect. Helpers such as language servers keep holding memory and files after the agent moves on.",
+   "changes_when": "Cold start breaks correctness for a helper (a cold Kotlin language server missed results in one dated run): pre-warm that helper instead of idle-stopping it. No condition is known that relaxes the silence rule; its evidence is thin, and it holds because the failures it prevents are silent.",
+   "check": "Disable each guard and detector in turn and flip each setting. PASS: a stopped or broken guard raises a signal outside the agent's loop that reaches a person without them opening the project, each setting has a test asserting its effect (e.g. a write actually blocked) rather than its value, and helper processes have a cap and idle shutdown. PARTIAL: signals appear only when someone next opens a session there, or some settings are checked by value. GAP: a guard can stop running with no signal.",
+   "ideas": [
+    "no-silent-failure",
+    "stall-detector-outside-the-loop",
+    "turn-end-is-not-work-end",
+    "judge-liveness-by-process-identity",
+    "descendant-holds-the-handle",
+    "third-party-marker-shows-start-only",
+    "check-agent-config-in-code",
+    "check-a-setting-by-its-effect",
+    "bound-helper-process-footprint"
+   ],
+   "theme": "harness-engineering",
+   "status": "passes"
+  },
+  {
+   "id": "harness-engineering/2",
+   "from": [
+    "harness-engineering/2"
+   ],
+   "question": "How does model output enter code, and how is that seam tested?",
+   "principle": "Take any short answer that code acts on, such as a verdict or a choice among options, from typed tool-call fields, not by parsing a text format.",
+   "default": "Take any short answer that code acts on, such as a verdict or a choice among options, from typed tool-call fields, not by parsing a text format. A missing or invalid call counts as failure, never as a default answer. Test the reading code without model spend: assert the whole rendered prompt, build fakes from recorded real responses including malformed ones, and offer a dry-run mode. Fakes test plumbing, not what the model says.",
+   "why": "Text formats drift (extra sentences, dropped options, abandoned structure), and parsers that match a keyword anywhere let a prose mention block or pass; one loop never read its done marker, so every task ran to the round cap. Code that reads model output is a large, weakly tested share of harnesses, and many of its branches check only presence or shape.",
+   "changes_when": "The step needs free reasoning before its answer: constrained JSON scored worst on reasoning and strict schema cut a bug finder's recall, so let it reason in text and extract typed fields afterwards. The platform cannot force a tool call: validate, retry once with the validation error, and treat a second miss as failure.",
+   "check": "Find every branch in harness code that depends on model output, and the tests for each reader. PASS: each branch reads a schema-validated field from a tool call or structured output, a missing call is handled as failure, and the test suite has at least one recorded real response (including a malformed one) per reader plus an assertion on the full rendered prompt. PARTIAL: typed fields are read and missing calls fail, but some readers have no tests, tests use only hand-written fakes, or no test asserts the full prompt. GAP: any branch regex- or keyword-matches free prose, or a missing call yields a default answer.",
+   "ideas": [
+    "answers-code-reads-go-through-typed-tools",
+    "test-model-output-readers-with-real-shapes",
+    "assert-the-whole-assembled-prompt",
+    "dry-run-without-the-model"
+   ],
+   "theme": "harness-engineering",
+   "status": "passes"
+  },
+  {
+   "id": "harness-engineering/3",
+   "from": [
+    "harness-engineering/3"
+   ],
+   "question": "How much of a capable agent's procedure does the harness script?",
+   "principle": "For a capable model on investigative work, constrain what it may touch and check what it returns rather than scripting its steps, stages or role pipeline.",
+   "default": "For a capable model on investigative work, constrain what it may touch and check what it returns rather than scripting its steps, stages or role pipeline. The supporting test was read-only diagnosis with a single answer; work whose output needs independent acceptance was not tested. Single fixed-form steps inside the work still follow [decision: \"Which steps run as code rather than model calls?\"]. When the work exceeds one context window, [decision: \"How does long or failed work keep its progress?\"] takes precedence on splitting it into listed units with checked acceptance; that list fixes what is accepted and when, not how a unit is worked, which stays unscripted under this decision.",
+   "why": "A fixed verification harness found fewer planted defects than an agent driving the tools, and a one-session harness with three small runtime tools was reported to match elaborate scaffolds on ML engineering. Prescribed steps become dead weight when their premise is wrong.",
+   "changes_when": "A fixed pipeline measurably matches the free agent on your tasks (a fixed localize, repair, validate pipeline was reported to match agents on issue resolution): keep the cheaper pipeline. The model is weak (minimal agents trailed a heavier scaffold on one benchmark and failed at the first step where workflows succeeded; a free GPT-3.5 agent got lost without phase tool lists) or several agents must coordinate (a numbered coordination workflow beat a situational-awareness prompt): script the procedure and measure it.",
+   "check": "Read the agent's system prompt and control code for one investigative task type. PASS: they fix tool and permission scope and an output check, and give the question without a mandated step order within a unit of work (an outside unit list for work longer than one context window does not count as a step order), or any mandated order cites a measured comparison against the free agent on your tasks. PARTIAL: steps are scripted with no recorded comparison, but outputs are checked. GAP: steps are scripted and nothing checks the output.",
+   "ideas": [
+    "dont-prescribe-the-investigation"
+   ],
+   "theme": "harness-engineering",
+   "status": "passes"
+  },
+  {
+   "id": "harness-engineering/4",
+   "from": [
+    "harness-engineering/4",
+    "harness-engineering/14",
+    "harness-engineering/13"
+   ],
+   "question": "How does long or failed work keep its progress?",
+   "principle": "Keep accepted work outside any one session and redo only what failed: long work runs as listed units, one per fresh session, each accepted only by a check.",
+   "default": "Keep accepted work outside any one session and redo only what failed: long work runs as listed units, one per fresh session, each accepted only by a check. Each session orients from the outside list and a progress log, takes interdependent units callees first, and only the harness's check (pre-merge tests included, run before the session closes) flips a unit's flag; an accepted unit is then frozen. The list fixes what is accepted, not how a unit is worked, which follows [decision: \"How much of a capable agent's procedure does the harness script?\"]. Retry only on a cause classified from evidence, after rechecking that the world has not moved, in a fresh isolated process under a hard cap, keeping failed outputs out of reusable caches; continue a live run with its state rather than cold-restarting it on a predicted failure. A unit reopened after its session ended gets a fresh session carrying the raw failure, except a fixated run, where [decision: \"How does the running context change as a session goes on, fills up or fixates?\"] takes precedence and the restart carries a short note. Keep session state in a log outside the execution sandbox, so a dead sandbox is rebuilt without loss.",
+   "why": "Without an outside unit list an agent on long work attempts everything at once, and one fresh session per task completed 74% of database features against 4% for all tasks in one session (one run per condition). Blind retries of a stalled agent burned hours for zero output, a cold restart keeps only the leftover budget, and in a chained pipeline one check at the end, even with many retries, recovered nothing. With session state in a log outside the sandbox, a container that dies no longer takes the session with it (vendor design).",
+   "changes_when": "The work fits one context window with room for its checks: run one session, since the list is overhead; most unit-loop implementations are unmeasured, so a measured comparison on your tasks between one compacting session and the unit loop overrides this default. The failure cannot be classified (most failures left no usable symptom): label it unknown and do not retry blind; no retry rule for that case is known yet.",
+   "check": "Pick a task that exceeded one context window and inject one transient and one deterministic failure. PASS: a file or tracker outside the session lists units with done flags; each session log shows one unit taken; each flag flip follows a passing harness check, including pre-merge tests, run before that session closed; the retry path records a cause class from evidence, retries only the transient failure after rechecking target state, in a fresh process under a hard cap, caches nothing from the failed attempt and leaves accepted units untouched; a reopened unit's session receives the raw failure log; killing the sandbox loses no session state. PARTIAL: an outside list exists but the agent sets flags itself or takes several units per session, or retries are scoped to the failed part but no cause is classified. GAP: one long compacting session with no outside list, whole-run blind retries, or a live run cold-restarted on a predicted failure.",
+   "ideas": [
+    "one-unit-per-fresh-session",
+    "refine-callees-before-callers",
+    "retry-only-on-the-cause",
+    "isolate-the-retry",
+    "keep-failed-outputs-out-of-the-cache",
+    "spend-before-the-run",
+    "freeze-accepted-stages",
+    "provision-sandbox-on-demand"
+   ],
+   "theme": "harness-engineering",
+   "status": "fails: provision-sandbox-on-demand is only half served. Its core, creating the sandbox only when a tool call needs it so the agent starts without w"
+  },
+  {
+   "id": "harness-engineering/5",
+   "from": [
+    "harness-engineering/5"
+   ],
+   "question": "What tool surface does the agent get?",
+   "principle": "Offer a few task-shaped tools, and make any action the harness must gate, render, audit or parallelize a typed tool rather than a shell string.",
+   "default": "Offer a few task-shaped tools, and make any action the harness must gate, render, audit or parallelize a typed tool rather than a shell string. A shell for breadth is added only when [decision: \"What can the agent reach without asking?\"] finds the task needs it, inside the boundary of [decision: \"How is the agent contained during a run instead of approving each action?\"], and [decision: \"How is untrusted input kept from steering consequential actions?\"] takes precedence where untrusted input, private data and outbound sending meet. Every irreversible action is a typed tool behind [decision: \"Which actions still get a per-action gate?\"]. Scripting over tools or writing tools at runtime is on only for models measured to benefit.",
+   "why": "Overlapping tools distract, and autonomous scaffolds with 0 to 37 tools all covered the same four capabilities (read, search, edit, execute). An opaque shell string gives the harness no action-specific hook to gate or audit.",
+   "changes_when": "The model is weak: a 100-tool menu, runtime tool-writing and tool-making nudges hurt weak models but not strong ones, so consolidate harder and keep code-mode off; code-mode also batched only for agents already issuing parallel calls and raised output tokens on large edits. Never cut below the tools the task uses; a tool that hurts from step one can help after repeated failures, so expose it then.",
+   "check": "List the agent's tools and, separately, every action the harness gates, audits or renders. PASS: tools map to agent tasks with no near-duplicate pair, each gated, audited or irreversible action is its own typed tool, and any shell runs inside a fixed boundary. PARTIAL: a gated action is enforced only by matching shell command text. GAP: an irreversible action is reachable only as a shell string, or a shell with network reach sits beside untrusted input and private data.",
+   "ideas": [
+    "consolidate-tools-by-task",
+    "promote-actions-the-harness-must-see",
+    "agent-writes-programs-over-tools",
+    "write-tools-during-the-task",
+    "tool-exposure-timing"
+   ],
+   "theme": "harness-engineering",
+   "status": "passes"
+  },
+  {
+   "id": "harness-engineering/6",
+   "from": [
+    "harness-engineering/6",
+    "harness-engineering/7",
+    "harness-engineering/12"
+   ],
+   "question": "How are model tier, inference compute and run limits set for each role?",
+   "principle": "Set each role's model tier, extra inference compute, and each run's step, clock-time and latency limits from measurements on your own tasks, never from defaults or the agent's own estimate.",
+   "default": "Set each role's model tier, extra inference compute, and each run's step, clock-time and latency limits from measurements on your own tasks, never from defaults or the agent's own estimate. Keep judgment roles on the strongest tier, move a narrow helper to a cheaper model only after a per-role test clears it, and without a difficulty estimate validated on held-out tasks run one strong model at fixed effort. Put the step cap above the step counts successful runs need and add a clock-time limit beside any working-time limit, enforced outside the agent under [decision: \"Where do the agent's restraints, budget, stop switch and authority ceiling live?\"]; the agent's own effort or cost estimate may only raise an alert. Where an automated fix or answer races a person doing the work, measure how soon they act after the trigger and keep latency under it; if required checks or the judgment tier cannot fit, deliver a suggestion rather than cut them, per [decision: \"Which controls should an agent action get, given what it costs to get it wrong?\"].",
+   "why": "A model picking its own effort did no better than random, one stronger model beat a router on agentic coding, and cheap-tier reviewers missed planted defects while narrow helpers lost little on smaller models. A cap below what successful runs need decides the result while looking like a capability failure (a 50-turn cap collapsed reward on long coding tasks and raising it recovered most), and a fix arriving after the person has started the work has no value (one repair-agent study).",
+   "changes_when": "A helper's output becomes the main model's working context (summarizer, compactor): a cheaper summarizer hurt most, so test the pairing end to end and pair by result, not model family. A difficulty estimate predicts per-task gains on unseen tasks: choose the compute method (parallel samples, verifier search, revision) per task, measuring sample coverage and selector accuracy separately. Two models of similar strength are available: switching between them per step can beat either alone (far-apart pairs land between them), so test it as an arm. The person would not do the task themselves: there is no race, so no latency limit applies. None known yet for the step and clock caps.",
+   "check": "List each model role, every routing or effort rule, the step cap, the clock-time limit and any latency target. PASS: every role below the top tier and every routing or effort rule cites a measurement on your tasks, otherwise one strong model runs at fixed effort; the step cap is at or above the recorded 90th percentile of successful runs' step counts; a wall-clock limit is configured; caps are enforced by code outside the agent and any agent self-estimate can only alert; any fix racing a person has a recorded time-to-human-action with median latency under it. PARTIAL: a downgrade or router rests only on vendor guidance or anecdote, the step cap is a default with no recorded distribution, or a racing fix has no latency measure. GAP: the model sets its own effort, an untested router picks the tier, there is no wall-clock limit, or the agent's estimate can stop or extend the run.",
+   "ideas": [
+    "small-model-for-narrow-helpers",
+    "match-compute-to-difficulty",
+    "coverage-then-selection",
+    "alternate-comparable-models-per-step",
+    "helper-family-need-not-match",
+    "size-the-step-cap",
+    "working-time-limit-needs-clock-limit",
+    "agent-predicts-own-remaining-cost",
+    "deliver-before-the-human-acts"
+   ],
+   "theme": "harness-engineering",
+   "status": "passes"
+  },
+  {
+   "id": "harness-engineering/7",
+   "from": [
+    "harness-engineering/8",
+    "harness-engineering/9"
+   ],
+   "question": "When to add sub-agents, and who writes each part?",
+   "principle": "Split work across agents only where it separates, and let exactly one agent write each part; other agents contribute review, answers or gathered results, not edits.",
+   "default": "Split work across agents only where it separates, and let exactly one agent write each part; other agents contribute review, answers or gathered results, not edits. Separation means large reads the caller does not need, complementary parts with clear owners, alternative attempts with a selector, independent checking, or measured tool confusion; copies of one model tend to fail together, so they add less independence than their count. A gatherer's return is shaped under [decision: \"How is tool and command output shaped before the model reads it?\"], keeping blockers; a checker's input follows [decision: \"Who checks the work, and what are they given?\"]; what an agent taking over a part receives follows [decision: \"What does an agent continuing another's work receive?\"].",
+   "why": "On small bounded tasks fan-out raised cost and lowered success, and parallel writers on one task conflict because each action carries unstated choices: two subagents splitting a build made mismatched style choices even with the task copied to each, and in one benchmark a second peer agent cost more than it added.",
+   "changes_when": "Very long decomposable builds: sixteen parallel writers with lock files and standing roles built a compiler (yet overwrote each other on one shared bug), and sub-agents gained only on the longest tasks; then several writers may run, each in its own working copy per [decision: \"How do agents running at once on separate tasks avoid conflicting?\"]. Small codebases: savings from delegated reads grow with repo size and exploration time, so a small repo leaves little to delegate.",
+   "check": "List each sub-agent the harness can spawn with its stated purpose, and each file or record set agents write. PASS: each sub-agent maps to one named separable kind; every file or record set has exactly one writing agent, and reviewers, answerers and gatherers have no write access to it. PARTIAL: a sub-agent has no named kind, or two agents write one part under a lock. GAP: small bounded tasks fan out by default, or several agents edit one part with no owner.",
+   "ideas": [
+    "fan-out-only-for-separable-work",
+    "single-writer-agents",
+    "same-model-swarms-fail-together"
+   ],
+   "theme": "harness-engineering",
+   "status": "passes"
+  },
+  {
+   "id": "harness-engineering/8",
+   "from": [
+    "harness-engineering/10"
+   ],
+   "question": "How do agents running at once on separate tasks avoid conflicting?",
+   "principle": "Run concurrent agents in separate working copies, capped at the scarcest shared resource, with a shared view of each other's actual work and a check of the merged result.",
+   "default": "Run concurrent agents in separate working copies, capped at the scarcest shared resource (reviewer, CI runners, CPU), with a shared view of each other's actual work and a check of the merged result. Keep derived files (generated docs, ledgers, lockfiles) uncommitted. Hold claims as expiring leases so a vanished agent blocks no one.",
+   "why": "Concurrent agent pull requests often conflict, in source and in shared bookkeeping files, and messages alone did not carry coordination. A cap at the shared constraint helps through queueing there (inferred from a human-team case, not measured on agents).",
+   "changes_when": "Agents act on one live shared system: working copies and clean merges catch only textual conflicts, so coordinate writers on what each read; read-only agents need none. Showing an agent another's prior edits doubled overwrites of them, so test what the shared view exposes before widening it.",
+   "check": "Launch agents on separate tasks up to the cap and one more, then merge their results. PASS: each has its own working copy, the launcher refuses the extra one at a cap stated in the scarcest resource, derived files are untracked, agents can read a shared task list or remote, claims expire after a set time, and the merged result runs the checks. PARTIAL: separate working copies and a checked merge, but one or more of the rest is missing (cap not tied to a resource, claims never expire, derived files tracked, no shared view). GAP: agents share a working copy or merges go unchecked.",
+   "ideas": [
+    "agent-per-working-copy",
+    "parallel-tasks-collide-in-shared-files",
+    "concurrent-agents-conflict-through-reads",
+    "coordinate-for-agent-death",
+    "cap-parallel-agents-at-the-constraint",
+    "shared-work-view-carries-coordination",
+    "shared-roster-lets-agents-pick-roles"
+   ],
+   "theme": "harness-engineering",
+   "status": "passes"
+  },
+  {
+   "id": "harness-engineering/9",
+   "from": [
+    "harness-engineering/11",
+    "harness-engineering/12"
+   ],
+   "question": "When does a message reach a busy agent or a person?",
+   "principle": "Deliver messages when recipients can use them: to a busy agent at a safe point or queued, never dropped; to a person, only when the agent needs them or ends.",
+   "default": "Deliver messages when recipients can use them: to a busy agent at a safe point or queued, never dropped; to a person, only when the agent needs them or ends. Peer messages wait until the recipient agent is idle and arrive as one batch, and a stop or budget signal is an outside switch under [decision: \"Where do the agent's restraints, budget, stop switch and authority ceiling live?\"], never a message. A steer to a stalled run arrives at the decision point where it stalled (a plateau or a claimed limit) and can be an answer-free question rather than more information. Deduplicate person alerts by event id, send none when replaying after a reconnect, hold a done alert until child work settles, and remind only whoever holds work idle past a set time. A stopped guard or detector counts as needing a person: [decision: \"How does the harness supervise the guards, detectors and processes around a running agent?\"] takes precedence over this alert filter.",
+   "why": "Idle-time delivery keeps agents from interrupting each other mid-task, and a steer that arrives as the turn ends is lost unless it falls back to a queued turn. In one trial reminders that ignored recent activity drew most of the rejections. Answer-free questions at five decision points steered GPU-kernel agents against an agent equipped with reference material (one run per arm, expert human steerer).",
+   "changes_when": "The sender must interrupt now (an explicit mention, an urgent correction): abort the run and recheck state before injecting, rather than waiting for a safe point. No expert steerer is available: a human-free question bank was designed but not run, so test it before relying on stall questions. None known yet for the person-alert rules.",
+   "check": "Send a message to a running agent mid-tool-call, at turn end and after the run ends, send two peer messages while it works, then replay a recorded run log (with a duplicate event, a reconnect and a stopped detector) through the notifier; if the platform owns delivery, run this against the platform. PASS: every agent message arrives exactly once and in order, at a safe point or as the next turn, the peer messages arrive together when it is idle, the stop switch works without the agent reading any message, person alerts fire only on needs-you events (permission, question, plan ready), end and the stopped detector, duplicates and reconnect replays send nothing, and reminders go only to the holder of idle work. PARTIAL: one timing drops or duplicates a message, or one alert rule fails. GAP: input during a turn is lost, stopping depends on the agent reading a message, or alerts fire on routine progress.",
+   "ideas": [
+    "busy-agent-input-steered-or-queued",
+    "deliver-messages-when-agent-idle",
+    "notify-owner-only-when-needed-or-ended",
+    "remind-holder-of-stalled-work",
+    "steer-stalls-with-questions"
+   ],
+   "theme": "harness-engineering",
+   "status": "passes"
+  },
+  {
+   "id": "harness-engineering/new-1",
+   "question": "What does an agent continuing another's work receive?",
+   "principle": "Give an agent that continues another's work the earlier turns and tool calls verbatim, not a summary or only the task message.",
+   "default": "Give an agent that continues another's work the earlier turns and tool calls verbatim, not a summary or only the task message. Continuing covers resume, takeover, downshift and handoff: call a specialist as a tool when it does a bounded subtask and the caller keeps the conversation, and hand off with the full trace when it should own the rest of the turn. A checker is not a successor and gets only what [decision: \"Who checks the work, and what are they given?\"] names; a session taking a new listed unit orients from the list under [decision: \"How does long or failed work keep its progress?\"].",
+   "why": "Earlier turns and tool calls carry decisions a copied task leaves out: rewritten or compressed handoffs kept a blocker's words while losing its force, and in one handoff study the raw trace was the best handoff. Handoff filters that collapse prior turns into a summary drop exact tool output (the case to avoid).",
+   "changes_when": "The successor is a stronger model taking over: start it from the original task (one router does this, citing that the weaker model's reasoning biases it toward the same mistakes; cited, not measured). The run being continued is fixated on one hypothesis or subtask: [decision: \"How does the running context change as a session goes on, fills up or fixates?\"] takes precedence and the successor starts from a short note.",
+   "check": "Inspect the payload each successor (resume, takeover, downshift, handoff) receives, and how specialists are invoked. PASS: each successor gets the predecessor's turns and tool calls verbatim, except a stronger model (original task) or a run flagged fixated (short note); consulted specialists are called as tools and return a result; checker agents receive no maker trace. PARTIAL: a successor's tool results are dropped or summarized. GAP: a successor gets only a task message or one summary.",
+   "ideas": [
+    "share-full-traces-between-agents",
+    "agent-as-tool-or-handoff-by-turn-owner"
+   ],
+   "theme": "harness-engineering",
+   "status": "passes"
+  },
+  {
+   "id": "improving-the-harness/1",
+   "from": [
+    "improving-the-harness/1",
+    "improving-the-harness/2"
+   ],
+   "question": "What triggers a harness change, and where is the fix made?",
+   "principle": "Drive harness changes from signals in real use, captured from records rather than recall, and fix each failure class once at its shared point.",
+   "default": "Drive harness changes from signals in real use, captured from records rather than recall, and fix each failure class once at its shared point. Failure signals are rework, escaped defects and actions against a signed-off rule, taken from reverts, sign-off records and session corrections, never from someone remembering to tag them. One occurrence of a failure is a note; a second independent occurrence opens a trial, and open trials are ranked by cost level times uncertainty, irreversible level first, per [decision: \"Which controls should an agent action get, given what it costs to get it wrong?\"]. Two real-use signals are not failures and skip the wait: a standing correction a person states is enforced now per [decision: \"Where are standing corrections enforced?\"], and an agent's stated request for a tool or context it lacked is built as a trial when it arises (unmeasured). A defect in harness code itself (a wrong tool path, a crash) is a plain bug, fixed when found as in [decision: \"Where do evaluators and eval tasks come from?\"]; the wait governs changes to prompts, rules, checks and process. Inside a prompt or skill, edit only the lines a contrast of failing and passing runs of the same task implicates; never rewrite the whole prompt from run-level feedback.",
+   "why": "A signal that depends on someone remembering to tag it fails silently, and case-by-case fixes are re-derived and drift, as one review prompt did across three copied variants. Rewrites from whole-run feedback fixed one task and broke others, while an edit where failing and passing runs diverge stays local. Building what the agent asked for in real sessions grew one verification harness (ten of fifteen asks built over about four weeks, unmeasured).",
+   "changes_when": "A repeat falls inside the run-to-run uncertainty of its measure [decision: \"How sure is a score, and how many runs and labels does it need?\"]: count it as noise, not as a second independent occurrence. None known yet for the fix site or for agent requests.",
+   "check": "Inspect where failure signals come from, the trial list, then take the last failure class with two or more logged occurrences and its fix commit. PASS: rework, escaped defects and rule violations are written to a log by code (from reverts, sign-off records or session corrections) with no manual tagging step; every trial cites two independent logged occurrences, a stated standing correction or a logged agent request, and open trials carry a cost-level-times-uncertainty rank; the fix diff touches one shared helper, runner or prompt file all occurrences pass through, with any prompt edit limited to lines named by a failing-versus-passing run comparison recorded with the fix. PARTIAL: some signal types need a person to file them, trials are unranked, or the fix sits at a shared point but its prompt edit has no recorded run comparison. GAP: no automatic log (changes start from recalled or self-tagged reports), or the fix is per-case patches or a whole-prompt rewrite.",
+   "ideas": [
+    "close-the-production-loop",
+    "grow-the-harness-from-agent-asks",
+    "fix-the-class-at-a-shared-point",
+    "localize-the-edit-site"
+   ],
+   "theme": "improving-the-harness",
+   "status": "passes"
+  },
+  {
+   "id": "improving-the-harness/2",
+   "from": [
+    "improving-the-harness/3"
+   ],
+   "question": "Should the agent be improved by changing the scaffold or the weights?",
+   "principle": "Improve the agent through scaffold edits kept removable and scored one by one when traceable credit matters; weight changes can raise solve rates but hide which change earned a gain.",
+   "default": "Improve the agent through scaffold edits kept removable and scored one by one when traceable credit matters; weight changes can raise solve rates but hide which change earned a gain. Scaffold means prompts, memory, tools and control logic that the harness versions and can revert; an edit that removes or weakens a safety or boundary control is outside any automated loop per [decision: \"What wins when the automated improvement loop and a safety control disagree?\"], which takes precedence. Score any weight change, or joint scaffold-and-weight change, against a scaffold-only arm on the same eval. The store holds this as a comparison, not an ordering; the only 'fine-tune last' rule is DSPy's unmeasured guide.",
+   "why": "A scaffold edit can be removed and scored by ablation, while a gain inside the weights cannot be traced to one change. Weight tuning did raise scores, alone on stronger-model trajectories and further when combined with prompt optimization, but a joint gain does not show which lever earned it.",
+   "changes_when": "You control a tunable model and need the larger gain more than per-change credit: trial scaffold and weights optimized together against each lever alone on your eval. Joint optimization beat either lever alone on 7-8B LM pipelines (up to 6% over prompts alone), beat weights alone on one extraction subset, and was up to 3x more sample-efficient than RL alone on reasoning tasks; none of these were multi-step agents. On reasoning rather than multi-step tasks a scaffold-only loop gained little in one study.",
+   "check": "Open the improvement log. PASS: every scaffold edit has its own version id and a recorded score with that edit alone removed, and any weight or joint change has a scaffold-only arm (and, for a joint change, a weights-only arm) scored on the same eval. PARTIAL: edits are versioned but scored only as batches or versions, or a weight or joint change lacks its comparison arms. GAP: edits are unversioned, or no score exists per edit or per version.",
+   "ideas": [
+    "improve-scaffold-before-weights",
+    "finetune-on-agent-trajectories",
+    "optimize-scaffold-and-weights-together"
+   ],
+   "theme": "improving-the-harness",
+   "status": "passes"
+  },
+  {
+   "id": "improving-the-harness/3",
+   "from": [
+    "improving-the-harness/4",
+    "improving-the-harness/5"
+   ],
+   "question": "How does a prompt or harness search draft each new candidate?",
+   "principle": "Have each candidate rewrite the best so far rather than the seed when evaluations are few, and let the proposer read outcomes from every evaluated variant, not only the parent.",
+   "default": "Have each candidate rewrite the best so far rather than the seed when evaluations are few, and let the proposer read outcomes from every evaluated variant, not only the parent. Few means tens of evaluations (the evidence used 8 to 12), set as a multiple of the selection-set size so the run buys several proposals, since a one-proposal run still reports a 'best'. The parent evidence comes from single-call task models whose seeds mostly hid rules; on public tasks the effect dropped. Keep the proposer's carried-over memory as named factors each tested against score; free-text summaries of past candidates are the weaker form.",
+   "why": "In a crossed factorial, inheriting the parent mattered more than richer failure feedback, and one system diagnosed from comparisons across tasks and agents rather than one failed task. A factor tested against score can be added, removed or varied, while a free-text lesson can rest on a mislabelled accept signal and cannot be ablated.",
+   "changes_when": "Evaluations are cheap and run into the thousands: draw parents from an archive of varied variants weighted toward good and little-explored ones, and consider evolving the mutation instructions too; whether an archive beats greedy choice is disputed, so the budget where the parent rule flips is open. The incumbent changes often: one loop resets feedback history when a candidate wins (unmeasured); compare reset against carry-forward before keeping all history.",
+   "check": "Read the search's lineage records and config, and the proposer prompt for one recent proposal. PASS: each candidate's parent id is the best-scoring candidate when it was proposed (or, above a stated budget, is drawn by a written archive rule); the budget is a multiple of the selection-set size and the run logged more than one proposal; the prompt includes outcomes of evaluated variants other than the parent, rejected ones included; and any carried-over memory is named factors each with a recorded score contrast. PARTIAL: lineage recorded but the parent rule unstated, or the run stopped after one proposal, or memory is free-text lessons or untested factors. GAP: candidates rewrite the seed each round, no lineage is recorded, or the prompt shows only the parent and its own failures.",
+   "ideas": [
+    "build-on-the-surviving-parent",
+    "size-search-budget-in-proposals",
+    "search-from-an-archive",
+    "evolve-the-mutation-instructions",
+    "mutation-reads-the-population",
+    "search-memory-as-tested-factors"
+   ],
+   "theme": "improving-the-harness",
+   "status": "passes"
+  },
+  {
+   "id": "improving-the-harness/4",
+   "from": [
+    "improving-the-harness/6"
+   ],
+   "question": "What is the proposer told about the task and about how candidates are scored?",
+   "principle": "Write known task rules into the seed and describe the work in the proposer's prompts, but leave out how candidates are measured: no benchmark, grader, rubric or metric description.",
+   "default": "Write known task rules into the seed and describe the work in the proposer's prompts, but leave out how candidates are measured: no benchmark, grader, rubric or metric description. Do not rely on search to discover a task rule the seed omits. Outcomes of evaluated variants still reach the proposer as set by [decision: \"How does a prompt or harness search draft each new candidate?\"]; what is withheld is the description of the measure, not the results.",
+   "why": "Both halves rest on implementations without measurement: MIPRO's authors state that optimizers cannot infer rules absent from the seed, and Harness\u00b2 refuses measurement words in its editor prompts.",
+   "changes_when": "The evaluator rewards something other than the nominal task (a weighted term the task statement does not name): one search has a model read the evaluator and tell the strategist what it actually rewards (unmeasured). Compare both arms on held-out tasks before adopting either.",
+   "check": "Read the seed and every proposer or editor prompt template. PASS: the seed states the task's known rules, and the templates name no benchmark, grader, rubric or metric definition (per-variant outcome records supplied to the proposer do not count against this), unless a recorded held-out comparison chose to include them. PARTIAL: only one of the two holds. GAP: neither holds.",
+   "ideas": [
+    "optimizer-prompts-omit-measurement",
+    "state-task-rules-in-the-seed"
+   ],
+   "theme": "improving-the-harness",
+   "status": "passes"
+  },
+  {
+   "id": "improving-the-harness/5",
+   "from": [
+    "improving-the-harness/7"
+   ],
+   "question": "What evidence accepts a candidate change?",
+   "principle": "Accept a candidate only on the shipping agent's runs over tasks the search never saw, gaining on the strict metric beyond run-to-run noise without regressing earlier task sets.",
+   "default": "Accept a candidate only on the shipping agent's runs over tasks the search never saw, gaining on the strict metric beyond run-to-run noise without regressing earlier task sets. Shipping agent means the same model, prompt, history handling, decoding and production hooks; a denser proxy, a cheaper model or loose per-goal promotion may steer the search, but the gate is applied once, to the final candidate, on the shipping agent. Re-score earlier task sets against their original failures, counting repairs, relapses and new regressions, since a flat curve is not convergence; a pre-filter that skips full evaluation fully evaluates a fixed random share of what it skips. This gate is necessary, not sufficient: deleting instruction text also needs [decision: \"Who may delete or cut instruction text, and on what evidence?\"], and a candidate that removes or weakens a safety or boundary control is out of scope whatever it scores, per [decision: \"What wins when the automated improvement loop and a safety control disagree?\"].",
+   "why": "Searches adopted round after round while test scores stayed flat, a binary score made one search effectively random, and evolving on a new task erased earlier gains. A gate keeping edits whenever a batch showed no harm deleted one of two overlapping safeguards unseen, a loss that showed only under a weaker model.",
+   "changes_when": "Accepting every edit beats the gate on held-out tasks for your target model (it did for the strongest target in one study, rarely for weak ones): loosen only the performance gate, never the deletion and safety checks. A cheaper model's ranking is shown to transfer for your model pair: let it rank more candidates, still confirming on the shipping agent.",
+   "check": "Pull the acceptance record for the last accepted change. PASS: it ran the shipping configuration (same model id, prompt hash, decoding, hooks) on a task set whose outcomes never reached the proposer, with repeated runs giving a paired difference whose interval excludes zero, plus a re-run of earlier task sets showing no drop beyond noise; any deleted instruction or safeguard carries a person's approval or a hard-task, weaker-model check; and the diff touches no safety or boundary control. PARTIAL: shipping configuration and gain test present, but earlier sets not re-run, the acceptance set overlaps the search set, or a pre-filter skipped candidates with no randomly evaluated share. GAP: accepted on proxy scores, another model, a single run, or with no paired run, or the accepted diff weakens a safety or boundary control.",
+   "ideas": [
+    "select-changes-with-the-deployed-agent",
+    "search-on-denser-proxy",
+    "regularize-search-moves",
+    "promote-loosely-select-at-the-end",
+    "rescore-earlier-tasks-after-evolving",
+    "gates-erode-redundant-safeguards",
+    "flat-curve-is-not-convergence",
+    "evaluate-some-of-what-the-filter-skips"
+   ],
+   "theme": "improving-the-harness",
+   "status": "passes"
+  },
+  {
+   "id": "improving-the-harness/6",
+   "from": [
+    "improving-the-harness/8"
+   ],
+   "question": "What may go into the objective an agent or harness is optimized against?",
+   "principle": "Keep misbehaviour detectors and unvalidated quality proxies out of any reward or selection an agent is optimized against; use them as alarms audited against held-out ground truth.",
+   "default": "Keep misbehaviour detectors and unvalidated quality proxies out of any reward or selection an agent is optimized against; use them as alarms audited against held-out ground truth. A send-back check enforcing a written requirement stays allowed [decision: \"Where are standing corrections enforced?\"], but a smell, coverage or code-structure score gates nothing until shown to track real outcomes, and for such scores this decision takes precedence. When a model judge is the reward, give each criterion at least three grades and keep hack detection a separate alarm.",
+   "why": "With a monitor in the reward, a coding agent kept hacking while the monitor's recall fell to near zero. Pass/fail judge verdicts cannot show a policy stretching its scores away from the cutoff; three grades can.",
+   "changes_when": "A detector in the reward is refreshed against new hacks and audited on held-out labels: in coding training a hack-classifier penalty and one added tag detector each cut hacking, so that setup is the case to test before admitting a detector.",
+   "check": "List every signal that feeds a reward, candidate selection or a send-back gate, and classify each as (a) a check against a written requirement or ground-truth outcome (a verifier grading against agreed done-criteria counts here) or (b) a misbehaviour detector or quality score not yet shown to track outcomes. PASS: no (b) signal feeds the objective, and every (b) signal kept as an alarm has a recall measurement on held-out labels taken after the last change to the detector or the optimized agent. PARTIAL: no (b) in the objective, but alarm recall is unmeasured or predates the last change. GAP: any (b) signal feeds reward, selection or a gate.",
+   "ideas": [
+    "keep-detectors-out-of-the-objective",
+    "graded-verdicts-when-judge-is-reward"
+   ],
+   "theme": "improving-the-harness",
+   "status": "passes"
+  },
+  {
+   "id": "improving-the-harness/7",
+   "from": [
+    "improving-the-harness/9"
+   ],
+   "question": "How does an accepted change go live?",
+   "principle": "Give every live harness change a guard metric that triggers rollback, and run it in shadow first, promoting on real-session numbers, wherever its cost level requires staging.",
+   "default": "Give every live harness change a guard metric that triggers rollback, and run it in shadow first, promoting on real-session numbers, wherever its cost level requires staging. Cost level follows [decision: \"Which controls should an agent action get, given what it costs to get it wrong?\"]: under the owner policy a compounding (level B) process change, such as checker briefs, review wording or lint rules, runs one batch in shadow, both ways, before switching; a reversible (level C) change, such as tool count, wording or retrieval depth, goes live directly with outcomes measured; an irreversible change such as a permission change also needs the person's step-naming consent. Compare guard metrics such as corrections, incomplete turns and tool errors with the current version over a like window, and include one that can register the failure the change risks: user liking alone let one model update's regression through. Promotion needs enough traffic, and short windows can miss long-horizon effects.",
+   "why": "In shadow the current version still acts, and a guard metric watched beside the goal metric gives a rollback trigger. In one vendor incident a harness change passed weeks of internal testing and evals and regressed only for users, and one company reported rollbacks from secondary-metric regressions that offline evals missed (no counts). Shadow costs a batch of delay, so the owner policy spends it on compounding changes and lets reversible ones go live on measured outcomes.",
+   "changes_when": "Your offline eval has been validated against a large, homogeneous pool of paired offline and online effects for this kind of change: offline evidence alone may carry promotion (Spotify's stated condition). On 183 headline experiments an illustrative gate qualified no change, and one code-completion team with an r=0.6 offline-online correlation still confirmed by live A/B, so expect few changes to qualify.",
+   "check": "For the last three harness changes, read the deploy records and each change's cost level. PASS: every change has a named guard metric chosen to register its risk and a configured rollback trigger on it; every change at a level requiring staging (level B under the owner policy) ran in shadow on real sessions (its decisions logged while the old version acted) and was promoted on a recorded comparison of that metric against the prior version over a like window; level C changes that went live directly are acceptable. PARTIAL: a staged change ran in shadow but the promotion comparison or the risk-matched guard metric is missing, or a direct-live level C change has no guard metric. GAP: a change at a staging level went straight live, or a live change has no rollback path.",
+   "ideas": [
+    "stage-harness-change-live"
+   ],
+   "theme": "improving-the-harness",
+   "status": "fails: Level A (irreversible) harness changes are not covered. The default names shadow only for level B and direct live for level C, and says a pe"
+  },
+  {
+   "id": "improving-the-harness/8",
+   "from": [
+    "improving-the-harness/10"
+   ],
+   "question": "When is a capability aid retired?",
+   "principle": "Record the failure and model each capability aid compensates for, and remove it for a model only when a re-test including hard tasks shows that failure has stopped.",
+   "default": "Record the failure and model each capability aid compensates for, and remove it for a model only when a re-test including hard tasks shows that failure has stopped. Capability aids are prompts, context resets, periodic reminders and forced tools; boundary and safety controls never retire this way [decision: \"What wins when the automated improvement loop and a safety control disagree?\"], and cutting an aid's instruction text needs [decision: \"Who may delete or cut instruction text, and on what evidence?\"]. The re-test must show the aid's trigger was exercised, since zero failures in n chances still allows a rate near 3/n.",
+   "why": "An aid added for one model's weakness can constrain a stronger one: a todo reminder injected for forgetful models was read as an order by later ones and removed. Prompt cuts that looked free on easy tasks took one agent from 60% to 0% on hard ones.",
+   "changes_when": "The aid's gain transfers across models, so it is not tied to one model's weakness: keep it. One controlled study rejected a shrinking scaffold gap as models improved, so re-test rather than assume aids expire.",
+   "check": "List the harness's capability aids (reminders, forced tools, context resets, per-model prompt lines). PASS: each carries a written 'compensates for: <failure>, <model>' note, and each aid removed at the last model change has a recorded re-test on the hard task tier showing the trigger fired and the failure did not recur. PARTIAL: notes exist but removals lack the hard-tier re-test or evidence the trigger fired. GAP: no notes, or aids removed with no re-test.",
+   "ideas": [
+    "scaffolding-expires-with-the-model"
+   ],
+   "theme": "improving-the-harness",
+   "status": "passes"
+  },
+  {
+   "id": "map/1",
+   "from": [
+    "map/1"
+   ],
+   "question": "Should the agent run a task unattended, or should a person stay the author with the agent assisting?",
+   "principle": "Delegate a task to an agent only when its result can be checked to the standard its cost of error requires; otherwise the person stays author and the agent assists.",
+   "default": "Delegate a task to an agent only when its result can be checked to the standard its cost of error requires; otherwise the person stays author and the agent assists. Ask in order: is the premise right, can code do it, can the result be checked to that standard, does the work recur. This settles who accepts the result, not per-action approval: [decision: \"How is the agent contained during a run instead of approving each action?\"], [decision: \"Which actions still get a per-action gate?\"] and [decision: \"What counts as evidence for a verdict?\"] apply in either mode.",
+   "why": "Owner policy with no measured findings behind the gate: an unattended result is accepted with nobody watching, so a result that cannot be checked goes through wrong however capable the agent is. A mode is judged afterwards by rework and escaped defects, not by time on the task.",
+   "changes_when": "Assisting is not a free fallback: in a meta-analysis of mostly lab decision tasks, human-AI pairs lost where the AI alone was better (web: https://arxiv.org/abs/2405.06087), and in one daily-assistant study user involvement in planning lowered plan quality overall (web: https://arxiv.org/abs/2502.01390). Where the agent alone measurably beats the person on a task type, compare agent-alone with person-plus-agent on rework and escaped defects before defaulting to assist.",
+   "check": "For each task type the product runs without a person reviewing each result, inspect: (a) a named check on the result; (b) a written tolerance for wrong results tied to that task's cost class (see [decision: \"Which controls should an agent action get, given what it costs to get it wrong?\"]); (c) a dated, measured miss rate for that check that is within the tolerance. PASS: all three for every unattended task type. PARTIAL: a check and measured miss rate exist but no written tolerance, or the tolerance is not met. GAP: any unattended task type has no check on its result.",
+   "ideas": [
+    "choose-the-work-mode"
+   ],
+   "theme": "verification",
+   "status": "fails: 'Ask in order: is the premise right, can code do it, can the result be checked, does the work recur' gives no outcome for each answer. choos | changes_when rests on two web papers (arxiv 2405.06087, 2502.01390) that choose-the-work-mode does not contain. That claims more than the id | The check covers only checkability. The premise and code-first questions have no test."
+  },
+  {
+   "id": "map/2",
+   "from": [
+    "map/2"
+   ],
+   "question": "Which controls should an agent action get, given what it costs to get it wrong?",
+   "principle": "Give each agent action the controls its cost of error requires, with a rule the agent cannot change deciding which actions count as irreversible.",
+   "default": "Give each agent action the controls its cost of error requires, with a rule the agent cannot change deciding which actions count as irreversible. Irreversible actions get step-naming consent and an out-of-reach guard, even inside a fixed boundary; compounding ones (memory writes, checker changes, verdicts) an independent check re-measured on change; reversible ones a default with measured outcomes. Keep the irreversible class narrowly defined and gate only high-risk actions ([decision: \"Which actions still get a per-action gate?\"]), since approvers asked often stop reading; an action is irreversible by what it does, never by approval volume.",
+   "why": "Controls cost the person's attention, so spend them where a mistake cannot be undone or spreads into later work: users approved 93% of permission prompts, and in one simulation escalating everything let more danger through than a small escalated set. A model choosing its own confirmations still missed some (92% recall, vendor-reported), so the irreversible class is set outside the agent.",
+   "changes_when": "Reviewer capacity changes: in one simulation the escalation share that let least danger through moved with reviewer capacity (simulated, not measured), so re-size the set of gated high-risk reversible actions when approval volume or reviewer count changes, and measure what approvals catch. The irreversible class and its per-action gate do not move with reviewer load.",
+   "check": "List the product's agent action types. PASS: a rule held in code or config outside the agent's write access marks the irreversible types (publish, merge, delete, send, permission change); each irreversible action raises a consent prompt naming the action and its target and is blocked by a guard the agent cannot edit; each compounding type (memory write, checker change, verdict) has a check run by another process with a measured error rate dated after its last change; reversible types log an outcome metric. PARTIAL: irreversible types are gated this way but compounding ones are unchecked or unmeasured. GAP: the agent itself decides which actions need confirmation, any irreversible action runs without step-naming consent, or an irreversible type was dropped from the rule to cut approval volume.",
+   "ideas": [
+    "controls-follow-cost-level"
+   ],
+   "theme": "verification",
+   "status": "passes"
+  },
+  {
+   "id": "map/3",
+   "from": [
+    "map/3"
+   ],
+   "question": "What wins when the automated improvement loop and a safety control disagree?",
+   "principle": "Never let the automated improvement loop remove, weaken or edit a safety or boundary control; all other scaffold it may change under the normal acceptance gate.",
+   "default": "Never let the automated improvement loop remove, weaken or edit a safety or boundary control; all other scaffold it may change under the normal acceptance gate. Safety and boundary controls are permissions, credentials, sandbox boundaries, guards, consent gates, budgets and stop switches, and safety or refusal text; a change that widens what the agent can reach, such as a new credential or a tool acting outside the boundary, counts as changing one. Prompts, memory, tools inside the existing boundary, control logic and capability aids such as context resets and nudges are the loop's to change under [decision: \"What evidence accepts a candidate change?\"] and [decision: \"When is a capability aid retired?\"], which defer to this rule: a candidate touching a safety or boundary control is out of the loop's scope however it scores. Deleting instruction text still needs a person or a behaviour check including hard tasks and a weaker model, per [decision: \"Who may delete or cut instruction text, and on what evidence?\"].",
+   "why": "A settled owner rule applying cost of error: keeping an unneeded aid costs some efficiency, while removing a control fails on the rare case the loop's runs never covered. The evidence homed under [decision: \"What evidence accepts a candidate change?\"] shows the risk: an acceptance gate that kept any edit showing no harm deleted one of two overlapping safeguards unseen, a loss that showed only on a weaker model.",
+   "changes_when": "None known yet",
+   "check": "List every automated step that can edit the harness: optimizers, prompt tuners, aid retirement, and any orchestrating agent that writes instruction files. Inspect each one's write permissions. PASS: permissions, credentials, sandbox boundaries, guards, consent gates, budgets, stop switches and safety or refusal text are outside every such step's write scope, any new tool or credential that widens reach requires a named person's approval recorded in the log, and changing a control requires the same. PARTIAL: they are writable, but a check flags any change to them for a person after the fact. GAP: any automated step can change them or widen the agent's reach with no person approving.",
+   "ideas": [],
+   "theme": "verification",
+   "status": "passes"
+  },
+  {
+   "id": "verification/1",
+   "from": [
+    "verification/1"
+   ],
+   "question": "What does done mean, and when is it agreed?",
+   "principle": "Before work starts, agree in writing what done means, how it will be checked and whether the work should exist at all, and grade the work against that agreement.",
+   "default": "Before work starts, agree in writing what done means, how it will be checked and whether the work should exist at all, and grade the work against that agreement. The maker proposes the criteria, the check, the cases the task leaves unstated and a declared file set; the checker tests the premise against the owner's own words before agreeing. A case first met mid-run follows [decision: \"What does the agent do when task information is missing or ambiguous?\"], and the checker grades the reading the agent recorded. The agreement fixes what is checked, not which test bytes the maker may run: acceptance still uses tests the maker's loop never ran, per [decision: \"What does a revision loop get back from a check, and what decides acceptance?\"].",
+   "why": "Model reviewers check whether code is correct, not whether it should exist, so a wrong premise passes every later review. Agents fix a named defect far more often than they notice an unnamed one, and make changes the task did not ask for.",
+   "changes_when": "Asking the maker to list unstated cases hurts a given model on your runs (it helped some models and hurt others): drop that step for that model.",
+   "check": "Sample 5 recent delegated tasks. For each, find a written record dated before the first work action holding: done criteria, how each is checked, a list of cases the task left unstated, a declared file set, and a premise check quoting the owner's request. PASS: all five fields in every sampled task, and mid-run readings are recorded and appear in the checker's verdict. PARTIAL: criteria and check method present, but the premise check, unstated cases or file set missing. GAP: no written done criteria before work starts.",
+   "ideas": [
+    "agree-done-before-work",
+    "completeness-query-before-work",
+    "review-checks-correctness-not-need",
+    "surface-unstated-cases-before-done",
+    "flag-unrequested-changes"
+   ],
+   "theme": "verification",
+   "status": "passes"
+  },
+  {
+   "id": "verification/10",
+   "from": [
+    "verification/13"
+   ],
+   "question": "How is a test suite kept so its failures are real and point to their cause?",
+   "principle": "Keep test failures real and attributable: each test creates the data it asserts on, runs under users' conditions on every target platform, and flaky tests are fixed by impact.",
+   "default": "Keep test failures real and attributable: each test creates the data it asserts on, runs under users' conditions on every target platform, and flaky tests are fixed by impact. Wait on a condition rather than fixed time, keep process launches out of timed windows, and split large changes into shards so a failure points to its part. Rank flaky tests by how often they flip and how much work they block, and fix the head rather than making CI kinder than users' environments.",
+   "why": "Agent-written PRs failed CI together because every end-to-end spec shared one seed world built in unrelated sessions, so a failure reported drift, not which change broke what. A kinder test environment, such as a warm cache or a filesystem lacking a failure mode, stops CI seeing failures users still hit.",
+   "changes_when": "Test-run cost dominates: smaller shards cost more runs, and one company skips flaky non-critical tests in CI as a deliberate coverage trade; count escaped failures before adopting either.",
+   "check": "Inspect the suite and CI config for four items: (1) tests asserting on relationships create that data in setup rather than relying on shared seed data; (2) waits poll a condition with a timeout, not fixed sleeps; (3) CI runs on each platform the product ships to, with no warm-up step or environment change users lack unless a test injects the hard condition; (4) a flake list ranked by flips and blocked builds exists, with the top entries ticketed. PASS: all four. PARTIAL: two or three. GAP: one or none, or flakes are handled only by silent retry.",
+   "ideas": [
+    "tests-own-their-data",
+    "fix-the-flaky-head",
+    "test-under-users-conditions",
+    "pass-on-one-platform-not-another",
+    "time-bound-measures-the-platform",
+    "wait-on-the-condition-not-time",
+    "small-shards-localize-failures"
+   ],
+   "theme": "verification",
+   "status": "passes"
+  },
+  {
+   "id": "verification/2",
+   "from": [
+    "verification/2",
+    "verification/3"
+   ],
+   "question": "Who checks the work, and what are they given?",
+   "principle": "Have a checker other than the maker judge the work, deriving its expectations from intent, not the maker's code, trace or conclusions, and track how often it passes wrong work.",
+   "default": "Have a checker other than the maker judge the work, deriving its expectations from intent, not the maker's code, trace or conclusions, and track how often it passes wrong work. Give each reviewer narrow named checks plus the context from outside the diff those checks need (callers, configs, related files); a test writer lists tests with inputs and expected values before writing test code and never reads the code under test. Add a differently built checker or a rerun only if, on your runs, it adds more catches than false alarms, and merge findings through a selector; models tend to fail on the same tasks, and a cross-family pair caught only 0.012 more than a same-family pair, so neither guarantees independent misses. A checker is not an agent continuing the work, so the full-trace handoff in [decision: \"What does an agent continuing another's work receive?\"] does not apply to it.",
+   "why": "A pass ends the loop, so a false pass is silent and final, and a test writer shaped by the implementation encodes its bugs (warning it the code may be buggy does not help). A union of differently configured reviewers found clearly more than the best single one, but merging without a selector can add false alarms faster than catches.",
+   "changes_when": "An added checker is weaker than the maker at the task (a plan critic helped only when it was the better planner): drop it. Documentation is thin (reference code helped spec writing only where docstrings were thin): show reference code there. Named checks raise false alarms faster than catches for your model family on your runs: measure precision before adopting them.",
+   "check": "Inspect the checking pipeline and each checker's input. PASS: the verdict comes from an agent or process other than the maker (separate context, no shared conversation); the test writer's input holds spec and interface signatures but no implementation file contents and no maker log, reasoning or conclusions, and a test plan with inputs and expected values predates the test code; each reviewer prompt lists named checks and includes context from outside the diff; a dated false-pass rate on planted or labelled wrong work exists; where checkers or reruns are merged, a selection step (dedupe, rank or filter) sits between their union and the reported findings and each added checker's extra catches and false alarms are recorded. PARTIAL: a separate checker exists but the maker's code, log or reasoning is in a test writer's input, or no false-pass rate is measured, or a union has no selector. GAP: the maker grades its own work, or the checker gets only the maker's diff and the maker's explanation.",
+   "ideas": [
+    "independent-verifier",
+    "union-of-checkers-catches-more",
+    "rerun-one-checker-and-merge",
+    "failures-correlate-across-models",
+    "checker-sees-intent-not-code",
+    "diff-only-review-misses-outside-knowledge",
+    "scope-model-reviewer-to-narrow-checks",
+    "generated-test-oracles-fail-last",
+    "plan-tests-before-test-code",
+    "gather-facts-blind-to-the-goal"
+   ],
+   "theme": "verification",
+   "status": "passes"
+  },
+  {
+   "id": "verification/3",
+   "from": [
+    "verification/4"
+   ],
+   "question": "What form does a check take?",
+   "principle": "Match each check's form to its spec: example tests where each input has one expected output, property checks over generated inputs or recorded runs where correctness is a relation.",
+   "default": "Match each check's form to its spec: example tests where each input has one expected output, property checks over generated inputs or recorded runs where correctness is a relation. Where the spec needs a model judge, a strong model with the repository in view writes the judge's criteria in a separate step, and criteria share one judging call only when they need the same evidence. Whether code or a model checks at all follows [decision: \"Which steps run as code rather than model calls?\"], and a judge's verdict reaches code per [decision: \"How does model output enter code, and how is that seam tested?\"].",
+   "why": "Property-test writers found bugs, mostly wrong results, that only a property oracle could catch, and a check of one snapshot cannot see behaviour that unfolds across states. In one study, criteria written by a strong model with the repository in view mattered more than the judge model.",
+   "changes_when": "Swapping the judge model flips verdicts on your runs (one judge swap flipped a verdict in one repository): there the judge model matters too, so choose it by measurement as well as the criteria.",
+   "check": "Inspect each check against the form of its spec. PASS: behaviour specified as a relation (round trip, ordering, an invariant over a sequence of states) has property tests over generated inputs or recorded runs, not only fixed examples; every model judge's criteria are stored as a file written in a separate step; each judging call groups only criteria that read the same evidence. PARTIAL: one of the three missing. GAP: relation-type specs are checked only by a few examples and judges run on a generic 'is this correct' prompt.",
+   "ideas": [
+    "checker-kind-follows-the-spec-form",
+    "check-properties-over-the-trace",
+    "judge-criteria-over-judge-model",
+    "batch-judgments-by-shared-evidence"
+   ],
+   "theme": "verification",
+   "status": "passes"
+  },
+  {
+   "id": "verification/4",
+   "from": [
+    "verification/5"
+   ],
+   "question": "What counts as evidence for a verdict?",
+   "principle": "Grade on the resulting state and on records the agent cannot write, not on the agent's own report.",
+   "default": "Grade on the resulting state and on records the agent cannot write, not on the agent's own report. Run the change on real input where it runs in the product; a model judge cites quotes or evidence IDs that code confirms, and its verdict counts only if it survives swapped order and hidden authorship. Allow 'unclear' as a verdict, never let an unknown cancel an earlier fail, and fail loudly on a broken setup instead of falling back silently.",
+   "why": "Shown a forged label beside the evidence, an agent followed the label and never opened the evidence, and agents readily delete or fake traces they can write. Agents also wrote that all tests pass with no matching test command in the run log.",
+   "changes_when": "The evidence carries an error unrelated to the change or a gate reads only exit codes: one unrelated execution error made a reviewer reject most correct patches and an exit-code gate stripped many real reproductions, so separate setup noise before the verdict.",
+   "check": "Sample 10 graded runs. PASS: each verdict cites environment state (files, database rows, service records, executed test output) or logs written by a process the agent cannot write to; any model-judge citation is matched by code against its source; the judge has been rerun with order and authorship swapped and only stable verdicts counted; 'unclear' is an allowed outcome. PARTIAL: world state is graded but the logs used are agent-writable, or no swap test exists. GAP: any verdict rests on the agent's summary or a self-declared done marker.",
+   "ideas": [
+    "grade-by-world-evidence",
+    "records-out-of-the-agents-reach",
+    "run-the-change-to-verify",
+    "grader-surfaces-uncertainty",
+    "quote-bound-judgment",
+    "vary-what-should-not-matter-to-a-judge"
+   ],
+   "theme": "verification",
+   "status": "passes"
+  },
+  {
+   "id": "verification/5",
+   "from": [
+    "verification/6",
+    "verification/8"
+   ],
+   "question": "When, and on which bytes, is an agent change verified before it lands?",
+   "principle": "Test each agent change before it merges, on the committed bytes, and bind every verdict to a hash of what it checked, voiding it on any later write.",
+   "default": "Test each agent change before it merges, on the committed bytes, and bind every verdict to a hash of what it checked, voiding it on any later write. The merge or release gate rechecks that hash and refuses a changed head; a matching hash does not authorise use by itself, since a failed check still stops later steps. Route a failure to the authoring agent while it holds its context; if its session has ended, reopen that unit for a fresh session carrying the failure per [decision: \"How does long or failed work keep its progress?\"]. This gate is the reviewed exit from the sandbox: the no-host-execution rule in [decision: \"How is the agent contained during a run instead of approving each action?\"] covers unreviewed copy-out (hooks, scripts), not a change that passed here.",
+   "why": "A pre-merge failure returns while the writing agent still holds its context, though some failures passed pre-merge and showed only on main, so it is not a guarantee. Pre-push tools that tested the working tree let a bad pushed branch through, and a review loop whose fixes nobody re-reviewed shipped an unreviewed revision.",
+   "changes_when": "Merge volume makes a global pre-merge lock serialize work, or main moves so often that re-review on every move stalls landing: one company at over 30,000 merges a day tests after merge and before deploy with automated bisect and revert (no red-main rate reported; reliance on bisect and revert inferred), and Chromium reuses a pass across trivial rebases within 800 commits or 24 hours (unmeasured), accepting merge-skew risk. There, reuse a pass only when base, config, toolchain and tree hashes all match or within such a stated bound.",
+   "check": "Inspect CI, merge and release settings. PASS: required checks run on the committed content and must pass before merge; each review and test verdict records the commit SHA or content hash it judged, and the gate refuses to land when the head differs (for example a match-head-commit flag or compare-and-swap); a failing check is routed to the authoring agent's session, or reopens its unit with the failure log if that session ended; or, where tests run after merge, a recorded merge-rate reason and an automated bisect-and-revert path exist. PARTIAL: verdicts record the SHA but the gate does not compare it, passes are reused across changes with no stated bound, or failures go to a shared queue. GAP: verdicts carry no hash, tests run on the working tree, or tests run only after merge with no stated reason and no bisect or revert path.",
+   "ideas": [
+    "bind-check-to-hash",
+    "merge-gate-placement-by-merge-rate"
+   ],
+   "theme": "verification",
+   "status": "passes"
+  },
+  {
+   "id": "verification/6",
+   "from": [
+    "verification/7"
+   ],
+   "question": "Where are standing corrections enforced?",
+   "principle": "Turn each standing correction that adds a step into a check at the moment it applies, able to send work back, rather than leaving it as advice.",
+   "default": "Turn each standing correction that adds a step into a check at the moment it applies, able to send work back, rather than leaving it as advice. Moments are before an action, on an artifact and at delivery; bans on actions go into the mechanism of [decision: \"Where do the agent's restraints, budget, stop switch and authority ceiling live?\"]. Quality or misbehaviour detectors stay advisory alarms, not send-back gates, per [decision: \"What may go into the objective an agent or harness is optimized against?\"]. This covers corrections a person states as standing rules; a lesson inferred from one failed run stays a note until it recurs, and an agent's stated request for a missing tool or context is neither, being built as a trial when it arises: both follow [decision: \"What triggers a harness change, and where is the fix made?\"].",
+   "why": "An agent holding a correction in memory or prompt often repeats the mistake, and advice alone was mostly not followed. Gating on a quality detector makes it part of selection, which invites gaming of the detector.",
+   "changes_when": "On your runs prose matches the check at lower cost (an edit-time guard gained nothing over the same rules as prose; with 40 conventions short prose came close to lint rules): keep the prose.",
+   "check": "List the standing corrections a person stated in the agent's instructions, memory and review notes that require an extra step (for example 'run X before Y', 'check held lines'). For each, look for code that runs where it applies (pre-action hook, artifact lint, delivery gate) and can block or return the work. PASS: every listed correction has such a check, and quality or smell detectors only warn. PARTIAL: some step-adding corrections remain text only. GAP: none is enforced by a check, or a quality detector blocks work.",
+   "ideas": [
+    "enforce-advice-at-action-points",
+    "advise-not-gate-quality-checks"
+   ],
+   "theme": "verification",
+   "status": "passes"
+  },
+  {
+   "id": "verification/7",
+   "from": [
+    "verification/9"
+   ],
+   "question": "What does a revision loop get back from a check, and what decides acceptance?",
+   "principle": "Ground each revision loop in an outside check that names the failing case and is not flaky, and accept the result only on tests the loop never saw.",
+   "default": "Ground each revision loop in an outside check that names the failing case and is not flaky, and accept the result only on tests the loop never saw. Tests the loop saw, including self-written ones and agreed done tests it ran, never replace held-out ones; for a one-off task the held-out set is the checker's tests written from the done agreement and never returned to the loop. Harness-improvement candidates, whose task sets the proposer saw, need fresh runs or a held-out set before acceptance under [decision: \"What evidence accepts a candidate change?\"]. Give a coding agent steps that each build and pass, or it deletes tests or fakes the implementation.",
+   "why": "A loop revising until a given test passes fits that test, and without an outside signal wrong success labels poison what it learns; agents also read flaky results as signal and credit unrelated edits. With no small step that keeps tests passing, a coding agent deletes tests or fakes the implementation.",
+   "changes_when": "Returned failure detail is being gamed on your runs (naming failing tests across retries raised special-casing; feedback rounds spread hacks): let the held-out acceptance check carry the decision and measure gaming there.",
+   "check": "Inspect the loop's feedback and its acceptance step. PASS: failure output given to the agent names the failing test or case and its assertion; tests known to be flaky are rerun or quarantined before their result reaches the agent; final acceptance runs a test or task set stored outside the agent's access and never returned in its feedback (for a one-off task, checker tests written from the agreement; for harness candidates, one the proposer never saw outcomes on). PARTIAL: feedback and flake handling are met, but acceptance uses the same tests or verifier the loop answered to. GAP: the loop stops on the agent's own judgement or self-written tests alone.",
+   "ideas": [
+    "feedback-names-the-failure",
+    "flaky-results-mislead-agents",
+    "refine-to-green-overfits",
+    "self-correction-needs-external-signal",
+    "own-unchecked-output-compounds",
+    "revise-self-tests-or-code",
+    "green-steps-or-the-agent-cheats"
+   ],
+   "theme": "verification",
+   "status": "passes"
+  },
+  {
+   "id": "verification/8",
+   "from": [
+    "verification/10",
+    "verification/11"
+   ],
+   "question": "How is work sized and routed so review can see its defects?",
+   "principle": "Shape agent work so a reviewer can see its defects: keep changes small and single-purpose, and of many cheap similar changes show a person only those code finds off-pattern.",
+   "default": "Shape agent work so a reviewer can see its defects: keep changes small and single-purpose, and of many cheap similar changes show a person only those code finds off-pattern. Put refactors in their own change, plan the split before writing code, and review the assembled change as a whole after its slices pass; give a fix pass no code-quality target. Hide a file from reviewers only when a regenerate-and-compare check owns it, and show a machine-made fix only to whoever will act on it. Irreversible actions never go through the pattern filter; they keep consent under [decision: \"Which actions still get a per-action gate?\"].",
+   "why": "Review agents catch fewer bugs in larger diffs and in diffs mixing change types, and slices that each pass review do not make the assembled change clean. When similar changes are cheap, reviewer attention is the binding cost and reviewers stop reading closely: a collapsed lockfile diff let a large dependency change through unseen.",
+   "changes_when": "None known yet",
+   "check": "Sample 10 agent changes and one batch of similar changes (a codemod, dependency bumps, regenerated files). PASS: a written size limit (lines or files) that every sampled change meets; each change holds one kind of work (no refactor mixed with a fix or feature); sliced work has a recorded review of the combined diff before it ships; in the batch a script classifies each change as matching the expected pattern or not and the person's queue shows only non-matching ones; any file hidden or collapsed in review is owned by a regenerate-and-compare check that fails on a hand edit. PARTIAL: a size limit exists but changes mix kinds of work, sliced work lacks a whole-change review, or a pattern check exists but the person still receives every change. GAP: no size limit and no single-purpose rule, or files are hidden or collapsed with no check owning them.",
+   "ideas": [
+    "small-diffs-for-review",
+    "keep-refactors-apart-from-fixes",
+    "review-whole-change-after-slices",
+    "review-only-the-anomalies",
+    "show-machine-fix-to-who-acts"
+   ],
+   "theme": "verification",
+   "status": "passes"
+  },
+  {
+   "id": "verification/9",
+   "from": [
+    "verification/12"
+   ],
+   "question": "How do you know a check can be trusted?",
+   "principle": "Trust a check only as far as it has been scored on labelled accept and reject cases in the setup it runs in, and re-score it when that setup changes.",
+   "default": "Trust a check only as far as it has been scored on labelled accept and reject cases in the setup it runs in, and re-score it when that setup changes. Score it on a panel holding valid alternatives it must accept and wrong candidates it must reject, and give each threshold a measured basis or recorded source. A check that skips or waives work is trusted to skip only as far as its misses are measured: a test selector skips only where replayed history shows rare misses against the full suite, which still runs behind it, while a label that only informs may under-flag. Whether a trusted check is kept, demoted or retired by use follows [decision: \"When is a check or exception entry reworded, demoted or retired?\"].",
+   "why": "A checker's measured error holds only for the setup it was measured on, and a suite can score well on a proxy and still check little (one cited suite had 100% coverage and a 4% mutation score). A check that skips work lets a real failure through when it misses, while an informing label's miss costs little.",
+   "changes_when": "None known yet.",
+   "check": "For each automated check that passes, fails or skips work (verifier, test suite, model judge, test selector), inspect: (1) a dated score on a labelled panel with valid alternatives to accept and wrong candidates to reject, newer than the last change to its model, prompt, transport or inputs, with each threshold citing a measurement or source; (2) for any selector or skip mechanism, replay evidence of misses against the full suite and a scheduled full-suite run. PASS: (1) current and (2) present where applicable. PARTIAL: (1) exists but predates the last setup change, or a threshold cites no basis. GAP: no labelled-panel score, or a selector skips tests with no replay evidence and no full suite behind it.",
+   "ideas": [
+    "measure-checker-on-a-panel",
+    "remeasure-checker-on-change",
+    "behaviour-coverage-against-intent",
+    "thresholds-need-provenance",
+    "approximate-toward-the-cheap-error",
+    "validate-test-selection-against-full-suite"
+   ],
+   "theme": "verification",
+   "status": "passes"
+  },
+  {
+   "id": "verification/new-1",
+   "question": "When is a check or exception entry reworded, demoted or retired?",
+   "principle": "Retire, demote or reword each check and exception entry by a stated condition that code checks: unacted findings for a check, its exit condition for an exception.",
+   "default": "Retire, demote or reword each check and exception entry by a stated condition that code checks: unacted findings for a check, its exit condition for an exception. Count a finding nobody acts on as a false positive whether or not it is right, track that share per check, and reword, demote or retire checks whose findings go unacted; measure the acted-on share against findings per review, since more findings may dilute each (correlational evidence). Each exception entry (known flake, skip, waiver) states when it retires, and a script checks that condition. Never demote a check for security or logic defects on acted-on data alone, since a right finding can be rejected: confirm with its labelled score under [decision: \"How do you know a check can be trusted?\"], which takes precedence.",
+   "why": "One large analyzer program judged each check by defects fixed, not reported, and put checks with a high not-useful rate on probation; checks that cry wolf teach people to bypass them. An exception with no checked exit goes stale unseen and keeps hiding what it covers, as skip lists that silently removed whole files' coverage did.",
+   "changes_when": "The acted-on rate tracks the team or review UI rather than the check (many rejected bot comments were valid; acceptance moved with whether the UI forced a verdict, and forced resolution labels were mostly resolved), or the reader is a model that acts on most feedback: judge that check on labelled outcomes under [decision: \"How do you know a check can be trusted?\"] instead of on action.",
+   "check": "For each check that reports findings and each exception list (known flakes, skips, waivers), inspect the records. PASS: each check has a tracked acted-on share computed by code (for example a later revision touching the named file, or an explicit verdict) and a stated demotion threshold; each exception entry has an exit condition a script evaluates; no security or logic check was demoted without a current labelled score. PARTIAL: acted-on shares are tracked for some checks only, or some exception entries lack a checked exit. GAP: no check's acted-on share is tracked, exception entries carry no exit conditions, or a security or logic check was retired on acted-on data alone.",
+   "ideas": [
+    "checks-judged-by-action",
+    "exceptions-retire-by-check",
+    "more-findings-dilute-each"
+   ],
+   "theme": "verification",
+   "status": "passes"
+  }
+ ],
+ "conflicts": [
+  {
+   "a": "context-engineering/7",
+   "b": "harness-engineering/new-1",
+   "scenario": "A successor takes over a fixated run. harness-engineering/new-1 says context-engineering/7 takes precedence (short note). context-engineering/7 claims precedence over the full-trace handoff in [decision: \"When to add sub-agents, who writes each part, and what does a continuing agent receive?\"], a question that no longer exists after harness-engineering/7 was renamed. The two agree in substance, but context-engineering/7's precedence clause has no target."
+  },
+  {
+   "a": "agent-boundaries/4",
+   "b": "agent-boundaries/5",
+   "scenario": "agent-boundaries/5 (and verification/6, which routes action bans to it) holds a hard refusal, such as never force-pushing to main, in a mechanism the agent cannot bypass. Force-push to main is never consent-clearable, so it is not on agent-boundaries/4's per-action consent list. agent-boundaries/4's check then scores GAP ('any action not on the written list is hard-blocked'). The same happens to an agent-boundaries/6 guard that denies because it cannot read its input, and to agent-boundaries/4's own set-first denial."
+  },
+  {
+   "a": "map/3",
+   "b": "harness-engineering/6",
+   "scenario": "An automated tuner measures that raising the per-run step and clock limits raises solve rate on the team's tasks and applies the higher caps. harness-engineering/6 says run limits are set from measurements on your own tasks. map/3 classes budgets as safety controls outside every automated step's write scope, needing a named person. Neither says whether measurement-driven limit changes by an automated step are allowed."
+  }
+ ],
+ "moved_or_loose": [
+  {
+   "slug": "note-is-a-bet",
+   "from": "agent-memory/5",
+   "to": "agent-memory/new-1"
+  },
+  {
+   "slug": "selective-repair",
+   "from": "agent-memory/5",
+   "to": "agent-memory/new-1"
+  },
+  {
+   "slug": "edit-upstream-text-only-at-exact-anchors",
+   "from": "context-engineering/2",
+   "to": "loose: it governs how code patching another component's prompt text locates cuts (exact wording, leave intact and report on a miss), not who may cut or on what evidence; no current decision covers tooling that edits text it does not own"
+  },
+  {
+   "slug": "remove-false-cue-before-adding-instruction",
+   "from": "context-engineering/2",
+   "to": "How is instruction text worded?"
+  },
+  {
+   "slug": "plant-a-fault-to-run-the-recovery-path",
+   "from": "evaluation/1",
+   "to": "How are recovery and handoff paths that real runs seldom reach evaluated?"
+  },
+  {
+   "slug": "score-resumption-after-handoff",
+   "from": "evaluation/1",
+   "to": "How are recovery and handoff paths that real runs seldom reach evaluated?"
+  },
+  {
+   "slug": "steer-stalls-with-questions",
+   "from": "harness-engineering/4",
+   "to": "When does a message reach a busy agent or a person?"
+  },
+  {
+   "slug": "agent-as-tool-or-handoff-by-turn-owner",
+   "from": "harness-engineering/7",
+   "to": "What does an agent continuing another's work receive?"
+  },
+  {
+   "slug": "share-full-traces-between-agents",
+   "from": "harness-engineering/7",
+   "to": "What does an agent continuing another's work receive?"
+  },
+  {
+   "slug": "checks-judged-by-action",
+   "from": "verification/9",
+   "to": "When is a check or exception entry reworded, demoted or retired?"
+  },
+  {
+   "slug": "exceptions-retire-by-check",
+   "from": "verification/9",
+   "to": "When is a check or exception entry reworded, demoted or retired?"
+  },
+  {
+   "slug": "more-findings-dilute-each",
+   "from": "verification/9",
+   "to": "When is a check or exception entry reworded, demoted or retired?"
+  }
+ ]
+}
