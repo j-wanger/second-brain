@@ -14,7 +14,10 @@ When several independent model questions must be answered before an agent's turn
 
 ## Implementations
 - sources/repos/qybaihe__mu.md: memory, skill and capability-disclosure questions start at message arrival and the pre-turn hook only collects answers already in flight; shadow-mode decisions are logged in the background and never block (unmeasured)
+- sources/web/docs-nvidia-com-nemo-guardrails-v0-22-0-configure-guardrails-yaml-schema-guardra.md: NeMo Guardrails can run two or more independent input or output rails in parallel, without shared state dependencies, to improve latency and throughput (unmeasured)
+- bound: sources/web/docs-nvidia-com-nemo-guardrails-v0-22-0-configure-guardrails-yaml-schema-guardra.md: the docs warn that for CPU-bound rails parallel execution might not improve performance and can add overhead (unmeasured)
 
 ## History
 - 2026-11-18 f-fix-b155: created (verifier fix-b155, log 21039): the b151 store_gap said no idea covers cutting pre-turn latency by sending independent judge questions at message arrival, and f-b151 removed the only line it had been folded into, so the item was stored nowhere; PROCESS resolves such a gap as new
 - 2026-11-24 b184: overlaps relation with overlap-tool-work-with-generation added (partial); statement unchanged
+- 2026-11-24 b188: NeMo Guardrails parallel rails added as a second, independent implementation, with its CPU-bound bound; statement unchanged
