@@ -3,7 +3,7 @@ name: Show an attended agent's state and steps, not silence until the answer
 aliases: [agent progress display, intermediate feedback, avoid silence]
 kind: pattern
 parent: null
-theme: verification
+theme: review-surface
 hubs:
   - {hub: liveness-misjudged, role: primary}
 relations:

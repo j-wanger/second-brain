@@ -229,16 +229,28 @@ if os.path.exists(_mf):  # the page above the seven (THEMES.md v3): first card, 
                        'history': [l[2:] for l in _d.lines('History')]})
 # decisions (owner choice 2026-11-23): each theme's design decisions, the unit features roll up to and the owner signs (db key decision:<id>)
 import decisions as _dc
-_gov = _dc.governance(); _dec_by = collections.defaultdict(list)
-for _id, _x in _dc.load().items():
-    _body = _x['body'].split('\n## History')[0].strip(); _ids = _x.get('ideas') or []
+_gov = _dc.governance(); _dec_by = collections.defaultdict(list); _qid = {}
+_decs = _dc.load()
+for _id, _x in _decs.items(): _qid[_x['question']] = _id
+def _decref(t):  # [decision: "<question>"] cross-references in v2 text -> a link to that decision
+    return re.sub(r'\[decision: "([^"]+)"\]', lambda m: f'[[decision:{_qid[m.group(1)]}]]' if m.group(1) in _qid else m.group(0), t)
+def _dmd(t):
+    h = _md(_decref(t))
+    return re.sub(r'\[\[decision:([a-z-]+/\d+)\]\]', lambda m: f'<a class="nl" href="#" data-odec="{m.group(1)}">{_html.escape(_decs[m.group(1)]["question"])}</a>', h)
+for _id, _x in _decs.items():
+    _main, _open, _hist = _dc.sections_of(_x); _ids = _x['ideas']; _loose = _x['loose']
     _roll = collections.defaultdict(lambda: {'met': 0, 'partial': 0, 'gap': 0})
-    for _s in _ids:
+    for _s in _ids + _loose:
         for _p, _st in _gov.get(_s, []):
             if _st in ('met', 'partial', 'gap'): _roll[_p][_st] += 1
-    _dec_by[_x['theme']].append({'id': _id, 'sk': 'decision:' + _id, 'question': _x['question'], 'statement': _body, 'html': _md(re.sub(r'\n(?=\*\*(Default|Why|Changes when|Exception):)', '\n\n', _body)),
-                                 'ideas': _ids, 'governing': sum(1 for _s in _ids if _s in _gov), 'roll': dict(_roll), 'status': _x.get('status'),
-                                 'history': [l[2:] for l in _x['body'].split('\n## History', 1)[-1].strip().split('\n') if l.startswith('- ')]})
+    _pr = _x.get('principle') or ''; _ck = _x.get('check') or ''
+    # the signed text: principle, Default / Why / Changes when, check (audit notes under "## Open" are not signed text)
+    _stmt = '\n'.join(t for t in (_pr, _main, ('**Check:** ' + _ck) if _ck else '') if t)
+    _dec_by[_x['theme']].append({'id': _id, 'sk': 'decision:' + _id, 'question': _x['question'], 'principle': _pr, 'statement': _stmt,
+                                 'html': _dmd(re.sub(r'\n(?=\*\*(Default|Why|Changes when|Exception):)', '\n\n', _main)),
+                                 'check': _dmd(_ck) if _ck else '', 'audit': _x.get('audit'), 'openHtml': _dmd(_open) if _open else '',
+                                 'ideas': _ids, 'loose': _loose, 'governing': sum(1 for _s in _ids + _loose if _s in _gov), 'roll': dict(_roll), 'status': _x.get('status'),
+                                 'history': _hist})
 for _th in _themes:
     _th['decisions'] = sorted(_dec_by.get(_th['slug'], []), key=lambda d: [int(x) if x.isdigit() else x for x in re.split(r'(\d+)', d['id'])])
 data['themes'] = _themes

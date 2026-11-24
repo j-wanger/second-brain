@@ -3,7 +3,7 @@ name: Shape a sign-off queue for the reviewer's state
 aliases: [reviewer fatigue, decision order bias, approval streaks, review session length]
 kind: principle
 parent: null
-theme: verification
+theme: review-surface
 hubs:
   - {hub: unchecked-verdicts, role: primary}
 relations:

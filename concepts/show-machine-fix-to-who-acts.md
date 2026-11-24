@@ -3,7 +3,7 @@ name: Show a machine-made fix only to the one who will act on it
 aliases: [author-only patch, fix shown on request]
 kind: pattern
 parent: null
-theme: verification
+theme: review-surface
 hubs:
   - {hub: unchecked-verdicts, role: primary}
 relations:

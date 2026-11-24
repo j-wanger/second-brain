@@ -246,9 +246,9 @@ for _s, _c in C.items():  # every live idea names one theme (owner decision 2026
 # new idea part of ingest (a harness change for the owner); then an error for new ideas.
 import decisions as _dcs
 if os.path.isdir(_dcs.DD):
-    _home = collections.Counter(s for _x in _dcs.load().values() for s in _x.get('ideas') or [])
+    _home = _dcs.homes()
     for _s, _c in C.items():
-        if _c.live and _home[_s] != 1: warn(_c.path, f'idea has {_home[_s]} home decisions (decisions/*/*.md "ideas"); give it exactly one')
+        if _c.live and len(_home.get(_s, [])) != 1: warn(_c.path, f'idea has {len(_home.get(_s, []))} home decisions (decisions/*/*.md "ideas" or "loose", or decisions/loose.md); give it exactly one')
 
 # --- integrity (scripts/integrity.py): warnings only until each check's precision is measured
 import integrity as _ig

@@ -10,6 +10,7 @@ THEMES = {  # owner decision 2026-11-18: themes are disciplines; each idea names
     'verification': 'Verification',
     'agent-boundaries': 'Agent boundaries',
     'improving-the-harness': 'Improving the harness',
+    'review-surface': 'Review surface',  # owner decision 2026-11-24 (FRAMEWORK 8d): eighth theme
 }
 def theme_of(d): return d.fm.get('theme')
 if __name__ == '__main__':

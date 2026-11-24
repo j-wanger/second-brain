@@ -3,7 +3,7 @@ name: A review surface can raise speed, confidence or liking without accuracy
 aliases: [review UI accuracy test, review surface evaluation, satisfaction is not oversight]
 kind: principle
 parent: measure-checker-on-a-panel
-theme: verification
+theme: review-surface
 hubs:
   - {hub: unchecked-verdicts, role: primary}
 relations:

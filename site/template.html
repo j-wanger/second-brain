@@ -140,6 +140,11 @@ details summary { cursor: pointer; font-family: var(--f-mono); font-size: 10.5px
 .reader .badge.agreed { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
 .reader article { max-width: 720px; margin: 0 auto; font-size: 15.5px; line-height: 1.65; }
 .reader article h1 { font: 500 34px/1.15 var(--f-display); margin: 10px 0 12px; letter-spacing: -.015em; }
+.reader article .principle { font-size: 19px; line-height: 1.5; font-weight: 500; color: var(--ink); margin: 4px 0 14px; padding-left: 12px; border-left: 3px solid var(--ink); }
+.reader .dprin { font-size: 12.5px; color: var(--ink-2); margin-top: 3px; line-height: 1.45; }
+.reader .dcheck { margin: 12px 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; font-size: 14px; line-height: 1.55; }
+.reader .dopen { margin: 12px 0; padding: 4px 12px 8px; border-left: 3px solid var(--warn, #b7791f); font-size: 13.5px; }
+.reader .dopen h3 { margin-top: 8px; }
 .reader article .lede { font-size: 17.5px; line-height: 1.6; color: var(--ink); margin: 0 0 14px; }
 .reader article h3 { font: 500 23px/1.25 var(--f-display); margin: 34px 0 8px; }
 .reader article h4 { font: 600 16px/1.35 var(--f-body); margin: 24px 0 6px; }
@@ -248,7 +253,8 @@ const pendingProps = slug => (DATA.proposals || []).filter(p => (!slug || p.conc
 // techniques attached to those ideas. The item's own sign-off state, when it has one, wins.
 const DECISIONS = (DATA.themes || []).flatMap(t => (t.decisions || []).map(d => Object.assign(d, { theme: t.slug })));
 const decById = new Map(DECISIONS.map(d => [d.id, d]));
-const homeDec = new Map(); DECISIONS.forEach(d => (d.ideas || []).forEach(s => homeDec.set(s, d)));
+const decIdeas = d => (d.ideas || []).concat(d.loose || []);  // loose placements are filed under the decision too
+const homeDec = new Map(); DECISIONS.forEach(d => decIdeas(d).forEach(s => homeDec.set(s, d)));
 function decOf(n, depth = 0) {
   if (!n || depth > 3) return null;
   if (n.type === 'idea') return homeDec.get(n.slug) || null;
@@ -699,10 +705,13 @@ function renderThemes() {
       el.innerHTML = `<article><button class="back" data-dback>← ${esc(t.name)}</button>
         <div class="chips" style="margin:6px 0"><span class="chip">Decision ${esc(dec.id)}</span></div>
         <h1>${esc(dec.question)}</h1>
+        ${dec.principle ? `<p class="principle">${esc(dec.principle)}</p>` : ''}
         ${themeState(dec, 'decision')}<p>${nextBtn('decision:' + dec.id)}</p>
-        <p class="note">Agreeing this decision vouches for the ${dec.ideas.length} ideas filed under it and their evidence and techniques; an idea you sign or mark yourself keeps its own state.</p>${dec.html}
+        <p class="note">Agreeing this decision vouches for the ${decIdeas(dec).length} ideas filed under it and their evidence and techniques; an idea you sign or mark yourself keeps its own state.</p>${dec.html}
+        ${dec.check ? `<div class="dcheck"><b>Check:</b> ${dec.check.replace(/^<p>|<\/p>$/g, '')}</div>` : ''}
+        ${dec.openHtml ? `<div class="dopen"><h3>Open${dec.audit === 'open' ? ': the refuting check did not pass' : ''}</h3>${dec.openHtml}</div>` : ''}
         <h3>How our projects stand</h3>${projs.length ? `<table class="dec"><thead><tr><th>Project</th><th>Met</th><th>Partial</th><th>Gap</th></tr></thead><tbody>${projs.map(p => `<tr><td>${esc(p)}</td><td>${dec.roll[p].met}</td><td>${dec.roll[p].partial}</td><td>${dec.roll[p].gap}</td></tr>`).join('')}</tbody></table><p class="note">Counts are feature checks citing this decision's ideas.</p>` : '<p class="empty">No feature cites these ideas yet.</p>'}
-        <h3>Ideas (${dec.ideas.length})</h3><ul>${dec.ideas.map(s => { const n = nodeById.get('c:' + s); return `<li><a class="nl" href="#" data-go="c:${esc(s)}">${esc(n ? n.label : s)}</a>${n && stateOf(n).k === 'agreed' ? ` <span class="empty">(${stateOf(n).covered ? 'covered' : 'agreed'})</span>` : ''}</li>`; }).join('')}</ul>
+        ${(li => `<h3>Ideas (${dec.ideas.length})</h3><ul>${dec.ideas.map(li).join('')}</ul>${(dec.loose || []).length ? `<h3>Placed loosely (${dec.loose.length})</h3><ul>${dec.loose.map(li).join('')}</ul>` : ''}`)(s => { const n = nodeById.get('c:' + s); return `<li><a class="nl" href="#" data-go="c:${esc(s)}">${esc(n ? n.label : s)}</a>${n && stateOf(n).k === 'agreed' ? ` <span class="empty">(${stateOf(n).covered ? 'covered' : 'agreed'})</span>` : ''}</li>`; })}
         <div class="hist">${(dec.history || []).map(esc).join('<br>')}</div></article>`;
     } else {
     const decs = t.decisions || [];
@@ -712,7 +721,7 @@ function renderThemes() {
       <div class="chips" style="margin:0 0 14px">${t.hubs.map(h => `<a class="chip" href="#" data-go="hub:${esc(h)}">${esc(h)}</a>`).join('')}</div>
       ${themeState(t)}
       ${decs.length ? `<h2>Decisions (${decs.length})</h2><table class="dec"><thead><tr><th>Decision</th><th>Ideas</th><th>Projects: met / partial / gap</th><th></th></tr></thead><tbody>${decs.map(d => { const c = sum(d); const k = stateOf(d).k;
-        return `<tr><td><a class="nl" href="#" data-dec="${esc(d.id)}">${esc(d.question)}</a></td><td>${d.ideas.length}</td><td>${c.met + c.partial + c.gap ? `${c.met} / ${c.partial} / ${c.gap}` : '<span class="empty">none yet</span>'}</td><td><span class="badge ${k}">${k}</span></td></tr>`; }).join('')}</tbody></table>` : ''}
+        return `<tr><td><a class="nl" href="#" data-dec="${esc(d.id)}">${esc(d.question)}</a>${d.principle ? `<div class="dprin">${esc(d.principle)}</div>` : ''}</td><td>${decIdeas(d).length}</td><td>${c.met + c.partial + c.gap ? `${c.met} / ${c.partial} / ${c.gap}` : '<span class="empty">none yet</span>'}</td><td><span class="badge ${k}">${k}</span></td></tr>`; }).join('')}</tbody></table>` : ''}
       ${t.html}
       <div class="hist">${t.history.map(esc).join('<br>')}</div></article>`;
     }
@@ -721,6 +730,7 @@ function renderThemes() {
   el.querySelectorAll('[data-back]').forEach(b => b.onclick = () => { openTheme = null; openDecision = null; renderThemes(); el.scrollTop = 0; });
   el.querySelectorAll('[data-dec]').forEach(b => b.onclick = ev => { ev.preventDefault(); openDecision = b.dataset.dec; renderThemes(); el.scrollTop = 0; });
   el.querySelectorAll('[data-dback]').forEach(b => b.onclick = () => { openDecision = null; renderThemes(); el.scrollTop = 0; });
+  el.querySelectorAll('[data-odec]').forEach(b => b.onclick = ev => { ev.preventDefault(); openItem('decision:' + b.dataset.odec); });
   el.querySelectorAll('[data-go]').forEach(b => b.onclick = ev => { ev.preventDefault(); goNode(b.dataset.go); });
   el.querySelectorAll('[data-next]').forEach(b => b.onclick = nextToRead);
   const dec = t && openDecision && (t.decisions || []).find(d => d.id === openDecision);

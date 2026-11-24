@@ -3,7 +3,7 @@ name: Show a signer what makes checking cheap, not the agent's explanation
 aliases: [sources over explanations, checkable evidence beside sign-off, explanations raise overreliance]
 kind: principle
 parent: null
-theme: verification
+theme: review-surface
 hubs:
   - {hub: unchecked-verdicts, role: primary}
 relations:

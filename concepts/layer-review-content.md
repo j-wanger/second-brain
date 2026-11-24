@@ -3,7 +3,7 @@ name: Present agent work for review in layers
 aliases: [progressive disclosure for review, summary first detail one step away]
 kind: pattern
 parent: null
-theme: verification
+theme: review-surface
 hubs:
   - {hub: unchecked-verdicts, role: primary}
 relations:

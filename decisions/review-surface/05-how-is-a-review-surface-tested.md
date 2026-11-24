@@ -1,0 +1,21 @@
+---
+id: review-surface/5
+theme: review-surface
+question: How is a review surface tested?
+principle: Judge a review surface by reviewers' accuracy on items whose right verdict is known; speed, confidence and ratings can rise while accuracy does not.
+check: 'Find the record for the last change to the review surface. Met: reviewers were scored with the changed surface on a labelled set holding both right and wrong items, dated after the change, with accuracy reported and acceptance of wrong items shown separately; any speed, confidence or rating figure sits beside accuracy and is not the stated reason to ship. Partial: a labelled-set accuracy score exists but predates the last surface change or pools right and wrong items. Gap: the surface was judged on speed, confidence, ratings or usage alone, or never tested.'
+status: proposed
+ideas:
+- judge-review-surface-by-reviewer-accuracy
+loose: []
+audit: passes
+---
+**Default:** Judge a review surface by reviewers' accuracy on items whose right verdict is known; speed, confidence and ratings can rise while accuracy does not. Score reviewer and surface together on both right and wrong items, as any checker is scored under [decision: "How do you know a check can be trusted?"], reporting acceptance of wrong items on its own line. Speed, confidence and ratings may be reported beside accuracy, never as the reason to ship. Re-score after each change to the surface.
+**Why:** A trace-review interface for web-agent runs let reviewers (n=12) find errors faster but did not meaningfully raise accuracy and raised confidence most when the answer was wrong, and in a crowd study (N=199) people rated least favourably the designs that cut overreliance most. Both samples are small or crowd-based and neither planted errors: the known verdicts came from task ground truth.
+**Changes when:** None known yet
+
+## Open
+- Conflict (review-surface/5 vs evaluation/8): A team claims its new review surface improves oversight. review-surface/5 counts the claim as met when reviewers are scored on a labelled set of known right and wrong items, which is an offline test. evaluation/8 says oversight figures must come from sampled deployed sessions with model labels checked against human grades, 'not offline evals'. The same claim is met under one decision and a gap under the other. State that review-surface/5 governs accuracy on known verdicts while evaluation/8 governs oversight as observed in deployment, or let one take precedence.
+
+## History
+- 2026-11-24: v2 (owner shape, FRAMEWORK §8d); refuting check: passes
