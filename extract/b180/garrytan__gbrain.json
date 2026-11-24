@@ -1,0 +1,72 @@
+{
+ "source": "sources/repos/garrytan__gbrain.md",
+ "in_scope": true,
+ "summary": "removal lens (b180): only items 48-51 of this study note are new; earlier items were ingested before. Resolve only these.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Dropped having agents sharing one checkout commit via `git pull --rebase --autostash` and repo-wide adds; a crashed rebase stashed another agent's edits and a repair could silently revert them. Replaced by path-scoped commits and in-memory merges (the case to avoid)",
+   "quote": "**Agents that share one brain checkout no longer stash, revert or ship each other's half-written files when they commit and push (#6530).** Skills and the committed `scripts/brain-commit-push.sh` used to run `git pull --rebase --autostash` and repo-wide adds in the shared",
+   "limits": "none stated (one issue, #6530; no count of affected runs)",
+   "note_item": 48,
+   "lens": "removal",
+   "candidates": [
+    "agent-reads-with-askers-access",
+    "parallel-tasks-collide-in-shared-files",
+    "guard-the-boundary-out-of-reach",
+    "agent-output-is-hostile-at-copy-out",
+    "bind-check-to-hash",
+    "hand-notes-hold-what-rarely-changes"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Dropped relying on the prompt's \"USE THIS in slugs\" rule (plus a SELECT DISTINCT that erased collision evidence) to keep chunked sub-job slugs unique; the orchestrator now rewrites slugs itself in case the model drops the suffix (unmeasured) (the case to avoid)",
+   "quote": "**Orchestrator-side slug rewrite, zero Sonnet trust.** `collectChildPutPageSlugs` no longer does `SELECT DISTINCT` (which would erase collision evidence). Instead it raw-fetches every (job_id, slug) pair, then for chunked children rewrites bare-hash6 slugs to `<hash6>-c<idx>` if Sonnet drops the chunk suffix. Two",
+   "limits": null,
+   "note_item": 49,
+   "lens": "removal",
+   "candidates": [
+    "restraint-needs-a-missing-permission",
+    "improve-scaffold-before-weights",
+    "regularize-search-moves",
+    "guard-the-boundary-out-of-reach",
+    "check-the-scoring-instrument",
+    "holdout-matches-the-claim"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Dropped ending an agent-run install on a passed-through question banner (\"ask which mode they want\"); the reply session cost 13 to 33 s, missing a 60 s target at 83.8 s. Settings are now relayed as in effect (the case to avoid)",
+   "quote": "The wave 2 Cat 41 setup run (gbrain-evals v0.10.80) missed its 60 s wired-recall target at 83.8 s because each install session wired gbrain and then asked about search mode or automatic saving; the reply session cost 13 to 33",
+   "limits": "none stated (one eval setup run, wave 2 Cat 41)",
+   "note_item": 50,
+   "lens": "removal",
+   "candidates": [
+    "check-a-setting-by-its-effect",
+    "delegation-never-raises-authority",
+    "guard-fails-closed",
+    "ask-before-acting-when-ambiguous",
+    "durable-writes-run-by-the-harness",
+    "judge-part-changes-by-whole-run"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Dropped stripping quotation marks from an unverifiable quote and keeping it as page text, which made inventions searchable memory; failing sentences are now quarantined whole. Invented claims in active memory fell from 17 to 2 of 17 (the case to avoid)",
+   "quote": "When the nightly dream cycle turns a conversation into brain pages, a mechanical check compares each quote with the transcript. Until now, a quote it could not find lost its quotation marks and stayed on the page as ordinary text,",
+   "limits": "fixed three-cycle experiment (3 transcripts, a scripted model writing 13 supported and 17 invented claims); the authors call it a regression pin, not a hallucination rate for a real model",
+   "note_item": 51,
+   "lens": "removal",
+   "candidates": [
+    "exceptions-retire-by-check",
+    "abstain-when-unsupported",
+    "tool-output-states-its-limits",
+    "holdout-matches-the-claim",
+    "append-only-memory",
+    "answers-code-reads-go-through-typed-tools"
+   ]
+  }
+ ],
+ "none_reason": null
+}

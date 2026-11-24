@@ -160,3 +160,7 @@ file: `bench/REPORT.md`
 file: `bench/REPORT.md`
 > | Status pass | 50.657 / 60.193 | 363.218 / 1001.814 | 2012.982 / 3435.681 |
 limits: N=3 per fleet size on a shared Docker arm64 host, labelled exploratory; agents are local prompt scripts, not live model sessions; compares two production revisions bundling two changes; original 500-session run timed out (censored); at 500 sessions the fixed stack still takes 2.013 s p50 per status pass, over its 250 ms budget.
+
+### 15. instance: Dropped an ambiguous "waiting" status as the worker-finished signal, which left conductors polling artifacts; workers now print a completion sentinel and a `[DONE]` event fires on the Stop hook edge (unmeasured) (the case to avoid)
+file: `CHANGELOG.md`
+> - **Conductors now get a trustworthy worker-"finished" signal** ([#1186](https://github.com/asheshgoplani/agent-deck/issues/1186)). The worker prints a completion sentinel (`===AGENTDECK_DONE=== status=… summary=…`) and agent-deck emits a real `[DONE] Child finished` event on the Stop hook edge instead of the ambiguous "waiting" status, so conductors no longer have to poll artifacts to know a task finished.

@@ -422,3 +422,8 @@ file: `kyrn/docs/features/checkpoints.md`
 file: `site/content/docs/en/hive.md`
 > - **Delivery** (`hive.deliver`). For every new note, the judge asks of each other bee: does this matter to its angle? Unless the judge is sure it doesn't, it's delivered, marked as *a finding, not an instruction*.
 > - **Corrections** (`hive.relate`). A later finding can overturn an earlier one: a bee reports the tests can't run, another later clears an environment variable and they run. The judge reads how two notes relate: *replaces*, *contradicts* or *supports*. A replaced finding becomes a correction sent to every bee that heard the old one. A contradiction keeps both as a dispute; if no one settles it within a minute, a verifier bee is sent to check.
+
+### 48. finding: Dropped a small local judge (Laya) from screening tool output because it was slow there and its verdicts were wrong; the next judge in the cascade or deterministic rules screen it instead (the case to avoid)
+file: `CHANGELOG.md`
+> - **The local judge Laya no longer screens tool output.** It was slow there and its verdicts were wrong; the next judge, or mu's rules, do it instead.
+limits: none stated (no measurements or sample given)

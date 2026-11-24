@@ -1,0 +1,72 @@
+{
+ "source": "sources/repos/nicobailon__pi-subagents.md",
+ "in_scope": true,
+ "summary": "removal lens (b180): only items 18-21 of this study note are new; earlier items were ingested before. Resolve only these.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Dropped a 10.6k-token bundled skill that copied the reference docs for a 3k-token one pointing to guide sections; in testing, agents blocked on an `async: false` child 2 times in 39 tasks instead of 10 (the case to avoid)",
+   "quote": "- The bundled `pi-subagents` skill is about a quarter of its old size: about 3k tokens per use instead of 10.6k. It keeps the common calls, the workflow and resume examples, and the rules for when and how to delegate,",
+   "limits": "none stated (one test of 39 tasks; models and setup not given)",
+   "note_item": 18,
+   "lens": "removal",
+   "candidates": [
+    "fix-the-class-at-a-shared-point",
+    "grader-surfaces-uncertainty",
+    "write-skills-as-directives",
+    "guard-fails-closed",
+    "share-full-traces-between-agents",
+    "freeze-memory-before-scoring"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Dropped marking a mission completed on a background writer run's own report, because a claimed result looked like a proven one; the mission now stays waiting until acceptance and review confirm it or the user closes it (unmeasured) (the case to avoid)",
+   "quote": "- A mission you start with `mission` or `missionId` no longer becomes `completed` when nothing confirmed its result. Before, a background writer run with only its own report marked its mission `completed`, so a claimed result looked like a proven",
+   "limits": null,
+   "note_item": 19,
+   "lens": "removal",
+   "candidates": [
+    "grade-by-world-evidence",
+    "agree-done-before-work",
+    "tool-output-states-its-limits",
+    "grader-surfaces-uncertainty",
+    "notify-owner-only-when-needed-or-ended",
+    "checker-sees-intent-not-code"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Dropped sending view-only slash-command reports such as `/subagent-cost` into every later model request; they stay saved, shown in the TUI and sent to RPC callers, while `/run` results stay in context because the model needs them (unmeasured) (the case to avoid)",
+   "quote": "- `/subagent-cost` and other view-only slash reports no longer go into every later model request. They are still saved, shown in the TUI and sent to RPC callers. `/run` results stay in context because the model needs them. Reports saved",
+   "limits": null,
+   "note_item": 20,
+   "lens": "removal",
+   "candidates": [
+    "busy-agent-input-steered-or-queued",
+    "model-history-changed-only-where-content-enters",
+    "keep-private-values-out-of-context",
+    "answers-code-reads-go-through-typed-tools",
+    "share-full-traces-between-agents",
+    "keep-loaded-context-small"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Dropped streaming the full message transcript in subagent progress snapshots; a long or deeply nested fan-out exceeded the child-stdout protocol cap and got the child killed. Snapshots now carry compact tool-call summaries (the case to avoid)",
+   "quote": "- Bounded streamed subagent progress snapshots so a long or deeply nested fan-out no longer emits a `tool_execution_update` line above the child-stdout protocol cap and gets the child killed with `protocol_output_limit`. Streamed `onUpdate` snapshots now carry compact tool-call summaries instead",
+   "limits": "none stated",
+   "note_item": 21,
+   "lens": "removal",
+   "candidates": [
+    "share-full-traces-between-agents",
+    "answers-code-reads-go-through-typed-tools",
+    "derive-from-raw-not-prior-summaries",
+    "agent-inherits-ambient-capabilities",
+    "limits-outside-the-agent",
+    "fan-out-only-for-separable-work"
+   ]
+  }
+ ],
+ "none_reason": null
+}

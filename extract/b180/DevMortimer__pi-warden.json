@@ -1,0 +1,72 @@
+{
+ "source": "sources/repos/DevMortimer__pi-warden.md",
+ "in_scope": true,
+ "summary": "removal lens (b180): only items 24-27 of this study note are new; earlier items were ingested before. Resolve only these.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Dropped letting a tool-recommending judge suggest core tools the agent already uses; in a week of field use 75 of 144 recommendations named read, bash or edit (\"use bash instead of bash\"). Core tools are now filtered out (the case to avoid)",
+   "quote": "- The conscience no longer recommends core tools the agent already uses. In a week of field use, 75 of 144 recommendations named `read`, `bash`, or `edit`, which tells the agent nothing new; one read \"use bash instead of bash\".",
+   "limits": "none stated (one week of field use)",
+   "note_item": 24,
+   "lens": "removal",
+   "candidates": [
+    "answers-code-reads-go-through-typed-tools",
+    "grader-surfaces-uncertainty",
+    "derive-from-raw-not-prior-summaries",
+    "guard-fails-closed",
+    "guard-the-boundary-out-of-reach",
+    "agent-output-is-hostile-at-copy-out"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Dropped holding irreversible actions at judge confidence 0.7; judge error was 15% below 0.8 and under 1% above, and a 0.9 cutoff removed about 52 false alarms on a held-out half, losing no catch (the case to avoid)",
+   "quote": "- The default `action.irreversible.confirm` (the hold threshold) is 0.9 instead of 0.7, so a judge-only hold waits for the confidence the recorded action-guard corpus shows is safe: the judge's error rate falls from 15% below confidence 0.8 to under 1%",
+   "limits": "one recorded action-guard corpus, cutoff chosen on one half and checked on the other; corpus size not given",
+   "note_item": 25,
+   "lens": "removal",
+   "candidates": [
+    "holdout-matches-the-claim",
+    "controls-follow-cost-level",
+    "grader-surfaces-uncertainty",
+    "test-defenses-against-adaptive-attackers",
+    "guard-fails-closed",
+    "guard-the-boundary-out-of-reach"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Dropped steering the agent on intent-mismatch verdicts for visible-effect calls; despite AUROC 0.815 on 140 labelled calls, 36 of 37 steers reaching the agent were calls the plan or user had asked for. Now trace-only (the case to avoid)",
+   "quote": "- The intent-mismatch verdict is trace-only by default: `action.intentTraceOnly` is `\"all\"` instead of `\"invisible\"`, so a mismatch on a call with a visible effect (a commit, push, merge, tag, reset, pull request, release, publish, install, launched program, or a message",
+   "limits": "140 sampled calls, labelled blind to the score",
+   "note_item": 26,
+   "lens": "removal",
+   "candidates": [
+    "answers-code-reads-go-through-typed-tools",
+    "check-the-scoring-instrument",
+    "content-keeps-its-trust-tier",
+    "judge-run-monitors-within-task",
+    "records-out-of-the-agents-reach",
+    "checker-sees-intent-not-code"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Dropped having a rule judge assess an edit's new text alone, old file as context only; in a weak-model bench three of four noise steers flagged a missing `@returns` still above the function. It now judges the edited result (the case to avoid)",
+   "quote": "- The rules guard no longer blames an edit for code that the edit kept. Each edit's request now carries `after`, the lines of `before` with the edit applied, and each rule question asks whether the change introduces a violation,",
+   "limits": "none stated (weak-model bench; four noise steers)",
+   "note_item": 27,
+   "lens": "removal",
+   "candidates": [
+    "restraint-needs-a-missing-permission",
+    "append-only-memory",
+    "understanding-not-editing-limits-agents",
+    "check-the-scoring-instrument",
+    "enforce-advice-at-action-points",
+    "regularize-search-moves"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -262,3 +262,8 @@ file: `skills/bmad-toolsmith/scripts/cut_check.py`
 file: `CHANGELOG.md`
 > * **Code-review triage severity calibration hardened** (#2523). Requires reading surrounding source (call sites, guards) before rating severity instead of judging from the diff hunk alone, fixing over-rated unreachable findings, and drops a "prefer conservative when uncertain" tie-breaker that was inflating severity.
 > * **Deletion audit folded into Edge Case Hunter** (#2525). Retires the standalone deletion-contract auditor layer, which added cold-start cost for near-zero yield, in favor of a gated deletion check inside Edge Case Hunter's existing turn.
+
+### 33. finding: Dropped an ambiguous "with-argument" clause from workflow help task chaining; it caused LLMs to misinterpret help.md as skill calls (the case to avoid)
+file: `CHANGELOG.md`
+> * Fix workflow help task chaining by removing ambiguous "with-argument" clause that caused LLMs to misinterpret help.md as skill calls (#1740)
+limits: none stated (no models or counts given)

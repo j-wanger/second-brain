@@ -152,3 +152,7 @@ limits: approximate sizes; the 1,400 figure is "with the default agents"; no mea
 ### 16. instance: The workflow tool description forbids calling it unless the user explicitly opts into multi-agent orchestration in their own words, because a workflow can spawn dozens of agents and consume many tokens (unmeasured)
 file: `src/workflow/tool-description.ts`
 > ONLY call this tool when the user has explicitly opted into multi-agent orchestration. Workflows can spawn dozens of agents and consume a large amount of tokens; the user must request that scale, not have it inferred. Explicit opt-in means one of:
+
+### 17. instance: Dropped asking the model not to request worktree isolation on large repos; a repo setting now removes the parameter and its prose from the tool schema, since leftover prose teaches the model to pass an undeclared parameter (unmeasured) (the case to avoid)
+file: `CHANGELOG.md`
+> On a repo large enough that every worktree costs real time and disk, the only defence was asking the model not to request one. Set `"worktreeIsolation": false` in `subagents.json` (or `/agents → Settings → Worktree isolation`) and the `Agent` tool's `isolation` parameter is dropped from the schema entirely, along with the usage-note bullet describing it and the `/agents` generator's frontmatter field — the same trade `schedule` already makes when scheduling is disabled, and necessary, since prose left behind teaches the model to pass a parameter that is no longer declared and to report a branch that was never created.
