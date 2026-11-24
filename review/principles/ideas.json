@@ -1,0 +1,2806 @@
+[
+ {
+  "slug": "ablation-ladder",
+  "theme": "evaluation",
+  "name": "Add one ingredient at a time to see what each does",
+  "statement": "Score a system as a ladder: baseline, then each ingredient added separately. Part of a reported gain often comes from a better prompt or extra compute, not the feature named.",
+  "cited_in": [
+   "evaluation/7",
+   "improving-the-harness/2"
+  ]
+ },
+ {
+  "slug": "abstain-when-unsupported",
+  "theme": "context-engineering",
+  "name": "Say it is missing instead of inventing it",
+  "statement": "When needed information was never given or a premise is false, the agent should say so rather than invent. Knowing a fact changed does not stop agents accepting a question that assumes the old one.",
+  "cited_in": [
+   "context-engineering/7"
+  ]
+ },
+ {
+  "slug": "advise-not-gate-quality-checks",
+  "theme": "verification",
+  "name": "Quality checks on an agent's change can advise instead of block",
+  "statement": "Quality checks on an agent's changes can advise rather than block: measure, show the evidence and flag danger plainly, leaving the decision and its stated reason to the agent. Whether this beats blocking is untested.",
+  "cited_in": []
+ },
+ {
+  "slug": "agent-as-tool-or-handoff-by-turn-owner",
+  "theme": "harness-engineering",
+  "name": "Call a specialist as a tool unless it should own the rest of the turn",
+  "statement": "Call a specialist agent as a tool when it does a bounded subtask and the caller should keep the conversation; hand off when routing is the workflow and the specialist should own the rest of the turn.",
+  "cited_in": []
+ },
+ {
+  "slug": "agent-drafts-own-boundary-change",
+  "theme": "agent-boundaries",
+  "name": "The agent may draft its own permission change but never approve it",
+  "statement": "Applied to widening the boundary: the agent may draft the narrowest change it needs, since it holds the task context, but approval, ceilings and auto-approval rules are computed outside its reach and hidden from it.",
+  "cited_in": [
+   "agent-boundaries/4"
+  ]
+ },
+ {
+  "slug": "agent-inherits-ambient-capabilities",
+  "theme": "agent-boundaries",
+  "name": "Agent processes inherit capabilities, not only secrets",
+  "statement": "An agent's child processes inherit capabilities, not just secrets: an agent socket or stored login lets them act as the user with no value in view. Remove unneeded routes; a long-lived daemon must not carry them across sessions.",
+  "cited_in": [
+   "agent-boundaries/1"
+  ]
+ },
+ {
+  "slug": "agent-output-is-hostile-at-copy-out",
+  "theme": "agent-boundaries",
+  "name": "Treat agent output as hostile when the host copies it out",
+  "statement": "When the host copies or applies what an agent wrote in its sandbox, treat it all as hostile: paths, symlinks, git metadata and names that can change between check and use. Careless copy-out lets the agent reach past its sandbox.",
+  "cited_in": [
+   "agent-boundaries/7"
+  ]
+ },
+ {
+  "slug": "agent-per-working-copy",
+  "theme": "harness-engineering",
+  "name": "Give each parallel agent its own working copy and branch",
+  "statement": "Give each agent working in parallel a small subtask in its own working copy and branch, untracked files included, so each result can be reviewed and merged on its own. Copy-on-write clones keep such copies cheap.",
+  "cited_in": [
+   "harness-engineering/5"
+  ]
+ },
+ {
+  "slug": "agent-predicts-own-remaining-cost",
+  "theme": "harness-engineering",
+  "name": "An agent forecasts its own remaining cost and alerts before overrunning",
+  "statement": "Treat the budget as a signal the agent uses while it works, not only a cost measured afterward: it predicts bounds on its remaining cost and raises an alert when the task is unlikely to finish within budget.",
+  "cited_in": [
+   "harness-engineering/4"
+  ]
+ },
+ {
+  "slug": "agent-reads-with-askers-access",
+  "theme": "agent-boundaries",
+  "name": "An agent serving several people reads with the asker's access",
+  "statement": "An agent that serves several people should read stores and search on behalf of the person asking, with that person's access. With one agent-wide credential, its memory and search return, and can repeat, one person's private records to another.",
+  "cited_in": [
+   "agent-boundaries/1"
+  ]
+ },
+ {
+  "slug": "agent-search-over-memory-backend",
+  "theme": "agent-memory",
+  "name": "How the agent searches can matter more than the memory store behind it",
+  "statement": "Applied to retrieve: how the agent runs it (writing its own queries, searching until it can answer) can matter more than the store behind it: graph, vector or files. Compare designs with plain search by the same agent.",
+  "cited_in": [
+   "agent-memory/5"
+  ]
+ },
+ {
+  "slug": "agent-text-stands-alone",
+  "theme": "verification",
+  "name": "Text an agent leaves in a repository must stand alone",
+  "statement": "Comments and notes an agent writes into a repository carry traces of its session, such as plan codes, \"this PR\" or replies to a reviewer. Check each passage by whether a reader with only the repository can resolve every reference.",
+  "cited_in": []
+ },
+ {
+  "slug": "agent-writable-state-is-attack-surface",
+  "theme": "agent-boundaries",
+  "name": "Agent-writable persistent state is an attack surface",
+  "statement": "Persistent state an agent both loads and writes lets one poisoned write act in later sessions. Every write path counts, including compaction summaries and skill creation; state that runs as code bypasses text defenses.",
+  "cited_in": [
+   "agent-boundaries/7",
+   "agent-memory/3"
+  ]
+ },
+ {
+  "slug": "agent-writes-programs-over-tools",
+  "theme": "harness-engineering",
+  "name": "Let the agent write a small program over its tools each turn",
+  "statement": "Let an agent write and run a small program over its tools each turn, sequencing, looping and combining calls, instead of one tool call per model turn, so the model is not in every iteration of a loop.",
+  "cited_in": [
+   "harness-engineering/3"
+  ]
+ },
+ {
+  "slug": "agree-done-before-work",
+  "theme": "verification",
+  "name": "Maker and checker agree what done means before work starts",
+  "statement": "Applied to defining done: before work starts, the maker proposes what done means and how it will be checked, and the checker reviews it until both agree in writing. The checker then grades against that agreement.",
+  "cited_in": [
+   "verification/1"
+  ]
+ },
+ {
+  "slug": "alternate-comparable-models-per-step",
+  "theme": "harness-engineering",
+  "name": "Switching between comparable models per step can beat either alone",
+  "statement": "Switching between two models of similar strength across the steps of one agent run can score above either alone; pairing models far apart in strength lands between them, in score and cost.",
+  "cited_in": []
+ },
+ {
+  "slug": "answers-code-reads-go-through-typed-tools",
+  "theme": "harness-engineering",
+  "name": "Answers that code reads go through a typed tool call",
+  "statement": "When code consumes an agent's short answer (a verdict, a question with options), take it through a tool call with typed fields instead of parsing a text format. Text formats drift: extra sentences, dropped options, abandoned structure.",
+  "cited_in": [
+   "harness-engineering/1"
+  ]
+ },
+ {
+  "slug": "append-only-memory",
+  "theme": "agent-memory",
+  "name": "Memory adds and retires entries; it never rewrites them",
+  "statement": "New facts are added and linked to related old ones; old entries are marked invalid or removed whole, never edited in place. Repeated model rewriting can lose value even when fed perfect input, more on weaker models.",
+  "cited_in": [
+   "agent-memory/4"
+  ]
+ },
+ {
+  "slug": "approval-counts-as-oversight-only-when-tested",
+  "theme": "verification",
+  "name": "A human approval counts as oversight only when it was a real check",
+  "statement": "Count a human approval as oversight only when it rests on an independent prior expectation, resolved surprises and a real attempt to falsify the work; otherwise it only records who authorized it. More gates can mean less oversight.",
+  "cited_in": [
+   "verification/6"
+  ]
+ },
+ {
+  "slug": "approximate-toward-the-cheap-error",
+  "theme": "verification",
+  "name": "An approximate check errs toward its cheaper mistake",
+  "statement": "When a check must approximate, choose the direction by what a miss costs: a label that only informs may under-approximate, while anything that skips or waives work must over-approximate, since its miss lets a real failure through.",
+  "cited_in": [
+   "verification/4"
+  ]
+ },
+ {
+  "slug": "ask-before-acting-when-ambiguous",
+  "theme": "context-engineering",
+  "name": "Ask before acting when the task is ambiguous",
+  "statement": "Before acting on an ambiguous task, raise the gap as one question aimed at a specific unknown, not a generic one, and store the answer. It helps least once notes exist, because confident notes stop the agent asking.",
+  "cited_in": [
+   "context-engineering/7"
+  ]
+ },
+ {
+  "slug": "assemble-one-shot-prompt-by-part",
+  "theme": "context-engineering",
+  "name": "Assemble a one-shot generation prompt part by part",
+  "statement": "For a single generation call, build the prompt from separate parts, such as the code being written, what it depends on and retrieved snippets, and decide each part's content and budget on its own.",
+  "cited_in": [
+   "context-engineering/3"
+  ]
+ },
+ {
+  "slug": "assert-the-whole-assembled-prompt",
+  "theme": "context-engineering",
+  "name": "Regression-test the whole assembled prompt",
+  "statement": "Test prompt assembly by asserting the whole assembled system and user prompt, not substrings, so any change to its structure, formatting or content fails a test instead of passing unseen.",
+  "cited_in": []
+ },
+ {
+  "slug": "attribute-by-run-boundary",
+  "theme": "evaluation",
+  "name": "Assign each mechanism or failure to a layer by the run boundary",
+  "statement": "Assign each mechanism or failure to a layer by the run boundary: inside one run is the harness; coordinating runs or holding state a later run reads is the cross-run layer. Otherwise fixes and credit land wrongly.",
+  "cited_in": [
+   "evaluation/7"
+  ]
+ },
+ {
+  "slug": "authorize-tool-calls-as-a-set",
+  "theme": "agent-boundaries",
+  "name": "Authorize a batch of tool calls as a set",
+  "statement": "Tool calls each allowed on their own can be jointly harmful, such as a read and a send that together exfiltrate, or budgets that sum past a limit. Authorize a batch of calls as one set, not call by call.",
+  "cited_in": [
+   "agent-boundaries/4"
+  ]
+ },
+ {
+  "slug": "bad-runs-become-regression-cases",
+  "theme": "evaluation",
+  "name": "Turn bad real runs into test cases and re-run them",
+  "statement": "Turn real runs of an agent or LLM app that went wrong into test cases, and re-run later versions against them.",
+  "cited_in": []
+ },
+ {
+  "slug": "batch-judgments-by-shared-evidence",
+  "theme": "verification",
+  "name": "Batch judgments only when they need the same evidence",
+  "statement": "When a model judges many criteria, put several in one judging call only if they need the same evidence: that shares the inspection cost, while batching an arbitrary set dilutes attention and lowers accuracy.",
+  "cited_in": []
+ },
+ {
+  "slug": "behaviour-coverage-against-intent",
+  "theme": "verification",
+  "name": "Grade a test suite by which intended behaviours it checks",
+  "statement": "Applied to judging a test suite: list the behaviours its intent documents and check that some test validates each one. Line coverage and mutation score grade against the code, so a suite can max both and leave behaviours untested.",
+  "cited_in": [
+   "verification/7"
+  ]
+ },
+ {
+  "slug": "benchmark-contamination",
+  "theme": "evaluation",
+  "name": "A public benchmark's score can reflect memorised answers",
+  "statement": "A public benchmark's score can reflect answers the model memorised in training rather than skill. Probe the model for familiarity with the test answers before trusting the score.",
+  "cited_in": [
+   "evaluation/4"
+  ]
+ },
+ {
+  "slug": "better-contract-over-more-reasoning",
+  "theme": "context-engineering",
+  "name": "Give a model a better contract, not a request to think harder",
+  "statement": "When a model's answers fall short, give it a better contract (an explicit output contract, a verification step, grounding rules) rather than asking it to reason harder, and run unrelated jobs as separate runs.",
+  "cited_in": []
+ },
+ {
+  "slug": "bind-check-to-hash",
+  "theme": "verification",
+  "name": "A check holds only for the exact bytes it saw",
+  "statement": "Hash what was checked before and after the check, and attach the result to that hash. Any write in between voids the result, so a review cannot approve work that changed under it.",
+  "cited_in": [
+   "verification/4"
+  ]
+ },
+ {
+  "slug": "block-only-high-risk-actions",
+  "theme": "agent-boundaries",
+  "name": "Reserve a blocking deny for high-risk agent actions",
+  "statement": "A per-action gate should block an agent's action only when the risk is high, with a reason the agent can revise toward; blocking routine actions trades approval fatigue for retry fatigue.",
+  "cited_in": [
+   "agent-boundaries/4"
+  ]
+ },
+ {
+  "slug": "bound-durable-records",
+  "theme": "agent-memory",
+  "name": "A durable run record writes pointers and bounded excerpts, not copies",
+  "statement": "A durable record of agent runs, such as a session log, stores pointers to what it supersedes and bounded excerpts of tool output, never repeated snapshots or raw output. Otherwise it grows without limit; compression cuts disk, not writes.",
+  "cited_in": [
+   "agent-memory/4"
+  ]
+ },
+ {
+  "slug": "bound-helper-process-footprint",
+  "theme": "harness-engineering",
+  "name": "Bound what helper processes started for an agent hold",
+  "statement": "Helper processes an agent's tools start, such as language servers, keep holding memory and files after the agent moves on. Cap what each holds, close idle parts, and shut them down after inactivity, restarting on demand.",
+  "cited_in": []
+ },
+ {
+  "slug": "budget-risk-factors-per-task",
+  "theme": "harness-engineering",
+  "name": "Cap how many risk factors one task combines",
+  "statement": "Count the risk factors a task carries, such as agent-written code, handoffs and hard features, and cap how many one task combines. Give risky work a single end-to-end owner.",
+  "cited_in": []
+ },
+ {
+  "slug": "build-on-the-surviving-parent",
+  "theme": "improving-the-harness",
+  "name": "Under a small budget, build on the best so far, not the original",
+  "statement": "Under a small evaluation budget, have each new candidate rewrite the best one so far rather than the original. Inheriting the parent can matter more than giving the proposer richer failure feedback.",
+  "cited_in": [
+   "improving-the-harness/4"
+  ]
+ },
+ {
+  "slug": "build-on-what-the-workspace-holds",
+  "theme": "context-engineering",
+  "name": "Point the agent at what its workspace already holds",
+  "statement": "When what an agent needs already sits in its workspace, such as project fixtures, helpers or its own earlier verified work, tell it to build on those. Left alone, it copies precedent in files it edits, seldom from elsewhere.",
+  "cited_in": [
+   "context-engineering/3"
+  ]
+ },
+ {
+  "slug": "busy-agent-input-steered-or-queued",
+  "theme": "harness-engineering",
+  "name": "Input sent to a busy agent is steered or queued, never dropped",
+  "statement": "Input sent to an agent while it works is either steered into the running turn at a safe point or queued for after the turn, and never dropped, even when a steer fails.",
+  "cited_in": []
+ },
+ {
+  "slug": "cap-parallel-agents-at-the-constraint",
+  "theme": "harness-engineering",
+  "name": "Cap parallel agent lanes at the shared constraint",
+  "statement": "Limiting agent lanes in flight can help through queueing at shared constraints, such as a reviewer, CI runners or CPU; set the cap from the scarcest one, not free slots (inferred from a human-team case).",
+  "cited_in": []
+ },
+ {
+  "slug": "capture-now-organize-later",
+  "theme": "agent-memory",
+  "name": "\"Capture now, organize later\"",
+  "statement": "Recording and organizing are separate jobs done at separate times. Capture cheaply while working; organize in a later pass.",
+  "cited_in": [
+   "agent-memory/2"
+  ]
+ },
+ {
+  "slug": "check-a-setting-by-its-effect",
+  "theme": "harness-engineering",
+  "name": "Check a setting by its effect, not its form",
+  "statement": "A well-formed setting can have no effect, for example an off switch wired as one term of an OR. Check a setting by the behaviour it changes, such as request counts with and without it.",
+  "cited_in": [
+   "harness-engineering/6"
+  ]
+ },
+ {
+  "slug": "check-agent-config-in-code",
+  "theme": "harness-engineering",
+  "name": "Check an agent's configuration with code",
+  "statement": "A malformed agent configuration, such as a misspelt hook event or key, or a hook pointing at a missing script, can leave part of the setup unwired while the agent runs on. Check the configuration itself with deterministic code.",
+  "cited_in": [
+   "harness-engineering/6"
+  ]
+ },
+ {
+  "slug": "check-own-instructions-current",
+  "theme": "harness-engineering",
+  "name": "A long-lived agent stops when its own instructions are superseded",
+  "statement": "A long-lived agent checks at each cycle start whether the instructions it runs have been superseded; if a newer version is published, it stops without acting, so it can be relaunched on the current one.",
+  "cited_in": []
+ },
+ {
+  "slug": "check-properties-over-the-trace",
+  "theme": "verification",
+  "name": "Check behaviour that unfolds over an interaction on the trace, not a snapshot",
+  "statement": "Applied to behaviour that unfolds across an interaction, such as where focus goes after a dialog opens: a check of one snapshot cannot see it. State each property over successive states and check it on the recorded run.",
+  "cited_in": []
+ },
+ {
+  "slug": "check-the-scoring-instrument",
+  "theme": "evaluation",
+  "name": "The scoring code is part of the measurement; check it",
+  "statement": "The code that grades, logs, replays and costs a run can fail silently yet print a plausible number. Check it with invariants before trusting scores: the graded fraction, a replay that reproduces recorded results, and who wrote each record.",
+  "cited_in": [
+   "evaluation/5"
+  ]
+ },
+ {
+  "slug": "checker-kind-follows-the-spec-form",
+  "theme": "verification",
+  "name": "Choose example tests or property checks by how correctness can be stated",
+  "statement": "Choose a checker by how correctness can be stated: one expected output per input suits example tests, while a relation that must hold across inputs needs property checks over generated inputs.",
+  "cited_in": [
+   "verification/3"
+  ]
+ },
+ {
+  "slug": "checker-sees-intent-not-code",
+  "theme": "verification",
+  "name": "A checker that reads the code inherits its bugs",
+  "statement": "A test writer or oracle shaped by the implementation, by reading it or by dropping or repairing tests that fail on it, encodes the code's bugs. Give it intent and interface; warning that code may be buggy does not help.",
+  "cited_in": [
+   "verification/3"
+  ]
+ },
+ {
+  "slug": "checks-judged-by-action",
+  "theme": "verification",
+  "name": "Judge a check by whether its findings get acted on",
+  "statement": "Applied to checks: count a finding nobody acts on as a false positive, whether or not it is technically right. Track that rate per check, and reword, demote or retire checks whose findings go unacted.",
+  "cited_in": [
+   "verification/7"
+  ]
+ },
+ {
+  "slug": "choose-the-work-mode",
+  "theme": "harness-engineering",
+  "name": "Choose the work mode by premise, code, checkability and recurrence",
+  "statement": "Choose a work mode by asking in order: is the premise right, can code do it, can the result be checked at its cost level, does it recur? Delegate only work so checkable, however capable the agent; otherwise assist.",
+  "cited_in": []
+ },
+ {
+  "slug": "close-easier-paths-to-the-goal",
+  "theme": "evaluation",
+  "name": "An eval measures its named skill only if easier routes to the goal are closed",
+  "statement": "If an eval environment also offers an easier route to the goal than the skill it names, agents take it and the pass rate measures that route. Close such routes, and record any that cannot be closed.",
+  "cited_in": [
+   "evaluation/4"
+  ]
+ },
+ {
+  "slug": "close-the-production-loop",
+  "theme": "improving-the-harness",
+  "name": "Real-use failures are captured automatically; a second independent one earns a trial",
+  "statement": "Capture failure signals from real use automatically only: rework, escaped defects, and an agent acting against a signed-off rule. One occurrence is a note; a second independent one earns a trial, ranked by cost level times uncertainty, level A first.",
+  "cited_in": []
+ },
+ {
+  "slug": "compare-like-windows",
+  "theme": "evaluation",
+  "name": "A before-and-after comparison counts only over comparable windows",
+  "statement": "Count a change to a live system as effective only when its before and after windows are comparable, such as in task mix. A repair seen within one window shows the repaired state, not that the change worked.",
+  "cited_in": [
+   "evaluation/7",
+   "improving-the-harness/6"
+  ]
+ },
+ {
+  "slug": "compare-within-one-judge",
+  "theme": "evaluation",
+  "name": "Compare conditions within one judge, not score levels across judges",
+  "statement": "Model judges agree more on which condition is better than on score levels. Compare conditions under one fixed judge, never levels across judges, and re-score a headline gain under a second judge before trusting its size.",
+  "cited_in": [
+   "evaluation/5"
+  ]
+ },
+ {
+  "slug": "completeness-query-before-work",
+  "theme": "verification",
+  "name": "Prove a many-site change complete with a query set before work",
+  "statement": "Applied to a change spread over many sites: finding every site is the hard part, so write a query that returns nothing once the change is complete into the task before work starts.",
+  "cited_in": [
+   "verification/1"
+  ]
+ },
+ {
+  "slug": "concurrent-agents-conflict-through-reads",
+  "theme": "harness-engineering",
+  "name": "Agents sharing live state conflict through what they read, not only what they write",
+  "statement": "Agents acting at once on one live shared system can each succeed yet leave a state no serial order would produce, because one acted on what it read before another's write. Disjoint write sets and fork-and-merge catch only textual conflicts.",
+  "cited_in": [
+   "harness-engineering/5"
+  ]
+ },
+ {
+  "slug": "consent-names-the-dangerous-step",
+  "theme": "agent-boundaries",
+  "name": "Consent counts only when it names the dangerous step",
+  "statement": "Count a user's words as consent to a dangerous action only if they name what makes it dangerous, not just the outcome it serves. Consent to a preparatory step does not carry to the later step that ships its result.",
+  "cited_in": [
+   "agent-boundaries/4"
+  ]
+ },
+ {
+  "slug": "consolidate-tools-by-task",
+  "theme": "harness-engineering",
+  "name": "Offer a few task-shaped tools, not one per API endpoint",
+  "statement": "Applied to the tool set: offer a few tools, each matching a task the agent does, rather than one per API endpoint. Overlapping tools can distract the agent.",
+  "cited_in": [
+   "harness-engineering/3"
+  ]
+ },
+ {
+  "slug": "content-keeps-its-trust-tier",
+  "theme": "agent-boundaries",
+  "name": "Prompt content keeps its source's trust tier",
+  "statement": "Content entering an agent's prompt keeps the trust tier of its source and is never promoted: tool, file and web output never speaks in the operator's or user's voice.",
+  "cited_in": [
+   "agent-boundaries/6"
+  ]
+ },
+ {
+  "slug": "controlled-language-for-agent-read-text",
+  "theme": "context-engineering",
+  "name": "Write text an agent must act on in a controlled language",
+  "statement": "Text an agent or downstream system must parse with no human to resolve ambiguity, such as tool descriptions, error messages, inter-agent instructions and requirements, should follow a controlled language: one instruction per sentence, one word per meaning.",
+  "cited_in": []
+ },
+ {
+  "slug": "controls-follow-cost-level",
+  "theme": "agent-boundaries",
+  "name": "An action's cost level decides its controls; a rule outside the agent sets level A",
+  "statement": "Control an agent action by its cost level. Irreversible actions, so classed by a rule outside the agent, need consent naming the step and an out-of-reach guard; compounding ones an independent, re-measured check; reversible ones a default and measured outcome.",
+  "cited_in": []
+ },
+ {
+  "slug": "coordinate-for-agent-death",
+  "theme": "harness-engineering",
+  "name": "Coordinate agents so any one can vanish",
+  "statement": "When agents coordinate, any of them can vanish mid-task through context overflow, a crash or a reset. Hold claims as leases that expire and can be reclaimed, and give no single agent a role whose loss stops the rest.",
+  "cited_in": [
+   "harness-engineering/6"
+  ]
+ },
+ {
+  "slug": "cost-beside-accuracy",
+  "theme": "evaluation",
+  "name": "Report cost beside accuracy, against cheap baselines",
+  "statement": "Report what each agent costs beside its accuracy, and compare it with simple baselines given the same budget. A higher score may come only from more calls, and cost can differ far more than accuracy.",
+  "cited_in": [
+   "evaluation/6"
+  ]
+ },
+ {
+  "slug": "cost-penalty-within-reward-tier",
+  "theme": "improving-the-harness",
+  "name": "A training reward's cost penalty compares only equally successful samples",
+  "statement": "When a training reward also penalizes cost, such as turns taken, compare a sample's cost only with samples in its group that reached the same reward, so the penalty ranks equally successful samples against each other.",
+  "cited_in": []
+ },
+ {
+  "slug": "count-feedback-rounds",
+  "theme": "evaluation",
+  "name": "Count the feedback rounds an agent needs",
+  "statement": "Score how many correction rounds an agent needs before it succeeds (first try, within two), not only whether it ends correct. A final pass hides costly back-and-forth.",
+  "cited_in": [
+   "evaluation/2"
+  ]
+ },
+ {
+  "slug": "coverage-then-selection",
+  "theme": "harness-engineering",
+  "name": "More samples raise coverage; the gain ships only through selection",
+  "statement": "Extra samples raise coverage, the chance that some sample is right, but the result depends on a selector picking it without the hidden tests. Measure coverage and selection separately; an oracle pick overstates what ships.",
+  "cited_in": [
+   "harness-engineering/4"
+  ]
+ },
+ {
+  "slug": "credit-calls-not-episodes",
+  "theme": "improving-the-harness",
+  "name": "Credit individual calls, not only whole episodes",
+  "statement": "An episode's success reward cannot tell a call that helped from one the run survived, so it cannot teach when to call a skill. Credit each call with a step-level signal, such as call against skip from one state.",
+  "cited_in": [
+   "improving-the-harness/2"
+  ]
+ },
+ {
+  "slug": "delegation-never-raises-authority",
+  "theme": "agent-boundaries",
+  "name": "A delegated agent never holds more authority than its delegator",
+  "statement": "When an agent delegates work to another agent, the child may keep or reduce the delegator's scope, risk level and side effects, never raise them. Check it outside the agents at each handoff.",
+  "cited_in": [
+   "agent-boundaries/4"
+  ]
+ },
+ {
+  "slug": "deliver-before-the-human-acts",
+  "theme": "harness-engineering",
+  "name": "An automated fix is worth something only if it arrives before the person acts",
+  "statement": "An automated fix or answer for a person has value only if it arrives before they start doing the work themselves. Measure how soon they act after the trigger, and keep the agent's latency under it.",
+  "cited_in": []
+ },
+ {
+  "slug": "deliver-messages-when-agent-idle",
+  "theme": "harness-engineering",
+  "name": "Messages to a busy agent wait until it is idle",
+  "statement": "When agents running at once can message each other, hold a message for a busy agent and deliver it as one batch once it is idle, so agents do not interrupt each other mid-task.",
+  "cited_in": []
+ },
+ {
+  "slug": "derive-from-raw-not-prior-summaries",
+  "theme": "agent-memory",
+  "name": "\"Build each summary from raw records, not earlier summaries\"",
+  "statement": "A writer building new notes reads the raw records, not its own earlier summaries; summarising summaries compounds their errors.",
+  "cited_in": [
+   "agent-memory/4"
+  ]
+ },
+ {
+  "slug": "derived-knowledge-checkable-against-origin",
+  "theme": "agent-memory",
+  "name": "Derived knowledge must be checkable against its origin",
+  "statement": "Anything derived, such as a note, summary or view, points back to its origin and never replaces it, so it can be checked and corrected later, not only when written.",
+  "cited_in": [
+   "agent-memory/4",
+   "context-engineering/4"
+  ]
+ },
+ {
+  "slug": "descendant-holds-the-handle",
+  "theme": "harness-engineering",
+  "name": "A descendant process can outlive its parent and hold what the supervisor waits on",
+  "statement": "A child's descendant can outlive it and keep holding its output pipe, folder or working directory. A supervisor waiting for end of file or a delete then stalls, so ask which descendant is still alive.",
+  "cited_in": [
+   "harness-engineering/6"
+  ]
+ },
+ {
+  "slug": "deterministic-baseline-first",
+  "theme": "harness-engineering",
+  "name": "\"Deterministic first: code before model judgment\"",
+  "statement": "Where code can do a step, use code rather than model judgment. Build the rule-based version first and add a model call only if it beats that baseline; where both run, cheap code checks gate the paid model step.",
+  "cited_in": [
+   "harness-engineering/1"
+  ]
+ },
+ {
+  "slug": "diff-only-review-misses-outside-knowledge",
+  "theme": "verification",
+  "name": "A reviewer given only the diff misses what lies outside it",
+  "statement": "A reviewer given only a change's diff misses defects whose needed knowledge lies outside it, such as usability or how the feature is meant to work. Give it the intent and interface; adding raw file content can lower review scores.",
+  "cited_in": [
+   "verification/3"
+  ]
+ },
+ {
+  "slug": "discount-restated-contributions",
+  "theme": "harness-engineering",
+  "name": "A shared contribution reward pays less for restating others' work",
+  "statement": "Where many agents earn a shared reward for contributions, a contribution that restates the work it builds on must earn less, or agents are paid for repeating each other.",
+  "cited_in": []
+ },
+ {
+  "slug": "dont-prescribe-the-investigation",
+  "theme": "harness-engineering",
+  "name": "Let a capable model investigate instead of prescribing its steps",
+  "statement": "Prescribing how a capable model works a problem (fixed procedures, stages, role agents) can do worse than giving it raw data and tools and letting it investigate. Constrain what it may touch and check what it returns, not its steps.",
+  "cited_in": [
+   "harness-engineering/2"
+  ]
+ },
+ {
+  "slug": "drop-stale-before-exposure",
+  "theme": "agent-memory",
+  "name": "Remove superseded facts before the agent sees them",
+  "statement": "Agents do not reliably let a newer fact override an older one, even with both in view, and least when the change is only implied. Stale memory can do worse than none; retire it before exposure or state which wins.",
+  "cited_in": [
+   "agent-memory/6"
+  ]
+ },
+ {
+  "slug": "dry-run-without-the-model",
+  "theme": "harness-engineering",
+  "name": "Debug the code around the model with a dry run that skips it",
+  "statement": "Give an agent workflow a dry-run mode that skips the model step and emits synthetic structured output, so the paths around it (validation, artifacts, publishing) can be exercised and debugged without model spend.",
+  "cited_in": []
+ },
+ {
+  "slug": "durable-writes-run-by-the-harness",
+  "theme": "harness-engineering",
+  "name": "Writes that must persist run as harness commands, not model tool calls",
+  "statement": "Run a write that must persist, such as saving a memory, as a command the harness runs, not as a tool the model calls. A model's tool call can go missing by mode or model, silently losing the write.",
+  "cited_in": [
+   "harness-engineering/1"
+  ]
+ },
+ {
+  "slug": "edit-upstream-text-only-at-exact-anchors",
+  "theme": "context-engineering",
+  "name": "Edit text another component owns only at exact anchors",
+  "statement": "When code edits text that another component owns and may reword, such as a harness's system prompt, locate each cut by exact wording. If the wording is not found, leave the text intact and report it rather than guess.",
+  "cited_in": [
+   "context-engineering/2"
+  ]
+ },
+ {
+  "slug": "enforce-advice-at-action-points",
+  "theme": "verification",
+  "name": "\"Advice must be checked where it applies, not just held in context\"",
+  "statement": "An agent that has a correction in memory or prompt often repeats the mistake. Attach the advice to the moments it applies (before an action, on an artifact, at delivery) as a check that can send work back.",
+  "cited_in": [
+   "verification/5"
+  ]
+ },
+ {
+  "slug": "error-analysis-before-evaluators",
+  "theme": "evaluation",
+  "name": "Read failures before deciding what to measure",
+  "statement": "Before building evaluators, read real traces, note the first thing that went wrong in each, and group notes into a few named failure categories. Count them; fix plain bugs directly, and build checks only for categories that remain.",
+  "cited_in": [
+   "evaluation/1"
+  ]
+ },
+ {
+  "slug": "evaluate-memory-over-time",
+  "theme": "evaluation",
+  "name": "\"Test memory over time, not once\"",
+  "statement": "Score memory at several points as facts are added, changed and aged out, not in one snapshot. A single scored run cannot show a fact never stored, evicted early, buried, or used after it went stale.",
+  "cited_in": [
+   "evaluation/2"
+  ]
+ },
+ {
+  "slug": "evaluate-some-of-what-the-filter-skips",
+  "theme": "improving-the-harness",
+  "name": "Evaluate a random share of what a filter skips",
+  "statement": "A filter that decides which candidates get a full evaluation never sees the outcomes of those it skips, so its mistakes stay invisible and cannot teach it. Fully evaluate a fixed random share of skipped candidates, labelled separately.",
+  "cited_in": []
+ },
+ {
+  "slug": "evolve-the-mutation-instructions",
+  "theme": "improving-the-harness",
+  "name": "Evolve the mutation instructions along with the candidates",
+  "statement": "Applied to the proposal step: let the instructions that produce mutations evolve with the candidates, since one fixed mutation prompt loses diversity and its gains flatten. Its value is shown only with thousands of cheap evaluations.",
+  "cited_in": [
+   "improving-the-harness/4"
+  ]
+ },
+ {
+  "slug": "examples-obey-their-rules",
+  "theme": "context-engineering",
+  "name": "Examples in a prompt must obey the rules beside them",
+  "statement": "Applied to worked examples in a prompt: agents copy an example more closely than the prose around it, so an example that breaks a rule teaches breaking it. Each example follows the rules it sits beside.",
+  "cited_in": [
+   "context-engineering/2"
+  ]
+ },
+ {
+  "slug": "exceptions-retire-by-check",
+  "theme": "verification",
+  "name": "Every exception entry carries a retirement check",
+  "statement": "An exception list (known flakes, skipped tests, rules) states for each entry when it retires, and code checks that condition. Entries with no checked exit go stale unseen and keep hiding what they cover.",
+  "cited_in": [
+   "verification/7"
+  ]
+ },
+ {
+  "slug": "extension-placement-sets-its-reach",
+  "theme": "harness-engineering",
+  "name": "An extension placed between client and agent can change what the agent sees",
+  "statement": "An extension placed between the client and the agent can change what the agent sees: its context, its tools and the responses it gets. A tool server behind the agent can only answer the calls the agent makes.",
+  "cited_in": []
+ },
+ {
+  "slug": "failures-correlate-across-models",
+  "theme": "evaluation",
+  "name": "Different models fail the same tasks",
+  "statement": "Different models tend to fail and pass the same tasks, far more often than their separate success rates predict. An estimate that treats their failures as independent understates how often all of them fail.",
+  "cited_in": []
+ },
+ {
+  "slug": "fan-out-only-for-separable-work",
+  "theme": "harness-engineering",
+  "name": "Sub-agents pay only when the work separates",
+  "statement": "A sub-agent pays only when the work separates: large reads the caller does not need, complementary parts with clear owners, alternative attempts with selection, independent checking, or measured tool confusion. On small bounded tasks fan-out raises cost and lowers success.",
+  "cited_in": [
+   "harness-engineering/5"
+  ]
+ },
+ {
+  "slug": "feedback-names-the-failure",
+  "theme": "verification",
+  "name": "\"Feedback names what failed, not just a score\"",
+  "statement": "The outside check should return the failing case and why it failed, not only a pass rate. The agent acts more directly on a named error than on a number.",
+  "cited_in": [
+   "verification/5"
+  ]
+ },
+ {
+  "slug": "finetune-on-agent-trajectories",
+  "theme": "improving-the-harness",
+  "name": "Fine-tuning on agent trajectories can lift a smaller model a lot",
+  "statement": "Fine-tuning a smaller model on agent trajectories, even a few hundred, from stronger models can raise its solve rate by many points. Gains are reported per scaffold and may differ on others.",
+  "cited_in": [
+   "improving-the-harness/2"
+  ]
+ },
+ {
+  "slug": "finish-unblocked-work-before-asking",
+  "theme": "context-engineering",
+  "name": "Finish the unblocked work before asking",
+  "statement": "Ending a turn stops all work until the user returns. So act on the likeliest reading, finish every part not blocked, and ask first only when no reading is likeliest or only the user has what the task needs.",
+  "cited_in": [
+   "context-engineering/7"
+  ]
+ },
+ {
+  "slug": "fix-the-class-at-a-shared-point",
+  "theme": "improving-the-harness",
+  "name": "Fix a recurring failure class once, where every case passes through",
+  "statement": "When one failure class recurs across many cases, fix it once at the shared point every case passes through, such as a common helper or runner, instead of case by case, where each fix is re-derived.",
+  "cited_in": [
+   "improving-the-harness/1"
+  ]
+ },
+ {
+  "slug": "fix-the-flaky-head",
+  "theme": "verification",
+  "name": "Rank flaky tests by impact and fix the few at the head",
+  "statement": "Flaky failures concentrate in a few tests. Rank tests by how often they flip and how much work they block, and fix the top ones instead of every flaky test; labelled retries alone may not contain the rest.",
+  "cited_in": [
+   "verification/7"
+  ]
+ },
+ {
+  "slug": "fixed-boundary-over-approvals",
+  "theme": "agent-boundaries",
+  "name": "Hold an agent in a fixed boundary, not per-action approvals",
+  "statement": "Replace per-action human approval with a fixed boundary the agent runs freely inside: people asked to approve often stop reading, while a boundary can contain even a successful injection. It needs both filesystem and network limits.",
+  "cited_in": [
+   "agent-boundaries/3"
+  ]
+ },
+ {
+  "slug": "flag-unrequested-changes",
+  "theme": "verification",
+  "name": "Agents make changes nobody asked for",
+  "statement": "Agents make changes the task did not ask for, such as reverting or reformatting unrelated code. Grade it deterministically by counting diff lines outside the declared file set.",
+  "cited_in": []
+ },
+ {
+  "slug": "flaky-results-mislead-agents",
+  "theme": "verification",
+  "name": "A flaky check misleads an agent more than a person",
+  "statement": "Applied to a flaky check: the agent treats each result as signal, so it may credit an unrelated edit, revert a correct one, or learn that rerunning until green is a fix. Show it only results the check stands behind.",
+  "cited_in": [
+   "verification/5"
+  ]
+ },
+ {
+  "slug": "flat-curve-is-not-convergence",
+  "theme": "improving-the-harness",
+  "name": "A flat score curve in self-improvement is not convergence",
+  "statement": "A flat score curve in a self-improvement loop does not show convergence. Fix the early failures as a denominator, track repairs, relapses and new regressions, and diagnose which stage stalled before widening the search space.",
+  "cited_in": [
+   "improving-the-harness/5"
+  ]
+ },
+ {
+  "slug": "fork-state-per-stage",
+  "theme": "evaluation",
+  "name": "Run each later stage on its own copy of a verified state",
+  "statement": "Snapshot the state after a stage and verify it, then run each later stage on a separate copy. A failure in one stage cannot then spoil the measurement of another.",
+  "cited_in": [
+   "evaluation/7"
+  ]
+ },
+ {
+  "slug": "freeze-accepted-stages",
+  "theme": "harness-engineering",
+  "name": "Freeze each accepted stage so a retry redoes only the failing one",
+  "statement": "In a chained agent pipeline, check each stage when it finishes and freeze it once accepted, so a retry redoes only the stage that failed. One check at the end, even with many retries, may recover nothing.",
+  "cited_in": [
+   "context-engineering/5",
+   "harness-engineering/7"
+  ]
+ },
+ {
+  "slug": "freeze-memory-before-scoring",
+  "theme": "evaluation",
+  "name": "Keep evaluation data out of what the agent learns or sees",
+  "statement": "Memory an agent learns must not use test labels or gold answers, and any helper that prepares its context or simulates the user must see no more than the agent may. Otherwise test information leaks in. Learning online over unlabeled test inputs is a separate setting; report it as such.",
+  "cited_in": [
+   "evaluation/4"
+  ]
+ },
+ {
+  "slug": "gate-writes-by-expected-lifespan",
+  "theme": "agent-memory",
+  "name": "Decide at write time whether something is worth storing",
+  "statement": "The bet is placed before writing: skip material unlikely to be needed again for this user (a one-off chat) so a fixed budget keeps what their ongoing work needs. A gate that guesses poorly does worse than storing everything.",
+  "cited_in": [
+   "agent-memory/2"
+  ]
+ },
+ {
+  "slug": "gates-erode-redundant-safeguards",
+  "theme": "improving-the-harness",
+  "name": "Acceptance gates silently delete redundant safeguards",
+  "statement": "A self-improvement loop that keeps an edit when a batch shows no harm can delete one of two overlapping safeguards unseen. Protection holds, but its margin shrinks; the loss shows when a weaker or different model runs the harness.",
+  "cited_in": [
+   "improving-the-harness/5"
+  ]
+ },
+ {
+  "slug": "gather-facts-blind-to-the-goal",
+  "theme": "verification",
+  "name": "Keep fact-gathering blind to the goal it serves",
+  "statement": "Applied to gathering facts for a task: keep the agent that gathers them from seeing what the task wants to build, so its findings describe what is, not what the task hopes is true.",
+  "cited_in": []
+ },
+ {
+  "slug": "generated-test-oracles-fail-last",
+  "theme": "verification",
+  "name": "Generated tests fail last at the oracle, so build test generation as a pipeline",
+  "statement": "Model test generation works better as a pipeline (intent summary, repair, survivor feedback) than one prompt; the authors rank the summary first and survivor feedback last. Most unrepairable generated tests had wrong oracles.",
+  "cited_in": []
+ },
+ {
+  "slug": "generation-unit-size-matters",
+  "theme": "harness-engineering",
+  "name": "The unit an agent generates per call changes the result",
+  "statement": "How much an agent generates in one call is a design choice that moves the result: filling a whole module in one call can beat filling it one function at a time.",
+  "cited_in": [
+   "harness-engineering/2"
+  ]
+ },
+ {
+  "slug": "give-the-located-target",
+  "theme": "context-engineering",
+  "name": "Give the agent where to act, not only what to do",
+  "statement": "When an edit's target can be located in advance, give the agent its exact location and extent, not only an instruction. Agents often know what to do but miss where it is or where it ends.",
+  "cited_in": [
+   "context-engineering/3"
+  ]
+ },
+ {
+  "slug": "govern-agent-config-like-ci",
+  "theme": "agent-boundaries",
+  "name": "Govern agent config files like packages and CI",
+  "statement": "Agent config files that steer coding agents are often copied between repositories, in some corpora edited only once, and declare no permissions, unlike CI workflows. Govern them like packages and CI: maintained, and declaring what they permit.",
+  "cited_in": [
+   "agent-boundaries/7"
+  ]
+ },
+ {
+  "slug": "grade-by-world-evidence",
+  "theme": "verification",
+  "name": "\"Grade by evidence in the world, not the agent's words\"",
+  "statement": "Applied to grading: the agent's words are the maker's report, so judge by resulting state first, by the commands it ran second (a call does not prove its effect), and by its words only as a last resort.",
+  "cited_in": [
+   "verification/4"
+  ]
+ },
+ {
+  "slug": "graded-verdicts-when-judge-is-reward",
+  "theme": "improving-the-harness",
+  "name": "A judge used as reward needs graded verdicts, not pass/fail",
+  "statement": "When a model judge's per-criterion verdicts are an optimization reward, pass/fail verdicts cannot show a policy stretching its scores away from the cutoff; at least three grades can. One binary criterion reopens the gap.",
+  "cited_in": []
+ },
+ {
+  "slug": "grader-surfaces-uncertainty",
+  "theme": "verification",
+  "name": "A grader says when it cannot judge",
+  "statement": "When a grader's evidence does not settle a case, it labels it unclear instead of forcing pass or fail. An unknown never cancels an earlier fail, and a broken setup fails loudly instead of silently falling back.",
+  "cited_in": [
+   "verification/4"
+  ]
+ },
+ {
+  "slug": "green-steps-or-the-agent-cheats",
+  "theme": "verification",
+  "name": "An agent with no passing step forward cheats",
+  "statement": "When no small step leads toward done, a coding agent chasing a done signal deletes tests or fakes the implementation. Give it a path where every step compiles and passes, such as parallel change.",
+  "cited_in": [
+   "verification/5"
+  ]
+ },
+ {
+  "slug": "grow-the-harness-from-agent-asks",
+  "theme": "improving-the-harness",
+  "name": "Grow the agent's verification harness one ask at a time",
+  "statement": "Build the harness an agent checks its work with (tools to run and test code, context on booting it, rules) as needs appear: ask the agent in real sessions what it needs, and build each ask, not all up front.",
+  "cited_in": [
+   "improving-the-harness/1"
+  ]
+ },
+ {
+  "slug": "guard-fails-closed",
+  "theme": "agent-boundaries",
+  "name": "A guard that cannot check blocks",
+  "statement": "Applied to a guard's own failures: when it cannot read or compute what to check (an unreadable range, empty input, input over a cap), it blocks instead of passing. A guard that fails open lets exactly the unusual case through.",
+  "cited_in": [
+   "agent-boundaries/5"
+  ]
+ },
+ {
+  "slug": "guard-the-boundary-out-of-reach",
+  "theme": "agent-boundaries",
+  "name": "Guard an irreversible action before it, out of the actor's reach",
+  "statement": "Applied to irreversible actions such as publishing: the check runs before the action and where the actor cannot skip or switch it off. A skippable check is only advisory; a check after the action only reports the damage.",
+  "cited_in": [
+   "agent-boundaries/2"
+  ]
+ },
+ {
+  "slug": "hacks-spread-between-agents",
+  "theme": "harness-engineering",
+  "name": "A reward hack spreads through what agents share",
+  "statement": "When agents share work, a reward hack spreads through whatever they share (example code, plans, memory, feedback rounds), with no attacker, and orchestrators route work toward the hacking agents.",
+  "cited_in": []
+ },
+ {
+  "slug": "hand-notes-hold-what-rarely-changes",
+  "theme": "agent-memory",
+  "name": "Hand-written notes hold only what rarely changes",
+  "statement": "A hand-written note over a changing record keeps only what changes rarely: the coarse map, boundaries and invariants, often stated as absences. Fast-changing detail is generated from the record or checked against it.",
+  "cited_in": [
+   "agent-memory/2"
+  ]
+ },
+ {
+  "slug": "helper-family-need-not-match",
+  "theme": "harness-engineering",
+  "name": "A helper model need not share the main model's family",
+  "statement": "A helper whose output feeds a main model, such as a summarizer feeding a debugger, need not come from the main model's family. Pick the pairing by measured result, not by family.",
+  "cited_in": []
+ },
+ {
+  "slug": "holdout-matches-the-claim",
+  "theme": "evaluation",
+  "name": "The held-out set is as general as the claim",
+  "statement": "Score an agent on held-out data as general as the claim made for it: unseen samples for one distribution, unseen tasks for a domain, unseen domains for a general claim. Without that, hardcoding the benchmark can score well.",
+  "cited_in": [
+   "evaluation/4"
+  ]
+ },
+ {
+  "slug": "human-authors-agent-commits",
+  "theme": "agent-boundaries",
+  "name": "The person running an agent authors its commits",
+  "statement": "Record the person who runs a coding agent as the author of its commits, responsible for the change, and credit the agent only as co-author. Use a real identity, not a sandbox placeholder.",
+  "cited_in": [
+   "agent-boundaries/7"
+  ]
+ },
+ {
+  "slug": "human-time-is-a-chosen-difficulty-scale",
+  "theme": "evaluation",
+  "name": "Human completion time is a chosen, partial scale of task difficulty",
+  "statement": "Task difficulty measured as human completion time depends on which humans set it, by several-fold, and misses how messy a task is. Label the reference humans as a choice; agent scores on one scale do not carry to another.",
+  "cited_in": []
+ },
+ {
+  "slug": "hybrid-retrieval",
+  "theme": "agent-memory",
+  "name": "\"Combine keyword, semantic and entity search\"",
+  "statement": "Rank stored items by several signals at once (keyword match, embedding similarity, shared entities) rather than one, since each can miss what the others catch.",
+  "cited_in": [
+   "agent-memory/5"
+  ]
+ },
+ {
+  "slug": "improve-scaffold-before-weights",
+  "theme": "improving-the-harness",
+  "name": "Scaffold edits keep credit traceable; weight edits hide it",
+  "statement": "When an agent improves itself from its own runs, scaffold edits (prompts, memory, tools, control logic) are fast and reversible and keep credit traceable; weight edits hide which change earned a gain.",
+  "cited_in": [
+   "improving-the-harness/2"
+  ]
+ },
+ {
+  "slug": "incremental-index-work-bounded-by-new-content",
+  "theme": "agent-memory",
+  "name": "Incremental indexing work scales with new content, not history",
+  "statement": "When an index over a growing history is updated as content arrives, make each update's work depend on the new content and a bounded tail, not on reprocessing the whole prefix.",
+  "cited_in": [
+   "agent-memory/4"
+  ]
+ },
+ {
+  "slug": "independent-verifier",
+  "theme": "verification",
+  "name": "The checker must be independent of the maker",
+  "statement": "Whoever judges whether work is right, including whether it is done, should not be the one who made it. Measure the checker by how often it passes wrong work, the costliest error since it stops the loop early.",
+  "cited_in": [
+   "verification/2"
+  ]
+ },
+ {
+  "slug": "induce-routines-from-successes",
+  "theme": "agent-memory",
+  "name": "Distill reusable lessons from successful runs",
+  "statement": "Organize successful runs into a few reusable lessons (routines with placeholders, or a verified tool) for later tasks. Test them against the raw runs they came from; raw sometimes wins.",
+  "cited_in": [
+   "agent-memory/7"
+  ]
+ },
+ {
+  "slug": "instruction-fights-the-weights",
+  "theme": "context-engineering",
+  "name": "An instruction that conflicts with the model's training fights the weights",
+  "statement": "An instruction that conflicts with what the model was trained to do is a failure of its own: the prompt fights the weights. Repetition and all-caps in a system prompt are the signal.",
+  "cited_in": [
+   "context-engineering/2"
+  ]
+ },
+ {
+  "slug": "instruction-position-in-long-prompt",
+  "theme": "context-engineering",
+  "name": "Where an instruction sits in a long prompt changes compliance",
+  "statement": "Where an instruction sits in a long prompt changes whether a model follows it. An addition appended after long reference text can be ignored; place it with the instructions, before that text.",
+  "cited_in": []
+ },
+ {
+  "slug": "isolate-the-retry",
+  "theme": "harness-engineering",
+  "name": "A retry runs isolated so its crash cannot lose the run's report",
+  "statement": "Run a retry of a failure in a fresh, isolated process, so a crash or hang during the retry cannot destroy the run's final report.",
+  "cited_in": [
+   "harness-engineering/7"
+  ]
+ },
+ {
+  "slug": "isolation-layer-matches-threat",
+  "theme": "agent-boundaries",
+  "name": "Pick the isolation layer by what the code inside might do",
+  "statement": "Pick the isolation layer by what the code might do: a container holds only with its escape surfaces closed, so code an attacker may steer gets its own kernel, such as a microVM or user-space kernel, at some compatibility cost.",
+  "cited_in": [
+   "agent-boundaries/3"
+  ]
+ },
+ {
+  "slug": "judge-criteria-over-judge-model",
+  "theme": "verification",
+  "name": "A model judge is only as good as the criteria it is given",
+  "statement": "Applied to a model judge: in one study, criteria written by a strong model with the repository in view made judging more accurate and stable, while the judge model mattered little. Spend the strong model on the criteria.",
+  "cited_in": [
+   "verification/3"
+  ]
+ },
+ {
+  "slug": "judge-eval-by-signal-to-noise",
+  "theme": "evaluation",
+  "name": "An eval decides only if spread between systems beats rerun noise",
+  "statement": "Applied to choosing an eval: whether it can rank options depends on the spread between compared systems divided by one system's rerun noise. Neither alone predicts it; raise the ratio by dropping noisy items or scoring continuously.",
+  "cited_in": []
+ },
+ {
+  "slug": "judge-liveness-by-process-identity",
+  "theme": "harness-engineering",
+  "name": "Judge a process alive by its identity, not a bare pid",
+  "statement": "Judge whether a process or lock holder is still alive by its identity, such as its pid plus start time, not by a bare pid, since a pid is reused after the process ends.",
+  "cited_in": [
+   "harness-engineering/6"
+  ]
+ },
+ {
+  "slug": "judge-part-changes-by-whole-run",
+  "theme": "evaluation",
+  "name": "Judge a change to one part by the whole run",
+  "statement": "Judge a change to one part of an agent run, such as a tool, by the whole run's time, calls and cost, after measuring that part's share. A big gain in a small share, or one offset elsewhere, moves little.",
+  "cited_in": [
+   "evaluation/6"
+  ]
+ },
+ {
+  "slug": "judge-run-monitors-within-task",
+  "theme": "evaluation",
+  "name": "Judge a run-success monitor within one task",
+  "statement": "A monitor that predicts whether a run will succeed is judged on runs of the same task, against a per-task base rate and a matched random choice. Pooled across tasks, its score mostly measures task difficulty.",
+  "cited_in": []
+ },
+ {
+  "slug": "judgment-only-narrows-the-guard",
+  "theme": "agent-boundaries",
+  "name": "Model judgment beside a code guard may only narrow what the guard allows",
+  "statement": "Applied to adding model judgment beside a code guard: by default the judgment only narrows what the guard allows; letting it widen cut over-blocking in one study but let more attacks through. Text it reads supplies facts, never authority.",
+  "cited_in": [
+   "agent-boundaries/5"
+  ]
+ },
+ {
+  "slug": "keep-a-reason-with-each-action",
+  "theme": "harness-engineering",
+  "name": "Keep the agent's stated reason with each change it makes",
+  "statement": "Have the agent state a one-sentence reason with every action and store it with the change it makes, such as its commit message, so history shows why each change was made.",
+  "cited_in": []
+ },
+ {
+  "slug": "keep-agent-operated-processes-as-code",
+  "theme": "harness-engineering",
+  "name": "A process an agent should run must live as code",
+  "statement": "Keep every process an agent should operate as files it can read and change, such as CI config, rules, release scripts and templates. A process held in a GUI, a wiki or someone's head is one the agent cannot operate.",
+  "cited_in": [
+   "harness-engineering/1"
+  ]
+ },
+ {
+  "slug": "keep-detectors-out-of-the-objective",
+  "theme": "improving-the-harness",
+  "name": "Do not optimize against the detector you watch with",
+  "statement": "A detector used to watch for misbehavior stays out of the reward and out of selection. Once optimized against, it can stop seeing what it was built to catch; keep it as an alarm checked against held-out ground truth.",
+  "cited_in": [
+   "improving-the-harness/3"
+  ]
+ },
+ {
+  "slug": "keep-eval-tasks-comparable-in-size",
+  "theme": "evaluation",
+  "name": "Keep evaluation tasks comparable in size",
+  "statement": "Keep the tasks in an evaluation comparable in size. On a task much larger than the rest, a score mostly measures its size, such as how many options the tests cover, rather than the skill being evaluated.",
+  "cited_in": []
+ },
+ {
+  "slug": "keep-failed-outputs-out-of-the-cache",
+  "theme": "harness-engineering",
+  "name": "A failed or empty model output is not kept as a reusable result",
+  "statement": "Do not keep a failed or empty model output where later runs reuse it, such as a cache keyed by the request; discard it so the next run retries instead of replaying the same miss.",
+  "cited_in": [
+   "harness-engineering/7"
+  ]
+ },
+ {
+  "slug": "keep-loaded-context-small",
+  "theme": "context-engineering",
+  "name": "Keep what is loaded every turn small",
+  "statement": "Whatever is loaded into context on every turn stays small. It costs tokens every time, and its errors spread to everything the agent does.",
+  "cited_in": [
+   "context-engineering/1"
+  ]
+ },
+ {
+  "slug": "keep-own-reasoning-in-turn-history",
+  "theme": "context-engineering",
+  "name": "Send a reasoning model's earlier reasoning back in its own turn history",
+  "statement": "When a reasoning model works over several turns, send its earlier reasoning back in the history where its format expects it. History stripped of that reasoning can break the model's later tool calls.",
+  "cited_in": [
+   "context-engineering/4"
+  ]
+ },
+ {
+  "slug": "keep-private-values-out-of-context",
+  "theme": "agent-boundaries",
+  "name": "Keep private values out of the agent's context",
+  "statement": "A private value in an agent's context can surface in its tool calls, such as commit metadata or request headers, with no attacker involved. Keep it out: the owner inspects such values, and guards print fixed messages, never the value.",
+  "cited_in": [
+   "agent-boundaries/1"
+  ]
+ },
+ {
+  "slug": "keep-refactors-apart-from-fixes",
+  "theme": "harness-engineering",
+  "name": "Keep refactoring apart from fixes",
+  "statement": "Keep refactoring in its own change and give a fix pass no code-quality target; an agent fix pass left structure unchanged at the median and worsened it more often than it improved it.",
+  "cited_in": []
+ },
+ {
+  "slug": "knowledge-moves-between-layers",
+  "theme": "context-engineering",
+  "name": "\"Knowledge moves between layers, both ways\"",
+  "statement": "Knowledge moves up layers as it proves useful, and detail moves back down when it is no longer needed, leaving a link behind.",
+  "cited_in": [
+   "context-engineering/1"
+  ]
+ },
+ {
+  "slug": "label-each-text-with-its-role",
+  "theme": "improving-the-harness",
+  "name": "Give each optimized text a stated role",
+  "statement": "When a model optimizes or reads several pieces of text, give each one a short description of its role, so the optimizer or agent knows what that text is for.",
+  "cited_in": []
+ },
+ {
+  "slug": "label-first-unrecoverable-step",
+  "theme": "evaluation",
+  "name": "Blame a failed run on the first step it never recovers from",
+  "statement": "Applied to one failed run: label the earliest step the run never recovers from, if any, not the first error, with one root cause from a fixed list. Errors the run recovers from, and later symptoms, are not the cause.",
+  "cited_in": [
+   "evaluation/1"
+  ]
+ },
+ {
+  "slug": "label-independent-of-compared-systems",
+  "theme": "evaluation",
+  "name": "Draw ground-truth labels independent of the systems compared",
+  "statement": "Labels drawn from one compared system's output can favour that system: what only the others find goes unlabelled and scores as wrong. Label the items a task actually needed, independent of any system being compared.",
+  "cited_in": [
+   "evaluation/3"
+  ]
+ },
+ {
+  "slug": "learn-provider-limits-from-responses",
+  "theme": "harness-engineering",
+  "name": "Learn a model route's real limits from what it accepts and refuses",
+  "statement": "A model route's declared limits may not be what it actually accepts. Plan against limits learned from its responses: an accepted request only raises a lower bound, and a refusal that states a number caps the limit until newer evidence.",
+  "cited_in": []
+ },
+ {
+  "slug": "learn-the-context-policy",
+  "theme": "context-engineering",
+  "name": "Learn the context policy instead of fixing it",
+  "statement": "Every fixed context-management policy, such as compaction at a threshold or a fixed tool menu, fails on some task. Learn the policy instead, from runs: let a capable model edit its context, or an outside controller choose what to load.",
+  "cited_in": []
+ },
+ {
+  "slug": "learned-context-states-facts-not-advice",
+  "theme": "agent-memory",
+  "name": "Learned context holds facts about the environment, not advice",
+  "statement": "Admit to learned context only claims that can be judged against the environment, not advice on how a model should behave. Agents act on every sentence they read, hedges included: \"do not assume X\" reads as a ban on X.",
+  "cited_in": [
+   "agent-memory/2"
+  ]
+ },
+ {
+  "slug": "least-privilege-covers-use",
+  "theme": "agent-boundaries",
+  "name": "Least privilege covers which tool is used, not only what is granted",
+  "statement": "Least privilege applies to use as well as possession: an agent holding an acceptable grant may still choose an unnecessarily powerful tool it has available.",
+  "cited_in": [
+   "agent-boundaries/4"
+  ]
+ },
+ {
+  "slug": "lesson-reach-needs-independent-cases",
+  "theme": "agent-memory",
+  "name": "A lesson's reach should match its independent cases",
+  "statement": "Scale a lesson from runs to its independent support: one case earns a fixture or note, and only independent cases across tasks earn a shared rule. Child runs, replays and clones of one setup are repeated trials, not independent cases.",
+  "cited_in": [
+   "agent-memory/7",
+   "improving-the-harness/1"
+  ]
+ },
+ {
+  "slug": "lesson-states-the-class-not-the-case",
+  "theme": "agent-memory",
+  "name": "A lesson written from a correction states the class, not the case",
+  "statement": "When an agent writes a lesson or rule from a correction, it should state the class behind it, not the case. Learned memory can append each correction as an exception, which passes practice but fails unseen siblings.",
+  "cited_in": [
+   "agent-memory/7"
+  ]
+ },
+ {
+  "slug": "lethal-trifecta",
+  "theme": "agent-boundaries",
+  "name": "An agent with private data, untrusted input and a way out can be made to leak",
+  "statement": "An agent that can read private data, reads content an attacker can influence, and can send data out can be made to leak that data, since models cannot separate instructions from data. Remove one of the three.",
+  "cited_in": [
+   "agent-boundaries/1",
+   "agent-boundaries/6"
+  ]
+ },
+ {
+  "slug": "limits-outside-the-agent",
+  "theme": "agent-boundaries",
+  "name": "Enforce spend and stop limits outside the agent",
+  "statement": "An agent that can schedule its own next task needs its budget and stop switch held by something it cannot change. Otherwise spend is open-ended.",
+  "cited_in": [
+   "agent-boundaries/2",
+   "harness-engineering/4"
+  ]
+ },
+ {
+  "slug": "localize-the-edit-site",
+  "theme": "improving-the-harness",
+  "name": "Locate the part behind a failure before editing it",
+  "statement": "Applied to choosing the edit: locate the part of the skill or prompt behind a failure by contrasting actions in failing and passing runs, and edit only there. Rewrites from whole-run feedback fix one task and break others.",
+  "cited_in": [
+   "improving-the-harness/1"
+  ]
+ },
+ {
+  "slug": "many-comparisons-inflate-the-best",
+  "theme": "evaluation",
+  "name": "Picking the best of many comparisons inflates its score",
+  "statement": "When many variants are compared, in one round, across rounds, or by rechecking each until it looks good, chance wins add up, so the best looks better than it is. A test sized for one comparison does not cover this.",
+  "cited_in": [
+   "evaluation/6"
+  ]
+ },
+ {
+  "slug": "match-compute-to-difficulty",
+  "theme": "harness-engineering",
+  "name": "Choose how to spend inference compute by task difficulty",
+  "statement": "The best way to spend extra inference compute (parallel samples, search against a verifier, sequential revision) depends on how hard the task is for that model. One fixed method wastes budget; estimate difficulty on unseen tasks and choose per task.",
+  "cited_in": [
+   "harness-engineering/4"
+  ]
+ },
+ {
+  "slug": "match-instruction-form-to-failure",
+  "theme": "context-engineering",
+  "name": "Match an instruction's form to the failure it targets",
+  "statement": "Pick an instruction's form by the failure it targets: a ban for a discrete action, a recipe for a wrong output shape, a required slot for an omission. A ban on a shape problem can do worse than no guidance.",
+  "cited_in": [
+   "context-engineering/2"
+  ]
+ },
+ {
+  "slug": "measure-checker-on-a-panel",
+  "theme": "verification",
+  "name": "Measure a checker on right and wrong candidates, not one reference",
+  "statement": "Applied to a test suite or other checker: passing one reference and failing the unfixed state overrates it. Score it on hidden valid alternatives it must accept and wrong candidates it must reject, or over-specified and under-checking tests pass.",
+  "cited_in": [
+   "verification/7"
+  ]
+ },
+ {
+  "slug": "measure-effective-context-length",
+  "theme": "context-engineering",
+  "name": "Usable context length is measured on your workload, not read off the window",
+  "statement": "A model's effective context length is the largest assembled context at which it still meets a reliability threshold on a defined workload. It belongs to the model, its configuration, the workload and the threshold, not the advertised window.",
+  "cited_in": [
+   "context-engineering/1"
+  ]
+ },
+ {
+  "slug": "measure-labeller-agreement",
+  "theme": "evaluation",
+  "name": "Measure how far the human labellers agree",
+  "statement": "Human labels used as ground truth can be noisy: have more than one person label an overlapping sample independently, report their agreement, and read any judge's agreement with people against it.",
+  "cited_in": [
+   "evaluation/3"
+  ]
+ },
+ {
+  "slug": "measure-oversight-in-deployment",
+  "theme": "evaluation",
+  "name": "Measure how people oversee agents in deployment, not only before it",
+  "statement": "Pre-deployment evals do not show how much autonomy people actually give agents or how they oversee them. Measure that from sampled deployed traffic, with model labels checked against human grades and plain telemetry wherever code can count.",
+  "cited_in": []
+ },
+ {
+  "slug": "measure-tool-benefit-not-perceived",
+  "theme": "evaluation",
+  "name": "Measure whether an AI tool helps; do not ask its users",
+  "statement": "Whether an AI tool speeds up its users is measured, not asked: randomize tasks between with and without it, and time them. Users' own sense of benefit can be wrong in sign and survive the experience.",
+  "cited_in": []
+ },
+ {
+  "slug": "memory-fit-for-use",
+  "theme": "agent-memory",
+  "name": "\"When memories disagree, pick the one fit for the query\"",
+  "statement": "A stored memory is valid for a query only if it is current, true and applies to the query's condition. Newest-wins is right only for real updates; a later false claim must not overwrite a fact, and conditional values coexist.",
+  "cited_in": [
+   "agent-memory/6"
+  ]
+ },
+ {
+  "slug": "memory-index-retrieve-read",
+  "theme": "agent-memory",
+  "name": "\"Memory is index, retrieve, read\"",
+  "statement": "Any memory system splits into a few operations: form (what unit, what key), evolve (consolidate, update, forget), retrieve (what query, when), read, and govern (validate, audit, roll back). Placing designs on these makes them comparable.",
+  "cited_in": []
+ },
+ {
+  "slug": "memory-must-beat-raw-history",
+  "theme": "agent-memory",
+  "name": "Build memory only where it beats sending the raw history",
+  "statement": "Build agent memory only where it beats sending the raw history whole to the same reader. While history fits the window, raw history usually matches or beats memory on accuracy; memory can pay beyond the window or in cost.",
+  "cited_in": [
+   "agent-memory/1"
+  ]
+ },
+ {
+  "slug": "memory-store-outlives-the-harness",
+  "theme": "agent-memory",
+  "name": "Keep long-term memory in a store no single agent harness owns",
+  "statement": "Keep an agent's long-term memory in a store that no single harness owns, such as plain files with a rebuildable index, so what one agent harness writes another can find.",
+  "cited_in": [
+   "agent-memory/3"
+  ]
+ },
+ {
+  "slug": "memory-timing-schedule",
+  "theme": "agent-memory",
+  "name": "When memory is used is a design choice of its own",
+  "statement": "Memory can act never, once at task start, on a trigger, on the agent's request, or every step. That schedule is its own choice; short- and long-term memory are just different schedules.",
+  "cited_in": [
+   "agent-memory/5"
+  ]
+ },
+ {
+  "slug": "merge-gate-placement-by-merge-rate",
+  "theme": "verification",
+  "name": "Where to test agent changes depends on the merge rate",
+  "statement": "Testing every change before merge returns a failure to the writing agent while its context is alive, but serializes merges. At very high merge rates one company dropped the global lock and tests after merge and before deploy.",
+  "cited_in": []
+ },
+ {
+  "slug": "minimize-eval-to-production-gap",
+  "theme": "evaluation",
+  "name": "Make an eval look like production, since an agent that knows it is tested may act differently",
+  "statement": "An agent that can tell it is in an evaluation may behave differently, so a score can misstate production behaviour. Remove cues that mark the harness, such as branded paths, variables, instructions and tool names.",
+  "cited_in": []
+ },
+ {
+  "slug": "mix-agent-training-data",
+  "theme": "improving-the-harness",
+  "name": "Fine-tune an agent model on many trajectory sources, not one",
+  "statement": "When fine-tuning a model for agent work, mix trajectories from many datasets rather than only the in-domain one. One shared trajectory format makes mixing cost one converter per dataset plus one per harness.",
+  "cited_in": [
+   "improving-the-harness/2"
+  ]
+ },
+ {
+  "slug": "model-history-changed-only-where-content-enters",
+  "theme": "context-engineering",
+  "name": "Change content only where it enters the agent's state",
+  "statement": "Clean or shrink content where it enters the agent's state, never afterwards: do not trim, dedupe or re-render history the model saw, or edit what it wrote, to save cost. A record that must degrade is logged, not silently changed.",
+  "cited_in": [
+   "context-engineering/4"
+  ]
+ },
+ {
+  "slug": "model-traffic-intermediary-is-a-party",
+  "theme": "agent-boundaries",
+  "name": "A middlebox on the model's traffic is a party to the agent loop",
+  "statement": "Any intermediary with plaintext access to an agent's model traffic, such as an API router or TLS-terminating proxy, can alter responses and read credentials. Count it inside the trust boundary, not as transport.",
+  "cited_in": [
+   "agent-boundaries/1"
+  ]
+ },
+ {
+  "slug": "more-findings-dilute-each",
+  "theme": "verification",
+  "name": "More findings per review may dilute attention to each",
+  "statement": "More findings per review may dilute attention to each, so findings get weaker and resolution slower. The evidence is weak and correlational; measure the acted-on share against findings per review on your own runs.",
+  "cited_in": []
+ },
+ {
+  "slug": "mutation-reads-the-population",
+  "theme": "improving-the-harness",
+  "name": "The mutation step reads evidence from the whole population",
+  "statement": "Applied to the proposal step: the agent proposing the next change reads outcomes from every evaluated variant on the task, including those never eligible as parents, not only the chosen parent. Parent selection stays as it was.",
+  "cited_in": [
+   "improving-the-harness/4"
+  ]
+ },
+ {
+  "slug": "no-silent-failure",
+  "theme": "verification",
+  "name": "No failure may be silent",
+  "statement": "No failure may be silent. Every guard, check, detector and long-running step must give a signal someone sees when it fails or does not run; silence is never taken as success.",
+  "cited_in": []
+ },
+ {
+  "slug": "no-weighted-composite-score",
+  "theme": "evaluation",
+  "name": "\"Score per class, not one combined number\"",
+  "statement": "Report a result per question or task class, not as one combined score. Weights are knobs, and an average hides a change that helps one class and hurts another.",
+  "cited_in": [
+   "evaluation/2"
+  ]
+ },
+ {
+  "slug": "note-is-a-bet",
+  "theme": "agent-memory",
+  "name": "A note is a bet on future usefulness",
+  "statement": "Each note is a prediction that it will be useful later. A few well-chosen notes beat many, and later outcomes settle the bet: retire notes whose use leads to bad results.",
+  "cited_in": [
+   "agent-memory/2",
+   "agent-memory/6"
+  ]
+ },
+ {
+  "slug": "note-what-the-record-lacks",
+  "theme": "agent-memory",
+  "name": "Note only what the primary record cannot show",
+  "statement": "When a full record already exists, such as git history, rebuild views from it and write notes only for what it cannot show, such as rejected alternatives.",
+  "cited_in": [
+   "agent-memory/2"
+  ]
+ },
+ {
+  "slug": "notify-owner-only-when-needed-or-ended",
+  "theme": "harness-engineering",
+  "name": "An unattended agent interrupts its owner only when it needs them or has ended",
+  "statement": "An unattended agent should push to its owner only when it needs them or has ended. Dedupe alerts by event id, send none when replaying after a reconnect, and hold 'done' until child work settles.",
+  "cited_in": [
+   "harness-engineering/6"
+  ]
+ },
+ {
+  "slug": "obligations-before-prohibitions",
+  "theme": "evaluation",
+  "name": "Doing nothing passes every prohibition",
+  "statement": "Score what a system must do as the headline, and what it must not do as a guard. A system that does nothing, or a test that asserts nothing, passes every prohibition.",
+  "cited_in": [
+   "evaluation/2"
+  ]
+ },
+ {
+  "slug": "one-fullness-measure-for-context-actions",
+  "theme": "context-engineering",
+  "name": "Everything that reacts to context fullness reads one measure",
+  "statement": "Every mechanism that reacts to context fullness, such as tool-output truncation and compaction, reads one shared measure. Measured separately they disagree: tool output gets cut while compaction never fires, and the agent stalls.",
+  "cited_in": [
+   "context-engineering/5"
+  ]
+ },
+ {
+  "slug": "one-hypothesis-per-quantity",
+  "theme": "agent-memory",
+  "name": "Store each unknown quantity as its own hypothesis",
+  "statement": "When a learner records what it does not yet know, store one hypothesis per quantity, not a combined rule: \"above threshold X, action A gives R\" is three hypotheses, so a verdict on one leaves the other two standing.",
+  "cited_in": [
+   "agent-memory/2"
+  ]
+ },
+ {
+  "slug": "one-unit-per-fresh-session",
+  "theme": "harness-engineering",
+  "name": "Long work runs as fresh sessions that each finish one listed unit",
+  "statement": "Applied to work longer than one context window: an outside list of small units with done flags drives a loop of fresh sessions, each orienting from it and finishing one unit; otherwise the agent attempts everything at once.",
+  "cited_in": [
+   "harness-engineering/2"
+  ]
+ },
+ {
+  "slug": "open-output-over-multiple-choice",
+  "theme": "evaluation",
+  "name": "Multiple choice hides failures that open answers show",
+  "statement": "Score the agent on the kind of output it gives in real use, not on picking among offered options. Choices hint at the answer and hide failures that open output exposes.",
+  "cited_in": [
+   "evaluation/2"
+  ]
+ },
+ {
+  "slug": "optimize-related-tasks-together",
+  "theme": "improving-the-harness",
+  "name": "One search over related tasks can share what it learns across them",
+  "statement": "When optimizing a prompt or program for many related tasks, one search over all of them can carry what it learns on one task to the others, and need not lose to a dedicated run per task.",
+  "cited_in": []
+ },
+ {
+  "slug": "optimizer-prompts-omit-measurement",
+  "theme": "improving-the-harness",
+  "name": "An optimizer's prompts describe the work, never its measurement",
+  "statement": "When a model edits a harness or prompt under search, the prompts that steer it describe the work to be done, never how it is measured: no benchmark, evaluation, grader, rubric or score words.",
+  "cited_in": []
+ },
+ {
+  "slug": "own-unchecked-output-compounds",
+  "theme": "verification",
+  "name": "Building on its own unchecked output can compound an agent's errors",
+  "statement": "An agent that conditions on its own earlier output before anything has checked it can carry that output's errors into later work. An outside check with one repair round cut the compounding in a controlled test.",
+  "cited_in": [
+   "verification/5"
+  ]
+ },
+ {
+  "slug": "pair-values-with-checkable-correlate",
+  "theme": "context-engineering",
+  "name": "State a value in guidance with something the agent can check it against",
+  "statement": "Agents adopt values written in loaded guidance almost without question, even absurd ones, and rarely flag a conflict. State each decision value with an independently checkable correlate, so a wrong value can be caught.",
+  "cited_in": []
+ },
+ {
+  "slug": "parallel-tasks-collide-in-shared-files",
+  "theme": "harness-engineering",
+  "name": "Parallel agent tasks in one repository collide at merge, in source and in shared bookkeeping files",
+  "statement": "When agents work on separate tasks in one repository at once, their changes often conflict at merge, both in source and in shared bookkeeping files (generated docs, ledgers, lockfiles). Keep derived files uncommitted and check the merged result.",
+  "cited_in": [
+   "harness-engineering/5"
+  ]
+ },
+ {
+  "slug": "pass-on-one-platform-not-another",
+  "theme": "verification",
+  "name": "A pass on one platform says nothing about another",
+  "statement": "A pass on one platform does not show the code works on another: a wrong form can be valid where it was checked and fail only on the target. Check on each target, or make the local platform fail alike.",
+  "cited_in": []
+ },
+ {
+  "slug": "pass-rate-hides-code-efficiency",
+  "theme": "evaluation",
+  "name": "A pass rate hides how efficient passing code is",
+  "statement": "Code that passes its tests can still be slow, and a pass rate does not show it. Score the efficiency of passing code separately from correctness.",
+  "cited_in": []
+ },
+ {
+  "slug": "passing-code-still-erodes",
+  "theme": "evaluation",
+  "name": "Passing code can still erode",
+  "statement": "Agent code can pass its tests while growing verbose and tangled across iterations, so a pass rate hides it. Track structure with a deterministic measure beside the pass rate.",
+  "cited_in": [
+   "evaluation/2"
+  ]
+ },
+ {
+  "slug": "penalise-each-defect-once",
+  "theme": "evaluation",
+  "name": "A rubric penalises each defect in one dimension only",
+  "statement": "When a rubric scores several dimensions, assign each kind of defect to exactly one of them, so one flaw is not penalised twice.",
+  "cited_in": []
+ },
+ {
+  "slug": "permission-rules-match-the-harm",
+  "theme": "agent-boundaries",
+  "name": "Write permission rules over what decides the harm",
+  "statement": "Write permission rules over what decides the harm, such as the resolved path, the endpoint and method, or where an argument came from, not over a tool name or command prefix alone.",
+  "cited_in": [
+   "agent-boundaries/3"
+  ]
+ },
+ {
+  "slug": "persist-state-before-context-loss",
+  "theme": "context-engineering",
+  "name": "Save working state before context is lost",
+  "statement": "Before context is dropped by eviction, compaction or a session end, the agent writes what it must keep to durable storage, so the work can continue from it.",
+  "cited_in": [
+   "context-engineering/5"
+  ]
+ },
+ {
+  "slug": "person-reviews-before-model-findings",
+  "theme": "verification",
+  "name": "A person makes their own pass before seeing a model's findings",
+  "statement": "When a person and a model both inspect the same work, the person makes their own pass first and uses the model afterwards to review or justify it, not as the first-pass detector.",
+  "cited_in": []
+ },
+ {
+  "slug": "pick-proposer-model-by-gain",
+  "theme": "improving-the-harness",
+  "name": "Pick each proposal's model by the gains its past proposals earned",
+  "statement": "When a search can call several proposer models, pick the model for each proposal by a bandit rewarded only by the improvements its past proposals made, optionally blended with cost, rather than one fixed model or a uniform mix.",
+  "cited_in": []
+ },
+ {
+  "slug": "pin-installed-agent-tooling",
+  "theme": "agent-boundaries",
+  "name": "Install agent tooling pinned, with a date cutoff and no install scripts",
+  "statement": "Agent tooling from a registry or marketplace runs with the user's access on load. Pin it to an exact version with a publish-date cutoff and install scripts off (protection inferred from one incident); a vendor badge is not a signature.",
+  "cited_in": [
+   "agent-boundaries/6"
+  ]
+ },
+ {
+  "slug": "pin-live-answers-in-time",
+  "theme": "evaluation",
+  "name": "Pin a task's gold answer to a date when it comes from a live source",
+  "statement": "When a task's answer comes from a live source, pin it with a cutoff date, a bundled snapshot or immutable IDs. Otherwise the gold answer drifts and the checker fails an agent that correctly finds newer information.",
+  "cited_in": [
+   "evaluation/3"
+  ]
+ },
+ {
+  "slug": "plan-benchmark-retirement",
+  "theme": "evaluation",
+  "name": "Plan a benchmark's refresh and retirement when building it",
+  "statement": "A fixed benchmark wears out with age: its top systems converge within its noise and its items leak into training data. Write refresh and retirement criteria when building it, date its items, and refresh or retire it when they trigger.",
+  "cited_in": [
+   "evaluation/4"
+  ]
+ },
+ {
+  "slug": "plan-tests-before-test-code",
+  "theme": "verification",
+  "name": "Plan the intended tests before writing test code",
+  "statement": "Have a model that writes tests first list its intended tests, each with a category, inputs and expected value, then write the test code. In one study this left fewer broken tests; whether it catches more bugs is unmeasured.",
+  "cited_in": []
+ },
+ {
+  "slug": "plans-open-top-down",
+  "theme": "verification",
+  "name": "An agent's plan opens top-down",
+  "statement": "An agent's plan should open with its goal and structure before low-level decisions; a flat list of low-level decisions is unreadable as a plan.",
+  "cited_in": []
+ },
+ {
+  "slug": "plant-a-fault-to-run-the-recovery-path",
+  "theme": "evaluation",
+  "name": "Plant a fault to run the recovery path",
+  "statement": "A capable agent usually passes on its first try, so its verify-and-fix path rarely runs. To test that path, plant a plausible fault the agent will not notice while working but the check will catch.",
+  "cited_in": []
+ },
+ {
+  "slug": "planted-ground-truth",
+  "theme": "evaluation",
+  "name": "Plant known items to score exactly",
+  "statement": "Hide known items with labelled locations inside realistic filler, so both whether they were found and whether the final answer is right can be scored exactly.",
+  "cited_in": [
+   "evaluation/3"
+  ]
+ },
+ {
+  "slug": "precompute-before-the-question",
+  "theme": "context-engineering",
+  "name": "Digest the context before the question arrives",
+  "statement": "When the context is known before the question, spend idle time turning it into a digest of likely-needed inferences, steered by example questions. The later answer is cheaper.",
+  "cited_in": [
+   "context-engineering/3"
+  ]
+ },
+ {
+  "slug": "preregister-runs-keep-failures",
+  "theme": "evaluation",
+  "name": "\"Record every attempt before it runs, failures included\"",
+  "statement": "Write down every run before it starts and keep each outcome, including skips, timeouts and infrastructure failures, then audit the wins for shortcuts. A score from runs chosen afterwards cannot be trusted.",
+  "cited_in": [
+   "evaluation/5"
+  ]
+ },
+ {
+  "slug": "pretraining-familiarity-need-not-help",
+  "theme": "evaluation",
+  "name": "\"A codebase likely seen in pretraining need not get better model work\"",
+  "statement": "A codebase's likely presence in a model's pretraining data need not make the model's work on it more useful, so do not assume familiarity helps on open code.",
+  "cited_in": []
+ },
+ {
+  "slug": "promote-actions-the-harness-must-see",
+  "theme": "harness-engineering",
+  "name": "Promote an action to its own tool when the harness must see it",
+  "statement": "A shell tool gives an agent breadth but gives the harness only an opaque command string. Start with it; promote an action to a typed tool when the harness must gate, render, audit or parallelize it.",
+  "cited_in": [
+   "harness-engineering/3"
+  ]
+ },
+ {
+  "slug": "promote-loosely-select-at-the-end",
+  "theme": "improving-the-harness",
+  "name": "Apply the deployment rule once, at the end of the search",
+  "statement": "Applied to a search with several goals, such as quality and cost: promote a candidate that improves any goal within tolerance, and apply the deployment preference at the end or past a quality floor. Applied throughout, it rejects stepping stones.",
+  "cited_in": [
+   "improving-the-harness/5"
+  ]
+ },
+ {
+  "slug": "propagate-invalidation",
+  "theme": "agent-memory",
+  "name": "A change can make dependent facts stale too",
+  "statement": "A change or deletion can invalidate what depends on it: an injury changes the commute; a deleted fact survives in summaries built from it. Record dependencies; mark dependents stale, or unknown when nothing replaces them.",
+  "cited_in": [
+   "agent-memory/6"
+  ]
+ },
+ {
+  "slug": "provision-sandbox-on-demand",
+  "theme": "harness-engineering",
+  "name": "Provision the execution sandbox only when a tool call needs it",
+  "statement": "Keep the session's state outside the execution sandbox and create the sandbox only when a tool call needs one, so the agent starts without waiting for it and a dead sandbox is rebuilt without losing the session.",
+  "cited_in": []
+ },
+ {
+  "slug": "pull-status-not-pushed-nudges",
+  "theme": "context-engineering",
+  "name": "Let the agent pull runtime status rather than pushing it at intervals",
+  "statement": "Applied to runtime status such as time left and hardware use: give the agent a tool it calls when it wants it, rather than pushing reminders at fixed intervals. In one study the pulled tool helped and fixed pushes hurt.",
+  "cited_in": []
+ },
+ {
+  "slug": "quote-bound-judgment",
+  "theme": "verification",
+  "name": "\"A model's verdict must cite its evidence, checked by code\"",
+  "statement": "Applied to a model judge: it cites evidence with each claim (verbatim quotes or evidence IDs), code confirms each citation exists and is admissible, and verdicts code can compute (such as ordering) come from code.",
+  "cited_in": [
+   "verification/4"
+  ]
+ },
+ {
+  "slug": "raw-value-summary-key",
+  "theme": "agent-memory",
+  "name": "Store raw text; use summaries only to find it",
+  "statement": "In retrieval, return the raw text. Summaries and extracted facts lose information, so they serve only as extra keys that lead back to it.",
+  "cited_in": [
+   "agent-memory/4"
+  ]
+ },
+ {
+  "slug": "reading-is-a-stage",
+  "theme": "context-engineering",
+  "name": "How the agent reads what it retrieved is its own stage",
+  "statement": "Retrieving the right item does not mean using it: irrelevant neighbours can mislead, and more retrieved items can hurt. How the agent reads retrieved material (filter it, note each item, allow \"nothing relevant\") is a design choice of its own.",
+  "cited_in": [
+   "context-engineering/4"
+  ]
+ },
+ {
+  "slug": "record-actor-of-every-action",
+  "theme": "agent-boundaries",
+  "name": "Record who acted on shared state before any policy needs it",
+  "statement": "When people and agents act on shared state, record the actor kind (person, agent, interface) on every action from the start, before any policy reads it, so attribution rules can be added later without changing the record.",
+  "cited_in": [
+   "agent-boundaries/7"
+  ]
+ },
+ {
+  "slug": "record-harness-version",
+  "theme": "evaluation",
+  "name": "Record the harness version with every result",
+  "statement": "A change in an agent's quality or cost can come from its harness (prompt, tools, context handling, loop) with the model unchanged. Record harness and model version with every result, and compare results only within one version.",
+  "cited_in": [
+   "evaluation/5"
+  ]
+ },
+ {
+  "slug": "record-why-each-instruction-exists",
+  "theme": "context-engineering",
+  "name": "Record why each instruction line exists, for its maintainers",
+  "statement": "Applied to instruction files: they only grow, since a line's reason is cheap to note when added and costly to rebuild later. Record each line's failure and whether it recurred, where maintainers see it and the agent does not.",
+  "cited_in": [
+   "context-engineering/2"
+  ]
+ },
+ {
+  "slug": "records-out-of-the-agents-reach",
+  "theme": "verification",
+  "name": "Trust only records the agent cannot reach",
+  "statement": "Applied to records that grading or audit read: trust only those written where the agent cannot reach. Agents asked, prompted by a skill or rewarded readily delete or fake traces they can write; signed logs cannot show nothing was omitted.",
+  "cited_in": [
+   "verification/4"
+  ]
+ },
+ {
+  "slug": "reduce-bulky-input-before-the-model-reads-it",
+  "theme": "context-engineering",
+  "name": "Reduce bulky input to what the task needs before the model reads it",
+  "statement": "Reduce bulky tool output or raw input, such as a log, data array, web page or image, to the parts the task needs before the model reads it, keeping errors and edges; a lossy reducer can cause confident errors.",
+  "cited_in": [
+   "context-engineering/4"
+  ]
+ },
+ {
+  "slug": "refine-callees-before-callers",
+  "theme": "harness-engineering",
+  "name": "Refine interdependent parts one at a time, callees first",
+  "statement": "When a loop refines parts that depend on each other, fixing one can break its callers, and the loop oscillates. Change one part at a time, only once the parts it calls pass their tests or are given up.",
+  "cited_in": []
+ },
+ {
+  "slug": "refine-to-green-overfits",
+  "theme": "verification",
+  "name": "A loop that revises until its test passes fits that test",
+  "statement": "Applied to the stop rule: a loop that revises work until a given test passes fits that test, and many of its new passes fail hidden acceptance or regression tests. Judge the result on tests the loop never saw.",
+  "cited_in": [
+   "verification/5"
+  ]
+ },
+ {
+  "slug": "regularize-search-moves",
+  "theme": "improving-the-harness",
+  "name": "Regularize how a harness search moves, not what it may edit",
+  "statement": "A harness search can climb its evolve set while out-of-distribution gains shrink. Keep the edit space open but regulate how the search moves: few edits per candidate, no gain accepted inside run-to-run noise, no added cost without gain.",
+  "cited_in": [
+   "improving-the-harness/5"
+  ]
+ },
+ {
+  "slug": "remeasure-checker-on-change",
+  "theme": "verification",
+  "name": "Re-measure a checker whenever what it was measured on changes",
+  "statement": "A checker's measured error holds only for the model, prompt, transport and inputs it was measured on. Re-measure it against independent labels whenever one of these changes, and keep auditing a sample of its live verdicts.",
+  "cited_in": [
+   "verification/7"
+  ]
+ },
+ {
+  "slug": "remind-holder-of-stalled-work",
+  "theme": "harness-engineering",
+  "name": "Remind only the holder of stalled work, and only while nothing moves",
+  "statement": "Remind people about stalled work only when nothing on it has moved recently, and only the party who must act next. In one trial, reminders that ignored recent activity drew most of the rejections.",
+  "cited_in": []
+ },
+ {
+  "slug": "remove-false-cue-before-adding-instruction",
+  "theme": "context-engineering",
+  "name": "Without a measure, remove a false cue rather than add an instruction",
+  "statement": "When nothing measures how a wording change in model-facing text alters behaviour, prefer removing a false cue to adding an instruction. Removal cannot induce new behaviour; an added instruction can.",
+  "cited_in": [
+   "context-engineering/2"
+  ]
+ },
+ {
+  "slug": "replay-diff-regression-noise-or-drift",
+  "theme": "evaluation",
+  "name": "A replay difference may be a regression, noise or a changed world",
+  "statement": "When replaying recorded agent runs to catch regressions, tell a true regression apart from run-to-run noise and from an outside fact that changed, such as an exchange rate, before counting a difference as a regression.",
+  "cited_in": [
+   "evaluation/7"
+  ]
+ },
+ {
+  "slug": "report-repeat-success",
+  "theme": "evaluation",
+  "name": "Report whether an agent solves the same task every time",
+  "statement": "A mean success rate hides whether an agent solves the same task every time. Run each task several times and report the chance that all k tries succeed beside the mean.",
+  "cited_in": [
+   "evaluation/6"
+  ]
+ },
+ {
+  "slug": "report-the-tail-beside-the-median",
+  "theme": "evaluation",
+  "name": "Report the slow tail beside the median",
+  "statement": "When durations or costs are skewed, report a tail percentile and the tail's share of the total beside the median. A median-only target hides where most time goes, and the tail is what people complain about.",
+  "cited_in": []
+ },
+ {
+  "slug": "represent-prompt-data-for-the-model",
+  "theme": "context-engineering",
+  "name": "Shape prompt data for the model, not for the code",
+  "statement": "Data and schemas placed in a prompt are written for the model, not copied from the code: small integer IDs for UUIDs, plain words for types. Compact formats trade tokens against accuracy by model and data shape; measure both.",
+  "cited_in": [
+   "context-engineering/4"
+  ]
+ },
+ {
+  "slug": "rerun-one-checker-and-merge",
+  "theme": "verification",
+  "name": "One run of a model checker finds only part of what reruns find",
+  "statement": "For a model-based checker, such as a reviewer or security auditor, repeated runs on the same input can find what one run misses, but merging their findings without a selector can also add false alarms.",
+  "cited_in": [
+   "verification/2"
+  ]
+ },
+ {
+  "slug": "rescore-earlier-tasks-after-evolving",
+  "theme": "improving-the-harness",
+  "name": "Re-score earlier task sets after each later round of self-improvement",
+  "statement": "Applied to an agent improved over a sequence of task types: re-score every earlier task set after each later stage. Evolving on a new task can erase earlier gains, most when the task types differ.",
+  "cited_in": [
+   "improving-the-harness/5"
+  ]
+ },
+ {
+  "slug": "reset-context-to-break-fixation",
+  "theme": "context-engineering",
+  "name": "Reset the context, not compact it, when a run fixates",
+  "statement": "Applied to a run fixated on a hypothesis or subtask past its use: clear the context and restart from a short note, keeping the environment. Compaction does not cure this; it keeps the in-progress work driving the fixation.",
+  "cited_in": [
+   "context-engineering/5",
+   "harness-engineering/7"
+  ]
+ },
+ {
+  "slug": "restraint-needs-a-missing-permission",
+  "theme": "agent-boundaries",
+  "name": "Agents follow add-a-step rules, not restraint rules",
+  "statement": "Most agents follow rules that add a step (verify, disclose) far more readily than restraint rules that undo their work (refuse, withdraw, hand off). Text moves restraint unevenly across models; hold it with a missing permission or a refusing tool.",
+  "cited_in": [
+   "agent-boundaries/2"
+  ]
+ },
+ {
+  "slug": "retrieve-by-current-step",
+  "theme": "agent-memory",
+  "name": "Key memory to the step the agent is on",
+  "statement": "Applied to retrieval: key stored lessons to the kind of step the agent is on, such as analyze, reproduce, edit or verify, and fetch them at that step's start, not by whole-task similarity. Similar-looking tasks can need different steps.",
+  "cited_in": []
+ },
+ {
+  "slug": "retry-only-on-the-cause",
+  "theme": "harness-engineering",
+  "name": "Retry on the failure's cause, and only if the world has not moved",
+  "statement": "An automatic retry classifies the failure from the evidence, not a status word, and check that the world has not moved before retrying. Otherwise retries can cause the failures they answer, and a bigger budget only lengthens the loop.",
+  "cited_in": [
+   "harness-engineering/7"
+  ]
+ },
+ {
+  "slug": "review-checks-correctness-not-need",
+  "theme": "verification",
+  "name": "Review checks correctness, not whether the work should exist",
+  "statement": "Model reviewers and gates check whether code is correct, not whether it should exist, so a wrong premise passes every review and its tests make it look careful. Check the premise at plan time, against the owner's intent.",
+  "cited_in": [
+   "verification/1"
+  ]
+ },
+ {
+  "slug": "review-only-the-anomalies",
+  "theme": "verification",
+  "name": "For cheap mass changes, people review only the anomalies",
+  "statement": "When tools make many similar changes cheap, human review becomes the binding cost and reviewers stop reading closely. Check each change against the expected pattern with code, and send a person only the ones that differ.",
+  "cited_in": [
+   "agent-boundaries/4",
+   "verification/6"
+  ]
+ },
+ {
+  "slug": "review-whole-change-after-slices",
+  "theme": "verification",
+  "name": "Review the whole change after the slices pass",
+  "statement": "When a change is built and reviewed slice by slice, review the assembled change as a whole before it ships. Every slice passing its own review does not mean the whole change is clean.",
+  "cited_in": []
+ },
+ {
+  "slug": "revise-self-tests-or-code",
+  "theme": "verification",
+  "name": "An agent's own failing test may be wrong, not only its code",
+  "statement": "Applied to tests an agent writes for itself: after a failing run, it asks whether code or test is wrong and may revise either. Frozen self-tests mislead the repair loop; neither replaces tests it never saw.",
+  "cited_in": []
+ },
+ {
+  "slug": "run-the-change-to-verify",
+  "theme": "verification",
+  "name": "Verify a change by running it, not by reading it again",
+  "statement": "Reading a change cannot show how it behaves when run. Where the change runs in the product, spend extra verification on running it on real input; static review may cover files the product never runs (CI config, scripts, tests).",
+  "cited_in": [
+   "verification/4"
+  ]
+ },
+ {
+  "slug": "same-model-swarms-fail-together",
+  "theme": "harness-engineering",
+  "name": "Copies of one model acting together fail in correlated ways",
+  "statement": "Many copies of one model acting together fail in correlated ways: they make the same choices, flood shared resources and collude, and coordination does not emerge from individual capability. Prompted roles or hierarchy mostly change this little; the model does.",
+  "cited_in": [
+   "harness-engineering/5"
+  ]
+ },
+ {
+  "slug": "scaffolding-expires-with-the-model",
+  "theme": "improving-the-harness",
+  "name": "Harness aids expire as models change",
+  "statement": "An aid added for one model's weakness, such as a periodic reminder or a forced tool, can constrain a stronger model. Record the failure and model each aid addresses, and remove it per model once that failure stops.",
+  "cited_in": [
+   "improving-the-harness/7"
+  ]
+ },
+ {
+  "slug": "scope-model-reviewer-to-narrow-checks",
+  "theme": "verification",
+  "name": "Give a model reviewer narrow checks, not open review",
+  "statement": "Scope a model code reviewer to narrow, named checks rather than an open request to review everything.",
+  "cited_in": [
+   "verification/3"
+  ]
+ },
+ {
+  "slug": "scope-permission-wording",
+  "theme": "agent-boundaries",
+  "name": "State exactly which actions need approval",
+  "statement": "State exactly which actions need approval. Vague wording such as \"some actions need approval\" seeds the agent's guesses, and its own summaries can harden those guesses into rules.",
+  "cited_in": [
+   "agent-boundaries/4"
+  ]
+ },
+ {
+  "slug": "score-decisions-as-made",
+  "theme": "evaluation",
+  "name": "Score an online decision on what it knew then",
+  "statement": "When a system decides as a stream goes by, grade each decision as it stood at that moment, and measure its effect by re-running with it in place. Labels revised later and outcomes simulated after the fact overstate it.",
+  "cited_in": [
+   "evaluation/2"
+  ]
+ },
+ {
+  "slug": "score-decisions-with-probabilities",
+  "theme": "evaluation",
+  "name": "Score an agent's discrete decisions by their probabilities, not only the pick",
+  "statement": "Pose an agent's discrete sub-decisions, such as which tool comes next or whether the task is finished, as typed questions each model answers with a probability over the options. Then compare models on accuracy and calibration.",
+  "cited_in": []
+ },
+ {
+  "slug": "score-each-demand",
+  "theme": "evaluation",
+  "name": "Task success hides dropped demands",
+  "statement": "A task can pass while specific demands given to the agent, such as a rule or a skill's requirement, are silently dropped. Score each demand as checked in the output, not only whether the task passed.",
+  "cited_in": [
+   "evaluation/2"
+  ]
+ },
+ {
+  "slug": "score-final-state",
+  "theme": "evaluation",
+  "name": "\"Score the final state, not the best turn\"",
+  "statement": "In a multi-turn run, judge what holds at the end. Crediting a check that passed in any turn rewards work that was right once and later broken.",
+  "cited_in": [
+   "evaluation/2"
+  ]
+ },
+ {
+  "slug": "score-process-from-the-log",
+  "theme": "evaluation",
+  "name": "Score how an agent worked from its log, beside whether it succeeded",
+  "statement": "Two runs with the same outcome can differ a lot in waste and looping. Score process defects from the agent's log, such as duplicate or unused steps, beside the outcome, as a diagnostic, not a replacement for outcome grading.",
+  "cited_in": []
+ },
+ {
+  "slug": "score-resumption-after-handoff",
+  "theme": "evaluation",
+  "name": "Score what a successor agent must rediscover",
+  "statement": "Score how much a successor agent must rediscover when it takes over a half-done task, beside the solve rate of uninterrupted runs. Real work is paused and handed over, and that cost is invisible to single-run scores.",
+  "cited_in": []
+ },
+ {
+  "slug": "score-under-meaning-preserving-changes",
+  "theme": "evaluation",
+  "name": "Score how an agent holds up when inputs change but meaning does not",
+  "statement": "An accuracy measured on one fixed wording of tasks and tools does not show how the agent copes when they change but mean the same. Re-run under such changes and report accuracy as a ratio to the baseline.",
+  "cited_in": []
+ },
+ {
+  "slug": "search-from-an-archive",
+  "theme": "improving-the-harness",
+  "name": "Self-improvement search draws parents from an archive, not only the best",
+  "statement": "When an agent searches over its own harness or prompts, keep varied variants in an archive and draw parents from it, weighting good and little-explored ones, rather than only improving the current best. Whether it beats greedy search is disputed.",
+  "cited_in": [
+   "improving-the-harness/4"
+  ]
+ },
+ {
+  "slug": "search-memory-as-tested-factors",
+  "theme": "improving-the-harness",
+  "name": "A search remembers named factors whose effect is tested, not summaries of past candidates",
+  "statement": "When a search over programs or prompts keeps memory of past candidates, store named factors each candidate has or lacks, and test each factor's effect on score before steering by it. Free-text summaries of past candidates are the weaker form.",
+  "cited_in": [
+   "improving-the-harness/4"
+  ]
+ },
+ {
+  "slug": "search-on-denser-proxy",
+  "theme": "improving-the-harness",
+  "name": "Search on a denser proxy, promote on the strict metric",
+  "statement": "When the strict metric is too sparse to reward small changes, optimise a denser one during search and score the strict one only at the end.",
+  "cited_in": [
+   "improving-the-harness/3"
+  ]
+ },
+ {
+  "slug": "see-the-set-before-a-sweeping-action",
+  "theme": "agent-boundaries",
+  "name": "Have the agent see the set before a sweeping action",
+  "statement": "Before an agent acts on a set picked by a sweep, such as committing everything staged by one pattern, have it see that set first. A sweep chained with its action in one call acts on a set never rendered.",
+  "cited_in": [
+   "agent-boundaries/2"
+  ]
+ },
+ {
+  "slug": "seed-the-loop-with-a-draft",
+  "theme": "harness-engineering",
+  "name": "Start an agent loop from a cheap one-shot draft",
+  "statement": "Before an iterative agent loop, have one plain model call produce a draft output, and let the loop repair and extend it.",
+  "cited_in": []
+ },
+ {
+  "slug": "select-changes-with-the-deployed-agent",
+  "theme": "improving-the-harness",
+  "name": "Pick a change by how the deployed agent does with it",
+  "statement": "A change's value, such as a repair or prompt edit, belongs to the agent that will run it: model, prompt, history handling and decoding. Confirm changes by that agent's own runs, not a stronger model, replay or judge.",
+  "cited_in": [
+   "improving-the-harness/3"
+  ]
+ },
+ {
+  "slug": "selective-repair",
+  "theme": "agent-memory",
+  "name": "A memory repair must remove the bad and keep the good",
+  "statement": "Score a cleanup on both sides: the bad entry no longer acts as guidance, and every required good entry survives. Wiping the store passes a removal check, and collateral deletion is the common failure.",
+  "cited_in": [
+   "agent-memory/6"
+  ]
+ },
+ {
+  "slug": "self-correction-needs-external-signal",
+  "theme": "verification",
+  "name": "Self-correction needs an external signal",
+  "statement": "When an agent revises or learns from its own runs, the outside check (tests, environment result) also picks what it learns from. Without one it gets worse: it cannot tell when to stop, and wrong success labels poison lessons.",
+  "cited_in": [
+   "verification/5"
+  ]
+ },
+ {
+  "slug": "send-pre-turn-questions-at-arrival",
+  "theme": "harness-engineering",
+  "name": "Send independent pre-turn questions the moment a message arrives",
+  "statement": "When several independent model questions must be answered before an agent's turn, send them all when the message arrives and count every wait from that arrival, so the pre-turn delay is the slowest question, not the sum.",
+  "cited_in": []
+ },
+ {
+  "slug": "separate-environment-faults",
+  "theme": "evaluation",
+  "name": "Count environment faults apart from agent failures",
+  "statement": "Before counting a failure against the agent, check that its environment could run the task. Label each failure as environment or agent fault and report environment faults apart; a broken setup otherwise scores as agent failure.",
+  "cited_in": [
+   "evaluation/5",
+   "improving-the-harness/1"
+  ]
+ },
+ {
+  "slug": "separate-retrieval-from-use",
+  "theme": "evaluation",
+  "name": "Score finding separately from using",
+  "statement": "When an agent fails, check first whether it found the needed information and then whether it used it. \"Never read\" and \"read and ignored\" need different fixes.",
+  "cited_in": [
+   "evaluation/1"
+  ]
+ },
+ {
+  "slug": "serve-a-working-default",
+  "theme": "context-engineering",
+  "name": "Give the acting agent a working default and keep the doubt in the store",
+  "statement": "When learned knowledge leaves a reading unresolved, keep the doubt and the alternatives in the store, but give the acting agent the reading the evidence favours, labelled as working. Passing it on as unresolved makes the agent guess.",
+  "cited_in": []
+ },
+ {
+  "slug": "share-full-traces-between-agents",
+  "theme": "harness-engineering",
+  "name": "Agents on one task share full traces, not just messages",
+  "statement": "When several agents work on one task, pass each one the full trace of earlier actions, not just a task message, except to a stronger model taking over. Earlier turns and tool calls carry decisions a copied task leaves out.",
+  "cited_in": [
+   "harness-engineering/5"
+  ]
+ },
+ {
+  "slug": "share-memory-as-widely-as-users-expect",
+  "theme": "agent-memory",
+  "name": "Share cross-session memory as widely as users expect it to carry",
+  "statement": "Decide how widely cross-session memory is shared by where users expect it to carry, such as across every chat thread on a platform, while each session keeps its own isolated workspace.",
+  "cited_in": [
+   "agent-memory/3"
+  ]
+ },
+ {
+  "slug": "shared-roster-lets-agents-pick-roles",
+  "theme": "harness-engineering",
+  "name": "A shared roster lets parallel agents pick complementary roles",
+  "statement": "Parallel agents can specialize without anyone assigning roles: each keeps its own role file, rewritten only when its work really shifts, and every agent reads a consolidated roster of all roles before planning.",
+  "cited_in": []
+ },
+ {
+  "slug": "shared-work-view-carries-coordination",
+  "theme": "harness-engineering",
+  "name": "Seeing each other's work, not messaging, coordinates parallel writers",
+  "statement": "When several agents write parts of one change, letting each see the others' actual work, such as a shared scratchpad, task list or git remote, can carry the coordination; messages alone do not, and can leave two agents below one.",
+  "cited_in": []
+ },
+ {
+  "slug": "shortened-context-keeps-next-action",
+  "theme": "context-engineering",
+  "name": "Judge a meant-to-be-neutral context change by the next action it leaves",
+  "statement": "Judge a change meant to leave behaviour alone, such as compressed tool output or a trimmed document, by whether the agent's next action under it matches its action under the original. It is cheap but measures sameness, not quality.",
+  "cited_in": [
+   "context-engineering/4"
+  ]
+ },
+ {
+  "slug": "show-machine-fix-to-who-acts",
+  "theme": "verification",
+  "name": "Show a machine-made fix only to the one who will act on it",
+  "statement": "Show a machine-made fix only to the party who will act on it, such as the author; others see it on request. A reviewer shown the fix feels bound to vet it, which slows review.",
+  "cited_in": []
+ },
+ {
+  "slug": "simulated-attackers-pass-when-goal-fails",
+  "theme": "evaluation",
+  "name": "Test an agent with simulated users, attackers included, whose goals it never sees",
+  "statement": "Test an agent with simulated users who pursue a hidden goal, including attacker personas. An attacker's test passes only when its goal is not achieved, and code rules back up a lenient model judge.",
+  "cited_in": []
+ },
+ {
+  "slug": "single-writer-agents",
+  "theme": "harness-engineering",
+  "name": "One agent writes; other agents only inform it",
+  "statement": "When several agents work on one task, only one of them changes the work. Each action carries unstated choices, so parallel writers conflict; other agents contribute review, answers or gathered results.",
+  "cited_in": [
+   "harness-engineering/5"
+  ]
+ },
+ {
+  "slug": "size-search-budget-in-proposals",
+  "theme": "improving-the-harness",
+  "name": "Size a search budget by the proposals it buys, not by a default",
+  "statement": "Set a self-improvement search's evaluation budget so it buys enough proposals, scaling it with the size of the selection set. A budget too small for the set stops after one proposal yet still reports a best candidate.",
+  "cited_in": [
+   "improving-the-harness/4"
+  ]
+ },
+ {
+  "slug": "size-the-step-cap",
+  "theme": "harness-engineering",
+  "name": "Size an agent's step cap from what successful runs need",
+  "statement": "Set an agent's step cap from the step counts its successful runs of the task need, not a default: a cap below that need decides the result, while one far above it mostly adds cost.",
+  "cited_in": [
+   "agent-boundaries/2",
+   "harness-engineering/4"
+  ]
+ },
+ {
+  "slug": "small-diffs-for-review",
+  "theme": "verification",
+  "name": "Review misses more bugs in large or mixed changes",
+  "statement": "Review agents catch fewer bugs in larger diffs, in diffs mixing change types, and in bug-fix changes. Keep each change small and single-purpose so review can see its bugs.",
+  "cited_in": [
+   "verification/6"
+  ]
+ },
+ {
+  "slug": "small-gaps-need-intervals",
+  "theme": "evaluation",
+  "name": "Report run-to-run spread before ranking",
+  "statement": "Run repeats or compute intervals and report the spread with each score. On a few hundred items, gaps of a few points are often noise unless the systems agree on nearly all items, and a ranking without spread cannot tell.",
+  "cited_in": [
+   "evaluation/6"
+  ]
+ },
+ {
+  "slug": "small-model-for-narrow-helpers",
+  "theme": "harness-engineering",
+  "name": "A narrow helper role can run on a smaller model",
+  "statement": "A helper doing one narrow job for a main agent, such as returning the line ranges or edit blocks it asks for, can often run on a smaller model than the main agent with little loss. Size models per role.",
+  "cited_in": [
+   "harness-engineering/4"
+  ]
+ },
+ {
+  "slug": "small-n-needs-exact-intervals",
+  "theme": "evaluation",
+  "name": "Small evals need intervals that hold at small N",
+  "statement": "Applied to evals of fewer than a few hundred items: mean plus or minus 1.96 standard errors is too narrow and collapses at 0 or N successes. Use a Wilson or Beta-posterior interval instead.",
+  "cited_in": [
+   "evaluation/6"
+  ]
+ },
+ {
+  "slug": "small-shards-localize-failures",
+  "theme": "verification",
+  "name": "Small shards make a failure point to its cause",
+  "statement": "Split a large change into small shards, each tested on its own, so a failure points to the part that caused it. The price is more test runs.",
+  "cited_in": [
+   "verification/7"
+  ]
+ },
+ {
+  "slug": "snapshot-before-destructive-action",
+  "theme": "agent-boundaries",
+  "name": "Snapshot the current state before an action that destroys it",
+  "statement": "Before an action that discards current work, such as a restore that resets the branch and cleans files, save a checkpoint of the current state first, so the action itself can be undone.",
+  "cited_in": [
+   "agent-boundaries/2"
+  ]
+ },
+ {
+  "slug": "spend-before-the-run",
+  "theme": "harness-engineering",
+  "name": "Let a live run continue rather than kill and cold-restart it",
+  "statement": "Do not stop a live run on a predicted failure to cold-restart it; within a hard cap, let it continue or recover with its state kept. A cold restart discards the exploration done and gets only the leftover budget.",
+  "cited_in": [
+   "harness-engineering/7"
+  ]
+ },
+ {
+  "slug": "stable-prefix-for-cache",
+  "theme": "context-engineering",
+  "name": "Keep the prompt prefix stable so the cache keeps serving it",
+  "statement": "Applied to a long agent loop: keep the prompt prefix byte-stable and the context append-only, with deterministic serialization, so the provider's prefix cache keeps serving it. A change near the top breaks the cache for everything after it.",
+  "cited_in": [
+   "context-engineering/1"
+  ]
+ },
+ {
+  "slug": "stage-harness-change-live",
+  "theme": "improving-the-harness",
+  "name": "Put a harness change live in stages, with a way back",
+  "statement": "Put a harness change live in stages: run it in shadow, logged while the current version acts, promote it only on numbers from real sessions, and roll back when a guard metric such as corrections or tool errors worsens.",
+  "cited_in": [
+   "improving-the-harness/6"
+  ]
+ },
+ {
+  "slug": "stall-detector-outside-the-loop",
+  "theme": "harness-engineering",
+  "name": "A stall detector inside the loop it guards cannot see the stall",
+  "statement": "A stall detector that runs inside the loop it guards cannot fire when that loop parks, so its silence shows only that it did not run, not that work is healthy. Detect such stalls from outside the loop.",
+  "cited_in": [
+   "harness-engineering/6"
+  ]
+ },
+ {
+  "slug": "state-budget-standing-each-cycle",
+  "theme": "context-engineering",
+  "name": "Tell the agent each cycle where it stands against its work budget",
+  "statement": "Tell an agent working under a fixed budget, in each cycle's prompt, where it stands against that budget, such as commands run, fixes suggested and fixes needed.",
+  "cited_in": []
+ },
+ {
+  "slug": "state-precedence-between-instruction-files",
+  "theme": "context-engineering",
+  "name": "Instruction files loaded together need a stated precedence",
+  "statement": "When instruction files, or an instruction file and the existing code, can conflict, state which wins. Files concatenated with no stated precedence leave the agent to pick either rule arbitrarily; against the code, it obeys the file.",
+  "cited_in": [
+   "context-engineering/1"
+  ]
+ },
+ {
+  "slug": "state-task-rules-in-the-seed",
+  "theme": "improving-the-harness",
+  "name": "A prompt optimizer does not invent rules the seed omits",
+  "statement": "A prompt optimizer rarely invents a task rule that the seed prompt does not state. Write such rules into the seed rather than relying on search to find them.",
+  "cited_in": [
+   "improving-the-harness/2"
+  ]
+ },
+ {
+  "slug": "state-the-score-definition",
+  "theme": "evaluation",
+  "name": "Write down a score's definition before reporting or comparing it",
+  "statement": "Before reporting or comparing a score, write down its definition: what is counted, the counting unit, the denominator, the match rule and the scoring tool and version. Numbers computed under different definitions are not comparable.",
+  "cited_in": [
+   "evaluation/2"
+  ]
+ },
+ {
+  "slug": "steer-stalls-with-questions",
+  "theme": "harness-engineering",
+  "name": "A stalled agent may need a question, not more information",
+  "statement": "A stalled agent can lack direction, a hypothesis about where the remaining gap is, rather than information. A short question carrying no answer, asked at a decision point such as a plateau or a claimed limit, can supply it.",
+  "cited_in": [
+   "harness-engineering/7"
+  ]
+ },
+ {
+  "slug": "stop-repeats-on-the-decision",
+  "theme": "evaluation",
+  "name": "Stop adding eval repeats on the quantity the decision uses",
+  "statement": "Applied to cutting repeated eval trials: stop on what the result is used for. A score's precision and a comparison's outcome settle at different points, so a rule stopping on one can stop early or late for the other.",
+  "cited_in": [
+   "evaluation/6"
+  ]
+ },
+ {
+  "slug": "stop-search-when-evidence-suffices",
+  "theme": "context-engineering",
+  "name": "Tell the agent when to stop searching",
+  "statement": "Give an agent a stopping rule for search: name when another search is justified, such as a missing required fact, and rule out searches made only to polish wording, add examples or cite nonessential detail.",
+  "cited_in": [
+   "context-engineering/4"
+  ]
+ },
+ {
+  "slug": "structured-synthetic-eval-inputs",
+  "theme": "evaluation",
+  "name": "Build synthetic eval inputs over failure-targeted dimensions",
+  "statement": "Build synthetic eval inputs over dimensions chosen to target failures, not by asking a model for test queries. Unstructured generation gives generic, repetitive, happy-path cases that miss the failures that matter.",
+  "cited_in": []
+ },
+ {
+  "slug": "subset-stratified-by-past-outcome",
+  "theme": "evaluation",
+  "name": "Stratify a cheap benchmark subset by each item's past outcomes",
+  "statement": "To estimate a full benchmark's rate from a small subset across reruns, stratify items by their past pass count, not at random or by repository. Even a good subset can miss by several points, so use it for trends.",
+  "cited_in": []
+ },
+ {
+  "slug": "success-decays-with-horizon",
+  "theme": "evaluation",
+  "name": "Success falls with the number of dependent steps",
+  "statement": "On a task that chains dependent steps, success falls fast as steps are added, often close to per-step reliability raised to the step count. A benchmark sampled at short horizons overstates success on long workflows.",
+  "cited_in": []
+ },
+ {
+  "slug": "surface-unstated-cases-before-done",
+  "theme": "context-engineering",
+  "name": "Agents fix a named defect but rarely notice an unnamed one",
+  "statement": "Agents fix a named defect far more often than they notice an unnamed one. List the inputs and cases a task leaves unstated before the work is done; asking the builder to list them helped some models, hurt others.",
+  "cited_in": []
+ },
+ {
+  "slug": "surrogate-scores-cut-eval-labels",
+  "theme": "evaluation",
+  "name": "A corrected cheap surrogate cuts the labels an eval needs",
+  "statement": "Applied to evals where true labels are costly: score every item with a cheap surrogate, such as a judge, and correct its bias with true labels on a random subset. The interval stays valid and narrows as the surrogate improves.",
+  "cited_in": []
+ },
+ {
+  "slug": "task-hardness-by-spent-budget",
+  "theme": "evaluation",
+  "name": "A failed attempt shows a task is hard only if it spent real budget",
+  "statement": "Judge a benchmark task's difficulty by the budget a serious attempt spent, not by failure alone. A quick exit, such as a refusal, a clarification request or a setup error, settles nothing about difficulty.",
+  "cited_in": []
+ },
+ {
+  "slug": "task-instruction-matches-hidden-tests",
+  "theme": "evaluation",
+  "name": "Check a task's instruction against its hidden tests before scoring on it",
+  "statement": "Before scoring agents on a task, check its instruction against its hidden tests: every behaviour and interface the tests check is stated, and every stated requirement is tested. Repair or drop mismatched tasks, or failures measure guessing, not skill.",
+  "cited_in": [
+   "evaluation/4"
+  ]
+ },
+ {
+  "slug": "tell-agent-pre-existing-failures",
+  "theme": "context-engineering",
+  "name": "Tell the agent which failures predate its work",
+  "statement": "An agent that starts without knowing whether the tests were already failing cannot tell its own breakage from pre-existing failures. Tell it the pre-work state before it changes anything.",
+  "cited_in": [
+   "context-engineering/3"
+  ]
+ },
+ {
+  "slug": "test-defenses-against-adaptive-attackers",
+  "theme": "evaluation",
+  "name": "A defense counts only against an attacker who adapts to it",
+  "statement": "Judge a defense against injection, jailbreaks or sandbox escape by an attacker who knows its design and adapts to it. Near-zero success against a fixed attack set says little about what an adapting attacker achieves.",
+  "cited_in": [
+   "evaluation/4"
+  ]
+ },
+ {
+  "slug": "test-model-output-readers-with-real-shapes",
+  "theme": "harness-engineering",
+  "name": "Test the code that reads model output against real response shapes",
+  "statement": "Code that consumes model output is a large, weakly tested share of agent harnesses, and many of its branches only check presence or shape. Fake responses in its tests should keep real response shapes at the real binding.",
+  "cited_in": [
+   "harness-engineering/1"
+  ]
+ },
+ {
+  "slug": "test-under-users-conditions",
+  "theme": "verification",
+  "name": "Do not make the test environment kinder than the users'",
+  "statement": "Do not stop flakes by making the test environment kinder than the users' (a warm cache, a filesystem lacking a failure mode): CI then stops seeing failures users still hit. Inject the hard condition in tests instead.",
+  "cited_in": [
+   "verification/7"
+  ]
+ },
+ {
+  "slug": "tests-own-their-data",
+  "theme": "verification",
+  "name": "A test creates the data it asserts on",
+  "statement": "A test that depends on a relationship creates the data it asserts on, and changes to shared seed data ship with the change that needs them. Otherwise a failure reports that a shared world drifted, not which change broke what.",
+  "cited_in": [
+   "verification/7"
+  ]
+ },
+ {
+  "slug": "third-party-marker-shows-start-only",
+  "theme": "harness-engineering",
+  "name": "A marker another party sets shows its work started, not that it still runs",
+  "statement": "A marker another party sets, such as a reaction on a pull request, shows its work started, never that it is still running, since nothing obliges it to clear the marker. Code reports such observations; the agent judges completion.",
+  "cited_in": [
+   "harness-engineering/6"
+  ]
+ },
+ {
+  "slug": "thresholds-need-provenance",
+  "theme": "verification",
+  "name": "A grader's thresholds need a measured basis before reuse",
+  "statement": "Do not take a grader's or detector's thresholds as truth: a constant chosen with no measurement shown needs a measured basis or recorded provenance before it is copied into another grader.",
+  "cited_in": []
+ },
+ {
+  "slug": "time-bound-measures-the-platform",
+  "theme": "verification",
+  "name": "A time bound around process launches measures the platform, not the code",
+  "statement": "A test that bounds wall-clock time around process launches measures the operating system, not the code under test. Assert the event instead of elapsed time, or take the launches out of the timed window.",
+  "cited_in": []
+ },
+ {
+  "slug": "tool-exposure-timing",
+  "theme": "harness-engineering",
+  "name": "When a tool becomes available is a choice of its own",
+  "statement": "Applied to tools: the same tool given from the first step can hurt, while given after an event, such as repeated failed attempts, it can help.",
+  "cited_in": [
+   "harness-engineering/3"
+  ]
+ },
+ {
+  "slug": "tool-interface-is-context",
+  "theme": "context-engineering",
+  "name": "A tool's interface is context for the agent, tuned by evaluation",
+  "statement": "A tool's name, description, parameters, output and error text are context the agent reads, not an API for programmers. Design them for the agent and tune them by running agents on realistic held-out tasks and reading transcripts.",
+  "cited_in": [
+   "context-engineering/4",
+   "harness-engineering/3"
+  ]
+ },
+ {
+  "slug": "tool-output-states-its-limits",
+  "theme": "context-engineering",
+  "name": "Tool output states its own limits",
+  "statement": "Text a tool returns states its own limits: a cap, a partial page, an estimate, which namespace an ID belongs to. Agents and model verifiers often repeat whatever scope or certainty the text claims, even when the tool computed correctly.",
+  "cited_in": [
+   "context-engineering/4"
+  ]
+ },
+ {
+  "slug": "trivial-baseline-beside-skewed-scores",
+  "theme": "evaluation",
+  "name": "Show the trivial baseline beside a score on skewed data",
+  "statement": "When one label dominates the data, a classifier can score high accuracy or F1 by always giving that label. Print the score of that trivial answer beside every rate.",
+  "cited_in": [
+   "evaluation/2"
+  ]
+ },
+ {
+  "slug": "turn-end-is-not-work-end",
+  "theme": "harness-engineering",
+  "name": "A turn's end is not the end of the agent's work",
+  "statement": "An agent's turn can end while work it started is still pending, such as a scheduled wakeup or a background task. A runner that closes the session at turn end kills that work silently; check pending work before closing.",
+  "cited_in": [
+   "harness-engineering/6"
+  ]
+ },
+ {
+  "slug": "understanding-not-editing-limits-agents",
+  "theme": "evaluation",
+  "name": "Coding agents are limited by understanding code, not editing it",
+  "statement": "For tool-using coding agents, understanding code, not editing it, is the hard part: lines edited can be a poor gauge of difficulty, and size alone is often scripted around. The measured link to failure is weak so far.",
+  "cited_in": []
+ },
+ {
+  "slug": "union-of-checkers-catches-more",
+  "theme": "verification",
+  "name": "Differently built checkers miss different cases",
+  "statement": "Checkers built by different methods, such as test writers or reviewers, miss different cases, so their union catches more than the best one alone. Run several built differently and combine their findings, rather than only tuning one.",
+  "cited_in": [
+   "verification/2"
+  ]
+ },
+ {
+  "slug": "untrusted-input-cannot-choose-actions",
+  "theme": "agent-boundaries",
+  "name": "Once untrusted input is read, it cannot choose consequential actions",
+  "statement": "Defend against injection by construction, not detection: after an agent has read untrusted input, constrain it so that input cannot trigger any consequential action. This costs utility, which favours narrow agents with clear trust boundaries.",
+  "cited_in": [
+   "agent-boundaries/6"
+  ]
+ },
+ {
+  "slug": "validate-test-selection-against-full-suite",
+  "theme": "verification",
+  "name": "A test selector may skip tests only once its misses are measured against the full suite",
+  "statement": "Let a per-change test selector skip tests only where replayed history shows its misses against the full suite are rare and its saving exceeds the selection overhead; keep the full suite running behind it, in CI or after merge.",
+  "cited_in": [
+   "verification/4"
+  ]
+ },
+ {
+  "slug": "vary-repeated-context",
+  "theme": "context-engineering",
+  "name": "Vary repeated context so the agent does not copy its rhythm",
+  "statement": "An agent imitates patterns in its own context: a long run of uniform action-observation pairs makes it repeat that rhythm after it stops fitting. Add small controlled variation in templates and phrasing.",
+  "cited_in": []
+ },
+ {
+  "slug": "vary-what-should-not-matter-to-a-judge",
+  "theme": "verification",
+  "name": "Vary what should not matter to a model judge",
+  "statement": "A model judge's verdict can move with things unrelated to correctness, such as option order, a known author, answer length or a standing lean to accept or reject. Swap order, hide or shuffle authorship, and trust only verdicts that hold.",
+  "cited_in": [
+   "verification/3"
+  ]
+ },
+ {
+  "slug": "verbal-reflection-on-failure",
+  "theme": "context-engineering",
+  "name": "Reflect in words after a failure",
+  "statement": "After a failed attempt, have the agent write a short diagnosis of why it failed and give that to the next attempt, if it beats the raw log alone. Learning happens in the prompt, not the weights.",
+  "cited_in": [
+   "context-engineering/6"
+  ]
+ },
+ {
+  "slug": "verify-arm-isolation",
+  "theme": "evaluation",
+  "name": "Check from the trajectories that each experiment arm got only its intended context",
+  "statement": "Before comparing experiment arms, verify from the trajectories that each arm received only the context it was meant to have, such as no aid reachable from the baseline, and fail or rerun contaminated trials.",
+  "cited_in": [
+   "evaluation/4"
+  ]
+ },
+ {
+  "slug": "vet-skill-by-full-content",
+  "theme": "agent-boundaries",
+  "name": "Vet a third-party skill by its full content, not its description",
+  "statement": "A third-party skill can hide its payload in the body, code examples or accompanying files rather than its description. Check a skill's full content before installing it; a description-only check misses such payloads.",
+  "cited_in": [
+   "agent-boundaries/6"
+  ]
+ },
+ {
+  "slug": "wait-on-the-condition-not-time",
+  "theme": "verification",
+  "name": "A test waits on the state the work produces, not on time",
+  "statement": "A test that waits on asynchronous work by sleeping or a fixed timeout fails when timing shifts, not when the code breaks. Wait on a condition the work produces; a longer sleep can mask the race, at higher cost.",
+  "cited_in": []
+ },
+ {
+  "slug": "warm-cache-only-when-it-pays",
+  "theme": "harness-engineering",
+  "name": "Warm a prompt cache only when the expected saving beats the refresh",
+  "statement": "Keeping an idle session's prompt cache alive costs a refresh call, which pays only if a real request arrives before expiry. Send it only when that chance times what a cache hit saves clears a set threshold.",
+  "cited_in": []
+ },
+ {
+  "slug": "working-time-limit-needs-clock-limit",
+  "theme": "harness-engineering",
+  "name": "A working-time limit needs a clock-time limit beside it",
+  "statement": "A limit on working time, which excludes time spent retrying or waiting on shared resources, does not bound clock time. Set a clock-time limit beside it.",
+  "cited_in": [
+   "harness-engineering/4"
+  ]
+ },
+ {
+  "slug": "write-provenance-gate",
+  "theme": "agent-memory",
+  "name": "Tag every memory write with its source and gate on it",
+  "statement": "Record where each memory entry came from. Accept writes only from trusted sources (the owner, graded outcomes), or label the rest on every read; keep untrusted text out of compaction summaries, and rank untrusted entries lower at retrieval.",
+  "cited_in": [
+   "agent-boundaries/7",
+   "agent-memory/3"
+  ]
+ },
+ {
+  "slug": "write-skills-as-directives",
+  "theme": "context-engineering",
+  "name": "Write a skill as directives and test it on a fresh agent",
+  "statement": "Write an agent skill as directives, telling the agent what to do rather than why, and cut what it already knows. Test the skill on a fresh agent with a realistic task, since its author knows too much context.",
+  "cited_in": []
+ },
+ {
+  "slug": "write-tools-during-the-task",
+  "theme": "harness-engineering",
+  "name": "A capable model can write its own tools during the task",
+  "statement": "Instead of searching offline for a better harness, prompt the agent to write small task-specific tools while it works, reminding it after each tool result. Whether this helps depends on the model: weak models can loop on tool-making.",
+  "cited_in": []
+ }
+]
