@@ -152,6 +152,20 @@ details summary { cursor: pointer; font-family: var(--f-mono); font-size: 10.5px
 .reader a.cite.signed { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
 .reader .back { font: 500 13px var(--f-body); background: none; border: 0; color: var(--accent); cursor: pointer; padding: 0; }
 .reader .hist { font: 11px var(--f-mono); color: var(--ink-3); margin-top: 30px; border-top: 1px solid var(--line); padding-top: 10px; }
+.reader .qcard { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin: 0 0 14px; }
+.reader .qcard.on { border-color: var(--read); box-shadow: 0 0 0 1px var(--read); }
+.reader .qcard.done { opacity: .85; }
+.reader .qcard h2 { font: 500 19px/1.3 var(--f-display); margin: 4px 0 8px; letter-spacing: -.01em; }
+.reader .qcard .ctx { color: var(--ink-2); font-size: 13.5px; margin: 0 0 10px; }
+.reader .qopt { display: block; width: 100%; text-align: left; font: inherit; font-size: 13.5px; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; margin: 0 0 6px; cursor: pointer; }
+.reader .qopt:hover:not(:disabled) { border-color: var(--accent); }
+.reader .qopt:disabled { cursor: default; }
+.reader .qopt.chosen { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+.reader .qopt .k { font: 500 11px var(--f-mono); color: var(--ink-3); margin-right: 6px; }
+.reader .qopt .rec { font: 500 10.5px var(--f-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--agreed); margin-left: 6px; }
+.reader .qopt .why { display: block; font-size: 12.5px; color: var(--ink-2); margin-top: 3px; }
+.reader .qcard textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: 13px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); min-height: 48px; margin: 4px 0 6px; }
+.reader .qcard .ans { font-size: 13px; color: var(--agreed); margin: 6px 0; }
 .shape { position: absolute; inset: 0; z-index: 4; overflow: auto; background: var(--bg); padding: 16px 20px 40px; }
 .shape[hidden] { display: none; }
 .shape h2 { font: 600 16px var(--f-display); margin: 0 0 4px; }
@@ -171,7 +185,7 @@ details summary { cursor: pointer; font-family: var(--f-mono); font-size: 10.5px
 <div class="app v-themes" id="app">
   <header>
     <h1>Concept Atlas <small id="built"></small></h1>
-    <div class="seg" role="group" aria-label="View"><button id="vThemes" class="on">Themes</button><button id="vGraph">Graph</button></div>
+    <div class="seg" role="group" aria-label="View"><button id="vThemes" class="on">Themes</button><button id="vQuestions">Questions</button><button id="vGraph">Graph</button></div>
     <div class="search"><input id="q" type="search" placeholder="Find a concept, hub or source" autocomplete="off" aria-label="Search"><div class="results" id="results" hidden></div></div>
     <div class="controls">
       <span>Color</span>
@@ -226,13 +240,28 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '
 document.getElementById('built').textContent = 'built ' + DATA.built;
 
 // ---------- state (consumption layer) ----------
-let STATE = {}; let db = null; let canWrite = false; let stateNote = 'Connecting to your sign-off store…';
+let STATE = {}; let db = null; let canWrite = false; let userId = null; let stateNote = 'Connecting to your sign-off store…';
 const skey = n => n.sk || n.slug;
 let DEC = {};
 const pendingProps = slug => (DATA.proposals || []).filter(p => (!slug || p.concept === slug) && !DEC[p.id]);
+// Decisions (FRAMEWORK 8d): agreeing a decision vouches for the ideas filed under it, and for the evidence and
+// techniques attached to those ideas. The item's own sign-off state, when it has one, wins.
+const DECISIONS = (DATA.themes || []).flatMap(t => (t.decisions || []).map(d => Object.assign(d, { theme: t.slug })));
+const decById = new Map(DECISIONS.map(d => [d.id, d]));
+const homeDec = new Map(); DECISIONS.forEach(d => (d.ideas || []).forEach(s => homeDec.set(s, d)));
+function decOf(n, depth = 0) {
+  if (!n || depth > 3) return null;
+  if (n.type === 'idea') return homeDec.get(n.slug) || null;
+  const a = (n.attachedTo || [])[0]; return a ? decOf(byId.get('c:' + a.to), depth + 1) : null;
+}
 const stateOf = n => {
   const s = STATE[skey(n)];
-  if (!s) return { k: n.signed ? 'agreed' : 'proposed' };
+  if (!s) {
+    if (n.signed) return { k: 'agreed' };
+    const d = n.type === 'idea' || n.type === 'evidence' || n.type === 'technique' ? decOf(n) : null;
+    if (d && stateOf(d).k === 'agreed') return { k: 'agreed', covered: d };
+    return { k: 'proposed' };
+  }
   if (s.state === 'agreed' && s.statement !== n.statement && (DATA.proposals || []).some(p => p.concept === n.slug && DEC[p.id] && DEC[p.id].decision === 'accepted' && p.after === s.statement && p.before === n.statement))
     return { k: 'agreed', s, applying: true };
   if (s.state === 'agreed' && s.statement !== n.statement) return { k: 'reworded', s };
@@ -252,7 +281,8 @@ async function setState(n, k) {
   try {
     db = await window.claude?.use?.('db');
     const user = await window.claude?.use?.('user');
-    canWrite = !!(user && user.isOwner && user.isOwner());
+    canWrite = !!(user && user.isOwner && await user.isOwner());
+    try { userId = user && user.id ? await user.id() : null; } catch (e) { userId = null; }
     if (!db) { clearTimeout(timer); stateNote = 'Sign-off store not available in this view. Marks will not be saved.'; renderSheet(); return; }
     db.collection('proposals').onSnapshot(snap => { DEC = {}; snap.docs.forEach(d => { DEC[d.id] = d.data(); }); renderAll(); }, () => {});
     db.collection('state').onSnapshot(snap => {
@@ -450,19 +480,39 @@ function wordDiff(a, b) {
   }
   return out.join(' ');
 }
-// Reading queue: everything that carries sign-off and is not agreed. Reworded first, then unread, then read;
-// hubs before their ideas, then by hub, then most central first.
-const QORD = { proposal: -1, reworded: 0, proposed: 1, read: 2 };
-const qkey = n => n.slug && pendingProps(n.slug).length ? 'proposal' : stateOf(n).k;
+// Reading queue (FRAMEWORK 8d: the owner signs decisions, not ideas): proposed rewordings of signed text first,
+// then decisions not yet agreed in theme reading order, then owner questions not yet answered. Each item has an id:
+// c:<concept> (a proposal, opened in the graph), decision:<id> (opened in Themes), q:<id> (opened in Questions).
+const QUESTIONS = DATA.questions || [];
+const answerOf = q => STATE['q:' + q.id] || null;
 function queue() {
-  return nodes.filter(n => (n.type === 'idea' || n.type === 'hub') && (stateOf(n).k !== 'agreed' || (n.slug && pendingProps(n.slug).length)))
-    .sort((a, b) => QORD[qkey(a)] - QORD[qkey(b)] || (hubIdx.get(hubOf(a)) ?? 99) - (hubIdx.get(hubOf(b)) ?? 99) || (a.type === 'hub' ? -1 : 0) - (b.type === 'hub' ? -1 : 0) || b.pr - a.pr);
+  const props = [...new Set(pendingProps().map(p => p.concept))].map(c => nodeById.get('c:' + c)).filter(Boolean)
+    .sort((a, b) => (hubIdx.get(hubOf(a)) ?? 99) - (hubIdx.get(hubOf(b)) ?? 99) || b.pr - a.pr)
+    .map(n => ({ id: n.id, kind: 'proposal', label: n.label, node: n }));
+  const decs = DECISIONS.filter(d => stateOf(d).k !== 'agreed').map(d => ({ id: 'decision:' + d.id, kind: 'decision', label: d.question, dec: d }));
+  const qs = QUESTIONS.filter(q => !answerOf(q)).map(q => ({ id: 'q:' + q.id, kind: 'question', label: q.question, q }));
+  return [...props, ...decs, ...qs];
+}
+// the queue item the reader is on: the open question, the open decision, or the selected node in the graph
+function curItem() {
+  if (view === 'questions') return openQuestion ? 'q:' + openQuestion : null;
+  if (view === 'themes') return openDecision ? 'decision:' + openDecision : null;
+  return selected;
+}
+function openItem(id) {
+  if (id.startsWith('decision:')) { const d = decById.get(id.slice(9)); if (!d) return;
+    openTheme = d.theme; openDecision = d.id; setView('themes'); document.getElementById('reader').scrollTop = 0;
+    if (matchMedia('(max-width: 820px)').matches) document.getElementById('reader').scrollIntoView({ block: 'start' }); return; }
+  if (id.startsWith('q:')) { openQuestion = id.slice(2); setView('questions');
+    const c = document.querySelector(`#reader .qcard[data-qid="${CSS.escape(openQuestion)}"]`); if (c) c.scrollIntoView({ block: 'start' }); return; }
+  goNode(id);  // goNode switches to the graph first; select() alone left the Themes view showing
 }
 function nextToRead() {
   const q = queue(); if (!q.length) return;
-  const i = q.findIndex(n => n.id === selected);
-  goNode(q[(i + 1) % q.length].id);  // goNode switches to the graph first; select() alone left the Themes view showing
+  const i = q.findIndex(x => x.id === curItem());
+  openItem(q[(i + 1) % q.length].id);
 }
+const nextBtn = (except, cls = 'next') => { const q = queue().filter(x => x.id !== except); return q.length ? `<button class="${cls}" data-next title="Shortcut: n">Next to read (${q.length}) →</button>` : '<span class="lab">Nothing else to read.</span>'; };
 async function decide(p, decision) {
   const doc = { decision, at: new Date().toISOString(), after: p.after };
   DEC[p.id] = doc;
@@ -485,12 +535,12 @@ function proposalBox(n) {
 }
 function stateBox(n) {
   const st = stateOf(n); const dis = (db && !canWrite) ? 'disabled' : '';
-  const lab = st.applying ? 'Agreed: you accepted a new wording; the store applies it at the next round.' : { proposed: 'Proposed. You have not read this yet.', read: 'Read. Not yet agreed.', agreed: 'Agreed. You signed off on this wording.', reworded: 'Reworded since you agreed. Back to Read until you agree again.' }[st.k];
+  const lab = st.covered ? `Covered by decision <a class="nl" href="#" data-odec="${esc(st.covered.id)}">${esc(st.covered.question)}</a> (agreed). Signing or marking it yourself overrides that.` : st.applying ? 'Agreed: you accepted a new wording; the store applies it at the next round.' : { proposed: 'Proposed. You have not read this yet.', read: 'Read. Not yet agreed.', agreed: 'Agreed. You signed off on this wording.', reworded: 'Reworded since you agreed. Back to Read until you agree again.' }[st.k];
   return `<div class="state"><span class="lab">${lab}</span>
-    ${st.k === 'proposed' ? `<button data-st="read" ${dis}>Mark read</button>` : ''}
-    ${st.k !== 'agreed' ? `<button class="primary" data-st="agreed" ${dis}>Agree</button>` : ''}
-    ${st.k !== 'proposed' ? `<button data-st="proposed" ${dis}>Reset</button>` : ''}
-    ${(() => { const q = queue().filter(x => x.id !== n.id); return q.length ? `<button class="next" data-next title="Shortcut: n">Next to read (${q.length}) →</button>` : '<span class="lab">Nothing else to read.</span>'; })()}
+    ${st.k === 'proposed' || st.covered ? `<button data-st="read" ${dis}>Mark read</button>` : ''}
+    ${st.k !== 'agreed' || st.covered ? `<button class="primary" data-st="agreed" ${dis}>Agree${st.covered ? ' myself' : ''}</button>` : ''}
+    ${st.k !== 'proposed' && !st.covered ? `<button data-st="proposed" ${dis}>Reset</button>` : ''}
+    ${nextBtn(n.id)}
     ${st.k === 'reworded' ? `<div class="diff">${wordDiff(st.s.statement, n.statement)}</div>` : ''}
     ${stateNote ? `<div class="note">${esc(stateNote)}</div>` : ''}</div>`;
 }
@@ -534,7 +584,7 @@ function renderSheet() {
     const cls = n.type === 'idea' ? (n.cls === 'metric' ? 'evaluation idea' : 'idea') : n.type;
     h = `<div class="chips"><span class="chip">${esc(cls)}</span>${n.new ? `<span class="chip">new in ${esc(n.new)}</span>` : ''}
         ${n.intent && n.intent !== 'kept' ? `<span class="chip warn">intent ${esc(n.intent)}</span>` : ''}${n.framing ? '<span class="chip warn">source framing</span>' : ''}${n.vstate === 'wrong' ? '<span class="chip warn" title="The latest verifier judgment of a change to this item says the change was wrong, and no fix has been applied yet.">verifier: wrong, unfixed</span>' : n.vstate === 'unclear' ? '<span class="chip warn" title="The latest verifier judgment could not settle whether the change was right; see Verifier below.">verifier: unclear</span>' : ''}
-        ${(() => { const s = stateOf(n).k; return s === 'proposed' ? '' : `<span class="chip ${s === 'agreed' ? 'agreed' : 'read'}">${s}</span>`; })()}${n.slug && pendingProps(n.slug).length ? '<span class="chip warn">rewording proposed</span>' : ''}${(n.reread || []).length && stateOf(n).k === 'agreed' ? '<span class="chip warn">re-read suggested</span>' : ''}</div>
+        ${(() => { const st = stateOf(n), s = st.k; return s === 'proposed' ? '' : `<span class="chip ${s === 'agreed' ? 'agreed' : 'read'}">${st.covered ? 'agreed via decision' : s}</span>`; })()}${n.slug && pendingProps(n.slug).length ? '<span class="chip warn">rewording proposed</span>' : ''}${(n.reread || []).length && stateOf(n).k === 'agreed' ? '<span class="chip warn">re-read suggested</span>' : ''}</div>
       <h2>${esc(n.label)}</h2><p class="statement">${esc(n.statement)}</p>
       ${n.problem ? `<p class="problem">${esc(n.problem)}</p>` : ''}
       ${proposalBox(n)}
@@ -542,6 +592,7 @@ function renderSheet() {
       ${(n.reread || []).length && stateOf(n).k === 'agreed' ? `<h3>Counter-evidence since you signed (${n.reread.length})</h3><ul>${n.reread.map(e => `<li>− ${link('c:' + e)}</li>`).join('')}</ul>` : ''}
       ${n.type === 'idea' ? `<h3>Where it sits</h3><ul>
         <li>Hub: ${link('hub:' + n.hub)}${n.hub2 ? ', also ' + link('hub:' + n.hub2) : ''}</li>
+        ${(d => d ? `<li class="homedec">Decision: <a class="nl" href="#" data-odec="${esc(d.id)}">${esc(d.question)}</a> <span class="empty">(${esc(stateOf(d).k)})</span></li>` : '<li class="empty">No home decision.</li>')(decOf(n))}
         ${n.parent ? `<li>Special case of ${link('c:' + n.parent)}</li>` : ''}
         ${kids.length ? `<li>Special cases: ${kids.map(k => link(k.id)).join(', ')}</li>` : ''}</ul>` : ''}
       ${(governs.get(n.id) || []).length ? `<h3>Governs</h3><ul class="gov">${governs.get(n.id).map(g => `<li><span class="chip gov-${esc(g.status)}">${esc(g.status)}</span> ${link(g.id)} <span class="empty">(${esc(nodeById.get(g.id).project)})</span><span class="how">${esc(g.how || '')}</span></li>`).join('')}</ul>` : ''}
@@ -566,7 +617,7 @@ function overview() {
   return `<div class="chips"><span class="chip">Overview</span></div><h2>Agentic engineering</h2>
     <p class="statement">${DATA.hubs.length} problem hubs, ${ideas.length} ideas, ${nodes.filter(n => n.type === 'evidence' || n.type === 'technique').length} evidence and technique notes, from ${nodes.filter(n => n.type === 'source').length} sources.</p>
     <p class="empty">Pick a hub or cluster on the left to zoom to it. Click any node to read it and sign off. Diamonds are problems; circles are ideas, sized by how central they are.</p>
-    ${q.length ? `<h3>To read (${q.length})</h3><p><button class="next" data-next>Start reading →</button></p><ul>${q.map(n => `<li>${n.type === 'hub' ? 'Hub: ' : ''}${link(n.id)} <span class="empty">(${stateOf(n).k === 'proposed' ? 'unread' : stateOf(n).k})</span></li>`).join('')}</ul>` : '<p class="empty">Everything that carries sign-off is agreed.</p>'}
+    ${q.length ? `<h3>To read (${q.length})</h3><p><button class="next" data-next>Start reading →</button></p><ul>${q.map(x => `<li>${{ proposal: 'Rewording: ', decision: 'Decision: ', question: 'Question: ' }[x.kind]}<a class="nl" href="#" data-item="${esc(x.id)}">${esc(x.label)}</a>${x.dec ? ` <span class="empty">(${esc(stateOf(x.dec).k === 'proposed' ? 'unread' : stateOf(x.dec).k)})</span>` : ''}</li>`).join('')}</ul>` : '<p class="empty">Every decision is agreed and every question answered.</p>'}
     ${pendingProps().length ? `<h3>Proposed rewordings of signed ideas (${pendingProps().length})</h3><ul>${pendingProps().map(p => `<li>${link('c:' + p.concept)}</li>`).join('')}</ul>` : ''}
     ${(() => { const rr = ideas.filter(n => (n.reread || []).length && stateOf(n).k === 'agreed').sort((a, b) => b.reread.length - a.reread.length); return rr.length ? `<details><summary>Counter-evidence since you signed: ${rr.length} ideas</summary><ul>${rr.map(n => `<li>${link(n.id)} <span class="empty">(${n.reread.length})</span></li>`).join('')}</ul></details>` : ''; })()}
     ${reworded.length ? `<h3>Reworded since you agreed (${reworded.length})</h3><ul>${reworded.map(n => `<li>${link(n.id)}</li>`).join('')}</ul>` : ''}
@@ -578,15 +629,18 @@ function bindSheet(el) {
   el.querySelectorAll('[data-go]').forEach(b => b.onclick = (ev) => { ev.preventDefault(); goNode(b.dataset.go); });
   el.querySelectorAll('[data-st]').forEach(b => b.onclick = () => setState(nodeById.get(selected), b.dataset.st));
   el.querySelectorAll('[data-next]').forEach(b => b.onclick = nextToRead);
+  el.querySelectorAll('[data-odec]').forEach(b => b.onclick = ev => { ev.preventDefault(); openItem('decision:' + b.dataset.odec); });
+  el.querySelectorAll('[data-item]').forEach(b => b.onclick = ev => { ev.preventDefault(); openItem(b.dataset.item); });
   el.querySelectorAll('[data-acc]').forEach(b => b.onclick = () => decide((DATA.proposals || []).find(p => p.id === b.dataset.acc), 'accepted'));
   el.querySelectorAll('[data-rej]').forEach(b => b.onclick = () => decide((DATA.proposals || []).find(p => p.id === b.dataset.rej), 'rejected'));
 }
 function renderProgress() {
-  const items = nodes.filter(n => n.type === 'idea' || n.type === 'hub'); const c = { proposed: 0, read: 0, agreed: 0, reworded: 0 };
-  items.forEach(n => c[stateOf(n).k]++);
-  const left = c.proposed + c.read + c.reworded + new Set(pendingProps().map(p => p.concept)).size;
+  const ideas = nodes.filter(n => n.type === 'idea');
+  const agreedIdeas = ideas.filter(n => stateOf(n).k === 'agreed').length;
+  const agreedDecs = DECISIONS.filter(d => stateOf(d).k === 'agreed').length;
+  const left = queue().length;
   const pg = document.getElementById('progress');
-  pg.innerHTML = `<span><b>${c.agreed}</b> agreed</span>${left ? `<button class="next" id="nextRead" title="Next item to read (shortcut: n)"><b>${left}</b> to read →</button>` : '<span><b>0</b> to read</span>'}`;
+  pg.innerHTML = `<span title="Decisions agreed"><b>${agreedDecs}</b>/${DECISIONS.length} decisions</span><span title="Ideas agreed, directly or through their agreed decision"><b>${agreedIdeas}</b> ideas agreed</span>${left ? `<button class="next" id="nextRead" title="Next item to read (shortcut: n)"><b>${left}</b> to read →</button>` : '<span><b>0</b> to read</span>'}`;
   const nb = document.getElementById('nextRead'); if (nb) nb.onclick = nextToRead;
 }
 function select(id, pan = true) {
@@ -595,15 +649,16 @@ function select(id, pan = true) {
   if (pan && n && n.x != null) { const t = d3.zoomTransform(svg.node()); const [w, h] = size(); svg.transition().duration(400).call(zoom.translateTo, n.x, n.y); }
   if (matchMedia('(max-width: 820px)').matches && id) document.getElementById('sheet').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
-function renderAll() { paint(); renderSheet(); renderProgress(); if (view === 'themes') renderThemes(); }
+function renderAll() { paint(); renderSheet(); renderProgress(); if (view === 'themes') renderThemes(); else if (view === 'questions') renderQuestions(); }
 
 // ---------- themes: the top layer, one reading per theme ----------
-let view = 'themes', openTheme = null, openDecision = null;
+let view = 'themes', openTheme = null, openDecision = null, openQuestion = null;
 const THEMES = DATA.themes || [];
 function setView(v, keepView = false) {
-  view = v; document.getElementById('app').classList.toggle('v-themes', v === 'themes');
-  document.getElementById('vThemes').classList.toggle('on', v === 'themes'); document.getElementById('vGraph').classList.toggle('on', v === 'graph');
-  if (v === 'themes') renderThemes(); else if (!keepView) fitTo(nodes.filter(visible));
+  if (v !== 'graph') svg.interrupt();  // a pan still running when the graph is hidden computes against a 0-size box (NaN transform)
+  view = v; document.getElementById('app').classList.toggle('v-themes', v !== 'graph');  // Themes and Questions both read in the reader pane
+  for (const [id, w] of [['vThemes', 'themes'], ['vQuestions', 'questions'], ['vGraph', 'graph']]) document.getElementById(id).classList.toggle('on', v === w);
+  if (v === 'themes') renderThemes(); else if (v === 'questions') renderQuestions(); else if (!keepView) fitTo(nodes.filter(visible));
 }
 // Make a node drawn before opening it: hubs exist only in hub colouring, most ideas are hidden in project colouring,
 // evidence and sources need their toggles. Switching the colouring for a link does not change the saved preference.
@@ -644,9 +699,10 @@ function renderThemes() {
       el.innerHTML = `<article><button class="back" data-dback>← ${esc(t.name)}</button>
         <div class="chips" style="margin:6px 0"><span class="chip">Decision ${esc(dec.id)}</span></div>
         <h1>${esc(dec.question)}</h1>
-        ${themeState(dec, 'decision')}${dec.html}
+        ${themeState(dec, 'decision')}<p>${nextBtn('decision:' + dec.id)}</p>
+        <p class="note">Agreeing this decision vouches for the ${dec.ideas.length} ideas filed under it and their evidence and techniques; an idea you sign or mark yourself keeps its own state.</p>${dec.html}
         <h3>How our projects stand</h3>${projs.length ? `<table class="dec"><thead><tr><th>Project</th><th>Met</th><th>Partial</th><th>Gap</th></tr></thead><tbody>${projs.map(p => `<tr><td>${esc(p)}</td><td>${dec.roll[p].met}</td><td>${dec.roll[p].partial}</td><td>${dec.roll[p].gap}</td></tr>`).join('')}</tbody></table><p class="note">Counts are feature checks citing this decision's ideas.</p>` : '<p class="empty">No feature cites these ideas yet.</p>'}
-        <h3>Ideas (${dec.ideas.length})</h3><ul>${dec.ideas.map(s => { const n = nodeById.get('c:' + s); return `<li><a class="nl" href="#" data-go="c:${esc(s)}">${esc(n ? n.label : s)}</a>${n && stateOf(n).k === 'agreed' ? ' <span class="empty">(agreed)</span>' : ''}</li>`; }).join('')}</ul>
+        <h3>Ideas (${dec.ideas.length})</h3><ul>${dec.ideas.map(s => { const n = nodeById.get('c:' + s); return `<li><a class="nl" href="#" data-go="c:${esc(s)}">${esc(n ? n.label : s)}</a>${n && stateOf(n).k === 'agreed' ? ` <span class="empty">(${stateOf(n).covered ? 'covered' : 'agreed'})</span>` : ''}</li>`; }).join('')}</ul>
         <div class="hist">${(dec.history || []).map(esc).join('<br>')}</div></article>`;
     } else {
     const decs = t.decisions || [];
@@ -666,10 +722,48 @@ function renderThemes() {
   el.querySelectorAll('[data-dec]').forEach(b => b.onclick = ev => { ev.preventDefault(); openDecision = b.dataset.dec; renderThemes(); el.scrollTop = 0; });
   el.querySelectorAll('[data-dback]').forEach(b => b.onclick = () => { openDecision = null; renderThemes(); el.scrollTop = 0; });
   el.querySelectorAll('[data-go]').forEach(b => b.onclick = ev => { ev.preventDefault(); goNode(b.dataset.go); });
+  el.querySelectorAll('[data-next]').forEach(b => b.onclick = nextToRead);
   const dec = t && openDecision && (t.decisions || []).find(d => d.id === openDecision);
   el.querySelectorAll('[data-tst]').forEach(b => b.onclick = () => setState(dec || t, b.dataset.tst));
   if (t) el.scrollTop = y;
 }
+// ---------- questions: owner question cards (review/owner-questions.json); an answer is db doc q:<id> in the state collection ----------
+const qDraft = {};  // unsent notes survive re-renders
+function renderQuestions() {
+  const el = document.getElementById('reader'); const y = el.scrollTop; const dis = (db && !canWrite) ? 'disabled' : '';
+  const themeName = s => (THEMES.find(t => t.slug === s) || {}).name || s;
+  const open = QUESTIONS.filter(q => !answerOf(q)), done = QUESTIONS.filter(q => answerOf(q));
+  const card = q => { const a = answerOf(q); const ch = a && (q.options || []).find(o => o.key === a.answer);
+    return `<section class="qcard${openQuestion === q.id ? ' on' : ''}${a ? ' done' : ''}" data-qid="${esc(q.id)}">
+      <div class="chips">${q.decision ? `<span class="chip">${esc(themeName(q.decision))}</span>` : ''}${q.from ? `<span class="chip">${esc(q.from)}</span>` : ''}${a ? '<span class="chip">answered</span>' : ''}</div>
+      <h2>${esc(q.question)}</h2>${q.context ? `<p class="ctx">${esc(q.context)}</p>` : ''}
+      ${(q.options || []).map(o => `<button class="qopt${a && a.answer === o.key ? ' chosen' : ''}" data-qans="${esc(o.key)}" ${dis}><span class="k">${esc(o.key)}</span>${esc(o.label)}${o.recommended ? '<span class="rec">recommended</span>' : ''}${o.recommended && o.why ? `<span class="why">${esc(o.why)}</span>` : ''}</button>`).join('')}
+      <textarea data-qnote placeholder="Optional note with your answer" aria-label="Note" ${dis}>${esc(qDraft[q.id] ?? (a && a.note) ?? '')}</textarea>
+      ${a ? `<div class="ans">Answered ${esc(ch ? ch.key + ': ' + ch.label : a.answer)}${a.at ? ' on ' + esc(String(a.at).slice(0, 10)) : ''}${a.note ? '. Note: ' + esc(a.note) : ''}</div><button class="back" data-qreset ${dis}>Withdraw answer</button>` : ''}
+    </section>`; };
+  const closed = DATA.questionsClosed || [];
+  el.innerHTML = `<article><h1>Questions</h1><p class="lede">${open.length ? `${open.length} open question${open.length > 1 ? 's' : ''} for you.` : 'No open questions.'} Pick an option; the note is optional. Answers are saved to your sign-off store and pulled into the store as owner sources.</p>
+    ${stateNote ? `<p class="note">${esc(stateNote)}</p>` : ''}<p>${nextBtn(curItem())}</p>
+    ${open.map(card).join('')}
+    ${done.length ? `<h3>Answered (${done.length})</h3>${done.map(card).join('')}` : ''}
+    ${closed.length ? `<details class="qclosed"><summary>Closed or moot (${closed.length})</summary><ul>${closed.map(c => `<li><b>${esc(c.from || c.id || '')}</b>: ${esc(c.why || '')}</li>`).join('')}</ul></details>` : ''}</article>`;
+  el.querySelectorAll('.qcard').forEach(c => { const q = QUESTIONS.find(x => x.id === c.dataset.qid); const ta = c.querySelector('[data-qnote]');
+    ta.oninput = () => { qDraft[q.id] = ta.value; };
+    c.querySelectorAll('[data-qans]').forEach(b => b.onclick = () => answerQuestion(q, b.dataset.qans, ta.value));
+    const r = c.querySelector('[data-qreset]'); if (r) r.onclick = () => answerQuestion(q, null); });
+  el.querySelectorAll('[data-next]').forEach(b => b.onclick = nextToRead);
+  el.scrollTop = y;
+}
+async function answerQuestion(q, key, note) {
+  const k = 'q:' + q.id, prev = STATE[k];
+  const doc = key ? { answer: key, note: (note || '').trim(), at: new Date().toISOString(), by: userId } : null;
+  if (doc) STATE[k] = doc; else delete STATE[k];
+  delete qDraft[q.id]; renderAll();
+  if (!db) return;
+  try { const ref = db.collection('state').doc(k); doc ? await ref.set(doc) : await ref.delete(); }
+  catch (e) { if (prev) STATE[k] = prev; else delete STATE[k]; stateNote = 'Could not save: ' + (e.message || e.code); renderAll(); }
+}
+document.getElementById('vQuestions').onclick = () => setView('questions');
 document.getElementById('vThemes').onclick = () => setView('themes');
 document.getElementById('vGraph').onclick = () => setView('graph');
 

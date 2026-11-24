@@ -16,14 +16,14 @@ const agreed = fs.readFileSync(path.join(ROOT, 'consumption/agreed.json'), 'utf8
 const MOCK = `(() => {
   const seed = ${agreed};
   const store = { state: Object.assign({}, seed), proposals: {} }; const subs = { state: [], proposals: [] };
-  window.__writes = [];
+  window.__writes = []; window.__store = store;
   const snap = c => ({ docs: Object.entries(store[c]).map(([id, v]) => ({ id, data: () => v })) });
   const fire = c => subs[c].forEach(cb => setTimeout(() => cb(snap(c)), 0));
   const db = { collection: c => ({
     onSnapshot: (cb) => { (subs[c] = subs[c] || []).push(cb); setTimeout(() => cb(snap(c)), 0); return () => {}; },
-    doc: id => ({ set: async v => { window.__writes.push([c, id, v && v.state || v && v.decision]); (store[c] = store[c] || {})[id] = v; fire(c); },
+    doc: id => ({ set: async v => { window.__writes.push([c, id, v && (v.state || v.decision || v.answer)]); (store[c] = store[c] || {})[id] = v; fire(c); },
                   delete: async () => { window.__writes.push([c, id, 'deleted']); delete store[c][id]; fire(c); } }) }) };
-  window.claude = { use: async name => name === 'db' ? db : name === 'user' ? { isOwner: () => true, canEdit: () => true } : null };
+  window.claude = { use: async name => name === 'db' ? db : name === 'user' ? { isOwner: () => true, canEdit: () => true, id: async () => 'owner-test' } : null };
 })();`;
 
 const results = [];
@@ -62,27 +62,96 @@ async function run(label, viewport, colorMode) {
     if (shots) await page.screenshot({ path: path.join(shots, `${label}-${results.length}-${name.replace(/\W+/g, '_')}.png`) });
   };
   const queue = () => page.evaluate(() => queue().map(n => n.id)); const g_ = () => g();
+  const cur = () => page.evaluate(() => curItem());
+  // the queue item now open must be on screen: a proposal in the graph sheet, a decision in Themes, a question card in Questions
+  const shownItem = async id => {
+    if (id.startsWith('decision:')) { const s = await page.evaluate(() => ({ view, openDecision, h1: document.querySelector('#reader article h1')?.textContent })); const d = await page.evaluate(id => decById.get(id).question, id.slice(9));
+      return s.view !== 'themes' ? `view is ${s.view}` : s.h1 !== d ? `reader shows "${s.h1}"` : ''; }
+    if (id.startsWith('q:')) { const s = await page.evaluate(id => ({ view, card: (() => { const c = document.querySelector(`#reader .qcard[data-qid="${id}"]`); if (!c) return null; const r = c.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; })() }), id.slice(2));
+      return s.view !== 'questions' ? `view is ${s.view}` : !s.card ? 'question card not on screen' : ''; }
+    return needShown(await g());
+  };
+  const nextLoc = async () => page.locator((await page.evaluate(() => view)) === 'graph' ? '#sheet [data-next]' : '#reader [data-next]').first();
   const needShown = s => s.k != null && !(s.k > .05) ? `graph zoom is ${s.k} (graph invisible)` : !s.selected ? 'nothing selected' : s.view !== 'graph' ? `view is ${s.view}` : !s.sheetOnScreen ? 'item panel not on screen' : !s.drawn ? `node ${s.selected} not drawn in the graph (hidden in ${s.colorBy} mode)` : '';
 
+  await check('queue holds proposals, decisions and questions, no ideas or hubs', async () => {
+    const r = await page.evaluate(() => { const q = queue(); const props = new Set(pendingProps().map(p => 'c:' + p.concept));
+      const rank = x => ({ proposal: 0, decision: 1, question: 2 })[x.kind];
+      const decOrder = DECISIONS.filter(d => stateOf(d).k !== 'agreed').map(d => 'decision:' + d.id);
+      return { bad: q.filter(x => !(x.kind === 'proposal' ? props.has(x.id) : x.kind === 'decision' ? x.id.startsWith('decision:') : x.kind === 'question' && x.id.startsWith('q:'))).map(x => x.id),
+        nDec: q.filter(x => x.kind === 'decision').length, nQ: q.filter(x => x.kind === 'question').length, nQs: QUESTIONS.length,
+        sorted: q.every((x, i) => !i || rank(q[i - 1]) <= rank(x)), decsInOrder: JSON.stringify(q.filter(x => x.kind === 'decision').map(x => x.id)) === JSON.stringify(decOrder),
+        ideas: q.filter(x => x.node && x.kind !== 'proposal').length }; });
+    return r.bad.length ? 'unexpected items: ' + r.bad.slice(0, 3).join(', ') : !r.nDec ? 'no decisions in queue' : r.nQ !== r.nQs ? `${r.nQ} of ${r.nQs} questions in queue` : !r.sorted ? 'not ordered proposals, decisions, questions' : !r.decsInOrder ? 'decisions not in theme reading order' : r.ideas ? 'ideas in queue' : '';
+  });
   await check('header "to read" opens first queue item', async () => {
     const q = await queue(); await act(page.locator('#nextRead'));
-    const s = await g(); return s.selected !== q[0] ? `selected ${s.selected}, expected ${q[0]}` : needShown(s);
+    const c = await cur(); return c !== q[0] ? `on ${c}, expected ${q[0]}` : shownItem(q[0]);
   });
   await check('"Next to read" advances', async () => {
-    const before = (await g()).selected; const q = await queue();
-    await act(page.locator('#sheet [data-next]').first()); const s = await g();
+    const before = await cur(); const q = await queue();
+    await act(await nextLoc()); const c = await cur();
     const want = q[(q.indexOf(before) + 1) % q.length];
-    return s.selected !== want ? `selected ${s.selected}, expected ${want}` : needShown(s);
+    return c !== want ? `on ${c}, expected ${want}` : shownItem(want);
   });
   await check('key n advances', async () => {
     if (isPhone) return '';
-    const before = (await g()).selected; await page.keyboard.press('n'); await page.waitForTimeout(400); const s = await g();
-    return s.selected === before ? 'did not move' : needShown(s);
+    const before = await cur(); await page.keyboard.press('n'); await page.waitForTimeout(400); const c = await cur();
+    return c === before ? 'did not move' : shownItem(c);
+  });
+  await check('Next walks proposals, then decisions, then questions', async () => {
+    const q = await queue(); const firstQ = q.findIndex(x => x.startsWith('q:')); if (firstQ < 1) return 'no decision before the first question';
+    // the whole walk in-page (fast), then the decision -> question hand-over and the wrap-around through the buttons
+    const walk = await page.evaluate(n => { const out = []; openItem(queue()[0].id); out.push(curItem()); for (let i = 1; i < n; i++) { nextToRead(); out.push(curItem()); } return out; }, q.length);
+    if (JSON.stringify(walk) !== JSON.stringify(q)) return 'walk was ' + walk.slice(0, 4).join(', ') + '…';
+    await page.evaluate(id => openItem(id), q[firstQ - 1]); await page.waitForTimeout(300);
+    await act(await nextLoc()); let c = await cur(); if (c !== q[firstQ]) return `after the last decision Next opened ${c}, expected ${q[firstQ]}`;
+    const m = await shownItem(c); if (m) return m;
+    await page.evaluate(id => openItem(id), q[q.length - 1]); await page.waitForTimeout(300);
+    await act(await nextLoc()); c = await cur();
+    await page.evaluate(() => { openTheme = null; openDecision = null; openQuestion = null; });  // later checks expect the theme list
+    return c !== q[0] ? `Next from the last item opened ${c}, expected ${q[0]}` : '';
+  });
+  await check('answering a question stores q:<id> and leaves the queue', async () => {
+    const qid = await page.evaluate(() => (queue().find(x => x.kind === 'question') || {}).id); if (!qid) return 'no open question';
+    await page.evaluate(id => openItem(id), qid); await page.waitForTimeout(300);
+    const card = page.locator(`#reader .qcard[data-qid="${qid.slice(2)}"]`);
+    if (!(await card.locator('.rec').count())) return 'no option marked recommended';
+    await card.locator('[data-qnote]').fill('test note');
+    const opt = card.locator('[data-qans]').first(); const key = await opt.getAttribute('data-qans'); await act(opt);
+    const r = await page.evaluate(id => ({ doc: window.__store.state[id], w: window.__writes.slice(-1)[0], inQ: queue().some(x => x.id === id),
+      shown: !!document.querySelector(`#reader .qcard.done[data-qid="${id.slice(2)}"] .ans`) }), qid);
+    if (!r.doc || r.doc.answer !== key || r.doc.note !== 'test note' || r.doc.by !== 'owner-test' || !/^\d{4}-\d\d-\d\dT/.test(r.doc.at || '')) return 'db doc ' + JSON.stringify(r.doc);
+    if (!r.w || r.w[0] !== 'state' || r.w[1] !== qid) return 'last write ' + JSON.stringify(r.w);
+    if (r.inQ) return 'answered question still in queue';
+    if (!r.shown) return 'answered card does not show the answer';
+    const closed = await page.evaluate(() => ({ want: (DATA.questionsClosed || []).length, el: !!document.querySelector('#reader details.qclosed'), open: !!document.querySelector('#reader details.qclosed[open]') }));
+    return closed.want && !closed.el ? 'closed-or-moot list missing' : closed.open ? 'closed-or-moot list not collapsed' : '';
+  });
+  await check('idea under an agreed decision shows "Covered by decision"', async () => {
+    const r = await page.evaluate(() => { const d = DECISIONS.find(d => (d.ideas || []).some(s => nodeById.get('c:' + s) && !STATE[s]));
+      return d && { dec: d.id, idea: 'c:' + d.ideas.find(s => nodeById.get('c:' + s) && !STATE[s]), q: d.question }; });
+    if (!r) return 'no decision with an unsigned idea';
+    const n0 = await page.evaluate(() => nodes.filter(n => n.type === 'idea' && stateOf(n).k === 'agreed').length);
+    await page.evaluate(id => openItem('decision:' + id), r.dec); await page.waitForTimeout(300);
+    const b = page.locator('#reader [data-tst="agreed"]'); if (!(await b.count())) { await page.evaluate(id => setState(decById.get(id), 'proposed'), r.dec); await page.waitForTimeout(200); }
+    await act(page.locator('#reader [data-tst="agreed"]'));
+    await page.evaluate(id => goNode(id), r.idea); await page.waitForTimeout(400);
+    const txt = await page.locator('#sheet .state').first().textContent();
+    const n1 = await page.evaluate(() => nodes.filter(n => n.type === 'idea' && stateOf(n).k === 'agreed').length);
+    const hdr = await page.locator('#progress').textContent();
+    const own = await page.evaluate(id => { setState(nodeById.get(id), 'read'); return stateOf(nodeById.get(id)).k; }, r.idea);  // own state wins
+    await page.evaluate(([id, dec]) => { setState(nodeById.get(id), 'proposed'); setState(decById.get(dec), 'proposed'); }, [r.idea, r.dec]); await page.waitForTimeout(200);
+    if (!txt.includes('Covered by decision') || !txt.includes(r.q)) return 'sheet says: ' + txt.slice(0, 120);
+    if (n1 <= n0) return `agreed idea count ${n0} -> ${n1}`;
+    if (!hdr.includes(`${n1} ideas agreed`)) return 'header: ' + hdr;
+    await page.evaluate(() => { openTheme = null; openDecision = null; });
+    return own !== 'read' ? `own state did not win (${own})` : '';
   });
   // find a proposed (unread) idea and walk Mark read -> Agree -> Reset
   await check('Mark read / Agree / Reset on an idea', async () => {
-    const id = await page.evaluate(() => (queue().find(n => n.type === 'idea' && stateOf(n).k === 'proposed' && !pendingProps(n.slug).length) || {}).id);
-    if (!id) return 'no unread idea in queue';
+    const id = await page.evaluate(() => (nodes.find(n => n.type === 'idea' && stateOf(n).k === 'proposed' && !pendingProps(n.slug).length) || {}).id);
+    if (!id) return 'no unread idea';
     await page.evaluate(id => goNode(id), id); await page.waitForTimeout(400);
     const key = await page.evaluate(id => skey(nodeById.get(id)), id);
     const st = () => page.evaluate(k => STATE[k]?.state || 'none', key);
@@ -101,7 +170,7 @@ async function run(label, viewport, colorMode) {
     return d !== 'rejected' ? `decision ${d}` : '';
   });
   await check('sheet link (hub) opens the hub', async () => {
-    const id = await page.evaluate(() => (queue().find(n => n.type === 'idea') || {}).id); await page.evaluate(id => goNode(id), id); await page.waitForTimeout(300);
+    const id = await page.evaluate(() => nodes.filter(n => n.type === 'idea').sort((a, b) => b.pr - a.pr)[0].id); await page.evaluate(id => goNode(id), id); await page.waitForTimeout(300);
     const l = page.locator('#sheet [data-go^="hub:"]').first(); const want = await l.getAttribute('data-go');
     await act(l); const s = await g(); return s.selected !== want ? `selected ${s.selected}, expected ${want}` : needShown(s);
   });
@@ -120,8 +189,10 @@ async function run(label, viewport, colorMode) {
   });
   await check('"Start reading" from overview', async () => {
     await page.evaluate(() => { selected = null; renderAll(); }); await page.waitForTimeout(200);
-    const q = await queue(); await act(page.locator('#sheet [data-next]').first()); const s = await g();
-    return s.selected !== q[0] ? `selected ${s.selected}, expected ${q[0]}` : needShown(s);
+    const q = await queue(); await act(page.locator('#sheet [data-next]').first()); const c = await cur();
+    const m = c !== q[0] ? `on ${c}, expected ${q[0]}` : await shownItem(q[0]);
+    const id = await page.evaluate(() => nodes.filter(n => n.type === 'idea').sort((a, b) => b.pr - a.pr)[0].id);  // back to an idea in the graph for the checks below
+    await page.evaluate(id => goNode(id), id); await page.waitForTimeout(400); return m;
   });
   if (isPhone) await check('"Back to map" button', async () => {
     await act(page.locator('#sheet .tomap')); const top = await page.evaluate(() => document.getElementById('graph').getBoundingClientRect().top);
