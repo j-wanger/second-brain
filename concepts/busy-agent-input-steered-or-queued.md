@@ -23,6 +23,7 @@ Input sent to an agent while it works is either steered into the running turn at
 - bound: sources/repos/openclaw__openclaw.md: a steer past its 120-second deadline is requeued only if proven unconsumed, else not replayed; another person's steer can act with the turn owner's permissions, so an option queues it under its sender (unmeasured)
 - sources/repos/qybaihe__mu.md: peer messages steered into sub-agents after their last turn re-woke finished ones; one report became an 'Acknowledged' line, another ran 3 extra rounds; fix: an inbox released only at turn ends with tool calls (the case to avoid)
 - sources/repos/eous__turnstone-memory.md: messages over 2000 characters or with attachments skip the steer queue for a fresh turn; on the fold path, operator text after tool results lands inside the last tool_result, which a vendor guide says reads as injected (unmeasured)
+- bound: sources/web/developers-openai-com-api-reference-resources-realtime-client-events.md: in OpenAI's Realtime API, user speech can be set to cancel the in-flight response, and truncating unplayed audio deletes its server-side transcript, so new input aborts the output rather than being steered or queued (unmeasured)
 
 ## History
 - 2026-11-17 f-b97: created (verifier b97, log 14120): steering input into the running turn is what deliver-messages-when-agent-idle forbids, so steer-or-queue-never-drop could not be its technique; new idea under work-split-across-agents with a contrasts relation
@@ -38,3 +39,4 @@ Input sent to an agent while it works is either steered into the running turn at
 - 2026-11-24 b182: refined with the turnstone-memory repo study (steer channel fidelity limits and placement); statement unchanged
 - 2026-11-24 f-b181: verifier b181 (log 23303): mu line changed from bound to the case to avoid: steering after the last turn is steering at an unsafe point, and the inbox fix realizes the idea; statement unchanged
 - 2026-11-24 f-b182: verifier b182 (log 23342): turnstone-memory line scoped to the fold path, where the source places the tool_result folding; statement unchanged
+- 2026-11-24 b183: mid-task-goal-additions-mostly-lost (evidence-) attached from InterventionBench, statement unchanged, since the study did not compare steering with queueing the change after the turn; queue-interrupts-inside-call-block (technique) attached from AsyncLM; bound line from OpenAI's Realtime API reference

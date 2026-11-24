@@ -13,6 +13,8 @@ An automated fix or answer for a person has value only if it arrives before they
 
 ## Implementations
 - notes/items/arxiv-org-abs-2610-07289.md: a repair agent for pre-submit test failures, budgeted against the time from failure notice to the developer's next edit
+- sources/web/cognition-com-blog-swe-grep.md: Cognition holds its search subagent to a 5-second flow window, estimating the chance of breaking flow rises about 10% each second, and trains it to issue up to 8 parallel calls per turn in at most 4 turns (estimate; the window is called arbitrary)
 
 ## History
 - 2026-11-16 b42: created from the low-latency test-repair agent paper; no idea covered the latency bound on an agent's value (closest wasted-model-calls)
+- 2026-11-24 b183: completion-acceptance-fell-with-latency (evidence+) attached from Meta's CodeCompose paper; refined with Cognition's SWE-grep post (latency target); statement unchanged

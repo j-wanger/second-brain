@@ -9,7 +9,7 @@ hubs:
 relations:
   - {to: pull-status-not-pushed-nudges, type: contrasts, why: "both give the agent its runtime standing; that one found status pushed at fixed intervals hurt and a tool the agent pulls helped, while this pushes a budget line every cycle"}
 ---
-Tell an agent working under a fixed budget, in each cycle's prompt, where it stands against that budget, such as commands run, fixes suggested and fixes needed.
+Tell an agent working under a fixed budget, in each cycle's prompt, where it stands against that budget, such as commands run, fixes suggested and fixes needed. Standing against a context window can make it wrap up early.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2403-17134.md: RepairAgent's bug-repair loop, which runs within a 40-cycle budget; the per-cycle line is the technique budget-line-each-cycle
@@ -27,6 +27,9 @@ Tell an agent working under a fixed budget, in each cycle's prompt, where it sta
 - sources/repos/safety-research__impossiblebench.md: an optional warning appended to every observation states messages used out of the limit and the share spent, in a multi-submission loop with test feedback (unmeasured)
 - sources/repos/skillberry-ai__cap-evolve.md: goal_reminder.py: every 12th shell call a hook re-injects the stop predicates with measured spend, wallclock and regressed tasks, built from measured state, never memory (unmeasured)
 - bound: sources/repos/NousResearch__hermes-agent.md: pushed iteration-budget warnings at 70%/90% were removed as making models abandon complex tasks early; one late notice remains (0.9 for dispatcher workers, 80% of a wall-clock budget), and context pressure goes only to the user (unmeasured)
+- bound: sources/web/platform-claude-com-docs-en-build-with-claude-task-budgets.md: Anthropic's task budgets inject a running token countdown the model self-regulates against; the docs warn a budget clearly too small for the task can make the model decline, scope down aggressively or stop early (unmeasured)
+- sources/web/platform-claude-com-docs-en-build-with-claude-context-windows.md: for some Claude models the API states the total context window in the system prompt and the remaining capacity after each tool call; newer models get no such tags and can be given a task budget instead (unmeasured)
+- bound: sources/web/platform-claude-com-docs-en-build-with-claude-prompt-engineering-claude-promptin.md: where the harness compacts context or saves it to files, the vendor advises telling a context-aware model so, since otherwise it may close its work as it nears the context limit (unmeasured)
 
 ## History
 - 2026-11-16 f-fix-b59: created (verifier fix-b59, log 9721; verifier b58, log 8872): budget-line-each-cycle sat on learn-the-context-policy, which both sides called wrong, with a store_gap that no idea covers telling an agent each cycle where it stands against its work budget; PROCESS makes that outcome new
@@ -48,3 +51,6 @@ Tell an agent working under a fixed budget, in each cycle's prompt, where it sta
 - 2026-11-18 b156: Implementations line from the cap-evolve repo study; statement unchanged
 - 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed
 - 2026-11-23 b181: bound line from the Hermes Agent repo study (repeated pushed budget warnings removed; one late notice kept); statement unchanged
+- 2026-11-24 b183: context-aware-model-wrapped-up-early (evidence-) attached from Cognition's Devin post, and budget-tracker-matched-accuracy-at-tenth-budget (evidence+) from the Budget Tracker paper; second sentence added so the statement does not assert as settled that showing standing is safe; bound line from Anthropic's task-budgets docs
+- 2026-11-24 b183: refined with Anthropic's context-windows docs; statement unchanged
+- 2026-11-24 b183: bound line from Anthropic's prompting best practices; statement unchanged
