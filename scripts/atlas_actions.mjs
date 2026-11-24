@@ -28,7 +28,7 @@ const MOCK = `(() => {
 
 const results = [];
 async function run(label, viewport, colorMode) {
-  const browser = await chromium.launch();
+  const browser = await chromium.launch(process.env.ATLAS_MULTI ? {} : { args: ['--single-process', '--no-zygote'] });  // single-process: the macOS sandbox blocks Chromium's child-process handshake
   const ctx = await browser.newContext(viewport);
   await ctx.addInitScript(MOCK);
   await ctx.addInitScript(`try { localStorage.setItem('atlas.color', ${JSON.stringify(colorMode)}); } catch (e) {}`);
@@ -37,7 +37,10 @@ async function run(label, viewport, colorMode) {
   await page.route('**/*', r => {
     const u = r.request().url();
     if (u.includes('d3.min.js')) return r.fulfill({ path: D3, contentType: 'text/javascript' });
-    if (u.startsWith('http://atlas.test/')) { const f = path.join(SITE, new URL(u).pathname.slice(1) || 'index.html'); return fs.existsSync(f) ? r.fulfill({ path: f }) : r.fulfill({ status: 404 }); }
+    if (u.startsWith('http://atlas.test/')) { const f = path.join(SITE, new URL(u).pathname.slice(1) || 'index.html'); if (!fs.existsSync(f)) return r.fulfill({ status: 404 });
+      // index.html is served the way claude.ai publishes it: wrapped in a skeleton with a device-width viewport (without it a phone lays the page out at 980px)
+      if (f.endsWith('index.html')) return r.fulfill({ contentType: 'text/html', body: '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body>' + fs.readFileSync(f, 'utf8') + '</body></html>' });
+      return r.fulfill({ path: f }); }
     return r.abort();
   });
   await page.goto('http://atlas.test/index.html');
@@ -165,9 +168,9 @@ async function run(label, viewport, colorMode) {
     await act(page.locator('#showShape'));
     await page.evaluate(() => { for (const id of ['showAtt', 'showSrc']) { const c = document.getElementById(id); if (c.checked) { c.checked = false; c.onchange({ target: c }); } } });
     const n0 = await page.evaluate(() => nodeSel.size()); await act(page.locator('#showAtt')); const n1 = await page.evaluate(() => nodeSel.size());
-    await act(page.locator('#showAtt')); if (n1 <= n0) return 'Evidence toggle drew nothing';
+    await act(page.locator('#showAtt')); if (colorMode !== 'project' && n1 <= n0) return 'Evidence toggle drew nothing';  // project colouring shows only projects, features and governed ideas
     await act(page.locator('#showSrc')); const n2 = await page.evaluate(() => nodeSel.size()); await act(page.locator('#showSrc'));
-    return n2 <= n0 ? 'Sources toggle drew nothing' : '';
+    return colorMode !== 'project' && n2 <= n0 ? 'Sources toggle drew nothing' : '';
   });
   await browser.close();
 }

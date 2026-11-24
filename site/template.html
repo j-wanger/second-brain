@@ -284,7 +284,16 @@ function color(n) {
   const i = colorBy === 'hub' ? hubIdx.get(hubOf(n)) : n.cluster;
   return i == null || i < 0 ? '#888' : PAL[i % PAL.length];
 }
-const visible = n => (n.type === 'project' || n.type === 'feature') ? colorBy === 'project' : colorBy === 'project' ? (n.type === 'idea' && governs.has(n.id)) : (n.type !== 'hub' || colorBy === 'hub') && (n.type !== 'source' || showSrc) && (!(n.type === 'evidence' || n.type === 'technique') || showAtt);
+const visible = n => (n.type === 'project' || n.type === 'feature') ? colorBy === 'project' : colorBy === 'project' ? (n.type === 'idea' && governs.has(n.id)) : (n.type !== 'hub' || colorBy === 'hub') && (n.type !== 'source' || showSrc || pinned.has(n.id)) && (!(n.type === 'evidence' || n.type === 'technique') || showAtt || pinned.has(n.id));
+// Evidence, techniques and sources opened by a link are pinned one by one; showing all ~8,000 of them drops the page to ~4 frames/s.
+const pinned = new Set();
+function placeNear(ns) {  // new nodes start beside a drawn neighbour, so the layout needs few ticks
+  ns.forEach(n => { if (n.x != null) return; const m = [...(nbr.get(n.id) || [])].map(id => nodeById.get(id)).find(m => m && m.x != null);
+    const a = Math.random() * 2 * Math.PI, r = 18 + Math.random() * 22; n.x = (m ? m.x : 0) + r * Math.cos(a); n.y = (m ? m.y : 0) + r * Math.sin(a); n.vx = n.vy = 0; });
+}
+function settle(ticks) {  // run the layout without drawing each tick, then draw once; a hot simulation over thousands of nodes kept every frame at ~250 ms
+  sim.stop(); for (let i = 0; i < ticks; i++) sim.tick(); tickDraw(); sim.alpha(0);
+}
 
 links.forEach(l => { l.source = nodeById.get(l.source); l.target = nodeById.get(l.target); });
 const linkForce = d3.forceLink([]).distance(l => l.kind === 'part_of' ? 70 : l.kind.startsWith('gov_') ? 60 : l.kind === 'source' ? 60 : l.kind === 'hub' ? 38 : l.kind === 'hub2' ? 120 : 34);
@@ -339,6 +348,11 @@ function paint() {
     .attr('opacity', d => !focus || d.id === focus || near.has(d.id) ? 1 : .18);
   edgeSel.attr('stroke', l => focus && (l.source.id === focus || l.target.id === focus) ? 'var(--edge-hi)' : l.kind.startsWith('gov_') ? `var(--gov-${l.kind.slice(4)})` : 'var(--edge)')
     .attr('opacity', l => !focus || l.source.id === focus || l.target.id === focus ? 1 : .25);
+  paintLabels();
+}
+function paintLabels() {  // zoom changes only label size and which labels show
+  if (!lblSel) return;
+  const focus = hovered || selected; const near = focus ? nbr.get(focus) : null;
   const lead = leadSet();
   lblSel.attr('class', d => 'lbl' + (d.type === 'hub' || d.type === 'project' ? ' hub' : lead.has(d.id) ? ' center' : ''));
   const k = zoomK > 0 ? zoomK : 1, fs = d => (d.type === 'hub' ? 11.5 : lead.has(d.id) ? 12.5 : 11) / k;
@@ -366,13 +380,14 @@ function declutter() {
 }
 let settleT = null;
 sim.on('end', () => paint());
-sim.on('tick', () => {
+function tickDraw() {
   edgeSel.attr('x1', l => l.source.x).attr('y1', l => l.source.y).attr('x2', l => l.target.x).attr('y2', l => l.target.y);
   nodeSel.attr('transform', d => `translate(${d.x},${d.y})`);
   lblSel.attr('x', d => d.x).attr('y', d => d.y);
-});
+}
+sim.on('tick', tickDraw);
 let paintQueued = false;
-const zoom = d3.zoom().scaleExtent([.2, 6]).on('zoom', ev => { root.attr('transform', ev.transform); zoomK = ev.transform.k; if (!paintQueued) { paintQueued = true; requestAnimationFrame(() => { paintQueued = false; paint(); }); } });
+const zoom = d3.zoom().scaleExtent([.2, 6]).on('zoom', ev => { root.attr('transform', ev.transform); zoomK = ev.transform.k; if (!paintQueued) { paintQueued = true; requestAnimationFrame(() => { paintQueued = false; paintLabels(); }); } });
 svg.call(zoom).on('click', () => { selected = null; renderAll(); });
 function size() { const r = document.getElementById('graph').getBoundingClientRect(); return [r.width, r.height]; }
 function fitTo(ns, dur = 600) {
@@ -591,8 +606,7 @@ function setView(v, keepView = false) {
 function ensureVisible(n) {
   if (!n || visible(n)) return;
   if ((n.type === 'hub' && colorBy !== 'hub') || colorBy === 'project') setColor('hub', { keep: true });
-  if (n.type === 'source' && !showSrc) { showSrc = true; document.getElementById('showSrc').checked = true; draw(); sim.alpha(.3).restart(); }
-  if ((n.type === 'evidence' || n.type === 'technique') && !showAtt) { showAtt = true; document.getElementById('showAtt').checked = true; draw(); sim.alpha(.3).restart(); }
+  if (!visible(n) && (n.type === 'source' || n.type === 'evidence' || n.type === 'technique')) { pinned.add(n.id); placeNear([n]); draw(); sim.alpha(.15).restart(); }
 }
 function goNode(id) {
   const n = nodeById.get(id); if (!n) return;
@@ -690,8 +704,9 @@ function renderShape() {
 document.getElementById('showShape').onchange = e => { const el = document.getElementById('shape'); el.hidden = !e.target.checked; if (e.target.checked) renderShape(); };
 document.getElementById('byCluster').onclick = () => setColor('cluster');
 document.getElementById('byProject').onclick = () => setColor('project');
-document.getElementById('showAtt').onchange = e => { showAtt = e.target.checked; draw(); sim.alpha(.3).restart(); };
-document.getElementById('showSrc').onchange = e => { showSrc = e.target.checked; draw(); sim.alpha(.3).restart(); };
+function toggleLayer(on) { placeNear(nodes.filter(visible)); draw(); if (on) settle(5); else sim.alpha(.1).restart(); }
+document.getElementById('showAtt').onchange = e => { showAtt = e.target.checked; toggleLayer(showAtt); };
+document.getElementById('showSrc').onchange = e => { showSrc = e.target.checked; toggleLayer(showSrc); };
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', paint);
 new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 

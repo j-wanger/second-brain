@@ -1,11 +1,11 @@
 # stage.py: move lens items that pass the excerpt check into the repo study notes, and write an extraction file per
 # repo holding only those new items, so the resolver never re-reads items already ingested.
-#   uv run --with pyyaml python review/lenses/stage.py <lens> <batch> [--dry]     (lens: measure | removal)
+#   uv run --with pyyaml python review/lenses/stage.py <lens> <batch> [--out DIR] [--dry]     (lens: measure | removal)
 # Items whose heading is already in the note are skipped (rerunnable). Each staged file must pass ./sb excerpts first.
 import sys, os, re, json, subprocess
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 lens, B = sys.argv[1], sys.argv[2]; dry = '--dry' in sys.argv
-OUT = os.path.join(ROOT, 'review', 'lenses', lens, 'out')
+OUT = os.path.join(ROOT, 'review', 'lenses', lens, sys.argv[sys.argv.index('--out') + 1] if '--out' in sys.argv else 'out')
 def run(*a): return subprocess.run(a, cwd=ROOT, capture_output=True, text=True)
 def items(text):
     return [it for it in re.split(r'\n### ', '\n' + text.split('## Items', 1)[1])[1:]] if '## Items' in text else []
