@@ -1,0 +1,234 @@
+{
+  "summary": "Draft the eighth theme, review surface, as v2 decisions from its new ideas and related existing ones; home the new harness idea; one refuting check. Read-only.",
+  "agentCount": 2,
+  "logs": [],
+  "result": {
+    "SUMMARY": {
+      "decisions": 5,
+      "ok": 3,
+      "conflicts": 4
+    },
+    "draft": {
+      "decisions": [
+        {
+          "id": "review-surface/1",
+          "question": "What does a sign-off item or approval prompt show beside the agent's output?",
+          "principle": "Beside agent output a person signs off on, show what makes checking it cheaper than trusting it, such as its sources, not just the agent's explanation.",
+          "default": "Beside agent output a person signs off on, show what makes checking it cheaper than trusting it, such as its sources, not just the agent's explanation. An explanation earns its place only where it makes the output cheaper to verify, for example by pointing to where it can be checked; a justification alone does not. What is shown is something the reviewer can open and confirm, such as sources, test output or records the agent cannot write ([decision: \"What counts as evidence for a verdict?\"]). This holds for an approval prompt as well as for finished work; what the consenting words must name follows [decision: \"Which actions still get a per-action gate?\"].",
+          "why": "In a pre-registered study (N=308) explanations raised reliance on both correct and incorrect LLM answers while sources lowered reliance on incorrect ones, another found explanations raised acceptance regardless of correctness, and a third found explanations cut overreliance only where they lowered the cost of verifying. None of these studies is on agent traces or code: question answering, text classification and a maze task, mostly crowd participants.",
+          "changes_when": "A reviewer-accuracy test on your own surface ([decision: \"How is a review surface tested?\"]) shows a given explanation lowering acceptance of wrong items: keep that explanation there, as explanations that cut the cost of verifying did in the maze studies.",
+          "check": "Open five sign-off items and five approval prompts exactly as the reviewer sees them, and list what appears beside the output or action. Met: every one shows at least one thing the reviewer can open to confirm it (source, test output, state diff, record the agent cannot write), and every agent explanation shown either points to such an item or was kept after a recorded reviewer-accuracy test. Partial: confirmable evidence is on some items but not all, is reachable only by leaving the surface, or an explanation with no pointer and no accuracy test is shown. Gap: items or prompts show only the output or action plus the agent's explanation or summary.",
+          "ideas": [
+            "show-checkable-evidence-not-explanations"
+          ]
+        },
+        {
+          "id": "review-surface/2",
+          "question": "What does a reviewer of agent work see first, and what is one step deeper?",
+          "principle": "Present agent work for review in layers: the decision-relevant summary first and short, the full steps or trace one obvious step away.",
+          "default": "Present agent work for review in layers: the decision-relevant summary first and short, the full steps or trace one obvious step away. The first layer carries the checkable evidence required by [decision: \"What does a sign-off item or approval prompt show beside the agent's output?\"], which takes precedence over brevity, since a summary is the agent's own account and can hide execution errors. The way to the deeper layer is visible on the first, and steps a reviewer must alternate between stay on one layer. A machine-made fix is shown to the party who will act on it, such as the author; reviewers reach it on request.",
+          "why": "In one web-agent study (n=12), step-level traces detailed enough to surface errors were overwhelmingly verbose while a high-level summary could hide execution errors, and progressive-disclosure guidance (unmeasured) adds that the split must be right, the way deeper obvious, and interdependent steps not split. No study compared layered with flat review content, and the fix-routing rule rests on one code-review deployment that hid machine fixes from reviewers because they felt bound to vet them.",
+          "changes_when": "A reviewer-accuracy test on your surface ([decision: \"How is a review surface tested?\"]) shows reviewers accepting more wrong items with the trace one step away than with it shown in full: show it in full for that item type.",
+          "check": "Open five review items in the product as a reviewer, and one item carrying a machine-made fix as both its author and a reviewer. Met: the first screen shows a short decision-relevant summary with the evidence decision 1 requires; the full steps or trace open in one visible action from that screen; steps that depend on each other appear together; the fix appears in the author's view and only behind an on-request control in the reviewer's. Partial: layers exist but the trace takes more than one action or a separate tool, the first layer lacks the evidence, dependent steps are split, or reviewers see fixes by default. Gap: only a summary with no reachable trace, or only the full trace with no summary.",
+          "ideas": [
+            "layer-review-content",
+            "show-machine-fix-to-who-acts"
+          ]
+        },
+        {
+          "id": "review-surface/3",
+          "question": "How is a review queue ordered and sized for the reviewer working through it?",
+          "principle": "Shape a human sign-off queue for the reviewer's state, watching time on task and runs of similar items or approvals, since verdicts drift with both.",
+          "default": "Shape a human sign-off queue for the reviewer's state, watching time on task and runs of similar items or approvals, since verdicts drift with both. Bound session length and break up back-to-back runs of similar or closely spaced items. Flag a long run of one reviewer's approvals for a second look, rotate reviewers, and show each reviewer their approval trend beside defect data (recommended by the habituation study, untested). Which items reach the queue at all follows [decision: \"How is work sized and routed so review can see its defects?\"], and no gated irreversible action is dropped to shorten it ([decision: \"Which actions still get a per-action gate?\"]).",
+          "why": "In field data outside software (clinicians; asylum judges, loan officers, umpires) verdicts drifted with time on task and leaned against the previous decision most after streaks and for similar or close-in-time cases, and reviewers of agent pull requests approved more and commented less as they reviewed more (no defect measure, so agents improving is not excluded). No source tested a reshaped queue: the rules are inferred from where the drift was strongest.",
+          "changes_when": "A comparison on your own queue shows the reshaping (session bound, interleaving, streak flags, rotation) leaving reviewer accuracy on known-verdict items unchanged ([decision: \"How is a review surface tested?\"]): drop the rules that cost throughput.",
+          "check": "Inspect the queue configuration and one week of review logs. Met: a session-length bound or enforced break exists; consecutive items of the same type or pattern are interleaved or spaced; a run of approvals above a stated length by one reviewer raises a second-look flag; reviewers rotate; each reviewer can see their approval trend beside defect data; no gated irreversible action was removed from the queue to cut its size. Partial: at least one of the session bound and the streak flag exists, but other items are missing. Gap: items are served in arrival order with no session bound and no streak handling, or gated irreversible actions were dropped to shorten the queue.",
+          "ideas": [
+            "shape-review-queue-for-reviewer-state"
+          ]
+        },
+        {
+          "id": "review-surface/4",
+          "question": "How does a running agent show its state to a person waiting on or working beside it?",
+          "principle": "While a person waits on or works beside an agent, show its current state and its steps or intermediate results, rather than silence until the final answer.",
+          "default": "While a person waits on or works beside an agent, show its current state and its steps or intermediate results, rather than silence until the final answer. Distinguish at least thinking, executing, waiting for input and finished, so the person sees when the agent needs them. This governs an attended run; what is pushed to a person who is not watching follows [decision: \"When does a message reach a busy agent or a person?\"].",
+          "why": "In one controlled in-car study, voicing planned steps and intermediate results while the user waited improved perceived speed, trust and user experience and reduced task load against silent operation with a final-only answer, and Linear's agent guidelines (unmeasured) say silence leads to uncertainty and agents should show whether they are thinking, waiting, executing or finished. Support is weak: perceived measures only, no errors caught, and neither source is on coding agents or agent traces.",
+          "changes_when": "A test on your product shows step display changing no outcome you care about (errors caught, interventions, abandoned runs) while costing the person's attention: show the state alone, without steps.",
+          "check": "Run one multi-step task with a person watching the product's UI, and trigger one question from the agent mid-run. Met: at every point the UI shows one of thinking, executing, waiting for input or finished matching the agent's actual state (waiting for input appears when the question fires), and steps or intermediate results appear before the final answer; when the person leaves, nothing beyond the alerts allowed by the message-delivery decision is pushed. Partial: a generic busy indicator without distinct states, or states shown without steps or intermediate results. Gap: nothing is shown until the final answer.",
+          "ideas": [
+            "show-agent-state-while-attended"
+          ]
+        },
+        {
+          "id": "review-surface/5",
+          "question": "How is a review surface tested?",
+          "principle": "Judge a review surface by reviewers' accuracy on items whose right verdict is known; speed, confidence and ratings can rise while accuracy does not.",
+          "default": "Judge a review surface by reviewers' accuracy on items whose right verdict is known; speed, confidence and ratings can rise while accuracy does not. Score reviewer and surface together on both right and wrong items, as any checker is scored under [decision: \"How do you know a check can be trusted?\"], reporting acceptance of wrong items on its own line. Speed, confidence and ratings may be reported beside accuracy, never as the reason to ship. Re-score after each change to the surface.",
+          "why": "A trace-review interface for web-agent runs let reviewers (n=12) find errors faster but did not meaningfully raise accuracy and raised confidence most when the answer was wrong, and in a crowd study (N=199) people rated least favourably the designs that cut overreliance most. Both samples are small or crowd-based and neither planted errors: the known verdicts came from task ground truth.",
+          "changes_when": "None known yet",
+          "check": "Find the record for the last change to the review surface. Met: reviewers were scored with the changed surface on a labelled set holding both right and wrong items, dated after the change, with accuracy reported and acceptance of wrong items shown separately; any speed, confidence or rating figure sits beside accuracy and is not the stated reason to ship. Partial: a labelled-set accuracy score exists but predates the last surface change or pools right and wrong items. Gap: the surface was judged on speed, confidence, ratings or usage alone, or never tested.",
+          "ideas": [
+            "judge-review-surface-by-reviewer-accuracy"
+          ]
+        }
+      ],
+      "moved_from_other_themes": [
+        {
+          "slug": "show-machine-fix-to-who-acts",
+          "from": "verification/8",
+          "why": "It governs what a reviewer is shown (a machine-made fix shown only to the party who acts on it, others on request), not whether or where review happens; it is a case of layering, so it joins review-surface/2. verification/8 must drop the sentence 'show a machine-made fix only to whoever will act on it' from its default and nothing in its check tests it, so its check needs no change."
+        }
+      ],
+      "harness_idea_home": {
+        "decision": "harness-engineering/6",
+        "why": "That decision sets model choice per role from measurements and already holds alternate-comparable-models-per-step, which now has mix-models-only-of-comparable-quality as its parent, and its changes_when already says switching between models of similar strength can beat either alone while far-apart pairs land between them. The new idea generalizes that clause to aggregation (Self-MoA: otherwise sample the best model repeatedly), so it fits as a rule or condition there. It contrasts with same-model-swarms-fail-together in harness-engineering/7, which should get a cross-reference rather than the idea."
+      },
+      "notes": "Tool limits: only Read was available in this session (no Grep or Glob), so I could not list evidence/ files. I read every evidence file I could reach by name: the sources cited on the five ideas (arxiv-2502-08554, 2212-06823, 2006-14779, 2602-16844, 2102-09692, nber w22026, 2602-15569, linear-app-developers-aig, nngroup progressive-disclosure) and the two attached evidence files (reviewers-habituate-to-agent-prs, rotate-and-audit-approval-streaks). I did not find the clinician (JAMA Intern Med) source or the CHI 2025 plan-study source, so the 'clinicians' and 'time on task' wording in review-surface/3 rests on the idea file's own Notes. Kept in place, not moved: review-only-the-anomalies (it decides which changes reach review); notify-owner-only-when-needed-or-ended (it decides when to push to an absent person; review-surface/4 cross-references it and covers the attended case); see-the-set-before-a-sweeping-action (the agent sees the set, not the overseer); consent-names-the-dangerous-step (what counts as consent). Two ideas related to this theme belong to no v2 decision, so they are not moves: plans-open-top-down (its b187 history says it may be a case of layer-review-content, an owner call; if linked, it fits review-surface/2) and approval-counts-as-oversight-only-when-tested (it would fit review-surface/1 or /5 if the owner wants it decided). Follow-ups: (1) The lint's theme list lacks review-surface, so all five new ideas carry theme: verification. (2) judge-review-surface-by-reviewer-accuracy is a child of measure-checker-on-a-panel, which stays in verification/9; review-surface/5 cross-references it. (3) On review-surface/2 versus /1: a summary-first layer can pull against 'not just the agent's explanation'. I resolved it by giving /1 precedence: the first layer must carry the checkable evidence."
+    },
+    "check": {
+      "checks": [
+        {
+          "id": "review-surface/1",
+          "ok": false,
+          "problems": [
+            "Scope overreach: the default and check extend the rule to approval prompts for actions ('This holds for an approval prompt as well as for finished work'; check opens 'five approval prompts' and accepts a 'state diff'). The idea (show-checkable-evidence-not-explanations) covers 'agent output a person must sign off on', and all three sources (arxiv-2502-08554, 2006-14779, 2212-06823) test answers or recommendations to QA, text-classification and maze tasks, not prompts to approve a proposed action. Either drop approval prompts or say plainly that this is inferred, untested.",
+            "The why says a third study found explanations cut overreliance 'only where they lowered the cost of verifying'. That matches the idea's Notes, but arxiv-2212-06823 is softer: costs (task and explanation difficulty) and benefits (pay) both changed overreliance, and lower verification cost was the authors' explanation for earlier null results. 'only where' claims more than the source.",
+            "changes_when does not change the default. The default already keeps an explanation that makes checking cheaper, so 'keep that explanation there' adds nothing except the accuracy-test route, and that route then shows up in the check's Met clause without appearing in the default.",
+            "The check has no not-applicable case for a product with no approval prompts, so a product with sign-off items only cannot score Met."
+          ]
+        },
+        {
+          "id": "review-surface/2",
+          "ok": false,
+          "problems": [
+            "The check cites 'the evidence decision 1 requires' as an informal reference. Cross-references must be [decision: \"<question>\"] with exact question text, here [decision: \"What does a sign-off item or approval prompt show beside the agent's output?\"].",
+            "The fix-routing rule (show a machine-made fix to the party who acts on it, reviewers on request) is routing by audience, not layering. It sits under the layering principle only loosely: for the author the fix is first-layer content, not something one step deeper. It does not pull against the principle, so keeping it here is allowed, but the why should not describe it as a case of layering.",
+            "The first layer shows the agent's own summary, and one step deeper is the maker's full trace. Where the human reviewer is the checker, this conflicts with verification/2, which says the checker derives expectations from intent and not from the maker's trace or conclusions (see conflicts). The decision does not address this.",
+            "The why correctly says no study compared layered with flat review. The default's claim that the summary must be 'short' rests only on the n=12 remark ('overwhelmingly verbose') and unmeasured NN/g guidance. This is scoped correctly, but it is weak."
+          ]
+        },
+        {
+          "id": "review-surface/3",
+          "ok": false,
+          "problems": [
+            "The check is not exhaustive pass/fail. Take a queue that interleaves similar items but has no session bound and no streak flag: it fails Met, does not qualify for Partial (which needs the session bound or the streak flag) and is not a Gap (items are not in arrival order). It falls into no bucket.",
+            "The 'bound session length' rule rests only on the clinician time-on-task source (JAMA Intern Med), which the idea names in History and Notes but not in Implementations, and which the drafter did not read. The why's clause 'reviewers of agent pull requests approved more and commented less as they reviewed more' drops the idea's qualifier that this drift is across weeks of reviews, not within a session. Without that qualifier it reads as support for a session bound. Restore it.",
+            "The principle's 'since verdicts drift with both' covers three listed factors (time on task, runs of similar items, runs of approvals). The NBER effect is that a verdict leans against the previous one, while the agent-PR effect is drift toward approval. These are different mechanisms and should not be merged into 'both'.",
+            "The streak-flag, rotation and approval-trend rules come from the habituation study's untested recommendations (rotate-and-audit-approval-streaks). The default says so ('untested'), which is acceptable, but the check's Partial clause treats the streak flag as a core element on the same footing as the session bound."
+          ]
+        },
+        {
+          "id": "review-surface/4",
+          "ok": false,
+          "problems": [
+            "changes_when contradicts its own evidence. It switches to state-only display when step display 'costs the person's attention', yet the only measured source (arxiv-2602-15569) found that intermediate feedback reduced task load. The condition is not grounded in either idea's evidence: either ground it or use 'None known yet', perhaps adding a note that errors caught were never measured.",
+            "Tension inside the theme: the decision rests entirely on perceived speed, trust, UX and task load. review-surface/5 says speed, confidence and ratings may never be the reason to ship a review surface. If the attended-run display serves oversight, review-surface/4 is justified by exactly the measures review-surface/5 rules out. State which applies, or scope review-surface/4 to waiting and not to oversight.",
+            "The check's final Met clause ('when the person leaves, nothing beyond the alerts allowed by the message-delivery decision is pushed') tests harness-engineering/9's rule, not this decision's, and refers to it informally rather than by its exact question.",
+            "The four named states rest on one unmeasured vendor guideline (Linear AIG). The why says support is weak, but the default makes 'at least' these four mandatory."
+          ]
+        },
+        {
+          "id": "review-surface/5",
+          "ok": true,
+          "problems": [
+            "Minor: 'Re-score after each change to the surface' comes from remeasure-checker-on-change (verification/9) and not from the listed idea. It is acceptable because the default cross-references [decision: \"How do you know a check can be trusted?\"], but the listed idea alone does not support it.",
+            "Minor: the evidence on ratings (arxiv-2102-09692) shows the designs that cut overreliance most rated least favourably, which is an inverse relation, not ratings rising while accuracy stays flat. The principle's 'can rise' matches the idea statement, so this passes."
+          ]
+        },
+        {
+          "id": "move:show-machine-fix-to-who-acts (verification/8 -> review-surface/2)",
+          "ok": true,
+          "problems": [
+            "It really is about presentation (what each role is shown), so review-surface fits. The fit is with the theme, though, not specifically with layering (see review-surface/2). verification/8's check never tested the sentence, so the claim of 'no check change' holds. verification/8's ideas list must also drop the slug, and the draft mentions only the default sentence."
+          ]
+        },
+        {
+          "id": "harness-idea-home:mix-models-only-of-comparable-quality -> harness-engineering/6",
+          "ok": true,
+          "problems": [
+            "The home fits: harness-engineering/6 already holds the child idea alternate-comparable-models-per-step and governs the choice of compute method (parallel samples). The added rule 'otherwise sample the best model repeatedly' agrees with its default of one strong model. The idea's scope note must go with it (aggregation evidence is single-turn generation, not tool-using agents; switching rests on one coding benchmark), and harness-engineering/6's check should test the rule (for example: any mixed-model aggregation or switching cites a comparison against repeated samples of the best single model at matched cost). The cross-reference to same-model-swarms-fail-together in harness-engineering/7 is right, and verification/2's 'weaker added checker' condition should be cross-referenced too, since it is the same quality bound applied to checkers."
+          ]
+        }
+      ],
+      "conflicts": [
+        {
+          "a": "review-surface/2 (and review-surface/1)",
+          "b": "verification/2",
+          "scenario": "A person is the checker for an agent's change. Under review-surface/2 that person first sees the agent's own summary, with the maker's full trace one step away, and under review-surface/1 the agent's explanation may sit beside the output. verification/2 requires the checker to derive expectations from intent, not from the maker's code, trace or conclusions, and its GAP clause scores 'the checker gets only the maker's diff and the maker's explanation'. A review surface that complies with review-surface/2 therefore feeds the human checker the maker's conclusions first. One decision has to say whether a human reviewer counts as verification/2's checker and, if so, which layer comes first."
+        },
+        {
+          "a": "review-surface/5",
+          "b": "evaluation/8",
+          "scenario": "A team claims its new review surface improves oversight. review-surface/5 counts the claim as met when reviewers are scored on a labelled set of known right and wrong items, which is an offline test. evaluation/8 says oversight figures must come from sampled deployed sessions with model labels checked against human grades, 'not offline evals'. The same claim is met under one decision and a gap under the other. State that review-surface/5 governs accuracy on known verdicts while evaluation/8 governs oversight as observed in deployment, or let one take precedence."
+        },
+        {
+          "a": "review-surface/3",
+          "b": "verification/8",
+          "scenario": "An agent's large change is planned as slices. verification/8 requires reviewing the assembled change as a whole after its slices pass, and sends a person only the off-pattern items from a batch of similar changes. review-surface/3 breaks up back-to-back runs of similar or closely spaced items. Slices of one change, or the off-pattern items from one codemod batch, are similar and closely spaced, so review-surface/3's interleaving scatters across a session the items verification/8 wants seen together. review-surface/3 should exempt items that belong to one change or batch, or say which decision wins."
+        },
+        {
+          "a": "review-surface/3",
+          "b": "map/2",
+          "scenario": "review-surface/3 flags a long run of one reviewer's approvals for a second look, which adds review items. map/2 keeps the gated set small because approvers who are asked often stop reading, and re-sizes the gated set of high-risk reversible actions when approval volume changes. On a busy queue the second-look flags raise approval volume. Under map/2 that could shrink the gated set of high-risk reversible actions, an effect neither decision intends. review-surface/3 should say that second looks do not count toward the approval volume map/2 sizes against, or cap them."
+        }
+      ]
+    }
+  },
+  "workflowProgress": [
+    {
+      "type": "workflow_phase",
+      "index": 1,
+      "title": "Draft"
+    },
+    {
+      "type": "workflow_phase",
+      "index": 2,
+      "title": "Check"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 1,
+      "label": "draft",
+      "phaseIndex": 1,
+      "phaseTitle": "Draft",
+      "agentId": "af6756a11fafe85bf",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1795534720978,
+      "queuedAt": 1795534720971,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "Tool limits: only Read was available in this session (no Gr…",
+      "promptPreview": "TOOLS: use only Read, Grep and Glob. Never use Bash. Write no files.\nYou draft the decisions of a new eighth theme, \"review surface\", for a knowledge store about building agent products at /Users/jwang/second-brain. Do not edit files.\nThe owner added it on 2026-11-24: how agent work is presented to the person overseeing it — what a sign-off item shows first and one step deeper, what an approval pr…",
+      "promptFramed": true,
+      "lastProgressAt": 1795534871452,
+      "tokens": 131070,
+      "toolCalls": 36,
+      "durationMs": 150474,
+      "resultPreview": "{\"decisions\":[{\"id\":\"review-surface/1\",\"question\":\"What does a sign-off item or approval prompt show beside the agent's output?\",\"principle\":\"Beside agent output a person signs off on, show what makes checking it cheaper than trusting it, such as its sources, not just the agent's explanation.\",\"default\":\"Beside agent output a person signs off on, show what makes checking it cheaper than trusting i…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 2,
+      "label": "check",
+      "phaseIndex": 2,
+      "phaseTitle": "Check",
+      "agentId": "a7bdcde84695fa84c",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1795534871460,
+      "queuedAt": 1795534871454,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "TOOLS: use only Read, Grep and Glob. Never use Bash. Write no files.\nYou are an adversarial checker of new design decisions for a knowledge store about building agent products at /Users/jwang/second-brain. Do not edit files.\nRULES (owner-decided): a decision is ONE principle (one choice a team building an agent product makes, at most 30 words, followable outside this store) with rules under it (de…",
+      "promptFramed": true,
+      "lastProgressAt": 1795535009351,
+      "tokens": 131586,
+      "toolCalls": 23,
+      "durationMs": 137891,
+      "resultPreview": "{\"checks\":[{\"id\":\"review-surface/1\",\"ok\":false,\"problems\":[\"Scope overreach: the default and check extend the rule to approval prompts for actions ('This holds for an approval prompt as well as for finished work'; check opens 'five approval prompts' and accepts a 'state diff'). The idea (show-checkable-evidence-not-explanations) covers 'agent output a person must sign off on', and all three source…"
+    }
+  ],
+  "totalTokens": 262656,
+  "totalToolCalls": 59
+}
