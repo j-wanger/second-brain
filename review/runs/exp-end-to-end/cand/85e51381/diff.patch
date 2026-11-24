@@ -1,0 +1,488 @@
+diff --git a/README.md b/README.md
+index e6af4a8e..895a1c48 100644
+--- a/README.md
++++ b/README.md
+@@ -58,9 +58,16 @@ disagree, `npm run map:impact -- <file...>` prints a change's blast radius, and
+ `npm run map:search -- "<need>"` suggests five non-test precedent modules with purpose and ranking reasons,
+ then one hop of their callees (tests included). This local, dependency-free search uses whole headers,
+ paths and ledger artifact lines, without network or model calls; it adds to the planner's own list.
+-Nana-pi's wrapper adds literal bin/script launch links to the written map; the template stays unchanged.
++Nana-pi's wrapper adds exact anchored launch/path links under every mapped root to the written map,
++`--check` and `--impact`; the template stays unchanged. Launch-only callers carry `[launch/path]`.
++The map lists unresolved launch lines without basename guesses. Impact lists every test that holds
++or reaches an unresolved or repo-code launch as always-run blind reach; it selects nothing itself.
++Shell, pi and untraced programs require a reasoned `launchAlwaysRun` entry in `code-map.config.json`.
++Temporary-copy anchors stay unresolved. Other graph readers and the impact artifact block retain
++import-only links; the artifact block explains its `(no import path)` marks.
+ The search lives in `scripts/code-search.mjs`, with sealed trial settings in `scripts/code-search-config.mjs`;
+-`scripts/code-map-launch.mjs` adds the links. The ten fixed-base needs are a hypothesis, not a general quality guarantee.
++`scripts/code-map-launch.mjs` adds the links using sealed vocabulary in `scripts/code-map-launch-config.mjs`.
++The ten fixed-base needs are a hypothesis, not a general quality guarantee.
+ The command
+ `npm run readme:check` holds every README in `readme-check.config.json` to its claims. All
+ three are thin shims — `scripts/code-map.mjs`, `scripts/readme-check.mjs` and
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index f3dfe956..86c1ad3c 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -2463,6 +2463,17 @@ cover).
+ 
+ | ID | Requirement | Status | Evidence |
+ |---|---|---|---|
++| R-3149 | WHEN a launching module names a mapped module through a file-relative URL, an anchored directory constant, an imported directory constant or a launch-argument literal, nana-pi's map shall link it reciprocally under any root, but not through a temporary-directory anchor. | implemented | `packages/nana-pack/tests/code-map-launch.test.mjs::R-3149: anchors and exact launch literals link reciprocally without temporary-anchor guesses` |
++| R-3150 | WHEN a launching module holds a resolved module path, the map shall link it, judge helper launches at every local call-site binding, list failing binding lines, and add no path edge from a module that launches nothing. | implemented | `packages/nana-pack/tests/code-map-launch.test.mjs::R-3150: helper bindings resolve per site and non-launching references add no edge` |
++| R-3152 | WHEN a node launch does not resolve, the map shall list its line without guessing an edge, omit inline code with no import or require, and reject a stale unresolved list in map:check. | implemented | `packages/nana-pack/tests/code-map-launch.test.mjs::R-3152: unresolved sites are numbered without guessing and stale lists fail check` |
++| R-3153 | WHEN impact runs, nana-pi shall mark callers reached only through launch or path links and name every test holding or reaching an unresolved or repo-code launch through enriched callees. | implemented | `packages/nana-pack/tests/code-map-launch.test.mjs::R-3153: impact marks launch-only callers and reports enriched blind reach`, `packages/nana-pack/tests/code-map-launch.test.mjs::seal: launch impact labels` |
++| R-3154 | WHEN nana-pi prints its untraced-test count, a test linked only through a launch or path edge shall count as traced, without claiming process-only tests are unlinked. | implemented | `packages/nana-pack/tests/code-map-launch.test.mjs::R-3154: launch-only tests count as traced with one untraced of three`, `packages/nana-pack/tests/code-map-launch.test.mjs::seal: launch impact labels` |
++| R-3155 | WHEN a launch uses a sealed repo-code program or an untraced program, the map shall list it, reject a missing reasoned launchAlwaysRun declaration in map:check, and include holding or reaching tests in impact's blind-reach list. | implemented | `packages/nana-pack/tests/code-map-launch.test.mjs::R-3155: repo-code programs require reasoned declarations and remain in blind reach` |
++| R-3156 | WHEN the map is regenerated, each callee at 57167e92 shall remain or appear in the comparison test's named loss list with a reason. | implemented | `packages/nana-pack/tests/code-map-launch.test.mjs::R-3156: every fixed-base callee survives or has a named loss reason` |
++| R-3157 | The launch names shall be sealed at spawn, spawnSync, exec, execSync, execFile, execFileSync, fork, boundedSpawnSync and runHookProducer. | implemented | `packages/nana-pack/tests/code-map-launch.test.mjs::seal: R-3157 launch names` |
++| R-3158 | The path-preserving calls shall be sealed at fileURLToPath, url.fileURLToPath, realpathSync, fs.realpathSync, realpathSync.native, fs.realpathSync.native and realPath. | implemented | `packages/nana-pack/tests/code-map-launch.test.mjs::seal: R-3158 path-preserving calls` |
++| R-3159 | The repo-code programs shall be sealed at pi, PI_BIN, piBin, piPath, PI_PATH, bash, sh, cmd, cmd.exe, powershell, powershell.exe and pwsh. | implemented | `packages/nana-pack/tests/code-map-launch.test.mjs::seal: R-3159 repo-code programs` |
++| R-3160 | The inline-code flags shall be sealed at -e, -p, --eval, --print and --input-type. | implemented | `packages/nana-pack/tests/code-map-launch.test.mjs::seal: R-3160 inline-code flags` |
+ | R-3000 | WHEN a module starts a mapped repo bin or script by a literal path, nana-pi's written map shall include the launch in both caller and callee lists, reject stale launch links in map:check, and describe doctor work in planner vocabulary. | implemented | `packages/nana-pack/tests/code-search.test.mjs::R-3000: written launch links are reciprocal and stale links fail the map check` |
+ | R-3001 | WHEN `npm run map:search -- "<need>"` runs, the search shall rank the whole header, path and ledger artifact lines, print the top five non-test modules with path, purpose and ranking reasons, then their callees including tests. | implemented | `packages/nana-pack/tests/code-search.test.mjs::R-3001: search prints five non-tests with reasons then callees using headers paths and artifacts` |
+ | R-3002 | On the ten committed needs at their fixed base commits with each base's ledger, the printed top five plus callees shall contain a mean share of at least 0.75 of each lane's distinct `reused_code` plus `extended` answer paths; missing history fails naming its commit. | implemented | `packages/nana-pack/tests/code-search.test.mjs::R-3002: ten fixed-base needs meet the printed-output reuse floor without skipping missing history` |
+@@ -2480,11 +2491,11 @@ cover).
+ | R-864 | WHEN a module names an import whose keyword (from/import) sits on a line whose first non-blank characters are //, or are * with no */ anywhere on that line, the TypeScript code-map generator shall record no import edge for it. | retired | retired 2026-10-05 (map-test-links lane, astra r3, `docs/reviews/map-test-links-2026-10-05/astra-r3.md`): the guard this row named lost real imports — a generator method (`*load() { yield import(...) }`), a leading `*` multiplying an awaited import's property, and a `//` that opens a line only because a multi-line string or a backslash continuation put it there. Each is ordinary, valid JavaScript. Subtracted before landing; the four patterns match raw source again, as on `main`, with no filter in its place (see Open questions). Id never reused. |
+ | R-649 | WHEN `npm run req:rows` names a file, nana-pi's rows lister shall print ids marked by direct importing test files and then ids marked only by transitive importing test files; the output states that the list is neither complete nor exact and gives the live untested-row count; files with no marked test-file importer receive an unknown result rather than an empty list. | implemented | `packages/nana-pack/tests/requirement-rows.test.mjs::direct and transitive tiers contain the right marked rows and are disjoint`; `packages/nana-pack/tests/requirement-rows.test.mjs::each file output carries the incomplete and inexact label with the untested count`; `packages/nana-pack/tests/requirement-rows.test.mjs::files without marked test callers print unknown, including an unmapped file`; `packages/nana-pack/tests/requirement-rows.test.mjs::CLI reports a file with no marked test caller as unknown` (mutations: direct-only red; label removal red; empty unknown red) |
+ | R-1271 | WHEN a measurement completes, the runtime data shall credit each test file with the tracked files its process and its node child processes executed, a child started with an environment that lacks the coverage variable included, and record the test file's PASS, FAIL or SKIP label and seconds. | implemented | `packages/nana-pack/tests/runtime-map.test.mjs::R-1271: a fixture measurement credits each test file with the tracked files it ran, a node child's files included when the child's environment lacks the coverage variable, with the file's label and seconds, and credits no untracked file` |
+-| R-1272 | WHEN runtime data exists, the impact command shall print the code-map generator's output byte for byte, then the artifact block, then, under each named file, the measured test files that executed it longest first with their seconds and any non-PASS label, a zero line for a file no measured test ran, and a closing line that says what is not counted. | implemented | `packages/nana-pack/tests/runtime-map.test.mjs::R-1272: with runtime data, impact prints the generator's output byte for byte, then the artifact block, then the measured test files that ran each named file longest first with seconds and a FAIL label, a zero line for a file no test ran, and the not-counted closing line` |
++| R-1272 | WHEN runtime data exists, the impact command shall print the shim's launch-aware impact block in the generator's format with launch-reached callers marked and the blind-reach line, then the artifact block, then, under each named file, the measured test files that executed it longest first with their seconds and any non-PASS label, a zero line for a file no measured test ran, and a closing line that says what is not counted. | implemented | `packages/nana-pack/tests/runtime-map.test.mjs::R-1272: with runtime data, impact prints the launch-aware shim block, then artifacts, then measured tests longest first with seconds and FAIL labels, a zero line and the not-counted closing line` |
+ | R-1273 | IF no runtime data exists, THEN the impact command shall print one note naming `npm run map:measure` after the generator's output and artifact block and exit with the generator's exit code. | implemented | `packages/nana-pack/tests/runtime-map.test.mjs::R-1273: with no runtime data, impact prints one note naming npm run map:measure after the generator's output and artifact block and exits with the generator's code` |
+ | R-2820 | WHEN the impact command names a file, by any argument the generator resolves to a mapped or existing path (relative, `./`, absolute, or written with the platform's own separator), that a live `Artifact:` line lists as a writer, the artifact block shall print, under a heading naming the file by the same repository-relative forward-slash path the generator prints and the number of distinct artifact IDs on its `writes` and `reads` lines, one `writes` line per such artifact naming its ID, name, maker feature and run, followed by one `read by:` line listing every reader path other features' `Reads:` lines name for it, each once with the features that name it, never the named file itself, each reader outside the file's import radius marked `(no import path)`, or `—` when it has none. | implemented | `packages/nana-pack/tests/runtime-map.test.mjs::R-2820: impact lists each artifact a named file writes with every recorded reader and marks readers outside its import radius` |
+ | R-2821 | WHEN the impact command names a file that a `Reads:` line lists, the artifact block shall print one `reads` line listing those artifact IDs once each in ID order, leaving out any ID the file also writes, each marked `*` when none of the artifact's recorded writers is inside the file's import radius (so a `manual` artifact is always marked), and an ID with no live entry, unknown or retired, shown as `A-nnn (no live entry)` with no star. | implemented | `packages/nana-pack/tests/runtime-map.test.mjs::R-2821: impact lists each artifact a named file reads, stars those whose writer is outside its import radius and marks IDs with no live entry` |
+-| R-2822 | WHEN the impact command runs, it shall print the code-map generator's output byte for byte, then the artifact block, then the runtime block, and in this checkout no `artifact note:` line; the artifact block ends with exactly one closing note saying it shows only `Artifact:` writer lists and other features' `Reads:` lines, and leaves out readers in the maker's own feature, deliverable `Read by:` lines, hand-run makers and a file that is itself an artifact's location; a named file on no `Artifact:` writer list and no `Reads:` line receives `artifacts: no Artifact writer list or Reads line names <file>`. | implemented | `packages/nana-pack/tests/runtime-map.test.mjs::R-2822: impact prints the generator output, then the artifact block with its closing note, then the runtime block` |
++| R-2822 | WHEN the impact command runs, it shall print the shim's launch-aware impact block in the generator's format with launch-reached callers marked and the blind-reach line, then the artifact block, then the runtime block, and in this checkout no `artifact note:` line; the artifact block ends with exactly one closing note saying it shows only `Artifact:` writer lists and other features' `Reads:` lines, and leaves out readers in the maker's own feature, deliverable `Read by:` lines, hand-run makers and a file that is itself an artifact's location; a named file on no `Artifact:` writer list and no `Reads:` line receives `artifacts: no Artifact writer list or Reads line names <file>`. | implemented | `packages/nana-pack/tests/runtime-map.test.mjs::R-2822: impact prints the launch-aware shim block, then the artifact block with its closing note, then the runtime block` |
+ | R-2823 | IF reading `REQUIREMENTS.md` under the repository root throws, or `ledgerReadProblem` names a problem with its text, or the parse modules cannot load, THEN the impact command shall print one `artifact note:` line naming the reason in place of the artifact block, keep the generator's output and exit code, and still print the runtime block. | implemented | `packages/nana-pack/tests/runtime-map.test.mjs::R-2823: an unreadable or unusable ledger or an unloadable parse gives one artifact note and keeps the impact output and exit code` |
+ | R-1274 | WHEN git tracks a file the runtime data does not hold, the data holds a file git no longer tracks, or a tracked file's content differs from its recorded hash, the impact command shall mark the whole runtime section stale, a section with no measured test included. | retired | retired 2026-10-22: R-2534 replaces whole-section staleness with per-test staleness. |
+ | R-1275 | IF the suite exits without a completion record, or with one whose file count differs from the records read, THEN the measure command shall leave any earlier runtime data unchanged and exit non-zero. | implemented | `packages/nana-pack/tests/runtime-map.test.mjs::R-1275: a run with no completion record, or with a count that differs from the records read, leaves the earlier runtime data byte for byte unchanged and exits non-zero` |
+diff --git a/code-map.config.json b/code-map.config.json
+index fe968241..4f1e5cc3 100644
+--- a/code-map.config.json
++++ b/code-map.config.json
+@@ -42,6 +42,65 @@
+     "**/fixtures",
+     "**/*.e2e.mjs"
+   ],
++  "launchAlwaysRun": [
++    { "path": "apps/bench/lib/catch-judge.mjs", "reason": "Injected pi executable; judge may run repository code." },
++    { "path": "apps/bench/lib/checkers.mjs", "reason": "Checker command comes from study configuration." },
++    { "path": "apps/bench/run.mjs", "reason": "Pi and configured checker programs may run repository code." },
++    { "path": "apps/desk/apps.mjs", "reason": "App command comes from app configuration." },
++    { "path": "apps/desk/pi-session.mjs", "reason": "Shell lookup can execute shell startup code." },
++    { "path": "apps/desk/server.mjs", "reason": "App, opener and executable lookup programs are dynamic." },
++    { "path": "apps/desk/test/pi-rpc-contract.test.mjs", "reason": "Pi executable comes from the runtime resolver." },
++    { "path": "packages/nana-pack/bin/nana-land.mjs", "reason": "Injected git command runner has caller-bound programs." },
++    { "path": "packages/nana-pack/bin/pi-watchdog.mjs", "reason": "Shell command text and chosen pi executable do not trace." },
++    { "path": "packages/nana-pack/bin/review-ledger.mjs", "reason": "Review command program comes from command arguments." },
++    { "path": "packages/nana-pack/extensions/nana-notify.ts", "reason": "PowerShell notification may run repository code." },
++    { "path": "packages/nana-pack/lib/gh-runner-async.mjs", "reason": "Injected executable is resolved at its callers." },
++    { "path": "packages/nana-pack/lib/gh-runner.mjs", "reason": "Injected executable is resolved at its callers." },
++    { "path": "packages/nana-pack/lib/mutation-runner.mjs", "reason": "Mutation commands run under a shell." },
++    { "path": "packages/nana-pack/lib/process-tree.mjs", "reason": "Injected process-listing program is not a fixed literal." },
++    { "path": "packages/nana-pack/lib/tree-kill-scan.mjs", "reason": "Injected git executable does not trace." },
++    { "path": "packages/nana-pack/tests/adoption-reader.test.mjs", "reason": "Pi loads extensions from a fixture manifest." },
++    { "path": "packages/nana-pack/tests/build-records.test.mjs", "reason": "Shell sources the seat guide without a path launch." },
++    { "path": "packages/nana-pack/tests/ci-records.test.mjs", "reason": "Fixture command runner accepts a program parameter." },
++    { "path": "packages/nana-pack/tests/gate-rm-outside.test.mjs", "reason": "Shell executable comes from a fixture resolver." },
++    { "path": "packages/nana-pack/tests/land.test.mjs", "reason": "Fixture command runner accepts a program parameter." },
++    { "path": "packages/nana-pack/tests/mutation-runner.test.mjs", "reason": "Mutation fixture commands run under a shell." },
++    { "path": "packages/nana-pack/tests/pack-config-utf16.test.mjs", "reason": "Pi executable is resolved at runtime." },
++    { "path": "packages/nana-pack/tests/path-spelling.test.mjs", "reason": "Shell sources generated path-spelling commands." },
++    { "path": "packages/nana-pack/tests/pi-install.mjs", "reason": "Pi can load repository extensions and manifest folders." },
++    { "path": "packages/nana-pack/tests/post-edit-utf8.test.mjs", "reason": "Pi executable comes from its installed package." },
++    { "path": "packages/nana-pack/tests/pwsh-oracle.mjs", "reason": "PowerShell program is selected by runtime discovery." },
++    { "path": "packages/nana-pack/tests/requirements-deliverables.test.mjs", "reason": "Fixture command runner accepts a program parameter." },
++    { "path": "packages/nana-pack/tests/requirements-lift.test.mjs", "reason": "Shell invokes the requirements skill fixture." },
++    { "path": "packages/nana-pack/tests/slow-sampler.mjs", "reason": "Sampling command runs under a shell." },
++    { "path": "packages/nana-pack/tests/templates-render.test.mjs", "reason": "Shell and dynamically selected template toolchain programs." },
++    { "path": "packages/nana-pack/tests/win-command.test.mjs", "reason": "Command builder supplies native executable spellings." },
++    { "path": "packages/nana-pack/tests/win32-launch.test.mjs", "reason": "Shell starts the Windows launch fixture." },
++    { "path": "packages/nana-pack/tests/worker-claude.test.mjs", "reason": "Shell sources the seat guide fixture." },
++    { "path": "packages/nana-setup/claude/hooks/nana-adoption.mjs", "reason": "Producer wrapper takes an object whose CLI does not trace." },
++    { "path": "packages/nana-setup/claude/hooks/nana-objective.mjs", "reason": "Producer wrapper takes an object whose CLI does not trace." },
++    { "path": "packages/nana-setup/lib/bounded-spawn-child.mjs", "reason": "Relay program arrives in the request payload." },
++    { "path": "packages/nana-setup/lib/doctor.mjs", "reason": "PowerShell executable comes from native lookup." },
++    { "path": "packages/nana-setup/lib/install-check.mjs", "reason": "Executable comes from the rehearsal command configuration." },
++    { "path": "packages/nana-setup/lib/npm-root.mjs", "reason": "Resolved npm executable depends on runtime installation." },
++    { "path": "packages/nana-setup/lib/readme-rehearsal.mjs", "reason": "Rehearsal command has a dynamic program." },
++    { "path": "packages/nana-setup/lib/steps.mjs", "reason": "Pi executable comes from the installer runtime resolver." },
++    { "path": "packages/nana-setup/tests/checkout-spelling.test.mjs", "reason": "Shell tests checkout spellings." },
++    { "path": "packages/nana-setup/tests/doctor-runtime.test.mjs", "reason": "Shell verifies the doctor runtime fixture." },
++    { "path": "packages/nana-setup/tests/hook-deadlines.test.mjs", "reason": "Injected producer configuration has an object-shaped CLI." },
++    { "path": "packages/nana-setup/tests/hook-producers.test.mjs", "reason": "Producer fixtures supply object-shaped CLI configurations." },
++    { "path": "packages/nana-setup/tests/hooks-win32-exec.test.mjs", "reason": "Installed settings select a native shell executable." },
++    { "path": "packages/nana-setup/tests/install-check.test.mjs", "reason": "Injected child-process stubs take dynamic command parameters." },
++    { "path": "packages/nana-setup/tests/install.test.mjs", "reason": "Pi and injected fixture command programs do not trace." },
++    { "path": "packages/nana-setup/tests/pi-registration.test.mjs", "reason": "Pi executable is chosen from the fixture installation." },
++    { "path": "packages/nana-setup/tests/settings-lock.test.mjs", "reason": "Native shell program and fixture launch helpers are dynamic." },
++    { "path": "packages/nana-setup/tests/stale-copies.test.mjs", "reason": "Producer fixture passes an object-shaped CLI configuration." },
++    { "path": "packages/nana-setup/tests/win-shims.test.mjs", "reason": "Shell resolver and native command paths do not trace." },
++    { "path": "packages/nana-setup/tests/win32-degrade.test.mjs", "reason": "Native shell executable comes from an environment-derived path." },
++    { "path": "scripts/runtime-measure.mjs", "reason": "Measurement starts a caller-provided suite program." },
++    { "path": "scripts/template-acceptance.mjs", "reason": "Shell evaluates the rendered template toolchain." },
++    { "path": "scripts/test-locked.mjs", "reason": "Locked suite program comes from the command boundary." }
++  ],
+   "packages": [{ "id": "nana-pi", "prefix": "" }],
+   "layers": [
+     {
+diff --git a/docs/code-map.md b/docs/code-map.md
+index 7db4993d..01f681f0 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -1,15 +1,16 @@
+ # Code map
+ 
+-Nana-pi adds literal bin/script launch links to callers and callees below; launch edges
+-are not imports and do not follow import layer rules. `--impact` retains the template's
+-import-only graph; `map:search` reads this launch-enriched map.
++Nana-pi adds exact anchored launch/path links to callers and callees below; launch edges
++are not imports and do not follow import layer rules. `--impact` walks these links and
++reports blind reach; `map:search` reads this enriched map. Other graph readers and the
++impact artifact block retain the import-only graph.
+ 
+ Generated — do not edit. `npm run map` rewrites it from the import graph and the
+ contract header at the top of each module; `npm run map:check` fails when this file
+ and the code disagree (G-009, G-010). `npm run map:impact <file...>` prints a
+ change's transitive callers and callees (G-011).
+ 
+-Covers `scripts`, `apps/desk`, `apps/bench`, `apps/hive`, `packages/nana-pack/lib`, `packages/nana-pack/bin`, `packages/nana-pack/extensions`, `packages/nana-knowledge/lib`, `packages/nana-knowledge/bin`, `packages/nana-knowledge/extensions`, `packages/nana-stage/lib`, `packages/nana-stage/extensions`, `packages/nana-setup/lib`, `packages/nana-setup/bin`, `packages/nana-setup/claude/hooks`, `packages/nana-pack/tests`, `packages/nana-knowledge/tests`, `packages/nana-stage/tests`, `packages/nana-setup/tests`, `apps/desk/test`, `apps/bench/test` — 494 modules, as declared in
++Covers `scripts`, `apps/desk`, `apps/bench`, `apps/hive`, `packages/nana-pack/lib`, `packages/nana-pack/bin`, `packages/nana-pack/extensions`, `packages/nana-knowledge/lib`, `packages/nana-knowledge/bin`, `packages/nana-knowledge/extensions`, `packages/nana-stage/lib`, `packages/nana-stage/extensions`, `packages/nana-setup/lib`, `packages/nana-setup/bin`, `packages/nana-setup/claude/hooks`, `packages/nana-pack/tests`, `packages/nana-knowledge/tests`, `packages/nana-stage/tests`, `packages/nana-setup/tests`, `apps/desk/test`, `apps/bench/test` — 497 modules, as declared in
+ `code-map.config.json`.
+ 
+ **Layer direction** (G-007): a module may import from its own layer or the one
+@@ -43,7 +44,7 @@ The desk, the bench and this repo's own scripts — the entry points. They may i
+ - **outputs** — under CATCH_OUT: rows.jsonl, skipped.jsonl, reports.json, per-pass label-*.jsonl and match-*.jsonl caches, kappa-pairs.json, results.json, table.md; progress and claims JSON on stdout
+ - **effects** — disk (reads the corpus, writes and appends the ledger files), process (spawns the judge CLI, exits non-zero), network (judge model calls made by that child)
+ - **errors** — exit 2 on an unknown subcommand; exit 1 on any judge failure or a missing label (fail-closed); build writes the refusal instead of table.md when kappa(top-level class) < 0.6
+-- **callers** — —
++- **callers** — `apps/bench/test/catch-ledger.test.mjs`
+ - **callees** — `apps/bench/lib/catch-extract.mjs`, `apps/bench/lib/catch-judge.mjs`, `apps/bench/lib/catch-stats.mjs`
+ 
+ ### `apps/bench/ext/bench-nested-usage.ts`
+@@ -81,6 +82,7 @@ The desk, the bench and this repo's own scripts — the entry points. They may i
+ - **errors** — throws Error on judge unavailable, non-zero exit, non-JSON output, missing structured output, or a model other than the one requested; validateLabels throws on a bad or incomplete label set
+ - **callers** — `apps/bench/catch-ledger.mjs`, `apps/bench/test/catch-ledger.test.mjs`
+ - **callees** — —
++- **repo-code launches** — line 118: spawn
+ 
+ ### `apps/bench/lib/catch-stats.mjs`
+ 
+@@ -99,13 +101,14 @@ The desk, the bench and this repo's own scripts — the entry points. They may i
+ - **outputs** — exports stripComments/extractJson/hashTree/globMatch/fetchKey/selectSignedVerdict/judgeVerdict/runCheck/liveKeyOf/CHECKER_TYPES; runCheck returns {pass, detail, graderError?} and never throws
+ - **effects** — disk (reads the workspace, writes the nonce fd file it unlinks before spawning), process (spawnSync of the command under test and of the trusted evaluator)
+ - **errors** — none thrown — an oracle failure is reported as {graderError: true} so an infrastructure fault is never recorded as a wrong answer
+-- **callers** — `apps/bench/run.mjs`, `apps/bench/test/checkers.test.mjs`, `apps/bench/test/evaluator-hardening.test.mjs`, `apps/bench/test/study-tasks.test.mjs`, `scripts/deliverables.mjs`, `scripts/product-report.mjs`
+-- **callees** — `apps/bench/lib/fixture.mjs`
++- **callers** — `apps/bench/run.mjs`, `apps/bench/test/checkers.test.mjs`, `apps/bench/test/evaluator-hardening.test.mjs`, `apps/bench/test/study-tasks.test.mjs`, `packages/nana-pack/tests/requirements-regroup.test.mjs`, `scripts/deliverables.mjs`, `scripts/product-report.mjs`
++- **callees** — `apps/bench/lib/eval-module.mjs`, `apps/bench/lib/fixture.mjs`
++- **repo-code launches** — line 63: spawnSync; binding line 104; binding line 274; binding line 294; binding line 415
+ 
+ ### `apps/bench/lib/eval-module.mjs`
+ 
+ - **exempt** — content-pinned by study tool-profiles-2026-09-08 (pinnedSha trusted-evaluator)
+-- **callers** — —
++- **callers** — `apps/bench/lib/checkers.mjs`
+ - **callees** — —
+ 
+ ### `apps/bench/lib/fixture.mjs`
+@@ -115,7 +118,7 @@ The desk, the bench and this repo's own scripts — the entry points. They may i
+ - **outputs** — exports listFiles/hashDir/verifyFixture/materialize/applyMutations/copyAssets/unifiedDiff/lineDiff; writes the materialized fixture tree and prints the manifest sha as a CLI
+ - **effects** — disk (reads the source tree, copies and mutates the destination tree)
+ - **errors** — verifyFixture rejects on a manifest sha mismatch naming the drifted file; CLI exit 1 on a failed command and exit 2 on a bad invocation
+-- **callers** — `apps/bench/lib/checkers.mjs`, `apps/bench/run.mjs`, `apps/bench/test/orchestration-paths.test.mjs`, `apps/bench/test/study-tasks.test.mjs`
++- **callers** — `apps/bench/lib/checkers.mjs`, `apps/bench/run.mjs`, `apps/bench/test/orchestration-paths.test.mjs`, `apps/bench/test/study-tasks.test.mjs`, `packages/nana-pack/tests/requirements-regroup.test.mjs`
+ - **callees** — —
+ 
+ ### `apps/bench/lib/nested.mjs`
+@@ -131,7 +134,7 @@ The desk, the bench and this repo's own scripts — the entry points. They may i
+ - **outputs** — exports PI_PACKAGE/PI_AI_PACKAGE/PI_MIN_VERSION/REQUIRED_PI_AI/REQUIRED_PI/compareVersions/piRootCandidates/loadPiExports/createPricer; returns {calculateCost, Usage-shaped helpers} and a pricer closure
+ - **effects** — disk (reads package.json while resolving, dynamic-imports the pi packages)
+ - **errors** — throws Error when pi cannot be resolved, is older than PI_MIN_VERSION, or is missing a required root export
+-- **callers** — `apps/bench/run.mjs`, `apps/bench/test/usage.test.mjs`
++- **callers** — `apps/bench/run.mjs`, `apps/bench/test/usage.test.mjs`, `packages/nana-pack/tests/agent-dir-parity.test.mjs`
+ - **callees** — `packages/nana-setup/lib/pi-pin.mjs`
+ 
+ ### `apps/bench/lib/plan.mjs`
+@@ -173,6 +176,7 @@ The desk, the bench and this repo's own scripts — the entry points. They may i
+ - **errors** — exit 1 on a bad invocation or a study that fails to load; a run failure is recorded as data (state fail | harness | grader) rather than thrown; the plan stops on the cumulative budget, on 3 consecutive systemic failures, on a child that did not die cleanly, or — once that run's record is on disk — on a graded run whose evidence could not be written
+ - **callers** — `apps/bench/test/integration.test.mjs`, `apps/bench/test/ops.test.mjs`, `apps/bench/test/orchestration-paths.test.mjs`, `apps/bench/test/plan.test.mjs`, `apps/bench/test/study-tasks.test.mjs`, `apps/bench/test/timeout.test.mjs`
+ - **callees** — `apps/bench/lib/agentdir.mjs`, `apps/bench/lib/checkers.mjs`, `apps/bench/lib/fixture.mjs`, `apps/bench/lib/pi-exports.mjs`, `apps/bench/lib/plan.mjs`, `apps/bench/lib/profiles.mjs`, `apps/bench/lib/usage.mjs`, `packages/nana-pack/lib/process-tree.mjs`
++- **repo-code launches** — line 141: spawn · line 659: spawn
+ 
+ ### `apps/bench/test/agentdir.test.mjs`
+ 
+@@ -212,7 +216,8 @@ The desk, the bench and this repo's own scripts — the entry points. They may i
+ - **effects** — disk (temp dirs, ledger files, reads the review corpus), process (runs the stub judge scripts through node)
+ - **errors** — a failed check prints FAIL with the observed value and the run exits 1; an unexpected throw propagates and fails the run
+ - **callers** — —
+-- **callees** — `apps/bench/lib/catch-extract.mjs`, `apps/bench/lib/catch-judge.mjs`, `apps/bench/lib/catch-stats.mjs`, `apps/bench/test/tmp-dir.mjs`
++- **callees** — `apps/bench/catch-ledger.mjs`, `apps/bench/lib/catch-extract.mjs`, `apps/bench/lib/catch-judge.mjs`, `apps/bench/lib/catch-stats.mjs`, `apps/bench/test/tmp-dir.mjs`, `packages/nana-pack/lib/config.ts`, `packages/nana-pack/lib/objective.ts`
++- **unresolved launches** — line 241: spawnSync
+ 
+ ### `apps/bench/test/checkers.test.mjs`
+ 
+@@ -291,7 +296,7 @@ The desk, the bench and this repo's own scripts — the entry points. They may i
+ - **outputs** — PASS/FAIL lines per check on stdout, and exit 1 when any check fails
+ - **effects** — disk (temp materialized workspaces; reads the study and fixture)
+ - **errors** — a failed check prints FAIL with the observed value and the run exits 1; an unexpected throw propagates and fails the run
+-- **callers** — —
++- **callers** — `packages/nana-pack/tests/test-runner-parallel.test.mjs`, `packages/nana-pack/tests/test-runner.test.mjs`, `scripts/test.mjs`
+ - **callees** — `apps/bench/lib/checkers.mjs`, `apps/bench/lib/fixture.mjs`, `apps/bench/run.mjs`
+ 
+ ### `apps/bench/test/timeout.test.mjs`
+@@ -333,6 +338,7 @@ The desk, the bench and this repo's own scripts — the entry points. They may i
+ - **errors** — per-route JSON {error} at 400/403/404/409; a malformed manifest is skipped with a logged reason instead of throwing; a prompt is refused while the manifest's tools are not `ready`; a data command that fails, exceeds DESK_DATA_OUTPUT_CAP or times out is relayed as an error
+ - **callers** — `apps/desk/server.mjs`
+ - **callees** — `packages/nana-stage/lib/sign.mjs`
++- **repo-code launches** — line 235: spawn; binding line 365
+ 
+ ### `apps/desk/changes.mjs`
+ 
+@@ -353,6 +359,7 @@ The desk, the bench and this repo's own scripts — the entry points. They may i
+ - **errors** — throws Error when no pi binary is found, when its package root cannot be resolved, when the version is below PI_MIN_VERSION, or when the imported install's version differs from the binary's
+ - **callers** — `apps/desk/server.mjs`, `apps/desk/test/app-listener.test.mjs`, `apps/desk/test/buffer-caps.test.mjs`, `apps/desk/test/changes-endpoint.test.mjs`, `apps/desk/test/crash-paths.test.mjs`, `apps/desk/test/pi-087-entries.test.mjs`, `apps/desk/test/pi-resolution.test.mjs`, `apps/desk/test/pi-rpc-contract.test.mjs`, `apps/desk/test/pi-session-parity.test.mjs`, `apps/desk/test/prompt-detach.test.mjs`, `apps/desk/test/spawn-and-persist.test.mjs`, `apps/desk/test/stage-key-persistence.test.mjs`, `apps/desk/test/teardown-invariants.test.mjs`, `apps/desk/test/usage-line.test.mjs`, `packages/nana-pack/tests/agent-dir-parity.test.mjs`
+ - **callees** — —
++- **repo-code launches** — line 171: execFileSync; binding line 180
+ 
+ ### `apps/desk/public/app.js`
+ 
+@@ -361,7 +368,7 @@ The desk, the bench and this repo's own scripts — the entry points. They may i
+ - **outputs** — renders the whole page and its dialogs; POSTs prompts, steers, bash, aborts, spawns, renames, title derivation, settings/mcp/nana-pack/agents/context-file writes and session exports; persists view preferences to localStorage
+ - **effects** — network (fetch and EventSource against the desk origin), disk (browser localStorage only)
+ - **errors** — none thrown to the host — a failed request surfaces as a toast or an inline error, and a response for a stage the user has left is dropped without painting
+-- **callers** — —
++- **callers** — `apps/desk/test/spawn-and-persist.test.mjs`
+ - **callees** — `apps/desk/public/changes.js`, `apps/desk/public/desk-client.mjs`, `apps/desk/public/md.js`
+ 
+ ### `apps/desk/public/changes.js`
+@@ -401,7 +408,7 @@ The desk, the bench and this repo's own scripts — the entry points. They may i
+ - **outputs** — renders the stage blocks, the turns drawer and the gate bar; exports compose(text, {send}) and publishes window.stage for the app page; POSTs prompts, ui-responses and aborts to its listener; persists the drawer state to localStorage
+ - **effects** — network (fetch and EventSource against the app's own loopback origin), disk (browser localStorage only)
+ - **errors** — none thrown — a failed request, a rejected prompt, an extension_error or a session exit surfaces as an error toast and clears the open gates, and a reconnect (a second desk_hello) triggers a full replay instead of a partial paint
+-- **callers** — —
++- **callers** — `packages/nana-pack/tests/identity-scan.test.mjs`
+ - **callees** — —
+ 
+ ### `apps/desk/server.mjs`
+@@ -411,8 +418,9 @@ The desk, the bench and this repo's own scripts — the entry points. They may i
+ - **outputs** — JSON responses and the per-session SSE stream (desk_hello then live RPC events); usage lines to stdout; spawned `pi --mode rpc` children and relayed RPC; writes session_info entries, settings.json, mcp.json, nana-pack.json, agents definitions and context files (each after a .bak copy); session HTML export; the startup URL on stdout
+ - **effects** — disk (session and config reads and writes), process (spawns pi, git, the native folder picker and headless title derivation; exits on signals), network (binds 127.0.0.1 only; the model calls its pi children make)
+ - **errors** — per-route JSON {error} at 400 (bad body or argument), 403 (Host/Origin rejection — a request must address the desk by a loopback name), 404 (unknown session, or a path resolving outside the sessions dir), 409 (refusals and lifecycle conflicts: a write through or below a symlink, a non-session file, a session file another process is writing, a dialog that is not open, a session that is not running), 500 (child or filesystem failure); exit 1 when the desk cannot start (pi unresolvable, port taken), exit 0 after draining children on SIGINT/SIGTERM
+-- **callers** — —
+-- **callees** — `apps/desk/apps.mjs`, `apps/desk/changes.mjs`, `apps/desk/pi-session.mjs`, `apps/desk/stage-keys.mjs`, `packages/nana-pack/lib/agent-dir.mjs`
++- **callers** — `apps/desk/test/app-listener.test.mjs`, `apps/desk/test/buffer-caps.test.mjs`, `apps/desk/test/changes-endpoint.test.mjs`, `apps/desk/test/crash-paths.test.mjs`, `apps/desk/test/host-rule.test.mjs`, `apps/desk/test/origin-rule.test.mjs`, `apps/desk/test/pi-087-entries.test.mjs`, `apps/desk/test/pi-session-parity.test.mjs`, `apps/desk/test/prompt-detach.test.mjs`, `apps/desk/test/spawn-and-persist.test.mjs`, `apps/desk/test/stage-key-persistence.test.mjs`, `apps/desk/test/teardown-invariants.test.mjs`, `apps/desk/test/usage-line.test.mjs`, `packages/nana-pack/lib/tree-kill-scan.mjs`, `packages/nana-pack/tests/agent-dir-parity.test.mjs`, `packages/nana-pack/tests/code-map.test.mjs`, `packages/nana-pack/tests/process-tree.test.mjs`, `packages/nana-setup/lib/doctor.mjs`, `packages/nana-setup/lib/steps.mjs`, `packages/nana-setup/lib/uninstall.mjs`, `packages/nana-setup/tests/checkout-converge.test.mjs`, `packages/nana-setup/tests/checkout-spelling.test.mjs`, `packages/nana-setup/tests/copy-record.test.mjs`, `packages/nana-setup/tests/desk-service.test.mjs`
++- **callees** — `apps/desk/apps.mjs`, `apps/desk/changes.mjs`, `apps/desk/pi-session.mjs`, `apps/desk/stage-keys.mjs`, `packages/nana-pack/lib/agent-dir.mjs`, `packages/nana-stage/lib/blocks.mjs`
++- **repo-code launches** — line 485: spawn · line 487: spawn · line 1615: exec; binding line 1635 · line 1616: execFile; binding line 1635 · line 1830: execFile
+ 
+ ### `apps/desk/stage-keys.mjs`
+ 
+@@ -432,7 +440,7 @@ The desk, the bench and this repo's own scripts — the entry points. They may i
+ - **effects** — disk (temp HOME, apps dir and manifests), network (HTTP to the desk and app ports it binds), process (spawns the desk and the stub pi)
+ - **errors** — a failed check prints FAIL with the observed value and the run exits 1; an unexpected throw propagates and fails the run
+ - **callers** — —
+-- **callees** — `apps/desk/pi-session.mjs`, `apps/desk/test/tmp-dir.mjs`, `packages/nana-stage/lib/blocks.mjs`
++- **callees** — `apps/desk/pi-session.mjs`, `apps/desk/server.mjs`, `apps/desk/test/tmp-dir.mjs`, `packages/nana-stage/lib/blocks.mjs`, `packages/nana-stage/lib/sign.mjs`
+ 
+ ### `apps/desk/test/buffer-caps.test.mjs`
+ 
+@@ -442,7 +450,7 @@ The desk, the bench and this repo's own scripts — the entry points. They may i
+ - **effects** — disk (temp HOME and apps dir), network (HTTP and SSE against the desk it binds), process (spawns the desk and the stub pi)
+ - **errors** — a failed check prints FAIL with the observed value and the run exits 1; an unexpected throw propagates and fails the run
+ - **callers** — —
+-- **callees** — `apps/desk/pi-session.mjs`, `apps/desk/test/tmp-dir.mjs`
++- **callees** — `apps/desk/pi-session.mjs`, `apps/desk/server.mjs`, `apps/desk/test/tmp-dir.mjs`
+ 
+ ### `apps/desk/test/changes-endpoint.test.mjs`
+ 
+@@ -452,7 +460,7 @@ The desk, the bench and this repo's own scripts — the entry points. They may i
+ - **effects** — disk (temp HOME, git repositories and work trees), network (HTTP to the desk it binds), process (spawns the desk, the stub pi and git)
+ - **errors** — a failed check prints FAIL with the observed value and the run exits 1; an unexpected throw propagates and fails the run
+ - **callers** — —
+-- **callees** — `apps/desk/changes.mjs`, `apps/desk/pi-session.mjs`, `apps/desk/test/tmp-dir.mjs`
++- **callees** — `apps/desk/changes.mjs`, `apps/desk/pi-session.mjs`, `apps/desk/server.mjs`, `apps/desk/test/tmp-dir.mjs`
+ 
+ ### `apps/desk/test/crash-paths.test.mjs`
+ 
+@@ -462,7 +470,7 @@ The desk, the bench and this repo's own scripts — the entry points. They may i
+ - **effects** — disk (temp HOME, apps dir and manifests), network (HTTP to the desk and app ports it binds), process (spawns the desk and the stub pi)
+ - **errors** — a failed check prints FAIL with the observed value and the run exits 1; an unexpected throw propagates and fails the run
+ - **callers** — —
+-- **callees** — `apps/desk/pi-session.mjs`, `apps/desk/test/tmp-dir.mjs`
++- **callees** — `apps/desk/pi-session.mjs`, `apps/desk/server.mjs`, `apps/desk/test/tmp-dir.mjs`
+ 
+ ### `apps/desk/test/host-rule.test.mjs`
+ 
+@@ -472,7 +480,7 @@ The desk, the bench and this repo's own scripts — the entry points. They may i
+ - **effects** — disk (a temp HOME and apps dir), network (raw loopback sockets to the desk it binds), process (spawns the desk; no pi child is ever spawned)
+ - **errors** — a failed check prints FAIL with the observed value and the run exits 1; an unexpected throw propagates and fails the run
+ - **callers** — —
+-- **callees** — `apps/desk/test/tmp-dir.mjs`
++- **callees** — `apps/desk/server.mjs`, `apps/desk/test/tmp-dir.mjs`
+ 
+ ### `apps/desk/test/knowledge-home-isolation.test.mjs`
+ 
+@@ -502,7 +510,7 @@ The desk, the bench and this repo's own scripts — the entry points. They may i
+ - **effects** — network (HTTP to the desk it binds), process (spawns the desk; no pi child is ever spawned)
+ - **errors** — a failed check prints FAIL with the observed value and the run exits 1; an unexpected throw propagates and fails the run
+ - **callers** — —
+-- **callees** — —
++- **callees** — `apps/desk/server.mjs`
+ 
+ ### `apps/desk/test/pi-087-entries.test.mjs`
+ 
+@@ -512,7 +520,7 @@ The desk, the bench and this repo's own scripts — the entry points. They may i
+ - **effects** — disk (a temp HOME and session files), network (HTTP to the desk it binds), process (spawns the desk and a stub pi)
+ - **errors** — a failed check prints FAIL with the observed value and the run exits 1; an unexpected throw propagates and fails the run
+ - **callers** — —
+-- **callees** — `apps/desk/pi-session.mjs`, `apps/desk/test/tmp-dir.mjs`
++- **callees** — `apps/desk/pi-session.mjs`, `apps/desk/server.mjs`, `apps/desk/test/tmp-dir.mjs`
+ 
+ ### `apps/desk/test/pi-resolution.test.mjs`
+ 
+@@ -533,6 +541,7 @@ The desk, the bench and this repo's own scripts — the entry points. They may i
+ - **errors** — Fails when resolution, startup, RPC records or bounded shutdown do not match.
+ - **callers** — —
+ - **callees** — `apps/desk/pi-session.mjs`, `apps/desk/test/tmp-dir.mjs`
++- **repo-code launches** — line 109: spawn
+ 
+ ### `apps/desk/test/pi-session-parity.test.mjs`
+ 
+@@ -542,7 +551,7 @@ The desk, the bench and this repo's own scripts — the entry points. They may i
+ - **effects** — disk (temp HOME and session files), network (HTTP to the desk it binds), process (spawns the desk and a stub pi)
+ - **errors** — a failed check prints FAIL with the observed value and the run exits 1; an unexpected throw propagates and fails the run
+ - **callers** — —
+-- **callees** — `apps/desk/pi-session.mjs`, `apps/desk/test/tmp-dir.mjs`
++- **callees** — `apps/desk/pi-session.mjs`, `apps/desk/server.mjs`, `apps/desk/test/tmp-dir.mjs`
+ 
+ ### `apps/desk/test/prompt-detach.test.mjs`
+ 
+@@ -552,7 +561,7 @@ The desk, the bench and this repo's own scripts — the entry points. They may i
+ - **effects** — disk (temp HOME and apps dir), network (HTTP and SSE against the desk it binds), process (spawns the desk and the stub pi)
+ - **errors** — a failed check prints FAIL with the observed value and the run exits 1; an unexpected throw propagates and fails the run
+ - **callers** — —
+-- **callees** — `apps/desk/pi-session.mjs`, `apps/desk/test/tmp-dir.mjs`
++- **callees** — `apps/desk/pi-session.mjs`, `apps/desk/server.mjs`, `apps/desk/test/tmp-dir.mjs`
+ 
+ ### `apps/desk/test/spawn-and-persist.test.mjs`
+ 
+@@ -562,7 +571,7 @@ The desk, the bench and this repo's own scripts — the entry points. They may i
+ - **effects** — disk (temp HOME, settings and session files), network (HTTP to the desk it binds), process (spawns the desk and the stub pi)
+ - **errors** — a failed check prints FAIL with the observed value and the run exits 1; an unexpected throw propagates and fails the run
+ - **callers** — —
+-- **callees** — `apps/desk/pi-session.mjs`, `apps/desk/test/tmp-dir.mjs`
++- **callees** — `apps/desk/pi-session.mjs`, `apps/desk/public/app.js`, `apps/desk/server.mjs`, `apps/desk/test/tmp-dir.mjs`
+ 
+ ### `apps/desk/test/stage-key-persistence.test.mjs`
+ 
+@@ -572,7 +581,8 @@ The desk, the bench and this repo's own scripts — the entry points. They may i
+ - **effects** — disk (temp HOME, key store and session files), network (HTTP to the desk it binds), process (spawns the desk and the stub pi)
+ - **errors** — a failed check prints FAIL with the observed value and the run exits 1; an unexpected throw propagates and fails the run
+ - **callers** — —
+-- **callees** — `apps/desk/pi-session.mjs`, `apps/desk/stage-keys.mjs`, `apps/desk/test/tmp-dir.mjs`, `packages/nana-stage/lib/sign.mjs`
++- **callees** — `apps/desk/pi-session.mjs`, `apps/desk/server.mjs`, `apps/desk/stage-keys.mjs`, `apps/desk/test/tmp-dir.mjs`, `packages/nana-stage/lib/sign.mjs`
++- **unresolved launches** — line 274: spawn
+ 
+ ### `apps/desk/test/teardown-invariants.test.mjs`
+ 
+@@ -582,7 +592,7 @@ The desk, the bench and this repo's own scripts — the entry points. They may i
+ - **effects** — disk (temp HOME and apps dir), network (HTTP to the desk it binds), process (spawns the desk and unkillable stub children, and signals them)
+ - **errors** — a failed check prints FAIL with the observed value and the run exits 1; an unexpected throw propagates and fails the run
+ - **callers** — —
+-- **callees** — `apps/desk/pi-session.mjs`, `apps/desk/test/tmp-dir.mjs`
++- **callees** — `apps/desk/pi-session.mjs`, `apps/desk/server.mjs`, `apps/desk/test/tmp-dir.mjs`
+ 
+ ### `apps/desk/test/tmp-dir.mjs`
+ 
+@@ -602,7 +612,7 @@ The desk, the bench and this repo's own scripts — the entry points. They may i
+ - **effects** — disk (temporary fixtures), process (desk and stub pi), network (ephemeral loopback listeners)
+ - **errors** — failed checks increment the failure count; unexpected errors fail the process
+ - **callers** — —
+-- **callees** — `apps/desk/pi-session.mjs`, `apps/desk/test/tmp-dir.mjs`
++- **callees** — `apps/desk/pi-session.mjs`, `apps/desk/server.mjs`, `apps/desk/test/tmp-dir.mjs`
+ 
+ ### `apps/hive/assets/bee.mjs`
+ 
+@@ -734,25 +744,35 @@ The desk, the bench and this repo's own scripts — the entry points. They may i
+ - **callers** — `packages/nana-pack/tests/ci-records.test.mjs`
+ - **callees** — `packages/nana-pack/lib/ci-records.mjs`, `packages/nana-pack/lib/gh-runner.mjs`, `packages/nana-pack/lib/land-config.mjs`, `packages/nana-pack/lib/suite-records-config.mjs`
+ 
++### `scripts/code-map-launch-config.mjs`
++
++- **purpose** — Seal launch inference vocabulary and impact labels with their plan provenance.
++- **inputs** — none
++- **outputs** — Named immutable launch settings.
++- **effects** — none
++- **errors** — none
++- **callers** — `packages/nana-pack/tests/code-map-launch.test.mjs`, `packages/nana-pack/tests/code-map.test.mjs`, `packages/nana-pack/tests/runtime-map.test.mjs`, `scripts/code-map-launch.mjs`, `scripts/code-map.mjs`
++- **callees** — —
++
+ ### `scripts/code-map-launch.mjs`
+ 
+-- **purpose** — Add repo bin and script launch links to nana-pi's template-generated graph.
+-- **inputs** — A code graph and its path/source records.
+-- **outputs** — The same graph with reciprocal, sorted caller/callee launch edges.
++- **purpose** — Enrich nana-pi's import graph with exact anchored launch paths and explicit blind launch sites.
++- **inputs** — A code graph and its source records.
++- **outputs** — Reciprocal sorted edges and per-module launch sites on the same graph.
+ - **effects** — none
+-- **errors** — none; ambiguous basenames and unmapped targets are left unlinked.
++- **errors** — Untraceable launches remain named rather than guessed.
+ - **callers** — `packages/nana-pack/tests/runtime-map.test.mjs`, `scripts/code-map.mjs`
+-- **callees** — —
++- **callees** — `scripts/code-map-launch-config.mjs`
+ 
+ ### `scripts/code-map.mjs`
+ 
+-- **purpose** — Wrap the template generator with repo launch links and planner precedent search, retaining artifact readers and measured tests in --impact (G-004, G-007, G-009, G-010, G-011).
++- **purpose** — Wrap the template generator with exact launch paths, blind reach and planner precedent search, retaining artifact readers and measured tests in --impact (G-004, G-007, G-009, G-010, G-011).
+ - **inputs** — argv (--write | --render | --check | --search <need> | --impact <file...>), code-map.config.json, module sources, REQUIREMENTS.md, git and runtime data (NANA_RUNTIME_MAP_FILE override)
+-- **outputs** — docs/code-map.md on --write, check findings, ranked precedent suggestions with callees, or impact callers, callees, artifact writers and readers, freshness and measured test files
++- **outputs** — docs/code-map.md on --write, check findings, ranked precedent suggestions with callees, or marked impact callers, blind-reach tests, callees, artifact writers and readers, freshness and measured test files
+ - **effects** — disk (reads config, module sources, REQUIREMENTS.md and runtime data, writes the map), process (exits non-zero when --check or --write finds a problem; reads git for --impact's staleness check)
+-- **errors** — exit 1 with the problem list when a header is missing or malformed, an import breaks the layer direction, or the map is stale; an artifact note for an unusable ledger; a thrown Error for a bad config or unknown mode
+-- **callers** — `packages/nana-pack/tests/code-map.test.mjs`, `packages/nana-pack/tests/code-search.test.mjs`, `packages/nana-pack/tests/requirement-rows.test.mjs`, `packages/nana-pack/tests/runtime-map.test.mjs`, `packages/nana-pack/tests/templates-update.test.mjs`, `scripts/blast-radius.mjs`, `scripts/component-audit.mjs`, `scripts/lane-class.mjs`, `scripts/requirement-rows.mjs`
+-- **callees** — `packages/nana-pack/lib/land-config.mjs`, `packages/nana-pack/lib/runtime-map-config.mjs`, `packages/nana-pack/lib/runtime-map.mjs`, `scripts/code-map-launch.mjs`, `scripts/code-search.mjs`, `scripts/deliverables.mjs`, `scripts/requirements-tree.mjs`
++- **errors** — exit 1 with the problem list when a header is missing or malformed, an import breaks the layer direction, the map is stale, or a repo-code/untraced program lacks a reasoned launchAlwaysRun entry; an artifact note for an unusable ledger; a thrown Error for a bad config or unknown mode
++- **callers** — `packages/nana-pack/tests/code-map-launch.test.mjs`, `packages/nana-pack/tests/code-map.test.mjs`, `packages/nana-pack/tests/code-search.test.mjs`, `packages/nana-pack/tests/requirement-rows.test.mjs`, `packages/nana-pack/tests/runtime-map.test.mjs`, `packages/nana-pack/tests/template-acceptance.test.mjs`, `packages/nana-pack/tests/templates-render.test.mjs`, `packages/nana-pack/tests/templates-update.test.mjs`, `scripts/blast-radius.mjs`, `scripts/component-audit.mjs`, `scripts/lane-class.mjs`, `scripts/requirement-rows.mjs`, `scripts/template-acceptance.mjs`
++- **callees** — `packages/nana-pack/lib/land-config.mjs`, `packages/nana-pack/lib/runtime-map-config.mjs`, `packages/nana-pack/lib/runtime-map.mjs`, `scripts/code-map-launch-config.mjs`, `scripts/code-map-launch.mjs`, `scripts/code-search.mjs`, `scripts/deliverables.mjs`, `scripts/requirements-tree.mjs`
+ 
+ ### `scripts/code-search-config.mjs`
+ 
+@@ -811,8 +831,8 @@ The desk, the bench and this repo's own scripts — the entry points. They may i
+ - **outputs** — Registry entries by A-ID, reads by feature, per-row claims with each claim's reader kind, code predicates, clone-store age bindings, deliverable notes, per-capability counts and gap rows, and the exact tree-checker lines with their check result from deliverableReport.
+ - **effects** — process (the shared line function may query the ledger folder's HEAD tree through injected git)
+ - **errors** — Returns report-only notes for malformed claims, missing reasons, git failures, or paths not tracked at HEAD; never throws for a claim.
+-- **callers** — `packages/nana-pack/tests/handoff-issues.test.mjs`, `packages/nana-pack/tests/product-overview.test.mjs`, `packages/nana-pack/tests/product-report.test.mjs`, `packages/nana-pack/tests/requirements-deliverables.test.mjs`, `packages/nana-pack/tests/runtime-map.test.mjs`, `scripts/code-map.mjs`, `scripts/product-report.mjs`, `scripts/requirements-moved.mjs`, `scripts/requirements-tree.mjs`
+-- **callees** — `apps/bench/lib/checkers.mjs`, `packages/nana-pack/lib/brief-precedent.mjs`, `packages/nana-pack/lib/build-records-config.mjs`, `packages/nana-pack/lib/runtime-map-config.mjs`, `packages/nana-pack/lib/suite-records-config.mjs`, `scripts/requirements-moved.mjs`
++- **callers** — `packages/nana-pack/tests/handoff-issues.test.mjs`, `packages/nana-pack/tests/product-overview.test.mjs`, `packages/nana-pack/tests/product-report.test.mjs`, `packages/nana-pack/tests/requirements-deliverables.test.mjs`, `packages/nana-pack/tests/requirements-regroup.test.mjs`, `packages/nana-pack/tests/runtime-map.test.mjs`, `scripts/code-map.mjs`, `scripts/product-report.mjs`, `scripts/requirements-moved.mjs`, `scripts/requirements-tree.mjs`
++- **callees** — `apps/bench/lib/checkers.mjs`, `packages/nana-pack/lib/brief-precedent.mjs`, `packages/nana-pack/lib/build-records-config.mjs`, `packages/nana-pack/lib/build-records.mjs`, `packages/nana-pack/lib/runtime-map-config.mjs`, `packages/nana-pack/lib/suite-records-config.mjs`, `packages/nana-pack/lib/suite-records.mjs`, `scripts/requirements-moved.mjs`, `scripts/runtime-measure.mjs`
+ 
+ ### `scripts/first-look-config.mjs`
+ 
+@@ -833,6 +853,7 @@ The desk, the bench and this repo's own scripts — the entry points. They may i
+ - **errors** — Usage errors exit 2; report/browser setup failures are bounded and never expose raw errors.
+ - **callers** — `packages/nana-pack/tests/first-look.test.mjs`
+ - **callees** — `scripts/first-look-config.mjs`, `scripts/playwright-resolve.mjs`, `scripts/product-report.mjs`, `scripts/reader-common.mjs`
++- **unresolved launches** — line 47: spawnSync; binding line 247; binding line 249
+ 
+ ### `scripts/hive-page-config.mjs`
+ 
+@@ -921,8 +942,8 @@ The desk, the bench and this repo's own scripts — the entry points. They may i
+ - **outputs** — A complete product ledger HTML file with Overview maker links, one-line Product deliverables, feature-detail deliverable blocks and artifact cards with class-bound ages, two Artifacts lists with maker links, feature artifact index lines, ordered stage and constraint metadata, deterministic assessment packets, an exported report model and renderer, or assessment-store problem strings.
+ - **effects** — disk (reads sources and stores, atomically writes the report or writes packets), process (queries git and reports CLI errors).
+ - **errors** — Refuses malformed ledgers, asks or stores, required git provenance failures, and output failures with named diagnostics; optional age failures render their reason.
+-- **callers** — `packages/nana-pack/tests/product-detail.test.mjs`, `packages/nana-pack/tests/product-overview.test.mjs`, `packages/nana-pack/tests/product-report.test.mjs`, `packages/nana-pack/tests/report-fixtures.mjs`, `packages/nana-pack/tests/requirements-deliverables.test.mjs`, `packages/nana-pack/tests/runtime-land.test.mjs`, `scripts/first-look.mjs`, `scripts/test-locked.mjs`
+-- **callees** — `apps/bench/lib/checkers.mjs`, `packages/nana-pack/lib/ask-shape.mjs`, `packages/nana-pack/lib/build-records.mjs`, `packages/nana-pack/lib/handoff-asks.mjs`, `packages/nana-pack/lib/handoff-issues.mjs`, `packages/nana-pack/lib/land-ci.mjs`, `packages/nana-pack/lib/land-config.mjs`, `packages/nana-pack/lib/runtime-map-config.mjs`, `packages/nana-pack/lib/runtime-map.mjs`, `packages/nana-pack/lib/suite-records.mjs`, `scripts/deliverables.mjs`, `scripts/requirements-moved.mjs`, `scripts/requirements-trace.mjs`, `scripts/requirements-tree.mjs`
++- **callers** — `packages/nana-pack/tests/linked-launch.test.mjs`, `packages/nana-pack/tests/product-detail.test.mjs`, `packages/nana-pack/tests/product-overview.test.mjs`, `packages/nana-pack/tests/product-report.test.mjs`, `packages/nana-pack/tests/report-fixtures.mjs`, `packages/nana-pack/tests/requirements-deliverables.test.mjs`, `packages/nana-pack/tests/runtime-land.test.mjs`, `scripts/first-look.mjs`, `scripts/test-locked.mjs`
++- **callees** — `apps/bench/lib/checkers.mjs`, `packages/nana-pack/lib/ask-shape.mjs`, `packages/nana-pack/lib/build-records.mjs`, `packages/nana-pack/lib/handoff-asks.mjs`, `packages/nana-pack/lib/handoff-issues.mjs`, `packages/nana-pack/lib/land-ci.mjs`, `packages/nana-pack/lib/land-config.mjs`, `packages/nana-pack/lib/runtime-map-config.mjs`, `packages/nana-pack/lib/runtime-map.mjs`, `packages/nana-pack/lib/suite-records.mjs`, `scripts/deliverables.mjs`, `scripts/requirements-moved.mjs`, `scripts/requirements-trace.mjs`, `scripts/requirements-tree.mjs`, `scripts/runtime-measure.mjs`
+ 
+ ### `scripts/reader-common.mjs`
+ 
+@@ -941,7 +962,7 @@ The desk, the bench and this repo's own scripts — the entry points. They may i
+ - **outputs** — the claim list on --list, the summary line plus problem list on either mode
+ - **effects** — disk (reads the READMEs, the files they name and the package metadata), process (exits non-zero when a README claim does not hold)
+ - **errors** — exit 1 with the problem list naming each README line whose claim fails; bad CLI arguments print usage to stderr and return status 2; a thrown Error for a bad config
+-- **callers** — `packages/nana-pack/tests/readme-check.test.mjs`
++- **callers** — `packages/nana-pack/tests/readme-chec

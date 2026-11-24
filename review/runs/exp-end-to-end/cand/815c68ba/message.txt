@@ -1,0 +1,37 @@
+815c68ba225c7b9df9925093979deb6dec9f1074
+Mon Oct 12 13:20:40 2026 -0400
+cc-hooks-windows: fix three exec-form-unaware checks found by the real Windows leg
+
+The draft PR's Windows job read three genuine regressions, all from test
+code that checked a shell-form `.command` string directly instead of
+through entryInvokes/hookTargets, so each went blind on win32's exec
+form:
+
+- settings-merge.test.mjs: "PreToolUse preserves the foreign hook and
+  appends the Node verifier hook" checked command.endsWith("/verifier-
+  pipe.mjs'"); now uses entryInvokes against the verifier spec.
+- settings-merge.test.mjs: "install replaces its stale hook without a
+  duplicate" checked command.includes(<repo path>); now filters entries
+  by entryInvokes plus hookTargets' realpath-inside-checkout, so the
+  unrelated hand-written entry at another path is never counted as
+  "ours" (R-394).
+- win32-degrade.test.mjs: "a healthy earlier-form knowledge entry is
+  moved to exec form in place, no twin" built its fixture target with
+  path.join, which on real Windows backslashes the whole path; the
+  win32-legacy recognizer expects the mixed shape desiredHooks() itself
+  writes (native root, forward-slash suffix), so the fixture now builds
+  the same way and the entry is recognized and repaired (R-1059).
+
+Everything else the Windows job reported red is a declared, pre-existing
+gap outside this lane's scope (hook/rule symlinks never written on
+win32, settings.json mode-bit checks, the verifier-pipe.test.mjs:37
+realpath crash, ESM file:// URL scheme errors, pi resolution on
+Windows, cwd-deletion semantics) — none of it touches exec-form hook
+wiring.
+
+npm run test:locked (re-run after the fix): 137 files, 135 PASS, 0 FAIL,
+2 SKIP, 6938 checks pass, 0 fail.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_017csAddct6odxmmjefavpCV
+

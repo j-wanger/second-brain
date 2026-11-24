@@ -1,0 +1,245 @@
+diff --git a/docs/reviews/req-ids-2026-10-10/CHANGE.md b/docs/reviews/req-ids-2026-10-10/CHANGE.md
+index dc502edb..81ce051d 100644
+--- a/docs/reviews/req-ids-2026-10-10/CHANGE.md
++++ b/docs/reviews/req-ids-2026-10-10/CHANGE.md
+@@ -3,7 +3,7 @@
+ *Lane `req-ids` · branch `feat/req-ids` · worktree `~/nana-pi-wt/req-ids` · based on `feat/req-tree`
+ at `c4332ec` (the requirements tree: reviewed, waiting for Jake's acceptance; this lane lands after
+ it) · 2026-10-10. Feature: **FEAT-028 · Maintain requirement identity and trace links** (CAP-07).
+-Order: why → plan → Fable consult (`fable-consult.md`) → sol plan review (item `req-ids-plan`; r1 and r2 adjudicated in `sol-plan-r1-response.md` and `sol-plan-r2-response.md`) → build (pi luna) → seat
++Order: why → plan → Fable consult (`fable-consult.md`) → sol plan review (item `req-ids-plan`; r1–r3 adjudicated in `sol-plan-r1-response.md`, `sol-plan-r2-response.md` and `sol-plan-r3-response.md`) → build (pi luna) → seat
+ verification → sol build review (item `req-ids`) → astra land review → Jake accepts.*
+ 
+ ## 1. Why
+@@ -73,7 +73,7 @@ problem list. Declared residual; the tree outline already orders numerically.
+   matches any Unicode digit); the requirement-row definition above (closing pipe required in both);
+   the near-miss reader over each RAW file before the Part G merge, naming `<file>:<line>`; error text
+   naming the format; the TypeScript rail exports `ID`.
+-- Their self-tests, shipped to rendered projects unmarked:
++- Their self-tests, shipped to rendered projects (unmarked in adoption mode, marked in scaffold mode):
+   `templates/typescript/template/tests/requirements-trace.test.ts.jinja`,
+   `templates/python/template/tests/test_requirements_trace.py.jinja` — the matrix in §5.
+ - Both template ledgers' ID line: after `R-999` the next ID is `R-1000`; four digits never start with
+@@ -150,14 +150,18 @@ reviewed.
+    accepted — `R-1000` and `G-1000` rows; `R-1000` and `G-1000` in markers; a four-digit row traced
+    by its marker. Rejected, each naming its exact file and line — a leading-zero ID (`R-0123`), a
+    five-digit ID, non-ASCII digits (`R-１２３`), a missing closing pipe, a candidate inside a fenced
+-   example, a candidate in an unrelated table; each in `REQUIREMENTS.md` AND in
+-   `REQUIREMENTS-general.md` (with a general file present). Markers refused in both languages: a
+-   leading-zero, a five-digit and a non-ASCII-digit ID. The tree checker: four-digit rows placed,
++   example, an `R-` candidate in an unrelated table (`| R-squared |`) and a `G-` one
++   (`| G-squared |`); each in `REQUIREMENTS.md` AND in `REQUIREMENTS-general.md` (with a general
++   file present). Markers refused in both languages — a leading-zero, a five-digit and a
++   non-ASCII-digit ID — each with the `bad requirement id` diagnostic naming the marker's
++   `<file>:<line>` (so a marker accepted as an ID but naming no row cannot pass for the wrong
++   reason). The tree checker: four-digit rows placed,
+    counted and rendered, and another feature's `Also applies: R-1000` accepted.
+    Mutation pairs (code or scratch copies, red then green): the ID pattern back to three digits; `\d`
+    instead of `[0-9]` in Python (the non-ASCII fixture goes green wrongly → red test); the near-miss
+-   reader removed, or run on merged text only (the general-file fixtures fail); the G branch
+-   disabled; the tree checker's own `\d{3}` restored.
++   reader removed, or run on merged text only (the general-file fixtures fail); the ID grammar's G
++   branch disabled; the near-miss candidate's G branch disabled (`[RG]` → `R`: the `| G-squared |`
++   fixtures fail); the tree checker's own `\d{3}` restored.
+ 5. The seat's script `seat-verify-ids.mjs`, pasted verbatim. It compares every result with what is
+    wanted and exits 1 on any mismatch; a Python run skipped for want of `uvx` counts as a mismatch,
+    because both rows claim both rails.
+diff --git a/docs/reviews/req-ids-2026-10-10/build-brief.md b/docs/reviews/req-ids-2026-10-10/build-brief.md
+new file mode 100644
+index 00000000..ec7d3505
+--- /dev/null
++++ b/docs/reviews/req-ids-2026-10-10/build-brief.md
+@@ -0,0 +1,64 @@
++# Lane req-ids — four-digit requirement IDs   (2026-10-10 · feat/req-ids in ~/nana-pi-wt/req-ids, stacked on feat/req-tree)
++
++## Contract
++`docs/reviews/req-ids-2026-10-10/CHANGE.md` — read it in full; it wins over this brief (report any
++difference). Frozen, seat-owned, never edit: `CHANGE.md`, `fable-consult.md`, the `sol-plan-*`
++files, `seat-verify-ids.mjs`, this brief. Feature: FEAT-028. Requirement delta: add R-1000 and
++R-1001 (text final in CHANGE §2) at the end of FEAT-028's table, after R-294.
++
++## Goal
++Both trace rails (TypeScript and Python templates) accept three-digit and four-digit ASCII IDs
++(four digits never starting with zero) in rows and markers, and fail — naming `<file>:<line>` — any
++column-zero line matching `^\|\s*[RG]-\S` that is not a requirement row, reading each ledger file
++raw before the Part G merge. nana-pi's tree checker uses the rail's exported `ID`. Every test that
++carries its own three-digit pattern is widened. The ledger, the template ledgers, the README and
++four skills describe the new grammar. Suite and template acceptance green.
++
++## Work, in this order
++1. Read first, cite file:line in the report: the TS rail (`ID`/`ROW` ~:45–46, `loadRequirements`
++   ~:184, the marker parser and its error ~:269, `check` ~:466 and the Part G merge), the Python
++   conftest (`ID_RE` :54, `load_requirements` :129, `_row_cells` :346, `check` :361 and its merge
++   :373–397), both template self-tests, `scripts/requirements-trace.mjs`, `scripts/requirements-tree.mjs`
++   (`ROW` :18, :52, :129, :197, :280, both compressors), and the tests listed in CHANGE §3.
++2. Requirement rows first: add R-1000 and R-1001 to FEAT-028 as `untested` with `—`; then the
++   tests (TS fixtures in `packages/nana-pack/tests/requirements-trace.test.mjs` through the shim,
++   Python through `uvx pytest` against the template conftest, skip-gated when `uvx` is absent, as
++   `templates-update.test.mjs` does; plus the template self-tests); see them fail on today's code;
++   then the code; then flip both rows to `implemented` citing the tests that pin each clause.
++3. The rails: grammar `^[RG]-(?:[0-9]{3}|[1-9][0-9]{3})$` (ASCII in both languages; Python must not
++   use `\d`); a requirement row = column zero, opening and closing pipe, exactly four cells, valid
++   ID; the raw-file near-miss reader for `REQUIREMENTS.md` and `REQUIREMENTS-general.md`; the
++   error text names the format ("R-NNN or R-NNNN, four digits never starting with 0"). Markers
++   refuse leading-zero, five-digit and non-ASCII-digit IDs in both languages. Export `ID` from the
++   TS rail; re-export it from `scripts/requirements-trace.mjs`.
++4. `scripts/requirements-tree.mjs`: build its row-PREFIX pattern from `ID` (it stays a prefix match
++   used to spot row-shaped lines); the `Also applies:` share validator (:197) uses `ID` too; the
++   range parser and both compressors accept four digits, including a range crossing R-999 to R-1000.
++   Widen `requirements-tree.test.mjs:72,75` and add a fixture where another feature lists
++   `Also applies: R-1000`.
++5. Widen `templates-render.test.mjs` (:167, :188, :196, :611, :612, :614) and
++   `templates-update.test.mjs` (:108, :109) to the new grammar (import `ID` or use the same ASCII
++   pattern). Do not touch `requirement-rows.test.mjs`.
++6. Text: the two template ledgers' ID line (incl. the reserved-prefix note: indent an example
++   that would start `| R-` or `| G-`); `REQUIREMENTS.md` intro ID paragraph and open question
++   9 exactly as CHANGE §4 says; "R-nnn" grammar wording in `README.md:49` and the four skills
++   (examples like `R-001` stay).
++7. `npm run req:tree`, `npm run map`, `npm run map:check`, `npm run test:locked`; commit; then
++   `npm run template:accept`; then `node docs/reviews/req-ids-2026-10-10/seat-verify-ids.mjs` from
++   the worktree root — paste its FULL output VERBATIM. It must exit 0 with `0 mismatch(es)`; a
++   skipped Python run counts as a mismatch. Fix the code, never the script.
++
++## Rules
++- Mutation pairs as CHANGE §5 lists: break the code or a scratch copy, never an assertion; record
++  red and green for each.
++- No test writes the repository; fixtures in the OS temp dir.
++- NOT and allowlist exactly as CHANGE §3. Do not touch `HANDOFF.md`, session archives, frozen files,
++  the historical lane tools under `docs/reviews/`, or other repos.
++- Commit with explicit paths, message file under `$TMPDIR`. Template change: commit BEFORE
++  `template:accept`.
++
++## Report
++≤ 40 lines, first line `VERDICT: DONE | PARTIAL | BLOCKED`: commits; files; rows flipped and the
++clause each test pins; mutation pairs red/green; `test:locked` and `template:accept` summary lines;
++the VERBATIM `seat-verify-ids.mjs` output; scope check (`git diff --stat HEAD-at-launch..HEAD`); the one
++claim most likely wrong.
+diff --git a/docs/reviews/req-ids-2026-10-10/seat-verify-ids.mjs b/docs/reviews/req-ids-2026-10-10/seat-verify-ids.mjs
+index 2e1e10d2..9a486886 100644
+--- a/docs/reviews/req-ids-2026-10-10/seat-verify-ids.mjs
++++ b/docs/reviews/req-ids-2026-10-10/seat-verify-ids.mjs
+@@ -82,7 +82,8 @@ const bad = [
+   ["non-ASCII digits", "| R-１２３ | The tool shall do a thing. | untested | — |"],
+   ["missing closing pipe", "| R-1001 | The tool shall do a thing. | untested | —"],
+   ["fenced example", "```\n| R-01 | example | untested | — |\n```"],
+-  ["unrelated table", "| R-squared | 0.9 |"],
++  ["unrelated table (R-)", "| R-squared | 0.9 |"],
++  ["unrelated table (G-)", "| G-squared | 0.9 |"],
+ ];
+ for (const [label, text] of bad) {
+   const pre = `# f\n\n${HEAD}\n${GROW}\n`; // the bad line is line 6 (line 7 inside a fence)
+@@ -100,7 +101,11 @@ for (const [label, id] of [["leading-zero", "R-0123"], ["five-digit", "R-10000"]
+     "tests/a.test.mjs": `// req: ${id}\ntest("bad", () => {});\n`,
+     "tests/test_a.py": `# req: ${id}\ndef test_bad():\n    pass\n`,
+   });
+-  both(`${label} marker refused`, M, (r) => !r.ok, "true");
++  const file = (lang) => (lang === "TS" ? "tests/a.test.mjs" : "tests/test_a.py");
++  const tsr = ts(M), pyr = py(M);
++  const proves = (r, lang) => `${!r.ok}/${/bad requirement id/.test(r.text) && new RegExp(`${file(lang).replace(".", "\\.")}:1\\b`).test(r.text) ? "bad requirement id at " + file(lang) + ":1" : "other failure"}`;
++  out(`TS ${label} marker refused`, proves(tsr, "TS"), "true/bad requirement id at tests/a.test.mjs:1");
++  out(`PY ${label} marker refused`, pyr.ok === null ? pyr.text : proves(pyr, "PY"), "true/bad requirement id at tests/test_a.py:1");
+ }
+ 
+ // The tree checker sees four-digit rows and renders a range across R-999 to R-1001.
+diff --git a/docs/reviews/req-ids-2026-10-10/sol-plan-r3-response.md b/docs/reviews/req-ids-2026-10-10/sol-plan-r3-response.md
+new file mode 100644
+index 00000000..3cf7fc98
+--- /dev/null
++++ b/docs/reviews/req-ids-2026-10-10/sol-plan-r3-response.md
+@@ -0,0 +1,8 @@
++# Seat response to sol plan review r3 (LAND-WITH-FIXES, 8/10) — the last plan round
++
++| Finding | Change |
++|---|---|
++| MUST 1 — the near-miss rule's `G-` branch is unpinned | `| G-squared |` fixtures in both files and both rails (`seat-verify-ids.mjs` and CHANGE §5); a mutation disabling only the candidate's G branch. |
++| MUST 2 — malformed-marker checks could pass for the wrong reason | Each must show `bad requirement id` with the marker's `<file>:<line>`, in both languages and both rendered self-test suites. |
++| SHOULD — self-test description | "Unmarked in adoption mode, marked in scaffold mode." |
++| NOTE — the declined stacking finding | sol r3 agrees the landing rule is consistent. |
+diff --git a/docs/reviews/req-ids-2026-10-10/sol-plan-r3.log b/docs/reviews/req-ids-2026-10-10/sol-plan-r3.log
+new file mode 100644
+index 00000000..1b53357e
+--- /dev/null
++++ b/docs/reviews/req-ids-2026-10-10/sol-plan-r3.log
+@@ -0,0 +1,11 @@
++pi-review: note — --retries 2 = 2 re-attempt(s) after the first (3 attempt(s) total); before T2b it meant 2 attempt(s) total
++pi-review: item "req-ids-plan" (git:/Users/jwang/nana-pi/.git): 2 round(s) used (2 completed, 0 review(s) in flight); admitted as round 3/3 (sol @ 7cc5f6f294d8)
++[pi-review] attempt 1/3
++  [pi-review a1] cpu=0.95s flat=0/30
++  [pi-review a1] cpu=0.96s flat=0/30
++  [pi-review a1] cpu=1.07s flat=0/30
++  [pi-review a1] cpu=1.24s flat=0/30
++  [pi-review a1] cpu=1.25s flat=0/30
++  [pi-review a1] cpu=1.25s flat=1/30
++  [pi-review a1] cpu=1.33s flat=0/30
++[pi-review] SUCCESS on attempt 1 (4165 chars → /private/tmp/claude-501/-Users-jwang-nana-pi/dea1c010-278e-4392-a90f-df947a3a8b71/scratchpad/sol-ids-plan-r3.md; round 3)
+diff --git a/docs/reviews/req-ids-2026-10-10/sol-plan-r3.md b/docs/reviews/req-ids-2026-10-10/sol-plan-r3.md
+new file mode 100644
+index 00000000..a101afcd
+--- /dev/null
++++ b/docs/reviews/req-ids-2026-10-10/sol-plan-r3.md
+@@ -0,0 +1,65 @@
++## Score: 8/10
++
++The plan is sound, but two narrow test gaps must be fixed before building.
++
++### MUST 1 — Pin the `G-` branch of the near-miss rule
++
++R-1001 covers malformed candidates beginning with either `R-` or `G-` at `docs/reviews/req-ids-2026-10-10/CHANGE.md:37`.
++
++Every near-miss fixture uses `R-` at `docs/reviews/req-ids-2026-10-10/seat-verify-ids.mjs:79-85`. The accepted `G-1000` tests exercise the ID grammar, not the independent near-miss candidate pattern.
++
++A mutation changing the candidate pattern from `[RG]` to `R` would survive the proposed matrix. That leaves one stated R-1001 branch unpinned.
++
++**Smallest fix:** add one malformed `G-` candidate, such as `| G-squared | 0.9 |`, in both ledger files and both rails. Add a mutation that disables only the near-miss pattern’s `G` branch.
++
++### MUST 2 — The malformed-marker oracle does not prove grammar rejection
++
++The malformed-marker checks assert only `!r.ok` at `docs/reviews/req-ids-2026-10-10/seat-verify-ids.mjs:96-104`.
++
++If a rail accidentally accepts `R-10000` as an ID, the fixture can still fail because that accepted marker names no row. The assertion remains green for the wrong reason.
++
++The intended diagnostic already exists in the current rails:
++
++- `templates/typescript/template/tests/requirements-trace.ts:264-270`
++- `templates/python/template/tests/conftest.py:243-244`
++
++**Smallest fix:** require each malformed-marker result to contain `bad requirement id` and its source location. Apply the same oracle in both rendered self-test suites.
++
++### SHOULD — Correct the self-test description
++
++The plan says the self-tests ship unmarked at `docs/reviews/req-ids-2026-10-10/CHANGE.md:76`.
++
++They are unmarked only in adoption mode. Scaffold renders use real `req:` markers:
++
++- `templates/typescript/template/tests/requirements-trace.test.ts.jinja:1`
++- `templates/python/template/tests/test_requirements_trace.py.jinja:1`
++
++**Smallest fix:** say “unmarked in adoption mode; marked in scaffold mode.”
++
++### NOTE — Round-one and round-two fixes are otherwise verified
++
++- The grammar is now ASCII-safe and correctly permits three digits or non-zero-leading four digits at `docs/reviews/req-ids-2026-10-10/CHANGE.md:114-117`.
++- The previously missed render, update, shared-index, and share-validator consumers are now in scope at `docs/reviews/req-ids-2026-10-10/CHANGE.md:86-98`.
++- No additional live three-digit parser was found. The narrow objective-row test remains intentionally three-digit.
++- Historical executable parsers are accurately listed as frozen exceptions at `docs/reviews/req-ids-2026-10-10/CHANGE.md:105-107`.
++- Numeric tree ordering already exists in `scripts/requirements-tree.mjs:217-218,267-272,303-304`. Lexical rail diagnostics are honestly declared residual behavior.
++- The near-miss definition is precise and context-free at `docs/reviews/req-ids-2026-10-10/CHANGE.md:39-52,119-122`.
++- The Python missing-closing-pipe compatibility break is explicit. Current Python parsing accepts that shape through edge-pipe stripping at `templates/python/template/tests/conftest.py:137-145`.
++- The checkout’s 1,012 ledger candidates and 22 shared Part G candidates all satisfy the proposed row grammar.
++- R-1000 and R-1001 are atomic, testable, and correctly homed in FEAT-028. No R-1002 is needed.
++- `template:accept` renders scaffold and adoption modes for both languages, then runs each native suite at `scripts/template-acceptance.mjs:82-118`.
++- The sibling-project consequences are honestly deferred at `docs/reviews/req-ids-2026-10-10/CHANGE.md:170-176`.
++
++### NOTE — Seat verifier now fails correctly
++
++The mismatch counter and final exit are implemented at `docs/reviews/req-ids-2026-10-10/seat-verify-ids.mjs:49-55,130-133`.
++
++I ran it against today’s code. It reported 31 mismatches and exited 1, as required.
++
++### NOTE — The declined stacking finding is resolved
++
++The stated landing rule is internally consistent at `docs/reviews/req-ids-2026-10-10/CHANGE.md:132-141`.
++
++The tree product tip is `eeeca20`. Commit `c4332ec` contains only its independent review record. Reviewing this lane from `eeeca20` includes that record before it reaches main.
++
++VERDICT: LAND-WITH-FIXES

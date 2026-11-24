@@ -1,0 +1,774 @@
+diff --cc REQUIREMENTS.md
+index c3923f97,bc208831..53554de7
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@@ -1441,16 -1467,6 +1467,16 @@@ Reads: A-037 · packages/nana-setup/lib
+  Reads: A-049 · packages/nana-setup/lib/steps.mjs, packages/nana-setup/lib/fsops.mjs
+  Reads: A-080 · packages/nana-setup/lib/steps.mjs, packages/nana-setup/lib/fsops.mjs
+  
+ +| ID | Requirement | Status | Evidence |
+ +|---|---|---|---|
+ +| R-3590 | WHEN a knowledge build opens an existing index or establishes WAL on its first build while another connection holds a write lock released within `BUILD_BUSY_TIMEOUT_MS`, the build shall wait, exit 0 and advance `built_at`. | implemented | `packages/nana-knowledge/tests/build-busy.test.mjs::M1: transient write locks allow existing and first builds to advance built_at`; `packages/nana-knowledge/tests/build-busy.test.mjs::M1: sources-problem probe waits out a transient lock and keeps the index` |
+ +| R-3591 | WHILE another process opens, reads and closes read-write index connections, the installed stale-index knowledge hook shall print its matching pull block and advance `built_at` within 15 seconds on every one of 10 runs. | implemented | `packages/nana-knowledge/tests/build-busy.test.mjs::M2: ten stale hook pulls and background builds survive read-write churn` |
+ +| R-3592 | WHEN another connection holds an exclusive index lock for 3000 ms, the knowledge hook shall exit 0 without a pull within `BUDGET_MS` plus 1000 ms, while recovery retains its immediate refusal to delete beneath a writer. | implemented | `packages/nana-knowledge/tests/build-busy.test.mjs::M3: locked hook stays bounded and connection defaults read back`; `packages/nana-knowledge/tests/build-busy.test.mjs::M3: recovery refuses a late writer without a build busy wait and keeps the index`; R-2403 preservation checks |
+ +| R-3593 | The knowledge build's busy timeout shall be 5000 ms. | implemented | `packages/nana-knowledge/tests/build-busy.test.mjs::M4: seal: BUILD_BUSY_TIMEOUT_MS is 5000 ms` |
+ +| R-3594 | The knowledge query's busy timeout shall be 100 ms. | implemented | `packages/nana-knowledge/tests/build-busy.test.mjs::M4: seal: QUERY_BUSY_TIMEOUT_MS is 100 ms` |
+- | R-3595 | IF the knowledge hook's index open or query fails, THEN the hook shall retry the open and query once after `HOOK_QUERY_RETRY_DELAY_MS`, inside its budget, and name the first failure in its pull record. | implemented | `packages/nana-knowledge/tests/build-busy.test.mjs::M6: first open failure retries and logs its cause`; `packages/nana-knowledge/tests/build-busy.test.mjs::M6: first query failure retries and logs its cause`; `packages/nana-knowledge/tests/build-busy.test.mjs::M6: two failures fail open within budget and log both causes` |
+- | R-3596 | The hook's query retry delay shall be 50 ms and its retry count 1. | implemented | `packages/nana-knowledge/tests/build-busy.test.mjs::M6: seal: hook query retry delay is 50 ms and count is 1` |
+++| R-3595 | IF the knowledge hook's index open or query fails, THEN the hook shall retry after `HOOK_QUERY_RETRY_DELAY_MS` up to `HOOK_QUERY_MAX_ATTEMPTS` total attempts only while the remaining budget covers the pause, `QUERY_BUSY_TIMEOUT_MS` and `HOOK_QUERY_RESERVE_MS`, recording numeric `attempts`, the first cause in `retried` and the latest subsequent cause in `failure`. | implemented | `packages/nana-knowledge/tests/build-busy.test.mjs::M6: first open failure retries and logs its cause`; `packages/nana-knowledge/tests/build-busy.test.mjs::M6: first query failure retries and logs its cause`; `packages/nana-knowledge/tests/build-busy.test.mjs::M6: persistent failures fail open within budget and log both causes`; `packages/nana-knowledge/tests/build-busy.test.mjs::M7: repeated BUSY failures return hits while budget allows`; `packages/nana-knowledge/tests/build-busy.test.mjs::M7: persistent BUSY queries stop before budget with a query reserve` |
+++| R-3596 | The hook's query retry delay shall be 50 ms, its total attempt ceiling 10 and its post-query reserve 150 ms. | implemented | `packages/nana-knowledge/tests/build-busy.test.mjs::M6: seal: hook query retry delay is 50 ms and attempt ceiling is 10`; `packages/nana-knowledge/tests/build-busy.test.mjs::M7: seal: hook query reserve is 150 ms` |
+ +
+  ### SUB-011 · Select the active runtime and home
+  Purpose: Resolve the intended executable and agent locations and provide the matching fresh-machine setup instructions.
+  
+diff --cc docs/code-map.md
+index 9b03175c,f049e35c..0fa7eb05
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@@ -10,7 -10,7 +10,7 @@@ contract header at the top of each modu
+  and the code disagree (G-009, G-010). `npm run map:impact <file...>` prints a
+  change's transitive callers and callees (G-011).
+  
+- Covers `scripts`, `apps/desk`, `apps/bench`, `apps/hive`, `packages/nana-pack/lib`, `packages/nana-pack/bin`, `packages/nana-pack/extensions`, `packages/nana-knowledge/lib`, `packages/nana-knowledge/bin`, `packages/nana-knowledge/extensions`, `packages/nana-stage/lib`, `packages/nana-stage/extensions`, `packages/nana-setup/lib`, `packages/nana-setup/bin`, `packages/nana-setup/claude/hooks`, `packages/nana-pack/tests`, `packages/nana-knowledge/tests`, `packages/nana-stage/tests`, `packages/nana-setup/tests`, `apps/desk/test`, `apps/bench/test` — 592 modules, as declared in
+ -Covers `scripts`, `apps/desk`, `apps/bench`, `apps/hive`, `packages/nana-pack/lib`, `packages/nana-pack/bin`, `packages/nana-pack/extensions`, `packages/nana-knowledge/lib`, `packages/nana-knowledge/bin`, `packages/nana-knowledge/extensions`, `packages/nana-stage/lib`, `packages/nana-stage/extensions`, `packages/nana-setup/lib`, `packages/nana-setup/bin`, `packages/nana-setup/claude/hooks`, `packages/nana-pack/tests`, `packages/nana-knowledge/tests`, `packages/nana-stage/tests`, `packages/nana-setup/tests`, `apps/desk/test`, `apps/bench/test` — 599 modules, as declared in
+++Covers `scripts`, `apps/desk`, `apps/bench`, `apps/hive`, `packages/nana-pack/lib`, `packages/nana-pack/bin`, `packages/nana-pack/extensions`, `packages/nana-knowledge/lib`, `packages/nana-knowledge/bin`, `packages/nana-knowledge/extensions`, `packages/nana-stage/lib`, `packages/nana-stage/extensions`, `packages/nana-setup/lib`, `packages/nana-setup/bin`, `packages/nana-setup/claude/hooks`, `packages/nana-pack/tests`, `packages/nana-knowledge/tests`, `packages/nana-stage/tests`, `packages/nana-setup/tests`, `apps/desk/test`, `apps/bench/test` — 600 modules, as declared in
+  `code-map.config.json`.
+  
+  **Layer direction** (G-007): a module may import from its own layer or the one
+@@@ -1515,17 -1555,6 +1555,17 @@@ The pi extension pack, the knowledge pu
+  - **callers** — `packages/nana-knowledge/extensions/nana-knowledge.ts`, `packages/nana-knowledge/lib/hook.ts`, `packages/nana-knowledge/lib/query.ts`, `packages/nana-knowledge/tests/extension.test.mjs`, `packages/nana-knowledge/tests/tokenize.test.mjs`
+  - **callees** — —
+  
+ +### `packages/nana-knowledge/tests/build-busy.test.mjs`
+ +
+ +- **purpose** — Prove transient SQLite contention preserves builds and bounded prompt pulls.
+ +- **inputs** — Real CLI, temporary knowledge homes, and independent SQLite lock and reader processes.
+ +- **outputs** — Tagged PASS/FAIL lines and a nonzero exit on failure.
+ +- **effects** — disk (OS temporary fixtures), database (fixture indexes), process (bounded children).
+ +- **errors** — Each awaited case reports errors within its deadline and ends its children in finally.
+ +- **callers** — —
+ +- **callees** — `packages/nana-knowledge/bin/nana-knowledge.ts`, `packages/nana-knowledge/lib/build.ts`, `packages/nana-knowledge/lib/db.ts`, `packages/nana-knowledge/lib/hook.ts`, `packages/nana-knowledge/tests/tmp-dir.mjs`
+- - **unresolved launches** — line 32: spawn; binding line 64; binding line 154; binding line 216; binding line 234; binding line 268
+++- **unresolved launches** — line 32: spawn; binding line 64; binding line 154; binding line 216; binding line 234; binding line 268; binding line 350
+ +
+  ### `packages/nana-knowledge/tests/discovery.test.mjs`
+  
+  - **purpose** — Pins knowledge roots BY CONVENTION — a repository under a configured parent is indexed with no edit to sources.json, and the things that are not knowledge stay out
+diff --cc docs/reviews/knowledge-busy-2026-11-02/build-9-busy-1.txt
+index 00000000,00000000..446a92b6
+new file mode 100644
+--- /dev/null
++++ b/docs/reviews/knowledge-busy-2026-11-02/build-9-busy-1.txt
+@@@ -1,0 -1,0 +1,24 @@@
+++PASS M1: transient write locks allow existing and first builds to advance built_at
+++PASS M1: sources-problem probe waits out a transient lock and keeps the index
+++NOTE M2 run=1 ms=73 pull=true rebuild=true built_at=1793629635524->1793629635691 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
+++NOTE M2 run=2 ms=71 pull=true rebuild=true built_at=1793629635691->1793629635868 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
+++NOTE M2 run=3 ms=73 pull=true rebuild=true built_at=1793629635868->1793629636044 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
+++NOTE M2 run=4 ms=74 pull=true rebuild=true built_at=1793629636044->1793629636223 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
+++NOTE M2 run=5 ms=74 pull=true rebuild=true built_at=1793629636223->1793629636401 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
+++NOTE M2 run=6 ms=73 pull=true rebuild=true built_at=1793629636401->1793629636584 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
+++NOTE M2 run=7 ms=72 pull=true rebuild=true built_at=1793629636584->1793629636770 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
+++NOTE M2 run=8 ms=73 pull=true rebuild=true built_at=1793629636770->1793629636953 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
+++NOTE M2 run=9 ms=73 pull=true rebuild=true built_at=1793629636953->1793629637133 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
+++NOTE M2 run=10 ms=73 pull=true rebuild=true built_at=1793629637133->1793629637315 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
+++PASS M2: ten stale hook pulls and background builds survive read-write churn
+++PASS M3: locked hook stays bounded and connection defaults read back
+++PASS M3: recovery refuses a late writer without a build busy wait and keeps the index
+++PASS M4: seal: BUILD_BUSY_TIMEOUT_MS is 5000 ms
+++PASS M4: seal: QUERY_BUSY_TIMEOUT_MS is 100 ms
+++PASS M6: first open failure retries and logs its cause
+++PASS M6: first query failure retries and logs its cause
+++PASS M6: persistent failures fail open within budget and log both causes
+++PASS M6: seal: hook query retry delay is 50 ms and attempt ceiling is 10
+++PASS M7: repeated BUSY failures return hits while budget allows
+++PASS M7: persistent BUSY queries stop before budget with a query reserve
+++PASS M7: seal: hook query reserve is 150 ms
+diff --cc docs/reviews/knowledge-busy-2026-11-02/build-9-busy-2.txt
+index 00000000,00000000..f81f3a20
+new file mode 100644
+--- /dev/null
++++ b/docs/reviews/knowledge-busy-2026-11-02/build-9-busy-2.txt
+@@@ -1,0 -1,0 +1,24 @@@
+++PASS M1: transient write locks allow existing and first builds to advance built_at
+++PASS M1: sources-problem probe waits out a transient lock and keeps the index
+++NOTE M2 run=1 ms=76 pull=true rebuild=true built_at=1793629648432->1793629648600 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
+++NOTE M2 run=2 ms=72 pull=true rebuild=true built_at=1793629648600->1793629648778 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
+++NOTE M2 run=3 ms=76 pull=true rebuild=true built_at=1793629648778->1793629648962 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
+++NOTE M2 run=4 ms=74 pull=true rebuild=true built_at=1793629648962->1793629649141 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
+++NOTE M2 run=5 ms=73 pull=true rebuild=true built_at=1793629649141->1793629649331 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
+++NOTE M2 run=6 ms=72 pull=true rebuild=true built_at=1793629649331->1793629649508 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
+++NOTE M2 run=7 ms=77 pull=true rebuild=true built_at=1793629649508->1793629649692 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
+++NOTE M2 run=8 ms=72 pull=true rebuild=true built_at=1793629649692->1793629649872 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
+++NOTE M2 run=9 ms=74 pull=true rebuild=true built_at=1793629649872->1793629650054 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
+++NOTE M2 run=10 ms=72 pull=true rebuild=true built_at=1793629650054->1793629650224 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
+++PASS M2: ten stale hook pulls and background builds survive read-write churn
+++PASS M3: locked hook stays bounded and connection defaults read back
+++PASS M3: recovery refuses a late writer without a build busy wait and keeps the index
+++PASS M4: seal: BUILD_BUSY_TIMEOUT_MS is 5000 ms
+++PASS M4: seal: QUERY_BUSY_TIMEOUT_MS is 100 ms
+++PASS M6: first open failure retries and logs its cause
+++PASS M6: first query failure retries and logs its cause
+++PASS M6: persistent failures fail open within budget and log both causes
+++PASS M6: seal: hook query retry delay is 50 ms and attempt ceiling is 10
+++PASS M7: repeated BUSY failures return hits while budget allows
+++PASS M7: persistent BUSY queries stop before budget with a query reserve
+++PASS M7: seal: hook query reserve is 150 ms
+diff --cc docs/reviews/knowledge-busy-2026-11-02/build-9-busy-3.txt
+index 00000000,00000000..b7379c21
+new file mode 100644
+--- /dev/null
++++ b/docs/reviews/knowledge-busy-2026-11-02/build-9-busy-3.txt
+@@@ -1,0 -1,0 +1,24 @@@
+++PASS M1: transient write locks allow existing and first builds to advance built_at
+++PASS M1: sources-problem probe waits out a transient lock and keeps the index
+++NOTE M2 run=1 ms=154 pull=true rebuild=true built_at=1793629661420->1793629661697 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
+++NOTE M2 run=2 ms=73 pull=true rebuild=true built_at=1793629661697->1793629661878 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
+++NOTE M2 run=3 ms=82 pull=true rebuild=true built_at=1793629661878->1793629662055 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
+++NOTE M2 run=4 ms=75 pull=true rebuild=true built_at=1793629662055->1793629662254 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
+++NOTE M2 run=5 ms=71 pull=true rebuild=true built_at=1793629662254->1793629662431 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
+++NOTE M2 run=6 ms=72 pull=true rebuild=true built_at=1793629662431->1793629662610 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
+++NOTE M2 run=7 ms=77 pull=true rebuild=true built_at=1793629662610->1793629662790 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
+++NOTE M2 run=8 ms=72 pull=true rebuild=true built_at=1793629662790->1793629662970 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
+++NOTE M2 run=9 ms=73 pull=true rebuild=true built_at=1793629662970->1793629663148 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
+++NOTE M2 run=10 ms=76 pull=true rebuild=true built_at=1793629663148->1793629663332 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
+++PASS M2: ten stale hook pulls and background builds survive read-write churn
+++PASS M3: locked hook stays bounded and connection defaults read back
+++PASS M3: recovery refuses a late writer without a build busy wait and keeps the index
+++PASS M4: seal: BUILD_BUSY_TIMEOUT_MS is 5000 ms
+++PASS M4: seal: QUERY_BUSY_TIMEOUT_MS is 100 ms
+++PASS M6: first open failure retries and logs its cause
+++PASS M6: first query failure retries and logs its cause
+++PASS M6: persistent failures fail open within budget and log both causes
+++PASS M6: seal: hook query retry delay is 50 ms and attempt ceiling is 10
+++PASS M7: repeated BUSY failures return hits while budget allows
+++PASS M7: persistent BUSY queries stop before budget with a query reserve
+++PASS M7: seal: hook query reserve is 150 ms
+diff --cc docs/reviews/knowledge-busy-2026-11-02/build-9-checks.txt
+index 00000000,00000000..fe9557f9
+new file mode 100644
+--- /dev/null
++++ b/docs/reviews/knowledge-busy-2026-11-02/build-9-checks.txt
+@@@ -1,0 -1,0 +1,32 @@@
+++
+++> nana-pi@0.5.0 map:check
+++> node scripts/code-map.mjs --check
+++
+++code map: 600 modules over scripts, apps/desk, apps/bench, apps/hive, packages/nana-pack/lib, packages/nana-pack/bin, packages/nana-pack/extensions, packages/nana-knowledge/lib, packages/nana-knowledge/bin, packages/nana-knowledge/extensions, packages/nana-stage/lib, packages/nana-stage/extensions, packages/nana-setup/lib, packages/nana-setup/bin, packages/nana-setup/claude/hooks, packages/nana-pack/tests, packages/nana-knowledge/tests, packages/nana-stage/tests, packages/nana-setup/tests, apps/desk/test, apps/bench/test; 0 without a usable contract header; 3 exempt; 0 problem(s)
+++
+++> nana-pi@0.5.0 readme:check
+++> node scripts/readme-check.mjs
+++
+++readme: 1086 claims checked; 0 problem(s)
+++requirements: 2483 total (2226 implemented · 7 planned · 55 retired · 190 untested · 5 violated); 2226 traced by tests
+++ears: 0 rows off form (allowance 0)
+++(node:74487) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://<repo>/templates/typescript/template/tests/requirements-trace.ts is not specified and it doesn't parse as CommonJS.
+++Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+++To eliminate this warning, add "type": "module" to <repo>/package.json.
+++(Use `node --trace-warnings ...` to show where the warning was created)
+++requirements tree: 0 problems; rows 2483; features 43
+++deliverables: 21 of 23 made and read by code, 21 more parked
+++deliverable note: A-093 Artifact: writer path "packages/nana-pack/bin/nana-curate.mjs" is not a tracked file at HEAD
+++deliverable note: line 493: Read by: A-100 reader path "packages/nana-pack/lib/memory-curation.mjs" is not a tracked file at HEAD
+++deliverable note: A-100 has no declared reader
+++requirements tree: 0 problems; rows 2483; features 43
+++deliverables: 21 of 23 made and read by code, 21 more parked
+++deliverable note: A-093 Artifact: writer path "packages/nana-pack/bin/nana-curate.mjs" is not a tracked file at HEAD
+++deliverable note: line 493: Read by: A-100 reader path "packages/nana-pack/lib/memory-curation.mjs" is not a tracked file at HEAD
+++deliverable note: A-100 has no declared reader
+++FEAT-013.md: size: bytes=53008 lines=214
+++summary names=0 sizes=1
+++(node:74527) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://<repo>/templates/typescript/template/tests/requirements-trace.ts is not specified and it doesn't parse as CommonJS.
+++Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+++To eliminate this warning, add "type": "module" to <repo>/package.json.
+++(Use `node --trace-warnings ...` to show where the warning was created)
+diff --cc docs/reviews/knowledge-busy-2026-11-02/build-9-class.txt
+index 00000000,00000000..b6dd87ea
+new file mode 100644
+--- /dev/null
++++ b/docs/reviews/knowledge-busy-2026-11-02/build-9-class.txt
+@@@ -1,0 -1,0 +1,1 @@@
+++hook: packages/nana-knowledge/lib/build.ts — directly imported by packages/nana-knowledge/bin/nana-knowledge.ts
+diff --cc docs/reviews/knowledge-busy-2026-11-02/build-9-generators.txt
+index 00000000,00000000..82b885fd
+new file mode 100644
+--- /dev/null
++++ b/docs/reviews/knowledge-busy-2026-11-02/build-9-generators.txt
+@@@ -1,0 -1,0 +1,19 @@@
+++
+++> nana-pi@0.5.0 map
+++> node scripts/code-map.mjs --write
+++
+++docs/code-map.md: 600 modules
+++
+++> nana-pi@0.5.0 req:tree
+++> node scripts/requirements-tree.mjs --write
+++
+++requirements tree: 0 problems; rows 2483; features 43
+++deliverables: 21 of 23 made and read by code, 21 more parked
+++deliverable note: A-093 Artifact: writer path "packages/nana-pack/bin/nana-curate.mjs" is not a tracked file at HEAD
+++deliverable note: line 493: Read by: A-100 reader path "packages/nana-pack/lib/memory-curation.mjs" is not a tracked file at HEAD
+++deliverable note: A-100 has no declared reader
+++
+++> nana-pi@0.5.0 map
+++> node scripts/code-map.mjs --write
+++
+++docs/code-map.md: 600 modules
+diff --cc docs/reviews/knowledge-busy-2026-11-02/build-9-identity.txt
+index 00000000,00000000..9633ea6c
+new file mode 100644
+--- /dev/null
++++ b/docs/reviews/knowledge-busy-2026-11-02/build-9-identity.txt
+@@@ -1,0 -1,0 +1,1 @@@
+++summary files=6528 findings=0 totals=5,0,0,4
+diff --cc docs/reviews/knowledge-busy-2026-11-02/build-9-install-check.txt
+index 00000000,00000000..ae79f77a
+new file mode 100644
+--- /dev/null
++++ b/docs/reviews/knowledge-busy-2026-11-02/build-9-install-check.txt
+@@@ -1,0 -1,0 +1,24 @@@
+++pi: <home>/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/cli.js
+++node: <home>/.hermes/node/bin/node
+++PASS install
+++PASS pi-subagents
+++PASS pi list nana-pack
+++PASS pi list nana-knowledge
+++PASS pi session
+++PASS pi turn
+++FAIL pi post-edit — write-error: write tool result is marked as an error
+++PASS pi-review
+++PASS hook set
+++PASS hook memory making
+++PASS hook shared memory
+++PASS hook roster notice
+++PASS hook verifier pipe (Bash)
+++PASS hook knowledge pull
+++PASS hook adoption
+++PASS hook objective
+++PASS doctor
+++PASS pi-worker
+++PASS readme checklist
+++settings hooks: {"SessionStart":[{"hooks":[{"type":"command","command":"node '/private/var/folders/lg/h9m6nvvd2_9d7s3hyjvdlqxr0000gn/T/nana-install-check-4Qn40E/.claude/hooks/nana-objective.mjs'","timeout":5,"statusMessage":"nana: objective + current priority"},{"type":"command","command":"node '/private/var/folders/lg/h9m6nvvd2_9d7s3hyjvdlqxr0000gn/T/nana-install-check-4Qn40E/.claude/hooks/nana-adoption.mjs'","timeout":5,"statusMessage":"nana: unadopted repositories"},{"type":"command","command":"node '/private/var/folders/lg/h9m6nvvd2_9d7s3hyjvdlqxr0000gn/T/nana-install-check-4Qn40E/.claude/hooks/nana-shared-memory.mjs'","timeout":5,"statusMessage":"nana: shared memory index"},{"type":"command","command":"node '/private/var/folders/lg/h9m6nvvd2_9d7s3hyjvdlqxr0000gn/T/nana-install-check-4Qn40E/.claude/hooks/nana-roster-notice.mjs'","timeout":5,"statusMessage":"nana: roster notice"}]}],"PreToolUse":[{"matcher":"Bash","hooks":[{"type":"command","command":"node '/private/var/folders/lg/h9m6nvvd2_9d7s3hyjvdlqxr0000gn/T/nana-install-check-4Qn40E/.claude/hooks/verifier-pipe.mjs'","timeout":5,"statusMessage":"nana: verifier pipe"}]}],"UserPromptSubmit":[{"hooks":[{"type":"command","command":"NODE_NO_WARNINGS=1 node '<repo>/packages/nana-knowledge/bin/nana-knowledge.ts' hook","timeout":5,"statusMessage":"nana: knowledge pull"}]}],"SessionEnd":[{"hooks":[{"type":"command","command":"node '/private/var/folders/lg/h9m6nvvd2_9d7s3hyjvdlqxr0000gn/T/nana-install-check-4Qn40E/.claude/hooks/nana-memory-end.mjs'","timeout":1.5,"statusMessage":"nana: memory"}]}]}
+++last pull.log record: {"ts":"2026-11-02T14:29:41.635Z","cwd":"/private/var/folders/lg/h9m6nvvd2_9d7s3hyjvdlqxr0000gn/T/nana-install-check-4Qn40E/project","session_id":null,"source":null,"reason":"ok","attempts":1,"tokens":["nana","install","check","validate","fixture","installcheck_mvzcuwjh"],"hits":["~/notes/docs/install-check.md"],"ms":3}
+++install-check home retained: /private/var/folders/lg/h9m6nvvd2_9d7s3hyjvdlqxr0000gn/T/nana-install-check-4Qn40E
+diff --cc docs/reviews/knowledge-busy-2026-11-02/build-9-m6-green.txt
+index 00000000,00000000..ab706ecf
+new file mode 100644
+--- /dev/null
++++ b/docs/reviews/knowledge-busy-2026-11-02/build-9-m6-green.txt
+@@@ -1,0 -1,0 +1,4 @@@
+++PASS M6: first open failure retries and logs its cause
+++PASS M6: first query failure retries and logs its cause
+++PASS M6: persistent failures fail open within budget and log both causes
+++PASS M6: seal: hook query retry delay is 50 ms and attempt ceiling is 10
+diff --cc docs/reviews/knowledge-busy-2026-11-02/build-9-m7-green.txt
+index 00000000,00000000..5627930c
+new file mode 100644
+--- /dev/null
++++ b/docs/reviews/knowledge-busy-2026-11-02/build-9-m7-green.txt
+@@@ -1,0 -1,0 +1,3 @@@
+++PASS M7: repeated BUSY failures return hits while budget allows
+++PASS M7: persistent BUSY queries stop before budget with a query reserve
+++PASS M7: seal: hook query reserve is 150 ms
+diff --cc docs/reviews/knowledge-busy-2026-11-02/build-9-preservation.txt
+index 00000000,00000000..631f0805
+new file mode 100644
+--- /dev/null
++++ b/docs/reviews/knowledge-busy-2026-11-02/build-9-preservation.txt
+@@@ -1,0 -1,0 +1,3 @@@
+++Non-lane differences from origin/main: 0
+++Preserved inherited lane archive and known-bug deltas; archive changed only by automatic merge.
+++M2 unchanged: true
+diff --cc docs/reviews/knowledge-busy-2026-11-02/build-9-recover-green.txt
+index 00000000,00000000..72abc04d
+new file mode 100644
+--- /dev/null
++++ b/docs/reviews/knowledge-busy-2026-11-02/build-9-recover-green.txt
+@@@ -1,0 -1,0 +1,11 @@@
+++PASS R-2400: a build over a random-bytes, a half-truncated or a page-overwritten index.db resolves and a query then hits
+++PASS R-2401: a build over a SQLite file whose docs or files table lacks a used column resolves and a query then hits
+++PASS R-2402: a pull over a page-overwritten index older than one hour starts a build that heals it, and a later pull hits
+++PASS R-2403: builds over healthy or page-damaged write-locked indexes fail, keep index.db's inode and bytes, and a fresh handle reads the committed sentinel
+++PASS R-2403: a writer arriving after recovery takes its lock is blocked before delete, then the damaged index recovers
+++PASS R-2404: a build that loses the build lock leaves a damaged index.db byte for byte
+++PASS R-2405: status on a random-bytes, half-truncated or page-overwritten index exits 0 with one line naming the damage and build --rebuild, no stack
+++PASS R-2406: build on a random-bytes, half-truncated or page-overwritten index exits 0 with one line naming the damage, no stack
+++PASS R-2407: build and build --rebuild with an unparseable sources.json over a random-bytes, half-truncated or page-overwritten index exit 0, keep index.db byte for byte and print one line naming the damage as not rebuilt
+++PASS R-2408: an unparseable sources.json over a stale healthy index keeps every row, refreshes its age and prunes an old shown file
+++PASS R-2409: an unparseable sources.json with no index exits 0, prints UNPARSEABLE and creates an empty index
+diff --cc docs/reviews/knowledge-busy-2026-11-02/build-9-red.txt
+index 00000000,00000000..1f93df93
+new file mode 100644
+--- /dev/null
++++ b/docs/reviews/knowledge-busy-2026-11-02/build-9-red.txt
+@@@ -1,0 -1,0 +1,52 @@@
+++FAIL M7: repeated BUSY failures return hits while budget allows node:internal/modules/run_main:123
+++    triggerUncaughtException(
+++    ^
+++
+++AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+++
+++undefined !== 2
+++
+++    at file://<repo>/[eval1]:37:10 {
+++  generatedMessage: true,
+++  code: 'ERR_ASSERTION',
+++  actual: undefined,
+++  expected: 2,
+++  operator: 'strictEqual',
+++  diff: 'simple'
+++}
+++
+++Node.js v22.22.2
+++
+++
+++1 !== 0
+++
+++FAIL M7: persistent BUSY queries stop before budget with a query reserve node:internal/modules/run_main:123
+++    triggerUncaughtException(
+++    ^
+++
+++AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+++
+++undefined !== 2
+++
+++    at file://<repo>/[eval1]:37:10 {
+++  generatedMessage: true,
+++  code: 'ERR_ASSERTION',
+++  actual: undefined,
+++  expected: 2,
+++  operator: 'strictEqual',
+++  diff: 'simple'
+++}
+++
+++Node.js v22.22.2
+++
+++
+++1 !== 0
+++
+++FAIL M7: seal: hook query reserve is 150 ms Expected values to be strictly equal:
+++
+++undefined !== 150
+++
+++FAIL M6: seal: hook query retry delay is 50 ms and attempt ceiling is 10 Expected values to be strictly equal:
+++
+++undefined !== 10
+++
+diff --cc docs/reviews/knowledge-busy-2026-11-02/build-9-regression.txt
+index 00000000,00000000..b3c77f16
+new file mode 100644
+--- /dev/null
++++ b/docs/reviews/knowledge-busy-2026-11-02/build-9-regression.txt
+@@@ -1,0 -1,0 +1,141 @@@
+++PASS fail-open: not json prints nothing
+++PASS fail-open: empty stdin prints nothing
+++PASS fail-open: json null prints nothing
+++PASS fail-open: json array prints nothing
+++PASS fail-open: json string prints nothing
+++PASS fail-open: missing prompt prints nothing
+++PASS fail-open: prompt is a number prints nothing
+++PASS fail-open: prompt is an object prints nothing
+++PASS not-a-string skip leaves pull.log byte-identical
+++PASS hook skips short prompts
+++PASS too-short skip leaves pull.log byte-identical
+++PASS hook skips slash commands
+++PASS slash-command skip leaves pull.log byte-identical
+++PASS hook skips a system-reminder prompt
+++PASS system-reminder skip leaves pull.log byte-identical
+++PASS hook skips a SYSTEM NOTIFICATION prompt
+++PASS SYSTEM NOTIFICATION skip leaves pull.log byte-identical
+++PASS hook skips a task-notification prompt
+++PASS task-notification skip leaves pull.log byte-identical
+++PASS only the first 8 KB of a prompt is tokenized
+++PASS too-few-tokens skip leaves pull.log byte-identical
+++PASS each skip reason leaves pull.log byte-identical
+++PASS reviewer role skips output and pull-log writes
+++PASS worker role skips output and pull-log writes
+++PASS worker role control with same input is not role-skipped
+++PASS real prompt pulls pointers
+++PASS ok appends one correctly shaped row with printed hits
+++PASS block header frames the text as untrusted DATA, not instructions
+++PASS block lines are title — path — snippet
+++PASS block is under the char cap
+++PASS at most 3 pointers
+++PASS snippets are bounded at 160 chars
+++PASS shown file records what was printed
+++PASS same prompt in same session prints nothing
+++PASS all-shown repeat leaves pull.log byte-identical
+++PASS a DIFFERENT session still gets the pointers
+++PASS dedup is per session, not global
+++PASS a new topic in the same session still pulls
+++PASS over budget before retrieval prints nothing
+++PASS pre-retrieval budget appends one row with empty hits
+++PASS post-query budget fixture has retrievable hits
+++PASS post-retrieval budget with hits prints nothing and logs empty hits
+++PASS a real pull is well inside the 1500 ms budget (5 ms)
+++PASS renderBlock truncates to the cap
+++PASS renderBlock drops whole lines, never half a line
+++PASS stale index spawns a build
+++PASS fresh index spawns nothing
+++PASS an index older than 1 h is stale (a doc written this morning is pullable now)
+++PASS R-1710: a pull on an index older than one hour prints its pointers and returns before the index is rebuilt
+++PASS no index: prints nothing
+++PASS no-index appends one correctly shaped outcome row
+++PASS no index: spawns a background build
+++PASS no index: does NOT build synchronously
+++PASS bad-json is logged exactly once with its outcome
+++PASS bad-input appends one correctly shaped outcome row
+++PASS eligible invocation results each append exactly one JSONL line
+++PASS every pull log row has numeric elapsed ms
+++PASS log carries ts/cwd/session/source/tokens/hits/reason
+++PASS log tokens exclude stopwords
+++PASS no-hits appends exactly one line with empty hits
+++PASS corrupt index logs db-open-failed or query-failed, never no-hits
+++PASS CLI hook stays fail-open on a corrupt index
+++PASS CLI query exits 1 on a corrupt index
+++PASS CLI hook prints a block for a fresh session
+++PASS CLI hook prints nothing on garbage stdin
+++PASS CLI hook exits 0 on garbage stdin (no throw above)
+++PASS CLI hook emits no stderr warning noise
+++PASS R-228: seal: STDIN_MAX_BYTES is 256 KB
+++NOTE stdin cap: at-cap 262144 bytes -> 324 chars, over-cap 262145 bytes -> 0 chars, reason bad-json
+++PASS R-228: the hook command reads a payload of exactly STDIN_MAX_BYTES and cuts one byte more, printing nothing
+++PASS hung stdin: the hook exits at all (1575 ms)
+++PASS hung stdin: exit code 0
+++PASS hung stdin: prints nothing
+++PASS hung stdin: the async deadline fires (1575 ms)
+++PASS malformed stdin: exit code 0
+++PASS malformed stdin: prints nothing
+++NOTE stale pull: exit 70 ms, output closed 71 ms, rebuilt before close false, rebuilt 103 ms after close
+++PASS R-1711: the hook command on an index older than one hour prints only the pull block and a build outside its process group rebuilds the index
+++PASS three sequential lock attempts in one process: exactly one wins
+++PASS the lock file records the owning pid
+++PASS release leaves a lock owned by ANOTHER pid alone
+++PASS a lock older than the TTL is reclaimed
+++PASS the reclaimed lock is ours
+++PASS reclaim leaves no .reclaim litter behind
+++PASS release removes OUR lock
+++PASS a lock older than the TTL whose owner is ALIVE is NOT reclaimed
+++PASS ...and the alive owner's lock is left in place
+++PASS a pid-less lock older than the TTL is reclaimed
+++PASS a lock with a dead pid is reclaimed even when its mtime is fresh
+++PASS a second reclaimer loses while the reclaim lock is held
+++PASS ...and it does NOT remove the stale lock it lost the race for
+++PASS an ORPHANED reclaim lock is swept, and the sweep itself never grants the build lock
+++PASS the sweep leaves the stale lock for the next attempt to reclaim
+++PASS the next attempt then reclaims it
+++PASS 16 processes reclaim one stale lock: exactly one WON (1 winners)
+++PASS every loser reported LOST and none crashed
+++PASS the winner's lock survives every loser
+++PASS the race leaves no .reclaim litter behind
+++PASS build() fails fast while another builder holds the lock
+++PASS build() runs once the lock is free
+++PASS first build indexes both articles
+++PASS first build rows = 2 articles + 2 ledger entries
+++PASS node_modules skipped
+++PASS files > 1 MB skipped
+++PASS missing root reported, not fatal
+++PASS per-root counts
+++PASS touch (mtime only) does NOT re-index
+++PASS touch keeps the same row count
+++PASS second no-op build re-indexes nothing
+++PASS content change re-indexes exactly one file
+++PASS edited body is searchable
+++PASS removed body is NOT searchable
+++PASS no duplicate row for the re-indexed file
+++PASS deleted file is removed from the index
+++PASS deleted body is no longer searchable
+++PASS --rebuild re-indexes everything
+++PASS build reports a db size
+++PASS shown files older than 7 days pruned
+++PASS recent shown files kept
+++PASS missing root: nothing is removed
+++PASS missing root: its rows are preserved and still counted
+++PASS missing root: it is still reported missing
+++PASS missing root: its rows are still searchable
+++PASS restored root: nothing re-indexed, nothing removed
+++PASS restored root: same row count as before it vanished
+++PASS root dropped from sources.json: its rows are purged
+++PASS purged rows are no longer searchable
+++PASS the walker skips a .git folder and a nested raw folder under an articles root
+++PASS the walker skips a linked folder under an articles root (a junction on Windows)
+++PASS a file whose size and mtime are unchanged is not read: same-length new bytes stay unindexed
+++PASS R-2400: a build over a random-bytes, a half-truncated or a page-overwritten index.db resolves and a query then hits
+++PASS R-2401: a build over a SQLite file whose docs or files table lacks a used column resolves and a query then hits
+++FAIL R-2402: a pull over a page-overwritten index older than one hour starts a build that heals it, and a later pull hits
+++PASS R-2403: builds over healthy or page-damaged write-locked indexes fail, keep index.db's inode and bytes, and a fresh handle reads the committed sentinel
+++PASS R-2403: a writer arriving after recovery takes its lock is blocked before delete, then the damaged index recovers
+++PASS R-2404: a build that loses the build lock leaves a damaged index.db byte for byte
+++PASS R-2405: status on a random-bytes, half-truncated or page-overwritten index exits 0 with one line naming the damage and build --rebuild, no stack
+++PASS R-2406: build on a random-bytes, half-truncated or page-overwritten index exits 0 with one line naming the damage, no stack
+++PASS R-2407: build and build --rebuild with an unparseable sources.json over a random-bytes, half-truncated or page-overwritten index exit 0, keep index.db byte for byte and print one line naming the damage as not rebuilt
+++PASS R-2408: an unparseable sources.json over a stale healthy index keeps every row, refreshes its age and prunes an old shown file
+++PASS R-2409: an unparseable sources.json with no index exits 0, prints UNPARSEABLE and creates an empty index
+diff --cc docs/reviews/knowledge-busy-2026-11-02/build-9-report.md
+index 00000000,00000000..8740bb8c
+new file mode 100644
+--- /dev/null
++++ b/docs/reviews/knowledge-busy-2026-11-02/build-9-report.md
+@@@ -1,0 -1,0 +1,60 @@@
+++# Build 9 — budget-bounded knowledge retries
+++
+++VERDICT: PARTIAL
+++
+++The brief's scoped checks pass. The additional local install check failed its unrelated pi post-edit write check; this build does not repair that surface.
+++Spend serves the current priority's knowledge-pull work and the shared-toolkit objective.
+++
+++## Changes and rows
+++
+++- `REQUIREMENTS.md`: changed existing R-3595 and R-3596 before tests and implementation. No new IDs. R-2402's contract remains unchanged.
+++- `packages/nana-knowledge/lib/hook.ts`: retries within the remaining pull budget, imports `QUERY_BUSY_TIMEOUT_MS` from the precedent database module, reserves its busy timeout plus 150 ms, and stops at 10 total attempts. Checks again after opening and after the retry pause. Records numeric `attempts` beside `retried` and `failure`.
+++- `packages/nana-knowledge/tests/build-busy.test.mjs`: adds exactly the two requested behavior checks and one new reserve seal. The success check exercises four BUSY failures then success separately for open and query. The persistent-query check spends each synchronous busy timeout and checks the reserve and elapsed bound. All cases use the existing awaited, bounded harness and OS temporary fixtures.
+++- Existing tests changed: M6's persistent-failure helper now expects the total attempt ceiling instead of two opens; its title now says persistent failures. Its seal pins 10 attempts instead of one retry. The 50 ms delay seal remains. M2 is byte-identical to the starting tip.
+++- `packages/nana-knowledge/tests/recover.test.mjs`: the existing R-2402 case no longer insists that the first pull fail. It also accepts a successful first pull with matching hits, because the longer retry window can observe the detached repair finishing. The existing healing and later-pull assertions remain.
+++- `packages/nana-knowledge/README.md`: updates the existing retry contract and structured log fields. Keeps its existing limit: synchronous filesystem stalls and scheduler suspension cannot be hard-bounded by an in-process timer. The new reserve prevents admitting a known SQLite busy wait at the end of the budget; it does not claim an absolute wall-clock guarantee under arbitrary stalls.
+++- `docs/code-map.md` and `docs/requirements-tree.md`: regenerated using their generators.
+++- `docs/reviews/knowledge-busy-2026-11-02/build-9-*`: command output and this record. Machine paths in saved check output use placeholders.
+++
+++## Merge and precedent
+++
+++Merged `origin/main` at `f6a475658217bed9cb58b9413dd21f35e8b11673` into the lane. The sole conflict was the generated code map, resolved by regeneration. Non-lane files match main; the preservation check reports zero unexpected differences. Existing lane review records, known-bug deltas and whole archive entries remain inherited. The archive changed only through the automatic merge; no archive or known-bug file was manually edited.
+++
+++Followed all three precedent files. No helper was copied or moved. The fixed retry count becomes a total-attempt ceiling, as the brief requests. No unrequested precedent departure.
+++
+++## Wrong-code pairs
+++
+++- Before implementation: `NK_BUSY_ONLY=M7 node packages/nana-knowledge/tests/build-busy.test.mjs` exited 1 against the unchanged single-retry implementation. The new reserve seal also failed because the export did not exist. `NK_BUSY_ONLY='M6: seal' ...` exited 1 against the old count. Output: `build-9-red.txt`.
+++- Explicit code mutation: restored the old two-total-attempt ceiling in both loop conditions, leaving the new tunables, record fields and assertions intact. `NK_BUSY_ONLY='M7: repeated' node packages/nana-knowledge/tests/build-busy.test.mjs` exited 1: expected `ok`, got `db-open-failed`. Restored the budget-bounded loop; all three complete contention runs pass. Output: `build-9-single-retry-red.txt`, `build-9-busy-{1,2,3}.txt`.
+++
+++## Commands and exit codes
+++
+++- `git fetch origin`: 0.
+++- `git merge --no-commit origin/main`: 1, generated-map conflict; regenerated and staged that resolution.
+++- `npm run map:impact -- packages/nana-knowledge/lib/hook.ts`: 0, read before editing.
+++- M7 targeted green run: 0; M6 targeted green run: 0.
+++- `node packages/nana-knowledge/tests/build-busy.test.mjs`, three complete runs: 0 each, 14 checks each. Thirty M2 churn pulls returned hits and advanced the index.
+++- `node packages/nana-knowledge/tests/hook.test.mjs`: 0.
+++- `node packages/nana-knowledge/tests/incremental-build.test.mjs`: 0.
+++- `node packages/nana-knowledge/tests/recover.test.mjs`: initially 1 at R-2402; after the necessary existing-test edit, 0, 11 checks.
+++- `node packages/nana-pack/tests/test-runner.test.mjs`: 0, 53 checks.
+++- `npm run map`: 0; `npm run req:tree`: 0.
+++- `npm run map:check`: 0, 600 modules, zero problems.
+++- `npm run readme:check`: 0, 1086 claims, zero problems.
+++- `node scripts/requirements-trace.mjs --root .`: 0, 2483 rows, 2226 implemented rows traced, zero rows off form.
+++- `node scripts/requirements-tree.mjs --root .`: 0, zero problems.
+++- `node scripts/requirements-tree.mjs --check`: 0.
+++- `node scripts/known-bugs.mjs --root .`: 0, names=0; one informational size note.
+++- `git diff --check`: 0 before staging. Full staged whitespace check: 2, from verbatim test output and upstream review records. Lane-source staged check against main: 0. Preserved upstream bytes rather than editing other lanes' records. Output: `build-9-staged-whitespace.txt`.
+++- `node scripts/lane-class.mjs --root .`: 0, hook.
+++- Preservation assertions: 0; M2 unchanged and zero non-lane differences.
+++- `node packages/nana-setup/bin/install-check.mjs`: 1; 18 checks passed, pi post-edit failed with `write-error: write tool result is marked as an error`. The knowledge hook check passed. No install change was attempted. Output: `build-9-install-check.txt`.
+++- Identity scan after explicit staging: initially 1 for machine paths in saved output; replaced those paths with placeholders and reran before commit.
+++
+++The final report records the commit, post-commit check exits and push outcome. The merge index contains upstream changes already staged by Git; lane additions are staged by explicit paths. Commit message lives under TMPDIR, not in this checkout.
+++
+++## Known bugs touched and work not done
+++
+++The retry-budget bug from review round 3 is addressed by reserving the synchronous busy timeout and finish allowance. The churn misses from rounds 1, 2 and CI round 6 motivate the longer retry window; local passing churn runs do not prove those platform flakes permanently closed. No other known bug is fixed. M2's torn-line parser and its diagnostics remain unchanged.
+++
+++No locked or unlocked full suite ran: CI covers the suite. No CI run was read or awaited. No seat script ran, no issue operation occurred, and neither prohibited temporary directory was written. No independent reviewer was started. The unrelated install-check failure remains for the seat; this build must not be represented as an entirely green install rehearsal. An absolute wall-clock bound under synchronous filesystem stalls remains the documented pre-existing limitation.
+diff --cc docs/reviews/knowledge-busy-2026-11-02/build-9-runner.txt
+index 00000000,00000000..65959480
+new file mode 100644
+--- /dev/null
++++ b/docs/reviews/knowledge-busy-2026-11-02/build-9-runner.txt
+@@@ -1,0 -1,0 +1,55 @@@
+++PASS collects every test file directly under a package tests dir 
+++PASS collection does not recurse and takes only .test.mjs files 
+++PASS a path segment named fixtures is never collected 
+++PASS each file runs with --experimental-strip-types from its package dir 
+++PASS each file gets a fresh temp HOME and USERPROFILE, not the real one 
+++PASS the temp HOME is per file, not shared between files 
+++PASS every child disables git auto gc without replacing caller git config entries 
+++PASS a failing file's TMPDIR and leaked contents are removed 
+++PASS a file that exits non-zero is FAIL and the run exits 1 
+++PASS a file killed by a signal is FAIL, naming the signal 
+++PASS a FAIL line from an exit-0 file is a WARN and does not flip the verdict 
+++PASS an exit-0 file that printed only SKIP lines is FAIL without a declared precondition 
+++PASS a silent exit-0 file is FAIL without a declared precondition 
+++PASS without --verbose a passing file's output is hidden and a failing file's diagnostic lines are shown 
+++PASS in non-verbose mode a failing file prints its first 20 failing check lines 
+++PASS one line per file, then a totals line with both tallies, exiting 1 on a failure 
+++PASS each test gets a unique TMPDIR and the runner removes leaked temp contents 
+++PASS ambient NANA_ vars are scrubbed from the child env and NANA_TEST_ knobs are kept 
+++PASS PI_CODING_AGENT_DIR is scrubbed too and the rest of PI_ is left alone 
+++PASS CLAUDE_CONFIG_DIR is scrubbed from the child env 
+++PASS a file declared unrunnable on this platform SKIPs with its reason printed 
+++PASS study tasks SKIP only when their declared extension prerequisite is absent 
+++PASS study tasks run when their declared extension prerequisite exists 
+++PASS R-1986: checkout spelling skips exactly when the temporary volume has no second letter-case spelling 
+++PASS a substring argument runs only the files whose repo-relative path contains it 
+++PASS --verbose streams a passing file's own output 
+++PASS no match says so, exits 1, and still removes its scratch dir 
+++PASS NANA_TEST_TIMEOUT_MS sets the per-file timeout and a timed-out file is FAIL 
+++PASS the timeout kill takes the child's whole process tree with it 
+++PASS the scratch dir is removed after the run 
+++PASS a timed-out file's TMPDIR and leaked contents are removed 
+++PASS tracked mutation fails naming the tracked file while untracked files do not appear 
+++PASS tracked mutation is detected when the file was already dirty before the run 
+++PASS staging an already-dirty tracked file is detected without a working-tree change 
+++PASS after a child exits the runner waits only a bounded drain for stdio to close 
+++PASS termination cleans the active process tree and runner temp roots (external signals on POSIX; handler trigger on Windows) 
+++PASS --self-test adds the runner's own fixtures, each gets its expected verdict, and the run exits non-zero 
+++PASS NANA_TEST_SELFTEST=1 is the same as --self-test 
+++PASS R-1270: with the coverage knob unset, the runner prints no knob line, writes no record or completion file, and passes the caller's NODE_V8_COVERAGE and NODE_OPTIONS unchanged, absent or set 
+++PASS R-2546: with the record knob set, the runner writes one run record with every file's label, seconds and cause, each unnamed failure, the exit code, wall seconds, job count, platform and coverage 
+++PASS R-2753: the run record names the default per-file time limit the runner applied 
+++PASS R-3433: whole-run records carry the actual path filters, empty for an unfiltered run 
+++PASS R-2880: a record-fixture file that passes after 1 second is labelled PASS with no cause, and the file that outlives the record limit is labelled FAIL timed out, serial and parallel 
+++PASS seal: the record fixture's per-file limit is 5 seconds, its slow file passes after 1 second and its timing-out file ends itself after 25 seconds 
+++PASS the source check detects direct mkdtemp calls while ignoring only generated leak fixtures 
+++PASS the shared temp helper removes its registered root when the process exits 
+++PASS R-2666: a finished file whose temp folder stays busy gets one FAIL line naming the file, the folder and the code, counts as one failure, and every other file still runs, serial and parallel 
+++PASS seal: a finished file's temp folder removal retries 5 times on a 100 ms step 
+++PASS R-1380: win32 SKIPs each file on the declared Windows skip list with its reason and never starts it 
+++PASS R-1381: off win32 each file on the declared Windows skip list runs 
+++PASS R-1382: win32 still runs each desk and bench file off the declared Windows skip list 
+++PASS R-1383: the declared Windows skip list names only collected desk and bench test files 
+++PASS R-1521: the declared Windows skip list names no bench test file 
+++
+++all checks passed
+diff --cc docs/reviews/knowledge-busy-2026-11-02/build-9-single-retry-red.txt
+index 00000000,00000000..cfa659fb
+new file mode 100644
+--- /dev/null
++++ b/docs/reviews/knowledge-busy-2026-11-02/build-9-single-retry-red.txt
+@@@ -1,0 -1,0 +1,24 @@@
+++FAIL M7: repeated BUSY failures return hits while budget allows node:internal/modules/run_main:123
+++    triggerUncaughtException(
+++    ^
+++
+++AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++++ actual - expected
+++
++++ 'db-open-failed'
+++- 'ok'
+++
+++    at file://<repo>/[eval1]:37:10 {
+++  generatedMessage: true,
+++  code: 'ERR_ASSERTION',
+++  actual: 'db-open-failed',
+++  expected: 'ok',
+++  operator: 'strictEqual',
+++  diff: 'simple'
+++}
+++
+++Node.js v22.22.2
+++
+++
+++1 !== 0
+++
+diff --cc docs/reviews/knowledge-busy-2026-11-02/build-9-staged-whitespace.txt
+index 00000000,00000000..c8b64ba6
+new file mode 100644
+--- /dev/null
++++ b/docs/reviews/knowledge-busy-2026-11-02/build-9-staged-whitespace.txt
+@@@ -1,0 -1,0 +1,1172 @@@
+++docs/reviews/knowledge-busy-2026-11-02/build-9-red.txt:52: new blank line at EOF.
+++docs/reviews/knowledge-busy-2026-11-02/build-9-runner.txt:1: trailing whitespace.
++++PASS collects every test file directly under a package tests dir 
+++docs/reviews/knowledge-busy-2026-11-02/build-9-runner.txt:2: trailing whitespace.
++++PASS collection does not recurse and takes only .test.mjs files 
+++docs/reviews/knowledge-busy-2026-11-02/build-9-runner.txt:3: trailing whitespace.
++++PASS a path segment named fixtures is never collected 
+++docs/reviews/knowledge-busy-2026-11-02/build-9-runner.txt:4: trailing whitespace.
++++PASS each file runs with --experimental-strip-types from its package dir 
+++docs/reviews/knowledge-busy-2026-11-02/build-9-runner.txt:5: trailing whitespace.
++++PASS each file gets a fresh temp HOME and USERPROFILE, not the real one 
+++docs/reviews/knowledge-busy-2026-11-02/build-9-runner.txt:6: trailing whitespace.
++++PASS the temp HOME is per file, not shared between files 
+++docs/reviews/knowledge-busy-2026-11-02/build-9-runner.txt:7: trailing whitespace.
++++PASS every child disables git auto gc without replacing caller git config entries 
+++docs/reviews/knowledge-busy-2026-11-02/build-9-runner.txt:8: trailing whitespace.
++++PASS a failing file's TMPDIR and leaked contents are removed 
+++docs/reviews/knowledge-busy-2026-11-02/build-9-runner.txt:9: trailing whitespace.
++++PASS a file that exits non-zero is FAIL and the run exits 1 
+++docs/reviews/knowledge-busy-2026-11-02/build-9-runner.txt:10: trailing whitespace.
++++PASS a file killed by a signal is FAIL, naming the signal 
+++docs/reviews/knowledge-busy-2026-11-02/build-9-runner.txt:11: trailing whitespace.
++++PASS a FAIL line from an exit-0 file is a WARN and does not flip the verdict 
+++docs/reviews/knowledge-busy-2026-11-02/build-9-runner.txt:12: trailing whitespace.
++++PASS an exit-0 file that printed only SKIP lines is FAIL without a declared precondition 
+++docs/reviews/knowledge-busy-2026-11-02/build-9-runner.txt:13: trailing whitespace.
++++PASS a silent exit-0 file is FAIL without a declared precondition 
+++docs/reviews/knowledge-busy-2026-11-02/build-9-runner.txt:14: trailing whitespace.
++++PASS without --verbose a passing file's output is hidden and a failing file's diagnostic lines are shown 
+++docs/reviews/knowledge-busy-2026-11-02/build-9-runner.txt:15: trailing whitespace.
++++PASS in non-verbose mode a failing file prints its first 20 failing check lines 
+++docs/reviews/knowledge-busy-2026-11-02/build-9-runner.txt:16: trailing whitespace.
++++PASS one line per file, then a totals line with both tallies, exiting 1 on a failure 
+++docs/reviews/knowledge-busy-2026-11-02/build-9-runner.txt:17: trailing whitespace.
++++PASS each test gets a unique TMPDIR and the runner removes leaked temp contents 
+++docs/reviews/knowledge-busy-2026-11-02/build-9-runner.txt:18: trailing whitespace.
++++PASS ambient NANA_ vars are scrubbed from the child env and NANA_TEST_ knobs are kept 
+++docs/reviews/knowledge-busy-2026-11-02/build-9-runner.txt:19: trailing whitespace.
++++PASS PI_CODING_AGENT_DIR is scrubbed too and the rest of PI_ is left alone 
+++docs/reviews/knowledge-busy-2026-11-02/build-9-runner.txt:20: trailing whitespace.
++++PASS CLAUDE_CONFIG_DIR is scrubbed from the child env 
+++docs/reviews/knowledge-busy-2026-11-02/build-9-runner.txt:21: trailing whitespace.
++++PASS a file declared unrunnable on this platform SKIPs with its reason printed 
+++docs/reviews/knowledge-busy-2026-11-02/build-9-runner.txt:22: trailing whitespace.
++++PASS study tasks SKIP only when their declared extension prerequisite is absent 
+++docs/reviews/knowledge-busy-2026-11-02/build-9-runner.txt:23: trailing whitespace.
++++PASS study tasks run when their declared extension prerequisite exists 
+++docs/reviews/knowledge-busy-2026-11-02/build-9-runner.txt:24: trailing whitespace.
++++PASS R-1986: checkout spelling skips exactly when the temporary volume has no second letter-case spelling 
+++docs/reviews/knowledge-busy-2026-11-02/build-9-runner.txt:25: trailing whitespace.
++++PASS a substring argument runs only the files whose repo-relative path contains it 
+++docs/reviews/knowledge-busy-2026-11-02/build-9-runner.txt:26: trailing whitespace.
++++PASS --verbose streams a passing file's own output 
+++docs/reviews/knowledge-busy-2026-11-02/build-9-runner.txt:27: trailing whitespace.
++++PASS no match says so, exits 1, and still removes its scratch dir 
+++docs/reviews/knowledge-busy-2026-11-02/build-9-runner.txt:28: trailing whitespace.
++++PASS NANA_TEST_TIMEOUT_MS sets the per-file timeout and a timed-out file is FAIL 
+++docs/reviews/knowledge-busy-2026-11-02/build-9-runner.txt:29: trailing whitespace.
++++PASS the timeout kill takes the child's whole process tree with it 
+++docs/reviews/knowledge-busy-2026-11-02/build-9-runner.txt:30: trailing whitespace.
++++PASS the scratch dir is removed after the run 
+++docs/reviews/knowledge-busy-2026-11-02/build-9-runner.txt:31: trailing whitespace.
++++PASS a timed-out file's TMPDIR and leaked contents are removed 
+++docs/reviews/knowledge-busy-2026-11-02/build-9-runner.txt:32: trailing whitespace.
++++PASS tracked mutation fails naming the tracked file while untracked files do not appear 
+++docs/reviews/knowledge-busy-2026-11-02/build-9-runner.txt:33: trailing whitespace.
++++PASS tracked mutation is detected when the file was already dirty before the run 
+++docs/reviews/knowledge-busy-2026-11-02/build-9-runner.txt:34: trailing whitespace.
++++PASS staging an already-dirty tracked file is detected without a working-tree change 
+++docs/reviews/knowledge-busy-2026-11-02/build-9-runner.txt:35: trailing whitespace.
++++PASS after a child exits the runner waits only a bounded drain for stdio to close 
+++docs/reviews/knowledge-busy-2026-11-02/build-9-runner.txt:36: trailing whitespace.
++++PASS termination cleans the active process tree and runner temp roots (external signals on POSIX; handler trigger on Windows) 
+++docs/reviews/knowledge-busy-2026-11-02/build-9-runner.txt:37: trailing whitespace.
++++PASS --self-test adds the runner's own fixtures, each gets its expected verdict, and the run exits non-zero 
+++docs/reviews/knowledge-busy-2026-11-02/build-9-runner.txt:38: trailing whitespace.
++++PASS NANA_TEST_SELFTEST=1 is the same as --self-test 
+++docs/reviews/knowledge-busy-2026-11-02/build-9-runner.txt:39: trailing whitespace.
++++PASS R-1270: with the coverage knob unset, the runner prints no knob line, writes no record or completion file, and passes the caller's NODE_V8_COVERAGE and NODE_OPTIONS unchanged, absent or set 
+++docs/reviews/knowledge-busy-2026-11-02/build-9-runner.txt:40: trailing whitespace.
++++PASS R-2546: with the record knob set, the runner writes one run record with every file's label, seconds and cause, each unnamed failure, the exit code, wall seconds, job count, platform and coverage 
+++docs/reviews/knowledge-busy-2026-11-02/build-9-runner.txt:41: trailing whitespace.
++++PASS R-2753: the run record names the default per-file time limit the runner applied 
+++docs/reviews/knowledge-busy-2026-11-02/build-9-runner.txt:42: trailing whitespace.
++++PASS R-3433: whole-run records carry the actual path filters, empty for an unfiltered run 
+++docs/reviews/knowledge-busy-2026-11-02/build-9-runner.txt:43: trailing whitespace.
++++PASS R-2880: a record-fixture file that passes after 1 second is labelled PASS with no cause, and the file that outlives the record limit is labelled FAIL timed out, serial and parallel 
+++docs/reviews/knowledge-busy-2026-11-02/build-9-runner.txt:44: trailing whitespace.
++++PASS seal: the record fixture's per-file limit is 5 seconds, its slow file passes after 1 second and its timing-out file ends itself after 25 seconds 
+++docs/reviews/knowledge-busy-2026-11-02/build-9-runner.txt:45: trailing whitespace.
++++PASS the source check detects direct mkdtemp calls while ignoring only generated leak fixtures 
+++docs/reviews/knowledge-busy-2026-11-02/build-9-runner.txt:46: trailing whitespace.
++++PASS the shared temp helper removes its registered root when the process exits 
+++docs/reviews/knowledge-busy-2026-11-02/build-9-runner.txt:47: trailing whitespace.
++++PASS R-2666: a finished file whose temp folder stays busy gets one FAIL line naming the file, the folder and the code, counts as one failure, and every other file still runs, serial and parallel 
+++docs/reviews/knowledge-busy-2026-11-02/build-9-runner.txt:48: trailing whitespace.
++++PASS seal: a finished file's temp folder removal retries 5 times on a 100 ms step 
+++docs/reviews/knowledge-busy-2026-11-02/build-9-runner.txt:49: trailing whitespace.
++++PASS R-1380: win32 SKIPs each file on the declared Windows skip list with its reason and never starts it 
+++docs/reviews/knowledge-busy-2026-11-02/build-9-runner.txt:50: trailing whitespace.
++++PASS R-1381: off win32 each file on the declared Windows skip list runs 
+++docs/reviews/knowledge-busy-2026-11-02/build-9-runner.txt:51: trailing whitespace.
++++PASS R-1382: win32 still runs each desk and bench file off the declared Windows skip list 
+++docs/reviews/knowledge-busy-2026-11-02/build-9-runner.txt:52: trailing whitespace.
++++PASS R-1383: the declared Windows skip list names only collected desk and bench test files 
+++docs/reviews/knowledge-busy-2026-11-02/build-9-runner.txt:53: trailing whitespace.
++++PASS R-1521: the declared Windows skip list names no bench test file 
+++docs/reviews/knowledge-busy-2026-11-02/build-9-single-retry-red.tx

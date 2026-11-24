@@ -1,0 +1,99 @@
+diff --git a/docs/code-map.md b/docs/code-map.md
+index d60e136f..296cb05c 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -2906,7 +2906,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **outputs** — JOBS_FLAG, SUITE_JOBS, SUITE_JOBS_ENV, RUN_ALONE, the finished-file temporary-folder removal retry count and delay, and checkoutSpellingSkipReason
+ - **effects** — disk (checkoutSpellingSkipReason creates and removes one temporary probe folder)
+ - **errors** — checkoutSpellingSkipReason propagates temporary-folder creation errors
+-- **callers** — `packages/nana-pack/tests/lane-class.test.mjs`, `packages/nana-pack/tests/runtime-map.test.mjs`, `packages/nana-pack/tests/test-locked.test.mjs`, `packages/nana-pack/tests/test-runner-parallel.test.mjs`, `packages/nana-pack/tests/test-runner.test.mjs`, `packages/nana-setup/tests/memory-end-hook.test.mjs`, `scripts/test-locked.mjs`, `scripts/test.mjs`
++- **callers** — `packages/nana-pack/tests/lane-class.test.mjs`, `packages/nana-pack/tests/profile-fixture.mjs`, `packages/nana-pack/tests/runtime-map.test.mjs`, `packages/nana-pack/tests/test-locked.test.mjs`, `packages/nana-pack/tests/test-runner-parallel.test.mjs`, `packages/nana-pack/tests/test-runner.test.mjs`, `packages/nana-setup/tests/memory-end-hook.test.mjs`, `scripts/test-locked.mjs`, `scripts/test.mjs`
+ - **callees** — —
+ 
+ ### `packages/nana-pack/lib/tree-kill-scan.mjs`
+@@ -4119,7 +4119,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **effects** — disk, process
+ - **errors** — Throws on failed fixture commands.
+ - **callers** — `packages/nana-pack/tests/memory-run-fixture.mjs`, `packages/nana-pack/tests/memory-run-recovery.test.mjs`, `packages/nana-pack/tests/memory-run-seals.test.mjs`, `packages/nana-pack/tests/memory-run.test.mjs`, `packages/nana-pack/tests/memory-session-end.test.mjs`, `packages/nana-pack/tests/profile-store.test.mjs`, `packages/nana-pack/tests/profile-sync.test.mjs`, `packages/nana-setup/tests/memory-end-hook.test.mjs`, `packages/nana-setup/tests/memory-end-wiring.test.mjs`
+-- **callees** — `packages/nana-pack/bin/nana-profile.mjs`, `packages/nana-pack/lib/json-text.mjs`, `packages/nana-pack/lib/memory-making-config.mjs`, `packages/nana-pack/lib/suite-records-config.mjs`, `packages/nana-pack/tests/tmp-dir.mjs`
++- **callees** — `packages/nana-pack/bin/nana-profile.mjs`, `packages/nana-pack/lib/json-text.mjs`, `packages/nana-pack/lib/memory-making-config.mjs`, `packages/nana-pack/lib/suite-records-config.mjs`, `packages/nana-pack/lib/test-runner-config.mjs`, `packages/nana-pack/tests/tmp-dir.mjs`
+ 
+ ### `packages/nana-pack/tests/profile-store.test.mjs`
+ 
+@@ -5432,7 +5432,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **errors** — Assertion failures set exit code one.
+ - **callers** — —
+ - **callees** — `packages/nana-pack/bin/nana-memory.mjs`, `packages/nana-pack/lib/memory-run.mjs`, `packages/nana-pack/lib/memory-start.mjs`, `packages/nana-pack/lib/test-runner-config.mjs`, `packages/nana-pack/tests/profile-fixture.mjs`, `packages/nana-setup/claude/hooks/nana-memory-end.mjs`, `packages/nana-setup/lib/memory-end-config.mjs`, `packages/nana-setup/lib/shared-memory-input.mjs`, `packages/nana-setup/tests/tmp-dir.mjs`
+-- **unresolved launches** — line 28: spawn · line 71: spawn
++- **unresolved launches** — line 31: spawn · line 74: spawn
+ 
+ ### `packages/nana-setup/tests/memory-end-wiring.test.mjs`
+ 
+diff --git a/packages/nana-pack/tests/profile-fixture.mjs b/packages/nana-pack/tests/profile-fixture.mjs
+index f8dc5870..04942fb1 100644
+--- a/packages/nana-pack/tests/profile-fixture.mjs
++++ b/packages/nana-pack/tests/profile-fixture.mjs
+@@ -15,6 +15,7 @@ import assert from 'node:assert/strict';
+ import { parseJsonBytes } from '../lib/json-text.mjs';
+ import { USER_KIND_WORDS } from '../lib/memory-making-config.mjs';
+ import { GH_COMMAND_ENV } from '../lib/suite-records-config.mjs';
++import { TEMP_REMOVE_RETRIES, TEMP_REMOVE_RETRY_DELAY_MS } from '../lib/test-runner-config.mjs';
+ import { tmpDir } from "./tmp-dir.mjs";
+ export const root = fileURLToPath(new URL('../../..', import.meta.url));
+ export const cli = path.join(root, 'packages/nana-pack/bin/nana-profile.mjs');
+@@ -46,7 +47,7 @@ export function fixture() {
+   });
+   const f={dir,agent,env:e,remote,run,asyncRun}; clones.push(f); return f;
+  };
+- return { temp,env,main,bare,git,clone,clones,close:()=>fs.rmSync(temp,{recursive:true,force:true}) };
++ return { temp,env,main,bare,git,clone,clones,close:()=>fs.rmSync(temp,{recursive:true,force:true,maxRetries:TEMP_REMOVE_RETRIES,retryDelay:TEMP_REMOVE_RETRY_DELAY_MS}) };
+ }
+ export function ok(r) { assert.equal(r.status,0,r.stderr||r.stdout); return r.stdout; }
+ export function refused(r,line) { assert.notEqual(r.status,0); assert.equal(r.stderr.trim(),line); }
+diff --git a/packages/nana-setup/tests/memory-end-hook.test.mjs b/packages/nana-setup/tests/memory-end-hook.test.mjs
+index caa88e41..2eb97403 100644
+--- a/packages/nana-setup/tests/memory-end-hook.test.mjs
++++ b/packages/nana-setup/tests/memory-end-hook.test.mjs
+@@ -23,6 +23,9 @@ const td = tmpDir(path.join(os.tmpdir(), 'memory-end-'));
+ const env = { PATH: process.env.PATH, SystemRoot: process.env.SystemRoot, HOME: td, USERPROFILE: td, PI_CODING_AGENT_DIR: td };
+ const load = () => import('../claude/hooks/nana-memory-end.mjs');
+ const config = () => import('../lib/memory-end-config.mjs');
++const DETACHED_FIXTURE_EXIT_WAIT_MS = 10_000;
++let detachedFixturePidFile;
++function isProcessRunning(pid) { try { process.kill(pid,0); return true; } catch (error) { return error.code !== 'ESRCH'; } }
+ const raw = (extra={}) => JSON.stringify({transcript_path:'synthetic.jsonl',cwd:td,...extra});
+ const runChild = (file, input, open=false) => new Promise((resolve,reject)=>{
+  const started=Date.now(), child=spawn(process.execPath,[file],{env,detached:process.platform!=='win32',stdio:['pipe','pipe','pipe']});
+@@ -66,15 +69,15 @@ try {
+  await check('R-3355: run survives hook exit and timeout descendant kill',async()=>{
+   const {MEMORY_END_TIMEOUT_SECONDS}=await config();const tree=path.join(td,'tree');
+   for(const [source,target] of [[hook,'packages/nana-setup/claude/hooks/nana-memory-end.mjs'],[fileURLToPath(new URL('../lib/shared-memory-input.mjs',import.meta.url)),'packages/nana-setup/lib/shared-memory-input.mjs'],[fileURLToPath(new URL('../lib/memory-end-config.mjs',import.meta.url)),'packages/nana-setup/lib/memory-end-config.mjs'],[fileURLToPath(new URL('../../nana-pack/lib/memory-start.mjs',import.meta.url)),'packages/nana-pack/lib/memory-start.mjs']]){const dest=path.join(tree,target);fs.mkdirSync(path.dirname(dest),{recursive:true});fs.copyFileSync(source,dest);}
+-  const cli=path.join(tree,'packages/nana-pack/bin/nana-memory.mjs'),marker=path.join(td,'marker'),spawned=path.join(td,'spawned');fs.mkdirSync(path.dirname(cli),{recursive:true});
+-  fs.writeFileSync(cli,`import fs from 'node:fs';fs.writeFileSync(${JSON.stringify(spawned)},String(Date.now()));setTimeout(()=>fs.writeFileSync(${JSON.stringify(marker)},'finished'),3000);`);
++  const cli=path.join(tree,'packages/nana-pack/bin/nana-memory.mjs'),marker=path.join(td,'marker'),spawned=path.join(td,'spawned');detachedFixturePidFile=path.join(td,'detached-pid');fs.mkdirSync(path.dirname(cli),{recursive:true});
++  fs.writeFileSync(cli,`import fs from 'node:fs';fs.writeFileSync(${JSON.stringify(spawned)},String(Date.now()));fs.writeFileSync(${JSON.stringify(detachedFixturePidFile)},String(process.pid));setTimeout(()=>fs.writeFileSync(${JSON.stringify(marker)},'finished'),3000);`);
+   const child=spawn(process.execPath,[path.join(tree,'packages/nana-setup/claude/hooks/nana-memory-end.mjs')],{env,detached:process.platform!=='win32',stdio:['pipe','pipe','pipe']});
+   let exit=null,stdout='',stderr='';child.on('exit',code=>{exit={code,at:Date.now()};});child.stdout.on('data',x=>stdout+=x);child.stderr.on('data',x=>stderr+=x);child.stdin.end(raw());
+   await new Promise(r=>setTimeout(r,MEMORY_END_TIMEOUT_SECONDS*1000));
+   if(process.platform==='win32')spawnSync('taskkill',['/PID',String(child.pid),'/T','/F'],{windowsHide:true,timeout:3000});
+   else {const ps=spawnSync('ps',['-A','-o','pid=,ppid='],{encoding:'utf8',timeout:3000});const rows=ps.stdout.trim().split(/\r?\n/).map(s=>s.trim().split(/\s+/).map(Number));const ids=new Set([child.pid]);let size;do{size=ids.size;for(const [pid,ppid]of rows)if(ids.has(ppid))ids.add(pid);}while(ids.size!==size);try{process.kill(-child.pid,'SIGKILL');}catch{}for(const pid of ids)try{process.kill(pid,'SIGKILL');}catch{}}
+-  const deadline=Date.now()+10000;while(!fs.existsSync(marker)&&Date.now()<deadline)await new Promise(r=>setTimeout(r,50));
+-  assert.ok(fs.existsSync(spawned),'fixture must start even in CI');assert.ok(exit,'hook exited before timeout kill');assert.equal(exit.code,0);assert.ok(exit.at-Number(fs.readFileSync(spawned,'utf8'))<500,'spawn last, exit immediately');assert.equal(stdout,'');assert.equal(stderr,'');assert.ok(fs.existsSync(marker),'detached run finished');
++  const deadline=Date.now()+DETACHED_FIXTURE_EXIT_WAIT_MS;while((!fs.existsSync(marker)||!fs.existsSync(detachedFixturePidFile)||isProcessRunning(Number(fs.readFileSync(detachedFixturePidFile,'utf8'))))&&Date.now()<deadline)await new Promise(r=>setTimeout(r,50));
++  assert.ok(fs.existsSync(spawned),'fixture must start even in CI');assert.ok(exit,'hook exited before timeout kill');assert.equal(exit.code,0);assert.ok(exit.at-Number(fs.readFileSync(spawned,'utf8'))<500,'spawn last, exit immediately');assert.equal(stdout,'');assert.equal(stderr,'');assert.ok(fs.existsSync(marker),'detached run finished');assert.ok(fs.existsSync(detachedFixturePidFile),'detached fixture recorded its pid');assert.equal(isProcessRunning(Number(fs.readFileSync(detachedFixturePidFile,'utf8'))),false,'detached fixture exited');
+  });
+  // req: R-3358
+  await check('R-3358: seal entry timeout',async()=>assert.equal((await config()).MEMORY_END_TIMEOUT_SECONDS,1.5));
+@@ -82,5 +85,10 @@ try {
+  await check('R-3359: seal stdin deadline',async()=>assert.equal((await config()).MEMORY_STDIN_DEADLINE_MS,300));
+  // req: R-3360
+  await check('R-3360: seal hook identity',async()=>assert.deepEqual((await config()).MEMORY_END_ENTRY,{event:'SessionEnd',file:'nana-memory-end.mjs',statusMessage:'nana: memory'}));
+-// The detached fixture may still hold its cwd briefly after writing its marker on Windows.
+-} finally {fs.rmSync(td,{recursive:true,force:true,maxRetries:TEMP_REMOVE_RETRIES,retryDelay:TEMP_REMOVE_RETRY_DELAY_MS});}
++} finally {
++ if(detachedFixturePidFile&&fs.existsSync(detachedFixturePidFile)){
++  const pid=Number(fs.readFileSync(detachedFixturePidFile,'utf8')),deadline=Date.now()+DETACHED_FIXTURE_EXIT_WAIT_MS;
++  while(isProcessRunning(pid)&&Date.now()<deadline)await new Promise(r=>setTimeout(r,50));
++ }
++ fs.rmSync(td,{recursive:true,force:true,maxRetries:TEMP_REMOVE_RETRIES,retryDelay:TEMP_REMOVE_RETRY_DELAY_MS});
++}

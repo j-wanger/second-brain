@@ -1,0 +1,34 @@
+diff --git a/packages/nana-pack/bin/pi-worker.mjs b/packages/nana-pack/bin/pi-worker.mjs
+index fcd89540..6237d191 100755
+--- a/packages/nana-pack/bin/pi-worker.mjs
++++ b/packages/nana-pack/bin/pi-worker.mjs
+@@ -62,11 +62,9 @@ let childEnv = {};
+ let maxArg;
+ let laneRoot, laneGitDir, briefPath, preambleFile, laneLock;
+ let validateLaneAttempt = () => null;
+-if (duplicateOwnOption) {
+-	if (laneMode) laneFailure(`duplicate option ${duplicateOwnOption}`);
+-	process.stderr.write(`pi-worker: duplicate option ${duplicateOwnOption}\n`);
+-	process.exit(1);
+-}
++// Duplicates are refused only in lane mode; non-lane parsing stays byte-identical to the
++// pre-lane launcher (first occurrence wins) — astra land r7 on t3-launcher.
++if (duplicateOwnOption && laneMode) laneFailure(`duplicate option ${duplicateOwnOption}`);
+ for (const [flag, present, arg] of [['--lane', lanePresent, lane], ['--brief', briefPresent, brief], ['--max-secs', maxPresent, maxRaw]]) {
+ 	if (present && (arg === null || arg === '' || arg.startsWith('-'))) laneFailure(`${flag} requires a value`);
+ }
+diff --git a/packages/nana-pack/tests/worker-lane.test.mjs b/packages/nana-pack/tests/worker-lane.test.mjs
+index d995bcfd..513edd0d 100644
+--- a/packages/nana-pack/tests/worker-lane.test.mjs
++++ b/packages/nana-pack/tests/worker-lane.test.mjs
+@@ -35,6 +35,10 @@ const run = (cwd, args, more = {}, piArgs = []) => spawnSync(process.execPath, [
+ 	env: { ...process.env, PATH: `${stubDir}${path.delimiter}${process.env.PATH}`, HOME: temp, ...more },
+ });
+ const check = (title, ok, detail = "") => { console.log(ok ? "PASS" : "FAIL", title, ok ? "" : detail); if (!ok) process.exitCode = 1; };
++const legacyRepeat = run(lane, ["--poll", "0.1"], {}, ["-p", "legacy"]);
++// req: R-960
++check("non-lane repeated worker options keep the legacy first-occurrence behaviour", legacyRepeat.status === 0 && !/duplicate option/.test(legacyRepeat.stderr), legacyRepeat.stderr);
++fs.rmSync(piSpawnMarker, { force: true }); fs.rmSync(out, { force: true });
+ // req: R-960
+ check("non-lane usage text remains the legacy form", spawnSync(process.execPath, [worker], { cwd: lane, encoding: "utf8" }).stderr === "usage: pi-worker.mjs --out <file> [--stall-secs N] [--retries N] [--poll N] -- <pi args...>\n");
+ // req: R-960

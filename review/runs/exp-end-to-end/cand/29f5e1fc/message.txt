@@ -1,0 +1,23 @@
+29f5e1fc87e4e28f1cb08f900044050e02696f85
+Mon Nov 9 12:51:49 2026 -0500
+helper-start: trim pi child context and log actual session sections
+
+Use explicit kept skills and omit objective context for launcher-role pi
+children. Replace the pi builder's digest with the feature-file read duty;
+keep Claude builder and reviewer digests unchanged.
+
+Callers changed: pi-worker and pi-review no longer call piContextLoad.
+They opt into pi-watchdog's explicit per-attempt sessions and post-attempt
+logging through context-load-log. Remove promptSectionParts with its two
+measurement-only module callers. collectBuildUsage reads nested attempt
+folders as well as legacy flat sessions, preserving usage accounting.
+
+Retire measurement-only and inlined pi digest cases; keep one new sealed
+skill-list test with observed old-code red and implemented green. Mark
+remaining unpinned contracts honestly and document blocked real-launch
+validation. Record the three requested priority-lock bugs without fixes.
+
+Checks: filtered importer run 1977 pass / 10 skip; additional launcher
+readers green; final touched tests 105 pass / 3 skip. Trace, map, README,
+requirements tree and TypeScript syntax green. CI covers the full suite.
+

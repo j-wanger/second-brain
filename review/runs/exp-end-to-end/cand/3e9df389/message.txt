@@ -1,0 +1,27 @@
+3e9df389fdc330da9e38d9c903181af4eb8b6de6
+Sat Oct 17 20:52:58 2026 -0400
+win-session-start: fix 4 Windows CI failures from run 1 — path-separator test bugs, FIFO and owner skips on win32
+
+Windows CI run 39082975152 (draft PR #18) showed objective-golden.test.mjs
+running to its end with 10 failures, all test-side:
+
+- 13d and 13e built their expected escaped-path strings with a hardcoded
+  POSIX "/" join. On win32 the real path uses "\", so the mention count
+  never matched. Both now derive the expected form from the REAL
+  platform-native path (path.join's own dir/file, with only the known
+  control characters substituted for their escape text), rather than
+  hand-rolling a separator (4 + 1 checks).
+- T8's FIFO case: some win32 CI runners put Git Bash's mkfifo.exe on PATH,
+  so the existing command-probe guard let the case through even though
+  Windows has no real FIFOs; the platform check now comes first (3 checks).
+- T8b's "store owned by another user": ownerVouched()'s plain boolean
+  passes on Windows (kept), but trustRecord()'s "owned by another user"
+  problem text does not — POSIX ownership only, so those two checks SKIP
+  on win32 with a printed reason.
+
+objective-golden.test.mjs is unchanged on macOS (1236 pass). map:check and
+requirements-trace are clean; seat-titles.mjs 1 reports 0 missing.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_017csAddct6odxmmjefavpCV
+

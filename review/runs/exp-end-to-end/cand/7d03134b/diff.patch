@@ -1,0 +1,75 @@
+diff --git a/packages/nana-pack/tests/build-report.test.mjs b/packages/nana-pack/tests/build-report.test.mjs
+index 4631f7a3..4baa703b 100644
+--- a/packages/nana-pack/tests/build-report.test.mjs
++++ b/packages/nana-pack/tests/build-report.test.mjs
+@@ -17,7 +17,7 @@ import * as workerConfig from "../bin/worker-config.mjs";
+ import { tmpDir } from "./tmp-dir.mjs";
+ import { findPiRoot } from "./pi-install.mjs";
+ import { writeFakePi } from "./fake-pi.mjs";
+-import { killWorkerTree } from "./process-tree-helper.mjs";
++import { killWorkerTree, windowsLaneWatchers } from "./process-tree-helper.mjs";
+ 
+ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+ const REPORT = path.join(ROOT, "bin", "build-report.mjs");
+@@ -145,10 +145,7 @@ async function waitForPidExit(pid) {
+ 	return !pidAlive(pid);
+ }
+ const watcherLines = () => {
+-	if (process.platform === "win32") {
+-		const result = spawnSync("powershell", ["-NoProfile", "-Command", `Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like '*lane-watcher-child.mjs*' -and $_.CommandLine -like '*${TD.replaceAll("'", "''")}*' } | ForEach-Object { $_.CommandLine }`], { encoding: "utf8", windowsHide: true, timeout: 10_000 });
+-		return result.status === 0 ? result.stdout.split(/\r?\n/).filter(Boolean) : [];
+-	}
++	if (process.platform === "win32") return windowsLaneWatchers(TD).map((watcher) => watcher.line);
+ 	const result = spawnSync("ps", ["-A", "-ww", "-o", "args="], { encoding: "utf8", timeout: 10_000 });
+ 	return result.status === 0 ? result.stdout.split("\n").filter((line) => line.includes("lane-watcher-child.mjs") && line.includes(TD)) : [];
+ };
+diff --git a/packages/nana-pack/tests/process-tree-helper.mjs b/packages/nana-pack/tests/process-tree-helper.mjs
+index a872eeea..03cc3e28 100644
+--- a/packages/nana-pack/tests/process-tree-helper.mjs
++++ b/packages/nana-pack/tests/process-tree-helper.mjs
+@@ -7,6 +7,19 @@
+  * @errors suppresses absent-process and launcher errors
+  */
+ import { spawnSync } from "node:child_process";
++import * as path from "node:path";
++
++/** Find this lane's real watcher processes on Windows, excluding the PowerShell query process. */
++export function windowsLaneWatchers(root, { runner = spawnSync, timeout = 10_000 } = {}) {
++	const token = path.basename(root).replaceAll("'", "''");
++	const command = `$queryPid = $PID; Get-CimInstance Win32_Process | Where-Object { $_.ProcessId -ne $queryPid -and $_.Name -ieq 'node.exe' -and $_.CommandLine -like '*lane-watcher-child.mjs*' -and $_.CommandLine -like '*${token}*' } | ForEach-Object { "$($_.ProcessId)|$($_.ParentProcessId)|$($_.CommandLine)" }`;
++	const result = runner("powershell", ["-NoProfile", "-Command", command], { encoding: "utf8", windowsHide: true, timeout });
++	if (result.status !== 0) return [];
++	return result.stdout.split(/\r?\n/).filter(Boolean).map((line) => {
++		const [pid, ppid, ...commandLine] = line.split("|");
++		return { pid: Number(pid), ppid: Number(ppid), line: commandLine.join("|") };
++	});
++}
+ 
+ /** Best-effort hard stop for a test worker and its Windows descendants. */
+ export function killWorkerTree(child, { platform = process.platform, runner = spawnSync } = {}) {
+diff --git a/packages/nana-pack/tests/worker-claude.test.mjs b/packages/nana-pack/tests/worker-claude.test.mjs
+index d23d8a24..1c56d88b 100644
+--- a/packages/nana-pack/tests/worker-claude.test.mjs
++++ b/packages/nana-pack/tests/worker-claude.test.mjs
+@@ -15,7 +15,7 @@ import { fileURLToPath } from "node:url";
+ import { CLAUDE_ALLOW_FLAG, CLAUDE_BIN, CLAUDE_MODEL_FLAG, CLAUDE_PRINT_FLAG } from "../lib/claude-review-config.mjs";
+ import { killTree } from "../../../scripts/runtime-measure.mjs";
+ import { writeFakePi } from "./fake-pi.mjs";
+-import { killWorkerTree } from "./process-tree-helper.mjs";
++import { killWorkerTree, windowsLaneWatchers } from "./process-tree-helper.mjs";
+ import { tmpDir } from "./tmp-dir.mjs";
+ 
+ const config = await import("../bin/worker-config.mjs");
+@@ -205,11 +205,7 @@ const waitUntil = async (predicate, limit = CASE_LIMIT_MS) => {
+ 	return predicate();
+ };
+ const watchersFor = (root) => {
+-	if (process.platform === "win32") {
+-		const escaped = root.replaceAll("'", "''");
+-		const result = spawnSync("powershell", ["-NoProfile", "-Command", `Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like '*lane-watcher-child.mjs*' -and $_.CommandLine -like '*${escaped}*' } | ForEach-Object { \"$($_.ProcessId)|$($_.ParentProcessId)|$($_.CommandLine)\" }`], { encoding: "utf8", windowsHide: true, timeout: CASE_LIMIT_MS });
+-		return result.status === 0 ? result.stdout.split(/\r?\n/).filter(Boolean).map((line) => ({ pid: Number(line.split("|", 1)[0]), line })) : [];
+-	}
++	if (process.platform === "win32") return windowsLaneWatchers(root, { timeout: CASE_LIMIT_MS });
+ 	const result = spawnSync("ps", ["-A", "-ww", "-o", "pid=,ppid=,args="], { encoding: "utf8", timeout: CASE_LIMIT_MS });
+ 	return result.status === 0 ? result.stdout.split("\n").filter((line) => line.includes("lane-watcher-child.mjs") && line.includes(root)).map((line) => {
+ 		const match = /^\s*(\d+)\s+(\d+)\s+/.exec(line);

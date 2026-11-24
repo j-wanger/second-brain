@@ -1,0 +1,28 @@
+4e1591b7fe72f6cd9088fad7fe638af7ec0cf389
+Sat Oct 17 13:41:26 2026 -0400
+runtime-map: the measure command and npm run map:measure (MM2, MM6, MM8, MM9)
+
+scripts/runtime-measure.mjs runs the suite once under per-file coverage (the injected or
+default-test-locked `start`), hashes every tracked file and the git state before the run,
+reads each run-position folder's record and V8 coverage after it, and writes the runtime data
+(schema 1) atomically — unless the completion record is missing or its count disagrees with
+the records read, in which case it leaves earlier data untouched and exits non-zero (R-1275).
+packages/nana-pack/lib/runtime-map.mjs is the shared reader half: dataPath (the override or
+nana/runtime-map.json under the git common directory, R-1278), hashFile, loadRuntime and
+checkoutDrift/formatRuntime for the impact command's own commit, next. Off Windows, a forwarded
+SIGINT or SIGTERM lists the suite's process tree, kills by group everything wholly inside it
+and by pid any tree process whose group also holds an outside process — so a group shared with
+the caller is never signalled — waits up to the bounded stop wait, then removes the coverage
+folder and exits non-zero (R-1277, seat amendment 1).
+
+packages/nana-pack/tests/runtime-map.test.mjs (new) pins R-1271 (a fixture measurement credits
+each test file, a node child's files included via Node's own env-copy), R-1275 (bad completion
+record cases), R-1277 (a real three-level fake suite, SIGINT and SIGTERM sent twice each, the
+caller surviving) and R-1278 (a real linked-worktree clone, the real CLI, no override). The
+impact command's own rows (R-1272 to R-1274, R-1276) land with scripts/code-map.mjs next.
+code-map.config.json's ignore list gains the three paths MM2's fixture source quotes an import
+of, the same reason it already lists for three other tests. 4/4 PASS, +2.9s over the base.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_017csAddct6odxmmjefavpCV
+

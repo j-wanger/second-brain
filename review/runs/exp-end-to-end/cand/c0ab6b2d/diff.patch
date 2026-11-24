@@ -1,0 +1,87 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 55e9412e..ee049710 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -1235,7 +1235,7 @@ Purpose: Detect eligible repository roots and report actionable adoption candida
+ | R-156 | A printable root shall print as data inside its own code span. | implemented | `packages/nana-pack/tests/adoption-reader.test.mjs::hostile: exactly the one printable repo is listed`, `packages/nana-pack/tests/adoption-reader.test.mjs::hostile: a backslash/markdown name prints verbatim inside one code span`, `packages/nana-pack/tests/display-surfaces.test.mjs::adoption: the clean repo prints in its own code span` |
+ | R-813 | No forged heading shall reach stdout. | implemented | `packages/nana-pack/tests/adoption-reader.test.mjs::hostile: no forged heading reaches stdout` |
+ | R-157 | IF the config is malformed THEN the adoption hook shall use the default journal and exit 0. | implemented | `packages/nana-pack/tests/adoption-reader.test.mjs::fail: malformed nana-pack.json → the default journal, exit 0` |
+-| R-2623 | WHEN the stale-copy producer runs with `--cwd` set to a folder inside a git repository whose root AGENTS.md holds one ordered pair of nana working-region markers outside code fences enclosing text that differs from this checkout's shared working section, it shall print one line that starts with the project-stale prefix and names this checkout's `nana-setup.mjs project` for the canonical root, or `nana-setup project` with no path when the root is not printable or holds a double quote. | implemented | `packages/nana-setup/tests/project-stale.test.mjs::R-2623: a session in a project whose working section differs gets one project-stale line naming nana-setup project for its root` |
++| R-2623 | WHEN the stale-copy producer runs with `--cwd` set to a folder inside a git repository whose root AGENTS.md holds one ordered pair of nana working-region markers outside code fences enclosing text that differs from this checkout's shared working section, it shall print one line that starts with the project-stale prefix and names this checkout's `nana-setup.mjs project` for the canonical root, or `nana-setup project` with no path when the root is not printable or holds a double quote, dollar sign, backtick or percent sign. | implemented | `packages/nana-setup/tests/project-stale.test.mjs::R-2623: a session in a project whose working section differs gets one project-stale line naming nana-setup project for its root` |
+ | R-2624 | IF the session folder is in no git repository, or its root is a linked worktree, a nana-pi checkout or dismissed, or holds no regular, readable, valid UTF-8 AGENTS.md within the bounded read cap, no marker pair outside code fences, a malformed pair, or a region that matches the shared section after CRLF normalisation, THEN the stale-copy producer shall print no project-stale line. | implemented | `packages/nana-setup/tests/project-stale.test.mjs::R-2624: no project-stale line where the region matches or nana-setup project would not refresh it, while one changed byte in the same region brings it` |
+ | R-2625 | WHEN a pi session starts for any reason, the nana-rulings extension shall set the project-stale section to the stale-copy producer's project-stale line for that folder exactly when the producer prints one, and leave the section unset otherwise. | implemented | `packages/nana-setup/tests/project-stale.test.mjs::R-2625: a pi session in a drifted project gets the producer's project-stale line as its section, gone after a refresh and a reload` |
+ | R-2626 | WHILE NANA_ROLE is reviewer or worker, the stale-copy producer and the nana-rulings extension shall emit no project-stale line. | implemented | `packages/nana-setup/tests/project-stale.test.mjs::R-2626: reviewer and worker children get no project-stale line in either seat, and the same folder with no role does` |
+diff --git a/packages/nana-setup/lib/stale-copies-config.mjs b/packages/nana-setup/lib/stale-copies-config.mjs
+index c107a18e..f0a9d2f5 100644
+--- a/packages/nana-setup/lib/stale-copies-config.mjs
++++ b/packages/nana-setup/lib/stale-copies-config.mjs
+@@ -16,6 +16,8 @@ export const STALE_SECTION = "nana-install-stale";
+ export const PROJECT_STALE_PREFIX = "[nana:project] PROJECT STALE:";
+ /** chosen: parallel the installed-copy section without merging independent remedies (R-2625). */
+ export const PROJECT_STALE_SECTION = "nana-project-stale";
++/** chosen: double quote ends the quote; POSIX sh expands dollar and backtick in double quotes; cmd.exe expands percent. */
++export const PROJECT_STALE_NO_PATH_CHARS = '"$`%';
+ /** chosen: staleNotice's label-then-remedy sentence names the exact marker-owned surface. */
+ export const PROJECT_STALE_LABEL = "AGENTS.md working section";
+ /** chosen: the safe fallback tells the user where a path-free command applies. */
+diff --git a/packages/nana-setup/lib/stale-copies.mjs b/packages/nana-setup/lib/stale-copies.mjs
+index 91457788..020b732b 100644
+--- a/packages/nana-setup/lib/stale-copies.mjs
++++ b/packages/nana-setup/lib/stale-copies.mjs
+@@ -16,7 +16,7 @@ import { codeSpan } from "../../nana-pack/lib/display.mjs";
+ import { realPath } from "../../nana-pack/lib/real-path.mjs";
+ import { pkgRoot, platform, repoRoot } from "./paths.mjs";
+ import { hasHook, desiredHooks } from "./settings.mjs";
+-import { PROJECT_STALE_LABEL, PROJECT_STALE_PREFIX, PROJECT_STALE_ROOT_PHRASE, STALE_PREFIX } from "./stale-copies-config.mjs";
++import { PROJECT_STALE_LABEL, PROJECT_STALE_NO_PATH_CHARS, PROJECT_STALE_PREFIX, PROJECT_STALE_ROOT_PHRASE, STALE_PREFIX } from "./stale-copies-config.mjs";
+ import { WORKING_FILE, readSharedWorking, regionVerdict } from "./working-region.mjs";
+ 
+ /** Reviewer comes from the sealed review child environment; worker is the pi-worker contract. */
+@@ -79,7 +79,7 @@ export function projectStaleLine(sessionDir, { env = process.env } = {}) {
+ 		const text = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(readBounded(agents));
+ 		if (regionVerdict(text, readSharedWorking()) !== "differs") return "";
+ 		let fix = null;
+-		if (!root.includes('"') && printable(root)) {
++		if (![...PROJECT_STALE_NO_PATH_CHARS].some((character) => root.includes(character)) && printable(root)) {
+ 			fix = codeSpan(`node "${path.join(pkgRoot, "bin", "nana-setup.mjs")}" project "${root}"`);
+ 		}
+ 		if (!fix) fix = `\`nana-setup project\` ${PROJECT_STALE_ROOT_PHRASE}`;
+diff --git a/packages/nana-setup/tests/project-stale.test.mjs b/packages/nana-setup/tests/project-stale.test.mjs
+index b2262618..543fde47 100644
+--- a/packages/nana-setup/tests/project-stale.test.mjs
++++ b/packages/nana-setup/tests/project-stale.test.mjs
+@@ -64,6 +64,7 @@ function childEnv(extra = {}) {
+ 	const env = { ...process.env, HOME: home, USERPROFILE: home, ...extra };
+ 	for (const key of ["NANA_ROLE", "PI_CODING_AGENT_DIR", "CLAUDE_CONFIG_DIR", "NANA_TEST_TEMP_ROOTS"]) delete env[key];
+ 	if (Object.hasOwn(extra, "NANA_ROLE")) env.NANA_ROLE = extra.NANA_ROLE;
++	if (Object.hasOwn(extra, "NANA_TEST_TEMP_ROOTS")) env.NANA_TEST_TEMP_ROOTS = extra.NANA_TEST_TEMP_ROOTS;
+ 	return env;
+ }
+ 
+@@ -94,7 +95,7 @@ const projectLines = (result) => String(result.stdout ?? "").split(/\r?\n/).filt
+ function expectedLine(sessionDir) {
+ 	const root = canonicalCwd(repoRootOf(canonicalCwd(sessionDir)));
+ 	const command = `node "${path.join(pkgRoot, "bin", "nana-setup.mjs")}" project "${root}"`;
+-	const rendered = !root.includes('"') ? codeSpan(command) : null;
++	const rendered = ![...`"$\`%`].some((character) => root.includes(character)) ? codeSpan(command) : null;
+ 	const fix = rendered ?? `\`nana-setup project\` ${staleConfig.PROJECT_STALE_ROOT_PHRASE}`;
+ 	return `${staleConfig.PROJECT_STALE_PREFIX} ${staleConfig.PROJECT_STALE_LABEL} — tell the user; they fix it with ${fix}`;
+ }
+@@ -127,7 +128,7 @@ const r2623Facts = [];
+ 	r2623Facts.push(["hook subfolder", oneProjectLine(hookSub, expectedLine(sub)), hookSub]);
+ 	const direct = producerRun(ordinary);
+ 	r2623Facts.push(["producer", oneProjectLine(direct, expectedLine(ordinary)), direct]);
+-	for (const [label, name] of [["space", "r2623 with space"], ["backtick", "r2623-`-tick"]]) {
++	for (const [label, name] of [["space", "r2623 with space"], ["backtick", "r2623-`-tick"], ["dollar sign", "r2623-$-dollar"], ["percent sign", "r2623-%-percent"]]) {
+ 		const root = repository(name, drifted());
+ 		const result = producerRun(root);
+ 		r2623Facts.push([label, oneProjectLine(result, expectedLine(root)), result]);
+@@ -142,7 +143,7 @@ const r2623Facts = [];
+ 	fs.writeFileSync(journal, `${JSON.stringify({ ts: new Date().toISOString(), event: "directory_unadopted", cwd: ordinary, has: {} })}\n`);
+ 	const childTemp = path.join(base, "child-os-temp");
+ 	fs.mkdirSync(childTemp);
+-	const withAdoption = child(hook, [], { cwd: outside, env: childEnv({ CLAUDE_PROJECT_DIR: ordinary, TMPDIR: childTemp, TMP: childTemp, TEMP: childTemp }) });
++	const withAdoption = child(hook, [], { cwd: outside, env: childEnv({ CLAUDE_PROJECT_DIR: ordinary, TMPDIR: childTemp, TMP: childTemp, TEMP: childTemp, NANA_TEST_TEMP_ROOTS: "" }) });
+ 	const outputLines = withAdoption.stdout.trimEnd().split(/\r?\n/);
+ 	r2623Facts.push(["adoption block whole", withAdoption.status === 0 && outputLines[0] === "[nana:adoption]" && outputLines.at(-1) === expectedLine(ordinary) && projectLines(withAdoption).length === 1, withAdoption]);
+ }

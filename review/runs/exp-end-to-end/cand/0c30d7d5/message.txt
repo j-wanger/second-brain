@@ -1,0 +1,36 @@
+0c30d7d5272ba32a65d3e0e852606f2d1afce493
+Wed Oct 14 16:04:01 2026 -0400
+tree: count rows by requirementRowId outside fences; a tree needs a CAP or FEAT heading; widen the near-miss pattern
+
+Three gaps the independent check and the mutation runner found in build 1 (brief 2, items
+1, 4, 5):
+
+- ledgerReadProblem's no-row refusal and checkTree's no-tree row count both read through
+  readRequirementRows, whose table detection needs a byte-exact header line and breaks a
+  table at a blank line. Red first: a tree ledger with one trailing space on its header read
+  as "no requirement rows" (refused that should pass); a flat ledger mixing a padded header
+  and a blank-line-interrupted table reported "1 requirement rows" instead of 5. Fixed by
+  counting every non-fenced line's requirementRowId directly in both places (R-1159, R-1160).
+- checkTree's no-tree branch keyed on `parsed.headings.length === 0`, which also counts a
+  lone SUB heading: a ledger with SUB headings and rows but no CAP or FEAT heading got that
+  SUB's own nesting problem instead of the one no-tree line. Red first: the SUB-only fixture
+  below reported "SUB-001 must be nested under the directly preceding heading level". Fixed
+  by keying on a CAP or FEAT heading specifically, and by dropping the other structural
+  checks from the no-tree branch (vacuous there already for every existing fixture, since
+  they only ever look at real CAP/FEAT/SUB headings) so the one line stays the only line.
+- checkNearMissHeadings missed an ATX heading with one to three leading spaces or a level
+  past 3 (both of which the ATX parser above it already accepts) and keyed its expected-form
+  message off the heading's typed level, which has no entry past 3. Red first: the near-miss
+  fixture's two new lines (" # CAP-02 - Indented", "#### SUB-002 - Deep") went unreported.
+  Fixed by widening the pattern to `/^\s{0,3}#{1,6}\s*(CAP|FEAT|SUB)-\d+/` and keying the
+  expected form off the captured CAP/FEAT/SUB kind instead of the level.
+
+New titles added to R-1159's and R-1160's Evidence (row text unchanged):
+packages/nana-pack/tests/requirements-tree.test.mjs::R-1160: a tree ledger with a padded
+table header is not refused as having no rows; ::R-1159: a flat ledger's one line counts
+every requirement row, padded tables and rows after a blank line included; ::R-1159: a
+ledger with subgroup headings but no capability or feature heading still gets the one line.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_017csAddct6odxmmjefavpCV
+

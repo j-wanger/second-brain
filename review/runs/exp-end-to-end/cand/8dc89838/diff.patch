@@ -1,0 +1,313 @@
+diff --git a/README.md b/README.md
+index 59deec97..1f1d4ffe 100644
+--- a/README.md
++++ b/README.md
+@@ -58,13 +58,14 @@ disagree, `npm run map:impact -- <file...>` prints a change's blast radius, and
+ `npm run readme:check` holds every README in `readme-check.config.json` to its claims. All
+ three are thin shims — `scripts/code-map.mjs`, `scripts/readme-check.mjs` and
+ `scripts/requirements-trace.mjs` — over the one copy of each tool that the templates ship, and
+-all three run inside `npm test` as well. Every land through the locked suite measures the runtime
+-map on the tip it lands. `npm run map:measure` (`scripts/runtime-measure.mjs`) runs the same path by
+-hand and stamps the current tip, UTC measurement time and dirty tracked-file count. The data lives
++all three run inside `npm test` as well. Off Windows, every land through the locked suite measures
++the runtime map on the tip it lands; a Windows land runs once without measuring and says so.
++`npm run map:measure` (`scripts/runtime-measure.mjs`) measures through the same path on every
++platform and stamps the current tip, UTC measurement time and dirty tracked-file count. The data lives
+ inside the clone's shared git folder, outside the repository, and records which code each test ran
+ and how long it took. `npm run map:impact` lists those tests under each named file, prints the
+ measured tip, time, age, checkout drift and main's movement, and marks stale only a test that ran a
+-changed, added or removed file. Copies run from a temporary folder and children stopped by a signal
++file which has since changed or been removed. Copies run from a temporary folder and children stopped by a signal
+ are not counted. Nana-pi's own `npm run req:rows -- <file...>` tool in
+ `scripts/requirement-rows.mjs` is not shipped by the templates, and its result is neither complete
+ nor exact. Generate the capability outline with `npm run req:tree` using `scripts/requirements-tree.mjs`; its `scripts/deliverables.mjs` check also prints report-only notes when a product deliverable's `Made by:` or `Read by:` claim is missing, unreadable or names a path not tracked at HEAD. `node scripts/known-bugs.mjs --root <dir>` checks `docs/known-bugs` entry names against active or frozen features, reports over-window file sizes without failing for them, and exits 1 on a name finding. Any other nana project checks its own tree with `node "$HOME/nana-pi/scripts/requirements-tree.mjs" --root <dir>` — no outline, just its problems or a `0 problems` line. A flat ledger with no tree yet lifts into it with `node "$HOME/nana-pi/scripts/requirements-lift.mjs" --root <dir>`, a dry run that prints the plan and a proof line and writes nothing until `--write` is given on a ledger git tracks and that matches HEAD in every worktree; `scripts/requirements-lift-proof.mjs` holds the proof it calls, independent of the apply step.
+diff --git a/docs/code-map.md b/docs/code-map.md
+index dc3bd539..c0472121 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -745,7 +745,7 @@ The desk, the bench and this repo's own scripts — the entry points. They may i
+ - **purpose** — Build and atomically write runtime-map data, and route a hand measure through the locked suite's land path.
+ - **inputs** — a repo root, coverage folder, metadata, environment, and injectable process and signal operations
+ - **outputs** — runtime data (schema 1 hashes, tests, tip, measurement time, and optional dirty count) and command exit codes
+-- **effects** — process (spawns git and the locked suite, forwards SIGINT/SIGTERM, lists and kills the suite's process tree), disk (a temp coverage folder under the OS temp folder, the runtime data file)
++- **effects** — process (spawns git and the locked suite, forwards SIGINT/SIGTERM/SIGHUP, lists and kills the suite's process tree), disk (a temp coverage folder under the OS temp folder, the runtime data file)
+ - **errors** — leaves earlier runtime data unchanged and exits non-zero when the suite's completion record is missing or disagrees with the records read, or when a stop signal arrives before the suite finishes; otherwise exits with the suite's own exit code
+ - **callers** — `packages/nana-pack/tests/runtime-map.test.mjs`, `scripts/test-locked.mjs`
+ - **callees** — `packages/nana-pack/lib/land-config.mjs`, `packages/nana-pack/lib/runtime-map-config.mjs`, `packages/nana-pack/lib/runtime-map.mjs`
+@@ -775,7 +775,7 @@ The desk, the bench and this repo's own scripts — the entry points. They may i
+ - **purpose** — Serialize full suites and measure eligible land or hand runs inside the same machine lock.
+ - **inputs** — Filter arguments, land metadata, suite lock and command overrides, and injectable platform and write boundaries.
+ - **outputs** — The deciding suite exit code plus prefixed land notes for skipped measures, reruns, and write failures.
+-- **effects** — disk (lock and coverage folders, runtime data), process (spawns git and suite commands).
++- **effects** — disk (lock and coverage folders, runtime data), process (spawns git and suite commands, lists and signals the suite process tree).
+ - **errors** — Suite failures remain nonzero; runtime write failures after a passing suite become notes without changing its verdict.
+ - **callers** — —
+ - **callees** — `packages/nana-pack/lib/land-config.mjs`, `packages/nana-pack/lib/runtime-map-config.mjs`, `packages/nana-pack/lib/test-runner-config.mjs`, `scripts/runtime-measure.mjs`
+diff --git a/packages/nana-pack/README.md b/packages/nana-pack/README.md
+index 96100a3a..9cfc331c 100644
+--- a/packages/nana-pack/README.md
++++ b/packages/nana-pack/README.md
+@@ -228,7 +228,7 @@ only, no diagram.
+ 
+ ### Land helper: `bin/nana-land.mjs`
+ 
+-`nana-land merge --tree <integration-worktree> --main <main-checkout> --suite "<command>" --reviewed <sha>=<item> [--reviewed <sha>=<item> ...]` accepts only those four options; there are no exemptions. Keep a clean source tree and a clean tracked state in the checkout on `main`; both checkouts must share one Git repository. Every commit the merge adds must be covered by a named reviewed revision, and each named revision needs a verified `LAND` review at version 2 for its canonical item and SHA. Any verified non-LAND verdict for a named commit or snapshot refuses the merge, even under another item; an in-flight review also refuses. The helper runs the suite in the source tree with `NANA_LAND_TIP` set to the source tip's full SHA. Lines the suite prints with the `[nana-land]` land-note prefix appear in success output too. Immediately before merging it rechecks both checkouts and main's captured HEAD. It performs one `git merge --ff-only`, verifies containment, and requires the main ref equal to the tip with clean tracked state before success. Do not operate the main checkout during a land: a branch switch in the instant between the final check and merge is not defended, but a detected switch prevents success and the helper refuses afterwards without success records. Git refuses an untracked collision with a landed path. The helper never pushes or writes HANDOFF/session archive text. A legacy version-1 LAND does not authorize a land; every pre-change revision needs a fresh review. On success the helper prints the push command and release status. After a successful merge it prints the shared local `releaseStatus` result, which exports `selectReleaseTag` and `countTemplateCommits`, reports main against origin/main as of the last fetch, never fetches, and never runs `git tag` because its named form creates a tag.
++`nana-land merge --tree <integration-worktree> --main <main-checkout> --suite "<command>" --reviewed <sha>=<item> [--reviewed <sha>=<item> ...]` accepts only those four options; there are no exemptions. Keep a clean source tree and a clean tracked state in the checkout on `main`; both checkouts must share one Git repository. Every commit the merge adds must be covered by a named reviewed revision, and each named revision needs a verified `LAND` review at version 2 for its canonical item and SHA. Any verified non-LAND verdict for a named commit or snapshot refuses the merge, even under another item; an in-flight review also refuses. The helper runs the suite in the source tree with `NANA_LAND_TIP` set to the source tip's full SHA. Off Windows, the locked suite measures the runtime map; on Windows, it runs once without measuring and prints a land note. Lines the suite prints with the `[nana-land]` land-note prefix appear in success output too. Immediately before merging it rechecks both checkouts and main's captured HEAD. It performs one `git merge --ff-only`, verifies containment, and requires the main ref equal to the tip with clean tracked state before success. Do not operate the main checkout during a land: a branch switch in the instant between the final check and merge is not defended, but a detected switch prevents success and the helper refuses afterwards without success records. Git refuses an untracked collision with a landed path. The helper never pushes or writes HANDOFF/session archive text. A legacy version-1 LAND does not authorize a land; every pre-change revision needs a fresh review. On success the helper prints the push command and release status. After a successful merge it prints the shared local `releaseStatus` result, which exports `selectReleaseTag` and `countTemplateCommits`, reports main against origin/main as of the last fetch, never fetches, and never runs `git tag` because its named form creates a tag.
+ 
+ `nana-land cleanup <lane> --main <main-checkout>` is a separate operation: it requires the checkout on `main`, then removes only a clean worktree whose `feat/<lane>` branch is contained in `main`, without force. Run through `nana-setup install` to link `nana-land` on PATH; `nana-setup doctor` reports whether the link is valid. The main checkout may have untracked files, but git can still refuse a colliding fast-forward.
+ 
+diff --git a/packages/nana-pack/tests/runtime-land.test.mjs b/packages/nana-pack/tests/runtime-land.test.mjs
+index 32bd2177..1624ba7c 100644
+--- a/packages/nana-pack/tests/runtime-land.test.mjs
++++ b/packages/nana-pack/tests/runtime-land.test.mjs
+@@ -109,7 +109,7 @@ const HAND_WRAPPER = path.join(TD, "hand-wrapper.mjs");
+ fs.writeFileSync(HAND_WRAPPER, [
+ 	`import { handMeasure } from ${JSON.stringify(RUNTIME_MEASURE_URL)};`,
+ 	'const testLocked = process.env.NANA_HAND_TEST_LOCKED;',
+-	'process.exitCode = handMeasure({ root: process.cwd(), env: process.env, ...(testLocked ? { testLocked } : {}) });',
++	'process.exitCode = await handMeasure({ root: process.cwd(), env: process.env, ...(testLocked ? { testLocked } : {}) });',
+ 	'',
+ ].join("\n"));
+ 
+@@ -139,6 +139,7 @@ function runCase(name, { args = [], tip = "head", mode = "pass", options = {}, i
+ 		NANA_FAKE_MODE: mode,
+ 		NANA_LOCKED_OPTIONS: JSON.stringify({ tempRoot, platform: MEASURED_PLATFORM, ...options }),
+ 	};
++	delete env[HAND_MEASURE_ENV];
+ 	if (tip === "head") env[LAND_TIP_ENV] = git(root, "rev-parse", "HEAD");
+ 	else if (tip != null) env[LAND_TIP_ENV] = tip;
+ 	else delete env[LAND_TIP_ENV];
+diff --git a/packages/nana-pack/tests/runtime-map.test.mjs b/packages/nana-pack/tests/runtime-map.test.mjs
+index cb7d76e4..aebc632e 100644
+--- a/packages/nana-pack/tests/runtime-map.test.mjs
++++ b/packages/nana-pack/tests/runtime-map.test.mjs
+@@ -18,7 +18,7 @@ import { tmpDir } from "./tmp-dir.mjs";
+ import { measure } from "../../../scripts/runtime-measure.mjs";
+ import { hashFile } from "../lib/runtime-map.mjs";
+ import { runtimeBlock } from "../../../scripts/code-map.mjs";
+-import { COMPLETION_FILE, COVERAGE_ENV, NOTE_PREFIX, RECORD_FILE } from "../lib/runtime-map-config.mjs";
++import { COMPLETION_FILE, COVERAGE_ENV, NOTE_PREFIX, RECORD_FILE, STOP_WAIT_MS } from "../lib/runtime-map-config.mjs";
+ import { spawn, spawnSync } from "node:child_process";
+ import { EventEmitter } from "node:events";
+ import * as fs from "node:fs";
+@@ -357,48 +357,45 @@ fs.writeFileSync(LEVEL_SCRIPT, [
+ 	"const depth = Number(process.argv[2]);",
+ 	"const outDir = process.argv[3];",
+ 	"fs.writeFileSync(path.join(outDir, `level-${depth}.pid`), String(process.pid));",
++	`if (depth === 3) fs.writeFileSync(path.join(outDir, "coverage-dir.txt"), process.env.${COVERAGE_ENV} ?? "");`,
+ 	"if (depth > 1) spawn(process.execPath, [process.argv[1], String(depth - 1), outDir], { detached: true, stdio: \"ignore\" }).unref();",
+ 	'else fs.writeFileSync(path.join(outDir, "ready"), "1");',
+ 	"setTimeout(() => {}, 120000);",
+ 	"",
+ ].join("\n"));
++const HAND_STOP_WRAPPER = path.join(TD, "hand-stop-wrapper.mjs");
++fs.writeFileSync(HAND_STOP_WRAPPER, [
++	`import { handMeasure } from ${JSON.stringify(RUNTIME_MEASURE)};`,
++	`process.exitCode = await handMeasure({ root: process.cwd(), env: process.env, testLocked: ${JSON.stringify(TEST_LOCKED)} });`,
++	"",
++].join("\n"));
+ const CALLER_SCRIPT = path.join(TD, "fake-caller.mjs");
+ fs.writeFileSync(CALLER_SCRIPT, [
+ 	'import { spawn } from "node:child_process";',
+ 	'import * as fs from "node:fs";',
+ 	'import * as path from "node:path";',
+-	"const [, , wrapperPath, outDir] = process.argv;",
+-	'const wrapper = spawn(process.execPath, [wrapperPath], { stdio: "ignore" });',
++	"const [, , wrapperPath, outDir, root] = process.argv;",
++	'const wrapper = spawn(process.execPath, [wrapperPath], { cwd: root, env: process.env, stdio: "ignore" });',
+ 	'fs.writeFileSync(path.join(outDir, "measure.pid"), String(wrapper.pid));',
+ 	'wrapper.on("exit", (code) => { try { fs.writeFileSync(path.join(outDir, "measure-exit.txt"), String(code)); } catch {} });',
+ 	"setTimeout(() => {}, 120000);",
+ 	"",
+ ].join("\n"));
+-const STOP_WAIT_TEST_MS = 400; // chosen: short enough to keep the check fast, long enough for a real SIGKILL tree-kill
+-function writeWrapperScript(wrapperPath, { outDir, root, dataFile }) {
+-	fs.writeFileSync(wrapperPath, [
+-		`import { measure } from ${JSON.stringify(RUNTIME_MEASURE)};`,
+-		'import { spawn } from "node:child_process";',
+-		'import * as fs from "node:fs";',
+-		'import * as path from "node:path";',
+-		"function fakeStart({ coverageDir }) {",
+-		`	fs.writeFileSync(${JSON.stringify(path.join(outDir, "coverage-dir.txt"))}, coverageDir);`,
+-		`	return spawn(process.execPath, [${JSON.stringify(LEVEL_SCRIPT)}, "3", ${JSON.stringify(outDir)}], { detached: true, stdio: "ignore" });`,
+-		"}",
+-		`await measure({ root: ${JSON.stringify(root)}, dataFile: ${JSON.stringify(dataFile)}, start: fakeStart, stopWaitMs: ${STOP_WAIT_TEST_MS} });`,
+-		"process.exit(process.exitCode ?? 0);",
+-		"",
+-	].join("\n"));
+-}
+-
+ async function runStopCase(signal) {
+ 	const outDir = path.join(TD, `mm8-${signal}`);
+ 	fs.mkdirSync(outDir, { recursive: true });
+ 	const root = mkGitFixture(`mm8-root-${signal}`, { "README.md": "fixture\n" });
+ 	const dataFile = path.join(TD, `mm8-data-${signal}.json`);
+-	const wrapperPath = path.join(TD, `mm8-wrapper-${signal}.mjs`);
+-	writeWrapperScript(wrapperPath, { outDir, root, dataFile });
+-	const caller = spawn(process.execPath, [CALLER_SCRIPT, wrapperPath, outDir], { stdio: "ignore" });
++	const earlierData = JSON.stringify({ schema: 1, hashes: {}, tests: {}, marker: "earlier" });
++	fs.writeFileSync(dataFile, earlierData);
++	const env = {
++		...process.env,
++		NANA_RUNTIME_MAP_FILE: dataFile,
++		NANA_SUITE_LOCK_DIR: path.join(TD, `mm8-lock-${signal}`),
++		NANA_SUITE_TEST_COMMAND: JSON.stringify([process.execPath, LEVEL_SCRIPT, "3", outDir]),
++	};
++	const caller = spawn(process.execPath, [CALLER_SCRIPT, HAND_STOP_WRAPPER, outDir, root], { env, stdio: "ignore" });
++	const pidFiles = ["level-1.pid", "level-2.pid", "level-3.pid"].map((f) => path.join(outDir, f));
+ 	try {
+ 		const readyPath = path.join(outDir, "ready");
+ 		const readyDeadline = Date.now() + 10000;
+@@ -409,15 +406,12 @@ async function runStopCase(signal) {
+ 		await sleep(10);
+ 		try { process.kill(measurePid, signal); } catch {}
+ 
+-		const margin = STOP_WAIT_TEST_MS + 4000; // the stop wait plus a margin, named here once
+-		const pidFiles = ["level-1.pid", "level-2.pid", "level-3.pid"].map((f) => path.join(outDir, f));
++		const margin = STOP_WAIT_MS + 4000; // the production stop wait plus a margin
+ 		const deadline = Date.now() + margin;
+ 		let treeGone = false;
+ 		while (Date.now() < deadline) {
+-			if (pidFiles.every((f) => fs.existsSync(f))) {
+-				const pids = pidFiles.map((f) => Number(fs.readFileSync(f, "utf8")));
+-				if (pids.every((pid) => gone(pid))) { treeGone = true; break; }
+-			}
++			const pids = pidFiles.map((f) => Number(fs.readFileSync(f, "utf8")));
++			if (pids.every((pid) => gone(pid))) { treeGone = true; break; }
+ 			await sleep(50);
+ 		}
+ 		const callerAlive = !gone(caller.pid);
+@@ -430,10 +424,14 @@ async function runStopCase(signal) {
+ 			}
+ 			await sleep(50);
+ 		}
+-		const coverageDirPath = fs.existsSync(path.join(outDir, "coverage-dir.txt")) ? fs.readFileSync(path.join(outDir, "coverage-dir.txt"), "utf8") : null;
++		const coverageDirPath = fs.readFileSync(path.join(outDir, "coverage-dir.txt"), "utf8");
+ 		const coverageGone = !!coverageDirPath && !fs.existsSync(coverageDirPath);
+-		return treeGone && callerAlive && coverageGone && measureExit !== null && measureExit !== "0";
++		const dataUnchanged = fs.readFileSync(dataFile, "utf8") === earlierData;
++		return treeGone && callerAlive && coverageGone && dataUnchanged && measureExit !== null && measureExit !== "0";
+ 	} finally {
++		for (const file of pidFiles) {
++			try { process.kill(Number(fs.readFileSync(file, "utf8")), "SIGKILL"); } catch {}
++		}
+ 		try { process.kill(caller.pid, "SIGKILL"); } catch {}
+ 	}
+ }
+diff --git a/scripts/runtime-measure.mjs b/scripts/runtime-measure.mjs
+index 60a707a5..ea5fab06 100644
+--- a/scripts/runtime-measure.mjs
++++ b/scripts/runtime-measure.mjs
+@@ -4,7 +4,7 @@
+  * @purpose Build and atomically write runtime-map data, and route a hand measure through the locked suite's land path.
+  * @inputs a repo root, coverage folder, metadata, environment, and injectable process and signal operations
+  * @outputs runtime data (schema 1 hashes, tests, tip, measurement time, and optional dirty count) and command exit codes
+- * @effects process (spawns git and the locked suite, forwards SIGINT/SIGTERM, lists and kills the suite's
++ * @effects process (spawns git and the locked suite, forwards SIGINT/SIGTERM/SIGHUP, lists and kills the suite's
+  *  process tree), disk (a temp coverage folder under the OS temp folder, the runtime data file)
+  * @errors leaves earlier runtime data unchanged and exits non-zero when the suite's completion record is
+  *  missing or disagrees with the records read, or when a stop signal arrives before the suite finishes;
+@@ -127,12 +127,13 @@ function descendantsOf(rootPid, procs) {
+ }
+ 
+ /**
+- * End the suite's whole process tree rooted at `rootPid` (R-1277, seat amendment 1): kill by
+- * process group every group whose members all lie in the tree, and by pid any tree process
++ * Signal the suite's whole process tree rooted at `rootPid` (R-1277, seat amendment 1), using
++ * SIGKILL by default: signal by process group every group whose members all lie in the tree, and
++ * by pid any tree process
+  * whose group also holds a process outside the tree — so a group shared with this command's own
+  * caller, which always holds a process outside the tree, is never signalled as a group.
+  */
+-export function killTree(rootPid, { run = (args) => spawnSync(args[0], args.slice(1), { encoding: "utf8" }), kill = process.kill } = {}) {
++export function killTree(rootPid, { run = (args) => spawnSync(args[0], args.slice(1), { encoding: "utf8" }), kill = process.kill, signal = "SIGKILL" } = {}) {
+ 	const listing = run(TREE_LIST);
+ 	if (listing.status !== 0 || !listing.stdout) return;
+ 	const procs = parseTree(listing.stdout);
+@@ -144,10 +145,10 @@ export function killTree(rootPid, { run = (args) => spawnSync(args[0], args.slic
+ 		const info = procs.get(pid);
+ 		if (!info) continue;
+ 		if (groupHasOutsider.has(info.pgid)) {
+-			try { kill(pid, "SIGKILL"); } catch {}
++			try { kill(pid, signal); } catch {}
+ 		} else if (!killedGroups.has(info.pgid)) {
+ 			killedGroups.add(info.pgid);
+-			try { kill(-info.pgid, "SIGKILL"); } catch {}
++			try { kill(-info.pgid, signal); } catch {}
+ 		}
+ 	}
+ }
+@@ -259,19 +260,38 @@ export async function measure({
+ }
+ 
+ /** Run a hand measure through the same locked land path, stamping HEAD and tracked dirt. */
+-export function handMeasure({ root = ROOT, env = process.env, testLocked = path.join(ROOT, "scripts", "test-locked.mjs"), run = spawnSync } = {}) {
++export async function handMeasure({ root = ROOT, env = process.env, testLocked = path.join(ROOT, "scripts", "test-locked.mjs"), start = spawn } = {}) {
+ 	const head = spawnSync("git", ["rev-parse", "HEAD^{commit}"], { cwd: root, encoding: "utf8" });
+ 	if (head.status !== 0) return head.status ?? 1;
+ 	const status = spawnSync("git", ["status", "--porcelain=v1", "-z", "--untracked-files=no"], { cwd: root, encoding: "utf8" });
+ 	if (status.status !== 0) return status.status ?? 1;
+ 	const dirty = status.stdout.split("\0").filter(Boolean).length;
+-	const result = run(process.execPath, [testLocked], {
++	const child = start(process.execPath, [testLocked], {
+ 		cwd: root,
+ 		stdio: "inherit",
+ 		env: { ...env, [LAND_TIP_ENV]: head.stdout.trim(), [DIRTY_COUNT_ENV]: String(dirty), [HAND_MEASURE_ENV]: "1" },
+ 	});
+-	return result.status ?? (result.signal ? 128 : 1);
++	let stopped = false;
++	const handlers = new Map();
++	for (const signal of [...STOP_SIGNALS, "SIGHUP"]) {
++		const handler = () => {
++			if (stopped) return;
++			stopped = true;
++			try { child.kill(signal); } catch {}
++		};
++		handlers.set(signal, handler);
++		process.on(signal, handler);
++	}
++	try {
++		const code = await new Promise((resolve) => {
++			child.once("error", () => resolve(1));
++			child.once("exit", (exitCode, signal) => resolve(exitCode ?? (signal ? 128 : 1)));
++		});
++		return stopped ? (code === 0 ? 1 : code) : code;
++	} finally {
++		for (const [signal, handler] of handlers) process.off(signal, handler);
++	}
+ }
+ 
+ const invokedDirectly = process.argv[1] && fs.existsSync(process.argv[1]) && fs.realpathSync(process.argv[1]) === fs.realpathSync(fileURLToPath(import.meta.url));
+-if (invokedDirectly) process.exitCode = handMeasure({ root: ROOT });
++if (invokedDirectly) process.exitCode = await handMeasure({ root: ROOT });
+diff --git a/scripts/test-locked.mjs b/scripts/test-locked.mjs
+index 5f721df1..a842c222 100644
+--- a/scripts/test-locked.mjs
++++ b/scripts/test-locked.mjs
+@@ -4,7 +4,7 @@
+  * @purpose Serialize full suites and measure eligible land or hand runs inside the same machine lock.
+  * @inputs Filter arguments, land metadata, suite lock and command overrides, and injectable platform and write boundaries.
+  * @outputs The deciding suite exit code plus prefixed land notes for skipped measures, reruns, and write failures.
+- * @effects disk (lock and coverage folders, runtime data), process (spawns git and suite commands).
++ * @effects disk (lock and coverage folders, runtime data), process (spawns git and suite commands, lists and signals the suite process tree).
+  * @errors Suite failures remain nonzero; runtime write failures after a passing suite become notes without changing its verdict.
+  */
+ import { spawn, spawnSync } from "node:child_process";
+@@ -24,7 +24,7 @@ import {
+ 	LAND_TIP_ENV,
+ 	UNMEASURED_PLATFORMS,
+ } from "../packages/nana-pack/lib/land-config.mjs";
+-import { buildRuntimeData, writeRuntimeData } from "./runtime-measure.mjs";
++import { buildRuntimeData, killTree, writeRuntimeData } from "./runtime-measure.mjs";
+ 
+ // chosen: keep the machine-wide lock in the user's private home, independent of each worktree.
+ const DEFAULT_LOCK_DIR = path.join(os.homedir(), ".nana", "suite.lock");
+@@ -125,7 +125,7 @@ function runCommand(filters, env, cwd) {
+ 
+ function signalChild(signal, target = child) {
+ 	if (!target) return;
+-	try { if (process.platform !== "win32") process.kill(-target.pid, signal); else target.kill(signal); }
++	try { if (process.platform !== "win32") killTree(target.pid, { signal }); else target.kill(signal); }
+ 	catch (error) { if (error?.code !== "ESRCH") throw error; }
+ }
+ 

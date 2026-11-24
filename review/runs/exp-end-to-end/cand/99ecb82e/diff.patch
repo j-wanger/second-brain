@@ -1,0 +1,144 @@
+diff --git a/docs/reviews/req-tree-2026-10-09/astra-land-brief.md b/docs/reviews/req-tree-2026-10-09/astra-land-brief.md
+new file mode 100644
+index 00000000..fdb550db
+--- /dev/null
++++ b/docs/reviews/req-tree-2026-10-09/astra-land-brief.md
+@@ -0,0 +1,36 @@
++# Land review — req-tree, 2026-10-09 (reviewer: gpt-6-astra; role: land ruler)
++
++You drafted this tree in a separate session with Jake (8 capabilities, 38 features, 21 subgroups;
++`docs/reviews/req-tree-2026-10-09/mapping-astra.json` is your draft, unedited). Jake decided to
++implement it and agreed the plan at checkpoint 1 (`CHANGE.md` §7a; approved commit
++`6b9202a501a7fe03dfc834ab34cdfc212f6d92ce`). A pi luna builder built it in five runs; sol reviewed the
++plan three times (item `req-tree-plan`) and the build three times (item `req-tree`, all SEND-BACK, every
++finding closed in turn; `sol-build-r1..r3.md`). The last fix run (`build-brief-5.md`) closed sol r3's
++two named holes. This review is a fourth round on item `req-tree`, taken over the cap for those two
++named fixes and the land ruling.
++
++Read `CHANGE.md`, `tree.json` (with `mapping-astra.json`), `fixed-text.md`, the sol reviews and the
++seat's responses, `seat-attacks-output.txt`, then `git diff 6b9202a..HEAD` (judge the ledger move
++through `prove.mjs` and sampling, not line by line).
++
++## Rule on
++1. **Does the result match the tree you drafted?** Every row in the feature you placed it in, except
++   the declared deviations (all 22 G rows kept whole in FEAT-033; R-285/R-286 in FEAT-006; flat
++   SUB-001..SUB-021 numbering; R-287–R-291 in FEAT-028). Are the deviations sound? Any undeclared one?
++2. **The two r3 fixes.** The R-291 equality check is back in the suite; `prove.mjs` now requires the
++   five new rows to be exactly four canonical cells. Try to defeat each (scratch copies only).
++3. **The reader's result.** Read the top of `REQUIREMENTS.md` and `docs/requirements-tree.md` as Jake
++   will at checkpoint 2. Does it let him understand what the requirements enable and why? Anything
++   misleading in the purposes, the counts or the section map?
++4. **Integration.** Consumers of the ledger (trace rail, `req:rows`, R-756, README check, code map,
++   startup guidance) — anything broken or silently weakened? Run what you need (`npm run map:check`,
++   `npm run readme:check`, the rail test; avoid the full suite — the seat runs it before the land).
++5. **Residuals.** Price each declared residual by cost of error: HTML blocks/comments, link reference
++   definitions and indented code are not modeled by the tree checker; regroups are visible, not
++   pinned (Jake's ruling, decision 4); a row in the wrong feature is Jake's judgement, not a test.
++
++## Output
++Answer with the full review as your final message; do not write it to a file. Findings MUST / SHOULD
++/ NOTE with file:line, evidence and the smallest fix; then the residuals you accept and their price;
++a score out of 10; last line exactly one of `VERDICT: LAND`, `VERDICT: LAND-WITH-FIXES`,
++`VERDICT: SEND-BACK`.
+diff --git a/docs/reviews/req-tree-2026-10-09/build-5.log b/docs/reviews/req-tree-2026-10-09/build-5.log
+new file mode 100644
+index 00000000..3d048857
+--- /dev/null
++++ b/docs/reviews/req-tree-2026-10-09/build-5.log
+@@ -0,0 +1,27 @@
++[pi-worker] attempt 1/1
++  [pi-worker a1] cpu=0.9s flat=0/90
++  [pi-worker a1] cpu=1.09s flat=0/90
++  [pi-worker a1] cpu=1.47s flat=0/90
++  [pi-worker a1] cpu=1.75s flat=0/90
++  [pi-worker a1] cpu=2.06s flat=0/90
++  [pi-worker a1] cpu=2.12s flat=0/90
++  [pi-worker a1] cpu=2.13s flat=0/90
++  [pi-worker a1] cpu=2.13s flat=1/90
++  [pi-worker a1] cpu=2.13s flat=2/90
++  [pi-worker a1] cpu=2.13s flat=3/90
++  [pi-worker a1] cpu=2.14s flat=0/90
++  [pi-worker a1] cpu=2.14s flat=1/90
++  [pi-worker a1] cpu=2.14s flat=2/90
++  [pi-worker a1] cpu=2.14s flat=3/90
++  [pi-worker a1] cpu=2.15s flat=0/90
++  [pi-worker a1] cpu=2.15s flat=1/90
++  [pi-worker a1] cpu=2.15s flat=2/90
++  [pi-worker a1] cpu=2.15s flat=3/90
++  [pi-worker a1] cpu=2.16s flat=0/90
++  [pi-worker a1] cpu=2.16s flat=1/90
++  [pi-worker a1] cpu=2.16s flat=2/90
++  [pi-worker a1] cpu=2.17s flat=0/90
++  [pi-worker a1] cpu=2.17s flat=1/90
++  [pi-worker a1] cpu=2.17s flat=2/90
++  [pi-worker a1] cpu=2.36s flat=0/90
++[pi-worker] SUCCESS on attempt 1 (812 chars → /private/tmp/claude-501/-Users-jwang-nana-pi/dea1c010-278e-4392-a90f-df947a3a8b71/scratchpad/build-report-5.md)
+diff --git a/docs/reviews/req-tree-2026-10-09/builder-report-5.md b/docs/reviews/req-tree-2026-10-09/builder-report-5.md
+new file mode 100644
+index 00000000..d44dc754
+--- /dev/null
++++ b/docs/reviews/req-tree-2026-10-09/builder-report-5.md
+@@ -0,0 +1,11 @@
++VERDICT: DONE
++
++Commit: `7a078f7` — `req-tree: close r3 equality and row-byte proof holes`.
++Files: `packages/nana-pack/tests/requirements-tree.test.mjs`; `docs/reviews/req-tree-2026-10-09/prove.mjs`.
++Rows: R-291 equality check restored; proof now enforces canonical R-287–R-291 rows.
++Mutations: extra outline line—red; renderer purpose mutation—red; restore—green.
++Proof mutations: trailing bytes, fifth cell, `untested`, empty evidence—all exit 1; real ledger exits 0.
++Commands: `npm run req:tree` exit 0, no diff; `npm run map:check` exit 0; proof exit 0; `npm run test:locked` exit 0.
++Suite: 132 PASS, 0 FAIL, 1 SKIP; 6,603 checks passed, 5 skipped.
++Worktree is clean. Nothing else was changed.
++Most likely wrong: evidence citation text alone does not prove the cited check exists or carries the R-291 marker.
+diff --git a/docs/reviews/req-tree-2026-10-09/seat-verify-r3-output.txt b/docs/reviews/req-tree-2026-10-09/seat-verify-r3-output.txt
+new file mode 100644
+index 00000000..c8e652f1
+--- /dev/null
++++ b/docs/reviews/req-tree-2026-10-09/seat-verify-r3-output.txt
+@@ -0,0 +1,8 @@
++real ledger proof exit=0 (want 0)
++proof on new-row attack 'trailing' exit=1 (want 1)
++proof on new-row attack 'fifth' exit=1 (want 1)
++proof on new-row attack 'untested' exit=1 (want 1)
++proof on new-row attack 'noevidence' exit=1 (want 1)
++tree test on real tree exit=0 (want 0)
++tree test with an appended outline line exit=1 (want 1)
++outline restored, worktree clean for it
+diff --git a/docs/reviews/req-tree-2026-10-09/seat-verify-r3.sh b/docs/reviews/req-tree-2026-10-09/seat-verify-r3.sh
+new file mode 100644
+index 00000000..4fd180b3
+--- /dev/null
++++ b/docs/reviews/req-tree-2026-10-09/seat-verify-r3.sh
+@@ -0,0 +1,32 @@
++#!/bin/bash
++# Seat check of the two sol r3 fixes, on scratch copies only. Prints one line per attack.
++W=/Users/jwang/nana-pi-wt/req-tree
++SHA=6b9202a501a7fe03dfc834ab34cdfc212f6d92ce
++T=$(mktemp -d)
++cd "$W" || exit 2
++node docs/reviews/req-tree-2026-10-09/prove.mjs --approved $SHA REQUIREMENTS.md docs/requirements-sections-2026-10-09.md >/dev/null 2>&1; echo "real ledger proof exit=$? (want 0)"
++mk() { python3 - "$1" "$2" <<'EOF'
++import sys,re
++mode,out=sys.argv[1],sys.argv[2]
++L=open('/Users/jwang/nana-pi-wt/req-tree/REQUIREMENTS.md').read().split('\n')
++i=next(k for k,l in enumerate(L) if l.startswith('| R-291 |'))
++cells=L[i].split('|')
++if mode=='trailing': L[i]=L[i]+'UNACCOUNTED-BYTES'
++elif mode=='fifth': L[i]=L[i]+' extra |'
++elif mode=='untested': cells[3]=' untested '; L[i]='|'.join(cells)
++elif mode=='noevidence': cells[4]=' '; L[i]='|'.join(cells)
++open(out,'w').write('\n'.join(L))
++EOF
++}
++for m in trailing fifth untested noevidence; do
++  mk $m "$T/$m.md"
++  # prove.mjs resolves the after-path relative to the repo root; pass an absolute path
++  node docs/reviews/req-tree-2026-10-09/prove.mjs --approved $SHA "$T/$m.md" docs/requirements-sections-2026-10-09.md >/dev/null 2>&1; echo "proof on new-row attack '$m' exit=$? (want 1)"
++done
++node --experimental-strip-types packages/nana-pack/tests/requirements-tree.test.mjs >/dev/null 2>&1; echo "tree test on real tree exit=$? (want 0)"
++cp docs/requirements-tree.md "$T/outline.bak"
++printf 'extra line\n' >> docs/requirements-tree.md
++node --experimental-strip-types packages/nana-pack/tests/requirements-tree.test.mjs >/dev/null 2>&1; echo "tree test with an appended outline line exit=$? (want 1)"
++cp "$T/outline.bak" docs/requirements-tree.md
++git diff --quiet -- docs/requirements-tree.md && echo "outline restored, worktree clean for it"
++rm -rf "$T"

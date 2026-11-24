@@ -1,0 +1,259 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 2121e800..e3fb2dae 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -358,7 +358,7 @@ Read by: A-089 · person: the seat inspects private per-launch context measureme
+ | R-3211 | WHEN either Claude Code launcher builds flag settings, it shall preserve settings-only Bedrock and Vertex credentials, endpoints and auth helpers through the shared allowlists without logging their values; claude-review adds sealed reviewer env, names itself in its carry line, and removes its external file on normal exit, ledger failure and SIGTERM. | implemented | `packages/nana-pack/tests/context-anatomy.test.mjs::R-3211: reviewer carries only allowed settings and cleans normal failure and signal exits`, `packages/nana-pack/tests/context-anatomy.test.mjs::R-3211: cloud carry preserves settings-only logins without exposing values` |
+ | R-3212 | WHEN feature known bugs exceed the digest budget, Claude Code builders shall deliver the unchanged header even when it alone exceeds the budget, then budget the text after it for brief-matched whole lines and last fitting whole lines in file order, with an accurate omitted-lines duty to read the whole file. | implemented | `packages/nana-pack/tests/context-anatomy.test.mjs::R-3212: over-cap digests and Claude builders keep header brief matches and maximal whole tail` |
+ | R-3213 | WHEN feature known bugs fit the digest budget, Claude Code builders shall deliver them unchanged. | implemented | `packages/nana-pack/tests/context-anatomy.test.mjs::R-3213: exactly-at-cap non-ASCII digests and Claude builder files pass unchanged` |
+-| R-3214 | WHEN the review brief names a feature with known bugs, both reviewers shall deliver the same configured context section with pass-on shares of the digest budget, counting only text after each unchanged header. | implemented | `packages/nana-pack/tests/context-anatomy.test.mjs::R-3214: both reviewers share known bugs with a lead fallback ordered shares and no empty heading` |
++| R-3214 | WHEN the review brief names a feature with known bugs, both reviewers shall deliver the same configured context section with CRLF normalized to LF and pass-on shares of the digest budget, counting only text after each header. | implemented | `packages/nana-pack/tests/context-anatomy.test.mjs::R-3214: both reviewers share known bugs with a lead fallback ordered shares and no empty heading` |
+ | R-3215 | WHEN a Claude Code lane worker emits spawn or a Claude reviewer launches, or a pi child attempt ends, the launcher shall append one versioned load line recording time, launcher, role, runtime, model, reviewer effort where applicable, cwd, lane or item and source/full/delivered chars; plain non-lane workers log nothing. | implemented | `packages/nana-pack/tests/context-anatomy.test.mjs::R-3215: launchers log metadata and runtime-specific counts with default-home resolution` |
+ | R-3216 | IF logging fails, the agent dir is cwd-relative, the log sits inside a git worktree or the hook cannot import logging, THEN delivery shall remain unchanged with one stderr reason and no worktree log. | implemented | `packages/nana-pack/tests/context-anatomy.test.mjs::R-3216: failed unsafe and unavailable logging cannot alter launcher or hook delivery` |
+ | R-3987 | WHEN the shared-memory hook reads its index, it shall hold links starting `feedback_`, `reference_` or `project_` out before budgeting, keep other entries whole when they fit, print one held-count/full-index pointer, and log held entries as omitted. | implemented | `packages/nana-setup/tests/shared-memory-hook.test.mjs::R-3987: typed memories stay out before budgeting while kept entries print whole and held links are logged` |
+@@ -1215,10 +1215,10 @@ Purpose: Preserve the tally and log contracts, refuse unsafe output destinations
+ | R-1841 | Every ledger file as a symlink shall be refused at once before the review runs, with the target untouched and no stack. | untested | Coverage removed; behavior stays. diet1: removed the unearned ledger-path matrix. |
+ | R-1842 | An unwritable ledger directory shall be refused before the review runs, after the lock wait for EPERM or EACCES, saying it must be writable, with no stack. | untested | Coverage removed; behavior stays. diet1: removed the unearned ledger-path matrix. |
+ | R-724 | IF --out resolves to a tracked path inside the reviewed tree THEN the review shall be refused before it runs, with the file untouched and nothing reserved. | implemented | `packages/nana-pack/tests/immutable-review.test.mjs::pi-review refuses tracked --out before checkout or admission and leaves the file untouched`, `packages/nana-pack/tests/review-ledger-state.test.mjs::a TRACKED --out is refused before the review runs (file untouched, nothing reserved)`, `packages/nana-pack/tests/review-ledger-state.test.mjs::a TRACKED file named ..notes.md is in-tree and refused (file untouched)`, `packages/nana-pack/tests/review-ledger-state.test.mjs::review-ledger check refuses a tracked --out too` |
+-| R-725 | WHEN a non-ignored untracked --out already exists inside the reviewed tree, admission shall refuse it as an uncommitted path. | implemented | `packages/nana-pack/tests/review-ledger-state.test.mjs::an untracked in-tree --out refuses as an uncommitted path` |
++| R-725 | WHEN --out resolves to a non-ignored untracked path inside the reviewed tree, admission shall refuse it before reservation whether or not the file exists, naming the path and directing the caller to write outside the tree. | implemented | `packages/nana-pack/tests/review-ledger-state.test.mjs::a new or existing non-ignored in-tree --out refuses before admission without consuming a round` |
+ | R-845 | An --out path outside the reviewed tree, or one that is ignored inside it, shall be silent. | implemented | `packages/nana-pack/tests/review-ledger-state.test.mjs::an ignored in-tree --out is silent`, `packages/nana-pack/tests/review-ledger-state.test.mjs::an --out outside the tree is silent` |
+ | R-1350 | WHEN `--out` names a tracked file of the reviewed tree through a second spelling of a folder on its path (another letter case, an 8.3 short name, a link, a `\\?\` prefix or another Unicode form), claude-review and pi-review shall refuse it before the review runs, leaving the file byte-identical and nothing reserved or counted. | implemented | `packages/nana-pack/tests/path-spelling.test.mjs::GP1: a tracked --out reached through a second spelling of a folder on its path is refused before the review runs (shared review runner, review-ledger check, pi-review)` |
+-| R-1351 | WHEN `--out` names an existing untracked, non-ignored file inside the reviewed tree through a second spelling of a folder on its path, pi-review and shared review admission shall refuse it as an uncommitted path without consuming a round. | implemented | `packages/nana-pack/tests/path-spelling.test.mjs::GP2: an untracked in-tree --out reached through a second spelling of a folder on its path refuses without a round` |
++| R-1351 | WHEN `--out` names an existing untracked, non-ignored file inside the reviewed tree through a second spelling of a folder on its path, pi-review and shared review admission shall refuse it as an unsafe output path without consuming a round. | implemented | `packages/nana-pack/tests/path-spelling.test.mjs::GP2: an untracked in-tree --out reached through a second spelling of a folder on its path refuses without a round` |
+ | R-730 | REVIEW_ROUND_CAP, roundFromOutPath and roundCapVerdict shall remain importable together as deprecated pure exports with their legacy behavior for external callers, while nana-pi uses neither cap export and the review store never reads file names. | implemented | `packages/nana-pack/tests/review-round.test.mjs::legacy forwarder named imports preserve pure compatibility`,  `packages/nana-pack/tests/review-round.test.mjs::roundFromOutPath (deprecated) still reads both conventions`, `packages/nana-pack/tests/review-round.test.mjs::roundFromOutPath (deprecated) null cases unchanged` |
+ | R-731 | Ledger storage shall not be bounded overall: the tally grows one line per completed verdict and is read in full at every admission. | untested | — |
+ | R-620 | WHEN stdout or stderr is a regular file whose device and inode resolve to a non-ignored path in the reviewed tree, admission shall be refused before the review runs with the offending path named. | implemented | `packages/nana-pack/tests/review-ledger-verdicts.test.mjs::tracked stdout and untracked stderr redirects into the reviewed tree are refused through both launchers` |
+diff --git a/docs/known-bugs/FEAT-007.md b/docs/known-bugs/FEAT-007.md
+index 7f3b6673..04f29932 100644
+--- a/docs/known-bugs/FEAT-007.md
++++ b/docs/known-bugs/FEAT-007.md
+@@ -3,9 +3,8 @@
+ *One line per known bug in this feature, moved from HANDOFF.md on 2026-10-21 and kept word for word. A review finding that does not block a land goes here as one line.*
+ 
+ - pi-review has no verdict re-ask; an unread verdict still needs a new review, unlike claude-review's confirmation path.
+-- Clean revision (review): deriving the tree refreshes the timestamps of objects git re-hashes, so git's cleanup keeps unreachable copies of them a little longer.
+-- Clean revision (review): an ignored file force-added and staged, not committed, now reviews as the plain commit, but the reviewer's copy still shows it. nana-land refuses while it stays staged. Unstaged afterwards, the land goes ahead on a review that saw one extra file.
+-- Clean revision: each derivation takes about a third of a second longer on nana-pi.
++- Clean-tree review: `git status` hides a modified file carrying skip-worktree or assume-unchanged, so claude-review and the shared runner record the plain HEAD sha for it. pi-review is safe: it reviews a fresh checkout.
++- Clean-tree review: a clean submodule at its recorded commit is no longer pinned to admit as the plain sha for claude-review and the shared runner.
+ - Unread verdict (unread-verdict-loud): a bold first verdict line that agrees with the final line still leaves the round empty. Accepting it would loosen the verdict reader, which is the owner's call.
+ - Unread verdict (unread-verdict-loud): exit 1 from pi-review or review-ledger run no longer always means no round was spent. The notice says when one was.
+ - Unread verdict (unread-verdict-loud): when the tree changes during a review, the launchers print only the old changed-tree message, with no notice.
+@@ -71,7 +70,7 @@
+ - Kept review texts (review-outputs-kept, independent check): `keep` skips a damaged kept text without saying so, and its "kept N" count includes files already present. The land still notes damaged texts.
+ - Kept review texts (review-outputs-kept, independent check): the land's refusal names the item, the revision and the re-run, but not which kept file is damaged; the notes name the file only on a passing land.
+ - Kept review texts (review-outputs-kept, independent check): a failed store write leaves its reservation file on disk until the next admission prunes it; its process has exited, so it holds no round.
+-- Claude review launcher (claude-review-launcher, plan): no immutable checkout; the reviewer works in the live tree, as every scratch-wrapper round did. A write there or a builder edit makes the verdict unverified and uses the round.
++- Claude review launcher (claude-review-launcher, plan): no immutable checkout; the reviewer works in the live tree, as every scratch-wrapper round did. A write there or a builder edit makes the verdict unverified and uses the round; a non-ignored in-tree --out is now refused before admission.
+ - Claude review launcher (claude-review-launcher, plan): no liveness watchdog and no retries beyond Claude Code's own; a hung `claude` hangs the launcher.
+ - Claude review launcher (claude-review-launcher, plan): the ledger records the alias (`opus`), not the resolved model id, and a null provider.
+ - Claude review launcher (claude-review-launcher, plan): not on PATH and no doctor line; the seat runs it through node on every platform.
+diff --git a/packages/nana-pack/README.md b/packages/nana-pack/README.md
+index 991768a2..9b9ace93 100644
+--- a/packages/nana-pack/README.md
++++ b/packages/nana-pack/README.md
+@@ -176,6 +176,8 @@ Both launchers record reviews through `bin/review-round.mjs`, the user-scope rev
+   **Both reviewers require a clean tree.** Modified tracked files, staged changes and non-ignored
+   untracked files refuse with `uncommitted paths` before any reservation, consuming no round.
+   Commit or remove those paths before reviewing; ignored files are allowed.
++  A non-ignored in-tree `--out` is refused before reservation even if it does not exist yet;
++  write the review outside the tree or to an ignored path. Tracked outputs are always refused.
+   Admission uses `git --no-optional-locks status --porcelain=v1 -z --untracked-files=all`, leaving
+   the real index's bytes and mtime unchanged. Git's normalization applies: a CRLF checkout under
+   `core.autocrlf=true`, a lost execute bit under `core.fileMode=false`, and a clean checkout under
+@@ -219,7 +221,7 @@ pi-review --item <slug> --role sol --out "$scratch/sol-r1.md" -- --provider open
+ **The review standard.** Before admission, `pi-review` and `claude-review` read `prompts/review-standard.md` and refuse —
+ exit 1, no reservation and no reviewer child — when the file is missing, not a regular file, or blank
+ after trimming. `pi-review` appends its text once after the immutable-checkout sentence. `claude-review`
+-puts its text once between the brief and its reviewer sentence. Both launchers add known bugs selected by the brief's Feature line. A review brief therefore states only
++puts its text once between the brief and its reviewer sentence. Both launchers add known bugs selected by the brief's Feature line, normalizing CRLF to LF so git's checkout line endings do not change the reviewer section. A review brief therefore states only
+ the threat model and never repeats the bar. Every lane gets one reviewer plus CI. Both launchers refuse `--role land` before admission with a one reviewer message.
+ 
+ ### Claude Code reviewer (`bin/claude-review.mjs`)
+diff --git a/packages/nana-pack/bin/pi-review.mjs b/packages/nana-pack/bin/pi-review.mjs
+index 5fa6e911..89286b5a 100755
+--- a/packages/nana-pack/bin/pi-review.mjs
++++ b/packages/nana-pack/bin/pi-review.mjs
+@@ -121,9 +121,9 @@ try {
+   sourceOutWarning = outInTree(sourceRoot, outPath);
+   const sourceRedirect = inTreeRedirect(sourceRoot);
+   if (sourceRedirect) throw new Error(`redirect the review log outside the reviewed tree (${sourceRedirect})`);
++  reclaimDeadReviewWorktrees();
+   sourceScope = treeScope(sourceTree);
+   sourceRevision = resolveRevision(optionValue('--revision'), sourceScope, sourceScope.root);
+-  reclaimDeadReviewWorktrees();
+   if (sourceOutWarning) process.stderr.write(`pi-review: WARNING: ${sourceOutWarning}\n`);
+   // Initialized submodules are not populated by the detached checkout.
+   const gitlinks = git(sourceRoot, ['ls-files', '--stage', '-z']).split('\0').filter((x) => x.startsWith('160000 ')).map((x) => x.slice(x.indexOf('\t') + 1));
+diff --git a/packages/nana-pack/bin/review-round.mjs b/packages/nana-pack/bin/review-round.mjs
+index 0c49f81d..bf0ce200 100644
+--- a/packages/nana-pack/bin/review-round.mjs
++++ b/packages/nana-pack/bin/review-round.mjs
+@@ -13,7 +13,7 @@
+  *  and the rotated audit log), process (spawns git through spawnSync, runs a renewing
+  *  heartbeat interval)
+  * @errors canonicalItem throws on a slug that is empty, over SLUG_MAX, holds a separator, `..` or a control
+- *  character; admit / project / complete return {ok:false, message} for a missing --item, a tree outside git, an in-tree output redirect, a retired option, a git failure, a tracked --out, a malformed tally line, a non-regular ledger or lock path, or
++ *  character; admit / project / complete return {ok:false, message} for a missing --item, a tree outside git, uncommitted paths, an in-tree output redirect, a retired option, a git failure, a non-ignored in-tree --out, a malformed tally line, a non-regular ledger or lock path, or
+  *  a lost reservation
+  */
+ // The store retains its existing names so old histories remain readable.
+@@ -28,8 +28,7 @@
+ //  - A ROUND is a distinct HEAD commit reviewed for the item. Admission requires a clean tree.
+ //    Any number of reviews — any roles — on one revision are ONE round. --role is audit metadata only.
+ //    Legacy +snap records remain readable, but new admissions never derive snapshots.
+-//  - --out on a TRACKED path is refused; a non-ignored in-tree path warns that an existing output
+-//    refuses admission and a newly written output makes the tree dirty (see outInTree).
++//  - --out on a TRACKED or non-ignored in-tree path is refused before reservation (see outInTree).
+ //  - every git failure REFUSES admission with the git error (sol r2 #10) — never "clean".
+ //  - a completed verdict earns the round; a stall / failure returns the reservation. Exception:
+ //    a completion whose tree changed mid-review consumes the round as unverified (below).
+@@ -561,7 +560,7 @@ export function inTreeRedirect(root, fds = [1, 2]) {
+   return null;
+ }
+ 
+-/** Tracked --out paths refuse; ignored/outside paths are silent; other in-tree paths warn. */
++/** Tracked and non-ignored in-tree --out paths refuse; ignored/outside paths are silent. */
+ /** Whether `relGit` is tracked in the index or HEAD (MUST 1, brief 2): a literal pathspec compare
+  *  first (cheap, covers the ordinary case); when it misses and the target exists on disk, a
+  *  case-only folder rename can leave git's own index/HEAD spelling different from the disk
+@@ -594,8 +593,8 @@ export function outInTree(root, outAbs) {
+       'the output must not modify reviewed files. Write the output outside the tree (or to an ignored path)');
+   }
+   if (gitOut(root, ['check-ignore', '-q', '--', relGit], { okStatus: [0, 1] }).status === 0) return null;
+-  return `--out ${real} is inside the reviewed tree (${root}) and not ignored: an existing output refuses admission as uncommitted paths; ` +
+-    'a new output makes the tree dirty. Write outside the tree or to an ignored path';
++  throw new Error(`--out ${real} is inside the reviewed tree (${root}) and not ignored: refused before admission. ` +
++    'Write the review outside the tree or to an ignored path');
+ }
+ /** The ledger record's view of a revision: both parts, so an audit sees which state was reviewed. */
+ export function revisionParts(revision) {
+diff --git a/packages/nana-pack/lib/known-bug-digest.mjs b/packages/nana-pack/lib/known-bug-digest.mjs
+index fff7d667..e3f54830 100644
+--- a/packages/nana-pack/lib/known-bug-digest.mjs
++++ b/packages/nana-pack/lib/known-bug-digest.mjs
+@@ -41,7 +41,7 @@ export function reviewKnownBugSection(root, movement, brief = '') {
+   const features = [...new Set([...String(movement ?? '').matchAll(/\b(FEAT-\d{3}) · /g)].map(m => m[1]))];
+   const read = feature => {
+     const source = `${KNOWN_BUGS_DIR}/${feature}.md`;
+-    try { const file = join(root, source); if (statSync(file).isFile()) return { source, text: readFileSync(file,'utf8') }; } catch {}
++    try { const file = join(root, source); if (statSync(file).isFile()) return { source, text: readFileSync(file,'utf8').replaceAll('\r\n', '\n') }; } catch {}
+     return null;
+   };
+   let files = features.map(read).filter(Boolean);
+diff --git a/packages/nana-pack/tests/context-anatomy.test.mjs b/packages/nana-pack/tests/context-anatomy.test.mjs
+index 76641dd2..7d88b472 100644
+--- a/packages/nana-pack/tests/context-anatomy.test.mjs
++++ b/packages/nana-pack/tests/context-anatomy.test.mjs
+@@ -231,10 +231,11 @@ test('R-3213: exactly-at-cap non-ASCII digests and Claude builder files pass unc
+ test('R-3214: both reviewers share known bugs with a lead fallback ordered shares and no empty heading', async () => {
+   const { reviewKnownBugSection, digestKnownBugs } = await import('../lib/known-bug-digest.mjs');
+   const { KNOWN_BUG_SECTION_LEAD, KNOWN_BUG_SECTION_HEADING } = await import('../lib/known-bug-digest-config.mjs');
+-  const capacity = await cap(), f = fixture(); const short = '# Small\n\n- tiny ' + 'é'.repeat(Math.floor(capacity/6)) + '\n'; write(f.bug, short);
++  const capacity = await cap(), f = fixture(); const short = '# Small\r\n\r\n- tiny ' + 'é'.repeat(Math.floor(capacity/6)) + ' \t'; write(f.bug, short);
+   const big = over(capacity).text; write(path.join(f.lane, 'docs/known-bugs/FEAT-007.md'), big);
+   const section = reviewKnownBugSection(f.lane, 'FEAT-006 · first\r\nFEAT-007 · next \t', f.briefText);
+   assert.ok(section.text.includes(KNOWN_BUG_SECTION_LEAD)); assert.equal(section.parts.length, 2);
++  assert.ok(section.text.includes(short.replaceAll('\r\n', '\n')));
+   assert.ok(section.parts[1].deliveredChars > Math.floor(capacity/2)); assert.ok(section.parts.reduce((n,p)=>n+p.deliveredChars,0) - '# Small\n\n'.length - over(capacity).header.length <= capacity);
+   const cr = launch(f, 'claude-review'); good(cr); const pr = launch(f, 'pi-review'); good(pr);
+   const piText = pr.call.prompts.at(-1).text; const expected = reviewKnownBugSection(f.lane, null, f.briefText).text;
+diff --git a/packages/nana-pack/tests/immutable-review.test.mjs b/packages/nana-pack/tests/immutable-review.test.mjs
+index 607eecb6..0f1e1d17 100644
+--- a/packages/nana-pack/tests/immutable-review.test.mjs
++++ b/packages/nana-pack/tests/immutable-review.test.mjs
+@@ -148,9 +148,11 @@ const checkout = observed[0];
+ const checkoutCanon = checkout ? canonPath(checkout) : "";
+ const snapshotCorrect = launched && fs.existsSync(observePid) && /^\d+\n?$/.test(fs.readFileSync(observePid, "utf8")) && fs.realpathSync(checkout) === fs.realpathSync(observed[1]) && observed[2] === "reviewer" &&
+   observed[3].includes(`Your cwd is an immutable checkout of revision ${revision} at ${observed[1]}; read files there, not in other worktrees`) &&
+-  fs.readFileSync(path.join(checkout, "tracked.txt"), "utf8") === "base\n" &&
+-  fs.readFileSync(path.join(checkout, hostileName), "utf8") === "newline filename\n" &&
+-  fs.readlinkSync(path.join(checkout, "link.txt")) === "tracked.txt" &&
++  fs.readFileSync(path.join(checkout, "tracked.txt"), "utf8").replaceAll("\r\n", "\n") === "base\n" &&
++  fs.readFileSync(path.join(checkout, hostileName), "utf8").replaceAll("\r\n", "\n") === "newline filename\n" &&
++  (git(repo, "config", "--type=bool", "--get", "--default", "true", "core.symlinks") === "true"
++    ? fs.readlinkSync(path.join(checkout, "link.txt"))
++    : fs.readFileSync(path.join(checkout, "link.txt"), "utf8")) === "tracked.txt" &&
+   !fs.existsSync(path.join(checkout, "ignored.txt"));
+ // A commit to the source after admission must not change completion's checkout revision.
+ if (launched) {
+diff --git a/packages/nana-pack/tests/path-spelling.test.mjs b/packages/nana-pack/tests/path-spelling.test.mjs
+index 4e148167..4776cb10 100644
+--- a/packages/nana-pack/tests/path-spelling.test.mjs
++++ b/packages/nana-pack/tests/path-spelling.test.mjs
+@@ -272,7 +272,7 @@ const printSpelling = (label, kind, canonical, spelled) => console.log(`${label}
+         res = spawnSync(process.execPath, [PI_REVIEW, "--item", item, "--out", outPath, "--retries", "0", "--poll", "1", "--", "-p", "review"], { cwd: canonical, env: env(home, { OBSERVE_LISTING: listing }), encoding: "utf8" });
+       }
+       ok(res.status === 1, `[${kind}/${launcher}] expected exit 1: ${res.stderr}`);
+-      ok(/uncommitted paths/.test(res.stderr), `[${kind}/${launcher}] missing dirty-tree refusal: ${res.stderr}`);
++      ok(/--out.*inside the reviewed tree/.test(res.stderr), `[${kind}/${launcher}] missing in-tree output refusal: ${res.stderr}`);
+       ok(readRounds(home, { item }).length === 0, `[${kind}/${launcher}] a round was recorded`);
+       const reservations = path.join(home, ".pi", "agent", "review-ledger.reservations");
+       ok(!fs.existsSync(reservations) || fs.readdirSync(reservations).length === 0, `[${kind}/${launcher}] a reservation remains`);
+@@ -289,7 +289,7 @@ const printSpelling = (label, kind, canonical, spelled) => console.log(`${label}
+ }
+ 
+ // -- GP2 case divergence (MUST 1 of brief 2, matching leg): an untracked --out under the SAME
+-// disk/index case-diverged folder as above must still refuse through the clean-tree rule.
++// disk/index case-diverged folder as above must still refuse before admission.
+ {
+   const cd2Repo = repo(tmpRoot, "gp2-case-divergence-repo");
+   fs.mkdirSync(path.join(cd2Repo, "Docs"));
+@@ -326,7 +326,7 @@ const printSpelling = (label, kind, canonical, spelled) => console.log(`${label}
+           res = spawnSync(process.execPath, [PI_REVIEW, "--item", item, "--out", outPath, "--retries", "0", "--poll", "1", "--", "-p", "review"], { cwd: cd2Repo, env: env(home, { OBSERVE_LISTING: listing }), encoding: "utf8" });
+         }
+         ok(res.status === 1, `[${launcher}] expected exit 1: ${res.stderr}`);
+-        ok(/uncommitted paths/.test(res.stderr), `[${launcher}] missing dirty-tree refusal: ${res.stderr}`);
++        ok(/--out.*inside the reviewed tree/.test(res.stderr), `[${launcher}] missing in-tree output refusal: ${res.stderr}`);
+         ok(readRounds(home, { item }).length === 0, `[${launcher}] a round was recorded`);
+         const reservations = path.join(home, ".pi", "agent", "review-ledger.reservations");
+         ok(!fs.existsSync(reservations) || fs.readdirSync(reservations).length === 0, `[${launcher}] a reservation remains`);
+diff --git a/packages/nana-pack/tests/review-ledger-state.test.mjs b/packages/nana-pack/tests/review-ledger-state.test.mjs
+index 3cda5ed1..2c0724c3 100644
+--- a/packages/nana-pack/tests/review-ledger-state.test.mjs
++++ b/packages/nana-pack/tests/review-ledger-state.test.mjs
+@@ -194,7 +194,7 @@ import { tmp, outs, PI_WORKER, mod, home, agent, tallyFile, auditFile, resDir, f
+  check("…and no reservation is left behind", fs.readdirSync(resDir).length === 0);
+ }
+ 
+-// 20. Output safety: tracked aliases refuse, untracked leftovers refuse, ignored/outside remain silent.
++// 20. Output safety: tracked aliases and non-ignored in-tree outputs refuse, ignored/outside remain silent.
+ {
+  freshHome("20"); const O = repo("O", 1);
+  fs.writeFileSync(path.join(O.d, ".gitignore"), "*.log\n"); gitIn(O.d, "add", ".gitignore"); gitIn(O.d, "commit", "-qm", "ignore");
+@@ -207,11 +207,19 @@ import { tmp, outs, PI_WORKER, mod, home, agent, tallyFile, auditFile, resDir, f
+  const headOnly = mod.admit(["--item", "outt", "--out", path.join(O.d, "f")], { launcher: "test", home, cwd: O.d });
+  check("…and a path tracked in HEAD but removed from the index", headOnly.ok === false && /TRACKED/.test(headOnly.message), JSON.stringify(headOnly));
+  gitIn(O.d, "reset", "-q");
+- fs.writeFileSync(path.join(O.d, "new-out.md"), "VERDICT: LAND\n");
+- const untracked = ledgerRun(["--item", "outu"], { cwd: O.d, outFile: path.join(O.d, "new-out.md") });
++ const outPath = path.join(O.d, "new-out.md"), invoked = path.join(tmp, "in-tree-out-invoked");
++ const refusals = [];
++ for (const exists of [false, true]) {
++  if (exists) fs.writeFileSync(outPath, "VERDICT: LAND\n");
++  const untracked = ledgerRun(["--item", "outu"], { cwd: O.d, outFile: outPath,
++   cmd: [process.execPath, "-e", `require('fs').writeFileSync(${JSON.stringify(invoked)}, 'ran'); console.log('VERDICT: LAND')`] });
++  refusals.push(untracked.status === 1 && untracked.stderr.includes(mod.realOut(outPath)) && /--out/.test(untracked.stderr) && /[Ww]rite.*outside the tree/.test(untracked.stderr) &&
++   !/admitted as round/.test(untracked.stderr) && !fs.existsSync(invoked) && roundsOf("outu").length === 0 && (!fs.existsSync(resDir) || fs.readdirSync(resDir).length === 0) &&
++   (exists ? fs.readFileSync(outPath, "utf8") === "VERDICT: LAND\n" : !fs.existsSync(outPath)));
++ }
+  // req: R-725
+- check("an untracked in-tree --out refuses as an uncommitted path", untracked.status === 1 && /uncommitted paths/.test(untracked.stderr) && /--out/.test(untracked.stderr) && roundsOf("outu").length === 0, untracked.stderr);
+- fs.rmSync(path.join(O.d, "new-out.md"));
++ check("a new or existing non-ignored in-tree --out refuses before admission without consuming a round", refusals.every(Boolean), JSON.stringify(refusals));
++ fs.rmSync(outPath);
+  const ignored = ledgerRun(["--item", "outi"], { cwd: O.d, outFile: path.join(O.d, "r.log") });
+  // req: R-845
+  check("an ignored in-tree --out is silent", ignored.status === 0 && !/WARNING/.test(ignored.stderr), ignored.stderr);
+@@ -229,7 +237,9 @@ import { tmp, outs, PI_WORKER, mod, home, agent, tallyFile, auditFile, resDir, f
+   check(`${label} is refused BEFORE the review (target byte-identical, nothing reserved or counted)`, s.status === 1 && /TRACKED file/.test(s.stderr) && !/admitted/.test(s.stderr) && fs.readFileSync(path.join(O.d, "f")).equals(fBytes) && roundsOf("outs").length === 0 && fs.readdirSync(resDir).length === 0 && noStack(s), s.stderr);
+  }
+  const dangling = path.join(outs, "dangling.md"); fs.symlinkSync(path.join(O.d, "made-by-link.md"), dangling);
+- check("a dangling --out link is resolved to where the write would land (in-tree → warns)", /inside the reviewed tree/.test(mod.outInTree(O.d, dangling) ?? ""));
++ let danglingRefusal = "";
++ try { mod.outInTree(O.d, dangling); } catch (e) { danglingRefusal = e.message; }
++ check("a dangling --out link is resolved to where the write would land (in-tree → refuses)", /inside the reviewed tree/.test(danglingRefusal));
+  fs.writeFileSync(path.join(O.d, "..notes.md"), "NOTES\n"); gitIn(O.d, "add", "..notes.md"); gitIn(O.d, "commit", "-qm", "dotdot");
+  const dd = ledgerRun(["--item", "outd"], { cwd: O.d, outFile: path.join(O.d, "..notes.md") });
+  // req: R-724

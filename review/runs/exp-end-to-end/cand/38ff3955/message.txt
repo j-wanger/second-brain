@@ -1,0 +1,18 @@
+38ff3955a1aabf07ad455a175096acc53831e2ce
+Tue Nov 10 03:57:56 2026 -0500
+fix: run lane checks through the shared async relay
+
+Add boundedSpawn beside boundedSpawnSync, sharing the launch specification
+and result decoder with the synchronous entry and the existing child relay.
+Use IPC for catchable Windows stops without copying tree-cleanup policy.
+
+Replace checkLane runChild calls for checks and git with boundedSpawn.
+Let base worktree add finish before stopped cleanup, and report both
+paths of renamed files after the one-session builder repair.
+
+Update R-3997, R-4004 and R-4006 and add four observed-failure cases.
+Existing boundedSpawnSync callers in steps and doctor retain their API.
+
+Validation: lane-checks (11 pass), pi-launch-limits (24 pass, 2 skip),
+install-check unit tests (125 pass), check:lane, map:check and readme:check.
+

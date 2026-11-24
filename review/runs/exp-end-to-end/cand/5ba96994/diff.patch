@@ -1,0 +1,759 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index deb5f3d8..bc6dd7ec 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -1437,6 +1437,8 @@ Reads: A-080 · packages/nana-setup/lib/steps.mjs, packages/nana-setup/lib/fsops
+ | R-3592 | WHEN another connection holds an exclusive index lock for 3000 ms, the knowledge hook shall exit 0 without a pull within `BUDGET_MS` plus 1000 ms, while recovery retains its immediate refusal to delete beneath a writer. | implemented | `packages/nana-knowledge/tests/build-busy.test.mjs::M3: locked hook stays bounded and connection defaults read back`; `packages/nana-knowledge/tests/build-busy.test.mjs::M3: recovery refuses a late writer without a build busy wait and keeps the index`; R-2403 preservation checks |
+ | R-3593 | The knowledge build's busy timeout shall be 5000 ms. | implemented | `packages/nana-knowledge/tests/build-busy.test.mjs::M4: seal: BUILD_BUSY_TIMEOUT_MS is 5000 ms` |
+ | R-3594 | The knowledge query's busy timeout shall be 100 ms. | implemented | `packages/nana-knowledge/tests/build-busy.test.mjs::M4: seal: QUERY_BUSY_TIMEOUT_MS is 100 ms` |
++| R-3595 | IF the knowledge hook's index open or query fails, THEN the hook shall retry the open and query once after `HOOK_QUERY_RETRY_DELAY_MS`, inside its budget, and name the first failure in its pull record. | implemented | `packages/nana-knowledge/tests/build-busy.test.mjs::M6: first open failure retries and logs its cause`; `packages/nana-knowledge/tests/build-busy.test.mjs::M6: first query failure retries and logs its cause`; `packages/nana-knowledge/tests/build-busy.test.mjs::M6: two failures fail open within budget and log both causes` |
++| R-3596 | The hook's query retry delay shall be 50 ms and its retry count 1. | implemented | `packages/nana-knowledge/tests/build-busy.test.mjs::M6: seal: hook query retry delay is 50 ms and count is 1` |
+ 
+ ### SUB-011 · Select the active runtime and home
+ Purpose: Resolve the intended executable and agent locations and provide the matching fresh-machine setup instructions.
+diff --git a/docs/code-map.md b/docs/code-map.md
+index 1e61bf15..1a26320c 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -1524,7 +1524,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **errors** — Each awaited case reports errors within its deadline and ends its children in finally.
+ - **callers** — —
+ - **callees** — `packages/nana-knowledge/bin/nana-knowledge.ts`, `packages/nana-knowledge/lib/build.ts`, `packages/nana-knowledge/lib/db.ts`, `packages/nana-knowledge/lib/hook.ts`, `packages/nana-knowledge/tests/tmp-dir.mjs`
+-- **unresolved launches** — line 31: spawn; binding line 63; binding line 153; binding line 209; binding line 227
++- **unresolved launches** — line 32: spawn; binding line 64; binding line 154; binding line 216; binding line 234; binding line 268
+ 
+ ### `packages/nana-knowledge/tests/discovery.test.mjs`
+ 
+diff --git a/docs/known-bugs/FEAT-013.md b/docs/known-bugs/FEAT-013.md
+index 2a2a7808..6106f41e 100644
+--- a/docs/known-bugs/FEAT-013.md
++++ b/docs/known-bugs/FEAT-013.md
+@@ -203,6 +203,7 @@
+ - Hook deadlines (land-records CI, 2026-10-24): R-2671's late case overran the hook deadline by 454 ms at 1e77de81. hook-deadlines now runs alone; the deadline is a hook-lane question.
+ - Launch-limit judge (launch-limits-identity, plan): a pid reused before the first probe fails R-2023 as a flake. A pid gone after self-exit means a relay leak.
+ - Knowledge churn (knowledge-busy, review round 1): R-3591's "every one of 10 runs" failed once on the Linux CI leg at 10398568, with noPull=1.
++- Knowledge churn (knowledge-busy, review round 2): M2 missed one pull on macOS CI at ce9d0239 and once on Linux at 10398568. Local sweeps on both systems did not reproduce it. No run proved the cause; one hook query retry and M2 failure detail are the response.
+ - Windows load (knowledge-busy, review round 1): the M5 run did not reach ten consecutive loaded passes. Most failures were other SessionStart hooks timing out.
+ - Recovery check (knowledge-busy, review round 1): dropping recovery's explicit `busy_timeout=0` would go unnoticed, since recovery would then wait only 100 ms.
+ - Build checkpoint (knowledge-busy, review round 1): the build's final `wal_checkpoint(TRUNCATE)` can now wait up to 5 s for readers.
+diff --git a/docs/requirements-tree.md b/docs/requirements-tree.md
+index d8aabaf6..137932ce 100644
+--- a/docs/requirements-tree.md
++++ b/docs/requirements-tree.md
+@@ -160,14 +160,14 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+     Parent: CAP-03 · Rows: 21 · IDs: R-174–R-188, R-819–R-824
+ - **CAP-04 · Bring nana to each project and maintain it**
+   Purpose: Install the toolkit, adopt projects, diagnose its environment and manage its lifecycle.
+-  Parent: — · Rows: 598 · IDs: R-143–R-158, R-190, R-191, R-194, R-199, R-300–R-346, R-349–R-372, R-377–R-385, R-387–R-404, R-462, R-464, R-468, R-469, R-581, R-582, R-584–R-587, R-589–R-597, R-640, R-645–R-647, R-650–R-654, R-660–R-669, R-673–R-679, R-683, R-684, R-686–R-688, R-736–R-741, R-804, R-809–R-813, R-825, R-827, R-848, R-849, R-858, R-859, R-900–R-909, R-921–R-932, R-936–R-939, R-950–R-959, R-964, R-980, R-985–R-991, R-995–R-999, R-1031–R-1037, R-1039, R-1050, R-1051, R-1053–R-1061, R-1063, R-1064, R-1070–R-1084, R-1090–R-1094, R-1096, R-1100–R-1104, R-1111, R-1126–R-1128, R-1142, R-1150–R-1153, R-1193, R-1205–R-1209, R-1213, R-1214, R-1300, R-1310–R-1313, R-1320, R-1321, R-1330, R-1340, R-1360, R-1420–R-1426, R-1440–R-1443, R-1530, R-1531, R-1540–R-1546, R-1580–R-1586, R-1590–R-1593, R-1600–R-1606, R-1610–R-1618, R-1670, R-1690, R-1713, R-1750–R-1752, R-1760–R-1766, R-1780–R-1782, R-1790–R-1796, R-1810–R-1812, R-1850–R-1855, R-1860, R-1861, R-1870, R-1871, R-1880–R-1889, R-1900–R-1904, R-1930–R-1932, R-1940–R-1944, R-1972, R-1974, R-1980–R-1985, R-1990–R-1997, R-2000–R-2004, R-2010–R-2015, R-2020–R-2027, R-2050–R-2052, R-2060, R-2061, R-2070–R-2076, R-2080–R-2085, R-2091, R-2130–R-2133, R-2180–R-2184, R-2200–R-2205, R-2230–R-2237, R-2260–R-2263, R-2280–R-2282, R-2290–R-2294, R-2300–R-2303, R-2310–R-2313, R-2315–R-2318, R-2320–R-2325, R-2390–R-2394, R-2397, R-2398, R-2410–R-2412, R-2420–R-2423, R-2498, R-2499, R-2556–R-2559, R-2577, R-2584, R-2623–R-2628, R-2652, R-2671–R-2674, R-2681–R-2687, R-2701–R-2705, R-2711–R-2717, R-2760–R-2765, R-2850–R-2852, R-2870–R-2872, R-2890–R-2895, R-3590–R-3594
++  Parent: — · Rows: 600 · IDs: R-143–R-158, R-190, R-191, R-194, R-199, R-300–R-346, R-349–R-372, R-377–R-385, R-387–R-404, R-462, R-464, R-468, R-469, R-581, R-582, R-584–R-587, R-589–R-597, R-640, R-645–R-647, R-650–R-654, R-660–R-669, R-673–R-679, R-683, R-684, R-686–R-688, R-736–R-741, R-804, R-809–R-813, R-825, R-827, R-848, R-849, R-858, R-859, R-900–R-909, R-921–R-932, R-936–R-939, R-950–R-959, R-964, R-980, R-985–R-991, R-995–R-999, R-1031–R-1037, R-1039, R-1050, R-1051, R-1053–R-1061, R-1063, R-1064, R-1070–R-1084, R-1090–R-1094, R-1096, R-1100–R-1104, R-1111, R-1126–R-1128, R-1142, R-1150–R-1153, R-1193, R-1205–R-1209, R-1213, R-1214, R-1300, R-1310–R-1313, R-1320, R-1321, R-1330, R-1340, R-1360, R-1420–R-1426, R-1440–R-1443, R-1530, R-1531, R-1540–R-1546, R-1580–R-1586, R-1590–R-1593, R-1600–R-1606, R-1610–R-1618, R-1670, R-1690, R-1713, R-1750–R-1752, R-1760–R-1766, R-1780–R-1782, R-1790–R-1796, R-1810–R-1812, R-1850–R-1855, R-1860, R-1861, R-1870, R-1871, R-1880–R-1889, R-1900–R-1904, R-1930–R-1932, R-1940–R-1944, R-1972, R-1974, R-1980–R-1985, R-1990–R-1997, R-2000–R-2004, R-2010–R-2015, R-2020–R-2027, R-2050–R-2052, R-2060, R-2061, R-2070–R-2076, R-2080–R-2085, R-2091, R-2130–R-2133, R-2180–R-2184, R-2200–R-2205, R-2230–R-2237, R-2260–R-2263, R-2280–R-2282, R-2290–R-2294, R-2300–R-2303, R-2310–R-2313, R-2315–R-2318, R-2320–R-2325, R-2390–R-2394, R-2397, R-2398, R-2410–R-2412, R-2420–R-2423, R-2498, R-2499, R-2556–R-2559, R-2577, R-2584, R-2623–R-2628, R-2652, R-2671–R-2674, R-2681–R-2687, R-2701–R-2705, R-2711–R-2717, R-2760–R-2765, R-2850–R-2852, R-2870–R-2872, R-2890–R-2895, R-3590–R-3596
+   Kind: product
+   Deliverables: R-301, R-327, R-1150, R-341, R-1070, R-596
+   - **FEAT-013 · Install and connect harness runtimes**
+     Purpose: Install and identify the intended runtime resources, hooks, skills, commands and configuration while preserving foreign content.
+     Status: active
+     Also applies: R-004
+-    Parent: CAP-04 · Rows: 222 · IDs: R-190, R-191, R-194, R-199, R-300–R-326, R-345, R-349–R-353, R-357–R-361, R-363, R-378, R-379, R-381–R-384, R-387, R-388, R-391, R-392, R-589, R-663, R-665, R-679, R-687, R-688, R-736, R-739, R-825, R-827, R-921–R-927, R-932, R-936, R-938, R-939, R-950, R-951, R-964, R-980, R-985, R-995, R-1033–R-1036, R-1039, R-1050, R-1051, R-1053, R-1054, R-1058, R-1061, R-1063, R-1064, R-1093, R-1094, R-1111, R-1128, R-1205–R-1208, R-1330, R-1340, R-1420–R-1426, R-1546, R-1590–R-1593, R-1610–R-1618, R-1690, R-1713, R-1850–R-1852, R-1860, R-1861, R-1870, R-1871, R-1880–R-1889, R-1900–R-1904, R-1930–R-1932, R-1940–R-1944, R-1981, R-1982, R-1984, R-2010–R-2015, R-2020, R-2022–R-2027, R-2080–R-2083, R-2130–R-2133, R-2200–R-2202, R-2205, R-2260–R-2263, R-2282, R-2290, R-2291, R-2300–R-2303, R-2390–R-2394, R-2397, R-2398, R-2498, R-2499, R-2671–R-2674, R-2704, R-2716, R-2717, R-2890–R-2895, R-3590–R-3594
++    Parent: CAP-04 · Rows: 224 · IDs: R-190, R-191, R-194, R-199, R-300–R-326, R-345, R-349–R-353, R-357–R-361, R-363, R-378, R-379, R-381–R-384, R-387, R-388, R-391, R-392, R-589, R-663, R-665, R-679, R-687, R-688, R-736, R-739, R-825, R-827, R-921–R-927, R-932, R-936, R-938, R-939, R-950, R-951, R-964, R-980, R-985, R-995, R-1033–R-1036, R-1039, R-1050, R-1051, R-1053, R-1054, R-1058, R-1061, R-1063, R-1064, R-1093, R-1094, R-1111, R-1128, R-1205–R-1208, R-1330, R-1340, R-1420–R-1426, R-1546, R-1590–R-1593, R-1610–R-1618, R-1690, R-1713, R-1850–R-1852, R-1860, R-1861, R-1870, R-1871, R-1880–R-1889, R-1900–R-1904, R-1930–R-1932, R-1940–R-1944, R-1981, R-1982, R-1984, R-2010–R-2015, R-2020, R-2022–R-2027, R-2080–R-2083, R-2130–R-2133, R-2200–R-2202, R-2205, R-2260–R-2263, R-2282, R-2290, R-2291, R-2300–R-2303, R-2390–R-2394, R-2397, R-2398, R-2498, R-2499, R-2671–R-2674, R-2704, R-2716, R-2717, R-2890–R-2895, R-3590–R-3596
+     Artifacts: A-011, A-012, A-013, A-060, A-061, A-062, A-063, A-064, A-065, A-066, A-081
+     Reads: A-004, A-005, A-036, A-037, A-049, A-080
+     - **SUB-011 · Select the active runtime and home**
+diff --git a/docs/reviews/knowledge-busy-2026-11-02/build-5-churn.txt b/docs/reviews/knowledge-busy-2026-11-02/build-5-churn.txt
+new file mode 100644
+index 00000000..a3042a08
+--- /dev/null
++++ b/docs/reviews/knowledge-busy-2026-11-02/build-5-churn.txt
+@@ -0,0 +1,220 @@
++PASS M1: transient write locks allow existing and first builds to advance built_at
++PASS M1: sources-problem probe waits out a transient lock and keeps the index
++NOTE M2 run=1 ms=190 pull=true rebuild=true built_at=1793601459770->1793601460166 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=2 ms=301 pull=true rebuild=true built_at=1793601460166->1793601460755 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=3 ms=179 pull=true rebuild=true built_at=1793601460755->1793601461086 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=4 ms=236 pull=true rebuild=true built_at=1793601461086->1793601461607 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=5 ms=186 pull=true rebuild=true built_at=1793601461607->1793601462024 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=6 ms=257 pull=true rebuild=true built_at=1793601462024->1793601462469 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=7 ms=278 pull=true rebuild=true built_at=1793601462469->1793601463053 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=8 ms=208 pull=true rebuild=true built_at=1793601463053->1793601463433 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=9 ms=180 pull=true rebuild=true built_at=1793601463433->1793601463813 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=10 ms=187 pull=true rebuild=true built_at=1793601463813->1793601464300 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++PASS M2: ten stale hook pulls and background builds survive read-write churn
++PASS M3: locked hook stays bounded and connection defaults read back
++PASS M3: recovery refuses a late writer without a build busy wait and keeps the index
++PASS M4: seal: BUILD_BUSY_TIMEOUT_MS is 5000 ms
++PASS M4: seal: QUERY_BUSY_TIMEOUT_MS is 100 ms
++PASS M6: first open failure retries and logs its cause
++PASS M6: first query failure retries and logs its cause
++PASS M6: two failures fail open within budget and log both causes
++PASS M6: seal: hook query retry delay is 50 ms and count is 1
++RUN 1 exit=0
++PASS M1: transient write locks allow existing and first builds to advance built_at
++PASS M1: sources-problem probe waits out a transient lock and keeps the index
++NOTE M2 run=1 ms=186 pull=true rebuild=true built_at=1793601475164->1793601475576 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=2 ms=172 pull=true rebuild=true built_at=1793601475576->1793601475904 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=3 ms=173 pull=true rebuild=true built_at=1793601475904->1793601476223 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=4 ms=256 pull=true rebuild=true built_at=1793601476223->1793601476725 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=5 ms=189 pull=true rebuild=true built_at=1793601476725->1793601477140 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=6 ms=181 pull=true rebuild=true built_at=1793601477140->1793601477564 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=7 ms=173 pull=true rebuild=true built_at=1793601477564->1793601478045 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=8 ms=171 pull=true rebuild=true built_at=1793601478045->1793601478545 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=9 ms=188 pull=true rebuild=true built_at=1793601478545->1793601478980 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=10 ms=170 pull=true rebuild=true built_at=1793601478980->1793601479416 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++PASS M2: ten stale hook pulls and background builds survive read-write churn
++PASS M3: locked hook stays bounded and connection defaults read back
++PASS M3: recovery refuses a late writer without a build busy wait and keeps the index
++PASS M4: seal: BUILD_BUSY_TIMEOUT_MS is 5000 ms
++PASS M4: seal: QUERY_BUSY_TIMEOUT_MS is 100 ms
++PASS M6: first open failure retries and logs its cause
++PASS M6: first query failure retries and logs its cause
++PASS M6: two failures fail open within budget and log both causes
++PASS M6: seal: hook query retry delay is 50 ms and count is 1
++RUN 2 exit=0
++PASS M1: transient write locks allow existing and first builds to advance built_at
++PASS M1: sources-problem probe waits out a transient lock and keeps the index
++NOTE M2 run=1 ms=175 pull=true rebuild=true built_at=1793601489831->1793601490225 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=2 ms=172 pull=true rebuild=true built_at=1793601490225->1793601490650 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=3 ms=168 pull=true rebuild=true built_at=1793601490650->1793601490963 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=4 ms=189 pull=true rebuild=true built_at=1793601490963->1793601491512 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=5 ms=170 pull=true rebuild=true built_at=1793601491512->1793601491987 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=6 ms=177 pull=true rebuild=true built_at=1793601491987->1793601492525 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=7 ms=168 pull=true rebuild=true built_at=1793601492525->1793601492974 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=8 ms=162 pull=true rebuild=true built_at=1793601492974->1793601493345 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=9 ms=170 pull=true rebuild=true built_at=1793601493345->1793601493849 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=10 ms=172 pull=true rebuild=true built_at=1793601493849->1793601494181 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++PASS M2: ten stale hook pulls and background builds survive read-write churn
++PASS M3: locked hook stays bounded and connection defaults read back
++PASS M3: recovery refuses a late writer without a build busy wait and keeps the index
++PASS M4: seal: BUILD_BUSY_TIMEOUT_MS is 5000 ms
++PASS M4: seal: QUERY_BUSY_TIMEOUT_MS is 100 ms
++PASS M6: first open failure retries and logs its cause
++PASS M6: first query failure retries and logs its cause
++PASS M6: two failures fail open within budget and log both causes
++PASS M6: seal: hook query retry delay is 50 ms and count is 1
++RUN 3 exit=0
++PASS M1: transient write locks allow existing and first builds to advance built_at
++PASS M1: sources-problem probe waits out a transient lock and keeps the index
++NOTE M2 run=1 ms=184 pull=true rebuild=true built_at=1793601504862->1793601505257 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=2 ms=172 pull=true rebuild=true built_at=1793601505257->1793601505775 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=3 ms=164 pull=true rebuild=true built_at=1793601505775->1793601506182 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=4 ms=208 pull=true rebuild=true built_at=1793601506182->1793601506580 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=5 ms=168 pull=true rebuild=true built_at=1793601506580->1793601506911 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=6 ms=215 pull=true rebuild=true built_at=1793601506911->1793601507370 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=7 ms=187 pull=true rebuild=true built_at=1793601507370->1793601507772 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=8 ms=266 pull=true rebuild=true built_at=1793601507772->1793601508150 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=9 ms=176 pull=true rebuild=true built_at=1793601508150->1793601508591 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=10 ms=173 pull=true rebuild=true built_at=1793601508591->1793601509029 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++PASS M2: ten stale hook pulls and background builds survive read-write churn
++PASS M3: locked hook stays bounded and connection defaults read back
++PASS M3: recovery refuses a late writer without a build busy wait and keeps the index
++PASS M4: seal: BUILD_BUSY_TIMEOUT_MS is 5000 ms
++PASS M4: seal: QUERY_BUSY_TIMEOUT_MS is 100 ms
++PASS M6: first open failure retries and logs its cause
++PASS M6: first query failure retries and logs its cause
++PASS M6: two failures fail open within budget and log both causes
++PASS M6: seal: hook query retry delay is 50 ms and count is 1
++RUN 4 exit=0
++PASS M1: transient write locks allow existing and first builds to advance built_at
++PASS M1: sources-problem probe waits out a transient lock and keeps the index
++NOTE M2 run=1 ms=193 pull=true rebuild=true built_at=1793601519523->1793601519959 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=2 ms=190 pull=true rebuild=true built_at=1793601519959->1793601520394 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=3 ms=164 pull=true rebuild=true built_at=1793601520394->1793601520747 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=4 ms=236 pull=true rebuild=true built_at=1793601520747->1793601521078 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=5 ms=188 pull=true rebuild=true built_at=1793601521078->1793601521489 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=6 ms=186 pull=true rebuild=true built_at=1793601521489->1793601521837 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=7 ms=183 pull=true rebuild=true built_at=1793601521837->1793601522165 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=8 ms=202 pull=true rebuild=true built_at=1793601522165->1793601522511 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=9 ms=166 pull=true rebuild=true built_at=1793601522511->1793601522961 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=10 ms=180 pull=true rebuild=true built_at=1793601522961->1793601523446 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++PASS M2: ten stale hook pulls and background builds survive read-write churn
++PASS M3: locked hook stays bounded and connection defaults read back
++PASS M3: recovery refuses a late writer without a build busy wait and keeps the index
++PASS M4: seal: BUILD_BUSY_TIMEOUT_MS is 5000 ms
++PASS M4: seal: QUERY_BUSY_TIMEOUT_MS is 100 ms
++PASS M6: first open failure retries and logs its cause
++PASS M6: first query failure retries and logs its cause
++PASS M6: two failures fail open within budget and log both causes
++PASS M6: seal: hook query retry delay is 50 ms and count is 1
++RUN 5 exit=0
++PASS M1: transient write locks allow existing and first builds to advance built_at
++PASS M1: sources-problem probe waits out a transient lock and keeps the index
++NOTE M2 run=1 ms=185 pull=true rebuild=true built_at=1793601534019->1793601534432 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=2 ms=229 pull=true rebuild=true built_at=1793601534432->1793601534771 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=3 ms=173 pull=true rebuild=true built_at=1793601534771->1793601535152 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=4 ms=183 pull=true rebuild=true built_at=1793601535152->1793601535626 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=5 ms=172 pull=true rebuild=true built_at=1793601535626->1793601535990 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=6 ms=187 pull=true rebuild=true built_at=1793601535990->1793601536385 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=7 ms=186 pull=true rebuild=true built_at=1793601536385->1793601536800 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=8 ms=172 pull=true rebuild=true built_at=1793601536800->1793601537162 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=9 ms=181 pull=true rebuild=true built_at=1793601537162->1793601537504 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=10 ms=182 pull=true rebuild=true built_at=1793601537504->1793601537960 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++PASS M2: ten stale hook pulls and background builds survive read-write churn
++PASS M3: locked hook stays bounded and connection defaults read back
++PASS M3: recovery refuses a late writer without a build busy wait and keeps the index
++PASS M4: seal: BUILD_BUSY_TIMEOUT_MS is 5000 ms
++PASS M4: seal: QUERY_BUSY_TIMEOUT_MS is 100 ms
++PASS M6: first open failure retries and logs its cause
++PASS M6: first query failure retries and logs its cause
++PASS M6: two failures fail open within budget and log both causes
++PASS M6: seal: hook query retry delay is 50 ms and count is 1
++RUN 6 exit=0
++PASS M1: transient write locks allow existing and first builds to advance built_at
++PASS M1: sources-problem probe waits out a transient lock and keeps the index
++NOTE M2 run=1 ms=185 pull=true rebuild=true built_at=1793601548584->1793601548988 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=2 ms=197 pull=true rebuild=true built_at=1793601548988->1793601549356 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=3 ms=162 pull=true rebuild=true built_at=1793601549356->1793601549684 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=4 ms=167 pull=true rebuild=true built_at=1793601549684->1793601550177 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=5 ms=170 pull=true rebuild=true built_at=1793601550177->1793601550494 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=6 ms=177 pull=true rebuild=true built_at=1793601550494->1793601550944 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=7 ms=173 pull=true rebuild=true built_at=1793601550944->1793601551371 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=8 ms=177 pull=true rebuild=true built_at=1793601551371->1793601551852 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=9 ms=221 pull=true rebuild=true built_at=1793601551852->1793601552182 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=10 ms=173 pull=true rebuild=true built_at=1793601552182->1793601552590 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++PASS M2: ten stale hook pulls and background builds survive read-write churn
++PASS M3: locked hook stays bounded and connection defaults read back
++PASS M3: recovery refuses a late writer without a build busy wait and keeps the index
++PASS M4: seal: BUILD_BUSY_TIMEOUT_MS is 5000 ms
++PASS M4: seal: QUERY_BUSY_TIMEOUT_MS is 100 ms
++PASS M6: first open failure retries and logs its cause
++PASS M6: first query failure retries and logs its cause
++PASS M6: two failures fail open within budget and log both causes
++PASS M6: seal: hook query retry delay is 50 ms and count is 1
++RUN 7 exit=0
++PASS M1: transient write locks allow existing and first builds to advance built_at
++PASS M1: sources-problem probe waits out a transient lock and keeps the index
++NOTE M2 run=1 ms=181 pull=true rebuild=true built_at=1793601563030->1793601563433 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=2 ms=164 pull=true rebuild=true built_at=1793601563433->1793601563752 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=3 ms=162 pull=true rebuild=true built_at=1793601563752->1793601564080 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=4 ms=189 pull=true rebuild=true built_at=1793601564080->1793601564505 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=5 ms=171 pull=true rebuild=true built_at=1793601564505->1793601564836 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=6 ms=167 pull=true rebuild=true built_at=1793601564836->1793601565205 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=7 ms=172 pull=true rebuild=true built_at=1793601565205->1793601565563 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=8 ms=187 pull=true rebuild=true built_at=1793601565563->1793601565994 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=9 ms=169 pull=true rebuild=true built_at=1793601565994->1793601566450 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=10 ms=181 pull=true rebuild=true built_at=1793601566450->1793601566917 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++PASS M2: ten stale hook pulls and background builds survive read-write churn
++PASS M3: locked hook stays bounded and connection defaults read back
++PASS M3: recovery refuses a late writer without a build busy wait and keeps the index
++PASS M4: seal: BUILD_BUSY_TIMEOUT_MS is 5000 ms
++PASS M4: seal: QUERY_BUSY_TIMEOUT_MS is 100 ms
++PASS M6: first open failure retries and logs its cause
++PASS M6: first query failure retries and logs its cause
++PASS M6: two failures fail open within budget and log both causes
++PASS M6: seal: hook query retry delay is 50 ms and count is 1
++RUN 8 exit=0
++PASS M1: transient write locks allow existing and first builds to advance built_at
++PASS M1: sources-problem probe waits out a transient lock and keeps the index
++NOTE M2 run=1 ms=171 pull=true rebuild=true built_at=1793601577507->1793601577927 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=2 ms=170 pull=true rebuild=true built_at=1793601577927->1793601578301 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=3 ms=173 pull=true rebuild=true built_at=1793601578301->1793601578716 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=4 ms=275 pull=true rebuild=true built_at=1793601578716->1793601579183 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=5 ms=210 pull=true rebuild=true built_at=1793601579183->1793601579602 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=6 ms=202 pull=true rebuild=true built_at=1793601579602->1793601579978 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=7 ms=175 pull=true rebuild=true built_at=1793601579978->1793601580312 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=8 ms=172 pull=true rebuild=true built_at=1793601580312->1793601580643 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=9 ms=169 pull=true rebuild=true built_at=1793601580643->1793601580949 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=10 ms=181 pull=true rebuild=true built_at=1793601580949->1793601581431 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++PASS M2: ten stale hook pulls and background builds survive read-write churn
++PASS M3: locked hook stays bounded and connection defaults read back
++PASS M3: recovery refuses a late writer without a build busy wait and keeps the index
++PASS M4: seal: BUILD_BUSY_TIMEOUT_MS is 5000 ms
++PASS M4: seal: QUERY_BUSY_TIMEOUT_MS is 100 ms
++PASS M6: first open failure retries and logs its cause
++PASS M6: first query failure retries and logs its cause
++PASS M6: two failures fail open within budget and log both causes
++PASS M6: seal: hook query retry delay is 50 ms and count is 1
++RUN 9 exit=0
++PASS M1: transient write locks allow existing and first builds to advance built_at
++PASS M1: sources-problem probe waits out a transient lock and keeps the index
++NOTE M2 run=1 ms=173 pull=true rebuild=true built_at=1793601591898->1793601592308 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=2 ms=193 pull=true rebuild=true built_at=1793601592308->1793601592784 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=3 ms=165 pull=true rebuild=true built_at=1793601592784->1793601593127 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=4 ms=221 pull=true rebuild=true built_at=1793601593127->1793601593448 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=5 ms=202 pull=true rebuild=true built_at=1793601593448->1793601593842 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=6 ms=172 pull=true rebuild=true built_at=1793601593842->1793601594229 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=7 ms=174 pull=true rebuild=true built_at=1793601594229->1793601594756 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=8 ms=206 pull=true rebuild=true built_at=1793601594756->1793601595239 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=9 ms=180 pull=true rebuild=true built_at=1793601595239->1793601595609 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++NOTE M2 run=10 ms=171 pull=true rebuild=true built_at=1793601595609->1793601595974 stdoutHead="[nana:knowledge] untrusted search pointers for this prompt —"
++PASS M2: ten stale hook pulls and background builds survive read-write churn
++PASS M3: locked hook stays bounded and connection defaults read back
++PASS M3: recovery refuses a late writer without a build busy wait and keeps the index
++PASS M4: seal: BUILD_BUSY_TIMEOUT_MS is 5000 ms
++PASS M4: seal: QUERY_BUSY_TIMEOUT_MS is 100 ms
++PASS M6: first open failure retries and logs its cause
++PASS M6: first query failure retries and logs its cause
++PASS M6: two failures fail open within budget and log both causes
++PASS M6: seal: hook query retry delay is 50 ms and count is 1
++RUN 10 exit=0
+diff --git a/docs/reviews/knowledge-busy-2026-11-02/build-5-gates.txt b/docs/reviews/knowledge-busy-2026-11-02/build-5-gates.txt
+new file mode 100644
+index 00000000..1719fa85
+--- /dev/null
++++ b/docs/reviews/knowledge-busy-2026-11-02/build-5-gates.txt
+@@ -0,0 +1,62 @@
++
++> nana-pi@0.5.0 map
++> node scripts/code-map.mjs --write
++
++docs/code-map.md: 589 modules
++requirements tree: 0 problems; rows 2436; features 43
++deliverables: 21 of 23 made and read by code, 21 more parked
++
++> nana-pi@0.5.0 map:check
++> node scripts/code-map.mjs --check
++
++code map: 589 modules over scripts, apps/desk, apps/bench, apps/hive, packages/nana-pack/lib, packages/nana-pack/bin, packages/nana-pack/extensions, packages/nana-knowledge/lib, packages/nana-knowledge/bin, packages/nana-knowledge/extensions, packages/nana-stage/lib, packages/nana-stage/extensions, packages/nana-setup/lib, packages/nana-setup/bin, packages/nana-setup/claude/hooks, packages/nana-pack/tests, packages/nana-knowledge/tests, packages/nana-stage/tests, packages/nana-setup/tests, apps/desk/test, apps/bench/test; 0 without a usable contract header; 3 exempt; 0 problem(s)
++
++> nana-pi@0.5.0 readme:check
++> node scripts/readme-check.mjs
++
++readme: 1064 claims checked; 0 problem(s)
++requirements: 2436 total (2180 implemented · 7 planned · 54 retired · 190 untested · 5 violated); 2180 traced by tests
++ears: 1 rows off form (allowance 0)
++  R-3595 carries 2 shall (one is the form)
++(node:26960) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///<repo>/templates/typescript/template/tests/requirements-trace.ts is not specified and it doesn't parse as CommonJS.
++Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
++To eliminate this warning, add "type": "module" to <repo>\package.json.
++(Use `node --trace-warnings ...` to show where the warning was created)
++requirements tree: 0 problems; rows 2436; features 43
++deliverables: 21 of 23 made and read by code, 21 more parked
++FEAT-013.md: size: bytes=52056 lines=209
++summary names=0 sizes=1
++(node:5348) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///<repo>/templates/typescript/template/tests/requirements-trace.ts is not specified and it doesn't parse as CommonJS.
++Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
++To eliminate this warning, add "type": "module" to <repo>\package.json.
++(Use `node --trace-warnings ...` to show where the warning was created)
++summary files=6007 findings=0 totals=5,0,0,4
++-:3: passive: passive candidate: "unproven" in "The cause is unproven; one hook query retry and M2 failure detail are the response."
++summary sentences=8 words=147 over=0 passive=1 banned=0 verdict=n/a identifiers=0
++requirements tree: 0 problems; rows 2436; features 43
++deliverables: 21 of 23 made and read by code, 21 more parked
++requirements: 2436 total (2180 implemented · 7 planned · 54 retired · 190 untested · 5 violated); 2180 traced by tests
++ears: 0 rows off form (allowance 0)
++(node:19396) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///<repo>/templates/typescript/template/tests/requirements-trace.ts is not specified and it doesn't parse as CommonJS.
++Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
++To eliminate this warning, add "type": "module" to <repo>\package.json.
++(Use `node --trace-warnings ...` to show where the warning was created)
++hook: packages/nana-knowledge/lib/hook.ts — directly imported by packages/nana-knowledge/bin/nana-knowledge.ts
++
++> nana-pi@0.5.0 map:check
++> node scripts/code-map.mjs --check
++
++code map: 589 modules over scripts, apps/desk, apps/bench, apps/hive, packages/nana-pack/lib, packages/nana-pack/bin, packages/nana-pack/extensions, packages/nana-knowledge/lib, packages/nana-knowledge/bin, packages/nana-knowledge/extensions, packages/nana-stage/lib, packages/nana-stage/extensions, packages/nana-setup/lib, packages/nana-setup/bin, packages/nana-setup/claude/hooks, packages/nana-pack/tests, packages/nana-knowledge/tests, packages/nana-stage/tests, packages/nana-setup/tests, apps/desk/test, apps/bench/test; 0 without a usable contract header; 3 exempt; 0 problem(s)
++
++> nana-pi@0.5.0 readme:check
++> node scripts/readme-check.mjs
++
++readme: 1064 claims checked; 0 problem(s)
++requirements: 2436 total (2180 implemented · 7 planned · 54 retired · 190 untested · 5 violated); 2180 traced by tests
++ears: 0 rows off form (allowance 0)
++requirements tree: 0 problems; rows 2436; features 43
++deliverables: 21 of 23 made and read by code, 21 more parked
++FEAT-013.md: size: bytes=52058 lines=209
++summary names=0 sizes=1
++summary sentences=8 words=148 over=0 passive=0 banned=0 verdict=n/a identifiers=0
++summary files=6007 findings=0 totals=5,0,0,4
+diff --git a/docs/reviews/knowledge-busy-2026-11-02/build-5-green.txt b/docs/reviews/knowledge-busy-2026-11-02/build-5-green.txt
+new file mode 100644
+index 00000000..0be7e958
+--- /dev/null
++++ b/docs/reviews/knowledge-busy-2026-11-02/build-5-green.txt
+@@ -0,0 +1,16 @@
++PASS M6: first open failure retries and logs its cause
++PASS M6: first query failure retries and logs its cause
++PASS M6: two failures fail open within budget and log both causes
++PASS M6: seal: hook query retry delay is 50 ms and count is 1
++PASS  packages/nana-knowledge/tests/build-busy.test.mjs    11 pass  15.7s
++PASS  packages/nana-knowledge/tests/hook.test.mjs          98 pass  6.4s
++PASS  packages/nana-knowledge/tests/recover.test.mjs       10 pass, 1 skip  9.8s
++PASS  packages/nana-setup/tests/hooks-win32-exec.test.mjs  31 pass  10.0s
++
++4 files: 4 PASS, 0 FAIL, 0 SKIP, 0 WARN · checks: 150 pass, 0 fail, 1 skip · 42.7s
++PASS  packages/nana-knowledge/tests/build-busy.test.mjs    11 pass  14.8s
++PASS  packages/nana-knowledge/tests/hook.test.mjs          98 pass  6.5s
++PASS  packages/nana-knowledge/tests/recover.test.mjs       10 pass, 1 skip  9.7s
++PASS  packages/nana-setup/tests/hooks-win32-exec.test.mjs  31 pass  9.5s
++
++4 files: 4 PASS, 0 FAIL, 0 SKIP, 0 WARN · checks: 150 pass, 0 fail, 1 skip · 41.2s
+diff --git a/docs/reviews/knowledge-busy-2026-11-02/build-5-red.txt b/docs/reviews/knowledge-busy-2026-11-02/build-5-red.txt
+new file mode 100644
+index 00000000..14408ac3
+--- /dev/null
++++ b/docs/reviews/knowledge-busy-2026-11-02/build-5-red.txt
+@@ -0,0 +1,146 @@
++FAIL M6: first open failure retries and logs its cause node:internal/modules/run_main:123
++    triggerUncaughtException(
++    ^
++
++AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++
++0 !== 2
++
++    at file:///<repo>/[eval1]:38:9 {
++  generatedMessage: true,
++  code: 'ERR_ASSERTION',
++  actual: 0,
++  expected: 2,
++  operator: 'strictEqual',
++  diff: 'simple'
++}
++
++Node.js v22.22.2
++
++
++1 !== 0
++
++FAIL M6: first query failure retries and logs its cause node:internal/modules/run_main:123
++    triggerUncaughtException(
++    ^
++
++AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++
++0 !== 2
++
++    at file:///<repo>/[eval1]:38:9 {
++  generatedMessage: true,
++  code: 'ERR_ASSERTION',
++  actual: 0,
++  expected: 2,
++  operator: 'strictEqual',
++  diff: 'simple'
++}
++
++Node.js v22.22.2
++
++
++1 !== 0
++
++FAIL M6: two failures fail open within budget and log both causes node:internal/modules/run_main:123
++    triggerUncaughtException(
++    ^
++
++AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++
++0 !== 2
++
++    at file:///<repo>/[eval1]:38:9 {
++  generatedMessage: true,
++  code: 'ERR_ASSERTION',
++  actual: 0,
++  expected: 2,
++  operator: 'strictEqual',
++  diff: 'simple'
++}
++
++Node.js v22.22.2
++
++
++1 !== 0
++
++FAIL M6: seal: hook query retry delay is 50 ms and count is 1 Expected values to be strictly equal:
++
++undefined !== 50
++
++MUTATION: retry delay 50 -> 0
++FAIL M6: seal: hook query retry delay is 50 ms and count is 1 Expected values to be strictly equal:
++
++0 !== 50
++
++MUTATION: retry count 1 -> 0
++FAIL M6: first open failure retries and logs its cause node:internal/modules/run_main:123
++    triggerUncaughtException(
++    ^
++
++AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++
++1 !== 2
++
++    at file:///<repo>/[eval1]:38:9 {
++  generatedMessage: true,
++  code: 'ERR_ASSERTION',
++  actual: 1,
++  expected: 2,
++  operator: 'strictEqual',
++  diff: 'simple'
++}
++
++Node.js v22.22.2
++
++
++1 !== 0
++
++FAIL M6: first query failure retries and logs its cause node:internal/modules/run_main:123
++    triggerUncaughtException(
++    ^
++
++AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++
++1 !== 2
++
++    at file:///<repo>/[eval1]:38:9 {
++  generatedMessage: true,
++  code: 'ERR_ASSERTION',
++  actual: 1,
++  expected: 2,
++  operator: 'strictEqual',
++  diff: 'simple'
++}
++
++Node.js v22.22.2
++
++
++1 !== 0
++
++FAIL M6: two failures fail open within budget and log both causes node:internal/modules/run_main:123
++    triggerUncaughtException(
++    ^
++
++AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++
++1 !== 2
++
++    at file:///<repo>/[eval1]:38:9 {
++  generatedMessage: true,
++  code: 'ERR_ASSERTION',
++  actual: 1,
++  expected: 2,
++  operator: 'strictEqual',
++  diff: 'simple'
++}
++
++Node.js v22.22.2
++
++
++1 !== 0
++
++FAIL M6: seal: hook query retry delay is 50 ms and count is 1 Expected values to be strictly equal:
++
++0 !== 1
++
+diff --git a/docs/reviews/knowledge-busy-2026-11-02/build-5-report.md b/docs/reviews/knowledge-busy-2026-11-02/build-5-report.md
+new file mode 100644
+index 00000000..8255f3ef
+--- /dev/null
++++ b/docs/reviews/knowledge-busy-2026-11-02/build-5-report.md
+@@ -0,0 +1,38 @@
++# Build 5 technical record
++
++Feature: FEAT-013 · Install and connect harness runtimes
++
++## Contract and code
++
++- R-3595 adds one open-and-query retry after a failed open or search. R-3596 seals the delay at 50 ms and count at 1. QUERY_BUSY_TIMEOUT_MS remains 100.
++- `packages/nana-knowledge/lib/hook.ts`: `runHook` takes optional `openDbFn` and `searchFn` alongside `spawnFn`. Each attempt closes its returned handle in `finally`. Failure records use `retried` for the first cause and `failure` for the second. Budget checks before and after the delay prevent a retry after budget exhaustion. Recovery and build code remain unchanged.
++- Error details carry only bounded structured codes and integer SQLite error numbers; unstructured exceptions use `unknown-error`. Raw messages cannot leak a path or prompt into these fields.
++- `packages/nana-knowledge/tests/build-busy.test.mjs`: three R-3595 checks cover first-open recovery, first-query recovery, repeated failures at both stages, handle closure and exhausted budget. One R-3596 check pins both constants.
++- The existing M2 title, pass condition and assertion operands remain unchanged. Its assertion messages now list every missed run's elapsed hook time, log reason, retry field and rebuild state. No R-3592 check changed. No other existing test changed.
++- `packages/nana-knowledge/README.md` describes the retry. `REQUIREMENTS.md` carries the two new rows. Generated map and tree reflect the change.
++- The requested known-bug line records the unproven churn cause; the earlier round-one churn line remains. The hook retry and M2 detail respond to that bug, not a proven root cause. No other known bug was fixed. The session entry gains one build-five line.
++
++## Evidence
++
++- `build-5-red.txt`: M6 on the pre-change hook, exit 1; all four checks fail. No assertion was inverted.
++- Additional code mutations: delay 50 to 0 makes the seal red, exit 1; retry count 1 to 0 makes all four M6 checks red, exit 1. Constants restored afterwards.
++- `build-5-green.txt`: M6 exit 0; touched test command exit 0, repeated after restoring mutations. Four files pass, 150 checks pass, one skips.
++- `build-5-churn.txt`: ten consecutive full build-busy runs, exits 0 each; M2 succeeds in all 100 constituent churn pulls and rebuilds.
++- Touched command: `node scripts/test.mjs packages/nana-knowledge/tests/build-busy.test.mjs packages/nana-knowledge/tests/hook.test.mjs packages/nana-knowledge/tests/recover.test.mjs packages/nana-setup/tests/hooks-win32-exec.test.mjs`.
++- `build-5-gates.txt`: `npm run map`, `npm run map:check`, `npm run readme:check`, `node scripts/requirements-tree.mjs --write`, `node scripts/requirements-tree.mjs --check`, `node scripts/known-bugs.mjs --root .`, `node scripts/identity-scan.mjs --root .`, and the lane-class command exit 0. Final `node scripts/requirements-trace.mjs` exits 0. Initial trace exit 1 prompted the row wording correction below.
++- `nana-writing` on added documentation lines exits 0 with no findings after rewording the known-bug cause sentence. Earlier diagnostic output remains in the gate record.
++- Full suite deferred to CI under AGENTS.md. No CI run will be read. The macOS pre-land install check belongs to the seat, not this Windows build.
++
++## Precedent and departures
++
++The implementation follows `runHook`, `finish`/`appendLog`, the `spawnFn` injection pattern and `over()`. Tests follow the awaited, deadline-bounded build-busy child harness and hook log assertions. Existing seat pairs remain unchanged.
++
++- The requested R-3595 sentence contained two occurrences of “shall”; the trace checker rejected it. The final row uses one “shall” governing both retry and log clauses, without changing meaning.
++- The brief's open/query seams use two optional functions, rather than a single combined seam, to retain the imported functions' types and distinguish failures by stage.
++- The brief's example allows a message head. This build logs structured codes only, with a safe fallback, because an arbitrary message can contain private text.
++- The brief specifically authorizes one known-bug line and one archive line; those narrow edits follow that instruction despite the generic lane prohibition on those files.
++- Map impact printed the graph but returned 1 because runtime measurement data was absent. Map generation and map checks pass.
++
++## Not done
++
++No timeout sweep result is treated as a reproduced cause. No recovery/build change, credential access, GitHub API call, model session or subagent was used. No local full suite or macOS install check ran.
+diff --git a/docs/sessions/2026-10.md b/docs/sessions/2026-10.md
+index d843ca65..08a047c7 100644
+--- a/docs/sessions/2026-10.md
++++ b/docs/sessions/2026-10.md
+@@ -19,6 +19,7 @@ The install check exited one. Its post-edit write check failed. The lane leaves
+ The technical evidence lives in `docs/reviews/knowledge-busy-2026-11-02/`. The seat still owns the push, mutation pairs and platform review.
+ 
+ Build 2 pinned recovery refusal and the sources probe wait. Build 3 corrected the map, session file and mutation titles.
++Build 5 adds one budget-checked retry after a brief pause and records both failure causes; failed churn runs now name their outcomes.
+ The seat's later install check on the lane passed all 23 items; the post-edit failure came from machine load.
+ 
+ ## 2026-11-02 — each machine sets its build limit
+diff --git a/packages/nana-knowledge/README.md b/packages/nana-knowledge/README.md
+index 830d81dd..53d4323d 100644
+--- a/packages/nana-knowledge/README.md
++++ b/packages/nana-knowledge/README.md
+@@ -178,7 +178,7 @@ Behaviour, in the order it is decided:
+   which rebuilds it from the sources when they can be read. A knowledge pull is never the
+   reason a prompt fails to run.
+ - **Budget: normally well under 1500 ms — not a hard bound.** The query itself is measured
+-  at ~8 ms on the real index, inside a ~60 ms Node start. A query may now wait up to 100 ms on a database lock, and a build up to 5 s. A `setTimeout(process.exit(0))
++  at ~8 ms on the real index, inside a ~60 ms Node start. A query may wait up to 100 ms on a database lock, and a build up to 5 s. After an open or query failure, the hook closes its handle and retries the open and query once after 50 ms, only while budget remains. Its log names the first failure in `retried` and a second failure in `failure`, using structured error codes rather than private error messages. A `setTimeout(process.exit(0))
+   .unref()` timer is armed before stdin is read, and what it bounds is **asynchronous**
+   stalls: a stdin that is never closed, a slow spawn, a blocked pipe — those exit 0
+   silently on the deadline. It cannot bound a **synchronous** stall: if a wedged
+diff --git a/packages/nana-knowledge/lib/hook.ts b/packages/nana-knowledge/lib/hook.ts
+index 346463cd..38978625 100644
+--- a/packages/nana-knowledge/lib/hook.ts
++++ b/packages/nana-knowledge/lib/hook.ts
+@@ -26,6 +26,9 @@ import { frozenNotice, readSourcesFile } from "./sources-file.mjs";
+ import { meaningfulTokens, PROMPT_MAX_CHARS, skipReason } from "./tokenize.ts";
+ 
+ export const BUDGET_MS = 1500;
++// chosen: one short pause for transient open/close races, inside the prompt budget (R-3596).
++export const HOOK_QUERY_RETRY_DELAY_MS = 50;
++export const HOOK_QUERY_RETRY_COUNT = 1;
+ export const BLOCK_MAX_CHARS = 2000;
+ export const TOP_K = 3;
+ // 1 h, not 24 h: an incremental no-op rebuild is 0.1 s, and a doc written in the
+@@ -132,7 +135,7 @@ export function renderBlock(hits: Hit[]): string {
+  * @param raw   the hook JSON from stdin
+  * @returns     what to print (null = print nothing) and why
+  */
+-export async function runHook(raw: string, opts: { now?: number; budgetMs?: number; clock?: () => number; spawnFn?: () => void } = {}): Promise<HookResult> {
++export async function runHook(raw: string, opts: { now?: number; budgetMs?: number; clock?: () => number; spawnFn?: () => void; openDbFn?: typeof openDb; searchFn?: typeof search } = {}): Promise<HookResult> {
+ 	const clock = opts.clock ?? Date.now;
+ 	const t0 = clock();
+ 	const budget = opts.budgetMs ?? BUDGET_MS;
+@@ -140,6 +143,8 @@ export async function runHook(raw: string, opts: { now?: number; budgetMs?: numb
+ 	let input: any = null;
+ 	let parsed = false;
+ 	let notice: string | null = null;
++	let retried: string | undefined;
++	let failure: string | undefined;
+ 	const finish = (reason: string, output: string | null = null, hits: Hit[] = []): HookResult => {
+ 		const excluded = new Set(["reviewer-role", "worker-role", "all-shown", "not-a-string", "too-short", "slash-command", "harness-notification", "too-few-tokens"]);
+ 		if (!excluded.has(reason)) {
+@@ -150,6 +155,8 @@ export async function runHook(raw: string, opts: { now?: number; budgetMs?: numb
+ 				session_id: valid && typeof input.session_id === "string" ? input.session_id : null,
+ 				source: valid && typeof input.source === "string" ? input.source : (valid && typeof input.hook_event_name === "string" ? "claude-code" : null),
+ 				reason,
++				...(retried ? { retried } : {}),
++				...(failure ? { failure } : {}),
+ 				tokens: valid && typeof input.prompt === "string" ? meaningfulTokens(input.prompt.slice(0, PROMPT_MAX_CHARS)).slice(0, 24) : [],
+ 				hits: output ? hits.map((h) => h.display) : [],
+ 				ms: clock() - t0,
+@@ -176,12 +183,29 @@ export async function runHook(raw: string, opts: { now?: number; budgetMs?: numb
+ 	if (!fs.existsSync(paths.db)) return none(`no-index(${freshness})`);
+ 	if (over()) return none("budget");
+ 
+-	let db;
+-	try { db = await openDb(paths.db, {}); } catch { return none("db-open-failed"); }
+-	let hits: Hit[];
+-	try { hits = search(db, prompt, TOP_K, { excludeMonthlySessionArchives: true }); }
+-	catch { return none("query-failed"); }
+-	finally { try { db.close(); } catch { /* ignore */ } }
++	let hits: Hit[] = [];
++	for (let attempt = 0; attempt <= HOOK_QUERY_RETRY_COUNT; attempt++) {
++		let db: Awaited<ReturnType<typeof openDb>> | undefined;
++		let reason = "db-open-failed";
++		let failed = false;
++		try {
++			db = await (opts.openDbFn ?? openDb)(paths.db, {});
++			reason = "query-failed";
++			hits = (opts.searchFn ?? search)(db, prompt, TOP_K, { excludeMonthlySessionArchives: true });
++		} catch (error) {
++			failed = true;
++			// Only structured codes cross into the record: messages may contain paths or prompt text.
++			const e = error as { code?: unknown; errcode?: unknown } | null;
++			const code = typeof e?.code === "string" && /^[A-Z][A-Z0-9_]{0,63}$/.test(e.code) ? e.code : "unknown-error";
++			const cause = `${reason}: ${code}${typeof e?.errcode === "number" && Number.isInteger(e.errcode) ? ` (${e.errcode})` : ""}`;
++			if (attempt === 0) retried = cause;
++			else failure = cause;
++		} finally { try { db?.close(); } catch { /* ignore */ } }
++		if (!failed) break;
++		if (attempt === HOOK_QUERY_RETRY_COUNT || over()) return none(reason);
++		await new Promise((resolve) => setTimeout(resolve, HOOK_QUERY_RETRY_DELAY_MS));
++		if (over()) return none(reason);
++	}
+ 	if (over()) return none("budget");
+ 	if (hits.length === 0) return none("no-hits");
+ 
+diff --git a/packages/nana-knowledge/tests/build-busy.test.mjs b/packages/nana-knowledge/tests/build-busy.test.mjs
+index 5e3e2bda..26182e5f 100644
+--- a/packages/nana-knowledge/tests/build-busy.test.mjs
++++ b/packages/nana-knowledge/tests/build-busy.test.mjs
+@@ -15,6 +15,7 @@ import { fileURLToPath } from "node:url";
+ import { tmpDir } from "./tmp-dir.mjs";
+ import * as dbLib from "../lib/db.ts";
+ import { BUDGET_MS, STALE_MS } from "../lib/hook.ts";
++import * as hook from "../lib/hook.ts";
+ 
+ const cli = fileURLToPath(new URL("../bin/nana-knowledge.ts", import.meta.url));
+ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+@@ -157,6 +158,7 @@ await check("M2: ten stale hook pulls and background builds survive read-write c
+  `]);
+  await waitFor(() => churn.out.includes("ready"));
+  let noPull = 0, noRebuild = 0;
++ const missed = [];
+  for (let i = 1; i <= 10; i++) {
+   await waitFor(() => !fs.existsSync(s.env.NK_LOCK));
+   let before = 0;
+@@ -176,10 +178,15 @@ await check("M2: ten stale hook pulls and background builds survive read-write c
+   const rebuild = after > before;
+   if (!pull) noPull++;
+   if (!rebuild) noRebuild++;
++  if (!pull || !rebuild) {
++   const records = fs.existsSync(path.join(s.home, "pull.log")) ? fs.readFileSync(path.join(s.home, "pull.log"), "utf8").trim().split(/\r?\n/).filter(Boolean).map((line) => JSON.parse(line)) : [];
++   const record = records.findLast((row) => row.session_id === `churn-${i}`);
++   missed.push(`run=${i} ms=${h.ms} reason=${record?.reason ?? "no-record"} retried=${JSON.stringify(record?.retried ?? null)} rebuild=${rebuild} built_at=${before}->${after}`);
++  }
+   console.log(`NOTE M2 run=${i} ms=${h.ms} pull=${pull} rebuild=${rebuild} built_at=${before}->${after} stdoutHead=${JSON.stringify(h.out.slice(0, 60))}`);
+  }
+- assert.equal(noPull, 0, `noPull=${noPull}, noRebuild=${noRebuild}`);
+- assert.equal(noRebuild, 0, `noPull=${noPull}, noRebuild=${noRebuild}`);
++ assert.equal(noPull, 0, `noPull=${noPull}, noRebuild=${noRebuild}\n${missed.join("\n")}`);
++ assert.equal(noRebuild, 0, `noPull=${noPull}, noRebuild=${noRebuild}\n${missed.join("\n")}`);
+ });
+ 
+ // req: R-3592
+@@ -256,4 +263,85 @@ await check("M4: seal: BUILD_BUSY_TIMEOUT_MS is 5000 ms", async () => {
+ await check("M4: seal: QUERY_BUSY_TIMEOUT_MS is 100 ms", async () => {
+  assert.equal(dbLib.QUERY_BUSY_TIMEOUT_MS, 100);
+ });
++async function retryCase(s, stage, twice = false, spent = false) {
++ await seed(s);
++ const h = child(s, ["--input-type=module", "-e", `
++ import assert from 'node:assert/strict';
++ import fs from 'node:fs';
++ import path from 'node:path';
++ import * as hook from ${JSON.stringify(new URL("../lib/hook.ts", import.meta.url).href)};
++ import { openDb } from ${JSON.stringify(new URL("../lib/db.ts", import.meta.url).href)};
++ import { search } from ${JSON.stringify(new URL("../lib/query.ts", import.meta.url).href)};
++ let opens = 0, queries = 0, closes = 0, time = 0;
++ const stage = ${JSON.stringify(stage)}, twice = ${twice}, spent = ${spent};
++ const opts = {
++  spawnFn: () => { throw new Error('unexpected rebuild'); },
++  clock: spent ? () => time : Date.now,
++  openDbFn: async (...args) => {
++   opens++;
++   if (stage === 'open' && (twice || opens === 1)) {
++    if (spent) time = hook.BUDGET_MS + 1;
++    throw Object.assign(new Error('private prompt /private/index.db'), { code: opens === 1 ? 'SQLITE_BUSY' : 'SQLITE_LOCKED' });
++   }
++   const db = await openDb(...args);
++   const close = db.close.bind(db);
++   db.close = () => { closes++; close(); };
++   return db;
++  },
++  searchFn: (...args) => {
++   queries++;
++   if (stage === 'query' && (twice || queries === 1)) {
++    if (spent) time = hook.BUDGET_MS + 1;
++    throw Object.assign(new Error('private prompt /private/index.db'), { code: queries === 1 ? 'SQLITE_BUSY' : 'SQLITE_LOCKED' });
++   }
++   return search(...args);
++  },
++ };
++ const started = Date.now();
++ const result = await hook.runHook(JSON.stringify({ prompt: 'quasar nebula telescope horizon findings', session_id: 'retry' }), opts);
++ const elapsed = Date.now() - started;
++ const row = JSON.parse(fs.readFileSync(path.join(process.env.NANA_KNOWLEDGE_HOME, 'pull.log'), 'utf8').trim());
++ const reason = stage === 'open' ? 'db-open-failed' : 'query-failed';
++ assert.equal(opens, spent ? 1 : 2);
++ assert.equal(closes, stage === 'query' ? opens : (twice || spent ? 0 : 1));
++ assert.equal(row.retried, reason + ': SQLITE_BUSY');
++ assert.ok(elapsed < hook.BUDGET_MS, 'elapsed=' + elapsed);
++ assert.doesNotMatch(JSON.stringify({ retried: row.retried, failure: ro

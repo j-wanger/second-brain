@@ -1,0 +1,187 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index b43aa03b..c087fe56 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -1516,6 +1516,9 @@ Also applies: R-287, R-288, R-289, R-290, R-292, R-293, R-294, R-878, R-1000
+ | R-1028 | The product report shall show a feature that has no stored assessment as unassessed. | implemented | `packages/nana-pack/tests/product-report.test.mjs::unassessed feature state is explicit` |
+ | R-1029 | WHEN run with `--packets <dir>` on an empty or absent directory, the report command shall write exactly one versioned JSON packet per out-of-date or unassessed feature — its current purpose and status, its own and shared rows with text, status and evidence, its current assessment, its stale differences and a ready stamp for the current commit computed as R-1026 rebuilds stamps — byte-identical across runs at one commit, and refuse a non-empty directory. | implemented | `packages/nana-pack/tests/product-report.test.mjs::writes deterministic stale and unassessed packets with HEAD stamps and a validating round trip`, `packages/nana-pack/tests/product-report.test.mjs::refuses non-empty packet directories without writing` |
+ | R-1030 | IF an entry in HANDOFF.md's "Open for Jake" section has no parseable kind, since-date or title, THEN the report command shall refuse, naming the line, and write no page. | implemented | `packages/nana-pack/tests/product-report.test.mjs::malformed ask is named and refuses output` |
++| R-1031 | The feature detail view shall show its feature title in exactly one heading. | implemented | `packages/nana-pack/tests/product-report.test.mjs::feature detail shows its title once` |
++| R-1032 | The feature detail view shall render each gaps, risks and decisions entry in its own list item beneath its label, with markdown spans rendered as text nodes. | implemented | `packages/nana-pack/tests/product-report.test.mjs::assessment lists render separate text-only list items` |
++| R-1033 | WHEN the page bootstrap renders after a hashchange, it shall scroll the page to the top after rendering. | implemented | `packages/nana-pack/tests/product-report.test.mjs::hashchange bootstrap scrolls to top after rendering` |
+ 
+ # CAP-08 · Evaluate agent choices with credible evidence
+ Purpose: Run controlled studies and interpret results without confusing missing measurement with success.
+diff --git a/docs/requirements-tree.md b/docs/requirements-tree.md
+index 935bd0da..a24dff88 100644
+--- a/docs/requirements-tree.md
++++ b/docs/requirements-tree.md
+@@ -220,7 +220,7 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+     Parent: CAP-06 · Rows: 22 · IDs: R-265, R-432, R-447–R-450, R-452–R-454, R-458, R-459, R-465, R-493–R-499, R-940, R-943, R-944
+ - **CAP-07 · Keep code and promises checkable**
+   Purpose: Make requirements, code structure, checks and engineering rules inspectable with explicit limits.
+-  Parent: — · Rows: 155 · IDs: R-084–R-107, R-243, R-247, R-287–R-294, R-544, R-578–R-580, R-583, R-598–R-619, R-626, R-627, R-629, R-644, R-648, R-649, R-655–R-658, R-680, R-681, R-756, R-757, R-782–R-794, R-860–R-864, R-866, R-868, R-870, R-898, R-899, R-910–R-918, R-920, R-948, R-949, R-993, R-994, R-1000, R-1001, R-1012–R-1030, G-001–G-022
++  Parent: — · Rows: 158 · IDs: R-084–R-107, R-243, R-247, R-287–R-294, R-544, R-578–R-580, R-583, R-598–R-619, R-626, R-627, R-629, R-644, R-648, R-649, R-655–R-658, R-680, R-681, R-756, R-757, R-782–R-794, R-860–R-864, R-866, R-868, R-870, R-898, R-899, R-910–R-918, R-920, R-948, R-949, R-993, R-994, R-1000, R-1001, R-1012–R-1033, G-001–G-022
+   - **FEAT-028 · Maintain requirement identity and trace links**
+     Purpose: Keep stable requirement records and syntactic test links, while making the checker's limited guarantees explicit.
+     Status: active
+@@ -255,7 +255,7 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+     Purpose: Rebuild one report of the product, its features, their requirements and the decisions waiting on Jake, from the repo at any commit from its first build on.
+     Status: active
+     Also applies: R-287, R-288, R-289, R-290, R-292, R-293, R-294, R-878, R-1000
+-    Parent: CAP-07 · Rows: 19 · IDs: R-1012–R-1030
++    Parent: CAP-07 · Rows: 22 · IDs: R-1012–R-1033
+ - **CAP-08 · Evaluate agent choices with credible evidence**
+   Purpose: Run controlled studies and interpret results without confusing missing measurement with success.
+   Parent: — · Rows: 86 · IDs: R-500–R-543, R-545–R-577, R-691–R-699
+diff --git a/docs/reviews/product-report-2026-10-11/seat-verify-report-output.txt b/docs/reviews/product-report-2026-10-11/seat-verify-report-output.txt
+index 782560e6..1305e068 100644
+--- a/docs/reviews/product-report-2026-10-11/seat-verify-report-output.txt
++++ b/docs/reviews/product-report-2026-10-11/seat-verify-report-output.txt
+@@ -31,7 +31,7 @@ ok   store check refuses an unknown field: true/true (want true/true)
+ ok   store check refuses a rating outside the enum: true/true (want true/true)
+ ok   store check refuses an own row marked shared (mark mismatch): true/true (want true/true)
+ ok   fingerprints are equal for a CRLF, trailing-space ledger: none (want none)
+-(node:57023) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/jwang/nana-pi-wt/product-report/templates/typescript/template/tests/requirements-trace.ts is not specified and it doesn't parse as CommonJS.
++(node:77207) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/jwang/nana-pi-wt/product-report/templates/typescript/template/tests/requirements-trace.ts is not specified and it doesn't parse as CommonJS.
+ Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+ To eliminate this warning, add "type": "module" to /Users/jwang/nana-pi-wt/product-report/package.json.
+ (Use `node --trace-warnings ...` to show where the warning was created)
+@@ -109,6 +109,9 @@ ok   render: views differ (the decisions view does not carry every row's text):
+ ok   render #FEAT-001: the assessment comes before the requirement rows: true (want true)
+ ok   render: no raw store field names in any view: none (want none)
+ ok   render #features: each feature links to its detail: true (want true)
++ok   render #FEAT-001: the feature title appears once: 1 (want 1)
++ok   render #FEAT-001: gaps, risks and decisions are list items: true (want true)
++ok   render: no list joined into prose (no ".;"): none (want none)
+ ok   render #features lists every feature with its state: true (want true)
+ ok   render: a stale feature says out of date and names the changed row: true (want true)
+ ok   packets: refused while REQUIREMENTS.md differs from HEAD: true/0 (want true/0)
+diff --git a/docs/reviews/product-report-2026-10-11/seat-verify-tests-output.txt b/docs/reviews/product-report-2026-10-11/seat-verify-tests-output.txt
+index 938f6050..a7130c77 100644
+--- a/docs/reviews/product-report-2026-10-11/seat-verify-tests-output.txt
++++ b/docs/reviews/product-report-2026-10-11/seat-verify-tests-output.txt
+@@ -1,2 +1,2 @@
+-ok   replaced: R-291: every real heading's committed IDs survive expansion and leaf counts total 1,024 → R-291: every real heading's committed IDs survive expansion and leaf counts total 1,043
++ok   replaced: R-291: every real heading's committed IDs survive expansion and leaf counts total 1,024 → R-291: every real heading's committed IDs survive expansion and leaf counts total 1,046
+ seat-verify-tests: 0 gap(s)
+diff --git a/docs/reviews/product-report-2026-10-11/test-title-map.json b/docs/reviews/product-report-2026-10-11/test-title-map.json
+index cefc3094..38125b8d 100644
+--- a/docs/reviews/product-report-2026-10-11/test-title-map.json
++++ b/docs/reviews/product-report-2026-10-11/test-title-map.json
+@@ -1,6 +1,6 @@
+ {
+   "R-291: every real heading's committed IDs survive expansion and leaf counts total 1,024": {
+-    "replacedBy": "R-291: every real heading's committed IDs survive expansion and leaf counts total 1,043",
+-    "why": "The requirements tree and four-digit ID migration increased the measured ledger row count from 1,024 to 1,043; the assertion now pins the current committed ledger size."
++    "replacedBy": "R-291: every real heading's committed IDs survive expansion and leaf counts total 1,046",
++    "why": "The requirements tree and four-digit ID migration increased the measured ledger row count from 1,024 to 1,046; the assertion now pins the current committed ledger size."
+   }
+ }
+diff --git a/packages/nana-pack/tests/product-report.test.mjs b/packages/nana-pack/tests/product-report.test.mjs
+index 2425db4b..f7259ad4 100644
+--- a/packages/nana-pack/tests/product-report.test.mjs
++++ b/packages/nana-pack/tests/product-report.test.mjs
+@@ -84,7 +84,7 @@ try {
+   {
+     const { root } = fixture("content");
+     const model = (await buildReport({ root }));
+-    model.features.find((item) => item.id === "FEAT-039").assessment = { what_it_does: "Keeps requirements together.", maturity: "partial", maturity_reason: "Some checks remain open.", gaps: ["A missing check."], risks: ["A stale result."], decisions: ["A future choice."], next_step: "Run the full suite.", written_by: "seat", checked_by: "reviewer", date: "2026-10-11" };
++    model.features.find((item) => item.id === "FEAT-039").assessment = { what_it_does: "Keeps requirements together.", maturity: "partial", maturity_reason: "Some checks remain open.", gaps: ["A missing check.", "**Another** `gap`."], risks: ["A stale result."], decisions: ["A future choice."], next_step: "Run the full suite.", written_by: "seat", checked_by: "reviewer", date: "2026-10-11" };
+     model.asks[0].body += " **bold span** and `code span`";
+     const render = (hash = "") => {
+       const nodes = [];
+@@ -102,6 +102,14 @@ try {
+     // req: R-1015
+     check("rendered #features and feature detail views show the feature facts and shared rows", model.features.every((f) => features.text.includes(f.id) && features.text.includes(f.label) && features.text.includes(f.status) && features.text.includes(f.assessmentState)) && detail.text.includes("Purpose") && detail.text.includes("What it does"), `${features.text.slice(0, 250)} / ${detail.text.slice(0, 250)}`);
+     const detailText = detail.text;
++    const featureHeadings = detail.nodes.filter((node) => /^h[1-6]$/.test(node.tag) && node.textContent.includes("FEAT-039") && node.textContent.includes(model.features.find((item) => item.id === "FEAT-039").label));
++    // req: R-1031
++    check("feature detail shows its title once", featureHeadings.length === 1);
++    const detailListItems = detail.nodes.filter((node) => node.tag === "li");
++    // req: R-1032
++    check("assessment lists render separate text-only list items", detail.nodes.filter((node) => node.tag === "ul").length === 3 && ["A missing check.", "Another gap."].every((value) => detailListItems.some((item) => item.textContent === value)) && detailListItems.some((item) => item.children.some((child) => child.tag === "b")) && detailListItems.some((item) => item.children.some((child) => child.tag === "code")));
++    // req: R-1032
++    check("assessment lists do not join entries into punctuation", !detail.text.includes(".;"));
+     // req: R-1015
+     check("feature detail places human-labelled assessment before counts, shares and rows", detail.nodes.some((node) => node.attrs?.class?.includes("state-") && node.textContent === model.features.find((item) => item.id === "FEAT-039").assessmentState) && detailText.indexOf("What it does") < detailText.indexOf("Counts") && detailText.indexOf("Counts") < detailText.indexOf("Shared by") && detailText.indexOf("Shared by") < detailText.lastIndexOf("Requirements"));
+     // req: R-1015
+@@ -124,6 +132,8 @@ try {
+     check("rendered decisions view shows every ask kind, since-date, title and full body", model.asks.every((ask) => decisions.text.includes(ask.kind) && decisions.text.includes(ask.since) && carries(decisions.text, ask.title) && carries(decisions.text, ask.body)));
+     check("renderer turns markdown spans into b and code nodes", decisions.nodes.some((node) => node.tag === "b") && decisions.nodes.some((node) => node.tag === "code") && !decisions.text.includes("**bold span**") && !decisions.text.includes("`code span`"));
+     check("renderer includes tab links and requirements controls", features.nodes.some((node) => node.tag === "a") && requirements.nodes.some((node) => node.tag === "input") && requirements.nodes.some((node) => node.tag === "select"));
++    // req: R-1033
++    check("hashchange bootstrap scrolls to top after rendering", /addEventListener\("hashchange",\s*\(\)\s*=>\s*\{\s*renderInto\(document, data, \{ hash: location\.hash \}\);\s*window\.scrollTo\(0, 0\);\s*\}\)/.test(model.template));
+   }
+   {
+     const { root } = fixture("hostile");
+diff --git a/packages/nana-pack/tests/requirements-tree.test.mjs b/packages/nana-pack/tests/requirements-tree.test.mjs
+index 8da6839c..e1f02f68 100644
+--- a/packages/nana-pack/tests/requirements-tree.test.mjs
++++ b/packages/nana-pack/tests/requirements-tree.test.mjs
+@@ -35,7 +35,7 @@ check("R-291: committed outline equals a fresh render", map === actual.outline,
+ // req: R-291
+ check("R-291: committed outline fields and row IDs match the real ledger", checkOutlineFields(map, actual.parsed).length === 0, checkOutlineFields(map, actual.parsed).join("; "));
+ // req: R-291
+-check("R-291: every real heading's committed IDs survive expansion and leaf counts total 1,043", (() => {
++check("R-291: every real heading's committed IDs survive expansion and leaf counts total 1,046", (() => {
+   const outlineLines = map.split("\n");
+   let leafTotal = 0;
+   for (const heading of actual.parsed.headings) {
+@@ -49,8 +49,8 @@ check("R-291: every real heading's committed IDs survive expansion and leaf coun
+     if (!children) leafTotal += heading.rows.length;
+     if (ids.length !== source.length || [...ids].sort().join(",") !== [...source].sort().join(",")) return false;
+   }
+-  return leafTotal === 1043;
+-})(), "committed IDs differ or leaf total is not 1,043");
++  return leafTotal === 1046;
++})(), "committed IDs differ or leaf total is not 1,046");
+ function isDescendant(candidate, ancestor) {
+   let parent = candidate.parent;
+   while (parent) { if (parent === ancestor) return true; parent = parent.parent; }
+diff --git a/scripts/product-report.mjs b/scripts/product-report.mjs
+index 681d9c60..99759cb7 100644
+--- a/scripts/product-report.mjs
++++ b/scripts/product-report.mjs
+@@ -63,6 +63,7 @@ export function renderInto(document, model, { hash = "" } = {}) {
+   };
+   const cls = (node, value) => node.setAttribute("class", value);
+   const paragraph = (parent, label, value, className) => { const p = el("p", undefined, parent); if (className) cls(p, className); if (label) text(p, `${label}: `); text(p, value); return p; };
++  const textList = (parent, label, values) => { paragraph(parent, label, ""); const list = el("ul", undefined, parent); for (const value of values) { const item = el("li", undefined, list); text(item, value); } return list; };
+   const featureLink = (parent, id, label = id) => { const a = el("a", label, parent); a.setAttribute("href", `#${id}`); return a; };
+   const countBar = (parent, item) => {
+     const wrap = el("div", undefined, parent); cls(wrap, "counts"); const bar = el("div", undefined, wrap); cls(bar, "status-bar"); bar.setAttribute("role", "img"); bar.setAttribute("aria-label", "Requirement status counts");
+@@ -75,17 +76,17 @@ export function renderInto(document, model, { hash = "" } = {}) {
+   el("h1", "Nana pi product ledger", root); paragraph(root, "Commit", `${model.commit} · ${model.date} · Working tree: ${model.clean ? "clean" : "dirty"}`);
+   const nav = el("nav", undefined, root); cls(nav, "tabs");
+   for (const [label, target, key] of [["Decisions", "#decisions", "decisions"], ["Product", "#product", "product"], ["Features", "#features", "features"], ["Shared", "#shared", "shared"], ["Issues", "#issues", "issues"], ["Requirements", "#requirements", "requirements"]]) { const link = el("a", label, nav); link.setAttribute("href", target); if (view === key || (view === "detail" && key === "features")) link.setAttribute("aria-current", "page"); }
+-  el("h2", title, root);
++  const viewHeading = el("h2", title, root);
+   if (view === "decisions") for (const ask of model.asks) { const card = el("article", undefined, root); el("h3", ask.title, card); paragraph(card, "Kind", ask.kind); paragraph(card, "Since", ask.since); paragraph(card, "Ask", ask.body); }
+   if (view === "product") for (const cap of model.capabilities) { const card = el("article", undefined, root); el("h3", `${cap.id} · ${cap.label}`, card); paragraph(card, "Purpose", cap.purpose); paragraph(card, "Outcome", cap.outcome); for (const id of cap.features) { const item = model.features.find((f) => f.id === id); if (item) { const line = el("p", undefined, card); text(line, "Feature: "); featureLink(line, item.id, `${item.id} · ${item.label}`); countBar(card, item); } } }
+   if (view === "features") for (const item of model.features) { const card = el("article", undefined, root); const heading = el("h3", undefined, card); featureLink(heading, item.id, `${item.id} · ${item.label}`); paragraph(card, "Purpose", item.purpose); paragraph(card, "Status", item.status); countBar(card, item); paragraph(card, "Assessment", item.assessmentState); paragraph(card, "Shared in", item.shared.join(", ") || "None"); const shareLine = el("p", undefined, card); text(shareLine, "Shared by: "); if (item.sharedBy.length) item.sharedBy.forEach((id, index) => { if (index) text(shareLine, ", "); featureLink(shareLine, id); }); else text(shareLine, "None"); }
+   if (view === "detail" && feature) {
+-    const heading = el("h2", `${feature.id} · ${feature.label}`, root); const status = el("span", feature.status, heading); cls(status, "feature-status");
++    const status = el("span", feature.status, viewHeading); cls(status, "feature-status");
+     paragraph(root, "Purpose", feature.purpose); const badge = el("p", feature.assessmentState, root); cls(badge, `assessment-badge state-${feature.assessmentState.replaceAll(" ", "-")}`);
+     if (feature.assessment) {
+       const assessment = feature.assessment; paragraph(root, "What it does", assessment.what_it_does);
+       paragraph(root, "Maturity", `${assessment.maturity} — ${assessment.maturity_reason}`);
+-      for (const [key, label] of [["gaps", "Gaps"], ["risks", "Risks"], ["decisions", "Decisions"]]) paragraph(root, label, assessment[key].join("; "));
++      for (const [key, label] of [["gaps", "Gaps"], ["risks", "Risks"], ["decisions", "Decisions"]]) textList(root, label, assessment[key]);
+       paragraph(root, "Next step", assessment.next_step); paragraph(root, "Written by", `${assessment.written_by} · checked by ${assessment.checked_by} · ${assessment.date}`);
+     }
+     const differences = feature.differences ?? { added: [], removed: [], changed: [], purpose: null, status: null };
+diff --git a/scripts/product-report/template.html b/scripts/product-report/template.html
+index 321064cf..d797446d 100644
+--- a/scripts/product-report/template.html
++++ b/scripts/product-report/template.html
+@@ -17,7 +17,7 @@
+ const renderInto = (__RENDERER__);
+ const data = JSON.parse(document.getElementById("report-data").textContent);
+ renderInto(document, data, { hash: location.hash });
+-addEventListener("hashchange", () => renderInto(document, data, { hash: location.hash }));
++addEventListener("hashchange", () => { renderInto(document, data, { hash: location.hash }); window.scrollTo(0, 0); });
+ </script>
+ </body>
+ </html>

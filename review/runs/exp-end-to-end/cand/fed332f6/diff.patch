@@ -1,0 +1,538 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index f7a44238..882d66a0 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -320,7 +320,7 @@ Purpose: Inspect the HANDOFF frontier for oversized or stale entries and preserv
+ ## FEAT-041 · Shape each agent's context by role
+ Purpose: Give each launched agent bounded context for its role and record each delivery.
+ Status: active
+-Also applies: R-2560, R-2561, R-2581, R-2647, R-2655
++Also applies: R-2560, R-2561, R-2581, R-2646, R-2647, R-2655
+ Artifact: A-089 · context load log · user-home store: <pi agent dir>/nana-context-loads.jsonl · build: packages/nana-pack/lib/context-load-log.mjs
+ Parked: A-089 · since 2026-10-31: memory lanes will add readers; this lane records the baseline only
+ 
+@@ -328,12 +328,13 @@ Parked: A-089 · since 2026-10-31: memory lanes will add readers; this lane reco
+ |---|---|---|---|
+ | R-3210 | WHEN claude-review starts its reviewer, it shall isolate user settings and MCP while passing effort from the exact model settings key, else top-level effort, else no effort flag. | implemented | `packages/nana-pack/tests/context-anatomy.test.mjs::R-3210: reviewer isolation and configured effort preserve exact argv order` |
+ | R-3211 | WHEN claude-review starts its reviewer, it shall carry only the shared allowlists plus sealed reviewer env in an external settings file, name claude-review in its carry line, and remove the file on normal exit, ledger failure and SIGTERM. | implemented | `packages/nana-pack/tests/context-anatomy.test.mjs::R-3211: reviewer carries only allowed settings and cleans normal failure and signal exits` |
+-| R-3212 | WHEN feature known bugs exceed the digest budget, both builder runtimes shall deliver the unchanged header, brief-matched whole lines then last fitting whole lines in file order, with an accurate omitted-lines duty to read the whole file. | implemented | `packages/nana-pack/tests/context-anatomy.test.mjs::R-3212: over-cap builder context keeps header brief matches and maximal whole tail in both runtimes` |
++| R-3212 | WHEN feature known bugs exceed the digest budget, both builder runtimes shall deliver the unchanged header even when it alone exceeds the budget, then budget the text after it for brief-matched whole lines and last fitting whole lines in file order, with an accurate omitted-lines duty to read the whole file. | implemented | `packages/nana-pack/tests/context-anatomy.test.mjs::R-3212: over-cap builder context keeps header brief matches and maximal whole tail in both runtimes` |
+ | R-3213 | WHEN feature known bugs fit the digest budget, both builder runtimes shall deliver them unchanged, with pi appending the original file path. | implemented | `packages/nana-pack/tests/context-anatomy.test.mjs::R-3213: exactly-at-cap non-ASCII builder files pass unchanged at the original pi path` |
+-| R-3214 | WHEN movement features have known bugs, or otherwise the review brief names a feature with known bugs, both reviewers shall deliver the same configured context section with pass-on shares of the digest budget. | implemented | `packages/nana-pack/tests/context-anatomy.test.mjs::R-3214: both reviewers share known bugs with a lead fallback ordered shares and no empty heading` |
++| R-3214 | WHEN movement features have known bugs, or otherwise the review brief names a feature with known bugs, both reviewers shall deliver the same configured context section with pass-on shares of the digest budget, counting only text after each unchanged header. | implemented | `packages/nana-pack/tests/context-anatomy.test.mjs::R-3214: both reviewers share known bugs with a lead fallback ordered shares and no empty heading` |
+ | R-3215 | WHEN a lane worker or either reviewer launches its child, it shall append one versioned load line recording time, launcher, role, runtime, model, reviewer effort, cwd, lane or item and source/full/delivered chars per assembled part; non-lane workers log nothing. | implemented | `packages/nana-pack/tests/context-anatomy.test.mjs::R-3215: launchers log once before outcomes with exact part counts and default-home resolution` |
+ | R-3216 | IF logging fails, the agent dir is cwd-relative, the log sits inside a git worktree or the hook cannot import logging, THEN delivery shall remain unchanged with one stderr reason and no worktree log. | implemented | `packages/nana-pack/tests/context-anatomy.test.mjs::R-3216: failed unsafe and unavailable logging cannot alter launcher or hook delivery` |
+ | R-3217 | WHEN the shared-memory hook prints its index, it shall log session, cwd, full and printed chars and entry filenames printed whole, shortened and omitted after writing stdout. | implemented | `packages/nana-pack/tests/context-anatomy.test.mjs::R-3217: seat memory log names whole shortened and omitted entries without changing stdout` |
++| R-3219 | WHEN either Claude Code launcher builds its flag settings, it shall exclude every ancestor folder's CLAUDE.md, CLAUDE.local.md, .claude/CLAUDE.md and .claude/rules files through claudeMdExcludes without excluding the reviewed tree's own instructions or changing cwd. | implemented | `packages/nana-pack/tests/context-anatomy.test.mjs::R-3219: both Claude launchers exclude ancestor memory while keeping tree instructions eligible` |
+ | R-3218 | The known-bug digest budget shall be 6000 UTF-16 units of decoded text. | implemented | `packages/nana-pack/tests/context-anatomy.test.mjs::R-3218: known-bug digest seal is 6000 UTF-16 units` |
+ 
+ ## FEAT-003 · Index and connect existing knowledge sources
+@@ -621,7 +622,7 @@ Reads: A-061 · packages/nana-pack/bin/pi-worker.mjs
+ | R-285 | WHEN NANA_ROLE is worker, the nana-knowledge hook shall suppress knowledge output and pull-log writes. | implemented | `packages/nana-knowledge/tests/hook.test.mjs::worker role skips output and pull-log writes`; the owner's ruling 2026-10-09: builder sessions get no automatic pull; the seat and typed pi sessions keep theirs until the 2026-10-23 re-measure |
+ | R-1190 | WHEN pi-worker lane mode receives `--lane-size larger`, it shall start pi with the roster's larger-lane builder when that slot holds a pi entry, and with the builder when that slot is null. | implemented | `packages/nana-pack/tests/worker-lane.test.mjs::lane size larger starts pi with the larger-lane builder's provider, model and thinking, each flag once`, `packages/nana-pack/tests/worker-lane.test.mjs::lane size larger with no larger-lane builder starts pi with the builder` |
+ | R-1191 | retired: R-2646 starts the Claude Code entry instead of refusing it. | retired | R-2646 starts the Claude Code entry instead of refusing it. |
+-| R-2646 | WHEN pi-worker lane mode receives `--lane-size larger` and the roster's larger-lane builder is a Claude Code entry, it shall start `claude` in the lane worktree while holding the worktree lock, with exactly this argv in order: `-p`, `--model` and that entry's model, `--permission-mode default`, `--setting-sources project,local`, `--settings` and the path R-2655 names, `--strict-mcp-config`, `--tools` and `--allowedTools` each followed by the sealed builder tool list, `--append-system-prompt-file` and its path, then the fixed instruction naming the lane, in an environment holding `NANA_ROLE=worker` and `NANA_WORKTREE_ROOT` set to the worktree. | implemented | `packages/nana-pack/tests/worker-claude.test.mjs::R-2646: lane size larger starts a Claude Code larger-lane builder as claude -p with its model, default permission mode, project settings only, no MCP servers and the builder tools, in the locked worktree` |
++| R-2646 | WHEN pi-worker lane mode receives `--lane-size larger` and the roster's larger-lane builder is a Claude Code entry, it shall start `claude` in the lane worktree while holding the worktree lock, with exactly this argv in order: `-p`, `--model` and that entry's model, `--permission-mode default`, `--setting-sources project,local`, `--settings` and the path R-2655 names with R-3219 ancestor exclusions, `--strict-mcp-config`, `--tools` and `--allowedTools` each followed by the sealed builder tool list, `--append-system-prompt-file` and its path, then the fixed instruction naming the lane, in an environment holding `NANA_ROLE=worker` and `NANA_WORKTREE_ROOT` set to the worktree. | implemented | `packages/nana-pack/tests/worker-claude.test.mjs::R-2646: lane size larger starts a Claude Code larger-lane builder as claude -p with its model, default permission mode, project settings only, no MCP servers and the builder tools, in the locked worktree`, `packages/nana-pack/tests/context-anatomy.test.mjs::R-3219: both Claude launchers exclude ancestor memory while keeping tree instructions eligible` |
+ | R-2647 | WHEN pi-worker starts a Claude Code builder, it shall pass `--append-system-prompt-file` naming one file outside the worktree that holds the rendered builder preamble, then the brief's text, then the text of the known-bug file R-2581 selects (bounded by R-3212) when there is one, and remove that file once the builder ends. | implemented | `packages/nana-pack/tests/worker-claude.test.mjs::R-2647: the Claude Code builder's prompt file holds the rendered preamble, the brief and the feature's known bugs once each in that order, and is gone after the build` |
+ | R-2648 | WHEN the roster's larger-lane builder is a Claude Code entry, pi-worker shall run the brief precedent check before it takes the worktree lock or starts claude, printing the same refusal or launch line brief-check prints for that brief and worktree. | implemented | `packages/nana-pack/tests/worker-claude.test.mjs::R-2648: for a Claude Code builder a failing brief is refused with brief-check's line before the lock and claude, and a passing brief prints brief-check's launch line` |
+ | R-2649 | WHEN pi-worker lane mode starts a Claude Code larger-lane builder, the builder line R-1124 requires shall read `pi-worker: builder (larger lanes): claude-code <model>; source: <source>`. | implemented | `packages/nana-pack/tests/worker-claude.test.mjs::R-2649: a Claude Code larger-lane launch prints one builder line naming claude-code and its model before claude starts` |
+@@ -758,7 +759,7 @@ Purpose: Keep reviewer roles separate, suppress unrelated context mutation, appl
+ | R-623 | WHEN pi-review or pi-worker receives SIGINT, SIGTERM or SIGHUP, the watchdog shall terminate and reap the child process tree, release any review reservation, and exit with 130, 143 or 129 respectively. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::watchdog signals reap children, release review reservations and preserve signal exit codes` |
+ | R-974 | The pi-review child shall receive NANA_ROLE=reviewer and the immutable checkout path in NANA_REVIEW_ROOT and its system prompt. | implemented | `packages/nana-pack/tests/immutable-review.test.mjs::dirty working state is reproduced exactly and reviewer runs in the immutable checkout` |
+ | R-1720 | WHEN review-ledger run starts its review command, review-ledger run shall give that command NANA_ROLE=reviewer and NANA_HANDOFF=off, replacing any value of either in the caller's environment. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::review-ledger run starts its command with NANA_ROLE=reviewer and NANA_HANDOFF=off over a caller's worker role` |
+-| R-2560 | WHEN the roster's reviewer slot holds a Claude Code entry, claude-review shall run review-ledger run with `claude -p --model <that entry's model>`, the declared tool lists and R-3210 isolation and effort flags, and record the review-shaped output as one round for the item. | implemented | `packages/nana-pack/tests/claude-review.test.mjs::R-2560: claude-review starts the roster's Claude Code reviewer and records its round` |
++| R-2560 | WHEN the roster's reviewer slot holds a Claude Code entry, claude-review shall run review-ledger run with `claude -p --model <that entry's model>`, the declared tool lists, R-3210 isolation and effort flags and R-3219 ancestor exclusions in its settings, and record the review-shaped output as one round for the item. | implemented | `packages/nana-pack/tests/claude-review.test.mjs::R-2560: claude-review starts the roster's Claude Code reviewer and records its round`, `packages/nana-pack/tests/context-anatomy.test.mjs::R-3219: both Claude launchers exclude ancestor memory while keeping tree instructions eligible` |
+ | R-2561 | The standard input claude-review gives the reviewer shall be the brief's text, then any tree movement section, then any R-3214 known-bug section, then the review standard's text exactly once, then the reviewer sentence naming the item and the reviewed tree and holding its read-only and plain-verdict clauses. | implemented | `packages/nana-pack/tests/claude-review.test.mjs::R-2561: claude-review sends the brief, the review standard once, then the reviewer sentence` |
+ | R-2562 | IF the roster's reviewer slot holds a pi entry or the roster file is refused, THEN claude-review shall exit 1 before admission naming the slot and its entry or the file, with no claude started and no reservation or round. | implemented | `packages/nana-pack/tests/claude-review.test.mjs::R-2562: a pi reviewer in the roster is refused before admission` |
+ | R-2563 | WHEN `nana-roster set reviewer claude-code <model>` names a Claude Code subagent model, nana-roster shall store it and print `reviewer: claude-code <model>`. | implemented | `packages/nana-pack/tests/nana-roster.test.mjs::R-2563: set reviewer claude-code opus is stored and printed` |
+diff --git a/docs/code-map.md b/docs/code-map.md
+index e1ec0bfc..dc6c96f0 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -1872,8 +1872,8 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ 
+ ### `packages/nana-pack/lib/claude-settings-carry.mjs`
+ 
+-- **purpose** — Carry only Claude connection settings and resolve explicitly configured model effort.
+-- **inputs** — Sealed environment, launcher name, model and user settings file.
++- **purpose** — Build role-scoped Claude settings with connection carry, ancestor memory exclusions and configured effort.
++- **inputs** — Sealed environment, launcher name, model, reviewed tree and user settings file.
+ - **outputs** — Settings object, source, effort and value-free carry diagnostic; private flag settings file.
+ - **effects** — disk (reads user settings and writes mode-0600 flag settings)
+ - **errors** — Read and parse failures become carry diagnostics; writes throw.
+@@ -2833,12 +2833,12 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ 
+ - **purpose** — Pin role-shaped context delivery and its private load baseline.
+ - **inputs** — Temporary homes, linked repositories, fake children and delivery modules.
+-- **outputs** — Nine bounded, awaited requirement checks.
++- **outputs** — Ten bounded, awaited requirement checks.
+ - **effects** — disk (OS temporary fixtures), process (git, launchers and hooks)
+ - **errors** — Failed assertions set a nonzero exit status.
+ - **callers** — —
+ - **callees** — `packages/nana-pack/bin/claude-review.mjs`, `packages/nana-pack/bin/pi-worker.mjs`, `packages/nana-pack/bin/worker-config.mjs`, `packages/nana-pack/lib/context-load-log.mjs`, `packages/nana-pack/lib/known-bug-digest-config.mjs`, `packages/nana-pack/lib/known-bug-digest.mjs`, `packages/nana-pack/lib/real-path.mjs`, `packages/nana-pack/tests/fake-pi.mjs`, `packages/nana-pack/tests/tmp-dir.mjs`, `packages/nana-setup/claude/hooks/nana-shared-memory.mjs`, `packages/nana-setup/lib/shared-memory-config.mjs`
+-- **unresolved launches** — line 61: spawnSync; binding line 78; binding line 89; binding line 105; binding line 116; binding line 117; binding line 131; binding line 132; binding line 143; binding line 146; binding line 156; binding line 165; binding line 175; binding line 182; binding line 183; binding line 187 · line 203: spawnSync; binding line 193; binding line 195; binding line 206
++- **unresolved launches** — line 61: spawnSync; binding line 78; binding line 94; binding line 116; binding line 132; binding line 143; binding line 144; binding line 170; binding line 171; binding line 182; binding line 185; binding line 195; binding line 204; binding line 214; binding line 221; binding line 222; binding line 226 · line 242: spawnSync; binding line 232; binding line 234; binding line 245
+ 
+ ### `packages/nana-pack/tests/display-surfaces.test.mjs`
+ 
+diff --git a/docs/requirements-tree.md b/docs/requirements-tree.md
+index f22f22f5..47286ecc 100644
+--- a/docs/requirements-tree.md
++++ b/docs/requirements-tree.md
+@@ -4,7 +4,7 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+ 
+ - **CAP-01 · Maintain direction and useful context**
+   Purpose: Keep the agent aligned with the project and carry useful knowledge between work sessions.
+-  Parent: — · Rows: 275 · IDs: R-001–R-020, R-108–R-138, R-140–R-142, R-189, R-200–R-240, R-244, R-245, R-248, R-347, R-348, R-376, R-386, R-641, R-659, R-682, R-690, R-742–R-755, R-758, R-795–R-803, R-805–R-808, R-828, R-830, R-871–R-897, R-933–R-935, R-1410–R-1418, R-1710–R-1712, R-1910–R-1915, R-1970, R-1971, R-1973, R-2090, R-2092–R-2094, R-2160, R-2283–R-2285, R-2340–R-2346, R-2370–R-2376, R-2400–R-2409, R-2470–R-2473, R-2500–R-2510, R-2606–R-2613, R-2860–R-2863, R-2970–R-2977, R-2979, R-2990–R-2999, R-3210–R-3218
++  Parent: — · Rows: 276 · IDs: R-001–R-020, R-108–R-138, R-140–R-142, R-189, R-200–R-240, R-244, R-245, R-248, R-347, R-348, R-376, R-386, R-641, R-659, R-682, R-690, R-742–R-755, R-758, R-795–R-803, R-805–R-808, R-828, R-830, R-871–R-897, R-933–R-935, R-1410–R-1418, R-1710–R-1712, R-1910–R-1915, R-1970, R-1971, R-1973, R-2090, R-2092–R-2094, R-2160, R-2283–R-2285, R-2340–R-2346, R-2370–R-2376, R-2400–R-2409, R-2470–R-2473, R-2500–R-2510, R-2606–R-2613, R-2860–R-2863, R-2970–R-2977, R-2979, R-2990–R-2999, R-3210–R-3219
+   Kind: product
+   Deliverables: R-001, R-108, R-873, R-201, R-217, R-749
+   - **FEAT-001 · Keep goals and priorities in view**
+@@ -39,8 +39,8 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+   - **FEAT-041 · Shape each agent's context by role**
+     Purpose: Give each launched agent bounded context for its role and record each delivery.
+     Status: active
+-    Also applies: R-2560, R-2561, R-2581, R-2647, R-2655
+-    Parent: CAP-01 · Rows: 9 · IDs: R-3210–R-3218
++    Also applies: R-2560, R-2561, R-2581, R-2646, R-2647, R-2655
++    Parent: CAP-01 · Rows: 10 · IDs: R-3210–R-3219
+     Artifacts: A-089
+   - **FEAT-003 · Index and connect existing knowledge sources**
+     Purpose: Discover, index and connect existing knowledge sources so relevant material can be retrieved across projects.
+@@ -475,6 +475,7 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+ | R-2581 | FEAT-006 | FEAT-041 | 1 |
+ | R-2584 | FEAT-014 | FEAT-006 | 1 |
+ | R-2603 | FEAT-006 | FEAT-007 | 1 |
++| R-2646 | FEAT-006 | FEAT-041 | 1 |
+ | R-2647 | FEAT-006 | FEAT-041 | 1 |
+ | R-2652 | FEAT-014 | FEAT-006 | 1 |
+ | R-2655 | FEAT-006 | FEAT-041 | 1 |
+diff --git a/docs/reviews/context-anatomy-2026-10-31/build-2-report.md b/docs/reviews/context-anatomy-2026-10-31/build-2-report.md
+new file mode 100644
+index 00000000..f40c1b78
+--- /dev/null
++++ b/docs/reviews/context-anatomy-2026-10-31/build-2-report.md
+@@ -0,0 +1,70 @@
++VERDICT: DONE
++
++# Build 2 technical record
++
++Feature: FEAT-041 · Shape each agent's context by role
++
++## Changes and rows
++
++- `packages/nana-pack/lib/claude-settings-carry.mjs` builds `claudeMdExcludes` from the reviewed tree's parent through the filesystem root. Each ancestor gets CLAUDE.md, CLAUDE.local.md, .claude/CLAUDE.md and .claude/rules/** exclusions. Path separators are normalized and glob metacharacters in ancestor names are literalized. The user cannot supply this generated list through settings carry.
++- `packages/nana-pack/bin/claude-review.mjs` and `packages/nana-pack/bin/pi-worker.mjs` pass their actual target tree to that existing shared helper. Neither changes cwd, argv order, tool permissions, auth, model effort or connection carry. The tree's own instructions are not excluded. Managed/policy memory cannot be excluded by this setting; explicit imports from tree-local instructions still follow Claude Code's own rules.
++- `packages/nana-pack/bin/worker-config.mjs` declares the four ancestor-memory suffixes, with installed-version provenance. The new requirement test also pins their literal values.
++- `packages/nana-pack/lib/known-bug-digest.mjs` always preserves the header. Only text after it consumes the feature's budget, including the omitted-lines notice. Reviewer pass-on shares use the same accounting. A header-only file passes unchanged, even without a final newline. As before, a share smaller than its notice still delivers the header and notice as the minimum.
++- `packages/nana-pack/README.md` documents the supported exclusion, why settings-source selection alone fails, preserved tree-local context, managed-policy limits and the post-header budget. `docs/code-map.md` and `docs/requirements-tree.md` are regenerated.
++- `REQUIREMENTS.md`: new R-3219 is implemented with backticked evidence. R-2560 and R-2646 reference it and cite its test alongside their existing launch evidence. R-3212 and R-3214 declare the seat's post-header accounting decision in place. FEAT-041 adds its R-2646 share; no row moves, new feature, artifact or other ID is introduced.
++
++## Supported mechanism and confirmation
++
++`exclusion-provenance.log` records the installed Claude Code 2.1.310 schema documentation and loader code, plus the public memory documentation. `claude --help` was checked again; `claude-help.log` already records that installed help surface.
++
++The loader tags ancestor rules as Project memory and ancestor CLAUDE.local.md as Local memory. Omitting the user settings source therefore cannot stop this walk. The supported `claudeMdExcludes` matcher filters User, Project and Local memory, including rules. The public documentation explicitly demonstrates excluding a parent's rules folder and supports this setting at every settings layer. Since 2.1.239 either a rule's discovered path or its symlink target can match.
++
++The chosen setting uses the existing external, private flag-settings file. `--bare` would also remove tree-local instruction discovery and OAuth/keychain reads; `--safe-mode` would remove the tree's instructions. Neither is used. No model session was started for this investigation.
++
++## Tests and edits to existing tests
++
++Only one new suite test was added: `packages/nana-pack/tests/context-anatomy.test.mjs::R-3219: both Claude launchers exclude ancestor memory while keeping tree instructions eligible`. It uses temp homes containing marker rules, ancestor CLAUDE.md and tree-local AGENTS.md/CLAUDE.md. Fake children record the actual settings, argv and cwd for both launchers. It asserts the exact ancestor-only exclusion list and pins the suffix seal. Both children are bounded; the existing harness awaits every case under its per-case limit. No suite test runs, imports or copies the seat pair runner.
++
++Existing test changes, each made because the new contract made the old oracle false:
++
++- `context-anatomy.test.mjs`, R-3211: the exact settings-object expectation allows the generated exclusion field; R-3219 independently pins its value.
++- `context-anatomy.test.mjs`, R-3212: length and maximal-fill checks charge only post-header text. The existing case now checks an over-budget unchanged header, a fitting bug line after it, an overlong omitted line, the exact notice and an unchanged header-only file. Fixtures retain LF/CRLF, trailing spaces/tabs, non-ASCII text and no-final-newline shapes.
++- `context-anatomy.test.mjs`, R-3214: the shared-budget oracle deducts the two unchanged headers.
++- `worker-claude.test.mjs`, R-2655 and R-2665: exact top-level key inventories include `claudeMdExcludes`, including missing/malformed user-settings cases. Existing env and diagnostic assertions are unchanged.
++
++No other existing test was edited or deleted. The shared fixture gains an optional home-nested worktree and records child cwd.
++
++## Wrong-code proof
++
++- `exclusion-before.log`: the new exclusion test fails against the previous implementation, exit 1, because flag settings lack the exclusion.
++- `header-before.log`: the amended digest case fails against the previous implementation, exit 1, because charging the huge header rejects the fitting bug line.
++- `pairs.mjs` remains a manual seat runner outside the suite. Its OS-temp copy breaks code, never assertions. Existing mutation targets were updated for changed source expressions. `pairs-build-2.log` records 34 pairs, each RED exit 1 and restored GREEN exit 0; zero failed pairs.
++- New pairs omit exclusions, stop at the immediate parent, exclude the tree itself, retune the suffix seal, and charge the huge header against its share. The remaining 29 pairs from build 1 still pass.
++
++## Commands and exit codes
++
++- `npm test -- context-anatomy.test worker-claude.test claude-review.test`: exit 0; `touched-build-2-green.log` records 41 passing checks and three platform skips.
++- `env -u NANA_WORKTREE_ROOT node packages/nana-setup/bin/install-check.mjs`: exit 0; `install-build-2.log` records every macOS install probe passing, including hook shared memory.
++- `node docs/reviews/context-anatomy-2026-10-31/pairs.mjs`: exit 0; 34 pairs, zero failed pairs.
++- Map and outline generation: exit 0 each; `generate-build-2.log`.
++- `npm run map:check`, `npm run readme:check`, `node scripts/requirements-trace.mjs`, `node scripts/requirements-tree.mjs --root .`, `node scripts/known-bugs.mjs --root .`, and `node scripts/identity-scan.mjs`: exit 0 each; `validation-build-2.log`.
++- Shared-parser evidence-title audit: exit 0; `titles-build-2.log` records five amended/new rows, seven evidence titles, zero missing.
++
++`npm run test:locked` finished in the foreground with exit 0 under the declared machine lock. `full-suite-build-2-pass.log` records **243 files: 241 PASS, 0 FAIL, 2 SKIP, 0 WARN · checks: 8775 pass, 0 fail, 44 skip**. The suite record reports no test that passed only without coverage. The commit and finished CI result are reported at completion. Earlier runs remain recorded: the first full suite failed two README path-formatting claims, which were fixed in prose, not in the checker; a second invocation timed out at the harness while awaiting the shared machine lock and never started tests; the next full suite failed only the unchanged deleted-cwd timing check at 10017 ms. That check passed unchanged in `hostile-recheck-build-2.log` (exit 0). The first focused runner also noticed concurrent map/outline generation; the serialized rerun passed. No timing assertion or timeout was changed.
++
++## Precedent
++
++All four files named by the brief were read before design. Both launchers still import the existing shared settings helper; no helper was copied or moved. Sealed suffixes live in the existing launch configuration module. The helper gains an explicit reviewed-tree argument rather than deriving reviewer context from the launcher's cwd. No departure from the named precedent was needed. Post-header digest accounting implements the seat's explicit build-2 decision, not a new policy choice.
++
++## Closures
++
++- Closed the missing ancestor-rule exclusion in launcher-generated settings for both Claude roles; fake-child tests and code-breaking pairs pin it. Real transcript verification remains the seat's next round, not a claim of this build.
++- Closed build 1's header-budget ambiguity in code, contract prose and the existing digest case, following the seat's decision.
++
++## Known-bug context touched
++
++FEAT-007's line that `claude -p` loads user rules, hooks and memory is the named bug being fixed; build 2 supplies the missing ancestor exclusion after build 1's real measurement failed. Its read-only-advisory clause remains unchanged. The same exposure in the FEAT-006 Claude builder now uses the shared exclusion. FEAT-006's known-bug attachment size-guard line is touched only through the decided header accounting. Settings migration, managed policy precedence, signal forwarding, builder write boundaries and all other recorded limits remain unchanged. No known-bug file was edited.
++
++## Not done
++
++The seat must repeat the real `ca-measure` round on the new tip and inspect instructions, MCP absence, first-turn tokens and account-email retention. This builder did not start reviewers, subagents or paid model sessions. The real over-cap builder measurement, independent review and land review remain seat work. The measurement round's non-string effort fallback and case-insensitive-env/exact-name override notes were deliberately left unchanged. No issue was created or changed. HANDOFF, known-bug files and session archives were not edited. The final builder message reports the pushed tip's finished CI run; it is not committed afterward, which would create another tip needing CI.
+diff --git a/docs/reviews/context-anatomy-2026-10-31/context-build-2.log b/docs/reviews/context-anatomy-2026-10-31/context-build-2.log
+new file mode 100644
+index 00000000..73ec1b8f
+--- /dev/null
++++ b/docs/reviews/context-anatomy-2026-10-31/context-build-2.log
+@@ -0,0 +1,10 @@
++PASS R-3210: reviewer isolation and configured effort preserve exact argv order
++PASS R-3219: both Claude launchers exclude ancestor memory while keeping tree instructions eligible
++PASS R-3211: reviewer carries only allowed settings and cleans normal failure and signal exits
++PASS R-3212: over-cap builder context keeps header brief matches and maximal whole tail in both runtimes
++PASS R-3213: exactly-at-cap non-ASCII builder files pass unchanged at the original pi path
++PASS R-3214: both reviewers share known bugs with a lead fallback ordered shares and no empty heading
++PASS R-3215: launchers log once before outcomes with exact part counts and default-home resolution
++PASS R-3216: failed unsafe and unavailable logging cannot alter launcher or hook delivery
++PASS R-3217: seat memory log names whole shortened and omitted entries without changing stdout
++PASS R-3218: known-bug digest seal is 6000 UTF-16 units
+diff --git a/docs/reviews/context-anatomy-2026-10-31/exclusion-before.log b/docs/reviews/context-anatomy-2026-10-31/exclusion-before.log
+new file mode 100644
+index 00000000..cdc26f84
+--- /dev/null
++++ b/docs/reviews/context-anatomy-2026-10-31/exclusion-before.log
+@@ -0,0 +1,6 @@
++FAIL R-3219: both Claude launchers exclude ancestor memory while keeping tree instructions eligible AssertionError [ERR_ASSERTION]: flag settings must exclude ancestor memory
++    at Object.fn (file://<checkout>/packages/nana-pack/tests/context-anatomy.test.mjs:94:12)
++    at file://<checkout>/packages/nana-pack/tests/context-anatomy.test.mjs:254:31
++    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
++    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:665:26)
++    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+diff --git a/docs/reviews/context-anatomy-2026-10-31/exclusion-provenance.log b/docs/reviews/context-anatomy-2026-10-31/exclusion-provenance.log
+new file mode 100644
+index 00000000..fcff1ad4
+--- /dev/null
++++ b/docs/reviews/context-anatomy-2026-10-31/exclusion-provenance.log
+@@ -0,0 +1,22 @@
++Claude Code 2.1.310 installed native binary; embedded settings docs and memory loader, read 2026-10-31.
++
++claudeMdExcludes:()=>C(o()).optional().describe('Glob patterns or absolute paths of CLAUDE.md files to exclude from loading. Patterns are matched against absolute file paths using picomatch. Only applies to User, Project, and Local memory types (Managed/policy files cannot be excluded). Examples: "/home/user/monorepo/CLAUDE.md", "**/code/CLAUDE.md", "**/some-dir/.claude/rules/**"'),pluginTrustMessage:()=>o().optional().describe('Custom message to append to the plugin trust warning shown before installation. Only read from policy settings (managed-settings.json / MDM). Useful for enterprise administrator
++
++function K4t(){let e=mt().claudeMdExcludes;if(!e||e.length===0)return()=>!1;let n=gKo(ie(),e).filter((s)=>s.length>0);if(n.length===0)return()=>!1;let r=U4t.default(n,{dot:!0});return(s,h)=>(h==="User"||h==="Project"||h==="Local")&&r(s.replaceAll("\\","/"))}function V4t(){let e;return(n,r)=>(e??=K4t())(n,r)}function Y4t(e,n,r){if(n!=="User"&&n!=="Project"&&n!=="Local")return!1;return(r??K4t())(e,n)}function hYe(e,n=V4t()){let r=new Map;for(let y of e)r.set
++
++function X4t(e,n,r,s,h){let y=ru(e);if(r.has(y)||s>=JMr)return;if(Y4t(e,n,h))return;if(vN(e))return;return y}async function E2(e,n,r,s,h=0,y,b,w,H){let q=X4t(e,n,r,h,w);if(q===void 0)return[];let K=s&&(n!=="User"||J4t()),Q=Po(ie()
++
++Ancestor walk around project rules:
++0,localFile:Ge&&!be(vo,"Local")?vo:void 0}}),dt=ie(),bt=J(),gt=!bt&&uYe(dt,we),At=Me!==null&&h===void 0&&uYe(dt,Me.configHome),Gt=kt.findLast(({projectFiles:ro,rulesDir:Do,localFile:ho})=>ro.length>0||Do!==void 0||ho!==void 0)?.dir,zt=h===void 0&&Gt!==void 0&&uYe(dt,Gt),Jt=RKo(dt,[...gt?[{base:we,path:ve},{base:we,path:Ce}]:[],...At?[...be(Me.claudeMd,"User")?[]:[{base:Me.configHome,path:Me.claudeMd}],{base:Me.configHome,path:Me.rulesDir}]:[],...zt?kt.flatMap(({dir:ro,projectFiles:Do,rulesDir:ho,localFile:vo})=>[...Do,ho,vo].filter((Ho)=>Ho!==void 0).map((Ho)=>({base:ro,path:Ho}))):[]]),Yt=bt?new Set([...Jt,ve,Ce]):Jt,fn=T7(e),{held:Vn}=fn,sn=async(ro,Do,ho)=>Yt.has(ro)?$4t(ro,Do,K,be):E2(ro,Do,K,Se,0,void 0,void 0,be,ho);q.push(...await sn(ve,"Managed"));let pn=Lsr();if(pn)q.push({path:SYo,type:"Managed",content:pn,globs:[],contentDiffersFromDisk:!0,rawContent:pn});let jn=fe("policySettings")?.claudeMd;if(jn)q.push({path:j4t,type:"Managed",content:jn,globs:[],contentDiffersFromDisk:!0,rawContent:jn});if(!Yt.has(Ce))q.push(...await qge({rulesDir:Ce,type:"Managed",processedPaths:K,includeExternal:Se,conditionalRule:!1,storageV5:h,excludeMatcher:be}));if(Me!==null){let{claudeMd:ro,rulesDir:Do}=Me;if(q.push(...Yt.has(ro)?$4t(ro,"User",K,be):await E2(ro,"User",K,!0,0,void 0,h!==void 0?{backend:h,key:je.state("user-memory")}:void 0,be)),!Yt.has(Do))q.push(...await qge({rulesDir:Do,type:"User",processedPaths:K,includeExternal:!0,conditionalRule:!1,storageV5:h,excludeMatcher:be}))}let Gn=We&&zt,mo=[];for(let{dir:ro,project:Do,projectFiles:ho,rulesDir:vo,localFile:Ho}of kt){if(Do&&Gn&&!n.hasLoggedInitialLoad)mo.push(TKo(ro));let Rr=ro===Je?Vn?.within:Vn?.above(ro);for(let Oo of ho)q.push(...await sn(Oo,"Project",Rr));if(vo!==void 0&&!Yt.has(vo))q.push(...await qge({rulesDir:vo,type:"Project",processedPaths:K,includeExternal:Se,conditionalRule:!1,storageV5:h,excludeMatcher:be,held:Rr}));if(Ho!==void 0)q.push(...await sn(Ho,"Local",Rr))}let _o=P_e.peek(e)?
++
++Conclusion: User setting sources gate user memory, not the Project/Local walk through ancestor folders. claudeMdExcludes filters all three types, including rules. Managed/policy memory cannot be excluded. No model session was started for this inspection.
++
++Public docs corroboration, fetched 2026-10-31 from https://code.claude.com/docs/en/memory.md:
++- "CLAUDE.md and CLAUDE.local.md files in the directory hierarchy above the working directory are loaded at launch."
++- "The claudeMdExcludes setting lets you skip specific files by path or glob pattern."
++- "Patterns are matched against absolute file paths using glob syntax."
++- "You can configure claudeMdExcludes at any settings layer: user, project, local, or managed policy. Arrays merge across layers."
++- The example excludes a parent rules directory with /home/user/monorepo/other-team/.claude/rules/**.
++- Either the discovered path or the symlink target may match an exclusion since v2.1.239.
++
++Help check: claude --version reported 2.1.310. claude --help lists --settings, --setting-sources and --strict-mcp-config. --bare disables CLAUDE.md discovery and OAuth/keychain reads, so it is not the selected solution. --safe-mode also removes the tree's instructions, so it is not selected. The existing claude-help.log records this installed help surface.
+diff --git a/docs/reviews/context-anatomy-2026-10-31/full-suite-build-2-final.log b/docs/reviews/context-anatomy-2026-10-31/full-suite-build-2-final.log
+new file mode 100644
+index 00000000..c353ad44
+--- /dev/null
++++ b/docs/reviews/context-anatomy-2026-10-31/full-suite-build-2-final.log
+@@ -0,0 +1,257 @@
++
++> nana-pi@0.5.0 test:locked
++> node scripts/test-locked.mjs
++
++
++> nana-pi@0.5.0 test
++> node scripts/test.mjs --jobs=4
++
++PASS  packages/nana-knowledge/tests/ledger-parse.test.mjs             21 pass, 1 skip  0.1s
++PASS  packages/nana-knowledge/tests/render.test.mjs                   69 pass  0.1s
++PASS  packages/nana-knowledge/tests/incremental-build.test.mjs        30 pass  0.3s
++PASS  packages/nana-knowledge/tests/tokenize.test.mjs                 18 pass  0.1s
++PASS  packages/nana-knowledge/tests/discovery.test.mjs                37 pass  0.5s
++PASS  packages/nana-knowledge/tests/unreadable-root.test.mjs          7 pass  0.6s
++PASS  packages/nana-pack/tests/adoption-producer.test.mjs             62 pass  0.5s
++PASS  packages/nana-pack/tests/agent-dir-config.test.mjs              100 pass  1.1s
++PASS  packages/nana-knowledge/tests/recover.test.mjs                  11 pass  3.1s
++PASS  packages/nana-pack/tests/agent-dir-var-spellings.test.mjs       60 pass  0.6s
++PASS  packages/nana-pack/tests/ask-shape.test.mjs                     4 pass  0.0s
++PASS  packages/nana-pack/tests/blast-radius.test.mjs                  8 pass  1.7s
++PASS  packages/nana-knowledge/tests/sources-file.test.mjs             10 pass  6.2s
++PASS  packages/nana-pack/tests/brief-check.test.mjs                   4 pass  2.9s
++PASS  packages/nana-pack/tests/agent-dir-parity.test.mjs              56 pass  9.7s
++PASS  packages/nana-pack/tests/build-report.test.mjs                  5 pass  4.9s
++PASS  packages/nana-pack/tests/ci-workflow.test.mjs                   25 pass  0.1s
++PASS  packages/nana-pack/tests/ci-records.test.mjs                    6 pass  5.5s
++PASS  packages/nana-pack/tests/code-map-launch.test.mjs               12 pass  6.4s
++FAIL  packages/nana-pack/tests/agent-dir-hostile.test.mjs             27 pass, 1 fail  24.9s  — exit 1
++      | FAIL C: deleted-cwd handlers return promptly with 50,000 temporary siblings 10017ms
++PASS  packages/nana-pack/tests/code-search.test.mjs                   9 pass  1.0s
++PASS  packages/nana-pack/tests/code-map.test.mjs                      48 pass  4.9s
++PASS  packages/nana-pack/tests/config-display-text.test.mjs           38 pass  0.1s
++PASS  packages/nana-pack/tests/config-gate-fallback.test.mjs          42 pass  1.4s
++PASS  packages/nana-pack/tests/config-handlers-malformed.test.mjs     99 pass  0.7s
++PASS  packages/nana-pack/tests/config-normalize.test.mjs              23 pass  0.9s
++PASS  packages/nana-pack/tests/build-records.test.mjs                 7 pass  27.6s
++PASS  packages/nana-pack/tests/claude-review.test.mjs                 10 pass, 1 skip  21.3s
++PASS  packages/nana-pack/tests/config-trust.test.mjs                  27 pass  0.9s
++PASS  packages/nana-pack/tests/display-surfaces.test.mjs              181 pass  0.4s
++PASS  packages/nana-pack/tests/first-look.test.mjs                    8 pass  0.2s
++PASS  packages/nana-pack/tests/frontier-golden.test.mjs               1 pass  0.8s
++PASS  packages/nana-pack/tests/frontier-summary.test.mjs              8 pass  1.2s
++PASS  packages/nana-pack/tests/frontier.test.mjs                      53 pass  2.4s
++PASS  packages/nana-pack/tests/gate-config-robustness.test.mjs        4 pass  0.2s
++PASS  packages/nana-pack/tests/config-project-gate-fallback.test.mjs  28 pass  12.4s
++PASS  packages/nana-pack/tests/gate-policy-paths.test.mjs             93 pass  1.2s
++PASS  packages/nana-pack/tests/gate-rm-inside.test.mjs                11 pass  2.2s
++PASS  packages/nana-pack/tests/gate-rm-outside.test.mjs               14 pass, 3 skip  0.5s
++PASS  packages/nana-pack/tests/gate-self-protection.test.mjs          101 pass  0.2s
++PASS  packages/nana-pack/tests/gate-status.test.mjs                   23 pass  0.2s
++PASS  packages/nana-pack/tests/gate-survives-mutation.test.mjs        38 pass  0.5s
++PASS  packages/nana-pack/tests/handoff-artifact.test.mjs              9 pass  0.1s
++PASS  packages/nana-pack/tests/handoff-asks.test.mjs                  5 pass  0.1s
++PASS  packages/nana-pack/tests/gate-corpus.test.mjs                   227 pass  10.7s
++PASS  packages/nana-pack/tests/handoff-staleness.test.mjs             78 pass  0.3s
++PASS  packages/nana-pack/tests/handoff-store.test.mjs                 54 pass  0.3s
++PASS  packages/nana-pack/tests/handoff-symlink.test.mjs               15 pass  0.2s
++PASS  packages/nana-pack/tests/handoff-trust.test.mjs                 53 pass  0.1s
++PASS  packages/nana-pack/tests/handoff-issues.test.mjs                12 pass  3.9s
++PASS  packages/nana-pack/tests/hive-assets.test.mjs                   5 pass  0.1s
++PASS  packages/nana-pack/tests/handoff-writer-role.test.mjs           9 pass  2.0s
++PASS  packages/nana-pack/tests/hive-page.test.mjs                     10 pass  8.0s
++PASS  packages/nana-pack/tests/context-anatomy.test.mjs               10 pass  40.4s
++PASS  packages/nana-pack/tests/identity-scan.test.mjs                 8 pass  20.0s
++PASS  packages/nana-pack/tests/issue-watch.test.mjs                   26 pass  3.7s
++PASS  packages/nana-pack/tests/component-audit.test.mjs               11 pass  59.0s
++PASS  packages/nana-pack/tests/known-bugs.test.mjs                    4 pass  0.1s
++PASS  packages/nana-pack/tests/keep-movement.test.mjs                 8 pass  7.2s
++PASS  packages/nana-pack/tests/immutable-review.test.mjs              22 pass  21.4s
++PASS  packages/nana-pack/tests/land-ci-records.test.mjs               7 pass  15.6s
++PASS  packages/nana-pack/tests/lane-class.test.mjs                    12 pass  2.6s
++PASS  packages/nana-pack/tests/lane-watcher.test.mjs                  1 pass  0.0s
++PASS  packages/nana-pack/tests/lane-write-guard.test.mjs              16 pass, 2 skip  0.1s
++PASS  packages/nana-pack/tests/lifecycle-journal.test.mjs             6 pass  0.1s
++PASS  packages/nana-pack/tests/lifecycle-reload.test.mjs              12 pass  0.1s
++PASS  packages/nana-pack/tests/line-endings.test.mjs                  1 pass  2.9s
++PASS  packages/nana-pack/tests/linked-launch.test.mjs                 5 pass  1.1s
++PASS  packages/nana-pack/tests/main-ci.test.mjs                       1 pass  0.1s
++PASS  packages/nana-pack/tests/mutation-runner-takeover.test.mjs      3 pass  1.0s
++PASS  packages/nana-pack/tests/land-records.test.mjs                  7 pass  20.2s
++PASS  packages/nana-pack/tests/nana-roster-set.test.mjs               8 pass  1.5s
++PASS  packages/nana-pack/tests/nana-roster.test.mjs                   19 pass  0.5s
++PASS  packages/nana-pack/tests/notify-dispatch.test.mjs               5 pass  0.1s
++PASS  packages/nana-pack/tests/notify-fallback.test.mjs               28 pass  9.3s
++PASS  packages/nana-pack/tests/hive-city.test.mjs                     19 pass  73.6s
++PASS  packages/nana-pack/tests/objective-injection.test.mjs           69 pass  0.1s
++PASS  packages/nana-pack/tests/outside-reader.test.mjs                7 pass  0.2s
++PASS  packages/nana-pack/tests/pack-config-utf16.test.mjs             5 pass, 1 skip  1.3s
++PASS  packages/nana-pack/tests/pages-workflow.test.mjs                4 pass  0.0s
++PASS  packages/nana-pack/tests/objective-golden.test.mjs              1280 pass  38.3s
++PASS  packages/nana-pack/tests/pi-install.test.mjs                    7 pass  0.5s
++PASS  packages/nana-pack/tests/pipe-guard-pwsh-oracle.test.mjs        38 pass, 2 skip  0.0s
++PASS  packages/nana-pack/tests/pipe-guard.test.mjs                    230 pass  0.3s
++PASS  packages/nana-pack/tests/planner-prompt.test.mjs                11 pass  0.0s
++PASS  packages/nana-pack/tests/post-edit-default-timeout.test.mjs     2 pass  0.2s
++PASS  packages/nana-pack/tests/post-edit-file-queue.test.mjs          5 pass  2.5s
++PASS  packages/nana-pack/tests/path-spelling.test.mjs                 11 pass  43.0s
++PASS  packages/nana-pack/tests/post-edit-status.test.mjs              32 pass, 1 skip  2.0s
++PASS  packages/nana-pack/tests/post-edit-values-named.test.mjs        6 pass  0.5s
++PASS  packages/nana-pack/tests/process-tree.test.mjs                  5 pass, 1 skip  0.2s
++PASS  packages/nana-pack/tests/product-detail.test.mjs                4 pass  1.9s
++PASS  packages/nana-pack/tests/mutation-runner.test.mjs               42 pass  67.0s
++PASS  packages/nana-pack/tests/post-edit-hardening.test.mjs           23 pass, 2 skip  12.1s
++PASS  packages/nana-pack/tests/readme-check.test.mjs                  11 pass  0.3s
++PASS  packages/nana-pack/tests/real-path.test.mjs                     2 pass  0.0s
++PASS  packages/nana-pack/tests/release-status.test.mjs                7 pass  2.8s
++PASS  packages/nana-pack/tests/product-overview.test.mjs              15 pass  5.5s
++PASS  packages/nana-pack/tests/rename-retry.test.mjs                  2 pass  0.1s
++PASS  packages/nana-pack/tests/requirement-rows.test.mjs              5 pass  0.6s
++PASS  packages/nana-pack/tests/requirements-cap-kinds.test.mjs        9 pass  0.7s
++PASS  packages/nana-pack/tests/requirements-deliverables.test.mjs     21 pass  0.7s
++PASS  packages/nana-pack/tests/requirements-moved.test.mjs            10 pass  0.5s
++PASS  packages/nana-pack/tests/land.test.mjs                          66 pass  112.5s
++PASS  packages/nana-pack/tests/requirements-regroup.test.mjs          63 pass  30.1s
++PASS  packages/nana-pack/tests/requirements-trace.test.mjs            61 pass  5.6s
++PASS  packages/nana-pack/tests/requirements-tree.test.mjs             98 pass  2.8s
++PASS  packages/nana-pack/tests/review-launch.test.mjs                 7 pass, 2 skip  1.3s
++PASS  packages/nana-pack/tests/review-movement.test.mjs               2 pass  0.0s
++PASS  packages/nana-pack/tests/review-round.test.mjs                  33 pass  0.0s
++PASS  packages/nana-pack/tests/requirements-unclaimed.test.mjs        6 pass  2.9s
++PASS  packages/nana-pack/tests/review-standard.test.mjs               7 pass  1.5s
++PASS  packages/nana-pack/tests/requirements-lift.test.mjs             65 pass  44.1s
++PASS  packages/nana-pack/tests/roster-notice.test.mjs                 16 pass  0.3s
++PASS  packages/nana-pack/tests/rulings.test.mjs                       21 pass  0.1s
++PASS  packages/nana-pack/tests/review-timeline.test.mjs               12 pass  8.1s
++PASS  packages/nana-pack/tests/product-report.test.mjs                97 pass  67.4s
++PASS  packages/nana-pack/tests/skill-claims.test.mjs                  30 pass  0.1s
++PASS  packages/nana-pack/tests/runtime-land.test.mjs                  11 pass  17.7s
++PASS  packages/nana-pack/tests/runtime-map.test.mjs                   15 pass  22.4s
++PASS  packages/nana-pack/tests/template-release.test.mjs              5 pass  3.6s
++PASS  packages/nana-pack/tests/suite-records.test.mjs                 9 pass  13.7s
++PASS  packages/nana-pack/tests/template-acceptance.test.mjs           12 pass  14.3s
++PASS  packages/nana-pack/tests/review-test-waits.test.mjs             5 pass  53.0s
++PASS  packages/nana-pack/tests/test-runner-parallel.test.mjs          11 pass  32.7s
++PASS  packages/nana-pack/tests/ts-syntax-check.test.mjs               6 pass  1.9s
++PASS  packages/nana-pack/tests/visual-reader.test.mjs                 5 pass  0.1s
++PASS  packages/nana-pack/tests/test-runner.test.mjs                   52 pass  30.2s
++PASS  packages/nana-pack/tests/watchdog-cpu.test.mjs                  4 pass, 1 skip  15.9s
++PASS  packages/nana-pack/tests/win-command.test.mjs                   47 pass, 1 skip  0.0s
++PASS  packages/nana-pack/tests/win32-launch.test.mjs                  5 pass, 8 skip  0.1s
++PASS  packages/nana-pack/tests/windows-skip-lines.test.mjs            8 pass  0.0s
++PASS  packages/nana-pack/tests/watchdog-exit.test.mjs                 6 pass  16.5s
++PASS  packages/nana-pack/tests/templates-render.test.mjs              173 pass  83.2s
++PASS  packages/nana-pack/tests/writing-check.test.mjs                 47 pass  0.5s
++PASS  packages/nana-pack/tests/writing-injection.test.mjs             30 pass  1.5s
++PASS  packages/nana-pack/tests/writing-trial-extractor.test.mjs       15 pass  0.1s
++PASS  packages/nana-setup/tests/agent-dir-consumers.test.mjs          13 pass  0.7s
++PASS  packages/nana-pack/tests/worker-claude.test.mjs                 21 pass, 2 skip  31.2s
++PASS  packages/nana-setup/tests/checkout-converge.test.mjs            6 pass  3.1s
++PASS  packages/nana-setup/tests/claude-config-dir.test.mjs            7 pass  2.2s
++PASS  packages/nana-setup/tests/checkout-spelling.test.mjs            6 pass  5.8s
++PASS  packages/nana-setup/tests/copy-record.test.mjs                  8 pass  2.3s
++PASS  packages/nana-pack/tests/worker-lane.test.mjs                   67 pass  31.1s
++PASS  packages/nana-setup/tests/doctor-fix-line.test.mjs              15 pass  4.1s
++PASS  packages/nana-setup/tests/doctor-knowledge.test.mjs             5 pass  0.7s
++PASS  packages/nana-setup/tests/doctor-memory-links.test.mjs          12 pass  1.8s
++PASS  packages/nana-setup/tests/desk-service.test.mjs                 46 pass  8.9s
++PASS  packages/nana-setup/tests/doctor-package-source.test.mjs        10 pass  1.8s
++PASS  packages/nana-setup/tests/doctor-pi-dependencies.test.mjs       3 pass  1.8s
++PASS  packages/nana-setup/tests/doctor-quiet.test.mjs                 7 pass  1.4s
++PASS  packages/nana-setup/tests/doctor-release.test.mjs               2 pass  1.1s
++PASS  packages/nana-setup/tests/doctor-trust.test.mjs                 1 pass  0.4s
++PASS  packages/nana-setup/tests/entry-guidance.test.mjs               17 pass  0.3s
++PASS  packages/nana-setup/tests/fresh-machine.test.mjs                9 pass  0.1s
++PASS  packages/nana-setup/tests/doctor-detail.test.mjs                72 pass  13.8s
++PASS  packages/nana-setup/tests/fsops.test.mjs                        17 pass  0.0s
++PASS  packages/nana-setup/tests/hook-producers.test.mjs               13 pass  0.1s
++PASS  packages/nana-setup/tests/frontier-hook.test.mjs                1 pass  1.8s
++SKIP  packages/nana-setup/tests/hooks-win32-exec.test.mjs             runs only on the Windows leg (process.platform !== "win32")
++PASS  packages/nana-setup/tests/doctor-runtime.test.mjs               21 pass  3.3s
++PASS  packages/nana-setup/tests/hooks-closed-output.test.mjs          7 pass  1.1s
++PASS  packages/nana-setup/tests/install-overlap.test.mjs              4 pass  0.2s
++PASS  packages/nana-setup/tests/install-check.test.mjs                142 pass  1.8s
++PASS  packages/nana-setup/tests/objective-path-shapes.test.mjs        5 pass, 1 skip  5.3s
++PASS  packages/nana-setup/tests/paths.test.mjs                        5 pass  0.0s
++PASS  packages/nana-setup/tests/pi-install-pin.test.mjs               10 pass  0.1s
++PASS  packages/nana-setup/tests/install.test.mjs                      110 pass  9.6s
++PASS  packages/nana-setup/tests/linked-claude-folder.test.mjs         10 pass  10.2s
++PASS  packages/nana-setup/tests/project-dismiss.test.mjs              14 pass  0.5s
++PASS  packages/nana-setup/tests/project-key.test.mjs                  13 pass, 1 skip  0.0s
++PASS  packages/nana-setup/tests/project-odd-seeds.test.mjs            8 pass  3.7s
++PASS  packages/nana-setup/tests/pi-registration.test.mjs              72 pass, 3 skip  5.0s
++PASS  packages/nana-setup/tests/project-working-region.test.mjs       28 pass  0.2s
++PASS  packages/nana-setup/tests/project-stale.test.mjs                11 pass  4.7s
++PASS  packages/nana-setup/tests/readme-rehearsal.test.mjs             8 pass  0.1s
++PASS  packages/nana-setup/tests/realpath-fallback.test.mjs            3 pass  3.6s
++PASS  packages/nana-setup/tests/relative-agent-dir.test.mjs           31 pass  2.0s
++PASS  packages/nana-pack/tests/templates-update.test.mjs              34 pass  129.7s
++PASS  packages/nana-setup/tests/restore.test.mjs                      15 pass  1.7s
++PASS  packages/nana-setup/tests/roster-notice-hook.test.mjs           4 pass  0.6s
++PASS  packages/nana-setup/tests/retired-artifacts.test.mjs            47 pass  3.8s
++PASS  packages/nana-setup/tests/seat-rule.test.mjs                    17 pass  0.0s
++PASS  packages/nana-setup/tests/rulings-install.test.mjs              12 pass  3.6s
++PASS  packages/nana-setup/tests/settings-lock.test.mjs                6 pass, 2 skip  3.6s
++PASS  packages/nana-setup/tests/shared-link-state.test.mjs            7 pass  0.0s
++PASS  packages/nana-setup/tests/shared-memory-budget.test.mjs         7 pass  0.4s
++PASS  packages/nana-setup/tests/shared-memory-hook.test.mjs           43 pass  0.9s
++PASS  packages/nana-setup/tests/shared-memory-input.test.mjs          3 pass  0.1s
++PASS  packages/nana-setup/tests/settings-merge.test.mjs               221 pass  5.1s
++PASS  packages/nana-setup/tests/skills-and-standards.test.mjs         88 pass  7.3s
++PASS  packages/nana-setup/tests/project.test.mjs                      124 pass  33.0s
++PASS  packages/nana-setup/tests/state-manifest.test.mjs               21 pass  1.0s
++PASS  packages/nana-setup/tests/stale-copies.test.mjs                 14 pass  7.3s
++PASS  packages/nana-setup/tests/trust.test.mjs                        13 pass  1.2s
++PASS  packages/nana-setup/tests/uninstall.test.mjs                    31 pass  2.1s
++PASS  packages/nana-setup/tests/win-shims.test.mjs                    2 pass, 6 skip  0.4s
++PASS  packages/nana-setup/tests/verifier-pipe.test.mjs                31 pass  2.8s
++PASS  packages/nana-setup/tests/win32-hook-repair.test.mjs            14 pass  2.8s
++PASS  packages/nana-setup/tests/writing-rule.test.mjs                 4 pass  0.0s
++PASS  packages/nana-stage/tests/blocks.test.mjs                       116 pass  0.1s
++PASS  packages/nana-setup/tests/win32-degrade.test.mjs                88 pass  6.8s
++PASS  apps/desk/test/app-listener.test.mjs                            76 pass  6.5s
++PASS  apps/desk/test/changes-endpoint.test.mjs                        88 pass  2.8s
++PASS  apps/desk/test/buffer-caps.test.mjs                             30 pass  8.6s
++PASS  apps/desk/test/host-rule.test.mjs                               30 pass  1.3s
++PASS  apps/desk/test/knowledge-home-isolation.test.mjs                1 pass  0.1s
++PASS  apps/desk/test/live-feel.test.mjs                               64 pass  0.0s
++PASS  apps/desk/test/crash-paths.test.mjs                             42 pass  3.6s
++PASS  apps/desk/test/origin-rule.test.mjs                             11 pass  0.6s
++PASS  apps/desk/test/pi-087-entries.test.mjs                          11 pass  1.0s
++PASS  apps/desk/test/pi-rpc-contract.test.mjs                         10 pass  0.4s
++PASS  apps/desk/test/pi-resolution.test.mjs                           43 pass  1.2s
++PASS  apps/desk/test/pi-session-parity.test.mjs                       42 pass  1.0s
++PASS  packages/nana-setup/tests/pi-launch-limits.test.mjs             22 pass, 2 skip  66.5s
++PASS  apps/desk/test/spawn-and-persist.test.mjs                       122 pass  2.6s
++PASS  packages/nana-setup/tests/stale-copies-slow.test.mjs            2 pass  38.1s
++PASS  apps/desk/test/usage-line.test.mjs                              6 pass  3.2s
++PASS  apps/bench/test/agentdir.test.mjs                               26 pass  0.0s
++PASS  apps/bench/test/aggregate.test.mjs                              62 pass  0.0s
++PASS  apps/bench/test/argv.test.mjs                                   32 pass, 1 skip  0.0s
++PASS  apps/bench/test/catch-ledger.test.mjs                           78 pass  1.5s
++PASS  apps/desk/test/teardown-invariants.test.mjs                     18 pass  6.3s
++PASS  apps/bench/test/checkers.test.mjs                               92 pass  3.6s
++PASS  apps/bench/test/evaluator-hardening.test.mjs                    68 pass  2.4s
++PASS  apps/bench/test/nested.test.mjs                                 59 pass  0.0s
++PASS  apps/bench/test/ops.test.mjs                                    48 pass  0.3s
++PASS  apps/bench/test/integration.test.mjs                            48 pass  2.1s
++PASS  apps/bench/test/plan.test.mjs                                   57 pass  0.1s
++SKIP  apps/bench/test/study-tasks.test.mjs                            needs apps/bench/.ext/pi-web-access (not present)
++PASS  apps/bench/test/timeout.test.mjs                                12 pass  1.6s
++PASS  apps/bench/test/usage.test.mjs                                  90 pass  0.0s
++PASS  apps/desk/test/stage-key-persistence.test.mjs                   82 pass  14.2s
++PASS  apps/bench/test/orchestration-paths.test.mjs                    94 pass  7.4s
++PASS  apps/desk/test/prompt-detach.test.mjs                           24 pass  19.9s
++PASS  packages/nana-knowledge/tests/extension.test.mjs                38 pass  3.6s
++PASS  packages/nana-knowledge/tests/hook.test.mjs                     98 pass  4.9s
++PASS  packages/nana-pack/tests/adoption-reader.test.mjs               56 pass  2.1s
++PASS  packages/nana-pack/tests/bounded-read.test.mjs                  4 pass  0.1s
++PASS  packages/nana-pack/tests/post-edit-utf8.test.mjs                4 pass  0.3s
++PASS  packages/nana-pack/tests/review-ledger.test.mjs                 171 pass  147.2s
++PASS  packages/nana-pack/tests/test-locked.test.mjs                   17 pass  5.1s
++PASS  packages/nana-setup/tests/hook-deadlines.test.mjs               7 pass  34.3s
++
++243 files: 240 PASS, 1 FAIL, 2 SKIP, 0 WARN · checks: 8774 pass, 1 fail, 44 skip · 650.2s
++failed: packages/nana-pack/tests/agent-dir-hostile.test.mjs
++suite record: baseline e5db630e age 12h coverage yes wall 615.4s -> 650.2s; slower: packages/nana-pack/tests/agent-dir-hostile.test.mjs +16.3s x2.9, packages/nana-pack/tests/build-records.test.mjs +14s x2.03, packages/nana-pack/tests/claude-review.test.mjs +10.3s x1.94
++suite record: 240 PASS, 1 FAIL; failed: packages/nana-pack/tests/agent-dir-hostile.test.mjs [new; exit 1]; passed only without coverage: none; this lane: 6 full runs, 63.6 min
+diff --git a/docs/reviews/context-anatomy-2026-10-31/full-suite-build-2-green.log b/docs/reviews/context-anatomy-2026-10-31/full-suite-build-2-green.log
+new file mode 100644
+index 00000000..cf2fcc0e
+--- /dev/null
++++ b/docs/reviews/context-anatomy-2026-10-31/full-suite-build-2-green.log
+@@ -0,0 +1,4 @@
++
++> nana-pi@0.5.0 test:locked
++> node scripts/test-locked.mjs
++
+diff --git a/docs/reviews/context-anatomy-2026-10-31/full-suite-build-2-pass.log b/docs/reviews/context-anatomy-2026-10-31/full-suite-build-2-pass.log
+new file mode 100644
+index 00000000..552cca5d
+--- /dev/null
++++ b/docs/reviews/context-anatomy-2026-10-31/full-suite-build-2-pass.log
+@@ -0,0 +1,255 @@
++
++> nana-pi@0.5.0 test:locked
++> node scripts/test-locked.mjs
++
++
++> nana-pi@0.5.0 test
++> node scripts/test.mjs --jobs=4
++
++PASS  packages/nana-knowledge/tests/ledger-parse.test.mjs             21 pass, 1 skip  0.1s
++PASS  packages/nana-knowledge/tests/incremental-build.test.mjs        30 pass  0.1s
++PASS  packages/nana-knowledge/tests/render.test.mjs                   69 pass  0.1s
++PASS  packages/nana-knowledge/tests/tokenize.test.mjs                 18 pass  0.1s
++PASS  packages/nana-knowledge/tests/discovery.test.mjs                37 pass  0.3s
++PASS  packages/nana-knowledge/tests/unreadable-root.test.mjs          7 pass  0.3s
++PASS  packages/nana-pack/tests/adoption-producer.test.mjs             62 pass  0.3s
++PASS  packages/nana-pack/tests/agent-dir-config.test.mjs              100 pass  0.3s
++PASS  packages/nana-knowledge/tests/recover.test.mjs                  11 pass  1.7s
++PASS  packages/nana-pack/tests/agent-dir-var-spel

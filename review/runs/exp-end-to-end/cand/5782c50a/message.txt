@@ -1,0 +1,21 @@
+5782c50a56fefefdb57b72d02b19be22468a33a0
+Mon Oct 19 11:39:55 2026 -0400
+parallel-runner: close the seat's three build-2 gaps (M15, M17, pipe truncation)
+
+M17 (pool keeps a finished file's temp root) and M15 (WARN/failed: print in
+completion order, not collection order) survived the seat's wrong-code pairs
+because nothing forced either case; strengthen R-1471's fixture (an earlier
+failing file now outlasts two later ones) and add a leftover-temp-root check
+on its parallel run.
+
+The independent review's finding: scripts/test.mjs called process.exit()
+right after its last stdout write, which can drop that write entirely on a
+real pipe (probed: a 2 MB console.log before process.exit() delivered zero
+bytes to a reader that attached after the child exited). Set exitCode and
+let the event loop drain instead, and add a check that spawns the runner
+directly and leaves its pipes unread for a while, reproducing the race that
+spawnSync's own synchronous drain never hits.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_017csAddct6odxmmjefavpCV
+

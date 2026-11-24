@@ -1,0 +1,777 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 70e5cd90..46c310da 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -843,13 +843,13 @@ Reads: A-061 · packages/nana-pack/bin/pi-worker.mjs
+ | R-3895 | The shared land checklist and AGENTS marker region shall match byte-for-byte without a pre-review notes step while retaining the ban on writing after land. | implemented | `packages/nana-pack/tests/templates-render.test.mjs::M2: shared land guidance drops pre-review notes and keeps the post-land writing ban` |
+ | R-3896 | HANDOFF, its seed, AGENTS and the builder Scope shall omit the narrative-in-sessions sentence and session-archives restriction respectively. | violated | Builder scope forbids live HANDOFF edits; its narrative sentence remains. Authorized surfaces pass `packages/nana-pack/tests/templates-render.test.mjs::M3: authorized narrative and session-archive references are removed`. |
+ | R-3897 | The builder preamble shall prescribe tracked deletion, shared tmpDir use, test-runner checks after test-file changes and a test search for removed or renamed text. | implemented | `packages/nana-pack/tests/worker-lane.test.mjs::M4: tracked deletion uses git rm`; `packages/nana-pack/tests/worker-lane.test.mjs::M4: test temp folders use shared tmpDir without mkdtemp`; `packages/nana-pack/tests/worker-lane.test.mjs::M4: test file changes run the test-runner checks`; `packages/nana-pack/tests/worker-lane.test.mjs::M4: removed and renamed text gets a test search before reporting` |
+-| R-3898 | The seat guide shall carry one brief checklist naming ID ranges, tracked precedent, removal authority, whole-part commits, exported CI logs, committed review briefs and hot-file serialization. | planned | |
++| R-3898 | The seat guide shall carry one brief checklist naming ID ranges, tracked precedent, removal authority, whole-part commits, exported CI logs, committed review briefs and hot-file serialization. | implemented | `packages/nana-setup/tests/seat-rule.test.mjs::M5: one brief checklist names the seven build lessons` |
+ | R-3899 | The shared pattern, AGENTS, installed Claude rulings, pi-injected rulings and both rendered language templates shall omit pre-review notes instructions while retaining the post-land writing ban. | implemented | `packages/nana-setup/tests/rulings-install.test.mjs::M6: installed Claude and pi-injected rulings drop notes before review and retain the post-land ban`; `packages/nana-pack/tests/templates-render.test.mjs::${language}: M6 rendered working region equals the shared bytes without a notes step`; R-3895 covers shared/AGENTS equality. |
+-| R-3900 | The seat guide inventory shall replace exactly two ask bullets with one brief checklist and keep the parallel-build guidance anchored between retained rules. | planned | |
+-| R-3901 | The builder preamble and seat brief checklist shall allow only brief-named known-bug line removals and forbid every other known-bugs edit. | planned | |
+-| R-3902 | The seat guide's red-main guidance shall name nana-land with --fixes-red beside --post. | planned | |
++| R-3900 | The seat guide inventory shall replace exactly two ask bullets with one brief checklist and keep the parallel-build guidance anchored between retained rules. | implemented | `packages/nana-setup/tests/seat-rule.test.mjs::seat guide holds only retained rules and the brief checklist`; `packages/nana-setup/tests/seat-rule.test.mjs::pi seat guide explains parallel builds and the shared working pattern names both guide loaders` |
++| R-3901 | The builder preamble and seat brief checklist shall allow only brief-named known-bug line removals and forbid every other known-bugs edit. | implemented | `packages/nana-setup/tests/seat-rule.test.mjs::M8: brief authority and builder scope agree on named known-bug removals`; R-2510 pins the builder scope. |
++| R-3902 | The seat guide's red-main guidance shall name nana-land with --fixes-red beside --post. | implemented | `packages/nana-setup/tests/seat-rule.test.mjs::M9: red-main guidance names the reviewed fix land path beside post` |
+ | R-3903 | The builder preamble shall forbid suite tests from re-running the suite or whole-repository checkers and reserve those runs for seat checks and their own tests. | implemented | `packages/nana-pack/tests/worker-lane.test.mjs::M10: suite tests do not re-run the suite or whole-repo checkers` |
+-| R-3904 | The seat guide shall require every brief, including small fixes, to name the requirements trace among its seat checks. | planned | |
++| R-3904 | The seat guide shall require every brief, including small fixes, to name the requirements trace among its seat checks. | implemented | `packages/nana-setup/tests/seat-rule.test.mjs::M11: every brief including small fixes names the requirements trace seat check` |
+ | R-3011 | WHEN the planner returns readings instead of a plan, the planner prompt shall put the top questions for each reading in the same message. | implemented | `packages/nana-pack/tests/planner-prompt.test.mjs::R-3011: readings put the top questions for each reading in the same message` |
+ | R-3012 | The seat guide shall direct the seat to post a plan's questions as one `ask` issue before building, labelled `blocking` if any cost is `hard to undo` and `optional` otherwise, with a blocking title ending `(default: go)`. | retired | Removed by rules-lessons; plan questions stay in the plan and report. |
+ | R-3013 | WHILE a plan's questions issue is blocking, the seat guide shall direct the seat to wait for the owner's answer, report `YOUR CALL` and start other lanes; an optional build starts on defaults and differing answers go in the next brief; `None.` posts nothing. | retired | Removed by rules-lessons; builds no longer wait on a plan-question issue. |
+@@ -920,7 +920,7 @@ Reads: A-061 · packages/nana-pack/bin/pi-worker.mjs
+ | R-628 | The canonical builder preamble shall forbid pnpm, npm, and npx install, exec, add, and dlx operations at a worktree root. | implemented | `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble forbids the named package-manager operations at a worktree root` |
+ | R-1110 | The canonical builder preamble shall state the twelve original builder rules. | retired | Replaced 2026-11-01 by R-3436, which preserves the unchanged rules and replaces the local-full-suite and CI-wait instructions. |
+ | R-3436 | The builder preamble shall retain R-1110's unchanged rules, replace its three obsolete lines with touched-tests-before-commit, no builder pushes, and branch/full-SHA/seat-check reporting, and say to run the full suite unless the repository's AGENTS.md says CI covers it, with the lock and exit-code instructions, exactly once. | implemented | `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble carries: wrong code first`, `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble carries: must-meet tests and no other new test, with the seal-test exception`, `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble carries: await every async case`, `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble carries: CRLF and whitespace cases`, `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble carries: IDs from the brief's range`, `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble carries: no suite test runs a seat script`, `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble carries: no unnamed test deleted`, `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble carries: touched tests before each commit`, `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble carries: seat checks before DONE`, `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble carries: long output to a committed file`, `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble carries: no builder push`, `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble carries: branch tip and seat checks in the report`, `packages/nana-pack/tests/worker-lane.test.mjs::R-3436: the preamble runs the full suite unless AGENTS says CI covers it, and contains none of the replaced lines`; FEAT-008, replaces R-1110. |
+-| R-1140 | The seat guide `packages/nana-setup/claude/rules/nana-seat.md` shall state each of its retained rules, the one-reviewer-plus-CI rule and R-3536's role-launch rule exactly once, each as its own bullet, and hold no other bullet, numbered or not: launch in the background and end the turn, one foreground command in pi; first-look after build 1 on any page a person looks at, with its mode flags and one owner question; outside reader after first-look on product-page lanes, its top new finding in the owner report and known-bug lines only for real defects; no reading or judging of partial work and no re-run of checks while a builder or reviewer runs; act on its completion notification or a monitor's failure or stall signal, in that turn; verify once at the end; findings back in the next brief; before the turn ends, name and start the work that waits on nothing else, each lane's own steps staying in order; the full suite run whole, never in parts, no long run split while a full suite runs on the same machine, and a check that fails on a time limit re-run alone before it counts as a failure; no more lanes building than this machine's roster command's lanes line allows and two more in planning, a lane in planning having no build yet and no builder working in it, and a lane counting as building from its first build until it lands or closes; the builder preamble and review standard named, not restated; one brief checklist under R-3898, with no plan-question posting or answer-wait bullets; automatically save quoted owner learning on enabled personal machines to both stores until delivery, show saves for veto and confirm only an explicit owner yes; UI build briefs from the canonical template, with seat picks by default and owner stars replacing them. | implemented | `packages/nana-setup/tests/seat-rule.test.mjs::R-3161: UI brief rule appears once after visual-reader with the canonical path and picking defaults`,  `packages/nana-setup/tests/seat-rule.test.mjs::seat guide holds only its original rules and the role-launch rule`, `packages/nana-setup/tests/seat-rule.test.mjs::seat guide carries: launch in the background and end the turn`, `packages/nana-setup/tests/seat-rule.test.mjs::seat guide carries: no reading or judging partial work mid-run`, `packages/nana-setup/tests/seat-rule.test.mjs::seat guide carries: act on completion or a monitor's failure or stall`, `packages/nana-setup/tests/seat-rule.test.mjs::seat guide carries: verify once at the end`, `packages/nana-setup/tests/seat-rule.test.mjs::seat guide carries: findings back in the next brief`, `packages/nana-setup/tests/seat-rule.test.mjs::seat guide carries: no more lanes building than the roster command's lanes line, two in planning, each slot defined`, `packages/nana-setup/tests/seat-rule.test.mjs::seat guide carries: name and start independent work before the turn ends, lane steps in order`, `packages/nana-setup/tests/seat-rule.test.mjs::seat guide carries: full suite whole, no split beside a full suite, a time-limit failure re-run alone`, `packages/nana-setup/tests/seat-rule.test.mjs::seat guide carries: preamble and review standard named, not restated` |
++| R-1140 | The seat guide `packages/nana-setup/claude/rules/nana-seat.md` shall state each of its retained rules, the one-reviewer-plus-CI rule and R-3536's role-launch rule exactly once, each as its own bullet, and hold no other bullet, numbered or not: launch in the background and end the turn, one foreground command in pi; first-look after build 1 on any page a person looks at, with its mode flags and one owner question; outside reader after first-look on product-page lanes, its top new finding in the owner report and known-bug lines only for real defects; no reading or judging of partial work and no re-run of checks while a builder or reviewer runs; act on its completion notification or a monitor's failure or stall signal, in that turn; verify once at the end; findings back in the next brief; before the turn ends, name and start the work that waits on nothing else, each lane's own steps staying in order; the full suite run whole, never in parts, no long run split while a full suite runs on the same machine, and a check that fails on a time limit re-run alone before it counts as a failure; no more lanes building than this machine's roster command's lanes line allows and two more in planning, a lane in planning having no build yet and no builder working in it, and a lane counting as building from its first build until it lands or closes; the builder preamble and review standard named, not restated; one brief checklist under R-3898, with no plan-question posting or answer-wait bullets; automatically save quoted owner learning on enabled personal machines to both stores until delivery, show saves for veto and confirm only an explicit owner yes; UI build briefs from the canonical template, with seat picks by default and owner stars replacing them. | implemented | `packages/nana-setup/tests/seat-rule.test.mjs::R-3161: UI brief rule appears once after visual-reader with the canonical path and picking defaults`,  `packages/nana-setup/tests/seat-rule.test.mjs::seat guide holds only retained rules and the brief checklist`, `packages/nana-setup/tests/seat-rule.test.mjs::seat guide carries: launch in the background and end the turn`, `packages/nana-setup/tests/seat-rule.test.mjs::seat guide carries: no reading or judging partial work mid-run`, `packages/nana-setup/tests/seat-rule.test.mjs::seat guide carries: act on completion or a monitor's failure or stall`, `packages/nana-setup/tests/seat-rule.test.mjs::seat guide carries: verify once at the end`, `packages/nana-setup/tests/seat-rule.test.mjs::seat guide carries: findings back in the next brief`, `packages/nana-setup/tests/seat-rule.test.mjs::seat guide carries: no more lanes building than the roster command's lanes line, two in planning, each slot defined`, `packages/nana-setup/tests/seat-rule.test.mjs::seat guide carries: name and start independent work before the turn ends, lane steps in order`, `packages/nana-setup/tests/seat-rule.test.mjs::seat guide carries: full suite whole, no split beside a full suite, a time-limit failure re-run alone`, `packages/nana-setup/tests/seat-rule.test.mjs::seat guide carries: preamble and review standard named, not restated` |
+ | R-1141 | The seat guide shall open, before its first bullet, with one sentence that scopes it to the session that launches builders and reviewers and says a session started as a builder or reviewer skips it. | implemented | `packages/nana-setup/tests/seat-rule.test.mjs::seat guide scopes itself to the seat in one sentence before its first bullet` |
+ | R-3020 | WHEN nana-setup install runs, THEN it shall install nana-seat.md in pi's active agent directory as a link to the canonical Claude rule on POSIX or a byte-equal Windows copy, with the manifest-owned path removed by uninstall. | implemented | `packages/nana-setup/tests/rulings-install.test.mjs::install installs the pi seat guide and uninstall removes its manifest-owned link` |
+ | R-3021 | WHEN a pi session starts and NANA_ROLE is not a launcher role, THEN nana-rulings shall include the entire installed seat guide under its fixed heading in the seat-guide prompt section. | implemented | `packages/nana-pack/tests/rulings.test.mjs::pi seat receives the complete installed guide under its fixed heading`, `packages/nana-setup/tests/rulings-install.test.mjs::install-check seat-guide heading matches the injected guide heading` |
+diff --git a/docs/requirements-tree.md b/docs/requirements-tree.md
+index 6c35265a..66d7f774 100644
+--- a/docs/requirements-tree.md
++++ b/docs/requirements-tree.md
+@@ -91,14 +91,14 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+     Reads: A-011
+ - **CAP-02 · Deliver controlled changes**
+   Purpose: Give builders, reviewers and the integration step separate responsibilities and concrete records.
+-  Parent: — · Rows: 412 · IDs: R-139, R-192, R-246, R-249, R-285, R-286, R-588, R-620–R-625, R-628, R-700–R-735, R-831–R-847, R-850–R-855, R-919, R-960–R-963, R-965–R-979, R-981, R-992, R-1002–R-1011, R-1105–R-1110, R-1120–R-1125, R-1140, R-1141, R-1190–R-1192, R-1212, R-1350–R-1356, R-1370–R-1378, R-1390–R-1395, R-1400–R-1407, R-1430–R-1433, R-1560–R-1565, R-1620–R-1623, R-1634, R-1636, R-1680–R-1683, R-1720–R-1723, R-1840–R-1842, R-1890–R-1893, R-2250–R-2255, R-2270–R-2273, R-2430–R-2432, R-2560–R-2576, R-2578–R-2583, R-2585–R-2592, R-2596–R-2603, R-2616–R-2621, R-2646–R-2651, R-2653–R-2655, R-2660, R-2662, R-2664, R-2665, R-2691–R-2694, R-2720–R-2728, R-2750–R-2752, R-2754–R-2756, R-2803, R-2810–R-2816, R-2900–R-2908, R-2910–R-2913, R-2950–R-2956, R-3010–R-3013, R-3020–R-3026, R-3030, R-3031, R-3070, R-3430–R-3432, R-3434–R-3436, R-3490, R-3491, R-3520–R-3522, R-3524, R-3525, R-3660–R-3667, R-3685, R-3686, R-3688–R-3697, R-3706–R-3712, R-3716–R-3725, R-3757–R-3774, R-3815–R-3834, R-3872–R-3879
++  Parent: — · Rows: 423 · IDs: R-139, R-192, R-246, R-249, R-285, R-286, R-588, R-620–R-625, R-628, R-700–R-735, R-831–R-847, R-850–R-855, R-919, R-960–R-963, R-965–R-979, R-981, R-992, R-1002–R-1011, R-1105–R-1110, R-1120–R-1125, R-1140, R-1141, R-1190–R-1192, R-1212, R-1350–R-1356, R-1370–R-1378, R-1390–R-1395, R-1400–R-1407, R-1430–R-1433, R-1560–R-1565, R-1620–R-1623, R-1634, R-1636, R-1680–R-1683, R-1720–R-1723, R-1840–R-1842, R-1890–R-1893, R-2250–R-2255, R-2270–R-2273, R-2430–R-2432, R-2560–R-2576, R-2578–R-2583, R-2585–R-2592, R-2596–R-2603, R-2616–R-2621, R-2646–R-2651, R-2653–R-2655, R-2660, R-2662, R-2664, R-2665, R-2691–R-2694, R-2720–R-2728, R-2750–R-2752, R-2754–R-2756, R-2803, R-2810–R-2816, R-2900–R-2908, R-2910–R-2913, R-2950–R-2956, R-3010–R-3013, R-3020–R-3026, R-3030, R-3031, R-3070, R-3430–R-3432, R-3434–R-3436, R-3490, R-3491, R-3520–R-3522, R-3524, R-3525, R-3660–R-3667, R-3685, R-3686, R-3688–R-3697, R-3706–R-3712, R-3716–R-3725, R-3757–R-3774, R-3815–R-3834, R-3872–R-3879, R-3894–R-3904
+   Kind: product
+   Deliverables: R-1400, R-1008, R-1560, R-977, R-2597, R-2811
+   - **FEAT-006 · Launch builders with execution limits**
+     Purpose: Launch workers in identified worktrees with the current argument, lock, time and selected tool-write limits, and keep one record of each build; semantic change scope is a separate proposed feature.
+     Status: active
+     Also applies: R-623, R-700, R-702, R-728, R-831, R-846, R-1890, R-1891, R-1892, R-1893, R-2584, R-2652
+-    Parent: CAP-02 · Rows: 133 · IDs: R-285, R-286, R-628, R-732–R-735, R-847, R-960–R-963, R-965, R-966, R-1110, R-1120–R-1125, R-1140, R-1141, R-1190–R-1192, R-1212, R-1400–R-1407, R-1430–R-1433, R-1634, R-1636, R-2270–R-2273, R-2578–R-2583, R-2585, R-2596–R-2603, R-2616–R-2621, R-2646–R-2651, R-2653–R-2655, R-2662, R-2664, R-2665, R-2691–R-2694, R-2720–R-2728, R-2803, R-2950–R-2956, R-3010–R-3013, R-3020–R-3026, R-3030, R-3031, R-3070, R-3436, R-3520–R-3522, R-3524, R-3525, R-3660–R-3667, R-3685, R-3686, R-3716–R-3719
++    Parent: CAP-02 · Rows: 144 · IDs: R-285, R-286, R-628, R-732–R-735, R-847, R-960–R-963, R-965, R-966, R-1110, R-1120–R-1125, R-1140, R-1141, R-1190–R-1192, R-1212, R-1400–R-1407, R-1430–R-1433, R-1634, R-1636, R-2270–R-2273, R-2578–R-2583, R-2585, R-2596–R-2603, R-2616–R-2621, R-2646–R-2651, R-2653–R-2655, R-2662, R-2664, R-2665, R-2691–R-2694, R-2720–R-2728, R-2803, R-2950–R-2956, R-3010–R-3013, R-3020–R-3026, R-3030, R-3031, R-3070, R-3436, R-3520–R-3522, R-3524, R-3525, R-3660–R-3667, R-3685, R-3686, R-3716–R-3719, R-3894–R-3904
+     Artifacts: A-006, A-079, A-080, A-083
+     Reads: A-010, A-011, A-023, A-051, A-061
+   - **FEAT-007 · Review a specific revision independently**
+diff --git a/docs/reviews/rules-lessons/final-component.log b/docs/reviews/rules-lessons/final-component.log
+new file mode 100644
+index 00000000..065b255f
+--- /dev/null
++++ b/docs/reviews/rules-lessons/final-component.log
+@@ -0,0 +1,31 @@
++drafting-table: sound component cites a planned or violated feature row (FEAT-006)
++workshop: sound component cites a planned or violated feature row (FEAT-006)
++stale: compass 26 commits since a2ad3f21
++stale: setup 48 commits since a2ad3f21
++stale: key-cabinet 788 commits since a2ad3f21
++stale: night-shift 788 commits since a2ad3f21
++stale: land-gate 21 commits since a2ad3f21
++stale: requirement-contract 237 commits since a2ad3f21
++stale: code-map 26 commits since a2ad3f21
++stale: command-gate 101 commits since a2ad3f21
++unclaimed: packages/nana-pack/bin/leak-scan.mjs
++unclaimed: packages/nana-pack/bin/nana-ci-wait.mjs
++unclaimed: packages/nana-pack/bin/nana-curate.mjs
++unclaimed: packages/nana-pack/bin/nana-main-ci.mjs
++unclaimed: packages/nana-pack/bin/nana-memory.mjs
++unclaimed: packages/nana-pack/bin/nana-profile.mjs
++unclaimed: scripts/code-map-launch-config.mjs
++unclaimed: scripts/glob-match.mjs
++unclaimed: scripts/memory-curate.mjs
++unclaimed: scripts/memory-make.mjs
++unclaimed: scripts/memory-run.mjs
++unclaimed: scripts/memory-shape-runners.mjs
++unclaimed: scripts/memory-shape.mjs
++unclaimed: scripts/reader-common.mjs
++unclaimed: scripts/visual-reader-config.mjs
++unclaimed: scripts/visual-reader.mjs
++unclaimed: 16 of 248 mapped modules
++(node:4906) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://templates/typescript/template/tests/requirements-trace.ts is not specified and it doesn't parse as CommonJS.
++Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
++To eliminate this warning, add "type": "module" to package.json.
++(Use `node --trace-warnings ...` to show where the warning was created)
+diff --git a/docs/reviews/rules-lessons/final-install.log b/docs/reviews/rules-lessons/final-install.log
+new file mode 100644
+index 00000000..c764f581
+--- /dev/null
++++ b/docs/reviews/rules-lessons/final-install.log
+@@ -0,0 +1,15 @@
++pi: ~/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/cli.js
++node: ~/.hermes/node/bin/node
++PASS install
++PASS pi list nana-pack
++PASS pi session
++PASS pi turn
++PASS pi-review
++PASS hook set
++PASS hook roster notice
++PASS hook shared memory
++PASS hook adoption
++PASS hook objective
++PASS doctor
++PASS pi-worker
++PASS readme checklist
+diff --git a/docs/reviews/rules-lessons/final-map-check.log b/docs/reviews/rules-lessons/final-map-check.log
+new file mode 100644
+index 00000000..29100702
+--- /dev/null
++++ b/docs/reviews/rules-lessons/final-map-check.log
+@@ -0,0 +1,5 @@
++
++> nana-pi@0.5.0 map:check
++> node scripts/code-map.mjs --check
++
++code map: 523 modules over scripts, apps/desk, apps/bench, packages/nana-pack/lib, packages/nana-pack/bin, packages/nana-pack/extensions, packages/nana-knowledge/lib, packages/nana-knowledge/bin, packages/nana-knowledge/extensions, packages/nana-stage/lib, packages/nana-stage/extensions, packages/nana-setup/lib, packages/nana-setup/bin, packages/nana-setup/claude/hooks, packages/nana-pack/tests, packages/nana-knowledge/tests, packages/nana-stage/tests, packages/nana-setup/tests, apps/desk/test, apps/bench/test; 0 without a usable contract header; 0 problem(s)
+diff --git a/docs/reviews/rules-lessons/final-map.log b/docs/reviews/rules-lessons/final-map.log
+new file mode 100644
+index 00000000..145ab2e8
+--- /dev/null
++++ b/docs/reviews/rules-lessons/final-map.log
+@@ -0,0 +1,5 @@
++
++> nana-pi@0.5.0 map
++> node scripts/code-map.mjs --write
++
++docs/code-map.md: 523 modules
+diff --git a/docs/reviews/rules-lessons/final-readme.log b/docs/reviews/rules-lessons/final-readme.log
+new file mode 100644
+index 00000000..aed30a6b
+--- /dev/null
++++ b/docs/reviews/rules-lessons/final-readme.log
+@@ -0,0 +1,5 @@
++
++> nana-pi@0.5.0 readme:check
++> node scripts/readme-check.mjs
++
++readme: 781 claims checked; 0 problem(s)
+diff --git a/docs/reviews/rules-lessons/final-template.log b/docs/reviews/rules-lessons/final-template.log
+new file mode 100644
+index 00000000..79962aea
+--- /dev/null
++++ b/docs/reviews/rules-lessons/final-template.log
+@@ -0,0 +1,4 @@
++
++> nana-pi@0.5.0 template:accept
++> node scripts/template-acceptance.mjs
++
+diff --git a/docs/reviews/rules-lessons/final-tests.log b/docs/reviews/rules-lessons/final-tests.log
+new file mode 100644
+index 00000000..5bcfa4ba
+--- /dev/null
++++ b/docs/reviews/rules-lessons/final-tests.log
+@@ -0,0 +1,9 @@
++PASS  packages/nana-pack/tests/land-clean-merge.test.mjs  12 pass  38.3s
++PASS  packages/nana-pack/tests/planner-prompt.test.mjs    9 pass  0.0s
++PASS  packages/nana-pack/tests/rulings.test.mjs           23 pass  0.1s
++PASS  packages/nana-pack/tests/templates-render.test.mjs  177 pass  88.4s
++PASS  packages/nana-pack/tests/worker-lane.test.mjs       73 pass  31.1s
++PASS  packages/nana-setup/tests/rulings-install.test.mjs  13 pass  3.4s
++PASS  packages/nana-setup/tests/seat-rule.test.mjs        26 pass  0.0s
++
++7 files: 7 PASS, 0 FAIL, 0 SKIP, 0 WARN · checks: 333 pass, 0 fail, 0 skip · 161.8s
+diff --git a/docs/reviews/rules-lessons/final-trace.log b/docs/reviews/rules-lessons/final-trace.log
+new file mode 100644
+index 00000000..a5651301
+--- /dev/null
++++ b/docs/reviews/rules-lessons/final-trace.log
+@@ -0,0 +1,6 @@
++requirements: 2685 total (1991 implemented · 8 planned · 557 retired · 125 untested · 4 violated); 2004 traced by tests
++ears: 0 rows off form (allowance 0)
++(node:6895) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://templates/typescript/template/tests/requirements-trace.ts is not specified and it doesn't parse as CommonJS.
++Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
++To eliminate this warning, add "type": "module" to package.json.
++(Use `node --trace-warnings ...` to show where the warning was created)
+diff --git a/docs/reviews/rules-lessons/final-tree.log b/docs/reviews/rules-lessons/final-tree.log
+new file mode 100644
+index 00000000..7d74bcc3
+--- /dev/null
++++ b/docs/reviews/rules-lessons/final-tree.log
+@@ -0,0 +1,6 @@
++
++> nana-pi@0.5.0 req:tree
++> node scripts/requirements-tree.mjs --write
++
++requirements tree: 0 problems; rows 2685; features 43
++deliverables: 18 of 21 made and read by code, 11 more parked
+diff --git a/docs/reviews/rules-lessons/final-writing.log b/docs/reviews/rules-lessons/final-writing.log
+new file mode 100644
+index 00000000..ea26db66
+--- /dev/null
++++ b/docs/reviews/rules-lessons/final-writing.log
+@@ -0,0 +1,79 @@
++AGENTS.md:5: length: 99 words (cap 25)
++AGENTS.md:11: passive: passive candidate: "bounded" in "Output is bounded, marker-derived intent, never raw file instructions."
++AGENTS.md:15: length: 82 words (cap 25)
++AGENTS.md:24: passive: passive candidate: "retired" in "Automatic knowledge delivery is retired in both runtimes."
++AGENTS.md:27: length: 27 words (cap 25)
++AGENTS.md:32: passive: passive candidate: "retired" in "`apps/desk/` — the local manifest app host; the desk page is retired."
++AGENTS.md:36: length: 32 words (cap 25)
++AGENTS.md:37: length: 53 words (cap 25)
++AGENTS.md:43: passive: passive candidate: "written" in "`research/raw/` holds the deep-research artifacts the distilled files were written from."
++AGENTS.md:48: passive: passive candidate: "deprecated" in "Target the `@earendil-works` scope only; `@mariozechner/*` is deprecated upstream."
++AGENTS.md:49: length: 37 words (cap 25)
++AGENTS.md:58: length: 26 words (cap 25)
++AGENTS.md:58: passive: passive candidate: "declared" in "Contract changes are declared where the consumer reads them — `apps/desk/README.md` "Contract notes"/"Known limits", the pack README, the design doc — not only in a commit."
++AGENTS.md:68: length: 26 words (cap 25)
++AGENTS.md:77: passive: passive candidate: "shared" in "Requirements-first practice is shared through project `AGENTS.md` and the requirements skill."
++AGENTS.md:84: length: 29 words (cap 25)
++AGENTS.md:92: length: 55 words (cap 25)
++AGENTS.md:93: length: 28 words (cap 25)
++AGENTS.md:93: passive: passive candidate: "hardened" in "Urgent fixes ship alone and are hardened in a later lane."
++AGENTS.md:93: passive: passive candidate: "edited" in "Once every reviewer says LAND, nothing more is edited."
++AGENTS.md:94: length: 68 words (cap 25)
++AGENTS.md:94: passive: passive candidate: "retired" in "A review with no MUST finding says LAND; LAND-WITH-FIXES is retired because `nana-land` accepts only LAND."
++AGENTS.md:95: length: 68 words (cap 25)
++AGENTS.md:95: length: 45 words (cap 25)
++AGENTS.md:95: length: 65 words (cap 25)
++AGENTS.md:95: length: 38 words (cap 25)
++AGENTS.md:95: passive: passive candidate: "covered" in "Every commit reaching main must be covered by a revision every reviewer accepted; the one exemption is that conflict-free merge, including generated-file conflicts resolved by their own generators; there are no others, and never commit directly to main."
++AGENTS.md:95: passive: passive candidate: "written" in "Nothing is written after a land."
++AGENTS.md:96: length: 27 words (cap 25)
++AGENTS.md:97: length: 38 words (cap 25)
++AGENTS.md:114: passive: passive candidate: "written" in "**Baseline (works everywhere):** before working in a folder, READ that folder's `AGENTS.md` — each is written to stand alone as a useful on-demand read."
++AGENTS.md:125: passive: passive candidate: "honored" in "`.pi/nana-pack.json` (project scope) is honored **only in trusted projects** — it can set gate patterns (`extraPatterns` / `allowPatterns` / `protectedPaths`)."
++AGENTS.md:126: passive: passive candidate: "accepted" in "Legacy `postEdit` and `handoff` sections are accepted and ignored."
++AGENTS.md:129: length: 44 words (cap 25)
++AGENTS.md:132: length: 30 words (cap 25)
++AGENTS.md:133: length: 57 words (cap 25)
++AGENTS.md:141: length: 26 words (cap 25)
++AGENTS.md:145: length: 27 words (cap 25)
++AGENTS.md:155: passive: passive candidate: "marked" in "A lane brief carries a Precedent section unless it is marked `Card: fix`."
++AGENTS.md:160: passive: passive candidate: "retired" in "Its main port serves a retired-page note and app links; session-dashboard controls are retired."
++templates/_shared/working-under-nana-pi.md:3: length: 26 words (cap 25)
++templates/_shared/working-under-nana-pi.md:12: passive: passive candidate: "shared" in "Requirements-first practice is shared through project `AGENTS.md` and the requirements skill."
++templates/_shared/working-under-nana-pi.md:19: length: 29 words (cap 25)
++templates/_shared/working-under-nana-pi.md:27: length: 55 words (cap 25)
++templates/_shared/working-under-nana-pi.md:28: length: 28 words (cap 25)
++templates/_shared/working-under-nana-pi.md:28: passive: passive candidate: "hardened" in "Urgent fixes ship alone and are hardened in a later lane."
++templates/_shared/working-under-nana-pi.md:28: passive: passive candidate: "edited" in "Once every reviewer says LAND, nothing more is edited."
++templates/_shared/working-under-nana-pi.md:29: length: 68 words (cap 25)
++templates/_shared/working-under-nana-pi.md:29: passive: passive candidate: "retired" in "A review with no MUST finding says LAND; LAND-WITH-FIXES is retired because `nana-land` accepts only LAND."
++templates/_shared/working-under-nana-pi.md:30: length: 68 words (cap 25)
++templates/_shared/working-under-nana-pi.md:30: length: 45 words (cap 25)
++templates/_shared/working-under-nana-pi.md:30: length: 65 words (cap 25)
++templates/_shared/working-under-nana-pi.md:30: length: 38 words (cap 25)
++templates/_shared/working-under-nana-pi.md:30: passive: passive candidate: "covered" in "Every commit reaching main must be covered by a revision every reviewer accepted; the one exemption is that conflict-free merge, including generated-file conflicts resolved by their own generators; there are no others, and never commit directly to main."
++templates/_shared/working-under-nana-pi.md:30: passive: passive candidate: "written" in "Nothing is written after a land."
++templates/_shared/working-under-nana-pi.md:31: length: 27 words (cap 25)
++templates/_shared/working-under-nana-pi.md:32: length: 38 words (cap 25)
++packages/nana-pack/prompts/builder-preamble.md:11: length: 29 words (cap 25)
++packages/nana-pack/prompts/builder-preamble.md:18: length: 29 words (cap 25)
++packages/nana-pack/prompts/builder-preamble.md:47: length: 43 words (cap 25)
++packages/nana-pack/prompts/builder-preamble.md:51: length: 34 words (cap 25)
++packages/nana-pack/prompts/builder-preamble.md:52: length: 34 words (cap 25)
++packages/nana-setup/claude/rules/nana-seat.md:9: length: 27 words (cap 25)
++packages/nana-setup/claude/rules/nana-seat.md:11: length: 58 words (cap 25)
++packages/nana-setup/claude/rules/nana-seat.md:12: length: 46 words (cap 25)
++packages/nana-setup/claude/rules/nana-seat.md:13: length: 28 words (cap 25)
++packages/nana-setup/claude/rules/nana-seat.md:13: length: 30 words (cap 25)
++packages/nana-setup/claude/rules/nana-seat.md:28: length: 26 words (cap 25)
++packages/nana-setup/claude/rules/nana-seat.md:33: length: 28 words (cap 25)
++packages/nana-setup/claude/rules/nana-seat.md:35: length: 27 words (cap 25)
++packages/nana-pack/rules/nana-rulings.md:3: length: 29 words (cap 25)
++packages/nana-pack/rules/nana-rulings.md:9: passive: passive candidate: "required" in "2026-10-10: In nana-pi, Windows testing is required."
++packages/nana-pack/rules/nana-rulings.md:12: passive: passive candidate: "edited" in "2026-10-11: After every reviewer says LAND, nothing more is edited."
++packages/nana-pack/rules/nana-rulings.md:12: passive: passive candidate: "hardened" in "Urgent fixes ship alone and are hardened later."
++packages/nana-pack/rules/nana-rulings.md:30: length: 30 words (cap 25)
++packages/nana-pack/rules/nana-rulings.md:35: length: 49 words (cap 25)
++packages/nana-pack/rules/nana-rulings.md:35: passive: passive candidate: "written" in "Nobody commits to main directly, and nothing is written after a land."
++packages/nana-pack/rules/nana-rulings.md:36: passive: passive candidate: "planned" in "At most two more lanes are planned."
++summary sentences=390 words=6401 over=50 passive=28 banned=0 verdict=n/a identifiers=0
+diff --git a/docs/reviews/rules-lessons/m3-scope-residual.log b/docs/reviews/rules-lessons/m3-scope-residual.log
+new file mode 100644
+index 00000000..d330bf26
+--- /dev/null
++++ b/docs/reviews/rules-lessons/m3-scope-residual.log
+@@ -0,0 +1,2 @@
++FAIL M3 live HANDOFF narrative sentence removal
++Live HANDOFF remains unchanged because the builder scope forbids edits.
+diff --git a/docs/reviews/rules-lessons/removed-text-test-search.log b/docs/reviews/rules-lessons/removed-text-test-search.log
+new file mode 100644
+index 00000000..d29ac3dc
+--- /dev/null
++++ b/docs/reviews/rules-lessons/removed-text-test-search.log
+@@ -0,0 +1,440 @@
++Searched all 273 tracked test files for 48 removed/changed lines, sentences, paths and file names.
++
++PATTERN (this repo's narrative, newest first).
++GREP EXIT 1
++(no matches)
++
++PATTERN - 2026-11-02: An independent reviewer accepts every revision that reaches main.
++GREP EXIT 0
++packages/nana-pack/tests/land-clean-merge.test.mjs
++
++
++PATTERN - 2026-11-02: An independent reviewer accepts every revision that reaches main. The one exception: when nana-land merges current main into an accepted tip whose CI passed and git finds no conflict, that merge lands without new CI or review; a generated file the land contract names, changed on both sides and rebuilt by its own generator, counts as no conflict. Nobody commits to main directly. Notes go in before the final round, and nothing is written after a land. The fix lands through `nana-land` with `--fixes-red <run-id>`.
++GREP EXIT 1
++(no matches)
++
++PATTERN - A blocking build waits for the owner's answer; meanwhile the seat reports YOUR CALL and starts other lanes.
++GREP EXIT 0
++packages/nana-setup/tests/seat-rule.test.mjs
++
++
++PATTERN - A blocking build waits for the owner's answer; meanwhile the seat reports YOUR CALL and starts other lanes. An optional build starts on the defaults, and a differing answer goes in the next brief. A plan whose questions read `None.` posts nothing.
++GREP EXIT 0
++packages/nana-setup/tests/seat-rule.test.mjs
++
++
++PATTERN - Land checklist: resolve review findings or record them as known bugs in their feature's file; use `nana-land` with a clean `main` checkout and clean source, verified review rounds, and CI or the local suite on the reviewed tip; where the project's `AGENTS.md` says CI covers its suite, on the fast-forward path, `nana-land` runs the suite only when the tip's CI cannot stand in; the clean-merge path refuses instead.
++GREP EXIT 1
++(no matches)
++
++PATTERN - Land checklist: resolve review findings or record them as known bugs in their feature's file; use `nana-land` with a clean `main` checkout and clean source, verified review rounds, and CI or the local suite on the reviewed tip; where the project's `AGENTS.md` says CI covers its suite, on the fast-forward path, `nana-land` runs the suite only when the tip's CI cannot stand in; the clean-merge path refuses instead. Revalidate if either checkout changes, and rely on the helper's immediate pre-merge checks, ff-only merge, and containment verification. Where origin is on github.com and the tip tracks a workflow, `nana-land` also refuses until the newest CI run of each workflow for the tip has passed, so push the tip to its open pull request, do not cancel its run, and wait for CI. When main has moved since the accepted tip, `nana-land` merges current main into it; a merge with no conflict lands without new CI or review, and a conflict only in the generated files the land contract names, rebuilt by their own generators, counts as no conflict; every other conflicting merge refuses, so merge main in the lane and get that tip reviewed and through CI. In nana-pi, lanes land without waiting for Windows; Windows runs on main after each land, and a red main blocks further lands. The fix lands through `nana-land` with `--fixes-red <run-id>`. Linux remains advisory. Every commit reaching main must be covered by a revision every reviewer accepted; the one exemption is that conflict-free merge, including generated-file conflicts resolved by their own generators; there are no others, and never commit directly to main. Put HANDOFF and session notes in the reviewed change before its final round; nothing is written after a land. Cleanup is a separate operation, only for a clean `feat/<lane>` worktree contained in `main`. Then run map and README checks and the suite check this project's AGENTS.md names; commit explicit paths and report evidence.
++GREP EXIT 1
++(no matches)
++
++PATTERN - Never edit `HANDOFF.md`, `docs/known-bugs/` or session archives.
++GREP EXIT 1
++(no matches)
++
++PATTERN - Post a plan's questions as one `ask` issue before the build.
++GREP EXIT 0
++packages/nana-setup/tests/seat-rule.test.mjs
++
++
++PATTERN - Post a plan's questions as one `ask` issue before the build. This is the one exception to one issue per question. Label it `blocking` when any question is `hard to undo`, else `optional`. A blocking issue's title ends with "(default: go)", meaning build on the listed defaults.
++GREP EXIT 1
++(no matches)
++
++PATTERN - `docs/` — design docs, review corpora (`docs/reviews/<slice>-<date>/`), and `docs/sessions/`
++GREP EXIT 1
++(no matches)
++
++PATTERN <lane>
++GREP EXIT 0
++packages/nana-pack/tests/land-merge.test.mjs
++packages/nana-pack/tests/templates-render.test.mjs
++packages/nana-setup/tests/pi-registration.test.mjs
++
++
++PATTERN <slice>-<date>
++GREP EXIT 1
++(no matches)
++
++PATTERN A blocking issue's title ends with "(default: go)", meaning build on the listed defaults.
++GREP EXIT 1
++(no matches)
++
++PATTERN A plan whose questions read `None.` posts nothing.
++GREP EXIT 0
++packages/nana-setup/tests/seat-rule.test.mjs
++
++
++PATTERN AGENTS.md
++GREP EXIT 0
++apps/bench/studies/tool-profiles-2026-09-08/fixture/apps/desk/test/spawn-and-persist.test.mjs
++apps/bench/test/retire.test.mjs
++packages/nana-pack/tests/adoption-producer.test.mjs
++packages/nana-pack/tests/adoption-reader.test.mjs
++packages/nana-pack/tests/brief-check.test.mjs
++packages/nana-pack/tests/code-map.test.mjs
++packages/nana-pack/tests/component-audit.test.mjs
++packages/nana-pack/tests/context-anatomy.test.mjs
++packages/nana-pack/tests/credential-strip.test.mjs
++packages/nana-pack/tests/data-pack.test.mjs
++packages/nana-pack/tests/frontier.test.mjs
++packages/nana-pack/tests/land-clean-merge.test.mjs
++packages/nana-pack/tests/land-merge.test.mjs
++packages/nana-pack/tests/line-endings.test.mjs
++packages/nana-pack/tests/memory-cut-guidance.test.mjs
++packages/nana-pack/tests/one-reviewer.test.mjs
++packages/nana-pack/tests/planner-prompt.test.mjs
++packages/nana-pack/tests/readme-check.test.mjs
++packages/nana-pack/tests/review-paperwork.test.mjs
++packages/nana-pack/tests/rulings.test.mjs
++packages/nana-pack/tests/setup-retire.test.mjs
++packages/nana-pack/tests/template-acceptance.test.mjs
++packages/nana-pack/tests/templates-render.test.mjs
++packages/nana-pack/tests/win-main-only.test.mjs
++packages/nana-pack/tests/worker-lane.test.mjs
++packages/nana-setup/tests/entry-guidance.test.mjs
++packages/nana-setup/tests/install.test.mjs
++packages/nana-setup/tests/project-odd-seeds.test.mjs
++packages/nana-setup/tests/project-stale.test.mjs
++packages/nana-setup/tests/project-working-region.test.mjs
++packages/nana-setup/tests/project.test.mjs
++packages/nana-setup/tests/relative-agent-dir.test.mjs
++packages/nana-setup/tests/seat-rule.test.mjs
++packages/nana-setup/tests/writing-rule.test.mjs
++
++
++PATTERN An optional build starts on the defaults, and a differing answer goes in the next brief.
++GREP EXIT 0
++packages/nana-setup/tests/seat-rule.test.mjs
++
++
++PATTERN At session start, run the main CI check command when the block names it, and run it again after each land once that land's main run finishes.
++GREP EXIT 1
++(no matches)
++
++PATTERN At session start, run the main CI check command when the block names it, and run it again after each land once that land's main run finishes. Use `--post` when it reports red. Builders and reviewers never run the main CI check.
++GREP EXIT 1
++(no matches)
++
++PATTERN Builders and reviewers never run the main CI check.
++GREP EXIT 1
++(no matches)
++
++PATTERN Cleanup is a separate operation, only for a clean `feat/<lane>` worktree contained in `main`.
++GREP EXIT 1
++(no matches)
++
++PATTERN Every commit reaching main must be covered by a revision every reviewer accepted; the one exemption is that conflict-free merge, including generated-file conflicts resolved by their own generators; there are no others, and never commit directly to main.
++GREP EXIT 1
++(no matches)
++
++PATTERN HANDOFF.md
++GREP EXIT 0
++apps/bench/studies/tool-profiles-2026-09-08/fixture/packages/nana-pack/tests/handoff-artifact.test.mjs
++packages/nana-pack/tests/adoption-producer.test.mjs
++packages/nana-pack/tests/adoption-reader.test.mjs
++packages/nana-pack/tests/ask-shape.test.mjs
++packages/nana-pack/tests/config-project-gate-fallback.test.mjs
++packages/nana-pack/tests/first-look.test.mjs
++packages/nana-pack/tests/frontier-golden.test.mjs
++packages/nana-pack/tests/frontier-summary.test.mjs
++packages/nana-pack/tests/frontier.test.mjs
++packages/nana-pack/tests/handoff-issues.test.mjs
++packages/nana-pack/tests/issue-watch.test.mjs
++packages/nana-pack/tests/known-bugs.test.mjs
++packages/nana-pack/tests/product-report.test.mjs
++packages/nana-pack/tests/runtime-land.test.mjs
++packages/nana-pack/tests/templates-render.test.mjs
++packages/nana-pack/tests/worker-lane.test.mjs
++packages/nana-pack/tests/writing-check.test.mjs
++packages/nana-setup/tests/frontier-hook.test.mjs
++packages/nana-setup/tests/hook-deadlines.test.mjs
++packages/nana-setup/tests/project-odd-seeds.test.mjs
++packages/nana-setup/tests/project-stale.test.mjs
++packages/nana-setup/tests/project.test.mjs
++packages/nana-setup/tests/seat-rule.test.mjs
++packages/nana-setup/tests/writing-rule.test.mjs
++
++
++PATTERN In nana-pi, lanes land without waiting for Windows; Windows runs on main after each land, and a red main blocks further lands.
++GREP EXIT 0
++packages/nana-pack/tests/land-clean-merge.test.mjs
++packages/nana-pack/tests/win-main-only.test.mjs
++
++
++PATTERN Label it `blocking` when any question is `hard to undo`, else `optional`.
++GREP EXIT 0
++packages/nana-setup/tests/seat-rule.test.mjs
++
++
++PATTERN Linux remains advisory.
++GREP EXIT 1
++(no matches)
++
++PATTERN Narrative lives in `docs/sessions/`, newest first.
++GREP EXIT 1
++(no matches)
++
++PATTERN Nobody commits to main directly.
++GREP EXIT 1
++(no matches)
++
++PATTERN Notes go in before the final round, and nothing is written after a land.
++GREP EXIT 1
++(no matches)
++
++PATTERN Put HANDOFF and session notes in the reviewed change before its final round; nothing is written after a land.
++GREP EXIT 1
++(no matches)
++
++PATTERN Revalidate if either checkout changes, and rely on the helper's immediate pre-merge checks, ff-only merge, and containment verification.
++GREP EXIT 1
++(no matches)
++
++PATTERN The fix lands through `nana-land` with `--fixes-red <run-id>`.
++GREP EXIT 0
++packages/nana-pack/tests/land-clean-merge.test.mjs
++packages/nana-pack/tests/win-main-only.test.mjs
++
++
++PATTERN The one exception: when nana-land merges current main into an accepted tip whose CI passed and git finds no conflict, that merge lands without new CI or review; a generated file the land contract names, changed on both sides and rebuilt by its own generator, counts as no conflict.
++GREP EXIT 0
++packages/nana-pack/tests/land-clean-merge.test.mjs
++
++
++PATTERN Then run map and README checks and the suite check this project's AGENTS.md names; commit explicit paths and report evidence.
++GREP EXIT 1
++(no matches)
++
++PATTERN This is the one exception to one issue per question.
++GREP EXIT 0
++packages/nana-setup/tests/seat-rule.test.mjs
++
++
++PATTERN Use `--post` when it reports red.
++GREP EXIT 0
++packages/nana-setup/tests/seat-rule.test.mjs
++
++
++PATTERN When main has moved since the accepted tip, `nana-land` merges current main into it; a merge with no conflict lands without new CI or review, and a conflict only in the generated files the land contract names, rebuilt by their own generators, counts as no conflict; every other conflicting merge refuses, so merge main in the lane and get that tip reviewed and through CI.
++GREP EXIT 1
++(no matches)
++
++PATTERN Where origin is on github.com and the tip tracks a workflow, `nana-land` also refuses until the newest CI run of each workflow for the tip has passed, so push the tip to its open pull request, do not cancel its run, and wait for CI.
++GREP EXIT 0
++packages/nana-pack/tests/land-ci-read.test.mjs
++
++
++PATTERN docs
++GREP EXIT 0
++apps/bench/studies/tool-profiles-2026-09-08/fixture/apps/desk/test/spawn-and-persist.test.mjs
++apps/bench/test/anatomy-seat.test.mjs
++apps/bench/test/anatomy.test.mjs
++apps/bench/test/retire.test.mjs
++apps/desk/test/knowledge-home-isolation.test.mjs
++packages/nana-knowledge/tests/build-busy.test.mjs
++packages/nana-knowledge/tests/discovery.test.mjs
++packages/nana-knowledge/tests/incremental-build.test.mjs
++packages/nana-knowledge/tests/recover.test.mjs
++packages/nana-knowledge/tests/sources-file.test.mjs
++packages/nana-pack/tests/adoption-producer.test.mjs
++packages/nana-pack/tests/adoption-reader.test.mjs
++packages/nana-pack/tests/ask-shape.test.mjs
++packages/nana-pack/tests/brief-check.test.mjs
++packages/nana-pack/tests/code-map-launch.test.mjs
++packages/nana-pack/tests/code-map.test.mjs
++packages/nana-pack/tests/code-search.test.mjs
++packages/nana-pack/tests/component-audit.test.mjs
++packages/nana-pack/tests/context-anatomy.test.mjs
++packages/nana-pack/tests/experiment-cut.test.mjs
++packages/nana-pack/tests/gate-corpus.test.mjs
++packages/nana-pack/tests/gate-policy-paths.test.mjs
++packages/nana-pack/tests/gate-self-protection.test.mjs
++packages/nana-pack/tests/land-clean-merge.test.mjs
++packages/nana-pack/tests/land-merge.test.mjs
++packages/nana-pack/tests/land-regenerate.test.mjs
++packages/nana-pack/tests/lifecycle-reload.test.mjs
++packages/nana-pack/tests/line-endings.test.mjs
++packages/nana-pack/tests/memory-run-recovery.test.mjs
++packages/nana-pack/tests/memory-run.test.mjs
++packages/nana-pack/tests/path-spelling.test.mjs
++packages/nana-pack/tests/planner-prompt.test.mjs
++packages/nana-pack/tests/preview-retirement.test.mjs
++packages/nana-pack/tests/product-report.test.mjs
++packages/nana-pack/tests/release-status.test.mjs
++packages/nana-pack/tests/requirements-cap-kinds.test.mjs
++packages/nana-pack/tests/requirements-deliverables.test.mjs
++packages/nana-pack/tests/requirements-regroup.test.mjs
++packages/nana-pack/tests/requirements-tree.test.mjs
++packages/nana-pack/tests/review-paperwork.test.mjs
++packages/nana-pack/tests/rulings.test.mjs
++packages/nana-pack/tests/runtime-map.test.mjs
++packages/nana-pack/tests/setup-retire.test.mjs
++packages/nana-pack/tests/template-release.test.mjs
++packages/nana-pack/tests/templates-render.test.mjs
++packages/nana-pack/tests/templates-update.test.mjs
++packages/nana-pack/tests/test-runner-parallel.test.mjs
++packages/nana-pack/tests/watchdog-exit.test.mjs
++packages/nana-pack/tests/windows-skip-lines.test.mjs
++packages/nana-pack/tests/worker-claude.test.mjs
++packages/nana-pack/tests/worker-lane.test.mjs
++packages/nana-setup/tests/doctor-detail.test.mjs
++packages/nana-setup/tests/doctor-knowledge.test.mjs
++packages/nana-setup/tests/install-check.test.mjs
++packages/nana-setup/tests/pi-registration.test.mjs
++packages/nana-setup/tests/project-odd-seeds.test.mjs
++packages/nana-setup/tests/project-stale.test.mjs
++packages/nana-setup/tests/project.test.mjs
++packages/nana-setup/tests/seat-rule.test.mjs
++
++
++PATTERN docs/
++GREP EXIT 0
++apps/bench/test/anatomy-seat.test.mjs
++apps/bench/test/anatomy.test.mjs
++apps/desk/test/knowledge-home-isolation.test.mjs
++packages/nana-knowledge/tests/discovery.test.mjs
++packages/nana-pack/tests/adoption-producer.test.mjs
++packages/nana-pack/tests/adoption-reader.test.mjs
++packages/nana-pack/tests/ask-shape.test.mjs
++packages/nana-pack/tests/brief-check.test.mjs
++packages/nana-pack/tests/code-map-launch.test.mjs
++packages/nana-pack/tests/code-map.test.mjs
++packages/nana-pack/tests/code-search.test.mjs
++packages/nana-pack/tests/component-audit.test.mjs
++packages/nana-pack/tests/context-anatomy.test.mjs
++packages/nana-pack/tests/gate-corpus.test.mjs
++packages/nana-pack/tests/gate-policy-paths.test.mjs
++packages/nana-pack/tests/gate-self-protection.test.mjs
++packages/nana-pack/tests/land-clean-merge.test.mjs
++packages/nana-pack/tests/land-regenerate.test.mjs
++packages/nana-pack/tests/lifecycle-reload.test.mjs
++packages/nana-pack/tests/line-endings.test.mjs
++packages/nana-pack/tests/memory-run-recovery.test.mjs
++packages/nana-pack/tests/memory-run.test.mjs
++packages/nana-pack/tests/planner-prompt.test.mjs
++packages/nana-pack/tests/preview-retirement.test.mjs
++packages/nana-pack/tests/product-report.test.mjs
++packages/nana-pack/tests/requirements-cap-kinds.test.mjs
++packages/nana-pack/tests/requirements-deliverables.test.mjs
++packages/nana-pack/tests/requirements-regroup.test.mjs
++packages/nana-pack/tests/requirements-tree.test.mjs
++packages/nana-pack/tests/review-paperwork.test.mjs
++packages/nana-pack/tests/rulings.test.mjs
++packages/nana-pack/tests/runtime-map.test.mjs
++packages/nana-pack/tests/setup-retire.test.mjs
++packages/nana-pack/tests/templates-render.test.mjs
++packages/nana-pack/tests/templates-update.test.mjs
++packages/nana-pack/tests/test-runner-parallel.test.mjs
++packages/nana-pack/tests/watchdog-exit.test.mjs
++packages/nana-pack/tests/windows-skip-lines.test.mjs
++packages/nana-pack/tests/worker-claude.test.mjs
++packages/nana-pack/tests/worker-lane.test.mjs
++packages/nana-setup/tests/doctor-detail.test.mjs
++packages/nana-setup/tests/install-check.test.mjs
++packages/nana-setup/tests/pi-registration.test.mjs
++packages/nana-setup/tests/project-odd-seeds.test.mjs
++packages/nana-setup/tests/project-stale.test.mjs
++packages/nana-setup/tests/project.test.mjs
++packages/nana-setup/tests/seat-rule.test.mjs
++
++
++PATTERN docs/known-bugs/
++GREP EXIT 0
++apps/bench/test/anatomy.test.mjs
++packages/nana-pack/tests/brief-check.test.mjs
++packages/nana-pack/tests/component-audit.test.mjs
++packages/nana-pack/tests/context-anatomy.test.mjs
++packages/nana-pack/tests/review-paperwork.test.mjs
++packages/nana-pack/tests/worker-claude.test.mjs
++packages/nana-pack/tests/worker-lane.test.mjs
++packages/nana-setup/tests/seat-rule.test.mjs
++
++
++PATTERN docs/reviews/<slice>-<date>/
++GREP EXIT 1
++(no matches)
++
++PATTERN docs/sessions/
++GREP EXIT 0
++packages/nana-pack/tests/adoption-producer.test.mjs
++packages/nana-pack/tests/adoption-reader.test.mjs
++packages/nana-pack/tests/templates-render.test.mjs
++packages/nana-setup/tests/project-odd-seeds.test.mjs
++packages/nana-setup/tests/project-stale.test.mjs
++packages/nana-setup/tests/project.test.mjs
++
++
++PATTERN feat/<lane>
++GREP EXIT 0
++packages/nana-pack/tests/templates-render.test.mjs
++
++
++PATTERN known-bugs
++GREP EXIT 0
++apps/bench/test/anatomy-labels.test.mjs
++apps/bench/test/anatomy.test.mjs
++packages/nana-pack/tests/brief-check.test.mjs
++packages/nana-pack/tests/component-audit.test.mjs
++packages/nana-pack/tests/context-anatomy.test.mjs
++packages/nana-pack/tests/known-bugs.test.mjs
++packages/nana-pack/tests/outside-reader.test.mjs
++packages/nana-pack/tests/requirements-regroup.test.mjs
++packages/nana-pack/tests/requirements-tree.test.mjs
++packages/nana-pack/tests/review-paperwork.test.mjs
++packages/nana-pack/tests/templates-render.test.mjs
++packages/nana-pack/tests/worker-claude.test.mjs
++packages/nana-pack/tests/worker-lane.test.mjs
++packages/nana-setup/tests/seat-rule.test.mjs
++
++
++PATTERN or archived — never a session archive.
++GREP EXIT 1
++(no matches)
++
++PATTERN or archived — never a session archive. Narrative lives in `docs/sessions/`, newest first.
++GREP EXIT 1
++(no matches)
++
++PATTERN sessions
++GREP EXIT 0
++apps/bench/studies/tool-profiles-2026-09-08/fixture/apps/desk/test/app-listener.test.mjs
++apps/bench/studies/tool-profiles-2026-09-08/fixture/apps/desk/test/crash-paths.test.mjs
++apps/bench/studies/tool-profiles-2026-09-08/fixture/apps/desk/test/host-rule.test.mjs
++apps/bench/studies/tool-profiles-2026-09-08/fixture/apps/desk/test/spawn-and-persist.test.mjs
++apps/bench/studies/tool-profiles-2026-09-08/fixture/apps/desk/test/teardown-invariants.test.mjs
++apps/bench/test/anatomy-seat.test.mjs
++apps/bench/test/anatomy.test.mjs
++apps/bench/test/retire.test.mjs
++apps/desk/test/app-listener.test.mjs
++apps/desk/test/host-rule.test.mjs
++apps/desk/test/page-retire.test.mjs
++apps/desk/test/pi-resolution.test.mjs
++apps/desk/test/pi-rpc-contract.test.mjs
++apps/desk/test/stage-key-persistence.test.mjs
++apps/desk/test/usage-line.test.mjs
++packages/nana-knowledge/tests/discovery.test.mjs
++packages/nana-pack/tests/adoption-producer.test.mjs
++packages/nana-pack/tests/adoption-reader.test.mjs
++packages/nana-pack/tests/build-records.test.mjs
++packages/nana-pack/tests/build-report.test.mjs
++packages/nana-pack/tests/config-gate-fallback.test.mjs
++packages/nana-pack/tests/experiment-cut.test.mjs
++packages/nana-pack/tests/gate-rm-inside.test.mjs
++packages/nana-pack/tests/gate-self-protection.test.mjs
++packages/nana-pack/tests/lane-write-guard.test.mjs
++packages/nana-pack/tests/leak-scan.test.mjs
++packages/nana-pack/tests/preview-retirement.test.mjs
++packages/nana-pack/tests/profile-store-guards.test.mjs
++packages/nana-pack/tests/templates-render.test.mjs
++packages/nana-setup/tests/hooks-win32-exec.test.mjs
++packages/nana-setup/tests/project-odd-seeds.test.mjs
++packages/nana-setup/tests/project-stale.test.mjs
++packages/nana-setup/tests/project.test.mjs
++packages/nana-setup/tests/restore.test.mjs
++packages/nana-setup/tests/seat-rule.test.mjs
++packages/nana-setup/tests/state-manifest.test.mjs
++
+diff --git a/docs/reviews/rules-lessons/report.md b/docs/reviews/rules-lessons/report.md
+new file mode 100644
+index 00000000..63bdb455
+--- /dev/null
++++ b/docs/reviews/rules-lessons/report.md
+@@ -0,0 +1,87 @@
++# rules-lessons build record
++
++VERDICT: PARTIAL
++
++Branch: `feat/rules-lessons`. The final response identifies the full tip and the checks rerun on it.
++
++## Commit parts
++
++1. `b16cf595` — requirements first.
++   - Files: `REQUIREMENTS.md`, `rows-tests.log` in this folder.
++   - Rows: allocate R-3894–R-3904 in M-order; retire R-3012/R-3013; revise R-1140/R-2510.
++   - New rows start planned. The retirement markers leave in part 2.
++   - Command: `node scripts/test.mjs seat-rule.test.mjs planner-prompt.test.mjs worker-lane.test.mjs`, exit 0.
++2. `cade2871` — ask-issue and notes removal.
++   - Files: `AGENTS.md`, `templates/_shared/{working-under-nana-pi,HANDOFF}.md`, `packages/nana-pack/{prompts/builder-preamble,rules/nana-rulings}.md`, `packages/nana-setup/claude/rules/nana-seat.md`, generated `docs/code-map.md`.
++   - Tests: `packages/nana-pack/tests/{planner-prompt,templates-render,worker-lane,land-clean-merge}.test.mjs`; `packages/nana-setup/tests/{seat-rule,rulings-install}.test.mjs`.
++   - Rows: implement R-3894/R-3895/R-3899; record R-3896 as violated, not implemented.
++   - Mutation pair: original ask bullets and original notes rules fail the new assertions; removal passes. The authorized M3 surfaces also fail before removal and pass afterward.
++   - Commands: path-filtered runner over those six files, exit 1 before text edits; over those files plus `rulings.test.mjs`, exit 0 afterward. See `removal-{red,green}.log`.
++   - `npm run map`: 0. Requirements trace: initially 1 for expanded dynamic evidence titles, then 0 after using the literal template title.
++3. `ccde49aa` — builder lessons.
++   - Files: `packages/nana-pack/prompts/builder-preamble.md`, `packages/nana-pack/tests/worker-lane.test.mjs`, `REQUIREMENTS.md`.
++   - Rows: implement R-3897/R-3903; update R-2510's scope and evidence.
++   - Mutation pair: the old preamble fails all four M4 cases, M10 and the revised R-2510 assertion; the new preamble passes.
++   - Commands: `node scripts/test.mjs worker-lane.test.mjs --verbose`, exit 1 before text edits; `node scripts/test.mjs worker-lane.test.mjs templates-render.test.mjs --verbose`, exit 0 afterward. Requirements trace: 0.
++4. The commit containing this record — seat checklist and red-main path.
++   - Files: `packages/nana-setup/claude/rules/nana-seat.md`, `packages/nana-setup/tests/seat-rule.test.mjs`, `REQUIREMENTS.md`, generated `docs/requirements-tree.md`, evidence in this folder.
++   - Rows: implement R-3898/R-3900/R-3901/R-3902/R-3904; revise R-1140's inventory evidence.
++   - Mutation pairs: the guide without the checklist or fix path fails M5, M7, M8, M9 and M11; the new guide passes. Restoring an ask bullet in the source fails M1 and the M7 inventory. No assertion was inverted.
++   - Commands: `node scripts/test.mjs seat-rule.test.mjs --verbose`, exit 1 before text edits, 0 afterward, 1 with the source mutation. The final seven-file run exits 0 after restoring the source.
++
++## Existing test edits and retirements
++
++- Retire only the two planner tests named by R-3012/R-3013.
++- Update the existing seat inventory: remove its two ask entries, add one brief entry, pin 18 unique bullets, update its title and evidence.
++- Re-anchor the existing parallel-build assertion between RULE_9 and retained RULE_10, rather than deleted RULE_11.
++- Update the existing R-2510 assertion and title for the session-archives removal, then the narrow known-bug removal permission.
++- Update the existing clean-merge M9 ruling literal to remove its notes sentence.
++- All other additions are the brief's must-meet assertions. M4 has one assertion per lesson. No test file was adde

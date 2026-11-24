@@ -1,0 +1,651 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index abdb185f..427c8e15 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -1589,7 +1589,7 @@ Reads: A-080 · packages/nana-setup/lib/steps.mjs, packages/nana-setup/lib/fsops
+ | R-3887 | Both language scaffolds and copier updates shall omit fresh postEdit blocks while preserving an edited existing pack config or removing only an untouched template copy. | implemented | `packages/nana-setup/tests/setup-tail.test.mjs::M3: fresh scaffolds omit pack config and updates preserve project bytes` |
+ | R-3888 | Install-check matcher tests shall cover pipe and comma lists, anchored regex and a nonmatching word on a live SessionStart hook. | implemented | `packages/nana-setup/tests/install-check.test.mjs::matcher: pipe list admits the live SessionStart hook`, `packages/nana-setup/tests/install-check.test.mjs::matcher: startup, clear admits the live SessionStart hook`, `packages/nana-setup/tests/install-check.test.mjs::matcher: anchored startup regex admits the live SessionStart hook`, `packages/nana-setup/tests/install-check.test.mjs::matcher: NotStartup rejects the live SessionStart hook` |
+ | R-3889 | Uninstall shall remove a dangling retired verifier-hook link into a nana-pi checkout while preserving foreign files and links. | implemented | `packages/nana-setup/tests/setup-tail.test.mjs::M5: uninstall removes only an owned retired verifier link` |
+-| R-3890 | The pack and setup shall omit the unused subagents floor, notify config and handoff prompt-order entry while silently accepting legacy notify config. | planned | setup-tail M6 |
++| R-3890 | The pack and setup shall omit the unused subagents floor, notify config and handoff prompt-order entry while silently accepting legacy notify config. | implemented | `packages/nana-setup/tests/setup-tail.test.mjs::M6: dead floor notify and prompt order are gone and legacy notify is silent` |
+ | R-3891 | Project setup shall preserve gate plus legacy config bytes and keep project-check, doctor and gate trust behavior. | implemented | `packages/nana-setup/tests/setup-tail.test.mjs::M7: gate plus legacy bytes and project doctor gate trust survive` |
+ | R-3892 | Both rendered templates and adoption instructions shall name manual lint, type, test, map, README and file-length checks that pass clean fixtures and reject broken fixtures including 501-line Python and 301-line TypeScript files. | implemented | `packages/nana-setup/tests/setup-tail.test.mjs::M8: documented manual checks pass clean and reject broken fixtures` |
+ | R-3893 | Uninstall with only an owned dangling retired verifier link shall support a no-write dry run and repeat uninstall while keeping foreign links and refusing a wholly foreign inventory. | implemented | `packages/nana-setup/tests/setup-tail.test.mjs::M9: a sole retired link supports dry run repeat and foreign refusal` |
+diff --git a/docs/code-map.md b/docs/code-map.md
+index 0ac7b01d..4c58be42 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -1636,7 +1636,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ 
+ - **purpose** — Load, normalize and merge the nana-pack user and project config into a fully typed value no file bytes can make throw.
+ - **inputs** — <pi's active agent dir>/nana-pack.json (user scope) and <cwd>/.pi/nana-pack.json (project scope, nana-trusted only), pi's trust module and trust.json, and the extension ctx (cwd, isProjectTrusted, hasUI, ui, sessionManager)
+-- **outputs** — a NanaPackConfig (gate, notify, journal, objective, writing, legacy receipts) with gate.stopReason set when a gate block is unusable, the resolved journal file path, compiled allow/extra/protected regexes, user-only objective and writing blocks, and safe shared parse-failure detail in a gate stop or the user-scope objective block
++- **outputs** — a NanaPackConfig (gate, journal, objective, writing, legacy receipts) with gate.stopReason set when a gate block is unusable, the resolved journal file path, compiled allow/extra/protected regexes, user-only objective and writing blocks, and safe shared parse-failure detail in a gate stop or the user-scope objective block
+ - **effects** — disk (reads both config files, lstats a symlinked one, reads pi's trust store, appends the journal), process (dynamically imports pi's trust module; keeps the per-session dedupe, trust decisions and last-valid gate on globalThis)
+ - **errors** — never throws — a malformed leaf falls back and is surfaced once per session as a `config_invalid` or `config_agent_dir_mismatch` journal line plus one UI warning, and a malformed gate block with no last-good policy yields gate.stopReason, which blocks every gated tool
+ - **callers** — `packages/nana-pack/bin/nana-objective.mjs`, `packages/nana-pack/extensions/nana-gate.ts`, `packages/nana-pack/extensions/nana-lifecycle.ts`, `packages/nana-pack/extensions/nana-objective.ts`, `packages/nana-pack/extensions/nana-writing.ts`, `packages/nana-pack/tests/adoption-producer.test.mjs`, `packages/nana-pack/tests/agent-dir-config.test.mjs`, `packages/nana-pack/tests/agent-dir-hostile.test.mjs`, `packages/nana-pack/tests/config-display-text.test.mjs`, `packages/nana-pack/tests/config-normalize.test.mjs`, `packages/nana-pack/tests/config-project-gate-fallback.test.mjs`, `packages/nana-pack/tests/config-trust.test.mjs`, `packages/nana-pack/tests/gate-survives-mutation.test.mjs`, `packages/nana-pack/tests/objective-injection.test.mjs`, `packages/nana-pack/tests/setup-retire.test.mjs`, `packages/nana-pack/tests/writing-injection.test.mjs`, `packages/nana-setup/tests/setup-tail.test.mjs`
+@@ -2304,7 +2304,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **outputs** — the same sections object with canonical Nana keys and foreign keys kept relatively ordered
+ - **effects** — none
+ - **errors** — none
+-- **callers** — `packages/nana-pack/extensions/nana-objective.ts`, `packages/nana-pack/extensions/nana-writing.ts`
++- **callers** — `packages/nana-pack/extensions/nana-objective.ts`, `packages/nana-pack/extensions/nana-writing.ts`, `packages/nana-setup/tests/setup-tail.test.mjs`
+ - **callees** — —
+ 
+ ### `packages/nana-pack/lib/pwsh-lexer-config.mjs`
+@@ -4492,12 +4492,12 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ 
+ - **purpose** — Judge one machine and return an ordered check list covering its setup surfaces and memory links.
+ - **inputs** — a layout from resolveLayout; opts.projectDir (default process.cwd()), opts.releaseRepo and opts.runGit; NANA_SETUP_PLATFORM and PATH; `pi --version`; on disk — <claudeHome>/hooks, rules (incl. nana-personal.md and nana-rulings.md), skills, settings.json, the settings lock, nana-memory/shared/MEMORY.md, projects/<key>/memory, <piHome>/settings.json and nana-pack.json and the objective file it names, <piHome>/nana-rulings.md, cwd/.pi/nana-pack.json and pi's trust store, pi's npm package.json, <piHome>/mcp.json, <knowledgeHome>/index.db and <knowledgeHome>/sources.json, and the PATH_COMMANDS entries under <binDir>, including nana-writing; the LaunchAgents plist; `node -p process.versions.node` and `launchctl print`
+-- **outputs** — an array of { status, label, detail, installLabel? } rows, including pi's `pi dependencies` row, linked-folder legacy rows that name every present path to move by hand, and a safe place and error-kind repair for invalid nana-pack JSON, a FAIL `pi objective.path` row (naming the value and the default file) only when that value is present and neither a string nor null, and a win32-only note row naming the Claude Code hooks' CLAUDE_CODE_EXEC_FLOOR; knowledgeIndexState(), knowledgeSourcesState(), memoryLinkState(); STATUS (ok | fail | note | warn); NODE_FLOOR ("22.18"); DESK_NODE_FLOOR ("22.19"); historical PI_SUBAGENTS_FLOOR for test fixtures; parsePlistValues(); nodeMeetsFloor(); versionAtLeast(); skillLinkState() { ok, detail }; projectFileState() { status, kind, detail }; packageSourceState(); firstOnPath(); winShimState()
++- **outputs** — an array of { status, label, detail, installLabel? } rows, including pi's `pi dependencies` row, linked-folder legacy rows that name every present path to move by hand, and a safe place and error-kind repair for invalid nana-pack JSON, a FAIL `pi objective.path` row (naming the value and the default file) only when that value is present and neither a string nor null, and a win32-only note row naming the Claude Code hooks' CLAUDE_CODE_EXEC_FLOOR; knowledgeIndexState(), knowledgeSourcesState(), memoryLinkState(); STATUS (ok | fail | note | warn); NODE_FLOOR ("22.18"); DESK_NODE_FLOOR ("22.19"); parsePlistValues(); nodeMeetsFloor(); versionAtLeast(); skillLinkState() { ok, detail }; projectFileState() { status, kind, detail }; packageSourceState(); firstOnPath(); winShimState()
+ - **effects** — disk (reads only), process (spawns node, a bounded pi --version process tree and launchctl to probe)
+ - **errors** — none thrown — a missing, unparseable or wrong-kind piece becomes a fail row, a cwd-relative PI_CODING_AGENT_DIR a warn row, and a posix-only piece on win32 a note row
+-- **callers** — `packages/nana-pack/tests/code-search.test.mjs`, `packages/nana-pack/tests/memory-session-end.test.mjs`, `packages/nana-setup/bin/nana-setup.mjs`, `packages/nana-setup/bin/stale-copies.mjs`, `packages/nana-setup/tests/desk-service.test.mjs`, `packages/nana-setup/tests/doctor-detail.test.mjs`, `packages/nana-setup/tests/doctor-fix-line.test.mjs`, `packages/nana-setup/tests/doctor-knowledge.test.mjs`, `packages/nana-setup/tests/doctor-memory-links.test.mjs`, `packages/nana-setup/tests/doctor-package-source.test.mjs`, `packages/nana-setup/tests/doctor-pi-dependencies.test.mjs`, `packages/nana-setup/tests/doctor-release.test.mjs`, `packages/nana-setup/tests/doctor-runtime.test.mjs`, `packages/nana-setup/tests/doctor-trust.test.mjs`, `packages/nana-setup/tests/fresh-machine.test.mjs`, `packages/nana-setup/tests/install.test.mjs`, `packages/nana-setup/tests/linked-claude-folder.test.mjs`, `packages/nana-setup/tests/objective-path-shapes.test.mjs`, `packages/nana-setup/tests/pi-launch-limits.test.mjs`, `packages/nana-setup/tests/relative-agent-dir.test.mjs`, `packages/nana-setup/tests/rulings-install.test.mjs`, `packages/nana-setup/tests/seat-pull-off.test.mjs`, `packages/nana-setup/tests/settings-lock.test.mjs`, `packages/nana-setup/tests/setup-tail.test.mjs`, `packages/nana-setup/tests/skills-and-standards.test.mjs`, `packages/nana-setup/tests/stale-copies.test.mjs`, `packages/nana-setup/tests/verifier-pipe.test.mjs`, `packages/nana-setup/tests/win32-degrade.test.mjs`, `packages/nana-setup/tests/win32-hook-repair.test.mjs`
++- **callers** — `packages/nana-pack/tests/code-search.test.mjs`, `packages/nana-pack/tests/memory-session-end.test.mjs`, `packages/nana-setup/bin/nana-setup.mjs`, `packages/nana-setup/bin/stale-copies.mjs`, `packages/nana-setup/tests/doctor-detail.test.mjs`, `packages/nana-setup/tests/doctor-knowledge.test.mjs`, `packages/nana-setup/tests/doctor-memory-links.test.mjs`, `packages/nana-setup/tests/doctor-package-source.test.mjs`, `packages/nana-setup/tests/doctor-pi-dependencies.test.mjs`, `packages/nana-setup/tests/doctor-release.test.mjs`, `packages/nana-setup/tests/doctor-runtime.test.mjs`, `packages/nana-setup/tests/doctor-trust.test.mjs`, `packages/nana-setup/tests/fresh-machine.test.mjs`, `packages/nana-setup/tests/objective-path-shapes.test.mjs`, `packages/nana-setup/tests/pi-launch-limits.test.mjs`, `packages/nana-setup/tests/seat-pull-off.test.mjs`, `packages/nana-setup/tests/setup-tail.test.mjs`, `packages/nana-setup/tests/stale-copies.test.mjs`, `packages/nana-setup/tests/verifier-pipe.test.mjs`
+ - **callees** — `apps/desk/server.mjs`, `packages/nana-knowledge/bin/nana-knowledge.ts`, `packages/nana-knowledge/lib/sources-file.mjs`, `packages/nana-pack/bin/nana-profile.mjs`, `packages/nana-pack/bin/pi-review.mjs`, `packages/nana-pack/lib/display.mjs`, `packages/nana-pack/lib/json-text.mjs`, `packages/nana-pack/lib/memory-run-config.mjs`, `packages/nana-pack/lib/memory-run.mjs`, `packages/nana-pack/lib/objective.ts`, `packages/nana-pack/lib/profile-sync.mjs`, `packages/nana-pack/lib/real-path.mjs`, `packages/nana-pack/lib/release-status.mjs`, `packages/nana-pack/lib/rulings-config.mjs`, `packages/nana-pack/lib/win-command.mjs`, `packages/nana-setup/lib/bounded-spawn.mjs`, `packages/nana-setup/lib/hook-health.mjs`, `packages/nana-setup/lib/memory-end-config.mjs`, `packages/nana-setup/lib/paths.mjs`, `packages/nana-setup/lib/pi-dependencies.mjs`, `packages/nana-setup/lib/pi-invocation.mjs`, `packages/nana-setup/lib/project-key.mjs`, `packages/nana-setup/lib/settings-lock.mjs`, `packages/nana-setup/lib/settings.mjs`, `packages/nana-setup/lib/stale-copies.mjs`, `packages/nana-setup/lib/steps.mjs`, `packages/nana-setup/lib/win-shims.mjs`
+-- **repo-code launches** — line 664: spawnSync
++- **repo-code launches** — line 662: spawnSync
+ 
+ ### `packages/nana-setup/lib/fsops.mjs`
+ 
+@@ -4867,7 +4867,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **effects** — disk (throwaway home layouts, rendered plists and a stub launchctl script), process (spawns the installer CLI, and — only via the PATH-stubbed fake — `launchctl`; the REAL launchctl is never called)
+ - **errors** — a failed check prints FAIL with the observed value and the run exits 1; an unexpected throw propagates and fails the run
+ - **callers** — —
+-- **callees** — `apps/desk/server.mjs`, `packages/nana-setup/bin/nana-setup.mjs`, `packages/nana-setup/lib/doctor.mjs`, `packages/nana-setup/lib/fsops.mjs`, `packages/nana-setup/lib/steps.mjs`, `packages/nana-setup/tests/stub-pi.mjs`, `packages/nana-setup/tests/tmp-dir.mjs`
++- **callees** — `apps/desk/server.mjs`, `packages/nana-setup/bin/nana-setup.mjs`, `packages/nana-setup/lib/fsops.mjs`, `packages/nana-setup/lib/steps.mjs`, `packages/nana-setup/tests/stub-pi.mjs`, `packages/nana-setup/tests/tmp-dir.mjs`
+ 
+ ### `packages/nana-setup/tests/doctor-detail.test.mjs`
+ 
+@@ -4882,12 +4882,12 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ ### `packages/nana-setup/tests/doctor-fix-line.test.mjs`
+ 
+ - **purpose** — Pin doctor's final repair line, and the `PATH resolves pi-review` row's own advice, to the changes install's dry run can actually make.
+-- **inputs** — The nana-setup CLI, scratch homes and working folders, a pi stub, and PI_SUBAGENTS_FLOOR.
++- **inputs** — The nana-setup CLI, scratch homes and working folders, a pi stub, and a historical pi-subagents fixture.
+ - **outputs** — PASS/FAIL lines for R-1990 through R-1997 and R-2320 through R-2325, and a final failure-count summary.
+ - **effects** — disk (temporary fixtures), process (runs install and doctor with sanitized environments).
+ - **errors** — Failed assertions print their observed output and make the test process exit nonzero.
+ - **callers** — —
+-- **callees** — `packages/nana-setup/bin/nana-setup.mjs`, `packages/nana-setup/lib/doctor.mjs`, `packages/nana-setup/tests/stub-pi.mjs`, `packages/nana-setup/tests/tmp-dir.mjs`
++- **callees** — `packages/nana-setup/bin/nana-setup.mjs`, `packages/nana-setup/tests/stub-pi.mjs`, `packages/nana-setup/tests/tmp-dir.mjs`
+ 
+ ### `packages/nana-setup/tests/doctor-knowledge.test.mjs`
+ 
+@@ -5097,8 +5097,8 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **effects** — disk (throwaway home layouts, settings files, symlinks), process (spawns the installer CLI)
+ - **errors** — a failed check prints FAIL with the observed value and the run exits 1; an unexpected throw propagates and fails the run
+ - **callers** — —
+-- **callees** — `packages/nana-pack/bin/nana-land.mjs`, `packages/nana-pack/bin/nana-writing.mjs`, `packages/nana-pack/bin/pi-review.mjs`, `packages/nana-pack/bin/pi-worker.mjs`, `packages/nana-setup/bin/nana-setup.mjs`, `packages/nana-setup/claude/hooks/nana-adoption.mjs`, `packages/nana-setup/claude/hooks/nana-objective.mjs`, `packages/nana-setup/lib/doctor.mjs`, `packages/nana-setup/lib/paths.mjs`, `packages/nana-setup/lib/settings.mjs`, `packages/nana-setup/lib/steps.mjs`, `packages/nana-setup/tests/stub-pi.mjs`, `packages/nana-setup/tests/tmp-dir.mjs`
+-- **repo-code launches** — line 293: spawnSync · line 308: spawnSync · line 483: spawnSync · line 486: spawnSync
++- **callees** — `packages/nana-pack/bin/nana-land.mjs`, `packages/nana-pack/bin/nana-writing.mjs`, `packages/nana-pack/bin/pi-review.mjs`, `packages/nana-pack/bin/pi-worker.mjs`, `packages/nana-setup/bin/nana-setup.mjs`, `packages/nana-setup/claude/hooks/nana-adoption.mjs`, `packages/nana-setup/claude/hooks/nana-objective.mjs`, `packages/nana-setup/lib/paths.mjs`, `packages/nana-setup/lib/settings.mjs`, `packages/nana-setup/lib/steps.mjs`, `packages/nana-setup/tests/stub-pi.mjs`, `packages/nana-setup/tests/tmp-dir.mjs`
++- **repo-code launches** — line 292: spawnSync · line 307: spawnSync · line 482: spawnSync · line 485: spawnSync
+ 
+ ### `packages/nana-setup/tests/knowledge-state.mjs`
+ 
+@@ -5113,12 +5113,12 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ ### `packages/nana-setup/tests/linked-claude-folder.test.mjs`
+ 
+ - **purpose** — Pin install's and doctor's behavior for linked Claude folders, including retired-artifact advice, healthy-row parity, and unreachable-folder preflight refusals.
+-- **inputs** — The nana-setup CLI, `bin/stale-copies.mjs`, scratch homes and working folders, a pi stub, and PI_SUBAGENTS_FLOOR.
++- **inputs** — The nana-setup CLI, `bin/stale-copies.mjs`, scratch homes and working folders, a pi stub, and a historical pi-subagents fixture.
+ - **outputs** — PASS/FAIL lines for R-2290 through R-2294 and R-2701 through R-2705, and a final SUMMARY line.
+ - **effects** — disk (temporary fixtures, including directory junctions/symlinks and file symlinks), process (runs install, doctor and stale-copies with sanitized environments).
+ - **errors** — Failed assertions print their observed output; the test process exits nonzero on any failure.
+ - **callers** — —
+-- **callees** — `packages/nana-setup/bin/nana-setup.mjs`, `packages/nana-setup/bin/stale-copies.mjs`, `packages/nana-setup/lib/doctor.mjs`, `packages/nana-setup/lib/paths.mjs`, `packages/nana-setup/lib/stale-copies-config.mjs`, `packages/nana-setup/lib/steps.mjs`, `packages/nana-setup/tests/stub-pi.mjs`, `packages/nana-setup/tests/tmp-dir.mjs`
++- **callees** — `packages/nana-setup/bin/nana-setup.mjs`, `packages/nana-setup/bin/stale-copies.mjs`, `packages/nana-setup/lib/paths.mjs`, `packages/nana-setup/lib/stale-copies-config.mjs`, `packages/nana-setup/lib/steps.mjs`, `packages/nana-setup/tests/stub-pi.mjs`, `packages/nana-setup/tests/tmp-dir.mjs`
+ 
+ ### `packages/nana-setup/tests/memory-end-hook.test.mjs`
+ 
+@@ -5279,12 +5279,12 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ ### `packages/nana-setup/tests/relative-agent-dir.test.mjs`
+ 
+ - **purpose** — Pins that an AMBIENT relative PI_CODING_AGENT_DIR is refused by `install`, `project` and `project --check` with the cwd and the remedy named, while an explicit --pi-home is honoured and `doctor` warns
+-- **inputs** — bin/nana-setup.mjs with a relative PI_CODING_AGENT_DIR in the environment, throwaway home and project dirs, and lib/doctor.mjs's PI_SUBAGENTS_FLOOR
++- **inputs** — bin/nana-setup.mjs with a relative PI_CODING_AGENT_DIR in the environment, throwaway home and project dirs, and a historical pi-subagents fixture
+ - **outputs** — PASS/FAIL lines per check on stdout, and exit 1 when any check fails
+ - **effects** — disk (throwaway home and project dirs), process (sets PI_CODING_AGENT_DIR, spawns the setup CLI)
+ - **errors** — a failed check prints FAIL with the observed value and the run exits 1; an unexpected throw propagates and fails the run
+ - **callers** — —
+-- **callees** — `packages/nana-setup/bin/nana-setup.mjs`, `packages/nana-setup/lib/doctor.mjs`, `packages/nana-setup/tests/stub-pi.mjs`, `packages/nana-setup/tests/tmp-dir.mjs`
++- **callees** — `packages/nana-setup/bin/nana-setup.mjs`, `packages/nana-setup/tests/stub-pi.mjs`, `packages/nana-setup/tests/tmp-dir.mjs`
+ 
+ ### `packages/nana-setup/tests/restore.test.mjs`
+ 
+@@ -5325,7 +5325,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **effects** — disk (throwaway home and pi-home layouts, symlinks, byte copies), process (spawns the installer CLI)
+ - **errors** — a failed check prints FAIL with the observed value and the run exits 1; an unexpected throw propagates and fails the run
+ - **callers** — —
+-- **callees** — `packages/nana-pack/lib/rulings-config.mjs`, `packages/nana-setup/bin/nana-setup.mjs`, `packages/nana-setup/lib/doctor.mjs`, `packages/nana-setup/lib/install-check-config.mjs`, `packages/nana-setup/lib/steps.mjs`, `packages/nana-setup/tests/stub-pi.mjs`, `packages/nana-setup/tests/tmp-dir.mjs`
++- **callees** — `packages/nana-pack/lib/rulings-config.mjs`, `packages/nana-setup/bin/nana-setup.mjs`, `packages/nana-setup/lib/install-check-config.mjs`, `packages/nana-setup/lib/steps.mjs`, `packages/nana-setup/tests/stub-pi.mjs`, `packages/nana-setup/tests/tmp-dir.mjs`
+ 
+ ### `packages/nana-setup/tests/seat-pull-off.test.mjs`
+ 
+@@ -5356,8 +5356,8 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **effects** — disk (temporary fixtures), process (runs nana-setup and the platform shells).
+ - **errors** — Failed assertions print their observed output and make the test process exit nonzero.
+ - **callers** — —
+-- **callees** — `packages/nana-setup/bin/nana-setup.mjs`, `packages/nana-setup/lib/doctor.mjs`, `packages/nana-setup/lib/settings-lock.mjs`, `packages/nana-setup/tests/stub-pi.mjs`, `packages/nana-setup/tests/tmp-dir.mjs`
+-- **repo-code launches** — line 106: spawn · line 122: spawnSync · line 135: spawnSync · line 147: spawnSync
++- **callees** — `packages/nana-setup/bin/nana-setup.mjs`, `packages/nana-setup/lib/settings-lock.mjs`, `packages/nana-setup/tests/stub-pi.mjs`, `packages/nana-setup/tests/tmp-dir.mjs`
++- **repo-code launches** — line 105: spawn · line 121: spawnSync · line 134: spawnSync · line 146: spawnSync
+ 
+ ### `packages/nana-setup/tests/settings-merge.test.mjs`
+ 
+@@ -5377,7 +5377,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **effects** — disk, process
+ - **errors** — Failed assertions set exit status 1.
+ - **callers** — —
+-- **callees** — `packages/nana-pack/extensions/nana-gate.ts`, `packages/nana-pack/lib/config.ts`, `packages/nana-pack/tests/pi-install.mjs`, `packages/nana-setup/bin/nana-setup.mjs`, `packages/nana-setup/claude/hooks/nana-objective.mjs`, `packages/nana-setup/lib/doctor.mjs`, `packages/nana-setup/lib/paths.mjs`, `packages/nana-setup/tests/stub-pi.mjs`, `packages/nana-setup/tests/tmp-dir.mjs`, `scripts/template-acceptance.mjs`
++- **callees** — `packages/nana-pack/extensions/nana-gate.ts`, `packages/nana-pack/lib/config.ts`, `packages/nana-pack/lib/prompt-sections.mjs`, `packages/nana-pack/tests/pi-install.mjs`, `packages/nana-setup/bin/nana-setup.mjs`, `packages/nana-setup/claude/hooks/nana-objective.mjs`, `packages/nana-setup/lib/doctor.mjs`, `packages/nana-setup/lib/paths.mjs`, `packages/nana-setup/tests/stub-pi.mjs`, `packages/nana-setup/tests/tmp-dir.mjs`, `scripts/template-acceptance.mjs`
+ 
+ ### `packages/nana-setup/tests/shared-link-state.test.mjs`
+ 
+@@ -5429,7 +5429,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **effects** — disk (throwaway home layouts and symlinks), process (spawns the installer CLI)
+ - **errors** — a failed check prints FAIL with the observed value and the run exits 1; an unexpected throw propagates and fails the run
+ - **callers** — —
+-- **callees** — `packages/nana-setup/bin/nana-setup.mjs`, `packages/nana-setup/claude/hooks/nana-objective.mjs`, `packages/nana-setup/lib/doctor.mjs`, `packages/nana-setup/tests/stub-pi.mjs`, `packages/nana-setup/tests/tmp-dir.mjs`
++- **callees** — `packages/nana-setup/bin/nana-setup.mjs`, `packages/nana-setup/claude/hooks/nana-objective.mjs`, `packages/nana-setup/tests/stub-pi.mjs`, `packages/nana-setup/tests/tmp-dir.mjs`
+ 
+ ### `packages/nana-setup/tests/stale-copies-slow.test.mjs`
+ 
+@@ -5532,8 +5532,8 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **effects** — disk (throwaway home layouts and copied rule files), process (sets NANA_SETUP_PLATFORM, spawns the installer CLI)
+ - **errors** — a failed check prints FAIL with the observed value and the run exits 1; an unexpected throw propagates and fails the run
+ - **callers** — —
+-- **callees** — `packages/nana-setup/bin/nana-setup.mjs`, `packages/nana-setup/lib/doctor.mjs`, `packages/nana-setup/lib/install-check.mjs`, `packages/nana-setup/lib/settings.mjs`, `packages/nana-setup/lib/steps.mjs`, `packages/nana-setup/lib/win-shims.mjs`, `packages/nana-setup/tests/stub-pi.mjs`, `packages/nana-setup/tests/tmp-dir.mjs`
+-- **repo-code launches** — line 89: spawnSync · line 92: spawnSync
++- **callees** — `packages/nana-setup/bin/nana-setup.mjs`, `packages/nana-setup/lib/install-check.mjs`, `packages/nana-setup/lib/settings.mjs`, `packages/nana-setup/lib/steps.mjs`, `packages/nana-setup/lib/win-shims.mjs`, `packages/nana-setup/tests/stub-pi.mjs`, `packages/nana-setup/tests/tmp-dir.mjs`
++- **repo-code launches** — line 88: spawnSync · line 91: spawnSync
+ 
+ ### `packages/nana-setup/tests/win32-hook-repair.test.mjs`
+ 
+@@ -5543,7 +5543,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **effects** — disk (throwaway home layouts), process (spawns install and doctor with forced win32).
+ - **errors** — A failed check prints its observed detail; unexpected setup or filesystem errors propagate.
+ - **callers** — —
+-- **callees** — `packages/nana-setup/bin/nana-setup.mjs`, `packages/nana-setup/lib/doctor.mjs`, `packages/nana-setup/lib/hook-health.mjs`, `packages/nana-setup/lib/paths.mjs`, `packages/nana-setup/lib/settings.mjs`, `packages/nana-setup/tests/stub-pi.mjs`, `packages/nana-setup/tests/tmp-dir.mjs`
++- **callees** — `packages/nana-setup/bin/nana-setup.mjs`, `packages/nana-setup/lib/hook-health.mjs`, `packages/nana-setup/lib/paths.mjs`, `packages/nana-setup/lib/settings.mjs`, `packages/nana-setup/tests/stub-pi.mjs`, `packages/nana-setup/tests/tmp-dir.mjs`
+ 
+ ### `packages/nana-setup/tests/writing-rule.test.mjs`
+ 
+diff --git a/packages/nana-pack/README.md b/packages/nana-pack/README.md
+index 380f238c..fbf73544 100644
+--- a/packages/nana-pack/README.md
++++ b/packages/nana-pack/README.md
+@@ -1292,7 +1292,7 @@ project config never contributes to either one, trusted or not.
+   assignment syntax; paths produced by shell expansion or execution remain outside its guarantee.
+   Matching more command text would not close that class (each form invites another), so none is added.
+   **Mitigation, and its limit:** *gate loosening* from such a write waits for the next
+-  `session_start`. Other active configuration blocks may apply live. The retired `postEdit` and `handoff` blocks do nothing. The OS sandbox or container remains the enforcement boundary. The agent edits policy files only through you:
++  `session_start`. Other active configuration blocks may apply live. The retired `postEdit`, `handoff` and `notify` blocks do nothing. The OS sandbox or container remains the enforcement boundary. The agent edits policy files only through you:
+   `nana-setup`, the desk settings window, or "Allow once". The compaction summary store
+   `~/.pi/agent/handoffs/**` is not a policy file. Script files are not inspected, so sandboxing
+   remains the enforcement boundary.
+@@ -1371,7 +1371,7 @@ project config never contributes to either one, trusted or not.
+   operating-system temporary directory are excluded; on POSIX, the canonical `/tmp` root is excluded too.
+   `NANA_TEST_TEMP_ROOTS` is a test seam, not configuration: when set, the reader prints a warning; on a STARTUP session, the producer journals the override once per process. Resume, fork and reload sessions do not journal it. Adopt with `nana-setup project <dir>`; dismiss once with `nana-setup project <dir> --not-a-project`.
+   The reader says listed repositories lack the complete Nana structure: a regular root `HANDOFF.md`, root `AGENTS.md`, and `docs/sessions/`. A `HANDOFF.md`-only repository remains listed, and the text does not claim it lacks that file.
+-- **Compaction** belongs to pi. Nana neither writes nor injects compaction summaries. Existing summaries remain untouched and still count as adoption evidence. Legacy `handoff` and `postEdit` configuration blocks are accepted and ignored. `NANA_HANDOFF=off` continues to suppress adoption journaling in reviewer and worker children.
++- **Compaction** belongs to pi. Nana neither writes nor injects compaction summaries. Existing summaries remain untouched and still count as adoption evidence. Legacy `handoff`, `postEdit` and `notify` configuration blocks are accepted and ignored. `NANA_HANDOFF=off` continues to suppress adoption journaling in reviewer and worker children.
+ - **Objective** injects the user's objective + current priority file into every system
+   prompt, under `## Objective and current priority (nana)` plus one line charging the session
+   to say which of those lines its spend serves. Default source `nana-objective.md` in pi's active
+diff --git a/packages/nana-pack/lib/config.ts b/packages/nana-pack/lib/config.ts
+index 5de916e7..96add45f 100644
+--- a/packages/nana-pack/lib/config.ts
++++ b/packages/nana-pack/lib/config.ts
+@@ -5,7 +5,7 @@
+  * @inputs <pi's active agent dir>/nana-pack.json (user scope) and <cwd>/.pi/nana-pack.json (project scope,
+  *  nana-trusted only), pi's trust module and trust.json, and the extension ctx (cwd, isProjectTrusted,
+  *  hasUI, ui, sessionManager)
+- * @outputs a NanaPackConfig (gate, notify, journal, objective, writing, legacy receipts) with
++ * @outputs a NanaPackConfig (gate, journal, objective, writing, legacy receipts) with
+  *  gate.stopReason set when a gate block is unusable, the resolved journal file path, compiled
+  *  allow/extra/protected regexes, user-only objective and writing blocks, and safe shared parse-failure detail in a gate stop or the user-scope objective block
+  * @effects disk (reads both config files, lstats a symlinked one, reads pi's trust store, appends the
+@@ -26,7 +26,7 @@
+  *            session (`config_agent_dir_mismatch`), and the gate runs without a user config.
+  *   project: <cwd>/.pi/nana-pack.json — NANA-TRUSTED PROJECTS ONLY. Project config can
+  *   relax the gate (allowPatterns), so a repo must not
+- *   be able to supply it by itself. Retired postEdit and handoff sections are ignored. pi auto-trusts
++ *   be able to supply it by itself. Retired postEdit, handoff and notify sections are ignored. pi auto-trusts
+  *   a folder whose `.pi/` holds nothing pi considers trust-requiring (pi 0.87.1
+  *   dist/main.js:585, dist/core/trust-manager.js:150-169), so `ctx.isProjectTrusted()`
+  *   alone is not a decision. nana-trust = isProjectTrusted() AND (pi would have asked,
+@@ -84,7 +84,6 @@ export interface GateConfig {
+ 
+ export interface NanaPackConfig {
+ 	gate: GateConfig;
+-	notify: { enabled: boolean; headless: boolean };
+ 	journal: { enabled: boolean; path: string | null };
+ 	/**
+ 	 * The owner's objective + current priority, injected into every system prompt.
+@@ -103,7 +102,6 @@ export interface NanaPackConfig {
+ 
+ const DEFAULTS: NanaPackConfig = {
+ 	gate: { extraPatterns: [], allowPatterns: [], protectedPaths: [], stopReason: null },
+-	notify: { enabled: true, headless: false },
+ 	journal: { enabled: true, path: null },
+ 	objective: { enabled: true, path: null, projectFile: null },
+ 	writing: { enabled: true },
+@@ -230,7 +228,6 @@ export function normalizePostEditCommands(value: unknown): PostEditCommand[] {
+ /** The config-file schema: block → leaf → validator. `gate.stopReason` is deliberately absent. */
+ const SCHEMA: Record<string, Record<string, Leaf>> = {
+ 	gate: { extraPatterns: regexList("i"), allowPatterns: regexList("i"), protectedPaths: regexList("i") },
+-	notify: { enabled: bool, headless: bool },
+ 	journal: { enabled: bool, path: pathOrNull },
+ 	objective: { enabled: bool, path: pathOrNull, projectFile: fileNameOrDefault },
+ 	writing: { enabled: bool },
+@@ -555,7 +552,6 @@ export function loadConfig(ctx: ConfigContext): NanaPackConfig {
+ 				: projectStop
+ 					? { ...gate, stopReason: projectStop }
+ 					: { ...gate, ...(pg as Record<string, string[]> | undefined) },
+-			notify: merge("notify", u.notify, project.notify),
+ 			journal: merge("journal", u.journal, project.journal),
+ 			// USER SCOPE ONLY — `project` is deliberately absent from this one merge.
+ 			// objective.path names a file whose contents go into EVERY session's system
+diff --git a/packages/nana-pack/lib/prompt-sections.mjs b/packages/nana-pack/lib/prompt-sections.mjs
+index 8e45b9fa..a29e4b29 100644
+--- a/packages/nana-pack/lib/prompt-sections.mjs
++++ b/packages/nana-pack/lib/prompt-sections.mjs
+@@ -6,7 +6,7 @@
+  * @effects none
+  * @errors none
+  */
+-const NANA_ORDER = ["nana-objective", "nana-handoff", "nana-writing"];
++const NANA_ORDER = ["nana-objective", "nana-writing"];
+ const NANA_KEYS = new Set(NANA_ORDER);
+ 
+ export function orderNanaSections(event) {
+diff --git a/packages/nana-pack/tests/config-handlers-malformed.test.mjs b/packages/nana-pack/tests/config-handlers-malformed.test.mjs
+index 1a6bada5..b7544f87 100644
+--- a/packages/nana-pack/tests/config-handlers-malformed.test.mjs
++++ b/packages/nana-pack/tests/config-handlers-malformed.test.mjs
+@@ -30,13 +30,13 @@ const VARIANTS = [
+ 	...[null, 7, "x", [], true].map((v) => [`whole file = ${JSON.stringify(v)}`, JSON.stringify(v), 1]),
+ 	["trailing-comma file (Opus)", '{ "notify": { "headless": false }, }', 1],
+ 	["binary garbage", "\u0000ÿ{{", 1],
+-	...["gate", "notify", "journal", "objective", "receipts"].map((b) => [`${b} = 7`, JSON.stringify({ [b]: 7 }), 1]),
++	...["gate", "notify", "journal", "objective", "receipts"].map((b) => [`${b} = 7`, JSON.stringify({ [b]: 7 }), b === "notify" ? 0 : 1]),
+ 	["sol postEdit.commands = null", JSON.stringify({ postEdit: { commands: null } }), 0],
+ 	["sol objective.path = 7", JSON.stringify({ objective: { path: 7 } }), 1],
+ 	["handoff.path = []", JSON.stringify({ handoff: { path: [] } }), 0],
+ 	["journal.path = 7", JSON.stringify({ journal: { path: 7 } }), 1],
+ 	["receipts.dir = 42", JSON.stringify({ receipts: { dir: 42 } }), 1],
+-	["notify.enabled = \"x\"", JSON.stringify({ notify: { enabled: "x" } }), 1],
++	["notify.enabled = \"x\"", JSON.stringify({ notify: { enabled: "x" } }), 0],
+ 	["gate.allowPatterns = null", JSON.stringify({ gate: { allowPatterns: null } }), 1],
+ 	["gate.allowPatterns = [\".*\", 7]", JSON.stringify({ gate: { allowPatterns: [".*", 7] } }), 1],
+ 	["{} (valid)", "{}", 0],
+diff --git a/packages/nana-pack/tests/config-normalize.test.mjs b/packages/nana-pack/tests/config-normalize.test.mjs
+index 76ae12b0..17eb241f 100644
+--- a/packages/nana-pack/tests/config-normalize.test.mjs
++++ b/packages/nana-pack/tests/config-normalize.test.mjs
+@@ -35,7 +35,6 @@ const VALUES = [null, 7, "x", [], true, {}, { unexpected: 1 }];
+ // leaf → [kind, a valid NON-default sibling value used to prove siblings survive]
+ const LEAVES = {
+ 	gate: { extraPatterns: ["regex", ["\\bterraform\\s+destroy\\b"]], allowPatterns: ["regex", ["^ls\\b"]], protectedPaths: ["regex", ["secrets\\.txt"]] },
+-	notify: { enabled: ["bool", false], headless: ["bool", true] },
+ 	journal: { enabled: ["bool", false], path: ["path", path.join(tmpDir(path.join(os.tmpdir(), "norm-j-")), "j.jsonl")] },
+ 	objective: { enabled: ["bool", false], path: ["path", "/tmp/nana-o.md"], projectFile: ["path", "OBJECTIVE.md"] },
+ 	writing: { enabled: ["bool", false] },
+@@ -43,7 +42,6 @@ const LEAVES = {
+ };
+ const DEFAULTS = {
+ 	gate: { extraPatterns: [], allowPatterns: [], protectedPaths: [] },
+-	notify: { enabled: true, headless: false },
+ 	journal: { enabled: true, path: null },
+ 	objective: { enabled: true, path: null, projectFile: null },
+ 	writing: { enabled: true },
+@@ -69,7 +67,6 @@ function isTyped(c) {
+ 	const nul = (v) => v === null || typeof v === "string";
+ 	return arrStr(c.gate.extraPatterns) && arrStr(c.gate.allowPatterns) && arrStr(c.gate.protectedPaths)
+ 		&& (c.gate.stopReason === null || typeof c.gate.stopReason === "string")
+-		&& typeof c.notify.enabled === "boolean" && typeof c.notify.headless === "boolean"
+ 		&& typeof c.journal.enabled === "boolean" && nul(c.journal.path)
+ 		&& typeof c.objective.enabled === "boolean" && nul(c.objective.path) && nul(c.objective.projectFile)
+ 		&& typeof c.writing.enabled === "boolean"
+@@ -184,9 +181,9 @@ for (const [block, leaves] of Object.entries(LEAVES)) {
+ for (const v of VALUES) {
+ 	const r = load(env({ user: VALID, projectText: JSON.stringify(v) }));
+ 	// req: R-008
+-	check(`project file = ${JSON.stringify(v)}: no throw, typed, user config intact`, !r.threw && isTyped(r.cfg) && eq(r.cfg.notify, VALID.notify));
++	check(`project file = ${JSON.stringify(v)}: no throw, typed, user config intact`, !r.threw && isTyped(r.cfg) && eq(r.cfg.journal, VALID.journal));
+ }
+-console.log(`${fails ? "FAIL" : "PASS"} matrix: ${total - failed.length}/${total} checks (8 blocks × leaves × ${VALUES.length} values, user + trusted project)`);
++console.log(`${fails ? "FAIL" : "PASS"} matrix: ${total - failed.length}/${total} checks (${Object.keys(LEAVES).length} blocks × leaves × ${VALUES.length} values, user + trusted project)`);
+ for (const f of failed.slice(0, 20)) console.log("  FAIL", f);
+ 
+ // ── named cases ──
+@@ -197,10 +194,10 @@ for (const f of failed.slice(0, 20)) console.log("  FAIL", f);
+ {
+ 	const text = '{\n  "notify": { "headless": true },\n  "gate": { "extraPatterns": ["x"], },\n}\n';
+ 	const r = load(env({ userText: text }));
+-	named("Opus trailing-comma file: no throw, file contributes nothing", !r.threw && r.cfg.notify.headless === false);
++	named("Opus trailing-comma file: no throw, file contributes nothing", !r.threw && r.cfg.journal.enabled === true);
+ 	named("Opus trailing-comma file: gate stops conservatively (no valid policy in this process)", PARSE_STOP.test(r.cfg?.gate.stopReason ?? ""));
+ 	const p = load(env({ user: VALID, projectText: text }));
+-	named("trailing-comma PROJECT file: contributes nothing, user config intact", !p.threw && eq(p.cfg.gate.allowPatterns, VALID.gate.allowPatterns) && eq(p.cfg.notify, VALID.notify));
++	named("trailing-comma PROJECT file: contributes nothing, user config intact", !p.threw && eq(p.cfg.gate.allowPatterns, VALID.gate.allowPatterns) && eq(p.cfg.journal, VALID.journal));
+ 	named("trailing-comma PROJECT file: gate stops conservatively (no valid project policy in this process)", PARSE_PSTOP.test(p.cfg?.gate.stopReason ?? ""));
+ }
+ {
+@@ -211,8 +208,8 @@ for (const f of failed.slice(0, 20)) console.log("  FAIL", f);
+ 	check("legacy receipts config is accepted without diagnostics or receipt files", !r.threw && r.cfg.receipts.enabled === true && r.cfg.receipts.dir === "legacy-receipts" && !fs.existsSync(path.join(e.home, ".pi", "agent", "nana-journal.jsonl")) && !fs.existsSync(path.join(e.ctx.cwd, "legacy-receipts")));
+ }
+ {
+-	const r = load(env({ userText: "﻿" + JSON.stringify({ notify: { headless: true } }) }));
+-	named("BOM-prefixed file parses", !r.threw && r.cfg.notify.headless === true);
++	const r = load(env({ userText: "﻿" + JSON.stringify({ journal: { enabled: false } }) }));
++	named("BOM-prefixed file parses", !r.threw && r.cfg.journal.enabled === false);
+ }
+ for (const bytes of ["", "\u0000\u0001", "null", "[1,2]", '"str"', "{", "{}}"]) {
+ 	const r = load(env({ userText: bytes }));
+diff --git a/packages/nana-setup/lib/doctor.mjs b/packages/nana-setup/lib/doctor.mjs
+index 63a803e4..8163a962 100644
+--- a/packages/nana-setup/lib/doctor.mjs
++++ b/packages/nana-setup/lib/doctor.mjs
+@@ -11,7 +11,7 @@
+  *  for invalid nana-pack JSON, a FAIL `pi objective.path` row (naming the value and the default file) only when
+  *  that value is present and neither a string nor null, and a win32-only note row naming the Claude Code hooks' CLAUDE_CODE_EXEC_FLOOR;
+  *  knowledgeIndexState(), knowledgeSourcesState(), memoryLinkState(); STATUS (ok | fail | note | warn); NODE_FLOOR
+- *  ("22.18"); DESK_NODE_FLOOR ("22.19"); historical PI_SUBAGENTS_FLOOR for test fixtures; parsePlistValues(); nodeMeetsFloor(); versionAtLeast(); skillLinkState()
++ *  ("22.18"); DESK_NODE_FLOOR ("22.19"); parsePlistValues(); nodeMeetsFloor(); versionAtLeast(); skillLinkState()
+  *  { ok, detail }; projectFileState() { status, kind, detail }; packageSourceState(); firstOnPath(); winShimState()
+  * @effects disk (reads only), process (spawns node, a bounded pi --version process tree and launchctl to probe)
+  * @errors none thrown — a missing, unparseable or wrong-kind piece becomes a fail row, a
+@@ -178,8 +178,6 @@ export function nodeMeetsFloor(version, floor = NODE_FLOOR) {
+ 	return a > fa || (a === fa && b >= fb);
+ }
+ 
+-/** Historical fixture version for existing test homes only; no runtime check or install uses it. */
+-export const PI_SUBAGENTS_FLOOR = "0.75.0";
+ /** chosen: cap diagnostic output while still naming common broken links, 2026-10-07. */
+ export const MEMORY_LINK_ISSUE_LIMIT = 30;
+ 
+diff --git a/packages/nana-setup/tests/desk-service.test.mjs b/packages/nana-setup/tests/desk-service.test.mjs
+index caff20ec..311e08b1 100644
+--- a/packages/nana-setup/tests/desk-service.test.mjs
++++ b/packages/nana-setup/tests/desk-service.test.mjs
+@@ -56,7 +56,6 @@ if (process.platform !== "darwin") {
+ 	process.exit(fails);
+ }
+ 
+-const { PI_SUBAGENTS_FLOOR } = await import(new URL("../lib/doctor.mjs", import.meta.url).href);
+ 
+ const tmps = [];
+ function freshHome() {
+@@ -68,7 +67,7 @@ function freshHome() {
+ 	// installs — seed it at the floor so this fixture reads as an already-set-up machine.
+ 	const subagentsDir = path.join(td, ".pi", "agent", "npm", "node_modules", "pi-subagents");
+ 	fs.mkdirSync(subagentsDir, { recursive: true });
+-	fs.writeFileSync(path.join(subagentsDir, "package.json"), JSON.stringify({ name: "pi-subagents", version: PI_SUBAGENTS_FLOOR }));
++	fs.writeFileSync(path.join(subagentsDir, "package.json"), JSON.stringify({ name: "pi-subagents", version: "0.75.0" }));
+ 	return td;
+ }
+ const run = (args) => args[0] === "doctor"
+diff --git a/packages/nana-setup/tests/doctor-fix-line.test.mjs b/packages/nana-setup/tests/doctor-fix-line.test.mjs
+index 6166ec52..fbedb216 100644
+--- a/packages/nana-setup/tests/doctor-fix-line.test.mjs
++++ b/packages/nana-setup/tests/doctor-fix-line.test.mjs
+@@ -1,7 +1,7 @@
+ /**
+  * @module packages/nana-setup/tests/doctor-fix-line.test.mjs
+  * @purpose Pin doctor's final repair line, and the `PATH resolves pi-review` row's own advice, to the changes install's dry run can actually make.
+- * @inputs The nana-setup CLI, scratch homes and working folders, a pi stub, and PI_SUBAGENTS_FLOOR.
++ * @inputs The nana-setup CLI, scratch homes and working folders, a pi stub, and a historical pi-subagents fixture.
+  * @outputs PASS/FAIL lines for R-1990 through R-1997 and R-2320 through R-2325, and a final failure-count summary.
+  * @effects disk (temporary fixtures), process (runs install and doctor with sanitized environments).
+  * @errors Failed assertions print their observed output and make the test process exit nonzero.
+@@ -11,7 +11,6 @@ import * as fs from "node:fs";
+ import * as os from "node:os";
+ import * as path from "node:path";
+ import { fileURLToPath, pathToFileURL } from "node:url";
+-import { PI_SUBAGENTS_FLOOR } from "../lib/doctor.mjs";
+ import { withPiStub } from "./stub-pi.mjs";
+ import { tmpDir } from "./tmp-dir.mjs";
+ 
+@@ -30,7 +29,7 @@ function fixtureHome(name, { subagents = true } = {}) {
+ 	if (subagents) {
+ 		const packageDir = path.join(home, ".pi", "agent", "npm", "node_modules", "pi-subagents");
+ 		fs.mkdirSync(packageDir, { recursive: true });
+-		fs.writeFileSync(path.join(packageDir, "package.json"), JSON.stringify({ name: "pi-subagents", version: PI_SUBAGENTS_FLOOR }));
++		fs.writeFileSync(path.join(packageDir, "package.json"), JSON.stringify({ name: "pi-subagents", version: "0.75.0" }));
+ 	}
+ 	return home;
+ }
+diff --git a/packages/nana-setup/tests/hooks-win32-exec.test.mjs b/packages/nana-setup/tests/hooks-win32-exec.test.mjs
+index 4f88ea91..783d2c71 100644
+--- a/packages/nana-setup/tests/hooks-win32-exec.test.mjs
++++ b/packages/nana-setup/tests/hooks-win32-exec.test.mjs
+@@ -74,7 +74,7 @@ try {
+ 	// doctor fails `pi pi-subagents` regardless of anything this lane changed.
+ 	const subagentsDir = path.join(home, ".pi", "agent", "npm", "node_modules", "pi-subagents");
+ 	fs.mkdirSync(subagentsDir, { recursive: true });
+-	const piSubagentsVersion = /PI_SUBAGENTS_FLOOR\s*=\s*"([^"]+)"/.exec(fs.readFileSync(path.join(worktree, "packages", "nana-setup", "lib", "doctor.mjs"), "utf8"))?.[1] ?? "0.75.0";
++	const piSubagentsVersion = "0.75.0"; // Historical fixture, no runtime floor.
+ 	fs.writeFileSync(path.join(subagentsDir, "package.json"), JSON.stringify({ name: "pi-subagents", version: piSubagentsVersion }));
+ 	fs.mkdirSync(path.join(home, ".pi", "agent", "nana-knowledge"), { recursive: true });
+ 	fs.writeFileSync(path.join(home, ".pi", "agent", "nana-knowledge", "sources.json"), JSON.stringify({ roots: [] }));
+diff --git a/packages/nana-setup/tests/install.test.mjs b/packages/nana-setup/tests/install.test.mjs
+index 8e1761fd..0d408929 100644
+--- a/packages/nana-setup/tests/install.test.mjs
++++ b/packages/nana-setup/tests/install.test.mjs
+@@ -18,7 +18,6 @@ import * as path from "node:path";
+ import { fileURLToPath } from "node:url";
+ 
+ const { commandInvokes, desiredHooks, entryInvokes, hookTargets, shq } = await import(new URL("../lib/settings.mjs", import.meta.url).href);
+-const { PI_SUBAGENTS_FLOOR } = await import(new URL("../lib/doctor.mjs", import.meta.url).href);
+ const { ruleSource } = await import(new URL("../lib/steps.mjs", import.meta.url).href);
+ const { platform } = await import(new URL("../lib/paths.mjs", import.meta.url).href);
+ 
+@@ -39,7 +38,7 @@ const tmps = [];
+ /** The pi-subagents vendor package nana-setup only READS (never installs — architecture-ruling
+  *  §2): every throwaway home seeds it at the floor, the way a real, already-set-up machine has
+  *  it, so doctor's version check (R-364) doesn't fail every fixture that isn't testing it. */
+-function seedPiSubagents(td, version = PI_SUBAGENTS_FLOOR) {
++function seedPiSubagents(td, version = "0.75.0") {
+ 	const dir = path.join(td, ".pi", "agent", "npm", "node_modules", "pi-subagents");
+ 	fs.mkdirSync(dir, { recursive: true });
+ 	fs.writeFileSync(path.join(dir, "package.json"), JSON.stringify({ name: "pi-subagents", version }));
+diff --git a/packages/nana-setup/tests/linked-claude-folder.test.mjs b/packages/nana-setup/tests/linked-claude-folder.test.mjs
+index f006ca98..99290cfc 100644
+--- a/packages/nana-setup/tests/linked-claude-folder.test.mjs
++++ b/packages/nana-setup/tests/linked-claude-folder.test.mjs
+@@ -1,7 +1,7 @@
+ /**
+  * @module packages/nana-setup/tests/linked-claude-folder.test.mjs
+  * @purpose Pin install's and doctor's behavior for linked Claude folders, including retired-artifact advice, healthy-row parity, and unreachable-folder preflight refusals.
+- * @inputs The nana-setup CLI, `bin/stale-copies.mjs`, scratch homes and working folders, a pi stub, and PI_SUBAGENTS_FLOOR.
++ * @inputs The nana-setup CLI, `bin/stale-copies.mjs`, scratch homes and working folders, a pi stub, and a historical pi-subagents fixture.
+  * @outputs PASS/FAIL lines for R-2290 through R-2294 and R-2701 through R-2705, and a final SUMMARY line.
+  * @effects disk (temporary fixtures, including directory junctions/symlinks and file symlinks), process (runs install, doctor and stale-copies with sanitized environments).
+  * @errors Failed assertions print their observed output; the test process exits nonzero on any failure.
+@@ -11,7 +11,6 @@ import * as fs from "node:fs";
+ import * as os from "node:os";
+ import * as path from "node:path";
+ import { fileURLToPath } from "node:url";
+-import { PI_SUBAGENTS_FLOOR } from "../lib/doctor.mjs";
+ import { pkgRoot } from "../lib/paths.mjs";
+ import { CLAUDE_SKILLS } from "../lib/steps.mjs";
+ import { STALE_PREFIX } from "../lib/stale-copies-config.mjs";
+@@ -38,7 +37,7 @@ function fixtureHome(name) {
+ 	fs.writeFileSync(path.join(home, ".pi", "agent", "nana-knowledge", "sources.json"), '{"roots":[]}');
+ 	const packageDir = path.join(home, ".pi", "agent", "npm", "node_modules", "pi-subagents");
+ 	fs.mkdirSync(packageDir, { recursive: true });
+-	fs.writeFileSync(path.join(packageDir, "package.json"), JSON.stringify({ name: "pi-subagents", version: PI_SUBAGENTS_FLOOR }));
++	fs.writeFileSync(path.join(packageDir, "package.json"), JSON.stringify({ name: "pi-subagents", version: "0.75.0" }));
+ 	return home;
+ }
+ 
+diff --git a/packages/nana-setup/tests/relative-agent-dir.test.mjs b/packages/nana-setup/tests/relative-agent-dir.test.mjs
+index ae6abcf1..f1408f32 100644
+--- a/packages/nana-setup/tests/relative-agent-dir.test.mjs
++++ b/packages/nana-setup/tests/relative-agent-dir.test.mjs
+@@ -1,7 +1,7 @@
+ /**
+  * @module packages/nana-setup/tests/relative-agent-dir.test.mjs
+  * @purpose Pins that an AMBIENT relative PI_CODING_AGENT_DIR is refused by `install`, `project` and `project --check` with the cwd and the remedy named, while an explicit --pi-home is honoured and `doctor` warns
+- * @inputs bin/nana-setup.mjs with a relative PI_CODING_AGENT_DIR in the environment, throwaway home and project dirs, and lib/doctor.mjs's PI_SUBAGENTS_FLOOR
++ * @inputs bin/nana-setup.mjs with a relative PI_CODING_AGENT_DIR in the environment, throwaway home and project dirs, and a historical pi-subagents fixture
+  * @outputs PASS/FAIL lines per check on stdout, and exit 1 when any check fails
+  * @effects disk (throwaway home and project dirs), process (sets PI_CODING_AGENT_DIR, spawns the setup CLI)
+  * @errors a failed check prints FAIL with the observed value and the run exits 1; an unexpected throw propagates and fails the run
+@@ -23,7 +23,6 @@ import { fileURLToPath } from "node:url";
+ 
+ const pkg = path.resolve(fileURLToPath(new URL("..", import.meta.url)));
+ const cli = path.join(pkg, "bin", "nana-setup.mjs");
+-const { PI_SUBAGENTS_FLOOR } = await import(new URL("../lib/doctor.mjs", import.meta.url).href);
+ 
+ let fails = 0;
+ const check = (n, ok, extra) => {
+@@ -130,7 +129,7 @@ try {
+ 			fs.writeFileSync(path.join(relHome, ".pi", "agent", "nana-knowledge", "sources.json"), JSON.stringify({ roots: [] }));
+ 			const subagentsDir = path.join(relHome, ".pi", "agent", "npm", "node_modules", "pi-subagents");
+ 			fs.mkdirSync(subagentsDir, { recursive: true });
+-			fs.writeFileSync(path.join(subagentsDir, "package.json"), JSON.stringify({ name: "pi-subagents", version: PI_SUBAGENTS_FLOOR }));
++			fs.writeFileSync(path.join(subagentsDir, "package.json"), JSON.stringify({ name: "pi-subagents", version: "0.75.0" }));
+ 
+ 			const installEnv = { ...process.env };
+ 			delete installEnv.PI_CODING_AGENT_DIR;
+diff --git a/packages/nana-setup/tests/rulings-install.test.mjs b/packages/nana-setup/tests/rulings-install.test.mjs
+index 5d679ab3..0a8efc97 100644
+--- a/packages/nana-setup/tests/rulings-install.test.mjs
++++ b/packages/nana-setup/tests/rulings-install.test.mjs
+@@ -32,7 +32,6 @@ import { fileURLToPath } from "node:url";
+ const pkg = path.resolve(fileURLToPath(new URL("..", import.meta.url)));
+ const cli = path.join(pkg, "bin", "nana-setup.mjs");
+ const { ruleSource } = await import(new URL("../lib/steps.mjs", import.meta.url).href);
+-const { PI_SUBAGENTS_FLOOR } = await import(new URL("../lib/doctor.mjs", import.meta.url).href);
+ const { RULINGS_FILE, SEAT_GUIDE_FILE, SEAT_GUIDE_HEADING } = await import(new URL("../../nana-pack/lib/rulings-config.mjs", import.meta.url).href);
+ const { PI_TURN } = await import(new URL("../lib/install-check-config.mjs", import.meta.url).href);
+ 
+@@ -57,7 +56,7 @@ function freshRoots() {
+ 	fs.writeFileSync(path.join(P, "nana-knowledge", "sources.json"), JSON.stringify({ roots: [] }));
+ 	const subagentsDir = path.join(P, "npm", "node_modules", "pi-subagents");
+ 	fs.mkdirSync(subagentsDir, { recursive: true });
+-	fs.writeFileSync(path.join(subagentsDir, "package.json"), JSON.stringify({ name: "pi-subagents", version: PI_SUBAGENTS_FLOOR }));
++	fs.writeFileSync(path.join(subagentsDir, "package.json"), JSON.stringify({ name: "pi-subagents", version: "0.75.0" }));
+ 	return { H, P };
+ }
+ const run = (args, env) => {
+diff --git a/packages/nana-setup/tests/settings-lock.test.mjs b/packages/nana-setup/tests/settings-lock.test.mjs
+index d2c4124a..1d392e51 100644
+--- a/packages/nana-setup/tests/settings-lock.test.mjs
++++ b/packages/nana-setup/tests/settings-lock.test.mjs
+@@ -11,7 +11,6 @@ import * as fs from "node:fs";
+ import * as os from "node:os";
+ import * as path from "node:path";
+ import { fileURLToPath } from "node:url";
+-import { PI_SUBAGENTS_FLOOR } from "../lib/doctor.mjs";
+ import { removalCommands, SETTINGS_LOCK_NAME } from "../lib/settings-lock.mjs";
+ import { withPiStub } from "./stub-pi.mjs";
+ import { tmpDir } from "./tmp-dir.mjs";
+@@ -36,7 +35,7 @@ function fixtureHome(name, { subagents = true } = {}) {
+ 	if (subagents) {
+ 		const packageDir = path.join(home, ".pi", "agent", "npm", "node_modules", "pi-subagents");
+ 		fs.mkdirSync(packageDir, { recursive: true });
+-		fs.writeFileSync(path.join(packageDir, "package.json"), JSON.stringify({ name: "pi-subagents", version: PI_SUBAGENTS_FLOOR }));
++		fs.writeFileSync(path.join(packageDir, "package.json"), JSON.stringify({ name: "pi-subagents", version: "0.75.0" }));
+ 	}
+ 	return home;
+ }
+diff --git a/packages/nana-setup/tests/setup-tail.test.mjs b/packages/nana-setup/tests/setup-tail.test.mjs
+index 152e3200..acd72e0a 100644
+--- a/packages/nana-setup/tests/setup-tail.test.mjs
++++ b/packages/nana-setup/tests/setup-tail.test.mjs
+@@ -259,6 +259,34 @@ check('M9: a sole retired link supports dry run repeat and foreign refusal', ()
+   assert.equal(fs.readlinkSync(link), before);
+ }));
+ 
++// req: R-3890
++check('M6: dead floor notify and prompt order are gone and legacy notify is silent', () => fixture(async ({ home, dir }) => {
++  const misses = [];
++  const doctor = await import('../lib/doctor.mjs');
++  if ('PI_SUBAGENTS_FLOOR' in doctor) misses.push('unused floor export');
++  if (fs.readFileSync(path.join(repo, 'packages/nana-pack/lib/prompt-sections.mjs'), 'utf8').includes('"nana-handoff"')) misses.push('retired prompt order');
++  const config = await import('../../nana-pack/lib/config.ts');
++  const original = process.env.PI_CODING_AGENT_DIR;
++  const agent = path.join(home, 'agent');
++  process.env.PI_CODING_AGENT_DIR = agent;
++  fs.mkdirSync(agent, { recursive: true });
++  try {
++    for (const notify of [{ enabled: false, headless: true }, { enabled: 'bad' }, 7]) {
++      const normalized = config.normalizeRaw({ notify });
++      if (normalized.problems.length || 'notify' in normalized.blocks) misses.push(`normalized ${JSON.stringify(notify)}`);
++      fs.writeFileSync(path.join(agent, 'nana-pack.json'), JSON.stringify({ notify }));
++      const notices = [];
++      const loaded = config.loadConfig({ cwd: dir, hasUI: true, ui: { notify: (...args) => notices.push(args) } });
++      if ('notify' in loaded || notices.length) misses.push(`loaded ${JSON.stringify(notify)}`);
++    }
++    if (fs.existsSync(path.join(agent, 'nana-journal.jsonl'))) misses.push('legacy config diagnostic');
++  } finally {
++    if (original === undefined) delete process.env.PI_CODING_AGENT_DIR;
++    else process.env.PI_CODING_AGENT_DIR = original;
++  }
++  assert.deepEqual(misses, []);
++}));
++
+ let failures = 0;
+ for (const { title, fn } of cases) {
+   let timer;
+diff --git a/packages/nana-setup/tests/skills-and-standards.test.mjs b/packages/nana-setup/tests/skills-and-standards.test.mjs
+index f8f07db1..711cc3c6 100644
+--- a/packages/nana-setup/tests/skills-and-standards.test.mjs
++++ b/packages/nana-setup/tests/skills-and-standards.test.mjs
+@@ -22,7 +22,6 @@ const cli = path.join(pkg, "bin", "nana-setup.mjs");
+ const repo = path.resolve(pkg, "..", "..");
+ const SKILL_SRC = path.join(repo, "packages", "nana-pack", "skills", "requirements");
+ const RULE_SRC = path.join(pkg, "claude", "rules", "nana-standards.md");
+-const { PI_SUBAGENTS_FLOOR } = await import(new URL("../lib/doctor.mjs", import.meta.url).href);
+ 
+ let passes = 0;
+ let fails = 0;
+@@ -43,7 +42,7 @@ function freshHome() {
+ 	// installs — seed it at the floor so this fixture reads as an already-set-up machine.
+ 	const subagentsDir = path.join(td, ".pi", "agent", "npm", "node_modules", "pi-subagents");
+ 	fs.mkdirSync(subagentsDir, { recursive: true });
+-	fs.writeFileSync(path.join(subagentsDir, "package.json"), JSON.stringify({ name: "pi-subagents", version: PI_SUBAGENTS_FLOOR }));
++	fs.writeFileSync(path.join(subagentsDir, "package.json"), JSON.stringify({ name: "pi-subagents", version: "0.75.0" }));
+ 	return td;
+ }
+ const run = (args, env) => {
+diff --git a/packages/nana-setup/tests/win32-degrade.test.mjs b/packages/nana-setup/tests/win32-degrade.test.mjs
+index d5402b28..dd338c60 100644
+--- a/packages/nana-setup/tests/win32-degrade.test.mjs
++++ b/packages/nana-setup/tests/win32-degrade.test.mjs
+@@ -21,7 +21,6 @@ import { fileURLToPath } from "node:url";
+ const pkg = path.resolve(fileURLToPath(new URL("..", import.meta.url)));
+ const cli = path.join(pkg, "bin", "nana-setup.mjs");
+ const repo = path.resolve(pkg, "..", "..");
+-const { PI_SUBAGENTS_FLOOR } = await import(new URL("../lib/doctor.mjs", import.meta.url).href);
+ const { CLAUDE_CODE_EXEC_FLOOR, desiredHooks, shq } = await import(new URL("../lib/settings.mjs", import.meta.url).href);
+ const { PI_REVIEW_BIN, PI_WORKER_BIN, NANA_LAND_BIN, NANA_SETUP_BIN, NANA_WRITING_BIN } = await import(new URL("../lib/steps.mjs", import.meta.url).href);
+ const { renderWinShims } = await import(new URL("../lib/win-shims.mjs", import.meta.url).href);
+@@ -43,7 +42,7 @@ function freshHome() {
+ 	// installs — seed it at the floor so this fixture reads as an already-set-up machine.
+ 	const subagentsDir = path.join(td, ".pi", "agent", "npm", "node_modules", "pi-subagents");
+ 	fs.mkdirSync(subagentsDir, { recursive: true });
+-	fs.writeFileSync(path.join(subagentsDir, "package.json"), JSON.stringify({ name: "pi-subagents", version: PI_SUBAGENTS_FLOOR }));
++	fs.writeFileSync(path.join(subagentsDir, "package.json"), JSON.stringify({ name: "pi-subagents", version: "0.75.0" }));
+ 	return td;
+ }
+ const run = (args, env = {}, cwd = process.cwd()) => {
+diff --git a/packages/nana-setup/tests/win32-hook-repair.test.mjs b/packages/nana-setup/tests/win32-hook-repair.test.mjs
+index f46dad62..5a78f9e3 100644
+--- a/packages/nana-setup/tests/win32-hook-repair.test.mjs
++++ b/packages/nana-setup/tests/win32-hook-repair.test.mjs
+@@ -16,7 +16,6 @@ import { fileURLToPath } from "node:url";
+ 
+ const pkg = path.resolve(fileURLToPath(new URL("..", import.meta.url)));
+ const cli = path.join(pkg, "bin", "nana-setup.mjs");
+-const { PI_SUBAGENTS_FLOOR } = await import(new URL("../lib/doctor.mjs", import.meta.url).href);
+ const { hookSettingsRows } = await import(new URL("../lib/hook-health.mjs", import.meta.url).href);
+ const { repoRoot } = await import(new URL("../lib/paths.mjs", import.meta.url).href);
+ const { desiredHooks, retiredKnowledgeHook } = await import(new URL("../lib/settings.mjs", import.meta.url).href);
+@@ -33,7 +32,7 @@ function freshHome() {
+ 	fs.writeFileSync(path.join(home

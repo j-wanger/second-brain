@@ -1,0 +1,31 @@
+9dca975faf0af6eab431bc8d8af63bead30d508f
+Sun Oct 18 20:24:09 2026 -0400
+win-python-template: PT1 check (R-1360 implemented) and the cp1252 fix
+
+Add the forced-cp1252 check to templates-render.test.mjs for the Python scaffold
+and adopt renders (SKIP/FAIL-under-NANA_TEST_REQUIRE_COPIER=1 when uvx cannot
+resolve pytest). Confirmed red on the unchanged template (162 pass, 2 fail);
+seven of the trace tests plus test_code_map.py's impact test fail under
+PYTHONIOENCODING=cp1252 + LC_ALL=en_US.ISO8859-1 (pytester hardcodes a UTF-8
+decode of a child that writes cp1252; the two cli() helpers decode with the
+parent's locale).
+
+Fix: an autouse PYTHONIOENCODING=utf-8 fixture in the trace test's pytester
+children, and both sides pinned to UTF-8 in test_code_map.py's and
+test_readme_check.py's cli() helpers (encoding="utf-8" plus
+PYTHONIOENCODING=utf-8 in the child env). Confirmed green after the fix (164
+pass, 0 fail).
+
+The adopt-mode call deselects test_this_project_headers_and_map_are_current and
+test_this_project_readme_passes: an adopt render skips the README/map starters
+by design (copier.yml's adopt help text), so those two self-tests fail under
+ANY encoding there, verified against the default encoding too — unrelated to
+the cp1252 decode mismatch this check pins.
+
+R-1360 flips to implemented; the trace rail's own convention (CALL_NAMES
+includes "check") requires the `req:` marker directly above a literal
+check("...", ...) call, so the evidence cell cites the source's own
+${language} placeholder text rather than the interpolated "python".
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+

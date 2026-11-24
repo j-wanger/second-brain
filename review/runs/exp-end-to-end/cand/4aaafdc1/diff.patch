@@ -1,0 +1,355 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 02974ede..df031552 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -1746,6 +1746,11 @@ Status: active
+ | R-1476 | WHEN the locked suite command runs npm test with no filter, the locked suite command shall pass `--jobs=` followed by NANA_SUITE_JOBS when that is set and not empty, otherwise by the declared suite job count. | implemented | `packages/nana-pack/tests/test-locked.test.mjs::R-1476: an unfiltered locked run passes --jobs= with NANA_SUITE_JOBS, or the declared suite job count when it is unset or empty, to npm test` |
+ | R-1477 | IF a `--jobs` argument is not `--jobs=` followed by a whole number of 1 or more THEN the test runner shall exit 1 naming that argument before it starts any test file. | implemented | `packages/nana-pack/tests/test-runner-parallel.test.mjs::R-1477: --jobs=0, --jobs=abc, --jobs=2.5, --jobs= and a bare --jobs each exit 1 naming the argument before any file starts` |
+ | R-1521 | The declared Windows skip list shall name no apps/bench test file. | implemented | `packages/nana-pack/tests/test-runner.test.mjs::R-1521: the declared Windows skip list names no bench test file` |
++| R-1770 | WHEN git's first removal of a scratch worktree fails at a shard's end, the mutation runner shall remove its git worktree entry and scratch folder after a one-shard or three-shard run. | implemented | `packages/nana-pack/tests/mutation-runner.test.mjs::mutation runner: when git's first remove of a scratch worktree fails at a shard's end, at one shard and at three, git worktree list names only the lane repository and no scratch folder is left` |
++| R-1771 | WHEN git's first removal of a dead shard's scratch worktree fails, the mutation runner shall remove its git worktree entry and scratch folder. | implemented | `packages/nana-pack/tests/mutation-runner.test.mjs::mutation runner: when git's first remove of a dead shard's scratch worktree fails, the parent leaves git worktree list naming only the lane repository and no scratch folder` |
++| R-1772 | WHEN the mutation runner cleans its own scratch worktree after an initial removal failure, it shall leave every other live or missing-folder worktree entry listed. | implemented | `packages/nana-pack/tests/mutation-runner.test.mjs::mutation runner: a worktree entry the runner did not create, live or with its folder missing, is still listed after a run whose own first remove failed` |
++| R-1773 | WHEN git keeps refusing to remove a scratch worktree, the mutation runner shall retry exactly three times at least 250 milliseconds apart, and stop retrying when an entry is no longer listed or a removal succeeds. | implemented | `packages/nana-pack/tests/mutation-runner.test.mjs::mutation runner: a scratch worktree entry git keeps refusing to remove is removed again exactly the configured retry count of times, at least the configured delay apart, and one the first retry removes is not removed again`, `packages/nana-pack/tests/mutation-runner.test.mjs::mutation runner: sealed cleanup values: the retry count and the retry delay` |
++| R-1774 | IF a scratch worktree entry remains listed after the configured retries at a shard's end or after a dead shard, THEN the mutation runner shall name that entry and the retry count once in its output and once in its record. | implemented | `packages/nana-pack/tests/mutation-runner.test.mjs::mutation runner: a scratch worktree entry still listed after the last retry, at a shard's end and after a dead shard, is named with its retry count once in the output and once in the record` |
+ 
+ ## FEAT-032 · Keep instructions and documentation accurate
+ Purpose: Check documentation and skill commands against the interfaces and files they claim to describe.
+diff --git a/docs/code-map.md b/docs/code-map.md
+index 5eda6f32..0cf768f7 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -1308,7 +1308,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ 
+ - **purpose** — Hold the mutation runner's tunables and contract values, each with its provenance.
+ - **inputs** — none
+-- **outputs** — SHARDS_DEFAULT, STAGGER_SECS_DEFAULT, FILE_TIMEOUT_MS, BASELINE_RETRIES, DRAIN_MS, SCRATCH_PREFIX, MAIN_BRANCH, ENV_NAMES, LOCK_SUFFIX, TABLE_HASH_ALGO, OVERRIDABLE, EXIT_REFUSED, EXIT_TABLE_FAULT, SIGNAL_EXITS, CHILD_NODE_ARGS, TASKKILL_ARGS, TS_CHECK_ARGS, NPM_COMMAND, NPM_KEYS, GLOBAL_PREFIX_KEY, logName
++- **outputs** — SHARDS_DEFAULT, STAGGER_SECS_DEFAULT, FILE_TIMEOUT_MS, BASELINE_RETRIES, WORKTREE_REMOVE_RETRIES, WORKTREE_REMOVE_RETRY_MS, DRAIN_MS, SCRATCH_PREFIX, MAIN_BRANCH, ENV_NAMES, LOCK_SUFFIX, TABLE_HASH_ALGO, OVERRIDABLE, EXIT_REFUSED, EXIT_TABLE_FAULT, SIGNAL_EXITS, CHILD_NODE_ARGS, TASKKILL_ARGS, TS_CHECK_ARGS, NPM_COMMAND, NPM_KEYS, GLOBAL_PREFIX_KEY, logName
+ - **effects** — none
+ - **errors** — none
+ - **callers** — `packages/nana-pack/lib/mutation-runner.mjs`, `packages/nana-pack/tests/mutation-runner.test.mjs`
+diff --git a/docs/requirements-tree.md b/docs/requirements-tree.md
+index 2917b7c5..f5d44c87 100644
+--- a/docs/requirements-tree.md
++++ b/docs/requirements-tree.md
+@@ -220,7 +220,7 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+     Parent: CAP-06 · Rows: 22 · IDs: R-265, R-432, R-447–R-450, R-452–R-454, R-458, R-459, R-465, R-493–R-499, R-940, R-943, R-944
+ - **CAP-07 · Keep code and promises checkable**
+   Purpose: Make requirements, code structure, checks and engineering rules inspectable with explicit limits.
+-  Parent: — · Rows: 281 · IDs: R-084–R-107, R-243, R-247, R-287–R-294, R-544, R-578–R-580, R-583, R-598–R-619, R-626, R-627, R-629, R-644, R-648, R-649, R-655–R-658, R-680, R-681, R-756, R-757, R-782–R-794, R-860–R-864, R-866, R-868, R-870, R-898, R-899, R-910–R-918, R-920, R-948, R-949, R-993, R-994, R-1000, R-1001, R-1012–R-1030, R-1038, R-1040–R-1043, R-1154–R-1184, R-1187, R-1230–R-1244, R-1270–R-1278, R-1301, R-1322, R-1361, R-1380–R-1383, R-1460–R-1463, R-1470–R-1477, R-1480, R-1510–R-1515, R-1521, R-1550–R-1557, R-1570, R-1571, R-1630–R-1633, R-1640–R-1643, R-1650–R-1655, R-1660–R-1665, R-1700–R-1703, R-1740–R-1743, G-001–G-022
++  Parent: — · Rows: 286 · IDs: R-084–R-107, R-243, R-247, R-287–R-294, R-544, R-578–R-580, R-583, R-598–R-619, R-626, R-627, R-629, R-644, R-648, R-649, R-655–R-658, R-680, R-681, R-756, R-757, R-782–R-794, R-860–R-864, R-866, R-868, R-870, R-898, R-899, R-910–R-918, R-920, R-948, R-949, R-993, R-994, R-1000, R-1001, R-1012–R-1030, R-1038, R-1040–R-1043, R-1154–R-1184, R-1187, R-1230–R-1244, R-1270–R-1278, R-1301, R-1322, R-1361, R-1380–R-1383, R-1460–R-1463, R-1470–R-1477, R-1480, R-1510–R-1515, R-1521, R-1550–R-1557, R-1570, R-1571, R-1630–R-1633, R-1640–R-1643, R-1650–R-1655, R-1660–R-1665, R-1700–R-1703, R-1740–R-1743, R-1770–R-1774, G-001–G-022
+   - **FEAT-028 · Maintain requirement identity and trace links**
+     Purpose: Keep stable requirement records and syntactic test links, while making the checker's limited guarantees explicit.
+     Status: active
+@@ -240,7 +240,7 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+     Purpose: Execute the test suite with appropriate collection, isolation, liveness, output and environmental controls.
+     Status: active
+     Also applies: —
+-    Parent: CAP-07 · Rows: 67 · IDs: R-544, R-600–R-619, R-626, R-627, R-648, R-898, R-899, R-910–R-918, R-948, R-949, R-1230–R-1244, R-1270, R-1322, R-1380–R-1383, R-1470–R-1477, R-1521
++    Parent: CAP-07 · Rows: 72 · IDs: R-544, R-600–R-619, R-626, R-627, R-648, R-898, R-899, R-910–R-918, R-948, R-949, R-1230–R-1244, R-1270, R-1322, R-1380–R-1383, R-1470–R-1477, R-1521, R-1770–R-1774
+   - **FEAT-032 · Keep instructions and documentation accurate**
+     Purpose: Check documentation and skill commands against the interfaces and files they claim to describe.
+     Status: active
+diff --git a/packages/nana-pack/README.md b/packages/nana-pack/README.md
+index ddf27d8d..2b59ce03 100644
+--- a/packages/nana-pack/README.md
++++ b/packages/nana-pack/README.md
+@@ -438,7 +438,7 @@ Pairs deal round-robin across `SEAT_MUTATE_SHARDS` shards (five by default), eac
+ staggered `SEAT_MUTATE_STAGGER_SECS` after the one before it, and the record is the landed line
+ words: `seat-mutate: lane …`, `DECLARED`, `[k/N]` notes, `BASELINE ok`/`FAIL`/`RETRY`/`MISSING`,
+ `RED`, `GREEN … SURVIVED`, `ANCHOR-MISS`, `SYNTAX`, `DRY ok`, `MISSING`, `RESULT`,
+-`RESULT (DRY)`, and `seat-mutate: KEEP`. Exit 0 means the run completed; its RESULT line counts the survivors. It exits 2 when a pair is missing,
++`RESULT (DRY)`, `seat-mutate: KEEP`, and `seat-mutate: git worktree entry … is still listed after … retries`. Exit 0 means the run completed; its RESULT line counts the survivors. It exits 2 when a pair is missing,
+ a shard fails, the run is interrupted, or an input is refused, and 3 when any pair is ANCHOR-MISS
+ (a bad anchor, a missing or escaping edit file) or SYNTAX (a mutated `.mjs`, `.js` or `.ts` file
+ that fails to parse).
+@@ -455,10 +455,14 @@ config module; every other key is refused by name before any worktree.
+ seat guide's rule). A parent killed outright writes no record, leaves its shards to end on
+ their own, and leaves its lock for the next run on that record to replace. On Windows a stop
+ ends each shard outright rather than delivering a signal it can catch, and npm's config values
+-are not read there. A table names a check's longer title when a shorter named title begins it,
+-since a PASS or FAIL line matching the shorter one would otherwise read as that title too. A
+-lane that needs a feature this runner does not have — stay-green pairs, case labels, skip
+-reasons, script or pattern edits — keeps its own local runner.
++are not read there. After a scratch-worktree removal fails, the runner checks whether its entry
++is still listed, waits, deletes the scratch folder, and retries the removal by the unique
++`<scratch folder base name>/wt` suffix. It never runs `git worktree prune`, because pruning can
++remove entries the runner did not create. A locked scratch entry therefore stays listed after
++the retries and the record names it. A table names a check's longer title when a shorter named
++title begins it, since a PASS or FAIL line matching the shorter one would otherwise read as that
++title too. A lane that needs a feature this runner does not have — stay-green pairs, case labels,
++skip reasons, script or pattern edits — keeps its own local runner.
+ 
+ ## What you will see
+ 
+diff --git a/packages/nana-pack/lib/mutation-runner-config.mjs b/packages/nana-pack/lib/mutation-runner-config.mjs
+index 65d5bffc..51587a75 100644
+--- a/packages/nana-pack/lib/mutation-runner-config.mjs
++++ b/packages/nana-pack/lib/mutation-runner-config.mjs
+@@ -2,8 +2,9 @@
+  * @module packages/nana-pack/lib/mutation-runner-config.mjs
+  * @purpose Hold the mutation runner's tunables and contract values, each with its provenance.
+  * @inputs none
+- * @outputs SHARDS_DEFAULT, STAGGER_SECS_DEFAULT, FILE_TIMEOUT_MS, BASELINE_RETRIES, DRAIN_MS, SCRATCH_PREFIX,
+- *  MAIN_BRANCH, ENV_NAMES, LOCK_SUFFIX, TABLE_HASH_ALGO, OVERRIDABLE, EXIT_REFUSED, EXIT_TABLE_FAULT,
++ * @outputs SHARDS_DEFAULT, STAGGER_SECS_DEFAULT, FILE_TIMEOUT_MS, BASELINE_RETRIES, WORKTREE_REMOVE_RETRIES,
++ *  WORKTREE_REMOVE_RETRY_MS, DRAIN_MS, SCRATCH_PREFIX, MAIN_BRANCH, ENV_NAMES, LOCK_SUFFIX, TABLE_HASH_ALGO,
++ *  OVERRIDABLE, EXIT_REFUSED, EXIT_TABLE_FAULT,
+  *  SIGNAL_EXITS, CHILD_NODE_ARGS, TASKKILL_ARGS, TS_CHECK_ARGS, NPM_COMMAND, NPM_KEYS, GLOBAL_PREFIX_KEY, logName
+  * @effects none
+  * @errors none
+@@ -29,6 +30,14 @@ export const FILE_TIMEOUT_MS = 10 * 60 * 1000;
+ // (seat-mutate.mjs :416-421).
+ export const BASELINE_RETRIES = 1;
+ 
++// chosen: not measured; a Windows hold on a scratch entry's files should clear within a second; retune if
++// a record shows the still-listed line (R-1773).
++export const WORKTREE_REMOVE_RETRIES = 3;
++
++// chosen: not measured; a Windows hold on a scratch entry's files should clear within a second; retune if
++// a record shows the still-listed line (R-1773).
++export const WORKTREE_REMOVE_RETRY_MS = 250;
++
+ // contract R-1234: the suite runner's drain (scripts/test.mjs :58), so a file ends as under `npm test`.
+ // Defined twice until the parallel suite lane (CHANGE.md §3.5, residual 1): a declared violation.
+ export const DRAIN_MS = 2000;
+diff --git a/packages/nana-pack/lib/mutation-runner.mjs b/packages/nana-pack/lib/mutation-runner.mjs
+index 57ccccee..e4281fd0 100644
+--- a/packages/nana-pack/lib/mutation-runner.mjs
++++ b/packages/nana-pack/lib/mutation-runner.mjs
+@@ -38,6 +38,8 @@ import {
+ 	STAGGER_SECS_DEFAULT,
+ 	TABLE_HASH_ALGO,
+ 	TASKKILL_ARGS,
++	WORKTREE_REMOVE_RETRIES,
++	WORKTREE_REMOVE_RETRY_MS,
+ 	CHILD_NODE_ARGS,
+ 	TS_CHECK_ARGS,
+ 	logName,
+@@ -211,6 +213,32 @@ function killPid(pid) {
+ 	} catch { /* already gone */ }
+ }
+ 
++/** Remove this runner's scratch worktree entry, retrying a refused removal by its unique suffix. */
++function removeScratchWorktree(repoRoot, scratchDir) {
++	const wt = path.join(scratchDir, "wt");
++	const noHooks = path.join(scratchDir, "no-hooks");
++	const suffix = `${path.basename(scratchDir)}/wt`;
++	const remove = (name) => sh("git", ["-c", `core.hooksPath=${noHooks}`, "-C", repoRoot, "worktree", "remove", "--force", name]);
++	const isListed = () => {
++		const list = sh("git", ["-C", repoRoot, "worktree", "list", "--porcelain"]);
++		if (list.status !== 0) return true;
++		return list.stdout.split(/\r?\n/).some((line) => {
++			if (!line.startsWith("worktree ")) return false;
++			const listedPath = line.slice("worktree ".length).replace(/[ \t]+$/, "").replace(/\\/g, "/");
++			return listedPath.endsWith(`/${suffix}`);
++		});
++	};
++
++	if (remove(wt).status === 0) return null;
++	for (let retry = 0; retry < WORKTREE_REMOVE_RETRIES; retry++) {
++		if (!isListed()) return null;
++		Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, WORKTREE_REMOVE_RETRY_MS);
++		try { fs.rmSync(wt, { recursive: true, force: true }); } catch { /* ignore */ }
++		if (remove(suffix).status === 0) return null;
++	}
++	return isListed() ? `seat-mutate: git worktree entry ${wt} is still listed after ${WORKTREE_REMOVE_RETRIES} retries` : null;
++}
++
+ /** Dead-shard cleanup (R-1231): the shard ended but its scratch folder is still there. */
+ function cleanupDeadShard(repoRoot, scratchDir, keep, log) {
+ 	const pidFile = path.join(scratchDir, "running.pid");
+@@ -220,15 +248,11 @@ function cleanupDeadShard(repoRoot, scratchDir, keep, log) {
+ 	} catch { /* no running test file */ }
+ 	if (keep) {
+ 		log?.(`seat-mutate: KEEP — scratch left at ${scratchDir}`);
+-		return;
+-	}
+-	const wt = path.join(scratchDir, "wt");
+-	const noHooks = path.join(scratchDir, "no-hooks");
+-	if (fs.existsSync(wt)) {
+-		sh("git", ["-c", `core.hooksPath=${noHooks}`, "-C", repoRoot, "worktree", "remove", "--force", wt]);
+-		try { fs.rmSync(wt, { recursive: true, force: true }); } catch { /* ignore */ }
++		return null;
+ 	}
++	const cleanupLine = removeScratchWorktree(repoRoot, scratchDir);
+ 	try { fs.rmSync(scratchDir, { recursive: true, force: true }); } catch { /* ignore */ }
++	return cleanupLine;
+ }
+ 
+ // ── one test file's run (R-1232, R-1233, R-1234) ────────────────────────────────────────────────
+@@ -350,7 +374,10 @@ async function runOneShard(pairs, ctx) {
+ 		writePart(); // write before any cleanup removes the folder the part file lives in
+ 		try { fs.rmSync(runningPidFile, { force: true }); } catch { /* ignore */ }
+ 		if (!keep) {
+-			try { sh("git", ["-c", `core.hooksPath=${noHooks}`, "-C", repoRoot, "worktree", "remove", "--force", wt]); } catch { /* ignore */ }
++			try {
++				const cleanupLine = removeScratchWorktree(repoRoot, scratchDir);
++				if (cleanupLine) { log(cleanupLine); writePart(); }
++			} catch { /* ignore */ }
+ 			try { fs.rmSync(scratchDir, { recursive: true, force: true }); } catch { /* ignore */ }
+ 		}
+ 		return code;
+@@ -545,12 +572,15 @@ async function runParent(selected, n, staggerMs, ctx) {
+ 		});
+ 		const ends = await Promise.all(groups.map((ids, i) => new Promise((resolve) => setTimeout(() => resolve(runShard(i + 1, ids)), i * staggerMs))));
+ 
+-		for (const end of ends) if (end.scratchDir && fs.existsSync(end.scratchDir)) cleanupDeadShard(ctx.repoRoot, end.scratchDir, ctx.keep, (l) => console.log(l));
++		const notes = [];
++		for (const end of ends) if (end.scratchDir && fs.existsSync(end.scratchDir)) {
++			const cleanupLine = cleanupDeadShard(ctx.repoRoot, end.scratchDir, ctx.keep, (l) => console.log(l));
++			if (cleanupLine) notes.push(`[${end.k}/${n}] ${cleanupLine}`);
++		}
+ 
+ 		const total = { red: 0, exact: 0, namedGreen: 0, unnamedRed: 0, survived: 0, anchorMiss: 0, syntax: 0, runnable: 0 };
+ 		const survivors = [];
+ 		const pairLines = new Map();
+-		const notes = [];
+ 		let shardFailed = false;
+ 		for (const end of ends) {
+ 			const lines = end.partFile && fs.existsSync(end.partFile) ? fs.readFileSync(end.partFile, "utf8").split("\n").filter(Boolean) : [];
+diff --git a/packages/nana-pack/tests/mutation-runner.test.mjs b/packages/nana-pack/tests/mutation-runner.test.mjs
+index 274d3563..9758d8f7 100644
+--- a/packages/nana-pack/tests/mutation-runner.test.mjs
++++ b/packages/nana-pack/tests/mutation-runner.test.mjs
+@@ -128,7 +128,7 @@ function buildFixtureRepo(root, initialProbeMode = "plain") {
+ 		importLine("{ PROBE_KEY, PROBE_PARTNER_KEY, PROBE_MODE, PROBE_SLEEP_MS }", "../lib/probe-config.mjs"),
+ 		importLine("* as fs", "node:fs"),
+ 		importLine("* as path", "node:path"),
+-		importLine("{ spawn }", "node:child_process"),
++		importLine("{ spawn, spawnSync }", "node:child_process"),
+ 		'const marks = process.env.NANA_TEST_MARKS || null;',
+ 		"const waitLimitMs = Number(process.env.NANA_TEST_WAIT_MS || 4000);",
+ 		'function mark(name, content = "") { if (marks) fs.writeFileSync(path.join(marks, name), content); }',
+@@ -143,10 +143,8 @@ function buildFixtureRepo(root, initialProbeMode = "plain") {
+ 		"}",
+ 		`mark(\`start-\${PROBE_KEY}\`, String(Date.now()));`,
+ 		`mark(\`pid-\${PROBE_KEY}\`, String(process.pid));`,
+-		"const here = path.dirname(fileURLToPathLike(import.meta.url));",
+-		"const worktreeRoot = path.resolve(here, \"..\", \"..\");",
++		"const worktreeRoot = path.resolve(process.cwd(), \"..\");",
+ 		`mark(\`wt-\${PROBE_KEY}\`, worktreeRoot);`,
+-		"function fileURLToPathLike(u) { return new URL(u).pathname; }",
+ 		'if (PROBE_MODE === "rendezvous") {',
+ 		"  const met = await waitFor(`start-${PROBE_PARTNER_KEY}`, waitLimitMs);",
+ 		'  console.log(met ? "PASS" : "FAIL", "fixture: probe met its rendezvous partner");',
+@@ -162,6 +160,14 @@ function buildFixtureRepo(root, initialProbeMode = "plain") {
+ 		'} else if (PROBE_MODE === "selfkill") {',
+ 		'  try { process.kill(process.ppid, "SIGKILL"); } catch {}',
+ 		"  await sleep(99999999);",
++		'} else if (["drop-dotgit", "drop-dotgit-selfkill", "lock-self", "lock-self-selfkill"].includes(PROBE_MODE)) {',
++		'  if (PROBE_MODE.startsWith("drop-dotgit")) fs.rmSync(path.join(worktreeRoot, ".git"), { force: true });',
++		'  else spawnSync("git", ["-C", worktreeRoot, "worktree", "lock", worktreeRoot]);',
++		'  if (PROBE_MODE.endsWith("selfkill")) {',
++		'    try { process.kill(process.ppid, "SIGKILL"); } catch {}',
++		"    await sleep(99999999);",
++		"  }",
++		'  console.log("PASS", "fixture: probe ran");',
+ 		'} else if (PROBE_MODE === "stray-pipe") {',
+ 		"  const sl = spawn(process.execPath, [\"-e\", `setTimeout(()=>{}, ${PROBE_SLEEP_MS || 15000})`], { stdio: \"inherit\", detached: true });",
+ 		"  sl.unref();", // the test file itself must exit right away; only the detached grandchild holds the pipe
+@@ -308,6 +314,8 @@ const PAIR_LINE_RE = /^(?:RED|GREEN|ANCHOR-MISS|SYNTAX|DRY ok) \S+ /m;
+ const leftoverScratch = (fx) => fs.readdirSync(fx.runTmp).filter((d) => d !== "node-compile-cache");
+ /** git status, ignoring the table harness scripts WE placed at the fixture repo's root (never the runner's). */
+ const repoStatus = (fx) => sh("git", ["-C", fx.root, "status", "--porcelain"]).stdout.split("\n").filter((l) => l && !/^\?\? [^/]+\.mjs$/.test(l)).join("\n");
++const worktreePaths = (fx) => sh("git", ["-C", fx.root, "worktree", "list", "--porcelain"]).stdout.split(/\r?\n/).filter((l) => l.startsWith("worktree ")).map((l) => l.slice("worktree ".length).replace(/[ \t]+$/, ""));
++const cleanupFaultPair = (n, key, mode) => ({ n: String(n), name: mode, edits: [...probeKeyEdit(key), probeModeEdit(mode)], tests: [T2], expectRed: [] });
+ 
+ // ── R-1230: scratch worktrees ────────────────────────────────────────────────────────────────────
+ {
+@@ -387,6 +395,96 @@ const repoStatus = (fx) => sh("git", ["-C", fx.root, "status", "--porcelain"]).s
+ 	check("mutation runner: after a run at one shard and at three, and after one whose shard is killed outright, no running test file, scratch folder or git worktree entry is left, and with SEAT_MUTATE_KEEP=1 every scratch worktree is left and its path printed", reasons.length === 0, reasons.join("; "));
+ }
+ 
++// ── R-1770 to R-1774: cleanup after git refuses its first removal ───────────────────────────────
++{
++	const reasons = [];
++	for (const shards of [1, CFG.WORKTREE_REMOVE_RETRIES]) {
++		const fx = newFixture(`cleanup-retry-${shards}`);
++		const pairs = Array.from({ length: shards }, (_, i) => cleanupFaultPair(i + 1, `drop-${i}`, "drop-dotgit"));
++		const r = await run(fx, "t.mjs", table(fx, pairs), { [CFG.ENV_NAMES.OUT]: outFile(fx, "r.txt"), [CFG.ENV_NAMES.SHARDS]: String(shards), [CFG.ENV_NAMES.STAGGER_SECS]: "0" });
++		const paths = worktreePaths(fx);
++		if (r.result !== 0) reasons.push(`shards=${shards}: exit ${r.result}`);
++		if (paths.length !== 1 || safely(() => fs.realpathSync.native(paths[0]) === fs.realpathSync.native(fx.root), false) !== true) reasons.push(`shards=${shards}: worktrees ${JSON.stringify(paths)}`);
++		if (leftoverScratch(fx).length) reasons.push(`shards=${shards}: leftover ${JSON.stringify(leftoverScratch(fx))}`);
++	}
++	// req: R-1770
++	check("mutation runner: when git's first remove of a scratch worktree fails at a shard's end, at one shard and at three, git worktree list names only the lane repository and no scratch folder is left", reasons.length === 0, reasons.join("; "));
++}
++
++{
++	const fx = newFixture("cleanup-dead-retry");
++	const r = await run(fx, "t.mjs", table(fx, [cleanupFaultPair("1", "drop-dead", "drop-dotgit-selfkill")]), { [CFG.ENV_NAMES.OUT]: outFile(fx, "r.txt"), [CFG.ENV_NAMES.SHARDS]: "1", [CFG.ENV_NAMES.STAGGER_SECS]: "0" });
++	const paths = worktreePaths(fx);
++	const onlyLaneRepo = paths.length === 1 && safely(() => fs.realpathSync.native(paths[0]) === fs.realpathSync.native(fx.root), false) === true;
++	const ok = r.result !== 0 && onlyLaneRepo && leftoverScratch(fx).length === 0;
++	// req: R-1771
++	check("mutation runner: when git's first remove of a dead shard's scratch worktree fails, the parent leaves git worktree list naming only the lane repository and no scratch folder", ok, JSON.stringify({ exitCode: r.result, paths, leftover: leftoverScratch(fx), text: r.text }));
++}
++
++{
++	const fx = newFixture("cleanup-decoys");
++	const live = path.join(fx.td, "live-decoy");
++	const missing = path.join(fx.td, "missing-decoy");
++	sh("git", ["-C", fx.root, "worktree", "add", "-q", "--detach", live, fx.tipSha]);
++	sh("git", ["-C", fx.root, "worktree", "add", "-q", "--detach", missing, fx.tipSha]);
++	fs.rmSync(missing, { recursive: true, force: true });
++	const r = await run(fx, "t.mjs", table(fx, [cleanupFaultPair("1", "drop-own", "drop-dotgit")]), { [CFG.ENV_NAMES.OUT]: outFile(fx, "r.txt"), [CFG.ENV_NAMES.SHARDS]: "1", [CFG.ENV_NAMES.STAGGER_SECS]: "0" });
++	const paths = worktreePaths(fx);
++	const listedSuffixes = paths.map((p) => p.replace(/\\/g, "/"));
++	const ok = r.result === 0 && listedSuffixes.some((p) => p.endsWith("/live-decoy")) && listedSuffixes.some((p) => p.endsWith("/missing-decoy"));
++	// req: R-1772
++	check("mutation runner: a worktree entry the runner did not create, live or with its folder missing, is still listed after a run whose own first remove failed", ok, JSON.stringify({ exitCode: r.result, live, missing, paths, text: r.text }));
++}
++
++let lockedCleanupRun = null;
++{
++	const traceTimes = (traceFile) => fs.readFileSync(traceFile, "utf8").split(/\r?\n/).filter((l) => l.includes("trace: built-in: git worktree remove")).map((l) => {
++		const m = /(\d{2}):(\d{2}):(\d{2})\.(\d{6})/.exec(l);
++		return m ? (((Number(m[1]) * 60 + Number(m[2])) * 60 + Number(m[3])) * 1000 + Number(m[4]) / 1000) : null;
++	}).filter((v) => v !== null);
++	const gaps = (times) => times.slice(1).map((t, i) => { const raw = t - times[i]; return raw < 0 ? raw + 24 * 60 * 60 * 1000 : raw; });
++
++	const lockFx = newFixture("cleanup-lock-trace");
++	const lockTrace = outFile(lockFx, "git.trace");
++	const lockResult = await run(lockFx, "t.mjs", table(lockFx, [cleanupFaultPair("1", "lock", "lock-self")]), { GIT_TRACE: lockTrace, [CFG.ENV_NAMES.OUT]: outFile(lockFx, "r.txt"), [CFG.ENV_NAMES.SHARDS]: "1", [CFG.ENV_NAMES.STAGGER_SECS]: "0" });
++	const lockTimes = traceTimes(lockTrace);
++	const lockGaps = gaps(lockTimes);
++	lockedCleanupRun = { fx: lockFx, r: lockResult, record: readOut(lockFx, "r.txt") };
++
++	const dropFx = newFixture("cleanup-drop-trace");
++	const dropTrace = outFile(dropFx, "git.trace");
++	const dropResult = await run(dropFx, "t.mjs", table(dropFx, [cleanupFaultPair("1", "drop-trace", "drop-dotgit")]), { GIT_TRACE: dropTrace, [CFG.ENV_NAMES.OUT]: outFile(dropFx, "r.txt"), [CFG.ENV_NAMES.SHARDS]: "1", [CFG.ENV_NAMES.STAGGER_SECS]: "0" });
++	const dropTimes = traceTimes(dropTrace);
++	const ok = lockTimes.length === 1 + CFG.WORKTREE_REMOVE_RETRIES && lockGaps.length === CFG.WORKTREE_REMOVE_RETRIES && lockGaps.every((gap) => gap >= CFG.WORKTREE_REMOVE_RETRY_MS) && dropResult.result === 0 && dropTimes.length === 2;
++	// req: R-1773
++	check("mutation runner: a scratch worktree entry git keeps refusing to remove is removed again exactly the configured retry count of times, at least the configured delay apart, and one the first retry removes is not removed again", ok, JSON.stringify({ lockExit: lockResult.result, lockTimes, lockGaps, dropExit: dropResult.result, dropTimes, lockText: lockResult.text, dropText: dropResult.text }));
++}
++
++{
++	const cases = [];
++	if (lockedCleanupRun) cases.push({ label: "shard", ...lockedCleanupRun, wt: readMark(lockedCleanupRun.fx, "wt-lock") });
++	const deadFx = newFixture("cleanup-dead-lock");
++	const deadResult = await run(deadFx, "t.mjs", table(deadFx, [cleanupFaultPair("1", "dead-lock", "lock-self-selfkill")]), { [CFG.ENV_NAMES.OUT]: outFile(deadFx, "r.txt"), [CFG.ENV_NAMES.SHARDS]: "1", [CFG.ENV_NAMES.STAGGER_SECS]: "0" });
++	cases.push({ label: "dead", fx: deadFx, r: deadResult, record: readOut(deadFx, "r.txt"), wt: readMark(deadFx, "wt-dead-lock") });
++	const reasons = [];
++	for (const c of cases) {
++		const suffix = `/${path.basename(path.dirname(c.wt ?? ""))}/wt is still listed after ${CFG.WORKTREE_REMOVE_RETRIES} retries`;
++		const outputLines = c.r.text.split(/\r?\n/).filter((l) => l.includes("seat-mutate: git worktree entry ") && l.replace(/\\/g, "/").endsWith(suffix));
++		const recordLines = c.record.split(/\r?\n/).filter((l) => l.includes("seat-mutate: git worktree entry ") && l.replace(/\\/g, "/").endsWith(suffix));
++		if (!c.wt) reasons.push(`${c.label}: no worktree mark`);
++		if (outputLines.length !== 1) reasons.push(`${c.label}: output count ${outputLines.length} in ${c.r.text}`);
++		if (recordLines.length !== 1) reasons.push(`${c.label}: record count ${recordLines.length} in ${c.record}`);
++	}
++	// req: R-1774
++	check("mutation runner: a scratch worktree entry still listed after the last retry, at a shard's end and after a dead shard, is named with its retry count once in the output and once in the record", reasons.length === 0, reasons.join("; "));
++}
++
++{
++	const ok = CFG.WORKTREE_REMOVE_RETRIES === 3 && CFG.WORKTREE_REMOVE_RETRY_MS === 250;
++	// req: R-1773
++	check("mutation runner: sealed cleanup values: the retry count and the retry delay", ok, JSON.stringify({ retries: CFG.WORKTREE_REMOVE_RETRIES, retryMs: CFG.WORKTREE_REMOVE_RETRY_MS }));
++}
++
+ if (!posix) {
+ 	skip("mutation runner: SIGTERM during a two-shard run kills every running test file's process tree, leaves no scratch worktree and exits non-zero", "POSIX only");
+ } else {

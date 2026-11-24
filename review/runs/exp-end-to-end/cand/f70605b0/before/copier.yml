@@ -1,0 +1,107 @@
+# nana-pi template root — one copier entry point for both language templates.
+# The repo root must be the copier src (not templates/<lang>) so copier's git
+# detection versions the template: that is what records _commit in generated
+# projects and makes `uvx copier update` work. Consumption is tag-pinned
+# (latest v* tag), so uncommitted template edits do NOT render — commit and
+# tag to ship template changes.
+_min_copier_version: "9.0.0"
+_subdirectory: "templates/{{ language }}/template"
+
+# The project-frontier seeds are emitted in BOTH modes (scaffold and adopt) but never
+# overwrite a real one: in an adopted repo these files already carry live content, and copier
+# would otherwise prompt-or-clobber. Paths are destination-relative and post-render.
+_skip_if_exists:
+  - "OBJECTIVE.md"
+  - "HANDOFF.md"
+  - "REQUIREMENTS.md"
+  - "docs/sessions/README.md"
+  # the code map is GENERATED: the template only ever seeds it (a rendered seed in
+  # scaffold mode, a placeholder in adopt mode), and must never overwrite the real one
+  - "docs/code-map.md"
+  # Settings remain project-owned; the adoption command skips existing checker/test files
+  # only during copy, so later template updates can refresh template-owned code.
+  - "data-checks.json"
+
+language:
+  type: str
+  help: Which stack?
+  choices:
+    - python
+    - typescript
+
+project_name:
+  type: str
+  help: Project name (human-readable)
+
+project_slug:
+  type: str
+  default: "{{ project_name | lower | replace(' ', '-') | replace('_', '-') }}"
+  help: Distribution/package name (kebab-case)
+
+package_name:
+  type: str
+  default: "{{ project_name | lower | replace(' ', '_') | replace('-', '_') }}"
+  when: "{{ language == 'python' }}"
+  help: Import package name (snake_case, lives under src/)
+
+description:
+  type: str
+  default: ""
+  help: One-line project description
+
+adopt:
+  type: bool
+  default: false
+  help: Applying to an EXISTING project? (skips the README/src/tests starters — drive this via the adopt-py / adopt-ts skill)
+
+data_checks:
+  type: bool
+  default: false
+  when: "{{ language == 'python' }}"
+  help: Add the optional read-only data baseline (configure data-checks.json)?
+
+_message_after_copy: |
+  {% if adopt -%}
+  {{ project_name }}: nana stack overlaid (adopt mode — configs only, source tree untouched).
+
+  First two steps:
+    1. Ratify `OBJECTIVE.md`: ask the owner for one objective line and one current-priority line; write their words over the placeholders and DRAFT suffix, fill `<date>`, and never invent either line.
+    2. Trust this folder: `nana-setup trust <dir>`.
+
+  Now reconcile from `git diff` per the adopt-{{ 'py' if language == 'python' else 'ts' }} skill:
+  merge your project metadata/deps back into the pinned configs, stage the
+  strictness, then commit including .copier-answers.yml.
+  {%- elif language == 'python' -%}
+  {{ project_name }} scaffolded.
+
+  First two steps:
+    1. Ratify `OBJECTIVE.md`: ask the owner for one objective line and one current-priority line; write their words over the placeholders and DRAFT suffix, fill `<date>`, and never invent either line.
+    2. Trust this folder: `nana-setup trust <dir>`.
+
+  Next steps (one command per line — `&&` breaks in Windows PowerShell 5.1):
+    cd into the project, then:
+      git init
+      git add -A
+      git commit -m "scaffold"
+      uv sync
+      uv run pre-commit install
+      uv run pytest
+  {%- else -%}
+  {{ project_name }} scaffolded.
+
+  First two steps:
+    1. Ratify `OBJECTIVE.md`: ask the owner for one objective line and one current-priority line; write their words over the placeholders and DRAFT suffix, fill `<date>`, and never invent either line.
+    2. Trust this folder: `nana-setup trust <dir>`.
+
+  Next steps (one command per line — `&&` breaks in Windows PowerShell 5.1):
+    cd into the project, then:
+      git init
+      git add -A
+      git commit -m "scaffold"
+      pnpm install
+      pnpm check
+      git add pnpm-lock.yaml
+      git commit -m "lockfile"
+  {%- endif %}
+
+  This project tracks its template: `uvx copier update` re-syncs it later.

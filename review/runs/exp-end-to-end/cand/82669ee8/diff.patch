@@ -1,0 +1,55 @@
+diff --git a/docs/code-map.md b/docs/code-map.md
+index 7d0e5e68..97d3f6ef 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -2,7 +2,7 @@
+ 
+ Generated — do not edit. `npm run map` rewrites it from the import graph and the
+ contract header at the top of each module; `npm run map:check` fails when this file
+-and the code disagree (G-009, G-010). `npm run map:impact -- <file...>` prints a
++and the code disagree (G-009, G-010). `npm run map:impact <file...>` prints a
+ change's transitive callers and callees (G-011).
+ 
+ Covers `scripts`, `apps/desk`, `apps/bench`, `packages/nana-pack/lib`, `packages/nana-pack/bin`, `packages/nana-pack/extensions`, `packages/nana-knowledge/lib`, `packages/nana-knowledge/bin`, `packages/nana-knowledge/extensions`, `packages/nana-stage/lib`, `packages/nana-stage/extensions`, `packages/nana-setup/lib`, `packages/nana-setup/bin`, `packages/nana-pack/tests`, `packages/nana-knowledge/tests`, `packages/nana-stage/tests`, `packages/nana-setup/tests`, `apps/desk/test`, `apps/bench/test` — 172 modules, as declared in
+diff --git a/packages/nana-pack/README.md b/packages/nana-pack/README.md
+index 08ec041c..d8d754a2 100644
+--- a/packages/nana-pack/README.md
++++ b/packages/nana-pack/README.md
+@@ -591,9 +591,9 @@ is user-scope only** — project config never contributes to it, trusted or not.
+   (file, directory, symlink) counts: it is a decision record whose content is never read.
+   Adopt with `nana-setup project <dir>`; dismiss once with `nana-setup project <dir> --not-a-project`.
+ - **Handoff** (L3, 2026-09-28), unless `handoff.enabled` is false (see below), writes the latest
+-  compaction summary to a **user-scope store, by default fixed at**
++  compaction summary to a store — **by default the user-scope store fixed at**
+   `~/.pi/agent/handoffs/<sha256(canonical cwd)>.md` **regardless of
+-  `PI_CODING_AGENT_DIR`** — replaced by a configured `handoff.path` (Custom `handoff.path` below)
++  `PI_CODING_AGENT_DIR`**; a configured `handoff.path` replaces it (Custom `handoff.path` below)
+   (canonical = realpath; the key is case-folded on win32 only; the cwd is
+   recorded inside) — one of four deliberate U2 exceptions to the agent-dir override, beside the
+   round-cap ledger, the stage-key store and the knowledge index, none of whose runtime reads the
+diff --git a/templates/typescript/template/docs/code-map.md.jinja b/templates/typescript/template/docs/code-map.md.jinja
+index 058241d0..2f02081e 100644
+--- a/templates/typescript/template/docs/code-map.md.jinja
++++ b/templates/typescript/template/docs/code-map.md.jinja
+@@ -14,7 +14,7 @@ contract header at the top of each module (G-009, G-010).
+ 
+ Generated — do not edit. `pnpm map` rewrites it from the import graph and the
+ contract header at the top of each module; `pnpm map:check` fails when this file
+-and the code disagree (G-009, G-010). `pnpm map:impact -- <file...>` prints a
++and the code disagree (G-009, G-010). `pnpm map:impact <file...>` prints a
+ change's transitive callers and callees (G-011).
+ 
+ Covers `src`, `scripts`, `tests` — 8 modules, as declared in
+diff --git a/templates/typescript/template/scripts/code-map.mjs b/templates/typescript/template/scripts/code-map.mjs
+index eecd0acf..711b542a 100644
+--- a/templates/typescript/template/scripts/code-map.mjs
++++ b/templates/typescript/template/scripts/code-map.mjs
+@@ -662,7 +662,7 @@ export function renderMap(graph) {
+ 		"",
+ 		`Generated — do not edit. \`${config.runner} map\` rewrites it from the import graph and the`,
+ 		`contract header at the top of each module; \`${config.runner} map:check\` fails when this file`,
+-		`and the code disagree (G-009, G-010). \`${config.runner} map:impact -- <file...>\` prints a`,
++		`and the code disagree (G-009, G-010). \`${config.runner} map:impact <file...>\` prints a`,
+ 		"change's transitive callers and callees (G-011).",
+ 		"",
+ 		`Covers \`${config.roots.join("`, `")}\` — ${graph.order.length} modules, as declared in`,

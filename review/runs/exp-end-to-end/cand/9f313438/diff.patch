@@ -1,0 +1,80 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index a34f9711..98f4cc86 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -102,7 +102,7 @@ pi deliberately has no user-level `AGENTS.md`; shared auto-memory and nana-soul
+ - Project-specific overrides belong in that project's own section AFTER this marker region; `nana-setup project` replaces everything between the markers.
+ <!-- nana:working-under-nana-pi end -->
+ 
+-In nana-pi, the lane class is what `node scripts/lane-class.mjs` prints. A planner runs it with `--root . --files <planned files>` and puts its line in the plan; pi-worker prints it after each build. A wrong call is fixed in its list.
++In nana-pi, the lane class is what `node scripts/lane-class.mjs` prints. A planner runs it with `--root . --files <comma-separated planned files>` and puts its line in the plan; pi-worker prints it after each build. A wrong call is fixed in its list.
+ 
+ ### Requirements-first
+ 
+diff --git a/packages/nana-pack/prompts/planner.md b/packages/nana-pack/prompts/planner.md
+index 7a1302c1..17a04b91 100644
+--- a/packages/nana-pack/prompts/planner.md
++++ b/packages/nana-pack/prompts/planner.md
+@@ -24,6 +24,6 @@ The seat's wrong-code pairs belong to install, hook or gate lanes.
+ An earlier plan is grounding for a decision it records, never a format to copy.
+ For code files, use the project's map impact command to forecast callers and tests. For files the map does not cover, search tests and checkers for the path and every literal the change breaks.
+ 
+-Write the Feature line at the start of a line as `Feature: FEAT-nnn · <label>`. Write **Precedent** and **Outside precedent** as `##` headings at the same level. Under **Precedent**, each entry starts with a tracked path or `none: <reason>`. Put public references under **Outside precedent**. Read the feature's known-bug file when one exists.
++Write the Feature line at the start of a line as `Feature: FEAT-nnn · <label>`. Write every plan section, from Purpose through Must-meet, as a `##` heading. Under **Precedent**, each entry starts with a tracked path or `none: <reason>`. Put public references under **Outside precedent**. Read the feature's known-bug file when one exists.
+ 
+ For each must-meet test, say what it proves and what exact sentence or result it pins. Keep tests to the requirements of the change.
+diff --git a/packages/nana-pack/tests/lane-class.test.mjs b/packages/nana-pack/tests/lane-class.test.mjs
+index 43ce58f6..8046326b 100644
+--- a/packages/nana-pack/tests/lane-class.test.mjs
++++ b/packages/nana-pack/tests/lane-class.test.mjs
+@@ -53,8 +53,11 @@ check("R-2962: a launched CLI is named as a launched hook CLI", cli.status === 0
+ const hookLib = run("--files", "packages/nana-knowledge/lib/hook.ts");
+ const toolLib = run("--files", "packages/nana-pack/lib/verdict-config.mjs");
+ const sharedToolLib = run("--files", "packages/nana-pack/lib/json-text.mjs");
++const extensionOnlyLib = run("--files", "packages/nana-pack/lib/post-edit-config.mjs");
+ // req: R-2963
+ check("R-2963: direct hook and tool importers are named, while shared tool dependencies stay ordinary", hookLib.status === 0 && line(hookLib)[0].startsWith("hook:") && line(hookLib)[0].includes("packages/nana-knowledge/bin/nana-knowledge.ts") && toolLib.status === 0 && line(toolLib)[0].startsWith("gate:") && line(toolLib)[0].includes("packages/nana-pack/bin/review-round.mjs") && sharedToolLib.status === 0 && line(sharedToolLib)[0] === "ordinary" && line(sharedToolLib).some((item) => item.startsWith("also reaches:")), JSON.stringify({ hookLib: hookLib.stdout, toolLib: toolLib.stdout, sharedToolLib: sharedToolLib.stdout }));
++// req: R-2963
++check("R-2963: a library imported only by a pi extension names that extension as hook", extensionOnlyLib.status === 0 && line(extensionOnlyLib)[0].startsWith("hook:") && line(extensionOnlyLib)[0].includes("packages/nana-pack/extensions/nana-post-edit.ts"), JSON.stringify({ path: "packages/nana-pack/lib/post-edit-config.mjs", importer: "packages/nana-pack/extensions/nana-post-edit.ts", output: extensionOnlyLib.stdout }));
+ 
+ const posix = run("--files", "packages/nana-setup/lib/planned.json");
+ const winPath = run("--files", ".\\packages\\nana-setup\\lib\\planned.json");
+diff --git a/packages/nana-pack/tests/planner-prompt.test.mjs b/packages/nana-pack/tests/planner-prompt.test.mjs
+index b4b8b773..0faf8213 100644
+--- a/packages/nana-pack/tests/planner-prompt.test.mjs
++++ b/packages/nana-pack/tests/planner-prompt.test.mjs
+@@ -75,7 +75,7 @@ check("R-2954: a plan in the prompt form passes brief parsing and precedent chec
+ 	return parsed.feature === "FEAT-006" && parsed.precedent?.length === 2 &&
+ 		checkPrecedent(parsed.precedent, ["AGENTS.md"]).length === 0 &&
+ 		refused.precedent?.length > 1 && checkPrecedent(refused.precedent, ["AGENTS.md"]).length > 0 &&
+-		prompt.includes("Write **Precedent** and **Outside precedent** as `##` headings at the same level.") &&
++		prompt.includes("Write every plan section, from Purpose through Must-meet, as a `##` heading.") &&
+ 		prompt.includes("Read the feature's known-bug file when one exists.") &&
+ 		prompt.includes("Feature: FEAT-nnn · <label>") && prompt.includes("none: <reason>");
+ })(), prompt);
+diff --git a/packages/nana-pack/tests/rulings.test.mjs b/packages/nana-pack/tests/rulings.test.mjs
+index ca07b991..3511a7ac 100644
+--- a/packages/nana-pack/tests/rulings.test.mjs
++++ b/packages/nana-pack/tests/rulings.test.mjs
+@@ -228,7 +228,7 @@ function containsWholeWord(text, word) {
+ }
+ 
+ {
+-	const requiredLaneClassSentence = "In nana-pi, the lane class is what `node scripts/lane-class.mjs` prints. A planner runs it with `--root . --files <planned files>` and puts its line in the plan; pi-worker prints it after each build. A wrong call is fixed in its list.";
++	const requiredLaneClassSentence = "In nana-pi, the lane class is what `node scripts/lane-class.mjs` prints. A planner runs it with `--root . --files <comma-separated planned files>` and puts its line in the plan; pi-worker prints it after each build. A wrong call is fixed in its list.";
+ 	const projectAgents = fs.readFileSync(PROJECT_AGENTS_PATH, "utf8");
+ 	// req: R-2969
+ 	check("R-2969: nana-pi project section gives planners the lane-class command and build instruction",
+diff --git a/scripts/lane-class.mjs b/scripts/lane-class.mjs
+index 41b6e99d..203cf48b 100644
+--- a/scripts/lane-class.mjs
++++ b/scripts/lane-class.mjs
+@@ -55,7 +55,7 @@ function classify(paths, root) {
+ 	}
+ 	const graph = repoGraph(root);
+ 	const entryPaths = new Set([
+-		...[...graph.modules.keys()].filter((p) => extDirs.some((d) => p.startsWith(`${d}/`))),
++		...[...graph.modules.keys()].filter((p) => extDirs.some((d) => p.startsWith(d))),
+ 		...[...graph.modules.keys()].filter((p) => p.startsWith("packages/nana-setup/claude/hooks/")),
+ 		...LAUNCHED_CLIS,
+ 	]);

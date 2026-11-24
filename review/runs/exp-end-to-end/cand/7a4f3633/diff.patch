@@ -1,0 +1,220 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 9c68db92..d4aa45af 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -386,9 +386,10 @@ Purpose: Name the review item, derive its content revision and materialize the i
+ | R-1372 | WHEN a linked worktree differs from HEAD only by a CRLF checkout under core.autocrlf and a lost execute bit under core.fileMode=false, a LAND recorded by pi-review with its output inside the tree shall let nana-land merge that HEAD. | implemented | `packages/nana-pack/tests/land.test.mjs::normalized checkout review lands its exact tip` |
+ | R-1373 | WHERE the working tree differs from HEAD, two working copies that differ only by line endings core.autocrlf normalizes or by an execute bit core.fileMode=false ignores shall have one revision. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::normalized dirty copies share one snapshot` |
+ | R-1374 | WHEN pi-review reviews a tree with a tracked edit, an untracked file and a new file staged with an execute bit, under core.autocrlf=true and core.fileMode=false, it shall record a verified verdict at `<HEAD>+snap:<64 hex>`. | implemented | `packages/nana-pack/tests/immutable-review.test.mjs::normalized dirty review reproduces exactly` |
+-| R-1375 | WHEN the revision of a dirty tree is derived in a repository with no clean or smudge filter, every entry under the repository's git folder shall keep its size, mode and mtime. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::snapshot derivation leaves git metadata unchanged` |
++| R-1375 | WHEN the revision of a dirty tree is derived in a repository with no clean or smudge filter, the derivation shall leave every entry under the repository's git folder with unchanged size, mode and mtime and run no repository hook. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::snapshot derivation leaves git metadata unchanged`; reworded 2026-10-19 (clean-revision build 2) to add "and run no repository hook": F3's probe found the derivation ran the repository's own post-index-change hook three times per call. |
+ | R-1376 | WHEN a file git checked out with CRLF endings under core.autocrlf is removed only from the index, the revision shall be the plain HEAD sha. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::cached removal of normalized content retains plain HEAD` |
+ | R-1377 | WHEN a linked worktree's git common folder path holds a space, a semicolon and a non-ASCII character, deriving its revision shall give what an ordinary path gives: the plain HEAD sha when clean, the same snapshot when dirty. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::scratch objects resolve a linked repository with special path characters` |
++| R-1378 | WHEN core.autocrlf is true and core.safecrlf is true and the working tree is clean, the revision shall be the plain HEAD sha. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::clean checkout under core.autocrlf and core.safecrlf retains plain HEAD` |
+ | R-836 | An ignored file or a touch shall not change the revision. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::split: ignored files (*.log, build/) do not change the revision`, `packages/nana-pack/tests/review-ledger.test.mjs::split: touching a file (mtime only) does not change the revision` |
+ | R-712 | IF a git operation fails after repository discovery THEN admission shall be refused with git's own error and never read as a clean tree. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::corrupt index → refused, the message names git's error, no stack, no round` |
+ | R-713 | WHERE there is a HEAD, --revision shall be refused unless it resolves to HEAD's commit. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::--revision naming a different commit than HEAD is refused (revision derives from HEAD)`, `packages/nana-pack/tests/review-ledger.test.mjs::--revision <short> and --revision HEAD resolve to the same full sha (no new round)`, `packages/nana-pack/tests/review-ledger.test.mjs::explicit --revision HEAD on a dirty tree still carries the snapshot (4th state → refused)` |
+diff --git a/docs/requirements-tree.md b/docs/requirements-tree.md
+index 640220f4..a665b41c 100644
+--- a/docs/requirements-tree.md
++++ b/docs/requirements-tree.md
+@@ -47,7 +47,7 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+     Parent: CAP-01 · Rows: 16 · IDs: R-376, R-690, R-742–R-755
+ - **CAP-02 · Deliver controlled changes**
+   Purpose: Give builders, reviewers and the integration step separate responsibilities and concrete records.
+-  Parent: — · Rows: 138 · IDs: R-139, R-192, R-246, R-249, R-285, R-286, R-588, R-620–R-625, R-628, R-700–R-735, R-831–R-847, R-850–R-855, R-919, R-960–R-963, R-965–R-979, R-981, R-992, R-1002–R-1011, R-1105–R-1110, R-1120–R-1125, R-1140, R-1141, R-1190–R-1192, R-1212, R-1350–R-1356, R-1370–R-1377
++  Parent: — · Rows: 139 · IDs: R-139, R-192, R-246, R-249, R-285, R-286, R-588, R-620–R-625, R-628, R-700–R-735, R-831–R-847, R-850–R-855, R-919, R-960–R-963, R-965–R-979, R-981, R-992, R-1002–R-1011, R-1105–R-1110, R-1120–R-1125, R-1140, R-1141, R-1190–R-1192, R-1212, R-1350–R-1356, R-1370–R-1378
+   - **FEAT-006 · Launch builders with execution limits**
+     Purpose: Launch workers in identified worktrees with the current argument, lock, time and selected tool-write limits; semantic change scope is a separate proposed feature.
+     Status: active
+@@ -57,10 +57,10 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+     Purpose: Review an identified snapshot with controlled rounds, role isolation, liveness and attributable verdicts.
+     Status: active
+     Also applies: R-137, R-732, R-1125
+-    Parent: CAP-02 · Rows: 93 · IDs: R-139, R-192, R-246, R-249, R-620–R-625, R-700–R-731, R-831–R-846, R-850–R-855, R-919, R-967–R-974, R-992, R-1008, R-1010, R-1105–R-1108, R-1350–R-1354, R-1370–R-1377
++    Parent: CAP-02 · Rows: 94 · IDs: R-139, R-192, R-246, R-249, R-620–R-625, R-700–R-731, R-831–R-846, R-850–R-855, R-919, R-967–R-974, R-992, R-1008, R-1010, R-1105–R-1108, R-1350–R-1354, R-1370–R-1378
+     - **SUB-006 · Identify and freeze the review target**
+       Purpose: Name the review item, derive its content revision and materialize the intended snapshot with explicit scope limits.
+-      Parent: FEAT-007 · Rows: 26 · IDs: R-621, R-624, R-703–R-706, R-708–R-710, R-712, R-713, R-832, R-833, R-835, R-836, R-967, R-968, R-1352, R-1370–R-1377
++      Parent: FEAT-007 · Rows: 27 · IDs: R-621, R-624, R-703–R-706, R-708–R-710, R-712, R-713, R-832, R-833, R-835, R-836, R-967, R-968, R-1352, R-1370–R-1378
+     - **SUB-007 · Admit rounds and enforce the budget**
+       Purpose: Count revisions consistently, reserve available rounds, reclaim eligible reservations and record cap overrides.
+       Parent: FEAT-007 · Rows: 18 · IDs: R-192, R-707, R-711, R-714–R-716, R-719, R-720, R-726, R-729, R-834, R-837, R-840–R-842, R-850, R-971, R-972
+diff --git a/docs/reviews/clean-revision-2026-10-18/build-brief-2.md b/docs/reviews/clean-revision-2026-10-18/build-brief-2.md
+new file mode 100644
+index 00000000..60573ff0
+--- /dev/null
++++ b/docs/reviews/clean-revision-2026-10-18/build-brief-2.md
+@@ -0,0 +1,28 @@
++# Lane clean-revision — build brief 2 (2026-10-19 · feat/clean-revision · on 57e542b)
++
++**Builder: Claude Sonnet 5, a subagent in `<worktrees>/clean-revision`.** The same rules as brief 1: single test files only, in the foreground, each under 9 minutes; no full suite; no push; no `HANDOFF.md` or `docs/sessions/`.
++
++The seat's wrong-code pairs (`seat-mutate-output-57e542b.txt`, 16 of 16 red, 0 survived) and one independent check ran on 57e542b. One MUST and two known bugs with one-line fixes come back. All three sit in the scratch `git` commands of `workingState` in `packages/nana-pack/bin/review-round.mjs`.
++
++## 1. MUST — a clean checkout under `core.safecrlf=true` is refused (new row R-1378)
++
++Probe P6 of the independent check: `core.autocrlf=true` plus `core.safecrlf=true`, a clean checkout (`git status` prints nothing) holding a tracked file with LF endings on disk. Main derives plain HEAD. The lane throws `git add -A -- :/ failed … fatal: LF would be replaced by CRLF in a — admission refused`. The scratch index has no stat data, so git re-converts every file and its safecrlf check fires; git's own add skips a file whose stat matches.
++
++Fix: pin `core.safecrlf=false` on the scratch commands (the same overlay the other scratch settings use). That setting only gates the check; it does not change the stored blob. The probe with it pinned gives `snapshot=null`.
++
++Requirements first: add `R-1378` beside R-1370–R-1377 in the same feature table: `WHEN core.autocrlf is true and core.safecrlf is true and the working tree is clean, the revision shall be the plain HEAD sha.` (status `proposed`, then `implemented` when its test passes). Bump the R-291 leaf-total literal in `packages/nana-pack/tests/requirements-tree.test.mjs` by one (three spots) and run `npm run req:tree`. Add one check in `review-ledger.test.mjs` with `// req: R-1378` directly above its `check(` call: a fresh repo with `core.autocrlf=true` and `core.safecrlf=true`, a committed text file whose working copy has LF endings, a clean `git status`, and the derived revision equals HEAD. Show it red on 57e542b and green after the fix.
++
++## 2. Known bugs fixed in passing — the real `.git` and hooks stay untouched
++
++- F2: under `core.splitIndex=true`, each derivation of a distinct dirty state leaves a `sharedindex.<sha>` file in the real `.git` (probe P7: count 1 → 5). Pin `core.splitIndex=false` on the scratch commands.
++- F3: derivation runs the repository's `post-index-change` hook three times per call (probe P8); main ran none. Pin `core.hooksPath` to an empty folder inside the scratch folder for the scratch commands.
++
++Extend the existing R-1375 check (`snapshot derivation leaves git metadata unchanged`) with both cases rather than adding a check: a repo with `core.splitIndex=true`, and a repo with a `post-index-change` hook that appends to a log outside `.git`. The git folder keeps every entry's size, mode and mtime, and the log stays empty. Reword R-1375's text to cover the hook: `…every entry under the repository's git folder shall keep its size, mode and mtime, and no repository hook shall run.` Show each case red with its pin removed, then restore.
++
++## Not in this build
++
++F4 (a SIGKILL during derivation leaves a `nana-snapshot-*` folder in the OS temp folder) and F5 (inferred: on Windows the scratch `rmSync` may throw EBUSY under antivirus) stay known bugs; the seat records them. The Windows CI leg after this build is the evidence for F5 and for R-1377's alternates on Windows.
++
++## Report
++
++First line `VERDICT: DONE | PARTIAL | BLOCKED`. Then the commits, every command you ran with its exit code, and the red-then-green evidence for R-1378 and for each R-1375 case.
+diff --git a/packages/nana-pack/bin/review-round.mjs b/packages/nana-pack/bin/review-round.mjs
+index 6a1877d0..72caa65f 100644
+--- a/packages/nana-pack/bin/review-round.mjs
++++ b/packages/nana-pack/bin/review-round.mjs
+@@ -254,23 +254,31 @@ export function workingState(root, exclude = []) {
+     mkdirSync(join(scratchObjects, 'info'), { recursive: true });
+     const objectsDir = resolve(root, gitOut(root, ['rev-parse', '--git-path', 'objects']).stdout.trim());
+     writeAlternates(join(scratchObjects, 'info', 'alternates'), objectsDir);
++    const emptyHooks = join(scratch, 'hooks');
++    mkdirSync(emptyHooks);
+     const env = { GIT_INDEX_FILE: join(scratch, 'index'), GIT_OBJECT_DIRECTORY: scratchObjects };
+-    gitOut(root, ['read-tree', head], { env });
+-    gitOut(root, ['add', '-A', '--', ':/', ...nested.map((p) => `:(top,literal,exclude)${p}`)], { env });
++    // R-1378 / F2 / F3 (build 2, 2026-10-19): pinned on every scratch command so a stat-less scratch
++    // index never trips core.safecrlf against a clean, git-normalized checkout; a split-index repo
++    // never leaves a sharedindex.* file in the REAL .git; and the repository's own hooks (notably
++    // post-index-change, which fires on every index write) never run.
++    const SCRATCH_CONFIG = ['-c', 'core.safecrlf=false', '-c', 'core.splitIndex=false', '-c', `core.hooksPath=${emptyHooks}`];
++    const scratchGit = (args) => gitOut(root, [...SCRATCH_CONFIG, ...args], { env });
++    scratchGit(['read-tree', head]);
++    scratchGit(['add', '-A', '--', ':/', ...nested.map((p) => `:(top,literal,exclude)${p}`)]);
+     if (skipIds.length) {
+       // A literal pathspec is case-SENSITIVE even under core.ignorecase (probed), so a re-cased ancestor
+       // directory needs the file's own identity, not its spelling, to find what the add actually staged.
+       const bases = new Set(skipIds.map((s) => s.base));
+-      const candidates = nulList(gitOut(root, ['ls-files', '-z'], { env }).stdout).filter((p) => bases.has(basename(p)));
++      const candidates = nulList(scratchGit(['ls-files', '-z']).stdout).filter((p) => bases.has(basename(p)));
+       const toReset = candidates.filter((p) => {
+         const id = fileIdentity(join(root, p));
+         return id && skipIds.some((s) => s.id.dev === id.dev && s.id.ino === id.ino);
+       });
+-      if (toReset.length) gitOut(root, ['reset', '-q', head, '--', ...toReset.map((p) => `:(top,literal)${p}`)], { env });
++      if (toReset.length) scratchGit(['reset', '-q', head, '--', ...toReset.map((p) => `:(top,literal)${p}`)]);
+     }
+-    const tree = gitOut(root, ['write-tree'], { env }).stdout.trim();
++    const tree = scratchGit(['write-tree']).stdout.trim();
+     const recs = [];
+-    for (const rec of nulList(gitOut(root, ['ls-files', '-z', '--stage'], { env }).stdout)) {
++    for (const rec of nulList(scratchGit(['ls-files', '-z', '--stage']).stdout)) {
+       const m = /^160000 [0-9a-f]+ \d\t([\s\S]+)$/.exec(rec);
+       if (!m) continue;
+       const p = m[1];
+diff --git a/packages/nana-pack/tests/requirements-tree.test.mjs b/packages/nana-pack/tests/requirements-tree.test.mjs
+index f1ff6a5f..b8dfc902 100644
+--- a/packages/nana-pack/tests/requirements-tree.test.mjs
++++ b/packages/nana-pack/tests/requirements-tree.test.mjs
+@@ -37,7 +37,7 @@ check("R-291: committed outline equals a fresh render", map === actual.outline,
+ // req: R-291
+ check("R-291: committed outline fields and row IDs match the real ledger", checkOutlineFields(map, actual.parsed).length === 0, checkOutlineFields(map, actual.parsed).join("; "));
+ // req: R-291
+-check("R-291: every real heading's committed IDs survive expansion and leaf counts total 1,229", (() => {
++check("R-291: every real heading's committed IDs survive expansion and leaf counts total 1,230", (() => {
+   const outlineLines = map.split("\n");
+   let leafTotal = 0;
+   for (const heading of actual.parsed.headings) {
+@@ -51,8 +51,8 @@ check("R-291: every real heading's committed IDs survive expansion and leaf coun
+     if (!children) leafTotal += heading.rows.length;
+     if (ids.length !== source.length || [...ids].sort().join(",") !== [...source].sort().join(",")) return false;
+   }
+-  return leafTotal === 1229;
+-})(), "committed IDs differ or leaf total is not 1,229");
++  return leafTotal === 1230;
++})(), "committed IDs differ or leaf total is not 1,230");
+ function isDescendant(candidate, ancestor) {
+   let parent = candidate.parent;
+   while (parent) { if (parent === ancestor) return true; parent = parent.parent; }
+diff --git a/packages/nana-pack/tests/review-ledger.test.mjs b/packages/nana-pack/tests/review-ledger.test.mjs
+index d56912c4..509dced7 100644
+--- a/packages/nana-pack/tests/review-ledger.test.mjs
++++ b/packages/nana-pack/tests/review-ledger.test.mjs
+@@ -846,27 +846,64 @@ if (process.platform !== "win32") {
+ 	check("normalized dirty copies share one snapshot",
+ 		new Set(vSnaps).size === 1 && /\+snap:[0-9a-f]{64}$/.test(vSnaps[0]), JSON.stringify(vSnaps));
+ 
+-	const Gm = repo("Gm", 1);
+-	fs.writeFileSync(path.join(Gm.d, "f"), "metadata-dirty");
+-	const gmGitDir = path.join(Gm.d, ".git");
+-	const gmSnapshot = () => {
++	const gitFolderSnapshot = (gitDir) => {
+ 		const out = [];
+ 		const walk = (dir) => {
+ 			for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+ 				const full = path.join(dir, entry.name);
+ 				const st = fs.lstatSync(full);
+-				out.push(`${path.relative(gmGitDir, full)}\t${st.size}\t${st.mode}\t${st.mtimeMs}`);
++				out.push(`${path.relative(gitDir, full)}\t${st.size}\t${st.mode}\t${st.mtimeMs}`);
+ 				if (entry.isDirectory()) walk(full);
+ 			}
+ 		};
+-		walk(gmGitDir);
++		walk(gitDir);
+ 		return out.sort().join("\n");
+ 	};
+-	const gmBefore = gmSnapshot();
++	const Gm = repo("Gm", 1);
++	fs.writeFileSync(path.join(Gm.d, "f"), "metadata-dirty");
++	const gmGitDir = path.join(Gm.d, ".git");
++	const gmBefore = gitFolderSnapshot(gmGitDir);
+ 	revOf(Gm.d); // a dirty derivation (no clean/smudge filter configured here)
+-	const gmAfter = gmSnapshot();
++	const gmAfter = gitFolderSnapshot(gmGitDir);
++
++	// F2 (clean-revision build 2): core.splitIndex=true must not leave a sharedindex.* file in the REAL .git.
++	const Sx = repo("Sx", 1);
++	gitIn(Sx.d, "config", "core.splitIndex", "true");
++	const sxGitDir = path.join(Sx.d, ".git");
++	const sxBefore = gitFolderSnapshot(sxGitDir);
++	fs.writeFileSync(path.join(Sx.d, "f"), "split-index-dirty");
++	revOf(Sx.d);
++	const sxAfter = gitFolderSnapshot(sxGitDir);
++
++	// F3 (clean-revision build 2): the repository's own post-index-change hook must not run during derivation.
++	const Hk = repo("Hk", 1);
++	const hookLog = path.join(tmp, "hook-outside-git.log");
++	const hkHooksDir = path.join(Hk.d, ".git", "hooks");
++	fs.writeFileSync(path.join(hkHooksDir, "post-index-change"), `#!/bin/sh\necho ran >> "${hookLog}"\n`);
++	fs.chmodSync(path.join(hkHooksDir, "post-index-change"), 0o755);
++	const hkGitDir = path.join(Hk.d, ".git");
++	const hkBefore = gitFolderSnapshot(hkGitDir);
++	fs.writeFileSync(path.join(Hk.d, "f"), "hook-dirty");
++	revOf(Hk.d);
++	const hkAfter = gitFolderSnapshot(hkGitDir);
++	const hookRan = fs.existsSync(hookLog);
++
+ 	// req: R-1375
+-	check("snapshot derivation leaves git metadata unchanged", gmBefore === gmAfter, `changed: ${gmBefore !== gmAfter}`);
++	check("snapshot derivation leaves git metadata unchanged",
++		gmBefore === gmAfter && sxBefore === sxAfter && hkBefore === hkAfter && !hookRan,
++		`dirty-changed:${gmBefore !== gmAfter} splitIndex-changed:${sxBefore !== sxAfter} hook-changed:${hkBefore !== hkAfter} hookRan:${hookRan}`);
++
++	const Cs = repo("Cs", 0);
++	fs.writeFileSync(path.join(Cs.d, "t.txt"), "line1\nline2\n");
++	gitIn(Cs.d, "add", "."); gitIn(Cs.d, "commit", "-qm", "base");
++	const csHead = gitIn(Cs.d, "rev-parse", "HEAD");
++	gitIn(Cs.d, "config", "core.autocrlf", "true");
++	gitIn(Cs.d, "config", "core.safecrlf", "true");
++	const csStatus = spawnSync("git", ["status", "--porcelain"], { cwd: Cs.d, encoding: "utf8" }).stdout;
++	// req: R-1378
++	check("clean checkout under core.autocrlf and core.safecrlf retains plain HEAD",
++		csStatus === "" && revOf(Cs.d) === csHead,
++		`status=${JSON.stringify(csStatus)} rev=${revOf(Cs.d)} head=${csHead}`);
+ 
+ 	const specialBase = path.join(tmp, "special dir;日本語");
+ 	fs.mkdirSync(specialBase, { recursive: true });

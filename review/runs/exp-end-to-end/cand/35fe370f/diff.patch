@@ -1,0 +1,57 @@
+diff --git a/packages/nana-pack/tests/display-surfaces.test.mjs b/packages/nana-pack/tests/display-surfaces.test.mjs
+index 6969ea00..4ecef15f 100644
+--- a/packages/nana-pack/tests/display-surfaces.test.mjs
++++ b/packages/nana-pack/tests/display-surfaces.test.mjs
+@@ -19,7 +19,11 @@ import { fileURLToPath } from "node:url";
+ // closed code span in the seat's Markdown, no extra field in the file we write).
+ // Run: node --experimental-strip-types <this file>
+ const here = path.dirname(fileURLToPath(import.meta.url));
+-const HOME = fs.realpathSync.native(tmpDir(path.join(os.tmpdir(), "display-surfaces-")));
++// fs.realpathSync.native can hand back the \\?\-prefixed extended-length form on win32; cmd.exe
++// (the post-edit checker's shell) refuses that prefix as an unsupported UNC path, and os.homedir()
++// (storeDir, via USERPROFILE) does not carry the same prefix through its own joins — stripping it
++// here keeps every path this file builds from HOME in one consistent, ordinary DOS form.
++const HOME = fs.realpathSync.native(tmpDir(path.join(os.tmpdir(), "display-surfaces-"))).replace(/^\\\\\?\\/, "");
+ process.env.HOME = HOME;
+ process.env.USERPROFILE = HOME;
+ delete process.env.PI_CODING_AGENT_DIR;
+diff --git a/packages/nana-pack/tests/handoff-staleness.test.mjs b/packages/nana-pack/tests/handoff-staleness.test.mjs
+index 615658ca..25d3e5dd 100644
+--- a/packages/nana-pack/tests/handoff-staleness.test.mjs
++++ b/packages/nana-pack/tests/handoff-staleness.test.mjs
+@@ -23,7 +23,10 @@ const { root: piRoot, how: piHow } = findPiRoot();
+ console.log(`pi root: ${piRoot} (${piHow})`);
+ const pathUtils = path.join(piRoot, "dist", "core", "tools", "path-utils.js");
+ const PI = { how: `real pi ${pathUtils}`, resolveToCwd: (await import(pathToFileURL(pathUtils).href)).resolveToCwd };
+-const NANA_HOME = tmpDir(path.join(os.tmpdir(), "nana-home-"));
++// realpath + strip \\?\: a Windows runner's os.tmpdir() can be an 8.3 short form (RUNNER~1),
++// which the product's own "~" guard (nana-handoff.ts) treats as unsafe to shorten, and
++// fs.realpathSync.native can itself hand back the \\?\-prefixed extended-length form.
++const NANA_HOME = fs.realpathSync.native(tmpDir(path.join(os.tmpdir(), "nana-home-"))).replace(/^\\\\\?\\/, "");
+ process.env.HOME = NANA_HOME;
+ process.env.USERPROFILE = NANA_HOME;
+ delete process.env.NANA_HANDOFF;
+@@ -135,7 +138,9 @@ const resolvesTo = (shown, cwd, file) => {
+ 
+ // the pointer must survive its 300-char cap with the path intact: a ≈290-char HOME (store path
+ // shown as ~/.pi/agent/handoffs/<hash>.md) and a long custom handoff.path (tail kept, basename intact)
+-{
++if (process.platform === "win32") {
++	console.log("SKIP long HOME: Windows' os.homedir() (uv_os_homedir) throws ENOBUFS for a ~290-char USERPROFILE");
++} else {
+ 	const expand = (p) => (p.startsWith(`~${path.sep}`) ? path.join(os.homedir(), p.slice(2)) : p);
+ 	let longHome = tmpDir(path.join(os.tmpdir(), "h-"));
+ 	while (longHome.length < 290) longHome = path.join(longHome, "h".repeat(Math.min(100, 290 - longHome.length - 1) || 1));
+diff --git a/packages/nana-pack/tests/post-edit-file-queue.test.mjs b/packages/nana-pack/tests/post-edit-file-queue.test.mjs
+index 00320a0e..394157e7 100644
+--- a/packages/nana-pack/tests/post-edit-file-queue.test.mjs
++++ b/packages/nana-pack/tests/post-edit-file-queue.test.mjs
+@@ -134,6 +134,8 @@ if (process.platform !== "win32" && process.getuid?.() !== 0) {
+ 	check("b: unlockable file does not silently run the checker", readOrder() === before);
+ // req: R-785
+ 	check("b: refusal is fed back to the model", text.includes("did not run") && text.includes("could not lock"));
++} else if (process.platform === "win32") {
++	console.log("SKIP (b) unlockable file: POSIX chmod-based lock-out semantics (win32)");
+ }
+ 
+ fs.rmSync(td, { recursive: true, force: true });

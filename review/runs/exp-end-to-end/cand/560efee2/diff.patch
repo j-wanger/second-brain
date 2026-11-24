@@ -1,0 +1,281 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 09949008..9d37ac61 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -3172,7 +3172,7 @@ Reads: A-009 · packages/nana-pack/lib/suite-records.mjs
+ | R-1380 | WHERE the platform is win32, the test runner shall SKIP each test file on the declared Windows skip list without starting it, printing that file's declared reason. | implemented | `packages/nana-pack/tests/test-runner.test.mjs::R-1380: win32 SKIPs each file on the declared Windows skip list with its reason and never starts it` |
+ | R-1381 | WHERE the platform is not win32, the test runner shall run each test file on the declared Windows skip list. | implemented | `packages/nana-pack/tests/test-runner.test.mjs::R-1381: off win32 each file on the declared Windows skip list runs` |
+ | R-1382 | WHERE the platform is win32, the test runner shall run each desk or bench test file that is not on the declared Windows skip list and whose other declared preconditions hold. | implemented | `packages/nana-pack/tests/test-runner.test.mjs::R-1382: win32 still runs each desk and bench file off the declared Windows skip list` |
+-| R-1383 | The declared Windows skip list shall name only test files the runner collects from apps/desk/test or apps/bench/test. | implemented | `packages/nana-pack/tests/test-runner.test.mjs::R-1383: the declared Windows skip list names only collected desk and bench test files` |
++| R-1383 | The declared Windows skip list shall name only test files the runner collects from package tests directories or apps/desk/test or apps/bench/test. | implemented | `packages/nana-pack/tests/test-runner.test.mjs::R-1383: the declared Windows skip list names only collected test files` |
+ | R-1470 | WHEN `--jobs=N` is given, the test runner shall keep up to N test files running at once, starting the next collected file as soon as a running one ends and never running more than N. | implemented | `packages/nana-pack/tests/test-runner-parallel.test.mjs::R-1470: --jobs=2 and --jobs=3 keep exactly that many files running and never more, and a freed slot starts the next file while a longer one still runs` |
+ | R-1471 | WHEN `--jobs=N` is given, the test runner shall report each file's label, check counts and failing-line excerpt, the warnings, the failed-file list, the self-test verdict, the totals and the exit code exactly as the same run without `--jobs`, apart from timings and the order of file blocks. | implemented | `packages/nana-pack/tests/test-runner-parallel.test.mjs::R-1471: a parallel run that overlaps reports every label, count, excerpt, warning, failed name, self-test verdict, total and exit code exactly as a serial run` |
+ | R-1472 | WHERE `--jobs=N` runs files at the same time, the test runner shall print each file's shown output and its result line together as one uninterrupted block. | implemented | `packages/nana-pack/tests/test-runner-parallel.test.mjs::R-1472: files that ran at the same time print their verbose output, or their failing excerpt, and their result line as uninterrupted blocks` |
+diff --git a/docs/code-map.md b/docs/code-map.md
+index 0071ee81..f867256d 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -2457,7 +2457,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **errors** — a failed check prints FAIL with the observed value and the run exits 1; an unexpected throw propagates and fails the run
+ - **callers** — —
+ - **callees** — `packages/nana-pack/extensions/nana-gate.ts`, `packages/nana-pack/lib/config.ts`, `packages/nana-pack/lib/gate-paths.ts`, `packages/nana-pack/tests/tmp-dir.mjs`
+-- **unresolved launches** — line 75: execFileSync
++- **unresolved launches** — line 67: execFileSync
+ 
+ ### `packages/nana-pack/tests/agent-dir-parity.test.mjs`
+ 
+diff --git a/docs/reviews/packs-win-skip/land-tests.log b/docs/reviews/packs-win-skip/land-tests.log
+new file mode 100644
+index 00000000..82c1cb47
+--- /dev/null
++++ b/docs/reviews/packs-win-skip/land-tests.log
+@@ -0,0 +1,78 @@
++
++> nana-pi@0.5.0 test
++> node scripts/test.mjs --pack=land --jobs=4
++
++[packs] land: 71 selected files
++PASS  packages/nana-pack/tests/agent-dir-resolver.test.mjs         1 pass  0.1s
++PASS  packages/nana-pack/tests/agent-dir-policy.test.mjs           18 pass  0.2s
++PASS  packages/nana-pack/tests/agent-dir-config.test.mjs           100 pass  0.4s
++PASS  packages/nana-pack/tests/agent-dir-var-spellings.test.mjs    60 pass  0.3s
++PASS  packages/nana-pack/tests/ci-workflow.test.mjs                25 pass  0.0s
++PASS  packages/nana-pack/tests/adoption-producer.test.mjs          59 pass  0.5s
++PASS  packages/nana-pack/tests/claude-review-launch.test.mjs       2 pass  1.2s
++PASS  packages/nana-pack/tests/config-gate-fallback.test.mjs       42 pass  1.2s
++PASS  packages/nana-pack/tests/config-handlers-malformed.test.mjs  91 pass  0.4s
++PASS  packages/nana-pack/tests/config-normalize.test.mjs           18 pass  0.5s
++PASS  packages/nana-pack/tests/config-trust.test.mjs               25 pass  0.7s
++PASS  packages/nana-pack/tests/code-map-land.test.mjs              2 pass  3.0s
++PASS  packages/nana-pack/tests/first-look.test.mjs                 7 pass  0.1s
++PASS  packages/nana-pack/tests/data-pack-land.test.mjs             1 pass  1.0s
++PASS  packages/nana-pack/tests/frontier-summary.test.mjs           8 pass  0.9s
++PASS  packages/nana-pack/tests/frontier.test.mjs                   53 pass  2.1s
++PASS  packages/nana-pack/tests/gate-policy-paths.test.mjs          93 pass  1.3s
++PASS  packages/nana-pack/tests/credential-gate.test.mjs            4 pass  6.4s
++PASS  packages/nana-pack/tests/gate-self-protection.test.mjs       101 pass  0.2s
++PASS  packages/nana-pack/tests/gate-rm-inside.test.mjs             11 pass  3.1s
++PASS  packages/nana-pack/tests/handoff-issues.test.mjs             12 pass  3.5s
++PASS  packages/nana-pack/tests/gate-corpus.test.mjs                227 pass  11.5s
++PASS  packages/nana-pack/tests/known-bugs.test.mjs                 4 pass  0.1s
++PASS  packages/nana-pack/tests/issue-watch.test.mjs                29 pass  8.7s
++PASS  packages/nana-pack/tests/lane-write-guard.test.mjs           16 pass, 2 skip  0.2s
++PASS  packages/nana-pack/tests/leak-scan-cli.test.mjs              1 pass  1.2s
++PASS  packages/nana-pack/tests/main-ci.test.mjs                    1 pass  0.1s
++PASS  packages/nana-pack/tests/nana-roster.test.mjs                27 pass  1.7s
++PASS  packages/nana-pack/tests/objective-injection.test.mjs        69 pass  0.1s
++PASS  packages/nana-pack/tests/objective-smoke.test.mjs            37 pass  2.2s
++PASS  packages/nana-pack/tests/outside-reader.test.mjs             8 pass  0.4s
++PASS  packages/nana-pack/tests/pipe-guard.test.mjs                 230 pass  0.4s
++PASS  packages/nana-pack/tests/readme-check.test.mjs               11 pass  0.4s
++PASS  packages/nana-pack/tests/identity-tree.test.mjs              2 pass  19.6s
++PASS  packages/nana-pack/tests/requirements-tree.test.mjs          98 pass  3.0s
++PASS  packages/nana-pack/tests/requirements-trace.test.mjs         61 pass  6.0s
++PASS  packages/nana-pack/tests/roster-notice.test.mjs              21 pass  0.4s
++PASS  packages/nana-pack/tests/brief-check.test.mjs                8 pass  34.1s
++PASS  packages/nana-pack/tests/rulings.test.mjs                    23 pass  0.2s
++PASS  packages/nana-pack/tests/skill-claims.test.mjs               30 pass  0.2s
++PASS  packages/nana-pack/tests/templates-working.test.mjs          7 pass  0.0s
++PASS  packages/nana-pack/tests/review-standard.test.mjs            7 pass  2.2s
++PASS  packages/nana-pack/tests/test-packs-core.test.mjs            1 pass  0.5s
++PASS  packages/nana-pack/tests/test-packs.test.mjs                 2 pass  0.0s
++PASS  packages/nana-pack/tests/visual-reader.test.mjs              5 pass  0.2s
++PASS  packages/nana-pack/tests/test-packs-runner.test.mjs          5 pass  12.5s
++PASS  packages/nana-pack/tests/win32-forced.test.mjs               5 pass  0.1s
++PASS  packages/nana-pack/tests/test-packs-ci.test.mjs              4 pass  13.9s
++PASS  packages/nana-pack/tests/writing-check.test.mjs              47 pass  0.4s
++PASS  packages/nana-pack/tests/worker-refusal.test.mjs             8 pass  1.9s
++PASS  packages/nana-setup/tests/agent-dir-consumers.test.mjs       13 pass  0.7s
++PASS  packages/nana-pack/tests/writing-injection.test.mjs          30 pass  1.4s
++PASS  packages/nana-setup/tests/doctor-floor.test.mjs              3 pass  0.1s
++PASS  packages/nana-setup/tests/fsops.test.mjs                     17 pass  0.0s
++PASS  packages/nana-setup/tests/hook-producers.test.mjs            12 pass  0.1s
++PASS  packages/nana-pack/tests/win-shards.test.mjs                 9 pass  18.0s
++PASS  packages/nana-setup/tests/paths.test.mjs                     5 pass  0.0s
++PASS  packages/nana-setup/tests/doctor-runtime.test.mjs            21 pass  3.2s
++PASS  packages/nana-setup/tests/project-key.test.mjs               13 pass, 1 skip  0.0s
++PASS  packages/nana-setup/tests/project-working-region.test.mjs    28 pass  0.2s
++PASS  packages/nana-setup/tests/roster-notice-hook.test.mjs        4 pass  0.6s
++PASS  packages/nana-pack/tests/land.test.mjs                       31 pass  40.0s
++PASS  packages/nana-setup/tests/shared-memory-hook.test.mjs        43 pass  0.8s
++PASS  packages/nana-setup/tests/shared-memory-input.test.mjs       3 pass  0.1s
++PASS  packages/nana-setup/tests/settings-merge.test.mjs            213 pass  4.5s
++PASS  packages/nana-setup/tests/pi-registration.test.mjs           72 pass, 3 skip  5.6s
++PASS  packages/nana-setup/tests/win-shims-sh.test.mjs              2 pass  0.3s
++PASS  packages/nana-setup/tests/uninstall.test.mjs                 31 pass  2.5s
++PASS  apps/desk/test/host-rule.test.mjs                            30 pass  0.8s
++PASS  packages/nana-setup/tests/install.test.mjs                   102 pass  9.7s
++PASS  packages/nana-pack/tests/bounded-read.test.mjs               4 pass  0.1s
++
++71 files: 71 PASS, 0 FAIL, 0 SKIP, 0 WARN · checks: 2413 pass, 0 fail, 6 skip · 60.5s
+diff --git a/docs/reviews/packs-win-skip/map-check.log b/docs/reviews/packs-win-skip/map-check.log
+new file mode 100644
+index 00000000..6f032177
+--- /dev/null
++++ b/docs/reviews/packs-win-skip/map-check.log
+@@ -0,0 +1,5 @@
++
++> nana-pi@0.5.0 map:check
++> node scripts/code-map.mjs --check
++
++code map: 544 modules over scripts, apps/desk, apps/bench, packages/nana-pack/lib, packages/nana-pack/bin, packages/nana-pack/extensions, packages/nana-knowledge/lib, packages/nana-knowledge/bin, packages/nana-knowledge/extensions, packages/nana-stage/lib, packages/nana-stage/extensions, packages/nana-setup/lib, packages/nana-setup/bin, packages/nana-setup/claude/hooks, packages/nana-pack/tests, packages/nana-knowledge/tests, packages/nana-stage/tests, packages/nana-setup/tests, apps/desk/test, apps/bench/test; 0 without a usable contract header; 0 problem(s)
+diff --git a/docs/reviews/packs-win-skip/readme-check.log b/docs/reviews/packs-win-skip/readme-check.log
+new file mode 100644
+index 00000000..8dd9c2d2
+--- /dev/null
++++ b/docs/reviews/packs-win-skip/readme-check.log
+@@ -0,0 +1,5 @@
++
++> nana-pi@0.5.0 readme:check
++> node scripts/readme-check.mjs
++
++readme: 787 claims checked; 0 problem(s)
+diff --git a/docs/reviews/packs-win-skip/report.md b/docs/reviews/packs-win-skip/report.md
+new file mode 100644
+index 00000000..e8e465d8
+--- /dev/null
++++ b/docs/reviews/packs-win-skip/report.md
+@@ -0,0 +1,60 @@
++# packs-win-skip technical record
++
++## Changes
++
++- `packages/nana-pack/lib/windows-skips-config.mjs`: declare the hostile file's whole-file win32 skip using section C's existing reason. Keep the existing desk reasons unchanged.
++- `packages/nana-pack/tests/agent-dir-hostile.test.mjs`: remove only the unused `canLink` probe. Section C's checks and requirement markers remain byte-identical.
++- `packages/nana-pack/tests/test-runner.test.mjs`: update the existing R-1383 inventory assertion and title to admit collected package tests, excluding fixtures.
++- `REQUIREMENTS.md`: broaden existing R-1383's collection locations and update its evidence title. No new IDs.
++- `docs/code-map.md`: regenerate the deleted probe's shifted launch line.
++
++Precedent: the existing frozen Windows skip map and provenance comment. Departure: the new entry uses its file's own reason directly, not the desk-only reason wrapper, because it is not a desk test.
++
++## Sweep
++
++Every unique source and destination in `docs/reviews/ci-packs/moves.json` was checked for platform/precondition guards.
++
++| Source file | Windows verdict |
++| --- | --- |
++| `packages/nana-pack/tests/leak-scan.test.mjs` | Runs; unconditional scanner checks. |
++| `packages/nana-pack/tests/identity-scan.test.mjs` | Runs; no platform skip guard. |
++| `packages/nana-pack/tests/worker-lane.test.mjs` | Runs; only the extensionless git-wrapper case skips. |
++| `packages/nana-pack/tests/objective-golden.test.mjs` | Runs; permission/ownership/FIFO/lock cases skip, other golden cases remain. |
++| `packages/nana-pack/tests/win32-launch.test.mjs` | Runs; native Windows cases remain, and skip only off Windows. |
++| `packages/nana-pack/tests/claude-review.test.mjs` | Runs; prompt/outcome checks remain, plus a native Windows case. |
++| `packages/nana-pack/tests/agent-dir-hostile.test.mjs` | All remaining checks skip; declare whole-file skip. |
++| `packages/nana-pack/tests/agent-dir-parity.test.mjs` | Runs; only desk legs skip, resolver/setup checks remain. |
++| `packages/nana-setup/tests/doctor-detail.test.mjs` | Runs; only launchd service diagnostics skip. |
++| `packages/nana-setup/tests/win-shims.test.mjs` | Runs; native Windows cases remain. |
++| `packages/nana-pack/tests/code-map.test.mjs` | Runs; no platform skip guard. |
++| `packages/nana-pack/tests/templates-render.test.mjs` | Runs; unconditional source checks remain, rendering depends on tools rather than platform. |
++
++| Destination file | Windows verdict |
++| --- | --- |
++| `packages/nana-pack/tests/leak-scan-cli.test.mjs` | Runs; unconditional CLI case. |
++| `packages/nana-pack/tests/identity-tree.test.mjs` | Runs; unconditional inventory and seal checks. |
++| `packages/nana-pack/tests/worker-refusal.test.mjs` | Runs; unconditional refusal checks with platform-specific fake pi. |
++| `packages/nana-pack/tests/objective-smoke.test.mjs` | Runs; unconditional smoke cases. |
++| `packages/nana-pack/tests/win32-forced.test.mjs` | Runs; injected win32 cases run on every host. |
++| `packages/nana-pack/tests/claude-review-launch.test.mjs` | Runs; unconditional launch/refusal checks with platform-specific fake Claude. |
++| `packages/nana-pack/tests/agent-dir-policy.test.mjs` | Runs when symlinks are available; `canLink` is a capability guard, not a win32 exclusion. No unconditional Windows skip added. |
++| `packages/nana-pack/tests/agent-dir-resolver.test.mjs` | Runs; unconditional resolver inventory check. |
++| `packages/nana-setup/tests/doctor-floor.test.mjs` | Runs; unconditional floor checks. |
++| `packages/nana-setup/tests/win-shims-sh.test.mjs` | Runs; both cases target all hosts, using Git Bash on Windows. |
++| `packages/nana-pack/tests/code-map-land.test.mjs` | Runs; unconditional map checks. |
++| `packages/nana-pack/tests/templates-working.test.mjs` | Runs; unconditional shared-guidance checks when invoked as a test. |
++
++## Verification before commit
++
++- `node scripts/test.mjs agent-dir test-runner test-packs`: exit 0; 14 files, 352 passing checks.
++- `npm test -- --pack=land --jobs=4`: first exit 1 because removing the probe shifted a generated map line. Regenerated the map; rerun exit 0; 71 files, 2413 passing checks, 6 skipped checks.
++- `npm run map:check`: exit 0.
++- `npm run readme:check`: exit 0.
++- `node scripts/requirements-trace.mjs`: exit 0.
++- No new test or sealed tunable; no new-test wrong-code or mutation pairs apply. Existing runner cases R-1380/R-1381 exercise skip/no-launch behavior under forced win32 and execution under forced Linux.
++- Existing test edits: remove the dead probe; broaden R-1383's inventory assertion and rename its title. No assertions were inverted.
++- Removed-text grep: the old R-1383 title has no remaining test reference. The probe names and skip sentence remain legitimately in the policy test and other symlink tests.
++- Read all of `docs/known-bugs/FEAT-031.md`. No named known bug is closed or edited; skip-list automatic retirement and desk limitations remain unchanged.
++- Full suite deferred to CI under `AGENTS.md`; no push, CI read, credential access, issue changes, or model sessions.
++
++Long command output is in sibling `.log` files. Seat checks are rerun on the committed tip and their exits reported separately.
+diff --git a/docs/reviews/packs-win-skip/requirements-trace.log b/docs/reviews/packs-win-skip/requirements-trace.log
+new file mode 100644
+index 00000000..870ad775
+--- /dev/null
++++ b/docs/reviews/packs-win-skip/requirements-trace.log
+@@ -0,0 +1,6 @@
++requirements: 2710 total (2007 implemented · 8 planned · 567 retired · 125 untested · 3 violated); 2020 traced by tests
++ears: 0 rows off form (allowance 0)
++(node:93268) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of templates/typescript/template/tests/requirements-trace.ts is not specified and it doesn't parse as CommonJS.
++Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
++To eliminate this warning, add "type": "module" to package.json.
++(Use `node --trace-warnings ...` to show where the warning was created)
+diff --git a/docs/reviews/packs-win-skip/touched-tests.log b/docs/reviews/packs-win-skip/touched-tests.log
+new file mode 100644
+index 00000000..ee258687
+--- /dev/null
++++ b/docs/reviews/packs-win-skip/touched-tests.log
+@@ -0,0 +1,16 @@
++PASS  packages/nana-pack/tests/agent-dir-config.test.mjs         100 pass  0.4s
++PASS  packages/nana-pack/tests/agent-dir-hostile.test.mjs        10 pass  18.3s
++PASS  packages/nana-pack/tests/agent-dir-parity.test.mjs         43 pass  2.8s
++PASS  packages/nana-pack/tests/agent-dir-policy.test.mjs         18 pass  0.1s
++PASS  packages/nana-pack/tests/agent-dir-resolver.test.mjs       1 pass  0.2s
++PASS  packages/nana-pack/tests/agent-dir-var-spellings.test.mjs  60 pass  0.4s
++PASS  packages/nana-pack/tests/test-packs-ci.test.mjs            4 pass  19.3s
++PASS  packages/nana-pack/tests/test-packs-core.test.mjs          1 pass  0.7s
++PASS  packages/nana-pack/tests/test-packs-runner.test.mjs        5 pass  20.5s
++PASS  packages/nana-pack/tests/test-packs.test.mjs               2 pass  0.1s
++PASS  packages/nana-pack/tests/test-runner-parallel.test.mjs     11 pass  33.1s
++PASS  packages/nana-pack/tests/test-runner.test.mjs              53 pass  30.5s
++PASS  packages/nana-setup/tests/agent-dir-consumers.test.mjs     13 pass  0.7s
++PASS  packages/nana-setup/tests/relative-agent-dir.test.mjs      31 pass  2.2s
++
++14 files: 14 PASS, 0 FAIL, 0 SKIP, 0 WARN · checks: 352 pass, 0 fail, 0 skip · 129.6s
+diff --git a/packages/nana-pack/lib/windows-skips-config.mjs b/packages/nana-pack/lib/windows-skips-config.mjs
+index 167c35bd..ddd909d7 100644
+--- a/packages/nana-pack/lib/windows-skips-config.mjs
++++ b/packages/nana-pack/lib/windows-skips-config.mjs
+@@ -14,7 +14,10 @@
+ const RESOLVER_CANNOT_START = "resolvePiPackage cannot tie pi to a package: its npm root -g and pi --version probes run .cmd shims through execFileSync with no shell, which Node does not run on Windows, and the error is swallowed (inferred)";
+ const LAUNCHER_REGEX = "a source scan whose launcher regex expects \"/\"; the result is platform-independent and already covered on macOS";
+ const reason = cause => `win32: desk not supported on Windows (declared 2026-10-17): ${cause}`;
++// ci-packs moved A/B to agent-dir-policy.test.mjs (docs/reviews/ci-packs/moves.json).
++// Only section C remains; its own win32 guard says Windows locks a live cwd.
+ export const WINDOWS_SKIPS = Object.freeze({
++ "packages/nana-pack/tests/agent-dir-hostile.test.mjs": "win32: Windows locks a live cwd and will not delete it",
+  "apps/desk/test/pi-resolution.test.mjs": reason(RESOLVER_CANNOT_START),
+  "apps/desk/test/pi-rpc-contract.test.mjs": reason(RESOLVER_CANNOT_START),
+  "apps/desk/test/knowledge-home-isolation.test.mjs": reason(LAUNCHER_REGEX),
+diff --git a/packages/nana-pack/tests/agent-dir-hostile.test.mjs b/packages/nana-pack/tests/agent-dir-hostile.test.mjs
+index 53d79c90..ebf35d67 100644
+--- a/packages/nana-pack/tests/agent-dir-hostile.test.mjs
++++ b/packages/nana-pack/tests/agent-dir-hostile.test.mjs
+@@ -38,14 +38,6 @@ const call = async (toolName, input) => ((await handler({ toolName, input }, ctx
+ let fails = 0;
+ const check = (name, ok, extra = "") => { console.log(ok ? "PASS" : "FAIL", name, ok ? "" : extra); if (!ok) fails++; };
+ 
+-let canLink = true;
+-try {
+-	fs.symlinkSync(os.tmpdir(), path.join(HOME, "probe-link"), "dir");
+-} catch {
+-	canLink = false;
+-	console.log("SKIP-NOTE: no symlink privilege — A and B rows skipped");
+-}
+-
+ // ── C: deleted cwd with a relative PI_CODING_AGENT_DIR (child process: it deletes its own cwd) ──
+ if (process.platform === "win32") {
+ 	console.log("SKIP section C: deleted-cwd probes (Windows locks a live cwd and will not delete it)");
+diff --git a/packages/nana-pack/tests/test-runner.test.mjs b/packages/nana-pack/tests/test-runner.test.mjs
+index 2a4d8dab..c98dc26b 100644
+--- a/packages/nana-pack/tests/test-runner.test.mjs
++++ b/packages/nana-pack/tests/test-runner.test.mjs
+@@ -798,8 +798,8 @@ const unlistedDeskBenchPaths = windowsFixturePaths.filter((p) => !Object.hasOwn(
+ check("R-1382: win32 still runs each desk and bench file off the declared Windows skip list", unlistedDeskBenchPaths.length > 0 && unlistedDeskBenchPaths.every((p) =>
+ 	labelFor(win32Run.out, p) === "PASS" && ranMarker(win32Run.out_dir, p)));
+ // req: R-1383
+-check("R-1383: the declared Windows skip list names only collected desk and bench test files", listedPaths.length > 0 && listedPaths.every((p) =>
+-	/^apps\/(desk|bench)\/test\/[^/]+\.test\.mjs$/.test(p) && fs.existsSync(path.join(REPO, p))));
++check("R-1383: the declared Windows skip list names only collected test files", listedPaths.length > 0 && listedPaths.every((p) =>
++	/^(?:packages\/[^/]+\/tests|apps\/(?:desk|bench)\/test)\/[^/]+\.test\.mjs$/.test(p) && !p.split("/").includes("fixtures") && fs.existsSync(path.join(REPO, p))));
+ 
+ const benchSkips = Object.keys(WINDOWS_SKIPS).filter((p) => p.startsWith("apps/bench/"));
+ if (benchSkips.length > 0) console.log("R-1521 offenders:", benchSkips.join(", "));

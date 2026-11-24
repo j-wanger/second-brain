@@ -1,0 +1,40 @@
+892809f071fd663ecd72932c1c2fd0fcfd8af69e
+Sun Oct 4 13:28:58 2026 -0400
+EARS form batch A1: astra r1 fixes (3 overclaims, branch-level verifier, 3 flips, 1 contradiction)
+
+MUST: R-763 and R-781 downgraded to untested — both cited tests exercise
+only `read` / only the gate and objective, never a genuinely custom tool,
+an extension command, or post-edit's own output under an unrelated
+malformed block; astra's mutations left them green. R-768 kept
+implemented, gaining the subject-cap-exception cite that independently
+proves checking still runs (commandHit() always executes regardless of
+length; astra's bypass flips it from BLOCK to ALLOW while the originally
+sole cite stays green either way).
+
+SHOULD: apply-batch.mjs rewritten to verify the branch against an
+explicit --base revision (default main): every pre-existing row
+byte-identical unless a mapped origin, read from `git show <base>`, not
+in-run state; every changed line under any test root, across the full
+`git diff <base>`, a `// req:` marker line, with one sanctioned
+exception (the seal literal), scanning the whole diff without stopping
+at the first divergence. Added marker-deletion support (`new: null`).
+Proved in a disposable copy: astra's two mutations (inverted
+catastrophic-regex assertion; R-001 rewritten to "shall inject nothing")
+make the verifier exit 1, naming both.
+
+R-759, R-761 and R-794 flipped to implemented on astra-named existing
+assertions (T13's store-absent fixture; the hook-vs-pi byte-identity
+check, which only pi's runtime can see isProjectTrusted(); the six
+hostile-path receipt-binding assertions). R-760 set to violated:
+objective.ts:479-480 advises moving an obstructed lock aside, contradicting
+the row for that case; the fresh/future-lock case still holds, recorded
+in the evidence cell rather than narrowed silently. R-764, R-771 and
+R-783 reworded to stand alone.
+
+batch-a1.json updated to match every applied row. Rail, map:check and
+the full suite stay green except readme-check's same pre-existing
+environmental problems.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_017csAddct6odxmmjefavpCV
+

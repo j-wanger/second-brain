@@ -1,0 +1,542 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index f5f3c629..02fa97bd 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -3255,7 +3255,7 @@ declared `exempt` with their reasons. Generated and checked by `npm run map` /
+ | ID | Requirement | Status | Evidence |
+ |---|---|---|---|
+ | R-3840 | WHERE a Python scaffold opts into data checks, it shall contain the pack, starter settings and pytest entry point with a current code map and passing pytest as shipped, absent by default. | implemented | `packages/nana-pack/tests/data-pack.test.mjs::M1 optional Python scaffold ships exactly the opt-in pack` |
+-| R-3841 | The generic data pack shall detect seeded defects in its eight checks and leave the corresponding clean fixtures without error or warning findings. | implemented | `packages/nana-pack/tests/data-pack.test.mjs::M2 eight checks detect defects and accept clean fixtures` |
++| R-3841 | The generic data pack shall detect seeded defects in its eight checks and leave the corresponding clean fixtures without error or warning findings. | implemented | `packages/nana-pack/tests/data-pack-land.test.mjs::M2 eight checks detect defects and accept clean fixtures` |
+ | R-3842 | When the entry point inspects a project whose normalizer initialises a file, it shall leave every project byte unchanged and report an explicit error instead of executing unsafe code. | implemented | `packages/nana-pack/tests/data-pack.test.mjs::M3 unsafe normalizer never changes project bytes` |
+ | R-3843 | The shipped pytest entry point shall print findings, fail on errors, pass on warnings and skip with an enable message when settings are absent. | implemented | `packages/nana-pack/tests/data-pack.test.mjs::M4 pytest prints errors and warnings and skips absent settings` |
+ | R-3844 | On real-run pattern fixtures, the data pack shall detect crosswalk duplicates, scoped builtin hash identifiers and missing namespace members while accepting disjoint identifier domains, structured provenance and semantically different helpers without suppressions. | implemented | `packages/nana-pack/tests/data-pack.test.mjs::M5 real-run false-positive patterns stay clean without suppressions` |
+diff --git a/docs/code-map.md b/docs/code-map.md
+index 2cc1e57d..c1b42b3a 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -10,7 +10,7 @@ contract header at the top of each module; `npm run map:check` fails when this f
+ and the code disagree (G-009, G-010). `npm run map:impact <file...>` prints a
+ change's transitive callers and callees (G-011).
+ 
+-Covers `scripts`, `apps/desk`, `apps/bench`, `packages/nana-pack/lib`, `packages/nana-pack/bin`, `packages/nana-pack/extensions`, `packages/nana-knowledge/lib`, `packages/nana-knowledge/bin`, `packages/nana-knowledge/extensions`, `packages/nana-stage/lib`, `packages/nana-stage/extensions`, `packages/nana-setup/lib`, `packages/nana-setup/bin`, `packages/nana-setup/claude/hooks`, `packages/nana-pack/tests`, `packages/nana-knowledge/tests`, `packages/nana-stage/tests`, `packages/nana-setup/tests`, `apps/desk/test`, `apps/bench/test` — 582 modules, as declared in
++Covers `scripts`, `apps/desk`, `apps/bench`, `packages/nana-pack/lib`, `packages/nana-pack/bin`, `packages/nana-pack/extensions`, `packages/nana-knowledge/lib`, `packages/nana-knowledge/bin`, `packages/nana-knowledge/extensions`, `packages/nana-stage/lib`, `packages/nana-stage/extensions`, `packages/nana-setup/lib`, `packages/nana-setup/bin`, `packages/nana-setup/claude/hooks`, `packages/nana-pack/tests`, `packages/nana-knowledge/tests`, `packages/nana-stage/tests`, `packages/nana-setup/tests`, `apps/desk/test`, `apps/bench/test` — 583 modules, as declared in
+ `code-map.config.json`.
+ 
+ **Layer direction** (G-007): a module may import from its own layer or the one
+@@ -3017,14 +3017,24 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **callees** — `packages/nana-pack/bin/review-launch.mjs`, `packages/nana-pack/bin/worker-config.mjs`, `packages/nana-pack/lib/credential-strip-config.mjs`, `packages/nana-pack/lib/credential-strip.mjs`, `packages/nana-pack/tests/fake-pi.mjs`, `packages/nana-pack/tests/tmp-dir.mjs`, `packages/nana-setup/lib/paths.mjs`, `packages/nana-setup/lib/steps.mjs`
+ - **repo-code launches** — line 44: spawnSync; binding line 117; binding line 135
+ 
++### `packages/nana-pack/tests/data-pack-land.test.mjs`
++
++- **purpose** — Guard the eight data-check contracts without running template release acceptance.
++- **inputs** — Current data-check source and temporary Python fixtures.
++- **outputs** — One awaited bounded PASS/FAIL verdict.
++- **effects** — disk (temporary fixtures), process (bounded Python child).
++- **errors** — Failed assertions set exit status 1.
++- **callers** — —
++- **callees** — `packages/nana-pack/tests/data-pack.test.mjs`, `packages/nana-pack/tests/pack-fixtures.mjs`
++
+ ### `packages/nana-pack/tests/data-pack.test.mjs`
+ 
+-- **purpose** — Exercise the eight data-pack must-meets on temporary rendered projects and small data fixtures.
++- **purpose** — Exercise data-pack release acceptance and expose its bounded Python fixture runner.
+ - **inputs** — Current template sources, Copier, uv and the acceptance runner.
+-- **outputs** — Eight PASS/FAIL verdicts.
++- **outputs** — Seven PASS/FAIL verdicts and the public py fixture runner.
+ - **effects** — disk (temporary fixtures), process (bounded synchronous Python and Copier children).
+ - **errors** — Any failed assertion sets exit status 1.
+-- **callers** — —
++- **callers** — `packages/nana-pack/tests/data-pack-land.test.mjs`
+ - **callees** — `packages/nana-pack/tests/tmp-dir.mjs`, `scripts/template-acceptance.mjs`
+ 
+ ### `packages/nana-pack/tests/display-surfaces.test.mjs`
+@@ -3818,7 +3828,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **outputs** — Temporary roots, bounded runner results and awaited case verdicts.
+ - **effects** — disk (OS temp fixtures), process (bounded node and git children).
+ - **errors** — Assertions for failed children; case failures set exit 1.
+-- **callers** — `packages/nana-pack/tests/ci-records.test.mjs`, `packages/nana-pack/tests/test-packs-ci.test.mjs`, `packages/nana-pack/tests/test-packs-core.test.mjs`, `packages/nana-pack/tests/test-packs-runner.test.mjs`
++- **callers** — `packages/nana-pack/tests/ci-records.test.mjs`, `packages/nana-pack/tests/data-pack-land.test.mjs`, `packages/nana-pack/tests/test-packs-ci.test.mjs`, `packages/nana-pack/tests/test-packs-core.test.mjs`, `packages/nana-pack/tests/test-packs-runner.test.mjs`
+ - **callees** — `packages/nana-pack/lib/test-packs-config.mjs`, `packages/nana-pack/tests/tmp-dir.mjs`, `scripts/test.mjs`
+ - **unresolved launches** — line 49: spawnSync
+ 
+diff --git a/docs/reviews/ci-packs/build2/data-contract-green.log b/docs/reviews/ci-packs/build2/data-contract-green.log
+new file mode 100644
+index 00000000..66b97bd0
+--- /dev/null
++++ b/docs/reviews/ci-packs/build2/data-contract-green.log
+@@ -0,0 +1 @@
++PASS M2 eight checks detect defects and accept clean fixtures
+diff --git a/docs/reviews/ci-packs/build2/data-contract-mutation-red.log b/docs/reviews/ci-packs/build2/data-contract-mutation-red.log
+new file mode 100644
+index 00000000..d13ad0b2
+--- /dev/null
++++ b/docs/reviews/ci-packs/build2/data-contract-mutation-red.log
+@@ -0,0 +1,17 @@
++FAIL M2 eight checks detect defects and accept clean fixtures AssertionError [ERR_ASSERTION]: uvx: Traceback (most recent call last):
++  File "<repo>/packages/nana-pack/tests/data-pack-fixtures.py", line 75, in <module>
++    assert any(f["severity"] == severity for f in findings(check)), (check, findings(check))
++           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
++AssertionError: ('connectors', [])
++ 
++
++1 !== 0
++
++    at run (file://<repo>/packages/nana-pack/tests/data-pack.test.mjs:23:10)
++    at py (file://<repo>/packages/nana-pack/tests/data-pack.test.mjs:27:29)
++    at file://<repo>/packages/nana-pack/tests/data-pack-land.test.mjs:12:81
++    at check (file://<repo>/packages/nana-pack/tests/pack-fixtures.mjs:20:15)
++    at file://<repo>/packages/nana-pack/tests/data-pack-land.test.mjs:12:7
++    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
++    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:665:26)
++    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+diff --git a/docs/reviews/ci-packs/build2/data-fixtures-timing.log b/docs/reviews/ci-packs/build2/data-fixtures-timing.log
+new file mode 100644
+index 00000000..a1b46d5e
+--- /dev/null
++++ b/docs/reviews/ci-packs/build2/data-fixtures-timing.log
+@@ -0,0 +1,9 @@
++PASS M1 optional Python scaffold ships exactly the opt-in pack 8.86s
++PASS M2 eight checks detect defects and accept clean fixtures 0.12s
++PASS M3 unsafe normalizer never changes project bytes 0.13s
++PASS M4 pytest prints errors and warnings and skips absent settings 0.64s
++PASS M5 real-run false-positive patterns stay clean without suppressions 0.12s
++PASS M6 adoption preserves pack files and previous release updates cleanly 167.22s
++PASS M7 live WAL cannot produce a clean keys verdict 0.09s
++
++exit=0 wall=178.70s
+diff --git a/docs/reviews/ci-packs/build2/data-land-red.log b/docs/reviews/ci-packs/build2/data-land-red.log
+new file mode 100644
+index 00000000..ab1bf872
+--- /dev/null
++++ b/docs/reviews/ci-packs/build2/data-land-red.log
+@@ -0,0 +1,10 @@
++file://<repo>/packages/nana-pack/tests/data-pack-land.test.mjs:9
++import { py } from "./data-pack.test.mjs";
++         ^^
++SyntaxError: The requested module './data-pack.test.mjs' does not provide an export named 'py'
++    at ModuleJob._instantiate (node:internal/modules/esm/module_job:226:21)
++    at async ModuleJob.run (node:internal/modules/esm/module_job:335:5)
++    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:665:26)
++    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
++
++Node.js v22.22.2
+diff --git a/docs/reviews/ci-packs/build2/data-release-premerge.log b/docs/reviews/ci-packs/build2/data-release-premerge.log
+new file mode 100644
+index 00000000..726bbf9d
+--- /dev/null
++++ b/docs/reviews/ci-packs/build2/data-release-premerge.log
+@@ -0,0 +1,7 @@
++
++> nana-pi@0.5.0 test
++> node scripts/test.mjs packages/nana-pack/tests/data-pack.test.mjs
++
++PASS  packages/nana-pack/tests/data-pack.test.mjs  7 pass  227.8s
++
++1 files: 1 PASS, 0 FAIL, 0 SKIP, 0 WARN · checks: 7 pass, 0 fail, 0 skip · 229.3s
+diff --git a/docs/reviews/ci-packs/build2/impact.log b/docs/reviews/ci-packs/build2/impact.log
+new file mode 100644
+index 00000000..59be332d
+--- /dev/null
++++ b/docs/reviews/ci-packs/build2/impact.log
+@@ -0,0 +1,28 @@
++
++> nana-pi@0.5.0 map:impact
++> node scripts/code-map.mjs --impact packages/nana-pack/tests/data-pack.test.mjs packages/nana-pack/lib/test-packs-config.mjs
++
++packages/nana-pack/tests/data-pack.test.mjs
++  transitive callers (0): —
++  transitive callees (38): packages/nana-pack/lib/agent-dir.mjs packages/nana-pack/lib/ask-shape.mjs packages/nana-pack/lib/bounded-read.mjs packages/nana-pack/lib/brief-config.mjs packages/nana-pack/lib/brief-precedent.mjs packages/nana-pack/lib/build-records-config.mjs packages/nana-pack/lib/build-records.mjs packages/nana-pack/lib/frontier-config.mjs packages/nana-pack/lib/frontier-summary-config.mjs packages/nana-pack/lib/gh-runner.mjs packages/nana-pack/lib/handoff-asks.mjs packages/nana-pack/lib/handoff-issues.mjs packages/nana-pack/lib/known-bugs-config.mjs packages/nana-pack/lib/land-ci.mjs packages/nana-pack/lib/land-config.mjs packages/nana-pack/lib/markdown-list-sections.mjs packages/nana-pack/lib/pi-usage.mjs packages/nana-pack/lib/record-ledger.mjs packages/nana-pack/lib/runtime-map-config.mjs packages/nana-pack/lib/runtime-map.mjs packages/nana-pack/lib/suite-records-config.mjs packages/nana-pack/lib/suite-records.mjs packages/nana-pack/lib/test-runner-config.mjs packages/nana-pack/tests/tmp-dir.mjs scripts/code-map-launch-config.mjs scripts/code-map-launch.mjs scripts/code-map.mjs scripts/code-search-config.mjs scripts/code-search.mjs scripts/deliverables.mjs scripts/glob-match.mjs scripts/product-report.mjs scripts/requirements-moved.mjs scripts/requirements-trace.mjs scripts/requirements-tree.mjs scripts/runtime-measure.mjs scripts/template-acceptance.mjs scripts/test-locked.mjs
++packages/nana-pack/lib/test-packs-config.mjs
++  transitive callers (17): packages/nana-pack/tests/brief-check.test.mjs [launch/path] packages/nana-pack/tests/ci-records.test.mjs [launch/path] packages/nana-pack/tests/land-ci-suite.test.mjs [launch/path] packages/nana-pack/tests/land-clean-merge.test.mjs [launch/path] packages/nana-pack/tests/pack-fixtures.mjs [launch/path] packages/nana-pack/tests/requirements-deliverables.test.mjs [launch/path] packages/nana-pack/tests/runtime-map.test.mjs [launch/path] packages/nana-pack/tests/suite-records.test.mjs [launch/path] packages/nana-pack/tests/test-packs-ci.test.mjs packages/nana-pack/tests/test-packs-core.test.mjs packages/nana-pack/tests/test-packs-runner.test.mjs packages/nana-pack/tests/test-packs.test.mjs packages/nana-pack/tests/test-runner-parallel.test.mjs [launch/path] packages/nana-pack/tests/test-runner.test.mjs [launch/path] packages/nana-pack/tests/win-shards.test.mjs [launch/path] scripts/test-packs.mjs scripts/test.mjs
++  transitive callees (0): —
++
++blast radius: 17 upstream, 38 downstream
++
++untraced tests: 5 of 275 test modules link no mapped module
++always-run tests (blind reach): 200 of 275: apps/bench/test/anatomy-labels.test.mjs apps/bench/test/retire.test.mjs apps/desk/test/app-listener.test.mjs apps/desk/test/buffer-caps.test.mjs apps/desk/test/host-rule.test.mjs apps/desk/test/origin-rule.test.mjs apps/desk/test/page-retire.test.mjs apps/desk/test/pi-resolution.test.mjs apps/desk/test/pi-rpc-contract.test.mjs apps/desk/test/stage-key-persistence.test.mjs apps/desk/test/usage-line.test.mjs packages/nana-knowledge/tests/build-busy.test.mjs packages/nana-knowledge/tests/extension.test.mjs packages/nana-knowledge/tests/hook.test.mjs packages/nana-pack/tests/adoption-reader.test.mjs packages/nana-pack/tests/agent-dir-hostile.test.mjs packages/nana-pack/tests/agent-dir-parity.test.mjs packages/nana-pack/tests/blast-radius.test.mjs packages/nana-pack/tests/brief-check.test.mjs packages/nana-pack/tests/build-records.test.mjs packages/nana-pack/tests/build-report.test.mjs packages/nana-pack/tests/builder-context.test.mjs packages/nana-pack/tests/ci-records.test.mjs packages/nana-pack/tests/ci-wait.test.mjs packages/nana-pack/tests/claude-launch.test.mjs packages/nana-pack/tests/claude-review-launch.test.mjs packages/nana-pack/tests/claude-review.test.mjs packages/nana-pack/tests/code-map-land.test.mjs packages/nana-pack/tests/code-map-launch.test.mjs packages/nana-pack/tests/code-map.test.mjs packages/nana-pack/tests/code-search.test.mjs packages/nana-pack/tests/component-audit.test.mjs packages/nana-pack/tests/config-gate-fallback.test.mjs packages/nana-pack/tests/config-project-gate-fallback.test.mjs packages/nana-pack/tests/config-trust.test.mjs packages/nana-pack/tests/context-anatomy.test.mjs packages/nana-pack/tests/credential-strip.test.mjs packages/nana-pack/tests/data-pack.test.mjs packages/nana-pack/tests/display-surfaces.test.mjs packages/nana-pack/tests/first-look.test.mjs packages/nana-pack/tests/frontier-golden.test.mjs packages/nana-pack/tests/frontier-summary.test.mjs packages/nana-pack/tests/gate-rm-outside.test.mjs packages/nana-pack/tests/gate-survives-mutation.test.mjs packages/nana-pack/tests/handoff-issues.test.mjs packages/nana-pack/tests/handoff-staleness.test.mjs packages/nana-pack/tests/handoff-writer-role.test.mjs packages/nana-pack/tests/immutable-review.test.mjs packages/nana-pack/tests/issue-watch.test.mjs packages/nana-pack/tests/keep-movement.test.mjs packages/nana-pack/tests/known-bugs.test.mjs packages/nana-pack/tests/land-ci-edge.test.mjs packages/nana-pack/tests/land-ci-read.test.mjs packages/nana-pack/tests/land-ci-records.test.mjs packages/nana-pack/tests/land-ci-suite.test.mjs packages/nana-pack/tests/land-clean-merge-race.test.mjs packages/nana-pack/tests/land-clean-merge.test.mjs packages/nana-pack/tests/land-merge.test.mjs packages/nana-pack/tests/land-records.test.mjs packages/nana-pack/tests/land-regenerate.test.mjs packages/nana-pack/tests/land.test.mjs packages/nana-pack/tests/lane-watcher.test.mjs packages/nana-pack/tests/leak-scan.test.mjs packages/nana-pack/tests/linked-launch.test.mjs packages/nana-pack/tests/main-ci.test.mjs packages/nana-pack/tests/memory-curation.test.mjs packages/nana-pack/tests/memory-replay.test.mjs packages/nana-pack/tests/memory-run-recovery.test.mjs packages/nana-pack/tests/memory-run-seals.test.mjs packages/nana-pack/tests/memory-run.test.mjs packages/nana-pack/tests/memory-session-end.test.mjs packages/nana-pack/tests/memory-shaping.test.mjs packages/nana-pack/tests/nana-roster.test.mjs packages/nana-pack/tests/notify-dispatch.test.mjs packages/nana-pack/tests/notify-fallback.test.mjs packages/nana-pack/tests/objective-golden.test.mjs packages/nana-pack/tests/objective-smoke.test.mjs packages/nana-pack/tests/one-reviewer.test.mjs packages/nana-pack/tests/outcome-meter.test.mjs packages/nana-pack/tests/outside-reader.test.mjs packages/nana-pack/tests/pack-config-utf16.test.mjs packages/nana-pack/tests/path-spelling.test.mjs packages/nana-pack/tests/pi-install.test.mjs packages/nana-pack/tests/pipe-guard-pwsh-oracle.test.mjs packages/nana-pack/tests/post-edit-file-queue.test.mjs packages/nana-pack/tests/post-edit-hardening.test.mjs packages/nana-pack/tests/post-edit-status.test.mjs packages/nana-pack/tests/post-edit-utf8.test.mjs packages/nana-pack/tests/preview-retirement.test.mjs packages/nana-pack/tests/process-tree.test.mjs packages/nana-pack/tests/product-detail.test.mjs packages/nana-pack/tests/product-overview.test.mjs packages/nana-pack/tests/product-report.test.mjs packages/nana-pack/tests/profile-store-guards.test.mjs packages/nana-pack/tests/profile-store.test.mjs packages/nana-pack/tests/profile-sync.test.mjs packages/nana-pack/tests/readme-check.test.mjs packages/nana-pack/tests/requirement-rows.test.mjs packages/nana-pack/tests/requirements-cap-kinds.test.mjs packages/nana-pack/tests/requirements-deliverables.test.mjs packages/nana-pack/tests/requirements-lift.test.mjs packages/nana-pack/tests/requirements-moved.test.mjs packages/nana-pack/tests/requirements-regroup.test.mjs packages/nana-pack/tests/requirements-trace.test.mjs packages/nana-pack/tests/requirements-tree.test.mjs packages/nana-pack/tests/review-launch.test.mjs packages/nana-pack/tests/review-ledger-launch.test.mjs packages/nana-pack/tests/review-ledger-state.test.mjs packages/nana-pack/tests/review-ledger-verdicts.test.mjs packages/nana-pack/tests/review-ledger.test.mjs packages/nana-pack/tests/review-standard.test.mjs packages/nana-pack/tests/review-test-waits.test.mjs packages/nana-pack/tests/review-timeline.test.mjs packages/nana-pack/tests/runtime-land.test.mjs packages/nana-pack/tests/runtime-map.test.mjs packages/nana-pack/tests/suite-records.test.mjs packages/nana-pack/tests/template-acceptance.test.mjs packages/nana-pack/tests/template-release.test.mjs packages/nana-pack/tests/templates-render.test.mjs packages/nana-pack/tests/templates-update.test.mjs packages/nana-pack/tests/test-locked.test.mjs packages/nana-pack/tests/test-packs-ci.test.mjs packages/nana-pack/tests/test-packs-core.test.mjs packages/nana-pack/tests/test-packs-runner.test.mjs packages/nana-pack/tests/test-runner-parallel.test.mjs packages/nana-pack/tests/test-runner.test.mjs packages/nana-pack/tests/visual-reader.test.mjs packages/nana-pack/tests/watchdog-cpu.test.mjs packages/nana-pack/tests/watchdog-exit.test.mjs packages/nana-pack/tests/win-command.test.mjs packages/nana-pack/tests/win-main-only.test.mjs packages/nana-pack/tests/win-shards.test.mjs packages/nana-pack/tests/win32-launch.test.mjs packages/nana-pack/tests/worker-claude.test.mjs packages/nana-pack/tests/worker-lane.test.mjs packages/nana-pack/tests/worker-refusal.test.mjs packages/nana-setup/tests/agent-dir-consumers.test.mjs packages/nana-setup/tests/checkout-converge.test.mjs packages/nana-setup/tests/checkout-spelling.test.mjs packages/nana-setup/tests/claude-config-dir.test.mjs packages/nana-setup/tests/copy-record.test.mjs packages/nana-setup/tests/desk-service.test.mjs packages/nana-setup/tests/doctor-detail.test.mjs packages/nana-setup/tests/doctor-fix-line.test.mjs packages/nana-setup/tests/doctor-floor.test.mjs packages/nana-setup/tests/doctor-knowledge.test.mjs packages/nana-setup/tests/doctor-memory-links.test.mjs packages/nana-setup/tests/doctor-package-source.test.mjs packages/nana-setup/tests/doctor-pi-dependencies.test.mjs packages/nana-setup/tests/doctor-quiet.test.mjs packages/nana-setup/tests/doctor-release.test.mjs packages/nana-setup/tests/doctor-runtime.test.mjs packages/nana-setup/tests/doctor-trust.test.mjs packages/nana-setup/tests/entry-guidance.test.mjs packages/nana-setup/tests/fresh-machine.test.mjs packages/nana-setup/tests/frontier-hook.test.mjs packages/nana-setup/tests/hook-deadlines.test.mjs packages/nana-setup/tests/hook-producers.test.mjs packages/nana-setup/tests/hooks-closed-output.test.mjs packages/nana-setup/tests/hooks-win32-exec.test.mjs packages/nana-setup/tests/install-check-builder-env.test.mjs packages/nana-setup/tests/install-check.test.mjs packages/nana-setup/tests/install-overlap.test.mjs packages/nana-setup/tests/install.test.mjs packages/nana-setup/tests/linked-claude-folder.test.mjs packages/nana-setup/tests/memory-end-hook.test.mjs packages/nana-setup/tests/memory-end-wiring.test.mjs packages/nana-setup/tests/objective-path-shapes.test.mjs packages/nana-setup/tests/pi-install-pin.test.mjs packages/nana-setup/tests/pi-launch-limits.test.mjs packages/nana-setup/tests/pi-registration.test.mjs packages/nana-setup/tests/project-dismiss.test.mjs packages/nana-setup/tests/project-odd-seeds.test.mjs packages/nana-setup/tests/project-stale.test.mjs packages/nana-setup/tests/project-working-region.test.mjs packages/nana-setup/tests/project.test.mjs packages/nana-setup/tests/readme-rehearsal.test.mjs packages/nana-setup/tests/realpath-fallback.test.mjs packages/nana-setup/tests/relative-agent-dir.test.mjs packages/nana-setup/tests/restore.test.mjs packages/nana-setup/tests/retired-artifacts.test.mjs packages/nana-setup/tests/roster-notice-hook.test.mjs packages/nana-setup/tests/rulings-install.test.mjs packages/nana-setup/tests/seat-pull-off.test.mjs packages/nana-setup/tests/settings-lock.test.mjs packages/nana-setup/tests/settings-merge.test.mjs packages/nana-setup/tests/shared-memory-hook.test.mjs packages/nana-setup/tests/shared-memory-input.test.mjs packages/nana-setup/tests/skills-and-standards.test.mjs packages/nana-setup/tests/stale-copies-slow.test.mjs packages/nana-setup/tests/stale-copies.test.mjs packages/nana-setup/tests/state-manifest.test.mjs packages/nana-setup/tests/trust.test.mjs packages/nana-setup/tests/uninstall.test.mjs packages/nana-setup/tests/verifier-pipe.test.mjs packages/nana-setup/tests/win-shims-sh.test.mjs packages/nana-setup/tests/win-shims.test.mjs packages/nana-setup/tests/win32-degrade.test.mjs packages/nana-setup/tests/win32-hook-repair.test.mjs packages/nana-setup/tests/writing-rule.test.mjs
++
++artifacts for packages/nana-pack/tests/data-pack.test.mjs (0):
++  artifacts: no Artifact writer list or Reads line names packages/nana-pack/tests/data-pack.test.mjs
++artifacts for packages/nana-pack/lib/test-packs-config.mjs (0):
++  artifacts: no Artifact writer list or Reads line names packages/nana-pack/lib/test-packs-config.mjs
++artifact block shows only Artifact: writer lists and other features' Reads: lines; it leaves out readers in the maker's own feature, deliverable Read by: lines, hand-run makers and a file that is itself an artifact's location
++artifact radius uses import links only; launch/path links above do not change (no import path) marks
++
++runtime map: measured tip bdb12b9d at 2026-11-08T00:50:37.815Z is 2 hours old; 145 tracked files differ from this checkout
++runtime map: main is 20 commits past the measured tip; the next land measures it
++measured tests for packages/nana-pack/tests/data-pack.test.mjs (0): —
++measured tests for packages/nana-pack/lib/test-packs-config.mjs (0): —
++runtime map: copies run from a temporary folder and children stopped by a signal are not counted
+diff --git a/docs/reviews/ci-packs/build2/land-first.log b/docs/reviews/ci-packs/build2/land-first.log
+new file mode 100644
+index 00000000..f7fb686c
+--- /dev/null
++++ b/docs/reviews/ci-packs/build2/land-first.log
+@@ -0,0 +1,82 @@
++
++> nana-pi@0.5.0 test
++> node scripts/test.mjs --pack=land --jobs=4
++
++[packs] land: 72 selected files
++PASS  packages/nana-pack/tests/agent-dir-resolver.test.mjs         1 pass  0.1s
++PASS  packages/nana-pack/tests/agent-dir-policy.test.mjs           18 pass  0.2s
++PASS  packages/nana-pack/tests/adoption-producer.test.mjs          62 pass  0.4s
++PASS  packages/nana-pack/tests/agent-dir-var-spellings.test.mjs    60 pass  0.2s
++PASS  packages/nana-pack/tests/agent-dir-config.test.mjs           100 pass  0.4s
++PASS  packages/nana-pack/tests/ci-workflow.test.mjs                25 pass  0.0s
++PASS  packages/nana-pack/tests/config-gate-fallback.test.mjs       42 pass  1.1s
++PASS  packages/nana-pack/tests/claude-review-launch.test.mjs       2 pass  1.5s
++PASS  packages/nana-pack/tests/config-handlers-malformed.test.mjs  99 pass  0.7s
++PASS  packages/nana-pack/tests/config-normalize.test.mjs           23 pass  1.0s
++PASS  packages/nana-pack/tests/config-trust.test.mjs               27 pass  0.7s
++PASS  packages/nana-pack/tests/code-map-land.test.mjs              2 pass  2.7s
++PASS  packages/nana-pack/tests/first-look.test.mjs                 7 pass  0.1s
++PASS  packages/nana-pack/tests/data-pack-land.test.mjs             1 pass  0.7s
++PASS  packages/nana-pack/tests/frontier-summary.test.mjs           8 pass  0.9s
++PASS  packages/nana-pack/tests/frontier.test.mjs                   53 pass  1.8s
++PASS  packages/nana-pack/tests/gate-policy-paths.test.mjs          93 pass  1.2s
++PASS  packages/nana-pack/tests/credential-gate.test.mjs            4 pass  6.9s
++PASS  packages/nana-pack/tests/gate-self-protection.test.mjs       101 pass  0.3s
++PASS  packages/nana-pack/tests/gate-rm-inside.test.mjs             11 pass  3.3s
++PASS  packages/nana-pack/tests/handoff-issues.test.mjs             12 pass  3.2s
++PASS  packages/nana-pack/tests/gate-corpus.test.mjs                227 pass  10.6s
++PASS  packages/nana-pack/tests/known-bugs.test.mjs                 4 pass  0.2s
++PASS  packages/nana-pack/tests/issue-watch.test.mjs                29 pass  8.5s
++PASS  packages/nana-pack/tests/lane-write-guard.test.mjs           16 pass, 2 skip  0.2s
++PASS  packages/nana-pack/tests/leak-scan-cli.test.mjs              1 pass  0.9s
++PASS  packages/nana-pack/tests/main-ci.test.mjs                    1 pass  0.1s
++PASS  packages/nana-pack/tests/nana-roster.test.mjs                27 pass  1.5s
++PASS  packages/nana-pack/tests/objective-injection.test.mjs        69 pass  0.1s
++PASS  packages/nana-pack/tests/identity-tree.test.mjs              2 pass  15.9s
++PASS  packages/nana-pack/tests/outside-reader.test.mjs             8 pass  0.2s
++PASS  packages/nana-pack/tests/objective-smoke.test.mjs            37 pass  1.8s
++PASS  packages/nana-pack/tests/pipe-guard.test.mjs                 230 pass  0.3s
++PASS  packages/nana-pack/tests/readme-check.test.mjs               11 pass  0.3s
++PASS  packages/nana-pack/tests/requirements-tree.test.mjs          98 pass  2.8s
++PASS  packages/nana-pack/tests/brief-check.test.mjs                8 pass  30.6s
++PASS  packages/nana-pack/tests/review-standard.test.mjs            7 pass  1.7s
++PASS  packages/nana-pack/tests/roster-notice.test.mjs              21 pass  0.4s
++PASS  packages/nana-pack/tests/rulings.test.mjs                    23 pass  0.2s
++PASS  packages/nana-pack/tests/skill-claims.test.mjs               30 pass  0.1s
++PASS  packages/nana-pack/tests/templates-working.test.mjs          5 pass  0.0s
++PASS  packages/nana-pack/tests/test-packs-core.test.mjs            1 pass  0.5s
++PASS  packages/nana-pack/tests/requirements-trace.test.mjs         61 pass  5.3s
++PASS  packages/nana-pack/tests/test-packs.test.mjs                 2 pass  0.0s
++PASS  packages/nana-pack/tests/visual-reader.test.mjs              5 pass  0.1s
++PASS  packages/nana-pack/tests/test-packs-runner.test.mjs          3 pass  5.3s
++PASS  packages/nana-pack/tests/test-packs-ci.test.mjs              4 pass  11.4s
++PASS  packages/nana-pack/tests/win32-forced.test.mjs               5 pass  0.2s
++PASS  packages/nana-pack/tests/worker-refusal.test.mjs             8 pass  2.2s
++PASS  packages/nana-pack/tests/writing-check.test.mjs              47 pass  0.5s
++PASS  packages/nana-pack/tests/writing-injection.test.mjs          30 pass  1.5s
++PASS  packages/nana-setup/tests/agent-dir-consumers.test.mjs       13 pass  0.8s
++PASS  packages/nana-setup/tests/doctor-floor.test.mjs              3 pass  0.1s
++PASS  packages/nana-pack/tests/land.test.mjs                       31 pass  33.7s
++PASS  packages/nana-setup/tests/fsops.test.mjs                     17 pass  0.0s
++PASS  packages/nana-setup/tests/hook-producers.test.mjs            13 pass  0.1s
++PASS  packages/nana-setup/tests/doctor-runtime.test.mjs            21 pass  3.9s
++PASS  packages/nana-setup/tests/paths.test.mjs                     5 pass  0.0s
++PASS  packages/nana-pack/tests/win-shards.test.mjs                 9 pass  16.8s
++PASS  packages/nana-setup/tests/project-key.test.mjs               13 pass, 1 skip  0.0s
++PASS  packages/nana-setup/tests/project-working-region.test.mjs    28 pass  0.3s
++PASS  packages/nana-setup/tests/roster-notice-hook.test.mjs        4 pass  0.6s
++PASS  packages/nana-setup/tests/pi-registration.test.mjs           72 pass, 3 skip  7.1s
++PASS  packages/nana-setup/tests/install.test.mjs                   110 pass  10.8s
++PASS  packages/nana-setup/tests/shared-memory-input.test.mjs       3 pass  0.1s
++PASS  packages/nana-setup/tests/shared-memory-hook.test.mjs        43 pass  0.8s
++PASS  packages/nana-setup/tests/win-shims-sh.test.mjs              2 pass  0.4s
++PASS  packages/nana-setup/tests/settings-merge.test.mjs            222 pass  5.5s
++PASS  apps/desk/test/host-rule.test.mjs                            30 pass  0.8s
++PASS  packages/nana-setup/tests/uninstall.test.mjs                 31 pass  2.5s
++PASS  packages/nana-pack/tests/win-main-only.test.mjs              5 pass  56.8s
++PASS  packages/nana-pack/tests/bounded-read.test.mjs               4 pass  0.1s
++
++72 files: 72 PASS, 0 FAIL, 0 SKIP, 0 WARN · checks: 2450 pass, 0 fail, 6 skip · 89.4s
++real 90.46
++user 135.60
++sys 100.77
+diff --git a/docs/reviews/ci-packs/build2/land-packs.log b/docs/reviews/ci-packs/build2/land-packs.log
+new file mode 100644
+index 00000000..6185bd06
+--- /dev/null
++++ b/docs/reviews/ci-packs/build2/land-packs.log
+@@ -0,0 +1,81 @@
++
++> nana-pi@0.5.0 test
++> node scripts/test.mjs --pack=land --jobs=4
++
++[packs] land: 71 selected files
++PASS  packages/nana-pack/tests/agent-dir-resolver.test.mjs         1 pass  0.1s
++PASS  packages/nana-pack/tests/agent-dir-policy.test.mjs           18 pass  0.2s
++PASS  packages/nana-pack/tests/adoption-producer.test.mjs          62 pass  0.3s
++PASS  packages/nana-pack/tests/agent-dir-var-spellings.test.mjs    60 pass  0.2s
++PASS  packages/nana-pack/tests/agent-dir-config.test.mjs           100 pass  0.4s
++PASS  packages/nana-pack/tests/ci-workflow.test.mjs                25 pass  0.0s
++PASS  packages/nana-pack/tests/config-gate-fallback.test.mjs       42 pass  1.1s
++PASS  packages/nana-pack/tests/claude-review-launch.test.mjs       2 pass  1.4s
++PASS  packages/nana-pack/tests/config-handlers-malformed.test.mjs  99 pass  0.5s
++PASS  packages/nana-pack/tests/config-normalize.test.mjs           23 pass  0.7s
++PASS  packages/nana-pack/tests/config-trust.test.mjs               27 pass  0.6s
++PASS  packages/nana-pack/tests/code-map-land.test.mjs              2 pass  2.6s
++PASS  packages/nana-pack/tests/first-look.test.mjs                 7 pass  0.0s
++PASS  packages/nana-pack/tests/data-pack-land.test.mjs             1 pass  1.0s
++PASS  packages/nana-pack/tests/frontier-summary.test.mjs           8 pass  0.9s
++PASS  packages/nana-pack/tests/frontier.test.mjs                   53 pass  1.8s
++PASS  packages/nana-pack/tests/gate-policy-paths.test.mjs          93 pass  1.0s
++PASS  packages/nana-pack/tests/credential-gate.test.mjs            4 pass  6.1s
++PASS  packages/nana-pack/tests/gate-self-protection.test.mjs       101 pass  0.3s
++PASS  packages/nana-pack/tests/gate-rm-inside.test.mjs             11 pass  2.8s
++PASS  packages/nana-pack/tests/handoff-issues.test.mjs             12 pass  3.3s
++PASS  packages/nana-pack/tests/gate-corpus.test.mjs                227 pass  9.9s
++PASS  packages/nana-pack/tests/known-bugs.test.mjs                 4 pass  0.1s
++PASS  packages/nana-pack/tests/issue-watch.test.mjs                29 pass  8.5s
++PASS  packages/nana-pack/tests/lane-write-guard.test.mjs           16 pass, 2 skip  0.2s
++PASS  packages/nana-pack/tests/leak-scan-cli.test.mjs              1 pass  0.9s
++PASS  packages/nana-pack/tests/main-ci.test.mjs                    1 pass  0.1s
++PASS  packages/nana-pack/tests/nana-roster.test.mjs                27 pass  1.5s
++PASS  packages/nana-pack/tests/objective-injection.test.mjs        69 pass  0.1s
++PASS  packages/nana-pack/tests/objective-smoke.test.mjs            37 pass  1.8s
++PASS  packages/nana-pack/tests/outside-reader.test.mjs             8 pass  0.1s
++PASS  packages/nana-pack/tests/pipe-guard.test.mjs                 230 pass  0.3s
++PASS  packages/nana-pack/tests/identity-tree.test.mjs              2 pass  16.1s
++PASS  packages/nana-pack/tests/readme-check.test.mjs               11 pass  0.3s
++PASS  packages/nana-pack/tests/requirements-tree.test.mjs          98 pass  2.8s
++PASS  packages/nana-pack/tests/brief-check.test.mjs                8 pass  29.8s
++PASS  packages/nana-pack/tests/review-standard.test.mjs            7 pass  1.7s
++PASS  packages/nana-pack/tests/roster-notice.test.mjs              21 pass  0.4s
++PASS  packages/nana-pack/tests/skill-claims.test.mjs               30 pass  0.2s
++PASS  packages/nana-pack/tests/rulings.test.mjs                    23 pass  0.2s
++PASS  packages/nana-pack/tests/templates-working.test.mjs          5 pass  0.0s
++PASS  packages/nana-pack/tests/test-packs-core.test.mjs            1 pass  0.4s
++PASS  packages/nana-pack/tests/requirements-trace.test.mjs         61 pass  5.5s
++PASS  packages/nana-pack/tests/test-packs.test.mjs                 2 pass  0.0s
++PASS  packages/nana-pack/tests/visual-reader.test.mjs              5 pass  0.2s
++PASS  packages/nana-pack/tests/test-packs-runner.test.mjs          3 pass  5.2s
++PASS  packages/nana-pack/tests/win32-forced.test.mjs               5 pass  0.1s
++PASS  packages/nana-pack/tests/worker-refusal.test.mjs             8 pass  2.1s
++PASS  packages/nana-pack/tests/writing-check.test.mjs              47 pass  0.5s
++PASS  packages/nana-pack/tests/writing-injection.test.mjs          30 pass  1.5s
++PASS  packages/nana-setup/tests/agent-dir-consumers.test.mjs       13 pass  0.7s
++PASS  packages/nana-pack/tests/test-packs-ci.test.mjs              4 pass  10.7s
++PASS  packages/nana-setup/tests/doctor-floor.test.mjs              3 pass  0.1s
++PASS  packages/nana-setup/tests/fsops.test.mjs                     17 pass  0.0s
++PASS  packages/nana-setup/tests/hook-producers.test.mjs            13 pass  0.1s
++PASS  packages/nana-setup/tests/doctor-runtime.test.mjs            21 pass  3.5s
++PASS  packages/nana-setup/tests/paths.test.mjs                     5 pass  0.0s
++PASS  packages/nana-pack/tests/land.test.mjs                       31 pass  31.2s
++PASS  packages/nana-setup/tests/project-key.test.mjs               13 pass, 1 skip  0.0s
++PASS  packages/nana-setup/tests/project-working-region.test.mjs    28 pass  0.2s
++PASS  packages/nana-setup/tests/roster-notice-hook.test.mjs        4 pass  0.6s
++PASS  packages/nana-pack/tests/win-shards.test.mjs                 9 pass  14.9s
++PASS  packages/nana-setup/tests/shared-memory-hook.test.mjs        43 pass  0.8s
++PASS  packages/nana-setup/tests/shared-memory-input.test.mjs       3 pass  0.1s
++PASS  packages/nana-setup/tests/uninstall.test.mjs                 31 pass  2.5s
++PASS  packages/nana-setup/tests/pi-registration.test.mjs           72 pass, 3 skip  5.3s
++PASS  packages/nana-setup/tests/win-shims-sh.test.mjs              2 pass  0.4s
++PASS  apps/desk/test/host-rule.test.mjs                            30 pass  0.8s
++PASS  packages/nana-setup/tests/install.test.mjs                   110 pass  9.7s
++PASS  packages/nana-setup/tests/settings-merge.test.mjs            222 pass  5.0s
++PASS  packages/nana-pack/tests/bounded-read.test.mjs               4 pass  0.1s
++
++71 files: 71 PASS, 0 FAIL, 0 SKIP, 0 WARN · checks: 2445 pass, 0 fail, 6 skip · 51.5s
++real 52.09
++user 113.83
++sys 61.42
+diff --git a/docs/reviews/ci-packs/build2/map-check-packs.log b/docs/reviews/ci-packs/build2/map-check-packs.log
+new file mode 100644
+index 00000000..65b0af61
+--- /dev/null
++++ b/docs/reviews/ci-packs/build2/map-check-packs.log
+@@ -0,0 +1,5 @@
++
++> nana-pi@0.5.0 map:check
++> node scripts/code-map.mjs --check
++
++code map: 583 modules over scripts, apps/desk, apps/bench, packages/nana-pack/lib, packages/nana-pack/bin, packages/nana-pack/extensions, packages/nana-knowledge/lib, packages/nana-knowledge/bin, packages/nana-knowledge/extensions, packages/nana-stage/lib, packages/nana-stage/extensions, packages/nana-setup/lib, packages/nana-setup/bin, packages/nana-setup/claude/hooks, packages/nana-pack/tests, packages/nana-knowledge/tests, packages/nana-stage/tests, packages/nana-setup/tests, apps/desk/test, apps/bench/test; 0 without a usable contract header; 0 problem(s)
+diff --git a/docs/reviews/ci-packs/build2/map-packs.log b/docs/reviews/ci-packs/build2/map-packs.log
+new file mode 100644
+index 00000000..8e97cd5b
+--- /dev/null
++++ b/docs/reviews/ci-packs/build2/map-packs.log
+@@ -0,0 +1,5 @@
++
++> nana-pi@0.5.0 map
++> node scripts/code-map.mjs --write
++
++docs/code-map.md: 583 modules
+diff --git a/docs/reviews/ci-packs/build2/map-premerge.log b/docs/reviews/ci-packs/build2/map-premerge.log
+new file mode 100644
+index 00000000..8e97cd5b
+--- /dev/null
++++ b/docs/reviews/ci-packs/build2/map-premerge.log
+@@ -0,0 +1,5 @@
++
++> nana-pi@0.5.0 map
++> node scripts/code-map.mjs --write
++
++docs/code-map.md: 583 modules
+diff --git a/docs/reviews/ci-packs/build2/readme-packs.log b/docs/reviews/ci-packs/build2/readme-packs.log
+new file mode 100644
+index 00000000..8b53d92a
+--- /dev/null
++++ b/docs/reviews/ci-packs/build2/readme-packs.log
+@@ -0,0 +1,5 @@
++
++> nana-pi@0.5.0 readme:check
++> node scripts/readme-check.mjs
++
++readme: 878 claims checked; 0 problem(s)
+diff --git a/docs/reviews/ci-packs/build2/report.md b/docs/reviews/ci-packs/build2/report.md
+new file mode 100644
+index 00000000..dff18555
+--- /dev/null
++++ b/docs/reviews/ci-packs/build2/report.md
+@@ -0,0 +1,19 @@
++# ci-packs build 2
++
++## Pack adjustment
++
++The first M1–M7-only data-pack measurement took 178.70 s. M6 (Copier update acceptance) took 167.22 s; M1 took 8.86 s. These are not fast fixture cases. Following the brief's fallback, the original file moves to release and M2 moves to `data-pack-land.test.mjs`, retaining its marker and assertion. Its measured fixture time was 0.12 s.
++
++The fast guard imports the newly public `py` helper from the precedent file. The release cases are entry-point guarded so importing that helper never runs acceptance. No helper was copied or moved into an unauthorized shared module. There are no new requirement IDs or tunables. R-3841's evidence path changes first. The existing R-3855 guard list follows that path; no assertion is weakened.
++
++First four-job land measurement: 90.46 s real / 89.4 s runner. `win-main-only.test.mjs` took 56.8 s. It moves from land to main: this is event/platform integration policy, not one of the design's core-contract guards. Windows forced-launch and shard policy guards remain in land. `land.test.mjs` (33.7 s) and `brief-check.test.mjs` (30.6 s) stay: land authorization and builder refusal are named core contracts.
++
++After that move: 52.09 s real / 51.5 s runner, 71 files, 2,445 passing checks. Evidence: `land-first.log`, `land-packs.log`, `data-fixtures-timing.log`.
++
++Mutation pair: the extracted M2 first fails against the absent public helper (`data-land-red.log`, exit 1). A product-code mutation returning no findings also fails M2 (`data-contract-mutation-red.log`, exit 1). Restoring the product passes (`data-contract-green.log`, exit 0). No assertion was inverted. The original release file passes all seven remaining cases (`data-release-premerge.log`, exit 0).
++
++Precedent departures: the alternative whole-file release move is explicitly allowed by brief 2. The original test exposes `py` and gains an entry-point guard solely to reuse its existing implementation without executing release acceptance during land.
++
++## Merge and final verification
++
++To be completed after merging current main. Full-suite execution is delegated to CI by AGENTS.md. No push, CI read, credential lookup, model launch, or GitHub operation is performed.
+diff --git a/docs/reviews/ci-packs/build2/trace-packs.log b/docs/reviews/ci-packs/build2/trace-packs.log
+new file mode 100644
+index 00000000..66eb5c72
+--- /dev/null
++++ b/docs/reviews/ci-packs/build2/trace-packs.log
+@@ -0,0 +1,6 @@
++requirements: 2647 total (2225 implemented · 8 planned · 283 retired · 128 untested · 3 violated); 2235 traced by tests
++ears: 0 rows off form (allowance 0)
++(node:51716) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://<repo>/templates/typescript/template/tests/requirements-trace.ts is not specified and it doesn't parse as CommonJS.
++Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
++To eliminate this warning, add "type": "module" to <repo>/package.json.
++(Use `node --trace-warnings ...` to show where the warning was created)
+diff --git a/docs/reviews/ci-packs/build2/tree-premerge.log b/docs/reviews/ci-packs/build2/tree-premerge.log
+new file mode 100644
+index 00000000..d1545c5a
+--- /dev/null
++++ b/docs/reviews/ci-packs/build2/tree-premerge.log
+@@ -0,0 +1,6 @@
++
++> nana-pi@0.5.0 req:tree
++> node scripts/requirements-tree.mjs --write
++
++requirements tree: 0 problems; rows 2647; features 43
++deliverables: 21 of 23 made and read by code, 12 more parked
+diff --git a/packages/nana-pack/lib/test-packs-config.mjs b/packages/nana-pack/lib/test-packs-config.mjs
+index 48d2e1bc..b145361a 100644
+--- a/packages/nana-pack/lib/test-packs-config.mjs
++++ b/packages/nana-pack/lib/test-packs-config.mjs
+@@ -72,7 +72,9 @@ export const TEST_PACKS = Object.freeze({
+   "packages/nana-pack/tests/context-anatomy.test.mjs": "main",
+   "packages/nana-pack/tests/credential-gate.test.mjs": "land",
+   "packages/nana-pack/tests/credential-strip.test.mjs": "main",
+-  "packages/nana-pack/tests/data-pack.test.mjs": "land",
++  // measured 2026-11-07 (build brief 2): M1–M7 take 178.7 s; M2 alone takes 0.12 s.
++  "packages/nana-pack/tests/data-pack.test.mjs": "release",
++  "packages/nana-pack/tests/data-pack-land.test.mjs": "land",
+   "packages/nana-pack/tests/display-surfaces.test.mjs": "module",
+   "packages/nana-pack/tests/env-path.test.mjs": "module",
+   "packages/nana-pack/tests/first-look.test.mjs": "land",
+@@ -213,7 +215,8 @@ export const TEST_PACKS = Object.freeze({
+   "packages/nana-pack/tests/watchdog-cpu.test.mjs": "main",
+   "packages/nana-pack/tests/watchdog-exit.test.mjs": "main",
+   "packages/nana-pack/tests/win-command.test.mjs": "main",
+-  "packages/nana-pack/tests/win-main-only.test.mjs": "land",
++  // measured 2026-11-07 (build brief 2): 56.8 s; event/platform policy, not a core-contract guard.
++  "packages/nana-pack/tests/win-main-only.test.mjs": "main",
+   "packages/nana-pack/tests/win-shards.test.mjs": "land",
+   "packages/nana-pack/tests/win32-launch.test.mjs": "main",
+   "packages/nana-pack/tests/windows-skip-lines.test.mjs": "module",
+diff --git a/packages/nana-pack/tests/data-pack-land.test.mjs b/packages/nana-pack/tests/data-pack-land.test.mjs
+new file mode 100644
+index 00000000..9a5c7adc
+--- /dev/null
++++ b/packages/nana-pack/tests/data-pack-land.test.mjs
+@@ -0,0 +1,12 @@
++/**
++ * @module packages/nana-pack/tests/data-pack-land.test.mjs
++ * @purpose Guard the eight data-check contracts without running template release acceptance.
++ * @inputs Current data-check source and temporary Python fixtures.
++ * @outputs One awaited bounded PASS/FAIL verdict.
++ * @effects disk (temporary fixtures), process (bounded Python child).
++ * @errors Failed assertions set exit status 1.
++ */
++import { py } from "./data-pack.test.mjs";
++import { check } from "./pack-fixtures.mjs";
++// req: R-3841
++await check("M2 eight checks detect defects and accept clean fixtures", () => { py("contracts"); });
+diff --git a/packages/nana-pack/tests/data-pack.test.mjs b/packages/nana-pack/tests/data-pack.test.mjs
+index b95b83e9..203f648e 100644
+--- a/packages/nana-pack/tests/data-pack.test.mjs
++++ b/packages/nana-pack/tests/data-pack.test.mjs
+@@ -1,8 +1,8 @@
+ /**
+  * @module packages/nana-pack/tests/data-pack.test.mjs
+- * @purpose Exercise the eight data-pack must-meets on temporary rendered projects and small data fixtures.
++ * @purpose Exercise data-pack release acceptance and expose its bounded Python fixture runner.
+  * @inputs Current template sources, Copier, uv and the acceptance runner.
+- * @outputs Eight PASS/FAIL verdicts.
++ * @outputs Seven PASS/FAIL verdicts and the public py fixture runner.
+  * @effects disk (temporary fixtures), process (bounded synchronous Python and Copier children).
+  * @errors Any failed assertion sets exit status 1.
+  */
+@@ -24,7 +24,7 @@ const run = (cmd, args, cwd = root) => {
+   return r.stdout;
+ };
+ const check = (title, fn) => { try { fn(); console.log("PASS", title); } catch (e) { failures++; console.log("FAIL", title, e.message); } };
+-const py = (mode) => run("uvx", ["--with", "pytest", "python", "-B", path.join(repo, "packages/nana-pack/tests/data-pack-fixtures.py"), repo, root, mode]);
++export const py = (mode) => run("uvx", ["--with", "pytest", "python", "-B", path.join(repo, "packages/nana-pack/tests/data-pack-fixtures.py"), repo, root, mode]);
+ let source;
+ function snapshot() {
+   if (source) return source;
+@@ -41,6 +41,8 @@ function render(name, data = []) {
+   return dest;
+ }
+ const packFiles = ["scripts/data_checks.py", "data-checks.json", "tests/test_data_checks.py"];
++// Importing py for the fast land guard must not run release acceptance.
++if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+ // req: R-3840
+ check("M1 optional Python scaffold ships exactly the opt-in pack", () => {
+   const off = render("off"); const on = render("on", ["data_checks=true"]);
+@@ -49,8 +51,6 @@ check("M1 optional Python scaffold ships exactly the opt-in pack", () => {
+   assert.equal(fs.readFileSync(path.join(on, "tests/test_smoke.py"), "utf8"), before);
+   run("uv", ["run", "pytest"], on);
+ });
+-// req: R-3841
+-check("M2 eight checks detect defects and accept clean fixtures", () => { py("contracts"); });
+ // req: R-3842
+ check("M3 unsafe normalizer never changes project bytes", () => { py("readonly"); });
+ // req: R-3843
+@@ -119,3 +119,4 @@ check("M8 release acceptance runs native opt-in scaffold and adoption gates", ()
+   assert.equal(runAcceptance({ src: snapshot(), ref: "HEAD", tmpRoot: root, log: (line) => logs.push(line) }), 0, logs.join("\n"));
+ });
+ if (failures) process.exitCode = 1;
++}
+diff --git a/packages/nana-pack/tests/test-packs-core.test.mjs b/packages/nana-pack/tests/test-packs-core.test.mjs
+index 46359fa4..6eb0a853 100644
+--- a/packages/nana-pack/tests/test-packs-core.test.mjs
++++ b/packages/nana-pack/tests/test-packs-core.test.mjs
+@@ -17,7 +17,7 @@ import { check, REPO } from "./pack-fixtures.mjs";
+ await check("M6: all core capabilities have land guards and moved cases keep their bytes", () => {
+   const pack = "packages/nana-pack/tests/", setup = "packages/nana-setup/tests/";
+   const guards = [
+-    ...["adoption-producer", "agent-dir-config", "bounded-read", "config-gate-fallback", "config-handlers-malformed", "config-normalize", "config-trust", "credential-gate", "first-look", "frontier-summary", "gate-corpus", "gate-policy-paths", "gate-rm-inside", "gate-self-protection", "issue-watch", "land", "lane-write-guard", "main-ci", "nana-roster", "objective-injection", "outside-reader", "pipe-guard", "readme-check", "requirements-trace", "requirements-tree", "review-standard", "roster-notice", "rulings", "skill-claims", "visual-reader", "writing-check", "data-pack", "ci-workflow",
++    ...["adoption-producer", "agent-dir-config", "bounded-read", "config-gate-fallback", "config-handlers-malformed", "config-normalize", "config-trust", "credential-gate", "first-look", "frontier-summary", "gate-corpus", "gate-policy-paths", "gate-rm-inside", "gate-self-protection", "issue-watch", "land", "lane-write-guard", "main-ci", "nana-roster", "objective-injection", "outside-reader", "pipe-guard", "readme-check", "requirements-trace", "requirements-tree", "review-standard", "roster-notice", "rulings", "skill-claims", "visual-reader", "writing-check", "data-pack-land", "ci-workflow",
+       "leak-scan-cli", "identity-tree", "worker-refusal", "objective-smoke", "templates-working", "win32-forced", "claude-review-launch", "agent-dir-policy", "agent-dir-resolver", "code-map-land", "brief-check", "writing-injection", "frontier", "known-bugs", "handoff-issues"].map(name => `${pack}${name}.test.mjs`),
+     ...["agent-dir-consumers", "doctor-runtime", "fsops", "hook-producers", "install", "paths", "pi-registration", "project-key", "project-working-region", "roster-notice-hook", "settings-merge", "shared-memory-hook", "shared-memory-input", "uninstall", "doctor-floor", "win-shims-sh"].map(name => `${setup}${name}.test.mjs`),
+     "apps/desk/test/host-rule.test.mjs",

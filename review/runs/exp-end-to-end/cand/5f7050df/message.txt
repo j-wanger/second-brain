@@ -1,0 +1,42 @@
+5f7050df757a95aeb03ace03a98c16bbb8664af2
+Sat Oct 17 18:04:50 2026 -0400
+win-claude-hooks: test portability for the knowledge suite and the remaining nana-setup hook tests on Windows
+
+hook.test.mjs and discovery.test.mjs: a file URL's .pathname reaches node
+as a doubled drive letter on win32; use fileURLToPath instead, and
+normalise '/'-joined path-suffix comparisons in discovery.test.mjs to be
+separator-neutral.
+
+render.test.mjs: evilName/tickName use NTFS-illegal characters (newline,
+ESC, '"', ':'); their five dependent checks now print SKIP (not FAIL) when
+the filesystem refuses the name. A third, NTFS-legal hostile name
+(backtick + em dash) REPLACES evilName in place (never adding a fourth
+fixture, which would overflow the search's TOP_K=3 budget) so the
+SYSTEM-injection and delimiter-dash-escaping checks still exercise a real
+hostile file on Windows instead of SKIPping too.
+
+settings-merge.test.mjs: gate the three POSIX file-mode checks and the
+whole legacy-SessionStart-migration block (migrateLegacyHooks is off on
+win32) behind platform() === "win32", each as an individual SKIP with the
+same title so the win32 total line count still equals macOS's. The
+"steps before settings" proof swaps the ~/.claude/hooks symlink check for
+a win32 one (stepRules copies, never links, a rule file before stepSettings
+runs).
+
+verifier-pipe.test.mjs: desiredHooks() has no platform default (an omitted
+platform key is always POSIX shape, never auto-detected), so the installed
+hook is now read from the settings entry's own args[0] on win32 instead of
+a ~/.claude/hooks symlink that install never creates there, and the
+fixtures/assertions this file builds from desiredHooks() pass platform
+explicitly so they match what install actually writes.
+
+shared-memory-hook.test.mjs: SKIP the deleted-cwd case on win32 (Windows
+refuses to remove a directory that is a live process's cwd).
+
+Each file's macOS pass count is unchanged; verified under a local win32
+simulation (NANA_SETUP_PLATFORM=win32) for settings-merge.test.mjs and
+verifier-pipe.test.mjs.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_017csAddct6odxmmjefavpCV
+

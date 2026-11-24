@@ -1,0 +1,165 @@
+diff --git a/docs/known-bugs/FEAT-013.md b/docs/known-bugs/FEAT-013.md
+index cdd421ab..2a2a7808 100644
+--- a/docs/known-bugs/FEAT-013.md
++++ b/docs/known-bugs/FEAT-013.md
+@@ -202,3 +202,7 @@
+ - Windows knowledge hook (hard-kill-watcher, CI): R-1713's background rebuild check failed once on the Windows suite leg at 7d03134b, on timing. The next run passed, and the lane does not touch the hook.
+ - Hook deadlines (land-records CI, 2026-10-24): R-2671's late case overran the hook deadline by 454 ms at 1e77de81. hook-deadlines now runs alone; the deadline is a hook-lane question.
+ - Launch-limit judge (launch-limits-identity, plan): a pid reused before the first probe fails R-2023 as a flake. A pid gone after self-exit means a relay leak.
++- Knowledge churn (knowledge-busy, review round 1): R-3591's "every one of 10 runs" failed once on the Linux CI leg at 10398568, with noPull=1.
++- Windows load (knowledge-busy, review round 1): the M5 run did not reach ten consecutive loaded passes. Most failures were other SessionStart hooks timing out.
++- Recovery check (knowledge-busy, review round 1): dropping recovery's explicit `busy_timeout=0` would go unnoticed, since recovery would then wait only 100 ms.
++- Build checkpoint (knowledge-busy, review round 1): the build's final `wal_checkpoint(TRUNCATE)` can now wait up to 5 s for readers.
+diff --git a/docs/reviews/knowledge-busy-2026-11-02/build-4-checks.txt b/docs/reviews/knowledge-busy-2026-11-02/build-4-checks.txt
+new file mode 100644
+index 00000000..a41f8068
+--- /dev/null
++++ b/docs/reviews/knowledge-busy-2026-11-02/build-4-checks.txt
+@@ -0,0 +1,26 @@
++
++> nana-pi@0.5.0 map:check
++> node scripts/code-map.mjs --check
++
++code map: 589 modules over scripts, apps/desk, apps/bench, apps/hive, packages/nana-pack/lib, packages/nana-pack/bin, packages/nana-pack/extensions, packages/nana-knowledge/lib, packages/nana-knowledge/bin, packages/nana-knowledge/extensions, packages/nana-stage/lib, packages/nana-stage/extensions, packages/nana-setup/lib, packages/nana-setup/bin, packages/nana-setup/claude/hooks, packages/nana-pack/tests, packages/nana-knowledge/tests, packages/nana-stage/tests, packages/nana-setup/tests, apps/desk/test, apps/bench/test; 0 without a usable contract header; 3 exempt; 1 problem(s)
++  docs/code-map.md is stale against the code; run 'npm run map'
++map exit=1
++
++> nana-pi@0.5.0 readme:check
++> node scripts/readme-check.mjs
++
++readme: 1064 claims checked; 0 problem(s)
++readme exit=0
++requirements: 2434 total (2178 implemented · 7 planned · 54 retired · 190 untested · 5 violated); 2178 traced by tests
++ears: 0 rows off form (allowance 0)
++trace exit=0
++requirements tree: 0 problems; rows 2434; features 43
++deliverables: 21 of 23 made and read by code, 21 more parked
++tree exit=0
++FEAT-013.md: size: bytes=51795 lines=208
++summary names=0 sizes=1
++known-bugs exit=0
++summary files=5995 findings=0 totals=5,0,0,4
++identity exit=0
++ordinary
++lane exit=0
+diff --git a/docs/reviews/knowledge-busy-2026-11-02/build-4-red.txt b/docs/reviews/knowledge-busy-2026-11-02/build-4-red.txt
+new file mode 100644
+index 00000000..f3c9a9c0
+--- /dev/null
++++ b/docs/reviews/knowledge-busy-2026-11-02/build-4-red.txt
+@@ -0,0 +1,6 @@
++PASS  packages/nana-knowledge/tests/build-busy.test.mjs  7 pass  11.0s
++FAIL  packages/nana-pack/tests/test-runner.test.mjs      52 pass, 1 fail  42.2s  — exit 1
++      | FAIL the source check detects direct mkdtemp calls while ignoring only generated leak fixtures 
++
++2 files: 1 PASS, 1 FAIL, 0 SKIP, 0 WARN · checks: 59 pass, 1 fail, 0 skip · 53.9s
++failed: packages/nana-pack/tests/test-runner.test.mjs
+diff --git a/docs/reviews/knowledge-busy-2026-11-02/build-4-report.md b/docs/reviews/knowledge-busy-2026-11-02/build-4-report.md
+new file mode 100644
+index 00000000..0e1a3090
+--- /dev/null
++++ b/docs/reviews/knowledge-busy-2026-11-02/build-4-report.md
+@@ -0,0 +1,51 @@
++VERDICT: PARTIAL
++
++## Changes
++
++- `packages/nana-knowledge/tests/build-busy.test.mjs`: imported the existing `tmpDir` helper and replaced the direct temporary-folder call. Every check title and assertion stays unchanged.
++- `docs/known-bugs/FEAT-013.md`: added the four review findings below.
++- `packages/nana-knowledge/README.md`: added the lock-wait sentence below.
++- This folder: saved red, green, check and writing evidence.
++
++Rows: R-917 and R-3590 through R-3594 unchanged. No requirements or runtime code changed. No new tests or tunables.
++
++## Mutation pair and tests
++
++The existing direct temporary-folder call is the wrong implementation. Before the fix, the requested two-file command exited 1: 59 passing checks and one failing R-917 source check. After the helper import, the same command exited 0: 60 passing checks.
++
++Command: `node scripts/test.mjs packages/nana-pack/tests/test-runner.test.mjs packages/nana-knowledge/tests/build-busy.test.mjs`.
++
++Evidence: `build-4-red.txt` and `build-4-tests.txt`. No assertion was inverted or changed.
++
++## Known-bug additions
++
++- Knowledge churn (knowledge-busy, review round 1): R-3591's "every one of 10 runs" failed once on the Linux CI leg at 10398568, with noPull=1.
++- Windows load (knowledge-busy, review round 1): the M5 run did not reach ten consecutive loaded passes. Most failures were other SessionStart hooks timing out.
++- Recovery check (knowledge-busy, review round 1): dropping recovery's explicit `busy_timeout=0` would go unnoticed, since recovery would then wait only 100 ms.
++- Build checkpoint (knowledge-busy, review round 1): the build's final `wal_checkpoint(TRUNCATE)` can now wait up to 5 s for readers.
++
++The complete known-bug file was read. The origin/main log contains no #317 or windows-first-try-2 match. The brief's existing busy-timeout line was already absent at startup; no such line was removed or added.
++
++## README sentence
++
++A query may now wait up to 100 ms on a database lock, and a build up to 5 s.
++
++## Checks
++
++- `npm run map:impact -- packages/nana-knowledge/tests/build-busy.test.mjs`: exit 0.
++- `npm run map:check`: exit 1, generated code map is stale after the helper import.
++- `npm run readme:check`: exit 0, 1064 claims, 0 problems.
++- `node scripts/requirements-trace.mjs`: exit 0, 2434 rows, 2178 traced.
++- `node scripts/requirements-tree.mjs --check`: exit 0, 0 problems.
++- `node scripts/known-bugs.mjs --root .`: exit 0, names=0, sizes=1 (report-only size note).
++- `nana-writing` on the four new lines and README sentence: exit 0, no findings; `build-4-writing.txt`.
++- `node scripts/identity-scan.mjs --root .`: exit 0, no findings.
++- `node scripts/lane-class.mjs --root . --files packages/nana-knowledge/tests/build-busy.test.mjs,packages/nana-knowledge/README.md,docs/known-bugs/FEAT-013.md`: exit 0, ordinary for this test/docs-only revision.
++
++## Scope and remaining work
++
++Precedent departures: none. Imported the helper rather than copying it; kept the existing bullet formats and budget section.
++
++The code map needs regeneration. `docs/code-map.md` is outside this brief's explicit edit scope, so it remains unchanged. This prevents a DONE verdict. The seat must authorize that generated-file update.
++
++The local full suite was not run: AGENTS.md delegates it to CI. No model sessions, issue operations, credential reads or GitHub API calls ran. Push outcome and commit SHA belong in the final report; stop immediately after push without reading CI.
+diff --git a/docs/reviews/knowledge-busy-2026-11-02/build-4-tests.txt b/docs/reviews/knowledge-busy-2026-11-02/build-4-tests.txt
+new file mode 100644
+index 00000000..2f051ad2
+--- /dev/null
++++ b/docs/reviews/knowledge-busy-2026-11-02/build-4-tests.txt
+@@ -0,0 +1,4 @@
++PASS  packages/nana-knowledge/tests/build-busy.test.mjs  7 pass  11.2s
++PASS  packages/nana-pack/tests/test-runner.test.mjs      53 pass  42.0s
++
++2 files: 2 PASS, 0 FAIL, 0 SKIP, 0 WARN · checks: 60 pass, 0 fail, 0 skip · 53.8s
+diff --git a/docs/reviews/knowledge-busy-2026-11-02/build-4-writing.txt b/docs/reviews/knowledge-busy-2026-11-02/build-4-writing.txt
+new file mode 100644
+index 00000000..510a96fb
+--- /dev/null
++++ b/docs/reviews/knowledge-busy-2026-11-02/build-4-writing.txt
+@@ -0,0 +1,2 @@
++summary sentences=6 words=107 over=0 passive=0 banned=0 verdict=n/a identifiers=0
++exit=0
+diff --git a/packages/nana-knowledge/README.md b/packages/nana-knowledge/README.md
+index 0ee523de..830d81dd 100644
+--- a/packages/nana-knowledge/README.md
++++ b/packages/nana-knowledge/README.md
+@@ -178,7 +178,7 @@ Behaviour, in the order it is decided:
+   which rebuilds it from the sources when they can be read. A knowledge pull is never the
+   reason a prompt fails to run.
+ - **Budget: normally well under 1500 ms — not a hard bound.** The query itself is measured
+-  at ~8 ms on the real index, inside a ~60 ms Node start. A `setTimeout(process.exit(0))
++  at ~8 ms on the real index, inside a ~60 ms Node start. A query may now wait up to 100 ms on a database lock, and a build up to 5 s. A `setTimeout(process.exit(0))
+   .unref()` timer is armed before stdin is read, and what it bounds is **asynchronous**
+   stalls: a stdin that is never closed, a slow spawn, a blocked pipe — those exit 0
+   silently on the deadline. It cannot bound a **synchronous** stall: if a wedged
+diff --git a/packages/nana-knowledge/tests/build-busy.test.mjs b/packages/nana-knowledge/tests/build-busy.test.mjs
+index 6c63fe8b..5e3e2bda 100644
+--- a/packages/nana-knowledge/tests/build-busy.test.mjs
++++ b/packages/nana-knowledge/tests/build-busy.test.mjs
+@@ -12,6 +12,7 @@ import os from "node:os";
+ import path from "node:path";
+ import { spawn } from "node:child_process";
+ import { fileURLToPath } from "node:url";
++import { tmpDir } from "./tmp-dir.mjs";
+ import * as dbLib from "../lib/db.ts";
+ import { BUDGET_MS, STALE_MS } from "../lib/hook.ts";
+ 
+@@ -77,7 +78,7 @@ async function held(s, releaseMode) {
+ }
+ async function check(title, run) {
+  if (process.env.NK_BUSY_ONLY && !title.startsWith(process.env.NK_BUSY_ONLY)) return;
+- const home = fs.mkdtempSync(path.join(os.tmpdir(), "nk-busy-"));
++ const home = tmpDir(path.join(os.tmpdir(), "nk-busy-"));
+  const s = { home, db: path.join(home, "index.db"), children: [], env: {
+   ...process.env, NANA_KNOWLEDGE_HOME: home, NANA_ROLE: "", NODE_NO_WARNINGS: "1",
+   NK_DB: path.join(home, "index.db"), NK_LOCK: path.join(home, "build.lock"),

@@ -1,0 +1,35 @@
+204ffcc6fe8db9d8c3c0c432d7d59bba002a0a39
+Mon Oct 19 08:44:04 2026 -0400
+win-gate-tmp: fix cross-drive contained() so R-1430's Windows half runs
+
+CI run 39248931880 (Windows leg, 297ce13) SKIPped R-1430's Windows half:
+the test's contained() helper lacked the !path.isAbsolute(rel) guard the
+gate's own within() carries. On the runner the lane and temp folder sit
+on C: while the suite runs from D:, so the test's \tmp probe resolves to
+D:\tmp; path.win32.relative("C:\...", "D:\tmp") returns the absolute
+path "D:\tmp" unchanged (cross-drive paths have no relative form), and
+without the guard contained() read that as "inside," skipping the check
+that was supposed to run.
+
+Added the same guard within() already has. Verified on macOS, since the
+generic path module here is POSIX and can't reproduce drive letters on
+its own:
+- path.win32.relative on a pair modeled on the CI log (lane/temp on C:,
+  the suite's D:-drive cwd resolving /tmp to D:\tmp): the old formula
+  reads "contained" (true, the bug that caused the SKIP); the fixed
+  formula reads "not contained" (false, so the check now runs).
+- Forcing process.platform to "win32" for one call (restored after),
+  with real macOS fixtures: the lane's code blocks the literal /tmp
+  write (true, the check would PASS); with the gate's tempRoots line
+  temporarily reverted to include /tmp on every platform (then
+  restored — git diff confirms no change to nana-gate.ts), the same
+  call is no longer blocked (false, the check would go RED).
+
+lane-write-guard.test.mjs unaffected: 13 PASS, 0 FAIL, 1 pre-existing
+pair-level SKIP, exit 0. map:check, readme:check and
+requirements-trace.mjs clean. No row or test title changed; contained()
+is also used by the existing "outside is independent" control, which
+stays unaffected (both inputs are already absolute POSIX paths there).
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+

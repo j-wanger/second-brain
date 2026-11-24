@@ -1,0 +1,17 @@
+aab9244ea32dee303d8fc7f2e4acd409331542b2
+Thu Oct 15 11:53:20 2026 -0400
+lift: pin E1 (mapping shape) and E3 (unterminated row before a mid-file kept section)
+
+E1: a mapping with "rows" as a string or "tree" as an object crashed with a TypeError
+(validateMapping / flattenNodes indexing into the wrong shape) before this lane's fix;
+reverting shapeProblems() reproduces the exact crash this test now catches by name.
+
+E3: an unterminated last row before a mid-file "Open questions" section used to refuse
+with the generic "row R-002 appears 0 time(s)" (the tail text had already glued onto
+the unterminated row with no line break, corrupting it); reverting the early refusal
+reproduces that exact garbled output. The new test asserts the named fix and that
+nothing gets written.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_017csAddct6odxmmjefavpCV
+

@@ -1,0 +1,168 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index d001d29d..875fcaec 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -865,6 +865,8 @@ Reads: A-061 · packages/nana-pack/bin/pi-worker.mjs
+ | R-3970 | WHEN a seat stops with an open lane and no recurring wake, the turn-end hook shall exit 0 and block with the lane name and an instruction to arm a recurring wake. | implemented | `packages/nana-setup/tests/waking-stop.test.mjs::R-3970: an open lane without a recurring wake blocks turn end` |
+ | R-3971 | WHEN a seat asks a blocking question with an open lane and an old human prompt, the question hook shall exit 0 and deny with a default-and-continue instruction that excludes destructive and outside-folder acts. | implemented | `packages/nana-setup/tests/waking-question.test.mjs::R-3971: an old owner prompt cannot freeze an open lane on a question` |
+ | R-3972 | WHEN a seat detaches a lane-tool launch, the launch hook shall exit 0 and deny with an instruction to use its own background call. | implemented | `packages/nana-setup/tests/waking-launch.test.mjs::R-3972: a detached lane-tool launch is denied` |
++| R-4212 | WHEN a seat launches nana-main-ci.mjs with --wait without --post, the Bash hook shall deny with an instruction to add --post. | implemented | `packages/nana-setup/tests/waking-launch.test.mjs::R-4212: main CI waits require posting` |
++| R-4213 | WHEN a seat pipes a lane-tool launch or nana-main-ci.mjs directly into tail or head, the Bash hook shall deny with an instruction to write output to a file. | implemented | `packages/nana-setup/tests/waking-launch.test.mjs::R-4213: launch output cannot pipe into tail or head` |
+ | R-3520 | WHEN the roster file or its top-level `lanes` value is absent or null, the resolver shall return `lanes: {limit: 4, warning: null}`, read a written limit even without a roster member while retaining the default roster source, and print the default limit without stderr. | implemented | `packages/nana-pack/tests/nana-roster.test.mjs::R-3520: absent and null lane limits default, and lanes without a roster retain default source`, `packages/nana-pack/tests/nana-roster.test.mjs::seal: LANE_LIMIT_DEFAULT is 4` |
+ | R-3521 | WHEN the roster file holds a positive safe integer `lanes` beside its roster, the resolver and plain command shall return and print that limit between land and source, with set printing the same stdout and `--json` retaining only the roster slots. | implemented | `packages/nana-pack/tests/nana-roster.test.mjs::R-3521: a written lane limit prints exactly, set agrees, and JSON stays slots only` |
+ | R-3522 | WHEN top-level `lanes` is a string, boolean, array, object, zero, negative, fraction or non-finite number, the resolver shall keep the roster unchanged and use the default limit with one warning naming lanes, with the plain command exiting 0 and printing exactly one stderr line starting `nana-roster: lanes ignored:`. | implemented | `packages/nana-pack/tests/nana-roster.test.mjs::R-3522: malformed lane values keep the roster and default limit with one warning` |
+diff --git a/packages/nana-pack/lib/waking-config.mjs b/packages/nana-pack/lib/waking-config.mjs
+index 4ccb6a62..086ebedc 100644
+--- a/packages/nana-pack/lib/waking-config.mjs
++++ b/packages/nana-pack/lib/waking-config.mjs
+@@ -21,6 +21,12 @@ export const LANE_TOOL_LAUNCHES = [
+  { tool: "claude-review.mjs", flag: "--item" },
+  { tool: "nana-ci-wait.mjs", flag: "--tip" },
+ ];
++/** contract (seat-tools brief, 2026-11-12, R-4212): red main waits post their own issue. */
++export const MAIN_CI_TOOL = "nana-main-ci.mjs";
++export const MAIN_CI_WAIT_FLAG = "--wait";
++export const MAIN_CI_POST_FLAG = "--post";
++/** contract (seat-tools brief, 2026-11-12, R-4213): truncating pipes hide launch exit codes. */
++export const TRUNCATING_PIPE_TOOLS = ["tail", "head"];
+ /** chosen: local read-only git queries should finish well inside a hook invocation. */
+ export const WAKING_GIT_TIMEOUT_MS = 2000;
+ /** chosen: two counted sentences includes the approved two-sentence status-report failure. */
+diff --git a/packages/nana-pack/lib/waking-guards.mjs b/packages/nana-pack/lib/waking-guards.mjs
+index ebb2b65c..29f507f8 100644
+--- a/packages/nana-pack/lib/waking-guards.mjs
++++ b/packages/nana-pack/lib/waking-guards.mjs
+@@ -8,7 +8,7 @@
+  */
+ import { LAUNCHER_ROLES } from "./frontier-summary-config.mjs";
+ import { commandIndex, splitCommand, tokens } from "./gate-shell.ts";
+-import { LANDING_LINES, LANDING_VERDICTS, LANE_TOOL_LAUNCHES, MEASURES_PHRASE, OWNER_WINDOW_MS, WAKE_INTERVAL_MINUTES, REPORT_SENTENCE_MIN, WRITING_FINDING_CAP, WRITING_REASON_CAP } from "./waking-config.mjs";
++import { LANDING_LINES, LANDING_VERDICTS, LANE_TOOL_LAUNCHES, MAIN_CI_POST_FLAG, MAIN_CI_TOOL, MAIN_CI_WAIT_FLAG, MEASURES_PHRASE, OWNER_WINDOW_MS, TRUNCATING_PIPE_TOOLS, WAKE_INTERVAL_MINUTES, REPORT_SENTENCE_MIN, WRITING_FINDING_CAP, WRITING_REASON_CAP } from "./waking-config.mjs";
+ import { checkText, extractBlocks, hasVerdictWord } from "./writing-check.mjs";
+ 
+ function nothingWaits(text) {
+@@ -65,8 +65,7 @@ function armed(job) {
+ const deny = reason => ({ hookSpecificOutput: { hookEventName: "PreToolUse", permissionDecision: "deny", permissionDecisionReason: reason } });
+ const base = word => word.split(/[\\/]/).pop();
+ 
+-function launches(command) {
+- return splitCommand(command).segments.some(segment => {
++function launchParts(segment) {
+   const words = tokens(segment.text, true);
+   let index = commandIndex(words);
+   // setsid is not one of the gate parser's transparent wrappers.
+@@ -81,8 +80,15 @@ function launches(command) {
+   }
+   const tool = base(words[index] ?? "");
+   const args = words.slice(index + 1);
+-  return !args.includes("--help") && LANE_TOOL_LAUNCHES.some(entry => entry.tool === tool && args.some(arg => arg === entry.flag || arg.startsWith(`${entry.flag}=`)));
+- });
++  return { tool, args };
++}
++
++function laneLaunch({ tool, args }) {
++ return !args.includes("--help") && LANE_TOOL_LAUNCHES.some(entry => entry.tool === tool && args.some(arg => arg === entry.flag || arg.startsWith(`${entry.flag}=`)));
++}
++
++function launches(command) {
++ return splitCommand(command).segments.some(segment => laneLaunch(launchParts(segment)));
+ }
+ 
+ function detaches(command) {
+@@ -113,9 +119,20 @@ export function wakingDecision(payload, { role, now = Date.now(), lanes, readTra
+  if (payload?.hook_event_name !== "PreToolUse") return null;
+  if (payload.tool_name === "Bash") {
+   const input = payload.tool_input;
+-  if (typeof input?.command !== "string" || !launches(input.command)) return null;
+-  if (input.run_in_background === true && !detaches(input.command)) return null;
+-  return deny("Run it as its own background call, so its exit wakes the seat.");
++  if (typeof input?.command !== "string") return null;
++  if (launches(input.command) && !(input.run_in_background === true && !detaches(input.command))) {
++   return deny("Run it as its own background call, so its exit wakes the seat.");
++  }
++  if (payload.stop_hook_active === true) return null;
++  const segments = splitCommand(input.command).segments;
++  const parts = segments.map(launchParts);
++  if (parts.some(({ tool, args }) => tool === MAIN_CI_TOOL && args.includes(MAIN_CI_WAIT_FLAG) && !args.includes(MAIN_CI_POST_FLAG))) {
++   return deny("Add --post, so a main that stays red after its one rerun posts its own issue.");
++  }
++  if (parts.some((part, index) => (laneLaunch(part) || part.tool === MAIN_CI_TOOL) && segments[index + 1]?.piped && TRUNCATING_PIPE_TOOLS.includes(parts[index + 1].tool))) {
++   return deny("Write the output to a file instead; a pipe hides the tool's exit code.");
++  }
++  return null;
+  }
+  if (payload.tool_name !== "AskUserQuestion" || !lanes().length) return null;
+  let newest = -Infinity;
+diff --git a/packages/nana-setup/tests/waking-launch.test.mjs b/packages/nana-setup/tests/waking-launch.test.mjs
+index fcd64704..52a9ccc4 100644
+--- a/packages/nana-setup/tests/waking-launch.test.mjs
++++ b/packages/nana-setup/tests/waking-launch.test.mjs
+@@ -7,7 +7,23 @@
+  * @errors Assertion failures fail the test.
+  */
+ import assert from "node:assert/strict";
+-import { fixture, invoke, test } from "./waking-fixture.mjs";
++import { spawnSync } from "node:child_process";
++import { fixture, hook, invoke, test } from "./waking-fixture.mjs";
++
++function bash(command, extra = {}) {
++ return { hook_event_name: "PreToolUse", tool_name: "Bash", tool_input: { command, run_in_background: true }, ...extra };
++}
++function abstains(root, payload) {
++ for (const role of ["builder", "reviewer"]) {
++  const result = spawnSync(process.execPath, [hook], { cwd: root, encoding: "utf8", timeout: 10000,
++   env: { PATH: process.env.PATH, SystemRoot: process.env.SystemRoot, CLAUDE_PROJECT_DIR: root, NANA_ROLE: role }, input: JSON.stringify(payload) });
++  assert.equal(result.status, 0, result.stderr);
++  assert.equal(result.stdout, "");
++ }
++ const result = invoke(root, { ...payload, stop_hook_active: true });
++ assert.equal(result.status, 0, result.stderr);
++ assert.equal(result.stdout, "");
++}
+ 
+ // req: R-3972
+ await test("R-3972: a detached lane-tool launch is denied", { timeout: 15000 }, () => {
+@@ -19,3 +35,43 @@ await test("R-3972: a detached lane-tool launch is denied", { timeout: 15000 },
+  assert.match(output.permissionDecisionReason, /own background call/);
+  assert.match(output.permissionDecisionReason, /exit wakes the seat/);
+ });
++
++// req: R-4212
++await test("R-4212: main CI waits require posting", { timeout: 15000 }, () => {
++ const root = fixture();
++ const command = "node packages/nana-pack/bin/nana-main-ci.mjs --wait";
++ const result = invoke(root, bash(command));
++ assert.equal(result.status, 0, result.stderr);
++ const output = JSON.parse(result.stdout).hookSpecificOutput;
++ assert.equal(output.permissionDecision, "deny");
++ assert.equal(output.permissionDecisionReason, "Add --post, so a main that stays red after its one rerun posts its own issue.");
++ for (const allowed of [`${command} --post`, "node packages/nana-pack/bin/nana-main-ci.mjs", `echo '${command}'`, `${command} --post > ci.log`]) {
++  const result = invoke(root, bash(allowed));
++  assert.equal(result.status, 0, result.stderr);
++  assert.equal(result.stdout, "");
++ }
++ abstains(root, bash(command));
++});
++
++// req: R-4213
++await test("R-4213: launch output cannot pipe into tail or head", { timeout: 45000 }, () => {
++ const root = fixture();
++ for (const command of ["pi-worker --brief b", "pi-review --item x", "node claude-review.mjs --item x", "node nana-ci-wait.mjs --tip x", "node nana-main-ci.mjs --wait --post"]) {
++  for (const reader of ["tail", "head"]) {
++   const result = invoke(root, bash(`${command} | ${reader} -n 5`));
++   assert.equal(result.status, 0, result.stderr);
++   const output = JSON.parse(result.stdout).hookSpecificOutput;
++   assert.equal(output.permissionDecision, "deny");
++   assert.equal(output.permissionDecisionReason, "Write the output to a file instead; a pipe hides the tool's exit code.");
++  }
++  for (const allowed of [`${command} > ci.log 2>&1`, `${command}; tail ci.log`, `echo '${command} | tail'`]) {
++   const result = invoke(root, bash(allowed));
++   assert.equal(result.status, 0, result.stderr);
++   assert.equal(result.stdout, "");
++  }
++  abstains(root, bash(`${command} | tail`));
++ }
++ // The existing detached-launch refusal stays first.
++ const detached = invoke(root, { ...bash("pi-worker --brief b | tail"), tool_input: { command: "pi-worker --brief b | tail" } });
++ assert.match(JSON.parse(detached.stdout).hookSpecificOutput.permissionDecisionReason, /own background call/);
++});

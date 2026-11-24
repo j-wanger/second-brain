@@ -1,0 +1,1171 @@
+diff --git a/README.md b/README.md
+index e605565f..f7656a1f 100644
+--- a/README.md
++++ b/README.md
+@@ -312,7 +312,7 @@ Canonical upstream coordinates: repo <https://github.com/earendil-works/pi>, npm
+ 
+ ## Run the product report
+ 
+-The product report is a generated HTML ledger of capabilities, features, requirement rows, open asks, the ledger's open questions, and the git revision behind the report. The page opens on the Overview, with Needs you, Broken, Gaps, Stale and What it does blocks. An artifact counts as stale past 30 whole days, counted to HEAD's commit time. Closed questions under `## Closed questions` stay off the page. Its stage view orders capability kinds, shows product deliverables and constraint coverage with gaps, and puts retired capabilities last. Run `npm run report`; `scripts/product-report.mjs` writes the ignored page under docs/product-report/out. The command accepts `--root <dir>`, `--out <file>` and `--packets <dir>` to generate refresh packets, and on any nana project with the tree: `node "$HOME/nana-pi/scripts/product-report.mjs" --root .`. See [the assessment refresh guide](docs/product-report/assess-brief.md). Each passing fallback land through the locked suite also writes the page for the landed tip into the nana folder of the clone's shared git directory and prints a land note naming it; the published copy changes only when a seat republishes that page. A deliverable whose named clone-store entry matches a sealed age-table binding shows the runtime measurement or newest record that HEAD contains. Claude Code seats republish the report to the same link; pi seats open the generated file. The report refuses malformed ledger or ask input. The suite's historical stamp check needs full git history; `npm run report` itself does not. Under each row, every test its evidence cites in this repository lists its own title and file, linked to that file's GitHub page when the origin remote is a GitHub repository, beside each test file's label from the clone's last `npm run map:measure` — marked "changed since" when the file or a file it ran moved since that run, or "No recorded run" with no label when the runtime data has none. A row citing no test in this repository says so.
++The product report is a generated HTML ledger of capabilities, features, requirement rows, open asks, the ledger's open questions, and the git revision behind the report. The page opens on the Overview, with Needs you, Broken, Gaps, Stale and What it does blocks. An artifact counts as stale past 30 whole days, counted to HEAD's commit time. Closed questions under `## Closed questions` stay off the page. Its stage view orders capability kinds, shows product deliverables and constraint coverage with gaps, and puts retired capabilities last. Run `npm run report`; `scripts/product-report.mjs` writes the ignored page under docs/product-report/out. The command accepts `--root <dir>` and `--out <file>`, and runs on any nana project with the tree: `node "$HOME/nana-pi/scripts/product-report.mjs" --root .`. Each passing fallback land through the locked suite also writes the page for the landed tip into the nana folder of the clone's shared git directory and prints a land note naming it; the published copy changes only when a seat republishes that page. A deliverable whose named clone-store entry matches a sealed age-table binding shows the runtime measurement or newest record that HEAD contains. Claude Code seats republish the report to the same link; pi seats open the generated file. The report refuses malformed ledger or ask input. Under each row, every test its evidence cites in this repository lists its own title and file, linked to that file's GitHub page when the origin remote is a GitHub repository, beside each test file's label from the clone's last `npm run map:measure` — marked "changed since" when the file or a file it ran moved since that run, or "No recorded run" with no label when the runtime data has none. A row citing no test in this repository says so.
+ 
+ The Issues view also lists every implemented row that did not pass in this clone's last measured run, headed by the count of rows listed: a row lands there when any file it cites last recorded FAIL, or when every file it cites has a recorded run and none recorded PASS. A file with no recorded run counts neither way. A label marked "changed since" still decides that listing, and the report still shows the "changed since" mark beside it.
+ 
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 3797cabc..293f739d 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -3427,11 +3427,10 @@ Purpose: Rebuild one report of the product, its features, their requirements and
+ Status: active
+ Also applies: R-287, R-288, R-289, R-290, R-292, R-293, R-294, R-878, R-1000
+ Artifact: A-045 · land product report · clone store: <git common dir>/nana/product-report.html · land: scripts/product-report.mjs
+-Artifact: A-073 · feature assessment store · tracked: docs/product-report/assessments.json · manual: an agent or person writes each feature's assessment by hand from the report's packets
++Artifact: A-073 · feature assessment store · retired: feature assessments removed
+ Artifact: A-085 · public product report · CI record: ci: .github/workflows/pages.yml#github-pages · CI: .github/workflows/pages.yml
+ Artifact: A-087 · public hive page · retired: the owner retired the city preview on 2026-11-07
+ Read by: A-085 · person: the owner reads the public GitHub Pages report
+-Read by: A-073 · code: scripts/product-report.mjs
+ Reads: A-003 · scripts/product-report.mjs
+ Reads: A-015 · scripts/product-report.mjs
+ Reads: A-046 · scripts/product-report.mjs
+@@ -3531,16 +3530,16 @@ Artifact: A-086 · component audit · retired: Cut A 2026-11-09 removes the no-r
+ | R-2985 | The Pages workflow shall scan the exact uploaded page with identity-scan before upload, without an error escape. | implemented | `packages/nana-pack/tests/pages-workflow.test.mjs::R-2985: identity scan checks the uploaded page before upload without escapes` |
+ | R-2986 | The Pages workflow test shall assert its triggers, permissions, branch gate, concurrency, token and event-expression absence. | implemented | `packages/nana-pack/tests/pages-workflow.test.mjs::R-2980: Pages builds for main and issue changes, deploys only main with least privilege and serialization` |
+ | R-1019 | The product report shall insert ledger, HANDOFF and assessment text into the page only as text nodes, never parsed as HTML or run as script. | implemented | `packages/nana-pack/tests/product-report.test.mjs::hostile ledger markup remains inert data`, `packages/nana-pack/tests/product-report.test.mjs::renderer inserts all dynamic strings only through text nodes`, `packages/nana-pack/tests/product-report.test.mjs::unknown prototype hashes render the Overview` |
+-| R-1020 | Each stored assessment shall carry a stamp of the commit it was written against, its feature's purpose and status, and for each row it covers — the feature's own rows and the rows shared into it, each marked own or shared — the row's status and a SHA-256 over its ID, requirement text and status. | untested | Coverage removed; behavior stays. diet1: removed the unearned assessment check. |
+-| R-1021 | WHEN a stored assessment's stamped row set, any stamped row's own-or-shared mark or fingerprint, or its feature's stamped purpose or status differs from the current ledger, the product report shall mark the assessment out of date and name each added, removed or changed row and any changed purpose or status. | untested | Coverage removed; behavior stays. diet1: removed the unearned assessment check. Former evidence: `packages/nana-pack/tests/product-report.test.mjs::outdated feature names purpose and status changes and carries full difference shape`, `packages/nana-pack/tests/product-report.test.mjs::row moved home and shared back is named as changed`, `packages/nana-pack/tests/product-report.test.mjs::rendered difference sections name added, removed, text-changed, and status-changed rows` |
+-| R-1022 | Fingerprints shall be equal for a ledger with LF line endings and the same ledger with CRLF line endings or trailing whitespace, read through the report's own parse. | untested | Coverage removed; behavior stays. diet1: removed the unearned assessment check. Former evidence: `packages/nana-pack/tests/product-report.test.mjs::fingerprints ignore CRLF and trailing whitespace` |
++| R-1020 | — | retired | Removed feature assessment stamps (was 775edc48). |
++| R-1021 | — | retired | Removed feature assessment currency and differences (was 775edc48). |
++| R-1022 | — | retired | Removed feature assessment fingerprints (was 775edc48). |
+ | R-1023 | — | retired | diet1: removed the unearned assessment check. (was 371fee63) |
+ | R-1024 | — | retired | diet1: removed the unearned assessment check. (was 371fee63) |
+ | R-1025 | IF the tree checker reports problems for the ledger, THEN the report command shall refuse, naming them, and write no page. | implemented | `packages/nana-pack/tests/product-report.test.mjs::tree-checker problems are named and refuse output` |
+ | R-1026 | — | retired | diet1: removed the unearned assessment check. (was 371fee63) |
+ | R-1027 | — | retired | diet1: removed the unearned assessment check. (was 371fee63) |
+-| R-1028 | The product report shall show a feature that has no stored assessment as unassessed. | untested | Coverage removed; behavior stays. diet1: removed the unearned assessment check. Former evidence: `packages/nana-pack/tests/product-report.test.mjs::unassessed feature state is explicit` |
+-| R-1029 | WHEN run with `--packets <dir>` on an empty or absent directory, the report command shall write exactly one versioned JSON packet per out-of-date or unassessed feature — its current purpose and status, its own and shared rows with text, status and evidence, its current assessment, its stale differences and a ready stamp for the current commit computed as R-1026 rebuilds stamps — byte-identical across runs at one commit, and refuse a non-empty directory. | untested | Coverage removed; behavior stays. diet1: removed the unearned assessment check. Former evidence: `packages/nana-pack/tests/product-report.test.mjs::writes deterministic stale and unassessed packets with HEAD stamps and a validating round trip`, `packages/nana-pack/tests/product-report.test.mjs::refresh guide recipe copies packet IDs, replaces stale entries, appends unassessed entries, and validates`, `packages/nana-pack/tests/product-report.test.mjs::refuses non-empty packet directories without writing` |
++| R-1028 | — | retired | Removed feature assessment state (was 775edc48). |
++| R-1029 | — | retired | Removed feature assessment packets and --packets (was 775edc48). |
+ | R-1030 | IF an entry under a HANDOFF.md heading starting with "Open for" and a space has no parseable kind, since-date or title, THEN the report command shall refuse, naming the line, and write no page. | implemented | `packages/nana-pack/tests/product-report.test.mjs::malformed ask ${name} is named and refuses output` |
+ | R-1040 | The feature detail view shall show its feature title in exactly one heading. | untested | Coverage removed; behavior stays. diet1: consolidated report rendering. Former evidence: `packages/nana-pack/tests/product-report.test.mjs::feature detail shows its title once` |
+ | R-1041 | The feature detail view shall render each gaps, risks and decisions entry in its own list item beneath its label, with markdown spans rendered as text nodes. | untested | Coverage removed; behavior stays. diet1: consolidated report rendering. Former evidence: `packages/nana-pack/tests/product-report.test.mjs::assessment lists render separate text-only list items` |
+@@ -3587,7 +3586,7 @@ Artifact: A-086 · component audit · retired: Cut A 2026-11-09 removes the no-r
+ | R-3074 | The ask parser shall recommend an inline Recommendation, else the first group default present, else the inline body-level Default, and preserve the full selected value. | implemented | `packages/nana-pack/tests/ask-shape.test.mjs::R-3074: recommendation prefers inline Recommendation, then a full group default, then body Default` |
+ | R-2922 | WHEN the product report renders the Overview with runtime data, its Broken block shall name by ID the violated rows and the implemented rows that did not pass that the Issues view lists, counting the latter as failed when any cited file's label is FAIL and as skipped only otherwise, beside the count of implemented rows that cite at least one test file and none of whose cited files has a recorded run, and the runtime data's measured tip and age. | implemented | `packages/nana-pack/tests/product-overview.test.mjs::R-2922: Broken names the violated rows and the implemented rows that did not pass, split into failed and skipped only, beside the rows with no recorded run and the runtime data's tip` |
+ | R-2923 | WHEN the product report renders the Overview, its Gaps block shall name by ID each unparked listed deliverable of a live product capability that code does not both make and read, beside the parked deliverable count and the tree checker's note count, and each live artifact entry with no declared reader and no accepted park, in A-ID order and each followed by ` · made in ` and a link to its maker feature's detail view, beside the parked entry count. | implemented | `packages/nana-pack/tests/product-overview.test.mjs::R-2923: Gaps names the unparked deliverables code does not make and read and the artifacts with no declared reader, each beside its parked count, and counts the checker's notes` |
+-| R-2924 | WHEN the product report renders the Overview, its Stale block shall count and link by ID each active or frozen feature whose assessment is out of date or missing, and name by ID, name and whole days, in A-ID order, each live artifact entry measured more than STALE_AGE_DAYS whole days before HEAD's commit time, each followed by ` · made in ` and a link to its maker feature's detail view, beside the counts of live entries whose age is not measured and whose age is unknown. | implemented | `packages/nana-pack/tests/product-overview.test.mjs::R-2924: Stale counts live features' out-of-date and unassessed assessments, and artifacts older than the stale age before HEAD's commit time, beside the not-measured and unknown counts` |
++| R-2924 | WHEN the product report renders the Overview, its Stale block shall name by ID, name and whole days, in A-ID order, each live artifact entry measured more than STALE_AGE_DAYS whole days before HEAD's commit time, each followed by ` · made in ` and a link to its maker feature's detail view, beside the counts of live entries whose age is not measured and whose age is unknown. | implemented | `packages/nana-pack/tests/product-overview.test.mjs::R-2924: Stale counts artifacts older than the stale age before HEAD's commit time, beside the not-measured and unknown counts` |
+ | R-2925 | WHEN the ledger has deliverable lines, the Overview's What it does block shall show the tree checker's deliverable count line, then one line per live product capability in Product view order with `<m> of <n> made and read by code` over its unparked deliverables and `, <p> more parked` when any are parked, the lines adding up to the count line's numbers. | implemented | `packages/nana-pack/tests/product-overview.test.mjs::R-2925: What it does shows the checker's count line and one line per live product stage whose counts add up to it` |
+ | R-2927 | IF the product report has no runtime data, no artifact registry or no deliverable lines, THEN each Overview line that reads that input shall say which input is missing in place of its count, and What it does then lists no stage line. | untested | Coverage removed; behavior stays. |
+ | R-3080 | WHEN the product report renders an Overview with runtime data, its closed Records summary shall show `violated`, `failed`, `skipped` and `unmeasured` counts from the Broken block's count variables, followed by the Gaps and Stale counts, and leave the run age in the Broken block. | implemented | `packages/nana-pack/tests/product-overview.test.mjs::R-3080: Records summary separates violated, failed, skipped and unmeasured runtime counts` |
+diff --git a/docs/product-report/assess-brief.md b/docs/product-report/assess-brief.md
+deleted file mode 100644
+index bd01bc99..00000000
+--- a/docs/product-report/assess-brief.md
++++ /dev/null
+@@ -1,49 +0,0 @@
+-# Refresh product assessments
+-
+-Run this loop from the repository root. Any seat can use any model.
+-
+-1. Generate the refresh packets:
+-
+-   ```sh
+-   node scripts/product-report.mjs --packets docs/product-report/out/packets
+-   ```
+-
+-   The command creates the directory when needed. It refuses a directory that already contains files.
+-2. For each packet, write one candidate object using that feature's prose fields. Copy `packet.feature.id` into the candidate's `id`; use `what_it_does`, `maturity`, `maturity_reason`, `gaps`, `risks`, `decisions`, `next_step`, `written_by`, `checked_by`, and `date`. Judge the prose from the packet's rows; do not invent coverage. Copy the packet's `stamp` exactly into the candidate's `stamp` field.
+-
+-   Complete candidate example (copy the actual packet stamp in place of the representative values below):
+-
+-   ```json
+-   {
+-     "id": "FEAT-001",
+-     "what_it_does": "Keeps its checks together.",
+-     "maturity": "partial",
+-     "maturity_reason": "Some checks remain open.",
+-     "gaps": ["A missing check."],
+-     "risks": ["A stale result."],
+-     "decisions": ["A future choice."],
+-     "next_step": "Run the full suite.",
+-     "written_by": "seat",
+-     "checked_by": "reviewer",
+-     "date": "2026-10-11",
+-     "stamp": {
+-       "commit": "0123456789abcdef0123456789abcdef01234567",
+-       "purpose": "Rebuild a product report from the requirements.",
+-       "status": "active",
+-       "rows": [
+-         { "id": "R-1000", "mark": "own", "status": "implemented", "sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef" }
+-       ]
+-     }
+-   }
+-   ```
+-3. If `features` already contains an entry with this `id`, replace that entry with the candidate. Otherwise append the candidate to `features`. Keep the store's top-level `version` and `features` shape.
+-4. Run the report test:
+-
+-   ```sh
+-   node packages/nana-pack/tests/product-report.test.mjs
+-   ```
+-
+-   Fix every problem it names, then run the test again.
+-5. When a second model is available, ask it to check each candidate against its packet's rows, feature purpose and status, then resolve its findings and rerun the test.
+-
+-The suite enforces prose without ASCII digits or requirement IDs, forbids `solid` when an own row is planned, untested or violated, and checks the store's closed schema at every level. It also checks stamps against the ledger at their recorded commit. Assessment staleness is shown by the report; it is not itself a test failure. Packet generation refuses when the working `REQUIREMENTS.md` differs from `HEAD`; commit REQUIREMENTS.md first so packets describe the same ledger the report will assess.
+diff --git a/docs/product-report/assessments.json b/docs/product-report/assessments.json
+deleted file mode 100644
+index c6a4001e..00000000
+--- a/docs/product-report/assessments.json
++++ /dev/null
+@@ -1,7807 +0,0 @@
+-{
+-  "version": 1,
+-  "features": [
+-    {
+-      "id": "FEAT-001",
+-      "what_it_does": "Every pi and Claude Code session gets the project's objective and current priority in its instructions. Only the owner's own user settings can switch this off.",
+-      "maturity": "solid",
+-      "maturity_reason": "All rows have full tests and no recorded violation; tests confirm pi and Claude Code inject identical text.",
+-      "gaps": [
+-        "A broken settings file should leave the objective running. The shared rule that promises this has no full test.",
+-        "Only the handoff feature's labelling rule keeps the objective ranked above old session summaries. No row in this feature guards that ranking itself."
+-      ],
+-      "risks": [
+-        "One shared rule sets the order of the objective, handoff and writing blocks. Changing it shifts all three features at once.",
+-        "Identical output across pi and Claude Code depends on rows owned by the trust, install and display features. A change in any of them alters the objective text."
+-      ],
+-      "decisions": [],
+-      "next_step": "Leave it alone; at most, add the missing test that a broken settings file leaves the objective on.",
+-      "written_by": "seat workflow, 2026-10-10",
+-      "checked_by": "fact-check workflow, 2026-10-10; stamp commit inferred from matching counts at migration",
+-      "date": "2026-10-10",
+-      "stamp": {
+-        "commit": "c4332ecb9b9d22d45083fb52b9631c5f1b41fa67",
+-        "purpose": "Provide the governing project objective and preserve its precedence over background context.",
+-        "status": "active",
+-        "rows": [
+-          {
+-            "id": "R-001",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "a42ca9f23cf085b69beacf3859e12ee40ad731094d972250626f8bff28165f9d"
+-          },
+-          {
+-            "id": "R-002",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "3b3e1c7ab8696ecaff9a20aa2ba93d976ab9780ff36de3be54c287deb521f1bd"
+-          },
+-          {
+-            "id": "R-003",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "0fc7f0d50db52277d39efa06639945a9a9ec784c89d998a3b951efa7705b1acf"
+-          },
+-          {
+-            "id": "R-004",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "ecc6ab8b7ba6749c16c66050e97520482233c3c2a1dd242a374dd6bd9e7efe7e"
+-          },
+-          {
+-            "id": "R-005",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "7358d375a743de263f5a89dbe3eca2d15790f4b5996bf19043b4e1e6e56b8388"
+-          },
+-          {
+-            "id": "R-006",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "f2dcee7743588c1a6fa2a52152687ff973fe2d5a652da60c93ed3fd20d17480d"
+-          },
+-          {
+-            "id": "R-007",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "36c6f354116c02dad1b7980c0ccdd63036396d637d5bb5d5c82379ec0c4b4b85"
+-          },
+-          {
+-            "id": "R-008",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "8e3d065b695a39e624f7fa5f8e5ff1cc57fe29112810f62f27afec010ef3886f"
+-          },
+-          {
+-            "id": "R-009",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "cb7c64c2fd7542fa10cb5ff99ccc934ae41c7f095b9722b6571f10c4231a0e7f"
+-          },
+-          {
+-            "id": "R-010",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "43dbdac90db70a704b9253bad39f5296cea9459e1956c09f0989434664bfa178"
+-          },
+-          {
+-            "id": "R-011",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "c26854fc87254649ae1b8e4cd0634adaf66f33dbb1f13ca3c48be91bc37d8dfd"
+-          },
+-          {
+-            "id": "R-012",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "10fa8ce7f58fca39a7da5ceca8a5279c30fab97abdafb9eec2c0d431f953d0e1"
+-          },
+-          {
+-            "id": "R-013",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "ff7b1d64b6f56c6348883e6389d1073a2930e04508daecc79e621f2cf1909c42"
+-          },
+-          {
+-            "id": "R-014",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "7d3df55e02ff62819481a3e915e5bf020d83b44420d459ae1d7e5bf3ee8da612"
+-          },
+-          {
+-            "id": "R-015",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "9e6a59a628dbf171a689c9c633b9ec412521960dbd409e760965f3d85f6d1840"
+-          },
+-          {
+-            "id": "R-016",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "16605be42e43c00705f356e8aeaa0b509443f351620945863097a00a1a8b2d9c"
+-          },
+-          {
+-            "id": "R-758",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "9fdfb607965fb89ef5b7bc8245ce4489282009516b029c7dfc5a4fd6367e24d5"
+-          },
+-          {
+-            "id": "R-017",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "4f7c19f006d75dcfcf2f057e27bfbd053e6a068ffaf479085f4150cef76f205d"
+-          },
+-          {
+-            "id": "R-018",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "61950ae399698fe64b192b7d5ea27a498d1d82390a6c4aa4c0aeed08d88bf1e1"
+-          },
+-          {
+-            "id": "R-019",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "d5f014c3c3f3776aa9e4d20c0b8d980749ab74b67dc24a8060620f446e033fe7"
+-          },
+-          {
+-            "id": "R-020",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "3d4f2a8b610c8e55a3d93616c14dfa26ef2e86804178f66f9d6116fae141dfb9"
+-          },
+-          {
+-            "id": "R-641",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "134d03dc0b91e60f143494cd8405e4afde615534a38a03d5256dc09e10e1b7c5"
+-          },
+-          {
+-            "id": "R-659",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "a5807ebfca66aeb247bfd190c6cef7ebf4fdad8ca9a9eb8007f9a93fbe1f178b"
+-          },
+-          {
+-            "id": "R-021",
+-            "mark": "shared",
+-            "status": "implemented",
+-            "sha256": "5952ec57265edba97b04a5933e8432c7b56f3984fa96ca3fcb09d40d42a83f01"
+-          },
+-          {
+-            "id": "R-022",
+-            "mark": "shared",
+-            "status": "implemented",
+-            "sha256": "a54dfb96bca520d1f797edf3955d1ee5d572bad1ce2084fdfc4ff6f23499098f"
+-          },
+-          {
+-            "id": "R-122",
+-            "mark": "shared",
+-            "status": "implemented",
+-            "sha256": "d5c094b692b0902bf9e646f10ecfae8010f7c123407a7b2a8122bfd366dde366"
+-          },
+-          {
+-            "id": "R-191",
+-            "mark": "shared",
+-            "status": "implemented",
+-            "sha256": "71d1324faf4d9a11161f9f432105c6482b1e267b67fd4c27d3dec6e9d80ba405"
+-          },
+-          {
+-            "id": "R-634",
+-            "mark": "shared",
+-            "status": "implemented",
+-            "sha256": "4b7cd459fbc6741daac8e104046006130e85f31a1d03b1e3231c992692cc512b"
+-          },
+-          {
+-            "id": "R-687",
+-            "mark": "shared",
+-            "status": "implemented",
+-            "sha256": "cc863dcac14ba5716a75291f705a468bfcd76586f6629aaed3cc800b9639b26b"
+-          },
+-          {
+-            "id": "R-781",
+-            "mark": "shared",
+-            "status": "untested",
+-            "sha256": "5ec33260ab8df7ef33eed8b691a52a18c70cb8bdfdfecc0f36bbe6c8d1f89b06"
+-          },
+-          {
+-            "id": "R-819",
+-            "mark": "shared",
+-            "status": "implemented",
+-            "sha256": "529e375282511d23631eba4c2997abfd3e99c755511f818080e221cdc8d49065"
+-          }
+-        ]
+-      }
+-    },
+-    {
+-      "id": "FEAT-002",
+-      "what_it_does": "When pi compresses a session's history, it saves the summary outside the repo. The next fresh session in that folder gets it back, labelled as background rather than orders. A checker also flags stale or oversized entries in the handoff file.",
+-      "maturity": "mostly solid",
+-      "maturity_reason": "many rows have full tests and none shows a violation; six of eight untested rows are narrow clauses split from broader rules.",
+-      "gaps": [
+-        "Nothing tests that the refusal of the old in-repo summary file also catches upper-case names or a linked parent folder. If either check broke, that repo-writable file could be read or written.",
+-        "No recorded test covers the character cap on the summary body, or its framing as raw data behind the label.",
+-        "No test confirms the summary store stays in its fixed place when pi uses a different settings folder."
+-      ],
+-      "risks": [
+-        "One guard in another feature stops a repo faking the summary's folder field. Another ignores an untrusted repo's custom summary path. Weakening either one weakens this feature.",
+-        "The handoff reads its settings on every write and resume. The shared rule that a broken settings file leaves extensions working has no full test."
+-      ],
+-      "decisions": [],
+-      "next_step": "Add two tests for the old in-repo file refusal: one with an upper-case name and one with a linked parent folder.",
+-      "written_by": "seat workflow, 2026-10-10",
+-      "checked_by": "fact-check workflow, 2026-10-10; stamp commit inferred from matching counts at migration",
+-      "date": "2026-10-10",
+-      "stamp": {
+-        "commit": "c4332ecb9b9d22d45083fb52b9631c5f1b41fa67",
+-        "purpose": "Carry compaction summaries and a clear handoff frontier into later work without presenting past agent output as authority.",
+-        "status": "active",
+-        "rows": [
+-          {
+-            "id": "R-108",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "90c6c05dc6400f0bc8488fee0fc091b719ed20892d5c1eafa41715327b47a56c"
+-          },
+-          {
+-            "id": "R-244",
+-            "mark": "own",
+-            "status": "untested",
+-            "sha256": "4d902da5a38be18db506c2377b333ff242af9f5ebb89b44205b659522a734853"
+-          },
+-          {
+-            "id": "R-109",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "2289221cab6da1c423b2f78ea06face32eb7ce12d90c6a6a4c251db707558f16"
+-          },
+-          {
+-            "id": "R-795",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "ba3b1b7eae9b34c33fcd66b0fe85f87186efe88295d7615954f5c61f894107a4"
+-          },
+-          {
+-            "id": "R-112",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "b1869ad1a52a4a5ec72273aa9a7091ed0a8124c1f82261faebc5e2afdfdb0cbb"
+-          },
+-          {
+-            "id": "R-796",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "e50386500930940ff2f5660400321625bbc6d403ad0b9e72c7e4b5b6ea3a00b9"
+-          },
+-          {
+-            "id": "R-830",
+-            "mark": "own",
+-            "status": "untested",
+-            "sha256": "83a91277e78a21b3042a453ac400adfc07582b2a55537c947438213b3749553e"
+-          },
+-          {
+-            "id": "R-113",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "5854900dd17ff8dc65144d81e6b40e55f04938f6f63bd887ba671a420df93ffc"
+-          },
+-          {
+-            "id": "R-797",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "5986291d52c3ca9e799cb1def3e5754eaad2c741e0c5490a911e6e9d9c9a2947"
+-          },
+-          {
+-            "id": "R-120",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "67017e81802d973cd385eb5e9c33159490938e13c30828b1cd54f32e2e770066"
+-          },
+-          {
+-            "id": "R-800",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "fb5900fcade05e1d4e3957df8dfe2a57eb0eefea06c1f941f4b795c90e93210b"
+-          },
+-          {
+-            "id": "R-801",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "6631a8530782d620ab9c16d6956d6ee71e286e1b88d6e4802115508f2757a78c"
+-          },
+-          {
+-            "id": "R-123",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "4058906439d1a7c10c7fea8d949b677a152be3f5fb5551792132664fdc06251d"
+-          },
+-          {
+-            "id": "R-110",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "614e94696c7502f98ba51849144bd56c2700a8eafb4c20f8c7bf4296e45c82f2"
+-          },
+-          {
+-            "id": "R-111",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "c9173f0819f46b4557903a218b1c31668d3e22cf0690bb890ed8c289a6c25efc"
+-          },
+-          {
+-            "id": "R-114",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "e4fba453f34721ff261148f93bd7dc59aab6b48df9d4fbbff9b36347b9a4a583"
+-          },
+-          {
+-            "id": "R-798",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "92561920546edcf0f1dc556839a8320f1206daa0154f4d9655bda43f81834c6e"
+-          },
+-          {
+-            "id": "R-115",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "ec30c66d2f57c7d7063c9828a74e809c06d7859c6d79748f50c6439acb90df18"
+-          },
+-          {
+-            "id": "R-116",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "beb528dc45f3c3f903252b8d1c4adc6b64d17d97c45e40dcb8660fa145785fb8"
+-          },
+-          {
+-            "id": "R-117",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "f6025b1280d19fe6628cf4da1bd00d510cc18168a3c65f1ec02d97dbeac6efbd"
+-          },
+-          {
+-            "id": "R-118",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "a9a626784e62115bad54eb0694eb59f9a2dcc031b167208185bf06ec5e36e438"
+-          },
+-          {
+-            "id": "R-119",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "854b58d1d9e198f0cd9f380357be75d5856cdffe1bef6251a2fe87db275f163c"
+-          },
+-          {
+-            "id": "R-799",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "353aec06e5e4647871be141b3410d73fc247bd28b97e5ed510ce8e98d311cf5c"
+-          },
+-          {
+-            "id": "R-121",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "bfcf8b2d416adc7bea00ea1da951d4ef241805e2587c3b479c8f3eef0397b6d0"
+-          },
+-          {
+-            "id": "R-137",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "113ea78fca4f3a32dad598e6e50038c8ba4f2e00687e8873bee438b6a3efea98"
+-          },
+-          {
+-            "id": "R-138",
+-            "mark": "own",
+-            "status": "untested",
+-            "sha256": "85a1642f7037dc3a6be1e7b0c0b91cf765f6ecd59ca0bf2a3d62bf385fcd262e"
+-          },
+-          {
+-            "id": "R-807",
+-            "mark": "own",
+-            "status": "untested",
+-            "sha256": "3a8b6edc1b1b1d8b0e376306bd8e6b957037caea1510835b6df5d0854d0f72d4"
+-          },
+-          {
+-            "id": "R-140",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "973412c4cc3fdd0bead6afaff7db935617a9e3b54e218bf9a13c616aef04050c"
+-          },
+-          {
+-            "id": "R-808",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "656e59f99e806840bbd5771af0022a89ff985c2e3a3e07b5cc47e2eba33b5316"
+-          },
+-          {
+-            "id": "R-141",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "7a7f07ca3955dc4e2071b49a6d0bd7b88ad472ed78384dc1566613ae12a94ed9"
+-          },
+-          {
+-            "id": "R-122",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "d5c094b692b0902bf9e646f10ecfae8010f7c123407a7b2a8122bfd366dde366"
+-          },
+-          {
+-            "id": "R-124",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "b00fe9a451905ae5166b0e2879aad7e407a9f74fc00b50af87ca4d580ab600e6"
+-          },
+-          {
+-            "id": "R-802",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "206b463a84ec27f70a827d686fffd874d238e564f8d21561865a1a434541372f"
+-          },
+-          {
+-            "id": "R-125",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "f7af6978ceaa240522c3578746208bb5b02c9babe1b224241a229e14f6ba0d41"
+-          },
+-          {
+-            "id": "R-126",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "29bf675447a903000bede17534688f06ca31bc69cc31f5859aabe4301ad98e0e"
+-          },
+-          {
+-            "id": "R-127",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "fa963d85437db322515c47a2824b06b0ef6c276f96b09011ec640395343d9023"
+-          },
+-          {
+-            "id": "R-128",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "17757e102dd0c3ac28566d40505a1bc4bd34a6df84d045cf8074d1f7a922b2eb"
+-          },
+-          {
+-            "id": "R-803",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "e03b5862e71d91a8ca7178e986f04444c39900905b5c3d85a383f2938f301e4a"
+-          },
+-          {
+-            "id": "R-129",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "ece906e685dd3ce83790422bdd583b2feefb04945ead56c7f64858495b5a876a"
+-          },
+-          {
+-            "id": "R-189",
+-            "mark": "own",
+-            "status": "untested",
+-            "sha256": "35498071a2ddfdde8f06fad17e244ea50b29b8cfaac587701c16ae7d17222c4c"
+-          },
+-          {
+-            "id": "R-130",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "d3271a7293a5458b0ba1b173bf7ffe4143ba8cfbce02e444fe4643069bdd70b0"
+-          },
+-          {
+-            "id": "R-131",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "a216a6c2cec91593b7a0d4820d25ea293faee266eba2e53eaa3f06da7d172702"
+-          },
+-          {
+-            "id": "R-248",
+-            "mark": "own",
+-            "status": "untested",
+-            "sha256": "65857366c1b29ca3e99b40b04e8c1de192775cb1a9a4619516c8301a6b66c1a8"
+-          },
+-          {
+-            "id": "R-880",
+-            "mark": "own",
+-            "status": "untested",
+-            "sha256": "6a1f9db1f32f5c42717139ebab1f6b3b8273696e6d1410920c903191016e321c"
+-          },
+-          {
+-            "id": "R-132",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "041c31697a8ff3146bc861fa5c6f44375044913a3c9ffda04f3dde619bfce030"
+-          },
+-          {
+-            "id": "R-133",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "8e0af2414672a3c56a377b331eea7f12776e3888f0e7c84e86f3a23599f29068"
+-          },
+-          {
+-            "id": "R-805",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "a4df3b1eee90ea6236a3b33dd8b338950a6689aeecd1e58448a3984528dd6a8f"
+-          },
+-          {
+-            "id": "R-134",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "36438a0477a301139c6a6d1cefb54f67c71e8589c6caf6a929d01f9b374eea70"
+-          },
+-          {
+-            "id": "R-806",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "273cbb02cb0d05d6fe06457f91380a1a1436d720698ebbcb967ec69b93504b7c"
+-          },
+-          {
+-            "id": "R-245",
+-            "mark": "own",
+-            "status": "untested",
+-            "sha256": "908ada5a34e1304a42b2dad188bf579a0a457e179752bd22e8a702d68ed60d97"
+-          },
+-          {
+-            "id": "R-135",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "cc9ab897829d05f3082e504b529c4fdd2f6f37cfe011d749a2938b7397c9c7f9"
+-          },
+-          {
+-            "id": "R-136",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "6008ef2a92e44ffd8cb88aa779120874dde8c8487cd57e96e799a5a904e24137"
+-          },
+-          {
+-            "id": "R-142",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "d8d94e1c16b6bf26f70e4a65ee13fd706435749f8443b990683aa66c170da4ff"
+-          },
+-          {
+-            "id": "R-828",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "6e3bbf5ecf3ffbdd24c64b9bf8ec0b4dbe32bed8671f9a4b8ceb675b9a97cd1d"
+-          },
+-          {
+-            "id": "R-873",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "7d02cdb8c652a3017fed04eb5d7a524a224691c95076b11c7727d9fff3af3e54"
+-          },
+-          {
+-            "id": "R-874",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "e4be1236f61e55741f688caf212c7a9f98ab0c0dd647ca88612fe57e2fe57be9"
+-          },
+-          {
+-            "id": "R-875",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "a3c59c5759aa0d4bddd0ec69c38e696da009bdce77cfcce9a62f8340b3baffa6"
+-          },
+-          {
+-            "id": "R-876",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "b7102a067ae642149f7a5d9f11d99ed4ae6e506f420f175f2d759c840c35ac84"
+-          },
+-          {
+-            "id": "R-877",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "7b589e31378a08d15ed888379cdfa7490d17026b93efd93cc37d000bce7f0e66"
+-          },
+-          {
+-            "id": "R-878",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "b0ee432c5b5ad4357c2a2f19b93f3b52daf6442e6ac69c5c03d9dd7438e15f92"
+-          },
+-          {
+-            "id": "R-879",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "0a79417093b832579e1fed4e2b524aff3a55fbafe6342622e24cef7d8d46c8ab"
+-          },
+-          {
+-            "id": "R-682",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "b86df8c5d95feb9fe98b784fb3b3cb33b23cb182c8bc4158c4a57ed987fed8c0"
+-          },
+-          {
+-            "id": "R-079",
+-            "mark": "shared",
+-            "status": "implemented",
+-            "sha256": "41066be1c955bbbfe71dc605f39ebdc241b74b39a1c4b977ec974c035fe55031"
+-          },
+-          {
+-            "id": "R-139",
+-            "mark": "shared",
+-            "status": "implemented",
+-            "sha256": "510c64b47aff088795d127f3ad81cb174c81ca74c5c0a0380f060800a6a536a7"
+-          },
+-          {
+-            "id": "R-185",
+-            "mark": "shared",
+-            "status": "implemented",
+-            "sha256": "f776131fe5e3ff47ee088b6a14f9424c68787624c565608993728a03ead32f7e"
+-          },
+-          {
+-            "id": "R-634",
+-            "mark": "shared",
+-            "status": "implemented",
+-            "sha256": "4b7cd459fbc6741daac8e104046006130e85f31a1d03b1e3231c992692cc512b"
+-          },
+-          {
+-            "id": "R-641",
+-            "mark": "shared",
+-            "status": "implemented",
+-            "sha256": "134d03dc0b91e60f143494cd8405e4afde615534a38a03d5256dc09e10e1b7c5"
+-          },
+-          {
+-            "id": "R-781",
+-            "mark": "shared",
+-            "status": "untested",
+-            "sha256": "5ec33260ab8df7ef33eed8b691a52a18c70cb8bdfdfecc0f36bbe6c8d1f89b06"
+-          }
+-        ]
+-      }
+-    },
+-    {
+-      "id": "FEAT-003",
+-      "what_it_does": "It builds a local search index over the owner's markdown knowledge files and finds repos to include automatically. It also links each Claude Code project to the owner's shared memory.",
+-      "maturity": "partial",
+-      "maturity_reason": "many rows are untested and none violated; all shared-memory rows have tests, so every gap sits in the search index.",
+-      "gaps": [
+-        "No recorded test confirms the index never writes to the owner's source notes. None confirms it keeps all its own files in one folder.",
+-        "No recorded test fully covers the build lock or the takeover of a dead build's lock. Nothing recorded proves only one build runs at a time.",
+-        "No recorded test covers when rows leave the index. If that rule broke, a missing or unscanned folder could drop notes from search."
+-      ],
+-      "risks": [
+-        "The installer and the search runtime must agree on where the index lives. A change on either side needs a joint review.",
+-        "The memory link copies Claude Code's folder-naming scheme when the session does not name its folder. A change in Claude Code's scheme would break that fallback."
+-      ],
+-      "decisions": [],
+-      "next_step": "Add one test that a full build leaves every source folder unchanged, then cover the build lock.",
+-      "written_by": "seat workflow, 2026-10-10",
+-      "checked_by": "fact-check workflow, 2026-10-10; stamp commit inferred from matching counts at migration",
+-      "date": "2026-10-10",
+-      "stamp": {
+-        "commit": "c4332ecb9b9d22d45083fb52b9631c5f1b41fa67",
+-        "purpose": "Discover, index and connect existing knowledge sources so relevant material can be retrieved across projects.",
+-        "status": "active",
+-        "rows": [
+-          {
+-            "id": "R-200",
+-            "mark": "own",
+-            "status": "untested",
+-            "sha256": "01497defd0fe8009c51b358b35691b59d12d6c24da4282c391b2c0f5c49e8ba4"
+-          },
+-          {
+-            "id": "R-881",
+-            "mark": "own",
+-            "status": "untested",
+-            "sha256": "881c02ecbdd786df50c40023d759123a7f55aa2b010d8e7943d37066e6908f63"
+-          },
+-          {
+-            "id": "R-201",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "b99bf90fb89268afc93d794e271788195113dd242dd84d0a28f7c6634ea6273c"
+-          },
+-          {
+-            "id": "R-202",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "27ddf3d0001e2f9cb6fc4679840875cd408142f61b3229be31d18339f900da53"
+-          },
+-          {
+-            "id": "R-235",
+-            "mark": "own",
+-            "status": "untested",
+-            "sha256": "56a51773f93b2e5158ff1604966af8319bb6c47e18adb934bafc9b85e93e88ce"
+-          },
+-          {
+-            "id": "R-203",
+-            "mark": "own",
+-            "status": "untested",
+-            "sha256": "1e3a0f8ccd6dcc493b23f086ad32701d2941f68c8f386b702ffd024d6308ac93"
+-          },
+-          {
+-            "id": "R-204",
+-            "mark": "own",
+-            "status": "untested",
+-            "sha256": "46cfff58c07655af8268c13757bd26d34c6aa631a43aa96e79c1a8aea9a6c300"
+-          },
+-          {
+-            "id": "R-882",
+-            "mark": "own",
+-            "status": "untested",
+-            "sha256": "7a01a9b0e39d94ee938aacc04a06002159712dcead5aa4eede7de2d6ee514fe5"
+-          },
+-          {
+-            "id": "R-205",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "f2301603a869525a9283845c83aca1b4a7629d8f75acde42cbee858828604dda"
+-          },
+-          {
+-            "id": "R-206",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "b1e29be3e5a034eb7cbe218e627ada8f6956f4adddf283ed3ec8ab71891c2874"
+-          },
+-          {
+-            "id": "R-236",
+-            "mark": "own",
+-            "status": "untested",
+-            "sha256": "7133afb01dc23f4dde8e0a33efcdf2d34ebaa26268a5c8d5770167f4a3856a04"
+-          },
+-          {
+-            "id": "R-207",
+-            "mark": "own",
+-            "status": "untested",
+-            "sha256": "77b875ee181717d0d23dfb52c5c70a07d07a5173affd05527c3842b0ffcff3c8"
+-          },
+-          {
+-            "id": "R-883",
+-            "mark": "own",
+-            "status": "untested",
+-            "sha256": "5d8ce452567a30125d4dc13051187dd8074b0db5b1705268e6dd8e5483545969"
+-          },
+-          {
+-            "id": "R-208",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "29d2c90b5c59512b346e3396df979ba789c9e9d7e1c62eb3b80e1f824e9e333f"
+-          },
+-          {
+-            "id": "R-209",
+-            "mark": "own",
+-            "status": "untested",
+-            "sha256": "613cf54ffaace61689e9deab5a753585509490358721580f77409a9fbb63dde5"
+-          },
+-          {
+-            "id": "R-210",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "742dceb4bbf01f4cfed71ab9b80210141e7798ccff3e2a2c8218e14b89ce11ea"
+-          },
+-          {
+-            "id": "R-211",
+-            "mark": "own",
+-            "status": "untested",
+-            "sha256": "512cd1494072ca0cddc655efa4a9e83907343e4a99fc077af6d4b975ff36c59c"
+-          },
+-          {
+-            "id": "R-884",
+-            "mark": "own",
+-            "status": "untested",
+-            "sha256": "b4b552af9f2c6b479332e18f5212f007fb835fdeb68512eb9f0b2a7a5e8b6371"
+-          },
+-          {
+-            "id": "R-212",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "c1bb77d67b7d68be6afe6e73e8f6677d9ab2980b7fc686a4b99e433b61b96f65"
+-          },
+-          {
+-            "id": "R-213",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "e09706a8703b5c57ac5f2f6ada5c682a55c8de285fd13701e71192a54862cba7"
+-          },
+-          {
+-            "id": "R-214",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "10569ce372c9b8c556b25bf943324caf95451b9e9448151f40ca0adcc72973e3"
+-          },
+-          {
+-            "id": "R-215",
+-            "mark": "own",
+-            "status": "untested",
+-            "sha256": "3e03b3f1e09668d1692028e4f3d41419c84bb586183d9281b90977cbab812cc6"
+-          },
+-          {
+-            "id": "R-885",
+-            "mark": "own",
+-            "status": "untested",
+-            "sha256": "c9651b27dfc8940a84b92dad3d47f68ee305739c6944aa93a0daf7c6f2c5aebf"
+-          },
+-          {
+-            "id": "R-216",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "b30548ce7be229a1bb45a34af21da9c5ed256b18cd0984dc4496f25f862b7154"
+-          },
+-          {
+-            "id": "R-232",
+-            "mark": "own",
+-            "status": "untested",
+-            "sha256": "84d61bc9475926426c57ac536bdf660adaa1fe825be39e04c520cb1574b2dadb"
+-          },
+-          {
+-            "id": "R-894",
+-            "mark": "own",
+-            "status": "untested",
+-            "sha256": "49e7a3909ba55c03981bd21cb92e89880a2ce70d8f5c1d092fa14b4990a7acaf"
+-          },
+-          {
+-            "id": "R-240",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "46c1ab77d91ce50a925dfe0e0efd4c2f5e40ca390fbd5a2f28984987013aac52"
+-          },
+-          {
+-            "id": "R-347",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "498fc7cee2a9be09de3b50449e232bf542937e607b24fd0cdfed7a5fbfbecd66"
+-          },
+-          {
+-            "id": "R-348",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "6822d2d36f34dbc6395e5c09a04468bbe287f8d5cb99e758c8509fe08f9d2f74"
+-          },
+-          {
+-            "id": "R-386",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "ec374fad43de73f902441c28fd58f6b40c01b14c06f27f71f2053906e94bfa1b"
+-          },
+-          {
+-            "id": "R-933",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "49cc933bed48eb224394eabff56065f6c96b0a7796f3983a632eb8248c58f2fc"
+-          },
+-          {
+-            "id": "R-934",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "95304d287f835c87e3fe3d43f62e84383d7da089307400ff27591e5e9ef4caee"
+-          },
+-          {
+-            "id": "R-935",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "73ba3bd922ab5c13ac579f6ba3dd7cfa7380ca24f0b5282520cac69a0755aeb1"
+-          },
+-          {
+-            "id": "R-871",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "5d18fac607e74fa1ee3a6bcdd9561dfca9406f071ecf0bbd4cae3ac95fc06efe"
+-          },
+-          {
+-            "id": "R-872",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "727a3cb21a67541d77e9329a2045ab9c880397ca600ce36933bada60ddca5bfc"
+-          },
+-          {
+-            "id": "R-310",
+-            "mark": "shared",
+-            "status": "implemented",
+-            "sha256": "38706d9bda055d84e0087c770c7cd9646895f10ae7340107e42a24fe76725d5e"
+-          }
+-        ]
+-      }
+-    },
+-    {
+-      "id": "FEAT-004",
+-      "what_it_does": "Before each prompt, it searches the owner's knowledge index and shows the agent up to three short pointers, marked as untrusted data. pi runs the same search when it starts an agent. Reviewer and builder sessions skip it.",
+-      "maturity": "partial",
+-      "maturity_reason": "many rows lack full tests and none shows a violation; tests cover the untrusted label, character stripping, size caps and silent failure.",
+-      "gaps": [
+-        "No recorded test covers a missing or stale index. Nothing recorded proves the pull never builds the index while the owner waits.",
+-        "In pi, no recorded test covers a pull that times out, crashes or prints nothing. The rows say it must inject nothing and throw nothing.",
+-        "No recorded test proves every pointer passes through one shared renderer. A second copy of the escaping could drift unnoticed."
+-      ],
+-      "risks": [
+-        "Builder and reviewer sessions skip pulls only because two launchers set a role value. Renaming either value silently turns pulls back on. For builders, that breaks the owner's the October ruling.",
+-        "No recorded test checks that pi pulls log pi as their source. None checks they skip pointers already shown in that pi session. Any reading of the pull log by source rests on an unchecked field."
+-      ],
+-      "decisions": [],
+-      "next_step": "Add tests that a failed pi pull injects nothing and throws nothing, and that a stale index never builds while the prompt waits.",
+-      "written_by": "seat workflow, 2026-10-10",
+-      "checked_by": "fact-check workflow, 2026-10-10; stamp commit inferred from matching counts at migration",
+-      "date": "2026-10-10",
+-      "stamp": {
+-        "commit": "c4332ecb9b9d22d45083fb52b9631c5f1b41fa67",
+-        "purpose": "Surface bounded, relevant knowledge pointers at the right moment with source framing and predictable failure behavior.",
+-        "status": "active",
+-        "rows": [
+-          {
+-            "id": "R-217",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "ed04bb045ca3e7b4e09245b552803dec04bbae8a0ab512a5fddca0cc11142bb1"
+-          },
+-          {
+-            "id": "R-218",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "40adaa1cacaba82f96f3774ea0f6b11c908ceb7161b8b626b4ee02c2a7413262"
+-          },
+-          {
+-            "id": "R-886",
+-            "mark": "own",
+-            "status": "untested",
+-            "sha256": "3c88663c28dde59dce1f9ed942c88f7df1f4c17cadb6e91e71c5732a74645bf2"
+-          },
+-          {
+-            "id": "R-219",
+-            "mark": "own",
+-            "status": "untested",
+-            "sha256": "0600814595680be8ace20b40bbfcc25ee30cc236f9e9a15ad68371fc4825e206"
+-          },
+-          {
+-            "id": "R-887",
+-            "mark": "own",
+-            "status": "untested",
+-            "sha256": "45b46bad410bb7a0892705eb2dc61f2437ba66f6dd5ae33f389afd9a25924338"
+-          },
+-          {
+-            "id": "R-220",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "9fd43f477f1dd569dda092d49d82e218fae137370cc15df5f0c6644f79100f59"
+-          },
+-          {
+-            "id": "R-221",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "868534725773553519c66b29b8546ac9014a21c06e918598ddb38852739f9770"
+-          },
+-          {
+-            "id": "R-888",
+-            "mark": "own",
+-            "status": "untested",
+-            "sha256": "9551806ef4ff17488680e0243cbf239fe28585c13b79e58ea7e15ce19784b36d"
+-          },
+-          {
+-            "id": "R-222",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "75a448369011611e0c3af2741118df928d690b567517ef3eba8522f83cd78967"
+-          },
+-          {
+-            "id": "R-223",
+-            "mark": "own",
+-            "status": "untested",
+-            "sha256": "cffeda60908db460876a169c2090074462313a90af4011b5d65ff286c52110fe"
+-          },
+-          {
+-            "id": "R-889",
+-            "mark": "own",
+-            "status": "untested",
+-            "sha256": "f8dadab5cecf47aaea32b10a43dba1ffcc266af8f126aefea5ef26b62745f263"
+-          },
+-          {
+-            "id": "R-224",
+-            "mark": "own",
+-            "status": "untested",
+-            "sha256": "95e820e2fa54e23f0af49a2ece782b4024e87e1b39c1c9952e32061e08f8b216"
+-          },
+-          {
+-            "id": "R-225",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "7bcfb17d1e437d77985c523d5c2fac747cc6599072972230cf15b165a2d93e3e"
+-          },
+-          {
+-            "id": "R-226",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "87baf5200a6011f57299dc351bf0d63a957e30b8b276b065d3d7809e376d16e6"
+-          },
+-          {
+-            "id": "R-227",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "af802801e3971bfc35bc5382d3b065071e5b8e123194f9062ea5097473d631c0"
+-          },
+-          {
+-            "id": "R-228",
+-            "mark": "own",
+-            "status": "untested",
+-            "sha256": "95cc150d203a19b142a9b090fd210c9ddf34782a66650239c7a887dd4b0a435d"
+-          },
+-          {
+-            "id": "R-229",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "eec2eeab48d05a71bc6de97966a410b9d8f86793436c11d8130d192daf4a9030"
+-          },
+-          {
+-            "id": "R-890",
+-            "mark": "own",
+-            "status": "untested",
+-            "sha256": "4bfd56de111ce5ad917dc14870d3af7a158d2bfb6f1c2add797ece655ac406c9"
+-          },
+-          {
+-            "id": "R-891",
+-            "mark": "own",
+-            "status": "implemented",
+-            "sha256": "f272f3911751466241fa97d56d3c9cf407a846947f8998b895e42f7a068ef356"
+-          },
+-          {
+-            "id": "R-230",
+-            "mark": "own",
+-            "status": "untested",
+-            "sha256": "9ef6763d3c3da333653f0616ade47d8e71be83490d368903e8897e510240bd38"
+-          },
+-          {
+-            "id": "R-892",
+-            "mark": "own",
+-            "status": "untested",
+-            "sha256": "c86eae9bb8be8558d46f46f34cab683fe14ca3c742974bd5d375cc763d95e982"
+-          },
+-          {
+-            "id": "R-237",
+-            "mark": "own",
+-            "status": "untested",
+-            "sha256": "8d45f1028ea340c02d1e5b5e7240a07144b71687d3600e1ab5eae09287ef43a6"
+- 

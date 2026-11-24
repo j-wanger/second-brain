@@ -1,0 +1,83 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 3941bf16..fd835e21 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -696,7 +696,7 @@ Also applies: R-033, R-079, R-081, R-183, R-184, R-190, R-774, R-962
+ | R-983 | WHEN a bash or PowerShell command reaches the pi gate, the gate shall apply the verifier-pipe predicate after existing checks and preserve the existing hit when one exists. | implemented | `packages/nana-pack/tests/pipe-guard.test.mjs::pi headless gate blocks with verifier-pipe reason`, `packages/nana-pack/tests/pipe-guard.test.mjs::pi interactive gate prompts with verifier-pipe reason`, `packages/nana-pack/tests/pipe-guard.test.mjs::pi gate allows a bare commit`, `packages/nana-pack/tests/pipe-guard.test.mjs::existing gate hit keeps precedence over the pipe reason`, `packages/nana-pack/tests/pipe-guard.test.mjs::other tool calls remain outside the gate`, `packages/nana-pack/tests/pipe-guard.test.mjs::allowPatterns cannot exempt the verifier-pipe floor` |
+ | R-984 | The installed Claude Code PreToolUse verifier hook shall emit `ask` with the predicate reason only on a hit, and otherwise abstain with empty stdout while reporting its errors on stderr. | implemented | `packages/nana-setup/tests/verifier-pipe.test.mjs::installed hook asks on a verifier-pipe hit`, `packages/nana-setup/tests/verifier-pipe.test.mjs::installed symlink abstains on an unrelated command`, `packages/nana-setup/tests/verifier-pipe.test.mjs::installed symlink abstains on malformed JSON with stderr note`, `packages/nana-setup/tests/verifier-pipe.test.mjs::installed hook reports malformed JSON shape on stderr`, `packages/nana-setup/tests/verifier-pipe.test.mjs::protocol writer reports predicate errors on stderr` |
+ | R-2350 | WHEN every masking pipeline before a git commit is either text inside a backslash-quoted heredoc body or has its exit status discarded by a `;`, a newline or a bash background `&`, the verifier-pipe predicate shall return null in the bash and PowerShell dialects. | implemented | `packages/nana-pack/tests/pipe-guard.test.mjs::discarded status: ${name}` |
+-| R-2351 | WHEN `&&`, `&#124;&#124;`, an open pipeline continued after any stage over a line break or comment, a following bash `then` or `do`, bash `$?`, `${?}` or any `wait` after a backgrounded pipeline, PowerShell `$?` or native-command `$LASTEXITCODE`, or bash errexit active at the pipeline including inside a group, after `then` or `do`, or after a subshell opener reads a masking pipeline's exit status, directly or through the group or loop the pipeline ends, and a git commit follows, including `\git` because an unquoted backslash does not hide a following letter or digit, the verifier-pipe predicate shall return the verifier-pipe reason unless the leading pipefail exemption applies, treating line breaks hidden inside bash or PowerShell quotes and here-strings as spaces rather than status separators. | implemented | `packages/nana-pack/tests/pipe-guard.test.mjs::consumed status: ${name}` |
++| R-2351 | WHEN `&&`, `&#124;&#124;`, an open pipeline continued after any stage over a line break or comment, a following bash `then` or `do`, bash `$?`, `${?}` or any `wait` after a backgrounded pipeline, PowerShell `$?` or native-command `$LASTEXITCODE`, or bash errexit active at the pipeline including inside a group, after `then` or `do`, enabled after a subshell or command-substitution opener by `set -e` or `set -o errexit`, or preserved in the outer command when `set +e` or `set +o errexit` follows either opener, reads a masking pipeline's exit status, directly or through the group or loop the pipeline ends, and a git commit follows, including `\git` because an unquoted backslash does not hide a following letter or digit, the verifier-pipe predicate shall return the verifier-pipe reason unless the leading pipefail exemption applies, treating line breaks hidden inside bash or PowerShell quotes and here-strings as spaces rather than status separators and closing a Bash double-quoted string when its closing quote follows an even number of backslashes. | implemented | `packages/nana-pack/tests/pipe-guard.test.mjs::consumed status: ${name}` |
+ | R-2352 | WHEN a masking pipeline's exit status is read before a git commit, the verifier-pipe predicate shall recognise git written as `git` or `git.exe` in any letter case, bare, behind a directory path, as one quoted word, after PowerShell's `&` call operator, or opening a bash backtick substitution. | implemented | `packages/nana-pack/tests/pipe-guard.test.mjs::git spelling: ${name}` |
+ | R-2353 | The verifier-pipe predicate shall return null for a `git` or `git.exe` call without the `commit` subcommand and for a program whose name merely ends in or contains `git`, such as `legit` or `my-git`, followed by the word `commit`. | implemented | `packages/nana-pack/tests/pipe-guard.test.mjs::not a commit: ${name}` |
+ | R-2354 | The verifier-pipe predicate shall exempt a command only when its first command is exactly `set -o pipefail` or `set -<letters ending in o> pipefail` followed by `;`, `&&` or a newline with no later `set +o pipefail`, treat PowerShell pipefail as inactive, skip only quoted heredoc bodies, and leave unmatched a command reached through a later call, the sandbox being the boundary. | implemented | `packages/nana-pack/tests/pipe-guard.test.mjs::predicate table: ${name}`, `packages/nana-setup/tests/verifier-pipe.test.mjs::both READMEs declare the literal-text later-call gap and the sandbox boundary` |
+diff --git a/packages/nana-pack/lib/pipe-guard.mjs b/packages/nana-pack/lib/pipe-guard.mjs
+index cbdd21dd..d8257c89 100644
+--- a/packages/nana-pack/lib/pipe-guard.mjs
++++ b/packages/nana-pack/lib/pipe-guard.mjs
+@@ -26,7 +26,7 @@ const BASH_STATUS_READER_WORDS = new Set(["then", "do"]);
+ const BASH_STATUS_CLOSER_WORDS = new Set(["fi", "done", "esac"]);
+ const BASH_STATUS_EXPANSION = /^(?:\$\?|\$\{\?\})/u;
+ const BASH_BACKGROUND_WAIT = /(?:^|[;&\r\n])\s*wait\b/iu;
+-const BASH_ERREXIT_CHANGES = /(?:^|[;&{}(\r\n]|\b(?:then|do)\b)\s*set\s+(?:([+-])([a-z]*e[a-z]*)|([+-])o\s+errexit)\b/giu;
++const BASH_ERREXIT_CHANGES = /(?:^|[;&{}\r\n]|\b(?:then|do)\b|(\$?\())\s*set\s+(?:([+-])([a-z]*e[a-z]*)|([+-])o\s+errexit)\b/giu;
+ const POWERSHELL_LAST_EXIT_CODE = /^\$LASTEXITCODE\b/iu;
+ const POWERSHELL_CMDLET_NAME = /^[a-z]+-[a-z][\w]*$/iu;
+ 
+@@ -49,6 +49,12 @@ function escapedLineBreakEnd(source, index, escape) {
+ 	return -1;
+ }
+ 
++function escapedByOddBackslashes(source, index) {
++	let count = 0;
++	for (let i = index - 1; i >= 0 && source[i] === "\\"; i--) count++;
++	return count % 2 === 1;
++}
++
+ function liveText(command, dialect = "bash") {
+ 	if (dialect === "powershell") return scanPowerShell(String(command ?? "")).live;
+ 	const source = String(command ?? "");
+@@ -96,7 +102,7 @@ function liveText(command, dialect = "bash") {
+ 				for (; end < source.length && depth > 0; end++) {
+ 					const nestedChar = source[end];
+ 					if (nestedQuote) {
+-						if (nestedChar === nestedQuote && source[end - 1] !== "\\") nestedQuote = "";
++						if (nestedChar === nestedQuote && (nestedQuote !== '"' || !escapedByOddBackslashes(source, end))) nestedQuote = "";
+ 						continue;
+ 					}
+ 					if (nestedChar === "'" || nestedChar === '"') nestedQuote = nestedChar;
+@@ -111,7 +117,7 @@ function liveText(command, dialect = "bash") {
+ 				}
+ 			}
+ 			if (quote === "'" && ch === "'" && source[i + 1] === "'") { text += "  "; line += "  "; i++; continue; }
+-			if (ch === quote && (quote !== '"' || source[i - 1] !== "\\")) {
++			if (ch === quote && (quote !== '"' || !escapedByOddBackslashes(source, i))) {
+ 				const exposure = isQuotedWord(source, quoteStart, i + 1) ? quotedGitExposure(source.slice(quoteStart + 1, i)) : "";
+ 				quote = "";
+ 				if (exposure) text += ` ${exposure} `;
+@@ -424,7 +430,9 @@ function bashErrexitStates(live, pipes) {
+ 	let change = 0;
+ 	for (const pipe of pipes) {
+ 		while (change < changes.length && (changes[change].index ?? 0) + changes[change][0].length <= pipe) {
+-			active = (changes[change][1] ?? changes[change][3]) === "-";
++			const afterSubshellOpener = changes[change][1] !== undefined;
++			const sign = changes[change][2] ?? changes[change][4];
++			if (!afterSubshellOpener || sign === "-") active = sign === "-";
+ 			change++;
+ 		}
+ 		states.push(active);
+diff --git a/packages/nana-pack/tests/pipe-guard.test.mjs b/packages/nana-pack/tests/pipe-guard.test.mjs
+index e54ae850..4ca016ee 100644
+--- a/packages/nana-pack/tests/pipe-guard.test.mjs
++++ b/packages/nana-pack/tests/pipe-guard.test.mjs
+@@ -68,6 +68,10 @@ const consumedStatusCases = [
+ 	["bash set -o errexit", "set -o errexit; npm test | tail -5; git commit -m x"],
+ 	["bash errexit set inside brace group", "{ set -e; npm test | tail -5; }; git commit -m x"],
+ 	["bash errexit set inside subshell", "(set -e; npm test | tail -5; git commit -m x)"],
++	["bash outer errexit survives set +e inside a subshell", "set -e; (set +e; make lint); npm test | tail -5; git commit -m x"],
++	["bash outer errexit survives set +e inside command substitution", "set -e; echo \"$(set +e; make lint)\"; npm test | tail -5; git commit -m x"],
++	["bash outer errexit survives set +o errexit inside a subshell", "set -e; ( set +o errexit; make lint); npm test | tail -5; git commit -m x"],
++	["bash even backslashes close double quotes", 'echo "a\\\\"; echo "b\\\\"; npm test | tail -5 && git commit -m x'],
+ 	["bash errexit set after then", "if true; then set -e; npm test | tail -5; fi; git commit -m x"],
+ 	["bash errexit set after do", "while true; do set -e; npm test | tail -5; break; done; git commit -m x"],
+ 	["bash question mark in if", "npm test | tail -5; if [ $? -eq 0 ]; then echo ok; fi; git commit -m x"],

@@ -1,0 +1,44 @@
+1c4a369d1b22e7effb78465fc7973db865238f2c
+Sun Oct 4 02:04:45 2026 -0400
+astra r1 fixes: absent vs invalid, no crash on bad JSON shape, one-shall rows, narrower claims
+
+MUST 1 (doctor.mjs): a present-but-invalid subagent config (malformed JSON, or present but
+lacking the right keys) no longer tells the owner to run nana-setup install — seedFile()
+never rewrites a file that already exists, so that remedy could never fix it. It now names
+the file and says to repair the JSON/keys by hand, keeping other settings; only an ABSENT
+file still recommends install. The reviewer agent's unmarked-but-present case gets the same
+split.
+
+MUST 2 (doctor.mjs): JSON.parse succeeds for null, an array and a scalar; reading a key off
+one used to throw and stop doctor from checking the rest of the machine. Both the subagent
+config and mcp.json checks now validate the parsed shape (isPlainObject/kindOf) before
+touching a key, turning every one of those cases into an honest failure row instead of a
+crash. Verified directly (no test harness) against null/[]/42/"x"/true for both files, and
+a non-object mcpServers / server entry for mcp.json.
+
+MUST 3 (REQUIREMENTS.md, tests): R-362 and R-363 narrowed to one shall each; the five clauses
+they used to bundle move to new rows R-366-R-371. Strengthened evidence: the missing/invalid
+doctor tests now assert the exact fix text (not just /missing/ or /unreadable/); the reviewer
+seed test compares the full installed bytes against the seed file, with a SEPARATE test that
+independently re-parses frontmatter (not steps.mjs's firstBodyLine()) to confirm byte 0 is
+"---" and name/description/tools (incl. bash) are present; R-364 now cites the absent-package
+test it already had but didn't credit.
+
+SHOULD (README, seed): narrowed the "every top-level launch is gated" claim to the ordinary
+model-driven path under default extension inheritance, and recorded the two exceptions astra
+found in pi-subagents 0.75.0's own source as their own Known-limits lines: slash-command
+delegation runs foregroundOnly (skips forceTopLevelAsync; foreground children never load
+ambient extensions), and an explicit extensions override or a capability ceiling disables
+ambient extensions outright. Also: the reviewer seed's opening paragraph was part of the
+child's system prompt (systemPromptMode: replace) — cut to the marker line plus one
+model-facing sentence; the provenance (shadowing mechanism, the ruling, gate doctrine) moved
+to packages/nana-setup/README.md's new "nana-owned reviewer agent" section.
+
+Verification: the five changed setup test files pass individually; the rail, map:check and
+readme:check are green (readme:check's 5 remaining problems are the pre-existing worktree
+environmental gap, unchanged); npm test alone: 89 files, 87 PASS/1 FAIL/1 SKIP, 5390 pass/2
+fail/6 skip, exit 1 — the one failure is that same pre-existing readme-check.test.mjs gap.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_017csAddct6odxmmjefavpCV
+

@@ -1,0 +1,16 @@
+74a2b153d58bd1755e1bc2d9be359b359072a5c5
+Mon Oct 12 16:51:14 2026 -0400
+cc-hooks-windows: installerTarget rejects a missing status message, not just a different one
+
+installerTarget only rejected a hook's statusMessage when it was DEFINED and different from
+the wanted row's, so a stale POSIX entry with no statusMessage fell through to the shape
+checks and got replaced in place. Main's own gates (mergeKnowledgeHook's equality check, the
+legacy key-set check) both treat a missing statusMessage as a mismatch too, since every entry
+the installer has ever written carries one. Tighten the check to strict equality, fix the
+settings-merge fixtures that seeded an installer-written entry (stale or healthy) without its
+row's statusMessage, and add the missing cases: a POSIX stale entry with no statusMessage is
+left byte for byte and not matched, the same across all five win32 labels, and a pure
+installerTarget(..., missing statusMessage) === null case.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+

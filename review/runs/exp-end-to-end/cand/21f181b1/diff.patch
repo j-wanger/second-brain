@@ -1,0 +1,239 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 56cfb1db..700264b1 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -811,13 +811,14 @@ declared `exempt` with their reasons. Generated and checked by `npm run map` /
+ | R-362 | doctor shall read ✗ on the subagent config line when the file is missing, naming nana-setup install as the fix. | implemented | `packages/nana-setup/tests/doctor-detail.test.mjs::subagent config: missing file reads ✗ naming nana-setup install as the fix` |
+ | R-363 | In the pi agent dir, agents/reviewer.md shall be seeded from the nana-setup seed only when absent. | implemented | `packages/nana-setup/tests/install.test.mjs::reviewer agent seeded when absent (full byte match with the seed)`, `packages/nana-setup/tests/install.test.mjs::existing reviewer.md untouched`, `packages/nana-setup/tests/install.test.mjs::reviewer agent: valid frontmatter independently parsed (byte 0 is ---, name/description/tools incl. bash)` |
+ | R-364 | doctor shall read ✗ when the installed pi-subagents package is absent or below 0.75.0, naming pi install npm:pi-subagents@0.75.0 as the fix. | implemented | `packages/nana-setup/tests/doctor-detail.test.mjs::PI_SUBAGENTS_FLOOR is 0.75.0`, `packages/nana-setup/tests/doctor-detail.test.mjs::pi-subagents 0.64.0 reads ✗ with the pin`, `packages/nana-setup/tests/doctor-detail.test.mjs::pi-subagents 0.75.0 reads ✓`, `packages/nana-setup/tests/doctor-detail.test.mjs::pi-subagents: absent reads ✗ with the same pin` |
+-| R-365 | WHERE mcp.json exists, doctor shall read ! when any server has no exposure key while autoEnableCodemode is not false, naming both keys. | implemented | `packages/nana-setup/tests/doctor-detail.test.mjs::mcp.json: codemode-default server reads !`, `packages/nana-setup/tests/doctor-detail.test.mjs::mcp.json: direct exposure reads ✓` |
+-| R-366 | doctor shall read ✗ on the subagent config line when the file is present but its content is not valid JSON or not a JSON object, naming the file and an instruction to repair it by hand, and shall never recommend nana-setup install for it. | implemented | `packages/nana-setup/tests/doctor-detail.test.mjs::subagent config: unparseable reads ✗ naming the file, instructing a manual repair, never install`, `packages/nana-setup/tests/doctor-detail.test.mjs::subagent config: parses to ${label} reads ✗ naming a manual repair, never install (no crash)` (null / an array / a number / a string, looped) |
+-| R-367 | doctor shall read ✗ on the subagent config line when forceTopLevelAsync is not true, naming that key, and shall never recommend nana-setup install for it. | implemented | `packages/nana-setup/tests/doctor-detail.test.mjs::subagent config: forceTopLevelAsync false reads ✗ naming the key, never install` |
+-| R-368 | doctor shall read ✗ on the subagent config line when maxSubagentDepth is not 1, naming that key, and shall never recommend nana-setup install for it. | implemented | `packages/nana-setup/tests/doctor-detail.test.mjs::subagent config: maxSubagentDepth 2 reads ✗ naming the key, never install` |
+-| R-369 | doctor shall never rewrite the subagent config file, present or wrong. | implemented | `packages/nana-setup/tests/doctor-detail.test.mjs::doctor leaves a wrong config.json byte-identical` |
++| R-365 | WHERE mcp.json exists, doctor shall read ! when any server has no exposure key while autoEnableCodemode is not false, naming both keys. | implemented | `packages/nana-setup/tests/doctor-detail.test.mjs::mcp.json: codemode-default server reads !`, `packages/nana-setup/tests/doctor-detail.test.mjs::mcp.json: direct exposure reads ✓`, `packages/nana-setup/tests/doctor-detail.test.mjs::mcp.json: autoEnableCodemode false reads ✓ even without exposure` |
++| R-366 | doctor shall read ✗ on the subagent config line, naming the file's own path and the literal required key values rather than running nana-setup install, when the file is present but its content is not valid JSON or not a JSON object. | implemented | `packages/nana-setup/tests/doctor-detail.test.mjs::subagent config: ${label} reads ✗ naming the path and the literal required values, never install (no crash)` (unparseable / null / an array / a number / a string, looped) |
++| R-367 | doctor shall read ✗ on the subagent config line, naming that key and its literal required value rather than running nana-setup install, when forceTopLevelAsync is not true. | implemented | `packages/nana-setup/tests/doctor-detail.test.mjs::subagent config: forceTopLevelAsync false reads ✗ naming the key and its required value, never install` |
++| R-368 | doctor shall read ✗ on the subagent config line, naming that key and its literal required value rather than running nana-setup install, when maxSubagentDepth is not 1. | implemented | `packages/nana-setup/tests/doctor-detail.test.mjs::subagent config: maxSubagentDepth 2 reads ✗ naming the key and its required value, never install` |
++| R-369 | doctor shall never rewrite the subagent config file, present or wrong, including on the very first diagnosis of it. | implemented | `packages/nana-setup/tests/doctor-detail.test.mjs::doctor never rewrote the file, including on its very first diagnose() call` |
+ | R-370 | doctor shall read ✗ when agents/reviewer.md is absent, naming nana-setup install as the fix. | implemented | `packages/nana-setup/tests/doctor-detail.test.mjs::reviewer agent: absent reads ✗ naming nana-setup install as the fix` |
+-| R-371 | doctor shall read ✗ when agents/reviewer.md is present but lacks the nana marker as the first line of its body, instructing a manual repair rather than install. | implemented | `packages/nana-setup/tests/doctor-detail.test.mjs::reviewer agent: unmarked reads ✗ instructing a manual repair, not a bare install` |
++| R-371 | doctor shall read ✗ when agents/reviewer.md is present but its body's first line is not the nana marker, instructing a manual repair rather than install. | implemented | `packages/nana-setup/tests/doctor-detail.test.mjs::reviewer agent: unmarked reads ✗ instructing a manual repair, not a bare install`, `packages/nana-setup/tests/doctor-detail.test.mjs::reviewer agent: marker present but NOT on the first body line reads ✗` |
++| R-372 | doctor shall read ✗ naming the server, before checking its exposure, WHERE an mcp.json server entry is present but not a JSON object. | implemented | `packages/nana-setup/tests/doctor-detail.test.mjs::mcp.json: server entry "memory" as ${label} reads ✗ naming the server, before the exposure check` (null / an array / a number / a string / false, looped) |
+ 
+ ## Open questions
+ 
+diff --git a/packages/nana-pack/README.md b/packages/nana-pack/README.md
+index 1e76bdef..bda699d2 100644
+--- a/packages/nana-pack/README.md
++++ b/packages/nana-pack/README.md
+@@ -455,11 +455,15 @@ is user-scope only** — project config never contributes to it, trusted or not.
+   child (depth ≥ 1) the model launches with an explicit `async:false` is not reached by
+   `forceTopLevelAsync` either — pi-subagents' own docs say nested calls keep their own inherited
+   settings — and runs foreground, ungated, at any depth `maxSubagentDepth` still permits.
+-- **Slash-command delegation bypasses `forceTopLevelAsync` too** (astra review r1, 2026-10-04,
+-  pi-subagents 0.75.0 `src/slash/delegation-adapters.js:170-189`): `/delegate` and similar slash
+-  commands build their launch params with `foregroundOnly: true`, which `forceTopLevelAsync`'s
+-  own depth-0 check skips outright — and a foreground child never loads ambient extensions
+-  (nana-gate included) regardless of how it was launched.
++- **The structured delegation bridge bypasses `forceTopLevelAsync` too** (astra review r1/r2,
++  2026-10-04, pi-subagents 0.75.0): `src/slash/delegation-adapters.js:170-189` builds its launch
++  params with `foregroundOnly: true` for a structured delegation request handled by
++  `src/slash/prompt-template-bridge.js:144-176`, which `forceTopLevelAsync`'s own depth-0 check
++  skips outright — and a foreground child never loads ambient extensions (nana-gate included)
++  regardless of how it was launched. Traced no further than that bridge: the package's command
++  registrations name no `/delegate`, and its `/run` slash command builds a different launch
++  request (`src/slash/slash-commands.js:598-643`) — so no slash command is named here without
++  being traced to the `foregroundOnly` path first.
+ - **An explicit `extensions` override, or a capability ceiling that denies extensions, disables
+   ambient extensions on a child outright** (same review, pi-subagents 0.75.0
+   `src/runs/shared/child-tool-plan.js:271-273`) — background or not. Background alone is never
+diff --git a/packages/nana-setup/README.md b/packages/nana-setup/README.md
+index d80cf213..6250be91 100644
+--- a/packages/nana-setup/README.md
++++ b/packages/nana-setup/README.md
+@@ -40,7 +40,7 @@ of those is optional and reports "skipped" with the reason when it is missing.
+ | per-project `shared` symlink | `~/.claude/projects/<key>/memory/shared` | **no installer step** — the SessionStart hook creates it, per project, per session |
+ | `nana-pack.json` | the pi agent dir (`PI_CODING_AGENT_DIR`, else `~/.pi/agent/`) | seeded **only when absent** |
+ | `nana-objective.md` | the pi agent dir | seeded only when `nana-pack.json` was seeded by this run, or its `objective.path` resolves to this file — pointing the objective at a real repo's `OBJECTIVE.md` means no starter file is created |
+-| `extensions/subagent/config.json` (pi-subagents' own config — a third-party vendor extension nana-pi only consumes) | the pi agent dir | seeded **only when absent**, exactly `{"asyncByDefault":true,"forceTopLevelAsync":true,"maxSubagentDepth":1}` — `forceTopLevelAsync` is the key that forces every top-level subagent launch into the background (the gated runner process) regardless of what the model asks for; `maxSubagentDepth` caps nested fan-out at one level. `doctor` reads ✗ naming the key when either is wrong, or when the file is missing or unparseable — and never rewrites a file you already have |
++| `extensions/subagent/config.json` (pi-subagents' own config — a third-party vendor extension nana-pi only consumes) | the pi agent dir | seeded **only when absent**, exactly `{"asyncByDefault":true,"forceTopLevelAsync":true,"maxSubagentDepth":1}` — `forceTopLevelAsync` is the key that forces an ORDINARY, model-driven top-level `subagent` tool launch into the background (the gated runner process) regardless of what the model asks for (see `packages/nana-pack/README.md` Known limits for the exceptions it does not reach); `maxSubagentDepth` caps nested fan-out at one level. `doctor` reads ✗ naming the key and its required value when either is wrong, or when the file is missing or invalid — and never rewrites a file you already have |
+ | `agents/reviewer.md` (shadows pi-subagents' builtin `reviewer` agent by name) | the pi agent dir | seeded **only when absent** — the upstream reviewer persona verbatim, with `bash` added to its tools and three rule changes: it gathers its own `git`/test evidence instead of asking the parent for it, and reports a gap under "Could not verify" rather than blocking on a supervisor reply. `doctor` reads ✗ when the file is absent or its body's first line is not the nana marker comment |
+ | knowledge index | `~/.pi/agent/nana-knowledge/index.db` (under `--pi-home` / `--home` when given) — **not** under an ambient `PI_CODING_AGENT_DIR` | built when absent (`nana-knowledge build` refreshes it). The knowledge runtime reads `NANA_KNOWLEDGE_HOME` or `~/.pi/agent/nana-knowledge` and never `PI_CODING_AGENT_DIR`, so following that variable here built an index nothing read; moving knowledge storage needs a deliberate cross-runtime contract, which this installer does not make on its own |
+ | `pi-review` | `~/.local/bin/pi-review` | symlink to `packages/nana-pack/bin/pi-review.mjs` (`pi install` does no bin linking) |
+diff --git a/packages/nana-setup/lib/doctor.mjs b/packages/nana-setup/lib/doctor.mjs
+index e89fe35b..cc3ba228 100644
+--- a/packages/nana-setup/lib/doctor.mjs
++++ b/packages/nana-setup/lib/doctor.mjs
+@@ -249,8 +249,10 @@ export function diagnose(layout, opts = {}) {
+ 	// `nana-setup install` only creates a file that does not exist yet — seedFile() never
+ 	// rewrites one that is already there, however broken — so a present-but-invalid file is
+ 	// told to repair itself by hand, never to run install.
++	// astra r2 MUST 1a: name the config's own path AND the literal required values, not just
++	// "the required values" — a reader should never have to open the seed to learn them.
+ 	const subCfgRepairHint = (why) =>
+-		`${why} — repair ${layout.subagentConfig} by hand: fix its JSON and set asyncByDefault, forceTopLevelAsync and maxSubagentDepth to the required values, keeping any other settings you have there (\`nana-setup install\` will not touch this file)`;
++		`${why} — repair ${layout.subagentConfig} by hand: set forceTopLevelAsync: true and maxSubagentDepth: 1 (asyncByDefault stays true unless you deliberately want it off), keeping any other settings you have there (\`nana-setup install\` will not touch this file)`;
+ 	let subCfgRaw;
+ 	let subCfgReadErr;
+ 	try {
+@@ -351,16 +353,29 @@ export function diagnose(layout, opts = {}) {
+ 			add(FAIL, "pi mcp.json", `${layout.mcpConfig}'s mcpServers must be an object, not ${kindOf(mcpCfg.mcpServers)}`);
+ 		} else {
+ 			const servers = mcpCfg.mcpServers ?? {};
+-			const codemodeDefault = mcpCfg.autoEnableCodemode !== false;
+-			const unexposed = Object.keys(servers).filter((name) => isPlainObject(servers[name]) && servers[name].exposure === undefined);
+-			if (codemodeDefault && unexposed.length) {
++			// Checked BEFORE exposure (astra r2 SHOULD 3): pi's own validateMcpServerConfig
++			// rejects a non-object server entry outright ("server \"<name>\" must be an
++			// object") — reporting it ✓ merely because it has no exposure problem would be
++			// misleading next to the shape diagnostics above.
++			const invalidServers = Object.keys(servers).filter((name) => !isPlainObject(servers[name]));
++			if (invalidServers.length) {
+ 				add(
+-					WARN,
++					FAIL,
+ 					"pi mcp.json",
+-					`server${unexposed.length === 1 ? "" : "s"} ${unexposed.join(", ")} ${unexposed.length === 1 ? "has" : "have"} no \`exposure\` key while top-level \`autoEnableCodemode\` is not false — codemode will auto-enable on connect; set "exposure" on the server or "autoEnableCodemode": false beside mcpServers`,
++					`server${invalidServers.length === 1 ? "" : "s"} ${invalidServers.join(", ")} must be an object (pi itself rejects a non-object server config) in ${layout.mcpConfig}`,
+ 				);
+ 			} else {
+-				add(OK, "pi mcp.json", layout.mcpConfig);
++				const codemodeDefault = mcpCfg.autoEnableCodemode !== false;
++				const unexposed = Object.keys(servers).filter((name) => servers[name].exposure === undefined);
++				if (codemodeDefault && unexposed.length) {
++					add(
++						WARN,
++						"pi mcp.json",
++						`server${unexposed.length === 1 ? "" : "s"} ${unexposed.join(", ")} ${unexposed.length === 1 ? "has" : "have"} no \`exposure\` key while top-level \`autoEnableCodemode\` is not false — codemode will auto-enable on connect; set "exposure" on the server or "autoEnableCodemode": false beside mcpServers`,
++					);
++				} else {
++					add(OK, "pi mcp.json", layout.mcpConfig);
++				}
+ 			}
+ 		}
+ 	}
+diff --git a/packages/nana-setup/tests/doctor-detail.test.mjs b/packages/nana-setup/tests/doctor-detail.test.mjs
+index 91ba489a..2c9e9045 100644
+--- a/packages/nana-setup/tests/doctor-detail.test.mjs
++++ b/packages/nana-setup/tests/doctor-detail.test.mjs
+@@ -157,38 +157,44 @@ try {
+ 		// req: R-362
+ 		check("subagent config: missing file reads ✗ naming nana-setup install as the fix", namesTheFix, JSON.stringify(c));
+ 	}
+-	// astra r1 MUST 1: a PRESENT-but-invalid file must never be told "run nana-setup install" —
+-	// seedFile() never rewrites a file that already exists, so that remedy cannot fix it. Every
+-	// present-but-invalid case below is pinned on BOTH halves: it names the file/problem, and it
+-	// does NOT recommend install.
+-	{
+-		const { c } = subagentCheck("{ not json");
+-		const repairsByHand = c?.status === "fail" && /not valid JSON/.test(c.detail) && c.detail.includes("repair") && c.detail.includes("by hand") && !c.detail.includes("run `nana-setup install`");
+-		// req: R-366
+-		check("subagent config: unparseable reads ✗ naming the file, instructing a manual repair, never install", repairsByHand, JSON.stringify(c));
+-	}
+-	for (const [label, bad] of [["null", "null"], ["an array", "[]"], ["a number", "42"], ["a string", '"x"']]) {
+-		const { c } = subagentCheck(bad);
+-		const repairsByHand = c?.status === "fail" && /must hold a JSON object/.test(c.detail) && c.detail.includes("repair") && !c.detail.includes("run `nana-setup install`");
+-		// astra r1 MUST 2: JSON.parse succeeds for these; reading a key off the result must not throw.
++	// astra r1 MUST 1 / r2 MUST 1: a PRESENT-but-invalid file must never be told "run
++	// nana-setup install" — seedFile() never rewrites a file that already exists, so that
++	// remedy cannot fix it. Every present-but-invalid case below is pinned on all three halves
++	// (astra r2 MUST 1a): it names the file's own PATH, it prints the literal required values
++	// (not merely "the required values"), and it does NOT recommend install.
++	for (const [label, bad] of [
++		["unparseable", "{ not json"],
++		["null", "null"],
++		["an array", "[]"],
++		["a number", "42"],
++		["a string", '"x"'],
++	]) {
++		const { c, layout } = subagentCheck(bad);
++		const namesPath = c?.detail.includes(layout.subagentConfig);
++		const namesValues = c?.detail.includes("forceTopLevelAsync: true") && c.detail.includes("maxSubagentDepth: 1");
++		const neverInstall = !c?.detail.includes("run `nana-setup install`");
+ 		// req: R-366
+-		check(`subagent config: parses to ${label} reads ✗ naming a manual repair, never install (no crash)`, repairsByHand, JSON.stringify(c));
++		check(`subagent config: ${label} reads ✗ naming the path and the literal required values, never install (no crash)`, c?.status === "fail" && namesPath && namesValues && neverInstall, JSON.stringify(c));
+ 	}
+ 	{
+-		const { c } = subagentCheck(JSON.stringify({ asyncByDefault: true, forceTopLevelAsync: false, maxSubagentDepth: 1 }));
+-		const repairsByHand = c?.status === "fail" && /forceTopLevelAsync/.test(c.detail) && c.detail.includes("repair") && !c.detail.includes("run `nana-setup install`");
++		const { c, layout } = subagentCheck(JSON.stringify({ asyncByDefault: true, forceTopLevelAsync: false, maxSubagentDepth: 1 }));
++		const namesKeyAndValue = /forceTopLevelAsync/.test(c?.detail) && c.detail.includes("forceTopLevelAsync: true");
++		const neverInstall = !c?.detail.includes("run `nana-setup install`");
+ 		// req: R-367
+-		check("subagent config: forceTopLevelAsync false reads ✗ naming the key, never install", repairsByHand, JSON.stringify(c));
++		check("subagent config: forceTopLevelAsync false reads ✗ naming the key and its required value, never install", c?.status === "fail" && namesKeyAndValue && neverInstall && c.detail.includes(layout.subagentConfig), JSON.stringify(c));
+ 	}
+ 	{
+-		const { c, layout } = subagentCheck(JSON.stringify({ asyncByDefault: true, forceTopLevelAsync: true, maxSubagentDepth: 2 }));
+-		const repairsByHand = c?.status === "fail" && /maxSubagentDepth/.test(c.detail) && c.detail.includes("repair") && !c.detail.includes("run `nana-setup install`");
++		// astra r2 MUST 1b: snapshot the bytes we WROTE, not a disk re-read taken after any
++		// diagnose() call — subagentCheck() itself already ran diagnose() once to produce `c`,
++		// so a disk re-read here would miss a rewrite on that very first call.
++		const written = JSON.stringify({ asyncByDefault: true, forceTopLevelAsync: true, maxSubagentDepth: 2 });
++		const { c, layout } = subagentCheck(written);
++		const namesKeyAndValue = /maxSubagentDepth/.test(c?.detail) && c.detail.includes("maxSubagentDepth: 1");
++		const neverInstall = !c?.detail.includes("run `nana-setup install`");
+ 		// req: R-368
+-		check("subagent config: maxSubagentDepth 2 reads ✗ naming the key, never install", repairsByHand, JSON.stringify(c));
+-		const before = fs.readFileSync(layout.subagentConfig, "utf8");
+-		diagnose(layout, { projectDir: layout.base });
++		check("subagent config: maxSubagentDepth 2 reads ✗ naming the key and its required value, never install", c?.status === "fail" && namesKeyAndValue && neverInstall && c.detail.includes(layout.subagentConfig), JSON.stringify(c));
+ 		// req: R-369
+-		check("doctor leaves a wrong config.json byte-identical", fs.readFileSync(layout.subagentConfig, "utf8") === before);
++		check("doctor never rewrote the file, including on its very first diagnose() call", fs.readFileSync(layout.subagentConfig, "utf8") === written, fs.readFileSync(layout.subagentConfig, "utf8"));
+ 	}
+ 	{
+ 		const { c } = subagentCheck(JSON.stringify({ asyncByDefault: false, forceTopLevelAsync: true, maxSubagentDepth: 1 }));
+@@ -199,8 +205,10 @@ try {
+ 		check("subagent config: the seed's own shape reads ✓", c?.status === "ok", JSON.stringify(c));
+ 	}
+ 
+-	// pi mcp.json: the same shape defence (astra r1 MUST 2), checked here for the two spots the
+-	// existing R-365 tests below do not reach — a non-object top level and a non-object mcpServers.
++	// pi mcp.json: the same shape defence (astra r1 MUST 2), checked here for the spots the
++	// existing R-365 tests below do not reach — a non-object top level, a non-object mcpServers,
++	// and a non-object SERVER ENTRY (astra r2 SHOULD 3: pi's own validateMcpServerConfig rejects
++	// one outright, so doctor must fail it too, named, before it ever reaches the exposure check).
+ 	const mcpShapeCheck = (content) => {
+ 		const home = fs.mkdtempSync(path.join(os.tmpdir(), "nana-doctor-detail-"));
+ 		tmps.push(home);
+@@ -217,9 +225,10 @@ try {
+ 		const c = mcpShapeCheck(JSON.stringify({ mcpServers: "oops" }));
+ 		check("mcp.json: mcpServers as a string reads ✗, not a crash", c?.status === "fail" && /mcpServers must be an object/.test(c.detail), JSON.stringify(c));
+ 	}
+-	{
+-		const c = mcpShapeCheck(JSON.stringify({ mcpServers: { memory: "not an object", real: { command: "x" } } }));
+-		check("mcp.json: a non-object server entry is skipped, not a crash", c?.status === "warn" && /\breal\b/.test(c.detail) && !c.detail.includes("memory"), JSON.stringify(c));
++	for (const [label, bad] of [["null", null], ["an array", []], ["a number", 42], ["a string", "x"], ["false", false]]) {
++		const c = mcpShapeCheck(JSON.stringify({ mcpServers: { memory: bad, real: { command: "x", exposure: "direct" } } }));
++		// req: R-372
++		check(`mcp.json: server entry "memory" as ${label} reads ✗ naming the server, before the exposure check`, c?.status === "fail" && /\bmemory\b/.test(c.detail) && /must be an object/.test(c.detail), JSON.stringify(c));
+ 	}
+ 
+ 	// pi reviewer agent — doctor's absent/unmarked split (R-370, R-371). The install-side seeding
+@@ -253,6 +262,15 @@ try {
+ 		const c = reviewerCheck(`---\nname: reviewer\ndescription: x\n---\n\n${REVIEWER_MARKER}\n\nBody.\n`);
+ 		check("reviewer agent: marked reads ✓", c?.status === "ok", JSON.stringify(c));
+ 	}
++	{
++		// astra r2 MUST 1c: the marker present ANYWHERE in the body is not the same as it being
++		// the REQUIRED first body line — a doctor that merely scanned for the string instead of
++		// checking its position would wrongly pass this.
++		const c = reviewerCheck(`---\nname: reviewer\ndescription: x\n---\n\nSome other first line.\n\n${REVIEWER_MARKER}\n`);
++		const repairsByHand = c?.status === "fail" && /nana marker/.test(c.detail) && c.detail.includes("repair it by hand");
++		// req: R-371
++		check("reviewer agent: marker present but NOT on the first body line reads ✗", repairsByHand, JSON.stringify(c));
++	}
+ 
+ 	// pi-subagents version floor (R-364)
+ 	const subagentsVersionCheck = (version) => {
+@@ -303,6 +321,7 @@ try {
+ 	}
+ 	{
+ 		const ok2 = mcpCheck(JSON.stringify({ mcpServers: { memory: { command: "x" } }, autoEnableCodemode: false }));
++		// req: R-365
+ 		check("mcp.json: autoEnableCodemode false reads ✓ even without exposure", ok2?.status === "ok", JSON.stringify(ok2));
+ 	}
+ 	{

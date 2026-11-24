@@ -1,0 +1,525 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 002387f7..f25f1d53 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -1252,7 +1252,7 @@ Read by: A-059 · code: packages/nana-pack/lib/main-ci.mjs
+ Artifact: A-082 · land records · clone store: <git common dir>/nana/land-records.jsonl · land: packages/nana-pack/lib/land-records.mjs
+ Reads: A-007 · packages/nana-pack/bin/review-round.mjs, packages/nana-pack/bin/nana-land.mjs
+ Reads: A-021 · packages/nana-pack/lib/release-status.mjs
+-Reads: A-034 · packages/nana-pack/lib/ci-records.mjs, packages/nana-pack/lib/land-ci-records.mjs
++Reads: A-034 · packages/nana-pack/lib/ci-records.mjs
+ Reads: A-022 · packages/nana-pack/bin/nana-land.mjs, packages/nana-pack/lib/land-ci.mjs
+ 
+ | ID | Requirement | Status | Evidence |
+@@ -1362,12 +1362,12 @@ Reads: A-022 · packages/nana-pack/bin/nana-land.mjs, packages/nana-pack/lib/lan
+ | R-3432 | IF the captured-main-to-tip diff names `.github/workflows/` or `scripts/test.mjs`, THEN nana-land shall run the local suite on the fast-forward path with reason `the lane changes the CI workflow or test runner`, but not for other scripts; a source tip not containing main refuses under R-3963. | implemented | `packages/nana-pack/tests/land-ci-suite.test.mjs::R-3432: changed workflow or runner forces local coverage, but other scripts do not`; FEAT-008. |
+ | R-3434 | IF CI applies but cannot be read, has no run, or has an unfinished or unsuccessful newest run, THEN nana-land shall refuse before any suite, retrying a nonzero run-list exit once but never a timeout or spawn error. | implemented | `packages/nana-pack/tests/land-ci-suite.test.mjs::R-3434: unreadable, absent, unfinished and unsuccessful CI refuse before any suite`; FEAT-008. The retry-once clause is no longer pinned to a literal value. |
+ | R-3435 | WHEN a land reaches its suite decision, its end record shall name ci or local and the local reason, with no-CI lands local and skipped, every reader showing suite ci for CI lands, zero local suite minutes in their lane totals, and old records rendering unchanged. | implemented | `packages/nana-pack/tests/land-ci-suite.test.mjs::R-3435: land readers distinguish CI, local and legacy suite times without changing old lines`; FEAT-008. |
+-| R-2750 | WHEN CI applies to a land and the land's post-merge containment check and release-status read have finished, nana-land shall read the source tip's CI suite records through the CI-record reader, after the review-ledger lock is released, with every gh call in the land's colour-safe gh environment and naming github.com as its host, and print each line the reader returns in its success output. | implemented | `packages/nana-pack/tests/land-ci-records.test.mjs::R-2750: after the merge, its containment check and outside the ledger lock, the land reads the tip's CI records from github.com in its gh environment and prints the reader's lines` |
+-| R-2751 | WHEN nana-land reads a CI suite record, it shall store that record, with the source tip, run id, attempt, leg, event and artifact creation time added, in the `CI_STORE_SUBPATH` store under the clone's git common directory, under a name that one artifact always maps to, and never in the local suite-record store. | implemented | `packages/nana-pack/tests/land-ci-records.test.mjs::R-2751: each CI record read at a land is kept once in the clone's ci-runs store with its tip, run, attempt, leg, event and time, never among local suite records` |
+-| R-2752 | WHEN nana-land stores a CI suite record, the CI record store shall keep only the newest `CI_RECORDS_KEEP` records by artifact creation time. | implemented | `packages/nana-pack/tests/land-ci-records.test.mjs::R-2752: the ci-runs store keeps only the newest CI_RECORDS_KEEP records` |
+-| R-2754 | IF a CI suite record that nana-land reads lists a non-SKIP file whose seconds reach `CI_SLOW_SHARE` of that record's per-file time limit, THEN nana-land shall print one land note naming the file, its seconds, the record's platform, leg, run id and attempt, and its share of the limit, at most `SLOWEST_LIST_MAX` notes per record, slowest first. | implemented | `packages/nana-pack/tests/land-ci-records.test.mjs::R-2754: a land notes each CI file at or above its share of the record's own per-file limit, slowest first and capped` |
+-| R-2755 | IF the CI-record reader reads no record, storing a record fails, the read stops at its budget, or the step throws or returns a malformed result, THEN nana-land shall print exactly one land note starting `CI records` naming the cause and still report the land with exit 0. | implemented | `packages/nana-pack/tests/land-ci-records.test.mjs::R-2755: a CI-record failure after the merge is one land note and the land still succeeds` |
+-| R-2756 | WHILE nana-land reads a landed tip's CI records, it shall start no gh call once less than 1 ms of `CI_RECORDS_BUDGET_MS` remains since the read's first gh call, and give each call it starts a whole-millisecond time limit of at least 1 and at most the smaller of `CI_READ_TIMEOUT_MS` and the budget's remainder. | implemented | `packages/nana-pack/tests/land-ci-records.test.mjs::R-2756: the CI-record read starts no gh call past its budget and gives each call a whole-millisecond limit within the time left` |
++| R-2750 | — | retired | Removed the post-merge CI-record read and output (was abc270ab). |
++| R-2751 | — | retired | Removed post-merge CI-record storage; main flake records stay (was abc270ab). |
++| R-2752 | — | retired | Removed post-merge CI-record retention; main flake retention stays (was abc270ab). |
++| R-2754 | — | retired | Removed advisory slow-CI-file notes (was abc270ab). |
++| R-2755 | — | retired | Removed post-merge CI-record failure notes (was abc270ab). |
++| R-2756 | WHILE nana-land reads pre-merge CI suite proof, it shall start no gh call once less than 1 ms of `CI_RECORDS_BUDGET_MS` remains since the read's first gh call, and give each call it starts a whole-millisecond time limit of at least 1 and at most the smaller of `CI_READ_TIMEOUT_MS` and the budget's remainder. | implemented | `packages/nana-pack/tests/land-ci-suite.test.mjs::R-2756: the pre-merge CI reader clamps each gh call to whole milliseconds within its remaining budget`; `packages/nana-pack/tests/land-ci-suite.test.mjs::R-3431: unproven full-suite CI falls back once, while a carried rerun leg qualifies` |
+ | R-2810 | WHEN nana-land merge runs with a main checkout inside a git repository, it shall append, once it has found the main checkout's git common directory and before it compares the two checkouts' repositories, one start record to `LAND_RECORDS_SUBPATH` under that directory holding a new attempt id, the start time, the lane named by the source tree's `feat/<lane>` branch or null, and the source HEAD's full commit id or null. | implemented | `packages/nana-pack/tests/land-records.test.mjs::R-2810: a land attempt appends one start record under the main clone's git common folder before it compares the checkouts` |
+ | R-2811 | WHEN a land attempt that wrote a start record ends, nana-land shall append one end record carrying its attempt id, the end time, the duration in milliseconds, the outcome `landed` or `refused`, for a refusal its stage and its first line without the `refused: ` prefix, the CI state and the suite's milliseconds, null when the suite did not run. | implemented | `packages/nana-pack/tests/land-records.test.mjs::R-2811: each way a land ends appends one end record naming its start, with a null suite time when the suite never ran` |
+ | R-2812 | WHEN CI passed for a land attempt, its end record shall carry a CI wait equal to the largest last-update time minus creation time among the judged runs in milliseconds, or null when any judged run's creation or last-update time is missing, unreadable or gives a negative span, with the land's CI verdict and lines unchanged. | implemented | `packages/nana-pack/tests/land-records.test.mjs::R-2812: a run without times still lands with a null wait`; the longest-span clause is unpinned. |
+@@ -2780,7 +2780,7 @@ Made by: R-2547 · suite: scripts/test-locked.mjs, scripts/test.mjs, packages/na
+ Made by: R-2547 · manual: npm run test:locked records a hand full run; only fallback lands record a local run, never CI lands
+ Read by: R-2547 · code: scripts/test-locked.mjs, packages/nana-pack/lib/suite-records.mjs, scripts/product-report.mjs
+ Made by: R-2632 · CI: .github/workflows/ci.yml, scripts/test.mjs · A-034
+-Read by: R-2632 · code: packages/nana-pack/bin/nana-land.mjs, packages/nana-pack/lib/land-ci-records.mjs
++Read by: R-2632 · code: packages/nana-pack/bin/nana-land.mjs
+ 
+ ## FEAT-028 · Maintain requirement identity and trace links
+ Purpose: Keep stable requirement records and syntactic test links, while making the checker's limited guarantees explicit.
+@@ -3229,7 +3229,7 @@ Reads: A-009 · packages/nana-pack/lib/suite-records.mjs
+ | R-1270 | WHILE `NANA_COVERAGE_DIR` is unset, the test runner shall print no knob line, write no per-file coverage record or completion file, and pass each test file the caller's `NODE_V8_COVERAGE` and `NODE_OPTIONS` unchanged. | implemented | `packages/nana-pack/tests/test-runner.test.mjs::R-1270: with the coverage knob unset, the runner prints no knob line, writes no record or completion file, and passes the caller's NODE_V8_COVERAGE and NODE_OPTIONS unchanged, absent or set` |
+ | R-2546 | WHILE `NANA_SUITE_RECORD_FILE` names a file, WHEN every collected file has run, the test runner shall write one run record there with each file's path, label, seconds and failure cause, each failure that names no file, the exit code, wall seconds, job count, platform and whether the coverage knob was set. | implemented | `packages/nana-pack/tests/test-runner.test.mjs::R-2546: with the record knob set, the runner writes one run record with every file's label, seconds and cause, each unnamed failure, the exit code, wall seconds, job count, platform and coverage` |
+ | R-3433 | WHEN the runner writes a whole-run record, it shall include filters as the path-substring array it used, empty for an unfiltered run. | implemented | `packages/nana-pack/tests/test-runner.test.mjs::R-3433: whole-run records carry the actual path filters, empty for an unfiltered run`; FEAT-008. |
+-| R-2753 | WHILE `NANA_SUITE_RECORD_FILE` names a file, the test runner's run record shall carry the default per-file time limit, in milliseconds, that the runner applied. | implemented | `packages/nana-pack/tests/test-runner.test.mjs::R-2753: the run record names the default per-file time limit the runner applied` |
++| R-2753 | — | retired | Removed the per-file limit field with its sole slow-CI-note reader (was abc270ab). |
+ | R-2547 | WHEN an unfiltered locked run ends without a stop signal, the locked suite shall store its run record with HEAD, HEAD's merge base with `refs/heads/main`, the `git status --porcelain` entry count, the trigger, the final exit code and any land tip as one new file under the git common directory's `nana/suite-runs/`, keeping only the newest `SUITE_RECORDS_KEEP`. | implemented | `packages/nana-pack/tests/suite-records.test.mjs::R-2547: an unfiltered locked run stores one record naming HEAD, the main merge base, the dirty count, the trigger, the final exit code and the land tip under the git common directory, and keeps only the newest records` |
+ | R-2548 | IF a locked run has path filters or only flags without complete pack selection, `--jobs=2` included, or ends on SIGINT, SIGTERM or SIGHUP, THEN the locked suite shall skip storing records for filtered or stopped runs, set no record knob for filtered runs, and, if stopped during a land's per-file plain rerun, start no later file and return the signal's exit code. | implemented | `packages/nana-pack/tests/suite-records.test.mjs::R-2548: filtered and stopped locked runs store no record` |
+ | R-2549 | WHEN the locked suite stores a run record, its first record line shall name the clean stored record nearest the run's main merge base among the merge base and its ancestors, preferring a land record and then the newest at equal distance, with its tip, age in whole hours, coverage flag and both runs' wall seconds, or say that no baseline exists and what records one. | implemented | `packages/nana-pack/tests/suite-records.test.mjs::R-2549: a locked run names the nearest clean baseline record, land first, or says none exists and what records one` |
+diff --git a/docs/known-bugs/FEAT-008.md b/docs/known-bugs/FEAT-008.md
+index e31f76ff..80202938 100644
+--- a/docs/known-bugs/FEAT-008.md
++++ b/docs/known-bugs/FEAT-008.md
+@@ -31,27 +31,9 @@
+ - Land reads CI (land-reads-ci, final and land reviews): an https origin with a trailing slash (`https://github.com/o/r/`) fails the strict pattern, so the land skips CI with its note.
+ - Land reads CI (land-reads-ci, land review): the re-run remedy names `--repo owner/repo` without the host, so with GH_HOST set elsewhere gh targets that host; `--repo github.com/owner/repo` would fix it.
+ - Land reads CI (land-reads-ci, final review): the `.yaml` workflow extension branch has no test.
+-- CI records at land (land-ci-timings, plan): a land keeps only the tip's runs that exist at land time, normally its pull-request run. The push run on main after the land is never kept.
+-- CI records at land (land-ci-timings, plan): retention is by count. 4,000 records last about 100 days at the measured mean rate, and about 23 days at the 10-19 and 10-20 burst rate.
+-- CI records at land (land-ci-timings, independent check): records average 20.3 KB, so a full store comes to about 81 MB in the clone's git folder. A normal land keeps about 3 records, which likely stretches retention (inferred).
+-- CI records at land (land-ci-timings, plan): one record is one hosted-runner sample under four jobs. A slow-file note can fire on a slow runner and not on a fast one.
+-- CI records at land (land-ci-timings, plan): a record without a per-file limit is not judged and prints no note. Only records made before this lane lack it.
+-- CI records at land (land-ci-timings, plan): the slow-file note is advice: nothing refuses, edits or files a bug. The seat counts it as a code reader by R-2547's precedent (inferred).
+-- CI records at land (land-ci-timings, plan): the read adds about 3 to 9 seconds after the merge, 7.0 seconds in a real land. It adds at most the 60-second budget plus one cleanup.
+-- CI records at land (land-ci-timings, plan): no code reads the ci-runs store's history yet. Listing the store as its own deliverable is a later lane.
+-- CI records at land (land-ci-timings, plan): a scaffolded GitHub project whose workflow uploads no record gets one `CI records not read` note on every land.
+-- CI records at land (land-ci-timings, plan): the local runner's 300-second limit is not judged at the land.
+-- CI records at land (land-ci-timings, plan): a partial download failure prints the reader's lines and no note. When every download fails, the note says only that no record was readable.
+-- CI records at land (land-ci-timings, independent check): a timed-out gh call still reads "gh could not start" in the note. The note leaves the budget unnamed when the stopped call was the read's last.
+-- CI records at land (land-ci-timings, independent check): the step's local git calls have no time limit, like nana-land's other git calls.
+ - CI records at land (land-ci-timings, plan): ci-records.mjs keeps its own copy of the number formatter.
+-- CI records at land (land-ci-timings, plan): on Windows, a rename over an open record file becomes one `not kept` note.
+-- CI records at land (land-ci-timings, final review): a Windows EBUSY during the prune throws after the store writes the new record. The note then says "not kept" for a record the store kept; no data is lost.
+-- CI records at land (land-ci-timings, final review): a leftover temporary file with an artifact's exact name makes its write fail. Each later land then prints one "not kept" note for that artifact.
+-- CI records at land (land-ci-timings, land review): the default gh runner's check uses a zero limit, not the fractional limit the plan named. The code refuses a fractional limit today, but no test pins it.
+ - Land records (land-records, plan): the land writes no record for a refusal in the argument parser or a `--main` outside any repository. A bad `--reviewed` value gets a preflight record.
+ - Land records (land-records, plan): `no end` cannot tell an interrupted land from a running one.
+-- Land records (land-records, plan): a land stopped during its CI-records read has merged but reads `no end`.
+ - Land records (land-records, plan): the CI wait exists only when CI passed. A re-run adds the gap before someone asked for it.
+ - Land records (land-records, plan): a merge-stage refusal may follow a completed fast-forward.
+ - Land records (land-records, plan): records are per clone and start after this lane. Main's land tool landed this lane, so its own land wrote none.
+diff --git a/docs/known-bugs/FEAT-031.md b/docs/known-bugs/FEAT-031.md
+index 8ea83f80..3079991b 100644
+--- a/docs/known-bugs/FEAT-031.md
++++ b/docs/known-bugs/FEAT-031.md
+@@ -101,14 +101,12 @@
+ - Suite records (audit re-check, 2026-10-22): no session-start reader shows the last suite record's result.
+ - CI records (ci-timing-records, plan): a pull_request run tests GitHub's merge of the head into main at run time; the record names the event, not the merged tree.
+ - CI records (ci-timing-records, plan): runs before this lane have no record; their per-file seconds stay only in logs that expire after 90 days.
+-- CI records (ci-timing-records, plan; land-ci-timings): GitHub's copy expires after 90 days. The landing clone keeps its own copy, up to the newest 4,000 records.
+ - CI records (ci-timing-records, plan): CI seconds are hosted-runner seconds under four files at once; one record is one sample.
+ - CI records (ci-timing-records, plan): an upload failure leaves that leg without a record; the reader names the leg.
+ - CI records (ci-timing-records, plan): a runner crash before its record write leaves no record; the reader names the leg with its job conclusion.
+ - CI records (ci-timing-records, plan): at most 100 runs per commit and 100 artifacts or jobs per run are read, with no paging.
+ - CI records (ci-timing-records, plan): ci-records needs gh, signed in; its tests use a fake gh on every system, and a real gh has run only on macOS.
+ - CI records (ci-timing-records, seat demo): artifacts' creation times and the cross-attempt artifact listing were measured once, on run 39901143352: after a Linux-leg re-run both Linux records printed and no copied leg was called missing.
+-- CI records (ci-timing-records, plan; land-ci-timings): CI records go to their own ci-runs store, never to the local store or the runtime map.
+ - CI records (ci-timing-records, seat): the test reads the fixture repository from the remote named `origin` by a literal, not the config's remote name.
+ - CI records (ci-timing-records, final review): when gh hits its time limit, the line reads "gh could not start", though gh started and timed out; the leg or run is still named and the command still exits 1.
+ - CI records (ci-timing-records, final review): when a run's artifact listing fails, that run gets one line and its legs get none, as the plan asks.
+diff --git a/packages/nana-pack/README.md b/packages/nana-pack/README.md
+index 43744c1c..d4d657f7 100644
+--- a/packages/nana-pack/README.md
++++ b/packages/nana-pack/README.md
+@@ -284,7 +284,7 @@ Push-run records use the same proof rules as PR records. Merge main in the lane,
+ Nana-pi generates its map and requirements outline instead of tracking them: `npm run map` writes an optional ignored local `docs/code-map.md`, and `npm run req:tree` writes an optional ignored local `docs/requirements-tree.md`.
+ `npm run map:check` validates the current graph and launch reasons; `node scripts/requirements-tree.mjs --check` validates the ledger and renders its outline. Neither check reads a local output. `npm run map:search -- "<need>"` renders a current map in memory.
+ 
+-`nana-land merge --tree <integration-worktree> --main <main-checkout> --suite "<command>" --reviewed <sha>=<item> [--reviewed <sha>=<item> ...] [--fixes-red <run-id>]` accepts only those options; no option bypasses review. Keep a clean source tree and a clean tracked state in the checkout on `main`; both checkouts must share one Git repository. Every lane-authored commit the merge adds must be covered by a named reviewed revision, and each named revision needs a verified `LAND` review at version 2 for its canonical item and SHA. Any verified non-LAND verdict for a named commit or snapshot refuses the merge, even under another item; an in-flight review also refuses. Where `origin` is on github.com and the tip tracks a workflow under `.github/workflows`, the helper refuses until the newest CI run of each workflow for the tip has passed at its latest attempt. It refuses before the suite when `gh` cannot read the runs, a run is absent or unfinished, or a newest run did not succeed. With no run, it diagnoses the origin-matched upstream PR state. It stays a one-read lane-CI gate, with no polling or gh write. For a capacity-cancelled run it points to `nana-ci-wait --tip <tip>` (`bin/nana-ci-wait.mjs`), the separate bounded waiter; use `--branch <remote-head>` when the source has no origin upstream, and optionally `--repo <owner/repo>` matching origin. The waiter targets github.com and origin explicitly, checks the PR head and mergeability, then polls for up to two hours. It re-runs failed jobs at most twice per workflow only with complete attempt-matched cancellation evidence, waiting for each attempt to advance. Before each rerun it rereads the PR head; a superseded tip exits 1 naming both SHAs without a write. Red runs name each failed job and the test files on its job-log `FAIL` lines. Skipped and neutral jobs are harmless; the tip's `.github/workflows/ci.yml` Linux suite failure is advisory only under its declared continue-on-error rule and a cancelled run. Blocking failures, timeouts and incomplete job evidence never authorize a re-run. A manual cancellation also matches this rule. The command needs Node.js, Git and an authenticated GitHub CLI, like the land tool; its tests inject Node fake gh commands. A successful land prints one `ci:` line per workflow; elsewhere one land note says why CI was not read. After a CI-checked merge, it reads the tip's CI suite records, keeps them in the clone's ci-runs store, and prints the reader's lines. It notes each non-skipped file at or above half its record's per-file limit. The records read stops after its total budget; a read or store failure becomes one land note and never refuses the completed land. The helper retries a nonzero run-list exit once, never a timeout or spawn error. Passing CI stands in for the local suite only when every highest-attempt same-platform leg record from a judged run has an empty `filters` array, final files and exit 0. A pack record must also name complete land and module packs, its module selection and its changed collected nonmanual tests with selection reasons. Shards must agree on that selection, and their union must contain every selected module file and changed test. Ordinary substring-filtered records and pack records missing land or module proof never qualify. On the fast-forward path, missing or old records and failed or over-budget reads require the local suite. A lane changing a workflow or the canonical test runner also requires it, even with passing CI. The helper prints one `suite:` line naming CI's run, attempt and platform, or local with its reason. End records carry `suite` and `suiteWhy`; CI lands have null `suiteMs`, and record readers show `suite ci`. Otherwise the helper runs the suite in the source tree with `NANA_LAND_TIP` set to the source tip's full SHA. Off Windows, the locked suite measures the runtime map; on Windows, it runs once without measuring and prints a land note. After a passing local suite it also writes the product report for the tip and prints a land note naming the page. CI lands refresh neither the runtime map, the land report nor local suite records; hand runs and fallback lands refresh them. Lines the suite prints with the `[nana-land]` land-note prefix appear in success output too. Immediately before merging it rechecks both checkouts, the verdicts, live reservations and main's captured HEAD under the ledger lock. Kept review text is not a land prerequisite and produces no land notes. It performs one `git merge --ff-only`, verifies containment, and requires the main ref equal to the tip with clean tracked state before success. Do not operate the main checkout during a land: a branch switch in the instant between the final check and merge is not defended, but a detected switch prevents success and the helper refuses afterwards without success records. Git refuses an untracked collision with a landed path. The helper never pushes or writes HANDOFF/session archive text. A legacy version-1 LAND does not authorize a land; every pre-change revision needs a fresh review. On success the helper prints the push command and release status. An attempt that reaches land recording writes a start and, when ended, an end record; an interrupted attempt may leave only its start, while argument refusals and a `--main` outside any repository write nothing, and each ended attempt ends with one `[nana-land] land record:` line. After a successful merge it prints the shared local `releaseStatus` result, which exports `selectReleaseTag` and `countTemplateCommits`, reports main against origin/main as of the last fetch, never fetches, and never runs `git tag` because its named form creates a tag.
++`nana-land merge --tree <integration-worktree> --main <main-checkout> --suite "<command>" --reviewed <sha>=<item> [--reviewed <sha>=<item> ...] [--fixes-red <run-id>]` accepts only those options; no option bypasses review. Keep a clean source tree and a clean tracked state in the checkout on `main`; both checkouts must share one Git repository. Every lane-authored commit the merge adds must be covered by a named reviewed revision, and each named revision needs a verified `LAND` review at version 2 for its canonical item and SHA. Any verified non-LAND verdict for a named commit or snapshot refuses the merge, even under another item; an in-flight review also refuses. Where `origin` is on github.com and the tip tracks a workflow under `.github/workflows`, the helper refuses until the newest CI run of each workflow for the tip has passed at its latest attempt. It refuses before the suite when `gh` cannot read the runs, a run is absent or unfinished, or a newest run did not succeed. With no run, it diagnoses the origin-matched upstream PR state. It stays a one-read lane-CI gate, with no polling or gh write. For a capacity-cancelled run it points to `nana-ci-wait --tip <tip>` (`bin/nana-ci-wait.mjs`), the separate bounded waiter; use `--branch <remote-head>` when the source has no origin upstream, and optionally `--repo <owner/repo>` matching origin. The waiter targets github.com and origin explicitly, checks the PR head and mergeability, then polls for up to two hours. It re-runs failed jobs at most twice per workflow only with complete attempt-matched cancellation evidence, waiting for each attempt to advance. Before each rerun it rereads the PR head; a superseded tip exits 1 naming both SHAs without a write. Red runs name each failed job and the test files on its job-log `FAIL` lines. Skipped and neutral jobs are harmless; the tip's `.github/workflows/ci.yml` Linux suite failure is advisory only under its declared continue-on-error rule and a cancelled run. Blocking failures, timeouts and incomplete job evidence never authorize a re-run. A manual cancellation also matches this rule. The command needs Node.js, Git and an authenticated GitHub CLI, like the land tool; its tests inject Node fake gh commands. A successful land prints one `ci:` line per workflow; elsewhere one land note says why CI was not read. The helper retries a nonzero run-list exit once, never a timeout or spawn error. Passing CI stands in for the local suite only when every highest-attempt same-platform leg record from a judged run has an empty `filters` array, final files and exit 0. A pack record must also name complete land and module packs, its module selection and its changed collected nonmanual tests with selection reasons. Shards must agree on that selection, and their union must contain every selected module file and changed test. Ordinary substring-filtered records and pack records missing land or module proof never qualify. On the fast-forward path, missing or old records and failed or over-budget reads require the local suite. A lane changing a workflow or the canonical test runner also requires it, even with passing CI. The helper prints one `suite:` line naming CI's run, attempt and platform, or local with its reason. End records carry `suite` and `suiteWhy`; CI lands have null `suiteMs`, and record readers show `suite ci`. Otherwise the helper runs the suite in the source tree with `NANA_LAND_TIP` set to the source tip's full SHA. Off Windows, the locked suite measures the runtime map; on Windows, it runs once without measuring and prints a land note. After a passing local suite it also writes the product report for the tip and prints a land note naming the page. CI lands refresh neither the runtime map, the land report nor local suite records; hand runs and fallback lands refresh them. Lines the suite prints with the `[nana-land]` land-note prefix appear in success output too. Immediately before merging it rechecks both checkouts, the verdicts, live reservations and main's captured HEAD under the ledger lock. Kept review text is not a land prerequisite and produces no land notes. It performs one `git merge --ff-only`, verifies containment, and requires the main ref equal to the tip with clean tracked state before success. Do not operate the main checkout during a land: a branch switch in the instant between the final check and merge is not defended, but a detected switch prevents success and the helper refuses afterwards without success records. Git refuses an untracked collision with a landed path. The helper never pushes or writes HANDOFF/session archive text. A legacy version-1 LAND does not authorize a land; every pre-change revision needs a fresh review. On success the helper prints the push command and release status. An attempt that reaches land recording writes a start and, when ended, an end record; an interrupted attempt may leave only its start, while argument refusals and a `--main` outside any repository write nothing, and each ended attempt ends with one `[nana-land] land record:` line. After a successful merge it prints the shared local `releaseStatus` result, which exports `selectReleaseTag` and `countTemplateCommits`, reports main against origin/main as of the last fetch, never fetches, and never runs `git tag` because its named form creates a tag.
+ 
+ In nana-pi, lanes land without waiting for Windows; Windows runs on main after each land, and a red main blocks further lands. The fix lands through `nana-land` with `--fixes-red <run-id>`. The option must name the newest completed red push run for captured main, with readable jobs and records; green or unfinished runs refuse. The helper rechecks that run and attempt immediately before the fast-forward, including premerged lane tips. A successful land records its `fixesRed` run ID; every other gate remains unchanged. The toolkit manifest selects this policy; other projects keep their existing workflow contract. The lane requires the macOS suite and both macOS install checks; Windows seats also use that macOS suite proof instead of waiting for a Windows lane run. Before landing, the helper reads the newest main push run and requires it to match captured main, with every macOS and Windows suite and install-check leg successful. Missing runs or required jobs refuse; Linux remains advisory for lands. Main's report and the land gate share required-job validation and shard completeness checks.
+ 
+diff --git a/packages/nana-pack/bin/nana-land.mjs b/packages/nana-pack/bin/nana-land.mjs
+index baa7ea42..6ffadf34 100755
+--- a/packages/nana-pack/bin/nana-land.mjs
++++ b/packages/nana-pack/bin/nana-land.mjs
+@@ -3,8 +3,8 @@
+  * @module packages/nana-pack/bin/nana-land.mjs
+  * @purpose Fast-forward reviewed tips and covered lane merges containing main, and safely remove contained lane worktrees.
+  * @inputs Merge or cleanup arguments, review storage, and injectable git, command, gh, clock, lock, release-status, and CI-record readers.
+- * @outputs Named helpers and command results naming reviews, CI runs, retained records, slow files, release status, and the land-record attempt.
+- * @effects process (runs git, gh, and a suite command), network (through gh), disk (git merge, land/CI record storage, and worktree cleanup).
++ * @outputs Named helpers and command results naming reviews, CI runs, release status, and the land-record attempt.
++ * @effects process (runs git, gh, and a suite command), network (through gh), disk (git merge, land-record storage, and worktree cleanup).
+  * @errors Invalid arguments, missing review evidence, failed preconditions, unreadable or red CI, suite failures, and git failures return a named refusal.
+  */
+ import { spawnSync } from "node:child_process";
+@@ -18,12 +18,11 @@ import { releaseStatus } from "../lib/release-status.mjs";
+ import { realPath } from "../lib/real-path.mjs";
+ import { changedSuitePaths, ciScope, ciSuiteLegs, githubRepoOf, judgeRuns, proveCiSuite, requiredCiJobs, toolkitCi } from "../lib/land-ci.mjs";
+ import { ciReadiness, ciTarget, ciRunJobs, classifyRun } from "../lib/ci-wait.mjs";
+-import { budgetedGh, keepLandCiRecords } from "../lib/land-ci-records.mjs";
+ import { readCiRecords } from "../lib/ci-records.mjs";
+ import { mainCi } from "../lib/main-ci.mjs";
+ import { CI_LANE_PLATFORM, CHILD_OUTPUT_MAX_BYTES, CI_HOST, CI_READ_TIMEOUT_MS, CI_RECORDS_BUDGET_MS, CI_RUN_LIST_RETRIES, SUITE_LINE_PREFIX, CI_REMOTE, CI_RUNS_PAGE_SIZE, CI_RUNS_PATH, CI_WORKFLOW_DIR, CI_ADVISORY_WORKFLOW, CI_DONE_STATUS, CI_PASS_CONCLUSION, TIP_DIGITS, LAND_NOTE_PREFIX, LAND_TIP_ENV } from "../lib/land-config.mjs";
+ import { CLEAN_MERGE_NAME_CAP, CLEAN_MERGE_GIT_CONFIG, CLEAN_MERGE_REMEDY, CLEAN_MERGE_REASONS } from "../lib/land-config.mjs";
+-import { CI_RECORDS_KEEP, CI_SLOW_SHARE } from "../lib/suite-records-config.mjs";
++import { numberText } from "../lib/suite-records.mjs";
+ import { appendLandRecord, landCiWaitMs, landRecordsPath, readLandLedger, renderLandLaneLine, renderLandRecordLine } from "../lib/land-records.mjs";
+ import { LAND_LEDGER_READ_MAX_BYTES, LAND_REASON_MAX_CHARS, LAND_RECORD_LINE_PREFIX, LAND_RECORD_SCHEMA } from "../lib/land-records-config.mjs";
+ import { errorText } from "../lib/record-ledger.mjs";
+@@ -31,6 +30,32 @@ import { ghDefault, ghEnvironment } from "../lib/gh-runner.mjs";
+ export { ghDefault, ghEnvironment } from "../lib/gh-runner.mjs";
+ 
+ import { LANE_NAME_PATTERN } from '../lib/land-config.mjs';
++const timeoutResult = (budgetMs) => ({
++	status: null,
++	signal: "SIGTERM",
++	stdout: "",
++	stderr: `CI-record read stopped at the ${numberText(budgetMs / 1000)} s budget`,
++	error: Object.assign(new Error(`CI-record read stopped at the ${numberText(budgetMs / 1000)} s budget`), { code: "ETIMEDOUT" }),
++	nanaTimeoutMs: budgetMs,
++});
++
++/** Share the CI read's total budget, including a last call that returns after it expires. */
++export function budgetedGh({ runGh, now = () => performance.now(), budgetMs = CI_RECORDS_BUDGET_MS }) {
++	let startedAt = null;
++	let stopped = false;
++	return {
++		runGh: (cwd, args, options = {}) => {
++			const moment = Number(now());
++			if (startedAt === null) startedAt = moment;
++			const remaining = budgetMs - (moment - startedAt);
++			if (!(remaining >= 1)) { stopped = true; return timeoutResult(budgetMs); }
++			const timeoutMs = Math.min(CI_READ_TIMEOUT_MS, Math.floor(remaining));
++			return runGh(cwd, args, { ...options, timeoutMs });
++		},
++		get budgetStopped() { return stopped || (startedAt !== null && !(Number(now()) - startedAt < budgetMs)); },
++	};
++}
++
+ const gitDefault = (cwd, args) => spawnSync("git", args, { cwd, encoding: "utf8", maxBuffer: CHILD_OUTPUT_MAX_BYTES });
+ const commandDefault = (command, cwd, { env = process.env } = {}) => spawnSync(command, { cwd, env, shell: true, encoding: "utf8", maxBuffer: CHILD_OUTPUT_MAX_BYTES });
+ const resultText = (r) => `${r.stdout ?? ""}${r.stderr ?? ""}`;
+@@ -121,7 +146,7 @@ function reviewedPairs(pairs) {
+ }
+ 
+ /** Run a fail-closed merge; process and state readers are injectable for controlled callers and tests. */
+-function runLandCore({ tree, main, suite, "fixes-red": fixesRed, reviewed = [], home = os.homedir(), runGit = gitDefault, runCommand = commandDefault, runGh = ghDefault({ timeoutMs: CI_READ_TIMEOUT_MS }), withReviewLedgerLock: lockReviews = withReviewLedgerLock, readReleaseStatus = releaseStatus, keepLandCiRecords: keepCiRecords = keepLandCiRecords, platform = process.platform, recordsNow = () => performance.now(), now = () => new Date(), lifecycle }) {
++function runLandCore({ tree, main, suite, "fixes-red": fixesRed, reviewed = [], home = os.homedir(), runGit = gitDefault, runCommand = commandDefault, runGh = ghDefault({ timeoutMs: CI_READ_TIMEOUT_MS }), withReviewLedgerLock: lockReviews = withReviewLedgerLock, readReleaseStatus = releaseStatus, platform = process.platform, recordsNow = () => performance.now(), now = () => new Date(), lifecycle }) {
+ 	try {
+ 		tree = path.resolve(tree); main = path.resolve(main);
+ 		const repo = repoKeyOf(tree);
+@@ -234,7 +259,6 @@ function runLandCore({ tree, main, suite, "fixes-red": fixesRed, reviewed = [],
+ 		};
+ 		let ciLines = [];
+ 		let ciNote = null;
+-		let ciReadPassed = false;
+ 		let suiteProof = { ok: false, reason: scope.note };
+ 		if (!scope.applies) {
+ 			if (fixesRed !== undefined) throw new Error("--fixes-red requires toolkit main CI evidence");
+@@ -252,7 +276,6 @@ function runLandCore({ tree, main, suite, "fixes-red": fixesRed, reviewed = [],
+ 				if (fixesRed !== undefined) fixedMainRun = { id: String(current.id), attempt: current.run_attempt, sha: current.head_sha };
+ 			} else if (fixesRed !== undefined) throw new Error("--fixes-red requires toolkit main CI evidence");
+ 			ciLines = verdict.lines;
+-			ciReadPassed = true;
+ 			lifecycle.ci = "passed";
+ 			lifecycle.ciWaitMs = landCiWaitMs(verdict.runs);
+ 			suiteProof = changedSuitePaths(git(runGit, tree, "diff", "--no-renames", "--name-only", capturedMain, tip));
+@@ -314,23 +337,8 @@ function runLandCore({ tree, main, suite, "fixes-red": fixesRed, reviewed = [],
+ 		let releaseLine;
+ 		try { releaseLine = readReleaseStatus({ repo: main, runGit }).line; }
+ 		catch (error) { releaseLine = `release status unavailable (${error?.message ?? "unknown error"})`; }
+-		let recordLines = [], recordNotes = [];
+-		if (ciReadPassed) {
+-			try {
+-				const result = keepCiRecords({
+-					main,
+-					tip,
+-					runGh: (cwd, args, options = {}) => runGh(cwd, args, { ...options, env: ghEnvironment(process.env) }),
+-					budgetMs: CI_RECORDS_BUDGET_MS,
+-					keep: CI_RECORDS_KEEP,
+-					share: CI_SLOW_SHARE,
+-				});
+-				if (!result || !Array.isArray(result.lines) || !Array.isArray(result.notes)) throw new Error("CI-record keeper returned a malformed result");
+-				recordLines = result.lines.map(String); recordNotes = result.notes.map(String);
+-			} catch (error) { recordNotes = [`${LAND_NOTE_PREFIX} note: CI records failed: ${error?.message ?? "unknown error"}`]; }
+-		}
+-		const notes = [...(ciNote ? [ciNote] : []), ...landNotes(suiteResult), ...recordNotes];
+-		return { code: 0, text: `${notes.length ? `${notes.join("\n")}\n` : ""}${ciLines.length ? `${ciLines.join("\n")}\n` : ""}${recordLines.length ? `${recordLines.join("\n")}\n` : ""}${suiteLine}\npush command: git push\nrelease status: ${releaseLine}\n` };
++		const notes = [...(ciNote ? [ciNote] : []), ...landNotes(suiteResult)];
++		return { code: 0, text: `${notes.length ? `${notes.join("\n")}\n` : ""}${ciLines.length ? `${ciLines.join("\n")}\n` : ""}${suiteLine}\npush command: git push\nrelease status: ${releaseLine}\n` };
+ 	} catch (error) { return { code: 1, text: `refused: ${error.message}\n` }; }
+ }
+ 
+diff --git a/packages/nana-pack/lib/land-ci-records.mjs b/packages/nana-pack/lib/land-ci-records.mjs
+deleted file mode 100644
+index fe33a070..00000000
+--- a/packages/nana-pack/lib/land-ci-records.mjs
++++ /dev/null
+@@ -1,100 +0,0 @@
+-/**
+- * @module packages/nana-pack/lib/land-ci-records.mjs
+- * @purpose Read, retain, and judge one landed tip's CI suite records without changing the land verdict.
+- * @inputs A main checkout, landed tip, injected gh runner and clock, and named budget, retention, and slow-share values.
+- * @outputs Reader lines, kept-record count, slow-file land notes, and one aggregate failure note when needed.
+- * @effects disk (CI-record store and temporary downloads), process and network (through the injected gh runner).
+- * @errors Read, store, budget, and unexpected failures become land-note lines and never escape.
+- */
+-import { readCiRecords } from "./ci-records.mjs";
+-import { CI_READ_TIMEOUT_MS, CI_RECORDS_BUDGET_MS, LAND_NOTE_PREFIX } from "./land-config.mjs";
+-import {
+-	CI_RECORD_LINE_PREFIX,
+-	CI_RECORDS_KEEP,
+-	CI_SLOW_SHARE,
+-	CI_STORE_SUBPATH,
+-} from "./suite-records-config.mjs";
+-import { numberText, slowFiles, storeSuiteRecord } from "./suite-records.mjs";
+-
+-const reasonOf = (error) => error?.message ?? "unknown error";
+-const withoutRecordPrefix = (line) => String(line ?? "").replace(new RegExp(`^${CI_RECORD_LINE_PREFIX.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*`), "").trim();
+-const timeoutResult = (budgetMs) => ({
+-	status: null,
+-	signal: "SIGTERM",
+-	stdout: "",
+-	stderr: `CI-record read stopped at the ${numberText(budgetMs / 1000)} s budget`,
+-	error: Object.assign(new Error(`CI-record read stopped at the ${numberText(budgetMs / 1000)} s budget`), { code: "ETIMEDOUT" }),
+-	nanaTimeoutMs: budgetMs,
+-});
+-
+-/** Share the CI read's total budget, including a last call that returns after it expires. */
+-export function budgetedGh({ runGh, now = () => performance.now(), budgetMs = CI_RECORDS_BUDGET_MS }) {
+-	let startedAt = null;
+-	let stopped = false;
+-	return {
+-		runGh: (cwd, args, options = {}) => {
+-			const moment = Number(now());
+-			if (startedAt === null) startedAt = moment;
+-			const remaining = budgetMs - (moment - startedAt);
+-			if (!(remaining >= 1)) { stopped = true; return timeoutResult(budgetMs); }
+-			const timeoutMs = Math.min(CI_READ_TIMEOUT_MS, Math.floor(remaining));
+-			return runGh(cwd, args, { ...options, timeoutMs });
+-		},
+-		get budgetStopped() { return stopped || (startedAt !== null && !(Number(now()) - startedAt < budgetMs)); },
+-	};
+-}
+-
+-/** Read, store, and judge CI records under one total gh-call budget. */
+-export function keepLandCiRecords({
+-	main,
+-	tip,
+-	runGh,
+-	now = () => performance.now(),
+-	budgetMs = CI_RECORDS_BUDGET_MS,
+-	keep = CI_RECORDS_KEEP,
+-	share = CI_SLOW_SHARE,
+-	readRecords = readCiRecords,
+-	storeRecord = storeSuiteRecord,
+-} = {}) {
+-	const lines = [];
+-	const notes = [];
+-	const budget = budgetedGh({ runGh, now, budgetMs });
+-	try {
+-		const result = readRecords([tip], { cwd: main, runGh: budget.runGh, writeLine: (line) => lines.push(line) });
+-		if (!result || !Number.isInteger(result.code) || !Number.isInteger(result.records) || !Array.isArray(result.parsed)) throw new Error("CI-record reader returned a malformed result");
+-
+-		let kept = 0;
+-		const storeProblems = [];
+-		for (const item of result.parsed) {
+-			try {
+-				const recordedAt = item.artifact?.created_at;
+-				const created = new Date(recordedAt);
+-				if (Number.isNaN(created.getTime())) throw new Error("CI artifact creation time is invalid");
+-				const stored = {
+-					...item.record,
+-					tip,
+-					recordedAt,
+-					ci: { run: item.run.id, attempt: item.attempt, leg: item.leg, event: item.run.event, artifact: item.artifact },
+-				};
+-				storeRecord(stored, { root: main, subpath: CI_STORE_SUBPATH, now: () => created, pid: `${item.run.id}-${item.leg}-${item.attempt}`, keep });
+-				kept++;
+-			} catch (error) { storeProblems.push(reasonOf(error)); }
+-			const limitSeconds = Number(item.record?.fileTimeoutMs) / 1000;
+-			for (const file of slowFiles(item.record, share)) {
+-				const percent = Number(file.seconds) / limitSeconds * 100;
+-				notes.push(`${LAND_NOTE_PREFIX} note: slow CI file: ${file.path} took ${numberText(Number(file.seconds))}s on ${item.record.platform} ${item.leg} run ${item.run.id} attempt ${item.attempt}, ${numberText(percent)}% of its ${numberText(limitSeconds)}s limit`);
+-			}
+-		}
+-		if (result.parsed.length) lines.push(`${CI_RECORD_LINE_PREFIX} kept ${kept} of ${result.parsed.length} records`);
+-
+-		const failures = [];
+-		const budgetStopped = budget.budgetStopped;
+-		if (budgetStopped) failures.push(`not read: stopped at the ${numberText(budgetMs / 1000)} s budget`);
+-		else if (result.code !== 0 || result.records === 0) failures.push(`not read: ${withoutRecordPrefix(lines.at(-1)) || "no readable record"}`);
+-		if (storeProblems.length) failures.push(`not kept: ${storeProblems.length} of ${result.parsed.length}: ${storeProblems[0]}`);
+-		if (failures.length) notes.push(`${LAND_NOTE_PREFIX} note: CI records ${failures.join("; ")}`);
+-		return { lines, notes, records: result.parsed.length, kept, budgetStopped };
+-	} catch (error) {
+-		return { lines, notes: [`${LAND_NOTE_PREFIX} note: CI records failed: ${reasonOf(error)}`], records: 0, kept: 0, budgetStopped: budget.budgetStopped };
+-	}
+-}
+diff --git a/packages/nana-pack/lib/suite-records-config.mjs b/packages/nana-pack/lib/suite-records-config.mjs
+index eb40bd39..52e0dcd9 100644
+--- a/packages/nana-pack/lib/suite-records-config.mjs
++++ b/packages/nana-pack/lib/suite-records-config.mjs
+@@ -28,9 +28,6 @@ export const SUITE_RECORDS_KEEP = 300;
+ // chosen (R-2752, measurements 2026-10-23): about 100 days at 40 records a day, past GitHub's 90-day retention.
+ export const CI_RECORDS_KEEP = 4_000;
+ 
+-// chosen (R-2754, measurements 2026-10-23): a file at half its limit survives the measured 1.73-times worst spike below the limit.
+-export const CI_SLOW_SHARE = 0.5;
+-
+ // chosen (R-2551, runtime-map-live measurements 2026-10-22): above the measured 4.1-second largest per-file swing.
+ export const SLOWER_MIN_SECONDS = 10;
+ 
+diff --git a/packages/nana-pack/lib/suite-records.mjs b/packages/nana-pack/lib/suite-records.mjs
+index 218332dd..a4429b6a 100644
+--- a/packages/nana-pack/lib/suite-records.mjs
++++ b/packages/nana-pack/lib/suite-records.mjs
+@@ -195,16 +195,6 @@ export function finalFiles(record) {
+ 	return [...byPath.values()].map((entries) => entries.filter((entry) => entry.coverage === false).at(-1) ?? entries.at(-1));
+ }
+ 
+-/** Return the capped slowest final non-SKIP files at or above a record-relative share. */
+-export function slowFiles(record, share) {
+-	const limitSeconds = Number(record?.fileTimeoutMs) / 1000;
+-	if (!(limitSeconds > 0) || !(share > 0)) return [];
+-	return finalFiles(record)
+-		.filter((file) => file.label !== "SKIP" && Number(file.seconds) >= share * limitSeconds)
+-		.sort((left, right) => Number(right.seconds) - Number(left.seconds) || String(left.path).localeCompare(String(right.path)))
+-		.slice(0, SLOWEST_LIST_MAX);
+-}
+-
+ /** Count final PASS, FAIL and SKIP labels, including failures without a file. */
+ export function recordCounts(record) {
+ 	const final = finalFiles(record);
+diff --git a/packages/nana-pack/lib/test-packs-config.mjs b/packages/nana-pack/lib/test-packs-config.mjs
+index 5ea92871..0d8e19fa 100644
+--- a/packages/nana-pack/lib/test-packs-config.mjs
++++ b/packages/nana-pack/lib/test-packs-config.mjs
+@@ -78,7 +78,6 @@ export const TEST_PACKS = Object.freeze({
+   "packages/nana-pack/tests/known-bugs.test.mjs": "land",
+   "packages/nana-pack/tests/land-ci-edge.test.mjs": "main",
+   "packages/nana-pack/tests/land-ci-read.test.mjs": "main",
+-  "packages/nana-pack/tests/land-ci-records.test.mjs": "module",
+   "packages/nana-pack/tests/land-ci-suite.test.mjs": "main",
+   "packages/nana-pack/tests/land-clean-merge.test.mjs": "main",
+   "packages/nana-pack/tests/land-merge.test.mjs": "main",
+diff --git a/packages/nana-pack/tests/land-ci-records.test.mjs b/packages/nana-pack/tests/land-ci-records.test.mjs
+deleted file mode 100644
+index 142c013d..00000000
+--- a/packages/nana-pack/tests/land-ci-records.test.mjs
++++ /dev/null
+@@ -1,226 +0,0 @@
+-/**
+- * @module packages/nana-pack/tests/land-ci-records.test.mjs
+- * @purpose Pin the post-merge CI-record read, retention, slow-file notes, failures, and total read budget.
+- * @inputs nana-land, the CI-record keeper, isolated Git repositories, and fake GitHub responses and downloads.
+- * @outputs Seven requirement-tagged PASS or FAIL checks and a nonzero exit when one fails.
+- * @effects disk (temporary Git repositories and CI-record stores), process (Git commands).
+- * @errors Reports the requirement title whose land CI-record behavior differs and exits nonzero.
+- */
+-import assert from "node:assert/strict";
+-import * as fs from "node:fs";
+-import os from "node:os";
+-import path from "node:path";
+-
+-import * as nanaLand from "../bin/nana-land.mjs";
+-import { keepLandCiRecords } from "../lib/land-ci-records.mjs";
+-import { CI_READ_TIMEOUT_MS, CI_RECORDS_BUDGET_MS, LAND_NOTE_PREFIX } from "../lib/land-config.mjs";
+-import { CI_ARTIFACT_PREFIX, CI_RECORDS_KEEP, CI_SLOW_SHARE, CI_STORE_SUBPATH, RECORD_SCHEMA, SLOWEST_LIST_MAX } from "../lib/suite-records-config.mjs";
+-import { readSuiteRecords, suiteRecordStamp, suiteRecordsDir } from "../lib/suite-records.mjs";
+-import { withReviewLedgerLock } from "../bin/review-round.mjs";
+-import { ciFixture, ensureCiReview, git, gitRunner, runList, workflowRun } from "./land-fixtures.mjs";
+-import { tmpDir } from "./tmp-dir.mjs";
+-
+-let failures = 0;
+-const check = (title, fn) => {
+-	try { fn(); console.log("PASS", title); }
+-	catch (error) { failures++; console.log("FAIL", title, error.stack ?? error.message); }
+-};
+-const run = (id = 501, overrides = {}) => workflowRun({ id, run_number: id, path: ".github/workflows/ci.yml", ...overrides });
+-const artifact = (id, leg, attempt, createdAt) => ({ id, name: `${CI_ARTIFACT_PREFIX}${leg}-${attempt}`, expired: false, created_at: createdAt });
+-const record = (options = {}) => {
+-	const platform = options.platform ?? "darwin", files = options.files ?? [{ path: "one.test.mjs", label: "PASS", seconds: 2 }];
+-	const fileTimeoutMs = Object.hasOwn(options, "fileTimeoutMs") ? options.fileTimeoutMs : 200_000;
+-	return { schema: RECORD_SCHEMA, files, unnamedFailures: [], exitCode: files.some((file) => file.label === "FAIL") ? 1 : 0,
+-		wallSeconds: files.reduce((sum, file) => sum + Number(file.seconds || 0), 0), jobs: 4, platform, coverage: false,
+-		...(fileTimeoutMs === undefined ? {} : { fileTimeoutMs }) };
+-};
+-const stateOf = (items, { runId = 501, event = "pull_request" } = {}) => {
+-	const runValue = run(runId, { event, run_attempt: Math.max(...items.map((item) => item.attempt)) });
+-	return {
+-		runs: [runValue],
+-		artifacts: { [runId]: { total_count: items.length, artifacts: items.map((item, index) => artifact(9000 + index, item.leg, item.attempt, item.createdAt)) } },
+-		jobs: { [runId]: { total_count: items.length, jobs: items.map((item, index) => ({ id: 8000 + index, name: `suite (${item.leg})`, run_attempt: item.attempt, status: "completed", conclusion: "success", started_at: item.createdAt })) } },
+-		downloads: { [runId]: Object.fromEntries(items.map((item) => [`${CI_ARTIFACT_PREFIX}${item.leg}-${item.attempt}`, item.value])) },
+-	};
+-};
+-const defaultState = () => stateOf([{ leg: "macos-latest", attempt: 1, createdAt: "2026-10-23T01:02:03Z", value: record() }]);
+-
+-function ghRunner(state, { events = [], failDownloads = false, throwAfter = Infinity } = {}) {
+-	let calls = 0;
+-	return (cwd, args, options = {}) => {
+-		calls++; events.push({ kind: "gh", cwd, args, options });
+-		if (calls > throwAfter) throw new Error("injected records runner throw");
+-		if (args[0] === "api") {
+-			const endpoint = args.at(-1);
+-			if (/\/actions\/runs\?/.test(endpoint)) return { status: 0, stdout: runList(state.runs), stderr: "" };
+-			const match = /\/runs\/(\d+)\/(artifacts|jobs)\?/.exec(endpoint);
+-			if (!match) return { status: 9, stdout: "", stderr: "unexpected endpoint" };
+-			return { status: 0, stdout: JSON.stringify(state[match[2]]?.[match[1]] ?? { [match[2]]: [] }), stderr: "" };
+-		}
+-		if (args[0] === "run" && args[1] === "download") {
+-			if (failDownloads) return { status: 1, stdout: "", stderr: "download missing\r\nsecond line" };
+-			const repo = args[args.indexOf("--repo") + 1];
+-			if (options.env?.GH_HOST && repo !== "github.com/example/fixture") return { status: 1, stdout: "", stderr: "wrong host\n" };
+-			const runId = args[2], name = args[args.indexOf("--name") + 1], dir = args[args.indexOf("--dir") + 1];
+-			const value = state.downloads?.[runId]?.[name];
+-			if (!value) return { status: 1, stdout: "", stderr: "not found\n" };
+-			fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(path.join(dir, "nana-suite-record.json"), JSON.stringify(value));
+-			return { status: 0, stdout: "", stderr: "" };
+-		}
+-		return { status: 9, stdout: "", stderr: "unexpected command" };
+-	};
+-}
+-
+-function land(state, options = {}) {
+-	const fixture = ciFixture(`records-${Math.random().toString(16).slice(2)}`); ensureCiReview(fixture);
+-	const events = options.events ?? [];
+-	const baseGh = options.runGh ?? ghRunner(state, { events, failDownloads: options.failDownloads, throwAfter: options.throwAfter });
+-	const runGit = options.runGit ?? ((cwd, args) => { events.push({ kind: "git", cwd, args }); return gitRunner(cwd, args); });
+-	const lock = options.withReviewLedgerLock ?? ((home, step) => withReviewLedgerLock(home, (rows) => { events.push({ kind: "lock-enter" }); const value = step(rows); events.push({ kind: "lock-exit" }); return value; }));
+-	const suite = options.runCommand ?? (() => { events.push({ kind: "suite" }); return { status: 0, stdout: "", stderr: "" }; });
+-	const release = options.readReleaseStatus ?? (() => { events.push({ kind: "release" }); return { line: "ready" }; });
+-	const result = nanaLand.runLand({ tree: fixture.feature, main: fixture.main, suite: "injected", reviewed: fixture.reviewed, home: fixture.home,
+-		runGit, runGh: baseGh, runCommand: suite, withReviewLedgerLock: lock, readReleaseStatus: release,
+-		...(Object.hasOwn(options, "keepLandCiRecords") ? { keepLandCiRecords: options.keepLandCiRecords } : {}),
+-	});
+-	return { fixture, events, ...result };
+-}
+-const ciNotes = (text) => text.split(/\r?\n/).filter((line) => line.startsWith(`${LAND_NOTE_PREFIX} note: CI records`));
+-const assertLandedWithOneRecordsNote = (out, pattern) => {
+-	assert.equal(out.code, 0, out.text); assert.equal(git(out.fixture.main, "rev-parse", "HEAD"), out.fixture.tip);
+-	assert.match(out.text, /push command:/); assert.doesNotMatch(out.text, /refused:/); assert.equal(ciNotes(out.text).length, 1, out.text); assert.match(ciNotes(out.text)[0], pattern);
+-};
+-
+-// req: R-2750
+-check("R-2750: after the merge, its containment check and outside the ledger lock, the land reads the tip's CI records from github.com in its gh environment and prints the reader's lines", () => {
+-	const oldHost = process.env.GH_HOST, oldColor = process.env.CLICOLOR_FORCE, oldTty = process.env.GH_FORCE_TTY;
+-	try {
+-		process.env.GH_HOST = "example.invalid"; process.env.CLICOLOR_FORCE = "1"; process.env.GH_FORCE_TTY = "1";
+-		const out = land(defaultState()); assert.equal(out.code, 0, out.text);
+-		const gh = out.events.filter((event) => event.kind === "gh"); assert(gh.length > 1);
+-		const releaseIndex = out.events.findIndex((event) => event.kind === "release");
+-		const firstRecords = out.events.findIndex((event, index) => index > releaseIndex && event.kind === "gh");
+-		const lastLockExit = out.events.map((event) => event.kind).lastIndexOf("lock-exit");
+-		const containment = out.events.findIndex((event) => event.kind === "git" && event.args.join(" ").includes(`merge-base --is-ancestor ${out.fixture.tip} refs/heads/main`));
+-		assert(lastLockExit < firstRecords && containment < firstRecords && out.events.findIndex((event) => event.kind === "release") < firstRecords);
+-		for (const event of gh.slice(1)) { assert.equal(event.options.env.CLICOLOR_FORCE, "0"); assert.equal(Object.hasOwn(event.options.env, "GH_FORCE_TTY"), false); assert.notEqual(event.options.env, process.env); }
+-		assert.match(out.text, /ci record: darwin macos-latest run 501 attempt 1/); assert.match(out.text, /ci record: 1 records from 1 CI runs/);
+-		assert(out.text.indexOf("ci: ") < out.text.indexOf("ci record:")); assert(out.text.indexOf("ci record:") < out.text.indexOf("push command:"));
+-		const failed = land(defaultState(), { runCommand: () => ({ status: 7, stdout: "", stderr: "suite red\t" }) });
+-		assert.equal(failed.code, 1);
+-		const suiteIndex = failed.events.findIndex((event) => event.kind === "suite");
+-		assert.equal(suiteIndex, -1); // this case supplies its own failing suite callback
+-		assert.equal(failed.events.filter((event) => event.kind === "gh").length, 5); // verdict plus four proof-reader calls, no post-merge read
+-	} finally {
+-		for (const [key, value] of [["GH_HOST", oldHost], ["CLICOLOR_FORCE", oldColor], ["GH_FORCE_TTY", oldTty]]) { if (value === undefined) delete process.env[key]; else process.env[key] = value; }
+-	}
+-});
+-
+-// req: R-2751
+-check("R-2751: each CI record read at a land is kept once in the clone's ci-runs store with its tip, run, attempt, leg, event and time, never among local suite records", () => {
+-	const fixture = ciFixture("store");
+-	const items = [
+-		{ leg: "macos-latest", attempt: 1, createdAt: "2026-10-23T01:00:00Z", value: record({ platform: "darwin" }) },
+-		{ leg: "macos-latest", attempt: 2, createdAt: "2026-10-23T02:00:00Z", value: record({ platform: "darwin" }) },
+-		{ leg: "ubuntu-latest", attempt: 1, createdAt: "2026-10-23T03:00:00Z", value: record({ platform: "linux" }) },
+-		{ leg: "windows-latest", attempt: 1, createdAt: "2026-10-23T03:00:00Z", value: record({ platform: "win32" }) },
+-	];
+-	const state = stateOf(items); const originalPid = Object.getOwnPropertyDescriptor(process, "pid");
+-	try {
+-		Object.defineProperty(process, "pid", { ...originalPid, value: 11111 });
+-		const first = keepLandCiRecords({ main: fixture.main, tip: fixture.tip, runGh: ghRunner(state) }); assert.equal(first.records, 4, JSON.stringify(first));
+-		Object.defineProperty(process, "pid", { ...originalPid, value: 22222 });
+-		const second = keepLandCiRecords({ main: fixture.main, tip: fixture.tip, runGh: ghRunner(state) }); assert.equal(second.records, 4, JSON.stringify(second));
+-	} finally { Object.defineProperty(process, "pid", originalPid); }
+-	const dir = suiteRecordsDir(fixture.main, { subpath: CI_STORE_SUBPATH }); const names = fs.readdirSync(dir).filter((name) => name.endsWith(".json")).sort();
+-	const expected = items.map((item) => `${suiteRecordStamp(item.createdAt)}_${fixture.tip}_501-${item.leg}-${item.attempt}.json`).sort(); assert.deepEqual(names, expected);
+-	for (const [index, name] of names.entries()) {
+-		const value = JSON.parse(fs.readFileSync(path.join(dir, name), "utf8")); const item = items.find((entry) => name.includes(`501-${entry.leg}-${entry.attempt}.json`));
+-		assert.equal(value.tip, fixture.tip); assert.equal(value.recordedAt, item.createdAt); assert.equal(value.ci.run, 501); assert.equal(value.ci.attempt, item.attempt); assert.equal(value.ci.leg, item.leg); assert.equal(value.ci.

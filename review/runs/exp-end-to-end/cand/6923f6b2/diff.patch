@@ -1,0 +1,98 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 16298d1d..6b0ae454 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -885,7 +885,7 @@ Reads: A-061 · packages/nana-pack/bin/pi-worker.mjs
+ | R-3894 | The seat guide shall omit plan-question issue posting and answer waits while the planner retains Questions for the owner and R-3012 and R-3013 remain retired. | untested | Validation-first CI fix removes the plan-question wording pin. |
+ | R-3895 | The shared working section and AGENTS marker region shall match byte-for-byte without a pre-review notes step while the decision record retains the ban on writing after land. | implemented | `packages/nana-pack/tests/templates-working.test.mjs::AGENTS.md marker-owned section is byte-identical to the shared file`; notes-step and post-land ban coverage remains in R-3899. |
+ | R-3896 | HANDOFF, its seed, AGENTS and the builder Scope shall omit the narrative-in-sessions sentence and session-archives restriction respectively. | implemented | `packages/nana-pack/tests/templates-working.test.mjs::M3: narrative and session-archive references are removed` |
+-| R-3897 | The builder preamble shall prescribe tracked deletion, shared tmpDir use, test-runner checks after test-file changes and a test search for removed or renamed text. | implemented | `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble carries each required rule exactly once` |
++| R-3897 | The builder preamble shall prescribe tracked deletion, shared tmpDir use and a test search for removed or renamed text. | implemented | `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble carries each required rule exactly once` |
+ | R-3898 | — | retired | Replaced by R-4025; lane records leave the repository. (was 371fee63) |
+ | R-3899 | The shared pattern, AGENTS, installed Claude rulings, pi-injected rulings and both rendered language templates shall omit pre-review notes instructions while the decision record retains the post-land writing ban. | implemented | `packages/nana-pack/tests/templates-render.test.mjs::${language}: M6 rendered working region equals the shared bytes without a notes step`; R-3895 covers shared/AGENTS equality. |
+ | R-3900 | — | retired | Validation-first CI fix removes fixed inventory and paragraph-order pins; R-3898 retains the brief checklist. (was 371fee63) |
+diff --git a/docs/decisions.md b/docs/decisions.md
+index aa9435a7..4e5049f7 100644
+--- a/docs/decisions.md
++++ b/docs/decisions.md
+@@ -4,10 +4,10 @@ Dated rulings stay verbatim, except the superseded Windows policy noted below. E
+ 
+ ## Moved from start text
+ 
+-- 2026-10-10: rm runs freely only inside the working directory. Home: pi-only advisory rm gate `packages/nana-pack/extensions/nana-gate.ts` and `packages/nana-pack/lib/gate-rm-outside.ts`. Nothing in Claude Code enforces this rule. It relies on the safety line kept at start in `packages/nana-pack/rules/nana-rulings.md`.
++- 2026-10-10: rm runs freely only inside the working directory. Home: pi advisory rm gate `packages/nana-pack/extensions/nana-gate.ts` and, for Claude Code subagents and workflow agents (payloads that carry `agent_id`), the Bash guard `packages/nana-setup/claude/hooks/nana-rm-guard.mjs`, both through `packages/nana-pack/lib/gate-rm-outside.ts`. The Claude Code seat and Claude Code lane builders (launched with `--setting-sources project,local`) have no rm guard; they rely on the safety line kept at start in `packages/nana-pack/rules/nana-rulings.md`.
+ - 2026-10-22: A helper's second caller imports it rather than copying it. A plan's Precedent section names any move of a private helper to a shared module. Home: `packages/nana-pack/prompts/builder-preamble.md`, `packages/nana-pack/prompts/planner.md`.
+ 
+-- 2026-09-18: Memory has two tiers: shared rules for every project, and project facts in the project. Start a session in the product's own folder. Home: shared-memory hook `packages/nana-setup/claude/hooks/nana-shared-memory.mjs`; project startup guidance `AGENTS.md`.
++- 2026-09-18: Memory has two tiers: shared rules for every project, and project facts in the project. Start a session in the product's own folder. Home: shared-memory hook `packages/nana-setup/claude/hooks/nana-shared-memory.mjs`; the folder clause has no tool and no start line.
+ - 2026-10-09: Builder sessions get no automatic knowledge pull. Home: retired-pull guard `packages/nana-knowledge/tests/pull-cut.test.mjs`; runtime matrix `templates/_shared/working-under-nana-pi.md`.
+ - 2026-11-09: The owner cut the desk and the stage layer from nana-pi. Home: current layout `README.md` and retired feature statuses in `REQUIREMENTS.md`; no runtime remains.
+ - 2026-10-11: Every plan names its threat model: honest variation in scope, deliberate forgery out. Home: Threat model section in `packages/nana-pack/prompts/planner.md`; scope remains the dated ruling above.
+@@ -30,7 +30,7 @@ Dated rulings stay verbatim, except the superseded Windows policy noted below. E
+ - 2026-11-09: The memory factory is cut (owner D3). The owner profile store stays. Home: automatic-saving-off instruction in `packages/nana-setup/claude/rules/nana-seat.md`; profile guards `packages/nana-pack/tests/profile-store-guards.test.mjs`.
+ - 2026-11-09: A red main leg re-runs once at the same commit; a green re-run keeps lands open, and the flake is recorded per file and fixed in source. Lane tips do not run the full Windows suite for now. The lane-built code map and requirements tree move out of each lane's commits in their own lane. Home: main CI reader `packages/nana-pack/lib/main-ci.mjs`; lane/main job split `.github/workflows/ci.yml`; generated-map policy `code-map.config.json` and tree check `scripts/requirements-tree.mjs`. Flake repair remains seat judgment.
+ - 2026-11-10: The next lane's build may start once the previous lane has LAND and green CI on its own tip, while main CI runs; a red main still blocks every land. Home: red-main check `packages/nana-pack/bin/nana-land.mjs`; lane scheduling remains seat judgment.
+-- 2026-11-10: Process records move to a private folder outside the repo; old records stay in history. The knowledge lookup trial becomes a two-hour offline comparison with plain search, and a cut waits for the owner's explicit go. No outside-project lanes before the 2026-11-22 review. Home: record instructions `packages/nana-pack/prompts/builder-preamble.md`; archive pointer `docs/reviews/README.md`; priority lock `packages/nana-pack/bin/pi-worker.mjs`. This ruling also stays verbatim at start in `packages/nana-pack/rules/nana-rulings.md`: the knowledge cut requires explicit approval. The outside-project hold is only partly held by the priority lock: it covers pi-worker lanes, without a date limit, not Claude Code Agent-tool subagents. Reviews are not covered by the priority lock. (2026-11-12: the owner lifted the outside-project clause, see the 2026-11-12 line below; the start line now keeps only the records and knowledge-cut clauses, the latter reworded.)
++- 2026-11-10: Process records move to a private folder outside the repo; old records stay in history. The knowledge lookup trial becomes a two-hour offline comparison with plain search, and a cut waits for the owner's explicit go. No outside-project lanes before the 2026-11-22 review. Home: record instructions `packages/nana-pack/prompts/builder-preamble.md`; archive pointer `docs/reviews/README.md`. The records clause and a reworded knowledge-cut clause stay at start in `packages/nana-pack/rules/nana-rulings.md`. The owner lifted the outside-project clause on 2026-11-12 (last line).
+ 
+ ## Earlier records
+ 
+diff --git a/packages/nana-pack/prompts/builder-preamble.md b/packages/nana-pack/prompts/builder-preamble.md
+index c582eb3a..0186baf4 100644
+--- a/packages/nana-pack/prompts/builder-preamble.md
++++ b/packages/nana-pack/prompts/builder-preamble.md
+@@ -26,7 +26,6 @@ Tests
+ - A change that reads text line by line gets CRLF, trailing space or tab, and no-final-newline cases.
+ - No test writes the repository it runs in; put fixtures in the OS temp directory.
+ - Test files use the shared `tmpDir` helper for temp folders and never call `mkdtemp`.
+-- After adding or deleting a test file, run `node scripts/test.mjs test-runner`.
+ - No suite test runs, imports or copies a seat script.
+ - Suite tests never re-run the suite or whole-repo checkers.
+   Code map, README, requirements tree and requirements trace run as seat checks and in their own tests.
+diff --git a/packages/nana-pack/prompts/planner.md b/packages/nana-pack/prompts/planner.md
+index eaab440a..57d50521 100644
+--- a/packages/nana-pack/prompts/planner.md
++++ b/packages/nana-pack/prompts/planner.md
+@@ -27,7 +27,7 @@ An agreed reading is the owner's own words that already choose one meaning, such
+ Expected changes to existing tests are a forecast, never a limit on what the builder may edit.
+ 
+ An earlier plan is grounding for a decision it records, never a format to copy.
+-Run `npm run map:search -- "<need>"` for each part of the lane; under Precedent, name what you took from the results, adding to your own list rather than replacing it.
++If the project defines it, run `npm run map:search -- "<need>"` for each part of the lane; under Precedent, name what you took from the results, adding to your own list rather than replacing it.
+ For code files, use the project's map impact command to forecast callers and tests. For files the map does not cover, search tests and checkers for every literal the change breaks.
+ 
+ Write the Feature line at the start of a line as `Feature: FEAT-nnn · <label>`. Write every plan section, from Purpose through Validation, as a `##` heading. Under **Precedent**, each entry names one tracked path, in backticks or as its first word, or uses `none: <reason>`. A leading code span wins; otherwise, when the first word has no slash or file extension, the first backticked span wins if present; otherwise the first word wins. Under **Outside precedent**, name one open-source project for the lane's main part, with its licence and one of `adopt`, `borrow` or `skip` and a reason; put any other public reference after it. When none applies, write `none:` with where you looked. Read the feature's known-bug file when one exists.
+diff --git a/packages/nana-pack/tests/worker-lane.test.mjs b/packages/nana-pack/tests/worker-lane.test.mjs
+index e84f0008..c8086cc4 100644
+--- a/packages/nana-pack/tests/worker-lane.test.mjs
++++ b/packages/nana-pack/tests/worker-lane.test.mjs
+@@ -309,7 +309,6 @@ const RULE_LINE = {
+ 	knownBugsFolder: `- Remove only the known-bug lines your brief names; never make any other edit under \`${KNOWN_BUGS_DIR}/\`.`,
+ 	trackedDeletion: "- Delete tracked files with `git rm -q --`.",
+ 	sharedTemp: "- Test files use the shared `tmpDir` helper for temp folders and never call `mkdtemp`.",
+-	testInventory: "- After adding or deleting a test file, run `node scripts/test.mjs test-runner`.",
+ 	removedTextSearch: "- Before reporting, grep tests for every sentence the change removed or renamed.",
+ 	noNestedCheckers: "- Suite tests never re-run the suite or whole-repo checkers.\n  Code map, README, requirements tree and requirements trace run as seat checks and in their own tests.",
+ 	precedentFirst: "- Read every file your brief's Precedent section names before designing, follow its pattern, and report each departure with its reason.",
+@@ -337,7 +336,7 @@ check("R-2510: only brief-named known-bug removals are allowed and HANDOFF stays
+ // req: R-3650
+ check("R-3650: the builder preamble forbids reading, printing or using a stored credential exactly once", preambleOnce(RULE_LINE.storedCredential), RULE_LINE.storedCredential);
+ for (const key of [
+-	"packageManagers", "trackedDeletion", "sharedTemp", "testInventory", "removedTextSearch", "noNestedCheckers",
++	"packageManagers", "trackedDeletion", "sharedTemp", "removedTextSearch", "noNestedCheckers",
+ 	"precedentFirst", "reuseNotCopy", "knownBugsContext", "validationFirst", "briefNamedTests",
+ 	"awaitEveryAsyncCase", "crlfAndWhitespace", "idsFromBriefRange", "noSuiteTestRunsSeatScript",
+ 	"noUnnamedTestDeleted", "touchedTestsBeforeCommit", "seatChecksBeforeDone", "longOutputToFile",
+diff --git a/packages/nana-setup/lib/working-config.mjs b/packages/nana-setup/lib/working-config.mjs
+index 265d4fa7..0cb746da 100644
+--- a/packages/nana-setup/lib/working-config.mjs
++++ b/packages/nana-setup/lib/working-config.mjs
+@@ -23,7 +23,7 @@ export const START_FILE_CHAR_BUDGETS = Object.freeze({
+ 	"packages/nana-pack/rules/nana-rulings.md": 2600, // measured 2026-11-12: 2537 normalized characters after the priority and ruling update
+ 	"packages/nana-pack/rules/nana-writing.md": 1500,
+ 	"AGENTS.md": 12500,
+-	"packages/nana-pack/prompts/builder-preamble.md": 5300,
++	"packages/nana-pack/prompts/builder-preamble.md": 5200, // measured 2026-11-12: 5141 normalized characters after start-text trim 2 part A
+ 	"packages/nana-pack/prompts/review-standard.md": 1400,
+ 	"packages/nana-pack/prompts/planner.md": 7400,
+ });

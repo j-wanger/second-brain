@@ -1,0 +1,12 @@
+df50eff43506c7c4840f49f0e355b1d17198da41
+Wed Oct 14 23:47:51 2026 -0400
+lift: test fixture uses the shared tmpDir helper, not a raw mkdtempSync (R-917)
+
+npm run test:locked found it: the runner's source check (R-917) refuses any
+test file calling mkdtempSync directly outside the shared tmp-dir.mjs
+helper, so a leaked scratch root is always cleaned up on exit. The lift
+test's own scratch root now goes through tmpDir(), already imported.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_017csAddct6odxmmjefavpCV
+

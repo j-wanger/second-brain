@@ -1,0 +1,193 @@
+diff --git a/README.md b/README.md
+index a10bf8b2..c2f9aea1 100644
+--- a/README.md
++++ b/README.md
+@@ -112,6 +112,11 @@ selection count and wall time. An empty selection passes; an unreadable diff fai
+ Uncommitted edits do not widen selection; stale main only widens the committed diff, so no fetch is needed.
+ It stops at the first failure and names it;
+ the ordered list comments identify the recorded lost rounds. This is not a full suite.
++A repeat reuses the worktree-local git pass record only when working-tree content (including
++untracked non-ignored files), main, Node version and the check-list/script hash are unchanged.
++The reuse line names the pass time and content key; committing unchanged content preserves it.
++`npm run check:lane -- --fresh` forces all checks. Key errors run checks; failures, crashes,
++interruptions and edits during a run record no pass.
+ 
+ `npm run readme:check` holds every README in `readme-check.config.json` to its claims. All
+ three are thin shims — `scripts/code-map.mjs`, `scripts/readme-check.mjs` and
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 9119f532..c56e24e7 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -862,7 +862,7 @@ Reads: A-061 · packages/nana-pack/bin/pi-worker.mjs
+ | R-4006 | — | retired | Superseded by R-4022: relay backstop distinguishes Windows tree kill from POSIX group kill and waits for settlement. (was 371fee63) |
+ | R-4022 | WHEN a stop signal arrives during lane checks, pi-worker shall stop the check tree through the shared relay, wait up to signal grace plus backstop for relay exit, record a relay exit error on expiry and force-kill the Windows relay tree or POSIX relay group with at most one further settle wait, finish any base checkout add before cleanup, remove its temporary base checkout and record the build as stopped. | implemented | `packages/nana-pack/tests/lane-checks.test.mjs::R-4022: a stop during tip or base checks kills the check tree and removes the base checkout`, `packages/nana-pack/tests/lane-checks.test.mjs::stop during base checkout add lets git finish before removing its worktree entry`; fixtures compare canonical cwd strings, await recorded processes before cleanup kills and verify start-time identity before each kill; no teardown survivor assertion (its R-4005 firing was a reused-pid false alarm); a stuck POSIX relay's separately detached command group is not covered by the backstop kill. |
+ | R-3998 | WHEN a lane check fails at both the built tip and the lane's starting commit with the same check name, pi-worker shall report red on base after checking a temporary detached checkout without changing the lane. | implemented | `packages/nana-pack/tests/lane-checks.test.mjs::R-3998: a named check already red on the starting commit reports red-on-base without another builder` |
+-| R-3996 | The project-owned `check:lane` command shall run requirements trace, requirements-tree check, map check, README check and the recorded lost-round test groups in order, stopping at the first failure and naming it. | untested | Historical-tip replay is seat validation, not suite evidence. |
++| R-3996 | The project-owned `check:lane` command shall reuse a recorded full pass only for unchanged working-tree content (including untracked non-ignored files), main commit, Node version and check-list/script hash unless `--fresh` is given, otherwise running requirements trace, requirements-tree check, map check, README check and the recorded lost-round test groups in order, stopping at the first failure and naming it. | implemented | packages/nana-pack/tests/lane-checks.test.mjs::R-3996: unchanged content reuses a full pass and edits force checks |
+ | R-3970 | WHEN a seat stops with an open lane and no recurring wake, the turn-end hook shall exit 0 and block with the lane name and an instruction to arm a recurring wake. | implemented | `packages/nana-setup/tests/waking-stop.test.mjs::R-3970: an open lane without a recurring wake blocks turn end` |
+ | R-3971 | WHEN a seat asks a blocking question with an open lane and an old human prompt, the question hook shall exit 0 and deny with a default-and-continue instruction that excludes destructive and outside-folder acts. | implemented | `packages/nana-setup/tests/waking-question.test.mjs::R-3971: an old owner prompt cannot freeze an open lane on a question` |
+ | R-3972 | WHEN a seat detaches a lane-tool launch, the launch hook shall exit 0 and deny with an instruction to use its own background call. | implemented | `packages/nana-setup/tests/waking-launch.test.mjs::R-3972: a detached lane-tool launch is denied` |
+diff --git a/packages/nana-pack/README.md b/packages/nana-pack/README.md
+index 26048393..a65e8230 100644
+--- a/packages/nana-pack/README.md
++++ b/packages/nana-pack/README.md
+@@ -362,6 +362,12 @@ It reports the selection count before running and each step's wall time, passes
+ A lane changing the runner or a shared test helper selects nearly every test; the recorded
+ 233-file broad run took 543.5 seconds on the seat's Mac (2026-11-11).
+ Selection ignores uncommitted edits and requires no fetch; a stale main only widens the diff.
++After a full pass, the root runner records its content key and time in the worktree's own
++git directory. A repeat with unchanged working-tree content (including untracked non-ignored
++files), main commit, Node version and check-list/script hash prints one reuse line naming
++that pass's time and key, without running checks. `npm run check:lane -- --fresh` always
++runs the full rail. Key errors fall back to full checks; failed, crashed or interrupted runs
++record no pass. Edits during checks prevent recording a pass.
+ It prints `check:lane: pass` on success;
+ `check:lane: fail: <check>` ends at the first red check with exit 1, while a spawn
+ error or signal prints `check:lane: error: <check>` with exit 2. This supplements CI.
+diff --git a/packages/nana-pack/lib/test-runner-config.mjs b/packages/nana-pack/lib/test-runner-config.mjs
+index f6acaa0a..9e48441b 100644
+--- a/packages/nana-pack/lib/test-runner-config.mjs
++++ b/packages/nana-pack/lib/test-runner-config.mjs
+@@ -28,6 +28,10 @@ export const CHANGED_FROM_FLAG = "--changed-from=";
+ // chosen 2026-11-11 (R-4071): builder-stop changed/name-only selection, without complete packs.
+ export const CHANGED_TESTS_FROM_FLAG = "--changed-tests-from=";
+ 
++// chosen (lane-check-skip brief, R-3996): explicit bypass and worktree-local pass record.
++export const LANE_CHECK_FRESH_FLAG = "--fresh";
++export const LANE_CHECK_PASS_FILE = "nana-lane-check-pass.json";
++
+ /** Stable path hashing needs no OS-specific ordering or runtime baseline. Preserve collection order. */
+ export function shardFiles(files, shard, key = (file) => file) {
+ 	if (!shard) return files;
+diff --git a/packages/nana-pack/tests/lane-checks.test.mjs b/packages/nana-pack/tests/lane-checks.test.mjs
+index d57fed80..5ac948b7 100644
+--- a/packages/nana-pack/tests/lane-checks.test.mjs
++++ b/packages/nana-pack/tests/lane-checks.test.mjs
+@@ -158,6 +158,42 @@ async function fixture(action, baseSource = null, { first = '', afterCommit = ''
+     }
+   }
+ }
++// req: R-3996
++await check('R-3996: unchanged content reuses a full pass and edits force checks', () => fixture(({ root, lane, env, git, commit }) => {
++  const runner = fileURLToPath(new URL('../../../scripts/check-lane.mjs', import.meta.url));
++  const preload = join(root, 'checks-preload.cjs');
++  const mode = join(root, 'check-mode');
++  // Exercise the real cache and git index, but never re-run project checks from a suite test.
++  fs.writeFileSync(preload, `const cp=require('node:child_process'), fs=require('node:fs');
++    const original=cp.spawnSync;
++    cp.spawnSync=(command,args,options)=> {
++      if(command!==process.execPath) return original(command,args,options);
++      const mode=fs.existsSync(${JSON.stringify(mode)}) ? fs.readFileSync(${JSON.stringify(mode)},'utf8') : '';
++      return mode==='crash' ? {status:null,signal:'SIGTERM'} : {status:mode==='fail'?1:0};
++    };
++    require('node:module').syncBuiltinESMExports();`);
++  const run = (...args) => {
++    const result = spawnSync(process.execPath, ['--require', preload, runner, ...args], { cwd: lane, env, encoding: 'utf8', timeout: 10000 });
++    assert.equal(result.error, undefined);
++    return result;
++  };
++  const full = (...args) => { const r=run(...args); assert.equal(r.status, 0, r.stderr); assert.match(r.stdout, /running: requirements-trace/); assert.match(r.stdout, /check:lane: pass/); return r; };
++  const reuse = () => { const r=run(); assert.equal(r.status, 0, r.stderr); assert.match(r.stdout, /^check:lane: reusing pass recorded at .+; content key [a-f0-9]{64}\n$/); return r; };
++  full(); reuse();
++  assert.equal(git('status', '--porcelain'), '', 'cache must stay outside the tree');
++  fs.writeFileSync(join(lane, 'seed'), 'edited'); full(); reuse();
++  fs.writeFileSync(join(lane, 'new file'), 'untracked'); full();
++  commit(); reuse();
++  full('--fresh'); reuse();
++  for (const modeName of ['fail', 'crash']) {
++    fs.writeFileSync(mode, modeName);
++    const r=run('--fresh'); assert.equal(r.status, modeName==='fail'?1:2);
++    fs.rmSync(mode); full(); reuse();
++  }
++  git('update-ref', 'refs/heads/main', 'HEAD'); full(); reuse();
++  assert.equal(git('diff', '--cached'), '', 'temporary index must not stage files');
++}));
++
+ const red = "console.error('lost-round output'); console.error('check:lane: fail: test-packs'); process.exitCode=1;";
+ const pass = "if (!require('node:fs').existsSync('built-tip')) throw Error('checked the base, not the tip'); console.log('check:lane: pass');";
+ 
+diff --git a/scripts/check-lane.mjs b/scripts/check-lane.mjs
+index 05372e38..45c0de1f 100644
+--- a/scripts/check-lane.mjs
++++ b/scripts/check-lane.mjs
+@@ -4,11 +4,14 @@
+  * @purpose Run the project-owned builder-stop checks in order, naming the first failure.
+  * @inputs Current worktree files and the canonical Node check commands.
+  * @outputs Check output and a final check:lane pass, fail or error line.
+- * @effects process (sequential Node check children).
++ * @effects process (sequential Node and git children), disk (temporary index and worktree-local git pass record).
+  * @errors Exit 1 on a red check and 2 on a crashed check runner.
+  */
+ import { spawnSync } from 'node:child_process';
+-import { CHANGED_TESTS_FROM_FLAG, JOBS_FLAG, SUITE_JOBS } from '../packages/nana-pack/lib/test-runner-config.mjs';
++import { createHash } from 'node:crypto';
++import * as fs from 'node:fs';
++import { join } from 'node:path';
++import { CHANGED_TESTS_FROM_FLAG, JOBS_FLAG, SUITE_JOBS, LANE_CHECK_FRESH_FLAG, LANE_CHECK_PASS_FILE } from '../packages/nana-pack/lib/test-runner-config.mjs';
+ 
+ // Keep this list here: each reason identifies the recorded round this check answers.
+ const checks = [
+@@ -26,6 +29,46 @@ const checks = [
+   ['test-runner', ['scripts/test.mjs', 'test-runner.test.mjs']], // seat-waits 9b04f14a
+   ['changed/name-matched tests', ['scripts/test.mjs', `${CHANGED_TESTS_FROM_FLAG}main`, `${JOBS_FLAG}${SUITE_JOBS}`]], // knowledge-query, records-out, win-class, diet1 missed text readers
+ ];
++// Use a separate index: never stage the builder's files or trust index stat caches.
++function git(args, env = process.env) {
++  const result = spawnSync('git', args, { cwd: process.cwd(), env, encoding: 'utf8' });
++  if (result.error || result.signal || result.status !== 0) throw Error('cannot compute lane content key');
++  return result.stdout.trim();
++}
++function contentKey(gitDir) {
++  const folder = fs.mkdtempSync(join(gitDir, 'lane-check-index-'));
++  try {
++    const env = { ...process.env, GIT_INDEX_FILE: join(folder, 'index') };
++    git(['read-tree', '--empty'], env);
++    git(['add', '-A'], env);
++    const tree = git(['write-tree'], env);
++    const main = git(['rev-parse', '--verify', 'refs/heads/main^{commit}']);
++    return createHash('sha256').update(JSON.stringify({
++      tree, main, node: process.version, checks,
++      script: fs.readFileSync(new URL(import.meta.url), 'utf8'),
++    })).digest('hex');
++  } finally {
++    fs.rmSync(folder, { recursive: true, force: true });
++  }
++}
++let gitDir, recordPath, key;
++try {
++  gitDir = git(['rev-parse', '--absolute-git-dir']);
++  recordPath = join(gitDir, LANE_CHECK_PASS_FILE);
++  key = contentKey(gitDir);
++  if (!process.argv.includes(LANE_CHECK_FRESH_FLAG)) {
++    const record = JSON.parse(fs.readFileSync(recordPath, 'utf8'));
++    if (record.key === key && typeof record.passedAt === 'string' && Number.isFinite(Date.parse(record.passedAt))) {
++      console.log(`check:lane: reusing pass recorded at ${record.passedAt}; content key ${key}`);
++      process.exit(0);
++    }
++  }
++} catch { /* Missing record or key failure: always run the full rail. */ }
++// A fresh failure must not leave an earlier pass reusable.
++if (recordPath) {
++  try { fs.rmSync(recordPath, { force: true }); }
++  catch { key = undefined; }
++}
+ for (const [name, args] of checks) {
+   console.log(`check:lane: running: ${name}`);
+   const started = Date.now();
+@@ -40,4 +83,16 @@ for (const [name, args] of checks) {
+     process.exit(1);
+   }
+ }
++// Never bless edits made during the checks, or a run whose key could not be computed.
++if (key) {
++  let temporary;
++  try {
++    if (contentKey(gitDir) === key) {
++      temporary = `${recordPath}.${process.pid}.tmp`;
++      fs.writeFileSync(temporary, JSON.stringify({ key, passedAt: new Date().toISOString() }) + '\n');
++      fs.renameSync(temporary, recordPath);
++    }
++  } catch { /* Cache errors do not change the checks' result. */ }
++  finally { if (temporary) { try { fs.rmSync(temporary, { force: true }); } catch {} } }
++}
+ console.log('check:lane: pass');

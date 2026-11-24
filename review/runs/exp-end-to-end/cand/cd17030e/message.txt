@@ -1,0 +1,19 @@
+cd17030e82a320d9adca2a71f493b4994573f988
+Mon Nov 9 01:02:30 2026 -0500
+fix(child-context): measure reviewer sections from runtime cwd spelling
+
+R-3919: keep the section probe cwd identical to runWatchdog cwd rather
+than canonicalizing only the probe. Objective composition embeds paths.
+
+M5 now writes its objective with CRLF, trailing whitespace and no final
+newline. CRLF alone passed the old code on macOS; it does not prove the
+reported Windows cause. A wrong source-root measurement failed M5 with
+1625 versus 1610 characters; the aligned runtime cwd passes.
+
+Only pi-review changes its piContextLoad call; no helper return contracts
+or other callers change. Existing M5 is the only edited test.
+
+Validation: child-context 6 pass; land,module changed-from main 189 files,
+4504 checks pass, 14 skip; README and map checks pass. Windows remains
+for the seat to verify. No raw logs committed.
+

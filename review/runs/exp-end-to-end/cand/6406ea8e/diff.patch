@@ -1,0 +1,659 @@
+diff --git a/README.md b/README.md
+index 57c3a988..0d09a2e1 100644
+--- a/README.md
++++ b/README.md
+@@ -282,7 +282,7 @@ and `apps/desk/test/*.test.mjs` one file at a time, each from its package dir wi
+ temp `HOME`/`USERPROFILE`, prints one PASS/FAIL/SKIP line per file plus a total, and exits 1
+ if any file fails — also when no file matched the filter, or a `--self-test` fixture missed
+ its expected verdict; 130 on Ctrl-C (SIGINT) and 143 on SIGTERM, each after killing the
+-active test's process tree. `apps/bench/test/*.test.mjs` is in it (stubs, zero model calls); the `*.e2e.mjs` browser suites are not.
++active test's process tree. It retries removing each finished file's temporary folder; if the folder stays busy, it prints one FAIL line naming the file, folder and error, counts one failure, and continues. `apps/bench/test/*.test.mjs` is in it (stubs, zero model calls); the `*.e2e.mjs` browser suites are not.
+ `npm test -- <substring>` narrows the set; `--verbose` streams output; `--self-test` adds a
+ deliberately failing file to prove the runner turns red. On win32 the runner also SKIPs each
+ desk or bench file on the declared Windows skip list
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index cdad3194..2990e105 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -2339,6 +2339,11 @@ Status: active
+ | R-2484 | The launch-limit test shall accept a hung pi launch's stop time up to the launch limit, the relay settle window and the sealed 3.5-second hang-stop margin, a bound below the relay's backstop at the launch limit plus RELAY_BACKSTOP_MS. | implemented | `packages/nana-setup/tests/pi-launch-limits.test.mjs::R-2484: the launch-limit test accepts a stop up to the limit, the relay settle window and the sealed 3.5-second margin, below the relay backstop` |
+ | R-2485 | The pack-config-utf16 test shall launch Windows PowerShell with the sealed 60-second limit. | implemented | `packages/nana-pack/tests/pack-config-utf16.test.mjs::R-2485: the pack-config-utf16 test launches Windows PowerShell with the sealed 60-second limit` |
+ | R-2486 | IF a pi-subagents install attempt times out, THEN the install check shall not run it again. | implemented | `packages/nana-setup/tests/install-check.test.mjs::R-2486: a pi-subagents install that times out runs once and prints FAIL pi-subagents with its timeout` |
++| R-2666 | IF the test runner cannot remove a finished file's temporary folder after its sealed retries, THEN it shall print one FAIL line naming that file, the folder and the error code, count it as one unnamed failure, keep that file's own verdict, and run every remaining file and print its totals, in a serial and in a parallel run. | implemented | `packages/nana-pack/tests/test-runner.test.mjs::R-2666: a finished file whose temp folder stays busy gets one FAIL line naming the file, the folder and the code, counts as one failure, and every other file still runs, serial and parallel`, `packages/nana-pack/tests/test-runner.test.mjs::seal: a finished file's temp folder removal retries 5 times on a 100 ms step` |
++| R-2667 | WHEN the build-report test's hard-kill step runs its tree kill, it shall return without throwing whatever status the kill returns or when the kill cannot start, letting the test go on to report R-2601's verdict. | implemented | `packages/nana-pack/tests/build-report.test.mjs::R-2667: the hard-kill step's tree kill returns without throwing whatever status it gets or when it cannot start` |
++| R-2668 | WHEN one of the two files R-1472's check runs at once starts START_SKEW_MS after the other, that check shall still observe both files running at the same time, in verbose and in plain mode. | implemented | `packages/nana-pack/tests/test-runner-parallel.test.mjs::R-2668: R-1472's two files still run at the same time when one starts 2.5 seconds late, in verbose and plain mode` |
++| R-2669 | WHEN one file in R-1470's check starts START_SKEW_MS late, that check shall still observe, at two jobs, the third collected file starting while the first still runs, and at three jobs, three files running at once. | implemented | `packages/nana-pack/tests/test-runner-parallel.test.mjs::R-2669: R-1470's pool checks hold when one file starts 2.5 seconds late, at two and three jobs` |
++| R-2670 | WHILE a CPU sampler first on PATH takes longer than the R-2585 check's per-child limit, the R-2585 check shall still compare brief-check with pi-worker for every brief without running that sampler. | implemented | `packages/nana-pack/tests/brief-check.test.mjs::R-2670: brief-check and pi-worker give the same line for every brief while a CPU sampler slower than the child limit is first on PATH, and the sampler never runs`, `packages/nana-pack/tests/brief-check.test.mjs::seal: R-2585's children have a 30-second limit and the worker polls less often than that` |
+ 
+ ## FEAT-032 · Keep instructions and documentation accurate
+ Purpose: Check documentation and skill commands against the interfaces and files they claim to describe.
+diff --git a/docs/code-map.md b/docs/code-map.md
+index da599954..b86c54a9 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -784,9 +784,9 @@ The desk, the bench and this repo's own scripts — the entry points. They may i
+ 
+ - **purpose** — The canonical test runner — run every collected `*.test.mjs` file in its own process tree with a fresh temp HOME and report one line each.
+ - **inputs** — argv (--verbose, --self-test, --jobs=N, path substrings), env NANA_TEST_SELFTEST, NANA_TEST_TIMEOUT_MS, NANA_COVERAGE_DIR (runtime-map's coverage knob), NANA_SUITE_RECORD_FILE (whole-run record knob), PI_CODING_AGENT_DIR and CLAUDE_CONFIG_DIR, the test files directly under each package's tests/ dir, apps/desk/test and apps/bench/test (e2e, studies and fixture dirs excluded), the declared run-alone list (test-runner-config.mjs), and on win32 the declared Windows skip list (windows-skips-config.mjs)
+-- **outputs** — one PASS / FAIL / SKIP line per file with its check counts and timing, the first 20 failing lines of a red file in non-verbose mode, a totals line with warnings and the self-test verdict, and the exit code; with --jobs=N greater than 1 the same report apart from timings and file-block order, each file's shown output and result line written together as one block; while NANA_COVERAGE_DIR is set, also the knob line and, per file, a coverage folder with a path/label/seconds record, plus one completion record naming the collected file count; while NANA_SUITE_RECORD_FILE names a file, one schema-1 whole-run record
+-- **effects** — process (spawns each file as `node --experimental-strip-types` in its own group with a child env scrubbed of every ambient NANA_* but the NANA_TEST_* knobs, and of PI_CODING_AGENT_DIR and CLAUDE_CONFIG_DIR, kills that group or taskkills the tree on timeout, SIGINT or SIGTERM), disk (a mkdtemp scratch dir, a per-file temp HOME and the self-test fixtures, all removed on every exit path; while NANA_COVERAGE_DIR is set, a record and a completion file under that folder, never removed by this runner; while NANA_SUITE_RECORD_FILE is set, its run record)
+-- **errors** — exit 1 when any file failed, timed out, died on a signal, matched nothing, or a self-test fixture missed its expected verdict; exit 130 on SIGINT and 143 on SIGTERM; exit 0 otherwise
++- **outputs** — one PASS / FAIL / SKIP line per file with its check counts and timing, the first 20 failing lines of a red file in non-verbose mode, one counted FAIL line when a finished file's temporary folder remains busy, a totals line with warnings and the self-test verdict, and the exit code; with --jobs=N greater than 1 the same report apart from timings and file-block order, each file's shown output and result line written together as one block; while NANA_COVERAGE_DIR is set, also the knob line and, per file, a coverage folder with a path/label/seconds record, plus one completion record naming the collected file count; while NANA_SUITE_RECORD_FILE names a file, one schema-1 whole-run record
++- **effects** — process (spawns each file as `node --experimental-strip-types` in its own group with a child env scrubbed of every ambient NANA_* but the NANA_TEST_* knobs, and of PI_CODING_AGENT_DIR and CLAUDE_CONFIG_DIR, kills that group or taskkills the tree on timeout, SIGINT or SIGTERM), disk (a mkdtemp scratch dir, a per-file temp HOME and the self-test fixtures, with each finished file's removals retried and all removed on every exit path when possible; while NANA_COVERAGE_DIR is set, a record and a completion file under that folder, never removed by this runner; while NANA_SUITE_RECORD_FILE is set, its run record)
++- **errors** — exit 1 when any file failed, timed out, died on a signal, matched nothing, left a temporary folder that survived its retries, or a self-test fixture missed its expected verdict; exit 130 on SIGINT and 143 on SIGTERM; exit 0 otherwise
+ - **callers** — —
+ - **callees** — `packages/nana-pack/lib/runtime-map-config.mjs`, `packages/nana-pack/lib/suite-records-config.mjs`, `packages/nana-pack/lib/test-runner-config.mjs`, `packages/nana-pack/lib/windows-skips-config.mjs`
+ 
+@@ -1788,7 +1788,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ 
+ - **purpose** — Declare the test runner's parallel tunables and volume-dependent file preconditions.
+ - **inputs** — os.tmpdir(), or a caller-supplied temporary root for the checkout-spelling probe
+-- **outputs** — JOBS_FLAG, SUITE_JOBS, SUITE_JOBS_ENV, RUN_ALONE, checkoutSpellingSkipReason
++- **outputs** — JOBS_FLAG, SUITE_JOBS, SUITE_JOBS_ENV, RUN_ALONE, the finished-file temporary-folder removal retry count and delay, and checkoutSpellingSkipReason
+ - **effects** — disk (checkoutSpellingSkipReason creates and removes one temporary probe folder)
+ - **errors** — checkoutSpellingSkipReason propagates temporary-folder creation errors
+ - **callers** — `packages/nana-pack/tests/test-locked.test.mjs`, `packages/nana-pack/tests/test-runner-parallel.test.mjs`, `packages/nana-pack/tests/test-runner.test.mjs`, `scripts/test-locked.mjs`, `scripts/test.mjs`
+@@ -1948,8 +1948,8 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ 
+ - **purpose** — Prove brief-check and pi-worker share lane-brief precedent validation without brief-check starting pi.
+ - **inputs** — The two commands, their shared checker source, and a temporary linked-worktree fixture.
+-- **outputs** — One named PASS/FAIL check.
+-- **effects** — disk (OS temp fixtures), process (git and command subprocesses)
++- **outputs** — Requirement-tagged PASS/FAIL checks.
++- **effects** — disk (OS temp fixtures and a slow CPU-sampler shim), process (git, command subprocesses and the bounded shim)
+ - **errors** — A failed comparison prints its cases and exits nonzero.
+ - **callers** — —
+ - **callees** — `packages/nana-pack/tests/fake-pi.mjs`, `packages/nana-pack/tests/tmp-dir.mjs`
+@@ -1968,7 +1968,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ 
+ - **purpose** — Pin build-report's build, lane, total, unreadable-line, and unpaired-start output.
+ - **inputs** — build-report, build-record readers/renderers, and temporary clone-shared ledgers and session files.
+-- **outputs** — Two requirement-tagged PASS/FAIL checks.
++- **outputs** — Three requirement-tagged PASS/FAIL checks.
+ - **effects** — disk (OS-temp git fixtures), process (git and report subprocesses).
+ - **errors** — Failed checks print their title and make the process exit nonzero.
+ - **callers** — —
+@@ -2896,7 +2896,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ 
+ ### `packages/nana-pack/tests/test-runner-parallel.test.mjs`
+ 
+-- **purpose** — Pin the test runner's --jobs=N parallel-pool contract (R-1470..R-1475, R-1477) from OUTSIDE it.
++- **purpose** — Pin the test runner's --jobs=N parallel-pool contract and its delayed-start meeting fixtures from OUTSIDE it.
+ - **inputs** — scripts/test.mjs, every packages/nana-pack/lib/*.mjs module its import lines name, and the suite config's land dependency (copied verbatim into each throwaway root, so the real bytes run, read from source), the fixture test files this file writes, and env PROBE_OUT it hands each child
+ - **outputs** — one PASS / FAIL line per check and a non-zero exit when any check failed
+ - **effects** — process (runs the copied runner as a child per case; two cases leave a running process tree the runner must kill on signal, reaped here if it does not), disk (one mkdtemp tree holding every fixture root, removed at exit)
+@@ -2906,10 +2906,10 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ 
+ ### `packages/nana-pack/tests/test-runner.test.mjs`
+ 
+-- **purpose** — Pin the repo test runner's own contract (R-600..R-618) from OUTSIDE it — the runner is what every other test's verdict depends on, and until now nothing tested it.
++- **purpose** — Pin the repo test runner's own collection, isolation, reporting and cleanup contract from OUTSIDE it — the runner is what every other test's verdict depends on, and until now nothing tested it.
+ - **inputs** — scripts/test.mjs (copied verbatim into each throwaway root, so the real bytes run), the fixture test files this file writes, and env OUTER_HOME / PROBE_OUT / TMPDIR it hands the child
+ - **outputs** — one PASS / FAIL line per check and a non-zero exit when any check failed
+-- **effects** — process (runs the copied runner as a child per case; one case leaves a detached grandchild, reaped here), disk (one mkdtemp tree holding every fixture root, removed at exit)
++- **effects** — process (runs the copied runner as a child per case, including one with a runtime preload; one case leaves a detached grandchild, reaped here), disk (one mkdtemp tree holding every fixture root and the preload, removed at exit)
+ - **errors** — a FAIL line naming the broken runner behaviour; a non-zero exit code
+ - **callers** — —
+ - **callees** — `packages/nana-pack/lib/runtime-map-config.mjs`, `packages/nana-pack/lib/suite-records-config.mjs`, `packages/nana-pack/lib/test-runner-config.mjs`, `packages/nana-pack/lib/windows-skips-config.mjs`, `packages/nana-pack/tests/tmp-dir.mjs`
+diff --git a/docs/requirements-tree.md b/docs/requirements-tree.md
+index dd9c00ed..9b1123a7 100644
+--- a/docs/requirements-tree.md
++++ b/docs/requirements-tree.md
+@@ -232,7 +232,7 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+     Parent: CAP-06 · Rows: 22 · IDs: R-265, R-432, R-447–R-450, R-452–R-454, R-458, R-459, R-465, R-493–R-499, R-940, R-943, R-944
+ - **CAP-07 · Keep code and promises checkable**
+   Purpose: Make requirements, code structure, checks and engineering rules inspectable with explicit limits.
+-  Parent: — · Rows: 389 · IDs: R-084–R-107, R-243, R-247, R-287–R-294, R-544, R-578–R-580, R-583, R-598–R-619, R-626, R-627, R-629, R-644, R-648, R-649, R-655–R-658, R-680, R-681, R-756, R-757, R-782–R-794, R-860–R-864, R-866, R-868, R-870, R-898, R-899, R-910–R-918, R-920, R-948, R-949, R-993, R-994, R-1000, R-1001, R-1012–R-1030, R-1038, R-1040–R-1043, R-1154–R-1184, R-1187, R-1230–R-1244, R-1270–R-1278, R-1301, R-1322, R-1361, R-1380–R-1383, R-1460–R-1463, R-1470–R-1477, R-1480, R-1510–R-1515, R-1521, R-1550–R-1557, R-1570, R-1571, R-1630–R-1633, R-1640–R-1643, R-1650–R-1655, R-1660–R-1665, R-1700–R-1703, R-1740–R-1743, R-1770–R-1779, R-1820, R-1920–R-1924, R-1950–R-1957, R-1960, R-1986, R-2150, R-2151, R-2170–R-2172, R-2210–R-2215, R-2396, R-2440–R-2447, R-2450–R-2454, R-2460, R-2480–R-2486, R-2511–R-2516, R-2518–R-2555, R-2639–R-2643, G-001–G-022
++  Parent: — · Rows: 394 · IDs: R-084–R-107, R-243, R-247, R-287–R-294, R-544, R-578–R-580, R-583, R-598–R-619, R-626, R-627, R-629, R-644, R-648, R-649, R-655–R-658, R-680, R-681, R-756, R-757, R-782–R-794, R-860–R-864, R-866, R-868, R-870, R-898, R-899, R-910–R-918, R-920, R-948, R-949, R-993, R-994, R-1000, R-1001, R-1012–R-1030, R-1038, R-1040–R-1043, R-1154–R-1184, R-1187, R-1230–R-1244, R-1270–R-1278, R-1301, R-1322, R-1361, R-1380–R-1383, R-1460–R-1463, R-1470–R-1477, R-1480, R-1510–R-1515, R-1521, R-1550–R-1557, R-1570, R-1571, R-1630–R-1633, R-1640–R-1643, R-1650–R-1655, R-1660–R-1665, R-1700–R-1703, R-1740–R-1743, R-1770–R-1779, R-1820, R-1920–R-1924, R-1950–R-1957, R-1960, R-1986, R-2150, R-2151, R-2170–R-2172, R-2210–R-2215, R-2396, R-2440–R-2447, R-2450–R-2454, R-2460, R-2480–R-2486, R-2511–R-2516, R-2518–R-2555, R-2639–R-2643, R-2666–R-2670, G-001–G-022
+   Kind: product
+   Deliverables: R-291, R-1460, R-1014, R-1272, R-616, R-1239, R-2547
+   - **FEAT-028 · Maintain requirement identity and trace links**
+@@ -254,7 +254,7 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+     Purpose: Execute the test suite with appropriate collection, isolation, liveness, output and environmental controls.
+     Status: active
+     Also applies: —
+-    Parent: CAP-07 · Rows: 113 · IDs: R-544, R-600–R-619, R-626, R-627, R-648, R-898, R-899, R-910–R-918, R-948, R-949, R-1230–R-1244, R-1270, R-1322, R-1380–R-1383, R-1470–R-1477, R-1521, R-1770–R-1779, R-1920–R-1924, R-1950–R-1957, R-1960, R-1986, R-2170–R-2172, R-2396, R-2480–R-2486, R-2546–R-2555
++    Parent: CAP-07 · Rows: 118 · IDs: R-544, R-600–R-619, R-626, R-627, R-648, R-898, R-899, R-910–R-918, R-948, R-949, R-1230–R-1244, R-1270, R-1322, R-1380–R-1383, R-1470–R-1477, R-1521, R-1770–R-1779, R-1920–R-1924, R-1950–R-1957, R-1960, R-1986, R-2170–R-2172, R-2396, R-2480–R-2486, R-2546–R-2555, R-2666–R-2670
+   - **FEAT-032 · Keep instructions and documentation accurate**
+     Purpose: Check documentation and skill commands against the interfaces and files they claim to describe.
+     Status: active
+diff --git a/packages/nana-pack/lib/test-runner-config.mjs b/packages/nana-pack/lib/test-runner-config.mjs
+index fa71fcc2..85b36f56 100644
+--- a/packages/nana-pack/lib/test-runner-config.mjs
++++ b/packages/nana-pack/lib/test-runner-config.mjs
+@@ -2,7 +2,8 @@
+  * @module packages/nana-pack/lib/test-runner-config.mjs
+  * @purpose Declare the test runner's parallel tunables and volume-dependent file preconditions.
+  * @inputs os.tmpdir(), or a caller-supplied temporary root for the checkout-spelling probe
+- * @outputs JOBS_FLAG, SUITE_JOBS, SUITE_JOBS_ENV, RUN_ALONE, checkoutSpellingSkipReason
++ * @outputs JOBS_FLAG, SUITE_JOBS, SUITE_JOBS_ENV, RUN_ALONE, the finished-file temporary-folder
++ *  removal retry count and delay, and checkoutSpellingSkipReason
+  * @effects disk (checkoutSpellingSkipReason creates and removes one temporary probe folder)
+  * @errors checkoutSpellingSkipReason propagates temporary-folder creation errors
+  */
+@@ -39,6 +40,11 @@ export const SUITE_JOBS = 4;
+ // but the NANA_TEST_* knobs before building a test file's env).
+ export const SUITE_JOBS_ENV = "NANA_SUITE_JOBS";
+ 
++// chosen 2026-10-23 (R-2666): matches build-report's transient Windows-folder cleanup policy;
++// Node's linear backoff gives about 1.5 seconds total. No Windows hold duration was measured.
++export const TEMP_REMOVE_RETRIES = 5;
++export const TEMP_REMOVE_RETRY_DELAY_MS = 100;
++
+ // contract (R-1473, R-1474): a file on this list runs only while no other test file runs, when
+ // --jobs=N is given with N greater than 1. Frozen so it can only be read, never mutated, by a
+ // file this module does not control.
+diff --git a/packages/nana-pack/tests/brief-check.test.mjs b/packages/nana-pack/tests/brief-check.test.mjs
+index 861a22ae..c296ec7e 100644
+--- a/packages/nana-pack/tests/brief-check.test.mjs
++++ b/packages/nana-pack/tests/brief-check.test.mjs
+@@ -2,8 +2,9 @@
+  * @module packages/nana-pack/tests/brief-check.test.mjs
+  * @purpose Prove brief-check and pi-worker share lane-brief precedent validation without brief-check starting pi.
+  * @inputs The two commands, their shared checker source, and a temporary linked-worktree fixture.
+- * @outputs One named PASS/FAIL check.
+- * @effects disk (OS temp fixtures), process (git and command subprocesses)
++ * @outputs Requirement-tagged PASS/FAIL checks.
++ * @effects disk (OS temp fixtures and a slow CPU-sampler shim), process (git, command subprocesses
++ *  and the bounded shim)
+  * @errors A failed comparison prints its cases and exits nonzero.
+  */
+ import { tmpDir } from "./tmp-dir.mjs";
+@@ -23,6 +24,8 @@ const repo = path.join(temp, "repo");
+ const lane = path.join(temp, "lane");
+ const stubDir = path.join(temp, "stub");
+ const marker = path.join(temp, "pi-spawned");
++const holdRecord = path.join(temp, "pi-hold.json");
++const samplerMarker = path.join(temp, "sampler-started");
+ const out = path.join(temp, "worker-output.md");
+ const agentDir = path.join(temp, "agent");
+ fs.mkdirSync(repo);
+@@ -41,24 +44,41 @@ git(repo, "add", "seed", "docs/known-bugs/FEAT-006.md");
+ git(repo, "commit", "-qm", "fixture");
+ git(repo, "worktree", "add", "-qb", "feat/alpha", lane);
+ 
+-const nodeBody = `const fs = require("node:fs");\nfs.writeFileSync(${JSON.stringify(marker)}, "spawned\\n");\nprocess.stdout.write("worker output\\n");\n`;
++// measured 2026-10-23 (R-2670): 15 Windows legs passed brief-check in 1.8 to 4.0 seconds,
++// all from legs that failed elsewhere; 30 seconds is 7.5 times the slowest, matches build-records'
++// CASE_LIMIT_MS, and keeps seven children under the 300-second per-file land limit.
++const CHILD_LIMIT_MS = 30_000;
++const WORKER_POLL_SECS = 60; // chosen 2026-10-23 (R-2670): twice the child limit, so the fake exits before a CPU sample.
++const FAKE_PI_HOLD_MS = 1_000; // chosen 2026-10-23: ten times the old 0.1-second poll, forcing old code to sample.
++const SLOW_SAMPLER_MS = 60_000; // chosen 2026-10-23: twice the child limit, modeling a sampler that outlives it.
++const nodeBody = `const fs = require("node:fs");\nconst started = Date.now();\nfs.writeFileSync(${JSON.stringify(marker)}, "spawned\\n");\nsetTimeout(() => { fs.writeFileSync(${JSON.stringify(holdRecord)}, JSON.stringify({ heldMs: Date.now() - started })); process.stdout.write("worker output\\n"); }, ${FAKE_PI_HOLD_MS});\n`;
+ if (process.platform === "win32") writeFakePi(stubDir, nodeBody);
+ else {
++	const body = path.join(stubDir, "fake-pi.cjs");
++	fs.writeFileSync(body, nodeBody);
+ 	const pi = path.join(stubDir, "pi");
+-	fs.writeFileSync(pi, `#!/bin/sh\nprintf 'spawned\\n' > "${marker}"\nprintf 'worker output\\n'\n`);
++	fs.writeFileSync(pi, `#!/bin/sh\nexec "${process.execPath}" "${body}" "$@"\n`);
+ 	fs.chmodSync(pi, 0o755);
+ }
+-const env = { ...process.env, PATH: `${stubDir}${path.delimiter}${process.env.PATH}`, HOME: temp, PI_CODING_AGENT_DIR: agentDir };
++const samplerBody = path.join(stubDir, "slow-sampler.cjs");
++fs.writeFileSync(samplerBody, `const fs = require("node:fs"); fs.writeFileSync(process.env.SAMPLER_MARKER, String(process.pid)); setTimeout(() => {}, Number(process.env.SLOW_SAMPLER_MS));\n`);
++const samplerShim = path.join(stubDir, process.platform === "win32" ? "powershell.cmd" : "ps");
++if (process.platform === "win32") fs.writeFileSync(samplerShim, `@echo off\r\n"${process.execPath}" "${samplerBody}" %*\r\nexit /b %errorlevel%\r\n`);
++else { fs.writeFileSync(samplerShim, `#!/bin/sh\nexec "${process.execPath}" "${samplerBody}" "$@"\n`); fs.chmodSync(samplerShim, 0o755); }
++const env = { ...process.env, PATH: `${stubDir}${path.delimiter}${process.env.PATH}`, HOME: temp, PI_CODING_AGENT_DIR: agentDir, SAMPLER_MARKER: samplerMarker, SLOW_SAMPLER_MS: String(SLOW_SAMPLER_MS) };
++const resolvedSampler = process.platform === "win32"
++	? spawnSync("where", ["powershell"], { env, encoding: "utf8", timeout: CHILD_LIMIT_MS }).stdout?.trim().split(/\r?\n/)[0]
++	: spawnSync("/bin/sh", ["-c", "command -v ps"], { env, encoding: "utf8", timeout: CHILD_LIMIT_MS }).stdout?.trim();
+ const writeBrief = (name, text) => {
+ 	const file = path.join(temp, name);
+ 	fs.writeFileSync(file, text);
+ 	return file;
+ };
+-const runWorker = (brief) => spawnSync(process.execPath, [worker, "--poll", "0.1", "--out", out, "--lane", "alpha", "--brief", brief], {
+-	cwd: lane, encoding: "utf8", timeout: 15_000, env,
++const runWorker = (brief) => spawnSync(process.execPath, [worker, "--poll", String(WORKER_POLL_SECS), "--out", out, "--lane", "alpha", "--brief", brief], {
++	cwd: lane, encoding: "utf8", timeout: CHILD_LIMIT_MS, env,
+ });
+ const runCheck = (brief, cwd = lane) => spawnSync(process.execPath, [briefCheck, "--brief", brief, "--tree", lane], {
+-	cwd, encoding: "utf8", timeout: 15_000, env,
++	cwd, encoding: "utf8", timeout: CHILD_LIMIT_MS, env,
+ });
+ const selectedLine = (stderr) => stderr.split(/\r?\n/).find((line) => line.startsWith("pi-worker: lane refused:") || line.startsWith("pi-worker: precedent:")) ?? null;
+ const cases = [
+@@ -94,6 +114,8 @@ const sharedByBoth = fs.existsSync(sharedCheck) &&
+ 	workerSource.includes("../lib/brief-precedent.mjs") && checkerSource.includes("../lib/brief-precedent.mjs") &&
+ 	!["readBrief", "checkPrecedent", "ls-tree", "KNOWN_BUGS_DIR"].some((token) => checkerSource.includes(token));
+ 
++const hold = fs.existsSync(holdRecord) ? JSON.parse(fs.readFileSync(holdRecord, "utf8")) : null;
++const samplerResolvedFirst = resolvedSampler && path.resolve(resolvedSampler).toLowerCase() === path.resolve(samplerShim).toLowerCase();
+ const ok = observations.every((entry) => entry.ok) && sharedByBoth;
+ const check = (title, pass, detail = "") => {
+ 	console.log(pass ? "PASS" : "FAIL", title, pass ? "" : detail);
+@@ -101,6 +123,13 @@ const check = (title, pass, detail = "") => {
+ };
+ // req: R-2585
+ check("R-2585: brief-check prints what pi-worker would print for the same brief and starts nothing", ok, JSON.stringify({ observations, sharedByBoth }));
++// req: R-2670
++check("R-2670: brief-check and pi-worker give the same line for every brief while a CPU sampler slower than the child limit is first on PATH, and the sampler never runs",
++	ok && samplerResolvedFirst && hold?.heldMs >= FAKE_PI_HOLD_MS && !fs.existsSync(samplerMarker),
++	JSON.stringify({ observations, sharedByBoth, resolvedSampler, samplerShim, hold, samplerStarted: fs.existsSync(samplerMarker) }),
++);
++// req: R-2670
++check("seal: R-2585's children have a 30-second limit and the worker polls less often than that", CHILD_LIMIT_MS === 30_000 && WORKER_POLL_SECS * 1000 > CHILD_LIMIT_MS, JSON.stringify({ CHILD_LIMIT_MS, WORKER_POLL_SECS }));
+ 
+ const unreadableName = "passing.md";
+ const unreadableTreePath = path.join(lane, unreadableName);
+@@ -114,3 +143,8 @@ check("R-2621: brief-check names the brief path it tried and the base a relative
+ 	unreadableResult.status === 1 && unreadableLines.length === 1 && unreadableLines[0].startsWith("brief-check:") &&
+ 	unreadableLines[0].includes(expectedTriedPath) && unreadableLines[0].includes("--tree") &&
+ 	fs.existsSync(unrelatedBrief) && !fs.existsSync(unreadableTreePath), unreadableResult.stderr);
++
++if (fs.existsSync(samplerMarker)) {
++	const samplerPid = Number(fs.readFileSync(samplerMarker, "utf8"));
++	if (samplerPid > 0) { try { process.kill(samplerPid, "SIGKILL"); } catch {} }
++}
+diff --git a/packages/nana-pack/tests/build-report.test.mjs b/packages/nana-pack/tests/build-report.test.mjs
+index 11cc29f8..81872949 100644
+--- a/packages/nana-pack/tests/build-report.test.mjs
++++ b/packages/nana-pack/tests/build-report.test.mjs
+@@ -2,11 +2,11 @@
+  * @module packages/nana-pack/tests/build-report.test.mjs
+  * @purpose Pin build-report's build, lane, total, unreadable-line, and unpaired-start output.
+  * @inputs build-report, build-record readers/renderers, and temporary clone-shared ledgers and session files.
+- * @outputs Two requirement-tagged PASS/FAIL checks.
++ * @outputs Three requirement-tagged PASS/FAIL checks.
+  * @effects disk (OS-temp git fixtures), process (git and report subprocesses).
+  * @errors Failed checks print their title and make the process exit nonzero.
+  */
+-import { execFileSync, spawn, spawnSync } from "node:child_process";
++import { spawn, spawnSync } from "node:child_process";
+ import * as fs from "node:fs";
+ import * as os from "node:os";
+ import * as path from "node:path";
+@@ -101,6 +101,24 @@ const noEndExpected = [
+ ].join("\n") + "\n";
+ const baseNoEndOk = noEnd.status === 0 && noEnd.stdout === noEndExpected && noEnd.stdout.indexOf("build n1") < noEnd.stdout.indexOf("build n2") && noEnd.stdout.includes("2 min | 64 tokens | $0.06");
+ 
++function killWorkerTree(child, { platform = process.platform, runner = spawnSync } = {}) {
++	if (!child?.pid) return;
++	try {
++		if (platform === "win32") runner("taskkill", ["/PID", String(child.pid), "/T", "/F"], { stdio: "ignore" });
++		else child.kill("SIGKILL");
++	} catch { /* the tree already ended or the kill command could not start */ }
++}
++const killCases = [
++	() => killWorkerTree({ pid: 42 }, { platform: "win32", runner: () => ({ status: 255 }) }),
++	() => killWorkerTree({ pid: 42 }, { platform: "win32", runner: () => ({ status: 128 }) }),
++	() => killWorkerTree({ pid: 42 }, { platform: "win32", runner: () => { throw Object.assign(new Error("cannot start"), { code: "ENOENT" }); } }),
++];
++const killReturns = killCases.map((runCase) => { try { runCase(); return true; } catch { return false; } });
++let defaultKillOptions = null;
++try { killWorkerTree({ pid: 42 }, { platform: "win32", runner: (_command, _args, options) => { defaultKillOptions = options; return { status: 0 }; } }); } catch {}
++// req: R-2667
++check("R-2667: the hard-kill step's tree kill returns without throwing whatever status it gets or when it cannot start", killReturns.every(Boolean) && defaultKillOptions?.stdio === "ignore", JSON.stringify({ killReturns, defaultKillOptions }));
++
+ // A hard-killed worker leaves the start unpaired while its independently running pi session remains reportable.
+ fs.writeFileSync(LEDGER, "");
+ const hardBrief = path.join(LINKED, "brief.md"); fs.writeFileSync(hardBrief, "Feature: FEAT-006 · Build records\n\nPrecedent:\n- seed\n");
+@@ -113,7 +131,7 @@ if (process.platform === "win32") writeFakePi(hardBin, hardBody);
+ else { const body = path.join(hardBin, "body.cjs"); fs.writeFileSync(body, hardBody); fs.writeFileSync(path.join(hardBin, "pi"), `#!/bin/sh\nexec "${process.execPath}" "${body}" "$@"\n`, { mode: 0o755 }); }
+ const hardWorker = path.join(ROOT, "bin", "pi-worker.mjs");
+ const hardOut = path.join(TD, "hard-out.md");
+-const hardChild = spawn(process.execPath, [hardWorker, "--poll", "0.1", "--stall-secs", "20", "--out", hardOut, "--lane", "report-linked", "--brief", hardBrief], { cwd: LINKED, env: { ...process.env, HOME: hardHome, USERPROFILE: hardHome, PI_CODING_AGENT_DIR: hardAgent, PATH: `${hardBin}${path.delimiter}${process.env.PATH ?? ""}`, HARD_PID: hardPid }, stdio: "ignore" });
++const hardChild = spawn(process.execPath, [hardWorker, "--poll", "60", "--stall-secs", "20", "--out", hardOut, "--lane", "report-linked", "--brief", hardBrief], { cwd: LINKED, env: { ...process.env, HOME: hardHome, USERPROFILE: hardHome, PI_CODING_AGENT_DIR: hardAgent, PATH: `${hardBin}${path.delimiter}${process.env.PATH ?? ""}`, HARD_PID: hardPid }, stdio: "ignore" });
+ const hardClosePromise = new Promise((resolve) => hardChild.once("close", (code, signal) => resolve({ code, signal })));
+ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+ function pidAlive(pid) {
+@@ -128,10 +146,7 @@ async function waitForPidExit(pid) {
+ const hardDeadline = Date.now() + 10_000;
+ while (!(fs.existsSync(hardPid) && fs.existsSync(LEDGER) && fs.statSync(LEDGER).size > 0) && hardChild.exitCode === null && Date.now() < hardDeadline) await new Promise((resolve) => setTimeout(resolve, 25));
+ let hardStarted = fs.existsSync(hardPid) && fs.existsSync(LEDGER) && fs.statSync(LEDGER).size > 0;
+-if (hardStarted) {
+-	if (process.platform === "win32") execFileSync("taskkill", ["/PID", String(hardChild.pid), "/T", "/F"], { stdio: "ignore" });
+-	else hardChild.kill("SIGKILL");
+-}
++if (hardStarted) killWorkerTree(hardChild);
+ const hardClose = await Promise.race([hardClosePromise, new Promise((resolve) => setTimeout(() => resolve({ timeout: true }), 10_000))]);
+ if (hardStarted) {
+ 	const fakePiPid = Number(fs.readFileSync(hardPid, "utf8"));
+diff --git a/packages/nana-pack/tests/test-runner-parallel.test.mjs b/packages/nana-pack/tests/test-runner-parallel.test.mjs
+index d33e9995..6c0f7e66 100644
+--- a/packages/nana-pack/tests/test-runner-parallel.test.mjs
++++ b/packages/nana-pack/tests/test-runner-parallel.test.mjs
+@@ -1,6 +1,6 @@
+ /**
+  * @module packages/nana-pack/tests/test-runner-parallel.test.mjs
+- * @purpose Pin the test runner's --jobs=N parallel-pool contract (R-1470..R-1475, R-1477) from OUTSIDE it.
++ * @purpose Pin the test runner's --jobs=N parallel-pool contract and its delayed-start meeting fixtures from OUTSIDE it.
+  * @inputs scripts/test.mjs, every packages/nana-pack/lib/*.mjs module its import lines name, and the suite config's land dependency (copied
+  *  verbatim into each throwaway root, so the real bytes run, read from source), the fixture test files
+  *  this file writes, and env PROBE_OUT it hands each child
+@@ -49,6 +49,8 @@ function gone(pid, budgetMs = 4000) {
+ 	}
+ }
+ const emptyDir = (d) => { try { return fs.readdirSync(d).length === 0; } catch { return false; } };
++const START_SKEW_MS = 2_500; // chosen 2026-10-23 (R-2668, R-2669): above the old fixtures' overlap windows.
++const RENDEZVOUS_LIMIT_MS = 30_000; // chosen 2026-10-23: about seven times the measured 4,316 ms Windows start skew.
+ 
+ // ── fixture roots ────────────────────────────────────────────────────────────────────────────
+ /** A throwaway repo root: the real runner plus every lib module it imports, plus the given files. */
+@@ -116,15 +118,39 @@ const sleepRecordFixture = (name, ms) => [
+ // R-1470: --jobs=N keeps up to N files running at once; a freed slot starts the next file at
+ // once, never in batches.
+ // ════════════════════════════════════════════════════════════════════════════════════════════
+-const root1470 = mkRoot("r1470", {
+-	"packages/probe/tests/a.test.mjs": sleepRecordFixture("a", 3000),
+-	"packages/probe/tests/b.test.mjs": sleepRecordFixture("b", 1000),
+-	"packages/probe/tests/c.test.mjs": sleepRecordFixture("c", 1000),
+-	"packages/probe/tests/d.test.mjs": sleepRecordFixture("d", 1000),
++const meetingFixture = (name, partners, delayMs = 0, afterMs = 100, skewFrom = null) => [
++	'import * as fs from "node:fs";',
++	'import * as path from "node:path";',
++	'const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));',
++	'const launched = Date.now();',
++	delayMs ? `while (Date.now() - launched < ${delayMs}) await sleep(Math.min(25, ${delayMs} - (Date.now() - launched)));` : '',
++	skewFrom ? `const skewFile = path.join(process.env.PROBE_OUT, ${JSON.stringify(`${skewFrom}.ready`)}); while (!fs.existsSync(skewFile)) await sleep(20); const skewStart = Number(fs.readFileSync(skewFile, "utf8")); while (Date.now() - skewStart < ${delayMs}) await sleep(Math.min(25, ${delayMs} - (Date.now() - skewStart)));` : '',
++	'const start = Date.now();',
++	`fs.writeFileSync(path.join(process.env.PROBE_OUT, ${JSON.stringify(`${name}.ready`)}), String(start));`,
++	`const partnerFiles = ${JSON.stringify(partners.map((partner) => `${partner}.ready`))};`,
++	`const deadline = Date.now() + ${RENDEZVOUS_LIMIT_MS};`,
++	'while (!partnerFiles.every((file) => fs.existsSync(path.join(process.env.PROBE_OUT, file))) && Date.now() < deadline) await sleep(20);',
++	'const sawPartners = partnerFiles.every((file) => fs.existsSync(path.join(process.env.PROBE_OUT, file)));',
++	`await sleep(${afterMs});`,
++	`fs.writeFileSync(path.join(process.env.PROBE_OUT, ${JSON.stringify(`${name}.json`)}), JSON.stringify({ start, end: Date.now(), delayedMs: start - launched, sawPartners }));`,
++	'console.log("PASS ran");',
++	'',
++].join("\n");
++const root1470at2 = mkRoot("r1470-at-2", {
++	"packages/probe/tests/a.test.mjs": meetingFixture("a", ["c"]),
++	"packages/probe/tests/b.test.mjs": meetingFixture("b", [], START_SKEW_MS, 100, "a"),
++	"packages/probe/tests/c.test.mjs": meetingFixture("c", ["a"]),
++	"packages/probe/tests/d.test.mjs": sleepRecordFixture("d", 100),
+ });
+-const run1470at2 = run(root1470, ["--jobs=2"]);
++const run1470at2 = run(root1470at2, ["--jobs=2"]);
+ const ivl1470at2 = intervalsOf(run1470at2.out_dir, ["a", "b", "c", "d"]);
+-const run1470at3 = run(root1470, ["--jobs=3"]);
++const root1470at3 = mkRoot("r1470-at-3", {
++	"packages/probe/tests/a.test.mjs": meetingFixture("a", ["b", "c"]),
++	"packages/probe/tests/b.test.mjs": meetingFixture("b", ["a", "c"], START_SKEW_MS, 100, "a"),
++	"packages/probe/tests/c.test.mjs": meetingFixture("c", ["a", "b"]),
++	"packages/probe/tests/d.test.mjs": sleepRecordFixture("d", 100),
++});
++const run1470at3 = run(root1470at3, ["--jobs=3"]);
+ const ivl1470at3 = intervalsOf(run1470at3.out_dir, ["a", "b", "c", "d"]);
+ const overlap1470at2 = maxOverlap(Object.values(ivl1470at2));
+ const overlap1470at3 = maxOverlap(Object.values(ivl1470at3));
+@@ -136,6 +162,14 @@ check("R-1470: --jobs=2 and --jobs=3 keep exactly that many files running and ne
+ 	run1470at2.code === 0 && run1470at3.code === 0 && overlap1470at2 === 2 && overlap1470at3 === 3 && cStartsBeforeAEnds,
+ 	JSON.stringify({ overlap1470at2, overlap1470at3, ivl1470at2, ivl1470at3 }),
+ );
++// req: R-2669
++check("R-2669: R-1470's pool checks hold when one file starts 2.5 seconds late, at two and three jobs",
++	ivl1470at2.a?.sawPartners === true && ivl1470at2.b?.delayedMs >= START_SKEW_MS
++		&& ivl1470at2.b?.start - ivl1470at2.a?.start >= START_SKEW_MS && cStartsBeforeAEnds && overlap1470at2 === 2
++		&& [ivl1470at3.a, ivl1470at3.b, ivl1470at3.c].every((entry) => entry?.sawPartners === true)
++		&& ivl1470at3.b?.delayedMs >= START_SKEW_MS && ivl1470at3.b?.start - ivl1470at3.a?.start >= START_SKEW_MS && overlap1470at3 === 3,
++	JSON.stringify({ START_SKEW_MS, overlap1470at2, overlap1470at3, ivl1470at2, ivl1470at3 }),
++);
+ 
+ // ════════════════════════════════════════════════════════════════════════════════════════════
+ // R-1471: a parallel run that overlaps reports everything a serial run reports, apart from
+@@ -282,19 +316,28 @@ function isContiguousPair(seq) {
+ // Each fixture also records {start, end}: without that, "no interleaving" would pass vacuously
+ // against a runner that silently ignored --jobs and ran the two files one at a time (never
+ // interleaving because they never overlapped at all) — overlap is a precondition, not a detail.
+-const recordTiming = (name) => [
++const recordTiming = (name, partner, delayMs = 0) => [
+ 	'import * as fs from "node:fs";',
+ 	'import * as path from "node:path";',
+-	"const __start = Date.now();",
+-	`process.on("exit", () => { try { fs.writeFileSync(path.join(process.env.PROBE_OUT, ${JSON.stringify(`${name}.json`)}), JSON.stringify({ start: __start, end: Date.now() })); } catch {} });`,
++	'const __sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));',
++	'const __launched = Date.now();',
++	delayMs ? `while (Date.now() - __launched < ${delayMs}) await __sleep(Math.min(25, ${delayMs} - (Date.now() - __launched)));` : '',
++	delayMs ? `const __skewFile = path.join(process.env.PROBE_OUT, ${JSON.stringify(`${partner}.ready`)}); while (!fs.existsSync(__skewFile)) await __sleep(20); const __skewStart = Number(fs.readFileSync(__skewFile, "utf8")); while (Date.now() - __skewStart < ${delayMs}) await __sleep(Math.min(25, ${delayMs} - (Date.now() - __skewStart)));` : '',
++	'const __start = Date.now();',
++	`fs.writeFileSync(path.join(process.env.PROBE_OUT, ${JSON.stringify(`${name}.ready`)}), String(__start));`,
++	`const __partner = path.join(process.env.PROBE_OUT, ${JSON.stringify(`${partner}.ready`)});`,
++	`const __deadline = Date.now() + ${RENDEZVOUS_LIMIT_MS};`,
++	'while (!fs.existsSync(__partner) && Date.now() < __deadline) await __sleep(20);',
++	'const __sawPartner = fs.existsSync(__partner);',
++	`process.on("exit", () => { try { fs.writeFileSync(path.join(process.env.PROBE_OUT, ${JSON.stringify(`${name}.json`)}), JSON.stringify({ start: __start, end: Date.now(), delayedMs: __start - __launched, sawPartner: __sawPartner })); } catch {} });`,
+ ].join("\n");
+ const taggedLines = (tag, n, delayMs) => [
+ 	"const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));",
+ 	`for (let i = 1; i <= ${n}; i++) { await sleep(${delayMs}); console.log(${JSON.stringify(tag)} + "-" + String(i).padStart(4, "0")); }`,
+ ].join("\n");
+ const rootV1472 = mkRoot("r1472-verbose", {
+-	"packages/probe/tests/v1.test.mjs": [recordTiming("v1"), taggedLines("v1", 40, 25), 'console.log("PASS tagged fixture ran");', ""].join("\n"),
+-	"packages/probe/tests/v2.test.mjs": [recordTiming("v2"), taggedLines("v2", 40, 25), 'console.log("PASS tagged fixture ran");', ""].join("\n"),
++	"packages/probe/tests/v1.test.mjs": [recordTiming("v1", "v2"), taggedLines("v1", 40, 25), 'console.log("PASS tagged fixture ran");', ""].join("\n"),
++	"packages/probe/tests/v2.test.mjs": [recordTiming("v2", "v1", START_SKEW_MS), taggedLines("v2", 40, 25), 'console.log("PASS tagged fixture ran");', ""].join("\n"),
+ });
+ const verboseRun1472 = run(rootV1472, ["--verbose", "--jobs=2"]);
+ const vSeq1472 = ownerSequence(verboseRun1472.out, { tag1: "v1-", tag2: "v2-", result1: "v1.test.mjs", result2: "v2.test.mjs" });
+@@ -306,8 +349,8 @@ const failTaggedLines = (tag, n, delayMs) => [
+ 	"process.exit(1);",
+ ].join("\n");
+ const rootR1472 = mkRoot("r1472-plain", {
+-	"packages/probe/tests/r1.test.mjs": [recordTiming("r1"), failTaggedLines("r1", 25, 25)].join("\n") + "\n",
+-	"packages/probe/tests/r2.test.mjs": [recordTiming("r2"), failTaggedLines("r2", 25, 25)].join("\n") + "\n",
++	"packages/probe/tests/r1.test.mjs": [recordTiming("r1", "r2"), failTaggedLines("r1", 25, 25)].join("\n") + "\n",
++	"packages/probe/tests/r2.test.mjs": [recordTiming("r2", "r1", START_SKEW_MS), failTaggedLines("r2", 25, 25)].join("\n") + "\n",
+ });
+ const plainRun1472 = run(rootR1472, ["--jobs=2"]);
+ const plainSeq1472 = ownerSequence(plainRun1472.out, { tag1: "      | FAIL r1-", tag2: "      | FAIL r2-", result1: "r1.test.mjs", result2: "r2.test.mjs" });
+@@ -318,6 +361,18 @@ check("R-1472: files that ran at the same time print their verbose output, or th
+ 		&& isContiguousPair(vSeq1472) && isContiguousPair(plainSeq1472),
+ 	JSON.stringify({ vSeq1472, plainSeq1472, vOverlap1472, rOverlap1472 }),
+ );
++const v1Timing1472 = readJson(verboseRun1472.out_dir, "v1.json");
++const v2Timing1472 = readJson(verboseRun1472.out_dir, "v2.json");
++const r1Timing1472 = readJson(plainRun1472.out_dir, "r1.json");
++const r2Timing1472 = readJson(plainRun1472.out_dir, "r2.json");
++// req: R-2668
++check("R-2668: R-1472's two files still run at the same time when one starts 2.5 seconds late, in verbose and plain mode",
++	v2Timing1472?.delayedMs >= START_SKEW_MS && r2Timing1472?.delayedMs >= START_SKEW_MS
++		&& v2Timing1472?.start - v1Timing1472?.start >= START_SKEW_MS && r2Timing1472?.start - r1Timing1472?.start >= START_SKEW_MS
++		&& [v1Timing1472, v2Timing1472, r1Timing1472, r2Timing1472].every((entry) => entry?.sawPartner === true)
++		&& vOverlap1472 === 2 && rOverlap1472 === 2,
++	JSON.stringify({ START_SKEW_MS, v1Timing1472, v2Timing1472, r1Timing1472, r2Timing1472, vOverlap1472, rOverlap1472 }),
++);
+ 
+ // ════════════════════════════════════════════════════════════════════════════════════════════
+ // R-1471 (must-meet.md item 3, build-brief-2): the independent review found scripts/test.mjs
+diff --git a/packages/nana-pack/tests/test-runner.test.mjs b/packages/nana-pack/tests/test-runner.test.mjs
+index b86e2174..3c682239 100644
+--- a/packages/nana-pack/tests/test-runner.test.mjs
++++ b/packages/nana-pack/tests/test-runner.test.mjs
+@@ -1,12 +1,13 @@
+ /**
+  * @module packages/nana-pack/tests/test-runner.test.mjs
+- * @purpose Pin the repo test runner's own contract (R-600..R-618) from OUTSIDE it — the runner is
++ * @purpose Pin the repo test runner's own collection, isolation, reporting and cleanup contract from OUTSIDE it — the runner is
+  *  what every other test's verdict depends on, and until now nothing tested it.
+  * @inputs scripts/test.mjs (copied verbatim into each throwaway root, so the real bytes run), the
+  *  fixture test files this file writes, and env OUTER_HOME / PROBE_OUT / TMPDIR it hands the child
+  * @outputs one PASS / FAIL line per check and a non-zero exit when any check failed
+- * @effects process (runs the copied runner as a child per case; one case leaves a detached
+- *  grandchild, reaped here), disk (one mkdtemp tree holding every fixture root, removed at exit)
++ * @effects process (runs the copied runner as a child per case, including one with a runtime preload;
++ *  one case leaves a detached grandchild, reaped here), disk (one mkdtemp tree holding every fixture
++ *  root and the preload, removed at exit)
+  * @errors a FAIL line naming the broken runner behaviour; a non-zero exit code
+  */
+ // The runner is exercised as a CHILD against tiny fixture packages in a temp tree, never against
+@@ -24,7 +25,7 @@ import { tmpDir } from "./tmp-dir.mjs";
+ import { COMPLETION_FILE, COVERAGE_ENV, KNOB_LINE, RECORD_FILE } from "../lib/runtime-map-config.mjs";
+ import { RECORD_FILE_ENV, RECORD_SCHEMA } from "../lib/suite-records-config.mjs";
+ import { WINDOWS_SKIPS } from "../lib/windows-skips-config.mjs";
+-import { checkoutSpellingSkipReason } from "../lib/test-runner-config.mjs";
++import { checkoutSpellingSkipReason, TEMP_REMOVE_RETRIES, TEMP_REMOVE_RETRY_DELAY_MS } from "../lib/test-runner-config.mjs";
+ import { spawn, spawnSync } from "node:child_process";
+ import * as fs from "node:fs";
+ import * as os from "node:os";
+@@ -668,15 +669,74 @@ fs.writeFileSync(forceWin32, 'Object.defineProperty(process, "platform", { value
+ const forceLinux = path.join(TD, "force-linux.mjs");
+ fs.writeFileSync(forceLinux, 'Object.defineProperty(process, "platform", { value: "linux" });\n');
+ /** Like run(), but preloads a module (via --import, never NODE_OPTIONS) that forces process.platform. */
+-function runForced(root, preload) {
++function runForced(root, preload, args = [], extraEnv = {}) {
+ 	const tmp = tmpDir(path.join(TD, "tmpdir-"));
+ 	const out_dir = tmpDir(path.join(TD, "probeout-"));
+-	const env = { ...process.env, TMPDIR: tmp, TEMP: tmp, TMP: tmp, PROBE_OUT: out_dir, OUTER_HOME };
+-	const r = spawnSync(process.execPath, ["--import", pathToFileURL(preload).href, path.join(root, "scripts", "test.mjs")], {
++	const recordFile = path.join(out_dir, "suite-record.json");
++	const env = { ...process.env, TMPDIR: tmp, TEMP: tmp, TMP: tmp, PROBE_OUT: out_dir, OUTER_HOME, [RECORD_FILE_ENV]: recordFile, ...extraEnv };
++	const r = spawnSync(process.execPath, ["--import", pathToFileURL(preload).href, path.join(root, "scripts", "test.mjs"), ...args], {
+ 		cwd: root, env, encoding: "utf8", timeout: 120000,
+ 	});
+-	return { code: r.status, out: (r.stdout ?? "") + (r.stderr ?? ""), out_dir, tmp };
++	return { code: r.status, out: (r.stdout ?? "") + (r.stderr ?? ""), out_dir, tmp, record: readJson(out_dir, "suite-record.json") };
+ }
++
++const busyPreload = path.join(TD, "busy-temp-preload.mjs");
++fs.writeFileSync(busyPreload, [
++	'import fs from "node:fs";',
++	'import * as path from "node:path";',
++	'import { syncBuiltinESMExports } from "node:module";',
++	'const original = fs.rmSync;',
++	'fs.rmSync = function (target, options) {',
++	'  let busy = null;',
++	'  try { busy = fs.readFileSync(path.join(process.env.PROBE_OUT, "busy-folder.txt"), "utf8"); } catch {}',
++	'  if (busy && path.resolve(String(target)) === path.resolve(busy)) {',
++	'    const error = new Error("busy fixture folder"); error.code = "EBUSY"; error.path = target; throw error;',
++	'  }',
++	'  return original.call(this, target, options);',
++	'};',
++	'syncBuiltinESMExports();',
++	'',
++].join("\n"));
++const busyFixture = (pass, record = false) => [
++	'import * as fs from "node:fs";',
++	record ? 'fs.writeFileSync(process.env.PROBE_OUT + "/busy-folder.txt", process.env.TMPDIR);' : '',
++	`console.log(${JSON.stringify(pass ? "PASS fixture passed" : "FAIL fixture failed")});`,
++	pass ? '' : 'process.exitCode = 1;',
++	'',
++].join("\n");
++const busyRoot = mkRoot("busy-temp", {
++	"packages/probe/tests/a-first.test.mjs": busyFixture(true, true),
++	"packages/probe/tests/b-red.test.mjs": busyFixture(false),
++	"packages/probe/tests/c-pass.test.mjs": busyFixture(true),
++	"packages/probe/tests/d-pass.test.mjs": busyFixture(true),
++});
++const busySerial = runForced(busyRoot, busyPreload);
++const busyParallel = runForced(busyRoot, busyPreload, ["--jobs=2"]);
++const allPassRoot = mkRoot("busy-temp-all-pass", {
++	"packages/probe/tests/a-first.test.mjs": busyFixture(true, true),
++	"packages/probe/tests/b-pass.test.mjs": busyFixture(true),
++});
++const busyAllPass = runForced(allPassRoot, busyPreload);
++const busyRunOk = (result, expectedFiles, ownFailures) => {
++	const folder = fs.readFileSync(path.join(result.out_dir, "busy-folder.txt"), "utf8");
++	const cleanupLines = result.out.split(/\r?\n/).filter((line) => line.startsWith("FAIL packages/probe/tests/a-first.test.mjs: temp folder not removed:"));
++	const summary = totals(result.out);
++	return result.code === 1 && summary?.files === expectedFiles && summary.fail === ownFailures + 1
++		&& cleanupLines.length === 1 && cleanupLines[0].includes(folder) && cleanupLines[0].includes("EBUSY")
++		&& result.record?.unnamedFailures?.length === 1 && result.record.unnamedFailures[0].includes(folder) && result.record.unnamedFailures[0].includes("EBUSY")
++		&& labelFor(result.out, "a-first.test.mjs") === "PASS"
++		&& (expectedFiles === 2 || labelFor(result.out, "b-red.test.mjs") === "FAIL")
++		&& ["c-pass.test.mjs", "d-pass.test.mjs"].every((name) => expectedFiles === 2 || labelFor(result.out, name) === "PASS")
++		&& !/^\s+at /m.test(result.out);
++};
++// req: R-2666
++check("R-2666: a finished file whose temp folder stays busy gets one FAIL line naming the file, the folder and the code, counts as one failure, and every other file still runs, serial and parallel",
++	busyRunOk(busySerial, 4, 1) && busyRunOk(busyParallel, 4, 1) && busyRunOk(busyAllPass, 2, 0),
++	JSON.stringify({ serial: { code: busySerial.code, totals: totals(busySerial.out), out: busySerial.out }, parallel: { code: busyParallel.code, totals: totals(busyParallel.out), out: busyParallel.out }, allPass: { code: busyAllPass.code, totals: totals(busyAllPass.out), out: busyAllPass.out } }),
++);
++// req: R-2666
++check("seal: a finished file's temp folder removal retries 5 times on a 100 ms step", TEMP_REMOVE_RETRIES === 5 && TEMP_REMOVE_RETRY_DELAY_MS === 100, JSON.stringify({ TEMP_REMOVE_RETRIES, TEMP_REMOVE_RETRY_DELAY_MS }));
++
+ const win32Run = runForced(rootWindows, forceWin32);
+ const linuxRun = runForced(rootWindows, forceLinux);
+ const ranMarker = (outDir, p) => fs.existsSync(path.join(outDir, marker(p)));
+diff --git a/scripts/test.mjs b/scripts/test.mjs
+index 5c11f231..17972d7e 100644
+--- a/scripts/test.mjs
++++ b/scripts/test.mjs
+@@ -8,7 +8,8 @@
+  *  dir, apps/desk/test and apps/bench/test (e2e, studies and fixture dirs excluded), the declared run-alone
+  *  list (test-runner-config.mjs), and on win32 the declared Windows skip list (windows-skips-config.mjs)
+  * @outputs one PASS / FAIL / SKIP line per file with its check counts and timing, the first 20 failing lines of a red
+- *  file in non-verbose mode, a totals line with warnings and the self-test verdict, and the exit code; with
++ *  file in non-verbose mode, one counted FAIL line when a finished file's temporary folder remains busy,
++ *  a totals line with warnings and the self-test verdict, and the exit code; with
+  *  --jobs=N greater than 1 the same report apart from timings and file-block order, each file's shown output
+  *  and result line written together as one block; while NANA_COVERAGE_DIR is set, also the knob line and,
+  *  per file, a coverage folder with a path/label/seconds record, plus one completion record naming the
+@@ -16,10 +17,12 @@
+  * @effects process (spawns each file as `node --experimental-strip-types` in its own group with a child env
+  *  scrubbed of every ambient NANA_* but the NANA_TEST_* knobs, and of PI_CODING_AGENT_DIR and CLAUDE_CONFIG_DIR, kills that group or taskkills the tree on
+  *  timeout, SIGINT or SIGTERM), disk (a mkdtemp scratch dir, a per-file temp HOME and the self-test
+- *  fixtures, all removed on every exit path; while NANA_COVERAGE_DIR is set, a record and a completion
++ *  fixtures, with each finished file's removals retried and all removed on every exit path when possible;
++ *  while NANA_COVERAGE_DIR is set, a record and a completion
+  *  file under that folder, never removed by this runner; while NANA_SUITE_RECORD_FILE is set, its run record)
+- * @errors exit 1 when any file failed, timed out, died on a signal, matched nothing, or a self-test fixture
+- *  missed its expected verdict; exit 130 on SIGINT and 143 on SIGTERM; exit 0 otherwise
++ * @errors exit 1 when any file failed, timed out, died on a signal, matched nothing, left a temporary
++ *  folder that survived its retries, or a self-test fixture missed its expected verdict; exit 130 on
++ *  SIGINT and 143 on SIGTERM; exit 0 otherwise
+  */
+ // The canonical test path: `npm test` from the repo root.
+ //
+@@ -69,7 +72,13 @@ import { fileURLToPath } from "node:url";
+ import { COMPLETION_FILE, COVERAGE_ENV, KNOB_LINE, RECORD_FILE } from "../packages/nana-pack/lib/runtime-map-config.mjs";
+ import { RECORD_FILE_ENV, RECORD_LINE_PREFIX, RECORD_SCHEMA } from "../packages/nana-pack/lib/suite-records-config.mjs";
+ import { WINDOWS_SKIPS } from "../packages/nana-pack/lib/windows-skips-config.mjs";
+-import { checkoutSpellingSkipReason, JOBS_FLAG, RUN_ALONE } from "../packages/nana-pack/lib/test-runner-config.mjs";
++import {
++	checkoutSpellingSkipReason,
++	JOBS_FLAG,
++	RUN_ALONE,
++	TEMP_REMOVE_RETRIES,
++	TEMP_REMOVE_RETRY_DELAY_MS,
++} from "../packages/nana-pack/lib/test-runner-config.mjs";
+ 
+ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+ const argv = process.argv.slice(2);
+@@ -394,6 +403,19 @@ const selfTestMismatch = [];
+ const suiteFiles = new Array(files.length);
+ const unnamedFailures = [];
+ const display = (f) => (fixtureOf.has(f) ? "(self-test) " + path.basename(f) : rel(f));
++const finishedRemoveOptions = { recursive: true, force: true, maxRetries: TEMP_REMOVE_RETRIES, retryDelay: TEMP_REMOVE_RETRY_DELAY_MS };
++/** Remove a finished file's temporary folder without aborting the remaining run. */
++function removeFinishedTemp(name, folder) {
++	try {
++		fs.rmSync(folder, finishedRemoveOptions);
++		activeFileTmp.delete(folder);
++	} catch (error) {
++		const failure = `${name}: temp folder not removed: ${folder} (${error?.code ?? "unknown"})`;
++		console.log(`FAIL ${failure}`);
++		unnamedFailures.push(failure);
++		tally.FAIL++;
++	}
++}
+ const width = Math.max(...files.map((f) => display(f).length));
+ const started = Date.now();
+ 
+@@ -480,9 +502,8 @@ if (jobs === 1) {
+ 				if (!verbose) for (const l of rep.excerpt) console.log(l);
+ 			}
+ 			if (fx?.holdsPipe) reapPipeHolder();
+-			fs.rmSync(home, { recursive: true, force: true });
+-			fs.rmSync(fileTmp, { recursive: true, force: true });
+-			activeFileTmp.delete(fileTmp);
++			fs.rmSync(home, finishedRemoveOptions);
++			removeFinishedTemp(name, fileTmp);
+ 		}
+ 	} finally {
+ 		cleanup();
+@@ -537,9 +558,8 @@ if (jobs === 1) {
+ 		if (covFolder) writeRecord(covFolder, { path: rel(file), label: rep.label, seconds: Number(secs) });
+ 		perFile[index] = { warn: rep.warn ? `WARN ${name}: FAIL line with exit 0` : null, failed: !rep.ok ? name : null, mismatch: rep.mismatch ? name : null };
+ 		if (fx?.holdsPipe) reapPipeHolder();
+-		fs.rmSync(home, { recursive: true, force: true });
+-		fs.rmSync(fileTmp, { recursive: true, force: true });
+-		activeFileTmp.delete(fileTmp);
++		fs.rmSync(home, finishedRemoveOptions);
++		removeFinishedTemp(name, fileTmp);
+ 	}
+ 
+ 	/** N workers pull the next queued file as soon as they are free — never started in batches. */

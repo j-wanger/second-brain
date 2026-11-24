@@ -1,0 +1,254 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index f0c81d50..d791c1f0 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -1587,6 +1587,10 @@ Status: active
+ | R-1244 | The mutation runner shall take each tunable a table's config names from that config and every other tunable from its config module, and refuse a config key outside the overridable tunables before creating any worktree, naming the key, with exit 2. | implemented | `packages/nana-pack/tests/mutation-runner.test.mjs::mutation runner: sealed values: the option names, exits 2 and 3, the child's node argument, the drain, the taskkill arguments, the .ts checker command, the npm keys and the overridable tunables, and every config value has its provenance beside it`, `packages/nana-pack/tests/mutation-runner.test.mjs::mutation runner: a table config that names one overridable tunable changes only that one, and a config key outside the overridable tunables is refused with exit 2, naming it, before any worktree is created` |
+ | R-1270 | WHILE `NANA_COVERAGE_DIR` is unset, the test runner shall print no knob line, write no record or completion file, and pass each test file the caller's `NODE_V8_COVERAGE` and `NODE_OPTIONS` unchanged. | implemented | `packages/nana-pack/tests/test-runner.test.mjs::R-1270: with the coverage knob unset, the runner prints no knob line, writes no record or completion file, and passes the caller's NODE_V8_COVERAGE and NODE_OPTIONS unchanged, absent or set` |
+ | R-1322 | The mutation runner shall create and reset its scratch worktrees with `core.autocrlf` off, so each holds the committed bytes. | implemented | `packages/nana-pack/tests/mutation-runner.test.mjs::R-1322: a scratch worktree from a repository with core.autocrlf=true holds the committed LF bytes, and a pair whose anchor spans a line break applies` |
++| R-1380 | WHERE the platform is win32, the test runner shall SKIP each test file on the declared Windows skip list without starting it, printing that file's declared reason. | planned | — |
++| R-1381 | WHERE the platform is not win32, the test runner shall run each test file on the declared Windows skip list. | planned | — |
++| R-1382 | WHERE the platform is win32, the test runner shall run each desk or bench test file that is not on the declared Windows skip list and whose other declared preconditions hold. | planned | — |
++| R-1383 | The declared Windows skip list shall name only test files the runner collects from apps/desk/test or apps/bench/test. | planned | — |
+ 
+ ## FEAT-032 · Keep instructions and documentation accurate
+ Purpose: Check documentation and skill commands against the interfaces and files they claim to describe.
+diff --git a/docs/requirements-tree.md b/docs/requirements-tree.md
+index 21e5f019..26137f7c 100644
+--- a/docs/requirements-tree.md
++++ b/docs/requirements-tree.md
+@@ -220,7 +220,7 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+     Parent: CAP-06 · Rows: 22 · IDs: R-265, R-432, R-447–R-450, R-452–R-454, R-458, R-459, R-465, R-493–R-499, R-940, R-943, R-944
+ - **CAP-07 · Keep code and promises checkable**
+   Purpose: Make requirements, code structure, checks and engineering rules inspectable with explicit limits.
+-  Parent: — · Rows: 219 · IDs: R-084–R-107, R-243, R-247, R-287–R-294, R-544, R-578–R-580, R-583, R-598–R-619, R-626, R-627, R-629, R-644, R-648, R-649, R-655–R-658, R-680, R-681, R-756, R-757, R-782–R-794, R-860–R-864, R-866, R-868, R-870, R-898, R-899, R-910–R-918, R-920, R-948, R-949, R-993, R-994, R-1000, R-1001, R-1012–R-1030, R-1038, R-1040–R-1043, R-1154–R-1184, R-1187, R-1230–R-1244, R-1270–R-1278, R-1301, R-1322, R-1361, G-001–G-022
++  Parent: — · Rows: 223 · IDs: R-084–R-107, R-243, R-247, R-287–R-294, R-544, R-578–R-580, R-583, R-598–R-619, R-626, R-627, R-629, R-644, R-648, R-649, R-655–R-658, R-680, R-681, R-756, R-757, R-782–R-794, R-860–R-864, R-866, R-868, R-870, R-898, R-899, R-910–R-918, R-920, R-948, R-949, R-993, R-994, R-1000, R-1001, R-1012–R-1030, R-1038, R-1040–R-1043, R-1154–R-1184, R-1187, R-1230–R-1244, R-1270–R-1278, R-1301, R-1322, R-1361, R-1380–R-1383, G-001–G-022
+   - **FEAT-028 · Maintain requirement identity and trace links**
+     Purpose: Keep stable requirement records and syntactic test links, while making the checker's limited guarantees explicit.
+     Status: active
+@@ -240,7 +240,7 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+     Purpose: Execute the test suite with appropriate collection, isolation, liveness, output and environmental controls.
+     Status: active
+     Also applies: —
+-    Parent: CAP-07 · Rows: 54 · IDs: R-544, R-600–R-619, R-626, R-627, R-648, R-898, R-899, R-910–R-918, R-948, R-949, R-1230–R-1244, R-1270, R-1322
++    Parent: CAP-07 · Rows: 58 · IDs: R-544, R-600–R-619, R-626, R-627, R-648, R-898, R-899, R-910–R-918, R-948, R-949, R-1230–R-1244, R-1270, R-1322, R-1380–R-1383
+   - **FEAT-032 · Keep instructions and documentation accurate**
+     Purpose: Check documentation and skill commands against the interfaces and files they claim to describe.
+     Status: active
+diff --git a/packages/nana-pack/lib/windows-skips-config.mjs b/packages/nana-pack/lib/windows-skips-config.mjs
+new file mode 100644
+index 00000000..ee34ffee
+--- /dev/null
++++ b/packages/nana-pack/lib/windows-skips-config.mjs
+@@ -0,0 +1,59 @@
++/**
++ * @module packages/nana-pack/lib/windows-skips-config.mjs
++ * @purpose Declare the whole-file Windows test skips the runner (scripts/test.mjs) reads on win32.
++ * @inputs none
++ * @outputs WINDOWS_SKIPS
++ * @effects none
++ * @errors none
++ */
++// Provenance: measured on CI Windows run 2 at 3bd044e
++// (docs/reviews/win-impact-paths-2026-10-18/ci-windows-run-2.log); declared by Jake 2026-10-17.
++// These 20 desk and bench files failed there and nowhere else — live-feel and the other nine
++// bench files were green on that same run and keep running. R-1383 holds this list to only test
++// files the runner actually collects from apps/desk/test or apps/bench/test.
++
++// cause (desk, 13 files): resolvePiPackage's `npm root -g` and `pi --version` probes run .cmd
++// shims through execFileSync with no shell, which Node does not run on Windows, and the error is
++// swallowed (inferred from pi-session.mjs:169-182); the server stops with "cannot start"
++// (server.mjs:129).
++const RESOLVER_CANNOT_START = "resolvePiPackage cannot tie pi to a package: its npm root -g and pi --version probes run .cmd shims through execFileSync with no shell, which Node does not run on Windows, and the error is swallowed (inferred); the server stops with \"cannot start\" (server.mjs:129)";
++
++// cause (desk, 2 files): the test harness, not the server, is the bug.
++const HARNESS_PATHNAME = "the harness passes new URL(..).pathname as a Windows path (e.g. D:\\D:\\...\\server.mjs), and the server behind it hits the resolver bug above (inferred)";
++
++// cause (desk, 1 file): a platform-independent result; macOS already covers it.
++const LAUNCHER_REGEX = "a source scan whose launcher regex expects \"/\"; the result is platform-independent and already covered on macOS";
++
++// cause (bench, 1 file): cannot exist on Windows, a real limit rather than a bug.
++const NO_POSIX_MODE_BITS = "the test asserts the directory is 0700, which Windows has no POSIX mode bits to hold";
++
++// cause (bench, 2 files): a test bug — expectations are POSIX-shaped.
++const POSIX_PATH_EXPECTATION = "expected values are written as POSIX paths";
++
++// cause (bench, 1 file): a test bug, with a suspected bench bug alongside it.
++const SHEBANG_JUDGE = "stub judges are extensionless shebang files Windows cannot start (ENOENT); the judge's cwd: \"/tmp\" is also suspect (inferred)";
++
++const reason = (app, cause) => `win32: ${app} not supported on Windows (declared 2026-10-17): ${cause}`;
++
++export const WINDOWS_SKIPS = Object.freeze({
++	"apps/desk/test/app-listener.test.mjs": reason("desk", RESOLVER_CANNOT_START),
++	"apps/desk/test/buffer-caps.test.mjs": reason("desk", RESOLVER_CANNOT_START),
++	"apps/desk/test/changes-endpoint.test.mjs": reason("desk", RESOLVER_CANNOT_START),
++	"apps/desk/test/crash-paths.test.mjs": reason("desk", RESOLVER_CANNOT_START),
++	"apps/desk/test/pi-087-entries.test.mjs": reason("desk", RESOLVER_CANNOT_START),
++	"apps/desk/test/pi-resolution.test.mjs": reason("desk", RESOLVER_CANNOT_START),
++	"apps/desk/test/pi-rpc-contract.test.mjs": reason("desk", RESOLVER_CANNOT_START),
++	"apps/desk/test/pi-session-parity.test.mjs": reason("desk", RESOLVER_CANNOT_START),
++	"apps/desk/test/prompt-detach.test.mjs": reason("desk", RESOLVER_CANNOT_START),
++	"apps/desk/test/spawn-and-persist.test.mjs": reason("desk", RESOLVER_CANNOT_START),
++	"apps/desk/test/stage-key-persistence.test.mjs": reason("desk", RESOLVER_CANNOT_START),
++	"apps/desk/test/teardown-invariants.test.mjs": reason("desk", RESOLVER_CANNOT_START),
++	"apps/desk/test/usage-line.test.mjs": reason("desk", RESOLVER_CANNOT_START),
++	"apps/desk/test/host-rule.test.mjs": reason("desk", HARNESS_PATHNAME),
++	"apps/desk/test/origin-rule.test.mjs": reason("desk", HARNESS_PATHNAME),
++	"apps/desk/test/knowledge-home-isolation.test.mjs": reason("desk", LAUNCHER_REGEX),
++	"apps/bench/test/agentdir.test.mjs": reason("bench", NO_POSIX_MODE_BITS),
++	"apps/bench/test/argv.test.mjs": reason("bench", POSIX_PATH_EXPECTATION),
++	"apps/bench/test/usage.test.mjs": reason("bench", POSIX_PATH_EXPECTATION),
++	"apps/bench/test/catch-ledger.test.mjs": reason("bench", SHEBANG_JUDGE),
++});
+diff --git a/packages/nana-pack/tests/requirements-tree.test.mjs b/packages/nana-pack/tests/requirements-tree.test.mjs
+index afa23b89..04068284 100644
+--- a/packages/nana-pack/tests/requirements-tree.test.mjs
++++ b/packages/nana-pack/tests/requirements-tree.test.mjs
+@@ -37,7 +37,7 @@ check("R-291: committed outline equals a fresh render", map === actual.outline,
+ // req: R-291
+ check("R-291: committed outline fields and row IDs match the real ledger", checkOutlineFields(map, actual.parsed).length === 0, checkOutlineFields(map, actual.parsed).join("; "));
+ // req: R-291
+-check("R-291: every real heading's committed IDs survive expansion and leaf counts total 1,215", (() => {
++check("R-291: every real heading's committed IDs survive expansion and leaf counts total 1,219", (() => {
+   const outlineLines = map.split("\n");
+   let leafTotal = 0;
+   for (const heading of actual.parsed.headings) {
+@@ -51,8 +51,8 @@ check("R-291: every real heading's committed IDs survive expansion and leaf coun
+     if (!children) leafTotal += heading.rows.length;
+     if (ids.length !== source.length || [...ids].sort().join(",") !== [...source].sort().join(",")) return false;
+   }
+-  return leafTotal === 1215;
+-})(), "committed IDs differ or leaf total is not 1,215");
++  return leafTotal === 1219;
++})(), "committed IDs differ or leaf total is not 1,219");
+ function isDescendant(candidate, ancestor) {
+   let parent = candidate.parent;
+   while (parent) { if (parent === ancestor) return true; parent = parent.parent; }
+diff --git a/packages/nana-pack/tests/runtime-map.test.mjs b/packages/nana-pack/tests/runtime-map.test.mjs
+index 5d39de10..771e635c 100644
+--- a/packages/nana-pack/tests/runtime-map.test.mjs
++++ b/packages/nana-pack/tests/runtime-map.test.mjs
+@@ -30,6 +30,7 @@ const RUNNER = path.join(REPO, "scripts", "test.mjs");
+ const TEST_LOCKED = path.join(REPO, "scripts", "test-locked.mjs");
+ const RUNTIME_MEASURE = path.join(REPO, "scripts", "runtime-measure.mjs");
+ const RUNTIME_MAP_CONFIG = path.join(REPO, "packages", "nana-pack", "lib", "runtime-map-config.mjs");
++const WINDOWS_SKIPS_CONFIG = path.join(REPO, "packages", "nana-pack", "lib", "windows-skips-config.mjs");
+ const RUNTIME_MAP_READER = path.join(REPO, "packages", "nana-pack", "lib", "runtime-map.mjs");
+ const CODE_MAP = path.join(REPO, "scripts", "code-map.mjs");
+ const GENERATOR = path.join(REPO, "templates", "typescript", "template", "scripts", "code-map.mjs");
+@@ -63,6 +64,7 @@ const MM2_SLEEP_MS = 300; // chosen: a lower bound the recorded seconds must cle
+ const rootMM2 = mkGitFixture("mm2", {
+ 	"scripts/test.mjs": fs.readFileSync(RUNNER, "utf8"),
+ 	"packages/nana-pack/lib/runtime-map-config.mjs": fs.readFileSync(RUNTIME_MAP_CONFIG, "utf8"),
++	"packages/nana-pack/lib/windows-skips-config.mjs": fs.readFileSync(WINDOWS_SKIPS_CONFIG, "utf8"),
+ 	"packages/probe/moduleA.mjs": "export const A = 1;\n",
+ 	"packages/probe/moduleB.mjs": "export const B = 2;\n",
+ 	"packages/probe/moduleC.mjs": "export const C = 4;\n",
+@@ -429,6 +431,7 @@ const mainMM9 = mkGitFixture("mm9-main", {
+ 	"scripts/code-map.mjs": fs.readFileSync(CODE_MAP, "utf8"),
+ 	"templates/typescript/template/scripts/code-map.mjs": fs.readFileSync(GENERATOR, "utf8"),
+ 	"packages/nana-pack/lib/runtime-map-config.mjs": fs.readFileSync(RUNTIME_MAP_CONFIG, "utf8"),
++	"packages/nana-pack/lib/windows-skips-config.mjs": fs.readFileSync(WINDOWS_SKIPS_CONFIG, "utf8"),
+ 	"packages/nana-pack/lib/runtime-map.mjs": fs.readFileSync(RUNTIME_MAP_READER, "utf8"),
+ 	"packages/probe/moduleMM9.mjs": "export const M = 1;\n",
+ 	"packages/probe/tests/a.test.mjs": [
+diff --git a/packages/nana-pack/tests/test-runner.test.mjs b/packages/nana-pack/tests/test-runner.test.mjs
+index f4539717..22725e9b 100644
+--- a/packages/nana-pack/tests/test-runner.test.mjs
++++ b/packages/nana-pack/tests/test-runner.test.mjs
+@@ -22,15 +22,17 @@
+ // Run: node --experimental-strip-types packages/nana-pack/tests/test-runner.test.mjs
+ import { tmpDir } from "./tmp-dir.mjs";
+ import { COMPLETION_FILE, COVERAGE_ENV, KNOB_LINE, RECORD_FILE } from "../lib/runtime-map-config.mjs";
++import { WINDOWS_SKIPS } from "../lib/windows-skips-config.mjs";
+ import { spawn, spawnSync } from "node:child_process";
+ import * as fs from "node:fs";
+ import * as os from "node:os";
+ import * as path from "node:path";
+-import { fileURLToPath } from "node:url";
++import { fileURLToPath, pathToFileURL } from "node:url";
+ 
+ const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
+ const RUNNER = path.join(REPO, "scripts", "test.mjs");
+ const RUNTIME_MAP_CONFIG = path.join(REPO, "packages", "nana-pack", "lib", "runtime-map-config.mjs");
++const WINDOWS_SKIPS_CONFIG = path.join(REPO, "packages", "nana-pack", "lib", "windows-skips-config.mjs");
+ const TD = fs.realpathSync.native(tmpDir(path.join(os.tmpdir(), "runner-test-")));
+ // an isolated HOME for this file too, so it holds when run directly and not through the runner;
+ // OUTER_HOME is what a fixture's per-file HOME must NOT be
+@@ -52,6 +54,7 @@ function mkRoot(name, files) {
+ 	fs.copyFileSync(RUNNER, path.join(root, "scripts", "test.mjs"));
+ 	fs.mkdirSync(path.join(root, "packages", "nana-pack", "lib"), { recursive: true });
+ 	fs.copyFileSync(RUNTIME_MAP_CONFIG, path.join(root, "packages", "nana-pack", "lib", "runtime-map-config.mjs"));
++	fs.copyFileSync(WINDOWS_SKIPS_CONFIG, path.join(root, "packages", "nana-pack", "lib", "windows-skips-config.mjs"));
+ 	for (const [rel, body] of Object.entries(files)) {
+ 		const p = path.join(root, rel);
+ 		fs.mkdirSync(path.dirname(p), { recursive: true });
+@@ -516,6 +519,68 @@ const helperRoot = fs.readFileSync(helperProbe, "utf8");
+ // req: R-917
+ check("the shared temp helper removes its registered root when the process exits", helperRun.status === 0 && !fs.existsSync(helperRoot));
+ 
++// ── case J: the declared Windows skip list (R-1380, R-1381, R-1382, R-1383) ──────────────────
++// One fixture root, two runs: the real runner's own process.platform checks (posix, SKIPS, …)
++// read process.platform directly, so a preloaded `--import` that overrides it with
++// Object.defineProperty steers the runner's own logic — passed through argv, never NODE_OPTIONS,
++// so the children this preloaded process spawns keep their real platform. `os.tmpdir()` also
++// reads process.platform on every call (proven empirically: forced win32 honours TEMP/TMP, which
++// run()/runForced() already supply), but `path.sep` and `fileURLToPath` stay on the host flavour
++// — which is why the real Windows leg, not this forced run, is the platform evidence (see
++// windows-skips-config.mjs's provenance comment and the lane's known limits).
++const relRepo = (p) => path.relative(REPO, p).split(path.sep).join("/");
++const realTestsIn = (dir) => fs.existsSync(dir)
++	? fs.readdirSync(dir, { withFileTypes: true }).filter((e) => e.isFile() && e.name.endsWith(".test.mjs")).map((e) => relRepo(path.join(dir, e.name)))
++	: [];
++const listedPaths = Object.keys(WINDOWS_SKIPS);
++const realDeskBenchPaths = [...realTestsIn(path.join(REPO, "apps", "desk", "test")), ...realTestsIn(path.join(REPO, "apps", "bench", "test"))];
++const windowsFixturePaths = [...new Set([...listedPaths, ...realDeskBenchPaths])];
++const marker = (p) => p.split("/").join("__") + ".ran";
++const windowsFixtureBody = (p) => [
++	'import * as fs from "node:fs";',
++	'import * as path from "node:path";',
++	`fs.writeFileSync(path.join(process.env.PROBE_OUT, ${JSON.stringify(marker(p))}), "ran");`,
++	'console.log("PASS fixture ran");',
++	"",
++].join("\n");
++const windowsFixtureFiles = {};
++for (const p of windowsFixturePaths) windowsFixtureFiles[p] = windowsFixtureBody(p);
++const rootWindows = mkRoot("windows-skips", {
++	...windowsFixtureFiles,
++	"apps/bench/.ext/pi-web-access/package.json": "{}\n",
++});
++const forceWin32 = path.join(TD, "force-win32.mjs");
++fs.writeFileSync(forceWin32, 'Object.defineProperty(process, "platform", { value: "win32" });\n');
++const forceLinux = path.join(TD, "force-linux.mjs");
++fs.writeFileSync(forceLinux, 'Object.defineProperty(process, "platform", { value: "linux" });\n');
++/** Like run(), but preloads a module (via --import, never NODE_OPTIONS) that forces process.platform. */
++function runForced(root, preload) {
++	const tmp = tmpDir(path.join(TD, "tmpdir-"));
++	const out_dir = tmpDir(path.join(TD, "probeout-"));
++	const env = { ...process.env, TMPDIR: tmp, TEMP: tmp, TMP: tmp, PROBE_OUT: out_dir, OUTER_HOME };
++	const r = spawnSync(process.execPath, ["--import", pathToFileURL(preload).href, path.join(root, "scripts", "test.mjs")], {
++		cwd: root, env, encoding: "utf8", timeout: 120000,
++	});
++	return { code: r.status, out: (r.stdout ?? "") + (r.stderr ?? ""), out_dir, tmp };
++}
++const win32Run = runForced(rootWindows, forceWin32);
++const linuxRun = runForced(rootWindows, forceLinux);
++const ranMarker = (outDir, p) => fs.existsSync(path.join(outDir, marker(p)));
++
++// req: R-1380
++check("R-1380: win32 SKIPs each file on the declared Windows skip list with its reason and never starts it", listedPaths.length > 0 && listedPaths.every((p) =>
++	labelFor(win32Run.out, p) === "SKIP" && lineFor(win32Run.out, p).includes(WINDOWS_SKIPS[p]) && !ranMarker(win32Run.out_dir, p)));
++// req: R-1381
++check("R-1381: off win32 each file on the declared Windows skip list runs", listedPaths.length > 0 && listedPaths.every((p) =>
++	labelFor(linuxRun.out, p) === "PASS" && ranMarker(linuxRun.out_dir, p)));
++// req: R-1382
++const unlistedDeskBenchPaths = windowsFixturePaths.filter((p) => !Object.hasOwn(WINDOWS_SKIPS, p));
++check("R-1382: win32 still runs each desk and bench file off the declared Windows skip list", unlistedDeskBenchPaths.length > 0 && unlistedDeskBenchPaths.every((p) =>
++	labelFor(win32Run.out, p) === "PASS" && ranMarker(win32Run.out_dir, p)));
++// req: R-1383
++check("R-1383: the declared Windows skip list names only collected desk and bench test files", listedPaths.length > 0 && listedPaths.every((p) =>
++	/^apps\/(desk|bench)\/test\/[^/]+\.test\.mjs$/.test(p) && fs.existsSync(path.join(REPO, p))));
++
+ fs.rmSync(TD, { recursive: true, force: true });
+ console.log(fails ? `\n${fails} check(s) failed` : "\nall checks passed");
+ process.exit(fails ? 1 : 0);

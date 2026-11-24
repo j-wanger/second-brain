@@ -1,0 +1,43 @@
+diff --git a/docs/code-map.md b/docs/code-map.md
+index 8e65afec..3a8b68ae 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -1071,7 +1071,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **outputs** — a human-readable reason for a risky command, or null.
+ - **effects** — none
+ - **errors** — none; non-string input is treated as an empty command.
+-- **callers** — `packages/nana-pack/extensions/nana-gate.ts`, `packages/nana-pack/tests/pipe-guard.test.mjs`, `packages/nana-setup/lib/verifier-hook.mjs`
++- **callers** — `packages/nana-pack/extensions/nana-gate.ts`, `packages/nana-pack/tests/pipe-guard.test.mjs`, `packages/nana-setup/lib/verifier-hook.mjs`, `packages/nana-setup/tests/verifier-pipe.test.mjs`
+ - **callees** — —
+ 
+ ### `packages/nana-pack/lib/prompt-sections.mjs`
+@@ -1942,7 +1942,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **effects** — disk (throwaway home), process (runs the hook with fixture stdin).
+ - **errors** — an assertion failure exits nonzero.
+ - **callers** — —
+-- **callees** — `packages/nana-setup/claude/hooks/verifier-pipe.mjs`, `packages/nana-setup/lib/doctor.mjs`, `packages/nana-setup/lib/paths.mjs`, `packages/nana-setup/lib/settings.mjs`, `packages/nana-setup/tests/tmp-dir.mjs`
++- **callees** — `packages/nana-pack/lib/pipe-guard.mjs`, `packages/nana-setup/claude/hooks/verifier-pipe.mjs`, `packages/nana-setup/lib/doctor.mjs`, `packages/nana-setup/lib/paths.mjs`, `packages/nana-setup/lib/settings.mjs`, `packages/nana-setup/tests/tmp-dir.mjs`
+ 
+ ### `packages/nana-setup/tests/win32-degrade.test.mjs`
+ 
+diff --git a/packages/nana-setup/tests/verifier-pipe.test.mjs b/packages/nana-setup/tests/verifier-pipe.test.mjs
+index 18d1e3f7..ab15c216 100644
+--- a/packages/nana-setup/tests/verifier-pipe.test.mjs
++++ b/packages/nana-setup/tests/verifier-pipe.test.mjs
+@@ -15,6 +15,7 @@ import { desiredHooks } from "../lib/settings.mjs";
+ import { diagnose } from "../lib/doctor.mjs";
+ import { resolveLayout } from "../lib/paths.mjs";
+ import { runHook } from "../claude/hooks/verifier-pipe.mjs";
++import { verifierPipeReason } from "../../nana-pack/lib/pipe-guard.mjs";
+ 
+ let failures = 0;
+ const check = (title, pass, extra = "") => {
+@@ -30,7 +31,7 @@ const installedHook = path.join(installedHome, ".claude", "hooks", "verifier-pip
+ const invokeInstalledHook = (input) => spawnSync(process.execPath, [installedHook], { input, encoding: "utf8" });
+ const hit = invokeInstalledHook(JSON.stringify({ hook_event_name: "PreToolUse", tool_name: "Bash", tool_input: { command: "npm test | tail -1 && git commit -m done" } }));
+ // req: R-984
+-check("installed symlink asks on a verifier-pipe hit", install.status === 0 && fs.realpathSync(installedHook) === hook && hit.status === 0 && JSON.parse(hit.stdout).hookSpecificOutput.permissionDecision === "ask" && /permissionDecisionReason/.test(hit.stdout));
++check("installed symlink asks on a verifier-pipe hit", install.status === 0 && fs.realpathSync(installedHook) === hook && hit.status === 0 && JSON.stringify(JSON.parse(hit.stdout).hookSpecificOutput) === JSON.stringify({ hookEventName: "PreToolUse", permissionDecision: "ask", permissionDecisionReason: verifierPipeReason("npm test | tail -1 && git commit -m done") }));
+ const ordinary = invokeInstalledHook(JSON.stringify({ hook_event_name: "PreToolUse", tool_name: "Bash", tool_input: { command: "git status" } }));
+ // req: R-984
+ check("installed symlink abstains on an unrelated command", ordinary.status === 0 && ordinary.stdout === "" && ordinary.stderr === "");

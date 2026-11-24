@@ -1,0 +1,731 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index f69da971..e201c212 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -1454,14 +1454,14 @@ cover).
+ | R-863 | The TypeScript code-map generator shall accept a match of any of its four import-detection patterns only when the from/import keyword it starts with sits in executable code, never inside a line comment, a block comment, a quoted string, or template-literal text. | retired | retired 2026-10-05 (map-test-links lane, astra r2 round 3, `docs/reviews/map-test-links-2026-10-05/astra-r2.md`): the lexer this row named fixed the class it targeted (comment/string text making a spurious edge — 0 edges changed on nana-pi either way) while itself LOSING real edges in ordinary code (a division misread right after a completed template or object literal; a `//` comment ended by CR or U+2028, not just LF) and still fabricating edges from valid multi-line strings (an escaped CRLF continuation, a raw U+2028, both legal inside a string). A lost edge is worse than the spurious edge it replaced. Subtracted before landing; superseded by R-864's guard, also later retired. Id never reused. |
+ | R-864 | WHEN a module names an import whose keyword (from/import) sits on a line whose first non-blank characters are //, or are * with no */ anywhere on that line, the TypeScript code-map generator shall record no import edge for it. | retired | retired 2026-10-05 (map-test-links lane, astra r3, `docs/reviews/map-test-links-2026-10-05/astra-r3.md`): the guard this row named lost real imports — a generator method (`*load() { yield import(...) }`), a leading `*` multiplying an awaited import's property, and a `//` that opens a line only because a multi-line string or a backslash continuation put it there. Each is ordinary, valid JavaScript. Subtracted before landing; the four patterns match raw source again, as on `main`, with no filter in its place (see Open questions). Id never reused. |
+ | R-649 | WHEN `npm run req:rows` names a file, nana-pi's rows lister shall print ids marked by direct importing test files and then ids marked only by transitive importing test files; the output states that the list is neither complete nor exact and gives the live untested-row count; files with no marked test-file importer receive an unknown result rather than an empty list. | implemented | `packages/nana-pack/tests/requirement-rows.test.mjs::direct and transitive tiers contain the right marked rows and are disjoint`; `packages/nana-pack/tests/requirement-rows.test.mjs::each file output carries the incomplete and inexact label with the untested count`; `packages/nana-pack/tests/requirement-rows.test.mjs::files without marked test callers print unknown, including an unmapped file`; `packages/nana-pack/tests/requirement-rows.test.mjs::CLI reports a file with no marked test caller as unknown` (mutations: direct-only red; label removal red; empty unknown red) |
+-| R-1271 | WHEN a measurement completes, the runtime data shall credit each test file with the tracked files its process and its node child processes executed, a child started with an environment that lacks the coverage variable included, and record the test file's PASS, FAIL or SKIP label and seconds. | planned | — |
++| R-1271 | WHEN a measurement completes, the runtime data shall credit each test file with the tracked files its process and its node child processes executed, a child started with an environment that lacks the coverage variable included, and record the test file's PASS, FAIL or SKIP label and seconds. | implemented | `packages/nana-pack/tests/runtime-map.test.mjs::R-1271: a fixture measurement credits each test file with the tracked files it ran, a node child's files included when the child's environment lacks the coverage variable, with the file's label and seconds, and credits no untracked file` |
+ | R-1272 | WHEN runtime data exists, the impact command shall print the code-map generator's output byte for byte and then, under each named file, the measured test files that executed it longest first with their seconds and any non-PASS label, a zero line for a file no measured test ran, and a closing line that says what is not counted. | planned | — |
+ | R-1273 | IF no runtime data exists, THEN the impact command shall print one note naming `npm run map:measure` after the generator's output and exit with the generator's exit code. | planned | — |
+ | R-1274 | WHEN git tracks a file the runtime data does not hold, the data holds a file git no longer tracks, or a tracked file's content differs from its recorded hash, the impact command shall mark the whole runtime section stale, a section with no measured test included. | planned | — |
+-| R-1275 | IF the suite exits without a completion record, or with one whose file count differs from the records read, THEN the measure command shall leave any earlier runtime data unchanged and exit non-zero. | planned | — |
++| R-1275 | IF the suite exits without a completion record, or with one whose file count differs from the records read, THEN the measure command shall leave any earlier runtime data unchanged and exit non-zero. | implemented | `packages/nana-pack/tests/runtime-map.test.mjs::R-1275: a run with no completion record, or with a count that differs from the records read, leaves the earlier runtime data byte for byte unchanged and exits non-zero` |
+ | R-1276 | The map check shall give the same output and exit code whatever the runtime data holds. | planned | — |
+-| R-1277 | WHERE the platform is not Windows, WHEN the measure command receives SIGINT or SIGTERM, once or twice, while the suite runs, it shall end the suite's whole process tree, remove its coverage folder, signal no process outside that tree, and exit non-zero. | planned | — |
+-| R-1278 | WHEN no data-file override is set, the measure command shall write the runtime data to `nana/runtime-map.json` under the repository's git common directory, creating the `nana` folder, so that a run from a linked worktree is read by the impact command in the main checkout. | planned | — |
++| R-1277 | WHERE the platform is not Windows, WHEN the measure command receives SIGINT or SIGTERM, once or twice, while the suite runs, it shall end the suite's whole process tree, remove its coverage folder, signal no process outside that tree, and exit non-zero. | implemented | `packages/nana-pack/tests/runtime-map.test.mjs::R-1277: off Windows, SIGINT or SIGTERM sent twice to the measure command while a fake three-level suite runs ends the whole tree within the stop wait, removes the coverage folder, leaves the caller alive and exits non-zero` |
++| R-1278 | WHEN no data-file override is set, the measure command shall write the runtime data to `nana/runtime-map.json` under the repository's git common directory, creating the `nana` folder, so that a run from a linked worktree is read by the impact command in the main checkout. | implemented | `packages/nana-pack/tests/runtime-map.test.mjs::R-1278: run from a linked worktree with no override, the real measure command writes nana/runtime-map.json under the git common directory and impact in the main checkout reads it` |
+ 
+ ## FEAT-030 · Get trustworthy feedback after edits
+ Purpose: Run matching checks after file edits and communicate failures, timeouts, skipped work and evidence state correctly.
+diff --git a/code-map.config.json b/code-map.config.json
+index edaadc99..9eaa741c 100644
+--- a/code-map.config.json
++++ b/code-map.config.json
+@@ -1,5 +1,5 @@
+ {
+-  "$comment": "nana-pi's own map, generated by the generator this repo ships (scripts/code-map.mjs is a shim over templates/typescript/template/scripts/code-map.mjs). Two layers: the apps and the repo's own scripts on top, the packages under them — within a layer imports are free, and nothing in a package may import an app. One 'packages' entry with an empty prefix because nana-pi publishes as ONE package (`pi install git:` installs the whole repo), so a relative import between its directories — packages/nana-knowledge/lib -> packages/nana-pack/lib/display.mjs, apps/desk -> packages/nana-stage/lib/sign.mjs — crosses no published boundary. The six test roots are mapped too, each declared layerExempt: a test module is a module (the 'every module' contract has to reach the suite, or a dropped test header fails nothing), and a test may import across the layer direction. They are declared as roots in their own right so the exemption applies — apps/desk/test and apps/bench/test also sit under the apps/desk and apps/bench roots, which is harmless duplication. 'ignore' names what sits under a root but is outside the map: the three paths that exist only as text INSIDE a test (`apps/bench/test/src.mjs`, `apps/bench/lib/blocks.mjs`, `packages/nana-pack/ts-probe.ts` are fixture sources a test writes at runtime and quotes an import of, which the regex scanner cannot tell from a real edge), the recorded study trees, the browser-only e2e suites, the fixture trees, and templates/ (shipped template SOURCE, whose contract headers name the RENDERED project's paths, not this repo's — so the shims' import of the generator is an external edge). Exemptions are the three bench modules content-pinned by a closed study's fingerprint (apps/bench/studies/tool-profiles-2026-09-08/study.json pinnedSha) — a header would alter committed evidence.",
++  "$comment": "nana-pi's own map, generated by the generator this repo ships (scripts/code-map.mjs is a shim over templates/typescript/template/scripts/code-map.mjs). Two layers: the apps and the repo's own scripts on top, the packages under them — within a layer imports are free, and nothing in a package may import an app. One 'packages' entry with an empty prefix because nana-pi publishes as ONE package (`pi install git:` installs the whole repo), so a relative import between its directories — packages/nana-knowledge/lib -> packages/nana-pack/lib/display.mjs, apps/desk -> packages/nana-stage/lib/sign.mjs — crosses no published boundary. The six test roots are mapped too, each declared layerExempt: a test module is a module (the 'every module' contract has to reach the suite, or a dropped test header fails nothing), and a test may import across the layer direction. They are declared as roots in their own right so the exemption applies — apps/desk/test and apps/bench/test also sit under the apps/desk and apps/bench roots, which is harmless duplication. 'ignore' names what sits under a root but is outside the map: the three paths that exist only as text INSIDE a test (`apps/bench/test/src.mjs`, `apps/bench/lib/blocks.mjs`, `packages/nana-pack/ts-probe.ts` are fixture sources a test writes at runtime and quotes an import of, which the regex scanner cannot tell from a real edge), the recorded study trees, the browser-only e2e suites, the fixture trees, and templates/ (shipped template SOURCE, whose contract headers name the RENDERED project's paths, not this repo's — so the shims' import of the generator is an external edge). The same reason adds three more: `packages/nana-pack/moduleA.mjs`, `packages/nana-pack/untracked.mjs` and `packages/nana-pack/tests/moduleB.mjs` are the resolved form of relative imports quoted inside runtime-map.test.mjs's MM2 fixture source (R-1271), written to a temp git repository at runtime and never present at these repo paths. Exemptions are the three bench modules content-pinned by a closed study's fingerprint (apps/bench/studies/tool-profiles-2026-09-08/study.json pinnedSha) — a header would alter committed evidence.",
+   "mapPath": "docs/code-map.md",
+   "runner": "npm run",
+   "moduleExtensions": [".mjs", ".ts", ".js"],
+@@ -31,6 +31,9 @@
+     "packages/nana-pack/ts-probe.ts",
+     "apps/bench/studies",
+     "templates",
++    "packages/nana-pack/moduleA.mjs",
++    "packages/nana-pack/untracked.mjs",
++    "packages/nana-pack/tests/moduleB.mjs",
+     "**/fixture",
+     "**/fixtures",
+     "**/*.e2e.mjs"
+diff --git a/package.json b/package.json
+index 74c044f0..8005473f 100644
+--- a/package.json
++++ b/package.json
+@@ -11,6 +11,7 @@
+ 		"map": "node scripts/code-map.mjs --write",
+ 		"map:check": "node scripts/code-map.mjs --check",
+ 		"map:impact": "node scripts/code-map.mjs --impact",
++		"map:measure": "node scripts/runtime-measure.mjs",
+ 		"req:rows": "node scripts/requirement-rows.mjs",
+ 		"req:tree": "node scripts/requirements-tree.mjs --write",
+ 		"readme:check": "node scripts/readme-check.mjs",
+diff --git a/packages/nana-pack/lib/runtime-map.mjs b/packages/nana-pack/lib/runtime-map.mjs
+new file mode 100644
+index 00000000..2ca004d3
+--- /dev/null
++++ b/packages/nana-pack/lib/runtime-map.mjs
+@@ -0,0 +1,112 @@
++/**
++ * @module packages/nana-pack/lib/runtime-map.mjs
++ * @purpose Read the runtime-map data file and say which measured test files executed given files, marking a drifted checkout stale.
++ * @inputs the runtime data file (schema 1 JSON), the current tracked-file list and content, and an optional NANA_RUNTIME_MAP_FILE override
++ * @outputs the resolved data-file path, a file's sha256 hash, the parsed data or a reason it could not be read, the checkout drift, and the formatted --impact runtime block
++ * @effects disk (reads a file to hash it or to load the runtime data), process (spawns git for the common directory; every effect is injectable for tests)
++ * @errors never throws from loadRuntime, hashFile or checkoutDrift; dataPath throws when git itself fails
++ */
++// must-meet.md (docs/reviews/runtime-map-2026-10-17/) R-1272 to R-1278. This module is the
++// read-only half shared by scripts/code-map.mjs's --impact block and, for the data path and
++// hashing, scripts/runtime-measure.mjs's write half — one rule for where the data lives and what
++// "changed since the measurement" means, read by both sides.
++import { createHash } from "node:crypto";
++import { readFileSync } from "node:fs";
++import * as path from "node:path";
++import { spawnSync } from "node:child_process";
++
++import {
++	DATA_FILE_ENV,
++	DATA_SUBPATH,
++	NOT_COUNTED,
++	NOTE_PREFIX,
++	RUNTIME_SCHEMA,
++	SECONDS_DIGITS,
++	STALE_MARK,
++} from "./runtime-map-config.mjs";
++
++/**
++ * The runtime data file's absolute path: the override when set, else
++ * `nana/runtime-map.json` under the git common directory, resolved against the folder git ran
++ * in (R-1278) — the same file from the main checkout, a subfolder or a linked worktree.
++ */
++export function dataPath(dir, { env = process.env, git } = {}) {
++	const override = env[DATA_FILE_ENV];
++	if (override) return override;
++	const run = git ?? ((args, opts) => spawnSync("git", args, { encoding: "utf8", ...opts }));
++	const r = run(["rev-parse", "--git-common-dir"], { cwd: dir });
++	if (r.status !== 0) throw new Error(`git rev-parse --git-common-dir failed in ${dir}: ${(r.stderr ?? "").trim()}`);
++	const commonDir = path.resolve(dir, r.stdout.trim());
++	return path.join(commonDir, DATA_SUBPATH);
++}
++
++/** sha256 of a file's raw bytes. */
++export function hashFile(absPath, { readBytes = (f) => readFileSync(f) } = {}) {
++	return createHash("sha256").update(readBytes(absPath)).digest("hex");
++}
++
++/**
++ * Parse the runtime data file. Never throws: a missing file, unreadable JSON or a schema
++ * mismatch all come back as `{ ok: false, reason }` (R-1273, R-1276).
++ */
++export function loadRuntime(file, { readText = (f) => readFileSync(f, "utf8") } = {}) {
++	let text;
++	try {
++		text = readText(file);
++	} catch {
++		return { ok: false, reason: "no runtime data" };
++	}
++	let data;
++	try {
++		data = JSON.parse(text);
++	} catch {
++		return { ok: false, reason: "unreadable runtime data" };
++	}
++	if (data?.schema !== RUNTIME_SCHEMA) return { ok: false, reason: "runtime data is another schema version" };
++	return { ok: true, data };
++}
++
++/**
++ * Whether the checkout has moved since the measurement (R-1274): a file git tracks now that the
++ * data's hash map does not hold (added), a hash-map entry for a file git no longer tracks
++ * (removed), or a tracked file whose current hash differs from its recorded one (changed). Any
++ * one of the three marks the whole runtime section stale, a section with no measured test
++ * included.
++ */
++export function checkoutDrift(data, { tracked, hashOf }) {
++	const dataFiles = new Set(Object.keys(data?.hashes ?? {}));
++	const trackedSet = new Set(tracked);
++	const added = tracked.filter((f) => !dataFiles.has(f)).sort();
++	const removed = [...dataFiles].filter((f) => !trackedSet.has(f)).sort();
++	const changed = tracked.filter((f) => dataFiles.has(f) && hashOf(f) !== data.hashes[f]).sort();
++	return { added, removed, changed, stale: added.length > 0 || removed.length > 0 || changed.length > 0 };
++}
++
++/** Every measured test entry that ran `targetPath`, longest first and ties by path. */
++function testsFor(data, targetPath) {
++	return Object.entries(data.tests ?? {})
++		.filter(([, t]) => (t.ran ?? []).includes(targetPath))
++		.map(([testPath, t]) => ({ testPath, seconds: t.seconds, label: t.label }))
++		.sort((a, b) => b.seconds - a.seconds || (a.testPath < b.testPath ? -1 : 1));
++}
++
++/**
++ * The --impact runtime block (R-1272, R-1274): one "measured tests for <path> (<n>):" block per
++ * named path, longest-first lines with seconds and a non-PASS label, a zero line for a file no
++ * measured test ran, every block carrying the stale mark when the checkout has drifted, and a
++ * closing line naming what is not counted.
++ */
++export function formatRuntime(data, paths, { drift }) {
++	const out = [];
++	for (const p of paths) {
++		const entries = testsFor(data, p);
++		const staleTag = drift.stale ? ` ${STALE_MARK}` : "";
++		out.push(`measured tests for ${p} (${entries.length}):${entries.length ? "" : " —"}${staleTag}`);
++		for (const e of entries) {
++			const labelTag = e.label === "PASS" ? "" : ` [${e.label}]`;
++			out.push(`  ${e.seconds.toFixed(SECONDS_DIGITS)}s  ${e.testPath}${labelTag}`);
++		}
++	}
++	out.push(`${NOTE_PREFIX} ${NOT_COUNTED}`);
++	return out.join("\n");
++}
+diff --git a/packages/nana-pack/tests/runtime-map.test.mjs b/packages/nana-pack/tests/runtime-map.test.mjs
+new file mode 100644
+index 00000000..db3b033b
+--- /dev/null
++++ b/packages/nana-pack/tests/runtime-map.test.mjs
+@@ -0,0 +1,296 @@
++/**
++ * @module packages/nana-pack/tests/runtime-map.test.mjs
++ * @purpose Pin the runtime-map feature's measure-command rows (R-1271, R-1275, R-1277, R-1278) from OUTSIDE the measure command.
++ * @inputs the real scripts/runtime-measure.mjs and packages/nana-pack/lib/runtime-map.mjs, and fixture git repositories this file builds
++ * @outputs one PASS / FAIL line per check and a non-zero exit when any check failed
++ * @effects process (spawns git, the copied test runner, the real runtime-measure CLI, and fake multi-level process trees for the signal case), disk (temp git repositories and data files under one mkdtemp tree, removed at exit)
++ * @errors a FAIL line naming the broken behaviour; a non-zero exit code
++ */
++// must-meet.md (docs/reviews/runtime-map-2026-10-17/): MM2, MM6, MM8, MM9. MM1 (R-1270, the
++// runner's own knob-unset contract) lives in test-runner.test.mjs instead, beside the runner it
++// pins; MM3, MM4, MM5 and MM7 (the impact command's rows) land with scripts/code-map.mjs's own
++// runtime block.
++import { tmpDir } from "./tmp-dir.mjs";
++import { measure } from "../../../scripts/runtime-measure.mjs";
++import { dataPath, loadRuntime } from "../lib/runtime-map.mjs";
++import { COMPLETION_FILE, COVERAGE_ENV, RECORD_FILE } from "../lib/runtime-map-config.mjs";
++import { spawn, spawnSync } from "node:child_process";
++import { EventEmitter } from "node:events";
++import * as fs from "node:fs";
++import * as os from "node:os";
++import * as path from "node:path";
++import { fileURLToPath } from "node:url";
++
++const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
++const RUNNER = path.join(REPO, "scripts", "test.mjs");
++const TEST_LOCKED = path.join(REPO, "scripts", "test-locked.mjs");
++const RUNTIME_MEASURE = path.join(REPO, "scripts", "runtime-measure.mjs");
++const RUNTIME_MAP_CONFIG = path.join(REPO, "packages", "nana-pack", "lib", "runtime-map-config.mjs");
++const RUNTIME_MAP_READER = path.join(REPO, "packages", "nana-pack", "lib", "runtime-map.mjs");
++const TD = fs.realpathSync.native(tmpDir(path.join(os.tmpdir(), "runtime-map-test-")));
++const posix = process.platform !== "win32";
++
++let fails = 0;
++const check = (n, ok) => { console.log(ok ? "PASS" : "FAIL", n); if (!ok) fails++; };
++const skip = (n, why) => console.log("SKIP", n, "—", why);
++const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
++const gone = (pid) => { try { process.kill(pid, 0); return false; } catch { return true; } };
++
++/** A throwaway git repository with one commit holding the given files (path -> body). */
++function mkGitFixture(name, files) {
++	const root = path.join(TD, name);
++	for (const [rel, body] of Object.entries(files)) {
++		const p = path.join(root, rel);
++		fs.mkdirSync(path.dirname(p), { recursive: true });
++		fs.writeFileSync(p, body);
++	}
++	spawnSync("git", ["init", "-q"], { cwd: root });
++	spawnSync("git", ["add", "."], { cwd: root });
++	spawnSync("git", ["-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid", "commit", "-qm", "fixture"], { cwd: root });
++	return root;
++}
++
++// ════════════════════════════════════════════════════════════════════════════════════════════
++// MM2 (R-1271): a measurement credits each test file with the files it (and its node child) ran.
++// ════════════════════════════════════════════════════════════════════════════════════════════
++const rootMM2 = mkGitFixture("mm2", {
++	"scripts/test.mjs": fs.readFileSync(RUNNER, "utf8"),
++	"packages/nana-pack/lib/runtime-map-config.mjs": fs.readFileSync(RUNTIME_MAP_CONFIG, "utf8"),
++	"packages/probe/moduleA.mjs": "export const A = 1;\n",
++	"packages/probe/moduleB.mjs": "export const B = 2;\n",
++	"packages/probe/run-child.mjs": 'import { B } from "./moduleB.mjs";\nconsole.log("child saw", B);\n',
++	"packages/probe/tests/a.test.mjs": [
++		'import { A } from "../moduleA.mjs";',
++		'import { U } from "../untracked.mjs";',
++		'console.log("PASS a ran", A, U);',
++		"",
++	].join("\n"),
++	"packages/probe/tests/b.test.mjs": [
++		'import { spawnSync } from "node:child_process";',
++		'import * as path from "node:path";',
++		'import { fileURLToPath } from "node:url";',
++		'const here = path.dirname(fileURLToPath(import.meta.url));',
++		'const r = spawnSync(process.execPath, [path.join(here, "..", "run-child.mjs")], { env: { PATH: process.env.PATH }, encoding: "utf8" });',
++		'console.log("PASS b ran", r.status, r.stdout);',
++		"",
++	].join("\n"),
++});
++// written AFTER the commit, so it is never added to git — the "credits no untracked file" case
++fs.writeFileSync(path.join(rootMM2, "packages", "probe", "untracked.mjs"), "export const U = 3;\n");
++
++function injectedRunnerStart({ root, env, coverageDir }) {
++	return spawn(process.execPath, [path.join(root, "scripts", "test.mjs")], {
++		cwd: root,
++		env: { ...env, [COVERAGE_ENV]: coverageDir },
++		stdio: "ignore",
++	});
++}
++const dataMM2 = path.join(TD, "mm2-data.json");
++await measure({ root: rootMM2, dataFile: dataMM2, start: injectedRunnerStart });
++const exitMM2 = process.exitCode;
++process.exitCode = undefined;
++const dataMM2Result = JSON.parse(fs.readFileSync(dataMM2, "utf8"));
++const aEntry = dataMM2Result.tests?.["packages/probe/tests/a.test.mjs"];
++const bEntry = dataMM2Result.tests?.["packages/probe/tests/b.test.mjs"];
++const noUntrackedMM2 = !Object.values(dataMM2Result.tests ?? {}).some((t) => (t.ran ?? []).includes("packages/probe/untracked.mjs"));
++// req: R-1271
++check("R-1271: a fixture measurement credits each test file with the tracked files it ran, a node child's files included when the child's environment lacks the coverage variable, with the file's label and seconds, and credits no untracked file",
++	exitMM2 === 0
++		&& aEntry?.label === "PASS" && typeof aEntry?.seconds === "number" && (aEntry?.ran ?? []).includes("packages/probe/moduleA.mjs")
++		&& bEntry?.label === "PASS" && typeof bEntry?.seconds === "number"
++		&& (bEntry?.ran ?? []).includes("packages/probe/run-child.mjs") && (bEntry?.ran ?? []).includes("packages/probe/moduleB.mjs")
++		&& noUntrackedMM2,
++);
++
++// ════════════════════════════════════════════════════════════════════════════════════════════
++// MM6 (R-1275): a bad completion record leaves earlier data unchanged and exits non-zero.
++// ════════════════════════════════════════════════════════════════════════════════════════════
++const rootMM6 = mkGitFixture("mm6", { "README.md": "fixture\n" });
++function fakeChild() {
++	const ee = new EventEmitter();
++	ee.pid = 999999;
++	return ee;
++}
++function startFakeFolder(extra) {
++	return ({ coverageDir }) => {
++		const dir = path.join(coverageDir, "0000");
++		fs.mkdirSync(dir, { recursive: true });
++		fs.writeFileSync(path.join(dir, RECORD_FILE), JSON.stringify({ path: "fake/a.test.mjs", label: "PASS", seconds: 1 }));
++		extra?.(coverageDir);
++		const child = fakeChild();
++		setImmediate(() => child.emit("exit", 0, null));
++		return child;
++	};
++}
++const dataMM6 = path.join(TD, "mm6-data.json");
++const earlierMM6 = JSON.stringify({ schema: 1, hashes: {}, tests: { marker: { label: "PASS", seconds: 0, ran: [] } } });
++fs.writeFileSync(dataMM6, earlierMM6);
++
++await measure({ root: rootMM6, dataFile: dataMM6, start: startFakeFolder(), stopWaitMs: 200 });
++const exitNoCompletion = process.exitCode;
++process.exitCode = undefined;
++const unchangedNoCompletion = fs.readFileSync(dataMM6, "utf8") === earlierMM6;
++
++await measure({
++	root: rootMM6,
++	dataFile: dataMM6,
++	start: startFakeFolder((coverageDir) => fs.writeFileSync(path.join(coverageDir, COMPLETION_FILE), JSON.stringify({ files: 5 }))),
++	stopWaitMs: 200,
++});
++const exitWrongCount = process.exitCode;
++process.exitCode = undefined;
++const unchangedWrongCount = fs.readFileSync(dataMM6, "utf8") === earlierMM6;
++
++// req: R-1275
++check("R-1275: a run with no completion record, or with a count that differs from the records read, leaves the earlier runtime data byte for byte unchanged and exits non-zero",
++	exitNoCompletion !== 0 && unchangedNoCompletion && exitWrongCount !== 0 && unchangedWrongCount,
++);
++
++// ════════════════════════════════════════════════════════════════════════════════════════════
++// MM8 (R-1277): off Windows, SIGINT/SIGTERM end the suite's whole tree without touching the
++// caller, which shares the measure command's own process group.
++// ════════════════════════════════════════════════════════════════════════════════════════════
++const LEVEL_SCRIPT = path.join(TD, "tree-level.mjs");
++fs.writeFileSync(LEVEL_SCRIPT, [
++	'import * as fs from "node:fs";',
++	'import * as path from "node:path";',
++	'import { spawn } from "node:child_process";',
++	"const depth = Number(process.argv[2]);",
++	"const outDir = process.argv[3];",
++	"fs.writeFileSync(path.join(outDir, `level-${depth}.pid`), String(process.pid));",
++	"if (depth > 1) spawn(process.execPath, [process.argv[1], String(depth - 1), outDir], { detached: true, stdio: \"ignore\" }).unref();",
++	'else fs.writeFileSync(path.join(outDir, "ready"), "1");',
++	"setTimeout(() => {}, 120000);",
++	"",
++].join("\n"));
++const CALLER_SCRIPT = path.join(TD, "fake-caller.mjs");
++fs.writeFileSync(CALLER_SCRIPT, [
++	'import { spawn } from "node:child_process";',
++	'import * as fs from "node:fs";',
++	'import * as path from "node:path";',
++	"const [, , wrapperPath, outDir] = process.argv;",
++	'const wrapper = spawn(process.execPath, [wrapperPath], { stdio: "ignore" });',
++	'fs.writeFileSync(path.join(outDir, "measure.pid"), String(wrapper.pid));',
++	'wrapper.on("exit", (code) => { try { fs.writeFileSync(path.join(outDir, "measure-exit.txt"), String(code)); } catch {} });',
++	"setTimeout(() => {}, 120000);",
++	"",
++].join("\n"));
++const STOP_WAIT_TEST_MS = 400; // chosen: short enough to keep the check fast, long enough for a real SIGKILL tree-kill
++function writeWrapperScript(wrapperPath, { outDir, root, dataFile }) {
++	fs.writeFileSync(wrapperPath, [
++		`import { measure } from ${JSON.stringify(RUNTIME_MEASURE)};`,
++		'import { spawn } from "node:child_process";',
++		'import * as fs from "node:fs";',
++		'import * as path from "node:path";',
++		"function fakeStart({ coverageDir }) {",
++		`	fs.writeFileSync(${JSON.stringify(path.join(outDir, "coverage-dir.txt"))}, coverageDir);`,
++		`	return spawn(process.execPath, [${JSON.stringify(LEVEL_SCRIPT)}, "3", ${JSON.stringify(outDir)}], { detached: true, stdio: "ignore" });`,
++		"}",
++		`await measure({ root: ${JSON.stringify(root)}, dataFile: ${JSON.stringify(dataFile)}, start: fakeStart, stopWaitMs: ${STOP_WAIT_TEST_MS} });`,
++		"process.exit(process.exitCode ?? 0);",
++		"",
++	].join("\n"));
++}
++
++async function runStopCase(signal) {
++	const outDir = path.join(TD, `mm8-${signal}`);
++	fs.mkdirSync(outDir, { recursive: true });
++	const root = mkGitFixture(`mm8-root-${signal}`, { "README.md": "fixture\n" });
++	const dataFile = path.join(TD, `mm8-data-${signal}.json`);
++	const wrapperPath = path.join(TD, `mm8-wrapper-${signal}.mjs`);
++	writeWrapperScript(wrapperPath, { outDir, root, dataFile });
++	const caller = spawn(process.execPath, [CALLER_SCRIPT, wrapperPath, outDir], { stdio: "ignore" });
++	try {
++		const readyPath = path.join(outDir, "ready");
++		const readyDeadline = Date.now() + 10000;
++		while (!fs.existsSync(readyPath) && Date.now() < readyDeadline) await sleep(50);
++		if (!fs.existsSync(readyPath)) return false;
++		const measurePid = Number(fs.readFileSync(path.join(outDir, "measure.pid"), "utf8"));
++		try { process.kill(measurePid, signal); } catch {}
++		await sleep(10);
++		try { process.kill(measurePid, signal); } catch {}
++
++		const margin = STOP_WAIT_TEST_MS + 4000; // the stop wait plus a margin, named here once
++		const pidFiles = ["level-1.pid", "level-2.pid", "level-3.pid"].map((f) => path.join(outDir, f));
++		const deadline = Date.now() + margin;
++		let treeGone = false;
++		while (Date.now() < deadline) {
++			if (pidFiles.every((f) => fs.existsSync(f))) {
++				const pids = pidFiles.map((f) => Number(fs.readFileSync(f, "utf8")));
++				if (pids.every((pid) => gone(pid))) { treeGone = true; break; }
++			}
++			await sleep(50);
++		}
++		const callerAlive = !gone(caller.pid);
++		let measureExit = null;
++		const exitDeadline = Date.now() + margin;
++		while (Date.now() < exitDeadline) {
++			if (fs.existsSync(path.join(outDir, "measure-exit.txt"))) {
++				measureExit = fs.readFileSync(path.join(outDir, "measure-exit.txt"), "utf8").trim();
++				break;
++			}
++			await sleep(50);
++		}
++		const coverageDirPath = fs.existsSync(path.join(outDir, "coverage-dir.txt")) ? fs.readFileSync(path.join(outDir, "coverage-dir.txt"), "utf8") : null;
++		const coverageGone = !!coverageDirPath && !fs.existsSync(coverageDirPath);
++		return treeGone && callerAlive && coverageGone && measureExit !== null && measureExit !== "0";
++	} finally {
++		try { process.kill(caller.pid, "SIGKILL"); } catch {}
++	}
++}
++
++if (posix) {
++	const sigintOk = await runStopCase("SIGINT");
++	const sigtermOk = await runStopCase("SIGTERM");
++	// req: R-1277
++	check("R-1277: off Windows, SIGINT or SIGTERM sent twice to the measure command while a fake three-level suite runs ends the whole tree within the stop wait, removes the coverage folder, leaves the caller alive and exits non-zero", sigintOk && sigtermOk);
++} else {
++	skip("R-1277: off Windows, SIGINT or SIGTERM sent twice to the measure command while a fake three-level suite runs ends the whole tree within the stop wait, removes the coverage folder, leaves the caller alive and exits non-zero", "runs only off Windows (R-1277 excludes it)");
++}
++
++// ════════════════════════════════════════════════════════════════════════════════════════════
++// MM9 (R-1278): the real measure command, run from a linked worktree with no override, writes
++// nana/runtime-map.json under the git common directory, and the impact reader resolves the same
++// file from the main checkout.
++// ════════════════════════════════════════════════════════════════════════════════════════════
++const mainMM9 = mkGitFixture("mm9-main", {
++	"scripts/test.mjs": fs.readFileSync(RUNNER, "utf8"),
++	"scripts/test-locked.mjs": fs.readFileSync(TEST_LOCKED, "utf8"),
++	"scripts/runtime-measure.mjs": fs.readFileSync(RUNTIME_MEASURE, "utf8"),
++	"packages/nana-pack/lib/runtime-map-config.mjs": fs.readFileSync(RUNTIME_MAP_CONFIG, "utf8"),
++	"packages/nana-pack/lib/runtime-map.mjs": fs.readFileSync(RUNTIME_MAP_READER, "utf8"),
++	"packages/probe/tests/a.test.mjs": 'console.log("PASS mm9 ran");\n',
++});
++const worktreeMM9 = path.join(TD, "mm9-worktree");
++spawnSync("git", ["worktree", "add", "-b", "mm9-wt", worktreeMM9, "HEAD"], { cwd: mainMM9 });
++
++const gitCommonDirOut = spawnSync("git", ["rev-parse", "--git-common-dir"], { cwd: worktreeMM9, encoding: "utf8" }).stdout.trim();
++const resolvedCommonDir = path.resolve(worktreeMM9, gitCommonDirOut);
++const nanaDirMM9 = path.join(resolvedCommonDir, "nana");
++const existedBeforeMM9 = fs.existsSync(nanaDirMM9);
++
++const lockDirMM9 = path.join(TD, "mm9-lock");
++const mm9Env = {
++	...process.env,
++	NANA_SUITE_TEST_COMMAND: JSON.stringify([process.execPath, path.join(worktreeMM9, "scripts", "test.mjs")]),
++	NANA_SUITE_LOCK_DIR: lockDirMM9,
++	npm_execpath: "/dummy/npm-cli.js",
++};
++delete mm9Env.NANA_RUNTIME_MAP_FILE;
++const mm9Run = spawnSync(process.execPath, [path.join(worktreeMM9, "scripts", "runtime-measure.mjs")], {
++	cwd: worktreeMM9, env: mm9Env, encoding: "utf8", timeout: 60000,
++});
++
++const dataFileMM9 = path.join(nanaDirMM9, "runtime-map.json");
++const createdNanaMM9 = !existedBeforeMM9 && fs.existsSync(nanaDirMM9);
++const exactlyOneFileMM9 = fs.existsSync(dataFileMM9) && fs.readdirSync(nanaDirMM9).length === 1;
++const fromMainMM9 = dataPath(mainMM9, { env: {} });
++const readFromMainMM9 = loadRuntime(fromMainMM9);
++
++// req: R-1278
++check("R-1278: run from a linked worktree with no override, the real measure command writes nana/runtime-map.json under the git common directory and impact in the main checkout reads it",
++	mm9Run.status === 0 && createdNanaMM9 && exactlyOneFileMM9 && fromMainMM9 === dataFileMM9 && readFromMainMM9.ok === true,
++);
++
++console.log(fails ? `\n${fails} check(s) failed` : "\nall checks passed");
++process.exit(fails ? 1 : 0);
+diff --git a/scripts/runtime-measure.mjs b/scripts/runtime-measure.mjs
+new file mode 100644
+index 00000000..0b94e6f9
+--- /dev/null
++++ b/scripts/runtime-measure.mjs
+@@ -0,0 +1,249 @@
++#!/usr/bin/env node
++/**
++ * @module scripts/runtime-measure.mjs
++ * @purpose Run the suite once under per-file coverage and write the runtime-map data file.
++ * @inputs the repo root, env (passed to the suite, with the coverage knob added), and injectable suite
++ *  start, signal source, process listing and kill calls for tests
++ * @outputs the runtime data file (schema 1 JSON: tracked-file hashes and per-test label/seconds/ran) and
++ *  the suite's own exit code
++ * @effects process (spawns git and the locked suite, forwards SIGINT/SIGTERM, lists and kills the suite's
++ *  process tree), disk (a temp coverage folder under the OS temp folder, the runtime data file)
++ * @errors leaves earlier runtime data unchanged and exits non-zero when the suite's completion record is
++ *  missing or disagrees with the records read, or when a stop signal arrives before the suite finishes;
++ *  otherwise exits with the suite's own exit code
++ */
++// must-meet.md (docs/reviews/runtime-map-2026-10-17/) R-1271, R-1275, R-1277, R-1278 — the write half of
++// the runtime map. `npm run map:measure` runs this with no arguments; scripts/code-map.mjs's --impact
++// reads what this writes through packages/nana-pack/lib/runtime-map.mjs, the shared reader.
++import { spawn, spawnSync } from "node:child_process";
++import * as fs from "node:fs";
++import * as os from "node:os";
++import * as path from "node:path";
++import { fileURLToPath } from "node:url";
++
++import {
++	COMPLETION_FILE,
++	COVERAGE_ENV,
++	COVERAGE_PREFIX,
++	RECORD_FILE,
++	RUNTIME_SCHEMA,
++	STOP_SIGNALS,
++	STOP_WAIT_MS,
++	TREE_LIST,
++} from "../packages/nana-pack/lib/runtime-map-config.mjs";
++import { dataPath, hashFile } from "../packages/nana-pack/lib/runtime-map.mjs";
++
++export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
++
++const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
++
++/** Every file git tracks in `root`, repo-relative POSIX paths. */
++export function trackedFiles(root, { git = (args) => spawnSync("git", args, { encoding: "utf8", cwd: root }) } = {}) {
++	const r = git(["ls-files"]);
++	if (r.status !== 0) throw new Error(`git ls-files failed in ${root}: ${(r.stderr ?? "").trim()}`);
++	return r.stdout.split("\n").filter(Boolean);
++}
++
++/** The default suite: test-locked, no filter argument, the coverage knob pointed at `coverageDir`. */
++export function suiteCommand(root, env, coverageDir) {
++	return {
++		command: process.execPath,
++		args: [path.join(root, "scripts", "test-locked.mjs")],
++		options: { cwd: root, env: { ...env, [COVERAGE_ENV]: coverageDir }, stdio: "inherit" },
++	};
++}
++
++function defaultStart({ root, env, coverageDir }) {
++	const spec = suiteCommand(root, env, coverageDir);
++	return spawn(spec.command, spec.args, spec.options);
++}
++
++/**
++ * One V8 coverage result's url mapped to a repo-relative tracked path, or null for anything else:
++ * a node: or eval entry, a file outside `root`, or a file `tracked` (a Set) does not hold.
++ */
++export function repoFileOf(url, root, tracked) {
++	let file;
++	try {
++		file = fileURLToPath(url);
++	} catch {
++		return null;
++	}
++	const relPath = path.relative(root, file).split(path.sep).join("/");
++	if (!relPath || relPath.startsWith("..") || path.isAbsolute(relPath)) return null;
++	return tracked.has(relPath) ? relPath : null;
++}
++
++/** Every repo-relative tracked file a run-position folder's coverage files name, deduplicated. */
++export function readFolder(dir, root, tracked, { readdir = fs.readdirSync, readFile = (f) => fs.readFileSync(f, "utf8") } = {}) {
++	let entries;
++	try {
++		entries = readdir(dir);
++	} catch {
++		return { ran: [] };
++	}
++	const ran = new Set();
++	for (const name of entries) {
++		if (!name.startsWith("coverage-") || !name.endsWith(".json")) continue;
++		let parsed;
++		try {
++			parsed = JSON.parse(readFile(path.join(dir, name)));
++		} catch {
++			continue; // a half-written or unreadable coverage file is left out, never thrown (R-1271)
++		}
++		for (const r of parsed.result ?? []) {
++			const f = repoFileOf(r.url, root, tracked);
++			if (f) ran.add(f);
++		}
++	}
++	return { ran: [...ran].sort() };
++}
++
++/** pid -> {ppid, pgid} from a `ps -A -o pid=,ppid=,pgid=`-shaped listing. */
++function parseTree(output) {
++	const procs = new Map();
++	for (const line of output.split("\n")) {
++		const m = /^\s*(\d+)\s+(\d+)\s+(\d+)\s*$/.exec(line);
++		if (m) procs.set(Number(m[1]), { ppid: Number(m[2]), pgid: Number(m[3]) });
++	}
++	return procs;
++}
++
++/** `rootPid` and every process reachable by following parent links down from it. */
++function descendantsOf(rootPid, procs) {
++	const children = new Map();
++	for (const [pid, info] of procs) {
++		if (!children.has(info.ppid)) children.set(info.ppid, []);
++		children.get(info.ppid).push(pid);
++	}
++	const seen = new Set();
++	const queue = [rootPid];
++	while (queue.length) {
++		const pid = queue.shift();
++		if (seen.has(pid)) continue;
++		seen.add(pid);
++		for (const child of children.get(pid) ?? []) queue.push(child);
++	}
++	return seen;
++}
++
++/**
++ * End the suite's whole process tree rooted at `rootPid` (R-1277, seat amendment 1): kill by
++ * process group every group whose members all lie in the tree, and by pid any tree process
++ * whose group also holds a process outside the tree — so a group shared with this command's own
++ * caller, which always holds a process outside the tree, is never signalled as a group.
++ */
++export function killTree(rootPid, { run = (args) => spawnSync(args[0], args.slice(1), { encoding: "utf8" }), kill = process.kill } = {}) {
++	const listing = run(TREE_LIST);
++	if (listing.status !== 0 || !listing.stdout) return;
++	const procs = parseTree(listing.stdout);
++	const tree = descendantsOf(rootPid, procs);
++	const groupHasOutsider = new Set();
++	for (const [pid, info] of procs) if (!tree.has(pid)) groupHasOutsider.add(info.pgid);
++	const killedGroups = new Set();
++	for (const pid of tree) {
++		const info = procs.get(pid);
++		if (!info) continue;
++		if (groupHasOutsider.has(info.pgid)) {
++			try { kill(pid, "SIGKILL"); } catch {}
++		} else if (!killedGroups.has(info.pgid)) {
++			killedGroups.add(info.pgid);
++			try { kill(-info.pgid, "SIGKILL"); } catch {}
++		}
++	}
++}
++
++/**
++ * Run the suite once under per-file coverage and write the runtime data (R-1271, R-1275, R-1277,
++ * R-1278). Every dependency is injectable so a check can drive both the happy path and a stop
++ * signal without a real suite.
++ */
++export async function measure({
++	root = ROOT,
++	env = process.env,
++	dataFile,
++	start = defaultStart,
++	onSignal = (sig, handler) => process.on(sig, handler),
++	stopWaitMs = STOP_WAIT_MS,
++	platform = process.platform,
++	run,
++	kill = process.kill,
++} = {}) {
++	const resolvedDataFile = dataFile ?? dataPath(root, { env });
++	const tracked = trackedFiles(root);
++	const trackedSet = new Set(tracked);
++	const hashes = {};
++	for (const f of tracked) hashes[f] = hashFile(path.join(root, f));
++
++	const coverageDir = fs.mkdtempSync(path.join(os.tmpdir(), COVERAGE_PREFIX));
++	const cleanupCoverage = () => { try { fs.rmSync(coverageDir, { recursive: true, force: true }); } catch {} };
++
++	let stopping = false;
++	let stopPromise = null;
++	let child;
++	let exitResolve;
++	const exited = new Promise((resolve) => { exitResolve = resolve; });
++
++	// Runs the tree kill synchronously (before this function's first `await`) so a second
++	// signal delivered moments later always finds `stopping` already true. The MAIN flow below
++	// awaits `stopPromise` itself before exiting, so cleanup always finishes before the process
++	// does — it never races a trailing exit from the caller against this handler's own.
++	const stop = () => {
++		if (stopping) return; // once or twice (R-1277): the second delivery is a no-op
++		stopping = true;
++		stopPromise = (async () => {
++			if (child?.pid != null) {
++				if (platform !== "win32") killTree(child.pid, { run, kill });
++				else { try { kill(child.pid, "SIGKILL"); } catch {} }
++			}
++			await Promise.race([exited, sleep(stopWaitMs)]);
++			cleanupCoverage();
++		})();
++	};
++	for (const sig of STOP_SIGNALS) onSignal(sig, stop);
++
++	child = start({ root, env, coverageDir });
++	child.once("exit", (code) => exitResolve(code ?? 1));
++	child.once("error", () => exitResolve(1));
++	const suiteCode = await exited;
++	if (stopping) {
++		await stopPromise; // let the kill, wait and coverage cleanup finish before exiting
++		process.exit(1);
++	}
++
++	const positions = fs.existsSync(coverageDir) ? fs.readdirSync(coverageDir, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name).sort() : [];
++	const tests = {};
++	for (const name of positions) {
++		const dir = path.join(coverageDir, name);
++		let record;
++		try {
++			record = JSON.parse(fs.readFileSync(path.join(dir, RECORD_FILE), "utf8"));
++		} catch {
++			continue; // no readable record for this position: it does not count toward "records read"
++		}
++		const { ran } = readFolder(dir, root, trackedSet);
++		tests[record.path] = { label: record.label, seconds: record.seconds, ran };
++	}
++	let completion = null;
++	try {
++		completion = JSON.parse(fs.readFileSync(path.join(coverageDir, COMPLETION_FILE), "utf8"));
++	} catch {
++		completion = null;
++	}
++	if (!completion || completion.files !== Object.keys(tests).length) {
++		cleanupCoverage();
++		process.exitCode = suiteCode !== 0 ? suiteCode : 1;
++		return;
++	}
++
++	const data = { schema: RUNTIME_SCHEMA, hashes, tests };
++	fs.mkdirSync(path.dirname(resolvedDataFile), { recursive: true });
++	const tmp = `${resolvedDataFile}.tmp-${process.pid}`;
++	fs.writeFileSync(tmp, JSON.stringify(data));
++	fs.renameSync(tmp, resolvedDataFile);
++	cleanupCoverage();
++	process.exitCode = suiteCode;
++}
++
++const invokedDirectly = process.argv[1] && fs.existsSync(process.argv[1]) && fs.realpathSync(process.argv[1]) === fs.realpathSync(fileURLToPath(import.meta.url));
++if (invokedDirectly) await measure({ root: ROOT });

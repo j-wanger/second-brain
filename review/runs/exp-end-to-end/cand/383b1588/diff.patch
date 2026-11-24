@@ -1,0 +1,83 @@
+diff --git a/docs/known-bugs/FEAT-032.md b/docs/known-bugs/FEAT-032.md
+index ebd9111e..c4d72c64 100644
+--- a/docs/known-bugs/FEAT-032.md
++++ b/docs/known-bugs/FEAT-032.md
+@@ -21,3 +21,4 @@
+ - Identity scan (scrub-contracts, final review): the command's main-module guard compares the resolved command path with the module's real path. Run through a symlinked path, it prints nothing and exits 0. One other script in the scripts folder uses the same guard; the suite imports the module, so R-2511 is not affected.
+ - Identity scan (scrub-contracts, final review): R-2511 scans the folder "." and is right only because the test runner starts inside the repo. Run from outside a git tree, it fails loudly rather than passing.
+ - Shipped text (scrub-contracts, final review): some role-word swaps read oddly. "until he reopens it" stays in HANDOFF and the seven frozen Status lines, and "If it is not his call" stays in the shipped writing rule. Several sentences start with a lower-case "the owner".
++- Lift test fixture (scrub-contracts, seat after round 1): one threshold row in the lift test's fixture still describes the owner's work in other words. Build 3 made the glossary row neutral but kept this one. The records lane rewrites it.
+diff --git a/docs/reviews/scrub-contracts-2026-10-21/land-brief-r2.md b/docs/reviews/scrub-contracts-2026-10-21/land-brief-r2.md
+new file mode 100644
+index 00000000..315ebee7
+--- /dev/null
++++ b/docs/reviews/scrub-contracts-2026-10-21/land-brief-r2.md
+@@ -0,0 +1,23 @@
++# Review round 2 — scrub-contracts (confirmation round), 2026-10-21 (the land reviewer)
++
++Feature: FEAT-032 · Keep instructions and documentation accurate
++
++Class: install, hook or gate. Threat model as in round 1 (`review-brief.md`): honest variation in scope, deliberate forgery out. Never write a personal name, login, surname or work acronym into your review; the identity words are hashed and you must not try to recover them; probe with made-up words and injected digests. In prose say "the owner".
++
++This is a confirmation round. Review only `git diff 896314fe..HEAD` on `feat/scrub-contracts`: the change since round 1's tip, 896314fe. Round 1: the final reviewer said LAND; the land reviewer sent it back with one MUST. The trial extractor's fifth rubric rule (`packages/nana-pack/lib/writing-trial-extractor.mjs`, `scoreDecisions`) had moved from the owner's first name to "the owner". So main's decision golden input scored [5, 5, 3] on main and [4, 4, 3] on the tip, and the golden test passed only because its input was scrubbed.
++
++The change since 896314fe:
++- Build 4 (8d0e9363, brief `docs/reviews/scrub-contracts-2026-10-21/build-brief-4.md`): `OWNER_WORD_DIGESTS`, one sealed sha256 digest equal to `identity-scan.config.json`'s first entry; the fifth part is present when the role-word pattern matches or a token of the block, split on `[^A-Za-z0-9_]+` and lowercased, hashes to a listed digest; `scoreDecisions` takes the list as an option for tests. R-2521 (`must-meet.md`'s amendment) and its test "a decision naming the owner by name or by role scores its fifth part", and the seal "seal: the extractor's owner word digest".
++- The seat's record: main's own golden input (read from 906fbb56 in memory, never written) scores [5, 5, 3] on main and on 8d0e9363. Over the real transcripts of 2026-09-20 to 2026-10-21, main's and 8d0e9363's extractor outputs are equal apart from the rubric's labels, in both modes (73 decisions); 896314fe also matched main there, so the bug showed only on the golden. The seat's pairs re-ran at 8d0e9363: 9 of 9 red, with m7 (no digest branch) and m8 (a wrong sealed digest) added (`seat-mutate.mjs`, `seat-mutate-output-8d0e9363.txt`).
++- Notes: four known-bug lines, three from round 1's final review in `docs/known-bugs/FEAT-032.md` (the scan command's main-module guard through a symlinked path, R-2511's "." root, role-word swaps that read oddly) and one from the seat (the lift test's one remaining work-domain fixture row); the session entry's round 1 paragraph and corrected counts; HANDOFF's Landed line now says 9 wrong versions.
++
++CI: run 39693035889 at e55e5926 (PR #159; the code of 8d0e9363): suite (ubuntu-latest) 203 files, 200 PASS, 0 FAIL, 3 SKIP, checks 8199 pass, 0 fail; suite (macos-latest) 203 files, 201 PASS, 0 FAIL, 2 SKIP, checks 8260 pass, 0 fail; suite (windows-latest) 203 files, 185 PASS, 0 FAIL, 18 SKIP, checks 7190 pass, 0 fail, with `writing-trial-extractor.test.mjs` 15 pass and `identity-scan.test.mjs` 4 pass on all three; install-check success on macOS and Windows. Since e55e5926 the seat added only one known-bug line (the lift test's one remaining work-domain fixture row, which the records lane rewrites), the session entry's CI line and count, and these briefs.
++
++Judge whether the fix restores the old scoring for reports that name the owner, without the word in the source, and whether the change since 896314fe causes a harm the standard lists. Report:
++- R-2521 and its seal are red with the obvious wrong code (the seat's m7 and m8) and green with the fix; R-698 and R-2516 stay green;
++- the fifth rule matches what main's matched on old reports (case-insensitive whole word) and still matches the role words; no other rubric part changed;
++- the notes since 896314fe are accurate.
++
++Known limits already carried (do not send back for them): everything listed in round 1's brief, and the round 1 final review's findings, now known bugs in FEAT-032's file. The sealed digest is reversible with a dictionary, like the scan's own (a carried limit).
++
++Probe in a temporary folder with a temporary HOME. Do not edit the worktree.
+diff --git a/docs/reviews/scrub-contracts-2026-10-21/review-brief-r2.md b/docs/reviews/scrub-contracts-2026-10-21/review-brief-r2.md
+new file mode 100644
+index 00000000..de543238
+--- /dev/null
++++ b/docs/reviews/scrub-contracts-2026-10-21/review-brief-r2.md
+@@ -0,0 +1,23 @@
++# Review round 2 — scrub-contracts (confirmation round), 2026-10-21 (the final reviewer)
++
++Feature: FEAT-032 · Keep instructions and documentation accurate
++
++Class: install, hook or gate. Threat model as in round 1 (`review-brief.md`): honest variation in scope, deliberate forgery out. Never write a personal name, login, surname or work acronym into your review; the identity words are hashed and you must not try to recover them; probe with made-up words and injected digests. In prose say "the owner".
++
++This is a confirmation round. Review only `git diff 896314fe..HEAD` on `feat/scrub-contracts`: the change since round 1's tip, 896314fe. Round 1: the final reviewer said LAND; the land reviewer sent it back with one MUST. The trial extractor's fifth rubric rule (`packages/nana-pack/lib/writing-trial-extractor.mjs`, `scoreDecisions`) had moved from the owner's first name to "the owner". So main's decision golden input scored [5, 5, 3] on main and [4, 4, 3] on the tip, and the golden test passed only because its input was scrubbed.
++
++The change since 896314fe:
++- Build 4 (8d0e9363, brief `docs/reviews/scrub-contracts-2026-10-21/build-brief-4.md`): `OWNER_WORD_DIGESTS`, one sealed sha256 digest equal to `identity-scan.config.json`'s first entry; the fifth part is present when the role-word pattern matches or a token of the block, split on `[^A-Za-z0-9_]+` and lowercased, hashes to a listed digest; `scoreDecisions` takes the list as an option for tests. R-2521 (`must-meet.md`'s amendment) and its test "a decision naming the owner by name or by role scores its fifth part", and the seal "seal: the extractor's owner word digest".
++- The seat's record: main's own golden input (read from 906fbb56 in memory, never written) scores [5, 5, 3] on main and on 8d0e9363. Over the real transcripts of 2026-09-20 to 2026-10-21, main's and 8d0e9363's extractor outputs are equal apart from the rubric's labels, in both modes (73 decisions); 896314fe also matched main there, so the bug showed only on the golden. The seat's pairs re-ran at 8d0e9363: 9 of 9 red, with m7 (no digest branch) and m8 (a wrong sealed digest) added (`seat-mutate.mjs`, `seat-mutate-output-8d0e9363.txt`).
++- Notes: four known-bug lines, three from round 1's final review in `docs/known-bugs/FEAT-032.md` (the scan command's main-module guard through a symlinked path, R-2511's "." root, role-word swaps that read oddly) and one from the seat (the lift test's one remaining work-domain fixture row); the session entry's round 1 paragraph and corrected counts; HANDOFF's Landed line now says 9 wrong versions.
++
++CI: run 39693035889 at e55e5926 (PR #159; the code of 8d0e9363): suite (ubuntu-latest) 203 files, 200 PASS, 0 FAIL, 3 SKIP, checks 8199 pass, 0 fail; suite (macos-latest) 203 files, 201 PASS, 0 FAIL, 2 SKIP, checks 8260 pass, 0 fail; suite (windows-latest) 203 files, 185 PASS, 0 FAIL, 18 SKIP, checks 7190 pass, 0 fail, with `writing-trial-extractor.test.mjs` 15 pass and `identity-scan.test.mjs` 4 pass on all three; install-check success on macOS and Windows. Since e55e5926 the seat added only one known-bug line (the lift test's one remaining work-domain fixture row, which the records lane rewrites), the session entry's CI line and count, and these briefs.
++
++Judge whether the fix restores the old scoring for reports that name the owner, without the word in the source, and whether the change since 896314fe causes a harm the standard lists. Report:
++- R-2521 and its seal are red with the obvious wrong code (the seat's m7 and m8) and green with the fix; R-698 and R-2516 stay green;
++- the fifth rule matches what main's matched on old reports (case-insensitive whole word) and still matches the role words; no other rubric part changed;
++- the notes since 896314fe are accurate.
++
++Known limits already carried (do not send back for them): everything listed in round 1's brief, and the round 1 final review's findings, now known bugs in FEAT-032's file. The sealed digest is reversible with a dictionary, like the scan's own (a carried limit).
++
++Probe in a temporary folder with a temporary HOME. Do not edit the worktree.
+diff --git a/docs/sessions/2026-10.md b/docs/sessions/2026-10.md
+index 4b1af8a8..d0db1676 100644
+--- a/docs/sessions/2026-10.md
++++ b/docs/sessions/2026-10.md
+@@ -12,9 +12,9 @@ Spend served the objective's experience line and the 2026-10-16 ruling (the publ
+ 
+ **Round 1.** The final reviewer said LAND. The land reviewer sent it back: the trial extractor's fifth rubric rule had moved from the owner's first name to "the owner", so main's decision golden scored [5, 5, 3] and the tip [4, 4, 3]. Build 4 matched both again without the word in the source: a sealed digest of the first name, the scan config's first entry, beside the role words (R-2521 and its seal). Over the real transcripts of 2026-09-20 to 2026-10-21, main's and the fixed tip's extractor agree on all 73 decisions; at round 1's tip the real reports were not affected either.
+ 
+-**Evidence.** The seat's wrong-code pairs are 7 of 7 red at 0f8de8a0 and 9 of 9 at 8d0e9363, with two pairs for R-2521 (`seat-mutate-output-*.txt`). The independent check found no material problem (`independent-check.md`); its two SHOULDs, a tokenizer that misses words glued to escapes or digits and an allowlist writer that can raise a record's count, and its five notes are known bugs in FEAT-032's file, and the records lane's R-2518 closes the writer's gap. CI run 39685308169 at 0f8de8a0 (PR #159): suite (ubuntu-latest) 203 files, 200 PASS, 0 FAIL, 3 SKIP; suite (macos-latest) 203 files, 201 PASS, 0 FAIL, 2 SKIP; suite (windows-latest) 203 files, 185 PASS, 0 FAIL, 18 SKIP, with the lane's test files passing there (`ci-windows-0f8de8a0.txt`); install-check success on macOS and Windows. The macOS install check passes locally (17 PASS).
++**Evidence.** The seat's wrong-code pairs are 7 of 7 red at 0f8de8a0 and 9 of 9 at 8d0e9363, with two pairs for R-2521 (`seat-mutate-output-*.txt`). The independent check found no material problem (`independent-check.md`); its two SHOULDs, a tokenizer that misses words glued to escapes or digits and an allowlist writer that can raise a record's count, and its five notes are known bugs in FEAT-032's file, and the records lane's R-2518 closes the writer's gap. CI run 39685308169 at 0f8de8a0 (PR #159): suite (ubuntu-latest) 203 files, 200 PASS, 0 FAIL, 3 SKIP; suite (macos-latest) 203 files, 201 PASS, 0 FAIL, 2 SKIP; suite (windows-latest) 203 files, 185 PASS, 0 FAIL, 18 SKIP, with the lane's test files passing there (`ci-windows-0f8de8a0.txt`); install-check success on macOS and Windows. CI run 39693035889 at e55e5926, after build 4: suite (ubuntu-latest) 203 files, 200 PASS, 0 FAIL, 3 SKIP; suite (macos-latest) 201 PASS, 0 FAIL, 2 SKIP; suite (windows-latest) 185 PASS, 0 FAIL, 18 SKIP, with the extractor's 15 checks passing there; install-check success on macOS and Windows. The macOS install check passes locally (17 PASS).
+ 
+-**Carried.** One Landed line; the queue item becomes the records scrub; two Open asks (personal project names, the commit author); the install feature's file size numbers updated in its ask; nineteen known-bug lines in FEAT-032's new file (ten from the plan, six from the independent check, three from the final review); two late notes from the known-bugs final review in FEAT-002's file.
++**Carried.** One Landed line; the queue item becomes the records scrub; two Open asks (personal project names, the commit author); the install feature's file size numbers updated in its ask; twenty known-bug lines in FEAT-032's new file (ten from the plan, six from the independent check, three from the final review, and the lift test's one work-domain row, which the records lane rewrites); two late notes from the known-bugs final review in FEAT-002's file.
+ 
+ ## 2026-10-21 — known bugs leave HANDOFF for one file per feature
+ 

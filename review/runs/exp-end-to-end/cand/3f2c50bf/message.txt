@@ -1,0 +1,31 @@
+3f2c50bfae64da938777e32f341c830384907f4c
+Thu Oct 15 10:57:48 2026 -0400
+lift: proof accounts every line, --verify proves, check 9 derives from input alone (brief 3 A-C)
+
+- proveLift: head.through is cross-checked against the earliest named old heading
+  (independent of the mapping's own claim), the tail's closing heading and each kept
+  section are matched verbatim against the input, and a global stray-line scan catches
+  anything left unaccounted anywhere in the output -- not only inside a node's own
+  region. Closes the basketball-geek intro-drop and aml-desk Open-questions-drop repros
+  (MUST 1).
+- runVerify now runs the same mapping validation, pin check and proof --write runs
+  (with fromDefault when no --mapping), before ever comparing bytes to HEAD, so a
+  mapping missing a row can no longer pass just because the applied bytes match HEAD
+  (MUST 2).
+- deriveDefaultSequence carries each node's label, purpose and source line, derived
+  from the input alone (duplicating the three UNSORTED_* tunables rather than reading
+  them from the mapping); check 9 compares those, and the mapping's own from-pointer,
+  against the input -- a stripped "1. " prefix, swapped sections or a changed purpose
+  now fail it even when the mapping agrees with itself (MUST 3).
+- a new structural check: an unterminated input's last line must stay unterminated in
+  the output, independent of the per-row byte comparison.
+- E1: a mapping whose rows is a string or tree is an object refuses by name instead of
+  crashing. E2: a merge (an old heading folded into another node's `from`) now prints
+  its own move line. E3: the default lift refuses an unterminated last row before a
+  kept section with the named fix, instead of building a corrupt mapping. E4: the
+  skill no longer tells the owner --emit-mapping takes a hand-built partial tree, which
+  R-1167 refuses.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_017csAddct6odxmmjefavpCV
+

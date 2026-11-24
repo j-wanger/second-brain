@@ -1,0 +1,414 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index c189b4f1..21204d38 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -1229,20 +1229,27 @@ Reads: A-022 · packages/nana-pack/bin/nana-land.mjs, packages/nana-pack/lib/lan
+ | R-3688 | WHEN main has moved and an accepted tip has passing CI proving its suite, nana-land shall land its eligible clean merge with parents tip then captured main, without merge-tip CI, review or local suite, reporting all three revisions and a landed end record; a tip already contained by descendant main is refused unchanged. | implemented | `packages/nana-pack/tests/land-clean-merge.test.mjs::M1: clean moved-main merge lands using only accepted-tip CI and review`; `packages/nana-pack/tests/land-clean-merge.test.mjs::M12: descendant main already containing the accepted tip refuses unchanged` |
+ | R-3689 | WHEN a supported textual merge is clean, nana-land shall preserve independent expected content for separate hunks, rename/edit and main-added files, matching an ordinary git merge. | implemented | `packages/nana-pack/tests/land-clean-merge.test.mjs::M2: clean merge content matches literals and an independent ordinary merge` |
+ | R-3691 | IF git reports a merge conflict outside the sealed generated paths, THEN nana-land shall refuse naming conflicting paths and the merge-review-CI remedy without changing checkouts or refs or running the suite; conflicts only in contract paths are resolved by regeneration. | implemented | `packages/nana-pack/tests/land-clean-merge.test.mjs::M4: conflict names paths and the merge-review-CI remedy before any CI read` |
+-| R-3690 | IF any path changed on either side, including rename sources and destinations, has a merge attribute in either parent, attributes change, both sides change docs/code-map.md or docs/requirements-tree.md, or git merge-tree fails or returns malformed output, THEN nana-land shall refuse naming the cause without changing checkouts or refs or running the suite. | implemented | `packages/nana-pack/tests/land-clean-merge.test.mjs::M3: unsupported attributes and malformed or failing merge-tree refuse unchanged`; `packages/nana-pack/tests/land-clean-merge.test.mjs::M10: rename destination merge driver refuses before merge-tree unchanged`; `packages/nana-pack/tests/land-clean-merge.test.mjs::M11: generated paths changed in separate hunks refuse unchanged` |
++| R-3690 | IF any path changed on either side, including rename sources and destinations, has a merge attribute in either parent, attributes change, or git merge-tree fails or returns malformed output, THEN nana-land shall refuse naming the cause without changing checkouts or refs or running the suite. | implemented | `packages/nana-pack/tests/land-clean-merge.test.mjs::M3: unsupported attributes and malformed or failing merge-tree refuse unchanged`; `packages/nana-pack/tests/land-clean-merge.test.mjs::M10: rename destination merge driver refuses before merge-tree unchanged` |
+ | R-3692 | IF CI does not apply, cannot prove the suite, or proof paths change in the lane or main contribution, THEN the clean-merge path shall refuse naming the cause and contribution side without changing checkouts or refs or running the suite. | implemented | `packages/nana-pack/tests/land-clean-merge.test.mjs::M5: merge eligibility requires applicable CI, suite proof and unchanged proof paths on both sides` |
+ | R-3693 | IF a lane contains an uncovered commit including a lane-authored merge, THEN nana-land shall refuse naming it even when main moved cleanly. | implemented | `packages/nana-pack/tests/land-clean-merge.test.mjs::M6: uncovered lane commits including a lane-authored merge remain refused` |
+ | R-3694 | WHEN a clean-merge land observes changed main, source tip, main tracked state, main branch or newest CI identity or result before its final lock, nana-land shall refuse without writes beyond the racer's own change; cooperating lands capturing one main serialize and a rerun merges the first land. | implemented | `packages/nana-pack/tests/land-clean-merge-race.test.mjs::M7: checkout and CI races refuse, cooperating lands serialize and rerun safely` |
+ | R-3695 | WHEN a supported clean textual merge combines a renamed export with a new caller of the old export, nana-land shall land it under the accepted semantic-breakage policy limit. | implemented | `packages/nana-pack/tests/land-clean-merge.test.mjs::M8: accepted policy limit lands a textually clean but semantically broken merge` |
+-| R-3696 | The shared guidance, rendered AGENTS, pack README and dated ruling shall agree on the conflict-free merge exemption including generated-file conflicts resolved by their own generators, lane-authored later-commit coverage, supported semantics and stop-on-red checklist. | implemented | `packages/nana-pack/tests/land-clean-merge.test.mjs::M9: shared guidance, rendered region, README and ruling agree on the exemption` |
++| R-3696 | The shared guidance, rendered AGENTS, pack README and dated ruling shall agree on the conflict-free merge exemption including generated files changed on both sides and rebuilt by their own generators, lane-authored later-commit coverage, supported semantics and stop-on-red checklist. | implemented | `packages/nana-pack/tests/land-clean-merge.test.mjs::M9: shared guidance, rendered region, README and ruling agree on the exemption` |
++| R-3828 | WHEN both parents change a contract output in separate hunks, nana-land shall land exact merged-tree generator bytes using only accepted-tip CI and review. | implemented | `packages/nana-pack/tests/land-clean-merge.test.mjs::M11: separate-hunk generated changes land exact real-generator bytes` |
++| R-3829 | IF a both-sides clean generated change encounters generator failure, timeout or another file changed, THEN nana-land shall refuse with main unchanged. | implemented | `packages/nana-pack/tests/land-regenerate.test.mjs::both-sides clean generator failures timeout and scope changes refuse unchanged` |
++| R-3830 | Nana-land shall retain ordinary-file clean separate-hunk lands and textual-conflict refusals. | implemented | `packages/nana-pack/tests/land-clean-merge.test.mjs::M2: clean merge content matches literals and an independent ordinary merge`; `packages/nana-pack/tests/land-clean-merge.test.mjs::M4: conflict names paths and the merge-review-CI remedy before any CI read` |
++| R-3831 | Nana-land shall preserve the existing generated-only conflict cases. | implemented | `packages/nana-pack/tests/land-regenerate.test.mjs::M1: generated-only conflicts land actual generator bytes and preserve the merged sources` |
++| R-3832 | The 2026-11-02 ruling shall include generated files changed on both sides and rebuilt by their generators in the no-conflict exemption. | implemented | `packages/nana-pack/tests/land-clean-merge.test.mjs::M9: shared guidance, rendered region, README and ruling agree on the exemption` |
++| R-3833 | WHEN one generated output conflicts and the other changes cleanly on both sides, nana-land shall land both independent generator outputs with non-generated content unchanged and no suite run. | implemented | `packages/nana-pack/tests/land-regenerate.test.mjs::mixed conflict and clean both-sides outputs land both generator oracles` |
++| R-3834 | Nana-land shall replace the old separate-hunk refusal with successful real-generator lands for both sealed contract paths. | implemented | `packages/nana-pack/tests/land-clean-merge.test.mjs::M11: separate-hunk generated changes land exact real-generator bytes` |
+ | R-3706 | WHEN only contract outputs conflict, nana-land shall regenerate and land the merged sources with unchanged non-contract content, accepted-tip then captured-main parents, passing generator checks and named regenerated paths. | implemented | `packages/nana-pack/tests/land-regenerate.test.mjs::M1: generated-only conflicts land actual generator bytes and preserve the merged sources` |
+ | R-3707 | WHEN a non-contract path conflicts, including a rename destination, nana-land shall refuse unchanged; a contract modify/delete conflict remains eligible for regeneration. | implemented | `packages/nana-pack/tests/land-regenerate.test.mjs::M2: non-contract and rename conflicts refuse while contract modify-delete regenerates` |
+ | R-3708 | IF a generator fails, times out or fails its post-write check, THEN nana-land shall refuse with generatorFailed or generatorCheck and remove its private temporary directory and index without pruning registrations. | implemented | `packages/nana-pack/tests/land-regenerate.test.mjs::M3: failed timed-out and post-write checks refuse and remove only owned temporary state` |
+ | R-3709 | Nana-land shall refuse with generatorScope naming non-contract tracked, index-only, untracked or ignored changes and reject generator output paths outside the contract or source roots outside its temporary directory before execution. | implemented | `packages/nana-pack/tests/land-regenerate.test.mjs::M4: scope guard catches tracked index-only untracked ignored and configured escapes` |
+ | R-3710 | Nana-land shall run contract argv through Node without a shell or npm and replace generated conflict decoys with generator output. | implemented | `packages/nana-pack/tests/land-regenerate.test.mjs::M5: sealed Node argv ignores npm scripts and replaces decoys across line transports` |
+ | R-3711 | Nana-land shall seal the two generated paths, their Node write/check argv, a 30000 ms per-command limit and generatorFailed, generatorCheck and generatorScope refusal vocabulary in land-config with provenance. | implemented | `packages/nana-pack/tests/land-regenerate.test.mjs::M6: generator contract argv timeout and refusal vocabulary are sealed` |
+-| R-3712 | The shared guidance, rendered AGENTS, pack README and ruling shall state that a conflict only in the generated files the land contract names, rebuilt by their own generators, counts as no conflict. | implemented | `packages/nana-pack/tests/land-clean-merge.test.mjs::M9: shared guidance, rendered region, README and ruling agree on the exemption` |
+-| R-3697 | Nana-land shall seal its clean-merge message, success prefix, refusal vocabulary, remedy, conflict-name cap of 10 and Git settings for no renormalization, built-in text merging and rename detection, plus generated-path policy, in land-config with provenance. | implemented | `packages/nana-pack/tests/land-clean-merge.test.mjs::seal: clean-merge vocabulary and conflict-name cap are declared once`; `packages/nana-pack/tests/land-clean-merge.test.mjs::M11: generated paths changed in separate hunks refuse unchanged` |
++| R-3712 | The shared guidance, rendered AGENTS, pack README and ruling shall state that a generated file the land contract names, changed on both sides and rebuilt by its own generator, counts as no conflict. | implemented | `packages/nana-pack/tests/land-clean-merge.test.mjs::M9: shared guidance, rendered region, README and ruling agree on the exemption` |
++| R-3697 | Nana-land shall seal its clean-merge message, success prefix, refusal vocabulary, remedy, conflict-name cap of 10 and Git settings for no renormalization, built-in text merging and rename detection, plus generated-path policy, in land-config with provenance. | implemented | `packages/nana-pack/tests/land-clean-merge.test.mjs::seal: clean-merge vocabulary and conflict-name cap are declared once`; `packages/nana-pack/tests/land-clean-merge.test.mjs::M11: separate-hunk generated changes land exact real-generator bytes` |
+ | R-3432 | IF the captured-main-to-tip diff names `.github/workflows/` or `scripts/test.mjs`, THEN nana-land shall run the local suite on the fast-forward path with reason `the lane changes the CI workflow or test runner`, but not for other scripts; on the clean-merge path it refuses if the lane contribution or main contribution names either proof path. | implemented | `packages/nana-pack/tests/land-ci-suite.test.mjs::R-3432: changed workflow or runner forces local coverage, but other scripts do not`, `packages/nana-pack/tests/land-ci-suite.test.mjs::seal: CI suite prefix, fallback paths and one run-list retry are declared once`; FEAT-008. |
+ | R-3434 | IF CI applies but cannot be read, has no run, or has an unfinished or unsuccessful newest run, THEN nana-land shall refuse before any suite, retrying a nonzero run-list exit once but never a timeout or spawn error. | implemented | `packages/nana-pack/tests/land-ci-suite.test.mjs::R-3434: unreadable, absent, unfinished and unsuccessful CI refuse before any suite`, `packages/nana-pack/tests/land-ci-suite.test.mjs::seal: CI suite prefix, fallback paths and one run-list retry are declared once`; FEAT-008. |
+ | R-3435 | WHEN a land reaches its suite decision, its end record shall name ci or local and the local reason, with no-CI lands local and skipped, every reader showing suite ci for CI lands, zero local suite minutes in their lane totals, and old records rendering unchanged. | implemented | `packages/nana-pack/tests/land-ci-suite.test.mjs::R-3435: land readers distinguish CI, local and legacy suite times without changing old lines`, `packages/nana-pack/tests/land-ci-suite.test.mjs::seal: CI suite prefix, fallback paths and one run-list retry are declared once`; FEAT-008. |
+diff --git a/docs/code-map.md b/docs/code-map.md
+index 67eb6a7b..d856ee04 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -1317,7 +1317,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **errors** — Invalid arguments, missing review evidence, failed preconditions, unreadable or red CI, suite failures, and git failures return a named refusal.
+ - **callers** — `packages/nana-pack/tests/land-checks.mjs`, `packages/nana-pack/tests/land-ci-edge.test.mjs`, `packages/nana-pack/tests/land-ci-read.test.mjs`, `packages/nana-pack/tests/land-ci-records.test.mjs`, `packages/nana-pack/tests/land-fixtures.mjs`, `packages/nana-pack/tests/land-merge.test.mjs`, `packages/nana-pack/tests/land-records.test.mjs`, `packages/nana-pack/tests/land.test.mjs`, `packages/nana-pack/tests/memory-run.test.mjs`, `packages/nana-pack/tests/path-spelling.test.mjs`, `packages/nana-setup/lib/steps.mjs`, `packages/nana-setup/tests/install.test.mjs`
+ - **callees** — `packages/nana-pack/bin/review-round.mjs`, `packages/nana-pack/lib/ci-records.mjs`, `packages/nana-pack/lib/ci-wait.mjs`, `packages/nana-pack/lib/gh-runner.mjs`, `packages/nana-pack/lib/land-ci-records.mjs`, `packages/nana-pack/lib/land-ci.mjs`, `packages/nana-pack/lib/land-config.mjs`, `packages/nana-pack/lib/land-records-config.mjs`, `packages/nana-pack/lib/land-records.mjs`, `packages/nana-pack/lib/memory-run-config.mjs`, `packages/nana-pack/lib/memory-run.mjs`, `packages/nana-pack/lib/real-path.mjs`, `packages/nana-pack/lib/record-ledger.mjs`, `packages/nana-pack/lib/release-status.mjs`, `packages/nana-pack/lib/suite-records-config.mjs`
+-- **unresolved launches** — line 192: spawnSync
++- **unresolved launches** — line 188: spawnSync
+ - **repo-code launches** — line 37: spawnSync
+ 
+ ### `packages/nana-pack/bin/nana-main-ci.mjs`
+@@ -3428,7 +3428,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **errors** — Assertion failures set exit code one.
+ - **callers** — —
+ - **callees** — `packages/nana-pack/bin/review-round.mjs`, `packages/nana-pack/lib/land-config.mjs`, `packages/nana-pack/tests/land-fixtures.mjs`, `packages/nana-pack/tests/profile-fixture.mjs`, `scripts/test.mjs`
+-- **unresolved launches** — line 184: spawnSync · line 186: spawnSync
++- **unresolved launches** — line 187: spawnSync · line 189: spawnSync
+ 
+ ### `packages/nana-pack/tests/land-fixtures.mjs`
+ 
+diff --git a/docs/requirements-tree.md b/docs/requirements-tree.md
+index b7155bc4..4dff3e80 100644
+--- a/docs/requirements-tree.md
++++ b/docs/requirements-tree.md
+@@ -93,7 +93,7 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+     Reads: A-011
+ - **CAP-02 · Deliver controlled changes**
+   Purpose: Give builders, reviewers and the integration step separate responsibilities and concrete records.
+-  Parent: — · Rows: 374 · IDs: R-139, R-192, R-246, R-249, R-285, R-286, R-588, R-620–R-625, R-628, R-700–R-735, R-831–R-847, R-850–R-855, R-919, R-960–R-963, R-965–R-979, R-981, R-992, R-1002–R-1011, R-1105–R-1110, R-1120–R-1125, R-1140, R-1141, R-1190–R-1192, R-1212, R-1350–R-1356, R-1370–R-1378, R-1390–R-1395, R-1400–R-1407, R-1430–R-1433, R-1560–R-1565, R-1620–R-1623, R-1634, R-1636, R-1680–R-1683, R-1720–R-1723, R-1840–R-1842, R-1890–R-1893, R-2250–R-2255, R-2270–R-2273, R-2430–R-2432, R-2560–R-2576, R-2578–R-2583, R-2585–R-2592, R-2596–R-2603, R-2616–R-2621, R-2646–R-2651, R-2653–R-2655, R-2660, R-2662, R-2664, R-2665, R-2691–R-2694, R-2720–R-2728, R-2750–R-2752, R-2754–R-2756, R-2803, R-2810–R-2816, R-2900–R-2908, R-2910–R-2913, R-2950–R-2956, R-3010–R-3013, R-3020–R-3026, R-3030, R-3031, R-3070, R-3430–R-3432, R-3434–R-3436, R-3490, R-3491, R-3520–R-3522, R-3524, R-3525, R-3660–R-3667, R-3685, R-3686, R-3688–R-3697, R-3706–R-3712, R-3716–R-3725, R-3757–R-3764
++  Parent: — · Rows: 381 · IDs: R-139, R-192, R-246, R-249, R-285, R-286, R-588, R-620–R-625, R-628, R-700–R-735, R-831–R-847, R-850–R-855, R-919, R-960–R-963, R-965–R-979, R-981, R-992, R-1002–R-1011, R-1105–R-1110, R-1120–R-1125, R-1140, R-1141, R-1190–R-1192, R-1212, R-1350–R-1356, R-1370–R-1378, R-1390–R-1395, R-1400–R-1407, R-1430–R-1433, R-1560–R-1565, R-1620–R-1623, R-1634, R-1636, R-1680–R-1683, R-1720–R-1723, R-1840–R-1842, R-1890–R-1893, R-2250–R-2255, R-2270–R-2273, R-2430–R-2432, R-2560–R-2576, R-2578–R-2583, R-2585–R-2592, R-2596–R-2603, R-2616–R-2621, R-2646–R-2651, R-2653–R-2655, R-2660, R-2662, R-2664, R-2665, R-2691–R-2694, R-2720–R-2728, R-2750–R-2752, R-2754–R-2756, R-2803, R-2810–R-2816, R-2900–R-2908, R-2910–R-2913, R-2950–R-2956, R-3010–R-3013, R-3020–R-3026, R-3030, R-3031, R-3070, R-3430–R-3432, R-3434–R-3436, R-3490, R-3491, R-3520–R-3522, R-3524, R-3525, R-3660–R-3667, R-3685, R-3686, R-3688–R-3697, R-3706–R-3712, R-3716–R-3725, R-3757–R-3764, R-3828–R-3834
+   Kind: product
+   Deliverables: R-1400, R-1008, R-1560, R-977, R-2597, R-2811
+   - **FEAT-006 · Launch builders with execution limits**
+@@ -129,7 +129,7 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+     Purpose: Check merge prerequisites, integrate only changes every reviewer accepted, and remove only safe completed worktrees.
+     Status: active
+     Also applies: R-705, R-708, R-717, R-969, R-992, R-1008
+-    Parent: CAP-02 · Rows: 68 · IDs: R-588, R-975–R-979, R-981, R-1002–R-1007, R-1009, R-1011, R-1109, R-1355, R-1356, R-2586–R-2592, R-2750–R-2752, R-2754–R-2756, R-2810–R-2816, R-3430–R-3432, R-3434, R-3435, R-3490, R-3491, R-3688–R-3697, R-3706–R-3712, R-3720–R-3725
++    Parent: CAP-02 · Rows: 75 · IDs: R-588, R-975–R-979, R-981, R-1002–R-1007, R-1009, R-1011, R-1109, R-1355, R-1356, R-2586–R-2592, R-2750–R-2752, R-2754–R-2756, R-2810–R-2816, R-3430–R-3432, R-3434, R-3435, R-3490, R-3491, R-3688–R-3697, R-3706–R-3712, R-3720–R-3725, R-3828–R-3834
+     Artifacts: A-009, A-059, A-082
+     Reads: A-007, A-021, A-034, A-008, A-022
+ - **CAP-03 · Control trust and tool actions**
+diff --git a/docs/reviews/land-regen-both/build-report.md b/docs/reviews/land-regen-both/build-report.md
+new file mode 100644
+index 00000000..3384655a
+--- /dev/null
++++ b/docs/reviews/land-regen-both/build-report.md
+@@ -0,0 +1,56 @@
++# land-regen-both build evidence
++
++Feature: FEAT-008. Rows R-3828–R-3834 follow M1–M7.
++
++## Change
++
++`packages/nana-pack/bin/nana-land.mjs` now regenerates the union of contract conflicts and contract outputs changed on both sides. O1: rebuild only those selected outputs, following the conflict precedent; retain checks for every contract output. No generator contract, timeout, CI, review or ordinary-file semantics changed.
++
++`regenerateTree` remains private in its existing module; only its existing caller calls it. Its parameter name now describes both merged-tree cases. No return or exception contract changed; no external callers needed updates.
++
++`packages/nana-pack/rules/nana-rulings.md` broadens the 2026-11-02 exemption sentence. Grepping all test files found its literal sentence only in `land-clean-merge.test.mjs`, which now pins the new wording. Existing shared guidance and README conflict wording remains true and unchanged; the brief names only the ruling for rewording.
++
++Precedent departures: none. Reused the existing private checkout, scope guard, generator commands, generator checks, cleanup and refusal flow. Test fixtures import existing public fixture helpers instead of copying generators or seat scripts.
++
++## Requirement and test changes
++
++- R-3828/M1 and R-3834/M7: replaced the obsolete M11 refusal with real-generator success cases for each contract path, exact output bytes, accepted-tip CI queries, no new review, and no suite. Kept the contract-path assertion.
++- R-3829/M2: added one test for clean both-sides generator failure, timeout and non-generated writes, unchanged snapshots, no suite and private checkout cleanup.
++- R-3830/M3: reused the unchanged ordinary-file M2 and M4 assertions, adding trace tags only.
++- R-3831/M4: reused the unchanged generated-conflict M1 assertions, adding a trace tag only. All existing regeneration cases pass.
++- R-3832/M5: updated only the literal dated ruling in existing M9 and added its trace tag. Its shared-guidance assertions remain unchanged.
++- R-3833/M6: added one mixed conflict/clean-both-sides test asserting both independent generator oracles, identical non-generated tree entries and no suite.
++- `land-fixtures.mjs`: added a public helper that commits distant generated decoys from the common base. Tests verify actual merge-tree status before invoking land.
++- Corrected existing R-3690 to remove the obsolete both-sides refusal and its old evidence; updated R-3696/R-3712 wording and R-3697 evidence.
++- No tests deleted. No new sealed tunables. No direct temporary-directory allocation added; fixtures continue using the existing `tmpDir` import.
++
++## Wrong-code / green pairs
++
++Assertions were never inverted.
++
++1. Original code and original ruling: new M11, generator-failure test, mixed test and updated M9 fail. `wrong-original.log`: exit 1, 16 checks pass / 4 fail. `green-focused.log`: exit 0, all 20 checks pass.
++2. Code mutation: return the accepted tip's tree immediately for merge-tree status 1, bypassing conflict refusal and regeneration. M4 ordinary conflict, M1 generated conflicts and the mixed test fail (alongside existing safety cases). `wrong-conflicts.log`: exit 1, 13 checks pass / 7 fail. Mutation removed; `touched.log`: exit 0, 161 checks pass.
++
++## Commands before commit
++
++All exits read independently; no failed command was chained to a commit.
++
++| Command | Exit | Evidence |
++|---|---:|---|
++| `npm run map:impact -- packages/nana-pack/bin/nana-land.mjs` | 0 | impact.log |
++| `node scripts/test.mjs test-runner` after test edits | 0 | test-runner-initial.log |
++| `npm run map` | 0 | map.log |
++| `npm run map:check` | 0 | map-check.log |
++| `npm run req:tree` | 0 | req-tree.log |
++| `npm run readme:check` | 0 | readme-check.log |
++| `node scripts/test.mjs land- rulings.test requirements-trace.test` | 0 | touched.log: 11 files, 161 checks pass |
++| `node scripts/test.mjs test-runner` | 0 | test-runner.log: 2 files, 64 checks pass |
++| `node packages/nana-setup/bin/install-check.mjs` | 0 | install-check.log: all 18 checks pass |
++
++Logs replace checkout roots with repo-relative paths, home paths with `~`, and OS temporary roots with `$TMPDIR`.
++
++## Limits and known bugs
++
++Read all of `docs/known-bugs/FEAT-008.md`. The generated-file regeneration scaffold limitation remains: a project missing either generator refuses with generatorScope ENOENT. This lane reuses that boundary for clean both-sides changes too; it does not fix scaffold support. The clean-merge semantic-breakage policy remains, as pinned by the unchanged M8 test. No listed known bug is closed or edited.
++
++Full local suite deferred under AGENTS.md's explicit CI coverage override. No push, CI read, GitHub operation, review launch or model session performed. The seat supplies review and hosted Windows coverage. No owner questions.
+diff --git a/docs/reviews/land-regen-both/green-focused.log b/docs/reviews/land-regen-both/green-focused.log
+new file mode 100644
+index 00000000..cb0cc446
+--- /dev/null
++++ b/docs/reviews/land-regen-both/green-focused.log
+@@ -0,0 +1,4 @@
++PASS  packages/nana-pack/tests/land-clean-merge.test.mjs  12 pass  46.5s
++PASS  packages/nana-pack/tests/land-regenerate.test.mjs   8 pass  73.3s
++
++2 files: 2 PASS, 0 FAIL, 0 SKIP, 0 WARN · checks: 20 pass, 0 fail, 0 skip · 120.2s
+diff --git a/docs/reviews/land-regen-both/impact.log b/docs/reviews/land-regen-both/impact.log
+new file mode 100644
+index 00000000..cdcb0c2c
+--- /dev/null
++++ b/docs/reviews/land-regen-both/impact.log
+@@ -0,0 +1,39 @@
++
++> nana-pi@0.5.0 map:impact
++> node scripts/code-map.mjs --impact packages/nana-pack/bin/nana-land.mjs
++
++packages/nana-pack/bin/nana-land.mjs
++  transitive callers (91): packages/nana-pack/tests/agent-dir-parity.test.mjs [launch/path] packages/nana-pack/tests/brief-check.test.mjs [launch/path] packages/nana-pack/tests/ci-records.test.mjs [launch/path] packages/nana-pack/tests/ci-wait.test.mjs packages/nana-pack/tests/code-search.test.mjs [launch/path] packages/nana-pack/tests/credential-strip.test.mjs [launch/path] packages/nana-pack/tests/land-checks.mjs packages/nana-pack/tests/land-ci-edge.test.mjs packages/nana-pack/tests/land-ci-read.test.mjs packages/nana-pack/tests/land-ci-records.test.mjs packages/nana-pack/tests/land-ci-suite.test.mjs packages/nana-pack/tests/land-clean-merge-race.test.mjs packages/nana-pack/tests/land-clean-merge.test.mjs packages/nana-pack/tests/land-fixtures.mjs packages/nana-pack/tests/land-merge.test.mjs packages/nana-pack/tests/land-records.test.mjs packages/nana-pack/tests/land-regenerate.test.mjs packages/nana-pack/tests/land.test.mjs packages/nana-pack/tests/memory-run.test.mjs packages/nana-pack/tests/memory-session-end.test.mjs [launch/path] packages/nana-pack/tests/path-spelling.test.mjs [launch/path] packages/nana-pack/tests/requirements-deliverables.test.mjs [launch/path] packages/nana-pack/tests/runtime-map.test.mjs [launch/path] packages/nana-pack/tests/suite-records.test.mjs [launch/path] packages/nana-pack/tests/templates-render.test.mjs [launch/path] packages/nana-pack/tests/test-runner-parallel.test.mjs [launch/path] packages/nana-pack/tests/test-runner.test.mjs [launch/path] packages/nana-setup/bin/install-check.mjs [launch/path] packages/nana-setup/bin/nana-setup.mjs [launch/path] packages/nana-setup/bin/stale-copies.mjs [launch/path] packages/nana-setup/lib/doctor.mjs [launch/path] packages/nana-setup/lib/hook-health.mjs [launch/path] packages/nana-setup/lib/install-check.mjs [launch/path] packages/nana-setup/lib/pi-dependencies.mjs [launch/path] packages/nana-setup/lib/project.mjs [launch/path] packages/nana-setup/lib/state-manifest.mjs [launch/path] packages/nana-setup/lib/steps.mjs [launch/path] packages/nana-setup/lib/uninstall.mjs [launch/path] packages/nana-setup/tests/agent-dir-consumers.test.mjs [launch/path] packages/nana-setup/tests/checkout-converge.test.mjs [launch/path] packages/nana-setup/tests/checkout-spelling.test.mjs [launch/path] packages/nana-setup/tests/claude-config-dir.test.mjs [launch/path] packages/nana-setup/tests/desk-service.test.mjs [launch/path] packages/nana-setup/tests/doctor-detail.test.mjs [launch/path] packages/nana-setup/tests/doctor-fix-line.test.mjs [launch/path] packages/nana-setup/tests/doctor-knowledge.test.mjs [launch/path] packages/nana-setup/tests/doctor-memory-links.test.mjs [launch/path] packages/nana-setup/tests/doctor-package-source.test.mjs [launch/path] packages/nana-setup/tests/doctor-pi-dependencies.test.mjs [launch/path] packages/nana-setup/tests/doctor-quiet.test.mjs [launch/path] packages/nana-setup/tests/doctor-release.test.mjs [launch/path] packages/nana-setup/tests/doctor-runtime.test.mjs [launch/path] packages/nana-setup/tests/doctor-trust.test.mjs [launch/path] packages/nana-setup/tests/entry-guidance.test.mjs [launch/path] packages/nana-setup/tests/fresh-machine.test.mjs [launch/path] packages/nana-setup/tests/install-check-builder-env.test.mjs [launch/path] packages/nana-setup/tests/install-check.test.mjs [launch/path] packages/nana-setup/tests/install-overlap.test.mjs [launch/path] packages/nana-setup/tests/install.test.mjs [launch/path] packages/nana-setup/tests/linked-claude-folder.test.mjs [launch/path] packages/nana-setup/tests/memory-end-wiring.test.mjs [launch/path] packages/nana-setup/tests/objective-path-shapes.test.mjs [launch/path] packages/nana-setup/tests/pi-install-pin.test.mjs [launch/path] packages/nana-setup/tests/pi-launch-limits.test.mjs [launch/path] packages/nana-setup/tests/pi-registration.test.mjs [launch/path] packages/nana-setup/tests/project-dismiss.test.mjs [launch/path] packages/nana-setup/tests/project-odd-seeds.test.mjs [launch/path] packages/nana-setup/tests/project-stale.test.mjs [launch/path] packages/nana-setup/tests/project-working-region.test.mjs [launch/path] packages/nana-setup/tests/project.test.mjs [launch/path] packages/nana-setup/tests/readme-rehearsal.test.mjs [launch/path] packages/nana-setup/tests/realpath-fallback.test.mjs [launch/path] packages/nana-setup/tests/relative-agent-dir.test.mjs [launch/path] packages/nana-setup/tests/restore.test.mjs [launch/path] packages/nana-setup/tests/retired-artifacts.test.mjs [launch/path] packages/nana-setup/tests/rulings-install.test.mjs [launch/path] packages/nana-setup/tests/seat-pull-off.test.mjs [launch/path] packages/nana-setup/tests/settings-lock.test.mjs [launch/path] packages/nana-setup/tests/settings-merge.test.mjs [launch/path] packages/nana-setup/tests/skills-and-standards.test.mjs [launch/path] packages/nana-setup/tests/stale-copies-slow.test.mjs [launch/path] packages/nana-setup/tests/stale-copies.test.mjs [launch/path] packages/nana-setup/tests/state-manifest.test.mjs [launch/path] packages/nana-setup/tests/trust.test.mjs [launch/path] packages/nana-setup/tests/uninstall.test.mjs [launch/path] packages/nana-setup/tests/verifier-pipe.test.mjs [launch/path] packages/nana-setup/tests/win-shims.test.mjs [launch/path] packages/nana-setup/tests/win32-degrade.test.mjs [launch/path] packages/nana-setup/tests/win32-hook-repair.test.mjs [launch/path] packages/nana-setup/tests/writing-rule.test.mjs [launch/path] scripts/test.mjs [launch/path]
++  transitive callees (57): apps/bench/lib/catch-judge.mjs apps/bench/lib/usage.mjs packages/nana-pack/bin/nana-memory.mjs packages/nana-pack/bin/nana-profile.mjs packages/nana-pack/bin/pi-watchdog.mjs packages/nana-pack/bin/review-round.mjs packages/nana-pack/bin/review-shape.mjs packages/nana-pack/bin/worker-config.mjs packages/nana-pack/lib/adoption.mjs packages/nana-pack/lib/agent-dir.mjs packages/nana-pack/lib/bounded-read.mjs packages/nana-pack/lib/build-records-config.mjs packages/nana-pack/lib/ci-records.mjs packages/nana-pack/lib/ci-wait.mjs packages/nana-pack/lib/claude-launch-config.mjs packages/nana-pack/lib/claude-launch.mjs packages/nana-pack/lib/claude-transcript.mjs packages/nana-pack/lib/display.mjs packages/nana-pack/lib/gh-runner.mjs packages/nana-pack/lib/json-text.mjs packages/nana-pack/lib/land-ci-records.mjs packages/nana-pack/lib/land-ci.mjs packages/nana-pack/lib/land-config.mjs packages/nana-pack/lib/land-records-config.mjs packages/nana-pack/lib/land-records.mjs packages/nana-pack/lib/lane-lock.mjs packages/nana-pack/lib/memory-curation-config.mjs packages/nana-pack/lib/memory-making-config.mjs packages/nana-pack/lib/memory-making.mjs packages/nana-pack/lib/memory-run-config.mjs packages/nana-pack/lib/memory-run.mjs packages/nana-pack/lib/memory-shaping-config.mjs packages/nana-pack/lib/memory-shaping.mjs packages/nana-pack/lib/memory-start.mjs packages/nana-pack/lib/memory-store.mjs packages/nana-pack/lib/pack-config-write.mjs packages/nana-pack/lib/pi-package.mjs packages/nana-pack/lib/pi-usage.mjs packages/nana-pack/lib/process-tree.mjs packages/nana-pack/lib/profile-config.mjs packages/nana-pack/lib/profile-guards.mjs packages/nana-pack/lib/profile-store.mjs packages/nana-pack/lib/profile-sync.mjs packages/nana-pack/lib/real-path.mjs packages/nana-pack/lib/record-ledger.mjs packages/nana-pack/lib/release-status.mjs packages/nana-pack/lib/rename-retry.mjs packages/nana-pack/lib/review-findings.mjs packages/nana-pack/lib/review-timeline-config.mjs packages/nana-pack/lib/suite-records-config.mjs packages/nana-pack/lib/suite-records.mjs packages/nana-pack/lib/verdict-config.mjs packages/nana-pack/lib/win-command-config.mjs packages/nana-pack/lib/win-command.mjs packages/nana-setup/lib/project-key.mjs scripts/memory-run.mjs scripts/memory-shape-runners.mjs
++
++untraced tests: 4 of 263 test modules link no mapped module
++always-run tests (blind reach): 194 of 263: apps/bench/test/anatomy-labels.test.mjs apps/bench/test/retire.test.mjs apps/desk/test/app-listener.test.mjs apps/desk/test/buffer-caps.test.mjs apps/desk/test/changes-endpoint.test.mjs apps/desk/test/crash-paths.test.mjs apps/desk/test/host-rule.test.mjs apps/desk/test/origin-rule.test.mjs apps/desk/test/pi-087-entries.test.mjs apps/desk/test/pi-resolution.test.mjs apps/desk/test/pi-rpc-contract.test.mjs apps/desk/test/pi-session-parity.test.mjs apps/desk/test/prompt-detach.test.mjs apps/desk/test/spawn-and-persist.test.mjs apps/desk/test/stage-key-persistence.test.mjs apps/desk/test/teardown-invariants.test.mjs apps/desk/test/usage-line.test.mjs packages/nana-knowledge/tests/build-busy.test.mjs packages/nana-knowledge/tests/extension.test.mjs packages/nana-knowledge/tests/hook.test.mjs packages/nana-pack/tests/adoption-reader.test.mjs packages/nana-pack/tests/agent-dir-hostile.test.mjs packages/nana-pack/tests/agent-dir-parity.test.mjs packages/nana-pack/tests/blast-radius.test.mjs packages/nana-pack/tests/brief-check.test.mjs packages/nana-pack/tests/build-records.test.mjs packages/nana-pack/tests/build-report.test.mjs packages/nana-pack/tests/builder-context.test.mjs packages/nana-pack/tests/ci-records.test.mjs packages/nana-pack/tests/ci-wait.test.mjs packages/nana-pack/tests/claude-launch.test.mjs packages/nana-pack/tests/claude-review.test.mjs packages/nana-pack/tests/code-map-launch.test.mjs packages/nana-pack/tests/code-map.test.mjs packages/nana-pack/tests/code-search.test.mjs packages/nana-pack/tests/component-audit.test.mjs packages/nana-pack/tests/config-gate-fallback.test.mjs packages/nana-pack/tests/config-project-gate-fallback.test.mjs packages/nana-pack/tests/config-trust.test.mjs packages/nana-pack/tests/context-anatomy.test.mjs packages/nana-pack/tests/credential-strip.test.mjs packages/nana-pack/tests/display-surfaces.test.mjs packages/nana-pack/tests/first-look.test.mjs packages/nana-pack/tests/frontier-golden.test.mjs packages/nana-pack/tests/frontier-summary.test.mjs packages/nana-pack/tests/gate-rm-outside.test.mjs packages/nana-pack/tests/gate-survives-mutation.test.mjs packages/nana-pack/tests/handoff-issues.test.mjs packages/nana-pack/tests/handoff-staleness.test.mjs packages/nana-pack/tests/handoff-writer-role.test.mjs packages/nana-pack/tests/immutable-review.test.mjs packages/nana-pack/tests/issue-watch.test.mjs packages/nana-pack/tests/keep-movement.test.mjs packages/nana-pack/tests/known-bugs.test.mjs packages/nana-pack/tests/land-ci-edge.test.mjs packages/nana-pack/tests/land-ci-read.test.mjs packages/nana-pack/tests/land-ci-records.test.mjs packages/nana-pack/tests/land-ci-suite.test.mjs packages/nana-pack/tests/land-clean-merge-race.test.mjs packages/nana-pack/tests/land-clean-merge.test.mjs packages/nana-pack/tests/land-merge.test.mjs packages/nana-pack/tests/land-records.test.mjs packages/nana-pack/tests/land-regenerate.test.mjs packages/nana-pack/tests/land.test.mjs packages/nana-pack/tests/lane-watcher.test.mjs packages/nana-pack/tests/leak-scan.test.mjs packages/nana-pack/tests/linked-launch.test.mjs packages/nana-pack/tests/main-ci.test.mjs packages/nana-pack/tests/memory-curation.test.mjs packages/nana-pack/tests/memory-replay.test.mjs packages/nana-pack/tests/memory-run-recovery.test.mjs packages/nana-pack/tests/memory-run-seals.test.mjs packages/nana-pack/tests/memory-run.test.mjs packages/nana-pack/tests/memory-session-end.test.mjs packages/nana-pack/tests/memory-shaping.test.mjs packages/nana-pack/tests/nana-roster.test.mjs packages/nana-pack/tests/notify-dispatch.test.mjs packages/nana-pack/tests/notify-fallback.test.mjs packages/nana-pack/tests/objective-golden.test.mjs packages/nana-pack/tests/one-reviewer.test.mjs packages/nana-pack/tests/outcome-meter.test.mjs packages/nana-pack/tests/outside-reader.test.mjs packages/nana-pack/tests/pack-config-utf16.test.mjs packages/nana-pack/tests/path-spelling.test.mjs packages/nana-pack/tests/pi-install.test.mjs packages/nana-pack/tests/pipe-guard-pwsh-oracle.test.mjs packages/nana-pack/tests/post-edit-file-queue.test.mjs packages/nana-pack/tests/post-edit-hardening.test.mjs packages/nana-pack/tests/post-edit-status.test.mjs packages/nana-pack/tests/post-edit-utf8.test.mjs packages/nana-pack/tests/preview-retirement.test.mjs packages/nana-pack/tests/process-tree.test.mjs packages/nana-pack/tests/product-detail.test.mjs packages/nana-pack/tests/product-overview.test.mjs packages/nana-pack/tests/product-report.test.mjs packages/nana-pack/tests/profile-store-guards.test.mjs packages/nana-pack/tests/profile-store.test.mjs packages/nana-pack/tests/profile-sync.test.mjs packages/nana-pack/tests/readme-check.test.mjs packages/nana-pack/tests/requirement-rows.test.mjs packages/nana-pack/tests/requirements-cap-kinds.test.mjs packages/nana-pack/tests/requirements-deliverables.test.mjs packages/nana-pack/tests/requirements-lift.test.mjs packages/nana-pack/tests/requirements-moved.test.mjs packages/nana-pack/tests/requirements-regroup.test.mjs packages/nana-pack/tests/requirements-trace.test.mjs packages/nana-pack/tests/requirements-tree.test.mjs packages/nana-pack/tests/review-launch.test.mjs packages/nana-pack/tests/review-ledger-launch.test.mjs packages/nana-pack/tests/review-ledger-state.test.mjs packages/nana-pack/tests/review-ledger-verdicts.test.mjs packages/nana-pack/tests/review-ledger.test.mjs packages/nana-pack/tests/review-standard.test.mjs packages/nana-pack/tests/review-test-waits.test.mjs packages/nana-pack/tests/review-timeline.test.mjs packages/nana-pack/tests/runtime-land.test.mjs packages/nana-pack/tests/runtime-map.test.mjs packages/nana-pack/tests/suite-records.test.mjs packages/nana-pack/tests/template-acceptance.test.mjs packages/nana-pack/tests/template-release.test.mjs packages/nana-pack/tests/templates-render.test.mjs packages/nana-pack/tests/templates-update.test.mjs packages/nana-pack/tests/test-locked.test.mjs packages/nana-pack/tests/test-runner-parallel.test.mjs packages/nana-pack/tests/test-runner.test.mjs packages/nana-pack/tests/visual-reader.test.mjs packages/nana-pack/tests/watchdog-cpu.test.mjs packages/nana-pack/tests/watchdog-exit.test.mjs packages/nana-pack/tests/win-command.test.mjs packages/nana-pack/tests/win32-launch.test.mjs packages/nana-pack/tests/worker-claude.test.mjs packages/nana-pack/tests/worker-lane.test.mjs packages/nana-setup/tests/agent-dir-consumers.test.mjs packages/nana-setup/tests/checkout-converge.test.mjs packages/nana-setup/tests/checkout-spelling.test.mjs packages/nana-setup/tests/claude-config-dir.test.mjs packages/nana-setup/tests/copy-record.test.mjs packages/nana-setup/tests/desk-service.test.mjs packages/nana-setup/tests/doctor-detail.test.mjs packages/nana-setup/tests/doctor-fix-line.test.mjs packages/nana-setup/tests/doctor-knowledge.test.mjs packages/nana-setup/tests/doctor-memory-links.test.mjs packages/nana-setup/tests/doctor-package-source.test.mjs packages/nana-setup/tests/doctor-pi-dependencies.test.mjs packages/nana-setup/tests/doctor-quiet.test.mjs packages/nana-setup/tests/doctor-release.test.mjs packages/nana-setup/tests/doctor-runtime.test.mjs packages/nana-setup/tests/doctor-trust.test.mjs packages/nana-setup/tests/entry-guidance.test.mjs packages/nana-setup/tests/fresh-machine.test.mjs packages/nana-setup/tests/frontier-hook.test.mjs packages/nana-setup/tests/hook-deadlines.test.mjs packages/nana-setup/tests/hook-producers.test.mjs packages/nana-setup/tests/hooks-closed-output.test.mjs packages/nana-setup/tests/hooks-win32-exec.test.mjs packages/nana-setup/tests/install-check-builder-env.test.mjs packages/nana-setup/tests/install-check.test.mjs packages/nana-setup/tests/install-overlap.test.mjs packages/nana-setup/tests/install.test.mjs packages/nana-setup/tests/linked-claude-folder.test.mjs packages/nana-setup/tests/memory-end-hook.test.mjs packages/nana-setup/tests/memory-end-wiring.test.mjs packages/nana-setup/tests/objective-path-shapes.test.mjs packages/nana-setup/tests/pi-install-pin.test.mjs packages/nana-setup/tests/pi-launch-limits.test.mjs packages/nana-setup/tests/pi-registration.test.mjs packages/nana-setup/tests/project-dismiss.test.mjs packages/nana-setup/tests/project-odd-seeds.test.mjs packages/nana-setup/tests/project-stale.test.mjs packages/nana-setup/tests/project-working-region.test.mjs packages/nana-setup/tests/project.test.mjs packages/nana-setup/tests/readme-rehearsal.test.mjs packages/nana-setup/tests/realpath-fallback.test.mjs packages/nana-setup/tests/relative-agent-dir.test.mjs packages/nana-setup/tests/restore.test.mjs packages/nana-setup/tests/retired-artifacts.test.mjs packages/nana-setup/tests/roster-notice-hook.test.mjs packages/nana-setup/tests/rulings-install.test.mjs packages/nana-setup/tests/seat-pull-off.test.mjs packages/nana-setup/tests/settings-lock.test.mjs packages/nana-setup/tests/settings-merge.test.mjs packages/nana-setup/tests/shared-memory-hook.test.mjs packages/nana-setup/tests/shared-memory-input.test.mjs packages/nana-setup/tests/skills-and-standards.test.mjs packages/nana-setup/tests/stale-copies-slow.test.mjs packages/nana-setup/tests/stale-copies.test.mjs packages/nana-setup/tests/state-manifest.test.mjs packages/nana-setup/tests/trust.test.mjs packages/nana-setup/tests/uninstall.test.mjs packages/nana-setup/tests/verifier-pipe.test.mjs packages/nana-setup/tests/win-shims.test.mjs packages/nana-setup/tests/win32-degrade.test.mjs packages/nana-setup/tests/win32-hook-repair.test.mjs packages/nana-setup/tests/writing-rule.test.mjs
++
++artifacts for packages/nana-pack/bin/nana-land.mjs (5):
++  writes A-093 project memory store · FEAT-040 · land
++    read by: —
++  writes A-009 main branch · FEAT-008 · land
++    read by: packages/nana-pack/lib/release-status.mjs (FEAT-015, FEAT-019); packages/nana-setup/lib/doctor.mjs (FEAT-015) (no import path); scripts/code-map.mjs (FEAT-029) (no import path); packages/nana-pack/lib/suite-records.mjs (FEAT-031)
++  reads (3): A-007, A-008, A-022*
++artifact block shows only Artifact: writer lists and other features' Reads: lines; it leaves out readers in the maker's own feature, deliverable Read by: lines, hand-run makers and a file that is itself an artifact's location
++artifact radius uses import links only; launch/path links above do not change (no import path) marks
++
++runtime map: measured tip c1aca063 at 2026-11-07T20:26:53.332Z is 2 hours old; 41 tracked files differ from this checkout
++runtime map: main is 5 commits past the measured tip; the next land measures it
++measured tests for packages/nana-pack/bin/nana-land.mjs (15):
++  76.4s  packages/nana-pack/tests/land-regenerate.test.mjs [stale]
++  52.7s  packages/nana-pack/tests/memory-run.test.mjs [stale]
++  51.0s  packages/nana-pack/tests/land-clean-merge.test.mjs [stale]
++  39.4s  packages/nana-pack/tests/land-ci-suite.test.mjs [stale]
++  37.4s  packages/nana-pack/tests/path-spelling.test.mjs [stale]
++  34.6s  packages/nana-pack/tests/land-merge.test.mjs [stale]
++  31.8s  packages/nana-pack/tests/land.test.mjs [stale]
++  25.5s  packages/nana-pack/tests/land-ci-edge.test.mjs [stale]
++  23.7s  packages/nana-pack/tests/land-records.test.mjs [stale]
++  20.6s  packages/nana-pack/tests/land-clean-merge-race.test.mjs [stale]
++  19.9s  packages/nana-pack/tests/land-ci-read.test.mjs [stale]
++  16.5s  packages/nana-pack/tests/land-ci-records.test.mjs [stale]
++  11.0s  packages/nana-setup/tests/install.test.mjs [stale]
++  10.2s  packages/nana-pack/tests/ci-wait.test.mjs [stale]
++  7.5s  packages/nana-setup/tests/win32-degrade.test.mjs [stale]
++runtime map: copies run from a temporary folder and children stopped by a signal are not counted
+diff --git a/docs/reviews/land-regen-both/install-check.log b/docs/reviews/land-regen-both/install-check.log
+new file mode 100644
+index 00000000..2231ee6d
+--- /dev/null
++++ b/docs/reviews/land-regen-both/install-check.log
+@@ -0,0 +1,20 @@
++pi: ~/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/cli.js
++node: ~/.hermes/node/bin/node
++PASS install
++PASS pi-subagents
++PASS pi list nana-pack
++PASS pi list nana-knowledge
++PASS pi session
++PASS pi turn
++PASS pi post-edit
++PASS pi-review
++PASS hook set
++PASS hook memory making
++PASS hook shared memory
++PASS hook roster notice
++PASS hook verifier pipe (Bash)
++PASS hook adoption
++PASS hook objective
++PASS doctor
++PASS pi-worker
++PASS readme checklist
+diff --git a/docs/reviews/land-regen-both/map-check.log b/docs/reviews/land-regen-both/map-check.log
+new file mode 100644
+index 00000000..34ac4468
+--- /dev/null
++++ b/docs/reviews/land-regen-both/map-check.log
+@@ -0,0 +1,5 @@
++
++> nana-pi@0.5.0 map:check
++> node scripts/code-map.mjs --check
++
++code map: 568 modules over scripts, apps/desk, apps/bench, packages/nana-pack/lib, packages/nana-pack/bin, packages/nana-pack/extensions, packages/nana-knowledge/lib, packages/nana-knowledge/bin, packages/nana-knowledge/extensions, packages/nana-stage/lib, packages/nana-stage/extensions, packages/nana-setup/lib, packages/nana-setup/bin, packages/nana-setup/claude/hooks, packages/nana-pack/tests, packages/nana-knowledge/tests, packages/nana-stage/tests, packages/nana-setup/tests, apps/desk/test, apps/bench/test; 0 without a usable contract header; 0 problem(s)
+diff --git a/docs/reviews/land-regen-both/map.log b/docs/reviews/land-regen-both/map.log
+new file mode 100644
+index 00000000..ee888e3e
+--- /dev/null
++++ b/docs/reviews/land-regen-both/map.log
+@@ -0,0 +1,5 @@
++
++> nana-pi@0.5.0 map
++> node scripts/code-map.mjs --write
++
++docs/code-map.md: 568 modules
+diff --git a/docs/reviews/land-regen-both/readme-check.log b/docs/reviews/land-regen-both/readme-check.log
+new file mode 100644
+index 00000000..8fe1d045
+--- /dev/null
++++ b/docs/reviews/land-regen-both/readme-check.log
+@@ -0,0 +1,5 @@
++
++> nana-pi@0.5.0 readme:check
++> node scripts/readme-check.mjs
++
++readme: 926 claims checked; 0 problem(s)
+diff --git a/docs/reviews/land-regen-both/req-tree.log b/docs/reviews/land-regen-both/req-tree.log
+new file mode 100644
+index 00000000..3fd852f3
+--- /dev/null
++++ b/docs/reviews/land-regen-both/req-tree.log
+@@ -0,0 +1,6 @@
++
++> nana-pi@0.5.0 req:tree
++> node scripts/requirements-tree.mjs --write
++
++requirements tree: 0 problems; rows 2603; features 43
++deliverables: 21 of 23 made and read by code, 15 more parked
+diff --git a/docs/reviews/land-regen-both/test-runner-initial.log b/docs/reviews/land-regen-both/test-runner-initial.log
+new file mode 100644
+index 00000000..6a74f1d2
+--- /dev/null
++++ b/docs/reviews/land-regen-both/test-runner-initial.log
+@@ -0,0 +1,4 @@
++PASS  packages/nana-pack/tests/test-runner-parallel.test.mjs  11 pass  32.6s
++PASS  packages/nana-pack/tests/test-runner.test.mjs           53 pass  30.3s
++
++2 files: 2 PASS, 0 FAIL, 0 SKIP, 0 WARN · checks: 64 pass, 0 fail, 0 skip · 63.4s
+diff --git a/docs/reviews/land-regen-both/test-runner.log b/docs/reviews/land-regen-both/test-runner.log
+new file mode 100644
+index 00000000..41ab691f
+--- /dev/null
++++ b/docs/reviews/land-regen-both/test-runner.log
+@@ -0,0 +1,4 @@
++PASS  packages/nana-pack/tests/test-runner-parallel.test.mjs  11 pass  32.7s
++PASS  packages/nana-pack/tests/test-runner.test.mjs           53 pass  30.2s
++
++2 files: 2 PASS, 0 FAIL, 0 SKIP, 0 WARN · checks: 64 pass, 0 fail, 0 skip · 63.3s
+diff --git a/docs/reviews/land-regen-both/touched.log b/docs/reviews/land-regen-both/touched.log
+new file mode 100644
+index 00000000..762f790a
+--- /dev/null
++++ b/docs/reviews/land-regen-both/touched.log
+@@ -0,0 +1,13 @@
++PASS  packages/nana-pack/tests/land-ci-edge.test.mjs           2 pass  22.7s
++PASS  packages/nana-pack/tests/land-ci-read.test.mjs           6 pass  18.0s
++PASS  packages/nana-pack/tests/land-ci-records.test.mjs        7 pass  15.3s
++PASS  packages/nana-pack/tests/land-ci-suite.test.mjs          6 pass  36.5s
++PASS  packages/nana-pack/tests/land-clean-merge-race.test.mjs  2 pass  19.0s
++PASS  packages/nana-pack/tests/land-clean-merge.test.mjs       12 pass  49.1s
++PASS  packages/nana-pack/tests/land-merge.test.mjs             27 pass  30.2s
++PASS  packages/nana-pack/tests/land-records.test.mjs           7 pass  19.5s
++PASS  packages/nana-pack/tests/land-regenerate.test.mjs        8 pass  77.8s
++PASS  packages/nana-pack/tests/requirements-trace.test.mjs     61 pass  4.9s
++PASS  packages/nana-pack/tests/rulings.test.mjs                23 pass  0.2s
++
++11 files: 11 PASS, 0 FAIL, 0 SKIP, 0 WARN · checks: 161 pass, 0 fail, 0 skip · 294.1s
+diff --git a/docs/reviews/land-regen-both/wrong-conflicts.log b/docs/reviews/land-regen-both/wrong-conflicts.log
+new file mode 100644
+index 00000000..935c2bb0
+--- /dev/null
++++ b/docs/reviews/land-regen-both/wrong-conflicts.log
+@@ -0,0 +1,12 @@
++FAIL  packages/nana-pack/tests/land-clean-merge.test.mjs  11 pass, 1 fail  44.5s  — exit 1
++      | FAIL M4: conflict names paths and the merge-review-CI remedy before any CI read AssertionError [ERR_ASSERTION]: review text relied on: acff8d612246e101e023e7cd67db5470c3972a44d4648095520df8887a965af7.md
++FAIL  packages/nana-pack/tests/land-regenerate.test.mjs   2 pass, 6 fail  25.3s  — exit 1
++      | FAIL M1: generated-only conflicts land actual generator bytes and preserve the merged sources AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++      | FAIL M2: non-contract and rename conflicts refuse while contract modify-delete regenerates AssertionError [ERR_ASSERTION]: review text relied on: acff8d612246e101e023e7cd67db5470c3972a44d4648095520df8887a965af7.md
++      | FAIL M3: failed timed-out and post-write checks refuse and remove only owned temporary state AssertionError [ERR_ASSERTION]: review text relied on: acff8d612246e101e023e7cd67db5470c3972a44d4648095520df8887a965af7.md
++      | FAIL M4: scope guard catches tracked index-only untracked ignored and configured escapes AssertionError [ERR_ASSERTION]: review text relied on: acff8d612246e101e023e7cd67db5470c3972a44d4648095520df8887a965af7.md
++      | FAIL M5: sealed Node argv ignores npm scripts and replaces decoys across line transports AssertionError [ERR_ASSERTION]: generator reached
++      | FAIL mixed conflict and clean both-sides outputs land both generator oracles AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++
++2 files: 0 PASS, 2 FAIL, 0 SKIP, 0 WARN · checks: 13 pass, 7 fail, 0 skip · 70.2s
++failed: packages/nana-pack/tests/land-clean-merge.test.mjs, packages/nana-pack/tests/land-regenerate.test.mjs
+diff --git a/docs/reviews/land-regen-both/wrong-original.log b/docs/reviews/land-regen-both/wrong-original.log
+new file mode 100644
+index 00000000..1e8a0de7
+--- /dev/null
++++ b/docs/reviews/land-regen-both/wrong-original.log
+@@ -0,0 +1,9 @@
++FAIL  packages/nana-pack/tests/land-clean-merge.test.mjs  10 pass, 2 fail  43.9s  — exit 1
++      | FAIL M11: separate-hunk generated changes land exact real-generator bytes AssertionError [ERR_ASSERTION]: refused: unsupported merge semantics: generated path docs/code-map.md changed on both sides; merge main into the lane, then review and CI that tip
++      | FAIL M9: shared guidance, rendered region, README and ruling agree on the exemption AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++FAIL  packages/nana-pack/tests/land-regenerate.test.mjs   6 pass, 2 fail  74.6s  — exit 1
++      | FAIL both-sides clean generator failures timeout and scope changes refuse unchanged AssertionError [ERR_ASSERTION]: The input did not match the regular expression /generatorFailed/. Input:
++      | FAIL mixed conflict and clean both-sides outputs land both generator oracles AssertionError [ERR_ASSERTION]: refused: generatorCheck: scripts/requirements-tree.mjs --check: exit 1: docs/requirements-tree.md:1: differs from rendered outline; merge main into the lane, then review and CI that tip
++
++2 files: 0 PASS, 2 FAIL, 0 SKIP, 0 WARN · checks: 16 pass, 4 fail, 0 skip · 119.0s
++failed: packages/nana-pack/tests/land-clean-merge.test.mjs, packages/nana-pack/tests/land-regenerate.test.mjs
+diff --git a/packages/nana-pack/bin/nana-land.mjs b/packages/nana-pack/bin/nana-land.mjs
+index c427fa65..71b95bbd 100755
+--- a/packages/nana-pack/bin/nana-land.mjs
++++ b/packages/nana-pack/bin/nana-land.mjs
+@@ -86,8 +86,8 @@ function guardGeneratorConfiguration(folder) {
+  } catch (error) { throw mergeRefusal("generatorScope", error.message); }
+ }
+ 
+-/** Rebuild a conflicted tree in an unregistered checkout and a private index; cleanup owns only this temp folder. */
+-function regenerateTree(runGit, main, mergedTree, conflicts, { generatorContract, generatorTimeoutMs, runGenerator }) {
++/** Rebuild a merged tree in an unregistered checkout and a private index; cleanup owns only this temp folder. */
++function regenerateTree(runGit, main, mergedTree, generatedPaths, { generatorContract, generatorTimeoutMs, runGenerator }) {
+  const folder = mkdtempSync(path.join(os.tmpdir(), "nana land generated-"));
+  const checkout = path.join(folder, "tree");
+  try {
+@@ -102,7 +102,7 @@ function regenerateTree(runGit, main, mergedTree, conflicts, { generatorContract
+    // Diagnostics (including HEAD-based deliverable notes) do not validate the merged tree.
+    if (result.error || result.status !== 0) throw mergeRefusal(reason, `${argv.join(" ")}: exit ${result.status ?? result.signal ?? result.error?.code ?? "unknown"}${resultText(result) ? `: ${resultText(result).slice(0, LAND_REASON_MAX_CHARS).trim()}` : ""}`);
+   };
+-  for (const entry of generatorContract) if (conflicts.includes(entry.path)) command(entry.write, "generatorFailed");
++  for (const entry of generatorContract) if (generatedPaths.includes(entry.path)) command(entry.write, "generatorFailed");
+   for (const entry of generatorContract) command(entry.check, "generatorCheck");
+   const allowed = new Set(generatorContract.map(entry => entry.path));
+   // Check worktree changes before staging: index-only changes are checked separately against mergedTree.
+@@ -148,14 +148,10 @@ function cleanMergeTree(runGit, main, tip, capturedMain, generators) {
+ 		(result.status === 0 ? lines.length !== 1 : lines.length < 2 || lines.slice(1).some((line) => !line))) {
+ 		throw mergeRefusal("git", `exit ${result.status ?? result.signal ?? "unknown"}: ${String(result.stderr ?? result.error?.message ?? "malformed output").trim()}`);
+ 	}
+-	if (result.status === 1) {
+-  const conflicts = lines.slice(1);
+-  if (conflicts.some(file => !GENERATOR_CONTRACT.some(entry => entry.path === file))) throw mergeRefusal("conflict", `${conflicts.slice(0, CLEAN_MERGE_NAME_CAP).join(", ")}${conflicts.length > CLEAN_MERGE_NAME_CAP ? ", …" : ""}`);
+-  return { tree: regenerateTree(runGit, main, lines[0], conflicts, generators), base, regenerated: conflicts };
+- }
+-	// Preserve the clean-merge refusal for separate-hunk generated edits; only conflicts regenerate.
+-	const generated = CLEAN_MERGE_GENERATED_PATHS.find((file) => lanePaths.includes(file) && mainPaths.includes(file));
+-	if (generated) throw mergeRefusal("unsupported", `generated path ${generated} changed on both sides`);
++	const conflicts = result.status === 1 ? lines.slice(1) : [];
++	if (conflicts.some(file => !GENERATOR_CONTRACT.some(entry => entry.path === file))) throw mergeRefusal("conflict", `${conflicts.slice(0, CLEAN_MERGE_NAME_CAP).join(", ")}${conflicts.length > CLEAN_MERGE_NAME_CAP ? ", …" : ""}`);
++	const generated = [...new Set([...conflicts, ...CLEAN_MERGE_GENERATED_PATHS.filter(file => lanePaths.includes(file) && mainPaths.includes(file))])];
++	if (generated.length) return { tree: regenerateTree(runGit, main, lines[0], generated, generators), base, regenerated: generated };
+ 	return { tree: lines[0], base };
+ }
+ 
+diff --git a/packages/nana-pack/rules/nana-rulings.md b/packages/nana-pack/rules/nana-rulings.md
+index 39b9d9af..5af59ad7 100644
+--- a/packages/nana-pack/rules/nana-rulings.md
++++ b/packages/nana-pack/rules/nana-rulings.md
+@@ -31,5 +31,5 @@ These rulings guide the seat, the session that plans lanes and launches builders
+ - 2026-11-07: Every lane gets one reviewer plus CI.
+ - 2026-11-07: The roster names a slot for the scout, planner and adversary; a seat starts each through its slot.
+ - 2026-11-02: In nana-pi, a tip's passing GitHub CI stands in for the local full suite for builders, seats and lands. Builders do not push; the seat pushes after verifying, then waits for CI. The local locked suite runs only when CI cannot stand in.
+-- 2026-11-02: An independent reviewer accepts every revision that reaches main. The one exception: when nana-land merges current main into an accepted tip whose CI passed and git finds no conflict, that merge lands without new CI or review; a conflict only in the generated files the land contract names, rebuilt by their own generators, counts as no conflict. Nobody commits to main directly. Notes go in before the final round, and nothing is written after a land.
++- 2026-11-02: An independent reviewer accepts every revision that reaches main. The one exception: when nana-land merges current main into an accepted tip whose CI passed and git finds no conflict, that merge lands without new CI or review; a generated file the land contract names, changed on both sides and rebuilt by its own generator, counts as no conflict. Nobody commits to main directly. Notes go in before the final round, and nothing is written after a land.
+ - 2026-11-01: Each machine sets how many lanes build there in its roster file; the roster command's lanes line prints the limit, default included. At most two more lanes are planned.
+diff --git a/packages/nana-pack/tests/land-clean-merge.test.mjs b/packages/nana-pack/tests/land-clean-merge.test.mjs
+index 9b02fbf5..39111d74 100644
+--- a/packages/nana-pack/tests/land-clean-merge.test.mjs
++++ b/packages/nana-pack/tests/land-clean-merge.test.mjs
+@@ -11,7 +11,7 @@ import fs from 'node:fs';
+ import path from 'node:path';
+ import { spawnSync } from 'node:child_process';
+ import { check } from './profile-fixture.mjs';
+-import { cleanMergeFixture, executeCleanMerge, mergeSnapshot, commit, git, gitRunner, reviewTip } from './land-fixtures.mjs';
++import { cleanMergeFixture, executeCleanMerge, mergeSnapshot, commit, git, gitRunner, reviewTip, regenerateFixture, separateGeneratedHunks } from './land-fixtures.mjs';
+ import { withReviewLedgerLock } from '../bin/review-round.mjs';
+ import * as C from '../lib/land-config.mjs';
+ 
+@@ -44,7 +44,7 @@ await check('M1: clean moved-main merge lands using only accepted-tip CI and rev
+  assert.equal(out.end.outcome, 'landed');
+ });
+ 
+-// req: R-3689
++// req: R-3689, R-3830
+ await check('M2: clean merge content matches literals and an independent ordinary merge', ()

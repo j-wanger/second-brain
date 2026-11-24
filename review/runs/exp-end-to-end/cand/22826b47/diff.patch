@@ -1,0 +1,113 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index a882783a..22a96cbd 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -367,7 +367,7 @@ continue in an unreserved R-2xx block (see Extraction notes).*
+ | R-836 | An ignored file or a touch shall not change the revision. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::split: ignored files (*.log, build/) do not change the revision`, `packages/nana-pack/tests/review-ledger.test.mjs::split: touching a file (mtime only) does not change the revision` |
+ | R-711 | Reverting to an already-reviewed state shall earn no round. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::revert the edit → original revision recognised, no new round` |
+ | R-850 | Re-reviewing a counted revision shall be admitted earning nothing. | untested | split from R-711, downgraded 2026-10-04 (EARS form batch A3, astra r2 gap audit §2): no record pins "shall be admitted — unconditional tally appending breaks 'earning nothing,' not admission." No new mutation was recorded this round (bc-method-ruling.md §4: gaps are listed, not gated — downgrade now, worklist for 6b). |
+-| R-712 | IF a git operation fails after repository discovery THEN admission shall be refused with git's own error and never read as a clean tree. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::corrupt index → refused, the message names git's error, no stack, no round`, `packages/nana-pack/tests/review-ledger.test.mjs::unresolvable --revision inside git refused` |
++| R-712 | IF a git operation fails after repository discovery THEN admission shall be refused with git's own error and never read as a clean tree. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::corrupt index → refused, the message names git's error, no stack, no round` |
+ | R-713 | WHERE there is a HEAD, --revision shall be refused unless it resolves to HEAD's commit. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::--revision naming a different commit than HEAD is refused (revision derives from HEAD)`, `packages/nana-pack/tests/review-ledger.test.mjs::--revision <short> and --revision HEAD resolve to the same full sha (no new round)`, `packages/nana-pack/tests/review-ledger.test.mjs::explicit --revision HEAD on a dirty tree still carries the snapshot (4th state → refused)` |
+ | R-714 | An in-flight review shall hold a renewing reservation taken under an exclusive lock, so two concurrent launchers cannot both take the last round. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::${item}: exactly one of two concurrent launchers wins the last round`, `packages/nana-pack/tests/review-ledger.test.mjs::the in-flight review holds the last round (check says no)`, `packages/nana-pack/tests/review-ledger.test.mjs::while a renewing review runs past its stale window, another admission sees it in flight` |
+ | R-715 | A reservation whose launcher pid is dead, which stopped renewing past the window, or which is future-dated shall be pruned at the next admission. | untested | downgraded 2026-10-04 (EARS form batch A3, astra r2 gap audit §2): no record pins "launcher pid is dead; stopped renewing past the window; pruned at the next admission — only future-dating is mutated, and its citation uses non-pruning project(), not admission-time pruning." No new mutation was recorded this round (bc-method-ruling.md §4: gaps are listed, not gated — downgrade now, worklist for 6b). |
+@@ -399,7 +399,7 @@ continue in an unreserved R-2xx block (see Extraction notes).*
+ | R-851 | WHEN pi-review receives --worker, the review shall never run. | untested | split from R-727, downgraded 2026-10-04 (EARS form batch A3, astra r2 gap audit §2): no record pins "WHEN pi-review receives --worker (condition restored this round) — its record covers only refused --worker calls; the row is downgraded this round regardless, per the brief's 'do not rescue' instruction." No new mutation was recorded this round (bc-method-ruling.md §4: gaps are listed, not gated — downgrade now, worklist for 6b). |
+ | R-728 | --retries N shall mean N re-attempts after the first, with a one-line notice only when passed explicitly. | untested | downgraded 2026-10-04 (EARS form batch A3, astra r2 gap audit §2): no record pins "N re-attempts after the first; a one-line notice when explicitly passed — the record only makes the notice appear when the flag is absent." No new mutation was recorded this round (bc-method-ruling.md §4: gaps are listed, not gated — downgrade now, worklist for 6b). |
+ | R-846 | A pi argument named --retries, appearing after the `--` separator, shall not be read as the wrapper's own --retries flag. | untested | split from R-728 2026-10-04 (EARS form batch A3, astra r1 MUST 3): R-728's own section is pi-review (§10); the only existing cite exercising this exact behaviour, `…a pi arg named --retries (after --) is not the flag`, launches pi-WORKER, a neighbouring case (R-735/R-847's territory), not pi-review. No test exercises pi-review's own after-separator --retries handling (parseWatchdogArgv is shared code, but nothing launches pi-review itself with a post-separator --retries and checks RETRIES_NOTICE). |
+-| R-729 | Any other launcher shall get the same cap through review-ledger run, which reserves the round, runs the command from the reviewed tree and records the verdict only on exit 0 with review-shaped output. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::switching launcher (review-ledger run) does not reset the count`, `packages/nana-pack/tests/review-ledger.test.mjs::…and the renewing review completes and is recorded (exit 0, round 1)`, `packages/nana-pack/tests/review-ledger.test.mjs::…and they are ONE round (1 tally line, 10 audit verdicts)` |
++| R-729 | Any other launcher shall get the same cap through review-ledger run, which reserves the round, executes from the selected --tree directory or launcher cwd, and records the verdict only on exit 0 with review-shaped output. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::review-ledger child executes from selected directory, not repository root`, `packages/nana-pack/tests/review-ledger.test.mjs::switching launcher (review-ledger run) does not reset the count`, `packages/nana-pack/tests/review-ledger.test.mjs::…and the renewing review completes and is recorded (exit 0, round 1)`, `packages/nana-pack/tests/review-ledger.test.mjs::…and they are ONE round (1 tally line, 10 audit verdicts)` |
+ | R-730 | roundFromOutPath shall stay exported and unchanged for external callers while nothing in the cap reads file names. | implemented | `packages/nana-pack/tests/review-round.test.mjs::roundFromOutPath (deprecated) still reads both conventions`, `packages/nana-pack/tests/review-round.test.mjs::roundFromOutPath (deprecated) null cases unchanged` |
+ | R-731 | Ledger storage shall not be bounded overall: the tally grows one line per round earned and is read in full at every admission. | untested | — |
+ | R-620 | WHEN stdout or stderr is a regular file whose device and inode resolve to a non-ignored path in the reviewed tree, admission shall be refused before the review runs with the offending path named. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::tracked stdout and untracked stderr redirects into the reviewed tree are refused through both launchers` |
+@@ -407,6 +407,7 @@ continue in an unreserved R-2xx block (see Extraction notes).*
+ | R-622 | Existing tally records whose repository key uses the legacy path: prefix shall remain readable and retain their stored key. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::legacy path-keyed tally rows remain readable` |
+ | R-623 | WHEN pi-review or pi-worker receives SIGINT, SIGTERM or SIGHUP, the watchdog shall terminate and reap the child process tree, release any review reservation, and exit with 130, 143 or 129 respectively. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::watchdog signals reap children, release review reservations and preserve signal exit codes` |
+ | R-624 | WHERE the reviewed tree is outside git, admission shall be refused with guidance to use --tree. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::outside git refuses admission unless --tree names a reviewed repository` |
++| R-625 | Redirect detection shall not detect log files located inside initialized submodule contents. | untested | Declared limitation: parent repository redirect checks enumerate git paths and do not traverse submodule contents. |
+ 
+ ## 11. pi-worker
+ 
+diff --git a/packages/nana-pack/README.md b/packages/nana-pack/README.md
+index 6f62e41a..e1796a75 100644
+--- a/packages/nana-pack/README.md
++++ b/packages/nana-pack/README.md
+@@ -229,7 +229,8 @@ a non-ignored path in the reviewed tree, admission refuses with the path named.
+ and untracked files; closed descriptors and platforms without device/inode identities degrade to
+ no check. Save `--out` and shell redirects under a scratch directory outside the reviewed tree, as
+ in the examples above. `complete()` still re-derives the revision **under the ledger lock**, so a
+-concurrent edit remains loud and is recorded unverified.
++concurrent edit remains loud and is recorded unverified. Redirect checks do not traverse initialized
++submodule contents, so logs redirected inside a submodule are not detected.
+ `~/.local/bin/pi-review` symlinks this file, so the command works from any repo — not only the one
+ it used to live in. `~/nana-agent-loop/app/scripts/pi-review.mjs` is now a forwarder onto this bin.
+ Tests: `tests/review-round.test.mjs` (rules), `tests/review-ledger.test.mjs` (processes).
+diff --git a/packages/nana-pack/bin/review-round.mjs b/packages/nana-pack/bin/review-round.mjs
+index 1b364e22..bdfca0aa 100644
+--- a/packages/nana-pack/bin/review-round.mjs
++++ b/packages/nana-pack/bin/review-round.mjs
+@@ -147,9 +147,8 @@ function gitOut(cwd, args, { okStatus = [0] } = {}) {
+ }
+ 
+ /** Repository identity + the reviewed tree's revision parts. repo = realpath of the git common dir
+- *  (shared by all worktrees of one repository), or "path:<realpath cwd>" outside git. `exclude` =
+- *  absolute paths left out of the snapshot (the review's own --out file). Throws on a git failure
+- *  other than "not a git repository". */
++ *  (shared by all worktrees of one repository). Non-Git admission throws; legacy `path:` keys are
++ *  readable only in existing tallies. `exclude` = absolute paths left out of the snapshot. */
+ export function treeScope(cwd = process.cwd(), { exclude = [] } = {}) {
+   const tree = resolve(cwd);
+   const r = gitOut(tree, ['rev-parse', '--git-common-dir', '--show-toplevel'], { okStatus: [0, 128] });
+@@ -436,7 +435,7 @@ function parseReview(args, cwd) {
+   const warning = out ? outInTree(revision.root, outAbs) : null; // throws on a tracked --out, symlinked or not
+   const redirect = inTreeRedirect(revision.root);
+   if (redirect) throw new Error(`redirect the review log outside the reviewed tree (${redirect})`);
+-  return { key: { repo: revision.repo, item }, revision: revision.id, role, overCap, out, cwd: revision.root, revArg, exclude, warning };
++  return { key: { repo: revision.repo, item }, revision: revision.id, role, overCap, out, cwd: tree, revArg, exclude, warning };
+ }
+ function deriveRevision(revArg, tree, exclude) {
+   const scope = treeScope(tree, { exclude });
+diff --git a/packages/nana-pack/tests/review-ledger.test.mjs b/packages/nana-pack/tests/review-ledger.test.mjs
+index 2a4d94d9..8b4267a1 100644
+--- a/packages/nana-pack/tests/review-ledger.test.mjs
++++ b/packages/nana-pack/tests/review-ledger.test.mjs
+@@ -144,7 +144,6 @@ const reviewAt = (item, i, extra = [], r = A) => { r.at(i); return ledgerRun(["-
+ 	// req: R-713
+ 	check("--revision naming a different commit than HEAD is refused (revision derives from HEAD)", other.status === 1 && /derived from HEAD/.test(other.stderr), other.stderr);
+ 	const unres = ledgerRun(["--item", "rev2", "--revision", "no-such-rev"]);
+-	// req: R-712
+ 	check("unresolvable --revision inside git refused", unres.status === 1 && /not a commit/.test(unres.stderr), unres.stderr);
+ }
+ 
+@@ -195,6 +194,19 @@ const reviewAt = (item, i, extra = [], r = A) => { r.at(i); return ledgerRun(["-
+ 	const piTree = piReview(["--item", "pi-tree-scope", "--tree", A.d, "--out", out()], { cwd: scratch });
+ 	// req: R-621
+ 	check("pi-review --tree succeeds from a non-git scratch cwd", piTree.status === 0 && roundsOf("pi-tree-scope")[0]?.repo === `git:${fs.realpathSync(path.join(A.d, ".git"))}`, piTree.stderr);
++	const nestedLauncher = path.join(A.d, "nested-launcher"), nestedTree = path.join(A.d, "nested-tree");
++	fs.mkdirSync(nestedLauncher); fs.mkdirSync(nestedTree);
++	const marker = path.join(tmp, "child-cwd-marker");
++	const cwdCommand = [process.execPath, "-e", `require('fs').writeFileSync(${JSON.stringify(marker)}, process.cwd()); console.log('VERDICT: '+process.cwd())`];
++	const nestedOut = out(), selectedOut = out();
++	const fromNestedLauncher = ledgerRun(["--item", "cwd-default"], { cwd: nestedLauncher, cmd: cwdCommand, outFile: nestedOut });
++	const fromSelectedTree = ledgerRun(["--item", "cwd-tree", "--tree", nestedTree], { cwd: nestedLauncher, cmd: cwdCommand, outFile: selectedOut });
++	// req: R-729
++	check("review-ledger child executes from selected directory, not repository root",
++		fromNestedLauncher.status === 0 && fromSelectedTree.status === 0 &&
++		fs.readFileSync(nestedOut, "utf8").trim() === `VERDICT: ${nestedLauncher}` &&
++		fs.readFileSync(selectedOut, "utf8").trim() === `VERDICT: ${nestedTree}` &&
++		fs.readFileSync(marker, "utf8") === nestedTree, `${fromNestedLauncher.stderr}\n${fromSelectedTree.stderr}`);
+ 	const legacy = { v: 1, kind: "round", repo: "path:/legacy/scratch", item: "legacy", revision: "old-revision" };
+ 	fs.mkdirSync(agent, { recursive: true }); fs.appendFileSync(tallyFile, JSON.stringify(legacy) + "\n");
+ 	// req: R-622
+@@ -213,7 +225,10 @@ const reviewAt = (item, i, extra = [], r = A) => { r.at(i); return ledgerRun(["-
+ 		for (const [launcher, args] of [["pi-review", [PI_REVIEW, "--item", `redirect-${kind}`]], ["review-ledger", [LEDGER_CLI, "run", "--item", `redirect-ledger-${kind}`]]]) {
+ 			const fd = fs.openSync(target, "r+");
+ 			const stdio = ["ignore", "pipe", "pipe"]; stdio[stdioSlot] = fd;
+-			const r = spawnSync(process.execPath, [...args, "--out", out(), "--", "-p", "x"],
++			const childCommand = launcher === "review-ledger"
++				? [process.execPath, "-e", `require('fs').writeFileSync(${JSON.stringify(invoked)}, 'started'); console.log('VERDICT: LAND')`]
++				: ["-p", "x"];
++			const r = spawnSync(process.execPath, [...args, "--out", out(), "--", ...childCommand],
+ 				{ cwd: A.d, env: env({ STUB: "verdict", INVOKED: invoked }), encoding: "utf8", stdio });
+ 			fs.closeSync(fd);
+ 			const msg = stdioSlot === 2 ? fs.readFileSync(target, "utf8") : (r.stderr || "");

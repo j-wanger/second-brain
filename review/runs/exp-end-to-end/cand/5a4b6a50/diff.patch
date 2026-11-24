@@ -1,0 +1,242 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index cd98f510..c70c1fb8 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -1245,7 +1245,7 @@ Also applies: G-013, G-014, G-015
+ | R-583 | WHEN a G row's Requirement cell in REQUIREMENTS.md differs from REQUIREMENTS-general.md, the rail shall print one line naming those ids without failing the run. | implemented | `packages/nana-pack/tests/templates-update.test.mjs::Part G drift is printed once without becoming a problem`, `packages/nana-pack/tests/templates-update.test.mjs::Python rail reports drift without failing its check`, `packages/nana-pack/tests/templates-update.test.mjs::Python earlier-tag update prints Part G drift` |
+ | R-757 | WHERE this repo's measured count of rows off form is lower than EARS_ALLOWANCE, the repository suite shall fail naming the stale headroom. | implemented | `packages/nana-pack/tests/requirements-trace.test.mjs::seal: EARS_ALLOWANCE equals the measured off-form count (no stale headroom)`; deviation from design-ruling.md §1, kept at landing (Open questions 7) |
+ | R-681 | Every startup-guidance file shall scope any instruction to read `REQUIREMENTS.md` to affected-row lookup, by ID, grep, or the requirements skill. | implemented | `packages/nana-pack/tests/templates-render.test.mjs::startup guidance scopes every requirements read to row lookup` |
+-| R-287 | Every requirement row in REQUIREMENTS.md shall sit in a table whose nearest preceding heading is a feature heading (`## FEAT-nnn · <label>`) or a subgroup heading (`### SUB-nnn · <label>`). | implemented | `packages/nana-pack/tests/requirements-tree.test.mjs::R-287: every real requirement row is in a feature or subgroup table` |
++| R-287 | Every requirement row in REQUIREMENTS.md shall sit in a table whose nearest preceding heading is a feature heading (`## FEAT-nnn · <label>`) or a subgroup heading (`### SUB-nnn · <label>`). | implemented | `packages/nana-pack/tests/requirements-tree.test.mjs::R-287: every real requirement row is in a feature or subgroup table`, `packages/nana-pack/tests/requirements-tree.test.mjs::R-287 fixture: U+0085 and U+001F rows load only inside a feature`, `packages/nana-pack/tests/requirements-tree.test.mjs::R-291 fixture: a leading BOM before the first heading is read` |
+ | R-288 | Every capability, feature and subgroup heading in REQUIREMENTS.md shall be followed, before any table or heading, by a `Purpose:` line with non-empty text. | implemented | `packages/nana-pack/tests/requirements-tree.test.mjs::R-288: all real headings have non-empty purposes` |
+ | R-289 | No two capability, feature or subgroup headings in REQUIREMENTS.md shall carry the same ID. | implemented | `packages/nana-pack/tests/requirements-tree.test.mjs::R-289: real capability, feature and subgroup IDs are unique` |
+ | R-290 | Every feature heading and subgroup heading in REQUIREMENTS.md shall sit under a heading of the level directly above its own: a capability above a feature, a feature above a subgroup. | implemented | `packages/nana-pack/tests/requirements-tree.test.mjs::R-290: real feature and subgroup headings have direct-level parents` |
+@@ -1253,8 +1253,8 @@ Also applies: G-013, G-014, G-015
+ | R-292 | Every requirement ID on a feature's `Also applies:` line in REQUIREMENTS.md shall name, once, a requirement that is not retired and whose home is another feature. | implemented | `packages/nana-pack/tests/requirements-tree.test.mjs::R-292: shared requirement clauses reject invalid IDs` |
+ | R-293 | Every feature heading in REQUIREMENTS.md shall be followed, before any table, by a `Status:` line reading `proposed`, `active`, `frozen (<reason>)` or `retired (<successor or reason>)`. | implemented | `packages/nana-pack/tests/requirements-tree.test.mjs::R-293: feature lifecycle statuses are required and validated` |
+ | R-294 | A feature whose `Status:` line in REQUIREMENTS.md reads `proposed` or `retired` shall hold no requirement rows. | implemented | `packages/nana-pack/tests/requirements-tree.test.mjs::R-294: proposed and retired features have no rows` |
+-| R-1000 | The trace rail shall accept as a requirement ID an `R` or a `G`, a hyphen, and either three ASCII digits or four ASCII digits that do not start with zero, in REQUIREMENTS.md rows and in `req:` markers. | implemented | `packages/nana-pack/tests/requirements-trace.test.mjs::R-1000: both four-digit row prefixes load`, `packages/nana-pack/tests/requirements-trace.test.mjs::R-1000: TS markers accept four-digit R/G and reject zero, five and non-ASCII digits`, `packages/nana-pack/tests/requirements-trace.test.mjs::R-1000: Python rail reads four-digit R/G rows`, `packages/nana-pack/tests/requirements-trace.test.mjs::R-1000: Python row grammar rejects leading-zero, five-digit and non-ASCII IDs`, `packages/nana-pack/tests/requirements-trace.test.mjs::R-1000: Python markers accept four-digit R/G and reject zero, five and non-ASCII digits`, `packages/nana-pack/tests/requirements-trace.test.mjs::R-1000: a BOM and comma or U+2028 separated first-line marker list traces`, `packages/nana-pack/tests/requirements-trace.test.mjs::R-1000: Python BOM-prefixed scanned marker reads comma and U+2028 separators` |
+-| R-1001 | WHEN a line in REQUIREMENTS.md or REQUIREMENTS-general.md starts at column zero with a pipe, optional whitespace and `R-` or `G-` followed by a non-whitespace character, and is not a requirement row, the trace rail shall fail, naming the file and line. | implemented | `packages/nana-pack/tests/requirements-trace.test.mjs::R-1001: ${label} names ${filename}:${lineNo}`, `packages/nana-pack/tests/requirements-trace.test.mjs::R-1001: Python ${label} names ${filename}:${lineNo}`, `packages/nana-pack/tests/requirements-trace.test.mjs::R-1000: CRLF ledger and general rows are read and clean`, `packages/nana-pack/tests/requirements-trace.test.mjs::R-1000: spaces and tab after closing pipes are read and clean`, `packages/nana-pack/tests/requirements-trace.test.mjs::R-1001: U+2028 inside a cell is read and clean`, `packages/nana-pack/tests/requirements-trace.test.mjs::R-1001: U+0085 inside a cell is read and clean`, `packages/nana-pack/tests/requirements-trace.test.mjs::R-1001: U+200B after closing pipe names REQUIREMENTS.md:4`, `packages/nana-pack/tests/requirements-trace.test.mjs::R-1001: CRLF row missing its closing pipe fails at REQUIREMENTS.md:4`, `packages/nana-pack/tests/requirements-trace.test.mjs::R-1001: Python U+2028 inside a cell is read and clean`, `packages/nana-pack/tests/requirements-trace.test.mjs::R-1001: Python U+0085 inside a cell is read and clean`, `packages/nana-pack/tests/requirements-trace.test.mjs::R-1001: Python U+200B after closing pipe names REQUIREMENTS.md:4`, `packages/nana-pack/tests/requirements-trace.test.mjs::R-1001: Python CRLF row missing its closing pipe fails at REQUIREMENTS.md:4`, `packages/nana-pack/tests/requirements-trace.test.mjs::R-1001: U+0085, U+FEFF and U+00A0 around row cells and after the pipe read`, `packages/nana-pack/tests/requirements-trace.test.mjs::R-1001: Python reads U+0085, U+FEFF and U+00A0 around row cells and after the pipe`, `packages/nana-pack/tests/requirements-trace.test.mjs::R-1001: a leading BOM before the first row is ignored`, `packages/nana-pack/tests/requirements-trace.test.mjs::R-1001: Python ignores a leading BOM before the first row`, `packages/nana-pack/tests/requirements-trace.test.mjs::R-1001: U+200B after the closing pipe fails at REQUIREMENTS.md:4`, `packages/nana-pack/tests/requirements-trace.test.mjs::R-1001: Python rejects U+200B after closing pipe at REQUIREMENTS.md:4` |
++| R-1000 | The trace rail shall accept as a requirement ID an `R` or a `G`, a hyphen, and either three ASCII digits or four ASCII digits that do not start with zero, in REQUIREMENTS.md rows and in `req:` markers. | implemented | `packages/nana-pack/tests/requirements-trace.test.mjs::R-1000: both four-digit row prefixes load`, `packages/nana-pack/tests/requirements-trace.test.mjs::R-1000: TS markers accept four-digit R/G and reject zero, five and non-ASCII digits`, `packages/nana-pack/tests/requirements-trace.test.mjs::R-1000: Python rail reads four-digit R/G rows`, `packages/nana-pack/tests/requirements-trace.test.mjs::R-1000: Python row grammar rejects leading-zero, five-digit and non-ASCII IDs`, `packages/nana-pack/tests/requirements-trace.test.mjs::R-1000: Python markers accept four-digit R/G and reject zero, five and non-ASCII digits`, `packages/nana-pack/tests/requirements-trace.test.mjs::R-1000: both rails remove exactly one BOM from a double-BOM first-line row`, `packages/nana-pack/tests/requirements-trace.test.mjs::R-1000: a BOM and comma or U+2028 separated first-line marker list traces`, `packages/nana-pack/tests/requirements-trace.test.mjs::R-1000: Python BOM-prefixed scanned marker reads comma and U+2028 separators` |
++| R-1001 | WHEN a line in REQUIREMENTS.md or REQUIREMENTS-general.md starts at column zero with a pipe, optional whitespace and `R-` or `G-` followed by a non-whitespace character, and is not a requirement row, the trace rail shall fail, naming the file and line. | implemented | `packages/nana-pack/tests/requirements-trace.test.mjs::R-1001: ${label} names ${filename}:${lineNo}`, `packages/nana-pack/tests/requirements-trace.test.mjs::R-1001: Python ${label} names ${filename}:${lineNo}`, `packages/nana-pack/tests/requirements-trace.test.mjs::R-1000: CRLF ledger and general rows are read and clean`, `packages/nana-pack/tests/requirements-trace.test.mjs::R-1000: spaces and tab after closing pipes are read and clean`, `packages/nana-pack/tests/requirements-trace.test.mjs::R-1001: U+2028 inside a cell is read and clean`, `packages/nana-pack/tests/requirements-trace.test.mjs::R-1001: U+0085 inside a cell is read and clean`, `packages/nana-pack/tests/requirements-trace.test.mjs::R-1001: U+200B after closing pipe names REQUIREMENTS.md:4`, `packages/nana-pack/tests/requirements-trace.test.mjs::R-1001: CRLF row missing its closing pipe fails at REQUIREMENTS.md:4`, `packages/nana-pack/tests/requirements-trace.test.mjs::R-1001: Python U+2028 inside a cell is read and clean`, `packages/nana-pack/tests/requirements-trace.test.mjs::R-1001: Python U+0085 inside a cell is read and clean`, `packages/nana-pack/tests/requirements-trace.test.mjs::R-1001: Python U+200B after closing pipe names REQUIREMENTS.md:4`, `packages/nana-pack/tests/requirements-trace.test.mjs::R-1001: Python CRLF row missing its closing pipe fails at REQUIREMENTS.md:4`, `packages/nana-pack/tests/requirements-trace.test.mjs::R-1001: U+0085, U+FEFF and U+00A0 around row cells and after the pipe read`, `packages/nana-pack/tests/requirements-trace.test.mjs::R-1001: Python reads U+0085, U+FEFF and U+00A0 around row cells and after the pipe`, `packages/nana-pack/tests/requirements-trace.test.mjs::R-1001: a leading BOM before the first row is ignored`, `packages/nana-pack/tests/requirements-trace.test.mjs::R-1001: Python ignores a leading BOM before the first row`, `packages/nana-pack/tests/requirements-trace.test.mjs::R-1001: U+200B after the closing pipe fails at REQUIREMENTS.md:4`, `packages/nana-pack/tests/requirements-trace.test.mjs::R-1001: Python rejects U+200B after closing pipe at REQUIREMENTS.md:4`, `packages/nana-pack/tests/requirements-trace.test.mjs::R-1000: both rails remove exactly one BOM from a double-BOM first-line row` |
+ 
+ ## FEAT-029 · Navigate code and investigate impact
+ Purpose: Maintain a generated module map and find candidate affected requirements through source and test relationships.
+diff --git a/packages/nana-pack/tests/requirements-trace.test.mjs b/packages/nana-pack/tests/requirements-trace.test.mjs
+index 2776c547..3a8ccac2 100644
+--- a/packages/nana-pack/tests/requirements-trace.test.mjs
++++ b/packages/nana-pack/tests/requirements-trace.test.mjs
+@@ -251,9 +251,13 @@ const parityRows = idFixture(`# fixture\n${ID_HEAD}\n${parityWhitespace.flatMap(
+ 	return `${prefix} | The trace rail shall read whitespace. | ${status} | — |${position === "tail" ? ws : ""}`;
+ })).join("\n")}\n`);
+ const parityBomRow = idFixture(`\ufeff| R-010 | The rail shall read a BOM. | untested | — |\n`);
++const doubleBomRow = idFixture(`\ufeff\ufeff| R-1000 | The rail shall read one BOM. | untested | — |\n`);
+ const parityMarkers = idFixture(`# fixture\n${ID_HEAD}\n| R-001 | The rail shall trace markers. | implemented | sample:tests/a.test.mjs::marker parity |\n| R-1000 | The rail shall trace markers. | implemented | sample:tests/a.test.mjs::marker parity |\n| G-1000 | The rail shall trace markers. | implemented | sample:tests/a.test.mjs::marker parity |\n` , null, "\ufeff// req: R-1000,R-001\u2028G-1000\ntest('marker parity', () => {});\n");
+ const parityRowsResult = checkEars(parityRows, { testRoots: ["tests"] });
+ const parityBomResult = checkEars(parityBomRow, { testRoots: ["tests"] });
++const doubleBomResult = checkEars(doubleBomRow, { testRoots: ["tests"] });
++// req: R-1000 R-1001
++check("R-1000: both rails remove exactly one BOM from a double-BOM first-line row", !doubleBomResult.requirements.has("R-1000") && doubleBomResult.problems.length === 0, doubleBomResult.problems.join(" | "));
+ writeFileSync(join(parityMarkers, "tests", "test_marker.py"), "\ufeff# req: R-1000,R-001\u2028G-1000\ndef test_marker_parity():\n    pass\n");
+ const parityMarkerResult = checkEars(parityMarkers, { testRoots: ["tests"] });
+ // req: R-1000 R-1001
+@@ -293,6 +297,9 @@ else {
+ 	const pythonBomRow = py(parityBomRow);
+ 	// req: R-1001
+ 	check("R-1001: Python ignores a leading BOM before the first row", pythonBomRow.status === 0 && pythonBomRow.stdout.includes("OK R-010"), pythonBomRow.stderr || pythonBomRow.stdout);
++	const pythonDoubleBomRow = py(doubleBomRow);
++	// req: R-1000
++	check("R-1000: Python leaves the second BOM before a double-BOM first-line row", pythonDoubleBomRow.status === 0 && pythonDoubleBomRow.stdout.trim() === "OK", pythonDoubleBomRow.stderr || pythonDoubleBomRow.stdout);
+ 	const pythonMarkerCode = "import runpy,sys; from pathlib import Path; m=runpy.run_path(sys.argv[2]); r=m['check'](Path(sys.argv[1]),test_roots=('tests',)); print(sorted(r[1]))";
+ 	const pythonMarkerParity = spawnSync("uvx", ["--with", "pytest", "python", "-c", pythonMarkerCode, parityMarkers, conf], { encoding: "utf8" });
+ 	// req: R-1000
+diff --git a/packages/nana-pack/tests/requirements-tree.test.mjs b/packages/nana-pack/tests/requirements-tree.test.mjs
+index e157b0aa..d82e3ebf 100644
+--- a/packages/nana-pack/tests/requirements-tree.test.mjs
++++ b/packages/nana-pack/tests/requirements-tree.test.mjs
+@@ -156,6 +156,14 @@ const fourDigitTreeResult = checkTree(fourDigitTree);
+ check("R-1000: tree counts four-digit rows and accepts their cross-feature share", fourDigitTreeResult.problems.length === 0 && fourDigitTreeResult.outline.includes("Rows: 3 · IDs: R-999–R-1001") && fourDigitTreeResult.outline.includes("Also applies: R-1000"), fourDigitTreeResult.problems.join("; "));
+ // req: R-1000
+ check("R-1000: row compression and range expansion cross R-999 to R-1000", compressRowIds(["R-999", "R-1000", "R-1001"]) === "R-999–R-1001" && expandRowIds("R-999–R-1001").join(",") === "R-999,R-1000,R-1001", compressRowIds(["R-999", "R-1000", "R-1001"]));
++const whitespaceInside = checkTree(fixture("| ID | Requirement | Status | Evidence |\n|---|---|---|---|\n|\u0085R-1000\u001f | A shall work. | untested | — |"));
++// req: R-287
++check("R-287 fixture: U+0085 and U+001F rows load only inside a feature", whitespaceInside.parsed.tables.some((table) => table.rows.includes("R-1000")) && whitespaceInside.problems.length === 0 && whitespaceInside.outline.includes("Rows: 1 · IDs: R-1000"), whitespaceInside.problems.join("; "));
++const whitespaceOutside = checkTree(`# CAP-01 · A\nPurpose: cap\n\n| ID | Requirement | Status | Evidence |\n|---|---|---|---|\n|\u0085R-1000\u001f | A shall work. | untested | — |`);
++// req: R-287
++check("R-287 fixture: U+0085 and U+001F rows outside a feature are refused", whitespaceOutside.problems.some((problem) => problem.includes("R-1000 is not in a feature or subgroup table")), whitespaceOutside.problems.join("; "));
++// req: R-287 R-291
++check("R-291 fixture: a leading BOM before the first heading is read", parseLedger("\ufeff# CAP-01 · A\nPurpose: cap\n").headings.some((heading) => heading.id === "CAP-01"));
+ for (const [label, status] of [["missing", null], ["unknown", "done"], ["empty frozen", "frozen ()"], ["empty retired", "retired ()"], ["blank reason", "frozen (   )"]]) {
+   let text = governance(status ?? "active");
+   if (status === null) text = text.replace("Status: active\nAlso applies:", "Also applies:");
+diff --git a/scripts/requirements-trace.mjs b/scripts/requirements-trace.mjs
+index 0109fb60..63068f8f 100644
+--- a/scripts/requirements-trace.mjs
++++ b/scripts/requirements-trace.mjs
+@@ -18,11 +18,11 @@ import { realpathSync } from "node:fs";
+ import { dirname, resolve } from "node:path";
+ import { fileURLToPath } from "node:url";
+ 
+-import { check, ID, scanSource } from "../templates/typescript/template/tests/requirements-trace.ts";
++import { check, ID, WHITESPACE, scanSource } from "../templates/typescript/template/tests/requirements-trace.ts";
+ 
+ // Re-exported so the repo-level test's EARS fixtures (G-014/G-015) can call the generic
+ // rail directly, over a scratch dir, rather than only through checkRepo() below.
+-export { check, ID, scanSource };
++export { check, ID, WHITESPACE, scanSource };
+ 
+ /** This repo's root, resolved through symlinks, whatever the cwd. */
+ export const REPO_ROOT = resolve(
+diff --git a/scripts/requirements-tree.mjs b/scripts/requirements-tree.mjs
+index 04947269..35a3f8c6 100644
+--- a/scripts/requirements-tree.mjs
++++ b/scripts/requirements-tree.mjs
+@@ -10,13 +10,14 @@
+ import { readFileSync, writeFileSync } from "node:fs";
+ import { dirname, resolve } from "node:path";
+ import { fileURLToPath } from "node:url";
+-import { ID } from "./requirements-trace.mjs";
++import { ID, WHITESPACE } from "./requirements-trace.mjs";
+ 
+ export const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+ const HEADING = /^(#{1,3}) (CAP-\d{2}|FEAT-\d{3}|SUB-\d{3}) · (.+)$/;
+ const ATX = /^ {0,3}(#{1,6})(?:[ \t]|$)/;
+ const SETEXT = /^ {0,3}(=+|-+)[ \t]*$/;
+-const ROW = new RegExp(String.raw`^\|\s*(${ID.source.slice(1, -1)})\s*\|`);
++const WS_CLASS = `[${WHITESPACE.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}]`;
++const ROW = new RegExp(`^\\|${WS_CLASS}*(${ID.source.slice(1, -1)})${WS_CLASS}*\\|`);
+ const STATUS = /^(?:proposed|active|frozen \(\S(?:.*\S)?\)|retired \(\S(?:.*\S)?\))$/;
+ const TABLE_HEADER = "| ID | Requirement | Status | Evidence |";
+ const TABLE_DELIMITER = /^\|\s*:?-+:?\s*\|\s*:?-+:?\s*\|\s*:?-+:?\s*\|\s*:?-+:?\s*\|\s*$/;
+@@ -59,7 +60,7 @@ function scanBlocks(lines) {
+ }
+ 
+ export function parseLedger(text) {
+-  const lines = text.split("\n");
++  const lines = (text.startsWith("\ufeff") ? text.slice(1) : text).split("\n");
+   const { opaque, headingsByLine } = scanBlocks(lines);
+   const headings = [...headingsByLine.values()].filter((h) => h.id);
+   const allHeadings = [...headingsByLine.values()];
+diff --git a/templates/python/template/tests/conftest.py b/templates/python/template/tests/conftest.py
+index 71c9cdb9..2f4db253 100644
+--- a/templates/python/template/tests/conftest.py
++++ b/templates/python/template/tests/conftest.py
+@@ -78,7 +78,7 @@ def _read_utf8(path: Path) -> str:
+ 
+ 
+ def _check_near_miss_rows(text: str, filename: str) -> None:
+-    for number, raw_line in enumerate(_without_leading_bom(text).split("\n"), 1):
++    for number, raw_line in enumerate(text.split("\n"), 1):
+         line = _rstrip_whitespace(raw_line)
+         if not ROW_CANDIDATE_RE.match(line):
+             continue
+@@ -175,7 +175,7 @@ def load_requirements(path: Path, text: str | None = None) -> dict[str, Row]:
+             return {}
+         text = _read_utf8(path)
+     found: dict[str, Row] = {}
+-    for raw_line in _without_leading_bom(text).split("\n"):
++    for raw_line in text.split("\n"):
+         line = _rstrip_whitespace(raw_line)
+         if not line.startswith("|") or not line.endswith("|"):
+             continue
+@@ -257,7 +257,7 @@ def shall_counts(text: str) -> dict[str, int]:
+     independent of ``load_requirements()`` so ``Row``'s shape carries no new field and every
+     existing comparison against it stays exact."""
+     counts: dict[str, int] = {}
+-    for raw_line in _without_leading_bom(text).split("\n"):
++    for raw_line in text.split("\n"):
+         line = _rstrip_whitespace(raw_line)
+         if not line.startswith("|") or not line.endswith("|"):
+             continue
+@@ -337,7 +337,9 @@ def scan_dir(directory: Path, call_names: tuple[str, ...] = CALL_NAMES, prefix:
+         if not f.is_file() or "__pycache__" in f.parts:
+             continue
+         rel = f"{prefix}/{f.relative_to(directory).as_posix()}"
+-        for ids, name in scan_source(_read_utf8(f), rel, call_names):
++        with f.open(encoding="utf-8", newline="") as source:
++            source_text = source.read()
++        for ids, name in scan_source(source_text, rel, call_names):
+             for rid in ids:
+                 traced.setdefault(rid, []).append(f"{rel}::{name}")
+     return traced
+@@ -394,7 +396,7 @@ def summary(requirements: dict[str, Row], traced: dict[str, list[str]]) -> str:
+ def _row_cells(text: str) -> dict[str, tuple[str, str, str]]:
+     """Return requirement, status and evidence cells for each table row."""
+     found: dict[str, tuple[str, str, str]] = {}
+-    for raw_line in _without_leading_bom(text).split("\n"):
++    for raw_line in text.split("\n"):
+         line = _rstrip_whitespace(raw_line)
+         if not line.startswith("|") or not line.endswith("|"):
+             continue
+@@ -446,7 +448,7 @@ def check(
+         text = (
+             "\n".join(
+                 _rstrip_whitespace(line)
+-                for line in _without_leading_bom(project_text).split("\n")
++                for line in project_text.split("\n")
+                 if not _rstrip_whitespace(line).startswith("|")
+             )
+             + "\n"
+diff --git a/templates/python/template/tests/test_requirements_trace.py.jinja b/templates/python/template/tests/test_requirements_trace.py.jinja
+index 3bf7fe20..028496eb 100644
+--- a/templates/python/template/tests/test_requirements_trace.py.jinja
++++ b/templates/python/template/tests/test_requirements_trace.py.jinja
+@@ -191,6 +191,11 @@ def test_shared_whitespace_and_one_leading_bom_are_read(tmp_path: Path) -> None:
+     tests = tmp_path / "tests"
+     tests.mkdir()
+     assert {f"R-{i:03d}" for i in range(1, 10)} | {"R-010"} <= set(check(tmp_path)[0])
++    (tmp_path / "REQUIREMENTS.md").write_text(
++        "\ufeff\ufeff| R-1000 | The system shall remove one BOM. | untested | — |\n",
++        encoding="utf-8",
++    )
++    assert "R-1000" not in check(tmp_path)[0]
+     assert scan_source("\ufeff# req: R-1000,R-001\u2028G-1000\ndef test_marker():\n    pass\n", "tests/test_a.py")[0][
+         0
+     ] == [
+diff --git a/templates/typescript/template/tests/requirements-trace.test.ts.jinja b/templates/typescript/template/tests/requirements-trace.test.ts.jinja
+index e72f0820..c511bb60 100644
+--- a/templates/typescript/template/tests/requirements-trace.test.ts.jinja
++++ b/templates/typescript/template/tests/requirements-trace.test.ts.jinja
+@@ -209,6 +209,11 @@ describe("loadRequirements", () => {
+ 		);
+ 		mkdirSync(join(dir, "tests"));
+ 		expect(check(dir).requirements.has("R-010")).toBe(true);
++		writeFileSync(
++			join(dir, "REQUIREMENTS.md"),
++			"\ufeff\ufeff| R-1000 | The system shall remove one BOM. | untested | — |\n",
++		);
++		expect(check(dir).requirements.has("R-1000")).toBe(false);
+ 		writeFileSync(
+ 			join(dir, "REQUIREMENTS.md"),
+ 			`| ID | Requirement | Status | Evidence |\n|---|---|---|---|\n| R-010 | The system shall reject it. | untested | — |\u200b\n`,
+diff --git a/templates/typescript/template/tests/requirements-trace.ts b/templates/typescript/template/tests/requirements-trace.ts
+index 6f3ea4db..2eec7e90 100644
+--- a/templates/typescript/template/tests/requirements-trace.ts
++++ b/templates/typescript/template/tests/requirements-trace.ts
+@@ -213,7 +213,7 @@ export interface Marked {
+ /** Parse REQUIREMENTS.md into rows by id. Throws on a malformed table. */
+ export function loadRequirements(text: string): Map<string, Row> {
+ 	const rows = new Map<string, Row>();
+-	for (const rawLine of withoutLeadingBom(text).split("\n")) {
++	for (const rawLine of text.split("\n")) {
+ 		const m = ROW.exec(stripWhitespaceEnd(rawLine));
+ 		if (!m) continue;
+ 		const id = m[1] as string;
+@@ -254,7 +254,7 @@ export function loadRequirements(text: string): Map<string, Row> {
+  */
+ export function shallCounts(text: string): Map<string, number> {
+ 	const counts = new Map<string, number>();
+-	for (const rawLine of withoutLeadingBom(text).split("\n")) {
++	for (const rawLine of text.split("\n")) {
+ 		const m = ROW.exec(stripWhitespaceEnd(rawLine));
+ 		if (!m) continue;
+ 		const id = m[1] as string;
+@@ -514,7 +514,7 @@ export function check(root: string, options: CheckOptions = {}): CheckResult {
+ 	if (hasGeneral) {
+ 		const rowCells = (source: string): Map<string, string[]> => {
+ 			const found = new Map<string, string[]>();
+-			for (const rawLine of withoutLeadingBom(source).split("\n")) {
++			for (const rawLine of source.split("\n")) {
+ 				const match = ROW.exec(stripWhitespaceEnd(rawLine));
+ 				if (!match) continue;
+ 				const cells = (match[2] as string).split("|").map(trimWhitespace);

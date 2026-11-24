@@ -1,0 +1,36 @@
+0f873231832692dc3dfe50f37649a4ee7b3f7c60
+Sun Oct 4 18:19:55 2026 -0400
+EARS batch A3: astra r2 fixes (restore 3 form MUSTs, downgrade 27-row gap table, fix 2 record-description discrepancies)
+
+Astra round 2 (read-and-replay, bc-method-ruling.md §4) BLOCKed on three
+dropped promises from round 1: R-851 lost its --worker condition, R-844
+dropped "at once" for the symlink/unwritable-directory cases, R-853 dropped
+"naming file and line" for the incomplete-tally-line case. All three
+restored — R-851/R-854 reworded to name pi-review and the --worker
+condition; R-844 folds into this round's downgrade since its record covers
+only one of four named cases; R-853 kept as-is and a new R-855 (untested)
+carries the file:line promise for the incomplete-record case.
+
+Astra's §2 record-coverage audit read all 46 implemented clauses against
+their own recorded `break` text and found 27 under-covered (58.7% gap rate,
+NOTE not a landing gate per the method ruling). All 27 downgraded to
+untested with astra's own uncovered-words text as evidence, no new
+mutation invented to rescue any of them. Marker lines shared only with a
+downgraded row are removed; markers still backing a clause that stays
+implemented are trimmed to the survivor(s). R-831 and R-852 record
+descriptions corrected to match their actual break text.
+
+19 clean rows (astra r2's own list) stay implemented unchanged.
+
+Batch-level: 46 implemented/7 untested/1 planned -> 19 implemented/36
+untested/1 planned (55 clauses, 24 origins, 31 new rows). Repo-wide: 655
+requirements, 524 implemented, 120 untested, 2 planned, 9 violated; ears
+100 rows off form (allowance 100).
+
+Verified: apply-batch.mjs --base main ALL CHECKS GREEN (idempotent),
+refusal-test.mjs ALL PASS, map:check 172 modules/0 problems, npm test
+93 PASS/1 FAIL(pre-existing environmental readme-check)/1 SKIP.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_017csAddct6odxmmjefavpCV
+

@@ -1,0 +1,18 @@
+d2ee40bdab34ac4a6b692ede3e788d4c265b0bb2
+Sat Oct 17 15:44:25 2026 -0400
+win-line-endings: must-meet tests LE1 to LE3, red against today's code (R-1320 to R-1322)
+
+- packages/nana-pack/tests/line-endings.test.mjs (new, LE1): a clone made with
+  core.autocrlf=true must give LF text files and keep .gitattributes' fixtures line.
+- packages/nana-pack/tests/templates-render.test.mjs (LE2): each template's code-map,
+  readme-check and trace scripts must pass on a rendered project rewritten to CRLF.
+- packages/nana-pack/tests/mutation-runner.test.mjs (LE3): a scratch worktree from a
+  repository with core.autocrlf=true must hold the committed LF bytes, so a pair whose
+  anchor spans a line break applies. Also gates the fake-npm sub-case to POSIX, since an
+  extensionless shebang script cannot start on Windows (packages/nana-pack/README.md).
+
+Confirmed red on today's code: line-endings and mutation-runner FAIL (1 each),
+templates-render FAILs R-1321 citing the CRLF header-parse break.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+

@@ -1,0 +1,377 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 07721ac6..1d7942c4 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -561,10 +561,10 @@ Purpose: Make new enabled repository units once into a private, synchronized pro
+ | ID | Requirement | Status | Evidence |
+ |---|---|---|---|
+ | R-3290 | The automatic maker shall process each owner and ask unit once across appended and copied transcripts. | implemented | `packages/nana-pack/tests/memory-run.test.mjs::R-3290: each owner and ask unit is made once` |
+-| R-3291 | The maker shall sweep pending units after busy, capped or failed runs, finish malformed replies once, recover dead or expired locks, skip and count unparseable project files without blocking seat saves or resending done units, and distinguish merge errors from busy outcomes. | implemented | `packages/nana-pack/tests/memory-run.test.mjs::R-3291: pending units survive busy caps failures and stale locks`; `packages/nana-pack/tests/memory-run-recovery.test.mjs::R-3291: torn records do not block saves or repeat done units`; `packages/nana-pack/tests/memory-run-recovery.test.mjs::R-3291: empty seen files do not block saves or repeat done units` |
++| R-3291 | The maker shall sweep pending units after busy, capped or failed runs, finish malformed replies once, recover dead or expired locks, skip and count unparseable project files without blocking seat saves or resending done units, and distinguish local preparation and merge errors from busy outcomes. | implemented | `packages/nana-pack/tests/memory-run.test.mjs::R-3291: pending units survive busy caps failures and stale locks`; `packages/nana-pack/tests/memory-run-recovery.test.mjs::R-3291: torn records do not block saves or repeat done units`; `packages/nana-pack/tests/memory-run-recovery.test.mjs::R-3291: empty seen files do not block saves or repeat done units`; `packages/nana-pack/tests/memory-run-recovery.test.mjs::R-3291: preparation failures are not busy` |
+ | R-3292 | The maker shall bound run calls and tokens and reserve then settle a shared UTC day budget, charging unknown usage pessimistically across concurrent repositories. | implemented | `packages/nana-pack/tests/memory-run.test.mjs::R-3292: known and unknown usage obey run and shared day caps` |
+-| R-3293 | The maker shall read only enabled nonshallow repositories and post-start units from the main checkout's landed reviews and matching lane folders, retaining the enabled root identity across clones, worktrees and merged histories. | implemented | `packages/nana-pack/tests/memory-run.test.mjs::R-3293: only enabled post-start main sources use a stable root key` |
+-| R-3294 | The maker and seat saves shall converge across two clones with atomically published never-overwritten store files, git-local controls, short clone-lock holds, a 1000 millisecond local merge-lock wait and recovery of stale index locks. | implemented | `packages/nana-pack/tests/memory-run.test.mjs::R-3294: two machines and seat saves converge without machine files`; `packages/nana-pack/tests/memory-run-recovery.test.mjs::R-3291: torn records do not block saves or repeat done units`; `packages/nana-pack/tests/memory-run-recovery.test.mjs::R-3294: local merge waits for a brief seat lock`; `packages/nana-pack/tests/memory-run-seals.test.mjs::R-3294: seal local merge lock wait` |
++| R-3293 | The maker shall read only enabled nonshallow repositories and post-start units from the main checkout's landed reviews and matching lane folders, retaining the enabled root identity across clones, worktrees and merged histories, listing review files by needed folder and refusing failed or over-cap listings rather than reporting zero pending. | implemented | `packages/nana-pack/tests/memory-run.test.mjs::R-3293: only enabled post-start main sources use a stable root key`; `packages/nana-pack/tests/memory-run-recovery.test.mjs::R-3293: over-cap review listings fail loudly and lane discovery stays scoped` |
++| R-3294 | The maker and seat saves shall converge across two clones with atomically published never-overwritten store files, git-local controls, short clone-lock holds, a 1000 millisecond local merge-lock wait and recovery of stale index locks and paused rebases before branch-dependent operations, keeping network steps outside the clone lock. | implemented | `packages/nana-pack/tests/memory-run.test.mjs::R-3294: two machines and seat saves converge without machine files`; `packages/nana-pack/tests/memory-run-recovery.test.mjs::R-3291: torn records do not block saves or repeat done units`; `packages/nana-pack/tests/memory-run-recovery.test.mjs::R-3294: local merge waits for a brief seat lock`; `packages/nana-pack/tests/memory-run-seals.test.mjs::R-3294: seal local merge lock wait`; `packages/nana-pack/tests/memory-run-recovery.test.mjs::R-3294: paused rebase recovers before fetch and pending work completes` |
+ | R-3295 | The shared merge step shall keep one live normalized claim or unit and prefer the seat's saved record over extracted records. | implemented | `packages/nana-pack/tests/memory-run.test.mjs::R-3295: one live normalized claim prefers the seat in either order` |
+ | R-3296 | The maker shall retain capped evidence only for stored records, resolve it after source deletion, print counts only and skip CI before reading sources. | implemented | `packages/nana-pack/tests/memory-run.test.mjs::R-3296: narrow private evidence survives deletion without public text` |
+ | R-3297 | A successful known-lane land shall start making after containment and review-lock release independently of record retention, without changing its verdict or earlier lines; only the CLI supplies the real guarded detached starter. | implemented | `packages/nana-pack/tests/memory-run.test.mjs::R-3297: land starts making only after the final merge and cannot alter its verdict` |
+diff --git a/docs/code-map.md b/docs/code-map.md
+index 01d692cc..977d27d4 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -2524,7 +2524,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **outputs** — Named sealed values with chosen provenance.
+ - **effects** — none
+ - **errors** — none
+-- **callers** — `packages/nana-pack/bin/nana-profile.mjs`, `packages/nana-pack/lib/memory-run-config.mjs`, `packages/nana-pack/lib/memory-run.mjs`, `packages/nana-pack/lib/profile-guards.mjs`, `packages/nana-pack/lib/profile-store.mjs`, `packages/nana-pack/lib/profile-sync.mjs`, `packages/nana-pack/tests/memory-run-seals.test.mjs`, `packages/nana-pack/tests/profile-store.test.mjs`, `packages/nana-pack/tests/profile-sync.test.mjs`
++- **callers** — `packages/nana-pack/bin/nana-profile.mjs`, `packages/nana-pack/lib/memory-run-config.mjs`, `packages/nana-pack/lib/memory-run.mjs`, `packages/nana-pack/lib/profile-guards.mjs`, `packages/nana-pack/lib/profile-store.mjs`, `packages/nana-pack/lib/profile-sync.mjs`, `packages/nana-pack/tests/memory-run-recovery.test.mjs`, `packages/nana-pack/tests/memory-run-seals.test.mjs`, `packages/nana-pack/tests/profile-store.test.mjs`, `packages/nana-pack/tests/profile-sync.test.mjs`
+ - **callees** — `packages/nana-pack/lib/memory-making-config.mjs`
+ 
+ ### `packages/nana-pack/lib/profile-guards.mjs`
+@@ -2554,7 +2554,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **outputs** — Bounded git results, lock-scoped results and sync success or sealed reason.
+ - **effects** — disk, process, network
+ - **errors** — Throws sealed refusal lines for local failures; sync returns classified transport failure.
+-- **callers** — `packages/nana-pack/bin/nana-memory.mjs`, `packages/nana-pack/bin/nana-profile.mjs`, `packages/nana-pack/lib/memory-run.mjs`, `packages/nana-pack/lib/profile-guards.mjs`, `packages/nana-pack/tests/profile-store.test.mjs`
++- **callers** — `packages/nana-pack/bin/nana-memory.mjs`, `packages/nana-pack/bin/nana-profile.mjs`, `packages/nana-pack/lib/memory-run.mjs`, `packages/nana-pack/lib/profile-guards.mjs`, `packages/nana-pack/tests/memory-run-recovery.test.mjs`, `packages/nana-pack/tests/profile-store.test.mjs`
+ - **callees** — `packages/nana-pack/lib/lane-lock.mjs`, `packages/nana-pack/lib/memory-run-config.mjs`, `packages/nana-pack/lib/profile-config.mjs`
+ - **repo-code launches** — line 20: spawnSync; binding line 94
+ 
+@@ -3606,8 +3606,8 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **effects** — disk, process
+ - **errors** — Assertion failures set exit code one.
+ - **callers** — —
+-- **callees** — `packages/nana-pack/lib/memory-run-config.mjs`, `packages/nana-pack/lib/memory-shaping-config.mjs`, `packages/nana-pack/lib/memory-store.mjs`, `packages/nana-pack/lib/profile-store.mjs`, `packages/nana-pack/tests/memory-run-fixture.mjs`, `packages/nana-pack/tests/profile-fixture.mjs`
+-- **unresolved launches** — line 42: spawnSync
++- **callees** — `packages/nana-pack/lib/memory-run-config.mjs`, `packages/nana-pack/lib/memory-shaping-config.mjs`, `packages/nana-pack/lib/memory-store.mjs`, `packages/nana-pack/lib/profile-config.mjs`, `packages/nana-pack/lib/profile-store.mjs`, `packages/nana-pack/lib/profile-sync.mjs`, `packages/nana-pack/tests/memory-run-fixture.mjs`, `packages/nana-pack/tests/profile-fixture.mjs`
++- **unresolved launches** — line 44: spawnSync
+ 
+ ### `packages/nana-pack/tests/memory-run-seals.test.mjs`
+ 
+diff --git a/docs/reviews/making-trigger-2026-11-01/build5-focused-tests.txt b/docs/reviews/making-trigger-2026-11-01/build5-focused-tests.txt
+new file mode 100644
+index 00000000..8a94f2d8
+--- /dev/null
++++ b/docs/reviews/making-trigger-2026-11-01/build5-focused-tests.txt
+@@ -0,0 +1,18 @@
++
++> nana-pi@0.5.0 test
++> node scripts/test.mjs memory-run profile-sync profile-store memory-making memory-shaping outcome-meter land
++
++PASS  packages/nana-pack/tests/land-ci-records.test.mjs      7 pass  14.5s
++PASS  packages/nana-pack/tests/land-records.test.mjs         7 pass  21.2s
++PASS  packages/nana-pack/tests/land.test.mjs                 66 pass  108.6s
++PASS  packages/nana-pack/tests/memory-making.test.mjs        24 pass  0.2s
++PASS  packages/nana-pack/tests/memory-run-recovery.test.mjs  7 pass  29.0s
++PASS  packages/nana-pack/tests/memory-run-seals.test.mjs     16 pass  1.5s
++PASS  packages/nana-pack/tests/memory-run.test.mjs           8 pass  46.1s
++PASS  packages/nana-pack/tests/memory-shaping.test.mjs       20 pass  0.4s
++PASS  packages/nana-pack/tests/outcome-meter.test.mjs        27 pass  0.7s
++PASS  packages/nana-pack/tests/profile-store.test.mjs        18 pass  129.4s
++PASS  packages/nana-pack/tests/profile-sync.test.mjs         2 pass  30.7s
++PASS  packages/nana-pack/tests/runtime-land.test.mjs         11 pass  17.5s
++
++12 files: 12 PASS, 0 FAIL, 0 SKIP, 0 WARN · checks: 213 pass, 0 fail, 0 skip · 400.2s
+diff --git a/docs/reviews/making-trigger-2026-11-01/build5-green-recovery.txt b/docs/reviews/making-trigger-2026-11-01/build5-green-recovery.txt
+new file mode 100644
+index 00000000..f0d01404
+--- /dev/null
++++ b/docs/reviews/making-trigger-2026-11-01/build5-green-recovery.txt
+@@ -0,0 +1,7 @@
++PASS R-3291: torn records do not block saves or repeat done units
++PASS R-3291: empty seen files do not block saves or repeat done units
++PASS R-3303: calls reserve their full timeout before starting
++PASS R-3294: local merge waits for a brief seat lock
++PASS R-3294: paused rebase recovers before fetch and pending work completes
++PASS R-3293: over-cap review listings fail loudly and lane discovery stays scoped
++PASS R-3291: preparation failures are not busy
+diff --git a/docs/reviews/making-trigger-2026-11-01/build5-identity-check.txt b/docs/reviews/making-trigger-2026-11-01/build5-identity-check.txt
+new file mode 100644
+index 00000000..9950a325
+--- /dev/null
++++ b/docs/reviews/making-trigger-2026-11-01/build5-identity-check.txt
+@@ -0,0 +1 @@
++summary files=5508 findings=0 totals=5,0,0,4
+diff --git a/docs/reviews/making-trigger-2026-11-01/build5-map-check.txt b/docs/reviews/making-trigger-2026-11-01/build5-map-check.txt
+new file mode 100644
+index 00000000..5bf3e917
+--- /dev/null
++++ b/docs/reviews/making-trigger-2026-11-01/build5-map-check.txt
+@@ -0,0 +1,5 @@
++
++> nana-pi@0.5.0 map:check
++> node scripts/code-map.mjs --check
++
++code map: 552 modules over scripts, apps/desk, apps/bench, apps/hive, packages/nana-pack/lib, packages/nana-pack/bin, packages/nana-pack/extensions, packages/nana-knowledge/lib, packages/nana-knowledge/bin, packages/nana-knowledge/extensions, packages/nana-stage/lib, packages/nana-stage/extensions, packages/nana-setup/lib, packages/nana-setup/bin, packages/nana-setup/claude/hooks, packages/nana-pack/tests, packages/nana-knowledge/tests, packages/nana-stage/tests, packages/nana-setup/tests, apps/desk/test, apps/bench/test; 0 without a usable contract header; 3 exempt; 0 problem(s)
+diff --git a/docs/reviews/making-trigger-2026-11-01/build5-map-write.txt b/docs/reviews/making-trigger-2026-11-01/build5-map-write.txt
+new file mode 100644
+index 00000000..1ac81559
+--- /dev/null
++++ b/docs/reviews/making-trigger-2026-11-01/build5-map-write.txt
+@@ -0,0 +1,5 @@
++
++> nana-pi@0.5.0 map
++> node scripts/code-map.mjs --write
++
++docs/code-map.md: 552 modules
+diff --git a/docs/reviews/making-trigger-2026-11-01/build5-readme-check.txt b/docs/reviews/making-trigger-2026-11-01/build5-readme-check.txt
+new file mode 100644
+index 00000000..4bec4314
+--- /dev/null
++++ b/docs/reviews/making-trigger-2026-11-01/build5-readme-check.txt
+@@ -0,0 +1,5 @@
++
++> nana-pi@0.5.0 readme:check
++> node scripts/readme-check.mjs
++
++readme: 999 claims checked; 0 problem(s)
+diff --git a/docs/reviews/making-trigger-2026-11-01/build5-red-recovery.txt b/docs/reviews/making-trigger-2026-11-01/build5-red-recovery.txt
+new file mode 100644
+index 00000000..9b121a0d
+--- /dev/null
++++ b/docs/reviews/making-trigger-2026-11-01/build5-red-recovery.txt
+@@ -0,0 +1,33 @@
++PASS R-3291: torn records do not block saves or repeat done units
++PASS R-3291: empty seen files do not block saves or repeat done units
++PASS R-3303: calls reserve their full timeout before starting
++PASS R-3294: local merge waits for a brief seat lock
++FAIL R-3294: paused rebase recovers before fetch and pending work completes AssertionError [ERR_ASSERTION]: The input did not match the regular expression /memory: complete; sent 1; done 1; pending 0/. Input:
++
++'memory: failed; sent 0; done 0; pending 0; unsent 0; unknown 0; tokens 0\n'
++
++    at file://<home>/nana-pi-wt/making-trigger/packages/nana-pack/tests/memory-run-recovery.test.mjs:96:52
++    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
++    at async using (file://<home>/nana-pi-wt/making-trigger/packages/nana-pack/tests/memory-run-fixture.mjs:39:69)
++    at async check (file://<home>/nana-pi-wt/making-trigger/packages/nana-pack/tests/profile-fixture.mjs:61:8)
++    at async file://<home>/nana-pi-wt/making-trigger/packages/nana-pack/tests/memory-run-recovery.test.mjs:80:1
++FAIL R-3293: over-cap review listings fail loudly and lane discovery stays scoped AssertionError [ERR_ASSERTION]: memory: status; last never unknown; pending 0; unparseable 0
++
++
++0 !== 1
++
++    at file://<home>/nana-pi-wt/making-trigger/packages/nana-pack/tests/memory-run-recovery.test.mjs:119:128
++    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
++    at async using (file://<home>/nana-pi-wt/making-trigger/packages/nana-pack/tests/memory-run-fixture.mjs:39:69)
++    at async check (file://<home>/nana-pi-wt/making-trigger/packages/nana-pack/tests/profile-fixture.mjs:61:8)
++    at async file://<home>/nana-pi-wt/making-trigger/packages/nana-pack/tests/memory-run-recovery.test.mjs:103:1
++FAIL R-3291: preparation failures are not busy AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^memory: failed;/. Input:
++
++'memory: busy; sent 0; done 0; pending 0; unsent 0; unknown 0; tokens 0\n'
++
++    at file://<home>/nana-pi-wt/making-trigger/packages/nana-pack/tests/memory-run-recovery.test.mjs:144:52
++    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
++    at async using (file://<home>/nana-pi-wt/making-trigger/packages/nana-pack/tests/memory-run-fixture.mjs:39:69)
++    at async file://<home>/nana-pi-wt/making-trigger/packages/nana-pack/tests/memory-run-recovery.test.mjs:136:60
++    at async check (file://<home>/nana-pi-wt/making-trigger/packages/nana-pack/tests/profile-fixture.mjs:61:8)
++    at async file://<home>/nana-pi-wt/making-trigger/packages/nana-pack/tests/memory-run-recovery.test.mjs:135:1
+diff --git a/docs/reviews/making-trigger-2026-11-01/build5-requirements-trace.txt b/docs/reviews/making-trigger-2026-11-01/build5-requirements-trace.txt
+new file mode 100644
+index 00000000..bebb545e
+--- /dev/null
++++ b/docs/reviews/making-trigger-2026-11-01/build5-requirements-trace.txt
+@@ -0,0 +1,6 @@
++requirements: 2341 total (2087 implemented · 7 planned · 53 retired · 189 untested · 5 violated); 2087 traced by tests
++ears: 0 rows off form (allowance 0)
++(node:54944) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://<home>/nana-pi-wt/making-trigger/templates/typescript/template/tests/requirements-trace.ts is not specified and it doesn't parse as CommonJS.
++Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
++To eliminate this warning, add "type": "module" to <home>/nana-pi-wt/making-trigger/package.json.
++(Use `node --trace-warnings ...` to show where the warning was created)
+diff --git a/docs/reviews/making-trigger-2026-11-01/build5-tree-write.txt b/docs/reviews/making-trigger-2026-11-01/build5-tree-write.txt
+new file mode 100644
+index 00000000..4487076b
+--- /dev/null
++++ b/docs/reviews/making-trigger-2026-11-01/build5-tree-write.txt
+@@ -0,0 +1,6 @@
++
++> nana-pi@0.5.0 req:tree
++> node scripts/requirements-tree.mjs --write
++
++requirements tree: 0 problems; rows 2341; features 42
++deliverables: 21 of 21 made and read by code, 21 more parked
+diff --git a/docs/reviews/making-trigger-2026-11-01/seat-mutate.mjs b/docs/reviews/making-trigger-2026-11-01/seat-mutate.mjs
+index 47a8ddb4..4292b059 100644
+--- a/docs/reviews/making-trigger-2026-11-01/seat-mutate.mjs
++++ b/docs/reviews/making-trigger-2026-11-01/seat-mutate.mjs
+@@ -6,6 +6,10 @@ const land='packages/nana-pack/bin/nana-land.mjs';
+ const recovery='packages/nana-pack/tests/memory-run-recovery.test.mjs';
+ const one=(file,anchor,replacement)=>({file,anchor,replacement,times:1});
+ const pairs=[
++ {n:'paused-rebase',name:'fetch reads detached HEAD before recovery',edits:[one('packages/nana-pack/lib/memory-run.mjs','withProfileLock(dir,runGit,()=>recoverProfile(dir,runGit,()=>{},{now}),{waitMs:0});','/* wrong: skip recovery before branch-dependent fetch */')],tests:[recovery],expectRed:[/^R-3294: paused rebase/]},
++ {n:'listing-failure',name:'over-cap review listing silently becomes empty',edits:[one('packages/nana-pack/lib/memory-run.mjs',"const tracked=gitText(runGit,repoRoot,['ls-tree','-r','--name-only','refs/heads/main','--',`docs/reviews/${folder.name}/`]);","const result=runGit(repoRoot,['ls-tree','-r','--name-only','refs/heads/main','--',`docs/reviews/${folder.name}/`]);const tracked=result.status===0&&!result.error?String(result.stdout??''):'';")],tests:[recovery],expectRed:[/^R-3293: over-cap/]},
++ {n:'listing-scope',name:'a lane lists unrelated review folders',edits:[one('packages/nana-pack/lib/memory-run.mjs','if(!folder.isDirectory()||(lanePattern&&!lanePattern.test(folder.name)))continue;','if(!folder.isDirectory())continue;')],tests:[recovery],expectRed:[/^R-3293: over-cap/]},
++ {n:'prepare-outcome',name:'preparation failure is mislabeled busy',edits:[one('packages/nana-pack/lib/memory-run.mjs','error.message===PROFILE_WORDS.locked?W.busy:W.failed','W.busy')],tests:[recovery],expectRed:[/^R-3291: preparation failures/]},
+  {n:'torn-file',name:'unparseable project JSON aborts reads',edits:[one('packages/nana-pack/lib/profile-store.mjs','if(!(error instanceof SyntaxError)||!onUnparseable)throw error;onUnparseable();return undefined;','throw error;')],tests:[recovery],expectRed:[/^R-3291: torn records/,/^R-3291: empty seen/]},
+  {n:'timeout-headroom',name:'a call starts without its full timeout remaining',edits:[one('packages/nana-pack/lib/memory-run.mjs','now().getTime()-started+TIMEOUT_MS>MAX_RUN_MS','now().getTime()-started>=MAX_RUN_MS')],tests:[recovery],expectRed:[/^R-3303:/]},
+  {n:'merge-wait',name:'the second local clone lock never waits',edits:[one('packages/nana-pack/lib/memory-run.mjs','{waitMs:MERGE_LOCK_WAIT_MS}','{waitMs:0}')],tests:[recovery],expectRed:[/^R-3294:/]},
+diff --git a/packages/nana-pack/README.md b/packages/nana-pack/README.md
+index 82ea8953..d3e8c9bb 100644
+--- a/packages/nana-pack/README.md
++++ b/packages/nana-pack/README.md
+@@ -280,7 +280,9 @@ Making uses the unchanged model shaper, starting at `2026-10-31T18:16:00Z`, neve
+ backfill. It sweeps new transcript units for the main checkout and its standard worktree
+ folder keys. The `--session <file>` flag prioritizes one transcript.
+ A land makes its own lane and drains remembered earlier lands; only commands without a lane sweep all landed review folders.
+-Those requests are immutable machine-local files recorded even when a run is busy or capped. Only committed main review paths are eligible. Per-unit immutable seen files cover asks,
++Those requests are immutable machine-local files recorded even when a run is busy or capped. Only committed main review paths are eligible.
++Git lists each needed review folder separately; a failed or over-cap listing makes status fail, never report zero pending.
++Per-unit immutable seen files cover asks,
+ skipped turns, valid replies and completed malformed replies. Failed calls remain pending.
+ 
+ The run caps calls at 20 and tokens at 200,000. A machine-wide UTC day ledger reserves
+@@ -291,8 +293,9 @@ leaves units pending. Model calls, fetch and captured-SHA push do not hold the c
+ Every synchronized project record, event, seen file, evidence copy and count-only run
+ file publishes complete bytes atomically without replacing an existing name.
+ Project readers skip unparseable JSON; status reports its count as `unparseable`.
+-Root profile reads remain strict. Merge errors report `memory: merge failed`, not busy.
+-The second, local-only clone-lock step waits up to 1,000 milliseconds for a brief seat save.
++Root profile reads remain strict. Preparation errors report `memory: failed`; merge errors report `memory: merge failed`, not busy.
++Before fetch reads the branch, the maker recovers paused rebases under the clone lock.
++The final, local-only clone-lock step waits up to 1,000 milliseconds for a brief seat save.
+ Each model call requires elapsed time plus its full batch timeout to fit within the run limit.
+ Busy runs retain local health when the clone cannot be written.
+ 
+diff --git a/packages/nana-pack/lib/memory-run.mjs b/packages/nana-pack/lib/memory-run.mjs
+index ddab55c2..aa193647 100644
+--- a/packages/nana-pack/lib/memory-run.mjs
++++ b/packages/nana-pack/lib/memory-run.mjs
+@@ -61,20 +61,27 @@ export async function pendingUnits({repoRoot,projectsRoot,session,lane,dir,repos
+  const seen=new Set(readMemoryFiles(dir,repository,L.seen).flatMap(file=>file.map(row=>row.key))),found=new Set(),units=[];
+  const add=unit=>{const key=unitKey(unit.evidence);if(!seen.has(key)&&!found.has(key)){found.add(key);units.push(unit);}};
+  const reviewsRoot=path.join(repoRoot,'docs','reviews');
+- const tracked=runGit(repoRoot,['ls-tree','-r','--name-only','refs/heads/main','--','docs/reviews/']);
+- const allowedFiles=new Set(tracked.status===0?String(tracked.stdout).split(/\r?\n/u).map(n=>n.trim()).filter(Boolean):[]);
+- const reviewOptions={reviewsRoot,from:START_INSTANT.slice(0,10),...(lane?{lanePattern:laneFolderPattern(lane)}:{}),allowedFiles,repoRoot};
+- if(lane) for(const unit of reviewUnits(reviewOptions)) add(unit);
++ const reviews=lanePattern=>{
++  const allowedFiles=new Set();
++  // Bound each Git response to one needed folder, not the lifetime review corpus.
++  if(fs.existsSync(reviewsRoot)) for(const folder of fs.readdirSync(reviewsRoot,{withFileTypes:true})) {
++   if(!folder.isDirectory()||(lanePattern&&!lanePattern.test(folder.name)))continue;
++   const tracked=gitText(runGit,repoRoot,['ls-tree','-r','--name-only','refs/heads/main','--',`docs/reviews/${folder.name}/`]);
++   for(const file of tracked.split(/\r?\n/u).map(n=>n.trim()).filter(Boolean))allowedFiles.add(file);
++  }
++  return reviewUnits({reviewsRoot,from:START_INSTANT.slice(0,10),lanePattern,allowedFiles,repoRoot});
++ };
++ if(lane) for(const unit of reviews(laneFolderPattern(lane))) add(unit);
+  if(session&&fs.existsSync(session)) for await(const unit of unitsIn(session,{since:START_INSTANT})) add(unit);
+  for(const {file} of sourceFiles({repoRoot,projectsRoot})) for await(const unit of unitsIn(file,{since:START_INSTANT})) add(unit);
+- if(!lane) for(const unit of reviewUnits(reviewOptions)) add(unit);
++ if(!lane) for(const unit of reviews()) add(unit);
+  else {
+   // Remembered land requests distinguish pending earlier lands from an unrelated prefix folder.
+   const requests=path.join(gitCommonDir(dir,{runGit}),R.sources,repositoryFolder(repository),'run'),lanes=new Set();
+   if(fs.existsSync(requests)) for(const file of fs.readdirSync(requests).sort()) {
+    try {const request=JSON.parse(fs.readFileSync(path.join(requests,file),'utf8'));if(request.lane!==lane)lanes.add(request.lane);}catch{}
+   }
+-  for(const previous of lanes) for(const unit of reviewUnits({...reviewOptions,lanePattern:laneFolderPattern(previous)})) add(unit);
++  for(const previous of lanes) for(const unit of reviews(laneFolderPattern(previous))) add(unit);
+  }
+  return units;
+ }
+@@ -95,11 +102,15 @@ export async function makeMemory(options) {
+  const keepLocal=()=>atomicJson(path.join(gitdir,R.lastRun.replace('<id>',repositoryFolder(repository))),health);
+  const release=acquireMemoryLock(lock,{now});if(!release) {keepLocal();return health;}
+  try {
+-  const fetched=fetchProfile(pointer,runGit);
+-  const branch=fetched.branch??gitText(runGit,dir,['symbolic-ref','--short','HEAD']);
+-  // Fail fast on clone contention before sending anything. Network fetch has already finished.
+-  try {withProfileLock(dir,runGit,()=>{recoverProfile(dir,runGit,()=>{},{now});commitProfile(dir,runGit,'Keep private memory');if(fetched.ok&&!rebaseProfile(dir,branch,runGit).ok)throw Error(W.failed);},{waitMs:0});}
+-  catch {keepLocal();return health;}
++  let fetched,branch;
++  // A stopped rebase can detach HEAD: recover under ownership before fetch reads the branch.
++  try {
++   withProfileLock(dir,runGit,()=>recoverProfile(dir,runGit,()=>{},{now}),{waitMs:0});
++   fetched=fetchProfile(pointer,runGit);
++   branch=fetched.branch??gitText(runGit,dir,['symbolic-ref','--short','HEAD']);
++   // Network is outside ownership; recover again in case another writer stopped meanwhile.
++   withProfileLock(dir,runGit,()=>{recoverProfile(dir,runGit,()=>{},{now});commitProfile(dir,runGit,'Keep private memory');if(fetched.ok&&!rebaseProfile(dir,branch,runGit).ok)throw Error(W.failed);},{waitMs:0});
++  }catch(error) {health.outcome=error.message===PROFILE_WORDS.locked?W.busy:W.failed;keepLocal();return health;}
+   const repoRoot=defaultMemoryRepo(options.repoRoot,{runGit:root=>runGit(root,['rev-parse','--git-common-dir'])}),units=await pendingUnits({...options,repoRoot});
+   const reservation=dayReservation(gitdir,{now,dayCap:options.caps?.dayTokens??DAY_TOKEN_CAP});let settle=null;
+   const result=await extractShaped({...options,unitSource:units,runModel:options.runModel,caps:{tokens:RUN_TOKEN_CAP,calls:RUN_CALL_CAP,...options.caps,unknownCharge:UNKNOWN_USAGE_CHARGE},beforeCall:()=>{
+diff --git a/packages/nana-pack/tests/memory-run-recovery.test.mjs b/packages/nana-pack/tests/memory-run-recovery.test.mjs
+index 6eb483b5..83f0739f 100644
+--- a/packages/nana-pack/tests/memory-run-recovery.test.mjs
++++ b/packages/nana-pack/tests/memory-run-recovery.test.mjs
+@@ -17,6 +17,8 @@ import { using, now, pair, runner } from './memory-run-fixture.mjs';
+ import { repositoryFolder, writeMemoryFile } from '../lib/memory-store.mjs';
+ import * as C from '../lib/memory-run-config.mjs';
+ import { TIMEOUT_MS } from '../lib/memory-shaping-config.mjs';
++import { profileGit } from '../lib/profile-sync.mjs';
++import { PROFILE_PATH_POLICY } from '../lib/profile-config.mjs';
+ 
+ async function recover(f,folder,text) {
+  await f.command(['enable']);const calls=[];
+@@ -74,3 +76,71 @@ await check('R-3294: local merge waits for a brief seat lock',()=>using(async f=
+   await f.command(['make'],{runModel:runner(calls)});assert.equal(calls.length,1);
+  }finally{if(worker)await worker.terminate();}
+ }));
++// req: R-3294
++await check('R-3294: paused rebase recovers before fetch and pending work completes',()=>using(async f=>{
++ await f.command(['enable']);const calls=[];
++ f.transcript(pair('before-rebase'));assert.match((await f.command(['make'],{runModel:runner(calls)})).output,/memory: complete/);
++ f.transcript(pair('after-rebase'),'later');
++ const paused=f.runGit(f.a.dir,['rebase','--exec','false','HEAD~1']);assert.notEqual(paused.status,0);
++ assert.notEqual(f.runGit(f.a.dir,['symbolic-ref','--short','HEAD']).status,0,'fixture must leave HEAD detached');
++ const lock=path.join(f.a.dir,'.git','nana-profile.lock'),steps=[];
++ const runGit=(cwd,args)=>{
++  if(cwd===f.a.dir) {
++   if(args[0]==='rebase'&&args[1]==='--abort') {assert.ok(fs.existsSync(lock));steps.push('recover');}
++   if(['fetch','push'].includes(args[0])) {assert.ok(!fs.existsSync(lock),'network must not own clone lock');steps.push(args[0]);}
++  }
++  return f.runGit(cwd,args);
++ };
++ for(let i=0;i<2;i++) {
++  const result=await f.command(['make'],{runGit,runModel:async input=>{assert.ok(!fs.existsSync(lock));return runner(calls)(input);}});
++  assert.equal(result.code,0,result.output);assert.match(result.output,i===0?/memory: complete; sent 1; done 1; pending 0/:/memory: complete; sent 0; done 0; pending 0/);
++ }
++ assert.ok(steps.indexOf('recover')>=0&&steps.indexOf('recover')<steps.indexOf('fetch'));
++ assert.equal(f.git(f.a.dir,'symbolic-ref','--short','HEAD'),'main');
++ assert.deepEqual(calls.flat().map(u=>u.owner),['Synthetic claim before-rebase.','Synthetic claim after-rebase.']);
++}));
++// req: R-3293
++await check('R-3293: over-cap review listings fail loudly and lane discovery stays scoped',()=>using(async f=>{
++ await f.command(['enable']);f.review('wide-2026-11-02');f.review('small-2026-11-02');
++ const blob=f.git(f.main,'hash-object','-w','seed');
++ const tree=entries=>{
++  const r=spawnSync('git',['mktree'],{cwd:f.main,env:f.env,encoding:'utf8',input:entries.join('\n')+'\n',timeout:20000});
++  assert.equal(r.status,0,r.stderr);return r.stdout.trim();
++ };
++ const names=Array.from({length:Math.ceil(PROFILE_PATH_POLICY.outputBytes/180)},(_,i)=>`review-${i}-${'x'.repeat(180)}.md`);
++ const wide=tree(['r1.md',...names].map(n=>`100644 blob ${blob}\t${n}`));
++ const small=tree([`100644 blob ${blob}\tr1.md`]);
++ const reviews=tree([`040000 tree ${wide}\twide-2026-11-02`,`040000 tree ${small}\tsmall-2026-11-02`]);
++ const docs=tree([`040000 tree ${reviews}\treviews`]),root=tree([`040000 tree ${docs}\tdocs`,`100644 blob ${blob}\tseed`]);
++ const commit=f.git(f.main,'commit-tree',root,'-p','HEAD','-m','Synthetic wide review tree');f.git(f.main,'update-ref','refs/heads/main',commit);
++ const bounded=profileGit(f.env);
++ const capped=bounded(f.main,['ls-tree','-r','--name-only','refs/heads/main','--','docs/reviews/wide-2026-11-02/']);
++ assert.equal(capped.error?.code,'ENOBUFS','fixture must exceed the real profileGit cap');
++ const status=await f.command(['status'],{runGit:(cwd,args)=>args[0]==='ls-tree'?bounded(cwd,args):f.runGit(cwd,args)});assert.equal(status.code,1,status.output);assert.equal(status.output,'memory: failed\n');assert.ok(!status.output.includes('pending 0'));
++ // Transport line endings and trailing whitespace must not change allowed-file membership.
++ for(const [eol,final] of [['\r\n',true],['\n',false]]) {
++  const listed=[],calls=[];
++  const result=await f.command(['make','--lane','small'],{runModel:async input=>{const reply=await runner(calls)(input);return final?{ok:false}:reply;},runGit:(cwd,args)=>{
++   if(args[0]!=='ls-tree')return f.runGit(cwd,args);
++   listed.push(args.at(-1));const r=bounded(cwd,args);
++   if(r.error||r.status!==0)return r;
++   return {...r,stdout:String(r.stdout).trimEnd().split('\n').map(s=>s+' \t').join(eol)+(final?eol:'')};
++  }});
++  assert.equal(result.code,0,result.output);assert.match(result.output,final?/memory: failed/:/memory: complete/);
++  assert.deepEqual(listed,['docs/reviews/small-2026-11-02/']);
++  assert.equal(calls.flat().filter(u=>u.title).length,1);
++ }
++}));
++// req: R-3291
++await check('R-3291: preparation failures are not busy',async()=>{
++ for(const failure of ['dirty','commit','rebase','locked'])await using(async f=>{
++  await f.command(['enable']);f.transcript(pair('prepare'));const calls=[];
++  if(failure==='dirty')fs.writeFileSync(path.join(f.a.dir,'unrelated-private-file'),'SYNTHETIC_PRIVATE_ERROR');
++  if(failure==='locked')fs.writeFileSync(path.join(f.a.dir,'.git','nana-profile.lock'),String(process.pid));
++  const result=await f.command(['make'],{runModel:runner(calls),runGit:(cwd,args)=>{
++   if(cwd===f.a.dir&&((failure==='commit'&&args[0]==='status')||(failure==='rebase'&&args[0]==='rebase'&&args[1]!=='--abort')))return {status:1,stderr:'SYNTHETIC_PRIVATE_ERROR'};
++   return f.runGit(cwd,args);
++  }});
++  assert.equal(result.code,0,result.output);assert.match(result.output,failure==='locked'?/^memory: busy;/:/^memory: failed;/);assert.ok(!result.output.includes('PRIVATE'));assert.equal(calls.length,0);
++ });
++});

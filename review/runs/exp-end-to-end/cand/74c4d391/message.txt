@@ -1,0 +1,19 @@
+74c4d39159488006a8deb7c1c0a012471da85c7b
+Thu Nov 12 18:17:04 2026 -0500
+fix: run every release file on fail-safe lanes
+
+Update R-3853 before implementation. Use addRelease for every collected
+release file on fail-safe lanes, keeping ordinary coverage holds and main
+selection unchanged. No function return or exception contract changes;
+no production callers need updating.
+
+Rework M4 and M11 fixtures to avoid accidental fail-safe selection, pin
+setup, changed-release-test and release-caller holds, and add M4b for
+policy-path and unreadable-diff release coverage. Document separator
+exclusion, selection.release proof and fail-safe release selection.
+
+Validation: test-packs-runner and test-packs-ci pass; map, requirements
+trace/tree and README checks pass. Hold removal fails M4 in a temp copy.
+Replay against b0b31359: Windows data-pack 19->32, templates-update 24->34;
+every gained release file is on a fail-safe leg.
+

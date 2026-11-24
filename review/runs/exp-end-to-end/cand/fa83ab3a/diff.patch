@@ -1,0 +1,235 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index 75b8f7d9..bc69a3d0 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -70,11 +70,11 @@ See the shared working pattern below for the defaults and the roster command. Lo
+ 
+ The bullets below describe pi sessions; other runtimes receive only the surfaces listed here. At startup, read `HANDOFF.md`, look up affected `REQUIREMENTS.md` rows by ID (grep or the requirements skill), and read the landscape doc only for pi API questions.
+ 
+-| Runtime | Objective | Shared memory | nana-soul / nana-standards | Writing rule | Knowledge pull | Gate | Verifier pipe | Post-edit | Compaction summary | Notify |
++| Runtime | Objective | Shared memory | nana-soul / nana-standards | Writing rule / rulings | Knowledge pull | Gate | Verifier pipe | Post-edit | Compaction summary | Notify |
+ |---|---|---|---|---|---|---|---|---|---|---|
+-| Claude Code seat | SessionStart `nana-objective.mjs` and `nana-adoption.mjs` hooks | `nana-shared-memory.mjs` hook; Claude shared-memory index and auto-memory | Both Claude rules | Shared nana-writing rule | UserPromptSubmit `nana-knowledge.ts hook` | No nana command gate | PreToolUse Node hook `verifier-pipe.mjs` (matcher `Bash` on macOS and Linux, `Bash\|PowerShell` on Windows) | No nana per-edit checks | Claude-owned summary; no nana HANDOFF producer | No nana notify; SessionStart `nana-roster-notice.mjs` hook shows the roster notice |
+-| pi TUI or desk session | `nana-objective` extension | No shared auto-memory | Neither rule; requirements-first arrives through AGENTS and the requirements skill | `nana-writing` extension | `nana-knowledge` extension (`before_agent_start`) | `nana-gate` extension | `nana-gate` shared predicate for bash and PowerShell | `nana-post-edit` extension; configured checks, if any | `nana-lifecycle` journal; `nana-handoff` extension on compaction | `nana-notify` extension; `nana-roster-notice` extension shows the roster notice as a widget |
+-| pi reviewer/worker child (`NANA_HANDOFF=off`) | `nana-objective` extension | No shared auto-memory | Neither rule | `nana-writing` extension | Disabled by `NANA_ROLE=reviewer` or `NANA_ROLE=worker` | `nana-gate` extension | `nana-gate` shared predicate for bash and PowerShell | `nana-post-edit` extension; configured checks, if any | Disabled by `NANA_HANDOFF=off` | `nana-notify` extension; `nana-roster-notice` extension runs but shows nothing (no UI) |
++| Claude Code seat | SessionStart `nana-objective.mjs` and `nana-adoption.mjs` hooks | `nana-shared-memory.mjs` hook; Claude shared-memory index and auto-memory | Both Claude rules | Shared nana-writing rule; Claude rule `nana-rulings.md` | UserPromptSubmit `nana-knowledge.ts hook` | No nana command gate | PreToolUse Node hook `verifier-pipe.mjs` (matcher `Bash` on macOS and Linux, `Bash\|PowerShell` on Windows) | No nana per-edit checks | Claude-owned summary; no nana HANDOFF producer | No nana notify; SessionStart `nana-roster-notice.mjs` hook shows the roster notice |
++| pi TUI or desk session | `nana-objective` extension | No shared auto-memory | Neither rule; requirements-first arrives through AGENTS and the requirements skill | `nana-writing` extension; `nana-rulings` extension | `nana-knowledge` extension (`before_agent_start`) | `nana-gate` extension | `nana-gate` shared predicate for bash and PowerShell | `nana-post-edit` extension; configured checks, if any | `nana-lifecycle` journal; `nana-handoff` extension on compaction | `nana-notify` extension; `nana-roster-notice` extension shows the roster notice as a widget |
++| pi reviewer/worker child (`NANA_HANDOFF=off`) | `nana-objective` extension | No shared auto-memory | Neither rule | `nana-writing` extension; `nana-rulings` extension | Disabled by `NANA_ROLE=reviewer` or `NANA_ROLE=worker` | `nana-gate` extension | `nana-gate` shared predicate for bash and PowerShell | `nana-post-edit` extension; configured checks, if any | Disabled by `NANA_HANDOFF=off` | `nana-notify` extension; `nana-roster-notice` extension runs but shows nothing (no UI) |
+ | Codex | Unsupported; no nana runtime contract | Not specified | Not specified | Not specified | Not specified | Not specified | Not specified | Not specified | Not specified | Not specified |
+ 
+ pi deliberately has no user-level `AGENTS.md`; shared auto-memory and nana-soul are Claude-only. Requirements-first practice is shared through project `AGENTS.md` and the requirements skill. The separate nana-knowledge extension serves pi; Claude Code has its own knowledge hook.
+diff --git a/docs/reviews/rulings-file-2026-10-19/build-brief-2.md b/docs/reviews/rulings-file-2026-10-19/build-brief-2.md
+new file mode 100644
+index 00000000..f67996fc
+--- /dev/null
++++ b/docs/reviews/rulings-file-2026-10-19/build-brief-2.md
+@@ -0,0 +1,40 @@
++# Lane rulings-file — build brief 2 (2026-10-19 · feat/rulings-file · on 743c568)
++
++**Builder: Claude Sonnet 5, a subagent in `<worktrees>/rulings-file`.** The same rules as brief 1: single test files only, in the foreground; no full suite; no push; no `HANDOFF.md` or `docs/sessions/`.
++
++The seat's wrong-code pairs (`seat-mutate-output-743c568.txt`, 28 of 29 red) and one independent check ran on 743c568. Two items come back.
++
++## 1. MUST — the new extension turns an existing check red
++
++`node packages/nana-pack/tests/templates-render.test.mjs` exits 1 on 743c568, and 0 on base b3f6ec2:
++
++`FAIL shared runtime matrix declares four runtime surfaces, ten capabilities, and the discovered source inventory` (req R-680 R-985).
++
++`runtimeInventory()` collects every `.ts` file under `packages/nana-pack/extensions`. Each needs an entry in that test's `RUNTIME_INVENTORY_TEXT` and matching text in the shared runtime table in `templates/_shared/working-under-nana-pi.md`. Known limit 7 in `must-meet.md` deferred this table; R-985 forbids deferring it.
++
++Fix in this lane:
++- In `templates/_shared/working-under-nana-pi.md`, add the rulings surface to the runtime table. A pi TUI or desk session and a pi reviewer or worker child each get the `nana-rulings` extension. The Claude Code seat gets the Claude rule `nana-rulings.md`. Codex stays "Not specified". Choose either a new column or a cell in an existing column; follow what the test's capability count demands. Read the test before choosing.
++- Add the `nana-rulings` entry to `RUNTIME_INVENTORY_TEXT`.
++- Regenerate every copy the shared section feeds: the repo root `AGENTS.md` marker region, and whatever else `templates-render.test.mjs` and the readme check compare against. Find them by grepping for an existing extension name from the table, such as `nana-roster-notice`.
++- Remove known limit 7 from `must-meet.md`, or rewrite it to say the table is now done.
++- Run `templates-render.test.mjs`, `readme-check` (`npm run readme:check` or the test file), `map:check` and the requirement tests. All exit 0.
++
++## 2. Test gap — the unavailable marker's named parts are unpinned (survivor E13)
++
++R-1411 says the marker "names the file and `nana-setup install`". No check pins either. A marker cut to `` `${RULINGS_UNAVAILABLE} ${cause}.` `` passes every test.
++
++Add assertions to the existing R-1411 check in `packages/nana-pack/tests/rulings.test.mjs`. The marker must contain the file name `nana-rulings.md` and the text `nana-setup install`. Add no new check call. Then show the wrong code: cut the marker as above, run the test, see it red on R-1411's title, restore the code.
++
++## 3. CI Windows leg
++
++CI on 743c568 (run 39250052854) ran `packages/nana-setup/tests/rulings-install.test.mjs` on a real Windows host: 5 pass, 3 fail (macOS and Ubuntu passed it clean). The three failures: "install places nana-rulings.md in the pi agent dir (link on POSIX, byte-equal copy on win32)", the same title for the Claude rules folder, and "doctor marks pi nana-rulings.md ✗ when missing, a POSIX copy or a stale win32 copy, and ✓ after install" (doctor printed `✓ pi nana-rulings.md -> …` where that sub-case expected ✗). Log excerpt: `/private/tmp/claude-501/-Users-jwang-nana-pi/dea1c010-278e-4392-a90f-df947a3a8b71/scratchpad/winplan/rf-1-rulings-install-windows.txt`.
++
++Cause: the "POSIX" test blocks (the first R-1412 block, the first R-1413 block, and R-1414's posix-copy sub-case) called `run(["install"/"doctor", ...])` with no `NANA_SETUP_PLATFORM` override at all, unlike every win32 block, which always forces `NANA_SETUP_PLATFORM: "win32"` (a no-op on a real win32 host). On a real Windows host, the un-overridden "POSIX" blocks ran under native win32 behavior instead: install wrote a byte-equal copy, not a symlink, so the symlink assertions failed; and a plain byte-equal copy is the CORRECT win32 shape, so doctor read it ✓, not the ✗ the posix-only sub-case expected.
++
++Fix: each of the three blocks is now gated on `process.platform !== "win32"`; on an actual win32 host it logs a `SKIP ... (win32: ...)` line (precedent: `install.test.mjs`'s "SKIP rule symlink checks (win32: Windows needs a privilege for symlinks …)") instead of running. Forcing `NANA_SETUP_PLATFORM` to a non-win32 value on a real win32 host was rejected: it would make the installer attempt a real NTFS symlink, which Windows gates behind a privilege (Developer Mode or elevation) this suite cannot assume the CI runner has, so the probe could fail for a reason unrelated to the feature. The win32-copy blocks and the "missing ✗" / "after-install ✓" sub-checks in R-1414 are untouched — they already ran natively and correctly on the Windows host (the CI log's 5 passes), and now continue to run unconditionally on every platform, able to fail. No check was weakened: the win32-copy expectation stays exactly as strict, and every check that CAN run without assuming a privilege still runs and can fail; only the three POSIX-only shapes that are categorically inapplicable on win32 are skipped there, with a reason.
++
++Verified locally on macOS (where `process.platform !== "win32"` so every block still runs, none skipped): `node --experimental-strip-types packages/nana-setup/tests/rulings-install.test.mjs` exits 0, 8 PASS, 0 FAIL, 0 SKIP. The Windows leg itself cannot be executed in this environment; the claim that it now passes there is inferred from the gating logic (`process.platform` is read natively, not mocked) and the precedent pattern, not from a run.
++
++## Report
++
++First line `VERDICT: DONE | PARTIAL | BLOCKED`. Then the commits, every command you ran with its exit code, and the E13 red-then-green evidence.
+diff --git a/docs/reviews/rulings-file-2026-10-19/must-meet.md b/docs/reviews/rulings-file-2026-10-19/must-meet.md
+index 121abca6..874cab36 100644
+--- a/docs/reviews/rulings-file-2026-10-19/must-meet.md
++++ b/docs/reviews/rulings-file-2026-10-19/must-meet.md
+@@ -72,7 +72,7 @@ Seal: RT::seal: RULINGS_READ_CAP is 8192 (req R-1411).
+ 4. Every child and subagent carries about 600 more tokens.
+ 5. No test pins how a model reads the scope sentence.
+ 6. The word lists are short lists, not proofs. The wording and scope of each ruling are the seat's reading of memory.
+-7. The AGENTS runtime table and its template are left to a later lane.
++7. Done in build 2: the AGENTS runtime table (`templates/_shared/working-under-nana-pi.md`, mirrored in `AGENTS.md`) names `nana-rulings.md` / the `nana-rulings` extension in the Writing rule / rulings column, closing R-680/R-985's existing-check demand rather than deferring it.
+ 8. After the land, the seat points memory at the file.
+ 9. Uninstall still refuses on Windows.
+ 10. On POSIX the agent-dir link points into the checkout, so an edit through it changes the checkout.
+diff --git a/packages/nana-pack/tests/rulings.test.mjs b/packages/nana-pack/tests/rulings.test.mjs
+index e362400a..7b099d7f 100644
+--- a/packages/nana-pack/tests/rulings.test.mjs
++++ b/packages/nana-pack/tests/rulings.test.mjs
+@@ -124,7 +124,10 @@ check("seal: RULINGS_READ_CAP is 8192", RULINGS_READ_CAP === 8192);
+  * fixture (the `{ agentDir }` test seam — never the shipped file). One line, never a throw.
+  * ======================================================================================== */
+ {
+-	const oneLineMarker = (block) => typeof block === "string" && !block.includes("\n") && block.startsWith(RULINGS_UNAVAILABLE);
++	// req R-1411's clause that the marker "names the file and `nana-setup install`": a one-line
++	// marker that merely starts with RULINGS_UNAVAILABLE is not enough — it must also name the
++	// rulings file (its basename, RULINGS_FILE) and the exact repair command, nana-setup install.
++	const oneLineMarker = (block) => typeof block === "string" && !block.includes("\n") && block.startsWith(RULINGS_UNAVAILABLE) && block.includes(RULINGS_FILE) && block.includes("nana-setup install");
+ 	const fixtures = [
+ 		{ name: "missing", make: () => {} },
+ 		{ name: "empty", make: (p) => fs.writeFileSync(p, "") },
+diff --git a/packages/nana-pack/tests/skill-claims.mjs b/packages/nana-pack/tests/skill-claims.mjs
+index b74d5098..2f2b6b2e 100644
+--- a/packages/nana-pack/tests/skill-claims.mjs
++++ b/packages/nana-pack/tests/skill-claims.mjs
+@@ -26,7 +26,7 @@ export const SURFACES = {
+ 
+ export const EXEMPTIONS = [
+   ...[["adopt-py", "tests/__init__.py"], ["adopt-structure", "AGENTS.override.md"], ["adopt-structure", "CLAUDE.md"], ["adopt-structure", "nana-pack.json"], ["adopt-structure", "./skills"], ["adopt-structure", "skills/adopt-structure"], ["requirements", "config.mjs"], ["requirements", "config.py"], ["requirements", "config.ts"], ["requirements", "path/to/module"], ["adopt-ts", "pnpm-workspace.yaml"], ["py-review", "uv.lock"], ["spec", "specs"]].map(([surface, text]) => ({ surface, kind: "path", text, reason: "Claim is a documented placeholder or optional target, measured in the lane probe." })),
+-  ...["nana-adoption.mjs", "nana-knowledge.ts", "nana-knowledge.ts hook", "nana-objective.mjs", "nana-shared-memory.mjs", "nana-roster-notice.mjs", "verifier-pipe.mjs", "nana-knowledge"].map((text) => ({ surface: "templates/_shared/working-under-nana-pi.md", kind: "path", text, reason: "Runtime name is provided by another package or runtime, measured in the lane probe." })),
++  ...["nana-adoption.mjs", "nana-knowledge.ts", "nana-knowledge.ts hook", "nana-objective.mjs", "nana-shared-memory.mjs", "nana-roster-notice.mjs", "verifier-pipe.mjs", "nana-knowledge", "nana-rulings.md"].map((text) => ({ surface: "templates/_shared/working-under-nana-pi.md", kind: "path", text, reason: "Runtime name is provided by another package or runtime, measured in the lane probe." })),
+ ];
+ export const UNJUDGED_CLAIM_NOTES = ["prose claims", "PATH links", "uv run <tool>", "uvx copier --data", "node -e", "required-but-missing flags"];
+ 
+diff --git a/packages/nana-pack/tests/templates-render.test.mjs b/packages/nana-pack/tests/templates-render.test.mjs
+index 30900cca..8689a5c9 100644
+--- a/packages/nana-pack/tests/templates-render.test.mjs
++++ b/packages/nana-pack/tests/templates-render.test.mjs
+@@ -395,6 +395,7 @@ const RUNTIME_INVENTORY_TEXT = {
+ 	"nana-knowledge": "`nana-knowledge`",
+ 	"nana-roster-notice.mjs": "nana-roster-notice.mjs",
+ 	"nana-roster-notice": "`nana-roster-notice`",
++	"nana-rulings": "`nana-rulings`",
+ };
+ 
+ function runtimeInventory() {
+@@ -434,9 +435,9 @@ function checkInstructionContracts() {
+ 		["Claude Code seat", "pi TUI or desk", "pi reviewer/worker child", "Codex"].every((v) => shared.includes(v)) &&
+ 		["Objective", "Shared memory", "nana-soul / nana-standards", "Writing rule", "Knowledge pull", "Gate", "Verifier pipe", "Post-edit", "Compaction summary", "Notify"].every((v) => shared.includes(v)) &&
+ 		[
+-			"| Claude Code seat | SessionStart `nana-objective.mjs` and `nana-adoption.mjs` hooks | `nana-shared-memory.mjs` hook; Claude shared-memory index and auto-memory | Both Claude rules | Shared nana-writing rule | UserPromptSubmit `nana-knowledge.ts hook` | No nana command gate | PreToolUse Node hook `verifier-pipe.mjs` (matcher `Bash` on macOS and Linux, `Bash\\|PowerShell` on Windows) | No nana per-edit checks | Claude-owned summary; no nana HANDOFF producer | No nana notify; SessionStart `nana-roster-notice.mjs` hook shows the roster notice |",
+-			"| pi TUI or desk session | `nana-objective` extension | No shared auto-memory | Neither rule; requirements-first arrives through AGENTS and the requirements skill | `nana-writing` extension | `nana-knowledge` extension (`before_agent_start`) | `nana-gate` extension | `nana-gate` shared predicate for bash and PowerShell | `nana-post-edit` extension; configured checks, if any | `nana-lifecycle` journal; `nana-handoff` extension on compaction | `nana-notify` extension; `nana-roster-notice` extension shows the roster notice as a widget |",
+-			"| pi reviewer/worker child (`NANA_HANDOFF=off`) | `nana-objective` extension | No shared auto-memory | Neither rule | `nana-writing` extension | Disabled by `NANA_ROLE=reviewer` or `NANA_ROLE=worker` | `nana-gate` extension | `nana-gate` shared predicate for bash and PowerShell | `nana-post-edit` extension; configured checks, if any | Disabled by `NANA_HANDOFF=off` | `nana-notify` extension; `nana-roster-notice` extension runs but shows nothing (no UI) |",
++			"| Claude Code seat | SessionStart `nana-objective.mjs` and `nana-adoption.mjs` hooks | `nana-shared-memory.mjs` hook; Claude shared-memory index and auto-memory | Both Claude rules | Shared nana-writing rule; Claude rule `nana-rulings.md` | UserPromptSubmit `nana-knowledge.ts hook` | No nana command gate | PreToolUse Node hook `verifier-pipe.mjs` (matcher `Bash` on macOS and Linux, `Bash\\|PowerShell` on Windows) | No nana per-edit checks | Claude-owned summary; no nana HANDOFF producer | No nana notify; SessionStart `nana-roster-notice.mjs` hook shows the roster notice |",
++			"| pi TUI or desk session | `nana-objective` extension | No shared auto-memory | Neither rule; requirements-first arrives through AGENTS and the requirements skill | `nana-writing` extension; `nana-rulings` extension | `nana-knowledge` extension (`before_agent_start`) | `nana-gate` extension | `nana-gate` shared predicate for bash and PowerShell | `nana-post-edit` extension; configured checks, if any | `nana-lifecycle` journal; `nana-handoff` extension on compaction | `nana-notify` extension; `nana-roster-notice` extension shows the roster notice as a widget |",
++			"| pi reviewer/worker child (`NANA_HANDOFF=off`) | `nana-objective` extension | No shared auto-memory | Neither rule | `nana-writing` extension; `nana-rulings` extension | Disabled by `NANA_ROLE=reviewer` or `NANA_ROLE=worker` | `nana-gate` extension | `nana-gate` shared predicate for bash and PowerShell | `nana-post-edit` extension; configured checks, if any | Disabled by `NANA_HANDOFF=off` | `nana-notify` extension; `nana-roster-notice` extension runs but shows nothing (no UI) |",
+ 			"| Codex | Unsupported; no nana runtime contract | Not specified | Not specified | Not specified | Not specified | Not specified | Not specified | Not specified | Not specified | Not specified |",
+ 		].every((v) => shared.includes(v)));
+ 
+diff --git a/packages/nana-setup/tests/rulings-install.test.mjs b/packages/nana-setup/tests/rulings-install.test.mjs
+index 1146ba8c..f96cf295 100644
+--- a/packages/nana-setup/tests/rulings-install.test.mjs
++++ b/packages/nana-setup/tests/rulings-install.test.mjs
+@@ -17,6 +17,10 @@
+ // goes into throwaway --home/--pi-home roots; nothing touches the real machine. Checks match
+ // ONLY the rulings-named rows (must-meet.md: "Match only the rulings rows, not the exit code") —
+ // other rows (pi executable, project trust, pi-pack config, …) are left unseeded and unchecked.
++// The POSIX-link probes (R-1412/R-1413 first block, and R-1414's posix-copy sub-check) run only
++// on a host whose OWN platform is not win32 — forcing them there would need a real symlink, which
++// Windows gates behind a privilege this suite cannot assume; a real win32 host still runs the
++// win32-copy and doctor probes natively (CI run 39250052854 found this gap, 2026-10-19).
+ import { tmpDir } from "./tmp-dir.mjs";
+ import { withPiStub } from "./stub-pi.mjs";
+ import { spawnSync } from "node:child_process";
+@@ -72,7 +76,7 @@ const lstatSafe = (p) => {
+  * R-1412 — install places nana-rulings.md in pi's active agent dir: a symlink on POSIX, a
+  * byte-equal copy on win32.
+  * ======================================================================================== */
+-{
++if (process.platform !== "win32") {
+ 	const { H, P } = freshRoots();
+ 	run(["install", "--home", H, "--pi-home", P]);
+ 	const target = path.join(P, RULINGS_FILE);
+@@ -83,6 +87,8 @@ const lstatSafe = (p) => {
+ 		ok,
+ 		JSON.stringify({ exists: Boolean(st), isSymlink: st?.isSymbolicLink() ?? null }),
+ 	);
++} else {
++	console.log("SKIP pi-agent-dir POSIX-link probe (win32: a real symlink needs a privilege this host may lack; the byte-equal-copy probe right below covers win32's own contract)");
+ }
+ {
+ 	const { H, P } = freshRoots();
+@@ -101,7 +107,7 @@ const lstatSafe = (p) => {
+  * R-1413 — install places nana-rulings.md in Claude Code's rules folder: a symlink on POSIX,
+  * a byte-equal copy on win32.
+  * ======================================================================================== */
+-{
++if (process.platform !== "win32") {
+ 	const { H, P } = freshRoots();
+ 	run(["install", "--home", H, "--pi-home", P]);
+ 	const target = path.join(H, ".claude", "rules", RULINGS_FILE);
+@@ -112,6 +118,8 @@ const lstatSafe = (p) => {
+ 		ok,
+ 		JSON.stringify({ exists: Boolean(st), isSymlink: st?.isSymbolicLink() ?? null }),
+ 	);
++} else {
++	console.log("SKIP Claude-rules-folder POSIX-link probe (win32: a real symlink needs a privilege this host may lack; the byte-equal-copy probe right below covers win32's own contract)");
+ }
+ {
+ 	const { H, P } = freshRoots();
+@@ -147,16 +155,20 @@ const lstatSafe = (p) => {
+ 		afterInstall.stdout,
+ 	);
+ 
+-	// a plain, byte-equal COPY in place of the link (the posix shape doctor must refuse)
+-	const target = path.join(P, RULINGS_FILE);
+-	fs.unlinkSync(target);
+-	fs.writeFileSync(target, fs.readFileSync(SRC));
+-	const posixCopy = run(["doctor", "--home", H, "--pi-home", P]);
+-	// req: R-1414
+-	check("doctor marks pi nana-rulings.md ✗ when missing, a POSIX copy or a stale win32 copy, and ✓ after install",
+-		/✗ pi nana-rulings\.md/.test(posixCopy.stdout),
+-		posixCopy.stdout,
+-	);
++	if (process.platform !== "win32") {
++		// a plain, byte-equal COPY in place of the link (the posix shape doctor must refuse)
++		const target = path.join(P, RULINGS_FILE);
++		fs.unlinkSync(target);
++		fs.writeFileSync(target, fs.readFileSync(SRC));
++		const posixCopy = run(["doctor", "--home", H, "--pi-home", P]);
++		// req: R-1414
++		check("doctor marks pi nana-rulings.md ✗ when missing, a POSIX copy or a stale win32 copy, and ✓ after install",
++			/✗ pi nana-rulings\.md/.test(posixCopy.stdout),
++			posixCopy.stdout,
++		);
++	} else {
++		console.log("SKIP posix-copy-reads-✗ probe (win32: a byte-equal copy IS the correct win32 shape there, not a wrong one — the stale-win32-copy case right below covers win32's own ✗ shape)");
++	}
+ }
+ {
+ 	// win32: a STALE copy (content no longer matches the pack source) reads ✗
+diff --git a/templates/_shared/working-under-nana-pi.md b/templates/_shared/working-under-nana-pi.md
+index f86292e8..b9b783a5 100644
+--- a/templates/_shared/working-under-nana-pi.md
++++ b/templates/_shared/working-under-nana-pi.md
+@@ -2,11 +2,11 @@
+ 
+ The bullets below describe pi sessions; other runtimes receive only the surfaces listed here. At startup, read `HANDOFF.md`, look up affected `REQUIREMENTS.md` rows by ID (grep or the requirements skill), and read the landscape doc only for pi API questions.
+ 
+-| Runtime | Objective | Shared memory | nana-soul / nana-standards | Writing rule | Knowledge pull | Gate | Verifier pipe | Post-edit | Compaction summary | Notify |
++| Runtime | Objective | Shared memory | nana-soul / nana-standards | Writing rule / rulings | Knowledge pull | Gate | Verifier pipe | Post-edit | Compaction summary | Notify |
+ |---|---|---|---|---|---|---|---|---|---|---|
+-| Claude Code seat | SessionStart `nana-objective.mjs` and `nana-adoption.mjs` hooks | `nana-shared-memory.mjs` hook; Claude shared-memory index and auto-memory | Both Claude rules | Shared nana-writing rule | UserPromptSubmit `nana-knowledge.ts hook` | No nana command gate | PreToolUse Node hook `verifier-pipe.mjs` (matcher `Bash` on macOS and Linux, `Bash\|PowerShell` on Windows) | No nana per-edit checks | Claude-owned summary; no nana HANDOFF producer | No nana notify; SessionStart `nana-roster-notice.mjs` hook shows the roster notice |
+-| pi TUI or desk session | `nana-objective` extension | No shared auto-memory | Neither rule; requirements-first arrives through AGENTS and the requirements skill | `nana-writing` extension | `nana-knowledge` extension (`before_agent_start`) | `nana-gate` extension | `nana-gate` shared predicate for bash and PowerShell | `nana-post-edit` extension; configured checks, if any | `nana-lifecycle` journal; `nana-handoff` extension on compaction | `nana-notify` extension; `nana-roster-notice` extension shows the roster notice as a widget |
+-| pi reviewer/worker child (`NANA_HANDOFF=off`) | `nana-objective` extension | No shared auto-memory | Neither rule | `nana-writing` extension | Disabled by `NANA_ROLE=reviewer` or `NANA_ROLE=worker` | `nana-gate` extension | `nana-gate` shared predicate for bash and PowerShell | `nana-post-edit` extension; configured checks, if any | Disabled by `NANA_HANDOFF=off` | `nana-notify` extension; `nana-roster-notice` extension runs but shows nothing (no UI) |
++| Claude Code seat | SessionStart `nana-objective.mjs` and `nana-adoption.mjs` hooks | `nana-shared-memory.mjs` hook; Claude shared-memory index and auto-memory | Both Claude rules | Shared nana-writing rule; Claude rule `nana-rulings.md` | UserPromptSubmit `nana-knowledge.ts hook` | No nana command gate | PreToolUse Node hook `verifier-pipe.mjs` (matcher `Bash` on macOS and Linux, `Bash\|PowerShell` on Windows) | No nana per-edit checks | Claude-owned summary; no nana HANDOFF producer | No nana notify; SessionStart `nana-roster-notice.mjs` hook shows the roster notice |
++| pi TUI or desk session | `nana-objective` extension | No shared auto-memory | Neither rule; requirements-first arrives through AGENTS and the requirements skill | `nana-writing` extension; `nana-rulings` extension | `nana-knowledge` extension (`before_agent_start`) | `nana-gate` extension | `nana-gate` shared predicate for bash and PowerShell | `nana-post-edit` extension; configured checks, if any | `nana-lifecycle` journal; `nana-handoff` extension on compaction | `nana-notify` extension; `nana-roster-notice` extension shows the roster notice as a widget |
++| pi reviewer/worker child (`NANA_HANDOFF=off`) | `nana-objective` extension | No shared auto-memory | Neither rule | `nana-writing` extension; `nana-rulings` extension | Disabled by `NANA_ROLE=reviewer` or `NANA_ROLE=worker` | `nana-gate` extension | `nana-gate` shared predicate for bash and PowerShell | `nana-post-edit` extension; configured checks, if any | Disabled by `NANA_HANDOFF=off` | `nana-notify` extension; `nana-roster-notice` extension runs but shows nothing (no UI) |
+ | Codex | Unsupported; no nana runtime contract | Not specified | Not specified | Not specified | Not specified | Not specified | Not specified | Not specified | Not specified | Not specified |
+ 
+ pi deliberately has no user-level `AGENTS.md`; shared auto-memory and nana-soul are Claude-only. Requirements-first practice is shared through project `AGENTS.md` and the requirements skill. The separate nana-knowledge extension serves pi; Claude Code has its own knowledge hook.

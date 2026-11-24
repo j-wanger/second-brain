@@ -1,0 +1,84 @@
+diff --cc HANDOFF.md
+index 1489a52b,a1a70ecc..969ad7fa
+--- a/HANDOFF.md
++++ b/HANDOFF.md
+@@@ -52,7 -52,7 +52,8 @@@
+  - 2026-10-19: the objective's four path-payload checks pin its escaping again. They build the expected path text by hand on every platform, so a change to how the objective block escapes a path now fails them. The fix was in the test only. The file passes on macOS and Windows with its checks unchanged — `docs/sessions/2026-10.md`.
+  - 2026-10-19: the land and review tools treat two spellings of one folder as one folder. A second spelling now keeps one repository key and one ledger item. It can be a case change, a link, a Windows short name, a long-path prefix or a Unicode form. Before, nana-land merged when a reviewer's no sat under another spelling; now it refuses. Windows CI now passes every land and review test file. Its failing count fell from 23 of 150 files to 20, all desk and bench — `docs/sessions/2026-10.md`.
+  - 2026-10-19: a lane's brief, review and land now show how the requirements tree moved. A new report lists, under each feature, every row a branch added, removed, re-statused, reworded or moved. Briefs name their feature, and the review brief and the land report carry the report. Nothing in the land or review tools changed — `docs/sessions/2026-10.md`.
++ - 2026-10-19: the lane write guard's symlink check runs honestly on Linux. Its outside folder now comes from a parent that no permitted temp root covers, and it skips with a reason when none exists. CI's Linux leg now reads 0 failing files — `docs/sessions/2026-10.md`.
+ +- 2026-10-19: the lane write guard judges each edit and write at the path pi writes, in each folder's spelling on disk. Before, it allowed a home, at-sign or file URL path that pi wrote outside the lane, on every system. Now it refuses one. It now allows a temp or lane folder typed in another letter case, short name or link. On Windows it no longer counts the drive's tmp folder as a temp folder. CI on the build reads 0 failing files on macOS, and Windows fails only the 23 files main also failed. Windows CI skipped the tmp check itself — `docs/sessions/2026-10.md`.
+  
+  ## Carried residuals (live; one line each)
+  
+diff --cc docs/reviews/win-gate-tmp-2026-10-19/build-brief-3.md
+index 00000000,00000000..0883a537
+new file mode 100644
+--- /dev/null
++++ b/docs/reviews/win-gate-tmp-2026-10-19/build-brief-3.md
+@@@ -1,0 -1,0 +1,3 @@@
+++# Lane win-gate-tmp — build brief 3 (2026-10-19 · merge main)
+++
+++This lane merged main (a0e0a69) into `feat/win-gate-tmp` at a350d3b, picking up `linux-lane-guard`'s rework of `packages/nana-pack/tests/lane-write-guard.test.mjs` (the honest, loop-selected outside folder and its SKIP-aware `check()`) alongside this lane's own `contained()` cross-drive guard and the four R-1430–R-1433 checks; the one real conflict, at the file's top (whether `homeFixture` exists and which `contained()` body wins), was resolved by keeping `homeFixture` as its own declaration and keeping this lane's `!path.isAbsolute(rel)`-guarded `contained()` feeding main's outside-folder search loop, confirmed on macOS with 13 PASS, 0 FAIL and the one pre-existing pair-level SKIP, and with a forced-`process.platform = "win32"` probe (restored after) showing the merged file's R-1430 Windows half still passes on the lane's gate code and goes red when the gate's `tempRoots` line is temporarily reverted to include `/tmp` on every platform — CI on the prior merge (a350d3b) already confirmed the real Windows runner now runs and PASSes that same check instead of skipping it, so this round is macOS-side confirmation that the merge did not regress it. `REQUIREMENTS.md`, `docs/requirements-tree.md` and `packages/nana-pack/tests/requirements-tree.test.mjs` needed no hand resolution (main had not touched them since the prior merge's b8ace0b, so the leaf total landed at 1,230 — this lane's 4 rows over main's 1,226 — and `npm run req:tree` made no further change); `docs/code-map.md` auto-merged cleanly to main's updated module header and `npm run map` confirmed it (289 modules, 0 problems).
+diff --cc docs/sessions/2026-10.md
+index 516d7472,528472e2..9cac0a91
+--- a/docs/sessions/2026-10.md
++++ b/docs/sessions/2026-10.md
+@@@ -2,15 -2,11 +2,20 @@@
+  
+  *Newest first. Frontier in `HANDOFF.md`.*
+  
++ ## 2026-10-19 — the lane write guard's symlink check runs honestly on Linux
++ 
++ Spend served the current priority's CI legs. On every Linux CI run since at least e9d7d3d, lane-write-guard's "symlink escape outside lane is blocked" failed. The test's outside folder sat under the runner's home, which on CI lies under a permitted temp root, so the gate rightly allowed the write; the traversal check beside it already skipped for that reason.
++ 
++ **The change.** The test now picks its outside folder from several parents and keeps the first one no permitted temp root covers, and both checks skip with a printed reason when none exists. Tests only; the gate is unchanged. The builder checked that two gate mutants still turn the checks red under the Linux shape. CI's Ubuntu leg passes the file (9 of 9) and reads 0 failing files. Claude Sonnet 5 built it; one reviewer, Opus.
+ +## 2026-10-19 — the lane write guard judges edits where pi writes them
+ +
+ +Spend served the current priority's pi seat on Windows: the gate every lane builder runs under. At main b3f6ec2 the lane write guard had three faults. On every system it judged the typed path, while pi's edit and write tools expand `~`, strip a leading `@` and convert `file://` URLs; so `~/x`, `@/outside/x` and `file:///outside/x` were judged inside the lane and allowed while pi wrote outside. The policy floor already used the mirror, `resolveToolPath`; only the lane guard skipped it. On Windows it counted `/tmp` as a temp root, and there `/tmp` resolves to the gate's current drive (`D:\tmp` on CI), an extra writable root. And plain `fs.realpathSync` keeps the typed letter case and 8.3 short names, so a temp or lane target spelled unlike its variable was refused.
+ +
+ +**The change.** In `nana-gate.ts`, `realOut` starts from `resolveToolPath`; one local `real()` takes the native real path, falling back to the plain one, for the target's nearest existing ancestor, the lane root and the temp roots; `/tmp` counts on macOS and Linux only. Four checks in lane-write-guard, rows R-1430 to R-1433, cover the tmp root, the temp and lane spelling pairs in both directions, and pi's three path forms. Each spelling check first proves a sibling folder is refused, or prints SKIP. The pack README's lane paragraph says the same. A Windows builder that writes to `/tmp` with the write tool is now refused; it should use the temp folder.
+ +
+ +**Evidence.** The seat's six wrong-code pairs each turn their named check red on macOS. The independent check holds with no MUST: on macOS the temp-spelling, lane-spelling and path-form checks fail on main's gate and pass on the tip, four fail-opens and several over-blocks close, and eight other test files that load the gate keep their counts. CI on 297ce13: macOS 0 failing of 150 files; Ubuntu fails only the symlink check the Linux lane fixes; Windows fails main's 23 and passes lane-write-guard 12 plus 1 skip. That skip is R-1430's Windows half: the test's folder helper reads `D:\tmp` as inside a lane on `C:` (inferred from the code and the log), so no Windows run shows the gate refusing `\tmp`. No CI ran on the red tests alone. The seat's record is `docs/reviews/win-gate-tmp-2026-10-19/seat-verify-ba0c960.md`.
+ +
+ +Claude Sonnet 5 built it in one pass. Opus reviews as final reviewer and Fable as land reviewer.
+  ## 2026-10-19 — briefs, reviews and lands show how the requirements tree moved
+  
+  Spend served the current priority's process line: Jake asked (10-11, 10-16, 10-17) that each brief name its feature, reviews read per feature, and each land show how the tree moved. One read-only report serves all three: `node scripts/requirements-moved.mjs --root <dir> --base <rev>` prints, under each feature, the rows the branch added, removed, re-statused, reworded or moved since it left `<rev>`, and the features whose `Also applies:` line shares each row. AGENTS.md, the README and the requirements skill say a brief names `Feature: FEAT-nnn · <label>` and that the review brief and land report carry the report.
+diff --cc packages/nana-pack/tests/lane-write-guard.test.mjs
+index f8b84449,005ef400..85c5a3b5
+--- a/packages/nana-pack/tests/lane-write-guard.test.mjs
++++ b/packages/nana-pack/tests/lane-write-guard.test.mjs
+@@@ -10,13 -10,27 +10,29 @@@ import { tmpDir } from "./tmp-dir.mjs"
+  import * as fs from "node:fs";
+  import * as os from "node:os";
+  import * as path from "node:path";
+ +import { pathToFileURL } from "node:url";
+  const worktree = fs.realpathSync(tmpDir(path.join(os.tmpdir(), "lane-root-")));
+ -const contained = (parent, child) => { const rel = path.relative(parent, child); return rel === "" || (!rel.startsWith(`..${path.sep}`) && rel !== ".."); };
+ +const homeFixture = fs.realpathSync(tmpDir(path.join(os.homedir(), "lane-guard-home-")));
+- const outside = path.join(homeFixture, "outside"); fs.mkdirSync(outside);
+ +const contained = (parent, child) => { const rel = path.relative(parent, child); return rel === "" || (!rel.startsWith(`..${path.sep}`) && rel !== ".." && !path.isAbsolute(rel)); };
+  const tempRoot = fs.realpathSync(os.tmpdir()), tmpAlias = process.platform === "win32" ? tempRoot : fs.realpathSync("/tmp");
+- const outsideIsIndependent = ![tempRoot, tmpAlias, worktree].some((parent) => contained(parent, fs.realpathSync(outside)));
++ // chosen: the runner's HOME sits under /tmp on Linux, and /var/tmp is outside both permitted temp roots.
++ const OUTSIDE_FIXTURE_PARENTS = process.platform === "win32" ? [os.homedir()] : [os.homedir(), "/var/tmp"];
++ const outsideSkipReason = "no writable fixture parent outside the lane and both permitted temp roots";
++ let outside = null;
++ for (const parent of OUTSIDE_FIXTURE_PARENTS) {
++ 	let real;
++ 	try { real = fs.realpathSync(parent); } catch { continue; }
++ 	if ([worktree, tempRoot, tmpAlias].some((root) => contained(root, real))) continue;
++ 	try {
++ 		const base = tmpDir(path.join(real, "lane-guard-outside-"));
++ 		const candidate = path.join(base, "outside");
++ 		fs.mkdirSync(candidate);
++ 		outside = candidate;
++ 		break;
++ 	} catch { continue; }
++ }
++ const outsideAvailable = outside !== null;
++ if (!outsideAvailable) outside = path.join(os.homedir(), "lane-guard-missing", "outside");
+  const link = path.join(worktree, "escape"); fs.symlinkSync(outside, link, "dir");
+  const dangling = path.join(worktree, "dangling-outside"); fs.symlinkSync(path.join(outside, "missing-file"), dangling);
+  const loopA = path.join(worktree, "loop-a"), loopB = path.join(worktree, "loop-b");

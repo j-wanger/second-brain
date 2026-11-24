@@ -1,0 +1,22 @@
+be22c5ae54129aa81e0f84a931d17037b714e834
+Tue Oct 13 00:19:02 2026 -0400
+cc-hooks-windows: PowerShell comment boundary is the spec's full union (R-1062, R-1054)
+
+sol r3 MUST 1: startsPowerShellComment only recognised whitespace and
+`; | & ( ) { }` as comment boundaries, a subset of what Windows PowerShell
+Language Specification 3.0 names. Section 2.2.3 Comments also names `)`,
+`}`, `]`, `'`, `"`, `;` as examples of a preceding statement/expression
+terminator; section 2.3.3's generic-token-char exclusion set separately
+names `{ } ( ) ; , | & $`, backtick, and both quote characters. The union
+adds `'`, `"`, `]`, `,`, `$` and backtick (the last is named but provably
+unreachable here, since the backtick-escape rule always consumes the next
+character first). Missing `'` let sol's repro move a `)` that should have
+closed a $( ... ) subexpression only after a trailing npm test pipe,
+hiding it from the verifier.
+
+Pin the fix with one case per boundary character (nested in $(...) so a
+wrong answer moves the close), two new word-character negatives (digit,
+underscore), and decideHook coverage for sol's own repro.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+

@@ -1,0 +1,23 @@
+54e02d1111bf21d1d7c1f7e41d60d234561c2b83
+Tue Nov 10 14:34:52 2026 -0500
+fix: centralize long test temp paths and relay tree stopping
+
+Resolve the suite temp parent once with native realpath, remove per-test
+short-path repairs, and require distinct short paths in explicit alias cases.
+Report the stderr tail when a failed file has no failure line.
+
+Use the shared process-tree kill at the async relay backstop. The held-pipe
+fixture publishes readiness from the holder and arms its relay deadline from
+that event, replacing the ten-second cold-start budget and fixture-wide pid
+recording/reaping. Existing boundedSpawn callers retain their result shape;
+the lane-checks fixture supplies the new optional timeoutStart promise.
+runFile's two internal callers pass its stderr capture through to reportOf.
+
+Isolate both Windows shim installs with an explicit pi home. Record the dated
+process-record and comparison decisions and update the objective priority.
+
+Update R-916, R-917 and R-4006; no new requirement IDs.
+Touched tests, relay launch-limit tests, process-tree tests, records-move and
+check:lane pass on macOS. Windows EBUSY holder closure and repeated Windows
+acceptance remain unverified; no cleanup retries or timeout increases added.
+

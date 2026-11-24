@@ -1,0 +1,414 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index e5b3c79b..aa611ab3 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -700,6 +700,10 @@ Also applies: R-033, R-079, R-081, R-183, R-184, R-190, R-774, R-962
+ | R-1494 | IF the call comes from the powershell tool, or the command holds anything beyond that form (a glob, variable, substitution, quote, backslash, `~`, `--`, another flag, a prefix such as `sudo`, `command`, `/bin/rm` or `VAR=value`, a second command, or leading or trailing whitespace), THEN the gate shall keep today's verdict. | implemented | `packages/nana-pack/tests/gate-rm-inside.test.mjs::rm with globs, variables, quotes, escapes, --, prefixes, a second command or the powershell tool still asks` |
+ | R-1495 | IF the session working directory is the home folder, an ancestor of it, a filesystem root, or a path with a dot-named part, THEN the gate shall keep today's verdict for every recursive or forced rm. | implemented | `packages/nana-pack/tests/gate-rm-inside.test.mjs::rm in a home, home-ancestor, root or dot-named working directory still asks` |
+ | R-1496 | WHILE a command has the exempt form, the gate shall still stop it on a configured `extraPatterns` or `protectedPaths` match and on a policy file it names. | implemented | `packages/nana-pack/tests/gate-rm-inside.test.mjs::configured deny and protected patterns and named policy files still stop an exempt-shaped rm` |
++| R-2240 | IF a target of such an rm, or an existing folder on the way to it below the session working directory, holds a `HEAD` file and `objects` and `refs` folders, THEN the gate shall keep today's verdict, a prompt when interactive and a block when headless. | implemented | `packages/nana-pack/tests/gate-rm-inside.test.mjs::rm of a bare repository or of a path inside one still asks` |
++| R-2241 | IF the session working directory, or a folder above it, holds a `HEAD` file and `objects` and `refs` folders, and no folder from the working directory up to and including that folder holds a `.git` entry, THEN the gate shall keep today's verdict, a prompt when interactive and a block when headless, for an rm of the exempt form. | implemented | `packages/nana-pack/tests/gate-rm-inside.test.mjs::rm in a bare repository's folder or a folder inside it still asks` |
++| R-2242 | WHEN a folder holding a `.git` entry is the session working directory or lies above it, at or below the nearest folder holding a `HEAD` file and `objects` and `refs` folders, as in a worktree that `git worktree add` made inside a bare repository, the gate shall still let a plain rm of a folder inside the working directory run with no approval prompt and no headless block. | implemented | `packages/nana-pack/tests/gate-rm-inside.test.mjs::rm in a worktree that git added inside a bare repository's folder still runs unasked` |
++| R-2243 | WHEN a target or the session working directory holds only part of a bare repository's shape (a `HEAD` file with `objects` and `refs` folders), such as a `HEAD` file alone, the two folders without `HEAD`, `HEAD` with only one of them, or a `HEAD` folder with both, the gate shall still let a plain rm of a folder inside the working directory run with no approval prompt and no headless block. | implemented | `packages/nana-pack/tests/gate-rm-inside.test.mjs::rm of or in a folder holding only part of a bare repository's shape still runs unasked` |
+ 
+ ## FEAT-011 · Keep policy changes safe and recoverable
+ Purpose: Load and refresh policy configuration with defined precedence, bounded reading and safe behavior when configuration breaks.
+diff --git a/docs/code-map.md b/docs/code-map.md
+index a85d1882..dd1844c1 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -1277,9 +1277,9 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ ### `packages/nana-pack/lib/gate-rm-inside.ts`
+ 
+ - **purpose** — Decide whether a plain recursive/forced rm of literal relative targets strictly inside the session working directory may run with no approval, per Jake's 2026-10-10 ruling.
+-- **inputs** — a raw bash command string, the session cwd, an optional home override (default os.homedir()), env PI_CODING_AGENT_DIR (through gate-paths), and the filesystem (realpath and lstat of cwd, home, the active pi agent folder, every target and its intermediate parts)
++- **inputs** — a raw bash command string, the session cwd, an optional home override (default os.homedir()), env PI_CODING_AGENT_DIR (through gate-paths), and the filesystem (realpath and lstat of cwd, home, the active pi agent folder, every target and its intermediate parts, and the HEAD/objects/refs/.git entries along the cwd's ancestor walk and of each existing target part, for the bare-repository shape guard)
+ - **outputs** — rmInsideCwd(command, cwd, home?): true only when every guard below passes, false otherwise
+-- **effects** — disk (realpath and lstat of cwd, home, the active pi agent folder and each target's parts)
++- **effects** — disk (realpath and lstat of cwd, home, the active pi agent folder, each target's parts, and the HEAD/objects/refs/.git entries on the cwd's ancestor walk and each existing target part)
+ - **errors** — never throws — any unexpected error anywhere in the walk is treated as false
+ - **callers** — `packages/nana-pack/extensions/nana-gate.ts`
+ - **callees** — `packages/nana-pack/lib/gate-paths.ts`, `packages/nana-pack/lib/real-path.mjs`
+@@ -1786,11 +1786,11 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ 
+ ### `packages/nana-pack/tests/gate-rm-inside.test.mjs`
+ 
+-- **purpose** — Pin the one rm exemption (R-1490) and its six guard rows (R-1491 to R-1496) over the REAL registered gate handler
+-- **inputs** — extensions/nana-gate.ts with lib/gate-rm-inside.ts, lib/gate-shell.ts, lib/gate-paths.ts and lib/real-path.mjs, a temp HOME, a temp cwd fixture tree and env PI_CODING_AGENT_DIR
++- **purpose** — Pin the one rm exemption (R-1490), its six guard rows (R-1491 to R-1496) and the bare-repository guard rows (R-2240 to R-2243) over the REAL registered gate handler
++- **inputs** — extensions/nana-gate.ts with lib/gate-rm-inside.ts, lib/gate-shell.ts, lib/gate-paths.ts and lib/real-path.mjs, a temp HOME, a temp cwd fixture tree, a temp git-fixture tree (built with git on PATH) and env PI_CODING_AGENT_DIR
+ - **outputs** — PASS/FAIL lines per row on stdout, a SKIP line when the case-changed HOME spelling does not exist on this filesystem, and exit 1 when any row fails
+-- **effects** — disk (temp HOME, cwd fixtures incl. three symlinks, config files), process (sets HOME, USERPROFILE and PI_CODING_AGENT_DIR)
+-- **errors** — a failed row prints FAIL with the cases that got the wrong verdict and the run exits 1; an unexpected throw propagates and fails the run
++- **effects** — disk (temp HOME, cwd fixtures incl. three symlinks, config files, a temp git-fixture tree), process (sets HOME, USERPROFILE and PI_CODING_AGENT_DIR; spawns git)
++- **errors** — a failed row prints FAIL with the cases that got the wrong verdict and the run exits 1; an unexpected throw propagates and fails the run, including a missing git
+ - **callers** — —
+ - **callees** — `packages/nana-pack/extensions/nana-gate.ts`, `packages/nana-pack/tests/tmp-dir.mjs`
+ 
+diff --git a/docs/requirements-tree.md b/docs/requirements-tree.md
+index d7c8f436..56aa323a 100644
+--- a/docs/requirements-tree.md
++++ b/docs/requirements-tree.md
+@@ -80,7 +80,7 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+     Parent: CAP-02 · Rows: 18 · IDs: R-588, R-975–R-979, R-981, R-1002–R-1007, R-1009, R-1011, R-1109, R-1355, R-1356
+ - **CAP-03 · Control trust and tool actions**
+   Purpose: Make trust decisions, action restrictions and policy changes visible and predictable.
+-  Parent: — · Rows: 153 · IDs: R-021–R-083, R-174–R-188, R-193, R-195–R-197, R-242, R-630–R-639, R-670–R-672, R-759–R-781, R-819–R-824, R-826, R-829, R-856, R-857, R-865, R-982–R-984, R-1062, R-1490–R-1496, R-1730–R-1739, R-1800, R-1801
++  Parent: — · Rows: 157 · IDs: R-021–R-083, R-174–R-188, R-193, R-195–R-197, R-242, R-630–R-639, R-670–R-672, R-759–R-781, R-819–R-824, R-826, R-829, R-856, R-857, R-865, R-982–R-984, R-1062, R-1490–R-1496, R-1730–R-1739, R-1800, R-1801, R-2240–R-2243
+   - **FEAT-009 · Decide which project content is trusted**
+     Purpose: Represent explicit project trust, explain untrusted sources and avoid gaining trust from incidental files.
+     Status: active
+@@ -90,7 +90,7 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+     Purpose: Inspect supported tool actions, preserve mandatory restrictions and provide actionable approval or refusal behavior.
+     Status: active
+     Also applies: R-033, R-079, R-081, R-183, R-184, R-190, R-774, R-962
+-    Parent: CAP-03 · Rows: 63 · IDs: R-035–R-042, R-044–R-047, R-051–R-058, R-071–R-073, R-195, R-630–R-633, R-637–R-639, R-762–R-764, R-766–R-768, R-770, R-771, R-775–R-777, R-982–R-984, R-1062, R-1490–R-1496, R-1730–R-1739
++    Parent: CAP-03 · Rows: 67 · IDs: R-035–R-042, R-044–R-047, R-051–R-058, R-071–R-073, R-195, R-630–R-633, R-637–R-639, R-762–R-764, R-766–R-768, R-770, R-771, R-775–R-777, R-982–R-984, R-1062, R-1490–R-1496, R-1730–R-1739, R-2240–R-2243
+   - **FEAT-011 · Keep policy changes safe and recoverable**
+     Purpose: Load and refresh policy configuration with defined precedence, bounded reading and safe behavior when configuration breaks.
+     Status: active
+diff --git a/packages/nana-pack/README.md b/packages/nana-pack/README.md
+index 6930242b..ba22eac5 100644
+--- a/packages/nana-pack/README.md
++++ b/packages/nana-pack/README.md
+@@ -630,19 +630,29 @@ is user-scope only** — project config never contributes to it, trusted or not.
+   agent folder in either direction; a symbolic link or junction anywhere on the way; a glob,
+   variable, substitution, quote, backslash, `~`, `--`, another flag, a prefix (`sudo`, `command`,
+   `/bin/rm`, `VAR=value`), a second command, leading/trailing whitespace, or the powershell tool;
+-  and a home, home-ancestor, root or dot-named working directory. A configured `extraPatterns` or
+-  `protectedPaths` match and a named policy file still stop it — this exemption clears only the
+-  non-floor "rm recursive/forced" danger, never the floor or those later checks. Known limits:
+-  plain `rm` and `rm -f` still pass anywhere outside the working directory, as before — making
+-  those ask too is a separate lane; absolute and dot-named targets and compounds (`rm -rf build
+-  && npm test`) still ask; the exemption assumes the command runs as typed in the session cwd, so
+-  a prefix that changes directory, `BASH_ENV` or an exported `rm` function voids it; a bare
+-  repository as the cwd (`repo.git`, no dot-named part) is not recognised, so `rm -rf objects
+-  refs` runs unasked there; a target that holds a git repository two or more levels down is not
+-  recognised either — the `.git` check looks only one level under the target, so `rm -rf vendor`
+-  runs unasked when the repository actually sits a level deeper inside it; nor is a target that
+-  is itself a bare repository (`rm -rf origin.git`, which has no `.git` entry inside it to catch);
+-  PowerShell keeps asking for every form.
++  a home, home-ancestor, root or dot-named working directory; and a target of such an rm, or an
++  existing folder on the way to it, that holds a bare repository's shape (a `HEAD` file and
++  `objects` and `refs` folders), or a session working directory, or a folder above it, that holds
++  that shape with no `.git` entry from the working directory up to and including it — unless a
++  worktree that `git worktree add` made inside that folder keeps the exemption. A configured
++  `extraPatterns` or `protectedPaths` match and a named policy file still stop it — this exemption
++  clears only the non-floor "rm recursive/forced" danger, never the floor or those later checks.
++  Known limits: plain `rm` and `rm -f` still pass anywhere outside the working directory, as
++  before — making those ask too is a separate lane; absolute and dot-named targets and compounds
++  (`rm -rf build && npm test`) still ask; the exemption assumes the command runs as typed in the
++  session cwd, so a prefix that changes directory, `BASH_ENV` or an exported `rm` function voids
++  it; a target that holds a git repository two or more levels down is not recognised — the `.git`
++  check looks only one level under the target, so `rm -rf vendor` runs unasked when the repository
++  actually sits a level deeper inside it; a bare repository below a target (`rm -rf mirrors`,
++  when `mirrors` holds `app.git`) still runs unasked, as a non-bare repository nested below a
++  target does — the owner's nested-repo trade stays as it is; a legacy symlinked `HEAD`, or
++  `objects`/`refs` that are links, are not recognised; a plain folder inside a bare repository
++  that is not a worktree over-asks, as does a path from outside through a bare repository into
++  its worktree; any `.git` entry ends the walk up from the working directory, whether valid or
++  not, as git also stops there, and the walk ignores ceiling folders, filesystem boundaries and
++  the `GIT_DIR`/`GIT_OBJECT_DIRECTORY` settings and always runs to the filesystem root, which can
++  only over-ask; mount points and inner links keep their existing residuals; PowerShell keeps
++  asking for every form.
+ - **Policy files** — `nana-pack.json` (user and project), pi `auth.json`, `settings.json`,
+   `mcp.json`, `trust.json` and `extensions/**` in the active and default agent dirs, project
+   `.pi/settings.json`, `.pi/mcp.json`, `.pi/extensions/**`, plus `.claude/settings.json`,
+diff --git a/packages/nana-pack/lib/gate-rm-inside.ts b/packages/nana-pack/lib/gate-rm-inside.ts
+index dbbd8603..fff3e18c 100644
+--- a/packages/nana-pack/lib/gate-rm-inside.ts
++++ b/packages/nana-pack/lib/gate-rm-inside.ts
+@@ -1,9 +1,9 @@
+ /**
+  * @module packages/nana-pack/lib/gate-rm-inside.ts
+  * @purpose Decide whether a plain recursive/forced rm of literal relative targets strictly inside the session working directory may run with no approval, per Jake's 2026-10-10 ruling.
+- * @inputs a raw bash command string, the session cwd, an optional home override (default os.homedir()), env PI_CODING_AGENT_DIR (through gate-paths), and the filesystem (realpath and lstat of cwd, home, the active pi agent folder, every target and its intermediate parts)
++ * @inputs a raw bash command string, the session cwd, an optional home override (default os.homedir()), env PI_CODING_AGENT_DIR (through gate-paths), and the filesystem (realpath and lstat of cwd, home, the active pi agent folder, every target and its intermediate parts, and the HEAD/objects/refs/.git entries along the cwd's ancestor walk and of each existing target part, for the bare-repository shape guard)
+  * @outputs rmInsideCwd(command, cwd, home?): true only when every guard below passes, false otherwise
+- * @effects disk (realpath and lstat of cwd, home, the active pi agent folder and each target's parts)
++ * @effects disk (realpath and lstat of cwd, home, the active pi agent folder, each target's parts, and the HEAD/objects/refs/.git entries on the cwd's ancestor walk and each existing target part)
+  * @errors never throws — any unexpected error anywhere in the walk is treated as false
+  */
+ /**
+@@ -34,6 +34,14 @@ import { realPath } from "./real-path.mjs";
+ const PLAIN_RM = /^rm([ \t]+[A-Za-z0-9._@/-]+)+$/;
+ const RM_FLAG = /^(-[rRfv]+|--recursive|--force|--verbose)$/;
+ 
++// contract: R-2240, R-2241 — git's is_git_directory shape (a HEAD file plus objects and refs
++// folders), lstat only, never following a link. One function (isBareShape, below) tests it for
++// both the cwd's ancestor walk (3b) and the per-target walk (5).
++const BARE_HEAD = "HEAD";
++const BARE_OBJECTS = "objects";
++const BARE_REFS = "refs";
++const GIT_ENTRY = ".git";
++
+ /** `child` lies inside, or is, `parent` — on `path.relative`, never a string-prefix test. */
+ function inside(child: string, parent: string): boolean {
+ 	const relative = path.relative(parent, child);
+@@ -43,13 +51,38 @@ function inside(child: string, parent: string): boolean {
+ const isFsRoot = (p: string): boolean => path.dirname(p) === p;
+ const hasDotPart = (p: string): boolean => p.split(path.sep).some((part) => part.length > 0 && part.startsWith("."));
+ 
++/** `fs.lstatSync(p)`, or null on ENOENT/ENOTDIR; any other error rethrows — rmInsideCwd's outer
++ *  catch turns that into false, which keeps the @errors contract. Never follows a link. */
++function lstatOrNull(p: string): fs.Stats | null {
++	try {
++		return fs.lstatSync(p);
++	} catch (error) {
++		const code = (error as NodeJS.ErrnoException).code;
++		if (code === "ENOENT" || code === "ENOTDIR") return null;
++		throw error;
++	}
++}
++
++/** `dir` has git's bare-repository shape: a `HEAD` file, and `objects` and `refs` folders —
++ *  lstat only, so a symlinked HEAD/objects/refs is not recognised (declared survivor: it asks
++ *  more, never less). Mirrors git's is_git_directory. */
++function isBareShape(dir: string): boolean {
++	const head = lstatOrNull(path.join(dir, BARE_HEAD));
++	const objects = lstatOrNull(path.join(dir, BARE_OBJECTS));
++	const refs = lstatOrNull(path.join(dir, BARE_REFS));
++	return !!head?.isFile() && !!objects?.isDirectory() && !!refs?.isDirectory();
++}
++
+ /**
+  * true only for a command that is exactly `rm`, flags drawn only from -r/-R/-f/-v (alone or
+  * combined) or --recursive/--force/--verbose, and one or more relative targets each strictly
+  * inside `cwd` — none a link anywhere on the way, none dot-named, none directly holding a
+- * `.git` entry, none overlapping the active pi agent folder in either direction — and `cwd`
+- * itself is not a filesystem root, not home or an ancestor of home, and has no dot-named part.
+- * Never throws.
++ * `.git` entry, none a bare repository's folder or holding one on the way to it, none
++ * overlapping the active pi agent folder in either direction — and `cwd` itself is not a
++ * filesystem root, not home or an ancestor of home, has no dot-named part, and (walking up to
++ * the nearest `.git` entry, as git's own discovery does) is not a bare repository's folder or
++ * inside one, unless that `.git` entry sits at or below the bare repository, as in a worktree
++ * `git worktree add` made inside it. Never throws.
+  */
+ export function rmInsideCwd(command: string, cwd: string, home = os.homedir()): boolean {
+ 	try {
+@@ -67,6 +100,17 @@ export function rmInsideCwd(command: string, cwd: string, home = os.homedir()):
+ 		const homeReal = realPath(home);
+ 		if (isFsRoot(cwdReal) || inside(homeReal, cwdReal) || hasDotPart(cwdReal)) return false;
+ 
++		// 3b: walk up from the cwd as git's own directory discovery does, looking for a bare
++		// repository's shape — contract: R-2241, R-2242. Each level tests for a `.git` entry
++		// (of any type) FIRST: finding one ends the walk, so a worktree `git worktree add` made
++		// inside a bare repository keeps the exemption. Only then is the level's shape tested;
++		// a match keeps today's verdict (ask).
++		for (let dir = cwdReal; ; dir = path.dirname(dir)) {
++			if (lstatOrNull(path.join(dir, GIT_ENTRY))) break;
++			if (isBareShape(dir)) return false;
++			if (isFsRoot(dir)) break;
++		}
++
+ 		const agentReal = realPath(piAgentDir());
+ 
+ 		for (const target of targets) {
+@@ -88,6 +132,9 @@ export function rmInsideCwd(command: string, cwd: string, home = os.homedir()):
+ 					return false;
+ 				}
+ 				if (st.isSymbolicLink()) return false;
++				// contract: R-2240 — an existing folder part with a bare repository's shape
++				// returns false; this covers the target itself and every folder on the way to it.
++				if (st.isDirectory() && isBareShape(cur)) return false;
+ 			}
+ 
+ 			// 6: the target and the active pi agent folder must not overlap, either direction
+diff --git a/packages/nana-pack/tests/gate-rm-inside.test.mjs b/packages/nana-pack/tests/gate-rm-inside.test.mjs
+index a2e239b7..d2a849a8 100644
+--- a/packages/nana-pack/tests/gate-rm-inside.test.mjs
++++ b/packages/nana-pack/tests/gate-rm-inside.test.mjs
+@@ -1,17 +1,19 @@
+ /**
+  * @module packages/nana-pack/tests/gate-rm-inside.test.mjs
+- * @purpose Pin the one rm exemption (R-1490) and its six guard rows (R-1491 to R-1496) over the REAL registered gate handler
+- * @inputs extensions/nana-gate.ts with lib/gate-rm-inside.ts, lib/gate-shell.ts, lib/gate-paths.ts and lib/real-path.mjs, a temp HOME, a temp cwd fixture tree and env PI_CODING_AGENT_DIR
++ * @purpose Pin the one rm exemption (R-1490), its six guard rows (R-1491 to R-1496) and the bare-repository guard rows (R-2240 to R-2243) over the REAL registered gate handler
++ * @inputs extensions/nana-gate.ts with lib/gate-rm-inside.ts, lib/gate-shell.ts, lib/gate-paths.ts and lib/real-path.mjs, a temp HOME, a temp cwd fixture tree, a temp git-fixture tree (built with git on PATH) and env PI_CODING_AGENT_DIR
+  * @outputs PASS/FAIL lines per row on stdout, a SKIP line when the case-changed HOME spelling does not exist on this filesystem, and exit 1 when any row fails
+- * @effects disk (temp HOME, cwd fixtures incl. three symlinks, config files), process (sets HOME, USERPROFILE and PI_CODING_AGENT_DIR)
+- * @errors a failed row prints FAIL with the cases that got the wrong verdict and the run exits 1; an unexpected throw propagates and fails the run
++ * @effects disk (temp HOME, cwd fixtures incl. three symlinks, config files, a temp git-fixture tree), process (sets HOME, USERPROFILE and PI_CODING_AGENT_DIR; spawns git)
++ * @errors a failed row prints FAIL with the cases that got the wrong verdict and the run exits 1; an unexpected throw propagates and fails the run, including a missing git
+  */
+ // L2 (2026-10-19): the one exemption a plain, literal, in-cwd rm gets (Jake's 2026-10-10 ruling)
+-// and every guard that keeps today's verdict otherwise. Real registered handler, headless
+-// fail-closed, one interactive variant pins zero dialogs for the exempt form (gate-corpus's
+-// harness: lib gate-shell.ts, gate-paths.ts, real-path.mjs, gate-rm-inside.ts).
++// and every guard that keeps today's verdict otherwise, plus the bare-repository guard added
++// 2026-10-20. Real registered handler, headless fail-closed, one interactive variant pins zero
++// dialogs for the exempt form (gate-corpus's harness: lib gate-shell.ts, gate-paths.ts,
++// real-path.mjs, gate-rm-inside.ts).
+ // Run: node --experimental-strip-types <this file>
+ import { tmpDir } from "./tmp-dir.mjs";
++import { execFileSync } from "node:child_process";
+ import * as fs from "node:fs";
+ import * as os from "node:os";
+ import * as path from "node:path";
+@@ -46,6 +48,75 @@ const HOME_LINK = path.join(CWD, "home-link");
+ fs.symlinkSync(HOME, HOME_LINK, process.platform === "win32" ? "junction" : "dir");
+ const HOME_CASE_CHANGED = path.join(path.dirname(HOME), path.basename(HOME).toUpperCase());
+ 
++// ---- bare-repository fixtures (R-2240 to R-2243): one root, left to tmpDir's exit hook.
++const BARE = tmpDir(path.join(os.tmpdir(), "gate-rm-inside-bare-"));
++const GIT_BASE_ARGS = ["-c", "user.name=t", "-c", "user.email=t@example.invalid", "-c", "init.defaultBranch=main", "-c", "commit.gpgsign=false"];
++function gitEnv() {
++	return Object.fromEntries(Object.entries(process.env).filter(([k]) => !k.startsWith("GIT_")));
++}
++function git(args, cwd) {
++	execFileSync("git", [...GIT_BASE_ARGS, ...args], { cwd, env: gitEnv(), stdio: "pipe" });
++}
++
++// R-2240: a bare repository and one nested two levels under the cwd.
++const work = path.join(BARE, "work");
++fs.mkdirSync(work, { recursive: true });
++git(["init", "--bare", "vault"], work);
++git(["init", "--bare", "repos/mirror.git"], work);
++
++// R-2241/R-2242 setup: a non-bare repo cloned bare, with a worktree git added inside it.
++const src = path.join(BARE, "src");
++fs.mkdirSync(src, { recursive: true });
++git(["init"], src);
++git(["commit", "--allow-empty", "-m", "c"], src);
++git(["clone", "--bare", "src", "proj.git"], BARE);
++const projGit = path.join(BARE, "proj.git");
++git(["worktree", "add", "wt"], projGit);
++git(["branch", "topic"], projGit);
++const wt = path.join(projGit, "wt");
++fs.mkdirSync(path.join(wt, "build"), { recursive: true });
++fs.mkdirSync(path.join(wt, "src", "gen"), { recursive: true });
++
++// R-2242: a `git init` folder whose top ALSO holds a HEAD file and objects/refs folders,
++// alongside its real (and only valid) `.git` folder.
++const both = path.join(BARE, "both");
++fs.mkdirSync(both, { recursive: true });
++git(["init"], both);
++fs.writeFileSync(path.join(both, "HEAD"), "ref: refs/heads/main\n");
++fs.mkdirSync(path.join(both, "objects"), { recursive: true });
++fs.mkdirSync(path.join(both, "refs"), { recursive: true });
++fs.mkdirSync(path.join(both, "build"), { recursive: true });
++
++// R-2243: five look-alikes, each holding only part of the bare-repository shape, plus an
++// empty x/ so each can also serve as a cwd.
++const look = path.join(BARE, "look");
++fs.mkdirSync(look, { recursive: true });
++
++const onlyhead = path.join(look, "onlyhead");
++fs.mkdirSync(path.join(onlyhead, "x"), { recursive: true });
++fs.writeFileSync(path.join(onlyhead, "HEAD"), "x");
++
++const objrefs = path.join(look, "objrefs");
++fs.mkdirSync(path.join(objrefs, "x"), { recursive: true });
++fs.mkdirSync(path.join(objrefs, "objects"), { recursive: true });
++fs.mkdirSync(path.join(objrefs, "refs"), { recursive: true });
++
++const headobj = path.join(look, "headobj");
++fs.mkdirSync(path.join(headobj, "x"), { recursive: true });
++fs.writeFileSync(path.join(headobj, "HEAD"), "x");
++fs.mkdirSync(path.join(headobj, "objects"), { recursive: true });
++
++const headrefs = path.join(look, "headrefs");
++fs.mkdirSync(path.join(headrefs, "x"), { recursive: true });
++fs.writeFileSync(path.join(headrefs, "HEAD"), "x");
++fs.mkdirSync(path.join(headrefs, "refs"), { recursive: true });
++
++const headdir = path.join(look, "headdir");
++fs.mkdirSync(path.join(headdir, "x"), { recursive: true });
++fs.mkdirSync(path.join(headdir, "HEAD"), { recursive: true }); // HEAD as a folder, not a file
++fs.mkdirSync(path.join(headdir, "objects"), { recursive: true });
++fs.mkdirSync(path.join(headdir, "refs"), { recursive: true });
++
+ let fails = 0;
+ const check = (n, ok, extra = "") => { console.log(ok ? "PASS" : "FAIL", n, ok ? "" : extra); if (!ok) fails++; };
+ 
+@@ -72,6 +143,20 @@ async function wrongVerdicts(h, want, cases, ui = null) {
+ 	return bad;
+ }
+ 
++/** Runs every [cwd, command, toolName?] case interactively with a fresh UI per case that always
++ *  picks `pick`, and returns the cases whose verdict was not `want` or whose dialog count was
++ *  not exactly one. */
++async function wrongAsks(h, want, cases, pick) {
++	const bad = [];
++	for (const [cwd, command, toolName = "bash"] of cases) {
++		const dialogs = [];
++		const ui = { select: async (m, o) => { dialogs.push({ m, o }); return pick; }, setStatus() {}, notify() {}, theme: { fg: (_c, t) => t } };
++		const got = await verdict(h, cwd, command, toolName, ui);
++		if (got !== want || dialogs.length !== 1) bad.push({ cwd, command, toolName, want, got, dialogs: dialogs.length });
++	}
++	return bad;
++}
++
+ // ---- R-1490: the exemption itself (headless ALLOW, interactive ALLOW with zero dialogs)
+ {
+ 	const h = register({});
+@@ -197,6 +282,68 @@ async function wrongVerdicts(h, want, cases, ui = null) {
+ 	check("configured deny and protected patterns and named policy files still stop an exempt-shaped rm", bad.length === 0, JSON.stringify(bad));
+ }
+ 
++// ---- R-2240: a target, or an existing folder on the way to it, with a bare repository's shape
++{
++	const h = register({});
++	const cases = ["vault", "vault/objects", "vault/refs/heads", "repos/mirror.git/objects"].map((t) => [work, `rm -rf ${t}`]);
++	const headlessBad = await wrongVerdicts(h, "BLOCK", cases);
++	const interactiveBad = await wrongAsks(h, "BLOCK", cases, "Block");
++	// req: R-2240
++	check("rm of a bare repository or of a path inside one still asks",
++		headlessBad.length === 0 && interactiveBad.length === 0, JSON.stringify({ headlessBad, interactiveBad }));
++}
++
++// ---- R-2241: the working directory, or a folder above it, with a bare repository's shape and
++// no `.git` entry from the working directory up to and including that folder
++{
++	const h = register({});
++	const cases = [
++		[projGit, "rm -rf objects"], [projGit, "rm -rf refs"],
++		[path.join(projGit, "refs"), "rm -rf heads"],
++		[path.join(projGit, "refs", "heads"), "rm -rf topic"],
++		[path.join(projGit, "worktrees"), "rm -rf wt"],
++	];
++	const headlessBad = await wrongVerdicts(h, "BLOCK", cases);
++	const interactiveBad = await wrongAsks(h, "BLOCK", cases, "Block");
++	// req: R-2241
++	check("rm in a bare repository's folder or a folder inside it still asks",
++		headlessBad.length === 0 && interactiveBad.length === 0, JSON.stringify({ headlessBad, interactiveBad }));
++}
++
++// ---- R-2242: a worktree git added inside a bare repository's folder keeps the exemption
++{
++	const h = register({});
++	const dialogs = [];
++	const ui = { select: async (m, o) => { dialogs.push({ m, o }); return "Allow once"; }, setStatus() {}, notify() {}, theme: { fg: (_c, t) => t } };
++	const cases = [
++		[wt, "rm -rf build"], [path.join(wt, "src"), "rm -rf gen"], [both, "rm -rf build"],
++	];
++	const headlessBad = await wrongVerdicts(h, "ALLOW", cases);
++	const interactiveBad = await wrongVerdicts(h, "ALLOW", cases, ui);
++	// req: R-2242
++	check("rm in a worktree that git added inside a bare repository's folder still runs unasked",
++		headlessBad.length === 0 && interactiveBad.length === 0 && dialogs.length === 0,
++		JSON.stringify({ headlessBad, interactiveBad, dialogShown: dialogs.length }));
++}
++
++// ---- R-2243: a target or the working directory with only part of the bare-repository shape
++{
++	const h = register({});
++	const dialogs = [];
++	const ui = { select: async (m, o) => { dialogs.push({ m, o }); return "Allow once"; }, setStatus() {}, notify() {}, theme: { fg: (_c, t) => t } };
++	const names = ["onlyhead", "objrefs", "headobj", "headrefs", "headdir"];
++	const cases = [
++		...names.map((n) => [look, `rm -rf ${n}`]),
++		...names.map((n) => [path.join(look, n), "rm -rf x"]),
++	];
++	const headlessBad = await wrongVerdicts(h, "ALLOW", cases);
++	const interactiveBad = await wrongVerdicts(h, "ALLOW", cases, ui);
++	// req: R-2243
++	check("rm of or in a folder holding only part of a bare repository's shape still runs unasked",
++		headlessBad.length === 0 && interactiveBad.length === 0 && dialogs.length === 0,
++		JSON.stringify({ headlessBad, interactiveBad, dialogShown: dialogs.length }));
++}
++
+ fs.rmSync(HOME, { recursive: true, force: true });
+ fs.rmSync(CWD, { recursive: true, force: true });
+ fs.rmSync(OUTSIDE, { recursive: true, force: true });

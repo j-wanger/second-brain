@@ -1,0 +1,150 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 0b05a1f2..89f32ac4 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -708,7 +708,7 @@ Also applies: R-705, R-708, R-717, R-969, R-992, R-1008
+ | R-2588 | WHEN CI applies to a land and the newest run of every workflow for the source tip, by run number, has completed with success, nana-land shall run the suite and, on landing, print one `ci:` line per workflow naming its run id, attempt and event. | implemented | `packages/nana-pack/tests/land.test.mjs::R-2588: the newest run of each workflow at its latest attempt decides, and the land names it` |
+ | R-2589 | IF nana-land cannot read the origin remote, or CI applies and gh cannot start, exits non-zero, times out, or prints anything other than a workflow-run list, THEN nana-land shall refuse before running the suite, naming the cause. | implemented | `packages/nana-pack/tests/land.test.mjs::R-2589: a CI read that cannot complete refuses before the suite and names the cause` |
+ | R-2590 | IF the main checkout has no origin remote, an origin that is not a github.com repository URL, or a source tip that tracks no `.yml` or `.yaml` file in `.github/workflows`, THEN nana-land shall skip the CI read without calling gh and print one land note naming why. | implemented | `packages/nana-pack/tests/land.test.mjs::R-2590: a repository or tip without GitHub CI skips the CI read and notes why` |
+-| R-2591 | WHEN CI applies to a land, nana-land shall ask gh, from the main checkout, for github.com's one page of workflow runs of origin's owner and repository whose head SHA is the source tip's full SHA. | implemented | `packages/nana-pack/tests/land.test.mjs::R-2591: the CI read asks github.com for the full tip SHA in origin's repository` |
++| R-2591 | WHEN CI applies to a land, nana-land shall ask gh, from the main checkout and with gh's colour output forced off, for github.com's one page of workflow runs of origin's owner and repository whose head SHA is the source tip's full SHA. | implemented | `packages/nana-pack/tests/land.test.mjs::R-2591: the CI read asks github.com for the full tip SHA in origin's repository` |
+ | R-2592 | The pack README's land paragraph and the shared working pattern's Land checklist shall each state that nana-land refuses a land until the newest CI run of each workflow for the tip has passed, where origin is on github.com and the tip tracks a workflow. | implemented | `packages/nana-pack/tests/land.test.mjs::R-2592: the pack README and the shared Land checklist say a land waits for the tip's CI` |
+ 
+ # CAP-03 · Control trust and tool actions
+diff --git a/docs/code-map.md b/docs/code-map.md
+index b6b17d2e..7e68c0fc 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -1457,7 +1457,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ ### `packages/nana-pack/lib/land-ci.mjs`
+ 
+ - **purpose** — Decide whether GitHub CI applies to a land and judge one workflow-runs response.
+-- **inputs** — Remote names and URL, tip workflow paths, a workflow-runs JSON string, and the source tip.
++- **inputs** — Remote names and URL, tip workflow paths, a workflow-runs JSON string, the source tip, and its parsed GitHub repository.
+ - **outputs** — A GitHub repository or skip note, and CI success lines or a refusal reason.
+ - **effects** — none
+ - **errors** — Malformed workflow-run data is returned as a named refusal reason.
+diff --git a/packages/nana-pack/bin/nana-land.mjs b/packages/nana-pack/bin/nana-land.mjs
+index 391c4ae0..0c022b6a 100755
+--- a/packages/nana-pack/bin/nana-land.mjs
++++ b/packages/nana-pack/bin/nana-land.mjs
+@@ -20,6 +20,12 @@ import { CHILD_OUTPUT_MAX_BYTES, CI_HOST, CI_READ_TIMEOUT_MS, CI_REMOTE, CI_RUNS
+ 
+ const gitDefault = (cwd, args) => spawnSync("git", args, { cwd, encoding: "utf8", maxBuffer: CHILD_OUTPUT_MAX_BYTES });
+ const commandDefault = (command, cwd, { env = process.env } = {}) => spawnSync(command, { cwd, env, shell: true, encoding: "utf8", maxBuffer: CHILD_OUTPUT_MAX_BYTES });
++const ghEnvironment = (environment) => {
++	const env = {};
++	for (const [key, value] of Object.entries(environment)) if (key.toUpperCase() !== "GH_FORCE_TTY") env[key] = value;
++	env.CLICOLOR_FORCE = "0";
++	return env;
++};
+ /** Build the default gh runner with bounded time and output. */
+ export function ghDefault({ timeoutMs = CI_READ_TIMEOUT_MS, maxBuffer = CHILD_OUTPUT_MAX_BYTES } = {}) {
+ 	return (cwd, args, { env = process.env } = {}) => ({ ...spawnSync("gh", args, { cwd, env, stdio: ["ignore", "pipe", "pipe"], encoding: "utf8", timeout: timeoutMs, maxBuffer }), nanaTimeoutMs: timeoutMs });
+@@ -141,7 +147,8 @@ export function runLand({ tree, main, suite, reviewed = [], home = os.homedir(),
+ 		else {
+ 			const apiPath = CI_RUNS_PATH.replace("<owner>", scope.repository.owner).replace("<repo>", scope.repository.repo);
+ 			const args = ["api", "--hostname", CI_HOST, `${apiPath}?head_sha=${tip}&per_page=${CI_RUNS_PAGE_SIZE}`];
+-			const response = runGh(main, args, { env: process.env });
++			const env = ghEnvironment(process.env);
++			const response = runGh(main, args, { env });
+ 			const firstErrorLine = String(response?.stderr ?? "").split(/\r?\n/)[0].trim();
+ 			if (response?.error?.code === "ETIMEDOUT" || response?.signal && response?.status === null) throw new Error(`CI read timed out after ${response?.nanaTimeoutMs ?? CI_READ_TIMEOUT_MS} ms${firstErrorLine ? `: ${firstErrorLine}` : ""}`);
+ 			if (response?.error) {
+@@ -149,7 +156,7 @@ export function runLand({ tree, main, suite, reviewed = [], home = os.homedir(),
+ 				throw new Error(`gh could not start: ${response.error.message}`);
+ 			}
+ 			if (response?.status !== 0) throw new Error(`gh CI read failed (exit ${response?.status ?? response?.signal ?? "unknown"})${firstErrorLine ? `: ${firstErrorLine}` : ""}`);
+-			const verdict = judgeRuns(response.stdout, tip);
++			const verdict = judgeRuns(response.stdout, tip, scope.repository);
+ 			if (!verdict.ok) throw new Error(verdict.message);
+ 			ciLines = verdict.lines;
+ 		}
+diff --git a/packages/nana-pack/lib/land-ci.mjs b/packages/nana-pack/lib/land-ci.mjs
+index bf913955..f18dd362 100644
+--- a/packages/nana-pack/lib/land-ci.mjs
++++ b/packages/nana-pack/lib/land-ci.mjs
+@@ -1,7 +1,7 @@
+ /**
+  * @module packages/nana-pack/lib/land-ci.mjs
+  * @purpose Decide whether GitHub CI applies to a land and judge one workflow-runs response.
+- * @inputs Remote names and URL, tip workflow paths, a workflow-runs JSON string, and the source tip.
++ * @inputs Remote names and URL, tip workflow paths, a workflow-runs JSON string, the source tip, and its parsed GitHub repository.
+  * @outputs A GitHub repository or skip note, and CI success lines or a refusal reason.
+  * @effects none
+  * @errors Malformed workflow-run data is returned as a named refusal reason.
+@@ -50,15 +50,16 @@ const isRun = (run) => run !== null && typeof run === "object" && !Array.isArray
+ 	&& typeof run.event === "string" && run.event.length > 0 && typeof run.status === "string" && run.status.length > 0
+ 	&& (run.conclusion === null || typeof run.conclusion === "string");
+ const stateOf = (run) => run.status !== CI_DONE_STATUS ? run.status : String(run.conclusion);
+-const remedyOf = (run) => {
++const remedyOf = (run, repository) => {
+ 	if (run.status !== CI_DONE_STATUS) return "wait for the run to finish";
+-	if (run.conclusion === "cancelled") return `run gh run rerun ${run.id}`;
+-	if (run.conclusion === "failure" || run.conclusion === "timed_out") return `run gh run rerun ${run.id} --failed, or fix the failure`;
++	const rerun = `gh run rerun ${run.id} --repo ${repository.owner}/${repository.repo}`;
++	if (run.conclusion === "cancelled") return `run ${rerun}`;
++	if (run.conclusion === "failure" || run.conclusion === "timed_out") return `run ${rerun} --failed, or fix the failure`;
+ 	return "fix the workflow result, then run it again";
+ };
+ 
+ /** Judge each workflow's highest-numbered run, independent of API list order or workflow name. */
+-export function judgeRuns(stdout, tip) {
++export function judgeRuns(stdout, tip, repository) {
+ 	let body;
+ 	try { body = JSON.parse(String(stdout ?? "")); }
+ 	catch { return { ok: false, message: "CI response is not a workflow-run list" }; }
+@@ -72,7 +73,7 @@ export function judgeRuns(stdout, tip) {
+ 	}
+ 	const bad = [...newest.values()].filter((run) => run.status !== CI_DONE_STATUS || run.conclusion !== CI_PASS_CONCLUSION);
+ 	if (bad.length) {
+-		const details = bad.map((run) => `${run.name} run ${run.id} attempt ${run.run_attempt} is ${stateOf(run)}; ${remedyOf(run)}`);
++		const details = bad.map((run) => `${run.name} run ${run.id} attempt ${run.run_attempt} is ${stateOf(run)}; ${remedyOf(run, repository)}`);
+ 		return { ok: false, message: `CI at ${String(tip).slice(0, TIP_DIGITS)}: ${details.join("; ")}` };
+ 	}
+ 	return { ok: true, lines: [...newest.values()].map((run) => `ci: ${run.name} run ${run.id} attempt ${run.run_attempt} (${run.event}) success at ${String(tip).slice(0, TIP_DIGITS)}`) };
+diff --git a/packages/nana-pack/tests/land.test.mjs b/packages/nana-pack/tests/land.test.mjs
+index b883afc3..40f7c0ef 100644
+--- a/packages/nana-pack/tests/land.test.mjs
++++ b/packages/nana-pack/tests/land.test.mjs
+@@ -582,6 +582,8 @@ check("R-2586: a tip whose newest CI run of a workflow concluded other than succ
+ 	for (const [index, conclusion] of ["failure", "cancelled", "timed_out", "action_required", "neutral", "skipped", "stale", "startup_failure", null].entries()) {
+ 		const run = workflowRun({ id: 200 + index, run_attempt: 2, conclusion });
+ 		const out = assertCiRefused(fixture, [run], new RegExp(`ci run ${run.id} attempt 2.*${conclusion === null ? "null" : conclusion}`, "i")); assert.match(out.text, /ci/i);
++		if (conclusion === "cancelled") assert.match(out.text, new RegExp(`gh run rerun ${run.id} --repo example/fixture`));
++		if (conclusion === "failure") assert.match(out.text, new RegExp(`gh run rerun ${run.id} --repo example/fixture --failed`));
+ 	}
+ 	assertCiRefused(fixture, [workflowRun({ id: 210, run_number: 10 }), workflowRun({ id: 211, run_number: 11, conclusion: "failure" })], /ci run 211 attempt 1.*failure/i);
+ 	assertCiRefused(fixture, [workflowRun({ workflow_id: 1, name: "one", id: 220, run_number: 40 }), workflowRun({ workflow_id: 2, name: "two", id: 221, run_number: 3, conclusion: "failure" })], /two run 221 attempt 1.*failure/i);
+@@ -673,22 +675,26 @@ check("R-2590: a repository or tip without GitHub CI skips the CI read and notes
+ // req: R-2591
+ check("R-2591: the CI read asks github.com for the full tip SHA in origin's repository", () => {
+ 	const origins = ["https://github.com/example/fixture.git", "https://github.com/example/fixture", "git@github.com:example/fixture.git", "ssh://git@github.com/example/fixture.git"];
+-	const oldHost = process.env.GH_HOST, oldRepo = process.env.GH_REPO;
++	const oldHost = process.env.GH_HOST, oldRepo = process.env.GH_REPO, oldColor = process.env.CLICOLOR_FORCE, oldForceTty = process.env.GH_FORCE_TTY;
+ 	try {
+-		process.env.GH_HOST = "example.invalid"; process.env.GH_REPO = "wrong/other";
++		process.env.GH_HOST = "example.invalid"; process.env.GH_REPO = "wrong/other"; process.env.CLICOLOR_FORCE = "1"; process.env.GH_FORCE_TTY = "1";
+ 		for (const [index, origin] of origins.entries()) {
+ 			const fixture = ciFixture(`request-${index}`, { origin }); const calls = []; const out = executeCi(fixture, [workflowRun()], { runGh: (cwd, args, options) => { calls.push({ cwd, args, options }); return { status: 0, stdout: runList([workflowRun()]), stderr: "" }; } });
+ 			assert.equal(out.code, 0, out.text); assert.equal(calls.length, 1); assert.equal(calls[0].cwd, path.resolve(fixture.main));
+-			assert.deepEqual(calls[0].args, ["api", "--hostname", landConfig.CI_HOST, `repos/example/fixture/actions/runs?head_sha=${fixture.tip}&per_page=${landConfig.CI_RUNS_PAGE_SIZE}`]); assert.equal(calls[0].options.env, process.env);
++			assert.deepEqual(calls[0].args, ["api", "--hostname", landConfig.CI_HOST, `repos/example/fixture/actions/runs?head_sha=${fixture.tip}&per_page=${landConfig.CI_RUNS_PAGE_SIZE}`]);
++			const expectedEnv = { ...process.env, CLICOLOR_FORCE: "0" }; for (const key of Object.keys(expectedEnv)) if (key.toUpperCase() === "GH_FORCE_TTY") delete expectedEnv[key];
++			assert.deepEqual(calls[0].options.env, expectedEnv); assert.notEqual(calls[0].options.env, process.env);
+ 		}
+ 	} finally {
+ 		if (oldHost === undefined) delete process.env.GH_HOST; else process.env.GH_HOST = oldHost;
+ 		if (oldRepo === undefined) delete process.env.GH_REPO; else process.env.GH_REPO = oldRepo;
++		if (oldColor === undefined) delete process.env.CLICOLOR_FORCE; else process.env.CLICOLOR_FORCE = oldColor;
++		if (oldForceTty === undefined) delete process.env.GH_FORCE_TTY; else process.env.GH_FORCE_TTY = oldForceTty;
+ 	}
+ 	if (process.platform !== "win32") {
+ 		const fixture = ciFixture("fake-gh-child"); ensureCiReview(fixture); const fakeBin = path.join(fixture.root, "fake-bin"); mkdirSync(fakeBin); const record = path.join(fixture.root, "gh-record.txt"); const fake = path.join(fakeBin, "gh");
+-		writeFileSync(fake, `#!/bin/sh\nprintf '%s\\n' "$PWD" "$@" > ${JSON.stringify(record)}\nprintf '%s\\n' '${runList([workflowRun()])}'\n`); chmodSync(fake, 0o755);
+-		const gitPath = execFileSync("which", ["git"], { encoding: "utf8" }).trim(); const env = { ...process.env, HOME: fixture.home, USERPROFILE: fixture.home, PATH: `${fakeBin}${path.delimiter}${path.dirname(gitPath)}`, HTTPS_PROXY: "http://127.0.0.1:9" };
++		writeFileSync(fake, `#!/bin/sh\nprintf '%s\\n' "$PWD" "$@" > ${JSON.stringify(record)}\nif { [ -n "$CLICOLOR_FORCE" ] && [ "$CLICOLOR_FORCE" != "0" ]; } || [ -n "$GH_FORCE_TTY" ]; then\n\tprintf '\\033[32m%s\\033[0m\\n' '${runList([workflowRun()])}'\nelse\n\tprintf '%s\\n' '${runList([workflowRun()])}'\nfi\n`); chmodSync(fake, 0o755);
++		const gitPath = execFileSync("which", ["git"], { encoding: "utf8" }).trim(); const env = { ...process.env, HOME: fixture.home, USERPROFILE: fixture.home, PATH: `${fakeBin}${path.delimiter}${path.dirname(gitPath)}`, HTTPS_PROXY: "http://127.0.0.1:9", CLICOLOR_FORCE: "1", GH_FORCE_TTY: "1" };
+ 		const suite = `${JSON.stringify(process.execPath)} -e ${JSON.stringify("process.exit(0)")}`;
+ 		const child = spawnSync(process.execPath, [fileURLToPath(new URL("../bin/nana-land.mjs", import.meta.url)), "merge", "--tree", fixture.feature, "--main", fixture.main, "--suite", suite, "--reviewed", fixture.reviewed[0]], { cwd: fixture.feature, env, encoding: "utf8", timeout: 30000 });
+ 		assert.equal(child.status, 0, `${child.stdout}\n${child.stderr}`); const lines = readFileSync(record, "utf8").trim().split("\n"); assert.equal(realpathSync(lines[0]), realpathSync(fixture.main)); assert.deepEqual(lines.slice(1), ["api", "--hostname", landConfig.CI_HOST, `repos/example/fixture/actions/runs?head_sha=${fixture.tip}&per_page=${landConfig.CI_RUNS_PAGE_SIZE}`]);

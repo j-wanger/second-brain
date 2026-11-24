@@ -1,0 +1,49 @@
+7dff2bf1bf01d5b1e43fba09a5854f42d01c3b20
+Mon Oct 19 10:48:30 2026 -0400
+win-gate-tmp: R-1430's Windows half asserts both tmp forms; README TMP wording
+
+Opus SHOULD 1: on CI's layout (lane/temp on C:, the suite running from D:)
+the Windows half only asserted r1430Literal, which the gate judges through
+resolveToolPath's single-argument path.resolve("/tmp/...") — that borrows
+the drive from process.cwd() (D:), landing on the same drive main's own
+naive "/tmp" entry resolves to, so a full revert to main's pre-lane
+realOut (path.resolve(cwd, target), no resolveToolPath) instead borrows
+the drive from ctx.cwd (C:), and the literal alone would then pass on
+both main's code and the lane's code — proving nothing. r1430Joined
+(computed independently of any gate code, via path.resolve("/tmp") with
+no base argument) always lands on the same drive as main's naive "/tmp"
+entry, so asserting it too makes the check mutation-sensitive again.
+Added it to the win32 branch's check, keeping the title and the
+`// req: R-1430` marker directly above `check(`.
+
+Verified on macOS, since the generic path module here is POSIX and
+cannot reproduce drive letters on its own:
+- Pure path.win32 logic, process.cwd() spoofed to the CI log's D:-drive
+  cwd: against the lane's allowed roots (lane + os.tmpdir(), both on C:),
+  r1430Joined ("D:\tmp\...") is not contained -> refused. Against main's
+  naive allowed roots (same two plus path.resolve("/tmp") resolved the
+  same single-argument way -> also D:\tmp), it is contained -> allowed.
+  This replicates nana-gate.ts's own within() (not exported, 3 lines,
+  copied verbatim for the probe) rather than re-deriving its logic.
+- Complementary check with the real gate functions, forced
+  process.platform = "win32" (restored after), real macOS fixtures: on
+  the lane's code both r1430Joined and r1430Literal are blocked (the
+  check would PASS); with the gate's tempRoots line temporarily inverted
+  to seat-mutate.mjs's M5 form (kept /tmp on win32), neither is blocked
+  (RED). git diff on nana-gate.ts after restoring is empty.
+- On the real Windows runner this prints as the same console line the
+  file already uses: `PASS /tmp is a temporary root on macOS and Linux
+  and not on Windows` in the Windows leg's lane-write-guard output; a
+  regression in the /tmp-on-win32 exclusion would flip that line to FAIL.
+
+Opus NOTE 4 / Fable SHOULD-2: packages/nana-pack/README.md's TMP sentence
+said TMP "is never read when it differs from TEMP", true only when both
+are set — os.tmpdir() reads TMP when TEMP is unset. Reworded to say both
+halves. npm run readme:check: 687 claims, 0 problems.
+
+lane-write-guard.test.mjs unaffected otherwise: 13 PASS, 0 FAIL, 1
+pre-existing pair-level SKIP, exit 0. map:check and requirements-trace.mjs
+clean (289 modules / 0 problems; 1,230 rows, 0 ears off-form).
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+

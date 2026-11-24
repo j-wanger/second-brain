@@ -1,0 +1,41 @@
+d50de2fa5139d40522d734820de86a194a0ebced
+Mon Oct 19 10:52:52 2026 -0400
+parallel-runner: wire the test runner's --jobs=N pool into scripts/test.mjs and test-locked.mjs
+
+scripts/test.mjs: parse and validate --jobs=N (refused before anything is collected or
+spawned); jobs=1 keeps today's serial loop and output unchanged; jobs>1 runs a pool of N
+workers over every file off the declared run-alone list, in collection order, a freed slot
+taking the next file at once and never in batches, each file's output buffered and written
+as one block when it ends; a declared run-alone file runs by itself once the pool drains.
+active and activeFileTmp become Sets so cleanup() can kill every running tree and remove
+every running temp root on a signal. The self-test pipe holder is reaped only after the
+fixture that spawns it ends (fx.holdsPipe), fixing the race must-meet.md's item 3 found:
+a sibling fixture ending first in a pool used to reap it before its own drain, losing the
+"stdio still open" note in most runs. WARN lines, the failed list and the self-test verdict
+are replayed in collection order once every file is done, regardless of completion order.
+
+scripts/test-locked.mjs: an unfiltered run now passes `--jobs=` with NANA_SUITE_JOBS when
+set and not empty, else the declared suite job count; a filtered run and the command
+override are unchanged (R-627 still holds).
+
+Flip R-1470 to R-1477 to implemented with their test titles. README's Tests section gets
+one paragraph on --jobs=N, the config path, test:locked's default and NANA_SUITE_JOBS=1.
+Regenerate docs/code-map.md.
+
+Two fixes to tests written in the prior commit, found while wiring: (1) the repo's
+requirements-trace rail requires a `check(` call's title on the SAME line as the marker it
+follows, not one line below — six calls in test-runner-parallel.test.mjs and one in
+test-locked.test.mjs were reformatted, no assertion changed. (2) R-1472's fixtures recorded
+no timing, so "no interleaving" passed vacuously against a runner that silently ignored
+--jobs and ran serially; both fixture pairs now also record {start, end} and the check
+requires real overlap. (3) R-1473's four pool/alone fixtures all slept the same duration,
+so a wrong pool that only waits for A free slot (not the whole pool) could not be told apart
+from the correct one; durations are now staggered (600/2000/2000 for the pool, 500 for the
+alone file) and mkRootWithAloneOverride copies the real config from the repo rather than
+from the root's own copy, since a root built against today's unwired runner has none yet.
+
+Seat evidence for the report: W1 to W14 each re-broke and re-fixed by hand against this
+tip, turning the row(s) the brief names red each time; see the build report.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+

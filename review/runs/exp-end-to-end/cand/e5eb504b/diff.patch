@@ -1,0 +1,761 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 665fd058..6f7a7514 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -328,7 +328,7 @@ Parked: A-089 · since 2026-10-31: memory lanes will add readers; this lane reco
+ | ID | Requirement | Status | Evidence |
+ |---|---|---|---|
+ | R-3210 | WHEN claude-review starts its reviewer, it shall isolate user settings and MCP while passing effort from the exact model settings key, else top-level effort, else no effort flag. | implemented | `packages/nana-pack/tests/context-anatomy.test.mjs::R-3210: reviewer isolation and configured effort preserve exact argv order` |
+-| R-3211 | WHEN claude-review starts its reviewer, it shall carry only the shared allowlists plus sealed reviewer env in an external settings file, name claude-review in its carry line, and remove the file on normal exit, ledger failure and SIGTERM. | implemented | `packages/nana-pack/tests/context-anatomy.test.mjs::R-3211: reviewer carries only allowed settings and cleans normal failure and signal exits` |
++| R-3211 | WHEN either Claude Code launcher builds flag settings, it shall preserve settings-only Bedrock and Vertex credentials, endpoints and auth helpers through the shared allowlists without logging their values; claude-review adds sealed reviewer env, names itself in its carry line, and removes its external file on normal exit, ledger failure and SIGTERM. | implemented | `packages/nana-pack/tests/context-anatomy.test.mjs::R-3211: reviewer carries only allowed settings and cleans normal failure and signal exits`, `packages/nana-pack/tests/context-anatomy.test.mjs::R-3211: cloud carry preserves settings-only logins without exposing values` |
+ | R-3212 | WHEN feature known bugs exceed the digest budget, both builder runtimes shall deliver the unchanged header even when it alone exceeds the budget, then budget the text after it for brief-matched whole lines and last fitting whole lines in file order, with an accurate omitted-lines duty to read the whole file. | implemented | `packages/nana-pack/tests/context-anatomy.test.mjs::R-3212: over-cap builder context keeps header brief matches and maximal whole tail in both runtimes` |
+ | R-3213 | WHEN feature known bugs fit the digest budget, both builder runtimes shall deliver them unchanged, with pi appending the original file path. | implemented | `packages/nana-pack/tests/context-anatomy.test.mjs::R-3213: exactly-at-cap non-ASCII builder files pass unchanged at the original pi path` |
+ | R-3214 | WHEN movement features have known bugs, or otherwise the review brief names a feature with known bugs, both reviewers shall deliver the same configured context section with pass-on shares of the digest budget, counting only text after each unchanged header. | implemented | `packages/nana-pack/tests/context-anatomy.test.mjs::R-3214: both reviewers share known bugs with a lead fallback ordered shares and no empty heading` |
+diff --git a/docs/code-map.md b/docs/code-map.md
+index db6f911a..c72187f8 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -2985,12 +2985,12 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ 
+ - **purpose** — Pin role-shaped context delivery and its private load baseline.
+ - **inputs** — Temporary homes, linked repositories, fake children and delivery modules.
+-- **outputs** — Ten bounded, awaited requirement checks.
++- **outputs** — Eleven bounded, awaited requirement checks.
+ - **effects** — disk (OS temporary fixtures), process (git, launchers and hooks)
+ - **errors** — Failed assertions set a nonzero exit status.
+ - **callers** — —
+ - **callees** — `packages/nana-pack/bin/claude-review.mjs`, `packages/nana-pack/bin/pi-worker.mjs`, `packages/nana-pack/bin/worker-config.mjs`, `packages/nana-pack/lib/context-load-log.mjs`, `packages/nana-pack/lib/known-bug-digest-config.mjs`, `packages/nana-pack/lib/known-bug-digest.mjs`, `packages/nana-pack/lib/real-path.mjs`, `packages/nana-pack/tests/fake-pi.mjs`, `packages/nana-pack/tests/tmp-dir.mjs`, `packages/nana-setup/claude/hooks/nana-shared-memory.mjs`, `packages/nana-setup/lib/shared-memory-config.mjs`
+-- **unresolved launches** — line 61: spawnSync; binding line 78; binding line 94; binding line 116; binding line 132; binding line 143; binding line 144; binding line 170; binding line 171; binding line 182; binding line 185; binding line 195; binding line 204; binding line 214; binding line 221; binding line 222; binding line 226 · line 242: spawnSync; binding line 232; binding line 234; binding line 245
++- **unresolved launches** — line 61: spawnSync; binding line 78; binding line 94; binding line 116; binding line 132; binding line 155; binding line 170; binding line 171; binding line 197; binding line 198; binding line 209; binding line 212; binding line 222; binding line 231; binding line 241; binding line 248; binding line 249; binding line 253 · line 269: spawnSync; binding line 259; binding line 261; binding line 272
+ 
+ ### `packages/nana-pack/tests/display-surfaces.test.mjs`
+ 
+@@ -5016,8 +5016,8 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **errors** — a failed check prints FAIL with the observed value and the run exits 1; this file is SKIPped on every leg but the Windows one (scripts/test.mjs SKIPS)
+ - **callers** — `scripts/test.mjs`
+ - **callees** — `packages/nana-pack/lib/suite-records-config.mjs`, `packages/nana-setup/lib/paths.mjs`, `packages/nana-setup/lib/settings.mjs`, `packages/nana-setup/tests/stub-pi.mjs`
+-- **unresolved launches** — line 105: spawnSync · line 276: spawnSync
+-- **repo-code launches** — line 130: spawnSync; binding line 141; binding line 148; binding line 155; binding line 179; binding line 185; binding line 189; binding line 195; binding line 223; binding line 232; binding line 241; binding line 267; binding line 268 · line 221: spawnSync
++- **unresolved launches** — line 106: spawnSync · line 277: spawnSync
++- **repo-code launches** — line 131: spawnSync; binding line 142; binding line 149; binding line 156; binding line 180; binding line 186; binding line 190; binding line 196; binding line 224; binding line 233; binding line 242; binding line 268; binding line 269 · line 222: spawnSync
+ 
+ ### `packages/nana-setup/tests/install-check.test.mjs`
+ 
+diff --git a/docs/reviews/context-anatomy-2026-10-31/build-5-report.md b/docs/reviews/context-anatomy-2026-10-31/build-5-report.md
+new file mode 100644
+index 00000000..21f9848a
+--- /dev/null
++++ b/docs/reviews/context-anatomy-2026-10-31/build-5-report.md
+@@ -0,0 +1,66 @@
++# Build 5 technical record
++
++Feature: FEAT-041 · Shape each agent's context by role
++
++## Closures
++
++- Restored settings-only cloud credentials, endpoints and authentication helpers for both Claude Code roles. The new launcher test and four code-breaking pairs pin carry and value-free diagnostics.
++- Closed the Windows home escape in the TTY hook fixture. Audited hook and launcher fixtures and supplied both home variables and explicit temporary agent directories where missing.
++
++## Files and rows
++
++- `REQUIREMENTS.md`: expanded existing R-3211 before writing its new tagged test. No new ID, tree movement, share or artifact was introduced. R-2655 still describes the builder's allowlisted carry; its existing exact-oracle test changed with the allowlist.
++- `packages/nana-pack/bin/worker-config.mjs`: added ten missing env names and two missing helper keys. AWS_PROFILE, ANTHROPIC_VERTEX_PROJECT_ID, CLOUD_ML_REGION and awsCredentialExport were already sealed and remain present. All sixteen requested names were verified against installed Claude Code 2.1.310; none was dropped as unread. `cloud-carry-provenance.log` records the binary hash and embedded reader excerpts, not user settings.
++- `packages/nana-pack/tests/context-anatomy.test.mjs`: added only `R-3211: cloud carry preserves settings-only logins without exposing values`. Four temporary fixtures exercise reviewer/builder × Bedrock/Vertex. They remove inherited carry env, compare every settings value and helper, reject hooks/permissions and inspect stdout, stderr and the load log for synthetic private values. The existing awaited per-case timeout harness bounds the new test.
++- `packages/nana-pack/README.md`: documents five helper keys and the expanded cloud carry. `docs/code-map.md` was regenerated; outline generation made no diff.
++- `docs/reviews/context-anatomy-2026-10-31/pairs.mjs`: adds four temporary-code mutations, with no suite import or execution of this seat runner.
++
++## Home audit and existing test edits
++
++The audit searched every test source for the shared-memory hook and all three launcher names, then inspected child environment construction. The following existing fixture edits are the brief's requested isolation repair, not assertion changes:
++
++- `packages/nana-setup/tests/shared-memory-input.test.mjs`: added USERPROFILE and an explicit temporary PI_CODING_AGENT_DIR to the explicit TTY child environment.
++- `packages/nana-setup/tests/shared-memory-hook.test.mjs`: added an explicit temporary agent directory to its shared helper and both direct child spawns.
++- `packages/nana-setup/tests/shared-memory-budget.test.mjs`: added an explicit temporary agent directory.
++- `packages/nana-setup/tests/hooks-win32-exec.test.mjs`: overrides inherited PI_CODING_AGENT_DIR with its temporary home's agent directory.
++- `packages/nana-setup/tests/install.test.mjs`: both SessionStart shell spawns now set USERPROFILE and an explicit temporary agent directory.
++- `packages/nana-pack/tests/worker-lane.test.mjs`: both worker environment constructors now set USERPROFILE as well as HOME and the existing temporary agent directory.
++- `packages/nana-pack/tests/brief-check.test.mjs`: added USERPROFILE beside HOME and the existing temporary agent directory.
++- `packages/nana-pack/tests/handoff-writer-role.test.mjs`: reviewer child now overrides inherited PI_CODING_AGENT_DIR with its temporary agent directory.
++- `packages/nana-pack/tests/roster-notice.test.mjs`: both explicit hook child environments now set USERPROFILE. The deliberately relative agent-directory case stays relative under a temporary cwd.
++- `packages/nana-pack/tests/watchdog-cpu.test.mjs`: non-lane worker children now explicitly set both home variables and a temporary agent directory instead of inheriting the caller's home.
++
++The already-isolated context-anatomy, claude-review, build-records, build-report, review-standard, review-ledger, linked-launch, immutable-review, path-spelling, lane-class, watchdog-exit and win32-launch fixtures needed no change. hooks-closed-output already sets all three variables. review-test-waits runs the isolated immutable-review fixture; it does not directly launch a role child. install-check's environment intentionally tests an unset agent override while explicitly setting both temporary home variables. Other search hits name files, render fake shims, inspect source, or exercise setup commands rather than launch these role children or the shared-memory hook.
++
++Only existing assertions made false by the new carry were edited: `packages/nana-pack/tests/worker-claude.test.mjs`, R-2655's exact top-level inventory and carry diagnostic now include awsAuthRefresh; its seal test includes the expanded key and env lists. No other existing assertion changed. No test was removed. The context test header now counts eleven cases.
++
++## Wrong-code proof
++
++- `cloud-wrong-first.log`: the new test ran before implementation, exit 1 on the missing bearer-token carry seal.
++- `pairs-build-5.log`: 38 pairs; 0 failed pairs. Each mutation runs against an OS-temp copy, exits 1, then passes unchanged after restoring code, exit 0.
++- New pairs drop cloud credentials, drop cloud endpoints, drop cloud authentication helpers, and print private settings through the carry diagnostic. The last pair proves the value-leak assertion fails when code leaks; assertions are never inverted.
++- Existing 34 pairs remain green. No model session, reviewer or subagent was started.
++
++## Commands and exit codes
++
++- `node scripts/test.mjs context-anatomy shared-memory-input shared-memory-hook shared-memory-budget worker-claude worker-lane brief-check handoff-writer-role install.test hooks-win32-exec roster-notice`: exit 0; `build-5-targeted.log`, 345 passing checks. The later watchdog-cpu fixture repair is covered by the locked full suite.
++- `node docs/reviews/context-anatomy-2026-10-31/pairs.mjs`: exit 0, 38 pairs and zero failed pairs.
++- `npm run map`: exit 0. `node scripts/requirements-tree.mjs --write`: exit 0. The initial unsupported combined `--root . --write` invocation exited 2 before the corrected command; `generate-build-5.log` retains it.
++- `env -u NANA_WORKTREE_ROOT node packages/nana-setup/bin/install-check.mjs`: exit 0; all local macOS probes passed, including both launchers and shared memory. See `install-build-5.log`.
++- `npm run map:check`, `npm run readme:check`, `node scripts/requirements-trace.mjs`, `node scripts/requirements-tree.mjs --root .`, `node scripts/known-bugs.mjs --root .`, `node scripts/identity-scan.mjs`: exit 0 each; `validation-build-5.log`.
++- Shared-parser title audit: exit 0; `titles-build-5.log`: one row, two titles, 0 missing. An initial inline invocation passed `-` as argv[1] and failed the imported CLI's entry-point check before auditing; the corrected stdin invocation passed.
++- `npm run test:locked`: foreground, declared machine lock, exit 0; `full-suite-build-5.log`.
++
++**247 files: 245 PASS, 0 FAIL, 2 SKIP, 0 WARN · checks: 8840 pass, 0 fail, 44 skip · 645.2s**
++
++The final message reports the commit, checks repeated on that commit and the finished pushed-tip CI run, including Windows. This record does not predeclare a CI result.
++
++## Precedent and known bugs
++
++All four named precedent files were read before design. The implementation uses the existing sealed configuration and shared settings carry without copying, moving or changing the helper. The new test follows the existing fake-launcher fixture and bounded harness. No precedent departure was needed.
++
++No listed known bug was fixed or edited. Expanded credential names pass through the existing case-insensitive carry matching; the recorded exact-name sealed-override residual remains unchanged. Settings cleanup after hard kills, Windows special-character paths, concurrent logging, effort fallback/model aliases and digest limits remain unchanged.
++
++## Not done
++
++Optional builder effort parity was not implemented; this fix stays confined to the two MUSTs. No new live-cloud or real-model request was made. The seat retains confirmation reviews and land. HANDOFF, known-bug files and session archives were not edited. No GitHub issue was created or changed.
+diff --git a/docs/reviews/context-anatomy-2026-10-31/build-5-targeted.log b/docs/reviews/context-anatomy-2026-10-31/build-5-targeted.log
+new file mode 100644
+index 00000000..83293b14
+--- /dev/null
++++ b/docs/reviews/context-anatomy-2026-10-31/build-5-targeted.log
+@@ -0,0 +1,17 @@
++PASS  packages/nana-pack/tests/brief-check.test.mjs            4 pass  2.2s
++PASS  packages/nana-pack/tests/context-anatomy.test.mjs        11 pass  29.3s
++PASS  packages/nana-pack/tests/handoff-writer-role.test.mjs    9 pass  1.2s
++PASS  packages/nana-pack/tests/pi-install.test.mjs             7 pass  0.3s
++PASS  packages/nana-pack/tests/roster-notice.test.mjs          16 pass  0.3s
++PASS  packages/nana-pack/tests/worker-claude.test.mjs          21 pass, 2 skip  28.8s
++PASS  packages/nana-pack/tests/worker-lane.test.mjs            67 pass  27.5s
++SKIP  packages/nana-setup/tests/hooks-win32-exec.test.mjs      runs only on the Windows leg (process.platform !== "win32")
++PASS  packages/nana-setup/tests/install.test.mjs               110 pass  8.5s
++PASS  packages/nana-setup/tests/roster-notice-hook.test.mjs    4 pass  0.6s
++PASS  packages/nana-setup/tests/rulings-install.test.mjs       12 pass  3.2s
++PASS  packages/nana-setup/tests/shared-memory-budget.test.mjs  7 pass  0.4s
++PASS  packages/nana-setup/tests/shared-memory-hook.test.mjs    43 pass  0.7s
++PASS  packages/nana-setup/tests/shared-memory-input.test.mjs   3 pass  0.1s
++PASS  packages/nana-setup/tests/uninstall.test.mjs             31 pass  2.2s
++
++15 files: 14 PASS, 0 FAIL, 1 SKIP, 0 WARN · checks: 345 pass, 0 fail, 2 skip · 105.7s
+diff --git a/docs/reviews/context-anatomy-2026-10-31/cloud-carry-provenance.log b/docs/reviews/context-anatomy-2026-10-31/cloud-carry-provenance.log
+new file mode 100644
+index 00000000..37f24bd9
+--- /dev/null
++++ b/docs/reviews/context-anatomy-2026-10-31/cloud-carry-provenance.log
+@@ -0,0 +1,19 @@
++Installed Claude Code 2.1.310; verification 2026-11-01.
++SHA256 ffb64331bc0ee1b69efb7c2c428bd3ab516bc31b75bf60886b356c97c1c25ffd
++Embedded reader excerpts (not runtime settings):
++AWS_BEARER_TOKEN_BEDROCK: Bedrock-Service-Tier":process.env.ANTHROPIC_BEDROCK_SERVICE_TIER}},Pe=process.env.AWS_BEARER_TOKEN_BEDROCK?.trim(),Se=Pe?`Bearer ${Pe}`:he?pe.value:void 0,mn=fd(),hn=!Se&&!he&&!mn?await Ao(HY(G,ne),G):null,wl={...qe,defaultHeaders:Le,awsRegion:le,apiKey:null,...he&&!Se&&{sk
++AWS_ACCESS_KEY_ID: ocess.env.AWS_REGION||process.env.AWS_DEFAULT_REGION||null}get#n(){if(process.env.AWS_ACCESS_KEY_ID&&process.env.AWS_SECRET_ACCESS_KEY)return{accessKeyId:process.env.AWS_ACCESS_KEY_ID,secretAccessKey:process.env.AWS_SECRET_ACCESS_KEY,token:process.env.AWS_SESSION_TOK
++AWS_SECRET_ACCESS_KEY: nv.AWS_DEFAULT_REGION||null}get#n(){if(process.env.AWS_ACCESS_KEY_ID&&process.env.AWS_SECRET_ACCESS_KEY)return{accessKeyId:process.env.AWS_ACCESS_KEY_ID,secretAccessKey:process.env.AWS_SECRET_ACCESS_KEY,token:process.env.AWS_SESSION_TOKEN};return null}}fa.DefaultAwsSecur
++AWS_SESSION_TOKEN: ACCESS_KEY_ID,secretAccessKey:process.env.AWS_SECRET_ACCESS_KEY,token:process.env.AWS_SESSION_TOKEN};return null}}fa.DefaultAwsSecurityCredentialsSupplier=ha});var ds=x(function(wa){Object.defineProperty(wa,"__esModule",{value:!0});wa.AwsClient=void 0;var ya=ls(),_a=
++AWS_PROFILE: (let r of e)if(r!==void 0)return r};var M=(e)=>A(e,v,async({profile:r=process.env.AWS_PROFILE})=>T.loadConfig({environmentVariableSelector:(n)=>n.AWS_REGION,configFileSelector:(n)=>n.region,default:()=>{return}},{...E.NODE_REGION_CONFIG_FILE_OPTIONS,profile:r})
++ANTHROPIC_BEDROCK_BASE_URL: Helper";return null}function Ey(e,n,r){switch(e){case"bedrock":return process.env.ANTHROPIC_BEDROCK_BASE_URL||`https://bedrock-runtime.${pi(n,r)}.amazonaws.com`;case"mantle":return process.env.ANTHROPIC_BEDROCK_MANTLE_BASE_URL||`https://bedrock-mantle.${pi(n,r)}.api.aws`;case
++ANTHROPIC_VERTEX_BASE_URL: E_CLOUD_BASE_URL||"https://claude.googleapis.com";case"vertex":return process.env.ANTHROPIC_VERTEX_BASE_URL||VAt(ewe(n));case"foundry":return tl();case"gateway":return Wr()?.url;case"firstParty":return process.env.ANTHROPIC_BASE_URL||rn().BASE_API_URL}}function pi(e,n){let r
++ANTHROPIC_VERTEX_PROJECT_ID: T||i.GOOGLE_CLOUD_PROJECT||i.gcloud_project||i.google_cloud_project||i.ANTHROPIC_VERTEX_PROJECT_ID}async function Bri(){let e=Date.now();try{let{GoogleAuth:n}=await import("/$bunfs/root/chunk-trm8yts8.js").then((m)=>Ae(m.default,1)),r=wvt()||i.ANTHROPIC_GOOGLE_CLOUD_PROJECT,s=
++CLOUD_ML_REGION:  -e KEY2=value2`);n[t]=o.join("=")}return n}function d4t(){return Nee(process.env.CLOUD_ML_REGION?.trim())||"us-east5"}function VAt(e){switch(e){case"global":return"https://aiplatform.googleapis.com";case"us":case"eu":return`https://aiplatform.${e}.rep.googleapis.c
++CLAUDE_CODE_SKIP_BEDROCK_AUTH: ent:e}=await import("/$bunfs/root/chunk-9892q2zk.js"),n=await gI(),r=i.CLAUDE_CODE_SKIP_BEDROCK_AUTH,s=await Uqe({url:i.ANTHROPIC_BEDROCK_BASE_URL||`https://bedrock.${n}.amazonaws.com`,region:n}),h={region:n,...i.ANTHROPIC_BEDROCK_BASE_URL&&{endpoint:i.ANTHROPIC_BEDROCK_BASE_URL
++CLAUDE_CODE_SKIP_VERTEX_AUTH: inResolver:nZ(Se)},...CX()&&{logger:xt()}})}if($e==="vertex"){let oe=i.CLAUDE_CODE_SKIP_VERTEX_AUTH,le=fd();if(!oe&&!le)await Ao(c6t(G,ne),G);let[{AnthropicVertex:he},{buildVertexGoogleAuth:pe}]=await Promise.all([import("/$bunfs/root/chunk-f52045gz.js"),import("/$bunfs/root/ch
++GOOGLE_APPLICATION_CREDENTIALS: E}async _tryGetApplicationCredentialsFromEnvironmentVariable(e){let t=process.env.GOOGLE_APPLICATION_CREDENTIALS||process.env.google_application_credentials;if(!t||t.length===0)return null;try{return this._getApplicationCredentialsFromFilePath(t,e)}catch(r){if(r instanceof Error)
++CLAUDE_CODE_USE_FOUNDRY: .CLAUDE_CODE_USE_BEDROCK)||Ne(process.env.CLAUDE_CODE_USE_VERTEX)||Ne(process.env.CLAUDE_CODE_USE_FOUNDRY)||Ne(process.env.CLAUDE_CODE_USE_ANTHROPIC_AWS)||Ne(process.env.CLAUDE_CODE_USE_ANTHROPIC_GOOGLE_CLOUD)||Ne(process.env.CLAUDE_CODE_USE_MANTLE)||process.env.DISABLE_ER
++awsAuthRefresh: tion sRe(){if(fd())return;let e=fr()||{};return HVe("awsAuthRefresh",e.awsAuthRefresh)}function knt(){let e=sRe();if(!e)return!1;let n=fe("projectSettings"),r=fe("localSettings");return n?.awsAuthRefresh===e||r?.awsAuthRefresh===e||MVe("awsAuthRefresh")}function b
++awsCredentialExport:  bp(){if(fd())return;let e=fr()||{};return HVe("awsCredentialExport",e.awsCredentialExport)}function Fri(){let e=bp();if(!e)return!1;let n=fe("projectSettings"),r=fe("localSettings");return n?.awsCredentialExport===e||r?.awsCredentialExport===e||MVe("awsCredentialExpor
++gcpAuthRefresh: tion J_n(){if(fd())return;let e=fr()||{};return HVe("gcpAuthRefresh",e.gcpAuthRefresh)}function Unr(){let e=J_n();if(!e)return!1;let n=fe("projectSettings"),r=fe("localSettings");return n?.gcpAuthRefresh===e||r?.gcpAuthRefresh===e||MVe("gcpAuthRefresh")}var f$=500
+diff --git a/docs/reviews/context-anatomy-2026-10-31/cloud-wrong-first.log b/docs/reviews/context-anatomy-2026-10-31/cloud-wrong-first.log
+new file mode 100644
+index 00000000..dada8248
+--- /dev/null
++++ b/docs/reviews/context-anatomy-2026-10-31/cloud-wrong-first.log
+@@ -0,0 +1,3 @@
++FAIL R-3211: cloud carry preserves settings-only logins without exposing values AssertionError [ERR_ASSERTION]: AWS_BEARER_TOKEN_BEDROCK
++    at Object.fn (file://<checkout>/packages/nana-pack/tests/context-anatomy.test.mjs:143:81)
++    at async file://<checkout>/packages/nana-pack/tests/context-anatomy.test.mjs:283:9
+diff --git a/docs/reviews/context-anatomy-2026-10-31/full-suite-build-5.log b/docs/reviews/context-anatomy-2026-10-31/full-suite-build-5.log
+new file mode 100644
+index 00000000..ce5762d2
+--- /dev/null
++++ b/docs/reviews/context-anatomy-2026-10-31/full-suite-build-5.log
+@@ -0,0 +1,259 @@
++
++> nana-pi@0.5.0 test:locked
++> node scripts/test-locked.mjs
++
++
++> nana-pi@0.5.0 test
++> node scripts/test.mjs --jobs=4
++
++PASS  packages/nana-knowledge/tests/ledger-parse.test.mjs             21 pass, 1 skip  0.1s
++PASS  packages/nana-knowledge/tests/incremental-build.test.mjs        30 pass  0.1s
++PASS  packages/nana-knowledge/tests/render.test.mjs                   69 pass  0.1s
++PASS  packages/nana-knowledge/tests/tokenize.test.mjs                 18 pass  0.1s
++PASS  packages/nana-knowledge/tests/discovery.test.mjs                37 pass  0.3s
++PASS  packages/nana-knowledge/tests/unreadable-root.test.mjs          7 pass  0.3s
++PASS  packages/nana-pack/tests/adoption-producer.test.mjs             62 pass  0.3s
++PASS  packages/nana-pack/tests/agent-dir-config.test.mjs              100 pass  0.3s
++PASS  packages/nana-knowledge/tests/recover.test.mjs                  11 pass  1.8s
++PASS  packages/nana-pack/tests/agent-dir-var-spellings.test.mjs       60 pass  0.2s
++PASS  packages/nana-pack/tests/ask-shape.test.mjs                     4 pass  0.0s
++PASS  packages/nana-pack/tests/blast-radius.test.mjs                  8 pass  0.9s
++PASS  packages/nana-knowledge/tests/sources-file.test.mjs             10 pass  3.4s
++PASS  packages/nana-pack/tests/agent-dir-parity.test.mjs              56 pass  3.4s
++PASS  packages/nana-pack/tests/brief-check.test.mjs                   4 pass  2.2s
++PASS  packages/nana-pack/tests/build-report.test.mjs                  5 pass  2.3s
++PASS  packages/nana-pack/tests/ci-workflow.test.mjs                   25 pass  0.0s
++PASS  packages/nana-pack/tests/ci-records.test.mjs                    6 pass  3.8s
++PASS  packages/nana-pack/tests/agent-dir-hostile.test.mjs             28 pass  8.7s
++PASS  packages/nana-pack/tests/code-map-launch.test.mjs               12 pass  1.9s
++PASS  packages/nana-pack/tests/code-search.test.mjs                   9 pass  0.6s
++PASS  packages/nana-pack/tests/code-map.test.mjs                      48 pass  3.3s
++PASS  packages/nana-pack/tests/config-display-text.test.mjs           38 pass  0.1s
++PASS  packages/nana-pack/tests/config-gate-fallback.test.mjs          42 pass  1.0s
++PASS  packages/nana-pack/tests/config-handlers-malformed.test.mjs     99 pass  0.5s
++PASS  packages/nana-pack/tests/config-normalize.test.mjs              23 pass  0.7s
++PASS  packages/nana-pack/tests/build-records.test.mjs                 7 pass  12.7s
++PASS  packages/nana-pack/tests/config-trust.test.mjs                  27 pass  0.6s
++PASS  packages/nana-pack/tests/claude-review.test.mjs                 10 pass, 1 skip  13.4s
++PASS  packages/nana-pack/tests/display-surfaces.test.mjs              181 pass  0.3s
++PASS  packages/nana-pack/tests/first-look.test.mjs                    8 pass  0.1s
++PASS  packages/nana-pack/tests/frontier-golden.test.mjs               1 pass  0.6s
++PASS  packages/nana-pack/tests/frontier-summary.test.mjs              8 pass  0.9s
++PASS  packages/nana-pack/tests/config-project-gate-fallback.test.mjs  28 pass  8.6s
++PASS  packages/nana-pack/tests/frontier.test.mjs                      53 pass  1.8s
++PASS  packages/nana-pack/tests/gate-config-robustness.test.mjs        4 pass  0.1s
++PASS  packages/nana-pack/tests/gate-policy-paths.test.mjs             93 pass  0.9s
++PASS  packages/nana-pack/tests/gate-rm-inside.test.mjs                11 pass  2.3s
++PASS  packages/nana-pack/tests/gate-rm-outside.test.mjs               14 pass, 3 skip  0.5s
++PASS  packages/nana-pack/tests/gate-self-protection.test.mjs          101 pass  0.2s
++PASS  packages/nana-pack/tests/gate-status.test.mjs                   23 pass  0.2s
++PASS  packages/nana-pack/tests/gate-survives-mutation.test.mjs        38 pass  0.4s
++PASS  packages/nana-pack/tests/handoff-artifact.test.mjs              9 pass  0.1s
++PASS  packages/nana-pack/tests/handoff-asks.test.mjs                  5 pass  0.0s
++PASS  packages/nana-pack/tests/handoff-issues.test.mjs                12 pass  3.2s
++PASS  packages/nana-pack/tests/handoff-staleness.test.mjs             78 pass  0.2s
++PASS  packages/nana-pack/tests/handoff-store.test.mjs                 54 pass  0.2s
++PASS  packages/nana-pack/tests/handoff-symlink.test.mjs               15 pass  0.1s
++PASS  packages/nana-pack/tests/handoff-trust.test.mjs                 53 pass  0.1s
++PASS  packages/nana-pack/tests/gate-corpus.test.mjs                   227 pass  8.5s
++PASS  packages/nana-pack/tests/hive-assets.test.mjs                   5 pass  0.1s
++PASS  packages/nana-pack/tests/handoff-writer-role.test.mjs           9 pass  1.3s
++PASS  packages/nana-pack/tests/hive-page.test.mjs                     10 pass  5.0s
++PASS  packages/nana-pack/tests/context-anatomy.test.mjs               11 pass  30.9s
++PASS  packages/nana-pack/tests/component-audit.test.mjs               11 pass  40.4s
++PASS  packages/nana-pack/tests/identity-scan.test.mjs                 8 pass  15.8s
++PASS  packages/nana-pack/tests/issue-watch.test.mjs                   26 pass  3.7s
++PASS  packages/nana-pack/tests/known-bugs.test.mjs                    4 pass  0.1s
++PASS  packages/nana-pack/tests/keep-movement.test.mjs                 8 pass  6.6s
++PASS  packages/nana-pack/tests/immutable-review.test.mjs              22 pass  18.5s
++PASS  packages/nana-pack/tests/land-ci-records.test.mjs               7 pass  14.6s
++PASS  packages/nana-pack/tests/lane-class.test.mjs                    12 pass  2.5s
++PASS  packages/nana-pack/tests/lane-watcher.test.mjs                  1 pass  0.0s
++PASS  packages/nana-pack/tests/lane-write-guard.test.mjs              16 pass, 2 skip  0.1s
++PASS  packages/nana-pack/tests/lifecycle-journal.test.mjs             6 pass  0.1s
++PASS  packages/nana-pack/tests/lifecycle-reload.test.mjs              12 pass  0.1s
++PASS  packages/nana-pack/tests/line-endings.test.mjs                  1 pass  2.6s
++PASS  packages/nana-pack/tests/linked-launch.test.mjs                 5 pass  1.1s
++PASS  packages/nana-pack/tests/main-ci.test.mjs                       1 pass  0.1s
++PASS  packages/nana-pack/tests/memory-making.test.mjs                 24 pass  0.2s
++PASS  packages/nana-pack/tests/memory-shaping.test.mjs                20 pass  0.4s
++PASS  packages/nana-pack/tests/mutation-runner-takeover.test.mjs      3 pass  1.0s
++PASS  packages/nana-pack/tests/land-records.test.mjs                  7 pass  19.6s
++PASS  packages/nana-pack/tests/nana-roster-set.test.mjs               8 pass  1.5s
++PASS  packages/nana-pack/tests/nana-roster.test.mjs                   19 pass  0.5s
++PASS  packages/nana-pack/tests/notify-dispatch.test.mjs               5 pass  0.1s
++PASS  packages/nana-pack/tests/notify-fallback.test.mjs               28 pass  9.3s
++PASS  packages/nana-pack/tests/hive-city.test.mjs                     19 pass  64.4s
++PASS  packages/nana-pack/tests/objective-injection.test.mjs           69 pass  0.1s
++PASS  packages/nana-pack/tests/outside-reader.test.mjs                7 pass  0.1s
++PASS  packages/nana-pack/tests/pack-config-utf16.test.mjs             5 pass, 1 skip  1.2s
++PASS  packages/nana-pack/tests/pages-workflow.test.mjs                4 pass  0.0s
++PASS  packages/nana-pack/tests/objective-golden.test.mjs              1280 pass  34.3s
++PASS  packages/nana-pack/tests/pi-install.test.mjs                    7 pass  0.2s
++PASS  packages/nana-pack/tests/pipe-guard-pwsh-oracle.test.mjs        38 pass, 2 skip  0.0s
++PASS  packages/nana-pack/tests/pipe-guard.test.mjs                    230 pass  0.3s
++PASS  packages/nana-pack/tests/planner-prompt.test.mjs                11 pass  0.0s
++PASS  packages/nana-pack/tests/post-edit-default-timeout.test.mjs     2 pass  0.1s
++PASS  packages/nana-pack/tests/post-edit-file-queue.test.mjs          5 pass  2.3s
++PASS  packages/nana-pack/tests/path-spelling.test.mjs                 11 pass  31.7s
++PASS  packages/nana-pack/tests/post-edit-status.test.mjs              32 pass, 1 skip  1.8s
++PASS  packages/nana-pack/tests/post-edit-values-named.test.mjs        6 pass  0.5s
++PASS  packages/nana-pack/tests/process-tree.test.mjs                  5 pass, 1 skip  0.2s
++PASS  packages/nana-pack/tests/product-detail.test.mjs                4 pass  1.5s
++PASS  packages/nana-pack/tests/mutation-runner.test.mjs               42 pass  58.6s
++PASS  packages/nana-pack/tests/product-overview.test.mjs              15 pass  4.9s
++PASS  packages/nana-pack/tests/post-edit-hardening.test.mjs           23 pass, 2 skip  12.1s
++PASS  packages/nana-pack/tests/land.test.mjs                          66 pass  94.0s
++PASS  packages/nana-pack/tests/readme-check.test.mjs                  11 pass  0.3s
++PASS  packages/nana-pack/tests/real-path.test.mjs                     2 pass  0.0s
++PASS  packages/nana-pack/tests/release-status.test.mjs                7 pass  2.6s
++PASS  packages/nana-pack/tests/rename-retry.test.mjs                  2 pass  0.1s
++PASS  packages/nana-pack/tests/requirement-rows.test.mjs              5 pass  0.6s
++PASS  packages/nana-pack/tests/requirements-cap-kinds.test.mjs        9 pass  0.6s
++PASS  packages/nana-pack/tests/requirements-deliverables.test.mjs     21 pass  0.7s
++PASS  packages/nana-pack/tests/profile-sync.test.mjs                  2 pass  28.4s
++PASS  packages/nana-pack/tests/requirements-moved.test.mjs            10 pass  0.5s
++PASS  packages/nana-pack/tests/requirements-regroup.test.mjs          63 pass  28.6s
++PASS  packages/nana-pack/tests/product-report.test.mjs                97 pass  64.8s
++PASS  packages/nana-pack/tests/requirements-trace.test.mjs            61 pass  5.3s
++PASS  packages/nana-pack/tests/requirements-tree.test.mjs             98 pass  2.6s
++PASS  packages/nana-pack/tests/review-launch.test.mjs                 7 pass, 2 skip  1.1s
++PASS  packages/nana-pack/tests/review-movement.test.mjs               2 pass  0.0s
++PASS  packages/nana-pack/tests/review-round.test.mjs                  33 pass  0.0s
++PASS  packages/nana-pack/tests/requirements-lift.test.mjs             65 pass  41.3s
++PASS  packages/nana-pack/tests/requirements-unclaimed.test.mjs        6 pass  2.8s
++PASS  packages/nana-pack/tests/review-standard.test.mjs               7 pass  1.4s
++PASS  packages/nana-pack/tests/roster-notice.test.mjs                 16 pass  0.3s
++PASS  packages/nana-pack/tests/rulings.test.mjs                       21 pass  0.1s
++PASS  packages/nana-pack/tests/review-timeline.test.mjs               12 pass  7.7s
++PASS  packages/nana-pack/tests/runtime-land.test.mjs                  11 pass  17.5s
++PASS  packages/nana-pack/tests/skill-claims.test.mjs                  30 pass  0.1s
++PASS  packages/nana-pack/tests/runtime-map.test.mjs                   15 pass  22.6s
++PASS  packages/nana-pack/tests/suite-records.test.mjs                 9 pass  13.3s
++PASS  packages/nana-pack/tests/template-release.test.mjs              5 pass  3.5s
++PASS  packages/nana-pack/tests/template-acceptance.test.mjs           12 pass  13.1s
++PASS  packages/nana-pack/tests/profile-store.test.mjs                 18 pass  120.7s
++PASS  packages/nana-pack/tests/review-test-waits.test.mjs             5 pass  53.0s
++PASS  packages/nana-pack/tests/test-runner.test.mjs                   52 pass  30.3s
++PASS  packages/nana-pack/tests/ts-syntax-check.test.mjs               6 pass  1.8s
++PASS  packages/nana-pack/tests/visual-reader.test.mjs                 5 pass  0.2s
++PASS  packages/nana-pack/tests/test-runner-parallel.test.mjs          11 pass  32.8s
++PASS  packages/nana-pack/tests/watchdog-cpu.test.mjs                  4 pass, 1 skip  15.8s
++PASS  packages/nana-pack/tests/win-command.test.mjs                   47 pass, 1 skip  0.0s
++PASS  packages/nana-pack/tests/win32-launch.test.mjs                  5 pass, 8 skip  0.1s
++PASS  packages/nana-pack/tests/windows-skip-lines.test.mjs            8 pass  0.0s
++PASS  packages/nana-pack/tests/watchdog-exit.test.mjs                 6 pass  16.5s
++PASS  packages/nana-pack/tests/templates-render.test.mjs              173 pass  88.0s
++PASS  packages/nana-pack/tests/writing-check.test.mjs                 47 pass  0.5s
++PASS  packages/nana-pack/tests/writing-injection.test.mjs             30 pass  1.7s
++PASS  packages/nana-pack/tests/writing-trial-extractor.test.mjs       15 pass  0.1s
++PASS  packages/nana-setup/tests/agent-dir-consumers.test.mjs          13 pass  0.8s
++PASS  packages/nana-setup/tests/checkout-converge.test.mjs            6 pass  3.2s
++PASS  packages/nana-pack/tests/worker-claude.test.mjs                 21 pass, 2 skip  30.7s
++PASS  packages/nana-pack/tests/worker-lane.test.mjs                   67 pass  31.2s
++PASS  packages/nana-setup/tests/claude-config-dir.test.mjs            7 pass  2.4s
++PASS  packages/nana-setup/tests/copy-record.test.mjs                  8 pass  2.1s
++PASS  packages/nana-setup/tests/checkout-spelling.test.mjs            6 pass  5.7s
++PASS  packages/nana-setup/tests/doctor-fix-line.test.mjs              15 pass  4.1s
++PASS  packages/nana-setup/tests/doctor-knowledge.test.mjs             5 pass  0.8s
++PASS  packages/nana-setup/tests/doctor-memory-links.test.mjs          12 pass  1.9s
++PASS  packages/nana-setup/tests/desk-service.test.mjs                 46 pass  9.1s
++PASS  packages/nana-setup/tests/doctor-package-source.test.mjs        10 pass  1.8s
++PASS  packages/nana-setup/tests/doctor-pi-dependencies.test.mjs       3 pass  1.8s
++PASS  packages/nana-setup/tests/doctor-quiet.test.mjs                 7 pass  1.4s
++PASS  packages/nana-setup/tests/doctor-release.test.mjs               2 pass  1.1s
++PASS  packages/nana-setup/tests/doctor-trust.test.mjs                 1 pass  0.4s
++PASS  packages/nana-setup/tests/entry-guidance.test.mjs               17 pass  0.3s
++PASS  packages/nana-setup/tests/fresh-machine.test.mjs                9 pass  0.1s
++PASS  packages/nana-setup/tests/frontier-hook.test.mjs                1 pass  1.8s
++PASS  packages/nana-setup/tests/fsops.test.mjs                        17 pass  0.1s
++PASS  packages/nana-setup/tests/doctor-runtime.test.mjs               21 pass  3.4s
++PASS  packages/nana-setup/tests/hook-producers.test.mjs               13 pass  0.1s
++SKIP  packages/nana-setup/tests/hooks-win32-exec.test.mjs             runs only on the Windows leg (process.platform !== "win32")
++PASS  packages/nana-setup/tests/doctor-detail.test.mjs                72 pass  13.8s
++PASS  packages/nana-setup/tests/install-overlap.test.mjs              4 pass  0.2s
++PASS  packages/nana-setup/tests/hooks-closed-output.test.mjs          7 pass  1.1s
++PASS  packages/nana-setup/tests/install-check.test.mjs                142 pass  1.8s
++PASS  packages/nana-setup/tests/objective-path-shapes.test.mjs        5 pass, 1 skip  5.5s
++PASS  packages/nana-setup/tests/paths.test.mjs                        5 pass  0.0s
++PASS  packages/nana-setup/tests/pi-install-pin.test.mjs               10 pass  0.1s
++PASS  packages/nana-setup/tests/install.test.mjs                      110 pass  9.5s
++PASS  packages/nana-setup/tests/linked-claude-folder.test.mjs         10 pass  10.3s
++PASS  packages/nana-setup/tests/project-dismiss.test.mjs              14 pass  0.5s
++PASS  packages/nana-setup/tests/project-key.test.mjs                  13 pass, 1 skip  0.0s
++PASS  packages/nana-setup/tests/pi-registration.test.mjs              72 pass, 3 skip  4.8s
++PASS  packages/nana-setup/tests/project-odd-seeds.test.mjs            8 pass  3.7s
++PASS  packages/nana-setup/tests/project-working-region.test.mjs       28 pass  0.3s
++PASS  packages/nana-setup/tests/project-stale.test.mjs                11 pass  4.6s
++PASS  packages/nana-setup/tests/readme-rehearsal.test.mjs             8 pass  0.1s
++PASS  packages/nana-setup/tests/realpath-fallback.test.mjs            3 pass  3.7s
++PASS  packages/nana-setup/tests/relative-agent-dir.test.mjs           31 pass  2.0s
++PASS  packages/nana-setup/tests/restore.test.mjs                      15 pass  1.7s
++PASS  packages/nana-setup/tests/retired-artifacts.test.mjs            47 pass  4.0s
++PASS  packages/nana-setup/tests/roster-notice-hook.test.mjs           4 pass  0.6s
++PASS  packages/nana-pack/tests/templates-update.test.mjs              34 pass  136.6s
++PASS  packages/nana-setup/tests/seat-rule.test.mjs                    17 pass  0.0s
++PASS  packages/nana-setup/tests/rulings-install.test.mjs              12 pass  3.8s
++PASS  packages/nana-setup/tests/settings-lock.test.mjs                6 pass, 2 skip  3.7s
++PASS  packages/nana-setup/tests/shared-link-state.test.mjs            7 pass  0.0s
++PASS  packages/nana-setup/tests/shared-memory-budget.test.mjs         7 pass  0.4s
++PASS  packages/nana-setup/tests/shared-memory-hook.test.mjs           43 pass  0.8s
++PASS  packages/nana-setup/tests/shared-memory-input.test.mjs          3 pass  0.1s
++PASS  packages/nana-setup/tests/settings-merge.test.mjs               221 pass  4.8s
++PASS  packages/nana-setup/tests/skills-and-standards.test.mjs         88 pass  7.2s
++PASS  packages/nana-setup/tests/project.test.mjs                      124 pass  32.9s
++PASS  packages/nana-setup/tests/state-manifest.test.mjs               21 pass  0.9s
++PASS  packages/nana-setup/tests/trust.test.mjs                        13 pass  1.2s
++PASS  packages/nana-setup/tests/stale-copies.test.mjs                 14 pass  7.2s
++PASS  packages/nana-setup/tests/uninstall.test.mjs                    31 pass  2.2s
++PASS  packages/nana-setup/tests/win-shims.test.mjs                    2 pass, 6 skip  0.4s
++PASS  packages/nana-setup/tests/verifier-pipe.test.mjs                31 pass  2.8s
++PASS  packages/nana-setup/tests/win32-hook-repair.test.mjs            14 pass  2.8s
++PASS  packages/nana-setup/tests/writing-rule.test.mjs                 4 pass  0.0s
++PASS  packages/nana-stage/tests/blocks.test.mjs                       116 pass  0.1s
++PASS  packages/nana-setup/tests/win32-degrade.test.mjs                88 pass  6.9s
++PASS  apps/desk/test/app-listener.test.mjs                            76 pass  6.5s
++PASS  apps/desk/test/changes-endpoint.test.mjs                        88 pass  2.9s
++PASS  apps/desk/test/buffer-caps.test.mjs                             30 pass  8.6s
++PASS  apps/desk/test/crash-paths.test.mjs                             42 pass  3.6s
++PASS  apps/desk/test/knowledge-home-isolation.test.mjs                1 pass  0.1s
++PASS  apps/desk/test/live-feel.test.mjs                               64 pass  0.0s
++PASS  apps/desk/test/host-rule.test.mjs                               30 pass  1.3s
++PASS  apps/desk/test/origin-rule.test.mjs                             11 pass  0.6s
++PASS  apps/desk/test/pi-087-entries.test.mjs                          11 pass  1.0s
++PASS  apps/desk/test/pi-rpc-contract.test.mjs                         10 pass  0.4s
++PASS  apps/desk/test/pi-resolution.test.mjs                           43 pass  1.3s
++PASS  apps/desk/test/pi-session-parity.test.mjs                       42 pass  1.0s
++PASS  packages/nana-setup/tests/pi-launch-limits.test.mjs             22 pass, 2 skip  66.4s
++PASS  apps/desk/test/spawn-and-persist.test.mjs                       122 pass  2.6s
++PASS  packages/nana-setup/tests/stale-copies-slow.test.mjs            2 pass  38.4s
++PASS  apps/desk/test/usage-line.test.mjs                              6 pass  3.1s
++PASS  apps/bench/test/agentdir.test.mjs                               26 pass  0.1s
++PASS  apps/bench/test/aggregate.test.mjs                              62 pass  0.0s
++PASS  apps/bench/test/argv.test.mjs                                   32 pass, 1 skip  0.0s
++PASS  apps/desk/test/teardown-invariants.test.mjs                     18 pass  6.2s
++PASS  apps/bench/test/catch-ledger.test.mjs                           78 pass  1.4s
++PASS  apps/bench/test/checkers.test.mjs                               92 pass  3.6s
++PASS  apps/bench/test/evaluator-hardening.test.mjs                    68 pass  2.4s
++PASS  apps/bench/test/nested.test.mjs                                 59 pass  0.0s
++PASS  apps/bench/test/ops.test.mjs                                    48 pass  0.3s
++PASS  apps/bench/test/integration.test.mjs                            48 pass  2.1s
++PASS  apps/bench/test/plan.test.mjs                                   57 pass  0.1s
++SKIP  apps/bench/test/study-tasks.test.mjs                            needs apps/bench/.ext/pi-web-access (not present)
++PASS  apps/desk/test/stage-key-persistence.test.mjs                   82 pass  14.2s
++PASS  apps/bench/test/usage.test.mjs                                  90 pass  0.0s
++PASS  apps/bench/test/timeout.test.mjs                                12 pass  1.6s
++PASS  apps/desk/test/prompt-detach.test.mjs                           24 pass  19.9s
++PASS  apps/bench/test/orchestration-paths.test.mjs                    94 pass  7.4s
++PASS  packages/nana-knowledge/tests/extension.test.mjs                38 pass  3.6s
++PASS  packages/nana-knowledge/tests/hook.test.mjs                     98 pass  4.8s
++PASS  packages/nana-pack/tests/adoption-reader.test.mjs               56 pass  2.1s
++PASS  packages/nana-pack/tests/bounded-read.test.mjs                  4 pass  0.1s
++PASS  packages/nana-pack/tests/post-edit-utf8.test.mjs                4 pass  0.3s
++PASS  packages/nana-pack/tests/review-ledger.test.mjs                 171 pass  145.9s
++PASS  packages/nana-pack/tests/test-locked.test.mjs                   17 pass  5.1s
++PASS  packages/nana-setup/tests/hook-deadlines.test.mjs               7 pass  34.2s
++
++247 files: 245 PASS, 0 FAIL, 2 SKIP, 0 WARN · checks: 8840 pass, 0 fail, 44 skip · 645.2s
++suite record: baseline 11454d44 age 1h coverage yes wall 640.8s -> 645.2s; slower: none
++suite record: 245 PASS, 0 FAIL; failed: none; passed only without coverage: none; this lane: 13 full runs, 136.0 min
+diff --git a/docs/reviews/context-anatomy-2026-10-31/generate-build-5.log b/docs/reviews/context-anatomy-2026-10-31/generate-build-5.log
+new file mode 100644
+index 00000000..13dad8d8
+--- /dev/null
++++ b/docs/reviews/context-anatomy-2026-10-31/generate-build-5.log
+@@ -0,0 +1,8 @@
++
++> nana-pi@0.5.0 map
++> node scripts/code-map.mjs --write
++
++docs/code-map.md: 535 modules
++Usage: requirements-tree.mjs [--write | --check] | requirements-tree.mjs --root <dir>
++requirements tree: 0 problems; rows 2291; features 41
++deliverables: 21 of 21 made and read by code, 21 more parked
+diff --git a/docs/reviews/context-anatomy-2026-10-31/install-build-5.log b/docs/reviews/context-anatomy-2026-10-31/install-build-5.log
+new file mode 100644
+index 00000000..eb58a7be
+--- /dev/null
++++ b/docs/reviews/context-anatomy-2026-10-31/install-build-5.log
+@@ -0,0 +1,20 @@
++pi: <home>/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/cli.js
++node: <home>/.hermes/node/bin/node
++PASS install
++PASS pi-subagents
++PASS pi list nana-pack
++PASS pi list nana-knowledge
++PASS pi session
++PASS pi turn
++PASS pi post-edit
++PASS pi-review
++PASS hook set
++PASS hook roster notice
++PASS hook shared memory
++PASS hook verifier pipe (Bash)
++PASS hook knowledge pull
++PASS hook adoption
++PASS hook objective
++PASS doctor
++PASS pi-worker
++PASS readme checklist
+diff --git a/docs/reviews/context-anatomy-2026-10-31/pairs-build-5.log b/docs/reviews/context-anatomy-2026-10-31/pairs-build-5.log
+new file mode 100644
+index 00000000..30bb1943
+--- /dev/null
++++ b/docs/reviews/context-anatomy-2026-10-31/pairs-build-5.log
+@@ -0,0 +1,711 @@
++PAIR R-3210 drop strict MCP: RED exit 1
++FAIL R-3210: reviewer isolation and configured effort preserve exact argv order AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+++ actual - expected
++... Skipped lines
++
++  [
++    '-p',
++    '--model',
++    'fable',
++    '--allowedTools',
++...
++    '/var/folders/lg/h9m6nvvd2_9d7s3hyjvdlqxr0000gn/T/nana-claude-review-vMd8Z9/reviewer-settings.json',
++-   '--strict-mcp-config',
++    '--effort',
++    'xhigh'
++  ]
++
++    at Object.fn (file:///private<temp-copy>/packages/nana-pack/tests/context-anatomy.test.mjs:80:12)
++    at file:///private<temp-copy>/packages/nana-pack/tests/context-anatomy.test.mjs:283:31
++    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
++    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:665:26)
++    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
++
++PAIR R-3210 drop strict MCP: GREEN exit 0
++PASS R-3210: reviewer isolation and configured effort preserve exact argv order
++
++PAIR R-3210 drop effort: RED exit 1
++FAIL R-3210: reviewer isolation and configured effort preserve exact argv order AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+++ actual - expected
++... Skipped lines
++
++  [
++    '-p',
++    '--model',
++    'fable',
++    '--allowedTools',
++...
++    '--strict-mcp-config',
++-   '--effort',
++-   'xhigh'
++  ]
++
++    at Object.fn (file:///private<temp-copy>/packages/nana-pack/tests/context-anatomy.test.mjs:80:12)
++    at file:///private<temp-copy>/packages/nana-pack/tests/context-anatomy.test.mjs:283:31
++    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
++    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:665:26)
++    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
++
++PAIR R-3210 drop effort: GREEN exit 0
++PASS R-3210: reviewer isolation and configured effort preserve exact argv order
++
++PAIR R-3210 hard-code xhigh: RED exit 1
++FAIL R-3210: reviewer isolation and configured effort preserve exact argv order AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+++ actual - expected
++... Skipped lines
++
++  [
++    '-p',
++    '--model',
++    'fable',
++    '--allowedTools',
++...
++    '--effort',
+++   'xhigh'
++-   'medium'
++  ]
++
++    at Object.fn (file:///private<temp-copy>/packages/nana-pack/tests/context-anatomy.test.mjs:80:12)
++    at file:///private<temp-copy>/packages/nana-pack/tests/context-anatomy.test.mjs:283:31
++    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
++    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:665:26)
++    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
++
++PAIR R-3210 hard-code xhigh: GREEN exit 0
++PASS R-3210: reviewer isolation and configured effort preserve exact argv order
++
++PAIR R-3210 prefer top-level effort: RED exit 1
++FAIL R-3210: reviewer isolation and configured effort preserve exact argv order AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+++ actual - expected
++... Skipped lines
++
++  [
++    '-p',
++    '--model',
++    'fable',
++    '--allowedTools',
++...
++    '--effort',
+++   'xhigh'
++-   'medium'
++  ]
++
++    at Object.fn (file:///private<temp-copy>/packages/nana-pack/tests/context-anatomy.test.mjs:80:12)
++    at file:///private<temp-copy>/packages/nana-pack/tests/context-anatomy.test.mjs:283:31
++    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
++    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:665:26)
++    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
++
++PAIR R-3210 prefer top-level effort: GREEN exit 0
++PASS R-3210: reviewer isolation and configured effort preserve exact argv order
++
++PAIR R-3211 copy all user settings: RED exit 1
++FAIL R-3211: reviewer carries only allowed settings and cleans normal failure and signal exits AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+++ actual - expected
++... Skipped lines
++
++  {
++    apiKeyHelper: 'helper',
++    claudeMdExcludes: [
++      '/private/var/folders/lg/h9m6nvvd2_9d7s3hyjvdlqxr0000gn/T/context-anatomy-zc6mPf/1/CLAUDE.md',
++      '/private/var/folders/lg/h9m6nvvd2_9d7s3hyjvdlqxr0000gn/T/context-anatomy-zc6mPf/1/CLAUDE.local.md',
++...
++    },
+++   hooks: {},
+++   mcpServers: {},
+++   permissions: {}
++  }
++
++    at Object.fn (file:///private<temp-copy>/packages/nana-pack/tests/context-anatomy.test.mjs:118:12)
++    at async file:///private<temp-copy>/packages/nana-pack/tests/context-anatomy.test.mjs:283:9
++FAIL R-3211: cloud carry preserves settings-only logins without exposing values AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
++
++  assert.ok(!Object.hasOwn(carried, 'hooks'))
++
++    at Object.fn (file:///private<temp-copy>/packages/nana-pack/tests/context-anatomy.test.mjs:159:14)
++    at async file:///private<temp-copy>/packages/nana-pack/tests/context-anatomy.test.mjs:283:9
++
++PAIR R-3211 copy all user settings: GREEN exit 0
++PASS R-3211: reviewer carries only allowed settings and cleans normal failure and signal exits
++PASS R-3211: cloud carry preserves settings-only logins without exposing values
++
++PAIR R-3211 drop sealed auto-memory: RED exit 1
++FAIL R-3211: reviewer carries only allowed settings and cleans normal failure and signal exits AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+++ actual - expected
++... Skipped lines
++
++  {
++    apiKeyHelper: 'helper',
++    claudeMdExcludes: [
++      '/private/var/folders/lg/h9m6nvvd2_9d7s3hyjvdlqxr0000gn/T/context-anatomy-PRtFTP/1/CLAUDE.md',
++      '/private/var/folders/lg/h9m6nvvd2_9d7s3hyjvdlqxr0000gn/T/context-anatomy-PRtFTP/1/CLAUDE.local.md',
++...
++    env: {
++-     CLAUDE_CODE_DISABLE_AUTO_MEMORY: '1',
++      CLAUDE_CODE_GIT_BASH_PATH: 'bash',
++      CLAUDE_CODE_USE_BEDROCK: '1',
++      HTTPS_PROXY: 'proxy',
++      NANA_HANDOFF: 'off',
++      NANA_ROLE: 'reviewer'
++
++    at Object.fn (file:///private<temp-copy>/packages/nana-pack/tests/context-anatomy.test.mjs:118:12)
++    at async file:///private<temp-copy>/packages/nana-pack/tests/context-anatomy.test.mjs:283:9
++PASS R-3211: cloud carry preserves settings-only logins without exposing values
++
++PAIR R-3211 drop sealed auto-memory: GREEN exit 0
++PASS R-3211: reviewer carries only allowed settings and cleans normal failure and signal exits
++PASS R-3211: cloud carry preserves settings-only logins without exposing values
++
++PAIR R-3211 retain settings on failed ledger: RED exit 1
++FAIL R-3211: reviewer carries only allowed settings and cleans normal failure and signal exits AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
++
++  assert.ok(!fs.existsSync(r.call.settings))
++
++    at Object.fn (file:///private<temp-copy>/packages/nana-pack/tests/context-anatomy.test.mjs:119:79)
++    at async file:///private<temp-copy>/packages/nana-pack/tests/context-anatomy.test.mjs:283:9
++PASS R-3211: cloud carry preserves settings-only logins without exposing values
++
++PAIR R-3211 retain settings on failed ledger: GREEN exit 0
++PASS R-3211: reviewer carries only allowed settings and cleans normal failure and signal exits
++PASS R-3211: cloud carry preserves settings-only logins without exposing values
++
++PAIR R-3211 retain settings after SIGTERM: RED exit 1
++FAIL R-3211: reviewer carries only allowed settings and cleans normal failure and signal exits AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
++
++  assert.ok(!fs.existsSync(call.settings))
++
++    at Object.fn (file:///private<temp-copy>/packages/nana-pack/tests/context-anatomy.test.mjs:130:10)
++    at async file:///private<temp-copy>/packages/nana-pack/tests/context-anatomy.test.mjs:283:9
++PASS R-3211: cloud carry preserves settings-only logins without exposing values
++
++PAIR R-3211 retain settings after SIGTERM: GREEN exit 0
++PASS R-3211: reviewer carries only allowed settings and cleans normal failure and signal exits
++PASS R-3211: cloud carry preserves settings-only logins without exposing values
++
++PAIR R-3211 wrong carry launcher label: RED exit 1
++FAIL R-3211: reviewer carries only allowed settings and cleans normal failure and signal exits AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^claude-review: claude settings carry:/m. Input:
++
++'pi-worker: claude settings carry: apiKeyHelper, env CLAUDE_CODE_GIT_BASH_PATH, CLAUDE_CODE_USE_BEDROCK, HTTPS_PROXY; source: /private/var/folders/lg/h9m6nvvd2_9d7s3hyjvdlqxr0000gn/T/context-anatomy-ItBLGG/1/home/.claude/settings.json\n' +
++  'review-ledger: item "item-1" (git:/private/var/folders/lg/h9m6nvvd2_9d7s3hyjvdlqxr0000gn/T/context-anatomy-ItBLGG/1/repo/.git): 0 round(s) used (0 completed, 0 review(s) in flight); admitted as round 1/3 (reviewer @ f53e4550fa0f+snap:787acbba5c02c1794996dc18f3c7992cb989367696d8a4b463363300b1aef4e0)\n' +
++  'review-ledger: verdict recorded for item item-1 (round 1; /private/var/folders/lg/h9m6nvvd2_9d7s3hyjvdlqxr0000gn/T/context-anatomy-ItBLGG/1/out-2.md)\n'
++
++    at Object.fn (file:///private<temp-copy>/packages/nana-pack/tests/context-anatomy.test.mjs:119:12)
++    at async file:///private<temp-copy>/packages/nana-pack/tests/context-anatomy.test.mjs:283:9
++PASS R-3211: cloud carry preserves settings-only logins without exposing values
++
++PAIR R-3211 wrong carry launcher label: GREEN exit 0
++PASS R-3211: reviewer carries only allowed settings and cleans normal failure and signal exits
++PASS R-3211: cloud carry preserves settings-only logins without exposing values
++
++PAIR R-3212 cut mid-line: RED exit 1
++FAIL R-3212: over-cap builder context keeps header brief matches and maximal whole tail in both runtimes AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
++
++  assert.ok(delivered.includes(data.lines.at(-1)))
++
++    at Object.fn (file:///private<temp-copy>/packages/nana-pack/tests/context-anatomy.test.mjs:172:166)
++    at async file:///private<temp-copy>/packages/nana-pack/tests/context-anatomy.test.mjs:283:9
++
++PAIR R-3212 cut mid-line: GREEN exit 0
++PASS R-3212: over-cap builder context keeps header brief matches and maximal whole tail in both runtimes
++
++PAIR R-3212 fill from top: RED exit 1
++FAIL R-3212: over-cap builder context keeps header brief matches and maximal whole tail in both runtimes AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
++
++  assert.ok(delivered.includes(data.lines.at(-1)))
++
++    at Object.fn (file:///private<temp-copy>/packages/nana-pack/tests/context-anatomy.test.mjs:172:166)
++    at async file:///private<temp-copy>/packages/nana-pack/tests/context-anatomy.test.mjs:283:9
++
++PAIR R-3212 fill from top: GREEN exit 0
++PASS R-3212: over-cap builder context keeps header brief matches and maximal whole tail in both runtimes
++
++PAIR R-3212 skip brief matches: RED exit 1
++FAIL R-3212: over-cap builder context keeps header brief matches and maximal whole tail in both runtimes AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
++
++  assert.ok(delivered.includes(data.lines[2]))
++
++    at Object.fn (file:///private<temp-copy>/packages/nana-pack/tests/context-anatomy.test.mjs:172:120)
++    at async file:///private<temp-copy>/packages/nana-pack/tests/context-anatomy.test.mjs:283:9
++
++PAIR R-3212 skip brief matches: GREEN exit 0
++PASS R-3212: over-cap builder context keeps header brief matches and maximal whole tail in both runtimes
++
++PAIR R-3212 cap pi only: RED exit 1
++FAIL R-3212: over-cap builder context keeps header brief matches and maximal whole tail in both runtimes AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
++
++  assert.ok(claude.call.prompt.endsWith(delivered))
++
++    at Object.fn (file:///private<temp-copy>/packages/nana-pack/tests/context-anatomy.test.mjs:173:12)
++    at async file:///private<temp-copy>/packages/nana-pack/tests/context-anatomy.test.mjs:283:9
++
++PAIR R-3212 cap pi only: GREEN exit 0
++PASS R-3212: over-cap builder context keeps header brief matches and maximal whole tail in both runtimes
++
++PAIR R-3212 cap Claude only: RED exit 1
++FAIL R-3212: over-cap builder context keeps header brief matches and maximal whole tail in both runtimes AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
++
++  assert.ok(delivered.length - data.header.length <= capacity)
++
++    at Object.fn (file:///private<temp-copy>/packages/nana-pack/tests/context-anatomy.test.mjs:172:12)
++    at async file:///private<temp-copy>/packages/nana-pack/tests/context-anatomy.test.mjs:283:9
++
++PAIR R-3212 cap Claude only: GREEN exit 0
++PASS R-3212: over-cap builder context keeps header brief matches and maximal whole tail in both runtimes
++
++PAIR R-3212 count bytes: RED exit 1
++FAIL R-3212: over-cap builder context keeps header brief matches and maximal whole tail in both runtimes AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
++
++  assert.ok(delivered.length - data.header.length + next.length + newline.length > capacity)
++
++    at Object.fn (file:///private<temp-copy>/packages/nana-pack/tests/context-anatomy.test.mjs:177:73)
++    at async file:///private<temp-copy>/packages/nana-pack/tests/context-anatomy.test.mjs:283:9
++
++PAIR R-3212 count bytes: GREEN exit 0
++PASS R-3212: over-cap builder context keeps header brief matches and maximal whole tail in both runtimes
++
++PAIR R-3212 drop header: RED exit 1
++FAIL R-3212: over-cap builder context keeps header brief matches and maximal whole tail in both runtimes AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
++
++  assert.ok(delivered.startsWith(data.header))
++
++    at Object.fn (file:///private<temp-copy>/packages/nana-pack/tests/context-anatomy.test.mjs:172:74)
++    at async file:///private<temp-copy>/packages/nana-pack/tests/context-anatomy.test.mjs:283:9
++
++PAIR R-3212 drop header: GREEN exit 0
++PASS R-3212: over-cap builder context keeps header brief matches and maximal whole tail in both runtimes
++
++PAIR R-3213 always fold at cap: RED exit 1
++FAIL R-3213: exactly-at-cap non-A

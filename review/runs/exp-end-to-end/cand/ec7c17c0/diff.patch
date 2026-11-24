@@ -1,0 +1,786 @@
+diff --git a/README.md b/README.md
+index c97570bc..f463b171 100644
+--- a/README.md
++++ b/README.md
+@@ -10,7 +10,9 @@ Sibling repo to `~/nana-agent-loop`.
+ - `packages/` — our pi packages, chiefly the nana extension pack covering the four hook
+   classes (pre-tool permission gating, post-edit format/lint/test triggers, session lifecycle,
+   notifications/observability) plus scaffold + dev-workflow skills. Installable via
+-  `pi install git:` or a local path.
++  `pi install git:` or a local path — which ships the extensions of `nana-pack` and
++  `nana-knowledge` (the two the root `package.json` manifests) plus the pack's skills.
++  `nana-stage`'s extension is NOT in that manifest: the desk loads it per app.
+ - `templates/` — copier project templates behind the `scaffold-py`/`scaffold-ts` skills
+   (greenfield) and `adopt-py`/`adopt-ts` (retrofit onto an existing project — adopt mode
+   emits configs only, source tree untouched). Opinionated Python and TypeScript stacks,
+@@ -27,7 +29,7 @@ Sibling repo to `~/nana-agent-loop`.
+   decision. Zero dependencies; read-only on every source. See
+   `packages/nana-knowledge/README.md`.
+ - `packages/nana-setup/` — the one-command bootstrap for everything that is NOT a pi extension:
+-  the Claude Code half (hooks, rules, `settings.json` wiring, the two-tier auto-memory), the
++  the Claude Code half (hooks, rules, skills, `settings.json` wiring, the two-tier auto-memory), the
+   user-scope pi config, `pi-review` on PATH, and the desk service. `nana-setup doctor` is the
+   ✓/✗ instrument for a fresh machine. See `packages/nana-setup/README.md`.
+ - `apps/desk/` — nana code, a local browser dashboard over pi sessions: no npm dependencies
+@@ -38,6 +40,28 @@ Sibling repo to `~/nana-agent-loop`.
+ - `docs/` — design docs; `docs/shippable-nana-pi-options-2026-09-02.md` is the ratified
+   shippability plan.
+ 
++## Requirements-first
++
++A project here keeps a standing, numbered contract — `REQUIREMENTS.md` — alongside its code, and
++new behaviour starts there: a requirement diff (add, split or retire a row; IDs are never
++renumbered), then tests carrying `req: R-nnn` markers, then the code. A trace check in the suite
++fails when a status disagrees with the markers, so the ledger cannot quietly overclaim; before a
++row is flipped to `implemented` somebody has to name the clause each cited test pins, and an
++independent reviewer asks exactly that. The same file carries the general engineering bar as rows
++(`Part G`): tunables defined once in a declared config surface with their provenance and no inline
++literals, a six-tag contract header on every module, named exports and injected resources, and a
++generated code map whose `--check` is in the suite and whose `--impact` gives a change's blast
++radius before you touch a module. Both templates ship the file, the rail and the map script, and nana-pi runs them on ITSELF:
++`npm run map` rewrites `docs/code-map.md`, `npm run map:check` fails when the map and the code
++disagree, `npm run map:impact -- <file...>` prints a change's blast radius, and
++`npm run readme:check` holds every README in `readme-check.config.json` to its claims. All
++three are thin shims — `scripts/code-map.mjs`, `scripts/readme-check.mjs` and
++`scripts/requirements-trace.mjs` — over the one copy of each tool that the templates ship, and
++all three run inside `npm test` as well. `nana-setup` installs the `requirements` skill that drives all of it (including an audit mode that
++extracts rows from a project that has none yet) into both pi and Claude Code, plus a
++`packages/nana-setup/claude/rules/nana-standards.md` rule carrying the same bar in prose. The pattern was proven in `~/aml-desk`
++(2026-10-01/02) before it was promoted here.
++
+ ## Dependencies
+ 
+ Nothing in this repo is published to npm and nothing here has a lockfile.
+@@ -50,7 +74,7 @@ the pi-hosted ones. Per component:
+ | `packages/nana-pack/` (the extensions + skills) | pi itself, as an **optional peerDependency** (`@earendil-works/pi-coding-agent: "*"`) — the extensions run inside pi, so pi is the host, not a package they install. No runtime npm dependencies. | Zero-dep `node packages/nana-pack/tests/*.test.mjs`; the ones that load a real extension skip themselves when pi is not installed globally. |
+ | `packages/nana-stage/` (the stage ledger) | Same: pi as an optional peerDependency, no runtime npm dependencies. | Zero-dep node tests. |
+ | `packages/nana-setup/` (the bootstrap) | Node ≥ 22.18 only (the installed objective hook's CLI imports `.ts` via Node's built-in type stripping; older Node → a named `OBJECTIVE UNAVAILABLE` marker and a doctor ✗); no npm dependencies. Shells out to `pi` (registration), `node` (the knowledge build) and `launchctl` (`--desk`, macOS) — each optional, each reported as skipped when missing. | Zero-dep `node packages/nana-setup/tests/*.test.mjs`; every test installs into `os.tmpdir()` via `--home` and never touches the real `~/.claude`, `~/.pi` or LaunchAgents. |
+-| `packages/nana-knowledge/` (the knowledge pull) | Node ≥ 22.18 only — `node:sqlite` (bundled SQLite, FTS5) and Node's TypeScript type stripping; no build step, no npm dependencies, no model calls, and pi is not required (it is an optional peerDependency for manifest consistency only). | Zero-dep `node packages/nana-knowledge/tests/*.test.mjs`; no fixtures outside `os.tmpdir()`. Details: `packages/nana-knowledge/README.md`. |
++| `packages/nana-knowledge/` (the knowledge pull) | Node ≥ 22.18 only — `node:sqlite` (bundled SQLite, FTS5) and Node's TypeScript type stripping; no build step, no npm dependencies, no model calls. pi is an optional peerDependency — the index, the `nana-knowledge` CLI and the Claude Code `UserPromptSubmit` hook run without it — but the package also ships a live pi extension (`packages/nana-knowledge/extensions/nana-knowledge.ts`, manifested in the root `package.json`) that pi loads when the pack is installed. | Zero-dep `node packages/nana-knowledge/tests/*.test.mjs`; no fixtures outside `os.tmpdir()`. Details: `packages/nana-knowledge/README.md`. |
+ | `templates/` (copier scaffolds) | `uv` (which ships `uvx`, how copier runs) for both languages; `pnpm` for the TypeScript template. Generated projects carry their own pinned stacks. | — |
+ | `apps/bench/` (the pi benchmark) | Node ≥ 22.19; **`@earendil-works/pi-coding-agent` ≥ 0.84.4 installed globally (tested on 0.87.1, 2026-09-28)** — spawned as `pi --mode json` per measured run AND imported in-process for token/cost arithmetic (`calculateCost` + the `Usage` type from its bundled `@earendil-works/pi-ai` root export; `ModelRuntime` from the pi root, for offline model pricing). `pi-web-access` 0.28.0 under `apps/bench/.ext/` for profile C only — reviewed, content-pinned in `study.json`, not vendored, installed with `npm i --prefix apps/bench/.ext/pi-web-access pi-web-access@0.28.0`. No npm dependencies of its own. | No Playwright, nothing from npm: all ten `test/*.test.mjs` are zero-dep `node <file>` runs with no model calls. Details: `apps/bench/README.md`. |
+ 
+@@ -59,7 +83,9 @@ the pi-hosted ones. Per component:
+ `npm test` from the repo root (`scripts/test.mjs`) runs every `packages/*/tests/*.test.mjs`
+ and `apps/desk/test/*.test.mjs` one file at a time, each from its package dir with a fresh
+ temp `HOME`/`USERPROFILE`, prints one PASS/FAIL/SKIP line per file plus a total, and exits 1
+-if any file fails. `apps/bench/test/*.test.mjs` is in it (stubs, zero model calls); the `*.e2e.mjs` browser suites are not.
++if any file fails — also when no file matched the filter, or a `--self-test` fixture missed
++its expected verdict; 130 on Ctrl-C (SIGINT) and 143 on SIGTERM, each after killing the
++active test's process tree. `apps/bench/test/*.test.mjs` is in it (stubs, zero model calls); the `*.e2e.mjs` browser suites are not.
+ `npm test -- <substring>` narrows the set; `--verbose` streams output; `--self-test` adds a
+ deliberately failing file to prove the runner turns red.
+ 
+@@ -77,15 +103,17 @@ The experience has **two halves**, and both are installed from this repo:
+    ```bash
+    node packages/nana-setup/bin/nana-setup.mjs install          # idempotent; re-run any time
+    node packages/nana-setup/bin/nana-setup.mjs install --desk   # + the desk launchd service (macOS)
+-   node packages/nana-setup/bin/nana-setup.mjs doctor           # one ✓/✗ per piece; exits 1 on any ✗
++   node packages/nana-setup/bin/nana-setup.mjs doctor           # one ✓ or ✗ per piece; exits 1 on any ✗
+    ```
+ 
+    `doctor` is the check to run on a fresh machine, and whenever a session feels
+-   under-informed. Hooks and rules are installed as **symlinks into the clone**, so a `git pull`
+-   updates them with no reinstall.
++   under-informed. Hooks, rules and the `requirements` skill are installed as **symlinks into the
++   clone**, so a `git pull` updates them with no reinstall — and the skill symlink points at the
++   same `packages/nana-pack/skills/requirements` directory pi reads, so both runtimes get one
++   source, never two drifting copies.
+ 
+    **What stays private:** `~/.claude/rules/nana-personal.md` — who you are, how you want to be
+-   talked to. It is never in this repo. The repo ships `nana-personal.example.md`, and the
++   talked to. It is never in this repo. The repo ships `packages/nana-setup/claude/rules/nana-personal.example.md`, and the
+    installer copies it into place **only when the file is absent**, then never reads or rewrites
+    it. **What it never overwrites:** that file, an existing `~/.pi/agent/nana-pack.json` or
+    objective file, and any hook, setting or package entry already present — a hook already wired
+@@ -208,5 +236,5 @@ node /path/to/nana-pi/packages/nana-setup/bin/nana-setup.mjs doctor
+   no `copier update` relationship; layer `adopt-py`/`adopt-ts` on top later for
+   the pinned stack. Outside pi, `nana-setup project` does the seed half.
+ 
+-Canonical upstream coordinates: repo `earendil-works/pi`, npm `@earendil-works/pi-coding-agent`
++Canonical upstream coordinates: repo <https://github.com/earendil-works/pi>, npm `@earendil-works/pi-coding-agent`
+ (the `@mariozechner/*` scope is deprecated). Latest at repo creation: 0.84.4, Node ≥22.19.
+diff --git a/copier.yml b/copier.yml
+index b99e6972..25097d55 100644
+--- a/copier.yml
++++ b/copier.yml
+@@ -7,13 +7,17 @@
+ _min_copier_version: "9.0.0"
+ _subdirectory: "templates/{{ language }}/template"
+ 
+-# The three project-frontier seeds are emitted in BOTH modes (scaffold and adopt) but never
++# The project-frontier seeds are emitted in BOTH modes (scaffold and adopt) but never
+ # overwrite a real one: in an adopted repo these files already carry live content, and copier
+ # would otherwise prompt-or-clobber. Paths are destination-relative and post-render.
+ _skip_if_exists:
+   - "OBJECTIVE.md"
+   - "HANDOFF.md"
++  - "REQUIREMENTS.md"
+   - "docs/sessions/README.md"
++  # the code map is GENERATED: the template only ever seeds it (a rendered seed in
++  # scaffold mode, a placeholder in adopt mode), and must never overwrite the real one
++  - "docs/code-map.md"
+ 
+ language:
+   type: str
+diff --git a/docs/reviews/requirements-first-2026-10-02-sol-r1.md b/docs/reviews/requirements-first-2026-10-02-sol-r1.md
+new file mode 100644
+index 00000000..b52d3328
+--- /dev/null
++++ b/docs/reviews/requirements-first-2026-10-02-sol-r1.md
+@@ -0,0 +1,105 @@
++# Review — requirements-first promotion
++
++## Findings
++
++### CRITICAL — the Win32 skill mirror follows an existing directory symlink and overwrites its target
++
++**Path:** `packages/nana-setup/lib/steps.mjs:106-115`
++
++`linkSkill()` checks the skill-directory entry only on the POSIX branch. On the Win32 branch it immediately calls `linkFile(target/SKILL.md, ..., copyInstead: true)`. If `~/.claude/skills/requirements` is a directory symlink/junction, resolving `target/SKILL.md` traverses that entry. `linkFile` only sees the final regular file, backs it up, and replaces it in the linked external directory. This directly contradicts the comment at lines 102-104 and can modify content outside `~/.claude`.
++
++I reproduced this without touching the real home by creating a temporary `~/.claude/skills/requirements -> /tmp/.../victim`, putting owner content in `victim/SKILL.md`, and running the installer with `NANA_SETUP_PLATFORM=win32`. It exited **0**, left the directory symlink in place, changed the victim's first line from `OWNER CONTENT` to `---`, and created `victim/SKILL.md.bak-20261002`. The installer reported `skill requirements updated 1 file copied`. The existing Win32 test covers a regular target directory and a symlink at the *file* level, not a symlink/junction at the skill-directory level.
++
++**Minimal fix:** before enumerating/copying files on Win32, `lstat` the `target` directory itself. Refuse a symlink/junction or non-directory as `PROBLEM` without traversing it; only mirror into an actual directory created/owned at that path. Add the exact directory-link-to-victim regression test and assert install exits 1 and the victim tree is byte-identical.
++
++### HIGH — adopt mode installs neither a trace rail nor an honest initial ledger
++
++**Paths:**
++- `templates/python/template/REQUIREMENTS.md.jinja:45-53`
++- `templates/typescript/template/REQUIREMENTS.md.jinja:43-51`
++- `templates/_shared/requirements-general.md:25,35-37`
++- `packages/nana-pack/skills/adopt-py/SKILL.md:47-48,90-98`
++- `packages/nana-pack/skills/adopt-ts/SKILL.md:63-66,106-114`
++- `templates/python/template/{% if not adopt %}tests{% endif %}/conftest.py:1`
++- `templates/typescript/template/{% if not adopt %}tests{% endif %}/requirements-trace.test.ts:167-175`
++
++Both adopt renders emitted `REQUIREMENTS.md`, the map script/config, and the post-edit map check, but emitted no `tests/` rail and no `docs/code-map.md`. Each ledger nevertheless contained five `implemented` rows: R-001 cites the scaffold-only smoke test, while G-004/G-009/G-010/G-011 cite scaffold-only code-map tests. The blockquote telling adopters to “confirm ... or downgrade” does not make those current status claims honest, and no emitted rail exists to fail them. The skills defer the audit until step 9, after step 7 says validation must be green; their “configs only” payload descriptions also omit the newly emitted requirements/map files.
++
++Observed on clean adopt renders:
++
++- Python: `tests dir: no; docs/code-map: no; implemented rows: 5`; `python3 scripts/code_map.py --check` exited 1 with `docs/code-map.md does not exist`.
++- TypeScript: the same absence and five claims; `node scripts/code-map.mjs --check` exited 1 with `docs/code-map.md does not exist`.
++
++Thus adoption starts with a knowingly false ledger, an always-red post-edit map command, and no mechanism by which future marker/status drift can fail the suite. This misses the brief's central promise that adopted projects inherit the rail.
++
++**Minimal fix:** make the requirement template conditional on `adopt`: do not assert the scaffold product row, and initialize all locally unverified Part G rows as `untested` (or `violated` only after the audit proves that). Supply a language-appropriate rail integration in adopt mode, or install a standalone zero-dependency trace checker and wire it into the adopted project's reconciled test command. Generate/reconcile `docs/code-map.md` before enabling `--check`, and move the audit/reconciliation before the “all green” validation step. Update the payload descriptions to name every emitted file.
++
++### HIGH — “every module” excludes tests and scripts, so dropping a header there stays green
++
++**Paths:**
++- `templates/_shared/requirements-general.md:25,35-36`
++- `templates/python/template/code-map.config.json.jinja:2`
++- `templates/typescript/template/code-map.config.json.jinja:2`
++- `templates/python/template/scripts/code_map.py:532-545`
++- `templates/typescript/template/scripts/code-map.mjs:554-578`
++
++G-004 says **every module** has a header, G-009 says the map lists **every module**, and G-010 says a headerless module fails the suite. Both generated configs only map `src`, however. The shipped tests and scripts happen to carry headers but are outside enforcement forever.
++
++I removed the entire six-tag header from rendered `tests/smoke.test.ts`. `node scripts/code-map.mjs --check` still exited 0 (`code map: 1 modules over src; ... 0 problem(s)`), and the full Vitest suite remained green (`Test Files 3 passed`, `Tests 21 passed`). By contrast, removing the header from `src/index.ts` correctly failed and named `src/index.ts: no contract header`.
++
++**Minimal fix:** either narrow the rows and all prose to “every module under the configured production roots,” or fulfill the stated contract by mapping `tests/` and `scripts/` too. If the latter, model the explicit G-007 test exemption so test imports do not create false layer failures, regenerate the seed maps, and add header-drop mutations outside `src`.
++
++### MEDIUM — nested tests are invisible to both trace rails
++
++**Paths:**
++- `templates/python/template/{% if not adopt %}tests{% endif %}/conftest.py:131-138`
++- `templates/typescript/template/{% if not adopt %}tests{% endif %}/requirements-trace.ts:144-162`
++
++Python uses non-recursive `directory.glob("test_*.py")`; TypeScript calls `readdirSync(dir)` only at the top level. Feature-oriented projects commonly put tests in subdirectories, and both templates explicitly recommend tests mirroring feature folders.
++
++I added `tests/nested/unknown.test.ts` with `// req: R-999`. Vitest ran that test, but the rail reported only five traced IDs and the suite exited 0: `Test Files 4 passed`, `Tests 22 passed`. An unknown marker in a top-level test correctly failed and named R-999.
++
++**Minimal fix:** recurse deterministically (`rglob` in Python; an explicit sorted walk in TypeScript), preserve paths relative to project root in citations, and add nested unknown-ID/status/citation fixtures.
++
++### MEDIUM — `implemented` does not require evidence naming a test
++
++**Paths:**
++- `templates/python/template/{% if not adopt %}tests{% endif %}/conftest.py:141-158`
++- `templates/typescript/template/{% if not adopt %}tests{% endif %}/requirements-trace.ts:60-89,187-205`
++
++The documented status contract says `implemented` means the evidence cell names the asserting test. The rail only validates local citations that happen to parse; an implemented row with a marker and evidence `—` (or arbitrary prose) passes because `have` is nonempty and `row.local` is empty.
++
++I changed rendered R-001's evidence to `—` while retaining its marker. The full TypeScript suite exited 0 (`Test Files 3 passed`, `Tests 21 passed`). The requested nonexistent-title mutation *does* correctly fail when a syntactically local citation is present.
++
++**Minimal fix:** require every non-external `implemented` row to have at least one well-formed local `tests/...::<title/name>` citation, reject unclassified citation text, and then require each citation to be present among that row's marked tests. Add empty/malformed/mixed evidence tests in both implementations.
++
++### MEDIUM — the Python “import graph” silently omits literal dynamic imports
++
++**Path:** `templates/python/template/scripts/code_map.py:295-326`
++
++`_import_targets()` recognizes only `ast.Import` and `ast.ImportFrom`. Literal `importlib.import_module("package.module")` and `__import__("package.module")` edges are silently absent, so layer checks and `--impact` can be wrong-green for a normal plugin/lazy-loading layout.
++
++I added a header-valid `src/py_review/late.py` and loaded it from `__init__.py` with `importlib.import_module("py_review.late")`. After regenerating, `--check` exited 0 over two modules, but the map showed `__init__.py` with `callees —`; impact therefore omitted the loaded module. The static relative/absolute Python fixtures and TypeScript static/bare/dynamic `.js -> .ts` fixtures pass.
++
++**Minimal fix:** recognize literal-string `importlib.import_module`/`__import__` calls and resolve them through the same package index. For dynamic expressions that cannot be resolved, either report an explicit unmapped-dynamic-import problem or document a declared-edge escape hatch; do not silently claim a complete graph.
++
++## End-to-end and mutation evidence
++
++I rendered all four variants from this dirty checkout using the requested `uvx copier copy --trust --vcs-ref HEAD ...` form. Copier explicitly reported `DirtyLocalWarning: Dirty template changes included automatically`.
++
++- Python scaffold: `uv sync` succeeded; `uv run pytest` collected 26 tests and ended `26 passed in 1.40s`, `requirements: 12 total (5 implemented · 7 untested); 5 traced by tests`, coverage 100% against the 85% floor.
++- TypeScript scaffold: `pnpm install` succeeded; `pnpm check` completed typecheck, Biome, and Vitest. It ended `Test Files 3 passed (3)`, `Tests 21 passed (21)`, with the same 12-row/5-traced summary. Biome printed one deprecation info for `linter.recommended`, not a failure.
++- Python and TypeScript adopt renders both completed, exposing the adopt defects above.
++- Focused repository tests passed: `templates-render.test.mjs` (14 PASS lines), `install.test.mjs`, and `skills-and-standards.test.mjs` (`SUMMARY PASS=46 FAIL=0 SKIP=0`). The installer failure above is an uncovered directory-link case.
++
++Requested source/ledger mutations against the rendered TypeScript scaffold behaved as follows:
++
++- removed `src/index.ts` header: exit 1, named the missing header;
++- flipped R-001 to `untested`: exit 1, named stale R-001;
++- added a reverse `core -> ui` import after declaring two layers: exit 1, named `against the layer direction (core -> ui)`;
++- added top-level marker R-999: exit 1, named unknown R-999;
++- cited a nonexistent test title: exit 1, named the exact missing title.
++
++The additional test-header, nested-test, and empty-evidence mutations above identify important wrong-green boundaries despite those five happy failure paths.
++
++VERDICT: BLOCK
+diff --git a/docs/reviews/requirements-first-2026-10-02-sol-r2.md b/docs/reviews/requirements-first-2026-10-02-sol-r2.md
+new file mode 100644
+index 00000000..cc869395
+--- /dev/null
++++ b/docs/reviews/requirements-first-2026-10-02-sol-r2.md
+@@ -0,0 +1,103 @@
++## Findings
++
++### HIGH — README contract ignores inline commands, so the required mutation stays green
++
++**Paths:**  
++- `templates/typescript/template/scripts/readme-check.mjs:259-300`  
++- `templates/python/template/scripts/readme_check.py:220-253`  
++- `packages/nana-pack/tests/readme-check.test.mjs:1-39`  
++- `README.md:57-60`
++
++`commandClaims()` only examines shell-fenced lines. Commands shown inline in backticks are not checked, despite G-012 requiring **every command** named by a README to exist and run as written.
++
++I mutation-tested the repo-level test in a scratch copy by changing the inline `npm test` at `README.md:60` to `npm nope`. `packages/nana-pack/tests/readme-check.test.mjs` still exited 0 with “443 claims checked; 0 problem(s).” Thus the requested broken-README-command mutation does not reliably turn the test red.
++
++This affects both shipped implementations, and many commands in the seven checked READMEs are inline.
++
++**Minimal fix:** recognize command-shaped inline code spans as command claims in both implementations, and add a repo-level mutation test that changes an inline `npm test`/`npm run …` claim and requires failure.
++
++---
++
++### HIGH — Self-hosted requirement statuses materially overclaim their cited evidence
++
++**Paths:**  
++- `REQUIREMENTS.md:180` (`R-140`)  
++- `REQUIREMENTS.md:276` (`R-708`)  
++- `REQUIREMENTS.md:539` (`R-410`)  
++- `REQUIREMENTS.md:681-682` (`R-513`, `R-514`)  
++- `REQUIREMENTS.md:708-709` (`R-530`, `R-531`)
++
++I sampled 25 rows across Parts A–C using a fixed random seed (`20261002`): 19 were `implemented`. At least seven of those rows contain clauses not pinned by the cited calls:
++
++- **R-140:** no cited call asserts that the ancestor path is supplied. That assertion exists adjacent to a marked call at `handoff-store.test.mjs:108`, but is itself unmarked and uncited.
++- **R-708:** the strongest marked test at `review-ledger.test.mjs:396` is absent because its title contains backticks. The evidence cell was split into bogus external-looking fragments, ``head:<sha>`` and ``snapshot:<64hex>}``, plus weaker tests that do not pin ledger serialization.
++- **R-410:** citations do not pin the empty/headerless refusal clauses or all “left untouched” clauses.
++- **R-513:** citations omit provider retries, project trust, and replacement rather than inheritance.
++- **R-514:** citations omit the missing-source case and do not establish refusal before spend.
++- **R-530:** citations omit the unspawnable-command, empty-key and drift clauses.
++- **R-531:** manually aggregating an input already containing `ok: null` does not establish that every grader error is recorded undecided.
++
++This is not merely missing redundant evidence: the project’s stated convention binds evidence to an individual marked `check(...)`, not nearby assertions. The structural rail is green because it validates marker/citation identity, not whether the cited assertion covers every clause.
++
++I also sampled ten markers at random. All ten correctly bound to the intended first call on the following line; I found no marker-parser misbinding or tautological assertion in that marker sample.
++
++**Minimal fix:** split compound rows or add markers and exact citations to every clause-bearing assertion. Correct R-708’s citation so the full marked title is representable without nested backticks. Then independently re-audit all 416 `implemented` rows, not only this sample.
++
++---
++
++### HIGH — Canonical `npm test` is red in the review-worker environment
++
++**Paths:**  
++- `scripts/test.mjs:279-283`  
++- `packages/nana-pack/extensions/nana-handoff.ts:313-315,447-449`
++
++The runner creates a fresh `HOME` but copies every other ambient variable unchanged:
++
++```js
++const env = { ...process.env, HOME: home, USERPROFILE: home };
++```
++
++Review workers intentionally inherit `NANA_HANDOFF=off`. Under that environment, the handoff extension skips both reads and writes, while its ordinary artifact tests assume writer behavior.
++
++I ran the complete suite with a fresh HOME and the current ambient environment:
++
++- **88 files**
++- **85 PASS, 2 FAIL, 1 SKIP**
++- **5398 passing checks**
++- failures:
++  - `packages/nana-pack/tests/handoff-artifact.test.mjs`
++  - `packages/nana-pack/tests/handoff-symlink.test.mjs`
++
++Both failed because expected handoff files were never written. Re-running those files with `NANA_HANDOFF` removed produced 2/2 passing files.
++
++This means the canonical suite is not hermetic in the exact `pi-review`/worker context used to review it.
++
++**Minimal fix:** delete `NANA_HANDOFF` from the child environment in `scripts/test.mjs`, or explicitly normalize it in every test not testing role suppression. Add a runner regression test with ambient `NANA_HANDOFF=off`.
++
++---
++
++### MEDIUM — nana-pi’s root code map excludes every test root despite the self-hosting brief
++
++**Paths:**  
++- `code-map.config.json:7-26`  
++- `REQUIREMENTS.md:738-744`
++
++The root config maps apps, scripts and package production directories, but explicitly ignores `apps/desk/test` and `apps/bench/test`; none of the four `packages/*/tests` directories are roots at all. There is no root `testRoots` or `layerExempt` declaration.
++
++Consequently the self-hosting map checks only 73 production modules, while the brief says the root config has test roots layer-exempt. Dropping a header from an existing repo test cannot fail this map because those files are outside it. The prose in Part G narrows “every module” to make this exclusion legal, but that contradicts the requested self-hosting shape and the round-one correction that tests are modules too.
++
++The template configs themselves are correct: both map `src`, `scripts`, and a layer-exempt `tests` root, and the render test proves a dropped scaffold test header is red.
++
++**Minimal fix:** add all six collected test roots to the root config as layer-exempt roots, add contract headers to their modules, regenerate `docs/code-map.md`, and mutation-test a header removed from an existing package/app test.
++
++## Verification performed
++
++- **Round-one CRITICAL reproduced:** `packages/nana-setup/tests/skills-and-standards.test.mjs` passed all 73 checks. Forced-win32 directory-symlink installation exited 1, named the obstruction, left the external victim byte-identical, wrote no backup through the link, and behaved identically under dry-run. POSIX relinking also left the victim unchanged.
++- **Adopt mode reproduced from this checkout:** both Python and TypeScript renders succeeded. Each emitted no product rows, all G rows were `untested`, rail markers were `req-candidate:`, initial map `--check` failed naming the regenerate command, and one regeneration made it green.
++- **Other round-one fixes:** template configs cover `src`, `scripts`, and tests; dropped test headers fail; recursive nested-test code and root-relative citations are present; implemented rows require a well-formed local citation; marker calls may appear anywhere on the next line; literal Python `importlib.import_module`/`__import__` edges resolve and a nonliteral argument reports `unmapped dynamic import`. Focused reproductions passed.
++- **Repo-level mutations:** dropping `scripts/test.mjs`’s header made `code-map.test.mjs` fail; flipping R-001 to `untested` made `requirements-trace.test.mjs` fail. The inline broken README command did **not** fail, as reported above.
++- **Shims:** `scripts/code-map.mjs`, `scripts/readme-check.mjs`, and `scripts/requirements-trace.mjs` import and execute the template implementations directly; no copied implementation was found.
++- **Exempt modules:** all three bench exemptions match the closed study’s recorded SHA-256 exactly.
++- **READMEs/runtime diff:** the nana-stage README agrees with its three modules and tests. The desk and bench claim corrections inspected match current code. Outside the intended installer addition (`nana-standards` plus the shared requirements skill), modified runtime modules contain contract-header comments only; I found no unrelated pack, desk, bench, knowledge, or stage behavior change.
++
++VERDICT: BLOCK
+diff --git a/docs/reviews/requirements-first-2026-10-02-sol-r3.md b/docs/reviews/requirements-first-2026-10-02-sol-r3.md
+new file mode 100644
+index 00000000..8486b360
+--- /dev/null
++++ b/docs/reviews/requirements-first-2026-10-02-sol-r3.md
+@@ -0,0 +1,64 @@
++# Round 3 review
++
++## Findings
++
++### HIGH — The clause-level audit remains wrong-green
++
++**Paths:** `REQUIREMENTS.md:141,174,274,405,538,632,646,661,681`
++
++Fresh random sample seed **745343261**, population 427 implemented rows across Parts A–C:
++
++- **PINS (16/25):** R-133, R-738, R-340, R-176, R-036, R-164, R-088, R-257, R-039, R-183, R-722, R-300, R-136, R-009, R-076, R-025.
++- **PARTIAL (9/25):** R-104, R-131, R-231, R-400, R-447, R-456, R-461, R-507, R-701.
++- **PINS rate: 64% (16/25).**
++
++Representative failures:
++
++- `REQUIREMENTS.md:538` leaves R-400 implemented with its default-port clause even though R-462 immediately records that exact clause as untested. Its evidence only exercises `DESK_PORT=0`; it does not pin default port 7317 or the ordinary override clause.
++- `REQUIREMENTS.md:681` claims R-507’s four-way success conjunction. The evidence cell itself notes that no run-level nonzero-exit case is asserted; removing the clean-exit branch can remain green.
++- `REQUIREMENTS.md:405` claims each pull-log row carries `ms`, but `packages/nana-knowledge/tests/hook.test.mjs:166-169` checks ts/cwd/session/tokens/hits and never checks `ms`.
++- `REQUIREMENTS.md:141` includes undefined-signal handling, but the relevant assertions at `packages/nana-pack/tests/receipt-binding.test.mjs:173-175` are neither marked nor cited.
++- `REQUIREMENTS.md:174` claims case-insensitive and real-parent handling, while the cited `handoff-trust` cases use lowercase canonical paths only.
++- `REQUIREMENTS.md:274` has no cited exit-zero/empty-output case for R-701.
++- R-447 does not prove the listeners bind **only** loopback; fetching via loopback remains green if the server binds all interfaces.
++- R-456 and R-461 have useful adjacent assertions, but the clauses concerning untouched targets/non-object child events are not the checks marked and cited by those rows.
++
++This is not merely missing coverage: the rail reports **432 implemented / 0 problems** while multiple implemented sentences are only partly evidenced. That is the review brief’s blocking class: a wrong-green rail hiding false ledger claims.
++
++**Minimal fix:** split the unpinned clauses into new `untested` rows or add direct mutation-sensitive assertions and cite/mark those exact calls. At minimum, reduce R-400 to the ephemeral-port clause, retain R-462 for the default, separately classify the normal override clause, and correct the other eight sampled rows above.
++
++## Marker binding and tautology audit
++
++Fresh marker sample seed **4032185891**, population 1,471 marker blocks: **10/10 bound to the intended first call on the next line**. Sampled IDs were R-070, R-437, R-512, R-069, R-316, R-342, R-422, R-102, R-335 and R-716.
++
++No sampled evidence call was tautological. A global scan found one marked `check(..., true)` at `packages/nana-knowledge/tests/hook.test.mjs:181`; it is not cited in R-225’s evidence, and the cited `execFileSync` checks independently require exit zero.
++
++## Claimed-fix verification
++
++### Round 1
++
++- **Critical win32 directory-link traversal:** reproduced through `packages/nana-setup/tests/skills-and-standards.test.mjs`. All **73 checks passed**, including forced-win32 refusal, exit 1, byte-identical victim tree, no backup outside `~/.claude`, unchanged link, dry-run and doctor behavior. The pre-write `lstat` walk in `packages/nana-setup/lib/steps.mjs` is real.
++- **Adopt mode:** both TypeScript and Python rendered from this checkout. No product rows or implemented rows appeared; all G rows were untested; markers rendered as `req-candidate:`. Initial map check failed naming regeneration, one regeneration made it green.
++- Src/scripts/tests roots, recursive requirement walks, citation validation and Python literal dynamic-import handling are present with their template self-tests. Rendered test-header deletion failed as required.
++
++### Round 2
++
++1. **Inline README commands:** verified. `readme-check` reports **506 claims / 0 problems**. Scratch mutation from inline `npm test` to `npm nope` failed naming the README line.
++2. **Clause audit:** **not fixed**, as detailed above; fresh PINS rate was 64%.
++3. **Ambient handoff environment:** verified with the requested command:
++
++   `NANA_HANDOFF=off npm test -- handoff test-runner`
++
++   Result: **7 files passed, 232 checks passed**, including the external runner tests.
++4. **Mapped test roots:** verified. Map contains **162 modules**, all six collected test roots are layer-exempt, and a scratch deletion of a test module header failed `--check` naming that module.
++
++## Mutation and integration checks
++
++- Dropped test header in scratch copy: detected.
++- Flipped R-001 from implemented to untested in scratch copy: rail exited 1 with `R-001 is 'untested' but 3 test(s) trace it`.
++- Broken inline README command in scratch copy: detected.
++- Shims import the template implementations directly; they are not copied generators.
++- Full suite under a fresh outer HOME: **89 files, 88 PASS, 1 declared SKIP, 0 FAIL, 0 WARN; 5,442 checks passed**.
++- Runtime diff review found only the intended installer skill/rule installation and test-runner environment scrub as substantive runtime changes; other pack, desk, bench and stage module changes are contract headers. The new nana-stage README matches its exported modules, extension behavior and tests.
++
++VERDICT: BLOCK
+diff --git a/packages/nana-pack/skills/adopt-py/SKILL.md b/packages/nana-pack/skills/adopt-py/SKILL.md
+index 9ed8b779..0f4ba5f7 100644
+--- a/packages/nana-pack/skills/adopt-py/SKILL.md
++++ b/packages/nana-pack/skills/adopt-py/SKILL.md
+@@ -31,7 +31,9 @@ reconciliation surface — nothing is lost because the tree starts clean.
+    package name. Measure the baseline: does the suite pass, at what coverage
+    (`pytest --cov` if cheap). You need the coverage number for step 5.
+ 2. **Present the plan and get an OK** — what lands (tool pins, `.pi` post-edit
+-   preset, CI workflow, root AGENTS.md, answers file), what gets merged (their
++   preset, CI workflow, root AGENTS.md, answers file, and the requirements rail:
++   `REQUIREMENTS.md`, the map generator and three files under `tests/` — see
++   step 3), what gets merged (their
+    `[project]` metadata + deps into the pinned pyproject, .gitignore union),
+    what is never touched (source tree and tests — adopt does not restructure
+    code), and the staged-strictness expectations from step 5.
+@@ -44,8 +46,24 @@ reconciliation surface — nothing is lost because the tree starts clean.
+    (One line on purpose — it must work in PowerShell too, where bash's `\`
+    continuation breaks.)
+ 
+-   Adopt mode emits configs only: pyproject, pre-commit, CI, root AGENTS.md,
+-   `.pi/nana-pack.json`, `.copier-answers.yml`. No README/src/tests starters.
++   Adopt mode emits the configs AND the requirements rail — no source code:
++
++   - configs: pyproject, pre-commit, CI, root AGENTS.md, `.pi/nana-pack.json`,
++     `.copier-answers.yml`;
++   - `REQUIREMENTS.md` with the standard `Part G` block, every G row
++     `untested` and no product rows — the project's own behaviour is step 7's
++     work;
++   - `code-map.config.json` and the generator `scripts/code_map.py`;
++   - a PLACEHOLDER `docs/code-map.md`. The first `--check` reports it stale and
++     names the one command that regenerates it (`uv run python
++     scripts/code_map.py`, or `python3 scripts/code_map.py` — it needs no deps);
++   - three rail files under `tests/`: the trace plugin `tests/conftest.py` and
++     its self-tests `tests/test_requirements_trace.py` and
++     `tests/test_code_map.py`. Their markers render as `req-candidate:`, not
++     `req:`, so the rail stays green until a row is promoted — promote one by
++     renaming its marker to `req:` and citing the test in the row.
++
++   No README/src/tests starters beyond those three.
+ 4. **Reconcile from `git diff`** — merge THEIR content into OUR structure,
+    file by file:
+    - `pyproject.toml`: restore their `[project]` table (name, version, deps,
+@@ -64,6 +82,13 @@ reconciliation surface — nothing is lost because the tree starts clean.
+    - `AGENTS.md`: fold any existing AGENTS/CLAUDE.md content in, write the
+      real Layout section (the template leaves a placeholder comment), keep it
+      one screen.
++   - **The rail files, if those names were already taken.** `--overwrite` means
++     an existing `tests/conftest.py` — or any same-named rail file — was
++     REPLACED, not merged. The `git diff` this step already reads is the
++     recovery: fold their conftest content (fixtures, plugins, path setup) back
++     in alongside the template's plugin, keeping both. A project whose tests do
++     not live in `tests/` moves the three rail files into the real test
++     directory and updates the citations that name them.
+ 5. **Stage the strictness** — legacy code won't be green day one; pins stay,
+    escapes are recorded:
+    - `uv run ruff format .`, then `ruff check --fix`; fix the cheap remainder,
+@@ -81,9 +106,22 @@ reconciliation surface — nothing is lost because the tree starts clean.
+      85, not the step-1 baseline; note the ratchet target in AGENTS.md.
+ 6. **Per-folder AGENTS.md**: author a lean one (one screen max) for each major
+    source folder whose purpose isn't obvious from its name.
+-7. **Validate**: `uv sync`, `uv run pre-commit install`, then all four gates —
++7. **Run the requirements audit mode — BEFORE the gates.** The suite cannot be
++   honestly green until this is done: the rail's project-wide self-test fails
++   while mapped modules have no contract header, and the first `--check` fails
++   while `docs/code-map.md` is still the placeholder. The overlay brings the
++   toolchain and a `REQUIREMENTS.md` whose `Part G` rows exist, but the project's
++   own behaviour is nowhere in it — and an adopted codebase is exactly where
++   nobody knows what it promises. Use the `requirements` skill in audit mode:
++   extract EARS rows from the design docs, `HANDOFF.md` and the test suite with
++   read-only workers, place the `# req:` markers, then do the conflicts +
++   failing-now pass and carry the conflicts in `Open questions` with whose call
++   each one is. Generate the real map once (`uv run python scripts/code_map.py`).
++   Expect `Part G` rows to land `violated` on a legacy codebase — that is the
++   honest state and the ratchet list, same as the mypy overrides.
++8. **Validate**: `uv sync`, `uv run pre-commit install`, then all four gates —
+    `ruff check .`, `ruff format --check .`, `mypy`, `pytest` — green.
+-8. **Commit the adoption as one commit** (it must include
++9. **Commit the adoption as one commit** (it must include
+    `.copier-answers.yml` — the update relationship needs it git-tracked), then
+    prove the relationship: `uvx copier update --pretend --defaults` runs clean.
+ 
+diff --git a/packages/nana-pack/skills/adopt-structure/SKILL.md b/packages/nana-pack/skills/adopt-structure/SKILL.md
+index 7f3a4fa6..9bf5e9d6 100644
+--- a/packages/nana-pack/skills/adopt-structure/SKILL.md
++++ b/packages/nana-pack/skills/adopt-structure/SKILL.md
+@@ -160,12 +160,25 @@ toolchain overlay (pyproject/tsconfig, gates wired, `copier update`), use
+    On a machine that has `nana-setup`, `nana-setup project <dir>` does exactly
+    this step (plus the month's session file) from any shell, pi or not.
+ 
+-7. **Report** — list the `AGENTS.md` files written/refreshed, the seeds created
++7. **Run the requirements audit mode — before the report, not after it.** What
++   the audit finds is the most important thing the report carries, and a report
++   written first would describe a project whose promises are still unknown. The
++   navigation layer tells an agent where things are; it does not say what the
++   project promises. Offer the `requirements` skill's audit mode: extract EARS
++   rows from the design docs, `HANDOFF.md` and the test suite with read-only
++   workers, add the standard `Part G` engineering block, place the `req:`
++   markers, then do the conflicts + failing-now pass with each conflict carried
++   in `Open questions` naming whose call it is. This skill writes no
++   `REQUIREMENTS.md` itself — it is not one of the files the hard rule above
++   permits.
++
++8. **Report** — list the `AGENTS.md` files written/refreshed, the seeds created
+    vs. left alone (and, when you used the fallback render, that the seeds carry
+-   this project's name and today's date), and whether the `.pi/nana-pack.json` was
+-   created or reconciled. Point the user at the two edits they still owe: the two
+-   DRAFT objective lines, and replacing the post-edit placeholder with their
+-   formatter/linter.
++   this project's name and today's date), whether the `.pi/nana-pack.json` was
++   created or reconciled, and what the audit left behind (rows drafted, conflicts
++   open, rows that are honestly `violated`). Point the user at the two edits they
++   still owe: the two DRAFT objective lines, and replacing the post-edit
++   placeholder with their formatter/linter.
+ 
+ ## Notes
+ 
+diff --git a/packages/nana-pack/skills/adopt-ts/SKILL.md b/packages/nana-pack/skills/adopt-ts/SKILL.md
+index 838e0209..9585badd 100644
+--- a/packages/nana-pack/skills/adopt-ts/SKILL.md
++++ b/packages/nana-pack/skills/adopt-ts/SKILL.md
+@@ -31,7 +31,9 @@ the reconciliation surface — nothing is lost because the tree starts clean.
+    lint/format stack (ESLint/Prettier/Biome), test runner, layout, CI. Note
+    whether the project is ESM or CJS and whether `strict` is already on.
+ 2. **Present the plan and get an OK** — what lands (tsconfig pins, biome.json,
+-   `.pi` post-edit preset, CI, root AGENTS.md, answers file), what gets merged
++   `.pi` post-edit preset, CI, root AGENTS.md, answers file, and the
++   requirements rail: `REQUIREMENTS.md`, the map generator and three files under
++   `tests/` — see step 3), what gets merged
+    (their package.json fields/deps with the pinned scripts + devDeps), what is
+    never touched (source tree and tests). If they run ESLint/Prettier, the
+    plan must say so explicitly: Biome replaces them only with the user's OK —
+@@ -60,9 +62,24 @@ the reconciliation surface — nothing is lost because the tree starts clean.
+    (One line on purpose — it must work in PowerShell too, where bash's `\`
+    continuation breaks.)
+ 
+-   Adopt mode emits configs only: package.json, tsconfig + tsconfig.build,
+-   biome.json, CI, root AGENTS.md, `.pi/nana-pack.json`,
+-   `.copier-answers.yml`. No README/src/tests starters, no pnpm-workspace.
++   Adopt mode emits the configs AND the requirements rail — no source code:
++
++   - configs: package.json, tsconfig + tsconfig.build, biome.json, CI, root
++     AGENTS.md, `.pi/nana-pack.json`, `.copier-answers.yml`;
++   - `REQUIREMENTS.md` with the standard `Part G` block, every G row
++     `untested` and no product rows — the project's own behaviour is step 7's
++     work;
++   - `code-map.config.json` and the generator `scripts/code-map.mjs`;
++   - a PLACEHOLDER `docs/code-map.md`. The first `--check` reports it stale and
++     names the one command that regenerates it (`node scripts/code-map.mjs` —
++     it needs no dependencies);
++   - three rail files under `tests/`: the trace lib `tests/requirements-trace.ts`
++     and its self-tests `tests/requirements-trace.test.ts` and
++     `tests/code-map.test.ts`. Their markers render as `req-candidate:`, not
++     `req:`, so the rail stays green until a row is promoted — promote one by
++     renaming its marker to `req:` and citing the test in the row.
++
++   No README/src/tests starters beyond those three, and no pnpm-workspace.
+ 4. **Reconcile from `git diff`** — merge THEIR content into OUR structure:
+    - `package.json`: restore their fields (name, version, deps, engines, bin,
+      exports…); merge scripts — keep theirs where names collide, add the
+@@ -88,6 +105,12 @@ the reconciliation surface — nothing is lost because the tree starts clean.
+      Layout section, fix Commands to their package manager (and, on the
+      keep-your-linter path, to their linter/formatter — the template's Rules
+      name Biome), one screen.
++   - **The rail files, if those names were already taken.** `--overwrite` means
++     a same-named rail file (a `tests/code-map.test.ts` of their own, say) was
++     REPLACED, not merged. The `git diff` this step already reads is the
++     recovery: restore their content next to the template's, keeping both. A
++     project whose tests do not live in `tests/` moves the three rail files into
++     the real test directory and updates the citations that name them.
+ 5. **Stage the strictness** — pins stay, escapes are recorded:
+    - Run format + lint across the repo; fix the cheap remainder, targeted
+      suppressions with a `// ratchet:` comment for the rest.
+@@ -97,9 +120,22 @@ the reconciliation surface — nothing is lost because the tree starts clean.
+      (NOT `strict`) with a ratchet note in AGENTS.md.
+ 6. **Per-folder AGENTS.md**: author a lean one (one screen max) for each major
+    source folder whose purpose isn't obvious from its name.
+-7. **Validate**: install with their package manager, then typecheck + lint +
++7. **Run the requirements audit mode — BEFORE the gates.** The suite cannot be
++   honestly green until this is done: the rail's project-wide self-test fails
++   while mapped modules have no contract header, and the first `--check` fails
++   while `docs/code-map.md` is still the placeholder. The overlay brings the
++   toolchain and a `REQUIREMENTS.md` whose `Part G` rows exist, but the project's
++   own behaviour is nowhere in it — and an adopted codebase is exactly where
++   nobody knows what it promises. Use the `requirements` skill in audit mode:
++   extract EARS rows from the design docs, `HANDOFF.md` and the test suite with
++   read-only workers, place the `// req:` markers, then do the conflicts +
++   failing-now pass and carry the conflicts in `Open questions` with whose call
++   each one is. Generate the real map once (`node scripts/code-map.mjs`). Expect
++   `Part G` rows to land `violated` on a legacy codebase — that is the honest
++   state and the ratchet list, same as the `@ts-expect-error` escapes.
++8. **Validate**: install with their package manager, then typecheck + lint +
+    test all green.
+-8. **Commit the adoption as one commit** (including `.copier-answers.yml` —
++9. **Commit the adoption as one commit** (including `.copier-answers.yml` —
+    the update relationship needs it git-tracked), then prove the
+    relationship: `uvx copier update --pretend --defaults` runs clean.
+ 
+diff --git a/packages/nana-pack/skills/requirements/SKILL.md b/packages/nana-pack/skills/requirements/SKILL.md
+new file mode 100644
+index 00000000..710a1837
+--- /dev/null
++++ b/packages/nana-pack/skills/requirements/SKILL.md
+@@ -0,0 +1,185 @@
++---
++name: requirements
++description: Work the standing requirement set — REQUIREMENTS.md rows, the `req:` trace rail, sealed tunables, module contract headers, the code map and the README contract. Use when the user mentions requirements, REQUIREMENTS.md, a requirement, trace, "which rows" cover something, no hardcoding, the code map, a module header, the README or readme-check, conflicts between rows, or asks what is failing now. Also for the audit mode that extracts rows from an existing project.
++---
++
++# Requirements — the standing set, the trace rail, the code map
++
++`REQUIREMENTS.md` is the project's numbered, standing contract. It outlives every task.
++Rows are EARS sentences (one `shall` per row, from the Ubiquitous, WHEN, WHILE, IF-THEN and
++WHERE templates) and they spec the **contract, not the design**. IDs are stable: never
++renumbered, never reused; a requirement that leaves the product keeps its ID with status
++`retired`. No `|` inside a cell.
++
++Statuses: `implemented` (a test asserts it, cited `tests/<file>::<test title>` — the project's
++test directory, `tests/` in a nana template) · `untested`
++(the code does it, nothing pins it) · `planned` (designed, not built) · `violated` (the code
++contradicts the row; the cell carries the residual) · `retired`.
++
++Evidence in a sibling repo is cited with the repo as a prefix and that repo's own test directory
++(`other-repo:test/x.test.mjs::title`), lives in that repo's suite, and is exempt from the local rail.
++
++## 1. The workflow — diff, then tests, then code
++
++New behaviour is a **requirement diff first**. In order, every time:
++
++1. **Diff the rows.** Add a row, split a row that now carries two clauses, retire a row the
++   change removes. Never renumber. Write the row before you decide the design — if you cannot
++   state it as one falsifiable `shall` sentence, you do not yet know what you are building.
++2. **Write the tests, carrying the markers.** A `# req: R-001` (Python) or `// req: R-001`
++   (JS/TS) comment directly above the test's call declares the rows that test evidences.
++   Stacked markers merge into one declaration. A new row lands `planned` or `untested` with
++   no marker, or `implemented` with the marker and the test green — never `implemented` ahead
++   of the test.
++3. **Then the code.** The suite is the gate; the rail is what keeps the ledger honest.
++
++The rail fails the suite when a status disagrees with the markers: an `implemented` row with
++no marker and no external evidence, an `untested`/`planned`/`violated` row that a marker
++traces, a marker naming an unknown ID, a duplicate ID, an unknown status, a `|` in a cell.
++
++## 2. Status honesty — the rule that keeps the ledger worth reading
++
++Before you flip a row to `implemented`, **name the clause each cited test pins.** Say it out
++loud, clause by clause. Then:
++
++- **A row's status is the weakest of its clauses.** A three-clause row with two pinned clauses
++  is not `implemented`.
++- **Split rather than overclaim.** If one clause is pinned and one is not, split the row (new
++  ID for the new half, the original keeps its ID) instead of calling the pair implemented.
++- **`violated` carries the residual in its own cell** — what the code actually does, and what
++  is left. A `violated` row with an empty Evidence cell is a dead row; nobody can close it.
++- A test that asserts *near* a clause does not pin it. Value-relative assertions
++  (`threshold ± 1`, "some rows came back") pin nothing a retune could break.
++- Mutation is the cheap proof: break the clause, watch the cited test go red. If it stays
++  green the citation is wrong.
++
++Workers write honest code and an optimistic ledger. That asymmetry is why §6 exists.
++
++## 3. Sealed tunables — no inline literals
++
++A number stated in a row is a **sealed tunable**, not a config default (ruling from the
++aml-desk C10 call, 2026-10-02, generalised):
++
++- Defined **once** per package in that package's declared configuration surface
++  (`config.mjs` / `config.py` / `config.ts`), read by name everywhere else. Never an inline
++  literal at a point of use.
++- **Provenance beside the definition**: the source and date for a measured value, or the word
++  `chosen` and the reason for a chosen one. Contract numbers read
++  `contract (design §n, R-nnn)`.
++- **One test pins each sealed value to its row's number**, so a retune fails naming the row —
++  and the fix is a requirement diff, not a test edit. Every other assertion imports the name.
++- A value that tunes behaviour counts: threshold, cap, weight, budget, timeout, port, path,
++  model name, seed, distribution constant, vocabulary.
++- Retuning a tunable must change **no code**. If it does, the row is `violated`.
++
++Two failure directions to watch for, because they look opposite and are the same defect:
++value-relative tests let a retune pass while silently falsifying the row's text; literals
++duplicated into SQL and oracles make a retune break the build.
++
++## 4. Module headers and the code map
++
++Every module opens with the six-tag contract header:
++
++```
++@module  path/to/module
++@purpose one sentence — if it needs two, the module is two modules
++@inputs  what it reads or is given
++@outputs what it returns, writes or emits
++@effects none | disk | database | network | process
++@errors  the typed errors or statuses it can produce
++```
++
++Standing rules: named exports only (no reaching into another module's internals, private
++helpers or mutable state) · resources with identity or side effects (db handles, clocks,
++random sources, fetchers, file roots) injected at the boundary so the module is exercisable
++without the real resource · imports follow the declared layer direction, and a reverse or
++layer-skipping import fails the check · one purpose per module.
++
++The map is generated from the import graph plus those headers, and the check is in the suite:
++
++```
++map            # regenerate docs/code-map.md
++map:check      # fails on a missing/malformed header, a stale entry, a layer violation
++map:impact -- <changed-files>    # transitive callers and callees: the blast radius
++```
++
++Spelled with the project's runner: `pnpm map:check` / `npm run map:check` over
++`scripts/code-map.mjs`, or `uv run python scripts/code_map.py --check` / `--impact` in a Python
++project. The post-edit check runs `--check` for you where the project wires one.
++
++**Before touching a mapped module, run the impact command on it** and work from the blast radius
++it reports, upstream and downstream. At every land, the check is green: a stale map entry, a
++missing or malformed header or an undeclared cross-layer import blocks the land, and the
++regenerated map is committed with the change.
++
++**The README is checked the same way (G-012).** A README claim is a row whose evidence is the
++readme check, not prose: `pnpm readme:check` / `uv run python scripts/readme_check.py` verifies
++that every command the README shows exists (a `scripts` key, or a real script file), every path
++and file it names resolves, it carries an install, a run and a test section plus a first
++paragraph saying what the project is for, every `--flag` it shows appears in that script's
++source, and every script the project ships is named somewhere in the README. It runs in the
++suite and on every README edit. **When the README names a command that no longer exists, fix
++the README or fix the command — never the check.**
++
++## 5. Audit mode — an existing project with no rows yet
++
++Extract the standing set from what the project already knows, then find what cannot be true.
++
++**Pass 1 — extraction (read-only workers).** One worker per repo or per area, read-only, each
++briefed with:
++
++- **Areas** — the numbered sections the worker must cover (read the design docs, `HANDOFF.md`,
++  phase plans and the test suite; nothing else is a source).
++- **Statuses** — the five above, with the rule that `untested` is the honest default when the
++  code appears to hold a row and nothing checks, and `violated` is for code that contradicts a
++  documented rule.
++- **Evidence form** — `tests/<file>::<test title>` verbatim from the suite (the project's test
++  directory — `tests/` in a nana template), or `<repo>:` prefixed for a sibling, with that
++  repo's own spelling. A title you cannot copy exactly is not evidence.
++- **Extraction notes** — a separate file (`docs/requirements-extraction-<date>.md`): every
++  judgement call on a status, every stale doc claim found, every merged row whose clauses
++  should be split later, every artifact format or join key a consumer binds to. This file is
++  where the honest uncertainty goes so the rows can stay clean.
++
++Assemble the rows yourself; workers draft, the seat owns the file. Allocate ID blocks per
++repo or area up front (`R-001`–`R-199` repo A, `R-200`–`R-299` repo B, …) so later rows never
++need renumbering. Then place the markers mechanically (an idempotent script over the cited
++titles) and get the rail green.
++
++**Pass 2 — conflicts and failing-now.** A second read-only pass, two tables:
++
++- **Conflicts** — rows that cannot all hold at once. Each one: the row IDs, what the conflict
++  is, whose contract has to move, and **whose call it is** (the owner, or the seat). Carry them
++  in `REQUIREMENTS.md` under `## Open questions`, numbered, until ruled. A conflict is not a
++  bug report — it is a decision someone owes.
++- **Failing now** — rows whose status is false against the code or the artifacts: an
++  `implemented` row no test actually pins, a performance row that is a measured miss, a row the
++  committed data contradicts. Correct the statuses the same day the audit lands.
++
++Rule the conflicts that block the work **before** any cleanup pass, or the pass rewrites rows
++it should not touch. Put a general-engineering block (G1 configuration and provenance, G2 module
++boundaries, G3 the code map, G4 documentation — the README contract, G-012) at the end as its own
++Part, so the engineering bar is rows too.
++
++## 6. The review rule
++
++**Any pass that flips rows to `implemented` gets an independent reviewer** who reads the diff
++and asks, for every flipped row: *which clause does this cited test pin?* The reviewer did not
++write the code. Expect to lose rows — on aml-desk six of them, the

@@ -1,0 +1,16 @@
+4ca5e9a03f03000fceee2da5155977c1701d938c
+Mon Oct 12 21:06:54 2026 -0400
+cc-hooks-windows: fix win32-degrade's outside-checkout fixtures for real Windows paths
+
+The Windows CI leg's run on the prior commit showed one new regression: "a good entry beside a
+stale duplicate under the same event reads ✗" failed there (settings-merge's pre-existing
+file-mode failures and the desk/pi-coding-agent breakage are unrelated and present on main's own
+baseline run too). The two new R-1055 fixtures built their "exists outside the checkout" target
+with path.join, which on real Windows gives an ALL-backslash path; targetFromArgv's
+`endsWith('/' + script)` check (matching how desiredHooks() itself builds win32 paths: native
+root plus a forward-slash suffix) then read that entry as not invoking the script at all, making
+it invisible to hookTargets rather than "outside the checkout". Both fixtures now join with a
+literal `/`, so the target is visible on every platform, same as the installer's own paths.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+

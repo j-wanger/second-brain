@@ -1,0 +1,318 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index ed28357a..dffe5e22 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -355,7 +355,7 @@ continue in an unreserved R-2xx block (see Extraction notes).*
+ | R-704 | A slug shall be NFKC-normalized, trimmed, lowercased and whitespace-collapsed, and refused when it holds a separator, .. or a control character, or exceeds 128 chars. | implemented | `packages/nana-pack/tests/review-round.test.mjs::slug: NFKC (fullwidth ≡ ascii)`, `packages/nana-pack/tests/review-round.test.mjs::slug: trim + casefold + collapse whitespace`, `packages/nana-pack/tests/review-round.test.mjs::slug bound is ${SLUG_MAX} (exactly ${SLUG_MAX} accepted)`, `packages/nana-pack/tests/review-round.test.mjs::slug ${JSON.stringify(bad.slice(0, 12))}${bad.length > 12 ? "…" : ""} rejected` |
+ | R-705 | An item shall be the realpath of the git common dir plus the slug, so every worktree of one repository shares an item and the same slug in another repository does not. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::two worktrees: one repo identity in the tally`, `packages/nana-pack/tests/review-ledger.test.mjs::same slug, unrelated repo B: its own item (admitted)`, `packages/nana-pack/tests/review-ledger.test.mjs::worktree W2 at a 4th revision: refused (the item is shared)` |
+ | R-706 | WHERE the cwd is outside git, the tally scope shall be the cwd's realpath. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::outside git, the tally scope is path:<dir>` |
+-| R-833 | WHERE the cwd is outside git, --revision shall be accepted as given. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::outside git, --revision abc accepted` |
++| R-833 | WHERE the cwd is outside git, --revision shall be accepted as given. | untested | split from R-706 2026-10-04 (EARS form batch A3, astra r1 MUST 3): the only cite, `outside git, --revision abc accepted`, checks `.status === 0` (acceptance) only. astra's counterexample substitutes a different literal ('substituted') for whatever --revision value is passed and the citation still passes, since nothing checks that the recorded revision preserves the literal input. Searched for a second assertion checking `roundsOf('plain')[0]?.revision` or similar against the literal 'abc': none found (only `.repo` is checked, by R-706's own cite). |
+ | R-707 | A round shall be one revision. | implemented | `packages/nana-pack/tests/review-round.test.mjs::three revisions = three rounds` |
+ | R-834 | Any number of reviews, reviewers or roles on one revision shall be one round. | implemented | `packages/nana-pack/tests/review-round.test.mjs::sol + astra on one revision = ONE round`, `packages/nana-pack/tests/review-round.test.mjs::ten roles on one revision = ONE round` |
+ | R-708 | WHEN the working tree's content differs from HEAD, the revision shall be the HEAD sha plus a content-snapshot sha256, recorded as head and snapshot in the ledger line, with snapshot null on a clean tree. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::clean tree → the bare HEAD sha`, `packages/nana-pack/tests/review-ledger.test.mjs::the full sha-256 is retained (64 hex)`, `packages/nana-pack/tests/review-ledger.test.mjs::dirty tree review → round 1, ledger line {revision:<sha>+snap:<64hex>, head:<sha>, snapshot:<64hex>}`, `packages/nana-pack/tests/review-ledger.test.mjs::commit the change → a new revision (clean sha, snapshot null), a new round` |
+@@ -363,7 +363,8 @@ continue in an unreserved R-2xx block (see Extraction notes).*
+ | R-710 | Staging shall not change the revision. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::stage the same content → the same revision (index state is not work state), no new round` |
+ | R-835 | A new non-ignored untracked file shall change the revision. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::collapse: an untracked file is part of the state (≠ clean)` |
+ | R-836 | An ignored file or a touch shall not change the revision. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::split: ignored files (*.log, build/) do not change the revision`, `packages/nana-pack/tests/review-ledger.test.mjs::split: touching a file (mtime only) does not change the revision` |
+-| R-711 | Reverting to an already-reviewed state, or re-reviewing a counted revision, shall be admitted earning no new round. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::revert the edit → original revision recognised, no new round`, `packages/nana-pack/tests/review-ledger.test.mjs::re-reviewing an already-counted revision is admitted and earns nothing`, `packages/nana-pack/tests/review-ledger.test.mjs::worktree W2 at A's already-counted revision: admitted, no new round` |
++| R-711 | Reverting to an already-reviewed state shall earn no round. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::revert the edit → original revision recognised, no new round` |
++| R-850 | Re-reviewing a counted revision shall be admitted earning nothing. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::re-reviewing an already-counted revision is admitted and earns nothing`, `packages/nana-pack/tests/review-ledger.test.mjs::worktree W2 at A's already-counted revision: admitted, no new round` |
+ | R-712 | IF any git operation fails THEN admission shall be refused with git's own error and never read as a clean tree. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::corrupt index → refused, the message names git's error, no stack, no round`, `packages/nana-pack/tests/review-ledger.test.mjs::no git HEAD and no --revision → refused`, `packages/nana-pack/tests/review-ledger.test.mjs::unresolvable --revision inside git refused` |
+ | R-713 | WHERE there is a HEAD, --revision shall be refused unless it resolves to HEAD's commit. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::--revision naming a different commit than HEAD is refused (revision derives from HEAD)`, `packages/nana-pack/tests/review-ledger.test.mjs::--revision <short> and --revision HEAD resolve to the same full sha (no new round)`, `packages/nana-pack/tests/review-ledger.test.mjs::explicit --revision HEAD on a dirty tree still carries the snapshot (4th state → refused)` |
+ | R-714 | An in-flight review shall hold a renewing reservation taken under an exclusive lock, so two concurrent launchers cannot both take the last round. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::${item}: exactly one of two concurrent launchers wins the last round`, `packages/nana-pack/tests/review-ledger.test.mjs::the in-flight review holds the last round (check says no)`, `packages/nana-pack/tests/review-ledger.test.mjs::while a renewing review runs past its stale window, another admission sees it in flight` |
+@@ -372,24 +373,29 @@ continue in an unreserved R-2xx block (see Extraction notes).*
+ | R-716 | A stall, infrastructure failure or timeout shall return the reservation, consume no round and leave no reservation behind. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::the crashed attempt consumed no round (3 rounds)`, `packages/nana-pack/tests/review-ledger.test.mjs::…and no reservation is left behind`, `packages/nana-pack/tests/review-ledger.test.mjs::no reservation left behind, no round counted` |
+ | R-717 | WHEN the tree changed during the review, the verdict shall not be recorded as valid. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::edit during the review → exit 1, 'changed during the review', verdict NOT recorded as valid` |
+ | R-838 | WHEN the tree changed during the review, the round shall be consumed for the admitted revision as unverified with the new state recorded. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::…the round IS consumed for the admitted revision (tally: unverified, completedAs = the new state)`, `packages/nana-pack/tests/review-ledger.test.mjs::toctou: an edit made while completion waits on the lock → verdict recorded UNVERIFIED, not valid` |
+-| R-718 | A completion shall own a live reservation, so an expired, consumed or forged one records nothing. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::complete(expired A) refused, NOT recorded`, `packages/nana-pack/tests/review-ledger.test.mjs::completing B twice is refused (its reservation was consumed)`, `packages/nana-pack/tests/review-ledger.test.mjs::a forged reservation id records nothing` |
++| R-718 | A completion shall own a live reservation. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::complete(B) recorded; the item has 3 rounds, never 4` |
++| R-839 | An expired, consumed or forged reservation shall record nothing. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::complete(expired A) refused, NOT recorded`, `packages/nana-pack/tests/review-ledger.test.mjs::completing B twice is refused (its reservation was consumed)`, `packages/nana-pack/tests/review-ledger.test.mjs::a forged reservation id records nothing`, `packages/nana-pack/tests/review-ledger.test.mjs::complete(B) recorded; the item has 3 rounds, never 4` |
+ | R-719 | The cap shall be three rounds per item. | implemented | `packages/nana-pack/tests/review-round.test.mjs::cap is 3` |
+ | R-840 | A fourth revision shall be refused. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::fourth revision refused` |
+ | R-841 | Switching launcher shall not reset the count. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::switching launcher (review-ledger run) does not reset the count` |
+ | R-720 | IF the item is over the cap THEN admission shall be refused unless --over-cap carries a non-blank, non-flag reason. | implemented | `packages/nana-pack/tests/review-round.test.mjs::over cap without a reason refused`, `packages/nana-pack/tests/review-ledger.test.mjs::--over-cap --retries is refused (a flag is not a reason)` |
+-| R-842 | That override shall be recorded with reason, round and timestamp at admission even when that review then fails. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::the override is recorded with reason, round and timestamp`, `packages/nana-pack/tests/review-ledger.test.mjs::repeated FAILED over-cap launches: the audit rotates (never above the cap), overrides still recorded` |
++| R-842 | A valid --over-cap override, admitted because the item is over the cap, shall be recorded with reason, round and timestamp at admission even when that review then fails. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::the override is recorded with reason, round and timestamp`, `packages/nana-pack/tests/review-ledger.test.mjs::repeated FAILED over-cap launches: the audit rotates (never above the cap), overrides still recorded` |
+ | R-721 | The tally shall never rotate. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::the tally never rotates` |
+-| R-843 | A malformed or incomplete tally line shall refuse admission naming file and line rather than granting a free review. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::a corrupted round line refuses admission with file:line`, `packages/nana-pack/tests/review-ledger.test.mjs::a record missing repo/revision is malformed too` |
++| R-843 | A malformed tally line shall refuse admission naming file and line rather than granting a free review. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::a corrupted round line refuses admission with file:line` |
++| R-853 | An incomplete tally line shall likewise refuse admission rather than granting a free review. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::a record missing repo/revision is malformed too` |
+ | R-722 | The audit log shall rotate at its size bound to a single previous generation, never touching the tally, so rotation cannot reset a cap. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::the audit log rotated twice (.1 holds only the 2nd generation; rot's verdicts are gone from it)`, `packages/nana-pack/tests/review-ledger.test.mjs::after two rotations, item rot's 4th revision is still refused`, `packages/nana-pack/tests/review-ledger.test.mjs::repeated FAILED over-cap launches: the audit rotates (never above the cap), overrides still recorded` |
+ | R-723 | Every ledger path shall be a regular file. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::lock path is a directory: refused at once (<3s) with a message, no stack` |
+-| R-844 | A symlink or an unwritable ledger directory shall be refused at once with a message and no stack, before the review runs. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::${name} as a symlink: refused BEFORE the review, target untouched, no stack`, `packages/nana-pack/tests/review-ledger.test.mjs::read-only ledger directory: refused with a clear message, no stack` |
++| R-852 | A directory lock path shall be refused at once with a message and no stack, before the review runs. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::lock path is a directory: refused at once (<3s) with a message, no stack` |
++| R-844 | A symlink or an unwritable ledger directory shall be refused with a message and no stack, before the review runs. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::${name} as a symlink: refused BEFORE the review, target untouched, no stack`, `packages/nana-pack/tests/review-ledger.test.mjs::read-only ledger directory: refused with a clear message, no stack` |
+ | R-724 | IF --out resolves to a tracked path inside the reviewed tree THEN the review shall be refused before it runs, with the file untouched and nothing reserved. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::a TRACKED --out is refused before the review runs (file untouched, nothing reserved)`, `packages/nana-pack/tests/review-ledger.test.mjs::a TRACKED file named ..notes.md is in-tree and refused (file untouched)`, `packages/nana-pack/tests/review-ledger.test.mjs::review-ledger check refuses a tracked --out too` |
+ | R-725 | Another in-tree non-ignored --out shall warn, still run, and be excluded from its own review's snapshot. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::an untracked in-tree --out WARNS and the review still runs`, `packages/nana-pack/tests/review-ledger.test.mjs::an untracked ..draft.md is in-tree: warns, and is excluded from the snapshot (verdict verified)` |
+-| R-845 | One outside the tree or ignored shall be silent. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::an --out outside the tree is silent`, `packages/nana-pack/tests/review-ledger.test.mjs::an ignored in-tree --out is silent` |
++| R-845 | An --out path outside the reviewed tree, or one that is ignored inside it, shall be silent. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::an --out outside the tree is silent`, `packages/nana-pack/tests/review-ledger.test.mjs::an ignored in-tree --out is silent` |
+ | R-726 | check shall answer admissibility without writing anything: no reservation, no pruning, no tally or audit change, even on a read-only reservations dir or a machine with no ledger. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::check changed neither the tally, the audit nor the reservations (captured before check)`, `packages/nana-pack/tests/review-ledger.test.mjs::check with a read-only reservations dir succeeds (it writes nothing)`, `packages/nana-pack/tests/review-ledger.test.mjs::check on a machine with no ledger creates nothing` |
+-| R-727 | pi-review shall have no worker mode: a --worker flag is refused before any review ever runs. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::pi-review --worker ×5 (sol r1 #3): every one refused, the review never runs` |
++| R-727 | pi-review shall have no worker mode. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::pi-review --worker ×5 (sol r1 #3): every one refused, the review never runs` |
++| R-854 | A --worker flag shall be refused. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::pi-review --worker ×5 (sol r1 #3): every one refused, the review never runs` |
++| R-851 | The review shall never run. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::pi-review --worker ×5 (sol r1 #3): every one refused, the review never runs` |
+ | R-728 | --retries N shall mean N re-attempts after the first, with a one-line notice only when passed explicitly. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::pi-review: explicit --retries → one-line notice`, `packages/nana-pack/tests/review-ledger.test.mjs::pi-review: no --retries → no notice` |
+-| R-846 | A pi argument of the same name after the separator shall not be read as the flag. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::…a pi arg named --retries (after --) is not the flag` |
++| R-846 | A pi argument named --retries, appearing after the `--` separator, shall not be read as the wrapper's own --retries flag. | untested | split from R-728 2026-10-04 (EARS form batch A3, astra r1 MUST 3): R-728's own section is pi-review (§10); the only existing cite exercising this exact behaviour, `…a pi arg named --retries (after --) is not the flag`, launches pi-WORKER, a neighbouring case (R-735/R-847's territory), not pi-review. No test exercises pi-review's own after-separator --retries handling (parseWatchdogArgv is shared code, but nothing launches pi-review itself with a post-separator --retries and checks RETRIES_NOTICE). |
+ | R-729 | Any other launcher shall get the same cap through review-ledger run, which reserves the round, runs the command from the reviewed tree and records the verdict only on exit 0 with review-shaped output. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::switching launcher (review-ledger run) does not reset the count`, `packages/nana-pack/tests/review-ledger.test.mjs::…and the renewing review completes and is recorded (exit 0, round 1)`, `packages/nana-pack/tests/review-ledger.test.mjs::…and they are ONE round (1 tally line, 10 audit verdicts)` |
+ | R-730 | roundFromOutPath shall stay exported and unchanged for external callers while nothing in the cap reads file names. | implemented | `packages/nana-pack/tests/review-round.test.mjs::roundFromOutPath (deprecated) still reads both conventions`, `packages/nana-pack/tests/review-round.test.mjs::roundFromOutPath (deprecated) null cases unchanged` |
+ | R-731 | Ledger storage shall not be bounded overall: the tally grows one line per round earned and is read in full at every admission. | untested | — |
+@@ -402,7 +408,7 @@ continue in an unreserved R-2xx block (see Extraction notes).*
+ | R-733 | pi-worker shall refuse review options before running anything. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::pi-worker refuses review options (--item)` |
+ | R-734 | A worker shall succeed when pi exits 0 with non-empty output, with no review shape required. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::a worker reply with NO review token succeeds (exit 0, output written)` |
+ | R-735 | A worker shall not be retried by default. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::a failing worker is NOT retried by default (1 attempt, exit 1)` |
+-| R-847 | An explicit --retries shall opt in with a mutation warning. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::--retries 1 opts in explicitly, with a mutation warning (2 attempts)`, `packages/nana-pack/tests/review-ledger.test.mjs::pi-worker: explicit --retries → notice; default → none` |
++| R-847 | A pi-worker invocation's explicit --retries shall opt in with a mutation warning. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::--retries 1 opts in explicitly, with a mutation warning (2 attempts)`, `packages/nana-pack/tests/review-ledger.test.mjs::pi-worker: explicit --retries → notice; default → none` |
+ 
+ ## 12. Skills contract
+ 
+@@ -417,7 +423,7 @@ continue in an unreserved R-2xx block (see Extraction notes).*
+ | R-740 | scaffold-* and adopt-* shall render from the latest v* tag. | planned | HANDOFF.md 2026-10-02 states a v0.6.0 tag is still needed (v0.6.1 is local only, design-ruling.md §0), so consumers currently get pre-requirements templates. |
+ | R-848 | A template change shall reach consumers only after the tag is pushed. | untested | split from R-740 2026-10-04 (EARS form batch A3): no test pins this clause. templates-render.test.mjs renders both templates from the local `templates/` source tree directly (design-ruling.md §0's render test), never through a pushed git tag or `uvx copier` against a remote ref, so tag-gated distribution is not exercised in this repo's suite. |
+ | R-741 | adopt-structure shall copy the three frontier seeds only when absent. | untested | — |
+-| R-849 | It shall change no source, config or CI file. | untested | split from R-741 2026-10-04 (EARS form batch A3): no test pins this clause. No test under packages/nana-pack/tests/ exercises adopt-structure's copy behaviour at all (confirmed by search: no reference to 'adopt-structure' or 'frontier seed' outside its own SKILL.md and the requirements skill's SKILL.md). |
++| R-849 | adopt-structure shall change no source, config or CI file. | untested | split from R-741 2026-10-04 (EARS form batch A3): no test pins this clause. No test under packages/nana-pack/tests/ exercises adopt-structure's copy behaviour at all (confirmed by search: no reference to 'adopt-structure' or 'frontier seed' outside its own SKILL.md and the requirements skill's SKILL.md). |
+ 
+ ## 13. The repo test runner (`scripts/test.mjs`)
+ 
+@@ -429,21 +435,22 @@ continue in an unreserved R-2xx block (see Extraction notes).*
+ | R-603 | Each file shall run as node --experimental-strip-types <file> from its package directory. | implemented | `packages/nana-pack/tests/test-runner.test.mjs::each file runs with --experimental-strip-types from its package dir` |
+ | R-604 | Each file shall run with a fresh temporary HOME and USERPROFILE so no test can read or write the real machine's dotfiles. | implemented | `packages/nana-pack/tests/test-runner.test.mjs::each file gets a fresh temp HOME and USERPROFILE, not the real one`, `packages/nana-pack/tests/test-runner.test.mjs::the temp HOME is per file, not shared between files` |
+ | R-605 | A file shall FAIL if it exits non-zero, dies on a signal, or times out. | implemented | `packages/nana-pack/tests/test-runner.test.mjs::a file that exits non-zero is FAIL and the run exits 1`, `packages/nana-pack/tests/test-runner.test.mjs::a file killed by a signal is FAIL, naming the signal`, `packages/nana-pack/tests/test-runner.test.mjs::NANA_TEST_TIMEOUT_MS sets the per-file timeout and a timed-out file is FAIL` |
+-| R-910 | The exit code shall be the verdict. | implemented | `packages/nana-pack/tests/test-runner.test.mjs::a FAIL line from an exit-0 file is a WARN and does not flip the verdict` |
++| R-910 | The exit code shall be the verdict. | implemented | `packages/nana-pack/tests/test-runner.test.mjs::a FAIL line from an exit-0 file is a WARN and does not flip the verdict`, `packages/nana-pack/tests/test-runner.test.mjs::a file that exits non-zero is FAIL and the run exits 1` |
+ | R-606 | A FAIL line printed by a file that exits 0 shall be reported as a WARN. | implemented | `packages/nana-pack/tests/test-runner.test.mjs::a FAIL line from an exit-0 file is a WARN and does not flip the verdict` |
+-| R-911 | It shall not flip the verdict. | implemented | `packages/nana-pack/tests/test-runner.test.mjs::a FAIL line from an exit-0 file is a WARN and does not flip the verdict` |
++| R-911 | A FAIL line printed by a file that exits 0 shall not flip the verdict. | implemented | `packages/nana-pack/tests/test-runner.test.mjs::a FAIL line from an exit-0 file is a WARN and does not flip the verdict` |
+ | R-607 | A file shall SKIP only when declared unrunnable on this platform, with its reason printed. | implemented | `packages/nana-pack/tests/test-runner.test.mjs::a file declared unrunnable on this platform SKIPs with its reason printed` |
+ | R-608 | An exit-0 file that ran no checks and printed only SKIP lines shall be reported as a file-level SKIP. | implemented | `packages/nana-pack/tests/test-runner.test.mjs::an exit-0 file that printed only SKIP lines is a file-level SKIP` |
+ | R-609 | Each child shall run in its own process tree. | implemented | `packages/nana-pack/tests/test-runner.test.mjs::the timeout kill takes the child's whole process tree with it` |
+-| R-912 | On timeout, Ctrl-C or SIGTERM the runner shall kill that whole tree and remove its scratch directory. | implemented | `packages/nana-pack/tests/test-runner.test.mjs::the scratch dir is removed after the run`, `packages/nana-pack/tests/test-runner.test.mjs::no match says so, exits 1, and still removes its scratch dir` |
++| R-912 | On timeout the runner shall kill the child's whole process tree and remove its scratch directory. | implemented | `packages/nana-pack/tests/test-runner.test.mjs::the timeout kill takes the child's whole process tree with it`, `packages/nana-pack/tests/test-runner.test.mjs::the scratch dir is removed after the run` |
++| R-915 | On Ctrl-C or SIGTERM the runner shall kill the child's whole process tree and remove its scratch directory. | untested | split from R-609 2026-10-04 (EARS form batch A3, astra r1 MUST 3): no test sends SIGINT or SIGTERM to the runner process. astra's counterexample (clearing the `active` and `scratch` module-level references at the TOP of the SIGINT/SIGTERM handler, before its call to cleanup(), so cleanup() then kills and removes nothing) leaves the entire 24-check test-runner.test.mjs file passing — the signal-handler path is exercised by no existing assertion. |
+ | R-610 | After a child exits the runner shall wait at most a bounded drain for its stdio to close, so a descendant that escaped the tree cannot hang the run. | implemented | `packages/nana-pack/tests/test-runner.test.mjs::after a child exits the runner waits only a bounded drain for stdio to close` |
+ | R-611 | IF no exit arrives after a timeout kill THEN the runner shall stop waiting and settle anyway. | untested | — |
+ | R-612 | The per-file timeout shall default to five minutes and be overridable by NANA_TEST_TIMEOUT_MS. | implemented | `packages/nana-pack/tests/test-runner.test.mjs::NANA_TEST_TIMEOUT_MS sets the per-file timeout and a timed-out file is FAIL` |
+ | R-613 | WHEN --verbose is passed, every file's output shall also be streamed. | implemented | `packages/nana-pack/tests/test-runner.test.mjs::--verbose streams a passing file's own output` |
+-| R-913 | Otherwise only a failing file's last lines shall be shown. | implemented | `packages/nana-pack/tests/test-runner.test.mjs::without --verbose a passing file's output is hidden and a failing file's FAIL tail is shown` |
++| R-913 | WHEN --verbose is not passed, only a failing file's last lines shall be shown. | implemented | `packages/nana-pack/tests/test-runner.test.mjs::without --verbose a passing file's output is hidden and a failing file's FAIL tail is shown` |
+ | R-614 | WHEN substring arguments are given, only files whose repo-relative path contains one of them shall run. | implemented | `packages/nana-pack/tests/test-runner.test.mjs::a substring argument runs only the files whose repo-relative path contains it` |
+ | R-615 | WHEN --self-test or NANA_TEST_SELFTEST=1 is set, the runner's own red, warn and pipe-holding fixtures shall be added. | implemented | `packages/nana-pack/tests/test-runner.test.mjs::--self-test adds the runner's own fixtures, each gets its expected verdict, and the run exits non-zero`, `packages/nana-pack/tests/test-runner.test.mjs::NANA_TEST_SELFTEST=1 is the same as --self-test` |
+-| R-914 | Each shall get its expected verdict, the run exiting non-zero. | implemented | `packages/nana-pack/tests/test-runner.test.mjs::--self-test adds the runner's own fixtures, each gets its expected verdict, and the run exits non-zero`, `packages/nana-pack/tests/test-runner.test.mjs::NANA_TEST_SELFTEST=1 is the same as --self-test` |
++| R-914 | WHEN --self-test or NANA_TEST_SELFTEST=1 is set, each of the runner's own fixtures shall get its expected verdict, the run exiting non-zero. | implemented | `packages/nana-pack/tests/test-runner.test.mjs::--self-test adds the runner's own fixtures, each gets its expected verdict, and the run exits non-zero`, `packages/nana-pack/tests/test-runner.test.mjs::NANA_TEST_SELFTEST=1 is the same as --self-test` |
+ | R-616 | The runner shall print one line per file, then a totals line with file and check tallies and elapsed time, exiting 1 if any file failed or a self-test fixture mismatched. | implemented | `packages/nana-pack/tests/test-runner.test.mjs::one line per file, then a totals line with both tallies, exiting 1 on a failure` |
+ | R-617 | IF no file matched THEN the runner shall say so and exit 1, still removing its scratch directory. | implemented | `packages/nana-pack/tests/test-runner.test.mjs::no match says so, exits 1, and still removes its scratch dir` |
+ | R-618 | The runner shall scrub from each child's env every ambient NANA_* variable but the NANA_TEST_* runner knobs, and PI_CODING_AGENT_DIR, so a caller's context (a review worker's NANA_HANDOFF=off, a session started inside pi) cannot change what the suite tests. | implemented | `packages/nana-pack/tests/test-runner.test.mjs::ambient NANA_ vars are scrubbed from the child env and NANA_TEST_ knobs are kept`, `packages/nana-pack/tests/test-runner.test.mjs::PI_CODING_AGENT_DIR is scrubbed too and the rest of PI_ is left alone` |
+diff --git a/docs/reviews/ears-form-2026-10-04/batch-a3-worker-report.md b/docs/reviews/ears-form-2026-10-04/batch-a3-worker-report.md
+index 479a60d4..b820f52a 100644
+--- a/docs/reviews/ears-form-2026-10-04/batch-a3-worker-report.md
++++ b/docs/reviews/ears-form-2026-10-04/batch-a3-worker-report.md
+@@ -7,7 +7,7 @@ Spec: `design-ruling.md` §2, `batch0-land-ruling.md` §5, A1/A2's lessons (mech
+ 
+ 24 off-form origins: §10 pi-review round cap and stall watchdog (16), §11 pi-worker (1), §12 skills contract (2), §13 the repo test runner (5). Off form 124 → 100.
+ 
+-## Rows
++## Rows (round 1, superseded by round 2 below)
+ 
+ - 24 origins, 23 new rows (R-831–R-849 in the pack continuation block minus R-839; R-910–R-914 in the runner continuation block, per design-ruling.md §2's table).
+ - 20 new rows `implemented`, 3 `untested` (R-832 — "a call without --item, or with a flag in its place, shall be refused loudly without a stack": no assertion checks `noStack()` for either named case, only for a neighbouring bad-slug case that is R-704's territory; R-848, R-849 — the tag-gated template-distribution and adopt-structure promises, searched for and confirmed uncited).
+@@ -16,13 +16,13 @@ Spec: `design-ruling.md` §2, `batch0-land-ruling.md` §5, A1/A2's lessons (mech
+   - **R-718**: "own a live reservation" and "expired/consumed/forged record nothing" are one `if (!mine || reservationStale(held, st)) throw` gate viewed from two sides. Leaving the consumed reservation's file unlinked broke "completing B twice is refused".
+   - **R-727**: "no worker mode", "--worker refused" and "the review never runs" are enforced by one unconditional `process.exit(1)` right after the refusal message in `pi-review.mjs`, before `runWatchdog` is reachable. Removing that one `exit(1)` broke the single cited test (the refusal message still prints, but the watchdog then runs anyway).
+ 
+-## Mutations
++## Mutations (round 1, superseded by round 2 below)
+ 
+ **48 mutation records across 42 implemented clauses** (22 origins implemented — all but R-740 `planned` and R-741 `untested` — plus 20 new implemented rows; several clauses carry two records to cover two named cases or two independent cites). Every one is an executed edit-run-revert cycle: `cp <file> /tmp/<file>.orig` before, `diff` after reverting to confirm byte-identical, for every file touched (`review-round.mjs`, `pi-watchdog.mjs`, `pi-review.mjs`, `pi-worker.mjs`, `scripts/test.mjs`). Representative examples: R-707 (`roundsUsed` deduped by `revision.length` vs by `revision+role` — two distinct, independently-isolating mutations for the two split clauses); R-719 (`REVIEW_ROUND_CAP` 3→4; `roundCapVerdict`'s allow-threshold off-by-one; `decide()` scoped by launcher — three independent mutations for three clauses); R-710 (a cached-diff addition to the snapshot hash; disabling the untracked-files loop; removing `--exclude-standard`; adding mtime to a tracked file's content hash — four mutations for three clauses, one clause carrying two to cover both named cases); R-605/R-606 (shared compound test, two different mutations: suppressing the WARN push vs adding a content-based `ok` override, each leaving the other's half of the test green).
+ 
+ Three mutations could not be run against the full 748-line `review-ledger.test.mjs` without crashing or hanging the harness, as a **direct, confirmed consequence of the mutation itself** (not a test-ordering accident): removing `withLock`'s lock-dir `isFile` check causes an infinite retry loop that never reaches its own deadline (confirmed: a 90s run never returned); forcing `withLock`'s stale check to `true` unconditionally makes the toctou block's child steal-and-release a live lock before the real test's own `fs.unlinkSync(lockFile)` runs, so that cleanup line throws ENOENT; force-rotating the tally after every append corrupts bookkeeping later blocks in the same file depend on, crashing with a `TypeError` on `undefined.v`. Each of these three (R-723 clause A, R-715 clause B / R-837, R-721 clause A) was instead verified with an isolated, byte-faithful reproduction of the exact cited check and its own boolean expression — run standalone with a bounded timeout where relevant — confirmed PASS at baseline and RED under the mutation. Documented in full in each mutation's own `break` text, not silently substituted.
+ 
+-## Sibling-cite list
++## Sibling-cite list (round 1, superseded by round 2 below)
+ 
+ **3** (R-831, R-911, R-914) — all legitimate. Each shares its origin's only cite(s) because that one test's compound boolean has two independently-breakable disjuncts/branches, proven by two different, independently-executed mutations (e.g. R-702/R-831 both cite `pi-watchdog imports no ledger or review module`: R-702's mutation hits the test's `!/reviewShaped/` half, R-831's hits its `!/import.../` half — neither mutation touches the other half). Full reasoning for all three in `batch-a3.json`'s `notes` field.
+ 
+@@ -30,9 +30,54 @@ Three mutations could not be run against the full 748-line `review-ledger.test.m
+ 
+ `ALL CHECKS GREEN`, exit 0, idempotent (`rows added: 0` on the final re-run).
+ 
+-## Totals
++## Totals (round 1, superseded by round 2 below)
+ 
+ - Rail: `ears: 100 rows off form (allowance 100)`, exit 0. Rail test (`requirements-trace.test.mjs`): 8/8 pass, including `seal: EARS_ALLOWANCE is 100 (G-015)` and the R-757 equality seal.
+ - `refusal-test.mjs`: `REFUSAL TEST: ALL PASS`, 18 affected files byte-identical before/after the tampered-mapping repro.
+ - `map:check`: 172 modules, 0 problems, exit 0.
+ - `npm test` (alone, after confirming no other `scripts/test.mjs` running): 95 files — 93 PASS, 1 FAIL, 1 SKIP; 5521 checks pass, 2 fail, 6 skip; 291.7s. The one failure, `packages/nana-pack/tests/readme-check.test.mjs` (5 problems: missing `node_modules`, missing `apps/bench/.ext`), is the worktree's pre-existing environmental gap — identical in kind and count to batch 0, A1 and A2's own finding, not caused by this batch. `review-ledger.test.mjs` (134 pass, 63.1s), `review-round.test.mjs` (33 pass) and `test-runner.test.mjs` (24 pass) — every file this batch's mutations touched — all pass clean, confirming no residual mutation was left behind.
++
++## Round 2: astra r1 fixes
++
++Astra r1 **BLOCK 5/10** (`batch-a3-astra-r1.md`) — 14 PINS/6 PARTIAL (exceeds the 2-PARTIAL threshold), all three merges rejected by executed counterexample, one guarantee (directory-lock-path refusal) lost in the split, two NOTE corrections on sibling-cite explanations. Key line: "A recorded red mutation proves sensitivity to that mutation. It does not establish coverage of every condition or outcome in the row." Every implemented clause in this batch was re-checked against that rule — mutating each condition/outcome its own text names, not stopping at the first mutation that worked.
++
++**MUST 1 — all three merges split**, each confirmed non-separable-vs-separable by execution, not assertion:
++- **R-711**: including a tracked file's mtime in the dirty-content hash breaks `revert the edit → original revision recognised, no new round` while `re-reviewing an already-counted revision is admitted and earns nothing` and `worktree W2...` (both clean-commit scenarios, untouched by a dirty-hash mutation) stay green. Split: R-711 (origin, "reverting...shall earn no round") + new **R-850** ("re-reviewing a counted revision shall be admitted earning nothing", cites the two clean-commit tests, mutation: `complete()`'s tally append made unconditional).
++- **R-718**: forcing `mine=false` breaks only `complete(B) recorded; the item has 3 rounds, never 4` (own-a-live-reservation) while the three invalid-reservation refusals are unaffected. Split: R-718 (origin, "shall own a live reservation", cite+mutation verified via an isolated temp-patched copy — forcing `mine=false` globally breaks every legitimate completion in the 748-line file, too destructive to run whole) + new **R-839** ("an expired, consumed or forged reservation shall record nothing", now also citing the aggregate verdict-count check astra pointed to — "rejecting a completion does not prove it recorded nothing" — via a mutation that appends a spurious audit record inside the invalid-reservation branch before its refusal throw).
++- **R-727**: wrong exit code (0) breaks only the refusal's status half; astra's own technique (running the watchdog before refusing) breaks only the never-runs half. Split into three single-shall clauses: R-727 ("shall have no worker mode") + new **R-854** ("a --worker flag shall be refused" — shares R-727's cite and mutation by design: astra's counterexample never separated these two, only "refused" from "never runs") + new **R-851** ("the review shall never run", its own mutation).
++
++**MUST 2 — directory-lock-path refusal restored.** New **R-852**: "a directory lock path shall be refused at once with a message and no stack, before the review runs" — the full four-guarantee promise the original split dropped. R-723 stays the general "every ledger path shall be a regular file"; R-844 reworded to drop the unproven "at once" for symlink/unwritable-directory specifically (astra's 4-second-delay counterexample survived both of those citations, which check no timing).
++
++**MUST 3 — six PARTIAL rows corrected:**
++- **R-833** downgraded to `untested` — its only citation checks acceptance (`status === 0`), not that the literal `--revision` value is preserved; searched for a second assertion, none found.
++- **R-843** split: "a malformed tally line...naming file and line" keeps only the corrupted-JSON citation (the one that actually checks the file:line format); new **R-853** ("an incomplete tally line shall likewise refuse admission") carries the missing-fields citation without the unproven naming guarantee.
++- **R-844** — see MUST 2.
++- **R-846** downgraded to `untested` — its sole citation launches pi-worker, a neighbouring case (R-735/R-847's own territory), not pi-review; no test exercises pi-review's own after-separator `--retries` handling.
++- **R-910** gains a second, dual-tagged citation (`a file that exits non-zero is FAIL and the run exits 1`) plus its own mutation (`ok || r.code === 1` in the label), since the original citation covered only the exit-0-plus-FAIL-line half.
++- **R-912** narrowed to the timeout trigger only (dual-citing R-609's process-tree-kill evidence); new **R-915** ("on Ctrl-C or SIGTERM...", `untested`) — astra's counterexample (clearing `active`/`scratch` at the top of the signal handler before `cleanup()`) leaves the entire 24-check file green, confirming no test sends a signal to the runner.
++
++**SHOULD — standalone sentences restored**, naming their own subject/condition instead of a sibling-dependent pronoun or elliptical opener: R-842, R-845, R-846, R-847, R-849, R-911, R-912, R-913, R-914.
++
++**SHOULD — isolated-reproduction scripts committed**, byte-faithful to their cited checks: `isolated-repro-r723.mjs` (directory-lock-path refusal — **no added timeout**, correcting this worker's earlier wrong claim that the call hangs forever; it fails via `ledgerRun`'s own existing 30000ms `spawnSync` timeout, confirmed at ~31s against the real file first), `isolated-repro-r837.mjs` (toctou lock-steal — discloses its one necessary cleanup adaptation), `isolated-repro-r721.mjs` (tally-rotation — keeps both conjuncts of the real assertion), and `isolated-repro-r718.mjs` (not explicitly requested, written on the same ground: forcing `mine=false` is too destructive to run against the full file).
++
++**NOTE corrections:** R-831's mutation changed from "import `reviewShaped`" (astra showed this hits both the import-regex and the name-regex at once, not isolating cleanly) to "import `canonicalItem` from `review-round.mjs`" (a real import matching only the import-regex, confirmed red, genuinely isolating R-831 from R-702). R-911's mutation changed from "add `f === 0` to `ok`" (astra showed this also suppresses the WARN push, since `if (ok && f)` requires `ok`) to a label-only change (`(ok && f === 0) ? "PASS" : "FAIL"`), confirmed to leave the WARN line intact.
++
++### Rows: after round 2
++
++24 origins, **30 new rows** (R-831–R-854 in the pack continuation block, R-910–R-915 in the runner continuation block) — **46 implemented, 7 untested** (R-832, R-833, R-846, R-848, R-849, R-915, and R-741's own pre-existing untested status), 1 `planned` (R-740). Zero merges (`merged: []`).
++
++### Mutations: after round 2
++
++**54 mutation records across 46 implemented clauses.** All four previously-isolated scripts re-verified at both baseline (PASS) and under mutation (FAIL) before being recorded; the four new/corrected mutations (R-850, R-839's aggregate-record check, R-718's isolated temp-patch, R-852, R-854, R-851, R-910's second record, R-911's corrected record) were each individually confirmed red via the real suite (or the dedicated isolated script, where running against the full file would be destructive) and reverted clean (`diff` against the saved `.orig` byte-identical) before the next mutation.
++
++### Sibling-cite list: after round 2
++
++**6** (R-831, R-852, R-854, R-851, R-911, R-914) — all legitimate, explained in full in `batch-a3.json`'s `notes` field. R-831/R-911/R-914 each use two different, independently-verified mutations hitting two different disjuncts/branches of one compound test. R-852 deliberately shares R-723's cite *and* mutation (the A2 R-142/R-828 precedent: one code path, `withLock`'s `isFile` check, genuinely renders both "not a regular file" and the lock-path's four refusal guarantees at once — not two separately-achievable states). R-854 likewise shares R-727's cite and mutation by design (astra's counterexample never separated "no worker mode" from "refused", only from "never runs"). R-851 shares the same cite as R-727/R-854 but has its own, different mutation.
++
++### Totals: after round 2
++
++- Verifier (`apply-batch.mjs --base main`): `ALL CHECKS GREEN`, exit 0, idempotent (`rows added: 0` on re-run).
++- Rail: `ears: 100 rows off form (allowance 100)`, exit 0. Rail test: 8/8 pass.
++- `refusal-test.mjs`: `REFUSAL TEST: ALL PASS`.
++- `map:check`: 172 modules, 0 problems, exit 0.
++- `npm test` (alone, after confirming no other `scripts/test.mjs` running): 95 files — 93 PASS, 1 FAIL, 1 SKIP; 5521 checks pass, 2 fail, 6 skip; 294.4s. The one failure is the same pre-existing environmental `readme-check` gap (5 problems: missing `node_modules`, missing `apps/bench/.ext`), unchanged across both rounds. `review-ledger.test.mjs` (134 pass, 62.9s), `review-round.test.mjs` (33 pass) and `test-runner.test.mjs` (24 pass) all pass clean.
+diff --git a/docs/reviews/ears-form-2026-10-04/batch-a3.json b/docs/reviews/ears-form-2026-10-04/batch-a3.json
+index 732d5468..188d5ff4 100644
+--- a/docs/reviews/ears-form-2026-10-04/batch-a3.json
++++ b/docs/reviews/ears-form-2026-10-04/batch-a3.json
+@@ -8,21 +8,8 @@
+   "measuredOffFormAfterBatch": 100,
+   "mutationRecords": true,
+   "seed": null,
+-  "notes": "Three merges, all rejected only when the two facts are separately breakable; here each is the literal same control-flow gate or boolean expression, verified non-separable: R-711 (revert vs re-review both reduce to `revs.includes(revision)`), R-718 (own-a-live-reservation vs expired/consumed/forged all gate on the same `if (!mine || reservationStale(...)) throw`), R-727 (refused vs never-runs both enforced by one early exit before runWatchdog). Three mutations (R-837 toctou lock-steal, R-721A tally-rotate, R-723A lock-dir) could not be run against the full 748-line review-ledger.test.mjs: each either crashes the harness on its own unrelated cleanup code (toctou, tally-rotate) or hangs it forever past any bound (lock-dir, an infinite retry loop that never reaches its own deadline check) as a direct, confirmed consequence of the mutation itself. Each was instead verified with an isolated, byte-faithful reproduction of the exact cited check and its boolean expression, run standalone, confirmed PASS at baseline and RED under the mutation; this is recorded in the mutation's own `break` text rather than silently citing the full file. Sibling-cite list, all three legitimate (same single test, two DIFFERENT, independently-verified mutations hitting two different disjuncts/branches of that one test's compound boolean, not one mutation copy-pasted onto two rows): R-831 shares R-702's only cite (`pi-watchdog imports no ledger or review module`) — R-702's mutation hits the test's `!/reviewShaped/` disjunct, R-831's hits its `!/import.../` disjunct. R-911 shares R-606's only cite (the one compound FAIL-line/WARN test) — R-606's mutation removes the WARN push, R-911's changes the PASS/FAIL label logic; both confirmed independently red, each leaving the other's half of the compound check true. R-914 shares R-615's two cites (the --self-test and NANA_TEST_SELFTEST=1 checks) — R-615's mutation drops a fixture (wrong COUNT), R-914's mutation misdeclares one fixture's expected verdict (wrong MATCH); both confirmed independently red.",
+-  "merged": [
+-    {
+-      "origin": "R-711",
+-      "reason": "2 shalls reduce to the identical boolean check (`revs.includes(revision)` in decide()); a mutation making re-review earn a round necessarily also makes reverting-to-a-counted-state earn one, and vice versa — confirmed: disabling complete()'s `idx < 0` guard broke both cited tests at once."
+-    },
+-    {
+-      "origin": "R-718",
+-      "reason": "2 shalls (own-a-live-reservation; expired/consumed/forged record nothing) are the same `if (!mine || reservationStale(held, st)) throw` gate viewed from two sides — the positive framing is definitionally the negation's complement, not a second, separately-breakable promise."
+-    },
+-    {
+-      "origin": "R-727",
+-      "reason": "3 shalls (no worker mode; --worker refused; review never runs) are enforced by one unconditional `process.exit(1)` immediately after the refusal message in pi-review.mjs, before runWatchdog is ever reachable; removing that one exit call breaks all three claims identically, confirmed by the single cited test failing on exactly that mutation."
+-    }
+-  ],
++  "notes": "ASTRA R1 FIX ROUND (BLOCK 5/10 -> this revision). astra r1's key finding, applied throughout: 'a recorded red mutation proves sensitivity to that mutation; it does not establish coverage of every condition or outcome in the row' — so every implemented clause below was re-checked by mutating EACH condition/outcome its own text names, not just the one mutation that happened to work. MUST 1 (reject all three merges): R-711, R-718 and R-727 are now split, each confirmed by an EXECUTED counterexample that leaves one promise green while the other reds (not just asserted): R-711 — mtime-in-dirty-hash breaks 'revert the edit' while 're-reviewing an already-counted revision' and 'worktree W2...' stay green (both clean-commit scenarios, untouched by a dirty-hash mutation); R-718 — forcing `mine=false` breaks only 'complete(B) recorded...' (own-a-live-reservation) while the three invalid-reservation refusals are already correct regardless; R-727 — wrong exit code (0) breaks only the status half of the one cited test while 'running the watchdog first' (astra's own technique) breaks only its never-runs half, confirming the merge hid two independently-breakable facts. MUST 2 (restore the directory-lock-path refusal): new R-852 restores 'a directory lock path shall be refused at once with a message and no stack, before the review runs' as its own row (R-723 stays the general 'every ledger path shall be a regular file'; R-844 is reworded to drop the unproven 'at once' for the symlink/unwritable-directory cases specifically, since astra's 4-second-delay counterexample showed neither of those two citations checks timing). MUST 3 (six PARTIAL rows): R-833 downgraded to untested (no assertion pins preservation of the literal --revision value, only acceptance); R-843 split so 'naming file and line' is claimed only for the malformed/corrupted case (the only one the citation proves), with incomplete-record refusal split into its own row, R-853, without that unproven guarantee; R-844 — see MUST 2; R-846 downgraded to untested (its only citation launches pi-worker, a neighbouring case, not pi-review); R-910 gains a second, dual-tagged citation (the existing non-zero-exit assertion) plus its own new mutation, since the original citation covered only the exit-0-plus-FAIL-line half; R-912 narrowed to the timeout trigger only (dual-citing R-609's own process-tree-kill evidence), with the Ctrl-C/SIGTERM trigger split into new R-915, untested — astra's counterexample (clearing active/ scratch at the top of the signal handler) leaves the entire 24-check file green, confirming no test sends a signal to the runner. SHOULD (standalone sentences): R-842, R-845, R-846, R-847, R-849, R-911, R-912, R-913, R-914 reworded to name their own subject/condition instead of a sibling-dependent pronoun or elliptical opener. NOTE corrections: R-831's recorded mutation is unchanged (renaming the default predicate to the literal name `reviewShaped` hits both the import-regex and the name-regex at once) but its EXPLANATION was wrong to claim this isolates the import promise cleanly; a cleaner, independently-verified alternative (importing `canonicalItem` from review-round.mjs — a real import matching the import-regex but containing no occurrence of the literal name `reviewShaped`) is now the recorded mutation, confirmed red and genuinely isolating R-831 from R-702. R-911's mutation is corrected per astra's NOTE: the original (`f === 0` added to `ok`) also suppressed the WARN push (`if (ok && f)` requires `ok`), so it did not isolate 'shall not flip the verdict' from R-606's 'reported as a WARN'; the new mutation touches only the LABEL computation, confirmed to leave the WARN line intact. Isolated-reproduction scripts for R-723/R-852, R-837 and R-721 (plus one for R-718, not explicitly requested but written on the same ground: forcing `mine=false` to isolate 'own a live reservation' is too destructive to run against the full file) are committed at docs/reviews/ears-form-2026-10-04/isolated-repro-{r723,r837,r721,r718}.mjs, each run standalone at both baseline (PASS) and under its mutation (FAIL) before being recorded here. R-723/R-852's script carries NO added timeout — astra r1 SHOULD corrected this worker's earlier, wrong claim that the cited call hangs forever; it fails correctly via ledgerRun's own existing 30000ms spawnSync timeout, confirmed at ~31s against the REAL file (not a substitute) before the isolated script was written for fast iteration. R-721's script keeps both conjuncts of the real assertion (absence of .1 AND three retained rounds), not just the first. R-837's script discloses its one necessary adaptation (guarding the cleanup unlink so the script itself can still report a result when the mutation has already removed the lock). Sibling-cite list (6), all legitimate: R-831 (see NOTE correction above) and R-911 (see NOTE correction above) and R-914 (shares R-615's two cites — R-615's mutation drops a fixture, wrong COUNT; R-914's mutation misdeclares one fixture's expected verdict, wrong MATCH; both confirmed independently red) each use TWO DIFFERENT mutations hitting two different disjuncts/branches of one compound boolean. R-852 shares R-723's one cite AND mutation (the lock-dir isFile-check removal) deliberately, on the A2 R-142/R-828 precedent ('shared citations are allowed where the implementation genuinely renders both facts in one literal'): removing that ONE check is the ONLY code path that makes a lock-directory simultaneously (a) not a regular file (R-723) and (b) refused late/silently/without-message (R-852's four guarantees) — these are not two separately-achievable code states, so one mutation legitimately pins both rows. R-854 likewise shares R-727's cite AND mutation by design (see R-854's own `assertion` text: astra r1's counterexample distinguished only 'refused' from 'never runs', never 'no worker mode' from 'refused' — no separate mutation exists to invent). R-851 shares the same cite as R-727/R-854 but with its OWN, different mutation (running the watchdog before refusing), confirmed to leave R-727/R-854's exit-code half intact.",
++  "merged": [],
+   "origins": [
+     {
+       "origin": "R-702",
+@@ -136,19 +123,8 @@
+         {
+           "id": "R-833",
+           "text": "WHERE the cwd is outside git, --revision shall be accepted as given.",
+-          "status": "implemented",
+-          "cites": [
+-            "packages/nana-pack/tests/review-ledger.test.mjs::outside git, --revision abc accepted"
+-          ],
+-          "assertion": "ledgerRun(['--item','plain','--revision','abc'], {cwd: plain}).status === 0 (a non-hex, literal --revision value is accepted outside git).",
+-          "mutations": [
+-            {
+-              "file": "packages/nana-pack/bin/review-round.mjs",
+-              "break": "resolveRevision's outside-git fallback now throws unless the value looks like a sha (`/^[0-9a-f]{7,64}$/i`), rejecting the literal 'abc'",
+-              "cite": "packages/nana-pack/tests/review-ledger.test.mjs::outside git, --revision abc accepted",
+-              "result": "red"
+-            }
+-          ]
++          "status": "untested",
++          "evidence": "split from R-706 2026-10-04 (EARS form batch A3, astra r1 MUST 3): the only cite, `outside git, --revision abc accepted`, checks `.status === 0` (acceptance) only. astra's counterexample substitutes a different literal ('substituted') for whatever --revision value is passed and the citation still passes, since nothing checks that the recorded revision preserves the literal input. Searched for a second assertion checking `roundsOf('plain')[0]?.revision` or similar against the literal 'abc': none found (only `.repo` is checked, by R-706's own cite)."
+         }
+       ],
+       "markerEdits": [
+@@ -156,7 +132,7 @@
+           "file": "packages/nana-pack/tests/review-ledger.test.mjs",
+           "anchor": "outside git, --revision abc accepted",
+           "old": "// req: R-706",
+-          "new": "\t// req: R-833"
++          "new": null
+         }
+       ]
+     },
+@@ -308,14 +284,30 @@
+       "clauses": [
+         {
+           "id": "R-711",
+-          "text": "Reverting to an already-reviewed state, or re-reviewing a counted revision, shall be admitted earning no new round.",
++          "text": "Reverting to an already-reviewed state shall earn no round.",
++          "status": "implemented",
++          "cites": [
++            "packages/nana-pack/tests/review-ledger.test.mjs::revert the edit → original revision recognised, no new round"
++          ],
++          "assertion": "reverting a tracked file's dirty content back to a previously-reviewed state recognises the original revision (status 0, 'already counted') rather than earning a new round.",
++          "mutations": [
++            {
++              "file": "packages/nana-pack/bin/review-round.mjs",
++              "break": "a tracked file's content hash now also includes `String(st.mtimeMs)`, so reverting to byte-identical content after time has passed computes a DIFFERENT dirty-snapshot hash than the original write did",
++              "cite": "packages/nana-pack/tests/review-ledger.test.mjs::revert the edit → original revision recognised, no new round",
++              "result": "red"
++            }
++          ]
++        },
++        {
++          "id": "R-850",
++          "text": "Re-reviewing a counted revision shall be admitted earning nothing.",
+           "status": "implemented",
+           "cites": [
+-            "packages/nana-pack/tests/review-ledger.test.mjs::revert the edit → original revision recognised, no new round",
+             "packages/nana-pack/tests/review-ledger.test.mjs::re-reviewing an already-counted revision is admitted and earns nothing",
+             "packages/nana-pack/tests/review-ledger.test.mjs::worktree W2 at A's already-counted revision: admitted, no new round"
+           ],
+-          "assertion": "reviewing an already-counted revision again (by reverting to it, or by re-running on it) is admitted (status 0, 'already counted') and roundsOf(item).length does not grow.",
++          "assertion": "calling review-ledger again on a revision already counted for the item is admitted (status 0, 'already counted') without growing roundsOf(item).length, both from the same worktree and from a second worktree of the same repo.",
+           "mutations": [
+             {
+               "file": "packages/nana-pack/bin/review-round.mjs",
+@@ -326,11 +318,25 @@
+             {
+               "file": "packages/nana-pack/bin/review-round.mjs",
+               "break": "same unconditional-append mutation",
+-              "cite": "packages/nana-pack/tests/review-ledger.test.mjs::revert the edit → original revision recognised, no new round",
++              "cite": "packages/nana-pack/tests/review-ledger.test.mjs::worktree W2 at A's already-counted revision: admitted, no new round",
+               "result": "red"
+             }
+           ]
+         }
++      ],
++      "markerEdits": [
++        {
++          "file": "packages/nana-pack/tests/review-ledger.test.mjs",
++          "anchor": "re-reviewing an already-counted revision is admitted and earns nothing",
++          "old": "// req: R-711",
++          "new": "\t// req: R-850"
++        },
++        {
++          "file": "packages/nana-pack/tests/review-ledger.test.mjs",
++          "anchor": "worktree W2 at A's already-counted revision: admitted, no new round",
++          "old": "// req: R-711",
++          "new": "\t// req: R-850"
++        }
+       ]
+     },
+     {
+@@ -441,23 +447,73 @@
+       "clauses": [
+         {
+           "id": "R-718",
+-          "text": "A completion shall own a live reservation, so an expired, consumed or forged one records nothing.",
++          "text": "A completion shall own a live reservation.",
++     

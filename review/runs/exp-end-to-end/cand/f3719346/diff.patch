@@ -1,0 +1,215 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 8af4f97c..8cd30a14 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -861,7 +861,7 @@ declared `exempt` with their reasons. Generated and checked by `npm run map` /
+ | R-377 | WHEN readlinkSync fails on a path lstat has already confirmed is a symlink, sharedLinkState shall return "absent" instead of throwing. | implemented | `packages/nana-setup/tests/shared-link-state.test.mjs::deterministic unit check (injected seam): a readlink failure on a confirmed symlink reads 'absent', not a throw`, `packages/nana-setup/tests/shared-link-state.test.mjs::TRUE reproduction (no seam, real fs): the link vanishing between lstat and readlink does not throw`, `packages/nana-setup/tests/shared-link-state.test.mjs::... and the real production call (no injected argument) returns 'absent'` |
+ | R-378 | WHILE an explicit --home override is in force, isRealHome shall be false even when that override resolves to the same path as the real home directory. | implemented | `packages/nana-setup/tests/paths.test.mjs::--home set to the home directory's OWN path still forces isRealHome false` |
+ | R-379 | WHEN target is a symlink (live or dangling), writeIfChanged shall leave it untouched and report it SKIPPED, making no read whose target is that symlink or its destination and no write through it. | implemented | `packages/nana-setup/tests/fsops.test.mjs::a live symlink in the way is reported SKIPPED, not written`, `packages/nana-setup/tests/fsops.test.mjs::the symlink's target is byte-identical — nothing was written through it`, `packages/nana-setup/tests/fsops.test.mjs::no read targets the live symlink or its destination`, `packages/nana-setup/tests/fsops.test.mjs::the live symlink's destination path is unchanged`, `packages/nana-setup/tests/fsops.test.mjs::a dangling symlink is reported SKIPPED, not written`, `packages/nana-setup/tests/fsops.test.mjs::the dangling link's target was NOT created`, `packages/nana-setup/tests/fsops.test.mjs::no read targets the dangling symlink or its (missing) destination`, `packages/nana-setup/tests/fsops.test.mjs::the dangling symlink's destination path is unchanged` |
+-| R-380 | WHEN writeIfChanged reports the desk plist write SKIPPED, stepDesk shall report desk launchctl SKIPPED and make no launchctl call. | implemented | `packages/nana-setup/tests/desk-service.test.mjs::live symlink: desk launchctl is SKIPPED too, not reloaded/bootstrapped`, `packages/nana-setup/tests/desk-service.test.mjs::live symlink: ZERO launchctl calls were made`, `packages/nana-setup/tests/desk-service.test.mjs::dangling symlink: desk launchctl is SKIPPED too`, `packages/nana-setup/tests/desk-service.test.mjs::dangling symlink: ZERO launchctl calls were made` |
++| R-380 | WHEN writeIfChanged reports the desk plist write SKIPPED outside a dry run, stepDesk shall report desk launchctl SKIPPED and make no launchctl call. | implemented | `packages/nana-setup/tests/desk-service.test.mjs::live symlink: desk launchctl is SKIPPED too, not reloaded/bootstrapped`, `packages/nana-setup/tests/desk-service.test.mjs::live symlink: ZERO launchctl calls were made`, `packages/nana-setup/tests/desk-service.test.mjs::dangling symlink: desk launchctl is SKIPPED too`, `packages/nana-setup/tests/desk-service.test.mjs::dangling symlink: ZERO launchctl calls were made`, `packages/nana-setup/tests/desk-service.test.mjs::dry run + skipped plist: only the desk plist entry is returned, no desk launchctl entry at all`, `packages/nana-setup/tests/desk-service.test.mjs::dry run + skipped plist: ZERO launchctl calls were made` |
+ 
+ ## Open questions
+ 
+diff --git a/packages/nana-setup/README.md b/packages/nana-setup/README.md
+index 65100f83..b59417b4 100644
+--- a/packages/nana-setup/README.md
++++ b/packages/nana-setup/README.md
+@@ -233,6 +233,20 @@ instructions from the ones pi reads.
+ - **Never touches the live machine under `--home`** — no `pi install`, no `launchctl`. That is
+   what makes the tests safe.
+ 
++**Known residuals (astra r1/r2 review lane, 2026-10-04) — recorded, not blocking:**
++
++- The symlink guard (`writeIfChanged`, `linkFile`, `seedFile`) is a pre-check, not race-proof
++  filesystem enforcement; concurrent path replacement and symlinked ancestors are outside it.
++- `doctor` still reads the desk plist through a symlink — install refusing to manage a
++  symlinked plist does not make `doctor`'s own read of it safe too.
++- The read-instrumentation test for `writeIfChanged` (`tests/fsops.test.mjs`) spies on
++  `fs.readFileSync` only, not every filesystem-reading API; revisit it if the implementation
++  changes which call it reads through.
++- Native Windows and real launchd operation are unexercised by the desk-service tests — they
++  stub `launchctl` and never touch the real service or a real win32 box.
++- `readme:check` fails on 5 missing-path problems in a worktree that lacks root dependencies
++  and a bench vendor extension — environmental, not a regression (same 5 since round 1).
++
+ ## Idempotence
+ 
+ Re-running is the normal case: the second run prints `nothing to do — everything was already in
+diff --git a/packages/nana-setup/tests/desk-service.test.mjs b/packages/nana-setup/tests/desk-service.test.mjs
+index 5c4f18a3..8e5b985b 100644
+--- a/packages/nana-setup/tests/desk-service.test.mjs
++++ b/packages/nana-setup/tests/desk-service.test.mjs
+@@ -192,6 +192,27 @@ check("doctor still exits 0", run(["doctor", "--home", home]).status === 0);
+ 		check("regular file: desk launchctl proceeded (not SKIPPED)", out[1]?.status !== SKIPPED, JSON.stringify(out));
+ 		check("regular file: launchctl WAS called (print, then bootstrap)", calls().length >= 2, calls().join(" | "));
+ 	}
++
++	/* R-380's scope boundary (astra r2 MUST 2): under --dry-run the early `if (o.dryRun) return
++	   out;` fires before the SKIPPED-write check even runs, so a dangling plist under dry-run
++	   returns just the one "desk plist" entry — no second "desk launchctl" entry at all. That
++	   is still safe (no launchctl call either way); R-380's unconditional reporting promise is
++	   qualified to "outside a dry run" rather than widened to cover this case too, which would
++	   change dry-run's existing single-entry output. */
++	{
++		const dir = fs.mkdtempSync(path.join(os.tmpdir(), "nana-desk-skip-dryrun-"));
++		tmps.push(dir);
++		const layout = baseLayout(dir);
++		fs.mkdirSync(path.dirname(layout.plistPath), { recursive: true });
++		fs.symlinkSync(path.join(dir, "nowhere-plist.xml"), layout.plistPath);
++		fs.writeFileSync(callLog, "");
++
++		const out = withStubFirst(() => stepDesk(layout, { dryRun: true }));
++		// req: R-380
++		check("dry run + skipped plist: only the desk plist entry is returned, no desk launchctl entry at all", out.length === 1 && out[0]?.status === SKIPPED, JSON.stringify(out));
++		// req: R-380
++		check("dry run + skipped plist: ZERO launchctl calls were made", calls().length === 0, calls().join(" | "));
++	}
+ }
+ 
+ for (const t of tmps) fs.rmSync(t, { recursive: true, force: true });
+diff --git a/packages/nana-setup/tests/fsops.test.mjs b/packages/nana-setup/tests/fsops.test.mjs
+index b0700189..1af86e5b 100644
+--- a/packages/nana-setup/tests/fsops.test.mjs
++++ b/packages/nana-setup/tests/fsops.test.mjs
+@@ -39,16 +39,24 @@ const check = (n, ok, extra) => {
+ const require = createRequire(import.meta.url);
+ const fsCjs = require("fs");
+ 
+-/** Run `fn`, recording every path passed to the REAL fs.readFileSync while it runs. Restores the original immediately after, success or throw. */
++/**
++ * Run `fn`, recording every path passed to the REAL fs.readFileSync while it runs. Restores
++ * the original immediately after, success or throw. Patch installation AND the first
++ * syncBuiltinESMExports() call live INSIDE the protected try (astra r2 MUST 1): if that sync
++ * call itself throws — e.g. because something else on the process installed a throwing getter
++ * on an unrelated fs export — `finally` still runs and still restores the CJS binding, rather
++ * than leaking the spy because the throw happened before a try block existed to catch it.
++ */
+ function recordingReads(fn) {
+ 	const calls = [];
+-	const orig = fsCjs.readFileSync;
+-	fsCjs.readFileSync = (...args) => {
+-		calls.push(args[0]);
+-		return orig.apply(fsCjs, args);
+-	};
+-	syncBuiltinESMExports();
++	let orig;
+ 	try {
++		orig = fsCjs.readFileSync;
++		fsCjs.readFileSync = (...args) => {
++			calls.push(args[0]);
++			return orig.apply(fsCjs, args);
++		};
++		syncBuiltinESMExports();
+ 		const value = fn();
+ 		return { value, calls };
+ 	} finally {
+@@ -57,6 +65,32 @@ function recordingReads(fn) {
+ 	}
+ }
+ 
++/* --- setup-failure regression (astra r2 MUST 1): if syncBuiltinESMExports() itself throws, --
++   neither the CJS nor the ESM readFileSync binding may leak the spy ---------------------------- */
++{
++	const originalReadFileSync = fsCjs.readFileSync;
++	const statSyncDescriptor = Object.getOwnPropertyDescriptor(fsCjs, "statSync");
++	Object.defineProperty(fsCjs, "statSync", {
++		configurable: true,
++		get() {
++			throw new Error("other builtin spy getter");
++		},
++	});
++
++	let threw = false;
++	try {
++		recordingReads(() => {});
++	} catch {
++		threw = true;
++	}
++	check("setup-failure: syncBuiltinESMExports threw as expected (the hostile getter is still installed)", threw);
++	check("setup-failure: the CJS readFileSync binding did not leak the spy", fsCjs.readFileSync === originalReadFileSync);
++	check("setup-failure: the ESM readFileSync binding did not leak the spy", fs.readFileSync === originalReadFileSync);
++
++	Object.defineProperty(fsCjs, "statSync", statSyncDescriptor);
++	syncBuiltinESMExports(); // the hostile getter is gone now — this call is expected to succeed
++}
++
+ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "nana-fsops-writeifchanged-"));
+ 
+ /* --- a live symlink pointing at a file OUTSIDE the target path: writing must not touch it ---- */
+diff --git a/packages/nana-setup/tests/shared-link-state.test.mjs b/packages/nana-setup/tests/shared-link-state.test.mjs
+index 378946ac..9228412e 100644
+--- a/packages/nana-setup/tests/shared-link-state.test.mjs
++++ b/packages/nana-setup/tests/shared-link-state.test.mjs
+@@ -49,20 +49,27 @@ const fsCjs = require("fs");
+  * ENOENT, the same as if another process had removed the link between the two syscalls. No
+  * seam, no injected argument: this patches the actual fs.lstatSync every module (including
+  * project-key.mjs) calls. Restored immediately after, success or throw.
++ *
++ * Patch installation AND the first syncBuiltinESMExports() call live INSIDE the protected try
++ * (astra r2 MUST 1): if that sync call itself throws — e.g. because something else on the
++ * process installed a throwing getter on an unrelated fs export — `finally` still runs and
++ * still restores the CJS binding, rather than leaking the spy because the throw happened
++ * before a try block existed to catch it.
+  */
+ function withLinkDeletedRightAfterLstat(targetPath, fn) {
+-	const origLstat = fsCjs.lstatSync;
+-	let armed = true;
+-	fsCjs.lstatSync = (...args) => {
+-		const result = origLstat.apply(fsCjs, args);
+-		if (armed && args[0] === targetPath) {
+-			armed = false;
+-			fsCjs.unlinkSync(targetPath);
+-		}
+-		return result;
+-	};
+-	syncBuiltinESMExports();
++	let origLstat;
+ 	try {
++		origLstat = fsCjs.lstatSync;
++		let armed = true;
++		fsCjs.lstatSync = (...args) => {
++			const result = origLstat.apply(fsCjs, args);
++			if (armed && args[0] === targetPath) {
++				armed = false;
++				fsCjs.unlinkSync(targetPath);
++			}
++			return result;
++		};
++		syncBuiltinESMExports();
+ 		return fn();
+ 	} finally {
+ 		fsCjs.lstatSync = origLstat;
+@@ -70,6 +77,32 @@ function withLinkDeletedRightAfterLstat(targetPath, fn) {
+ 	}
+ }
+ 
++/* --- setup-failure regression (astra r2 MUST 1): if syncBuiltinESMExports() itself throws, --
++   neither the CJS nor the ESM lstatSync binding may leak the spy ------------------------------ */
++{
++	const originalLstatSync = fsCjs.lstatSync;
++	const statSyncDescriptor = Object.getOwnPropertyDescriptor(fsCjs, "statSync");
++	Object.defineProperty(fsCjs, "statSync", {
++		configurable: true,
++		get() {
++			throw new Error("other builtin spy getter");
++		},
++	});
++
++	let threw = false;
++	try {
++		withLinkDeletedRightAfterLstat("/nonexistent-path-never-reached", () => {});
++	} catch {
++		threw = true;
++	}
++	check("setup-failure: syncBuiltinESMExports threw as expected (the hostile getter is still installed)", threw);
++	check("setup-failure: the CJS lstatSync binding did not leak the spy", fsCjs.lstatSync === originalLstatSync);
++	check("setup-failure: the ESM lstatSync binding did not leak the spy", fs.lstatSync === originalLstatSync);
++
++	Object.defineProperty(fsCjs, "statSync", statSyncDescriptor);
++	syncBuiltinESMExports(); // the hostile getter is gone now — this call is expected to succeed
++}
++
+ const home = fs.mkdtempSync(path.join(os.tmpdir(), "nana-shared-link-state-"));
+ const projectsDir = path.join(home, ".claude", "projects");
+ const sharedMemoryDir = path.join(home, ".claude", "nana-memory", "shared");

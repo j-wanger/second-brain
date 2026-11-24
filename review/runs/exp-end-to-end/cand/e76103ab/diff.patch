@@ -1,0 +1,653 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 6d16c415..6d487492 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -2997,6 +2997,13 @@ Reads: A-009 · packages/nana-pack/lib/suite-records.mjs
+ 
+ | ID | Requirement | Status | Evidence |
+ |---|---|---|---|
++| R-3808 | The installed-pi choice check shall tolerate an injected child delay exceeding 1500 ms while rejecting selection of CLAUDE.md instead of AGENTS.md. | implemented | `packages/nana-pack/tests/context-anatomy.test.mjs::R-3727: installed pi chooses AGENTS over CLAUDE in the same directory` |
++| R-3809 | The stalled-measurement check shall require termination and continued delivery for both launchers despite an injected 3 s launch delay, without a wall-clock comparison. | implemented | `packages/nana-pack/tests/context-anatomy.test.mjs::R-3732: stalled measurement is killed and both launchers proceed within the deadline` |
++| R-3810 | The worker-lane sampler check shall reject sampler startup or leakage into another launch and tolerate an injected one-second scheduling delay. | implemented | `packages/nana-pack/tests/worker-lane.test.mjs::R-2883: worker-lane's launcher runs a fake pi that holds one second to exit 0 without starting a CPU sampler slower than the child limit, and no other launch finds that sampler` |
++| R-3811 | The Python earlier-tag checks shall judge the retained pytest result after regenerating and checking the fixture map with the same uvx Python toolchain. | implemented | `packages/nana-pack/tests/templates-update.test.mjs::Python earlier-tag update prints Part G drift` |
++| R-3812 | Each changed flaky check shall reject its corresponding wrong behavior, retaining its original behavioral proof. | implemented | `packages/nana-pack/tests/context-anatomy.test.mjs::R-3727: installed pi chooses AGENTS over CLAUDE in the same directory`; `packages/nana-pack/tests/context-anatomy.test.mjs::R-3732: stalled measurement is killed and both launchers proceed within the deadline`; `packages/nana-pack/tests/worker-lane.test.mjs::R-2883: worker-lane's launcher runs a fake pi that holds one second to exit 0 without starting a CPU sampler slower than the child limit, and no other launch finds that sampler`; `packages/nana-pack/tests/templates-update.test.mjs::Python earlier-tag update prints Part G drift` |
++| R-3813 | Under controlled timers the context deadline shall remain pending at 2999 ms and kill the child with an unavailable timed-out result at 3000 ms. | implemented | `packages/nana-pack/tests/context-anatomy.test.mjs::R-3813: controlled deadline kills at 3000 ms but not at 2999 ms` |
++| R-3814 | The updated Python fixture shall run its unchanged retained pytest suite with the exact six-cell drift line and reject a corrupted map through its retained map test. | implemented | `packages/nana-pack/tests/templates-update.test.mjs::Python earlier-tag update prints Part G drift`; `packages/nana-pack/tests/templates-update.test.mjs::R-3814: retained Python map test rejects a corrupted regenerated map` |
+ | R-3680 | The real-ledger heading check shall compare parsed headings with raw ledger heading lines by ID and line in order, require all three levels and non-empty purposes, and accept added valid headings without a test edit. | implemented | `packages/nana-pack/tests/requirements-tree.test.mjs::R-288: all real headings have non-empty purposes` |
+ | R-3681 | The real-ledger CRLF check shall compare the complete parse and problem list of explicitly LF-normalized text with its CRLF copy without a literal heading count. | implemented | `packages/nana-pack/tests/requirements-tree.test.mjs::R-1158: a CRLF ledger gives the same problems and line numbers as its LF copy` |
+ | R-3178 | WHEN only documents change, the selector shall include every possible document reader. | planned | Parked: selection dropped; see `docs/reviews/selective-ci-2026-10-30/measure.mjs` and that folder's `measure-*.txt` measurements. |
+diff --git a/docs/code-map.md b/docs/code-map.md
+index d7124da2..66a018e7 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -2760,7 +2760,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ ### `packages/nana-pack/lib/pi-context-load.mjs`
+ 
+ - **purpose** — Bound pi context measurement in a disposable child without changing launch delivery.
+-- **inputs** — Actual child cwd, environment and pi arguments, plus an optional process spawner.
++- **inputs** — Actual child cwd, environment and pi arguments, plus optional process and timer boundaries.
+ - **outputs** — Ordered contextPart measurements and piVersion, one disabled/unavailable part, or a cancellation signal.
+ - **effects** — process (spawns Node, discards diagnostics, kills measurement on deadline)
+ - **errors** — Never throws; process, protocol and deadline failures become content-free unavailable parts.
+@@ -2774,7 +2774,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **outputs** — One JSON result containing only version, paths, status names and character counts.
+ - **effects** — disk (locates pi and calls its exported loader), process (imports pi only here and exits)
+ - **errors** — Lookup, import, export and loader failures become content-free unavailable parts.
+-- **callers** — —
++- **callers** — `packages/nana-pack/tests/context-anatomy.test.mjs`
+ - **callees** — `packages/nana-pack/lib/agent-dir.mjs`, `packages/nana-pack/lib/context-load-log.mjs`, `packages/nana-pack/lib/pi-package.mjs`
+ 
+ ### `packages/nana-pack/lib/pi-package.mjs`
+@@ -3461,8 +3461,8 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **effects** — disk (OS temporary fixtures), process (git, launchers and hooks)
+ - **errors** — Failed assertions set a nonzero exit status.
+ - **callers** — —
+-- **callees** — `packages/nana-pack/bin/claude-review.mjs`, `packages/nana-pack/bin/pi-review.mjs`, `packages/nana-pack/bin/pi-worker.mjs`, `packages/nana-pack/bin/worker-config.mjs`, `packages/nana-pack/lib/context-load-log.mjs`, `packages/nana-pack/lib/credential-strip.mjs`, `packages/nana-pack/lib/known-bug-digest-config.mjs`, `packages/nana-pack/lib/known-bug-digest.mjs`, `packages/nana-pack/lib/outcome-meter.mjs`, `packages/nana-pack/lib/pi-context-load.mjs`, `packages/nana-pack/lib/pi-package.mjs`, `packages/nana-pack/lib/process-tree.mjs`, `packages/nana-pack/lib/real-path.mjs`, `packages/nana-pack/tests/fake-pi.mjs`, `packages/nana-pack/tests/tmp-dir.mjs`, `packages/nana-setup/claude/hooks/nana-shared-memory.mjs`, `packages/nana-setup/lib/project-key.mjs`, `packages/nana-setup/lib/shared-memory-config.mjs`, `scripts/identity-scan.mjs`
+-- **unresolved launches** — line 62: spawnSync; binding line 79; binding line 95; binding line 117; binding line 133; binding line 156; binding line 171; binding line 172; binding line 198; binding line 199; binding line 210; binding line 213; binding line 223; binding line 232; binding line 242; binding line 249; binding line 250; binding line 254; binding line 316; binding line 373; binding line 388; binding line 393; binding line 395; binding line 402; binding line 446; binding line 471 · line 270: spawnSync; binding line 260; binding line 262; binding line 273 · line 310: spawnSync; binding line 349; binding line 386 · line 413: spawn
++- **callees** — `packages/nana-pack/bin/claude-review.mjs`, `packages/nana-pack/bin/pi-review.mjs`, `packages/nana-pack/bin/pi-worker.mjs`, `packages/nana-pack/bin/worker-config.mjs`, `packages/nana-pack/lib/context-load-log.mjs`, `packages/nana-pack/lib/credential-strip.mjs`, `packages/nana-pack/lib/known-bug-digest-config.mjs`, `packages/nana-pack/lib/known-bug-digest.mjs`, `packages/nana-pack/lib/outcome-meter.mjs`, `packages/nana-pack/lib/pi-context-load.mjs`, `packages/nana-pack/lib/pi-context-measure.mjs`, `packages/nana-pack/lib/pi-package.mjs`, `packages/nana-pack/lib/process-tree.mjs`, `packages/nana-pack/lib/real-path.mjs`, `packages/nana-pack/tests/fake-pi.mjs`, `packages/nana-pack/tests/tmp-dir.mjs`, `packages/nana-setup/claude/hooks/nana-shared-memory.mjs`, `packages/nana-setup/lib/project-key.mjs`, `packages/nana-setup/lib/shared-memory-config.mjs`, `scripts/identity-scan.mjs`
++- **unresolved launches** — line 64: spawnSync; binding line 81; binding line 97; binding line 119; binding line 135; binding line 158; binding line 173; binding line 174; binding line 200; binding line 201; binding line 212; binding line 215; binding line 225; binding line 234; binding line 244; binding line 251; binding line 252; binding line 256; binding line 318; binding line 379; binding line 394; binding line 399; binding line 401; binding line 408; binding line 457; binding line 498 · line 272: spawnSync; binding line 262; binding line 264; binding line 275 · line 312: spawnSync; binding line 355; binding line 392 · line 418: spawn
+ 
+ ### `packages/nana-pack/tests/credential-gate.test.mjs`
+ 
+@@ -5028,7 +5028,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **errors** — failed assertions exit nonzero
+ - **callers** — —
+ - **callees** — `packages/nana-pack/bin/pi-worker.mjs`, `packages/nana-pack/bin/worker-config.mjs`, `packages/nana-pack/lib/brief-config.mjs`, `packages/nana-pack/lib/brief-precedent.mjs`, `packages/nana-pack/tests/fake-pi.mjs`, `packages/nana-pack/tests/slow-sampler.mjs`, `packages/nana-pack/tests/tmp-dir.mjs`, `scripts/known-bugs.mjs`
+-- **unresolved launches** — line 380: spawnSync
++- **unresolved launches** — line 381: spawnSync
+ 
+ ### `packages/nana-pack/tests/writing-check.test.mjs`
+ 
+diff --git a/docs/requirements-tree.md b/docs/requirements-tree.md
+index c7430ae7..f7e2a9ad 100644
+--- a/docs/requirements-tree.md
++++ b/docs/requirements-tree.md
+@@ -308,7 +308,7 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+     Artifacts: A-029
+ - **CAP-07 · Keep code and promises checkable**
+   Purpose: Make requirements, code structure, checks and engineering rules inspectable with explicit limits.
+-  Parent: — · Rows: 596 · IDs: R-084–R-107, R-243, R-247, R-287–R-294, R-544, R-578–R-580, R-583, R-598–R-619, R-626, R-627, R-629, R-644, R-648, R-649, R-655–R-658, R-680, R-681, R-756, R-757, R-782–R-794, R-860–R-864, R-866, R-868, R-870, R-898, R-899, R-910–R-918, R-920, R-948, R-949, R-993, R-994, R-1000, R-1001, R-1012–R-1030, R-1038, R-1040–R-1043, R-1154–R-1184, R-1187, R-1230–R-1244, R-1270–R-1278, R-1301, R-1322, R-1361, R-1380–R-1383, R-1460–R-1463, R-1470–R-1477, R-1480, R-1510–R-1515, R-1521, R-1550–R-1557, R-1570, R-1571, R-1630–R-1633, R-1640–R-1643, R-1650–R-1655, R-1660–R-1665, R-1700–R-1703, R-1740–R-1743, R-1770–R-1779, R-1820, R-1920–R-1924, R-1950–R-1957, R-1960, R-1986, R-2150, R-2151, R-2170–R-2172, R-2210–R-2215, R-2396, R-2440–R-2447, R-2450–R-2454, R-2460, R-2480–R-2486, R-2511–R-2516, R-2518–R-2555, R-2631–R-2635, R-2637–R-2643, R-2656–R-2659, R-2661, R-2663, R-2666–R-2670, R-2730, R-2740–R-2745, R-2753, R-2780–R-2787, R-2790–R-2802, R-2820–R-2823, R-2830–R-2834, R-2837, R-2880–R-2885, R-2920–R-2925, R-2927, R-2930–R-2933, R-2960–R-2969, R-2978, R-2980–R-2986, R-3000–R-3008, R-3040–R-3043, R-3050–R-3055, R-3060–R-3067, R-3071–R-3074, R-3080–R-3082, R-3100–R-3110, R-3120–R-3134, R-3139–R-3150, R-3152–R-3163, R-3170–R-3187, R-3433, R-3450–R-3455, R-3530, R-3531, R-3540, R-3541, R-3680, R-3681, G-001–G-022
++  Parent: — · Rows: 603 · IDs: R-084–R-107, R-243, R-247, R-287–R-294, R-544, R-578–R-580, R-583, R-598–R-619, R-626, R-627, R-629, R-644, R-648, R-649, R-655–R-658, R-680, R-681, R-756, R-757, R-782–R-794, R-860–R-864, R-866, R-868, R-870, R-898, R-899, R-910–R-918, R-920, R-948, R-949, R-993, R-994, R-1000, R-1001, R-1012–R-1030, R-1038, R-1040–R-1043, R-1154–R-1184, R-1187, R-1230–R-1244, R-1270–R-1278, R-1301, R-1322, R-1361, R-1380–R-1383, R-1460–R-1463, R-1470–R-1477, R-1480, R-1510–R-1515, R-1521, R-1550–R-1557, R-1570, R-1571, R-1630–R-1633, R-1640–R-1643, R-1650–R-1655, R-1660–R-1665, R-1700–R-1703, R-1740–R-1743, R-1770–R-1779, R-1820, R-1920–R-1924, R-1950–R-1957, R-1960, R-1986, R-2150, R-2151, R-2170–R-2172, R-2210–R-2215, R-2396, R-2440–R-2447, R-2450–R-2454, R-2460, R-2480–R-2486, R-2511–R-2516, R-2518–R-2555, R-2631–R-2635, R-2637–R-2643, R-2656–R-2659, R-2661, R-2663, R-2666–R-2670, R-2730, R-2740–R-2745, R-2753, R-2780–R-2787, R-2790–R-2802, R-2820–R-2823, R-2830–R-2834, R-2837, R-2880–R-2885, R-2920–R-2925, R-2927, R-2930–R-2933, R-2960–R-2969, R-2978, R-2980–R-2986, R-3000–R-3008, R-3040–R-3043, R-3050–R-3055, R-3060–R-3067, R-3071–R-3074, R-3080–R-3082, R-3100–R-3110, R-3120–R-3134, R-3139–R-3150, R-3152–R-3163, R-3170–R-3187, R-3433, R-3450–R-3455, R-3530, R-3531, R-3540, R-3541, R-3680, R-3681, R-3808–R-3814, G-001–G-022
+   Kind: product
+   Deliverables: R-291, R-1460, R-1014, R-1272, R-616, R-2547, R-2632
+   - **FEAT-028 · Maintain requirement identity and trace links**
+@@ -335,7 +335,7 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+     Purpose: Execute the test suite with appropriate collection, isolation, liveness, output and environmental controls.
+     Status: active
+     Also applies: —
+-    Parent: CAP-07 · Rows: 154 · IDs: R-544, R-600–R-619, R-626, R-627, R-648, R-898, R-899, R-910–R-918, R-948, R-949, R-1230–R-1244, R-1270, R-1322, R-1380–R-1383, R-1470–R-1477, R-1521, R-1770–R-1779, R-1920–R-1924, R-1950–R-1957, R-1960, R-1986, R-2170–R-2172, R-2396, R-2480–R-2486, R-2546–R-2555, R-2631–R-2635, R-2637, R-2638, R-2666–R-2670, R-2753, R-2880–R-2885, R-3178–R-3186, R-3433, R-3450–R-3455, R-3530, R-3531, R-3540, R-3541, R-3680, R-3681
++    Parent: CAP-07 · Rows: 161 · IDs: R-544, R-600–R-619, R-626, R-627, R-648, R-898, R-899, R-910–R-918, R-948, R-949, R-1230–R-1244, R-1270, R-1322, R-1380–R-1383, R-1470–R-1477, R-1521, R-1770–R-1779, R-1920–R-1924, R-1950–R-1957, R-1960, R-1986, R-2170–R-2172, R-2396, R-2480–R-2486, R-2546–R-2555, R-2631–R-2635, R-2637, R-2638, R-2666–R-2670, R-2753, R-2880–R-2885, R-3178–R-3186, R-3433, R-3450–R-3455, R-3530, R-3531, R-3540, R-3541, R-3680, R-3681, R-3808–R-3814
+     Artifacts: A-033, A-034
+     Reads: A-009
+   - **FEAT-032 · Keep instructions and documentation accurate**
+diff --git a/docs/reviews/ci-flakes-2026-11-07/build-report.md b/docs/reviews/ci-flakes-2026-11-07/build-report.md
+new file mode 100644
+index 00000000..b58e2742
+--- /dev/null
++++ b/docs/reviews/ci-flakes-2026-11-07/build-report.md
+@@ -0,0 +1,80 @@
++# ci-flakes build record
++
++Feature: FEAT-031. Branch: feat/ci-flakes.
++
++## Files and rows
++
++- `REQUIREMENTS.md`: R-3808–R-3814, one per M1–M7, in order; no other new IDs.
++- `packages/nana-pack/lib/pi-context-load.mjs`: optional `schedule` and `cancel` boundaries; production defaults and the 3000 ms deadline remain unchanged.
++- `packages/nana-pack/tests/context-anatomy.test.mjs`: choice check, stalled-launch check, controlled deadline check.
++- `packages/nana-pack/tests/worker-lane.test.mjs`: timer-completion event replaces the wall-clock lower bound.
++- `packages/nana-pack/tests/templates-update.test.mjs`: matched uvx toolchain, checked generation status, retained-map corruption control.
++- `docs/code-map.md`, `docs/requirements-tree.md`: regenerated.
++- This folder: sanitized local evidence. Exported CI logs were read only; none were copied here.
++
++## Must-meet proof and mutation pairs
++
++| Must-meet / row | Positive | Wrong code or artifact | Result |
++|---|---|---|---|
++| M1 / R-3808 | Real installed pi measurement, injected 3500 ms child startup delay; exact AGENTS path and counts | Measurement reports CLAUDE instead of AGENTS | wrong exit 1; restored exit 0 |
++| M2 / R-3809 | Both launchers, 3000 ms unrelated launch slowdown, unchanged delivery, timed-out status and dead measurement child | Remove both tree and direct kills | wrong exit 1, child survived; restored exit 0 |
++| M3 / R-3810 | Timer fires with an injected one-second callback delay; no sampler startup or default-PATH leak | Poll at 0.1 s; separately leak sampler PATH into another launch | both wrong runs exit 1; restored exit 0 |
++| M4 / R-3811 | Generate and check with uvx Python, full retained pytest exit 0, exact six-cell line | Missing map generator executable | wrong exit 1; restored exit 0 |
++| M5 / R-3812 | Original behavioral assertions retained, with deadline proof separated from delivery | Pairs above and below | all rejected |
++| M6 / R-3813 | Controlled time: pending at 2999, kill and unavailable at 3000 | Double scheduled deadline in code | wrong exit 1; restored exit 0 |
++| M7 / R-3814 | Unchanged full retained pytest run, exact six-cell drift line | Corrupt generated map; run retained map test | corrupt child exit 1, clean full suite exit 0 |
++
++See `initial-red.log`, `context-pairs.log`, `worker-pairs.log` and `touched-tests.log`.
++Mutation assertions were never inverted. Mutation copies and fixtures stayed under `$TMPDIR`; surviving measurement children from the omitted-kill mutation were explicitly killed.
++
++## Existing test edits and counts
++
++- R-3727: inject startup delay; suppress only its measurement timer through the injected boundary. The existing awaited 90-second case limit still applies. Path, version, lengths and unavailable assertions remain.
++- R-3732 stalled measurement: replace the paired elapsed comparison with normalized delivery equality. Keep timed-out metadata, both launcher outcomes and actual child-death checks. Inject a three-second fake-child delay. Timing output is diagnostic only. The new controlled test retains exact deadline proof.
++- R-2883: require the completion event written inside the scheduled callback instead of requiring Date.now() subtraction to reach 1000. Keep launch status, slow-sampler resolution, no-start marker and no-leak checks. Inject one second of callback scheduling delay.
++- Python earlier-tag checks: change the fixture generator/check toolchain and include generation failure in mapExit; retain both original result assertions and the complete pytest invocation.
++- Two additional checks, both required by the brief: controlled timer (M6) and corrupt retained map (M7). No collected test files added or deleted. Touched checks: context 23→24, worker 68→68, templates 34→35; total 125→127.
++- No README, rule or prompt sentence changed. No new sealed tunable or enlarged margin.
++
++## CI cause evidence
++
++These are only the relevant lines from the seat's supplied logs; machine paths are omitted or replaced by placeholders.
++
++- `hive-win-a1.log`, run 42394103110 attempt 1, Windows:
++  - `part g: 6 cells in REQUIREMENTS.md differ from REQUIREMENTS-general.md (the file governs): G-001, G-003, G-005, G-007, G-008, G-012`
++  - `E         docs/code-map.md is stale against the code; run 'uv run python scripts/code_map.py'`
++  - `FAILED tests/test_code_map.py::test_this_project_headers_and_map_are_current`
++- The drift line already existed in the failing output. This was a stale generated map, not missing drift reporting or a timing failure. Generation/checking used python3 while pytest used uvx. The generator status was discarded. Both now use `uvx --with pytest python`, and generator failure cannot be masked by a successful check.
++- `older-win.log`, run 42357127624: `PASS Python earlier-tag update prints Part G drift`; `PASS python earlier-tag copier update leaves REQUIREMENTS.md unchanged and its rail clean`. Its failure concerned build-busy, outside this lane; no fix made there.
++- `onerev-win-a1.log`, run 42395377231: `null !== '1.4.0'`. Startup/deadline exposure is inferred; the original diagnostic did not record the unavailable reason.
++- `hive-win-a2.log`, run 42394103110 attempt 2: `TIMING pi-review: baseline 4046 ms, stalled 8846 ms, added 4799 ms`; `launch exceeded baseline plus deadline and 1500 ms margin`.
++- `bench-mac-a1.log`, run 42396098104: `"status":0`, `"elapsedMs":1549`, `"hold":{"heldMs":999}`, `"samplerStarted":false`, `"stubHasSampler":false`. A scheduled timer's completion was rejected by a wall-clock subtraction one millisecond short.
++
++## Precedent and callers
++
++All four precedent files were read completely. Existing fixtures, fake pi, tmpDir, sampler helpers, metadata reader and awaited case harness remain in use. No helper was copied or moved. No RUN_ALONE addition was needed. No precedent departure.
++
++Repository-wide caller search found the two production piContextLoad callers in pi-worker and pi-review, plus context-anatomy tests. Production callers need no changes: return/throw behavior and defaults are unchanged. Only context-anatomy's delayed-choice and controlled-timer callers use the new optional boundary.
++
++## Known bugs touched
++
++The whole `docs/known-bugs/FEAT-031.md` was read. This change addresses only the brief's context-choice, stalled-launch, worker sampler-check and Python earlier-tag failures. It does not address the recorded worker process-group ceiling flake, adopt update issue, other pid probes, or other runner timing problems. No known-bug file was edited.
++
++## Commands and results before commit
++
++- `npm run map:impact -- <four changed modules>`: exit 0 before edits.
++- `node scripts/test.mjs --verbose packages/nana-pack/tests/context-anatomy.test.mjs packages/nana-pack/tests/worker-lane.test.mjs packages/nana-pack/tests/templates-update.test.mjs`: exit 0; 127 pass, 0 fail, 0 skip.
++- `node scripts/test.mjs test-runner`: exit 0; 64 pass, 0 fail, 0 skip. Repeated after test edits.
++- `npm run map`, then `npm run map:check`: exit 0 each.
++- `npm run req:tree`: exit 0.
++- `npm run readme:check`: exit 0.
++- `node scripts/test.mjs requirements-trace`: exit 0.
++- `git diff --check`: exit 0.
++
++An initial map run rejected the dynamic injected command. Making the test's Node executable and measurement path explicit fixed its launch trace without changing map config.
++
++## Not done
++
++No full local suite: AGENTS.md assigns it to CI. No native Windows run was available in this macOS builder session; the retained pytest and corruption controls run on Windows without a platform skip. Native Windows confirmation remains for the seat's CI. No push, CI lookup, model session, issue change, install check, README change or unrelated fix.
++
++The final chat report supplies the full commit SHA and results of rerunning every named seat check on that commit.
+diff --git a/docs/reviews/ci-flakes-2026-11-07/context-pairs.log b/docs/reviews/ci-flakes-2026-11-07/context-pairs.log
+new file mode 100644
+index 00000000..f1bca812
+--- /dev/null
++++ b/docs/reviews/ci-flakes-2026-11-07/context-pairs.log
+@@ -0,0 +1,12 @@
++M1 swapped choice wrong: exit 1
++FAIL R-3727: installed pi chooses AGENTS over CLAUDE in the same directory AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++M1 delayed choice green: exit 0
++PASS R-3727: installed pi chooses AGENTS over CLAUDE in the same directory
++M2 omitted kills wrong: exit 1
++FAIL R-3732: stalled measurement is killed and both launchers proceed within the deadline AssertionError [ERR_ASSERTION]: measurement child survived timeout
++M2 delayed launch green: exit 0
++PASS R-3732: stalled measurement is killed and both launchers proceed within the deadline
++M6 doubled deadline wrong: exit 1
++FAIL R-3813: controlled deadline kills at 3000 ms but not at 2999 ms AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++M6 exact deadline green: exit 0
++PASS R-3813: controlled deadline kills at 3000 ms but not at 2999 ms
+diff --git a/docs/reviews/ci-flakes-2026-11-07/context-tests.log b/docs/reviews/ci-flakes-2026-11-07/context-tests.log
+new file mode 100644
+index 00000000..bc0430e5
+--- /dev/null
++++ b/docs/reviews/ci-flakes-2026-11-07/context-tests.log
+@@ -0,0 +1,3 @@
++PASS  packages/nana-pack/tests/context-anatomy.test.mjs  24 pass  60.4s
++
++1 files: 1 PASS, 0 FAIL, 0 SKIP, 0 WARN · checks: 24 pass, 0 fail, 0 skip · 60.8s
+diff --git a/docs/reviews/ci-flakes-2026-11-07/initial-red.log b/docs/reviews/ci-flakes-2026-11-07/initial-red.log
+new file mode 100644
+index 00000000..16291da0
+--- /dev/null
++++ b/docs/reviews/ci-flakes-2026-11-07/initial-red.log
+@@ -0,0 +1,19 @@
++Requirements rows were added before tagged tests and timer-boundary implementation.
++
++node scripts/test.mjs test-runner: exit 0 (64 checks)
++CONTEXT_CASE=R-3727 node packages/nana-pack/tests/context-anatomy.test.mjs: exit 1
++  Injected 3500 ms startup delay; production deadline still active because timer injection was not implemented.
++CONTEXT_CASE=R-3813 node packages/nana-pack/tests/context-anatomy.test.mjs: exit 1
++  Controlled deadline could not kill at the requested controlled 3000 ms before the timer boundary existed.
++node scripts/test.mjs packages/nana-pack/tests/worker-lane.test.mjs: exit 1
++  Old fixture record lacked the required timer-completion event.
++
++Wrong map-generation implementation: replace generator command with ci-flakes-missing-python.
++node scripts/test.mjs packages/nana-pack/tests/templates-update.test.mjs: exit 1
++  32 pass, 3 fail.
++  FAIL Python earlier-tag update prints Part G drift: retained pytest exits 1, stale docs/code-map.md.
++  FAIL R-3814: retained Python map test rejects a corrupted regenerated map: map 1; suite 1; corrupt 1.
++  FAIL python earlier-tag copier update leaves REQUIREMENTS.md unchanged and its rail clean.
++After replacing generation/checking with uvx --with pytest python: 35 pass, exit 0.
++The corruption control runs the retained map test on an actually corrupted map: child exit 1.
++The positive full retained pytest run uses no test selector and exits 0.
+diff --git a/docs/reviews/ci-flakes-2026-11-07/map-check.log b/docs/reviews/ci-flakes-2026-11-07/map-check.log
+new file mode 100644
+index 00000000..c6e9dd86
+--- /dev/null
++++ b/docs/reviews/ci-flakes-2026-11-07/map-check.log
+@@ -0,0 +1,5 @@
++
++> nana-pi@0.5.0 map:check
++> node scripts/code-map.mjs --check
++
++code map: 616 modules over scripts, apps/desk, apps/bench, apps/hive, packages/nana-pack/lib, packages/nana-pack/bin, packages/nana-pack/extensions, packages/nana-knowledge/lib, packages/nana-knowledge/bin, packages/nana-knowledge/extensions, packages/nana-stage/lib, packages/nana-stage/extensions, packages/nana-setup/lib, packages/nana-setup/bin, packages/nana-setup/claude/hooks, packages/nana-pack/tests, packages/nana-knowledge/tests, packages/nana-stage/tests, packages/nana-setup/tests, apps/desk/test, apps/bench/test; 0 without a usable contract header; 3 exempt; 0 problem(s)
+diff --git a/docs/reviews/ci-flakes-2026-11-07/map.log b/docs/reviews/ci-flakes-2026-11-07/map.log
+new file mode 100644
+index 00000000..49876c91
+--- /dev/null
++++ b/docs/reviews/ci-flakes-2026-11-07/map.log
+@@ -0,0 +1,5 @@
++
++> nana-pi@0.5.0 map
++> node scripts/code-map.mjs --write
++
++docs/code-map.md: 616 modules
+diff --git a/docs/reviews/ci-flakes-2026-11-07/readme-check.log b/docs/reviews/ci-flakes-2026-11-07/readme-check.log
+new file mode 100644
+index 00000000..296d5dd3
+--- /dev/null
++++ b/docs/reviews/ci-flakes-2026-11-07/readme-check.log
+@@ -0,0 +1,5 @@
++
++> nana-pi@0.5.0 readme:check
++> node scripts/readme-check.mjs
++
++readme: 1084 claims checked; 0 problem(s)
+diff --git a/docs/reviews/ci-flakes-2026-11-07/req-tree.log b/docs/reviews/ci-flakes-2026-11-07/req-tree.log
+new file mode 100644
+index 00000000..ed36dc48
+--- /dev/null
++++ b/docs/reviews/ci-flakes-2026-11-07/req-tree.log
+@@ -0,0 +1,6 @@
++
++> nana-pi@0.5.0 req:tree
++> node scripts/requirements-tree.mjs --write
++
++requirements tree: 0 problems; rows 2580; features 43
++deliverables: 21 of 23 made and read by code, 20 more parked
+diff --git a/docs/reviews/ci-flakes-2026-11-07/requirements-trace.log b/docs/reviews/ci-flakes-2026-11-07/requirements-trace.log
+new file mode 100644
+index 00000000..081a2ff3
+--- /dev/null
++++ b/docs/reviews/ci-flakes-2026-11-07/requirements-trace.log
+@@ -0,0 +1,3 @@
++PASS  packages/nana-pack/tests/requirements-trace.test.mjs  61 pass  4.5s
++
++1 files: 1 PASS, 0 FAIL, 0 SKIP, 0 WARN · checks: 61 pass, 0 fail, 0 skip · 4.9s
+diff --git a/docs/reviews/ci-flakes-2026-11-07/test-runner.log b/docs/reviews/ci-flakes-2026-11-07/test-runner.log
+new file mode 100644
+index 00000000..c91453da
+--- /dev/null
++++ b/docs/reviews/ci-flakes-2026-11-07/test-runner.log
+@@ -0,0 +1,4 @@
++PASS  packages/nana-pack/tests/test-runner-parallel.test.mjs  11 pass  32.6s
++PASS  packages/nana-pack/tests/test-runner.test.mjs           53 pass  31.0s
++
++2 files: 2 PASS, 0 FAIL, 0 SKIP, 0 WARN · checks: 64 pass, 0 fail, 0 skip · 64.0s
+diff --git a/docs/reviews/ci-flakes-2026-11-07/touched-tests.log b/docs/reviews/ci-flakes-2026-11-07/touched-tests.log
+new file mode 100644
+index 00000000..f3f4fbb3
+--- /dev/null
++++ b/docs/reviews/ci-flakes-2026-11-07/touched-tests.log
+@@ -0,0 +1,140 @@
++PASS R-3210: reviewer isolation and configured effort preserve exact argv order
++PASS R-3219: both Claude launchers exclude ancestor memory while keeping tree instructions eligible
++PASS R-3211: reviewer carries only allowed settings and cleans normal failure and signal exits
++PASS R-3211: cloud carry preserves settings-only logins without exposing values
++PASS R-3212: over-cap builder context keeps header brief matches and maximal whole tail in both runtimes
++PASS R-3213: exactly-at-cap non-ASCII builder files pass unchanged at the original pi path
++PASS R-3214: both reviewers share known bugs with a lead fallback ordered shares and no empty heading
++PASS R-3215: launchers log once before outcomes with exact part counts and default-home resolution
++PASS R-3216: failed unsafe and unavailable logging cannot alter launcher or hook delivery
++PASS R-3217: seat memory log names whole shortened and omitted entries without changing stdout
++PASS R-3218: known-bug digest seal is 6000 UTF-16 units
++PASS R-3726: lane load delegates to the located package export in order without content
++PASS R-3727: installed pi chooses AGENTS over CLAUDE in the same directory
++PASS R-3728: context measurement resolves the child agent dir and relative cwd
++PASS R-3729: pi review logs the child checkout context and reviewer slot
++PASS R-3730: both pi lane sizes log the selected roster slot
++PASS R-3731: disabled context is measured without files for worker and review args
++PASS R-3732: unavailable pi context preserves launch delivery and other parts
++TIMING pi-worker: baseline 585 ms, stalled 6439 ms, added 5853 ms
++TIMING pi-review: baseline 1048 ms, stalled 6948 ms, added 5900 ms
++PASS R-3732: stalled measurement is killed and both launchers proceed within the deadline
++PASS R-3732: oversized measurement is killed and both launchers proceed without exhausting memory
++PASS R-3732: context measurement output seal is 1 MiB
++PASS R-3813: controlled deadline kills at 3000 ms but not at 2999 ms
++PASS R-3732: context measurement deadline seal is 3000 ms
++PASS R-3729: real review loads count by source cwd and name context statuses
++PASS  packages/nana-pack/tests/context-anatomy.test.mjs   24 pass  61.8s
++PASS Part G Requirement and EARS counts come from the template-owned file 
++PASS project Status and Evidence override template cells; file-only rows join 
++PASS Part G drift is printed once without becoming a problem 
++PASS reverse discrepancy counts the two-shall file Requirement 
++PASS two shall in REQUIREMENTS.md is governed by single-shall template text 
++PASS without the general file the rail uses REQUIREMENTS.md alone 
++PASS TypeScript rejects malformed template status before merging project-owned fields 
++PASS unavailable-tool skip reason names the missing tool 
++PASS skip-pattern matcher catches a matching path fixture 
++PASS template-owned file path is not skip-listed 
++PASS updated trees reject nested conflict files before map regeneration 
++PASS Python rendered Jinja includes the shared source 
++PASS Python filename constant is pinned to REQUIREMENTS-general.md 
++PASS TypeScript rendered Jinja includes the shared source 
++PASS TypeScript filename constant is pinned to REQUIREMENTS-general.md 
++PASS Python rail uses the file Requirement while preserving project-owned fields 
++PASS Python rail flags the two-shall file Requirement when the project has one shall 
++PASS Python rail reads Part G from REQUIREMENTS.md when the template file is absent 
++PASS Python rail reports drift without failing its check 
++PASS Python rejects malformed template status before merging project-owned fields 
++PASS full pytest reports malformed duplicate ID as a readable rail failure 
++PASS full pytest reports malformed wrong cell count as a readable rail failure 
++PASS TypeScript rail rejects malformed duplicate ID before returning drift 
++PASS TypeScript rail rejects malformed wrong cell count before returning drift 
++PASS render has the shared Part G map, mode status, and no Jinja 
++PASS render has the shared Part G map, mode status, and no Jinja 
++PASS render has the shared Part G map, mode status, and no Jinja 
++PASS render has the shared Part G map, mode status, and no Jinja 
++PASS python update has no rejection files anywhere before map regeneration 
++PASS Python earlier-tag update prints Part G drift 
++PASS R-3814: retained Python map test rejects a corrupted regenerated map 
++PASS python earlier-tag copier update leaves REQUIREMENTS.md unchanged and its rail clean 
++PASS typescript update has no rejection files anywhere before map regeneration 
++PASS typescript earlier-tag copier update leaves REQUIREMENTS.md unchanged and its rail clean 
++PASS Python adopt update adds 22 untested Part G rows without replacing the project's R row 
++
++all passed
++PASS  packages/nana-pack/tests/templates-update.test.mjs  35 pass  118.6s
++PASS non-lane repeated worker options keep the legacy first-occurrence behaviour 
++PASS non-lane usage text remains the legacy form 
++PASS lane options with missing values refuse before pi spawn 
++PASS lane mode refuses the main checkout before starting pi 
++PASS lane mode refuses a nested cwd 
++PASS lane mode refuses a missing brief before starting pi 
++PASS lane mode refuses a brief directory with a named failure 
++PASS lane mode refuses a switched lane branch before starting pi 
++PASS R-2578: a lane brief with no Precedent section, an empty one or a reasonless none is refused before the lock and before pi starts 
++PASS R-2579: Precedent entries not tracked at HEAD are refused, each one named 
++PASS R-2580: honest Precedent forms pass and the launch line names the checked entry count 
++PASS R-2616: a numbered step list straight after a plain Precedent list is not read as entries 
++PASS R-2617: a bold Precedent label line starts the Precedent section 
++PASS R-2618: a brief with no Precedent section is told the label stands on a line of its own 
++PASS R-2619: bold and punctuated Precedent paths are checked as the bare path 
++PASS R-2883: worker-lane's launcher runs a fake pi that holds one second to exit 0 without starting a CPU sampler slower than the child limit, and no other launch finds that sampler 
++PASS seal: worker-lane's launches have a 30-second limit and poll less often than that 
++PASS R-2620: a heading such as Precedent audit is not read as the Precedent section 
++PASS R-2581: the named feature's known-bug file follows the brief as the third prompt, and nothing follows when the feature has none 
++PASS seal: a brief's precedent section is Precedent, its no-precedent entry starts none: and its feature line starts Feature: 
++PASS verified lane passes preamble and validated brief as ordered file paths 
++PASS every pi-worker child receives NANA_ROLE=worker 
++PASS lane preamble forbids the named package-manager operations at a worktree root 
++PASS R-2510: the builder preamble forbids editing HANDOFF.md, the known-bugs folder and session archives 
++PASS R-3650: the builder preamble forbids reading, printing or using a stored credential exactly once 
++PASS R-2582: the builder preamble tells the builder to read its Precedent files first, follow their pattern and report each departure 
++PASS R-2662: the builder preamble tells the builder to import a needed function, never copy it, and make a private helper public without an unnamed shared move 
++PASS R-2583: the builder preamble frames the attached known bugs as context to report, not to fix 
++PASS lane preamble carries: wrong code first 
++PASS lane preamble carries: must-meet tests and no other new test, with the seal-test exception 
++PASS lane preamble carries: await every async case 
++PASS lane preamble carries: CRLF and whitespace cases 
++PASS lane preamble carries: IDs from the brief's range 
++PASS lane preamble carries: no suite test runs a seat script 
++PASS lane preamble carries: no unnamed test deleted 
++PASS lane preamble carries: touched tests before each commit 
++PASS lane preamble carries: seat checks before DONE 
++PASS lane preamble carries: long output to a committed file 
++PASS lane preamble carries: no builder push 
++PASS lane preamble carries: branch tip and seat checks in the report 
++PASS R-3436: the preamble runs the full suite unless AGENTS says CI covers it, and contains none of the replaced lines 
++PASS lane passes only the sealed roster and fixed brief instruction 
++PASS lane mode refuses all caller pi arguments before lock or spawn 
++PASS lane refuses caller tools without edit and write 
++PASS lane refuses tool-control forms -t, --tools, --exclude-tools, --no-tools 
++PASS lane refuses resource-disabling forms -nc, --no-context-files, -ne, --no-extensions, -na, --no-approve 
++PASS lane refuses retries before launch 
++PASS lane passes the machine roster builder to pi, each flag once 
++PASS lane omits --thinking when the machine roster builder thinking is null 
++PASS lane refuses a refused roster before starting pi, naming the file 
++PASS lane ignores a roster in project .pi/nana-pack.json 
++PASS lane prints the resolved builder and roster source on stderr before starting pi 
++PASS lane size larger starts pi with the larger-lane builder's provider, model and thinking, each flag once 
++PASS lane size larger with no larger-lane builder starts pi with the builder 
++PASS lane size small starts pi with the builder even when largerBuilder is set 
++PASS lane size with a missing or unknown value refuses before pi spawn 
++PASS lane size larger prints the larger-lane builder line before starting pi 
++PASS with a larger-lane builder set, a launch with no lane size, the --lane-size=larger form included, is refused before lock or spawn, naming largerBuilder and both sizes 
++(node:62031) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://<repo>/templates/typescript/template/tests/requirements-trace.ts is not specified and it doesn't parse as CommonJS.
++Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
++To eliminate this warning, add "type": "module" to <repo>/package.json.
++(Use `node --trace-warnings ...` to show where the warning was created)
++PASS synchronized concurrent lane launchers spawn exactly one pi 
++PASS production lane revalidation refuses changed branch before pi spawn 
++PASS missing trust prints notice before worker attempt 
++PASS affirmative trust record suppresses notice 
++PASS handled worker exit removes its worktree lock 
++PASS unreadable worktree lock is refused 
++PASS existing worktree lock refuses and names path and pid 
++PASS sealed lane ceiling is 28,800 seconds 
++PASS max-secs override kills and names the lane wall-clock ceiling 
++PASS wall-clock ceiling kills the worker process group 
++PASS  packages/nana-pack/tests/worker-lane.test.mjs       68 pass  33.0s
++
++3 files: 3 PASS, 0 FAIL, 0 SKIP, 0 WARN · checks: 127 pass, 0 fail, 0 skip · 214.1s
+diff --git a/docs/reviews/ci-flakes-2026-11-07/worker-pairs.log b/docs/reviews/ci-flakes-2026-11-07/worker-pairs.log
+new file mode 100644
+index 00000000..b8255b1b
+--- /dev/null
++++ b/docs/reviews/ci-flakes-2026-11-07/worker-pairs.log
+@@ -0,0 +1,7 @@
++M3 sampler starts wrong: exit 1
++FAIL R-2883: worker-lane's launcher runs a fake pi that holds one second to exit 0 without starting a CPU sampler slower than the child limit, and no other launch finds that sampler {"status":143,"signal":null,"elapsedMs":60688,"samplerName":"ps","resolvedLaunchSampler":"<fixture>/worker-lane-Ux54vT/r2883-sampler/ps","resolvedDefaultSampler":"/bin/ps","hold":{"timerFired":true,"heldMs":2012},"samplerStarted":true,"stubHasSampler":false}
++FAIL seal: worker-lane's launches have a 30-second limit and poll less often than that {"CHILD_LIMIT_MS":30000,"WORKER_POLL_SECS":0.1}
++M3 sampler leaks wrong: exit 1
++FAIL R-2883: worker-lane's launcher runs a fake pi that holds one second to exit 0 without starting a CPU sampler slower than the child limit, and no other launch finds that sampler {"status":0,"signal":null,"elapsedMs":2498,"samplerName":"ps","resolvedLaunchSampler":"<fixture>/worker-lane-jpuSLc/r2883-sampler/ps","resolvedDefaultSampler":"<fixture>/worker-lane-jpuSLc/r2883-sampler/ps","hold":{"timerFired":true,"heldMs":2009},"samplerStarted":false,"stubHasSampler":false}
++M3 delayed timer green: exit 0
++PASS R-2883: worker-lane's launcher runs a fake pi that holds one second to exit 0 without starting a CPU sampler slower than the child limit, and no other launch finds that sampler 
+diff --git a/packages/nana-pack/lib/pi-context-load.mjs b/packages/nana-pack/lib/pi-context-load.mjs
+index 931cdc01..348aa172 100644
+--- a/packages/nana-pack/lib/pi-context-load.mjs
++++ b/packages/nana-pack/lib/pi-context-load.mjs
+@@ -1,7 +1,7 @@
+ /**
+  * @module packages/nana-pack/lib/pi-context-load.mjs
+  * @purpose Bound pi context measurement in a disposable child without changing launch delivery.
+- * @inputs Actual child cwd, environment and pi arguments, plus an optional process spawner.
++ * @inputs Actual child cwd, environment and pi arguments, plus optional process and timer boundaries.
+  * @outputs Ordered contextPart measurements and piVersion, one disabled/unavailable part, or a cancellation signal.
+  * @effects process (spawns Node, discards diagnostics, kills measurement on deadline)
+  * @errors Never throws; process, protocol and deadline failures become content-free unavailable parts.
+@@ -12,7 +12,7 @@ import { contextPart } from './context-load-log.mjs';
+ import { killProcessTreeNoWait } from './process-tree.mjs';
+ import { PI_CONTEXT_TIMEOUT_MS, PI_CONTEXT_OUTPUT_MAX_BYTES } from '../bin/worker-config.mjs';
+ 
+-export async function piContextLoad({ cwd, env, args, start = spawn }) {
++export async function piContextLoad({ cwd, env, args, start = spawn, schedule = setTimeout, cancel = clearTimeout }) {
+   const unavailable = reason => ({ piVersion: null, parts: [contextPart(`context files: unavailable (${reason})`, 'pi', '')] });
+   try {
+     return await new Promise(resolve => {
+@@ -22,7 +22,7 @@ export async function piContextLoad({ cwd, env, args, start = spawn }) {
+       const finish = result => {
+         if (settled) return;
+         settled = true;
+-        clearTimeout(timer);
++        cancel(timer);
+         for (const [name, handler] of handlers) process.removeListener(name, handler);
+         resolve(result);
+       };
+@@ -35,7 +35,7 @@ export async function piContextLoad({ cwd, env, args, start = spawn }) {
+         finish(result);
+       };
+       const handlers = ['SIGINT', 'SIGTERM', 'SIGHUP'].map(signal => [signal, () => stop({ piVersion: null, parts: [], signal })]);
+-      const timer = setTimeout(() => stop(unavailable('timed out')), PI_CONTEXT_TIMEOUT_MS);
++      const timer = schedule(() => stop(unavailable('timed out')), PI_CONTEXT_TIMEOUT_MS);
+       for (const [name, handler] of handlers) process.on(name, handler);
+       child.stdout.on('data', chunk => {
+         if (settled) return;
+diff --git a/packages/nana-pack/tests/context-anatomy.test.mjs b/packages/nana-pack/tests/context-anatomy.test.mjs
+index 0228a95a..c0696d2f 100644
+--- a/packages/nana-pack/tests/context-anatomy.test.mjs
++++ b/packages/nana-pack/tests/context-anatomy.test.mjs
+@@ -7,6 +7,8 @@
+  * @errors Failed assertions set a nonzero exit status.
+  */
+ import assert from 'node:assert/strict';
++import { EventEmitter } from 'node:events';
++import { PassThrough } from 'node:stream';
+ import * as fs from 'node:fs';
+ import * as os from 'node:os';
+ import * as path from 'node:path';
+@@ -325,7 +327,7 @@ test('R-3726: lane load delegates to the located package export in order without
+   stubContext(f, `import {writeSync} from 'node:fs'; writeSync(1, ${JSON.stringify(JSON.stringify({...checked, signal:'SIGTERM', content:'PRIVATE', parts:checked.parts.map(p=>({...p,content:'PRIVATE',extra:true}))}))}); process.exit(0);`);
+   assert.deepEqual(await piContextLoad({cwd:f.lane,env:f.env,args:[]}), checked, 'discard child extras at both levels');
+ });
+-// req: R-3727
++// req: R-3727 R-3808 R-3812
+ test('R-3727: installed pi chooses AGENTS over CLAUDE in the same directory', async () => {
+   const { locatePiPackage }=await import('../lib/pi-package.mjs');
+   const found=locatePiPackage();
+@@ -333,7 +335,11 @@ test('R-3727: installed pi chooses AGENTS over CLAUDE in the same directory', as
+   const { piContextLoad }=await import('../lib/pi-context-load.mjs');
+   const f=fixture(); const text='# Instructions\r\nKeep spaces. \t\r\nNo final newline \t';
+   write(path.join(f.lane,'AGENTS.md'),text); write(path.join(f.lane,'CLAUDE.md'),'not selected');
+-  const result=await piContextLoad({cwd:f.lane,env:{...f.env,PATH:process.env.PATH},args:[]});
++  // Choice is semantic, not a test of the production deadline (pinned separately).
++  const result=await piContextLoad({cwd:f.lane,env:{...f.env,PATH:process.env.PATH},args:[],
++    schedule: () => null, cancel: () => {},
++    start: (_command, argv, options) => spawn(process.execPath, ['--import', 'data:text/javascript,await new Promise(r=>setTimeout(r,3500))', fileURLToPath(new URL('../lib/pi-context-measure.mjs', import.meta.url)), argv[1]], options),
++  });
+   assert.equal(result.piVersion,found.packageJson.version);
+   assert.deepEqual(result.parts.filter(p=>path.dirname(p.source)===f.lane),[{name:'context file',source:path.join(f.lane,'AGENTS.md'),fullChars:text.length,deliveredChars:text.length}]);
+   assert.ok(!result.parts.some(p=>p.name.startsWith('context files: unavailable')));
+@@ -401,9 +407,8 @@ test('R-3732: unavailable pi context preserves launch delivery and other parts',
+   write(path.join(pkg,'dist/index.js'),`export function loadProjectContextFiles() { throw new Error('PRIVATE-CONTENT'); }`);
+   const thrown=launch(f,'pi-worker'); good(thrown); const line=rows(f.log).at(-1); assert.match(line.parts.at(-1).name,/^context files: unavailable \(.+\)$/); assert.ok(!JSON.stringify(line).includes('PRIVATE-CONTENT'));
+ });
+-// req: R-3732
++// req: R-3732 R-3809 R-3812
+ test('R-3732: stalled measurement is killed and both launchers proceed within the deadline', async () => {
+-  const { PI_CONTEXT_TIMEOUT_MS } = await import('../bin/worker-config.mjs');
+   const { pidAlive } = await import('../lib/process-tree.mjs');
+   for (const [launcher, stall] of [['pi-worker', 'await new Promise(() => {});'], ['pi-review', 'export async function loadProjectContextFiles() { await new Promise(() => {}); }']]) {
+     const f = fixture(), pidFile = path.join(f.dir, 'measurement.json');
+@@ -416,13 +421,19 @@ test('R-3732: stalled measurement is killed and both launchers proceed within th
+       good({status,stderr});
+       return performance.now() - started;
+     };
+-    // Pair identical launcher work so runner speed is not charged to measurement.
++    // Compare delivery, not elapsed time; the controlled-timer case pins the deadline.
+     const baselineMs = await timedLaunch();
++    // An unrelated child scheduling delay must not count against the measurement deadline.
++    const body = fs.readFileSync(path.join(f.bin, 'fake.cjs'), 'utf8');
++    write(path.join(f.bin, 'fake.cjs'), `Atomics.wait(new Int32Array(new SharedArrayBuffer(4)),0,0,3000);\n${body}`);
++    // Windows fake pi has its own installed body.
++    write(path.join(pkg, 'cli.cjs'), `#!${process.execPath}\nAtomics.wait(new Int32Array(new SharedArrayBuffer(4)),0,0,3000);\n${body}`);
+     write(path.join(pkg,'dist/index.js'), `import {writeFileSync} from 'node:fs'; writeFileSync(${JSON.stringify(pidFile)}, JSON.stringify({pid:process.pid})); setInterval(()=>{},1000); ${stall}`);
+     const stalledMs = await timedLaunch();
+     assert.equal(rows(f.record).length, 2, 'both launches must proceed');
+     console.log(`TIMING ${launcher}: baseline ${Math.round(baselineMs)} ms, stalled ${Math.round(stalledMs)} ms, added ${Math.round(stalledMs - baselineMs)} ms`);
+-    assert.ok(stalledMs - baselineMs <= PI_CONTEXT_TIMEOUT_MS + 1500, 'launch exceeded baseline plus deadline and 1500 ms margin');
++    const delivery = call => JSON.parse(JSON.stringify(normalizeCall(call)).replace(/nana-review-\d+-[A-Za-z0-9]+/g, 'CHECKOUT').replace(/pi-review-a\d+-\d+/g, 'SESSION'));
++    assert.deepEqual(delivery(rows(f.record)[1]), delivery(rows(f.record)[0]), 'timeout must preserve child delivery');
+     assert.deepEqual(rows(f.log).at(-1).parts.filter(p => p.name.startsWith('context file')), [{name:'context files: unavailable (timed out)',source:'pi',fullChars:0,deliveredChars:0}]);
+     const {pid} = JSON.parse(fs.readFileSync(pidFile, 'utf8'));
+     const stoppedBy = Date.now() + 1000;
+@@ -459,6 +470,22 @@ setInterval(()=>{},1000); export function loadProjectContextFiles(){return [];}`
+ test('R-3732: context measurement output seal is 1 MiB', async () => {
+   assert.equal((await import('../bin/worker-config.mjs')).PI_CONTEXT_OUTPUT_MAX_BYTES, 1_048_576);
+ });
++// req: R-3813 R-3812
++test('R-3813: controlled deadline kills at 3000 ms but not at 2999 ms', async () => {
++  const { piContextLoad } = await import('../lib/pi-context-load.mjs');
++  let now = 0, due, callback, killed = false, settled = false;
++  const child = new EventEmitter();
++  child.stdout = new PassThrough(); child.unref = () => {};
++  child.kill = signal => { assert.equal(signal, 'SIGKILL'); killed = true; };
++  const result = piContextLoad({ cwd: temp, env: {}, args: [], start: () => child,
++    schedule: (fn, ms) => { callback = fn; due = now + ms; return 1; }, cancel: () => {},
++  }).then(value => { settled = true; return value; });
++  const advance = async ms => { now += ms; if (due <= now) callback(); await Promise.resolve(); };
++  await advance(2999); assert.equal(killed, false); assert.equal(settled, false);
++  await advance(1); assert.equal(killed, true); assert.equal(settled, true);
++  assert.deepEqual((await result).parts, [{name:'context files: unavailable (timed out)',source:'pi',fullChars:0,deliveredChars:0}]);
++  assert.equal(child.stdout.destroyed, true);
++});
+ // req: R-3732
+ test('R-3732: context measurement deadline seal is 3000 ms', async () => {
+   assert.equal((await import('../bin/worker-config.mjs')).PI_CONTEXT_TIMEOUT_MS, 3000);
+diff --git a/packages/nana-pack/tests/templates-update.test.mjs b/packages/nana-pack/tests/templates-update.test.mjs
+index 8116c290..cc3db1a5 100644
+--- a/packages/nana-pack/tests/templates-update.test.mjs
++++ b/packages/nana-pack/tests/templates-update.test.mjs
+@@ -250,22 +250,34 @@ if (!haveCopier || !hasOldTag || !havePytest) {
+    checkOutput += mapCheck.stdout ?? "";
+    mapExit = mapCheck.status ?? 1;
+   } else if (generalExists) {
+-   spawnSync("python3", ["scripts/code_map.py"], { encoding: "utf8", env, cwd: dest });
+-   const mapCheck = spawnSync("python3", ["scripts/code_map.py", "--check"], { encoding: "utf8", env, cwd: dest });
+-   checkOutput += mapCheck.stdout ?? "";
+-   mapExit = mapCheck.status ?? 1;
++   // Use pytest's uvx Python, not an unrelated (or absent) Windows python3.
++   const generated = spawnSync("uvx", ["--with", "pytest", "python", "scripts/code_map.py"], { encoding: "utf8", env, cwd: dest });
++   const mapCheck = spawnSync("uvx", ["--with", "pytest", "python", "scripts/code_map.py", "--check"], { encoding: "utf8", env, cwd: dest });
++   checkOutput += `${generated.stdout ?? ""}${generated.stderr ?? ""}${mapCheck.stdout ?? ""}${mapCheck.stderr ?? ""}`;
++   mapExit = generated.status === 0 ? (mapCheck.status ?? 1) : (generated.status ?? 1);
+   }
++  // A failed regeneration is a fixture failure, not a reason to skip retained tests.
+   let pythonPytestOutput = "";
+   let pythonPytestExit = 0;
+   if (generalExists && language === "python") {
+    const pytestRun = spawnSync("uvx", ["--with", "pytest", "pytest", "-o", "addopts="], { encoding: "utf8", env: { ...env, PYTHONPATH: join(dest, "src") }, cwd: dest });
+    pythonPytestOutput = `${pytestRun.stdout ?? ""}${pytestRun.stderr ?? ""}`;
+    pythonPytestExit = pytestRun.status ?? 1;
+-   // req: R-583
++   // req: R-583 R-3811 R-3812 R-3814
+    check("Python earlier-tag update prints Part G drift", pythonPytestExit === 0 && pythonPytestOutput.includes("part g: 6 cells in REQUIREMENTS.md differ from REQUIREMENTS-general.md (the file governs): G-001, G-003, G-005, G-007, G-008, G-012"), `exit ${pythonPytestExit}; ${pythonPytestOutput.slice(-600)}`);
+   }
++  if (generalExists && language === "python") {
++   const mapPath = join(dest, "docs", "code-map.md");
++   const originalMap = readFileSync(mapPath, "utf8");
++   writeFileSync(mapPath, originalMap + "\ncorrupted map\n");
++   const corrupt = spawnSync("uvx", ["--with", "pytest", "pytest", "-o", "addopts=", "tests/test_code_map.py::test_this_project_headers_and_map_are_current"], { encoding: "utf8", env: { ...env, PYTHONPATH: join(dest, "src") }, cwd: dest });
++   writeFileSync(mapPath, originalMap);
++   const corruptOutput = `${corrupt.stdout ?? ""}${corrupt.stderr ?? ""}`;
++   // req: R-3814 R-3812
++   check("R-3814: retained Python map test rejects a corrupted regenerated map", mapExit === 0 && pythonPytestExit === 0 && corrupt.status === 1 && corruptOutput.includes("docs/code-map.md is stale") && corruptOutput.includes("FAILED tests/test_code_map.py::test_this_project_headers_and_map_are_current"), `map ${mapExit}; suite ${pythonPytestExit}; corrupt ${corrupt.status}: ${corruptOutput.slice(-1200)}`);
++  }
+   const clean = copy.status === 0 && init.status === 0 && commit.status === 0 && update.status === 0 && railExit === 0 && mapExit === 0 && rejects.length === 0 && copiedRequirements === readFileSync(join(dest, "REQUIREMENTS.md"), "utf8") && generalExists && checkOutput.includes("ears: 0 rows off form (allowance 0)") && checkOutput.includes("problems: 0") && checkOutput.endsWith("\n");
+-  // req: R-582
++  // req: R-582 R-3811 R-3812
+   check(`${language} earlier-tag copier update leaves REQUIREMENTS.md unchanged and its rail clean`, clean, `${copy.stderr}\n${update.stderr}\n${checkOutput}\n${pythonPytestOutput.slice(-3000)}`);
+  }
+ }
+diff --git a/packages/nana-pack/tests/worker-lane.test.mjs b/packages/nana-pack/tests/worker-lane.test.mjs
+index 85f2fd1e..2b80a43e 100644
+--- a/packages/nana-pack/tests/worker-lane.test.mjs
++++ b/packages/nana-pack/tests/worker-lane.test.mjs
+@@ -301,7 +301,7 @@ const samplerDir2883 = path.join(temp, "r2883-sampler");
+ const samplerMarker2883 = path.join(temp, "r2883-sampler-started");
+ const holdRecord2883 = path.join(temp, "r2883-hold.json");
+ const { samplerName: samplerName2883, samplerShim: samplerShim2883 } = writeSlowSampler(samplerDir2883);
+-const holdBody2883 = `const fs = require("node:fs");\nconst started = Date.now();\nsetTimeout(() => { fs.writeFileSync(${JSON.stringify(holdRecord2883)}, JSON.stringify({ heldMs: Date.now() - started })); process.stdout.write("worker output\\n"); }, ${FAKE_PI_HOLD_MS});\n`;
++const holdBody2883 = `const fs = require("node:fs");\nconst started = Date.now();\nsetTimeout(() => { Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 1000); fs.writeFileSync(${JSON.stringify(holdRecord2883)}, JSON.stringify({ timerFired: true, heldMs: Date.now() - started })); process.stdout.write("worker output\\n"); }, ${FAKE_PI_HOLD_MS});\n`;
+ const holdScript2883 = path.join(stubDir, "r2883-hold.cjs");
+ fs.writeFileSync(holdScript2883, holdBody2883);
+ writeStub(`#!/bin/sh\nexec "${process.execPath}" "${holdScript2883}" "$@"\n`, holdBody2883);
+@@ -313,6 +313,7 @@ const launchEnv2883 = {
+ 	SLOW_SAMPLER_MS: String(SLOW_SAMPLER_MS),
+ };
+ const resolvedLaunchSampler2883 = resolveSampler({ ...process.env, ...launchEnv2883 }, CHILD_LIMIT_MS);
++// The timer callback itself injects one second of scheduling delay.
+ const launch2883 = run(lane, ["--lane", "alpha", "--brief", brief], launchEnv2883);
+ writeStub(mainPosixScript(true), mainNodeBody(true));
+ const defaultSamplerEnv2883 = { ...process.env, PATH: `${stubDir}${path.delimiter}${process.env.PATH}` };
+@@ -320,10 +321,10 @@ const resolvedDefaultSampler2883 = resolveSampler(defaultSamplerEnv2883, CHILD_L
+ const hold2883 = fs.existsSync(holdRecord2883) ? JSON.parse(fs.readFileSync(holdRecord2883, "utf8")) : null;
+ const samplerStarted2883 = fs.existsSync(samplerMarker2883);
+ const stubHasSampler2883 = fs.existsSync(path.join(stubDir, path.basename(samplerShim2883)));
+-// req: R-2883
++// req: R-2883 R-3810 R-3812
+ check("R-2883: worker-lane's launcher runs a fake pi that holds one second to exit 0 without starting a CPU sampler slower than the child limit, and no other launch finds that sampler",
+ 	launch2883.status === 0 && samplerIsFirst(resolvedLaunchSampler2883, samplerShim2883)
+-		&& hold2883?.heldMs >= FAKE_PI_HOLD_MS && !samplerStarted2883
++		&& hold2883?.timerFired === true && !samplerStarted2883
+ 		&& !samplerIsFirst(resolvedDefaultSampler2883, samplerShim2883) && !stubHasSampler2883,
+ 	JSON.stringify({ status: launch2883.status, signal: launch2883.signal, elapsedMs: launch2883.elapsedMs, stderrTail: launch2883.stderr?.trim().split(/\r?\n/).slice(-3).join(" | "), samplerName: samplerName2883, resolvedLaunchSampler: resolvedLaunchSampler2883, resolvedDefaultSampler: resolvedDefaultSampler2883, hold: hold2883, samplerStarted: samplerStarted2883, stubHasSampler: stubHasSampler2883 }));
+ if (samplerStarted2883) {

@@ -1,0 +1,410 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 38c5384e..672773e2 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -2163,6 +2163,7 @@ Also applies: G-012, G-021, G-022
+ | R-2514 | WHEN a HANDOFF heading starts with "Open for" and a space, the product report shall list that section's entries as asks. | implemented | `packages/nana-pack/tests/product-report.test.mjs::an Open for heading with any name is read as the asks section` |
+ | R-2515 | WHEN a HANDOFF heading starts with "Open for" and a space, the frontier report shall apply its open-tag, misplaced-landed, overdue-date, section-order and read-window checks to that section. | implemented | `packages/nana-pack/tests/frontier.test.mjs::an Open for heading with any name gets every live-section check` |
+ | R-2516 | WHEN a transcript attaches the shipped writing rule under any "Writing for" title, the trial extractor shall count that session as rule-attached. | implemented | `packages/nana-pack/tests/writing-trial-extractor.test.mjs::a rule attached under any Writing for title counts as attached` |
++| R-2518 | The identity scan config shall hold only entries pinned by one of the sealed manifests, whose pin recomputes from the tracked bytes, or one of the sealed frozen-desk entries with its sealed counts. | implemented | `packages/nana-pack/tests/identity-scan.test.mjs::every allowlist entry is byte-pinned or frozen-desk` |
+ | R-2519 | IF the identity scan is run with `--write-allowlist`, THEN it shall exit 2 and leave the config's bytes unchanged. | implemented | `packages/nana-pack/tests/identity-scan.test.mjs::the scan refuses to rewrite its allowlist` |
+ | R-2520 | WHEN git lists more than 1 MiB of tracked paths, the identity scan shall scan every tracked file. | implemented | `packages/nana-pack/tests/identity-scan.test.mjs::the scan reads a tracked list over 1 MiB` |
+ | R-2521 | WHEN a decision block names the owner by the first identity word or by a role word, the trial extractor shall count the block's fifth rubric part as present. | implemented | `packages/nana-pack/tests/writing-trial-extractor.test.mjs::a decision naming the owner by name or by role scores its fifth part`; `packages/nana-pack/tests/writing-trial-extractor.test.mjs::seal: the extractor's owner word digest` |
+diff --git a/docs/code-map.md b/docs/code-map.md
+index e68affc6..90d465de 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -1996,7 +1996,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ 
+ ### `packages/nana-pack/tests/identity-scan.test.mjs`
+ 
+-- **purpose** — Pin identity scanning across written forms, allowlist count drift, and the committed digest census.
++- **purpose** — Pin identity scanning across written forms, allowlist count drift, sealed allowlist provenance, and the committed digest census.
+ - **inputs** — temporary git trees, injected scan configs, the committed identity scan config, and scripts/identity-scan.mjs
+ - **outputs** — named PASS/FAIL checks and a nonzero test exit when an assertion fails
+ - **effects** — disk (OS temporary git fixtures only); process (runs git in those fixtures)
+diff --git a/docs/requirements-tree.md b/docs/requirements-tree.md
+index 794745fb..044a188d 100644
+--- a/docs/requirements-tree.md
++++ b/docs/requirements-tree.md
+@@ -232,7 +232,7 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+     Parent: CAP-06 · Rows: 22 · IDs: R-265, R-432, R-447–R-450, R-452–R-454, R-458, R-459, R-465, R-493–R-499, R-940, R-943, R-944
+ - **CAP-07 · Keep code and promises checkable**
+   Purpose: Make requirements, code structure, checks and engineering rules inspectable with explicit limits.
+-  Parent: — · Rows: 349 · IDs: R-084–R-107, R-243, R-247, R-287–R-294, R-544, R-578–R-580, R-583, R-598–R-619, R-626, R-627, R-629, R-644, R-648, R-649, R-655–R-658, R-680, R-681, R-756, R-757, R-782–R-794, R-860–R-864, R-866, R-868, R-870, R-898, R-899, R-910–R-918, R-920, R-948, R-949, R-993, R-994, R-1000, R-1001, R-1012–R-1030, R-1038, R-1040–R-1043, R-1154–R-1184, R-1187, R-1230–R-1244, R-1270–R-1278, R-1301, R-1322, R-1361, R-1380–R-1383, R-1460–R-1463, R-1470–R-1477, R-1480, R-1510–R-1515, R-1521, R-1550–R-1557, R-1570, R-1571, R-1630–R-1633, R-1640–R-1643, R-1650–R-1655, R-1660–R-1665, R-1700–R-1703, R-1740–R-1743, R-1770–R-1779, R-1820, R-1920–R-1924, R-1950–R-1957, R-1960, R-1986, R-2150, R-2151, R-2170–R-2172, R-2210–R-2215, R-2396, R-2440–R-2447, R-2450–R-2454, R-2460, R-2480–R-2486, R-2511–R-2516, R-2519–R-2521, G-001–G-022
++  Parent: — · Rows: 350 · IDs: R-084–R-107, R-243, R-247, R-287–R-294, R-544, R-578–R-580, R-583, R-598–R-619, R-626, R-627, R-629, R-644, R-648, R-649, R-655–R-658, R-680, R-681, R-756, R-757, R-782–R-794, R-860–R-864, R-866, R-868, R-870, R-898, R-899, R-910–R-918, R-920, R-948, R-949, R-993, R-994, R-1000, R-1001, R-1012–R-1030, R-1038, R-1040–R-1043, R-1154–R-1184, R-1187, R-1230–R-1244, R-1270–R-1278, R-1301, R-1322, R-1361, R-1380–R-1383, R-1460–R-1463, R-1470–R-1477, R-1480, R-1510–R-1515, R-1521, R-1550–R-1557, R-1570, R-1571, R-1630–R-1633, R-1640–R-1643, R-1650–R-1655, R-1660–R-1665, R-1700–R-1703, R-1740–R-1743, R-1770–R-1779, R-1820, R-1920–R-1924, R-1950–R-1957, R-1960, R-1986, R-2150, R-2151, R-2170–R-2172, R-2210–R-2215, R-2396, R-2440–R-2447, R-2450–R-2454, R-2460, R-2480–R-2486, R-2511–R-2516, R-2518–R-2521, G-001–G-022
+   Kind: product
+   Deliverables: R-291, R-1460, R-1014, R-1272, R-616, R-1239
+   - **FEAT-028 · Maintain requirement identity and trace links**
+@@ -259,7 +259,7 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+     Purpose: Check documentation and skill commands against the interfaces and files they claim to describe.
+     Status: active
+     Also applies: G-012, G-021, G-022
+-    Parent: CAP-07 · Rows: 23 · IDs: R-598, R-599, R-629, R-655–R-658, R-680, R-870, R-1154–R-1156, R-1169, R-1180, R-2511–R-2516, R-2519–R-2521
++    Parent: CAP-07 · Rows: 24 · IDs: R-598, R-599, R-629, R-655–R-658, R-680, R-870, R-1154–R-1156, R-1169, R-1180, R-2511–R-2516, R-2518–R-2521
+   - **FEAT-033 · Adopt explicit engineering standards**
+     Purpose: Keep shared configuration and module-boundary policies in one place and link their applicability to project features.
+     Status: active
+diff --git a/docs/reviews/scrub-records-2026-10-21/proof.mjs b/docs/reviews/scrub-records-2026-10-21/proof.mjs
+index 357ec604..84c99dcb 100644
+--- a/docs/reviews/scrub-records-2026-10-21/proof.mjs
++++ b/docs/reviews/scrub-records-2026-10-21/proof.mjs
+@@ -18,6 +18,15 @@ import { applyTable, recoverWords } from "./scrub.mjs";
+ 
+ const STUDY_PREFIX = "apps/bench/studies/catch-ledger-2026-09-28/";
+ const GENERATED_STUDY = new Set(["rows.jsonl", "skipped.jsonl", "reports.json", "kappa-pairs.json", "results.json", "table.md", "ledger.jsonl"]);
++const LIFT_GLOSSARY_KEYS = new Set([
++	"docs/reviews/lift-2026-10-14/verify-9eadde0/tbl4.md:11",
++	"docs/reviews/lift-2026-10-14/verify-9eadde0/tbl4c.md:13",
++]);
++const LIFT_THRESHOLD_KEYS = new Set([
++	"docs/reviews/lift-2026-10-14/verify-9eadde0/tbl4.md:23",
++	"docs/reviews/lift-2026-10-14/verify-9eadde0/tbl4a.md:9",
++	"docs/reviews/lift-2026-10-14/verify-9eadde0/tbl4c.md:29",
++]);
+ const splitLines = (text) => text.split(/\r\n|\n|\r/);
+ const sha256 = (bytes) => createHash("sha256").update(bytes).digest("hex");
+ 
+@@ -44,7 +53,7 @@ function paraphrases(root) {
+ 	const file = path.join(root, "docs/reviews/scrub-records-2026-10-21/paraphrase.tsv");
+ 	const listed = new Set();
+ 	if (!fs.existsSync(file)) return listed;
+-	for (const line of fs.readFileSync(file, "utf8").split(/\r?\n/).filter(Boolean)) {
++	for (const line of fs.readFileSync(file, "utf8").split(/\r?\n/).filter(Boolean).slice(1)) {
+ 		const [relative, number, code, ...extra] = line.split("\t");
+ 		if (!relative || !/^\d+$/.test(number) || !code || extra.length) throw new Error("invalid paraphrase.tsv row");
+ 		listed.add(`${relative}:${number}`);
+@@ -102,6 +111,55 @@ function badSpacedTokens(line) {
+ 	return count;
+ }
+ 
++function camelParts(token) {
++	if (!/^[A-Za-z]+$/.test(token)) return [token];
++	return token.match(/[A-Z]+(?=[A-Z][a-z]|$)|[A-Z]?[a-z]+/g) ?? [token];
++}
++
++function tokenDifference(before, after) {
++	const counts = new Map();
++	for (const token of before.match(/[A-Za-z0-9]+/g) ?? []) counts.set(token, (counts.get(token) ?? 0) + 1);
++	for (const token of after.match(/[A-Za-z0-9]+/g) ?? []) counts.set(token, (counts.get(token) ?? 0) - 1);
++	const removed = [];
++	const added = [];
++	for (const [token, count] of counts) {
++		for (let index = 0; index < count; index++) removed.push(token);
++		for (let index = 0; index > count; index--) added.push(token);
++	}
++	return { removed, added };
++}
++
++function badTokenChanges(before, after, digests) {
++	const { removed, added } = tokenDifference(before, after);
++	const digestSet = new Set(digests);
++	const holdsIdentity = (token) => camelParts(token).some((part) => digestSet.has(sha256(part.toLowerCase())));
++	const allowedAdded = new Set(["the", "owner", "an", "work", "project", "example", "splitopensection"]);
++	const residual = new Set(removed.flatMap(camelParts).filter((part) => !digestSet.has(sha256(part.toLowerCase()))).map((part) => part.toLowerCase()));
++	const articleChange = added.some((token) => token.toLowerCase() === "an");
++	const projectChange = added.some((token) => token.toLowerCase() === "project");
++	const badRemoved = removed.filter((token) => !holdsIdentity(token) &&
++		!(token.toLowerCase() === "a" && articleChange) && !(token.toLowerCase() === "desk" && projectChange));
++	const badAdded = added.filter((token) => {
++		const lower = token.toLowerCase();
++		if (allowedAdded.has(lower)) return false;
++		const parts = camelParts(token).map((part) => part.toLowerCase());
++		return parts.length < 2 || !parts.some((part) => allowedAdded.has(part)) ||
++			parts.some((part) => !allowedAdded.has(part) && !residual.has(part));
++	});
++	return badRemoved.length + badAdded.length;
++}
++
++function midSentenceTitles(line) {
++	return (line.match(/[a-z][A-Za-z]*[ \t]+(?:The owner|The work project)\b/g) ?? []).length;
++}
++
++function liftFixtureRows(root) {
++	const source = fs.readFileSync(path.join(root, "packages/nana-pack/tests/requirements-lift.test.mjs"), "utf8");
++	const rows = [...source.matchAll(/^\s*("\| (?:Widget|sample) .* \|"),/gm)].map((match) => JSON.parse(match[1]));
++	if (rows.length !== 2) throw new Error("neutral lift fixture rows are missing");
++	return { glossary: rows.find((row) => row.startsWith("| Widget ")), threshold: rows.find((row) => row.startsWith("| sample ")) };
++}
++
+ function outputDigests(root) {
+ 	const study = path.join(root, STUDY_PREFIX);
+ 	const manifest = new Map(fs.readFileSync(path.join(study, "OUTPUTS.sha256"), "utf8").trim().split("\n").map((line) => {
+@@ -115,7 +173,8 @@ export function runProof({ root, base }) {
+ 	const baseRoot = materialize(root, base);
+ 	const checks = new Map([
+ 		["line-count", []], ["table", []], ["identity", []], ["base-record", []], ["script-parse", []],
+-		["data-parse", []], ["spaced-token", []], ["preserved-token", []], ["study-digest", []],
++		["data-parse", []], ["spaced-token", []], ["preserved-token", []], ["fixture-row", []],
++		["token-change", []], ["mid-sentence", []], ["study-digest", []],
+ 	]);
+ 	let changedFiles = 0;
+ 	let changedLines = 0;
+@@ -123,18 +182,21 @@ export function runProof({ root, base }) {
+ 	try {
+ 		const config = JSON.parse(fs.readFileSync(path.join(baseRoot, "identity-scan.config.json"), "utf8"));
+ 		const records = config.allowlist.filter((entry) => entry.reason === "record").map((entry) => entry.path);
+-		const words = recoverWords(baseRoot, records, config);
++		const scanConfig = { ...config, allowlist: [] };
++		const words = recoverWords(baseRoot, records, scanConfig);
+ 		const listed = paraphrases(root);
++		const targets = [...new Set([...records, ...[...listed].map((key) => key.replace(/:\d+$/, ""))])];
++		const fixtureRows = liftFixtureRows(root);
+ 		const seenParaphrases = new Set();
+ 		const parserCache = fs.mkdtempSync(path.join(os.tmpdir(), "scrub-proof-cache-"));
+ 		try {
+-			for (const relative of records) {
++			for (const relative of targets) {
+ 				const baseFile = path.join(baseRoot, ...relative.split("/"));
+ 				const currentFile = path.join(root, ...relative.split("/"));
+ 				if (!fs.existsSync(currentFile)) { checks.get("base-record").push(relative); continue; }
+ 				const before = fs.readFileSync(baseFile, "utf8");
+ 				const after = fs.readFileSync(currentFile, "utf8");
+-				const counts = countIdentityWords({ path: relative, content: after, config });
++				const counts = countIdentityWords({ path: relative, content: after, config: scanConfig });
+ 				if (counts.some(Boolean)) checks.get("identity").push(relative);
+ 				if (counts.some(Boolean)) checks.get("base-record").push(relative);
+ 				if (before === after) continue;
+@@ -150,11 +212,17 @@ export function runProof({ root, base }) {
+ 					const key = `${relative}:${index + 1}`;
+ 					if (listed.has(key)) {
+ 						seenParaphrases.add(key);
+-						if (JSON.stringify(preservedTokens(expectedLines[index] ?? "")) !== JSON.stringify(preservedTokens(newLines[index] ?? ""))) checks.get("preserved-token").push(key);
++						if (LIFT_GLOSSARY_KEYS.has(key)) {
++							if (newLines[index] !== fixtureRows.glossary) checks.get("fixture-row").push(key);
++						} else if (LIFT_THRESHOLD_KEYS.has(key)) {
++							if (newLines[index] !== fixtureRows.threshold) checks.get("fixture-row").push(key);
++						} else if (JSON.stringify(preservedTokens(expectedLines[index] ?? "")) !== JSON.stringify(preservedTokens(newLines[index] ?? ""))) checks.get("preserved-token").push(key);
+ 					} else if (newLines[index] !== expectedLines[index] && !cacheEquivalent(relative, expectedLines[index] ?? "", newLines[index] ?? "")) {
+ 						if (generated) generatedLines++;
+ 						else checks.get("table").push(key);
+ 					}
++					if (!listed.has(key) && !relative.startsWith(STUDY_PREFIX) && badTokenChanges(oldLines[index] ?? "", newLines[index] ?? "", config.wordDigests)) checks.get("token-change").push(key);
++					if (midSentenceTitles(newLines[index] ?? "")) checks.get("mid-sentence").push(key);
+ 					if (badSpacedTokens(newLines[index] ?? "") > badSpacedTokens(oldLines[index] ?? "")) checks.get("spaced-token").push(key);
+ 				}
+ 				if (/\.(?:json|jsonl)$/.test(relative) && parsesJson(relative, before) && !parsesJson(relative, after)) checks.get("data-parse").push(relative);
+@@ -172,7 +240,7 @@ export function runProof({ root, base }) {
+ 		} finally { fs.rmSync(parserCache, { recursive: true, force: true }); }
+ 		checks.set("study-digest", outputDigests(root));
+ 		for (const [name, paths] of checks) console.log(`check=${name} count=${paths.length} paths=${[...new Set(paths)].sort().join(",")}`);
+-		console.log(`summary files=${records.length} changed=${changedFiles} lines=${changedLines} generated=${generatedLines} failures=${[...checks.values()].reduce((sum, paths) => sum + paths.length, 0)}`);
++		console.log(`summary files=${targets.length} changed=${changedFiles} lines=${changedLines} generated=${generatedLines} failures=${[...checks.values()].reduce((sum, paths) => sum + paths.length, 0)}`);
+ 		if ([...checks.values()].some((paths) => paths.length)) process.exitCode = 1;
+ 	} finally { fs.rmSync(baseRoot, { recursive: true, force: true }); }
+ }
+diff --git a/docs/reviews/scrub-records-2026-10-21/scrub.mjs b/docs/reviews/scrub-records-2026-10-21/scrub.mjs
+index b1931fd5..e39f7cc2 100644
+--- a/docs/reviews/scrub-records-2026-10-21/scrub.mjs
++++ b/docs/reviews/scrub-records-2026-10-21/scrub.mjs
+@@ -19,6 +19,13 @@ const digest = (value) => createHash("sha256").update(value.toLowerCase()).diges
+ const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+ const casing = (source, lower, title = lower[0].toUpperCase() + lower.slice(1)) =>
+ 	source === source.toUpperCase() || source[0] === source[0].toUpperCase() ? title : lower;
++const sentenceTitle = (whole, offset) => {
++	const before = whole.slice(0, offset);
++	if (/[.!?](?:["'”’)\]}]+)?\s*(?:\*\*|["'“‘])?$/.test(before)) return true;
++	return /^\s*(?:(?:#{1,6}|>|[-+*]|\d+[.)]|\|)\s*)*(?:\*\*|["'“‘])?$/.test(before);
++};
++const sentenceCasing = (whole, offset, lower, title = lower[0].toUpperCase() + lower.slice(1)) =>
++	sentenceTitle(whole, offset) ? title : lower;
+ const insideCodeToken = (whole, offset, length) => {
+ 	const left = whole.slice(0, offset).match(/\S*$/)?.[0] ?? "";
+ 	const right = whole.slice(offset + length).match(/^\S*/)?.[0] ?? "";
+@@ -49,45 +56,76 @@ export function recoverWords(root, files, config) {
+ 	});
+ }
+ 
++function replaceScannedParts(text, word, replacement) {
++	return text.replace(/[A-Za-z0-9]+/g, (token, tokenOffset, whole) => {
++		if (!/^[A-Za-z]+$/.test(token)) return token;
++		const matches = [...token.matchAll(/[A-Z]+(?=[A-Z][a-z]|$)|[A-Z]?[a-z]+/g)];
++		let changed = false;
++		let next = "";
++		let from = 0;
++		for (const match of matches) {
++			next += token.slice(from, match.index);
++			if (match[0].toLowerCase() === word.toLowerCase()) {
++				next += replacement(match[0], tokenOffset + match.index, whole, token);
++				changed = true;
++			} else next += match[0];
++			from = match.index + match[0].length;
++		}
++		return changed ? next + token.slice(from) : token;
++	});
++}
++
+ function identifierText(text, words) {
+ 	let next = text;
+-	const pair = new RegExp(`${escapeRegExp(words[0])}([ _-]+)${escapeRegExp(words[2])}`, "gi");
+-	next = next.replace(pair, (source) => casing(source, "owner"));
+-	const splitter = new RegExp(`splitOpenFor${escapeRegExp(words[0])}`, "gi");
++	const pair = new RegExp(String.raw`(^|[^A-Za-z0-9])(${escapeRegExp(words[0])})([ _-]+)(${escapeRegExp(words[2])})(?![A-Za-z0-9])`, "gi");
++	next = next.replace(pair, (_source, prefix, first, join, last) => `${prefix}${casing(first + join + last, "owner")}`);
++	const splitter = new RegExp(String.raw`(?<![A-Za-z0-9])splitOpenFor${escapeRegExp(words[0])}(?![A-Za-z0-9])`, "gi");
+ 	next = next.replace(splitter, "splitOpenSection");
+ 	words.forEach((word, index) => {
+ 		const replacement = index === 3 ? "work" : "owner";
+-		next = next.replace(new RegExp(escapeRegExp(word), "gi"), (source) => casing(source, replacement));
++		next = replaceScannedParts(next, word, (source) => casing(source, replacement));
+ 	});
+ 	return next;
+ }
+ 
+ function proseText(text, words) {
+ 	let next = text;
+-	const pair = new RegExp(`${escapeRegExp(words[0])}\s+${escapeRegExp(words[2])}`, "gi");
+-	next = next.replace(pair, (source, _join, offset, whole) => insideCodeToken(whole, offset, source.length) ? casing(source, "owner") : casing(source, "the owner", "The owner"));
++	const pair = new RegExp(String.raw`(^|[^A-Za-z0-9])(${escapeRegExp(words[0])})(\s+)(${escapeRegExp(words[2])})(?![A-Za-z0-9])`, "gi");
++	next = next.replace(pair, (source, prefix, first, join, last, offset, whole) => {
++		const value = first + join + last;
++		const start = offset + prefix.length;
++		const replacement = insideCodeToken(whole, start, value.length) ? casing(value, "owner") : sentenceCasing(whole, start, "the owner", "The owner");
++		return prefix + replacement;
++	});
+ 	for (const word of [words[0], words[1], words[2]]) {
+ 		const escaped = escapeRegExp(word);
+-		next = next.replace(new RegExp(`${escaped}(?:['’]s)`, "gi"), (source, offset, whole) =>
+-			insideCodeToken(whole, offset, source.length) ? casing(source, "owner's", "Owner's") : casing(source, "the owner's", "The owner's"));
+-		next = next.replace(new RegExp(`\ba\s+${escaped}\b`, "gi"), (source) => casing(source, "an owner", "An owner"));
+-		next = next.replace(new RegExp(escaped, "gi"), (source, offset, whole) => {
++		const possessive = new RegExp(String.raw`(^|[^A-Za-z0-9])(${escaped})(['’]s)(?![A-Za-z0-9])`, "gi");
++		next = next.replace(possessive, (source, prefix, stem, suffix, offset, whole) => {
++			const value = stem + suffix;
++			const start = offset + prefix.length;
++			const replacement = insideCodeToken(whole, start, value.length) ? casing(value, "owner's", "Owner's") : sentenceCasing(whole, start, "the owner's", "The owner's");
++			return prefix + replacement;
++		});
++		const article = new RegExp(String.raw`(^|[^A-Za-z0-9])a(\s+)${escaped}(?![A-Za-z0-9])`, "gi");
++		next = next.replace(article, (source, prefix, join, offset, whole) => prefix + sentenceCasing(whole, offset + prefix.length, `an${join}owner`, `An${join}owner`));
++		next = replaceScannedParts(next, word, (source, offset, whole, token) => {
+ 			const before = whole[offset - 1] ?? "";
+ 			const after = whole[offset + source.length] ?? "";
+-			if (/[A-Za-z0-9_-]/.test(before) || /[A-Za-z0-9_-]/.test(after) || insideCodeToken(whole, offset, source.length)) return casing(source, "owner");
+-			return casing(source, "the owner", "The owner");
++			if (token !== source || /[_-]/.test(before) || /[_-]/.test(after) || insideCodeToken(whole, offset, source.length)) return casing(source, "owner");
++			return sentenceCasing(whole, offset, "the owner", "The owner");
+ 		});
+ 	}
+ 	const work = escapeRegExp(words[3]);
+-	next = next.replace(new RegExp(`${work}-desk`, "gi"), "work-project");
+-	next = next.replace(new RegExp(work, "gi"), (source, offset, whole) => {
++	const project = new RegExp(String.raw`(^|[^A-Za-z0-9])${work}-desk(?![A-Za-z0-9])`, "gi");
++	next = next.replace(project, (_source, prefix) => `${prefix}work-project`);
++	next = replaceScannedParts(next, words[3], (source, offset, whole, token) => {
+ 		const before = whole[offset - 1] ?? "";
+ 		const after = whole[offset + source.length] ?? "";
+-		if (/[A-Za-z0-9_-]/.test(before) || /[A-Za-z0-9_-]/.test(after) || insideCodeToken(whole, offset, source.length)) return casing(source, "work");
+-		return casing(source, "the work project", "The work project");
++		if (token !== source || /[_-]/.test(before) || /[_-]/.test(after) || insideCodeToken(whole, offset, source.length)) return casing(source, "work");
++		return sentenceCasing(whole, offset, "the work project", "The work project");
+ 	});
+-	next = next.replace(/\ba\s+the owner\b/gi, (source) => casing(source, "an owner", "An owner"));
+-	next = next.replace(/\ba\s+the work project\b/gi, (source) => casing(source, "a work project", "A work project"));
++	next = next.replace(/\ba\s+the owner\b/gi, (source, offset, whole) => sentenceCasing(whole, offset, "an owner", "An owner"));
++	next = next.replace(/\ba\s+the work project\b/gi, (source, offset, whole) => sentenceCasing(whole, offset, "a work project", "A work project"));
+ 	return next;
+ }
+ 
+@@ -95,7 +133,7 @@ function homeSegments(text, words) {
+ 	let next = text;
+ 	for (const word of words) {
+ 		const escaped = escapeRegExp(word);
+-		next = next.replace(new RegExp(`((?:[/\\\\]|-)Users(?:[/\\\\]|-))${escaped}(?=[^A-Za-z0-9_]|$)`, "gi"), "$1example");
++		next = next.replace(new RegExp(String.raw`((?:[/\\]|-)Users(?:[/\\]|-))${escaped}(?=[^A-Za-z0-9]|$)`, "gi"), "$1example");
+ 	}
+ 	return next;
+ }
+diff --git a/packages/nana-pack/tests/identity-scan.test.mjs b/packages/nana-pack/tests/identity-scan.test.mjs
+index c696d9d6..79064dbb 100644
+--- a/packages/nana-pack/tests/identity-scan.test.mjs
++++ b/packages/nana-pack/tests/identity-scan.test.mjs
+@@ -1,6 +1,6 @@
+ /**
+  * @module packages/nana-pack/tests/identity-scan.test.mjs
+- * @purpose Pin identity scanning across written forms, allowlist count drift, and the committed digest census.
++ * @purpose Pin identity scanning across written forms, allowlist count drift, sealed allowlist provenance, and the committed digest census.
+  * @inputs temporary git trees, injected scan configs, the committed identity scan config, and scripts/identity-scan.mjs
+  * @outputs named PASS/FAIL checks and a nonzero test exit when an assertion fails
+  * @effects disk (OS temporary git fixtures only); process (runs git in those fixtures)
+@@ -68,7 +68,7 @@ function gitTree(label, entries) {
+ 	const config = {
+ 		wordDigests: words.map(digest),
+ 		wordLengths: words.map((word) => word.length),
+-		allowlist: [{ path: "record.txt", counts: [2, 1], reason: "record" }],
++		allowlist: [{ path: "record.txt", counts: [2, 1], reason: "byte-pinned" }],
+ 	};
+ 	const mutations = [
+ 		{ name: "one more", content: "quux quux quux vext", indices: [0] },
+@@ -121,6 +121,58 @@ function gitTree(label, entries) {
+ 	fs.rmSync(root, { recursive: true, force: true });
+ }
+ 
++{
++	const config = JSON.parse(fs.readFileSync(path.join(REPO, "identity-scan.config.json"), "utf8"));
++	const toolStudy = "apps/bench/studies/tool-profiles-2026-09-08";
++	const toolFixture = `${toolStudy}/fixture/`;
++	const fixtureManifestBytes = fs.readFileSync(path.join(REPO, toolStudy, "FIXTURE.sha256"));
++	const fixtureManifest = new Map(fixtureManifestBytes.toString("utf8").trim().split("\n").map((line) => [line.slice(66), line.slice(0, 64)]));
++	const studyFixturePin = JSON.parse(fs.readFileSync(path.join(REPO, toolStudy, "study.json"), "utf8")).fixture.sha256;
++	const retiredPath = "packages/nana-setup/lib/retired-fingerprints.json";
++	const retiredValues = new Set(Object.values(JSON.parse(fs.readFileSync(path.join(REPO, retiredPath), "utf8"))));
++	const skillKeys = new Set(Object.keys(JSON.parse(fs.readFileSync(path.join(REPO, "packages/nana-setup/lib/skill-copy-history.json"), "utf8"))));
++	const sealedDesk = new Map([
++		["apps/desk/public/stage/stage.css", [1, 0, 0, 0]],
++		["apps/desk/public/stage/stage.js", [1, 0, 0, 0]],
++	]);
++	const bytesDigest = (bytes) => createHash("sha256").update(bytes).digest("hex");
++	const fileDigest = (relative) => bytesDigest(fs.readFileSync(path.join(REPO, ...relative.split("/"))));
++	const validAllowlist = (candidate) => candidate.allowlist.every((entry) => {
++		if (entry.reason === "frozen-desk") {
++			return entry.pin === undefined && sealedDesk.has(entry.path) &&
++				JSON.stringify(entry.counts) === JSON.stringify(sealedDesk.get(entry.path));
++		}
++		if (entry.reason !== "byte-pinned" || typeof entry.pin !== "string") return false;
++		let match = entry.pin.match(/^study\.json fixture\.sha256 ([a-f0-9]{64})$/);
++		if (match) {
++			const relative = entry.path.startsWith(toolFixture) ? entry.path.slice(toolFixture.length) : "";
++			return relative.length > 0 && match[1] === studyFixturePin && match[1] === bytesDigest(fixtureManifestBytes) &&
++				fixtureManifest.get(relative) === fileDigest(entry.path);
++		}
++		match = entry.pin.match(/^retired-fingerprints sha256 ([a-f0-9]{64})$/);
++		if (match) {
++			const source = "packages/nana-setup/tests/fixtures/retired/hook-backup";
++			return retiredValues.has(match[1]) && fileDigest(source) === match[1] &&
++				(entry.path === source ? fileDigest(entry.path) === match[1] : entry.path === retiredPath);
++		}
++		match = entry.pin.match(/^skill-copy-history sha256 ([a-f0-9]{64})$/);
++		return Boolean(match) && skillKeys.has(match[1]) && fileDigest(entry.path) === match[1];
++	});
++	const copy = () => structuredClone(config);
++	const mutations = [
++		(candidate) => candidate.allowlist.push({ path: "extra.txt", counts: [0, 0, 0, 0], reason: "record" }),
++		(candidate) => { candidate.allowlist[0].pin = "free text"; },
++		(candidate) => { candidate.allowlist[0].pin = "study.json fixture.sha256 ".concat("0".repeat(64)); },
++		(candidate) => candidate.allowlist.push({ path: "identity-scan.config.json", counts: [0, 0, 0, 0], reason: "byte-pinned", pin: `retired-fingerprints sha256 ${fileDigest("identity-scan.config.json")}` }),
++		(candidate) => candidate.allowlist.push({ path: "apps/desk/public/stage/extra.js", counts: [1, 0, 0, 0], reason: "frozen-desk" }),
++		(candidate) => { candidate.allowlist.find((entry) => entry.reason === "frozen-desk").counts[0]++; },
++	];
++	const rejected = mutations.map((mutate) => { const candidate = copy(); mutate(candidate); return !validAllowlist(candidate); });
++	// req: R-2518
++	check("every allowlist entry is byte-pinned or frozen-desk", validAllowlist(config) && rejected.every(Boolean),
++		JSON.stringify({ entries: config.allowlist.length, rejected }));
++}
++
+ {
+ 	const config = JSON.parse(fs.readFileSync(path.join(REPO, "identity-scan.config.json"), "utf8"));
+ 	const expectedFiles = execFileSync("git", ["-C", REPO, "ls-files", "-z"], { maxBuffer: Infinity })
+diff --git a/scripts/identity-scan.mjs b/scripts/identity-scan.mjs
+index a61686bf..2d707f97 100644
+--- a/scripts/identity-scan.mjs
++++ b/scripts/identity-scan.mjs
+@@ -15,7 +15,7 @@ import { pathToFileURL } from "node:url";
+ 
+ /** Census metadata, 2026-10-21: lengths paired by index with the committed digest list. */
+ const COMMITTED_WORD_LENGTHS = [4, 5, 4, 3];
+-const ALLOWLIST_REASONS = new Set(["record", "byte-pinned", "frozen-desk"]);
++const ALLOWLIST_REASONS = new Set(["byte-pinned", "frozen-desk"]);
+ 
+ function hashToken(token) {
+ 	return createHash("sha256").update(token.toLowerCase()).digest("hex");

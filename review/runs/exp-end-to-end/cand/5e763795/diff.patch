@@ -1,0 +1,113 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 34730136..a5612c95 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -566,7 +566,7 @@ Purpose: Make new enabled repository units once into a private, synchronized pro
+ | R-3353 | The installer shall install, check, repair and remove the SessionEnd hook while preserving foreign entries and reporting stale links. | implemented | `packages/nana-setup/tests/memory-end-wiring.test.mjs::R-3353: SessionEnd install repair remove and check preserve foreign hooks` |
+ | R-3354 | The maker shall report push results and update the tracking ref only after success using compare-and-swap, preserving concurrent updates and reporting unpushed commits locally. | implemented | `packages/nana-pack/tests/memory-session-end.test.mjs::R-3354: push words and compare-and-swap tracking stay honest` |
+ | R-3355 | The started run shall outlive the hook exit and the subsequent simulated timeout kill. | implemented | `packages/nana-setup/tests/memory-end-hook.test.mjs::R-3355: run survives hook exit and timeout descendant kill` |
+-| R-3356 | Doctor shall report only enabled counts, this machine's last making age and outcome, and unpushed commits in an informational note with fixed unreadable fallbacks. | implemented | `packages/nana-pack/tests/memory-session-end.test.mjs::R-3356: doctor and status use only local count-only making health` |
++| R-3356 | Doctor shall report only enabled counts, this machine's last making age and outcome, and the local unpushed count in an informational note; status shall preserve its run line when that count is unavailable and print unknown. | implemented | `packages/nana-pack/tests/memory-session-end.test.mjs::R-3356: doctor and status use only local count-only making health` |
+ | R-3357 | WHEN no units are pending, making shall write only its local last-run file without committing or pushing. | implemented | `packages/nana-pack/tests/memory-session-end.test.mjs::R-3357: empty runs leave HEAD store and remote unchanged` |
+ | R-3358 | The SessionEnd entry timeout shall be 1.5 seconds. | implemented | `packages/nana-setup/tests/memory-end-hook.test.mjs::R-3358: seal entry timeout` |
+ | R-3359 | The hook stdin deadline shall be 300 milliseconds. | implemented | `packages/nana-setup/tests/memory-end-hook.test.mjs::R-3359: seal stdin deadline` |
+diff --git a/docs/known-bugs/FEAT-040.md b/docs/known-bugs/FEAT-040.md
+index d949c620..1d914101 100644
+--- a/docs/known-bugs/FEAT-040.md
++++ b/docs/known-bugs/FEAT-040.md
+@@ -31,6 +31,7 @@
+ - Requirements (owner-profile, round-3 review): the SUB-022 heading follows the R-3249 table row with no blank line, so a strict Markdown renderer may read it as part of the table.
+ - Memory making (making-trigger, plan residual): the merge step catches exact normalized repeats only; a reworded duplicate of a saved claim is stored again until upkeep lands.
+ - Memory making (making-trigger, plan residual): whether a detached making run survives Claude Code's exit, especially on Windows, stays unchecked until the session-end lane.
++- Memory making (making-trigger, plan residual A6): on Windows an npm-installed `claude.cmd` does not start from `spawnSync("claude")`, so every call fails and units stay pending; the shared `winCommand` refuses the JSON-schema argument's double quotes, so the fix needs its own lane.
+ - Memory making (making-trigger, plan residual): background making draws on the seat's Claude account when a land ends; the day cap bounds tokens, not rate limits.
+ - Memory making (making-trigger, plan residual): a repository started from another's history (a fork) shares its memory key.
+ - Memory making (making-trigger, independent recheck): a write killed partway leaves a temp file that readers ignore but the next commit adds to the private store, and nothing counts or removes it.
+@@ -41,7 +42,6 @@
+ - Memory making (making-trigger, final review; widened by making-session-end): review units come only from `refs/heads/main`, so a repository whose main branch has another name gets no review lessons; an enabled repository with `docs/reviews/` and no `main` fails every manual make, status and session-end run (land runs are unaffected).
+ - Memory making (making-trigger, final review): if a lock holder releases between the create failure and the read, `acquireMemoryLock` throws past its catch; on the day lock this aborts a run after spend, and its units are re-sent next run.
+ - Memory making (making-trigger, final review): unit keys include the session id, so if a real Claude Code fork rewrites it on copied entries, those turns are sent again.
+-- Memory making (making-trigger, plan residual A6): on Windows an npm-installed `claude.cmd` does not start from `spawnSync("claude")`, so every call fails and units stay pending.
+ - Memory making (making-trigger, final review): a run's fetch outside the clone lock can collide with a seat save's fetch, so the save briefly reports not pushed and is pushed at the next sync.
+ - Memory making (making-trigger, final review): the merge step re-reads the whole store for each candidate while holding the clone lock, so the hold grows with candidates times store files.
+ - Memory making (making-trigger, final review): the land line prints `memory: started` even for a repository that is not enabled, and repeats its prefix.
+@@ -54,7 +54,6 @@
+ - Session-end making (making-session-end, plan residual): `profileGit` spawns git without `windowsHide`; only the owner's Windows check can see a stray window.
+ - Session-end making (making-session-end, plan residual): the legacy hook migration in settings still gates on `timeout === 5`, which a future hook with another timeout would meet.
+ - Session-end making (making-session-end, independent check): the hook's read waits for end of input, not a parse, so a held-open stdin starts nothing; the next run sweeps the units.
+-- Session-end making (making-session-end, independent check): the unpushed count throws when the remote tracking ref is missing or HEAD is detached, so status prints `memory: failed` and doctor shows unreadable until the next push or fetch.
+ - Session-end making (making-session-end, independent check): an empty run returns after the recovery commit and before any push, so that commit stays local until a later run or sync; status shows it as unpushed.
+ - Session-end making (making-session-end, independent check): win32 uninstall matches only the current checkout's entry, so a moved checkout leaves the old SessionEnd entry failing at every exit.
+ - Session-end making (making-session-end, independent check): the settings doc comment still says "all six entries" and "timeout: 5"; the code uses each row's own timeout.
+diff --git a/packages/nana-pack/bin/nana-memory.mjs b/packages/nana-pack/bin/nana-memory.mjs
+index 4bbdbf0b..6445963e 100644
+--- a/packages/nana-pack/bin/nana-memory.mjs
++++ b/packages/nana-pack/bin/nana-memory.mjs
+@@ -45,7 +45,7 @@ export async function runMemory(argv,{agentDir=piAgentDir(),env=process.env,cwd=
+   const pointer=resolved.pointer,dir=pointer.dir;
+   if(profileGuard(dir,runGit)!==pointer.verifiedPushUrl)return say(W.pointer);
+   const options={repoRoot,repository,dir,pointer,runGit,now,projectsRoot,session:args.session,lane:args.lane,runModel,caps};
+-  if(command==='status') {const units=await pendingUnits(options),last=localMemoryRun(dir,repository,{runGit});return say(`${W.status}; last ${healthWords(last,now)}; ${W.pending} ${units.length}; ${W.unparseable} ${countUnparseableMemoryFiles(dir)}; ${PUSH_WORDS.unpushed} ${unpushedProfile(dir,{runGit})}`);}
++  if(command==='status') {const units=await pendingUnits(options),last=localMemoryRun(dir,repository,{runGit});return say(`${W.status}; last ${healthWords(last,now)}; ${W.pending} ${units.length}; ${W.unparseable} ${countUnparseableMemoryFiles(dir)}; ${PUSH_WORDS.unpushed} ${unpushedProfile(dir,{runGit})??W.unknown}`);}
+   const result=await makeMemory(options);
+   return say(`${result.outcome}; sent ${result.sent}; done ${result.done}; pending ${result.pending}; unsent ${result.unsent}; unknown ${result.unknownUsage}; tokens ${result.tokens}${result.push?`; ${result.push.ok?PUSH_WORDS.pushed:PROFILE_WORDS.notPushed+result.push.reason}`:''}`);
+  }catch(error) {stderr(`${Object.values(W).includes(error.message)?error.message:W.failed}\n`);return 1;}
+diff --git a/packages/nana-pack/lib/profile-sync.mjs b/packages/nana-pack/lib/profile-sync.mjs
+index ed9c2e62..7a86e500 100644
+--- a/packages/nana-pack/lib/profile-sync.mjs
++++ b/packages/nana-pack/lib/profile-sync.mjs
+@@ -99,10 +99,11 @@ export function pushProfile(pointer,branch,sha,runGit) {
+ }
+ /** Local count only: no fetch and no owner content. */
+ export function unpushedProfile(dir,{runGit=profileGit()}={}) {
+- const branch=gitText(runGit,dir,['symbolic-ref','--short','HEAD']);
+- const count=Number(gitText(runGit,dir,['rev-list','--count',`refs/remotes/origin/${branch}..HEAD`]));
+- if(!Number.isSafeInteger(count)||count<0)throw Error(W.git);
+- return count;
++ try {
++  const branch=gitText(runGit,dir,['symbolic-ref','--short','HEAD']);
++  const count=Number(gitText(runGit,dir,['rev-list','--count',`refs/remotes/origin/${branch}..HEAD`]));
++  return Number.isSafeInteger(count)&&count>=0?count:null;
++ } catch { return null; }
+ }
+ /** Caller owns the clone lock; retry only a rejected push, never expose stderr. */
+ export function syncProfile(pointer,{runGit=profileGit(),log=()=>{}}={}) {
+diff --git a/packages/nana-pack/tests/memory-session-end.test.mjs b/packages/nana-pack/tests/memory-session-end.test.mjs
+index a51685f9..df789fb4 100644
+--- a/packages/nana-pack/tests/memory-session-end.test.mjs
++++ b/packages/nana-pack/tests/memory-session-end.test.mjs
+@@ -45,6 +45,12 @@ await check('R-3356: doctor and status use only local count-only making health',
+  const layout=resolveLayout({home:f.temp,piHome:f.a.agent});const opts={projectDir:f.main,releaseRepo:f.main,runGit:f.runGit,memory:{runGit:f.runGit,now},pi:{spawn:()=>({status:0,stdout:'1.0.2'})}};
+  const note=()=>{const all=diagnose(layout,opts);assert.ok(!JSON.stringify(all).includes('CANARY'));const rows=all.filter(r=>r.label==='memory making');assert.equal(rows.length,1);assert.equal(rows[0].status,'note');assert.ok(!JSON.stringify(rows).includes('CANARY'));return rows[0].detail;};
+  assert.equal(note(),'not enabled');await f.command(['enable']);assert.match(note(),/enabled 1; last never/);
++ const noTracking=(cwd,args)=>args[0]==='rev-list'&&args[1]==='--count'?{status:128,stdout:'',stderr:'synthetic'}:f.runGit(cwd,args);
++ const detached=(cwd,args)=>args[0]==='symbolic-ref'&&args[1]==='--short'?{status:1,stdout:'',stderr:'synthetic'}:f.runGit(cwd,args);
++ for(const unavailable of [noTracking,detached]) {
++  const status=await f.command(['status'],{runGit:unavailable});assert.equal(status.code,0,status.output);assert.match(status.output,/memory: status; last never unknown; pending 0; unparseable 0; unpushed unknown/);
++  const savedRunGit=opts.memory;opts.memory={runGit:unavailable,now};assert.match(note(),/enabled 1; last never; unpushed unknown/);opts.memory=savedRunGit;
++ }
+  assert.equal(f.profile(['save','--kind','correction','--claim','SYNTHETIC_OWNER_CANARY','--quote','Synthetic quoted words']).code,0);
+  const id=f.git(f.main,'rev-list','--max-parents=0','HEAD'),local=path.join(f.a.dir,'.git',C.RUN_LAYOUT.lastRun.replace('<id>',repositoryFolder(id)));
+  fs.writeFileSync(local,JSON.stringify({time:new Date(now().getTime()-60000).toISOString(),outcome:C.WORDS.complete}));
+diff --git a/packages/nana-setup/lib/doctor.mjs b/packages/nana-setup/lib/doctor.mjs
+index 46a54a75..f0bb23ee 100644
+--- a/packages/nana-setup/lib/doctor.mjs
++++ b/packages/nana-setup/lib/doctor.mjs
+@@ -48,7 +48,7 @@ import { piPackagesState } from "./pi-dependencies.mjs";
+ import { localMemoryRun, healthWords } from '../../nana-pack/lib/memory-run.mjs';
+ import { profileGit, unpushedProfile } from '../../nana-pack/lib/profile-sync.mjs';
+ import { resolveProfile } from '../../nana-pack/bin/nana-profile.mjs';
+-import { OPT_IN_MEMBER, PUSH_WORDS } from '../../nana-pack/lib/memory-run-config.mjs';
++import { OPT_IN_MEMBER, PUSH_WORDS, WORDS as MEMORY_WORDS } from '../../nana-pack/lib/memory-run-config.mjs';
+ import { MEMORY_MAKING_NOTE } from './memory-end-config.mjs';
+ 
+ const OK = "ok";
+@@ -511,7 +511,7 @@ export function diagnose(layout, opts = {}) {
+ 			const dir = resolved.pointer.dir;
+ 			const runGit = opts.memory?.runGit ?? profileGit();
+ 			const runs = enabled.map(repository => localMemoryRun(dir, repository, {runGit})).filter(Boolean).sort((a,b)=>b.time.localeCompare(a.time));
+-			making = `enabled ${enabled.length}; last ${runs.length ? healthWords(runs[0],opts.memory?.now) : MEMORY_MAKING_NOTE.never}; ${PUSH_WORDS.unpushed} ${unpushedProfile(dir,{runGit})}`;
++			making = `enabled ${enabled.length}; last ${runs.length ? healthWords(runs[0],opts.memory?.now) : MEMORY_MAKING_NOTE.never}; ${PUSH_WORDS.unpushed} ${unpushedProfile(dir,{runGit})??MEMORY_WORDS.unknown}`;
+ 		}
+ 	} catch { making = MEMORY_MAKING_NOTE.unreadable; }
+ 	add(NOTE, MEMORY_MAKING_NOTE.label, making);

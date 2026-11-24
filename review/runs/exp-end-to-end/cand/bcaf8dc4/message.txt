@@ -1,0 +1,24 @@
+bcaf8dc4b108435b3f9ac569b06a31aeb9718b55
+Thu Oct 15 11:46:26 2026 -0400
+lift: T11 commits without gitC's own -c core.autocrlf=false, and T9 gains a staged-unborn case
+
+gitC pins -c core.autocrlf=false on every call it makes, including the "add" that commits
+T11's fixture, so the blob it stores was never actually line-ending-normalised -- both the
+blob and the CRLF working file ended up byte-identical by coincidence, so a mutation that
+byte-compares the blob against the working file instead of running "git diff --quiet" (3/2)
+agreed anyway and survived. T11 now commits with the bare git() helper (persisted config, no
+per-call override), so core.autocrlf=true genuinely normalises the stored blob to LF while
+the working file stays CRLF, and asserts the setup itself (blobLf !== workingCrlf) before
+trusting the rest.
+
+T9 gains a staged-but-unborn-HEAD case: ls-files succeeds (the file IS in the index) so this
+is the only case that reaches `git diff --quiet HEAD` with no commit to diff against (status
+128) -- the existing untracked "unborn HEAD" case never gets past ls-files. Asserts the
+specific "HEAD has no commit yet" wording, pinning 3/6 (null/128 read as clean in gitClean and
+worktreeScan) rather than whatever a different refusal path would say instead.
+
+Both hand-verified red against the named mutations.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_017csAddct6odxmmjefavpCV
+

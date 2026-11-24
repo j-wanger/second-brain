@@ -1,0 +1,16 @@
+43926fe320e60bff84d89dfe1686c11cd9dba65f
+Mon Oct 19 10:18:34 2026 -0400
+bench-win: judge starts in the OS temp folder, drop the bench Windows skips
+
+callJudge now takes an injectable spawn (default spawnSync) and starts the
+judge child in os.tmpdir() instead of a fixed /tmp, so the stub-judge tests
+can route through node and Windows is no longer stuck on an unreachable
+fixed POSIX path. argv's and usage's POSIX-shaped test expectations are
+rebuilt from os.tmpdir(), and agentdir's 0700 check prints SKIP on win32
+(no POSIX mode bits there) instead of skipping the whole file. Removes the
+four apps/bench/test/* entries (and their now-unused cause constants) from
+the declared Windows skip list, so every bench test file runs on win32, and
+flips R-1520/R-1521 to implemented now that their tests are green.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+

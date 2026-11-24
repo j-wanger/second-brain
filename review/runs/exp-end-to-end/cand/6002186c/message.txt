@@ -1,0 +1,35 @@
+6002186ca665dcd0be455e7c95dca8f28e332660
+Thu Oct 8 07:06:52 2026 -0400
+t3-launcher LANDED: `pi-worker --lane` is the installed, fail-closed builder launcher (plan 3.1 as ruled by D1)
+
+Lane mode refuses, before any pi process starts, unless the cwd is a
+linked worktree on exactly feat/<lane> with a readable regular brief; it
+accepts NO caller pi arguments and builds the whole argv itself from one
+sealed roster value (pi gpt-6-luna, thinking high, the six tools), the
+canonical builder preamble file (shipped in the pack) and the brief file;
+it holds an exclusive per-worktree lock (never reclaimed automatically),
+refuses retries, revalidates before the spawn, and enforces a sealed
+wall-clock ceiling (28,800 s, measured provenance) over the process group.
+It exports NANA_WORKTREE_ROOT and NANA_ROLE=worker; the pi gate then
+refuses edit/write targets outside the worktree and the temp roots
+(composed after the existing checks; unresolvable existing entries fail
+closed; declared gap: bash writes). nana-setup links pi-worker on PATH;
+doctor checks it. The shared working pattern says local overrides go
+after the end marker.
+
+Reviews: sol r1-r3 BLOCK 4; astra over-cap r4-r6 BLOCK (fail-open
+--lane without a value, a lock reclamation race, a dangling-symlink
+escape), r7 LAND 9. Seat merge fixup: duplicate-option refusal limited to
+lane mode (astra r7 should-fix).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_017csAddct6odxmmjefavpCV
+
+# Conflicts:
+#	AGENTS.md
+#	docs/code-map.md
+#	packages/nana-setup/lib/doctor.mjs
+#	packages/nana-setup/lib/steps.mjs
+#	packages/nana-setup/tests/install.test.mjs
+#	templates/_shared/working-under-nana-pi.md
+

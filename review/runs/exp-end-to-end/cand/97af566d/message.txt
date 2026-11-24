@@ -1,0 +1,19 @@
+97af566d643c030c126a7887a0722f4e7f3ecc8f
+Fri Nov 13 01:10:27 2026 -0500
+Fail strict lane stop identity checks on crash statuses
+
+Accept identity query statuses 0 and 1; reject other numeric statuses in
+strict mode while preserving non-strict teardown and null-status behavior.
+Pin the recorded crash and accepted empty status-1 result beside ETIMEDOUT.
+Distinguish exits during identity queries from named reused process holders.
+Correct only FEAT-006's R-4022 history, confirmation and query residual line.
+
+R-4022's EARS text and evidence titles remain unchanged. Caller audit:
+identify and survivors already propagate strict errors to bounded cases;
+refresh, liveProcesses and killRecorded retain non-strict queries. No caller
+signature or return shape changed; no caller updates were required.
+
+Validation: all 13 lane-checks checks pass on macOS; README check passes.
+Temporary-copy probes reproduce the baseline false pass, reject the same
+crash after the fix, reject the kill mutant alone and retain empty status 1.
+

@@ -1,0 +1,37 @@
+e433e5a283a032d43f9825c2791a5a1e842fabcd
+Mon Oct 5 08:32:10 2026 -0400
+audit A: fresh-scaffold lint gate — scoped ignores, not a project-wide loosening
+
+Both templates fail their own CI lint on an untouched render. Python: ruff
+RUF001/RUF003/E501 in the rail's deliberate ambiguous-unicode fixtures and one
+long table literal, spread across tests/conftest.py AND
+tests/test_requirements_trace.py (the audit attributed all 15 to the latter
+file alone — verified wrong by direct ruff run; fixed per actual file).
+TypeScript: biome noExcessiveCognitiveComplexity in tests/requirements-trace.ts
+(2 functions) AND in scripts/code-map.mjs's walkDir (1 function, not named by
+the audit — verified by direct biome run at both the caret floor 2.0.0 and
+latest 2.5.15, so not a version-drift artifact), plus pure formatting drift in
+scripts/code-map.mjs, tests/code-map.test.ts and tests/requirements-trace.test.ts
+that the audit's "7 errors, all in tests/requirements-trace.ts" undercounted.
+
+Fix: per-file ruff ignores scoped to the two rail files (not tests/**), and a
+biome `overrides` block scoping the complexity rule off for exactly the two
+shimmed files (not a global cap raise) — scripts/code-map.mjs and
+tests/requirements-trace.ts are nana-pi's own rail (scripts/code-map.mjs,
+scripts/requirements-trace.mjs shim straight into these template modules), so
+their logic is untouched; only whitespace-only reformatting + config-scoped
+rule suppression. Added R-858 (EARS WHEN-form), pinned by three new
+availability-guarded checks in templates-render.test.mjs (uvx ruff / pnpm dlx
+biome — SKIP, not FAIL, when unresolvable, same tier as uvx copier itself).
+
+Verified on a fresh --vcs-ref HEAD render, both languages: uv sync, ruff
+check/format --check, pytest (58/58), pre-commit run --all-files all green;
+pnpm install, pnpm check (lint+typecheck+test, 52/52) green. Repeated in
+adopt mode on scratch projects (rail files clean; only the adopter's own
+pre-existing source needs reconciling, as documented). Mutation: stashing the
+7 fix files and re-running templates-render.test.mjs puts the 3 new checks
+red (ruff check, ruff format, biome check) before restoring.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_017csAddct6odxmmjefavpCV
+

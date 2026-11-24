@@ -1,0 +1,84 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 4d96d269..02467c12 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -2202,7 +2202,7 @@ Status: active
+ | R-1270 | WHILE `NANA_COVERAGE_DIR` is unset, the test runner shall print no knob line, write no per-file coverage record or completion file, and pass each test file the caller's `NODE_V8_COVERAGE` and `NODE_OPTIONS` unchanged. | implemented | `packages/nana-pack/tests/test-runner.test.mjs::R-1270: with the coverage knob unset, the runner prints no knob line, writes no record or completion file, and passes the caller's NODE_V8_COVERAGE and NODE_OPTIONS unchanged, absent or set` |
+ | R-2546 | WHILE `NANA_SUITE_RECORD_FILE` names a file, WHEN every collected file has run, the test runner shall write one run record there with each file's path, label, seconds and failure cause, each failure that names no file, the exit code, wall seconds, job count, platform and whether the coverage knob was set. | implemented | `packages/nana-pack/tests/test-runner.test.mjs::R-2546: with the record knob set, the runner writes one run record with every file's label, seconds and cause, each unnamed failure, the exit code, wall seconds, job count, platform and coverage` |
+ | R-2547 | WHEN an unfiltered locked run ends without a stop signal, the locked suite shall store its run record with HEAD, HEAD's merge base with `refs/heads/main`, the `git status --porcelain` entry count, the trigger, the final exit code and any land tip as one new file under the git common directory's `nana/suite-runs/`, keeping only the newest `SUITE_RECORDS_KEEP`. | implemented | `packages/nana-pack/tests/suite-records.test.mjs::R-2547: an unfiltered locked run stores one record naming HEAD, the main merge base, the dirty count, the trigger, the final exit code and the land tip under the git common directory, and keeps only the newest records` |
+-| R-2548 | IF a locked run is filtered, `--jobs=2` included, or ends on SIGINT, SIGTERM or SIGHUP, THEN the locked suite shall set no record knob and store no record. | implemented | `packages/nana-pack/tests/suite-records.test.mjs::R-2548: filtered and stopped locked runs store no record` |
++| R-2548 | IF a locked run is filtered, `--jobs=2` included, or ends on SIGINT, SIGTERM or SIGHUP, THEN the locked suite shall skip storing records for filtered or stopped runs, set no record knob for filtered runs, and, if stopped during a land's per-file plain rerun, start no later file and return the signal's exit code. | implemented | `packages/nana-pack/tests/suite-records.test.mjs::R-2548: filtered and stopped locked runs store no record` |
+ | R-2549 | WHEN the locked suite stores a run record, its first record line shall name the clean stored record nearest the run's main merge base among the merge base and its ancestors, preferring a land record and then the newest at equal distance, with its tip, age in whole hours, coverage flag and both runs' wall seconds, or say that no baseline exists and what records one. | implemented | `packages/nana-pack/tests/suite-records.test.mjs::R-2549: a locked run names the nearest clean baseline record, land first, or says none exists and what records one` |
+ | R-2550 | WHEN a locked run with a baseline has failing files, the locked suite shall put each in exactly one class with its cause, checked in this order: passing in another stored record at this tip with both runs clean, failed only under coverage at the baseline, failing at the baseline too, or new. | implemented | `packages/nana-pack/tests/suite-records.test.mjs::R-2550: a locked run sorts each failing file into passing in another clean run at this tip, failed only under coverage at the baseline, failing at the baseline too, or new` |
+ | R-2551 | WHERE a run and its baseline ran the same job count, the locked suite shall list on its first record line, largest growth first and at most `SLOWER_LIST_MAX`, each file at least `SLOWER_MIN_SECONDS` slower and `SLOWER_MIN_RATIO` times slower than at the baseline. | implemented | `packages/nana-pack/tests/suite-records.test.mjs::R-2551: a locked run lists files slower than the baseline by the declared margins, largest first, and none when job counts differ` |
+diff --git a/packages/nana-pack/tests/suite-records.test.mjs b/packages/nana-pack/tests/suite-records.test.mjs
+index a4efabdc..aa2b4f4f 100644
+--- a/packages/nana-pack/tests/suite-records.test.mjs
++++ b/packages/nana-pack/tests/suite-records.test.mjs
+@@ -81,16 +81,16 @@ fs.writeFileSync(FAKE, [
+ 	'const args = process.argv.slice(2);',
+ 	'if (process.env.NANA_FAKE_LOG) fs.appendFileSync(process.env.NANA_FAKE_LOG, JSON.stringify({ knob: knob || null, covered, args, mode }) + "\\n");',
+ 	'const selectedExit = Number(process.env.NANA_FAKE_EXIT || 0);',
+-	'const coverageFailure = ["coverage-rerun", "coverage-rerun-wait"].includes(mode) && covered;',
++	'const coverageFailure = ["coverage-rerun", "coverage-rerun-wait", "coverage-rerun-two-wait"].includes(mode) && covered;',
+ 	'const label = coverageFailure || selectedExit !== 0 ? "FAIL" : "PASS";',
+ 	'const file = args[0] || "packages/probe/tests/example.test.mjs";',
+ 	'const seconds = Number(process.env[covered ? "NANA_FAKE_COVERED_SECONDS" : "NANA_FAKE_PLAIN_SECONDS"] || (covered ? 2 : 1));',
+ 	'const supplied = process.env.NANA_FAKE_RECORD ? JSON.parse(process.env.NANA_FAKE_RECORD) : null;',
+ 	'const record = supplied ?? { schema: RECORD_SCHEMA, files: [{ path: file, label, seconds, ...(label === "FAIL" ? { cause: `exit ${coverageFailure ? 1 : selectedExit}` } : {}) }], unnamedFailures: [], exitCode: coverageFailure ? 1 : selectedExit, wallSeconds: seconds, jobs: 1, platform: process.platform, coverage: covered };',
+ 	'if (knob && mode !== "missing") { try { if (mode === "garbage") fs.writeFileSync(knob, "not json"); else fs.writeFileSync(knob, JSON.stringify(record)); } catch {} }',
+-	'if (covered) { const dir = path.join(process.env[COVERAGE_ENV], "0000"); fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(path.join(dir, RECORD_FILE), JSON.stringify({ path: file, label, seconds })); fs.writeFileSync(path.join(process.env[COVERAGE_ENV], COMPLETION_FILE), JSON.stringify({ files: 1, failures: label === "FAIL" ? 1 : 0 })); }',
+-	'if (mode === "coverage-rerun-wait" && !covered && process.env.NANA_FAKE_RERUN_MARKER) fs.writeFileSync(process.env.NANA_FAKE_RERUN_MARKER, "started\\n");',
+-	'if (mode === "wait" || (mode === "coverage-rerun-wait" && !covered)) await new Promise((resolve) => setTimeout(resolve, 5000));',
++	'if (covered && mode === "coverage-rerun-two-wait") { const files = ["packages/probe/tests/first.test.mjs", "packages/probe/tests/second.test.mjs"]; for (const [index, item] of files.entries()) { const dir = path.join(process.env[COVERAGE_ENV], String(index).padStart(4, "0")); fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(path.join(dir, RECORD_FILE), JSON.stringify({ path: item, label: "FAIL", seconds })); } fs.writeFileSync(path.join(process.env[COVERAGE_ENV], COMPLETION_FILE), JSON.stringify({ files: files.length, failures: files.length })); } else if (covered) { const dir = path.join(process.env[COVERAGE_ENV], "0000"); fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(path.join(dir, RECORD_FILE), JSON.stringify({ path: file, label, seconds })); fs.writeFileSync(path.join(process.env[COVERAGE_ENV], COMPLETION_FILE), JSON.stringify({ files: 1, failures: label === "FAIL" ? 1 : 0 })); }',
++	'if (["coverage-rerun-wait", "coverage-rerun-two-wait"].includes(mode) && !covered && process.env.NANA_FAKE_RERUN_MARKER) fs.writeFileSync(process.env.NANA_FAKE_RERUN_MARKER, "started\\n");',
++	'if (mode === "wait" || (["coverage-rerun-wait", "coverage-rerun-two-wait"].includes(mode) && !covered)) await new Promise((resolve) => setTimeout(resolve, 5000));',
+ 	'process.exitCode = coverageFailure ? 1 : selectedExit;',
+ 	"",
+ ].join("\n"));
+@@ -267,6 +267,13 @@ const stoppedRerun = runCase({ mode: "coverage-rerun-wait", extraEnv: {
+ 	NANA_EMIT_SIGNAL_ON_MARKER: rerunMarker,
+ 	NANA_FAKE_RERUN_MARKER: rerunMarker,
+ } });
++const twoRerunMarker = path.join(TD, "first-of-two-reruns-started");
++const stoppedTwoReruns = runCase({ mode: "coverage-rerun-two-wait", extraEnv: {
++	[LAND_TIP_ENV]: head,
++	NANA_EMIT_SIGNAL: "SIGINT",
++	NANA_EMIT_SIGNAL_ON_MARKER: twoRerunMarker,
++	NANA_FAKE_RERUN_MARKER: twoRerunMarker,
++} });
+ const noRecordLogs = fakeLogEntries().slice(logStart);
+ const afterNoRecord = snapshot(store);
+ // req: R-2548
+@@ -274,9 +281,11 @@ check("R-2548: filtered and stopped locked runs store no record",
+ 	filtered.result.status === 0 && jobsFiltered.result.status === 0
+ 		&& stopped.map((entry) => entry.result.status).join(",") === "130,143,129"
+ 		&& stoppedRerun.result.status === 143 && fs.existsSync(rerunMarker)
++		&& stoppedTwoReruns.result.status === 130 && fs.existsSync(twoRerunMarker)
++		&& noRecordLogs.filter((entry) => entry.mode === "coverage-rerun-two-wait" && !entry.covered).map((entry) => entry.args[0]).join(",") === "packages/probe/tests/first.test.mjs"
+ 		&& JSON.stringify(beforeNoRecord) === JSON.stringify(afterNoRecord)
+ 		&& noRecordLogs.slice(0, 2).every((entry) => entry.knob === null),
+-	JSON.stringify({ filtered: filtered.result.status, jobs: jobsFiltered.result.status, stopped: stopped.map((entry) => entry.result.status), stoppedRerun: stoppedRerun.result.status, logs: noRecordLogs }));
++	JSON.stringify({ filtered: filtered.result.status, jobs: jobsFiltered.result.status, stopped: stopped.map((entry) => entry.result.status), stoppedRerun: stoppedRerun.result.status, stoppedTwoReruns: stoppedTwoReruns.result.status, logs: noRecordLogs }));
+ 
+ const baselineRepo = comparisonRepo("baseline", { mainAhead: true });
+ seedRecord(baselineRepo, "2026-01-01T04:00:00.000Z", { tip: baselineRepo.parent, trigger: "run", wallSeconds: 99 });
+diff --git a/scripts/test-locked.mjs b/scripts/test-locked.mjs
+index 07f15ced..f5062841 100644
+--- a/scripts/test-locked.mjs
++++ b/scripts/test-locked.mjs
+@@ -291,12 +291,14 @@ export async function runLocked({
+ 			const plainFiles = [];
+ 			let finalCode = 0;
+ 			for (const file of failed) {
++				if (stopping) break;
+ 				note(`rerunning without coverage: ${file}`);
+ 				const code = await runCommand([file], plainEnv, cwd);
+ 				if (code !== 0 && finalCode === 0) finalCode = code;
+ 				try { plainFiles.push(...readRunRecord(recordFile).files.map((entry) => ({ ...entry, coverage: false }))); }
+ 				catch (error) { coverageRecordError ??= error; }
+ 			}
++			if (stopping) return signalExitCode ?? 1;
+ 			if (coverageRecordError) recordProblem(coverageRecordError.message);
+ 			else finishRecord(finalCode, { ...coverageRecord, files: [
+ 				...coverageRecord.files.map((entry) => ({ ...entry, coverage: true })),

@@ -1,0 +1,954 @@
+diff --git a/README.md b/README.md
+index 4a937464..86d2a956 100644
+--- a/README.md
++++ b/README.md
+@@ -88,8 +88,9 @@ The search lives in `scripts/code-search.mjs`, with sealed trial settings in `sc
+ `scripts/code-map-launch.mjs` adds the links using sealed vocabulary in `scripts/code-map-launch-config.mjs`.
+ The ten fixed-base needs are a hypothesis, not a general quality guarantee.
+ The command
+-`node scripts/records-move.mjs` checks retained review folders against the pre-move blobs,
+-tracked references, recent history and open lanes in `scripts/records-move.config.json`.
++`node scripts/records-move.mjs` is the one-time move evidence check against pre-move blobs,
++tracked references and recent history using `scripts/records-move.config.json`.
++The move kept 136 baseline folders and removed 212; unrelated lanes do not run a live-repository assertion.
+ 
+ `npm run readme:check` holds every README in `readme-check.config.json` to its claims. All
+ three are thin shims — `scripts/code-map.mjs`, `scripts/readme-check.mjs` and
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 7b47ffd5..83f44427 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -3058,9 +3058,9 @@ Reads: A-009 · packages/nana-pack/lib/suite-records.mjs
+ 
+ | ID | Requirement | Status | Evidence |
+ |---|---|---|---|
+-| R-3928 | The records check shall protect folders named outside reviews and sessions by full path, folder name, expanded braces or a basename unique to one folder, and folders changed since 2026-11-01. | implemented | `packages/nana-pack/tests/records-move.test.mjs::M1: derive protections and reject missing or excess folders` |
+-| R-3929 | The records check shall judge only folders present at the pinned pre-move commit, rejecting missing protected folders and remaining unprotected folders while allowing folders created afterward. | implemented | `packages/nana-pack/tests/records-move.test.mjs::M1: derive protections and reject missing or excess folders`; `packages/nana-pack/tests/records-move.test.mjs::folders created after the pre-move commit pass` |
+-| R-3930 | The records check shall reject any protected folder whose tracked paths or blob IDs differ from the pre-move commit. | implemented | `packages/nana-pack/tests/records-move.test.mjs::M2: protected folders keep all tracked paths and blobs` |
++| R-3928 | The one-time records move check shall protect folders named outside reviews and sessions by full path, folder name, expanded braces or a basename unique to one folder, and folders changed since 2026-11-01 including first-parent merge changes. | implemented | `packages/nana-pack/tests/records-move.test.mjs::M1: derive protections and reject missing or excess folders` |
++| R-3929 | The one-time records move check shall judge only folders present at the pinned pre-move commit, rejecting missing protected folders and remaining unprotected folders while allowing folders created afterward, without a live-repository assertion in the land pack. | implemented | `packages/nana-pack/tests/records-move.test.mjs::M1: derive protections and reject missing or excess folders`; `packages/nana-pack/tests/records-move.test.mjs::folders created after the pre-move commit pass` |
++| R-3930 | The one-time records move check shall reject any protected folder whose tracked paths or blob IDs differ from the pre-move commit. | implemented | `packages/nana-pack/tests/records-move.test.mjs::M2: protected folders keep all tracked paths and blobs` |
+ | R-3931 | The review README shall name the last complete commit and offer a git command that successfully lists and reads a removed folder when run by the README check. | implemented | `packages/nana-pack/tests/records-move.test.mjs::M3: archive README command lists and reads removed records` |
+ | R-3932 | Moving old records shall preserve readable pending memory evidence from two eligible landed lanes, including an earlier pending lane, and lane brief paths. | implemented | `packages/nana-pack/tests/memory-run.test.mjs::M4: moving records preserves earlier pending evidence and lane briefs` |
+ | R-3933 | The objective output shall include the full current priority measuring net code lines removed from packages, apps, scripts and templates since 2026-11-07. | implemented | `packages/nana-pack/tests/records-move.test.mjs::M5: objective prints the full code-lines priority` |
+diff --git a/docs/known-bugs/FEAT-031.md b/docs/known-bugs/FEAT-031.md
+index bfdbea14..e7cdbd10 100644
+--- a/docs/known-bugs/FEAT-031.md
++++ b/docs/known-bugs/FEAT-031.md
+@@ -1,5 +1,8 @@
+ # FEAT-031 — known bugs
+ 
++- Records move (records-move, review round 1, S2): the one-time evidence command spawns git hash-object per protected file (3,211 before the merge-only folders were restored), taking 73 s on macOS; its former live-repository test could block the event loop past the harness timer. Fixture tests remain, but no land-pack test checks the live repository.
++- Records move (records-move, review round 1, S3): relative reviews/<folder> paths without the docs/ prefix are not recognised; a frozen design document's reference was missed, though the archive command can recover the records.
++
+ - CI pack coverage (ci-packs, review round 3): `setup-tail.test.mjs` sits in the release pack, so no CI leg runs it on Windows, and PRs that change `nana-pack/lib/config.ts` or `nana-gate.ts` do not run its M2/M7 cases.
+ 
+ - Golden corpus (windows-first-try-2, review round 1): the CLAUDE_PROJECT_DIR control now requires "file not found" but runs the hook once without retry, so it can fail under load.
+diff --git a/docs/plan/records-move-evidence.md b/docs/plan/records-move-evidence.md
+index 61615473..d1ea8aef 100644
+--- a/docs/plan/records-move-evidence.md
++++ b/docs/plan/records-move-evidence.md
+@@ -2,7 +2,16 @@
+ 
+ Feature: FEAT-031. Rows: R-3928–R-3934.
+ 
+-## Parts and counts
++## Corrected totals after review 1
++
++The one-time move now keeps 136 baseline folders and removes 212 folders,
++3,288 tracked files and 1,426,031 lines (Git numstat against the last complete commit).
++Ten folders changed only in recent merge commits were restored from the last complete commit.
++The earlier counts below describe the original removal, before those restorations.
++The live-repository assertion was removed; M1 now exercises only temporary fixtures.
++See `records-move-review1-evidence.md` for the correction's commands and mutation pair.
++
++## Original parts and counts
+ 
+ - Protection/check: `5722fc0353e8ca718fe420bfef1f006ec3b3817c`.
+ - Removal: `1c7a37cd13f1061ea61fd586fa779c89dad5e6e8`.
+@@ -19,7 +28,7 @@ Feature: FEAT-031. Rows: R-3928–R-3934.
+ 
+ | Test | Rows | Wrong code / observation | Restored implementation |
+ |---|---|---|---|
+-| M1 | R-3928, R-3929 | Empty protection map and no-op checker: exit 1, M1 assertion fails. | Full-path, bare-name, brace, unique-basename, recent-history, missing/excess checks pass. The final test checks this checkout too. |
++| M1 | R-3928, R-3929 | Empty protection map and no-op checker: exit 1, M1 assertion fails. | Full-path, bare-name, brace, unique-basename, recent-history, missing/excess checks pass. The original test checked this checkout too; review 1 removed that standing assertion. |
+ | M2 | R-3930 | No-op blob checker: exit 1, M2 assertion fails. | Changed bytes, removed paths and added paths fail; original complete folder passes. |
+ | M3 | R-3931 | No-op archive checker: exit 1, unreadable-commit assertion fails. | Actual README command succeeds; zero commit is refused. |
+ | M4 | R-3932 | Empty earlier-lane iteration in `pendingUnits`: exit 1, M4 loses earlier evidence. | Two pending landed lanes keep identical keys and readable titles after removal; the shared launch brief check accepts the retained path. |
+diff --git a/docs/plan/records-move-review1-evidence.md b/docs/plan/records-move-review1-evidence.md
+new file mode 100644
+index 00000000..ced6db8e
+--- /dev/null
++++ b/docs/plan/records-move-review1-evidence.md
+@@ -0,0 +1,42 @@
++# Records move: review 1 correction
++
++Feature: FEAT-031. Changed rows: R-3928–R-3930. No new IDs.
++
++## Closures
++
++- M1: removed M1's live-repository assertion and moved records-move.test.mjs from land to module. The standalone command remains one-time move evidence, not a standing land restriction.
++- S1: first-parent merge diffs now contribute recent changes. Restored the ten review folders requested in the brief from 5722fc03, byte for byte (143 tracked files).
++
++Final baseline comparison: 136 kept folders; 212 removed folders, 3,288 files and 1,426,031 lines. Counts use git diff --numstat --diff-filter=D against 5722fc03. README and original evidence now distinguish corrected totals from historical counts.
++
++## Tests and mutation pair
++
++The existing M1 fixture now creates an old side-branch change merged after the cutoff. Its CRLF, trailing whitespace and no-final-newline loops also exercise merge-history parsing. No new tests or test files were added; none were deleted.
++
++Wrong code: original git log --name-only, without merge diffs. `node scripts/test.mjs records-move` exited 1: M1 failed, five other cases passed. Correct code: --diff-merges=first-parent. The touched run exited 0: eight files, 50 checks passed. Assertions were not inverted.
++
++Existing test edits: removed the live-repository assertion; extended M1's temporary fixture and expected protected set with a merge-only folder. Other assertions remain unchanged. The fixture uses the existing tmpDir helper and awaited per-case check harness.
++
++## Commands before commit
++
++All outputs are in sibling records-move-review1-*.log files.
++
++- `node scripts/test.mjs records-move`: 1 against wrong code.
++- `node scripts/test.mjs records-move test-packs memory-run`: 0; 8 files, 50 checks passed.
++- `node scripts/records-move.mjs`: 0; 136 protected, 0 problems.
++- `npm test -- --pack=land --jobs=4`: 0; 71 files passed; 2,413 checks passed, 6 skipped.
++- `npm run map:check`: 0.
++- `npm run readme:check`: 0.
++- `node scripts/requirements-trace.mjs`: 0; 2,720 rows, 2,030 traced.
++- `node scripts/requirements-tree.mjs --check`: 0; 0 problems.
++- `git diff --check`: 0.
++
++Removed text search: all removed nonempty lines from changed requirements, READMEs, test, config and checker were searched in test files; no matches (rg exit 1). No paths or filenames were removed or renamed in this correction.
++
++## Boundaries
++
++Read the named precedent scripts/records-move.mjs before design. Kept its existing Git runner, policy injection and diagnostics; no departures, new helpers, changed return contracts or changed callers. The impact report identified records-move and memory-run tests; both passed.
++
++Read the whole FEAT-031 known-bug file. Added S2 (per-file hashing cost) and S3 (relative reference paths) as one line each. Neither is claimed fixed. No prior known-bug line was removed or edited.
++
++CI covers the full suite per AGENTS.md. No full-suite fallback, Windows run, install check, push, CI read, issue action, credential access or model session was performed. No open questions.
+diff --git a/docs/plan/records-move-review1-land.log b/docs/plan/records-move-review1-land.log
+new file mode 100644
+index 00000000..72676bad
+--- /dev/null
++++ b/docs/plan/records-move-review1-land.log
+@@ -0,0 +1,78 @@
++
++> nana-pi@0.5.0 test
++> node scripts/test.mjs --pack=land --jobs=4
++
++[packs] land: 71 selected files
++PASS  packages/nana-pack/tests/agent-dir-resolver.test.mjs         1 pass  0.1s
++PASS  packages/nana-pack/tests/agent-dir-policy.test.mjs           18 pass  0.1s
++PASS  packages/nana-pack/tests/agent-dir-var-spellings.test.mjs    60 pass  0.2s
++PASS  packages/nana-pack/tests/ci-workflow.test.mjs                25 pass  0.0s
++PASS  packages/nana-pack/tests/agent-dir-config.test.mjs           100 pass  0.3s
++PASS  packages/nana-pack/tests/adoption-producer.test.mjs          59 pass  0.3s
++PASS  packages/nana-pack/tests/claude-review-launch.test.mjs       2 pass  1.0s
++PASS  packages/nana-pack/tests/config-gate-fallback.test.mjs       42 pass  1.0s
++PASS  packages/nana-pack/tests/config-handlers-malformed.test.mjs  91 pass  0.3s
++PASS  packages/nana-pack/tests/config-normalize.test.mjs           18 pass  0.4s
++PASS  packages/nana-pack/tests/config-trust.test.mjs               25 pass  0.6s
++PASS  packages/nana-pack/tests/code-map-land.test.mjs              2 pass  2.3s
++PASS  packages/nana-pack/tests/first-look.test.mjs                 7 pass  0.0s
++PASS  packages/nana-pack/tests/data-pack-land.test.mjs             1 pass  1.3s
++PASS  packages/nana-pack/tests/frontier-summary.test.mjs           8 pass  0.9s
++PASS  packages/nana-pack/tests/frontier.test.mjs                   53 pass  1.7s
++PASS  packages/nana-pack/tests/gate-policy-paths.test.mjs          93 pass  0.8s
++PASS  packages/nana-pack/tests/credential-gate.test.mjs            4 pass  4.4s
++PASS  packages/nana-pack/tests/gate-self-protection.test.mjs       101 pass  0.2s
++PASS  packages/nana-pack/tests/gate-rm-inside.test.mjs             11 pass  2.0s
++PASS  packages/nana-pack/tests/handoff-issues.test.mjs             12 pass  3.2s
++PASS  packages/nana-pack/tests/gate-corpus.test.mjs                227 pass  8.4s
++PASS  packages/nana-pack/tests/known-bugs.test.mjs                 4 pass  0.1s
++PASS  packages/nana-pack/tests/identity-tree.test.mjs              2 pass  4.5s
++PASS  packages/nana-pack/tests/lane-write-guard.test.mjs           16 pass, 2 skip  0.1s
++PASS  packages/nana-pack/tests/leak-scan-cli.test.mjs              1 pass  0.7s
++PASS  packages/nana-pack/tests/main-ci.test.mjs                    1 pass  0.1s
++PASS  packages/nana-pack/tests/nana-roster.test.mjs                27 pass  1.4s
++PASS  packages/nana-pack/tests/objective-injection.test.mjs        69 pass  0.1s
++PASS  packages/nana-pack/tests/objective-smoke.test.mjs            37 pass  1.6s
++PASS  packages/nana-pack/tests/outside-reader.test.mjs             8 pass  0.1s
++PASS  packages/nana-pack/tests/pipe-guard.test.mjs                 230 pass  0.2s
++PASS  packages/nana-pack/tests/readme-check.test.mjs               11 pass  0.3s
++PASS  packages/nana-pack/tests/issue-watch.test.mjs                29 pass  8.4s
++PASS  packages/nana-pack/tests/requirements-tree.test.mjs          98 pass  2.7s
++PASS  packages/nana-pack/tests/review-standard.test.mjs            7 pass  1.4s
++PASS  packages/nana-pack/tests/requirements-trace.test.mjs         61 pass  5.0s
++PASS  packages/nana-pack/tests/roster-notice.test.mjs              21 pass  0.4s
++PASS  packages/nana-pack/tests/skill-claims.test.mjs               30 pass  0.1s
++PASS  packages/nana-pack/tests/rulings.test.mjs                    23 pass  0.1s
++PASS  packages/nana-pack/tests/templates-working.test.mjs          7 pass  0.0s
++PASS  packages/nana-pack/tests/test-packs-core.test.mjs            1 pass  0.3s
++PASS  packages/nana-pack/tests/brief-check.test.mjs                8 pass  28.9s
++PASS  packages/nana-pack/tests/test-packs.test.mjs                 2 pass  0.0s
++PASS  packages/nana-pack/tests/visual-reader.test.mjs              5 pass  0.1s
++PASS  packages/nana-pack/tests/test-packs-ci.test.mjs              4 pass  9.1s
++PASS  packages/nana-pack/tests/win32-forced.test.mjs               5 pass  0.1s
++PASS  packages/nana-pack/tests/test-packs-runner.test.mjs          5 pass  9.6s
++PASS  packages/nana-pack/tests/writing-check.test.mjs              47 pass  0.4s
++PASS  packages/nana-pack/tests/worker-refusal.test.mjs             8 pass  1.8s
++PASS  packages/nana-setup/tests/agent-dir-consumers.test.mjs       13 pass  1.0s
++PASS  packages/nana-pack/tests/writing-injection.test.mjs          30 pass  1.7s
++PASS  packages/nana-setup/tests/doctor-floor.test.mjs              3 pass  0.1s
++PASS  packages/nana-setup/tests/fsops.test.mjs                     17 pass  0.0s
++PASS  packages/nana-setup/tests/hook-producers.test.mjs            12 pass  0.1s
++PASS  packages/nana-setup/tests/doctor-runtime.test.mjs            21 pass  3.2s
++PASS  packages/nana-setup/tests/paths.test.mjs                     5 pass  0.0s
++PASS  packages/nana-pack/tests/land.test.mjs                       31 pass  26.2s
++PASS  packages/nana-setup/tests/project-key.test.mjs               13 pass, 1 skip  0.0s
++PASS  packages/nana-setup/tests/project-working-region.test.mjs    28 pass  0.2s
++PASS  packages/nana-setup/tests/roster-notice-hook.test.mjs        4 pass  0.6s
++PASS  packages/nana-setup/tests/pi-registration.test.mjs           72 pass, 3 skip  3.9s
++PASS  packages/nana-pack/tests/win-shards.test.mjs                 9 pass  13.1s
++PASS  packages/nana-setup/tests/shared-memory-input.test.mjs       3 pass  0.1s
++PASS  packages/nana-setup/tests/shared-memory-hook.test.mjs        43 pass  0.8s
++PASS  packages/nana-setup/tests/win-shims-sh.test.mjs              2 pass  0.4s
++PASS  packages/nana-setup/tests/settings-merge.test.mjs            213 pass  4.2s
++PASS  apps/desk/test/host-rule.test.mjs                            30 pass  0.8s
++PASS  packages/nana-setup/tests/install.test.mjs                   102 pass  9.2s
++PASS  packages/nana-setup/tests/uninstall.test.mjs                 31 pass  2.2s
++PASS  packages/nana-pack/tests/bounded-read.test.mjs               4 pass  0.1s
++
++71 files: 71 PASS, 0 FAIL, 0 SKIP, 0 WARN · checks: 2413 pass, 0 fail, 6 skip · 44.8s
+diff --git a/docs/plan/records-move-review1-map.log b/docs/plan/records-move-review1-map.log
+new file mode 100644
+index 00000000..3c582032
+--- /dev/null
++++ b/docs/plan/records-move-review1-map.log
+@@ -0,0 +1,5 @@
++
++> nana-pi@0.5.0 map:check
++> node scripts/code-map.mjs --check
++
++code map: 547 modules over scripts, apps/desk, apps/bench, packages/nana-pack/lib, packages/nana-pack/bin, packages/nana-pack/extensions, packages/nana-knowledge/lib, packages/nana-knowledge/bin, packages/nana-knowledge/extensions, packages/nana-stage/lib, packages/nana-stage/extensions, packages/nana-setup/lib, packages/nana-setup/bin, packages/nana-setup/claude/hooks, packages/nana-pack/tests, packages/nana-knowledge/tests, packages/nana-stage/tests, packages/nana-setup/tests, apps/desk/test, apps/bench/test; 0 without a usable contract header; 0 problem(s)
+diff --git a/docs/plan/records-move-review1-readme.log b/docs/plan/records-move-review1-readme.log
+new file mode 100644
+index 00000000..4d7434b7
+--- /dev/null
++++ b/docs/plan/records-move-review1-readme.log
+@@ -0,0 +1,6 @@
++
++> nana-pi@0.5.0 readme:check
++> node scripts/readme-check.mjs
++
++readme: 790 claims checked; 0 problem(s)
++review archive: 0 problems
+diff --git a/docs/plan/records-move-review1-records.log b/docs/plan/records-move-review1-records.log
+new file mode 100644
+index 00000000..d4e7c528
+--- /dev/null
++++ b/docs/plan/records-move-review1-records.log
+@@ -0,0 +1 @@
++records: 136 protected, 0 problems
+diff --git a/docs/plan/records-move-review1-red.log b/docs/plan/records-move-review1-red.log
+new file mode 100644
+index 00000000..e4e65f38
+--- /dev/null
++++ b/docs/plan/records-move-review1-red.log
+@@ -0,0 +1,5 @@
++FAIL  packages/nana-pack/tests/records-move.test.mjs  5 pass, 1 fail  1.1s  — exit 1
++      | FAIL M1: derive protections and reject missing or excess folders AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++
++1 files: 0 PASS, 1 FAIL, 0 SKIP, 0 WARN · checks: 5 pass, 1 fail, 0 skip · 1.3s
++failed: packages/nana-pack/tests/records-move.test.mjs
+diff --git a/docs/plan/records-move-review1-search.log b/docs/plan/records-move-review1-search.log
+new file mode 100644
+index 00000000..255412f4
+--- /dev/null
++++ b/docs/plan/records-move-review1-search.log
+@@ -0,0 +1 @@
++Searched all 12 removed nonempty lines in test files; rg exit 1.
+diff --git a/docs/plan/records-move-review1-tests.log b/docs/plan/records-move-review1-tests.log
+new file mode 100644
+index 00000000..47931f0f
+--- /dev/null
++++ b/docs/plan/records-move-review1-tests.log
+@@ -0,0 +1,10 @@
++PASS  packages/nana-pack/tests/memory-run-recovery.test.mjs  7 pass  21.4s
++PASS  packages/nana-pack/tests/memory-run-seals.test.mjs     16 pass  1.2s
++PASS  packages/nana-pack/tests/memory-run.test.mjs           9 pass  40.3s
++PASS  packages/nana-pack/tests/records-move.test.mjs         6 pass  1.8s
++PASS  packages/nana-pack/tests/test-packs-ci.test.mjs        4 pass  8.0s
++PASS  packages/nana-pack/tests/test-packs-core.test.mjs      1 pass  0.3s
++PASS  packages/nana-pack/tests/test-packs-runner.test.mjs    5 pass  9.2s
++PASS  packages/nana-pack/tests/test-packs.test.mjs           2 pass  0.0s
++
++8 files: 8 PASS, 0 FAIL, 0 SKIP, 0 WARN · checks: 50 pass, 0 fail, 0 skip · 82.4s
+diff --git a/docs/plan/records-move-review1-trace.log b/docs/plan/records-move-review1-trace.log
+new file mode 100644
+index 00000000..15bd927e
+--- /dev/null
++++ b/docs/plan/records-move-review1-trace.log
+@@ -0,0 +1,6 @@
++requirements: 2720 total (2017 implemented · 8 planned · 567 retired · 125 untested · 3 violated); 2030 traced by tests
++ears: 0 rows off form (allowance 0)
++(node:40479) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://templates/typescript/template/tests/requirements-trace.ts is not specified and it doesn't parse as CommonJS.
++Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
++To eliminate this warning, add "type": "module" to package.json.
++(Use `node --trace-warnings ...` to show where the warning was created)
+diff --git a/docs/plan/records-move-review1-tree.log b/docs/plan/records-move-review1-tree.log
+new file mode 100644
+index 00000000..b450c4c7
+--- /dev/null
++++ b/docs/plan/records-move-review1-tree.log
+@@ -0,0 +1,2 @@
++requirements tree: 0 problems; rows 2720; features 43
++deliverables: 18 of 21 made and read by code, 11 more parked
+diff --git a/docs/reviews/README.md b/docs/reviews/README.md
+index 6d2f3d60..16cd162a 100644
+--- a/docs/reviews/README.md
++++ b/docs/reviews/README.md
+@@ -17,14 +17,16 @@ git show 5722fc0353e8ca718fe420bfef1f006ec3b3817c:docs/reviews/adopt-closes-chec
+ Substitute another historical folder and file in the two object names to read it.
+ The README check executes this command without a shell.
+ 
+-## Keep records safe
++## One-time move evidence
+ 
+ Run `node scripts/records-move.mjs` from the repository root.
+ It derives protection from tracked references outside reviews and session archives,
+ including bare folder names, brace alternatives and unique file basenames.
+-It also retains folders last changed on or after 2026-11-01.
++For this move, it retains folders last changed on or after 2026-11-01,
++including first-parent merge changes.
++The move kept 136 baseline folders and removed 212 folders (3,288 files).
+ Protected folders keep all tracked files and blob IDs from the pre-move baseline.
+-The declared open lanes remain exempt from removal.
++This command checks the move once; no land-pack test asserts against the live repository.
+ New lane briefs can still live at `docs/reviews/<lane>/`.
+ 
+ Session archives keep their historical references; use the commit above to resolve them.
+diff --git a/docs/reviews/desk-page-retire-merge-860785c2/audit.log b/docs/reviews/desk-page-retire-merge-860785c2/audit.log
+new file mode 100644
+index 00000000..65034cee
+--- /dev/null
++++ b/docs/reviews/desk-page-retire-merge-860785c2/audit.log
+@@ -0,0 +1,32 @@
++stale: compass 26 commits since a2ad3f21
++stale: setup 30 commits since a2ad3f21
++stale: key-cabinet 687 commits since a2ad3f21
++stale: night-shift 687 commits since a2ad3f21
++stale: requirement-contract 185 commits since a2ad3f21
++stale: command-gate 78 commits since a2ad3f21
++unclaimed: packages/nana-pack/bin/leak-scan.mjs
++unclaimed: packages/nana-pack/bin/nana-ci-wait.mjs
++unclaimed: packages/nana-pack/bin/nana-curate.mjs
++unclaimed: packages/nana-pack/bin/nana-main-ci.mjs
++unclaimed: packages/nana-pack/bin/nana-memory.mjs
++unclaimed: packages/nana-pack/bin/nana-profile.mjs
++unclaimed: scripts/code-map-launch-config.mjs
++unclaimed: scripts/glob-match.mjs
++unclaimed: scripts/memory-curate.mjs
++unclaimed: scripts/memory-make.mjs
++unclaimed: scripts/memory-replay.mjs
++unclaimed: scripts/memory-run.mjs
++unclaimed: scripts/memory-score.mjs
++unclaimed: scripts/memory-shape-runners.mjs
++unclaimed: scripts/memory-shape.mjs
++unclaimed: scripts/outcome-compare.mjs
++unclaimed: scripts/outcome-meter.mjs
++unclaimed: scripts/outcome-score.mjs
++unclaimed: scripts/reader-common.mjs
++unclaimed: scripts/visual-reader-config.mjs
++unclaimed: scripts/visual-reader.mjs
++unclaimed: 21 of 273 mapped modules
++(node:8689) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://templates/typescript/template/tests/requirements-trace.ts is not specified and it doesn't parse as CommonJS.
++Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
++To eliminate this warning, add "type": "module" to package.json.
++(Use `node --trace-warnings ...` to show where the warning was created)
+diff --git a/docs/reviews/desk-page-retire-merge-860785c2/install-check.log b/docs/reviews/desk-page-retire-merge-860785c2/install-check.log
+new file mode 100644
+index 00000000..def5fb4b
+--- /dev/null
++++ b/docs/reviews/desk-page-retire-merge-860785c2/install-check.log
+@@ -0,0 +1,20 @@
++pi: ~/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/cli.js
++node: ~/.hermes/node/bin/node
++PASS install
++PASS pi-subagents
++PASS pi list nana-pack
++PASS pi list nana-knowledge
++PASS pi session
++PASS pi turn
++PASS pi post-edit
++PASS pi-review
++PASS hook set
++PASS hook roster notice
++PASS hook memory making
++PASS hook shared memory
++PASS hook verifier pipe (Bash)
++PASS hook adoption
++PASS hook objective
++PASS doctor
++PASS pi-worker
++PASS readme checklist
+diff --git a/docs/reviews/desk-page-retire-merge-860785c2/map-check.log b/docs/reviews/desk-page-retire-merge-860785c2/map-check.log
+new file mode 100644
+index 00000000..4ad62162
+--- /dev/null
++++ b/docs/reviews/desk-page-retire-merge-860785c2/map-check.log
+@@ -0,0 +1,5 @@
++
++> nana-pi@0.5.0 map:check
++> node scripts/code-map.mjs --check
++
++code map: 560 modules over scripts, apps/desk, apps/bench, packages/nana-pack/lib, packages/nana-pack/bin, packages/nana-pack/extensions, packages/nana-knowledge/lib, packages/nana-knowledge/bin, packages/nana-knowledge/extensions, packages/nana-stage/lib, packages/nana-stage/extensions, packages/nana-setup/lib, packages/nana-setup/bin, packages/nana-setup/claude/hooks, packages/nana-pack/tests, packages/nana-knowledge/tests, packages/nana-stage/tests, packages/nana-setup/tests, apps/desk/test, apps/bench/test; 0 without a usable contract header; 0 problem(s)
+diff --git a/docs/reviews/desk-page-retire-merge-860785c2/map.log b/docs/reviews/desk-page-retire-merge-860785c2/map.log
+new file mode 100644
+index 00000000..514e0b05
+--- /dev/null
++++ b/docs/reviews/desk-page-retire-merge-860785c2/map.log
+@@ -0,0 +1,5 @@
++
++> nana-pi@0.5.0 map
++> node scripts/code-map.mjs --write
++
++docs/code-map.md: 560 modules
+diff --git a/docs/reviews/desk-page-retire-merge-860785c2/readme-check.log b/docs/reviews/desk-page-retire-merge-860785c2/readme-check.log
+new file mode 100644
+index 00000000..6a09aaa5
+--- /dev/null
++++ b/docs/reviews/desk-page-retire-merge-860785c2/readme-check.log
+@@ -0,0 +1,5 @@
++
++> nana-pi@0.5.0 readme:check
++> node scripts/readme-check.mjs
++
++readme: 872 claims checked; 0 problem(s)
+diff --git a/docs/reviews/desk-page-retire-merge-860785c2/report.md b/docs/reviews/desk-page-retire-merge-860785c2/report.md
+new file mode 100644
+index 00000000..fb4b45e8
+--- /dev/null
++++ b/docs/reviews/desk-page-retire-merge-860785c2/report.md
+@@ -0,0 +1,46 @@
++# Merge current main: verification
++
++Branch: `feat/desk-page-retire`.
++Parents: lane `1850e0f1c2b71b8686482d714fd1fac8278a5884`; main `860785c23163edaf8805f0c9ce86772e81cd61b7`.
++
++## Conflict hunks and preservation
++
++`git merge --no-commit --no-ff main` exited 0 with no conflicts. The anticipated conflicts were already resolved by earlier lane merges, including the merge of `c1aca063`. There were no conflict hunks to resolve this time.
++
++- `code-map.config.json`: unchanged by this merge; both retirement sets remain.
++- `packages/nana-pack/tests/code-map-launch.test.mjs`: unchanged by this merge; retains the lane's 30 desk lost-edge lines and main's retired-study logic.
++- `REQUIREMENTS.md`: automatic merge keeps every parent ID. `rows.log` proves 92 lane and 7 main changed/new rows remain byte-identical, with 2604 unique IDs. Main adds R-3808 through R-3814. No rows were authored, renumbered or dropped.
++- `docs/code-map.md`: regenerated using `npm run map`; no hand merge.
++- `docs/requirements-tree.md`: regenerated using `npm run req:tree`; no hand merge.
++- Main has no deletions since this merge base. Earlier hive retirement deletions remain absent.
++
++Incoming implementation: `packages/nana-pack/lib/pi-context-load.mjs`.
++Incoming test edits: `context-anatomy.test.mjs`, `templates-update.test.mjs`, and `worker-lane.test.mjs` under `packages/nana-pack/tests/`. These are main's flaky-check repairs, not new edits by this merge. The incoming plan and review corpus remain intact.
++New verification files live in this report's directory. No manual implementation or test changes, new tunables, mutation pairs, Precedent departures, or known-bug fixes. No caller contracts changed here.
++
++## Checks before the merge commit
++
++| Command | Exit | Evidence |
++| --- | --- | --- |
++| `git merge --no-commit --no-ff main` | 0 | Automatic merge; no conflicted files |
++| `npm run map` | 0 | `map.log` |
++| `npm run map:check` | 0 | `map-check.log` |
++| `npm run readme:check` | 0 | `readme-check.log` |
++| `npm run req:tree` | 0 | `tree.log` |
++| `node scripts/component-audit.mjs --check` | 0 | `audit.log` |
++| `node scripts/requirements-trace.mjs` | 0 | `trace.log` |
++| `node scripts/test.mjs <paths from test-paths.txt>` | 0 | `tests.log` |
++| `node packages/nana-setup/bin/install-check.mjs` | 0 | `install-check.log` |
++| Parent-row preservation proof | 0 | `rows.log` |
++| `git diff --check` | 0 | No unstaged whitespace errors |
++| `git diff --cached --check` | 2 | Existing trailing whitespace in main's `ci-flakes-2026-11-07/touched-tests.log` and `worker-pairs.log`; inherited evidence left unchanged |
++
++Touched tests are the union of surviving added/modified `.test.mjs` paths from each parent's diff against merge base `c1aca063ef642c90acd18b7258dc92f2f88eadee`. All 16 ran through the canonical path-filtered runner: 16 PASS, 0 FAIL, 0 SKIP, 0 WARN; 635 checks passed, 0 failed, 2 skipped. Helpers run through their callers; retired tests remain deleted.
++
++The component audit exits 0 while reporting six stale components and 21 unclaimed modules. These are report-only gaps, not closures. The trace reports zero rows off form. Node emits the existing module-type warning in the audit and trace logs.
++
++## Last-commit verification and exclusions
++
++Repeat all five named checks, filtered tests, and install check on the merge commit, storing post-commit output under `$TMPDIR`. The final worker report states those results and the full tip.
++
++CI covers the full suite under `AGENTS.md`; no local full suite, push, or CI read. Native Windows execution remains for CI. No issue operations, credential access, model sessions, HANDOFF changes, known-bug-file changes, or session-archive changes.
+diff --git a/docs/reviews/desk-page-retire-merge-860785c2/rows.log b/docs/reviews/desk-page-retire-merge-860785c2/rows.log
+new file mode 100644
+index 00000000..51f13f42
+--- /dev/null
++++ b/docs/reviews/desk-page-retire-merge-860785c2/rows.log
+@@ -0,0 +1,4 @@
++HEAD: 92 changed/new rows preserved byte-identically.
++main: 7 changed/new rows preserved byte-identically.
++Union: 2604 rows; no dropped, duplicate or renumbered IDs.
++No main deletions since the merge base.
+diff --git a/docs/reviews/desk-page-retire-merge-860785c2/test-paths.txt b/docs/reviews/desk-page-retire-merge-860785c2/test-paths.txt
+new file mode 100644
+index 00000000..2b7a82ff
+--- /dev/null
++++ b/docs/reviews/desk-page-retire-merge-860785c2/test-paths.txt
+@@ -0,0 +1,16 @@
++apps/desk/test/app-listener.test.mjs
++apps/desk/test/buffer-caps.test.mjs
++apps/desk/test/host-rule.test.mjs
++apps/desk/test/origin-rule.test.mjs
++apps/desk/test/page-retire.test.mjs
++apps/desk/test/stage-key-persistence.test.mjs
++apps/desk/test/usage-line.test.mjs
++packages/nana-pack/tests/agent-dir-parity.test.mjs
++packages/nana-pack/tests/code-map-launch.test.mjs
++packages/nana-pack/tests/context-anatomy.test.mjs
++packages/nana-pack/tests/templates-render.test.mjs
++packages/nana-pack/tests/templates-update.test.mjs
++packages/nana-pack/tests/worker-lane.test.mjs
++packages/nana-setup/tests/desk-service.test.mjs
++packages/nana-setup/tests/doctor-detail.test.mjs
++packages/nana-setup/tests/uninstall.test.mjs
+diff --git a/docs/reviews/desk-page-retire-merge-860785c2/tests.log b/docs/reviews/desk-page-retire-merge-860785c2/tests.log
+new file mode 100644
+index 00000000..fa4be2af
+--- /dev/null
++++ b/docs/reviews/desk-page-retire-merge-860785c2/tests.log
+@@ -0,0 +1,18 @@
++PASS  packages/nana-pack/tests/agent-dir-parity.test.mjs  44 pass  2.2s
++PASS  packages/nana-pack/tests/code-map-launch.test.mjs   12 pass  1.8s
++PASS  packages/nana-pack/tests/context-anatomy.test.mjs   24 pass  62.3s
++PASS  packages/nana-pack/tests/templates-render.test.mjs  173 pass  73.1s
++PASS  packages/nana-pack/tests/templates-update.test.mjs  35 pass  157.8s
++PASS  packages/nana-pack/tests/worker-lane.test.mjs       68 pass  33.4s
++PASS  packages/nana-setup/tests/desk-service.test.mjs     46 pass  9.0s
++PASS  packages/nana-setup/tests/doctor-detail.test.mjs    72 pass  12.9s
++PASS  packages/nana-setup/tests/uninstall.test.mjs        31 pass  2.4s
++PASS  apps/desk/test/app-listener.test.mjs                76 pass  6.1s
++PASS  apps/desk/test/buffer-caps.test.mjs                 1 pass  0.3s
++PASS  apps/desk/test/host-rule.test.mjs                   30 pass  0.8s
++PASS  apps/desk/test/origin-rule.test.mjs                 11 pass  0.3s
++PASS  apps/desk/test/page-retire.test.mjs                 4 pass, 2 skip  7.0s
++PASS  apps/desk/test/stage-key-persistence.test.mjs       2 pass  1.2s
++PASS  apps/desk/test/usage-line.test.mjs                  6 pass  2.7s
++
++16 files: 16 PASS, 0 FAIL, 0 SKIP, 0 WARN · checks: 635 pass, 0 fail, 2 skip · 374.2s
+diff --git a/docs/reviews/desk-page-retire-merge-860785c2/trace.log b/docs/reviews/desk-page-retire-merge-860785c2/trace.log
+new file mode 100644
+index 00000000..e8bdf490
+--- /dev/null
++++ b/docs/reviews/desk-page-retire-merge-860785c2/trace.log
+@@ -0,0 +1,6 @@
++requirements: 2604 total (2183 implemented · 7 planned · 283 retired · 128 untested · 3 violated); 2193 traced by tests
++ears: 0 rows off form (allowance 0)
++(node:10595) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://templates/typescript/template/tests/requirements-trace.ts is not specified and it doesn't parse as CommonJS.
++Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
++To eliminate this warning, add "type": "module" to package.json.
++(Use `node --trace-warnings ...` to show where the warning was created)
+diff --git a/docs/reviews/desk-page-retire-merge-860785c2/tree.log b/docs/reviews/desk-page-retire-merge-860785c2/tree.log
+new file mode 100644
+index 00000000..f32b75eb
+--- /dev/null
++++ b/docs/reviews/desk-page-retire-merge-860785c2/tree.log
+@@ -0,0 +1,6 @@
++
++> nana-pi@0.5.0 req:tree
++> node scripts/requirements-tree.mjs --write
++
++requirements tree: 0 problems; rows 2604; features 43
++deliverables: 21 of 23 made and read by code, 12 more parked
+diff --git a/docs/reviews/desk-page-retire-merge-current-main/audit.log b/docs/reviews/desk-page-retire-merge-current-main/audit.log
+new file mode 100644
+index 00000000..e9dfdcb5
+--- /dev/null
++++ b/docs/reviews/desk-page-retire-merge-current-main/audit.log
+@@ -0,0 +1,32 @@
++stale: compass 26 commits since a2ad3f21
++stale: setup 30 commits since a2ad3f21
++stale: key-cabinet 674 commits since a2ad3f21
++stale: night-shift 674 commits since a2ad3f21
++stale: requirement-contract 179 commits since a2ad3f21
++stale: command-gate 78 commits since a2ad3f21
++unclaimed: packages/nana-pack/bin/leak-scan.mjs
++unclaimed: packages/nana-pack/bin/nana-ci-wait.mjs
++unclaimed: packages/nana-pack/bin/nana-curate.mjs
++unclaimed: packages/nana-pack/bin/nana-main-ci.mjs
++unclaimed: packages/nana-pack/bin/nana-memory.mjs
++unclaimed: packages/nana-pack/bin/nana-profile.mjs
++unclaimed: scripts/code-map-launch-config.mjs
++unclaimed: scripts/glob-match.mjs
++unclaimed: scripts/memory-curate.mjs
++unclaimed: scripts/memory-make.mjs
++unclaimed: scripts/memory-replay.mjs
++unclaimed: scripts/memory-run.mjs
++unclaimed: scripts/memory-score.mjs
++unclaimed: scripts/memory-shape-runners.mjs
++unclaimed: scripts/memory-shape.mjs
++unclaimed: scripts/outcome-compare.mjs
++unclaimed: scripts/outcome-meter.mjs
++unclaimed: scripts/outcome-score.mjs
++unclaimed: scripts/reader-common.mjs
++unclaimed: scripts/visual-reader-config.mjs
++unclaimed: scripts/visual-reader.mjs
++unclaimed: 21 of 273 mapped modules
++(node:39280) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://./templates/typescript/template/tests/requirements-trace.ts is not specified and it doesn't parse as CommonJS.
++Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
++To eliminate this warning, add "type": "module" to ./package.json.
++(Use `node --trace-warnings ...` to show where the warning was created)
+diff --git a/docs/reviews/desk-page-retire-merge-current-main/install-check.log b/docs/reviews/desk-page-retire-merge-current-main/install-check.log
+new file mode 100644
+index 00000000..2231ee6d
+--- /dev/null
++++ b/docs/reviews/desk-page-retire-merge-current-main/install-check.log
+@@ -0,0 +1,20 @@
++pi: ~/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/cli.js
++node: ~/.hermes/node/bin/node
++PASS install
++PASS pi-subagents
++PASS pi list nana-pack
++PASS pi list nana-knowledge
++PASS pi session
++PASS pi turn
++PASS pi post-edit
++PASS pi-review
++PASS hook set
++PASS hook memory making
++PASS hook shared memory
++PASS hook roster notice
++PASS hook verifier pipe (Bash)
++PASS hook adoption
++PASS hook objective
++PASS doctor
++PASS pi-worker
++PASS readme checklist
+diff --git a/docs/reviews/desk-page-retire-merge-current-main/map-check.log b/docs/reviews/desk-page-retire-merge-current-main/map-check.log
+new file mode 100644
+index 00000000..4ad62162
+--- /dev/null
++++ b/docs/reviews/desk-page-retire-merge-current-main/map-check.log
+@@ -0,0 +1,5 @@
++
++> nana-pi@0.5.0 map:check
++> node scripts/code-map.mjs --check
++
++code map: 560 modules over scripts, apps/desk, apps/bench, packages/nana-pack/lib, packages/nana-pack/bin, packages/nana-pack/extensions, packages/nana-knowledge/lib, packages/nana-knowledge/bin, packages/nana-knowledge/extensions, packages/nana-stage/lib, packages/nana-stage/extensions, packages/nana-setup/lib, packages/nana-setup/bin, packages/nana-setup/claude/hooks, packages/nana-pack/tests, packages/nana-knowledge/tests, packages/nana-stage/tests, packages/nana-setup/tests, apps/desk/test, apps/bench/test; 0 without a usable contract header; 0 problem(s)
+diff --git a/docs/reviews/desk-page-retire-merge-current-main/map-conflicts.txt b/docs/reviews/desk-page-retire-merge-current-main/map-conflicts.txt
+new file mode 100644
+index 00000000..a2a0454e
+--- /dev/null
++++ b/docs/reviews/desk-page-retire-merge-current-main/map-conflicts.txt
+@@ -0,0 +1,20 @@
++Combined diff summary: docs/code-map.md
++Parents: 98f4773f (lane), 33010d61 (main).
++
++Marked hunk 1, original line 10:
++Lane covers apps/hive and 608 modules.
++Main removes apps/hive and covers 568 modules.
++Resolution: regenerate from merged sources and main's config.
++
++Marked hunk 2, original line 2744 in lane / 2374 in main:
++Lane process-tree callers include apps/bench/run.mjs and apps/desk/test/stop-server.mjs.
++Main removes apps/bench/run.mjs, and does not yet include stop-server.mjs.
++Resolution: regenerate; keep surviving stop-server caller and omit deleted bench runner.
++
++Marked hunk 3, original line 3130 in lane / 2760 in main:
++Lane agent-dir-parity callees include apps/bench/lib/pi-exports.mjs.
++Main agent-dir-parity callees include apps/desk/pi-session.mjs.
++Resolution: regenerate; merged test uses neither retired bench helper nor desk transcript parser.
++
++The combined diff also shows the cleanly merged usage-line callee reduction and main's removal of the hive module entries.
++No generated content was hand-merged.
+diff --git a/docs/reviews/desk-page-retire-merge-current-main/map.log b/docs/reviews/desk-page-retire-merge-current-main/map.log
+new file mode 100644
+index 00000000..514e0b05
+--- /dev/null
++++ b/docs/reviews/desk-page-retire-merge-current-main/map.log
+@@ -0,0 +1,5 @@
++
++> nana-pi@0.5.0 map
++> node scripts/code-map.mjs --write
++
++docs/code-map.md: 560 modules
+diff --git a/docs/reviews/desk-page-retire-merge-current-main/readme-check.log b/docs/reviews/desk-page-retire-merge-current-main/readme-check.log
+new file mode 100644
+index 00000000..6a09aaa5
+--- /dev/null
++++ b/docs/reviews/desk-page-retire-merge-current-main/readme-check.log
+@@ -0,0 +1,5 @@
++
++> nana-pi@0.5.0 readme:check
++> node scripts/readme-check.mjs
++
++readme: 872 claims checked; 0 problem(s)
+diff --git a/docs/reviews/desk-page-retire-merge-current-main/report.md b/docs/reviews/desk-page-retire-merge-current-main/report.md
+new file mode 100644
+index 00000000..266991f4
+--- /dev/null
++++ b/docs/reviews/desk-page-retire-merge-current-main/report.md
+@@ -0,0 +1,40 @@
++# Current-main merge verification
++
++Branch: `feat/desk-page-retire`.
++Merge parents: lane `33ef6228ad07f32ca8b4688cdcfbc5d351b86573`; main `c1aca063ef642c90acd18b7258dc92f2f88eadee`.
++
++## Conflict hunks
++
++Git reported three conflicted files, not the config and test conflicts anticipated by the brief:
++
++- `AGENTS.md`, one hunk at the layout descriptions: retain the lane's manifest-only desk description and main's context-anatomy bench description.
++- `README.md`, one hunk at the layout descriptions: retain the lane's manifest-only desk description, main's shared glob matcher entry, and main's retired-study bench description.
++- `docs/code-map.md`, three marked hunks: root list/module total; process-tree callers; and agent-dir-parity callees. Regenerate the entire file with `npm run map`. `map-conflicts.txt` records each hunk and the cleanly merged usage-line/hive deletion region.
++
++`code-map.config.json` applied cleanly from main; no lane delta existed against the common ancestor. Main's removed hive root, runner declarations and exemptions stand.
++`packages/nana-pack/tests/code-map-launch.test.mjs` merged automatically: retain all 30 lane-added desk lost-edge lines alongside main's retired-study and preview logic. No manual test changes.
++`REQUIREMENTS.md` merged automatically. `rows.log` proves all 92 lane and 125 main changed/new rows survive byte-identically. The result has the union of parent IDs, 2597 rows, without duplicates or renumbering.
++`docs/requirements-tree.md` was regenerated with `npm run req:tree`, not hand-merged.
++All main deletions stand.
++
++## Commands
++
++| Command | Exit | Evidence |
++| --- | --- | --- |
++| `git merge --no-commit --no-ff main` | 1 | Expected content conflicts described above |
++| `npm run map` | 0 | `map.log` |
++| `npm run map:check` | 0 | `map-check.log` |
++| `npm run readme:check` | 0 | `readme-check.log` |
++| `npm run req:tree` | 0 | `tree.log` |
++| `node scripts/component-audit.mjs --check` | 0 | `audit.log` |
++| `node scripts/requirements-trace.mjs` | 0 | `trace.log` |
++| `node scripts/test.mjs <paths from test-paths.txt>` | 0 | `tests.log` |
++| `node packages/nana-setup/bin/install-check.mjs` | 0 | `install-check.log` |
++| `git diff --check` | 0 | No source whitespace errors |
++| `git diff --cached --check` (initial evidence) | 2 | Raw combined-diff whitespace; replaced with a hunk summary before final verification |
++
++Touched paths are the union of surviving added/modified test files from each parent's diff against `ae1f14f9216516e64165264e142831d567eb7222`. All 25 ran: 25 PASS, 0 FAIL, 0 SKIP, 0 WARN; 856 checks passed, 0 failed, 2 skipped. Helpers run through their callers; deleted tests remain deleted. Component audit reports six stale components and 21 unclaimed modules, but exits 0. Trace reports zero rows off form. Native Windows execution remains for CI.
++
++No requirements, tests or tunables were newly authored. Mutation pairs are not applicable to this merge-only task. No Precedent departures or known-bug fixes. Main's known-bug metadata change was inherited, not authored here. No HANDOFF or session archive edits. CI covers the full suite under AGENTS.md, so the local full suite was not run. No push, CI read, model launch, issue operation, or credential access.
++
++The five named checks, filtered tests, and install check will be repeated on the merge commit. Their output goes under $TMPDIR so the final tip remains unchanged.
+diff --git a/docs/reviews/desk-page-retire-merge-current-main/rows.log b/docs/reviews/desk-page-retire-merge-current-main/rows.log
+new file mode 100644
+index 00000000..1aee9918
+--- /dev/null
++++ b/docs/reviews/desk-page-retire-merge-current-main/rows.log
+@@ -0,0 +1,3 @@
++lane: 92 changed/new rows preserved byte-identically: R-3791, R-3792, R-3793, R-3794, R-3795, R-3796, R-3797, R-3798, R-400, R-401, R-468, R-402, R-403, R-469, R-405, R-406, R-407, R-408, R-470, R-409, R-471, R-410, R-472, R-411, R-473, R-412, R-463, R-413, R-198, R-414, R-415, R-475, R-476, R-416, R-477, R-478, R-417, R-418, R-685, R-419, R-480, R-420, R-481, R-427, R-485, R-486, R-487, R-429, R-430, R-431, R-434, R-489, R-490, R-435, R-436, R-460, R-461, R-484, R-474, R-421, R-422, R-482, R-423, R-424, R-425, R-483, R-426, R-428, R-488, R-867, R-869, R-455, R-941, R-456, R-466, R-457, R-437, R-438, R-439, R-440, R-441, R-492, R-442, R-443, R-444, R-945, R-946, R-947, R-432, R-944, R-949, R-699
++main: 125 changed/new rows preserved byte-identically: R-607, G-004, R-3775, R-3776, R-3777, R-3778, R-3779, R-3780, R-3781, R-3782, R-3121, R-3122, R-3123, R-3124, R-3125, R-3126, R-3127, R-3128, R-3129, R-3130, R-3131, R-3132, R-3133, R-3171, R-3172, R-3173, R-3174, R-3175, R-3177, R-3187, R-3139, R-3134, R-501, R-502, R-508, R-1095, R-509, R-510, R-551, R-511, R-552, R-553, R-512, R-513, R-514, R-554, R-532, R-533, R-534, R-2770, R-2771, R-2772, R-573, R-3783, R-3784, R-3785, R-3786, R-3787, R-3788, R-3789, R-3790, R-503, R-504, R-546, R-547, R-505, R-506, R-548, R-549, R-557, R-535, R-550, R-500, R-545, R-555, R-515, R-556, R-516, R-517, R-542, R-1500, R-1501, R-1502, R-1503, R-1504, R-518, R-541, R-519, R-558, R-520, R-559, R-521, R-560, R-507, R-543, R-522, R-561, R-562, R-523, R-563, R-524, R-525, R-564, R-565, R-526, R-566, R-527, R-567, R-528, R-529, R-568, R-569, R-530, R-570, R-531, R-571, R-572, R-536, R-574, R-537, R-1520, R-2517, R-575, R-538, R-576
++PASS union of parent row IDs: 2597; no duplicates, dropped IDs, or renumbering
+diff --git a/docs/reviews/desk-page-retire-merge-current-main/test-paths.txt b/docs/reviews/desk-page-retire-merge-current-main/test-paths.txt
+new file mode 100644
+index 00000000..b82699d8
+--- /dev/null
++++ b/docs/reviews/desk-page-retire-merge-current-main/test-paths.txt
+@@ -0,0 +1,25 @@
++apps/bench/test/anatomy-labels.test.mjs
++apps/bench/test/anatomy.test.mjs
++apps/bench/test/retire.test.mjs
++apps/desk/test/app-listener.test.mjs
++apps/desk/test/buffer-caps.test.mjs
++apps/desk/test/host-rule.test.mjs
++apps/desk/test/origin-rule.test.mjs
++apps/desk/test/page-retire.test.mjs
++apps/desk/test/stage-key-persistence.test.mjs
++apps/desk/test/usage-line.test.mjs
++packages/nana-pack/tests/agent-dir-parity.test.mjs
++packages/nana-pack/tests/code-map-launch.test.mjs
++packages/nana-pack/tests/code-map.test.mjs
++packages/nana-pack/tests/first-look.test.mjs
++packages/nana-pack/tests/pages-workflow.test.mjs
++packages/nana-pack/tests/preview-retirement.test.mjs
++packages/nana-pack/tests/readme-check.test.mjs
++packages/nana-pack/tests/requirements-regroup.test.mjs
++packages/nana-pack/tests/requirements-tree.test.mjs
++packages/nana-pack/tests/templates-render.test.mjs
++packages/nana-pack/tests/test-runner-parallel.test.mjs
++packages/nana-pack/tests/test-runner.test.mjs
++packages/nana-setup/tests/desk-service.test.mjs
++packages/nana-setup/tests/doctor-detail.test.mjs
++packages/nana-setup/tests/uninstall.test.mjs
+diff --git a/docs/reviews/desk-page-retire-merge-current-main/tests.log b/docs/reviews/desk-page-retire-merge-current-main/tests.log
+new file mode 100644
+index 00000000..c4554d4f
+--- /dev/null
++++ b/docs/reviews/desk-page-retire-merge-current-main/tests.log
+@@ -0,0 +1,27 @@
++PASS  packages/nana-pack/tests/agent-dir-parity.test.mjs      44 pass  2.1s
++PASS  packages/nana-pack/tests/code-map-launch.test.mjs       12 pass  1.7s
++PASS  packages/nana-pack/tests/code-map.test.mjs              48 pass  3.0s
++PASS  packages/nana-pack/tests/first-look.test.mjs            7 pass  0.0s
++PASS  packages/nana-pack/tests/pages-workflow.test.mjs        2 pass  0.0s
++PASS  packages/nana-pack/tests/preview-retirement.test.mjs    8 pass  7.5s
++PASS  packages/nana-pack/tests/readme-check.test.mjs          11 pass  0.3s
++PASS  packages/nana-pack/tests/requirements-regroup.test.mjs  63 pass  27.6s
++PASS  packages/nana-pack/tests/requirements-tree.test.mjs     98 pass  2.6s
++PASS  packages/nana-pack/tests/templates-render.test.mjs      173 pass  72.7s
++PASS  packages/nana-pack/tests/test-runner-parallel.test.mjs  11 pass  32.6s
++PASS  packages/nana-pack/tests/test-runner.test.mjs           53 pass  30.1s
++PASS  packages/nana-setup/tests/desk-service.test.mjs         46 pass  8.8s
++PASS  packages/nana-setup/tests/doctor-detail.test.mjs        72 pass  12.1s
++PASS  packages/nana-setup/tests/uninstall.test.mjs            31 pass  2.3s
++PASS  apps/desk/test/app-listener.test.mjs                    76 pass  6.1s
++PASS  apps/desk/test/buffer-caps.test.mjs                     1 pass  0.3s
++PASS  apps/desk/test/host-rule.test.mjs                       30 pass  0.8s
++PASS  apps/desk/test/origin-rule.test.mjs                     11 pass  0.3s
++PASS  apps/desk/test/page-retire.test.mjs                     4 pass, 2 skip  6.4s
++PASS  apps/desk/test/stage-key-persistence.test.mjs           2 pass  1.3s
++PASS  apps/desk/test/usage-line.test.mjs                      6 pass  2.7s
++PASS  apps/bench/test/anatomy-labels.test.mjs                 30 pass  1.3s
++PASS  apps/bench/test/anatomy.test.mjs                        9 pass  1.1s
++PASS  apps/bench/test/retire.test.mjs                         8 pass  40.9s
++
++25 files: 25 PASS, 0 FAIL, 0 SKIP, 0 WARN · checks: 856 pass, 0 fail, 2 skip · 265.3s
+diff --git a/docs/reviews/desk-page-retire-merge-current-main/trace.log b/docs/reviews/desk-page-retire-merge-current-main/trace.log
+new file mode 100644
+index 00000000..f48e3850
+--- /dev/null
++++ b/docs/reviews/desk-page-retire-merge-current-main/trace.log
+@@ -0,0 +1,6 @@
++requirements: 2597 total (2176 implemented · 7 planned · 283 retired · 128 untested · 3 violated); 2186 traced by tests
++ears: 0 rows off form (allowance 0)
++(node:44984) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://./templates/typescript/template/tests/requirements-trace.ts is not specified and it doesn't parse as CommonJS.
++Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
++To eliminate this warning, add "type": "module" to ./package.json.
++(Use `node --trace-warnings ...` to show where the warning was created)
+diff --git a/docs/reviews/desk-page-retire-merge-current-main/tree.log b/docs/reviews/desk-page-retire-merge-current-main/tree.log
+new file mode 100644
+index 00000000..275b9402
+--- /dev/null
++++ b/docs/reviews/desk-page-retire-merge-current-main/tree.log
+@@ -0,0 +1,6 @@
++
++> nana-pi@0.5.0 req:tree
++> node scripts/requirements-tree.mjs --write
++
++requirements tree: 0 problems; rows 2597; features 43
++deliverables: 21 of 23 made and read by code, 12 more parked
+diff --git a/docs/reviews/desk-page-retire-merge/component-audit.log b/docs/reviews/desk-page-retire-merge/component-audit.log
+new file mode 100644
+index 00000000..d1e0d595
+--- /dev/null
++++ b/docs/reviews/desk-page-retire-merge/component-audit.log
+@@ -0,0 +1,53 @@
++stale: compass 26 commits since a2ad3f21
++stale: setup 27 commits since a2ad3f21
++stale: key-cabinet 666 commits since a2ad3f21
++stale: night-shift 666 commits since a2ad3f21
++stale: requirement-contract 176 commits since a2ad3f21
++stale: command-gate 76 commits since a2ad3f21
++unclaimed: apps/hive/assets/bee.mjs
++unclaimed: apps/hive/assets/cell.mjs
++unclaimed: apps/hive/assets/district.mjs
++unclaimed: apps/hive/assets/hive.mjs
++unclaimed: apps/hive/assets/materials.mjs
++unclaimed: apps/hive/assets/parts.mjs
++unclaimed: apps/hive/assets/residents.mjs
++unclaimed: apps/hive/assets/road.mjs
++unclaimed: apps/hive/camera.mjs
++unclaimed: apps/hive/city.mjs
++unclaimed: apps/hive/config.mjs
++unclaimed: apps/hive/explore.mjs
++unclaimed: apps/hive/labels.mjs
++unclaimed: apps/hive/layout.mjs
++unclaimed: apps/hive/main.mjs
++unclaimed: apps/hive/pixel.mjs
++unclaimed: apps/hive/runtime.mjs
++unclaimed: apps/hive/text-layer.mjs
++unclaimed: apps/hive/tour.mjs
++unclaimed: packages/nana-pack/bin/leak-scan.mjs
++unclaimed: packages/nana-pack/bin/nana-ci-wait.mjs
++unclaimed: packages/nana-pack/bin/nana-curate.mjs
++unclaimed: packages/nana-pack/bin/nana-main-ci.mjs
++unclaimed: packages/nana-pack/bin/nana-memory.mjs
++unclaimed: packages/nana-pack/bin/nana-profile.mjs
++unclaimed: scripts/code-map-launch-config.mjs
++unclaimed: scripts/hive-gesture-check.mjs
++unclaimed: scripts/hive-page-config.mjs
++unclaimed: scripts/hive-page.mjs
++unclaimed: scripts/memory-curate.mjs
++unclaimed: scripts/memory-make.mjs
++unclaimed: scripts/memory-replay.mjs
++unclaimed: scripts/memory-run.mjs
++unclaimed: scripts/memory-score.mjs
++unclaimed: scripts/memory-shape-runners.mjs
++unclaimed: scripts/memory-shape.mjs
++unclaimed: scripts/outcome-compare.mjs
++unclaimed: scripts/outcome-meter.mjs
++unclaimed: scripts/outcome-score.mjs
++unclaimed: scripts/reader-common.mjs
++unclaimed: scripts/visual-reader-config.mjs
++unclaimed: scripts/visual-reader.mjs
++unclaimed: 42 of 306 mapped modules
++(node:84507) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://./templates/typescript/template/tests/requirements-trace.ts is not specified and it doesn't parse as CommonJS.
++Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
++To eliminate this warning, add "type": "module" to ./package.json.
++(Use `node --trace-warnings ...` to show where the warning was created)
+diff --git a/docs/reviews/desk-page-retire-merge/install-check.log b/docs/reviews/desk-page-retire-merge/install-check.log
+new file mode 100644
+index 00000000..4384d501
+--- /dev/null
++++ b/docs/reviews/desk-page-retire-merge/install-check.log
+@@ -0,0 +1,20 @@
++pi: ~/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/cli.js
++node: ~/.hermes/node/bin/node
++PASS install
++PASS pi-subagents
++PASS pi list nana-pack
++PASS pi list nana-knowledge
++PASS pi session
++PASS pi turn
++PASS pi post-edit
++PASS pi-review
++PASS hook set
++PASS hook memory making
++PASS hook roster notice
++PASS hook shared memory
++PASS hook verifier pipe (Bash)
++PASS hook adoption
++PASS hook objective
++PASS doctor
++PASS pi-worker
++PASS readme checklist
+diff --git a/docs/reviews/desk-page-retire-merge/map-check.log b/docs/reviews/desk-page-retire-merge/map-check.log
+new file mode 100644
+index 00000000..c3ee4b59
+--- /dev/null
++++ b/docs/reviews/desk-page-retire-merge/map-check.log
+@@ -0,0 +1,5 @@
++
++> nana-pi@0.5.0 map:check
++> node scripts/code-map.mjs --check
++
++code map: 607 modules over scripts, apps/desk, apps/bench, apps/hive, packages/nana-pack/lib, packages/nana-pack/bin, packages/nana-pack/extensions, packages/nana-knowledge/lib, packages/nana-knowledge/bin, packages/nana-knowledge/extensions, packages/nana-stage/lib, packages/nana-stage/extensions, packages/nana-setup/lib, packages/nana-setup/bin, packages/nana-setup/claude/hooks, packages/nana-pack/tests, packages/nana-knowledge/tests, packages/nana-stage/tests, packages/nana-setup/tests, apps/desk/test, apps/bench/test; 0 without a usable contract header; 3 exempt; 0 problem(s)
+diff --git a/docs/reviews/desk-page-retire-merge/map-conflicts.txt b/docs/reviews/desk-page-retire-merge/map-conflicts.txt
+new file mode 100644
+index 00000000..1ba8c544
+--- /dev/null
++++ b/docs/reviews/desk-page-retire-merge/map-conflicts.txt
+@@ -0,0 +1,14 @@
++Generated code-map conflict hunks: 2
++
++Hunk 1
++lane:
++Covers `scripts`, `apps/desk`, `apps/bench`, `apps/hive`, `packages/nana-pack/lib`, `packages/nana-pack/bin`, `packages/nana-pack/extensions`, `packages/nana-knowledge/lib`, `packages/nana-knowledge/bin`, `packages/nana-knowledge/extensions`, `packages/nana-stage/lib`, `packages/nana-stage/extensions`, `packages/nana-setup/lib`, `packages/nana-setup/bin`, `packages/nana-setup/claude/hooks`, `packages/nana-pack/tests`, `packages/nana-knowledge/tests`, `packages/nana-stage/tests`, `packages/nana-setup/tests`, `apps/desk/test`, `apps/bench/test` — 613 modules, as declared in
++main:
++Covers `scripts`, `apps/desk`, `apps/bench`, `apps/hive`, `packages/nana-pack/lib`, `packages/nana-pack/bin`, `packages/nana-pack/extensions`, `packages/nana-knowledge/lib`, `packages/nana-knowledge/bin`, `packages/nana-knowledge/extensions`, `packages/nana-stage/lib`, `packages/nana-stage/extensions`, `packages/nana-setup/lib`, `packages/nana-setup/bin`, `packages/nana-setup/claude/hooks`, `packages/nana-pack/tests`, `packages/nana-knowledge/tests`, `packages/nana-stage/tests`, `packages/nana-setup/tests`, `apps/desk/test`, `apps/bench/test` — 616 modules, as declared in
++
++
++Hunk 2
++lane:
++- **callers** — `apps/desk/test/tmp-dir.mjs`, `packages/nana-pack/tests/lane-class.test.mjs`, `packages/nana-pack/tests/profile-fixture.mjs`, `packages/nana-pack/tests/runtime-map.test.mjs`, `packages/nana-pack/tests/test-locked.test.mjs`, `packages/nana-pack/tests/test-runner-parallel.test.mjs`, `packages/nana-pack/tests/test-runner.test.mjs`, `packages/nana-setup/tests/memory-end-hook.test.mjs`, `scripts/test-locked.mjs`, `scripts/test.mjs`
++main:
++- **callers** — `packages/nana-pack/tests/profile-fixture.mjs`, `packages/nana-pack/tests/runtime-map.test.mjs`, `packages/nana-pack/tests/test-locked.test.mjs`, `packages/nana-pack/tests/test-runner-parallel.test.mjs`, `packages/nana-pack/tests/test-runner.test.mjs`, `packages/nana-setup/tests/memory-end-hook.test.mjs`, `scripts/test-locked.mjs`, `scripts/test.mjs`
+diff --git a/docs/reviews/desk-page-retire-merge/readme-check.log b/docs/reviews/desk-page-retire-merge/readme-check.log
+new file mode 100644
+index 00000000..23cf21ce
+--- /dev/null
++++ b/docs/reviews/desk-page-retire-merge/readme-check.log
+@@ -0,0 +1,5 @@
++
++> nana-pi@0.5.0 readme:check
++> node scripts/readme-check.mjs
++
++readme: 1030 claims checked; 0 problem(s)
+diff --git a/docs/reviews/desk-page-retire-merge/report.md b/docs/reviews/desk-page-retire-merge/report.md
+new file mode 100644
+index 00000000..c48e4b2f
+--- /dev/null
++++ b/docs/reviews/desk-page-retire-merge/report.md
+@@ -0,0 +1,34 @@
++# Merge verification
++
++Branch: `feat/desk-page-retire`.
++Parents: lane `7fc30bfc498e37054da9a21d59ff0e7ad6339d16`; main `ae1f14f9216516e64165264e142831d567eb7222`.
++
++## Conflict resolutions
++
++- `REQUIREMENTS.md`: one conflict, originally lines 3053–3087. Keep lane's retired R-949 and main's retired R-1230–R-1244. All remaining new and changed rows merged automatically. `row-preservation.txt` proves every changed/new parent row survived byte-identically, with the union of parent IDs and no dropped IDs.
++- `docs/code-map.md`: two conflicts, recorded in `map-conflicts.txt`. Hunk 1 disagreed on the module total; hunk 2 disagreed on process 

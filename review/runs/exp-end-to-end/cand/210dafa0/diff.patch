@@ -1,0 +1,145 @@
+diff --git a/HANDOFF.md b/HANDOFF.md
+index c3e962cd..deb79e20 100644
+--- a/HANDOFF.md
++++ b/HANDOFF.md
+@@ -35,7 +35,7 @@
+ ## Next
+ 
+ 1. **Hardening program (Jake adopted all recommendations, 2026-10-06).** Tranches 1 to 5 are done; tranche 6 is next. The seat still owes the fresh-machine rehearsal (plan 5.4). Waiting for idle sessions: the aml-desk ruling line and AGENTS refresh, the basketball-geek dormant line (plan 4.7). Detail: `docs/hardening-plan-2026-10-06.md` and the 2026-10 session archive.
+-2. **Writing trial: stopped at the twentieth checked report, 2026-10-09.** The seat runs the after-measure (baseline 0/32 strict) and sends the verdict; Jake rules adopt, extend once, or drop. HTML land pages start on adopt or drop, not on extend.
++2. **Writing trial verdict, 2026-10-18** (a 20-report proxy is unverified). The seat runs the after-measure (baseline 0/32 strict) and sends the verdict; Jake rules adopt, extend once, or drop. HTML land pages start on adopt or drop, not on extend.
+ 3. **Compaction-summary store:** re-run the 6.6 replay on 2026-10-23; the store stays frozen.
+ 4. **Attention-limit trial (ruling 2), 2026-10-06 to 2026-10-20.** At most three blocking asks may stand in "Open for Jake" at once. Optional and parked asks do not count.
+ 5. **Karpathy's other formats.** The code-drawn blast-radius diagram is unblocked. The review-timeline diagram waits with the HTML pages.
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 2b46f779..48e931a0 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -1314,7 +1314,7 @@ declared `exempt` with their reasons. Generated and checked by `npm run map` /
+ |---|---|---|---|
+ | G-012 | The README shall state what the project is and is for, how to install it, how to run it and how to test it. | implemented | `packages/nana-pack/tests/readme-check.test.mjs::every README this repo ships holds its claims` |
+ | G-021 | Every command, script name, path, flag and file the README names shall exist and run as written. | untested | split from G-012 2026-10-04 (EARS form batch 0): no test pins this clause |
+-| G-022 | A README claim the project no longer honours shall fail the suite. | implemented | `packages/nana-pack/tests/readme-check.test.mjs::every README this repo ships holds its claims`, `packages/nana-pack/tests/readme-check.test.mjs::breaking an inline command in README.md fails the check` — split from G-012 2026-10-04; flipped 2026-10-09 (seat, plan 6.7, sol's L8-06 corrected fix): the second check went red under both code mutations in the template checker — skipping the package-script judge and forcing the CLI's exit to 0 |
++| G-022 | A README claim the project no longer honours shall fail the suite. | untested | split from G-012 2026-10-04 (EARS form batch 0). 2026-10-09 (seat, plan 6.7): only stale inline package-script claims are pinned — `readme-check.test.mjs`'s inline-command check went red under two code mutations in the template checker — while stale paths, flags and files have no failing check, so the row stays untested (sol, wave-0 review) |
+ | R-655 | The README checker configuration shall declare each install-produced path it checks as external with its reason. | implemented | `packages/nana-pack/tests/readme-check.test.mjs::install-produced README paths are declared external with reasons` |
+ | R-656 | The README checker CLI shall reject unknown or multiple mode arguments with usage and exit status 2. | implemented | `packages/nana-pack/tests/readme-check.test.mjs::CLI rejects unknown and multiple modes with usage` |
+ | R-657 | The requirements skill shall give runnable map commands for pnpm, npm and Python without passing a literal separator to pnpm. | implemented | `packages/nana-pack/tests/readme-check.test.mjs::requirements skill documents runner-specific map commands` |
+diff --git a/docs/hardening-plan-2026-10-06.md b/docs/hardening-plan-2026-10-06.md
+index bcb854b0..c04f3b98 100644
+--- a/docs/hardening-plan-2026-10-06.md
++++ b/docs/hardening-plan-2026-10-06.md
+@@ -55,9 +55,9 @@
+ 
+ ## Seat rulings during tranche 6 (2026-10-09)
+ 
+-- **6.7 deferred to Jake's 6b method ruling.** No tranche-6 tool prints a coverage, judged or covered count. When the state is built, it binds each judged row to its current Requirement text (two rows were rewritten after judgement within five days). One row missing its closing pipe was invisible to the TypeScript rail and was fixed; the class is declared in Open question 9. G-022 flipped to implemented after both code mutations turned its cited check red.
+-- **6.6 is a seat measurement, not a lane.** Baseline 2026-10-09: zero eligible compactions, writes or pickups since the role marker went live. The user-scope compaction-summary store and `nana-handoff.ts` are frozen until Jake rules; the replay re-runs on 2026-10-23.
+-- **6.4: the trial stopped.** The twentieth checked report fell on 2026-10-09, before the 2026-10-18 backstop; the seat runs the after-measure and sends the verdict note. Nothing in the writing rule, checker or extractor changes before the verdict.
++- **6.7 deferred to Jake's 6b method ruling.** No tranche-6 tool prints a coverage, judged or covered count. When the state is built, it binds each judged row to its current Requirement text (two rows were rewritten after judgement within five days). One row missing its closing pipe was invisible to the TypeScript rail and was fixed; the class is declared in Open question 9. G-022 stays untested: its check pins only stale inline package-script claims (stale paths, flags and files are unpinned).
++- **6.6 is a seat measurement, not a lane.** Baseline 2026-10-09: zero summaries written or picked up since the role marker went live (which sessions were eligible is not measurable exactly). The user-scope compaction-summary store and `nana-handoff.ts` are frozen until Jake rules; the replay re-runs on 2026-10-23.
++- **6.4: the 2026-10-18 backstop binds.** A temporal proxy (a checker call earlier in the same turn) counts 20–23 candidate checked reports, but it cannot show each checked the report that followed, so it does not establish the twentieth-report stop. Nothing in the writing rule, checker or extractor changes before the verdict.
+ - **IDs:** R-239–R-241, R-601, R-648, R-649, R-689 and R-699 re-declared (R-241 reserved for a randomized arm, consumed only if the one-arm bound cannot decide); R-285–R-299 stay the reserve.
+ 
+ ## How this was produced
+@@ -169,9 +169,9 @@ Each is self-contained; the seat can start everything in Tranche 1 without them.
+ | 6.1 | Knowledge: log eligible-query outcomes and failures (R-893 skips stay unlogged); `NANA_KNOWLEDGE_HOME` in every real-process e2e and probe; remove redundant nested roots so the-hive's docs are indexed; the D6 filter; the controlled comparison | L7-08, L7-06, L7-01, L1-10 | S | A corrupt index shows in `pull.log`; the-hive's 162 missing docs are indexed |
+ | 6.2 | Test honesty: undeclared whole-file SKIPs fail; the seven pack tests that find pi through `npm root -g` honour `DESK_PI_ROOT` first (desk and bench keep their separate resolver contracts); one zero-model real-RPC contract test through the desk resolver; one test-root module for runner, rail and map | L8-02, L8-05, L6-08 | M | Removing pi from PATH turns the suite red, not quietly SKIP |
+ | 6.3 | `map:impact --rows`: candidate rows for a file, labelled as an over-approximation | L8-04 | S | — |
+-| 6.4 | Writing trial: all four clauses landed in t2-trial (c439c1d); the twentieth checked report fell on 2026-10-09, so the trial stopped — the seat runs the after-measure and sends the verdict note | G1a-01, G1a-04, G1a-07, G1a-09, G1a-10, G1a-11, G1a-06, G1a-08 | S | The verdict is recomputable from committed files |
++| 6.4 | Writing trial: all four clauses landed in t2-trial (c439c1d); a temporal proxy counts 20–23 candidate checked reports by 2026-10-09, unverified as distinct checked reports, so the 2026-10-18 backstop binds | G1a-01, G1a-04, G1a-07, G1a-09, G1a-10, G1a-11, G1a-06, G1a-08 | S | The verdict is recomputable from committed files |
+ | 6.5 | Desk usage events (D4) | L6-12 | S | — |
+-| 6.6 | Compaction-summary store: measure interactive compactions and later use before any retirement — seat measurement; baseline 2026-10-09: 10 compactions, 0 eligible, 0 writes, 0 pickups, 26 eligible starts (`docs/reviews/compaction-summary-2026-10-09/`) | L7-09, G1c-03 | S | — |
++| 6.6 | Compaction-summary store: measure interactive compactions and later use before any retirement — seat measurement; baseline 2026-10-09: 10 compactions, 0 summaries written, 0 picked up; eligibility is not measurable exactly from the journal (`docs/reviews/compaction-summary-2026-10-09/`) | L7-09, G1c-03 | S | — |
+ | 6.7 | A machine-readable clause-coverage state before any coverage number | L8-06 | M | — |
+ 
+ **Parked with the desk freeze (D4):** L6-02 (Settings cannot save the objective block), L6-03, L6-04, L6-05, L6-06, L6-09, L6-10, L6-11, L6-13 — recorded as Known limits; picked up only if D4 rules retain. The desk's surface matrix (L6-07) lands with 2.4 regardless.
+diff --git a/docs/reviews/compaction-summary-2026-10-09/README.md b/docs/reviews/compaction-summary-2026-10-09/README.md
+new file mode 100644
+index 00000000..a49ed88c
+--- /dev/null
++++ b/docs/reviews/compaction-summary-2026-10-09/README.md
+@@ -0,0 +1,11 @@
++# Compaction-summary store — exposure baseline (plan 6.6, 2026-10-09)
++
++`replay.mjs` reads the pi journal (`~/.pi/agent/nana-journal.jsonl`) read-only over a half-open window and prints JSON; `baseline.json` is its output for `[2026-09-28T19:00:38Z, 2026-10-09T10:00:00Z)`, the window starting when the role marker went live.
++
++What the baseline establishes exactly (counted journal events, no joins): 10 compactions, 0 `handoff_written`, 0 `handoff_pickup`, 0 stale pointers. The store wrote and served nothing in the window.
++
++What it does NOT establish: which sessions were *eligible* (could write or pick up). Eligibility joins a role-skip marker to a lifecycle event by working folder and a 5-second window; concurrent sessions in one folder can be mis-joined, so the eligible counts in the JSON are a heuristic, not a measurement. An exact eligibility count needs a shared session identifier in both journal records.
++
++`storeEntries` and `storeMtime` come from the store directory at run time, so the JSON is a point-in-time record; re-running later need not reproduce those two fields.
++
++Re-run on 2026-10-23: `node docs/reviews/compaction-summary-2026-10-09/replay.mjs ~/.pi/agent/nana-journal.jsonl 2026-09-28T19:00:38Z 2026-10-23T00:00:00Z`.
+diff --git a/docs/reviews/compaction-summary-2026-10-09/baseline.json b/docs/reviews/compaction-summary-2026-10-09/baseline.json
+index 4a609ba8..ce317c6a 100644
+--- a/docs/reviews/compaction-summary-2026-10-09/baseline.json
++++ b/docs/reviews/compaction-summary-2026-10-09/baseline.json
+@@ -1,5 +1,5 @@
+ {
+-  "since": "2026-09-28T19:00:00Z",
++  "since": "2026-09-28T19:00:38Z",
+   "until": "2026-10-09T10:00:00Z",
+   "compactions": 10,
+   "eligibleCompactions": [],
+@@ -7,7 +7,7 @@
+   "handoff_write_failed": 0,
+   "handoff_pickup": 0,
+   "handoff_stale_pointer": 0,
+-  "sessionStarts": 545,
++  "sessionStarts": 543,
+   "eligibleStarts": 26,
+   "eligibleStartsOver10Min": [
+     {
+diff --git a/docs/reviews/writing-trial-2026-10-04/after.md b/docs/reviews/writing-trial-2026-10-04/after.md
+index f71b89ba..7cfb1a79 100644
+--- a/docs/reviews/writing-trial-2026-10-04/after.md
++++ b/docs/reviews/writing-trial-2026-10-04/after.md
+@@ -29,10 +29,10 @@ Recompute with `node docs/reviews/writing-trial-2026-10-04/extract.mjs --from 20
+ 
+ ## Stop trigger (recorded 2026-10-09)
+ 
+-The trial stops on the first of 2026-10-18, the twentieth report checked, or a second lost-detail complaint. The seat counted checked reports with `stop-count.mjs` in this folder (read-only): a report-sized (80+ words) main-thread assistant message in a rule-treated seat session counts once when a main-thread `nana-writing.mjs --report` call ran earlier in the same turn; checker calls that name `HANDOFF.md` are excluded because they check the frontier file, not a report.
++The trial stops on the first of 2026-10-18, the twentieth report checked, or a second lost-detail complaint. `stop-count.mjs` in this folder (read-only) is a temporal PROXY: it counts a report-sized (80+ words) main-thread assistant message in a rule-treated seat session once when a main-thread `nana-writing.mjs --report` call ran earlier in the same turn, excluding calls that name `HANDOFF.md`. It does not match the checker's input to the following report, so it cannot show that a candidate was actually checked.
+ 
+-| Since | Checked reports | Twentieth report |
+-|---|---:|---|
+-| 2026-10-04 | 20 | 2026-10-09T09:25:13Z |
++| Since | Candidate checked reports (proxy) | Without the HANDOFF exclusion |
++|---|---:|---:|
++| 2026-10-04 to 2026-10-09T09:25Z | 20 | 23 |
+ 
+-Without the `HANDOFF.md` exclusion the count is 23 and the twentieth falls on 2026-10-08. Either way the twentieth-report condition fired before 2026-10-18, so the trial has stopped; the after-measure and the verdict note follow. Recompute: `node docs/reviews/writing-trial-2026-10-04/stop-count.mjs ~/.claude/projects 2026-10-04T00:00:00Z`.
++Because the proxy cannot establish the twentieth checked report, the 2026-10-18 backstop binds (sol, wave-0 review). Recompute: `node docs/reviews/writing-trial-2026-10-04/stop-count.mjs ~/.claude/projects 2026-10-04T00:00:00Z`.
+diff --git a/docs/reviews/writing-trial-2026-10-04/stop-count.mjs b/docs/reviews/writing-trial-2026-10-04/stop-count.mjs
+index ef9bc307..ab35012a 100644
+--- a/docs/reviews/writing-trial-2026-10-04/stop-count.mjs
++++ b/docs/reviews/writing-trial-2026-10-04/stop-count.mjs
+@@ -1,4 +1,5 @@
+-// Read-only stop-trigger count for the writing trial (plan 6.4, step 1).
++// Read-only stop-trigger PROXY for the writing trial (plan 6.4, step 1): a temporal proxy, not a
++// verification that the checker's input was the report that followed.
+ // A report counts as CHECKED when, in the same turn (after the previous real user prompt), a
+ // main-thread Bash call ran `nana-writing.mjs --report` before a report-sized (>= 80 words)
+ // main-thread assistant message in a session where the canonical rule had attached.
+diff --git a/packages/nana-pack/tests/readme-check.test.mjs b/packages/nana-pack/tests/readme-check.test.mjs
+index 3fbd159c..7ba5f638 100644
+--- a/packages/nana-pack/tests/readme-check.test.mjs
++++ b/packages/nana-pack/tests/readme-check.test.mjs
+@@ -32,7 +32,7 @@ const check = (n, ok, why = "") => {
+ const { claims, problems, line } = checkProject();
+ console.log(line);
+ 
+-// req: G-012 G-022
++// req: G-012
+ check("every README this repo ships holds its claims", problems.length === 0, `\n  ${problems.join("\n  ")}`);
+ check("the READMEs make checkable claims at all", claims.length > 100, `${claims.length} claims`);
+ 
+@@ -100,7 +100,7 @@ try {
+ 	});
+ 	const log = `${broken.stdout ?? ""}${broken.stderr ?? ""}`;
+ 	const want = `README.md:${i + 1}: 'npm nope' is not a script in package.json`;
+-	// req: G-012 G-022
++	// req: G-012
+ 	check("breaking an inline command in README.md fails the check", broken.status === 1 && log.includes(want), log.slice(-500));
+ } finally {
+ 	fs.rmSync(scratch, { recursive: true, force: true });

@@ -1,0 +1,468 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index d451a6d1..37098540 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -1315,7 +1315,7 @@ Reads: A-022 · packages/nana-pack/bin/nana-land.mjs, packages/nana-pack/lib/lan
+ | R-3720 | WHEN CI has no run for a tip, nana-land shall diagnose its origin-matched remote PR state without polling or gh writes, while nana-ci-wait checks that state before waiting, refusing missing, non-generated conflicting, stale or ambiguous heads and bounded UNKNOWN mergeability. | implemented | `packages/nana-pack/tests/ci-wait.test.mjs::M1: origin-matched remote PR readiness diagnoses absent CI without gating existing runs` |
+ | R-3721 | WHEN complete attempt-matched jobs show a capacity cancellation, nana-ci-wait shall request failed-job reruns at most twice per workflow, wait for attempt advancement before another request, and report three cancelled attempts as red. | implemented | `packages/nana-pack/tests/ci-wait.test.mjs::M2: capacity retries wait for attempt advancement and stop after two writes per workflow` |
+ | R-3722 | IF a run has blocking failures, timeouts or incomplete job evidence, THEN nana-ci-wait shall refuse without rerunning, allowing skipped and neutral jobs and only the tip workflow's advisory Linux suite failure alongside cancellation. | implemented | `packages/nana-pack/tests/ci-wait.test.mjs::M3: real PR job lists distinguish advisory Linux failure from blocking failures and partial data` |
+-| R-3723 | WHILE waiting for CI, nana-ci-wait shall bound all gh calls and sleeps by one monotonic deadline including readiness, jobs and reruns, reporting unfinished or absent runs when CI did not finish and naming API failures. | implemented | `packages/nana-pack/tests/ci-wait.test.mjs::M4: one deadline bounds readiness jobs reruns pending absent runs and API failures` |
++| R-3723 | WHILE waiting for CI, nana-ci-wait and nana-main-ci --wait shall bound gh calls and sleeps by their existing monotonic deadline including readiness, jobs and reruns, retry network or timeout failures as not yet known, and report unfinished or absent runs with the last gh error if the budget ends, retaining immediate refusal for other API failures. | implemented | `packages/nana-pack/tests/ci-wait.test.mjs::M4: one deadline bounds readiness jobs reruns pending absent runs and API failures`; `packages/nana-pack/tests/ci-wait.test.mjs::network replay: lane and main waiters poll through gh failures within the original budget` |
+ | R-3724 | WHEN all newest workflow runs pass, nana-ci-wait shall print judgeRuns success lines and each rerun line and exit zero, while nana-land preserves push-only success and no-CI skips. | implemented | `packages/nana-pack/tests/ci-wait.test.mjs::M5: waiter and Node-fake CLI print judgeRuns success lines and rerun notes`; `packages/nana-pack/tests/ci-wait.test.mjs::M1: origin-matched remote PR readiness diagnoses absent CI without gating existing runs` |
+ | R-3725 | The CI waiter shall seal two reruns, three readiness reads separated by 1000 ms, a 10000 ms poll interval, a 7200000 ms deadline, PR fields, attempt-job API path and the tip workflow advisory-failure rule in land-config with provenance. | untested | Coverage removed; behavior stays. |
+ | R-3490 | WHEN the locked full suite runs on the reference Windows laptop, each land test file shall finish within 180 seconds. | implemented | `packages/nana-pack/tests/land.test.mjs::merge preflight refuses a non-main checkout`, `packages/nana-pack/tests/land-merge.test.mjs::successful land updates main checkout files and leaves tracked state clean`, `packages/nana-pack/tests/land-ci-read.test.mjs::R-2586: a tip whose newest CI run of a workflow concluded other than success is refused before the suite`, `packages/nana-pack/tests/land-ci-edge.test.mjs::R-2589: a CI read that cannot complete refuses before the suite and names the cause` |
+@@ -3163,7 +3163,7 @@ Reads: A-009 · packages/nana-pack/lib/suite-records.mjs
+ | R-3180 | IF selection is uncertain or a changed path is not a document, THEN the selector shall choose the full suite. | planned | Parked: selection dropped; see `docs/reviews/selective-ci-2026-10-30/measure.mjs` and that folder's `measure-*.txt` measurements. |
+ | R-3181 | WHEN given a file list, the runner shall run exactly its collected listed files or fail naming an uncollected path. | planned | Parked: selection dropped; see `docs/reviews/selective-ci-2026-10-30/measure.mjs` and that folder's `measure-*.txt` measurements. |
+ | R-3182 | The workflow shall fail safe to a full suite when document selection is unavailable. | planned | Parked: selection dropped; see `docs/reviews/selective-ci-2026-10-30/measure.mjs` and that folder's `measure-*.txt` measurements. |
+-| R-3183 | The seat-side nana-main-ci command shall report the newest main push ci run's failed files per leg, missing records and failed jobs despite a green run, refuse unfinished or cancelled newest runs without posting, and never post for a cancelled run, posting one identity-scanned Seat:-prefixed next issue only on request outside launcher roles and without duplicating an open title. | implemented | `packages/nana-pack/tests/main-ci.test.mjs::R-3183: main push reds include required and advisory legs with scanned deduplicated seat-only posting` |
++| R-3183 | The seat-side nana-main-ci command shall report the newest main push ci run's failed files per leg, missing records and failed jobs despite a green run, refuse unfinished or cancelled newest runs without posting, report a successful run with network-unreadable evidence but no known job or record failure as unreadable with a GitHub retry reason rather than red or a post suggestion while land still refuses, and never post for a cancelled run, posting one identity-scanned Seat:-prefixed next issue only on request outside launcher roles and without duplicating an open title. | implemented | `packages/nana-pack/tests/main-ci.test.mjs::R-3183: main push reds include required and advisory legs with scanned deduplicated seat-only posting`; `packages/nana-pack/tests/main-ci.test.mjs::network replay: main evidence stays unreadable and land refuses until GitHub answers` |
+ | R-3184 | The frontier block shall name the sealed main-check command beside issue watch, including its omitted path, only for a seat with an issues pointer and ci.yml, without extra processes or network calls, with a seat rule requiring it at session start and after each land's main run finishes, with --post on red. | implemented | `packages/nana-pack/tests/frontier-summary.test.mjs::R-3184: the bounded and omitted seat blocks name main CI beside issue watch only with its workflow and the rule requires both runs` |
+ | R-3185 | — | retired | Removed 2026-11-07: lane classification retired. (was 371fee63) |
+ | R-3186 | The selector shall define its document exclusions, patterns and pinned documents once, applying exclusions first. | planned | Parked: selection dropped; see `docs/reviews/selective-ci-2026-10-30/measure.mjs` and that folder's `measure-*.txt` measurements. |
+diff --git a/packages/nana-pack/README.md b/packages/nana-pack/README.md
+index 73f3c1f3..f59dd077 100644
+--- a/packages/nana-pack/README.md
++++ b/packages/nana-pack/README.md
+@@ -659,7 +659,15 @@ node "$HOME/nana-pi/packages/nana-pack/bin/nana-main-ci.mjs" --cwd "<project roo
+ 
+ The command reads only main's push runs of `ci`, choosing the newest run, never an older green run.
+ Without `--wait`, unfinished or cancelled newest runs return 1 and post nothing.
++If gh cannot read main evidence because of a network error or timeout, the report says
++`unreadable: GitHub did not answer; retry`, not red, and prints no post suggestion.
++The land still refuses with that retry reason. A known failed job, non-success run conclusion
++or failing record remains red, even if another read failed.
+ `--wait` selects `--sha` or the local main tip and waits for every main push workflow at that commit under the lane waiter's two-hour deadline. It reruns failed jobs once at that same commit, using GitHub's `run_attempt` so a restarted wait never retries attempt 2 again, and then prints the ordinary main report. A restarted wait recovers failed job logs from every earlier attempt so a passing retry still records its flakes. A concluded workflow no longer waits for queued or waiting jobs; an unconcluded workflow remains pending. A passing retry prints `green after rerun`, keeps main green and lands open; a repeated red exits 1 and blocks lands. Each recovered file prints `flake: <file>` and is retained in the clone's CI records; when no failing file was found, the entry is `job: <name>`. An unreadable log prints `log unavailable` and contributes no files. Two distinct flake records for a file print `needs fix lane: <file>`. Job-log `FAIL` lines provide failing paths even without a suite artifact.
++Both CI waiters treat gh network errors and timeouts as not yet known and keep polling within
++their existing deadline, including readiness and evidence reads. Deadline expiry names the last
++gh error; authentication and other non-network failures still refuse immediately. A lost rerun
++response is observed by polling for attempt advancement, not by repeating the write.
+ It reads finished run records even when green and reports failed files, missing records and failed jobs.
+ Required legs include the macOS suite, Windows shards and both platforms' ceiling and floor install checks.
+ Historical single-job Windows runs remain readable. The report also names advisory Linux and release failures.
+diff --git a/packages/nana-pack/lib/ci-records.mjs b/packages/nana-pack/lib/ci-records.mjs
+index 63093c38..8a3e94ca 100644
+--- a/packages/nana-pack/lib/ci-records.mjs
++++ b/packages/nana-pack/lib/ci-records.mjs
+@@ -2,7 +2,7 @@
+  * @module packages/nana-pack/lib/ci-records.mjs
+  * @purpose Read CI suite-record artifacts for one revision without changing repository state.
+  * @inputs A revision, repository root, injected git and gh runners, filesystem, temporary root, clock-independent GitHub responses, and output sink.
+- * @outputs A process code, record count, parsed records, and bounded CI totals, slowest-file, missing-input, cleanup, and closing lines.
++ * @outputs A process code, record count, parsed records, classified gh failures, and bounded CI totals, slowest-file, missing-input, cleanup, and closing lines.
+  * @effects disk (temporary artifact downloads), process (git and injected gh calls), network (through the injected gh runner).
+  * @errors Every unavailable revision, origin, gh response, run listing, artifact, record, leg, or cleanup becomes a named line; no readable record returns code 1.
+  */
+@@ -99,7 +99,7 @@ export function readCiRecords(argv = [], {
+ 	if (typeof runGh !== "function") { line("gh runner is unavailable"); return { code: 1, records: 0, parsed: [] }; }
+ 	const base = `repos/${repository.owner}/${repository.repo}`;
+ 	const runsResult = ghJson(runGh, cwd, ["api", "--hostname", CI_HOST, `${base}/actions/runs?head_sha=${sha}&per_page=${GH_PAGE_SIZE}`], "workflow_runs");
+-	if (!runsResult.ok) { line(runsResult.reason); return { code: 1, records: 0, parsed: [] }; }
++	if (!runsResult.ok) { line(runsResult.reason); return { code: 1, records: 0, parsed: [], ghFailures: [runsResult] }; }
+ 	const runs = runsResult.values.filter((run) => run?.path === CI_WORKFLOW_RUN_PATH && !duplicateCiRun(run, repository) && (runId === undefined || String(run.id) === String(runId))).sort((left, right) => idCompare(left.id, right.id));
+ 	if (!runs.length) { line(`no CI run for ${sha.slice(0, TIP_DIGITS)}`); return { code: 1, records: 0, parsed: [] }; }
+ 
+@@ -108,14 +108,15 @@ export function readCiRecords(argv = [], {
+ 	const jobs = [];
+ 	const missingLegs = new Set();
+ 	const problems = [];
++	const ghFailures = [];
+ 	try {
+ 		fsApi.mkdirSync(tempRoot, { recursive: true });
+ 		downloadRoot = fsApi.mkdtempSync(path.join(tempRoot, "nana-ci-records-"));
+ 		for (const run of runs) {
+ 			const artifactsResult = ghJson(runGh, cwd, ["api", "--hostname", CI_HOST, `${base}/actions/runs/${run.id}/artifacts?per_page=${GH_PAGE_SIZE}`], "artifacts");
+-			if (!artifactsResult.ok) { problems.push(`run ${run.id}: artifact listing failed: ${artifactsResult.reason.replace(/^gh failed \([^)]*\):?\s*/, "")}`); continue; }
++			if (!artifactsResult.ok) { ghFailures.push(artifactsResult); problems.push(`run ${run.id}: artifact listing failed: ${artifactsResult.reason.replace(/^gh failed \([^)]*\):?\s*/, "")}`); continue; }
+ 			const jobsResult = ghJson(runGh, cwd, ["api", "--hostname", CI_HOST, `${base}/actions/runs/${run.id}/jobs?filter=latest&per_page=${GH_PAGE_SIZE}`], "jobs");
+-			if (!jobsResult.ok) problems.push(`run ${run.id}: job listing failed: ${jobsResult.reason.replace(/^gh failed \([^)]*\):?\s*/, "")}`);
++			if (!jobsResult.ok) { ghFailures.push(jobsResult); problems.push(`run ${run.id}: job listing failed: ${jobsResult.reason.replace(/^gh failed \([^)]*\):?\s*/, "")}`); }
+ 			else jobs.push(...jobsResult.values.map((job) => ({ run, job, leg: legOfJob(job) })));
+ 			const artifacts = artifactsResult.values
+ 				.map((value) => ({ value, identity: artifactIdentity(value?.name) }))
+@@ -124,6 +125,7 @@ export function readCiRecords(argv = [], {
+ 				const folder = path.join(downloadRoot, `${run.id}-${artifact.id}`);
+ 				const downloaded = ghResult(runGh, cwd, ["run", "download", String(run.id), "--repo", `${CI_HOST}/${repository.owner}/${repository.repo}`, "--name", artifact.name, "--dir", folder]);
+ 				if (!downloaded.ok) {
++					ghFailures.push(downloaded);
+ 					missingLegs.add(identity.leg);
+ 					problems.push(`artifact ${artifact.name} from run ${run.id}: download failed: ${downloaded.reason.replace(/^gh failed \([^)]*\):?\s*/, "")}`);
+ 					continue;
+@@ -165,7 +167,7 @@ export function readCiRecords(argv = [], {
+ 	printed.sort((left, right) => idCompare(left.run.id, right.run.id) || left.leg.localeCompare(right.leg) || left.attempt - right.attempt);
+ 	for (const item of printed) { writeLine(totalsText(item)); writeLine(slowestText(item)); }
+ 	for (const problem of problems) line(problem);
+-	if (!printed.length) { line(`no readable record for ${sha.slice(0, TIP_DIGITS)}`); return { code: 1, records: 0, parsed: [], jobs, missingLegs: [...missingLegs], problems }; }
++	if (!printed.length) { line(`no readable record for ${sha.slice(0, TIP_DIGITS)}`); return { code: 1, records: 0, parsed: [], jobs, missingLegs: [...missingLegs], problems, ghFailures }; }
+ 	line(`${printed.length} records from ${runs.length} CI runs at ${sha.slice(0, TIP_DIGITS)}; seconds are hosted-runner seconds under each record's job count`);
+-	return { code: 0, records: printed.length, parsed: printed, jobs, missingLegs: [...missingLegs], problems };
++	return { code: 0, records: printed.length, parsed: printed, jobs, missingLegs: [...missingLegs], problems, ghFailures };
+ }
+diff --git a/packages/nana-pack/lib/ci-wait.mjs b/packages/nana-pack/lib/ci-wait.mjs
+index 672152c0..95162f4d 100644
+--- a/packages/nana-pack/lib/ci-wait.mjs
++++ b/packages/nana-pack/lib/ci-wait.mjs
+@@ -4,10 +4,10 @@
+  * @inputs Origin repository, remote head and tip, injected git and gh, monotonic clock, sleep and tip workflow text.
+  * @outputs Readiness, run classifications and bounded waiter verdicts with failure files, supersession, flake, success and rerun lines.
+  * @effects process, network (through injected git and gh), disk (clone CI records); timer waits
+- * @errors Invalid evidence, API failures and expiry return named refusals, never success.
++ * @errors Invalid evidence, non-network API failures and expiry return named refusals; network errors remain unknown until the same deadline.
+  */
+ import { spawnSync } from 'node:child_process';
+-import { ghDefault, ghEnvironment, ghResult } from './gh-runner.mjs';
++import { ghDefault, ghEnvironment, ghNetworkFailure, ghResult } from './gh-runner.mjs';
+ import { githubRepoOf, judgeRuns } from './land-ci.mjs';
+ import { failedJobFiles, mainCi, recordMainFlakes } from './main-ci.mjs';
+ import {
+@@ -22,20 +22,38 @@ const sleepAsync = ms => new Promise(resolve=>setTimeout(resolve,ms));
+ const repoName = r => `${r.owner}/${r.repo}`;
+ const endpoint = (pattern,r) => pattern.replace('<owner>',r.owner).replace('<repo>',r.repo);
+ const targetedEnv = env => ({...ghEnvironment(env),GH_HOST:CI_HOST});
+-const expired = () => new Error('CI did not finish before the wait deadline');
++const expired = last => new Error(`CI did not finish before the wait deadline${last?`; last gh error: ${last.reason}`:''}`);
+ 
+ /** One clock/deadline covers all reads, writes and sleeps, including readiness. */
+-function budget({now=()=>performance.now(),deadline,runGh=ghDefault(),cwd=process.cwd(),env=process.env}={}) {
++function budget({now=()=>performance.now(),deadline,runGh=ghDefault(),cwd=process.cwd(),env=process.env,sleep=sleepAsync}={}) {
+  const end=deadline??now()+CI_WAIT_TIMEOUT_MS;
+  const remaining=()=>Math.floor(end-now());
++ let lastNetwork;
++ const timeout=()=>expired(lastNetwork);
+  const call=args=>{
+-  const left=remaining();if(left<1) throw expired();
++  const left=remaining();if(left<1) throw timeout();
+   const result=ghResult(runGh,cwd,args,{env:targetedEnv(env),timeoutMs:Math.min(CI_READ_TIMEOUT_MS,left)});
+-  if(remaining()<1) throw expired();
+-  if(!result.ok) throw new Error(result.reason);
++  if(ghNetworkFailure(result)) lastNetwork=result;
++  if(remaining()<1) throw timeout();
++  if(!result.ok) throw Object.assign(new Error(result.reason),{ghFailure:result});
+   return result.stdout;
+  };
+- return {call,remaining,deadline:end};
++ // Retry reads only. A lost write response must be observed, never blindly repeated.
++ const retry=async read=>{
++  for(;;) {
++   try {
++    const result=read();
++    if(result?.networkError) throw Object.assign(new Error(result.networkError.reason),{ghFailure:result.networkError});
++    return result;
++   } catch(error) {
++    if(!ghNetworkFailure(error.ghFailure)) throw error;
++    lastNetwork=error.ghFailure;
++    const delay=Math.min(CI_POLL_INTERVAL_MS,remaining());if(delay<1) throw timeout();
++    await sleep(delay);if(remaining()<1) throw timeout();
++   }
++  }
++ };
++ return {call,retry,remaining,timeout,deadline:end};
+ }
+ 
+ /** Read local origin/upstream identity; explicit branch overrides the remote head, never GH_REPO. */
+@@ -73,10 +91,10 @@ export function ciReadiness(options={}) {
+    if(p.mergeable==='MERGEABLE') return {ok:true,pr:p};
+    if(p.mergeable!=='UNKNOWN') throw new Error(`PR #${p.number} has unreadable mergeability`);
+    if(i+1===reads) return {ok:false,unknown:true,message:`PR #${p.number} mergeability is unknown; retry nana-ci-wait after GitHub computes it`};
+-   const ms=Math.min(CI_READY_DELAY_MS,b.remaining());if(ms<1) throw expired();sleep(ms);
++   const ms=Math.min(CI_READY_DELAY_MS,b.remaining());if(ms<1) throw b.timeout();sleep(ms);
+   }
+   throw new Error('readiness has no reads');
+- } catch(error) {return {ok:false,message:error.message};}
++ } catch(error) {return {ok:false,message:error.message,...(ghNetworkFailure(error.ghFailure)?{networkError:error.ghFailure}:{})};}
+ }
+ 
+ /** Success follows the run conclusion; recovery needs complete attempt-matched evidence. */
+@@ -116,18 +134,18 @@ export async function waitForCi(options={}) {
+  const {repository,tip,sleep=sleepAsync,writeLine=()=>{}}=options;
+  const b=budget(options), notes=[], states=new Map();let last=[];
+  const finish=(code,text)=>({code,text:[...notes,text].filter(Boolean).join('\n')+'\n'});
+- const pause=async ms=>{const delay=Math.min(ms,b.remaining());if(delay<1) throw expired();await sleep(delay);if(b.remaining()<1) throw expired();};
++ const pause=async ms=>{const delay=Math.min(ms,b.remaining());if(delay<1) throw b.timeout();await sleep(delay);if(b.remaining()<1) throw b.timeout();};
+  try {
+   // Share the same budget but await readiness pauses rather than blocking the command's event loop.
+   for(let i=0;;i++) {
+-   const ready=ciReadiness({...options,reads:1,budget:b});
++   const ready=await b.retry(()=>ciReadiness({...options,reads:1,budget:b}));
+    if(ready.ok) break;
+    if(!ready.unknown || i+1>=CI_READY_READS) return finish(1,ready.message);
+    await pause(CI_READY_DELAY_MS);
+   }
+   for(;;) {
+    const api=endpoint(CI_RUNS_PATH,repository);
+-   const raw=b.call(['api','--hostname',CI_HOST,`${api}?head_sha=${tip}&per_page=${CI_RUNS_PAGE_SIZE}`]);
++   const raw=await b.retry(()=>b.call(['api','--hostname',CI_HOST,`${api}?head_sha=${tip}&per_page=${CI_RUNS_PAGE_SIZE}`]));
+    const verdict=judgeRuns(raw,tip,repository);
+    if(!verdict.runs) return finish(1,verdict.message);
+    last=verdict.runs;
+@@ -141,7 +159,7 @@ export async function waitForCi(options={}) {
+     if(state.waiting && String(run.id)===state.id && run.run_attempt<=state.attempt) continue;
+     state.waiting=false;
+     if(run.status!==CI_DONE_STATUS||run.conclusion===CI_PASS_CONCLUSION) continue;
+-    const jobs=ciRunJobs(run,{...options,budget:b});
++    const jobs=await b.retry(()=>ciRunJobs(run,{...options,budget:b}));
+     const kind=classifyRun(run,jobs,{workflowText:options.workflowText});
+     if(kind!=='capacity-cancelled') {
+      const lines=[];
+@@ -155,12 +173,12 @@ export async function waitForCi(options={}) {
+     }
+     if(state.count>=CI_CANCEL_RERUNS) return finish(1,`${verdict.message}; capacity-cancelled after ${state.count+1} attempts`);
+     // Re-read the remote PR immediately before any write: an old waiter must not cancel its successor.
+-    const ready=ciReadiness({...options,reads:1,budget:b});
++    const ready=await b.retry(()=>ciReadiness({...options,reads:1,budget:b}));
+     const head=ready.pr?.headRefOid ?? ready.head;
+     if(head && head!==tip) return finish(1,`ci: superseded at ${tip}: branch now at ${head}`);
+     if(!ready.ok && !ready.unknown) return finish(1,ready.message);
+     try {b.call(['run','rerun',String(run.id),'--failed','--repo',`${CI_HOST}/${repoName(repository)}`]);}
+-    catch(error) {return finish(1,`rerun ${run.id} failed: ${error.message}`);}
++    catch(error) {if(!ghNetworkFailure(error.ghFailure)) return finish(1,`rerun ${run.id} failed: ${error.message}`);}
+     state.requested.add(identity);
+     state.count++;state.id=String(run.id);state.attempt=run.run_attempt;state.waiting=true;
+     const note=`ci: rerun ${run.id} after capacity-cancelled attempt ${run.run_attempt} (${state.count}/${CI_CANCEL_RERUNS})`;
+@@ -186,10 +204,10 @@ export async function waitForMainCi(options={}) {
+  const finish=code=>({code,text:lines.join('\n')+'\n'});
+  try {
+   const runGit=(root,args)=>{
+-   const left=b.remaining();if(left<1) throw expired();
++   const left=b.remaining();if(left<1) throw b.timeout();
+    const settings={timeoutMs:Math.min(CI_READ_TIMEOUT_MS,left)};
+    const result=options.runGit?options.runGit(root,args,settings):spawnSync('git',args,{cwd:root,encoding:'utf8',timeout:settings.timeoutMs,maxBuffer:CHILD_OUTPUT_MAX_BYTES});
+-   if(b.remaining()<1) throw expired();
++   if(b.remaining()<1) throw b.timeout();
+    return result;
+   };
+   let sha=options.sha;
+@@ -202,7 +220,7 @@ export async function waitForMainCi(options={}) {
+   // Pin the final report's repo lookup too; ambient GH_REPO must not redirect it.
+   const runGh=(_root,args)=>({status:0,stdout:b.call(args[0]==='repo'&&args[1]==='view'?['repo','view',`${CI_HOST}/${repoName(repository)}`,...args.slice(2)]:args)});
+   for(;;) {
+-   const body=JSON.parse(b.call(['api','--hostname',CI_HOST,`${endpoint(CI_RUNS_PATH,repository)}?head_sha=${sha}&event=push&branch=main&per_page=${CI_RUNS_PAGE_SIZE}`]));
++   const body=JSON.parse(await b.retry(()=>b.call(['api','--hostname',CI_HOST,`${endpoint(CI_RUNS_PATH,repository)}?head_sha=${sha}&event=push&branch=main&per_page=${CI_RUNS_PAGE_SIZE}`])));
+    if(!Array.isArray(body.workflow_runs)||body.workflow_runs.length>=CI_RUNS_PAGE_SIZE) throw new Error('main workflow runs are unreadable or incomplete');
+    const newest=new Map();
+    for(const run of body.workflow_runs.filter(r=>r.head_sha===sha&&r.event==='push'&&r.head_branch==='main')) {
+@@ -217,11 +235,11 @@ export async function waitForMainCi(options={}) {
+     if(state.waiting && run.run_attempt<=state.attempt) {pending=true;continue;}
+     if(run.status!==CI_DONE_STATUS) {pending=true;continue;}
+     state.waiting=false;
+-    const jobs=ciRunJobs(run,{...options,repository,budget:b,latest:true});
++    const jobs=await b.retry(()=>ciRunJobs(run,{...options,repository,budget:b,latest:true}));
+     if(run.run_attempt>1 && !state.failures.size && !state.recovered) {
+      for(let attempt=1;attempt<run.run_attempt;attempt++) {
+       const earlier={...run,run_attempt:attempt};
+-      const prior=ciRunJobs(earlier,{...options,repository,budget:b});
++      const prior=await b.retry(()=>ciRunJobs(earlier,{...options,repository,budget:b}));
+       for(const job of prior.filter(job=>job.run_attempt===attempt&&job.status===CI_DONE_STATUS&&![CI_PASS_CONCLUSION,'skipped','neutral'].includes(job.conclusion))) {
+        state.failures.set(job.name,[...new Set([...(state.failures.get(job.name)??[]),...logFiles(earlier,job,repository)])]);
+       }
+@@ -244,7 +262,8 @@ export async function waitForMainCi(options={}) {
+       state.failures.set(job.name,files);
+       line(`Main CI: ${job.name}: red${files.length?': '+files.join(', '):''}`);
+      }
+-     b.call(['run','rerun',String(run.id),'--failed','--repo',`${CI_HOST}/${repoName(repository)}`]);
++     try {b.call(['run','rerun',String(run.id),'--failed','--repo',`${CI_HOST}/${repoName(repository)}`]);}
++     catch(error) {if(!ghNetworkFailure(error.ghFailure)) throw error;}
+      state.count++;state.attempt=run.run_attempt;state.waiting=true;pending=true;
+      line(`Main CI: rerun ${run.id} at ${sha} (${state.count}/${MAIN_CI_RED_RERUNS})`);
+      continue;
+@@ -260,11 +279,11 @@ export async function waitForMainCi(options={}) {
+     }
+    }
+    if(!pending) {
+-    const report=mainCi({...options,cwd,runGit,runGh,expectedSha:sha,atSha:true,writeLine:line});
++    const report=await b.retry(()=>mainCi({...options,cwd,runGit,runGh,expectedSha:sha,atSha:true,writeLine:line}));
+     return finish(red||report.code!==0||report.red?1:0);
+    }
+-   const delay=Math.min(CI_POLL_INTERVAL_MS,b.remaining());if(delay<1) throw expired();
+-   await sleep(delay);if(b.remaining()<1) throw expired();
++   const delay=Math.min(CI_POLL_INTERVAL_MS,b.remaining());if(delay<1) throw b.timeout();
++   await sleep(delay);if(b.remaining()<1) throw b.timeout();
+   }
+  } catch(error) {
+   line(`Main CI: ${error.message}${error.message.includes('CI did not finish')?': '+(last.map(r=>`${r.name??r.path} run ${r.id} attempt ${r.run_attempt} (${r.status})`).join('; ')||'no run'):''}`);
+diff --git a/packages/nana-pack/lib/gh-runner.mjs b/packages/nana-pack/lib/gh-runner.mjs
+index 5f437af5..fa94a98d 100644
+--- a/packages/nana-pack/lib/gh-runner.mjs
++++ b/packages/nana-pack/lib/gh-runner.mjs
+@@ -78,14 +78,21 @@ export function ghAsyncFromEnvironment(env, options = {}) {
+ }
+ 
+ export const firstLine = (value) => String(value ?? "").split(/\r?\n/).map((line) => line.trim()).find(Boolean) ?? "";
++/** Only transport failures are retryable; auth, malformed data and missing tools are not. */
++export function ghNetworkFailure(result) {
++	return result?.ok === false && (result.kind === "timeout" || (["exit", "spawn"].includes(result.kind) && /TLS handshake|connection (?:reset|refused|timed out)|i\/o timeout|\btimeout\b|\btimed out\b|no such host|temporary failure in name resolution|\bDNS\b|\b(?:ECONNRESET|ECONNREFUSED|ETIMEDOUT|ENETUNREACH|EHOSTUNREACH|ENOTFOUND|EAI_AGAIN)\b/i.test(`${result.errorCode ?? ""} ${result.reason}`)));
++}
++
+ export function ghResult(runGh, cwd, args, options = { env: process.env }) {
+ 	let result;
+ 	try { result = runGh(cwd, args, options); }
+ 	catch (error) { result = { error }; }
++	// Budgeted callers can propagate a classified failure through this runner seam.
++	if (result?.error?.ghFailure) return result.error.ghFailure;
+ 	if (result?.error?.code === "ETIMEDOUT") return { ok: false, kind: "timeout", reason: `gh timed out after ${result.nanaTimeoutMs ?? options?.timeoutMs} ms` };
+ 	if (result?.error) {
+ 		const lead = result.error.code === "ENOENT" ? "cannot start gh" : "gh could not start";
+-		return { ok: false, kind: result.error.code === "ENOENT" ? "missing" : "spawn", reason: `${lead}: ${result.error.message ?? "unknown error"}` };
++		return { ok: false, kind: result.error.code === "ENOENT" ? "missing" : "spawn", errorCode: result.error.code, reason: `${lead}: ${result.error.message ?? "unknown error"}` };
+ 	}
+ 	if (result?.status !== 0) {
+ 		const detail = firstLine(result?.stderr) || firstLine(result?.stdout);
+diff --git a/packages/nana-pack/lib/main-ci.mjs b/packages/nana-pack/lib/main-ci.mjs
+index 11def793..6fbdeffd 100644
+--- a/packages/nana-pack/lib/main-ci.mjs
++++ b/packages/nana-pack/lib/main-ci.mjs
+@@ -2,7 +2,7 @@
+  * @module packages/nana-pack/lib/main-ci.mjs
+  * @purpose Report main push CI failures and retain per-file flake evidence, optionally posting one scanned seat issue.
+  * @inputs Repository cwd, environment, injected gh and optional git runners, job logs, scanner, temporary root, expected main SHA and advisory-Linux land mode.
+- * @outputs A verdict, evidenceReadable flag for completed runs, per-leg failed paths and jobs, unfinished-run notice and exact posting command.
++ * @outputs A verdict, evidenceReadable flag for completed runs, per-leg failed paths and jobs, network-unreadable retry status, unfinished-run notice and exact posting command.
+  * @effects disk (temporary CI downloads and clone CI flake records), process (local gh and identity scan), network (gh).
+  * @errors Unreadable CI, scan failures, launcher posting and gh failures return code 1 with a named line.
+  */
+@@ -13,7 +13,7 @@ import path from "node:path";
+ import { readCiRecords } from "./ci-records.mjs";
+ import { ciSuiteLegs, requiredCiJobs, toolkitCi } from "./land-ci.mjs";
+ import { finalFiles, readSuiteRecords, storeSuiteRecord } from "./suite-records.mjs";
+-import { ghDefault, ghResult } from "./gh-runner.mjs";
++import { ghDefault, ghNetworkFailure, ghResult } from "./gh-runner.mjs";
+ import { CI_HOST, CI_READ_TIMEOUT_MS, CI_DONE_STATUS, CI_PASS_CONCLUSION, CI_ADVISORY_JOB, MAIN_REF, TIP_DIGITS, MAIN_CI_FLAKE_FIX_COUNT } from "./land-config.mjs";
+ import { GH_PAGE_SIZE, CI_WORKFLOW_RUN_PATH, GH_OUTPUT_MAX_BYTES, CI_STORE_SUBPATH, CI_RECORDS_KEEP, RECORD_SCHEMA } from "./suite-records-config.mjs";
+ import { MAIN_CI_COMMAND_PREFIX, WATCH_COMMAND_PREFIX, WATCH_SEAT_MARKER, LAUNCHER_ROLES } from "./frontier-summary-config.mjs";
+@@ -60,16 +60,20 @@ export function recordMainFlakes(run, failures, { cwd, runGit, writeLine }) {
+ 
+ export function mainCi({ cwd = process.cwd(), post = false, env = process.env, runGh = ghDefault({ timeoutMs: CI_READ_TIMEOUT_MS }), runGit, scanText = defaultScan, tempRoot, expectedSha, atSha = false, advisoryLinux = false, writeLine = console.log } = {}) {
+ 	const line = (text) => writeLine(`Main CI: ${text}`);
++	const unreadable = (networkError, run) => {
++		line(`${run ? `run ${run.id} ${run.head_sha.slice(0, TIP_DIGITS)} ` : ""}unreadable: GitHub did not answer; retry (${networkError.reason})`);
++		return { code: 1, evidenceReadable: false, networkError, ...(run ? { run } : {}) };
++	};
+ 	if (post && LAUNCHER_ROLES.includes(env.NANA_ROLE)) { line("posting refused under launcher role"); return { code: 1 }; }
+ 	try {
+ 		const repoResult = ghResult(runGh, cwd, ["repo", "view", "--json", "nameWithOwner"], { env });
+-		if (!repoResult.ok) throw new Error(repoResult.reason);
++		if (!repoResult.ok) { if (ghNetworkFailure(repoResult)) return unreadable(repoResult); throw new Error(repoResult.reason); }
+ 		const repository = JSON.parse(repoResult.stdout).nameWithOwner;
+ 		if (typeof repository !== "string" || !/^[\w.-]+\/[\w.-]+$/.test(repository)) throw new Error("unreadable repository");
+ 		const branch = MAIN_REF.replace("refs/heads/", "");
+ 		const endpoint = `repos/${repository}/actions/workflows/${CI_WORKFLOW_RUN_PATH.split("/").at(-1)}/runs?branch=${branch}&event=push&per_page=${GH_PAGE_SIZE}${atSha ? `&head_sha=${expectedSha}` : ''}`;
+ 		const result = ghResult(runGh, cwd, ["api", "--hostname", CI_HOST, endpoint], { env });
+-		if (!result.ok) throw new Error(result.reason);
++		if (!result.ok) { if (ghNetworkFailure(result)) return unreadable(result); throw new Error(result.reason); }
+ 		const runs = JSON.parse(result.stdout).workflow_runs;
+ 		if (!Array.isArray(runs)) throw new Error("unreadable workflow runs");
+ 		const pushes = runs.filter((run) => run.event === "push" && run.head_branch === branch && run.path === CI_WORKFLOW_RUN_PATH).sort((a, b) => Number(b.id) - Number(a.id) || Number(b.run_attempt) - Number(a.run_attempt));
+@@ -84,6 +88,10 @@ export function mainCi({ cwd = process.cwd(), post = false, env = process.env, r
+ 		const failures = toolkit ? requiredCiJobs((records.jobs ?? []).map(({ job }) => job), { main: true }).problems : [];
+ 		// Land and main use the same per-shard latest-execution and completeness decision.
+ 		const selected = ciSuiteLegs(records);
++		const networkError = records.ghFailures?.filter(ghNetworkFailure).at(-1);
++		const failedJob = records.jobs?.some(({ job }) => job.status === CI_DONE_STATUS && ![CI_PASS_CONCLUSION, "skipped", "neutral"].includes(job.conclusion));
++		const failedRecord = selected.records.some(({ record }) => record.exitCode !== 0 || record.unnamedFailures?.length || finalFiles(record).some(file => file.label === "FAIL"));
++		if (networkError && run.conclusion === CI_PASS_CONCLUSION && !failedJob && !failedRecord) return unreadable(networkError, run);
+ 		if (!selected.ok) failures.push(selected.reason);
+ 		for (const { leg, record } of selected.records) {
+ 			const files = finalFiles(record).filter((file) => file.label === "FAIL").map((file) => file.path);
+diff --git a/packages/nana-pack/tests/ci-wait.test.mjs b/packages/nana-pack/tests/ci-wait.test.mjs
+index c3771631..6d89bf26 100644
+--- a/packages/nana-pack/tests/ci-wait.test.mjs
++++ b/packages/nana-pack/tests/ci-wait.test.mjs
+@@ -297,3 +297,33 @@ await check('M13: a concluded main run does not wait for its queued release job'
+  const pending=await waitForMainCi({...active.options,deadline:17});
+  assert.match(pending.text,/CI did not finish/);assert.equal(active.time(),17);
+ });
++
++// req: R-3723
++await check('network replay: lane and main waiters poll through gh failures within the original budget',async()=>{
++ const {waitForCi,waitForMainCi}=await api();
++ const failures=[
++  ...['\n','\r\n',' \t\r\n',''].map(suffix=>({status:1,stderr:`net/http: TLS handshake timeout${suffix}`})),
++  {error:Object.assign(new Error('timeout'),{code:'ETIMEDOUT'}),nanaTimeoutMs:C.CI_READ_TIMEOUT_MS},
++  ...['connection reset by peer','i/o timeout','lookup api.github.com: no such host','dial tcp: connection refused'].map(stderr=>({status:1,stderr})),
++ ];
++ for(const failure of failures) for(const main of [false,true]) {
++  const f=main?mainWaitFake({fail:false}):fake(), original=f.options.runGh;
++  let left=4;
++  f.options.runGh=(...args)=>left-->0?failure:original(...args);
++  const out=await (main?waitForMainCi:waitForCi)(f.options);
++  assert.equal(out.code,0,out.text);assert(f.time()>=4*C.CI_POLL_INTERVAL_MS);assert(f.time()<C.CI_WAIT_TIMEOUT_MS);
++  assert(!f.calls.some(c=>(c.args??c)[1]==='rerun'));
++ }
++ for(const phase of ['/jobs?','/artifacts?','download']) {
++  const f=mainWaitFake({fail:false}), original=f.options.runGh;let left=2;
++  f.options.runGh=(root,args,opts)=>args.some(a=>a.includes(phase))&&(phase!=='download'||args.includes('suite-record-macos-latest-1'))&&left-->0?failures[0]:original(root,args,opts);
++  const out=await waitForMainCi(f.options);assert.equal(out.code,0,out.text);assert.equal(left<1,true);assert(f.time()>=2*C.CI_POLL_INTERVAL_MS);
++ }
++ for(const main of [false,true]) {
++  const f=main?mainWaitFake({fail:false}):fake();let calls=0;
++  f.options.runGh=()=>({status:1,stderr:++calls===1?'connection reset by peer':'net/http: TLS handshake timeout'});
++  const out=await (main?waitForMainCi:waitForCi)({...f.options,deadline:2*C.CI_POLL_INTERVAL_MS+7});
++  assert.equal(out.code,1);assert.match(out.text,/CI did not finish.*last gh error:.*TLS handshake timeout/);assert.doesNotMatch(out.text,/last gh error:.*connection reset/);
++  assert.equal(f.time(),2*C.CI_POLL_INTERVAL_MS+7);assert.equal(calls,3);
++ }
++});
+diff --git a/packages/nana-pack/tests/main-ci.test.mjs b/packages/nana-pack/tests/main-ci.test.mjs
+index 1d796cc8..1bd88a54 100644
+--- a/packages/nana-pack/tests/main-ci.test.mjs
++++ b/packages/nana-pack/tests/main-ci.test.mjs
+@@ -15,6 +15,8 @@ import { mainCi } from "../lib/main-ci.mjs";
+ import { countIdentityWords } from "../../../scripts/identity-scan.mjs";
+ import { RECORD_SCHEMA, CI_WORKFLOW_RUN_PATH } from "../lib/suite-records-config.mjs";
+ import { tmpDir } from "./tmp-dir.mjs";
++import { check } from "./profile-fixture.mjs";
++import { artifactGh, ciFixture, commit, executeCi, git, gitRunner, mergeSnapshot } from "./land-fixtures.mjs";
+ 
+ const root = tmpDir(path.join(os.tmpdir(), "main-ci-"));
+ const sha = "a".repeat(40);
+@@ -57,9 +59,8 @@ function fixture({ runs = [run(20), run(30, { event: "pull_request" })], failLeg
+ 	return { ...result, calls, scans, output: output.join("\n"), creates: calls.filter((args) => args[0] === "issue" && args[1] === "create") };
+ }
+ 
+-const check = (title, fn) => { try { fn(); console.log("PASS", title); } catch (error) { console.log("FAIL", title, error.stack); process.exitCode = 1; } };
+ // req: R-3183
+-check("R-3183: main push reds include required and advisory legs with scanned deduplicated seat-only posting", () => {
++await check("R-3183: main push reds include required and advisory legs with scanned deduplicated seat-only posting", () => {
+ 	const red = fixture();
+ 	assert.equal(red.red, true); assert.match(red.output, /windows-latest.*packages\/p\/tests\/red.test.mjs/);
+ 	assert.match(red.output, /--post/);
+@@ -99,3 +100,40 @@ check("R-3183: main push reds include required and advisory legs with scanned de
+ 	assert.equal(hit.creates.length, 0); assert.notEqual(hit.code, 0); assert.match(hit.output, /identity scan/i);
+ 	for (const role of ["worker", "reviewer"]) { const child = fixture({ role, post: true }); assert.equal(child.creates.length, 0); assert.notEqual(child.code, 0); }
+ });
++
++// req: R-3183
++await check("network replay: main evidence stays unreadable and land refuses until GitHub answers", () => {
++	for (const failure of [{ status: 1, stderr: "net/http: TLS handshake timeout" }, { error: Object.assign(new Error("timeout"), { code: "ETIMEDOUT" }), nanaTimeoutMs: 30000 }]) {
++		const f = ciFixture("network", { workflowOnMain: true });
++		commit(f.main, "package.json", '{"name":"nana-pi"}\n', "toolkit");
++		git(f.feature, "merge", "--no-edit", "main"); f.tip = git(f.feature, "rev-parse", "HEAD");
++		const mainSha = git(f.main, "rev-parse", "HEAD"), before = mergeSnapshot(f);
++		const main = run(43165681762, { workflow_id: 1, run_number: 1, head_sha: mainSha }), lane = run(101, { workflow_id: 1, run_number: 2, head_sha: f.tip, event: "pull_request", head_branch: "integration" });
++		const items = [main, lane].flatMap(r => legs.map(leg => ({ run: r.id, leg, attempt: 1, record: { schema: RECORD_SCHEMA, platform: leg, exitCode: 0, files: [{ path: "fixture.test.mjs", label: "PASS" }] } })));
++		const artifacts = artifactGh([main, lane], items);
++		const jobs = [...legs.map(leg => `suite (${leg})`), ...["macos-latest", "windows-latest"].flatMap(os => ["ceiling", "floor"].map(pi => `install-check (${os}, ${pi})`))].map(name => ({ name, status: "completed", conclusion: "success", run_attempt: 1 }));
++		let failures = 4;
++		const runGh = (cwd, args, opts) => {
++			assert.notEqual(args[0], "issue", "network failures never authorize posting");
++			if (args[0] === "repo") return { status: 0, stdout: '{"nameWithOwner":"example/fixture"}' };
++			if (args.at(-1).includes("/actions/workflows/")) return { status: 0, stdout: JSON.stringify({ workflow_runs: [main] }) };
++			if (args.at(-1).includes(`/runs/${main.id}/artifacts?`) && failures-- > 0) return failure;
++			if (args.at(-1).includes("/jobs?")) return { status: 0, stdout: JSON.stringify({ jobs }) };
++			return artifacts(cwd, args, opts);
++		};
++		const read = () => {
++			const output = [];
++			const result = mainCi({ cwd: f.main, runGh, runGit: gitRunner, tempRoot: f.root, env: {}, post: true, expectedSha: mainSha, writeLine: l => output.push(l) });
++			return { ...result, text: output.join("\n") };
++		};
++		for (let i = 0; i < 3; i++) {
++			const out = read(); assert.equal(out.code, 1); assert.notEqual(out.red, true); assert.equal(out.evidenceReadable, false, out.text);
++			assert.match(out.text, /unreadable: GitHub did not answer; retry/); assert.doesNotMatch(out.text, /\bred\b|--post|missing/);
++		}
++		const refused = executeCi(f, [lane], { runGh });
++		assert.equal(refused.code, 1); assert.match(refused.text, /unreadable: GitHub did not answer; retry/); assert.doesNotMatch(refused.text, /--post/);
++		assert.deepEqual(mergeSnapshot(f), before);
++		assert.equal(read().red, false);
++		const landed = executeCi(f, [lane], { runGh }); assert.equal(landed.code, 0, landed.text);
++	}
++});

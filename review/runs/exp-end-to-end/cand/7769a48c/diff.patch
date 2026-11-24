@@ -1,0 +1,150 @@
+diff --git a/packages/nana-pack/tests/requirements-regroup.test.mjs b/packages/nana-pack/tests/requirements-regroup.test.mjs
+index f975cab8..b5ee5b65 100644
+--- a/packages/nana-pack/tests/requirements-regroup.test.mjs
++++ b/packages/nana-pack/tests/requirements-regroup.test.mjs
+@@ -13,6 +13,7 @@ import { tmpdir } from "node:os";
+ import { dirname, join } from "node:path";
+ import { fileURLToPath } from "node:url";
+ import { tmpDir } from "./tmp-dir.mjs";
++import { isTextPlaced, regroupProblems, resolveTargetOutcome } from "../../../scripts/requirements-regroup.mjs";
+ 
+ let fails = 0;
+ const check = (name, ok, why = "") => { console.log(ok ? "PASS" : "FAIL", name, ok ? "" : why); if (!ok) fails++; };
+@@ -357,6 +358,23 @@ if (process.platform !== "win32") {
+   check("R-1176: a text-placed row without a placed reason, or a placed reason for a row with local evidence, is refused", ok, why);
+ }
+ 
++// ================================================================== R-1176 (basketball-geek's plain evidence form)
++{
++  const dir = join(scratchRoot, "r1176-rail-form");
++  mkdirSync(join(dir, "tests"), { recursive: true });
++  writeFileSync(join(dir, "tests", "mini.test.mjs"), "// fixture test file\n");
++  // basketball-geek writes evidence the trace rail's plain way: no backticks, split on commas.
++  const plainCell = "tests/mini.test.mjs::R-900: plain form evidence, tests/missing.test.mjs::a title, with a comma in it";
++  const backtickCell = "`tests/mini.test.mjs::R-900: backtick form evidence`";
++  const missingCell = "tests/missing.test.mjs::a title that names no real path";
++  const plainOk = !isTextPlaced(dir, { id: "R-900", evidence: plainCell });
++  const backtickOk = !isTextPlaced(dir, { id: "R-900", evidence: backtickCell });
++  const missingOk = isTextPlaced(dir, { id: "R-901", evidence: missingCell });
++  // req: R-1176
++  check("R-1176: a row whose evidence names an existing path in the trace rail's plain or backtick form is evidence-placed",
++    plainOk && backtickOk && missingOk, `plain=${plainOk} backtick=${backtickOk} missing(still text-placed)=${missingOk}`);
++}
++
+ // ================================================================== T11
+ {
+   const N = 60; // > PROBLEM_LINE_CAP (40)
+diff --git a/scripts/requirements-regroup.mjs b/scripts/requirements-regroup.mjs
+index 78041ce9..86a3cc65 100644
+--- a/scripts/requirements-regroup.mjs
++++ b/scripts/requirements-regroup.mjs
+@@ -14,7 +14,7 @@ import { dirname, isAbsolute, join, relative, resolve } from "node:path";
+ import { fileURLToPath, pathToFileURL } from "node:url";
+ import { PROBLEM_LINE_CAP, UNSORTED_PREFIX, detectMoves } from "./requirements-lift.mjs";
+ import { expandRowIds, parseLedger, readRequirementRows } from "./requirements-tree.mjs";
+-import { requirementRowId } from "./requirements-trace.mjs";
++import { citesOf, requirementRowId } from "./requirements-trace.mjs";
+ 
+ // ---------------------------------------------------------------------- tunables (§3.4)
+ /** Path: the lift this command spawns read-only, resolved beside this module (so a mirror copy spawns its own). */
+@@ -91,11 +91,10 @@ function featureRowIds(feat) {
+   const sub = (feat.subgroups ?? []).flatMap((s) => expandRowIds((s.rows ?? []).join(",")));
+   return [...own, ...sub];
+ }
+-/** The rail's evidence-path form: each backtick span's text before "::", or a whole span with no space, "\" read as "/". */
++/** The rail's evidence-path form (citesOf, imported, never copied): each citation's text before "::", or the whole citation when it carries none, "\" read as "/". */
+ function evidencePathsOfCell(cell) {
+-  return [...String(cell ?? "").matchAll(/`([^`]+)`/g)]
+-    .map((m) => m[1])
+-    .flatMap((s) => (s.includes("::") ? [s.split("::")[0]] : /\s/.test(s) ? [] : [s]))
++  return citesOf(String(cell ?? ""))
++    .map((c) => (c.includes("::") ? c.split("::")[0] : c))
+     .map((p) => p.replace(/\\/g, "/"))
+     .filter(Boolean);
+ }
+@@ -109,7 +108,7 @@ function underRoot(dir, raw) {
+ }
+ const existsUnder = (dir, raw) => { const abs = underRoot(dir, raw); return abs !== null && existsSync(abs); };
+ /** R-1176: a row is text-placed when its Evidence cell names no path that exists under <dir>. */
+-function isTextPlaced(dir, row) { return !evidencePathsOfCell(row.evidence).some((p) => existsUnder(dir, p)); }
++export function isTextPlaced(dir, row) { return !evidencePathsOfCell(row.evidence).some((p) => existsUnder(dir, p)); }
+ /** A row's cells read straight off its raw line, by requirementRowId alone — a fallback for a row a real
+  * project's ledger holds outside any table readRequirementRows recognises (e.g. a blank line breaks a
+  * table's header continuation mid-section, so the rows after it belong to no table the tree parser scans). */
+@@ -351,7 +350,10 @@ function claimProblems(proposal, records) {
+ }
+ 
+ // ---------------------------------------------------------------------- all regroup checks (R-1172 to R-1177, R-1184)
+-function regroupProblems(proposal, ledgerText, rootDir) {
++// Exported so a test can call the checks directly (CHANGE §3.4 item 2; residual 2): the lift
++// itself refuses an `also_applies` line until regroup-shares lands, so the "carried" share
++// outcome can be exercised only by calling this function, never through the CLI.
++export function regroupProblems(proposal, ledgerText, rootDir) {
+   const records = detectMoves(ledgerText, proposal);
+   const ledgerRows = ledgerRowsFor(proposal, ledgerText, readRequirementRows(parseLedger(ledgerText)));
+   const problems = [
+diff --git a/scripts/requirements-trace.mjs b/scripts/requirements-trace.mjs
+index d75dfa5e..2d793300 100644
+--- a/scripts/requirements-trace.mjs
++++ b/scripts/requirements-trace.mjs
+@@ -18,11 +18,13 @@ import { realpathSync } from "node:fs";
+ import { dirname, resolve } from "node:path";
+ import { fileURLToPath } from "node:url";
+ 
+-import { check, ID, WHITESPACE, requirementRowId, scanSource } from "../templates/typescript/template/tests/requirements-trace.ts";
++import { check, ID, WHITESPACE, citesOf, requirementRowId, scanSource } from "../templates/typescript/template/tests/requirements-trace.ts";
+ 
+ // Re-exported so the repo-level test's EARS fixtures (G-014/G-015) can call the generic
+ // rail directly, over a scratch dir, rather than only through checkRepo() below.
+-export { check, ID, WHITESPACE, requirementRowId, scanSource };
++// citesOf is re-exported so the regroup checker (R-1176) reads an Evidence cell's citations
++// exactly as this rail does, by import, never by a copied split.
++export { check, ID, WHITESPACE, citesOf, requirementRowId, scanSource };
+ 
+ /** This repo's root, resolved through symlinks, whatever the cwd. */
+ export const REPO_ROOT = resolve(
+diff --git a/templates/typescript/template/tests/requirements-trace.ts b/templates/typescript/template/tests/requirements-trace.ts
+index bd822df3..f71d9c65 100644
+--- a/templates/typescript/template/tests/requirements-trace.ts
++++ b/templates/typescript/template/tests/requirements-trace.ts
+@@ -215,6 +215,23 @@ export interface Marked {
+ 	title: string;
+ }
+ 
++/**
++ * Split one Evidence cell into its citations, the rail's own way: backtick spans when any
++ * backtick is present (so a comma inside a quoted title survives), otherwise a plain comma
++ * split — each trimmed, with an empty cell and the bare "—" placeholder dropped. A consumer
++ * outside this rail (the regroup checker's evidence-placement test, R-1176) imports this
++ * instead of copying the split, so both read one cell the same way.
++ */
++export function citesOf(evidence: string): string[] {
++	return (
++		evidence.includes("`")
++			? [...evidence.matchAll(/`([^`]+)`/g)].map((c) => c[1] as string)
++			: evidence.split(",")
++	)
++		.map(trimWhitespace)
++		.filter((c) => c !== "" && c !== "—");
++}
++
+ /** Parse already-normalized REQUIREMENTS.md text (the file reader removed its leading BOM) into rows by ID. Throws on a malformed table. */
+ export function loadRequirements(text: string): Map<string, Row> {
+ 	const rows = new Map<string, Row>();
+@@ -235,15 +252,7 @@ export function loadRequirements(text: string): Map<string, Row> {
+ 		if (!STATUSES.has(status))
+ 			throw new Error(`${id}: unknown status '${status}'`);
+ 		if (rows.has(id)) throw new Error(`duplicate id ${id}`);
+-		// Citations are backticked (`tests/x.test.ts::title`) so a comma inside a title
+-		// survives; an un-backticked cell is split on commas.
+-		const cites = (
+-			evidence.includes("`")
+-				? [...evidence.matchAll(/`([^`]+)`/g)].map((c) => c[1] as string)
+-				: evidence.split(",")
+-		)
+-			.map(trimWhitespace)
+-			.filter((c) => c !== "" && c !== "—");
++		const cites = citesOf(evidence);
+ 		rows.set(id, {
+ 			status,
+ 			external: cites.length > 0 && cites.every((c) => EXTERNAL.test(c)),

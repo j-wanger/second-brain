@@ -1,0 +1,16 @@
+cf911470b4b0a2a03d598fcc04235204c61121d9
+Mon Oct 19 13:10:19 2026 -0400
+blast-radius: create temp roots through the shared tmpDir helper
+
+The source check in test-runner.test.mjs failed CI on all three systems:
+blast-radius.test.mjs called mkdtempSync directly for the R-1556 fixture's
+two path-length copies, bypassing the repo's one tracked-cleanup helper.
+Both now go through tmp-dir.mjs's tmpDir, same as the test's main fixture
+root; the manual rmSync cleanup is redundant with that helper's own
+exit-time removal and is dropped. Regenerates the lane's own page after the
+seat's merge of main moved the merge-base hash forward (no other change to
+its drawn node or edge set).
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_017csAddct6odxmmjefavpCV
+

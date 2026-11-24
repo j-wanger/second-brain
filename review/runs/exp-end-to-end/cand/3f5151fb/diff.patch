@@ -1,0 +1,149 @@
+diff --git a/docs/reviews/cc-hooks-windows-2026-10-12/astra-r4.md b/docs/reviews/cc-hooks-windows-2026-10-12/astra-r4.md
+new file mode 100644
+index 00000000..25551ee3
+--- /dev/null
++++ b/docs/reviews/cc-hooks-windows-2026-10-12/astra-r4.md
+@@ -0,0 +1,74 @@
++## Review — 97/100
++
++Reviewed `7e6ce39..29d638f`, including the round-three delta. The named production findings are closed. One session-record correction remains; no additional production-code blocker found.
++
++## MUST
++
++None.
++
++## SHOULD
++
++### 1. Correct the session’s “final code tip” evidence
++
++**File:** `docs/sessions/2026-10.md:21`
++
++The Windows paragraph still calls run `38342945583` the final-code run and reports 69 pipe-guard checks. Build 6 supersedes that evidence.
++
++`REQUIREMENTS.md:686,776–777` correctly cites run `38347800159`, Windows job `115133128863`, on code commit `be22c5a`. The supplied final-run evidence reports 84 pipe-guard checks.
++
++**Smallest fix:** label the existing paragraph’s results as build-5 evidence, then name the build-6 run and its confirmed results. Do not silently attribute the prior run’s doctor count to the newer run.
++
++This is documentation-only.
++
++## NOTE
++
++### Round-three findings are closed
++
++- **Lexer boundary:** `packages/nana-pack/lib/pipe-guard.mjs:148–152` now includes the cited boundary union. Both scanners use this predicate. The closing-quote reproduction is pinned at `packages/nana-pack/tests/pipe-guard.test.mjs:115` and through `decideHook` at `packages/nana-setup/tests/verifier-pipe.test.mjs:93`. Both pass.
++- **Skipped skills:** `REQUIREMENTS.md:912` now cites the four-skill assertion; `packages/nana-setup/tests/retired-artifacts.test.mjs:320–321` carries R-937. The assertion checks each named skill’s skip row.
++- **Windows evidence:** the three Windows-only rows now identify the last production-code commit’s run and retain their explicit Windows-leg-only qualification.
++
++### Earlier findings remain closed
++
++- `packages/nana-setup/lib/settings.mjs:370` rejects both different and missing status messages.
++- `settings.mjs:443` preserves main’s matcher-independent knowledge-entry repair.
++- `settings.mjs:410–411` restricts exec-form ownership to repository-suffixed targets.
++- `packages/nana-setup/lib/doctor.mjs:386–405` checks expected placement and every recognized target under the event.
++- Windows execution tests use each installed timeout, check the seeded memory line, and reject multiple non-empty verifier response lines.
++
++I independently compared POSIX desired output and 18 status-message/matcher merge combinations against `7e6ce39` loaded from this checkout’s Git history. They matched.
++
++### Contract and scope
++
++All **25 changed requirement sentences** contain exactly one `shall`. The cited assertions cover entry shape, checkout targets, matcher, dialect dispatch, doctor negatives, repair, preservation, floor reporting and execution outputs. R-387 and R-936 remain retired; R-1052 remains withdrawn.
++
++The three Support lines match byte-for-byte. The shared runtime region matches its template; `CLAUDE.md` remains a symlink to `AGENTS.md`.
++
++Since round three, the only production change is the comment-boundary correction. Other changes are its tests, evidence references, mutation anchors and review/session records.
++
++### Residuals and acceptance
++
++`HANDOFF.md:41` correctly retains the real-Claude-dispatch limitation and the tokenizer differential-test follow-up. The latter remains useful hardening, not completed evidence.
++
++`docs/reviews/cc-hooks-windows-2026-10-12/jake-windows-check.md:8–80` provides setup capture, install/doctor, fixture preflight, a throwaway project, an exec-form probe, a same-command pipeline/commit check and cleanup. Actual Claude Code routing and latency remain Jake’s acceptance check.
++
++The committed build-6 mutation record reports **37/37 red**, with no anchor misses. I did not run the mutation runner. This confirms the seeded regressions, not exhaustive PowerShell correctness.
++
++### Checks run
++
++| Check | Result |
++|---|---:|
++| Pipe guard | 84 pass |
++| Settings merge | 213 pass |
++| Verifier hook | 29 pass |
++| Forced-win32 degradation | 87 pass |
++| Retired artifacts | 47 pass |
++| Test-title verification | 0 gaps |
++| Template rendering / requirements tree | Passed |
++| Map / README checks | 0 problems |
++
++The isolated acceptance rerun passed all 58 non-baseline checks; its remaining check requires an external main checkout. The separate Git-history comparison above supplied local baseline verification.
++
++Windows CI and the 137-file locked suite remain supplied evidence; I did not independently rerun them. Checkout unchanged.
++
++VERDICT: LAND-WITH-FIXES
+diff --git a/docs/reviews/cc-hooks-windows-2026-10-12/review-brief.md b/docs/reviews/cc-hooks-windows-2026-10-12/review-brief.md
+index 8a081f09..7b53129b 100644
+--- a/docs/reviews/cc-hooks-windows-2026-10-12/review-brief.md
++++ b/docs/reviews/cc-hooks-windows-2026-10-12/review-brief.md
+@@ -1,5 +1,7 @@
+ # Review — the Claude Code seat's hooks on Windows, 2026-10-12 (gpt-5.6-sol build review and gpt-6-astra land review, in parallel)
+ 
++**Round 5 — over-cap confirmation round on the final tip after fixes to named findings.** Round 4 (`sol-r4.md` SEND-BACK 9/10, `astra-r4.md` LAND-WITH-FIXES 97/100, at `29d638f`) had one finding, the same from both: the session entry's Windows CI paragraph named build 5's run as the final code tip. The seat corrected that paragraph only (`docs/sessions/2026-10.md`, the "Windows CI" paragraph: build 6's run 38347800159, job 115133128863, with 25, 84 and 86 checks read from that job's log). Confirm the correction and that nothing else changed since `29d638f`.
++
+ **Round 4 — over-cap confirmation round on the final tip after fixes to named findings.** Round 3 (`sol-r3.md` SEND-BACK 8/10, `astra-r3.md` LAND-WITH-FIXES 94/100, at `54b569b`) left one lexer finding (a `#` after a closing quote, `'hi'#`, missed as a comment start, so a `)` inside it closed `$( … )` early) and evidence references (R-937's skill-row test, the final CI run). Build 6 (`build-brief-6.md`) made the comment-boundary set the spec's union (§2.2.3 and §2.3.3, each character sourced in the code), added a case per boundary character and per word character, cited R-937's skill-row test and the build-6 Windows run. The seat re-anchored pairs 28 and 32 and re-ran the whole table on the code tip: 37/37 red. Confirm the round-3 findings are closed and that nothing else changed beyond them; the earlier rounds' findings stay closed. The macOS and Linux CI legs are red for the upstream pi-codemode reason (separate urgent lane); the local locked suite is 137 files, 0 FAIL.
+ 
+ Review `git diff 7e6ce39..HEAD` on `feat/cc-hooks-windows` (based on current `main`, `7e6ce39`). Threat model
+@@ -13,8 +15,8 @@ acceptance script (`seat-verify-hooks.mjs`, black box through a forced-win32 ins
+ (`seat-verify-tests.mjs`; 0 gaps), and the seat's code-break runner (`seat-mutate.mjs`; 37/37 red at the last
+ build — do NOT run it: it takes many minutes and adds scratch git worktrees; read its committed outputs
+ `seat-mutate-build{1,…,6}-output.txt`, `seat-mutate-build{4,5,6}-seat-output.txt`). You may run `seat-verify-hooks.mjs` and any test file. The real Windows
+-evidence is CI run 38347800159 at the last code tip (Windows job: `hooks-win32-exec` 25 pass, `pipe-guard` 84,
+-`win32-degrade` 86 at the prior run; `settings-merge` 192 pass and 3 file-mode fails the plan declares out of scope).
++evidence is CI run 38347800159 at the last code tip (Windows job 115133128863: `hooks-win32-exec` 25 pass, `pipe-guard` 84,
++`win32-degrade` 86; `settings-merge` 192 pass and 3 file-mode fails the plan declares out of scope).
+ 
+ Check: (1) `packages/nana-setup/lib/settings.mjs`, `steps.mjs`, `doctor.mjs`, `verifier-hook.mjs`,
+ `claude/hooks/verifier-pipe.mjs` and `packages/nana-pack/lib/pipe-guard.mjs` against CHANGE §2–§4 and rows
+diff --git a/docs/reviews/cc-hooks-windows-2026-10-12/sol-r4.md b/docs/reviews/cc-hooks-windows-2026-10-12/sol-r4.md
+new file mode 100644
+index 00000000..9fbd221f
+--- /dev/null
++++ b/docs/reviews/cc-hooks-windows-2026-10-12/sol-r4.md
+@@ -0,0 +1,27 @@
++## MUST
++
++1. **The session archive still cites the superseded CI run as the final code tip.**  
++   `docs/sessions/2026-10.md:21`
++
++   It names run `38342945583` and 69 pipe-guard checks. The final code-tip evidence is run `38347800159` with 84 pipe-guard checks. The 86 forced-Windows doctor checks came from the prior run.
++
++   **Smallest fix:** update this line to distinguish the final run from the prior doctor evidence.
++
++## SHOULD
++
++None.
++
++## NOTE
++
++- Round 3’s lexer finding is closed. The boundary predicate now covers the specified union, and sol’s reproduction reaches `decideHook`.
++- R-937 now cites and marks the existing four-skill-row test.
++- R-1058, R-1063, and R-1064 cite final code-tip Windows evidence and remain qualified as Windows-leg-only.
++- Earlier-round findings remain closed, including POSIX behavior, status-message handling, matcher scanning, ownership checks, and evidence coverage.
++- Post-round-3 production changes are limited to the named lexer fix. Other changes are its tests, evidence, mutation anchors, and review records.
++- Every reviewed requirement row contains exactly one `shall`.
++- The three support lines match. `CLAUDE.md` matches `AGENTS.md`, and the runtime-matrix row matches the template.
++- Local checks passed: pipe guard 84, verifier pipe 29, retired artifacts, seat acceptance 59/59, title verification 0 gaps, requirements tree, code map, and README checks.
++- The committed mutation record reports 37/37 red. I did not run the mutation runner.
++- **Score: 9/10.** Production and requirement evidence are ready, but the required session record is factually stale.
++
++VERDICT: SEND-BACK
+diff --git a/docs/sessions/2026-10.md b/docs/sessions/2026-10.md
+index b4f80773..4282d7d0 100644
+--- a/docs/sessions/2026-10.md
++++ b/docs/sessions/2026-10.md
+@@ -18,7 +18,7 @@ Spend served the current priority: Jake's Windows machine runs Claude Code as a
+ 
+ **Final reviews, round 3.** astra LAND-WITH-FIXES (94/100) on two evidence references; sol SEND-BACK (8/10): the boundary predicate held only part of the set its own cited spec names, so a `#` right after a closing quote was missed and a `)` inside that comment closed `$( … )` early. Build 6 made the set the spec's union and fixed the references. The confirmation round ran over the three-round cap with the standard reason.
+ 
+-**Windows CI.** On the final code tip (run 38342945583) the Windows leg runs the new exec-form test file green (25 checks), including a real spawn of each installed entry at its own 5 s timeout; the pipe guard (69) and the forced-Windows doctor file (86) pass there too. Builds 4 and 5 each had one Windows-only test-fixture bug (backslash paths the ownership check could not read), caught by that leg. Still red there and outside this lane: three file-mode checks, a test that deletes its own working folder, and the knowledge and adoption files the triage lists. From 2026-10-12 23:00Z the macOS and Linux legs are red for an upstream reason: pi-codemode 1.2.0 breaks fresh installs of pi 1.0.2 for code that imports pi's modules; the local locked suite is this lane's macOS evidence, and a separate urgent lane pins CI's pi install.
++**Windows CI.** On build 6's code (run 38347800159, Windows job 115133128863) the Windows leg runs the new exec-form test file green (25 checks), including a real spawn of each installed entry at its own 5 s timeout; the pipe guard (84) and the forced-Windows doctor file (86) pass in that same job. Build 5's run (38342945583) had shown 25, 69 and 86 before build 6 added the boundary cases. Builds 4 and 5 each had one Windows-only test-fixture bug (backslash paths the ownership check could not read), caught by that leg. Still red there and outside this lane: three file-mode checks, a test that deletes its own working folder, and the knowledge and adoption files the triage lists. From 2026-10-12 23:00Z the macOS and Linux legs are red for an upstream reason: pi-codemode 1.2.0 breaks fresh installs of pi 1.0.2 for code that imports pi's modules; the local locked suite is this lane's macOS evidence, and a separate urgent lane pins CI's pi install.
+ 
+ **Your machine check (Jake).** Step by step, in PowerShell, with a throwaway folder: `docs/reviews/cc-hooks-windows-2026-10-12/jake-windows-check.md`. It is the only check of Claude Code's own spawn of exec-form hooks, `CLAUDE_PROJECT_DIR`'s form, PowerShell routing and hook latency.
+ 

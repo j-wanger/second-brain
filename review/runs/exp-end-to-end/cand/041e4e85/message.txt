@@ -1,0 +1,32 @@
+041e4e854ca1a210c9228c4d412ee02dbc44f273
+Sun Oct 4 12:03:27 2026 -0400
+EARS form batch 0, astra r3 fix: re.ASCII closes the last boundary-contract gap
+
+Fixes the one finding in batch0-astra-r3.md (BLOCK 8/10, last review round):
+
+Python's re.IGNORECASE is Unicode-aware by default, so plain
+re.IGNORECASE made [A-Za-z] also match four codepoints that case-fold
+to an ASCII letter -- U+0130, U+0131, U+017F (which also makes "shall"
+with a long s match) and U+212A (Kelvin sign) -- a live violation of
+the ASCII-only boundary contract, not a residual. Fixed with
+re.IGNORECASE | re.ASCII on SHALL_RE. Checked every other regex in
+both rails for the same flag: SHALL_RE was the only one using
+IGNORECASE at all; JS's own /gi (no u flag) never had this bug.
+
+Added the four characters, both placements, plus "shall" with a long s,
+to the shared parity corpus in both languages (verified codepoint by
+codepoint programmatically, catching one of my own transcription slips
+-- a literal "K" typed instead of U+212A -- before it shipped).
+
+Wrote an exhaustive sweep (docs/reviews/ears-form-2026-10-04/
+boundary-sweep.mjs + its Python worker), evidence, not a suite test:
+every codepoint 0..0x10FFFF, surrogates excluded, placed before and
+after "shall", comparing the two rails' real regexes directly.
+Result: 0 differences.
+
+Proved by mutation: removing re.ASCII in a disposable render turns the
+new parity fixtures red, reproducing astra's exact finding; restored.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_017csAddct6odxmmjefavpCV
+

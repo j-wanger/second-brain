@@ -1,0 +1,82 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index ca83ff6c..f89fe98e 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -316,6 +316,7 @@ Purpose: Inspect the HANDOFF frontier for oversized or stale entries and preserv
+ | R-3650 | The builder preamble shall forbid a builder to read, print or use a stored credential. | implemented | `packages/nana-pack/tests/worker-lane.test.mjs::R-3650: the builder preamble forbids reading, printing or using a stored credential exactly once` |
+ | R-2510 | The builder preamble shall forbid HANDOFF edits and every known-bugs edit except removing the lines its brief names. | implemented | `packages/nana-pack/tests/worker-lane.test.mjs::R-2510: only brief-named known-bug removals are allowed and HANDOFF stays protected` |
+ | R-682 | nana-soul shall restrict issue posting to the seat from the owner's gh account after title/body identity-scan --stdin --root exits 0 and hand checks of names, handles, hostnames, work references and project names, with a builder-preamble ban on creating, editing, commenting on or closing issues. | implemented | `packages/nana-pack/tests/templates-render.test.mjs::issue instructions keep identity scanning and seat-only posting` |
++| R-4405 | WHERE the HANDOFF points to its issues, the soul's carry line shall have the seat post each unresolved next item as one issue labelled `next` and put each open question in its report and records, never on GitHub. | untested | Manual line inspection; no new test requested. |
+ 
+ 
+ ## FEAT-041 · Shape each agent's context by role
+diff --git a/docs/decisions.md b/docs/decisions.md
+index 08e5258d..478f7cc1 100644
+--- a/docs/decisions.md
++++ b/docs/decisions.md
+@@ -4,7 +4,7 @@ Dated rulings stay verbatim, except the superseded Windows policy noted below. E
+ 
+ ## Moved from start text
+ 
+-- 2026-10-10: rm runs freely only inside the working directory. Home: pi advisory rm gate `packages/nana-pack/extensions/nana-gate.ts` and, for Claude Code subagents and workflow agents (payloads that carry `agent_id`), the Bash guard `packages/nana-setup/claude/hooks/nana-rm-guard.mjs`, both through `packages/nana-pack/lib/gate-rm-outside.ts`. The Claude Code seat has no rm guard and relies on the safety line kept at start in `packages/nana-pack/rules/nana-rulings.md`; Claude Code lane builders and Claude Code reviewers (launched with `--setting-sources project,local`, in worktrees where user rules are excluded ancestors) get neither the guard nor that rulings line.
++- 2026-10-10: rm runs freely only inside the working directory. Home: pi advisory rm gate `packages/nana-pack/extensions/nana-gate.ts` and, for subagents and workflow agents of Claude Code sessions that load user settings (payloads that carry `agent_id`), the Bash guard `packages/nana-setup/claude/hooks/nana-rm-guard.mjs`, both through `packages/nana-pack/lib/gate-rm-outside.ts`. The Claude Code seat has no rm guard and relies on the safety line kept at start in `packages/nana-pack/rules/nana-rulings.md`. Every Claude Code child that `pi-worker` or `claude-review` launches (lane builders, reviewers, and planner, adversary or scout slots) runs with `--setting-sources project,local`, so it loads no user hooks, and in a tree under the home folder its user rules are excluded ancestors; it gets neither the guard nor the rulings rm line. A Claude Code reviewer's own subagents are also unguarded.
+ - 2026-10-22: A helper's second caller imports it rather than copying it. A plan's Precedent section names any move of a private helper to a shared module. Home: `packages/nana-pack/prompts/builder-preamble.md`, `packages/nana-pack/prompts/planner.md`.
+ 
+ - 2026-09-18: Memory has two tiers: shared rules for every project, and project facts in the project. Start a session in the product's own folder. Home: shared-memory hook `packages/nana-setup/claude/hooks/nana-shared-memory.mjs`; the folder clause has no tool and no start line, a gap the seat accepted on 2026-11-12 in start-text trim 2 rather than add a rulings line.
+@@ -49,3 +49,4 @@ Dated rulings stay verbatim, except the superseded Windows policy noted below. E
+ - 2026-11-12: The owner lifted the outside-project ban ("lift the ban, that entry was incorrect in the first place"): the 2026-11-10 answer covered three basketball feature lanes only, and the rulings line had widened it. Home: none; the seat removed the priority lock from the Mac seat's pack config at the owner's word; other machines' configs are unchecked.
+ - 2026-11-12 (seat call, assessment): The waking lane's claude-review 3,600-second ceiling and stall kill were never built, and none is planned without a recorded failure. Home: none; `packages/nana-pack/bin/claude-review.mjs` and `packages/nana-pack/lib/review-run.mjs` set no time limit, and `docs/known-bugs/FEAT-041.md` records the missing stall timeout.
+ - 2026-11-12 (seat call, assessment): Only the roster file enforces cross-family review; no launcher or land check compares builder and reviewer lineage, and no family refusal is built without a recorded failure. Home: roster entries read by `packages/nana-pack/bin/nana-roster.mjs`; the reviewer-lineage sentence in `packages/nana-setup/claude/rules/nana-seat.md`, whose launcher-warning clause covers only the adversary and planner pair that `lineageWarnings` in `packages/nana-pack/lib/roster-roles.mjs` compares.
++- 2026-11-07 (scope 2026-11-12): Plan questions go in the seat's report, not in GitHub ask issues (the owner's pick: "Plan questions go in my report to you, not in GitHub ask issues"). Where the HANDOFF points to its issues, next items stay as issues labelled `next`, and each open ask issue stays until the owner answers it and the seat closes it; this is the seat's sitting item 4 default "narrow", standing until he answers. It replaces the 2026-10-28 one-issue reading, which the seat guide dropped on 2026-11-08 (R-3894). Home: the carry line under Memory discipline in `packages/nana-setup/claude/rules/nana-soul.md`; no tool holds it.
+diff --git a/docs/known-bugs/FEAT-010.md b/docs/known-bugs/FEAT-010.md
+index a8ff4965..0dded3c1 100644
+--- a/docs/known-bugs/FEAT-010.md
++++ b/docs/known-bugs/FEAT-010.md
+@@ -69,7 +69,7 @@
+ - Claude agent rm guard (review 1, 2026-11-12): conservative over-denies include `rm -rf linkout` without a slash, `cd build; rm -rf ../out`, `xargs git rm` and a heredoc line starting with `rm` whose target is outside or unresolved.
+ - Claude agent rm guard (review 1, 2026-11-12): the hook trusts the input `cwd`; behaviour after a persistent `cd` is unverified.
+ - Claude agent rm guard (review 1, 2026-11-12): the PowerShell tool is not matched.
+-- Claude agent rm guard (trim-2b review 1, 2026-11-13): Claude Code lane builders and Claude Code reviewers get neither the rm guard nor the rulings rm line; reviewers keep Bash. No failure recorded; a guard waits for one.
++- Claude agent rm guard (trim-2b review 1, 2026-11-13 (rm-home-truth review 1)): Every Claude Code child that `pi-worker` or `claude-review` launches (lane builders, reviewers, and planner, adversary or scout slots) loads no user hooks, and in a tree under the home folder its user rules are excluded ancestors, so it gets neither the rm guard nor the rulings rm line; a Claude Code reviewer's own subagents are also unguarded. Reviewers keep Bash. No failure recorded; a guard waits for one.
+ - Delete comments (rm-guard-2, review 1 SHOULD-1): an inside delete followed by a same-line comment containing backticks is denied by the Claude guard, because it reads raw segment text without stripping comments.
+ - Escaped whitespace (rm-guard-2, review 2 NOTE-1): on win32, trimming an escaped trailing space or tab leaves a lone backslash that resolves to the drive root and over-denies; bash reads an inside whitespace name.
+ - Escaped CR coverage (rm-guard-2, review 2 NOTE-2): the guard now gives no decision for a parent-step or Windows drive-root spelling ending in backslash-CR-LF, matching bash's inside CR-name reading, but neither shape is tested; Git Bash path conversion of the drive form is unverified.
+diff --git a/packages/nana-setup/claude/rules/nana-seat.md b/packages/nana-setup/claude/rules/nana-seat.md
+index 60c58b13..43c511d9 100644
+--- a/packages/nana-setup/claude/rules/nana-seat.md
++++ b/packages/nana-setup/claude/rules/nana-seat.md
+@@ -35,7 +35,7 @@ This rule is for the seat, the session that launches builders and reviewers; a s
+ - Keep no more lanes building than the lanes line of this machine's roster command allows, `node "$HOME/nana-pi/packages/nana-pack/bin/nana-roster.mjs"`, and at most two more in planning. A lane in planning has no build yet and no builder working in it. A lane counts as building from its first build until it lands or closes.
+ - The builder preamble holds the builder's rules and the review standard holds the reviewer's. Judge review findings by the review standard, and restate neither in a brief.
+ 
+-- Automatic profile saving stays off pending a reader (default, 2026-11-10). Keep the private store. Decisions live in `$HOME/nana-pi/docs/decisions.md`. `nana-rulings.md` keeps posture and tool-less safety lines. Threads use GitHub issues.
++- Automatic profile saving stays off pending a reader (default, 2026-11-10). Keep the private store. Decisions live in `$HOME/nana-pi/docs/decisions.md`. `nana-rulings.md` keeps posture and tool-less safety lines.
+ 
+ At session start, run the main CI check command when the block names it, and run it again after each land once that land's main run finishes. Use `--post` when it reports red.
+ Land the reviewed fix through `nana-land … --fixes-red <run>`.
+diff --git a/packages/nana-setup/claude/rules/nana-soul.md b/packages/nana-setup/claude/rules/nana-soul.md
+index ecc0765b..97450ea7 100644
+--- a/packages/nana-setup/claude/rules/nana-soul.md
++++ b/packages/nana-setup/claude/rules/nana-soul.md
+@@ -34,7 +34,7 @@ Allocate effort — thinking and process — proportional to cost-of-error and b
+ - Auto-memory is two-tier (2026-09-18): SHARED (user · feedback · reference) at `~/.claude/nana-memory/shared`, symlinked as `shared/` in every project's memory dir; its user entries print at session start and the rest are held for lookup; PROJECT facts in the repo's own memory dir. Write to the right tier.
+ - Before recommendations, check memory for prior decisions and corrections. A documented past decision beats a fresh derivation.
+ - Store decisions immediately; put repeated failures in a check in their tool, not a memory line.
+-- Before an OPEN, YOUR CALL, or BLOCKED final report, record carry. Do this before `/clear` or ending a session too. Where the HANDOFF points to its issues, the seat posts each unresolved item and open question as one issue, never a HANDOFF line. Otherwise the seat writes each on one HANDOFF line under Next or Open for the owner. Only the seat posts, from the owner's gh account. The seat starts each issue comment it writes with `Seat:`. If posting fails, the report lists the item and the reason. Builders and reviewers put open questions in their report. Issues and the replies on them are public. Label an ask `ask` plus one of `blocking`, `optional` or `parked`, or label a next item `next`. A blocking ask's title ends with "(default: <word>)". First pass each title and body through `node "$HOME/nana-pi/scripts/identity-scan.mjs" --stdin --root "$HOME/nana-pi"`. Post only when the scan exits 0. Then hand-check names, handles, hostnames, work references and project names. The scan knows only four words. Delete a wrong post, never edit it. Before acting on an open ask, read its replies with `gh issue view <number> --comments`. The closing report introduces no unrecorded carry.
++- Before an OPEN, YOUR CALL, or BLOCKED final report, record carry. Do this before `/clear` or ending a session too. Where the HANDOFF points to its issues, the seat posts each unresolved next item as one issue labelled `next`, never a HANDOFF line, and puts each open question in its report and records, never on GitHub. Otherwise the seat writes each item and question on one HANDOFF line under Next or Open for the owner. Only the seat posts, from the owner's gh account. The seat starts each issue comment it writes with `Seat:`. If posting fails, the report lists the item and the reason. Builders and reviewers put open questions in their report. Issues and the replies on them are public. First pass each title and body through `node "$HOME/nana-pi/scripts/identity-scan.mjs" --stdin --root "$HOME/nana-pi"`. Post only when the scan exits 0. Then hand-check names, handles, hostnames, work references and project names. The scan knows only four words. Delete a wrong post, never edit it. Before acting on an open ask, read its replies with `gh issue view <number> --comments`. The closing report introduces no unrecorded carry.
+ 
+ ## Work habits
+ 
+diff --git a/packages/nana-setup/lib/working-config.mjs b/packages/nana-setup/lib/working-config.mjs
+index 8843ef5b..237bc44b 100644
+--- a/packages/nana-setup/lib/working-config.mjs
++++ b/packages/nana-setup/lib/working-config.mjs
+@@ -18,7 +18,7 @@ export const START_FILE_CHAR_BUDGETS = Object.freeze({
+ 	"packages/nana-setup/claude/rules/nana-soul.md": 5400,
+ 	"packages/nana-setup/claude/rules/nana-standards.md": 4200,
+ 	// 2026-11-09 Defaults target: seat guide ≤1.5k characters.
+-	"packages/nana-setup/claude/rules/nana-seat.md": 6600, // measured 2026-11-13: 6517 normalized characters after start-text trim 2 part B
++	"packages/nana-setup/claude/rules/nana-seat.md": 6500, // measured 2026-11-13: 6490 normalized characters after the soul-asks lane
+ 	// 2026-11-09 Defaults target: posture and safety lines without a tool.
+ 	"packages/nana-pack/rules/nana-rulings.md": 2600, // measured 2026-11-12: 2537 normalized characters after the priority and ruling update
+ 	"packages/nana-pack/rules/nana-writing.md": 1500,

@@ -1,0 +1,21 @@
+24665cf0a93ff05c7aa44603d456c9dfeb1912ed
+Wed Oct 7 13:32:03 2026 -0400
+t2-tests LANDED: per-file temp isolation in the runner, a tracked-file mutation guard, watchdog capture cleanup, leak fixes at the source, the deleted-cwd slowdown, the T17 per-runtime lock refresh, isolated knowledge logs
+
+The runner gives each test file its own TMPDIR and removes it on pass,
+fail, timeout and signal; it fails a run that changes a tracked file or
+the index; pi-watchdog removes its capture dir; real-process probes set
+NANA_KNOWLEDGE_HOME. T17 refreshes the lock before EACH runtime.
+
+Reviews: sol r1-r3 (slice), astra r4-r5 BLOCK, over-cap r6 LAND 9
+(seat-ruled subtraction: R-899 untested, the acceptance probe keeps its
+forced exit). Residuals: the acceptance probe can leak one temp folder on
+a late close or early failure; native Windows signal handling unexecuted;
+L8-02 skip honesty and L7-08 failure logging stay in tranche 6.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_017csAddct6odxmmjefavpCV
+
+# Conflicts:
+#	docs/code-map.md
+

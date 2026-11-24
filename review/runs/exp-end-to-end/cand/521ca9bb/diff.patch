@@ -1,0 +1,524 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index c189b4f1..5afc9120 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -331,6 +331,11 @@ Artifact: A-089 · context load log · user-home store: <pi agent dir>/nana-cont
+ 
+ | ID | Requirement | Status | Evidence |
+ |---|---|---|---|
++| R-3835 | The machine-root case shall judge exact single matches for given and real spellings independently of repeated git fixture setup time. | implemented | `packages/nana-pack/tests/leak-scan.test.mjs::M4: every platform matches given and real machine roots once` |
++| R-3836 | The launch-process judge shall accept an identity-confirmed exit inside its existing wait and reject a surviving launch child. | implemented | `packages/nana-setup/tests/pi-launch-limits.test.mjs::M2: controlled slow exit passes inside the wait but a surviving child fails` |
++| R-3837 | The changed root and timeout cases shall reject wrong matching and omitted descendant cleanup. | implemented | `packages/nana-pack/tests/leak-scan.test.mjs::M4: every platform matches given and real machine roots once`, `packages/nana-setup/tests/pi-launch-limits.test.mjs::R-2023: every process a timed-out pi --version or pi install started, pi's own child included, has ended when install, the dry run and doctor report` |
++| R-3838 | WHEN a recorded PID is reused, the launch judge shall distinguish the replacement from the original live process. | implemented | `packages/nana-setup/tests/pi-launch-limits.test.mjs::M4: reused PID is ended but the original live identity is not` |
++| R-3839 | On native Windows the timeout case shall exercise install version, dry-run version, doctor version and install timeout through both npm-entry and cmd fixtures. | implemented | `packages/nana-setup/tests/pi-launch-limits.test.mjs::R-2023: every process a timed-out pi --version or pi install started, pi's own child included, has ended when install, the dry run and doctor report` |
+ | R-3748 | The builder preamble and seat guide shall carry the exact committed-path sentence under Before you report and the chained pre-push scan bullet once. | implemented | `packages/nana-pack/tests/leak-scan.test.mjs::M1: exact preamble sentence and chained seat bullet` |
+ | R-3749 | WHEN only r2-a.log enters a range with two stand-in identity words, the range scanner shall return exactly its indexed count without allowlist bleed from outside the range. | implemented | `packages/nana-pack/tests/leak-scan.test.mjs::M2: identity range has no outside allowlist bleed` |
+ | R-3750 | The range scanner shall read each commit's changed blobs after the base/tip merge-base rather than dirty files, retain leaks later cleaned or deleted, exclude pre-range leaks and deletion entries, and report renames at their new paths with a short commit hash. | implemented | `packages/nana-pack/tests/leak-scan.test.mjs::M3: tip blobs range deletions and new rename paths`, `packages/nana-pack/tests/leak-scan.test.mjs::M3: history retains removed leaks from the merge-base` |
+diff --git a/docs/code-map.md b/docs/code-map.md
+index 67eb6a7b..e8869602 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -5422,12 +5422,12 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ 
+ - **purpose** — Prove install, its dry run and doctor bound pi launches and end every process those launches start.
+ - **inputs** — steps.mjs, doctor.mjs, paths.mjs, and fake pi process trees under OS temporary directories
+-- **outputs** — PASS/FAIL/SKIP lines for twenty-four requirement checks and exit 1 when any check fails
+-- **effects** — disk (temporary fixtures only), process (starts and signals fake pi process trees), process environment (temporarily changes PATH and PI_CODING_AGENT_DIR)
++- **outputs** — PASS/FAIL/SKIP lines for twenty-six requirement checks and exit 1 when any check fails
++- **effects** — disk (temporary fixtures only), process (starts and signals fake pi process trees), network (private loopback identity endpoints), process environment (temporarily changes PATH and PI_CODING_AGENT_DIR)
+ - **errors** — a failed or over-time check prints FAIL and makes the file exit nonzero
+ - **callers** — —
+ - **callees** — `packages/nana-pack/bin/worker-config.mjs`, `packages/nana-pack/tests/env-path.mjs`, `packages/nana-setup/lib/bounded-spawn.mjs`, `packages/nana-setup/lib/doctor.mjs`, `packages/nana-setup/lib/paths.mjs`, `packages/nana-setup/lib/steps.mjs`, `packages/nana-setup/tests/tmp-dir.mjs`
+-- **unresolved launches** — line 211: spawn; binding line 220; binding line 233; binding line 535; binding line 554; binding line 591 · line 337: spawn
++- **unresolved launches** — line 226: spawn; binding line 235; binding line 248; binding line 574; binding line 593; binding line 630 · line 376: spawn
+ 
+ ### `packages/nana-setup/tests/pi-registration.test.mjs`
+ 
+diff --git a/docs/requirements-tree.md b/docs/requirements-tree.md
+index b7155bc4..c1974148 100644
+--- a/docs/requirements-tree.md
++++ b/docs/requirements-tree.md
+@@ -4,7 +4,7 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+ 
+ - **CAP-01 · Maintain direction and useful context**
+   Purpose: Keep the agent aligned with the project and carry useful knowledge between work sessions.
+-  Parent: — · Rows: 489 · IDs: R-001–R-020, R-108–R-138, R-140–R-142, R-189, R-200–R-240, R-244, R-245, R-248, R-347, R-348, R-376, R-386, R-641, R-659, R-682, R-690, R-742–R-755, R-758, R-795–R-803, R-805–R-808, R-828, R-830, R-871–R-897, R-933–R-935, R-1410–R-1418, R-1710–R-1712, R-1910–R-1915, R-1970, R-1971, R-1973, R-2090, R-2092–R-2094, R-2160, R-2283–R-2285, R-2340–R-2346, R-2370–R-2376, R-2400–R-2409, R-2470–R-2473, R-2500–R-2510, R-2606–R-2613, R-2860–R-2863, R-2970–R-2977, R-2979, R-2990–R-2999, R-3188–R-3219, R-3230–R-3269, R-3290–R-3336, R-3340–R-3342, R-3350–R-3362, R-3370–R-3389, R-3410, R-3411, R-3437, R-3470–R-3474, R-3526–R-3529, R-3532–R-3537, R-3560–R-3577, R-3650, R-3698–R-3705, R-3726–R-3738, R-3747–R-3756
++  Parent: — · Rows: 494 · IDs: R-001–R-020, R-108–R-138, R-140–R-142, R-189, R-200–R-240, R-244, R-245, R-248, R-347, R-348, R-376, R-386, R-641, R-659, R-682, R-690, R-742–R-755, R-758, R-795–R-803, R-805–R-808, R-828, R-830, R-871–R-897, R-933–R-935, R-1410–R-1418, R-1710–R-1712, R-1910–R-1915, R-1970, R-1971, R-1973, R-2090, R-2092–R-2094, R-2160, R-2283–R-2285, R-2340–R-2346, R-2370–R-2376, R-2400–R-2409, R-2470–R-2473, R-2500–R-2510, R-2606–R-2613, R-2860–R-2863, R-2970–R-2977, R-2979, R-2990–R-2999, R-3188–R-3219, R-3230–R-3269, R-3290–R-3336, R-3340–R-3342, R-3350–R-3362, R-3370–R-3389, R-3410, R-3411, R-3437, R-3470–R-3474, R-3526–R-3529, R-3532–R-3537, R-3560–R-3577, R-3650, R-3698–R-3705, R-3726–R-3738, R-3747–R-3756, R-3835–R-3839
+   Kind: product
+   Deliverables: R-001, R-108, R-873, R-201, R-217, R-749
+   - **FEAT-001 · Keep goals and priorities in view**
+@@ -40,7 +40,7 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+     Purpose: Give each launched agent bounded context for its role and record each delivery.
+     Status: active
+     Also applies: R-2560, R-2561, R-2581, R-2646, R-2647, R-2655
+-    Parent: CAP-01 · Rows: 43 · IDs: R-3210–R-3219, R-3526–R-3529, R-3532–R-3537, R-3726–R-3738, R-3747–R-3756
++    Parent: CAP-01 · Rows: 48 · IDs: R-3210–R-3219, R-3526–R-3529, R-3532–R-3537, R-3726–R-3738, R-3747–R-3756, R-3835–R-3839
+     Artifacts: A-089
+   - **FEAT-003 · Index and connect existing knowledge sources**
+     Purpose: Discover, index and connect existing knowledge sources so relevant material can be retrieved across projects.
+diff --git a/docs/reviews/ci-flakes-2-2026-11-07/build-evidence.log b/docs/reviews/ci-flakes-2-2026-11-07/build-evidence.log
+new file mode 100644
+index 00000000..c783188c
+--- /dev/null
++++ b/docs/reviews/ci-flakes-2-2026-11-07/build-evidence.log
+@@ -0,0 +1,107 @@
++
++## wrong-first
++FAIL  packages/nana-setup/tests/pi-launch-limits.test.mjs  22 pass, 2 fail, 2 skip  74.1s  — exit 1
++      | FAIL M2: controlled slow exit passes inside the wait but a surviving child fails {"slow":{"started":false,"ended":false,"reason":"alive","judgedAt":1794091311849,"waitMs":2002,"details":[{"pid":73708,"atOffset":0,"first":"alive","last":"alive"}]},"alive":{"started":false,"ended":false,"reason":"alive","judgedAt":1794091313855,"waitMs":2006,"details":[{"pid":73708,"atOffset":0,"first":"alive","last":"alive"}]}}
++      | FAIL M4: reused PID is ended but the original live identity is not {"reused":{"started":false,"ended":false,"reason":"alive","judgedAt":1794091315865,"waitMs":2010,"details":[{"pid":73708,"atOffset":0,"first":"alive","last":"alive"}]},"original":{"started":false,"ended":false,"reason":"alive","judgedAt":1794091317874,"waitMs":2009,"details":[{"pid":73708,"atOffset":0,"first":"alive","last":"alive"}]}}
++
++1 files: 0 PASS, 1 FAIL, 0 SKIP, 0 WARN · checks: 22 pass, 2 fail, 2 skip · 74.5s
++failed: packages/nana-setup/tests/pi-launch-limits.test.mjs
++
++## no-match
++FAIL  packages/nana-pack/tests/leak-scan.test.mjs  6 pass, 6 fail  4.7s  — exit 1
++      | FAIL M4: literal home and temp forms honor suffix boundaries {"error":"ERR_ASSERTION","operator":"deepStrictEqual","actual":{"hits":[],"skipped":[]},"expected":{"hits":[{"path":"forms.log","commit":"f33becd","kind":"home","count":1}],"skipped":[]},"detail":{"child":{"exit":0,"signal":null}},"at":["    at fil<machine-path>","    at async check (fil<machine-path>"]}
++      | FAIL M4: Windows given and real spellings each count once {"error":"ERR_ASSERTION","operator":"deepStrictEqual","actual":{"hits":[],"skipped":[]},"expected":{"hits":[{"path":"alias.log","commit":"92f3d5a","kind":"home","count":1}],"skipped":[]},"detail":{"kind":"home","given":"short","real":"long","normalized":"<short>/log","child":{"exit":0,"signal":null}},"at":["    at fil<machine-path>","    at async check (fil<machine-path>"]}
++      | FAIL M4: every platform matches given and real machine roots once {"error":"ERR_ASSERTION","operator":"strictEqual","actual":0,"expected":1,"detail":{},"at":["    at fil<machine-path>","    at async check (fil<machine-path>"]}
++      | FAIL M6: CLI blocks hits and unread skips and rejects unknown refs {"error":"ERR_ASSERTION","operator":"strictEqual","actual":0,"expected":1,"detail":{"subcase":"home hit","expectedExit":1,"actualExit":0},"at":["    at fil<machine-path>","    at async check (fil<machine-path>"]}
++      | FAIL M7: lane end warns after build line without changing outcome or exit {"error":"ERR_ASSERTION","operator":"deepStrictEqual","actual":[],"expected":[{"kind":"home","count":1}],"detail":{"runs":[{"exit":0,"outcome":"ok","leaks":{"hits":[],"skipped":[]}},{"exit":0,"outcome":"ok","leaks":{"hits":[],"skipped":[]}},{"exit":0,"outcome":"ok","leaks":{"unavailable":"cannot scan commit range"}}]},"at":["    at fil<machine-path>","    at async check (fil<machine-path>"]}
++      | FAIL M5: CLI worker and record never echo matched text {"error":"ERR_ASSERTION","operator":"strictEqual","actual":0,"expected":1,"detail":{},"at":["    at fil<machine-path>","    at async check (fil<machine-path>"]}
++
++1 files: 0 PASS, 1 FAIL, 0 SKIP, 0 WARN · checks: 6 pass, 6 fail, 0 skip · 5.1s
++failed: packages/nana-pack/tests/leak-scan.test.mjs
++
++## double-match
++FAIL  packages/nana-pack/tests/leak-scan.test.mjs  7 pass, 5 fail  5.4s  — exit 1
++      | FAIL M4: literal home and temp forms honor suffix boundaries {"error":"ERR_ASSERTION","operator":"deepStrictEqual","actual":{"hits":[{"path":"forms.log","commit":"ab3436c","kind":"home","count":2}],"skipped":[]},"expected":{"hits":[{"path":"forms.log","commit":"ab3436c","kind":"home","count":1}],"skipped":[]},"detail":{"child":{"exit":0,"signal":null}},"at":["    at fil<machine-path>","    at async check (fil<machine-path>"]}
++      | FAIL M4: Windows given and real spellings each count once {"error":"ERR_ASSERTION","operator":"deepStrictEqual","actual":{"hits":[{"path":"alias.log","commit":"a290942","kind":"home","count":2}],"skipped":[]},"expected":{"hits":[{"path":"alias.log","commit":"a290942","kind":"home","count":1}],"skipped":[]},"detail":{"kind":"home","given":"short","real":"long","normalized":"<short>/log","child":{"exit":0,"signal":null}},"at":["    at fil<machine-path>","    at async check (fil<machine-path>"]}
++      | FAIL M4: every platform matches given and real machine roots once {"error":"ERR_ASSERTION","operator":"strictEqual","actual":2,"expected":1,"detail":{},"at":["    at fil<machine-path>","    at async check (fil<machine-path>"]}
++      | FAIL M6: CLI blocks hits and unread skips and rejects unknown refs {"error":"ERR_ASSERTION","operator":"==","actual":false,"expected":true,"detail":{"subcase":"home hit","expectedExit":1,"actualExit":1,"child":{"exit":0,"signal":null}},"at":["    at fil<machine-path>","    at async check (fil<machine-path>"]}
++      | FAIL M7: lane end warns after build line without changing outcome or exit {"error":"ERR_ASSERTION","operator":"deepStrictEqual","actual":[{"kind":"home","count":2}],"expected":[{"kind":"home","count":1}],"detail":{"runs":[{"exit":0,"outcome":"ok","leaks":{"hits":[],"skipped":[]}},{"exit":0,"outcome":"ok","leaks":{"hits":[{"path":"build.log","commit":"e6da9de","kind":"home","count":2},{"path":"build.log","commit":"e6da9de","kind":"temp","count":2}],"skipped":[]}},{"exit":0,"outcome":"ok","leaks":{"unavailable":"cannot scan commit range"}}]},"at":["    at fil<machine-path>","    at async check (fil<machine-path>"]}
++
++1 files: 0 PASS, 1 FAIL, 0 SKIP, 0 WARN · checks: 7 pass, 5 fail, 0 skip · 5.9s
++failed: packages/nana-pack/tests/leak-scan.test.mjs
++
++## no-descendants
++FAIL  packages/nana-setup/tests/pi-launch-limits.test.mjs  21 pass, 3 fail, 2 skip  89.4s  — exit 1
++      | FAIL R-2023: every process a timed-out pi --version or pi install started, pi's own child included, has ended when install, the dry run and doctor report {"elapsed":40640,"runs":[{"records":[{"pid":9923,"ppid":9913,"port":60312,"identity":"9513703f-c92e-429b-b1f6-b31aa7d22965","args":["--version"],"agentDir":null,"at":1794091748680},{"pid":9926,"ppid":9923,"port":60313,"identity":"fa7c687e-7b26-4a30-b731-b5057fd7d2c5","args":["child"],"agentDir":null,"at":1794091748711}],"returnedAt":1794091755466,"judgment":{"started":true,"ended":false,"reason":"alive","judgedAt":1794091757467,"waitMs":2001,"details":[{"pid":9923,"args":["--version"],"atOffset":0,"first":"alive","last":"alive"},{"pid":9926,"args":["child"],"atOffset":31,"first":"alive","last":"alive"}]},"stopped":true},{"records":[{"pid":10584,"ppid":10583,"port":60466,"identity":"24649f99-5127-4653-b614-d0e0410bcd38","args":["--version"],"agentDir":null,"at":1794091757720},{"pid":10585,"ppid":10584,"port":60467,"identity":"34538b44-58e6-4cfb-b55d-ec5535a92cbf","args":["child"],"agentDir":null,"at":1794091757752}],"returnedAt":1794091764504,"judgment":{"started":true,"ended":false,"reason":"alive","judgedAt":1794091766506,"waitMs":2002,"details":[{"pid":10584,"args":["--version"],"atOffset":0,"first":"alive","last":"alive"},{"pid":10585,"args":["child"],"atOffset":32,"first":"alive","last":"alive"}]},"stopped":true},{"records":[{"pid":11409,"ppid":11327,"port":60635,"identity":"a14ea885-4fe2-41f2-b07f-d16bfde1079c","args":["--version"],"agentDir":null,"at":1794091766817},{"pid":11422,"ppid":11409,"port":60636,"identity":"b6c74828-c7f3-4c8b-b5e2-0fea07c869c9","args":["child"],"agentDir":null,"at":1794091766851}],"returnedAt":1794091773693,"judgment":{"started":true,"ended":false,"reason":"alive","judgedAt":1794091775695,"waitMs":2002,"details":[{"pid":11409,"args":["--version"],"atOffset":0,"first":"alive","last":"alive"},{"pid":11422,"args":["child"],"atOffset":34,"first":"alive","last":"alive"}]},"stopped":true},{"records":[{"pid":12617,"ppid":12612,"port":60789,"identity":"df26e182-8ac6-4b3c-a9e6-1ed945844e09","args":["--version"],"agentDir":null,"at":1794091775961},{"pid":12621,"ppid":12620,"port":60790,"identity":"77fc3058-b233-426f-8870-38ff8b7e1112","args":["install","<repo>/packages/nana-pack"],"agentDir":"$TMPDIR/nana-test-8764-1sIYTL/nana-pi-launch-limit-rJ1zUD/.pi/agent","at":1794091776032},{"pid":12623,"ppid":12621,"port":60791,"identity":"d6c2eb71-78cc-4a63-89de-960680fd302d","args":["child"],"agentDir":"$TMPDIR/nana-test-8764-1sIYTL/nana-pi-launch-limit-rJ1zUD/.pi/agent","at":1794091776064}],"returnedAt":1794091783003,"judgment":{"started":true,"ended":false,"reason":"alive","judgedAt":1794091785004,"waitMs":2001,"details":[{"pid":12617,"args":["--version"],"atOffset":0,"first":"gone","last":"gone"},{"pid":12621,"args":["install","<repo>/packages/nana-pack"],"atOffset":71,"first":"alive","last":"alive"},{"pid":12623,"args":["child"],"atOffset":103,"first":"alive","last":"alive"}]},"stopped":true}],"afterSelfExit":[{"pid":9923,"result":"after self-exit: gone"},{"pid":9926,"result":"after self-exit: gone"},{"pid":10584,"result":"after self-exit: gone"},{"pid":10585,"result":"after self-exit: gone"},{"pid":11409,"result":"after self-exit: gone"},{"pid":11422,"result":"after self-exit: gone"},{"pid":12617,"result":"after self-exit: gone"},{"pid":12621,"result":"after self-exit: gone"},{"pid":12623,"result":"after self-exit: gone"}]}
++      | FAIL R-2130: a SIGKILL of install's whole process group ends the pi launch it waits on within the parent check and the signal grace {"started":true,"pids":[14920,14907,14923],"pidsFile":"$TMPDIR/nana-test-8764-1sIYTL/nana-pi-launch-limit-rJ4sqt/pids.jsonl","dead":false,"elapsed":2205,"bound":2200,"boundBelowHang":true}
++      | FAIL R-2131: a SIGKILL of install alone ends the pi launch it waits on within the parent check and the signal grace {"started":true,"pids":[15146,15079,15147],"pidsFile":"$TMPDIR/nana-test-8764-1sIYTL/nana-pi-launch-limit-DQJnuX/pids.jsonl","dead":false,"elapsed":2205,"bound":2200,"boundBelowHang":true}
++
++1 files: 0 PASS, 1 FAIL, 0 SKIP, 0 WARN · checks: 21 pass, 3 fail, 2 skip · 90.3s
++failed: packages/nana-setup/tests/pi-launch-limits.test.mjs
++
++## runner-final
++PASS  packages/nana-pack/tests/test-runner-parallel.test.mjs  11 pass  32.6s
++PASS  packages/nana-pack/tests/test-runner.test.mjs           53 pass  30.2s
++
++2 files: 2 PASS, 0 FAIL, 0 SKIP, 0 WARN · checks: 64 pass, 0 fail, 0 skip · 63.2s
++
++## map
++
++> nana-pi@0.5.0 map
++> node scripts/code-map.mjs --write
++
++docs/code-map.md: 568 modules
++
++## map-check
++
++> nana-pi@0.5.0 map:check
++> node scripts/code-map.mjs --check
++
++code map: 568 modules over scripts, apps/desk, apps/bench, packages/nana-pack/lib, packages/nana-pack/bin, packages/nana-pack/extensions, packages/nana-knowledge/lib, packages/nana-knowledge/bin, packages/nana-knowledge/extensions, packages/nana-stage/lib, packages/nana-stage/extensions, packages/nana-setup/lib, packages/nana-setup/bin, packages/nana-setup/claude/hooks, packages/nana-pack/tests, packages/nana-knowledge/tests, packages/nana-stage/tests, packages/nana-setup/tests, apps/desk/test, apps/bench/test; 0 without a usable contract header; 0 problem(s)
++
++## tree
++
++> nana-pi@0.5.0 req:tree
++> node scripts/requirements-tree.mjs --write
++
++requirements tree: 0 problems; rows 2601; features 43
++deliverables: 21 of 23 made and read by code, 15 more parked
++
++## readme
++
++> nana-pi@0.5.0 readme:check
++> node scripts/readme-check.mjs
++
++readme: 926 claims checked; 0 problem(s)
++
++## touched
++PASS  packages/nana-pack/tests/leak-scan.test.mjs          12 pass  18.0s
++PASS  packages/nana-setup/tests/pi-launch-limits.test.mjs  24 pass, 2 skip  66.2s
++
++2 files: 2 PASS, 0 FAIL, 0 SKIP, 0 WARN · checks: 36 pass, 0 fail, 2 skip · 85.0s
++
++## trace
++requirements: 2601 total (2219 implemented · 7 planned · 216 retired · 154 untested · 5 violated); 2226 traced by tests
++ears: 0 rows off form (allowance 0)
++
++## install-check
++pi: ~/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/cli.js
++node: ~/.hermes/node/bin/node
++PASS install
++PASS pi-subagents
++PASS pi list nana-pack
++PASS pi list nana-knowledge
++PASS pi session
++PASS pi turn
++PASS pi post-edit
++PASS pi-review
++PASS hook set
++PASS hook memory making
++PASS hook shared memory
++PASS hook roster notice
++PASS hook verifier pipe (Bash)
++PASS hook adoption
++PASS hook objective
++PASS doctor
++PASS pi-worker
++PASS readme checklist
+diff --git a/docs/reviews/ci-flakes-2-2026-11-07/build-report.md b/docs/reviews/ci-flakes-2-2026-11-07/build-report.md
+new file mode 100644
+index 00000000..4e091417
+--- /dev/null
++++ b/docs/reviews/ci-flakes-2-2026-11-07/build-report.md
+@@ -0,0 +1,67 @@
++# ci-flakes-2 build record
++
++Feature: FEAT-041 · Shape each agent's context by role
++
++## Changes
++
++Requirements were added first as R-3835–R-3839, in M1–M5 order. No shares changed.
++
++- M1 / R-3835: `packages/nana-pack/tests/leak-scan.test.mjs` calls the production spelling matcher directly for the platform/alias matrix. The default-temp integration checks remain. `packages/nana-pack/lib/leak-scan.mjs` now exports `machineCount`; its existing scanner caller is unchanged. No matching algorithm changed.
++- M2 / R-3836: `packages/nana-setup/tests/pi-launch-limits.test.mjs` gives each fixture process a private loopback endpoint and random lifetime identity. The judge probes that identity, not PID occupancy. Its original two-second wait and self-exit exclusion remain. A controlled-clock test accepts a slow exit inside that wait and rejects a survivor.
++- M3 / R-3837: both changed cases retain their assertions and fail with broken production code; mutation pairs appear below.
++- M4 / R-3838: the judge accepts a replacement identity at the same recorded PID, but rejects the original live identity. The controlled test injects identity lookup, clock and pause, following the controlled deadline precedent.
++- M5 / R-3839: native Windows runs all four timeout scenarios twice, with `npm: false` and `npm: true`. Other platforms retain four scenarios. The asynchronous case budget is the existing per-scenario bound times the scenario count, not a wider launch or exit margin.
++
++## Exported CI log diagnosis
++
++The exported logs were read only; none was copied into the repository.
++
++All three leak failures have `operator: "==", actual: false, expected: true`, with the stack at `check`, after the last git child exited zero. The matcher assertions use equality, whereas the harness uses `assert.ok(Date.now()-started<=60000)`. Therefore these are the harness's elapsed-time assertion, not root-count failures. The case created 54 separate git repositories and committed each before checking it. Directly exercising the production matcher removes 48 such setups, leaving six default-temp integration fixtures. The 60-second harness limit stays unchanged.
++
++The launch log's fourth scenario reports a completed version PID as alive while the install PID and its child are gone. All are gone at the later self-exit observation. PID reuse is consistent with this log, but the log cannot prove reuse or distinguish it from delayed exit: it records only PIDs. The fix measures fixture lifetime identity, accepts exit inside the existing wait, and keeps rejecting a surviving original process. It does not assume the logged PID was necessarily reused.
++
++## Wrong-code-first and mutation pairs
++
++Commands below use the path-filtered repository runner; logs are in `build-evidence.log`.
++
++| Case | Wrong code | Wrong exit | Restored exit |
++|---|---|---:|---:|
++| M1 root matrix | `machineCount` returns zero | 1 | 0 |
++| M1 root matrix | production matcher doubles each count | 1 | 0 |
++| M2 slow exit, M4 reuse | original PID-only judge ignores identity and controlled-clock seams | 1; both new tests fail | 0 |
++| R-2023 cleanup | relay `killTree` kills only its direct child, omitting tree cleanup | 1; R-2023 reports original fixture processes alive | 0 |
++
++The cleanup mutation was run on macOS against the same relay cleanup call used by both Windows launch paths. Native Windows execution and path-specific Windows mutation runs were not available locally; main's CI owns Windows execution under the plan. The mutation was restored; `bounded-spawn-child.mjs` has no final diff.
++
++## Existing test edits
++
++- Leak-scan M4 machine-root case: replace repeated git setup with calls to the production matcher; retain default-temp scanner integration and exact-one assertions.
++- R-2023: await identity-aware judgment, require identity records and an actual child record, and enumerate both Windows fixture types.
++- R-2890, R-2891, R-2892: await the now-asynchronous judge. Their assertions are unchanged. The invalid-record array uses `Promise.all`.
++- No test was deleted. The only new test declarations are M2 and M4 from the brief. No new sealed tunable was introduced.
++- The harness accepts a case-specific bound so it can actually await all four or eight timeout scenarios. The previous synchronous case prevented its timer from firing during those launches.
++
++## Precedent and departures
++
++All three named precedent files were read in full before design.
++
++- Leak-scan precedent retained: same matcher, same root matrix, same default-temp integration, same bounded harness. Departure: make the existing private matcher public in its original module and import it through the existing module loader. Reason: git subprocess scheduling is not part of spelling correctness. No helper was copied or moved.
++- Launch-limit precedent retained: fake pi tree, original launch limits, original exit wait, self-exit exclusion, observational judge and no judge cleanup. Departure: loopback lifetime identity instead of PID-only probes for these fixtures. Reason: an occupied PID cannot distinguish the original process from a replacement. Existing probe-error tests continue exercising the injected kill seam.
++- Context-anatomy precedent retained: separate semantic proof from elapsed wall time; use injected time and process boundaries for deterministic timing cases.
++
++## Validation before commit
++
++| Command | Exit | Result |
++|---|---:|---|
++| `npm run map:impact -- packages/nana-pack/lib/leak-scan.mjs packages/nana-setup/tests/pi-launch-limits.test.mjs packages/nana-pack/tests/leak-scan.test.mjs` | 0 | inspected before changes |
++| `npm run map:impact -- packages/nana-setup/lib/bounded-spawn-child.mjs` | 0 | inspected before temporary mutation |
++| `npm run map` | 0 | regenerated map |
++| `npm run map:check` | 0 | map valid |
++| `npm run req:tree` | 0 | 0 problems |
++| `npm run readme:check` | 0 | README checks pass |
++| `node scripts/test.mjs packages/nana-pack/tests/leak-scan.test.mjs packages/nana-setup/tests/pi-launch-limits.test.mjs` | 0 | 36 pass, 0 fail, 2 Windows-only skips |
++| `node scripts/test.mjs test-runner` | 0 | 64 pass, 0 fail |
++| `node scripts/requirements-trace.mjs` | 0 | 0 rows off EARS form; trace valid |
++| `node packages/nana-setup/bin/install-check.mjs` | 0 | all install checks pass |
++
++CI covers the full suite per `AGENTS.md`; no local full-suite run, push, CI read, issue operation or review session was performed. None of the supplied FEAT-041 known bugs was changed. No Windows result is claimed.
+diff --git a/packages/nana-pack/lib/leak-scan.mjs b/packages/nana-pack/lib/leak-scan.mjs
+index 5b5f4395..47485329 100644
+--- a/packages/nana-pack/lib/leak-scan.mjs
++++ b/packages/nana-pack/lib/leak-scan.mjs
+@@ -20,7 +20,7 @@ function machineForms(value, platform) {
+   if (platform === 'win32' && /^[a-z]:\//i.test(slash)) forms.push(`/${slash[0]}/${slash.slice(3)}`);
+   return [...new Set(forms)].filter(Boolean);
+ }
+-function machineCount(text, value, platform, resolveRealPath) {
++export function machineCount(text, value, platform, resolveRealPath) {
+   const spellings = value ? [value, resolveRealPath(value)] : [value];
+   const forms = [...new Set(spellings.flatMap(spelling=>machineForms(spelling, platform)))];
+   if (!forms.length) return 0;
+diff --git a/packages/nana-pack/tests/leak-scan.test.mjs b/packages/nana-pack/tests/leak-scan.test.mjs
+index 9886b1c4..3d8f196e 100644
+--- a/packages/nana-pack/tests/leak-scan.test.mjs
++++ b/packages/nana-pack/tests/leak-scan.test.mjs
+@@ -116,18 +116,16 @@ await check('M4: Windows given and real spellings each count once',async()=>{
+     }
+   }
+ });
+-// req: R-3751
++// req: R-3751 R-3835 R-3837
+ await check('M4: every platform matches given and real machine roots once',async()=>{
+-  const {scanCommitRange}=await api();
++  const {scanCommitRange,machineCount}=await api();
+   for (const platform of ['darwin','linux','win32']) {
+     for (const kind of ['home','temp']) {
+       for (const [given,real] of [['/var/folders/fixture/T','/private/var/folders/fixture/T'],['/private/var/folders/fixture/T','/var/folders/fixture/T']]) {
+         for (const spelling of [given,real]) {
+           for (const ending of ['',' \t\r\n']) {
+-            const f=fixture();put(f.cwd,'alias.log',spelling+'/log'+ending);commit(f.cwd);
+-            const opts={...options(f),platform,[kind==='home'?'home':'tmp']:given,realPath:value=>value===given?real:value};
+-            const result=scanCommitRange(opts);
+-            assert.equal(result.hits.length,1);assert.equal(result.hits[0].kind,kind);assert.equal(result.hits[0].count,1);
++            // The matcher owns spelling semantics; repeated git setup must not consume the case's deadline.
++            assert.equal(machineCount(spelling+'/log'+ending,given,platform,value=>value===given?real:value),1);
+           }
+         }
+       }
+diff --git a/packages/nana-setup/tests/pi-launch-limits.test.mjs b/packages/nana-setup/tests/pi-launch-limits.test.mjs
+index 09f8e1ec..5ae2b987 100644
+--- a/packages/nana-setup/tests/pi-launch-limits.test.mjs
++++ b/packages/nana-setup/tests/pi-launch-limits.test.mjs
+@@ -3,11 +3,12 @@
+  * @module packages/nana-setup/tests/pi-launch-limits.test.mjs
+  * @purpose Prove install, its dry run and doctor bound pi launches and end every process those launches start.
+  * @inputs steps.mjs, doctor.mjs, paths.mjs, and fake pi process trees under OS temporary directories
+- * @outputs PASS/FAIL/SKIP lines for twenty-four requirement checks and exit 1 when any check fails
+- * @effects disk (temporary fixtures only), process (starts and signals fake pi process trees), process environment (temporarily changes PATH and PI_CODING_AGENT_DIR)
++ * @outputs PASS/FAIL/SKIP lines for twenty-six requirement checks and exit 1 when any check fails
++ * @effects disk (temporary fixtures only), process (starts and signals fake pi process trees), network (private loopback identity endpoints), process environment (temporarily changes PATH and PI_CODING_AGENT_DIR)
+  * @errors a failed or over-time check prints FAIL and makes the file exit nonzero
+  */
+ import { spawn, spawnSync } from "node:child_process";
++import { connect } from "node:net";
+ import * as fs from "node:fs";
+ import * as os from "node:os";
+ import * as path from "node:path";
+@@ -46,18 +47,14 @@ const expectedPack = path.join(repoRoot, "packages", "nana-pack");
+ const cases = [];
+ let fails = 0;
+ 
+-function check(title, run) {
+-	cases.push({ title, run });
++function check(title, run, limit = CASE_LIMIT_MS) {
++	cases.push({ title, run, limit });
+ }
+ 
+ function sleep(ms) {
+ 	return new Promise((resolve) => setTimeout(resolve, ms));
+ }
+ 
+-function sleepSync(ms) {
+-	Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+-}
+-
+ function probeProcess(pid, kill = process.kill) {
+ 	try { kill(pid, 0); return "alive"; }
+ 	catch (error) { return error?.code === "ESRCH" ? "gone" : error?.code ?? "unknown error"; }
+@@ -76,40 +73,58 @@ function readPids(file) {
+ 	return [...new Set(readPidRecords(file).flatMap(({ pid, ppid }) => [pid, ppid]).filter((pid) => Number.isInteger(pid) && pid > 0))];
+ }
+ 
+-function judgeRun(records, { kill = process.kill } = {}) {
+-	const judgeStartedAt = Date.now();
++// The fixture's private endpoint identifies its lifetime, unlike a reusable PID.
++function readIdentity(record) {
++	return new Promise(resolve => {
++		const socket = connect({ host: "127.0.0.1", port: record.port });
++		let text = "";
++		const done = value => { socket.destroy(); resolve(value); };
++		socket.setTimeout(PID_POLL_MS, () => done("probe timeout"));
++		socket.on("data", chunk => { text += chunk; });
++		socket.on("end", () => done(text));
++		socket.on("error", error => done(error.code === "ECONNREFUSED" ? null : `probe ${error.code}`));
++	});
++}
++
++async function judgeRun(records, { kill = process.kill, identity = readIdentity, now: clock = Date.now, pause = sleep } = {}) {
++	const judgeStartedAt = clock();
+ 	const valid = records.map((record) => ({
+ 		record,
+ 		problem: !Number.isInteger(record?.pid) || record.pid <= 0 || !Number.isInteger(record?.ppid) || record.ppid <= 0 || !Number.isFinite(record?.at)
+ 			? `invalid record ${JSON.stringify(record)}` : null,
+ 	}));
+ 	const starts = valid.filter(({ problem }) => !problem).map(({ record }) => record.at);
+-	const deadline = starts.length ? Math.min(...starts) + HANG_MS - SELF_EXIT_MARGIN_MS : Date.now();
+-	const waitEnd = Math.min(Date.now() + PID_POLL_MS, deadline);
++	const deadline = starts.length ? Math.min(...starts) + HANG_MS - SELF_EXIT_MARGIN_MS : clock();
++	const waitEnd = Math.min(clock() + PID_POLL_MS, deadline);
+ 	const seen = valid.map(({ record, problem }) => ({ record, problem, ended: false, first: null, last: null, firstAt: null }));
+ 	let judgedTooLate = false;
+ 	for (;;) {
+-		const now = Date.now();
++		const now = clock();
+ 		if (now >= deadline) { judgedTooLate = !seen.some((item) => item.first !== null); break; }
+ 		if (now >= waitEnd) break;
+ 		for (const item of seen) {
+ 			if (item.problem || item.ended) continue;
+-			const result = probeProcess(item.record.pid, kill);
++			const current = item.record.identity ? await identity(item.record) : undefined;
++			// An async probe must not turn the fixture's eventual self-exit into cleanup proof.
++			if (clock() >= deadline) { judgedTooLate = true; break; }
++			const result = current === undefined ? probeProcess(item.record.pid, kill)
++				: current === null || (current !== item.record.identity && !current.startsWith("probe ")) ? "gone"
++					: current === item.record.identity ? "alive" : current;
+ 			item.first ??= result;
+ 			item.firstAt ??= now;
+ 			item.last = result;
+ 			if (result === "gone") item.ended = true;
+ 		}
+-		if (seen.every((item) => item.ended || item.problem)) break;
+-		if (Date.now() >= deadline) { judgedTooLate = !seen.some((item) => item.first !== null); break; }
+-		if (Date.now() >= waitEnd) break;
+-		sleepSync(Math.min(25, Math.max(1, waitEnd - Date.now())));
++		if (judgedTooLate || seen.every((item) => item.ended || item.problem)) break;
++		if (clock() >= deadline) { judgedTooLate = !seen.some((item) => item.first !== null); break; }
++		if (clock() >= waitEnd) break;
++		await pause(Math.min(25, Math.max(1, waitEnd - clock())));
+ 	}
+ 	const invalid = seen.find((item) => item.problem)?.problem;
+ 	const reason = invalid ?? (judgedTooLate ? "judged too late" : seen.find((item) => !item.ended)?.last ?? "stopped");
+ 	const ended = !judgedTooLate && seen.length > 0 && seen.every((item) => item.ended && !item.problem);
+ 	const distinct = new Set(valid.flatMap(({ record }) => [record?.pid, record?.ppid]).filter((pid) => Number.isInteger(pid) && pid > 0));
+-	return { started: distinct.size >= 3, ended, reason, judgedAt: Date.now(), waitMs: Date.now() - judgeStartedAt, details: seen.map(({ record, problem, first, last }) => ({ pid: record?.pid, args: record?.args, atOffset: record?.at - (starts.length ? Math.min(...starts) : judgeStartedAt), first: problem ?? first, last: problem ?? last })) };
++	return { started: distinct.size >= 3, ended, reason, judgedAt: clock(), waitMs: clock() - judgeStartedAt, details: seen.map(({ record, problem, first, last }) => ({ pid: record?.pid, args: record?.args, atOffset: record?.at - (starts.length ? Math.min(...starts) : judgeStartedAt), first: problem ?? first, last: problem ?? last })) };
+ }
+ 
+ async function waitFor(predicate, limit = PID_POLL_MS) {
+@@ -128,7 +143,7 @@ function makeFixture(target, { registerKnowledge = false, npm = false } = {}) {
+ 	const pids = path.join(home, "pids.jsonl");
+ 	fs.mkdirSync(bin);
+ 	const hang = path.join(bin, "hang.cjs");
+-	const hangBody = `const fs = require("node:fs");\nconst { spawn } = require("node:child_process");\nfs.appendFileSync(process.env.PIDS_FILE, JSON.stringify({ pid: process.pid, ppid: process.ppid, args: process.argv.slice(2), agentDir: process.env.PI_CODING_AGENT_DIR ?? null, at: Date.now() }) + "\\n");\nif (process.env.IGNORE_SIGINT) process.on("SIGINT", () => {});\nif (process.argv[2] === "child") { setTimeout(() => process.exit(0), Number(process.env.HANG_MS)); return; }\nconst args = process.argv.slice(2);\nconst target = process.env.HANG_TARGET;\nif (args[0] === "--version" && target !== "version") { process.stdout.write("1.0.2\\n"); process.exit(0); }\nif (args[0] === "install" && target !== "install") process.exit(0);\nconst delay = Number(process.env.CHILD_DELAY_MS);\nsetTimeout(() => spawn(process.execPath, [__filename, "child"], { stdio: "inherit", env: process.env }), Number.isFinite(delay) && delay > 0 ? delay : 0);\nsetTimeout(() => process.exit(0), Number(process.env.HANG_MS));\n`;
++	const hangBody = `const fs = require("node:fs");\nconst { spawn } = require("node:child_process");\nconst identity = require("node:crypto").randomUUID();\nconst endpoint = require("node:net").createServer(socket => { socket.on("error", () => {}); socket.end(identity); });\nendpoint.listen(0, "127.0.0.1", () => { fs.appendFileSync(process.env.PIDS_FILE, JSON.stringify({ pid: process.pid, ppid: process.ppid, port: endpoint.address().port, identity, args: process.argv.slice(2), agentDir: process.env.PI_CODING_AGENT_DIR ?? null, at: Date.now() }) + "\\n"); run(); });\nfunction run() {\nif (process.env.IGNORE_SIGINT) process.on("SIGINT", () => {});\nif (process.argv[2] === "child") { setTimeout(() => process.exit(0), Number(process.env.HANG_MS)); return; }\nconst args = process.argv.slice(2);\nconst target = process.env.HANG_TARGET;\nif (args[0] === "--version" && target !== "version") { process.stdout.write("1.0.2\\n"); process.exit(0); }\nif (args[0] === "install" && target !== "install") process.exit(0);\nconst delay = Number(process.env.CHILD_DELAY_MS);\nsetTimeout(() => spawn(process.execPath, [__filename, "child"], { stdio: "inherit", env: process.env }), Number.isFinite(delay) && delay > 0 ? delay : 0);\nsetTimeout(() => process.exit(0), Number(process.env.HANG_MS));\n}\n`;
+ 	fs.writeFileSync(hang, hangBody);
+ 	if (process.platform === "win32") {
+ 		if (npm) {
+@@ -258,15 +273,15 @@ function withFixtureEnv(fixture, run) {
+ 	}
+ }
+ 
+-function timedStep(target, dryRun = false, runLimit = LIMIT_MS) {
+-	const fixture = makeFixture(target, { registerKnowledge: target === "install" });
++function timedStep(target, dryRun = false, runLimit = LIMIT_MS, npm = false) {
++	const fixture = makeFixture(target, { registerKnowledge: target === "install", npm });
+ 	const start = Date.now();
+ 	const rows = withFixtureEnv(fixture, () => stepPiRegister(fixture.layout, { dryRun }, { env: fixture.env, limits: { version: runLimit, install: runLimit }, platform: () => process.platform }));
+ 	return { ...fixture, elapsed: Date.now() - start, rows, row: rows.find(({ label }) => label === "pi packages") };
+ }
+ 
+-function timedDoctor(runLimit = LIMIT_MS) {
+-	const fixture = makeFixture("version");
++function timedDoctor(runLimit = LIMIT_MS, npm = false) {
++	const fixture = makeFixture("version", { npm });
+ 	const start = Date.now();
+ 	const rows = withFixtureEnv(fixture, () => diagnose(fixture.layout, { projectDir: fixture.home, pi: { env: fixture.env, limits: { version: runLimit, install: runLimit }, platform: () => process.platform } }));
+ 	return { ...fixture, elapsed: Date.now() - start, rows, row: rows.find(({ label }) => label === "pi executable") };
+@@ -310,26 +325,50 @@ check("R-2022: a pi install that hangs makes install stop at the limit, report p
+ 	return { ok: run.elapsed >= LIMIT_MS && run.elapsed < RELAY_ELAPSED_BOUND_MS && run.row?.status === "problem" && detail.includes(`pi install ${expectedPack}`) && detail.includes(`${LIMIT_MS / 1_000} s`) && detail.includes("stopped") && installExitCode(run.rows) === 1, detail: JSON.stringify({ elapsed: run.elapsed, row: run.row }) };
+ });
+ 
+-// req: R-2023
+-check("R-2023: every process a timed-out pi --version or pi install started, pi's own child included, has ended when install, the dry run and doctor report", () => {
++// req: R-2023 R-3837 R-3839
++check("R-2023: every process a timed-out pi --version or pi install started, pi's own child included, has ended when install, the dry run and doctor report", async () => {
+ 	const startedAt = Date.now();
+-	const runCases = [() => timedStep("version", false, START_ALLOWANCE_MS), () => timedStep("version", true, START_ALLOWANCE_MS), () => timedDoctor(START_ALLOWANCE_MS), () => timedStep("install", false, START_ALLOWANCE_MS)];
++	const runCases = (process.platform === "win32" ? [false, true] : [false]).flatMap(npm => [() => timedStep("version", false, START_ALLOWANCE_MS, npm), () => timedStep("version", true, START_ALLOWANCE_MS, npm), () => timedDoctor(START_ALLOWANCE_MS, npm), () => timedStep("install", false, START_ALLOWANCE_MS, npm)]);
+ 	const observed = [];
+ 	for (const runCase of runCases) {
+ 		const run = runCase();
+ 		const records = readPidRecords(run.pids);
+ 		const returnedAt = Date.now();
+-		const judgment = judgeRun(records);
+-		observed.push({ records, returnedAt, judgment, stopped: run.row?.detail.includes("stopped") && run.row.detail.includes(`${START_ALLOWANCE_MS / 1_000} s`) });
++		const judgment = await judgeRun(records);
++		observed.push({ records, returnedAt, judgment,
++			identified: records.every(record => typeof record.identity === "string" && Number.isInteger(record.port)),
++			childStarted: records.some(record => record.args?.[0] === "child"),
++			stopped: run.row?.detail.includes("stopped") && run.row.detail.includes(`${START_ALLOWANCE_MS / 1_000} s`) });
+ 	}
+ 	const unended = observed.flatMap(({ judgment, records }) => judgment.ended ? [] : records.filter((record) => record?.pid));
+ 	let afterSelfExit = [];
+ 	if (unended.length) {
+ 		const until = Math.max(...unended.map(({ at }) => at + HANG_MS + SELF_EXIT_MARGIN_MS));
+-		while (Date.now() < until) sleepSync(Math.min(25, until - Date.now()));
++		while (Date.now() < until) await sleep(Math.min(25, until - Date.now()));
+ 		afterSelfExit = unended.map(({ pid }) => ({ pid, result: probeProcess(pid) === "gone" ? "after self-exit: gone" : "after self-exit: alive" }));
+ 	}
+-	return { ok: observed.every(({ judgment, stopped }) => judgment.started && judgment.ended && stopped), detail: JSON.stringify({ elapsed: Date.now() - startedAt, runs: observed, afterSelfExit }) };
++	return { ok: observed.every(({ judgment, stopped, identified, childStarted }) => judgment.started && judgment.ended && stopped && identified && childStarted), detail: JSON.stringify({ elapsed: Date.now() - startedAt, runs: observed, afterSelfExit }) };
++}, CASE_LIMIT_MS * (process.platform === "win32" ? 8 : 4));
++
++// req: R-3836
++check("M2: controlled slow exit passes inside the wait but a surviving child fails", async () => {
++	let now = Date.now();
++	const record = { pid: process.pid, ppid: process.ppid, at: now, identity: "launch" };
++	const options = { now: () => now, pause: async ms => { now += ms; }, identity: async () => now - record.at < PID_POLL_MS / 2 ? "launch" : null };
++	const slow = await judgeRun([record], options);
++	now = record.at;
++	const alive = await judgeRun([record], { ...options, identity: async () => "launch" });
++	return { ok: slow.ended && slow.waitMs >= PID_POLL_MS / 2 && !alive.ended, detail: JSON.stringify({ slow, alive }) };
++});
++
++// req: R-3838
++check("M4: reused PID is ended but the original live identity is not", async () => {
++	let now = Date.now();
++	const record = { pid: process.pid, ppid: process.ppid, at: now, identity: "original" };
++	const options = { now: () => now, pause: async ms => { now += ms; } };
++	const reused = await judgeRun([record], { ...options, identity: async () => "replacement" });
++	const original = await judgeRun([record], { ...options, identity: async () => "original" });
++	return { ok: reused.ended && !original.ended, detail: JSON.stringify({ reused, original }) };
+ });
+ 
+ // req: R-2890
+@@ -337,7 +376,7 @@ check("R-2890: a recorded pid still alive when the judge's wait ends makes the r
+ 	const bystander = spawn(process.execPath, ["-e", `process.on("message", (m) => { if (m === "ping") process.send("pong"); }); setTimeout(() => process.exit(0), ${HANG_MS});`], { stdio: ["ignore", "ignore", "ignore", "ipc"] });
+ 	try {
+ 		const record = { pid: bystander.pid, ppid: process.pid, args: ["bystander"], at: Date.now() };
+-		const result = judgeRun([record]);
++		const result = await judgeRun([record]);
+ 		const answered = new Promise((resolve) => {
+ 			bystander.once("message", (message) => resolve(message === "pong"));
+ 			bystander.once("error", () => resolve(false));
+@@ -351,17 +390,17 @@ check("R-2890: a recorded pid still alive when the judge's wait ends makes the r
+ });
+ 
+ // req: R-2891
+-check("R-2891: a run judged after its fixture could have ended by itself, or holding a record with no start time, reads not ended with the reason named", () => {
+-	const late = judgeRun([{ pid: 1, ppid: 2, args: ["late"], at: Date.now() - HANG_MS + SELF_EXIT_MARGIN_MS / 2 }]);
+-	const missing = judgeRun([{ pid: 1, ppid: 2, args: ["missing"] }]);
++check("R-2891: a run judged after its fixture could have ended by itself, or holding a record with no start time, reads not ended with the reason named", async () => {
++	const late = await judgeRun([{ pid: 1, ppid: 2, args: ["late"], at: Date.now() - HANG_MS + SELF_EXIT_MARGIN_MS / 2 }]);
++	const missing = await judgeRun([{ pid: 1, ppid: 2, args: ["missing"] }]);
+ 	return { ok: !late.ended && late.reason.includes("judged too late") && !missing.ended && missing.reason.includes("invalid record"), detail: JSON.stringify({ late, missing }) };
+ });
+ 
+ // req: R-2892
+-check("R-2892: a probe error other than ESRCH, or a record without a positive integer pid and ppid, makes the judge report its run not ended and name it", () => {
+-	const e = judgeRun([{ pid: process.pid, ppid: process.ppid, at: Date.now(), args: [] }], { kill: () => { const error = new Error("invalid"); error.code = "EINVAL"; throw error; } });
+-	const p = judgeRun([{ pid: process.pid, ppid: 1, at: Date.now(), args: [] }], { kill: () => { const error = new Error("denied"); error.code = "EPERM"; throw error; } });
+-	const invalid = [judgeRun([{ pid: 0, ppid: 1, at: Date.now() }]), judgeRun([{ pid: "123", ppid: 1, at: Date.now() }]), judgeRun([{ pid: 1, at: Date.now() }])];
++check("R-2892: a probe error other than ESRCH, or a record without a positive integer pid and ppid, makes the judge report its run not ended and name it", async () => {
++	const e = await judgeRun([{ pid: process.pid, ppid: process.ppid, at: Date.now(), args: [] }], { kill: () => { const error = new Error("invalid"); error.code = "EINVAL"; throw error; } });
++	const p = await judgeRun([{ pid: process.pid, ppid: 1, at: Date.now(), args: [] }], { kill: () => { const error = new Error("denied"); error.code = "EPERM"; throw error; } });
++	const invalid = await Promise.all([judgeRun([{ pid: 0, ppid: 1, at: Date.now() }]), judgeRun([{ pid: "123", ppid: 1, at: Date.now() }]), judgeRun([{ pid: 1, at: Date.now() }])]);
+ 	return { ok: !e.ended && e.reason.includes("EINVAL") && !p.ended && p.reason.includes("EPERM") && invalid.every((item) => !item.ended && item.reason.includes("invalid record")), detail: JSON.stringify({ e, p, invalid }) };
+ });
+ 
+@@ -626,7 +665,7 @@ for (const testCase of cases) {
+ 	try {
+ 		const result = await Promise.race([
+ 			Promise.resolve().then(testCase.run),
+-			new Promise((resolve) => { timer = setTimeout(() => resolve({ ok: false, detail: `case exceeded ${CASE_LIMIT_MS} ms` }), CASE_LIMIT_MS); }),
++			new Promise((resolve) => { timer = setTimeout(() => resolve({ ok: false, detail: `case exceeded ${testCase.limit} ms` }), testCase.limit); }),
+ 		]);
+ 		if (result?.skip) console.log("SKIP", testCase.title, result.skip);
+ 		else console.log(result?.ok ? "PASS" : "FAIL", testCase.title, result?.ok ? "" : result?.detail ?? "");

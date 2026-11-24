@@ -1,0 +1,309 @@
+diff --git a/docs/code-map.md b/docs/code-map.md
+index 11f34a66..22991596 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -5,7 +5,7 @@ contract header at the top of each module; `npm run map:check` fails when this f
+ and the code disagree (G-009, G-010). `npm run map:impact <file...>` prints a
+ change's transitive callers and callees (G-011).
+ 
+-Covers `scripts`, `apps/desk`, `apps/bench`, `packages/nana-pack/lib`, `packages/nana-pack/bin`, `packages/nana-pack/extensions`, `packages/nana-knowledge/lib`, `packages/nana-knowledge/bin`, `packages/nana-knowledge/extensions`, `packages/nana-stage/lib`, `packages/nana-stage/extensions`, `packages/nana-setup/lib`, `packages/nana-setup/bin`, `packages/nana-setup/claude/hooks`, `packages/nana-pack/tests`, `packages/nana-knowledge/tests`, `packages/nana-stage/tests`, `packages/nana-setup/tests`, `apps/desk/test`, `apps/bench/test` — 283 modules, as declared in
++Covers `scripts`, `apps/desk`, `apps/bench`, `packages/nana-pack/lib`, `packages/nana-pack/bin`, `packages/nana-pack/extensions`, `packages/nana-knowledge/lib`, `packages/nana-knowledge/bin`, `packages/nana-knowledge/extensions`, `packages/nana-stage/lib`, `packages/nana-stage/extensions`, `packages/nana-setup/lib`, `packages/nana-setup/bin`, `packages/nana-setup/claude/hooks`, `packages/nana-pack/tests`, `packages/nana-knowledge/tests`, `packages/nana-stage/tests`, `packages/nana-setup/tests`, `apps/desk/test`, `apps/bench/test` — 284 modules, as declared in
+ `code-map.config.json`.
+ 
+ **Layer direction** (G-007): a module may import from its own layer or the one
+@@ -1624,6 +1624,16 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **callers** — —
+ - **callees** — `packages/nana-pack/lib/config.ts`, `packages/nana-pack/tests/tmp-dir.mjs`
+ 
++### `packages/nana-pack/tests/git-only-path.mjs`
++
++- **purpose** — Build a child PATH folder that resolves to git and nothing else, for CLI fixtures pinning a missing-tool outcome.
++- **inputs** — A temporary directory to hold the POSIX symlink.
++- **outputs** — The PATH folder a child process should use.
++- **effects** — disk (POSIX: creates one symlink under the given directory); process (runs `which`/`where` to locate git)
++- **errors** — Throws when git cannot be located, or when the resolved win32 git folder also holds uvx
++- **callers** — `packages/nana-pack/tests/template-acceptance.test.mjs`, `packages/nana-pack/tests/template-release.test.mjs`
++- **callees** — —
++
+ ### `packages/nana-pack/tests/handoff-artifact.test.mjs`
+ 
+ - **purpose** — Pins the continuity path — compaction writes the handoff artifact to the user-scope store and the next fresh session picks it up, told to update it in place
+@@ -2012,7 +2022,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **effects** — disk (temporary fixture trees).
+ - **errors** — Failed checks exit nonzero.
+ - **callers** — —
+-- **callees** — `packages/nana-pack/tests/tmp-dir.mjs`, `scripts/template-acceptance.mjs`
++- **callees** — `packages/nana-pack/tests/git-only-path.mjs`, `packages/nana-pack/tests/tmp-dir.mjs`, `scripts/template-acceptance.mjs`
+ 
+ ### `packages/nana-pack/tests/template-release.test.mjs`
+ 
+@@ -2022,7 +2032,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **effects** — disk (temporary Git repositories).
+ - **errors** — Failed checks exit nonzero.
+ - **callers** — —
+-- **callees** — `packages/nana-pack/tests/tmp-dir.mjs`, `scripts/template-release.mjs`
++- **callees** — `packages/nana-pack/tests/git-only-path.mjs`, `packages/nana-pack/tests/tmp-dir.mjs`, `scripts/template-release.mjs`
+ 
+ ### `packages/nana-pack/tests/templates-render.test.mjs`
+ 
+diff --git a/packages/nana-pack/tests/git-only-path.mjs b/packages/nana-pack/tests/git-only-path.mjs
+new file mode 100644
+index 00000000..aa0dc910
+--- /dev/null
++++ b/packages/nana-pack/tests/git-only-path.mjs
+@@ -0,0 +1,37 @@
++/**
++ * @module packages/nana-pack/tests/git-only-path.mjs
++ * @purpose Build a child PATH folder that resolves to git and nothing else, for CLI fixtures pinning a missing-tool outcome.
++ * @inputs A temporary directory to hold the POSIX symlink.
++ * @outputs The PATH folder a child process should use.
++ * @effects disk (POSIX: creates one symlink under the given directory); process (runs `which`/`where` to locate git)
++ * @errors Throws when git cannot be located, or when the resolved win32 git folder also holds uvx
++ */
++import { execFileSync } from "node:child_process";
++import { existsSync, mkdirSync, symlinkSync } from "node:fs";
++import { dirname, join } from "node:path";
++
++/**
++ * On win32, Git for Windows' launcher resolves its own runtime from its install folder, so an
++ * extensionless symlinked `git` both goes unfound by libuv's PATH search (which only tries
++ * `git.com`/`git.exe`) and would dangle anyway. This returns the real folder of the first
++ * `where git` line instead of linking into it, and refuses if that folder also holds `uvx` so a
++ * "reports missing uvx" assertion cannot pass or fail depending on the machine.
++ *
++ * On POSIX, unchanged: `which git` plus a symlink under `tmp` named `git`.
++ */
++export function gitOnlyPath(tmp) {
++	if (process.platform === "win32") {
++		const lines = execFileSync("where", ["git"], { encoding: "utf8" }).split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
++		if (lines.length === 0) throw new Error("gitOnlyPath: `where git` found no git");
++		const dir = dirname(lines[0]);
++		// Checked by file presence, not by spawning `where` with PATH narrowed to `dir`: that
++		// would make the probe search for `where.exe` itself inside the very folder being tested.
++		const hasUvx = ["uvx.exe", "uvx.cmd", "uvx.bat", "uvx.ps1", "uvx"].some((name) => existsSync(join(dir, name)));
++		if (hasUvx) throw new Error(`gitOnlyPath: ${dir} also holds uvx, so a missing-uvx fixture cannot depend on it`);
++		return dir;
++	}
++	const gitBinary = execFileSync("which", ["git"], { encoding: "utf8" }).trim();
++	mkdirSync(tmp, { recursive: true });
++	symlinkSync(gitBinary, join(tmp, "git"));
++	return tmp;
++}
+diff --git a/packages/nana-pack/tests/template-acceptance.test.mjs b/packages/nana-pack/tests/template-acceptance.test.mjs
+index c0580f4d..041e6604 100644
+--- a/packages/nana-pack/tests/template-acceptance.test.mjs
++++ b/packages/nana-pack/tests/template-acceptance.test.mjs
+@@ -12,6 +12,7 @@ import { execFileSync, spawnSync } from "node:child_process";
+ import { fileURLToPath } from "node:url";
+ import os from "node:os";
+ import path from "node:path";
++import { gitOnlyPath } from "./git-only-path.mjs";
+ import { tmpDir } from "./tmp-dir.mjs";
+ import { ACCEPTANCE_COMMANDS, ADOPT_FIXTURE_FILES, runAcceptance } from "../../../scripts/template-acceptance.mjs";
+ 
+@@ -48,13 +49,12 @@ check("renders all four modes with the exact resolved SHA and prepares adopt ove
+ // req: R-594
+ check("CLI executes from paths with spaces and encoded-looking names and reports missing uvx", () => {
+   const source = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../scripts/template-acceptance.mjs");
+-  const gitBinary = execFileSync("which", ["git"], { encoding: "utf8" }).trim();
+   for (const name of ["acceptance path with spaces", "acceptance a%20b checkout"]) {
+     const checkout = path.join(root, name); fs.mkdirSync(path.join(checkout, "scripts"), { recursive: true });
+     fs.copyFileSync(source, path.join(checkout, "scripts/template-acceptance.mjs"));
+     execFileSync("git", ["init", checkout], { stdio: "ignore" });
+     execFileSync("git", ["-C", checkout, "-c", "user.name=Test", "-c", "user.email=test@example", "commit", "--allow-empty", "-m", "base"], { stdio: "ignore" });
+-    const toolBin = path.join(root, `${name}-bin`); fs.mkdirSync(toolBin); fs.symlinkSync(gitBinary, path.join(toolBin, "git"));
++    const toolBin = gitOnlyPath(path.join(root, `${name}-bin`));
+     const result = spawnSync(process.execPath, [path.join(checkout, "scripts/template-acceptance.mjs")], { cwd: checkout, encoding: "utf8", env: { ...process.env, PATH: toolBin } });
+     assert.notEqual(result.status, 0, `${name}: CLI must execute and fail when uvx is unavailable`);
+     assert.match(`${result.stdout}\n${result.stderr}`, /uvx/);
+@@ -106,7 +106,7 @@ check("a dirty template edit is excluded from a SHA render", () => {
+   assert.notEqual(available.error?.code, "ENOENT", "required tool uvx is missing; install uv to run the dirty SHA render");
+   assert.equal(available.status, 0, `copier availability probe failed: ${available.stderr}`);
+   const repo = path.join(root, "dirty-copier-repo");
+-  execFileSync("git", ["clone", "--local", "--no-hardlinks", path.resolve(new URL("../../../", import.meta.url).pathname), repo], { stdio: "ignore" });
++  execFileSync("git", ["clone", "--local", "--no-hardlinks", path.resolve(fileURLToPath(new URL("../../../", import.meta.url))), repo], { stdio: "ignore" });
+   const sha = execFileSync("git", ["-C", repo, "rev-parse", "HEAD"], { encoding: "utf8" }).trim();
+   const template = path.join(repo, "templates/python/template/.gitignore");
+   fs.appendFileSync(template, "dirty-uncommitted-template-marker\n");
+@@ -118,7 +118,7 @@ check("a dirty template edit is excluded from a SHA render", () => {
+ 
+ // req: R-595
+ check("declared commands mirror each template CI check job with the install substitution", () => {
+-  const templates = path.resolve(new URL("../../../templates", import.meta.url).pathname);
++  const templates = path.resolve(fileURLToPath(new URL("../../../templates", import.meta.url)));
+   for (const [language, substitution] of [["python", null], ["typescript", ["pnpm install --frozen-lockfile", "pnpm install"]]]) {
+     const ciPath = path.join(templates, language, "template/.github/workflows/ci.yml");
+     assert.equal(declaredCommandsMatch(ciPath, language, substitution), true, `${language} check job command drift`);
+diff --git a/packages/nana-pack/tests/template-release.test.mjs b/packages/nana-pack/tests/template-release.test.mjs
+index 090feeaa..d78082e7 100644
+--- a/packages/nana-pack/tests/template-release.test.mjs
++++ b/packages/nana-pack/tests/template-release.test.mjs
+@@ -8,10 +8,11 @@
+  */
+ import assert from "node:assert/strict";
+ import { execFileSync, spawnSync } from "node:child_process";
+-import { mkdirSync, readFileSync, symlinkSync, writeFileSync } from "node:fs";
++import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+ import os from "node:os";
+ import path from "node:path";
+ import { fileURLToPath } from "node:url";
++import { gitOnlyPath } from "./git-only-path.mjs";
+ import { tmpDir } from "./tmp-dir.mjs";
+ import { runRelease } from "../../../scripts/template-release.mjs";
+ 
+@@ -32,7 +33,6 @@ function change(repo) { writeFileSync(path.join(repo, "templates/base"), "change
+ 
+ // req: R-596
+ check("release CLI runs its in-process gate from spaced and percent-looking checkout paths", () => {
+-  const gitBinary = execFileSync("which", ["git"], { encoding: "utf8" }).trim();
+   for (const name of ["release path with spaces", "release a%20b checkout"]) {
+     const repo = path.join(root, name); mkdirSync(path.join(repo, "scripts"), { recursive: true });
+     mkdirSync(path.join(repo, "packages/nana-pack/lib"), { recursive: true });
+@@ -43,7 +43,7 @@ check("release CLI runs its in-process gate from spaced and percent-looking chec
+     git(repo, "add", "."); git(repo, "commit", "-m", "base"); git(repo, "tag", "-a", "v0.6.3", "-m", "v0.6.3");
+     writeFileSync(path.join(repo, "templates/base"), "changed\n"); git(repo, "add", "templates/base"); git(repo, "commit", "-m", "template change");
+     const bare = path.join(root, `${name}.git`); git(root, "init", "--bare", bare); git(repo, "remote", "add", "origin", bare); git(repo, "push", "-u", "origin", "main", "--tags");
+-    const toolBin = path.join(root, `${name}-bin`); mkdirSync(toolBin); symlinkSync(gitBinary, path.join(toolBin, "git"));
++    const toolBin = gitOnlyPath(path.join(root, `${name}-bin`));
+     const cli = spawnSync(process.execPath, [path.join(repo, "scripts/template-release.mjs")], { cwd: repo, encoding: "utf8", env: { ...process.env, PATH: toolBin } });
+     assert.notEqual(cli.status, 0, `${name}: red default acceptance must fail release`);
+     assert.match(`${cli.stdout}\n${cli.stderr}`, /uvx/);
+diff --git a/packages/nana-pack/tests/templates-update.test.mjs b/packages/nana-pack/tests/templates-update.test.mjs
+index f75be47f..f15a09da 100644
+--- a/packages/nana-pack/tests/templates-update.test.mjs
++++ b/packages/nana-pack/tests/templates-update.test.mjs
+@@ -10,7 +10,8 @@ import { tmpDir } from "./tmp-dir.mjs";
+ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+ import { spawnSync } from "node:child_process";
+ import { tmpdir } from "node:os";
+-import { join } from "node:path";
++import { join, resolve } from "node:path";
++import { fileURLToPath } from "node:url";
+ 
+ const { check: railCheck, printReport } = await import(new URL("../../../templates/typescript/template/tests/requirements-trace.ts", import.meta.url).href);
+ const root = tmpDir(join(tmpdir(), "nana-partg-rail-"));
+@@ -77,6 +78,7 @@ try { railCheck(root, { testRoots: ["tests"] }); } catch (error) { malformedTs =
+ check("TypeScript rejects malformed template status before merging project-owned fields", malformedTs);
+ 
+ const sourceRoot = new URL("../../../", import.meta.url);
++const sourcePath = resolve(fileURLToPath(sourceRoot));
+ const probe = (command, args, options = {}) => {
+  try { return spawnSync(command, args, { encoding: "utf8", ...options }); }
+  catch (error) { return { status: null, error }; }
+@@ -125,7 +127,7 @@ const haveCopier = copyProbe.status === 0;
+ const havePytest = pythonProbe.status === 0;
+ if (!havePytest) console.log(`SKIP Python rail fixtures: ${unavailableReason("pytest through uvx")}${pythonProbe.error ? ` (${pythonProbe.error.message})` : ""}`);
+ if (havePytest) {
+- const pythonRail = (fixture, code) => probe("uvx", ["--with", "pytest", "python", "-c", code, fixture, new URL("../../../templates/python/template/tests/conftest.py", import.meta.url).pathname], { cwd: fixture });
++ const pythonRail = (fixture, code) => probe("uvx", ["--with", "pytest", "python", "-c", code, fixture, fileURLToPath(new URL("../../../templates/python/template/tests/conftest.py", import.meta.url))], { cwd: fixture });
+  const pythonFixture = (name, project, general) => {
+   const dir = join(root, name); mkdirSync(dir, { recursive: true });
+   writeFileSync(join(dir, "REQUIREMENTS.md"), table(project));
+@@ -192,7 +194,7 @@ if (!haveCopier) {
+    const dest = join(root, `render-${language}-${adopt ? "adopt" : "scaffold"}`);
+    const copyArgs = ["copier", "copy", "--trust", "--defaults", "--vcs-ref", "HEAD", "-d", `language=${language}`, "-d", `project_name=partg-${language}`];
+    if (adopt) copyArgs.push("-d", "adopt=true");
+-   copyArgs.push(sourceRoot.pathname, dest);
++   copyArgs.push(sourcePath, dest);
+    const rendered = spawnSync("uvx", copyArgs, { encoding: "utf8", env, cwd: root });
+    const generalPath = join(dest, "REQUIREMENTS-general.md");
+    const generalText = existsSync(generalPath) ? readFileSync(generalPath, "utf8") : "";
+@@ -204,15 +206,15 @@ if (!haveCopier) {
+   }
+  }
+ }
+-const repo = sourceRoot;
++const repo = sourcePath;
+ const available = copyProbe;
+-const hasOldTag = probe("git", ["-C", repo.pathname, "rev-parse", "--verify", "v0.6.0"]).status === 0;
++const hasOldTag = probe("git", ["-C", repo, "rev-parse", "--verify", "v0.6.0"]).status === 0;
+ if (!haveCopier || !hasOldTag || !havePytest) {
+  console.log(`SKIP copier update legs: ${!haveCopier ? unavailableReason("uvx copier") : !hasOldTag ? unavailableReason("v0.6.0 tag") : unavailableReason("pytest through uvx")}`);
+ } else {
+  for (const language of ["python", "typescript"]) {
+   const dest = join(root, `update-${language}`);
+-  const copy = spawnSync("uvx", ["copier", "copy", "--trust", "--defaults", "--vcs-ref", "v0.6.0", "-d", `language=${language}`, "-d", `project_name=partg-${language}`, repo.pathname, dest], { encoding: "utf8", env, cwd: root });
++  const copy = spawnSync("uvx", ["copier", "copy", "--trust", "--defaults", "--vcs-ref", "v0.6.0", "-d", `language=${language}`, "-d", `project_name=partg-${language}`, repo, dest], { encoding: "utf8", env, cwd: root });
+   const copiedRequirements = existsSync(join(dest, "REQUIREMENTS.md")) ? readFileSync(join(dest, "REQUIREMENTS.md"), "utf8") : "";
+   const init = spawnSync("git", ["init", dest], { encoding: "utf8", env });
+   spawnSync("git", ["-C", dest, "add", "."], { encoding: "utf8", env });
+@@ -269,7 +271,7 @@ writeFileSync(join(adoptRoot, "REQUIREMENTS.md"), initialRequirements);
+ const initAdopt = spawnSync("git", ["init", adoptRoot], { encoding: "utf8", env });
+ spawnSync("git", ["-C", adoptRoot, "add", "REQUIREMENTS.md"], { encoding: "utf8", env });
+ const commitAdopt = spawnSync("git", ["-C", adoptRoot, "commit", "-m", "existing project"], { encoding: "utf8", env });
+-const adoptCopy = spawnSync("uvx", ["copier", "copy", "--trust", "--defaults", "--vcs-ref", "v0.6.0", "-d", "language=python", "-d", "project_name=partg-adopt", "-d", "adopt=true", repo.pathname, adoptRoot], { encoding: "utf8", env, cwd: root });
++const adoptCopy = spawnSync("uvx", ["copier", "copy", "--trust", "--defaults", "--vcs-ref", "v0.6.0", "-d", "language=python", "-d", "project_name=partg-adopt", "-d", "adopt=true", repo, adoptRoot], { encoding: "utf8", env, cwd: root });
+ spawnSync("git", ["-C", adoptRoot, "add", "."], { encoding: "utf8", env });
+ const adoptCommit = spawnSync("git", ["-C", adoptRoot, "commit", "-m", "adopt scaffold"], { encoding: "utf8", env });
+ const adoptUpdate = spawnSync("uvx", ["copier", "update", "--trust", "--defaults", "--vcs-ref", "HEAD", "--conflict", "rej"], { encoding: "utf8", env, cwd: adoptRoot });
+diff --git a/packages/nana-pack/tests/test-runner.test.mjs b/packages/nana-pack/tests/test-runner.test.mjs
+index bd958035..f4539717 100644
+--- a/packages/nana-pack/tests/test-runner.test.mjs
++++ b/packages/nana-pack/tests/test-runner.test.mjs
+@@ -43,7 +43,6 @@ const posix = process.platform !== "win32";
+ 
+ let fails = 0;
+ const check = (n, ok) => { console.log(ok ? "PASS" : "FAIL", n); if (!ok) fails++; };
+-const skip = (n, why) => console.log("SKIP", n, "—", why);
+ 
+ // ── fixture roots ────────────────────────────────────────────────────────────────────────────
+ /** A throwaway repo root: the real runner at scripts/test.mjs plus the given files. */
+@@ -107,6 +106,15 @@ const TRAP = (what) => `console.log("FAIL ${what}");\nprocess.exit(1);\n`;
+ // ("needs `pgrep` on POSIX") fires: that is the only SKIPS entry, and it keys off `pgrep` on PATH.
+ const noPath = tmpDir(path.join(TD, "nopath-"));
+ const gitBin = process.env.PATH.split(path.delimiter).map((dir) => path.join(dir, process.platform === "win32" ? "git.exe" : "git")).find((candidate) => fs.existsSync(candidate));
++// post-edit-hardening's declared skip is `posix && !onPath("pgrep")` (scripts/test.mjs), which is
++// never true on win32 — the file always runs there, so its fixture must pass rather than trap,
++// and the totals below carry that one file from SKIP into PASS on win32.
++const POST_EDIT_HARDENING_FIXTURE = posix
++	? TRAP("the declared platform skip did not skip")
++	: 'console.log("PASS runs on win32, where its declared skip never applies");\n';
++const EXPECTED_TALLY = posix
++	? { files: 14, pass: 8, fail: 4, skip: 2, checks: { pass: 9, fail: 22, skip: 2 } }
++	: { files: 14, pass: 9, fail: 4, skip: 1, checks: { pass: 10, fail: 22, skip: 2 } };
+ const rootA = mkRoot("A", {
+ 	"packages/probe/ts-probe.ts": "export const bump = (n: number): number => n + 1;\n",
+ 	"packages/probe/tests/a-cwd.test.mjs": [
+@@ -177,8 +185,8 @@ const rootA = mkRoot("A", {
+ 	"packages/probe/tests/deep/deep.test.mjs": TRAP("a nested tests/deep file was collected"),
+ 	"packages/probe/tests/helper.mjs": TRAP("a non-.test.mjs sibling was collected"),
+ 	"packages/fixtures/tests/trap.test.mjs": TRAP("a fixtures-segment package was collected"),
+-	// the one declared platform skip; it must never actually run here
+-	"packages/nana-pack/tests/post-edit-hardening.test.mjs": TRAP("the declared platform skip did not skip"),
++	// the one declared platform skip; on POSIX it must never actually run, on win32 it always does
++	"packages/nana-pack/tests/post-edit-hardening.test.mjs": POST_EDIT_HARDENING_FIXTURE,
+ 	"apps/bench/test/study-tasks.test.mjs": TRAP("the declared study-tasks prerequisite skip did not skip"),
+ });
+ 
+@@ -221,7 +229,11 @@ check("every child disables git auto gc without replacing caller git config entr
+ check("a failing file's TMPDIR and leaked contents are removed", !fs.existsSync(fs.readFileSync(path.join(A.out_dir, "failed-tmpdir.txt"), "utf8")));
+ // req: R-910
+ check("a file that exits non-zero is FAIL and the run exits 1", labelFor(A.out, "d-red.test.mjs") === "FAIL" && lineFor(A.out, "d-red.test.mjs").includes("exit 1") && A.code === 1);
+-check("a file killed by a signal is FAIL, naming the signal", labelFor(A.out, "g-signal.test.mjs") === "FAIL" && /exit SIG/.test(lineFor(A.out, "g-signal.test.mjs")));
++if (posix) {
++	check("a file killed by a signal is FAIL, naming the signal", labelFor(A.out, "g-signal.test.mjs") === "FAIL" && /exit SIG/.test(lineFor(A.out, "g-signal.test.mjs")));
++} else {
++	check("a file killed by a signal is FAIL, naming its exit code (win32 has no signal to report)", labelFor(A.out, "g-signal.test.mjs") === "FAIL" && /— exit 1$/.test(lineFor(A.out, "g-signal.test.mjs")));
++}
+ // req: R-606 R-910 R-911
+ check("a FAIL line from an exit-0 file is a WARN and does not flip the verdict", labelFor(A.out, "e-warn.test.mjs") === "PASS" && A.out.includes("WARN packages/probe/tests/e-warn.test.mjs: FAIL line with exit 0") && tA?.warn === 1);
+ // req: R-608
+@@ -232,7 +244,7 @@ check("without --verbose a passing file's output is hidden and a failing file's
+ // req: R-916
+ check("in non-verbose mode a failing file prints its first 20 failing check lines", A.out.includes("| not ok - diagnostic assertion") && A.out.includes("| FAIL diagnostic check 19") && !A.out.includes("| FAIL diagnostic check 20") && !A.out.includes("| FAIL diagnostic check 21") && (A.out.match(/^      \| (?:FAIL|not ok)\b/gm) ?? []).length === 20);
+ // req: R-616
+-check("one line per file, then a totals line with both tallies, exiting 1 on a failure", tA?.files === 14 && tA.pass === 8 && tA.fail === 4 && tA.skip === 2 && tA.checks.pass === 9 && tA.checks.fail === 22 && tA.checks.skip === 2 && A.code === 1);
++check("one line per file, then a totals line with both tallies, exiting 1 on a failure", tA?.files === EXPECTED_TALLY.files && tA.pass === EXPECTED_TALLY.pass && tA.fail === EXPECTED_TALLY.fail && tA.skip === EXPECTED_TALLY.skip && tA.checks.pass === EXPECTED_TALLY.checks.pass && tA.checks.fail === EXPECTED_TALLY.checks.fail && tA.checks.skip === EXPECTED_TALLY.checks.skip && A.code === 1);
+ // req: R-917
+ check("each test gets a unique TMPDIR and the runner removes leaked temp contents", !!fileTmpJson?.tmp && fileTmpJson.tmp !== envJson?.tmpdir && path.basename(fileTmpJson.tmp).startsWith("nana-test-") && fileTmpJson.leaked.startsWith(fileTmpJson.tmp) && !fs.existsSync(fileTmpJson.tmp));
+ // req: R-618
+@@ -244,7 +256,8 @@ if (posix) {
+ 	// req: R-607
+ 	check("a file declared unrunnable on this platform SKIPs with its reason printed", labelFor(A.out, "post-edit-hardening.test.mjs") === "SKIP" && lineFor(A.out, "post-edit-hardening.test.mjs").includes("needs `pgrep` on POSIX"));
+ } else {
+-	skip("a file declared unrunnable on this platform SKIPs with its reason printed", "the only declared skip is POSIX-only");
++	// req: R-607
++	check("a file whose declared skip condition does not hold runs instead of skipping", labelFor(A.out, "post-edit-hardening.test.mjs") === "PASS");
+ }
+ // req: R-607
+ check("study tasks SKIP only when their declared extension prerequisite is absent", labelFor(A.out, "study-tasks.test.mjs") === "SKIP" && lineFor(A.out, "study-tasks.test.mjs").includes("apps/bench/.ext/pi-web-access"));

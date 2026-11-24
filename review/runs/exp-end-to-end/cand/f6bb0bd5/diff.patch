@@ -1,0 +1,63 @@
+diff --git a/packages/nana-pack/tests/requirements-lift.test.mjs b/packages/nana-pack/tests/requirements-lift.test.mjs
+index a2d4d84f..79663158 100644
+--- a/packages/nana-pack/tests/requirements-lift.test.mjs
++++ b/packages/nana-pack/tests/requirements-lift.test.mjs
+@@ -1413,7 +1413,7 @@ const planShareLinesOf = (stdout) => lines(stdout).filter((l) => /\b(added|dropp
+   const idMap = LIFT_MODULE.buildIdentityMapping(inputText);
+   const mapping = structuredClone(idMap);
+   const f2 = mapping.tree[0].features.find((f) => f.id === "FEAT-002");
+-  f2.shares_dropped = ["R-004"]; f2.also_applies = ["R-001", "R-005"];
++  f2.shares_dropped = ["R-004"]; f2.also_applies = ["R-001"];
+   const goodOutput = LIFT_MODULE.applyMapping(inputText, mapping, SEED_EMPTY);
+   const control = proveLift(inputText, mapping, goodOutput, SEED_TEXT, { fromDefault: false });
+ 
+@@ -1615,13 +1615,13 @@ const planShareLinesOf = (stdout) => lines(stdout).filter((l) => /\b(added|dropp
+     ["an undeclared drop", edit((m) => { f(m, "FEAT-002").also_applies = ["R-001"]; }), (l) => /\bFEAT-002\b/.test(l) && /\bR-004\b/.test(l) && /shares_dropped/.test(l)],
+     ["an undeclared add", edit((m) => { f(m, "FEAT-001").also_applies = ["R-002"]; }), (l) => /\bFEAT-001\b/.test(l) && /\bR-002\b/.test(l) && /shares_added/.test(l)],
+     ["a declared drop it does not carry", edit((m) => { f(m, "FEAT-001").shares_dropped = ["R-002"]; }), (l) => /\bFEAT-001\b/.test(l) && /\bR-002\b/.test(l)],
+-    ["a declared add it already carries", edit((m) => { f(m, "FEAT-002").shares_added = ["R-001"]; }), (l) => /\bFEAT-002\b/.test(l) && /\bR-001\b/.test(l)],
+-    ["a declared add of an unknown row", edit((m) => { const ft = f(m, "FEAT-001"); ft.shares_added = ["R-999"]; ft.also_applies = ["R-999"]; }), (l) => /\bFEAT-001\b/.test(l) && /\bR-999\b/.test(l)],
++    ["a declared add it already carries", edit((m) => { f(m, "FEAT-002").shares_added = ["R-001"]; }), (l) => /\bFEAT-002\b/.test(l) && /\bR-001\b/.test(l) && /already carries/.test(l)],
++    ["a declared add of an unknown row", edit((m) => { const ft = f(m, "FEAT-001"); ft.shares_added = ["R-999"]; ft.also_applies = ["R-999"]; }), (l) => /\bFEAT-001\b/.test(l) && /\bR-999\b/.test(l) && /is not a requirement row/.test(l)],
+     ["a sharing feature heading named by a capability", edit((m) => { const f3 = f(m, "FEAT-003"); m.tree[0].from = [...m.tree[0].from, ...f3.from]; f3.from = []; delete f3.also_applies; }), (l) => /capabilit|CAP-01/i.test(l)],
+-    ["a sharing feature heading named by the tail", edit((m) => { const f3 = f(m, "FEAT-003"); m.tail.from = [...m.tail.from, ...f3.from]; f3.from = []; delete f3.also_applies; }), (l) => /tail/i.test(l)],
++    ["a sharing feature heading named by the tail", edit((m) => { const f3 = f(m, "FEAT-003"); m.tail.from = [...m.tail.from, ...f3.from]; f3.from = []; delete f3.also_applies; }), (l) => /tail/i.test(l) && /must be named by a feature, not the tail/.test(l)],
+     ["shares_added held as a string", edit((m) => { f(m, "FEAT-001").shares_added = "R-002"; }), (l) => /\bFEAT-001\b/.test(l) && /shares_added/.test(l)],
+     ["a repeated ID in also_applies", edit((m) => { f(m, "FEAT-002").also_applies = ["R-001", "R-004", "R-001"]; }), (l) => /\bFEAT-002\b/.test(l) && /\bR-001\b/.test(l)],
+-    ["a repeated ID in shares_added", edit((m) => { const ft = f(m, "FEAT-001"); ft.shares_added = ["R-002", "R-002"]; ft.also_applies = ["R-002"]; }), (l) => /\bFEAT-001\b/.test(l) && /\bR-002\b/.test(l)],
++    ["a repeated ID in shares_added", edit((m) => { const ft = f(m, "FEAT-001"); ft.shares_added = ["R-002", "R-002"]; ft.also_applies = ["R-002"]; }), (l) => /\bFEAT-001\b/.test(l) && /\bR-002\b/.test(l) && /shares_added lists/.test(l)],
+     ["a repeated ID in shares_dropped", edit((m) => { const ft = f(m, "FEAT-002"); ft.shares_dropped = ["R-004", "R-004"]; ft.also_applies = ["R-001"]; }), (l) => /\bFEAT-002\b/.test(l) && /\bR-004\b/.test(l)],
+   ];
+   const dir = gitRepo("t8-shares-validator", base);
+diff --git a/scripts/requirements-lift.mjs b/scripts/requirements-lift.mjs
+index 87b0d8e5..509c2679 100644
+--- a/scripts/requirements-lift.mjs
++++ b/scripts/requirements-lift.mjs
+@@ -152,10 +152,11 @@ function firstEncodingMismatchLine(buf) {
+  * the tree parser never scans one for fields -- so `id` null returns empty. Build brief 4 §A,
+  * MUST 1(b): only these lines are a replaced heading's own regenerated field lines; a
+  * field-labelled line anywhere else (a second "Purpose:", an "Outcome:" under a feature, which
+- * the tree parser never reads, or ANY "Also applies:" line -- build brief 7 item 3: shares are
+- * refused in every ledger form, so an "Also applies:" line is never treated as regeneratable
+- * field content, in a feature's own span or anywhere else) is ordinary carried prose, never
+- * silently dropped by the writer nor exempted from the base refusal below.
++ * the tree parser never reads, or ANY "Also applies:" line -- this lane's one share reader
++ * (R-1181/R-1167, §3.1) handles a feature heading's own first such line as its share line
++ * elsewhere, never as regeneratable field content here; every other "Also applies:" line stays
++ * ordinary carried prose, refused by the base refusal below when it is not that first line) is
++ * never silently dropped by the writer nor exempted from the base refusal below.
+  */
+ function fieldBlockAt(bareLines, allHeadingLines, headingLine, id) {
+   const set = new Set();
+@@ -1196,8 +1197,9 @@ function runVerify(rootDir, args, seed) {
+   // Every base-ledger refusal --write runs on bytes read from disk, run here on the SAME blob
+   // bytes (build brief 4 §B): NUL, no rows, an encoding mismatch, a fenced row, a repeated row
+   // ID, an unsupported heading, and a field-labelled line outside its heading's own field block
+-  // (and, by build brief 7 item 3, any "Also applies:" line anywhere -- shares are refused in
+-  // every ledger form, never silently dropped). Build brief 7 item 1 runs the SAME checks on
++  // (and, by this lane's one-reader rule, R-1181/R-1167 §3.1, any "Also applies:" line that is
++  // not a feature heading's first share line as the tree checker reads it, or has no line
++  // ending -- never silently accepted or dropped). Build brief 7 item 1 runs the SAME checks on
+   // the committed HEAD blob too, not only on the revision being verified: a byte-invalid or
+   // share-carrying HEAD must be named and refused, not merely compared.
+   const inputParsed = parseLedger(inputText);

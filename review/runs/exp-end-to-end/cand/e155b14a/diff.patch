@@ -1,0 +1,198 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 7f76088f..230b4f24 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -358,7 +358,7 @@ Read by: A-089 · person: the seat inspects private per-launch context measureme
+ | R-3726 | WHEN a pi lane builder launches, its load line shall record pi's exported context loader results in order as context file parts with full and delivered character counts, the located package version and only checked fields (`piVersion`, and per part `name`, `source`, `fullChars`, `deliveredChars`), with no child-supplied extras. | implemented | `packages/nana-pack/tests/context-anatomy.test.mjs::R-3726: lane load delegates to the located package export in order without content` |
+ | R-3727 | WHEN installed pi discovers a fixture with both AGENTS.md and CLAUDE.md, the load measurement shall record only AGENTS.md for that directory, with a visible reason when pi is absent. | implemented | `packages/nana-pack/tests/context-anatomy.test.mjs::R-3727: installed pi chooses AGENTS over CLAUDE in the same directory` |
+ | R-3728 | WHEN measuring pi context, the launch logger shall resolve the agent dir using the child's environment and cwd rather than the parent's agent dir. | implemented | `packages/nana-pack/tests/context-anatomy.test.mjs::R-3728: context measurement resolves the child agent dir and relative cwd` |
+-| R-3729 | WHEN pi-review launches, its load line shall keep the reviewed source root as cwd, name the child's checkout as childCwd and measure that checkout's context parts, with slot reviewer. | implemented | `packages/nana-pack/tests/context-anatomy.test.mjs::R-3729: pi review logs the child checkout context and reviewer slot` |
++| R-3729 | WHEN pi-review launches, its load line shall keep the reviewed source root as cwd, name the child's canonical checkout as childCwd and measure that checkout's context parts using the runtime's cwd spelling without canonicalizing loader paths, with slot reviewer. | implemented | `packages/nana-pack/tests/context-anatomy.test.mjs::R-3729: pi review logs the child checkout context and reviewer slot` |
+ | R-3730 | WHEN a pi-worker lane child launches, its load line shall carry the supplying builder or largerBuilder slot for either lane size. | implemented | `packages/nana-pack/tests/context-anatomy.test.mjs::R-3730: both pi lane sizes log the selected roster slot` |
+ | R-3731 | WHEN child args contain --no-context-files or -nc, pi-worker and pi-review shall log one context files: disabled (-nc) part and no context file parts without changing those args. | implemented | `packages/nana-pack/tests/context-anatomy.test.mjs::R-3731: disabled context is measured without files for worker and review args` |
+ | R-3732 | IF pi cannot be located, its context export is missing, its loader throws, its isolated measurement exceeds the sealed 3000 ms deadline, or its stdout exceeds the sealed 1 MiB cap, THEN logging shall retain other parts and add one context files: unavailable (<reason>) part (timed out on expiry, output too large on overflow), stopping stdout reads and killing the measurement child and proceeding with launch. | implemented | `packages/nana-pack/tests/context-anatomy.test.mjs::R-3732: unavailable pi context preserves launch delivery and other parts`; `packages/nana-pack/tests/context-anatomy.test.mjs::R-3732: stalled measurement is killed and both launchers proceed within the deadline`; `packages/nana-pack/tests/context-anatomy.test.mjs::R-3732: context measurement deadline seal is 3000 ms`; `packages/nana-pack/tests/context-anatomy.test.mjs::R-3732: oversized measurement is killed and both launchers proceed without exhausting memory`; `packages/nana-pack/tests/context-anatomy.test.mjs::R-3732: context measurement output seal is 1 MiB` |
+@@ -1621,7 +1621,7 @@ Reads: A-080 · packages/nana-setup/lib/steps.mjs, packages/nana-setup/lib/fsops
+ | R-3916 | WHEN NANA_ROLE is a launcher role, the pi writing extension shall omit its writing section while preserving no-role delivery and writing.enabled false. | implemented | `packages/nana-pack/tests/child-context.test.mjs::M2: launcher roles omit writing while seats retain the rule and live disable` |
+ | R-3917 | The composed lane builder prompt shall state that committed files carry no owner name and nothing about the owner's work. | implemented | `packages/nana-pack/tests/child-context.test.mjs::M3: real lane argv delivers the committed-file privacy rule` |
+ | R-3918 | Lane builders, adversary slot children including the builder fallback, and pi reviewers shall retain a launcher role, enabled nana-gate and credential-read refusal. | implemented | `packages/nana-pack/tests/child-context.test.mjs::M4: every pi child path keeps extensions and credential refusal` |
+-| R-3919 | Each pi worker and reviewer launch log shall list objective, rulings, writing and stale sections with character counts from their delivered extension composition in the child's working directory regardless of source line endings, zero for skipped sections and unavailable for unmeasurable sections. | implemented | `packages/nana-pack/tests/child-context.test.mjs::M5: pi logs composed sections including zero skips and unavailable measurements` |
++| R-3919 | Each pi worker and reviewer launch log shall list objective, rulings, writing and stale sections with character counts from their delivered extension composition in the child's working directory regardless of source line endings or alternate checkout spellings, zero for skipped sections and unavailable for unmeasurable sections. | implemented | `packages/nana-pack/tests/child-context.test.mjs::M5: pi logs composed sections including zero skips and unavailable measurements` |
+ | R-3920 | Each Claude worker and reviewer launch log shall list tree CLAUDE.md imports, CLAUDE.local.md, .claude/CLAUDE.md, recursive rules and user CLAUDE.md and rules with character counts or unavailable for unreadable files, distinguishing excluded files. | implemented | `packages/nana-pack/tests/child-context.test.mjs::M6: both Claude launchers log all instruction surfaces imports and unreadable files` |
+ | R-3799 | WHEN install finds released verifier wiring, it shall remove that wiring and stop installing the hook, while doctor reports remaining verifier wiring as retired with nana-setup install as its fix. | implemented | `packages/nana-setup/tests/retired-artifacts.test.mjs::M1: install retires released verifier forms and owned links while doctor names the fix` |
+ | R-3800 | The pack shall contain no handoff, post-edit or notify extension and complete the install-check pi turn on macOS and Windows. | implemented | `packages/nana-pack/tests/setup-retire.test.mjs::M2: real pi discovery loads the pack without retired extensions`; the real offline pi turn is checked by the install check (macOS locally, Windows in CI). |
+diff --git a/docs/code-map.md b/docs/code-map.md
+index dece55bf..25ac9112 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -2183,7 +2183,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **outputs** — realPath(p, opts): the folder's native spelling on disk; gitPathKey(s): s normalized for a git-path compare; fileIdentity(p): the entry's exact bigint {dev, ino}, or null when unavailable
+ - **effects** — disk (reads: realpathSync.native / realpathSync walk up to an existing ancestor, bigint lstatSync)
+ - **errors** — with mustExist, realPath throws the native error when p is missing or when native and typed realpath both fail; otherwise realPath never throws, and fileIdentity never throws
+-- **callers** — `packages/nana-pack/bin/nana-land.mjs`, `packages/nana-pack/bin/pi-review.mjs`, `packages/nana-pack/bin/review-round.mjs`, `packages/nana-pack/lib/context-load-log.mjs`, `packages/nana-pack/lib/gate-rm-inside.ts`, `packages/nana-pack/lib/gate-rm-outside.ts`, `packages/nana-pack/lib/gate-temp-roots.ts`, `packages/nana-pack/lib/leak-scan.mjs`, `packages/nana-pack/tests/context-anatomy.test.mjs`, `packages/nana-pack/tests/gate-rm-outside.test.mjs`, `packages/nana-pack/tests/land-checks.mjs`, `packages/nana-pack/tests/land-ci-edge.test.mjs`, `packages/nana-pack/tests/land-ci-read.test.mjs`, `packages/nana-pack/tests/land-merge.test.mjs`, `packages/nana-pack/tests/land.test.mjs`, `packages/nana-pack/tests/real-path.test.mjs`, `packages/nana-setup/lib/doctor.mjs`, `packages/nana-setup/lib/hook-health.mjs`, `packages/nana-setup/lib/paths.mjs`, `packages/nana-setup/lib/retired.mjs`, `packages/nana-setup/lib/settings.mjs`, `packages/nana-setup/lib/stale-copies.mjs`, `packages/nana-setup/lib/steps.mjs`, `packages/nana-setup/lib/uninstall.mjs`, `packages/nana-setup/tests/checkout-converge.test.mjs`, `packages/nana-setup/tests/checkout-spelling.test.mjs`, `packages/nana-setup/tests/pi-registration.test.mjs`
++- **callers** — `packages/nana-pack/bin/nana-land.mjs`, `packages/nana-pack/bin/pi-review.mjs`, `packages/nana-pack/bin/review-round.mjs`, `packages/nana-pack/lib/context-load-log.mjs`, `packages/nana-pack/lib/gate-rm-inside.ts`, `packages/nana-pack/lib/gate-rm-outside.ts`, `packages/nana-pack/lib/gate-temp-roots.ts`, `packages/nana-pack/lib/leak-scan.mjs`, `packages/nana-pack/tests/child-context.test.mjs`, `packages/nana-pack/tests/context-anatomy.test.mjs`, `packages/nana-pack/tests/gate-rm-outside.test.mjs`, `packages/nana-pack/tests/land-checks.mjs`, `packages/nana-pack/tests/land-ci-edge.test.mjs`, `packages/nana-pack/tests/land-ci-read.test.mjs`, `packages/nana-pack/tests/land-merge.test.mjs`, `packages/nana-pack/tests/land.test.mjs`, `packages/nana-pack/tests/real-path.test.mjs`, `packages/nana-setup/lib/doctor.mjs`, `packages/nana-setup/lib/hook-health.mjs`, `packages/nana-setup/lib/paths.mjs`, `packages/nana-setup/lib/retired.mjs`, `packages/nana-setup/lib/settings.mjs`, `packages/nana-setup/lib/stale-copies.mjs`, `packages/nana-setup/lib/steps.mjs`, `packages/nana-setup/lib/uninstall.mjs`, `packages/nana-setup/tests/checkout-converge.test.mjs`, `packages/nana-setup/tests/checkout-spelling.test.mjs`, `packages/nana-setup/tests/pi-registration.test.mjs`
+ - **callees** — —
+ 
+ ### `packages/nana-pack/lib/record-ledger.mjs`
+@@ -2580,8 +2580,8 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **effects** — disk (temporary fixtures), process (bounded git and fake runtime launches)
+ - **errors** — Failed assertions set exit 1.
+ - **callers** — —
+-- **callees** — `packages/nana-pack/extensions/nana-writing.ts`, `packages/nana-pack/lib/frontier-summary-config.mjs`, `packages/nana-pack/tests/fake-pi.mjs`, `packages/nana-pack/tests/tmp-dir.mjs`
+-- **unresolved launches** — line 75: spawnSync; binding line 105; binding line 114; binding line 129; binding line 138; binding line 155
++- **callees** — `packages/nana-pack/extensions/nana-writing.ts`, `packages/nana-pack/lib/frontier-summary-config.mjs`, `packages/nana-pack/lib/real-path.mjs`, `packages/nana-pack/tests/fake-pi.mjs`, `packages/nana-pack/tests/tmp-dir.mjs`
++- **unresolved launches** — line 76: spawnSync; binding line 106; binding line 115; binding line 131; binding line 145; binding line 162
+ 
+ ### `packages/nana-pack/tests/ci-records.test.mjs`
+ 
+@@ -2772,7 +2772,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **errors** — Failed assertions set a nonzero exit status.
+ - **callers** — —
+ - **callees** — `packages/nana-pack/bin/claude-review.mjs`, `packages/nana-pack/bin/pi-review.mjs`, `packages/nana-pack/bin/pi-worker.mjs`, `packages/nana-pack/bin/worker-config.mjs`, `packages/nana-pack/lib/context-load-log.mjs`, `packages/nana-pack/lib/credential-strip.mjs`, `packages/nana-pack/lib/known-bug-digest-config.mjs`, `packages/nana-pack/lib/known-bug-digest.mjs`, `packages/nana-pack/lib/pi-context-load.mjs`, `packages/nana-pack/lib/pi-context-measure.mjs`, `packages/nana-pack/lib/pi-package.mjs`, `packages/nana-pack/lib/process-tree.mjs`, `packages/nana-pack/lib/real-path.mjs`, `packages/nana-pack/tests/fake-pi.mjs`, `packages/nana-pack/tests/tmp-dir.mjs`, `packages/nana-setup/claude/hooks/nana-shared-memory.mjs`, `packages/nana-setup/lib/shared-memory-config.mjs`, `scripts/identity-scan.mjs`
+-- **unresolved launches** — line 64: spawnSync; binding line 81; binding line 97; binding line 119; binding line 135; binding line 158; binding line 173; binding line 174; binding line 200; binding line 201; binding line 212; binding line 215; binding line 225; binding line 234; binding line 244; binding line 251; binding line 252; binding line 256; binding line 319; binding line 380; binding line 395; binding line 400; binding line 402; binding line 409; binding line 458 · line 272: spawnSync; binding line 262; binding line 264; binding line 275 · line 313: spawnSync; binding line 356; binding line 393 · line 419: spawn
++- **unresolved launches** — line 64: spawnSync; binding line 81; binding line 97; binding line 119; binding line 135; binding line 158; binding line 173; binding line 174; binding line 200; binding line 201; binding line 212; binding line 215; binding line 225; binding line 234; binding line 244; binding line 251; binding line 252; binding line 256; binding line 319; binding line 383; binding line 398; binding line 403; binding line 405; binding line 412; binding line 461 · line 272: spawnSync; binding line 262; binding line 264; binding line 275 · line 313: spawnSync; binding line 356; binding line 396 · line 422: spawn
+ 
+ ### `packages/nana-pack/tests/credential-gate.test.mjs`
+ 
+@@ -2859,7 +2859,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ 
+ - **purpose** — Lay out a fake `pi` on win32 exactly the shape piLaunch (pi-watchdog.mjs) resolves an npm global install into, from a caller-supplied Node source body.
+ - **inputs** — a directory to hold the fake (meant to sit first on PATH) and the Node source text to run as pi's body; PI_PACKAGE and PI_BIN_NAME from worker-config.mjs
+-- **outputs** — the same directory, now holding pi.cmd, its npm package.json and the body as cli.js
++- **outputs** — Fake pi files, or a linked review temp environment preserving an alternate cwd spelling.
+ - **effects** — disk (creates the directory if missing, writes three files under it)
+ - **errors** — none; a write failure throws through node:fs
+ - **callers** — `packages/nana-pack/tests/brief-check.test.mjs`, `packages/nana-pack/tests/build-records.test.mjs`, `packages/nana-pack/tests/build-report.test.mjs`, `packages/nana-pack/tests/builder-context.test.mjs`, `packages/nana-pack/tests/child-context.test.mjs`, `packages/nana-pack/tests/context-anatomy.test.mjs`, `packages/nana-pack/tests/credential-strip.test.mjs`, `packages/nana-pack/tests/handoff-writer-role.test.mjs`, `packages/nana-pack/tests/immutable-review.test.mjs`, `packages/nana-pack/tests/land-checks.mjs`, `packages/nana-pack/tests/land-ci-edge.test.mjs`, `packages/nana-pack/tests/land-ci-read.test.mjs`, `packages/nana-pack/tests/land-merge.test.mjs`, `packages/nana-pack/tests/land.test.mjs`, `packages/nana-pack/tests/leak-scan-cli.test.mjs`, `packages/nana-pack/tests/leak-scan.test.mjs`, `packages/nana-pack/tests/one-reviewer.test.mjs`, `packages/nana-pack/tests/path-spelling.test.mjs`, `packages/nana-pack/tests/review-ledger-fixture.mjs`, `packages/nana-pack/tests/review-paperwork.test.mjs`, `packages/nana-pack/tests/review-standard.test.mjs`, `packages/nana-pack/tests/watchdog-cpu.test.mjs`, `packages/nana-pack/tests/watchdog-exit.test.mjs`, `packages/nana-pack/tests/worker-claude.test.mjs`, `packages/nana-pack/tests/worker-lane.test.mjs`, `packages/nana-pack/tests/worker-refusal.test.mjs`
+diff --git a/packages/nana-pack/bin/pi-review.mjs b/packages/nana-pack/bin/pi-review.mjs
+index c404c63a..5f0ed7f5 100755
+--- a/packages/nana-pack/bin/pi-review.mjs
++++ b/packages/nana-pack/bin/pi-review.mjs
+@@ -231,8 +231,9 @@ try {
+   }
+   const parts = [...suppliedParts, ...knownBugs.parts, contextPart('standard', reviewStandard.path, reviewStandardText)];
+   const childEnv = { ...process.env, ...REVIEWER_CHILD_ENV, NANA_REVIEW_ROOT: tempRoot, ...credentialStripEnv(process.env) };
+-  // Match runWatchdog's cwd spelling: objective text includes paths, and Windows
+-  // can preserve an 8.3 temp path that realPath expands to a different length.
++  // childCwd below is canonical checkout identity, not the loader's path spelling.
++  // Match runWatchdog's cwd: Windows can preserve an 8.3 temp path, and both
++  // context file sources and composed objective text must retain runtime paths.
+   const measured = await piContextLoad({ cwd: tempRoot, env: childEnv, args: w.piArgs, sections: true });
+   parts.push(...measured.parts, ...measured.sections);
+   const onSpawn = () => appendContextLoad({ launcher: 'pi-review', role: 'reviewer', slot: 'reviewer', runtime: 'pi', piVersion: measured.piVersion, model: piOption(w.piArgs,'--model','-m'), cwd: sourceRoot, childCwd: tempRootReal, item: optionValue('--item'), parts });
+diff --git a/packages/nana-pack/tests/child-context.test.mjs b/packages/nana-pack/tests/child-context.test.mjs
+index d4d17af6..8f94cc22 100644
+--- a/packages/nana-pack/tests/child-context.test.mjs
++++ b/packages/nana-pack/tests/child-context.test.mjs
+@@ -13,8 +13,9 @@ import * as os from 'node:os';
+ import { spawnSync } from 'node:child_process';
+ import { fileURLToPath, pathToFileURL } from 'node:url';
+ import { tmpDir } from "./tmp-dir.mjs";
+-import { writeFakePi } from './fake-pi.mjs';
++import { writeFakePi, linkedReviewTempEnv } from './fake-pi.mjs';
+ import { LAUNCHER_ROLES } from '../lib/frontier-summary-config.mjs';
++import { realPath } from '../lib/real-path.mjs';
+ const pack = fileURLToPath(new URL('../', import.meta.url));
+ const temp = fs.realpathSync.native(tmpDir(path.join(os.tmpdir(), 'child-context-')));
+ const write = (file, text) => { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, text); };
+@@ -53,7 +54,7 @@ if(h.session_start)await h.session_start({reason:'startup'},ctx);
+ const refusals=[];for(const toolName of ['bash','powershell'])refusals.push(h.tool_call?await h.tool_call({toolName,input:{command:'git credential fill'}},ctx):null);
+ const text=a.includes('--append-system-prompt-file')?fs.readFileSync(a[a.indexOf('--append-system-prompt-file')+1],'utf8'):null;
+ let sections=null;if(!a.includes('--append-system-prompt-file')&&!a.includes('--settings')){const {DefaultResourceLoader}=await import(${JSON.stringify(pathToFileURL(path.join(pkg,'dist/index.js')).href)});if(DefaultResourceLoader){const loader=new DefaultResourceLoader({});await loader.reload();const event={systemPromptOptions:{sections:{}}};for(const ext of loader.getExtensions().extensions)for(const fn of ext.handlers.get('session_start')??[])await fn({reason:'startup'},ctx);for(const ext of loader.getExtensions().extensions)for(const fn of ext.handlers.get('before_agent_start')??[])await fn(event,ctx);sections=event.systemPromptOptions.sections;}}
+-fs.appendFileSync(process.env.CC_CAPTURE,JSON.stringify({a,prompts,text,sections,role:process.env.NANA_ROLE,refusals})+'\\n');
++fs.appendFileSync(process.env.CC_CAPTURE,JSON.stringify({a,prompts,text,sections,cwd:process.cwd(),role:process.env.NANA_ROLE,refusals})+'\\n');
+ console.log('VERDICT: LAND\\nReview complete.');})();`;
+   write(path.join(pkg,'cli.cjs'), `#!${process.execPath}\n${body}`);
+   // The Windows shim helper writes CommonJS package metadata. Restore the ESM
+@@ -122,11 +123,17 @@ test('M4: every pi child path keeps extensions and credential refusal',async()=>
+ test('M5: pi logs composed sections including zero skips and unavailable measurements',async()=>{
+  for(const kind of ['pi-worker','slot','pi-review']){
+   const f=fixture();
++  if(kind==='pi-review')f.env=linkedReviewTempEnv(f.dir,f.env);
+   write(path.join(f.lane,'OBJECTIVE.md'),'# Objective\r\n\r\n**Objective:** Test child context. \t\r\n**Current priority:** Count delivered text. \t');
+   write(path.join(f.agent,'nana-rulings.md'),fs.readFileSync(path.join(pack,'rules/nana-rulings.md'),'utf8'));
+   const format=JSON.parse(fs.readFileSync(path.join(f.pkg,'package.json'),'utf8')).type;
+   assert.equal(format,'module',`${kind} section loader module format: actual=${format} expected=module`);
+   const call=launch(f,kind);const line=rows(f.log).at(-1);
++  if(kind==='pi-review'){
++   assert.notEqual(call.cwd,realPath(call.cwd),'fixture must expose different runtime and canonical checkout spellings');
++   assert.equal(line.childCwd,realPath(call.cwd));
++   assert.ok(call.sections['nana-objective'].includes(call.cwd),'delivered objective must name the runtime checkout spelling');
++  }
+   if(kind==='pi-worker')console.log('DELIVERED builder',JSON.stringify(line.parts.map(({name,fullChars,deliveredChars})=>({name,fullChars,deliveredChars}))));
+   for(const name of ['nana-objective','nana-rulings','nana-writing','nana-install-stale','nana-project-stale']){
+    const part=line.parts.find(p=>p.name===name);assert.ok(part,`${kind} ${name}: actual=${JSON.stringify(part)} expected=present`);
+diff --git a/packages/nana-pack/tests/context-anatomy.test.mjs b/packages/nana-pack/tests/context-anatomy.test.mjs
+index 98c2089b..07722704 100644
+--- a/packages/nana-pack/tests/context-anatomy.test.mjs
++++ b/packages/nana-pack/tests/context-anatomy.test.mjs
+@@ -14,7 +14,7 @@ import * as os from 'node:os';
+ import * as path from 'node:path';
+ import { spawn, spawnSync } from 'node:child_process';
+ import { fileURLToPath } from 'node:url';
+-import { writeFakePi } from './fake-pi.mjs';
++import { writeFakePi, linkedReviewTempEnv } from './fake-pi.mjs';
+ import { tmpDir } from "./tmp-dir.mjs";
+ import { realPath } from '../lib/real-path.mjs';
+ import { credentialStripEnv } from '../lib/credential-strip.mjs';
+@@ -364,12 +364,15 @@ test('R-3728: context measurement resolves the child agent dir and relative cwd'
+ test('R-3729: pi review logs the child checkout context and reviewer slot', async () => {
+   for(const role of ['final','sol']) {
+     const f=fixture(); stubContext(f, `import {readFileSync} from 'node:fs'; import {join} from 'node:path'; export function loadProjectContextFiles({cwd}) { return [{path:join(cwd,'AGENTS.md'),content:readFileSync(join(cwd,'AGENTS.md'),'utf8')}]; }`);
++    f.env=linkedReviewTempEnv(f.dir,f.env);
+     const text='# Checkout\r\nRead here. \t'; write(path.join(f.lane,'AGENTS.md'),text);
+     const a=args(f,'pi-review'); a.splice(a.indexOf('--'),0,'--role',role);
+     const result=spawnSync(process.execPath,[path.join(pack,'bin/pi-review.mjs'),...a],{cwd:f.lane,env:f.env,encoding:'utf8',timeout:20_000}); good(result);
+     const call=rows(f.record).at(-1), e=rows(f.log)[0];
+     assert.equal(e.cwd,f.lane); assert.equal(e.childCwd,realPath(call.cwd)); assert.notEqual(e.childCwd,e.cwd); assert.equal(e.slot,'reviewer');
+-    assert.deepEqual(fileParts(e),[{name:'context file',source:path.join(realPath(call.cwd),'AGENTS.md'),fullChars:text.length,deliveredChars:text.length}]);
++    assert.notEqual(call.cwd,realPath(call.cwd),'fixture must expose different runtime and canonical checkout spellings');
++    const actual=fileParts(e), expected=[{name:'context file',source:path.join(call.cwd,'AGENTS.md'),fullChars:text.length,deliveredChars:text.length}];
++    assert.deepEqual(actual,expected,`pi-review context: actual=${JSON.stringify(actual)} expected=${JSON.stringify(expected)}`);
+   }
+ });
+ // req: R-3730
+diff --git a/packages/nana-pack/tests/fake-pi.mjs b/packages/nana-pack/tests/fake-pi.mjs
+index c8059183..9be316a8 100644
+--- a/packages/nana-pack/tests/fake-pi.mjs
++++ b/packages/nana-pack/tests/fake-pi.mjs
+@@ -4,7 +4,7 @@
+  *  npm global install into, from a caller-supplied Node source body.
+  * @inputs a directory to hold the fake (meant to sit first on PATH) and the Node source text to
+  *  run as pi's body; PI_PACKAGE and PI_BIN_NAME from worker-config.mjs
+- * @outputs the same directory, now holding pi.cmd, its npm package.json and the body as cli.js
++ * @outputs Fake pi files, or a linked review temp environment preserving an alternate cwd spelling.
+  * @effects disk (creates the directory if missing, writes three files under it)
+  * @errors none; a write failure throws through node:fs
+  */
+@@ -26,3 +26,32 @@ export function writeFakePi(dir, body) {
+   fs.writeFileSync(path.join(packageDir, "cli.js"), body);
+   return dir;
+ }
++
++// macOS resolves a symlink in process.cwd(); Windows can retain a short-path
++// spelling instead. Preserve the linked spelling in review children on macOS
++// too, so both assertions exercise the Windows-style distinction.
++export function linkedReviewTempEnv(dir, env) {
++  const target = path.join(dir, 'review-temp'), alias = path.join(dir, 'review-alias');
++  fs.mkdirSync(target);
++  fs.symlinkSync(target, alias, process.platform === 'win32' ? 'junction' : 'dir');
++  const preload = path.join(dir, 'review-cwd.cjs');
++  fs.writeFileSync(preload, `const path = require('node:path');
++const fs = require('node:fs'), cp = require('node:child_process');
++const spawn = cp.spawn;
++cp.spawn = function(command, args, options) {
++  if (options?.cwd && /^nana-review-/.test(path.basename(options.cwd)) &&
++      [${JSON.stringify(target)}, ${JSON.stringify(alias)}].includes(path.dirname(options.cwd))) {
++    options = {...options, env: {...options.env, NANA_TEST_REVIEW_CWD: options.cwd}};
++  }
++  return spawn.call(this, command, args, options);
++};
++require('node:module').syncBuiltinESMExports();
++const cwd = process.cwd.bind(process);
++process.cwd = () => {
++  const actual = cwd(), requested = process.env.NANA_TEST_REVIEW_CWD;
++  return requested && fs.realpathSync.native(requested) === fs.realpathSync.native(actual) ? requested : actual;
++};
++`);
++  return { ...env, TMPDIR: alias, TMP: alias, TEMP: alias,
++    NODE_OPTIONS: `${env.NODE_OPTIONS ?? ''} --require ${JSON.stringify(preload)}`.trim() };
++}

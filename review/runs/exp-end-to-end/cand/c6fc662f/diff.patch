@@ -1,0 +1,1437 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 698d6c05..6dab9bac 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -2849,8 +2849,7 @@ Reads: A-030 · scripts/product-report.mjs
+ Reads: A-032 · scripts/product-report.mjs
+ Reads: A-033 · scripts/product-report.mjs, packages/nana-pack/lib/suite-records.mjs
+ Artifact: A-086 · component audit · tracked: docs/components/nana-pi.json · manual: an agent writes it by hand; npm test fails on a missing path, ID or broken status rule
+-Read by: A-086 · code: scripts/component-audit.mjs
+-Read by: A-086 · code: scripts/hive-page.mjs
++Read by: A-086 · code: scripts/component-audit.mjs, scripts/hive-page.mjs
+ 
+ | ID | Requirement | Status | Evidence |
+ |---|---|---|---|
+diff --git a/apps/hive/text-layer.mjs b/apps/hive/text-layer.mjs
+index acaf8520..f8b0024b 100644
+--- a/apps/hive/text-layer.mjs
++++ b/apps/hive/text-layer.mjs
+@@ -55,7 +55,7 @@ export function renderText(document, container, model) {
+       if (voice !== 'technical') p.textContent = text;
+       else {
+         // Keep each code-name segment intact; paths may wrap only after a slash.
+-        const names = /(?:[\w.-]+\/)+[\w.-]+|\b(?:R|G|FEAT|CAP)-\d{2,4}\b/g;
++        const names = /(?:[\w.-]+\/)+[\w.-]*|\b(?:R|G|FEAT|CAP)-\d{2,4}\b/g;
+         let end = 0;
+         for (const match of text.matchAll(names)) {
+           el('span', text.slice(end, match.index), p);
+diff --git a/docs/reviews/hive-render-2026-10-29/build-report-3.md b/docs/reviews/hive-render-2026-10-29/build-report-3.md
+new file mode 100644
+index 00000000..58aff6d5
+--- /dev/null
++++ b/docs/reviews/hive-render-2026-10-29/build-report-3.md
+@@ -0,0 +1,134 @@
++VERDICT: DONE
++
++# hive-render · build 3 technical record
++
++Feature: FEAT-039. Branch: feat/hive-render. This build serves the discovery priority: the owner can inspect the real product structure and its decisions.
++
++## Commits and files
++
++- `7e6300d5`: merge `origin/main` (`d36b6af2`) and swap Pages to the real audit. Its parents retain both lanes. README conflict resolved as a union; `docs/code-map.md` and `docs/requirements-tree.md` regenerated. Incoming HANDOFF and session changes were accepted unchanged, not authored here.
++- Follow-up commit, named in the final response: combine the artifact's reader paths, include directory-ending slashes in code-name formatting, and record verification. It follows the green locked full suite below. Final-tip checks and hosted CI are reported in the final response rather than predicted here.
++
++| Item | Files | Change |
++|---|---|---|
++| Swap | `.github/workflows/pages.yml`, `scripts/hive-page.mjs` | Derive `$RUNNER_TEMP/components.json` before the hive step; pass `--data`; import `checkComponentData` and refuse its first problem before staging output. Identity scan stays before upload. |
++| Real-data presentation | `apps/hive/main.mjs`, `apps/hive/index.html` | Pack measured labels around overlays and each other, retaining leaders anchored to structures. Voice switches redraw label placement even with motion off. Existing rail already scrolls internally. |
++| Technical card | `apps/hive/text-layer.mjs`, `apps/hive/index.html` | Safe DOM code names, monospace face, unbreakable segments and explicit slash break opportunities. Directory-ending slashes stay inside code. |
++| Contracts and documentation | `REQUIREMENTS.md`, `README.md`, `apps/hive/README.md`, generated maps | Add the swap row and artifact reader; explain real Pages data and the fixture local default. |
++| Tests | `packages/nana-pack/tests/hive-page.test.mjs`, `packages/nana-pack/tests/pages-workflow.test.mjs` | Two swap cases; two necessary existing-case adaptations below. |
++| Requested notes | `docs/known-bugs/FEAT-039.md` | Append exactly the four lines supplied in build brief 3. No existing bug was rewritten or fixed. |
++| Evidence | This report, `build3-mutation-*.txt`, `build3-audit-output.txt`, `build3-suite-record.json` | Red mutation output, audit diagnostics and the complete per-file green suite record. Screenshots remain outside git. |
++
++The original layout, architecture builders, palette, camera helper, voice tabs, one-card layout and phone picker remain. `apps/hive/layout.mjs` needed no change: it already places the real 15 workflow and eight governance components without overlapping bounds.
++
++## Every row, claim and test changed
++
++- **R-3139** is the only new or modified requirement row authored in build 3. It is `implemented`, with backticked evidence for both swap cases below. No requirement status from build 2 changed.
++- A-086 gains `scripts/hive-page.mjs` as a code reader beside its existing audit reader. There was no A-086 park line to remove.
++- Main's R-3100–R-3110 and audit artifact were merged unchanged. No IDs outside the brief's allocation were authored.
++
++| Test | Change | Wrong code → correct code |
++|---|---|---|
++| `pages-workflow.test.mjs::R-3139: Pages derives the real audit before passing it to the hive` | New tagged synchronous case: audit/data step order and no ignored failure. | Fixture-only workflow fails (exit 1); real audit pipeline passes (exit 0). |
++| `hive-page.test.mjs::R-3139: builder refuses contract problems by their first name before creating output` | New tagged awaited case, 20-second case limit. Invalid project, empty components, unknown status, traversal part and negative activity each fail by the validator's first problem with no output directory. | Name/version-only acceptance fails (exit 1); complete imported validation passes (exit 0). |
++| `hive-page.test.mjs::R-3130: builder copies exact app bytes and supplied data and refuses incompatible input atomically` | Existing generic error assertion became false after importing the validator; expect its named contract/version problem. Exact-copy and atomicity checks remain. | No separate new test or mutation claimed. |
++| `hive-page.test.mjs::R-3126: rail order and active cards retain the complete component story` | Existing paragraph text-node equality became false with inline code children; aggregate descendant text instead. All story, voice, order and active-card checks remain. | No separate new test or mutation claimed. |
++
++Each new case ran red against the existing obvious wrong implementation before implementation. Later code-only mutations reproduced both failures independently; their complete output is committed. Assertions were not inverted. No other new test or new sealed tunable was added. There is no new line-by-line text reader. Suite fixtures stay in OS temp folders; no suite case imports, runs or copies a seat script.
++
++## Precedent and departures
++
++All four brief precedents were read completely before design.
++
++| Precedent | Followed | Departure and reason |
++|---|---|---|
++| `.github/workflows/pages.yml` | Keep product build, hive build, both scans and upload order. | Add the audit producer and data argument exactly at the planned swap boundary. |
++| `scripts/hive-page.mjs` | Retain copy/stage/rename, CLI data handling and loopback server. | Replace shallow validation with the imported audit validator; errors now name its first problem. No validator was copied. |
++| `apps/hive/text-layer.mjs` | Keep the pure reading model, explicit document/container and safe DOM construction. | Technical paragraphs now contain code-name spans and slash-only break opportunities instead of one body-font text node. |
++| `apps/hive/layout.mjs` | Use the existing deterministic centre/ring placement unchanged. | No departure. Browser construction confirms 23 component ancestors in contract order and governance outside workflow bounds. |
++
++No private helper was copied or moved. No desk module was changed or imported.
++
++Two literal plan forms needed ledger-compatible spelling, without changing behaviour:
++
++1. The proposed R-3139 sentence contained two `shall` words; the trace rejected it. The row keeps one `shall` and says “with hive-page refusing…” for the same refusal clause. The second trace run is green.
++2. A separate second `Read by: A-086 · code:` line passed the tree's problem count but produced a duplicate-reader note and failed R-2730. The existing code-reader line now lists both paths comma-separated. No test was weakened.
++
++The brief's specific instruction to append four known-bug notes was treated as the exception to its general protected-file rule. Incoming known-bug/session/HANDOFF changes were preserved as the merge union. No other protected-file editing occurred. Git rejects partial path arguments on a merge commit. I staged conflict and implementation paths explicitly before committing; the follow-up uses explicit commit paths. Both message files live under `$TMPDIR`.
++
++## Real-data captures and art-spec judgement
++
++Screenshot folder: `/private/tmp/nana-3dmk-ref/build3/final/`.
++
++- Twelve images: 380 × 1000 and 1280 × 1000; overview, Library in Plain/Technical/From the work, Review ladder (governance), and Key cabinet (absent).
++- Captured after the green locked suite through real `component-audit --out` and `hive-page --serve --data`, with `?still` and reduced motion. Real audit and capture both exit 0.
++- Build 2's shots are copied beside them at `/private/tmp/nana-3dmk-ref/build2/`; original reference frames remain in the parent folder. `comparisons/` contains twelve three-column sheets. No screenshots or reference assets are committed.
++- `browser-checks.json` records real WebGL, 23 structures, 15 workflow/eight governance, one visible card, viewport-width scrollWidth and no page errors at both widths. All 23 overview labels fit without label-label collisions at 1280. The 1280 × 800 rail measures 504 px visible / 610 px content and scrolls 106 px to chapter 23.
++- Technical code-name segments use monospace and `white-space: nowrap`; slashes supply the only internal path break opportunities. Library's longer decision text remains inside the existing scrollable card, not stacked cards.
++
++Two exploratory rounds preceded the final capture. Round 1 failed typography/label legibility because Drafting table/Review ladder and Release route/Desk overlapped. Round 2's measured placement removed both overlaps. The final post-suite capture confirms the same result. No third repair round was needed.
++
++| Art-spec line | Verdict | One reason from the final side-by-side judgement |
++|---|---|---|
++| 1 · Full-page scene | PASS | Both viewport sizes remain edge-to-edge models with floating overlays, not a boxed canvas. |
++| 2 · Detailed, legible depth/light/shadow | PASS | The fuller campus preserves floors, braces, cranes, civic gatehouses and cast shadows; dark Library and empty foundations remain distinct. |
++| 3 · Restrained monochrome | PASS | White/grey built structures and ink/dark gaps retain build 2's palette without saturated blobs. |
++| 4 · Deliberate typography | PASS | Non-overlapping monospace leaders and chapters remain readable; technical code names no longer split at hyphens in the body face. |
++| 5 · One readable frosted overlay | PASS | One card stays visible; voices separate explanation, technical detail and the longer internally scrolling decision. |
++| 6 · Same object at 380 px | PASS | Phone picker, full-screen architecture and one bounded card remain, without document-width overflow or a card column. |
++
++These are visual judgements, not a claim of pixel equivalence. The reference depicts another product; only its presentation is studied.
++
++## Commands and exit codes
++
++| Command | Exit and result |
++|---|---|
++| `git fetch origin`; `git merge --no-commit origin/main` | 0; 1 for the three expected conflicts, subsequently resolved. |
++| `npm run map:impact -- scripts/hive-page.mjs apps/hive/main.mjs apps/hive/text-layer.mjs apps/hive/layout.mjs` | 0; inspected callers/callees before edits. |
++| `npm run -s req:tree`; `node scripts/code-map.mjs --write` | 0 each; regenerated conflicts rather than choosing one side. |
++| New tagged tests against old code | Both fail; later independent code mutations each exit 1, committed output. |
++| `node packages/nana-pack/tests/hive-page.test.mjs` | 0; 11 checks. |
++| `node packages/nana-pack/tests/pages-workflow.test.mjs` | 0; four checks. |
++| `node packages/nana-pack/tests/hive-assets.test.mjs` | 0; three checks, unchanged seals. |
++| `node packages/nana-pack/tests/first-look.test.mjs` | 0; five checks, unchanged. |
++| Component-audit test in a temporary clone of merged main, with candidate ledger | 0; 11 checks before merge commit. The real audit checks tracked-at-HEAD, so its new scripts become visible in this worktree only after recording the merge. |
++| `npm run test:locked` (first) | 1; 8718 pass / one fail: duplicate artifact code-reader declaration, since fixed. |
++| `node packages/nana-pack/tests/requirements-deliverables.test.mjs` | 0 after combining readers; 21 checks. |
++| `npm run test:locked` (second) | 0; plain foreground command, output on screen, one default machine lock. Summary below. |
++| `npm run map:check` | 0; 490 modules, zero problems. |
++| `npm run readme:check` | Initial 1 for flags associated with the wrong adjacent script mention; separated prose, then 0, 883 claims. |
++| `node scripts/requirements-trace.mjs` | Initial 1 for the plan's two-shall sentence; one-shall wording then 0, 2181 rows, 1936 traced, zero EARS problems. |
++| `node scripts/requirements-tree.mjs --root .` | 0; final reader declaration yields no notes and zero problems. |
++| `node scripts/known-bugs.mjs --root .` | 0; `summary names=0 sizes=0`. |
++| `node scripts/identity-scan.mjs` | 0; no findings. Repeated after final commit. |
++| `node scripts/component-audit.mjs --out <temp file>` | Before merge commit: 1 for new scripts not yet at HEAD; after merge commit: 0. Diagnostic stdout is committed. |
++| `node /tmp/hive-build3-capture.mjs final` | 0; all required real-data captures after the green suite. Earlier exploratory captures accepted the pre-commit audit's named tracked-at-HEAD errors, not a final pass. |
++| `node /tmp/hive-build3-compare.mjs` | 0; twelve comparison sheets. |
++
++Green pre-follow-up suite summary:
++
++`238 files: 236 PASS, 0 FAIL, 2 SKIP, 0 WARN · checks: 8719 pass, 0 fail, 44 skip · 574.8s`
++
++The final response supplies the repeated last-commit suite and seat-check results. The committed suite record retains all 238 file outcomes without pasting the long run into the report.
++
++Frozen contract SHA-256: `ea48a6136c4fc7b77d1a1d949d08cf8a23795560f4623e9a0318a253dd2de39e`.
++Frozen fixture SHA-256: `09d305725ce77b4d6e1aa2cb035bce06bd4c7274fa571bfb5b51714278363ebd`.
++
++## Closed findings
++
++- Replaced fixture-only Pages publication with the real audit and full imported validation.
++- Removed the two observed label collisions and kept labels clear of reading overlays.
++- Replaced mid-hyphen body-font path wrapping with monospace slash breaks.
++- Combined duplicate artifact reader kinds after the full suite exposed the invalid declaration.
++
++## Writing check
++
++`nana-writing --report` ran on this technical record (exit 0, report-only diagnostics). Its owner-prose verdict, identifier and passive-voice findings remain because the writing rule explicitly excludes worker reports and technical records. The brief requires the first-line format, paths, row IDs and command evidence here.
++
++## Not done / retained limits
++
++- No independent review, merge to main or deployment was performed. Hosted CI is checked after the final push; its finished result belongs in the final response.
++- No contract, fixture, vendored bytes, product report, desk, audit judgement or component-audit implementation was changed.
++- The four supplied audit known bugs remain limitations, not fixes. The supplied note says 18 sound; this real source actually has 17 sound, three partial, one gap and two absent. The requested wording was preserved rather than silently correcting the audit lane's note.
++- No other listed known bug was changed. In particular, first-look's product-view limits and outside-reader's product-only views remain.
++- No dependency install, model session, subagent or GitHub issue creation/edit/comment/closure occurred. Open questions: none introduced.
+diff --git a/docs/reviews/hive-render-2026-10-29/build3-audit-output.txt b/docs/reviews/hive-render-2026-10-29/build3-audit-output.txt
+new file mode 100644
+index 00000000..43b58a7e
+--- /dev/null
++++ b/docs/reviews/hive-render-2026-10-29/build3-audit-output.txt
+@@ -0,0 +1,16 @@
++stale: key-cabinet 24 commits since a2ad3f21
++stale: night-shift 24 commits since a2ad3f21
++unclaimed: apps/hive/assets/bee.mjs
++unclaimed: apps/hive/assets/cell.mjs
++unclaimed: apps/hive/assets/hive.mjs
++unclaimed: apps/hive/assets/materials.mjs
++unclaimed: apps/hive/camera.mjs
++unclaimed: apps/hive/config.mjs
++unclaimed: apps/hive/layout.mjs
++unclaimed: apps/hive/main.mjs
++unclaimed: apps/hive/pixel.mjs
++unclaimed: apps/hive/runtime.mjs
++unclaimed: apps/hive/text-layer.mjs
++unclaimed: scripts/hive-page-config.mjs
++unclaimed: scripts/hive-page.mjs
++unclaimed: 13 of 232 mapped modules
+diff --git a/docs/reviews/hive-render-2026-10-29/build3-mutation-validator.txt b/docs/reviews/hive-render-2026-10-29/build3-mutation-validator.txt
+new file mode 100644
+index 00000000..0884af92
+--- /dev/null
++++ b/docs/reviews/hive-render-2026-10-29/build3-mutation-validator.txt
+@@ -0,0 +1,14 @@
++PASS R-3120: layout is deterministic, ordered and non-overlapping with a separate homes ring
++PASS R-3121: honey ratios and material keys follow every contract status and kind
++PASS R-3122: activity gives capped recent and in-flight bees
++PASS R-3125: camera stops frame every chamber corner at phone and desktop aspects
++PASS R-3126: rail order and active cards retain the complete component story
++PASS R-3127: renderer choice falls back and incompatible data gives one error without a scene
++PASS R-3128: pixel draw list fills one coloured hex per cell inside its sealed grid
++PASS R-3129: ready marks once after drawing and still or reduced motion freezes animation
++PASS R-3130: builder copies exact app bytes and supplied data and refuses incompatible input atomically
++FAIL R-3139: builder refuses contract problems by their first name before creating output Expected values to be strictly equal:
++
++0 !== 1
++
++PASS R-3132: serve binds loopback and contains raw and encoded traversal paths
+diff --git a/docs/reviews/hive-render-2026-10-29/build3-mutation-workflow.txt b/docs/reviews/hive-render-2026-10-29/build3-mutation-workflow.txt
+new file mode 100644
+index 00000000..6dfdc3c0
+--- /dev/null
++++ b/docs/reviews/hive-render-2026-10-29/build3-mutation-workflow.txt
+@@ -0,0 +1,7 @@
++PASS R-2980: Pages builds for main and issue changes, deploys only main with least privilege and serialization
++PASS R-2985: identity scan checks the uploaded page before upload without escapes
++PASS R-3131: Pages builds the hive beside the product page and scans its data before upload
++FAIL R-3139: Pages derives the real audit before passing it to the hive The expression evaluated to a falsy value:
++
++  assert(audit >= 0 && hive > audit && scan > hive)
++
+diff --git a/docs/reviews/hive-render-2026-10-29/build3-suite-record.json b/docs/reviews/hive-render-2026-10-29/build3-suite-record.json
+new file mode 100644
+index 00000000..8475c02f
+--- /dev/null
++++ b/docs/reviews/hive-render-2026-10-29/build3-suite-record.json
+@@ -0,0 +1,1209 @@
++{
++  "schema": 1,
++  "files": [
++    {
++      "path": "packages/nana-knowledge/tests/discovery.test.mjs",
++      "label": "PASS",
++      "seconds": 0.3
++    },
++    {
++      "path": "packages/nana-knowledge/tests/extension.test.mjs",
++      "label": "PASS",
++      "seconds": 3.6
++    },
++    {
++      "path": "packages/nana-knowledge/tests/hook.test.mjs",
++      "label": "PASS",
++      "seconds": 4.9
++    },
++    {
++      "path": "packages/nana-knowledge/tests/incremental-build.test.mjs",
++      "label": "PASS",
++      "seconds": 0.1
++    },
++    {
++      "path": "packages/nana-knowledge/tests/ledger-parse.test.mjs",
++      "label": "PASS",
++      "seconds": 0.1
++    },
++    {
++      "path": "packages/nana-knowledge/tests/recover.test.mjs",
++      "label": "PASS",
++      "seconds": 1.7
++    },
++    {
++      "path": "packages/nana-knowledge/tests/render.test.mjs",
++      "label": "PASS",
++      "seconds": 0.1
++    },
++    {
++      "path": "packages/nana-knowledge/tests/sources-file.test.mjs",
++      "label": "PASS",
++      "seconds": 3.3
++    },
++    {
++      "path": "packages/nana-knowledge/tests/tokenize.test.mjs",
++      "label": "PASS",
++      "seconds": 0.1
++    },
++    {
++      "path": "packages/nana-knowledge/tests/unreadable-root.test.mjs",
++      "label": "PASS",
++      "seconds": 0.3
++    },
++    {
++      "path": "packages/nana-pack/tests/adoption-producer.test.mjs",
++      "label": "PASS",
++      "seconds": 0.3
++    },
++    {
++      "path": "packages/nana-pack/tests/adoption-reader.test.mjs",
++      "label": "PASS",
++      "seconds": 2.1
++    },
++    {
++      "path": "packages/nana-pack/tests/agent-dir-config.test.mjs",
++      "label": "PASS",
++      "seconds": 0.3
++    },
++    {
++      "path": "packages/nana-pack/tests/agent-dir-hostile.test.mjs",
++      "label": "PASS",
++      "seconds": 8.7
++    },
++    {
++      "path": "packages/nana-pack/tests/agent-dir-parity.test.mjs",
++      "label": "PASS",
++      "seconds": 3.4
++    },
++    {
++      "path": "packages/nana-pack/tests/agent-dir-var-spellings.test.mjs",
++      "label": "PASS",
++      "seconds": 0.2
++    },
++    {
++      "path": "packages/nana-pack/tests/ask-shape.test.mjs",
++      "label": "PASS",
++      "seconds": 0
++    },
++    {
++      "path": "packages/nana-pack/tests/blast-radius.test.mjs",
++      "label": "PASS",
++      "seconds": 0.9
++    },
++    {
++      "path": "packages/nana-pack/tests/bounded-read.test.mjs",
++      "label": "PASS",
++      "seconds": 0.1
++    },
++    {
++      "path": "packages/nana-pack/tests/brief-check.test.mjs",
++      "label": "PASS",
++      "seconds": 2.2
++    },
++    {
++      "path": "packages/nana-pack/tests/build-records.test.mjs",
++      "label": "PASS",
++      "seconds": 12.7
++    },
++    {
++      "path": "packages/nana-pack/tests/build-report.test.mjs",
++      "label": "PASS",
++      "seconds": 2.3
++    },
++    {
++      "path": "packages/nana-pack/tests/ci-records.test.mjs",
++      "label": "PASS",
++      "seconds": 3.8
++    },
++    {
++      "path": "packages/nana-pack/tests/ci-workflow.test.mjs",
++      "label": "PASS",
++      "seconds": 0
++    },
++    {
++      "path": "packages/nana-pack/tests/claude-review.test.mjs",
++      "label": "PASS",
++      "seconds": 10.7
++    },
++    {
++      "path": "packages/nana-pack/tests/code-map.test.mjs",
++      "label": "PASS",
++      "seconds": 1.1
++    },
++    {
++      "path": "packages/nana-pack/tests/code-search.test.mjs",
++      "label": "PASS",
++      "seconds": 0.6
++    },
++    {
++      "path": "packages/nana-pack/tests/component-audit.test.mjs",
++      "label": "PASS",
++      "seconds": 37.8
++    },
++    {
++      "path": "packages/nana-pack/tests/config-display-text.test.mjs",
++      "label": "PASS",
++      "seconds": 0.1
++    },
++    {
++      "path": "packages/nana-pack/tests/config-gate-fallback.test.mjs",
++      "label": "PASS",
++      "seconds": 1
++    },
++    {
++      "path": "packages/nana-pack/tests/config-handlers-malformed.test.mjs",
++      "label": "PASS",
++      "seconds": 0.5
++    },
++    {
++      "path": "packages/nana-pack/tests/config-normalize.test.mjs",
++      "label": "PASS",
++      "seconds": 0.7
++    },
++    {
++      "path": "packages/nana-pack/tests/config-project-gate-fallback.test.mjs",
++      "label": "PASS",
++      "seconds": 8.7
++    },
++    {
++      "path": "packages/nana-pack/tests/config-trust.test.mjs",
++      "label": "PASS",
++      "seconds": 0.6
++    },
++    {
++      "path": "packages/nana-pack/tests/display-surfaces.test.mjs",
++      "label": "PASS",
++      "seconds": 0.3
++    },
++    {
++      "path": "packages/nana-pack/tests/first-look.test.mjs",
++      "label": "PASS",
++      "seconds": 0
++    },
++    {
++      "path": "packages/nana-pack/tests/frontier-golden.test.mjs",
++      "label": "PASS",
++      "seconds": 0.6
++    },
++    {
++      "path": "packages/nana-pack/tests/frontier-summary.test.mjs",
++      "label": "PASS",
++      "seconds": 0.8
++    },
++    {
++      "path": "packages/nana-pack/tests/frontier.test.mjs",
++      "label": "PASS",
++      "seconds": 1.8
++    },
++    {
++      "path": "packages/nana-pack/tests/gate-config-robustness.test.mjs",
++      "label": "PASS",
++      "seconds": 0.1
++    },
++    {
++      "path": "packages/nana-pack/tests/gate-corpus.test.mjs",
++      "label": "PASS",
++      "seconds": 8.4
++    },
++    {
++      "path": "packages/nana-pack/tests/gate-policy-paths.test.mjs",
++      "label": "PASS",
++      "seconds": 0.9
++    },
++    {
++      "path": "packages/nana-pack/tests/gate-rm-inside.test.mjs",
++      "label": "PASS",
++      "seconds": 2.3
++    },
++    {
++      "path": "packages/nana-pack/tests/gate-rm-outside.test.mjs",
++      "label": "PASS",
++      "seconds": 0.5
++    },
++    {
++      "path": "packages/nana-pack/tests/gate-self-protection.test.mjs",
++      "label": "PASS",
++      "seconds": 0.2
++    },
++    {
++      "path": "packages/nana-pack/tests/gate-status.test.mjs",
++      "label": "PASS",
++      "seconds": 0.2
++    },
++    {
++      "path": "packages/nana-pack/tests/gate-survives-mutation.test.mjs",
++      "label": "PASS",
++      "seconds": 0.5
++    },
++    {
++      "path": "packages/nana-pack/tests/handoff-artifact.test.mjs",
++      "label": "PASS",
++      "seconds": 0.1
++    },
++    {
++      "path": "packages/nana-pack/tests/handoff-asks.test.mjs",
++      "label": "PASS",
++      "seconds": 0
++    },
++    {
++      "path": "packages/nana-pack/tests/handoff-issues.test.mjs",
++      "label": "PASS",
++      "seconds": 3.2
++    },
++    {
++      "path": "packages/nana-pack/tests/handoff-staleness.test.mjs",
++      "label": "PASS",
++      "seconds": 0.2
++    },
++    {
++      "path": "packages/nana-pack/tests/handoff-store.test.mjs",
++      "label": "PASS",
++      "seconds": 0.2
++    },
++    {
++      "path": "packages/nana-pack/tests/handoff-symlink.test.mjs",
++      "label": "PASS",
++      "seconds": 0.1
++    },
++    {
++      "path": "packages/nana-pack/tests/handoff-trust.test.mjs",
++      "label": "PASS",
++      "seconds": 0.1
++    },
++    {
++      "path": "packages/nana-pack/tests/handoff-writer-role.test.mjs",
++      "label": "PASS",
++      "seconds": 1.3
++    },
++    {
++      "path": "packages/nana-pack/tests/hive-assets.test.mjs",
++      "label": "PASS",
++      "seconds": 0.1
++    },
++    {
++      "path": "packages/nana-pack/tests/hive-page.test.mjs",
++      "label": "PASS",
++      "seconds": 0.6
++    },
++    {
++      "path": "packages/nana-pack/tests/identity-scan.test.mjs",
++      "label": "PASS",
++      "seconds": 15.7
++    },
++    {
++      "path": "packages/nana-pack/tests/immutable-review.test.mjs",
++      "label": "PASS",
++      "seconds": 18.3
++    },
++    {
++      "path": "packages/nana-pack/tests/issue-watch.test.mjs",
++      "label": "PASS",
++      "seconds": 3.6
++    },
++    {
++      "path": "packages/nana-pack/tests/keep-movement.test.mjs",
++      "label": "PASS",
++      "seconds": 6.7
++    },
++    {
++      "path": "packages/nana-pack/tests/known-bugs.test.mjs",
++      "label": "PASS",
++      "seconds": 0.1
++    },
++    {
++      "path": "packages/nana-pack/tests/land-ci-records.test.mjs",
++      "label": "PASS",
++      "seconds": 14.6
++    },
++    {
++      "path": "packages/nana-pack/tests/land-records.test.mjs",
++      "label": "PASS",
++      "seconds": 19.8
++    },
++    {
++      "path": "packages/nana-pack/tests/land.test.mjs",
++      "label": "PASS",
++      "seconds": 94.9
++    },
++    {
++      "path": "packages/nana-pack/tests/lane-class.test.mjs",
++      "label": "PASS",
++      "seconds": 2.3
++    },
++    {
++      "path": "packages/nana-pack/tests/lane-watcher.test.mjs",
++      "label": "PASS",
++      "seconds": 0
++    },
++    {
++      "path": "packages/nana-pack/tests/lane-write-guard.test.mjs",
++      "label": "PASS",
++      "seconds": 0.1
++    },
++    {
++      "path": "packages/nana-pack/tests/lifecycle-journal.test.mjs",
++      "label": "PASS",
++      "seconds": 0.1
++    },
++    {
++      "path": "packages/nana-pack/tests/lifecycle-reload.test.mjs",
++      "label": "PASS",
++      "seconds": 0.1
++    },
++    {
++      "path": "packages/nana-pack/tests/line-endings.test.mjs",
++      "label": "PASS",
++      "seconds": 2.9
++    },
++    {
++      "path": "packages/nana-pack/tests/linked-launch.test.mjs",
++      "label": "PASS",
++      "seconds": 1.1
++    },
++    {
++      "path": "packages/nana-pack/tests/mutation-runner-takeover.test.mjs",
++      "label": "PASS",
++      "seconds": 1
++    },
++    {
++      "path": "packages/nana-pack/tests/mutation-runner.test.mjs",
++      "label": "PASS",
++      "seconds": 58.9
++    },
++    {
++      "path": "packages/nana-pack/tests/nana-roster-set.test.mjs",
++      "label": "PASS",
++      "seconds": 1.4
++    },
++    {
++      "path": "packages/nana-pack/tests/nana-roster.test.mjs",
++      "label": "PASS",
++      "seconds": 0.5
++    },
++    {
++      "path": "packages/nana-pack/tests/notify-dispatch.test.mjs",
++      "label": "PASS",
++      "seconds": 0.1
++    },
++    {
++      "path": "packages/nana-pack/tests/notify-fallback.test.mjs",
++      "label": "PASS",
++      "seconds": 9.3
++    },
++    {
++      "path": "packages/nana-pack/tests/objective-golden.test.mjs",
++      "label": "PASS",
++      "seconds": 34.2
++    },
++    {
++      "path": "packages/nana-pack/tests/objective-injection.test.mjs",
++      "label": "PASS",
++      "seconds": 0.1
++    },
++    {
++      "path": "packages/nana-pack/tests/outside-reader.test.mjs",
++      "label": "PASS",
++      "seconds": 0.1
++    },
++    {
++      "path": "packages/nana-pack/tests/pack-config-utf16.test.mjs",
++      "label": "PASS",
++      "seconds": 1.2
++    },
++    {
++      "path": "packages/nana-pack/tests/pages-workflow.test.mjs",
++      "label": "PASS",
++      "seconds": 0
++    },
++    {
++      "path": "packages/nana-pack/tests/path-spelling.test.mjs",
++      "label": "PASS",
++      "seconds": 32
++    },
++    {
++      "path": "packages/nana-pack/tests/pi-install.test.mjs",
++      "label": "PASS",
++      "seconds": 0.2
++    },
++    {
++      "path": "packages/nana-pack/tests/pipe-guard-pwsh-oracle.test.mjs",
++      "label": "PASS",
++      "seconds": 0
++    },
++    {
++      "path": "packages/nana-pack/tests/pipe-guard.test.mjs",
++      "label": "PASS",
++      "seconds": 0.3
++    },
++    {
++      "path": "packages/nana-pack/tests/planner-prompt.test.mjs",
++      "label": "PASS",
++      "seconds": 0
++    },
++    {
++      "path": "packages/nana-pack/tests/post-edit-default-timeout.test.mjs",
++      "label": "PASS",
++      "seconds": 0.1
++    },
++    {
++      "path": "packages/nana-pack/tests/post-edit-file-queue.test.mjs",
++      "label": "PASS",
++      "seconds": 2.4
++    },
++    {
++      "path": "packages/nana-pack/tests/post-edit-hardening.test.mjs",
++      "label": "PASS",
++      "seconds": 12.1
++    },
++    {
++      "path": "packages/nana-pack/tests/post-edit-status.test.mjs",
++      "label": "PASS",
++      "seconds": 1.8
++    },
++    {
++      "path": "packages/nana-pack/tests/post-edit-utf8.test.mjs",
++      "label": "PASS",
++      "seconds": 0.3
++    },
++    {
++      "path": "packages/nana-pack/tests/post-edit-values-named.test.mjs",
++      "label": "PASS",
++      "seconds": 0.5
++    },
++    {
++      "path": "packages/nana-pack/tests/process-tree.test.mjs",
++      "label": "PASS",
++      "seconds": 0.2
++    },
++    {
++      "path": "packages/nana-pack/tests/product-detail.test.mjs",
++      "label": "PASS",
++      "seconds": 1.5
++    },
++    {
++      "path": "packages/nana-pack/tests/product-overview.test.mjs",
++      "label": "PASS",
++      "seconds": 4.8
++    },
++    {
++      "path": "packages/nana-pack/tests/product-report.test.mjs",
++      "label": "PASS",
++      "seconds": 63.4
++    },
++    {
++      "path": "packages/nana-pack/tests/readme-check.test.mjs",
++      "label": "PASS",
++      "seconds": 0.3
++    },
++    {
++      "path": "packages/nana-pack/tests/real-path.test.mjs",
++      "label": "PASS",
++      "seconds": 0
++    },
++    {
++      "path": "packages/nana-pack/tests/release-status.test.mjs",
++      "label": "PASS",
++      "seconds": 2.6
++    },
++    {
++      "path": "packages/nana-pack/tests/rename-retry.test.mjs",
++      "label": "PASS",
++      "seconds": 0.1
++    },
++    {
++      "path": "packages/nana-pack/tests/requirement-rows.test.mjs",
++      "label": "PASS",
++      "seconds": 0.6
++    },
++    {
++      "path": "packages/nana-pack/tests/requirements-cap-kinds.test.mjs",
++      "label": "PASS",
++      "seconds": 0.6
++    },
++    {
++      "path": "packages/nana-pack/tests/requirements-deliverables.test.mjs",
++      "label": "PASS",
++      "seconds": 0.7
++    },
++    {
++      "path": "packages/nana-pack/tests/requirements-lift.test.mjs",
++      "label": "PASS",
++      "seconds": 41.3
++    },
++    {
++      "path": "packages/nana-pack/tests/requirements-moved.test.mjs",
++      "label": "PASS",
++      "seconds": 0.5
++    },
++    {
++      "path": "packages/nana-pack/tests/requirements-regroup.test.mjs",
++      "label": "PASS",
++      "seconds": 28.9
++    },
++    {
++      "path": "packages/nana-pack/tests/requirements-trace.test.mjs",
++      "label": "PASS",
++      "seconds": 5.1
++    },
++    {
++      "path": "packages/nana-pack/tests/requirements-tree.test.mjs",
++      "label": "PASS",
++      "seconds": 2.7
++    },
++    {
++      "path": "packages/nana-pack/tests/requirements-unclaimed.test.mjs",
++      "label": "PASS",
++      "seconds": 2.6
++    },
++    {
++      "path": "packages/nana-pack/tests/review-launch.test.mjs",
++      "label": "PASS",
++      "seconds": 1.2
++    },
++    {
++      "path": "packages/nana-pack/tests/review-ledger.test.mjs",
++      "label": "PASS",
++      "seconds": 146.1
++    },
++    {
++      "path": "packages/nana-pack/tests/review-movement.test.mjs",
++      "label": "PASS",
++      "seconds": 0
++    },
++    {
++      "path": "packages/nana-pack/tests/review-round.test.mjs",
++      "label": "PASS",
++      "seconds": 0
++    },
++    {
++      "path": "packages/nana-pack/tests/review-standard.test.mjs",
++      "label": "PASS",
++      "seconds": 1.4
++    },
++    {
++      "path": "packages/nana-pack/tests/review-test-waits.test.mjs",
++      "label": "PASS",
++      "seconds": 54
++    },
++    {
++      "path": "packages/nana-pack/tests/review-timeline.test.mjs",
++      "label": "PASS",
++      "seconds": 7.8
++    },
++    {
++      "path": "packages/nana-pack/tests/roster-notice.test.mjs",
++      "label": "PASS",
++      "seconds": 0.3
++    },
++    {
++      "path": "packages/nana-pack/tests/rulings.test.mjs",
++      "label": "PASS",
++      "seconds": 0.1
++    },
++    {
++      "path": "packages/nana-pack/tests/runtime-land.test.mjs",
++      "label": "PASS",
++      "seconds": 17.3
++    },
++    {
++      "path": "packages/nana-pack/tests/runtime-map.test.mjs",
++      "label": "PASS",
++      "seconds": 12.5
++    },
++    {
++      "path": "packages/nana-pack/tests/skill-claims.test.mjs",
++      "label": "PASS",
++      "seconds": 0.1
++    },
++    {
++      "path": "packages/nana-pack/tests/suite-records.test.mjs",
++      "label": "PASS",
++      "seconds": 14
++    },
++    {
++      "path": "packages/nana-pack/tests/template-acceptance.test.mjs",
++      "label": "PASS",
++      "seconds": 11.8
++    },
++    {
++      "path": "packages/nana-pack/tests/template-release.test.mjs",
++      "label": "PASS",
++      "seconds": 3.7
++    },
++    {
++      "path": "packages/nana-pack/tests/templates-render.test.mjs",
++      "label": "PASS",
++      "seconds": 74.2
++    },
++    {
++      "path": "packages/nana-pack/tests/templates-update.test.mjs",
++      "label": "PASS",
++      "seconds": 135.1
++    },
++    {
++      "path": "packages/nana-pack/tests/test-locked.test.mjs",
++      "label": "PASS",
++      "seconds": 5.1
++    },
++    {
++      "path": "packages/nana-pack/tests/test-runner-parallel.test.mjs",
++      "label": "PASS",
++      "seconds": 32.7
++    },
++    {
++      "path": "packages/nana-pack/tests/test-runner.test.mjs",
++      "label": "PASS",
++      "seconds": 30.4
++    },
++    {
++      "path": "packages/nana-pack/tests/ts-syntax-check.test.mjs",
++      "label": "PASS",
++      "seconds": 1.9
++    },
++    {
++      "path": "packages/nana-pack/tests/watchdog-cpu.test.mjs",
++      "label": "PASS",
++      "seconds": 15.9
++    },
++    {
++      "path": "packages/nana-pack/tests/watchdog-exit.test.mjs",
++      "label": "PASS",
++      "seconds": 16.5
++    },
++    {
++      "path": "packages/nana-pack/tests/win-command.test.mjs",
++      "label": "PASS",
++      "seconds": 0
++    },
++    {
++      "path": "packages/nana-pack/tests/win32-launch.test.mjs",
++      "label": "PASS",
++      "seconds": 0.1
++    },
++    {
++      "path": "packages/nana-pack/tests/windows-skip-lines.test.mjs",
++      "label": "PASS",
++      "seconds": 0
++    },
++    {
++      "path": "packages/nana-pack/tests/worker-claude.test.mjs",
++      "label": "PASS",
++      "seconds": 30.6
++    },
++    {
++      "path": "packages/nana-pack/tests/worker-lane.test.mjs",
++      "label": "PASS",
++      "seconds": 30.8
++    },
++    {
++      "path": "packages/nana-pack/tests/writing-check.test.mjs",
++      "label": "PASS",
++      "seconds": 0.5
++    },
++    {
++      "path": "packages/nana-pack/tests/writing-injection.test.mjs",
++      "label": "PASS",
++      "seconds": 1.4
++    },
++    {
++      "path": "packages/nana-pack/tests/writing-trial-extractor.test.mjs",
++      "label": "PASS",
++      "seconds": 0.1
++    },
++    {
++      "path": "packages/nana-setup/tests/agent-dir-consumers.test.mjs",
++      "label": "PASS",
++      "seconds": 0.8
++    },
++    {
++      "path": "packages/nana-setup/tests/checkout-converge.test.mjs",
++      "label": "PASS",
++      "seconds": 3.4
++    },
++    {
++      "path": "packages/nana-setup/tests/checkout-spelling.test.mjs",
++      "label": "PASS",
++      "seconds": 5.9
++    },
++    {
++      "path": "packages/nana-setup/tests/claude-config-dir.test.mjs",
++      "label": "PASS",
++      "seconds": 2.3
++    },
++    {
++      "path": "packages/nana-setup/tests/copy-record.test.mjs",
++      "label": "PASS",
++      "seconds": 2.2
++    },
++    {
++      "path": "packages/nana-setup/tests/desk-service.test.mjs",
++      "label": "PASS",
++      "seconds": 9
++    },
++    {
++      "path": "packages/nana-setup/tests/doctor-detail.test.mjs",
++      "label": "PASS",
++      "seconds": 13.9
++    },
++    {
++      "path": "packages/nana-setup/tests/doctor-fix-line.test.mjs",
++      "label": "PASS",
++      "seconds": 4.2
++    },
++    {
++      "path": "packages/nana-setup/tests/doctor-knowledge.test.mjs",
++      "label": "PASS",
++      "seconds": 0.8
++    },
++    {
++      "path": "packages/nana-setup/tests/doctor-memory-links.test.mjs",
++      "label": "PASS",
++      "seconds": 1.9
++    },
++    {
++      "path": "packages/nana-setup/tests/doctor-package-source.test.mjs",
++      "label": "PASS",
++      "seconds": 1.9
++    },
++    {
++      "path": "packages/nana-setup/tests/doctor-pi-dependencies.test.mjs",
++      "label": "PASS",
++      "seconds": 1.8
++    },
++    {
++      "path": "packages/nana-setup/tests/doctor-quiet.test.mjs",
++      "label": "PASS",
++      "seconds": 1.4
++    },
++    {
++      "path": "packages/nana-setup/tests/doctor-release.test.mjs",
++      "label": "PASS",
++      "seconds": 1
++    },
++    {
++      "path": "packages/nana-setup/tests/doctor-runtime.test.mjs",
++      "label": "PASS",
++      "seconds": 3.5
++    },
++    {
++      "path": "packages/nana-setup/tests/doctor-trust.test.mjs",
++      "label": "PASS",
++      "seconds": 0.5
++    },
++    {
++      "path": "packages/nana-setup/tests/entry-guidance.test.mjs",
++      "label": "PASS",
++      "seconds": 0.3
++    },
++    {
++      "path": "packages/nana-setup/tests/fresh-machine.test.mjs",
++      "label": "PASS",
++      "seconds": 0.1
++    },
++    {
++      "path": "packages/nana-setup/tests/frontier-hook.test.mjs",
++      "label": "PASS",
++      "seconds": 1.8
++    },
++    {
++      "path": "packages/nana-setup/tests/fsops.test.mjs",
++      "label": "PASS",
++      "seconds": 0
++    },
++    {
++      "path": "packages/nana-setup/tests/hook-deadlines.test.mjs",
++      "label": "PASS",
++      "seconds": 34.2
++    },
++    {
++      "path": "packages/nana-setup/tests/hook-producers.test.mjs",
++      "label": "PASS",
++      "seconds": 0.1
++    },
++    {
++      "path": "packages/nana-setup/tests/hooks-closed-output.test.mjs",
++      "label": "PASS",
++      "seconds": 1.1
++    },
++    {
++      "path": "packages/nana-setup/tests/hooks-win32-exec.test.mjs",
++      "label": "SKIP",
++      "seconds": 0
++    },
++    {
++      "path": "packages/nana-setup/tests/install-check.test.mjs",
++      "label": "PASS",
++      "seconds": 1.9
++    },
++    {
++      "path": "packages/nana-setup/tests/install-overlap.test.mjs",
++      "label": "PASS",
++      "seconds": 0.2
++    },
++    {
++      "path": "packages/nana-setup/tests/install.test.mjs",
++      "label": "PASS",
++      "seconds": 10
++    },
++    {
++      "path": "packages/nana-setup/tests/linked-claude-folder.test.mjs",
++      "label": "PASS",
++      "seconds": 10.6
++    },
++    {
++      "path": "packages/nana-setup/tests/objective-path-shapes.test.mjs",
++      "label": "PASS",
++      "seconds": 5.6
++    },
++    {
++      "path": "packages/nana-setup/tests/paths.test.mjs",
++      "label": "PASS",
++      "seconds": 0
++    },
++    {
++      "path": "packages/nana-setup/tests/pi-install-pin.test.mjs",
++      "label": "PASS",
++      "seconds": 0.1
++    },
++    {
++      "path": "packages/nana-setup/tests/pi-launch-limits.test.mjs",
++      "label": "PASS",
++      "seconds": 66.5
++    },
++    {
++      "path": "packages/nana-setup/tests/pi-registration.test.mjs",
++      "label": "PASS",
++      "seconds": 4.7
++    },
++    {
++      "path": "packages/nana-setup/tests/project-dismiss.test.mjs",
++      "label": "PASS",
++      "seconds": 0.5
++    },
++    {
++      "path": "packages/nana-setup/tests/project-key.test.mjs",
++      "label": "PASS",
++      "seconds": 0
++    },
++    {
++      "path": "packages/nana-setup/tests/project-odd-seeds.test.mjs",
++      "label": "PASS",
++      "seconds": 3.8
++    },
++    {
++      "path": "packages/nana-setup/tests/project-stale.test.mjs",
++      "label": "PASS",
++      "seconds": 4.6
++    },
++    {
++      "path": "packages/nana-setup/tests/project-working-region.test.mjs",
++      "label": "PASS",
++      "seconds": 0.3
++    },
++    {
++      "path": "packages/nana-setup/tests/project.test.mjs",
++      "label": "PASS",
++      "seconds": 32.5
++    },
++    {
++      "path": "packages/nana-setup/tests/readme-rehearsal.test.mjs",
++      "label": "PASS",
++      "seconds": 0.1
++    },
++    {
++      "path": "packages/nana-setup/tests/realpath-fallback.test.mjs",
++      "label": "PASS",
++      "seconds": 3.7
++    },
++    {
++      "path": "packages/nana-setup/tests/relative-agent-dir.test.mjs",
++      "label": "PASS",
++      "seconds": 2.1
++    },
++    {
++      "path": "packages/nana-setup/tests/restore.test.mjs",
++      "label": "PASS",
++      "seconds": 1.8
++    },
++    {
++      "path": "packages/nana-setup/tests/retired-artifacts.test.mjs",
++      "label": "PASS",
++      "seconds": 3.9
++    },
++    {
++      "path": "packages/nana-setup/tests/roster-notice-hook.test.mjs",
++      "label": "PASS",
++      "seconds": 0.6
++    },
++    {
++      "path": "packages/nana-setup/tests/rulings-install.test.mjs",
++      "label": "PASS",
++      "seconds": 3.9
++    },
++    {
++      "path": "packages/nana-setup/tests/seat-rule.test.mjs",
++      "label": "PASS",
++      "seconds": 0
++    },
++    {
++      "path": "packages/nana-setup/tests/settings-lock.test.mjs",
++      "label": "PASS",
++      "seconds": 3.7
++    },
++    {
++      "path": "packages/nana-setup/tests/settings-merge.test.mjs",
++      "label": "PASS",
++      "seconds": 4.8
++    },
++    {
++      "path": "packages/nana-setup/tests/shared-link-state.test.mjs",
++      "label": "PASS",
++      "seconds": 0
++    },
++    {
++      "path": "packages/nana-setup/tests/shared-memory-budget.test.mjs",
++      "label": "PASS",
++      "seconds": 0.4
++    },
++    {
++      "path": "packages/nana-setup/tests/shared-memory-hook.test.mjs",
++      "label": "PASS",
++      "seconds": 0.7
++    },
++    {
++      "path": "packages/nana-setup/tests/shared-memory-input.test.mjs",
++      "label": "PASS",
++      "seconds": 0.1
++    },
++    {
++      "path": "packages/nana-setup/tests/skills-and-standards.test.mjs",
++      "label": "PASS",
++      "seconds": 7.4
++    },
++    {
++      "path": "packages/nana-setup/tests/stale-copies-slow.test.mjs",
++      "label": "PASS",
++      "seconds": 38.4
++    },
++    {
++      "path": "packages/nana-setup/tests/stale-copies.test.mjs",
++      "label": "PASS",
++      "seconds": 7.3
++    },
++    {
++      "path": "packages/nana-setup/tests/state-manifest.test.mjs",
++      "label": "PASS",
++      "seconds": 1
++    },
++    {
++      "path": "packages/nana-setup/tests/trust.test.mjs",
++      "label": "PASS",
++      "seconds": 1.2
++    },
++    {
++      "path": "packages/nana-setup/tests/uninstall.test.mjs",
++      "label": "PASS",
++      "seconds": 2.1
++    },
++    {
++      "path": "packages/nana-setup/tests/verifier-pipe.test.mjs",
++      "label": "PASS",
++      "seconds": 2.8
++    },
++    {
++      "path": "packages/nana-setup/tests/win-shims.test.mjs",
++      "label": "PASS",
++      "seconds": 0.4
++    },
++    {
++      "path": "packages/nana-setup/tests/win32-degrade.test.mjs",
++      "label": "PASS",
++      "seconds": 6.9
++    },
++    {
++      "path": "packages/nana-setup/tests/win32-hook-repair.test.mjs",
++      "label": "PASS",
++      "seconds": 2.9
++    },
++    {
++      "path": "packages/nana-setup/tests/writing-rule.test.mjs",
++      "label": "PASS",
++      "seconds": 0
++    },
++    {
++      "path": "packages/nana-stage/tests/blocks.test.mjs",
++      "label": "PASS",
++      "seconds": 0.1
++    },
++    {
++      "path": "apps/desk/test/app-listener.test.mjs",
++      "label": "PASS",
++      "seconds": 6.7
++    },
++    {
++      "path": "apps/desk/test/buffer-caps.test.mjs",
++      "label": "PASS",
++      "seconds": 8.6
++    },
++    {
++      "path": "apps/desk/test/changes-endpoint.test.mjs",
++      "label": "PASS",
++      "seconds": 2.9
++    },
++    {
++      "path": "apps/desk/test/crash-paths.test.mjs",
++      "label": "PASS",
++      "seconds": 3.6
++    },
++    {
++      "path": "apps/desk/test/host-rule.test.mjs",
++      "label": "PASS",
++      "seconds": 1.3
++    },
++    {
++      "path": "apps/desk/test/knowledge-home-isolation.test.mjs",
++      "label": "PASS",
++      "seconds": 0.1
++    },
++    {
++      "path": "apps/desk/test/live-feel.test.mjs",
++      "label": "PASS",
++      "seconds": 0
++    },
++    {
++      "path": "apps/desk/test/origin-rule.test.mjs",
++      "label": "PASS",
++      "seconds": 0.6
++    },
++    {
++      "path": "apps/desk/test/pi-087-entries.test.mjs",
++      "label": "PASS",
++      "seconds": 1
++    },
++    {
++      "path": "apps/desk/test/pi-resolution.test.mjs",
++      "label": "PASS",
++      "seconds": 1.2
++    },
++    {
++      "path": "apps/desk/test/pi-rpc-contract.test.mjs",
++      "label": "PASS",
++      "seconds": 0.4
++    },
++    {
++      "path": "apps/desk/test/pi-session-parity.test.mjs",
++      "label": "PASS",
++      "seconds": 1
++    },
++    {
++      "path": "apps/desk/test/prompt-detach.test.mjs",
++      "label": "PASS",
++      "seconds": 19.9
++    },
++    {
++      "path": "apps/desk/test/spawn-and-persist.test.mjs",
++      "label": "PASS",
++      "seconds": 2.6
++    },
++    {
++      "path": "apps/desk/test/stage-key-persistence.test.mjs",
++      "label": "PASS",
++      "seconds": 14.2
++    },
++    {
++      "path": "apps/desk/test/teardown-invariants.test.mjs",
++      "label": "PASS",
++      "seconds": 6.2
++    },
++    {
++      "path": "apps/desk/test/usage-line.test.mjs",
++      "label": "PASS",
++      "seconds": 3.1
++    },
++    {
++      "path": "apps/bench/test/agentdir.test.mjs",
++      "label": "PASS",
++      "seconds": 0
++    },
++    {
++      "path": "apps/bench/test/aggregate.test.mjs",
++      "label": "PASS",
++      "seconds": 0
++    },
++    {
++      "path": "apps/bench/test/argv.test.mjs",
++      "label": "PASS",
++      "seconds": 0
++    },
++    {
++      "path": "apps/bench/test/catch-ledger.test.mjs",
++      "label": "PASS",
++      "seconds": 1.5
++    },
++    {
++      "path": "apps/bench/test/checkers.test.mjs",
++      "label": "PASS",
++      "seconds": 3.6
++    },
++    {
++      "path": "apps/bench/test/evaluator-hardening.test.mjs",
++      "label": "PASS",
++      "seconds": 2.4
++    },
++    {
++      "path": "apps/bench/test/integration.test.mjs",
++      "label": "PASS",
++      "seconds": 2.1
++    },
++    {
++      "path": "apps/bench/test/nested.test.mjs",
++      "label": "PASS",
++      "seconds": 0
++    },
++    {
++      "path": "apps/bench/test/ops.test.mjs",
++      "label": "PASS",
++      "seconds": 0.3
++    },
++    {
++      "path": "apps/bench/test/orchestration-paths.test.mjs",
++      "label": "PASS",
++      "seconds": 7.5
++    },
++    {
++      "path": "apps/bench/test/plan.test.mjs",
++      "label": "PASS",
++      "seconds": 0.1
++    },
++    {
++      "path": "apps/bench/test/study-tasks.test.mjs",
++      "label": "SKIP",
++      "seconds": 0
++    },
++    {
++      "path": "apps/bench/test/timeout.test.mjs",
++      "label": "PASS",
++      "seconds": 1.6
++    },
++    {
++      "path": "apps/bench/test/usage.test.mjs",
++      "label": "PASS",
++      "seconds": 0
++    }
++  ],
++  "unnamedFailures": [],
++  "exitCode": 0,
++  "wallSeconds": 574.8,
++  "fileTimeoutMs": 300000,
++  "jobs": 4,
++  "platform": "darwin",
++  "coverage": false,
++  "tip": "7e6300d57250c8edb74c1a594b5266f1092e8716",
++  "mergeBase": "d36b6af25c29df2a5af55758dc2588016b6d609d",
++  "dirty": 5,
++  "mainTip": "d36b6af25c29df2a5af55758dc2588016b6d609d",
++  "trigger": "run",
++  "landTip": null,
++  "recordedAt": "2026-10-29T21:15:22.711Z"
++}

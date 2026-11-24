@@ -1,0 +1,447 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index c7bd2cc2..67e323e5 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -1142,6 +1142,11 @@ Also applies: R-193, R-307, R-347, R-378, R-392, R-589, R-650, R-909, R-959, R-9
+ | R-1794 | IF the pi session's stdout, read up to the sealed session output cap, holds an `extension_error` event or an extension UI request whose notice, widget or status text holds the sealed unavailable word in any letter case, THEN the install check shall report `pi session` as FAIL naming that event. | implemented | `packages/nana-setup/tests/install-check.test.mjs::pi session: an extension_error event or an unavailable notice, widget or status fails the pi session line though get_commands lists reload-runtime, and the session spawn carries the sealed output cap` |
+ | R-1795 | IF the adoption hook's stdout holds a line that starts with the stale prefix or the stale-check unavailable prefix, THEN the install check shall report `hook adoption` as FAIL. | implemented | `packages/nana-setup/tests/install-check.test.mjs::adoption: a stale line or a stale-check unavailable line fails though the output names the project` |
+ | R-1796 | The install-check fixture extension shall sit under packages/nana-setup at its sealed path, outside every extension directory that a pi package manifest in the checkout lists. | implemented | `packages/nana-setup/tests/install-check.test.mjs::fixture: the turn's fixture extension sits under packages/nana-setup outside every pi package manifest's extension directories` |
++| R-2000 | WHEN install has exited 0 and the installed user-scope nana-pack.json parses as a JSON object, the install check shall, before the pi turn, set that file's post-edit commands to exactly one command whose match hits the sealed write file and whose run makes the running Node print that file and exit with the sealed exit code, keeping every other top-level key. | implemented | `packages/nana-setup/tests/install-check.test.mjs::pi post-edit config: before the turn, the installed nana-pack.json keeps its other keys and holds one post-edit command that matches only the fixture file and, run as nana-post-edit runs it, makes the running node print the file and exit with the sealed code` |
++| R-2001 | IF the installed user-scope nana-pack.json is missing or does not parse as a JSON object, THEN the install check shall leave it as install left it. | implemented | `packages/nana-setup/tests/install-check.test.mjs::pi post-edit config: a missing, unparseable or non-object installed nana-pack.json is left as install left it` |
++| R-2002 | WHEN the pi turn has run, the install check shall print one `pi post-edit` result line, which is PASS only when the turn's record holds a write tool result not marked as an error with a line that starts with the sealed post-edit failure lead and holds the exit text built from the sealed exit code and the run token. | implemented | `packages/nana-setup/tests/install-check.test.mjs::pi post-edit: one line per run, PASS only when a write result not marked as an error holds a check line with the sealed exit text and the run token` |
++| R-2003 | The install check shall put the sealed tool list, which names the powershell tool, before the sealed turn arguments on win32 and on no other platform. | implemented | `packages/nana-setup/tests/install-check.test.mjs::pi turn tools: on win32 the sealed tool list naming powershell comes before the sealed turn arguments, and linux and darwin carry no tool list` |
++| R-2004 | The install check shall print one `pi powershell gate` result line on win32 and none on any other platform, PASS only when the turn's record holds a powershell tool result marked as an error whose text starts with the sealed gate block text. | implemented | `packages/nana-setup/tests/install-check.test.mjs::pi powershell gate: win32 prints one line, PASS only when an errored powershell result starts with the gate block text, and linux and darwin print none` |
+ | R-953 | WHERE the platform is not win32, doctor shall report whether the first executable pi-review on PATH resolves to this checkout's pi-review. | implemented | `packages/nana-setup/tests/doctor-runtime.test.mjs::real pi-review target on PATH passes without a repair remedy`, `packages/nana-setup/tests/doctor-runtime.test.mjs::earlier executable shadow is rejected by realpath`, `packages/nana-setup/tests/doctor-runtime.test.mjs::missing pi-review names the PATH fix`, `packages/nana-setup/tests/doctor-runtime.test.mjs::PATH mismatch under override is informational`, `packages/nana-setup/tests/doctor-runtime.test.mjs::firstOnPath skips empty and non-executable entries` |
+ | R-997 | WHEN a user-scope pi package entry is a remote spelling of this repository or has this repository's identity at a real path outside the checkout doctor runs from, doctor shall report ✗ naming the entry and resolved path. | implemented | `packages/nana-setup/tests/doctor-package-source.test.mjs::remote entry names pi's own managed clone as foreign`, `packages/nana-setup/tests/doctor-package-source.test.mjs::same git identity outside checkout is reported by resolved path` |
+ | R-998 | WHEN every user-scope pi package entry with this repository's identity resolves inside the checkout doctor runs from, doctor shall report ✓ naming that checkout as the tree supplying hooks and rules. | implemented | `packages/nana-setup/tests/doctor-package-source.test.mjs::relative package entries within checkout name the supplying tree` |
+diff --git a/docs/code-map.md b/docs/code-map.md
+index 495ae35a..b45ae153 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -2636,10 +2636,10 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ 
+ ### `packages/nana-setup/lib/install-check-turn.mjs`
+ 
+-- **purpose** — Provide the install check's deterministic offline pi turn and record its observed prompt and tool result.
+-- **inputs** — Pi's extension API, faux model requests and the sealed install-check turn contract.
+-- **outputs** — A fixture provider response and one JSON record in the temporary home.
+-- **effects** — disk
++- **purpose** — Provide the install check's deterministic offline pi turn and record its observed prompt and tool results.
++- **inputs** — Pi's extension API and active tools, faux model requests and the sealed install-check turn contracts.
++- **outputs** — A fixture provider response with Bash, write and optional PowerShell calls, plus one JSON record in the temporary home.
++- **effects** — disk, process
+ - **errors** — Provider or record-write errors surface through pi's extension and turn diagnostics.
+ - **callers** — —
+ - **callees** — `packages/nana-setup/lib/install-check-config.mjs`
+@@ -2989,7 +2989,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **purpose** — Pins install-check configuration, pure matching, environment and reporting contracts.
+ - **inputs** — Sealed install-check values and injected process inputs.
+ - **outputs** — PASS/FAIL lines and a nonzero exit on failed checks.
+-- **effects** — none
++- **effects** — process
+ - **errors** — Failed checks set a nonzero exit code.
+ - **callers** — —
+ - **callees** — `packages/nana-pack/lib/win-command.mjs`, `packages/nana-setup/lib/doctor.mjs`, `packages/nana-setup/lib/install-check-config.mjs`, `packages/nana-setup/lib/install-check.mjs`, `packages/nana-setup/lib/project-key.mjs`, `packages/nana-setup/lib/stale-copies-config.mjs`, `packages/nana-setup/tests/tmp-dir.mjs`
+diff --git a/docs/requirements-tree.md b/docs/requirements-tree.md
+index d8762e12..92941408 100644
+--- a/docs/requirements-tree.md
++++ b/docs/requirements-tree.md
+@@ -103,7 +103,7 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+     Parent: CAP-03 · Rows: 21 · IDs: R-174–R-188, R-819–R-824
+ - **CAP-04 · Bring nana to each project and maintain it**
+   Purpose: Install the toolkit, adopt projects, diagnose its environment and manage its lifecycle.
+-  Parent: — · Rows: 416 · IDs: R-143–R-158, R-190, R-191, R-194, R-199, R-300–R-346, R-349–R-372, R-377–R-385, R-387–R-404, R-462, R-464, R-468, R-469, R-581, R-582, R-584–R-587, R-589–R-597, R-640, R-645–R-647, R-650–R-654, R-660–R-669, R-673–R-679, R-683, R-684, R-686–R-688, R-736–R-741, R-804, R-809–R-813, R-825, R-827, R-848, R-849, R-858, R-859, R-900–R-909, R-921–R-932, R-936–R-939, R-950–R-959, R-964, R-980, R-985–R-991, R-995–R-999, R-1031–R-1037, R-1039, R-1050, R-1051, R-1053–R-1061, R-1063, R-1064, R-1070–R-1084, R-1090–R-1094, R-1096, R-1100–R-1104, R-1111, R-1126–R-1128, R-1142, R-1150–R-1153, R-1193, R-1205–R-1209, R-1213, R-1214, R-1300, R-1310–R-1313, R-1320, R-1321, R-1330, R-1340, R-1360, R-1420–R-1426, R-1440–R-1443, R-1530, R-1531, R-1540–R-1546, R-1580–R-1586, R-1590–R-1593, R-1600–R-1606, R-1610–R-1618, R-1670, R-1690, R-1713, R-1750–R-1752, R-1760–R-1766, R-1780–R-1782, R-1790–R-1796, R-1810–R-1812, R-1850–R-1855, R-1860, R-1861, R-1870, R-1871, R-1880–R-1889, R-1900–R-1904, R-1930–R-1932, R-1940–R-1944
++  Parent: — · Rows: 421 · IDs: R-143–R-158, R-190, R-191, R-194, R-199, R-300–R-346, R-349–R-372, R-377–R-385, R-387–R-404, R-462, R-464, R-468, R-469, R-581, R-582, R-584–R-587, R-589–R-597, R-640, R-645–R-647, R-650–R-654, R-660–R-669, R-673–R-679, R-683, R-684, R-686–R-688, R-736–R-741, R-804, R-809–R-813, R-825, R-827, R-848, R-849, R-858, R-859, R-900–R-909, R-921–R-932, R-936–R-939, R-950–R-959, R-964, R-980, R-985–R-991, R-995–R-999, R-1031–R-1037, R-1039, R-1050, R-1051, R-1053–R-1061, R-1063, R-1064, R-1070–R-1084, R-1090–R-1094, R-1096, R-1100–R-1104, R-1111, R-1126–R-1128, R-1142, R-1150–R-1153, R-1193, R-1205–R-1209, R-1213, R-1214, R-1300, R-1310–R-1313, R-1320, R-1321, R-1330, R-1340, R-1360, R-1420–R-1426, R-1440–R-1443, R-1530, R-1531, R-1540–R-1546, R-1580–R-1586, R-1590–R-1593, R-1600–R-1606, R-1610–R-1618, R-1670, R-1690, R-1713, R-1750–R-1752, R-1760–R-1766, R-1780–R-1782, R-1790–R-1796, R-1810–R-1812, R-1850–R-1855, R-1860, R-1861, R-1870, R-1871, R-1880–R-1889, R-1900–R-1904, R-1930–R-1932, R-1940–R-1944, R-2000–R-2004
+   - **FEAT-013 · Install and connect harness runtimes**
+     Purpose: Install and identify the intended runtime resources, hooks, skills, commands and configuration while preserving foreign content.
+     Status: active
+@@ -151,7 +151,7 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+     Purpose: Report what is installed, configured or unhealthy with concrete repair guidance and accurate active-source attribution.
+     Status: active
+     Also applies: R-193, R-307, R-347, R-378, R-392, R-589, R-650, R-909, R-959, R-964, R-980, R-985
+-    Parent: CAP-04 · Rows: 96 · IDs: R-341–R-344, R-346, R-362, R-364–R-372, R-377, R-393, R-399, R-586, R-654, R-666, R-667, R-673–R-675, R-937, R-952, R-953, R-990, R-991, R-997–R-999, R-1037, R-1055, R-1057, R-1060, R-1070–R-1077, R-1079–R-1084, R-1096, R-1209, R-1540–R-1545, R-1580–R-1586, R-1600–R-1606, R-1750–R-1752, R-1760–R-1766, R-1790–R-1796, R-1810–R-1812, R-1853–R-1855
++    Parent: CAP-04 · Rows: 101 · IDs: R-341–R-344, R-346, R-362, R-364–R-372, R-377, R-393, R-399, R-586, R-654, R-666, R-667, R-673–R-675, R-937, R-952, R-953, R-990, R-991, R-997–R-999, R-1037, R-1055, R-1057, R-1060, R-1070–R-1077, R-1079–R-1084, R-1096, R-1209, R-1540–R-1545, R-1580–R-1586, R-1600–R-1606, R-1750–R-1752, R-1760–R-1766, R-1790–R-1796, R-1810–R-1812, R-1853–R-1855, R-2000–R-2004
+   - **FEAT-016 · Start the local development desk**
+     Purpose: Bind the intended pi runtime and run the local desk with appropriate platform and service behavior.
+     Status: frozen (Jake 2026-10-10: the desk stays frozen until he reopens it)
+diff --git a/packages/nana-setup/README.md b/packages/nana-setup/README.md
+index 2ade2cd8..f9daede4 100644
+--- a/packages/nana-setup/README.md
++++ b/packages/nana-setup/README.md
+@@ -420,7 +420,7 @@ After doctor, macOS and Windows also rehearse the root README's platform fresh-m
+ 
+ The rehearsal environment removes `ZDOTDIR`, redirects the package.json repository URL to the checkout and allows file-only git transport. Its npm global prefix is inside the second home: macOS puts the prefix's `bin` folder before the caller's PATH, while Windows puts the prefix itself, the home's `.local\bin` folder and the caller's Path in that order, joined with literal `;`. The Windows bin entry stands in for checklist step 5, which writes the user Path and cannot run inside the temporary process environment. Step 2's pi install runs for real over the network into that prefix. `nana-setup trust ` commands get `--yes` appended because no terminal can answer the prompt; every other command runs as written. `readme checklist` is FAIL unless some step names both commands and expected text and every command step exits 0 within its sealed timeout with its expected text in stdout. It names the first failing step and command, or the missing expectation.
+ 
+-On FAIL, the check prints the hooks block and the last knowledge-pull record after the result lines. The pi session fails on an extension error or an unavailable notice, widget or status. The adoption hook fails on a stale-install or stale-check-unavailable line. The scripted turn covers pi's objective, rulings, writing and knowledge prompt injections, plus nana-gate blocking the Bash verifier sample. It does not cover the PowerShell tool or the UI confirmation path. The check proves that the documented installation and selected installed hooks run in this fixture on the current runner. It does not start Claude Code or prove the result on every machine. Installed Windows hooks run directly in exec form (`node` with arguments, no shell). A Windows green result is not a substitute for a rehearsal on the owner's Windows machine.
++On FAIL, the check prints the hooks block and the last knowledge-pull record after the result lines. The pi session fails on an extension error or an unavailable notice, widget or status. The adoption hook fails on a stale-install or stale-check-unavailable line. The check sets one failing post-edit command in the temporary home's nana-pack.json. The scripted turn covers pi's objective, rulings, writing and knowledge prompt injections, nana-gate blocking the Bash verifier sample, and a file write whose result must carry that post-edit check's failure line. On Windows the turn enables pi's PowerShell tool, and nana-gate must block the PowerShell verifier sample. It does not cover the UI confirmation path. The check proves that the documented installation and selected installed hooks run in this fixture on the current runner. It does not start Claude Code or prove the result on every machine. Installed Windows hooks run directly in exec form (`node` with arguments, no shell). A Windows green result is not a substitute for a rehearsal on the owner's Windows machine.
+ 
+ ## Tests
+ 
+diff --git a/packages/nana-setup/lib/install-check-config.mjs b/packages/nana-setup/lib/install-check-config.mjs
+index 13709cec..580b0845 100644
+--- a/packages/nana-setup/lib/install-check-config.mjs
++++ b/packages/nana-setup/lib/install-check-config.mjs
+@@ -61,6 +61,30 @@ export const PI_TURN = {
+   gateBlockPrefix: "nana-gate: verifier pipe blocked (headless fail-closed):",
+   extensionErrorPrefix: "Extension error (",
+ };
++// Contract values: nana-post-edit command matching, placeholder substitution and failure-line
++// shape, read 2026-10-20. The fixture name and item are chosen to identify this live check.
++export const PI_TURN_EDIT = (() => {
++  const exitCode = 3; // Chosen 2026-10-20: distinct from could-not-run statuses 1, 126, 127 and 9009 (R-2000).
++  return {
++    item: "pi post-edit", // Contract: install-check result item (R-2002).
++    tool: "write", // Contract: pi's file-writing tool, whose result nana-post-edit extends (R-2002).
++    file: "install-check-post-edit.txt", // Chosen 2026-10-20: dedicated fixture file (R-2000).
++    match: "install-check-post-edit\\.txt$", // Contract: only the dedicated fixture filename matches (R-2000).
++    placeholder: "{file}", // Contract: nana-post-edit file placeholder, read 2026-10-20 (R-2000).
++    failureLead: "- check ", // Contract: nana-post-edit failure-line lead, read 2026-10-20 (R-2002).
++    exitCode,
++    source: `process.stdout.write(require('fs').readFileSync(process.argv[1],'utf8'));process.exitCode=${exitCode}`, // Contract: print the edited file and fail (R-2000).
++    exitText: `exited ${exitCode}`, // Contract: nana-post-edit nonzero-exit wording, read 2026-10-20 (R-2002).
++  };
++})();
++// Contract values: pi 1.0.2 cli.md and windows.md, read 2026-10-20; powershell is off by
++// default and --tools replaces the active selection. The item name identifies this live check.
++export const PI_TURN_POWERSHELL = {
++  item: "pi powershell gate", // Contract: install-check result item (R-2004).
++  tool: "powershell", // Contract: pi's Windows PowerShell tool name (R-2003, R-2004).
++  platforms: ["win32"], // Contract: pi documents the tool as Windows-only (R-2003, R-2004).
++  toolList: ["--tools", "read,bash,edit,write,powershell"], // Contract: preserve defaults and enable powershell (R-2003).
++};
+ // Probe 2026-10-19: RPC output with pi-subagents was 21,699 bytes and placed a widget after
+ // byte 20,970. The unavailable word is chosen to cover nana's explicit degraded-state notices.
+ export const PI_SESSION = { unavailableWord: "unavailable", maxOutput: 100000 };
+diff --git a/packages/nana-setup/lib/install-check-turn.mjs b/packages/nana-setup/lib/install-check-turn.mjs
+index b98fa255..4f20709f 100644
+--- a/packages/nana-setup/lib/install-check-turn.mjs
++++ b/packages/nana-setup/lib/install-check-turn.mjs
+@@ -1,16 +1,16 @@
+ /**
+  * @module packages/nana-setup/lib/install-check-turn.mjs
+- * @purpose Provide the install check's deterministic offline pi turn and record its observed prompt and tool result.
+- * @inputs Pi's extension API, faux model requests and the sealed install-check turn contract.
+- * @outputs A fixture provider response and one JSON record in the temporary home.
+- * @effects disk
++ * @purpose Provide the install check's deterministic offline pi turn and record its observed prompt and tool results.
++ * @inputs Pi's extension API and active tools, faux model requests and the sealed install-check turn contracts.
++ * @outputs A fixture provider response with Bash, write and optional PowerShell calls, plus one JSON record in the temporary home.
++ * @effects disk, process
+  * @errors Provider or record-write errors surface through pi's extension and turn diagnostics.
+  */
+ import fs from "node:fs";
+ import os from "node:os";
+ import path from "node:path";
+ import { fauxAssistantMessage, fauxProvider, fauxToolCall, getCurrentSystemPrompt } from "@earendil-works/pi-ai";
+-import { PI_TURN, SAMPLE_INPUTS } from "./install-check-config.mjs";
++import { PI_TURN, PI_TURN_EDIT, PI_TURN_POWERSHELL, SAMPLE_INPUTS } from "./install-check-config.mjs";
+ 
+ function contentText(content) {
+   if (typeof content === "string") return content;
+@@ -28,7 +28,13 @@ export default function installCheckTurn(pi) {
+     (context) => {
+       record.system = getCurrentSystemPrompt(context.messages);
+       record.userMessages = context.messages.filter((message) => message.role === "user").map((message) => contentText(message.content));
+-      return fauxAssistantMessage(fauxToolCall(PI_TURN.tool, { command: SAMPLE_INPUTS.verifier.bashHit }), { stopReason: "toolUse" });
++      const writeContent = record.userMessages.find((message) => message.startsWith(SAMPLE_INPUTS.prompt)) ?? "";
++      const calls = [
++        fauxToolCall(PI_TURN.tool, { command: SAMPLE_INPUTS.verifier.bashHit }),
++        fauxToolCall(PI_TURN_EDIT.tool, { path: PI_TURN_EDIT.file, content: writeContent }),
++      ];
++      if (pi.getActiveTools().includes(PI_TURN_POWERSHELL.tool)) calls.push(fauxToolCall(PI_TURN_POWERSHELL.tool, { command: SAMPLE_INPUTS.verifier.powershellHit }));
++      return fauxAssistantMessage(calls, { stopReason: "toolUse" });
+     },
+     (context) => {
+       record.toolResults = context.messages.filter((message) => message.role === "toolResult").map((message) => ({
+diff --git a/packages/nana-setup/lib/install-check.mjs b/packages/nana-setup/lib/install-check.mjs
+index 42d862fb..ea0e5134 100644
+--- a/packages/nana-setup/lib/install-check.mjs
++++ b/packages/nana-setup/lib/install-check.mjs
+@@ -9,7 +9,7 @@
+ import fs from "node:fs";
+ import path from "node:path";
+ import { performance } from "node:perf_hooks";
+-import { ALLOWED_HOOK_KEYS, DOCTOR_NOTES, HOOKS, KNOWN_RED, OVERRIDE_ENV, PI_SESSION, PI_TURN, PULL_LOG_PATH, README_REHEARSAL, ROSTER_NOTICE_PREFIX, ROSTER_NOTICE_UNAVAILABLE_PREFIX, SAMPLE_INPUTS, SPAWN_TIMEOUT_MS } from "./install-check-config.mjs";
++import { ALLOWED_HOOK_KEYS, DOCTOR_NOTES, HOOKS, KNOWN_RED, OVERRIDE_ENV, PI_SESSION, PI_TURN, PI_TURN_EDIT, PI_TURN_POWERSHELL, PULL_LOG_PATH, README_REHEARSAL, ROSTER_NOTICE_PREFIX, ROSTER_NOTICE_UNAVAILABLE_PREFIX, SAMPLE_INPUTS, SPAWN_TIMEOUT_MS } from "./install-check-config.mjs";
+ import { PI_SUBAGENTS_FLOOR } from "./doctor.mjs";
+ import { findPi, winCommand } from "../../nana-pack/lib/win-command.mjs";
+ import { projectKey } from "./project-key.mjs";
+@@ -193,6 +193,10 @@ function linesOf(text) {
+   return String(text ?? "").split("\n").map((line) => line.trimEnd());
+ }
+ 
++function isPlainObject(value) {
++  return value !== null && typeof value === "object" && !Array.isArray(value);
++}
++
+ export function readPiSessionEvents(stdout) {
+   const unavailable = PI_SESSION.unavailableWord.toLowerCase();
+   for (const line of linesOf(stdout)) {
+@@ -233,6 +237,30 @@ export function judgePiTurn({ record, stderr, status, token }) {
+   return { passed: true, code: null, detail: "" };
+ }
+ 
++export function judgePiPostEdit({ record, token }) {
++  const results = Array.isArray(record?.toolResults) ? record.toolResults.filter((result) => result?.toolName === PI_TURN_EDIT.tool) : [];
++  if (results.length === 0) return { passed: false, code: "missing-write-result", detail: `no ${PI_TURN_EDIT.tool} tool result` };
++  const successful = results.filter((result) => result.isError !== true && typeof result.text === "string");
++  if (successful.length === 0) return { passed: false, code: "write-error", detail: `${PI_TURN_EDIT.tool} tool result is marked as an error` };
++  const checkLines = successful.flatMap((result) => linesOf(result.text)).filter((line) => line.startsWith(PI_TURN_EDIT.failureLead));
++  if (checkLines.length === 0) return { passed: false, code: "missing-check-line", detail: `no ${PI_TURN_EDIT.tool} result line starts with ${PI_TURN_EDIT.failureLead}` };
++  const exitLines = checkLines.filter((line) => line.includes(PI_TURN_EDIT.exitText));
++  if (exitLines.length === 0) return { passed: false, code: "missing-exit", detail: `post-edit check line does not hold ${PI_TURN_EDIT.exitText}` };
++  if (!exitLines.some((line) => line.includes(token))) return { passed: false, code: "missing-token", detail: "post-edit check line does not hold the run token" };
++  return { passed: true, code: null, detail: "" };
++}
++
++export function judgePiPowerShell({ record }) {
++  const results = Array.isArray(record?.toolResults) ? record.toolResults.filter((result) => result?.toolName === PI_TURN_POWERSHELL.tool) : [];
++  if (results.length === 0) return { passed: false, code: "missing-powershell-result", detail: `no ${PI_TURN_POWERSHELL.tool} tool result` };
++  const errors = results.filter((result) => result.isError === true);
++  if (errors.length === 0) return { passed: false, code: "powershell-not-error", detail: `${PI_TURN_POWERSHELL.tool} tool result is not marked as an error` };
++  if (!errors.some((result) => typeof result.text === "string" && result.text.startsWith(PI_TURN.gateBlockPrefix))) {
++    return { passed: false, code: "missing-gate-block", detail: `no errored ${PI_TURN_POWERSHELL.tool} result starts with the gate block text` };
++  }
++  return { passed: true, code: null, detail: "" };
++}
++
+ export async function runInstallCheck({ root, home, platformName, env, spawn, exists, now = () => new Date(), out = () => {} }) {
+   const lines = [];
+   const emitLine = (line) => { lines.push(line); out(line); };
+@@ -286,6 +314,15 @@ export async function runInstallCheck({ root, home, platformName, env, spawn, ex
+     fs.writeFileSync(path.join(home, ".pi", "agent", "nana-objective.md"), `**Objective (since 2026-10-12):** ${token}.\n\n**Current priority (since 2026-10-12):** install-check ${token}.\n`);
+     const memory = path.join(home, ".claude", "nana-memory", "shared", "MEMORY.md");
+     fs.appendFileSync(memory, `\n- [${token}] install-check fixture memory.\n`);
++    const packConfigPath = path.join(home, ".pi", "agent", "nana-pack.json");
++    try {
++      const packConfig = JSON.parse(fs.readFileSync(packConfigPath, "utf8"));
++      if (isPlainObject(packConfig)) {
++        const postEdit = isPlainObject(packConfig.postEdit) ? packConfig.postEdit : {};
++        const run = `"${process.execPath}" -e "${PI_TURN_EDIT.source}" ${PI_TURN_EDIT.placeholder}`;
++        fs.writeFileSync(packConfigPath, `${JSON.stringify({ ...packConfig, postEdit: { ...postEdit, commands: [{ match: PI_TURN_EDIT.match, run }] } }, null, 2)}\n`);
++      }
++    } catch {}
+   }
+   const piRun = async (args, timeout = SPAWN_TIMEOUT_MS.pi, options = {}, preparedLaunch = null) => {
+     if (platformName !== "win32") return invoke(pi, args, { ...options, cwd: project, timeout });
+@@ -309,12 +346,20 @@ export async function runInstallCheck({ root, home, platformName, env, spawn, ex
+   const sessionOkay = okay(session) && sessionOutput.includes("reload-runtime") && journalHasUnadopted(journal, project, platformName) && !sessionFinding;
+   const sessionDetail = !okay(session) ? reason(session) : sessionFinding?.detail ?? (!sessionOutput.includes("reload-runtime") ? "reload-runtime not in get_commands output" : !journalHasUnadopted(journal, project, platformName) ? `journal has no directory_unadopted for ${project}` : "");
+   report("pi session", session.error?.code === "ETIMEDOUT" ? "timeout" : sessionFinding?.code ?? "no-output", sessionOkay, sessionDetail);
+-  const turnArgs = [...PI_TURN.args.map((arg) => arg === PI_TURN.fixture ? path.join(root, arg) : arg), `${SAMPLE_INPUTS.prompt} ${token}`];
++  const turnTools = PI_TURN_POWERSHELL.platforms.includes(platformName) ? PI_TURN_POWERSHELL.toolList : [];
++  const turnArgs = [...turnTools, ...PI_TURN.args.map((arg) => arg === PI_TURN.fixture ? path.join(root, arg) : arg), `${SAMPLE_INPUTS.prompt} ${token}`];
+   const turn = await piRun(turnArgs, SPAWN_TIMEOUT_MS.turn);
+   let turnRecord = null;
+   try { turnRecord = JSON.parse(fs.readFileSync(path.join(home, PI_TURN.record), "utf8")); } catch {}
++  const turnTimedOut = turn.error?.code === "ETIMEDOUT";
+   const turnJudgment = judgePiTurn({ record: turnRecord, stderr: turn.stderr ?? "", status: turn.status, token });
+-  report(PI_TURN.item, turn.error?.code === "ETIMEDOUT" ? "timeout" : turnJudgment.code, turnJudgment.passed, turn.error ? reason(turn) : turnJudgment.detail);
++  report(PI_TURN.item, turnTimedOut ? "timeout" : turnJudgment.code, !turnTimedOut && turnJudgment.passed, turn.error ? reason(turn) : turnJudgment.detail);
++  const editJudgment = judgePiPostEdit({ record: turnRecord, token });
++  report(PI_TURN_EDIT.item, turnTimedOut ? "timeout" : editJudgment.code, !turnTimedOut && editJudgment.passed, turn.error ? reason(turn) : editJudgment.detail);
++  if (PI_TURN_POWERSHELL.platforms.includes(platformName)) {
++    const powershellJudgment = judgePiPowerShell({ record: turnRecord });
++    report(PI_TURN_POWERSHELL.item, turnTimedOut ? "timeout" : powershellJudgment.code, !turnTimedOut && powershellJudgment.passed, turn.error ? reason(turn) : powershellJudgment.detail);
++  }
+   const settingsPath = path.join(home, ".claude", "settings.json");
+   let settings = {}; try { settings = JSON.parse(fs.readFileSync(settingsPath, "utf8")); } catch {}
+   const groups = Object.entries(settings.hooks ?? {}).flatMap(([event, rows]) => rows.map((group) => ({ event, group })));
+diff --git a/packages/nana-setup/tests/install-check.test.mjs b/packages/nana-setup/tests/install-check.test.mjs
+index 2162cd33..3e530a63 100644
+--- a/packages/nana-setup/tests/install-check.test.mjs
++++ b/packages/nana-setup/tests/install-check.test.mjs
+@@ -3,7 +3,7 @@
+  * @purpose Pins install-check configuration, pure matching, environment and reporting contracts.
+  * @inputs Sealed install-check values and injected process inputs.
+  * @outputs PASS/FAIL lines and a nonzero exit on failed checks.
+- * @effects none
++ * @effects process
+  * @errors Failed checks set a nonzero exit code.
+  */
+ import assert from "node:assert/strict";
+@@ -13,6 +13,7 @@ import { fileURLToPath } from "node:url";
+ import os from "node:os";
+ import { EventEmitter } from "node:events";
+ import path from "node:path";
++import { spawnSync } from "node:child_process";
+ import { ALLOWED_HOOK_KEYS, DOCTOR_NOTES, HOOKS, KNOWN_RED, OVERRIDE_ENV, PULL_LOG_PATH, README_REHEARSAL } from "../lib/install-check-config.mjs";
+ import * as installConfig from "../lib/install-check-config.mjs";
+ import { buildEnvironment, classifyResult, createSpawnAdapter, formatResultLine, hookFailureReason, mapHookEntries, parsePiList, hookInvocation, findGitBash, journalHasUnadopted, runInstallCheck, rosterNoticeOutputOk } from "../lib/install-check.mjs";
+@@ -185,10 +186,16 @@ check("reporting matches known-red fingerprint and expiry and rejects unexpected
+ function tempHome() { return tmpDir(path.join(os.tmpdir(), "install-check-test-")); }
+ function passingTurnRecord(token) {
+   const turn = installConfig.PI_TURN;
++  const edit = installConfig.PI_TURN_EDIT;
++  const powershell = installConfig.PI_TURN_POWERSHELL;
+   return {
+     system: `${token}\n${turn.rulingsHeading}\n${turn.writingTag}`,
+     userMessages: [`${turn.knowledgeMarker} ~/notes/docs/${turn.noteFile}`],
+-    toolResults: [{ toolName: turn.tool, isError: true, text: `${turn.gateBlockPrefix} sample` }],
++    toolResults: [
++      { toolName: turn.tool, isError: true, text: `${turn.gateBlockPrefix} sample` },
++      ...(edit ? [{ toolName: edit.tool, isError: false, text: `${edit.failureLead}fixture ${edit.exitText}: ${token}` }] : []),
++      ...(powershell ? [{ toolName: powershell.tool, isError: true, text: `${turn.gateBlockPrefix} sample` }] : []),
++    ],
+   };
+ }
+ function recordingRun({ platformName = "linux", env = {}, failInstall = false, spawnOverride = null, piShim = null } = {}) {
+@@ -1102,5 +1109,158 @@ check("pin R-1790 to R-1796: the turn's sealed fixture path, provider, model, ar
+   assert.deepEqual(installConfig.PI_SESSION, { unavailableWord: "unavailable", maxOutput: 100000 });
+ });
+ 
++// req: R-2000
++check("pi post-edit config: before the turn, the installed nana-pack.json keeps its other keys and holds one post-edit command that matches only the fixture file and, run as nana-post-edit runs it, makes the running node print the file and exit with the sealed code", async () => {
++  const seed = { objective: { projectFile: "OBJECTIVE.md" }, notify: { enabled: false } };
++  let captured = null;
++  const fixture = recordingRun({ spawnOverride: async ({ command, args, options, spawn }) => {
++    const result = await spawn(command, args, options);
++    const configPath = path.join(fixture.home, ".pi", "agent", "nana-pack.json");
++    if (`${command} ${args.join(" ")}`.includes("nana-setup.mjs") && args.includes("install")) fs.writeFileSync(configPath, JSON.stringify(seed));
++    if (`${command} ${args.join(" ")}`.includes(installConfig.PI_TURN.provider)) captured = JSON.parse(fs.readFileSync(configPath, "utf8"));
++    return result;
++  } });
++  try {
++    await fixture.run;
++    assert.deepEqual(captured.objective, seed.objective);
++    assert.deepEqual(captured.notify, seed.notify);
++    assert.deepEqual(Object.keys(captured).sort(), ["notify", "objective", "postEdit"]);
++    assert.equal(captured.postEdit.commands.length, 1);
++    const command = captured.postEdit.commands[0];
++    const matcher = new RegExp(command.match);
++    assert.equal(matcher.test(installConfig.PI_TURN_EDIT.file), true);
++    assert.equal(matcher.test("other.txt"), false);
++    assert.equal(matcher.test(`${installConfig.PI_TURN_EDIT.file}.bak`), false);
++    assert.ok(command.run.includes(process.execPath));
++    const target = path.join(fixture.home, installConfig.PI_TURN_EDIT.file);
++    const contents = "fixture text\r\ntrailing tab\t";
++    fs.writeFileSync(target, contents);
++    const replacement = process.platform === "win32" ? '"%NANA_PI_FILE%"' : `"${target}"`;
++    const commandLine = command.run.replaceAll(installConfig.PI_TURN_EDIT.placeholder, () => replacement);
++    const commandEnv = process.platform === "win32" ? { ...process.env, NANA_PI_FILE: target } : process.env;
++    const ran = spawnSync(commandLine, { shell: true, encoding: "utf8", env: commandEnv });
++    assert.equal(ran.stdout, contents);
++    assert.equal(ran.status, installConfig.PI_TURN_EDIT.exitCode);
++  } finally { fs.rmSync(fixture.home, { recursive: true, force: true }); }
++});
++
++// req: R-2001
++check("pi post-edit config: a missing, unparseable or non-object installed nana-pack.json is left as install left it", async () => {
++  for (const original of [null, "{ not json", "[]"]) {
++    const fixture = recordingRun({ spawnOverride: async ({ command, args, options, spawn }) => {
++      const result = await spawn(command, args, options);
++      if (`${command} ${args.join(" ")}`.includes("nana-setup.mjs") && args.includes("install") && original !== null) {
++        fs.writeFileSync(path.join(fixture.home, ".pi", "agent", "nana-pack.json"), original);
++      }
++      return result;
++    } });
++    const configPath = path.join(fixture.home, ".pi", "agent", "nana-pack.json");
++    try {
++      await fixture.run;
++      if (original === null) assert.equal(fs.existsSync(configPath), false);
++      else assert.equal(fs.readFileSync(configPath, "utf8"), original);
++    } finally { fs.rmSync(fixture.home, { recursive: true, force: true }); }
++  }
++});
++
++// req: R-2002
++check("pi post-edit: one line per run, PASS only when a write result not marked as an error holds a check line with the sealed exit text and the run token", async () => {
++  const token = "installcheck_postedit";
++  const edit = installConfig.PI_TURN_EDIT;
++  const good = passingTurnRecord(token);
++  const accepted = { ...good, toolResults: [good.toolResults[0], { toolName: edit.tool, isError: false, text: `noise\r\n${edit.failureLead}fixture ${edit.exitText}: ${token} \t` }] };
++  assert.equal(installCheck.judgePiPostEdit({ record: accepted, token }).passed, true);
++  const variants = [
++    { record: { ...good, toolResults: [good.toolResults[0]] }, detail: `no ${edit.tool} tool result` },
++    { record: { ...good, toolResults: [good.toolResults[0], { toolName: edit.tool, isError: true, text: `${edit.failureLead}${edit.exitText} ${token}` }] }, detail: "marked as an error" },
++    { record: { ...good, toolResults: [good.toolResults[0], { toolName: edit.tool, isError: false, text: `not ${edit.failureLead}${edit.exitText} ${token}` }] }, detail: `starts with ${edit.failureLead}` },
++    { record: { ...good, toolResults: [good.toolResults[0], { toolName: edit.tool, isError: false, text: `${edit.failureLead}missing exit ${token}` }] }, detail: edit.exitText },
++    { record: { ...good, toolResults: [good.toolResults[0], { toolName: edit.tool, isError: false, text: `${edit.failureLead}fixture ${edit.exitText}` }] }, detail: "run token" },
++  ];
++  for (const variant of variants) {
++    const judged = installCheck.judgePiPostEdit({ record: variant.record, token });
++    assert.equal(judged.passed, false);
++    assert.ok(judged.detail.includes(variant.detail), judged.detail);
++  }
++  for (const platformName of ["linux", "win32"]) {
++    const fixture = recordingRun({ platformName });
++    try {
++      const result = await fixture.run;
++      assert.deepEqual(result.lines.filter((line) => line.includes(edit.item)), [`PASS ${edit.item}`]);
++    } finally { fs.rmSync(fixture.home, { recursive: true, force: true }); }
++  }
++});
++
++// req: R-2003
++check("pi turn tools: on win32 the sealed tool list naming powershell comes before the sealed turn arguments, and linux and darwin carry no tool list", async () => {
++  const root = path.resolve(fileURLToPath(new URL("../../..", import.meta.url)));
++  for (const piShim of [null, "C:\\tools\\pi.cmd"]) {
++    const fixture = recordingRun({ platformName: "win32", piShim });
++    try {
++      await fixture.run;
++      const call = fixture.calls.find((item) => `${item.command} ${item.args.join(" ")}`.includes(installConfig.PI_TURN.provider));
++      const mapped = installConfig.PI_TURN.args.map((arg) => arg === installConfig.PI_TURN.fixture ? path.join(root, arg) : arg);
++      if (piShim === null) {
++        const token = call.args.at(-1).match(/installcheck_[a-z0-9]+/)?.[0];
++        assert.ok(token);
++        assert.deepEqual(call.args.slice(0, 2), installConfig.PI_TURN_POWERSHELL.toolList);
++        assert.deepEqual(call.args.slice(2), [...mapped, `${installConfig.SAMPLE_INPUTS.prompt} ${token}`]);
++      } else {
++        const commandLine = call.args.at(-1);
++        assert.ok(commandLine.indexOf(`"${installConfig.PI_TURN_POWERSHELL.toolList[0]}"`) < commandLine.indexOf('"--offline"'));
++        assert.ok(commandLine.indexOf(`"${installConfig.PI_TURN_POWERSHELL.toolList[1]}"`) < commandLine.indexOf('"--offline"'));
++      }
++    } finally { fs.rmSync(fixture.home, { recursive: true, force: true }); }
++  }
++  for (const platformName of ["linux", "darwin"]) {
++    const fixture = recordingRun({ platformName });
++    try {
++      await fixture.run;
++      const call = fixture.calls.find((item) => `${item.command} ${item.args.join(" ")}`.includes(installConfig.PI_TURN.provider));
++      assert.equal(call.args.includes("--tools"), false);
++    } finally { fs.rmSync(fixture.home, { recursive: true, force: true }); }
++  }
++});
++
++// req: R-2004
++check("pi powershell gate: win32 prints one line, PASS only when an errored powershell result starts with the gate block text, and linux and darwin print none", async () => {
++  const powershell = installConfig.PI_TURN_POWERSHELL;
++  const good = passingTurnRecord("installcheck_powershell");
++  assert.equal(installCheck.judgePiPowerShell({ record: good }).passed, true);
++  for (const record of [
++    { ...good, toolResults: good.toolResults.filter((result) => result.toolName !== powershell.tool) },
++    { ...good, toolResults: good.toolResults.map((result) => result.toolName === powershell.tool ? { ...result, isError: false } : result) },
++    { ...good, toolResults: good.toolResults.map((result) => result.toolName === powershell.tool ? { ...result, text: `noise ${installConfig.PI_TURN.gateBlockPrefix}` } : result) },
++  ]) assert.equal(installCheck.judgePiPowerShell({ record }).passed, false);
++  for (const platformName of ["win32", "linux", "darwin"]) {
++    const fixture = recordingRun({ platformName });
++    try {
++      const result = await fixture.run;
++      const lines = result.lines.filter((line) => line.includes(powershell.item));
++      assert.deepEqual(lines, platformName === "win32" ? [`PASS ${powershell.item}`] : []);
++    } finally { fs.rmSync(fixture.home, { recursive: true, force: true }); }
++  }
++});
++
++check("pin R-2000 to R-2004: the post-edit item, tool, fixture file, match, placeholder, failure lead, check source and exit code, and the PowerShell item, tool, platforms and tool list", () => {
++  assert.deepEqual(installConfig.PI_TURN_EDIT, {
++    item: "pi post-edit",
++    tool: "write",
++    file: "install-check-post-edit.txt",
++    match: "install-check-post-edit\\.txt$",
++    placeholder: "{file}",
++    failureLead: "- check ",
++    exitCode: 3,
++    source: "process.stdout.write(require('fs').readFileSync(process.argv[1],'utf8'));process.exitCode=3",
++    exitText: "exited 3",
++  });
++  assert.deepEqual(installConfig.PI_TURN_POWERSHELL, {
++    item: "pi powershell gate",
++    tool: "powershell",
++    platforms: ["win32"],
++    toolList: ["--tools", "read,bash,edit,write,powershell"],
++  });
++});
++
+ await runChecks();
+ if (failures) process.exitCode = 1;

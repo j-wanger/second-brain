@@ -1,0 +1,639 @@
+diff --git a/README.md b/README.md
+index f2de257f..94f6a07e 100644
+--- a/README.md
++++ b/README.md
+@@ -58,11 +58,14 @@ disagree, `npm run map:impact -- <file...>` prints a change's blast radius, and
+ `npm run readme:check` holds every README in `readme-check.config.json` to its claims. All
+ three are thin shims — `scripts/code-map.mjs`, `scripts/readme-check.mjs` and
+ `scripts/requirements-trace.mjs` — over the one copy of each tool that the templates ship, and
+-all three run inside `npm test` as well. `npm run map:measure` (`scripts/runtime-measure.mjs`)
+-runs the suite once under per-file coverage and saves, in a file inside the clone's shared git
+-folder and outside the repository, which code each test file ran and how long it took; `npm run
+-map:impact` then lists those test files under each named file. Copies run from a temporary
+-folder and children stopped by a signal are not counted. Nana-pi's own `npm run req:rows -- <file...>` tool in
++all three run inside `npm test` as well. Every land through the locked suite measures the runtime
++map on the tip it lands. `npm run map:measure` (`scripts/runtime-measure.mjs`) runs the same path by
++hand and stamps the current tip, UTC measurement time and dirty tracked-file count. The data lives
++inside the clone's shared git folder, outside the repository, and records which code each test ran
++and how long it took. `npm run map:impact` lists those tests under each named file, prints the
++measured tip, time, age, checkout drift and main's movement, and marks stale only a test that ran a
++changed, added or removed file. Copies run from a temporary folder and children stopped by a signal
++are not counted. Nana-pi's own `npm run req:rows -- <file...>` tool in
+ `scripts/requirement-rows.mjs` is not shipped by the templates, and its result is neither complete
+ nor exact. Generate the capability outline with `npm run req:tree` using `scripts/requirements-tree.mjs`. `node scripts/known-bugs.mjs --root <dir>` checks `docs/known-bugs` entry names against active or frozen features, reports over-window file sizes without failing for them, and exits 1 on a name finding. Any other nana project checks its own tree with `node "$HOME/nana-pi/scripts/requirements-tree.mjs" --root <dir>` — no outline, just its problems or a `0 problems` line. A flat ledger with no tree yet lifts into it with `node "$HOME/nana-pi/scripts/requirements-lift.mjs" --root <dir>`, a dry run that prints the plan and a proof line and writes nothing until `--write` is given on a ledger git tracks and that matches HEAD in every worktree; `scripts/requirements-lift-proof.mjs` holds the proof it calls, independent of the apply step.
+ `node "$HOME/nana-pi/scripts/requirements-moved.mjs" --root <dir> --base <rev>` prints, per feature, which rows <dir>'s REQUIREMENTS.md added, removed, re-statused, reworded or moved since the merge base of `<rev>` and HEAD.
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 7dae46e9..bfac880a 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -1941,7 +1941,7 @@ cover).
+ | R-1271 | WHEN a measurement completes, the runtime data shall credit each test file with the tracked files its process and its node child processes executed, a child started with an environment that lacks the coverage variable included, and record the test file's PASS, FAIL or SKIP label and seconds. | implemented | `packages/nana-pack/tests/runtime-map.test.mjs::R-1271: a fixture measurement credits each test file with the tracked files it ran, a node child's files included when the child's environment lacks the coverage variable, with the file's label and seconds, and credits no untracked file` |
+ | R-1272 | WHEN runtime data exists, the impact command shall print the code-map generator's output byte for byte and then, under each named file, the measured test files that executed it longest first with their seconds and any non-PASS label, a zero line for a file no measured test ran, and a closing line that says what is not counted. | implemented | `packages/nana-pack/tests/runtime-map.test.mjs::R-1272: with runtime data, impact prints the generator's output byte for byte, then the measured test files that ran each named file longest first with seconds and a FAIL label, a zero line for a file no test ran, and the not-counted closing line` |
+ | R-1273 | IF no runtime data exists, THEN the impact command shall print one note naming `npm run map:measure` after the generator's output and exit with the generator's exit code. | implemented | `packages/nana-pack/tests/runtime-map.test.mjs::R-1273: with no runtime data, impact prints one note naming npm run map:measure after the generator's output and exits with the generator's code` |
+-| R-1274 | WHEN git tracks a file the runtime data does not hold, the data holds a file git no longer tracks, or a tracked file's content differs from its recorded hash, the impact command shall mark the whole runtime section stale, a section with no measured test included. | implemented | `packages/nana-pack/tests/runtime-map.test.mjs::R-1274: impact marks the whole runtime section stale after a tracked file is changed, added or removed, a section with no measured test included` |
++| R-1274 | WHEN git tracks a file the runtime data does not hold, the data holds a file git no longer tracks, or a tracked file's content differs from its recorded hash, the impact command shall mark the whole runtime section stale, a section with no measured test included. | retired | retired 2026-10-22: R-2534 replaces whole-section staleness with per-test staleness. |
+ | R-1275 | IF the suite exits without a completion record, or with one whose file count differs from the records read, THEN the measure command shall leave any earlier runtime data unchanged and exit non-zero. | implemented | `packages/nana-pack/tests/runtime-map.test.mjs::R-1275: a run with no completion record, or with a count that differs from the records read, leaves the earlier runtime data byte for byte unchanged and exits non-zero` |
+ | R-1276 | The map check shall give the same output and exit code whatever the runtime data holds. | implemented | `packages/nana-pack/tests/runtime-map.test.mjs::R-1276: the map check's output and exit code are the same with no runtime data, valid data and garbage data` |
+ | R-1277 | WHERE the platform is not Windows, WHEN the measure command receives SIGINT or SIGTERM, once or twice, while the suite runs, it shall end the suite's whole process tree, remove its coverage folder, signal no process outside that tree, and exit non-zero. | implemented | `packages/nana-pack/tests/runtime-map.test.mjs::R-1277: off Windows, SIGINT or SIGTERM sent twice to the measure command while a fake three-level suite runs ends the whole tree within the stop wait, removes the coverage folder, leaves the caller alive and exits non-zero` |
+@@ -1952,10 +1952,13 @@ cover).
+ | R-2525 | WHILE `NANA_LAND_TIP` names the checkout's HEAD, IF the coverage run passes and the runtime data cannot be written, THEN the locked suite shall exit 0, keep the earlier data and print one land note naming why. | implemented | `packages/nana-pack/tests/runtime-land.test.mjs::a passing land suite whose runtime data cannot be written exits 0, keeps the earlier data and names why` |
+ | R-2526 | WHERE the platform is Windows, WHILE `NANA_LAND_TIP` is set, the locked suite shall run the suite once without coverage and print one land note saying the runtime map was not measured. | implemented | `packages/nana-pack/tests/runtime-land.test.mjs::on Windows a land suite runs once without coverage and says the runtime map was not measured` |
+ | R-2527 | WHERE the platform is not Windows, WHEN the locked suite receives SIGINT, SIGTERM or SIGHUP during a land's coverage run, it shall remove the coverage folder, keep the earlier runtime data and exit non-zero. | implemented | `packages/nana-pack/tests/runtime-land.test.mjs::off Windows, a land suite stopped during its coverage run removes the coverage folder, keeps the earlier data and exits non-zero` |
++| R-2528 | WHEN runtime data names a tip and a measurement time, the impact command shall print one line naming the tip's first 8 characters, the UTC time, the age in whole hours and how many tracked files differ from this checkout. | implemented | `packages/nana-pack/tests/runtime-map.test.mjs::impact names the measured tip, its UTC time, its age in hours and how many tracked files differ` |
++| R-2529 | IF refs/heads/main is not the measured tip, THEN the impact command shall print one line saying how many commits main is past it or that it is not on main, and that the next land measures it. | implemented | `packages/nana-pack/tests/runtime-map.test.mjs::impact says how far main is past the measured tip, or that the tip is not on main` |
+ | R-2530 | WHEN the suite prints a line with the land note prefix, the land merge command shall print that line in its success output. | implemented | `packages/nana-pack/tests/land.test.mjs::a passing land shows its suite's land notes` |
+ | R-2531 | WHEN a land merges with the locked suite, the runtime data shall name main's new tip and match the main checkout's tracked files. | implemented | `packages/nana-pack/tests/land.test.mjs::after a land the runtime data names main's tip and is not stale` |
+ | R-2532 | IF the locked suite runs filtered, with a tip that is not HEAD, or fails with no tip set, THEN it shall start no coverage run, rerun nothing and leave the runtime data unchanged. | implemented | `packages/nana-pack/tests/runtime-land.test.mjs::filtered, wrong-tip and unset-tip runs neither measure nor rerun` |
+ | R-2533 | WHEN the measure command runs, it shall run the locked suite's land path with HEAD as the tip and write the tip, the time and the count of dirty tracked files inside the machine lock. | implemented | `packages/nana-pack/tests/runtime-land.test.mjs::a hand measure writes its tip, time and dirty-file count inside the lock` |
++| R-2534 | WHEN a tracked file differs from its recorded hash, is untracked in the data, or is gone, the impact command shall mark stale only the measured tests that ran that file. | implemented | `packages/nana-pack/tests/runtime-map.test.mjs::impact marks stale only the measured tests that ran a changed file` |
+ | R-1550 | WHEN `scripts/blast-radius.mjs` runs with `--root <dir>`, `--base <rev>` and `--out <file>`, the blast-radius command shall write to `<file>` an HTML page whose SVG draws exactly one node for each changed module in the code map and for each of their transitive callers and transitive callees in the map, and no other node. | implemented | `packages/nana-pack/tests/blast-radius.test.mjs::R-1550: the page draws one node for each changed mapped module and each transitive caller and callee, and no other module` |
+ | R-1551 | The blast-radius page shall place each node in one of four columns, left to right tests, upstream, changed and downstream, putting every changed module in changed, every other transitive caller under a test root of the map in tests, every other transitive caller in upstream, and every remaining node in downstream. | implemented | `packages/nana-pack/tests/blast-radius.test.mjs::R-1551: nodes sit in four columns, tests, upstream, changed, downstream, left to right, with changed first and a caller never downstream` |
+ | R-1552 | The blast-radius page shall draw, from the importing node to the imported node, one edge for each code-map import between two drawn nodes and no other edge. | implemented | `packages/nana-pack/tests/blast-radius.test.mjs::R-1552: the drawn edges are exactly the map's imports between drawn nodes, importer to imported` |
+diff --git a/docs/code-map.md b/docs/code-map.md
+index 0e2b598e..93ed8096 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -614,11 +614,11 @@ The desk, the bench and this repo's own scripts — the entry points. They may i
+ 
+ - **purpose** — Run the project template's code-map generator over this repo, adding the measured test files to --impact, so nana-pi's own map is produced by the tool it ships (G-004, G-007, G-009, G-010, G-011).
+ - **inputs** — argv (--write | --render | --check | --impact <file...>), code-map.config.json at the repo root, the modules under its roots, and for --impact, git and the runtime data file (NANA_RUNTIME_MAP_FILE override)
+-- **outputs** — docs/code-map.md on --write, the summary line plus problem list of --check, the transitive callers and callees plus the measured test files of --impact
++- **outputs** — docs/code-map.md on --write, check findings, or impact callers, callees, freshness and measured test files
+ - **effects** — disk (reads the config, the module sources and the runtime data file, writes the map), process (exits non-zero when --check or --write finds a problem; reads git for --impact's staleness check)
+ - **errors** — exit 1 with the problem list when a header is missing or malformed, an import breaks the layer direction, or the map is stale; a thrown Error for a bad config or an unknown mode
+-- **callers** — `packages/nana-pack/tests/code-map.test.mjs`, `packages/nana-pack/tests/requirement-rows.test.mjs`, `scripts/blast-radius.mjs`, `scripts/requirement-rows.mjs`
+-- **callees** — `packages/nana-pack/lib/runtime-map-config.mjs`, `packages/nana-pack/lib/runtime-map.mjs`
++- **callers** — `packages/nana-pack/tests/code-map.test.mjs`, `packages/nana-pack/tests/requirement-rows.test.mjs`, `packages/nana-pack/tests/runtime-map.test.mjs`, `scripts/blast-radius.mjs`, `scripts/requirement-rows.mjs`
++- **callees** — `packages/nana-pack/lib/land-config.mjs`, `packages/nana-pack/lib/runtime-map-config.mjs`, `packages/nana-pack/lib/runtime-map.mjs`
+ 
+ ### `scripts/identity-scan.mjs`
+ 
+@@ -1391,7 +1391,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **outputs** — Environment names, note prefix, platform policy, main ref, failure policy, display digits, and coverage owner filename.
+ - **effects** — none
+ - **errors** — none
+-- **callers** — `packages/nana-pack/bin/nana-land.mjs`, `packages/nana-pack/tests/land.test.mjs`, `packages/nana-pack/tests/runtime-land.test.mjs`, `scripts/runtime-measure.mjs`, `scripts/test-locked.mjs`
++- **callers** — `packages/nana-pack/bin/nana-land.mjs`, `packages/nana-pack/lib/runtime-map.mjs`, `packages/nana-pack/tests/land.test.mjs`, `packages/nana-pack/tests/runtime-land.test.mjs`, `scripts/code-map.mjs`, `scripts/runtime-measure.mjs`, `scripts/test-locked.mjs`
+ - **callees** — —
+ 
+ ### `packages/nana-pack/lib/mutation-runner-config.mjs`
+@@ -1566,13 +1566,13 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ 
+ ### `packages/nana-pack/lib/runtime-map.mjs`
+ 
+-- **purpose** — Read the runtime-map data file and say which measured test files executed given files, marking a drifted checkout stale.
+-- **inputs** — the runtime data file (schema 1 JSON), the current tracked-file list and content, and an optional NANA_RUNTIME_MAP_FILE override
+-- **outputs** — the resolved data-file path, a file's sha256 hash, the parsed data or a reason it could not be read, the checkout drift, and the formatted --impact runtime block
++- **purpose** — Read runtime-map data and format impact freshness plus per-test execution and staleness.
++- **inputs** — The schema 1 data file, current tracked content, clock and main relation, plus an optional data-file override.
++- **outputs** — The data path, file hashes, parsed data or a reason, checkout drift, freshness lines, and measured test blocks.
+ - **effects** — disk (reads a file to hash it or to load the runtime data), process (spawns git for the common directory; every effect is injectable for tests)
+ - **errors** — never throws from loadRuntime, hashFile or checkoutDrift; dataPath throws when git itself fails
+ - **callers** — `packages/nana-pack/tests/land.test.mjs`, `packages/nana-pack/tests/runtime-map.test.mjs`, `scripts/code-map.mjs`, `scripts/product-report.mjs`, `scripts/runtime-measure.mjs`
+-- **callees** — `packages/nana-pack/lib/runtime-map-config.mjs`
++- **callees** — `packages/nana-pack/lib/land-config.mjs`, `packages/nana-pack/lib/runtime-map-config.mjs`
+ 
+ ### `packages/nana-pack/lib/test-runner-config.mjs`
+ 
+@@ -2526,13 +2526,13 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ 
+ ### `packages/nana-pack/tests/runtime-map.test.mjs`
+ 
+-- **purpose** — Pin the runtime-map feature's nine must-meet rows (R-1271..R-1278) from OUTSIDE the measure command and the impact reader.
++- **purpose** — Pin runtime measurement, impact freshness and per-test staleness from outside their command boundaries.
+ - **inputs** — the real scripts/runtime-measure.mjs, packages/nana-pack/lib/runtime-map.mjs and scripts/code-map.mjs, fixture git repositories this file builds, and the real checkout's own tracked files and hashes for the --impact fixtures
+ - **outputs** — one PASS / FAIL line per check and a non-zero exit when any check failed
+ - **effects** — process (spawns git, the copied test runner, the real code-map and runtime-measure CLIs, and fake multi-level process trees for the signal case), disk (temp git repositories and data files under one mkdtemp tree, removed at exit)
+ - **errors** — a FAIL line naming the broken behaviour; a non-zero exit code
+ - **callers** — —
+-- **callees** — `packages/nana-pack/lib/runtime-map-config.mjs`, `packages/nana-pack/lib/runtime-map.mjs`, `packages/nana-pack/tests/tmp-dir.mjs`, `scripts/runtime-measure.mjs`
++- **callees** — `packages/nana-pack/lib/runtime-map-config.mjs`, `packages/nana-pack/lib/runtime-map.mjs`, `packages/nana-pack/tests/tmp-dir.mjs`, `scripts/code-map.mjs`, `scripts/runtime-measure.mjs`
+ 
+ ### `packages/nana-pack/tests/skill-claims.mjs`
+ 
+diff --git a/docs/requirements-tree.md b/docs/requirements-tree.md
+index b54a0f28..bc91e9c5 100644
+--- a/docs/requirements-tree.md
++++ b/docs/requirements-tree.md
+@@ -232,7 +232,7 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+     Parent: CAP-06 · Rows: 22 · IDs: R-265, R-432, R-447–R-450, R-452–R-454, R-458, R-459, R-465, R-493–R-499, R-940, R-943, R-944
+ - **CAP-07 · Keep code and promises checkable**
+   Purpose: Make requirements, code structure, checks and engineering rules inspectable with explicit limits.
+-  Parent: — · Rows: 360 · IDs: R-084–R-107, R-243, R-247, R-287–R-294, R-544, R-578–R-580, R-583, R-598–R-619, R-626, R-627, R-629, R-644, R-648, R-649, R-655–R-658, R-680, R-681, R-756, R-757, R-782–R-794, R-860–R-864, R-866, R-868, R-870, R-898, R-899, R-910–R-918, R-920, R-948, R-949, R-993, R-994, R-1000, R-1001, R-1012–R-1030, R-1038, R-1040–R-1043, R-1154–R-1184, R-1187, R-1230–R-1244, R-1270–R-1278, R-1301, R-1322, R-1361, R-1380–R-1383, R-1460–R-1463, R-1470–R-1477, R-1480, R-1510–R-1515, R-1521, R-1550–R-1557, R-1570, R-1571, R-1630–R-1633, R-1640–R-1643, R-1650–R-1655, R-1660–R-1665, R-1700–R-1703, R-1740–R-1743, R-1770–R-1779, R-1820, R-1920–R-1924, R-1950–R-1957, R-1960, R-1986, R-2150, R-2151, R-2170–R-2172, R-2210–R-2215, R-2396, R-2440–R-2447, R-2450–R-2454, R-2460, R-2480–R-2486, R-2511–R-2516, R-2518–R-2527, R-2530–R-2533, G-001–G-022
++  Parent: — · Rows: 363 · IDs: R-084–R-107, R-243, R-247, R-287–R-294, R-544, R-578–R-580, R-583, R-598–R-619, R-626, R-627, R-629, R-644, R-648, R-649, R-655–R-658, R-680, R-681, R-756, R-757, R-782–R-794, R-860–R-864, R-866, R-868, R-870, R-898, R-899, R-910–R-918, R-920, R-948, R-949, R-993, R-994, R-1000, R-1001, R-1012–R-1030, R-1038, R-1040–R-1043, R-1154–R-1184, R-1187, R-1230–R-1244, R-1270–R-1278, R-1301, R-1322, R-1361, R-1380–R-1383, R-1460–R-1463, R-1470–R-1477, R-1480, R-1510–R-1515, R-1521, R-1550–R-1557, R-1570, R-1571, R-1630–R-1633, R-1640–R-1643, R-1650–R-1655, R-1660–R-1665, R-1700–R-1703, R-1740–R-1743, R-1770–R-1779, R-1820, R-1920–R-1924, R-1950–R-1957, R-1960, R-1986, R-2150, R-2151, R-2170–R-2172, R-2210–R-2215, R-2396, R-2440–R-2447, R-2450–R-2454, R-2460, R-2480–R-2486, R-2511–R-2516, R-2518–R-2534, G-001–G-022
+   Kind: product
+   Deliverables: R-291, R-1460, R-1014, R-1272, R-616, R-1239
+   - **FEAT-028 · Maintain requirement identity and trace links**
+@@ -244,7 +244,7 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+     Purpose: Maintain a generated module map and find candidate affected requirements through source and test relationships.
+     Status: active
+     Also applies: G-004, G-007, G-008, G-009, G-010, G-011, G-019
+-    Parent: CAP-07 · Rows: 34 · IDs: R-649, R-860–R-864, R-1271–R-1278, R-1361, R-1550–R-1557, R-1632, R-2522–R-2527, R-2530–R-2533
++    Parent: CAP-07 · Rows: 37 · IDs: R-649, R-860–R-864, R-1271–R-1278, R-1361, R-1550–R-1557, R-1632, R-2522–R-2534
+   - **FEAT-030 · Get trustworthy feedback after edits**
+     Purpose: Run matching checks after file edits and communicate failures, timeouts, skipped work and evidence state correctly.
+     Status: active
+diff --git a/packages/nana-pack/README.md b/packages/nana-pack/README.md
+index 5fcccd23..96100a3a 100644
+--- a/packages/nana-pack/README.md
++++ b/packages/nana-pack/README.md
+@@ -228,7 +228,7 @@ only, no diagram.
+ 
+ ### Land helper: `bin/nana-land.mjs`
+ 
+-`nana-land merge --tree <integration-worktree> --main <main-checkout> --suite "<command>" --reviewed <sha>=<item> [--reviewed <sha>=<item> ...]` accepts only those four options; there are no exemptions. Keep a clean source tree and a clean tracked state in the checkout on `main`; both checkouts must share one Git repository. Every commit the merge adds must be covered by a named reviewed revision, and each named revision needs a verified `LAND` review at version 2 for its canonical item and SHA. Any verified non-LAND verdict for a named commit or snapshot refuses the merge, even under another item; an in-flight review also refuses. The helper runs the suite in the source tree. Immediately before merging it rechecks both checkouts and main's captured HEAD. It performs one `git merge --ff-only`, verifies containment, and requires the main ref equal to the tip with clean tracked state before success. Do not operate the main checkout during a land: a branch switch in the instant between the final check and merge is not defended, but a detected switch prevents success and the helper refuses afterwards without success records. Git refuses an untracked collision with a landed path. The helper never pushes or writes HANDOFF/session archive text. A legacy version-1 LAND does not authorize a land; every pre-change revision needs a fresh review. On success the helper prints the push command and release status. After a successful merge it prints the shared local `releaseStatus` result, which exports `selectReleaseTag` and `countTemplateCommits`, reports main against origin/main as of the last fetch, never fetches, and never runs `git tag` because its named form creates a tag.
++`nana-land merge --tree <integration-worktree> --main <main-checkout> --suite "<command>" --reviewed <sha>=<item> [--reviewed <sha>=<item> ...]` accepts only those four options; there are no exemptions. Keep a clean source tree and a clean tracked state in the checkout on `main`; both checkouts must share one Git repository. Every commit the merge adds must be covered by a named reviewed revision, and each named revision needs a verified `LAND` review at version 2 for its canonical item and SHA. Any verified non-LAND verdict for a named commit or snapshot refuses the merge, even under another item; an in-flight review also refuses. The helper runs the suite in the source tree with `NANA_LAND_TIP` set to the source tip's full SHA. Lines the suite prints with the `[nana-land]` land-note prefix appear in success output too. Immediately before merging it rechecks both checkouts and main's captured HEAD. It performs one `git merge --ff-only`, verifies containment, and requires the main ref equal to the tip with clean tracked state before success. Do not operate the main checkout during a land: a branch switch in the instant between the final check and merge is not defended, but a detected switch prevents success and the helper refuses afterwards without success records. Git refuses an untracked collision with a landed path. The helper never pushes or writes HANDOFF/session archive text. A legacy version-1 LAND does not authorize a land; every pre-change revision needs a fresh review. On success the helper prints the push command and release status. After a successful merge it prints the shared local `releaseStatus` result, which exports `selectReleaseTag` and `countTemplateCommits`, reports main against origin/main as of the last fetch, never fetches, and never runs `git tag` because its named form creates a tag.
+ 
+ `nana-land cleanup <lane> --main <main-checkout>` is a separate operation: it requires the checkout on `main`, then removes only a clean worktree whose `feat/<lane>` branch is contained in `main`, without force. Run through `nana-setup install` to link `nana-land` on PATH; `nana-setup doctor` reports whether the link is valid. The main checkout may have untracked files, but git can still refuse a colliding fast-forward.
+ 
+diff --git a/packages/nana-pack/lib/runtime-map.mjs b/packages/nana-pack/lib/runtime-map.mjs
+index 023aaaf9..2af5e6d3 100644
+--- a/packages/nana-pack/lib/runtime-map.mjs
++++ b/packages/nana-pack/lib/runtime-map.mjs
+@@ -1,8 +1,8 @@
+ /**
+  * @module packages/nana-pack/lib/runtime-map.mjs
+- * @purpose Read the runtime-map data file and say which measured test files executed given files, marking a drifted checkout stale.
+- * @inputs the runtime data file (schema 1 JSON), the current tracked-file list and content, and an optional NANA_RUNTIME_MAP_FILE override
+- * @outputs the resolved data-file path, a file's sha256 hash, the parsed data or a reason it could not be read, the checkout drift, and the formatted --impact runtime block
++ * @purpose Read runtime-map data and format impact freshness plus per-test execution and staleness.
++ * @inputs The schema 1 data file, current tracked content, clock and main relation, plus an optional data-file override.
++ * @outputs The data path, file hashes, parsed data or a reason, checkout drift, freshness lines, and measured test blocks.
+  * @effects disk (reads a file to hash it or to load the runtime data), process (spawns git for the common directory; every effect is injectable for tests)
+  * @errors never throws from loadRuntime, hashFile or checkoutDrift; dataPath throws when git itself fails
+  */
+@@ -15,6 +15,7 @@ import { readFileSync } from "node:fs";
+ import * as path from "node:path";
+ import { spawnSync } from "node:child_process";
+ 
++import { TIP_DIGITS } from "./land-config.mjs";
+ import {
+ 	DATA_FILE_ENV,
+ 	DATA_SUBPATH,
+@@ -92,29 +93,58 @@ export function checkoutDrift(data, { tracked, hashOf }) {
+ 	return { added, removed, changed, stale: added.length > 0 || removed.length > 0 || changed.length > 0 };
+ }
+ 
++/** Whether one measured test entry or any tracked file it ran differs from the measurement (R-1513, R-2534). */
++export function runtimeEntryChanged(data, testPath, { hashOf }) {
++	const entry = data.tests?.[testPath];
++	if (!entry) return false;
++	const covered = [testPath, ...(Array.isArray(entry.ran) ? entry.ran : [])];
++	return covered.some((candidate) => hashOf(candidate) !== data.hashes?.[candidate]);
++}
++
+ /** Every measured test entry that ran `targetPath`, longest first and ties by path. */
+-function testsFor(data, targetPath) {
++function testsFor(data, targetPath, { hashOf }) {
+ 	return Object.entries(data.tests ?? {})
+ 		.filter(([, t]) => (t.ran ?? []).includes(targetPath))
+-		.map(([testPath, t]) => ({ testPath, seconds: t.seconds, label: t.label }))
++		.map(([testPath, t]) => ({
++			testPath,
++			seconds: t.seconds,
++			label: t.label,
++			changed: runtimeEntryChanged(data, testPath, { hashOf }),
++		}))
+ 		.sort((a, b) => b.seconds - a.seconds || (a.testPath < b.testPath ? -1 : 1));
+ }
+ 
++/** Freshness lines for runtime data that carries the land or hand measurement metadata (R-2528, R-2529). */
++export function formatFreshness(data, { drift, mainRelation, now = () => new Date() }) {
++	if (typeof data?.tip !== "string" || !data.tip || typeof data?.measuredAt !== "string") return "";
++	const measured = new Date(data.measuredAt);
++	const current = new Date(now());
++	if (!Number.isFinite(measured.getTime()) || !Number.isFinite(current.getTime())) return "";
++	const ageHours = Math.max(0, Math.floor((current.getTime() - measured.getTime()) / (60 * 60 * 1000)));
++	const differences = drift.added.length + drift.removed.length + drift.changed.length;
++	const ageWord = ageHours === 1 ? "hour" : "hours";
++	const fileWord = differences === 1 ? "file differs" : "files differ";
++	const out = [`${NOTE_PREFIX} measured tip ${data.tip.slice(0, TIP_DIGITS)} at ${measured.toISOString()} is ${ageHours} ${ageWord} old; ${differences} tracked ${fileWord} from this checkout`];
++	if (mainRelation?.kind === "past") out.push(`${NOTE_PREFIX} main is ${mainRelation.commits} commits past the measured tip; the next land measures it`);
++	else if (mainRelation?.kind === "not-on-main") out.push(`${NOTE_PREFIX} the measured tip is not on main; the next land measures it`);
++	return out.join("\n");
++}
++
+ /**
+- * The --impact runtime block (R-1272, R-1274): one "measured tests for <path> (<n>):" block per
++ * The --impact runtime block (R-1272, R-2534): one "measured tests for <path> (<n>):" block per
+  * named path, longest-first lines with seconds and a non-PASS label, a zero line for a file no
+- * measured test ran, every block carrying the stale mark when the checkout has drifted, and a
+- * closing line naming what is not counted.
++ * measured test ran, a stale mark only on entries whose measured files changed, and a closing
++ * line naming what is not counted.
+  */
+-export function formatRuntime(data, paths, { drift }) {
++export function formatRuntime(data, paths, { hashOf }) {
+ 	const out = [];
+ 	for (const p of paths) {
+-		const entries = testsFor(data, p);
+-		const staleTag = drift.stale ? ` ${STALE_MARK}` : "";
+-		out.push(`measured tests for ${p} (${entries.length}):${entries.length ? "" : " —"}${staleTag}`);
++		const entries = testsFor(data, p, { hashOf });
++		out.push(`measured tests for ${p} (${entries.length}):${entries.length ? "" : " —"}`);
+ 		for (const e of entries) {
+ 			const labelTag = e.label === "PASS" ? "" : ` [${e.label}]`;
+-			out.push(`  ${e.seconds.toFixed(SECONDS_DIGITS)}s  ${e.testPath}${labelTag}`);
++			const staleTag = e.changed ? ` ${STALE_MARK}` : "";
++			out.push(`  ${e.seconds.toFixed(SECONDS_DIGITS)}s  ${e.testPath}${labelTag}${staleTag}`);
+ 		}
+ 	}
+ 	out.push(`${NOTE_PREFIX} ${NOT_COUNTED}`);
+diff --git a/packages/nana-pack/tests/runtime-land.test.mjs b/packages/nana-pack/tests/runtime-land.test.mjs
+index 821526e4..20fab602 100644
+--- a/packages/nana-pack/tests/runtime-land.test.mjs
++++ b/packages/nana-pack/tests/runtime-land.test.mjs
+@@ -81,10 +81,11 @@ fs.writeFileSync(FAKE_SUITE, [
+ 	'  fs.mkdirSync(coverage, { recursive: true });',
+ 	'  if (process.env.NANA_FAKE_COVERAGE_PATH) fs.writeFileSync(process.env.NANA_FAKE_COVERAGE_PATH, coverage);',
+ 	'  if (mode === "sleep") { setTimeout(() => {}, 120000); } else {',
+-	'    const failing = mode === "coverage-fail" || mode === "always-fail";',
++	'    const failing = mode === "coverage-fail" || mode === "always-fail" || mode === "whole-run-fail";',
+ 	'    const records = [{ path: "fixture/a.test.mjs", label: "PASS", seconds: 1 }, { path: "fixture/b.test.mjs", label: failing ? "FAIL" : "PASS", seconds: 2 }];',
+ 	'    records.forEach((record, index) => { const dir = path.join(coverage, String(index).padStart(4, "0")); fs.mkdirSync(dir); fs.writeFileSync(path.join(dir, ' + JSON.stringify(RECORD_FILE) + '), JSON.stringify(record)); fs.writeFileSync(path.join(dir, "coverage-1.json"), JSON.stringify({ result: [] })); });',
+-	'    if (mode !== "no-completion") fs.writeFileSync(path.join(coverage, ' + JSON.stringify(COMPLETION_FILE) + '), JSON.stringify({ files: mode === "count-mismatch" ? 9 : records.length }));',
++	'    const failures = failing ? (mode === "whole-run-fail" ? 2 : 1) : 0;',
++	'    if (mode !== "no-completion") fs.writeFileSync(path.join(coverage, ' + JSON.stringify(COMPLETION_FILE) + '), JSON.stringify({ files: mode === "count-mismatch" ? 9 : records.length, failures }));',
+ 	'    process.exit(failing ? 1 : 0);',
+ 	'  }',
+ 	'} else { process.exit(mode === "always-fail" || mode === "no-tip-fail" ? 7 : 0); }',
+@@ -169,6 +170,12 @@ await check("a land failing under coverage keeps its data and reruns only the fa
+ 		const data = JSON.parse(fs.readFileSync(c.dataFile, "utf8")); assert.equal(data.tests["fixture/b.test.mjs"].label, "FAIL");
+ 		assert.match(c.result.stdout, new RegExp(`${LAND_NOTE_PREFIX.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}.*fixture/b\\.test\\.mjs`));
+ 	}
++	const wholeRun = runCase("covered-file-and-whole-run-fail", { mode: "whole-run-fail" });
++	assert.notEqual(wholeRun.result.status, 0); assert.equal(wholeRun.starts.length, 1); assert.ok(wholeRun.starts[0].coverage);
++	assert.doesNotMatch(wholeRun.result.stdout, /rerunning without coverage/);
++	const writeFailure = runCase("covered-fail-write-refused", { mode: "coverage-fail", options: { writeFailure: true } });
++	assert.equal(writeFailure.result.status, 0); assert.equal(writeFailure.starts.length, 2);
++	assert.match(writeFailure.result.stdout, /runtime map write failed: injected write refusal/);
+ });
+ 
+ // req: R-2525
+diff --git a/packages/nana-pack/tests/runtime-map.test.mjs b/packages/nana-pack/tests/runtime-map.test.mjs
+index 7ea433b8..cb7d76e4 100644
+--- a/packages/nana-pack/tests/runtime-map.test.mjs
++++ b/packages/nana-pack/tests/runtime-map.test.mjs
+@@ -1,6 +1,6 @@
+ /**
+  * @module packages/nana-pack/tests/runtime-map.test.mjs
+- * @purpose Pin the runtime-map feature's nine must-meet rows (R-1271..R-1278) from OUTSIDE the measure command and the impact reader.
++ * @purpose Pin runtime measurement, impact freshness and per-test staleness from outside their command boundaries.
+  * @inputs the real scripts/runtime-measure.mjs, packages/nana-pack/lib/runtime-map.mjs and scripts/code-map.mjs, fixture git repositories this file builds, and the real checkout's own tracked files and hashes for the --impact fixtures
+  * @outputs one PASS / FAIL line per check and a non-zero exit when any check failed
+  * @effects process (spawns git, the copied test runner, the real code-map and runtime-measure CLIs, and fake multi-level process trees for the signal case), disk (temp git repositories and data files under one mkdtemp tree, removed at exit)
+@@ -17,6 +17,7 @@
+ import { tmpDir } from "./tmp-dir.mjs";
+ import { measure } from "../../../scripts/runtime-measure.mjs";
+ import { hashFile } from "../lib/runtime-map.mjs";
++import { runtimeBlock } from "../../../scripts/code-map.mjs";
+ import { COMPLETION_FILE, COVERAGE_ENV, NOTE_PREFIX, RECORD_FILE } from "../lib/runtime-map-config.mjs";
+ import { spawn, spawnSync } from "node:child_process";
+ import { EventEmitter } from "node:events";
+@@ -53,7 +54,7 @@ function mkGitFixture(name, files) {
+ 		fs.mkdirSync(path.dirname(p), { recursive: true });
+ 		fs.writeFileSync(p, body);
+ 	}
+-	spawnSync("git", ["init", "-q"], { cwd: root });
++	spawnSync("git", ["init", "-q", "-b", "main"], { cwd: root });
+ 	spawnSync("git", ["add", "."], { cwd: root });
+ 	spawnSync("git", ["-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid", "commit", "-qm", "fixture"], { cwd: root });
+ 	return root;
+@@ -186,73 +187,106 @@ check("R-1273: with no runtime data, impact prints one note naming npm run map:m
+ 	staticOk && noData.out.includes("npm run map:measure") && noData.code === 0,
+ );
+ 
+-function withOverride(file, overrides) {
+-	const data = JSON.parse(fs.readFileSync(mm3Data, "utf8"));
+-	overrides(data);
+-	fs.writeFileSync(file, JSON.stringify(data));
+-}
+-const mm5Changed = path.join(TD, "mm5-changed.json");
+-withOverride(mm5Changed, (data) => {
+-	data.hashes = currentHashes();
+-	data.hashes[NAMED_ZERO] = "0".repeat(64); // a tracked file's content differs from its recorded hash
+-});
+-const mm5Added = path.join(TD, "mm5-added.json");
+-withOverride(mm5Added, (data) => {
+-	data.hashes = currentHashes();
+-	delete data.hashes[NAMED_ZERO]; // git tracks it now; the data does not hold it
+-});
+-const mm5Removed = path.join(TD, "mm5-removed.json");
+-withOverride(mm5Removed, (data) => {
+-	data.hashes = currentHashes();
+-	data.hashes["no/such/file.txt"] = "f".repeat(64); // the data holds a file git no longer tracks
++const freshnessData = path.join(TD, "freshness-data.json");
++const freshnessHashes = currentHashes();
++freshnessHashes[NAMED_A] = "0".repeat(64);
++delete freshnessHashes[NAMED_ZERO];
++const freshnessTime = "2026-10-22T05:00:00.000Z";
++fs.writeFileSync(freshnessData, JSON.stringify({
++	schema: 1,
++	tip: spawnSync("git", ["rev-parse", "HEAD"], { cwd: REPO, encoding: "utf8" }).stdout.trim(),
++	measuredAt: freshnessTime,
++	hashes: freshnessHashes,
++	tests: {},
++}));
++const freshnessOut = runtimeBlock(REPO, ["--impact", NAMED_A], {
++	env: { ...process.env, NANA_RUNTIME_MAP_FILE: freshnessData },
++	now: () => new Date("2026-10-22T10:00:00.000Z"),
+ });
+-function bothBlocksStale(out) {
+-	return out.includes(`measured tests for ${NAMED_A} (2): [stale]`)
+-		&& out.includes(`measured tests for ${NAMED_ZERO} (0): — [stale]`);
+-}
+-const mm5Cases = [mm5Changed, mm5Added, mm5Removed].map((f) => runCodeMap(["--impact", NAMED_A, NAMED_ZERO], { NANA_RUNTIME_MAP_FILE: f }));
++// req: R-2528
++check("impact names the measured tip, its UTC time, its age in hours and how many tracked files differ",
++	freshnessOut.includes(`runtime map: measured tip ${JSON.parse(fs.readFileSync(freshnessData, "utf8")).tip.slice(0, 8)} at ${freshnessTime} is 5 hours old; 2 tracked files differ from this checkout`),
++	freshnessOut,
++);
+ 
+-// A fourth case (sol MUST 3, astra SHOULD 1): an unstaged deletion of a tracked file. git
+-// ls-files still names it (only `git rm` would drop it), so hashing it off disk must not throw —
+-// a missing file counts as changed, same as any other content mismatch. This never touches THIS
+-// checkout (build brief 4): a throwaway fixture repository under the test's own temp folder, the
+-// same shape MM9 already builds, holds the one file that gets deleted.
+-const mm5DeletedConfig = {
++const relationConfig = {
+ 	roots: ["probe"],
+ 	moduleExtensions: [".mjs"],
+ 	mapPath: "docs/code-map.md",
+ 	runner: "npm run",
+-	packages: [{ id: "mm5-deleted", prefix: "" }],
++	packages: [{ id: "relation", prefix: "" }],
+ 	layers: [{ id: "all", title: "All", blurb: "x", match: "^probe/" }],
+ };
+-const rootMM5Deleted = mkGitFixture("mm5-deleted", {
+-	"code-map.config.json": JSON.stringify(mm5DeletedConfig),
+-	"scripts/code-map.mjs": fs.readFileSync(CODE_MAP, "utf8"),
+-	"templates/typescript/template/scripts/code-map.mjs": fs.readFileSync(GENERATOR, "utf8"),
+-	"packages/nana-pack/lib/runtime-map-config.mjs": fs.readFileSync(RUNTIME_MAP_CONFIG, "utf8"),
+-	"packages/nana-pack/lib/runtime-map.mjs": fs.readFileSync(RUNTIME_MAP_READER, "utf8"),
+-	"probe/other.mjs": "export const O = 1;\n", // the path this case queries; stays on disk throughout
+-	"probe/target.mjs": "export const T = 2;\n", // deleted below, unstaged
++const relationRoot = mkGitFixture("main-relation", {
++	"code-map.config.json": JSON.stringify(relationConfig),
++	"probe/a.mjs": "export const A = 1;\n",
+ });
+-const mm5DeletedData = path.join(TD, "mm5-deleted-data.json");
+-fs.writeFileSync(mm5DeletedData, JSON.stringify({
+-	schema: 1,
+-	hashes: {
+-		"probe/other.mjs": hashFile(path.join(rootMM5Deleted, "probe", "other.mjs")),
+-		"probe/target.mjs": hashFile(path.join(rootMM5Deleted, "probe", "target.mjs")),
+-	},
+-	tests: {},
+-}));
+-fs.unlinkSync(path.join(rootMM5Deleted, "probe", "target.mjs")); // unstaged: still in git ls-files
+-const mm5DeletedResult = spawnSync(process.execPath, [path.join(rootMM5Deleted, "scripts", "code-map.mjs"), "--impact", "probe/other.mjs"], {
+-	cwd: rootMM5Deleted, encoding: "utf8", env: { ...process.env, NANA_RUNTIME_MAP_FILE: mm5DeletedData },
+-});
+-const mm5DeletedOut = (mm5DeletedResult.stdout ?? "") + (mm5DeletedResult.stderr ?? "");
+-const mm5DeletedOk = mm5DeletedResult.status === 0 && mm5DeletedOut.includes("measured tests for probe/other.mjs (0): — [stale]");
++function fixtureGit(...args) {
++	const result = spawnSync("git", args, { cwd: relationRoot, encoding: "utf8" });
++	if (result.status !== 0) throw new Error((result.stderr ?? "git failed").trim());
++	return result.stdout.trim();
++}
++const baseTip = fixtureGit("rev-parse", "HEAD");
++for (let i = 1; i <= 3; i++) {
++	fs.appendFileSync(path.join(relationRoot, "probe", "a.mjs"), `export const V${i} = ${i};\n`);
++	fixtureGit("add", "probe/a.mjs");
++	fixtureGit("-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid", "commit", "-qm", `main-${i}`);
++}
++function relationOutput(name, tip) {
++	const file = path.join(TD, `${name}.json`);
++	const hashes = {};
++	for (const tracked of fixtureGit("ls-files").split("\n").filter(Boolean)) hashes[tracked] = hashFile(path.join(relationRoot, tracked));
++	fs.writeFileSync(file, JSON.stringify({ schema: 1, tip, measuredAt: freshnessTime, hashes, tests: {} }));
++	return runtimeBlock(relationRoot, ["--impact", "probe/a.mjs"], {
++		env: { ...process.env, NANA_RUNTIME_MAP_FILE: file },
++		now: () => new Date("2026-10-22T10:00:00.000Z"),
++	});
++}
++const mainPastOut = relationOutput("main-past", baseTip);
++fixtureGit("checkout", "-qb", "ahead-of-main");
++fs.appendFileSync(path.join(relationRoot, "probe", "a.mjs"), "export const AHEAD = true;\n");
++fixtureGit("add", "probe/a.mjs");
++fixtureGit("-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid", "commit", "-qm", "ahead");
++const aheadOut = relationOutput("ahead", fixtureGit("rev-parse", "HEAD"));
++const absentOut = relationOutput("absent", "f".repeat(40));
++// req: R-2529
++check("impact says how far main is past the measured tip, or that the tip is not on main",
++	mainPastOut.includes("runtime map: main is 3 commits past the measured tip; the next land measures it")
++		&& aheadOut.includes("runtime map: the measured tip is not on main; the next land measures it")
++		&& absentOut.includes("runtime map: the measured tip is not on main; the next land measures it")
++		&& !/fatal:|git error/i.test(`${mainPastOut}\n${aheadOut}\n${absentOut}`),
++	`${mainPastOut}\n${aheadOut}\n${absentOut}`,
++);
+ 
+-// req: R-1274
+-check("R-1274: impact marks the whole runtime section stale after a tracked file is changed, added or removed, a section with no measured test included",
+-	mm5Cases.every((r) => r.code === 0 && bothBlocksStale(r.out)) && mm5DeletedOk,
++const changedTest = "packages/nana-pack/tests/runtime-map.test.mjs";
++const unchangedTests = ["packages/nana-pack/tests/code-map.test.mjs", "packages/nana-pack/tests/blast-radius.test.mjs"];
++function perTestStalenessData(file, kind) {
++	const hashes = currentHashes();
++	const target = kind === "gone" ? "no/such/file.txt" : NAMED_ZERO;
++	if (kind === "changed") hashes[target] = "0".repeat(64);
++	else if (kind === "untracked") delete hashes[target];
++	else hashes[target] = "f".repeat(64);
++	fs.writeFileSync(file, JSON.stringify({
++		schema: 1,
++		hashes,
++		tests: {
++			[changedTest]: { label: "PASS", seconds: 3, ran: [NAMED_A, target] },
++			[unchangedTests[0]]: { label: "PASS", seconds: 2, ran: [NAMED_A] },
++			[unchangedTests[1]]: { label: "PASS", seconds: 1, ran: [NAMED_A] },
++		},
++	}));
++}
++const stalenessOutputs = ["changed", "untracked", "gone"].map((kind) => {
++	const file = path.join(TD, `per-test-${kind}.json`);
++	perTestStalenessData(file, kind);
++	return runCodeMap(["--impact", NAMED_A], { NANA_RUNTIME_MAP_FILE: file }).out;
++});
++// req: R-2534
++check("impact marks stale only the measured tests that ran a changed file",
++	stalenessOutputs.every((out) => out.includes(`3.0s  ${changedTest} [stale]`)
++		&& unchangedTests.every((test) => !out.includes(`${test} [stale]`))
++		&& !out.includes(`measured tests for ${NAMED_A} (3): [stale]`)),
++	stalenessOutputs.join("\n---\n"),
+ );
+ 
+ const garbageData = path.join(TD, "garbage-data.json");
+diff --git a/scripts/code-map.mjs b/scripts/code-map.mjs
+index 4c1e15ff..748b00e2 100644
+--- a/scripts/code-map.mjs
++++ b/scripts/code-map.mjs
+@@ -3,7 +3,7 @@
+  * @module scripts/code-map.mjs
+  * @purpose Run the project template's code-map generator over this repo, adding the measured test files to --impact, so nana-pi's own map is produced by the tool it ships (G-004, G-007, G-009, G-010, G-011).
+  * @inputs argv (--write | --render | --check | --impact <file...>), code-map.config.json at the repo root, the modules under its roots, and for --impact, git and the runtime data file (NANA_RUNTIME_MAP_FILE override)
+- * @outputs docs/code-map.md on --write, the summary line plus problem list of --check, the transitive callers and callees plus the measured test files of --impact
++ * @outputs docs/code-map.md on --write, check findings, or impact callers, callees, freshness and measured test files
+  * @effects disk (reads the config, the module sources and the runtime data file, writes the map), process (exits non-zero when --check or --write finds a problem; reads git for --impact's staleness check)
+  * @errors exit 1 with the problem list when a header is missing or malformed, an import breaks the layer direction, or the map is stale; a thrown Error for a bad config or an unknown mode
+  */
+@@ -28,7 +28,8 @@ import {
+ 	untracedTests,
+ 	writeMap as writeMapAt,
+ } from "../templates/typescript/template/scripts/code-map.mjs";
+-import { checkoutDrift, dataPath, formatRuntime, hashFile, loadRuntime } from "../packages/nana-pack/lib/runtime-map.mjs";
++import { checkoutDrift, dataPath, formatFreshness, formatRuntime, hashFile, loadRuntime } from "../packages/nana-pack/lib/runtime-map.mjs";
++import { MAIN_REF } from "../packages/nana-pack/lib/land-config.mjs";
+ import { NOTE_PREFIX } from "../packages/nana-pack/lib/runtime-map-config.mjs";
+ 
+ /** This repo's root, resolved through symlinks, whatever the cwd. */
+@@ -46,38 +47,56 @@ export const checkRepo = () => checkRepoAt(REPO_ROOT);
+ export const writeMap = () => writeMapAt(REPO_ROOT);
+ 
+ /** The graph of this repo, for an impact walk. */
+-export function repoGraph() {
+-	const config = loadConfig(REPO_ROOT);
+-	return buildGraph(collectModules(REPO_ROOT, config), config);
++export function repoGraph(root = REPO_ROOT) {
++	const config = loadConfig(root);
++	return buildGraph(collectModules(root, config), config);
+ }
+ 
+ /** The same repo-relative path each `--impact` argument resolves to inside the generator's own `main` (R-1272). */
+ function resolveImpactPaths(args, root) {
+-	const graph = repoGraph();
++	const graph = repoGraph(root);
+ 	return args.map((a) => {
+ 		const rel = relative(root, resolve(a)).split(sep).join("/");
+ 		return posix.normalize(existsSync(resolve(a)) || graph.modules.has(rel) ? rel : a);
+ 	});
+ }
+ 
++/** Compare a measured tip with main without surfacing git's diagnostics for an absent tip (R-2529). */
++export function relationToMain(root, tip, { gitRunner = spawnSync } = {}) {
++	const run = (args) => gitRunner("git", args, { cwd: root, encoding: "utf8" });
++	const main = run(["rev-parse", "--verify", `${MAIN_REF}^{commit}`]);
++	if (main.status !== 0) return { kind: "not-on-main" };
++	if (main.stdout.trim() === tip) return { kind: "same" };
++	const ancestor = run(["merge-base", "--is-ancestor", tip, MAIN_REF]);
++	if (ancestor.status !== 0) return { kind: "not-on-main" };
++	const count = run(["rev-list", "--count", `${tip}..${MAIN_REF}`]);
++	if (count.status !== 0 || !/^\d+$/.test(count.stdout.trim())) return { kind: "not-on-main" };
++	return { kind: "past", commits: Number(count.stdout.trim()) };
++}
++
+ /**
+- * The `--impact` runtime block (R-1272 to R-1274): the measured test files for each named path
+- * when runtime data exists, else one note naming `npm run map:measure` (R-1273). Never changes
+- * the generator's own exit code.
++ * The `--impact` runtime block (R-1272, R-1273, R-2528, R-2529, R-2534): freshness and the
++ * measured test files for each named path, or one measure note when no runtime data exists.
+  */
+-function printRuntimeBlock(root, argv) {
+-	const file = dataPath(root, { env: process.env });
++export function runtimeBlock(root, argv, { env = process.env, now = () => new Date(), gitRunner = spawnSync } = {}) {
++	const git = (args, options) => gitRunner("git", args, { encoding: "utf8", ...options });
++	const file = dataPath(root, { env, git });
+ 	const loaded = loadRuntime(file);
+-	process.stdout.write("\n");
+-	if (!loaded.ok) {
+-		process.stdout.write(`${NOTE_PREFIX} ${loaded.reason}; run npm run map:measure\n`);
+-		return;
+-	}
++	if (!loaded.ok) return `\n${NOTE_PREFIX} ${loaded.reason}; run npm run map:measure\n`;
+ 	const paths = resolveImpactPaths(argv.slice(1), root);
+-	const tracked = spawnSync("git", ["ls-files"], { cwd: root, encoding: "utf8" });
++	const tracked = gitRunner("git", ["ls-files"], { cwd: root, encoding: "utf8" });
+ 	const trackedFiles = tracked.status === 0 ? tracked.stdout.split("\n").filter(Boolean) : [];
+-	const drift = checkoutDrift(loaded.data, { tracked: trackedFiles, hashOf: (f) => hashFile(resolve(root, f)) });
+-	process.stdout.write(`${formatRuntime(loaded.data, paths, { drift })}\n`);
++	const hashOf = (f) => hashFile(resolve(root, f));
++	const drift = checkoutDrift(loaded.data, { tracked: trackedFiles, hashOf });
++	const mainRelation = typeof loaded.data.tip === "string" && loaded.data.tip
++		? relationToMain(root, loaded.data.tip, { gitRunner })
++		: { kind: "same" };
++	const freshness = formatFreshness(loaded.data, { drift, mainRelation, now });
++	return `\n${freshness ? `${freshness}\n` : ""}${formatRuntime(loaded.data, paths, { hashOf })}\n`;
++}
++
++function printRuntimeBlock(root, argv) {
++	process.stdout.write(runtimeBlock(root, argv));
+ }
+ 
+ if (process.argv[1] && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url))) {
+diff --git a/scripts/product-report.mjs b/scripts/product-report.mjs
+index 4efea1e2..0725b3f1 100644
+--- a/scripts/product-report.mjs
++++ b/scripts/product-report.mjs
+@@ -16,7 +16,7 @@ import { fileURLToPath } from "node:url";
+ import { checkTree, descendants, ledgerReadProblem, parseLedger, readRequirementRows } from "./requirements-tree.mjs";
+ import { WHITESPACE, citesOf } from "./requirements-trace.mjs";
+ import { splitOpenSection } from "../packages/nana-pack/lib/handoff-asks.mjs";
+-import { dataPath, hashFile, loadRuntime } from "../packages/nana-pack/lib/runtime-map.mjs";
++import { dataPath, hashFile, loadRuntime, runtimeEntryChanged } from "../packages/nana-pack/lib/runtime-map.mjs";
+ import { NOT_COUNTED } from "../packages/nana-pack/lib/runtime-map-config.mjs";
+ 
+ const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+@@ -406,8 +406,7 @@ export async function buildReport({ root = REPO_ROOT, gitRunner = (args, options
+     if (!runtimeData) return null;
+     const entry = runtimeData.tests?.[file];
+     if (!entry) return null;
+-    const covered = [file, ...(Array.isArray(entry.ran) ? entry.ran : [])];
+-    const changed = covered.some((candidate) => hashOf(candidate) !== runtimeData.hashes?.[candidate]);
++    const changed = runtimeEntryChanged(runtimeData, file, { hashOf });
+     return { label: entry.label, changed };
+   }
+   const files = new Map();
+diff --git a/scripts/runtime-measure.mjs b/scripts/runtime-measure.mjs
+index b25bc1c5..e8f67cd9 100644
+--- a/scripts/runtime-measure.mjs
++++ b/scripts/runtime-measure.mjs
+@@ -179,7 +179,7 @@ export function buildRuntimeData({ root, coverageDir, tip, measuredAt, dirty })
+ 	if (tip !== undefined) data.tip = tip;
+ 	if (measuredAt !== undefined) data.measuredAt = measuredAt;
+ 	if (dirty !== undefined) data.dirty = dirty;
+-	return { ok: true, data };
++	return { ok: true, data, failures: completion.failures };
+ }
+ 
+ /** Atomically write one already-built runtime data object through the shared data path. */
+diff --git a/scripts/test-locked.mjs b/scripts/test-locked.mjs
+index 3952d653..90dd834f 100644
+--- a/scripts/test-locked.mjs
++++ b/scripts/test-locked.mjs
+@@ -226,7 +226,8 @@ export async function runLocked({
+ 		if (coverageCode !== 0 && built.ok && COVERAGE_FAILURE_POLICY === "rerun-failed") {
+ 			const failed = Object.entries(built.data.tests).filter(([, value]) => value.label === "FAIL").map(([file]) => file).sort();
+ 			cleanupCoverage();
+-			if (!failed.length) return coverageCode;
++			if (writeProblem) note(writeProblem);
++			if (!failed.length || built.failures !== failed.length) return coverageCode;
+ 			for (const file of failed) note(`rerunning without coverage: ${file}`);
+ 			return await runCommand(failed, plainEnv, cwd);
+ 		}
+diff --git a/scripts/test.mjs b/scripts/test.mjs
+index 7e6172d9..3fc90e7d 100644
+--- a/scripts/test.mjs
++++ b/scripts/test.mjs
+@@ -563,11 +563,6 @@ if (jobs === 1) {
+ 		if (record.mismatch) selfTestMismatch.push(record.mismatch);
+ 	}
+ }
+-if (coverageDir) {
+-	fs.mkdirSync(coverageDir, { recursive: true });
+-	fs.writeFileSync(path.join(coverageDir, COMPLETION_FILE), JSON.stringify({ files: files.length }));
+-}
+-
+ const afterSnapshot = trackedSnapshot();
+ if (beforeSnapshot !== null && afterSnapshot !== null) {
+ 	const names = new Set([...beforeSnapshot.keys(), ...afterSnapshot.keys()]);
+@@ -577,6 +572,10 @@ if (beforeSnapshot !== null && afterSnapshot !== null) {
+ 		tally.FAIL++;
+ 	}
+ }
++if (coverageDir) {
++	fs.mkdirSync(coverageDir, { recursive: true });
++	fs.writeFileSync(path.join(coverageDir, COMPLETION_FILE), JSON.stringify({ files: files.length, failures: tally.FAIL }));
++}
+ console.log(
+ 	`\n${files.length} files: ${tally.PASS} PASS, ${tally.FAIL} FAIL, ${tally.SKIP} SKIP, ${warns.length} WARN · checks: ${checks.pass} pass, ${checks.fail} fail, ${checks.skip} skip · ${((Date.now() - started) / 1000).toFixed(1)}s`,
+ );

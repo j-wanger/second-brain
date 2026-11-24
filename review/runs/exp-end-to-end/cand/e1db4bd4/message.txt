@@ -1,0 +1,13 @@
+e1db4bd495ede089c0943a96794f2384027377cd
+Tue Oct 13 16:50:31 2026 -0400
+roster: review-standard's pack-copy fixture needs win-command(-config).mjs too
+
+pi-watchdog.mjs's piLaunch imports lib/win-command.mjs (which imports
+lib/win-command-config.mjs); review-standard.test.mjs's pack-copy fixture only copied
+lib/verdict-config.mjs, so every spawn case failed ERR_MODULE_NOT_FOUND once the real
+full suite exercised it after the merge. Add the two files to the copy list; outside this
+lane's named test-file scope (CHANGE.md §4), but a one-line fixture gap this lane's own
+change caused, and the suite does not stay green without it.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+

@@ -1,0 +1,41 @@
+fa1cf89a8c60ce07e2831cb096160bb4fa6daa88
+Sun Oct 4 17:46:03 2026 -0400
+EARS form batch A3: astra r1 fixes (split 3 merges, restore lock-dir guarantee, 6 PARTIAL fixes)
+
+Astra r1 BLOCK 5/10 (14 PINS/6 PARTIAL, all three merges rejected by executed
+counterexample, one guarantee lost in the split, two sibling-cite explanations
+wrong). Key line: "a recorded red mutation proves sensitivity to that mutation;
+it does not establish coverage of every condition or outcome in the row."
+Every implemented clause in this batch was re-checked against that rule.
+
+- Split R-711, R-718, R-727 (astra's own counterexamples leave one promise
+  green while the other reds): R-711 -> R-711 + R-850; R-718 -> R-718 + R-839
+  (R-839 now also cites the aggregate verdict-count check that actually pins
+  "records nothing"); R-727 -> R-727 + R-854 + R-851.
+- Restored the directory-lock-path refusal guarantee R-723's split had
+  dropped: new R-852 ("at once, with a message, no stack, before the review
+  runs"); R-844 reworded to drop the unproven "at once" for symlink/unwritable
+  directory, which no citation times.
+- R-833, R-846 downgraded to untested (citations prove acceptance/a sibling,
+  not the literal clause); R-843 split off R-853 (the incomplete-record case,
+  without the unproven file:line-naming guarantee); R-910 gains a second,
+  dual-tagged citation and mutation; R-912 narrowed to timeout only, with new
+  R-915 (Ctrl-C/SIGTERM, untested -- no test sends a signal to the runner).
+- Standalone-sentence rewording: R-842, R-845, R-846, R-847, R-849, R-911,
+  R-912, R-913, R-914.
+- Corrected two mutation explanations per astra's NOTE (R-831, R-911) to
+  mutations that genuinely isolate rather than coincidentally double-break.
+- Committed isolated-reproduction scripts (R-723, R-837, R-721, plus R-718)
+  used where mutating the real file would crash or destructively break
+  dozens of unrelated checks; R-723's carries no added timeout, correcting
+  this worker's earlier wrong claim that the call hangs forever.
+
+24 origins (unchanged), 30 new rows (up from 23), 46 implemented / 7 untested
+/ 1 planned (up from 42/4/1), 54 mutation records (up from 48), zero merges.
+Off form unchanged at 124 -> 100. Verifier ALL CHECKS GREEN against main,
+idempotent. refusal-test, the rail, and map:check all pass. Full suite passes
+but for the worktree's pre-existing environmental readme-check gap.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_017csAddct6odxmmjefavpCV
+

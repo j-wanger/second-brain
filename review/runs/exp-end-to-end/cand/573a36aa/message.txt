@@ -1,0 +1,21 @@
+573a36aa2f804185ebf0bb1cee58fd81a380d508
+Sat Oct 17 18:30:39 2026 -0400
+win-project-files: build 6 — re-check identity and bytes before every rename retry
+
+sol r1 MUST: renameWithRetry retried a bare fs.renameSync after EPERM/EBUSY with no recheck, so
+an editor that saved AGENTS.md and closed it in the window between attempts had that save
+clobbered by the next retry. Added a `rename` seam (default fs.renameSync, the way writeTemp
+already is) and a `recheck` callback that runs before every retry attempt, not the first — the
+same 64-bit identity and byte check the close-time re-check already does, read by path since fd
+is already closed by then. Either changing throws the same "changed before replacement" error
+the existing identity-refusal path already handles: temp file removed, AGENTS.md left as the
+owner left it, reported skipped.
+
+Test extends R-986's owner-swap-refusal check (not a new must-meet test): the injected rename
+throws EPERM once, writing the owner's new content first, then calls the real rename. Confirmed
+red before the fix — status=created, detail="refreshed marker-owned region", target holding the
+refreshed canonical section instead of the owner's save. 28/28 after the fix (was 27).
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_017csAddct6odxmmjefavpCV
+

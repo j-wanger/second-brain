@@ -1,0 +1,13 @@
+8d7efe411348eada767c16616a11a4af498a836c
+Fri Oct 16 19:50:04 2026 -0400
+regroup: item 1 fix — read a from entry's old feature id locally, never from the lift
+
+Acceptance's lift-diff guard (§3.2, §3.6: "Nothing else in the lift changes")
+caught build 6's earlier export: scripts/requirements-lift.mjs may differ
+from the plan's frozen base only inside detectMoves and the plan loop's
+print, so exporting oldFeatIdOf from it was out of scope even though the
+function's body was untouched. The regroup checker now reads a from entry's
+old FEAT- id with its own local pattern instead, independent of the lift.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+

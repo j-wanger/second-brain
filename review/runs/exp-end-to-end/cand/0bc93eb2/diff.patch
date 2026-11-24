@@ -1,0 +1,479 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index d9f81e94..8af4f97c 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -858,9 +858,10 @@ declared `exempt` with their reasons. Generated and checked by `npm run map` /
+ 
+ | ID | Requirement | Status | Evidence |
+ |---|---|---|---|
+-| R-377 | WHEN readlinkSync fails on a path lstat has already confirmed is a symlink, sharedLinkState shall return "absent" instead of throwing. | implemented | `packages/nana-setup/tests/shared-link-state.test.mjs::a readlink failure on a confirmed symlink reads 'absent', not a throw` |
++| R-377 | WHEN readlinkSync fails on a path lstat has already confirmed is a symlink, sharedLinkState shall return "absent" instead of throwing. | implemented | `packages/nana-setup/tests/shared-link-state.test.mjs::deterministic unit check (injected seam): a readlink failure on a confirmed symlink reads 'absent', not a throw`, `packages/nana-setup/tests/shared-link-state.test.mjs::TRUE reproduction (no seam, real fs): the link vanishing between lstat and readlink does not throw`, `packages/nana-setup/tests/shared-link-state.test.mjs::... and the real production call (no injected argument) returns 'absent'` |
+ | R-378 | WHILE an explicit --home override is in force, isRealHome shall be false even when that override resolves to the same path as the real home directory. | implemented | `packages/nana-setup/tests/paths.test.mjs::--home set to the home directory's OWN path still forces isRealHome false` |
+-| R-379 | WHERE target is a symlink (live or dangling), writeIfChanged shall leave it untouched and report it SKIPPED instead of reading or writing through it. | implemented | `packages/nana-setup/tests/fsops.test.mjs::a live symlink in the way is reported SKIPPED, not written`, `packages/nana-setup/tests/fsops.test.mjs::the symlink's target is byte-identical — nothing was written through it`, `packages/nana-setup/tests/fsops.test.mjs::a dangling symlink is reported SKIPPED, not written`, `packages/nana-setup/tests/fsops.test.mjs::the dangling link's target was NOT created` |
++| R-379 | WHEN target is a symlink (live or dangling), writeIfChanged shall leave it untouched and report it SKIPPED, making no read whose target is that symlink or its destination and no write through it. | implemented | `packages/nana-setup/tests/fsops.test.mjs::a live symlink in the way is reported SKIPPED, not written`, `packages/nana-setup/tests/fsops.test.mjs::the symlink's target is byte-identical — nothing was written through it`, `packages/nana-setup/tests/fsops.test.mjs::no read targets the live symlink or its destination`, `packages/nana-setup/tests/fsops.test.mjs::the live symlink's destination path is unchanged`, `packages/nana-setup/tests/fsops.test.mjs::a dangling symlink is reported SKIPPED, not written`, `packages/nana-setup/tests/fsops.test.mjs::the dangling link's target was NOT created`, `packages/nana-setup/tests/fsops.test.mjs::no read targets the dangling symlink or its (missing) destination`, `packages/nana-setup/tests/fsops.test.mjs::the dangling symlink's destination path is unchanged` |
++| R-380 | WHEN writeIfChanged reports the desk plist write SKIPPED, stepDesk shall report desk launchctl SKIPPED and make no launchctl call. | implemented | `packages/nana-setup/tests/desk-service.test.mjs::live symlink: desk launchctl is SKIPPED too, not reloaded/bootstrapped`, `packages/nana-setup/tests/desk-service.test.mjs::live symlink: ZERO launchctl calls were made`, `packages/nana-setup/tests/desk-service.test.mjs::dangling symlink: desk launchctl is SKIPPED too`, `packages/nana-setup/tests/desk-service.test.mjs::dangling symlink: ZERO launchctl calls were made` |
+ 
+ ## Open questions
+ 
+diff --git a/docs/code-map.md b/docs/code-map.md
+index 59f0092b..0c152194 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -1536,10 +1536,10 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ 
+ ### `packages/nana-setup/tests/desk-service.test.mjs`
+ 
+-- **purpose** — Pins that the desk launchd service is opt-in, rendered from the template with REAL resolved values, and never bootstrapped from a test
+-- **inputs** — lib/steps.mjs renderPlist, the plist template, bin/nana-setup.mjs, and a throwaway --home
++- **purpose** — Pins that the desk launchd service is opt-in, rendered from the template with REAL resolved values, never bootstrapped from a test, and that a skipped plist write (a symlink in the way) makes zero launchctl calls
++- **inputs** — lib/steps.mjs renderPlist/stepDesk, the plist template, bin/nana-setup.mjs, a throwaway --home, and (for the caller-level section) a stubbed `launchctl` script placed first on PATH
+ - **outputs** — PASS/FAIL lines per check on stdout, and exit 1 when any check fails
+-- **effects** — disk (throwaway home layouts and rendered plists), process (spawns the installer CLI; launchctl is never called)
++- **effects** — disk (throwaway home layouts, rendered plists and a stub launchctl script), process (spawns the installer CLI, and — only via the PATH-stubbed fake — `launchctl`; the REAL launchctl is never called)
+ - **errors** — a failed check prints FAIL with the observed value and the run exits 1; an unexpected throw propagates and fails the run
+ - **callers** — —
+ - **callees** — —
+@@ -1556,10 +1556,10 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ 
+ ### `packages/nana-setup/tests/fsops.test.mjs`
+ 
+-- **purpose** — Pins writeIfChanged's non-destructive contract: a symlink (live or dangling) in the way is left untouched and reported SKIPPED, never read or written through
+-- **inputs** — lib/fsops.mjs writeIfChanged, and throwaway scratch directories with real symlinks
++- **purpose** — Pins writeIfChanged's non-destructive contract: a symlink (live or dangling) in the way is left untouched and reported SKIPPED, with no read targeting the link or its destination and no write through it
++- **inputs** — lib/fsops.mjs writeIfChanged, throwaway scratch directories with real symlinks, and (for the no-read instrumentation) a global spy on fs.readFileSync installed via require('fs') + syncBuiltinESMExports()
+ - **outputs** — PASS/FAIL lines per check on stdout, and exit 1 when any check fails
+-- **effects** — disk (a throwaway scratch dir, files and symlinks, removed on exit)
++- **effects** — disk (a throwaway scratch dir, files and symlinks, removed on exit); process-global (readFileSync is monkeypatched and restored within a single synchronous call, via node:module's syncBuiltinESMExports)
+ - **errors** — a failed check prints FAIL with the observed value and the run exits 1; an unexpected throw propagates and fails the run
+ - **callers** — —
+ - **callees** — —
+@@ -1646,10 +1646,10 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ 
+ ### `packages/nana-setup/tests/shared-link-state.test.mjs`
+ 
+-- **purpose** — Pins sharedLinkState's no-error contract: a readlink failure on a confirmed symlink reads as "absent", never throws
+-- **inputs** — lib/project-key.mjs sharedLinkState, a throwaway home, and an injected readlinkSync failure (the test seam sharedLinkState's 4th arg adds for exactly this)
++- **purpose** — Pins sharedLinkState's no-error contract: a readlink failure on a confirmed symlink reads as "absent", never throws — proven both as a deterministic unit check and as a true base reproduction of the original race
++- **inputs** — lib/project-key.mjs sharedLinkState, a throwaway home, an injected readlinkSync failure (the seam sharedLinkState's 4th arg adds), and — for the true reproduction — a global spy on fs.lstatSync installed via require('fs') + syncBuiltinESMExports()
+ - **outputs** — PASS/FAIL lines per check on stdout, and exit 1 when any check fails
+-- **effects** — disk (a throwaway home, a real project memory dir and a real symlink, removed on exit)
++- **effects** — disk (a throwaway home, real project memory dirs and real symlinks, removed on exit); process-global (lstatSync is monkeypatched and restored within a single synchronous call, via node:module's syncBuiltinESMExports)
+ - **errors** — a failed check prints FAIL with the observed value and the run exits 1; an unexpected throw propagates and fails the run
+ - **callers** — —
+ - **callees** — —
+diff --git a/packages/nana-setup/lib/steps.mjs b/packages/nana-setup/lib/steps.mjs
+index 7b640044..c207c115 100644
+--- a/packages/nana-setup/lib/steps.mjs
++++ b/packages/nana-setup/lib/steps.mjs
+@@ -570,6 +570,13 @@ export function stepDesk(layout, o) {
+ 	const w = writeIfChanged(layout.plistPath, contents, o);
+ 	const out = [{ label: "desk plist", ...w }];
+ 	if (o.dryRun) return out;
++	if (w.status === SKIPPED) {
++		// writeIfChanged refused a symlink or directory in the way (fsops.mjs R-379): there is
++		// no plist of ours to read, so no launchctl call can be trusted to target the right
++		// thing — print/bootout/bootstrap never run, and nothing already loaded is touched.
++		out.push({ label: "desk launchctl", status: SKIPPED, detail: "not touched (desk plist write was skipped)" });
++		return out;
++	}
+ 	if (!layout.isRealHome) {
+ 		out.push({ label: "desk launchctl", status: SKIPPED, detail: "not loaded (--home override in play)" });
+ 		return out;
+diff --git a/packages/nana-setup/tests/desk-service.test.mjs b/packages/nana-setup/tests/desk-service.test.mjs
+index 053c4c3a..5c4f18a3 100644
+--- a/packages/nana-setup/tests/desk-service.test.mjs
++++ b/packages/nana-setup/tests/desk-service.test.mjs
+@@ -1,14 +1,19 @@
+ /**
+  * @module packages/nana-setup/tests/desk-service.test.mjs
+- * @purpose Pins that the desk launchd service is opt-in, rendered from the template with REAL resolved values, and never bootstrapped from a test
+- * @inputs lib/steps.mjs renderPlist, the plist template, bin/nana-setup.mjs, and a throwaway --home
++ * @purpose Pins that the desk launchd service is opt-in, rendered from the template with REAL resolved values, never bootstrapped from a test, and that a skipped plist write (a symlink in the way) makes zero launchctl calls
++ * @inputs lib/steps.mjs renderPlist/stepDesk, the plist template, bin/nana-setup.mjs, a throwaway --home, and (for the caller-level section) a stubbed `launchctl` script placed first on PATH
+  * @outputs PASS/FAIL lines per check on stdout, and exit 1 when any check fails
+- * @effects disk (throwaway home layouts and rendered plists), process (spawns the installer CLI; launchctl is never called)
++ * @effects disk (throwaway home layouts, rendered plists and a stub launchctl script), process (spawns the installer CLI, and — only via the PATH-stubbed fake — `launchctl`; the REAL launchctl is never called)
+  * @errors a failed check prints FAIL with the observed value and the run exits 1; an unexpected throw propagates and fails the run
+  */
+ // Gate: the desk launchd service is opt-in, rendered from the template with REAL resolved
+ // values, and never loaded from a test. launchctl is only ever called when the install targets
+ // the real home — every run here uses --home, so the service is written and not bootstrapped.
++//
++// The second section below calls stepDesk() directly with a hand-built layout (isRealHome:
++// true) and a FAKE `launchctl` placed first on PATH for the duration of the call, restored
++// immediately after — this is the only way to exercise the isRealHome branch (where launchctl
++// IS called) without ever touching the real machine's real launchctl.
+ import { spawnSync } from "node:child_process";
+ import * as fs from "node:fs";
+ import * as os from "node:os";
+@@ -17,7 +22,8 @@ import * as path from "node:path";
+ const pkg = path.resolve(new URL("..", import.meta.url).pathname);
+ const cli = path.join(pkg, "bin", "nana-setup.mjs");
+ const repo = path.resolve(pkg, "..", "..");
+-const { renderPlist } = await import(new URL("../lib/steps.mjs", import.meta.url).href);
++const { renderPlist, stepDesk, DESK_SERVER } = await import(new URL("../lib/steps.mjs", import.meta.url).href);
++const { SKIPPED, UPDATED, CREATED } = await import(new URL("../lib/fsops.mjs", import.meta.url).href);
+ 
+ let fails = 0;
+ const check = (n, ok, extra) => {
+@@ -95,5 +101,98 @@ check("--desk is idempotent", again.stdout.includes("nothing to do"));
+ check("doctor sees the service", run(["doctor", "--home", home]).stdout.includes(plist));
+ check("doctor still exits 0", run(["doctor", "--home", home]).status === 0);
+ 
++/* --- caller-level: a SKIPPED plist write must make zero launchctl calls (MUST 1, astra r1) --- */
++{
++	// A fake launchctl that logs every invocation and reports success for everything, so if
++	// stepDesk DID call it we would see the call land in the log, not infer silence from a crash.
++	const stubDir = fs.mkdtempSync(path.join(os.tmpdir(), "nana-fake-launchctl-"));
++	tmps.push(stubDir);
++	const callLog = path.join(stubDir, "calls.log");
++	fs.writeFileSync(callLog, "");
++	const stubPath = path.join(stubDir, "launchctl");
++	fs.writeFileSync(stubPath, '#!/bin/bash\necho "$@" >> "' + callLog + '"\nexit 0\n');
++	fs.chmodSync(stubPath, 0o755);
++
++	const calls = () =>
++		fs
++			.readFileSync(callLog, "utf8")
++			.split("\n")
++			.filter(Boolean);
++	const withStubFirst = (fn) => {
++		const savedPath = process.env.PATH;
++		process.env.PATH = `${stubDir}:${savedPath}`;
++		try {
++			return fn();
++		} finally {
++			process.env.PATH = savedPath;
++		}
++	};
++
++	const baseLayout = (dir) => ({
++		base: dir,
++		piHome: path.join(dir, ".pi", "agent"),
++		deskLog: path.join(dir, ".pi", "agent", "desk.log"),
++		plistPath: path.join(dir, "Library", "LaunchAgents", "com.nana.pi-desk.plist"),
++		isRealHome: true, // forces the branch where launchctl WOULD be called — exactly what MUST 1 is about
++	});
++
++	/* a LIVE symlinked plist pointing outside the install's own tree */
++	{
++		const dir = fs.mkdtempSync(path.join(os.tmpdir(), "nana-desk-skip-live-"));
++		tmps.push(dir);
++		const layout = baseLayout(dir);
++		fs.mkdirSync(path.dirname(layout.plistPath), { recursive: true });
++		const victim = path.join(dir, "victim-plist.xml");
++		fs.writeFileSync(victim, "the owner's original plist content\n");
++		fs.symlinkSync(victim, layout.plistPath);
++		fs.writeFileSync(callLog, "");
++
++		const out = withStubFirst(() => stepDesk(layout, {}));
++		// req: R-380
++		check("live symlink: desk plist is SKIPPED", out[0]?.status === SKIPPED, JSON.stringify(out));
++		// req: R-380
++		check("live symlink: desk launchctl is SKIPPED too, not reloaded/bootstrapped", out[1]?.status === SKIPPED, JSON.stringify(out));
++		// req: R-380
++		check("live symlink: ZERO launchctl calls were made", calls().length === 0, calls().join(" | "));
++		check("live symlink: the victim's content is untouched", fs.readFileSync(victim, "utf8") === "the owner's original plist content\n");
++		check("live symlink: the plist path is still a symlink", fs.lstatSync(layout.plistPath).isSymbolicLink());
++	}
++
++	/* a DANGLING symlinked plist */
++	{
++		const dir = fs.mkdtempSync(path.join(os.tmpdir(), "nana-desk-skip-dangling-"));
++		tmps.push(dir);
++		const layout = baseLayout(dir);
++		fs.mkdirSync(path.dirname(layout.plistPath), { recursive: true });
++		const missing = path.join(dir, "nowhere-plist.xml");
++		fs.symlinkSync(missing, layout.plistPath);
++		fs.writeFileSync(callLog, "");
++
++		const out = withStubFirst(() => stepDesk(layout, {}));
++		// req: R-380
++		check("dangling symlink: desk plist is SKIPPED", out[0]?.status === SKIPPED, JSON.stringify(out));
++		// req: R-380
++		check("dangling symlink: desk launchctl is SKIPPED too", out[1]?.status === SKIPPED, JSON.stringify(out));
++		// req: R-380
++		check("dangling symlink: ZERO launchctl calls were made", calls().length === 0, calls().join(" | "));
++		check("dangling symlink: the dangling target was NOT created", !fs.existsSync(missing));
++		check("dangling symlink: the plist path is still a symlink", fs.lstatSync(layout.plistPath).isSymbolicLink());
++	}
++
++	/* regression: a REGULAR plist still proceeds to launchctl as before */
++	{
++		const dir = fs.mkdtempSync(path.join(os.tmpdir(), "nana-desk-skip-regular-"));
++		tmps.push(dir);
++		const layout = baseLayout(dir);
++		fs.mkdirSync(path.dirname(layout.plistPath), { recursive: true });
++		fs.writeFileSync(callLog, "");
++
++		const out = withStubFirst(() => stepDesk(layout, {}));
++		check("regular file: desk plist is CREATED, not SKIPPED", out[0]?.status === CREATED, JSON.stringify(out));
++		check("regular file: desk launchctl proceeded (not SKIPPED)", out[1]?.status !== SKIPPED, JSON.stringify(out));
++		check("regular file: launchctl WAS called (print, then bootstrap)", calls().length >= 2, calls().join(" | "));
++	}
++}
++
+ for (const t of tmps) fs.rmSync(t, { recursive: true, force: true });
+ process.exit(fails);
+diff --git a/packages/nana-setup/tests/fsops.test.mjs b/packages/nana-setup/tests/fsops.test.mjs
+index c3b6f5ca..b0700189 100644
+--- a/packages/nana-setup/tests/fsops.test.mjs
++++ b/packages/nana-setup/tests/fsops.test.mjs
+@@ -1,9 +1,9 @@
+ /**
+  * @module packages/nana-setup/tests/fsops.test.mjs
+- * @purpose Pins writeIfChanged's non-destructive contract: a symlink (live or dangling) in the way is left untouched and reported SKIPPED, never read or written through
+- * @inputs lib/fsops.mjs writeIfChanged, and throwaway scratch directories with real symlinks
++ * @purpose Pins writeIfChanged's non-destructive contract: a symlink (live or dangling) in the way is left untouched and reported SKIPPED, with no read targeting the link or its destination and no write through it
++ * @inputs lib/fsops.mjs writeIfChanged, throwaway scratch directories with real symlinks, and (for the no-read instrumentation) a global spy on fs.readFileSync installed via require('fs') + syncBuiltinESMExports()
+  * @outputs PASS/FAIL lines per check on stdout, and exit 1 when any check fails
+- * @effects disk (a throwaway scratch dir, files and symlinks, removed on exit)
++ * @effects disk (a throwaway scratch dir, files and symlinks, removed on exit); process-global (readFileSync is monkeypatched and restored within a single synchronous call, via node:module's syncBuiltinESMExports)
+  * @errors a failed check prints FAIL with the observed value and the run exits 1; an unexpected throw propagates and fails the run
+  */
+ // Gate: fsops.mjs's own module header says "@errors none typed ... a symlink or directory in
+@@ -11,7 +11,19 @@
+ // and seedFile already hold. writeIfChanged read straight through a symlink with
+ // fs.readFileSync and wrote straight through it with fs.writeFileSync: it could overwrite a
+ // symlink's target, or materialize a dangling link's target, contrary to that contract
+-// (pi-1.0-2026-10-04 review claim).
++// (pi-1.0-2026-10-04 review claim, confirmed by astra r1 MUST 1/3).
++//
++// astra r1 MUST 2: the first cut of this file pinned status and byte-content, but not the
++// "instead of reading ... through it" clause — astra's mutation (a caught fs.readFileSync of
++// `target` inserted before the lstat guard) left all ten checks green despite violating that
++// clause. Node's `import * as fs from "node:fs"` namespace CAN be live-patched from outside the
++// module after all (astra r1 SHOULD, corrected from this file's earlier, wrong claim): mutate
++// the CommonJS `require("fs")` exports object, then call `syncBuiltinESMExports()` from
++// node:module to re-sync the ESM binding every other module (including fsops.mjs) reads through.
++// That lets this test install a real spy on the ACTUAL fs.readFileSync for the duration of one
++// call and assert nothing in the production code path reads the link or its destination.
++import { createRequire } from "node:module";
++import { syncBuiltinESMExports } from "node:module";
+ import * as fs from "node:fs";
+ import * as os from "node:os";
+ import * as path from "node:path";
+@@ -24,6 +36,27 @@ const check = (n, ok, extra) => {
+ 	if (!ok) fails++;
+ };
+ 
++const require = createRequire(import.meta.url);
++const fsCjs = require("fs");
++
++/** Run `fn`, recording every path passed to the REAL fs.readFileSync while it runs. Restores the original immediately after, success or throw. */
++function recordingReads(fn) {
++	const calls = [];
++	const orig = fsCjs.readFileSync;
++	fsCjs.readFileSync = (...args) => {
++		calls.push(args[0]);
++		return orig.apply(fsCjs, args);
++	};
++	syncBuiltinESMExports();
++	try {
++		const value = fn();
++		return { value, calls };
++	} finally {
++		fsCjs.readFileSync = orig;
++		syncBuiltinESMExports();
++	}
++}
++
+ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "nana-fsops-writeifchanged-"));
+ 
+ /* --- a live symlink pointing at a file OUTSIDE the target path: writing must not touch it ---- */
+@@ -33,12 +66,16 @@ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "nana-fsops-writeifchanged-"))
+ 	const link = path.join(tmp, "link.txt");
+ 	fs.symlinkSync(victim, link);
+ 
+-	const r = writeIfChanged(link, "installer-owned content\n");
++	const { value: r, calls } = recordingReads(() => writeIfChanged(link, "installer-owned content\n"));
+ 	// req: R-379
+ 	check("a live symlink in the way is reported SKIPPED, not written", r.status === SKIPPED, JSON.stringify(r));
+ 	// req: R-379
+ 	check("the symlink's target is byte-identical — nothing was written through it", fs.readFileSync(victim, "utf8") === "the owner's original content\n");
+ 	check("the link itself is still a symlink", fs.lstatSync(link).isSymbolicLink());
++	// req: R-379
++	check("no read targets the live symlink or its destination", !calls.some((p) => path.resolve(String(p)) === path.resolve(link) || path.resolve(String(p)) === path.resolve(victim)), JSON.stringify(calls));
++	// req: R-379
++	check("the live symlink's destination path is unchanged", path.resolve(path.dirname(link), fs.readlinkSync(link)) === path.resolve(victim));
+ }
+ 
+ /* --- a DANGLING symlink: writing must not materialize the missing target --------------------- */
+@@ -47,12 +84,16 @@ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "nana-fsops-writeifchanged-"))
+ 	const dangling = path.join(tmp, "dangling.txt");
+ 	fs.symlinkSync(missing, dangling);
+ 
+-	const r = writeIfChanged(dangling, "installer-owned content\n");
++	const { value: r, calls } = recordingReads(() => writeIfChanged(dangling, "installer-owned content\n"));
+ 	// req: R-379
+ 	check("a dangling symlink is reported SKIPPED, not written", r.status === SKIPPED, JSON.stringify(r));
+ 	// req: R-379
+ 	check("the dangling link's target was NOT created", !fs.existsSync(missing));
+ 	check("the link is still dangling (still a symlink)", fs.lstatSync(dangling).isSymbolicLink());
++	// req: R-379
++	check("no read targets the dangling symlink or its (missing) destination", !calls.some((p) => path.resolve(String(p)) === path.resolve(dangling) || path.resolve(String(p)) === path.resolve(missing)), JSON.stringify(calls));
++	// req: R-379
++	check("the dangling symlink's destination path is unchanged", path.resolve(path.dirname(dangling), fs.readlinkSync(dangling)) === path.resolve(missing));
+ }
+ 
+ /* --- the ordinary cases still work (regression) ----------------------------------------------- */
+diff --git a/packages/nana-setup/tests/shared-link-state.test.mjs b/packages/nana-setup/tests/shared-link-state.test.mjs
+index ff3c0272..378946ac 100644
+--- a/packages/nana-setup/tests/shared-link-state.test.mjs
++++ b/packages/nana-setup/tests/shared-link-state.test.mjs
+@@ -1,9 +1,9 @@
+ /**
+  * @module packages/nana-setup/tests/shared-link-state.test.mjs
+- * @purpose Pins sharedLinkState's no-error contract: a readlink failure on a confirmed symlink reads as "absent", never throws
+- * @inputs lib/project-key.mjs sharedLinkState, a throwaway home, and an injected readlinkSync failure (the test seam sharedLinkState's 4th arg adds for exactly this)
++ * @purpose Pins sharedLinkState's no-error contract: a readlink failure on a confirmed symlink reads as "absent", never throws — proven both as a deterministic unit check and as a true base reproduction of the original race
++ * @inputs lib/project-key.mjs sharedLinkState, a throwaway home, an injected readlinkSync failure (the seam sharedLinkState's 4th arg adds), and — for the true reproduction — a global spy on fs.lstatSync installed via require('fs') + syncBuiltinESMExports()
+  * @outputs PASS/FAIL lines per check on stdout, and exit 1 when any check fails
+- * @effects disk (a throwaway home, a real project memory dir and a real symlink, removed on exit)
++ * @effects disk (a throwaway home, real project memory dirs and real symlinks, removed on exit); process-global (lstatSync is monkeypatched and restored within a single synchronous call, via node:module's syncBuiltinESMExports)
+  * @errors a failed check prints FAIL with the observed value and the run exits 1; an unexpected throw propagates and fails the run
+  */
+ // Gate: project-key.mjs's own header says "@errors none — a missing or unreadable link reads
+@@ -11,12 +11,23 @@
+ // pi-1.0-2026-10-04 review) — a symlink that disappears between the two calls, or one that
+ // cannot be read for any other reason, threw past that contract and crashed doctor.
+ //
+-// Node's ESM `import * as fs from "node:fs"` namespace is frozen (verified: neither
+-// reassignment nor Object.defineProperty nor mutating the CJS exports object through
+-// createRequire reaches it), so there is no way to force a readlink failure on the module's
+-// OWN fs binding from outside it. The fix adds a 4th, optional readlinkSync parameter
+-// (defaulting to the real fs.readlinkSync — no production caller passes it) purely as a test
+-// seam, matching nana-standards' "inject resources with side effects at the module boundary".
++// Correction (astra r1 SHOULD, 2026-10-04): an earlier version of this file claimed Node's ESM
++// `import * as fs from "node:fs"` binding is frozen and cannot be reached from outside the
++// module. That is false — mutating the CommonJS `require("fs")` exports object and then calling
++// `syncBuiltinESMExports()` (node:module) re-syncs the ESM binding every consumer, including
++// project-key.mjs, reads through. The section below uses exactly that to reproduce the ORIGINAL
++// bug for real: the real native readlinkSync throwing after a real lstatSync, with no seam and
++// no injected argument — the genuine base-vs-branch difference, not a stand-in for it.
++//
++// The OTHER section (the injected 4th-argument test) is kept as a narrower, fully deterministic
++// unit check of the catch branch itself — astra r1 ruled the seam reasonable to keep, consistent
++// with install.test.mjs's `afterTempWrite` precedent for this package. It is not, on its own, a
++// reproduction against the true base commit (ae15067): that commit's 3-argument function simply
++// ignores a 4th call argument and reads the real, healthy link, so running this test's injected
++// scenario against ae15067 returns "linked", not a throw. The TRUE reproduction below is the one
++// that actually discriminates base from branch.
++import { createRequire } from "node:module";
++import { syncBuiltinESMExports } from "node:module";
+ import * as fs from "node:fs";
+ import * as os from "node:os";
+ import * as path from "node:path";
+@@ -29,33 +40,95 @@ const check = (n, ok, extra) => {
+ 	if (!ok) fails++;
+ };
+ 
++const require = createRequire(import.meta.url);
++const fsCjs = require("fs");
++
++/**
++ * Let the REAL lstatSync run on `targetPath` and capture its genuine result, then delete
++ * `targetPath` before returning it — so the very next readlinkSync on that path hits a real
++ * ENOENT, the same as if another process had removed the link between the two syscalls. No
++ * seam, no injected argument: this patches the actual fs.lstatSync every module (including
++ * project-key.mjs) calls. Restored immediately after, success or throw.
++ */
++function withLinkDeletedRightAfterLstat(targetPath, fn) {
++	const origLstat = fsCjs.lstatSync;
++	let armed = true;
++	fsCjs.lstatSync = (...args) => {
++		const result = origLstat.apply(fsCjs, args);
++		if (armed && args[0] === targetPath) {
++			armed = false;
++			fsCjs.unlinkSync(targetPath);
++		}
++		return result;
++	};
++	syncBuiltinESMExports();
++	try {
++		return fn();
++	} finally {
++		fsCjs.lstatSync = origLstat;
++		syncBuiltinESMExports();
++	}
++}
++
+ const home = fs.mkdtempSync(path.join(os.tmpdir(), "nana-shared-link-state-"));
+ const projectsDir = path.join(home, ".claude", "projects");
+ const sharedMemoryDir = path.join(home, ".claude", "nana-memory", "shared");
+-const projectPath = path.join(home, "some-project");
+-const memDir = projectMemoryDir(projectsDir, projectPath);
+-fs.mkdirSync(memDir, { recursive: true });
+ fs.mkdirSync(sharedMemoryDir, { recursive: true });
+-const link = path.join(memDir, "shared");
+-fs.symlinkSync(sharedMemoryDir, link);
+ 
+-check("baseline: a real, readable, correctly-targeted symlink reads 'linked'", sharedLinkState(projectsDir, projectPath, sharedMemoryDir) === "linked");
++/* --- baseline: a real, readable, correctly-targeted symlink reads 'linked' ------------------- */
++{
++	const projectPath = path.join(home, "some-project");
++	const memDir = projectMemoryDir(projectsDir, projectPath);
++	fs.mkdirSync(memDir, { recursive: true });
++	const link = path.join(memDir, "shared");
++	fs.symlinkSync(sharedMemoryDir, link);
++	check("baseline: a real, readable, correctly-targeted symlink reads 'linked'", sharedLinkState(projectsDir, projectPath, sharedMemoryDir) === "linked");
++}
++
++/* --- deterministic unit check of the catch branch, via the injected seam --------------------- */
++{
++	const projectPath = path.join(home, "seam-project");
++	const memDir = projectMemoryDir(projectsDir, projectPath);
++	fs.mkdirSync(memDir, { recursive: true });
++	fs.symlinkSync(sharedMemoryDir, path.join(memDir, "shared"));
++
++	function readlinkFailureIsAbsent() {
++		try {
++			return (
++				sharedLinkState(projectsDir, projectPath, sharedMemoryDir, {
++					readlinkSync: () => {
++						throw Object.assign(new Error("ENOENT: injected — simulates the link vanishing between lstat and readlink"), { code: "ENOENT" });
++					},
++				}) === "absent"
++			);
++		} catch {
++			return false; // the current (pre-fix) code throws past this point — that is the bug
++		}
++	}
++	// req: R-377
++	check("deterministic unit check (injected seam): a readlink failure on a confirmed symlink reads 'absent', not a throw", readlinkFailureIsAbsent());
++}
++
++/* --- TRUE base reproduction: the real production call, no seam, the link genuinely vanishes -- */
++{
++	const projectPath = path.join(home, "true-repro-project");
++	const memDir = projectMemoryDir(projectsDir, projectPath);
++	fs.mkdirSync(memDir, { recursive: true });
++	const link = path.join(memDir, "shared");
++	fs.symlinkSync(sharedMemoryDir, link);
+ 
+-function readlinkFailureIsAbsent() {
++	let threw = false;
++	let value;
+ 	try {
+-		return (
+-			sharedLinkState(projectsDir, projectPath, sharedMemoryDir, {
+-				readlinkSync: () => {
+-					throw Object.assign(new Error("ENOENT: injected — simulates the link vanishing between lstat and readlink"), { code: "ENOENT" });
+-				},
+-			}) === "absent"
+-		);
++		value = withLinkDeletedRightAfterLstat(link, () => sharedLinkState(projectsDir, projectPath, sharedMemoryDir));
+ 	} catch {
+-		return false; // the current (pre-fix) code throws past this point — that is the bug
++		threw = true;
+ 	}
++	// req: R-377
++	check("TRUE reproduction (no seam, real fs): the link vanishing between lstat and readlink does not throw", !threw);
++	// req: R-377
++	check("... and the real production call (no injected argument) returns 'absent'", value === "absent");
+ }
+-// req: R-377
+-check("a readlink failure on a confirmed symlink reads 'absent', not a throw", readlinkFailureIsAbsent());
+ 
+ fs.rmSync(home, { recursive: true, force: true });
+ process.exit(fails);

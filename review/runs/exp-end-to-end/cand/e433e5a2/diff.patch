@@ -1,0 +1,192 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 75194050..c15b45d7 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -420,6 +420,7 @@ continue in an unreserved R-2xx block (see Extraction notes).*
+ | R-736 | Every skill shall be a single SKILL.md whose frontmatter carries a name matching its directory and a description stating when to use it and what not to use it for. | untested | — |
+ | R-737 | Both copier templates shall render REQUIREMENTS.md carrying the standard Part G rows G-001 to G-022 unrenumbered, with no Jinja surviving into the rendered file. | implemented | `packages/nana-pack/tests/templates-render.test.mjs::${language} ${mode}: Part G ships G-001..G-022 unrenumbered`, `packages/nana-pack/tests/templates-render.test.mjs::${language} ${mode}: no jinja survives into REQUIREMENTS.md`, `packages/nana-pack/tests/templates-render.test.mjs::${language}: copier renders the template` |
+ | R-738 | A rendered project shall ship the requirements-first files, a code map that checks clean with no dependencies installed and reports the module it covers, and a smoke test carrying the trace marker. | implemented | `packages/nana-pack/tests/templates-render.test.mjs::${language}: the requirements-first files all land`, `packages/nana-pack/tests/templates-render.test.mjs::${language}: the code map checks clean with no deps installed`, `packages/nana-pack/tests/templates-render.test.mjs::${language}: the smoke test carries the trace marker`, `packages/nana-pack/tests/templates-render.test.mjs::${language}: the check covers src, scripts and tests` |
++| R-858 | WHEN a project is rendered from either template with default answers, its own lint and format gates shall pass with no edits. | implemented | `packages/nana-pack/tests/templates-render.test.mjs::${language}: a fresh scaffold passes ruff check with no edits`, `packages/nana-pack/tests/templates-render.test.mjs::${language}: a fresh scaffold is ruff-format clean with no edits`, `packages/nana-pack/tests/templates-render.test.mjs::${language}: a fresh scaffold passes biome check with no edits`; added 2026-10-05 (audit fix A); the two ruff cites are python-only and the one biome cite is typescript-only in the source — SKIPs, not fails, when the lint tool is not resolvable on the machine running the suite, the same tier as uvx copier itself |
+ | R-756 | nana-pi's Part G shall carry the shared file's requirement cells verbatim. | implemented | `packages/nana-pack/tests/templates-render.test.mjs::nana-pi Part G mirrors templates/_shared/requirements-general.md` |
+ | R-757 | WHERE this repo's measured count of rows off form is lower than EARS_ALLOWANCE, the repository suite shall fail naming the stale headroom. | implemented | `packages/nana-pack/tests/requirements-trace.test.mjs::seal: EARS_ALLOWANCE equals the measured off-form count (no stale headroom)`; deviation from design-ruling.md §1, kept at landing (Open questions 7) |
+ | R-739 | The requirements skill shall ship in the pack and be installed by nana-setup as ~/.claude/skills/requirements, a symlink to the same directory pi reads. | untested | — |
+diff --git a/packages/nana-pack/tests/templates-render.test.mjs b/packages/nana-pack/tests/templates-render.test.mjs
+index d5e00e79..f8b5e13a 100644
+--- a/packages/nana-pack/tests/templates-render.test.mjs
++++ b/packages/nana-pack/tests/templates-render.test.mjs
+@@ -225,6 +225,34 @@ if (!version) {
+ 				out(r).slice(-400),
+ 			);
+ 
++			// a fresh scaffold's own lint/format gates pass with no edits (R-858): the
++			// rail's own unicode/complexity fixtures are scoped exceptions in each
++			// template's own lint config, not a project-wide loosening. Guarded the same
++			// way uvx copier itself is above: SKIP, not FAIL, when the tool is not
++			// resolvable on this machine (first use may fetch over the network).
++			if (language === "python") {
++				const probe = run("uvx", ["ruff", "--version"], REPO);
++				if (probe.status === 0) {
++					const lint = run("uvx", ["ruff", "check", "."], dest);
++					// req: R-858
++					check(`${language}: a fresh scaffold passes ruff check with no edits`, lint.status === 0, out(lint).slice(-1000));
++					const fmt = run("uvx", ["ruff", "format", "--check", "."], dest);
++					// req: R-858
++					check(`${language}: a fresh scaffold is ruff-format clean with no edits`, fmt.status === 0, out(fmt).slice(-1000));
++				} else {
++					skip(`${language}: a fresh scaffold passes its own lint/format gates`, "uvx ruff is not resolvable on this machine");
++				}
++			} else {
++				const probe = run("pnpm", ["dlx", "@biomejs/biome", "--version"], REPO);
++				if (probe.status === 0) {
++					const lint = run("pnpm", ["dlx", "@biomejs/biome", "check", "."], dest);
++					// req: R-858
++					check(`${language}: a fresh scaffold passes biome check with no edits`, lint.status === 0, out(lint).slice(-1000));
++				} else {
++					skip(`${language}: a fresh scaffold passes its own lint/format gates`, "pnpm dlx @biomejs/biome is not resolvable on this machine");
++				}
++			}
++
+ 			// the README passes its own check on day one, with nothing installed
+ 			const [rcmd, rargs] = spec.readmeCmd;
+ 			const readme = run(rcmd, rargs, dest);
+diff --git a/templates/python/template/pyproject.toml.jinja b/templates/python/template/pyproject.toml.jinja
+index bf993b99..2b477c30 100644
+--- a/templates/python/template/pyproject.toml.jinja
++++ b/templates/python/template/pyproject.toml.jinja
+@@ -41,6 +41,11 @@ max-complexity = 10
+ [tool.ruff.lint.per-file-ignores]
+ "tests/**" = ["S101", "PLR2004", "T201"]
+ "scripts/**" = ["T201"]  # a generator CLI prints
++# The rail's own fixtures/helpers carry deliberate ambiguous-unicode cases (the EARS
++# `shall`-counter's unicode-safety fixtures) and one long table literal; scoped to these
++# two rail files only, not all of tests/**, so real violations elsewhere still fail.
++"tests/conftest.py" = ["RUF001", "RUF003", "E501"]
++"tests/test_requirements_trace.py" = ["RUF001", "RUF003", "E501"]
+ 
+ [tool.mypy]
+ strict = true
+diff --git a/templates/python/template/tests/test_requirements_trace.py.jinja b/templates/python/template/tests/test_requirements_trace.py.jinja
+index 2525e63e..8938c44e 100644
+--- a/templates/python/template/tests/test_requirements_trace.py.jinja
++++ b/templates/python/template/tests/test_requirements_trace.py.jinja
+@@ -117,7 +117,9 @@ def _fixture_shall_count(requirement_text: str) -> int:
+     """One Requirement cell, wrapped in a minimal table and read through the real,
+     public `shall_counts()` -- the actual cell-splitting and row-matching path, not a
+     private helper called directly."""
+-    table = f"| ID | Requirement | Status | Evidence |\n|---|---|---|---|\n| R-999 | {requirement_text} | untested | — |\n"
++    table = (
++        f"| ID | Requirement | Status | Evidence |\n|---|---|---|---|\n| R-999 | {requirement_text} | untested | — |\n"
++    )
+     return shall_counts(table).get("R-999", -1)
+ 
+ 
+diff --git a/templates/typescript/template/biome.json b/templates/typescript/template/biome.json
+index 0e6c10b0..0cfc0de2 100644
+--- a/templates/typescript/template/biome.json
++++ b/templates/typescript/template/biome.json
+@@ -20,5 +20,17 @@
+ 	},
+ 	"formatter": {
+ 		"enabled": true
+-	}
++	},
++	"overrides": [
++		{
++			"includes": ["tests/requirements-trace.ts", "scripts/code-map.mjs"],
++			"linter": {
++				"rules": {
++					"complexity": {
++						"noExcessiveCognitiveComplexity": "off"
++					}
++				}
++			}
++		}
++	]
+ }
+diff --git a/templates/typescript/template/scripts/code-map.mjs b/templates/typescript/template/scripts/code-map.mjs
+index 2c8cb8ce..eecd0acf 100644
+--- a/templates/typescript/template/scripts/code-map.mjs
++++ b/templates/typescript/template/scripts/code-map.mjs
+@@ -764,7 +764,9 @@ export function checkRepo(root) {
+ 	const problems = [...graph.problems];
+ 	const mapFile = join(root, config.mapPath);
+ 	if (!existsSync(mapFile)) {
+-		problems.push(`${config.mapPath} does not exist; run '${config.runner} map'`);
++		problems.push(
++			`${config.mapPath} does not exist; run '${config.runner} map'`,
++		);
+ 	} else {
+ 		const onDisk = readFileSync(mapFile, "utf8");
+ 		const listed = new Set(mapEntries(onDisk));
+diff --git a/templates/typescript/template/tests/code-map.test.ts.jinja b/templates/typescript/template/tests/code-map.test.ts.jinja
+index b7fade2a..2aea6126 100644
+--- a/templates/typescript/template/tests/code-map.test.ts.jinja
++++ b/templates/typescript/template/tests/code-map.test.ts.jinja
+@@ -504,9 +504,9 @@ test("an ignored path is outside the map: not collected, and importing it is all
+ 	expect(run.code).toBe(0);
+ 	// the scratch project carries the real CLI under scripts/, so it is mapped too
+ 	expect(run.stdout).toMatch(/code map: 2 modules/);
+-	expect(mapEntries(readFileSync(join(root, "docs/code-map.md"), "utf8"))).toEqual(
+-		["scripts/code-map.mjs", "src/core/a.ts"],
+-	);
++	expect(
++		mapEntries(readFileSync(join(root, "docs/code-map.md"), "utf8")),
++	).toEqual(["scripts/code-map.mjs", "src/core/a.ts"]);
+ 	expect(() =>
+ 		parseConfig(JSON.stringify({ ...FIXTURE_CONFIG, ignore: [""] })),
+ 	).toThrow(/'ignore' must be an array of paths/);
+diff --git a/templates/typescript/template/tests/requirements-trace.test.ts.jinja b/templates/typescript/template/tests/requirements-trace.test.ts.jinja
+index 341fc0b7..f9f58222 100644
+--- a/templates/typescript/template/tests/requirements-trace.test.ts.jinja
++++ b/templates/typescript/template/tests/requirements-trace.test.ts.jinja
+@@ -418,7 +418,9 @@ describe("this project", () => {
+ 		// above both call sites share.
+ 		const result = check(ROOT, { earsAllowance: PROJECT_EARS_ALLOWANCE });
+ 		printReport(result);
+-		const earsProblems = result.problems.filter((p) => / carries \d+ shall \(one is the form\)$/.test(p));
++		const earsProblems = result.problems.filter((p) =>
++			/ carries \d+ shall \(one is the form\)$/.test(p),
++		);
+ 		expect(earsProblems, result.earsLine).toEqual([]);
+ 	});
+ });
+diff --git a/templates/typescript/template/tests/requirements-trace.ts b/templates/typescript/template/tests/requirements-trace.ts
+index 6c894ba1..5f305b57 100644
+--- a/templates/typescript/template/tests/requirements-trace.ts
++++ b/templates/typescript/template/tests/requirements-trace.ts
+@@ -125,7 +125,12 @@ export const CALL_NAMES = ["test", "it"];
+ /** The test directories scanned, when a project does not say. */
+ export const TEST_ROOTS = ["tests"];
+ /** The filename suffixes a test source carries, in either runtime. */
+-export const TEST_EXTENSIONS = [".test.ts", ".test.tsx", ".test.mjs", ".test.js"];
++export const TEST_EXTENSIONS = [
++	".test.ts",
++	".test.tsx",
++	".test.mjs",
++	".test.js",
++];
+ 
+ /**
+  * The marked call may sit ANYWHERE on the line — `for (const c of CASES) check(...)`,
+@@ -237,7 +242,9 @@ export function earsOffForm(
+ 	counts: Map<string, number>,
+ ): string[] {
+ 	return [...requirements]
+-		.filter(([id, row]) => row.status !== "retired" && (counts.get(id) ?? 0) !== 1)
++		.filter(
++			([id, row]) => row.status !== "retired" && (counts.get(id) ?? 0) !== 1,
++		)
+ 		.map(([id]) => id)
+ 		.sort();
+ }
+@@ -471,7 +478,9 @@ export function check(root: string, options: CheckOptions = {}): CheckResult {
+ 	const problems = traceProblems(requirements, traced);
+ 	if (earsOffFormIds.length > earsAllowance) {
+ 		for (const id of earsOffFormIds) {
+-			problems.push(`${id} carries ${counts.get(id) ?? 0} shall (one is the form)`);
++			problems.push(
++				`${id} carries ${counts.get(id) ?? 0} shall (one is the form)`,
++			);
+ 		}
+ 	}
+ 	const line = summary(requirements, traced);

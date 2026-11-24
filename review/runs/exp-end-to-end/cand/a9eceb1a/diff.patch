@@ -1,0 +1,326 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index 713e2dcd..9619107a 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -1,6 +1,6 @@
+ # nana-pi
+ 
+-The toolkit repo: adoption of pi, the nana pack, desk, knowledge pull, and project templates. Sibling to `~/nana-agent-loop`.
++The toolkit repo: adoption of pi, the nana pack, desk, knowledge search, and project templates. Sibling to `~/nana-agent-loop`.
+ 
+ Support: macOS tested; lanes land without waiting for Windows; Windows runs on main after each land, and a red main blocks further lands; Linux and Windows run in hosted CI, where the Windows suite leg blocks release and the Linux suite leg does not; Linux has no recorded machine install; on Windows the Claude Code hooks run from the checkout and need Claude Code 2.1.139 or later, the pack's PATH commands are shims that need the bin folder on PATH, and the review and builder launchers run through node from the checkout with an npm-installed pi; launchd is macOS-only.
+ 
+@@ -20,8 +20,8 @@ Invariant: only user-scope `objective.enabled: false` turns the objective off; p
+   `nana-objective`, `nana-adoption` and `nana-frontier-summary` — `nana-writing` (the writing checker, on PATH; report-only), and
+   `nana-frontier` (the report-only HANDOFF structure checker), and `nana-curate` (the private owner-reviewed memory queue).
+ - `packages/nana-knowledge/` — a zero-dep FTS5/BM25 index over this machine's markdown
+-  knowledge stores, searched with `nana-knowledge query` and pulled by pi's
+-  `before_agent_start` through the shared `hook` CLI. The Claude Code prompt hook is retired.
++  knowledge stores, searched explicitly with `nana-knowledge query`.
++  Automatic knowledge delivery is retired in both runtimes.
+ - `packages/nana-stage/` — the staged-block layer behind the UI-centric frontend: validates,
+   HMAC-signs and ledgers code-authored blocks a tool returns.
+ - `packages/nana-setup/` — the one-command bootstrap for everything outside pi: the Claude Code
+@@ -68,14 +68,14 @@ See the shared working pattern below for the defaults and the roster command. Lo
+ 
+ The bullets below describe pi sessions; other runtimes receive only the surfaces listed here. At startup, read `HANDOFF.md`, look up affected `REQUIREMENTS.md` rows by ID (grep or the requirements skill), and read the landscape doc only for pi API questions.
+ 
+-| Runtime | Objective | Shared memory | nana-soul / nana-standards | Writing rule / rulings | Knowledge pull | Gate | Verifier pipe | Post-edit | Compaction summary | Notify |
++| Runtime | Objective | Shared memory | nana-soul / nana-standards | Writing rule / rulings | Knowledge search | Gate | Verifier pipe | Post-edit | Compaction summary | Notify |
+ |---|---|---|---|---|---|---|---|---|---|---|
+ | Claude Code seat | SessionStart `nana-objective.mjs` hook supplies the objective and frontier block; `nana-adoption.mjs` hook supplies adoption | `nana-shared-memory.mjs` hook; Claude shared-memory index and auto-memory | Both Claude rules | Shared nana-writing rule; Claude rule `nana-rulings.md` | Search only: `nana-knowledge query` | No nana command gate | PreToolUse Node hook `verifier-pipe.mjs` (matcher `Bash` on macOS and Linux, `Bash\|PowerShell` on Windows) | No nana per-edit checks | Claude-owned summary; no nana HANDOFF producer | No nana notify; SessionStart `nana-roster-notice.mjs` hook shows the roster notice |
+-| pi TUI or desk session | `nana-objective` and `nana-frontier-summary` extensions | No shared auto-memory | Neither rule; requirements-first arrives through AGENTS and the requirements skill | `nana-writing` extension; `nana-rulings` extension | `nana-knowledge` extension (`before_agent_start`) | `nana-gate` extension | `nana-gate` shared predicate for bash and PowerShell | `nana-post-edit` extension; configured checks, if any | `nana-lifecycle` journal; `nana-handoff` extension on compaction | `nana-notify` extension; `nana-roster-notice` extension shows the roster notice as a widget |
+-| pi reviewer/worker child (`NANA_HANDOFF=off`) | `nana-objective` extension; `nana-frontier-summary` adds nothing under `NANA_ROLE` | No shared auto-memory | Neither rule | `nana-writing` extension; `nana-rulings` extension | Disabled by `NANA_ROLE=reviewer` or `NANA_ROLE=worker` | `nana-gate` extension | `nana-gate` shared predicate for bash and PowerShell | `nana-post-edit` extension; configured checks, if any | Disabled by `NANA_HANDOFF=off` | `nana-notify` extension; `nana-roster-notice` extension runs but shows nothing (no UI) |
++| pi TUI or desk session | `nana-objective` and `nana-frontier-summary` extensions | No shared auto-memory | Neither rule; requirements-first arrives through AGENTS and the requirements skill | `nana-writing` extension; `nana-rulings` extension | Search only: `nana-knowledge query` | `nana-gate` extension | `nana-gate` shared predicate for bash and PowerShell | `nana-post-edit` extension; configured checks, if any | `nana-lifecycle` journal; `nana-handoff` extension on compaction | `nana-notify` extension; `nana-roster-notice` extension shows the roster notice as a widget |
++| pi reviewer/worker child (`NANA_HANDOFF=off`) | `nana-objective` extension; `nana-frontier-summary` adds nothing under `NANA_ROLE` | No shared auto-memory | Neither rule | `nana-writing` extension; `nana-rulings` extension | Search only: `nana-knowledge query` | `nana-gate` extension | `nana-gate` shared predicate for bash and PowerShell | `nana-post-edit` extension; configured checks, if any | Disabled by `NANA_HANDOFF=off` | `nana-notify` extension; `nana-roster-notice` extension runs but shows nothing (no UI) |
+ | Codex | Unsupported; no nana runtime contract | Not specified | Not specified | Not specified | Not specified | Not specified | Not specified | Not specified | Not specified | Not specified |
+ 
+-pi deliberately has no user-level `AGENTS.md`; shared auto-memory and nana-soul are Claude-only. Requirements-first practice is shared through project `AGENTS.md` and the requirements skill. The separate nana-knowledge extension serves pi; Claude Code uses explicit `nana-knowledge query` search.
++pi deliberately has no user-level `AGENTS.md`; shared auto-memory and nana-soul are Claude-only. Requirements-first practice is shared through project `AGENTS.md` and the requirements skill. Both pi and Claude Code use explicit `nana-knowledge query` search; neither receives an automatic knowledge pull.
+ 
+ ### pi-session guidance
+ 
+diff --git a/README.md b/README.md
+index 9728eab1..a109c50b 100644
+--- a/README.md
++++ b/README.md
+@@ -1,6 +1,6 @@
+ # nana-pi
+ 
+-Adoption of the [pi coding agent](https://github.com/earendil-works/pi), nana pack, desk, knowledge pull, and project templates.
++Adoption of the [pi coding agent](https://github.com/earendil-works/pi), nana pack, desk, knowledge search, and project templates.
+ 
+ Support: macOS tested; lanes land without waiting for Windows; Windows runs on main after each land, and a red main blocks further lands; Linux and Windows run in hosted CI, where the Windows suite leg blocks release and the Linux suite leg does not; Linux has no recorded machine install; on Windows the Claude Code hooks run from the checkout and need Claude Code 2.1.139 or later, the pack's PATH commands are shims that need the bin folder on PATH, and the review and builder launchers run through node from the checkout with an npm-installed pi; launchd is macOS-only.
+ Sibling repo to `~/nana-agent-loop`.
+@@ -11,8 +11,8 @@ Sibling repo to `~/nana-agent-loop`.
+ - `packages/` — our pi packages, chiefly the nana extension pack: ten extensions (gate,
+   post-edit, lifecycle, notify, handoff, objective, frontier summary, writing, roster notice, rulings), plus scaffold +
+   dev-workflow skills. Installable via
+-  `pi install git:` or a local path — which ships the extensions of `nana-pack` and
+-  `nana-knowledge` (the two the root `package.json` manifests) plus the pack's skills.
++  `pi install git:` or a local path — which ships `nana-pack` extensions and skills.
++  Knowledge search remains an explicit CLI, with no pi extension.
+   `nana-stage`'s extension is NOT in that manifest: the desk loads it per app.
+ - `templates/` — copier project templates behind the `scaffold-py`/`scaffold-ts` skills
+   (greenfield) and `adopt-py`/`adopt-ts` (retrofit onto an existing project — adopt mode
+@@ -30,11 +30,9 @@ existing pack files. Release acceptance runs default-off templates plus opted-in
+ and adoption projects through their native toolchains; the suite exercises this on macOS and
+ Windows too. Configure real inputs before treating a green data test as validation.
+ 
+-- `packages/nana-knowledge/` — knowledge pull: a local BM25 (FTS5) index over the
+-  markdown knowledge stores on this machine, queried from a Claude Code
+-  `UserPromptSubmit` hook and from pi's `before_agent_start` through one shared hook CLI,
+-  then injected as a few pointers at the moment of a live decision. Zero dependencies;
+-  read-only on every source. See
++- `packages/nana-knowledge/` — explicit local BM25 (FTS5) search over this machine's
++  markdown knowledge stores. Use `nana-knowledge query`; automatic delivery is retired
++  in pi and Claude Code. Zero dependencies; read-only on every source. See
+   `packages/nana-knowledge/README.md`.
+ - `packages/nana-setup/` — the one-command bootstrap for everything that is NOT a pi extension:
+   the Claude Code half (hooks, rules, skills, `settings.json` wiring, the two-tier auto-memory), the
+@@ -223,7 +221,7 @@ with Linux paths.
+ ### From git (pack-only use; no clone needed)
+ 
+ ```bash
+-# 1. the nana-pack — all ten extensions, the knowledge pull + every skill (the root package.json
++# 1. the nana-pack — all ten extensions + every skill (the root package.json
+ #    manifests packages/nana-pack, which is what makes the git: install work)
+ pi install git:github.com/j-wanger/nana-pi        # pack-only use; add -l for project-local
+ 
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 2afcf86e..3833379b 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -99,13 +99,10 @@ Made by: R-873 · session start: packages/nana-setup/claude/hooks/nana-objective
+ Made by: R-873 · extension: packages/nana-pack/extensions/nana-frontier-summary.ts, packages/nana-pack/lib/frontier-summary.mjs · built from: A-003, A-046
+ Read by: R-873 · prompt: packages/nana-setup/claude/hooks/nana-objective.mjs
+ Read by: R-873 · prompt: packages/nana-pack/extensions/nana-frontier-summary.ts
+-Made by: R-201 · hook: packages/nana-knowledge/bin/nana-knowledge.ts, packages/nana-knowledge/lib/hook.ts, packages/nana-knowledge/lib/build.ts, packages/nana-knowledge/lib/db.ts · A-004
+-Made by: R-201 · extension: packages/nana-knowledge/extensions/nana-knowledge.ts, packages/nana-knowledge/lib/hook.ts
++Made by: R-201 · build: packages/nana-knowledge/bin/nana-knowledge.ts, packages/nana-knowledge/lib/build.ts, packages/nana-knowledge/lib/db.ts · A-004
+ Read by: R-201 · code: packages/nana-knowledge/lib/query.ts, packages/nana-knowledge/lib/hook.ts
+-Made by: R-217 · hook: packages/nana-knowledge/bin/nana-knowledge.ts, packages/nana-knowledge/lib/hook.ts · built from: A-004
+-Made by: R-217 · extension: packages/nana-knowledge/extensions/nana-knowledge.ts · built from: A-004
++Made by: R-217 · manual: explicit legacy CLI invocation only; neither runtime wires a prompt producer · built from: A-004
+ Read by: R-217 · prompt: packages/nana-knowledge/bin/nana-knowledge.ts
+-Read by: R-217 · prompt: packages/nana-knowledge/extensions/nana-knowledge.ts
+ Made by: R-749 · manual: the writing rule tells each report's writer to run nana-writing --report on its text before sending
+ Read by: R-749 · rule: the writing rule tells the writer to fix each finding or say why it stays; no code reads or keeps the summary line
+ Parked: R-749 · since 2026-10-23: the owner parked it for now; the suite checks HANDOFF's live sections through the library, not this summary line, and no run checks a report sent in a session; a lane that runs the check on the seat's reports deletes this line
+@@ -328,6 +325,7 @@ Purpose: Give each launched agent bounded context for its role and record each d
+ Status: active
+ Also applies: R-2560, R-2561, R-2581, R-2646, R-2647, R-2655
+ Artifact: A-089 · context load log · user-home store: <pi agent dir>/nana-context-loads.jsonl · build: packages/nana-pack/lib/context-load-log.mjs
++Read by: A-089 · person: the seat inspects private per-launch context measurements; the completed study consumer is retired
+ 
+ | ID | Requirement | Status | Evidence |
+ |---|---|---|---|
+@@ -384,7 +382,7 @@ Artifact: A-089 · context load log · user-home store: <pi agent dir>/nana-cont
+ Purpose: Discover, index and connect existing knowledge sources so relevant material can be retrieved across projects.
+ Status: active
+ Also applies: R-310
+-Artifact: A-004 · knowledge index · user-home store: ~/.pi/agent/nana-knowledge/index.db · hook: packages/nana-knowledge/lib/build.ts, packages/nana-knowledge/lib/db.ts
++Artifact: A-004 · knowledge index · user-home store: ~/.pi/agent/nana-knowledge/index.db · build: packages/nana-knowledge/lib/build.ts, packages/nana-knowledge/lib/db.ts
+ Artifact: A-052 · knowledge sources config · user-home store: ~/.pi/agent/nana-knowledge/sources.json · hook: packages/nana-knowledge/lib/sources.ts
+ Read by: A-052 · code: packages/nana-knowledge/lib/build.ts
+ Artifact: A-053 · project memory shared links · user-home store: ~/.claude/projects/*/memory/shared · session start: packages/nana-setup/claude/hooks/nana-shared-memory.mjs
+@@ -693,10 +691,10 @@ Artifact: A-097 · replay rows · retired: completed private study; instruments
+ | R-3861 | WHEN a lane lands, nana-land shall start no memory run and print no memory line while the manual memory command remains usable. | implemented | `packages/nana-pack/tests/memory-run.test.mjs::R-3861: land never starts memory and the manual command still runs` |
+ | R-3862 | WHEN setup installs, it shall remove managed session-end memory wiring and links, diagnose old wiring with the install fix and omit the memory-making install-check leg. | implemented | `packages/nana-setup/tests/memory-pause.test.mjs::R-3862: install retires memory dispatch and doctor names the repair` |
+ | R-3863 | The repository shall ship no finished experiment modules or npm commands and retain no live references to their removed paths outside history and retired declarations. | implemented | `packages/nana-pack/tests/experiment-cut.test.mjs::R-3863: finished experiments and their live references are gone` |
+-| R-3864 | The map, README, requirements tree, trace, component audit and deliverables checks shall pass with removed behaviour retired. | planned | M5, docs/plan/memory-cuts.md |
++| R-3864 | The map, README, requirements tree, trace, component audit and deliverables checks shall pass with removed behaviour retired. | implemented | `packages/nana-pack/tests/memory-cut-checks.test.mjs::R-3864: memory retirement leaves structural checks green` |
+ | R-3865 | WHEN uninstall runs directly on a pre-cut install, it shall remove managed session-end memory wiring and preserve foreign hooks. | implemented | `packages/nana-setup/tests/memory-pause.test.mjs::R-3865: uninstall directly retires pre-cut memory hooks and preserves foreign entries` |
+ | R-3866 | The offline install-check turn shall pass without knowledge messages and fail independently for missing gate, writing, rulings or seat-guide evidence. | implemented | `packages/nana-setup/tests/pull-cut-turn.test.mjs::R-3866: real offline turn needs no knowledge and retains four independent judges` |
+-| R-3867 | Both language scaffolds and project adoption shall teach explicit knowledge search without automatic-pull claims and preserve unrelated runtime cells and unmanaged project text. | planned | M8, docs/plan/memory-cuts.md |
++| R-3867 | Both language scaffolds and project adoption shall teach explicit knowledge search without automatic-pull claims and preserve unrelated runtime cells and unmanaged project text. | implemented | `packages/nana-pack/tests/memory-cut-guidance.test.mjs::R-3867: scaffold and adoption guidance changes only explicit knowledge search` |
+ | R-3310 | The meter shall report a warm-up prefix of the first 60 interactions, then consecutive 80-interaction windows and a partial tail, excluding the warm-up prefix and partial tail from pooled Wilson rates with halving exposure. | retired | `packages/nana-pack/tests/outcome-meter.test.mjs::counts interaction windows and pooled outcomes` |
+ | R-3311 | The meter shall count repeats only within the interaction lookback across distinct, nonparallel sessions, skipping seat pointers and unresolved snapshot evidence. | retired | `packages/nana-pack/tests/outcome-meter.test.mjs::repeats need earlier in-scope nonparallel sessions` |
+ | R-3312 | The meter shall count only prompted decisions settled the same way, separating changed decisions and unprompted decisions with prompting consistent with resolved evidence. | retired | `packages/nana-pack/tests/outcome-meter.test.mjs::decisions require prompting and same settlement` |
+@@ -1726,11 +1724,11 @@ Purpose: Recognize equivalent hook commands and package registrations while reta
+ | R-1880 | WHERE the platform is win32, WHEN install finds the four installer-written POSIX shell-form SessionStart hooks under the default Claude hooks folder, it shall replace each in place with this checkout's exec form. | implemented | `packages/nana-setup/tests/win32-hook-repair.test.mjs::win32 install: carried shell-form SessionStart entries become exec form in place` |
+ | R-1881 | WHERE the platform is win32, WHEN an installer-written POSIX shell-form verifier is under `Bash`, install shall leave exactly one exec-form verifier under `WIN_VERIFIER_MATCHER`, reusing an existing installer-shaped verifier there when present. | implemented | `packages/nana-setup/tests/win32-hook-repair.test.mjs::win32 install: a shell-form verifier under Bash ends as one exec-form verifier under WIN_VERIFIER_MATCHER`, `packages/nana-setup/tests/win32-hook-repair.test.mjs::win32 install: a Bash verifier beside a WIN_VERIFIER_MATCHER verifier ends as one` |
+ | R-1882 | WHERE the platform is win32, WHEN install moves an installer-written POSIX shell-form verifier out of a `Bash` group, it shall preserve that group's matcher and every other entry byte-identically and in order. | implemented | `packages/nana-setup/tests/win32-hook-repair.test.mjs::win32 install: the Bash group keeps its matcher and other entries when the verifier moves` |
+-| R-1883 | WHERE the platform is win32, WHEN install runs a second time over a home repaired from POSIX hook settings, it shall report all six settings rows unchanged and change no settings bytes. | implemented | `packages/nana-setup/tests/win32-hook-repair.test.mjs::win32 install: a second install over the repaired home reports all six settings rows unchanged` |
+-| R-1884 | WHERE the platform is win32, WHEN doctor runs after one install over a home carrying the six installer-written POSIX hook settings, it shall mark all six settings rows healthy. | implemented | `packages/nana-setup/tests/win32-hook-repair.test.mjs::win32 doctor: all six settings rows read ✓ after one install over the carried home` |
++| R-1883 | WHERE the platform is win32, WHEN install runs a second time over a home repaired from POSIX hook settings, it shall report all five active settings rows unchanged and change no settings bytes. | implemented | `packages/nana-setup/tests/win32-hook-repair.test.mjs::win32 install: a second install over the repaired home reports all five settings rows unchanged` |
++| R-1884 | WHERE the platform is win32, WHEN doctor runs after one install over a home carrying the six installer-written POSIX hook settings, it shall mark all five active settings rows healthy. | implemented | `packages/nana-setup/tests/win32-hook-repair.test.mjs::win32 doctor: all five settings rows read ✓ after one install over the carried home` |
+ | R-1885 | WHERE the platform is win32, WHEN install finds the first installer's exact unquoted knowledge hook form, it shall replace that entry in place with this checkout's exec form. | retired | seat-pull-off: knowledge hook retired;  `packages/nana-setup/tests/win32-hook-repair.test.mjs::win32 install: the first installer's unquoted knowledge entry becomes exec form in place` |
+ | R-1886 | WHERE the platform is win32, WHEN install moves a POSIX verifier from `Bash`, it shall remove a `Bash` group that move empties and preserve an owner-provided `Bash` group that was already empty. | implemented | `packages/nana-setup/tests/win32-hook-repair.test.mjs::win32 install: preserves an owner-empty Bash group but drops the group its verifier move empties` |
+-| R-1887 | WHERE the platform is win32, WHEN all six exec-form entries are present beside a POSIX verifier under `Bash`, install shall write the move-only repair, leaving one verifier under `WIN_VERIFIER_MATCHER` and none under `Bash`. | implemented | `packages/nana-setup/tests/win32-hook-repair.test.mjs::win32 install: a move-only verifier repair is written` |
++| R-1887 | WHERE the platform is win32, WHEN all five active exec-form entries are present beside a POSIX verifier under `Bash`, install shall write the move-only repair, leaving one verifier under `WIN_VERIFIER_MATCHER` and none under `Bash`. | implemented | `packages/nana-setup/tests/win32-hook-repair.test.mjs::win32 install: a move-only verifier repair is written` |
+ | R-1888 | WHERE the platform is win32, WHEN an owner verifier look-alike with its own timeout is under `WIN_VERIFIER_MATCHER` beside a POSIX verifier under `Bash`, install shall preserve the look-alike byte-identically and append nana's exec-form verifier. | implemented | `packages/nana-setup/tests/win32-hook-repair.test.mjs::win32 install: an owner verifier look-alike stays before nana's moved verifier with its extra key` |
+ | R-1889 | WHERE the platform is win32, WHEN a moved POSIX verifier carries an extra owner key, install shall preserve that key and value on the exec-form verifier. | implemented | `packages/nana-setup/tests/win32-hook-repair.test.mjs::win32 install: an owner verifier look-alike stays before nana's moved verifier with its extra key` |
+ 
+@@ -2141,7 +2139,7 @@ Reads: A-079 · packages/nana-setup/lib/install-check.mjs
+ | R-1055 | WHERE the platform is win32, doctor shall report each of the five hook settings rows as ✓ only when an entry invoking its script, in exec form or shell form, sits under the expected event and matcher, and every entry under that event invoking the script has an absolute script path that resolves inside the checkout. | implemented | `packages/nana-setup/tests/win32-degrade.test.mjs::win32 doctor: settings ${w.label} is ✓`, `packages/nana-setup/tests/win32-degrade.test.mjs::win32 doctor: a stale ${w.label} target reads ✗`, `packages/nana-setup/tests/win32-degrade.test.mjs::win32 doctor: settings ${w.label} reads ✓ after repair`, `packages/nana-setup/tests/win32-degrade.test.mjs::win32 doctor: a correctly-targeted entry under the wrong matcher reads ✗`, `packages/nana-setup/tests/win32-degrade.test.mjs::win32 doctor: a correctly-targeted entry under the wrong event reads ✗`, `packages/nana-setup/tests/win32-degrade.test.mjs::win32 doctor: a target that exists but resolves outside the checkout reads ✗`, `packages/nana-setup/tests/win32-degrade.test.mjs::win32 doctor: a good entry beside a stale duplicate under the same event reads ✗` |
+ | R-2410 | WHERE the platform is win32, IF a ✗ settings row holds an entry that install leaves as written and whose script is missing or outside this checkout, THEN doctor's ✗ line shall lead with removal and install advice, print paths with forward slashes, and give the exact command install writes for that hook. | implemented | `packages/nana-setup/tests/win32-hook-repair.test.mjs::win32 doctor: after install, a ✗ settings row names each dead entry install leaves and its hand repair` |
+ | R-2411 | WHERE the platform is win32, IF a ✗ settings row holds both a dead entry install repairs and one it leaves as written, THEN doctor's ✗ line shall name the entry left as written with removal and install advice while leaving the repaired entry out. | implemented | `packages/nana-setup/tests/win32-hook-repair.test.mjs::win32 doctor: a ✗ settings row names an entry install leaves but never one install repairs` |
+-| R-2412 | WHERE the platform is win32, doctor shall name a dead entry with removal and install advice for an accepted settings shape while printing all six rows as ✗ without that advice or an inspection crash when the same entry occurs in a shape install refuses or one nested 3,000 levels deep. | implemented | `packages/nana-setup/tests/win32-hook-repair.test.mjs::win32 doctor: only an accepted settings shape gets dead-entry advice without inspection crashes` |
++| R-2412 | WHERE the platform is win32, doctor shall name a dead entry with removal and install advice for an accepted settings shape while printing all five active rows as ✗ without that advice or an inspection crash when the same entry occurs in a shape install refuses or one nested 3,000 levels deep. | implemented | `packages/nana-setup/tests/win32-hook-repair.test.mjs::win32 doctor: only an accepted settings shape gets dead-entry advice without inspection crashes` |
+ | R-1057 | WHERE the platform is win32, doctor shall run the R-344 Node floor check on the `node` found on PATH instead of reporting it skipped. | implemented | `packages/nana-setup/tests/win32-degrade.test.mjs::win32 doctor: node for the objective hook runs (not skipped)` |
+ | R-1060 | WHERE the platform is win32, doctor shall print a note row stating that the Claude Code hooks need Claude Code `CLAUDE_CODE_EXEC_FLOOR` (2.1.139) or later, without running `claude`. | implemented | `packages/nana-setup/tests/win32-degrade.test.mjs::win32 doctor: a note names the Claude Code exec-form floor`, `packages/nana-setup/tests/win32-degrade.test.mjs::CLAUDE_CODE_EXEC_FLOOR is 2.1.139`, `packages/nana-setup/tests/settings-merge.test.mjs::CLAUDE_CODE_EXEC_FLOOR is 2.1.139`, `packages/nana-setup/tests/win32-degrade.test.mjs::win32 doctor never invokes a recording claude stub on PATH (forced win32)`, `packages/nana-setup/tests/win32-degrade.test.mjs::doctor never invokes a recording claude stub on PATH (host platform)` |
+ | R-393 | Doctor shall report each absolute knowledge-hook script target as unhealthy when it is missing or resolves outside the repository root. | retired | seat-pull-off: replaced by retired-hook diagnosis;  `packages/nana-setup/tests/doctor-detail.test.mjs::doctor rejects missing and out-of-repo absolute knowledge-hook targets` |
+@@ -3199,7 +3197,7 @@ Artifact: A-036 · requirements skill · tracked: packages/nana-pack/skills/requ
+ | R-870 | The root package map shall not describe nana-pack as producing receipts. | implemented | `packages/nana-pack/tests/code-map.test.mjs::AGENTS package map omits receipt production` |
+ | R-655 | The README checker configuration shall declare each install-produced path it checks as external with its reason. | implemented | `packages/nana-pack/tests/readme-check.test.mjs::install-produced README paths are declared external with reasons` |
+ | R-656 | The README checker CLI shall reject unknown or multiple mode arguments with usage and exit status 2. | implemented | `packages/nana-pack/tests/readme-check.test.mjs::CLI rejects unknown and multiple modes with usage` |
+-| R-658 | The front-door descriptions shall identify both knowledge-pull runtimes and all eight extension functions. | implemented | `packages/nana-pack/tests/readme-check.test.mjs::front-door descriptions name both runtimes and all eight extensions` |
++| R-658 | The front-door descriptions shall identify explicit knowledge search in both runtimes and all eight extension functions. | implemented | `packages/nana-pack/tests/readme-check.test.mjs::front-door descriptions name both runtimes and all eight extensions` |
+ | R-598 | Each path a pack skill or the shared working section names shall resolve, from the target root or the skill's own directory, in its declared render targets, with shared-section claims also checked in this checkout. | implemented | `packages/nana-pack/tests/skill-claims.test.mjs::every checkout-target surface has no checkout path problems`, `packages/nana-pack/tests/skill-claims.test.mjs::checkout shared-section claim paths resolve`, `packages/nana-pack/tests/templates-render.test.mjs::python scaffold: all declared skill paths resolve independently`, `packages/nana-pack/tests/templates-render.test.mjs::typescript scaffold: all declared skill paths resolve independently`, `packages/nana-pack/tests/templates-render.test.mjs::python adopt: all declared skill paths resolve independently`, `packages/nana-pack/tests/templates-render.test.mjs::typescript adopt: all declared skill paths resolve independently`, `packages/nana-pack/tests/skill-claims.test.mjs::a checkout copy cannot mask a removed path in its declared target` |
+ | R-599 | Each package-script command a pack skill or the shared working section names shall name a script of a declared target and be spelled with its runner, with no literal `--` after a pnpm script. | implemented | `packages/nana-pack/tests/skill-claims.test.mjs::checkout skill package-script claims resolve for every declared checkout surface`, `packages/nana-pack/tests/skill-claims.test.mjs::checkout script spelling rules inspect all skill and shared surfaces`, `packages/nana-pack/tests/templates-render.test.mjs::python scaffold: all declared package-script commands resolve independently`, `packages/nana-pack/tests/templates-render.test.mjs::typescript scaffold: all declared package-script commands resolve independently`, `packages/nana-pack/tests/templates-render.test.mjs::python adopt: all declared package-script commands resolve independently`, `packages/nana-pack/tests/templates-render.test.mjs::typescript adopt: all declared package-script commands resolve independently`, `packages/nana-pack/tests/templates-render.test.mjs::scaffold-ts: an unknown package script is rejected` |
+ | R-629 | Each flag shown with a script path and each flag or first subcommand shown with a declared nana command shall appear in that script's or command's source. | implemented | `packages/nana-pack/tests/skill-claims.test.mjs::checkout skill claim flags and subcommands exist in source for every declared checkout surface`, `packages/nana-pack/tests/templates-render.test.mjs::python scaffold: all declared flags and subcommands resolve independently`, `packages/nana-pack/tests/templates-render.test.mjs::typescript scaffold: all declared flags and subcommands resolve independently`, `packages/nana-pack/tests/templates-render.test.mjs::python adopt: all declared flags and subcommands resolve independently`, `packages/nana-pack/tests/templates-render.test.mjs::typescript adopt: all declared flags and subcommands resolve independently`, `packages/nana-pack/tests/skill-claims.test.mjs::a missing nana-command flag is rejected` |
+diff --git a/docs/code-map.md b/docs/code-map.md
+index a0176d03..396dc941 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -10,7 +10,7 @@ contract header at the top of each module; `npm run map:check` fails when this f
+ and the code disagree (G-009, G-010). `npm run map:impact <file...>` prints a
+ change's transitive callers and callees (G-011).
+ 
+-Covers `scripts`, `apps/desk`, `apps/bench`, `packages/nana-pack/lib`, `packages/nana-pack/bin`, `packages/nana-pack/extensions`, `packages/nana-knowledge/lib`, `packages/nana-knowledge/bin`, `packages/nana-knowledge/extensions`, `packages/nana-stage/lib`, `packages/nana-stage/extensions`, `packages/nana-setup/lib`, `packages/nana-setup/bin`, `packages/nana-setup/claude/hooks`, `packages/nana-pack/tests`, `packages/nana-knowledge/tests`, `packages/nana-stage/tests`, `packages/nana-setup/tests`, `apps/desk/test`, `apps/bench/test` — 540 modules, as declared in
++Covers `scripts`, `apps/desk`, `apps/bench`, `packages/nana-pack/lib`, `packages/nana-pack/bin`, `packages/nana-pack/extensions`, `packages/nana-knowledge/lib`, `packages/nana-knowledge/bin`, `packages/nana-knowledge/extensions`, `packages/nana-stage/lib`, `packages/nana-stage/extensions`, `packages/nana-setup/lib`, `packages/nana-setup/bin`, `packages/nana-setup/claude/hooks`, `packages/nana-pack/tests`, `packages/nana-knowledge/tests`, `packages/nana-stage/tests`, `packages/nana-setup/tests`, `apps/desk/test`, `apps/bench/test` — 542 modules, as declared in
+ `code-map.config.json`.
+ 
+ **Layer direction** (G-007): a module may import from its own layer or the one
+@@ -279,7 +279,7 @@ The desk, the bench and this repo's own scripts — the entry points. They may i
+ - **outputs** — Retired notice, app registry, per-app listeners and bounded RPC/SSE transport.
+ - **effects** — disk (session headers, manifests and stage keys), process (pi children), network (loopback).
+ - **errors** — JSON errors including 400/403/404/409/429/500; startup errors are fatal; signals drain children.
+-- **callers** — `apps/desk/test/app-listener.test.mjs`, `apps/desk/test/buffer-caps.test.mjs`, `apps/desk/test/host-rule.test.mjs`, `apps/desk/test/origin-rule.test.mjs`, `apps/desk/test/page-retire.test.mjs`, `apps/desk/test/stage-key-persistence.test.mjs`, `apps/desk/test/usage-line.test.mjs`, `packages/nana-pack/tests/agent-dir-parity.test.mjs`, `packages/nana-pack/tests/code-map.test.mjs`, `packages/nana-setup/lib/doctor.mjs`, `packages/nana-setup/lib/steps.mjs`, `packages/nana-setup/lib/uninstall.mjs`, `packages/nana-setup/tests/checkout-converge.test.mjs`, `packages/nana-setup/tests/checkout-spelling.test.mjs`, `packages/nana-setup/tests/copy-record.test.mjs`, `packages/nana-setup/tests/desk-service.test.mjs`
++- **callers** — `apps/desk/test/app-listener.test.mjs`, `apps/desk/test/buffer-caps.test.mjs`, `apps/desk/test/host-rule.test.mjs`, `apps/desk/test/origin-rule.test.mjs`, `apps/desk/test/page-retire.test.mjs`, `apps/desk/test/stage-key-persistence.test.mjs`, `apps/desk/test/usage-line.test.mjs`, `packages/nana-pack/tests/agent-dir-parity.test.mjs`, `packages/nana-pack/tests/code-map-launch.test.mjs`, `packages/nana-pack/tests/code-map.test.mjs`, `packages/nana-setup/lib/doctor.mjs`, `packages/nana-setup/lib/steps.mjs`, `packages/nana-setup/lib/uninstall.mjs`, `packages/nana-setup/tests/checkout-converge.test.mjs`, `packages/nana-setup/tests/checkout-spelling.test.mjs`, `packages/nana-setup/tests/copy-record.test.mjs`, `packages/nana-setup/tests/desk-service.test.mjs`
+ - **callees** — `apps/desk/apps.mjs`, `apps/desk/pi-session.mjs`, `apps/desk/public/md.js`, `apps/desk/stage-keys.mjs`, `packages/nana-pack/lib/agent-dir.mjs`, `packages/nana-stage/lib/blocks.mjs`
+ - **repo-code launches** — line 162: spawn · line 163: spawn
+ 
+@@ -462,7 +462,7 @@ The desk, the bench and this repo's own scripts — the entry points. They may i
+ - **outputs** — docs/code-map.md on --write, check findings, ranked precedent suggestions with callees, or marked impact callers, blind-reach tests, callees, artifact writers and readers, freshness and measured test files
+ - **effects** — disk (reads config, module sources, REQUIREMENTS.md and runtime data, writes the map), process (exits non-zero when --check or --write finds a problem; reads git for --impact's staleness check)
+ - **errors** — exit 1 with the problem list when a header is missing or malformed, an import breaks the layer direction, the map is stale, or a repo-code/untraced program lacks a reasoned launchAlwaysRun entry; an artifact note for an unusable ledger; a thrown Error for a bad config or unknown mode
+-- **callers** — `apps/bench/test/retire.test.mjs`, `packages/nana-pack/tests/code-map-launch.test.mjs`, `packages/nana-pack/tests/code-map.test.mjs`, `packages/nana-pack/tests/code-search.test.mjs`, `packages/nana-pack/tests/land-fixtures.mjs`, `packages/nana-pack/tests/runtime-map.test.mjs`, `packages/nana-pack/tests/template-acceptance.test.mjs`, `packages/nana-pack/tests/templates-render.test.mjs`, `packages/nana-pack/tests/templates-update.test.mjs`, `scripts/component-audit.mjs`, `scripts/template-acceptance.mjs`
++- **callers** — `apps/bench/test/retire.test.mjs`, `packages/nana-pack/tests/code-map-launch.test.mjs`, `packages/nana-pack/tests/code-map.test.mjs`, `packages/nana-pack/tests/code-search.test.mjs`, `packages/nana-pack/tests/land-fixtures.mjs`, `packages/nana-pack/tests/memory-cut-checks.test.mjs`, `packages/nana-pack/tests/runtime-map.test.mjs`, `packages/nana-pack/tests/template-acceptance.test.mjs`, `packages/nana-pack/tests/templates-render.test.mjs`, `packages/nana-pack/tests/templates-update.test.mjs`, `scripts/component-audit.mjs`, `scripts/template-acceptance.mjs`
+ - **callees** — `packages/nana-pack/lib/land-config.mjs`, `packages/nana-pack/lib/runtime-map-config.mjs`, `packages/nana-pack/lib/runtime-map.mjs`, `scripts/code-map-launch-config.mjs`, `scripts/code-map-launch.mjs`, `scripts/code-search.mjs`, `scripts/deliverables.mjs`, `scripts/requirements-tree.mjs`
+ 
+ ### `scripts/code-search-config.mjs`
+@@ -502,7 +502,7 @@ The desk, the bench and this repo's own scripts — the entry points. They may i
+ - **outputs** — Check diagnostics, report-only staleness and coverage lines, contract-shaped JSON, or planner-shaped ask blocks.
+ - **effects** — disk (reads repository data and optionally writes --out), process (read-only bounded git queries and CLI output).
+ - **errors** — Invalid source, paths, IDs, anchors or contract data exit 1; malformed CLI options exit 2.
+-- **callers** — `apps/bench/test/retire.test.mjs`, `packages/nana-pack/tests/component-audit.test.mjs`, `packages/nana-pack/tests/preview-retirement.test.mjs`
++- **callers** — `apps/bench/test/retire.test.mjs`, `packages/nana-pack/tests/component-audit.test.mjs`, `packages/nana-pack/tests/memory-cut-checks.test.mjs`, `packages/nana-pack/tests/preview-retirement.test.mjs`
+ - **callees** — `packages/nana-pack/lib/ask-shape.mjs`, `packages/nana-pack/lib/brief-precedent.mjs`, `scripts/code-map.mjs`, `scripts/component-audit-config.mjs`, `scripts/component-contract.mjs`, `scripts/requirements-moved.mjs`, `scripts/requirements-tree.mjs`
+ 
+ ### `scripts/component-contract.mjs`
+@@ -522,7 +522,7 @@ The desk, the bench and this repo's own scripts — the entry points. They may i
+ - **outputs** — Registry entries by A-ID, reads by feature, per-row claims with each claim's reader kind, code predicates, clone-store age bindings, deliverable notes, per-capability counts and gap rows, and the exact tree-checker lines with their check result from deliverableReport.
+ - **effects** — process (the shared line function may query the ledger folder's HEAD tree through injected git)
+ - **errors** — Returns report-only notes for malformed claims, missing reasons, git failures, or paths not tracked at HEAD; never throws for a claim.
+-- **callers** — `apps/bench/test/retire.test.mjs`, `packages/nana-pack/tests/handoff-issues.test.mjs`, `packages/nana-pack/tests/product-overview.test.mjs`, `packages/nana-pack/tests/product-report.test.mjs`, `packages/nana-pack/tests/requirements-deliverables.test.mjs`, `packages/nana-pack/tests/requirements-regroup.test.mjs`, `packages/nana-pack/tests/runtime-map.test.mjs`, `scripts/code-map.mjs`, `scripts/product-report.mjs`, `scripts/requirements-moved.mjs`, `scripts/requirements-tree.mjs`
++- **callers** — `apps/bench/test/retire.test.mjs`, `packages/nana-pack/tests/handoff-issues.test.mjs`, `packages/nana-pack/tests/memory-cut-checks.test.mjs`, `packages/nana-pack/tests/product-overview.test.mjs`, `packages/nana-pack/tests/product-report.test.mjs`, `packages/nana-pack/tests/requirements-deliverables.test.mjs`, `packages/nana-pack/tests/requirements-regroup.test.mjs`, `packages/nana-pack/tests/runtime-map.test.mjs`, `scripts/code-map.mjs`, `scripts/product-report.mjs`, `scripts/requirements-moved.mjs`, `scripts/requirements-tree.mjs`
+ - **callees** — `packages/nana-pack/lib/brief-precedent.mjs`, `packages/nana-pack/lib/build-records-config.mjs`, `packages/nana-pack/lib/build-records.mjs`, `packages/nana-pack/lib/runtime-map-config.mjs`, `packages/nana-pack/lib/suite-records-config.mjs`, `packages/nana-pack/lib/suite-records.mjs`, `scripts/glob-match.mjs`, `scripts/requirements-moved.mjs`, `scripts/runtime-measure.mjs`
+ 
+ ### `scripts/first-look-config.mjs`
+@@ -674,7 +674,7 @@ The desk, the bench and this repo's own scripts — the entry points. They may i
+ - **outputs** — the claim list on --list, the summary line plus problem list on either mode
+ - **effects** — disk (reads the READMEs, the files they name and the package metadata), process (exits non-zero when a README claim does not hold)
+ - **errors** — exit 1 with the problem list naming each README line whose claim fails; bad CLI arguments print usage to stderr and return status 2; a thrown Error for a bad config
+-- **callers** — `apps/bench/test/retire.test.mjs`, `packages/nana-pack/tests/readme-check.test.mjs`, `packages/nana-pack/tests/templates-render.test.mjs`
++- **callers** — `apps/bench/test/retire.test.mjs`, `packages/nana-pack/tests/memory-cut-checks.test.mjs`, `packages/nana-pack/tests/readme-check.test.mjs`, `packages/nana-pack/tests/templates-render.test.mjs`
+ - **callees** — —
+ 
+ ### `scripts/requirements-lift-proof.mjs`
+@@ -724,7 +724,7 @@ The desk, the bench and this repo's own scripts — the entry points. They may i
+ - **outputs** — the summary line, the `ears:` off-form line, one problem line per disagreement between a row's status, form or evidence and the markers, and the opt-in unclaimed-declaration listing
+ - **effects** — disk (reads REQUIREMENTS.md and the test sources), process (writes reports and sets a non-zero exit code when a row and the suite disagree)
+ - **errors** — exit 1 with the problem list; a thrown Error for a malformed requirements table, a bad requirement id or a marker that sits above no test call
+-- **callers** — `packages/nana-pack/tests/code-map.test.mjs`, `packages/nana-pack/tests/requirements-regroup.test.mjs`, `packages/nana-pack/tests/requirements-trace.test.mjs`, `packages/nana-pack/tests/requirements-tree.test.mjs`, `packages/nana-pack/tests/requirements-unclaimed.test.mjs`, `scripts/product-report.mjs`, `scripts/requirements-lift-proof.mjs`, `scripts/requirements-lift.mjs`, `scripts/requirements-regroup.mjs`, `scripts/requirements-tree.mjs`
++- **callers** — `packages/nana-pack/tests/code-map.test.mjs`, `packages/nana-pack/tests/memory-cut-checks.test.mjs`, `packages/nana-pack/tests/requirements-regroup.test.mjs`, `packages/nana-pack/tests/requirements-trace.test.mjs`, `packages/nana-pack/tests/requirements-tree.test.mjs`, `packages/nana-pack/tests/requirements-unclaimed.test.mjs`, `scripts/product-report.mjs`, `scripts/requirements-lift-proof.mjs`, `scripts/requirements-lift.mjs`, `scripts/requirements-regroup.mjs`, `scripts/requirements-tree.mjs`
+ - **callees** — —
+ 
+ ### `scripts/requirements-tree.mjs`
+@@ -734,7 +734,7 @@ The desk, the bench and this repo's own scripts — the entry points. They may i
+ - **outputs** — Parsed headings and tables, structural problem lists, rendered outline Markdown with artifact and read IDs, and shared deliverable report lines.
+ - **effects** — disk (reads the ledger and optionally writes or checks the generated outline), process (CLI reports errors and exit status)
+ - **errors** — Named structural problems for misplaced rows, invalid purposes, duplicate IDs, invalid capability fields, lifecycle or sharing, nesting, or stale output.
+-- **callers** — `apps/bench/test/retire.test.mjs`, `packages/nana-pack/tests/handoff-issues.test.mjs`, `packages/nana-pack/tests/land-fixtures.mjs`, `packages/nana-pack/tests/linked-launch.test.mjs`, `packages/nana-pack/tests/product-detail.test.mjs`, `packages/nana-pack/tests/product-overview.test.mjs`, `packages/nana-pack/tests/product-report.test.mjs`, `packages/nana-pack/tests/report-fixtures.mjs`, `packages/nana-pack/tests/requirements-cap-kinds.test.mjs`, `packages/nana-pack/tests/requirements-deliverables.test.mjs`, `packages/nana-pack/tests/requirements-lift.test.mjs`, `packages/nana-pack/tests/requirements-regroup.test.mjs`, `packages/nana-pack/tests/requirements-tree.test.mjs`, `packages/nana-pack/tests/runtime-map.test.mjs`, `packages/nana-pack/tests/templates-render.test.mjs`, `scripts/code-map.mjs`, `scripts/component-audit.mjs`, `scripts/known-bugs.mjs`, `scripts/product-report.mjs`, `scripts/requirements-lift-proof.mjs`, `scripts/requirements-lift.mjs`, `scripts/requirements-moved.mjs`, `scripts/requirements-regroup.mjs`
++- **callers** — `apps/bench/test/retire.test.mjs`, `packages/nana-pack/tests/handoff-issues.test.mjs`, `packages/nana-pack/tests/land-fixtures.mjs`, `packages/nana-pack/tests/linked-launch.test.mjs`, `packages/nana-pack/tests/memory-cut-checks.test.mjs`, `packages/nana-pack/tests/product-detail.test.mjs`, `packages/nana-pack/tests/product-overview.test.mjs`, `packages/nana-pack/tests/product-report.test.mjs`, `packages/nana-pack/tests/report-fixtures.mjs`, `packages/nana-pack/tests/requirements-cap-kinds.test.mjs`, `packages/nana-pack/tests/requirements-deliverables.test.mjs`, `packages/nana-pack/tests/requirements-lift.test.mjs`, `packages/nana-pack/tests/requirements-regroup.test.mjs`, `packages/nana-pack/tests/requirements-tree.test.mjs`, `packages/nana-pack/tests/runtime-map.test.mjs`, `packages/nana-pack/tests/templates-render.test.mjs`, `scripts/code-map.mjs`, `scripts/component-audit.mjs`, `scripts/known-bugs.mjs`, `scripts/product-report.mjs`, `scripts/requirements-lift-proof.mjs`, `scripts/requirements-lift.mjs`, `scripts/requirements-moved.mjs`, `scripts/requirements-regroup.mjs`
+ - **callees** — `scripts/deliverables.mjs`, `scripts/requirements-trace.mjs`
+ 
+ ### `scripts/runtime-measure.mjs`
+@@ -744,7 +744,7 @@ The desk, the bench and this repo's own scripts — the entry points. They may i
+ - **outputs** — runtime data (schema 1 hashes, tests, tip, measurement time, and optional dirty count) and command exit codes
+ - **effects** — process (spawns git and the locked suite, forwards SIGINT/SIGTERM/SIGHUP off Windows, lists and kills the suite's process tree), disk (a temp coverage folder under the OS temp folder, the runtime data file)
+ - **errors** — leaves earlier runtime data unchanged and exits non-zero when the suite's completion record is missing or disagrees with the records read, or when a stop signal arrives before the suite finishes; otherwise exits with the suite's own exit code
+-- **callers** — `packages/nana-pack/tests/product-overview.test.mjs`, `packages/nana-pack/tests/requirements-deliverables.test.mjs`, `packages/nana-pack/tests/runtime-land.test.mjs`, `packages/nana-pack/tests/runtime-map.test.mjs`, `packages/nana-pack/tests/worker-claude.test.mjs`, `scripts/deliverables.mjs`, `scripts/product-report.mjs`, `scripts/test-locked.mjs`
++- **callers** — `packages/nana-pack/tests/code-map-launch.test.mjs`, `packages/nana-pack/tests/product-overview.test.mjs`, `packages/nana-pack/tests/requirements-deliverables.test.mjs`, `packages/nana-pack/tests/runtime-land.test.mjs`, `packages/nana-pack/tests/runtime-map.test.mjs`, `packages/nana-pack/tests/worker-claude.test.mjs`, `scripts/deliverables.mjs`, `scripts/product-report.mjs`, `scripts/test-locked.mjs`
+ - **callees** — `packages/nana-pack/lib/land-config.mjs`, `packages/nana-pack/lib/runtime-map-config.mjs`, `packages/nana-pack/lib/runtime-map.mjs`, `scripts/test-locked.mjs`
+ - **repo-code launches** — line 57: spawn · line 148: spawnSync
+ 
+@@ -776,7 +776,7 @@ The desk, the bench and this repo's own scripts — the entry points. They may i
+ - **outputs** — The deciding suite exit code plus record problems and prefixed land notes for skipped measures, reruns, report writes, and write failures.
+ - **effects** — disk (lock, record and coverage folders, suite records, runtime data, product report), process (spawns git and suite commands, lists and signals the suite process tree).
+ - **errors** — Suite failures remain nonzero; record or runtime write failures after a passing suite become notes without changing its verdict.
+-- **callers** — `packages/nana-pack/tests/land-ci-edge.test.mjs`, `packages/nana-pack/tests/land-ci-read.test.mjs`, `packages/nana-pack/tests/land-merge.test.mjs`, `packages/nana-pack/tests/land.test.mjs`, `packages/nana-pack/tests/requirements-deliverables.test.mjs`, `packages/nana-pack/tests/runtime-land.test.mjs`, `packages/nana-pack/tests/runtime-map.test.mjs`, `packages/nana-pack/tests/suite-records.test.mjs`, `packages/nana-pack/tests/test-locked.test.mjs`, `scripts/runtime-measure.mjs`
++- **callers** — `packages/nana-pack/tests/code-map-launch.test.mjs`, `packages/nana-pack/tests/land-ci-edge.test.mjs`, `packages/nana-pack/tests/land-ci-read.test.mjs`, `packages/nana-pack/tests/land-merge.test.mjs`, `packages/nana-pack/tests/land.test.mjs`, `packages/nana-pack/tests/requirements-deliverables.test.mjs`, `packages/nana-pack/tests/runtime-land.test.mjs`, `packages/nana-pack/tests/runtime-map.test.mjs`, `packages/nana-pack/tests/suite-records.test.mjs`, `packages/nana-pack/tests/test-locked.test.mjs`, `scripts/runtime-measure.mjs`
+ - **callees** — `packages/nana-pack/lib/land-config.mjs`, `packages/nana-pack/lib/runtime-map-config.mjs`, `packages/nana-pack/lib/suite-records-config.mjs`, `packages/nana-pack/lib/suite-records.mjs`, `packages/nana-pack/lib/test-runner-config.mjs`, `scripts/product-report.mjs`, `scripts/runtime-measure.mjs`
+ - **repo-code launches** — line 123: spawn; binding line 256; binding line 266; binding line 277; binding line 309
+ 
+@@ -2415,7 +2415,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **outputs** — absolute lookup paths, a default existence probe, spawnSync argument records/refusals, or a missing-command predicate.
+ - **effects** — disk
+ - **errors** — refusals are returned as values; lookup errors mean absent.
+-- **callers** — `packages/nana-pack/bin/pi-watchdog.mjs`, `packages/nana-pack/bin/review-launch.mjs`, `packages/nana-pack/extensions/nana-post-edit.ts`, `packages/nana-pack/lib/claude-launch.mjs`, `packages/nana-pack/lib/pi-package.mjs`, `packages/nana-pack/tests/win-command.test.mjs`, `packages/nana-pack/tests/win32-launch.test.mjs`, `packages/nana-setup/lib/doctor.mjs`, `packages/nana-setup/lib/install-check.mjs`, `packages/nana-setup/lib/pi-invocation.mjs`, `packages/nana-setup/lib/steps.mjs`, `packages/nana-setup/tests/install-check.test.mjs`, `packages/nana-setup/tests/pi-registration.test.mjs`
++- **callers** — `packages/nana-pack/bin/pi-watchdog.mjs`, `packages/nana-pack/bin/review-launch.mjs`, `packages/nana-pack/extensions/nana-post-edit.ts`, `packages/nana-pack/lib/claude-launch.mjs`, `packages/nana-pack/lib/pi-package.mjs`, `packages/nana-pack/tests/win-command.test.mjs`, `packages/nana-pack/tests/win32-launch.test.mjs`, `packages/nana-setup/lib/doctor.mjs`, `packages/nana-setup/lib/install-check.mjs`, `packages/nana-setup/lib/pi-invocation.mjs`, `packages/nana-setup/lib/steps.mjs`, `packages/nana-setup/tests/install-check.test.mjs`, `packages/nana-setup/tests/pi-registration.test.mjs`, `packages/nana-setup/tests/pull-cut-turn.test.mjs`
+ - **callees** — `packages/nana-pack/lib/win-command-config.mjs`
+ 
+ ### `packages/nana-pack/lib/windows-skips-config.mjs`
+@@ -2635,7 +2635,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **effects** — disk (OS temporary fixtures), process (bounded shim and git children).
+ - **errors** — Failed assertions or per-case deadlines produce exit 1.
+ - **callers** — —
+-- **callees** — `packages/nana-pack/tests/git-fixtures.mjs`, `packages/nana-pack/tests/report-fixtures.mjs`, `packages/nana-pack/tests/tmp-dir.mjs`, `scripts/code-map-launch-config.mjs`, `scripts/code-map.mjs`
++- **callees** — `apps/desk/server.mjs`, `packages/nana-pack/tests/git-fixtures.mjs`, `packages/nana-pack/tests/report-fixtures.mjs`, `packages/nana-pack/tests/tmp-dir.mjs`, `scripts/code-map-launch-config.mjs`, `scripts/code-map.mjs`, `scripts/runtime-measure.mjs`, `scripts/test-locked.mjs`
+ - **unresolved launches** — line 36: spawnSync
+ 
+ ### `packages/nana-pack/tests/code-map.test.mjs`
+@@ -3340,6 +3340,27 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **callers** — —
+ - **callees** — `packages/nana-pack/bin/nana-curate.mjs`, `packages/nana-pack/lib/memory-curation-config.mjs`, `packages/nana-pack/lib/memory-curation.mjs`, `packages/nana-pack/lib/memory-making.mjs`, `packages/nana-pack/lib/memory-run-config.mjs`, `packages/nana-pack/lib/memory-store.mjs`, `packages/nana-pack/lib/profile-config.mjs`, `packages/nana-pack/lib/profile-store.mjs`, `packages/nana-pack/lib/profile-sync.mjs`, `packages/nana-pack/tests/memory-run-fixture.mjs`, `packages/nana-pack/tests/profile-fixture.mjs`
+ 
++### `packages/nana-pack/tests/memory-cut-checks.test.mjs`
++
++- **purpose** — Prove retirement keeps the repository's structural checks green.
++- **inputs** — Map, README, tree, trace, audit and deliverables commands.
++- **outputs** — One awaited bounded PASS or FAIL case.
++- **effects** — process (read-only checker children)
++- **errors** — A nonzero child status fails the case.
++- **callers** — —
++- **callees** — `packages/nana-pack/tests/profile-fixture.mjs`, `scripts/code-map.mjs`, `scripts/component-audit.mjs`, `scripts/deliverables.mjs`, `scripts/readme-check.mjs`, `scripts/requirements-trace.mjs`, `scripts/requirements-tree.mjs`
++- **unresolved launches** — line 21: spawnSync
++
++### `packages/nana-pack/tests/memory-cut-guidance.test.mjs`
++
++- **purpose** — Prove scaffolds and adoption teach explicit search without changing other runtime contracts.
++- **inputs** — Checkout template sources, copier, shared guidance and project adoption helper.
++- **outputs** — One awaited bounded PASS or FAIL case.
++- **effects** — disk (OS-temporary templates/projects), process (bounded copier children)
++- **errors** — Assertions or copier failures fail the case.
++- **callers** — —
++- **callees** — `packages/nana-pack/tests/profile-fixture.mjs`, `packages/nana-pack/tests/tmp-dir.mjs`, `packages/nana-setup/lib/project.mjs`
++
+ ### `packages/nana-pack/tests/memory-making.test.mjs`
+ 
+ - **purpose** — Pin the synthetic memory maker, evidence, privacy, scope, scorer and sealed settings.
+@@ -3718,7 +3739,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **outputs** — Fixture paths, CLI and git runners, and record readers.
+ - **effects** — disk, process
+ - **errors** — Throws on failed fixture commands.
+-- **callers** — `packages/nana-knowledge/tests/pull-cut.test.mjs`, `packages/nana-pack/tests/ci-wait.test.mjs`, `packages/nana-pack/tests/experiment-cut.test.mjs`, `packages/nana-pack/tests/land-clean-merge-race.test.mjs`, `packages/nana-pack/tests/land-clean-merge.test.mjs`, `packages/nana-pack/tests/land-regenerate.test.mjs`, `packages/nana-pack/tests/memory-curation.test.mjs`, `packages/nana-pack/tests/memory-run-fixture.mjs`, `packages/nana-pack/tests/memory-run-recovery.test.mjs`, `packages/nana-pack/tests/memory-run-seals.test.mjs`, `packages/nana-pack/tests/memory-run.test.mjs`, `packages/nana-pack/tests/memory-session-end.test.mjs`, `packages/nana-pack/tests/profile-store-guards.test.mjs`, `packages/nana-pack/tests/profile-store.test.mjs`, `packages/nana-pack/tests/profile-sync.test.mjs`, `packages/nana-setup/tests/memory-pause.test.mjs`, `packages/nana-setup/tests/pull-cut-turn.test.mjs`
++- **callers** — `packages/nana-knowledge/tests/pull-cut.test.mjs`, `packages/nana-pack/tests/ci-wait.test.mjs`, `packages/nana-pack/tests/experiment-cut.test.mjs`, `packages/nana-pack/tests/land-clean-merge-race.test.mjs`, `packages/nana-pack/tests/land-clean-merge.test.mjs`, `packages/nana-pack/tests/land-regenerate.test.mjs`, `packages/nana-pack/tests/memory-curation.test.mjs`, `packages/nana-pack/tests/memory-cut-checks.test.mjs`, `packages/nana-pack/tests/memory-cut-guidance.test.mjs`, `packages/nana-pack/tests/memory-run-fixture.mjs`, `packages/nana-pack/tests/memory-run-recovery.test.mjs`, `packages/nana-pack/tests/memory-run-seals.test.mjs`, `packages/nana-pack/tests/memory-run.test.mjs`, `packages/nana-pack/tests/memory-session-end.test.mjs`, `packages/nana-pack/tests/profile-store-guards.test.mjs`, `packages/nana-pack/tests/profile-store.test.mjs`, `packages/nana-pack/tests/profile-sync.test.mjs`, `packages/nana-setup/tests/memory-pause.test.mjs`, `packages/nana-setup/tests/pull-cut-turn.test.mjs`
+ - **callees** — `packages/nana-pack/bin/nana-profile.mjs`, `packages/nana-pack/lib/json-text.mjs`, `packages/nana-pack/lib/memory-making-config.mjs`, `packages/nana-pack/lib/suite-records-config.mjs`, `packages/nana-pack/lib/test-runner-config.mjs`, `packages/nana-pack/tests/tmp-dir.mjs`
+ 
+ ### `packages/nana-pack/tests/profile-store-guards.test.mjs`
+@@ -4179,7 +4200,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **outputs** — The created temporary directory path.
+ - **effects** — disk (creates and removes temporary directories), process (registers exit cleanup)
+ - **errors** — Propagates directory creation errors and ignores cleanup errors.
+-- **callers** — `packages/nana-pack/tests/adoption-producer.test.mjs`, `packages/nana-pack/tests/adoption-reader.test.mjs`, `packages/nana-pack/tests/agent-dir-config.test.mjs`, `packages/nana-pack/tests/agent-dir-hostile.test.mjs`, `packages/nana-pack/tests/agent-dir-parity.test.mjs`, `packages/nana-pack/tests/agent-dir-var-spellings.test.mjs`, `packages/nana-pack/tests/bounded-read.test.mjs`, `packages/nana-pack/tests/brief-check.test.mjs`, `packages/nana-pack/tests/build-records.test.mjs`, `packages/nana-pack/tests/build-report.test.mjs`, `packages/nana-pack/tests/builder-context.test.mjs`, `packages/nana-pack/tests/ci-records.test.mjs`, `packages/nana-pack/tests/claude-launch.test.mjs`, `packages/nana-pack/tests/claude-review.test.mjs`, `packages/nana-pack/tests/code-map-launch.test.mjs`, `packages/nana-pack/tests/code-map.test.mjs`, `packages/nana-pack/tests/code-search.test.mjs`, `packages/nana-pack/tests/config-display-text.test.mjs`, `packages/nana-pack/tests/config-gate-fallback.test.mjs`, `packages/nana-pack/tests/config-handlers-malformed.test.mjs`, `packages/nana-pack/tests/config-normalize.test.mjs`, `packages/nana-pack/tests/config-project-gate-fallback.test.mjs`, `packages/nana-pack/tests/config-trust.test.mjs`, `packages/nana-pack/tests/context-anatomy.test.mjs`, `packages/nana-pack/tests/credential-gate.test.mjs`, `packages/nana-pack/tests/credential-strip.test.mjs`, `packages/nana-pack/tests/data-pack.test.mjs`, `packages/nana-pack/tests/display-surfaces.test.mjs`, `packages/nana-pack/tests/experiment-cut.test.mjs`, `packages/nana-pack/tests/frontier-golden.test.mjs`, `packages/nana-pack/tests/frontier-summary.test.mjs`, `packages/nana-pack/tests/frontier.test.mjs`, `packages/nana-pack/tests/gate-config-robustness.test.mjs`, `packages/nana-pack/tests/gate-corpus.test.mjs`, `packages/nana-pack/tests/gate-policy-paths.test.mjs`, `packages/nana-pack/tests/gate-rm-inside.test.mjs`, `packages/nana-pack/tests/gate-rm-outside.test.mjs`, `packages/nana-pack/tests/gate-self-protection.test.mjs`, `packages/nana-pack/tests/gate-status.test.mjs`, `packages/nana-pack/tests/gate-survives-mutation.test.mjs`, `packages/nana-pack/tests/handoff-artifact.test.mjs`, `packages/nana-pack/tests/handoff-issues.test.mjs`, `packages/nana-pack/tests/hand

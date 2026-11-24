@@ -1,0 +1,515 @@
+diff --git a/packages/nana-pack/skills/requirements/SKILL.md b/packages/nana-pack/skills/requirements/SKILL.md
+index d8f86d0d..1a83a731 100644
+--- a/packages/nana-pack/skills/requirements/SKILL.md
++++ b/packages/nana-pack/skills/requirements/SKILL.md
+@@ -129,7 +129,7 @@ A ledger without a requirements tree keeps its numbered sections; its next step
+ 
+ Check the tree with `node "$HOME/nana-pi/scripts/requirements-tree.mjs" --root .`. The product report (`node "$HOME/nana-pi/scripts/product-report.mjs" --root .`) needs the tree, `HANDOFF.md` and git in the project root to build.
+ 
+-Lift the flat ledger with `node "$HOME/nana-pi/scripts/requirements-lift.mjs" --root .`: a dry run that shows the plan and the proof line, writing nothing — every purpose is a "Not yet sorted:" placeholder. If the ledger holds uncommitted edits, tell the owner; never commit, stash or discard another session's lines to get past the refusal. Run `--write` only after the owner's yes, and only while REQUIREMENTS.md matches HEAD in every worktree of the repository — the lift refuses otherwise, naming the reason. A shape the default refuses (a hand-built partial tree, say) takes `--emit-mapping` to save the starting mapping, then an edit, a commit, and `--mapping` to apply it. Check the tree, then commit `REQUIREMENTS.md` by its own path with the proof line in the commit message; the reviewer re-runs `--verify <base>` on the tip. Lift only when no other lane is editing the ledger; name no regroup command until that lane lands.
++Lift the flat ledger with `node "$HOME/nana-pi/scripts/requirements-lift.mjs" --root .`: a dry run that shows the plan and the proof line, writing nothing — every purpose is a "Not yet sorted:" placeholder. If the ledger holds uncommitted edits, tell the owner; never commit, stash or discard another session's lines to get past the refusal. Run `--write` only after the owner's yes, and only while REQUIREMENTS.md matches HEAD in every worktree of the repository — the lift refuses otherwise, naming the reason. A shape the default refuses (a hand-built partial tree, say) needs a hand fix to the ledger, or a hand-written mapping file applied with `--mapping` — `--emit-mapping` only writes for a ledger the default already accepts, or one that already passes the tree checker. Check the tree, then commit `REQUIREMENTS.md` by its own path with the proof line in the commit message; the reviewer re-runs `--verify <base>` on the tip. Lift only when no other lane is editing the ledger; name no regroup command until that lane lands.
+ 
+ ## 5. Audit mode — an existing project with no rows yet
+ 
+diff --git a/scripts/requirements-lift-proof.mjs b/scripts/requirements-lift-proof.mjs
+index 612cca86..01ee0e39 100644
+--- a/scripts/requirements-lift-proof.mjs
++++ b/scripts/requirements-lift-proof.mjs
+@@ -124,6 +124,22 @@ function nodeText(id, node, seed) {
+  * shared with the lift module's own builder (R-1163; the two must not share placement code).
+  */
+ const KEPT_SECTIONS = ["Open questions", "Deliberate omissions"]; // contract (SKILL.md:126, both seeds); duplicated, not imported (R-1163)
++// Duplicated from the lift module's own tunables (R-1163: the proof shares no code with the
++// writer); these three strings are a contract the default builder must match exactly, so the
++// proof can tell a genuine label/purpose from a tampered one (MUST 3, plan review r1/r2).
++const UNSORTED_PREFIX = "Not yet sorted:";
++const UNSORTED_LABEL = "Not yet sorted";
++const UNSORTED_TEXT = `${UNSORTED_PREFIX} a synthetic capability for sections the ledger places under no Part.`;
++
++/**
++ * Re-derives the whole heading sequence a default lift must produce, from the INPUT alone
++ * (plan review r1 MUST 1, r2 MUSTs 1-2; build brief 3 MUST 3): a level, a parent by nearest
++ * preceding higher-level section, one generated "Not yet sorted" capability before each maximal
++ * run of sections with no capability above, and the reserved nodes exactly where the G rows sit
++ * — each entry also carrying the label, purpose and source `from` line(s) the default builder
++ * would assign, so the comparison in proveLift never has to borrow those from the mapping it is
++ * checking. Written fresh, not shared with the lift module's own builder (R-1163).
++ */
+ function deriveDefaultSequence(inputText, seed) {
+   const bareLines = segments(inputText).map(bare);
+   const fenced = fenceMask(bareLines);
+@@ -131,6 +147,7 @@ function deriveDefaultSequence(inputText, seed) {
+   const title = all[0]?.level === 1 && all[0].line === 1 ? all[0] : null;
+   const keptHeadings = all.filter((h) => h.level === 2 && KEPT_SECTIONS.includes(h.label));
+   const sections = all.filter((h) => h !== title && !keptHeadings.includes(h));
++  const headingText = (line) => bareLines[line - 1];
+   const rowsAt = (fromLine, toLine) => {
+     const ids = [];
+     for (let i = fromLine; i < toLine - 1; i++) { const id = requirementRowId(bareLines[i]); if (id) ids.push(id); }
+@@ -138,6 +155,7 @@ function deriveDefaultSequence(inputText, seed) {
+   };
+   const boundaries = [...sections.map((h) => h.line), bareLines.length + 1];
+   const rowsOf = (idx) => rowsAt(sections[idx].line, boundaries[idx + 1]);
++  const unsortedPurpose = (label) => `${UNSORTED_PREFIX} the rows of old section "${label}".`;
+ 
+   const seq = [];
+   let capN = 0, featN = 0, subN = 0, capId = null, featId = null;
+@@ -152,27 +170,28 @@ function deriveDefaultSequence(inputText, seed) {
+       // a bare `#` heading with only prose (no rows) directly before the run takes CAP-90's slot:
+       // its own entry (just pushed, level 1) is withdrawn and CAP-90 opens in its place.
+       const prev = sections[i - 1];
+-      if (prev && prev.level === 1 && rowsOf(i - 1).length === 0 && seq.at(-1)?.level === 1 && seq.at(-1)?.__sectionIndex === i - 1) { seq.pop(); capN--; }
+-      seq.push({ id: "CAP-90", level: 1, parent: null });
+-      seq.push({ id: "FEAT-900", level: 2, parent: "CAP-90" });
+-      for (let k = i; k <= runEnd; k++) seq.push({ id: seed.subOf.get(rowsOf(k)[0]) ?? "SUB-900", level: 3, parent: "FEAT-900" });
++      let absorbedPrev = false;
++      if (prev && prev.level === 1 && rowsOf(i - 1).length === 0 && seq.at(-1)?.level === 1 && seq.at(-1)?.__sectionIndex === i - 1) { seq.pop(); capN--; absorbedPrev = true; }
++      seq.push({ id: "CAP-90", level: 1, parent: null, from: [] });
++      seq.push({ id: "FEAT-900", level: 2, parent: "CAP-90", from: absorbedPrev ? [{ line: prev.line, heading: headingText(prev.line) }] : [] });
++      for (let k = i; k <= runEnd; k++) seq.push({ id: seed.subOf.get(rowsOf(k)[0]) ?? "SUB-900", level: 3, parent: "FEAT-900", from: [{ line: sections[k].line, heading: headingText(sections[k].line) }] });
+       capId = "CAP-90"; featId = "FEAT-900";
+       i = runEnd + 1;
+       continue;
+     }
+     if (h.level === 1) {
+       capN++; const id = `CAP-${String(capN).padStart(2, "0")}`;
+-      seq.push({ id, level: 1, parent: null, __sectionIndex: i });
++      seq.push({ id, level: 1, parent: null, __sectionIndex: i, label: h.label, purpose: unsortedPurpose(h.label), from: [{ line: h.line, heading: headingText(h.line) }] });
+       capId = id; featId = null; i++; continue;
+     }
+     // level 2 or 3 with no product capability above yet
+     if (capId === null || capId === "CAP-90") {
+       capN++; const synth = `CAP-${String(capN).padStart(2, "0")}`;
+-      seq.push({ id: synth, level: 1, parent: null });
++      seq.push({ id: synth, level: 1, parent: null, label: UNSORTED_LABEL, purpose: UNSORTED_TEXT, from: [] });
+       capId = synth; featId = null;
+     }
+-    if (h.level === 2) { featN++; const id = `FEAT-${String(featN).padStart(3, "0")}`; seq.push({ id, level: 2, parent: capId }); featId = id; i++; continue; }
+-    subN++; const id = `SUB-${String(subN).padStart(3, "0")}`; seq.push({ id, level: 3, parent: featId }); i++;
++    if (h.level === 2) { featN++; const id = `FEAT-${String(featN).padStart(3, "0")}`; seq.push({ id, level: 2, parent: capId, label: h.label, purpose: unsortedPurpose(h.label), from: [{ line: h.line, heading: headingText(h.line) }] }); featId = id; i++; continue; }
++    subN++; const id = `SUB-${String(subN).padStart(3, "0")}`; seq.push({ id, level: 3, parent: featId, label: h.label, purpose: unsortedPurpose(h.label), from: [{ line: h.line, heading: headingText(h.line) }] }); i++;
+   }
+   return seq;
+ }
+@@ -195,6 +214,21 @@ export function proveLift(inputText, mapping, outputText, seedText, { fromDefaul
+   const inSegs = segments(inputText), outSegs = segments(outputText);
+   const inBare = inSegs.map(bare), outBare = outSegs.map(bare);
+   const inFenced = fenceMask(inBare), outFenced = fenceMask(outBare);
++  const nodesForHead = mappingNodes(mapping);
++
++  // 0. head.through must end just before the EARLIEST old heading any node or the tail names
++  // (MUST 1: a wrong, under-counted head.through — the basketball-geek repro, head.through: 1
++  // when the true boundary is line 4 — silently drops real input lines that belong to no
++  // region at all; nothing else below ever looks at those lines, so this check is independent
++  // of whatever the writer or a hand-edited mapping claims).
++  {
++    let earliest = Infinity;
++    for (const { node } of nodesForHead) for (const f of node.from ?? []) if (f.line < earliest) earliest = f.line;
++    for (const f of mapping.tail?.from ?? []) if (f.line < earliest) earliest = f.line;
++    for (const k of mapping.tail?.keep ?? []) if (k.line < earliest) earliest = k.line;
++    const headThrough = mapping.head?.through ?? 0;
++    if (earliest !== Infinity && headThrough !== earliest - 1) problems.push(`head.through (${headThrough}) does not end just before the earliest named old heading (line ${earliest}); input lines in between would be lost`);
++  }
+ 
+   // 2. the ID multiset, fences included
+   const idsIn = inBare.map((l, i) => (inFenced[i] ? requirementRowId(l) : requirementRowId(l))).filter(Boolean);
+@@ -221,6 +255,14 @@ export function proveLift(inputText, mapping, outputText, seedText, { fromDefaul
+     else problems.push(`row ${id}: output bytes differ from the input (terminator or content)`);
+   }
+ 
++  // 3b. structural, independent of the per-row byte comparison above: when the input's own
++  // last raw line has no terminator, the output's last raw line must stay unterminated too (a
++  // mutation that loosens check 3 to accept a gained ending for THAT one row cannot alone pass
++  // this separate structural check).
++  if (inSegs.length && outSegs.length && !/\n$/.test(inSegs.at(-1)) && /\n$/.test(outSegs.at(-1))) {
++    problems.push(`the input's last line has no line ending, but the output's last line does`);
++  }
++
+   // 6. homes and order; also feeds check 9's mapping-mode comparison
+   const outParsed = parseLedger(outputText);
+   const outRows = readRequirementRows(outParsed);
+@@ -237,8 +279,21 @@ export function proveLift(inputText, mapping, outputText, seedText, { fromDefaul
+   // 9 (fromDefault): derive the whole sequence from the input alone and require equality
+   if (fromDefault) {
+     const derived = deriveDefaultSequence(inputText, seed);
+-    const derivedSeq = derived.map((d) => { const n = nodes.find((x) => x.id === d.id); const t = n ? nodeText(d.id, n.node, seed) : seed.byId.get(d.id) ? { label: seed.byId.get(d.id).label, purpose: seed.byId.get(d.id).purpose } : { label: "", purpose: "" }; return [d.id, t.label, t.purpose, d.parent]; });
+-    if (JSON.stringify(outSeq) !== JSON.stringify(derivedSeq)) problems.push(`the output's heading sequence does not equal the sequence derived from the input alone (no capability above a section, the G run, or a section's level and parent differ from the input)`);
++    // Every field compared below — label and purpose included — comes from the INPUT (or, for
++    // a reserved id, the independently-parsed seed), never from `mapping`, so a mapping whose
++    // label or purpose diverges from what the input alone implies cannot pass by agreeing with
++    // itself (MUST 3: the prior version borrowed label/purpose from the mapping here).
++    const derivedSeq = derived.map((d) => { if (RESERVED.has(d.id)) { const s = seed.byId.get(d.id); return [d.id, s?.label ?? "", s?.purpose ?? "", d.parent]; } return [d.id, d.label, d.purpose, d.parent]; });
++    if (JSON.stringify(outSeq) !== JSON.stringify(derivedSeq)) problems.push(`the output's heading sequence does not equal the sequence derived from the input alone (no capability above a section, the G run, or a section's level, label, purpose or parent differ from the input)`);
++    // The mapping's own declared source line(s) for each id must match what the input alone
++    // implies too, so a tampered or mismatched `from` pointer (a heading-ID collision, say)
++    // cannot hide behind an otherwise-correct label and purpose.
++    for (const d of derived) {
++      const n = nodes.find((x) => x.id === d.id);
++      const mapFrom = n ? (n.node.from ?? []) : [];
++      const wantFrom = d.from ?? [];
++      if (JSON.stringify(mapFrom) !== JSON.stringify(wantFrom)) problems.push(`${d.id}: the mapping's source heading(s) ${JSON.stringify(mapFrom)} differ from what the input alone implies (${JSON.stringify(wantFrom)})`);
++    }
+     // 8: each leaf's rows and each old section's lines follow input order, read from the input
+     for (const { id, node } of nodes) {
+       if (!(node.from ?? []).length) continue;
+@@ -274,9 +329,15 @@ export function proveLift(inputText, mapping, outputText, seedText, { fromDefaul
+   const ct = checkTree(outputText);
+   if (ct.problems.length) problems.push(...ct.problems.map((p) => `tree check: ${p}`));
+ 
+-  // 4–5. every other input line survives once, in order, inside its node's region; every
+-  // other output line is a declared kind (a heading, a field line, table structure, the
+-  // closing heading, or a blank separator).
++  // 4–5 (MUST 1: the proof partitions the WHOLE input and accounts the WHOLE output). Every
++  // input line — head, every node's region, the tail's own prose, and each kept section,
++  // blanks included — is assigned to exactly one region and must appear exactly once in the
++  // output, in that region's order, except the heading/field/header/delimiter lines the
++  // mapping replaces; a kept section is never replaced, so its whole span (heading and body) is
++  // required byte-for-byte. Every output line must be a consumed input line or a declared
++  // generated line (a tree heading, a field line, canonical table structure, the closing
++  // heading, a row, or a blank); an unconsumed non-blank line anywhere — the tail and kept
++  // sections included, not only a node's own region — is a stray extra line.
+   const headLines = Math.max(0, mapping.head?.through ?? 0);
+   if (JSON.stringify(inSegs.slice(0, headLines)) !== JSON.stringify(outSegs.slice(0, headLines))) problems.push(`head: the first ${headLines} line(s) are not carried verbatim`);
+   const outHeadingScan = scanHeadings(outBare, outFenced);
+@@ -301,55 +362,93 @@ export function proveLift(inputText, mapping, outputText, seedText, { fromDefaul
+     }
+     return out;
+   };
++  const isBlankSeg = (s) => bare(s) === "";
++  const consumed = new Array(outBare.length).fill(false);
++  for (let i = 0; i < headLines && i < consumed.length; i++) consumed[i] = true;
++  // every row and fenced line anywhere is already accounted by checks 2-3 (byte-identical,
++  // multiset-equal); this loop only marks them so the stray scan below never re-flags one.
++  outBare.forEach((l, i) => { if (outFenced[i] || requirementRowId(l)) consumed[i] = true; });
+   /**
+-   * `expected` must appear in `actual`, in order, byte-exact; `actual` may interleave extra
+-   * BLANK lines only (the one generated separator a re-laid leaf adds) — any other extra or
+-   * missing line, blank or not, is a mismatch (checks 4–5).
++   * `expected` (raw segments, in required order) must appear among `actual` ({seg, idx} pairs,
++   * already filtered to drop rows/fields/header-delimiter structure from this region), in
++   * order, byte-exact; `actual` may interleave extra BLANK entries only (the one generated
++   * separator a re-laid leaf adds). Every matched or skipped-blank entry is marked consumed.
+    */
+-  const isBlankSeg = (s) => bare(s) === "";
+-  function proseMatches(expected, actual) {
++  function matchProse(expected, actual) {
+     let j = 0;
+     for (const e of expected) {
+-      while (j < actual.length && actual[j] !== e && isBlankSeg(actual[j]) && !isBlankSeg(e)) j++;
+-      if (j >= actual.length || actual[j] !== e) return false;
+-      j++;
++      while (j < actual.length && actual[j].seg !== e && isBlankSeg(actual[j].seg) && !isBlankSeg(e)) { consumed[actual[j].idx] = true; j++; }
++      if (j >= actual.length || actual[j].seg !== e) return false;
++      consumed[actual[j].idx] = true; j++;
+     }
+-    while (j < actual.length) { if (!isBlankSeg(actual[j])) return false; j++; }
++    while (j < actual.length) { if (!isBlankSeg(actual[j].seg)) return false; consumed[actual[j].idx] = true; j++; }
+     return true;
+   }
+   let proseCarried = 0, headingsReplaced = 0;
+-  for (const { id, node, level } of nodes) {
++  for (const { id, node } of nodes) {
+     const h = outHeadingScan.find((x) => x.id === id);
+     if (!h) { problems.push(`${id}: not found in the output`); continue; }
++    consumed[h.line - 1] = true; // the node's own (generated or replaced) heading line
+     const regionEnd = regionBoundsFor(h.line);
+     const regionBare = outBare.slice(h.line, regionEnd);
+     const regionFenced = outFenced.slice(h.line, regionEnd);
+     const prose = [];
+     for (let i = 0; i < regionBare.length; i++) {
+-      if (regionFenced[i]) { prose.push(outSegs[h.line + i]); continue; }
++      const idx = h.line + i;
++      if (regionFenced[i]) { prose.push({ seg: outSegs[idx], idx }); continue; }
+       const line = regionBare[i];
+-      if (requirementRowId(line)) continue;
+-      if (/^(Purpose|Outcome|Status|Also applies):/.test(line)) continue;
+-      if (line === TABLE_HEADER_TEXT && DELIM.test(regionBare[i + 1] ?? "")) { i++; continue; }
+-      prose.push(outSegs[h.line + i]);
++      if (requirementRowId(line)) { consumed[idx] = true; continue; }
++      if (/^(Purpose|Outcome|Status|Also applies):/.test(line)) { consumed[idx] = true; continue; }
++      if (line === TABLE_HEADER_TEXT && DELIM.test(regionBare[i + 1] ?? "")) { consumed[idx] = true; consumed[idx + 1] = true; i++; continue; }
++      prose.push({ seg: outSegs[idx], idx });
+     }
+     const expected = expectedProseFor(node.from);
+-    if (!proseMatches(expected, prose)) problems.push(`${id}: prose from its old section(s) is missing, reordered, stray, or duplicated`);
++    if (!matchProse(expected, prose)) problems.push(`${id}: prose from its old section(s) is missing, reordered, stray, or duplicated`);
+     proseCarried += expected.length;
+     headingsReplaced += (node.from ?? []).length;
+   }
+-  // tail
+-  const tailProse = expectedProseFor(mapping.tail?.from);
+-  headingsReplaced += (mapping.tail?.from ?? []).length;
+-  if (mapping.tail?.keep?.length) {
+-    for (const k of mapping.tail.keep) {
+-      const headingText = k.heading;
+-      if (!outBare.includes(headingText)) problems.push(`tail: kept section "${headingText}" is missing from the output`);
++  // tail: the closing heading, its own carried prose, then each kept section — a verbatim
++  // span (heading included), never replaced — in order; nothing of either is allowed to go
++  // missing, shrink, grow or duplicate without being named.
++  const tailHasContent = Boolean((mapping.tail?.keep ?? []).length || (mapping.tail?.from ?? []).length);
++  let keptTailLines = 0;
++  if (tailHasContent) {
++    const closing = outHeadingScan.find((h) => bare(outSegs[h.line - 1] ?? "") === mapping.tail.heading);
++    headingsReplaced += (mapping.tail?.from ?? []).length;
++    if (!closing) {
++      problems.push(`tail: the closing heading "${mapping.tail?.heading}" is missing from the output`);
++    } else {
++      consumed[closing.line - 1] = true;
++      const tailEnd = regionBoundsFor(closing.line);
++      const tailProse = [];
++      for (let idx = closing.line; idx < tailEnd; idx++) tailProse.push({ seg: outSegs[idx], idx });
++      const tailExpected = expectedProseFor(mapping.tail?.from);
++      if (!matchProse(tailExpected, tailProse)) problems.push(`tail: prose from its old section(s) is missing, reordered, stray, or duplicated`);
++      proseCarried += tailExpected.length;
++      let cursorIdx = outHeadingScan.indexOf(closing);
++      for (const k of mapping.tail?.keep ?? []) {
++        const found = outHeadingScan.find((h, idx) => idx > cursorIdx && bare(outSegs[h.line - 1] ?? "") === k.heading);
++        if (!found) { problems.push(`tail: kept section "${k.heading}" is missing from the output, out of order, or duplicated`); continue; }
++        cursorIdx = outHeadingScan.indexOf(found);
++        const end = regionBoundsFor(found.line);
++        const actualSpan = outSegs.slice(found.line - 1, end);
++        const inHeadingLines = scanHeadings(inBare, inFenced).map((h) => h.line).filter((l) => l > k.line).sort((a, b) => a - b);
++        const inEnd = inHeadingLines.length ? inHeadingLines[0] - 1 : inBare.length;
++        const expectedSpan = inSegs.slice(k.line - 1, inEnd);
++        if (JSON.stringify(actualSpan) !== JSON.stringify(expectedSpan)) problems.push(`tail: kept section "${k.heading}" is not carried verbatim (a line was added, dropped, duplicated or changed)`);
++        for (let i = found.line - 1; i < end; i++) consumed[i] = true;
++        keptTailLines += expectedSpan.length;
++      }
+     }
+   }
+-  proseCarried += tailProse.length;
+ 
+-  const keptTailLines = (mapping.tail?.keep ?? []).reduce((n, k) => n + (outBare.includes(k.heading) ? 1 : 0), 0);
++  // stray-line scan: any output line not assigned to head, a node's region or the tail/kept
++  // regions above, and not blank, is unaccounted extra content (a duplicated kept section, a
++  // stray appended line, or a tampered heading nothing above recognised).
++  const strayLines = [];
++  for (let i = 0; i < outBare.length; i++) { if (!consumed[i] && outBare[i] !== "") strayLines.push(i + 1); }
++  if (strayLines.length) problems.push(`line(s) ${strayLines.slice(0, 5).join(", ")}${strayLines.length > 5 ? ` and ${strayLines.length - 5} more` : ""} in the output are not accounted for by the head, any node or the tail`);
++
+   const linesInserted = Math.max(0, outSegs.length - (keptCount + proseCarried + headLines + keptTailLines));
+   const summary = `lift proof: ${keptCount} rows kept byte-identical; ${proseCarried} prose lines carried; ${headingsReplaced} headings replaced; ${linesInserted} lines inserted; tree check ${ct.problems.length} problems`;
+   return { problems, summary, rows: keptCount, prose: proseCarried, headings: headingsReplaced, inserted: linesInserted };
+diff --git a/scripts/requirements-lift.mjs b/scripts/requirements-lift.mjs
+index 06faf472..bd7d5ff9 100644
+--- a/scripts/requirements-lift.mjs
++++ b/scripts/requirements-lift.mjs
+@@ -272,6 +272,22 @@ export function buildDefaultMapping(text, seed) {
+   const kept = scanHeadings(bareLines, fenced).filter((h) => h.level === 2 && KEPT_SECTIONS.includes(h.label));
+   const tailFrom = [];
+   const tailKeep = kept.map((h) => ({ line: h.line, heading: headingText(h.line) }));
++  // E3: the closing heading is written only when the ledger holds a kept section (the seat
++  // clarification in build brief 1 §2), so T5's unterminated ledger with no kept section still
++  // lifts with its last row last and unterminated. When one DOES exist, the default would place
++  // it right after the ledger's last line; if that line is an unterminated row, the tail text
++  // would glue onto it with no line break, corrupting that row rather than placing anything
++  // "after" it in the mapping sense — refuse up front, naming the fix, before building any
++  // output (R-1163, R-1167; a kept section may sit anywhere in the file, not only at its end).
++  if (tailKeep.length) {
++    const rawTail = segments(text);
++    const lastId = rawTail.length ? requirementRowId(bareLines.at(-1) ?? "") : null;
++    if (lastId && !/\n$/.test(rawTail.at(-1))) {
++      const lastLineNo = rawTail.length;
++      problems.push(`line ${lastLineNo}: the ledger ends with an unterminated row ${lastId}; the default lift would place "${tailKeep[0].heading}" after it (end the file with a line break first)`);
++      return { mapping: null, problems };
++    }
++  }
+   const mapping = { lift: MAPPING_FORMAT, pin: pinOf(text), head: { through: headEnd }, tree: tree.map(stripBuildMeta), tail: { heading: CLOSING_HEADING, from: tailFrom, keep: tailKeep } };
+   return { mapping, problems: [] };
+ }
+@@ -316,6 +332,49 @@ function sha256(text) {
+ // ---------------------------------------------------------------------- mapping validation (R-1167, both built-in and supplied)
+ 
+ function isPlainObject(v) { return typeof v === "object" && v !== null && !Array.isArray(v); }
++/**
++ * Validates the SHAPE of every field apply()/validateMapping() will index into, before either
++ * runs — a mapping whose `rows` is a string or whose `tree` is an object must refuse with a
++ * named reason, never crash (R-1167, E1: "never a crash").
++ */
++function shapeProblems(mapping) {
++  const problems = [];
++  const checkFrom = (from, where) => {
++    if (from === undefined) return;
++    if (!Array.isArray(from)) { problems.push(`${where}: "from" must be an array`); return; }
++    for (const f of from) if (!isPlainObject(f) || typeof f.line !== "number" || typeof f.heading !== "string") problems.push(`${where}: "from" holds an entry that is not {line, heading}`);
++  };
++  const checkRows = (rows, where) => {
++    if (rows === undefined) return;
++    if (!Array.isArray(rows)) { problems.push(`${where}: "rows" must be an array of row IDs`); return; }
++    for (const r of rows) if (typeof r !== "string") problems.push(`${where}: "rows" holds a non-string entry`);
++  };
++  if (mapping.head !== undefined && !isPlainObject(mapping.head)) problems.push('mapping: "head" must be an object');
++  if (isPlainObject(mapping.head) && mapping.head.through !== undefined && typeof mapping.head.through !== "number") problems.push('mapping: "head.through" must be a number');
++  if (mapping.tree !== undefined && !Array.isArray(mapping.tree)) { problems.push('mapping: "tree" must be an array'); return problems; }
++  for (const cap of mapping.tree ?? []) {
++    if (!isPlainObject(cap) || typeof cap.id !== "string") { problems.push('mapping: "tree" holds a capability that is not an object with a string "id"'); continue; }
++    checkFrom(cap.from, cap.id);
++    if (cap.features !== undefined && !Array.isArray(cap.features)) { problems.push(`${cap.id}: "features" must be an array`); continue; }
++    for (const feat of cap.features ?? []) {
++      if (!isPlainObject(feat) || typeof feat.id !== "string") { problems.push(`${cap.id}: a feature is not an object with a string "id"`); continue; }
++      checkFrom(feat.from, feat.id);
++      checkRows(feat.rows, feat.id);
++      if (feat.subgroups !== undefined && !Array.isArray(feat.subgroups)) { problems.push(`${feat.id}: "subgroups" must be an array`); continue; }
++      for (const sub of feat.subgroups ?? []) {
++        if (!isPlainObject(sub) || typeof sub.id !== "string") { problems.push(`${feat.id}: a subgroup is not an object with a string "id"`); continue; }
++        checkFrom(sub.from, sub.id);
++        checkRows(sub.rows, sub.id);
++      }
++    }
++  }
++  if (mapping.tail !== undefined && !isPlainObject(mapping.tail)) { problems.push('mapping: "tail" must be an object'); return problems; }
++  if (isPlainObject(mapping.tail)) {
++    checkFrom(mapping.tail.from, "tail");
++    if (mapping.tail.keep !== undefined && !Array.isArray(mapping.tail.keep)) problems.push('mapping: "tail.keep" must be an array');
++  }
++  return problems;
++}
+ function stringsOf(value, acc = []) {
+   if (typeof value === "string") { acc.push(value); return acc; }
+   if (Array.isArray(value)) { for (const v of value) stringsOf(v, acc); return acc; }
+@@ -343,6 +402,8 @@ function readMapping(path, rootDir, text) {
+   }
+   const wantPin = pinOf(text);
+   if (parsed.pin?.sha256 !== wantPin.sha256) return { problems: [`${path}: pin does not match this ledger (re-emit or re-propose the mapping)`] };
++  const shape = shapeProblems(parsed);
++  if (shape.length) return { problems: shape.map((p) => `${path}: ${p}`) };
+   return { mapping: parsed, problems: [] };
+ }
+ 
+@@ -386,6 +447,18 @@ function validateMapping(mapping, text, seed) {
+   }
+   for (const f of mapping.tail?.from ?? []) nameHeading(f, "tail");
+   for (const k of mapping.tail?.keep ?? []) nameHeading(k, "tail.keep");
++
++  // head.through must end just before the EARLIEST named old heading (§3.2): a smaller value
++  // silently drops real input lines that belong to no node and no tail entry — nothing else
++  // here ever looks at them, since they are neither a row nor a named heading.
++  {
++    let earliest = Infinity;
++    for (const { node } of nodes) for (const f of node.from ?? []) if (f.line < earliest) earliest = f.line;
++    for (const f of mapping.tail?.from ?? []) if (f.line < earliest) earliest = f.line;
++    for (const k of mapping.tail?.keep ?? []) if (k.line < earliest) earliest = k.line;
++    const headThrough = mapping.head?.through ?? 0;
++    if (earliest !== Infinity && headThrough !== earliest - 1) problems.push(`head.through (${headThrough}) must end just before the earliest named old heading (line ${earliest})`);
++  }
+   for (const h of allHeadings) {
+     if (h.line > (mapping.head?.through ?? 0)) {
+       const n = namedOnce.get(h.line) ?? 0;
+@@ -422,11 +495,21 @@ function flattenNodes(mapping) {
+   }
+   return out;
+ }
+-/** Old heading -> new node id, once per pair, for every row whose declared home differs from the node that carries its old section (research-code.md §4: "the apply step derives and prints the rows whose new home is not the node that carries their old section"). */
++/**
++ * Old heading -> new node id, once per pair, for every row whose declared home differs from
++ * the node that carries its old section (research-code.md §4: "the apply step derives and
++ * prints the rows whose new home is not the node that carries their old section"). ALSO one
++ * line per MERGE: a `from` entry whose own heading text still carries another node's tree id
++ * (that old node is gone from the tree; its whole heading was folded into this one) — the row
++ * loop alone prints nothing for a merge whose moved rows' new home already equals the node
++ * scanning them, so the owner's plan would otherwise hide it entirely (R-1162, E2).
++ */
+ function detectMoves(text, mapping) {
+   const bareLines = segments(text).map(bare);
+   const fenced = fenceMask(bareLines);
+-  const allHeadingLines = scanHeadings(bareLines, fenced).map((h) => h.line);
++  const allHeadings = scanHeadings(bareLines, fenced);
++  const allHeadingLines = allHeadings.map((h) => h.line);
++  const treeIdAt = new Map(allHeadings.filter((h) => h.id).map((h) => [h.line, h.id]));
+   const nodes = flattenNodes(mapping);
+   const rowHome = new Map();
+   for (const { id, node } of nodes) for (const r of expandRowIds((node.rows ?? []).join(","))) rowHome.set(r, id);
+@@ -434,6 +517,8 @@ function detectMoves(text, mapping) {
+   const seen = new Set();
+   for (const { id, node } of nodes) {
+     for (const f of node.from ?? []) {
++      const oldId = treeIdAt.get(f.line);
++      if (oldId && oldId !== id) { const key = `merge:${f.heading}->${id}`; if (!seen.has(key)) { seen.add(key); moves.push([f.heading, id]); } }
+       const start = f.line;
+       const after = allHeadingLines.filter((l) => l > f.line);
+       const end = after.length ? Math.min(...after) - 1 : bareLines.length;
+@@ -742,16 +827,24 @@ export function main(argv = process.argv.slice(2)) {
+   return 0;
+ }
+ 
++/**
++ * R-1168, MUST 2: --verify must be the reviewer's full deterministic check, not just a byte
++ * compare of the applied output against HEAD. It runs the SAME mapping validation, pin check
++ * and proof `--write` runs (with `fromDefault` when no `--mapping` is given) before ever
++ * comparing bytes, and refuses naming the first (capped) list of problems — so a mapping
++ * missing a row, or any other defect the proof or validator would catch, cannot pass just
++ * because the applied bytes happen to equal HEAD's.
++ */
+ function runVerify(rootDir, args, seed) {
+   const repoRoot = repoRootFor(rootDir);
+   if (!repoRoot) { console.error(`${rootDir}: git is not on PATH, or this is not a git repository`); return 1; }
+   const relLedger = relative(repoRoot, canonical(resolve(rootDir, "REQUIREMENTS.md"))).split(sep).join("/");
+   const headClean = gitClean(repoRoot, relLedger);
+   if (!headClean.ok) { console.error(`--verify refused: ${relLedger} ${headClean.reason}`); return 1; }
+-  let mapping = null;
++  let mapping = null, fromDefault = false, relMap = null;
+   if (args.mapping) {
+     const mappingPath = canonical(resolve(rootDir, args.mapping));
+-    const relMap = relative(repoRoot, mappingPath).split(sep).join("/");
++    relMap = relative(repoRoot, mappingPath).split(sep).join("/");
+     const mapClean = gitClean(repoRoot, relMap);
+     if (!mapClean.ok) { console.error(`--verify refused: ${relMap} ${mapClean.reason}`); return 1; }
+     const blob = git(repoRoot, ["show", `HEAD:./${relMap}`]);
+@@ -759,23 +852,49 @@ function runVerify(rootDir, args, seed) {
+     let raw = blob.stdout;
+     if (raw.startsWith(BOM)) raw = raw.slice(1);
+     try { mapping = JSON.parse(raw); } catch (e) { console.error(`--verify refused: HEAD:./${relMap} is not valid JSON (${e.message})`); return 1; }
++    const shape = shapeProblems(mapping);
++    if (shape.length) { for (const p of capProblems(shape)) console.error(`--verify refused: HEAD:./${relMap}: ${p}`); return 1; }
+   }
+   const input = git(repoRoot, ["show", `${args.verify}:./${relLedger}`]);
+   if (input.status !== 0) { console.error(`--verify refused: could not read ${args.verify}:./${relLedger}`); return 1; }
+   const expected = git(repoRoot, ["show", `HEAD:./${relLedger}`]);
+   if (expected.status !== 0) { console.error(`--verify refused: could not read HEAD:./${relLedger}`); return 1; }
+   const inputText = input.stdout;
+-  if (!mapping) {
++
++  if (mapping) {
++    // the pin check --write also runs (via readMapping) for a supplied mapping: it must be
++    // THIS ledger's own mapping, not merely valid JSON that happens to apply without error.
++    const wantPin = pinOf(inputText);
++    if (mapping.pin?.sha256 !== wantPin.sha256) { console.error(`--verify refused: HEAD:./${relMap} pin does not match ${args.verify}:./${relLedger} (re-emit or re-propose the mapping)`); return 1; }
++  } else {
+     const ct = checkTree(inputText);
+-    mapping = ct.problems.length === 0 ? buildIdentityMapping(inputText) : buildDefaultMapping(inputText, seed).mapping;
++    if (ct.problems.length === 0) {
++      mapping = buildIdentityMapping(inputText);
++    } else if (isFlatLedger(inputText)) {
++      const built = buildDefaultMapping(inputText, seed);
++      if (built.problems.length) { for (const p of capProblems(built.problems)) console.error(`--verify refused: ${p}`); return 1; }
++      mapping = built.mapping; fromDefault = true;
++    } else {
++      console.error(`--verify refused: ${args.verify}:./${relLedger} is neither flat nor a passing tree; supply --mapping`);
++      return 1;
++    }
+   }
+-  if (!mapping) { console.error(`--verify refused: ${args.verify}:./${relLedger} cannot be lifted by the default`); return 1; }
++
++  const vprobs = validateMapping(mapping, inputText, seed);
++  if (vprobs.length) { for (const p of capProblems(vprobs)) console.error(`--verify refused: ${p}`); return 1; }
++
+   const output = applyMapping(inputText, mapping, seed);
+-  if (output === expected.stdout) { console.log(`--verify ${args.verify}: matches HEAD`); return 0; }
+-  const a = output.split("\n"), b = expected.stdout.split("\n");
+-  const i = a.findIndex((line, n) => line !== b[n]);
+-  console.error(`--verify refused: line ${i + 1} differs from HEAD`);
+-  return 1;
++  const proof = proveLift(inputText, mapping, output, seed.text, { fromDefault });
++  if (proof.problems.length) { for (const p of capProblems(proof.problems)) console.error(`--verify refused: ${p}`); return 1; }
++
++  if (output !== expected.stdout) {
++    const a = output.split("\n"), b = expected.stdout.split("\n");
++    const i = a.findIndex((line, n) => line !== b[n]);
++    console.error(`--verify refused: line ${i + 1} differs from HEAD`);
++    return 1;
++  }
++  console.log(`--verify ${args.verify}: matches HEAD (${proof.summary})`);
++  return 0;
+ }
+ 
+ // realpath, not resolve: a run through a symlink to this script must still execute main()

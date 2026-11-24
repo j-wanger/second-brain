@@ -1,0 +1,40 @@
+96f0d8d00842574e5c00b22fb817b3f825a518ba
+Sat Oct 17 20:04:58 2026 -0400
+win-session-start: test portability for objective-golden, adoption-reader/producer and config-display-text on Windows
+
+Per the Windows triage (docs/reviews/windows-fixes-2026-10-17/rows.json):
+
+- objective-golden.test.mjs: enter()/leave(), runHook()'s env and piTrust()
+  now set/restore USERPROFILE beside HOME (os.homedir() reads USERPROFILE
+  on win32). The two chmod-000 "unreadable file" cases, the mode-000 store
+  case, and the T13/T14 chmod 0o555/0o444 folder/store-not-writable cases
+  SKIP on win32 (chmod does not restrict NTFS the same way, matching the
+  existing T17 pattern in this same file). The 13d hostile-directory-name
+  case swaps LF/ESC for NEL (both NTFS-legal and still inside displayPath's
+  escaped range) on win32, keeping its control-character coverage.
+
+- adoption-producer.test.mjs: the "nl\n## FORGED" unprintable-root case uses
+  a backtick instead of LF on win32 (still refused by printable()). The
+  relative-journal-path case chdir's into NANA_HOME for the block instead
+  of computing relJ with path.relative(process.cwd(), …), which returns an
+  ABSOLUTE path when the checkout and the temp home sit on different
+  drives and — reproduced live while building this fix — litters the repo
+  with a committed rel-journal.jsonl on an unchanged cwd otherwise.
+
+- adoption-reader.test.mjs: storePathFor's HOME-setting line also sets
+  USERPROFILE. The hostile-claims block's forged/aged-out names use LS/NEL
+  instead of LF (still unprintable); the backslash/asterisk name uses
+  underscore/tilde instead (NTFS-legal, still markdown-significant and
+  printable) — verified against the real codeSpanSafe().
+
+- config-display-text.test.mjs: the shared LABEL constant drops its
+  trailing ':' and every hostile PATH uses LS instead of LF on win32 (both
+  NTFS-illegal); the CR/VT line-break-flavour cases SKIP on win32.
+
+Each file's macOS pass count is unchanged (1236, 61, 43, 38) — verified by
+diffing against the pre-edit baseline. map:check and requirements-trace are
+clean.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_017csAddct6odxmmjefavpCV
+

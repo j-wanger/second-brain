@@ -1,0 +1,973 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 0f4bbbb6..139d4b9b 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -3488,8 +3488,8 @@ Read by: A-098 · code: apps/bench/lib/anatomy-labels.mjs
+ 
+ | ID | Requirement | Status | Evidence |
+ |---|---|---|---|
+-| R-3640 | When segmenting Claude Code seat transcripts, anatomy shall retain only configured payload fields under their kind and delivery class with per-type coverage. | implemented | `apps/bench/test/anatomy-seat.test.mjs::R-3640: payload fields kinds delivery and coverage`, `apps/bench/test/anatomy-seat.test.mjs::R-3640: seal seat extraction policy` |
+-| R-3641 | When start signals co-occur, anatomy shall coalesce them into one segment window and mark subsequent work as turn payload independently of owner turns. | implemented | `apps/bench/test/anatomy-seat.test.mjs::R-3641: coalesced starts and turn phases` |
++| R-3640 | When segmenting Claude Code seat transcripts, anatomy shall retain only configured payload fields under their kind and delivery class with per-type coverage, recognizing imported hook status labels and attributing commandless additional context to the preceding same-event hook kind or hook-other. | implemented | `apps/bench/test/anatomy-seat.test.mjs::R-3640: payload fields kinds delivery and coverage`, `apps/bench/test/anatomy-seat.test.mjs::R-3640: seal seat extraction policy`, `apps/bench/test/anatomy-seat.test.mjs::R-3640: public hook labels and commandless attribution` |
++| R-3641 | When start signals co-occur, anatomy shall coalesce boundary, summary and compact hooks across bookkeeping and attachments until assistant work, owner turns, tool results, queued commands or prompt hooks close the window, marking subsequent payload as turn. | implemented | `apps/bench/test/anatomy-seat.test.mjs::R-3641: coalesced starts and turn phases`, `apps/bench/test/anatomy-seat.test.mjs::R-3641: realistic compact attachment order` |
+ | R-3642 | When transcripts repeat UUIDs across resumes or forks, anatomy shall separate inherited payload from uniquely owned corpus payload with order-invariant sessions and counted skips. | implemented | `apps/bench/test/anatomy-seat.test.mjs::R-3642: inherited sessions order invariance and skips` |
+ | R-3643 | When hooks or queued prompts have multiple representations, anatomy shall correlate by window and invocation while retaining separate deliveries and counted ambiguity. | implemented | `apps/bench/test/anatomy-seat.test.mjs::R-3643: hook invocation and queued owner identity` |
+ | R-3644 | When the seat calls tools, anatomy shall classify calls and partition result characters conservatively across their read classes. | implemented | `apps/bench/test/anatomy-seat.test.mjs::R-3644: seat tool classes conserve result characters`, `apps/bench/test/anatomy-seat.test.mjs::R-3644: seal seat class functions` |
+diff --git a/apps/bench/README.md b/apps/bench/README.md
+index f6a84583..723eb447 100644
+--- a/apps/bench/README.md
++++ b/apps/bench/README.md
+@@ -572,6 +572,9 @@ Unknown attachment types aggregate into `attachment-other` so arbitrary type str
+ File starts, compaction signals and SessionStart hooks share one coalescing start window.
+ Assistant work, owner turns, tool results, queued commands and prompt hooks close that window.
+ Later work is `turn` payload even before another owner turn arrives.
++Start-type shares measure only payload recorded before those closing events, not all startup configuration.
++Startup and clear snapshots and instructions recorded after the first owner prompt count as `turn`.
++`unrecorded-system` means no snapshot in the start window, not no snapshot anywhere in the segment.
+ Missing start snapshots or instructions have explicit exclusion reasons.
+ UUID ownership uses earliest timestamps, then session and UUID; physical ties use a private content-derived representative.
+ Resumes and forks retain inherited prefixes; inherited payload contributes to no corpus totals or owner-turn counts.
+diff --git a/apps/bench/lib/anatomy-seat.mjs b/apps/bench/lib/anatomy-seat.mjs
+index de248f77..d33166c8 100644
+--- a/apps/bench/lib/anatomy-seat.mjs
++++ b/apps/bench/lib/anatomy-seat.mjs
+@@ -12,6 +12,7 @@ import { streamEntriesIn, transcriptFiles } from '../../../packages/nana-pack/li
+ import { ownerTurn, textOnly } from '../../../packages/nana-pack/lib/memory-making.mjs';
+ import { WRAPPER_TAGS } from '../../../packages/nana-pack/lib/memory-making-config.mjs';
+ import { SLOT_MARKERS } from '../../../packages/nana-pack/lib/memory-replay-config.mjs';
++import { desiredHooks } from '../../../packages/nana-setup/lib/settings.mjs';
+ import { projectKey } from '../../../packages/nana-setup/lib/project-key.mjs';
+ import { SEAT_POLICY as P, SEAT_CLASS_FUNCTION } from './anatomy-config.mjs';
+ import { segmentPart } from './anatomy-spans.mjs';
+@@ -31,15 +32,19 @@ const bodyOf = e => Array.isArray(e.message?.content) ? e.message.content : [];
+ const hookEvent = a => (a?.hookEvent ?? a?.hookName)?.split(':')[0];
+ const sessionHook = a => ['hook_success', 'hook_additional_context'].includes(a?.type) && hookEvent(a) === 'SessionStart';
+ const boundaryOf = e => e.type === 'compact_boundary' || e.subtype === 'compact_boundary' || e.isCompactSummary || sessionHook(e.attachment);
++const hookLabels = desiredHooks({ hooksDir: '', repoRoot: '' }).filter(h => h.event === 'SessionStart');
+ function hookKind(a) {
+  const command = a.command ?? '';
++ const labelled = hookLabels.find(h => h.entry.statusMessage === command);
++ if (labelled) return hookKind({ command: labelled.spec.script });
+  if (SLOT_MARKERS.hooks.some(marker => command.includes(marker))) return 'shared-memory';
+  return P.hooks.find(([marker]) => command.includes(marker))?.[1] ?? 'hook-other';
+ }
+ function typeOf(a) { return a?.type?.startsWith('ultra_effort_') ? 'ultra_effort' : a?.type; }
+-function standing(e) {
+- const type = typeOf(e.attachment);
+- return type === 'instructions' || P.standing.includes(P.payloads[type]?.[0]);
++function closesWindow(e) {
++ const a = e.attachment;
++ return e.type === 'assistant' || ownerTurn(e) || bodyOf(e).some(p => p.type === 'tool_result') ||
++  a?.type === 'queued_command' || hookEvent(a) === 'UserPromptSubmit' || a?.type === 'hook_cancelled';
+ }
+ function startKind(e) {
+  if (e.type === 'compact_boundary' || e.subtype === 'compact_boundary' || e.isCompactSummary) return 'compact';
+@@ -121,12 +126,13 @@ export async function extractSeatContexts({ repo, projects }) {
+   };
+   // Correlation is per window and tool invocation, never corpus-wide text dedupe.
+   const windows = new Map();
++  let precedingHook;
+   for (const e of sorted) {
+    if (boundaryOf(e)) {
+     const start = startKind(e);
+     if (!window) open(start);
+     else if (start !== 'unknown' && (current.start === 'unknown' || start === 'compact' || current.start === 'startup')) current.start = start;
+-   } else if (!standing(e)) window = false;
++   } else if (closesWindow(e)) window = false;
+    const inherited = Boolean(e.uuid && (owners.get(e.uuid)?.description !== description || owners.get(e.uuid)?.sessionId !== session));
+    current.cwd ||= e.cwd ?? '';
+    if (e.uuid) current.entries.push({ uuid: e.uuid, sourceSession: owners.get(e.uuid)?.sessionId ?? session, inherited, structured: false });
+@@ -144,7 +150,10 @@ export async function extractSeatContexts({ repo, projects }) {
+       push(kind, file.content, e, { delivery: 'recorded-input', identity: file.path ?? kind });
+      }
+     } else if (type === 'hook_success' || type === 'hook_additional_context') {
+-     const raw = mark(strings(a.content)), event = hookEvent(a), kind = event === 'UserPromptSubmit' ? 'knowledge-pull' : hookKind(a);
++     const raw = mark(strings(a.content)), event = hookEvent(a);
++     const previous = precedingHook && hookEvent(precedingHook) === event &&
++      (!a[P.correlation.invocation] || !precedingHook[P.correlation.invocation] || a[P.correlation.invocation] === precedingHook[P.correlation.invocation]) ? precedingHook : undefined;
++     const kind = event === 'UserPromptSubmit' ? 'knowledge-pull' : hookKind(type === 'hook_additional_context' && !a.command ? previous ?? a : a);
+      const p = push(kind, raw, e, { delivery: 'recorded-input', identity: a.command ?? kind, hook: { type, event, invocation: a[P.correlation.invocation] } });
+      if (sessionHook(a) && window) { const group = windows.get(current) ?? []; group.push(p); windows.set(current, group); }
+     } else if (type === 'hook_cancelled') {
+@@ -160,6 +169,7 @@ export async function extractSeatContexts({ repo, projects }) {
+      push(name, mark(fields.flatMap(key => field(a, key.split('.')))), e, { delivery });
+     } else push('attachment-other', '', e);
+    }
++   precedingHook = ['hook_success', 'hook_additional_context'].includes(type) ? (a.command ? a : undefined) : undefined;
+    if (e.isCompactSummary) push('compaction-summary', textOnly(e), e, { delivery: 'recorded-input' });
+    else if (ownerTurn(e)) {
+     const p = push('owner', textOnly(e), e, { delivery: 'recorded-input', identity: e.uuid ?? `${current.id}:p${current.parts.length}`, uuid: e.uuid });
+diff --git a/apps/bench/test/anatomy-seat.test.mjs b/apps/bench/test/anatomy-seat.test.mjs
+index b17f6f1c..7aab7545 100644
+--- a/apps/bench/test/anatomy-seat.test.mjs
++++ b/apps/bench/test/anatomy-seat.test.mjs
+@@ -18,6 +18,7 @@ import { projectKey } from '../../../packages/nana-setup/lib/project-key.mjs';
+ import { segmentPart } from '../lib/anatomy-spans.mjs';
+ import { distinctUnits, assembleParts } from '../lib/anatomy-measures.mjs';
+ import * as C from '../lib/anatomy-config.mjs';
++import { desiredHooks } from '../../../packages/nana-setup/lib/settings.mjs';
+ 
+ const root = tmpDir(path.join(os.tmpdir(), 'seat-anatomy-'));
+ let serial = 0, failures = 0, cases = 0;
+@@ -112,6 +113,36 @@ await test('R-3641: coalesced starts and turn phases', async () => {
+  assert.equal(parts(s).find(p => p.raw === 'continued').phase, 'turn');
+ });
+ 
++// req: R-3641
++await test('R-3641: realistic compact attachment order', async () => {
++ const rows = [snapshot('old'), user('first'), boundary(), instructions([{ type: 'Project', content: 'rules' }]),
++  attachment('session_context', { context: 'context' }), attachment('date', { date: 'date' }), user('summary', { isCompactSummary: true }),
++  attachment('total_tokens_reminder', { text: 'tokens' }), attachment('file', { content: 'file' }), attachment('task_status', { text: 'task' }),
++  attachment('invoked_skills', { skills: [{ content: 'skill' }] }), attachment('skill_listing', { content: 'tools' }),
++  attachment('deferred_tools_delta', { addedLines: ['delta'] }), attachment('environment', { snapshot: 'env' }), attachment('model', { text: 'model' }),
++  hook('refresh', 'compact'), snapshot('new')];
++ for (const [eol, final] of [['\n', true], ['\r\n', true], ['\r\n', false]]) {
++  const s = await segment(fixture([{ rows, eol, final }]));
++  assert.equal(s.contexts.length, 2);
++  assert.equal(s.contexts[1].start, 'compact');
++  assert(s.contexts[1].parts.every(p => p.phase === 'standing'));
++  assert.deepEqual(s.contexts[1].excluded, []);
++ }
++});
++
++// req: R-3640
++await test('R-3640: public hook labels and commandless attribution', async () => {
++ const hooks = desiredHooks({ hooksDir: '/synthetic/hooks', repoRoot: '/synthetic/repo' }).filter(h => h.event === 'SessionStart');
++ const expected = ['objective', 'adoption', 'shared-memory', 'roster-notice'];
++ for (const [i, h] of hooks.entries()) {
++  const s = await segment(fixture([{ rows: [hook('success', 'startup', { command: h.entry.statusMessage }),
++   attachment('hook_additional_context', { hookEvent: 'SessionStart', content: 'additional' })] }]));
++  assert.deepEqual(parts(s).map(p => p.name), [expected[i], expected[i]]);
++ }
++ const s = await segment(fixture([{ rows: [attachment('hook_additional_context', { hookEvent: 'SessionStart', content: 'orphan' })] }]));
++ assert.equal(parts(s)[0].name, 'hook-other');
++});
++
+ // req: R-3642
+ await test('R-3642: inherited sessions order invariance and skips', async () => {
+  const prefix = [{ ...snapshot('system'), uuid: 'shared-system', timestamp: '2026-01-01T00:00:00Z' }, user('prefix', { uuid: 'shared-owner', timestamp: '2026-01-01T00:00:01Z' })];
+@@ -135,7 +166,7 @@ await test('R-3643: hook invocation and queued owner identity', async () => {
+  const q = s => attachment('queued_command', { prompt: s, humanTurn: true });
+  const s = await segment(fixture([{ rows: [snapshot('s'), hook('same', 'startup', { toolUseID: 'h1' }), additional('same', 'h1'), hook('{"additionalContext":"json"}', 'startup', { toolUseID: 'h2' }), additional('json', 'h2'), user('one'), hook('same', 'resume', { toolUseID: 'h3' }), user('two'), hook('changed', 'resume', { toolUseID: 'h4' }), hook('a', 'resume'), hook('b', 'resume'), additional('unsettled'), q('queued'), user('queued'), q('absent'), user('repeat'), user('repeat')] }]));
+  const r = await report(s);
+- assert.equal(size(parts(s), 'objective'), 4 + 28 + 4 + 7 + 1 + 1);
++ assert.equal(size(parts(s), 'objective'), 4 + 28 + 4 + 7 + 1 + 1 + 9);
+  assert.equal(r.repeats.repeatedDelivery.chars, 4 + 7 + 1 + 1);
+  assert.equal(r.ownerTurns, 6); assert.equal(r.events.find(e => e.reason === 'queued-unmatched').count, 1);
+  assert.equal(r.ambiguous.find(e => e.reason === 'hook-correlation').count, 1);
+diff --git a/docs/code-map.md b/docs/code-map.md
+index 80b138e4..e1955040 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -121,7 +121,7 @@ The desk, the bench and this repo's own scripts — the entry points. They may i
+ - **effects** — disk (explicit transcript roots only)
+ - **errors** — Read failures propagate to the sanitized CLI boundary.
+ - **callers** — `apps/bench/lib/anatomy.mjs`
+-- **callees** — `apps/bench/lib/anatomy-config.mjs`, `apps/bench/lib/anatomy-pulls.mjs`, `apps/bench/lib/anatomy-spans.mjs`, `packages/nana-pack/lib/claude-transcript.mjs`, `packages/nana-pack/lib/memory-making-config.mjs`, `packages/nana-pack/lib/memory-making.mjs`, `packages/nana-pack/lib/memory-replay-config.mjs`, `packages/nana-setup/lib/project-key.mjs`
++- **callees** — `apps/bench/lib/anatomy-config.mjs`, `apps/bench/lib/anatomy-pulls.mjs`, `apps/bench/lib/anatomy-spans.mjs`, `packages/nana-pack/lib/claude-transcript.mjs`, `packages/nana-pack/lib/memory-making-config.mjs`, `packages/nana-pack/lib/memory-making.mjs`, `packages/nana-pack/lib/memory-replay-config.mjs`, `packages/nana-setup/lib/project-key.mjs`, `packages/nana-setup/lib/settings.mjs`
+ 
+ ### `apps/bench/lib/anatomy-sessions.mjs`
+ 
+@@ -317,7 +317,7 @@ The desk, the bench and this repo's own scripts — the entry points. They may i
+ - **effects** — disk (OS-temp fixtures), process (bounded synthetic git)
+ - **errors** — Assertions set exit 1 and print only source locations.
+ - **callers** — —
+-- **callees** — `apps/bench/lib/anatomy-config.mjs`, `apps/bench/lib/anatomy-measures.mjs`, `apps/bench/lib/anatomy-spans.mjs`, `apps/bench/lib/anatomy.mjs`, `apps/bench/test/tmp-dir.mjs`, `packages/nana-pack/lib/claude-transcript.mjs`, `packages/nana-setup/lib/project-key.mjs`
++- **callees** — `apps/bench/lib/anatomy-config.mjs`, `apps/bench/lib/anatomy-measures.mjs`, `apps/bench/lib/anatomy-spans.mjs`, `apps/bench/lib/anatomy.mjs`, `apps/bench/test/tmp-dir.mjs`, `packages/nana-pack/lib/claude-transcript.mjs`, `packages/nana-setup/lib/project-key.mjs`, `packages/nana-setup/lib/settings.mjs`
+ 
+ ### `apps/bench/test/anatomy.test.mjs`
+ 
+@@ -5214,7 +5214,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **outputs** — shq() single-quoted paths; tokenize() argv or null; commandInvokes() boolean; entryInvokes() boolean; desiredHooks(); hookTargets(); knowledgeHookHealthy(); mergeRepoHooks(); validateShape(); hasHook(); mergeHooks() { settings (mutated in place), added labels, changed }; removeRetiredContextHook(); removeInstallerHooks(); installerTarget(); serialize() JSON text; WIN_VERIFIER_MATCHER; CLAUDE_CODE_EXEC_FLOOR
+ - **effects** — disk (reads only)
+ - **errors** — none thrown — validateShape returns the reason the shape cannot be extended, and any command that is unparseable or carries a shell operator reads as NOT installed
+-- **callers** — `packages/nana-pack/tests/hive-city.test.mjs`, `packages/nana-pack/tests/templates-render.test.mjs`, `packages/nana-setup/lib/doctor.mjs`, `packages/nana-setup/lib/hook-health.mjs`, `packages/nana-setup/lib/settings-lock.mjs`, `packages/nana-setup/lib/stale-copies.mjs`, `packages/nana-setup/lib/steps.mjs`, `packages/nana-setup/lib/uninstall.mjs`, `packages/nana-setup/tests/hook-deadlines.test.mjs`, `packages/nana-setup/tests/hook-producers.test.mjs`, `packages/nana-setup/tests/hooks-win32-exec.test.mjs`, `packages/nana-setup/tests/install.test.mjs`, `packages/nana-setup/tests/settings-merge.test.mjs`, `packages/nana-setup/tests/uninstall.test.mjs`, `packages/nana-setup/tests/verifier-pipe.test.mjs`, `packages/nana-setup/tests/win32-degrade.test.mjs`, `packages/nana-setup/tests/win32-hook-repair.test.mjs`
++- **callers** — `apps/bench/lib/anatomy-seat.mjs`, `apps/bench/test/anatomy-seat.test.mjs`, `packages/nana-pack/tests/hive-city.test.mjs`, `packages/nana-pack/tests/templates-render.test.mjs`, `packages/nana-setup/lib/doctor.mjs`, `packages/nana-setup/lib/hook-health.mjs`, `packages/nana-setup/lib/settings-lock.mjs`, `packages/nana-setup/lib/stale-copies.mjs`, `packages/nana-setup/lib/steps.mjs`, `packages/nana-setup/lib/uninstall.mjs`, `packages/nana-setup/tests/hook-deadlines.test.mjs`, `packages/nana-setup/tests/hook-producers.test.mjs`, `packages/nana-setup/tests/hooks-win32-exec.test.mjs`, `packages/nana-setup/tests/install.test.mjs`, `packages/nana-setup/tests/settings-merge.test.mjs`, `packages/nana-setup/tests/uninstall.test.mjs`, `packages/nana-setup/tests/verifier-pipe.test.mjs`, `packages/nana-setup/tests/win32-degrade.test.mjs`, `packages/nana-setup/tests/win32-hook-repair.test.mjs`
+ - **callees** — `packages/nana-pack/lib/real-path.mjs`, `packages/nana-setup/lib/memory-end-config.mjs`
+ 
+ ### `packages/nana-setup/lib/shared-memory-config.mjs`
+diff --git a/docs/reviews/seat-anatomy-2026-11-02/r1-counts-run.txt b/docs/reviews/seat-anatomy-2026-11-02/r1-counts-run.txt
+new file mode 100644
+index 00000000..c8fce75e
+--- /dev/null
++++ b/docs/reviews/seat-anatomy-2026-11-02/r1-counts-run.txt
+@@ -0,0 +1 @@
++counts regenerated: 14 sessions, 72 segments
+diff --git a/docs/reviews/seat-anatomy-2026-11-02/r1-fix-report.md b/docs/reviews/seat-anatomy-2026-11-02/r1-fix-report.md
+new file mode 100644
+index 00000000..1d6e3a92
+--- /dev/null
++++ b/docs/reviews/seat-anatomy-2026-11-02/r1-fix-report.md
+@@ -0,0 +1,54 @@
++# Round 1 fixes — FEAT-042
++
++## Closures
++
++- MUST / R-3641: only assistant work, owner turns, tool results, queues and prompt hooks close the start window. The realistic boundary-to-snapshot fixture includes every attachment in the review's order, plus model. It pins two segments, standing payload throughout the compact segment, and no missing-start exclusions. LF/CRLF, trailing spaces/tabs and missing-final-newline variants pass.
++- SHOULD 1: chose precise measurement wording rather than overriding the start-window contract. `apps/bench/README.md` and `seat-counts.md` say startup/clear instructions and snapshots after the first owner prompt count as turn payload. Missing-system means absent within the start window only.
++- SHOULD 2 / R-3640: imported `desiredHooks` from `packages/nana-setup/lib/settings.mjs`; status labels are never retyped. Existing filename policy and shared-memory markers remain fallbacks. Commandless additional context uses the immediately preceding same-event hook's kind, subject to compatible invocation ids; an orphan remains hook-other.
++
++## Files and rows
++
++- `REQUIREMENTS.md`: narrowed/extended existing R-3640 and R-3641; no new IDs, features or tunables.
++- `apps/bench/lib/anatomy-seat.mjs`: close-event predicate, imported status recognition, local preceding-hook attribution.
++- `apps/bench/test/anatomy-seat.test.mjs`: two new tagged fixture tests required by this brief. Each public SessionStart label has a case, including commandless context; orphan case included.
++- Existing assertion edited: R-3643 objective total adds nine chars because the existing `unsettled` additional-context payload now belongs to its preceding objective hook. No other existing assertion changed; no test deleted.
++- `apps/bench/README.md`: start-window measurement limits.
++- `docs/code-map.md`: regenerated import graph.
++- `docs/reviews/seat-anatomy-2026-11-02/seat-counts.md`: regenerated real-transcript counts with the lane adapter and reportSlots directly in memory. Fourteen sessions, 72 segments. No transcript text, owner text or session ids were written or printed.
++- Round-1 evidence files live beside this report.
++
++## Mutation pairs
++
++| Test | Wrong code | Wrong exit | Fixed exit | Evidence |
++|---|---|---:|---:|---|
++| R-3641 realistic compact attachment order | Original close-on-non-standing implementation | 1 | 0 | r1-wrong-code.txt, r1-seat-tests.txt |
++| R-3640 public labels and commandless attribution | Original filename-only implementation | 1 | 0 | r1-wrong-code.txt, r1-seat-tests.txt |
++| Same R-3640 test | New status recognition retained, preceding-hook attribution removed from code | 1 | 0 | r1-wrong-inheritance.txt, r1-seat-tests.txt |
++
++No assertion was inverted. The original red run preceded implementation. Every async case is awaited under the existing per-case limit. Fixtures write only OS-temp directories. No suite test runs, imports or copies a seat script.
++
++## Commands and exits
++
++All commands below exited 0 except the intentional wrong-code runs (1).
++
++- `npm run map:impact -- apps/bench/lib/anatomy-seat.mjs apps/bench/lib/anatomy-config.mjs` (before code edits).
++- `node scripts/test.mjs anatomy-seat.test.mjs anatomy.test.mjs anatomy-labels.test.mjs memory-making.test.mjs memory-shaping.test.mjs memory-replay.test.mjs writing-trial-extractor.test.mjs`: 8 files, 142 checks passed. The filename selector also includes context-anatomy.test.mjs.
++- `node apps/bench/test/anatomy-seat.test.mjs`: 13/13 checks.
++- `SEAT_RECORD_GOLDEN="$TMPDIR/seat-anatomy-r1-golden.json" node apps/bench/test/anatomy-seat.test.mjs`, then `cmp "$TMPDIR/seat-anatomy-r1-golden.json" docs/reviews/seat-anatomy-2026-11-02/builder-golden.json`: byte-equal. The committed golden is unchanged.
++- `node packages/nana-pack/tests/test-runner.test.mjs`.
++- `npm run map`, `npm run map:check`, `npm run readme:check`.
++- `NODE_NO_WARNINGS=1 node scripts/requirements-trace.mjs`.
++- `NODE_NO_WARNINGS=1 node scripts/requirements-tree.mjs --check`.
++- `node scripts/known-bugs.mjs --root .`.
++- `node scripts/lane-class.mjs --root . --files apps/bench/lib/anatomy-seat.mjs,apps/bench/test/anatomy-seat.test.mjs,apps/bench/README.md,REQUIREMENTS.md`: ordinary.
++- `git diff --check`.
++- Real-count regeneration: `node "$TMPDIR/seat-anatomy-r1-counts.mjs"`. This one-off command imports `extractSeatContexts` and `reportSlots` from this lane, reads the canonical checkout's Claude project key, and renders counts only to seat-counts.md. It creates no private transcript store.
++- `node scripts/identity-scan.mjs --root .` runs after staging.
++
++## Precedent and limits
++
++The existing streaming adapter, coalescing window, policy vocabulary, SLOT_MARKERS and public settings producer remain the precedents. No helper was copied or moved. The status source is imported through public desiredHooks, not extracted from private settings implementation. Departure: count regeneration calls the same public adapter/report functions in memory instead of the segment/store CLI, because this brief forbids writing transcript text.
++
++No listed known bug was fixed or modified. No findings are claimed from function shares. The full suite is delegated to CI under AGENTS.md; no locked full suite or CI reader is run.
++
++Not done: live `/context` comparison remains a seat-only task outside this fix brief. The previous private correction-label input was unavailable, so correction totals were not regenerated or inferred; the regenerated baseline explicitly states this limitation. No model sessions, subagents, GitHub issue operations or credential reads occurred.
+diff --git a/docs/reviews/seat-anatomy-2026-11-02/r1-golden-test.txt b/docs/reviews/seat-anatomy-2026-11-02/r1-golden-test.txt
+new file mode 100644
+index 00000000..61bb2d57
+--- /dev/null
++++ b/docs/reviews/seat-anatomy-2026-11-02/r1-golden-test.txt
+@@ -0,0 +1,14 @@
++PASS R-3640: payload fields kinds delivery and coverage
++PASS R-3641: coalesced starts and turn phases
++PASS R-3641: realistic compact attachment order
++PASS R-3640: public hook labels and commandless attribution
++PASS R-3642: inherited sessions order invariance and skips
++PASS R-3643: hook invocation and queued owner identity
++PASS R-3644: seat tool classes conserve result characters
++PASS R-3645: complete kind totals and distinct repeat denominators
++PASS R-3646: correction joins distinguish all outcomes and sources
++PASS R-3647: every seat command keeps tripwires private
++PASS R-3648: reusable adapters labels and builder golden regression
++PASS R-3640: seal seat extraction policy
++PASS R-3644: seal seat class functions
++seat anatomy: 13/13 checks passed
+diff --git a/docs/reviews/seat-anatomy-2026-11-02/r1-identity-check.txt b/docs/reviews/seat-anatomy-2026-11-02/r1-identity-check.txt
+new file mode 100644
+index 00000000..f50ff19f
+--- /dev/null
++++ b/docs/reviews/seat-anatomy-2026-11-02/r1-identity-check.txt
+@@ -0,0 +1 @@
++summary files=6339 findings=0 totals=5,0,0,4
+diff --git a/docs/reviews/seat-anatomy-2026-11-02/r1-known-bugs-check.txt b/docs/reviews/seat-anatomy-2026-11-02/r1-known-bugs-check.txt
+new file mode 100644
+index 00000000..7e6eaf35
+--- /dev/null
++++ b/docs/reviews/seat-anatomy-2026-11-02/r1-known-bugs-check.txt
+@@ -0,0 +1,2 @@
++FEAT-013.md: size: bytes=51503 lines=205
++summary names=0 sizes=1
+diff --git a/docs/reviews/seat-anatomy-2026-11-02/r1-lane-class.txt b/docs/reviews/seat-anatomy-2026-11-02/r1-lane-class.txt
+new file mode 100644
+index 00000000..3de36105
+--- /dev/null
++++ b/docs/reviews/seat-anatomy-2026-11-02/r1-lane-class.txt
+@@ -0,0 +1 @@
++ordinary
+diff --git a/docs/reviews/seat-anatomy-2026-11-02/r1-map-check.txt b/docs/reviews/seat-anatomy-2026-11-02/r1-map-check.txt
+new file mode 100644
+index 00000000..3f8485a0
+--- /dev/null
++++ b/docs/reviews/seat-anatomy-2026-11-02/r1-map-check.txt
+@@ -0,0 +1,5 @@
++
++> nana-pi@0.5.0 map:check
++> node scripts/code-map.mjs --check
++
++code map: 594 modules over scripts, apps/desk, apps/bench, apps/hive, packages/nana-pack/lib, packages/nana-pack/bin, packages/nana-pack/extensions, packages/nana-knowledge/lib, packages/nana-knowledge/bin, packages/nana-knowledge/extensions, packages/nana-stage/lib, packages/nana-stage/extensions, packages/nana-setup/lib, packages/nana-setup/bin, packages/nana-setup/claude/hooks, packages/nana-pack/tests, packages/nana-knowledge/tests, packages/nana-stage/tests, packages/nana-setup/tests, apps/desk/test, apps/bench/test; 0 without a usable contract header; 3 exempt; 0 problem(s)
+diff --git a/docs/reviews/seat-anatomy-2026-11-02/r1-map-generate.txt b/docs/reviews/seat-anatomy-2026-11-02/r1-map-generate.txt
+new file mode 100644
+index 00000000..ec1e4b6f
+--- /dev/null
++++ b/docs/reviews/seat-anatomy-2026-11-02/r1-map-generate.txt
+@@ -0,0 +1,5 @@
++
++> nana-pi@0.5.0 map
++> node scripts/code-map.mjs --write
++
++docs/code-map.md: 594 modules
+diff --git a/docs/reviews/seat-anatomy-2026-11-02/r1-readme-check.txt b/docs/reviews/seat-anatomy-2026-11-02/r1-readme-check.txt
+new file mode 100644
+index 00000000..ea76e489
+--- /dev/null
++++ b/docs/reviews/seat-anatomy-2026-11-02/r1-readme-check.txt
+@@ -0,0 +1,5 @@
++
++> nana-pi@0.5.0 readme:check
++> node scripts/readme-check.mjs
++
++readme: 1076 claims checked; 0 problem(s)
+diff --git a/docs/reviews/seat-anatomy-2026-11-02/r1-seat-tests.txt b/docs/reviews/seat-anatomy-2026-11-02/r1-seat-tests.txt
+new file mode 100644
+index 00000000..61bb2d57
+--- /dev/null
++++ b/docs/reviews/seat-anatomy-2026-11-02/r1-seat-tests.txt
+@@ -0,0 +1,14 @@
++PASS R-3640: payload fields kinds delivery and coverage
++PASS R-3641: coalesced starts and turn phases
++PASS R-3641: realistic compact attachment order
++PASS R-3640: public hook labels and commandless attribution
++PASS R-3642: inherited sessions order invariance and skips
++PASS R-3643: hook invocation and queued owner identity
++PASS R-3644: seat tool classes conserve result characters
++PASS R-3645: complete kind totals and distinct repeat denominators
++PASS R-3646: correction joins distinguish all outcomes and sources
++PASS R-3647: every seat command keeps tripwires private
++PASS R-3648: reusable adapters labels and builder golden regression
++PASS R-3640: seal seat extraction policy
++PASS R-3644: seal seat class functions
++seat anatomy: 13/13 checks passed
+diff --git a/docs/reviews/seat-anatomy-2026-11-02/r1-test-runner.txt b/docs/reviews/seat-anatomy-2026-11-02/r1-test-runner.txt
+new file mode 100644
+index 00000000..65959480
+--- /dev/null
++++ b/docs/reviews/seat-anatomy-2026-11-02/r1-test-runner.txt
+@@ -0,0 +1,55 @@
++PASS collects every test file directly under a package tests dir 
++PASS collection does not recurse and takes only .test.mjs files 
++PASS a path segment named fixtures is never collected 
++PASS each file runs with --experimental-strip-types from its package dir 
++PASS each file gets a fresh temp HOME and USERPROFILE, not the real one 
++PASS the temp HOME is per file, not shared between files 
++PASS every child disables git auto gc without replacing caller git config entries 
++PASS a failing file's TMPDIR and leaked contents are removed 
++PASS a file that exits non-zero is FAIL and the run exits 1 
++PASS a file killed by a signal is FAIL, naming the signal 
++PASS a FAIL line from an exit-0 file is a WARN and does not flip the verdict 
++PASS an exit-0 file that printed only SKIP lines is FAIL without a declared precondition 
++PASS a silent exit-0 file is FAIL without a declared precondition 
++PASS without --verbose a passing file's output is hidden and a failing file's diagnostic lines are shown 
++PASS in non-verbose mode a failing file prints its first 20 failing check lines 
++PASS one line per file, then a totals line with both tallies, exiting 1 on a failure 
++PASS each test gets a unique TMPDIR and the runner removes leaked temp contents 
++PASS ambient NANA_ vars are scrubbed from the child env and NANA_TEST_ knobs are kept 
++PASS PI_CODING_AGENT_DIR is scrubbed too and the rest of PI_ is left alone 
++PASS CLAUDE_CONFIG_DIR is scrubbed from the child env 
++PASS a file declared unrunnable on this platform SKIPs with its reason printed 
++PASS study tasks SKIP only when their declared extension prerequisite is absent 
++PASS study tasks run when their declared extension prerequisite exists 
++PASS R-1986: checkout spelling skips exactly when the temporary volume has no second letter-case spelling 
++PASS a substring argument runs only the files whose repo-relative path contains it 
++PASS --verbose streams a passing file's own output 
++PASS no match says so, exits 1, and still removes its scratch dir 
++PASS NANA_TEST_TIMEOUT_MS sets the per-file timeout and a timed-out file is FAIL 
++PASS the timeout kill takes the child's whole process tree with it 
++PASS the scratch dir is removed after the run 
++PASS a timed-out file's TMPDIR and leaked contents are removed 
++PASS tracked mutation fails naming the tracked file while untracked files do not appear 
++PASS tracked mutation is detected when the file was already dirty before the run 
++PASS staging an already-dirty tracked file is detected without a working-tree change 
++PASS after a child exits the runner waits only a bounded drain for stdio to close 
++PASS termination cleans the active process tree and runner temp roots (external signals on POSIX; handler trigger on Windows) 
++PASS --self-test adds the runner's own fixtures, each gets its expected verdict, and the run exits non-zero 
++PASS NANA_TEST_SELFTEST=1 is the same as --self-test 
++PASS R-1270: with the coverage knob unset, the runner prints no knob line, writes no record or completion file, and passes the caller's NODE_V8_COVERAGE and NODE_OPTIONS unchanged, absent or set 
++PASS R-2546: with the record knob set, the runner writes one run record with every file's label, seconds and cause, each unnamed failure, the exit code, wall seconds, job count, platform and coverage 
++PASS R-2753: the run record names the default per-file time limit the runner applied 
++PASS R-3433: whole-run records carry the actual path filters, empty for an unfiltered run 
++PASS R-2880: a record-fixture file that passes after 1 second is labelled PASS with no cause, and the file that outlives the record limit is labelled FAIL timed out, serial and parallel 
++PASS seal: the record fixture's per-file limit is 5 seconds, its slow file passes after 1 second and its timing-out file ends itself after 25 seconds 
++PASS the source check detects direct mkdtemp calls while ignoring only generated leak fixtures 
++PASS the shared temp helper removes its registered root when the process exits 
++PASS R-2666: a finished file whose temp folder stays busy gets one FAIL line naming the file, the folder and the code, counts as one failure, and every other file still runs, serial and parallel 
++PASS seal: a finished file's temp folder removal retries 5 times on a 100 ms step 
++PASS R-1380: win32 SKIPs each file on the declared Windows skip list with its reason and never starts it 
++PASS R-1381: off win32 each file on the declared Windows skip list runs 
++PASS R-1382: win32 still runs each desk and bench file off the declared Windows skip list 
++PASS R-1383: the declared Windows skip list names only collected desk and bench test files 
++PASS R-1521: the declared Windows skip list names no bench test file 
++
++all checks passed
+diff --git a/docs/reviews/seat-anatomy-2026-11-02/r1-touched-tests.txt b/docs/reviews/seat-anatomy-2026-11-02/r1-touched-tests.txt
+new file mode 100644
+index 00000000..2ed0a74b
+--- /dev/null
++++ b/docs/reviews/seat-anatomy-2026-11-02/r1-touched-tests.txt
+@@ -0,0 +1,10 @@
++PASS  packages/nana-pack/tests/context-anatomy.test.mjs          11 pass  27.8s
++PASS  packages/nana-pack/tests/memory-making.test.mjs            24 pass  0.2s
++PASS  packages/nana-pack/tests/memory-replay.test.mjs            20 pass  0.5s
++PASS  packages/nana-pack/tests/memory-shaping.test.mjs           20 pass  0.4s
++PASS  packages/nana-pack/tests/writing-trial-extractor.test.mjs  15 pass  0.1s
++PASS  apps/bench/test/anatomy-labels.test.mjs                    30 pass  1.3s
++PASS  apps/bench/test/anatomy-seat.test.mjs                      13 pass  0.4s
++PASS  apps/bench/test/anatomy.test.mjs                           9 pass  1.0s
++
++8 files: 8 PASS, 0 FAIL, 0 SKIP, 0 WARN · checks: 142 pass, 0 fail, 0 skip · 32.0s
+diff --git a/docs/reviews/seat-anatomy-2026-11-02/r1-trace-check.txt b/docs/reviews/seat-anatomy-2026-11-02/r1-trace-check.txt
+new file mode 100644
+index 00000000..b26292c0
+--- /dev/null
++++ b/docs/reviews/seat-anatomy-2026-11-02/r1-trace-check.txt
+@@ -0,0 +1,2 @@
++requirements: 2455 total (2198 implemented · 7 planned · 55 retired · 190 untested · 5 violated); 2198 traced by tests
++ears: 0 rows off form (allowance 0)
+diff --git a/docs/reviews/seat-anatomy-2026-11-02/r1-tree-check.txt b/docs/reviews/seat-anatomy-2026-11-02/r1-tree-check.txt
+new file mode 100644
+index 00000000..a1e806d8
+--- /dev/null
++++ b/docs/reviews/seat-anatomy-2026-11-02/r1-tree-check.txt
+@@ -0,0 +1,2 @@
++requirements tree: 0 problems; rows 2455; features 43
++deliverables: 21 of 23 made and read by code, 21 more parked
+diff --git a/docs/reviews/seat-anatomy-2026-11-02/r1-writing-check.txt b/docs/reviews/seat-anatomy-2026-11-02/r1-writing-check.txt
+new file mode 100644
+index 00000000..cfc782d4
+--- /dev/null
++++ b/docs/reviews/seat-anatomy-2026-11-02/r1-writing-check.txt
+@@ -0,0 +1,41 @@
++-:1: verdict: first sentence "MUST / R-3641: only assistant work, owner turns, tool results, queues and prompt hooks close the start window." carries no verdict word
++-:6: identifier: `apps/bench/README.md`
++-:6: identifier: `seat-counts.md`
++-:7: identifier: `desiredHooks`
++-:7: identifier: `packages/nana-setup/lib/settings.mjs`
++-:11: identifier: `REQUIREMENTS.md`
++-:12: identifier: `apps/bench/lib/anatomy-seat.mjs`
++-:13: identifier: `apps/bench/test/anatomy-seat.test.mjs`
++-:14: identifier: `unsettled`
++-:15: identifier: `apps/bench/README.md`
++-:16: identifier: `docs/code-map.md`
++-:17: passive: passive candidate: "written" in "No transcript text, owner text or session ids were written or printed."
++-:17: identifier: `docs/reviews/seat-anatomy-2026-11-02/seat-counts.md`
++-:28: passive: passive candidate: "inverted" in "No assertion was inverted."
++-:28: passive: passive candidate: "awaited" in "Every async case is awaited under the existing per-case limit."
++-:34: identifier: `npm run map:impact -- apps/bench/lib/anatomy-seat.mjs apps/bench/lib/anatomy-config.mjs`
++-:35: identifier: `node scripts/test.mjs anatomy-seat.test.mjs anatomy.test.mjs anatomy-labels.test.mjs memory-making.test.mjs memory-shaping.test.mjs memory-replay.test.mjs writing-trial-extractor.test.mjs`
++-:36: identifier: `node apps/bench/test/anatomy-seat.test.mjs`
++-:37: passive: passive candidate: "unchanged" in "The committed golden is unchanged."
++-:37: identifier: `SEAT_RECORD_GOLDEN="$TMPDIR/seat-anatomy-r1-golden.json" node apps/bench/test/anatomy-seat.test.mjs`
++-:37: identifier: `cmp "$TMPDIR/seat-anatomy-r1-golden.json" docs/reviews/seat-anatomy-2026-11-02/builder-golden.json`
++-:38: identifier: `node packages/nana-pack/tests/test-runner.test.mjs`
++-:39: identifier: `npm run map`
++-:39: identifier: `npm run map:check`
++-:39: identifier: `npm run readme:check`
++-:40: identifier: `NODE_NO_WARNINGS=1 node scripts/requirements-trace.mjs`
++-:41: identifier: `NODE_NO_WARNINGS=1 node scripts/requirements-tree.mjs --check`
++-:42: identifier: `node scripts/known-bugs.mjs --root .`
++-:43: identifier: `node scripts/lane-class.mjs --root . --files apps/bench/lib/anatomy-seat.mjs,apps/bench/test/anatomy-seat.test.mjs,apps/bench/README.md,REQUIREMENTS.md`
++-:44: identifier: `git diff --check`
++-:45: identifier: `node "$TMPDIR/seat-anatomy-r1-counts.mjs"`
++-:45: identifier: `extractSeatContexts`
++-:45: identifier: `reportSlots`
++-:46: identifier: `node scripts/identity-scan.mjs --root .`
++-:50: passive: passive candidate: "copied" in "No helper was copied or moved."
++-:50: passive: passive candidate: "imported" in "The status source is imported through public desiredHooks, not extracted from private settings implementation."
++-:52: passive: passive candidate: "fixed" in "No listed known bug was fixed or modified."
++-:52: passive: passive candidate: "claimed" in "No findings are claimed from function shares."
++-:52: passive: passive candidate: "delegated" in "The full suite is delegated to CI under AGENTS.md; no locked full suite or CI reader is run."
++-:54: identifier: `/context`
++summary sentences=54 words=547 over=0 passive=9 banned=0 verdict=0/1 identifiers=30
+diff --git a/docs/reviews/seat-anatomy-2026-11-02/r1-wrong-code.txt b/docs/reviews/seat-anatomy-2026-11-02/r1-wrong-code.txt
+new file mode 100644
+index 00000000..7beea148
+--- /dev/null
++++ b/docs/reviews/seat-anatomy-2026-11-02/r1-wrong-code.txt
+@@ -0,0 +1,16 @@
++PASS R-3640: payload fields kinds delivery and coverage
++PASS R-3641: coalesced starts and turn phases
++FAIL R-3641: realistic compact attachment order
++assertion anatomy-seat.test.mjs:126:10
++FAIL R-3640: public hook labels and commandless attribution
++assertion anatomy-seat.test.mjs:140:10
++PASS R-3642: inherited sessions order invariance and skips
++PASS R-3643: hook invocation and queued owner identity
++PASS R-3644: seat tool classes conserve result characters
++PASS R-3645: complete kind totals and distinct repeat denominators
++PASS R-3646: correction joins distinguish all outcomes and sources
++PASS R-3647: every seat command keeps tripwires private
++PASS R-3648: reusable adapters labels and builder golden regression
++PASS R-3640: seal seat extraction policy
++PASS R-3644: seal seat class functions
++seat anatomy: 11/13 checks passed
+diff --git a/docs/reviews/seat-anatomy-2026-11-02/r1-wrong-inheritance.txt b/docs/reviews/seat-anatomy-2026-11-02/r1-wrong-inheritance.txt
+new file mode 100644
+index 00000000..604efb5f
+--- /dev/null
++++ b/docs/reviews/seat-anatomy-2026-11-02/r1-wrong-inheritance.txt
+@@ -0,0 +1,16 @@
++PASS R-3640: payload fields kinds delivery and coverage
++PASS R-3641: coalesced starts and turn phases
++PASS R-3641: realistic compact attachment order
++FAIL R-3640: public hook labels and commandless attribution
++assertion anatomy-seat.test.mjs:140:10
++PASS R-3642: inherited sessions order invariance and skips
++FAIL R-3643: hook invocation and queued owner identity
++assertion anatomy-seat.test.mjs:169:9
++PASS R-3644: seat tool classes conserve result characters
++PASS R-3645: complete kind totals and distinct repeat denominators
++PASS R-3646: correction joins distinguish all outcomes and sources
++PASS R-3647: every seat command keeps tripwires private
++PASS R-3648: reusable adapters labels and builder golden regression
++PASS R-3640: seal seat extraction policy
++PASS R-3644: seal seat class functions
++seat anatomy: 11/13 checks passed
+diff --git a/docs/reviews/seat-anatomy-2026-11-02/seat-counts.md b/docs/reviews/seat-anatomy-2026-11-02/seat-counts.md
+index 7813c247..e6dfae67 100644
+--- a/docs/reviews/seat-anatomy-2026-11-02/seat-counts.md
++++ b/docs/reviews/seat-anatomy-2026-11-02/seat-counts.md
+@@ -1,123 +1,350 @@
+ # Seat context anatomy — counts only (2026-11-03)
+ 
+-Made by the seat after build 2 with `anatomy.mjs segment --role seat --runtime claude-code` over this repository's Claude Code project folder, then `report --corrections` with the private memory labels. Counts only: no excerpt, no session id, no owner text. The private store stays outside git.
++Regenerated after round 1 using the lane adapter and reportSlots directly in memory. No transcript text, owner text or session ids were written. The command uses the canonical checkout as the transcript project key, not the lane worktree.
+ 
+-**What these numbers can claim:** recorded payload is not delivered context; UTF-16 chars are not tokens; function rule shares are not findings. Denominator: unique owned main-thread payload chars; recorded-input only for headline shares; unknown separate; subagent files are not enumerated.
++**Interpretation:** recorded payload is not delivered context; UTF-16 chars are not tokens; function rule shares are not findings. Denominator: unique owned main-thread payload chars; recorded-input only for headline shares; unknown separate; subagent files are not enumerated.
+ 
+-Recorded-input chars: 6,766,743. Unknown-delivery chars (kept out of shares): 12,121,230.
++Recorded-input chars: 6,874,920. Unknown-delivery chars: 12,185,468.
+ 
+-Sessions: 14. Segments: 132. Owner turns: 344.
++Sessions: 14. Segments: 72. Owner turns: 344.
+ 
+ ## Kinds, whole sessions (recorded-input shares)
+ 
+ | Kind | Chars | Share % |
+-|---|---:|---:|
+-| project-instructions | 1,592,270 | 23.53 |
+-| system-prompt | 1,577,169 | 23.31 |
+-| compaction-summary | 939,878 | 13.89 |
+-| auto-memory | 607,437 | 8.98 |
+-| shared-memory | 493,363 | 7.29 |
+-| nana-soul | 392,174 | 5.8 |
+-| nana-standards | 278,243 | 4.11 |
+-| user-rules-other | 178,012 | 2.63 |
+-| owner | 164,862 | 2.44 |
+-| hook-other | 160,340 | 2.37 |
+-| nana-rulings | 159,966 | 2.36 |
+-| knowledge-pull | 126,197 | 1.86 |
+-| nana-writing | 96,832 | 1.43 |
+-
+-Unknown-delivery kinds (recorded, not counted as input):
++| --- | --- | --- |
++| project-instructions | 1,612,531 | 23.46 |
++| system-prompt | 1,603,159 | 23.32 |
++| compaction-summary | 954,664 | 13.89 |
++| auto-memory | 618,075 | 8.99 |
++| shared-memory | 502,330 | 7.31 |
++| nana-soul | 398,330 | 5.79 |
++| nana-standards | 282,187 | 4.1 |
++| user-rules-other | 183,241 | 2.67 |
++| owner | 164,862 | 2.4 |
++| nana-rulings | 163,981 | 2.39 |
++| objective | 147,638 | 2.15 |
++| knowledge-pull | 126,197 | 1.84 |
++| nana-writing | 98,259 | 1.43 |
++| adoption | 11,321 | 0.16 |
++| hook-other | 8,145 | 0.12 |
++| roster-notice | 0 | 0 |
++
++Unknown-delivery kinds (excluded from input shares):
+ 
+ | Kind | Chars |
+-|---|---:|
+-| notification | 5,788,071 |
+-| harness | 2,861,023 |
++| --- | --- |
++| notification | 5,804,929 |
++| harness | 2,878,793 |
+ | skills | 1,458,996 |
+-| tools | 1,027,749 |
++| tools | 1,057,225 |
+ | attached-files | 975,731 |
+-| environment | 9,660 |
++| environment | 9,794 |
++| attachment-other | 0 |
++| knowledge-pull | 0 |
+ 
+ ## By phase
+ 
+-**standing** — recorded-input 4,186,926, unknown 540
+-
+-| Kind | Share % |
+-|---|---:|
+-| compaction-summary | 22.45 |
+-| project-instructions | 21.87 |
+-| system-prompt | 14.1 |
+-| shared-memory | 11.78 |
+-| auto-memory | 7.18 |
+-| nana-soul | 6.62 |
+-| nana-standards | 5.01 |
+-| hook-other | 3.83 |
+-| user-rules-other | 2.95 |
+-| nana-rulings | 2.45 |
+-| nana-writing | 1.76 |
+-
+-**turn** — recorded-input 2,579,817, unknown 12,120,690
+-
+-| Kind | Share % |
+-|---|---:|
+-| system-prompt | 38.25 |
+-| project-instructions | 26.23 |
+-| auto-memory | 11.9 |
+-| owner | 6.39 |
+-| knowledge-pull | 4.89 |
+-| nana-soul | 4.45 |
+-| nana-standards | 2.66 |
+-| nana-rulings | 2.22 |
+-| user-rules-other | 2.11 |
+-| nana-writing | 0.9 |
+-| hook-other | 0 |
+-
+-## By start type
++**standing** — recorded-input 4,293,860, unknown 2,005,357
++
++| Kind | Chars | Share % |
++| --- | --- | --- |
++| compaction-summary | 954,664 | 22.23 |
++| project-instructions | 935,806 | 21.79 |
++| system-prompt | 615,114 | 14.33 |
++| shared-memory | 502,330 | 11.7 |
++| auto-memory | 311,050 | 7.24 |
++| nana-soul | 283,510 | 6.6 |
++| nana-standards | 213,616 | 4.97 |
++| objective | 147,638 | 3.44 |
++| user-rules-other | 128,885 | 3 |
++| nana-rulings | 106,745 | 2.49 |
++| nana-writing | 75,036 | 1.75 |
++| adoption | 11,321 | 0.26 |
++| hook-other | 8,145 | 0.19 |
++| roster-notice | 0 | 0 |
++
++**turn** — recorded-input 2,581,060, unknown 10,180,111
++
++| Kind | Chars | Share % |
++| --- | --- | --- |
++| system-prompt | 988,045 | 38.28 |
++| project-instructions | 676,725 | 26.22 |
++| auto-memory | 307,025 | 11.9 |
++| owner | 164,862 | 6.39 |
++| knowledge-pull | 126,197 | 4.89 |
++| nana-soul | 114,820 | 4.45 |
++| nana-standards | 68,571 | 2.66 |
++| nana-rulings | 57,236 | 2.22 |
++| user-rules-other | 54,356 | 2.11 |
++| nana-writing | 23,223 | 0.9 |
++| hook-other | 0 | 0 |
++
++## By start type — payload recorded before the first closing event only
++
++These shares measure the coalescing start window, not all startup configuration. The first owner prompt closes it. Startup and clear snapshots and instructions recorded afterward count as turn payload. unrecorded-system means no snapshot in that window, not no snapshot in the segment.
+ 
+ | Start | Segments | Top kinds (share %) |
+-|---|---:|---|
+-| startup | 10 | shared-memory 76.34, hook-other 23.66 |
++| --- | --- | --- |
++| startup | 6 | shared-memory 76.34, objective 21.47, hook-other 1.21, adoption 0.98, roster-notice 0 |
+ | resume | 0 |  |
+-| clear | 10 | shared-memory 85.22, hook-other 14.78 |
+-| compact | 112 | compaction-summary 23.22, project-instructions 22.62, system-prompt 14.59, shared-memory 9.39, auto-memory 7.42 |
++| clear | 8 | shared-memory 85.22, objective 10.37, adoption 3.88, hook-other 0.53, roster-notice 0 |
++| compact | 58 | compaction-summary 22.98, project-instructions 22.53, system-prompt 14.81, shared-memory 9.36, auto-memory 7.49 |
+ | unknown | 0 |  |
+ 
+ ## Repeats
+ 
+-- **repeatedDelivery:** 9,008,644 of 18,887,973 (47.7%) — new payload chars with the same session kind and slot identity in a later segment
+-- **exactDuplicate:** 6,621,378 of 18,887,973 (35.1%) — new payload chars byte-identical after the first payload
+-- **normalizedDuplicate:** 28,935 of 70,971 (40.8%) — new unit occurrences equal after normalize, including oversize, after the first
++```json
++{
++  "repeatedDelivery": {
++    "chars": 9132413,
++    "denominator": 19060388,
++    "basis": "new payload chars with the same session kind and slot identity in a later segment"
++  },
++  "exactDuplicate": {
++    "chars": 6710255,
++    "denominator": 19060388,
++    "basis": "new payload chars byte-identical after the first payload"
++  },
++  "normalizedDuplicate": {
++    "units": 29340,
++    "denominator": 71728,
++    "basis": "new unit occurrences equal after normalize, including oversize, after the first"
++  }
++}
++```
+ 
+ ## The seat's own reads, by class
+ 
+ | Class | Calls | Chars |
+-|---|---:|---:|
+-| unclassified-bash | 63,409 | 10,061,164 |
+-| docs | 6,454 | 5,805,191 |
+-| source | 14,610 | 3,964,681 |
+-| discovery | 12,773 | 3,015,251 |
+-| outside | 2,183 | 1,949,528 |
+-| other | 2,283 | 1,783,038 |
+-| tests | 959 | 666,725 |
+-| delegation | 374 | 393,822 |
+-| memory | 295 | 259,289 |
+-| brief | 185 | 139,017 |
++| --- | --- | --- |
++| precedent | 0 | 0 |
+ | known-bugs | 272 | 113,286 |
+-| write | 597 | 112,655 |
++| tests | 967 | 672,235 |
++| brief | 192 | 144,396 |
++| docs | 6,500 | 5,821,124 |
++| source | 14,751 | 3,979,047 |
++| outside | 2,216 | 1,955,355 |
++| discovery | 12,877 | 3,032,275 |
++| unclassified-bash | 64,233 | 10,122,778 |
++| memory | 295 | 259,289 |
++| delegation | 374 | 393,822 |
+ | web | 10 | 37,929 |
+ | skill | 6 | 199 |
+-| precedent | 0 | 0 |
++| write | 599 | 112,991 |
++| other | 2,318 | 1,798,548 |
+ 
+ ## Corrections
+ 
+-Source: labelled. Owner turns 344: correction 46, decision 139, none 0, unlabelled 159, conflict 0, structured answers 23.
+-Sessions with owner turns: 14; corrections per owner turn across sessions: min 0.00, max 0.38.
++Not regenerated: the previous private correction-label input is unavailable to this run. No correction totals are inferred.
+ 
+ ## Coverage, skips and exclusions
+ 
+-Skipped files: other-project 22, private-tmp 2, worktree 218. Exclusions: unrecorded-instructions 16, unrecorded-system 79. Events: queued-unmatched 37, timed-out 18. Ambiguous rows: 0.
+-
+-Entry types with zero coverage (recorded but not read into a kind): attachment-other (29), auto_mode (68), command_permissions (7), compact_file_reference (57), deferred_tools_record (114), environment (124), file (218), hook_cancelled (18), remote_session_change (72), session_context (70), task_status (149), thinking_drop (34), ultra_effort (72).
++```json
++{
++  "coverage": [
++    {
++      "type": "agent_listing_delta",
++      "entries": 71,
++      "found": 71,
++      "share": 100
++    },
++    {
++      "type": "attachment-other",
++      "entries": 30,
++      "found": 0,
++      "share": 0
++    },
++    {
++      "type": "auto_mode",
++      "entries": 69,
++      "found": 0,
++      "share": 0
++    },
++    {
++      "type": "command_permissions",
++      "entries": 7,
++      "found": 0,
++      "share": 0
++    },
++    {
++      "type": "compact_file_reference",
++      "entries": 58,
++      "found": 0,
++      "share": 0
++    },
++    {
++      "type": "date",
++      "entries": 99,
++      "found": 99,
++      "share": 100
++    },
++    {
++      "type": "deferred_tools_delta",
++      "entries": 75,
++      "found": 74,
++      "share": 98.67
++    },
++    {
++      "type": "deferred_tools_record",
++      "entries": 115,
++      "found": 0,
++      "share": 0
++    },
++    {
++      "type": "edited_text_file",
++      "entries": 225,
++      "found": 225,
++      "share": 100
++    },
++    {
++      "type": "environment",
++      "entries": 125,
++      "found": 0,
++      "share": 0
++    },
++    {
++      "type": "file",
++      "entries": 222,
++      "found": 0,
++      "share": 0
++    },
++    {
++      "type": "hook_additional_context",
++      "entries": 41,
++      "found": 41,
++      "share": 100
++    },
++    {
++      "type": "hook_cancelled",
++      "entries": 20,
++      "found": 0,
++      "share": 0
++    },
++    {
++      "type": "hook_success",
++      "entries": 546,
++      "found": 546,
++      "share": 100
++    },
++    {
++      "type": "instructions",
++      "entries": 117,
++      "found": 117,
++      "share": 100
++    },
++    {
++      "type": "invoked_skills",
++      "entries": 53,
++      "found": 53,
++      "share": 100
++    },
++    {
++      "type": "mcp_instructions_delta",
++      "entries": 71,
++      "found": 71,
++      "share": 100
++    },
++    {
++      "type": "model",
++      "entries": 71,
++      "found": 71,
++      "share": 100
++    },
++    {
++      "type": "prompt_snapshot",
++      "entries": 141,
++      "found": 141,
++      "share": 100
++    },
++    {
++      "type": "queued_command",
++      "entries": 1254,
++      "found": 1254,
++      "share": 100
++    },
++    {
++      "type": "remote_session_change",
++      "entries": 73,
++      "found": 0,
++      "share": 0
++    },
++    {
++      "type": "session_context",
++      "entries": 71,
++      "found": 0,
++      "share": 0
++    },
++    {
++      "type": "silent_turn_reminder",
++      "entries": 1043,
++      "found": 1043,
++      "share": 100
++    },
++    {
++      "type": "skill_listing",
++      "entries": 54,
++      "found": 54,
++      "share": 100
++    },
++    {
++      "type": "task_status",
++      "entries": 157,
++      "found": 0,
++      "share": 0
++    },
++    {
++      "type": "thinking_drop",
++      "entries": 35,
++      "found": 0,
++      "share": 0
++    },
++    {
++      "type": "total_tokens_reminder",
++      "entries": 18353,
++      "found": 18353,
++      "share": 100
++    },
++    {
++      "type": "ultra_effort",
++      "entries": 72,
++      "found": 0,
++      "share": 0
++    }
++  ],
++  "skipped": [
++    {
++      "reason": "other-project",
++      "count": 22
++    },
++    {
++      "reason": "private-tmp",
++      "count": 2
++    },
++    {
++      "reason": "worktree",
++      "count": 221
++    }
++  ],
++  "exclusions": [
++    {
++      "reason": "unrecorded-system",
++      "count": 17
++    }
++  ],
++  "events": [
++    {
++      "reason": "queued-unmatched",
++      "count": 37
++    },
++    {
++      "reason": "timed-out",
++      "count": 20
++    }
++  ],
++  "ambiguous": []
++}
++```
+ 
+ ## Seat step 2 — /context comparison
+ 
+-Not done. It needs Claude Code's `/context` view on a live seat session, which only the owner's session can show. Recorded payload is not delivered context; when it is run, every category over a 5-point gap is listed here as a finding.
++Not done. The owner's live seat must supply this view. Recorded payload is not delivered context.

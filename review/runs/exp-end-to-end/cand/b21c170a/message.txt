@@ -1,0 +1,42 @@
+b21c170a80a6153a47daa1d0dfa606a673e256b9
+Sun Oct 4 05:17:45 2026 -0400
+Built: astra r2 fixes (BLOCK 8/10), round 3 close-out.
+
+MUST 1: nana-writing.ts stats the rule path and refuses anything not a regular file
+(FIFO, directory, device) before reading, so a FIFO with no writer can no longer hang
+the process. The read itself is bounded to WRITING_INJECT_CAP + a small margin bytes
+regardless of the file's real size, so a 64 MiB (or larger) file can no longer exhaust
+the heap; a cut that lands mid-character is trimmed and retried once. Both failure
+modes reproduced and fixed, proven in subprocesses with a 5s time limit.
+
+MUST 2: a sentence's line is now its first RETAINED character, not the untrimmed slice
+start — the old code blamed a soft-wrapped sentence on the PRECEDING line (astra's
+exact repro now reports line 2, not line 1). CLI fixtures added for both a length and a
+passive finding starting after a wrap.
+
+MUST 3: fixtures added for the four surviving mutations (first-over-cap-only,
+headings/tables/fences scanned for identifiers, a trailer after the summary, objective
+injection removed). The composition test now seeds a real objective and asserts base +
+objective + writing each appear exactly once, in order, through the installed pi 1.0.2
+runner; the summary assertion checks last-line position and uniqueness, not just
+presence.
+
+MUST 4: the extension's default export takes an optional { rulePath }, defaulting to
+the shipped file (pi's own one-argument call site is unchanged) — every test now
+injects a disposable fixture instead of touching the real rule. sha256 of
+packages/nana-pack/rules/nana-writing.md before and after the full npm test run:
+6dff692dbc09a3ad5dafa5334048ff9ea980a05484907aa38e90840c1f7f1bfa (identical).
+
+SHOULD 1-3: README passive figures updated to the current 24-sentence diagnostic
+(100.0%/66.7%, labelled pre-fix 77.8%/58.3%); nana-writing added to the
+every-handler malformed-config harness, map regenerated (seven extensions
+throughout); tally.md separates report-mode and HANDOFF.md (normal-mode) tracking.
+
+Re-ran every mutation from rounds 1-3 (sentence-cap, verdict vocabulary, exception
+list, banned words, min-sentence-words seals; the four CLI mutations; the four MUST 3
+mutations; the MUST 2 line-number regression; the MUST 1 FIFO hang and 64 MiB OOM) —
+each turns its named test red, each restore verified byte-clean.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_017csAddct6odxmmjefavpCV
+

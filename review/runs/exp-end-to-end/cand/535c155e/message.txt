@@ -1,0 +1,21 @@
+535c155e20e0256bc414d9ea643cafd22162dd9f
+Wed Oct 7 19:48:54 2026 -0400
+t3-carry LANDED: nana-setup keeps the marker-owned AGENTS.md region current; doctor checks memory links (plan 2.9's mechanism, 2.8's instrument)
+
+`nana-setup project <dir>` replaces only the bytes between the two exact
+markers with the shared section (atomic same-directory temp file, mode
+kept, identity and content rechecked before rename, outside bytes
+byte-compared, strict UTF-8 with the BOM kept); unmarked, malformed,
+symlinked or non-UTF-8 files are reported and left alone; `--check`
+compares only the region; new stubs carry the markers. R-334 now excepts
+the marker-owned region. doctor resolves [[links]] in both memory tiers by
+frontmatter name (dangling, ambiguous and cross-tier reported, capped),
+read-only.
+
+Reviews: sol r1-r3 BLOCK; astra over-cap r4-r5 BLOCK, r6 LAND 9 (nit
+fixed by the seat at merge: R-986 evidence). Residual: the lstat-to-open
+race remains on win32 (no O_NOFOLLOW), declared.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_017csAddct6odxmmjefavpCV
+

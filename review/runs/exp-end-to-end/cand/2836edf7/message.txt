@@ -1,0 +1,36 @@
+2836edf7817f1437fe2ac10a42ef89278ac1cc04
+Sun Oct 18 10:21:54 2026 -0400
+win-install-shape: fix seat skip-audit findings (brief 3)
+
+The seat's adversarial skip audit found 9 fixable issues across the five
+Windows-shaped test files. All nine are test-only fixes:
+
+- install.test.mjs: pin hook wiring to exec form (command/args shape) on
+  win32, since entryInvokes() alone accepts shell-form too when an entry
+  carries no args; SKIP the space-in-home shell-quoting proofs on win32
+  (no path enters a command string there; covered by hooks-win32-exec).
+- skills-and-standards.test.mjs: run the win32 degrade block (section 6)
+  and the directory-link mirror (section 7a) unconditionally instead of
+  SKIPping them on a real win32 host, with a try/catch around junction
+  creation standing in for a privilege failure; add the missing posix
+  hook-link SKIP (section 7d, win32 never touches the hooks dir); count
+  every SKIP in this file's skips++ tally.
+- retired-artifacts.test.mjs: replace the alternate-Claude-home scoping
+  check's spec-only fixture (dropped before artifactHome is chosen, so it
+  proves nothing on win32) with an enforce-flag artifact in both homes,
+  which win32 does retire.
+- state-manifest.test.mjs: drop the win32 SKIP on the control-character
+  check; the product's guard has no platform branch, so a DEL (U+007F)
+  stand-in name exercises the same regex on win32 as LF does on POSIX.
+- uninstall.test.mjs: move the no-confirmation-mode refusal (R-900) above
+  the win32 gate; it passes on Windows too, via the separate flag-validation
+  guard in bin/nana-setup.mjs that runs before uninstall()'s own POSIX-only
+  check.
+
+macOS baselines unchanged: install 101, skills-and-standards 74,
+retired-artifacts 47, state-manifest 20, uninstall 31 pass. map:check and
+requirements-trace green.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_017csAddct6odxmmjefavpCV
+

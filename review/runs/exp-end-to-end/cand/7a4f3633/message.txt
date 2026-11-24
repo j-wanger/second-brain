@@ -1,0 +1,42 @@
+7a4f3633ab81f9363a073d918830ac770dae8fe6
+Mon Oct 19 09:03:30 2026 -0400
+clean-revision: pin safecrlf, splitIndex and hooksPath on the scratch derivation
+
+The seat's wrong-code pairs on 57e542b ran 16/16 red with one independent-check
+MUST and two known bugs found in workingState's scratch git commands:
+
+- R-1378 (new row): core.autocrlf=true plus core.safecrlf=true on a clean
+  checkout threw "fatal: LF would be replaced by CRLF" during the scratch
+  `add -A`, because the stat-less scratch index makes git re-convert and
+  re-check every file. Pinned core.safecrlf=false on every scratch command.
+- F2: core.splitIndex=true left a sharedindex.<sha> file in the REAL .git
+  per distinct dirty derivation. Pinned core.splitIndex=false.
+- F3: derivation ran the repository's own post-index-change hook three times
+  per call. Pinned core.hooksPath to an empty folder inside the scratch
+  folder.
+
+All three are applied uniformly through a new `scratchGit` helper so every
+scratch command (read-tree, add, the pre-reset ls-files, reset, write-tree,
+the post-add ls-files --stage) carries the same three -c overlays.
+
+R-1375's row text now also covers the hook clause ("...and run no repository
+hook"), rewritten as one compound shall to keep EARS form; its existing test
+("snapshot derivation leaves git metadata unchanged") is extended with a
+core.splitIndex=true repo and a post-index-change-hook repo rather than a new
+check, per the build brief. R-1378 is a new row beside R-1370-R-1377 in
+SUB-006's table, with its own new check ("clean checkout under
+core.autocrlf and core.safecrlf retains plain HEAD"). requirements-tree.md
+and requirements-tree.test.mjs's leaf-total literal (1,229 -> 1,230, three
+spots) are updated to match.
+
+Verified red-on-57e542b, green-after for all three fixes by stashing
+review-round.mjs alone and re-running the standalone repros and the suite.
+
+Files: REQUIREMENTS.md, docs/requirements-tree.md,
+packages/nana-pack/bin/review-round.mjs,
+packages/nana-pack/tests/requirements-tree.test.mjs,
+packages/nana-pack/tests/review-ledger.test.mjs,
+docs/reviews/clean-revision-2026-10-18/build-brief-2.md.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+

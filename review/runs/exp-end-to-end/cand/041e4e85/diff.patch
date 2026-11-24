@@ -1,0 +1,315 @@
+diff --git a/docs/reviews/ears-form-2026-10-04/batch0-worker-report.md b/docs/reviews/ears-form-2026-10-04/batch0-worker-report.md
+index e3d612ca..75604cb0 100644
+--- a/docs/reviews/ears-form-2026-10-04/batch0-worker-report.md
++++ b/docs/reviews/ears-form-2026-10-04/batch0-worker-report.md
+@@ -272,3 +272,72 @@ unchanged — there is nothing in this repo's rows for the rule change to have s
+ What I have NOT separately re-verified: whether any OTHER project's REQUIREMENTS.md (not this
+ lane's concern, but a future adopter) could have such a row; the template's own adopt-mode
+ instructions don't call this out as something to check.
++
++---
++
++## Round 3 — astra BLOCK 8/10, the last review round (`batch0-astra-r3.md`), fixed
++
++### MUST 1 — Python's `re.IGNORECASE` itself violated the ASCII-only contract
++
++Round 2's explicit `[A-Za-z0-9_]` class was right, but Python's `re.IGNORECASE` is
++Unicode-aware by default and case-folds four extra codepoints into that class: U+0130 (İ),
++U+0131 (ı), U+017F (ſ, which also makes "ſhall" itself match "shall"), and U+212A (the
++Kelvin sign, folds to K). JS's own `/gi` (no `u` flag) never had this bug — confirmed
++empirically. **Fix:** `re.IGNORECASE | re.ASCII` on `SHALL_RE` in `conftest.py`. Checked
++every other regex in both rails for the same flag: `ID_RE`/`EXTERNAL_RE`/`MARKER_RE`/
++`DEF_RE`/`BACKTICK_RE`/`CALL_RE` (Python) and `ID`/`ROW`/`EXTERNAL`/`MARKER`/`CALL` (TS) —
++`SHALL_RE` was the only one using `IGNORECASE` at all.
++
++### Exhaustive sweep (item 3) — 0 differences across all 1,114,112 codepoints
++
++Wrote `docs/reviews/ears-form-2026-10-04/boundary-sweep.mjs` (orchestrator) +
++`boundary-sweep-python-worker.py` (companion), evidence artifacts, not suite tests. For
++every codepoint 0..0x10FFFF (surrogates 0xD800–0xDFFF excluded from scoring), places the
++character both before and after "shall" and compares the two rails' REAL regexes directly
++(`SHALL`, now exported from `requirements-trace.ts`; `SHALL_RE`, already public in
++`conftest.py`) — not a re-implementation. **Result: 0 differences**, with the fix applied.
++Runtime: TS computes in-process (~0.25s); Python runs via `uv run --with pytest python3`
++(~0.9s), writing a binary result file the orchestrator diffs against.
++
++### New parity fixtures (item 2) — the four characters, both placements, plus "ſhall"
++
++Added to both `PARITY_FIXTURES` (identical strings, verified programmatically codepoint by
++codepoint after catching my own transcription slip — see below): `shallİ`/`İshall`,
++`shallı`/`ıshall`, `shallſ`/`ſshall`, `shall<Kelvin>`/`<Kelvin>shall` (each expecting 1, the
++adjacent occurrence alone — astra's exact wording), and `ſhall` alone (expecting 0, since
++the long s is not "s" under the ASCII contract).
++
++**Caught my own bug before it shipped:** my first attempt typed a literal "K" for the Kelvin
++sign fixture instead of U+212A — visually indistinguishable in this font, silently wrong. A
++programmatic codepoint dump of every new fixture in both files (not a visual read) caught
++it; fixed with an explicit `K` escape and re-verified all 9 fixtures' exact codepoints
++in both languages before moving on.
++
++### Mutation (item 4)
++
++Removed `re.ASCII` from a disposable rendered Python scaffold's `conftest.py` → the parity
++test failed on `shallİ` (expected 1, got 0) — the first of the four. Also confirmed directly
++against the regex (not just the suite): all four characters, both placements, flip to
++"no match" under the mutation, reproducing astra's exact 4×2 discrepancy table. Restored;
++the real template source was untouched during this (mutation applied only in a disposable
++`/tmp` render).
++
++### Re-verified after the fix
++
++- `packages/nana-pack/tests/requirements-trace.test.mjs`: 8/8 pass.
++- `packages/nana-pack/tests/templates-render.test.mjs`: all 61 pass.
++- Fresh renders, both languages, scaffold: TS 52/52, Python 58/58.
++- `npm run map:check`: 0 problems.
++- Exhaustive sweep: 0 differences (re-confirmed immediately before committing).
++- `npm test` once, alone: **95 files: 93 PASS, 1 FAIL, 1 SKIP · checks: 5521 pass, 2 fail, 6
++  skip · exit 1**, completed in 289.7s — the same single environmental failure
++  (`readme-check.test.mjs`), unchanged. (Astra's own round-3 run of this command timed out
++  at 240s without a completed result; this run was given more time and completed.)
++
++### The claim I would most expect to be wrong, now
++
++The exhaustive sweep tests the boundary rule in isolation (a bare "shall" + one adjacent
++character, or the reverse) — it does not sweep EVERY possible surrounding context (e.g., two
++adjacent special characters at once, or a character adjacent to a masked code span's
++replacement space). I believe the regex's lookaround semantics make per-character
++composition irrelevant to this specific contract, but I have not separately swept pairs.
+diff --git a/docs/reviews/ears-form-2026-10-04/boundary-sweep-python-worker.py b/docs/reviews/ears-form-2026-10-04/boundary-sweep-python-worker.py
+new file mode 100644
+index 00000000..a2b3555c
+--- /dev/null
++++ b/docs/reviews/ears-form-2026-10-04/boundary-sweep-python-worker.py
+@@ -0,0 +1,45 @@
++"""Exhaustive boundary-rule sweep -- Python half (astra r3 item 3).
++
++Not a suite test: a disposable evidence script for this lane only. For every codepoint
++0..0x10FFFF, excluding the UTF-16 surrogate range (0xD800-0xDFFF, not valid standalone
++scalar values), place the character both AFTER "shall" and BEFORE it, and record whether
++conftest.py's real SHALL_RE (imported, not re-implemented) counts a match. Writes one byte
++pair (suffixMatch, prefixMatch) per codepoint, in codepoint order, to the path given as
++argv[1], for the orchestrator (boundary-sweep.mjs) to diff against the TypeScript side.
++Surrogate codepoints are written as (2, 2) -- a sentinel both sides agree to skip.
++
++Run via `uv run --with pytest python3 boundary-sweep-python-worker.py <out-path>`, since
++conftest.py imports pytest at module load time.
++"""
++
++from __future__ import annotations
++
++import sys
++from pathlib import Path
++
++CONFTEST_DIR = Path(__file__).resolve().parents[3] / "templates" / "python" / "template" / "tests"
++sys.path.insert(0, str(CONFTEST_DIR))
++import conftest  # noqa: E402
++
++SURROGATE_LO = 0xD800
++SURROGATE_HI = 0xDFFF
++
++
++def main() -> None:
++    out_path = Path(sys.argv[1])
++    out = bytearray(0x110000 * 2)
++    for cp in range(0, 0x110000):
++        if SURROGATE_LO <= cp <= SURROGATE_HI:
++            out[cp * 2] = 2
++            out[cp * 2 + 1] = 2
++            continue
++        ch = chr(cp)
++        suffix = 1 if conftest.SHALL_RE.search("shall" + ch) else 0
++        prefix = 1 if conftest.SHALL_RE.search(ch + "shall") else 0
++        out[cp * 2] = suffix
++        out[cp * 2 + 1] = prefix
++    out_path.write_bytes(bytes(out))
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/docs/reviews/ears-form-2026-10-04/boundary-sweep.mjs b/docs/reviews/ears-form-2026-10-04/boundary-sweep.mjs
+new file mode 100644
+index 00000000..882dca6a
+--- /dev/null
++++ b/docs/reviews/ears-form-2026-10-04/boundary-sweep.mjs
+@@ -0,0 +1,89 @@
++#!/usr/bin/env node
++/**
++ * Exhaustive boundary-rule sweep (astra r3 item 3) -- evidence for this lane, NOT a suite
++ * test. For every codepoint 0..0x10FFFF, excluding the UTF-16 surrogate range, places the
++ * character both AFTER "shall" and BEFORE it, and compares TypeScript's real `SHALL` regex
++ * (imported from the rail, not re-implemented) against Python's real `SHALL_RE` (run via a
++ * companion worker script, since conftest.py needs pytest importable). Reports the number
++ * of codepoints where the two rails disagree on either placement. Must be 0.
++ *
++ * Run: node --experimental-strip-types docs/reviews/ears-form-2026-10-04/boundary-sweep.mjs
++ */
++import { spawnSync } from "node:child_process";
++import { mkdtempSync, readFileSync, rmSync } from "node:fs";
++import { tmpdir } from "node:os";
++import { dirname, join } from "node:path";
++import { fileURLToPath } from "node:url";
++
++const HERE = dirname(fileURLToPath(import.meta.url));
++const REPO = join(HERE, "..", "..", "..");
++
++const { SHALL } = await import(
++	new URL("../../../templates/typescript/template/tests/requirements-trace.ts", import.meta.url).href
++);
++
++const SURROGATE_LO = 0xd800;
++const SURROGATE_HI = 0xdfff;
++const COUNT = 0x110000;
++
++console.log("Computing the TypeScript side...");
++const tsSuffix = new Uint8Array(COUNT);
++const tsPrefix = new Uint8Array(COUNT);
++for (let cp = 0; cp < COUNT; cp++) {
++	if (cp >= SURROGATE_LO && cp <= SURROGATE_HI) {
++		tsSuffix[cp] = 2;
++		tsPrefix[cp] = 2;
++		continue;
++	}
++	const ch = String.fromCodePoint(cp);
++	tsSuffix[cp] = ("shall" + ch).match(SHALL) ? 1 : 0;
++	tsPrefix[cp] = (ch + "shall").match(SHALL) ? 1 : 0;
++}
++
++console.log("Computing the Python side (spawning uv run --with pytest)...");
++const scratch = mkdtempSync(join(tmpdir(), "boundary-sweep-"));
++const outPath = join(scratch, "py-results.bin");
++const worker = join(HERE, "boundary-sweep-python-worker.py");
++const result = spawnSync("uv", ["run", "--with", "pytest", "python3", worker, outPath], {
++	cwd: REPO,
++	encoding: "utf-8",
++	maxBuffer: 1024 * 1024 * 16,
++});
++if (result.status !== 0) {
++	console.error("Python worker failed:", result.stdout, result.stderr);
++	process.exit(1);
++}
++
++const pyBytes = readFileSync(outPath);
++rmSync(scratch, { recursive: true, force: true });
++
++let differences = 0;
++const examples = [];
++for (let cp = 0; cp < COUNT; cp++) {
++	const pySuffix = pyBytes[cp * 2];
++	const pyPrefix = pyBytes[cp * 2 + 1];
++	if (tsSuffix[cp] !== pySuffix || tsPrefix[cp] !== pyPrefix) {
++		differences++;
++		if (examples.length < 20) {
++			examples.push({
++				codepoint: `U+${cp.toString(16).toUpperCase().padStart(4, "0")}`,
++				tsSuffix: tsSuffix[cp],
++				pySuffix,
++				tsPrefix: tsPrefix[cp],
++				pyPrefix,
++			});
++		}
++	}
++}
++
++console.log(`\nSwept ${COUNT.toLocaleString()} codepoints (0..0x10FFFF), surrogates excluded from scoring.`);
++console.log(`Differences: ${differences}`);
++if (examples.length) {
++	console.log("First examples:");
++	for (const e of examples) {
++		console.log(
++			`  ${e.codepoint}: TS suffix=${e.tsSuffix} prefix=${e.tsPrefix}  Python suffix=${e.pySuffix} prefix=${e.pyPrefix}`,
++		);
++	}
++}
++process.exit(differences === 0 ? 0 : 1);
+diff --git a/templates/python/template/tests/conftest.py b/templates/python/template/tests/conftest.py
+index 8239d634..5fc5d570 100644
+--- a/templates/python/template/tests/conftest.py
++++ b/templates/python/template/tests/conftest.py
+@@ -66,9 +66,18 @@ BACKTICK_RE = re.compile(r"`([^`]+)`")
+ #: database, and Node 22 (Unicode 17) and this rendered Python (3.14, Unicode 16) disagreed
+ #: on 4,657 codepoints' letter/digit membership, including U+088F and U+A7F1 -- a silent,
+ #: version-dependent split neither language's own tests would ever catch. An explicit ASCII
+-#: class has no Unicode database to disagree about. See PARITY_FIXTURES (the test file) for
++#: class has no Unicode database to disagree about. ``re.ASCII`` is REQUIRED alongside
++#: ``re.IGNORECASE`` (astra r3 MUST 1): Python's case-insensitive matching is Unicode-aware
++#: by default, so plain ``re.IGNORECASE`` makes ``[A-Za-z]`` ALSO match four non-ASCII
++#: characters that case-fold to an ASCII letter -- U+0130 (İ), U+0131 (ı), U+017F (ſ, which
++#: also makes "ſhall" itself match "shall") and U+212A (the Kelvin sign, folds to K) -- all
++#: four confirmed by an exhaustive sweep (`docs/reviews/ears-form-2026-10-04/
++#: boundary-sweep.mjs`) over every codepoint. ``re.ASCII`` restricts `\w`-adjacent
++#: case-folding to ASCII only, closing that gap; it does not affect the literal class or the
++#: literal "shall" otherwise. JS's own `/gi` (no `u` flag) never had this bug -- confirmed by
++#: the same sweep -- so only Python needed the flag. See PARITY_FIXTURES (the test file) for
+ #: the codepoints this was measured against.
+-SHALL_RE = re.compile(r"(?<![A-Za-z0-9_])shall(?![A-Za-z0-9_])", re.IGNORECASE)
++SHALL_RE = re.compile(r"(?<![A-Za-z0-9_])shall(?![A-Za-z0-9_])", re.IGNORECASE | re.ASCII)
+ 
+ #: The allowance default for a project with no declared ini value: a new project writes
+ #: rows one at a time, so it starts at zero (chosen, design-ruling.md 2026-10-04 §1; same
+diff --git a/templates/python/template/tests/test_requirements_trace.py.jinja b/templates/python/template/tests/test_requirements_trace.py.jinja
+index 4a7f174a..2525e63e 100644
+--- a/templates/python/template/tests/test_requirements_trace.py.jinja
++++ b/templates/python/template/tests/test_requirements_trace.py.jinja
+@@ -88,6 +88,22 @@ PARITY_FIXTURES: list[tuple[str, int]] = [
+     ("The system shall print shallʰ.", 2),  # U+02B0 modifier letter small h (Lm)
+     ("The system shall print shall一.", 2),  # U+4E00 CJK ideograph (Lo)
+     ("The system shall print shall‍.", 2),  # U+200D zero-width joiner
++    # astra r3 MUST 1: Python's case-INSENSITIVE matching is Unicode-aware by default, so
++    # plain re.IGNORECASE made [A-Za-z] ALSO match four characters that case-fold to an
++    # ASCII letter -- a live contract violation, not a Unicode-version residual. Each is a
++    # boundary under the ASCII-only rule, both before and after "shall" (one match: the
++    # adjacent occurrence alone, no separate ordinary "shall" in these fixtures).
++    ("shallİ", 1),  # U+0130 LATIN CAPITAL LETTER I WITH DOT ABOVE, folds to i
++    ("İshall", 1),
++    ("shallı", 1),  # U+0131 LATIN SMALL LETTER DOTLESS I, folds to i
++    ("ıshall", 1),
++    ("shallſ", 1),  # U+017F LATIN SMALL LETTER LONG S, folds to s
++    ("ſshall", 1),
++    ("shallK", 1),  # U+212A KELVIN SIGN, folds to k
++    ("Kshall", 1),
++    # the long s IS "shall"'s own first letter under full Unicode case folding -- "ſhall"
++    # must NOT count as a `shall` (the TS counts are the contract both languages must meet)
++    ("ſhall", 0),
+     # a code span replaced by a separator, not nothing (astra r2 MUST 3): deleting it would
+     # either falsely glue "sh" + "all" back into "shall", or glue a real "shall" onto what
+     # follows the span
+diff --git a/templates/typescript/template/tests/requirements-trace.test.ts.jinja b/templates/typescript/template/tests/requirements-trace.test.ts.jinja
+index d3318b03..341fc0b7 100644
+--- a/templates/typescript/template/tests/requirements-trace.test.ts.jinja
++++ b/templates/typescript/template/tests/requirements-trace.test.ts.jinja
+@@ -93,6 +93,22 @@ const PARITY_FIXTURES: [string, number][] = [
+ 	["The system shall print shallʰ.", 2], // U+02B0 modifier letter small h (Lm)
+ 	["The system shall print shall一.", 2], // U+4E00 CJK ideograph (Lo)
+ 	["The system shall print shall‍.", 2], // U+200D zero-width joiner
++	// astra r3 MUST 1: Python's case-INSENSITIVE matching is Unicode-aware by default, so
++	// plain re.IGNORECASE made [A-Za-z] ALSO match four characters that case-fold to an
++	// ASCII letter — a live contract violation, not a Unicode-version residual. Each is a
++	// boundary under the ASCII-only rule, both before and after "shall" (one match: the
++	// adjacent occurrence alone, no separate ordinary "shall" in these fixtures).
++	["shallİ", 1], // U+0130 LATIN CAPITAL LETTER I WITH DOT ABOVE, folds to i
++	["İshall", 1],
++	["shallı", 1], // U+0131 LATIN SMALL LETTER DOTLESS I, folds to i
++	["ıshall", 1],
++	["shallſ", 1], // U+017F LATIN SMALL LETTER LONG S, folds to s
++	["ſshall", 1],
++	["shallK", 1], // U+212A KELVIN SIGN, folds to k
++	["Kshall", 1],
++	// the long s IS "shall"'s own first letter under full Unicode case folding — "ſhall"
++	// must NOT count as a `shall` (the TS counts are the contract both languages must meet)
++	["ſhall", 0],
+ 	// a code span replaced by a separator, not nothing (astra r2 MUST 3): deleting it would
+ 	// either falsely glue "sh" + "all" back into "shall", or glue a real "shall" onto what
+ 	// follows the span
+diff --git a/templates/typescript/template/tests/requirements-trace.ts b/templates/typescript/template/tests/requirements-trace.ts
+index 5d39a255..6c894ba1 100644
+--- a/templates/typescript/template/tests/requirements-trace.ts
++++ b/templates/typescript/template/tests/requirements-trace.ts
+@@ -111,7 +111,7 @@ function maskCodeSpans(text: string): string {
+  * language's own tests would ever catch. An explicit ASCII class has no Unicode database to
+  * disagree about. See PARITY_FIXTURES below for the codepoints this was measured against.
+  */
+-const SHALL = /(?<![A-Za-z0-9_])shall(?![A-Za-z0-9_])/gi;
++export const SHALL = /(?<![A-Za-z0-9_])shall(?![A-Za-z0-9_])/gi;
+ 
+ /**
+  * The allowance default for a project with no declared value: a new project writes rows

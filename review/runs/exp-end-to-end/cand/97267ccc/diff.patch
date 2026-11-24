@@ -1,0 +1,565 @@
+diff --git a/HANDOFF.md b/HANDOFF.md
+index 61ae06a9..4f1299f4 100644
+--- a/HANDOFF.md
++++ b/HANDOFF.md
+@@ -117,6 +117,7 @@
+ - 2026-10-20: both seats and doctor now name a nana config file that does not parse. A Windows path pasted with single backslashes causes such a parse error. Before, the Claude Code seat then fell back to the default objective file without a word. pi showed the same default lines. Doctor said only missing or unparseable. Now both seats keep the objective lines and add one line naming the file. That line gives the error's line and column when the parser reports them. It never shows text from the file. A backslash error gets the advice to write the path with forward slashes. Any other error gets the advice to repair the file by hand. Doctor's row now says the same. The Windows checklist's objective step now says to use forward slashes and gives an example that works. CI reads 0 failing of 174 files on macOS, Linux and Windows. Of the seat's 25 wrong-code pairs, 24 turn a check red. The one survivor is a known test gap. An independent check of the first build held over nine probes. The second build fixed its one finding — `docs/sessions/2026-10.md`.
+ - 2026-10-20: the install check's live pi turn now also proves post-edit, and on Windows the gate on pi's PowerShell tool. The check sets one failing post-edit command in the temporary home. The turn then writes a file. That write's result must carry the command's failure line and the run token. On Windows the turn enables pi's PowerShell tool. The gate must then block a scripted PowerShell command that pipes a test run before a commit. Before, no real pi turn had run post-edit on any system. None had run pi's PowerShell tool under the gate. Both CI install checks print PASS for the turn and for post-edit. Windows also prints PASS for the PowerShell gate. All three CI legs read 0 failing of 174 files. The seat's own macOS install check passed all 16 items. Each of the builder's five wrong versions of the code fails a new check — `docs/sessions/2026-10.md`.
+ - 2026-10-20: the Claude Code session-start hooks now stop a hung producer after 1.5 seconds. Before, a producer that never exited hung its hook. Claude Code's five-second hook limit then dropped all of that hook's output. Now the hook prints that producer's unavailable line in its place. The adoption hook still prints the stale-copy check's output after it. With both of its producers hung, it ends in about three seconds. A healthy producer slower than 1.5 seconds now prints its unavailable line too. A producer stuck in a wait that no signal ends still hangs its hook. The verifier hook now exits 0 when the reader of its error output closes it first. A new check pins that the knowledge pull hook already exits 0 when its reader closes first. CI reads 0 failing of 175 files on macOS, Linux and Windows. On Windows all six new checks pass. All 5 of the seat's wrong-code pairs turn a check red. An independent check held over 12 probes — `docs/sessions/2026-10.md`.
++- 2026-10-20: a leftover install lock now prints removal commands that work as printed, and doctor reports the lock. Before, install printed one bare rm line with the lock's path unquoted. A space in the home path split that line. In the plan's probe, it deleted three files in the current folder and left the lock. Command Prompt on Windows has no rm command. Now macOS and Linux get one quoted rm line. Windows gets a Command Prompt line and a PowerShell line. Each command sits alone on its line, under its own label line. Doctor now marks a leftover lock ✗ and gives the same commands. Its last line lists the lock as a fix by hand. CI on the second build reads 0 failing of 178 files on macOS, Linux and Windows. On Windows, Command Prompt and Windows PowerShell each ran their printed line and removed only the lock. Of the seat's 23 wrong-code pairs, 21 turn a check red. A third build added two checks, and both survivors now turn red. An independent check held over eight probes — `docs/sessions/2026-10.md`.
+ 
+ ## Carried residuals (live; one line each)
+ 
+@@ -322,7 +323,7 @@
+ - Install lock (install-honest-report): the lock ends after the settings step. A second run that starts during the later steps still goes ahead. It can then crash on a link the first run is making. The independent check saw that in 1 of 40 staggered pairs. A third run then found nothing to do, so nothing was lost. Main crashed this way in 2 of 12 pairs. No test pins how long the lock is held.
+ - Install lock (install-honest-report): no test tells taking the lock before the first write from only checking for it there. A run that only checked could lose a race with a second run and then falsely say it wrote nothing. The seat's wrong-code pair for it survived, so a reviewer checks it by reading the code.
+ - Install lock (install-honest-report): a dry run with a held lock exits 0, while the real run exits 2. Another requirement says a dry run keeps the real run's exit codes.
+-- Install lock (install-honest-report): a run killed mid-install still leaves its lock behind. The next run stops before writing and prints the command to remove it. Doctor does not report a leftover lock.
++- Install lock (install-honest-report, win-lock-fix-command): a run killed mid-install still leaves its lock behind. The next run stops before writing and prints the commands that remove it. Doctor now marks the leftover lock ✗ and gives the same commands.
+ - Stale copies at session start (win-stale-copies): the line reaches the agent as session context, not the screen. Nothing checks that the agent tells the user.
+ - Stale copies at session start (win-stale-copies, stale-copies-hooks): the check now covers hook links and hook settings too. pi's config and registration, the command links on the path, the shared memory index and retired hooks stay doctor-only.
+ - Stale copies at session start (win-stale-copies): the check reads the default Claude folder. A machine installed into another Claude folder gets no line, because the default folder holds no install record. The seat infers this from the code. The plan expected a false line every session.
+@@ -333,7 +334,7 @@
+ - Stale copies at session start (win-stale-copies): no test holds settings with another session-start hook and no nana install. So a check that counted any session-start hook as an install would still pass. Only nana's own hook runs the check, so the gap does no harm in use.
+ - Stale copies at session start (stale-copies-hooks): no check pins that the line never names a skill path that does not exist. The seat's wrong-code version of that guard survived. In the tests, a missing skill path occurs only under a linked parent folder. Another branch of the code handles that case first.
+ - Stale copies at session start (stale-copies-hooks): the check rides the adoption hook and its install record. A missing adoption hook link or settings entry silences it. So does a settings file that does not parse, as on main. Only doctor shows these.
+-- Stale copies at session start (stale-copies-hooks): some settings problems that install will not fix still get install as their fix. Examples are a hooks shape install refuses, a leftover install lock, and a customized hook entry install keeps but doctor fails. The line then repeats every session.
++- Stale copies at session start (stale-copies-hooks): some settings problems that install will not fix still get install as their fix. Examples are a hooks shape install refuses, a leftover install lock, and a customized hook entry install keeps but doctor fails. The line then repeats every session. For a leftover lock, install's refusal and doctor now give the commands that remove it (win-lock-fix-command).
+ - Stale copies at session start (stale-copies-hooks): a retired skill copy whose dated backup already exists repeats the line. The dry run says install would back it up, but install refuses. The plan infers this from the code; nobody has run it.
+ - Doctor's skill advice (stale-copies-hooks, doctor-fix-line): for some skill paths that install refuses, doctor's row names no fix. One example is a link to another folder on macOS or Linux. Doctor's last line said to rerun install there; since doctor-fix-line it lists that skill as a fix by hand. The session-start line names the path to move instead. On Windows, doctor now says to move a plain file or a link at a skill path (win-claude-skills).
+ - Stale copies at session start (stale-copies-hooks): a plain file where the Claude skills folder belongs still makes the line repeat every session, as on main. Install refuses it, and the line names no path to move.
+@@ -586,7 +587,7 @@
+ - Windows CPU read (win-watchdog-cpu-read, final review): the decimal-comma check's PowerShell wrapper passes on only one argument of the watchdog's call. A change in the shape of that call makes the check fail loudly. That failure is safe, but easy to trip.
+ - Session file (win-watchdog-cpu-read, final review): 34 entries in the October session file start right below the entry above, with no blank line between them. It is cosmetic.
+ - Doctor's last line (doctor-fix-line): when the Claude folder is a link, install refuses every skill. The last line then lists those skills as fixes by hand, as each ✗ line says. But those ✗ lines say to run install, which will not fix them. Main's line sent all of them to install, which was no better.
+-- Doctor's last line (doctor-fix-line): it trusts install's dry run. So some ✗ rows still get run install, and the real install then fails. Examples are a leftover settings lock, a failed knowledge build and a failed pi install. A rules, pi or shared memory folder saved as a file is another. Main's line said the same.
++- Doctor's last line (doctor-fix-line): it trusts install's dry run. So some ✗ rows still get run install, and the real install then fails. Examples are a failed knowledge build and a failed pi install. A rules, pi or shared memory folder saved as a file is another. Main's line said the same. A leftover settings lock now has its own row, which the line lists as a fix by hand (win-lock-fix-command).
+ - Doctor's last line (doctor-fix-line): it tells the user to fix the other rows as each ✗ line says. Some ✗ lines name no fix. Examples are the desk service and a corrupt knowledge index. A nana config file that does not parse now names its fix (win-config-json-path).
+ - Doctor's last line (doctor-fix-line): it always lists the Path row for pi-review by hand. That holds even when the bin folder is on the Path and only the launcher is missing. Install does fix that case.
+ - Doctor's last line (doctor-fix-line): when install would refuse the home, the line shows only the refusal's first line. No check pins the refusal for a relative pi agent folder. The seat's wrong-code pair that skips that refusal survived. The independent check saw the right line by hand.
+@@ -641,6 +642,16 @@
+ - Checkout spellings (setup-checkout-spelling, land review): the check that doctor reads the same through both spellings compares only its marked rows. Doctor's closing line is outside it. That line reads the same through both spellings today.
+ - Checkout spellings (setup-checkout-spelling, land review): the suite's spelling probe throws when it cannot write to the temp folder. The test script calls it without a guard. The land reviewer found no run where that changes the outcome.
+ - Checkout spellings (setup-checkout-spelling, land review): an install through the second spelling relinks a hook link that points elsewhere. It refuses a skill link that points elsewhere. That hook behaviour is main's, and the lane did not change it.
++- Doctor's lock row (win-lock-fix-command, plan): doctor cannot tell a running install's lock from a leftover one. During an install it marks the lock ✗. The row says to remove the lock only if no nana-setup is running.
++- Doctor's lock row (win-lock-fix-command, independent check): the row says install will not run while the lock exists. A dry run of install still runs under the lock. The open ask on a dry run under a held lock covers the same split.
++- Lock removal on Windows (win-lock-fix-command, plan): Command Prompt expands a defined percent variable even inside double quotes. A home path holding one breaks the Command Prompt line. The PowerShell line still works there.
++- Lock removal on Windows (win-lock-fix-command, plan): Git Bash gets no removal command of its own. Neither does Claude Code's Bash tool there.
++- Lock removal on Windows (win-lock-fix-command, plan): a hidden or read-only lock defeats both Windows lines. Our tools never make such a lock.
++- Lock removal (win-lock-fix-command, plan and independent check): a lock left as a folder makes the printed rm and del lines fail. Doctor still reports it without a crash. Our tools never make a folder lock.
++- Product report (win-lock-fix-command, independent check, found before the lane): the stored assessments still list the retired install-lock requirement as untested. The report's staleness view already flags that assessment.
++- Lock removal checks (win-lock-fix-command): the independent check ran on the second build only. The third build changed only tests and requirement statuses. Nobody re-ran the check on it. The seat's wrong-code pairs ran on macOS only. Nobody ran a wrong PowerShell quote doubling on Windows.
++- Seat briefs (win-lock-fix-command): the first build brief asked for requirement markers on two rows it also kept untested. The trace rejects that, so the builder reported blocked. The second brief used candidate markers instead, as win-watchdog-cpu-read did. The third build made them full markers after the Windows CI pass.
++- Independent check (win-lock-fix-command): its probe home used a name shaped like the owner's. The seat's saved copy swapped in a made-up name before commit. A later check could repeat it unless its brief asks for made-up names.
+ 
+ ## Where things stand
+ 
+diff --git a/docs/reviews/win-lock-fix-command-2026-10-20/ci-windows-74606671.log b/docs/reviews/win-lock-fix-command-2026-10-20/ci-windows-74606671.log
+new file mode 100644
+index 00000000..78b8e529
+--- /dev/null
++++ b/docs/reviews/win-lock-fix-command-2026-10-20/ci-windows-74606671.log
+@@ -0,0 +1,8082 @@
++﻿2026-10-20T07:46:20.1081522Z Current runner version: '2.337.0'
++2026-10-20T07:46:20.1111997Z ##[group]Runner Image Provisioner
++2026-10-20T07:46:20.1113354Z Hosted Compute Agent
++2026-10-20T07:46:20.1114473Z Version: 20261002.596
++2026-10-20T07:46:20.1115601Z Commit: c3d12f3313a95f25162a1503be624f3b0617f8c0
++2026-10-20T07:46:20.1116917Z Build Date: 2026-10-02T22:28:27Z
++2026-10-20T07:46:20.1118178Z Worker ID: {3e51ac96-76e5-41df-ada1-5a8105d36dd8}
++2026-10-20T07:46:20.1119512Z Region: westus2
++2026-10-20T07:46:20.1120592Z Cloud: Azure
++2026-10-20T07:46:20.1121558Z ##[endgroup]
++2026-10-20T07:46:20.1124101Z ##[group]Operating System
++2026-10-20T07:46:20.1125269Z Microsoft Windows Server 2025
++2026-10-20T07:46:20.1126347Z 10.0.26100
++2026-10-20T07:46:20.1127394Z Datacenter
++2026-10-20T07:46:20.1128327Z ##[endgroup]
++2026-10-20T07:46:20.1129244Z ##[group]Runner Image
++2026-10-20T07:46:20.1130810Z Image: windows-2025-vs2026
++2026-10-20T07:46:20.1131872Z Version: 20261007.264.1
++2026-10-20T07:46:20.1134436Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261007.264/images/windows/Windows2025-VS2026-Readme.md
++2026-10-20T07:46:20.1137457Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261007.264
++2026-10-20T07:46:20.1139214Z ##[endgroup]
++2026-10-20T07:46:20.1141196Z ##[group]GITHUB_TOKEN Permissions
++2026-10-20T07:46:20.1144160Z Contents: read
++2026-10-20T07:46:20.1145163Z Metadata: read
++2026-10-20T07:46:20.1146121Z ##[endgroup]
++2026-10-20T07:46:20.1149847Z Secret source: Actions
++2026-10-20T07:46:20.1151499Z Cache mode: write
++2026-10-20T07:46:20.1152968Z Prepare workflow directory
++2026-10-20T07:46:20.1670914Z Prepare all required actions
++2026-10-20T07:46:20.1719902Z Getting action download info
++2026-10-20T07:46:20.5268026Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
++2026-10-20T07:46:20.6635682Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
++2026-10-20T07:46:20.8341270Z Download action repository 'astral-sh/setup-uv@v5' (SHA:d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86)
++2026-10-20T07:46:21.1543473Z Download action repository 'pnpm/action-setup@v4' (SHA:b906affcce14559ad1aafd4ab0e942779e9f58b1)
++2026-10-20T07:46:21.4974788Z Complete job name: suite (windows-latest)
++2026-10-20T07:46:21.6575664Z ##[group]Run actions/checkout@v4
++2026-10-20T07:46:21.6577943Z with:
++2026-10-20T07:46:21.6578416Z   fetch-depth: 0
++2026-10-20T07:46:21.6578913Z   repository: j-wanger/nana-pi
++2026-10-20T07:46:21.6582985Z   token: ***
++2026-10-20T07:46:21.6583438Z   ssh-strict: true
++2026-10-20T07:46:21.6584410Z   ssh-user: git
++2026-10-20T07:46:21.6584889Z   persist-credentials: true
++2026-10-20T07:46:21.6585399Z   clean: true
++2026-10-20T07:46:21.6585866Z   sparse-checkout-cone-mode: true
++2026-10-20T07:46:21.6586423Z   fetch-tags: false
++2026-10-20T07:46:21.6586885Z   show-progress: true
++2026-10-20T07:46:21.6587351Z   lfs: false
++2026-10-20T07:46:21.6587786Z   submodules: false
++2026-10-20T07:46:21.6588322Z   set-safe-directory: true
++2026-10-20T07:46:21.6588846Z   allow-unsafe-pr-checkout: false
++2026-10-20T07:46:21.6589814Z env:
++2026-10-20T07:46:21.6590246Z   PI_VERSION: 1.0.2
++2026-10-20T07:46:21.6590711Z   PI_BEFORE: 2026-10-04T06:57:57Z
++2026-10-20T07:46:21.6591325Z   NANA_TEST_REQUIRE_COPIER: 1
++2026-10-20T07:46:21.6591825Z ##[endgroup]
++2026-10-20T07:46:21.8393053Z Syncing repository: j-wanger/nana-pi
++2026-10-20T07:46:21.8395258Z ##[group]Getting Git version info
++2026-10-20T07:46:21.8395923Z Working directory is 'D:\a\nana-pi\nana-pi'
++2026-10-20T07:46:21.9346730Z [command]"C:\Program Files\Git\bin\git.exe" version
++2026-10-20T07:46:22.2453512Z git version 2.56.0.windows.2
++2026-10-20T07:46:22.2512034Z ##[endgroup]
++2026-10-20T07:46:22.2536502Z Temporarily overriding HOME='<tmp>\a7b190e5-03ac-4c7a-8847-ce206949be48' before making global git config changes
++2026-10-20T07:46:22.2539163Z Adding repository directory to the temporary git global config as a safe directory
++2026-10-20T07:46:22.2550806Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\nana-pi\nana-pi
++2026-10-20T07:46:22.3273783Z Deleting the contents of 'D:\a\nana-pi\nana-pi'
++2026-10-20T07:46:22.3280814Z ##[group]Initializing the repository
++2026-10-20T07:46:22.3290613Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\nana-pi\nana-pi
++2026-10-20T07:46:22.4363784Z Initialized empty Git repository in D:/a/nana-pi/nana-pi/.git/
++2026-10-20T07:46:22.4430682Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/j-wanger/nana-pi
++2026-10-20T07:46:22.5534425Z ##[endgroup]
++2026-10-20T07:46:22.5535905Z ##[group]Disabling automatic garbage collection
++2026-10-20T07:46:22.5546598Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
++2026-10-20T07:46:22.6134298Z ##[endgroup]
++2026-10-20T07:46:22.6169263Z ##[group]Setting up auth
++2026-10-20T07:46:22.6178145Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
++2026-10-20T07:46:22.6610090Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
++2026-10-20T07:46:25.1008023Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
++2026-10-20T07:46:25.1411982Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
++2026-10-20T07:46:25.7102243Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
++2026-10-20T07:46:25.7503346Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
++2026-10-20T07:46:26.3688888Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
++2026-10-20T07:46:26.4119414Z ##[endgroup]
++2026-10-20T07:46:26.4120269Z ##[group]Fetching the repository
++2026-10-20T07:46:26.4137592Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/* +0b7eecf3b8567621956da23c4f3b04770f825d0e:refs/remotes/pull/114/merge
++2026-10-20T07:46:29.6132586Z From https://github.com/j-wanger/nana-pi
++2026-10-20T07:46:29.6133607Z  * [new branch]        feat/adopt-closes-check                  -> origin/feat/adopt-closes-check
++2026-10-20T07:46:29.6134784Z  * [new branch]        feat/adopt-structure-markers             -> origin/feat/adopt-structure-markers
++2026-10-20T07:46:29.6135964Z  * [new branch]        feat/audit-open-questions                -> origin/feat/audit-open-questions
++2026-10-20T07:46:29.6137000Z  * [new branch]        feat/bench-win                           -> origin/feat/bench-win
++2026-10-20T07:46:29.6137952Z  * [new branch]        feat/blast-radius                        -> origin/feat/blast-radius
++2026-10-20T07:46:29.6139239Z  * [new branch]        feat/bom-pack-config                     -> origin/feat/bom-pack-config
++2026-10-20T07:46:29.6140522Z  * [new branch]        feat/cc-hooks-windows                    -> origin/feat/cc-hooks-windows
++2026-10-20T07:46:29.6141552Z  * [new branch]        feat/ci-pi-pin                           -> origin/feat/ci-pi-pin
++2026-10-20T07:46:29.6142805Z  * [new branch]        feat/ci-suite-timeout                    -> origin/feat/ci-suite-timeout
++2026-10-20T07:46:29.6143875Z  * [new branch]        feat/clean-revision                      -> origin/feat/clean-revision
++2026-10-20T07:46:29.6145024Z  * [new branch]        feat/config-advice-fixes                 -> origin/feat/config-advice-fixes
++2026-10-20T07:46:29.6146172Z  * [new branch]        feat/doctor-fix-line                     -> origin/feat/doctor-fix-line
++2026-10-20T07:46:29.6148816Z  * [new branch]        feat/doctor-quiet                        -> origin/feat/doctor-quiet
++2026-10-20T07:46:29.6149632Z  * [new branch]        feat/feature-first                       -> origin/feat/feature-first
++2026-10-20T07:46:29.6150259Z  * [new branch]        feat/fresh-install                       -> origin/feat/fresh-install
++2026-10-20T07:46:29.6150797Z  * [new branch]        feat/g005-carveout                       -> origin/feat/g005-carveout
++2026-10-20T07:46:29.6151345Z  * [new branch]        feat/gate-rm-workdir                     -> origin/feat/gate-rm-workdir
++2026-10-20T07:46:29.6151909Z  * [new branch]        feat/hook-deadlines                      -> origin/feat/hook-deadlines
++2026-10-20T07:46:29.6152814Z  * [new branch]        feat/hook-output-fail-open               -> origin/feat/hook-output-fail-open
++2026-10-20T07:46:29.6153683Z  * [new branch]        feat/install-check                       -> origin/feat/install-check
++2026-10-20T07:46:29.6154875Z  * [new branch]        feat/install-check-review-launch         -> origin/feat/install-check-review-launch
++2026-10-20T07:46:29.6155853Z  * [new branch]        feat/install-check-turn-edit-powershell  -> origin/feat/install-check-turn-edit-powershell
++2026-10-20T07:46:29.6156594Z  * [new branch]        feat/install-cli-pins                    -> origin/feat/install-cli-pins
++2026-10-20T07:46:29.6157239Z  * [new branch]        feat/install-dry-run-pi-packages         -> origin/feat/install-dry-run-pi-packages
++2026-10-20T07:46:29.6157884Z  * [new branch]        feat/install-honest-report               -> origin/feat/install-honest-report
++2026-10-20T07:46:29.6158447Z  * [new branch]        feat/install-pins                        -> origin/feat/install-pins
++2026-10-20T07:46:29.6159028Z  * [new branch]        feat/knowledge-index-pins                -> origin/feat/knowledge-index-pins
++2026-10-20T07:46:29.6159684Z  * [new branch]        feat/knowledge-pull-fail-open-pin        -> origin/feat/knowledge-pull-fail-open-pin
++2026-10-20T07:46:29.6160385Z  * [new branch]        feat/knowledge-refresh-pin               -> origin/feat/knowledge-refresh-pin
++2026-10-20T07:46:29.6161742Z  * [new branch]        feat/knowledge-unreadable-root           -> origin/feat/knowledge-unreadable-root
++2026-10-20T07:46:29.6162423Z  * [new branch]        feat/leaf-total-drop                     -> origin/feat/leaf-total-drop
++2026-10-20T07:46:29.6162926Z  * [new branch]        feat/lift                                -> origin/feat/lift
++2026-10-20T07:46:29.6163444Z  * [new branch]        feat/linux-lane-guard                    -> origin/feat/linux-lane-guard
++2026-10-20T07:46:29.6164050Z  * [new branch]        feat/linux-path-spelling                 -> origin/feat/linux-path-spelling
++2026-10-20T07:46:29.6164605Z  * [new branch]        feat/mutate-runner                       -> origin/feat/mutate-runner
++2026-10-20T07:46:29.6165183Z  * [new branch]        feat/mutation-runner-win-lock            -> origin/feat/mutation-runner-win-lock
++2026-10-20T07:46:29.6165838Z  * [new branch]        feat/mutation-runner-win-prune           -> origin/feat/mutation-runner-win-prune
++2026-10-20T07:46:29.6166430Z  * [new branch]        feat/parallel-runner                     -> origin/feat/parallel-runner
++2026-10-20T07:46:29.6166964Z  * [new branch]        feat/pi-cmd-launch                       -> origin/feat/pi-cmd-launch
++2026-10-20T07:46:29.6168082Z  * [new branch]        feat/pi-probe-timeout                    -> origin/feat/pi-probe-timeout
++2026-10-20T07:46:29.6169111Z  * [new branch]        feat/pi-seat-live-turn                   -> origin/feat/pi-seat-live-turn
++2026-10-20T07:46:29.6170100Z  * [new branch]        feat/pi-settings-bom                     -> origin/feat/pi-settings-bom
++2026-10-20T07:46:29.6171031Z  * [new branch]        feat/post-edit-win-pin                   -> origin/feat/post-edit-win-pin
++2026-10-20T07:46:29.6172039Z  * [new branch]        feat/post-edit-win-survivors             -> origin/feat/post-edit-win-survivors
++2026-10-20T07:46:29.6173231Z  * [new branch]        feat/process                             -> origin/feat/process
++2026-10-20T07:46:29.6174130Z  * [new branch]        feat/project-check-quiet                 -> origin/feat/project-check-quiet
++2026-10-20T07:46:29.6175182Z  * [new branch]        feat/pwsh-lexer-oracle                   -> origin/feat/pwsh-lexer-oracle
++2026-10-20T07:46:29.6176224Z  * [new branch]        feat/readme-check-cp1252                 -> origin/feat/readme-check-cp1252
++2026-10-20T07:46:29.6177213Z  * [new branch]        feat/readme-install                      -> origin/feat/readme-install
++2026-10-20T07:46:29.6178316Z  * [new branch]        feat/readme-windows-checklist            -> origin/feat/readme-windows-checklist
++2026-10-20T07:46:29.6179364Z  * [new branch]        feat/regroup                             -> origin/feat/regroup
++2026-10-20T07:46:29.6180271Z  * [new branch]        feat/regroup-shares                      -> origin/feat/regroup-shares
++2026-10-20T07:46:29.6181289Z  * [new branch]        feat/report-not-passed                   -> origin/feat/report-not-passed
++2026-10-20T07:46:29.6182400Z  * [new branch]        feat/report-test-details                 -> origin/feat/report-test-details
++2026-10-20T07:46:29.6183562Z  * [new branch]        feat/review-ledger-run-reviewer          -> origin/feat/review-ledger-run-reviewer
++2026-10-20T07:46:29.6184667Z  * [new branch]        feat/review-records-pin                  -> origin/feat/review-records-pin
++2026-10-20T07:46:29.6185638Z  * [new branch]        feat/review-test-waits                   -> origin/feat/review-test-waits
++2026-10-20T07:46:29.6186615Z  * [new branch]        feat/review-timeline                     -> origin/feat/review-timeline
++2026-10-20T07:46:29.6187910Z  * [new branch]        feat/roster                              -> origin/feat/roster
++2026-10-20T07:46:29.6188820Z  * [new branch]        feat/roster-notice                       -> origin/feat/roster-notice
++2026-10-20T07:46:29.6189771Z  * [new branch]        feat/roster-set                          -> origin/feat/roster-set
++2026-10-20T07:46:29.6191671Z  * [new branch]        feat/rulings-file                        -> origin/feat/rulings-file
++2026-10-20T07:46:29.6192714Z  * [new branch]        feat/runtime-map                         -> origin/feat/runtime-map
++2026-10-20T07:46:29.6193264Z  * [new branch]        feat/seat-guide                          -> origin/feat/seat-guide
++2026-10-20T07:46:29.6193767Z  * [new branch]        feat/seat-rule                           -> origin/feat/seat-rule
++2026-10-20T07:46:29.6194337Z  * [new branch]        feat/setup-checkout-spelling             -> origin/feat/setup-checkout-spelling
++2026-10-20T07:46:29.6195148Z  * [new branch]        feat/silent-main-guard                   -> origin/feat/silent-main-guard
++2026-10-20T07:46:29.6195726Z  * [new branch]        feat/stale-copies-hooks                  -> origin/feat/stale-copies-hooks
++2026-10-20T07:46:29.6196253Z  * [new branch]        feat/study-stop                          -> origin/feat/study-stop
++2026-10-20T07:46:29.6196899Z  * [new branch]        feat/tree                                -> origin/feat/tree
++2026-10-20T07:46:29.6197627Z  * [new branch]        feat/tree-briefs                         -> origin/feat/tree-briefs
++2026-10-20T07:46:29.6198162Z  * [new branch]        feat/trust-finds-pi                      -> origin/feat/trust-finds-pi
++2026-10-20T07:46:29.6198700Z  * [new branch]        feat/unclaimed-tests                     -> origin/feat/unclaimed-tests
++2026-10-20T07:46:29.6199309Z  * [new branch]        feat/unread-verdict-loud                 -> origin/feat/unread-verdict-loud
++2026-10-20T07:46:29.6199860Z  * [new branch]        feat/watchdog-exit                       -> origin/feat/watchdog-exit
++2026-10-20T07:46:29.6200654Z  * [new branch]        feat/win-claude-hooks                    -> origin/feat/win-claude-hooks
++2026-10-20T07:46:29.6201215Z  * [new branch]        feat/win-claude-skills                   -> origin/feat/win-claude-skills
++2026-10-20T07:46:29.6202117Z  * [new branch]        feat/win-config-json-path                -> origin/feat/win-config-json-path
++2026-10-20T07:46:29.6202966Z  * [new branch]        feat/win-gate-tmp                        -> origin/feat/win-gate-tmp
++2026-10-20T07:46:29.6203485Z  * [new branch]        feat/win-hook-rows                       -> origin/feat/win-hook-rows
++2026-10-20T07:46:29.6204060Z  * [new branch]        feat/win-hook-settings-repair            -> origin/feat/win-hook-settings-repair
++2026-10-20T07:46:29.6204654Z  * [new branch]        feat/win-impact-paths                    -> origin/feat/win-impact-paths
++2026-10-20T07:46:29.6205763Z  * [new branch]        feat/win-install-shape                   -> origin/feat/win-install-shape
++2026-10-20T07:46:29.6206590Z  * [new branch]        feat/win-leg-blocking                    -> origin/feat/win-leg-blocking
++2026-10-20T07:46:29.6207277Z  * [new branch]        feat/win-leg-flip                        -> origin/feat/win-leg-flip
++2026-10-20T07:46:29.6207832Z  * [new branch]        feat/win-line-endings                    -> origin/feat/win-line-endings
++2026-10-20T07:46:29.6208396Z  * [new branch]        feat/win-lock-fix-command                -> origin/feat/win-lock-fix-command
++2026-10-20T07:46:29.6208985Z  * [new branch]        feat/win-objective-golden                -> origin/feat/win-objective-golden
++2026-10-20T07:46:29.6209550Z  * [new branch]        feat/win-path-commands                   -> origin/feat/win-path-commands
++2026-10-20T07:46:29.6210077Z  * [new branch]        feat/win-pi-gate                         -> origin/feat/win-pi-gate
++2026-10-20T07:46:29.6210590Z  * [new branch]        feat/win-pi-handoff                      -> origin/feat/win-pi-handoff
++2026-10-20T07:46:29.6211174Z  * [new branch]        feat/win-pi-registration-test            -> origin/feat/win-pi-registration-test
++2026-10-20T07:46:29.6211791Z  * [new branch]        feat/win-post-edit-utf8                  -> origin/feat/win-post-edit-utf8
++2026-10-20T07:46:29.6212355Z  * [new branch]        feat/win-project-files                   -> origin/feat/win-project-files
++2026-10-20T07:46:29.6212918Z  * [new branch]        feat/win-python-template                 -> origin/feat/win-python-template
++2026-10-20T07:46:29.6214132Z  * [new branch]        feat/win-review-paths                    -> origin/feat/win-review-paths
++2026-10-20T07:46:29.6214749Z  * [new branch]        feat/win-review-stubs                    -> origin/feat/win-review-stubs
++2026-10-20T07:46:29.6215297Z  * [new branch]        feat/win-review-tests                    -> origin/feat/win-review-tests
++2026-10-20T07:46:29.6215842Z  * [new branch]        feat/win-session-start                   -> origin/feat/win-session-start
++2026-10-20T07:46:29.6216396Z  * [new branch]        feat/win-setup-tools                     -> origin/feat/win-setup-tools
++2026-10-20T07:46:29.6216933Z  * [new branch]        feat/win-silent-skips                    -> origin/feat/win-silent-skips
++2026-10-20T07:46:29.6217494Z  * [new branch]        feat/win-skill-occupied                  -> origin/feat/win-skill-occupied
++2026-10-20T07:46:29.6218111Z  * [new branch]        feat/win-stale-copies                    -> origin/feat/win-stale-copies
++2026-10-20T07:46:29.6218707Z  * [new branch]        feat/win-template-tests                  -> origin/feat/win-template-tests
++2026-10-20T07:46:29.6219374Z  * [new branch]        feat/win-watchdog-cpu-read               -> origin/feat/win-watchdog-cpu-read
++2026-10-20T07:46:29.6219897Z  * [new branch]        main                                     -> origin/main
++2026-10-20T07:46:29.6220361Z  * [new branch]        seatmut/mrwl-base                        -> origin/seatmut/mrwl-base
++2026-10-20T07:46:29.6220870Z  * [new branch]        seatmut/mrwl-fix                         -> origin/seatmut/mrwl-fix
++2026-10-20T07:46:29.6221370Z  * [new branch]        seatmut/mrwl-fix2                        -> origin/seatmut/mrwl-fix2
++2026-10-20T07:46:29.6222761Z  * [new branch]        seatmut/mrwl-fix3                        -> origin/seatmut/mrwl-fix3
++2026-10-20T07:46:29.6223343Z  * [new branch]        seatmut/post-edit-win-pin                -> origin/seatmut/post-edit-win-pin
++2026-10-20T07:46:29.6224018Z  * [new branch]        seatmut/post-edit-win-survivors          -> origin/seatmut/post-edit-win-survivors
++2026-10-20T07:46:29.6224658Z  * [new branch]        seatmut/pwsh-lexer-oracle                -> origin/seatmut/pwsh-lexer-oracle
++2026-10-20T07:46:29.6225891Z  * [new branch]        seatmut/review-ledger-run-reviewer       -> origin/seatmut/review-ledger-run-reviewer
++2026-10-20T07:46:29.6226927Z  * [new branch]        seatmut/win-path-commands                -> origin/seatmut/win-path-commands
++2026-10-20T07:46:29.6227561Z  * [new branch]        seatmut/win-post-edit-utf8               -> origin/seatmut/win-post-edit-utf8
++2026-10-20T07:46:29.6228122Z  * [new branch]        seatmut/wwcr-p1                          -> origin/seatmut/wwcr-p1
++2026-10-20T07:46:29.6228694Z  * [new branch]        seatmut2/post-edit-win-pin               -> origin/seatmut2/post-edit-win-pin
++2026-10-20T07:46:29.6229194Z  * [new tag]           v0.3.0                                   -> v0.3.0
++2026-10-20T07:46:29.6229581Z  * [new tag]           v0.4.0                                   -> v0.4.0
++2026-10-20T07:46:29.6229950Z  * [new tag]           v0.5.0                                   -> v0.5.0
++2026-10-20T07:46:29.6230303Z  * [new tag]           v0.6.0                                   -> v0.6.0
++2026-10-20T07:46:29.6230657Z  * [new tag]           v0.6.1                                   -> v0.6.1
++2026-10-20T07:46:29.6231062Z  * [new tag]           v0.6.10                                  -> v0.6.10
++2026-10-20T07:46:29.6231465Z  * [new tag]           v0.6.11                                  -> v0.6.11
++2026-10-20T07:46:29.6231829Z  * [new tag]           v0.6.12                                  -> v0.6.12
++2026-10-20T07:46:29.6232197Z  * [new tag]           v0.6.13                                  -> v0.6.13
++2026-10-20T07:46:29.6232570Z  * [new tag]           v0.6.14                                  -> v0.6.14
++2026-10-20T07:46:29.6232934Z  * [new tag]           v0.6.15                                  -> v0.6.15
++2026-10-20T07:46:29.6234060Z  * [new tag]           v0.6.16                                  -> v0.6.16
++2026-10-20T07:46:29.6234527Z  * [new tag]           v0.6.17                                  -> v0.6.17
++2026-10-20T07:46:29.6234901Z  * [new tag]           v0.6.18                                  -> v0.6.18
++2026-10-20T07:46:29.6235259Z  * [new tag]           v0.6.19                                  -> v0.6.19
++2026-10-20T07:46:29.6235624Z  * [new tag]           v0.6.2                                   -> v0.6.2
++2026-10-20T07:46:29.6235996Z  * [new tag]           v0.6.20                                  -> v0.6.20
++2026-10-20T07:46:29.6236435Z  * [new tag]           v0.6.21                                  -> v0.6.21
++2026-10-20T07:46:29.6236797Z  * [new tag]           v0.6.22                                  -> v0.6.22
++2026-10-20T07:46:29.6237182Z  * [new tag]           v0.6.23                                  -> v0.6.23
++2026-10-20T07:46:29.6237659Z  * [new tag]           v0.6.24                                  -> v0.6.24
++2026-10-20T07:46:29.6238374Z  * [new tag]           v0.6.3                                   -> v0.6.3
++2026-10-20T07:46:29.6239151Z  * [new tag]           v0.6.4                                   -> v0.6.4
++2026-10-20T07:46:29.6239821Z  * [new tag]           v0.6.5                                   -> v0.6.5
++2026-10-20T07:46:29.6240491Z  * [new tag]           v0.6.6                                   -> v0.6.6
++2026-10-20T07:46:29.6241156Z  * [new tag]           v0.6.7                                   -> v0.6.7
++2026-10-20T07:46:29.6241814Z  * [new tag]           v0.6.8                                   -> v0.6.8
++2026-10-20T07:46:29.6242441Z  * [new tag]           v0.6.9                                   -> v0.6.9
++2026-10-20T07:46:29.6243485Z  * [new ref]           0b7eecf3b8567621956da23c4f3b04770f825d0e -> pull/114/merge
++2026-10-20T07:46:29.6245259Z ##[endgroup]
++2026-10-20T07:46:29.6246297Z ##[group]Determining the checkout info
++2026-10-20T07:46:29.6247032Z ##[endgroup]
++2026-10-20T07:46:29.6247571Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
++2026-10-20T07:46:29.6777271Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
++2026-10-20T07:46:29.7284547Z ##[group]Checking out the ref
++2026-10-20T07:46:29.7294420Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force refs/remotes/pull/114/merge
++2026-10-20T07:46:30.8033700Z Updating files:  84% (2534/3015)
++2026-10-20T07:46:30.8173333Z Updating files:  85% (2563/3015)
++2026-10-20T07:46:30.8281881Z Updating files:  86% (2593/3015)
++2026-10-20T07:46:30.8370478Z Updating files:  87% (2624/3015)
++2026-10-20T07:46:30.8472844Z Updating files:  88% (2654/3015)
++2026-10-20T07:46:30.8560718Z Updating files:  89% (2684/3015)
++2026-10-20T07:46:30.8673951Z Updating files:  90% (2714/3015)
++2026-10-20T07:46:30.8786399Z Updating files:  91% (2744/3015)
++2026-10-20T07:46:30.8891883Z Updating files:  92% (2774/3015)
++2026-10-20T07:46:30.8983720Z Updating files:  93% (2804/3015)
++2026-10-20T07:46:30.9072934Z Updating files:  94% (2835/3015)
++2026-10-20T07:46:30.9171167Z Updating files:  95% (2865/3015)
++2026-10-20T07:46:30.9276436Z Updating files:  96% (2895/3015)
++2026-10-20T07:46:30.9455731Z Updating files:  97% (2925/3015)
++2026-10-20T07:46:30.9553928Z Updating files:  98% (2955/3015)
++2026-10-20T07:46:30.9641350Z Updating files:  99% (2985/3015)
++2026-10-20T07:46:30.9641938Z Updating files: 100% (3015/3015)
++2026-10-20T07:46:30.9642513Z Updating files: 100% (3015/3015), done.
++2026-10-20T07:46:30.9809639Z Note: switching to 'refs/remotes/pull/114/merge'.
++2026-10-20T07:46:30.9810066Z 
++2026-10-20T07:46:30.9810484Z You are in 'detached HEAD' state. You can look around, make experimental
++2026-10-20T07:46:30.9811330Z changes and commit them, and you can discard any commits you make in this
++2026-10-20T07:46:30.9812145Z state without impacting any branches by switching back to a branch.
++2026-10-20T07:46:30.9812757Z 
++2026-10-20T07:46:30.9813456Z If you want to create a new branch to retain commits you create, you may
++2026-10-20T07:46:30.9814415Z do so (now or later) by using -c with the switch command. Example:
++2026-10-20T07:46:30.9814976Z 
++2026-10-20T07:46:30.9815180Z   git switch -c <new-branch-name>
++2026-10-20T07:46:30.9815586Z 
++2026-10-20T07:46:30.9815842Z Or undo this operation with:
++2026-10-20T07:46:30.9816123Z 
++2026-10-20T07:46:30.9816238Z   git switch -
++2026-10-20T07:46:30.9816404Z 
++2026-10-20T07:46:30.9816761Z Turn off this advice by setting config variable advice.detachedHead to false
++2026-10-20T07:46:30.9817301Z 
++2026-10-20T07:46:30.9817927Z HEAD is now at 0b7eecf3 Merge 74606671934d93939dae23adaed0c80b70fe368a into 385c633fc27ac1d1e9b3fc10e300be71c13ad3ce
++2026-10-20T07:46:30.9988460Z ##[endgroup]
++2026-10-20T07:46:31.0516527Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
++2026-10-20T07:46:31.0884316Z 0b7eecf3b8567621956da23c4f3b04770f825d0e
++2026-10-20T07:46:31.1382541Z ##[group]Run actions/setup-node@v4
++2026-10-20T07:46:31.1382904Z with:
++2026-10-20T07:46:31.1383118Z   node-version: 22
++2026-10-20T07:46:31.1383353Z   always-auth: false
++2026-10-20T07:46:31.1383594Z   check-latest: false
++2026-10-20T07:46:31.1386631Z   token: ***
++2026-10-20T07:46:31.1386850Z env:
++2026-10-20T07:46:31.1387047Z   PI_VERSION: 1.0.2
++2026-10-20T07:46:31.1387285Z   PI_BEFORE: 2026-10-04T06:57:57Z
++2026-10-20T07:46:31.1387576Z   NANA_TEST_REQUIRE_COPIER: 1
++2026-10-20T07:46:31.1387839Z ##[endgroup]
++2026-10-20T07:46:31.3565133Z Found in cache @ C:\hostedtoolcache\windows\node\22.23.3\x64
++2026-10-20T07:46:31.3568629Z (node:6068) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
++2026-10-20T07:46:31.3569940Z (Use `node --trace-deprecation ...` to show where the warning was created)
++2026-10-20T07:46:31.3574283Z ##[group]Environment details
++2026-10-20T07:46:35.8736995Z node: v22.23.3
++2026-10-20T07:46:35.8737381Z npm: 10.9.9
++2026-10-20T07:46:35.8737692Z yarn: 1.22.22
++2026-10-20T07:46:35.8738867Z ##[endgroup]
++2026-10-20T07:46:35.9092566Z ##[group]Run astral-sh/setup-uv@v5
++2026-10-20T07:46:35.9092909Z with:
++2026-10-20T07:46:35.9095747Z   github-token: ***
++2026-10-20T07:46:35.9095986Z   enable-cache: auto
++2026-10-20T07:46:35.9096281Z   cache-dependency-glob: **/uv.lock
++**/requirements*.txt
++
++2026-10-20T07:46:35.9096637Z   prune-cache: true
++2026-10-20T07:46:35.9096868Z   ignore-nothing-to-cache: false
++2026-10-20T07:46:35.9097141Z   ignore-empty-workdir: false
++2026-10-20T07:46:35.9097393Z env:
++2026-10-20T07:46:35.9097574Z   PI_VERSION: 1.0.2
++2026-10-20T07:46:35.9097796Z   PI_BEFORE: 2026-10-04T06:57:57Z
++2026-10-20T07:46:35.9098746Z   NANA_TEST_REQUIRE_COPIER: 1
++2026-10-20T07:46:35.9099001Z ##[endgroup]
++2026-10-20T07:46:36.1263822Z (node:6188) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
++2026-10-20T07:46:36.1264721Z (Use `node --trace-deprecation ...` to show where the warning was created)
++2026-10-20T07:46:36.3752750Z Downloading uv from "https://github.com/astral-sh/uv/releases/download/0.13.3/uv-x86_64-pc-windows-msvc.zip" ...
++2026-10-20T07:46:36.8735074Z [command]"C:\Program Files\PowerShell\7\pwsh.exe" -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Unrestricted -Command "$ErrorActionPreference = 'Stop' ; try { Add-Type -AssemblyName System.IO.Compression.ZipFile } catch { } ; try { [System.IO.Compression.ZipFile]::ExtractToDirectory('<tmp>\d5c8dedd-204e-4653-8fac-44eaa4466a55.zip', '<tmp>\e6d83c6d-5df9-4e1b-b269-81a40fff9f2c', $true) } catch { if (($_.Exception.GetType().FullName -eq 'System.Management.Automation.MethodException') -or ($_.Exception.GetType().FullName -eq 'System.Management.Automation.RuntimeException') ){ Expand-Archive -LiteralPath '<tmp>\d5c8dedd-204e-4653-8fac-44eaa4466a55.zip' -DestinationPath '<tmp>\e6d83c6d-5df9-4e1b-b269-81a40fff9f2c' -Force } else { throw $_ } } ;"
++2026-10-20T07:46:37.4627578Z Set UV_TOOL_BIN_DIR to <tmp>\uv-tool-bin-dir
++2026-10-20T07:46:37.4630770Z Added <tmp>\uv-tool-bin-dir to the path
++2026-10-20T07:46:37.4639568Z Added C:\hostedtoolcache\windows\uv\0.13.3\x86_64 to the path
++2026-10-20T07:46:37.4642374Z Set UV_TOOL_DIR to <tmp>\uv-tool-dir
++2026-10-20T07:46:37.4648100Z Set UV_CACHE_DIR to <tmp>\setup-uv-cache
++2026-10-20T07:46:37.4649740Z Successfully installed uv version 0.13.3
++2026-10-20T07:46:37.4652423Z Searching files using cache dependency glob: **/uv.lock,**/requirements*.txt
++2026-10-20T07:46:38.0184661Z No matches found for glob
++2026-10-20T07:46:38.0205582Z ##[warning]No file matched to [**/uv.lock,**/requirements*.txt]. The cache will never get invalidated. Make sure you have checked out the target repository and configured the cache-dependency-glob input correctly.
++2026-10-20T07:46:39.1808639Z Trying to restore uv cache from GitHub Actions cache with key: setup-uv-1-x86_64-pc-windows-msvc-3.12.10-no-dependency-glob
++2026-10-20T07:46:39.5719735Z Cache hit for: setup-uv-1-x86_64-pc-windows-msvc-3.12.10-no-dependency-glob
++2026-10-20T07:46:39.5851897Z (node:6188) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
++2026-10-20T07:46:40.4435314Z Received 2917366 of 2917366 (100.0%), 4.8 MBs/sec
++2026-10-20T07:46:40.4437182Z Cache Size: ~3 MB (2917366 B)
++2026-10-20T07:46:40.4508077Z [command]"C:\Program Files\Git\usr\bin\tar.exe" -xf <tmp>/58a32fd1-4623-4d82-b2a5-d6ef8a18bcf8/cache.tzst -P -C D:/a/nana-pi/nana-pi --force-local --use-compress-program "zstd -d"
++2026-10-20T07:46:40.5879330Z Cache restored successfully
++2026-10-20T07:46:40.5891560Z uv cache restored from GitHub Actions cache with key: setup-uv-1-x86_64-pc-windows-msvc-3.12.10-no-dependency-glob
++2026-10-20T07:46:40.6217861Z ##[group]Run pnpm/action-setup@v4
++2026-10-20T07:46:40.6218191Z with:
++2026-10-20T07:46:40.6218370Z   version: 11
++2026-10-20T07:46:40.6218566Z   dest: ~/setup-pnpm
++2026-10-20T07:46:40.6218785Z   run_install: null
++2026-10-20T07:46:40.6218979Z   cache: false
++2026-10-20T07:46:40.6219186Z   cache_dependency_path: pnpm-lock.yaml
++2026-10-20T07:46:40.6219467Z   package_json_file: package.json
++2026-10-20T07:46:40.6219714Z   standalone: false
++2026-10-20T07:46:40.6219899Z env:
++2026-10-20T07:46:40.6220068Z   PI_VERSION: 1.0.2
++2026-10-20T07:46:40.6220269Z   PI_BEFORE: 2026-10-04T06:57:57Z
++2026-10-20T07:46:40.6220522Z   NANA_TEST_REQUIRE_COPIER: 1
++2026-10-20T07:46:40.6220787Z   UV_TOOL_BIN_DIR: <tmp>\uv-tool-bin-dir
++2026-10-20T07:46:40.6221074Z   UV_TOOL_DIR: <tmp>\uv-tool-dir
++2026-10-20T07:46:40.6221335Z   UV_CACHE_DIR: <tmp>\setup-uv-cache
++2026-10-20T07:46:40.6221592Z ##[endgroup]
++2026-10-20T07:46:40.8166407Z ##[group]Running self-installer...
++2026-10-20T07:46:41.2961876Z (node:9692) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
++2026-10-20T07:46:41.2964153Z (Use `node --trace-deprecation ...` to show where the warning was created)
++2026-10-20T07:46:41.4881456Z Progress: resolved 1, reused 0, downloaded 0, added 0
++2026-10-20T07:46:41.5015180Z Packages: +1
++2026-10-20T07:46:41.5015569Z +
++2026-10-20T07:46:44.0979234Z Progress: resolved 1, reused 0, downloaded 1, added 0
++2026-10-20T07:46:44.7649405Z Progress: resolved 1, reused 0, downloaded 1, added 1, done
++2026-10-20T07:46:44.8375120Z 
++2026-10-20T07:46:44.8375794Z dependencies:
++2026-10-20T07:46:44.8376352Z + pnpm 11.28.6 (12.14.0 is available)
++2026-10-20T07:46:44.8376706Z 
++2026-10-20T07:46:44.8518287Z Done in 3.8s
++2026-10-20T07:46:44.8765638Z ##[endgroup]
++2026-10-20T07:46:44.8766196Z Installation Completed!
++2026-10-20T07:46:44.9097033Z ##[group]Run npm i -g @earendil-works/pi-coding-agent@${PI_VERSION} --before="${PI_BEFORE}"
++2026-10-20T07:46:44.9097771Z [36;1mnpm i -g @earendil-works/pi-coding-agent@${PI_VERSION} --before="${PI_BEFORE}"[0m
++2026-10-20T07:46:44.9121514Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
++2026-10-20T07:46:44.9121927Z env:
++2026-10-20T07:46:44.9122110Z   PI_VERSION: 1.0.2
++2026-10-20T07:46:44.9122332Z   PI_BEFORE: 2026-10-04T06:57:57Z
++2026-10-20T07:46:44.9122581Z   NANA_TEST_REQUIRE_COPIER: 1
++2026-10-20T07:46:44.9122843Z   UV_TOOL_BIN_DIR: <tmp>\uv-tool-bin-dir
++2026-10-20T07:46:44.9123129Z   UV_TOOL_DIR: <tmp>\uv-tool-dir
++2026-10-20T07:46:44.9123402Z   UV_CACHE_DIR: <tmp>\setup-uv-cache
++2026-10-20T07:46:44.9123940Z   PNPM_HOME: C:\Users\runneradmin\setup-pnpm\node_modules\.bin
++2026-10-20T07:46:44.9124401Z ##[endgroup]
++2026-10-20T07:47:12.9797624Z npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
++2026-10-20T07:48:30.0814321Z 
++2026-10-20T07:48:30.0815073Z added 121 packages in 2m
++2026-10-20T07:48:30.0815380Z 
++2026-10-20T07:48:30.0815638Z 9 packages are looking for funding
++2026-10-20T07:48:30.0816601Z   run `npm fund` for details
++2026-10-20T07:48:31.6335789Z ##[group]Run test "$(pi --version)" = "${PI_VERSION}"
++2026-10-20T07:48:31.6336260Z [36;1mtest "$(pi --version)" = "${PI_VERSION}"[0m
++2026-10-20T07:48:31.6353920Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
++2026-10-20T07:48:31.6354336Z env:
++2026-10-20T07:48:31.6354527Z   PI_VERSION: 1.0.2
++2026-10-20T07:48:31.6354745Z   PI_BEFORE: 2026-10-04T06:57:57Z
++2026-10-20T07:48:31.6355001Z   NANA_TEST_REQUIRE_COPIER: 1
++2026-10-20T07:48:31.6355283Z   UV_TOOL_BIN_DIR: <tmp>\uv-tool-bin-dir
++2026-10-20T07:48:31.6355588Z   UV_TOOL_DIR: <tmp>\uv-tool-dir
++2026-10-20T07:48:31.6355866Z   UV_CACHE_DIR: <tmp>\setup-uv-cache
++2026-10-20T07:48:31.6356222Z   PNPM_HOME: C:\Users\runneradmin\setup-pnpm\node_modules\.bin
++2026-10-20T07:48:31.6357331Z ##[endgroup]
++2026-10-20T07:48:32.6814633Z ##[group]Run npm test -- --verbose
++2026-10-20T07:48:32.6815039Z [36;1mnpm test -- --verbose[0m
++2026-10-20T07:48:32.6832585Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
++2026-10-20T07:48:32.6833240Z env:
++2026-10-20T07:48:32.6833437Z   PI_VERSION: 1.0.2
++2026-10-20T07:48:32.6833660Z   PI_BEFORE: 2026-10-04T06:57:57Z
++2026-10-20T07:48:32.6833927Z   NANA_TEST_REQUIRE_COPIER: 1
++2026-10-20T07:48:32.6834196Z   UV_TOOL_BIN_DIR: <tmp>\uv-tool-bin-dir
++2026-10-20T07:48:32.6834492Z   UV_TOOL_DIR: <tmp>\uv-tool-dir
++2026-10-20T07:48:32.6834765Z   UV_CACHE_DIR: <tmp>\setup-uv-cache
++2026-10-20T07:48:32.6835124Z   PNPM_HOME: C:\Users\runneradmin\setup-pnpm\node_modules\.bin
++2026-10-20T07:48:32.6835456Z ##[endgroup]
++2026-10-20T07:48:33.2674016Z 
++2026-10-20T07:48:33.2674625Z > nana-pi@0.5.0 test
++2026-10-20T07:48:33.2675339Z > node scripts/test.mjs --verbose
++2026-10-20T07:48:33.2675720Z 
++2026-10-20T07:48:35.1632932Z PASS repo with .git DIR contributes each convention subdir it has
++2026-10-20T07:48:35.1636564Z PASS a git WORKTREE (.git file) counts as a repo
++2026-10-20T07:48:35.1637259Z PASS a directory WITHOUT .git is not a repo
++2026-10-20T07:48:35.1637716Z PASS a repo without any listed subdir contributes nothing
++2026-10-20T07:48:35.1638199Z PASS an excluded child NAME is skipped even when it is a repo
++2026-10-20T07:48:35.1638605Z PASS a missing parent is skipped silently
++2026-10-20T07:48:35.1639001Z PASS discovered roots are articles, and marked
++2026-10-20T07:48:35.1661958Z PASS explicit + discovered are unioned
++2026-10-20T07:48:35.1664778Z PASS a path in both appears once, keeping the explicit entry
++2026-10-20T07:48:35.1669035Z PASS exclude is handed to the builder
++2026-10-20T07:48:35.1671444Z PASS skipNames extends the built-in set, never replaces it
++2026-10-20T07:48:35.1699814Z PASS no discover block = no discovery
++2026-10-20T07:48:35.1701088Z PASS an existing sources.json is NOT rewritten with a discover block
++2026-10-20T07:48:35.1712729Z PASS a malformed discover block degrades to defaults, never throws
++2026-10-20T07:48:35.1729141Z PASS a freshly seeded sources.json carries the discover block
++2026-10-20T07:48:35.1730324Z PASS seeding does not invent roots outside the literal list + wikis
++2026-10-20T07:48:35.1746825Z PASS a discovered root CONTAINING an explicit root is dropped (explicit wins)
++2026-10-20T07:48:35.1748419Z PASS an unrelated discovered root is untouched by that drop
++2026-10-20T07:48:35.1776665Z PASS a discovered root INSIDE an explicit root is dropped too
++2026-10-20T07:48:35.1797027Z PASS between two discovered roots the ANCESTOR is kept and the descendant dropped
++2026-10-20T07:48:35.1815000Z PASS a shared PREFIX is not containment (…/repoF/doc does not swallow …/repoF/docs)
++2026-10-20T07:48:35.3636021Z PASS a REAL build with an explicit root nested in a discovered one does not throw
++2026-10-20T07:48:35.3636870Z PASS each file is indexed exactly once
++2026-10-20T07:48:35.3666956Z PASS the explicit (nested) root is the one that survives
++2026-10-20T07:48:35.3670060Z PASS the dropped ancestor's other files are NOT indexed (explicit scope wins, as before discovery)
++2026-10-20T07:48:35.4132441Z PASS a discovered root is indexed
++2026-10-20T07:48:35.4149531Z PASS its article is searchable
++2026-10-20T07:48:35.4152227Z PASS a default-excluded dir under a discovered root is not walked (reviews/)
++2026-10-20T07:48:35.4154704Z PASS a CONFIGURED exclude name is skipped the same way (drafts/)
++2026-10-20T07:48:35.5765834Z PASS status exits 0
++2026-10-20T07:48:35.5766398Z PASS status marks discovered roots
++2026-10-20T07:48:35.7841294Z PASS query CLI still returns monthly session archives
++2026-10-20T07:48:35.7901641Z PASS hook filters archives before top-three ranking and prints only the non-archive article
++2026-10-20T07:48:35.7919909Z PASS README, date outside sessions, and non-monthly session notes are retained
++2026-10-20T07:48:35.8046419Z PASS backslash-separated monthly archive path is excluded
++2026-10-20T07:48:35.8189461Z PASS fresh seed discovers both roots without explicit nested roots
++2026-10-20T07:48:35.8687458Z PASS fresh-seeded discovered files are searchable and indexed once
++2026-10-20T07:48:35.9054832Z PASS  packages/nana-knowledge/tests/discovery.test.mjs                37 pass  1.2s
++2026-10-20T07:48:36.1080852Z PASS registers exactly one before_agent_start handler
++2026-10-20T07:48:36.2674725Z PASS 1: a real prompt returns a message
++2026-10-20T07:48:36.2675391Z PASS 1: customType is nana-knowledge
++2026-10-20T07:48:36.2676056Z PASS 1: display is true (the owner sees what the agent sees)
++2026-10-20T07:48:36.2676793Z PASS 1: content is the untrusted-pointers block
++2026-10-20T07:48:36.2677436Z PASS 1: no systemPrompt mutation
++2026-10-20T07:48:36.2682036Z PASS 2: pull.log carries the pi session id
++2026-10-20T07:48:36.2682816Z PASS 2: pull.log carries source "pi"
++2026-10-20T07:48:36.2686333Z PASS 2: pull.log carries the cwd the extension was given
++2026-10-20T07:48:36.4307485Z PASS 3: same prompt, same session → undefined
++2026-10-20T07:48:36.5951789Z PASS 4: a different session id pulls again
++2026-10-20T07:48:36.5954012Z PASS 4: and it is logged under THAT session id
++2026-10-20T07:48:39.0794219Z NOTE real-handler cases ms: missing 70, control 99, non-zero 98, silent 96, whitespace 100, late 2013
++2026-10-20T07:48:39.0796022Z PASS R-234: a pi pull child that exits non-zero, prints nothing, outlives the deadline or is missing injects nothing
++2026-10-20T07:48:39.0798451Z PASS R-895: a pi pull child that exits non-zero, prints nothing, outlives the deadline or is missing throws nothing out of the handler
++2026-10-20T07:48:39.2855550Z PASS 5: a hung child yields null
++2026-10-20T07:48:39.2856319Z PASS 5: and the deadline actually fires (205 ms)
++2026-10-20T07:48:39.4869845Z PASS 5b: a child whose callback never fires still yields null
++2026-10-20T07:48:39.4870897Z PASS 5b: ...near the deadline, on the handler's OWN timer (201 ms)
++2026-10-20T07:48:39.4871481Z PASS 5b: the kill is attempted after resolving, with SIGKILL
++2026-10-20T07:48:39.5481097Z PASS 6: a missing bin does not throw
++2026-10-20T07:48:39.5481828Z PASS 6: a missing bin yields null
++2026-10-20T07:48:39.5482263Z PASS 7: a sessionManager without getSessionId does not throw
++2026-10-20T07:48:39.5482665Z PASS 7: ...and injects nothing
++2026-10-20T07:48:39.6995426Z PASS 8: tokens past the cap do not drive the query
++2026-10-20T07:48:39.7698110Z PASS 8: the child receives exactly PROMPT_MAX_CHARS (8192)
++2026-10-20T07:48:40.0422801Z PASS 9: a real pull happened in the probe (PULLED NONE)
++2026-10-20T07:48:40.0423371Z PASS 9: ...and node:sqlite never loaded in the extension's process
++2026-10-20T07:48:40.1449229Z PASS 9: control — the index path DOES load node:sqlite (Internal Binding sqlite|NativeModule sqlite)
++2026-10-20T07:48:40.1450202Z PASS 10: undefined prompt does not throw
++2026-10-20T07:48:40.1450748Z PASS 10: undefined prompt injects nothing
++2026-10-20T07:48:40.1451282Z PASS 10: a number prompt does not throw
++2026-10-20T07:48:40.1451639Z PASS 10: a number prompt injects nothing
++2026-10-20T07:48:40.1451980Z PASS 10: an object prompt does not throw
++2026-10-20T07:48:40.1452315Z PASS 10: an object prompt injects nothing
++2026-10-20T07:48:40.2143904Z PASS 11: an empty prompt is PASSED to the child
++2026-10-20T07:48:40.3655090Z PASS 11: an empty prompt does not throw
++2026-10-20T07:48:40.3655983Z PASS 11: ...and injects nothing (the producer skips it)
++2026-10-20T07:48:40.7331712Z NOTE pi stale pull: injected 162 ms, rebuilt 163 ms after
++2026-10-20T07:48:40.7332830Z PASS R-1712: pi on an index older than one hour injects only that index's pull block while a background build rebuilds the index
++2026-10-20T07:48:40.7492735Z PASS  packages/nana-knowledge/tests/extension.test.mjs                38 pass  4.8s
++2026-10-20T07:48:40.9399393Z PASS fail-open: not json prints nothing
++2026-10-20T07:48:40.9408292Z PASS fail-open: empty stdin prints nothing
++2026-10-20T07:48:40.9415178Z PASS fail-open: json null prints nothing
++2026-10-20T07:48:40.9418174Z PASS fail-open: json array prints nothing
++2026-10-20T07:48:40.9423150Z PASS fail-open: json string prints nothing
++2026-10-20T07:48:40.9423849Z PASS fail-open: missing prompt prints nothing
++2026-10-20T07:48:40.9425884Z PASS fail-open: prompt is a number prints nothing
++2026-10-20T07:48:40.9426643Z PASS fail-open: prompt is an object prints nothing
++2026-10-20T07:48:40.9434638Z PASS not-a-string skip leaves pull.log byte-identical
++2026-10-20T07:48:40.9438445Z PASS hook skips short prompts
++2026-10-20T07:48:40.9441263Z PASS too-short skip leaves pull.log byte-identical
++2026-10-20T07:48:40.9441944Z PASS hook skips s

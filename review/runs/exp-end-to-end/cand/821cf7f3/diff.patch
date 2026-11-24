@@ -1,0 +1,316 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 7aeded1e..91a53dc3 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -898,7 +898,7 @@ Reads: A-061 · packages/nana-pack/bin/pi-worker.mjs
+ | R-962 | WHEN NANA_WORKTREE_ROOT is non-empty, the gate shall refuse edit/write targets outside that real root and the real OS temp or /tmp roots after existing path checks, resolving only ENOENT ancestors and refusing existing entries that cannot be realpathed; bash writes remain outside this guard and unset roots leave ordinary sessions unchanged. | implemented | `packages/nana-pack/tests/lane-write-guard.test.mjs::parent traversal outside lane is blocked`, `packages/nana-pack/tests/lane-write-guard.test.mjs::symlink escape outside lane is blocked`, `packages/nana-pack/tests/lane-write-guard.test.mjs::dangling in-lane symlink to missing outside target is blocked`, `packages/nana-pack/tests/lane-write-guard.test.mjs::symlink loop is blocked`, `packages/nana-pack/tests/lane-write-guard.test.mjs::ordinary sessions leave an unresolvable symlink target unchanged`, `packages/nana-pack/tests/lane-write-guard.test.mjs::temporary output remains allowed`, `packages/nana-pack/tests/lane-write-guard.test.mjs::bash writes stay explicitly outside this gate guard`, `packages/nana-pack/tests/lane-write-guard.test.mjs::empty worktree root changes no existing path decision` |
+ | R-1430 | WHEN NANA_WORKTREE_ROOT is non-empty, the gate shall allow an edit/write target under `/tmp` on macOS and Linux, and refuse one under the `\tmp` folder of the gate process's current drive on Windows when that folder lies outside the lane folder and every temporary root the gate counts. | implemented | `packages/nana-pack/tests/lane-write-guard.test.mjs::/tmp is a temporary root on macOS and Linux and not on Windows` |
+ | R-3660 | WHEN pi-worker launches a pi or Claude Code builder, the child shall obtain no password or fixture-program invocation through git credential dispatch with inherited global, parameter, counted or askpass configuration, including conflicting Claude project settings. | implemented | `packages/nana-pack/tests/credential-strip.test.mjs::M1: builder children suppress fixture credential dispatch` |
+-| R-3661 | WHEN pi-review or claude-review launches a reviewer, its spawn and Claude settings environment shall prevent git credential dispatch from obtaining a password or invoking the fixture helper or askpass. | implemented | `packages/nana-pack/tests/credential-strip.test.mjs::M2: reviewer entry points suppress fixture credential dispatch`; Claude reviewer fixture applies conflicting settings env before lookup (review round 1 fix) |
++| R-3661 | WHEN pi-review or claude-review launches a reviewer, its spawn and Claude settings environment shall prevent git credential dispatch from obtaining a password or invoking the fixture helper or askpass. | implemented | `packages/nana-pack/tests/credential-strip.test.mjs::M2: reviewer entry points suppress fixture credential dispatch`; Claude reviewer fixture applies conflicting settings env before lookup (review round 1 fix); the sealed runner policy isolates this load-sensitive file from parallel suite children without changing its 3000 ms probe bound |
+ | R-3662 | WHEN a model child inherits unrelated git configuration in either environment form, the child shall preserve its effective setting. | implemented | `packages/nana-pack/tests/credential-strip.test.mjs::M3: unrelated inherited git configuration keeps its effect` |
+ | R-3663 | WHERE NANA_ROLE is worker or reviewer, the gate shall refuse the plan's direct credential and GitHub API command forms as a credential-rule floor despite allowPatterns, preserving existing unset-role policy and allowed near misses. | implemented | `packages/nana-pack/tests/credential-gate.test.mjs::M4: credential commands form a role-scoped non-exemptible floor`; corpus includes spaced helper get commands, store --file x get, cache get and gh auth status --show-token or -t, plus quoted PowerShell command strings with optional -NoProfile, with erase/status/cache-exit near misses |
+ | R-3664 | The shipped builder guidance shall forbid builder pushes and require branch, full tip and seat-check reporting. | implemented | `packages/nana-pack/tests/credential-strip.test.mjs::M5: shipped builder guidance assigns pushes to the seat`; guidance scan includes root README Tests |
+@@ -1606,7 +1606,7 @@ Reads: A-080 · packages/nana-setup/lib/steps.mjs, packages/nana-setup/lib/fsops
+ | R-3804 | User and trusted project configuration shall ignore legacy postEdit and handoff sections without errors, warnings or gate fallback. | implemented | `packages/nana-pack/tests/setup-retire.test.mjs::M6: both scopes ignore legacy blocks without warnings errors or gate fallback` |
+ | R-3885 | Shipped skills, templates, READMEs, pack launchers and setup output shall make no claim that post-edit checks run automatically. | implemented | `packages/nana-setup/tests/setup-tail.test.mjs::M1: shipped guidance makes no automatic post-edit claim` |
+ | R-3886 | Project setup and check shall need no postEdit config, emit no postEdit judgement and preserve legacy project config bytes. | implemented | `packages/nana-setup/tests/setup-tail.test.mjs::M2: project needs no postEdit and preserves a legacy file` |
+-| R-3887 | Both language scaffolds and copier updates shall omit fresh postEdit blocks while preserving an edited existing pack config or removing only an untouched template copy. | implemented | `packages/nana-setup/tests/setup-tail.test.mjs::M3: fresh scaffolds omit pack config and updates preserve project bytes` |
++| R-3887 | Both language scaffolds and copier updates shall omit fresh postEdit blocks while preserving an edited existing pack config or removing only an untouched template copy, including when the fixture temporary root has another filesystem spelling. | implemented | `packages/nana-setup/tests/setup-tail.test.mjs::M3: fresh scaffolds omit pack config and updates preserve project bytes` |
+ | R-3888 | Install-check matcher tests shall cover pipe and comma lists, anchored regex and a nonmatching word on a live SessionStart hook. | implemented | `packages/nana-setup/tests/install-check.test.mjs::matcher: pipe list admits the live SessionStart hook`, `packages/nana-setup/tests/install-check.test.mjs::matcher: startup, clear admits the live SessionStart hook`, `packages/nana-setup/tests/install-check.test.mjs::matcher: anchored startup regex admits the live SessionStart hook`, `packages/nana-setup/tests/install-check.test.mjs::matcher: NotStartup rejects the live SessionStart hook` |
+ | R-3889 | Uninstall shall remove a dangling retired verifier-hook link into a nana-pi checkout while preserving foreign files and links. | implemented | `packages/nana-setup/tests/setup-tail.test.mjs::M5: uninstall removes only an owned retired verifier link` |
+ | R-3890 | The pack and setup shall omit the unused subagents floor, notify config and handoff prompt-order entry while silently accepting legacy notify config. | implemented | `packages/nana-setup/tests/setup-tail.test.mjs::M6: dead floor notify and prompt order are gone and legacy notify is silent` |
+diff --git a/docs/code-map.md b/docs/code-map.md
+index 6325487a..9a51439e 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -2334,7 +2334,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **outputs** — JOBS_FLAG, SHARD_FLAG, shardFiles, SUITE_JOBS, SUITE_JOBS_ENV, RUN_ALONE, the finished-file temporary-folder removal retry count and delay, and checkoutSpellingSkipReason
+ - **effects** — disk (checkoutSpellingSkipReason creates and removes one temporary probe folder)
+ - **errors** — checkoutSpellingSkipReason propagates temporary-folder creation errors
+-- **callers** — `apps/desk/test/tmp-dir.mjs`, `packages/nana-pack/tests/profile-fixture.mjs`, `packages/nana-pack/tests/runtime-map.test.mjs`, `packages/nana-pack/tests/test-locked.test.mjs`, `packages/nana-pack/tests/test-runner-parallel.test.mjs`, `packages/nana-pack/tests/test-runner.test.mjs`, `packages/nana-pack/tests/win-shards.test.mjs`, `scripts/test-locked.mjs`, `scripts/test.mjs`
++- **callers** — `apps/desk/test/tmp-dir.mjs`, `packages/nana-pack/tests/credential-strip.test.mjs`, `packages/nana-pack/tests/profile-fixture.mjs`, `packages/nana-pack/tests/runtime-map.test.mjs`, `packages/nana-pack/tests/test-locked.test.mjs`, `packages/nana-pack/tests/test-runner-parallel.test.mjs`, `packages/nana-pack/tests/test-runner.test.mjs`, `packages/nana-pack/tests/win-shards.test.mjs`, `scripts/test-locked.mjs`, `scripts/test.mjs`
+ - **callees** — —
+ 
+ ### `packages/nana-pack/lib/verdict-config.mjs`
+@@ -2709,8 +2709,8 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **effects** — disk (OS temp fixtures), process (bounded git and fake model children)
+ - **errors** — Assertion failures set exit 1; fixture setup failures throw.
+ - **callers** — —
+-- **callees** — `packages/nana-pack/bin/review-launch.mjs`, `packages/nana-pack/bin/worker-config.mjs`, `packages/nana-pack/lib/credential-strip-config.mjs`, `packages/nana-pack/lib/credential-strip.mjs`, `packages/nana-pack/tests/fake-pi.mjs`, `packages/nana-pack/tests/tmp-dir.mjs`, `packages/nana-setup/lib/paths.mjs`, `packages/nana-setup/lib/steps.mjs`
+-- **repo-code launches** — line 44: spawnSync; binding line 117; binding line 133
++- **callees** — `packages/nana-pack/bin/review-launch.mjs`, `packages/nana-pack/bin/worker-config.mjs`, `packages/nana-pack/lib/credential-strip-config.mjs`, `packages/nana-pack/lib/credential-strip.mjs`, `packages/nana-pack/lib/test-runner-config.mjs`, `packages/nana-pack/tests/fake-pi.mjs`, `packages/nana-pack/tests/tmp-dir.mjs`, `packages/nana-setup/lib/paths.mjs`, `packages/nana-setup/lib/steps.mjs`
++- **repo-code launches** — line 45: spawnSync; binding line 118; binding line 134
+ 
+ ### `packages/nana-pack/tests/data-pack.test.mjs`
+ 
+diff --git a/docs/reviews/setup-tail-win/credential-wrong.log b/docs/reviews/setup-tail-win/credential-wrong.log
+new file mode 100644
+index 00000000..8eff939e
+--- /dev/null
++++ b/docs/reviews/setup-tail-win/credential-wrong.log
+@@ -0,0 +1,5 @@
++FAIL  packages/nana-pack/tests/credential-strip.test.mjs  5 pass, 1 fail  8.3s  — exit 1
++      | FAIL M2: reviewer entry points suppress fixture credential dispatch Expected values to be strictly equal:
++
++1 files: 0 PASS, 1 FAIL, 0 SKIP, 0 WARN · checks: 5 pass, 1 fail, 0 skip · 8.6s
++failed: packages/nana-pack/tests/credential-strip.test.mjs
+diff --git a/docs/reviews/setup-tail-win/history.log b/docs/reviews/setup-tail-win/history.log
+new file mode 100644
+index 00000000..c4208b3c
+--- /dev/null
++++ b/docs/reviews/setup-tail-win/history.log
+@@ -0,0 +1,9 @@
++6e8a326e2212a61e3ea48c7cc272a455154f2c69 Merge current main and keep retired memory hook harmless
++8c5ebc331eaff555bf4f7c19ec5de446c02e0b42 Merge main into feat/setup-retire
++a9eceb1a9aa0abaa8f0a697f482ae1ba244e704d Publish explicit-search guidance and complete memory-cuts proofs
++60e74835bd333075175d1a55193fdc8b03d03eea setup-retire: retire unused subagent seeds and doctor checks
++656d91e2ebac660ebf380a6ebb8104fe451c30cc Pause automatic memory runs at land and session end
++9689fe0dd48481136391e3cb19a55b06c6f90173 feat(review): remove review paperwork while preserving verified LAND gates
++e4ee61a63313a26ee5ff321fdf90f3b37feb6a52 Fix credential lane regression checks and extend direct-command floor
++22be12e5a395056ddb84d9e773b1e3389329a2d8 Seal direct Claude ledger settings and close review follow-ups
++b4dbd82da3f26039d33b10559ca3077d774e6534 feat: strip builder and reviewer git credential dispatch
+diff --git a/docs/reviews/setup-tail-win/map-generate.log b/docs/reviews/setup-tail-win/map-generate.log
+new file mode 100644
+index 00000000..362f77a8
+--- /dev/null
++++ b/docs/reviews/setup-tail-win/map-generate.log
+@@ -0,0 +1,5 @@
++
++> nana-pi@0.5.0 map
++> node scripts/code-map.mjs --write
++
++docs/code-map.md: 524 modules
+diff --git a/docs/reviews/setup-tail-win/map.log b/docs/reviews/setup-tail-win/map.log
+new file mode 100644
+index 00000000..3ab860b5
+--- /dev/null
++++ b/docs/reviews/setup-tail-win/map.log
+@@ -0,0 +1,5 @@
++
++> nana-pi@0.5.0 map:check
++> node scripts/code-map.mjs --check
++
++code map: 524 modules over scripts, apps/desk, apps/bench, packages/nana-pack/lib, packages/nana-pack/bin, packages/nana-pack/extensions, packages/nana-knowledge/lib, packages/nana-knowledge/bin, packages/nana-knowledge/extensions, packages/nana-stage/lib, packages/nana-stage/extensions, packages/nana-setup/lib, packages/nana-setup/bin, packages/nana-setup/claude/hooks, packages/nana-pack/tests, packages/nana-knowledge/tests, packages/nana-stage/tests, packages/nana-setup/tests, apps/desk/test, apps/bench/test; 0 without a usable contract header; 0 problem(s)
+diff --git a/docs/reviews/setup-tail-win/parallel.log b/docs/reviews/setup-tail-win/parallel.log
+new file mode 100644
+index 00000000..faf7c9a6
+--- /dev/null
++++ b/docs/reviews/setup-tail-win/parallel.log
+@@ -0,0 +1,4 @@
++PASS  packages/nana-setup/tests/setup-tail.test.mjs       9 pass  72.1s
++PASS  packages/nana-pack/tests/credential-strip.test.mjs  6 pass  20.1s
++
++2 files: 2 PASS, 0 FAIL, 0 SKIP, 0 WARN · checks: 15 pass, 0 fail, 0 skip · 95.1s
+diff --git a/docs/reviews/setup-tail-win/readme.log b/docs/reviews/setup-tail-win/readme.log
+new file mode 100644
+index 00000000..aed30a6b
+--- /dev/null
++++ b/docs/reviews/setup-tail-win/readme.log
+@@ -0,0 +1,5 @@
++
++> nana-pi@0.5.0 readme:check
++> node scripts/readme-check.mjs
++
++readme: 781 claims checked; 0 problem(s)
+diff --git a/docs/reviews/setup-tail-win/removed-text.log b/docs/reviews/setup-tail-win/removed-text.log
+new file mode 100644
+index 00000000..e69de29b
+diff --git a/docs/reviews/setup-tail-win/report.md b/docs/reviews/setup-tail-win/report.md
+new file mode 100644
+index 00000000..49190962
+--- /dev/null
++++ b/docs/reviews/setup-tail-win/report.md
+@@ -0,0 +1,50 @@
++# setup-tail-win technical record
++
++## Scope and decision
++
++Feature: FEAT-013. Branch: `feat/setup-tail-win`.
++
++1. Windows run 42517200227 passed an 8.3 temporary-root spelling to Copier while git returned the long spelling. Canonicalize the single `setup-tail.test.mjs` fixture allocator with `fs.realpathSync.native` before deriving any project, home or template paths. The rest of that file has no independent temporary-root allocator. This covers M3 and the manual-check renders together.
++2. Credential M2 is a timing failure, not evidence of credential dispatch: the supplied diff is `[false, false, false]` versus `[false, false, true]`. Only `bounded` differed; the probe sets it from `!r.error`. The real credential probe has a 3000 ms timeout. Neither a password nor fixture-program invocation occurred. `history.log` records `git log main -5 -- <exercised files>` and the separate case-file history. The recent setup-tail fix has no diff in the credential test, reviewer launchers or credential-strip implementation. The last case-file change predates setup-tail and belongs to review-paperwork. No recent setup-tail lane changed credential stripping.
++
++Use the established `RUN_ALONE` scheduling policy rather than raise a margin, retry the lookup or weaken the security oracle. Parallel suite files now deterministically drain before this file starts. The existing runner tests exercise that scheduling contract. External machine load can still delay a process; isolation is not a claim of hard real-time execution. PROBE_MS remains 3000; CASE_MS remains 30000. All real-git fixture credential controls and reviewer routes remain intact. No stored credentials were read.
++
++## Requirement diff, tests, implementation
++
++Rows changed first: R-3887 adds alternate temporary-root spellings; R-3661 evidence declares the isolated runner policy. No row IDs allocated.
++
++Existing tests edited (only the two files named by the brief):
++- setup-tail M3 adds a canonical render-root assertion.
++- credential-strip M2 pins the new sealed RUN_ALONE entry, then retains the full reviewer matrix.
++
++No test file was added or deleted. No production launcher, credential implementation or return/raise contract changed. No callers needed updating.
++
++Precedent: `packages/nana-pack/tests/setup-retire.test.mjs` canonicalizes its fixture base and project path. The brief's setup-package path does not exist; the actual file lives in nana-pack. Use the explicitly requested native realpath variant rather than its fixture's non-native variant. Scheduling follows the existing hook-deadlines/adoption-reader RUN_ALONE pattern in `test-runner-config.mjs`. No helper copied or moved.
++
++## Wrong-code pairs on macOS
++
++- Root: add the M3 assertion while retaining the old allocator; run the existing setup-tail file with TMPDIR pointing through an OS-temp symlink (`alias` -> its containing temporary directory). Exit 1, specifically M3's canonical render-root assertion. Apply native realpath and repeat the same symlink arrangement: exit 0, all nine cases pass. `root-wrong.log` / `root-green.log`. The mutation breaks path allocation, not the assertion.
++- Timing policy: add the M2 policy pin while retaining the old RUN_ALONE map, then run `node scripts/test.mjs credential-strip.test`: exit 1, M2 rejects the missing isolation entry. Add the scheduling entry and run the touched tests: exit 0. `credential-wrong.log` / `touched.log`. No timeout or assertion inversion was used. This pair pins deterministic scheduling policy, not a probabilistic wall-clock reproduction.
++
++## Commands and exits before commit
++
++- `node scripts/test.mjs setup-tail.test credential-strip.test test-runner`: 0; 4 files PASS; 79 checks pass, 0 fail, 0 skip.
++- `node scripts/test.mjs --jobs=4 setup-tail.test credential-strip.test`: 0; 2 files PASS; 15 checks pass, 0 fail, 0 skip. The real parallel runner uses the new isolation entry (`parallel.log`).
++- `npm run map:check`: initially 1 (new import edge made generated map stale); regenerate with `npm run map` (0), repeat map check (0).
++- `npm run readme:check`: 0.
++- `npm run req:tree`: 0.
++- `node scripts/requirements-trace.mjs`: 0; EARS 0 rows off form.
++- `git diff --check`: 0.
++- Removed requirement-sentence search across `packages/**/*.test.mjs`: 1 (no matches). No file name, path or test title was removed or renamed.
++
++Long output is in this directory; paths in saved logs are normalized to repo-relative paths or $TMPDIR aliases.
++
++## Not done and limits
++
++- Full suite belongs to CI under AGENTS.md; builders do not push, wait for or read CI.
++- Native Windows execution remains for the seat/main CI. The supplied Windows logs are the failure evidence; the wrong-code pairs ran on macOS.
++- Local install-check was not started: it opens real pi sessions and model turns, forbidden by the builder's explicit no-session rule. The seat must run it before land.
++- No known-bug line was changed. Read all of `docs/known-bugs/FEAT-013.md`; neither named failure corresponds to one of its existing entries. No other known bug was fixed.
++- No GitHub issue or API operation, push, model session or subagent launch.
++
++The final response records the commit SHA and the four requested seat checks re-run on that commit.
+diff --git a/docs/reviews/setup-tail-win/root-green.log b/docs/reviews/setup-tail-win/root-green.log
+new file mode 100644
+index 00000000..232ea5a2
+--- /dev/null
++++ b/docs/reviews/setup-tail-win/root-green.log
+@@ -0,0 +1,14 @@
++PASS M2: project needs no postEdit and preserves a legacy file
++PASS M7: gate plus legacy bytes and project doctor gate trust survive
++PASS M8 Windows: manual command argv preserves embedded quotes
++PASS M1: shipped guidance makes no automatic post-edit claim
++PASS M3: fresh scaffolds omit pack config and updates preserve project bytes
++PASS M8: documented manual checks pass clean and reject broken fixtures
++PASS M5: uninstall removes only an owned retired verifier link
++PASS M9: a sole retired link supports dry run repeat and foreign refusal
++PASS M6: dead floor notify and prompt order are gone and legacy notify is silent
++(node:41991) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of packages/nana-pack/lib/gate-paths.ts is not specified and it doesn't parse as CommonJS.
++Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
++To eliminate this warning, add "type": "module" to packages/nana-pack/package.json.
++(Use `node --trace-warnings ...` to show where the warning was created)
++(node:41991) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+diff --git a/docs/reviews/setup-tail-win/root-wrong.log b/docs/reviews/setup-tail-win/root-wrong.log
+new file mode 100644
+index 00000000..4c764587
+--- /dev/null
++++ b/docs/reviews/setup-tail-win/root-wrong.log
+@@ -0,0 +1,19 @@
++PASS M2: project needs no postEdit and preserves a legacy file
++PASS M7: gate plus legacy bytes and project doctor gate trust survive
++PASS M8 Windows: manual command argv preserves embedded quotes
++PASS M1: shipped guidance makes no automatic post-edit claim
++FAIL M3: fresh scaffolds omit pack config and updates preserve project bytes render root must use its canonical filesystem spelling
+++ actual - expected
++
+++ '$TMPDIR/alternate/alias/setup-tail-saJX99'
++- '$TMPDIR/canonical/setup-tail-saJX99'
++
++PASS M8: documented manual checks pass clean and reject broken fixtures
++PASS M5: uninstall removes only an owned retired verifier link
++PASS M9: a sole retired link supports dry run repeat and foreign refusal
++PASS M6: dead floor notify and prompt order are gone and legacy notify is silent
++(node:24919) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of packages/nana-pack/lib/gate-paths.ts is not specified and it doesn't parse as CommonJS.
++Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
++To eliminate this warning, add "type": "module" to packages/nana-pack/package.json.
++(Use `node --trace-warnings ...` to show where the warning was created)
++(node:24919) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+diff --git a/docs/reviews/setup-tail-win/touched.log b/docs/reviews/setup-tail-win/touched.log
+new file mode 100644
+index 00000000..f6665529
+--- /dev/null
++++ b/docs/reviews/setup-tail-win/touched.log
+@@ -0,0 +1,6 @@
++PASS  packages/nana-pack/tests/credential-strip.test.mjs      6 pass  16.5s
++PASS  packages/nana-pack/tests/test-runner-parallel.test.mjs  11 pass  32.6s
++PASS  packages/nana-pack/tests/test-runner.test.mjs           53 pass  30.1s
++PASS  packages/nana-setup/tests/setup-tail.test.mjs           9 pass  64.3s
++
++4 files: 4 PASS, 0 FAIL, 0 SKIP, 0 WARN · checks: 79 pass, 0 fail, 0 skip · 144.6s
+diff --git a/docs/reviews/setup-tail-win/trace.log b/docs/reviews/setup-tail-win/trace.log
+new file mode 100644
+index 00000000..3f2a7b4b
+--- /dev/null
++++ b/docs/reviews/setup-tail-win/trace.log
+@@ -0,0 +1,6 @@
++requirements: 2694 total (1995 implemented · 8 planned · 563 retired · 125 untested · 3 violated); 2008 traced by tests
++ears: 0 rows off form (allowance 0)
++(node:26446) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of templates/typescript/template/tests/requirements-trace.ts is not specified and it doesn't parse as CommonJS.
++Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
++To eliminate this warning, add "type": "module" to package.json.
++(Use `node --trace-warnings ...` to show where the warning was created)
+diff --git a/docs/reviews/setup-tail-win/tree.log b/docs/reviews/setup-tail-win/tree.log
+new file mode 100644
+index 00000000..8c96f1b2
+--- /dev/null
++++ b/docs/reviews/setup-tail-win/tree.log
+@@ -0,0 +1,6 @@
++
++> nana-pi@0.5.0 req:tree
++> node scripts/requirements-tree.mjs --write
++
++requirements tree: 0 problems; rows 2694; features 43
++deliverables: 18 of 21 made and read by code, 11 more parked
+diff --git a/packages/nana-pack/lib/test-runner-config.mjs b/packages/nana-pack/lib/test-runner-config.mjs
+index 2c19177b..9f0967cf 100644
+--- a/packages/nana-pack/lib/test-runner-config.mjs
++++ b/packages/nana-pack/lib/test-runner-config.mjs
+@@ -70,7 +70,11 @@ export const TEMP_REMOVE_RETRY_DELAY_MS = 100;
+ // missing a renewal under load. Windows run 1e77de81 showed hook-deadlines overrun
+ // HOOK_DEADLINE_MS under load; the adoption-reader miss shared a runner-wide stall, so its
+ // HOOK_PRODUCER_TIMEOUT_MS-sensitive producer cases also run outside the pool.
++// Chosen 2026-11-08: Windows run 42517200227 recorded no password or helper
++// invocation, but a 3000 ms credential probe timed out beside parallel suite files.
++// Isolate suite load rather than increase the probe or case deadline.
+ export const RUN_ALONE = Object.freeze({
++	"packages/nana-pack/tests/credential-strip.test.mjs": "load-sensitive fixture credential probes bounded by 3000 ms",
+ 	"packages/nana-knowledge/tests/hook.test.mjs": "load-sensitive timing bounds (1500/1800 ms)",
+ 	"packages/nana-pack/tests/bounded-read.test.mjs": "load-sensitive timing bound (1000 ms)",
+ 	"packages/nana-pack/tests/test-locked.test.mjs": "load-sensitive timing bound (1200 ms) and 70-250 ms launch waits",
+diff --git a/packages/nana-pack/tests/credential-strip.test.mjs b/packages/nana-pack/tests/credential-strip.test.mjs
+index 74a9ee79..f30e61af 100644
+--- a/packages/nana-pack/tests/credential-strip.test.mjs
++++ b/packages/nana-pack/tests/credential-strip.test.mjs
+@@ -15,6 +15,7 @@ import { fileURLToPath } from 'node:url';
+ import { tmpDir } from "./tmp-dir.mjs";
+ import { writeFakePi } from './fake-pi.mjs';
+ import { CLAUDE_CODE_SUBAGENT_MODELS } from '../bin/worker-config.mjs';
++import { RUN_ALONE } from '../lib/test-runner-config.mjs';
+ import { reviewLaunch } from '../bin/review-launch.mjs';
+ import { resolveLayout } from '../../nana-setup/lib/paths.mjs';
+ import { stepPath } from '../../nana-setup/lib/steps.mjs';
+@@ -145,7 +146,10 @@ function matrix(entries) {
+ // req: R-3660
+ await check('M1: builder children suppress fixture credential dispatch', () => matrix(['plain-worker', 'pi-worker', 'claude-worker']));
+ // req: R-3661
+-await check('M2: reviewer entry points suppress fixture credential dispatch', () => matrix(['pi-review', 'claude-review']));
++await check('M2: reviewer entry points suppress fixture credential dispatch', () => {
++  assert.equal(RUN_ALONE['packages/nana-pack/tests/credential-strip.test.mjs'], 'load-sensitive fixture credential probes bounded by 3000 ms');
++  matrix(['pi-review', 'claude-review']);
++});
+ // req: R-3662
+ await check('M3: unrelated inherited git configuration keeps its effect', async () => {
+   const { credentialStripEnv } = await import('../lib/credential-strip.mjs');
+diff --git a/packages/nana-setup/tests/setup-tail.test.mjs b/packages/nana-setup/tests/setup-tail.test.mjs
+index ccf0fb5d..b063cd63 100644
+--- a/packages/nana-setup/tests/setup-tail.test.mjs
++++ b/packages/nana-setup/tests/setup-tail.test.mjs
+@@ -26,7 +26,7 @@ const cases = [];
+ const SKIP = Symbol('skip');
+ const check = (title, fn) => cases.push({ title, fn });
+ function fixture(fn) {
+-  const root = tmpDir(path.join(os.tmpdir(), 'setup-tail-'));
++  const root = fs.realpathSync.native(tmpDir(path.join(os.tmpdir(), 'setup-tail-')));
+   const dir = path.join(root, 'project');
+   const home = path.join(root, 'home');
+   fs.mkdirSync(dir);
+@@ -153,6 +153,7 @@ check('M1: shipped guidance makes no automatic post-edit claim', () => {
+ // req: R-3887
+ check('M3: fresh scaffolds omit pack config and updates preserve project bytes', () => fixture(({ root }) => {
+   if (!toolsAvailable(['uvx'])) return SKIP;
++  assert.equal(root, fs.realpathSync.native(root), 'render root must use its canonical filesystem spelling');
+   const source = path.join(root, 'history');
+   fs.mkdirSync(source);
+   const archive = command('git', ['archive', 'v0.6.51', 'copier.yml', 'templates'], repo, 0, { encoding: null }).stdout;

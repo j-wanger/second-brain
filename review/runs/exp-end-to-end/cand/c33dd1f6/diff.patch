@@ -1,0 +1,207 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index b7c1c0ed..abad49ce 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -777,6 +777,9 @@ Also applies: R-033, R-079, R-081, R-183, R-184, R-190, R-774, R-962
+ | R-2336 | WHEN pi's powershell tool sends `Remove-Item` or its alias `ri`, `rm`, `del`, `erase`, `rd` or `rmdir` without `-Recurse` or `-Force`, and a target given by position, `-Path` or `-LiteralPath` lies outside the working directory and every temp folder, the gate shall ask, naming that target's full path. | implemented | `packages/nana-pack/tests/gate-rm-outside.test.mjs::PowerShell Remove-Item and its aliases outside the working folder ask` |
+ | R-2337 | WHEN every target of an rm with no recursive flag and no `--force` begins with a shell variable other than `HOME`, as in the builder's commit-message cleanup `rm -f "$msg"`, the gate shall let it run with no prompt and no headless block. | implemented | `packages/nana-pack/tests/gate-rm-outside.test.mjs::rm of a variable-led target such as the builder's message-file cleanup runs unasked` |
+ | R-2338 | WHEN pi's bash tool on macOS or Linux sends an rm with no recursive flag and no `--force` whose every target lies strictly inside `/tmp`, typed as `/tmp` or through its real path, the gate shall let it run with no prompt and no headless block, even when the OS temp folder is elsewhere. | implemented | `packages/nana-pack/tests/gate-rm-outside.test.mjs::plain rm under /tmp stays unasked on macOS and Linux` |
++| R-2490 | WHERE the platform is win32, WHEN pi's bash tool sends an rm with no recursive flag and no `--force` whose target is `/tmp` or begins with `/tmp/`, the gate shall judge that target as the folder TMP names, or TEMP when TMP is unset or empty, followed by the rest of the target. | implemented | `packages/nana-pack/tests/gate-rm-outside.test.mjs::on Windows a Git Bash /tmp target is judged in the folder TMP names, or TEMP when TMP is unset` |
++| R-2491 | WHERE the platform is win32, WHEN a `cd` or `pushd` to `/tmp` or a folder below it comes earlier in a bash command line than an rm, the gate shall judge that rm's relative targets from that folder under TMP, or TEMP when TMP is unset or empty. | implemented | `packages/nana-pack/tests/gate-rm-outside.test.mjs::on Windows a cd to Git Bash /tmp moves relative rm targets into the temp folder` |
++| R-2492 | WHERE the platform is win32, the gate's Git Bash reading shall read a bash path spelling that begins with `/`, one letter and then `/` or its end as that letter's drive, upper-cased, with the rest of the path below that drive's root. | implemented | `packages/nana-pack/tests/gate-rm-outside.test.mjs::on Windows a Git Bash drive spelling such as /c/ reads as that drive's path` |
+ 
+ ## FEAT-011 · Keep policy changes safe and recoverable
+ Purpose: Load and refresh policy configuration with defined precedence, bounded reading and safe behavior when configuration breaks.
+diff --git a/docs/code-map.md b/docs/code-map.md
+index 09906613..09af32b0 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -1856,9 +1856,9 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ 
+ ### `packages/nana-pack/tests/gate-rm-outside.test.mjs`
+ 
+-- **purpose** — Pin prompts for readable non-recursive rm targets outside the working and accepted temp folders, including the POSIX /tmp root, and preserve the inside and variable-led passes.
++- **purpose** — Pin prompts for readable non-recursive rm targets outside the working and accepted temp folders, including Git Bash path readings, the POSIX /tmp root, and the inside and variable-led passes.
+ - **inputs** — the real nana-gate handler, gate-rm-outside, gate-shell, real-path, and one temporary fixture tree containing working, home, temp, outside, sibling, link and junction spellings
+-- **outputs** — nine named PASS/FAIL checks (or eight and one Windows SKIP) and exit 1 when any requirement fails
++- **outputs** — twelve named PASS/FAIL checks (or eleven and one Windows SKIP) and exit 1 when any requirement fails
+ - **effects** — disk (one temporary fixture tree and gate config), process (temporarily sets HOME, USERPROFILE and temp variables)
+ - **errors** — unexpected failures reject through a per-case timeout and fail the process; assertion failures print FAIL
+ - **callers** — —
+diff --git a/docs/requirements-tree.md b/docs/requirements-tree.md
+index 900a762b..047ee020 100644
+--- a/docs/requirements-tree.md
++++ b/docs/requirements-tree.md
+@@ -84,7 +84,7 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+     Parent: CAP-02 · Rows: 18 · IDs: R-588, R-975–R-979, R-981, R-1002–R-1007, R-1009, R-1011, R-1109, R-1355, R-1356
+ - **CAP-03 · Control trust and tool actions**
+   Purpose: Make trust decisions, action restrictions and policy changes visible and predictable.
+-  Parent: — · Rows: 179 · IDs: R-021–R-083, R-174–R-188, R-193, R-195–R-197, R-242, R-630–R-639, R-670–R-672, R-759–R-781, R-819–R-824, R-826, R-829, R-856, R-857, R-865, R-982–R-984, R-1062, R-1490–R-1496, R-1730–R-1739, R-1800, R-1801, R-2240–R-2243, R-2330–R-2338, R-2350–R-2357, R-2360–R-2364
++  Parent: — · Rows: 182 · IDs: R-021–R-083, R-174–R-188, R-193, R-195–R-197, R-242, R-630–R-639, R-670–R-672, R-759–R-781, R-819–R-824, R-826, R-829, R-856, R-857, R-865, R-982–R-984, R-1062, R-1490–R-1496, R-1730–R-1739, R-1800, R-1801, R-2240–R-2243, R-2330–R-2338, R-2350–R-2357, R-2360–R-2364, R-2490–R-2492
+   Kind: constraint
+   Binds: CAP-01, CAP-02, CAP-04, CAP-05, CAP-07
+   - **FEAT-009 · Decide which project content is trusted**
+@@ -96,7 +96,7 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+     Purpose: Inspect supported tool actions, preserve mandatory restrictions and provide actionable approval or refusal behavior.
+     Status: active
+     Also applies: R-033, R-079, R-081, R-183, R-184, R-190, R-774, R-962
+-    Parent: CAP-03 · Rows: 84 · IDs: R-035–R-042, R-044–R-047, R-051–R-058, R-071–R-073, R-195, R-630–R-633, R-637–R-639, R-762–R-764, R-766–R-768, R-770, R-771, R-775–R-777, R-982–R-984, R-1062, R-1490–R-1496, R-1730–R-1739, R-2240–R-2243, R-2330–R-2338, R-2350–R-2357
++    Parent: CAP-03 · Rows: 87 · IDs: R-035–R-042, R-044–R-047, R-051–R-058, R-071–R-073, R-195, R-630–R-633, R-637–R-639, R-762–R-764, R-766–R-768, R-770, R-771, R-775–R-777, R-982–R-984, R-1062, R-1490–R-1496, R-1730–R-1739, R-2240–R-2243, R-2330–R-2338, R-2350–R-2357, R-2490–R-2492
+   - **FEAT-011 · Keep policy changes safe and recoverable**
+     Purpose: Load and refresh policy configuration with defined precedence, bounded reading and safe behavior when configuration breaks.
+     Status: active
+diff --git a/packages/nana-pack/lib/gate-rm-outside.ts b/packages/nana-pack/lib/gate-rm-outside.ts
+index 465e7267..83c86c1c 100644
+--- a/packages/nana-pack/lib/gate-rm-outside.ts
++++ b/packages/nana-pack/lib/gate-rm-outside.ts
+@@ -24,6 +24,27 @@ const PS_VALUE_PARAMETERS = ["filter", "include", "exclude"] as const;
+ const HOME_SPELLINGS = ["$HOME", "${HOME}"] as const;
+ const PS_HOME_SPELLINGS = ["$env:USERPROFILE", "$env:HOME"] as const;
+ 
++// contract (R-2490): Git for Windows' fstab mounts usertemp at /tmp (git-extra.install.in:116-118, checked 2026-10-21).
++export const GIT_BASH_TEMP = "/tmp";
++// contract (R-2490): GetTempPathW checks TMP then TEMP; omitting later fallbacks makes unset environments fail closed.
++export const GIT_BASH_TEMP_VARIABLES = ["TMP", "TEMP"] as const;
++// contract (R-2492): Git for Windows' cygdrive mount accepts one drive letter followed by / or end (mount.cc:895-917).
++export const GIT_BASH_DRIVE = /^\/([A-Za-z])(?=\/|$)/;
++
++/** Read Git Bash's default temp and cygdrive spellings as Windows paths by textual substitution. */
++export function gitBashPath(spelling: string, { platform, env }: { platform?: NodeJS.Platform; env?: NodeJS.ProcessEnv }): string {
++	if (platform !== "win32" || env === undefined || spelling.startsWith("//") || spelling.includes("\\")) return spelling;
++	const normalized = path.posix.normalize(spelling);
++	if (normalized === GIT_BASH_TEMP || normalized.startsWith(`${GIT_BASH_TEMP}/`)) {
++		const temp = GIT_BASH_TEMP_VARIABLES.map((name) => env[name]).find((value) => value !== undefined && value !== "");
++		if (temp === undefined) return spelling;
++		return `${temp}${normalized.slice(GIT_BASH_TEMP.length)}`;
++	}
++	const drive = GIT_BASH_DRIVE.exec(normalized);
++	if (drive) return `${drive[1].toUpperCase()}:${normalized.slice(drive[0].length) || "/"}`;
++	return spelling;
++}
++
+ const REDIRECTION = /(?:\d+)?(?:&>|>&|>>?|<<?)\s*(?:&?\d+|"(?:\\.|[^"])*"|'[^']*'|[^\s;&|]+)/g;
+ const DYNAMIC = /[*?\[\]{}$`]/;
+ 
+@@ -94,8 +115,9 @@ type Folder = { typed: string; real: string };
+ type Placed = { full: string; compared: string };
+ 
+ /** Canonicalize the target's parent but not its last part, so a final link is judged where it sits. */
+-function placedTarget(target: string, folder: Folder, home: string, powershell: boolean): Placed | null {
+-	const expanded = homeExpanded(target, home, powershell);
++function placedTarget(target: string, folder: Folder, home: string, powershell: boolean, platform?: NodeJS.Platform, env?: NodeJS.ProcessEnv): Placed | null {
++	const translated = powershell || platform === undefined || env === undefined ? target : gitBashPath(target, { platform, env });
++	const expanded = homeExpanded(translated, home, powershell);
+ 	if (expanded === null) return null;
+ 	const spelling = powershell ? expanded.replaceAll("\\", path.sep) : expanded;
+ 	const full = path.resolve(folder.typed, spelling);
+@@ -122,7 +144,7 @@ export function rmOutsideTargets(
+ 	segments: Segment[],
+ 	cwd: string,
+ 	tool: string,
+-	{ home, tempRoots, segmentable }: { home: string; tempRoots: string[]; segmentable: boolean },
++	{ home, tempRoots, segmentable, platform, env }: { home: string; tempRoots: string[]; segmentable: boolean; platform?: NodeJS.Platform; env?: NodeJS.ProcessEnv },
+ ): Map<Segment, string> {
+ 	const hits = new Map<Segment, string>();
+ 	try {
+@@ -144,7 +166,8 @@ export function rmOutsideTargets(
+ 					continue;
+ 				}
+ 				if (cdWords.has(command)) {
+-					const typed = cdFolder(args, home);
++					const rawTyped = cdFolder(args, home);
++					const typed = rawTyped !== null && !powershell && platform !== undefined && env !== undefined ? gitBashPath(rawTyped, { platform, env }) : rawTyped;
+ 					if (typed === null || typed.startsWith("$") || typed.startsWith("`") || /^~[^/\\]/.test(typed)) {
+ 						folders = [];
+ 						continue;
+@@ -168,7 +191,7 @@ export function rmOutsideTargets(
+ 					const absoluteLike = path.isAbsolute(powershell ? target.replaceAll("\\", path.sep) : target) || target.startsWith("~") || target.startsWith("$HOME") || target.startsWith("${HOME}") || (powershell && target.toLowerCase().startsWith("$env:"));
+ 					const bases = absoluteLike ? [{ typed: path.resolve(cwd), real: cwdReal }] : folders;
+ 					for (const folder of bases) {
+-						const placed = placedTarget(target, folder, home, powershell);
++						const placed = placedTarget(target, folder, home, powershell, platform, env);
+ 						if (placed !== null && roots.every((root) => !strictWithin(root, placed.compared))) {
+ 							hits.set(segment, placed.full);
+ 							break;
+diff --git a/packages/nana-pack/tests/gate-rm-outside.test.mjs b/packages/nana-pack/tests/gate-rm-outside.test.mjs
+index 3fcb8beb..c32f5075 100644
+--- a/packages/nana-pack/tests/gate-rm-outside.test.mjs
++++ b/packages/nana-pack/tests/gate-rm-outside.test.mjs
+@@ -1,9 +1,9 @@
+ #!/usr/bin/env node
+ /**
+  * @module packages/nana-pack/tests/gate-rm-outside.test.mjs
+- * @purpose Pin prompts for readable non-recursive rm targets outside the working and accepted temp folders, including the POSIX /tmp root, and preserve the inside and variable-led passes.
++ * @purpose Pin prompts for readable non-recursive rm targets outside the working and accepted temp folders, including Git Bash path readings, the POSIX /tmp root, and the inside and variable-led passes.
+  * @inputs the real nana-gate handler, gate-rm-outside, gate-shell, real-path, and one temporary fixture tree containing working, home, temp, outside, sibling, link and junction spellings
+- * @outputs nine named PASS/FAIL checks (or eight and one Windows SKIP) and exit 1 when any requirement fails
++ * @outputs twelve named PASS/FAIL checks (or eleven and one Windows SKIP) and exit 1 when any requirement fails
+  * @effects disk (one temporary fixture tree and gate config), process (temporarily sets HOME, USERPROFILE and temp variables)
+  * @errors unexpected failures reject through a per-case timeout and fail the process; assertion failures print FAIL
+  */
+@@ -11,7 +11,7 @@ import { tmpDir } from "./tmp-dir.mjs";
+ import * as fs from "node:fs";
+ import * as os from "node:os";
+ import * as path from "node:path";
+-import { rmOutsideTargets } from "../lib/gate-rm-outside.ts";
++import { gitBashPath, rmOutsideTargets } from "../lib/gate-rm-outside.ts";
+ import { detectionSegments, splitCommand } from "../lib/gate-shell.ts";
+ import { realPath } from "../lib/real-path.mjs";
+ 
+@@ -88,8 +88,57 @@ function moduleHits(command, tool = "bash") {
+ 	if (!split.segmentable) for (const [segment, target] of rmOutsideTargets(detectionSegments(command), WORK, tool, options)) hits.set(segment, target);
+ 	return [...hits.values()];
+ }
++function gbHits(command, { platform = "win32", env = { TMP: TEMP_ROOT }, tool = "bash", tempRoots = [TEMP_ROOT] } = {}) {
++	const split = splitCommand(command);
++	const options = { home: HOME, tempRoots, segmentable: split.segmentable, platform, env };
++	const hits = rmOutsideTargets(split.segments, WORK, tool, options);
++	if (!split.segmentable) for (const [segment, target] of rmOutsideTargets(detectionSegments(command), WORK, tool, options)) hits.set(segment, target);
++	return [...hits.values()];
++}
+ const full = (value, cwd = WORK) => path.resolve(cwd, value);
+ 
++{
++	const cases = [
++		["rm -f /tmp/out.txt", { TMP: TEMP_ROOT }, []],
++		["rm /tmp/sub/x", { TMP: TEMP_ROOT }, []],
++		["rm -f /tmp/sub/*.log", { TMP: TEMP_ROOT }, []],
++		["rm -f /tmp", { TMP: TEMP_ROOT }, [TEMP_ROOT]],
++		["rm -f /tmp/out.txt", { TEMP: TEMP_ROOT }, []],
++		["rm -f /tmp/out.txt", { TMP: "", TEMP: TEMP_ROOT }, []],
++		["rm -f /tmp/out.txt", { TMP: TEMP_ROOT, TEMP: OUTSIDE }, []],
++		["rm -f /tmp/out.txt", { TMP: OUTSIDE, TEMP: TEMP_ROOT }, [path.join(OUTSIDE, "out.txt")]],
++		["rm -f /tmp/out.txt", {}, [path.resolve(WORK, "/tmp/out.txt")]],
++	];
++	const results = cases.map(([command, env, expected]) => ({ command, actual: gbHits(command, { env }), expected }));
++	// req: R-2490
++	check("on Windows a Git Bash /tmp target is judged in the folder TMP names, or TEMP when TMP is unset", results.every(({ actual, expected }) => JSON.stringify(actual) === JSON.stringify(expected)), JSON.stringify(results));
++}
++
++{
++	const cases = [
++		["cd /tmp && rm -f out.txt", { TMP: TEMP_ROOT }, []],
++		["pushd /tmp/sub && rm x", { TMP: TEMP_ROOT }, []],
++		["cd /tmp && rm ../x", { TMP: TEMP_ROOT }, [path.join(F, "x")]],
++	];
++	const results = cases.map(([command, env, expected]) => ({ command, actual: gbHits(command, { env }), expected }));
++	// req: R-2491
++	check("on Windows a cd to Git Bash /tmp moves relative rm targets into the temp folder", results.every(({ actual, expected }) => JSON.stringify(actual) === JSON.stringify(expected)), JSON.stringify(results));
++}
++
++{
++	const options = { platform: "win32", env: {} };
++	const cases = [
++		["/c/Users/u/x", "C:/Users/u/x", "C:\\Users\\u\\x"], ["/D/data/x", "D:/data/x", "D:\\data\\x"],
++		["/c", "C:/", "C:\\"], ["/c/", "C:/", "C:\\"],
++		["/cd/x", "/cd/x"], ["/1/x", "/1/x"], ["//c/x", "//c/x"], ["c/x", "c/x"], ["C:/x", "C:/x"], ["x", "x"], ["/c/a\\b", "/c/a\\b"],
++	];
++	const translated = cases.map(([spelling, expected]) => [spelling, gitBashPath(spelling, options), expected]);
++	const platformCases = ["darwin", "linux"].map((platform) => [platform, gitBashPath("/c/x", { platform, env: {} })]);
++	const ok = translated.every(([, actual, expected]) => actual === expected) && cases.slice(0, 4).every(([spelling, , expected]) => path.win32.resolve(gitBashPath(spelling, options)) === expected) && platformCases.every(([, actual]) => actual === "/c/x");
++	// req: R-2492
++	check("on Windows a Git Bash drive spelling such as /c/ reads as that drive's path", ok, JSON.stringify({ translated, platformCases }));
++}
++
+ {
+ 	const rootTarget = path.join(NEVER_ROOT, "x");
+ 	const detectionTarget = path.join(NEVER_ROOT, "detected");

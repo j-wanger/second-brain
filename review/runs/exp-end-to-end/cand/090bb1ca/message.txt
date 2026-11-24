@@ -1,0 +1,19 @@
+090bb1cae554e012091598a71b471a8a4e1e2f4b
+Sat Oct 17 15:54:23 2026 -0400
+win-line-endings: fix LE3's fixture edit and give LE2's uv probe the real HOME (test only)
+
+- mutation-runner.test.mjs: LE3's c.ts replacement no longer duplicates
+  valueC's declaration (copied from the neighboring SYNTAX fixture by mistake,
+  which made the pair SYNTAX instead of proving the anchor applied); it now
+  only changes the return value.
+- templates-render.test.mjs: R-604 gives this file a fresh temp HOME, but uv's
+  own package cache lives under the real one, so `uv --offline` found no cached
+  pytest. pytestOffline() and the Python trace call now run with HOME and
+  USERPROFILE set back to os.userInfo().homedir (the OS user database, never
+  the overridable HOME/USERPROFILE env var) for that one subprocess.
+
+Both discovered empirically while confirming LE2 and LE3 green; no production
+code changed by this commit.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+

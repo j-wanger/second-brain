@@ -1,0 +1,46 @@
+0bc93eb2904694fe7eb628f5db1adb79790b1359
+Sun Oct 4 09:11:01 2026 -0400
+nana-setup: astra r1 fixes — skipped plist must block launchctl, R-379 must pin no-read, correct the readlink test's reproduction claim
+
+Three findings from astra r1 (BLOCK 7/10, docs/reviews/setup-bugs-2026-10-04/astra-r1.md),
+same method as the prior pass — reproduce, row, test, fix, mutation:
+
+- MUST 1 (steps.mjs:570-586): stepDesk ignored writeIfChanged's new SKIPPED result and
+  still called launchctl print/bootout/bootstrap — able to stop a working service or
+  bootstrap from a dangling plist link. Reproduced with a stubbed `launchctl` (a fake
+  executable placed first on PATH, logging every call) and a hand-built layout
+  (isRealHome: true): a live symlinked plist and a dangling one both still drove 3
+  launchctl calls and reported "reloaded". Fix: return right after the SKIPPED check,
+  before any launchctl call. New caller-level tests in desk-service.test.mjs (live
+  symlink, dangling symlink, zero calls, target bytes unchanged, a regression case
+  confirming the ordinary path still calls launchctl). Row R-380. Mutation: reverting
+  the early return turned 4 checks red; restored, all green.
+
+- MUST 2 (R-379 / fsops.test.mjs): the row promised "instead of reading ... through
+  it", but nothing pinned it — astra's mutation (a caught, discarded read inserted
+  before the lstat guard) left all ten prior checks green. Instrumented the REAL
+  fs.readFileSync globally for the duration of one call (require('fs') + node:module's
+  syncBuiltinESMExports, the same technique astra's SHOULD finding identified) and
+  asserted no call targets the link or its destination, plus that the link's
+  destination is unchanged. Replayed astra's exact mutation: both new checks went
+  red; restored, green. Reworded R-379 from WHERE to WHEN (a runtime condition, not
+  an optional feature).
+
+- SHOULD (shared-link-state.test.mjs): corrected the file's false claim that Node's
+  ESM fs binding cannot be reached from outside the module — require('fs') +
+  syncBuiltinESMExports() does reach it. More importantly, the committed test never
+  reproduced the original bug against true base (ae15067 ignores the unused 4th
+  argument and returns "linked"). Added a true reproduction: wrap the real
+  fs.lstatSync to delete the link immediately after it returns the genuine stat, so
+  the real native readlinkSync throws ENOENT with no seam involved. Kept the
+  injected-seam test too (astra ruled it reasonable, precedented by install.test.mjs's
+  afterTempWrite), now labeled as the narrower deterministic unit check it actually
+  is. Both discriminate base from branch under mutation.
+
+Rail, map:check and the full suite are green; the lone npm test failure
+(readme-check.test.mjs, 5 problems) is the worktree's known environmental gap (no
+root node_modules, no apps/bench/.ext), unchanged from the prior pass.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_017csAddct6odxmmjefavpCV
+

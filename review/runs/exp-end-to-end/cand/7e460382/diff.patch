@@ -1,0 +1,485 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index a4408214..ef13ed15 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -12,8 +12,8 @@ Invariant: only user-scope `objective.enabled: false` turns the objective off; p
+ 
+ ## Layout
+ 
+-- `packages/nana-pack/` — the pi extension pack: gate, post-edit checks,
+-  session lifecycle/handoff, `nana-objective`; `skills/` (scaffold, adopt-py,
++- `packages/nana-pack/` — the pi extension pack: gate, adoption,
++  session lifecycle, `nana-objective`; `skills/` (scaffold, adopt-py,
+   adopt-ts, adopt-structure, dev workflow); `bin/` — the `pi-review` runner (canonical home since 2026-09-18, on PATH via
+   `~/.local/bin/pi-review`) with `review-round`, `review-shape`, `review-ledger` and `pi-worker`
+   behind it, `pi-watchdog`, `nana-roster` (the per-machine roster command), the three producers the seat's Claude Code SessionStart hooks run —
+@@ -83,7 +83,7 @@ pi deliberately has no user-level `AGENTS.md`; shared auto-memory and nana-soul
+ - **Compaction summary:** compaction summaries are pi-owned background state, not the project frontier. Persist carry before a final report or session boundary. Where the HANDOFF points to its issues, the seat posts each unresolved item and open question as one issue, never a HANDOFF line. Otherwise the seat writes each on one HANDOFF line under Next or Open for the owner. Only the seat posts, from the owner's gh account. The seat starts each issue comment it writes with `Seat:`. If posting fails, the report lists the item and the reason. Builders and reviewers put open questions in their report. Issues and the replies on them are public. Label an ask `ask` plus one of `blocking`, `optional` or `parked`, or label a next item `next`. A blocking ask's title ends with "(default: <word>)". First pass each title and body through `node "$HOME/nana-pi/scripts/identity-scan.mjs" --stdin --root "$HOME/nana-pi"`. Post only when the scan exits 0. Then hand-check names, handles, hostnames, work references and project names. The scan knows only four words. Delete a wrong post, never edit it. Before acting on an open ask, read its replies with `gh issue view <number> --comments`.
+ - **Journal:** journal records session events; nana sends no desktop notifications.
+ - **Gate:** Advisory pi gate inspects selected shell commands and protected edit/write targets. It is not a security boundary; see the pack README for exact scope and limits, including the interpreter code-operand path gap for floored settings, auth, MCP and extension files.
+-- **Post-edit:** configured checks run after successful edits only in pi; absent commands mean no checks. Claude Code has no nana per-edit checks.
++- **Post-edit:** nana runs no per-edit checks in either runtime; run project checks explicitly.
+ 
+ ### Working pattern
+ 
+@@ -124,8 +124,8 @@ An `AGENTS.override.md` replaces a layer instead of adding to it.
+ ### Config
+ 
+ `.pi/nana-pack.json` (project scope) is honored **only in trusted projects** — it
+-can set `postEdit.commands`, gate patterns (`extraPatterns` / `allowPatterns` / `protectedPaths`),
+-and the handoff path. `<agent dir>/nana-pack.json` is the user-scope equivalent, always
++can set gate patterns (`extraPatterns` / `allowPatterns` / `protectedPaths`). Legacy `postEdit`
++and `handoff` sections are accepted and ignored. `<agent dir>/nana-pack.json` is the user-scope equivalent, always
+ read — `<agent dir>` is pi's ACTIVE agent dir: `PI_CODING_AGENT_DIR` when set, else
+ `~/.pi/agent`. When the variable resolves to a directory OTHER than `~/.pi/agent`,
+ `~/.pi/agent/nana-pack.json` is NOT read (no fallback, no migration); the pack notes that once
+diff --git a/README.md b/README.md
+index d348a634..d5991302 100644
+--- a/README.md
++++ b/README.md
+@@ -8,8 +8,8 @@ Sibling repo to `~/nana-agent-loop`.
+ - `research/` — grounded landscape knowledge. Start with `research/pi-landscape-2026-09-01.md`
+   (adoption verdict + full capability map, adversarially verified). `research/raw/` holds the
+   deep-research artifacts it was distilled from.
+-- `packages/` — our pi packages, chiefly the nana extension pack: nine extensions (gate,
+-  post-edit, lifecycle, handoff, objective, frontier summary, writing, roster notice, rulings), plus scaffold +
++- `packages/` — our pi packages, chiefly the nana extension pack: eight extensions (gate,
++  lifecycle, adoption, objective, frontier summary, writing, roster notice, rulings), plus scaffold +
+   dev-workflow skills. Installable via
+   `pi install git:` or a local path — which ships the extensions of `nana-pack` and
+   `nana-knowledge` (the two the root `package.json` manifests) plus the pack's skills.
+@@ -17,7 +17,7 @@ Sibling repo to `~/nana-agent-loop`.
+ - `templates/` — copier project templates behind the `scaffold-py`/`scaffold-ts` skills
+   (greenfield) and `adopt-py`/`adopt-ts` (retrofit onto an existing project — adopt mode
+   emits configs only, source tree untouched). Opinionated Python and TypeScript stacks,
+-  folder-by-feature, nested AGENTS.md, post-edit quality gates, and the three frontier seeds
++  folder-by-feature, nested AGENTS.md, explicit project checks, and the three frontier seeds
+   (`OBJECTIVE.md`, `HANDOFF.md`, `docs/sessions/`) from the one `templates/_shared` source
+   every path shares. The copier src is the
+   REPO ROOT (root `copier.yml`, `language` question) — canonically
+@@ -171,9 +171,8 @@ The experience has **two halves**, and both are installed from this repo:
+ 3. Run `git clone https://github.com/j-wanger/nana-pi ~/nana-pi`; keep the clone.
+ 4. Run `cd ~/nana-pi`, then `node packages/nana-setup/bin/nana-setup.mjs install` (`--desk` adds the desk service).
+ 5. Run `echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zprofile`, then open a new terminal.
+-6. Run `pi install npm:pi-subagents@0.75.0`.
+-7. Write your objective and current-priority lines over the placeholders in `~/.pi/agent/nana-objective.md`, or set `objective.path` in `~/.pi/agent/nana-pack.json` to an umbrella repo's `OBJECTIVE.md`.
+-8. Run `cd ~/nana-pi`, then `nana-setup trust ~/nana-pi` (it asks before it records), then `nana-setup doctor`; expect `all good`.
++6. Write your objective and current-priority lines over the placeholders in `~/.pi/agent/nana-objective.md`, or set `objective.path` in `~/.pi/agent/nana-pack.json` to an umbrella repo's `OBJECTIVE.md`.
++7. Run `cd ~/nana-pi`, then `nana-setup trust ~/nana-pi` (it asks before it records), then `nana-setup doctor`; expect `all good`.
+ 
+ `uv` (both templates) and `pnpm` (TypeScript) are needed only to scaffold or adopt.
+ 
+@@ -186,9 +185,8 @@ The experience has **two halves**, and both are installed from this repo:
+ 3. Run `git clone https://github.com/j-wanger/nana-pi "%USERPROFILE%\nana-pi"`; keep the clone.
+ 4. Run `cd /d "%USERPROFILE%\nana-pi"`, then `node packages/nana-setup/bin/nana-setup.mjs install`.
+ 5. Add `%USERPROFILE%\.local\bin` to the user Path in Environment Variables, then open a new Command Prompt.
+-6. Run `pi install npm:pi-subagents@0.75.0`.
+-7. Write your objective and current-priority lines over the placeholders in `%USERPROFILE%\.pi\agent\nana-objective.md`, or set `objective.path` in `%USERPROFILE%\.pi\agent\nana-pack.json` to an umbrella repo's `OBJECTIVE.md`; write paths with forward slashes because JSON reads a single backslash as an escape, and `~/` means your user folder, for example `{ "objective": { "projectFile": "OBJECTIVE.md", "path": "~/umbrella/OBJECTIVE.md" } }`.
+-8. Run `cd /d "%USERPROFILE%\nana-pi"`, then `nana-setup trust "%USERPROFILE%\nana-pi"` (it asks before it records), then `nana-setup doctor`; expect `all good`.
++6. Write your objective and current-priority lines over the placeholders in `%USERPROFILE%\.pi\agent\nana-objective.md`, or set `objective.path` in `%USERPROFILE%\.pi\agent\nana-pack.json` to an umbrella repo's `OBJECTIVE.md`; write paths with forward slashes because JSON reads a single backslash as an escape, and `~/` means your user folder, for example `{ "objective": { "projectFile": "OBJECTIVE.md", "path": "~/umbrella/OBJECTIVE.md" } }`.
++7. Run `cd /d "%USERPROFILE%\nana-pi"`, then `nana-setup trust "%USERPROFILE%\nana-pi"` (it asks before it records), then `nana-setup doctor`; expect `all good`.
+ 
+ ### A blank folder → a nana project
+ 
+@@ -225,7 +223,7 @@ with Linux paths.
+ ### From git (pack-only use; no clone needed)
+ 
+ ```bash
+-# 1. the nana-pack — all nine extensions, the knowledge pull + every skill (the root package.json
++# 1. the nana-pack — all eight extensions, the knowledge pull + every skill (the root package.json
+ #    manifests packages/nana-pack, which is what makes the git: install work)
+ pi install git:github.com/j-wanger/nana-pi        # pack-only use; add -l for project-local
+ 
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index c10b51c5..f5935169 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -156,7 +156,7 @@ Reads: A-014 · packages/nana-pack/lib/objective.ts
+ | R-1416 | The rulings file shall hold at least one bullet line and open every bullet line with a YYYY-MM-DD date followed by a colon. | implemented | `packages/nana-pack/tests/rulings.test.mjs::every ruling is one bullet that opens with its date` |
+ | R-1417 | The rulings file shall contain, as a whole word in any letter case, no model id from ROSTER_DEFAULTS, no last hyphen-separated part of such an id and no name from CLAUDE_CODE_SUBAGENT_MODELS. | implemented | `packages/nana-pack/tests/rulings.test.mjs::the rulings file names no model, leaving the lineup to the roster` |
+ | R-1418 | The rulings file shall carry, between its heading and its first bullet, exactly one prose line: the scope sentence its test names, which tells a builder or reviewer to act only within its brief. | implemented | `packages/nana-pack/tests/rulings.test.mjs::the rulings file opens with the scope sentence for builders and reviewers` |
+-| R-1970 | The root README's Windows fresh-machine objective step shall show a nana-pack.json example that parses as JSON and whose objective.path starts with ~/, holds no backslash and resolves to the same path inside the home folder in the objective producer and in doctor. | implemented | `packages/nana-setup/tests/fresh-machine.test.mjs::Windows step 7 shows a nana-pack.json example that parses as JSON and whose objective.path resolves inside the home folder alike in the pack and in doctor` |
++| R-1970 | The root README's Windows fresh-machine objective step shall show a nana-pack.json example that parses as JSON and whose objective.path starts with ~/, holds no backslash and resolves to the same path inside the home folder in the objective producer and in doctor. | implemented | `packages/nana-setup/tests/fresh-machine.test.mjs::Windows step 6 shows a nana-pack.json example that parses as JSON and whose objective.path resolves inside the home folder alike in the pack and in doctor` |
+ | R-1971 | IF the user-scope nana-pack.json is read but is not valid JSON once one leading byte-order mark is removed, THEN the objective block that the Claude Code hook prints and pi injects shall keep its objective lines and add one line that names the file, the parse error's line and column when reported, and either the forward-slash repair only for a bad escaped or control character or the manual JSON repair otherwise, with no text from the file. | implemented | `packages/nana-pack/tests/objective-golden.test.mjs::unparseable user nana-pack.json: both runtimes keep the objective and add one line with the error-kind repair, never file text` |
+ | R-1973 | IF the user-scope nana-pack.json is not valid JSON and the objective file cannot be read, THEN the objective block that the Claude Code hook prints and pi injects shall include both the config-failure line and the OBJECTIVE UNAVAILABLE marker with no text from either file. | implemented | `packages/nana-pack/tests/objective-golden.test.mjs::unparseable user nana-pack.json and unreadable objective: both runtimes print the config line and UNAVAILABLE marker without file text` |
+ | R-2090 | IF the user-scope nana-pack.json does not parse because a backslash before a u does not start a four-hex-digit Unicode escape, as in a pasted D:\umbrella or c:\users path, THEN the config-failure line that the Claude Code hook prints and pi injects shall give the forward-slash repair rather than the manual JSON repair, with no text from the file. | implemented | `packages/nana-pack/tests/objective-golden.test.mjs::a pasted path with a backslash before u: both runtimes give the forward-slash repair, never file text` |
+@@ -1544,8 +1544,8 @@ Artifact: A-061 · Claude settings · user-home store: ~/.claude/settings.json 
+ Artifact: A-062 · shared memory store · user-home store: ~/.claude/nana-memory/shared/ · manual: the owner runs nana-setup install by hand, which seeds a missing index; Claude Code sessions write the memory entries
+ Artifact: A-063 · PATH command links · user-home store: ~/.local/bin/ · manual: the owner runs nana-setup install by hand, which links each nana command there, or writes sh and .cmd shims on Windows
+ Artifact: A-064 · pi settings · user-home store: <pi agent dir>/settings.json · manual: the owner runs nana-setup install by hand, which runs pi install for each nana package and pi writes the entries; the owner edits the rest by hand
+-Artifact: A-065 · pi subagent config · user-home store: <pi agent dir>/extensions/subagent/config.json · manual: the owner runs nana-setup install by hand, which seeds a missing copy and never rewrites it
+-Artifact: A-066 · pi agent definitions · user-home store: <pi agent dir>/agents/ · manual: the owner runs nana-setup install by hand, which seeds a missing reviewer.md; the owner edits agents by hand
++Artifact: A-065 · pi subagent config · retired: setup-retire removes unchanged historical seeds; edited files remain owner state
++Artifact: A-066 · pi agent definitions · retired: setup-retire stops seeding reviewer.md and removes unchanged historical seeds
+ Artifact: A-081 · soul rule · tracked: packages/nana-setup/claude/rules/nana-soul.md · manual: edited by hand in reviewed lanes
+ Read by: A-081 · runtime: Claude Code loads it into every seat session as a rule through the installed link
+ Reads: A-004 · packages/nana-setup/lib/steps.mjs
+@@ -1558,12 +1558,12 @@ Reads: A-080 · packages/nana-setup/lib/steps.mjs, packages/nana-setup/lib/fsops
+ | ID | Requirement | Status | Evidence |
+ |---|---|---|---|
+ | R-3799 | WHEN install finds released verifier wiring, it shall remove that wiring and stop installing the hook, while doctor reports remaining verifier wiring as retired with nana-setup install as its fix. | implemented | `packages/nana-setup/tests/retired-artifacts.test.mjs::M1: install retires released verifier forms and owned links while doctor names the fix` |
+-| R-3800 | The pack shall contain no handoff, post-edit or notify extension and complete the install-check pi turn on macOS and Windows. | planned | M2; notify, handoff and post-edit extensions retired by setup-retire; macOS install turn passes; the complete M2 test and native Windows proof remain pending. |
++| R-3800 | The pack shall contain no handoff, post-edit or notify extension and complete the install-check pi turn on macOS and Windows. | implemented | `packages/nana-pack/tests/setup-retire.test.mjs::M2: real pi discovery loads the pack without retired extensions`; the real offline pi turn is checked by the install check (macOS locally, Windows in CI). |
+ | R-3801 | Through real pi discovery and the SessionStart hook, adoption shall report one canonical unadopted root only in the user journal per day, report it again after 25 hours, and omit adopted roots. | implemented | `packages/nana-pack/tests/setup-retire.test.mjs::M3: real discovery journals one canonical root per day and the real hook lists only unadopted roots` |
+ | R-3802 | The existing pi gate and pipe-guard tests shall pass unchanged after setup retirement. | implemented | `packages/nana-pack/tests/setup-retire.test.mjs::M4: existing pi gate and pipe-guard suites remain green` |
+ | R-3803 | Install shall stop seeding subagent configuration and reviewer definitions, remove unchanged historical seeds, and omit pi-subagents doctor rows and install-check retries. | implemented | `packages/nana-setup/tests/retired-artifacts.test.mjs::M5: install retires unchanged seeds without new seeds doctor rows or vendor retries` |
+ | R-3804 | User and trusted project configuration shall ignore legacy postEdit and handoff sections without errors, warnings or gate fallback. | implemented | `packages/nana-pack/tests/setup-retire.test.mjs::M6: both scopes ignore legacy blocks without warnings errors or gate fallback` |
+-| R-3805 | The runtime table and pack and setup READMEs shall omit removed surfaces, with removed contracts retired and map, README, tree and component checks passing. | planned | M7; setup-retire |
++| R-3805 | The runtime table and pack and setup READMEs shall omit removed surfaces, with removed contracts retired and map, README, tree and component checks passing. | implemented | `packages/nana-pack/tests/setup-retire.test.mjs::M7: active docs retired rows artifacts and component status pass the contract checks` |
+ | R-3806 | Retirement shall preserve edited marked seeds, foreign files and symlinks with their targets byte-identical, including dry runs. | implemented | `packages/nana-setup/tests/retired-artifacts.test.mjs::M8: retirement preserves edited marked foreign and linked seeds and their targets including dry runs` |
+ | R-3807 | Uninstall directly after updating an old home shall remove owned verifier wiring and unchanged retired seeds without missing-source errors, while install removes released shell and exec verifier entries without changing siblings. | implemented | `packages/nana-setup/tests/retired-artifacts.test.mjs::M9: old-home uninstall removes retired wiring and unchanged seeds before install preserves only foreign siblings` |
+ | R-3739 | WHEN install runs on POSIX or win32, it shall write every other nana hook as before and no UserPromptSubmit knowledge entry, including settings with no hooks. | implemented | `packages/nana-setup/tests/seat-pull-off.test.mjs::R-3739: fresh POSIX and win32 installs omit only the knowledge entry` |
+@@ -1593,15 +1593,15 @@ Purpose: Resolve the intended executable and agent locations and provide the mat
+ | R-825 | WHEN the active config is present, or no stranded default config exists, no mismatch note or journal line shall be emitted. | implemented | `packages/nana-pack/tests/agent-dir-config.test.mjs::no mismatch note or journal line when the active config is present or no default config is stranded` |
+ | R-199 | nana-setup and the desk shall agree with the resolver on every derived path. | implemented | `packages/nana-pack/tests/agent-dir-parity.test.mjs::[${name}] nana-setup piHome === piAgentDir()` |
+ | R-827 | --pi-home shall beat --home and the ambient PI_CODING_AGENT_DIR, with no stray write into the ambient agent dir. | implemented | `packages/nana-pack/tests/agent-dir-parity.test.mjs::R-827: install with --pi-home, --home and an ambient PI_CODING_AGENT_DIR seeds the --pi-home dir only and writes nothing into the ambient dir` |
+-| R-950 | The root README shall carry one numbered macOS fresh-machine checklist whose steps name Node, the pinned pi install, this repository clone, nana-setup install, ~/.local/bin on PATH, pi-subagents, the machine objective and doctor, in that order. | implemented | `packages/nana-setup/tests/fresh-machine.test.mjs::fresh-machine checklist has eight ordered actions`, `packages/nana-setup/tests/fresh-machine.test.mjs::checklist objective paths name the resolved pi seed files` |
+-| R-951 | Each version named by the macOS fresh-machine checklist shall equal its declared source floor or CI version. | implemented | `packages/nana-setup/tests/fresh-machine.test.mjs::checklist versions match Node, pi CI and pi-subagents sources` |
++| R-950 | The root README shall carry one numbered macOS fresh-machine checklist whose steps name Node, the pinned pi install, this repository clone, nana-setup install, ~/.local/bin on PATH, the machine objective and doctor, in that order. | implemented | `packages/nana-setup/tests/fresh-machine.test.mjs::fresh-machine checklist has seven ordered actions`, `packages/nana-setup/tests/fresh-machine.test.mjs::checklist objective paths name the resolved pi seed files` |
++| R-951 | Each version named by the macOS fresh-machine checklist shall equal its declared source floor or CI version. | implemented | `packages/nana-setup/tests/fresh-machine.test.mjs::checklist versions match Node and pi CI sources` |
+ | R-1093 | Every `npm i` or `npm install` command for `@earendil-works/pi-coding-agent` in a README the readme check covers, and the missing-pi hint install and doctor print, shall carry an applicable root CI pair: a README command uses either `PI_VERSION` with an unquoted `--before=<PI_BEFORE>` or `PI_FLOOR_VERSION` with an unquoted `--before=<PI_FLOOR_BEFORE>`, while the hint uses `PI_VERSION` and `PI_BEFORE`. | implemented | `packages/nana-setup/tests/pi-install-pin.test.mjs::every README pi install command carries CI's ceiling or floor version with that version's unquoted cutoff`, `packages/nana-setup/tests/pi-install-pin.test.mjs::the missing-pi hint carries CI's PI_VERSION and an unquoted PI_BEFORE`, `packages/nana-setup/tests/pi-install-pin.test.mjs::pi pin reads PI_VERSION and PI_BEFORE from the workflow env with LF or CRLF line ends`, `packages/nana-setup/tests/pi-install-pin.test.mjs::the missing-pi hint is built from the checkout's CI workflow by pi-pin`, `packages/nana-setup/tests/pi-install-pin.test.mjs::pin R-1093: the CI workflow path pi-pin reads`, `packages/nana-setup/tests/doctor-runtime.test.mjs::missing pi names the shared install hint`, `packages/nana-setup/tests/doctor-runtime.test.mjs::install missing-pi detail imports the same hint and never reaches install` |
+ | R-1094 | IF the root CI workflow cannot be read, or its `PI_VERSION` or `PI_BEFORE` value is missing or empty, or `PI_BEFORE` is not a valid UTC instant in the form `YYYY-MM-DDTHH:MM:SSZ`, THEN the missing-pi hint shall carry `<version>` and `<cutoff>` in their places, never an empty `--before=`. | implemented | `packages/nana-setup/tests/pi-install-pin.test.mjs::the missing-pi hint is built from the checkout's CI workflow by pi-pin`, `packages/nana-setup/tests/pi-install-pin.test.mjs::an unreadable or incomplete workflow gives a placeholder hint, never an empty cutoff`, `packages/nana-setup/tests/pi-install-pin.test.mjs::a cutoff with a space, a shell metacharacter or a rollover date gives a placeholder hint` |
+ | R-2716 | The root README shall state the supported pi range as `supports pi <PI_FLOOR_VERSION> through <PI_VERSION>`, both values read from the root CI workflow. | implemented | `packages/nana-setup/tests/pi-install-pin.test.mjs::R-2716: the root README names CI's floor and ceiling as the supported pi range` |
+ | R-2717 | `packages/nana-setup/README.md` shall carry exactly one pi install command at the root CI workflow's `PI_FLOOR_VERSION` with an unquoted `--before=<PI_FLOOR_BEFORE>` and the ceiling command's other flags. | implemented | `packages/nana-setup/tests/pi-install-pin.test.mjs::R-2717: the setup README carries one floor pi install command at CI's floor version and cutoff` |
+-| R-1111 | The macOS fresh-machine checklist's doctor step shall record pi project trust for the clone with `nana-setup trust ~/nana-pi` before it runs doctor from the clone. | implemented | `packages/nana-setup/tests/fresh-machine.test.mjs::fresh-machine step 8 trusts the clone before doctor` |
++| R-1111 | The macOS fresh-machine checklist's doctor step shall record pi project trust for the clone with `nana-setup trust ~/nana-pi` before it runs doctor from the clone. | implemented | `packages/nana-setup/tests/fresh-machine.test.mjs::fresh-machine step 7 trusts the clone before doctor` |
+ | R-1546 | The macOS fresh-machine checklist's last step shall run `cd ~/nana-pi`, then the trust command, then `nana-setup doctor` as rehearsal commands, and expect `all good`. | implemented | `packages/nana-setup/tests/fresh-machine.test.mjs::last step runs cd ~/nana-pi, trust and doctor as commands and expects all good` |
+-| R-1850 | The root README shall carry one numbered Windows fresh-machine checklist, written for Command Prompt, whose steps name Node at the declared Node floor with Git for Windows, the CI-pinned pi install, this repository's clone, nana-setup install, the install's bin folder on the user Path in a step with no rehearsal command, pi-subagents at doctor's floor, the machine objective files, and trust then doctor, in that order. | implemented | `packages/nana-setup/tests/fresh-machine.test.mjs::Windows checklist has eight ordered actions for Command Prompt at the declared versions, with no command in the user Path step` |
++| R-1850 | The root README shall carry one numbered Windows fresh-machine checklist, written for Command Prompt, whose steps name Node at the declared Node floor with Git for Windows, the CI-pinned pi install, this repository's clone, nana-setup install, the install's bin folder on the user Path in a step with no rehearsal command, the machine objective files, and trust then doctor, in that order. | implemented | `packages/nana-setup/tests/fresh-machine.test.mjs::Windows checklist has seven ordered actions for Command Prompt at the declared versions, with no command in the user Path step` |
+ | R-1851 | The Windows fresh-machine checklist's last step shall run `cd /d "%USERPROFILE%\nana-pi"`, then `nana-setup trust "%USERPROFILE%\nana-pi"`, then `nana-setup doctor` as rehearsal commands, and expect `all good`. | implemented | `packages/nana-setup/tests/fresh-machine.test.mjs::Windows last step runs cd /d to the clone, trust and doctor as commands and expects all good` |
+ | R-1852 | Every rehearsal command in the Windows fresh-machine checklist shall write each path under the user folder as a double-quoted path that starts with `%USERPROFILE%`. | implemented | `packages/nana-setup/tests/fresh-machine.test.mjs::every Windows checklist command names user-folder paths only as double-quoted %USERPROFILE% paths, and at least three exist` |
+ | R-345 | IF PI_CODING_AGENT_DIR is an ambient relative path, THEN install, project and project --check shall refuse non-zero naming the resolved dir, the cwd it resolved against and the remedy, writing nothing anywhere. | implemented | `packages/nana-setup/tests/relative-agent-dir.test.mjs::${args.join(" ")}: names the resolved dir`, `packages/nana-setup/tests/relative-agent-dir.test.mjs::the refusal wrote no nana-pack.json anywhere`, `packages/nana-setup/tests/relative-agent-dir.test.mjs::the project refusal created nothing in the target`, `packages/nana-setup/tests/relative-agent-dir.test.mjs::${args.join(" ")}: ambient relative value exits non-zero`, `packages/nana-setup/tests/relative-agent-dir.test.mjs::${args.join(" ")}: says it is specific to the current working directory`, `packages/nana-setup/tests/relative-agent-dir.test.mjs::${args.join(" ")}: gives the remedy`, `packages/nana-setup/tests/relative-agent-dir.test.mjs::${args.join(" ")}: names the resolved dir and the cwd` |
+@@ -2030,8 +2030,6 @@ Reads: A-061 · packages/nana-setup/lib/doctor.mjs, packages/nana-setup/lib/stal
+ Reads: A-062 · packages/nana-setup/lib/doctor.mjs
+ Reads: A-063 · packages/nana-setup/lib/doctor.mjs
+ Reads: A-064 · packages/nana-setup/lib/doctor.mjs, packages/nana-setup/lib/steps.mjs, packages/nana-setup/lib/install-check.mjs
+-Reads: A-065 · packages/nana-setup/lib/doctor.mjs
+-Reads: A-066 · packages/nana-setup/lib/doctor.mjs
+ Reads: A-069 · packages/nana-setup/lib/doctor.mjs, packages/nana-setup/lib/project.mjs
+ Reads: A-071 · packages/nana-setup/lib/doctor.mjs
+ Reads: A-079 · packages/nana-setup/lib/install-check.mjs
+@@ -2288,8 +2286,6 @@ Reads: A-060 · packages/nana-setup/lib/uninstall.mjs, packages/nana-setup/lib/f
+ Reads: A-061 · packages/nana-setup/lib/uninstall.mjs, packages/nana-setup/lib/steps.mjs
+ Reads: A-062 · packages/nana-setup/lib/uninstall.mjs
+ Reads: A-063 · packages/nana-setup/lib/uninstall.mjs
+-Reads: A-065 · packages/nana-setup/lib/uninstall.mjs
+-Reads: A-066 · packages/nana-setup/lib/uninstall.mjs
+ 
+ | ID | Requirement | Status | Evidence |
+ |---|---|---|---|
+diff --git a/docs/code-map.md b/docs/code-map.md
+index be1455af..6781343e 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -4103,6 +4103,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **errors** — Assertions and case deadlines fail the run.
+ - **callers** — —
+ - **callees** — `packages/nana-pack/lib/config.ts`, `packages/nana-pack/tests/pi-install.mjs`, `packages/nana-pack/tests/report-fixtures.mjs`, `packages/nana-pack/tests/tmp-dir.mjs`, `packages/nana-setup/claude/hooks/nana-adoption.mjs`, `scripts/test.mjs`
++- **unresolved launches** — line 149: spawnSync
+ 
+ ### `packages/nana-pack/tests/skill-claims.mjs`
+ 
+@@ -4484,13 +4485,13 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ ### `packages/nana-setup/lib/doctor.mjs`
+ 
+ - **purpose** — Judge one machine and return an ordered check list covering its setup surfaces and memory links.
+-- **inputs** — a layout from resolveLayout; opts.projectDir (default process.cwd()), opts.releaseRepo and opts.runGit; NANA_SETUP_PLATFORM and PATH; `pi --version`; on disk — <claudeHome>/hooks, rules (incl. nana-personal.md and nana-rulings.md), skills, settings.json, the settings lock, nana-memory/shared/MEMORY.md, projects/<key>/memory, <piHome>/settings.json and nana-pack.json and the objective file it names, <piHome>/nana-rulings.md, cwd/.pi/nana-pack.json and pi's trust store, <piHome>/extensions/subagent/config.json, <piHome>/agents/reviewer.md, <piHome>/npm/node_modules/pi-subagents/package.json, pi's npm package.json, <piHome>/mcp.json, <knowledgeHome>/index.db and <knowledgeHome>/sources.json, and the PATH_COMMANDS entries under <binDir>, including nana-writing; the LaunchAgents plist; `node -p process.versions.node` and `launchctl print`
+-- **outputs** — an array of { status, label, detail, installLabel? } rows, including pi's `pi dependencies` row, linked-folder legacy rows that name every present path to move by hand, and a safe place and error-kind repair for invalid nana-pack JSON, a FAIL `pi objective.path` row (naming the value and the default file) only when that value is present and neither a string nor null, and a win32-only note row naming the Claude Code hooks' CLAUDE_CODE_EXEC_FLOOR; knowledgeIndexState(), knowledgeSourcesState(), memoryLinkState(); STATUS (ok | fail | note | warn); NODE_FLOOR ("22.18"); DESK_NODE_FLOOR ("22.19"); PI_SUBAGENTS_FLOOR ("0.75.0"); parsePlistValues(); nodeMeetsFloor(); versionAtLeast(); skillLinkState() { ok, detail }; projectFileState() { status, kind, detail }; packageSourceState(); firstOnPath(); winShimState()
++- **inputs** — a layout from resolveLayout; opts.projectDir (default process.cwd()), opts.releaseRepo and opts.runGit; NANA_SETUP_PLATFORM and PATH; `pi --version`; on disk — <claudeHome>/hooks, rules (incl. nana-personal.md and nana-rulings.md), skills, settings.json, the settings lock, nana-memory/shared/MEMORY.md, projects/<key>/memory, <piHome>/settings.json and nana-pack.json and the objective file it names, <piHome>/nana-rulings.md, cwd/.pi/nana-pack.json and pi's trust store, pi's npm package.json, <piHome>/mcp.json, <knowledgeHome>/index.db and <knowledgeHome>/sources.json, and the PATH_COMMANDS entries under <binDir>, including nana-writing; the LaunchAgents plist; `node -p process.versions.node` and `launchctl print`
++- **outputs** — an array of { status, label, detail, installLabel? } rows, including pi's `pi dependencies` row, linked-folder legacy rows that name every present path to move by hand, and a safe place and error-kind repair for invalid nana-pack JSON, a FAIL `pi objective.path` row (naming the value and the default file) only when that value is present and neither a string nor null, and a win32-only note row naming the Claude Code hooks' CLAUDE_CODE_EXEC_FLOOR; knowledgeIndexState(), knowledgeSourcesState(), memoryLinkState(); STATUS (ok | fail | note | warn); NODE_FLOOR ("22.18"); DESK_NODE_FLOOR ("22.19"); historical PI_SUBAGENTS_FLOOR for test fixtures; parsePlistValues(); nodeMeetsFloor(); versionAtLeast(); skillLinkState() { ok, detail }; projectFileState() { status, kind, detail }; packageSourceState(); firstOnPath(); winShimState()
+ - **effects** — disk (reads only), process (spawns node, a bounded pi --version process tree and launchctl to probe)
+ - **errors** — none thrown — a missing, unparseable or wrong-kind piece becomes a fail row, a cwd-relative PI_CODING_AGENT_DIR a warn row, and a posix-only piece on win32 a note row
+ - **callers** — `packages/nana-pack/tests/code-search.test.mjs`, `packages/nana-pack/tests/memory-session-end.test.mjs`, `packages/nana-setup/bin/nana-setup.mjs`, `packages/nana-setup/bin/stale-copies.mjs`, `packages/nana-setup/tests/desk-service.test.mjs`, `packages/nana-setup/tests/doctor-detail.test.mjs`, `packages/nana-setup/tests/doctor-fix-line.test.mjs`, `packages/nana-setup/tests/doctor-knowledge.test.mjs`, `packages/nana-setup/tests/doctor-memory-links.test.mjs`, `packages/nana-setup/tests/doctor-package-source.test.mjs`, `packages/nana-setup/tests/doctor-pi-dependencies.test.mjs`, `packages/nana-setup/tests/doctor-release.test.mjs`, `packages/nana-setup/tests/doctor-runtime.test.mjs`, `packages/nana-setup/tests/doctor-trust.test.mjs`, `packages/nana-setup/tests/fresh-machine.test.mjs`, `packages/nana-setup/tests/install.test.mjs`, `packages/nana-setup/tests/linked-claude-folder.test.mjs`, `packages/nana-setup/tests/objective-path-shapes.test.mjs`, `packages/nana-setup/tests/pi-launch-limits.test.mjs`, `packages/nana-setup/tests/relative-agent-dir.test.mjs`, `packages/nana-setup/tests/rulings-install.test.mjs`, `packages/nana-setup/tests/seat-pull-off.test.mjs`, `packages/nana-setup/tests/settings-lock.test.mjs`, `packages/nana-setup/tests/skills-and-standards.test.mjs`, `packages/nana-setup/tests/stale-copies.test.mjs`, `packages/nana-setup/tests/verifier-pipe.test.mjs`, `packages/nana-setup/tests/win32-degrade.test.mjs`, `packages/nana-setup/tests/win32-hook-repair.test.mjs`
+ - **callees** — `apps/desk/server.mjs`, `packages/nana-knowledge/bin/nana-knowledge.ts`, `packages/nana-knowledge/lib/sources-file.mjs`, `packages/nana-pack/bin/nana-profile.mjs`, `packages/nana-pack/bin/pi-review.mjs`, `packages/nana-pack/lib/display.mjs`, `packages/nana-pack/lib/json-text.mjs`, `packages/nana-pack/lib/memory-run-config.mjs`, `packages/nana-pack/lib/memory-run.mjs`, `packages/nana-pack/lib/objective.ts`, `packages/nana-pack/lib/profile-sync.mjs`, `packages/nana-pack/lib/real-path.mjs`, `packages/nana-pack/lib/release-status.mjs`, `packages/nana-pack/lib/rulings-config.mjs`, `packages/nana-pack/lib/win-command.mjs`, `packages/nana-setup/lib/bounded-spawn.mjs`, `packages/nana-setup/lib/hook-health.mjs`, `packages/nana-setup/lib/memory-end-config.mjs`, `packages/nana-setup/lib/paths.mjs`, `packages/nana-setup/lib/pi-dependencies.mjs`, `packages/nana-setup/lib/pi-invocation.mjs`, `packages/nana-setup/lib/project-key.mjs`, `packages/nana-setup/lib/settings-lock.mjs`, `packages/nana-setup/lib/settings.mjs`, `packages/nana-setup/lib/stale-copies.mjs`, `packages/nana-setup/lib/steps.mjs`, `packages/nana-setup/lib/win-shims.mjs`
+-- **repo-code launches** — line 672: spawnSync
++- **repo-code launches** — line 664: spawnSync
+ 
+ ### `packages/nana-setup/lib/fsops.mjs`
+ 
+diff --git a/docs/components/nana-pi.json b/docs/components/nana-pi.json
+index 7e1291d5..274c4b63 100644
+--- a/docs/components/nana-pi.json
++++ b/docs/components/nana-pi.json
+@@ -214,14 +214,14 @@
+         "FEAT-015",
+         "FEAT-018"
+       ],
+-      "status": "partial",
+-      "gap": "Setup retirement requirements R-3799 through R-3807 remain planned pending test-retirement scope.",
++      "status": "sound",
++      "gap": null,
+       "ask": null,
+       "evidence": [
+         "packages/nana-setup/"
+       ],
+       "auditedAt": "a2ad3f2121ae96aa0eb6e70d12d060d5918714c7",
+-      "anchors": ["R-3800", "R-3803", "R-3805", "R-3806"]
++      "anchors": []
+     },
+     {
+       "id": "release-route",
+diff --git a/docs/requirements-tree.md b/docs/requirements-tree.md
+index f863cb64..c0843f17 100644
+--- a/docs/requirements-tree.md
++++ b/docs/requirements-tree.md
+@@ -171,7 +171,7 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+     Status: active
+     Also applies: R-004
+     Parent: CAP-04 · Rows: 241 · IDs: R-190, R-191, R-194, R-199, R-300–R-326, R-345, R-349–R-353, R-357–R-361, R-363, R-378, R-379, R-381–R-384, R-387, R-388, R-391, R-392, R-589, R-663, R-665, R-679, R-687, R-688, R-736, R-739, R-825, R-827, R-921–R-927, R-932, R-936, R-938, R-939, R-950, R-951, R-964, R-980, R-985, R-995, R-1033–R-1036, R-1039, R-1050, R-1051, R-1053, R-1054, R-1058, R-1061, R-1063, R-1064, R-1093, R-1094, R-1111, R-1128, R-1205–R-1208, R-1330, R-1340, R-1420–R-1426, R-1546, R-1590–R-1593, R-1610–R-1618, R-1690, R-1713, R-1850–R-1852, R-1860, R-1861, R-1870, R-1871, R-1880–R-1889, R-1900–R-1904, R-1930–R-1932, R-1940–R-1944, R-1981, R-1982, R-1984, R-2010–R-2015, R-2020, R-2022–R-2027, R-2080–R-2083, R-2130–R-2133, R-2200–R-2202, R-2205, R-2260–R-2263, R-2282, R-2290, R-2291, R-2300–R-2303, R-2390–R-2394, R-2397, R-2398, R-2498, R-2499, R-2671–R-2674, R-2704, R-2716, R-2717, R-2890–R-2895, R-3590–R-3596, R-3739–R-3746, R-3799–R-3807
+-    Artifacts: A-011, A-012, A-013, A-060, A-061, A-062, A-063, A-064, A-065, A-066, A-081
++    Artifacts: A-011, A-012, A-013, A-060, A-061, A-062, A-063, A-064, A-081
+     Reads: A-004, A-005, A-036, A-037, A-049, A-080
+     - **SUB-011 · Select the active runtime and home**
+       Purpose: Resolve the intended executable and agent locations and provide the matching fresh-machine setup instructions.
+@@ -219,7 +219,7 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+     Also applies: R-193, R-307, R-347, R-378, R-392, R-589, R-650, R-909, R-959, R-964, R-980, R-2023, R-2024
+     Parent: CAP-04 · Rows: 167 · IDs: R-341–R-344, R-346, R-362, R-364–R-372, R-377, R-393, R-399, R-586, R-654, R-666, R-667, R-673–R-675, R-937, R-952, R-953, R-990, R-991, R-997–R-999, R-1037, R-1055, R-1057, R-1060, R-1070–R-1077, R-1079–R-1084, R-1096, R-1209, R-1540–R-1545, R-1580–R-1586, R-1600–R-1606, R-1750–R-1752, R-1760–R-1766, R-1790–R-1796, R-1810–R-1812, R-1853–R-1855, R-1972, R-1974, R-1980, R-1983, R-1990–R-1997, R-2000–R-2004, R-2021, R-2070–R-2076, R-2084, R-2085, R-2091, R-2180–R-2183, R-2230–R-2237, R-2280, R-2281, R-2292–R-2294, R-2320–R-2325, R-2410–R-2412, R-2681–R-2687, R-2701–R-2703, R-2705, R-2713–R-2715, R-3713–R-3715
+     Artifacts: A-022, A-048
+-    Reads: A-001, A-004, A-006, A-007, A-009, A-010, A-011, A-012, A-013, A-016, A-021, A-025, A-052, A-053, A-054, A-058, A-060, A-061, A-062, A-063, A-064, A-065, A-066, A-069, A-071, A-079
++    Reads: A-001, A-004, A-006, A-007, A-009, A-010, A-011, A-012, A-013, A-016, A-021, A-025, A-052, A-053, A-054, A-058, A-060, A-061, A-062, A-063, A-064, A-069, A-071, A-079
+   - **FEAT-016 · Start the local development desk**
+     Purpose: Bind the intended pi runtime and run the local desk with appropriate platform and service behavior.
+     Status: frozen (the owner 2026-10-10: the desk stays frozen until he reopens it)
+@@ -239,7 +239,7 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+     Also applies: R-378, R-663
+     Parent: CAP-04 · Rows: 33 · IDs: R-394, R-653, R-660–R-662, R-664, R-668, R-669, R-804, R-900–R-909, R-1056, R-1059, R-1985, R-2184, R-2203, R-2204, R-2310–R-2313, R-2315–R-2318
+     Artifacts: A-019, A-020
+-    Reads: A-001, A-011, A-012, A-013, A-016, A-050, A-060, A-061, A-062, A-063, A-065, A-066
++    Reads: A-001, A-011, A-012, A-013, A-016, A-050, A-060, A-061, A-062, A-063
+   - **FEAT-019 · Release usable templates and report support**
+     Purpose: Verify template combinations, identify delivered versions and publish accurate release and support information.
+     Status: active
+diff --git a/docs/reviews/setup-retire-2026-11-07/finish-M2-M7-wrong.log b/docs/reviews/setup-retire-2026-11-07/finish-M2-M7-wrong.log
+new file mode 100644
+index 00000000..8e232932
+--- /dev/null
++++ b/docs/reviews/setup-retire-2026-11-07/finish-M2-M7-wrong.log
+@@ -0,0 +1,10 @@
++
++> nana-pi@0.5.0 test
++> node scripts/test.mjs setup-retire
++
++FAIL  packages/nana-pack/tests/setup-retire.test.mjs  3 pass, 2 fail  26.7s  — exit 1
++      | FAIL M2: real pi discovery loads the pack without retired extensions AssertionError [ERR_ASSERTION]: nana-notify.ts
++      | FAIL M7: active docs retired rows artifacts and component status pass the contract checks AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
++
++1 files: 0 PASS, 1 FAIL, 0 SKIP, 0 WARN · checks: 3 pass, 2 fail, 0 skip · 27.0s
++failed: packages/nana-pack/tests/setup-retire.test.mjs
+diff --git a/docs/reviews/setup-retire-2026-11-07/finish-broad-first.log b/docs/reviews/setup-retire-2026-11-07/finish-broad-first.log
+new file mode 100644
+index 00000000..452e955e
+--- /dev/null
++++ b/docs/reviews/setup-retire-2026-11-07/finish-broad-first.log
+@@ -0,0 +1,110 @@
++
++> nana-pi@0.5.0 test
++> node scripts/test.mjs packages/nana-setup/tests adoption-producer adoption-reader agent-dir-config code-map-launch component-audit config-handlers-malformed config-normalize config-trust display-surfaces handoff-writer-role requirements-deliverables requirements-trace requirements-tree setup-retire templates-render windows-skip-lines writing-injection readme-check pipe-guard gate
++
++PASS  packages/nana-pack/tests/adoption-producer.test.mjs             59 pass  0.3s
++PASS  packages/nana-pack/tests/adoption-reader.test.mjs               56 pass  2.1s
++PASS  packages/nana-pack/tests/agent-dir-config.test.mjs              100 pass  0.2s
++FAIL  packages/nana-pack/tests/code-map-launch.test.mjs               11 pass, 1 fail  1.7s  — exit 1
++      | FAIL R-3156: every fixed-base callee survives or has a named loss reason lost edge: packages/nana-setup/lib/install-check.mjs -> packages/nana-setup/lib/doctor.mjs
++PASS  packages/nana-pack/tests/component-audit.test.mjs               11 pass  50.7s
++PASS  packages/nana-pack/tests/config-gate-fallback.test.mjs          42 pass  1.0s
++PASS  packages/nana-pack/tests/config-handlers-malformed.test.mjs     91 pass  0.3s
++PASS  packages/nana-pack/tests/config-normalize.test.mjs              18 pass  0.6s
++PASS  packages/nana-pack/tests/config-project-gate-fallback.test.mjs  28 pass  8.4s
++PASS  packages/nana-pack/tests/config-trust.test.mjs                  25 pass  0.6s
++PASS  packages/nana-pack/tests/credential-gate.test.mjs               4 pass  4.0s
++PASS  packages/nana-pack/tests/display-surfaces.test.mjs              151 pass  0.2s
++PASS  packages/nana-pack/tests/gate-config-robustness.test.mjs        4 pass  0.1s
++PASS  packages/nana-pack/tests/gate-corpus.test.mjs                   227 pass  7.4s
++PASS  packages/nana-pack/tests/gate-policy-paths.test.mjs             93 pass  0.7s
++PASS  packages/nana-pack/tests/gate-rm-inside.test.mjs                11 pass  1.7s
++PASS  packages/nana-pack/tests/gate-rm-outside.test.mjs               14 pass, 3 skip  0.3s
++PASS  packages/nana-pack/tests/gate-self-protection.test.mjs          101 pass  0.2s
++PASS  packages/nana-pack/tests/gate-status.test.mjs                   23 pass  0.1s
++PASS  packages/nana-pack/tests/gate-survives-mutation.test.mjs        38 pass  0.4s
++PASS  packages/nana-pack/tests/handoff-writer-role.test.mjs           1 pass  1.2s
++PASS  packages/nana-pack/tests/pipe-guard-pwsh-oracle.test.mjs        38 pass, 2 skip  0.0s
++PASS  packages/nana-pack/tests/pipe-guard.test.mjs                    230 pass  0.3s
++FAIL  packages/nana-pack/tests/readme-check.test.mjs                  10 pass, 1 fail  0.3s  — exit 1
++      | FAIL front-door descriptions name both runtimes and the surviving extension functions 
++PASS  packages/nana-pack/tests/requirements-deliverables.test.mjs     21 pass  0.7s
++PASS  packages/nana-pack/tests/requirements-trace.test.mjs            61 pass  4.8s
++PASS  packages/nana-pack/tests/requirements-tree.test.mjs             98 pass  2.6s
++PASS  packages/nana-pack/tests/setup-retire.test.mjs                  5 pass  33.5s
++PASS  packages/nana-pack/tests/templates-render.test.mjs              173 pass  79.8s
++PASS  packages/nana-pack/tests/windows-skip-lines.test.mjs            7 pass  0.0s
++PASS  packages/nana-pack/tests/writing-injection.test.mjs             30 pass  1.4s
++PASS  packages/nana-setup/tests/agent-dir-consumers.test.mjs          13 pass  0.7s
++PASS  packages/nana-setup/tests/checkout-converge.test.mjs            6 pass  2.9s
++PASS  packages/nana-setup/tests/checkout-spelling.test.mjs            6 pass  5.3s
++PASS  packages/nana-setup/tests/claude-config-dir.test.mjs            7 pass  2.0s
++PASS  packages/nana-setup/tests/copy-record.test.mjs                  8 pass  2.2s
++PASS  packages/nana-setup/tests/desk-service.test.mjs                 46 pass  8.7s
++PASS  packages/nana-setup/tests/doctor-detail.test.mjs                52 pass  9.2s
++PASS  packages/nana-setup/tests/doctor-fix-line.test.mjs              15 pass  3.8s
++PASS  packages/nana-setup/tests/doctor-knowledge.test.mjs             5 pass  0.7s
++PASS  packages/nana-setup/tests/doctor-memory-links.test.mjs          12 pass  1.6s
++PASS  packages/nana-setup/tests/doctor-package-source.test.mjs        10 pass  1.5s
++PASS  packages/nana-setup/tests/doctor-pi-dependencies.test.mjs       3 pass  1.5s
++PASS  packages/nana-setup/tests/doctor-quiet.test.mjs                 7 pass  1.3s
++PASS  packages/nana-setup/tests/doctor-release.test.mjs               2 pass  0.9s
++PASS  packages/nana-setup/tests/doctor-runtime.test.mjs               21 pass  2.8s
++PASS  packages/nana-setup/tests/doctor-trust.test.mjs                 1 pass  0.4s
++PASS  packages/nana-setup/tests/entry-guidance.test.mjs               17 pass  0.3s
++PASS  packages/nana-setup/tests/fresh-machine.test.mjs                9 pass  0.1s
++PASS  packages/nana-setup/tests/frontier-hook.test.mjs                1 pass  1.7s
++PASS  packages/nana-setup/tests/fsops.test.mjs                        17 pass  0.0s
++PASS  packages/nana-setup/tests/hook-deadlines.test.mjs               7 pass  33.9s
++PASS  packages/nana-setup/tests/hook-producers.test.mjs               12 pass  0.1s
++PASS  packages/nana-setup/tests/hooks-closed-output.test.mjs          5 pass  0.9s
++SKIP  packages/nana-setup/tests/hooks-win32-exec.test.mjs             runs only on the Windows leg (process.platform !== "win32")
++PASS  packages/nana-setup/tests/install-check-builder-env.test.mjs    3 pass  0.8s
++PASS  packages/nana-setup/tests/install-check.test.mjs                121 pass  1.0s
++PASS  packages/nana-setup/tests/install-overlap.test.mjs              4 pass  0.2s
++PASS  packages/nana-setup/tests/install.test.mjs                      103 pass  8.9s
++PASS  packages/nana-setup/tests/linked-claude-folder.test.mjs         10 pass  10.0s
++PASS  packages/nana-setup/tests/memory-end-hook.test.mjs              7 pass  3.6s
++PASS  packages/nana-setup/tests/memory-end-wiring.test.mjs            1 pass  0.3s
++PASS  packages/nana-setup/tests/objective-path-shapes.test.mjs        5 pass, 1 skip  4.7s
++PASS  packages/nana-setup/tests/paths.test.mjs                        5 pass  0.0s
++PASS  packages/nana-setup/tests/pi-install-pin.test.mjs               10 pass  0.1s
++PASS  packages/nana-setup/tests/pi-launch-limits.test.mjs             24 pass, 2 skip  66.5s
++PASS  packages/nana-setup/tests/pi-registration.test.mjs              72 pass, 3 skip  5.1s
++PASS  packages/nana-setup/tests/project-dismiss.test.mjs              14 pass  0.6s
++PASS  packages/nana-setup/tests/project-key.test.mjs                  13 pass, 1 skip  0.0s
++PASS  packages/nana-setup/tests/project-odd-seeds.test.mjs            8 pass  3.9s
++PASS  packages/nana-setup/tests/project-stale.test.mjs                11 pass  5.0s
++PASS  packages/nana-setup/tests/project-working-region.test.mjs       28 pass  0.2s
++PASS  packages/nana-setup/tests/project.test.mjs                      124 pass  37.0s
++PASS  packages/nana-setup/tests/readme-rehearsal.test.mjs             8 pass  0.1s
++PASS  packages/nana-setup/tests/realpath-fallback.test.mjs            3 pass  3.6s
++PASS  packages/nana-setup/tests/relative-agent-dir.test.mjs           31 pass  2.0s
++PASS  packages/nana-setup/tests/restore.test.mjs                      17 pass  1.8s
++PASS  packages/nana-setup/tests/retired-artifacts.test.mjs            51 pass  8.8s
++PASS  packages/nana-setup/tests/roster-notice-hook.test.mjs           4 pass  0.6s
++PASS  packages/nana-setup/tests/rulings-install.test.mjs              12 pass  3.7s
++PASS  packages/nana-setup/tests/seat-pull-off.test.mjs                8 pass  1.2s
++PASS  packages/nana-setup/tests/seat-rule.test.mjs                    21 pass  0.0s
++PASS  packages/nana-setup/tests/settings-lock.test.mjs                6 pass, 2 skip  3.7s
++PASS  packages/nana-setup/tests/settings-merge.test.mjs               216 pass  4.6s
++PASS  packages/nana-setup/tests/shared-link-state.test.mjs            7 pass  0.0s
++PASS  packages/nana-setup/tests/shared-memory-budget.test.mjs         7 pass  0.4s
++PASS  packages/nana-setup/tests/shared-memory-hook.test.mjs           43 pass  0.7s
++PASS  packages/nana-setup/tests/shared-memory-input.test.mjs          3 pass  0.1s
++PASS  packages/nana-setup/tests/skills-and-standards.test.mjs         88 pass  7.0s
++PASS  packages/nana-setup/tests/stale-copies-slow.test.mjs            2 pass  36.0s
++PASS  packages/nana-setup/tests/stale-copies.test.mjs                 14 pass  6.0s
++PASS  packages/nana-setup/tests/state-manifest.test.mjs               21 pass  0.9s
++PASS  packages/nana-setup/tests/trust.test.mjs                        13 pass  1.2s
++PASS  packages/nana-setup/tests/uninstall.test.mjs                    31 pass  2.2s
++FAIL  packages/nana-setup/tests/verifier-pipe.test.mjs                12 pass, 2 fail  1.8s  — exit 1
++      | FAIL both READMEs declare the literal-text later-call gap and the sandbox boundary 
++      | FAIL both READMEs declare which pipelines the verifier-pipe guard asks on 
++PASS  packages/nana-setup/tests/win-shims.test.mjs                    2 pass, 6 skip  0.3s
++PASS  packages/nana-setup/tests/win32-degrade.test.mjs                78 pass  5.7s
++PASS  packages/nana-setup/tests/win32-hook-repair.test.mjs            9 pass  2.1s
++PASS  packages/nana-setup/tests/writing-rule.test.mjs                 4 pass  0.0s
++
++99 files: 95 PASS, 3 FAIL, 1 SKIP, 0 WARN · checks: 3337 pass, 4 fail, 20 skip · 531.5s
++failed: packages/nana-pack/tests/code-map-launch.test.mjs, packages/nana-pack/tests/readme-check.test.mjs, packages/nana-setup/tests/verifier-pipe.test.mjs
+diff --git a/docs/reviews/setup-retire-2026-11-07/finish-broad-green.log b/docs/reviews/setup-retire-2026-11-07/finish-broad-green.log
+new file mode 100644
+index 00000000..aa6b8081
+--- /dev/null
++++ b/docs/reviews/setup-retire-2026-11-07/finish-broad-green.log
+@@ -0,0 +1,105 @@
++
++> nana-pi@0.5.0 test
++> node scripts/test.mjs packages/nana-setup/tests adoption-producer adoption-reader agent-dir-config code-map-launch component-audit config-handlers-malformed config-normalize config-trust display-surfaces handoff-writer-role requirements-deliverables requirements-trace requirements-tree setup-retire templates-render windows-skip-lines writing-injection readme-check pipe-guard gate
++
++PASS  packages/nana-pack/tests/adoption-producer.test.mjs             59 pass  0.3s
++PASS  packages/nana-pack/tests/adoption-reader.test.mjs               56 pass  2.1s
++PASS  packages/nana-pack/tests/agent-dir-config.test.mjs              100 pass  0.2s
++PASS  packages/nana-pack/tests/code-map-launch.test.mjs               12 pass  1.7s
++PASS  packages/nana-pack/tests/component-audit.test.mjs               11 pass  49.6s
++PASS  packages/nana-pack/tests/config-gate-fallback.test.mjs          42 pass  0.9s
++PASS  packages/nana-pack/tests/config-handlers-malformed.test.mjs     91 pass  0.3s
++PASS  packages/nana-pack/tests/config-normalize.test.mjs              18 pass  0.5s
++PASS  packages/nana-pack/tests/config-project-gate-fallback.test.mjs  28 pass  8.2s
++PASS  packages/nana-pack/tests/config-trust.test.mjs                  25 pass  0.6s
++PASS  packages/nana-pack/tests/credential-gate.test.mjs               4 pass  3.6s
++PASS  packages/nana-pack/tests/display-surfaces.test.mjs              151 pass  0.2s
++PASS  packages/nana-pack/tests/gate-config-robustness.test.mjs        4 pass  0.1s
++PASS  packages/nana-pack/tests/gate-corpus.test.mjs                   227 pass  7.3s
++PASS  packages/nana-pack/tests/gate-policy-paths.test.mjs             93 pass  0.7s
++PASS  packages/nana-pack/tests/gate-rm-inside.test.mjs                11 pass  1.5s
++PASS  packages/nana-pack/tests/gate-rm-outside.test.mjs               14 pass, 3 skip  0.3s
++PASS  packages/nana-pack/tests/gate-self-protection.test.mjs          101 pass  0.2s
++PASS  packages/nana-pack/tests/gate-status.test.mjs                   23 pass  0.2s
++PASS  packages/nana-pack/tests/gate-survives-mutation.test.mjs        38 pass  0.3s
++PASS  packages/nana-pack/tests/handoff-writer-role.test.mjs           1 pass  1.2s
++PASS  packages/nana-pack/tests/pipe-guard-pwsh-oracle.test.mjs        38 pass, 2 skip  0.0s
++PASS  packages/nana-pack/tests/pipe-guard.test.mjs                    230 pass  0.2s
++PASS  packages/nana-pack/tests/readme-check.test.mjs                  11 pass  0.3s
++PASS  packages/nana-pack/tests/requirements-deliverables.test.mjs     21 pass  0.6s
++PASS  packages/nana-pack/tests/requirements-trace.test.mjs            61 pass  4.7s
++PASS  packages/nana-pack/tests/requirements-tree.test.mjs             98 pass  2.6s
++PASS  packages/nana-pack/tests/setup-retire.test.mjs                  5 pass  33.2s
++PASS  packages/nana-pack/tests/templates-render.test.mjs              173 pass  67.8s
++PASS  packages/nana-pack/tests/windows-skip-lines.test.mjs            7 pass  0.0s
++PASS  packages/nana-pack/tests/writing-injection.test.mjs             30 pass  1.3s
++PASS  packages/nana-setup/tests/agent-dir-consumers.test.mjs          13 pass  0.7s
++PASS  packages/nana-setup/tests/checkout-converge.test.mjs            6 pass  2.8s
++PASS  packages/nana-setup/tests/checkout-spelling.test.mjs            6 pass  5.2s
++PASS  packages/nana-setup/tests/claude-config-dir.test.mjs            7 pass  2.0s
++PASS  packages/nana-setup/tests/copy-record.test.mjs                  8 pass  1.9s
++PASS  packages/nana-setup/tests/desk-service.test.mjs                 46 pass  8.7s
++PASS  packages/nana-setup/tests/doctor-detail.test.mjs                52 pass  9.1s
++PASS  packages/nana-setup/tests/doctor-fix-line.test.mjs              15 pass  3.8s
++PASS  packages/nana-setup/tests/doctor-knowledge.test.mjs             5 pass  0.7s
++PASS  packages/nana-setup/tests/doctor-memory-links.test.mjs          12 pass  1.6s
++PASS  packages/nana-setup/tests/doctor-package-source.test.mjs        10 pass  1.6s
++PASS  packages/nana-setup/tests/doctor-pi-dependencies.test.mjs       3 pass  1.5s
++PASS  packages/nana-setup/tests/doctor-quiet.test.mjs                 7 pass  1.3s
++PASS  packages/nana-setup/tests/doctor-release.test.mjs               2 pass  0.9s
++PASS  packages/nana-setup/tests/doctor-runtime.test.mjs               21 pass  2.8s
++PASS  packages/nana-setup/tests/doctor-trust.test.mjs                 1 pass  0.4s
++PASS  packages/nana-setup/tests/entry-guidance.test.mjs               17 pass  0.3s
++PASS  packages/nana-setup/tests/fresh-machine.test.mjs                9 pass  0.1s
++PASS  packages/nana-setup/tests/frontier-hook.test.mjs                1 pass  1.7s
++PASS  packages/nana-setup/tests/fsops.test.mjs                        17 pass  0.0s
++PASS  packages/nana-setup/tests/hook-deadlines.test.mjs               7 pass  33.9s
++PASS  packages/nana-setup/tests/hook-producers.test.mjs               12 pass  0.1s
++PASS  packages/nana-setup/tests/hooks-closed-output.test.mjs          5 pass  0.9s
++SKIP  packages/nana-setup/tests/hooks-win32-exec.test.mjs             runs only on the Windows leg (process.platform !== "win32")
++PASS  packages/nana-setup/tests/install-check-builder-env.test.mjs    3 pass  0.8s
++PASS  packages/nana-setup/tests/install-check.test.mjs                121 pass  1.0s
++PASS  packages/nana-setup/tests/install-overlap.test.mjs              4 pass  0.2s
++PASS  packages/nana-setup/tests/install.test.mjs                      103 pass  8.1s
++PASS  packages/nana-setup/tests/linked-claude-folder.test.mjs         10 pass  9.2s
++PASS  packages/nana-setup/tests/memory-end-hook.test.mjs              7 pass  3.6s
++PASS  packages/nana-setup/tests/memory-end-wiring.test.mjs            1 pass  0.3s
++PASS  packages/nana-setup/tests/objective-path-shapes.test.mjs        5 pass, 1 skip  4.5s
++PASS  packages/nana-setup/tests/paths.test.mjs                        5 pass  0.0s
++PASS  packages/nana-setup/tests/pi-install-pin.test.mjs               10 pass  0.0s
++PASS  packages/nana-setup/tests/pi-launch-limits.test.mjs             24 pass, 2 skip  66.2s
++PASS  packages/nana-setup/tests/pi-registration.test.mjs              72 pass, 3 skip  4.2s
++PASS  packages/nana-setup/tests/project-dismiss.test.mjs              14 pass  0.5s
++PASS  packages/nana-setup/tests/project-key.test.mjs                  13 pass, 1 skip  0.0s
++PASS  packages/nana-setup/tests/project-odd-seeds.test.mjs            8 pass  3.5s
++PASS  packages/nana-setup/tests/project-stale.test.mjs                11 pass  4.6s
++PASS  packages/nana-setup/tests/project-working-region.test.mjs       28 pass  0.2s
++PASS  packages/nana-setup/tests/project.test.mjs                      124 pass  29.3s
++PASS  packages/nana-setup/tests/readme-rehearsal.test.mjs             8 pass  0.0s
++PASS  packages/nana-setup/tests/realpath-fallback.test.mjs            3 pass  3.3s
++PASS  packages/nana-setup/tests/relative-agent-dir.test.mjs           31 pass  1.9s
++PASS  packages/nana-setup/tests/restore.test.mjs                      17 pass  1.5s
++PASS  packages/nana-setup/tests/retired-artifacts.test.mjs            51 pass  8.0s
++PASS  packages/nana-setup/tests/roster-notice-hook.test.mjs           4 pass  0.6s
++PASS  packages/nana-setup/tests/rulings-install.test.mjs              12 pass  3.3s
++PASS  packages/nana-setup/tests/seat-pull-off.test.mjs                8 pass  1.1s
++PASS  packages/nana-setup/tests/seat-rule.test.mjs                    21 pass  0.0s
++PASS  packages/nana-setup/tests/settings-lock.test.mjs                6 pass, 2 skip  3.3s
++PASS  packages/nana-setup/tests/settings-merge.test.mjs               216 pass  4.2s
++PASS  packages/nana-setup/tests/shared-link-state.test.mjs            7 pass  0.0s
++PASS  packages/nana-setup/tests/shared-memory-budget.test.mjs         7 pass  0.4s
++PASS  packages/nana-setup/tests/shared-memory-hook.test.mjs           43 pass  0.7s
++PASS  packages/nana-setup/tests/shared-memory-input.test.mjs          3 pass  0.1s
++PASS  packages/nana-setup/tests/skills-and-standards.test.mjs         88 pass  6.7s
++PASS  packages/nana-setup/tests/stale-copies-slow.test.mjs            2 pass  36.6s
++PASS  packages/nana-setup/tests/stale-copies.test.mjs                 14 pass  6.3s
++PASS  packages/nana-setup/tests/state-manifest.test.mjs 

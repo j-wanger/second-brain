@@ -1,0 +1,25 @@
+80e2669d1e9dbc1bcfe0726a25f19c29b611c40a
+Fri Oct 16 00:44:03 2026 -0400
+regroup: fix target-outcome counting and a real ledger's blank-line table gap
+
+R-1175's "exactly one outcome per target" counting used .some() for refuted/asked, so a
+target resolved twice BY THE SAME outcome (refuted twice, or asked by two different
+questions) undercounted to 1 and passed; found by the seat acceptance's own R-003/R-005
+double-refute-and-double-ask case. Now every matching refuted or about entry counts on its
+own.
+
+aml-desk's real (pre-lift) ledger has a blank line between two row runs under one heading
+with no repeated table header, so readRequirementRows (table-scoped) never returns R-542 to
+R-544 — the lift itself still sees them via requirementRowId's raw line scan and assigns
+them a home, but the regroup checker was calling them "not a row in this ledger" (R-1175)
+and losing their Evidence cell, status and text (R-1176, R-1178, R-1179 rendering).
+ledgerRowsFor() now adds a requirementRowId-based fallback entry for every row the
+proposal's tree names that readRequirementRows missed, read straight off its raw line.
+
+Verified against the seat's full acceptance.mjs: both named mismatches gone; only the two
+HANDOFF/session cases the seat itself completes remain (133 build cases, 2 miss -> 0 miss).
+docs/code-map.md regenerated for the new requirements-trace.mjs import edge.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_017csAddct6odxmmjefavpCV
+

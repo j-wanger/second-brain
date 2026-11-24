@@ -1,0 +1,51 @@
+42e7432484b9dc40b055f318ba472f6fea2cb7c8
+Mon Oct 5 03:12:28 2026 -0400
+astra r2 BLOCK fixes: uncertainty-aware lock remedies, doc alignment, quiesce-first runbook
+
+Unreadable lock folders (MUST, R-856/R-857): the astra r1 fix got the
+CLASSIFICATION right (fresh/future unreadable -> store locked; stale
+unreadable -> lock path obstructed, unchanged by this round) but reused the
+readable-case remedy text, which overstated what inspection established. The
+held-unreadable remedy ended with the /trust steps regardless of what the
+folder turned out to hold; the stale-unreadable remedy flatly claimed "pi's
+own trust check and /trust both fail", which astra's own lookup disproved
+for a genuinely empty stale folder (pi's rmdir needs no read permission, so
+it reclaims it and reads the record straight through). No new
+TrustStoreProblem value: a WriteProblem/TrustRecord `unreadable` boolean
+rides beside `detail` into two new trustRemedy() branches that admit the
+uncertainty instead. New T17 fixtures assert the REMEDY TEXT: a fresh
+unreadable non-empty folder (still held, pi ELOCKED); a stale unreadable
+empty folder with an affirmative record (our label is conservative -- pi's
+own get() actually succeeds and reads the record, asserted directly); a
+stale unreadable non-empty folder (pi's own rmdir agrees it's obstructed,
+ENOTEMPTY); the existing held-empty cases and the astra r1 acquired-lock
+regression updated to the new text. Two mutations, each disabling one new
+branch, turn 19 and 8 checks red respectively. Hook-vs-pi byte parity holds
+over the whole file (1,214 checks); the readable cases are untouched and
+their exact-text oracle (REMEDY_REPAIR, independently threaded through the
+same `unreadable` flag) continues to enforce byte-identical output for them.
+
+Pack README (SHOULD): the lock paragraph wrongly implied a stale unreadable
+folder could count as "usable" with an exception for non-emptiness --
+nana's own check classifies EVERY stale unreadable folder as obstructed; it
+has no way to determine that exception (only pi's own rmdir can, and this
+check can't see its outcome). Rewritten to separate nana's conservative
+classification from pi's own possible, unconfirmed reclamation. Checked
+CLAUDE.md's T2c paragraph: the specific clause named (a fresh or
+future-dated empty folder makes pi's lookup throw) is still true regardless
+of readability, so left unchanged.
+
+Runbook (MUST): replaced the "Machine steps" section with astra's
+quiesce-first order. The unsafe transition window begins at the FIRST
+merge, not between the manifest edit and the restart -- a child spawned any
+time after nana-pi updates but before a restart can combine the desk's
+retained old manifest, its retained old spawnChild(), and the freshly
+updated nana-stage, which no longer recognizes an adapter-shaped result at
+all (astra: passes through as null, unprocessed). New order: stop the desk
+and confirm no desk pi children remain, THEN merge and update both
+checkouts, replace edge.json, start the desk, verify live, remove the
+vendor tree last. One line per step says why.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_017csAddct6odxmmjefavpCV
+

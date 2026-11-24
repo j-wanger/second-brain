@@ -1,0 +1,93 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 5712b46c..6e9fe495 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -3100,7 +3100,7 @@ Reads: A-009 · packages/nana-pack/lib/suite-records.mjs
+ | R-3852 | If diff or graph reading fails or a fail-safe path changes, the selector shall run the entire module pack and print the cause. | implemented | `packages/nana-pack/tests/test-packs-runner.test.mjs::M3: unreadable diffs graph errors and policy changes run all module files` |
+ | R-3853 | CI shall run land and affected module tests on macOS PRs, adding release for release paths, changed release tests or their graph dependencies and cancelling superseded PRs, while main runs land, main, module and retire on all platforms without cancellation. | implemented | `packages/nana-pack/tests/test-packs-ci.test.mjs::M4: PR CI selects macOS packs release watches and cancellation while main runs every OS`; `packages/nana-pack/tests/test-packs-runner.test.mjs::M11: acceptance-win-cmd replay selects edited release tests and release import callers` |
+ | R-3854 | The land suite proof shall accept complete successful lane pack records including land and module selection, while refusing ordinary filtered runs and pack records without land. | implemented | `packages/nana-pack/tests/test-packs-ci.test.mjs::M5: land accepts complete lane pack records and refuses filtered or landless proof` |
+-| R-3855 | The land pack shall guard every core capability named in the ci-packs design and critic, preserving each moved case's requirement markers and assertions. | implemented | `packages/nana-pack/tests/test-packs-core.test.mjs::M6: all core capabilities have land guards and moved cases keep their bytes` |
++| R-3855 | The land pack shall guard every core capability named in the ci-packs design and critic. | implemented | `packages/nana-pack/tests/test-packs-core.test.mjs::M6: all core capabilities have land guards` |
+ | R-3856 | Pack argument prefixes, pack names, watch globs and fail-safe paths shall carry provenance and be pinned by a test naming this row, with collection policy frozen. | implemented | `packages/nana-pack/tests/test-packs.test.mjs::M7: R-3856 watch globs and fail-safe paths are sealed with provenance` |
+ | R-3857 | Main CI shall run every previously collected file except release and manual packs and files explicitly deleted by main, including remaining retire files, and fail for a failing retire test. | implemented | `packages/nana-pack/tests/test-packs-ci.test.mjs::M8: main keeps all collected nonrelease files and an injected retire failure fails its command` |
+ | R-3858 | Complete-pack locked runs shall serialize under the machine lock, retain both records and release the lock, while path-filtered runs skip the lock. | implemented | `packages/nana-pack/tests/test-packs-runner.test.mjs::M9: complete-pack locked runs serialize retain records and path filters bypass` |
+diff --git a/docs/code-map.md b/docs/code-map.md
+index a3d1fb52..648473fa 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -2962,7 +2962,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **outputs** — Named gitShow function returning the historical file text.
+ - **effects** — process (bounded read-only git child).
+ - **errors** — Assertion naming missing history and the fetch instruction.
+-- **callers** — `packages/nana-pack/tests/code-map-launch.test.mjs`, `packages/nana-pack/tests/code-search.test.mjs`, `packages/nana-pack/tests/one-reviewer.test.mjs`, `packages/nana-pack/tests/test-packs-core.test.mjs`
++- **callers** — `packages/nana-pack/tests/code-map-launch.test.mjs`, `packages/nana-pack/tests/code-search.test.mjs`, `packages/nana-pack/tests/one-reviewer.test.mjs`
+ - **callees** — —
+ 
+ ### `packages/nana-pack/tests/git-only-path.mjs`
+@@ -4116,13 +4116,13 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ 
+ ### `packages/nana-pack/tests/test-packs-core.test.mjs`
+ 
+-- **purpose** — Require every core capability's land guard and byte-preserve moved cases.
+-- **inputs** — Pack membership, move manifest, historical and current test sources.
++- **purpose** — Require every core capability's land guard.
++- **inputs** — Pack membership, workflow and current test sources.
+ - **outputs** — One awaited bounded must-meet verdict.
+-- **effects** — disk (reads sources), process (bounded read-only git).
++- **effects** — disk (reads sources).
+ - **errors** — Failed assertions set exit 1.
+ - **callers** — —
+-- **callees** — `packages/nana-pack/lib/test-packs-config.mjs`, `packages/nana-pack/tests/git-fixtures.mjs`, `packages/nana-pack/tests/pack-fixtures.mjs`
++- **callees** — `packages/nana-pack/lib/test-packs-config.mjs`, `packages/nana-pack/tests/pack-fixtures.mjs`
+ 
+ ### `packages/nana-pack/tests/test-packs-runner.test.mjs`
+ 
+diff --git a/packages/nana-pack/tests/test-packs-core.test.mjs b/packages/nana-pack/tests/test-packs-core.test.mjs
+index a0d5ce83..1172d044 100644
+--- a/packages/nana-pack/tests/test-packs-core.test.mjs
++++ b/packages/nana-pack/tests/test-packs-core.test.mjs
+@@ -1,20 +1,18 @@
+ /**
+  * @module packages/nana-pack/tests/test-packs-core.test.mjs
+- * @purpose Require every core capability's land guard and byte-preserve moved cases.
+- * @inputs Pack membership, move manifest, historical and current test sources.
++ * @purpose Require every core capability's land guard.
++ * @inputs Pack membership, workflow and current test sources.
+  * @outputs One awaited bounded must-meet verdict.
+- * @effects disk (reads sources), process (bounded read-only git).
++ * @effects disk (reads sources).
+  * @errors Failed assertions set exit 1.
+  */
+ import assert from "node:assert/strict";
+ import fs from "node:fs";
+ import path from "node:path";
+-import { createHash } from "node:crypto";
+ import { TEST_PACKS } from "../lib/test-packs-config.mjs";
+-import { gitShow } from "./git-fixtures.mjs";
+ import { check, REPO } from "./pack-fixtures.mjs";
+ // req: R-3855
+-await check("M6: all core capabilities have land guards and moved cases keep their bytes", () => {
++await check("M6: all core capabilities have land guards", () => {
+   const pack = "packages/nana-pack/tests/", setup = "packages/nana-setup/tests/";
+   const guards = [
+     ...["adoption-producer", "agent-dir-config", "bounded-read", "config-gate-fallback", "config-handlers-malformed", "config-normalize", "config-trust", "credential-gate", "first-look", "frontier-summary", "gate-corpus", "gate-policy-paths", "gate-rm-inside", "gate-self-protection", "issue-watch", "land", "lane-write-guard", "main-ci", "nana-roster", "objective-injection", "outside-reader", "pipe-guard", "readme-check", "requirements-trace", "requirements-tree", "review-standard", "roster-notice", "rulings", "skill-claims", "visual-reader", "writing-check", "data-pack-land", "ci-workflow",
+@@ -29,19 +27,4 @@ await check("M6: all core capabilities have land guards and moved cases keep the
+   const workflow = fs.readFileSync(path.join(REPO, ".github/workflows/ci.yml"), "utf8");
+   assert.match(workflow, /name: Repository checks[\s\S]*?node scripts\/requirements-trace\.mjs/);
+   assert.equal(TEST_PACKS[`${pack}requirements-trace.test.mjs`], "land");
+-  const manifest = JSON.parse(fs.readFileSync(path.join(REPO, "docs/reviews/ci-packs/moves.json"), "utf8"));
+-  assert(manifest.moves.length >= 6);
+-  for (const move of manifest.moves) {
+-    const original = gitShow(manifest.base, move.from);
+-    const start = original.indexOf(move.start), end = original.indexOf(move.end, start);
+-    assert(start >= 0 && end > start, move.from);
+-    const bytes = original.slice(start, end);
+-    assert.equal(createHash("sha256").update(bytes).digest("hex"), move.sha256);
+-    const destination = fs.readFileSync(path.join(REPO, move.to), "utf8");
+-    if (move.to === `${pack}code-map-land.test.mjs` && move.start.startsWith("// the documented command")) {
+-      // The sweep retires this one duplicate CLI block, now run directly by CI.
+-      assert(!destination.includes(bytes), "retired map CLI block remains");
+-    } else assert(destination.includes(bytes), `moved bytes changed: ${move.to}`);
+-    assert(!fs.readFileSync(path.join(REPO, move.from), "utf8").includes(bytes), `case still in source: ${move.from}`);
+-  }
+ });

@@ -1,0 +1,22 @@
+175413c110d443de678cedbbecee3adea6190d0a
+Thu Nov 12 18:28:03 2026 -0500
+fix: limit release fail-safe promotion to execution risks
+
+Narrow R-3853 before code: promote release files for execution-path changes
+or unreadable diff/graph inputs, keeping setup-tail's fail-safe hold.
+Declare frozen execution paths with provenance and validate their inclusion
+in FAIL_SAFE_PATHS. Check every changed path even when a selection policy
+path is encountered first; preserve module fail-safe behavior.
+
+Keep M4's individual release selection proof, extend M4b for execution
+paths and unreadable inputs, and add M4c for selection-only fail-safe holds.
+Update the pack README contract.
+
+packProblems still returns a problem array; callers scripts/test-packs.mjs
+and tests/test-packs.test.mjs need no signature adaptation. selectPackFiles
+callers retain the existing result/exception contract.
+
+Validation: runner 6 checks, CI 6 checks, membership, requirements trace/tree,
+README and code map pass. Temp replay retains execution-path gains only;
+temp hold-removal mutation fails M4 as expected.
+

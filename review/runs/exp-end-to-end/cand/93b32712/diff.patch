@@ -1,0 +1,621 @@
+diff --git a/HANDOFF.md b/HANDOFF.md
+index 8d46af53..5328a360 100644
+--- a/HANDOFF.md
++++ b/HANDOFF.md
+@@ -156,6 +156,7 @@
+ - 2026-10-20: on Windows, review-ledger run now refuses a mistyped .cmd or .bat reviewer path before anything starts. Before, it started cmd.exe, which found no file there. The run then ended with no verdict and an empty output file. Now the cannot-start line names the full path the launcher looked for. That line goes to standard error and the output file, and no round is used. The launcher reads a relative path from the reviewed tree, where the reviewer runs. A path that names a file still starts through cmd.exe as written. CI reads 0 failing on macOS, Linux and Windows. The install check passes on macOS and Windows. On macOS the launch test file passes 7 checks and skips 2. All 8 of the seat's wrong versions of the code turn a check red on macOS. The new Windows-only check passed on CI's Windows leg. An independent check found no blocking problem. It found one stale carried line, which the seat rewrote — `docs/sessions/2026-10.md`.
+ - 2026-10-20: the Claude Code seat's shared-memory hook now keeps its session-start output under Claude Code's hook output cap. Claude Code caps a hook's plain output at 10,000 characters. Past the cap, the model gets a file path and a preview of up to 2,000 characters instead. Before, the hook printed the whole shared index with no limit. On a copy of the owner's live index, main printed 12,752 characters. Now the hook prints at most 9,000 characters. It keeps every entry's title and link whole. It cuts the longest descriptions first, all to one common length. A mark ends each cut. It leaves out trailing entries only when the titles alone overflow. Its last line then names how many entries it shortened and left out, and where the full index is. On that copy, the lane printed all 62 entries in 8,942 characters. An index that fits prints exactly as before. CI reads 0 failing on macOS, Linux and Windows, and the install check passes on macOS and Windows. Of the seat's 23 wrong-code pairs, 20 turned a check red on the first build. The second build pinned the limit on three more paths, and then all 23 did. An independent check held over eleven probes on the first build. It found one known bug, now carried with the plan's known limits — `docs/sessions/2026-10.md`.
+ - 2026-10-20: install and doctor now use the Claude folder that Claude Code's config-folder variable names. Before, install always wrote into the Claude folder under home. Claude Code and nana's shared-memory hook read the variable's folder instead. So on a machine that set the variable, nana's rules, hooks and settings sat where Claude Code did not look. The session start showed no shared memory index. Doctor still marked the rule and memory rows ✓ from the home copy. Now install writes nana's settings, rules, skills, hooks and memory index into the variable's folder. It creates no Claude folder under home. Doctor checks the variable's folder too. An empty value counts as unset. A relative value makes install stop before it writes anything. Doctor's last line then names the variable as the reason. The Claude folder and home options still win over the variable. Install's opening lines now name where the Claude folder came from, unless it is the default. The test runner now removes the variable before each test file. Otherwise a seat that set it would make test installs write into its real Claude folder. CI reads 0 failing on macOS, Linux and Windows, and the install check passes on macOS and Windows. Of the seat's 19 wrong versions of the third build's code, 18 turn a check red on macOS. The seat declared the one survivor equivalent. An independent check held over eleven probes on the first build. HANDOFF now carries its three known bugs and the plan's known limits — `docs/sessions/2026-10.md`.
++- 2026-10-20: the knowledge build now replaces a damaged index with one rebuilt from the sources. Both seats' prompt hooks start that build in the background each hour. Before, most damage stopped every build with a stack trace. An overwritten page in the search data passed the build, so pulls kept failing. Now every build checks the index's pages first. It rebuilds a damaged index and names the damage in one line. The status command names the damage and the repair, and exits 0. A build never deletes a write-locked index or one under another build's lock. While the sources file does not parse, the build keeps a damaged index unchanged and says so. The first build also stopped a healthy index's age from refreshing in that state. An independent check found that, and the second build fixed it. CI reads 0 failing on macOS, Linux and Windows, Windows included for the kept damaged index. The install check passes on macOS and Windows. Of the seat's 28 wrong-code pairs, 27 turn a check red. The survivor needs an old log file beside a damaged index. An independent check of the second build held over 14 probes. It found three known bugs, now carried with the plan's known limits — `docs/sessions/2026-10.md`.
+ 
+ ## Carried residuals (live; one line each)
+ 
+@@ -898,11 +899,11 @@
+ - Linked Claude folder (linked-claude-folder-remedy, final review): the new order also drops absent-file rows under a linked agents folder and a linked Claude hooks folder. Main printed 22 and 7 such rows. The behaviour is right. The requirement and the README name only a linked Claude folder, and no check pins the agents folder case.
+ - Knowledge sources file (knowledge-sources-unparseable, plan and independent check): a sources file that parses with the wrong shape still purges every row, as on main. Examples are a top-level null, roots that are not a list and a misspelt key. An empty root list purges too, by design.
+ - Knowledge sources file (knowledge-sources-unparseable, plan): while the file stays broken, the build scans no root. New and changed files are not indexed. Deleted files keep their rows until the owner repairs the file.
+-- Knowledge sources file (knowledge-sources-unparseable, plan): doctor's knowledge row and project setup's refresh summary do not show the unparseable or unreadable mark. Project setup shows only the totals line.
++- Knowledge sources file (knowledge-sources-unparseable, plan; knowledge-index-recover, independent check): doctor's knowledge row and project setup's refresh summary do not show the unparseable or unreadable mark. Project setup reads only the build's totals line. A build that keeps a damaged index under a broken sources file prints no totals line. Project setup then reports that index as unchanged and rebuilt, which is untrue. Main reported it as skipped, with a failed rebuild.
+ - Knowledge sources file (knowledge-sources-unparseable, plan): the hooks' background build discards its output. So the owner sees the mark only from a build run by hand or from the status command.
+ - Knowledge sources file (knowledge-sources-unparseable, plan): the status command marks an unreadable sources file, but no check pins it. The independent check saw it work on macOS.
+ - Knowledge sources file (knowledge-sources-unparseable, plan): UTF-16 with no mark, two marks or an odd byte count reads as unparseable, under the shared JSON reader's rule. The build keeps the rows, and its line gives the hand repair.
+-- Knowledge sources file (knowledge-sources-unparseable, wrong-code pairs): a build with a broken sources file still refreshes the index age. So the hook does not start a build on every prompt. No check pins that. The independent check saw it hold once on macOS.
++- Knowledge index age (knowledge-sources-unparseable, wrong-code pairs; knowledge-index-recover, independent check): a build with a broken sources file still refreshes a healthy index's age. A check now pins that. A damaged index keeps its old age there, by design. So every pull past the hour starts a background build, which stops after the page check.
+ - Odd seed entries (project-odd-seeds plan): project setup still exits 0 when it leaves a seed alone, while the project check exits 1. An older check pins that exit 0.
+ - Odd seed entries (project-odd-seeds plan): project setup prints no row for the project's own CLAUDE.md beside a regular AGENTS.md. Only the project check names it, as a fix by hand.
+ - Odd seed entries (project-odd-seeds plan): project setup still follows a live link on a seed's folder path. So it writes a missing seed into the folder that link points to.
+@@ -933,6 +934,29 @@
+ - Claude config folder (claude-config-dir plan): doctor shows no warning row for a relative value of Claude Code's config-folder variable. Only its last line names the value, and only when another row is ✗.
+ - Claude config folder (claude-config-dir plan): in pi, the gate's guard on Claude settings and hooks still matches only a folder named .claude. A Claude folder with another name gets no such guard.
+ - Claude config folder (claude-config-dir plan): the writing-trial extractor still looks in a folder named .claude by default.
++- Knowledge index recovery (knowledge-index-recover plan): the page check reads page structure only. A changed byte inside one record, such as body text or a search entry, passes it. Such damage can still fail some pulls until a rebuild by hand.
++- Knowledge index recovery (knowledge-index-recover plan): a damaged index younger than one hour keeps pulls quiet until it passes that age. The hooks start a build by the index's age only.
++- Knowledge index recovery (knowledge-index-recover plan): every build now pays for the page check. It took about 85 ms on a 50 MB index, measured. On the README's 273 MB index it would take about half a second (inferred).
++- Knowledge index recovery (knowledge-index-recover plan): on Windows, a reader holding the index blocks its delete. That reader can be a pull or a virus scan. The build then fails, with a stack trace when run by hand and silently in the background. The next build tries again.
++- Knowledge index recovery (knowledge-index-recover plan): a write-locked index still fails a build run by hand with node:sqlite's stack trace, as before.
++- Knowledge index recovery (knowledge-index-recover plan): the build counts a general SQLite error as damage. So a bug in our own SQL would replace a good index with a partial one before the same error shows.
++- Knowledge index recovery (knowledge-index-recover plan): the status command does not report an index whose tables have another shape.
++- Knowledge index recovery (knowledge-index-recover plan): the query command still prints query failed over a damaged index and names no repair.
++- Knowledge index recovery (knowledge-index-recover plan): doctor's knowledge row misses an overwritten page, and it names no repair for a damaged index. It waits for the doctor lanes.
++- Knowledge index recovery (knowledge-index-recover plan): no check pins the wording a recovered build gives a missing or unreadable root.
++- Knowledge index recovery (knowledge-index-recover plan re-check): while the sources file has a problem, a damaged index stays damaged. Pulls keep logging an open or query failure until the owner repairs the file.
++- Knowledge index recovery (knowledge-index-recover plan re-check): with a broken sources file, an index whose tables have another shape is kept too. No check pins that case. The plan said the schema step could add tables to it. The second build skips that step there (read from the code, not probed).
++- Knowledge index recovery (knowledge-index-recover plan re-check): an unreadable sources file takes the same keep path as one that does not parse. A check pins only the unparseable case.
++- Knowledge index recovery (knowledge-index-recover plan re-check): under a broken sources file, an error from our own SQL prints a false damaged, not rebuilt line. The build then keeps the index.
++- Knowledge index recovery (knowledge-index-recover plan re-check): no check pins the keep line's wording beyond the words damaged and not rebuilt.
++- Knowledge index recovery (knowledge-index-recover plan adversary): with a readable sources file, a recovery drops the rows of missing or unreadable roots. A rebuild by hand does the same. Those rows survive only over a healthy index.
++- Knowledge index recovery (knowledge-index-recover plan adversary): no check covers a delete that fails during the recovery's rebuild.
++- Knowledge index recovery (knowledge-index-recover plan adversary): the hook code's comment still gives 0.1 s as a no-op build's cost. The README now says that figure predates the page check.
++- Knowledge index recovery (knowledge-index-recover, independent check): with a broken sources file, a 0-byte index file is now reported as damaged and kept. Main created an empty index there. Its age never refreshes, so each pull past the hour starts a build. The input is rare.
++- Knowledge index recovery (knowledge-index-recover, independent check): with a broken sources file, the status command names a rebuild as the repair for a damaged index. That rebuild does nothing until the owner repairs the sources file. Only the sources line above it hints at that.
++- Knowledge index recovery (knowledge-index-recover, wrong-code pairs): no check builds over an old write-ahead log beside a damaged index under a broken sources file. Without the read-only check, the build would write that log into the index. The seat's wrong version for it survived.
++- Knowledge index recovery (knowledge-index-recover, wrong-code pairs): the keep path leaves two side files beside an index in write-ahead log mode. One is an empty log, and one a 32 KB shared-memory file. The next read-write open removes them.
++- Knowledge index recovery (knowledge-index-recover, wrong-code pairs): no seat pair covers the two Windows-only handle closes. On macOS each wrong version stays green. Only CI's Windows leg can catch them.
+ 
+ ## Where things stand
+ 
+@@ -954,7 +978,6 @@
+    - The Windows fixes cover project files on Windows (the AGENTS.md refresh, TypeScript line endings), the Windows install shape, test portability (it hides about 70 checks) and the maintainer tools.
+    - Jake's machine is the proof for Windows. A UTM VM here would run ARM64, so it is a rehearsal only.
+    - The three small fixes have landed: the G-005 carve-out, rm inside the working directory and the study stop. The confirmed audit issues are now open questions. Then the seat regenerates the product report and republishes its page. Open questions 14 and 16–23 are the seat's own calls.
+-8. **Knowledge-index recovery builds after knowledge-sources-unparseable.** Both lanes edit the same two knowledge build functions. Its plan sits beside the lane worktrees, outside the repo.
+ 
+ ## Open for Jake (each ask: blocking, optional or parked, and since when)
+ 
+diff --git a/docs/reviews/knowledge-index-recover-2026-10-20/ci-windows-870b4eee.log b/docs/reviews/knowledge-index-recover-2026-10-20/ci-windows-870b4eee.log
+new file mode 100644
+index 00000000..12fb175c
+--- /dev/null
++++ b/docs/reviews/knowledge-index-recover-2026-10-20/ci-windows-870b4eee.log
+@@ -0,0 +1,8249 @@
++﻿2026-10-20T22:38:23.1547625Z Current runner version: '2.338.0'
++2026-10-20T22:38:23.1576103Z ##[group]Runner Image Provisioner
++2026-10-20T22:38:23.1576878Z Hosted Compute Agent
++2026-10-20T22:38:23.1577397Z Version: 20261002.596
++2026-10-20T22:38:23.1578040Z Commit: c3d12f3313a95f25162a1503be624f3b0617f8c0
++2026-10-20T22:38:23.1578735Z Build Date: 2026-10-02T22:28:27Z
++2026-10-20T22:38:23.1579369Z Worker ID: {305b9467-c8f1-4bda-9ae8-68b25c05755c}
++2026-10-20T22:38:23.1580031Z Region: eastus
++2026-10-20T22:38:23.1580541Z Cloud: Azure
++2026-10-20T22:38:23.1581052Z ##[endgroup]
++2026-10-20T22:38:23.1582460Z ##[group]Operating System
++2026-10-20T22:38:23.1583142Z Microsoft Windows Server 2025
++2026-10-20T22:38:23.1583717Z 10.0.26100
++2026-10-20T22:38:23.1584210Z Datacenter
++2026-10-20T22:38:23.1584701Z ##[endgroup]
++2026-10-20T22:38:23.1585214Z ##[group]Runner Image
++2026-10-20T22:38:23.1585768Z Image: windows-2025-vs2026
++2026-10-20T22:38:23.1586369Z Version: 20261007.264.1
++2026-10-20T22:38:23.1587909Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261007.264/images/windows/Windows2025-VS2026-Readme.md
++2026-10-20T22:38:23.1589626Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261007.264
++2026-10-20T22:38:23.1590537Z ##[endgroup]
++2026-10-20T22:38:23.1591605Z ##[group]GITHUB_TOKEN Permissions
++2026-10-20T22:38:23.1594193Z Contents: read
++2026-10-20T22:38:23.1594826Z Metadata: read
++2026-10-20T22:38:23.1595324Z ##[endgroup]
++2026-10-20T22:38:23.1597532Z Secret source: Actions
++2026-10-20T22:38:23.1598385Z Cache mode: write
++2026-10-20T22:38:23.1599086Z Prepare workflow directory
++2026-10-20T22:38:23.2014712Z Prepare all required actions
++2026-10-20T22:38:23.2063204Z Getting action download info
++2026-10-20T22:38:23.3698744Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
++2026-10-20T22:38:23.5183068Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
++2026-10-20T22:38:23.6882032Z Download action repository 'astral-sh/setup-uv@v5' (SHA:d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86)
++2026-10-20T22:38:23.9388429Z Download action repository 'pnpm/action-setup@v4' (SHA:b906affcce14559ad1aafd4ab0e942779e9f58b1)
++2026-10-20T22:38:24.2460172Z Complete job name: suite (windows-latest)
++2026-10-20T22:38:24.4026870Z ##[group]Run actions/checkout@v4
++2026-10-20T22:38:24.4028109Z with:
++2026-10-20T22:38:24.4028593Z   fetch-depth: 0
++2026-10-20T22:38:24.4029127Z   repository: j-wanger/nana-pi
++2026-10-20T22:38:24.4033997Z   token: ***
++2026-10-20T22:38:24.4034483Z   ssh-strict: true
++2026-10-20T22:38:24.4034978Z   ssh-user: git
++2026-10-20T22:38:24.4035431Z   persist-credentials: true
++2026-10-20T22:38:24.4035895Z   clean: true
++2026-10-20T22:38:24.4036309Z   sparse-checkout-cone-mode: true
++2026-10-20T22:38:24.4036816Z   fetch-tags: false
++2026-10-20T22:38:24.4037224Z   show-progress: true
++2026-10-20T22:38:24.4037637Z   lfs: false
++2026-10-20T22:38:24.4038079Z   submodules: false
++2026-10-20T22:38:24.4038529Z   set-safe-directory: true
++2026-10-20T22:38:24.4039000Z   allow-unsafe-pr-checkout: false
++2026-10-20T22:38:24.4039696Z env:
++2026-10-20T22:38:24.4040074Z   PI_VERSION: 1.0.2
++2026-10-20T22:38:24.4040494Z   PI_BEFORE: 2026-10-04T06:57:57Z
++2026-10-20T22:38:24.4041021Z   NANA_TEST_REQUIRE_COPIER: 1
++2026-10-20T22:38:24.4041475Z ##[endgroup]
++2026-10-20T22:38:24.5493027Z Syncing repository: j-wanger/nana-pi
++2026-10-20T22:38:24.5495449Z ##[group]Getting Git version info
++2026-10-20T22:38:24.5496821Z Working directory is 'D:\a\nana-pi\nana-pi'
++2026-10-20T22:38:24.6485811Z [command]"C:\Program Files\Git\bin\git.exe" version
++2026-10-20T22:38:25.0098221Z git version 2.56.0.windows.2
++2026-10-20T22:38:25.0152075Z ##[endgroup]
++2026-10-20T22:38:25.0174721Z Temporarily overriding HOME='D:\a\_temp\5fa9237c-226d-4133-914b-7cbb26a4492e' before making global git config changes
++2026-10-20T22:38:25.0176157Z Adding repository directory to the temporary git global config as a safe directory
++2026-10-20T22:38:25.0189790Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\nana-pi\nana-pi
++2026-10-20T22:38:25.0908940Z Deleting the contents of 'D:\a\nana-pi\nana-pi'
++2026-10-20T22:38:25.0915034Z ##[group]Initializing the repository
++2026-10-20T22:38:25.0924095Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\nana-pi\nana-pi
++2026-10-20T22:38:25.1981895Z Initialized empty Git repository in D:/a/nana-pi/nana-pi/.git/
++2026-10-20T22:38:25.2038254Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/j-wanger/nana-pi
++2026-10-20T22:38:25.2786427Z ##[endgroup]
++2026-10-20T22:38:25.2787323Z ##[group]Disabling automatic garbage collection
++2026-10-20T22:38:25.2795537Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
++2026-10-20T22:38:25.3179429Z ##[endgroup]
++2026-10-20T22:38:25.3180336Z ##[group]Setting up auth
++2026-10-20T22:38:25.3192013Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
++2026-10-20T22:38:25.3585224Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
++2026-10-20T22:38:26.8241071Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
++2026-10-20T22:38:26.8635546Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
++2026-10-20T22:38:27.4700191Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
++2026-10-20T22:38:27.5093475Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
++2026-10-20T22:38:28.0794669Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
++2026-10-20T22:38:28.1189171Z ##[endgroup]
++2026-10-20T22:38:28.1189725Z ##[group]Fetching the repository
++2026-10-20T22:38:28.1205664Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/* +167fa37d5b8fb1f7d48b11153419a249f2895606:refs/remotes/pull/150/merge
++2026-10-20T22:38:31.9655081Z From https://github.com/j-wanger/nana-pi
++2026-10-20T22:38:31.9656529Z  * [new branch]        feat/claude-config-dir                   -> origin/feat/claude-config-dir
++2026-10-20T22:38:31.9663304Z  * [new branch]        feat/gate-stop-names-config              -> origin/feat/gate-stop-names-config
++2026-10-20T22:38:31.9664434Z  * [new branch]        feat/knowledge-index-recover             -> origin/feat/knowledge-index-recover
++2026-10-20T22:38:31.9665608Z  * [new branch]        feat/knowledge-sources-unparseable       -> origin/feat/knowledge-sources-unparseable
++2026-10-20T22:38:31.9667011Z  * [new branch]        feat/lifecycle-compaction-reason         -> origin/feat/lifecycle-compaction-reason
++2026-10-20T22:38:31.9668055Z  * [new branch]        feat/project-odd-seeds                   -> origin/feat/project-odd-seeds
++2026-10-20T22:38:31.9669040Z  * [new branch]        feat/review-launch-win-paths             -> origin/feat/review-launch-win-paths
++2026-10-20T22:38:31.9670025Z  * [new branch]        feat/rm-outside-asks                     -> origin/feat/rm-outside-asks
++2026-10-20T22:38:31.9671153Z  * [new branch]        feat/shared-memory-index-cap             -> origin/feat/shared-memory-index-cap
++2026-10-20T22:38:31.9672627Z  * [new branch]        feat/verifier-pipe-commit-match          -> origin/feat/verifier-pipe-commit-match
++2026-10-20T22:38:31.9673903Z  * [new branch]        feat/win-hook-variant-loop               -> origin/feat/win-hook-variant-loop
++2026-10-20T22:38:31.9676349Z  * [new branch]        main                                     -> origin/main
++2026-10-20T22:38:31.9677182Z  * [new branch]        seatmut2/post-edit-win-pin               -> origin/seatmut2/post-edit-win-pin
++2026-10-20T22:38:31.9678049Z  * [new tag]           v0.3.0                                   -> v0.3.0
++2026-10-20T22:38:31.9678703Z  * [new tag]           v0.4.0                                   -> v0.4.0
++2026-10-20T22:38:31.9679355Z  * [new tag]           v0.5.0                                   -> v0.5.0
++2026-10-20T22:38:31.9679948Z  * [new tag]           v0.6.0                                   -> v0.6.0
++2026-10-20T22:38:31.9680546Z  * [new tag]           v0.6.1                                   -> v0.6.1
++2026-10-20T22:38:31.9681125Z  * [new tag]           v0.6.10                                  -> v0.6.10
++2026-10-20T22:38:31.9681751Z  * [new tag]           v0.6.11                                  -> v0.6.11
++2026-10-20T22:38:31.9682344Z  * [new tag]           v0.6.12                                  -> v0.6.12
++2026-10-20T22:38:31.9682936Z  * [new tag]           v0.6.13                                  -> v0.6.13
++2026-10-20T22:38:31.9683535Z  * [new tag]           v0.6.14                                  -> v0.6.14
++2026-10-20T22:38:31.9684137Z  * [new tag]           v0.6.15                                  -> v0.6.15
++2026-10-20T22:38:31.9684756Z  * [new tag]           v0.6.16                                  -> v0.6.16
++2026-10-20T22:38:31.9685325Z  * [new tag]           v0.6.17                                  -> v0.6.17
++2026-10-20T22:38:31.9685902Z  * [new tag]           v0.6.18                                  -> v0.6.18
++2026-10-20T22:38:31.9686505Z  * [new tag]           v0.6.19                                  -> v0.6.19
++2026-10-20T22:38:31.9687115Z  * [new tag]           v0.6.2                                   -> v0.6.2
++2026-10-20T22:38:31.9687699Z  * [new tag]           v0.6.20                                  -> v0.6.20
++2026-10-20T22:38:31.9688311Z  * [new tag]           v0.6.21                                  -> v0.6.21
++2026-10-20T22:38:31.9688910Z  * [new tag]           v0.6.22                                  -> v0.6.22
++2026-10-20T22:38:31.9689513Z  * [new tag]           v0.6.23                                  -> v0.6.23
++2026-10-20T22:38:31.9691141Z  * [new tag]           v0.6.24                                  -> v0.6.24
++2026-10-20T22:38:31.9692290Z  * [new tag]           v0.6.3                                   -> v0.6.3
++2026-10-20T22:38:31.9693113Z  * [new tag]           v0.6.4                                   -> v0.6.4
++2026-10-20T22:38:31.9693693Z  * [new tag]           v0.6.5                                   -> v0.6.5
++2026-10-20T22:38:31.9694252Z  * [new tag]           v0.6.6                                   -> v0.6.6
++2026-10-20T22:38:31.9695107Z  * [new tag]           v0.6.7                                   -> v0.6.7
++2026-10-20T22:38:31.9695708Z  * [new tag]           v0.6.8                                   -> v0.6.8
++2026-10-20T22:38:31.9696352Z  * [new tag]           v0.6.9                                   -> v0.6.9
++2026-10-20T22:38:31.9697012Z  * [new ref]           167fa37d5b8fb1f7d48b11153419a249f2895606 -> pull/150/merge
++2026-10-20T22:38:31.9715543Z ##[endgroup]
++2026-10-20T22:38:31.9715968Z ##[group]Determining the checkout info
++2026-10-20T22:38:31.9717029Z ##[endgroup]
++2026-10-20T22:38:31.9726615Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
++2026-10-20T22:38:32.0246860Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
++2026-10-20T22:38:32.0632460Z ##[group]Checking out the ref
++2026-10-20T22:38:32.0641205Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force refs/remotes/pull/150/merge
++2026-10-20T22:38:33.1255705Z Updating files:  77% (2673/3450)
++2026-10-20T22:38:33.1433650Z Updating files:  78% (2691/3450)
++2026-10-20T22:38:33.1627090Z Updating files:  79% (2726/3450)
++2026-10-20T22:38:33.1787109Z Updating files:  80% (2760/3450)
++2026-10-20T22:38:33.2091718Z Updating files:  81% (2795/3450)
++2026-10-20T22:38:33.2223718Z Updating files:  82% (2829/3450)
++2026-10-20T22:38:33.2426346Z Updating files:  83% (2864/3450)
++2026-10-20T22:38:33.2630900Z Updating files:  84% (2898/3450)
++2026-10-20T22:38:33.2741604Z Updating files:  85% (2933/3450)
++2026-10-20T22:38:33.2888457Z Updating files:  86% (2967/3450)
++2026-10-20T22:38:33.2996294Z Updating files:  87% (3002/3450)
++2026-10-20T22:38:33.3089375Z Updating files:  88% (3036/3450)
++2026-10-20T22:38:33.3195231Z Updating files:  89% (3071/3450)
++2026-10-20T22:38:33.3313115Z Updating files:  90% (3105/3450)
++2026-10-20T22:38:33.5074224Z Updating files:  91% (3140/3450)
++2026-10-20T22:38:33.5191277Z Updating files:  92% (3174/3450)
++2026-10-20T22:38:33.5285813Z Updating files:  93% (3209/3450)
++2026-10-20T22:38:33.5393633Z Updating files:  94% (3243/3450)
++2026-10-20T22:38:33.5502549Z Updating files:  95% (3278/3450)
++2026-10-20T22:38:33.5616044Z Updating files:  96% (3312/3450)
++2026-10-20T22:38:33.5799596Z Updating files:  97% (3347/3450)
++2026-10-20T22:38:33.5908640Z Updating files:  98% (3381/3450)
++2026-10-20T22:38:33.6001342Z Updating files:  99% (3416/3450)
++2026-10-20T22:38:33.6001798Z Updating files: 100% (3450/3450)
++2026-10-20T22:38:33.6002059Z Updating files: 100% (3450/3450), done.
++2026-10-20T22:38:33.6137305Z Note: switching to 'refs/remotes/pull/150/merge'.
++2026-10-20T22:38:33.6137790Z 
++2026-10-20T22:38:33.6138061Z You are in 'detached HEAD' state. You can look around, make experimental
++2026-10-20T22:38:33.6138544Z changes and commit them, and you can discard any commits you make in this
++2026-10-20T22:38:33.6140438Z state without impacting any branches by switching back to a branch.
++2026-10-20T22:38:33.6140806Z 
++2026-10-20T22:38:33.6141006Z If you want to create a new branch to retain commits you create, you may
++2026-10-20T22:38:33.6141495Z do so (now or later) by using -c with the switch command. Example:
++2026-10-20T22:38:33.6141808Z 
++2026-10-20T22:38:33.6142014Z   git switch -c <new-branch-name>
++2026-10-20T22:38:33.6142339Z 
++2026-10-20T22:38:33.6142501Z Or undo this operation with:
++2026-10-20T22:38:33.6142669Z 
++2026-10-20T22:38:33.6142742Z   git switch -
++2026-10-20T22:38:33.6142855Z 
++2026-10-20T22:38:33.6143315Z Turn off this advice by setting config variable advice.detachedHead to false
++2026-10-20T22:38:33.6143639Z 
++2026-10-20T22:38:33.6143985Z HEAD is now at 167fa37d Merge 870b4eeee252728b17bc479dd0688d935d3d44d1 into 7aadbc990eb45d5869d08cf7f936784ba494f8c4
++2026-10-20T22:38:33.6322186Z ##[endgroup]
++2026-10-20T22:38:33.6846841Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
++2026-10-20T22:38:33.7203580Z 167fa37d5b8fb1f7d48b11153419a249f2895606
++2026-10-20T22:38:33.7686817Z ##[group]Run actions/setup-node@v4
++2026-10-20T22:38:33.7687135Z with:
++2026-10-20T22:38:33.7687317Z   node-version: 22
++2026-10-20T22:38:33.7687505Z   always-auth: false
++2026-10-20T22:38:33.7687706Z   check-latest: false
++2026-10-20T22:38:33.7690212Z   token: ***
++2026-10-20T22:38:33.7690386Z env:
++2026-10-20T22:38:33.7690557Z   PI_VERSION: 1.0.2
++2026-10-20T22:38:33.7690752Z   PI_BEFORE: 2026-10-04T06:57:57Z
++2026-10-20T22:38:33.7690990Z   NANA_TEST_REQUIRE_COPIER: 1
++2026-10-20T22:38:33.7691202Z ##[endgroup]
++2026-10-20T22:38:33.9598946Z Found in cache @ C:\hostedtoolcache\windows\node\22.23.3\x64
++2026-10-20T22:38:33.9606046Z (node:864) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
++2026-10-20T22:38:33.9606756Z (Use `node --trace-deprecation ...` to show where the warning was created)
++2026-10-20T22:38:33.9609712Z ##[group]Environment details
++2026-10-20T22:38:44.8137629Z node: v22.23.3
++2026-10-20T22:38:44.8138365Z npm: 10.9.9
++2026-10-20T22:38:44.8138634Z yarn: 1.22.22
++2026-10-20T22:38:44.8139700Z ##[endgroup]
++2026-10-20T22:38:44.8537527Z ##[group]Run astral-sh/setup-uv@v5
++2026-10-20T22:38:44.8537854Z with:
++2026-10-20T22:38:44.8540432Z   github-token: ***
++2026-10-20T22:38:44.8540635Z   enable-cache: auto
++2026-10-20T22:38:44.8541144Z   cache-dependency-glob: **/uv.lock
++**/requirements*.txt
++
++2026-10-20T22:38:44.8541451Z   prune-cache: true
++2026-10-20T22:38:44.8541653Z   ignore-nothing-to-cache: false
++2026-10-20T22:38:44.8541894Z   ignore-empty-workdir: false
++2026-10-20T22:38:44.8542106Z env:
++2026-10-20T22:38:44.8542262Z   PI_VERSION: 1.0.2
++2026-10-20T22:38:44.8542640Z   PI_BEFORE: 2026-10-04T06:57:57Z
++2026-10-20T22:38:44.8542895Z   NANA_TEST_REQUIRE_COPIER: 1
++2026-10-20T22:38:44.8543101Z ##[endgroup]
++2026-10-20T22:38:45.0677646Z (node:3940) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
++2026-10-20T22:38:45.0678477Z (Use `node --trace-deprecation ...` to show where the warning was created)
++2026-10-20T22:38:45.2492138Z Downloading uv from "https://github.com/astral-sh/uv/releases/download/0.13.4/uv-x86_64-pc-windows-msvc.zip" ...
++2026-10-20T22:38:45.6679510Z [command]"C:\Program Files\PowerShell\7\pwsh.exe" -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Unrestricted -Command "$ErrorActionPreference = 'Stop' ; try { Add-Type -AssemblyName System.IO.Compression.ZipFile } catch { } ; try { [System.IO.Compression.ZipFile]::ExtractToDirectory('D:\a\_temp\73762947-e7c4-42e3-a92b-c7c79003cf53.zip', 'D:\a\_temp\4d9b7a7b-5753-4e17-8f4f-1b47a87fa2ba', $true) } catch { if (($_.Exception.GetType().FullName -eq 'System.Management.Automation.MethodException') -or ($_.Exception.GetType().FullName -eq 'System.Management.Automation.RuntimeException') ){ Expand-Archive -LiteralPath 'D:\a\_temp\73762947-e7c4-42e3-a92b-c7c79003cf53.zip' -DestinationPath 'D:\a\_temp\4d9b7a7b-5753-4e17-8f4f-1b47a87fa2ba' -Force } else { throw $_ } } ;"
++2026-10-20T22:38:46.2736501Z Set UV_TOOL_BIN_DIR to D:\a\_temp\uv-tool-bin-dir
++2026-10-20T22:38:46.2740802Z Added D:\a\_temp\uv-tool-bin-dir to the path
++2026-10-20T22:38:46.2748605Z Added C:\hostedtoolcache\windows\uv\0.13.4\x86_64 to the path
++2026-10-20T22:38:46.2751870Z Set UV_TOOL_DIR to D:\a\_temp\uv-tool-dir
++2026-10-20T22:38:46.2759387Z Set UV_CACHE_DIR to D:\a\_temp\setup-uv-cache
++2026-10-20T22:38:46.2759996Z Successfully installed uv version 0.13.4
++2026-10-20T22:38:46.2761781Z Searching files using cache dependency glob: **/uv.lock,**/requirements*.txt
++2026-10-20T22:38:46.9165426Z No matches found for glob
++2026-10-20T22:38:46.9186643Z ##[warning]No file matched to [**/uv.lock,**/requirements*.txt]. The cache will never get invalidated. Make sure you have checked out the target repository and configured the cache-dependency-glob input correctly.
++2026-10-20T22:38:48.0934368Z Trying to restore uv cache from GitHub Actions cache with key: setup-uv-1-x86_64-pc-windows-msvc-3.12.10-no-dependency-glob
++2026-10-20T22:38:48.3042564Z Cache hit for: setup-uv-1-x86_64-pc-windows-msvc-3.12.10-no-dependency-glob
++2026-10-20T22:38:48.3162260Z (node:3940) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
++2026-10-20T22:38:48.4551888Z Received 2917366 of 2917366 (100.0%), 28.7 MBs/sec
++2026-10-20T22:38:48.4552697Z Cache Size: ~3 MB (2917366 B)
++2026-10-20T22:38:48.4635377Z [command]"C:\Program Files\Git\usr\bin\tar.exe" -xf D:/a/_temp/43416877-f3ff-493c-87a6-2f484bdc8b66/cache.tzst -P -C D:/a/nana-pi/nana-pi --force-local --use-compress-program "zstd -d"
++2026-10-20T22:38:48.6191903Z Cache restored successfully
++2026-10-20T22:38:48.6204407Z uv cache restored from GitHub Actions cache with key: setup-uv-1-x86_64-pc-windows-msvc-3.12.10-no-dependency-glob
++2026-10-20T22:38:48.6602889Z ##[group]Run pnpm/action-setup@v4
++2026-10-20T22:38:48.6603205Z with:
++2026-10-20T22:38:48.6603398Z   version: 11
++2026-10-20T22:38:48.6603583Z   dest: ~/setup-pnpm
++2026-10-20T22:38:48.6603783Z   run_install: null
++2026-10-20T22:38:48.6603975Z   cache: false
++2026-10-20T22:38:48.6604173Z   cache_dependency_path: pnpm-lock.yaml
++2026-10-20T22:38:48.6604444Z   package_json_file: package.json
++2026-10-20T22:38:48.6605475Z   standalone: false
++2026-10-20T22:38:48.6605661Z env:
++2026-10-20T22:38:48.6605818Z   PI_VERSION: 1.0.2
++2026-10-20T22:38:48.6606009Z   PI_BEFORE: 2026-10-04T06:57:57Z
++2026-10-20T22:38:48.6606251Z   NANA_TEST_REQUIRE_COPIER: 1
++2026-10-20T22:38:48.6606508Z   UV_TOOL_BIN_DIR: D:\a\_temp\uv-tool-bin-dir
++2026-10-20T22:38:48.6606787Z   UV_TOOL_DIR: D:\a\_temp\uv-tool-dir
++2026-10-20T22:38:48.6607040Z   UV_CACHE_DIR: D:\a\_temp\setup-uv-cache
++2026-10-20T22:38:48.6607286Z ##[endgroup]
++2026-10-20T22:38:48.8720788Z ##[group]Running self-installer...
++2026-10-20T22:38:49.3485248Z (node:4216) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
++2026-10-20T22:38:49.3487315Z (Use `node --trace-deprecation ...` to show where the warning was created)
++2026-10-20T22:38:49.5209577Z Progress: resolved 1, reused 0, downloaded 0, added 0
++2026-10-20T22:38:49.5312525Z Packages: +1
++2026-10-20T22:38:49.5313090Z +
++2026-10-20T22:38:58.7753404Z Progress: resolved 1, reused 0, downloaded 1, added 0
++2026-10-20T22:38:59.0626307Z Progress: resolved 1, reused 0, downloaded 1, added 1, done
++2026-10-20T22:38:59.1221079Z 
++2026-10-20T22:38:59.1221701Z dependencies:
++2026-10-20T22:38:59.1222200Z + pnpm 11.28.6 (12.14.0 is available)
++2026-10-20T22:38:59.1222511Z 
++2026-10-20T22:38:59.1330046Z Done in 10s
++2026-10-20T22:38:59.1545755Z ##[endgroup]
++2026-10-20T22:38:59.1546182Z Installation Completed!
++2026-10-20T22:38:59.1851988Z ##[group]Run npm i -g @earendil-works/pi-coding-agent@${PI_VERSION} --before="${PI_BEFORE}"
++2026-10-20T22:38:59.1852989Z [36;1mnpm i -g @earendil-works/pi-coding-agent@${PI_VERSION} --before="${PI_BEFORE}"[0m
++2026-10-20T22:38:59.1876758Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
++2026-10-20T22:38:59.1877153Z env:
++2026-10-20T22:38:59.1877331Z   PI_VERSION: 1.0.2
++2026-10-20T22:38:59.1877544Z   PI_BEFORE: 2026-10-04T06:57:57Z
++2026-10-20T22:38:59.1877799Z   NANA_TEST_REQUIRE_COPIER: 1
++2026-10-20T22:38:59.1878049Z   UV_TOOL_BIN_DIR: D:\a\_temp\uv-tool-bin-dir
++2026-10-20T22:38:59.1878326Z   UV_TOOL_DIR: D:\a\_temp\uv-tool-dir
++2026-10-20T22:38:59.1878584Z   UV_CACHE_DIR: D:\a\_temp\setup-uv-cache
++2026-10-20T22:38:59.1878923Z   PNPM_HOME: C:\Users\runneradmin\setup-pnpm\node_modules\.bin
++2026-10-20T22:38:59.1879250Z ##[endgroup]
++2026-10-20T22:39:28.6236011Z npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
++2026-10-20T22:40:56.0798584Z 
++2026-10-20T22:40:56.0799696Z added 121 packages in 2m
++2026-10-20T22:40:56.0802130Z 
++2026-10-20T22:40:56.0802529Z 9 packages are looking for funding
++2026-10-20T22:40:56.0803054Z   run `npm fund` for details
++2026-10-20T22:40:57.5556468Z ##[group]Run test "$(pi --version)" = "${PI_VERSION}"
++2026-10-20T22:40:57.5556977Z [36;1mtest "$(pi --version)" = "${PI_VERSION}"[0m
++2026-10-20T22:40:57.5584892Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
++2026-10-20T22:40:57.5585418Z env:
++2026-10-20T22:40:57.5585602Z   PI_VERSION: 1.0.2
++2026-10-20T22:40:57.5585820Z   PI_BEFORE: 2026-10-04T06:57:57Z
++2026-10-20T22:40:57.5586079Z   NANA_TEST_REQUIRE_COPIER: 1
++2026-10-20T22:40:57.5586334Z   UV_TOOL_BIN_DIR: D:\a\_temp\uv-tool-bin-dir
++2026-10-20T22:40:57.5586616Z   UV_TOOL_DIR: D:\a\_temp\uv-tool-dir
++2026-10-20T22:40:57.5586882Z   UV_CACHE_DIR: D:\a\_temp\setup-uv-cache
++2026-10-20T22:40:57.5587230Z   PNPM_HOME: C:\Users\runneradmin\setup-pnpm\node_modules\.bin
++2026-10-20T22:40:57.5587562Z ##[endgroup]
++2026-10-20T22:40:58.6782928Z ##[group]Run npm test -- --verbose
++2026-10-20T22:40:58.6783446Z [36;1mnpm test -- --verbose[0m
++2026-10-20T22:40:58.6800807Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
++2026-10-20T22:40:58.6801194Z env:
++2026-10-20T22:40:58.6801375Z   PI_VERSION: 1.0.2
++2026-10-20T22:40:58.6801586Z   PI_BEFORE: 2026-10-04T06:57:57Z
++2026-10-20T22:40:58.6801837Z   NANA_TEST_REQUIRE_COPIER: 1
++2026-10-20T22:40:58.6802264Z   UV_TOOL_BIN_DIR: D:\a\_temp\uv-tool-bin-dir
++2026-10-20T22:40:58.6802552Z   UV_TOOL_DIR: D:\a\_temp\uv-tool-dir
++2026-10-20T22:40:58.6802812Z   UV_CACHE_DIR: D:\a\_temp\setup-uv-cache
++2026-10-20T22:40:58.6803162Z   PNPM_HOME: C:\Users\runneradmin\setup-pnpm\node_modules\.bin
++2026-10-20T22:40:58.6803483Z ##[endgroup]
++2026-10-20T22:40:59.2641168Z 
++2026-10-20T22:40:59.2642073Z > nana-pi@0.5.0 test
++2026-10-20T22:40:59.2643084Z > node scripts/test.mjs --verbose
++2026-10-20T22:40:59.2643427Z 
++2026-10-20T22:41:00.9154359Z PASS repo with .git DIR contributes each convention subdir it has
++2026-10-20T22:41:00.9158457Z PASS a git WORKTREE (.git file) counts as a repo
++2026-10-20T22:41:00.9159159Z PASS a directory WITHOUT .git is not a repo
++2026-10-20T22:41:00.9160388Z PASS a repo without any listed subdir contributes nothing
++2026-10-20T22:41:00.9160958Z PASS an excluded child NAME is skipped even when it is a repo
++2026-10-20T22:41:00.9161400Z PASS a missing parent is skipped silently
++2026-10-20T22:41:00.9161803Z PASS discovered roots are articles, and marked
++2026-10-20T22:41:00.9187347Z PASS explicit + discovered are unioned
++2026-10-20T22:41:00.9190045Z PASS a path in both appears once, keeping the explicit entry
++2026-10-20T22:41:00.9194945Z PASS exclude is handed to the builder
++2026-10-20T22:41:00.9198143Z PASS skipNames extends the built-in set, never replaces it
++2026-10-20T22:41:00.9224305Z PASS no discover block = no discovery
++2026-10-20T22:41:00.9225326Z PASS an existing sources.json is NOT rewritten with a discover block
++2026-10-20T22:41:00.9237449Z PASS a malformed discover block degrades to defaults, never throws
++2026-10-20T22:41:00.9253609Z PASS a freshly seeded sources.json carries the discover block
++2026-10-20T22:41:00.9255282Z PASS seeding does not invent roots outside the literal list + wikis
++2026-10-20T22:41:00.9275696Z PASS a discovered root CONTAINING an explicit root is dropped (explicit wins)
++2026-10-20T22:41:00.9276962Z PASS an unrelated discovered root is untouched by that drop
++2026-10-20T22:41:00.9300481Z PASS a discovered root INSIDE an explicit root is dropped too
++2026-10-20T22:41:00.9327370Z PASS between two discovered roots the ANCESTOR is kept and the descendant dropped
++2026-10-20T22:41:00.9330257Z PASS a shared PREFIX is not containment (…/repoF/doc does not swallow …/repoF/docs)
++2026-10-20T22:41:01.1452352Z PASS a REAL build with an explicit root nested in a discovered one does not throw
++2026-10-20T22:41:01.1452952Z PASS each file is indexed exactly once
++2026-10-20T22:41:01.1482992Z PASS the explicit (nested) root is the one that survives
++2026-10-20T22:41:01.1484781Z PASS the dropped ancestor's other files are NOT indexed (explicit scope wins, as before discovery)
++2026-10-20T22:41:01.2126835Z PASS a discovered root is indexed
++2026-10-20T22:41:01.2142033Z PASS its article is searchable
++2026-10-20T22:41:01.2144915Z PASS a default-excluded dir under a discovered root is not walked (reviews/)
++2026-10-20T22:41:01.2146886Z PASS a CONFIGURED exclude name is skipped the same way (drafts/)
++2026-10-20T22:41:01.3693558Z PASS status exits 0
++2026-10-20T22:41:01.3694407Z PASS status marks discovered roots
++2026-10-20T22:41:01.5803221Z PASS query CLI still returns monthly session archives
++2026-10-20T22:41:01.5860549Z PASS hook filters archives before top-three ranking and prints only the non-archive article
++2026-10-20T22:41:01.5878096Z PASS README, date outside sessions, and non-monthly session notes are retained
++2026-10-20T22:41:01.6065917Z PASS backslash-separated monthly archive path is excluded
++2026-10-20T22:41:01.6221614Z PASS fresh seed discovers both roots without explicit nested roots
++2026-10-20T22:41:01.6856081Z PASS fresh-seeded discovered files are searchable and indexed once
++2026-10-20T22:41:01.7210088Z PASS  packages/nana-knowledge/tests/discovery.test.mjs                37 pass  1.3s
++2026-10-20T22:41:01.9138947Z PASS registers exactly one before_agent_start handler
++2026-10-20T22:41:02.0734081Z PASS 1: a real prompt returns a message
++2026-10-20T22:41:02.0735211Z PASS 1: customType is nana-knowledge
++2026-10-20T22:41:02.0735636Z PASS 1: display is true (the owner sees what the agent sees)
++2026-10-20T22:41:02.0736061Z PASS 1: content is the untrusted-pointers block
++2026-10-20T22:41:02.0736404Z PASS 1: no systemPrompt mutation
++2026-10-20T22:41:02.0739565Z PASS 2: pull.log carries the pi session id
++2026-10-20T22:41:02.0741172Z PASS 2: pull.log carries source "pi"
++2026-10-20T22:41:02.0745420Z PASS 2: pull.log carries the cwd the extension was given
++2026-10-20T22:41:02.2368910Z PASS 3: same prompt, same session → undefined
++2026-10-20T22:41:02.3947250Z PASS 4: a different session id pulls again
++2026-10-20T22:41:02.3949911Z PASS 4: and it is logged under THAT session id
++2026-10-20T22:41:04.8733886Z NOTE real-handler cases ms: missing 72, control 102, non-zero 97, silent 96, whitespace 98, late 2004
++2026-10-20T22:41:04.8735440Z PASS R-234: a pi pull child that exits non-zero, prints nothing, outlives the deadline or is missing injects nothing
++2026-10-20T22:41:04.8738632Z PASS R-895: a pi pull child that exits non-zero, prints nothing, outlives the deadline or is missing throws nothing out of the handler
++2026-10-20T22:41:05.0802699Z PASS 5: a hung child yields null
++2026-10-20T22:41:05.0803679Z PASS 5: and the deadline actually fires (206 ms)
++2026-10-20T22:41:05.2830505Z PASS 5b: a child whose callback never fires still yields null
++2026-10-20T22:41:05.2831753Z PASS 5b: ...near the deadline, on the handler's OWN timer (203 ms)
++2026-10-20T22:41:05.2833004Z PASS 5b: the kill is attempted after resolving, with SIGKILL
++2026-10-20T22:41:05.3420875Z PASS 6: a missing bin does not throw
++2026-10-20T22:41:05.3421280Z PASS 6: a missing bin yields null
++2026-10-20T22:41:05.3421683Z PASS 7: a sessionManager without getSessionId does not throw
++2026-10-20T22:41:05.3422071Z PASS 7: ...and injects nothing
++2026-10-20T22:41:05.4961016Z PASS 8: tokens past the cap do not drive the query
++2026-10-20T22:41:05.5663595Z PASS 8: the child receives exactly PROMPT_MAX_CHARS (8192)
++2026-10-20T22:41:05.8311443Z PASS 9: a real pull happened in the probe (PULLED NONE)
++2026-10-20T22:41:05.8312298Z PASS 9: ...and node:sqlite never loaded in the extension's process
++2026-10-20T22:41:05.9342978Z PASS 9: control — the index path DOES load node:sqlite (Internal Binding sqlite|NativeModule sqlite)
++2026-10-20T22:41:05.9343587Z PASS 10: undefined prompt does not throw
++2026-10-20T22:41:05.9343957Z PASS 10: undefined prompt injects nothing
++2026-10-20T22:41:05.9344292Z PASS 10: a number prompt does not throw
++2026-10-20T22:41:05.9344678Z PASS 10: a number prompt injects nothing
++2026-10-20T22:41:05.9345009Z PASS 10: an object prompt does not throw
++2026-10-20T22:41:05.9345351Z PASS 10: an object prompt injects nothing
++2026-10-20T22:41:06.0060691Z PASS 11: an empty prompt is PASSED to the child
++2026-10-20T22:41:06.1691037Z PASS 11: an empty prompt does not throw
++2026-10-20T22:41:06.1691737Z PASS 11: ...and injects nothing (the producer skips it)
++2026-10-20T22:41:06.5478664Z NOTE pi stale pull: injected 163 ms, rebuilt 154 ms after
++2026-10-20T22:41:06.5480451Z PASS R-1712: pi on an index older than one hour injects only that index's pull block while a background build rebuilds the index
++2026-10-20T22:41:06.5675753Z PASS  packages/nana-knowledge/tests/extension.test.mjs                38 pass  4.8s
++2026-10-20T22:41:06.7726633Z PASS fail-open: not json prints nothing
++2026-10-20T22:41:06.7733047Z PASS fail-open: empty stdin prints nothing
++2026-10-20T22:41:06.7739648Z PASS fail-open: json null prints nothing
++2026-10-20T22:41:06.7741835Z PASS fail-open: json array prints nothing
++2026-10-20T22:41:06.7746745Z PASS fail-open: json string prints nothing
++2026-10-20T22:41:06.7747637Z PASS fail-open: missing prompt prints nothing
++2026-10-20T22:41:06.7748695Z PASS fail-open: prompt is a number prints nothing
++2026-10-20T22:41:06.7750532Z PASS fail-open: prompt is an object prints nothing
++2026-10-20T22:41:06.7757754Z PASS not-a-string skip leaves pull.log byte-identical
++2026-10-20T22:41:06.7761990Z PASS hook skips short prompts
++2026-10-20T22:41:06.7765239Z PASS too-short skip leaves pull.log byte-identical
++2026-10-20T22:41:06.7766019Z PASS hook skips slash commands
++2026-10-20T22:41:06.7768597Z PASS slash-command skip leaves pull.log byte-identical
++2026-10-20T22:41:06.7769565Z PASS hook skips a system-reminder prompt
++2026-10-20T22:41:06.7789871Z PASS system-reminder skip leaves pull.log byte-identical
++2026-10-20T22:41:06.7790571Z PASS hook skips a SYSTEM NOTIFICATION prompt
++2026-10-20T22:41:06.7791576Z PASS SYSTEM NOTIFICATION skip leaves pull.log byte-identical
++2026-10-20T22:41:06.7792779Z PASS hook skips a task-notification prompt
++2026-10-20T22:41:06.7793910Z PASS task-notification skip leaves pull.log byte-identical
++2026-10-20T22:41:06.7794745Z PASS only the first 8 KB of a prompt is tokenized
++2026-10-20T22:41:06.7795589Z PASS too-few-tokens skip leaves pull.log byte-identical
++2026-10-20T22:41:06.7796397Z PASS each skip reason leaves pull.log byte-identical
++2026-10-20T22:41:06.7797192Z PASS reviewer role skips output and pull-log writes
++2026-10-20T22:41:06.7798756Z PASS worker role skips output and pull-log writes
++2026-10-20T22:41:06.7878821Z PASS worker role control with same input is not role-skipped
++2026-10-20T22:41:06.7914955Z PASS real prompt pulls pointers
++2026-10-20T22:41:06.7919388Z PASS ok appends one correctly shaped row with printed hits
++2026-10-20T22:41:06.7920335Z PASS block header frames the text as untrusted DATA, not instructions
++2026-10-20T22:41:06.7921480Z PASS block lines are title — path — snippet
++2026-10-20T22:41:06.7922117Z PASS block is under the char cap
++2026-10-20T22:41:06.7922592Z PASS at most 3 pointers
++2026-10-20T22:41:06.7923095Z PASS snippets are bounded at 160 chars
++2026-10-20T22:41:06.7923672Z PASS shown file records what was printed
++2026-10-20T22:41:06.7948794Z PASS same prompt in same session prints nothing
++2026-10-20T22:41:06.7949582Z PASS all-shown repeat leaves pull.log byte-identical
++2026-10-20T22:41:06.7985382Z PASS a DIFFERENT session still gets the pointers
++2026-10-20T22:41:06.7988621Z PASS dedup is per session, not global
++2026-10-20T22:41:06.8093496Z PASS a new topic in the same session still pulls
++2026-10-20T22:41:06.8101472Z PASS over budget before retrieval prints nothing
++2026-10-20T22:41:06.8104233Z PASS pre-retrieval budget appends one row with empty hits
++2026-10-20T22:41:06.8127459Z PASS post-query budget fixture has retrievable hits
++2026-10-20T22:41:06.8158245Z PASS post-retrieval budget with hits prints nothing and logs empty hits
++2026-10-20T22:41:06.8283849Z PASS a real pull is well inside the 1500 ms budget (12 ms)
++2026-10-20T22:41:06.8286794Z PASS renderBlock truncates to the cap
++2026-10-20T22:41:06.8287419Z PASS renderBlock drops whole lines, never half a line
++2026-10-20T22:41:06.8291058Z PASS stale index spawns a build
++2026-10-20T22:41:06.8293811Z PASS fresh index spawns nothing
++2026-10-20T22:41:06.8296816Z PASS an index older than 1 h is stale (a doc written this morning is pullable now)
++2026-10-20T22:41:06.8368527Z PASS R-1710: a pull on an index older than one hour prints its pointers and returns before the index is rebuilt
++2026-10-20T22:41:06.8382380Z PASS no index: prints nothing
++2026-10-20T22:41:06.8384826Z PASS no-index appends one correctly shaped outcome row
++2026-10-20T22:41:06.8385735Z PASS no index: spawns a background build
++2026-10-20T22:41:06.8387047Z PASS no index: does NOT build synchronously
++2026-10-20T22:41:06.8396801Z PASS bad-json is logged exactly once with its outcome
++2026-10-20T22:41:06.8404820Z PASS bad-input appends one correctly shaped outcome row
++2026-10-20T22:41:06.8407598Z PASS eligible invocation results each append exactly one JSONL line
++2026-10-20T22:41:06.8409680Z PASS every pull log row has numeric elapsed ms
++2026-10-20T22:41:06.8410760Z PASS log carries ts/cwd/session/source/tokens/hits/reason
++2026-10-20T22:41:06.8411536Z PASS log tokens exclude stopwords
++2026-10-20T22:41:06.9026809Z PASS no-hits appends exactly one line with empty hits
++2026-10-20T22:41:06.9070136Z PASS corrupt index logs db-open-failed or query-failed, never no-hits
++2026-10-20T22:41:07.0617588Z PASS CLI hook stays fail-open on a corrupt index
++2026-10-20T22:41:07.2008669Z PASS CLI query exits 1 on a corrupt index
++2026-10-20T22:41:07.3480580Z PASS CLI hook prints a block for a fresh session
++2026-10-20T22:41:07.4879584Z PASS CLI hook prints nothing on garbage stdin
++2026-10-20T22:41:07.4880081Z PASS CLI hook exits 0 on garbage stdin (no throw above)
++2026-10-20T22:41:07.6373459Z PASS CLI hook emits no stderr warning noise
++2026-10-20T22:41:07.6373937Z PASS R-228: seal: STDIN_MAX_BYTES is 256 KB
++2026-10-20T22:41:07.9277699Z NOTE stdin cap: at-cap 262144 bytes -> 334 chars, over-cap 262145 bytes -> 0 chars, reason bad-json
++2026-10-20T22:41:07.9279412Z PASS R-228: the hook command reads a payload of exactly STDIN_MAX_BYTES and cuts one byte more, printing nothing
++2026-10-20T22:41:09.5672710Z PASS hung stdin: the hook exits at all (1639 ms)
++2026-10-20T22:41:09.5673510Z PASS hung stdin: exit code 0
++2026-10-20T22:41:09.5673886Z PASS hung stdin: prints nothing
++2026-10-20T22:41:09.5674310Z PASS hung stdin: the async deadline fires (1639 ms)
++2026-10-20T22:41:09.7098631Z PASS malformed stdin: exit code 0
++2026-10-20T22:41:09.7099126Z PASS malformed stdin: prints nothing
++2026-10-20T22:41:10.0939694Z NOTE stale pull: exit 161 ms, output closed 161 ms, rebuilt before close false, rebuilt 172 ms after close
++2026-10-20T22:41:10.0942122Z PASS R-1711: the hook command on an index older than one hour prints only the pull block and a build outside its process group rebuilds the index
++2026-10-20T22:41:10.0961973Z PASS three sequential lock attempts in one process: exactly one wins
++2026-10-20T22:41:10.0962958Z PASS the lock file records the owning pid
++2026-10-20T22:41:10.0968696Z PASS release leaves a lock owned by ANOTHER pid alone
++2026-10-20T22:41:10.0989907Z PASS a lock older than the TTL is reclaimed
++2026-10-20T22:41:10.0990879Z PASS the reclaimed lock is ours
++2026-10-20T22:41:10.0993166Z PASS reclaim leaves no .reclaim litter behind
++2026-10-20T22:41:10.0997951Z PASS release removes OUR lock
++2026-10-20T22:41:10.1007993Z PASS a lock older than the TTL whose owner is ALIVE is NOT reclaimed
++2026-10-20T22:41:10.1009020Z PASS ...and the alive owner's lock is left in place
++2026-10-20T22:41:10.1032566Z PASS a pid-less lock older than the TTL is reclaimed
++2026-10-20T22:41:10.1566552Z PASS a lock with a dead pid is reclaimed even when its mtime is fresh
++2026-10-20T22:41:10.1582348Z PASS a second reclaimer loses while the reclaim lock is held
++2026-10-20T22:41:10.1583422Z PASS ...and it does NOT remove the stale lock it lost the race for
++2026-10-20T22:41:10.1595038Z PASS an ORPHANED reclaim lock is swept, and the sweep itself never grants the build lock
++2026-10-20T22:41:10.1595890Z PASS the sweep leaves the stale lock for the next attempt to reclaim
++2026-10-20T22:41:10.1610654Z PASS the next attempt then reclaims it
++2026-10-20T22:41:12.5247562Z PASS 16 processes reclaim one stale lock: exactly one WON (1 winners)
++2026-10-20T22:41:12.5248594Z PASS every loser reported LOST and none crashed
++2026-10-20T22:41:12.5249094Z PASS the winner's lock survives every loser
++2026-10-20T22:41:12.5249518Z PASS the race leaves no .reclaim litter behind
++2026-10-20T22:41:12.5265787Z PASS build() fails fast while another builder holds the lock
++2026-10-20T22:41:12.5844081Z PASS build() runs once the lock is free
++2026-10-20T22:41:12.6071218Z PASS  packages/nana-knowledge/tests/hook.test.mjs                     98 pass  6.0s
++2026-10-20T22:41:12.8123949Z PASS first build indexes both articles
++2026-10-20T22:41:12.8124825Z PASS first build rows = 2 articles + 2 ledger entries
++2026-10-20T22:41:12.8127643Z PASS node_modules skipped
++2026-10-20T22:41:12.8128225Z PASS files > 1 MB skipped
++2026-10-20T22:41:12.8128838Z PASS missing root reported, not fatal
++2026-10-20T22:41:12.8129442Z PASS per-root counts
++2026-10-20T22:41:12.8394304Z PASS touch (mtime only) does NOT re-index
++2026-10-20T22:41:12.8395232Z PASS touch keeps the same row count
++2026-10-20T22:41:12.8698082Z PASS second no-op build re-indexes nothing
++2026-10-20T22:41:12.9015290Z PASS content change re-indexes exactly one file
++2026-10-20T22:41:12.9041466Z PASS edited body is searchable
++2026-10-20T22:41:12.9043618Z PASS removed body is NOT searchable
++2026-10-20T22:41:12.9044700Z PASS no duplicate row for the re-indexed file
++2026-10-20T22:41:12.9383326Z PASS deleted file is removed from the index
++2026-10-20T22:41:12.9398995Z PASS deleted body is no longer searchable
++2026-10-20T22:41:12.9990127Z PASS --rebuild re-indexes everything
++2026-10-20T22:41:12.9990684Z PASS build reports a db size
++2026-10-20T22:41:13.0204838Z PASS shown files older than 7 days pruned
++2026-10-20T22:41:13.0205820Z PASS recent shown files kept
++2026-10-20T22:41:13.0444098Z PASS missing root: nothing is removed
++2026-10-20T22:41:13.0445215Z PASS missing root: its rows are preserved and still counted
++2026-10-20T22:41:13.0445845Z PASS missing root: it is still reported missing
++2026-10-20T22:41:13.0460420Z PASS missing root: its rows are still searchable
++2026-10-20T22:41:13.0678006Z PASS restored root: nothing re-indexed, nothing removed
++2026-10-20T22:41:13.0678784Z PASS restored root: same row count as before it vanished
++2026-10-20T22:41:13.1020039Z PASS root dropped from sources.json: its rows are purged
++2026-10-20T22:41:13.1039817Z PASS purged rows are no longer searchable
++2026-10-20T22:41:13.1685741Z PASS the walker skips a .git folder and a nested raw folder under an articles root
++2026-10-20T22:41:13.1688493Z PASS the walker skips a linked folder under an articles root (a junction on Windows)
++2026-10-20T22:41:13.2653918Z PASS a file whose size and mtime are unchanged is not read: same-length new bytes stay unindexed
++2026-10-20T22:41:13.2836129Z PASS  packages/nana-knowledge/tests/incremental-build.test.mjs        30 pass  0.7s
++2026-10-20T22:41:13.3883390Z PASS fenced template lines are not rows
++2026-10-20T22:41:13.3885766Z PASS entry keys are unique
++2026-10-20T22:41:13.3888727Z PASS key is path#Lnn
++2026-10-20T22:41:13.3889366Z PASS all rows share the source path
++2026-10-20T22:41:13.3890259Z PASS 3-physical-line entry folds into one row
++2026-10-20T22:41:13.3892010Z PASS continuation lines are joined with a space
++2026-10-20T22:41:13.3893855Z PASS loc points at the entry's FIRST line
++2026-10-20T22:41:13.3894586Z PASS title strips uses/pinned/tag bookkeeping
++2026-10-20T22:41:13.3897325Z PASS title is bounded
++2026-10-20T22:41:13.3901019Z PASS numbered entry line is a row
++2026-10-20T22:41:13.3901990Z PASS bullet without [uses:] is not a row
++2026-10-20T22:41:13.3903596Z PASS inline prose mention is not a row
++2026-10-20T22:41:13.3904608Z PASS isEntryLine: dash + uses
++2026-10-20T22:41:13.3905180Z PASS isEntryLine: digit + uses
++2026-10-20T22:41:13.3905565Z PASS isEntryLine: dash without uses
++2026-10-20T22:41:13.3906169Z PASS isEntryLine: indented continuation
++2026-10-20T22:41:13.3908923Z SKIP real DOCTRINE.md not present
++2026-10-20T22:41:13.3917256Z PASS frontmatter title wins
++2026-10-20T22:41:13.3919884Z PASS frontmatter stripped from body
++2026-10-20T22:41:13.3920908Z PASS H1 used when no frontmatter
++2026-10-20T22:41:13.3923342Z PASS filename used when neither
++2026-10-20T22:41:13.3924247Z PASS splitFrontmatter no-op without fence
++2026-10-20T22:41:13.4015240Z PASS  packages/nana-knowledge/tests/ledger-parse.test.mjs             21 pass, 1 skip  0.1s
++2026-10-20T22:41:21.7160907Z PASS R-2400: a build over a random-bytes, a half-truncated or a page-overwritten index.db resolves and a query then hits
++2026-10-20T22:41:21.7163871Z PASS R-2401: a build over a SQLite file whose docs or files table lacks a used column resolves and a query then hits
++2026-10-20T22:41:21.7165771Z PASS R-2402: a pull over a page-overwritten index ol

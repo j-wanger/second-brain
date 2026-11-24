@@ -1,0 +1,21 @@
+775edc488cfdc07fadab7da52a34570a20bb6a20
+Wed Nov 11 13:32:32 2026 -0500
+fix(setup): keep doctor config diagnostics free of file bytes
+
+Add FEAT-013 R-4180 and one CLI privacy check for invalid Claude settings
+and pi MCP JSON. Use the shared jsonErrorPlace helper for safe locations;
+separate MCP filesystem failures from JSON failures without a pack prefix.
+
+Audit the knowledge-index detail to show an error code, not raw SQLite text.
+Sanitize readClaudeSettings preflight failures at their source because the
+unchanged doctor CLI summary caller repeats that SetupError. Other callers
+keep the same return shape and exception type; none need call-site changes.
+
+Close the carried mergeRepoHooks comment/unreachable POSIX-arm notes and
+correct the doctor-detail test header to describe its remaining checks.
+
+Validation: 18 touched test files pass, 302 checks pass and 2 skip;
+temporary-home CLI probes cover token privacy, safe locations and EISDIR /
+EACCES. Real-machine row labels/statuses match main (47 rows). Map, README,
+requirements trace/tree and lane checks pass. CI covers the full suite.
+

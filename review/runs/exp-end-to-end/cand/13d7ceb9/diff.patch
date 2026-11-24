@@ -1,0 +1,500 @@
+diff --git a/HANDOFF.md b/HANDOFF.md
+index 9bdcb4bc..6002d868 100644
+--- a/HANDOFF.md
++++ b/HANDOFF.md
+@@ -95,6 +95,7 @@
+ - 2026-10-19: the pack's post-edit kill tests now see a surviving check process on Windows too. Before, two of them looked for survivors with a tool that runs only on macOS and Linux. On Windows they passed without looking. There, broken kill code crashed the test file in cleanup instead of failing a check. Now each check records its process numbers and looks them up on every system. A new check proves that an aborted turn ends a check's process and its child. The extension did not change. CI reads 0 failing of 166 files on all three legs. On Windows, broken kill code now fails four named checks, and the file runs to its end — `docs/sessions/2026-10.md`.
+ - 2026-10-19: the trust command now fails cleanly when npm's global folder holds no usable pi. It exits 2 and prints one line. That line names where the command looked for pi's trust store. It also gives the pi install command. Before, the command exited 1 with a Node stack trace. A pi that loads without the trust store gets the same line. The command still does not look for pi on the path. The two new checks pass on macOS, Linux and Windows. Four of the builder's five wrong versions of the code fail a check. All three CI legs read 0 failing of 166 files — `docs/sessions/2026-10.md`.
+ - 2026-10-19: on Windows, install now writes launchers for pi-review, pi-worker, nana-land and nana-setup into the bin folder. With that folder on the user Path, each runs by its bare name from Git Bash, cmd and PowerShell. Before, install skipped all four there. Seats typed a long node command instead. Each launcher passes the tested arguments and the exit code through unchanged. Install backs up a hand-written file before it replaces it. Doctor marks a command ✗ unless both its launchers match this checkout. A new doctor row checks that pi-review finds this checkout's launcher first. CI reads 0 failing of 167 files on macOS, Linux and Windows. On Windows all seven launcher checks pass. All 19 of the seat's wrong-code pairs on macOS turn a check red, and all 5 on Windows do — `docs/sessions/2026-10.md`.
++- 2026-10-19: the install check now runs one real pi turn in the fresh install. A local test model drives it, with no network and no real model. The turn fails unless the model's request holds the objective, the rulings, the writing rule and the knowledge pull. It also fails unless the gate blocks the turn's scripted bash call. Before, the install check ran no pi turn, so it could not see a broken prompt injection. The pi session line now fails on an extension error or an unavailable notice. The adoption hook line now fails when the hook reports a stale copy. Both CI install checks print PASS for the turn, on macOS and on Windows. All three CI legs read 0 failing of 167 files. The seat's own install check run found the prompt passed as two arguments. The mocked tests had missed it, and the second build fixed it — `docs/sessions/2026-10.md`.
+ 
+ ## Carried residuals (live; one line each)
+ 
+@@ -305,7 +306,7 @@
+ - Stale copies at session start (win-stale-copies): when pi loads the pack from a clone other than the setup checkout, pi shows the line every session. Install alone does not clear it. Doctor's package-source row names the fix.
+ - Stale copies at session start (win-stale-copies): on macOS and Linux, a plain file holding the current text still counts as stale, as doctor counts it.
+ - Stale copies at session start (win-stale-copies): pi builders and reviewers carry the stale line too.
+-- Stale copies at session start (win-stale-copies): the install check does not read the new lines, so Windows CI is the only native Windows proof. No test pins the hook's time or a live session. The independent check measured about 100 ms more per session start.
++- Stale copies at session start (win-stale-copies, pi-seat-live-turn): since pi-seat-live-turn, the install check fails when a fresh install prints the line. No test shows a live session printing it for a stale copy. No test pins the hook's time. The independent check measured about 100 ms more per session start.
+ - Stale copies at session start (win-stale-copies): no test holds settings with another session-start hook and no nana install. So a check that counted any session-start hook as an install would still pass. Only nana's own hook runs the check, so the gap does no harm in use.
+ - Stale copies at session start (stale-copies-hooks): no check pins that the line never names a skill path that does not exist. The seat's wrong-code version of that guard survived. In the tests, a missing skill path occurs only under a linked parent folder. Another branch of the code handles that case first.
+ - Stale copies at session start (stale-copies-hooks): the check rides the adoption hook and its install record. A missing adoption hook link or settings entry silences it. So does a settings file that does not parse, as on main. Only doctor shows these.
+@@ -405,6 +406,11 @@
+ - Windows PATH commands (win-path-commands): a dry-run copy over a link now reads "would replace a symlink and copy". Before, it read "with a copy". No check pins either wording. The independent check found the change.
+ - Adoption markers (adopt-structure-markers, win-path-commands): the win-path-commands lane puts the setup command on the path on Windows once the bin folder is on the user Path. So the closing step's "not on PATH, as on Windows" is now stale in all three adopt skills. They are the structure-only, Python and TypeScript skills. The working pattern's fallback still ties "not on PATH" to Windows too. The Windows checklist lane that follows this one fixes them.
+ - Mutation runner on Windows (win-path-commands): a test file run with node directly gets another console code page than under npm test. Build 3 drew a wrong conclusion from such a run. The seat's in-place helper now runs npm test. The shared runner still starts node directly.
++- Install check turn (pi-seat-live-turn): the unit tests stub pi and the turn's record. So only a real install check run proves the turn. The seat runs one on macOS, and CI runs one on macOS and Windows.
++- Install check turn (pi-seat-live-turn): the turn runs only the bash tool and the gate's headless path. The PowerShell tool and the approval dialog stay unchecked.
++- Install check turn (pi-seat-live-turn): the knowledge pull has a 2-second budget. A slow pull on a cold runner would fail the turn line with nothing broken (inferred). On the lane's CI run, the turn passed on Windows.
++- Install check turn (pi-seat-live-turn): the check finds the writing rule by the tag pi 1.0.2 prints. If a later pi prints it another way, the turn line fails until someone updates the check.
++- Install check session (pi-seat-live-turn): any notice holding the word unavailable fails the pi session line. That includes a notice from another package, not only from nana.
+ 
+ ## Where things stand
+ 
+@@ -421,6 +427,7 @@
+ 6. **Feature-first development (Jake, 2026-10-17).** Per feature, the seat and one adversarial agent write only the must-meet tests, and the builder builds to them. Plans get no review round. A reviewer sends back only for a must-meet test that is missing or still passes with the feature removed, a bug that stops the feature's main use, or a harm the review standard lists: data lost or corrupted, a test, build step or seat script writing outside the lane worktree or the temp folder (a product command writing where its contract says is not this harm), a broken install or hook, or something main does today no longer working. Every other finding goes on the residual list and is fixed when someone hits it or next works on its feature. Ordinary lanes get one final reviewer; install, hook and gate lanes keep both, with wrong-code pairs and the independent check. The rules carry it since 2026-10-17. An install, hook or gate lane changes nana-setup install, uninstall or doctor, a Claude Code hook or a pi extension, the gate policy, or the land and review tools; every other lane is ordinary.
+ 7. **Queue for the new priority, in order (Jake, 2026-10-11, 2026-10-16 and 2026-10-17; two lanes building plus one in planning):**
+    - Now: the Windows fixes, which Jake moved up on 2026-10-17: nine lanes, starting with project files on Windows. Uninstall stays unsupported on Windows for now, and the Windows CI leg now blocks release (both Jake's 2026-10-17 calls).
++   - The seat has planned the Windows checklist lane (readme-windows-checklist). It waits for pi-seat-live-turn, because both lanes edit the install check. It can start once pi-seat-live-turn lands.
+    - Then tree-oriented briefs and reviews: each brief names its feature in the requirements tree, reviews read per feature, and each land shows how the tree moved.
+    - Then the rest of Jake's 2026-10-16 feedback and the continuity study: an adoption refresh of basketball-geek and trading-zone.
+    - The parallel test runner has landed: the locked suite runs four test files at once. It left the process lane because it changes the suite's gate.
+diff --git a/docs/reviews/pi-seat-live-turn-2026-10-19/ci-windows-install-check-run-1.log b/docs/reviews/pi-seat-live-turn-2026-10-19/ci-windows-install-check-run-1.log
+new file mode 100644
+index 00000000..4d19383b
+--- /dev/null
++++ b/docs/reviews/pi-seat-live-turn-2026-10-19/ci-windows-install-check-run-1.log
+@@ -0,0 +1,196 @@
++install-check (windows-latest)	Set up job	﻿2026-10-19T23:57:19.8629694Z Current runner version: '2.337.0'
++install-check (windows-latest)	Set up job	2026-10-19T23:57:19.8699301Z ##[group]Runner Image Provisioner
++install-check (windows-latest)	Set up job	2026-10-19T23:57:19.8700197Z Hosted Compute Agent
++install-check (windows-latest)	Set up job	2026-10-19T23:57:19.8700751Z Version: 20261002.596
++install-check (windows-latest)	Set up job	2026-10-19T23:57:19.8701362Z Commit: c3d12f3313a95f25162a1503be624f3b0617f8c0
++install-check (windows-latest)	Set up job	2026-10-19T23:57:19.8702056Z Build Date: 2026-10-02T22:28:27Z
++install-check (windows-latest)	Set up job	2026-10-19T23:57:19.8702758Z Worker ID: {321336a1-09f9-43e9-89a6-3f332d3f5377}
++install-check (windows-latest)	Set up job	2026-10-19T23:57:19.8703436Z Region: westus
++install-check (windows-latest)	Set up job	2026-10-19T23:57:19.8703956Z Cloud: Azure
++install-check (windows-latest)	Set up job	2026-10-19T23:57:19.8704434Z ##[endgroup]
++install-check (windows-latest)	Set up job	2026-10-19T23:57:19.8705855Z ##[group]Operating System
++install-check (windows-latest)	Set up job	2026-10-19T23:57:19.8706552Z Microsoft Windows Server 2025
++install-check (windows-latest)	Set up job	2026-10-19T23:57:19.8707182Z 10.0.26100
++install-check (windows-latest)	Set up job	2026-10-19T23:57:19.8707659Z Datacenter
++install-check (windows-latest)	Set up job	2026-10-19T23:57:19.8708115Z ##[endgroup]
++install-check (windows-latest)	Set up job	2026-10-19T23:57:19.8708659Z ##[group]Runner Image
++install-check (windows-latest)	Set up job	2026-10-19T23:57:19.8709251Z Image: windows-2025-vs2026
++install-check (windows-latest)	Set up job	2026-10-19T23:57:19.8709865Z Version: 20261007.264.1
++install-check (windows-latest)	Set up job	2026-10-19T23:57:19.8710999Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261007.264/images/windows/Windows2025-VS2026-Readme.md
++install-check (windows-latest)	Set up job	2026-10-19T23:57:19.8713006Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261007.264
++install-check (windows-latest)	Set up job	2026-10-19T23:57:19.8713941Z ##[endgroup]
++install-check (windows-latest)	Set up job	2026-10-19T23:57:19.8714974Z ##[group]GITHUB_TOKEN Permissions
++install-check (windows-latest)	Set up job	2026-10-19T23:57:19.8717692Z Contents: read
++install-check (windows-latest)	Set up job	2026-10-19T23:57:19.8718321Z Metadata: read
++install-check (windows-latest)	Set up job	2026-10-19T23:57:19.8718893Z ##[endgroup]
++install-check (windows-latest)	Set up job	2026-10-19T23:57:19.8721131Z Secret source: Actions
++install-check (windows-latest)	Set up job	2026-10-19T23:57:19.8722145Z Cache mode: write
++install-check (windows-latest)	Set up job	2026-10-19T23:57:19.8722952Z Prepare workflow directory
++install-check (windows-latest)	Set up job	2026-10-19T23:57:19.9172894Z Prepare all required actions
++install-check (windows-latest)	Set up job	2026-10-19T23:57:19.9246143Z Getting action download info
++install-check (windows-latest)	Set up job	2026-10-19T23:57:20.2477814Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
++install-check (windows-latest)	Set up job	2026-10-19T23:57:20.3827829Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
++install-check (windows-latest)	Set up job	2026-10-19T23:57:20.6669090Z Complete job name: install-check (windows-latest)
++install-check (windows-latest)	Run actions/checkout@v4	﻿2026-10-19T23:57:20.8032667Z ##[group]Run actions/checkout@v4
++install-check (windows-latest)	Run actions/checkout@v4	2026-10-19T23:57:20.8033775Z with:
++install-check (windows-latest)	Run actions/checkout@v4	2026-10-19T23:57:20.8034217Z   repository: j-wanger/nana-pi
++install-check (windows-latest)	Run actions/checkout@v4	2026-10-19T23:57:20.8038228Z   token: ***
++install-check (windows-latest)	Run actions/checkout@v4	2026-10-19T23:57:20.8038643Z   ssh-strict: true
++install-check (windows-latest)	Run actions/checkout@v4	2026-10-19T23:57:20.8039062Z   ssh-user: git
++install-check (windows-latest)	Run actions/checkout@v4	2026-10-19T23:57:20.8039479Z   persist-credentials: true
++install-check (windows-latest)	Run actions/checkout@v4	2026-10-19T23:57:20.8039943Z   clean: true
++install-check (windows-latest)	Run actions/checkout@v4	2026-10-19T23:57:20.8040369Z   sparse-checkout-cone-mode: true
++install-check (windows-latest)	Run actions/checkout@v4	2026-10-19T23:57:20.8040868Z   fetch-depth: 1
++install-check (windows-latest)	Run actions/checkout@v4	2026-10-19T23:57:20.8041283Z   fetch-tags: false
++install-check (windows-latest)	Run actions/checkout@v4	2026-10-19T23:57:20.8041701Z   show-progress: true
++install-check (windows-latest)	Run actions/checkout@v4	2026-10-19T23:57:20.8042112Z   lfs: false
++install-check (windows-latest)	Run actions/checkout@v4	2026-10-19T23:57:20.8042491Z   submodules: false
++install-check (windows-latest)	Run actions/checkout@v4	2026-10-19T23:57:20.8042936Z   set-safe-directory: true
++install-check (windows-latest)	Run actions/checkout@v4	2026-10-19T23:57:20.8043421Z   allow-unsafe-pr-checkout: false
++install-check (windows-latest)	Run actions/checkout@v4	2026-10-19T23:57:20.8044167Z env:
++install-check (windows-latest)	Run actions/checkout@v4	2026-10-19T23:57:20.8044563Z   PI_VERSION: 1.0.2
++install-check (windows-latest)	Run actions/checkout@v4	2026-10-19T23:57:20.8045455Z   PI_BEFORE: 2026-10-04T06:57:57Z
++install-check (windows-latest)	Run actions/checkout@v4	2026-10-19T23:57:20.8045987Z ##[endgroup]
++install-check (windows-latest)	Run actions/checkout@v4	2026-10-19T23:57:20.9660044Z Syncing repository: j-wanger/nana-pi
++install-check (windows-latest)	Run actions/checkout@v4	2026-10-19T23:57:20.9667739Z ##[group]Getting Git version info
++install-check (windows-latest)	Run actions/checkout@v4	2026-10-19T23:57:20.9668731Z Working directory is 'D:\a\nana-pi\nana-pi'
++install-check (windows-latest)	Run actions/checkout@v4	2026-10-19T23:57:21.0621065Z [command]"C:\Program Files\Git\bin\git.exe" version
++install-check (windows-latest)	Run actions/checkout@v4	2026-10-19T23:57:21.3682475Z git version 2.56.0.windows.2
++install-check (windows-latest)	Run actions/checkout@v4	2026-10-19T23:57:21.3733956Z ##[endgroup]
++install-check (windows-latest)	Run actions/checkout@v4	2026-10-19T23:57:21.3753874Z Temporarily overriding HOME='D:\a\_temp\79a8ce83-ee1c-4c68-bb4a-dc0acf8cf8fb' before making global git config changes
++install-check (windows-latest)	Run actions/checkout@v4	2026-10-19T23:57:21.3755675Z Adding repository directory to the temporary git global config as a safe directory
++install-check (windows-latest)	Run actions/checkout@v4	2026-10-19T23:57:21.3764788Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\nana-pi\nana-pi
++install-check (windows-latest)	Run actions/checkout@v4	2026-10-19T23:57:21.4431286Z Deleting the contents of 'D:\a\nana-pi\nana-pi'
++install-check (windows-latest)	Run actions/checkout@v4	2026-10-19T23:57:21.4438125Z ##[group]Initializing the repository
++install-check (windows-latest)	Run actions/checkout@v4	2026-10-19T23:57:21.4446745Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\nana-pi\nana-pi
++install-check (windows-latest)	Run actions/checkout@v4	2026-10-19T23:57:21.5335208Z Initialized empty Git repository in D:/a/nana-pi/nana-pi/.git/
++install-check (windows-latest)	Run actions/checkout@v4	2026-10-19T23:57:21.5383857Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/j-wanger/nana-pi
++install-check (windows-latest)	Run actions/checkout@v4	2026-10-19T23:57:21.6045824Z ##[endgroup]
++install-check (windows-latest)	Run actions/checkout@v4	2026-10-19T23:57:21.6046924Z ##[group]Disabling automatic garbage collection
++install-check (windows-latest)	Run actions/checkout@v4	2026-10-19T23:57:21.6055678Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
++install-check (windows-latest)	Run actions/checkout@v4	2026-10-19T23:57:21.6438055Z ##[endgroup]
++install-check (windows-latest)	Run actions/checkout@v4	2026-10-19T23:57:21.6439162Z ##[group]Setting up auth
++install-check (windows-latest)	Run actions/checkout@v4	2026-10-19T23:57:21.6450473Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
++install-check (windows-latest)	Run actions/checkout@v4	2026-10-19T23:57:21.6846982Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
++install-check (windows-latest)	Run actions/checkout@v4	2026-10-19T23:57:23.0876768Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
++install-check (windows-latest)	Run actions/checkout@v4	2026-10-19T23:57:23.1267616Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
++install-check (windows-latest)	Run actions/checkout@v4	2026-10-19T23:57:23.6873593Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
++install-check (windows-latest)	Run actions/checkout@v4	2026-10-19T23:57:23.7251910Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
++install-check (windows-latest)	Run actions/checkout@v4	2026-10-19T23:57:24.2996017Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
++install-check (windows-latest)	Run actions/checkout@v4	2026-10-19T23:57:24.3387117Z ##[endgroup]
++install-check (windows-latest)	Run actions/checkout@v4	2026-10-19T23:57:24.3388587Z ##[group]Fetching the repository
++install-check (windows-latest)	Run actions/checkout@v4	2026-10-19T23:57:24.3400923Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +353008c540e767f231e16de635c2679be01b1a30:refs/remotes/pull/83/merge
++install-check (windows-latest)	Run actions/checkout@v4	2026-10-19T23:57:26.9413161Z From https://github.com/j-wanger/nana-pi
++install-check (windows-latest)	Run actions/checkout@v4	2026-10-19T23:57:26.9414768Z  * [new ref]         353008c540e767f231e16de635c2679be01b1a30 -> pull/83/merge
++install-check (windows-latest)	Run actions/checkout@v4	2026-10-19T23:57:26.9459007Z ##[endgroup]
++install-check (windows-latest)	Run actions/checkout@v4	2026-10-19T23:57:26.9460449Z ##[group]Determining the checkout info
++install-check (windows-latest)	Run actions/checkout@v4	2026-10-19T23:57:26.9463074Z ##[endgroup]
++install-check (windows-latest)	Run actions/checkout@v4	2026-10-19T23:57:26.9475466Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
++install-check (windows-latest)	Run actions/checkout@v4	2026-10-19T23:57:27.0033322Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
++install-check (windows-latest)	Run actions/checkout@v4	2026-10-19T23:57:27.0483170Z ##[group]Checking out the ref
++install-check (windows-latest)	Run actions/checkout@v4	2026-10-19T23:57:27.0497621Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force refs/remotes/pull/83/merge
++install-check (windows-latest)	Run actions/checkout@v4	2026-10-19T23:57:28.0814588Z Note: switching to 'refs/remotes/pull/83/merge'.
++install-check (windows-latest)	Run actions/checkout@v4	2026-10-19T23:57:28.0815169Z 
++install-check (windows-latest)	Run actions/checkout@v4	2026-10-19T23:57:28.0815590Z You are in 'detached HEAD' state. You can look around, make experimental
++install-check (windows-latest)	Run actions/checkout@v4	2026-10-19T23:57:28.0816504Z changes and commit them, and you can discard any commits you make in this
++install-check (windows-latest)	Run actions/checkout@v4	2026-10-19T23:57:28.0817386Z state without impacting any branches by switching back to a branch.
++install-check (windows-latest)	Run actions/checkout@v4	2026-10-19T23:57:28.0817881Z 
++install-check (windows-latest)	Run actions/checkout@v4	2026-10-19T23:57:28.0818191Z If you want to create a new branch to retain commits you create, you may
++install-check (windows-latest)	Run actions/checkout@v4	2026-10-19T23:57:28.0819094Z do so (now or later) by using -c with the switch command. Example:
++install-check (windows-latest)	Run actions/checkout@v4	2026-10-19T23:57:28.0819584Z 
++install-check (windows-latest)	Run actions/checkout@v4	2026-10-19T23:57:28.0819792Z   git switch -c <new-branch-name>
++install-check (windows-latest)	Run actions/checkout@v4	2026-10-19T23:57:28.0820100Z 
++install-check (windows-latest)	Run actions/checkout@v4	2026-10-19T23:57:28.0820283Z Or undo this operation with:
++install-check (windows-latest)	Run actions/checkout@v4	2026-10-19T23:57:28.0820629Z 
++install-check (windows-latest)	Run actions/checkout@v4	2026-10-19T23:57:28.0820793Z   git switch -
++install-check (windows-latest)	Run actions/checkout@v4	2026-10-19T23:57:28.0820968Z 
++install-check (windows-latest)	Run actions/checkout@v4	2026-10-19T23:57:28.0821353Z Turn off this advice by setting config variable advice.detachedHead to false
++install-check (windows-latest)	Run actions/checkout@v4	2026-10-19T23:57:28.0821907Z 
++install-check (windows-latest)	Run actions/checkout@v4	2026-10-19T23:57:28.0822611Z HEAD is now at 353008c Merge ee2cb4c9624bb4d858ca776a5cfdc92fe35fbd46 into c827fcf8e9e2e6cafce5f33cfeadefb74dcb5a96
++install-check (windows-latest)	Run actions/checkout@v4	2026-10-19T23:57:28.0962140Z ##[endgroup]
++install-check (windows-latest)	Run actions/checkout@v4	2026-10-19T23:57:28.1476885Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
++install-check (windows-latest)	Run actions/checkout@v4	2026-10-19T23:57:28.1828301Z 353008c540e767f231e16de635c2679be01b1a30
++install-check (windows-latest)	Run actions/setup-node@v4	﻿2026-10-19T23:57:28.2361023Z ##[group]Run actions/setup-node@v4
++install-check (windows-latest)	Run actions/setup-node@v4	2026-10-19T23:57:28.2361460Z with:
++install-check (windows-latest)	Run actions/setup-node@v4	2026-10-19T23:57:28.2361699Z   node-version: 22
++install-check (windows-latest)	Run actions/setup-node@v4	2026-10-19T23:57:28.2361902Z   always-auth: false
++install-check (windows-latest)	Run actions/setup-node@v4	2026-10-19T23:57:28.2362109Z   check-latest: false
++install-check (windows-latest)	Run actions/setup-node@v4	2026-10-19T23:57:28.2364958Z   token: ***
++install-check (windows-latest)	Run actions/setup-node@v4	2026-10-19T23:57:28.2365141Z env:
++install-check (windows-latest)	Run actions/setup-node@v4	2026-10-19T23:57:28.2365312Z   PI_VERSION: 1.0.2
++install-check (windows-latest)	Run actions/setup-node@v4	2026-10-19T23:57:28.2365516Z   PI_BEFORE: 2026-10-04T06:57:57Z
++install-check (windows-latest)	Run actions/setup-node@v4	2026-10-19T23:57:28.2365771Z ##[endgroup]
++install-check (windows-latest)	Run actions/setup-node@v4	2026-10-19T23:57:28.5059319Z Found in cache @ C:\hostedtoolcache\windows\node\22.23.3\x64
++install-check (windows-latest)	Run actions/setup-node@v4	2026-10-19T23:57:28.5068754Z (node:9104) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
++install-check (windows-latest)	Run actions/setup-node@v4	2026-10-19T23:57:28.5069897Z (Use `node --trace-deprecation ...` to show where the warning was created)
++install-check (windows-latest)	Run actions/setup-node@v4	2026-10-19T23:57:28.5073021Z ##[group]Environment details
++install-check (windows-latest)	Run actions/setup-node@v4	2026-10-19T23:57:32.8375327Z node: v22.23.3
++install-check (windows-latest)	Run actions/setup-node@v4	2026-10-19T23:57:32.8375727Z npm: 10.9.9
++install-check (windows-latest)	Run actions/setup-node@v4	2026-10-19T23:57:32.8375992Z yarn: 1.22.22
++install-check (windows-latest)	Run actions/setup-node@v4	2026-10-19T23:57:32.8377326Z ##[endgroup]
++install-check (windows-latest)	Run npm i -g --ignore-scripts @earendil-works/pi-coding-agent@${PI_VERSION} --before="${PI_BEFORE}"	﻿2026-10-19T23:57:32.8778820Z ##[group]Run npm i -g --ignore-scripts @earendil-works/pi-coding-agent@${PI_VERSION} --before="${PI_BEFORE}"
++install-check (windows-latest)	Run npm i -g --ignore-scripts @earendil-works/pi-coding-agent@${PI_VERSION} --before="${PI_BEFORE}"	2026-10-19T23:57:32.8779724Z [36;1mnpm i -g --ignore-scripts @earendil-works/pi-coding-agent@${PI_VERSION} --before="${PI_BEFORE}"[0m
++install-check (windows-latest)	Run npm i -g --ignore-scripts @earendil-works/pi-coding-agent@${PI_VERSION} --before="${PI_BEFORE}"	2026-10-19T23:57:32.8803054Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
++install-check (windows-latest)	Run npm i -g --ignore-scripts @earendil-works/pi-coding-agent@${PI_VERSION} --before="${PI_BEFORE}"	2026-10-19T23:57:32.8803488Z env:
++install-check (windows-latest)	Run npm i -g --ignore-scripts @earendil-works/pi-coding-agent@${PI_VERSION} --before="${PI_BEFORE}"	2026-10-19T23:57:32.8803678Z   PI_VERSION: 1.0.2
++install-check (windows-latest)	Run npm i -g --ignore-scripts @earendil-works/pi-coding-agent@${PI_VERSION} --before="${PI_BEFORE}"	2026-10-19T23:57:32.8803905Z   PI_BEFORE: 2026-10-04T06:57:57Z
++install-check (windows-latest)	Run npm i -g --ignore-scripts @earendil-works/pi-coding-agent@${PI_VERSION} --before="${PI_BEFORE}"	2026-10-19T23:57:32.8804167Z ##[endgroup]
++install-check (windows-latest)	Run npm i -g --ignore-scripts @earendil-works/pi-coding-agent@${PI_VERSION} --before="${PI_BEFORE}"	2026-10-19T23:58:12.0600183Z npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
++install-check (windows-latest)	Run npm i -g --ignore-scripts @earendil-works/pi-coding-agent@${PI_VERSION} --before="${PI_BEFORE}"	2026-10-19T23:59:34.5094240Z 
++install-check (windows-latest)	Run npm i -g --ignore-scripts @earendil-works/pi-coding-agent@${PI_VERSION} --before="${PI_BEFORE}"	2026-10-19T23:59:34.5095334Z added 121 packages in 2m
++install-check (windows-latest)	Run npm i -g --ignore-scripts @earendil-works/pi-coding-agent@${PI_VERSION} --before="${PI_BEFORE}"	2026-10-19T23:59:34.5095699Z 
++install-check (windows-latest)	Run npm i -g --ignore-scripts @earendil-works/pi-coding-agent@${PI_VERSION} --before="${PI_BEFORE}"	2026-10-19T23:59:34.5096784Z 9 packages are looking for funding
++install-check (windows-latest)	Run npm i -g --ignore-scripts @earendil-works/pi-coding-agent@${PI_VERSION} --before="${PI_BEFORE}"	2026-10-19T23:59:34.5097332Z   run `npm fund` for details
++install-check (windows-latest)	Verify pi version	﻿2026-10-19T23:59:35.7606506Z ##[group]Run test "$(pi --version)" = "${PI_VERSION}"
++install-check (windows-latest)	Verify pi version	2026-10-19T23:59:35.7606986Z [36;1mtest "$(pi --version)" = "${PI_VERSION}"[0m
++install-check (windows-latest)	Verify pi version	2026-10-19T23:59:35.7623716Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
++install-check (windows-latest)	Verify pi version	2026-10-19T23:59:35.7624138Z env:
++install-check (windows-latest)	Verify pi version	2026-10-19T23:59:35.7624338Z   PI_VERSION: 1.0.2
++install-check (windows-latest)	Verify pi version	2026-10-19T23:59:35.7624567Z   PI_BEFORE: 2026-10-04T06:57:57Z
++install-check (windows-latest)	Verify pi version	2026-10-19T23:59:35.7624827Z ##[endgroup]
++install-check (windows-latest)	Install check	﻿2026-10-19T23:59:37.1347140Z ##[group]Run node packages/nana-setup/bin/install-check.mjs
++install-check (windows-latest)	Install check	2026-10-19T23:59:37.1347681Z [36;1mnode packages/nana-setup/bin/install-check.mjs[0m
++install-check (windows-latest)	Install check	2026-10-19T23:59:37.1363776Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
++install-check (windows-latest)	Install check	2026-10-19T23:59:37.1364204Z env:
++install-check (windows-latest)	Install check	2026-10-19T23:59:37.1364378Z   PI_VERSION: 1.0.2
++install-check (windows-latest)	Install check	2026-10-19T23:59:37.1364577Z   PI_BEFORE: 2026-10-04T06:57:57Z
++install-check (windows-latest)	Install check	2026-10-19T23:59:37.1364823Z   TEMP: D:\a\_temp
++install-check (windows-latest)	Install check	2026-10-19T23:59:37.1365005Z   TMP: D:\a\_temp
++install-check (windows-latest)	Install check	2026-10-19T23:59:37.1365179Z ##[endgroup]
++install-check (windows-latest)	Install check	2026-10-19T23:59:37.3792511Z Git Bash: C:\Program Files\Git\bin\bash.exe
++install-check (windows-latest)	Install check	2026-10-19T23:59:37.3795324Z pi: C:\npm\prefix\pi.cmd
++install-check (windows-latest)	Install check	2026-10-19T23:59:37.3796416Z node: C:\hostedtoolcache\windows\node\22.23.3\x64\node.exe
++install-check (windows-latest)	Install check	2026-10-19T23:59:39.2802173Z PASS install
++install-check (windows-latest)	Install check	2026-10-19T23:59:42.9737892Z PASS pi-subagents
++install-check (windows-latest)	Install check	2026-10-19T23:59:43.3423536Z PASS pi list nana-pack
++install-check (windows-latest)	Install check	2026-10-19T23:59:43.3424055Z PASS pi list nana-knowledge
++install-check (windows-latest)	Install check	2026-10-19T23:59:46.4742204Z PASS pi session
++install-check (windows-latest)	Install check	2026-10-19T23:59:48.1296813Z PASS pi turn
++install-check (windows-latest)	Install check	2026-10-19T23:59:48.1310180Z PASS hook set
++install-check (windows-latest)	Install check	2026-10-19T23:59:48.3602497Z PASS hook roster notice
++install-check (windows-latest)	Install check	2026-10-19T23:59:48.3661827Z PASS hook shared memory
++install-check (windows-latest)	Install check	2026-10-19T23:59:48.4897194Z PASS hook knowledge pull
++install-check (windows-latest)	Install check	2026-10-19T23:59:48.5204031Z PASS hook verifier pipe (Bash)
++install-check (windows-latest)	Install check	2026-10-19T23:59:48.5704391Z PASS hook verifier pipe (PowerShell)
++install-check (windows-latest)	Install check	2026-10-19T23:59:48.6179058Z PASS hook objective
++install-check (windows-latest)	Install check	2026-10-19T23:59:48.6246850Z PASS hook adoption
++install-check (windows-latest)	Install check	2026-10-19T23:59:49.4191773Z PASS doctor
++install-check (windows-latest)	Post Run actions/setup-node@v4	﻿2026-10-19T23:59:49.8556785Z Post job cleanup.
++install-check (windows-latest)	Post Run actions/setup-node@v4	2026-10-19T23:59:50.0161587Z (node:9272) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
++install-check (windows-latest)	Post Run actions/setup-node@v4	2026-10-19T23:59:50.0162605Z (Use `node --trace-deprecation ...` to show where the warning was created)
++install-check (windows-latest)	Post Run actions/checkout@v4	﻿2026-10-19T23:59:50.0536177Z Post job cleanup.
++install-check (windows-latest)	Post Run actions/checkout@v4	2026-10-19T23:59:50.3379436Z [command]"C:\Program Files\Git\bin\git.exe" version
++install-check (windows-latest)	Post Run actions/checkout@v4	2026-10-19T23:59:50.3812146Z git version 2.56.0.windows.2
++install-check (windows-latest)	Post Run actions/checkout@v4	2026-10-19T23:59:50.3891404Z Temporarily overriding HOME='D:\a\_temp\5b85186c-89f1-40da-8d84-53a5792b0def' before making global git config changes
++install-check (windows-latest)	Post Run actions/checkout@v4	2026-10-19T23:59:50.3892804Z Adding repository directory to the temporary git global config as a safe directory
++install-check (windows-latest)	Post Run actions/checkout@v4	2026-10-19T23:59:50.3905472Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\nana-pi\nana-pi
++install-check (windows-latest)	Post Run actions/checkout@v4	2026-10-19T23:59:50.4336732Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
++install-check (windows-latest)	Post Run actions/checkout@v4	2026-10-19T23:59:50.4765145Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
++install-check (windows-latest)	Post Run actions/checkout@v4	2026-10-19T23:59:51.0987785Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
++install-check (windows-latest)	Post Run actions/checkout@v4	2026-10-19T23:59:51.1424321Z http.https://github.com/.extraheader
++install-check (windows-latest)	Post Run actions/checkout@v4	2026-10-19T23:59:51.1490586Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
++install-check (windows-latest)	Post Run actions/checkout@v4	2026-10-19T23:59:51.1974433Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
++install-check (windows-latest)	Post Run actions/checkout@v4	2026-10-19T23:59:51.8227539Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
++install-check (windows-latest)	Post Run actions/checkout@v4	2026-10-19T23:59:51.8717365Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
++install-check (windows-latest)	Complete job	﻿2026-10-19T23:59:52.4672310Z Cleaning up orphan processes
++install-check (windows-latest)	Complete job	2026-10-19T23:59:52.4833080Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+diff --git a/docs/reviews/pi-seat-live-turn-2026-10-19/ci-windows-run-1.log b/docs/reviews/pi-seat-live-turn-2026-10-19/ci-windows-run-1.log
+new file mode 100644
+index 00000000..2ea28ebd
+--- /dev/null
++++ b/docs/reviews/pi-seat-live-turn-2026-10-19/ci-windows-run-1.log
+@@ -0,0 +1,7813 @@
++﻿2026-10-19T23:57:19.7534998Z Current runner version: '2.337.0'
++2026-10-19T23:57:19.7558767Z ##[group]Runner Image Provisioner
++2026-10-19T23:57:19.7559481Z Hosted Compute Agent
++2026-10-19T23:57:19.7559924Z Version: 20261002.596
++2026-10-19T23:57:19.7560427Z Commit: c3d12f3313a95f25162a1503be624f3b0617f8c0
++2026-10-19T23:57:19.7561022Z Build Date: 2026-10-02T22:28:27Z
++2026-10-19T23:57:19.7561533Z Worker ID: {cb701aaf-dc52-4903-b9d5-49d72fa01ca4}
++2026-10-19T23:57:19.7562101Z Region: westus
++2026-10-19T23:57:19.7562519Z Cloud: Azure
++2026-10-19T23:57:19.7562910Z ##[endgroup]
++2026-10-19T23:57:19.7563990Z ##[group]Operating System
++2026-10-19T23:57:19.7564497Z Microsoft Windows Server 2025
++2026-10-19T23:57:19.7564960Z 10.0.26100
++2026-10-19T23:57:19.7565402Z Datacenter
++2026-10-19T23:57:19.7565783Z ##[endgroup]
++2026-10-19T23:57:19.7566214Z ##[group]Runner Image
++2026-10-19T23:57:19.7566694Z Image: windows-2025-vs2026
++2026-10-19T23:57:19.7567149Z Version: 20261007.264.1
++2026-10-19T23:57:19.7568389Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261007.264/images/windows/Windows2025-VS2026-Readme.md
++2026-10-19T23:57:19.7569651Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261007.264
++2026-10-19T23:57:19.7570404Z ##[endgroup]
++2026-10-19T23:57:19.7571272Z ##[group]GITHUB_TOKEN Permissions
++2026-10-19T23:57:19.7572765Z Contents: read
++2026-10-19T23:57:19.7573212Z Metadata: read
++2026-10-19T23:57:19.7573653Z ##[endgroup]
++2026-10-19T23:57:19.7575750Z Secret source: Actions
++2026-10-19T23:57:19.7576501Z Cache mode: write
++2026-10-19T23:57:19.7577056Z Prepare workflow directory
++2026-10-19T23:57:19.7903522Z Prepare all required actions
++2026-10-19T23:57:19.7946732Z Getting action download info
++2026-10-19T23:57:20.1322824Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
++2026-10-19T23:57:20.2434815Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
++2026-10-19T23:57:20.3787251Z Download action repository 'astral-sh/setup-uv@v5' (SHA:d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86)
++2026-10-19T23:57:20.7783860Z Download action repository 'pnpm/action-setup@v4' (SHA:b906affcce14559ad1aafd4ab0e942779e9f58b1)
++2026-10-19T23:57:21.2958153Z Complete job name: suite (windows-latest)
++2026-10-19T23:57:21.4172812Z ##[group]Run actions/checkout@v4
++2026-10-19T23:57:21.4174049Z with:
++2026-10-19T23:57:21.4174623Z   fetch-depth: 0
++2026-10-19T23:57:21.4175248Z   repository: j-wanger/nana-pi
++2026-10-19T23:57:21.4181072Z   token: ***
++2026-10-19T23:57:21.4181667Z   ssh-strict: true
++2026-10-19T23:57:21.4182268Z   ssh-user: git
++2026-10-19T23:57:21.4182879Z   persist-credentials: true
++2026-10-19T23:57:21.4183544Z   clean: true
++2026-10-19T23:57:21.4184157Z   sparse-checkout-cone-mode: true
++2026-10-19T23:57:21.4184859Z   fetch-tags: false
++2026-10-19T23:57:21.4185502Z   show-progress: true
++2026-10-19T23:57:21.4186116Z   lfs: false
++2026-10-19T23:57:21.4186697Z   submodules: false
++2026-10-19T23:57:21.4187357Z   set-safe-directory: true
++2026-10-19T23:57:21.4188062Z   allow-unsafe-pr-checkout: false
++2026-10-19T23:57:21.4188996Z env:
++2026-10-19T23:57:21.4189544Z   PI_VERSION: 1.0.2
++2026-10-19T23:57:21.4190163Z   PI_BEFORE: 2026-10-04T06:57:57Z
++2026-10-19T23:57:21.4190926Z   NANA_TEST_REQUIRE_COPIER: 1
++2026-10-19T23:57:21.4191590Z ##[endgroup]
++2026-10-19T23:57:21.5608282Z Syncing repository: j-wanger/nana-pi
++2026-10-19T23:57:21.5610292Z ##[group]Getting Git version info
++2026-10-19T23:57:21.5611130Z Working directory is 'D:\a\nana-pi\nana-pi'
++2026-10-19T23:57:21.6251041Z [command]"C:\Program Files\Git\bin\git.exe" version
++2026-10-19T23:57:22.0784215Z git version 2.56.0.windows.2
++2026-10-19T23:57:22.0828643Z ##[endgroup]
++2026-10-19T23:57:22.0845904Z Temporarily overriding HOME='D:\a\_temp\fda46116-07bc-4a08-88fe-e436b8cc6404' before making global git config changes
++2026-10-19T23:57:22.0847719Z Adding repository directory to the temporary git global config as a safe directory
++2026-10-19T23:57:22.0855527Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\nana-pi\nana-pi
++2026-10-19T23:57:22.1489698Z Deleting the contents of 'D:\a\nana-pi\nana-pi'
++2026-10-19T23:57:22.1495735Z ##[group]Initializing the repository
++2026-10-19T23:57:22.1503251Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\nana-pi\nana-pi
++2026-10-19T23:57:22.3038679Z Initialized empty Git repository in D:/a/nana-pi/nana-pi/.git/
++2026-10-19T23:57:22.3081508Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/j-wanger/nana-pi
++2026-10-19T23:57:22.3676833Z ##[endgroup]
++2026-10-19T23:57:22.3677995Z ##[group]Disabling automatic garbage collection
++2026-10-19T23:57:22.3684243Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
++2026-10-19T23:57:22.4005482Z ##[endgroup]
++2026-10-19T23:57:22.4006527Z ##[group]Setting up auth
++2026-10-19T23:57:22.4015628Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
++2026-10-19T23:57:22.4402878Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
++2026-10-19T23:57:24.1341637Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
++2026-10-19T23:57:24.1651027Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
++2026-10-19T23:57:24.6440705Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
++2026-10-19T23:57:24.6752470Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
++2026-10-19T23:57:25.1595906Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
++2026-10-19T23:57:25.1918501Z ##[endgroup]
++2026-10-19T23:57:25.1918932Z ##[group]Fetching the repository
++2026-10-19T23:57:25.1931399Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/* +353008c540e767f231e16de635c2679be01b1a30:refs/remotes/pull/83/merge
++2026-10-19T23:57:29.5729657Z From https://github.com/j-wanger/nana-pi
++2026-10-19T23:57:29.5730642Z  * [new branch]        feat/adopt-closes-check                  -> origin/feat/adopt-closes-check
++2026-10-19T23:57:29.5731389Z  * [new branch]        feat/adopt-structure-markers             -> origin/feat/adopt-structure-markers
++2026-10-19T23:57:29.5732105Z  * [new branch]        feat/audit-open-questions                -> origin/feat/audit-open-questions
++2026-10-19T23:57:29.5732695Z  * [new branch]        feat/bench-win                           -> origin/feat/bench-win
++2026-10-19T23:57:29.5733650Z  * [new branch]        feat/blast-radius                        -> origin/feat/blast-radius
++2026-10-19T23:57:29.5735445Z  * [new branch]        feat/bom-pack-config                     -> origin/feat/bom-pack-config
++2026-10-19T23:57:29.5736174Z  * [new branch]        feat/cc-hooks-windows                    -> origin/feat/cc-hooks-windows
++2026-10-19T23:57:29.5737685Z  * [new branch]        feat/ci-pi-pin                           -> origin/feat/ci-pi-pin
++2026-10-19T23:57:29.5738417Z  * [new branch]        feat/clean-revision                      -> origin/feat/clean-revision
++2026-10-19T23:57:29.5739100Z  * [new branch]        feat/doctor-quiet                        -> origin/feat/doctor-quiet
++2026-10-19T23:57:29.5739768Z  * [new branch]        feat/feature-first                       -> origin/feat/feature-first
++2026-10-19T23:57:29.5740631Z  * [new branch]        feat/fresh-install                       -> origin/feat/fresh-install
++2026-10-19T23:57:29.5742316Z  * [new branch]        feat/g005-carveout                       -> origin/feat/g005-carveout
++2026-10-19T23:57:29.5742980Z  * [new branch]        feat/gate-rm-workdir                     -> origin/feat/gate-rm-workdir
++2026-10-19T23:57:29.5743988Z  * [new branch]        feat/install-check                       -> origin/feat/install-check
++2026-10-19T23:57:29.5744995Z  * [new branch]        feat/install-honest-report               -> origin/feat/install-honest-report
++2026-10-19T23:57:29.5746668Z  * [new branch]        feat/knowledge-pull-fail-open-pin        -> origin/feat/knowledge-pull-fail-open-pin
++2026-10-19T23:57:29.5747727Z  * [new branch]        feat/knowledge-refresh-pin               -> origin/feat/knowledge-refresh-pin
++2026-10-19T23:57:29.5748359Z  * [new branch]        feat/leaf-total-drop                     -> origin/feat/leaf-total-drop
++2026-10-19T23:57:29.5748910Z  * [new branch]        feat/lift                                -> origin/feat/lift
++2026-10-19T23:57:29.5749554Z  * [new branch]        feat/linux-lane-guard                    -> origin/feat/linux-lane-guard
++2026-10-19T23:57:29.5750355Z  * [new branch]        feat/linux-path-spelling                 -> origin/feat/linux-path-spelling
++2026-10-19T23:57:29.5751030Z  * [new branch]        feat/mutate-runner                       -> origin/feat/mutate-runner
++2026-10-19T23:57:29.5751747Z  * [new branch]        feat/mutation-runner-win-prune           -> origin/feat/mutation-runner-win-prune
++2026-10-19T23:57:29.5752440Z  * [new branch]        feat/parallel-runner                     -> origin/feat/parallel-runner
++2026-10-19T23:57:29.5753056Z  * [new branch]        feat/pi-cmd-launch                       -> origin/feat/pi-cmd-launch
++2026-10-19T23:57:29.5753648Z  * [new branch]        feat/pi-seat-live-turn                   -> origin/feat/pi-seat-live-turn
++2026-10-19T23:57:29.5754276Z  * [new branch]        feat/pi-settings-bom                     -> origin/feat/pi-settings-bom
++2026-10-19T23:57:29.5754891Z  * [new branch]        feat/post-edit-win-pin                   -> origin/feat/post-edit-win-pin
++2026-10-19T23:57:29.5755578Z  * [new branch]        feat/post-edit-win-survivors             -> origin/feat/post-edit-win-survivors
++2026-10-19T23:57:29.5756981Z  * [new branch]        feat/process                             -> origin/feat/process
++2026-10-19T23:57:29.5757586Z  * [new branch]        feat/pwsh-lexer-oracle                   -> origin/feat/pwsh-lexer-oracle
++2026-10-19T23:57:29.5758237Z  * [new branch]        feat/readme-check-cp1252                 -> origin/feat/readme-check-cp1252
++2026-10-19T23:57:29.5758958Z  * [new branch]        feat/readme-install                      -> origin/feat/readme-install
++2026-10-19T23:57:29.5759665Z  * [new branch]        feat/regroup                             -> origin/feat/regroup
++2026-10-19T23:57:29.5760227Z  * [new branch]        feat/regroup-shares                      -> origin/feat/regroup-shares
++2026-10-19T23:57:29.5760876Z  * [new branch]        feat/report-not-passed                   -> origin/feat/report-not-passed
++2026-10-19T23:57:29.5761626Z  * [new branch]        feat/report-test-details                 -> origin/feat/report-test-details
++2026-10-19T23:57:29.5762666Z  * [new branch]        feat/review-ledger-run-reviewer          -> origin/feat/review-ledger-run-reviewer
++2026-10-19T23:57:29.5763549Z  * [new branch]        feat/review-timeline                     -> origin/feat/review-timeline
++2026-10-19T23:57:29.5763931Z  * [new branch]        feat/roster                              -> origin/feat/roster
++2026-10-19T23:57:29.5764299Z  * [new branch]        feat/roster-notice                       -> origin/feat/roster-notice
++2026-10-19T23:57:29.5764670Z  * [new branch]        feat/roster-set                          -> origin/feat/roster-set
++2026-10-19T23:57:29.5765034Z  * [new branch]        feat/rulings-file                        -> origin/feat/rulings-file
++2026-10-19T23:57:29.5765407Z  * [new branch]        feat/runtime-map                         -> origin/feat/runtime-map
++2026-10-19T23:57:29.5765970Z  * [new branch]        feat/seat-guide                          -> origin/feat/seat-guide
++2026-10-19T23:57:29.5766333Z  * [new branch]        feat/seat-rule                           -> origin/feat/seat-rule
++2026-10-19T23:57:29.5766740Z  * [new branch]        feat/silent-main-guard                   -> origin/feat/silent-main-guard
++2026-10-19T23:57:29.5767348Z  * [new branch]        feat/stale-copies-hooks                  -> origin/feat/stale-copies-hooks
++2026-10-19T23:57:29.5767758Z  * [new branch]        feat/study-stop                          -> origin/feat/study-stop
++2026-10-19T23:57:29.5768101Z  * [new branch]        feat/tree                                -> origin/feat/tree
++2026-10-19T23:57:29.5768446Z  * [new branch]        feat/tree-briefs                         -> origin/feat/tree-briefs
++2026-10-19T23:57:29.5768822Z  * [new branch]        feat/trust-finds-pi                      -> origin/feat/trust-finds-pi
++2026-10-19T23:57:29.5769342Z  * [new branch]        feat/unclaimed-tests                     -> origin/feat/unclaimed-tests
++2026-10-19T23:57:29.5769761Z  * [new branch]        feat/unread-verdict-loud                 -> origin/feat/unread-verdict-loud
++2026-10-19T23:57:29.5770158Z  * [new branch]        feat/watchdog-exit                       -> origin/feat/watchdog-exit
++2026-10-19T23:57:29.5770554Z  * [new branch]        feat/win-claude-hooks                    -> origin/feat/win-claude-hooks
++2026-10-19T23:57:29.5770935Z  * [new branch]        feat/win-gate-tmp                        -> origin/feat/win-gate-tmp
++2026-10-19T23:57:29.5771423Z  * [new branch]        feat/win-impact-paths                    -> origin/feat/win-impact-paths
++2026-10-19T23:57:29.5771931Z  * [new branch]        feat/win-install-shape                   -> origin/feat/win-install-shape
++2026-10-19T23:57:29.5772899Z  * [new branch]        feat/win-leg-blocking                    -> origin/feat/win-leg-blocking
++2026-10-19T23:57:29.5773521Z  * [new branch]        feat/win-leg-flip                        -> origin/feat/win-leg-flip
++2026-10-19T23:57:29.5774084Z  * [new branch]        feat/win-line-endings                    -> origin/feat/win-line-endings
++2026-10-19T23:57:29.5774977Z  * [new branch]        feat/win-objective-golden                -> origin/feat/win-objective-golden
++2026-10-19T23:57:29.5776127Z  * [new branch]        feat/win-path-commands                   -> origin/feat/win-path-commands
++2026-10-19T23:57:29.5776590Z  * [new branch]        feat/win-pi-gate                         -> origin/feat/win-pi-gate
++2026-10-19T23:57:29.5776969Z  * [new branch]        feat/win-pi-handoff                      -> origin/feat/win-pi-handoff
++2026-10-19T23:57:29.5777398Z  * [new branch]        feat/win-pi-registration-test            -> origin/feat/win-pi-registration-test
++2026-10-19T23:57:29.5777837Z  * [new branch]        feat/win-post-edit-utf8                  -> origin/feat/win-post-edit-utf8
++2026-10-19T23:57:29.5778267Z  * [new branch]        feat/win-project-files                   -> origin/feat/win-project-files
++2026-10-19T23:57:29.5778686Z  * [new branch]        feat/win-python-template                 -> origin/feat/win-python-template
++2026-10-19T23:57:29.5779097Z  * [new branch]        feat/win-review-paths                    -> origin/feat/win-review-paths
++2026-10-19T23:57:29.5779646Z  * [new branch]        feat/win-review-stubs                    -> origin/feat/win-review-stubs
++2026-10-19T23:57:29.5780035Z  * [new branch]        feat/win-review-tests                    -> origin/feat/win-review-tests
++2026-10-19T23:57:29.5780424Z  * [new branch]        feat/win-session-start                   -> origin/feat/win-session-start
++2026-10-19T23:57:29.5781276Z  * [new branch]        feat/win-setup-tools                     -> origin/feat/win-setup-tools
++2026-10-19T23:57:29.5782116Z  * [new branch]        feat/win-skill-occupied                  -> origin/feat/win-skill-occupied
++2026-10-19T23:57:29.5783046Z  * [new branch]        feat/win-stale-copies                    -> origin/feat/win-stale-copies
++2026-10-19T23:57:29.5783764Z  * [new branch]        feat/win-template-tests                  -> origin/feat/win-template-tests
++2026-10-19T23:57:29.5784387Z  * [new branch]        main                                     -> origin/main
++2026-10-19T23:57:29.5785034Z  * [new branch]        seatmut/post-edit-win-pin                -> origin/seatmut/post-edit-win-pin
++2026-10-19T23:57:29.5785829Z  * [new branch]        seatmut/post-edit-win-survivors          -> origin/seatmut/post-edit-win-survivors
++2026-10-19T23:57:29.5786613Z  * [new branch]        seatmut/pwsh-lexer-oracle                -> origin/seatmut/pwsh-lexer-oracle
++2026-10-19T23:57:29.5787679Z  * [new branch]        seatmut/review-ledger-run-reviewer       -> origin/seatmut/review-ledger-run-reviewer
++2026-10-19T23:57:29.5788506Z  * [new branch]        seatmut/win-path-commands                -> origin/seatmut/win-path-commands
++2026-10-19T23:57:29.5789270Z  * [new branch]        seatmut/win-post-edit-utf8               -> origin/seatmut/win-post-edit-utf8
++2026-10-19T23:57:29.5790023Z  * [new branch]        seatmut2/post-edit-win-pin               -> origin/seatmut2/post-edit-win-pin
++2026-10-19T23:57:29.5790645Z  * [new tag]           v0.3.0                                   -> v0.3.0
++2026-10-19T23:57:29.5791100Z  * [new tag]           v0.4.0                                   -> v0.4.0
++2026-10-19T23:57:29.5791548Z  * [new tag]           v0.5.0                                   -> v0.5.0
++2026-10-19T23:57:29.5791992Z  * [new tag]           v0.6.0                                   -> v0.6.0
++2026-10-19T23:57:29.5792439Z  * [new tag]           v0.6.1                                   -> v0.6.1
++2026-10-19T23:57:29.5792888Z  * [new tag]           v0.6.10                                  -> v0.6.10
++2026-10-19T23:57:29.5793339Z  * [new tag]           v0.6.11                                  -> v0.6.11
++2026-10-19T23:57:29.5793789Z  * [new tag]           v0.6.12                                  -> v0.6.12
++2026-10-19T23:57:29.5794241Z  * [new tag]           v0.6.13                                  -> v0.6.13
++2026-10-19T23:57:29.5794708Z  * [new tag]           v0.6.14                                  -> v0.6.14
++2026-10-19T23:57:29.5795292Z  * [new tag]           v0.6.15                                  -> v0.6.15
++2026-10-19T23:57:29.5795755Z  * [new tag]           v0.6.16                                  -> v0.6.16
++2026-10-19T23:57:29.5796207Z  * [new tag]           v0.6.17                                  -> v0.6.17
++2026-10-19T23:57:29.5796655Z  * [new tag]           v0.6.18                                  -> v0.6.18
++2026-10-19T23:57:29.5797101Z  * [new tag]           v0.6.19                                  -> v0.6.19
++2026-10-19T23:57:29.5797549Z  * [new tag]           v0.6.2                                   -> v0.6.2
++2026-10-19T23:57:29.5797997Z  * [new tag]           v0.6.20                                  -> v0.6.20
++2026-10-19T23:57:29.5798447Z  * [new tag]           v0.6.21                                  -> v0.6.21
++2026-10-19T23:57:29.5798908Z  * [new tag]           v0.6.22                                  -> v0.6.22
++2026-10-19T23:57:29.5799356Z  * [new tag]           v0.6.23                                  -> v0.6.23
++2026-10-19T23:57:29.5799810Z  * [new tag]           v0.6.24                                  -> v0.6.24
++2026-10-19T23:57:29.5800256Z  * [new tag]           v0.6.3                                   -> v0.6.3
++2026-10-19T23:57:29.5800701Z  * [new tag]           v0.6.4                                   -> v0.6.4
++2026-10-19T23:57:29.5801144Z  * [new tag]           v0.6.5                                   -> v0.6.5
++2026-10-19T23:57:29.5801585Z  * [new tag]           v0.6.6                                   -> v0.6.6
++2026-10-19T23:57:29.5802030Z  * [new tag]           v0.6.7                                   -> v0.6.7
++2026-10-19T23:57:29.5802472Z  * [new tag]           v0.6.8                                   -> v0.6.8
++2026-10-19T23:57:29.5803695Z  * [new tag]           v0.6.9                                   -> v0.6.9
++2026-10-19T23:57:29.5804210Z  * [new ref]           353008c540e767f231e16de635c2679be01b1a30 -> pull/83/merge
++2026-10-19T23:57:29.5805589Z ##[endgroup]
++2026-10-19T23:57:29.5806023Z ##[group]Determining the checkout info
++2026-10-19T23:57:29.5806507Z ##[endgroup]
++2026-10-19T23:57:29.5806856Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
++2026-10-19T23:57:29.6245520Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
++2026-10-19T23:57:29.6598792Z ##[group]Checking out the ref
++2026-10-19T23:57:29.6605490Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force refs/remotes/pull/83/merge
++2026-10-19T23:57:30.4948447Z Note: switching to 'refs/remotes/pull/83/merge'.
++2026-10-19T23:57:30.4948951Z 
++2026-10-19T23:57:30.4949239Z You are in 'detached HEAD' state. You can look around, make experimental
++2026-10-19T23:57:30.4949786Z changes and commit them, and you can discard any commits you make in this
++2026-10-19T23:57:30.4950666Z state without impacting any branches by switching back to a branch.
++2026-10-19T23:57:30.4950959Z 
++2026-10-19T23:57:30.4951163Z If you want to create a new branch to retain commits you create, you may
++2026-10-19T23:57:30.4951673Z do so (now or later) by using -c with the switch command. Example:
++2026-10-19T23:57:30.4951956Z 
++2026-10-19T23:57:30.4952067Z   git switch -c <new-branch-name>
++2026-10-19T23:57:30.4952280Z 
++2026-10-19T23:57:30.4952388Z Or undo this operation with:
++2026-10-19T23:57:30.4952554Z 
++2026-10-19T23:57:30.4952652Z   git switch -
++2026-10-19T23:57:30.4952772Z 
++2026-10-19T23:57:30.4953004Z Turn off this advice by setting config variable advice.detachedHead to false
++2026-10-19T23:57:30.4953321Z 
++2026-10-19T23:57:30.4953773Z HEAD is now at 353008c5 Merge ee2cb4c9624bb4d858ca776a5cfdc92fe35fbd46 into c827fcf8e9e2e6cafce5f33cfeadefb74dcb5a96
++2026-10-19T23:57:30.5079772Z ##[endgroup]
++2026-10-19T23:57:30.5518313Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
++2026-10-19T23:57:30.5814376Z 353008c540e767f231e16de635c2679be01b1a30
++2026-10-19T23:57:30.6217167Z ##[group]Run actions/setup-node@v4
++2026-10-19T23:57:30.6217430Z with:
++2026-10-19T23:57:30.6217581Z   node-version: 22
++2026-10-19T23:57:30.6217739Z   always-auth: false
++2026-10-19T23:57:30.6217904Z   check-latest: false
++2026-10-19T23:57:30.6219920Z   token: ***
++2026-10-19T23:57:30.6220129Z env:
++2026-10-19T23:57:30.6220262Z   PI_VERSION: 1.0.2
++2026-10-19T23:57:30.6220418Z   PI_BEFORE: 2026-10-04T06:57:57Z
++2026-10-19T23:57:30.6220610Z   NANA_TEST_REQUIRE_COPIER: 1
++2026-10-19T23:57:30.6220786Z ##[endgroup]
++2026-10-19T23:57:30.7754550Z Found in cache @ C:\hostedtoolcache\windows\node\22.23.3\x64
++2026-10-19T23:57:30.7760931Z (node:9424) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
++2026-10-19T23:57:30.7761446Z (Use `node --trace-deprecation ...` to show where the warning was created)
++2026-10-19T23:57:30.7764126Z ##[group]Environment details
++2026-10-19T23:57:38.0446207Z node: v22.23.3
++2026-10-19T23:57:38.0446503Z npm: 10.9.9
++2026-10-19T23:57:38.0446644Z yarn: 1.22.22
++2026-10-19T23:57:38.0448253Z ##[endgroup]
++2026-10-19T23:57:38.2468223Z ##[group]Run astral-sh/setup-uv@v5
++2026-10-19T23:57:38.246

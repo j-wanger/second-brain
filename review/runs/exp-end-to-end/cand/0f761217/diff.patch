@@ -1,0 +1,247 @@
+diff --git a/packages/nana-pack/tests/immutable-review.test.mjs b/packages/nana-pack/tests/immutable-review.test.mjs
+index 0f1e1d17..a8efb5e3 100644
+--- a/packages/nana-pack/tests/immutable-review.test.mjs
++++ b/packages/nana-pack/tests/immutable-review.test.mjs
+@@ -6,6 +6,7 @@
+  * @effects disk (temporary repositories, worktrees and copies of appended prompt files), process (fake review launch).
+  * @errors failed assertions exit nonzero; unexpected process errors fail the test.
+  */
++import { killOwned, fileIdentity } from "./process-tree-helper.mjs";
+ import { tmpDir } from "./tmp-dir.mjs";
+ import { writeFakePi } from "./fake-pi.mjs";
+ import { awaitLaunchRecord } from "./launch-wait.mjs";
+@@ -234,9 +235,7 @@ const killedCheckout = killedRecord?.split("\n")[0] ?? "";
+ // clean it up itself, but the recovery run's own reclaim (the thing this check pins) may remove
+ // it before a canonicalize-at-use would get the chance to resolve it.
+ const killedCheckoutCanon = killedCheckout ? canonPath(killedCheckout) : "";
+-if (fs.existsSync(killedPidFile)) {
+-  try { process.kill(Number(fs.readFileSync(killedPidFile, "utf8").trim()), "SIGKILL"); } catch {}
+-}
++killOwned(fileIdentity(killedPidFile));
+ killedReview.kill("SIGKILL");
+ await killedClosed;
+ const staleBeforeRecovery = git(repo, "worktree", "list", "--porcelain");
+diff --git a/packages/nana-pack/tests/issue-watch.test.mjs b/packages/nana-pack/tests/issue-watch.test.mjs
+index 2bacd026..b7575470 100644
+--- a/packages/nana-pack/tests/issue-watch.test.mjs
++++ b/packages/nana-pack/tests/issue-watch.test.mjs
+@@ -21,7 +21,8 @@ import * as config from "../lib/frontier-summary-config.mjs";
+ import { GH_COMMAND_ENV } from "../lib/suite-records-config.mjs";
+ import { tmpDir } from "./tmp-dir.mjs";
+ import * as timing from "./issue-watch-timing.mjs";
+-import { killProcessTreeNoWait, pidAlive } from "../lib/process-tree.mjs";
++import { killOwned } from "./process-tree-helper.mjs";
++import { pidAlive } from "../lib/process-tree.mjs";
+ const ROOT = fileURLToPath(new URL("../../../", import.meta.url));
+ const TD = tmpDir(path.join(os.tmpdir(), "issue watch "));
+ const summaryGh = path.join(TD, "summary-gh.mjs");
+@@ -178,7 +179,7 @@ async function runCli({ startDelayMs = 0 } = {}) {
+ 				const missing = polls() < 3 ? "no third poll" : !/comment by example: .*command answer/.test(stdout) ? "no owner answer line" : restartAt === undefined ? "no restart line" : "no exit after restart";
+ 				expired = Object.assign(new Error(`CLI deadline: ${missing}`), { pid: child.pid, restartAt });
+ 				cleanup = setTimeout(() => reject(Object.assign(new Error(`${expired.message}; cleanup did not close child`), { pid: child.pid, restartAt })), timing.CLI_CLEANUP_MS);
+-				killProcessTreeNoWait(child.pid, { fallback: (signal) => child.kill(signal) });
++				killOwned(child, { group: true, tree: true, wait: false });
+ 			};
+ 			child.stdout.on("data", (data) => {
+ 				stdout += data;
+diff --git a/packages/nana-pack/tests/lane-checks.test.mjs b/packages/nana-pack/tests/lane-checks.test.mjs
+index 12b9dd31..f84fc042 100644
+--- a/packages/nana-pack/tests/lane-checks.test.mjs
++++ b/packages/nana-pack/tests/lane-checks.test.mjs
+@@ -14,12 +14,12 @@ import { join } from 'node:path';
+ import { fileURLToPath, pathToFileURL } from 'node:url';
+ import { tmpDir } from "./tmp-dir.mjs";
+ import { writeFakePi } from './fake-pi.mjs';
+-import { processStarts, windowsProcesses } from './process-tree-helper.mjs';
++import { killOwned, startTime, processStarts, windowsProcesses } from './process-tree-helper.mjs';
+ import { CASE_LIMIT_MS, withinCaseLimit } from './report-fixtures.mjs';
+ import { checkLane, laneCheckLines } from '../lib/lane-checks.mjs';
+ import { LANE_CHECK_PASS_FILE } from '../lib/test-runner-config.mjs';
+ import { buildEndRecord } from '../lib/build-records.mjs';
+-import { pidAlive, killProcessTree } from '../lib/process-tree.mjs';
++import { pidAlive } from '../lib/process-tree.mjs';
+ import { boundedSpawn, RELAY_BACKSTOP_MS, RELAY_PARENT_POLL_MS, RELAY_SIGNAL_GRACE_MS, RELAY_SETTLE_MS } from '../../nana-setup/lib/bounded-spawn.mjs';
+ 
+ function identify(pids) {
+@@ -68,9 +68,7 @@ async function fixture(action, baseSource = null, { first = '', afterCommit = ''
+     const starts = processStarts([...added.keys()]);
+     for (const member of added.values()) {
+       const start = starts.get(member.pid) ?? null;
+-      const startedAt = process.platform === 'win32'
+-        ? (Number(start) - 621355968000000000) / 10000
+-        : Date.parse(start);
++      const startedAt = startTime(start);
+       // A late first refresh must not adopt a process born after the record was written.
+       // Explicit track-only members have no record time and retain token matching.
+       const foreign = member.at !== undefined && startedAt > member.at;
+@@ -88,10 +86,7 @@ async function fixture(action, baseSource = null, { first = '', afterCommit = ''
+   const killRecorded = (pid, signal = 'SIGKILL', tree = true) => {
+     refresh();
+     const member = tracked.get(pid);
+-    if (member?.start && !member.foreign && processStarts([pid]).get(pid) === member.start) {
+-      if (tree) killProcessTree(pid, { signal, fallback: signal => { try { process.kill(pid, signal); } catch {} } });
+-      else { try { process.kill(pid, signal); } catch {} }
+-    }
++    if (member?.start && !member.foreign) killOwned({ pid, start: member.start }, { group: tree, tree, signal });
+   };
+   const awaitExit = async () => {
+     const deadline = Date.now() + RELAY_SIGNAL_GRACE_MS + RELAY_BACKSTOP_MS;
+diff --git a/packages/nana-pack/tests/review-ledger.test.mjs b/packages/nana-pack/tests/review-ledger.test.mjs
+index 0a29aa2a..bcf45698 100644
+--- a/packages/nana-pack/tests/review-ledger.test.mjs
++++ b/packages/nana-pack/tests/review-ledger.test.mjs
+@@ -11,6 +11,7 @@ import { spawn, spawnSync } from "node:child_process";
+ import * as fs from "node:fs";
+ import * as path from "node:path";
+ import { pathToFileURL } from "node:url";
++import { killOwned } from "./process-tree-helper.mjs";
+ import { awaitLaunchRecord } from "./launch-wait.mjs";
+ import { tmp, outs, bin, PI_REVIEW, PI_WORKER, LEDGER_CLI, mod, home, agent, auditFile, resDir, freshHome, env, pathForms, jsonl, roundsOf, verdictsOf, check, gitIn, repo, A, B, out, ledgerRun, ledgerCheck, reviewAt, finish } from "./review-ledger-fixture.mjs";
+ 
+@@ -44,10 +45,7 @@ import { tmp, outs, bin, PI_REVIEW, PI_WORKER, LEDGER_CLI, mod, home, agent, aud
+ 	A.at(3);
+ 	// req: R-714
+ 	check("the in-flight review remains visible to the locked store reader", /1 review\(s\) in flight/.test(ledgerCheck(["--item", "crash"]).stdout));
+-	// win32: a negative pid is not a process-group signal there (libuv's uv_kill → OpenProcess(-pid)
+-	// fails, ESRCH); taskkill /T reaches the same tree (k plus its hung grandchild) instead.
+-	if (process.platform === "win32") spawnSync("taskkill", ["/T", "/F", "/PID", String(k.pid)]);
+-	else process.kill(-k.pid, "SIGKILL");
++	killOwned(k, { group: true, tree: true });
+ 	await new Promise((r) => k.exitCode !== null || k.signalCode !== null ? r() : k.on("exit", r));
+ 	const deadPid = spawnSync(process.execPath, ["-e", "console.log(process.pid)"], { encoding: "utf8" }).stdout.trim();
+ 	fs.writeFileSync(path.join(agent, "review-ledger.lock"), deadPid);
+@@ -74,7 +72,7 @@ if (process.platform !== "win32") {
+ 		let stderr = ""; k.stderr.on("data", (d) => { stderr += d; });
+ 		const pidRecord = await awaitLaunchRecord(childPidFile, { closed: exited, isComplete: (text) => /^\d+\n$/.test(text) });
+ 		const grandchildPid = Number(pidRecord?.trim());
+-		if (k.exitCode === null && k.signalCode === null) process.kill(k.pid, sig);
++		killOwned(k, { signal: sig });
+ 		const code = await exited;
+ 		let grandchildAlive = pidRecord !== null; try { process.kill(grandchildPid, 0); } catch { grandchildAlive = false; }
+ 		const reservationReleased = launcher !== "review" || fs.readdirSync(resDir).length === 0;
+diff --git a/packages/nana-pack/tests/runtime-land.test.mjs b/packages/nana-pack/tests/runtime-land.test.mjs
+index 5325074b..705ea3e7 100644
+--- a/packages/nana-pack/tests/runtime-land.test.mjs
++++ b/packages/nana-pack/tests/runtime-land.test.mjs
+@@ -14,6 +14,7 @@ import * as path from "node:path";
+ import { fileURLToPath, pathToFileURL } from "node:url";
+ import { LAND_NOTE_PREFIX, LAND_TIP_ENV, TIP_DIGITS } from "../lib/land-config.mjs";
+ import * as productReportModule from "../../../scripts/product-report.mjs";
++import { killOwned, fileIdentity } from "./process-tree-helper.mjs";
+ import { tmpDir } from "./tmp-dir.mjs";
+ 
+ const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
+@@ -193,8 +194,8 @@ await check("off Windows, a stopped full locked run ends remembered orphan targe
+ 			assert.equal(await waitForPidsToEnd(descendantPids, STOP_WAIT_MS + 3000), true);
+ 			assert.equal(processIsGone(process.pid), false); assert.notEqual(exit.code ?? 1, 0); assert.equal(fs.existsSync(lockDir), false);
+ 		} finally {
+-			for (const file of pidFiles) { try { process.kill(Number(fs.readFileSync(file, "utf8")), "SIGKILL"); } catch {} }
+-			try { process.kill(child.pid, "SIGKILL"); } catch {}
++			for (const file of pidFiles) killOwned(fileIdentity(file));
++			killOwned(child);
+ 		}
+ 	}
+ });
+diff --git a/packages/nana-pack/tests/test-runner-parallel.test.mjs b/packages/nana-pack/tests/test-runner-parallel.test.mjs
+index cff77852..846d0623 100644
+--- a/packages/nana-pack/tests/test-runner-parallel.test.mjs
++++ b/packages/nana-pack/tests/test-runner-parallel.test.mjs
+@@ -17,6 +17,7 @@
+ // lines name (parsed from its source). Fixtures report their observations by writing JSON
+ // into $PROBE_OUT rather than printing, and derive overlap from {start, end} timestamps they record
+ // themselves — never from guessing at scheduling.
++import { killOwned, fileIdentity } from "./process-tree-helper.mjs";
+ import { tmpDir } from "./tmp-dir.mjs";
+ import { RUN_ALONE } from "../lib/test-runner-config.mjs";
+ import { HOOK_DEADLINE_MS, HOOK_PRODUCER_TIMEOUT_MS } from "../../nana-setup/lib/hook-producer.mjs";
+@@ -555,8 +556,8 @@ for (const [sig, expectedCode] of [["SIGINT", 130], ["SIGTERM", 143]]) {
+ 	const signalExit = await new Promise((resolve) => signalRunner.on("close", (code, signal) => resolve({ code, signal })));
+ 	const tree1Gone = pid1 > 0 && gone(pid1);
+ 	const tree2Gone = pid2 > 0 && gone(pid2);
+-	if (pid1 > 0 && !tree1Gone) { try { process.kill(pid1, "SIGKILL"); } catch {} }
+-	if (pid2 > 0 && !tree2Gone) { try { process.kill(pid2, "SIGKILL"); } catch {} }
++	if (pid1 > 0 && !tree1Gone) killOwned(fileIdentity(path.join(signalOut, "grandchild1.pid")));
++	if (pid2 > 0 && !tree2Gone) killOwned(fileIdentity(path.join(signalOut, "grandchild2.pid")));
+ 	signal1475Results.push(
+ 		!!tmp1 && !!tmp2 && tree1Gone && tree2Gone
+ 			&& !fs.existsSync(tmp1) && !fs.existsSync(tmp2)
+diff --git a/packages/nana-pack/tests/test-runner.test.mjs b/packages/nana-pack/tests/test-runner.test.mjs
+index 73aab590..85e5159d 100644
+--- a/packages/nana-pack/tests/test-runner.test.mjs
++++ b/packages/nana-pack/tests/test-runner.test.mjs
+@@ -21,6 +21,7 @@
+ // Each case gets its own TMPDIR so "the scratch dir is removed" can be asserted without racing
+ // other work on the machine.
+ // Run: node --experimental-strip-types packages/nana-pack/tests/test-runner.test.mjs
++import { killOwned, fileIdentity } from "./process-tree-helper.mjs";
+ import { tmpDir } from "./tmp-dir.mjs";
+ import { RECORD_FILE_ENV, RECORD_SCHEMA } from "../lib/suite-records-config.mjs";
+ import { WINDOWS_SKIPS } from "../lib/windows-skips-config.mjs";
+@@ -416,8 +417,7 @@ const rootE = mkRoot("E", {
+ 	].join("\n"),
+ });
+ const E = run(rootE);
+-const holder = Number(fs.readFileSync(path.join(E.out_dir, "holder.pid"), "utf8"));
+-try { process.kill(holder, "SIGKILL"); } catch {}
++killOwned(fileIdentity(path.join(E.out_dir, "holder.pid")));
+ // req: R-610
+ check("after a child exits the runner waits only a bounded drain for stdio to close", labelFor(E.out, "holder.test.mjs") === "PASS" && /stdio still open \d+s after exit/.test(E.out) && E.code === 0 && E.ms < 30000);
+ 
+@@ -459,7 +459,7 @@ for (const [sig, expectedCode] of [["SIGINT", 130], ["SIGTERM", 143]]) {
+ 	else signalRunner.send({ type: "runner-terminate", signal: sig });
+ 	const signalExit = await new Promise((resolve) => signalRunner.on("close", (code, signal) => resolve({ code, signal })));
+ 	const treeGone = grandchildPid > 0 && gone(grandchildPid);
+-	if (grandchildPid > 0 && !treeGone) { try { process.kill(grandchildPid, "SIGKILL"); } catch {} }
++	if (grandchildPid > 0 && !treeGone) killOwned(fileIdentity(path.join(signalOut, "grandchild.pid")));
+ 	signalResults.push(!!fileTmp && treeGone && !fs.existsSync(fileTmp)
+ 		&& emptyDir(signalTmp) && signalExit.code === expectedCode && signalOutput.includes(sig));
+ }
+diff --git a/packages/nana-pack/tests/watchdog-cpu.test.mjs b/packages/nana-pack/tests/watchdog-cpu.test.mjs
+index 053ae71e..96963038 100644
+--- a/packages/nana-pack/tests/watchdog-cpu.test.mjs
++++ b/packages/nana-pack/tests/watchdog-cpu.test.mjs
+@@ -6,6 +6,7 @@
+  * @effects disk (temporary fixtures and output files), process (pi-worker, fake pi, ps or PowerShell readers).
+  * @errors failed assertions or fixture time limits print FAIL and make the test exit nonzero.
+  */
++import { killOwned } from "./process-tree-helper.mjs";
+ import { tmpDir } from "./tmp-dir.mjs";
+ import { writeFakePi } from "./fake-pi.mjs";
+ import { spawn, spawnSync } from "node:child_process";
+@@ -43,11 +44,7 @@ const M3_CASE_GUARD_MS = 30_000; // chosen: four one-second reads plus cleanup s
+ const M4_CASE_GUARD_MS = 30_000; // chosen: three polls and one release read stay well inside 30 seconds.
+ 
+ function killTree(child) {
+-  if (!child?.pid) return;
+-  try {
+-    if (process.platform === "win32") spawnSync("taskkill", ["/T", "/F", "/PID", String(child.pid)], { stdio: "ignore" });
+-    else process.kill(-child.pid, "SIGKILL");
+-  } catch { /* already gone */ }
++  killOwned(child, { group: true, tree: true });
+ }
+ 
+ async function runProcess(command, args, options, limitMs, onStderr = () => {}) {
+diff --git a/packages/nana-pack/tests/worker-lane.test.mjs b/packages/nana-pack/tests/worker-lane.test.mjs
+index c8086cc4..358328f0 100644
+--- a/packages/nana-pack/tests/worker-lane.test.mjs
++++ b/packages/nana-pack/tests/worker-lane.test.mjs
+@@ -6,6 +6,7 @@
+  * @effects disk (OS temp fixtures and a slow CPU-sampler shim), process (git and worker subprocesses)
+  * @errors failed assertions exit nonzero
+  */
++import { killOwned, fileIdentity } from "./process-tree-helper.mjs";
+ import { tmpDir } from "./tmp-dir.mjs";
+ import { writeFakePi } from "./fake-pi.mjs";
+ import {
+@@ -238,10 +239,7 @@ check("R-2883: worker-lane's launcher runs a fake pi that holds one second to ex
+ 		&& hold2883?.timerFired === true && !samplerStarted2883
+ 		&& !samplerIsFirst(resolvedDefaultSampler2883, samplerShim2883) && !stubHasSampler2883,
+ 	JSON.stringify({ status: launch2883.status, signal: launch2883.signal, elapsedMs: launch2883.elapsedMs, stderrTail: launch2883.stderr?.trim().split(/\r?\n/).slice(-3).join(" | "), samplerName: samplerName2883, resolvedLaunchSampler: resolvedLaunchSampler2883, resolvedDefaultSampler: resolvedDefaultSampler2883, hold: hold2883, samplerStarted: samplerStarted2883, stubHasSampler: stubHasSampler2883 }));
+-if (samplerStarted2883) {
+-	const samplerPid = Number(fs.readFileSync(samplerMarker2883, "utf8"));
+-	if (samplerPid > 0) { try { process.kill(samplerPid, "SIGKILL"); } catch {} }
+-}
++if (samplerStarted2883) killOwned(fileIdentity(samplerMarker2883));
+ // req: R-2883
+ check("seal: worker-lane's launches have a 30-second limit and poll less often than that",
+ 	CHILD_LIMIT_MS === 30_000 && WORKER_POLL_SECS * 1000 > CHILD_LIMIT_MS,

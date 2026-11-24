@@ -1,0 +1,37 @@
+611a8bc39ab33aa0661e0591ea25618994d3b8d8
+Sun Oct 4 13:50:27 2026 -0400
+EARS form batch A1: astra r2 fixes (2 citation corrections, verifier seal tightened)
+
+MUST: R-759's citation was checking the diagnostic object, not the
+rendered remedy; astra's mutation (objective.ts:485, render the store
+in place of the object for "folder not writable") left it green.
+Replaced with "label is its own paragraph right before 'governing:'",
+which builds its expected text from the test's own object — verified:
+the mutation now fails it for all four folder-not-writable fixtures
+while the old citation stays green throughout.
+
+MUST: R-783 gained post-edit-file-queue.test.mjs's queue-sensitive
+assertions ("checker is gated while pi holds the file's mutation
+queue", "checker ran strictly after the queue was released"), kept
+alongside the command/digest cites. Verified: astra's mutation
+(nana-post-edit.ts:446, queue(abs, guarded) -> queue(ctx.cwd, guarded))
+turns both red while the original post-edit-hardening cites, which
+never exercise pi's queue, stay green.
+
+SHOULD: apply-batch.mjs's seal exception was a substring check, letting
+`EARS_ALLOWANCE === 157 || true` through since the valid text is still
+present. Replaced with one anchored regex over the complete trimmed
+line, requiring the title's and comparison's numbers to agree and match
+old or new allowance. Verified: astra's exact weakening now exits 1,
+naming the line; both round-1 mutation proofs still exit 1 (no
+regression).
+
+batch-a1.json updated to match. Verifier ALL CHECKS GREEN against
+--base main. Rail, map:check and the full suite stay green (every
+batch-touched file passes); the only non-environmental anomaly, an
+unrelated pi-review spawn-env flake in handoff-writer-role.test.mjs,
+passed cleanly in isolation and in both prior full runs.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_017csAddct6odxmmjefavpCV
+

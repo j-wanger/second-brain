@@ -1,0 +1,55 @@
+cc0061b64301cd82183d781f9e183a128ce77d8c
+Mon Oct 5 19:20:45 2026 -0400
+Astra r1 fixes: comment/string-aware gating, whitespace, six-form R-860 evidence
+
+Astra r1 (docs/reviews/map-test-links-2026-10-05/astra-r1.md): BLOCK 7/10.
+
+MUST 1 — text in a comment or a string created a false edge (confirmed
+pre-existing for the OLD patterns too, on main). Fixed once for all four
+import-detection patterns with codeMask(): a small, dependency-free,
+single-pass lexer that classifies source into code / line comment / block
+comment / quoted string / template-literal text / regex literal (a `/` is a
+regex start only when the previous significant token is one of the listed
+punctuators/keywords or start of input — nesting via a brace-depth stack per
+open template's `${...}`). A match is accepted only when the from/import
+keyword it starts with sits in a code region. New row R-860's continuation,
+R-863. Edge-set diff over nana-pi's own 172 modules: 0 removed, 0 added
+(245 before and after) — this repo's real sources hit none of these shapes.
+
+MUST 2 — whitespace around `.href`/`.pathname` and around `import.meta.url`'s
+dots now matches (folded into R-860, same clause).
+
+SHOULD 1 — R-860's evidence now parameterizes all SIX combinations of
+{bare, .href, .pathname} x {no second argument, a second argument}, each
+with a distinct target, in both packages/nana-pack/tests/code-map.test.mjs
+and the TS template's own fixture test. Mutation-verified in a scratch copy:
+astra's own exact repro (reject bare + a second argument) now fails exactly
+one of the six checks, not the whole suite passing; four further targeted
+mutations (drop the optional suffix / the optional second argument /
+pathname / href) each fail exactly their own subset and no others.
+
+SHOULD 2 — templates/_shared/working-under-nana-pi.md and AGENTS.md now say
+--impact lists mapped transitive callers including tests, and reports the
+GLOBAL count of test-root modules with no detected mapped import at all; a
+test with some detected imports may still have missing links the count does
+not show.
+
+REQUIREMENTS.md: R-863 added (the comment/string gate), R-860's evidence and
+requirement text updated (whitespace, six forms), Open Questions item 12
+records what codeMask knowingly does not handle (JSX, HTML comments, the
+regex/division heuristic's known miss after `)`/`]`).
+
+Also commits the review folder (briefs, worker-report.md, astra-r1.md,
+astra-r1.log) so the tree is clean before round 2.
+
+Re-verified: requirements-trace rail (all passed), code-map.test.mjs (all
+passed), templates-render.test.mjs (68/68), npm run map:check (0 problems),
+rendered TypeScript by hand (pnpm check: 62/62, 0 biome problems), rendered
+Python by hand (uv run pytest: 59/59), full npm test once (93 PASS / 1 FAIL —
+the same pre-existing readme-check environmental gap from missing root
+node_modules / apps/bench/.ext in this worktree, confirmed worktree-only by
+the seat). stage-key-persistence did not flake.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_017csAddct6odxmmjefavpCV
+

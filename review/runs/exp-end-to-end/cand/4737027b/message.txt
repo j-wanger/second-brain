@@ -1,0 +1,29 @@
+4737027bca66633444e6618f7173e8574335d18a
+Mon Oct 5 00:47:44 2026 -0400
+Seat follow-up: row+test the desk's builtin: acceptance, fix README, correct report
+
+R-943/R-944: an app manifest's builtin:<name> extensions entry is accepted with
+no filesystem check (near-miss builtin:/builtin:../x still rejected, same as a
+missing file), and spawnChild passes it through as literal -e builtin:<name> in
+manifest order, never through the project-path refusal. Tests in
+apps/desk/test/app-listener.test.mjs (zeta fixture + two near-miss manifests +
+an argv check), each row's mutation run and reverted, red output recorded in
+the worker report.
+
+apps/desk/README.md ~L142: "pi has no MCP" was wrong; states the real gap now
+(a narrowed spawn's --no-extensions also drops built-in MCP and the user's MCP
+servers with it, pi 1.0+; the picker neither lists nor re-adds them) — picker
+behavior unchanged.
+
+worker-report.md: corrected two wrong claims flagged by the seat. (1) The
+readme-check "pre-existing" problems were never pre-existing on main (main
+reads 0) — they are this worktree missing two gitignored paths (apps/bench/.ext,
+root node_modules) that a normal checkout has; this branch introduces zero
+README problems. (2) The report named the worker "Opus 5.5"; it is actually
+Claude Sonnet 5. Re-ran blocks.test.mjs, app-listener.test.mjs, the rail,
+map:check and readme:check with apps/bench/.ext symlinked in from the live
+checkout (read-only) for this one re-run, then removed it; tree left clean.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_017csAddct6odxmmjefavpCV
+

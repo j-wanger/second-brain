@@ -1,0 +1,387 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index a4e652fa..6bd196ac 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -1009,8 +1009,8 @@ Reads: A-061 · packages/nana-pack/bin/pi-worker.mjs
+ | R-2726 | WHERE the selected platform (including an injected platform) is not win32, IF the builder pid pi-worker recorded names a running process that started after pi-worker recorded it, or whose start time cannot be read, THEN the lane watcher shall signal no process and leave the lane lock in place. | implemented | `packages/nana-pack/tests/worker-claude.test.mjs::R-2726: off Windows, a recorded builder pid now held by a process started after the record is not signalled and the lane lock stays` |
+ | R-2727 | IF the builder pi-worker recorded still runs when the lane watcher's stop wait ends, or the platform is win32 and the builder was launched through cmd.exe, THEN the lane watcher shall leave the lane lock in place and still remove the lane's temp files. | implemented | `packages/nana-pack/tests/lane-watcher.test.mjs::R-2727: a watcher whose recorded builder still runs after the stop wait, or whose Windows builder ran through cmd.exe, keeps the lane lock and removes the temp files` |
+ | R-2728 | WHEN the lane watcher cleans up after one lane's pi-worker died, it shall leave another lane's running pi-worker, builder, watcher, temp folder and lane lock unchanged. | implemented | `packages/nana-pack/tests/worker-claude.test.mjs::R-2728: a hard kill of one lane's pi-worker while a second lane builds in the same temp folder leaves the second lane's build, files, lock and watcher untouched` |
+-| R-4370 | The test kill helper shall signal a spawned child only while its exit code and signal are both unset, signal a recorded pid only while its current start token equals the token read earlier or it started no later than its pid file was written, and signal each listed member under that member's own record whatever the leader's state. | implemented | `packages/nana-pack/tests/test-kills.test.mjs::R-4370: test signals require live child or recorded ownership independently for every member`; `packages/nana-pack/tests/worker-claude.test.mjs::builder pid-file cleanup preserves an unrelated live process and still kills its live builder` |
+-| R-4371 | IF a module under packages/*/tests or apps/bench/test outside fixture folders sends a process signal by a route other than the test kill helper, a child handle's kill method, a zero-signal probe or a signal to its own pid, and the scan's allowlist does not name that signal, THEN the test-kill scan shall fail naming its file, line and call. | implemented | `packages/nana-pack/tests/test-kills.test.mjs::R-4371: test-kill scan rejects unowned signals and stale pending entries` |
++| R-4370 | The test kill helper shall signal a spawned child only while its exit code and signal are both unset, signal a recorded pid only while its current start token equals the token read earlier or it started no later than its self-written pid file was written, and signal each listed member under that member's own record whatever the leader's state. | implemented | `packages/nana-pack/tests/test-kills.test.mjs::R-4370: test signals require live child or recorded ownership independently for every member`; `packages/nana-pack/tests/worker-claude.test.mjs::builder pid-file cleanup preserves an unrelated live process and still kills its live builder` |
++| R-4371 | IF a .js, .mjs or .cjs module under packages/*/tests or apps/bench/test outside fixture folders contains a direct or bare kill call, process.kill alias, call/apply or bracket access, un-injected named tree-kill call or namespace/dynamic import or require of process-tree.mjs, taskkill string or TASKKILL_COMMAND, shell kill with a numeric or variable pid, /bin/kill, pkill, killall, Stop-Process or .Kill( route outside the scan's single-occurrence allowlist, excluding zero-signal probes and signals to process.pid, THEN the test-kill scan shall fail naming its file, line and route. | implemented | `packages/nana-pack/tests/test-kills.test.mjs::R-4371: test-kill scan rejects unowned signals and stale exceptions` |
+ | R-2803 | The hard-kill temp check shall return, sorted, the name of every entry left in a case temp folder, file or folder, and report the folder empty only when it returns none. | implemented | `packages/nana-pack/tests/worker-claude.test.mjs::R-2803: the hard-kill temp check names every entry left in a case temp folder and calls it empty only when none is left` |
+ | R-1212 | IF pi-worker lane mode receives no `--lane-size` and the roster's larger-lane builder is not null, THEN it shall refuse before taking the worktree lock or starting pi, naming `largerBuilder`, `--lane-size larger` and `--lane-size small`. | implemented | `packages/nana-pack/tests/worker-lane.test.mjs::with a larger-lane builder set, a launch with no lane size, the --lane-size=larger form included, is refused before lock or spawn, naming largerBuilder and both sizes` |
+ | R-1400 | WHEN `nana-roster set` is given a roster slot, with or without the printed colon, followed by the tokens the roster command prints for a valid entry of that slot, `nana-roster set` shall write the user-scope nana-pack.json so that the roster resolver returns the previous roster with only that slot replaced, print on stdout the lines the roster command then prints and on stderr that slot's previous tokens, and exit 0. | implemented | `packages/nana-pack/tests/nana-roster-set.test.mjs::R-1400: set given a printed line's tokens replaces only that slot and prints the new roster and the old line, from an absent file and from a file roster` |
+@@ -1971,7 +1971,7 @@ Purpose: Wire supported Windows integrations in their platform form, skip unsupp
+ | R-2890 | WHEN the launch-limit judge finds a recorded pid still alive when its wait ends, it shall report that run not ended, name that pid with its probe result, and signal no process. | implemented | `packages/nana-setup/tests/pi-launch-limits.test.mjs::R-2890: a recorded pid still alive when the judge's wait ends makes the run read not ended, is named with its probe result, and is left running` |
+ | R-2891 | IF the launch-limit judge first probes a run at or after the earliest start time its records carry plus HANG_MS less SELF_EXIT_MARGIN_MS, or any record carries no start time, THEN it shall report that run not ended, naming the reason. | untested | Judge behaviour remains; preventive fixture-judge check removed. |
+ | R-2892 | IF the launch-limit judge's probe of a recorded pid fails with an error code other than ESRCH, or a record holds a pid or ppid that is not a positive integer, THEN the judge shall report that run not ended, naming the error code or the record. | untested | Judge behaviour remains; preventive fixture-judge check removed. |
+-| R-2893 | Every call to a function named kill in the launch-limit test file shall be the probe's kill(pid, 0), process.kill(-child.pid, …), process.kill(group ? -child.pid : child.pid, …), process.kill(relayPid, …) or child.kill(…); the file imports no tree-kill helper and starts no taskkill or kill command. | implemented | `packages/nana-setup/tests/pi-launch-limits.test.mjs::R-2893: the launch-limit test signals only through its allowed kill calls, imports no tree-kill helper and starts no kill command` |
++| R-2893 | The launch-limit test file shall signal only through killOwned, probe only with kill(pid, 0), import no product tree-kill helper and start no taskkill or kill command. | implemented | `packages/nana-setup/tests/pi-launch-limits.test.mjs::R-2893: the launch-limit test signals only through killOwned, probes with kill(pid, 0) and starts no kill command` |
+ | R-2894 | The launch-limit test shall give a fixture's process tree a sealed 6-second start allowance apart from the parent-kill bound and a sealed 1-second self-exit margin, with the allowance plus the relay settle window plus the stop margin ending at least the self-exit margin before the fixture hang, and the allowance plus the parent-kill bound ending before it. | implemented | `packages/nana-setup/tests/pi-launch-limits.test.mjs::R-2894: a fixture tree gets a sealed 6-second start allowance apart from the parent-kill bound and a sealed 1-second self-exit margin, and a stopped launch returns at least that margin before the fixture's hang` |
+ | R-2895 | WHEN a fixture's pi starts its child later than the default poll but inside the start allowance, the parent-kill check shall count that launch started. | implemented | `packages/nana-setup/tests/pi-launch-limits.test.mjs::R-2895: the parent-kill check counts a launch whose pi starts its child after the default poll but inside the start allowance as started` |
+ 
+diff --git a/docs/known-bugs/FEAT-006.md b/docs/known-bugs/FEAT-006.md
+index bbc92e30..ce2f17e7 100644
+--- a/docs/known-bugs/FEAT-006.md
++++ b/docs/known-bugs/FEAT-006.md
+@@ -1,6 +1,8 @@
+ # FEAT-006 — known bugs
+ 
+-- Owned test cleanup (owned-kill): POSIX start tokens have whole-second precision, so a pid reused within its record's second can read as ours; Linux lstart rests on a boot time that can move by a second, so the non-blocking leg can skip token-mode cleanup or adopt a pid reused within a second of its record; after a spawned leader exits, POSIX group cleanup reaches only members with records, so watchdog-cpu's guard and review-ledger case 6 no longer group-kill orphan pipe holders, which end on their own 30 s and 60 s limits; the record-time rule trusts file mtimes and the system clock; a token identity proves ownership only when read while the process was known to be ours, and the scan cannot see a token read at kill time; four pi-launch-limits calls await their own lane.
++- Owned test cleanup (owned-kill): POSIX start tokens have whole-second precision, so a pid reused within its record's second can read as ours; Linux lstart rests on a boot time that can move by a second, so the non-blocking leg can skip token-mode cleanup or adopt a pid reused within a second of its record; after a spawned leader exits, POSIX group cleanup reaches only members with records, so watchdog-cpu's guard and review-ledger case 6 no longer group-kill orphan pipe holders, which end on their own 30 s and 60 s limits; the record-time rule trusts file mtimes and the system clock; a token identity proves ownership only when read while the process was known to be ours, and the scan cannot see a token read at kill time.
++
++- Owned test cleanup residuals (owned-kill review): an unreadable identity now skips cleanup at MM6, immutable-review and test-runner (NOTE-2); Windows tree kills retain a query-to-signal window (NOTE-3); the walk path can report a signal it did not send (NOTE-5); R-2721 can pass on a fallback single kill (NOTE-6); issue-watch's deadline handler loses group reach after the child exits (NOTE-7); the source scan does not resolve dynamically assembled command names or module paths, aliases of imported tree helpers, or computed process properties, does not scan other source extensions, and treats injected product-tree seams and kill-function defaults as non-signalling.
+ 
+ - index-only states (a staged force-add of an ignored file; `git rm --cached` of an unchanged file left on disk) can change step 13's selection without changing the lane-check key (lane-check-skip review 2, 2026-11-12)
+ - Windows: lane-checks R-4022 failed in `onBase=true, relayDelay=7000` on fdb244a4 (check pid 9280), 29829cc3 (child pid 2836) and a4e96edc (cmd.exe pid 8476); fdb244a4 predates the identity check and used pid liveness alone, so any reused pid counted as survival; 29829cc3 and a4e96edc counted a reused pid only when its identity was unread; inferred cause: Windows reused the killed pid, confirmed only when a Windows `R-4022 note:` names a holder other than node.exe or cmd.exe; the stop checks now require the start token read while the check ran and distinguish reused pids from pids that exited during the query; `survived the stop` means a real kill gap, while `process identity query failed` or `no start token for running pid` means a slow or failed PowerShell query, does not show a kill gap, and still counts against 29 consecutive clean Windows legs; residual: a killed query that exits 1 with no output or partial output still reads as no survivors; two verbose main runs since d4e46d45 printed `exited during the identity query` notes and none named a holder (lane-checks-strict, 2026-11-13)
+diff --git a/packages/nana-pack/tests/process-tree-helper.mjs b/packages/nana-pack/tests/process-tree-helper.mjs
+index 96ea17b1..106259ee 100644
+--- a/packages/nana-pack/tests/process-tree-helper.mjs
++++ b/packages/nana-pack/tests/process-tree-helper.mjs
+@@ -56,7 +56,9 @@ export function startTime(token, { platform = process.platform } = {}) {
+ 	return platform === "win32" ? (Number(token) - 621355968000000000) / 10000 : Date.parse(token);
+ }
+ 
+-/** A pid file vouches only for a process born no later than its write time. */
++/** A self-written pid file vouches only for its writer, born before its own write.
++ * A parent's record of a child cannot vouch: its mtime can precede the child's OS start time.
++ */
+ export function fileIdentity(file) {
+ 	try {
+ 		const text = fs.readFileSync(file, "utf8");
+diff --git a/packages/nana-pack/tests/test-kills.test.mjs b/packages/nana-pack/tests/test-kills.test.mjs
+index 8bf8e4d9..34b6b3c9 100644
+--- a/packages/nana-pack/tests/test-kills.test.mjs
++++ b/packages/nana-pack/tests/test-kills.test.mjs
+@@ -32,12 +32,18 @@ await check("R-4370: test signals require live child or recorded ownership indep
+ 		platform: "darwin",
+ 	};
+ 	const child = new ChildProcess(); child.pid = 42; child.exitCode = 0;
++	child.kill = (...args) => { calls.push(args); return true; };
+ 	assert.deepEqual(killOwned(child, { ...seams, tree: true, platform: "win32" }), []);
+ 	assert.deepEqual(commands, []); assert.deepEqual(calls, []);
+-	child.exitCode = null;
++	child.exitCode = null; child.signalCode = "SIGKILL";
++	for (const options of [{ group: true }, { group: true, platform: "win32" }, { tree: true, platform: "win32" }]) {
++		assert.deepEqual(killOwned(child, { ...seams, ...options }), []);
++		assert.deepEqual(commands, []); assert.deepEqual(calls, []); assert.deepEqual(queries, []);
++	}
++	child.signalCode = null;
+ 	assert.deepEqual(killOwned(child, { ...seams, tree: true, platform: "win32" }), [42]);
+ 	assert.equal(commands.length, 1);
+-	assert.deepEqual(commands[0].slice(0, 2), ["task" + "kill", ["/T", "/F", "/PID", "42"]]);
++	assert.deepEqual(commands[0].slice(0, 2), [["task", "kill"].join(""), ["/T", "/F", "/PID", "42"]]);
+ 	assert.deepEqual(killOwned({ pid: 43, start: "different" }, seams), []);
+ 	assert.deepEqual(killOwned({ pid: 43, start: token }, seams), [43]);
+ 	assert.equal(calls.length, 1);
+@@ -103,19 +109,19 @@ function testSources(root) {
+ // Keep the scan's own vocabulary split, as in the launch-limits source check.
+ const signalCall = ["process", "kill"].join(".");
+ const bareCall = "ki" + "ll";
+-const treeCommand = "task" + "kill";
+-const pendingFile = "packages/nana-setup/tests/pi-launch-limits.test.mjs";
+-const pendingReason = "R-2893 pins this file's kill shapes; follow-up lane";
+-const pending = [
+-	'group ? -child.pid : child.pid, "SIGKILL"',
+-	'relayPid, "SIGINT"',
+-	'-child.pid, "SIGINT"',
+-	'relayPid, "SIGKILL"',
+-].map(args => ({ file: pendingFile, text: `${signalCall}(${args})`, reason: pendingReason }));
+-const permanent = new Set([
+-	"packages/nana-pack/tests/process-tree-helper.mjs", // The ownership boundary.
+-	"packages/nana-pack/tests/process-tree.test.mjs", // Product stubs and its live spawned child.
+-]);
++const treeCommand = ["task", "kill"].join("");
++// Every exception names one source occurrence, never an entire test module.
++const productTest = "packages/nana-pack/tests/process-tree.test.mjs";
++const allowedSites = [
++	{ file: productTest, text: "killProcessTree(parent.pid)", reason: "live spawned ChildProcess owned by this case" },
++	...[`"POSIX must not start ${treeCommand}"`, `"${treeCommand}"`,
++		`"R-2657: on Windows both forms start ${treeCommand} /T /F /PID once without a shell, signal no group, call the fallback once when ${treeCommand} cannot start or exits non-zero, and contain a throwing fallback"`,
++		`"R-2658: a pid of 0, 1, -1, 1.5, NaN, null or undefined signals nothing, starts no ${treeCommand} and calls no fallback"`,
++		`"R-2657: Windows ${treeCommand} reaches a real child tree without a shell"`,
++		`"SKIP R-2657: Windows ${treeCommand} reaches a real child tree without a shell"`,
++	].map(text => ({ file: productTest, text, reason: "stub assertion or report text, not a command launch" })),
++	{ file: "packages/nana-pack/tests/worker-claude.test.mjs", text: `"R-2721: Windows: ${treeCommand} /F /T of pi-worker's tree while a directly launched builder runs leaves no temp file, no lane lock and no watcher"`, reason: "report title, not a command launch" },
++];
+ function signalSites(source) {
+ 	const hits = [];
+ 	const add = (index, text) => { if (!hits.some(hit => hit.index === index)) hits.push({ index, text }); };
+@@ -124,35 +130,108 @@ function signalSites(source) {
+ 		const { args, end } = callArguments(source, match.index + match[0].lastIndexOf("("));
+ 		if (args[1] !== "0" && args[0] !== "process.pid") add(match.index, source.slice(match.index, end));
+ 	}
+-	const imported = ["kill" + "ProcessTree", "kill" + "ProcessTreeNoWait", "kill" + "Tree", "signal" + "TreeTargets"];
+-	for (const match of source.matchAll(/import\s*\{[^}]*\}\s*from\s*["'][^"']*process-tree\.mjs["']/g)) {
+-		if (imported.some(name => new RegExp(`\\b${name}\\b`).test(match[0]))) add(match.index, match[0]);
++	const processAccess = new RegExp(`\\bprocess\\s*(?:\\.\\s*${bareCall}\\b|\\[\\s*["']${bareCall}["']\\s*\\])`, "g");
++	for (const match of source.matchAll(processAccess)) {
++		const rest = source.slice(match.index + match[0].length);
++		// A direct call was handled above; other accesses can alias or bind the signal route.
++		if (/^\s*\(/.test(rest) && match[0] === signalCall) continue;
++		if (/^\s*\(/.test(rest)) {
++			const open = match.index + match[0].length + rest.indexOf("(");
++			const { args } = callArguments(source, open);
++			if (args[1] === "0" || args[0] === "process.pid") continue;
++		}
++		// Passing the function as an injected default does not itself signal anything.
++		if (/\bkill\s*=\s*$/.test(source.slice(0, match.index)) && /^\s*[,})]/.test(rest)) continue;
++		add(match.index, match[0]);
++	}
++	for (const match of source.matchAll(/\bimport\s*\{([^}]+)\}\s*from\s*["'][^"']*process-tree\.mjs["']/g)) {
++		for (const binding of match[1].split(",")) {
++			const [name, alias] = binding.trim().split(/\s+as\s+/);
++			if (!["kill" + "ProcessTree", "kill" + "ProcessTreeNoWait", "kill" + "Tree", "signal" + "TreeTargets"].includes(name)) continue;
++			for (const call of source.matchAll(new RegExp(`\\b${alias ?? name}\\s*\\(`, "g"))) {
++				const { args, end } = callArguments(source, call.index + call[0].lastIndexOf("("));
++				// Product seam tests inject their signalling and launcher functions.
++				if (/\b(?:kill|run|start)\s*:/.test(args[1] ?? "")) continue;
++				add(call.index, source.slice(call.index, end));
++			}
++		}
+ 	}
+-	const quoted = new RegExp(`["']${treeCommand}["']`, "g");
+-	for (const match of source.matchAll(quoted)) add(match.index, match[0]);
+-	const shell = new RegExp(`\\b(?:${bareCall}\\s+-(?:[0-9]+|[A-Z]+)\\b|${bareCall}\\s+\\$|${["p" + bareCall, bareCall + "all", "Stop" + "-Process"].join("|")})`, "gi");
++	for (const match of source.matchAll(/\b(?:import\s+\*\s+as\s+\w+\s+from\s*["'][^"']*process-tree\.mjs["']|(?:import|require)\s*\(\s*["'][^"']*process-tree\.mjs["']\s*\))/g)) add(match.index, match[0]);
++	// String/template contents count even when the command has a prefix or .exe suffix.
++	const strings = /(["'`])(?:\\[\s\S]|(?!\1)[^\\])*?\1/g;
++	for (const match of source.matchAll(strings)) {
++		if (match[0].toLowerCase().includes(treeCommand)) add(match.index, match[0]);
++	}
++	const concatenated = /(["'])(?:[^"'\\]|\\.)*\1(?:\s*\+\s*(["'])(?:[^"'\\]|\\.)*\2)+/g;
++	for (const match of source.matchAll(concatenated)) {
++		const text = [...match[0].matchAll(strings)].map(part => part[0].slice(1, -1)).join("");
++		if (text.toLowerCase().includes(treeCommand)) add(match.index, match[0]);
++	}
++	const commandName = new RegExp(`\\b${["TASK", "KILL_COMMAND"].join("")}\\b`, "g");
++	for (const match of source.matchAll(commandName)) add(match.index, match[0]);
++	const shell = new RegExp(`(?:/bin/${bareCall}\\b|\\b${bareCall}\\s+(?:-(?:[0-9]+|[A-Z]+)\\b|[0-9]+\\b|["']?\\$)|\\b${["p" + bareCall, bareCall + "all", "Stop" + "-Process"].join("|")}\\b)`, "gi");
+ 	for (const match of source.matchAll(shell)) add(match.index, match[0]);
+-	const dotNet = new RegExp(`\\.${"Ki" + "ll"}\\s*\\(\\s*\\)`, "g");
++	const dotNet = new RegExp(`\\.${"Ki" + "ll"}\\s*\\(`, "g");
+ 	for (const match of source.matchAll(dotNet)) add(match.index, match[0]);
+ 	const spawned = new RegExp(`\\b(?:spawn(?:Sync)?|exec(?:File)?(?:Sync)?)\\s*\\(\\s*(["'])${bareCall}\\1`, "g");
+ 	for (const match of source.matchAll(spawned)) add(match.index, match[0]);
+ 	return hits.sort((a, b) => a.index - b.index);
+ }
+ 
+-// req: R-4371
+-await check("R-4371: test-kill scan rejects unowned signals and stale pending entries", () => {
+-	const root = fileURLToPath(new URL("../../../", import.meta.url));
++function scanProblems(root, allowlist = allowedSites) {
+ 	const problems = [], seen = new Set();
+ 	for (const file of testSources(root)) {
+-		if (permanent.has(file)) continue;
++		if (file === "packages/nana-pack/tests/process-tree-helper.mjs") continue;
+ 		const source = fs.readFileSync(path.join(root, file), "utf8");
+ 		for (const hit of signalSites(source)) {
+-			const allowed = pending.find(entry => entry.file === file && entry.text === hit.text);
++			const allowed = allowlist.find(entry => !seen.has(entry) && entry.file === file && entry.text === hit.text);
+ 			if (allowed) { seen.add(allowed); continue; }
+ 			const line = source.slice(0, hit.index).split("\n").length;
+ 			problems.push(`${file}:${line}:${hit.text}`);
+ 		}
+ 	}
+-	for (const entry of pending) if (!seen.has(entry)) problems.push(`${entry.file}: pending signal no longer occurs: ${entry.text} (${entry.reason})`);
++	for (const entry of allowlist) if (!seen.has(entry)) problems.push(`${entry.file}: allowed signal no longer occurs: ${entry.text} (${entry.reason})`);
++	return problems;
++}
++
++// req: R-4371
++await check("R-4371: test-kill scan rejects unowned signals and stale exceptions", () => {
++	const scratch = tmpDir(path.join(os.tmpdir(), "test-kill-scan-"));
++	const file = "packages/probe/tests/route.mjs";
++	try {
++		fs.mkdirSync(path.dirname(path.join(scratch, file)), { recursive: true });
++		const treePath = "../lib/process-tree.mjs";
++		const routes = [
++			`spawn("prefix ${treeCommand}.exe /T")`,
++			`exec(\`prefix ${treeCommand} /T\`)`,
++			`spawn("${treeCommand.slice(0, 2)}" + "${treeCommand.slice(2)}.exe")`,
++			`spawn(${["TASK", "KILL_COMMAND"].join("")})`,
++			`import * as tree from "${treePath}";`,
++			`const tree = await import("${treePath}");`,
++			`const tree = require("${treePath}");`,
++			`${signalCall}.call(process, 42, "SIGKILL")`,
++			`${signalCall}.apply(process, [42, "SIGKILL"])`,
++			`process["${bareCall}"](42, "SIGKILL")`,
++			`const stop = ${signalCall}; stop(42, "SIGKILL")`,
++			`exec('${bareCall} 42')`, `exec('${bareCall} "$pid"')`,
++			`exec('/bin/${bareCall} 42')`, `exec('Get-Process -Id 42 | % { $_.${"Ki" + "ll"}(42) }')`,
++			`import { ${"kill" + "ProcessTree"} as stop } from "${treePath}"; stop(42);`,
++		];
++		for (const route of routes) for (const ending of ["\n", "\r\n", " \t\n", ""]) {
++			fs.writeFileSync(path.join(scratch, file), `// route fixture${ending || "\n"}${route}${ending}`);
++			const hits = scanProblems(scratch, []);
++			assert.ok(hits.length > 0 && hits.every(hit => hit.startsWith(`${file}:2:`)), `missed route: ${route}`);
++		}
++		const text = `${signalCall}(42, "SIGKILL")`;
++		const exception = [{ file, text, reason: "scratch owned call" }];
++		fs.writeFileSync(path.join(scratch, file), text);
++		assert.deepEqual(scanProblems(scratch, exception), []);
++		fs.writeFileSync(path.join(scratch, file), `${text};\n${text}`);
++		assert.equal(scanProblems(scratch, exception).length, 1, "one exception must not cover two occurrences");
++		fs.writeFileSync(path.join(scratch, file), "");
++		assert.equal(scanProblems(scratch, exception).length, 1, "stale exception must fail");
++	} finally { fs.rmSync(scratch, { recursive: true, force: true }); }
++	const root = fileURLToPath(new URL("../../../", import.meta.url));
++	const problems = scanProblems(root);
+ 	assert.deepEqual(problems, [], `${problems.length} unowned or stale signal calls\n${problems.join("\n")}`);
+ });
+diff --git a/packages/nana-pack/tests/test-runner-parallel.test.mjs b/packages/nana-pack/tests/test-runner-parallel.test.mjs
+index 846d0623..dc7a9c95 100644
+--- a/packages/nana-pack/tests/test-runner-parallel.test.mjs
++++ b/packages/nana-pack/tests/test-runner-parallel.test.mjs
+@@ -522,8 +522,7 @@ const hangFixture1475 = (n) => [
+ 	'import * as fs from "node:fs";',
+ 	`fs.writeFileSync(process.env.PROBE_OUT + "/active-file-tmp${n}.txt", process.env.TMPDIR);`,
+ 	"// chosen: 15s exceeds the signal case's readiness window, and bounds both processes.",
+-	'const grandchild = spawn(process.execPath, ["-e", "setTimeout(() => {}, 15000)"], { stdio: "ignore" });',
+-	`fs.writeFileSync(process.env.PROBE_OUT + "/grandchild${n}.pid", String(grandchild.pid));`,
++	`spawn(process.execPath, ["-e", "require('node:fs').writeFileSync(process.env.PROBE_OUT + '/grandchild${n}.pid', String(process.pid));setTimeout(() => {}, 15000)"], { stdio: "ignore" });`,
+ 	"setTimeout(() => process.exit(0), 15000);",
+ 	"",
+ ].join("\n");
+diff --git a/packages/nana-pack/tests/test-runner.test.mjs b/packages/nana-pack/tests/test-runner.test.mjs
+index 85e5159d..c68ecfb6 100644
+--- a/packages/nana-pack/tests/test-runner.test.mjs
++++ b/packages/nana-pack/tests/test-runner.test.mjs
+@@ -409,9 +409,8 @@ const rootE = mkRoot("E", {
+ 		'import * as fs from "node:fs";',
+ 		// detached + stdio:inherit: it leaves the group, survives the group kill, and holds the
+ 		// stdout the runner is reading
+-		'const g = spawn(process.execPath, ["-e", "setTimeout(()=>{},60000)"], { stdio: "inherit", detached: true });',
++		'const g = spawn(process.execPath, ["-e", "require(\'node:fs\').writeFileSync(process.env.PROBE_OUT + \'/holder.pid\', String(process.pid));setTimeout(()=>{},60000)"], { stdio: "inherit", detached: true });',
+ 		"g.unref();",
+-		'fs.writeFileSync(process.env.PROBE_OUT + "/holder.pid", String(g.pid));',
+ 		'console.log("PASS spawned a detached stdout holder, then exited");',
+ 		"",
+ 	].join("\n"),
+@@ -428,8 +427,7 @@ const rootSignal = mkRoot("signal", {
+ 		'import * as fs from "node:fs";',
+ 		'fs.writeFileSync(process.env.PROBE_OUT + "/active-file-tmp.txt", process.env.TMPDIR);',
+ 		'// chosen: 15s exceeds the signal case\'s readiness window, and bounds both processes.',
+-		'const grandchild = spawn(process.execPath, ["-e", "setTimeout(() => {}, 15000)"], { stdio: "ignore" });',
+-		'fs.writeFileSync(process.env.PROBE_OUT + "/grandchild.pid", String(grandchild.pid));',
++		'spawn(process.execPath, ["-e", "require(\'node:fs\').writeFileSync(process.env.PROBE_OUT + \'/grandchild.pid\', String(process.pid));setTimeout(() => {}, 15000)"], { stdio: "ignore" });',
+ 		'// chosen: 15s exceeds the signal case\'s readiness window and bounds the child fixture.',
+ 		'setTimeout(() => process.exit(0), 15000);',
+ 		"",
+diff --git a/packages/nana-pack/tests/worker-claude.test.mjs b/packages/nana-pack/tests/worker-claude.test.mjs
+index 852bbb9f..ce9ff76a 100644
+--- a/packages/nana-pack/tests/worker-claude.test.mjs
++++ b/packages/nana-pack/tests/worker-claude.test.mjs
+@@ -123,8 +123,7 @@ if (prompt && process.env.WC_PROMPT_COPY) fs.copyFileSync(prompt, process.env.WC
+ if (settings && process.env.WC_SETTINGS_COPY) fs.copyFileSync(settings, process.env.WC_SETTINGS_COPY);
+ if (process.env.WC_PID_FILE) fs.writeFileSync(process.env.WC_PID_FILE, String(process.pid));
+ if (process.env.WC_GRANDCHILD) {
+-	const grand = require("node:child_process").spawn(process.execPath, ["-e", "setInterval(()=>{},100000)"], { stdio: "ignore" });
+-	if (process.env.WC_PID_FILE) fs.writeFileSync(process.env.WC_PID_FILE + ".grand", String(grand.pid));
++	require("node:child_process").spawn(process.execPath, ["-e", "if(process.env.WC_PID_FILE)require('node:fs').writeFileSync(process.env.WC_PID_FILE+'.grand',String(process.pid));setInterval(()=>{},100000)"], { stdio: "ignore" });
+ 	process.on("SIGTERM", () => {});
+ }
+ const record = { argv: args, cwd: process.cwd(), prompt, settings, settingsMode: settings ? fs.statSync(settings).mode : null, lock: process.env.WC_LOCK ? fs.existsSync(process.env.WC_LOCK) : false, env: Object.fromEntries(["NANA_ROLE","NANA_WORKTREE_ROOT","NANA_HANDOFF","CLAUDE_CODE_DISABLE_AUTO_MEMORY","BASH_DEFAULT_TIMEOUT_MS","BASH_MAX_TIMEOUT_MS","CLAUDE_CONFIG_DIR", ...${JSON.stringify(Object.keys(credentialStripEnv(process.env)))}].map((name) => [name, process.env[name] ?? null])) };
+@@ -750,7 +749,6 @@ try {
+ 		// This process is a direct test child, never a descendant of a fixture worker.
+ 		const unrelated = spawn(process.execPath, ["-e", "process.on('message',()=>process.send('alive'))"], { detached: true, env: { ...process.env, NODE_OPTIONS: "" }, stdio: ["ignore", "ignore", "ignore", "ipc"] });
+ 		const builder = spawn(process.execPath, [script], { detached: true, stdio: "ignore" });
+-		fs.writeFileSync(`${pidFile}.parent`, String(builder.pid));
+ 		const unrelatedClosed = closeOf(unrelated), builderClosed = closeOf(builder);
+ 		try {
+ 			assert.ok(await waitFor(() => fs.existsSync(pidFile), builder), "the fake builder must publish its pid while alive");
+@@ -772,7 +770,7 @@ try {
+ 			const old = new Date(Date.now() - 60_000); fs.utimesSync(foreignFile, old, old);
+ 			assert.deepEqual(killOwned(fileIdentity(foreignFile), { group: true }), [], "probe (b): record time");
+ 			assert.ok(await ping(), "probe (b): cleanup killed an unrelated live process");
+-			assert.deepEqual(killOwned(fileIdentity(`${pidFile}.parent`), { group: true }), [builder.pid], "still-kills: parent-written record");
++			assert.deepEqual(killOwned(fileIdentity(pidFile), { group: true }), [builder.pid], "still-kills: self-written record");
+ 			const ended = await builderClosed;
+ 			assert.ok(process.platform === "win32" ? ended.code !== null : ended.signal === "SIGKILL", "identity-checked cleanup must still kill the live fake builder");
+ 		} finally {
+@@ -786,7 +784,7 @@ try {
+ } catch (error) { check(cleanupSafetyTitle, false, error.stack ?? String(error)); }
+ 
+ const startWrappedWorker = ({ args, env, leader = false }) => {
+-	const script = leader ? "sleep 30 & echo $! > \"$1\"; shift; exec \"$@\"" : "cd \"$1\" && shift && exec \"$@\"";
++	const script = leader ? "sh -c 'echo $$ > \"$1\"; exec sleep 30' sh \"$1\" & shift; exec \"$@\"" : "cd \"$1\" && shift && exec \"$@\"";
+ 	const prefix = leader ? [path.join(TEMP, "worker-sibling.pid")] : [LANE];
+ 	return spawn("bash", ["-c", script, "hkw", ...prefix, process.execPath, ...args], { cwd: LANE, env: baseEnv(env), stdio: "ignore", detached: true });
+ };
+diff --git a/packages/nana-setup/tests/pi-launch-limits.test.mjs b/packages/nana-setup/tests/pi-launch-limits.test.mjs
+index 16017272..cf9a4a18 100644
+--- a/packages/nana-setup/tests/pi-launch-limits.test.mjs
++++ b/packages/nana-setup/tests/pi-launch-limits.test.mjs
+@@ -20,6 +20,7 @@ import * as boundedSpawn from "../lib/bounded-spawn.mjs";
+ import { PI_BIN_NAME, PI_PACKAGE } from "../../nana-pack/bin/worker-config.mjs";
+ import { tmpDir } from "./tmp-dir.mjs";
+ import { withPathPrepended } from "../../nana-pack/tests/env-path.mjs";
++import { killOwned, processStarts } from "../../nana-pack/tests/process-tree-helper.mjs";
+ 
+ const { RELAY_BACKSTOP_MS, RELAY_PARENT_POLL_MS, RELAY_SETTLE_MS, RELAY_SIGNAL_GRACE_MS } = boundedSpawn;
+ const LIMIT_MS = 3_000;
+@@ -238,7 +239,7 @@ async function observeParentKill({ group, npm = false, childDelay = 0 }) {
+ 	const started = await waitForStart(() => readPids(fixture.pids).length >= 3);
+ 	const beforeKill = readPids(fixture.pids);
+ 	const boundBelowHang = PARENT_KILL_BOUND_MS < HANG_MS;
+-	if (started) process.kill(group ? -child.pid : child.pid, "SIGKILL");
++	if (started) killOwned(child, { group });
+ 	const killedAt = Date.now();
+ 	const dead = await waitFor(() => beforeKill.length >= 3 && beforeKill.every((pid) => !processAlive(pid)), PARENT_KILL_BOUND_MS);
+ 	const elapsed = Date.now() - killedAt;
+@@ -252,8 +253,10 @@ async function runCleanupSignalPhase(signalRelay) {
+ 	const started = await waitFor(() => fs.existsSync(fixture.lock) && fs.existsSync(fixture.ready) && readPids(fixture.pids).length >= 3);
+ 	const records = readPidRecords(fixture.pids);
+ 	const relayPid = records[0]?.ppid;
+-	if (started && signalRelay) process.kill(relayPid, "SIGINT");
+-	if (started) process.kill(-child.pid, "SIGINT");
++	// Capture while this fixture's pi still identifies its live relay as its parent.
++	const relay = { pid: relayPid, start: started ? processStarts([relayPid]).get(relayPid) : null };
++	if (started && signalRelay) killOwned(relay, { signal: "SIGINT" });
++	if (started) killOwned(child, { group: true, signal: "SIGINT" });
+ 	const exited = await Promise.race([exit, sleep(SIGNAL_CASE_BOUND_MS).then(() => false)]);
+ 	const cleaned = await waitFor(() => !fs.existsSync(fixture.lock));
+ 	const pids = readPids(fixture.pids);
+@@ -388,20 +391,18 @@ check("R-2890: a recorded pid still alive when the judge's wait ends makes the r
+ 		});
+ 		const pinged = await Promise.race([answered, sleep(BYSTANDER_ANSWER_LIMIT_MS).then(() => false)]);
+ 		return { ok: !result.ended && result.details.some((item) => item.pid === record.pid && item.last === "alive") && pinged, detail: JSON.stringify({ result, pinged }) };
+-	} finally { bystander.kill("SIGKILL"); }
++	} finally { killOwned(bystander); }
+ });
+ 
+ // req: R-2893
+-check("R-2893: the launch-limit test signals only through its allowed kill calls, imports no tree-kill helper and starts no kill command", () => {
++check("R-2893: the launch-limit test signals only through killOwned, probes with kill(pid, 0) and starts no kill command", () => {
+ 	const source = fs.readFileSync(new URL(import.meta.url), "utf8");
+ 	const treeKill = "kill" + "ProcessTree";
+ 	const workerKill = "kill" + "WorkerTree";
+-	const commandKill = "task" + "kill";
++	const commandKill = ["task", "kill"].join("");
+ 	const calls = [...source.matchAll(/([A-Za-z]+)\.kill\s*\(([^)]*)\)|(?<!\.)kill\s*\(([^)]*)\)/g)]
+ 		.map((match) => ({ owner: match[1] ?? "injected", args: (match[2] ?? match[3]).replace(/\s+/g, " ").trim() }));
+-	const allowed = (call) => call.owner === "injected" ? call.args === "pid, 0"
+-		: call.owner === "process" ? /^group \? -child\.pid : child\.pid, |^-child\.pid, |^relayPid, /.test(call.args)
+-			: ["child", "bystander"].includes(call.owner) && call.args === "\"SIGKILL\"";
++	const allowed = (call) => call.owner === "injected" && call.args === "pid, 0";
+ 	const spawnedCommands = [...source.matchAll(/spawn(?:Sync)?\s*\(\s*(["'])([^"']*)/g)].map((match) => match[2]);
+ 	const ok = calls.length > 0 && calls.every(allowed)
+ 		&& !source.includes(treeKill) && !source.includes(workerKill)
+@@ -574,11 +575,13 @@ check("R-2303: on Windows, a kill of the pi launch relay alone ends the npm pi i
+ 	const records = readPidRecords(fixture.pids);
+ 	const relayPid = records[0]?.ppid;
+ 	const launchedPids = records.map(({ pid }) => pid);
+-	if (started && relayPid) process.kill(relayPid, "SIGKILL");
++	// Capture while this fixture's pi still identifies its live relay as its parent.
++	const relay = { pid: relayPid, start: started ? processStarts([relayPid]).get(relayPid) : null };
++	if (started && relayPid) killOwned(relay);
+ 	const killedAt = Date.now();
+ 	const dead = await waitFor(() => launchedPids.length >= 2 && launchedPids.every((pid) => !processAlive(pid)), PARENT_KILL_BOUND_MS);
+ 	const elapsed = Date.now() - killedAt;
+-	child.kill("SIGKILL");
++	killOwned(child);
+ 	const observed = { started: Boolean(started), relayPid, launchedPids, dead: Boolean(dead), elapsed, bound: PARENT_KILL_BOUND_MS, boundBelowHang: PARENT_KILL_BOUND_MS < HANG_MS };
+ 	return { ok: observed.started && observed.relayPid && observed.dead && observed.elapsed <= observed.bound && observed.boundBelowHang, detail: JSON.stringify(observed) };
+ });

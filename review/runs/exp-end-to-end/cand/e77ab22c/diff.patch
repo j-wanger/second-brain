@@ -1,0 +1,722 @@
+diff --git a/packages/nana-setup/tests/install.test.mjs b/packages/nana-setup/tests/install.test.mjs
+index ac558b82..dc28be71 100644
+--- a/packages/nana-setup/tests/install.test.mjs
++++ b/packages/nana-setup/tests/install.test.mjs
+@@ -30,11 +30,14 @@ const { platform } = await import(new URL("../lib/paths.mjs", import.meta.url).h
+  * discovery code against this seed and confirmed these exact frontmatter values).
+  */
+ function parseFrontmatterIndependently(content) {
+-	if (!content.startsWith("---\n")) return null;
+-	const end = content.indexOf("\n---", 4);
++	// CRLF-tolerant: a Windows checkout of the seed starts "---\r\n", not "---\n" (R-1061's own
++	// readers already normalise the same way; this independent parser must not read that as absent).
++	const normalized = content.replace(/\r\n/g, "\n");
++	if (!normalized.startsWith("---\n")) return null;
++	const end = normalized.indexOf("\n---", 4);
+ 	if (end === -1) return null;
+ 	const fm = {};
+-	for (const line of content.slice(4, end).split("\n")) {
++	for (const line of normalized.slice(4, end).split("\n")) {
+ 		const m = line.match(/^([\w-]+):\s*(.*)$/);
+ 		if (m) fm[m[1]] = m[2].trim();
+ 	}
+@@ -96,29 +99,71 @@ const link = (p) => {
+ 		return null;
+ 	}
+ };
+-for (const h of ["nana-objective.mjs", "nana-adoption.mjs", "nana-shared-memory.mjs", "nana-roster-notice.mjs", "verifier-pipe.mjs"]) {
+-	// req: R-301 R-985
+-	check(`hook ${h} is a symlink into the repo`, link(path.join(home, ".claude", "hooks", h)) === path.join(pkg, "claude", "hooks", h));
++// win32 has no usable symlink (R-1050/declared shape): hooks are never written at all
++// (stepHooks skips every entry — the exec-form settings entries are checked separately, below,
++// through entryInvokes), rules and the `requirements` skill mirror as byte-equal copies, and the
++// four pi-only skills are skipped exactly like the hooks.
++const winFileCopy = (target, source) => {
++	try {
++		return fs.lstatSync(target).isFile() && !fs.lstatSync(target).isSymbolicLink() && fs.readFileSync(target).equals(fs.readFileSync(source));
++	} catch {
++		return false;
++	}
++};
++if (process.platform !== "win32") {
++	for (const h of ["nana-objective.mjs", "nana-adoption.mjs", "nana-shared-memory.mjs", "nana-roster-notice.mjs", "verifier-pipe.mjs"]) {
++		// req: R-301 R-985
++		check(`hook ${h} is a symlink into the repo`, link(path.join(home, ".claude", "hooks", h)) === path.join(pkg, "claude", "hooks", h));
++	}
++	// req: R-357
++	check("adoption Node hook is installed as a repo symlink", link(path.join(home, ".claude", "hooks", "nana-adoption.mjs")) === path.join(pkg, "claude", "hooks", "nana-adoption.mjs"));
++} else {
++	console.log("SKIP hook symlink checks (win32: stepHooks writes no ~/.claude/hooks file at all — every entry is wired in exec form from the checkout, checked below through entryInvokes)");
++	for (const h of ["nana-objective.mjs", "nana-adoption.mjs", "nana-shared-memory.mjs", "nana-roster-notice.mjs", "verifier-pipe.mjs"]) {
++		// req: R-301 R-985
++		check(`hook ${h} is not installed as a file on win32`, !fs.existsSync(path.join(home, ".claude", "hooks", h)));
++	}
++}
++if (process.platform !== "win32") {
++	// req: R-301
++	check("rule nana-soul.md is a symlink into the repo", link(path.join(home, ".claude", "rules", "nana-soul.md")) === path.join(pkg, "claude", "rules", "nana-soul.md"));
++	// req: R-301
++	check("rule nana-standards.md is a symlink into the repo", link(path.join(home, ".claude", "rules", "nana-standards.md")) === path.join(pkg, "claude", "rules", "nana-standards.md"));
++	// req: R-301
++	check("rule nana-writing.md is a symlink into the repo (sourced from the pack, not nana-setup's own claude/rules)", link(path.join(home, ".claude", "rules", "nana-writing.md")) === ruleSource("nana-writing.md"));
++	// req: R-301
++	check("rule nana-seat.md is a symlink into the repo", link(path.join(home, ".claude", "rules", "nana-seat.md")) === path.join(pkg, "claude", "rules", "nana-seat.md"));
++} else {
++	console.log("SKIP rule symlink checks (win32: Windows needs a privilege for symlinks — stepRules writes byte-equal copies instead)");
++	// req: R-301
++	check("rule nana-soul.md is a byte-equal copy on win32", winFileCopy(path.join(home, ".claude", "rules", "nana-soul.md"), path.join(pkg, "claude", "rules", "nana-soul.md")));
++	// req: R-301
++	check("rule nana-standards.md is a byte-equal copy on win32", winFileCopy(path.join(home, ".claude", "rules", "nana-standards.md"), path.join(pkg, "claude", "rules", "nana-standards.md")));
++	// req: R-301
++	check("rule nana-writing.md is a byte-equal copy on win32 (sourced from the pack)", winFileCopy(path.join(home, ".claude", "rules", "nana-writing.md"), ruleSource("nana-writing.md")));
++	// req: R-301
++	check("rule nana-seat.md is a byte-equal copy on win32", winFileCopy(path.join(home, ".claude", "rules", "nana-seat.md"), path.join(pkg, "claude", "rules", "nana-seat.md")));
+ }
+-// req: R-357
+-check("adoption Node hook is installed as a repo symlink", link(path.join(home, ".claude", "hooks", "nana-adoption.mjs")) === path.join(pkg, "claude", "hooks", "nana-adoption.mjs"));
+-// req: R-301
+-check("rule nana-soul.md is a symlink into the repo", link(path.join(home, ".claude", "rules", "nana-soul.md")) === path.join(pkg, "claude", "rules", "nana-soul.md"));
+-// req: R-301
+-check("rule nana-standards.md is a symlink into the repo", link(path.join(home, ".claude", "rules", "nana-standards.md")) === path.join(pkg, "claude", "rules", "nana-standards.md"));
+-// req: R-301
+-check("rule nana-writing.md is a symlink into the repo (sourced from the pack, not nana-setup's own claude/rules)", link(path.join(home, ".claude", "rules", "nana-writing.md")) === ruleSource("nana-writing.md"));
+-// req: R-301
+-check("rule nana-seat.md is a symlink into the repo", link(path.join(home, ".claude", "rules", "nana-seat.md")) === path.join(pkg, "claude", "rules", "nana-seat.md"));
+ // Amendment 1 acceptance #10: delivery to pi moved to a pack extension — install never
+ // creates an agent-dir AGENTS.md (the agent-dir link step was removed).
+ check("no AGENTS.md was created in the pi agent dir", !fs.existsSync(path.join(home, ".pi", "agent", "AGENTS.md")));
+ // Claude Code reads the pack's own skill — one source for both runtimes (skills-and-standards.test.mjs owns the detail)
+-// req: R-302
+-check("skill requirements is a symlink to the pack skill", link(path.join(home, ".claude", "skills", "requirements")) === path.join(repo, "packages", "nana-pack", "skills", "requirements"));
++if (process.platform !== "win32") {
++	// req: R-302
++	check("skill requirements is a symlink to the pack skill", link(path.join(home, ".claude", "skills", "requirements")) === path.join(repo, "packages", "nana-pack", "skills", "requirements"));
++} else {
++	console.log("SKIP requirements skill symlink check (win32: linkSkill mirrors the source as byte-equal file copies, no symlink)");
++	// req: R-302 R-937
++	check("skill requirements is a byte-equal mirror on win32", winFileCopy(path.join(home, ".claude", "skills", "requirements", "SKILL.md"), path.join(repo, "packages", "nana-pack", "skills", "requirements", "SKILL.md")));
++}
+ for (const name of ["spec", "py-lint", "py-review", "py-test"]) {
+-	// req: R-665
+-	check(`skill ${name} is a symlink to the pack skill`, link(path.join(home, ".claude", "skills", name)) === path.join(repo, "packages", "nana-pack", "skills", name));
++	if (process.platform !== "win32") {
++		// req: R-665
++		check(`skill ${name} is a symlink to the pack skill`, link(path.join(home, ".claude", "skills", name)) === path.join(repo, "packages", "nana-pack", "skills", name));
++	} else {
++		// req: R-665
++		check(`skill ${name} is not installed on win32 (pi-only)`, !fs.existsSync(path.join(home, ".claude", "skills", name)));
++	}
+ }
+ // req: R-301
+ check("retired context hook is not installed", !fs.existsSync(path.join(home, ".claude", "hooks", "context-size-check.sh")));
+@@ -140,7 +185,11 @@ for (const w of desiredHooks({ hooksDir: path.join(home, ".claude", "hooks"), re
+ // req: R-321
+ check("settings.json ends with a newline", fs.readFileSync(path.join(home, ".claude", "settings.json"), "utf8").endsWith("}\n"));
+ const knowledgeSpec = { interpreters: ["node"], script: "nana-knowledge.ts", args: ["hook"] };
+-check("knowledge hook points at this install root", hookTargets(settings, "UserPromptSubmit", knowledgeSpec, platform()).some((t) => t.includes(path.join(repo, "packages", "nana-knowledge"))));
++// On win32 desiredHooks() builds this path with a template literal (`${repoRoot}/...`), always
++// forward-slash after repoRoot, never path.join's backslash — normalise both sides before the
++// substring compare (R-1050).
++const forwardSlash = (p) => p.replace(/\\/g, "/");
++check("knowledge hook points at this install root", hookTargets(settings, "UserPromptSubmit", knowledgeSpec, platform()).some((t) => forwardSlash(t).includes(forwardSlash(path.join(repo, "packages", "nana-knowledge")))));
+ 
+ // req: R-308
+ check("shared memory index seeded", fs.readFileSync(path.join(home, ".claude", "nana-memory", "shared", "MEMORY.md"), "utf8").startsWith("# Shared memory"));
+@@ -169,57 +218,74 @@ const isValidReviewerAgent =
+ check("reviewer agent: valid frontmatter independently parsed (byte 0 is ---, name/description/tools incl. bash)", isValidReviewerAgent, JSON.stringify(installedReviewerFrontmatter));
+ // req: R-310
+ check("knowledge index built", fs.existsSync(path.join(home, ".pi", "agent", "nana-knowledge", "index.db")));
+-// req: R-311
+-check("pi-review on PATH", link(path.join(home, ".local", "bin", "pi-review")) === path.join(repo, "packages", "nana-pack", "bin", "pi-review.mjs"));
+-const landDoctorEvidence = (() => {
+-	try {
+-		const bin = path.join(home, ".local", "bin", "nana-land");
+-		assert.equal(link(bin), path.join(repo, "packages", "nana-pack", "bin", "nana-land.mjs"));
+-		assert.match(spawnSync(bin, [], { encoding: "utf8" }).stdout, /usage: nana-land/);
+-		const healthy = run(["doctor", "--home", home]); assert.equal(healthy.status, 0, healthy.stdout); assert.match(healthy.stdout, /✓ PATH nana-land/);
+-		const brokenHome = freshHome(); assert.equal(run(["install", "--home", brokenHome]).status, 0);
+-		fs.unlinkSync(path.join(brokenHome, ".local", "bin", "nana-land"));
+-		const missing = run(["doctor", "--home", brokenHome]); assert.notEqual(missing.status, 0, missing.stdout); assert.match(missing.stdout, /✗ PATH nana-land/);
+-		return { ok: true };
+-	} catch (error) { return { ok: false, detail: error.message }; }
+-})();
+-// req: R-980
+-check("land bin is linked, executable, and doctor reports accurate state", landDoctorEvidence.ok, landDoctorEvidence.detail);
+-// req: R-964
+-check("pi-worker installed as PATH symlink", link(path.join(home, ".local", "bin", "pi-worker")) === path.join(repo, "packages", "nana-pack", "bin", "pi-worker.mjs"));
++// win32 has no PATH links at all (stepPath SKIPs all four — R-311/R-964/R-589/R-980's symlink
++// and doctor-repair scenarios cannot occur there); the setupLink PATH is still needed, unlinked,
++// by section 2 below on every platform, so it stays declared outside the branch.
+ const setupLink = path.join(home, ".local", "bin", "nana-setup");
+-// req: R-589
+-check("nana-setup installed as PATH symlink", link(setupLink) === path.join(pkg, "bin", "nana-setup.mjs"));
+-// req: R-589
+-check("nana-setup symlink dispatches usage", spawnSync(setupLink, ["--help"], { cwd: NEUTRAL_CWD, encoding: "utf8" }).stdout.includes("nana-setup install [options]"));
+-const setupDoctor = run(["doctor", "--home", home]);
+-// req: R-589
+-check("doctor reports healthy nana-setup link", setupDoctor.status === 0 && /✓ PATH nana-setup/.test(setupDoctor.stdout));
+-const setupBrokenHome = freshHome();
+-run(["install", "--home", setupBrokenHome]);
+-fs.unlinkSync(path.join(setupBrokenHome, ".local", "bin", "nana-setup"));
+-const setupMissingDoctor = run(["doctor", "--home", setupBrokenHome]);
+-// req: R-589
+-check("doctor rejects missing nana-setup link", setupMissingDoctor.status !== 0 && /✗ PATH nana-setup/.test(setupMissingDoctor.stdout));
+-fs.unlinkSync(setupLink);
+-fs.symlinkSync(path.join(repo, "packages", "nana-pack", "bin", "pi-review.mjs"), setupLink);
+-const setupWrongDoctor = run(["doctor", "--home", home]);
+-// req: R-589
+-check("doctor rejects wrong nana-setup target", setupWrongDoctor.status === 1 && /✗\s+PATH nana-setup/.test(setupWrongDoctor.stdout));
+-run(["install", "--home", home]);
+-const workerDoctor = run(["doctor", "--home", home]);
+-// req: R-964
+-check("doctor reports the installed pi-worker link", workerDoctor.status === 0 && /PATH pi-worker/.test(workerDoctor.stdout));
+-const workerLink = path.join(home, ".local", "bin", "pi-worker");
+-fs.unlinkSync(workerLink);
+-fs.symlinkSync(path.join(repo, "packages", "nana-pack", "bin", "pi-review.mjs"), workerLink);
+-const wrongWorkerDoctor = run(["doctor", "--home", home]);
+-// req: R-964
+-check("doctor reports an incorrect pi-worker link", wrongWorkerDoctor.status === 1 && /✗\s+PATH pi-worker/.test(wrongWorkerDoctor.stdout));
+-fs.unlinkSync(workerLink);
+-fs.symlinkSync(path.join(repo, "packages", "nana-pack", "bin", "pi-worker.mjs"), workerLink);
+-// req: R-311
+-check("pi-review is executable with a node shebang", fs.readFileSync(path.join(repo, "packages", "nana-pack", "bin", "pi-review.mjs"), "utf8").startsWith("#!/usr/bin/env node") && (fs.statSync(path.join(repo, "packages", "nana-pack", "bin", "pi-review.mjs")).mode & 0o111) !== 0);
++if (process.platform !== "win32") {
++	// req: R-311
++	check("pi-review on PATH", link(path.join(home, ".local", "bin", "pi-review")) === path.join(repo, "packages", "nana-pack", "bin", "pi-review.mjs"));
++	const landDoctorEvidence = (() => {
++		try {
++			const bin = path.join(home, ".local", "bin", "nana-land");
++			assert.equal(link(bin), path.join(repo, "packages", "nana-pack", "bin", "nana-land.mjs"));
++			assert.match(spawnSync(bin, [], { encoding: "utf8" }).stdout, /usage: nana-land/);
++			const healthy = run(["doctor", "--home", home]); assert.equal(healthy.status, 0, healthy.stdout); assert.match(healthy.stdout, /✓ PATH nana-land/);
++			const brokenHome = freshHome(); assert.equal(run(["install", "--home", brokenHome]).status, 0);
++			fs.unlinkSync(path.join(brokenHome, ".local", "bin", "nana-land"));
++			const missing = run(["doctor", "--home", brokenHome]); assert.notEqual(missing.status, 0, missing.stdout); assert.match(missing.stdout, /✗ PATH nana-land/);
++			return { ok: true };
++		} catch (error) { return { ok: false, detail: error.message }; }
++	})();
++	// req: R-980
++	check("land bin is linked, executable, and doctor reports accurate state", landDoctorEvidence.ok, landDoctorEvidence.detail);
++	// req: R-964
++	check("pi-worker installed as PATH symlink", link(path.join(home, ".local", "bin", "pi-worker")) === path.join(repo, "packages", "nana-pack", "bin", "pi-worker.mjs"));
++	// req: R-589
++	check("nana-setup installed as PATH symlink", link(setupLink) === path.join(pkg, "bin", "nana-setup.mjs"));
++	// req: R-589
++	check("nana-setup symlink dispatches usage", spawnSync(setupLink, ["--help"], { cwd: NEUTRAL_CWD, encoding: "utf8" }).stdout.includes("nana-setup install [options]"));
++	const setupDoctor = run(["doctor", "--home", home]);
++	// req: R-589
++	check("doctor reports healthy nana-setup link", setupDoctor.status === 0 && /✓ PATH nana-setup/.test(setupDoctor.stdout));
++	const setupBrokenHome = freshHome();
++	run(["install", "--home", setupBrokenHome]);
++	fs.unlinkSync(path.join(setupBrokenHome, ".local", "bin", "nana-setup"));
++	const setupMissingDoctor = run(["doctor", "--home", setupBrokenHome]);
++	// req: R-589
++	check("doctor rejects missing nana-setup link", setupMissingDoctor.status !== 0 && /✗ PATH nana-setup/.test(setupMissingDoctor.stdout));
++	fs.unlinkSync(setupLink);
++	fs.symlinkSync(path.join(repo, "packages", "nana-pack", "bin", "pi-review.mjs"), setupLink);
++	const setupWrongDoctor = run(["doctor", "--home", home]);
++	// req: R-589
++	check("doctor rejects wrong nana-setup target", setupWrongDoctor.status === 1 && /✗\s+PATH nana-setup/.test(setupWrongDoctor.stdout));
++	run(["install", "--home", home]);
++	const workerDoctor = run(["doctor", "--home", home]);
++	// req: R-964
++	check("doctor reports the installed pi-worker link", workerDoctor.status === 0 && /PATH pi-worker/.test(workerDoctor.stdout));
++	const workerLink = path.join(home, ".local", "bin", "pi-worker");
++	fs.unlinkSync(workerLink);
++	fs.symlinkSync(path.join(repo, "packages", "nana-pack", "bin", "pi-review.mjs"), workerLink);
++	const wrongWorkerDoctor = run(["doctor", "--home", home]);
++	// req: R-964
++	check("doctor reports an incorrect pi-worker link", wrongWorkerDoctor.status === 1 && /✗\s+PATH pi-worker/.test(wrongWorkerDoctor.stdout));
++	fs.unlinkSync(workerLink);
++	fs.symlinkSync(path.join(repo, "packages", "nana-pack", "bin", "pi-worker.mjs"), workerLink);
++	// req: R-311
++	check("pi-review is executable with a node shebang", fs.readFileSync(path.join(repo, "packages", "nana-pack", "bin", "pi-review.mjs"), "utf8").startsWith("#!/usr/bin/env node") && (fs.statSync(path.join(repo, "packages", "nana-pack", "bin", "pi-review.mjs")).mode & 0o111) !== 0);
++} else {
++	console.log("SKIP PATH symlink and doctor-repair probes (win32: stepPath SKIPs pi-review, pi-worker, nana-land and nana-setup — install never writes .local/bin links there)");
++	for (const name of ["pi-review", "pi-worker", "nana-land", "nana-setup"]) {
++		// req: R-311 R-964 R-980 R-589
++		check(`PATH ${name} is not installed on win32`, !fs.existsSync(path.join(home, ".local", "bin", name)));
++	}
++	const winPathDoctor = run(["doctor", "--home", home]);
++	// req: R-311 R-964 R-980 R-589
++	check("doctor reads every PATH entry skipped on win32", winPathDoctor.status === 0 && ["pi-review", "pi-worker", "nana-land", "nana-setup"].every((name) => new RegExp(`PATH ${name}\\s+skipped \\(win32\\)`).test(winPathDoctor.stdout)), winPathDoctor.stdout);
++	// the shebang still ships; NTFS has no POSIX execute bit to assert
++	// req: R-311
++	check("pi-review ships a node shebang", fs.readFileSync(path.join(repo, "packages", "nana-pack", "bin", "pi-review.mjs"), "utf8").startsWith("#!/usr/bin/env node"));
++}
+ // req: R-311
+ check("nana-pack package.json declares the pi-review bin", JSON.parse(fs.readFileSync(path.join(repo, "packages", "nana-pack", "package.json"), "utf8")).bin?.["pi-review"] === "bin/pi-review.mjs");
+ check("no desk plist without --desk", !fs.existsSync(path.join(home, "Library", "LaunchAgents", "com.nana.pi-desk.plist")));
+@@ -234,24 +300,38 @@ check("second install reports nothing to do", second.stdout.includes("nothing to
+ check("second install reports no created/updated line", !/^\s+\+ /m.test(second.stdout), second.stdout);
+ // req: R-300
+ check("second install left the tree byte-identical", JSON.stringify(walk(home)) === before);
+-// req: R-964
+-check("second install keeps the identical pi-worker link", link(path.join(home, ".local", "bin", "pi-worker")) === path.join(repo, "packages", "nana-pack", "bin", "pi-worker.mjs"));
+-// req: R-589
+-check("second install keeps the identical nana-setup link", link(setupLink) === path.join(pkg, "bin", "nana-setup.mjs"));
++if (process.platform !== "win32") {
++	// req: R-964
++	check("second install keeps the identical pi-worker link", link(path.join(home, ".local", "bin", "pi-worker")) === path.join(repo, "packages", "nana-pack", "bin", "pi-worker.mjs"));
++	// req: R-589
++	check("second install keeps the identical nana-setup link", link(setupLink) === path.join(pkg, "bin", "nana-setup.mjs"));
++} else {
++	// req: R-964 R-589
++	check("second install still has no PATH links on win32", !fs.existsSync(path.join(home, ".local", "bin", "pi-worker")) && !fs.existsSync(setupLink));
++}
+ 
+ /* --- 3. a regular file in the way is backed up, not clobbered ------------------------- */
+ const collide = freshHome();
+ fs.mkdirSync(path.join(collide, ".claude", "hooks"), { recursive: true });
+ fs.writeFileSync(path.join(collide, ".claude", "hooks", "nana-objective.mjs"), "# hand-written\n");
+ const bak = run(["install", "--home", collide]);
+-const baks = fs.readdirSync(path.join(collide, ".claude", "hooks")).filter((f) => f.includes(".bak-"));
+-// req: R-312
+-check("collision: exactly one backup written", baks.length === 1, baks.join(","));
+-// req: R-312
+-check("collision: backup keeps the old content", fs.readFileSync(path.join(collide, ".claude", "hooks", baks[0]), "utf8") === "# hand-written\n");
+-check("collision: target is now the repo symlink", link(path.join(collide, ".claude", "hooks", "nana-objective.mjs")) === path.join(pkg, "claude", "hooks", "nana-objective.mjs"));
+-// req: R-312
+-check("collision: the backup is reported", bak.stdout.includes("backed up"));
++if (process.platform !== "win32") {
++	const baks = fs.readdirSync(path.join(collide, ".claude", "hooks")).filter((f) => f.includes(".bak-"));
++	// req: R-312
++	check("collision: exactly one backup written", baks.length === 1, baks.join(","));
++	// req: R-312
++	check("collision: backup keeps the old content", baks.length === 1 && fs.readFileSync(path.join(collide, ".claude", "hooks", baks[0]), "utf8") === "# hand-written\n");
++	check("collision: target is now the repo symlink", link(path.join(collide, ".claude", "hooks", "nana-objective.mjs")) === path.join(pkg, "claude", "hooks", "nana-objective.mjs"));
++	// req: R-312
++	check("collision: the backup is reported", bak.stdout.includes("backed up"));
++} else {
++	// win32: stepHooks SKIPs every hook unconditionally (no symlink target exists there at all),
++	// so a hand-written file sitting at the hook's POSIX path is never even looked at — no
++	// backup, no replacement. R-312's collision handling is POSIX-only by construction.
++	console.log("SKIP hook-collision backup checks (win32: stepHooks never touches ~/.claude/hooks — nothing to collide with)");
++	// req: R-312
++	check("collision: win32 install leaves the hand-written file untouched", bak.status === 0 && fs.readFileSync(path.join(collide, ".claude", "hooks", "nana-objective.mjs"), "utf8") === "# hand-written\n" && !fs.readdirSync(path.join(collide, ".claude", "hooks")).some((f) => f.includes(".bak-")));
++}
+ 
+ /* --- 4. what the installer must never overwrite --------------------------------------- */
+ const keep = freshHome();
+@@ -290,12 +370,18 @@ check("doctor prints no ✗ after install", !ok.stdout.includes("✗"));
+ // req: R-343
+ check("doctor calls the seeded projectFile the default, not a rename",
+ 	/objective\.projectFile\s+per-repo OBJECTIVE\.md \(the default name\)/.test(ok.stdout) && !ok.stdout.includes("renamed"), ok.stdout);
+-fs.unlinkSync(path.join(home, ".claude", "hooks", "nana-shared-memory.mjs"));
++// win32 never writes a hook file at all (stepHooks SKIPs every entry), so there is nothing there
++// to break; break the rule copy instead — doctor's missing-piece detection is the same contract
++// on both platforms, just over a different installed piece.
++const brokenPiece = process.platform === "win32"
++	? { path: path.join(home, ".claude", "rules", "nana-standards.md"), label: "rule nana-standards\\.md" }
++	: { path: path.join(home, ".claude", "hooks", "nana-shared-memory.mjs"), label: "hook nana-shared-memory\\.mjs" };
++fs.unlinkSync(brokenPiece.path);
+ const bad = run(["doctor", "--home", home]);
+ // req: R-341
+ check("doctor exits 1 on a missing piece", bad.status === 1);
+ // req: R-341
+-check("doctor marks the missing piece with ✗", /✗ hook nana-shared-memory\.mjs/.test(bad.stdout));
++check("doctor marks the missing piece with ✗", new RegExp(`✗ ${brokenPiece.label}`).test(bad.stdout), bad.stdout);
+ run(["install", "--home", home]);
+ // req: R-341
+ check("doctor exits 0 again after a repair install", run(["doctor", "--home", home]).status === 0);
+diff --git a/packages/nana-setup/tests/retired-artifacts.test.mjs b/packages/nana-setup/tests/retired-artifacts.test.mjs
+index 439bfad2..8e7b4f8e 100644
+--- a/packages/nana-setup/tests/retired-artifacts.test.mjs
++++ b/packages/nana-setup/tests/retired-artifacts.test.mjs
+@@ -146,8 +146,15 @@ try {
+ 		// req: R-664
+ 		check("dry-run leaves flags and Agent Skills source in place", fs.existsSync(emptyFlag) && fs.existsSync(path.join(codex, "SKILL.md")), dry.stdout);
+ 		const result = install(h);
+-		// req: R-663 R-665
+-		check("recognized Claude skill and empty flag move under dated backups", result.status === 0 && fs.existsSync(backup(h, ".claude", "skills/spec/SKILL.md")) && fs.existsSync(backup(h, ".claude", "enforce")), result.stdout);
++		// win32 SKIPs retiring the four pi-only skills unconditionally (steps.mjs
++		// stepRetiredArtifacts), so `spec` is never backed up there; the flag still is.
++		if (process.platform !== "win32") {
++			// req: R-663 R-665
++			check("recognized Claude skill and empty flag move under dated backups", result.status === 0 && fs.existsSync(backup(h, ".claude", "skills/spec/SKILL.md")) && fs.existsSync(backup(h, ".claude", "enforce")), result.stdout);
++		} else {
++			// req: R-663 R-665
++			check("win32: empty flag moves under a dated backup; the pi-only spec skill is left alone", result.status === 0 && fs.existsSync(backup(h, ".claude", "enforce")) && fs.readFileSync(path.join(oldSkill, "SKILL.md"), "utf8") === fs.readFileSync(path.join(fixture, "spec", "SKILL.md"), "utf8") && !fs.existsSync(backup(h, ".claude", "skills/spec/SKILL.md")), result.stdout);
++		}
+ 		// req: R-663
+ 		check("recognized Codex import moves under the agent backup root", fs.existsSync(backup(h, ".agents", "skills/dev-check/SKILL.md")), result.stdout);
+ 		// req: R-663
+@@ -162,12 +169,22 @@ try {
+ 		check("repository-managed context hook symlink is removed", !fs.existsSync(hookLink) && !fs.lstatSync(hookLink, { throwIfNoEntry: false }), result.stdout);
+ 		const settings = JSON.parse(fs.readFileSync(path.join(h, ".claude", "settings.json"), "utf8"));
+ 		const completeContextEntries = settings.hooks.UserPromptSubmit[0].hooks;
+-		const expectedInstalledHooks = [...ownerHooks, {
+-			type: "command",
+-			command: `NODE_NO_WARNINGS=1 node '${path.join(repo, "packages", "nana-knowledge", "bin", "nana-knowledge.ts")}' hook`,
+-			timeout: 5,
+-			statusMessage: "nana: knowledge pull",
+-		}];
++		// On win32 the knowledge entry is exec form (R-1050): `command: "node"` plus an `args`
++		// array built with a forward-slash template, never the POSIX quoted string.
++		const expectedInstalledHooks = process.platform !== "win32"
++			? [...ownerHooks, {
++				type: "command",
++				command: `NODE_NO_WARNINGS=1 node '${path.join(repo, "packages", "nana-knowledge", "bin", "nana-knowledge.ts")}' hook`,
++				timeout: 5,
++				statusMessage: "nana: knowledge pull",
++			}]
++			: [...ownerHooks, {
++				type: "command",
++				command: "node",
++				args: [`${repo}/packages/nana-knowledge/bin/nana-knowledge.ts`, "hook"],
++				timeout: 5,
++				statusMessage: "nana: knowledge pull",
++			}];
+ 		// req: R-660
+ 		check("install removes released quoted context hook and preserves the expected variants", !completeContextEntries.some((hook) => hook.command === `bash '${path.join(h, ".claude", "hooks", "context-size-check.sh")}'`) && JSON.stringify(completeContextEntries) === JSON.stringify(expectedInstalledHooks), JSON.stringify(completeContextEntries));
+ 		const retainedContextEntries = settings.hooks.UserPromptSubmit[0].hooks.filter((hook) => hook.command === "bash ~/.claude/hooks/context-size-check.sh" || hook.command === "bash ~/.claude/hooks/context-size-check.sh --owner-variant" || hook.owner === "Jake" || hook.type === "prompt");
+@@ -177,13 +194,29 @@ try {
+ 		check("install prints a manual marker cleanup reminder", result.stdout.includes("delete .claude/.context-warned files manually"), result.stdout);
+ 		// req: R-668
+ 		check("synced Agent Skills content stays in place", fs.readFileSync(path.join(synced, "SKILL.md"), "utf8") === "keep synced skill\n");
+-		// req: R-665
+-		check("managed pack skill replaces the backed-up legacy spec", fs.realpathSync(path.join(h, ".claude", "skills", "spec")) === fs.realpathSync(path.join(repo, "packages", "nana-pack", "skills", "spec")));
+-		// req: R-666
+-		check("doctor reads a canonical pack skill link as healthy", run(["doctor", "--home", h]).stdout.includes("✓ skill spec"));
++		// win32 never installs the pi-only spec skill at all (declared shape)
++		if (process.platform !== "win32") {
++			// req: R-665
++			check("managed pack skill replaces the backed-up legacy spec", fs.realpathSync(path.join(h, ".claude", "skills", "spec")) === fs.realpathSync(path.join(repo, "packages", "nana-pack", "skills", "spec")));
++		} else {
++			// req: R-665
++			check("win32: the legacy spec directory is left exactly as it was (pi-only, never replaced)", fs.readFileSync(path.join(oldSkill, "SKILL.md"), "utf8") === fs.readFileSync(path.join(fixture, "spec", "SKILL.md"), "utf8"));
++		}
++		if (process.platform !== "win32") {
++			// req: R-666
++			check("doctor reads a canonical pack skill link as healthy", run(["doctor", "--home", h]).stdout.includes("✓ skill spec"));
++		} else {
++			// req: R-666
++			check("doctor reads the pi-only spec skip on win32", /skill spec\s+skipped \(win32; pi-only\)/.test(run(["doctor", "--home", h]).stdout));
++		}
+ 		const rerun = install(h);
+-		// req: R-669
+-		check("rerun after completed moves succeeds and keeps the dated backup", rerun.status === 0 && fs.existsSync(backup(h, ".claude", "skills/spec/SKILL.md")), rerun.stdout);
++		if (process.platform !== "win32") {
++			// req: R-669
++			check("rerun after completed moves succeeds and keeps the dated backup", rerun.status === 0 && fs.existsSync(backup(h, ".claude", "skills/spec/SKILL.md")), rerun.stdout);
++		} else {
++			// req: R-669
++			check("win32: rerun succeeds; the pi-only spec skill is still never backed up", rerun.status === 0 && !fs.existsSync(backup(h, ".claude", "skills/spec/SKILL.md")), rerun.stdout);
++		}
+ 		const interrupted = home();
+ 		const pending = path.join(interrupted, ".claude", "skills", "nana");
+ 		copyTree(path.join(fixture, "nana"), pending);
+@@ -239,8 +272,15 @@ try {
+ 		copyTree(path.join(fixture, "spec"), defaultSkill);
+ 		copyTree(path.join(fixture, "spec"), selectedSkill);
+ 		const result = run(["install", "--home", h, "--claude-home", alternateClaude]);
+-		// req: R-663
+-		check("alternate Claude home scopes retirement away from the default home", result.status === 0 && fs.existsSync(path.join(defaultSkill, "SKILL.md")) && fs.realpathSync(selectedSkill) === fs.realpathSync(path.join(repo, "packages", "nana-pack", "skills", "spec")) && fs.existsSync(path.join(alternateClaude, "backups", `${date}-retired`, "skills", "spec", "SKILL.md")), result.stdout);
++		// win32 SKIPs retiring the pi-only spec skill regardless of which Claude home it lives
++		// under, so the selected home's copy stays exactly as the fixture left it.
++		if (process.platform !== "win32") {
++			// req: R-663
++			check("alternate Claude home scopes retirement away from the default home", result.status === 0 && fs.existsSync(path.join(defaultSkill, "SKILL.md")) && fs.realpathSync(selectedSkill) === fs.realpathSync(path.join(repo, "packages", "nana-pack", "skills", "spec")) && fs.existsSync(path.join(alternateClaude, "backups", `${date}-retired`, "skills", "spec", "SKILL.md")), result.stdout);
++		} else {
++			// req: R-663
++			check("win32: alternate Claude home leaves the pi-only spec skill untouched there too", result.status === 0 && fs.existsSync(path.join(defaultSkill, "SKILL.md")) && fs.readFileSync(path.join(selectedSkill, "SKILL.md"), "utf8") === fs.readFileSync(path.join(fixture, "spec", "SKILL.md"), "utf8") && !fs.existsSync(path.join(alternateClaude, "backups", `${date}-retired`, "skills", "spec", "SKILL.md")), result.stdout);
++		}
+ 	}
+ 	{
+ 		const h = home();
+@@ -263,11 +303,23 @@ try {
+ 		// req: R-667
+ 		check("doctor warns while active enforcement flags and legacy scaffolders remain", before.stdout.includes("! legacy enforcement flags") && before.stdout.includes("! legacy scaffolders"), before.stdout);
+ 		const result = install(h);
+-		// req: R-663 R-669
+-		check("provenance mismatch remains untouched and is reported", result.status === 1 && fs.readFileSync(path.join(ownerSkill, "SKILL.md"), "utf8") === "owner-authored spec\n" && result.stdout.includes("unrecognized kind or provenance"), result.stdout);
++		// win32 never examines the pi-only spec name at all (unconditional skip, before any
++		// provenance check), so there is no mismatch to report there.
++		if (process.platform !== "win32") {
++			// req: R-663 R-669
++			check("provenance mismatch remains untouched and is reported", result.status === 1 && fs.readFileSync(path.join(ownerSkill, "SKILL.md"), "utf8") === "owner-authored spec\n" && result.stdout.includes("unrecognized kind or provenance"), result.stdout);
++		} else {
++			// req: R-663 R-669
++			check("win32: the owner-authored spec directory is left untouched (pi-only, never examined)", result.status === 0 && fs.readFileSync(path.join(ownerSkill, "SKILL.md"), "utf8") === "owner-authored spec\n", result.stdout);
++		}
+ 		const doc = run(["doctor", "--home", h]);
+-		// req: R-666
+-		check("doctor reports a same-name regular skill directory as unhealthy", doc.stdout.includes("✗ skill spec") && doc.status === 1, doc.stdout);
++		if (process.platform !== "win32") {
++			// req: R-666
++			check("doctor reports a same-name regular skill directory as unhealthy", doc.stdout.includes("✗ skill spec") && doc.status === 1, doc.stdout);
++		} else {
++			// req: R-666
++			check("win32: doctor reports the pi-only spec skip, not a health verdict, over the owner's directory", /skill spec\s+skipped \(win32; pi-only\)/.test(doc.stdout), doc.stdout);
++		}
+ 		// req: R-667
+ 		check("doctor reports absent legacy wiring as healthy", doc.stdout.includes("✓ legacy enforcement flags") && doc.stdout.includes("✓ legacy scaffolders"), doc.stdout);
+ 	}
+@@ -280,8 +332,18 @@ try {
+ 		copyTree(path.join(fixture, "dev-check"), added);
+ 		fs.writeFileSync(path.join(added, "owner-notes.md"), "owner file\n");
+ 		const result = install(h);
+-		// req: R-669
+-		check("edited and extended real legacy artifacts stay active and unbacked", result.status === 1 && fs.existsSync(path.join(edited, "SKILL.md")) && fs.existsSync(path.join(added, "owner-notes.md")) && !fs.existsSync(backup(h, ".claude", "skills/spec")) && !fs.existsSync(backup(h, ".agents", "skills/dev-check")), result.stdout);
++		// On POSIX the status-1 PROBLEM actually comes from stepSkills' own occupied-directory
++		// refusal at `.claude/skills/spec` (linkSkill's non-win32 branch), not from the
++		// retirement mismatch (that is only ever SKIPPED, never PROBLEM). win32 skips BOTH the
++		// retirement step and stepSkills for the pi-only spec name unconditionally, so neither
++		// artifact is ever examined there and install succeeds.
++		if (process.platform !== "win32") {
++			// req: R-669
++			check("edited and extended real legacy artifacts stay active and unbacked", result.status === 1 && fs.existsSync(path.join(edited, "SKILL.md")) && fs.existsSync(path.join(added, "owner-notes.md")) && !fs.existsSync(backup(h, ".claude", "skills/spec")) && !fs.existsSync(backup(h, ".agents", "skills/dev-check")), result.stdout);
++		} else {
++			// req: R-669
++			check("win32: both the edited spec directory and the extended dev-check import stay active and unbacked", result.status === 0 && fs.existsSync(path.join(edited, "SKILL.md")) && fs.existsSync(path.join(added, "owner-notes.md")) && !fs.existsSync(backup(h, ".claude", "skills/spec")) && !fs.existsSync(backup(h, ".agents", "skills/dev-check")), result.stdout);
++		}
+ 	}
+ 	{
+ 		const h = home();
+@@ -293,8 +355,16 @@ try {
+ 		const target = path.join(skills, "spec");
+ 		fs.symlinkSync(external, target);
+ 		const result = install(h);
+-		// req: R-665 R-669
+-		check("foreign newly managed skill link survives end-to-end install", result.status === 1 && fs.lstatSync(target).isSymbolicLink() && fs.readlinkSync(target) === external && fs.readFileSync(path.join(external, "SKILL.md"), "utf8") === "owner's separate skill\n" && result.stdout.includes("foreign link"), result.stdout);
++		// win32 SKIPs both retiring and installing the pi-only spec name unconditionally,
++		// before any symlink is ever looked at, so the foreign link is left completely alone
++		// without a "foreign link" refusal (there is nothing to refuse).
++		if (process.platform !== "win32") {
++			// req: R-665 R-669
++			check("foreign newly managed skill link survives end-to-end install", result.status === 1 && fs.lstatSync(target).isSymbolicLink() && fs.readlinkSync(target) === external && fs.readFileSync(path.join(external, "SKILL.md"), "utf8") === "owner's separate skill\n" && result.stdout.includes("foreign link"), result.stdout);
++		} else {
++			// req: R-665 R-669
++			check("win32: the pi-only foreign skill link at spec is left completely untouched", result.status === 0 && fs.lstatSync(target).isSymbolicLink() && fs.readlinkSync(target) === external && fs.readFileSync(path.join(external, "SKILL.md"), "utf8") === "owner's separate skill\n", result.stdout);
++		}
+ 	}
+ 	{
+ 		const h = home();
+diff --git a/packages/nana-setup/tests/skills-and-standards.test.mjs b/packages/nana-setup/tests/skills-and-standards.test.mjs
+index 2a36e2e1..cb3bc00f 100644
+--- a/packages/nana-setup/tests/skills-and-standards.test.mjs
++++ b/packages/nana-setup/tests/skills-and-standards.test.mjs
+@@ -97,15 +97,28 @@ try {
+ 			`RULE:${RULE_TEXT}\n---\nSKILL:${SKILL_TEXT}`);
+ 	}
+ 
+-	/* --- 1. a fresh machine: both land as symlinks into the repo ------------------------ */
++	/* --- 1. a fresh machine: both land as symlinks into the repo (copies on win32) ------- */
+ 	const home = freshHome();
+ 	const first = run(["install", "--home", home]);
+ 	check("install exits 0", first.status === 0, first.stderr);
+ 	check("install reports the skill", /\+ skill requirements\s+created/.test(first.stdout), first.stdout);
+ 	check("install reports the standards rule", /\+ rule nana-standards\.md\s+created/.test(first.stdout), first.stdout);
+-	// req: R-302
+-	check("~/.claude/skills/requirements is a symlink to the PACK skill", linkTarget(path.join(home, ".claude", "skills", "requirements")) === SKILL_SRC, String(linkTarget(path.join(home, ".claude", "skills", "requirements"))));
+-	check("~/.claude/rules/nana-standards.md is a symlink into the repo", linkTarget(path.join(home, ".claude", "rules", "nana-standards.md")) === RULE_SRC);
++	const skillTarget = path.join(home, ".claude", "skills", "requirements");
++	const ruleTarget = path.join(home, ".claude", "rules", "nana-standards.md");
++	// win32 has no usable symlink (R-1050): the skill mirrors as a byte-equal directory of
++	// copies, and the rule installs as a byte-equal file copy — same pattern section 7 already
++	// uses to exercise the win32 branch.
++	const winSkillCopy = () => fs.lstatSync(skillTarget).isDirectory() && !fs.lstatSync(skillTarget).isSymbolicLink() && fs.readFileSync(path.join(skillTarget, "SKILL.md")).equals(fs.readFileSync(path.join(SKILL_SRC, "SKILL.md")));
++	const winRuleCopy = () => fs.lstatSync(ruleTarget).isFile() && !fs.lstatSync(ruleTarget).isSymbolicLink() && fs.readFileSync(ruleTarget).equals(fs.readFileSync(RULE_SRC));
++	if (process.platform !== "win32") {
++		// req: R-302
++		check("~/.claude/skills/requirements is a symlink to the PACK skill", linkTarget(skillTarget) === SKILL_SRC, String(linkTarget(skillTarget)));
++		check("~/.claude/rules/nana-standards.md is a symlink into the repo", linkTarget(ruleTarget) === RULE_SRC);
++	} else {
++		// req: R-302
++		check("~/.claude/skills/requirements is a byte-equal copy on win32 (no symlink on this platform)", winSkillCopy());
++		check("~/.claude/rules/nana-standards.md is a byte-equal copy on win32", winRuleCopy());
++	}
+ 	check("the skill is readable through the link", fs.readFileSync(path.join(home, ".claude", "skills", "requirements", "SKILL.md"), "utf8").includes("name: requirements"));
+ 	// the whole point of the symlink: ONE source for both runtimes
+ 	// req: R-302
+@@ -115,15 +128,25 @@ try {
+ 	const second = run(["install", "--home", home]);
+ 	check("second install exits 0", second.status === 0, second.stderr);
+ 	check("second install reports nothing to do", second.stdout.includes("nothing to do"), second.stdout);
+-	check("second install still has the skill symlink", linkTarget(path.join(home, ".claude", "skills", "requirements")) === SKILL_SRC);
++	if (process.platform !== "win32") {
++		check("second install still has the skill symlink", linkTarget(skillTarget) === SKILL_SRC);
++	} else {
++		check("second install still has the skill copy on win32", winSkillCopy());
++	}
+ 
+ 	/* --- 3. doctor is the instrument ------------------------------------------------------ */
+ 	const ok = run(["doctor", "--home", home]);
+ 	check("doctor exits 0 after install", ok.status === 0, ok.stdout);
+-	check("doctor reads ✓ skill requirements", new RegExp(`✓ skill requirements\\s+-> ${SKILL_SRC.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`).test(ok.stdout), ok.stdout);
++	if (process.platform !== "win32") {
++		check("doctor reads ✓ skill requirements", new RegExp(`✓ skill requirements\\s+-> ${SKILL_SRC.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`).test(ok.stdout), ok.stdout);
++	} else {
++		check("doctor reads ✓ skill requirements copied from the pack (no symlink on this platform)", new RegExp(`✓ skill requirements\\s+copied from ${SKILL_SRC.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")} \\(no symlink on this platform\\)`).test(ok.stdout), ok.stdout);
++	}
+ 	check("doctor reads ✓ rule nana-standards.md", /✓ rule nana-standards\.md/.test(ok.stdout), ok.stdout);
+-	fs.unlinkSync(path.join(home, ".claude", "skills", "requirements"));
+-	fs.unlinkSync(path.join(home, ".claude", "rules", "nana-standards.md"));
++	// The win32 skill mirror is a DIRECTORY of copies, not a single file — unlinkSync on a
++	// non-empty directory throws EPERM; rmSync recursive removes the whole mirror either way.
++	fs.rmSync(skillTarget, { recursive: true, force: true });
++	fs.unlinkSync(ruleTarget);
+ 	const bad = run(["doctor", "--home", home]);
+ 	check("doctor exits 1 when the skill is gone", bad.status === 1, String(bad.status));
+ 	check("doctor marks the missing skill ✗ and names the fix", /✗ skill requirements\s+missing — run `nana-setup install`/.test(bad.stdout), bad.stdout);
+@@ -152,7 +175,12 @@ try {
+ 	}
+ 
+ 	/* --- 5. a symlink pointing somewhere ELSE is relinked --------------------------------- */
+-	{
++	// win32 has no symlink here to begin with (the install above mirrored a directory of
++	// copies) — there is nothing stale to relink; section 6 below covers win32's own
++	// stale-copy-repair case.
++	if (process.platform === "win32") {
++		console.log("SKIP stale-symlink relink (win32: the installed skill is a directory of copies, never a symlink)");
++	} else {
+ 		const stale = freshHome();
+ 		run(["install", "--home", stale]);
+ 		const target = path.join(stale, ".claude", "skills", "requirements");
+@@ -260,7 +288,12 @@ try {
+ 
+ 		// 7b. posix — the symlink branch REPLACES the link instead of following it, so install
+ 		// legitimately succeeds here; the invariant under test is that the victim is untouched.
+-		{
++		// win32 has no analog: ANY symlink/junction at the target is refused there (7a already
++		// covers that — mirrorDirsProblem does not distinguish "points at a victim" from "points
++		// at the pack", it refuses every symlink/junction alike).
++		if (process.platform === "win32") {
++			console.log("SKIP posix dir-link relink (win32 refuses every skill-path symlink or junction outright — see 7a)");
++		} else {
+ 			const h = freshHome();
+ 			const victim = plantVictim(h);
+ 			const before = snap(victim);
+@@ -276,7 +309,10 @@ try {
+ 
+ 		// 7c. the same traversal class on the RULE links: a file symlink whose target is outside
+ 		// the repo must be replaced, never rewritten through. Both platforms, both rules.
+-		for (const spec of process.platform === "win32" ? [{ env: {}, tag: "posix" }] : [{ env: {}, tag: "posix" }, { env: { NANA_SETUP_PLATFORM: "win32" }, tag: "win32" }]) {
++		// On real win32 the ambient platform already IS win32 — env: {} naturally produces the
++		// win32 shape there, so the single iteration is tagged "win32", not "posix" (it used to
++		// read the POSIX symlink assertion against a real win32 run and fail there).
++		for (const spec of process.platform === "win32" ? [{ env: {}, tag: "win32" }] : [{ env: {}, tag: "posix" }, { env: { NANA_SETUP_PLATFORM: "win32" }, tag: "win32" }]) {
+ 			const h = freshHome();
+ 			fs.mkdirSync(path.join(h, ".claude", "rules"), { recursive: true });
+ 			const decoys = {};
+diff --git a/packages/nana-setup/tests/state-manifest.test.mjs b/packages/nana-setup/tests/state-manifest.test.mjs
+index fedf4d5c..e56ef491 100644
+--- a/packages/nana-setup/tests/state-manifest.test.mjs
++++ b/packages/nana-setup/tests/state-manifest.test.mjs
+@@ -10,6 +10,7 @@ import * as os from "node:os";
+ import * as path from "node:path";
+ import * as fs from "node:fs";
+ import { spawnSync } from "node:child_process";
++import { fileURLToPath } from "node:url";
+ import { tmpDir } from "./tmp-dir.mjs";
+ import { STATE_CLASSES, stateRows } from "../lib/state-manifest.mjs";
+ import { resolveLayout } from "../lib/paths.mjs";
+@@ -47,7 +48,7 @@ const installHome = tmpDir(path.join(os.tmpdir(), "state-owner-install-"));
+ const ownerLayout = resolveLayout({ home: installHome });
+ fs.mkdirSync(ownerLayout.knowledgeHome, { recursive: true });
+ fs.writeFileSync(path.join(ownerLayout.knowledgeHome, "sources.json"), JSON.stringify({ roots: [] }));
+-const install = spawnSync(process.execPath, [path.resolve(new URL("../bin/nana-setup.mjs", import.meta.url).pathname), "install", "--home", installHome], { encoding: "utf8", env: { ...process.env, HOME: installHome, PI_CODING_AGENT_DIR: path.join(installHome, ".pi", "agent") } });
++const install = spawnSync(process.execPath, [fileURLToPath(new URL("../bin/nana-setup.mjs", import.meta.url)), "install", "--home", installHome], { encoding: "utf8", env: { ...process.env, HOME: installHome, PI_CODING_AGENT_DIR: path.join(installHome, ".pi", "agent") } });
+ const installedRows = stateRows(ownerLayout);
+ const installTargets = [
+   ownerLayout.claudeSettings, path.join(ownerLayout.sharedMemoryDir, "MEMORY.md"),
+@@ -60,11 +61,24 @@ const installTargets = [
+ ];
+ const installKinds = ["settings-entry", "seed", "seed", "seed", "seed", "seed", "seed", "generated", ...Array(18).fill("link")];
+ const uncoveredInstallTargets = installTargets.filter((target, index) => !installedRows.some((row) => row.owner === "nana-setup" && row.kind === installKinds[index] && (row.source.startsWith("packages/nana-setup/lib/steps.mjs") || row.source === "packages/nana-knowledge/lib/paths.ts" || path.isAbsolute(row.source)) && path.resolve(row.path) === path.resolve(target)));
+-const missingInstallTargets = installTargets.filter((target) => { try { fs.lstatSync(target); return false; } catch { return true; } });
++// The manifest row for every "link" target exists on every platform (state-manifest.mjs lists
++// all 18 unconditionally) — the coverage check above holds either way. Actual on-disk EXISTENCE
++// does not: win32 never writes a hooks-dir file, the four pi-only skills, or the PATH bins
++// (declared shape, steps.mjs). Only the rules (byte-equal copies) and the `requirements` mirror
++// land there, so this list of what install must leave missing is platform-aware too.
++const posixOnlyInstallTargets = new Set([
++  ...["nana-objective.mjs", "nana-adoption.mjs", "nana-shared-memory.mjs", "nana-roster-notice.mjs", "verifier-pipe.mjs"].map((name) => path.join(ownerLayout.hooksDir, name)),
++  ...["spec", "py-lint", "py-review", "py-test"].map((name) => path.join(ownerLayout.skillsDir, name)),
++  ...["pi-review", "pi-worker", "nana-land", "nana-setup"].map((name) => path.join(ownerLayout.binDir, name)),
++].map((p) => path.resolve(p)));
++const missingInstallTargets = installTargets.filter((target) => {
++  if (process.platform === "win32" && posixOnlyInstallTargets.has(path.resolve(target))) return false;
++  try { fs.lstatSync(target); return false; } catch { return true; }
++});
+ // req: R-954
+ check("every path created by install maps to a nana-setup-owned manifest row", install.status === 0 && uncoveredInstallTargets.length === 0 && missingInstallTargets.length === 0, `${install.status} ${install.stderr} unmapped=${uncoveredInstallTargets.join(", ")} absent=${missingInstallTargets.join(", ")}`);
+ const home = tmpDir(path.join(os.tmpdir(), "state-readonly-"));
+-const cli = path.resolve(new URL("../bin/nana-setup.mjs", import.meta.url).pathname);
++const cli = fileURLToPath(new URL("../bin/nana-setup.mjs", import.meta.url));
+ const agent = path.join(home, ".pi", "agent");
+ fs.mkdirSync(agent, { recursive: true });
+ for (const name of ["auth.json", "mcp-auth.json", "models.json", "models-store.json", "mcp.json", "trust.json"]) fs.writeFileSync(path.join(agent, name), "secret-marker");
+@@ -130,12 +144,16 @@ const symlinkPaths = spawnSync(process.execPath, [cli, "state", "--paths", "--ho
+ // req: R-957
+ check("wildcard parent symlink outside home is silently skipped", symlinkPaths.status === 0 && !symlinkPaths.stdout.includes("foreign.md") && !symlinkPaths.stderr.includes("linked"), `${symlinkPaths.stdout}\n${symlinkPaths.stderr}`);
+ for (const name of ["auth.json", "mcp-auth.json", "models.json", "models-store.json", "mcp.json"]) fs.chmodSync(path.join(agent, name), 0o600);
+-const control = path.join(home, ".claude", "nana-memory", "shared", "bad\nname.md");
+-fs.mkdirSync(path.dirname(control), { recursive: true }); fs.writeFileSync(control, "bad");
+-const controlPaths = spawnSync(process.execPath, [cli, "state", "--paths", "--home", home], { encoding: "utf8" });
+-// req: R-957
+-check("control-character durable names exit 2 and name the store", controlPaths.status === 2 && /control character in durable store shared memory/.test(controlPaths.stderr), controlPaths.stderr);
+-fs.unlinkSync(control);
++if (process.platform === "win32") {
++  console.log("SKIP control-character durable names (win32: NTFS refuses a filename containing LF)");
++} else {
++  const control = path.join(home, ".claude", "nana-memory", "shared", "bad\nname.md");
++  fs.mkdirSync(path.dirname(control), { recursive: true }); fs.writeFileSync(control, "bad");
++  const controlPaths = spawnSync(process.execPath, [cli, "state", "--paths", "--home", home], { encoding: "utf8" });
++  // req: R-957
++  check("control-character durable names exit 2 and name the store", controlPaths.status === 2 && /control character in durable store shared memory/.test(controlPaths.stderr), controlPaths.stderr);
++  fs.unlinkSync(control);
++}
+ const durableFile = path.join(home, ".claude", "rules", "nana-personal.md");
+ fs.mkdirSync(path.dirname(durableFile), { recursive: true }); fs.writeFileSync(durableFile, "durable fixture");
+ fs.writeFileSync(path.join(agent, "desk.log"), "disposable fixture"); fs.writeFileSync(path.join(agent, "auth.json"), "secret fixture"); fs.writeFileSync(path.join(agent, "trust.json"), "ratified fixture");
+diff --git a/packages/nana-setup/tests/uninstall.test.mjs b/packages/nana-setup/tests/uninstall.test.mjs
+index bc2bab82..2afd4db6 100644
+--- a/packages/nana-setup/tests/uninstall.test.mjs
++++ b/packages/nana-setup/tests/uninstall.test.mjs
+@@ -26,6 +26,13 @@ const check = (title, ok, detail = "") => {
+ };
+ const run = (args, env = {}) => spawnSync(process.execPath, [cli, ...args], { encoding: "utf8", env: { ...process.env, ...env } });
+ 
++// Uninstall is declared unsupported on Windows (the owner, 2026-10-17): lib/uninstall.mjs:41
++// throws "uninstall is POSIX-only" as the very first line of `uninstall()`, before any of the
++// round-trip scenarios below can run — every one of them would otherwise crash uncaught on
++// win32. The forced-win32 and relative-ambient-home refusal checks further down (a block of
++// their own, kept unconditional) already pin that exact contract on every platform.
++if (process.platform !== "win32") {
++
+ {
+   const home = tmpDir(path.join(os.tmpdir(), "nana-uninstall-confirm-"));
+   const settings = path.join(home, ".claude", "settings.json");
+@@ -397,6 +404,10 @@ const run = (args, env = {}) => spawnSync(process.execPath, [cli, ...args], { en
+   check("each near-match hook variant gets one left row naming its command", result.status === 0 && (result.stdout.match(/left —/g) ?? []).length === 4 && ["~/.claude/hooks/nana-objective.sh", "EXTRA=1", "nana-shared-memory.sh", "stale/packages/nana-knowledge"].every((part) => result.stdout.includes(part)), result.stdout);
+ }
+ 
++} else {
++  console.log("SKIP POSIX uninstall round-trips (win32: uninstall is POSIX-only; declared unsupported, 2026-10-17)");
++}
++
+ {
+   const home = tmpDir(path.join(os.tmpdir(), "nana-uninstall-modes-"));
+   const layout = resolveLayout({ home });
+@@ -410,6 +421,11 @@ const run = (args, env = {}) => spawnSync(process.execPath, [cli, ...args], { en
+   check("both modes win32 and relative ambient pi home refuse without home changes", both.status === 2 && win.status === 2 && /uninstall is POSIX-only/.test(win.stderr) && relative.status === 2 && fs.readFileSync(layout.claudeSettings).equals(initial), `${both.status} ${win.status} ${relative.status}`);
+ }
+ 
++// The rest of the file is POSIX-only (see the gate at the top): `--dry-run --yes` together is
++// refused on real win32 too, but by the platform guard rather than the confirmation-mode check,
++// which the assertion above does not distinguish — so this one block stays unconditional.
++if (process.platform !== "win32") {
++
+ {
+   const home = tmpDir(path.join(os.tmpdir(), "nana-uninstall-mixed-links-"));
+   const outside = tmpDir(path.join(os.tmpdir(), "nana-uninstall-decoy-"));
+@@ -514,4 +530,8 @@ const run = (args, env = {}) => spawnSync(process.execPath, [cli, ...args], { en
+   check("no-op uninstall does not create the settings parent or lock", result.status === 0 && !fs.existsSync(layout.claudeHome) && /nothing to remove/.test(result.stdout));
+ }
+ 
++} else {
++  console.log("SKIP POSIX uninstall round-trips, part 2 (win32: uninstall is POSIX-only; declared unsupported, 2026-10-17)");
++}
++
+ process.exitCode = failures ? 1 : 0;

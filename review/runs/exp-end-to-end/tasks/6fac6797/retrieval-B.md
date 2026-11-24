@@ -1,0 +1,21 @@
+# Search results (raw notes), best first
+/Users/jwang/second-brain/sources/repos/langfuse__langfuse.md
+/Users/jwang/second-brain/sources/repos/bmad-code-org__BMAD-METHOD.md
+/Users/jwang/second-brain/sources/repos/alibaba__open-code-review.md
+/Users/jwang/second-brain/sources/repos/THU-Agent__continual-harness-evolution.md
+/Users/jwang/second-brain/sources/repos/thedotmack__claude-mem.md
+/Users/jwang/na-na-research/notes/items/arxiv-org-abs-2602-02307.md
+/Users/jwang/second-brain/sources/repos/openai__openai-agents-python.md
+/Users/jwang/second-brain/sources/repos/Aider-AI__aider.md
+/Users/jwang/second-brain/sources/repos/qybaihe__mu.md
+/Users/jwang/second-brain/sources/repos/kirodotdev__KiroCrew.md
+/Users/jwang/second-brain/sources/repos/QoderAI__better-harness.md
+/Users/jwang/second-brain/sources/repos/Piebald-AI__claude-code-system-prompts.md
+/Users/jwang/second-brain/sources/repos/open-inspect__background-agents.md
+/Users/jwang/second-brain/sources/repos/Ark0N__Codeman.md
+/Users/jwang/second-brain/sources/repos/basicmachines-co__basic-memory.md
+/Users/jwang/second-brain/sources/repos/aerovato__operator-memory.md
+/Users/jwang/second-brain/sources/repos/yongjip__mergetrain.md
+/Users/jwang/second-brain/sources/repos/gepa-ai__gepa.md
+/Users/jwang/second-brain/sources/repos/rladr-org__reviewer-agent.md
+/Users/jwang/na-na-research/notes/runs/2026-11-10-r7.md

@@ -1,0 +1,24 @@
+9bc40bcdb833fe5fdc65c50d2a37bd449ccac43d
+Tue Oct 13 17:42:30 2026 -0400
+roster: two Windows-leg test bugs the first CI run surfaced
+
+nana-roster.test.mjs: chmod 0o000 restricts read access under POSIX mode bits, not under
+Windows' NTFS ACLs, so the "mode 000 (unreadable)" case made a valid roster on the Windows
+leg, not a refusal; skip it there, as the dangling-symlink case already does.
+
+win32-launch.test.mjs: "Windows: pi-review hands the review standard to pi as text" asserted
+an "INFO Windows pi-review revision: <revision>" line in the CHILD's stderr, but nothing
+ever printed it there — the design called for the TEST itself to read the round from its own
+ledger and print it, for the seat to read from the CI log (CHANGE.md §5/§6 item 15). Drop the
+assertion from the check; read review-ledger.rounds.jsonl for item "winlaunch" and print the
+INFO line separately.
+
+Every other Windows-leg failure in this run matches the baseline Windows suite failure on
+main (5b53ebc) byte for byte in file and title (requirements-tree's six R-287 fixture
+failures, templates-render's two AGENTS.md byte-identity failures, worker-lane's two
+pre-existing failures — four of its seven baseline failures are gone here, thanks to the
+native win32 realpath; immutable-review/review-ledger/handoff-writer-role/test-runner
+unchanged) — confirmed by diffing this run's Windows job log against run 38459506991's.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+

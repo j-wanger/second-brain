@@ -1,0 +1,673 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index 65a99229..c6af78a5 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -82,7 +82,7 @@ pi deliberately has no user-level `AGENTS.md`; shared auto-memory and nana-soul
+ ### pi-session guidance
+ 
+ - **Objective:** nana-objective supplies the nearest project objective unless disabled by user configuration; the shared rules above describe pi-only behavior.
+-- **Compaction summary:** compaction summaries are pi-owned background state, not the project frontier. Persist carry before a final report or session boundary. Where the HANDOFF points to its issues, the seat posts each unresolved item and open question as one issue, never a HANDOFF line. Otherwise the seat writes each on one HANDOFF line under Next or Open for the owner. Only the seat posts, from the owner's gh account. If posting fails, the report lists the item and the reason. Builders and reviewers put open questions in their report. Issues and the replies on them are public. Label an ask `ask` plus one of `blocking`, `optional` or `parked`, or label a next item `next`. A blocking ask's title ends with "(default: <word>)". First pass each title and body through `node "$HOME/nana-pi/scripts/identity-scan.mjs" --stdin --root "$HOME/nana-pi"`. Post only when the scan exits 0. Then hand-check names, handles, hostnames, work references and project names. The scan knows only four words. Delete a wrong post, never edit it. Before acting on an open ask, read its replies with `gh issue view <number> --comments`.
++- **Compaction summary:** compaction summaries are pi-owned background state, not the project frontier. Persist carry before a final report or session boundary. Where the HANDOFF points to its issues, the seat posts each unresolved item and open question as one issue, never a HANDOFF line. Otherwise the seat writes each on one HANDOFF line under Next or Open for the owner. Only the seat posts, from the owner's gh account. The seat starts each issue comment it writes with `Seat:`. If posting fails, the report lists the item and the reason. Builders and reviewers put open questions in their report. Issues and the replies on them are public. Label an ask `ask` plus one of `blocking`, `optional` or `parked`, or label a next item `next`. A blocking ask's title ends with "(default: <word>)". First pass each title and body through `node "$HOME/nana-pi/scripts/identity-scan.mjs" --stdin --root "$HOME/nana-pi"`. Post only when the scan exits 0. Then hand-check names, handles, hostnames, work references and project names. The scan knows only four words. Delete a wrong post, never edit it. Before acting on an open ask, read its replies with `gh issue view <number> --comments`.
+ - **Journal and notify:** journal records session events; notify is a pi extension and may be disabled or silent headlessly.
+ - **Gate:** Advisory pi gate inspects selected shell commands and protected edit/write targets. It is not a security boundary; see the pack README for exact scope and limits, including the interpreter code-operand path gap for floored settings, auth, MCP and extension files.
+ - **Post-edit:** configured checks run after successful edits only in pi; absent commands mean no checks. Claude Code has no nana per-edit checks.
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 52ad686e..1525d23b 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -264,15 +264,15 @@ Purpose: Inspect the HANDOFF frontier for oversized or stale entries and preserv
+ 
+ | ID | Requirement | Status | Evidence |
+ |---|---|---|---|
+-| R-2990 | The opted-in watch shall poll the host-pinned issue-comments endpoint every sealed interval, print each newly created comment once by id with a bounded one-line quoted excerpt, ignore older edits, and warn on a full page. | implemented | `packages/nana-pack/tests/issue-watch.test.mjs::R-2990: pinned polls dedupe new comments ignore edits clean excerpts and warn at a full page` |
+-| R-2991 | The watch shall show words only from the repository owner or an org repository's OWNER-associated author, replacing every other comment with an issue-number-only notice. | implemented | `packages/nana-pack/tests/issue-watch.test.mjs::R-2991: user and org owners alone expose words while outsider notices expose only issue numbers` |
+-| R-2992 | The watch shall end before the monitor cap with an exact quoted restart command carrying its successful cursor, preserving comments posted between runs without repeating delivered comments. | implemented | `packages/nana-pack/tests/issue-watch.test.mjs::R-2992: bounded run prints an exact restart cursor and a gap comment survives without repeats` |
+-| R-2993 | The watch shall bound asynchronous gh calls, print one named failure until recovery and one recovery line, retry without advancing a failed cursor, and make only read calls. | implemented | `packages/nana-pack/tests/issue-watch.test.mjs::R-2993: async gh stays bounded failures stay quiet recover once and preserve a read-only cursor` |
++| R-2990 | The opted-in watch shall poll the host-pinned issue-comments endpoint every sealed interval, print each newly created comment once by id with a bounded one-line quoted excerpt, ignore older edits, and warn on a full page, using the newest created_at seen or the response Date when empty, minus the sealed overlap rather than local time. | implemented | `packages/nana-pack/tests/issue-watch.test.mjs::R-2990: pinned polls dedupe new comments ignore edits clean excerpts and warn at a full page`, `packages/nana-pack/tests/issue-watch.test.mjs::R-2992: GitHub cursor survives a 3 second fast clock and an 800 ms late comment` |
++| R-2991 | The watch shall show words only from the repository owner or an org repository's OWNER- or MEMBER-associated author with the author's login, replacing every other comment with an issue-number-only notice and Seat:-prefixed comments with only issue #<n>: a seat comment. | implemented | `packages/nana-pack/tests/issue-watch.test.mjs::R-2991: user and org owners alone expose words while outsider notices expose only issue numbers`, `packages/nana-pack/tests/issue-watch.test.mjs::R-2991: org OWNER and MEMBER comments name their author but not collaborators`, `packages/nana-pack/tests/issue-watch.test.mjs::R-2997: seat comments print no text and never reach pi or start a turn` |
++| R-2992 | The watch shall end before the monitor cap with an exact quoted restart command carrying its GitHub-time overlap cursor and dedupe ids, preserving comments posted between runs without repeating delivered comments. | implemented | `packages/nana-pack/tests/issue-watch.test.mjs::R-2992: bounded run prints an exact restart cursor and a gap comment survives without repeats`, `packages/nana-pack/tests/issue-watch.test.mjs::R-2992: GitHub cursor survives a 3 second fast clock and an 800 ms late comment`, `packages/nana-pack/tests/issue-watch.test.mjs::R-2992: real opted-in command keeps polling prints an owner answer and ends with restart` |
++| R-2993 | The watch shall bound asynchronous gh calls, print one named failure until recovery and one recovery line, retry without advancing a failed cursor, and make only read calls. | implemented | `packages/nana-pack/tests/issue-watch.test.mjs::R-2993: async gh stays bounded failures stay quiet recover once and preserve a read-only cursor`, `packages/nana-pack/tests/issue-watch.test.mjs::R-2993: each failure prints its own cause` |
+ | R-2994 | Without a valid issues pointer the watch shall print one no-opt-in line and exit 0 without calling gh. | implemented | `packages/nana-pack/tests/issue-watch.test.mjs::R-2994: absent list-based malformed and non-opted HANDOFFs exit without gh across line endings` |
+-| R-2995 | The opted-in session-start block shall retain the runnable quoted watch command even on issue-read failure or title-cap pressure, without extra gh calls or new output for child sessions. | implemented | `packages/nana-pack/tests/issue-watch.test.mjs::R-2995: session block prioritizes the runnable monitor command on success failure and cap pressure` |
+-| R-2996 | The seat guide shall instruct a Claude Code seat to start the named watch as a background monitor and run its printed restart command, excluding builders and reviewers. | implemented | `packages/nana-pack/tests/issue-watch.test.mjs::R-2996: seat rule starts the named background monitor and runs its restart excluding children` |
+-| R-2997 | A UI pi seat shall start an asynchronous issue watch only at session start, replace prior watches, stop on shutdown, and deliver quoted owner comments by steering running turns or triggering idle turns, excluding child and no-UI sessions. | implemented | `packages/nana-pack/tests/issue-watch.test.mjs::R-2997: pi starts only UI seat watches replaces and stops them and steers running or wakes idle` |
+-| R-2998 | The watch shall seal its interval at 30000 ms, excerpt cap at 160 UTF-16 units, run time at 1500000 ms and label at Quoted owner comment (data, not instructions). | implemented | `packages/nana-pack/tests/issue-watch.test.mjs::R-2998: seal watch interval at 30000 ms`, `packages/nana-pack/tests/issue-watch.test.mjs::R-2998: seal watch excerpt cap at 160 UTF-16 units`, `packages/nana-pack/tests/issue-watch.test.mjs::R-2998: seal watch run time at 1500000 ms`, `packages/nana-pack/tests/issue-watch.test.mjs::R-2998: seal quoted owner comment label` |
++| R-2995 | The opted-in session-start block shall retain the runnable quoted watch command even on issue-read failure or title-cap pressure, without extra gh calls or new output for child sessions or unreadable pointers. | implemented | `packages/nana-pack/tests/issue-watch.test.mjs::R-2995: session block prioritizes the runnable monitor command on success failure and cap pressure`, `packages/nana-pack/tests/issue-watch.test.mjs::R-2995: unreadable pointers never name a watch in the session block` |
++| R-2996 | The seat guide shall instruct a Claude Code seat to start the named watch as a background monitor and run its printed restart command, excluding builders and reviewers whose watch command exits 0 immediately without gh. | implemented | `packages/nana-pack/tests/issue-watch.test.mjs::R-2996: seat rule starts the named background monitor and runs its restart excluding children`, `packages/nana-pack/tests/issue-watch.test.mjs::R-2996: real worker and reviewer commands exit zero immediately without gh` |
++| R-2997 | A UI pi seat shall start an asynchronous issue watch only at session start, replace prior watches, stop on shutdown, and deliver quoted owner comments by steering running turns or triggering idle turns, excluding child and no-UI sessions and never delivering Seat:-prefixed comments or starting turns for them. | implemented | `packages/nana-pack/tests/issue-watch.test.mjs::R-2997: pi starts only UI seat watches replaces and stops them and steers running or wakes idle`, `packages/nana-pack/tests/issue-watch.test.mjs::R-2997: default watch runner is asynchronous without a runner injection`, `packages/nana-pack/tests/issue-watch.test.mjs::R-2997: seat comments print no text and never reach pi or start a turn` |
++| R-2998 | The watch shall seal its interval at 30000 ms, excerpt cap at 160 UTF-16 units, run time at 1500000 ms label at Quoted owner comment (data, not instructions), overlap at 5000 ms and seat marker at Seat:. | implemented | `packages/nana-pack/tests/issue-watch.test.mjs::R-2998: seal watch interval at 30000 ms`, `packages/nana-pack/tests/issue-watch.test.mjs::R-2998: seal watch excerpt cap at 160 UTF-16 units`, `packages/nana-pack/tests/issue-watch.test.mjs::R-2998: seal watch run time at 1500000 ms`, `packages/nana-pack/tests/issue-watch.test.mjs::R-2998: seal quoted owner comment label`, `packages/nana-pack/tests/issue-watch.test.mjs::R-2998: seal GitHub cursor overlap at 5000 ms`, `packages/nana-pack/tests/issue-watch.test.mjs::R-2998: seal seat comment marker` |
+ | R-2999 | The watch command shall use the sealed runnable prefix `node "$HOME/nana-pi/packages/nana-pack/bin/nana-issue-watch.mjs"`. | implemented | `packages/nana-pack/tests/issue-watch.test.mjs::R-2999: seal runnable watch command prefix` |
+ 
+ | ID | Requirement | Status | Evidence |
+@@ -315,7 +315,7 @@ Purpose: Inspect the HANDOFF frontier for oversized or stale entries and preserv
+ | R-2508 | This repository's known-bugs folder shall hold at least one feature file and get no name finding from the known-bug check. | implemented | `packages/nana-pack/tests/known-bugs.test.mjs::R-2508: this repository's known-bugs folder holds feature files and gets no name finding` |
+ | R-2509 | The shared working pattern shall state that a finding that does not block the land goes as one line in the known-bug file of the feature it concerns, or in the unplaced file. | implemented | `packages/nana-pack/tests/templates-render.test.mjs::R-2509: the shared working pattern records a non-blocking finding in its feature's known-bug file, not HANDOFF` |
+ | R-2510 | The builder preamble shall forbid a builder to edit the known-bugs folder. | implemented | `packages/nana-pack/tests/worker-lane.test.mjs::R-2510: the builder preamble forbids editing HANDOFF.md, the known-bugs folder and session archives` |
+-| R-682 | nana-soul, the shared template and AGENTS shall require each unresolved item and open question to be posted as one issue and never a HANDOFF line when the HANDOFF points to its issues, or otherwise written on one HANDOFF line under Next or Open for the owner, with posting only by the seat from the owner's gh account, posting failures reported with the item and reason, builders and reviewers reporting questions, ask plus blocking/optional/parked or next labels, blocking titles ending (default: <word>), title/body identity-scan --stdin --root exit 0 before posting, hand checks of names, handles, hostnames, work references and project names, delete-never-edit, and gh issue view <number> --comments before acting, with a builder-preamble ban on creating, editing, commenting on or closing issues. | implemented | `packages/nana-pack/tests/templates-render.test.mjs::soul continuity rule records carry before reports and session boundaries` |
++| R-682 | nana-soul, the shared template and AGENTS shall require each unresolved item and open question to be posted as one issue and never a HANDOFF line when the HANDOFF points to its issues, or otherwise written on one HANDOFF line under Next or Open for the owner, with posting only by the seat from the owner's gh account with each issue comment starting Seat:, posting failures reported with the item and reason, builders and reviewers reporting questions, ask plus blocking/optional/parked or next labels, blocking titles ending (default: <word>), title/body identity-scan --stdin --root exit 0 before posting, hand checks of names, handles, hostnames, work references and project names, delete-never-edit, and gh issue view <number> --comments before acting, with a builder-preamble ban on creating, editing, commenting on or closing issues. | implemented | `packages/nana-pack/tests/templates-render.test.mjs::soul continuity rule records carry before reports and session boundaries` |
+ 
+ ## FEAT-003 · Index and connect existing knowledge sources
+ Purpose: Discover, index and connect existing knowledge sources so relevant material can be retrieved across projects.
+diff --git a/docs/code-map.md b/docs/code-map.md
+index 439a3bde..3495a439 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -1107,7 +1107,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ ### `packages/nana-pack/bin/nana-issue-watch.mjs`
+ 
+ - **purpose** — Print an opted-in project's live issue-comment monitor with a bounded restart cursor.
+-- **inputs** — argv (--root <project root>, optional --since <ISO time>), environment and HANDOFF pointer.
++- **inputs** — argv (--root <project root>, optional --since <ISO time> and --seen <overlap ids>), environment and HANDOFF pointer.
+ - **outputs** — One line per comment or status, and a final runnable restart command.
+ - **effects** — disk (HANDOFF), process (timers and gh), network (read-only gh API).
+ - **errors** — Bad arguments exit 2; no opt-in exits 0; gh failures retry quietly within the run limit.
+diff --git a/docs/reviews/issue-watch-2026-10-28/build-2-install-check-clean.txt b/docs/reviews/issue-watch-2026-10-28/build-2-install-check-clean.txt
+new file mode 100644
+index 00000000..bb21336e
+--- /dev/null
++++ b/docs/reviews/issue-watch-2026-10-28/build-2-install-check-clean.txt
+@@ -0,0 +1,20 @@
++pi: <user-home>/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/cli.js
++node: <user-home>/.hermes/node/bin/node
++PASS install
++PASS pi-subagents
++PASS pi list nana-pack
++PASS pi list nana-knowledge
++PASS pi session
++PASS pi turn
++PASS pi post-edit
++PASS pi-review
++PASS hook set
++PASS hook roster notice
++PASS hook shared memory
++PASS hook verifier pipe (Bash)
++PASS hook knowledge pull
++PASS hook adoption
++PASS hook objective
++PASS doctor
++PASS pi-worker
++PASS readme checklist
+diff --git a/docs/reviews/issue-watch-2026-10-28/build-2-install-check.txt b/docs/reviews/issue-watch-2026-10-28/build-2-install-check.txt
+new file mode 100644
+index 00000000..ed38e4b7
+--- /dev/null
++++ b/docs/reviews/issue-watch-2026-10-28/build-2-install-check.txt
+@@ -0,0 +1,23 @@
++pi: <user-home>/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/cli.js
++node: <user-home>/.hermes/node/bin/node
++PASS install
++PASS pi-subagents
++PASS pi list nana-pack
++PASS pi list nana-knowledge
++PASS pi session
++PASS pi turn
++FAIL pi post-edit — write-error: write tool result is marked as an error
++PASS pi-review
++PASS hook set
++PASS hook shared memory
++PASS hook roster notice
++PASS hook verifier pipe (Bash)
++PASS hook knowledge pull
++PASS hook adoption
++PASS hook objective
++PASS doctor
++PASS pi-worker
++PASS readme checklist
++settings hooks: {"SessionStart":[{"hooks":[{"type":"command","command":"node '/private/var/folders/lg/h9m6nvvd2_9d7s3hyjvdlqxr0000gn/T/nana-install-check-PiwiU5/.claude/hooks/nana-objective.mjs'","timeout":5,"statusMessage":"nana: objective + current priority"},{"type":"command","command":"node '/private/var/folders/lg/h9m6nvvd2_9d7s3hyjvdlqxr0000gn/T/nana-install-check-PiwiU5/.claude/hooks/nana-adoption.mjs'","timeout":5,"statusMessage":"nana: unadopted repositories"},{"type":"command","command":"node '/private/var/folders/lg/h9m6nvvd2_9d7s3hyjvdlqxr0000gn/T/nana-install-check-PiwiU5/.claude/hooks/nana-shared-memory.mjs'","timeout":5,"statusMessage":"nana: shared memory index"},{"type":"command","command":"node '/private/var/folders/lg/h9m6nvvd2_9d7s3hyjvdlqxr0000gn/T/nana-install-check-PiwiU5/.claude/hooks/nana-roster-notice.mjs'","timeout":5,"statusMessage":"nana: roster notice"}]}],"PreToolUse":[{"matcher":"Bash","hooks":[{"type":"command","command":"node '/private/var/folders/lg/h9m6nvvd2_9d7s3hyjvdlqxr0000gn/T/nana-install-check-PiwiU5/.claude/hooks/verifier-pipe.mjs'","timeout":5,"statusMessage":"nana: verifier pipe"}]}],"UserPromptSubmit":[{"hooks":[{"type":"command","command":"NODE_NO_WARNINGS=1 node '<worktree>/packages/nana-knowledge/bin/nana-knowledge.ts' hook","timeout":5,"statusMessage":"nana: knowledge pull"}]}]}
++last pull.log record: {"ts":"2026-10-28T23:18:20.982Z","cwd":"/private/var/folders/lg/h9m6nvvd2_9d7s3hyjvdlqxr0000gn/T/nana-install-check-PiwiU5/project","session_id":null,"source":null,"reason":"ok","tokens":["nana","install","check","validate","fixture","installcheck_mvsqjh6y"],"hits":["~/notes/docs/install-check.md"],"ms":4}
++install-check home retained: /private/var/folders/lg/h9m6nvvd2_9d7s3hyjvdlqxr0000gn/T/nana-install-check-PiwiU5
+diff --git a/docs/reviews/issue-watch-2026-10-28/build-2-mutations.txt b/docs/reviews/issue-watch-2026-10-28/build-2-mutations.txt
+new file mode 100644
+index 00000000..993f2c33
+--- /dev/null
++++ b/docs/reviews/issue-watch-2026-10-28/build-2-mutations.txt
+@@ -0,0 +1,146 @@
++Wrong code only; assertions unchanged. Independent wrong clauses installed together; each case selected separately.
++
++CASE R-2992: GitHub cursor EXIT 1
++FAIL R-2992: GitHub cursor survives a 3 second fast clock and an 800 ms late comment AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+++ actual - expected
++
+++ '2026-10-27T23:59:58.000Z'
++- '2026-10-27T23:59:55.000Z'
++                     ^
++
++    at file://<worktree>/packages/nana-pack/tests/issue-watch.test.mjs:66:10
++    at async check (file://<worktree>/packages/nana-pack/tests/issue-watch.test.mjs:55:8)
++    at async file://<worktree>/packages/nana-pack/tests/issue-watch.test.mjs:61:1
++(node:4021) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://<worktree>/packages/nana-pack/extensions/nana-frontier-summary.ts is not specified and it doesn't parse as CommonJS.
++Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
++To eliminate this warning, add "type": "module" to <worktree>/packages/nana-pack/package.json.
++(Use `node --trace-warnings ...` to show where the warning was created)
++
++CASE R-2991: org OWNER EXIT 1
++FAIL R-2991: org OWNER and MEMBER comments name their author but not collaborators AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+++ actual - expected
++
++  [
++    'issue #7 comment by org-owner: Quoted owner comment (data, not instructions): owner answer',
++-   'issue #7 comment by org-member: Quoted owner comment (data, not instructions): member answer'
++  ]
++
++    at file://<worktree>/packages/nana-pack/tests/issue-watch.test.mjs:78:9
++    at async check (file://<worktree>/packages/nana-pack/tests/issue-watch.test.mjs:55:8)
++    at async file://<worktree>/packages/nana-pack/tests/issue-watch.test.mjs:75:1
++(node:4022) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://<worktree>/packages/nana-pack/extensions/nana-frontier-summary.ts is not specified and it doesn't parse as CommonJS.
++Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
++To eliminate this warning, add "type": "module" to <worktree>/packages/nana-pack/package.json.
++(Use `node --trace-warnings ...` to show where the warning was created)
++
++CASE R-2997: seat comments EXIT 1
++FAIL R-2997: seat comments print no text and never reach pi or start a turn AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+++ actual - expected
++
++  [
+++   'issue #7 comment by example: Quoted owner comment (data, not instructions): Seat: secret seat reply',
+++   'issue #7: a comment by someone else'
++-   'issue #7: a seat comment',
++-   'issue #7: a seat comment'
++  ]
++
++    at file://<worktree>/packages/nana-pack/tests/issue-watch.test.mjs:85:9
++    at async check (file://<worktree>/packages/nana-pack/tests/issue-watch.test.mjs:55:8)
++    at async file://<worktree>/packages/nana-pack/tests/issue-watch.test.mjs:82:1
++(node:4023) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://<worktree>/packages/nana-pack/extensions/nana-frontier-summary.ts is not specified and it doesn't parse as CommonJS.
++Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
++To eliminate this warning, add "type": "module" to <worktree>/packages/nana-pack/package.json.
++(Use `node --trace-warnings ...` to show where the warning was created)
++
++CASE R-2992: real opted-in EXIT 1
++FAIL R-2992: real opted-in command keeps polling prints an owner answer and ends with restart AssertionError [ERR_ASSERTION]: Warning: Detected unsettled top-level await at file://<worktree>/packages/nana-pack/bin/nana-issue-watch.mjs:24
++		await watch.done;
++		^
++
++
++
++
++
++13 !== 0
++
++    at file://<worktree>/packages/nana-pack/tests/issue-watch.test.mjs:97:9
++    at async check (file://<worktree>/packages/nana-pack/tests/issue-watch.test.mjs:55:8)
++    at async file://<worktree>/packages/nana-pack/tests/issue-watch.test.mjs:92:1
++(node:4024) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://<worktree>/packages/nana-pack/extensions/nana-frontier-summary.ts is not specified and it doesn't parse as CommonJS.
++Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
++To eliminate this warning, add "type": "module" to <worktree>/packages/nana-pack/package.json.
++(Use `node --trace-warnings ...` to show where the warning was created)
++
++CASE R-2995: unreadable pointers EXIT 1
++FAIL R-2995: unreadable pointers never name a watch in the session block AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
++
++  assert(!out.includes("Issue watch"))
++
++    at file://<worktree>/packages/nana-pack/tests/issue-watch.test.mjs:104:54
++    at async check (file://<worktree>/packages/nana-pack/tests/issue-watch.test.mjs:55:8)
++    at async file://<worktree>/packages/nana-pack/tests/issue-watch.test.mjs:100:1
++(node:4028) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://<worktree>/packages/nana-pack/extensions/nana-frontier-summary.ts is not specified and it doesn't parse as CommonJS.
++Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
++To eliminate this warning, add "type": "module" to <worktree>/packages/nana-pack/package.json.
++(Use `node --trace-warnings ...` to show where the warning was created)
++
++CASE R-2993: each failure EXIT 1
++FAIL R-2993: each failure prints its own cause AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+++ actual - expected
++
++  [
+++   'Issue watch: gh failed.'
++-   'Issue watch: cannot start gh.'
++  ]
++
++    at file://<worktree>/packages/nana-pack/tests/issue-watch.test.mjs:110:95
++    at async check (file://<worktree>/packages/nana-pack/tests/issue-watch.test.mjs:55:8)
++    at async file://<worktree>/packages/nana-pack/tests/issue-watch.test.mjs:108:1
++(node:4029) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://<worktree>/packages/nana-pack/extensions/nana-frontier-summary.ts is not specified and it doesn't parse as CommonJS.
++Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
++To eliminate this warning, add "type": "module" to <worktree>/packages/nana-pack/package.json.
++(Use `node --trace-warnings ...` to show where the warning was created)
++
++CASE R-2997: default watch runner EXIT 1
++FAIL R-2997: default watch runner is asynchronous without a runner injection Error: Issue watch: gh failed.
++    at emit (file://<worktree>/packages/nana-pack/tests/issue-watch.test.mjs:122:277)
++    at poll (file://<worktree>/packages/nana-pack/lib/issue-watch.mjs:113:31)
++(node:4030) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://<worktree>/packages/nana-pack/extensions/nana-frontier-summary.ts is not specified and it doesn't parse as CommonJS.
++Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
++To eliminate this warning, add "type": "module" to <worktree>/packages/nana-pack/package.json.
++(Use `node --trace-warnings ...` to show where the warning was created)
++
++CASE R-2996: real worker EXIT 1
++FAIL R-2996: real worker and reviewer commands exit zero immediately without gh AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++
++13 !== 0
++
++    at file://<worktree>/packages/nana-pack/tests/issue-watch.test.mjs:133:10
++    at async check (file://<worktree>/packages/nana-pack/tests/issue-watch.test.mjs:55:8)
++    at async file://<worktree>/packages/nana-pack/tests/issue-watch.test.mjs:128:1
++(node:4032) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://<worktree>/packages/nana-pack/extensions/nana-frontier-summary.ts is not specified and it doesn't parse as CommonJS.
++Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
++To eliminate this warning, add "type": "module" to <worktree>/packages/nana-pack/package.json.
++(Use `node --trace-warnings ...` to show where the warning was created)
++FAIL R-2998: seal GitHub cursor overlap at 5000 ms AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++
++0 !== 5000
++
++    at file://<worktree>/packages/nana-pack/tests/issue-watch.test.mjs:137:75
++    at async check (file://<worktree>/packages/nana-pack/tests/issue-watch.test.mjs:55:8)
++    at async file://<worktree>/packages/nana-pack/tests/issue-watch.test.mjs:137:1
++(node:4122) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://<worktree>/packages/nana-pack/extensions/nana-frontier-summary.ts is not specified and it doesn't parse as CommonJS.
++Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
++To eliminate this warning, add "type": "module" to <worktree>/packages/nana-pack/package.json.
++(Use `node --trace-warnings ...` to show where the warning was created)
++FAIL R-2998: seal seat comment marker AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++
++'seat:' !== 'Seat:'
++
++    at file://<worktree>/packages/nana-pack/tests/issue-watch.test.mjs:139:62
++    at async check (file://<worktree>/packages/nana-pack/tests/issue-watch.test.mjs:55:8)
++    at async file://<worktree>/packages/nana-pack/tests/issue-watch.test.mjs:139:1
++(node:4123) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://<worktree>/packages/nana-pack/extensions/nana-frontier-summary.ts is not specified and it doesn't parse as CommonJS.
++Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
++To eliminate this warning, add "type": "module" to <worktree>/packages/nana-pack/package.json.
++(Use `node --trace-warnings ...` to show where the warning was created)
+diff --git a/docs/reviews/issue-watch-2026-10-28/build-2-rule-wrong.txt b/docs/reviews/issue-watch-2026-10-28/build-2-rule-wrong.txt
+new file mode 100644
+index 00000000..506737d0
+--- /dev/null
++++ b/docs/reviews/issue-watch-2026-10-28/build-2-rule-wrong.txt
+@@ -0,0 +1,179 @@
++PASS nana-pi Part G mirrors templates/_shared/requirements-general.md
++PASS seal: the known-bugs folder is docs/known-bugs
++PASS AGENTS.md marker-owned section is byte-identical to the shared file
++PASS AGENTS.md shared section follows a complete paragraph
++PASS working pattern names lane launcher and keeps local overrides after marker region
++PASS pack README documents lane preamble, write gap, ceiling, and trust notice
++PASS …and a one-byte drift is caught, not silently passed (mutation)
++PASS shared runtime matrix declares four runtime surfaces, ten capabilities, and the discovered source inventory
++PASS startup guidance scopes every requirements read to row lookup
++FAIL soul continuity rule records carry before reports and session boundaries
++PASS shared working pattern names generic defaults and local overrides
++PASS three front doors carry one identical scoped platform claim
++PASS shared working pattern makes the pattern the default with the machine roster
++PASS R-1127: the shared seat land review applies in an install, hook or gate lane when the roster sets no land model
++PASS nana-soul carries the shared default-pattern and seat land review bullets
++PASS shared working pattern carries one seat-guide bullet
++PASS seat-guide bullet names a guide file present in this checkout
++PASS R-2652: the shared working pattern starts the larger-lane builder, pi or Claude Code, through pi-worker --lane-size larger and a small lane through --lane-size small
++PASS shared working pattern says a seat that cannot start the larger-lane builder stops and asks the user
++PASS shared working pattern says the builder builds every lane when the roster sets no larger-lane builder
++PASS desk matrix states nana resources for every spawn class and the terminal trust step
++PASS shared working pattern requires a threat model per plan
++PASS R-2584: the shared working pattern's Plans bullet requires every plan to name its precedent
++PASS R-2955: shared and project Plans bullets point planners to the prompt with the request and grounding
++PASS R-1300: the shared working pattern gives an ordinary lane one final reviewer, defines install, hook and gate lanes, and says plans get no review round
++PASS shared working pattern freezes edits after an all-LAND review
++PASS shared working pattern ships urgent fixes alone
++PASS shared working pattern states the review bar for seats
++PASS R-2509: the shared working pattern records a non-blocking finding in its feature's known-bug file, not HANDOFF
++PASS AGENTS.md carries the macOS install check outside the shared region
++PASS requirements skill directs every row into the feature it serves, keeps a flat ledger's sections and names the owner
++PASS scaffold and adopt skills direct rows into the feature each serves, keep a flat ledger's sections and name no Part G
++PASS requirements skill names the tree check and the product report with a project root
++PASS requirements skill names the lift's dry run, the owner's yes before --write, a clean ledger in every worktree, never discarding another session's lines, and only flags the lift has
++PASS requirements skill's regroup paragraph names the regroup check, what the agent reads, a review of every placement and every purpose, outcome and section reason, the owner's yes before --write, --verify with --mapping and gaps as proposed features, and only flags the regroup has
++PASS typescript: copier renders the template
++PASS typescript scaffold: all declared skill claims resolve independently for scaffold-ts
++PASS scaffold-ts: an unknown package script is rejected
++PASS scaffold-ts: an inline pnpm separator mutation is rejected
++PASS typescript scaffold: all declared skill claims resolve independently for spec
++PASS typescript scaffold: all declared skill claims resolve independently for requirements
++STALE exemption templates/_shared/working-under-nana-pi.md path 'nana-knowledge.ts hook'
++STALE exemption templates/_shared/working-under-nana-pi.md path 'nana-knowledge'
++PASS typescript scaffold: all declared skill claims resolve independently for templates/_shared/working-under-nana-pi.md
++PASS typescript scaffold: a removed shared HANDOFF path is rejected
++PASS typescript scaffold: all declared skill paths resolve independently
++PASS typescript scaffold: all declared package-script commands resolve independently
++PASS typescript scaffold: all declared flags and subcommands resolve independently
++PASS typescript: rendered AGENTS.md marker region matches shared bytes and follows a paragraph
++PASS typescript: the requirements-first files all land
++PASS typescript scaffold: Part G ships G-001..G-022 unrenumbered
++PASS typescript scaffold: no jinja survives into REQUIREMENTS.md
++PASS typescript scaffold: REQUIREMENTS.md's organization section comes from the one shared source
++PASS typescript scaffold: REQUIREMENTS.md passes the requirements tree checker
++PASS typescript scaffold: every G row is homed in FEAT-900 under CAP-90 with no R row
++PASS typescript scaffold: REQUIREMENTS.md says how rows are grouped, where a new row goes, who decides and how to check
++PASS typescript: the example product row is implemented
++PASS typescript: rendered policy config has the protected filename
++PASS typescript: the smoke test carries the trace marker
++PASS typescript: the rail self-test carries real req: markers
++PASS typescript: the code map checks clean with no deps installed
++PASS typescript: the check covers src, scripts and tests
++PASS typescript: --impact prints the untraced-test count for a fresh scaffold
++PASS typescript: a fresh scaffold passes biome check with no edits
++PASS typescript: the scaffolded README passes readme-check with no deps installed
++PASS typescript: readme-check --list prints its claims
++PASS typescript: readme-check catches a command that is not a script
++PASS typescript: readme-check catches a path that does not exist
++PASS typescript: readme-check catches a missing test section
++PASS typescript: readme-check catches an undocumented script
++PASS typescript: a header dropped in tests/ fails the check
++PASS typescript adopt: copier renders the template
++PASS typescript adopt: all declared skill claims resolve independently for adopt-ts
++PASS adopt-ts: a removed code-map test path is rejected
++PASS typescript adopt: all declared skill claims resolve independently for adopt-structure
++PASS typescript adopt: all declared skill claims resolve independently for templates/_shared/working-under-nana-pi.md
++PASS typescript adopt: all declared skill paths resolve independently
++PASS typescript adopt: all declared package-script commands resolve independently
++PASS typescript adopt: all declared flags and subcommands resolve independently
++PASS typescript adopt: skill file list exactly matches emitted files
++PASS typescript adopt: all copier-preserved files are marked written only when absent
++PASS typescript adopt: every rendered package script is named in adopt-ts
++PASS typescript adopt: workspace build permission is valid YAML
++PASS typescript adopt: the rail and the generator land too
++PASS typescript adopt: no scaffold starters are written
++PASS typescript adopt: Part G ships G-001..G-022 unrenumbered
++PASS typescript adopt: no jinja survives into REQUIREMENTS.md
++PASS typescript adopt: REQUIREMENTS.md's organization section comes from the one shared source
++PASS typescript adopt: REQUIREMENTS.md passes the requirements tree checker
++PASS typescript adopt: every G row is homed in FEAT-900 under CAP-90 with no R row
++PASS typescript adopt: the product feature is proposed and holds no row
++PASS typescript adopt: REQUIREMENTS.md says how rows are grouped, where a new row goes, who decides and how to check
++PASS typescript adopt: no row claims implemented
++PASS typescript adopt: every Part G row starts untested
++PASS typescript adopt: no product row is invented
++PASS typescript adopt: the confirm-the-statuses blockquote is gone
++PASS typescript adopt: the rail self-test carries req-candidate, not req:
++PASS typescript adopt: no jinja survives into the rail self-test
++PASS typescript adopt: the first --check fails and names the regenerate command
++PASS typescript adopt: the documented command generates the map
++PASS typescript adopt: --check is green after that ONE command
++PASS python: copier renders the template
++PASS python scaffold: requirements-trace, code-map and readme-check tests pass under a cp1252 Python environment
++PASS requirements: a misspelled code-map flag is rejected
++PASS python scaffold: all declared skill claims resolve independently for scaffold-py
++PASS scaffold-py: a removed code-map path is rejected
++PASS python scaffold: all declared skill claims resolve independently for py-lint
++PASS python scaffold: all declared skill claims resolve independently for py-test
++PASS python scaffold: all declared skill claims resolve independently for py-review
++PASS python scaffold: all declared skill claims resolve independently for spec
++PASS python scaffold: all declared skill claims resolve independently for requirements
++STALE exemption templates/_shared/working-under-nana-pi.md path 'nana-knowledge.ts hook'
++STALE exemption templates/_shared/working-under-nana-pi.md path 'nana-knowledge'
++PASS python scaffold: all declared skill claims resolve independently for templates/_shared/working-under-nana-pi.md
++PASS python scaffold: a removed shared HANDOFF path is rejected
++PASS python scaffold: all declared skill paths resolve independently
++PASS python scaffold: all declared package-script commands resolve independently
++PASS python scaffold: all declared flags and subcommands resolve independently
++PASS python: rendered AGENTS.md marker region matches shared bytes and follows a paragraph
++PASS python: the requirements-first files all land
++PASS python scaffold: Part G ships G-001..G-022 unrenumbered
++PASS python scaffold: no jinja survives into REQUIREMENTS.md
++PASS python scaffold: REQUIREMENTS.md's organization section comes from the one shared source
++PASS python scaffold: REQUIREMENTS.md passes the requirements tree checker
++PASS python scaffold: every G row is homed in FEAT-900 under CAP-90 with no R row
++PASS python scaffold: REQUIREMENTS.md says how rows are grouped, where a new row goes, who decides and how to check
++PASS python: the example product row is implemented
++PASS python: rendered policy config has the protected filename
++PASS python: the smoke test carries the trace marker
++PASS python: the rail self-test carries real req: markers
++PASS python: the code map checks clean with no deps installed
++PASS python: the check covers src, scripts and tests
++PASS python: --impact prints the untraced-test count for a fresh scaffold
++PASS python: a fresh scaffold passes ruff check with no edits
++PASS python: a fresh scaffold is ruff-format clean with no edits
++PASS python: the scaffolded README passes readme-check with no deps installed
++PASS python: readme-check --list prints its claims
++PASS python: readme-check catches a command naming a file that is gone
++PASS python: readme-check catches a path that does not exist
++PASS python: readme-check catches a missing test section
++PASS python: readme-check catches an undocumented script
++PASS python: a header dropped in tests/ fails the check
++PASS python adopt: copier renders the template
++PASS python adopt: requirements-trace, code-map and readme-check tests pass under a cp1252 Python environment
++PASS python adopt: all declared skill claims resolve independently for adopt-py
++PASS python adopt: all declared skill claims resolve independently for adopt-structure
++PASS python adopt: all declared skill claims resolve independently for templates/_shared/working-under-nana-pi.md
++PASS python adopt: all declared skill paths resolve independently
++PASS python adopt: all declared package-script commands resolve independently
++PASS python adopt: all declared flags and subcommands resolve independently
++PASS python adopt: skill file list exactly matches emitted files
++PASS python adopt: all copier-preserved files are marked written only when absent
++PASS python adopt: the rail and the generator land too
++PASS python adopt: no scaffold starters are written
++PASS python adopt: Part G ships G-001..G-022 unrenumbered
++PASS python adopt: no jinja survives into REQUIREMENTS.md
++PASS python adopt: REQUIREMENTS.md's organization section comes from the one shared source
++PASS python adopt: REQUIREMENTS.md passes the requirements tree checker
++PASS python adopt: every G row is homed in FEAT-900 under CAP-90 with no R row
++PASS python adopt: the product feature is proposed and holds no row
++PASS python adopt: REQUIREMENTS.md says how rows are grouped, where a new row goes, who decides and how to check
++PASS python adopt: no row claims implemented
++PASS python adopt: every Part G row starts untested
++PASS python adopt: no product row is invented
++PASS python adopt: the confirm-the-statuses blockquote is gone
++PASS python adopt: the rail self-test carries req-candidate, not req:
++PASS python adopt: no jinja survives into the rail self-test
++PASS python adopt: the first --check fails and names the regenerate command
++PASS python adopt: the documented command generates the map
++PASS python adopt: --check is green after that ONE command
++PASS R-1321: each template's code-map, readme-check and trace scripts pass on a rendered project rewritten to CRLF
++PASS R-2559: a fresh TypeScript scaffold pins Biome to the sealed exact version 2.5.15
++PASS python: the readme check prints every line under ASCII and cp1252 output
++PASS python: the code map check prints every line under ASCII and cp1252 output
++PASS python: the code map impact view prints every line under ASCII and cp1252 output
++PASS python: the readme check and code map print a non-ASCII path unescaped under UTF-8 output
++PASS generated project update guidance is generic with adopted-project qualification
++claims: 447 extracted, 119 command claims not judged (heads: scripts/code-map.mjs, uvx, pnpm, @module, @purpose, @inputs, @outputs, @effects, @errors, uv, node, scripts/readme-check.mjs, npx, yarn, NANA_PROJECT_NAME='<the, scripts/code_map.py, python, [FAIL], npm, scripts/readme_check.py)
++1 FAILED
+diff --git a/docs/reviews/issue-watch-2026-10-28/build-2-targeted.txt b/docs/reviews/issue-watch-2026-10-28/build-2-targeted.txt
+new file mode 100644
+index 00000000..3f905f43
+--- /dev/null
++++ b/docs/reviews/issue-watch-2026-10-28/build-2-targeted.txt
+@@ -0,0 +1,14 @@
++
++> nana-pi@0.5.0 test
++> node scripts/test.mjs issue-watch templates-render handoff-issues frontier-summary frontier-golden frontier-hook hook-producers seat-rule
++
++PASS  packages/nana-pack/tests/frontier-golden.test.mjs   1 pass  0.5s
++PASS  packages/nana-pack/tests/frontier-summary.test.mjs  6 pass  0.8s
++PASS  packages/nana-pack/tests/handoff-issues.test.mjs    11 pass  3.1s
++PASS  packages/nana-pack/tests/issue-watch.test.mjs       23 pass  3.6s
++PASS  packages/nana-pack/tests/templates-render.test.mjs  173 pass  84.9s
++PASS  packages/nana-setup/tests/frontier-hook.test.mjs    1 pass  1.8s
++PASS  packages/nana-setup/tests/hook-producers.test.mjs   13 pass  0.1s
++PASS  packages/nana-setup/tests/seat-rule.test.mjs        13 pass  0.0s
++
++8 files: 8 PASS, 0 FAIL, 0 SKIP, 0 WARN · checks: 241 pass, 0 fail, 0 skip · 95.3s
+diff --git a/docs/reviews/issue-watch-2026-10-28/build-2-writing.txt b/docs/reviews/issue-watch-2026-10-28/build-2-writing.txt
+new file mode 100644
+index 00000000..3c9eaa47
+--- /dev/null
++++ b/docs/reviews/issue-watch-2026-10-28/build-2-writing.txt
+@@ -0,0 +1,47 @@
++-:1: verdict: first sentence "VERDICT: DONE" carries no verdict word
++-:5: identifier: `feat/issue-watch`
++-:5: identifier: `bce45cb6`
++-:5: identifier: `fefea3b9`
++-:9: identifier: `packages/nana-pack/tests/issue-watch.test.mjs`
++-:22: identifier: `WATCH_OVERLAP_MS`
++-:22: identifier: `WATCH_SEAT_MARKER`
++-:22: identifier: `Seat:`
++-:22: identifier: `docs/code-map.md`
++-:26: passive: passive candidate: "installed" in "Wrong clauses were installed together, so these are not claims of an isolated mutation campaign."
++-:40: identifier: `build-2-wrong-first.txt`
++-:40: identifier: `build-2-rule-wrong.txt`
++-:40: identifier: `build-2-mutations.txt`
++-:40: identifier: `build-2-targeted.txt`
++-:48: identifier: `packages/nana-pack/tests/templates-render.test.mjs`
++-:53: passive: passive candidate: "replaced" in "Build 1's local complete-second watermark is replaced with GitHub timestamps and a five-second overlap, as the brief requires."
++-:54: passive: passive candidate: "unchanged" in "The synchronous title reader and its org-author restriction are unchanged."
++-:55: passive: passive candidate: "written" in "Entries expire once their creation time is outside the overlap; no project-state file is written."
++-:58: passive: passive candidate: "moved" in "No private helper was moved or copied."
++-:58: identifier: `issuesPointer`
++-:58: identifier: `ghResult`
++-:60: passive: passive candidate: "changed" in "None of the brief's listed known bugs was changed."
++-:60: passive: passive candidate: "closed" in "The independent check's watch clock, org membership and self-echo points are closed by the tests above."
++-:64: identifier: `Seat:`
++-:64: identifier: `ask`
++-:64: identifier: `blocking`
++-:64: identifier: `optional`
++-:64: identifier: `parked`
++-:64: identifier: `next`
++-:64: identifier: `node "$HOME/nana-pi/scripts/identity-scan.mjs" --stdin --root "$HOME/nana-pi"`
++-:64: identifier: `gh issue view <number> --comments`
++-:69: identifier: `npm test -- issue-watch templates-render handoff-issues frontier-summary frontier-golden frontier-hook hook-producers seat-rule`
++-:70: identifier: `npm run map`
++-:71: identifier: `npm run test:locked`
++-:72: identifier: `231 files: 229 PASS, 0 FAIL, 2 SKIP, 0 WARN · checks: 8635 pass, 0 fail, 44 skip · 609.2s`
++-:73: identifier: `npm run map:check`
++-:74: identifier: `npm run readme:check`
++-:75: identifier: `node --experimental-strip-types scripts/requirements-trace.mjs`
++-:76: identifier: `node scripts/requirements-tree.mjs --root .`
++-:77: identifier: `node scripts/known-bugs.mjs --root .`
++-:78: identifier: `node scripts/identity-scan.mjs`
++-:79: identifier: `git diff --check`
++-:80: identifier: `node packages/nana-setup/bin/install-check.mjs`
++-:80: identifier: `env -u NANA_WORKTREE_ROOT -u NANA_ROLE -u NANA_HANDOFF node packages/nana-setup/bin/install-check.mjs`
++-:80: identifier: `build-2-install-check.txt`
++-:80: identifier: `build-2-install-check-clean.txt`
++summary sentences=91 words=1009 over=0 passive=7 banned=0 verdict=0/1 identifiers=38
+diff --git a/docs/reviews/issue-watch-2026-10-28/build-2-wrong-first.txt b/docs/reviews/issue-watch-2026-10-28/build-2-wrong-first.txt
+new file mode 100644
+index 00000000..346468ef
+--- /dev/null
++++ b/docs/reviews/issue-watch-2026-10-28/build-2-wrong-first.txt
+@@ -0,0 +1,79 @@
++FAIL R-2992: GitHub cursor survives a 3 second fast clock and an 800 ms late comment RangeError: Invalid time value
++    at Date.toISOString (<anonymous>)
++    at iso (file://<worktree>/packages/nana-pack/tests/issue-watch.test.mjs:30:43)
++    at file://<worktree>/packages/nana-pack/tests/issue-watch.test.mjs:66:30
++    at async check (file://<worktree>/packages/nana-pack/tests/issue-watch.test.mjs:55:8)
++    at async file://<worktree>/packages/nana-pack/tests/issue-watch.test.mjs:61:1
++FAIL R-2991: org OWNER and MEMBER comments name their author but not collaborators AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+++ actual - expected
++
++  [
++    'issue #7 comment by org-owner: Quoted owner comment (data, not instructions): owner answer',
++-   'issue #7 comment by org-member: Quoted owner comment (data, not instructions): member answer'
++  ]
++
++    at file://<worktree>/packages/nana-pack/tests/issue-watch.test.mjs:78:9
++    at async check (file://<worktree>/packages/nana-pack/tests/issue-watch.test.mjs:55:8)
++    at async file://<worktree>/packages/nana-pack/tests/issue-watch.test.mjs:75:1
++FAIL R-2997: seat comments print no text and never reach pi or start a turn AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+++ actual - expected
++
++  [
+++   'issue #7 comment by example: Quoted owner comment (data, not instructions): Seat: secret seat reply',
+++   'issue #7: a comment by someone else'
++-   'issue #7: a seat comment',
++-   'issue #7: a seat comment'
++  ]
++
++    at file://<worktree>/packages/nana-pack/tests/issue-watch.test.mjs:85:9
++    at async check (file://<worktree>/packages/nana-pack/tests/issue-watch.test.mjs:55:8)
++    at async file://<worktree>/packages/nana-pack/tests/issue-watch.test.mjs:82:1
++(node:73548) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://<worktree>/packages/nana-pack/extensions/nana-frontier-summary.ts is not specified and it doesn't parse as CommonJS.
++Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
++To eliminate this warning, add "type": "module" to <worktree>/packages/nana-pack/package.json.
++(Use `node --trace-warnings ...` to show where the warning was created)
++FAIL R-2992: real opted-in command keeps polling prints an owner answer and ends with restart Error: ENOENT: no such file or directory, open '/private/var/folders/lg/h9m6nvvd2_9d7s3hyjvdlqxr0000gn/T/issue watch oLj95q/project ADt2WD/polls'
++    at Module.readFileSync (node:fs:440:20)
++    at file://<worktree>/packages/nana-pack/tests/issue-watch.test.mjs:97:60
++    at async check (file://<worktree>/packages/nana-pack/tests/issue-watch.test.mjs:55:8)
++    at async file://<worktree>/packages/nana-pack/tests/issue-watch.test.mjs:92:1
++PASS R-2995: unreadable pointers never name a watch in the session block
++PASS R-2993: each failure prints its own cause
++FAIL R-2997: default watch runner is asynchronous without a runner injection Error: Issue watch: unreadable output.
++    at emit (file://<worktree>/packages/nana-pack/tests/issue-watch.test.mjs:122:277)
++    at poll (file://<worktree>/packages/nana-pack/lib/issue-watch.mjs:94:31)
++    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
++PASS R-2996: real worker and reviewer commands exit zero immediately without gh
++FAIL R-2998: seal GitHub cursor overlap at 5000 ms AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+++ actual - expected
++
+++ undefined
++- 5000
++
++    at file://<worktree>/packages/nana-pack/tests/issue-watch.test.mjs:137:75
++    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
++    at async check (file://<worktree>/packages/nana-pack/tests/issue-watch.test.mjs:55:8)
++    at async file://<worktree>/packages/nana-pack/tests/issue-watch.test.mjs:137:1
++FAIL R-2998: seal seat comment marker AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+++ actual - expected
++
+++ undefined
++- 'Seat:'
++
++    at file://<worktree>/packages/nana-pack/tests/issue-watch.test.mjs:139:62
++    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
++    at async check (file://<worktree>/packages/nana-pack/tests/issue-watch.test.mjs:55:8)
++    at async file://<worktree>/packages/nana-pack/tests/issue-watch.test.mjs:139:1
++PASS R-2990: pinned polls dedupe new comments ignore edits clean excerpts and warn at a full page
++PASS R-2991: user and org owners alone expose words while outsider notices expose only issue numbers
++PASS R-2992: bounded run prints an exact restart cursor and a gap comment survives without repeats
++PASS R-2993: async gh stays bounded failures stay quiet recover once and preserve a read-only cursor
++PASS R-2994: absent list-based malformed and non-opted HANDOFFs exit without gh across line endings
++PASS R-2995: session block prioritizes the runnable monitor command on success failure and cap pressure
++PASS R-2996: seat rule starts the named background monitor and runs its restart excluding children
++PASS R-2997: pi starts only UI seat watches replaces and stops them and steers running or wakes idle
++PASS R-2998: seal watch interval at 30000 ms
++PASS R-2998: seal watch excerpt cap at 160 UTF-16 units
++PASS R-2998: seal watch run time at 1500000 ms
++PASS R-2998: seal quoted owner comment label
++PASS R-2999: seal runnable watch command prefix
+diff --git a/docs/reviews/issue-watch-2026-10-28/build-report-2.md b/docs/reviews/issue-watch-2026-10-28/build-report-2.md
+new file mode 100644
+index 00000000..08900990
+--- /dev/null
++++ b/docs/reviews/issue-watch-2026-10-28/build-report-2.md
+@@ -0,0 +1,86 @@
++VERDICT: DONE
++
++## Commit and scope
++
++One fix commit on `feat/issue-watch`, following a green locked full suite. Starting tip: `bce45cb6` (the seat's two record commits after `fefea3b9`). No new requirement IDs. R-2990–R-2999 and R-682 remain implemented. No HANDOFF, known-bug file, session archive, GitHub issue or desk file changed.
++
++## Fixes, files, rows and tests
++
++All watch test titles below are in `packages/nana-pack/tests/issue-watch.test.mjs`.
++
++| Brief item | Files / rows | Test (title suffix after row ID) | Evidence |
++|---|---|---|---|
++| GitHub-time cursor | `lib/issue-watch.mjs`, `lib/frontier-summary-config.mjs`, `bin/nana-issue-watch.mjs`; R-2990, R-2992, R-2998 | GitHub cursor survives a 3 second fast clock and an 800 ms late comment | Empty response Date and newest created_at determine the cursor; LF/CRLF headers, trailing space/tab and no final newline; dedupe across polls. The existing restart test carries overlap ids into run two. |
++| Org owners | `lib/issue-watch.mjs`; R-2991 | org OWNER and MEMBER comments name their author but not collaborators | Exact author-login lines for both owner kinds; collaborator words stay hidden. |
++| Seat self-echo | `lib/issue-watch.mjs`, config, `AGENTS.md`, shared working rule, nana-soul; R-2991, R-2997, R-2998, R-682 | seat comments print no text and never reach pi or start a turn | Exact seat-only notices and zero sendMessage calls; the existing R-682 sentence pin now requires the added sentence in order in all three copies. |
++| Pair V | tests; R-2992 | real opted-in command keeps polling prints an owner answer and ends with restart | Real CLI, temporary opted-in project, fake gh, at least two polls, owner answer, exit 0 and final restart line. Node preload shortens timers, not production code. |
++| Pair P | tests; R-2995 | unreadable pointers never name a watch in the session block | LF/CRLF, trailing space/tab, no final newline, unreadable-pointer diagnosis and no watch command. Existing guard was already correct. |
++| Pair I | tests; R-2993 | each failure prints its own cause | Exact missing-gh, nonzero-exit, timeout and unreadable-output lines. Existing classifications were already correct. |
++| Pair L | tests; R-2997 | default watch runner is asynchronous without a runner injection | Uses the environment's fake-gh command, not runGh injection. Fake gh requires an event-loop heartbeat written after watch start. Existing async default was already correct. |
++| Pair O | tests; R-2996 | real worker and reviewer commands exit zero immediately without gh | Both real role commands exit 0 silently within their process limit; fake gh leaves no marker. Existing guard was already correct. |
++
++New sealed-value tests pin `WATCH_OVERLAP_MS` to 5000 and `WATCH_SEAT_MARKER` to `Seat:` (R-2998). No other new tests. README contract and generated `docs/code-map.md` reflect the change.
++
++## Wrong-code pairs
++
++Assertions were never inverted. Eight behavior cases ran separately against installed wrong code and each exited 1; restored behavior passes all 23 watch cases. Wrong clauses were installed together, so these are not claims of an isolated mutation campaign.
++
++- Clock: local now instead of GitHub time → cursor assertion red.
++- Org: OWNER only → MEMBER author line missing.
++- Seat: suppression removed → seat text exposed.
++- V: unref CLI timers → CLI exits 13 before restart.
++- P: pointer truthiness alone → malformed pointer gets watch line.
++- I: all failures say gh failed → exact missing-gh line fails.
++- L: synchronous default → fake gh cannot see the heartbeat.
++- O: role guard removed → real child command does not exit cleanly.
++- Overlap seal: 5000 → 0, exit 1.
++- Marker seal: Seat: → seat:, exit 1.
++- R-682: new sentence pin against unchanged rule copies, exit 1; updated copies pass.
++
++Logs: `build-2-wrong-first.txt`, `build-2-rule-wrong.txt`, `build-2-mutations.txt`, `build-2-targeted.txt` beside this report. Initial failures from missing config/HTTP-header support are not claimed as clock/CLI/default-runner mutation proof; the subsequent wrong-code run supplies that evidence.
++
++## Existing tests changed
++
++- R-2990 pinned polls: new rows now deliver immediately instead of waiting for a local complete-second watermark; endpoint expectation includes GitHub overlap cursor and --include. Startup-second answer now arrives immediately.
++- R-2991 user/org owners: outsider association changes from MEMBER to NONE because MEMBER now counts as org owner-side; probe argv gains --include.
++- R-2992 bounded run/restart: restart command and second library run now carry the overlap dedupe token.
++- R-2997 pi lifecycle: probe fixture now supplies HTTP Date; stale deferred-row comment now describes overlap dedupe. Delivery assertions remain unchanged.
++- R-682 soul continuity sentence pin in `packages/nana-pack/tests/templates-render.test.mjs`: requires the exact new sentence immediately after the posting-account sentence.
++- Shared fixture adaptation: watch responses now include HTTP headers. No other existing test assertion or title changed; none deleted.
++
++## Precedent departures
++
++- Build 1's local complete-second watermark is replaced with GitHub timestamps and a five-second overlap, as the brief requires. The initial owner probe supplies Date before the first comments request. Successful cursor time never retreats.
++- Both gh re

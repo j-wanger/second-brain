@@ -1,0 +1,27 @@
+04c14e8b3891d48fdd2b274af53505f2fbf85956
+Mon Oct 19 07:55:08 2026 -0400
+win-skill-occupied: win32 refuses a requirements skill folder it did not make
+
+On Windows, install and doctor now treat a directory at the requirements skill
+path the same way macOS does: if it isn't nana-setup's own copy, it is refused
+and left untouched instead of backed up and overwritten.
+
+- lib/steps.mjs: export SKILL_COPY_MARKER (".nana-setup-copy") and
+  ownSkillCopy(target, source), which recognizes a directory nana-setup made
+  by the marker, by byte-equality with the pack, or by a pre-marker SKILL.md
+  version in the new lib/skill-copy-history.json (CRLF read as LF). linkSkill's
+  win32 branch refuses any other real directory before any write, dry run
+  included, and writes the marker after a successful mirror so a second run
+  stays unchanged.
+- lib/doctor.mjs: skillLinkState's win32 branch reports the same refusal.
+- tests/skills-and-standards.test.mjs: replaces the declared win32 known-bug
+  assertions (section 4's else-branch) with a new section 4b covering
+  R-1420-R-1425 natively on Windows and forced elsewhere; tags the existing
+  stale-copy-refresh check as R-1426. Adds the 0499e52 SKILL.md fixture.
+- REQUIREMENTS.md/docs/requirements-tree.md: R-1420-R-1426 under SUB-015,
+  implemented; leaf total 1,215 -> 1,222 (requirements-tree.test.mjs, 3 spots).
+- README: documents the Windows refusal and the marker in two places.
+- docs/code-map.md regenerated.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+

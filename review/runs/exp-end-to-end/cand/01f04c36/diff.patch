@@ -1,0 +1,609 @@
+diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml
+index 8f7b9a4e..0d3b9b97 100644
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -4,6 +4,11 @@ on:
+     branches: [main]
+   pull_request:
+ 
++# chosen 2026-11-07 (R-3853): cancel only a superseded PR, never a main push.
++concurrency:
++  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
++  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
++
+ permissions:
+   contents: read
+ 
+@@ -65,7 +70,7 @@ jobs:
+         # chosen 2026-11-07 (R-3817): three shards from the plan's measured Windows
+         # 1,790–1,860 s at four jobs; ideal 597–620 s leaves room below 20 min for skew.
+         # contract (R-3824): select jobs, not steps, so PRs allocate no Windows runner.
+-        include: ${{ fromJSON(github.event_name == 'push' && '[{"os":"macos-latest","leg":"macos-latest","shard":""},{"os":"ubuntu-latest","leg":"ubuntu-latest","shard":""},{"os":"windows-latest","leg":"windows-latest-shard-1-of-3","shard":"1/3"},{"os":"windows-latest","leg":"windows-latest-shard-2-of-3","shard":"2/3"},{"os":"windows-latest","leg":"windows-latest-shard-3-of-3","shard":"3/3"}]' || '[{"os":"macos-latest","leg":"macos-latest","shard":""},{"os":"ubuntu-latest","leg":"ubuntu-latest","shard":""}]') }}
++        include: ${{ fromJSON(github.event_name == 'push' && '[{"os":"macos-latest","leg":"macos-latest","shard":""},{"os":"ubuntu-latest","leg":"ubuntu-latest","shard":""},{"os":"windows-latest","leg":"windows-latest-shard-1-of-3","shard":"1/3"},{"os":"windows-latest","leg":"windows-latest-shard-2-of-3","shard":"2/3"},{"os":"windows-latest","leg":"windows-latest-shard-3-of-3","shard":"3/3"}]' || '[{"os":"macos-latest","leg":"macos-latest","shard":""}]') }}
+     runs-on: ${{ matrix.os }}
+     # chosen 2026-10-20 (R-2061): 90 minutes, not GitHub's 360-minute default, so a hung leg stops
+     # within 90 minutes. Measured job wall times, every CI run from 2026-10-16 to 2026-10-20: slowest
+@@ -103,11 +108,12 @@ jobs:
+       - run: npm i -g @earendil-works/pi-coding-agent@${PI_VERSION} --before="${PI_BEFORE}"
+       - name: Verify pi version
+         run: test "$(pi --version)" = "${PI_VERSION}"
+-      - run: npm test -- --jobs=${{ env.NANA_CI_JOBS }}
++      # contract (R-3853, R-3857): retire stays on main; the runner adds release on release-path hits.
++      - run: npm test -- --jobs=${{ env.NANA_CI_JOBS }} --pack=${{ github.event_name == 'push' && 'land,main,module,retire' || 'land,module' }} ${{ github.event_name == 'pull_request' && '--changed-from=origin/main' || '' }}
+         if: matrix.os != 'windows-latest'
+         env:
+           NANA_SUITE_RECORD_FILE: ${{ runner.temp }}/${{ env.NANA_CI_RECORD_NAME }}
+-      - run: npm test -- --verbose --jobs=${{ env.NANA_CI_JOBS }} --shard=${{ matrix.shard }}
++      - run: npm test -- --verbose --jobs=${{ env.NANA_CI_JOBS }} --shard=${{ matrix.shard }} --pack=land,main,module,retire
+         if: matrix.os == 'windows-latest'
+         env:
+           NANA_SUITE_RECORD_FILE: ${{ runner.temp }}/${{ env.NANA_CI_RECORD_NAME }}
+@@ -166,4 +172,4 @@ jobs:
+         run: test "$(pi --version)" = "${PI_VERSION}"
+       - run: git config user.name "github-actions[bot]"
+       - run: git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+-      - run: node scripts/template-release.mjs --push
++      - run: npm run release -- --push
+diff --git a/README.md b/README.md
+index faab8501..d75e0953 100644
+--- a/README.md
++++ b/README.md
+@@ -320,7 +320,11 @@ After first-look on a product-page lane, run `npm run outside-reader -- --from <
+ 
+ ## Tests
+ 
+-CI covers this repository's full suite. Builders run touched tests, commit and report their branch, full tip and seat checks. Builders do not push. The seat pushes after verifying, then waits for the pushed tip's CI. A land uses passing unfiltered same-platform records unless the lane changes a workflow or the runner; otherwise it runs the local suite. CI lands refresh no runtime map, land product report or local suite record. Hand commands and fallback lands refresh those artifacts.
++PR CI runs land plus affected module tests on macOS, adding release for release-path changes.
++Main runs land, main, module and retire on macOS, Windows and Linux; Linux stays advisory.
++Superseded PR runs cancel; main runs never cancel. `npm run release` runs the release pack before acceptance.
++
++CI covers this repository's full suite. Builders run touched tests, commit and report their branch, full tip and seat checks. Builders do not push. The seat pushes after verifying, then waits for the pushed tip's CI. A land uses passing same-platform full-suite records or complete land/module pack records unless the lane changes a workflow or the runner; otherwise it runs the local suite. CI lands refresh no runtime map, land product report or local suite record. Hand commands and fallback lands refresh those artifacts.
+ 
+ On a shared machine, run a fallback full suite with `npm run test:locked` (implemented by `scripts/test-locked.mjs`); it serializes full runs across worktrees. Add a path substring after `--` for an unlocked filtered run, such as `npm run test:locked -- packages/nana-pack/tests/test-locked.test.mjs`. Two runs reclaiming the same dead holder's lock at the same instant may both proceed; this can share CPU but cannot lose suite data.
+ 
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 3e6f8466..f5f3c629 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -1205,7 +1205,7 @@ Reads: A-022 · packages/nana-pack/bin/nana-land.mjs, packages/nana-pack/lib/lan
+ | R-3821 | The workflow release job shall depend on all Windows shards succeeding, blocking each failed, cancelled or skipped shard while Linux remains advisory. | implemented | `packages/nana-pack/tests/win-shards.test.mjs::M7: release blocks each failed cancelled or skipped Windows shard and Linux stays advisory` |
+ | R-3822 | On partial reruns, the land CI check and main CI report shall select each shard's latest execution and count each file once, accepting a carried successful shard whose job started before its newest record was created regardless of reported attempt number, but refusing a later failed execution or missing latest record, including when the job start time is absent. | implemented | `packages/nana-pack/tests/win-shards.test.mjs::M8: partial reruns select the latest execution per shard and count each file once` |
+ | R-3823 | With two runner jobs, sharded timestamp fixtures shall execute every assigned file exactly once and no unassigned file, overlap ordinary files and isolate RUN_ALONE files, including on native Windows CI. | implemented | `packages/nana-pack/tests/win-shards.test.mjs::M9: real sharded two-job runner executes only assigned files and isolates RUN_ALONE` |
+-| R-3824 | On pull requests the workflow shall run only macOS and Linux suites and macOS ceiling and floor install checks, while main pushes run every leg including three Windows shards and both Windows install checks. | implemented | `packages/nana-pack/tests/win-main-only.test.mjs::M10: PR matrices omit Windows and main push matrices include every leg` |
++| R-3824 | On pull requests the workflow shall run only the macOS suite and macOS ceiling and floor install checks, while main pushes run every leg including three Windows shards and both Windows install checks. | implemented | `packages/nana-pack/tests/win-main-only.test.mjs::M10: PR matrices omit Windows and main push matrices include every leg` |
+ | R-3825 | In nana-pi, the lane CI check shall accept passing required non-Windows legs without Windows, using macOS suite proof even on Windows seats, refuse failed, cancelled or missing required macOS legs, and keep Linux advisory. | implemented | `packages/nana-pack/tests/win-main-only.test.mjs::M11: lanes require macOS legs but not Windows and Linux stays advisory` |
+ | R-3826 | In nana-pi, nana-land shall refuse while main's newest push run has a red or missing required leg, naming that leg including Windows shards and install checks, and accept once green; the main CI check reports those same required legs. | implemented | `packages/nana-pack/tests/win-main-only.test.mjs::M12: red or missing newest main legs block lands and match the main report`; `packages/nana-pack/tests/win-main-only.test.mjs::seal: toolkit required CI job vocabulary is fixed`; Linux remains advisory for lands. |
+ | R-3827 | The release job shall run only on main pushes after all required legs pass including Windows, with the 2026-11-07 main-only Windows ruling in rulings, support text and the identical shared and AGENTS working region. | implemented | `packages/nana-pack/tests/win-main-only.test.mjs::M13: main-only release still needs Windows and all rule surfaces agree` |
+@@ -3024,13 +3024,13 @@ Reads: A-009 · packages/nana-pack/lib/suite-records.mjs
+ | R-3850 | Every collected test file shall belong to exactly one named pack, with an unassigned file failing land by name. | implemented | `packages/nana-pack/tests/test-packs.test.mjs::M1: every collected file has exactly one pack and omissions name the file` |
+ | R-3851 | Pack runs shall execute exactly their selected files, selecting module tests by import or launch reach, changed tests, blind reach and watch hits, and print each selected module path and reason. | implemented | `packages/nana-pack/tests/test-packs-runner.test.mjs::M2: pack execution selects exact land and affected module paths with reasons` |
+ | R-3852 | If diff or graph reading fails or a fail-safe path changes, the selector shall run the entire module pack and print the cause. | implemented | `packages/nana-pack/tests/test-packs-runner.test.mjs::M3: unreadable diffs graph errors and policy changes run all module files` |
+-| R-3853 | CI shall run land and affected module tests on macOS PRs, adding release for release paths and cancelling superseded PRs, while main runs land, main, module and retire on all platforms without cancellation. | planned | M4, ci-packs. |
+-| R-3854 | The land suite proof shall accept complete successful lane pack records including land and module selection, while refusing ordinary filtered runs and pack records without land. | planned | M5, ci-packs. |
++| R-3853 | CI shall run land and affected module tests on macOS PRs, adding release for release paths and cancelling superseded PRs, while main runs land, main, module and retire on all platforms without cancellation. | implemented | `packages/nana-pack/tests/test-packs-ci.test.mjs::M4: PR CI selects macOS packs release watches and cancellation while main runs every OS` |
++| R-3854 | The land suite proof shall accept complete successful lane pack records including land and module selection, while refusing ordinary filtered runs and pack records without land. | implemented | `packages/nana-pack/tests/test-packs-ci.test.mjs::M5: land accepts complete lane pack records and refuses filtered or landless proof` |
+ | R-3855 | The land pack shall guard every core capability named in the ci-packs design and critic, preserving each moved case's requirement markers and assertions. | implemented | `packages/nana-pack/tests/test-packs-core.test.mjs::M6: all core capabilities have land guards and moved cases keep their bytes` |
+-| R-3856 | Pack watch globs and fail-safe paths shall be frozen with provenance and pinned by a test naming this row. | implemented | `packages/nana-pack/tests/test-packs.test.mjs::M7: R-3856 watch globs and fail-safe paths are sealed with provenance` |
+-| R-3857 | Main CI shall run every previously collected file except release and manual packs, including retire, and fail for a failing retire test. | planned | M8, ci-packs. |
++| R-3856 | Pack argument prefixes, pack names, watch globs and fail-safe paths shall carry provenance and be pinned by a test naming this row, with collection policy frozen. | implemented | `packages/nana-pack/tests/test-packs.test.mjs::M7: R-3856 watch globs and fail-safe paths are sealed with provenance` |
++| R-3857 | Main CI shall run every previously collected file except release and manual packs, including retire, and fail for a failing retire test. | implemented | `packages/nana-pack/tests/test-packs-ci.test.mjs::M8: main keeps all collected nonrelease files and an injected retire failure fails its command` |
+ | R-3858 | Complete-pack locked runs shall serialize under the machine lock, retain both records and release the lock, while path-filtered runs skip the lock. | implemented | `packages/nana-pack/tests/test-packs-runner.test.mjs::M9: complete-pack locked runs serialize retain records and path filters bypass` |
+-| R-3859 | Land and main CI readers shall accept passing macOS and Windows pack shards without local fallback and refuse missing or failed newest shards without changing main. | planned | M10, ci-packs. |
++| R-3859 | Land and main CI readers shall accept passing macOS and Windows pack shards without local fallback and refuse missing or failed newest shards without changing main. | implemented | `packages/nana-pack/tests/test-packs-ci.test.mjs::M10: real pack shards pass every reader and newest missing or failed shards leave main unchanged` |
+ | R-3808 | The installed-pi choice check shall tolerate an injected child delay exceeding 1500 ms while rejecting selection of CLAUDE.md instead of AGENTS.md. | implemented | `packages/nana-pack/tests/context-anatomy.test.mjs::R-3727: installed pi chooses AGENTS over CLAUDE in the same directory` |
+ | R-3809 | The stalled-measurement check shall require termination and continued delivery for both launchers despite an injected 3 s launch delay, without a wall-clock comparison. | implemented | `packages/nana-pack/tests/context-anatomy.test.mjs::R-3732: stalled measurement is killed and both launchers proceed within the deadline` |
+ | R-3810 | The worker-lane sampler check shall reject sampler startup or leakage into another launch and tolerate an injected one-second scheduling delay. | implemented | `packages/nana-pack/tests/worker-lane.test.mjs::R-2883: worker-lane's launcher runs a fake pi that holds one second to exit 0 without starting a CPU sampler slower than the child limit, and no other launch finds that sampler` |
+@@ -3113,7 +3113,7 @@ Reads: A-009 · packages/nana-pack/lib/suite-records.mjs
+ | R-3433 | WHEN the runner writes a whole-run record, it shall include filters as the path-substring array it used, empty for an unfiltered run. | implemented | `packages/nana-pack/tests/test-runner.test.mjs::R-3433: whole-run records carry the actual path filters, empty for an unfiltered run`; FEAT-008. |
+ | R-2753 | WHILE `NANA_SUITE_RECORD_FILE` names a file, the test runner's run record shall carry the default per-file time limit, in milliseconds, that the runner applied. | implemented | `packages/nana-pack/tests/test-runner.test.mjs::R-2753: the run record names the default per-file time limit the runner applied` |
+ | R-2547 | WHEN an unfiltered locked run ends without a stop signal, the locked suite shall store its run record with HEAD, HEAD's merge base with `refs/heads/main`, the `git status --porcelain` entry count, the trigger, the final exit code and any land tip as one new file under the git common directory's `nana/suite-runs/`, keeping only the newest `SUITE_RECORDS_KEEP`. | implemented | `packages/nana-pack/tests/suite-records.test.mjs::R-2547: an unfiltered locked run stores one record naming HEAD, the main merge base, the dirty count, the trigger, the final exit code and the land tip under the git common directory, and keeps only the newest records` |
+-| R-2548 | IF a locked run is filtered, `--jobs=2` included, or ends on SIGINT, SIGTERM or SIGHUP, THEN the locked suite shall skip storing records for filtered or stopped runs, set no record knob for filtered runs, and, if stopped during a land's per-file plain rerun, start no later file and return the signal's exit code. | implemented | `packages/nana-pack/tests/suite-records.test.mjs::R-2548: filtered and stopped locked runs store no record` |
++| R-2548 | IF a locked run has path filters or only flags without complete pack selection, `--jobs=2` included, or ends on SIGINT, SIGTERM or SIGHUP, THEN the locked suite shall skip storing records for filtered or stopped runs, set no record knob for filtered runs, and, if stopped during a land's per-file plain rerun, start no later file and return the signal's exit code. | implemented | `packages/nana-pack/tests/suite-records.test.mjs::R-2548: filtered and stopped locked runs store no record` |
+ | R-2549 | WHEN the locked suite stores a run record, its first record line shall name the clean stored record nearest the run's main merge base among the merge base and its ancestors, preferring a land record and then the newest at equal distance, with its tip, age in whole hours, coverage flag and both runs' wall seconds, or say that no baseline exists and what records one. | implemented | `packages/nana-pack/tests/suite-records.test.mjs::R-2549: a locked run names the nearest clean baseline record, land first, or says none exists and what records one` |
+ | R-2550 | WHEN a locked run with a baseline has failing files, the locked suite shall put each in exactly one class with its cause, checked in this order: passing in another stored record at this tip with both runs clean, failed only under coverage at the baseline, failing at the baseline too, or new. | implemented | `packages/nana-pack/tests/suite-records.test.mjs::R-2550: a locked run sorts each failing file into passing in another clean run at this tip, failed only under coverage at the baseline, failing at the baseline too, or new` |
+ | R-2551 | WHERE a run and its baseline ran the same job count, the locked suite shall list on its first record line, largest growth first and at most `SLOWER_LIST_MAX`, each file at least `SLOWER_MIN_SECONDS` slower and `SLOWER_MIN_RATIO` times slower than at the baseline. | implemented | `packages/nana-pack/tests/suite-records.test.mjs::R-2551: a locked run lists files slower than the baseline by the declared margins, largest first, and none when job counts differ` |
+diff --git a/docs/code-map.md b/docs/code-map.md
+index c0258672..2cc1e57d 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -10,7 +10,7 @@ contract header at the top of each module; `npm run map:check` fails when this f
+ and the code disagree (G-009, G-010). `npm run map:impact <file...>` prints a
+ change's transitive callers and callees (G-011).
+ 
+-Covers `scripts`, `apps/desk`, `apps/bench`, `packages/nana-pack/lib`, `packages/nana-pack/bin`, `packages/nana-pack/extensions`, `packages/nana-knowledge/lib`, `packages/nana-knowledge/bin`, `packages/nana-knowledge/extensions`, `packages/nana-stage/lib`, `packages/nana-stage/extensions`, `packages/nana-setup/lib`, `packages/nana-setup/bin`, `packages/nana-setup/claude/hooks`, `packages/nana-pack/tests`, `packages/nana-knowledge/tests`, `packages/nana-stage/tests`, `packages/nana-setup/tests`, `apps/desk/test`, `apps/bench/test` — 581 modules, as declared in
++Covers `scripts`, `apps/desk`, `apps/bench`, `packages/nana-pack/lib`, `packages/nana-pack/bin`, `packages/nana-pack/extensions`, `packages/nana-knowledge/lib`, `packages/nana-knowledge/bin`, `packages/nana-knowledge/extensions`, `packages/nana-stage/lib`, `packages/nana-stage/extensions`, `packages/nana-setup/lib`, `packages/nana-setup/bin`, `packages/nana-setup/claude/hooks`, `packages/nana-pack/tests`, `packages/nana-knowledge/tests`, `packages/nana-stage/tests`, `packages/nana-setup/tests`, `apps/desk/test`, `apps/bench/test` — 582 modules, as declared in
+ `code-map.config.json`.
+ 
+ **Layer direction** (G-007): a module may import from its own layer or the one
+@@ -857,19 +857,19 @@ The desk, the bench and this repo's own scripts — the entry points. They may i
+ - **outputs** — Selected paths and a record of changed paths, module reasons and fail-safe cause.
+ - **effects** — process (bounded git reads), disk (code graph reads).
+ - **errors** — Invalid packs or incomplete membership throw; uncertain impact selects all modules.
+-- **callers** — `packages/nana-pack/tests/test-packs-runner.test.mjs`, `scripts/test.mjs`
++- **callers** — `packages/nana-pack/tests/test-packs-ci.test.mjs`, `packages/nana-pack/tests/test-packs-runner.test.mjs`, `scripts/test.mjs`
+ - **callees** — `packages/nana-pack/lib/land-config.mjs`, `packages/nana-pack/lib/test-packs-config.mjs`, `scripts/code-map.mjs`, `scripts/glob-match.mjs`
+ 
+ ### `scripts/test.mjs`
+ 
+ - **purpose** — The canonical test runner — run every collected `*.test.mjs` file in its own process tree with a fresh temp HOME and report one line each.
+ - **inputs** — argv (--verbose, --self-test, --jobs=N, --shard=i/N, --pack=list, --changed-from=ref, path substrings), env NANA_TEST_SELFTEST, NANA_TEST_TIMEOUT_MS, NANA_COVERAGE_DIR (runtime-map's coverage knob), NANA_SUITE_RECORD_FILE (whole-run record knob), PI_CODING_AGENT_DIR and CLAUDE_CONFIG_DIR, the test files directly under each package's tests/ dir, apps/desk/test and apps/bench/test (e2e, studies and fixture dirs excluded), the declared run-alone list (test-runner-config.mjs), and on win32 the declared Windows skip list (windows-skips-config.mjs)
+-- **outputs** — one PASS / FAIL / SKIP line per file with its check counts and timing, the first 20 failing lines of a red file in non-verbose mode, one counted FAIL line when a finished file's temporary folder remains busy, a totals line with warnings and the self-test verdict, and the exit code; with --jobs=N greater than 1 the same report apart from timings and file-block order, each file's shown output and result line written together as one block; while NANA_COVERAGE_DIR is set, also the knob line and, per file, a coverage folder with a path/label/seconds record, plus one completion record naming the collected file count; while NANA_SUITE_RECORD_FILE names a file, one schema-1 whole-run record with the default per-file limit
++- **outputs** — one PASS / FAIL / SKIP line per file with its check counts and timing, the first 20 failing lines of a red file in non-verbose mode, one counted FAIL line when a finished file's temporary folder remains busy, a totals line with warnings and the self-test verdict, and the exit code; with --jobs=N greater than 1 the same report apart from timings and file-block order, each file's shown output and result line written together as one block; while NANA_COVERAGE_DIR is set, also the knob line and, per file, a coverage folder with a path/label/seconds record, plus one completion record naming the collected file count; while NANA_SUITE_RECORD_FILE names a file, one schema-1 run record with the default per-file limit and, for pack runs, complete selection metadata
+ - **effects** — process (spawns each file as `node --experimental-strip-types` in its own group with a child env scrubbed of every ambient NANA_* but the NANA_TEST_* knobs, and of PI_CODING_AGENT_DIR and CLAUDE_CONFIG_DIR, kills that group or taskkills the tree on timeout, SIGINT or SIGTERM), disk (a mkdtemp scratch dir, a per-file temp HOME and the self-test fixtures, with each finished file's removals retried and all removed on every exit path when possible; while NANA_COVERAGE_DIR is set, a record and a completion file under that folder, never removed by this runner; while NANA_SUITE_RECORD_FILE is set, its run record)
+ - **errors** — exit 1 when any file failed, timed out, died on a signal, matched nothing, left a temporary folder that survived its retries, or a self-test fixture missed its expected verdict; exit 130 on SIGINT and 143 on SIGTERM; exit 0 otherwise
+ - **callers** — `packages/nana-pack/tests/ci-records.test.mjs`, `packages/nana-pack/tests/land-ci-suite.test.mjs`, `packages/nana-pack/tests/land-clean-merge.test.mjs`, `packages/nana-pack/tests/pack-fixtures.mjs`, `packages/nana-pack/tests/requirements-deliverables.test.mjs`, `packages/nana-pack/tests/runtime-map.test.mjs`, `packages/nana-pack/tests/suite-records.test.mjs`, `packages/nana-pack/tests/test-packs-runner.test.mjs`, `packages/nana-pack/tests/test-runner-parallel.test.mjs`, `packages/nana-pack/tests/test-runner.test.mjs`, `packages/nana-pack/tests/win-shards.test.mjs`
+ - **callees** — `packages/nana-pack/lib/process-tree.mjs`, `packages/nana-pack/lib/runtime-map-config.mjs`, `packages/nana-pack/lib/suite-records-config.mjs`, `packages/nana-pack/lib/test-runner-config.mjs`, `packages/nana-pack/lib/windows-skips-config.mjs`, `packages/nana-pack/tests/post-edit-hardening.test.mjs`, `packages/nana-pack/tests/win32-launch.test.mjs`, `packages/nana-setup/tests/checkout-converge.test.mjs`, `packages/nana-setup/tests/checkout-spelling.test.mjs`, `packages/nana-setup/tests/hooks-win32-exec.test.mjs`, `packages/nana-setup/tests/win-shims.test.mjs`, `scripts/test-packs.mjs`
+-- **unresolved launches** — line 294: spawn; binding line 533; binding line 591
++- **unresolved launches** — line 296: spawn; binding line 535; binding line 593
+ 
+ ### `scripts/ts-syntax-check.mjs`
+ 
+@@ -1611,7 +1611,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **outputs** — A process code, record count, parsed records, and bounded CI totals, slowest-file, missing-input, cleanup, and closing lines.
+ - **effects** — disk (temporary artifact downloads), process (git and injected gh calls), network (through the injected gh runner).
+ - **errors** — Every unavailable revision, origin, gh response, run listing, artifact, record, leg, or cleanup becomes a named line; no readable record returns code 1.
+-- **callers** — `packages/nana-pack/bin/nana-land.mjs`, `packages/nana-pack/lib/land-ci-records.mjs`, `packages/nana-pack/lib/main-ci.mjs`, `packages/nana-pack/tests/ci-records.test.mjs`, `packages/nana-pack/tests/win-shards.test.mjs`, `scripts/ci-records.mjs`
++- **callers** — `packages/nana-pack/bin/nana-land.mjs`, `packages/nana-pack/lib/land-ci-records.mjs`, `packages/nana-pack/lib/main-ci.mjs`, `packages/nana-pack/tests/ci-records.test.mjs`, `packages/nana-pack/tests/test-packs-ci.test.mjs`, `packages/nana-pack/tests/win-shards.test.mjs`, `scripts/ci-records.mjs`
+ - **callees** — `packages/nana-pack/lib/gh-runner.mjs`, `packages/nana-pack/lib/land-ci.mjs`, `packages/nana-pack/lib/land-config.mjs`, `packages/nana-pack/lib/suite-records-config.mjs`, `packages/nana-pack/lib/suite-records.mjs`
+ 
+ ### `packages/nana-pack/lib/ci-wait.mjs`
+@@ -1933,7 +1933,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **outputs** — A GitHub repository or skip note, CI success lines or refusal, and aggregated suite-leg records.
+ - **effects** — none
+ - **errors** — Malformed workflow-run data is returned as a named refusal reason.
+-- **callers** — `packages/nana-pack/bin/nana-land.mjs`, `packages/nana-pack/lib/ci-records.mjs`, `packages/nana-pack/lib/ci-wait.mjs`, `packages/nana-pack/lib/main-ci.mjs`, `packages/nana-pack/tests/ci-records.test.mjs`, `packages/nana-pack/tests/ci-wait.test.mjs`, `packages/nana-pack/tests/win-shards.test.mjs`, `scripts/product-report.mjs`
++- **callers** — `packages/nana-pack/bin/nana-land.mjs`, `packages/nana-pack/lib/ci-records.mjs`, `packages/nana-pack/lib/ci-wait.mjs`, `packages/nana-pack/lib/main-ci.mjs`, `packages/nana-pack/tests/ci-records.test.mjs`, `packages/nana-pack/tests/ci-wait.test.mjs`, `packages/nana-pack/tests/test-packs-ci.test.mjs`, `packages/nana-pack/tests/win-shards.test.mjs`, `scripts/product-report.mjs`
+ - **callees** — `packages/nana-pack/lib/land-config.mjs`, `packages/nana-pack/lib/suite-records.mjs`
+ 
+ ### `packages/nana-pack/lib/land-config.mjs`
+@@ -2024,7 +2024,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **outputs** — A verdict, per-leg failed paths and jobs, unfinished-run notice and exact posting command.
+ - **effects** — disk (temporary CI downloads), process (local gh and identity scan), network (gh).
+ - **errors** — Unreadable CI, scan failures, launcher posting and gh failures return code 1 with a named line.
+-- **callers** — `packages/nana-pack/bin/nana-land.mjs`, `packages/nana-pack/bin/nana-main-ci.mjs`, `packages/nana-pack/lib/frontier-summary.mjs`, `packages/nana-pack/tests/main-ci.test.mjs`, `packages/nana-pack/tests/win-main-only.test.mjs`, `packages/nana-pack/tests/win-shards.test.mjs`
++- **callers** — `packages/nana-pack/bin/nana-land.mjs`, `packages/nana-pack/bin/nana-main-ci.mjs`, `packages/nana-pack/lib/frontier-summary.mjs`, `packages/nana-pack/tests/main-ci.test.mjs`, `packages/nana-pack/tests/test-packs-ci.test.mjs`, `packages/nana-pack/tests/win-main-only.test.mjs`, `packages/nana-pack/tests/win-shards.test.mjs`
+ - **callees** — `packages/nana-pack/lib/ci-records.mjs`, `packages/nana-pack/lib/frontier-summary-config.mjs`, `packages/nana-pack/lib/gh-runner.mjs`, `packages/nana-pack/lib/issue-watch.mjs`, `packages/nana-pack/lib/land-ci.mjs`, `packages/nana-pack/lib/land-config.mjs`, `packages/nana-pack/lib/suite-records-config.mjs`, `packages/nana-pack/lib/suite-records.mjs`, `scripts/identity-scan.mjs`
+ 
+ ### `packages/nana-pack/lib/markdown-list-sections.mjs`
+@@ -2556,17 +2556,17 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **outputs** — Frozen membership, watches, fail-safe and release paths, and named membership problems.
+ - **effects** — none
+ - **errors** — none
+-- **callers** — `packages/nana-pack/tests/pack-fixtures.mjs`, `packages/nana-pack/tests/test-packs-core.test.mjs`, `packages/nana-pack/tests/test-packs-runner.test.mjs`, `packages/nana-pack/tests/test-packs.test.mjs`, `scripts/test-packs.mjs`
++- **callers** — `packages/nana-pack/tests/pack-fixtures.mjs`, `packages/nana-pack/tests/test-packs-ci.test.mjs`, `packages/nana-pack/tests/test-packs-core.test.mjs`, `packages/nana-pack/tests/test-packs-runner.test.mjs`, `packages/nana-pack/tests/test-packs.test.mjs`, `scripts/test-packs.mjs`
+ - **callees** — —
+ 
+ ### `packages/nana-pack/lib/test-runner-config.mjs`
+ 
+ - **purpose** — Declare runner scheduling policy, stable shard assignment and volume-dependent file preconditions.
+ - **inputs** — os.tmpdir(), or a caller-supplied temporary root for the checkout-spelling probe
+-- **outputs** — JOBS_FLAG, SHARD_FLAG, shardFiles, SUITE_JOBS, SUITE_JOBS_ENV, RUN_ALONE, the finished-file temporary-folder removal retry count and delay, and checkoutSpellingSkipReason
++- **outputs** — JOBS_FLAG, SHARD_FLAG, PACK_FLAG, CHANGED_FROM_FLAG, shardFiles, SUITE_JOBS, SUITE_JOBS_ENV, RUN_ALONE, the finished-file temporary-folder removal retry count and delay, and checkoutSpellingSkipReason
+ - **effects** — disk (checkoutSpellingSkipReason creates and removes one temporary probe folder)
+ - **errors** — checkoutSpellingSkipReason propagates temporary-folder creation errors
+-- **callers** — `apps/desk/test/tmp-dir.mjs`, `packages/nana-pack/tests/profile-fixture.mjs`, `packages/nana-pack/tests/runtime-map.test.mjs`, `packages/nana-pack/tests/test-locked.test.mjs`, `packages/nana-pack/tests/test-packs-runner.test.mjs`, `packages/nana-pack/tests/test-runner-parallel.test.mjs`, `packages/nana-pack/tests/test-runner.test.mjs`, `packages/nana-pack/tests/win-shards.test.mjs`, `packages/nana-setup/tests/memory-end-hook.test.mjs`, `scripts/test-locked.mjs`, `scripts/test.mjs`
++- **callers** — `apps/desk/test/tmp-dir.mjs`, `packages/nana-pack/tests/profile-fixture.mjs`, `packages/nana-pack/tests/runtime-map.test.mjs`, `packages/nana-pack/tests/test-locked.test.mjs`, `packages/nana-pack/tests/test-packs-runner.test.mjs`, `packages/nana-pack/tests/test-packs.test.mjs`, `packages/nana-pack/tests/test-runner-parallel.test.mjs`, `packages/nana-pack/tests/test-runner.test.mjs`, `packages/nana-pack/tests/win-shards.test.mjs`, `packages/nana-setup/tests/memory-end-hook.test.mjs`, `scripts/test-locked.mjs`, `scripts/test.mjs`
+ - **callees** — —
+ 
+ ### `packages/nana-pack/lib/tree-kill-scan.mjs`
+@@ -2813,9 +2813,9 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **effects** — process (runs bounded runner, fake gh and CLI children), disk (temporary fixtures and downloaded artifacts).
+ - **errors** — Reports the requirement title whose CI-record behavior differs and exits nonzero.
+ - **callers** — —
+-- **callees** — `packages/nana-pack/lib/ci-records.mjs`, `packages/nana-pack/lib/land-ci.mjs`, `packages/nana-pack/lib/suite-records-config.mjs`, `packages/nana-pack/tests/tmp-dir.mjs`, `scripts/ci-records.mjs`, `scripts/test.mjs`
+-- **unresolved launches** — line 194: spawnSync
+-- **repo-code launches** — line 101: spawnSync
++- **callees** — `packages/nana-pack/lib/ci-records.mjs`, `packages/nana-pack/lib/land-ci.mjs`, `packages/nana-pack/lib/suite-records-config.mjs`, `packages/nana-pack/tests/pack-fixtures.mjs`, `packages/nana-pack/tests/tmp-dir.mjs`, `scripts/ci-records.mjs`, `scripts/test.mjs`
++- **unresolved launches** — line 200: spawnSync
++- **repo-code launches** — line 103: spawnSync
+ 
+ ### `packages/nana-pack/tests/ci-wait.test.mjs`
+ 
+@@ -3439,7 +3439,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **outputs** — Named repository helpers, reviewed land fixtures, and nana-land results.
+ - **effects** — disk (temporary Git repositories and review ledgers), process (Git commands).
+ - **errors** — Git, review, and assertion failures escape to the calling test case.
+-- **callers** — `packages/nana-pack/tests/ci-wait.test.mjs`, `packages/nana-pack/tests/land-checks.mjs`, `packages/nana-pack/tests/land-ci-edge.test.mjs`, `packages/nana-pack/tests/land-ci-read.test.mjs`, `packages/nana-pack/tests/land-ci-records.test.mjs`, `packages/nana-pack/tests/land-ci-suite.test.mjs`, `packages/nana-pack/tests/land-clean-merge-race.test.mjs`, `packages/nana-pack/tests/land-clean-merge.test.mjs`, `packages/nana-pack/tests/land-merge.test.mjs`, `packages/nana-pack/tests/land-records.test.mjs`, `packages/nana-pack/tests/land-regenerate.test.mjs`, `packages/nana-pack/tests/land.test.mjs`, `packages/nana-pack/tests/memory-run.test.mjs`, `packages/nana-pack/tests/win-main-only.test.mjs`, `packages/nana-pack/tests/win-shards.test.mjs`
++- **callers** — `packages/nana-pack/tests/ci-wait.test.mjs`, `packages/nana-pack/tests/land-checks.mjs`, `packages/nana-pack/tests/land-ci-edge.test.mjs`, `packages/nana-pack/tests/land-ci-read.test.mjs`, `packages/nana-pack/tests/land-ci-records.test.mjs`, `packages/nana-pack/tests/land-ci-suite.test.mjs`, `packages/nana-pack/tests/land-clean-merge-race.test.mjs`, `packages/nana-pack/tests/land-clean-merge.test.mjs`, `packages/nana-pack/tests/land-merge.test.mjs`, `packages/nana-pack/tests/land-records.test.mjs`, `packages/nana-pack/tests/land-regenerate.test.mjs`, `packages/nana-pack/tests/land.test.mjs`, `packages/nana-pack/tests/memory-run.test.mjs`, `packages/nana-pack/tests/test-packs-ci.test.mjs`, `packages/nana-pack/tests/win-main-only.test.mjs`, `packages/nana-pack/tests/win-shards.test.mjs`
+ - **callees** — `packages/nana-pack/bin/nana-land.mjs`, `packages/nana-pack/bin/review-round.mjs`, `packages/nana-pack/lib/land-config.mjs`, `packages/nana-pack/lib/land-records.mjs`, `packages/nana-pack/lib/suite-records-config.mjs`, `packages/nana-pack/tests/tmp-dir.mjs`, `scripts/code-map.mjs`, `scripts/requirements-tree.mjs`
+ - **unresolved launches** — line 145: spawnSync
+ 
+@@ -3818,7 +3818,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **outputs** — Temporary roots, bounded runner results and awaited case verdicts.
+ - **effects** — disk (OS temp fixtures), process (bounded node and git children).
+ - **errors** — Assertions for failed children; case failures set exit 1.
+-- **callers** — `packages/nana-pack/tests/test-packs-core.test.mjs`, `packages/nana-pack/tests/test-packs-runner.test.mjs`
++- **callers** — `packages/nana-pack/tests/ci-records.test.mjs`, `packages/nana-pack/tests/test-packs-ci.test.mjs`, `packages/nana-pack/tests/test-packs-core.test.mjs`, `packages/nana-pack/tests/test-packs-runner.test.mjs`
+ - **callees** — `packages/nana-pack/lib/test-packs-config.mjs`, `packages/nana-pack/tests/tmp-dir.mjs`, `scripts/test.mjs`
+ - **unresolved launches** — line 49: spawnSync
+ 
+@@ -4476,6 +4476,16 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **callers** — —
+ - **callees** — `packages/nana-pack/lib/test-runner-config.mjs`, `packages/nana-pack/tests/tmp-dir.mjs`, `scripts/test-locked.mjs`
+ 
++### `packages/nana-pack/tests/test-packs-ci.test.mjs`
++
++- **purpose** — Pin event-specific CI packs and every pack-record consumer through real runner output.
++- **inputs** — Workflow, pack membership, copied runner fixtures and injected GitHub artifact transport.
++- **outputs** — Four awaited bounded must-meet verdicts.
++- **effects** — disk (OS temp only), process (runner and git children).
++- **errors** — Failed assertions set exit 1.
++- **callers** — —
++- **callees** — `packages/nana-pack/lib/ci-records.mjs`, `packages/nana-pack/lib/land-ci.mjs`, `packages/nana-pack/lib/main-ci.mjs`, `packages/nana-pack/lib/test-packs-config.mjs`, `packages/nana-pack/tests/land-fixtures.mjs`, `packages/nana-pack/tests/pack-fixtures.mjs`, `scripts/test-packs.mjs`
++
+ ### `packages/nana-pack/tests/test-packs-core.test.mjs`
+ 
+ - **purpose** — Require every core capability's land guard and byte-preserve moved cases.
+@@ -4504,7 +4514,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **effects** — disk (reads test directories).
+ - **errors** — Failed cases set exit 1.
+ - **callers** — —
+-- **callees** — `packages/nana-pack/lib/test-packs-config.mjs`
++- **callees** — `packages/nana-pack/lib/test-packs-config.mjs`, `packages/nana-pack/lib/test-runner-config.mjs`
+ 
+ ### `packages/nana-pack/tests/test-runner-parallel.test.mjs`
+ 
+diff --git a/docs/reviews/ci-packs/evidence/final-green.log b/docs/reviews/ci-packs/evidence/final-green.log
+new file mode 100644
+index 00000000..4a7349d2
+--- /dev/null
++++ b/docs/reviews/ci-packs/evidence/final-green.log
+@@ -0,0 +1,20 @@
++PASS  packages/nana-pack/tests/ci-workflow.test.mjs           25 pass  0.0s
++PASS  packages/nana-pack/tests/ci-records.test.mjs            6 pass  3.6s
++PASS  packages/nana-pack/tests/land-ci-records.test.mjs       7 pass  15.6s
++PASS  packages/nana-pack/tests/main-ci.test.mjs               1 pass  0.1s
++PASS  packages/nana-pack/tests/readme-check.test.mjs          11 pass  0.3s
++PASS  packages/nana-pack/tests/land-ci-read.test.mjs          6 pass  18.6s
++PASS  packages/nana-pack/tests/requirements-trace.test.mjs    61 pass  5.2s
++PASS  packages/nana-pack/tests/test-packs-core.test.mjs       1 pass  0.3s
++PASS  packages/nana-pack/tests/land-ci-edge.test.mjs          2 pass  23.6s
++PASS  packages/nana-pack/tests/test-packs.test.mjs            2 pass  0.0s
++PASS  packages/nana-pack/tests/test-packs-runner.test.mjs     3 pass  4.8s
++PASS  packages/nana-pack/tests/test-packs-ci.test.mjs         4 pass  9.1s
++PASS  packages/nana-pack/tests/land-ci-suite.test.mjs         6 pass  34.6s
++PASS  packages/nana-pack/tests/win-shards.test.mjs            9 pass  12.5s
++PASS  packages/nana-pack/tests/test-runner-parallel.test.mjs  11 pass  32.6s
++PASS  packages/nana-pack/tests/test-runner.test.mjs           53 pass  30.1s
++PASS  packages/nana-pack/tests/win-main-only.test.mjs         5 pass  42.9s
++PASS  packages/nana-pack/tests/test-locked.test.mjs           17 pass  4.8s
++
++18 files: 18 PASS, 0 FAIL, 0 SKIP, 0 WARN · checks: 230 pass, 0 fail, 0 skip · 75.8s
+diff --git a/docs/reviews/ci-packs/evidence/install-check.log b/docs/reviews/ci-packs/evidence/install-check.log
+new file mode 100644
+index 00000000..4384d501
+--- /dev/null
++++ b/docs/reviews/ci-packs/evidence/install-check.log
+@@ -0,0 +1,20 @@
++pi: ~/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/cli.js
++node: ~/.hermes/node/bin/node
++PASS install
++PASS pi-subagents
++PASS pi list nana-pack
++PASS pi list nana-knowledge
++PASS pi session
++PASS pi turn
++PASS pi post-edit
++PASS pi-review
++PASS hook set
++PASS hook memory making
++PASS hook roster notice
++PASS hook shared memory
++PASS hook verifier pipe (Bash)
++PASS hook adoption
++PASS hook objective
++PASS doctor
++PASS pi-worker
++PASS readme checklist
+diff --git a/docs/reviews/ci-packs/evidence/mutation-failsafe-red.log b/docs/reviews/ci-packs/evidence/mutation-failsafe-red.log
+new file mode 100644
+index 00000000..2beb7bc4
+--- /dev/null
++++ b/docs/reviews/ci-packs/evidence/mutation-failsafe-red.log
+@@ -0,0 +1,5 @@
++FAIL  packages/nana-pack/tests/test-packs-runner.test.mjs  2 pass, 1 fail  4.0s  — exit 1
++      | FAIL M3: unreadable diffs graph errors and policy changes run all module files AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++
++1 files: 0 PASS, 1 FAIL, 0 SKIP, 0 WARN · checks: 2 pass, 1 fail, 0 skip · 4.4s
++failed: packages/nana-pack/tests/test-packs-runner.test.mjs
+diff --git a/docs/reviews/ci-packs/evidence/mutation-prefix-red.log b/docs/reviews/ci-packs/evidence/mutation-prefix-red.log
+new file mode 100644
+index 00000000..ce3970b7
+--- /dev/null
++++ b/docs/reviews/ci-packs/evidence/mutation-prefix-red.log
+@@ -0,0 +1,5 @@
++FAIL  packages/nana-pack/tests/test-packs.test.mjs  1 pass, 1 fail  0.0s  — exit 1
++      | FAIL M7: R-3856 watch globs and fail-safe paths are sealed with provenance R-3856
++
++1 files: 0 PASS, 1 FAIL, 0 SKIP, 0 WARN · checks: 1 pass, 1 fail, 0 skip · 0.4s
++failed: packages/nana-pack/tests/test-packs.test.mjs
+diff --git a/docs/reviews/ci-packs/evidence/mutation-restored-green.log b/docs/reviews/ci-packs/evidence/mutation-restored-green.log
+new file mode 100644
+index 00000000..1b6ecf40
+--- /dev/null
++++ b/docs/reviews/ci-packs/evidence/mutation-restored-green.log
+@@ -0,0 +1,5 @@
++PASS  packages/nana-pack/tests/test-packs-ci.test.mjs      4 pass  7.5s
++PASS  packages/nana-pack/tests/test-packs-runner.test.mjs  3 pass  4.3s
++PASS  packages/nana-pack/tests/test-packs.test.mjs         2 pass  0.0s
++
++3 files: 3 PASS, 0 FAIL, 0 SKIP, 0 WARN · checks: 9 pass, 0 fail, 0 skip · 12.3s
+diff --git a/docs/reviews/ci-packs/evidence/mutation-retire-red.log b/docs/reviews/ci-packs/evidence/mutation-retire-red.log
+new file mode 100644
+index 00000000..81e586ed
+--- /dev/null
++++ b/docs/reviews/ci-packs/evidence/mutation-retire-red.log
+@@ -0,0 +1,6 @@
++FAIL  packages/nana-pack/tests/test-packs-ci.test.mjs  2 pass, 2 fail  7.7s  — exit 1
++      | FAIL M4: PR CI selects macOS packs release watches and cancellation while main runs every OS AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
++      | FAIL M8: main keeps all collected nonrelease files and an injected retire failure fails its command AssertionError [ERR_ASSERTION]: apps/bench/test/retire.test.mjs
++
++1 files: 0 PASS, 1 FAIL, 0 SKIP, 0 WARN · checks: 2 pass, 2 fail, 0 skip · 8.1s
++failed: packages/nana-pack/tests/test-packs-ci.test.mjs
+diff --git a/docs/reviews/ci-packs/evidence/part4-green.log b/docs/reviews/ci-packs/evidence/part4-green.log
+new file mode 100644
+index 00000000..9be83a3c
+--- /dev/null
++++ b/docs/reviews/ci-packs/evidence/part4-green.log
+@@ -0,0 +1,16 @@
++PASS  packages/nana-pack/tests/ci-records.test.mjs         6 pass  3.5s
++PASS  packages/nana-pack/tests/ci-workflow.test.mjs        25 pass  0.0s
++PASS  packages/nana-pack/tests/land-ci-edge.test.mjs       2 pass  19.7s
++PASS  packages/nana-pack/tests/land-ci-read.test.mjs       6 pass  16.3s
++PASS  packages/nana-pack/tests/land-ci-records.test.mjs    7 pass  14.6s
++PASS  packages/nana-pack/tests/land-ci-suite.test.mjs      6 pass  35.7s
++PASS  packages/nana-pack/tests/main-ci.test.mjs            1 pass  0.1s
++PASS  packages/nana-pack/tests/template-release.test.mjs   5 pass  3.8s
++PASS  packages/nana-pack/tests/test-packs-ci.test.mjs      4 pass  9.1s
++PASS  packages/nana-pack/tests/test-packs-core.test.mjs    1 pass  0.3s
++PASS  packages/nana-pack/tests/test-packs-runner.test.mjs  3 pass  4.7s
++PASS  packages/nana-pack/tests/test-packs.test.mjs         2 pass  0.0s
++PASS  packages/nana-pack/tests/win-main-only.test.mjs      5 pass  45.3s
++PASS  packages/nana-pack/tests/win-shards.test.mjs         9 pass  11.0s
++
++14 files: 14 PASS, 0 FAIL, 0 SKIP, 0 WARN · checks: 82 pass, 0 fail, 0 skip · 164.5s
+diff --git a/docs/reviews/ci-packs/evidence/part4-map.log b/docs/reviews/ci-packs/evidence/part4-map.log
+new file mode 100644
+index 00000000..e5ff254e
+--- /dev/null
++++ b/docs/reviews/ci-packs/evidence/part4-map.log
+@@ -0,0 +1,5 @@
++
++> nana-pi@0.5.0 map
++> node scripts/code-map.mjs --write
++
++docs/code-map.md: 582 modules
+diff --git a/docs/reviews/ci-packs/evidence/part4-readme.log b/docs/reviews/ci-packs/evidence/part4-readme.log
+new file mode 100644
+index 00000000..8b53d92a
+--- /dev/null
++++ b/docs/reviews/ci-packs/evidence/part4-readme.log
+@@ -0,0 +1,5 @@
++
++> nana-pi@0.5.0 readme:check
++> node scripts/readme-check.mjs
++
++readme: 878 claims checked; 0 problem(s)
+diff --git a/docs/reviews/ci-packs/evidence/part4-red.log b/docs/reviews/ci-packs/evidence/part4-red.log
+new file mode 100644
+index 00000000..78f46707
+--- /dev/null
++++ b/docs/reviews/ci-packs/evidence/part4-red.log
+@@ -0,0 +1,8 @@
++FAIL  packages/nana-pack/tests/test-packs-ci.test.mjs  0 pass, 4 fail  6.0s  — exit 1
++      | FAIL M4: PR CI selects macOS packs release watches and cancellation while main runs every OS AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++      | FAIL M5: land accepts complete lane pack records and refuses filtered or landless proof AssertionError [ERR_ASSERTION]: {"packs":["module"],"selection":{"changedFrom":null,"changedPaths":[],"module":[{"path":"packages/probe/tests/module-0.test.mjs","reasons":["complete module pack"]},{"path":"packages/probe/tests/module-1.test.mjs","reasons":["complete module pack"]},{"path":"packages/probe/tests/module-2.test.mjs","reasons":["complete module pack"]},{"path":"packages/probe/tests/module-3.test.mjs","reasons":["complete module pack"]},{"path":"packages/probe/tests/module-4.test.mjs","reasons":["complete module pack"]},{"path":"packages/probe/tests/module-5.test.mjs","reasons":["complete module pack"]}],"failSafe":null},"complete":true}
++      | FAIL M8: main keeps all collected nonrelease files and an injected retire failure fails its command AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
++      | FAIL M10: real pack shards pass every reader and newest missing or failed shards leave main unchanged AssertionError [ERR_ASSERTION]: pack-gap
++
++1 files: 0 PASS, 1 FAIL, 0 SKIP, 0 WARN · checks: 0 pass, 4 fail, 0 skip · 6.4s
++failed: packages/nana-pack/tests/test-packs-ci.test.mjs
+diff --git a/docs/reviews/ci-packs/evidence/part4-release-red.log b/docs/reviews/ci-packs/evidence/part4-release-red.log
+new file mode 100644
+index 00000000..2bfc55b5
+--- /dev/null
++++ b/docs/reviews/ci-packs/evidence/part4-release-red.log
+@@ -0,0 +1,5 @@
++FAIL  packages/nana-pack/tests/test-packs-ci.test.mjs  3 pass, 1 fail  9.4s  — exit 1
++      | FAIL M4: PR CI selects macOS packs release watches and cancellation while main runs every OS AssertionError [ERR_ASSERTION]: The input did not match the regular expression /--pack=release/. Input:
++
++1 files: 0 PASS, 1 FAIL, 0 SKIP, 0 WARN · checks: 3 pass, 1 fail, 0 skip · 9.9s
++failed: packages/nana-pack/tests/test-packs-ci.test.mjs
+diff --git a/docs/reviews/ci-packs/evidence/part4-tree.log b/docs/reviews/ci-packs/evidence/part4-tree.log
+new file mode 100644
+index 00000000..d1545c5a
+--- /dev/null
++++ b/docs/reviews/ci-packs/evidence/part4-tree.log
+@@ -0,0 +1,6 @@
++
++> nana-pi@0.5.0 req:tree
++> node scripts/requirements-tree.mjs --write
++
++requirements tree: 0 problems; rows 2647; features 43
++deliverables: 21 of 23 made and read by code, 12 more parked
+diff --git a/docs/reviews/ci-packs/evidence/seat-components.log b/docs/reviews/ci-packs/evidence/seat-components.log
+new file mode 100644
+index 00000000..605b919f
+--- /dev/null
++++ b/docs/reviews/ci-packs/evidence/seat-components.log
+@@ -0,0 +1,32 @@
++stale: compass 26 commits since a2ad3f21
++stale: setup 36 commits since a2ad3f21
++stale: key-cabinet 720 commits since a2ad3f21
++stale: night-shift 720 commits since a2ad3f21
++stale: requirement-contract 203 commits since a2ad3f21
++stale: command-gate 91 commits since a2ad3f21
++unclaimed: packages/nana-pack/bin/leak-scan.mjs
++unclaimed: packages/nana-pack/bin/nana-ci-wait.mjs
++unclaimed: packages/nana-pack/bin/nana-curate.mjs
++unclaimed: packages/nana-pack/bin/nana-main-ci.mjs
++unclaimed: packages/nana-pack/bin/nana-memory.mjs
++unclaimed: packages/nana-pack/bin/nana-profile.mjs
++unclaimed: scripts/code-map-launch-config.mjs
++unclaimed: scripts/glob-match.mjs
++unclaimed: scripts/memory-curate.mjs
++unclaimed: scripts/memory-make.mjs
++unclaimed: scripts/memory-replay.mjs
++unclaimed: scripts/memory-run.mjs
++unclaimed: scripts/memory-score.mjs
++unclaimed: scripts/memory-shape-runners.mjs
++unclaimed: scripts/memory-shape.mjs
++unclaimed: scripts/outcome-compare.mjs
++unclaimed: scripts/outcome-meter.mjs
++unclaimed: scripts/outcome-score.mjs
++unclaimed: scripts/reader-common.mjs
++unclaimed: scripts/visual-reader-config.mjs
++unclaimed: scripts/visual-reader.mjs
++unclaimed: 21 of 273 mapped modules
++(node:77165) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://./templates/typescript/template/tests/requirements-trace.ts is not specified and it doesn't parse as CommonJS.
++Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
++To eliminate this warning, add "type": "module" to ./package.json.
++(Use `node --trace-warnings ...` to show where the warning was created)
+diff --git a/docs/reviews/ci-packs/evidence/seat-land.log b/docs/reviews/ci-packs/evidence/seat-land.log
+new file mode 100644
+index 00000000..93c32e26
+--- /dev/null
++++ b/docs/reviews/ci-packs/evidence/seat-land.log
+@@ -0,0 +1,82 @@
++
++> nana-pi@0.5.0 test
++> node scripts/test.mjs --pack=land
++
++[packs] land: 72 selected files
++PASS  packages/nana-pack/tests/adoption-producer.test.mjs          62 pass  0.3s
++PASS  packages/nana-pack/tests/agent-dir-config.test.mjs           100 pass  0.3s
++PASS  packages/nana-pack/tests/agent-dir-policy.test.mjs           18 pass  0.1s
++PASS  packages/nana-pack/tests/agent-dir-resolver.test.mjs         1 pass  0.1s
++PASS  packages/nana-pack/tests/agent-dir-var-spellings.test.mjs    60 pass  0.2s
++PASS  packages/nana-pack/tests/bounded-read.test.mjs               4 pass  0.1s
++PASS  packages/nana-pack/tests/brief-check.test.mjs                8 pass  28.4s
++PASS  packages/nana-pack/tests/ci-workflow.test.mjs                25 pass  0.0s
++PASS  packages/nana-pack/tests/claude-review-launch.test.mjs       2 pass  1.0s
++PASS  packages/nana-pack/tests/code-map-land.test.mjs              2 pass  2.4s
++PASS  packages/nana-pack/tests/config-gate-fallback.test.mjs       42 pass  0.9s
++PASS  packages/nana-pack/tests/config-handlers-malformed.test.mjs  99 pass  0.5s
++PASS  packages/nana-pack/tests/config-normalize.test.mjs           23 pass  0.6s
++PASS  packages/nana-pack/tests/config-trust.test.mjs               27 pass  0.6s
++PASS  packages/nana-pack/tests/credential-gate.test.mjs            4 pass  3.7s
++PASS  packages/nana-pack/tests/data-pack.test.mjs                  8 pass  221.6s
++PASS  packages/nana-pack/tests/first-look.test.mjs                 7 pass  0.0s
++PASS  packages/nana-pack/tests/frontier-summary.test.mjs           8 pass  0.8s
++PASS  packages/nana-pack/tests/frontier.test.mjs                   53 pass  1.6s
++PASS  packages/nana-pack/tests/gate-corpus.test.mjs                227 pass  7.3s
++PASS  packages/nana-pack/tests/gate-policy-paths.test.mjs          93 pass  0.7s
++PASS  packages/nana-pack/tests/gate-rm-inside.test.mjs             11 pass  1.6s
++PASS  packages/nana-pack/tests/gate-self-protection.test.mjs       101 pass  0.2s
++PASS  packages/nana-pack/tests/handoff-issues.test.mjs             12 pass  3.1s
++PASS  packages/nana-pack/tests/identity-tree.test.mjs              2 pass  15.1s
++PASS  packages/nana-pack/tests/issue-watch.test.mjs                29 pass  8.4s
++PASS  packages/nana-pack/tests/known-bugs.test.mjs                 4 pass  0.1s
++PASS  packages/nana-pack/tests/land.test.mjs                       31 pass  24.3s
++PASS  packages/nana-pack/tests/lane-write-guard.test.mjs           16 pass, 2 skip  0.1s
++PASS  packages/nana-pack/tests/leak-scan-cli.test.mjs              1 pass  0.8s
++PASS  packages/nana-pack/tests/main-ci.test.mjs                    1 pass  0.1s
++PASS  packages/nana-pack/tests/nana-roster.test.mjs                27 pass  1.4s
++PASS  packages/nana-pack/tests/objective-injection.test.mjs        69 pass  0.1s
++PASS  packages/nana-pack/tests/objective-smoke.test.mjs            37 pass  1.8s
++PASS  packages/nana-pack/tests/outside-reader.test.mjs             8 pass  0.1s
++PASS  packages/nana-pack/tests/pipe-guard.test.mjs                 230 pass  0.2s
++PASS  packages/nana-pack/tests/readme-check.test.mjs               11 pass  0.3s
++PASS  packages/nana-pack/tests/requirements-trace.test.mjs         61 pass  4.4s
++PASS  packages/nana-pack/tests/requirements-tree.test.mjs          98 pass  2.6s
++PASS  packages/nana-pack/tests/review-standard.test.mjs            7 pass  1.4s
++PASS  packages/nana-pack/tests/roster-notice.test.mjs              21 pass  0.3s
++PASS  packages/nana-pack/tests/rulings.test.mjs                    23 pass  0.1s
++PASS  packages/nana-pack/tests/skill-claims.test.mjs               30 pass  0.1s
++PASS  packages/nana-pack/tests/templates-working.test.mjs          5 pass  0.0s
++PASS  packages/nana-pack/tests/test-packs-ci.test.mjs              4 pass  8.4s
++PASS  packages/nana-pack/tests/test-packs-core.test.mjs            1 pass  0.3s
++PASS  packages/nana-pack/tests/test-packs-runner.test.mjs          3 pass  4.5s
++PASS  packages/nana-pack/tests/test-packs.test.mjs                 2 pass  0.0s
++PASS  packages/nana-pack/tests/visual-reader.test.mjs              5 pass  0.1s
++PASS  packages/nana-pack/tests/win-main-only.test.mjs              5 pass  46.7s
++PASS  packages/nana-pack/tests/win-shards.test.mjs                 9 pass  11.7s
++PASS  packages/nana-pack/tests/win32-forced.test.mjs               5 pass  0.1s
++PASS  packages/nana-pack/tests/worker-refusal.test.mjs             8 pass  1.8s
++PASS  packages/nana-pack/tests/writing-check.test.mjs              47 pass  0.4s
++PASS  packages/nana-pack/tests/writing-injection.test.mjs          30 pass  1.4s
++PASS  packages/nana-setup/tests/agent-dir-consumers.test.mjs       13 pass  0.7s
++PASS  packages/nana-setup/tests/doctor-floor.test.mjs              3 pass  0.1s
++PASS  packages/nana-setup/tests/doctor-runtime.test.mjs            21 pass  3.1s
++PASS  packages/nana-setup/tests/fsops.test.mjs                     17 pass  0.0s
++PASS  packages/nana-setup/tests/hook-producers.test.mjs            13 pass  0.1s
++PASS  packages/nana-setup/tests/install.test.mjs                   110 pass  9.4s
++PASS  packages/nana-setup/tests/paths.test.mjs                     5 pass  0.0s
++PASS  packages/nana-setup/tests/pi-registration.test.mjs           72 pass, 3 skip  4.4s
++PASS  packages/nana-setup/tests/project-key.test.mjs               13 pass, 1 skip  0.0s
++PASS  packages/nana-setup/tests/project-working-region.test.mjs    28 pass  0.2s
++PASS  packages/nana-setup/tests/roster-notice-hook.test.mjs        4 pass  0.6s
++PASS  packages/nana-setup/tests/settings-merge.test.mjs            222 pass  4.7s
++PASS  packages/nana-setup/tests/shared-memory-hook.test.mjs        43 pass  0.7s
++PASS  packages/nana-setup/tests/shared-memory-input.test.mjs       3 pass  0.1s
++PASS  packages/nana-setup/tests/uninstall.test.mjs                 31 pass  2.3s
++PASS  packages/nana-setup/tests/win-shims-sh.test.mjs              2 pass  0.4s
++PASS  apps/desk/test/host-rule.test.mjs                            30 pass  0.8s
++
++72 files: 72 PASS, 0 FAIL, 0 SKIP, 0 WARN · checks: 2457 pass, 0 fail, 6 skip · 442.5s
++real 443.06
++user 205.93
++sys 191.10
+diff --git a/docs/reviews/ci-packs/evidence/seat-map-check.log b/docs/reviews/ci-packs/evidence/seat-map-check.log
+new file mode 100644
+index 00000000..9f40ab8c
+--- /dev/null
++++ b/docs/reviews/ci-packs/evidence/seat-map-check.log
+@@ -0,0 +1,5 @@
++
++> nana-pi@0.5.0 map:check
++> node scripts/code-map.mjs --check
++
++code map: 582 modules over scripts, apps/desk, apps/bench, packages/nana-pack/lib, packages/nana-pack/bin, packages/nana-pack/extensions, packages/nana-knowledge/lib, packages/nana-knowledge/bin, packages/nana-knowledge/extensions, packages/nana-stage/lib, packages/nana-stage/extensions, packages/nana-setup/lib, packages/nana-setup/bin, packages/nana-setup/claude/hooks, packages/nana-pack/tests, packages/nana-knowledge/tests, packages/nana-stage/tests, packages/nana-setup/tests, apps/desk/test, apps/bench/test; 0 without a usable contract header; 0 problem(s)
+diff --git a/docs/reviews/ci-packs/evidence/seat-map.log b/docs/reviews/ci-packs/evidence/seat-map.log
+new file mode 100644
+index 00000000..e5ff254e
+--- /dev/null
++++ b/docs/reviews/ci-packs/evidence/seat-map.log
+@@ -0,0 +1,5 @@
++
++> nana-pi@0.5.0 map
++> node scripts/code-map.mjs --write
++
++docs/code-map.md: 582 modules
+diff --git a/docs/reviews/ci-packs/evidence/seat-readme.log b/docs/reviews/ci-packs/evidence/seat-readme.log
+new file mode 100644
+index 00000000..8b53d92a
+--- /dev/null
++++ b/docs/reviews/ci-packs/evidence/seat-readme.log
+@@ -0,0 +1,5 @@
++
++> nana-pi@0.5.0 readme:check
++> node scripts/readme-check.mjs
++
++readme: 878 claims checked; 0 problem(s)
+diff --git a/docs/reviews/ci-packs/evidence/seat-selected.log b/docs/reviews/ci-packs/evidence/seat-selected.log
+new file mode 100644
+index 00000000..3a88caa6
+--- /dev/null
++++ b/docs/reviews/ci-packs/evidence/seat-selected.log
+@@ -0,0 +1,285 @@
++
++> nana-pi@0.5.0 test
++> node scripts/test.mjs --pack=land,module --changed-from=main
++
++[packs] fail-safe: policy path changed: code-map.config.json
++[packs] module apps/bench/test/anatomy-labels.test.mjs: fail-safe: policy path changed: code-map.config.json
++[packs] module apps/bench/test/anatomy-seat.test.mjs: fail-safe: policy path changed: code-map.config.json
++[packs] module apps/bench/test/anatomy.test.mjs: fail-safe: policy path changed: code-map.config.json
++[packs] module apps/desk/test/app-listener.test.mjs: fail-safe: policy path changed: code-map.config.json
++[packs] module apps/desk/test/buffer-caps.test.mjs: fail-safe: policy path changed: code-map.config.json
++[packs] module apps/desk/test/origin-rule.test.mjs: fail-safe: policy path changed: code-map.config.json
++[packs] module apps/desk/test/page-retire.test.mjs: fail-safe: policy path changed: code-map.config.json
++[packs] module apps/desk/test/pi-resolution.test.mjs: fail-safe: policy path changed: code-map.config.json
++[packs] module apps/desk/test/stage-key-persistence.test.mjs: fail-safe: policy path changed: code-map.config.json
++[packs] module apps/desk/test/usage-line.test.mjs: fail-safe: policy path changed: code-map.config.json
++[packs] module packages/nana-knowledge/tests/discovery.test.mjs: fail-safe: policy path changed: code-map.config.json
++[packs] module packages/nana-knowledge/tests/incremental-build.test.mjs: fail-safe: policy path changed: code-map.config.json
++[packs] module packages/nana-knowledge/tests/ledger-parse.test.mjs: fail-safe: policy path changed: code-map.config.json
++[packs] module packages/nana-knowledge/tests/recover.test.mjs: fail-safe: policy path changed: code-map.config.json
++[packs] module packages/nana-knowledge/tests/render.test.mjs: fail-safe: policy path changed: code-map.config.json
++[packs] module pac

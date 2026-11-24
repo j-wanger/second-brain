@@ -1,0 +1,20 @@
+493cf1c37fe7fa88168d7331503e432175bcc6a5
+Tue Nov 10 21:24:45 2026 -0500
+fix: run Windows watchdog CPU probes outside the lane
+
+Start PowerShell directly and hidden from Node's drive root; preserve the
+POSIX CPU reader. Add untested R-4062 and update R-2725's teardown evidence.
+
+Give the hard-kill build-record case a long poll and bound its Windows
+live-descendant wait, retaining pre-kill parent links and naming survivors.
+Generalize the existing Windows query as windowsProcesses and reuse it in
+windowsLaneWatchers and build-records. Existing worker-claude callers keep
+the watcher interface. Adapt watchdog-cpu's cmd-only reader fixtures with
+a test preload for the new direct executable launch.
+
+Carry the four requested known-bug lines in their feature files.
+
+Validation: build-records 8 pass; watchdog-cpu 4 pass, 1 Windows skip;
+worker-claude 24 pass, 3 skips; watchdog-exit 6 pass; check:lane pass.
+Windows repeated probe and mutation remain seat checks.
+

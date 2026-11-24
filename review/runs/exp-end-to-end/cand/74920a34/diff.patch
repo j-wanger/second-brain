@@ -1,0 +1,278 @@
+diff --git a/docs/reviews/land-rule-2026-10-10/astra-land-r2.log b/docs/reviews/land-rule-2026-10-10/astra-land-r2.log
+new file mode 100644
+index 00000000..1f08f835
+--- /dev/null
++++ b/docs/reviews/land-rule-2026-10-10/astra-land-r2.log
+@@ -0,0 +1,14 @@
++pi-review: item "land-rule" (git:/Users/jwang/nana-pi/.git): 2 round(s) used (1 completed, 1 review(s) in flight); admitted as round 2/3 (revision already counted — no new round) (astra @ ea1f11a1e012)
++[pi-review] attempt 1/3
++  [pi-review a1] cpu=0.84s flat=0/40
++  [pi-review a1] cpu=0.97s flat=0/40
++  [pi-review a1] cpu=1.02s flat=0/40
++  [pi-review a1] cpu=1.03s flat=0/40
++  [pi-review a1] cpu=1.07s flat=0/40
++  [pi-review a1] cpu=1.07s flat=1/40
++  [pi-review a1] cpu=1.08s flat=0/40
++  [pi-review a1] cpu=1.09s flat=0/40
++  [pi-review a1] cpu=1.1s flat=0/40
++  [pi-review a1] cpu=1.15s flat=0/40
++  [pi-review a1] cpu=1.24s flat=0/40
++[pi-review] SUCCESS on attempt 1 (2939 chars → /private/tmp/claude-501/-Users-jwang-nana-pi/dea1c010-278e-4392-a90f-df947a3a8b71/scratchpad/landrule-astra-land-r2.md; round 2)
+diff --git a/docs/reviews/land-rule-2026-10-10/astra-land-r2.md b/docs/reviews/land-rule-2026-10-10/astra-land-r2.md
+new file mode 100644
+index 00000000..741bc589
+--- /dev/null
++++ b/docs/reviews/land-rule-2026-10-10/astra-land-r2.md
+@@ -0,0 +1,49 @@
++## Scope
++
++Reviewed `git diff 1836fa3..ea1f11a1e0121acecdd64ab3a2fc764a87baa4d3`. All four round-1 findings are closed. No new merge blocker found.
++
++## MUST
++
++**None open.**
++
++1. **Plain-commit validation — closed.**  
++   `packages/nana-pack/bin/nana-land.mjs:81` checks the original object type before canonicalization. Annotated-tag object IDs refuse. The regression at `packages/nana-pack/tests/land.test.mjs:245` passes, as does the seat’s acceptance case.
++
++2. **Operational disclosures — closed.**  
++   `packages/nana-pack/README.md:177` now states all requested limits: stop workers during deployment; preserve output and rerun reviews whose ledger wait times out; new commits reset verdict history; narrow reviews authorize ancestry; direct commits bypass the helper but violate the working pattern.
++
++## SHOULD
++
++**None open.**
++
++1. **Dead parameters — closed.**  
++   `packages/nana-pack/bin/nana-land.mjs:66` removes `readLedger` and `now`.
++
++2. **Release-status collection outside the lock — closed.**  
++   The final reading and merge remain locked at `packages/nana-pack/bin/nana-land.mjs:107–117`. Release-status collection occurs afterward at line 123. The regression at `packages/nana-pack/tests/land.test.mjs:103–130` verifies that ordering.
++
++## NOTE
++
++- **Handoff:** `HANDOFF.md:14`, `:34`, and `:53` remain suitable for the intended merged, unpushed state. The checkpoint-2 acceptance claim requires Jake’s actual acceptance. This verdict neither establishes that acceptance nor substitutes for sol’s parallel verdict.
++- **Session entry:** `docs/sessions/2026-10.md:11–13` accurately describes the implementation and build-8 corrections. The description of post-merge checks outside the lock is substantively correct; immediate branch/ref checks also remain inside.
++- **Mutation evidence:** the committed build-8 output records **14/15 red**, with one missing anchor. Your subsequent **15/15** result is supplied evidence, not an independently repeated result here. I did not run the mutating script against this immutable checkout.
++
++### Independent verification
++
++All completed successfully:
++
++- Land tests, including annotated-tag rejection.
++- Review-ledger tests—the complete run, unlike round 1’s timeout.
++- Requirements-tree tests.
++- Seat acceptance: **0 mismatches**.
++- Test-title coverage: **0 gaps**.
++
++Ledger-touching commands used scratch homes. The checkout remained unchanged. I did not repeat the full repository suite.
++
++## Accepted residuals
++
++Reviewer independence remains procedural; ledger files remain editable; review scope remains conventional. New commit identities reset verdict history, and legacy reviews need replacement. Direct Git operations bypass enforcement. The declared checkout-switch race, quiescent deployment requirement, and lock-timeout recovery remain accepted operational limits.
++
++**Score: 10/10 for the reviewed scope.** Round-1 corrections are complete, tested, and disclosed.
++
++VERDICT: LAND
+diff --git a/docs/reviews/land-rule-2026-10-10/build-brief-9.md b/docs/reviews/land-rule-2026-10-10/build-brief-9.md
+new file mode 100644
+index 00000000..867bd0aa
+--- /dev/null
++++ b/docs/reviews/land-rule-2026-10-10/build-brief-9.md
+@@ -0,0 +1,28 @@
++# Lane land-rule — continuation 8: sol build r2 (SEND-BACK, 8/10) — one bypass, one record (2026-10-10 · feat/land-rule)
++
++astra's round 2 is LAND 10/10 (`astra-land-r2.md`). sol's round 2 (`sol-build-r2.md`) reproduced a
++bypass. Two items; do both.
++
++- [ ] **A. Select the last line that CARRIES `VERDICT:`, then validate it (R-969, R-1010).**
++  `verdictWord` in `packages/nana-pack/bin/review-round.mjs` searches backward only among lines whose
++  label is line-leading, so in
++  ```
++  VERDICT: LAND
++  Correction: VERDICT: SEND-BACK
++  ```
++  it skips the second line and records LAND — a reviewer's final rejection is masked, and the land
++  goes through. R-969 says "the last line of its output that carries `VERDICT:`". Select the last
++  line containing the bounded token `VERDICT:` (not preceded by a letter, digit or underscore)
++  anywhere on the line; THEN apply the strict whole-line pattern; a final line that fails it (such as
++  `Correction: VERDICT: SEND-BACK`) records an empty verdict. Keep R-701's rule for whether a review
++  counts as produced unchanged. Add both cases to the R-1010 test (the correction line → empty) and
++  the R-969 test (quoted verdict lines indented in the body, then a final `VERDICT: SEND-BACK` →
++  SEND-BACK). The seat script now has both and fails the first.
++- [ ] **B. Refresh the mutation record.** `seat-mutate-output.txt` still shows build 8's 14/15 (the
++  seat has since moved the lock mutation's anchor). Re-run the runner after A and commit its output.
++
++Then: `npm run req:tree`, `npm run map:check`, `npm run test:locked` (must pass; report the summary
++line), commit, then both seat acceptance scripts into `seat-verify-land-output.txt` (both exit 0) and
++`python3 docs/reviews/land-rule-2026-10-10/seat-mutate.py > docs/reviews/land-rule-2026-10-10/seat-mutate-output.txt`
++(must print 15/15 red; if A moved the verdict-line anchor, report it — do not edit the runner);
++commit. Rules as `build-brief.md`; frozen as before. Report ≤ 15 lines, first line `VERDICT: …`.
+diff --git a/docs/reviews/land-rule-2026-10-10/seat-verify-land.mjs b/docs/reviews/land-rule-2026-10-10/seat-verify-land.mjs
+index 5f921ee7..172099b2 100644
+--- a/docs/reviews/land-rule-2026-10-10/seat-verify-land.mjs
++++ b/docs/reviews/land-rule-2026-10-10/seat-verify-land.mjs
+@@ -270,6 +270,11 @@ await inFlight("a review of a snapshot of the commit still in flight is refused"
+   out("verdict word of a CRLF review", String(records(r.key, "parse-crlf")[0]?.verdict), "LAND");
+   review(r.tree, "parse-echo", "sol", "Format: VERDICT: LAND | FIX-FIRST | BLOCK\nVERDICT: LAND | FIX-FIRST | BLOCK\nFindings.\nVERDICT: SEND-BACK\n");
+   out("an echoed format line before a final SEND-BACK records SEND-BACK", String(records(r.key, "parse-echo")[0]?.verdict), "SEND-BACK");
++  // sol build r2: a later prose-prefixed verdict line must not let an earlier clean LAND stand.
++  review(r.tree, "parse-correction", "sol", "Findings.\nVERDICT: LAND\nCorrection: VERDICT: SEND-BACK\n");
++  out("a later prose-prefixed VERDICT line records an empty verdict, never the earlier LAND", String(records(r.key, "parse-correction")[0]?.verdict), "null");
++  review(r.tree, "parse-quoted", "sol", "Example from the review:\n    VERDICT: LAND\n    Correction: VERDICT: SEND-BACK\nMore findings.\nVERDICT: SEND-BACK\n");
++  out("quoted verdict lines before a final SEND-BACK record SEND-BACK", String(records(r.key, "parse-quoted")[0]?.verdict), "SEND-BACK");
+ }
+ 
+ // ── Version 2 and the old code (R-1008, R-1011) ──
+diff --git a/docs/reviews/land-rule-2026-10-10/sol-build-r2.log b/docs/reviews/land-rule-2026-10-10/sol-build-r2.log
+new file mode 100644
+index 00000000..e675eb17
+--- /dev/null
++++ b/docs/reviews/land-rule-2026-10-10/sol-build-r2.log
+@@ -0,0 +1,101 @@
++pi-review: item "land-rule" (git:/Users/jwang/nana-pi/.git): 1 round(s) used (1 completed, 0 review(s) in flight); admitted as round 2/3 (sol @ ea1f11a1e012)
++[pi-review] attempt 1/3
++  [pi-review a1] cpu=0.83s flat=0/40
++  [pi-review a1] cpu=1.02s flat=0/40
++  [pi-review a1] cpu=1.04s flat=0/40
++  [pi-review a1] cpu=1.08s flat=0/40
++  [pi-review a1] cpu=1.18s flat=0/40
++  [pi-review a1] cpu=1.24s flat=0/40
++  [pi-review a1] cpu=1.25s flat=0/40
++  [pi-review a1] cpu=1.25s flat=1/40
++  [pi-review a1] cpu=1.26s flat=0/40
++  [pi-review a1] cpu=1.26s flat=1/40
++  [pi-review a1] cpu=1.26s flat=2/40
++  [pi-review a1] cpu=1.26s flat=3/40
++  [pi-review a1] cpu=1.26s flat=4/40
++  [pi-review a1] cpu=1.26s flat=5/40
++  [pi-review a1] cpu=1.26s flat=6/40
++  [pi-review a1] cpu=1.26s flat=7/40
++  [pi-review a1] cpu=1.27s flat=0/40
++  [pi-review a1] cpu=1.27s flat=1/40
++  [pi-review a1] cpu=1.27s flat=2/40
++  [pi-review a1] cpu=1.27s flat=3/40
++  [pi-review a1] cpu=1.27s flat=4/40
++  [pi-review a1] cpu=1.27s flat=5/40
++  [pi-review a1] cpu=1.27s flat=6/40
++  [pi-review a1] cpu=1.27s flat=7/40
++  [pi-review a1] cpu=1.27s flat=8/40
++  [pi-review a1] cpu=1.28s flat=0/40
++  [pi-review a1] cpu=1.28s flat=1/40
++  [pi-review a1] cpu=1.28s flat=2/40
++  [pi-review a1] cpu=1.28s flat=3/40
++  [pi-review a1] cpu=1.28s flat=4/40
++  [pi-review a1] cpu=1.28s flat=5/40
++  [pi-review a1] cpu=1.28s flat=6/40
++  [pi-review a1] cpu=1.28s flat=7/40
++  [pi-review a1] cpu=1.29s flat=0/40
++  [pi-review a1] cpu=1.29s flat=1/40
++  [pi-review a1] cpu=1.29s flat=2/40
++  [pi-review a1] cpu=1.29s flat=3/40
++  [pi-review a1] cpu=1.29s flat=4/40
++  [pi-review a1] cpu=1.29s flat=5/40
++  [pi-review a1] cpu=1.29s flat=6/40
++  [pi-review a1] cpu=1.29s flat=7/40
++  [pi-review a1] cpu=1.29s flat=8/40
++  [pi-review a1] cpu=1.29s flat=9/40
++  [pi-review a1] cpu=1.29s flat=10/40
++  [pi-review a1] cpu=1.3s flat=0/40
++  [pi-review a1] cpu=1.31s flat=0/40
++  [pi-review a1] cpu=1.59s flat=0/40
++  [pi-review a1] cpu=1.72s flat=0/40
++  [pi-review a1] cpu=1.72s flat=1/40
++  [pi-review a1] cpu=1.73s flat=0/40
++  [pi-review a1] cpu=1.94s flat=0/40
++  [pi-review a1] cpu=1.94s flat=1/40
++  [pi-review a1] cpu=1.94s flat=2/40
++  [pi-review a1] cpu=1.95s flat=0/40
++  [pi-review a1] cpu=1.95s flat=1/40
++  [pi-review a1] cpu=1.95s flat=2/40
++  [pi-review a1] cpu=1.95s flat=3/40
++  [pi-review a1] cpu=1.95s flat=4/40
++  [pi-review a1] cpu=1.95s flat=5/40
++  [pi-review a1] cpu=1.95s flat=6/40
++  [pi-review a1] cpu=1.96s flat=0/40
++  [pi-review a1] cpu=1.96s flat=1/40
++  [pi-review a1] cpu=1.96s flat=2/40
++  [pi-review a1] cpu=1.96s flat=3/40
++  [pi-review a1] cpu=1.96s flat=4/40
++  [pi-review a1] cpu=1.96s flat=5/40
++  [pi-review a1] cpu=1.96s flat=6/40
++  [pi-review a1] cpu=1.96s flat=7/40
++  [pi-review a1] cpu=1.97s flat=0/40
++  [pi-review a1] cpu=1.97s flat=1/40
++  [pi-review a1] cpu=1.97s flat=2/40
++  [pi-review a1] cpu=1.97s flat=3/40
++  [pi-review a1] cpu=1.97s flat=4/40
++  [pi-review a1] cpu=1.97s flat=5/40
++  [pi-review a1] cpu=1.97s flat=6/40
++  [pi-review a1] cpu=1.97s flat=7/40
++  [pi-review a1] cpu=1.98s flat=0/40
++  [pi-review a1] cpu=1.98s flat=1/40
++  [pi-review a1] cpu=1.98s flat=2/40
++  [pi-review a1] cpu=1.98s flat=3/40
++  [pi-review a1] cpu=1.98s flat=4/40
++  [pi-review a1] cpu=1.98s flat=5/40
++  [pi-review a1] cpu=1.99s flat=0/40
++  [pi-review a1] cpu=1.99s flat=1/40
++  [pi-review a1] cpu=1.99s flat=2/40
++  [pi-review a1] cpu=1.99s flat=3/40
++  [pi-review a1] cpu=2s flat=0/40
++  [pi-review a1] cpu=2s flat=1/40
++  [pi-review a1] cpu=2s flat=2/40
++  [pi-review a1] cpu=2s flat=3/40
++  [pi-review a1] cpu=2s flat=4/40
++  [pi-review a1] cpu=2.09s flat=0/40
++  [pi-review a1] cpu=2.16s flat=0/40
++  [pi-review a1] cpu=2.28s flat=0/40
++  [pi-review a1] cpu=2.38s flat=0/40
++  [pi-review a1] cpu=2.38s flat=1/40
++  [pi-review a1] cpu=2.39s flat=0/40
++  [pi-review a1] cpu=2.52s flat=0/40
++[pi-review] SUCCESS on attempt 1 (2150 chars → /private/tmp/claude-501/-Users-jwang-nana-pi/dea1c010-278e-4392-a90f-df947a3a8b71/scratchpad/landrule-sol-build-r2.md; round 2)
+diff --git a/docs/reviews/land-rule-2026-10-10/sol-build-r2.md b/docs/reviews/land-rule-2026-10-10/sol-build-r2.md
+new file mode 100644
+index 00000000..ba30d20d
+--- /dev/null
++++ b/docs/reviews/land-rule-2026-10-10/sol-build-r2.md
+@@ -0,0 +1,40 @@
++## MUST
++
++1. **Select the last line carrying `VERDICT:` before validating its shape.**  
++   `packages/nana-pack/bin/review-round.mjs:415` filters for line-leading verdict labels while searching backward. This contradicts `REQUIREMENTS.md:433`, which requires the last line carrying `VERDICT:`.
++
++   I reproduced a bypass using the lane’s own commands and a scratch `HOME`:
++
++   ```text
++   VERDICT: LAND
++   Correction: VERDICT: SEND-BACK
++   ```
++
++   The ledger recorded `LAND`, and `nana-land merge` landed the revision. A reviewer’s final rejection can therefore be masked.
++
++   The cited test at `packages/nana-pack/tests/review-ledger.test.mjs:195-199` covers two line-leading labels, but not a later prose-prefixed label.
++
++   **Smallest fix:** first select the final physical line containing the bounded `VERDICT:` token. Then apply the strict whole-line grammar. Record `null` when that final line is malformed. Add this exact regression to the cited test and seat acceptance script.
++
++## SHOULD
++
++1. **Refresh the final mutation evidence.**  
++   `docs/reviews/land-rule-2026-10-10/seat-mutate-output.txt:5,17` records one skipped mutation and `14/15 red`. The current runner’s repaired anchor at `docs/reviews/land-rule-2026-10-10/seat-mutate.py:13` now finds the mutation.
++
++   I ran that mutation independently. Its named lock test failed as intended.
++
++   **Smallest fix:** rerun the current mutation runner and replace the stale output with the resulting `15/15 red` record.
++
++## NOTE
++
++- Both seat verification scripts passed with zero gaps or mismatches.
++- The locked suite passed: 132 files passed, one skipped, with 6,706 checks passed.
++- The land tests passed all 51 checks.
++- Requirements tree, code map, and README checks passed.
++- The shared working sections are byte-identical.
++- The annotated-tag fix, version-two cutover, locked final reading, snapshot checks, canonical names, CRLF parsing, and exemption removal behaved as intended.
++- The checkout remained clean.
++
++**Score: 8/10.** The core land enforcement is strong, but the reproduced verdict-selection bypass can land a revision after a reviewer’s final rejection.
++
++VERDICT: SEND-BACK

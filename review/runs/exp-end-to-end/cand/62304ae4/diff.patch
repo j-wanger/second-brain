@@ -1,0 +1,538 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 1ffa099a..1ceb652e 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -1017,7 +1017,7 @@ Reads: A-061 · packages/nana-pack/bin/pi-worker.mjs
+ | R-1636 | WHEN `packages/nana-pack/bin/nana-roster.mjs` is imported with `process.argv[1]` naming a file other than itself, or naming no file, the import shall complete and print nothing. | implemented | `packages/nana-pack/tests/nana-roster.test.mjs::R-1636: importing nana-roster with argv[1] naming another file or no file completes and prints nothing` |
+ 
+ ## FEAT-007 · Review a specific revision independently
+-Purpose: Review an identified snapshot with controlled rounds, role isolation, liveness and attributable verdicts.
++Purpose: Review an identified commit with controlled rounds, role isolation, liveness and attributable verdicts.
+ Status: active
+ Also applies: R-2603, R-1125
+ Artifact: A-007 · review round tally · user-home store: ~/.pi/agent/review-ledger.rounds.jsonl · review: packages/nana-pack/bin/review-round.mjs
+@@ -1041,7 +1041,7 @@ Reads: A-011 · packages/nana-pack/bin/nana-roster.mjs, packages/nana-pack/bin/c
+ | R-3764 | The rulings shall record one reviewer plus CI on 2026-11-07, replacing the independent-check ruling and removing checker from the role-slot ruling. | untested | Coverage removed; behavior stays. |
+ 
+ ### SUB-006 · Identify and freeze the review target
+-Purpose: Name the review item, derive its content revision and materialize the intended snapshot with explicit scope limits.
++Purpose: Name the review item and admit a clean commit with explicit scope limits.
+ 
+ | ID | Requirement | Status | Evidence |
+ |---|---|---|---|
+@@ -1052,26 +1052,27 @@ Purpose: Name the review item, derive its content revision and materialize the i
+ | R-1352 | WHEN one repository is reviewed through two spellings of its folder (the launcher's cwd and `--tree`), the review launchers and store readers shall use one repository key, `git:` plus the canonical path of its git common dir, so both spellings share one item. | implemented | `packages/nana-pack/tests/path-spelling.test.mjs::GP3: one repository reviewed through two spellings of its folder is one ledger item, under one repo key, reported under either spelling` |
+ | R-706 | — | retired | Retired 2026-10-06: scope now derives only from an explicit or default reviewed git tree; outside-git admission is… (was 371fee63) |
+ | R-833 | — | retired | Retired 2026-10-06: a revision cannot supply repository identity; admission outside the reviewed git tree is refused. (was 371fee63) |
+-| R-708 | WHEN the HEAD-seeded tree `git add -A` would record, plus any nested-repository state, differs from HEAD — review outputs excluded — the revision shall be the HEAD sha plus a content-snapshot sha256, recorded as head and snapshot in the ledger line, with snapshot null on a clean tree. | implemented | `packages/nana-pack/tests/review-ledger-state.test.mjs::clean tree → the bare HEAD sha`, `packages/nana-pack/tests/review-ledger-state.test.mjs::the full sha-256 is retained (64 hex)`, `packages/nana-pack/tests/review-ledger-state.test.mjs::dirty tree review → round 1, ledger line {revision:<sha>+snap:<64hex>, head:<sha>, snapshot:<64hex>}`, `packages/nana-pack/tests/review-ledger-state.test.mjs::commit the change → a new revision (clean sha, snapshot null), a new round` |
+-| R-709 | The snapshot shall never render a diff, so diff or colour config cannot change the revision. | implemented | `packages/nana-pack/tests/review-ledger-state.test.mjs::split: diff.noprefix / mnemonicPrefix / color.ui / quotePath / renames set → same revision`; narrowed 2026-10-19 (clean-revision lane) from "...diff or colour config, EOL normalization, clean filters and core.fileMode cannot merge two distinct states.": that clause is REVERSED by R-1370, R-1371 and R-1373 — git's own normalization now merges those states, by design; its CRLF and chmod collapse checks (and an unmarked clean-filter collapse check) are removed as pinning the reversed behaviour. |
+-| R-710 | Staging shall not change the revision. | implemented | `packages/nana-pack/tests/review-ledger-state.test.mjs::stage the same content → the same revision (index state is not work state), no new round` |
+-| R-835 | A new non-ignored untracked file shall change the revision. | implemented | `packages/nana-pack/tests/review-ledger-state.test.mjs::collapse: an untracked file is part of the state (≠ clean)` |
++| R-708 | WHEN the reviewed tree is clean, the revision shall be the plain HEAD sha with snapshot null. | implemented | `packages/nana-pack/tests/review-ledger-state.test.mjs::clean tree → the bare HEAD sha` |
++| R-709 | Retired: dirty-tree snapshots removed; reviews require a clean tree. | retired | 0213d66255c99d672267df8f9705a884bc3e6867 |
++| R-710 | Retired: staged changes refuse review instead of deriving a snapshot. | retired | 0213d66255c99d672267df8f9705a884bc3e6867 |
++| R-835 | Retired: non-ignored untracked files refuse review instead of deriving a snapshot. | retired | 0213d66255c99d672267df8f9705a884bc3e6867 |
+ | R-1370 | WHEN core.fileMode is false and the only difference from HEAD is a committed 100755 file whose working copy lacks the execute bit, the revision shall be the plain HEAD sha. | implemented | `packages/nana-pack/tests/review-ledger-state.test.mjs::lost committed exec bit retains plain HEAD` |
+ | R-1371 | WHEN core.autocrlf is true and the only difference from HEAD is a text file git checked out with CRLF endings, the revision shall be the plain HEAD sha. | implemented | `packages/nana-pack/tests/review-ledger-state.test.mjs::CRLF checkout retains plain HEAD` |
+-| R-1372 | WHEN a linked worktree differs from HEAD only by a CRLF checkout under core.autocrlf and a lost execute bit under core.fileMode=false, a LAND recorded by pi-review with its output inside the tree shall let nana-land merge that HEAD. | implemented | `packages/nana-pack/tests/land-merge.test.mjs::normalized checkout review lands its exact tip` |
+-| R-1373 | WHERE the working tree differs from HEAD, two working copies that differ only by line endings core.autocrlf normalizes or by an execute bit core.fileMode=false ignores shall have one revision. | implemented | `packages/nana-pack/tests/review-ledger-state.test.mjs::normalized dirty copies share one snapshot` |
+-| R-1374 | WHEN pi-review reviews a tree with a tracked edit, an untracked file and a new file staged with an execute bit, under core.autocrlf=true and core.fileMode=false, it shall record a verified verdict at `<HEAD>+snap:<64 hex>`. | implemented | `packages/nana-pack/tests/immutable-review.test.mjs::normalized dirty review reproduces exactly` |
+-| R-1375 | WHEN the revision of a dirty or clean tree is derived in a repository with no clean or smudge filter, the derivation shall leave the repository's git folder with the same entries, each of the same size and mode, and run none of its hooks. | implemented | `packages/nana-pack/tests/review-ledger-state.test.mjs::snapshot derivation leaves git metadata unchanged`; reworded 2026-10-19 (clean-revision build 3, round 1 review) to drop the mtime clause: the scratch add -A re-hashes files against a stat-less index, and git "freshens" (touches the mtime of) an object it would write that already exists in the real store reached through the alternates file — content, size, mode and the entry set are unchanged; only mtime moves, and no git setting turns freshening off. |
+-| R-1376 | WHEN a file git checked out with CRLF endings under core.autocrlf is removed only from the index, the revision shall be the plain HEAD sha. | implemented | `packages/nana-pack/tests/review-ledger-state.test.mjs::cached removal of normalized content retains plain HEAD` |
+-| R-1377 | WHEN a linked worktree's git common folder path holds a space, a semicolon and a non-ASCII character, deriving its revision shall give what an ordinary path gives: the plain HEAD sha when clean, the same snapshot when dirty. | implemented | `packages/nana-pack/tests/review-ledger-state.test.mjs::scratch objects resolve a linked repository with special path characters` |
++| R-1372 | WHEN a linked worktree differs from HEAD only by a CRLF checkout under core.autocrlf and a lost execute bit under core.fileMode=false, a LAND recorded by pi-review with its output outside the tree shall let nana-land merge that HEAD. | implemented | `packages/nana-pack/tests/land-merge.test.mjs::normalized checkout review lands its exact tip` |
++| R-1373 | Retired: dirty-tree snapshots removed; reviews require a clean tree. | retired | 0213d66255c99d672267df8f9705a884bc3e6867 |
++| R-1374 | Retired: pi-review refuses dirty trees instead of materializing snapshots. | retired | 0213d66255c99d672267df8f9705a884bc3e6867 |
++| R-1375 | Retired: scratch derivation removed; admission reads git status without optional locks. | retired | 0213d66255c99d672267df8f9705a884bc3e6867 |
++| R-1376 | Retired: index-only removals refuse review as uncommitted paths. | retired | 0213d66255c99d672267df8f9705a884bc3e6867 |
++| R-1377 | Retired: scratch objects and dirty-tree snapshots removed. | retired | 0213d66255c99d672267df8f9705a884bc3e6867 |
+ | R-1378 | WHEN core.autocrlf is true and core.safecrlf is true and the working tree is clean, the revision shall be the plain HEAD sha. | implemented | `packages/nana-pack/tests/review-ledger-state.test.mjs::clean checkout under core.autocrlf and core.safecrlf retains plain HEAD` |
+-| R-836 | An ignored file or a touch shall not change the revision. | implemented | `packages/nana-pack/tests/review-ledger-state.test.mjs::split: ignored files (*.log, build/) do not change the revision`, `packages/nana-pack/tests/review-ledger-state.test.mjs::split: touching a file (mtime only) does not change the revision` |
++| R-836 | An ignored file or a touch shall not change the revision. | untested | Snapshot checks removed; clean-tree status uses git's own ignore and stat rules. |
+ | R-712 | IF a git operation fails after repository discovery THEN admission shall be refused with git's own error and never read as a clean tree. | implemented | `packages/nana-pack/tests/review-ledger-state.test.mjs::corrupt index → refused, the message names git's error, no stack, no round` |
+-| R-713 | WHERE there is a HEAD, --revision shall be refused unless it resolves to HEAD's commit. | implemented | `packages/nana-pack/tests/review-ledger-launch.test.mjs::--revision naming a different commit than HEAD is refused (revision derives from HEAD)`, `packages/nana-pack/tests/review-ledger-launch.test.mjs::--revision <short> and --revision HEAD resolve to the same full sha (no new round)`, `packages/nana-pack/tests/review-ledger-state.test.mjs::explicit --revision HEAD on a dirty tree still carries the snapshot (fourth state admitted)` |
++| R-713 | WHERE there is a HEAD, --revision shall be refused unless it resolves to HEAD's commit. | implemented | `packages/nana-pack/tests/review-ledger-launch.test.mjs::--revision naming a different commit than HEAD is refused (revision derives from HEAD)`, `packages/nana-pack/tests/review-ledger-launch.test.mjs::--revision <short> and --revision HEAD resolve to the same full sha (no new round)` |
+ | R-621 | WHERE the launcher cwd differs from the reviewed tree, the launcher shall derive item identity and revision from --tree <path>. | implemented | `packages/nana-pack/tests/review-ledger-state.test.mjs::scratch launcher cwd with --tree uses the reviewed repository scope`, `packages/nana-pack/tests/review-ledger-state.test.mjs::pi-review --tree succeeds from a non-git scratch cwd` |
+ | R-624 | WHERE the reviewed tree is outside git, admission shall be refused with guidance to use --tree. | implemented | `packages/nana-pack/tests/review-ledger-state.test.mjs::outside git refuses admission unless --tree names a reviewed repository` |
+-| R-967 | WHEN pi-review admits a review, it shall derive the source revision, materialize tracked changes, deletions and untracked non-ignored files in a detached worktree, require exact revision equality before admission, run and complete there, remove the worktree on every handled exit path, and reclaim registered review worktrees at startup only when their owning pid is dead. | implemented | `packages/nana-pack/tests/immutable-review.test.mjs::dirty working state is reproduced exactly and reviewer runs in the immutable checkout`, `packages/nana-pack/tests/immutable-review.test.mjs::source commit during review does not void the admitted round`, `packages/nana-pack/tests/immutable-review.test.mjs::temporary worktree registration is removed after success`, `packages/nana-pack/tests/immutable-review.test.mjs::temporary worktree registration is removed after child failure`, `packages/nana-pack/tests/immutable-review.test.mjs::temporary worktree registration is removed after watchdog stall`, `packages/nana-pack/tests/immutable-review.test.mjs::temporary worktree registration is removed after signal interruption`, `packages/nana-pack/tests/immutable-review.test.mjs::failed worktree removal falls back, prunes and verifies registration cleanup`, `packages/nana-pack/tests/immutable-review.test.mjs::unreproducible dirty snapshot is refused before admission with no round or worktree`, `packages/nana-pack/tests/immutable-review.test.mjs::next launch reclaims a SIGKILLed dead-owner checkout but leaves live-owner worktrees alone`, `packages/nana-pack/tests/immutable-review.test.mjs::startup reclamation never removes a live pid checkout` |
+-| R-968 | WHEN a source tree contains an initialized submodule or nested repository, pi-review shall refuse before admission, consume no round, and omit ignored files from the checkout. | implemented | `packages/nana-pack/tests/immutable-review.test.mjs::dirty working state is reproduced exactly and reviewer runs in the immutable checkout`, `packages/nana-pack/tests/immutable-review.test.mjs::clean initialized submodule is refused before admission and consumes no round`, `packages/nana-pack/tests/immutable-review.test.mjs::dirty submodule is refused before admission and consumes no round`, `packages/nana-pack/tests/immutable-review.test.mjs::nested repository is refused before admission and consumes no round` |
++| R-967 | WHEN pi-review admits a review, it shall run and complete in a detached worktree at the source HEAD, remove the worktree on every handled exit path, and reclaim registered review worktrees at startup only when their owning pid is dead. | implemented | `packages/nana-pack/tests/immutable-review.test.mjs::reviewer runs in the immutable checkout at the committed revision`, `packages/nana-pack/tests/immutable-review.test.mjs::source commit during review does not void the admitted round`, `packages/nana-pack/tests/immutable-review.test.mjs::temporary worktree registration is removed after success`, `packages/nana-pack/tests/immutable-review.test.mjs::temporary worktree registration is removed after child failure`, `packages/nana-pack/tests/immutable-review.test.mjs::temporary worktree registration is removed after watchdog stall`, `packages/nana-pack/tests/immutable-review.test.mjs::temporary worktree registration is removed after signal interruption`, `packages/nana-pack/tests/immutable-review.test.mjs::failed worktree removal falls back, prunes and verifies registration cleanup`, `packages/nana-pack/tests/immutable-review.test.mjs::next launch reclaims a SIGKILLed dead-owner checkout but leaves live-owner worktrees alone`, `packages/nana-pack/tests/immutable-review.test.mjs::startup reclamation never removes a live pid checkout` |
++| R-968 | WHEN a source tree contains an initialized submodule, pi-review shall refuse before admission and consume no round. | implemented | `packages/nana-pack/tests/immutable-review.test.mjs::clean initialized submodule is refused before admission and consumes no round` |
++| R-4200 | WHEN the reviewed tree has modified tracked, staged or non-ignored untracked paths, pi-review and shared review admission shall refuse with an uncommitted paths message before any reservation and consume no round. | implemented | `packages/nana-pack/tests/review-ledger-state.test.mjs::dirty trees refuse both launchers before admission without consuming a round` |
+ 
+ ### SUB-007 · Admit rounds and enforce the budget
+ Purpose: Count revisions consistently, reserve available rounds, reclaim eligible reservations and record cap overrides.
+@@ -1081,7 +1082,7 @@ Purpose: Count revisions consistently, reserve available rounds, reclaim eligibl
+ | R-192 | The review ledger shall stay in ~/.pi/agent regardless of the agent-directory override, so a shell variable cannot reset the tally. | implemented | `packages/nana-pack/tests/agent-dir-config.test.mjs::${T} (d) ledger dir is ~/.pi/agent`, `packages/nana-pack/tests/agent-dir-config.test.mjs::unset: (d) ledger dir is ~/.pi/agent` |
+ | R-707 | A round shall be one revision. | untested | complete in review-round.mjs still numbers rounds by distinct revision; the round-cap checks were removed. |
+ | R-834 | Any number of reviews, reviewers or roles on one revision shall be one round. | untested | split from R-707, downgraded 2026-10-04 (EARS form batch A3, astra r2 gap audit §2): no record pins "any number of reviews — both records distinguish roles; neither breaks repeated reviews under the same role." No new mutation was recorded this round (bc-method-ruling.md §4: gaps are listed, not gated — downgrade now, worklist for 6b). |
+-| R-711 | Reverting to an already-reviewed state shall earn no round. | implemented | `packages/nana-pack/tests/review-ledger-state.test.mjs::revert the edit → original revision recognised, no new round` |
++| R-711 | Retired: dirty-state reversion removed; rounds remain keyed by commit. | retired | 0213d66255c99d672267df8f9705a884bc3e6867 |
+ | R-850 | Re-reviewing a counted revision shall be admitted earning nothing. | untested | split from R-711, downgraded 2026-10-04 (EARS form batch A3, astra r2 gap audit §2): no record pins "shall be admitted — unconditional tally appending breaks 'earning nothing,' not admission." No new mutation was recorded this round (bc-method-ruling.md §4: gaps are listed, not gated — downgrade now, worklist for 6b). |
+ | R-714 | An in-flight review shall hold a renewing reservation taken under an exclusive lock, so concurrent launchers remain visible to land checks. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::${item}: both concurrent reviews record without losing either revision`, `packages/nana-pack/tests/review-ledger.test.mjs::the in-flight review remains visible to the locked store reader`, `packages/nana-pack/tests/review-ledger.test.mjs::while a renewing review runs past its stale window, another admission sees it in flight` |
+ | R-715 | A reservation whose launcher pid is dead, which stopped renewing past the window, or which is future-dated shall be pruned at the next admission. | untested | downgraded 2026-10-04 (EARS form batch A3, astra r2 gap audit §2): no record pins "launcher pid is dead; stopped renewing past the window; pruned at the next admission — only future-dating is mutated, and its citation uses non-pruning project(), not admission-time pruning." No new mutation was recorded this round (bc-method-ruling.md §4: gaps are listed, not gated — downgrade now, worklist for 6b). |
+@@ -1125,7 +1126,7 @@ Purpose: Keep reviewer roles separate, suppress unrelated context mutation, appl
+ | R-728 | --retries N shall mean N re-attempts after the first, with a one-line notice only when passed explicitly. | untested | downgraded 2026-10-04 (EARS form batch A3, astra r2 gap audit §2): no record pins "N re-attempts after the first; a one-line notice when explicitly passed — the record only makes the notice appear when the flag is absent." No new mutation was recorded this round (bc-method-ruling.md §4: gaps are listed, not gated — downgrade now, worklist for 6b). |
+ | R-846 | A pi argument named --retries, appearing after the `--` separator, shall not be read as the wrapper's own --retries flag. | untested | split from R-728 2026-10-04 (EARS form batch A3, astra r1 MUST 3): R-728's own section is pi-review (§10); the only existing cite exercising this exact behaviour, `…a pi arg named --retries (after --) is not the flag`, launches pi-WORKER, a neighbouring case (R-735/R-847's territory), not pi-review. No test exercises pi-review's own after-separator --retries handling (parseWatchdogArgv is shared code, but nothing launches pi-review itself with a post-separator --retries and checks the wrapper's retry handling). |
+ | R-623 | WHEN pi-review or pi-worker receives SIGINT, SIGTERM or SIGHUP, the watchdog shall terminate and reap the child process tree, release any review reservation, and exit with 130, 143 or 129 respectively. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::watchdog signals reap children, release review reservations and preserve signal exit codes` |
+-| R-974 | The pi-review child shall receive NANA_ROLE=reviewer and the immutable checkout path in NANA_REVIEW_ROOT and its system prompt. | implemented | `packages/nana-pack/tests/immutable-review.test.mjs::dirty working state is reproduced exactly and reviewer runs in the immutable checkout` |
++| R-974 | The pi-review child shall receive NANA_ROLE=reviewer and the immutable checkout path in NANA_REVIEW_ROOT and its system prompt. | implemented | `packages/nana-pack/tests/immutable-review.test.mjs::reviewer runs in the immutable checkout at the committed revision` |
+ | R-1720 | WHEN the shared review runner starts its review command, it shall give that command NANA_ROLE=reviewer and NANA_HANDOFF=off, replacing any value of either in the caller's environment. | implemented | `packages/nana-pack/tests/review-ledger-launch.test.mjs::shared review runner starts its command with NANA_ROLE=reviewer and NANA_HANDOFF=off over a caller's worker role` |
+ | R-3765 | WHEN claude-review runs a reviewer, it shall launch directly without a review-ledger process or package bin, record a verified version-2 verdict for the revision, and preserve the reviewer status. | implemented | `packages/nana-pack/tests/review-paperwork.test.mjs::M1: Claude launches alone and records verified v2 with child status` |
+ | R-3766 | Both reviewer launchers shall omit tree movement and choose known bugs solely from the brief Feature line. | implemented | `packages/nana-pack/tests/review-paperwork.test.mjs::M2: both prompts omit movement and use only the brief feature known bugs` |
+@@ -1214,10 +1215,10 @@ Purpose: Preserve the tally and log contracts, refuse unsafe output destinations
+ | R-1841 | Every ledger file as a symlink shall be refused at once before the review runs, with the target untouched and no stack. | untested | Coverage removed; behavior stays. diet1: removed the unearned ledger-path matrix. |
+ | R-1842 | An unwritable ledger directory shall be refused before the review runs, after the lock wait for EPERM or EACCES, saying it must be writable, with no stack. | untested | Coverage removed; behavior stays. diet1: removed the unearned ledger-path matrix. |
+ | R-724 | IF --out resolves to a tracked path inside the reviewed tree THEN the review shall be refused before it runs, with the file untouched and nothing reserved. | implemented | `packages/nana-pack/tests/immutable-review.test.mjs::pi-review refuses tracked --out before checkout or admission and leaves the file untouched`, `packages/nana-pack/tests/review-ledger-state.test.mjs::a TRACKED --out is refused before the review runs (file untouched, nothing reserved)`, `packages/nana-pack/tests/review-ledger-state.test.mjs::a TRACKED file named ..notes.md is in-tree and refused (file untouched)`, `packages/nana-pack/tests/review-ledger-state.test.mjs::review-ledger check refuses a tracked --out too` |
+-| R-725 | Another in-tree non-ignored --out shall warn, still run, and be excluded from its own review's snapshot. | implemented | `packages/nana-pack/tests/review-ledger-state.test.mjs::an untracked in-tree --out warns, the review still runs, and the output stays out of its snapshot` |
++| R-725 | WHEN a non-ignored untracked --out already exists inside the reviewed tree, admission shall refuse it as an uncommitted path. | implemented | `packages/nana-pack/tests/review-ledger-state.test.mjs::an untracked in-tree --out refuses as an uncommitted path` |
+ | R-845 | An --out path outside the reviewed tree, or one that is ignored inside it, shall be silent. | implemented | `packages/nana-pack/tests/review-ledger-state.test.mjs::an ignored in-tree --out is silent`, `packages/nana-pack/tests/review-ledger-state.test.mjs::an --out outside the tree is silent` |
+ | R-1350 | WHEN `--out` names a tracked file of the reviewed tree through a second spelling of a folder on its path (another letter case, an 8.3 short name, a link, a `\\?\` prefix or another Unicode form), claude-review and pi-review shall refuse it before the review runs, leaving the file byte-identical and nothing reserved or counted. | implemented | `packages/nana-pack/tests/path-spelling.test.mjs::GP1: a tracked --out reached through a second spelling of a folder on its path is refused before the review runs (shared review runner, review-ledger check, pi-review)` |
+-| R-1351 | WHEN `--out` names an untracked, non-ignored file inside the reviewed tree through a second spelling of a folder on its path, pi-review and claude-review shall warn that it is in the tree, run the review and leave the file out of the review's snapshot and out of pi-review's review checkout, so a tree otherwise equal to HEAD records the bare HEAD sha. | implemented | `packages/nana-pack/tests/path-spelling.test.mjs::GP2: an untracked in-tree --out reached through a second spelling of a folder on its path warns, runs, and stays out of the snapshot and the review checkout` |
++| R-1351 | WHEN `--out` names an existing untracked, non-ignored file inside the reviewed tree through a second spelling of a folder on its path, pi-review and shared review admission shall refuse it as an uncommitted path without consuming a round. | implemented | `packages/nana-pack/tests/path-spelling.test.mjs::GP2: an untracked in-tree --out reached through a second spelling of a folder on its path refuses without a round` |
+ | R-730 | REVIEW_ROUND_CAP, roundFromOutPath and roundCapVerdict shall remain importable together as deprecated pure exports with their legacy behavior for external callers, while nana-pi uses neither cap export and the review store never reads file names. | implemented | `packages/nana-pack/tests/review-round.test.mjs::legacy forwarder named imports preserve pure compatibility`,  `packages/nana-pack/tests/review-round.test.mjs::roundFromOutPath (deprecated) still reads both conventions`, `packages/nana-pack/tests/review-round.test.mjs::roundFromOutPath (deprecated) null cases unchanged` |
+ | R-731 | Ledger storage shall not be bounded overall: the tally grows one line per completed verdict and is read in full at every admission. | untested | — |
+ | R-620 | WHEN stdout or stderr is a regular file whose device and inode resolve to a non-ignored path in the reviewed tree, admission shall be refused before the review runs with the offending path named. | implemented | `packages/nana-pack/tests/review-ledger-verdicts.test.mjs::tracked stdout and untracked stderr redirects into the reviewed tree are refused through both launchers` |
+diff --git a/packages/nana-pack/bin/claude-review.mjs b/packages/nana-pack/bin/claude-review.mjs
+index 7e4f51d1..f79e0a21 100755
+--- a/packages/nana-pack/bin/claude-review.mjs
++++ b/packages/nana-pack/bin/claude-review.mjs
+@@ -98,7 +98,7 @@ const knownBugs = reviewKnownBugSection(tree, null, brief.text);
+ const prompt = `${brief.text}\n\n${knownBugs.text === null ? '' : `${knownBugs.text}\n\n`}${STANDARD_HEADING}\n\n${standard.text}\n\n${renderReviewerSentence(value('--item'), tree)}\n`;
+ const ownArgs = ['--item', value('--item'), '--out', resolve(value('--out')), '--tree', tree];
+ for (const name of OPTIONAL) if (parsed.values.has(name)) ownArgs.push(name, value(name));
+-try { treeScope(tree, { requireClean: true }); } catch (error) { die(error.message); }
++try { treeScope(tree); } catch (error) { die(error.message); }
+ // Admission precedes settings reads; the reservation belongs to this launcher, not an intermediary.
+ const admission = admit(ownArgs, { launcher: 'claude-review', model: reviewer.model, attempts: 1 });
+ if (!admission.ok) die(admission.message);
+diff --git a/packages/nana-pack/bin/pi-review.mjs b/packages/nana-pack/bin/pi-review.mjs
+index db747417..7b681587 100755
+--- a/packages/nana-pack/bin/pi-review.mjs
++++ b/packages/nana-pack/bin/pi-review.mjs
+@@ -17,7 +17,7 @@ import { tmpdir } from 'node:os';
+ import { dirname, join, relative, resolve, sep } from 'node:path';
+ import { fileURLToPath } from 'node:url';
+ import { spawnSync } from 'node:child_process';
+-import { admit, complete, release, startHeartbeat, treeScope, resolveRevision, inTreeRedirect, outInTree, realOut } from './review-round.mjs';
++import { admit, complete, release, startHeartbeat, treeScope, reviewRoot, resolveRevision, inTreeRedirect, outInTree, realOut } from './review-round.mjs';
+ import { realPath, gitPathKey, fileIdentity } from '../lib/real-path.mjs';
+ import { reviewShaped } from './review-shape.mjs';
+ import { parseWatchdogArgv, runWatchdog } from './pi-watchdog.mjs';
+@@ -64,11 +64,8 @@ if (optionValue('--role') === 'land') {
+ }
+ const sourceTree = resolve(process.cwd(), optionValue('--tree', '.'));
+ const outPath = resolve(process.cwd(), w.outPath);
+-const sourceScope = treeScope(sourceTree, { exclude: [outPath] });
+-const sourceRevision = resolveRevision(optionValue('--revision'), sourceScope, sourceScope.root);
+-const sourceRoot = realPath(sourceScope.root, { mustExist: true });
++let sourceScope, sourceRevision, sourceRoot;
+ let sourceOutWarning = null;
+-const sourceRedirect = inTreeRedirect(sourceRoot);
+ let tempRoot = null, tempRootReal = null, admittedId = null, setupSignal = null;
+ let knownBugFolder = null;
+ const setupSignalHandlers = new Map(['SIGINT', 'SIGTERM', 'SIGHUP'].map((signal) => [signal, () => { setupSignal = signal; }]));
+@@ -140,8 +137,13 @@ const copySnapshot = (root, target, excludedPath = null) => {
+   }
+ };
+ try {
+-  reclaimDeadReviewWorktrees();
++  sourceRoot = reviewRoot(sourceTree);
+   sourceOutWarning = outInTree(sourceRoot, outPath);
++  const sourceRedirect = inTreeRedirect(sourceRoot);
++  if (sourceRedirect) throw new Error(`redirect the review log outside the reviewed tree (${sourceRedirect})`);
++  sourceScope = treeScope(sourceTree);
++  sourceRevision = resolveRevision(optionValue('--revision'), sourceScope, sourceScope.root);
++  reclaimDeadReviewWorktrees();
+   if (sourceOutWarning) process.stderr.write(`pi-review: WARNING: ${sourceOutWarning}\n`);
+   if (sourceRedirect) throw new Error(`redirect the review log outside the reviewed tree (${sourceRedirect})`);
+   // Reject nested repositories (including untracked non-ignored ones) before creating a reservation.
+diff --git a/packages/nana-pack/bin/review-round.mjs b/packages/nana-pack/bin/review-round.mjs
+index 6ae03b65..ab817729 100644
+--- a/packages/nana-pack/bin/review-round.mjs
++++ b/packages/nana-pack/bin/review-round.mjs
+@@ -10,8 +10,7 @@
+  *  tally, a hash-addressed kept text, audit lines (rotated past LEDGER_MAX_BYTES), a heartbeat stopper, the
+  *  projected round number, and completion results carrying the recorded verdict plus an unread-verdict note
+  * @effects disk (an O_EXCL lock around every read-decide-write, reservation files, the kept-text store, the never-rotated tally
+- *  and the rotated audit log; a scratch index and object folder under the OS temp folder while deriving the
+- *  working state, removed after each derivation), process (spawns git through spawnSync, runs a renewing
++ *  and the rotated audit log), process (spawns git through spawnSync, runs a renewing
+  *  heartbeat interval)
+  * @errors canonicalItem throws on a slug that is empty, over SLUG_MAX, holds a separator, `..` or a control
+  *  character; admit / project / complete return {ok:false, message} for a missing --item, a tree outside git, an in-tree output redirect, a retired option, a git failure, a tracked --out, a malformed tally line, a non-regular ledger or lock path, or
+@@ -26,15 +25,11 @@
+ //  - ITEM = {repo, slug}. The slug is canonicalized (canonicalItem); repo = realpath of the git
+ //    COMMON dir of --tree (default: launcher cwd), so every worktree of one repository shares an item.
+ //    A non-git reviewed tree is refused; legacy path: ledger records remain readable.
+-//  - A ROUND is a distinct REVISION reviewed for the item. Revision = the reviewed tree's git HEAD
+-//    (full sha) when the working tree's CONTENT equals HEAD's; otherwise
+-//    "<sha>+snap:<full sha256 of the working-state snapshot>" (T2b fix r3, sol r2 #11 — see
+-//    workingSnapshot: raw file content + mode + path of every tracked and non-ignored untracked
+-//    file, independent of the index and of diff rendering). --revision is only the fallback when
+-//    HEAD cannot be resolved (and inside git it must name that commit). Any number of reviews —
+-//    any roles — on one revision are ONE round. --role is audit metadata only.
+-//  - --out on a TRACKED path of the reviewed tree is refused; elsewhere in the tree (not ignored) it
+-//    warns (sol r3 ruling; see outInTree).
++//  - A ROUND is a distinct HEAD commit reviewed for the item. Admission requires a clean tree.
++//    Any number of reviews — any roles — on one revision are ONE round. --role is audit metadata only.
++//    Legacy +snap records remain readable, but new admissions never derive snapshots.
++//  - --out on a TRACKED path is refused; a non-ignored in-tree path warns that an existing output
++//    refuses admission and a newly written output makes the tree dirty (see outInTree).
+ //  - every git failure REFUSES admission with the git error (sol r2 #10) — never "clean".
+ //  - a completed verdict earns the round; a stall / failure returns the reservation. Exception:
+ //    a completion whose tree changed mid-review consumes the round as unverified (below).
+@@ -49,15 +44,15 @@
+ // (see README "Trust model").
+ 
+ import {
+-  openSync, closeSync, writeSync, writeFileSync, readFileSync, fstatSync, fchmodSync, lstatSync, mkdirSync, mkdtempSync,
+-  readdirSync, unlinkSync, renameSync, rmSync, realpathSync, readlinkSync, existsSync, futimesSync, constants as C,
++  openSync, closeSync, writeSync, writeFileSync, readFileSync, fstatSync, fchmodSync, lstatSync, mkdirSync,
++  readdirSync, unlinkSync, renameSync, readlinkSync, existsSync, futimesSync, constants as C,
+ } from 'node:fs';
+-import { homedir, tmpdir } from 'node:os';
++import { homedir } from 'node:os';
+ import { join, resolve, basename, dirname, relative, isAbsolute, sep } from 'node:path';
+ import { spawnSync } from 'node:child_process';
+ import { randomBytes, createHash } from 'node:crypto';
+ import { UNREAD_VERDICT_CONDITIONS, VERDICT_LOOKALIKE_FOLD, FIRST_LINE_LABEL_WORDS, FIRST_LINE_LABEL_STEMS } from '../lib/verdict-config.mjs';
+-import { realPath, gitPathKey, fileIdentity } from '../lib/real-path.mjs';
++import { realPath, fileIdentity } from '../lib/real-path.mjs';
+ import { renameWithRetry, RENAME_RETRY_CODES } from '../lib/rename-retry.mjs';
+ 
+ export const LEDGER_MAX_BYTES = 1024 * 1024; // audit log rotation threshold (the tally never rotates)
+@@ -70,9 +65,6 @@ export const REVIEW_TEXT_EXTENSION = '.md';
+ export const REVIEW_TEXT_HASH = 'sha256';
+ export const REVIEW_TEXT_HASH_HEX_CHARS = 64;
+ // chosen, measured 2026-10-22: no size cap; observed p95 8.5 KB and maximum 17.8 KB.
+-// chosen: names the throwaway scratch index+object folder workingState borrows the repo's objects into
+-// (W7c amend, 2026-10-18), so a leftover from a crashed derivation is recognizable in the OS temp dir.
+-export const SNAPSHOT_SCRATCH_PREFIX = 'nana-snapshot-';
+ const LOCK_WAIT_MS = 15_000;
+ const LOCK_ORPHAN_MS = 5_000; // a lock file with no readable pid, older than this, is a crashed create
+ // A reservation is stale when its owner stops renewing it for this long (heartbeat every 1/5 of it).
+@@ -140,12 +132,10 @@ export function optValue(args, name) {
+ }
+ 
+ /** Run git; THROWS with git's own error on any failure (sol r2 #10: never read a failure as "clean").
+- *  Pinned config so nothing a user sets changes what is enumerated. `env` (W7c amend, 2026-10-18)
+- *  overlays process.env — workingState's scratch derivation points GIT_INDEX_FILE and
+- *  GIT_OBJECT_DIRECTORY at a throwaway folder so the real index and object store are never written. */
+-function gitOut(cwd, args, { okStatus = [0], env } = {}) {
++ *  Pinned config disables optional status accelerators. */
++function gitOut(cwd, args, { okStatus = [0] } = {}) {
+   const r = spawnSync('git', ['-c', 'core.fsmonitor=false', '-c', 'core.untrackedCache=false', ...args],
+-    { cwd, encoding: 'utf8', maxBuffer: 1 << 30, env: env ? { ...process.env, ...env } : process.env });
++    { cwd, encoding: 'utf8', maxBuffer: 1 << 30, env: process.env });
+   if (r.error) throw new Error(`git ${args[0]} could not run in ${cwd}: ${r.error.message} — admission refused`);
+   if (!okStatus.includes(r.status)) {
+     throw new Error(`git ${args.join(' ')} failed in ${cwd} (exit ${r.status ?? r.signal}): ` +
+@@ -174,8 +164,8 @@ export function repoKeyOf(tree) {
+ 
+ /** Repository identity + the reviewed tree's revision parts. repo = repoKeyOf(tree) (shared by all
+  *  worktrees of one repository). Non-Git admission throws; legacy `path:` keys are readable only in
+- *  existing tallies. `exclude` = absolute paths left out of the snapshot. */
+-export function treeScope(cwd = process.cwd(), { exclude = [], requireClean = false } = {}) {
++ *  existing tallies. Every scope requires a clean tree. */
++export function reviewRoot(cwd = process.cwd()) {
+   const tree = resolve(cwd);
+   const r = gitOut(tree, ['rev-parse', '--show-toplevel'], { okStatus: [0, 128] });
+   if (r.status !== 0) {
+@@ -183,9 +173,13 @@ export function treeScope(cwd = process.cwd(), { exclude = [], requireClean = fa
+     throw new Error(`git rev-parse failed in ${tree}: ${r.stderr.trim().split('\n')[0]} — admission refused`);
+   }
+   const top = r.stdout.trim();
+-  const root = realPath(top, { mustExist: true });
+-  const { head, snapshot } = workingState(root, exclude, { requireClean });
+-  return { repo: repoKeyOf(tree), root, head, snapshot };
++  return realPath(top, { mustExist: true });
++}
++
++export function treeScope(cwd = process.cwd()) {
++  const root = reviewRoot(cwd);
++  const { head, snapshot } = workingState(root);
++  return { repo: repoKeyOf(root), root, head, snapshot };
+ }
+ 
+ function headOf(root) {
+@@ -196,119 +190,19 @@ function headOf(root) {
+ }
+ 
+ const nulList = (t) => t.split('\0').filter(Boolean);
+-const byteOrder = (a, b) => Buffer.compare(Buffer.from(a), Buffer.from(b));
+-const sha256 = (...parts) => { const h = createHash('sha256'); for (const x of parts) h.update(x); return h.digest('hex'); };
+-
+-/** Write `objectsDir` as the scratch object folder's one alternate (W7c amend, 2026-10-18): the derivation
+- *  borrows the repo's objects by FILE, never by the delimiter-joined GIT_ALTERNATE_OBJECT_DIRECTORIES env
+- *  var, which breaks on a path holding the platform delimiter (plan-attack.md). One absolute path per line;
+- *  forward slashes on Windows (git's own alternates parser wants them); a path holding a newline cannot be
+- *  the sole line separator, so it refuses rather than risk a misread. */
+-function writeAlternates(file, objectsDir) {
+-  if (objectsDir.includes('\n')) {
+-    throw new Error(`the repository's object directory ${JSON.stringify(objectsDir)} holds a newline — the scratch alternates file cannot encode it; admission refused`);
+-  }
+-  writeFileSync(file, `${process.platform === 'win32' ? objectsDir.split('\\').join('/') : objectsDir}\n`);
+-}
+-
+ // chosen: bound a launch refusal without hiding the instruction beneath a long path list.
+ export const CLEAN_REVIEW_PATH_CAP = 10;
+ 
+-/** {head, snapshot}: snapshot = null when the working tree equals HEAD's tree and no nested repository is
+- *  dirty or new, else the FULL sha256 of "tree <id>\0" plus every nested record below, sorted in byte order.
+- *  The tree is what `git add -A` would record over HEAD (W7c amend, 2026-10-18 — plan-design.md, amended by
+- *  plan-attack.md): git applies its own core.fileMode, core.autocrlf, core.symlinks, .gitattributes, clean
+- *  filters and ignores, so a checkout git itself calls clean reads clean here too.
+- *  Built with:
+- *    - a THROWAWAY index seeded by `read-tree HEAD` (never a copy of the real index, R-710/R-1374 stay live);
+- *    - a THROWAWAY object folder that borrows the repo's objects through its `info/alternates` file (never
+- *      the real index or object store is written);
+- *    - the REAL index read first (the untracked-directory listing below), so a corrupt index still refuses
+- *      admission (R-712 stays live) before any scratch folder is created;
+- *    - `--out` paths (named by `exclude`) restored to HEAD after the add: `git add -A` can itself
+- *      re-case an ancestor directory to match an index entry already seeded from HEAD (a case-diverged
+- *      folder, MUST 1 of brief 2), so the excluded path's own file identity (dev+ino, win-review-paths'
+- *      case-diverged-folder fallback) finds the add's own git-listed spelling to reset, never a string compare;
+- *    - an untracked, non-ignored DIRECTORY (a new, uninitialized nested repository) excluded from the add —
+- *      an unborn one makes `git add -A` exit 128 — and folded in instead by a recursive call, always
+- *      recorded as "new <head|unborn>[+snap:x]\t<path>" (a change, like R-835);
+- *    - an initialized submodule (160000 in the post-add scratch index) folded in by the same recursion,
+- *      recorded as "sub <head>+snap:<x>\t<path>" only when dirty — a clean one needs no record, since its
+- *      gitlink already lands on its HEAD commit, same as the superproject's own tree.
+- *  "Equals HEAD" compares the scratch tree's id against `git rev-parse <head>^{tree}`. */
+-export function workingState(root, exclude = [], { requireClean = false } = {}) {
+-  if (requireClean) {
+-    const entries = nulList(gitOut(root, ['status', '--porcelain=v1', '-z', '--untracked-files=all']).stdout);
+-    const paths = [];
+-    for (let i = 0; i < entries.length; i++) {
+-      paths.push(entries[i].slice(3));
+-      if (/[RC]/.test(entries[i].slice(0, 2))) i++; // -z rename/copy source follows the destination.
+-    }
+-    if (paths.length) throw new Error(`uncommitted paths: ${paths.slice(0, CLEAN_REVIEW_PATH_CAP).map(p => JSON.stringify(p)).join(', ')}; commit or remove them, then review`);
+-  }
+-  const head = headOf(root);
+-  if (!head) return { head: null, snapshot: null };
+-  // Reads the REAL index (git needs it to know what is "other"), so a corrupt index still refuses here,
+-  // before any scratch folder exists (R-712).
+-  const nested = nulList(gitOut(root, ['ls-files', '-z', '--others', '--exclude-standard']).stdout)
+-    .filter((p) => p.endsWith('/')).map((p) => p.slice(0, -1));
+-  const skip = new Set(exclude.map((x) => relUnder(root, realOut(x))).filter(Boolean).map(gitPathKey));
+-  // MUST 1 (brief 3): git's untracked listing carries the disk case here, so the path-key skip
+-  // above handles the nested-directory exclusion's case-diverged folder (never added, so never re-cased).
+-  const skipIds = exclude.map((x) => {
+-    const real = realOut(x), rel = relUnder(root, real);
+-    return rel ? { base: basename(rel), id: fileIdentity(real) } : null;
+-  }).filter((s) => s?.id);
+-  const scratch = mkdtempSync(join(tmpdir(), SNAPSHOT_SCRATCH_PREFIX));
+-  try {
+-    const scratchObjects = join(scratch, 'objects');
+-    mkdirSync(join(scratchObjects, 'info'), { recursive: true });
+-    const objectsDir = resolve(root, gitOut(root, ['rev-parse', '--git-path', 'objects']).stdout.trim());
+-    writeAlternates(join(scratchObjects, 'info', 'alternates'), objectsDir);
+-    const emptyHooks = join(scratch, 'hooks');
+-    mkdirSync(emptyHooks);
+-    const env = { GIT_INDEX_FILE: join(scratch, 'index'), GIT_OBJECT_DIRECTORY: scratchObjects };
+-    // R-1378 / F2 / F3 (build 2, 2026-10-19): pinned on every scratch command so a stat-less scratch
+-    // index never trips core.safecrlf against a clean, git-normalized checkout; a split-index repo
+-    // never leaves a sharedindex.* file in the REAL .git; and the repository's own hooks (notably
+-    // post-index-change, which fires on every index write) never run.
+-    const SCRATCH_CONFIG = ['-c', 'core.safecrlf=false', '-c', 'core.splitIndex=false', '-c', `core.hooksPath=${emptyHooks}`];
+-    const scratchGit = (args) => gitOut(root, [...SCRATCH_CONFIG, ...args], { env });
+-    scratchGit(['read-tree', head]);
+-    scratchGit(['add', '-A', '--', ':/', ...nested.map((p) => `:(top,literal,exclude)${p}`)]);
+-    if (skipIds.length) {
+-      // A literal pathspec is case-SENSITIVE even under core.ignorecase (probed), so a re-cased ancestor
+-      // directory needs the file's own identity, not its spelling, to find what the add actually staged.
+-      const bases = new Set(skipIds.map((s) => s.base));
+-      const candidates = nulList(scratchGit(['ls-files', '-z']).stdout).filter((p) => bases.has(basename(p)));
+-      const toReset = candidates.filter((p) => {
+-        const id = fileIdentity(join(root, p));
+-        return id && skipIds.some((s) => s.id.dev === id.dev && s.id.ino === id.ino);
+-      });
+-      if (toReset.length) scratchGit(['reset', '-q', head, '--', ...toReset.map((p) => `:(top,literal)${p}`)]);
+-    }
+-    const tree = scratchGit(['write-tree']).stdout.trim();
+-    const recs = [];
+-    for (const rec of nulList(scratchGit(['ls-files', '-z', '--stage']).stdout)) {
+-      const m = /^160000 [0-9a-f]+ \d\t([\s\S]+)$/.exec(rec);
+-      if (!m) continue;
+-      const p = m[1];
+-      if (!existsSync(join(root, p, '.git'))) continue; // uninitialized: its gitlink already matches HEAD
+-      const sub = workingState(realpathSync(join(root, p)));
+-      if (sub.snapshot) recs.push(`sub ${sub.head}+snap:${sub.snapshot}\t${p}\0`);
+-    }
+-    for (const p of nested) {
+-      if (skip.has(gitPathKey(p))) continue;
+-      const sub = workingState(realpathSync(join(root, p)));
+-      recs.push(`new ${sub.head ?? 'unborn'}${sub.snapshot ? `+snap:${sub.snapshot}` : ''}\t${p}\0`);
+-    }
+-    recs.sort(byteOrder);
+-    const headTree = gitOut(root, ['rev-parse', `${head}^{tree}`]).stdout.trim();
+-    const clean = !recs.length && tree === headTree;
+-    return { head, snapshot: clean ? null : sha256(`tree ${tree}\0`, ...recs) };
+-  } finally {
+-    rmSync(scratch, { recursive: true, force: true });
++/** A clean tree's HEAD, with no snapshot. Status reads the real index but never refreshes it. */
++export function workingState(root) {
++  const entries = nulList(gitOut(root, ['--no-optional-locks', 'status', '--porcelain=v1', '-z', '--untracked-files=all']).stdout);
++  const paths = [];
++  for (let i = 0; i < entries.length; i++) {
++    paths.push(entries[i].slice(3));
++    if (/[RC]/.test(entries[i].slice(0, 2))) i++; // -z rename/copy source follows the destination.
+   }
++  if (paths.length) throw new Error(`uncommitted paths: ${paths.slice(0, CLEAN_REVIEW_PATH_CAP).map(p => JSON.stringify(p)).join(', ')}; commit or remove them, then review. Keep non-ignored --out files outside the reviewed tree`);
++  return { head: headOf(root), snapshot: null };
+ }
+ /** `abs` relative to `root` as a git path ("a/b"), or null when it is `root` itself or outside it.
+  *  Outside = the FIRST path SEGMENT is ".." (T2b r5: a string prefix test misread "..notes.md"). */
+@@ -634,15 +528,16 @@ function parseReview(args, cwd) {
+   if (rawItem === undefined) return { missing: true };
+   const item = canonicalItem(rawItem);
+   const outAbs = out ? resolve(cwd, out) : null;
+-  const exclude = out ? [realOut(outAbs)] : []; // the review's own output (where the write LANDS) is not the reviewed work
+-  const revision = deriveRevision(revArg, tree, exclude);
+-  const warning = out ? outInTree(revision.root, outAbs) : null; // throws on a tracked --out, symlinked or not
+-  const redirect = inTreeRedirect(revision.root);
++  // Protect tracked output and redirects even when the source is already dirty.
++  const root = reviewRoot(tree);
++  const warning = out ? outInTree(root, outAbs) : null;
++  const redirect = inTreeRedirect(root);
+   if (redirect) throw new Error(`redirect the review log outside the reviewed tree (${redirect})`);
+-  return { key: { repo: revision.repo, item }, revision: revision.id, role, out, cwd: tree, revArg, exclude, warning };
++  const revision = deriveRevision(revArg, tree);
++  return { key: { repo: revision.repo, item }, revision: revision.id, role, out, cwd: tree, revArg, warning };
+ }
+-function deriveRevision(revArg, tree, exclude) {
+-  const scope = treeScope(tree, { exclude });
++function deriveRevision(revArg, tree) {
++  const scope = treeScope(tree);
+   return { repo: scope.repo, root: scope.root, id: resolveRevision(revArg, scope, scope.root) };
+ }
+ 
+@@ -667,12 +562,7 @@ export function inTreeRedirect(root, fds = [1, 2]) {
+   return null;
+ }
+ 
+-/** --out inside the reviewed tree (sol r3 ruling). The output is excluded from the snapshot, so:
+- *   - a TRACKED path (in HEAD or the index) is REFUSED (throws): excluding it would mask the review
+- *     overwriting a tracked file — a silent data-loss/mutation the revision could never show;
+- *   - an ignored path returns null (the snapshot never reads it — the recommended in-tree place);
+- *   - any other in-tree path returns a warning (a leftover output there changes the NEXT revision
+- *     and so can spend a distinct-revision slot); outside the tree, or outside git → null. */
++/** Tracked --out paths refuse; ignored/outside paths are silent; other in-tree paths warn. */
+ /** Whether `relGit` is tracked in the index or HEAD (MUST 1, brief 2): a literal pathspec compare
+  *  first (cheap, covers the ordinary case); when it misses and the target exists on disk, a
+  *  case-only folder rename can leave git's own index/HEAD spelling different from the disk
+@@ -702,11 +592,11 @@ export function outInTree(root, outAbs) {
+   const head = headOf(root);
+   if (trackedByPath(root, relGit, head) || trackedByIdentity(root, real, head)) {
+     throw new Error(`--out ${outAbs}${real === outAbs ? '' : ` (→ ${real})`} is a TRACKED file in the reviewed tree (${root}): the review would overwrite it, and ` +
+-      'excluding it from the snapshot would hide that. Write the output outside the tree (or to an ignored path)');
++      'the output must not modify reviewed files. Write the output outside the tree (or to an ignored path)');
+   }
+   if (gitOut(root, ['check-ignore', '-q', '--', relGit], { okStatus: [0, 1] }).status === 0) return null;
+-  return `--out ${real} is inside the reviewed tree (${root}) and not ignored: it is excluded from this review's ` +
+-    'snapshot, but a leftover output there changes the next revision. Prefer a path outside the tree or an ignored one';
++  return `--out ${real} is inside the reviewed tree (${root}) and not ignored: an existing output refuses admission as uncommitted paths; ` +
++    'a new output makes the tree dirty. Write outside the tree or to an ignored path';
+ }
+ /** The ledger record's view of a revision: both parts, so an audit sees which state was reviewed. */
+ export function revisionParts(revision) {
+@@ -742,7 +632,7 @@ export function admit(args, { launcher, pid = process.pid, home = homedir(), cwd
+       const d = decide(p, q.key, q.revision, true);
+       ensureDir(p.resDir);
+       const id = `${Date.now()}-${pid}-${randomBytes(6).toString('hex')}`;
+-      const res = { id, pid, ...q.key, revision: q.revision, role: q.role, out: q.out, launcher, cwd: q.cwd, revArg: q.revArg, exclude: q.exclude, provider: provider ?? null, model: model ?? null, attempts, startedAt: new Date().toISOString() };
++      const res = { id, pid, ...q.key, revision: q.revision, role: q.role, out: q.out, launcher, cwd: q.cwd, revArg: q.revArg, provider: provider ?? null, model: model ?? null, attempts, startedAt: new Date().toISOString() };
+       const fd = openSync(join(p.resDir, `${id}.json`), C.O_WRONLY | C.O_CREAT | C.O_EXCL | C.O_NOFOLLOW, 0o600);
+       try { writeSync(fd, JSON.stringify(res)); } finally { closeSync(fd); }
+       const note = `${d.where}; admitted as round ${d.round}` +
+@@ -796,7 +686,7 @@ export function complete(r, out, { home = homedir(), attempts = r?.attempts ?? 1
+       // The final derivation happens HERE, under the lock, immediately before recording (sol r3
+       // TOCTOU): deriving before the lock let an edit made while waiting on it receive a valid verdict.
+       let now = null, why = '';
+-      try { now = deriveRevision(r.revArg, r.cwd, r.exclude ?? []).id; } catch (e) { why = e.message; }
++      try { now = deriveRevision(r.revArg, r.cwd).id; } catch (e) { why = e.message; }
+       const stable = now === held.revision;
+       // audit rotation first (only the verbose log rotates), so a refusal there writes nothing
+       rotateAudit(p);
+diff --git a/packages/nana-pack/tests/immutable-review.test.mjs b/packages/nana-pack/tests/immutable-review.test.mjs
+index 1f26d77d..607eecb6 100644
+--- a/packages/nana-pack/tests/immutable-review.test.mjs
++++ b/packages/nana-pack/tests/immutable-review.test.mjs
+@@ -1,7 +1,7 @@
+ /**
+  * @module packages/nana-pack/tests/immutable-review.test.mjs
+- * @purpose Pin immutable pi-review snapshots, admission, child identity, movement prompt files and cleanup.
+- * @inputs pi-review.mjs, review-round.mjs, movement config, shared ledger fixtures and a fake pi executable.
++ * @purpose Pin immutable pi-review checkouts, admission, child identity and cleanup.
++ * @inputs pi-review.mjs, review-round.mjs, shared ledger fixtures and a fake pi executable.
+  * @outputs PASS/FAIL checks and a failing process status when a check is false.
+  * @effects disk (temporary repositories, worktrees and copies of appended prompt files), process (fake review launch).
+  * @errors failed assertions exit nonzero; unexpected process errors fail the test.
+@@ -105,21 +105,16 @@ fs.mkdirSync(repo);
+ git(repo, "init", "-q", "-b", "main");
+ fs.writeFileSync(path.join(repo, ".gitignore"), "ignored.txt\n");
+ fs.writeFileSync(path.join(repo, "tracked.txt"), "base\n");
+-fs.writeFileSync(path.join(repo, "deleted.txt"), "delete me\n");
+-fs.writeFileSync(path.join(repo, "staged-deleted.txt"), "delete from index\n");
+-git(repo, "add", ".gitignore", "tracked.txt", "deleted.txt", "staged-deleted.txt");
+-git(repo, "commit", "-qm", "base");
+-const initialHead = git(repo, "rev-parse", "HEAD");
+-fs.writeFileSync(path.join(repo, "tracked.txt"), "dirty tracked content\n");
+-fs.rmSync(path.join(repo, "deleted.txt"));
+-fs.rmSync(path.join(repo, "staged-deleted.txt"));
+-git(repo, "add", "-u", "staged-deleted.txt");
++
+ // NTFS refuses a control character (a bare newline included) in a file name; win32 substitutes
+ // U+2028 (LINE SEPARATOR), which is legal there and still outside the plain-ASCII names every
+ // other fixture here uses. The exact-newline claim stays POSIX-only.
+ const hostileName = process.platform === "win32" ? "name\u2028with-newline.txt" : "name\nwith-newline.txt";
+ fs.writeFileSync(path.join(repo, hostileName), "newline filename\n");
+ fs.symlinkSync("tracked.txt", path.join(repo, "link.txt"));
++git(repo, "add", "-A");
++git(repo, "commit", "-qm", "committed review state");
++const initialHead = git(repo, "rev-parse", "HEAD");
+ fs.writeFileSync(path.join(repo, "ignored.txt"), "do not copy\n");
+ const revision = reviewRound.resolveRevision(undefined, reviewRound.treeScope(repo), repo);
+ const out = path.join(root, "review.md");
+@@ -133,18 +128,9 @@ const trackedOut = spawnSync(process.execPath, [piReview, "--item", "tracked-out
+ const trackedOutTrees = git(repo, "worktree", "list", "--porcelain");
+ // req: R-724
+ check("pi-review refuses tracked --out before checkout or admission and leaves the file untouched", trackedOut.status === 1 && /TRACKED file/.test(trackedOut.stderr) &&
+-  fs.readFileSync(path.join(repo, "tracked.txt"), "utf8") === "dirty tracked content\n" && !fs.existsSync(path.join(root, "tracked-out-observe")) &&
++  fs.readFileSync(path.join(repo, "tracked.txt"), "utf8") === "base\n" && !fs.existsSync(path.join(root, "tracked-out-observe")) &&
+   !trackedOutTrees.split(/\r?\n/).some((line) => line.startsWith("worktree ") && line.includes("nana-review-")) &&
+   reviewRound.readRounds(home, { item: "tracked-out" }).length === 0, JSON.stringify({ status: trackedOut.status, stderr: trackedOut.stderr, output: fs.readFileSync(path.join(repo, "tracked.txt"), "utf8"), observe: fs.existsSync(path.join(root, "tracked-out-observe")), trackedOutTrees, compared: pathForms(path.join(repo, "tracked.txt")) }));
+-const preexistingOut = path.join(repo, "existing-output.md");
+-fs.writeFileSync(preexistingOut, "old untracked output\n");
+-const existingOutRun = spawnSync(process.execPath, [piReview, "--item", "existing-output", "--out", preexistingOut, "--retries", "0", "--", "-p", "review"], {
+-  cwd: repo, env: env({ OBSERVE: path.join(root, "existing-output-observe") }), encoding: "utf8", timeout: 30000,
+-});
+-// req: R-967
+-check("pre-existing untracked in-tree output warns and review proceeds", existingOutRun.status === 0 && /WARNING/.test(existingOutRun.stderr) && fs.readFileSync(preexistingOut, "utf8").includes("VERDICT: LAND") &&
+-  reviewRound.readRounds(home, { item: "existing-output" }).length === 1, `${existingOutRun.stderr} compared: ${pathForms(path.join(repo, "tracked.txt"))}`);
+-fs.rmSync(preexistingOut);
+ const args = [piReview, "--item", "immutable", "--role", "sol", "--revision", "main", "--out", out, "--poll", "0.1", "--stall-secs", "3", "--retries", "0", "--", "-p", "review", "--provider", "openai-codex", "-m", "gpt-5.6-sol"];
+ const observePid = path.join(root, "observe-pid");
+ const child = spawn(process.execPath, args, { cwd: repo, env: env({ OBSERVE: observe, OBSERVE_PID: observePid, WAIT_FOR: release }) });
+@@ -162,14 +148,13 @@ const checkout = observed[0];
+ const checkoutCanon = checkout ? canonPath(checkout) : "";
+ const snapshotCorrect = launched && fs.existsSync(observePid) && /^\d+\n?$/.test(fs.readFileSync(observePid, "utf8")) && fs.realpathSync(checkout) === fs.realpathSync(observed[1]) && observed[2] === "reviewer" &&
+   observed[3].includes(`Your cwd is an immutable checkout of revision ${revision} at ${observed[1]}; read files there, not in other worktrees`) &&
+-  fs.readFileSync(path.join(checkout, "tracked.txt"), "utf8") === "dirty tracked content\n" &&
+-  !fs.existsSync(path.join(checkout, "deleted.txt")) &&
+-  !fs.existsSync(path.join(checkout, "staged-deleted.txt")) &&
++  fs.readFileSync(path.join(checkout, "tracked.txt"), "utf8") === "base\n" &&
+   fs.readFileSync(path.join(checkout, hostileName), "utf8") === "newline filename\n" &&
+   fs.readlinkSync(path.join(checkout, "link.txt")) === "tracked.txt" &&
+   !fs.existsSync(path.join(checkout, "ignored.txt"));
+ // A commit to the source after admission must not change completion's checkout revision.
+ if (launched) {
++  fs.writeFileSync(path.join(repo, "tracked.txt"), "source changed during review\n");
+   git(repo, "add", "-A");
+   git(repo, "commit", "-qm", "source changed during review");
+ }
+@@ -178,9 +163,8 @@ const result = await childClosed;
+ const row = reviewRound.readRounds(home, { item: "immutable" })[0];
+ const worktreesAfterSuccess = git(repo, "worktree", "list", "--porcelain"

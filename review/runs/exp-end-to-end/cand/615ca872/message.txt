@@ -1,0 +1,49 @@
+615ca872de96747af0e7b1edeee22d66792d5f4b
+Mon Oct 5 02:22:03 2026 -0400
+astra r1 BLOCK fixes: R-760 unreadable-lock classification, shared spawn path, aggregate-bound residual, machine-steps order
+
+R-760 (MUST): lockProblem() classified an UNREADABLE lock folder as "lock path
+obstructed" regardless of age, so the remedy said "move it aside" even for a
+genuinely held, empty proper-lockfile lock (astra: mode 333 under a
+restrictive umask, readdirSync throws EACCES). Staleness is now checked
+before the readdir verdict: a fresh or future-dated unreadable folder reads
+"store locked" like a readable one; a stale unreadable folder still reads
+obstructed (emptiness cannot be proven without reading it). New T17 cases
+(two held unreadable, one stale-unreadable-stays-obstructed, one reproducing
+astra's exact acquired-lock probe with pi's own proper-lockfile under the
+same umask) plus a mutation restoring the old classification, red on 18
+checks, reverted. R-760 rewritten to cover "empty or cannot be read"; pack
+README lock paragraph updated to match.
+
+R-944 (SHOULD): spawnChild is shared with the general POST /api/spawn, not
+only an app listener's POST /api/session, where an app manifest's trust
+always disables the project-path refusal — so the existing app-listener
+tests could not have caught a regression in the builtin: exemption under a
+REAL refusal. Added that case (approve:false, builtin:mcp accepted; a real
+project-path extension and a builtin:../x near-miss both still refused) to
+apps/desk/test/spawn-and-persist.test.mjs; reproduced astra's mutation
+(calling refuseProject on the builtin branch) staying green on the old 75
+app-listener checks and confirmed it turns the new general-spawn test red.
+R-944 widened from "an app session's" to "a session's" resources. One
+sentence added to apps/desk/README.md Contract notes.
+
+nana-stage residual (SHOULD): "no residual" after retiring the adapter
+overflow test was wrong — per-block caps hold but block count and aggregate
+structured bytes are unbounded (astra: 200 valid cards, one 12,049,148-byte
+patch, no error). Replaced the claim with the true limitation in
+packages/nana-stage/README.md, the design doc, and the blocks.mjs comment.
+No cap added, as instructed.
+
+Machine steps (MUST): the worker-report's deployment order was wrong — the
+running desk loads every manifest once and keeps the pre-lane spawnChild
+code, so respawning just the edge child does neither; writeManifestSession
+can also write the old manifest back. Corrected order: merge both branches,
+update the live edge-screener checkout, replace edge.json, restart the desk
+server at once (no session spawned in between), verify the new manifest and
+a live smoke prompt, only then remove the adapter vendor tree.
+
+astra-r1.md and astra-r1.log are left untracked (the seat commits them).
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_017csAddct6odxmmjefavpCV
+

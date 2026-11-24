@@ -1,0 +1,17 @@
+35dfff59f352c1814a4cea94ab9609b6fd363c08
+Tue Oct 20 07:17:50 2026 -0400
+gate-rm-bare-repo: close the bare-repository exemption gap (R-2240 to R-2243)
+
+The plain in-directory rm exemption treated a bare repository the same as any
+other folder, so `rm -rf objects refs` inside one, or `rm -rf vault` over one,
+ran unasked. gate-rm-inside.ts now walks up from the cwd and down each target's
+parts looking for git's bare-repository shape (a HEAD file plus objects and
+refs folders), stopping the walk at the first .git entry so a worktree git
+added inside a bare repository keeps the exemption. Four new checks in
+gate-rm-inside.test.mjs build real git fixtures (git on PATH) and pin the four
+rows; sixteen wrong-code variants were each run and caught by their named row
+before this fix, then reverted.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_017csAddct6odxmmjefavpCV
+

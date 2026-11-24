@@ -1,0 +1,30 @@
+e155b14ad8d8ee764067930ac532b477b39bf587
+Mon Nov 9 01:56:58 2026 -0500
+fix(child-context): assert runtime checkout paths without canonicalizing them
+
+Clarify R-3729: childCwd is canonical identity, while context sources retain
+pi's runtime spelling. Keep cd17030e's runtime-cwd measurement unchanged.
+R-3919 also covers alternate checkout spellings.
+
+First added actual/expected detail to R-3729, then reproduced its failure
+with an OS-temp symlink and a preload preserving the requested cwd spelling.
+Native macOS resolves cwd links, so the preload explicitly emulates Windows
+preserving its supplied spelling; it does not emulate realpath or the loader.
+The old assertion expected review-temp/AGENTS.md while the log recorded
+review-alias/AGENTS.md, with identical character counts.
+
+Existing R-3729 and M5 now share linkedReviewTempEnv from fake-pi.mjs.
+M5 records the fake child's cwd and retains exact delivered-section counts.
+Both import the public realPath helper, including its missing-tail handling.
+No production function signatures, return values or callers changed.
+
+Wrong-code proof: measuring tempRootReal instead of tempRoot fails R-3729
+on source paths and M5 on objective chars (1785 versus 1790). Measuring
+sourceRoot also fails both. Restoring tempRoot passes both full test files.
+
+Validation: context-anatomy 23 pass; child-context 6 pass; requirements trace,
+map and README checks exit 0. land,module changed-from main: 189 files,
+188 pass, 1 fail; 4503 checks pass, 1 fail, 14 skip. The sole failure is the
+brief's excluded test-packs-ci M8 main-deletion-restored bug. CI covers the
+full suite. No raw logs, known-bug edits, new IDs or new tests committed.
+

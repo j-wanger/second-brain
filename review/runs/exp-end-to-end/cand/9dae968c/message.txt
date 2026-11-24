@@ -1,0 +1,15 @@
+9dae968c5b38256e9e12170268424880d9834d53
+Mon Oct 19 20:48:47 2026 -0400
+review-records-pin: Windows unwritable-ledger fixture denies the current user's own SID, not Everyone (build 2)
+
+CI on d023b052 showed the Windows leg's icacls deny on *S-1-1-0 (Everyone) did not
+hold on the hosted runner: the probe write still succeeded and R-1842 failed on its
+own fixture. Strip inherited ACEs first (icacls /inheritance:r), then deny the
+current user's own SID (read via whoami /user) the write-type rights directly,
+granting back read/traverse only. If the probe write still succeeds despite that
+stronger construct, the Windows arm now prints one SKIP line naming why, instead of
+failing on the fixture; macOS and Linux are unchanged. No product code touched.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_017csAddct6odxmmjefavpCV
+

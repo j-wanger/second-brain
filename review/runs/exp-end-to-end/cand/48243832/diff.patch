@@ -1,0 +1,211 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 73baa184..c3ab78dd 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -2481,7 +2481,7 @@ Reads: A-022 · .github/workflows/ci.yml
+ | R-593 | WHEN template acceptance runs, it shall render each language's scaffold before its adopt overlay from the resolved commit SHA, seeding the adopt fixture before overlay. | implemented | `packages/nana-pack/tests/template-acceptance.test.mjs::renders all four modes with the exact resolved SHA and prepares adopt overlays`, `packages/nana-pack/tests/template-acceptance.test.mjs::a dirty template edit is excluded from a SHA render` |
+ | R-594 | The acceptance runner shall return success only when every check in all four language and mode combinations passes, otherwise failing with the language, mode, command, and tool named. | implemented | `packages/nana-pack/tests/template-acceptance.test.mjs::acceptance invokes the exact check command matrix in every combination`, `packages/nana-pack/tests/template-acceptance.test.mjs::map failures report the executable and script`, `packages/nana-pack/tests/template-acceptance.test.mjs::a single adopt mypy failure names its command while later combinations still run`, `packages/nana-pack/tests/template-acceptance.test.mjs::CLI executes from paths with spaces and encoded-looking names and reports missing uvx` |
+ | R-595 | The declared acceptance commands shall match each template's CI check job, except for the documented TypeScript install substitution. | implemented | `packages/nana-pack/tests/template-acceptance.test.mjs::declared commands mirror each template CI check job with the install substitution` |
+-| R-596 | WHEN a contained commit's tree differs on the template release surface from the newest release tag and acceptance passes, the release command shall create the next annotated version tag and optionally push only that tag. | implemented | `packages/nana-pack/tests/template-release.test.mjs::green gate creates the next annotated tag and pushes only that tag`, `packages/nana-pack/tests/template-release.test.mjs::red gate and no template diff create no tag`, `packages/nana-pack/tests/template-release.test.mjs::a commit outside origin main is refused`, `packages/nana-pack/tests/template-release.test.mjs::a conflicting remote tag makes tag-only push fail without moving branches`, `packages/nana-pack/tests/template-release.test.mjs::release CLI runs its in-process gate from spaced and percent-looking checkout paths` |
++| R-596 | WHEN a contained commit descends from the newest release tag, its tree differs on the template release surface and acceptance passes, the release command shall create the next annotated version tag and optionally push only that tag. | implemented | `packages/nana-pack/tests/template-release.test.mjs::green gate creates the next annotated tag and pushes only that tag`, `packages/nana-pack/tests/template-release.test.mjs::red gate and no template diff create no tag`, `packages/nana-pack/tests/template-release.test.mjs::a commit outside origin main is refused`, `packages/nana-pack/tests/template-release.test.mjs::a conflicting remote tag makes tag-only push fail without moving branches`, `packages/nana-pack/tests/template-release.test.mjs::release CLI runs its in-process gate from spaced and percent-looking checkout paths` |
+ | R-597 | The root CI workflow shall run the suite on pushes and pull requests and gate the main-branch release job on the success of the suite and install-check jobs. | implemented | `packages/nana-pack/tests/ci-workflow.test.mjs::root CI runs the suite on macOS, Linux, and Windows and gates tag release`, `packages/nana-pack/tests/ci-workflow.test.mjs::main pushes run the full suite on all systems without path filters or issue-writing permissions` |
+ | R-1078 | On main pushes, the root CI workflow shall run the install check in an `install-check` job on `macos-latest` and `windows-latest`, in bash, with its pinned pi installation and version check, timeout and no continue-on-error. | implemented | `packages/nana-pack/tests/ci-workflow.test.mjs::install check is a blocking macOS and Windows job`, `packages/nana-pack/tests/ci-workflow.test.mjs::R-2711: the install check runs on macOS and Windows at the ceiling and the floor pi, every leg installing and checking only its own version, then running the one ungated check step` |
+ | R-686 | The root CI suite job shall check out full history for tests that compare against historical commits. | implemented | `packages/nana-pack/tests/ci-workflow.test.mjs::suite checkout fetches full history for historical-commit tests` |
+@@ -3346,7 +3346,7 @@ Artifact: A-036 · requirements skill · tracked: packages/nana-pack/skills/requ
+ | R-2511 | The identity scan shall report every tracked file whose path or content carries an identity word outside the allowlist. | implemented | `packages/nana-pack/tests/identity-tree.test.mjs::no tracked file outside the allowlist carries an identity word`; `packages/nana-pack/tests/identity-tree.test.mjs::seal: identity word digests` |
+ | R-2512 | WHEN an identity word appears in any case, as a possessive, path segment, hyphen, snake_case or camelCase part, or file name, the identity scan shall report it. | implemented | `packages/nana-pack/tests/identity-scan.test.mjs::the scan finds identity words in every written form` |
+ | R-2513 | IF an allowlisted file's count for any identity word differs from its entry, THEN the identity scan shall report that file. | implemented | `packages/nana-pack/tests/identity-scan.test.mjs::an allowlisted file with one more, one fewer or swapped identity words is reported` |
+-| R-2514 | WHEN a HANDOFF heading starts with "Open for" and a space or is named "Open" (case-insensitive, with the shared matcher's accepted suffixes), the product report shall list that section's entries as asks. | implemented | `packages/nana-pack/tests/product-report.test.mjs::an Open or Open for heading is read as the asks section` |
++| R-2514 | WHEN a HANDOFF heading starts with "Open for" and a space, the product report shall list that section's entries as asks. | implemented | `packages/nana-pack/tests/product-report.test.mjs::an Open for heading with any name is read as the asks section` |
+ | R-2515 | WHEN a HANDOFF heading starts with "Open for" and a space or is named "Open" (case-insensitive, with the shared matcher's accepted suffixes), the frontier report shall apply its open-tag, misplaced-landed, overdue-date, section-order and read-window checks to that section. | implemented | `packages/nana-pack/tests/frontier.test.mjs::an Open or Open for heading gets every live-section check` |
+ | R-2516 | — | retired | retired (was 371fee63) |
+ | R-2518 | The identity scan config shall hold only entries pinned by one of the sealed manifests, whose pin recomputes from the tracked bytes. | implemented | `packages/nana-pack/tests/identity-scan.test.mjs::every allowlist entry is byte-pinned` |
+diff --git a/packages/nana-pack/README.md b/packages/nana-pack/README.md
+index 27897891..73f3c1f3 100644
+--- a/packages/nana-pack/README.md
++++ b/packages/nana-pack/README.md
+@@ -273,7 +273,7 @@ Push-run records use the same proof rules as PR records. Merge main in the lane,
+ Nana-pi generates its map and requirements outline instead of tracking them: `npm run map` writes an optional ignored local `docs/code-map.md`, and `npm run req:tree` writes an optional ignored local `docs/requirements-tree.md`.
+ `npm run map:check` validates the current graph and launch reasons; `node scripts/requirements-tree.mjs --check` validates the ledger and renders its outline. Neither check reads a local output. `npm run map:search -- "<need>"` renders a current map in memory.
+ 
+-`nana-land merge --tree <integration-worktree> --main <main-checkout> --suite "<command>" --reviewed <sha>=<item> [--reviewed <sha>=<item> ...] [--fixes-red <run-id>]` accepts only those options; no option bypasses review. Keep a clean source tree and a clean tracked state in the checkout on `main`; both checkouts must share one Git repository. Every lane-authored commit the merge adds must be covered by a named reviewed revision, and each named revision needs a verified `LAND` review at version 2 for its canonical item and SHA. Any verified non-LAND verdict for a named commit or snapshot refuses the merge, even under another item; an in-flight review also refuses. Where `origin` is on github.com and the tip tracks a workflow under `.github/workflows`, the helper refuses until the newest CI run of each workflow for the tip has passed at its latest attempt. It refuses before the suite when `gh` cannot read the runs, a run is absent or unfinished, or a newest run did not succeed. With no run, it diagnoses the origin-matched upstream PR state. It stays a one-read lane-CI gate, with no polling or gh write. For a capacity-cancelled run it points to `nana-ci-wait --tip <tip>` (`bin/nana-ci-wait.mjs`), the separate bounded waiter; use `--branch <remote-head>` when the source has no origin upstream, and optionally `--repo <owner/repo>` matching origin. The waiter targets github.com and origin explicitly, checks the PR head and mergeability, then polls for up to two hours. It re-runs failed jobs at most twice per workflow only with complete attempt-matched cancellation evidence, waiting for each attempt to advance. Before each rerun it rereads the PR head; a superseded tip exits 1 naming both SHAs without a write. Red runs name each failed job and the test files on its job-log `FAIL` lines. Skipped and neutral jobs are harmless; the tip's `.github/workflows/ci.yml` Linux suite failure is advisory only under its declared continue-on-error rule and a cancelled run. Blocking failures, timeouts and incomplete job evidence never authorize a re-run. A manual cancellation also matches this rule. The command needs Node.js, Git and an authenticated GitHub CLI, like the land tool; its tests inject Node fake gh commands. A successful land prints one `ci:` line per workflow; elsewhere one land note says why CI was not read. The helper retries a nonzero run-list exit once, never a timeout or spawn error. Passing CI stands in for the local suite only when every highest-attempt same-platform leg record from a judged run has an empty `filters` array, final files and exit 0. A pack record must also name complete land and module packs, its module selection and its changed collected nonmanual tests with selection reasons. Shards must agree on that selection, and their union must contain every selected module file and changed test. Ordinary substring-filtered records and pack records missing land or module proof never qualify. On the fast-forward path, missing or old records and failed or over-budget reads require the local suite. A lane changing a workflow or the canonical test runner also requires it, even with passing CI. The helper prints one `suite:` line naming CI's run, attempt and platform, or local with its reason. End records carry `suite` and `suiteWhy`; CI lands have null `suiteMs`, and record readers show `suite ci`. Otherwise the helper runs the suite in the source tree with `NANA_LAND_TIP` set to the source tip's full SHA. After a passing local suite it also writes the product report for the tip and prints a land note naming the page. CI lands refresh neither the land report nor local suite records; fallback lands refresh both. Hand report runs refresh only the hand report. Lines the suite prints with the `[nana-land]` land-note prefix appear in success output too. Immediately before merging it rechecks both checkouts, the verdicts, live reservations and main's captured HEAD under the ledger lock. Kept review text is not a land prerequisite and produces no land notes. It performs one `git merge --ff-only`, verifies containment, and requires the main ref equal to the tip with clean tracked state before success. Do not operate the main checkout during a land: a branch switch in the instant between the final check and merge is not defended, but a detected switch prevents success and the helper refuses afterwards without success records. Git refuses an untracked collision with a landed path. The helper never pushes or writes HANDOFF/session archive text. A legacy version-1 LAND does not authorize a land; every pre-change revision needs a fresh review. On success the helper prints the push command and release status. An attempt that reaches land recording writes a start and, when ended, an end record; an interrupted attempt may leave only its start, while argument refusals and a `--main` outside any repository write nothing, and each ended attempt ends with one `[nana-land] land record:` line. After a successful merge it prints the shared local `releaseStatus` result, which exports `selectReleaseTag` and `countTemplateCommits`, reports main against origin/main as of the last fetch, never fetches, and never runs `git tag` because its named form creates a tag.
++`nana-land merge --tree <integration-worktree> --main <main-checkout> --suite "<command>" --reviewed <sha>=<item> [--reviewed <sha>=<item> ...] [--fixes-red <run-id>]` accepts only those options; no option bypasses review. Keep a clean source tree and a clean tracked state in the checkout on `main`; both checkouts must share one Git repository. Every lane-authored commit the merge adds must be covered by a named reviewed revision, and each named revision needs a verified `LAND` review at version 2 for its canonical item and SHA. Any verified non-LAND verdict for a named commit or snapshot refuses the merge, even under another item; an in-flight review also refuses. Where `origin` is on github.com and the tip tracks a workflow under `.github/workflows`, the helper refuses until the newest CI run of each workflow for the tip has passed at its latest attempt. It refuses before the suite when `gh` cannot read the runs, a run is absent or unfinished, or a newest run did not succeed. With no run, it diagnoses the origin-matched upstream PR state. It stays a one-read lane-CI gate, with no polling or gh write. For a capacity-cancelled run it points to `nana-ci-wait --tip <tip>` (`bin/nana-ci-wait.mjs`), the separate bounded waiter; use `--branch <remote-head>` when the source has no origin upstream, and optionally `--repo <owner/repo>` matching origin. The waiter targets github.com and origin explicitly, checks the PR head and mergeability, then polls for up to two hours. It re-runs failed jobs at most twice per workflow only with complete attempt-matched cancellation evidence, waiting for each attempt to advance. Before each rerun it rereads the PR head; a superseded tip exits 1 naming both SHAs without a write. Red runs name each failed job and the test files on its job-log `FAIL` lines. Skipped and neutral jobs are harmless; the tip's `.github/workflows/ci.yml` Linux suite failure is advisory only under its declared continue-on-error rule and a cancelled run. Blocking failures, timeouts and incomplete job evidence never authorize a re-run. A manual cancellation also matches this rule. The command needs Node.js, Git and an authenticated GitHub CLI, like the land tool; its tests inject Node fake gh commands. A successful land prints one `ci:` line per workflow; elsewhere one land note says why CI was not read. The helper retries a nonzero run-list exit once, never a timeout or spawn error. Passing CI stands in for the local suite only when every highest-attempt same-platform leg record from a judged run has an empty `filters` array, final files and exit 0. A pack record must also name complete land and module packs, its module selection and its changed collected nonmanual tests with selection reasons. Shards must agree on that selection, and their union must contain every selected module file and changed test. Ordinary substring-filtered records and pack records missing land or module proof never qualify. On the fast-forward path, missing or old records and failed or over-budget reads require the local suite. A lane changing a workflow or the canonical test runner also requires it, even with passing CI. The helper prints one `suite:` line naming CI's run, attempt and platform, or local with its reason. End records carry `suite` and `suiteWhy`; CI lands have null `suiteMs`, and record readers show `suite ci`. Otherwise the helper runs the suite in the source tree with `NANA_LAND_TIP` set to the source tip's full SHA. After a passing local suite it also writes the product report for the tip and prints a land note naming the page. CI lands refresh neither the land report nor local suite records; fallback lands refresh both. Hand report runs refresh only the hand report. Lines the suite prints with the `[nana-land]` land-note prefix appear in success output too. Immediately before merging it rechecks both checkouts, the verdicts, live reservations and main's captured HEAD under the ledger lock. Kept review text is not a land prerequisite and produces no land notes. It performs one `git merge --ff-only`, verifies containment, and requires the main ref equal to the tip with clean tracked state before success. Do not operate the main checkout during a land: a branch switch in the instant between the final check and merge is not defended, but a detected switch prevents success and the helper refuses afterwards without success records. Git refuses an untracked collision with a landed path. The helper never pushes or writes HANDOFF/session archive text. A legacy version-1 LAND does not authorize a land; every pre-change revision needs a fresh review. On success the helper prints the push command and release status. An attempt that reaches land recording writes a start and, when ended, an end record; an interrupted attempt may leave only its start, while argument refusals and a `--main` outside any repository write nothing, and each ended attempt ends with one `[nana-land] land record:` line. After a successful merge it prints the shared local `releaseStatus` result, which exports `selectReleaseTag` and `releaseSurfaceDiff`, reports main against origin/main as of the last fetch, never fetches, and never runs `git tag` because its named form creates a tag.
+ 
+ In nana-pi, lanes land without waiting for Windows; Windows runs on main after each land, and a red main blocks further lands. The fix lands through `nana-land` with `--fixes-red <run-id>`. The option must name the newest completed red push run for captured main, with readable jobs and records; green or unfinished runs refuse. The helper rechecks that run and attempt immediately before the fast-forward, including premerged lane tips. A successful land records its `fixesRed` run ID; every other gate remains unchanged. The toolkit manifest selects this policy; other projects keep their existing workflow contract. The lane requires the macOS suite and both macOS install checks; Windows seats also use that macOS suite proof instead of waiting for a Windows lane run. Before landing, the helper reads the newest main push run and requires it to match captured main, with every macOS and Windows suite and install-check leg successful. Missing runs or required jobs refuse; Linux remains advisory for lands. Main's report and the land gate share required-job validation and shard completeness checks.
+ 
+@@ -561,8 +561,9 @@ The `nana-frontier-summary` extension and the existing Claude Code objective hoo
+ it from the session folder. The bounded block quotes only top-level titles from the first Next
+ section and Open for the owner asks with their tag or no-tag label. Asks headings accept
+ `Open for ` followed by any name, or bare `Open`, case-insensitively with the shared section
+-matcher's whitespace, parenthesis and em-dash suffixes. The product report uses the same reader;
+-all live-section frontier checks apply to both forms. New seeds use `Open for the owner`.
++matcher's whitespace, parenthesis and em-dash suffixes: names like `Open questions` count too.
++The product report shares the parser but reads only `Open for ` headings.
++All live-section frontier checks apply to both forms. New seeds keep `Open`.
+ The report-only frontier check summary follows those titles.
+ For projects without an issues pointer, blocking asks get selection priority, while displayed groups keep Next first and then blocking,
+ optional, parked and untagged asks.
+diff --git a/packages/nana-pack/lib/frontier-config.mjs b/packages/nana-pack/lib/frontier-config.mjs
+index b26f8505..58c1b437 100644
+--- a/packages/nana-pack/lib/frontier-config.mjs
++++ b/packages/nana-pack/lib/frontier-config.mjs
+@@ -17,7 +17,7 @@ export const READ_WINDOW_LINES = 2000;
+ export const NEXT_SECTION_NAME = "Next";
+ /** Contract (R-2514, R-2515): an asks heading starts with this prefix, including its trailing space. */
+ export const OPEN_SECTION_PREFIX = "Open for ";
+-/** Contract (R-2514, R-2515): accept existing projects' bare seed heading with isNamed suffixes. */
++/** Contract (R-2515): accept existing projects' bare seed heading with isNamed suffixes. */
+ export const BARE_OPEN_SECTION_NAME = "Open";
+ /** Chosen: findings use the role-neutral canonical name even when another name appears in a heading. */
+ export const OPEN_SECTION_NAME = "Open for the owner";
+diff --git a/packages/nana-pack/lib/handoff-asks.mjs b/packages/nana-pack/lib/handoff-asks.mjs
+index 8d9bbc66..29c3a69b 100644
+--- a/packages/nana-pack/lib/handoff-asks.mjs
++++ b/packages/nana-pack/lib/handoff-asks.mjs
+@@ -1,7 +1,7 @@
+ /**
+  * @module packages/nana-pack/lib/handoff-asks.mjs
+- * @purpose Splits HANDOFF's Open or Open for sections into raw entries with independent tag and title parses.
+- * @inputs HANDOFF Markdown text.
++ * @purpose Splits HANDOFF asks sections into raw entries with independent tag and title parses.
++ * @inputs HANDOFF Markdown text and an optional heading matcher (defaults to frontier Open or Open for sections).
+  * @outputs Ordered ask entries with source lines, frontier tags, and report titles and bodies.
+  * @effects none
+  * @errors None; absent sections and unparseable tags or titles yield empty results.
+@@ -11,8 +11,8 @@ import { scanListSections } from "./markdown-list-sections.mjs";
+ export const TAG = /\[(blocking|optional|parked),\s*since\s+(\d{4}-\d{2}-\d{2})\]/i;
+ const TITLE = /^\s*(?:[-*+]\s+|\d+[.)]\s+)\*\*\[(blocking|optional|parked),\s*since\s+(\d{4}-\d{2}-\d{2})\]\s+(.+?)\.\*\*(.*)$/i;
+ 
+-export function splitOpenSection(text) {
+-  const sections = scanListSections(text, { headingMatches: isOpenSection });
++export function splitOpenSection(text, headingMatches = isOpenSection) {
++  const sections = scanListSections(text, { headingMatches });
+   return sections.flatMap((section) => section.entries.map((entry) => {
+     const tagMatch = TAG.exec(entry.lines.join(" "));
+     const titleMatch = TITLE.exec(entry.lines[0]);
+diff --git a/packages/nana-pack/tests/frontier-golden.test.mjs b/packages/nana-pack/tests/frontier-golden.test.mjs
+index 7a34316f..c09c502f 100644
+--- a/packages/nana-pack/tests/frontier-golden.test.mjs
++++ b/packages/nana-pack/tests/frontier-golden.test.mjs
+@@ -64,7 +64,7 @@ fs.writeFileSync(fakeGh, `process.stdout.write(JSON.stringify([{number:1,title:"
+ const worlds = [
+ 	{ name: "issues", cwd: world("frontier-golden-issues", "## Next\nLocal pointer.\n## Open for the owner\nhttps://github.com/example/project/issues\n"), env: { [GH_COMMAND_ENV]: JSON.stringify([process.execPath, fakeGh]) } },
+ 	{ name: "full", cwd: world("frontier-golden-full", "## Next\n1. **Build the path.** body\n## Open for the owner\n- **[blocking, since 2026-10-01] Choose now.** body\n"), env: {} },
+-	{ name: "seed", cwd: world("frontier-golden-seed", "## Where things stand\n\n## Next\n- Fill this in.\n\n## Open for the owner\n- Fill this in.\n"), env: {} },
++	{ name: "seed", cwd: world("frontier-golden-seed", "## Where things stand\n\n## Next\n- Fill this in.\n\n## Open\n- Fill this in.\n"), env: {} },
+ 	{ name: "CRLF", cwd: world("frontier-golden-crlf", "## Next\r\n- Windows line\r\n"), env: {} },
+ 	{ name: "unreadable", cwd: world("frontier-golden-unreadable", "x", { unreadable: true }), env: {} },
+ 	{ name: "missing", cwd: world("frontier-golden-missing", null), env: {} },
+diff --git a/packages/nana-pack/tests/product-report.test.mjs b/packages/nana-pack/tests/product-report.test.mjs
+index d69850f7..83a262e2 100644
+--- a/packages/nana-pack/tests/product-report.test.mjs
++++ b/packages/nana-pack/tests/product-report.test.mjs
+@@ -7,6 +7,9 @@
+  * @errors Failed assertions set a nonzero exit status.
+  */
+ import assert from "node:assert/strict";
++import { spawnSync } from "node:child_process";
++import { fileURLToPath } from "node:url";
++import { fillSeed, SHARED_DIR } from "../../nana-setup/lib/project.mjs";
+ import * as fs from "node:fs";
+ import * as os from "node:os";
+ import * as path from "node:path";
+@@ -31,6 +34,14 @@ function fixture(name) {
+ }
+ const textOf = view => view.nodes.map(node => node.textContent ?? node.text ?? "").join(" ");
+ try {
++  await withinCaseLimit("shared seed report", async () => {
++    const seed = fillSeed(fs.readFileSync(path.join(SHARED_DIR, "HANDOFF.md"), "utf8"), { name: "Seeded project", date: "2026-11-12" });
++    const { root } = treeFixture(temp, "shared-seed", ledger, seed);
++    const out = path.join(temp, "shared-seed.html");
++    const result = spawnSync(process.execPath, [fileURLToPath(new URL("../../../scripts/product-report.mjs", import.meta.url)), "--root", root, "--out", out], { encoding: "utf8", timeout: 30_000 });
++    // req-candidate: R-2514
++    check("product report accepts the rendered shared seed and writes a page", result.status === 0 && fs.existsSync(out) && fs.readFileSync(out, "utf8").includes("<html"), result.stderr);
++  });
+   await withinCaseLimit("report rebuild and issue asks", async () => {
+     const { root, git } = fixture("deterministic");
+     fs.mkdirSync(path.join(root, "tests")); fs.writeFileSync(path.join(root, "tests/pin.test.mjs"), "// fixture\n");
+@@ -131,16 +142,12 @@ try {
+   await withinCaseLimit("list asks and failed issue read", async () => {
+     const repo = fixture("pages-legacy"); let calls = 0;
+     const after = path.join(temp, "pages-legacy.html");
+-    const views = [];
+-    for (const heading of ["Open for Avery (notes)", "Open", "oPeN (notes)", "OPEN—notes", "Open notes"]) {
+-      fs.writeFileSync(path.join(repo.root, "HANDOFF.md"), `## ${heading} \t\r\n- **[optional, since 2026-10-10] Fixture question.** \t`);
+-      await generateReport({ root: repo.root, out: after, readIssues: () => { calls++; throw new Error("must not call"); } });
+-      views.push(renderHtmlAt(fs.readFileSync(after, "utf8"), "#decisions"));
+-    }
+-    const drawn = views[0];
++    fs.writeFileSync(path.join(repo.root, "HANDOFF.md"), "## Open for Avery (notes) \t\r\n- **[optional, since 2026-10-10] Fixture question.** \t");
++    await generateReport({ root: repo.root, out: after, readIssues: () => { calls++; throw new Error("must not call"); } });
++    const drawn = renderHtmlAt(fs.readFileSync(after, "utf8"), "#decisions");
+     const card = drawn.nodes.find(node => node.tag === "article" && node.children.some(child => child.tag === "h3" && child.textContent === "Fixture question"));
+     // req: R-2514
+-    check("an Open or Open for heading is read as the asks section", calls === 0 && views.every(view => view.model.asks.some(ask => ask.title === "Fixture question")));
++    check("an Open for heading with any name is read as the asks section", calls === 0 && drawn.model.asks.some(ask => ask.title === "Fixture question"));
+     // req: R-2983
+     check("R-2983: list-ask Decisions drawing matches main's captured text", card?.children[0]?.tag === "h3" && card.children.map(node => node.textContent).join("\n") === "Fixture question\nKind: optional\nSince: 2026-10-10\nAsk: ");
+     fs.writeFileSync(path.join(repo.root, "HANDOFF.md"), "## Open for the owner\nhttps://github.com/example-org/example-repo/issues\n");
+diff --git a/packages/nana-pack/tests/template-release.test.mjs b/packages/nana-pack/tests/template-release.test.mjs
+index a0332ce6..f81ec496 100644
+--- a/packages/nana-pack/tests/template-release.test.mjs
++++ b/packages/nana-pack/tests/template-release.test.mjs
+@@ -61,6 +61,12 @@ check("red gate and no template diff create no tag", () => {
+   logs.length = 0;
+   assert.equal(runRelease({ repo: reverted.repo, gate: () => { calls++; return 0; }, log: (line) => logs.push(line) }), 0);
+   assert.equal(calls, 0); assert.deepEqual(logs, ["nothing to release"]); assert.equal(git(reverted.repo, "tag", "--points-at", "HEAD"), "");
++  const older = setup("older"); const oldSha = git(older.repo, "rev-parse", "HEAD");
++  change(older.repo); git(older.repo, "tag", "-a", "v0.6.4", "-m", "newer release"); git(older.repo, "push", "origin", "main", "--tags");
++  logs.length = 0;
++  assert.equal(runRelease({ repo: older.repo, ref: oldSha, gate: () => { calls++; return 0; }, log: (line) => logs.push(line) }), 0);
++  assert.equal(calls, 0); assert.deepEqual(logs, ["nothing to release"]); assert.equal(git(older.repo, "tag", "--points-at", oldSha), "");
++  assert.equal(git(older.repo, "tag", "-l", "v0.6.5"), "");
+   const red = setup("red"); change(red.repo); git(red.repo, "push", "origin", "main"); calls = 0;
+   assert.equal(runRelease({ repo: red.repo, gate: () => { calls++; return 1; }, log: () => {} }), 1);
+   assert.equal(calls, 1); assert.equal(git(red.repo, "tag", "--points-at", "HEAD"), "");
+diff --git a/scripts/product-report.mjs b/scripts/product-report.mjs
+index c1d38470..278d0d01 100644
+--- a/scripts/product-report.mjs
++++ b/scripts/product-report.mjs
+@@ -17,6 +17,7 @@ import { ARTIFACT_AGE_TABLE, artifactAgeTableKey, artifactReads, artifactRegistr
+ import { checkTree, descendants, ledgerReadProblem, parseLedger, readRequirementRows } from "./requirements-tree.mjs";
+ import { WHITESPACE, citesOf } from "./requirements-trace.mjs";
+ import { splitOpenSection } from "../packages/nana-pack/lib/handoff-asks.mjs";
++import { isNamed, OPEN_SECTION_PREFIX } from "../packages/nana-pack/lib/frontier-config.mjs";
+ import { ASK_LABELS, parseAskBody } from "../packages/nana-pack/lib/ask-shape.mjs";
+ import { issuesPointer, readHandoffIssues } from "../packages/nana-pack/lib/handoff-issues.mjs";
+ import { CI_READ_TIMEOUT_MS } from "../packages/nana-pack/lib/land-config.mjs";
+@@ -492,7 +493,7 @@ export async function buildReport({ root = REPO_ROOT, gitRunner = (args, options
+   }
+   const asks = pointer
+     ? (issueData?.items ?? []).filter((item) => item.kind !== "next").map((item) => ({ number: item.number, tag: { kind: item.kind ?? "ask", since: String(item.createdAt ?? "").slice(0, 10) }, title: { title: item.title, body: item.body, kind: item.kind ?? "ask", since: String(item.createdAt ?? "").slice(0, 10) }, url: `${issueData.url.replace(/\/$/, "")}/${item.number}` }))
+-    : splitOpenSection(handoff);
++    : splitOpenSection(handoff, (title) => isNamed(title, OPEN_SECTION_PREFIX));
+   for (const ask of asks) {
+     if (!ask.tag || !ask.title || !validDate(ask.tag.since) || ask.tag.kind !== ask.title.kind || ask.tag.since !== ask.title.since) {
+       throw new Error(`HANDOFF.md line ${ask.line}: malformed Open for the owner entry`);
+diff --git a/scripts/template-release.mjs b/scripts/template-release.mjs
+index 665e491c..f48238e3 100644
+--- a/scripts/template-release.mjs
++++ b/scripts/template-release.mjs
+@@ -40,6 +40,7 @@ export function runRelease({ repo, ref = "HEAD", push = false, runGit = defaultG
+   if (!tags.ok) { log(`release failed: ${tags.error}`); return 1; }
+   const latest = selectReleaseTag(tags.out.split(/\r?\n/).filter(Boolean));
+   if (!latest) { log("release failed: no plain version tag exists"); return 1; }
++  if (!call(runGit, repo, ["merge-base", "--is-ancestor", latest, sha]).ok) { log("nothing to release"); return 0; }
+   const diff = releaseSurfaceDiff({ repo, tag: latest, sha, runGit });
+   if (diff.changed === null) { log(`release failed: template tree difference unavailable (${diff.error})`); return 1; }
+   if (!diff.changed) { log("nothing to release"); return 0; }
+diff --git a/templates/_shared/HANDOFF.md b/templates/_shared/HANDOFF.md
+index 370648b2..a2771940 100644
+--- a/templates/_shared/HANDOFF.md
++++ b/templates/_shared/HANDOFF.md
+@@ -8,7 +8,7 @@ Read `OBJECTIVE.md` first.*
+ 
+ - <what is true right now — replace this line>
+ 
+-## Open for the owner
++## Open
+ 
+ 1. <the first unresolved question, and who owns it — replace this line>
+ 

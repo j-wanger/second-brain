@@ -1,0 +1,84 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 831ce1a5..ce995e31 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -513,7 +513,7 @@ Purpose: Keep what the seat learns about its owner in a private, synced store, r
+ | R-3230 | WHEN an enabled seat saves a quoted supported claim, the profile shall commit one shared-shape record with saved source, a shared user kind and seat evidence resolving to its quote, print its saved line, and refuse missing quotes, routed kinds and exceeded caps without writes. | implemented | `packages/nana-pack/tests/profile-store.test.mjs::a save writes one shape record into the private clone and nowhere else` |
+ | R-3231 | The profile shall refuse writes from launcher roles, linked worktrees, disabled machines and missing pointers while accepting an enabled main checkout through equivalent git-directory spellings. | implemented | `packages/nana-pack/tests/profile-store.test.mjs::only a seat on an enabled machine may write` |
+ | R-3410 | IF `NANA_ROLE` is set, THEN every profile command shall refuse before reading the profile pointer or store. | implemented | `packages/nana-pack/tests/profile-store.test.mjs::every profile command refuses under set launcher roles before reading the pointer` |
+-| R-3411 | WHEN a command retracts, confirms or supersedes a record, it shall resolve a unique 12-hex prefix across profile and project records and write its event in that record's area. | implemented | `packages/nana-pack/tests/profile-store.test.mjs::record commands resolve unique 12-hex prefixes across profile and project areas` |
++| R-3411 | WHEN a command retracts, confirms or supersedes a record, it shall resolve a unique case-insensitive hexadecimal prefix of at least 12 characters across profile and project records and write its event in that record's area. | implemented | `packages/nana-pack/tests/profile-store.test.mjs::record commands resolve unique 12-hex prefixes across profile and project areas` |
+ | R-3232 | The profile shall raise trust only through distinct-session distinct-quote evidence or a confirmation with new owner words. | implemented | `packages/nana-pack/tests/profile-store.test.mjs::trust rises only on the owner words across sessions` |
+ | R-3233 | The profile shall derive retract and supersede liveness, resolve cycles by newest stamp, mark concurrent replacements and print bounded trust-ordered output. | implemented | `packages/nana-pack/tests/profile-store.test.mjs::retract and supersede hide the right records` |
+ | R-3234 | The profile shall preserve configuration members with a backup and initialise only a guarded private push target or an explicit unverified override. | implemented | `packages/nana-pack/tests/profile-store.test.mjs::the pointer is configuration and the push target stays verified private` |
+diff --git a/docs/requirements-tree.md b/docs/requirements-tree.md
+index ee73f587..e86462dc 100644
+--- a/docs/requirements-tree.md
++++ b/docs/requirements-tree.md
+@@ -4,7 +4,7 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+ 
+ - **CAP-01 · Maintain direction and useful context**
+   Purpose: Keep the agent aligned with the project and carry useful knowledge between work sessions.
+-  Parent: — · Rows: 408 · IDs: R-001–R-020, R-108–R-138, R-140–R-142, R-189, R-200–R-240, R-244, R-245, R-248, R-347, R-348, R-376, R-386, R-641, R-659, R-682, R-690, R-742–R-755, R-758, R-795–R-803, R-805–R-808, R-828, R-830, R-871–R-897, R-933–R-935, R-1410–R-1418, R-1710–R-1712, R-1910–R-1915, R-1970, R-1971, R-1973, R-2090, R-2092–R-2094, R-2160, R-2283–R-2285, R-2340–R-2346, R-2370–R-2376, R-2400–R-2409, R-2470–R-2473, R-2500–R-2510, R-2606–R-2613, R-2860–R-2863, R-2970–R-2977, R-2979, R-2990–R-2999, R-3188–R-3219, R-3230–R-3269, R-3290–R-3336, R-3340–R-3342, R-3370–R-3389
++  Parent: — · Rows: 410 · IDs: R-001–R-020, R-108–R-138, R-140–R-142, R-189, R-200–R-240, R-244, R-245, R-248, R-347, R-348, R-376, R-386, R-641, R-659, R-682, R-690, R-742–R-755, R-758, R-795–R-803, R-805–R-808, R-828, R-830, R-871–R-897, R-933–R-935, R-1410–R-1418, R-1710–R-1712, R-1910–R-1915, R-1970, R-1971, R-1973, R-2090, R-2092–R-2094, R-2160, R-2283–R-2285, R-2340–R-2346, R-2370–R-2376, R-2400–R-2409, R-2470–R-2473, R-2500–R-2510, R-2606–R-2613, R-2860–R-2863, R-2970–R-2977, R-2979, R-2990–R-2999, R-3188–R-3219, R-3230–R-3269, R-3290–R-3336, R-3340–R-3342, R-3370–R-3389, R-3410, R-3411
+   Kind: product
+   Deliverables: R-001, R-108, R-873, R-201, R-217, R-749
+   - **FEAT-001 · Keep goals and priorities in view**
+@@ -60,11 +60,11 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+     Purpose: Turn past sessions and reviews into shaped, low-trust memory records that point back to their evidence, and keep them.
+     Status: active
+     Also applies: —
+-    Parent: CAP-01 · Rows: 85 · IDs: R-3188–R-3209, R-3230–R-3269, R-3290–R-3309, R-3340–R-3342
++    Parent: CAP-01 · Rows: 87 · IDs: R-3188–R-3209, R-3230–R-3269, R-3290–R-3309, R-3340–R-3342, R-3410, R-3411
+     Artifacts: A-088, A-090, A-091, A-093
+     - **SUB-023 · Keep a private owner profile**
+       Purpose: Keep what the seat learns about its owner in a private, synced store, ranked by trust the owner's words earn.
+-      Parent: FEAT-040 · Rows: 20 · IDs: R-3230–R-3249
++      Parent: FEAT-040 · Rows: 22 · IDs: R-3230–R-3249, R-3410, R-3411
+     - **SUB-022 · Shape memory candidates with a model**
+       Purpose: Classify owner turns and review findings with a capped, isolated model pass into the same shaped candidates, so they score against the same labels as the rules.
+       Parent: FEAT-040 · Rows: 19 · IDs: R-3251–R-3269
+diff --git a/packages/nana-pack/README.md b/packages/nana-pack/README.md
+index 7e123857..ed9be709 100644
+--- a/packages/nana-pack/README.md
++++ b/packages/nana-pack/README.md
+@@ -123,7 +123,8 @@ Records and events are exclusive-created JSON files; git history keeps retracted
+ Retract hides a record, not its history. Every save starts low. Three distinct sessions with
+ new quotes earn medium; explicit confirmation with new owner words earns high.
+ `confirm`, `retract` and `supersede` accept a unique prefix of at least 12 hexadecimal characters
+-across profile and project records. The printed 12-hex id is the claim's SHA-256 prefix. Events
++across profile and project records. Profile ids hash the claim; project ids hash evidence plus claim.
++Events
+ for project records stay in that project's own event area.
+ `effectiveState` in `lib/profile-store.mjs` is the sole reader of effective trust and liveness;
+ stored `trust` and `invalidAt` remain write-time values. Cycles keep the newest superseder;
+diff --git a/packages/nana-pack/bin/nana-profile.mjs b/packages/nana-pack/bin/nana-profile.mjs
+index f4590a72..50db70d6 100644
+--- a/packages/nana-pack/bin/nana-profile.mjs
++++ b/packages/nana-pack/bin/nana-profile.mjs
+@@ -90,7 +90,7 @@ export function runProfile(args,{agentDir=piAgentDir(),env=process.env,cwd=proce
+    recoverProfile(dir,runGit,log,{now});
+    if(p.command==='sync') {const result=syncProfile(pointer,{runGit,log});if(!result.ok) {error(`${W.notPushed}${result.reason}`);return 1;}log(W.synced);return 0;}
+    const input=readProfileStore(dir);
+-   const memory=readMemoryStore(dir); const targets=memory.filter(r=>r.id.startsWith(p.id));
++   const memory=readMemoryStore(dir); const targets=memory.filter(r=>r.id.startsWith(p.id.toLowerCase()));
+    if(p.command!=='save'&&(!/^[a-f0-9]{12,}$/i.test(p.id)||targets.length!==1)) throw Error(W.unknown);
+    const previous=p.command==='save'?undefined:targets[0]; const id=previous?.id;
+    if(['confirm','retract'].includes(p.command)) {
+diff --git a/packages/nana-pack/tests/profile-store.test.mjs b/packages/nana-pack/tests/profile-store.test.mjs
+index 31442060..aa40e0d7 100644
+--- a/packages/nana-pack/tests/profile-store.test.mjs
++++ b/packages/nana-pack/tests/profile-store.test.mjs
+@@ -106,10 +106,11 @@ await check('record commands resolve unique 12-hex prefixes across profile and p
+   const projectRecord={id:project,type:'project',kind:'lesson',claim:'Project prefix claim',quote:'Project words',context:'',evidence:'synthetic',date:'2026-11-01',trust:'low',source:'extracted',roles:['seat'],validFrom:'2026-11-01',invalidAt:null,supersedes:[],repository};
+   writeMemoryFile(f.dir,repository,'records',project,projectRecord);
+   const profilePrefix=profile.slice(0,12),projectPrefix=project.slice(0,12);
++  refused(f.run(['retract',project.slice(0,11),'--quote','Too short']),C.PROFILE_WORDS.unknown);
+   ok(f.run(['confirm',profilePrefix,'--quote','Owner confirms profile words']));
+   ok(f.run(['retract',profilePrefix,'--quote','Owner retracts profile']));
+   ok(f.run(['supersede',projectPrefix,'--kind',fact,'--claim','Replacement project claim','--quote','Owner replaces project words']));
+-  ok(f.run(['retract',projectPrefix,'--quote','Owner retracts project']));
++  ok(f.run(['retract',projectPrefix.toUpperCase(),'--quote','Owner retracts project']));
+   const states=readMemoryStore(f.dir); assert.equal(states.find(r=>r.id===profile).live,false); assert.equal(states.find(r=>r.id===project).live,false);
+   const projectEvents=files(f.dir,path.join('projects',repository.slice(0,16),'events'));
+   assert.equal(projectEvents.length,2);

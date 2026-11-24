@@ -1,0 +1,191 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index c9349609..d5335a37 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -1108,7 +1108,7 @@ Purpose: Keep reviewer roles separate, suppress unrelated context mutation, appl
+ | R-2564 | WHERE the platform is win32, WHEN PATH resolves `claude` to a `.cmd` shim, claude-review shall start it with a brief holding `"`, `%`, `!` and line breaks unchanged on its standard input and record its round. | implemented | `packages/nana-pack/tests/claude-review.test.mjs::R-2564: Windows: claude-review starts a claude.cmd shim with a multi-line quoted brief on stdin and records a round`; Windows-leg-only |
+ | R-2565 | claude-review shall preserve the reviewer's output bytes and nonzero exit status, returning nonzero on admission, launch, recording or a second unread-verdict failure. | implemented | `packages/nana-pack/tests/claude-review.test.mjs::R-2565: claude-review passes the reviewer's outcome through` |
+ | R-3989 | IF the reviewed tree has uncommitted tracked changes or untracked non-ignored files, THEN claude-review shall refuse before admission or a model call, naming up to ten paths and saying "commit or remove them, then review". | implemented | `packages/nana-pack/tests/claude-review-launch.test.mjs::an untracked hooks file refuses Claude before any model call` |
+-| R-3990 | WHEN claude-review cannot read the reviewer's verdict, it shall resume that same review once asking only for the verdict line, record a readable reply, and fail without recording a round if the reply is still unread. | implemented | `packages/nana-pack/tests/claude-review.test.mjs::R-2565: claude-review passes the reviewer's outcome through` |
++| R-3990 | WHEN claude-review cannot read the reviewer's verdict, it shall resume that same review once asking only for the verdict line, print the selected-line unread diagnostic before re-asking, record a readable reply, and fail without recording a round while keeping both replies at --out if confirmation fails. | implemented | `packages/nana-pack/tests/claude-review.test.mjs::R-2565: claude-review passes the reviewer's outcome through` |
+ | R-2566 | IF claude-review receives `--over-cap`, THEN it shall refuse with a message that round caps were removed. | implemented | `packages/nana-pack/tests/review-paperwork.test.mjs::M3: both launchers record fourth revisions and refuse removed flag` |
+ | R-2567 | IF `--tree` is missing, or the brief or the review standard is missing, a directory, or blank, THEN claude-review shall exit 1 before admission naming what is missing, with no reservation and no claude started. | implemented | `packages/nana-pack/tests/claude-review.test.mjs::R-2567: a missing, directory or blank brief or standard is refused before admission` |
+ | R-1721 | WHEN the shared review runner's command's first word is `pi`, it shall start the pi that PATH resolves and record its review-shaped output as a round. | implemented | `packages/nana-pack/tests/review-ledger-launch.test.mjs::shared review runner -- pi starts pi and records its round` |
+@@ -1155,7 +1155,7 @@ Purpose: Require the expected completion evidence and a valid reservation while
+ | R-718 | A completion shall own a live reservation. | untested | downgraded 2026-10-04 (EARS form batch A3, astra r2 gap audit §2): no record pins "own a live reservation — forcing mine=false rejects a legitimate completion; it does not exercise acceptance without ownership or liveness." No new mutation was recorded this round (bc-method-ruling.md §4: gaps are listed, not gated — downgrade now, worklist for 6b). |
+ | R-839 | An expired, consumed or forged reservation shall record nothing. | untested | split from R-718, downgraded 2026-10-04 (EARS form batch A3, astra r2 gap audit §2): no record pins "consumed or forged … record nothing — the aggregate audit-count assertion runs before those attempts; the consumed-reservation citation checks refusal, not recording." No new mutation was recorded this round (bc-method-ruling.md §4: gaps are listed, not gated — downgrade now, worklist for 6b). |
+ | R-969 | Each completed review shall record as its verdict the verdict word of its selected line — the final non-blank line of its output, after one leading byte-order mark is removed, when that line's canonical form carries `verdict:` not preceded by a letter, digit or underscore, otherwise its first non-blank line — where a line's canonical form has Unicode default-ignorable code points removed, configured look-alike letters folded, NFKC applied, default-ignorables removed and look-alikes folded again, then all letters lower-cased, where the final line may carry before the label only whitespace and the marks `#`, `>`, `-`, `*`, `_` and backtick, the first line must begin with `VERDICT: ` and carry no marks, and either may carry after the word one whole-number score written `(n/m)`, `— n/m` or ` n/m`, one trailing `.` (the final line also `,`, `;` or `:` and the marks `*`, `_` and backtick) and whitespace. | implemented | `packages/nana-pack/tests/review-ledger-launch.test.mjs::complete records the LAND corpus forms and final SEND-BACK`, `packages/nana-pack/tests/review-ledger-verdicts.test.mjs::complete extracts plain first-line verdicts, supported scores, BOM and line endings` (including final-line bare scores), `packages/nana-pack/tests/review-ledger-verdicts.test.mjs::complete refuses marks, corrections, conflicting verdicts, invisible characters and bounded-token lookalikes` (including post-NFKC fold cases), `packages/nana-pack/tests/review-ledger-verdicts.test.mjs::every configured verdict look-alike canonicalizes to its target` |
+-| R-1010 | IF the selected line is not a verdict line R-969 allows, or the final line is selected while the first non-blank line's canonical form (R-969) carries `verdict:` not preceded by a letter, digit or underscore and that first line contains a whole folded label word LAND, SEND-BACK, BLOCK, FIX-FIRST, LAND-WITH-FIXES or the final label but is not a plain verdict line with the same word, or the first line is selected while the canonical form of any non-blank line at a different position contains `verdict`, THEN the review ledger shall record an empty verdict for that review. | implemented | `packages/nana-pack/tests/review-ledger-launch.test.mjs::complete records an empty verdict for malformed verdict suffixes`, `packages/nana-pack/tests/review-ledger-verdicts.test.mjs::complete refuses marks, corrections, conflicting verdicts, invisible characters and bounded-token lookalikes`, `packages/nana-pack/tests/review-ledger-verdicts.test.mjs::a recorded prose Verdict opener reads the final label but folded conflicting labels still refuse` |
++| R-1010 | IF the selected line is not a verdict line R-969 allows, or the final line is selected while the first non-blank line's canonical form (R-969) carries `verdict:` not preceded by a letter, digit or underscore and that first line contains a folded label LAND, SEND-BACK, FIX-FIRST, LAND-WITH-FIXES or the final label, or a word starting with BLOCK or REJECT or the phrase REQUEST CHANGES (folding U+2010–U+2015 and spaces inside SEND BACK and FIX FIRST to hyphens without joining words across a soft hyphen) but is not a plain verdict line with the same word, or the first line is selected while the canonical form of any non-blank line at a different position contains `verdict`, THEN the review ledger shall record an empty verdict for that review. | implemented | `packages/nana-pack/tests/review-ledger-launch.test.mjs::complete records an empty verdict for malformed verdict suffixes`, `packages/nana-pack/tests/review-ledger-verdicts.test.mjs::complete refuses marks, corrections, conflicting verdicts, invisible characters and bounded-token lookalikes`, `packages/nana-pack/tests/review-ledger-verdicts.test.mjs::a recorded prose Verdict opener reads the final label but folded conflicting labels still refuse` |
+ | R-1620 | WHEN review-ledger run records a completed review, it shall exit 1 without its verdict-recorded line if the verdict is empty and otherwise retain its exit 0 and verdict-recorded line. | retired | `packages/nana-pack/tests/review-ledger-verdicts.test.mjs::review-ledger run exits 1 when the recorded verdict is empty and 0 when it is a word` |
+ | R-1621 | WHEN pi-review records a completed review, it shall exit 1 without its SUCCESS line if the verdict is empty and otherwise retain its exit 0 and SUCCESS line. | implemented | `packages/nana-pack/tests/review-ledger-verdicts.test.mjs::pi-review exits 1 without its success line when the recorded verdict is empty` |
+ | R-1622 | WHEN a completed review's recorded verdict is empty, its launcher shall print exactly one stderr line naming the selected physical line and escaped text, the condition that emptied it, and the first conflicting line and escaped text when one exists. | implemented | `packages/nana-pack/tests/review-ledger-verdicts.test.mjs::an empty verdict prints one stderr line naming the selected line, its condition and the conflicting line` |
+diff --git a/docs/code-map.md b/docs/code-map.md
+index 28538fda..ee78e24e 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -1914,7 +1914,7 @@ The pi extension pack, the knowledge pull and the setup bootstrap, plus scripts/
+ 
+ - **purpose** — Defines verdict-label vocabulary, look-alike folds and diagnostic conditions for unread verdicts.
+ - **inputs** — none
+-- **outputs** — VERDICT_LOOKALIKE_FOLD, FIRST_LINE_LABEL_WORDS and UNREAD_VERDICT_CONDITIONS frozen tables
++- **outputs** — VERDICT_LOOKALIKE_FOLD, FIRST_LINE_LABEL_WORDS, FIRST_LINE_LABEL_STEMS and UNREAD_VERDICT_CONDITIONS frozen tables
+ - **effects** — none
+ - **errors** — none
+ - **callers** — `packages/nana-pack/bin/review-round.mjs`, `packages/nana-pack/tests/review-ledger-verdicts.test.mjs`
+diff --git a/packages/nana-pack/README.md b/packages/nana-pack/README.md
+index 3858c915..5e7e15bc 100644
+--- a/packages/nana-pack/README.md
++++ b/packages/nana-pack/README.md
+@@ -291,7 +291,7 @@ Supported semantics require git ≥ 2.40 for `git check-attr --source`. The help
+ 
+ `nana-land cleanup <lane> --main <main-checkout>` is a separate operation: it requires the checkout on `main`, then removes only a clean worktree whose `feat/<lane>` branch is contained in `main`, without force. Run through `nana-setup install` to link `nana-land` on PATH; `nana-setup doctor` reports whether the link is valid. The main checkout may have untracked files, but git can still refuse a colliding fast-forward.
+ 
+-**Limits to plan for:** CI now tests the lane's merged result before landing, rather than relying on textual cleanliness. Unlike bors-ng, this uses the existing lane push, not a merge queue. The selected land/module packs omit unchanged main/retire tests and Windows behaviour outside the selected job; main's push CI still checks those after landing. The helper never pushes. In nana-pi, the next land refuses until captured main has a green push run, unless `--fixes-red` names that red run. Required macOS and Windows suite and install-check legs block; a Linux-only failure can leave CI green. Lands sharing one review-ledger home serialize under its lock and recheck captured main, branch, tracked state and source tip inside it. Different ledger homes and external operations do not share that lock; the final-check-to-ff instant remains undefended. An item in flight on a Windows seat whose key came from a short or wrongly cased main checkout restarts its round count once (W7c closed the key itself; a round already recorded under the old key still needs a re-review under the new one). A firmlink-typed `--out` on macOS (`/System/Volumes/Data/...`) stays as today. Deploy with no land, review, or worker process running. While a land holds the ledger lock, another review that waits past the 15-second limit is refused at admission or its completed verdict goes unrecorded; keep its output and re-run it. A new lane-authored commit—including an amend, rebase result, or empty commit—starts with a clean verdict record and needs its own review. A narrow review counts as a LAND for the whole ancestry up to its revision. A direct commit to `main` bypasses this helper; the working pattern forbids direct commits to `main`. A review's verdict comes from the final non-blank line when its canonical form contains a bounded `verdict:` label; otherwise it may come from the first non-blank line, but only when that raw line is plain VERDICT: WORD with an optional whole-number score such as (9/10), — 9/10 or 9/10, and an optional final period. Before detection, the parser removes one leading byte-order mark, removes Unicode default-ignorables, folds selected visual look-alikes, applies NFKC, repeats the removal and fold, then lower-cases. A selected final line may use the familiar leading marks and trailing punctuation; its raw text must still match the final-line grammar. A plain first-line verdict is refused if any other non-blank line mentions “verdict”; when the final line is selected, only the first line is checked for a conflicting verdict; a verdict in the middle is not read, so `notes`, `VERDICT: SEND-BACK`, `VERDICT: LAND` records LAND. A first-line verdict-like label must be valid and carry the same word. Thus VERDICT: LAND 9/10 followed by notes records LAND, but a quoted or marked first line, a later correction, a disguised conflicting label, or a malformed selected line records an empty verdict. A first-line verdict followed by a correction that avoids the word “verdict” can still be read as LAND; middle-only verdicts, misspelled labels, and look-alikes outside the configured table are not detected. Unicode default-ignorable handling follows the running Node version's Unicode tables. An empty verdict stays on the revision and refuses it for good; both launchers print one escaped diagnostic line and exit 1 after consuming the round, so the fix is a new commit and a fresh review, not a re-run. The diagnostic line has no length cap.
++**Limits to plan for:** CI now tests the lane's merged result before landing, rather than relying on textual cleanliness. Unlike bors-ng, this uses the existing lane push, not a merge queue. The selected land/module packs omit unchanged main/retire tests and Windows behaviour outside the selected job; main's push CI still checks those after landing. The helper never pushes. In nana-pi, the next land refuses until captured main has a green push run, unless `--fixes-red` names that red run. Required macOS and Windows suite and install-check legs block; a Linux-only failure can leave CI green. Lands sharing one review-ledger home serialize under its lock and recheck captured main, branch, tracked state and source tip inside it. Different ledger homes and external operations do not share that lock; the final-check-to-ff instant remains undefended. An item in flight on a Windows seat whose key came from a short or wrongly cased main checkout restarts its round count once (W7c closed the key itself; a round already recorded under the old key still needs a re-review under the new one). A firmlink-typed `--out` on macOS (`/System/Volumes/Data/...`) stays as today. Deploy with no land, review, or worker process running. While a land holds the ledger lock, another review that waits past the 15-second limit is refused at admission or its completed verdict goes unrecorded; keep its output and re-run it. A new lane-authored commit—including an amend, rebase result, or empty commit—starts with a clean verdict record and needs its own review. A narrow review counts as a LAND for the whole ancestry up to its revision. A direct commit to `main` bypasses this helper; the working pattern forbids direct commits to `main`. A review's verdict comes from the final non-blank line when its canonical form contains a bounded `verdict:` label; otherwise it may come from the first non-blank line, but only when that raw line is plain VERDICT: WORD with an optional whole-number score such as (9/10), — 9/10 or 9/10, and an optional final period. Before detection, the parser removes one leading byte-order mark, removes Unicode default-ignorables, folds selected visual look-alikes, applies NFKC, repeats the removal and fold, then lower-cases. A selected final line may use the familiar leading marks and trailing punctuation; its raw text must still match the final-line grammar. A plain first-line verdict is refused if any other non-blank line mentions “verdict”; when the final line is selected, only the first line is checked for a conflicting verdict; a verdict in the middle is not read, so `notes`, `VERDICT: SEND-BACK`, `VERDICT: LAND` records LAND. A first-line verdict-like label must be valid and carry the same word. Detection folds U+2010–U+2015 and spaces inside send back and fix first to hyphens, keeps soft hyphens from joining words, and recognizes block and reject stems and request changes. Thus VERDICT: LAND 9/10 followed by notes records LAND, but a quoted or marked first line, a later correction, a disguised conflicting label, or a malformed selected line leaves the verdict unread. A first-line verdict followed by a correction that avoids the word “verdict” can still be read as LAND; middle-only verdicts, misspelled labels, and look-alikes outside the configured table are not detected. Unicode default-ignorable handling follows the running Node version's Unicode tables. pi-review records an unread verdict and refuses that revision for good; its diagnostic directs a new commit and review. claude-review prints the selected-line diagnostic and asks the same reviewer once for a verdict line only; if confirmation fails, it keeps both replies at `--out`, returns the reservation and consumes no round. The diagnostic line has no length cap.
+ 
+ ### Workers: `bin/pi-worker.mjs`
+ 
+diff --git a/packages/nana-pack/bin/review-round.mjs b/packages/nana-pack/bin/review-round.mjs
+index 5fc09660..3f4843a4 100644
+--- a/packages/nana-pack/bin/review-round.mjs
++++ b/packages/nana-pack/bin/review-round.mjs
+@@ -56,7 +56,7 @@ import { homedir, tmpdir } from 'node:os';
+ import { join, resolve, basename, dirname, relative, isAbsolute, sep } from 'node:path';
+ import { spawnSync } from 'node:child_process';
+ import { randomBytes, createHash } from 'node:crypto';
+-import { UNREAD_VERDICT_CONDITIONS, VERDICT_LOOKALIKE_FOLD, FIRST_LINE_LABEL_WORDS } from '../lib/verdict-config.mjs';
++import { UNREAD_VERDICT_CONDITIONS, VERDICT_LOOKALIKE_FOLD, FIRST_LINE_LABEL_WORDS, FIRST_LINE_LABEL_STEMS } from '../lib/verdict-config.mjs';
+ import { realPath, gitPathKey, fileIdentity } from '../lib/real-path.mjs';
+ import { renameWithRetry, RENAME_RETRY_CODES } from '../lib/rename-retry.mjs';
+ export { reviewShaped } from './review-shape.mjs';
+@@ -607,7 +607,12 @@ export function readVerdict(text) {
+     if (nonblank.length > 1 && carries(first.text)) {
+       const firstWord = firstGrammar.exec(first.text)?.[1] ?? null;
+       const labelWords = new Set([...FIRST_LINE_LABEL_WORDS, verdict.toLowerCase()]);
+-      const holdsLabel = firstWord !== null || (canon(first.text).match(/[a-z]+(?:-[a-z]+)*/g) ?? []).some(word => labelWords.has(word));
++      const labelText = canon(first.text.replace(/\u00AD/g, ' '))
++        .replace(/[\u2010-\u2015]/g, '-')
++        .replace(/\b(send)\s+(back)\b|\b(fix)\s+(first)\b|\b(request)\s+(changes)\b/g,
++          (_, send, back, fix, first, request, changes) => `${send ?? fix ?? request}-${back ?? first ?? changes}`);
++      const holdsLabel = firstWord !== null || (labelText.match(/[a-z]+(?:-[a-z]+)*/g) ?? [])
++        .some(word => labelWords.has(word) || FIRST_LINE_LABEL_STEMS.some(stem => word.startsWith(stem)));
+       if (holdsLabel && firstWord !== verdict) {
+         return { verdict: null, selected: final, condition: UNREAD_VERDICT_CONDITIONS.FIRST_LINE_CONFLICT, trigger: first };
+       }
+@@ -625,6 +630,12 @@ export function readVerdict(text) {
+   }
+   return { verdict, selected: first, condition: null, trigger: null };
+ }
++/** Format the selected physical line and conflict for both recording and confirmation diagnostics. */
++export function unreadVerdictDetail(parsed) {
++  const selected = parsed.selected ?? { number: 1, text: '' };
++  const trigger = parsed.trigger ? `; line ${parsed.trigger.number} ${JSON.stringify(parsed.trigger.text)}` : '';
++  return `selected line ${selected.number} ${JSON.stringify(selected.text)} — ${parsed.condition}${trigger}`;
++}
+ const sameItem = (a, b) => a.repo === b.repo && a.item === b.item;
+ 
+ /** The admission accounting for {repo, item, revision}. Call under the lock. Every ledger path is
+@@ -853,10 +864,8 @@ export function complete(r, out, { home = homedir(), attempts = r?.attempts ?? 1
+           `now ${why ? `underivable: ${why}` : shortRev(now)}) — the verdict is NOT recorded as valid for either state; round ${round} ` +
+           `was consumed for the admitted revision. Re-review the current state (output kept at ${out ?? held.out})` };
+       }
+-      const selected = parsed.selected ?? { number: 1, text: '' };
+-      const trigger = parsed.trigger ? `; line ${parsed.trigger.number} ${JSON.stringify(parsed.trigger.text)}` : '';
+       const unread = parsed.verdict === null ? `verdict unread for item ${held.item} at ${shortRev(held.revision)} (round ${round}): ` +
+-        `selected line ${selected.number} ${JSON.stringify(selected.text)} — ${parsed.condition}${trigger}; ` +
++        `${unreadVerdictDetail(parsed)}; ` +
+         `nana-land will refuse this revision for good — make a new commit and review it; ` +
+         `review kept at ${out ?? held.out}` : null;
+       return { ok: true, round, verdict: parsed.verdict, unread };
+diff --git a/packages/nana-pack/lib/review-run.mjs b/packages/nana-pack/lib/review-run.mjs
+index e6b53246..919b2344 100644
+--- a/packages/nana-pack/lib/review-run.mjs
++++ b/packages/nana-pack/lib/review-run.mjs
+@@ -10,7 +10,7 @@ import { spawn } from 'node:child_process';
+ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+ import { tmpdir } from 'node:os';
+ import { basename, join, resolve } from 'node:path';
+-import { admit, complete, release, startHeartbeat, readVerdict } from '../bin/review-round.mjs';
++import { admit, complete, release, startHeartbeat, readVerdict, unreadVerdictDetail } from '../bin/review-round.mjs';
+ import { reviewShaped } from '../bin/review-shape.mjs';
+ import { reviewLaunch } from '../bin/review-launch.mjs';
+ import { CLAUDE_BUILDER_CHILD_ENV, CLAUDE_SETTINGS_FLAG, REVIEWER_CHILD_ENV } from '../bin/worker-config.mjs';
+@@ -97,11 +97,13 @@ export async function runReview(args, command, { input, onSpawn, admission, unre
+     catch (error) { note(`cannot write ${out}: ${error.message} — reservation returned`); return 1; }
+     let attempts = 1;
+     if (unreadRetry && result.status === 0 && !readVerdict(text).verdict) {
+-      note('verdict unread; asking the same reviewer for its verdict line only (no new review)');
++      note(`verdict unread: ${unreadVerdictDetail(readVerdict(text))}; asking the same reviewer for its verdict line only (no new review)`);
+       result = await run(unreadRetry.command, unreadRetry.input);
+       attempts++;
+       text = result.text ?? '';
+       if (result.error || result.status !== 0 || !readVerdict(text).verdict || text.trim().split(/\r?\n/).length !== 1) {
++        try { writeFileSync(out, `${readFileSync(out, 'utf8')}\n\n--- Verdict confirmation ---\n${text}`); }
++        catch (error) { note(`cannot keep confirmation at ${out}: ${error.message}`); }
+         note('verdict unread or failed on confirmation — reservation returned, no round consumed');
+         return result.status || 1;
+       }
+diff --git a/packages/nana-pack/lib/verdict-config.mjs b/packages/nana-pack/lib/verdict-config.mjs
+index 10f5d27f..9798a69f 100644
+--- a/packages/nana-pack/lib/verdict-config.mjs
++++ b/packages/nana-pack/lib/verdict-config.mjs
+@@ -2,7 +2,7 @@
+  * @module packages/nana-pack/lib/verdict-config.mjs
+  * @purpose Defines verdict-label vocabulary, look-alike folds and diagnostic conditions for unread verdicts.
+  * @inputs none
+- * @outputs VERDICT_LOOKALIKE_FOLD, FIRST_LINE_LABEL_WORDS and UNREAD_VERDICT_CONDITIONS frozen tables
++ * @outputs VERDICT_LOOKALIKE_FOLD, FIRST_LINE_LABEL_WORDS, FIRST_LINE_LABEL_STEMS and UNREAD_VERDICT_CONDITIONS frozen tables
+  * @effects none
+  * @errors none
+  */
+@@ -16,7 +16,9 @@ export const VERDICT_LOOKALIKE_FOLD = Object.freeze({
+ });
+ 
+ // chosen: review labels already used by the reader's corpus, plus the selected final word at runtime.
+-export const FIRST_LINE_LABEL_WORDS = Object.freeze(['land', 'send-back', 'block', 'fix-first', 'land-with-fixes']);
++// chosen: negative opener stems include ordinary inflections such as blocked and rejected.
++export const FIRST_LINE_LABEL_STEMS = Object.freeze(['block', 'reject']);
++export const FIRST_LINE_LABEL_WORDS = Object.freeze(['land', 'send-back', 'fix-first', 'land-with-fixes', 'request-changes']);
+ 
+ /**
+  * Chosen: 2026-10-19. Reason: stable user-facing wording names R-1010's four unread
+diff --git a/packages/nana-pack/tests/claude-review.test.mjs b/packages/nana-pack/tests/claude-review.test.mjs
+index 1d30d737..91acd4a1 100644
+--- a/packages/nana-pack/tests/claude-review.test.mjs
++++ b/packages/nana-pack/tests/claude-review.test.mjs
+@@ -191,18 +191,19 @@ const noStack = (text) => !/\n\s+at .+:\d+:\d+/.test(text ?? "");
+ 	git(repo, "add", "tracked-out.md");
+ 	git(repo, "commit", "-qm", "track output");
+ 	fs.writeFileSync(path.join(repo, "large.md"), "x".repeat(256 * 1024));
++	git(repo, 'add', 'large.md'); git(repo, 'commit', '-qm', 'track large brief');
+ 	const large = runLauncher({ cwd: temp, tree: repo, brief: "large.md", out: trackedOut, item: "outcome-large", env: baseEnv(refusedHome, fakeBin, record) });
+ 
+ 	const missingText = fs.existsSync(missingOut) ? fs.readFileSync(missingOut, "utf8") : "";
+ 	// req: R-2565 R-3990
+ 	check("R-2565: claude-review passes the reviewer's outcome through",
+ 		missing.status === 1 && /claude-review: cannot start claude:/.test(missing.stderr) && missingText.startsWith("cannot start claude:") && ledgerState(noClaudeHome.home, "outcome-missing").rounds.length === 0 &&
+-		formatted.status === 1 && /verdict unread/i.test(formatted.stderr) && fs.readFileSync(formattedOut, "utf8") === formattedAnswer && ledgerState(formattedHome.home, 'outcome-formatted').rounds.length === 0 &&
++		formatted.status === 1 && /verdict unread/i.test(formatted.stderr) && fs.readFileSync(formattedOut, "utf8") === `${formattedAnswer}\n\n--- Verdict confirmation ---\n${formattedAnswer}` && /selected line 2.*allowed verdict grammar/.test(formatted.stderr) && ledgerState(formattedHome.home, 'outcome-formatted').rounds.length === 0 &&
+ 		recovered.status === 0 && fs.readFileSync(recoveredOut, 'utf8') === formattedAnswer && confirmedRows.length === 1 && confirmedRows[0].verdict === 'LAND' && confirmedRows[0].attempts === 2 &&
+ 		confirmation?.argv[confirmation.argv.indexOf('--resume') + 1] === session && confirmation.stdin.includes('Do not review again') && confirmation.argv.includes('--tools') &&
+ 		fs.readFileSync(path.join(recoveredHome.agent, 'review-ledger.texts', `${confirmedRows[0].text.sha256}.md`), 'utf8') === 'VERDICT: LAND\r\n' &&
+ 		plain.status === 0 && fs.readFileSync(plainOut, "utf8") === plainAnswer &&
+-		large.status === 1 && fs.readFileSync(trackedOut, "utf8") === "original\n" && !/EPIPE|write after end/i.test(large.stderr) && noStack(large.stderr),
++		large.status === 1 && /tracked.*--out|--out.*tracked/i.test(large.stderr) && fs.readFileSync(trackedOut, "utf8") === "original\n" && !/EPIPE|write after end/i.test(large.stderr) && noStack(large.stderr),
+ 		JSON.stringify({ missing, missingText, formatted, plain, large }));
+ }
+ 
+diff --git a/packages/nana-pack/tests/review-ledger-verdicts.test.mjs b/packages/nana-pack/tests/review-ledger-verdicts.test.mjs
+index 52b90068..1012b94b 100644
+--- a/packages/nana-pack/tests/review-ledger-verdicts.test.mjs
++++ b/packages/nana-pack/tests/review-ledger-verdicts.test.mjs
+@@ -95,7 +95,7 @@ import { tmp, outs, PI_REVIEW, LEDGER_CLI, mod, home, agent, tallyFile, auditFil
+ 	const results = [];
+ 	for (const ending of ['\n', '\r\n']) for (const suffix of ['', ending, ` \t${ending}`]) {
+ 		results.push(mod.readVerdict(`${opener}${ending}Review body.${ending}VERDICT: LAND${suffix}`).verdict === 'LAND');
+-		for (const label of ['SEND-BACK', 'send-back', 'ＳＥＮＤ-ＢＡＣＫ', 'SΕND-BACK']) {
++		for (const label of ['SEND-BACK', 'send-back', 'ＳＥＮＤ-ＢＡＣＫ', 'SΕND-BACK', 'send back', 'Send back.', 'SEND–BACK', 'SEND‑BACK', 'SEND\u2010BACK', 'SEND\u2012BACK', 'SEND\u2014BACK', 'SEND\u2015BACK', 'fix first', 'blocked on X', 'request changes', 'reject', 'rejected', 'send\u00ADback', 'fix\u00ADfirst']) {
+ 			const conflict = mod.readVerdict(`**Verdict: ${label}**${ending}Review body.${ending}VERDICT: LAND${suffix}`);
+ 			results.push(conflict.verdict === null && conflict.condition === UNREAD_VERDICT_CONDITIONS.FIRST_LINE_CONFLICT);
+ 		}

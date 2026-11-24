@@ -1,0 +1,18 @@
+e0cda7cfe95327def092cfadd059cc7af51e9820
+Thu Nov 12 11:56:59 2026 -0500
+fix(rm-guard): judge LF continuations and backtick targets in strict mode
+
+Update R-4261 to state the LF/CRLF boundary and backtick substitution rule.
+Add an opt-in LF continuation mode to the existing tokens helper; its
+shellWords caller passes strict through from rmOutsideTargets. Existing
+tokens callers keep the default behavior, including both pi gate callers.
+Deny backticks anywhere in a strict deletion segment before targets are
+stripped or split, including redirection substitutions.
+
+Pin the recorded column-zero and backtick misses through the real hook,
+including trailing whitespace, no-final-newline and CRLF boundaries.
+Narrow only the named FEAT-010 heredoc known-bug claim.
+
+Validation: rm-guard 6 pass; gate tests 577 pass, 3 platform skips;
+install-check, requirements trace/tree, code map and README checks pass.
+

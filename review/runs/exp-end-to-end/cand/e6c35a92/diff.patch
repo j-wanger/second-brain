@@ -1,0 +1,36 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 65622f4b..9e0c69e5 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -331,7 +331,7 @@ Artifact: A-089 · context load log · user-home store: <pi agent dir>/nana-cont
+ 
+ | ID | Requirement | Status | Evidence |
+ |---|---|---|---|
+-| R-3747 | WHEN a function's return or raise changes, the planner prompt shall require one must-meet line per known caller stating its observable contract, never "still works" alone, with an example naming a traceback and a NaN. | implemented | `packages/nana-pack/tests/builder-context.test.mjs::R-3747: planner requires each known caller observable contract with traceback and NaN examples` |
++| R-3747 | WHEN a function's return or raise changes, the planner prompt shall require one must-meet line per caller found at plan time by freshly searching the repo for the function's name and by running the project's map impact command, stating its observable contract, never "still works" alone, with an example naming a traceback and a NaN. | implemented | `packages/nana-pack/tests/builder-context.test.mjs::R-3747: planner requires each known caller observable contract with traceback and NaN examples` |
+ | R-3733 | The builder preamble shall end with the frozen bc13 lessons section, delivered to both pi and Claude Code lane builders. | implemented | `packages/nana-pack/tests/builder-context.test.mjs::R-3733: frozen lessons end the preamble and reach both builder runtimes` |
+ | R-3734 | The builder private-helper rule shall direct dropping the leading underscore, updating existing callers, importing the public name and never importing a private name from another module, while requiring the brief to name a shared-module move. | implemented | `packages/nana-pack/tests/builder-context.test.mjs::R-3734: private helpers become public without unnamed shared moves` |
+ | R-3735 | WHEN a brief carries the line `Card: fix` and omits Precedent, pi-worker shall launch at any lane size with one stderr line naming the exception. | implemented | `packages/nana-pack/tests/builder-context.test.mjs::R-3735: fix cards without precedent launch at every lane size with one exception line` |
+diff --git a/packages/nana-pack/prompts/planner.md b/packages/nana-pack/prompts/planner.md
+index 584d2262..34343280 100644
+--- a/packages/nana-pack/prompts/planner.md
++++ b/packages/nana-pack/prompts/planner.md
+@@ -35,4 +35,4 @@ For a reused helper, write its Precedent entry as `call <symbol> (<path:lines>)
+ Mark small fix briefs with the line `Card: fix`; those briefs may omit Precedent. Plans and feature briefs still require Precedent.
+ 
+ For each must-meet test, say what it proves and what exact sentence or result it pins. Keep tests to the requirements of the change.
+-When a change alters what a function returns or raises, list each known caller as its own must-meet line stating the caller's observable contract, never just "still works". For example: "the report has no NaN; the CLI exits non-zero with a message, never a traceback".
++When a change alters what a function returns or raises, list each caller found at plan time by freshly searching the repo for the function's name and by running the project's map impact command as its own must-meet line stating the caller's observable contract, never just "still works". For example: "the report has no NaN; the CLI exits non-zero with a message, never a traceback".
+diff --git a/packages/nana-pack/tests/builder-context.test.mjs b/packages/nana-pack/tests/builder-context.test.mjs
+index b1481903..66bc4de7 100644
+--- a/packages/nana-pack/tests/builder-context.test.mjs
++++ b/packages/nana-pack/tests/builder-context.test.mjs
+@@ -91,7 +91,7 @@ test('R-3737: planner specifies helper calls fix markers and the identical priva
+ // req: R-3747
+ test('R-3747: planner requires each known caller observable contract with traceback and NaN examples', options, () => {
+  const text=planner();
+- assert.ok(text.includes('When a change alters what a function returns or raises, list each known caller as its own must-meet line stating the caller\'s observable contract, never just "still works".'));
++ assert.ok(text.includes('When a change alters what a function returns or raises, list each caller found at plan time by freshly searching the repo for the function\'s name and by running the project\'s map impact command as its own must-meet line stating the caller\'s observable contract, never just "still works".'));
+  assert.ok(text.includes('For example: "the report has no NaN; the CLI exits non-zero with a message, never a traceback".'));
+ });
+ // req: R-3738

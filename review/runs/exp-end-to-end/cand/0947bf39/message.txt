@@ -1,0 +1,15 @@
+0947bf392aab7400472e8fa682036f581470f502
+Mon Oct 19 07:57:26 2026 -0400
+linux-lane-guard: multi-parent outside fixture with SKIP for lane-write-guard
+
+Ubuntu CI's fake HOME sits under /tmp, so the symlink-escape and
+parent-traversal checks in lane-write-guard.test.mjs had no independent
+outside fixture and FAILed/SKIPped against a check that never ran. Try
+HOME then /var/tmp (POSIX) for an outside fixture, skipping a candidate
+already inside the worktree or either permitted temp root and moving to
+the next on any creation error; print one SKIP per title (via a third
+check() argument so the req: R-962 trace rail still sees a bare check()
+call) only when no candidate works at all.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+

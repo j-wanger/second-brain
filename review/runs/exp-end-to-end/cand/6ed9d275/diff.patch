@@ -1,0 +1,314 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 479dba74..bcfb1459 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -334,7 +334,7 @@ Artifact: A-089 · context load log · user-home store: <pi agent dir>/nana-cont
+ | R-3748 | The builder preamble and seat guide shall carry the exact committed-path sentence under Before you report and the chained pre-push scan bullet once. | implemented | `packages/nana-pack/tests/leak-scan.test.mjs::M1: exact preamble sentence and chained seat bullet` |
+ | R-3749 | WHEN only r2-a.log enters a range with two stand-in identity words, the range scanner shall return exactly its indexed count without allowlist bleed from outside the range. | implemented | `packages/nana-pack/tests/leak-scan.test.mjs::M2: identity range has no outside allowlist bleed` |
+ | R-3750 | The range scanner shall read tip blobs rather than dirty files, exclude leaks before base and deleted files, and report renames at their new paths. | implemented | `packages/nana-pack/tests/leak-scan.test.mjs::M3: tip blobs range deletions and new rename paths` |
+-| R-3751 | The range scanner shall match injected native, slash, msys and Windows case variants of home and temp with suffix boundaries, without matching longer home prefixes or symbolic home forms. | implemented | `packages/nana-pack/tests/leak-scan.test.mjs::M4: literal home and temp forms honor suffix boundaries` |
++| R-3751 | The range scanner shall match injected native, slash, msys and Windows case variants of home and temp with suffix boundaries, including both given and real-path spellings on Windows, without matching longer home prefixes or symbolic home forms. | implemented | `packages/nana-pack/tests/leak-scan.test.mjs::M4: literal home and temp forms honor suffix boundaries`, `packages/nana-pack/tests/leak-scan.test.mjs::M4: Windows given and real spellings each count once` |
+ | R-3752 | The CLI, worker leak diagnostics and serialized leak results shall omit matched identity words and injected machine paths. | implemented | `packages/nana-pack/tests/leak-scan.test.mjs::M5: CLI worker and record never echo matched text` |
+ | R-3753 | The leak CLI shall exit 1 on hits or unread over-cap skips, 0 on clean ranges and 2 on unknown refs. | implemented | `packages/nana-pack/tests/leak-scan.test.mjs::M6: CLI blocks hits and unread skips and rejects unknown refs` |
+ | R-3754 | WHEN a lane builder commits its home path or its scan fails, pi-worker shall keep leak hits or an unavailable reason and print diagnostics after build-end without changing outcome or exit. | implemented | `packages/nana-pack/tests/leak-scan.test.mjs::M7: lane end warns after build line without changing outcome or exit` |
+diff --git a/docs/code-map.md b/docs/code-map.md
+index 5de010ca..4dd66363 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -2550,12 +2550,12 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ ### `packages/nana-pack/lib/leak-scan.mjs`
+ 
+ - **purpose** — Scan changed tip blobs and their repository-relative names for identity words and literal machine paths.
+-- **inputs** — Repository cwd, base/tip commit refs, optional digest config, home, real temp root and platform.
++- **inputs** — Repository cwd, base/tip commit refs, optional digest config, home, temp root, platform and real-path resolver.
+ - **outputs** — Counts-only hits, visible skips, and shared diagnostic lines without matched text.
+-- **effects** — disk (checkout-relative config and temp realpath), process (git diff and bounded blob reads)
++- **effects** — disk (checkout-relative config and machine-folder realpath), process (git diff and bounded blob reads)
+ - **errors** — Throws fixed unavailable reasons for config, refs or git failures without echoing inputs.
+ - **callers** — `packages/nana-pack/bin/leak-scan.mjs`, `packages/nana-pack/bin/pi-worker.mjs`, `packages/nana-pack/tests/leak-scan.test.mjs`
+-- **callees** — `packages/nana-pack/lib/leak-scan-config.mjs`, `scripts/identity-scan.mjs`
++- **callees** — `packages/nana-pack/lib/leak-scan-config.mjs`, `packages/nana-pack/lib/real-path.mjs`, `scripts/identity-scan.mjs`
+ 
+ ### `packages/nana-pack/lib/main-ci.mjs`
+ 
+@@ -2938,7 +2938,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **outputs** — realPath(p, opts): the folder's native spelling on disk; gitPathKey(s): s normalized for a git-path compare; fileIdentity(p): the entry's exact bigint {dev, ino}, or null when unavailable
+ - **effects** — disk (reads: realpathSync.native / realpathSync walk up to an existing ancestor, bigint lstatSync)
+ - **errors** — with mustExist, realPath throws the native error when p is missing or when native and typed realpath both fail; otherwise realPath never throws, and fileIdentity never throws
+-- **callers** — `packages/nana-pack/bin/nana-land.mjs`, `packages/nana-pack/bin/pi-review.mjs`, `packages/nana-pack/bin/review-round.mjs`, `packages/nana-pack/lib/context-load-log.mjs`, `packages/nana-pack/lib/gate-rm-inside.ts`, `packages/nana-pack/lib/gate-rm-outside.ts`, `packages/nana-pack/lib/gate-temp-roots.ts`, `packages/nana-pack/tests/context-anatomy.test.mjs`, `packages/nana-pack/tests/gate-rm-outside.test.mjs`, `packages/nana-pack/tests/land-checks.mjs`, `packages/nana-pack/tests/land-ci-edge.test.mjs`, `packages/nana-pack/tests/land-ci-read.test.mjs`, `packages/nana-pack/tests/land-merge.test.mjs`, `packages/nana-pack/tests/land.test.mjs`, `packages/nana-pack/tests/lane-class.test.mjs`, `packages/nana-pack/tests/real-path.test.mjs`, `packages/nana-setup/lib/doctor.mjs`, `packages/nana-setup/lib/hook-health.mjs`, `packages/nana-setup/lib/paths.mjs`, `packages/nana-setup/lib/settings.mjs`, `packages/nana-setup/lib/stale-copies.mjs`, `packages/nana-setup/lib/steps.mjs`, `packages/nana-setup/lib/uninstall.mjs`, `packages/nana-setup/tests/checkout-converge.test.mjs`, `packages/nana-setup/tests/checkout-spelling.test.mjs`, `packages/nana-setup/tests/pi-registration.test.mjs`
++- **callers** — `packages/nana-pack/bin/nana-land.mjs`, `packages/nana-pack/bin/pi-review.mjs`, `packages/nana-pack/bin/review-round.mjs`, `packages/nana-pack/lib/context-load-log.mjs`, `packages/nana-pack/lib/gate-rm-inside.ts`, `packages/nana-pack/lib/gate-rm-outside.ts`, `packages/nana-pack/lib/gate-temp-roots.ts`, `packages/nana-pack/lib/leak-scan.mjs`, `packages/nana-pack/tests/context-anatomy.test.mjs`, `packages/nana-pack/tests/gate-rm-outside.test.mjs`, `packages/nana-pack/tests/land-checks.mjs`, `packages/nana-pack/tests/land-ci-edge.test.mjs`, `packages/nana-pack/tests/land-ci-read.test.mjs`, `packages/nana-pack/tests/land-merge.test.mjs`, `packages/nana-pack/tests/land.test.mjs`, `packages/nana-pack/tests/lane-class.test.mjs`, `packages/nana-pack/tests/real-path.test.mjs`, `packages/nana-setup/lib/doctor.mjs`, `packages/nana-setup/lib/hook-health.mjs`, `packages/nana-setup/lib/paths.mjs`, `packages/nana-setup/lib/settings.mjs`, `packages/nana-setup/lib/stale-copies.mjs`, `packages/nana-setup/lib/steps.mjs`, `packages/nana-setup/lib/uninstall.mjs`, `packages/nana-setup/tests/checkout-converge.test.mjs`, `packages/nana-setup/tests/checkout-spelling.test.mjs`, `packages/nana-setup/tests/pi-registration.test.mjs`
+ - **callees** — —
+ 
+ ### `packages/nana-pack/lib/record-ledger.mjs`
+diff --git a/docs/reviews/leak-guard-windows-2026-11-07/evidence.md b/docs/reviews/leak-guard-windows-2026-11-07/evidence.md
+new file mode 100644
+index 00000000..68f52fd4
+--- /dev/null
++++ b/docs/reviews/leak-guard-windows-2026-11-07/evidence.md
+@@ -0,0 +1,34 @@
++# Windows leak guard fix
++
++## Scope and cause
++
++Feature: FEAT-041. Existing row R-3751 now states given and real-path spellings on Windows; no new IDs or tunables.
++
++Inferred Windows cause: the scanner kept only the given home spelling and only the canonical temp spelling. Native realpath expands short names, so either path could miss a blob written with the other spelling. M7 writes USERPROFILE on Windows inside a canonicalized fixture root; the same mismatch can hide its home hit. No native Windows run was available.
++
++The matcher now imports realPath from the named precedent and unions given and resolved spellings before expanding native, slash and msys forms. One combined regex counts each occurrence once. POSIX behavior stays unchanged. No precedent departure or listed known bug touched. Existing callers in bin/leak-scan.mjs and bin/pi-worker.mjs need no update: the result and error contracts are unchanged.
++
++## Test changes and wrong-code pair
++
++- Added only `M4: Windows given and real spellings each count once` (R-3751). Injects short/long spellings in both directions for home and temp, native/slash/msys forms, CRLF, trailing tab/space and no-final-newline text. Expects exactly one hit.
++- Wrong code first: ran this test with the original given-only machine matcher. Exit 1; new M4 failed with zero hits versus one home hit. After the implementation, exit 0 and all ten checks pass.
++- Existing test edits: shared FAIL diagnostics now include sanitized actual/expected values, operator, source location and child exit status. M7 includes counts, kinds, outcomes and exits from all runs and checks the home hit without dereferencing a possibly missing hit. Temp hits remain allowed because the fixture home is beneath the temp root. No assertions were inverted or tests deleted.
++- Diagnostics omit assertion messages and child output. Machine paths and the injected identity word are redacted. The alias test includes normalized synthetic comparison context.
++
++## Commands and exits before commit
++
++All commands ran at the lane root. Fixtures stayed in OS temp directories. Full suite deferred to CI under AGENTS.md; no model sessions, pushes or CI reads.
++
++| Command | Exit | Result |
++| --- | --- | --- |
++| `node scripts/code-map.mjs --impact packages/nana-pack/lib/leak-scan.mjs` | 0 | Read caller/callee radius before editing code |
++| `node scripts/test.mjs leak-scan --verbose` (wrong-code baseline) | 1 | New alias M4 failed; temporary over-strict M7 assertion also failed on an allowed temp hit, then corrected |
++| `node scripts/test.mjs leak-scan --verbose` (final) | 0 | 10 pass, 0 fail; includes end-to-end M7 |
++| `node scripts/test.mjs real-path --verbose` | 0 | 2 pass, 0 fail |
++| `node scripts/test.mjs requirements-trace --verbose` | 0 | 61 pass, 0 fail; full output in requirements-trace.log |
++| `node scripts/code-map.mjs --write` | 0 | Updated only leak-scan metadata and its realPath edge |
++| `node scripts/code-map.mjs --check` | 0 | 622 modules, 0 problems |
++| `node scripts/readme-check.mjs` | 0 | 1095 claims, 0 problems |
++| `node scripts/lane-class.mjs --root . --files packages/nana-pack/lib/leak-scan.mjs,packages/nana-pack/tests/leak-scan.test.mjs,REQUIREMENTS.md` | 0 | ordinary |
++
++Final leak test output is in leak-scan.log. Generated map changes and this evidence accompany the scoped implementation. Native Windows verification remains for the seat's next CI run.
+diff --git a/docs/reviews/leak-guard-windows-2026-11-07/leak-scan.log b/docs/reviews/leak-guard-windows-2026-11-07/leak-scan.log
+new file mode 100644
+index 00000000..5fe794f7
+--- /dev/null
++++ b/docs/reviews/leak-guard-windows-2026-11-07/leak-scan.log
+@@ -0,0 +1,13 @@
++PASS M1: exact preamble sentence and chained seat bullet
++PASS M2: identity range has no outside allowlist bleed
++PASS M3: tip blobs range deletions and new rename paths
++PASS M4: literal home and temp forms honor suffix boundaries
++PASS M4: Windows given and real spellings each count once
++PASS M6: CLI blocks hits and unread skips and rejects unknown refs
++PASS M7: lane end warns after build line without changing outcome or exit
++PASS M5: CLI worker and record never echo matched text
++PASS M8: build report lines ignore optional leak metadata
++PASS seal: leak file cap is 4194304 bytes
++PASS  packages/nana-pack/tests/leak-scan.test.mjs  10 pass  10.1s
++
++1 files: 1 PASS, 0 FAIL, 0 SKIP, 0 WARN · checks: 10 pass, 0 fail, 0 skip · 10.4s
+diff --git a/docs/reviews/leak-guard-windows-2026-11-07/requirements-trace.log b/docs/reviews/leak-guard-windows-2026-11-07/requirements-trace.log
+new file mode 100644
+index 00000000..774a1ae4
+--- /dev/null
++++ b/docs/reviews/leak-guard-windows-2026-11-07/requirements-trace.log
+@@ -0,0 +1,68 @@
++requirements: 2565 total (2300 implemented · 7 planned · 63 retired · 190 untested · 5 violated); 2307 traced by tests
++ears: 0 rows off form (allowance 0)
++PASS ears: the CLI prints the report line right after the summary line, naming the count and the allowance 
++PASS REQUIREMENTS.md and the markers the suite carries agree 
++PASS rail roots equal the package test roots and two app roots collected by npm test 
++PASS no collected test root has nested test files outside fixture directories 
++PASS the rail read the whole file and traced something 
++PASS ears: a two-shall row and a no-shall row are counted, a retired one is not 
++PASS ears: over the allowance each off-form row is a problem, at the allowance none 
++PASS seal: EARS_ALLOWANCE is 0 (G-015) 
++PASS this repo: zero rows off form 
++PASS seal: EARS_ALLOWANCE equals the measured off-form count (no stale headroom) 
++PASS R-1000: CRLF ledger and general rows are read and clean 
++PASS R-1000: spaces and tab after closing pipes are read and clean 
++PASS R-1001: CRLF row missing its closing pipe fails at REQUIREMENTS.md:4 
++PASS R-1000: CRLF test-file marker traces its four-digit row 
++PASS R-1000: both four-digit row prefixes load 
++PASS R-1000: TS markers accept four-digit R/G and reject zero, five and non-ASCII digits 
++PASS R-1000: invalid row ID R-0123 is rejected 
++PASS R-1000: invalid row ID R-10000 is rejected 
++PASS R-1000: invalid row ID R-１２３ is rejected 
++PASS R-1001: missing closing pipe names REQUIREMENTS.md:5 
++PASS R-1001: missing closing pipe names REQUIREMENTS-general.md:5 
++PASS R-1001: zero-width space after closing pipe names REQUIREMENTS.md:5 
++PASS R-1001: zero-width space after closing pipe names REQUIREMENTS-general.md:5 
++PASS R-1001: fenced example names REQUIREMENTS.md:6 
++PASS R-1001: fenced example names REQUIREMENTS-general.md:6 
++PASS R-1001: R candidate names REQUIREMENTS.md:5 
++PASS R-1001: R candidate names REQUIREMENTS-general.md:5 
++PASS R-1001: G candidate names REQUIREMENTS.md:5 
++PASS R-1001: G candidate names REQUIREMENTS-general.md:5 
++PASS R-1001: U+2028 inside a cell is read and clean 
++PASS R-1001: U+0085 inside a cell is read and clean 
++PASS R-1001: U+200B after closing pipe names REQUIREMENTS.md:4 
++PASS R-1000: both rails remove exactly one BOM from a double-BOM first-line row 
++PASS R-1001: U+0085, U+FEFF and U+00A0 around row cells and after the pipe read 
++PASS R-1001: a leading BOM before the first row is ignored 
++PASS R-1000: a BOM and comma or U+2028 separated first-line marker list traces 
++PASS R-1001: U+200B after the closing pipe fails at REQUIREMENTS.md:4 
++PASS R-1000: Python rail reads four-digit R/G rows 
++PASS R-1000: Python row grammar rejects leading-zero, five-digit and non-ASCII IDs 
++PASS R-1000: Python markers accept four-digit R/G and reject zero, five and non-ASCII digits 
++PASS R-1001: Python reads U+0085, U+FEFF and U+00A0 around row cells and after the pipe 
++PASS R-1001: Python ignores a leading BOM before the first row 
++PASS R-1000: Python leaves the second BOM before a double-BOM first-line row 
++PASS R-1000: Python BOM-prefixed scanned marker reads comma and U+2028 separators 
++PASS R-1001: Python rejects U+200B after closing pipe at REQUIREMENTS.md:4 
++PASS R-1001: Python U+2028 inside a cell is read and clean 
++PASS R-1001: Python U+0085 inside a cell is read and clean 
++PASS R-1001: Python U+200B after closing pipe names REQUIREMENTS.md:4 
++PASS R-1001: Python CRLF ledger and general rows are read and clean 
++PASS R-1001: Python spaces and tab after closing pipes are read and clean 
++PASS R-1001: Python CRLF row missing its closing pipe fails at REQUIREMENTS.md:4 
++PASS R-1001: Python missing closing pipe names REQUIREMENTS.md:5 
++PASS R-1001: Python missing closing pipe names REQUIREMENTS-general.md:5 
++PASS R-1001: Python zero-width space after closing pipe names REQUIREMENTS.md:5 
++PASS R-1001: Python zero-width space after closing pipe names REQUIREMENTS-general.md:5 
++PASS R-1001: Python fenced example names REQUIREMENTS.md:6 
++PASS R-1001: Python fenced example names REQUIREMENTS-general.md:6 
++PASS R-1001: Python R candidate names REQUIREMENTS.md:5 
++PASS R-1001: Python R candidate names REQUIREMENTS-general.md:5 
++PASS R-1001: Python G candidate names REQUIREMENTS.md:5 
++PASS R-1001: Python G candidate names REQUIREMENTS-general.md:5 
++
++all passed
++PASS  packages/nana-pack/tests/requirements-trace.test.mjs  61 pass  4.4s
++
++1 files: 1 PASS, 0 FAIL, 0 SKIP, 0 WARN · checks: 61 pass, 0 fail, 0 skip · 4.8s
+diff --git a/packages/nana-pack/lib/leak-scan.mjs b/packages/nana-pack/lib/leak-scan.mjs
+index 4dbc5ae6..1c436c9d 100644
+--- a/packages/nana-pack/lib/leak-scan.mjs
++++ b/packages/nana-pack/lib/leak-scan.mjs
+@@ -1,9 +1,9 @@
+ /**
+  * @module packages/nana-pack/lib/leak-scan.mjs
+  * @purpose Scan changed tip blobs and their repository-relative names for identity words and literal machine paths.
+- * @inputs Repository cwd, base/tip commit refs, optional digest config, home, real temp root and platform.
++ * @inputs Repository cwd, base/tip commit refs, optional digest config, home, temp root, platform and real-path resolver.
+  * @outputs Counts-only hits, visible skips, and shared diagnostic lines without matched text.
+- * @effects disk (checkout-relative config and temp realpath), process (git diff and bounded blob reads)
++ * @effects disk (checkout-relative config and machine-folder realpath), process (git diff and bounded blob reads)
+  * @errors Throws fixed unavailable reasons for config, refs or git failures without echoing inputs.
+  */
+ import { execFileSync } from 'node:child_process';
+@@ -11,6 +11,7 @@ import { readFileSync, realpathSync } from 'node:fs';
+ import { homedir, tmpdir } from 'node:os';
+ import { countIdentityWords, validateConfig } from '../../../scripts/identity-scan.mjs';
+ import { LEAK_FILE_MAX_BYTES } from './leak-scan-config.mjs';
++import { realPath } from './real-path.mjs';
+ 
+ function machineForms(value, platform) {
+   if (!value) return [];
+@@ -19,21 +20,22 @@ function machineForms(value, platform) {
+   if (platform === 'win32' && /^[a-z]:\//i.test(slash)) forms.push(`/${slash[0]}/${slash.slice(3)}`);
+   return [...new Set(forms)].filter(Boolean);
+ }
+-function machineCount(text, value, platform) {
+-  const forms = machineForms(value, platform);
++function machineCount(text, value, platform, resolveRealPath) {
++  const spellings = platform === 'win32' && value ? [value, resolveRealPath(value)] : [value];
++  const forms = [...new Set(spellings.flatMap(spelling=>machineForms(spelling, platform)))];
+   if (!forms.length) return 0;
+   const escaped = forms.sort((a,b)=>b.length-a.length).map(form=>form.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));
+   const pattern = new RegExp(`(?:${escaped.join('|')})(?=[\\\\/"'\\s]|$)`, platform === 'win32' ? 'gi' : 'g');
+   return [...text.matchAll(pattern)].length;
+ }
+ 
+-export function scanCommitRange({ cwd = process.cwd(), base, tip, config, home = homedir(), tmp, platform = process.platform } = {}) {
++export function scanCommitRange({ cwd = process.cwd(), base, tip, config, home = homedir(), tmp, platform = process.platform, realPath: resolveRealPath = realPath } = {}) {
+   try {
+     config ??= JSON.parse(readFileSync(new URL('../../../identity-scan.config.json', import.meta.url), 'utf8'));
+     validateConfig(config);
+   } catch { throw new Error('identity config unavailable'); }
+   if (tmp === undefined) {
+-    try { tmp = realpathSync.native(tmpdir()); }
++    try { tmp = platform === 'win32' ? tmpdir() : realpathSync.native(tmpdir()); }
+     catch { throw new Error('temp root unavailable'); }
+   }
+   const git = (args, maxBuffer = Infinity) => {
+@@ -58,7 +60,7 @@ export function scanCommitRange({ cwd = process.cwd(), base, tip, config, home =
+     counts.forEach((count,wordIndex)=> {if(count) hits.push({path:file,kind:'identity',wordIndex,count});});
+     const text = `${file}\n${content}`;
+     for (const [kind,value] of [['home',home],['temp',tmp]]) {
+-      const count = machineCount(text,value,platform);
++      const count = machineCount(text,value,platform,resolveRealPath);
+       if (count) hits.push({path:file,kind,count});
+     }
+   }
+diff --git a/packages/nana-pack/tests/leak-scan.test.mjs b/packages/nana-pack/tests/leak-scan.test.mjs
+index 0e3ff140..26b64cd2 100644
+--- a/packages/nana-pack/tests/leak-scan.test.mjs
++++ b/packages/nana-pack/tests/leak-scan.test.mjs
+@@ -22,19 +22,33 @@ const root = fileURLToPath(new URL('../../../', import.meta.url));
+ const temp = fs.realpathSync.native(tmpDir(path.join(os.tmpdir(), 'leak-guard-')));
+ const word = 'quux';
+ const config = { wordDigests: [createHash('sha256').update(word).digest('hex')], wordLengths: [4], allowlist: [{path:'outside.log',counts:[1],reason:'byte-pinned'}] };
+-let failures = 0, serial = 0;
++let failures = 0, serial = 0, detail;
++// Never print assertion messages or child output: either can contain matched text.
++function safeDetail(value) {
++  if (typeof value === 'string') {
++    for (const secret of [word, temp, os.homedir(), os.tmpdir(), process.env.HOME, process.env.USERPROFILE].filter(Boolean)) value=value.replaceAll(secret,'<redacted>');
++    return value.replace(/[A-Za-z]:[\\/][^\s"']*/g,'<machine-path>').replace(/\/(?:[^\s/"']+\/)+[^\s"']*/g,'<machine-path>');
++  }
++  if (Array.isArray(value)) return value.map(safeDetail);
++  if (value && typeof value === 'object') return Object.fromEntries(Object.entries(value).map(([key,item])=>[key,safeDetail(item)]));
++  return value;
++}
+ async function check(title, fn) {
+   let timer;
+-  const started=Date.now();
++  const started=Date.now(); detail={};
+   try {
+     await Promise.race([Promise.resolve().then(fn), new Promise((_, reject) => {timer=setTimeout(()=>reject(Error('case limit')), 60000);})]);
+     assert.ok(Date.now()-started<=60000,'case exceeded limit');
+     console.log('PASS', title);
+-  } catch (error) { failures++; console.log('FAIL', title, error.code ?? error.name); }
++  } catch (error) {
++    failures++;
++    console.log('FAIL', title, JSON.stringify(safeDetail({error:error.code ?? error.name,operator:error.operator,actual:error.actual,expected:error.expected,detail,at:error.stack?.split('\n').filter(line=>line.trimStart().startsWith('at ')).slice(0,2)})));
++  }
+   finally { clearTimeout(timer); }
+ }
+ function run(command, args, cwd, options={}) {
+   const r=spawnSync(command,args,{cwd,encoding:'utf8',timeout:20000,...options});
++  detail={...detail,child:{exit:r.status,signal:r.signal,error:r.error?.code}};
+   assert.equal(r.error,undefined); return r;
+ }
+ function git(cwd,...args) {
+@@ -85,6 +99,23 @@ await check('M4: literal home and temp forms honor suffix boundaries',async()=>{
+   const f=fixture();put(f.cwd,'negative.log','/home/abc/x ~/x $HOME/x');put(f.cwd,'temp.log','/scratch/fixture/x');commit(f.cwd);
+   assert.deepEqual(scanCommitRange(options(f)).hits,[{path:'temp.log',kind:'temp',count:1}]);
+ });
++// req: R-3751
++await check('M4: Windows given and real spellings each count once',async()=>{
++  const {scanCommitRange}=await api();
++  const short='C:\\Users\\FIXTUR~1', long='C:\\Users\\fixture-user';
++  for (const [given,real] of [[short,long],[long,short]]) {
++    for (const kind of ['home','temp']) {
++      for (const spelling of [given,real]) {
++        for (const text of [spelling+'\\log',spelling.replaceAll('\\','/')+'/log',`/c/${spelling.slice(3).replaceAll('\\','/')}/log \t\r\n`]) {
++          const f=fixture();put(f.cwd,'alias.log',text);commit(f.cwd);
++          detail={kind,given:given===short?'short':'long',real:real===short?'short':'long',normalized:text.replaceAll('\\','/').replaceAll(short.replaceAll('\\','/'),'<short>').replaceAll(long.replaceAll('\\','/'),'<long>').replaceAll('/c/Users/','<msys>/')};
++          const opts={...options(f),platform:'win32',[kind==='home'?'home':'tmp']:given,realPath:value=>value===given?real:value};
++          assert.deepEqual(scanCommitRange(opts),{hits:[{path:'alias.log',kind,count:1}],skipped:[]});
++        }
++      }
++    }
++  }
++});
+ // req: R-3753
+ await check('M6: CLI blocks hits and unread skips and rejects unknown refs',async()=>{
+   const {LEAK_FILE_MAX_BYTES}=await import('../lib/leak-scan-config.mjs');
+@@ -117,10 +148,12 @@ await check('M7: lane end warns after build line without changing outcome or exi
+     const env={...process.env,HOME:home,USERPROFILE:home,PI_CODING_AGENT_DIR:agent,PI_CODING_AGENT_SESSION_DIR:path.join(temp,'sessions'),PATH:bin+path.delimiter+process.env.PATH,FIXTURE_LEAK:mode==='leak'?'yes':'no'};
+     const r=run(process.execPath,[...(mode==='failure'?['--import',preload]:[]),path.join(root,'packages/nana-pack/bin/pi-worker.mjs'),'--poll','60','--out',path.join(temp,'out.md'),'--lane','fixture','--brief',brief],lane,{env});
+     const end=fs.readFileSync(ledger,'utf8').trim().split('\n').map(JSON.parse).at(-1);workerRuns.push({r,end,home});
++    detail={mode,exit:r.status,outcome:end.outcome,recordExit:end.exit,leaks:end.leaks};
+     assert.equal(r.status,0);assert.equal(end.outcome,'ok');assert.equal(end.exit,0);
+   }
+   const [clean,leak,failure]=workerRuns;
+-  assert.deepEqual(clean.end.leaks,{hits:[],skipped:[]});assert.equal(leak.end.leaks.hits[0].kind,'home');
++  detail={runs:workerRuns.map(({r,end})=>({exit:r.status,outcome:end.outcome,leaks:end.leaks}))};
++  assert.deepEqual(clean.end.leaks,{hits:[],skipped:[]});assert.deepEqual(leak.end.leaks.hits.filter(hit=>hit.kind==='home').map(hit=>({kind:hit.kind,count:hit.count})),[{kind:'home',count:1}]);
+   const line='pi-worker: leak: build.log: home path ×1';assert.ok(leak.r.stderr.includes(line));const endIndex=leak.r.stderr.indexOf('pi-worker: build record:');assert.ok(endIndex>=0);assert.ok(leak.r.stderr.indexOf(line)>endIndex);
+   assert.equal(typeof failure.end.leaks.unavailable,'string');assert.equal(failure.r.stderr.split('pi-worker: leak scan unavailable:').length,2);
+ });

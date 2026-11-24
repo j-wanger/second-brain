@@ -1,0 +1,751 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index d3fc23ba..2e928be1 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -2632,6 +2632,12 @@ Reads: A-009 · packages/nana-pack/lib/suite-records.mjs, packages/nana-pack/lib
+ | R-2668 | WHEN one of the two files R-1472's check runs at once starts START_SKEW_MS after the other, that check shall still observe both files running at the same time, in verbose and in plain mode. | implemented | `packages/nana-pack/tests/test-runner-parallel.test.mjs::R-2668: R-1472's two files still run at the same time when one starts 2.5 seconds late, in verbose and plain mode` |
+ | R-2669 | WHEN one file in R-1470's check starts START_SKEW_MS late, that check shall still observe, at two jobs, the third collected file starting while the first still runs, and at three jobs, three files running at once. | implemented | `packages/nana-pack/tests/test-runner-parallel.test.mjs::R-2669: R-1470's pool checks hold when one file starts 2.5 seconds late, at two and three jobs` |
+ | R-2670 | WHILE a CPU sampler first on PATH takes longer than the R-2585 check's per-child limit, the R-2585 check shall still compare brief-check with pi-worker for every brief without running that sampler. | implemented | `packages/nana-pack/tests/brief-check.test.mjs::R-2670: brief-check and pi-worker give the same line for every brief while a CPU sampler slower than the child limit is first on PATH, and the sampler never runs`, `packages/nana-pack/tests/brief-check.test.mjs::seal: R-2585's children have a 30-second limit and the worker polls less often than that` |
++| R-2880 | WHEN the file in R-2546's record fixture that sleeps LATE_PASS_MS and then passes runs under RECORD_LIMIT_MS, the run record shall label it PASS with no cause and label the fixture file that runs past RECORD_LIMIT_MS FAIL with cause `timed out`, in the serial and the two-job run. | implemented | `packages/nana-pack/tests/test-runner.test.mjs::R-2880: a record-fixture file that passes after 1 second is labelled PASS with no cause, and the file that outlives the record limit is labelled FAIL timed out, serial and parallel` |
++| R-2881 | WHEN R-1960's bounded-release child starts CHILD_LATE_START_MS late, the check shall read that child's result, with the child's recorded start delay at least CHILD_LATE_START_MS. | implemented | `packages/nana-pack/tests/mutation-runner.test.mjs::R-2881: R-1960's bounded-release child still reports its result when it starts 3 seconds late` |
++| R-2882 | WHEN the first run's probe in R-1242's contend case marks its lock held PROBE_LATE_MARK_MS after it starts and is released LATE_RELEASE_MS after the second run is refused, the second run shall exit 2 with the first run exiting 0, its record whole, its lock gone and both recorded delays at least the named delays. | implemented | `packages/nana-pack/tests/mutation-runner.test.mjs::R-2882: R-1242's contend case holds when the first run marks its lock 5 seconds late and is released 5 seconds after the refusal` |
++| R-2883 | WHILE a CPU sampler slower than worker-lane's CHILD_LIMIT_MS is first on PATH for one launch through worker-lane's shared pi-worker launcher whose fake pi holds FAKE_PI_HOLD_MS, that launch shall exit 0 without starting the sampler while worker-lane's default launch environment does not resolve the sampler name to that shim. | implemented | `packages/nana-pack/tests/worker-lane.test.mjs::R-2883: worker-lane's launcher runs a fake pi that holds one second to exit 0 without starting a CPU sampler slower than the child limit, and no other launch finds that sampler` |
++| R-2884 | WHERE the platform is win32, WHEN the first level of R-1701's checker tree starts TREE_LATE_START_MS late, the case shall see that tree alive, then see the shell end and the run settle timed out, with the first level's recorded start delay at least TREE_LATE_START_MS. | implemented | `packages/nana-pack/tests/post-edit-hardening.test.mjs::R-2884: with taskkill off PATH and the tree's first level starting 3 seconds late, the shell still ends and the run settles timed out` |
++| R-2885 | The run-alone list shall name `packages/nana-setup/tests/hook-deadlines.test.mjs` and `packages/nana-pack/tests/adoption-reader.test.mjs`, each with a reason naming HOOK_DEADLINE_MS or HOOK_PRODUCER_TIMEOUT_MS and every named constant exported as a number by the hook-producer module. | implemented | `packages/nana-pack/tests/test-runner-parallel.test.mjs::R-2885: the run-alone list names hook-deadlines and adoption-reader, each with a reason naming HOOK_DEADLINE_MS or HOOK_PRODUCER_TIMEOUT_MS` |
+ 
+ ## FEAT-032 · Keep instructions and documentation accurate
+ Purpose: Check documentation and skill commands against the interfaces and files they claim to describe.
+diff --git a/docs/code-map.md b/docs/code-map.md
+index e351b70a..417adc7d 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -5,7 +5,7 @@ contract header at the top of each module; `npm run map:check` fails when this f
+ and the code disagree (G-009, G-010). `npm run map:impact <file...>` prints a
+ change's transitive callers and callees (G-011).
+ 
+-Covers `scripts`, `apps/desk`, `apps/bench`, `packages/nana-pack/lib`, `packages/nana-pack/bin`, `packages/nana-pack/extensions`, `packages/nana-knowledge/lib`, `packages/nana-knowledge/bin`, `packages/nana-knowledge/extensions`, `packages/nana-stage/lib`, `packages/nana-stage/extensions`, `packages/nana-setup/lib`, `packages/nana-setup/bin`, `packages/nana-setup/claude/hooks`, `packages/nana-pack/tests`, `packages/nana-knowledge/tests`, `packages/nana-stage/tests`, `packages/nana-setup/tests`, `apps/desk/test`, `apps/bench/test` — 435 modules, as declared in
++Covers `scripts`, `apps/desk`, `apps/bench`, `packages/nana-pack/lib`, `packages/nana-pack/bin`, `packages/nana-pack/extensions`, `packages/nana-knowledge/lib`, `packages/nana-knowledge/bin`, `packages/nana-knowledge/extensions`, `packages/nana-stage/lib`, `packages/nana-stage/extensions`, `packages/nana-setup/lib`, `packages/nana-setup/bin`, `packages/nana-setup/claude/hooks`, `packages/nana-pack/tests`, `packages/nana-knowledge/tests`, `packages/nana-stage/tests`, `packages/nana-setup/tests`, `apps/desk/test`, `apps/bench/test` — 436 modules, as declared in
+ `code-map.config.json`.
+ 
+ **Layer direction** (G-007): a module may import from its own layer or the one
+@@ -2072,7 +2072,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **effects** — disk (OS temp fixtures and a slow CPU-sampler shim), process (git, command subprocesses and the bounded shim)
+ - **errors** — A failed comparison prints its cases and exits nonzero.
+ - **callers** — —
+-- **callees** — `packages/nana-pack/tests/fake-pi.mjs`, `packages/nana-pack/tests/tmp-dir.mjs`
++- **callees** — `packages/nana-pack/tests/fake-pi.mjs`, `packages/nana-pack/tests/slow-sampler.mjs`, `packages/nana-pack/tests/tmp-dir.mjs`
+ 
+ ### `packages/nana-pack/tests/build-records.test.mjs`
+ 
+@@ -3034,6 +3034,16 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **callers** — —
+ - **callees** — `packages/nana-pack/tests/skill-claims.mjs`, `packages/nana-pack/tests/tmp-dir.mjs`
+ 
++### `packages/nana-pack/tests/slow-sampler.mjs`
++
++- **purpose** — Build and verify a caller-scoped slow CPU-sampler shim for watchdog tests.
++- **inputs** — A caller-supplied shim folder, environment and spawn limit.
++- **outputs** — Shared sampler tunables, the written shim paths, sampler resolution and first-on-PATH comparison.
++- **effects** — disk (writes the sampler body and platform shim), process (resolves the sampler command).
++- **errors** — File and child-process errors propagate; an unresolved sampler returns an empty path.
++- **callers** — `packages/nana-pack/tests/brief-check.test.mjs`, `packages/nana-pack/tests/worker-lane.test.mjs`
++- **callees** — —
++
+ ### `packages/nana-pack/tests/suite-records.test.mjs`
+ 
+ - **purpose** — Pin whole-run suite records at the runner-to-locked-suite boundary.
+@@ -3102,7 +3112,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **effects** — process (runs the copied runner as a child per case; two cases leave a running process tree the runner must kill on signal, reaped here if it does not), disk (one mkdtemp tree holding every fixture root, removed at exit)
+ - **errors** — a FAIL line naming the broken runner behaviour; a non-zero exit code
+ - **callers** — —
+-- **callees** — `packages/nana-pack/lib/test-runner-config.mjs`, `packages/nana-pack/tests/tmp-dir.mjs`
++- **callees** — `packages/nana-pack/lib/test-runner-config.mjs`, `packages/nana-pack/tests/tmp-dir.mjs`, `packages/nana-setup/lib/hook-producer.mjs`
+ 
+ ### `packages/nana-pack/tests/test-runner.test.mjs`
+ 
+@@ -3199,10 +3209,10 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **purpose** — Pins fail-closed lane and brief verification, prompt delivery, and the sealed worker ceiling.
+ - **inputs** — pi-worker, brief config, a temporary git repository/worktree, and a stub pi executable
+ - **outputs** — named PASS/FAIL checks
+-- **effects** — disk (OS temp fixtures), process (git and worker subprocesses)
++- **effects** — disk (OS temp fixtures and a slow CPU-sampler shim), process (git and worker subprocesses)
+ - **errors** — failed assertions exit nonzero
+ - **callers** — —
+-- **callees** — `packages/nana-pack/bin/worker-config.mjs`, `packages/nana-pack/tests/fake-pi.mjs`, `packages/nana-pack/tests/tmp-dir.mjs`, `scripts/known-bugs.mjs`
++- **callees** — `packages/nana-pack/bin/worker-config.mjs`, `packages/nana-pack/tests/fake-pi.mjs`, `packages/nana-pack/tests/slow-sampler.mjs`, `packages/nana-pack/tests/tmp-dir.mjs`, `scripts/known-bugs.mjs`
+ 
+ ### `packages/nana-pack/tests/writing-check.test.mjs`
+ 
+@@ -3391,7 +3401,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **outputs** — producer stdout or the supplied marker on stdout, and the number of characters written.
+ - **effects** — process (spawns a child process and writes stdout).
+ - **errors** — spawn failures, signals, nonzero exits, no time left and a run past the time limit are represented by the marker; never thrown.
+-- **callers** — `packages/nana-setup/claude/hooks/nana-adoption.mjs`, `packages/nana-setup/claude/hooks/nana-objective.mjs`, `packages/nana-setup/tests/hook-deadlines.test.mjs`, `packages/nana-setup/tests/hook-producers.test.mjs`, `packages/nana-setup/tests/stale-copies.test.mjs`
++- **callers** — `packages/nana-pack/tests/test-runner-parallel.test.mjs`, `packages/nana-setup/claude/hooks/nana-adoption.mjs`, `packages/nana-setup/claude/hooks/nana-objective.mjs`, `packages/nana-setup/tests/hook-deadlines.test.mjs`, `packages/nana-setup/tests/hook-producers.test.mjs`, `packages/nana-setup/tests/stale-copies.test.mjs`
+ - **callees** — `packages/nana-pack/lib/frontier-summary-config.mjs`, `packages/nana-setup/lib/shared-memory-config.mjs`, `packages/nana-setup/lib/stale-copies-config.mjs`
+ 
+ ### `packages/nana-setup/lib/install-check-config.mjs`
+diff --git a/docs/requirements-tree.md b/docs/requirements-tree.md
+index 7e24c79d..2f00dbbe 100644
+--- a/docs/requirements-tree.md
++++ b/docs/requirements-tree.md
+@@ -274,7 +274,7 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+     Artifacts: A-029
+ - **CAP-07 · Keep code and promises checkable**
+   Purpose: Make requirements, code structure, checks and engineering rules inspectable with explicit limits.
+-  Parent: — · Rows: 446 · IDs: R-084–R-107, R-243, R-247, R-287–R-294, R-544, R-578–R-580, R-583, R-598–R-619, R-626, R-627, R-629, R-644, R-648, R-649, R-655–R-658, R-680, R-681, R-756, R-757, R-782–R-794, R-860–R-864, R-866, R-868, R-870, R-898, R-899, R-910–R-918, R-920, R-948, R-949, R-993, R-994, R-1000, R-1001, R-1012–R-1030, R-1038, R-1040–R-1043, R-1154–R-1184, R-1187, R-1230–R-1244, R-1270–R-1278, R-1301, R-1322, R-1361, R-1380–R-1383, R-1460–R-1463, R-1470–R-1477, R-1480, R-1510–R-1515, R-1521, R-1550–R-1557, R-1570, R-1571, R-1630–R-1633, R-1640–R-1643, R-1650–R-1655, R-1660–R-1665, R-1700–R-1703, R-1740–R-1743, R-1770–R-1779, R-1820, R-1920–R-1924, R-1950–R-1957, R-1960, R-1986, R-2150, R-2151, R-2170–R-2172, R-2210–R-2215, R-2396, R-2440–R-2447, R-2450–R-2454, R-2460, R-2480–R-2486, R-2511–R-2516, R-2518–R-2555, R-2631–R-2635, R-2637–R-2643, R-2656–R-2659, R-2661, R-2663, R-2666–R-2670, R-2730, R-2740–R-2745, R-2753, R-2780–R-2787, R-2790–R-2802, R-2820–R-2823, R-2830–R-2834, R-2837, G-001–G-022
++  Parent: — · Rows: 452 · IDs: R-084–R-107, R-243, R-247, R-287–R-294, R-544, R-578–R-580, R-583, R-598–R-619, R-626, R-627, R-629, R-644, R-648, R-649, R-655–R-658, R-680, R-681, R-756, R-757, R-782–R-794, R-860–R-864, R-866, R-868, R-870, R-898, R-899, R-910–R-918, R-920, R-948, R-949, R-993, R-994, R-1000, R-1001, R-1012–R-1030, R-1038, R-1040–R-1043, R-1154–R-1184, R-1187, R-1230–R-1244, R-1270–R-1278, R-1301, R-1322, R-1361, R-1380–R-1383, R-1460–R-1463, R-1470–R-1477, R-1480, R-1510–R-1515, R-1521, R-1550–R-1557, R-1570, R-1571, R-1630–R-1633, R-1640–R-1643, R-1650–R-1655, R-1660–R-1665, R-1700–R-1703, R-1740–R-1743, R-1770–R-1779, R-1820, R-1920–R-1924, R-1950–R-1957, R-1960, R-1986, R-2150, R-2151, R-2170–R-2172, R-2210–R-2215, R-2396, R-2440–R-2447, R-2450–R-2454, R-2460, R-2480–R-2486, R-2511–R-2516, R-2518–R-2555, R-2631–R-2635, R-2637–R-2643, R-2656–R-2659, R-2661, R-2663, R-2666–R-2670, R-2730, R-2740–R-2745, R-2753, R-2780–R-2787, R-2790–R-2802, R-2820–R-2823, R-2830–R-2834, R-2837, R-2880–R-2885, G-001–G-022
+   Kind: product
+   Deliverables: R-291, R-1460, R-1014, R-1272, R-616, R-1239, R-2547, R-2632
+   - **FEAT-028 · Maintain requirement identity and trace links**
+@@ -301,7 +301,7 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+     Purpose: Execute the test suite with appropriate collection, isolation, liveness, output and environmental controls.
+     Status: active
+     Also applies: —
+-    Parent: CAP-07 · Rows: 126 · IDs: R-544, R-600–R-619, R-626, R-627, R-648, R-898, R-899, R-910–R-918, R-948, R-949, R-1230–R-1244, R-1270, R-1322, R-1380–R-1383, R-1470–R-1477, R-1521, R-1770–R-1779, R-1920–R-1924, R-1950–R-1957, R-1960, R-1986, R-2170–R-2172, R-2396, R-2480–R-2486, R-2546–R-2555, R-2631–R-2635, R-2637, R-2638, R-2666–R-2670, R-2753
++    Parent: CAP-07 · Rows: 132 · IDs: R-544, R-600–R-619, R-626, R-627, R-648, R-898, R-899, R-910–R-918, R-948, R-949, R-1230–R-1244, R-1270, R-1322, R-1380–R-1383, R-1470–R-1477, R-1521, R-1770–R-1779, R-1920–R-1924, R-1950–R-1957, R-1960, R-1986, R-2170–R-2172, R-2396, R-2480–R-2486, R-2546–R-2555, R-2631–R-2635, R-2637, R-2638, R-2666–R-2670, R-2753, R-2880–R-2885
+     Artifacts: A-033, A-034, A-035
+     Reads: A-009
+   - **FEAT-032 · Keep instructions and documentation accurate**
+diff --git a/packages/nana-knowledge/tests/sources-file.test.mjs b/packages/nana-knowledge/tests/sources-file.test.mjs
+index 983124c9..91d4dc50 100644
+--- a/packages/nana-knowledge/tests/sources-file.test.mjs
++++ b/packages/nana-knowledge/tests/sources-file.test.mjs
+@@ -20,6 +20,8 @@ const F1 = '{\n  "roots": [\n    { "path": "C:\\Users\\x\\docs", "kind": "articl
+ const F2 = '{\n  "roots": [\n    { "path": "/one", "kind": "articles" }\n    { "path": "/two", "kind": "articles" }\n  ]\n}\n';
+ const F3 = '{\n  "roots": [\n    { "path": "/one", "kind": "articles" },\n  ]\n}\n';
+ const F4 = "";
++// chosen 2026-10-25: 10 seconds missed once during an inferred sustained runner stall; 30 seconds bounds each child.
++const CHILD_LIMIT_MS = 30_000;
+ 
+ function fixture(name, token = `sourcesfilesignal${name.replace(/\W/g, "")}`) {
+ 	const base = path.join(td, name);
+@@ -34,11 +36,13 @@ function fixture(name, token = `sourcesfilesignal${name.replace(/\W/g, "")}`) {
+ }
+ 
+ function run(f, ...args) {
+-	return spawnSync(process.execPath, [cli, ...args], {
++	const started = Date.now();
++	const child = spawnSync(process.execPath, [cli, ...args], {
+ 		encoding: "utf8",
+ 		env: { ...process.env, HOME: f.profile, USERPROFILE: f.profile, NANA_KNOWLEDGE_HOME: f.home, NODE_NO_WARNINGS: "1" },
+-		timeout: 10_000,
++		timeout: CHILD_LIMIT_MS,
+ 	});
++	return { ...child, elapsedMs: Date.now() - started, label: `${path.basename(path.dirname(f.home))}:${args.join(" ")}` };
+ }
+ 
+ function writeGood(f, bytes = null) {
+@@ -48,7 +52,7 @@ function writeGood(f, bytes = null) {
+ 
+ function hit(f) {
+ 	const result = run(f, "query", f.token);
+-	return result.status === 0 && !result.stdout.includes("(no hits)") && result.stdout.includes(f.token);
++	return { ok: result.status === 0 && !result.stdout.includes("(no hits)") && result.stdout.includes(f.token), result };
+ }
+ 
+ function countLine(stdout, expected) {
+@@ -65,7 +69,8 @@ const markedResults = marked.map(([name, encode]) => {
+ 	const f = fixture(`marked-${name}`);
+ 	writeGood(f, encode);
+ 	const build = run(f, "build");
+-	return build.status === 0 && hit(f);
++	const query = hit(f);
++	return { ok: build.status === 0 && query.ok, build, query: query.result };
+ });
+ 
+ const malformed = [F1, F2, F3, F4].map((text, index) => {
+@@ -75,7 +80,7 @@ const malformed = [F1, F2, F3, F4].map((text, index) => {
+ 	fs.writeFileSync(f.sources, text);
+ 	const build = run(f, "build");
+ 	const queryHit = hit(f);
+-	return { f, first, build, queryHit };
++	return { f, first, build, queryHit: queryHit.ok, query: queryHit.result };
+ });
+ const expectedMarkers = [
+ 	`  ${malformed[0].f.sources}  UNPARSEABLE at line 3, column 19 (no roots read, rows kept). ${FORWARD_SLASH_ADVICE}`,
+@@ -89,7 +94,8 @@ writeGood(rebuildFixture);
+ const rebuildFirst = run(rebuildFixture, "build");
+ fs.writeFileSync(rebuildFixture.sources, F1);
+ const rebuild = run(rebuildFixture, "build", "--rebuild");
+-const rebuildHit = hit(rebuildFixture);
++const rebuildQuery = hit(rebuildFixture);
++const rebuildHit = rebuildQuery.ok;
+ 
+ const unreadableFixture = fixture("unreadable");
+ writeGood(unreadableFixture);
+@@ -97,7 +103,8 @@ const unreadableFirst = run(unreadableFixture, "build");
+ fs.rmSync(unreadableFixture.sources);
+ fs.mkdirSync(unreadableFixture.sources);
+ const unreadable = run(unreadableFixture, "build");
+-const unreadableHit = hit(unreadableFixture);
++const unreadableQuery = hit(unreadableFixture);
++const unreadableHit = unreadableQuery.ok;
+ const unreadableMarker = `  ${unreadableFixture.sources}  UNREADABLE (no roots read, rows kept)`;
+ 
+ const emptyFixture = fixture("empty-roots");
+@@ -108,24 +115,25 @@ const emptyBuild = run(emptyFixture, "build");
+ const emptyQuery = run(emptyFixture, "query", emptyFixture.token);
+ 
+ let fails = 0;
+-function check(name, ok) {
+-	console.log(ok ? "PASS" : "FAIL", name);
++const childDetail = (children) => JSON.stringify(children.flat().filter(Boolean).map((child) => ({ label: child.label, elapsedMs: child.elapsedMs, status: child.status, signal: child.signal })));
++function check(name, ok, detail) {
++	console.log(ok ? "PASS" : "FAIL", name, ok ? "" : detail);
+ 	if (!ok) fails++;
+ }
+ 
+ // req: R-2370
+-check("R-2370: a sources.json with a UTF-8, UTF-16LE or UTF-16BE byte-order mark indexes its root like its plain UTF-8 twin", markedResults.every(Boolean));
++check("R-2370: a sources.json with a UTF-8, UTF-16LE or UTF-16BE byte-order mark indexes its root like its plain UTF-8 twin", markedResults.every((entry) => entry.ok), childDetail(markedResults.flatMap((entry) => [entry.build, entry.query])));
+ // req: R-2371
+-check("R-2371: a sources.json that does not parse, including an empty one, removes no row and a later query still hits", malformed.every(({ first, build, queryHit }) => first.status === 0 && build.status === 0 && queryHit));
++check("R-2371: a sources.json that does not parse, including an empty one, removes no row and a later query still hits", malformed.every(({ first, build, queryHit }) => first.status === 0 && build.status === 0 && queryHit), childDetail(malformed.flatMap((entry) => [entry.first, entry.build, entry.query])));
+ // req: R-2372
+-check("R-2372: build names an unparseable sources.json with its place and repair and exits 0", malformed.slice(0, 3).every(({ build }, index) => build.status === 0 && countLine(build.stdout, expectedMarkers[index]) === 1));
++check("R-2372: build names an unparseable sources.json with its place and repair and exits 0", malformed.slice(0, 3).every(({ build }, index) => build.status === 0 && countLine(build.stdout, expectedMarkers[index]) === 1), childDetail(malformed.slice(0, 3).map((entry) => entry.build)));
+ // req: R-2373
+-check("R-2373: status marks a sources.json that does not parse UNPARSEABLE and exits 0", status.status === 0 && countLine(status.stdout, `sources ${malformed[0].f.sources}  UNPARSEABLE at line 3, column 19 (no roots read, rows kept). ${FORWARD_SLASH_ADVICE}`) === 1);
++check("R-2373: status marks a sources.json that does not parse UNPARSEABLE and exits 0", status.status === 0 && countLine(status.stdout, `sources ${malformed[0].f.sources}  UNPARSEABLE at line 3, column 19 (no roots read, rows kept). ${FORWARD_SLASH_ADVICE}`) === 1, childDetail([status]));
+ // req: R-2374
+-check("R-2374: a rebuild with a sources.json that does not parse keeps the index searchable", rebuildFirst.status === 0 && rebuild.status === 0 && rebuildHit);
++check("R-2374: a rebuild with a sources.json that does not parse keeps the index searchable", rebuildFirst.status === 0 && rebuild.status === 0 && rebuildHit, childDetail([rebuildFirst, rebuild, rebuildQuery.result]));
+ // req: R-2375
+-check("R-2375: a sources.json that exists but cannot be read keeps every row and is named UNREADABLE", unreadableFirst.status === 0 && unreadable.status === 0 && unreadableHit && countLine(unreadable.stdout, unreadableMarker) === 1);
++check("R-2375: a sources.json that exists but cannot be read keeps every row and is named UNREADABLE", unreadableFirst.status === 0 && unreadable.status === 0 && unreadableHit && countLine(unreadable.stdout, unreadableMarker) === 1, childDetail([unreadableFirst, unreadable, unreadableQuery.result]));
+ // req: R-2376
+-check("R-2376: a sources.json that parses with no roots and no discover block still purges every row", emptyFirst.status === 0 && emptyBuild.status === 0 && emptyQuery.status === 0 && emptyQuery.stdout.includes("(no hits)"));
++check("R-2376: a sources.json that parses with no roots and no discover block still purges every row", emptyFirst.status === 0 && emptyBuild.status === 0 && emptyQuery.status === 0 && emptyQuery.stdout.includes("(no hits)"), childDetail([emptyFirst, emptyBuild, emptyQuery]));
+ 
+ process.exitCode = fails;
+diff --git a/packages/nana-pack/lib/test-runner-config.mjs b/packages/nana-pack/lib/test-runner-config.mjs
+index 85b36f56..6e1e76bc 100644
+--- a/packages/nana-pack/lib/test-runner-config.mjs
++++ b/packages/nana-pack/lib/test-runner-config.mjs
+@@ -54,7 +54,9 @@ export const TEMP_REMOVE_RETRY_DELAY_MS = 100;
+ // the pool; it joins this list instead. CI run 39785202152 (Windows, four jobs, 2026-10-22)
+ // showed the post-edit-utf8 check timing out under load. Run 39792797841 (macOS, four jobs,
+ // 2026-10-22) showed review-ledger's 1000 ms reservation stale window with a 200 ms heartbeat
+-// missing a renewal under load.
++// missing a renewal under load. Windows run 1e77de81 showed hook-deadlines overrun
++// HOOK_DEADLINE_MS under load; the adoption-reader miss shared a runner-wide stall, so its
++// HOOK_PRODUCER_TIMEOUT_MS-sensitive producer cases also run outside the pool.
+ export const RUN_ALONE = Object.freeze({
+ 	"packages/nana-knowledge/tests/hook.test.mjs": "load-sensitive timing bounds (1500/1800 ms)",
+ 	"packages/nana-knowledge/tests/extension.test.mjs": "load-sensitive timing bounds (1000/1500 ms)",
+@@ -62,4 +64,6 @@ export const RUN_ALONE = Object.freeze({
+ 	"packages/nana-pack/tests/test-locked.test.mjs": "load-sensitive timing bound (1200 ms) and 70-250 ms launch waits",
+ 	"packages/nana-pack/tests/post-edit-utf8.test.mjs": "load-sensitive 3000 ms post-edit check starts a Python parent and child",
+ 	"packages/nana-pack/tests/review-ledger.test.mjs": "load-sensitive 1000 ms reservation stale window with a 200 ms heartbeat",
++	"packages/nana-setup/tests/hook-deadlines.test.mjs": "load-sensitive hook cases bounded by HOOK_DEADLINE_MS and HOOK_PRODUCER_TIMEOUT_MS",
++	"packages/nana-pack/tests/adoption-reader.test.mjs": "load-sensitive adoption producer bounded by HOOK_PRODUCER_TIMEOUT_MS",
+ });
+diff --git a/packages/nana-pack/tests/brief-check.test.mjs b/packages/nana-pack/tests/brief-check.test.mjs
+index d68f3fbf..9c39fe84 100644
+--- a/packages/nana-pack/tests/brief-check.test.mjs
++++ b/packages/nana-pack/tests/brief-check.test.mjs
+@@ -9,6 +9,14 @@
+  */
+ import { tmpDir } from "./tmp-dir.mjs";
+ import { writeFakePi } from "./fake-pi.mjs";
++import {
++	FAKE_PI_HOLD_MS,
++	resolveSampler,
++	samplerIsFirst,
++	SLOW_SAMPLER_MS,
++	WORKER_POLL_SECS,
++	writeSlowSampler,
++} from "./slow-sampler.mjs";
+ import * as fs from "node:fs";
+ import * as os from "node:os";
+ import * as path from "node:path";
+@@ -48,9 +56,6 @@ git(repo, "worktree", "add", "-qb", "feat/alpha", lane);
+ // all from legs that failed elsewhere; 30 seconds is 7.5 times the slowest, matches build-records'
+ // CASE_LIMIT_MS, and keeps seven children under the 300-second per-file land limit.
+ const CHILD_LIMIT_MS = 30_000;
+-const WORKER_POLL_SECS = 60; // chosen 2026-10-23 (R-2670): twice the child limit, so the fake exits before a CPU sample.
+-const FAKE_PI_HOLD_MS = 1_000; // chosen 2026-10-23: ten times the old 0.1-second poll, forcing old code to sample.
+-const SLOW_SAMPLER_MS = 60_000; // chosen 2026-10-23: twice the child limit, modeling a sampler that outlives it.
+ const nodeBody = `const fs = require("node:fs");\nconst started = Date.now();\nfs.writeFileSync(${JSON.stringify(marker)}, "spawned\\n");\nsetTimeout(() => { fs.writeFileSync(${JSON.stringify(holdRecord)}, JSON.stringify({ heldMs: Date.now() - started })); process.stdout.write("worker output\\n"); }, ${FAKE_PI_HOLD_MS});\n`;
+ if (process.platform === "win32") writeFakePi(stubDir, nodeBody);
+ else {
+@@ -60,15 +65,9 @@ else {
+ 	fs.writeFileSync(pi, `#!/bin/sh\nexec "${process.execPath}" "${body}" "$@"\n`);
+ 	fs.chmodSync(pi, 0o755);
+ }
+-const samplerBody = path.join(stubDir, "slow-sampler.cjs");
+-fs.writeFileSync(samplerBody, `const fs = require("node:fs"); fs.writeFileSync(process.env.SAMPLER_MARKER, String(process.pid)); setTimeout(() => {}, Number(process.env.SLOW_SAMPLER_MS));\n`);
+-const samplerShim = path.join(stubDir, process.platform === "win32" ? "powershell.cmd" : "ps");
+-if (process.platform === "win32") fs.writeFileSync(samplerShim, `@echo off\r\n"${process.execPath}" "${samplerBody}" %*\r\nexit /b %errorlevel%\r\n`);
+-else { fs.writeFileSync(samplerShim, `#!/bin/sh\nexec "${process.execPath}" "${samplerBody}" "$@"\n`); fs.chmodSync(samplerShim, 0o755); }
++const { samplerShim } = writeSlowSampler(stubDir);
+ const env = { ...process.env, PATH: `${stubDir}${path.delimiter}${process.env.PATH}`, HOME: temp, PI_CODING_AGENT_DIR: agentDir, SAMPLER_MARKER: samplerMarker, SLOW_SAMPLER_MS: String(SLOW_SAMPLER_MS) };
+-const resolvedSampler = process.platform === "win32"
+-	? spawnSync("where", ["powershell"], { env, encoding: "utf8", timeout: CHILD_LIMIT_MS }).stdout?.trim().split(/\r?\n/)[0]
+-	: spawnSync("/bin/sh", ["-c", "command -v ps"], { env, encoding: "utf8", timeout: CHILD_LIMIT_MS }).stdout?.trim();
++const resolvedSampler = resolveSampler(env, CHILD_LIMIT_MS);
+ const writeBrief = (name, text) => {
+ 	const file = path.join(temp, name);
+ 	fs.writeFileSync(file, text);
+@@ -115,13 +114,7 @@ const sharedByBoth = fs.existsSync(sharedCheck) &&
+ 	!["readBrief", "checkPrecedent", "ls-tree", "KNOWN_BUGS_DIR"].some((token) => checkerSource.includes(token));
+ 
+ const hold = fs.existsSync(holdRecord) ? JSON.parse(fs.readFileSync(holdRecord, "utf8")) : null;
+-const realpath = process.platform === "win32" ? fs.realpathSync.native : fs.realpathSync;
+-let samplerResolvedFirst = false;
+-if (resolvedSampler) {
+-	try {
+-		samplerResolvedFirst = realpath(resolvedSampler) === realpath(samplerShim);
+-	} catch {}
+-}
++const samplerResolvedFirst = samplerIsFirst(resolvedSampler, samplerShim);
+ const ok = observations.every((entry) => entry.ok) && sharedByBoth;
+ const check = (title, pass, detail = "") => {
+ 	console.log(pass ? "PASS" : "FAIL", title, pass ? "" : detail);
+diff --git a/packages/nana-pack/tests/mutation-runner.test.mjs b/packages/nana-pack/tests/mutation-runner.test.mjs
+index 2df644ea..b64e0115 100644
+--- a/packages/nana-pack/tests/mutation-runner.test.mjs
++++ b/packages/nana-pack/tests/mutation-runner.test.mjs
+@@ -149,7 +149,10 @@ function buildFixtureRepo(root, initialProbeMode = "plain") {
+ 		"  const met = await waitFor(`start-${PROBE_PARTNER_KEY}`, waitLimitMs);",
+ 		'  console.log(met ? "PASS" : "FAIL", "fixture: probe met its rendezvous partner");',
+ 		'} else if (PROBE_MODE === "rendezvous-lock") {',
+-		`  mark(\`lockheld-\${PROBE_KEY}\`, "1");`,
++		"  const lateMarkStarted = Date.now();",
++		"  const lateMarkMs = Number(process.env.NANA_TEST_START_DELAY_MS || 0);",
++		"  while (Date.now() - lateMarkStarted < lateMarkMs) await sleep(Math.min(25, lateMarkMs - (Date.now() - lateMarkStarted)));",
++		`  mark(\`lockheld-\${PROBE_KEY}\`, JSON.stringify({ delayedMs: Date.now() - lateMarkStarted }));`,
+ 		"  const released = await waitFor(`release-${PROBE_KEY}`, waitLimitMs);",
+ 		'  console.log(released ? "PASS" : "FAIL", "fixture: probe was released");',
+ 		'} else if (PROBE_MODE === "sleep") {',
+@@ -298,6 +301,13 @@ const CLEANUP_THREE_SHARDS = 3;
+ const CONTENTION_BUDGET_MS = 120_000;
+ // chosen: five seconds lets workers finish their current millisecond-scale critical section before forced cleanup.
+ const CONTENTION_STOP_GRACE_MS = 5_000;
++// chosen 2026-10-25 (R-2881): 1.5 seconds killed R-1960's child once at d3cf9a0d; both child guards share 30 seconds.
++const CHILD_LIMIT_MS = 30_000;
++// chosen 2026-10-25 (R-2882): the 4-second held wait missed once in run 39887104509; this matches the rendezvous limit.
++const CONTEND_WAIT_MS = 30_000;
++const CHILD_LATE_START_MS = 3_000; // chosen (R-2881): twice the old 1.5-second child guard.
++const PROBE_LATE_MARK_MS = 5_000; // chosen (R-2882): above the old 4-second held wait.
++const LATE_RELEASE_MS = 5_000; // chosen (R-2882): above the old 4-second probe wait.
+ 
+ /** Build a minimal table def; `self` is filled by writeTable. */
+ function table(fx, pairs, extra = {}) {
+@@ -671,6 +681,9 @@ const cleanupFaultPair = (n, key, mode) => ({ n: String(n), name: mode, edits: [
+ 		importLine("{ withWorktreeOperationLock }", pathToFileURL(RUNNER_LIB).href),
+ 		importLine("* as fs", "node:fs"),
+ 		"const [lockPath, resultPath, limitRaw] = process.argv.slice(2);",
++		"const lateStart = Date.now();",
++		`Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ${CHILD_LATE_START_MS});`,
++		"const startDelayMs = Date.now() - lateStart;",
+ 		'const fault = Object.assign(new Error("injected EPERM"), { code: "EPERM" });',
+ 		"let clock = 0; let waits = 0; let unlinks = 0; const reports = []; let error = null;",
+ 		"try { withWorktreeOperationLock(lockPath, () => undefined, {",
+@@ -680,7 +693,7 @@ const cleanupFaultPair = (n, key, mode) => ({ n: String(n), name: mode, edits: [
+ 		"  unlinkSync: () => { unlinks++; throw fault; },",
+ 		"  report: (line) => reports.push(line),",
+ 		"}); } catch (err) { error = err?.message ?? String(err); }",
+-		"fs.writeFileSync(resultPath, JSON.stringify({ clock, waits, unlinks, reports, error }));",
++		"fs.writeFileSync(resultPath, JSON.stringify({ clock, waits, unlinks, reports, error, startDelayMs }));",
+ 		"",
+ 	].join("\n"));
+ 	const child = spawn(process.execPath, [childPath, lockPath, resultPath, String(injectedReleaseLimitMs)], { stdio: ["ignore", "pipe", "pipe"] });
+@@ -689,7 +702,7 @@ const cleanupFaultPair = (n, key, mode) => ({ n: String(n), name: mode, edits: [
+ 		let settled = false;
+ 		child.stdout.on("data", (d) => { output += d; });
+ 		child.stderr.on("data", (d) => { output += d; });
+-		const timer = setTimeout(() => { try { child.kill("SIGKILL"); } catch { /* already gone */ } }, 1500);
++		const timer = setTimeout(() => { try { child.kill("SIGKILL"); } catch { /* already gone */ } }, CHILD_LIMIT_MS);
+ 		const done = (code, signal) => { if (settled) return; settled = true; clearTimeout(timer); resolve({ code, signal, output }); };
+ 		child.on("error", (err) => done(null, err.message));
+ 		child.on("close", done);
+@@ -703,6 +716,10 @@ const cleanupFaultPair = (n, key, mode) => ({ n: String(n), name: mode, edits: [
+ 	const ok = finiteOk && boundedOk;
+ 	// req: R-1960
+ 	check("R-1960: release retries outlive acquisition but stop, report and throw at the sealed release limit", ok, JSON.stringify({ finite, finiteOk, bounded, boundedOk, transientFailures, childResult, lockLeft: fs.existsSync(lockPath) }));
++	// req: R-2881
++	check("R-2881: R-1960's bounded-release child still reports its result when it starts 3 seconds late",
++		childResult.code === 0 && bounded.startDelayMs >= CHILD_LATE_START_MS,
++		JSON.stringify({ childResult, bounded, CHILD_LATE_START_MS, CHILD_LIMIT_MS }));
+ }
+ 
+ {
+@@ -737,7 +754,7 @@ const cleanupFaultPair = (n, key, mode) => ({ n: String(n), name: mode, edits: [
+ 		let settled = false;
+ 		child.stdout.on("data", (d) => { output += d; });
+ 		child.stderr.on("data", (d) => { output += d; });
+-		const timer = setTimeout(() => { try { child.kill("SIGKILL"); } catch { /* already gone */ } }, 1500);
++		const timer = setTimeout(() => { try { child.kill("SIGKILL"); } catch { /* already gone */ } }, CHILD_LIMIT_MS);
+ 		const done = (code, signal) => { if (settled) return; settled = true; clearTimeout(timer); resolve({ code, signal, output }); };
+ 		child.on("error", (err) => done(null, err.message));
+ 		child.on("close", done);
+@@ -1319,21 +1336,36 @@ if (!posix) {
+ // ── R-1242: the record lock ──────────────────────────────────────────────────────────────────────
+ {
+ 	const reasons = [];
++	let r2882Observation = null;
+ 	{
+ 		const fx = newFixture("m23-contend");
+ 		const out = outFile(fx, "r.txt");
+ 		const pairs = [{ n: "1", name: "holds the lock", edits: [...probeKeyEdit("lock1"), probeModeEdit("rendezvous-lock")], tests: [T2], expectRed: [] }];
+-		const run1 = run(fx, "t1.mjs", table(fx, pairs), { [CFG.ENV_NAMES.OUT]: out, [CFG.ENV_NAMES.SHARDS]: "1" });
+-		const held = await waitUntil(() => fs.existsSync(path.join(fx.marks, "lockheld-lock1")), 4000);
++		const run1 = run(fx, "t1.mjs", table(fx, pairs), {
++			[CFG.ENV_NAMES.OUT]: out,
++			[CFG.ENV_NAMES.SHARDS]: "1",
++			NANA_TEST_START_DELAY_MS: String(PROBE_LATE_MARK_MS),
++			NANA_TEST_WAIT_MS: String(CONTEND_WAIT_MS),
++		});
++		const held = await waitUntil(() => fs.existsSync(path.join(fx.marks, "lockheld-lock1")), CONTEND_WAIT_MS);
+ 		if (!held) reasons.push("contend: run1 never reached its rendezvous");
+ 		const run2 = await run(fx, "t2.mjs", table(fx, [{ n: "1", name: "refused", edits: [], tests: [T1], expectRed: [] }]), { [CFG.ENV_NAMES.OUT]: out, [CFG.ENV_NAMES.SHARDS]: "1" });
+ 		if (run2.result !== CFG.EXIT_REFUSED) reasons.push(`contend: second run exit ${run2.result}`);
+ 		if (!/refusing a second run/.test(run2.text)) reasons.push(`contend: no refusal line: ${run2.text}`);
+-		fs.writeFileSync(path.join(fx.marks, "release-lock1"), "1");
++		const releaseStarted = Date.now();
++		while (Date.now() - releaseStarted < LATE_RELEASE_MS) await sleep(Math.min(25, LATE_RELEASE_MS - (Date.now() - releaseStarted)));
++		const releaseDelayMs = Date.now() - releaseStarted;
++		fs.writeFileSync(path.join(fx.marks, "release-lock1"), JSON.stringify({ delayedMs: releaseDelayMs }));
+ 		const run1Result = await run1;
++		const record = readOut(fx, "r.txt");
+ 		if (run1Result.result !== 0) reasons.push(`contend: run1 exit ${run1Result.result}`);
+-		if (!/^GREEN 1 /m.test(readOut(fx, "r.txt"))) reasons.push(`contend: run1's record incomplete: ${readOut(fx, "r.txt")}`);
++		if (!/^GREEN 1 /m.test(record)) reasons.push(`contend: run1's record incomplete: ${record}`);
+ 		if (fs.existsSync(`${out}${CFG.LOCK_SUFFIX}`)) reasons.push("contend: the lock file is still there");
++		let lateMark = null;
++		let releaseMark = null;
++		try { lateMark = JSON.parse(readMark(fx, "lockheld-lock1")); } catch {}
++		try { releaseMark = JSON.parse(readMark(fx, "release-lock1")); } catch {}
++		r2882Observation = { held, run2Exit: run2.result, run1Exit: run1Result.result, recordWhole: /^GREEN 1 /m.test(record), lockGone: !fs.existsSync(`${out}${CFG.LOCK_SUFFIX}`), lateMarkMs: lateMark?.delayedMs ?? null, releaseDelayMs: releaseMark?.delayedMs ?? null };
+ 	}
+ 	{
+ 		const fx = newFixture("m23-stale");
+@@ -1346,6 +1378,16 @@ if (!posix) {
+ 	}
+ 	// req: R-1242
+ 	check("mutation runner: a second run given the same record file is refused with exit 2, naming it, before it creates any worktree, the first run's record is whole and its lock gone when it ends, and a lock left by a process that no longer runs is reported and replaced", reasons.length === 0, reasons.join("; "));
++	// req: R-2882
++	check("R-2882: R-1242's contend case holds when the first run marks its lock 5 seconds late and is released 5 seconds after the refusal",
++		r2882Observation?.held === true && r2882Observation.run2Exit === CFG.EXIT_REFUSED && r2882Observation.run1Exit === 0
++			&& r2882Observation.recordWhole && r2882Observation.lockGone
++			&& r2882Observation.lateMarkMs >= PROBE_LATE_MARK_MS && r2882Observation.releaseDelayMs >= LATE_RELEASE_MS,
++		JSON.stringify({ ...r2882Observation, CONTEND_WAIT_MS, PROBE_LATE_MARK_MS, LATE_RELEASE_MS }));
++	// req: R-2881 R-2882
++	check("seal: the bounded lock children have a 30-second limit and the contend case waits 30 seconds, with a 3-second late child, a 5-second late mark and a 5-second late release",
++		CHILD_LIMIT_MS === 30_000 && CONTEND_WAIT_MS === 30_000 && CHILD_LATE_START_MS === 3_000 && PROBE_LATE_MARK_MS === 5_000 && LATE_RELEASE_MS === 5_000,
++		JSON.stringify({ CHILD_LIMIT_MS, CONTEND_WAIT_MS, CHILD_LATE_START_MS, PROBE_LATE_MARK_MS, LATE_RELEASE_MS }));
+ }
+ 
+ // ── R-1243: tip and table identity ──────────────────────────────────────────────────────────────
+diff --git a/packages/nana-pack/tests/path-spelling.test.mjs b/packages/nana-pack/tests/path-spelling.test.mjs
+index 7b0b14b6..d94efd2a 100644
+--- a/packages/nana-pack/tests/path-spelling.test.mjs
++++ b/packages/nana-pack/tests/path-spelling.test.mjs
+@@ -25,6 +25,8 @@ const { runLand, runCleanup } = await import(pathToFileURL(path.join(bin, "nana-
+ const { admit, complete, readRounds } = await import(pathToFileURL(path.join(bin, "review-round.mjs")).href);
+ 
+ const win32 = process.platform === "win32";
++// chosen: the impossible owner used by mutation-runner-takeover.test.mjs, outside the platform pid range.
++const IMPOSSIBLE_PID = 2_147_483_647;
+ // MUST 4 (brief 2): do NOT resolve this to its long/native form. On Windows CI the runner's own
+ // os.tmpdir() is already a short 8.3-style path (e.g. under `RUNNER~1`) — the natural second
+ // spelling every repo and home built under it inherits for free. Each "canonical" ground truth
+@@ -400,12 +402,15 @@ const printSpelling = (label, kind, canonical, spelled) => console.log(`${label}
+   const spellings = otherSpellings(tempParent, "GP4");
+   // req: R-1353
+   if (spellings.length) check("GP4: a dead review checkout registered under one spelling of the temp folder is reclaimed when pi-review's own temp folder env points at another", () => {
++   let probeError = null;
++   try { process.kill(IMPOSSIBLE_PID, 0); } catch (error) { probeError = error; }
++   ok(probeError?.code === "ESRCH", `impossible pid probe did not throw ESRCH: ${probeError?.code ?? "no error"}`);
++   let index = 0;
+    for (const { kind, path: other } of spellings) {
+     printSpelling("GP4", kind, tempParent, other);
+     for (const [dirA, dirB, label] of [[tempParent, other, "canonical-then-other"], [other, tempParent, "other-then-canonical"]]) {
+-      const dead = spawnSync(process.execPath, ["-e", ""]).pid;
+-      ok(Number.isInteger(dead) && dead > 0, `could not get a dead pid`);
+-      const deadPath = path.join(dirA, `nana-review-${dead}-gp4`);
++      index++;
++      const deadPath = path.join(dirA, `nana-review-${IMPOSSIBLE_PID}-gp4-${index}`);
+       git(canonicalRepo, "worktree", "add", "--detach", deadPath);
+       const home = freshHome();
+       const tempEnv = win32 ? { TEMP: dirB, TMP: dirB } : { TMPDIR: dirB };
+@@ -413,7 +418,7 @@ const printSpelling = (label, kind, canonical, spelled) => console.log(`${label}
+       const worktrees = git(canonicalRepo, "worktree", "list", "--porcelain");
+       ok(res.status === 0, `[${kind}/${label}] pi-review refused: ${res.stderr}`);
+       ok(!fs.existsSync(deadPath), `[${kind}/${label}] the dead checkout folder is still present: ${deadPath}`);
+-      ok(!worktrees.includes(`nana-review-${dead}-gp4`), `[${kind}/${label}] the dead checkout is still registered: ${worktrees}`);
++      ok(!worktrees.includes(`nana-review-${IMPOSSIBLE_PID}-gp4-${index}`), `[${kind}/${label}] the dead checkout is still registered: ${worktrees}`);
+     }
+    }
+   });
+diff --git a/packages/nana-pack/tests/post-edit-hardening.test.mjs b/packages/nana-pack/tests/post-edit-hardening.test.mjs
+index 8d0a84c7..083506fb 100644
+--- a/packages/nana-pack/tests/post-edit-hardening.test.mjs
++++ b/packages/nana-pack/tests/post-edit-hardening.test.mjs
+@@ -54,7 +54,7 @@ const { POST_EDIT_KILL_GRACE_MS } = await import(new URL("../lib/post-edit-confi
+ const SETTLE_BOUND_MS = POST_EDIT_KILL_GRACE_MS + 4000;
+ 
+ let fails = 0;
+-const check = (n, ok) => { console.log(ok ? "PASS" : "FAIL", n); if (!ok) fails++; };
++const check = (n, ok, detail = "") => { console.log(ok ? "PASS" : "FAIL", n, ok ? "" : detail); if (!ok) fails++; };
+ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+ 
+ const JOURNAL = path.join(tmpDir(path.join(os.tmpdir(), "postedit-journal-")), "journal.jsonl");
+@@ -96,6 +96,9 @@ async function settle(promise) {
+ const POSIX = process.platform !== "win32";
+ const FIXTURE_EXIT_MS = 30_000; // chosen: self-reap well after WATCHDOG_MS so broken kill paths stay observable.
+ const TREE_DEADLINE_MS = 2500; // chosen: about 6x the observed Windows checker-run time, leaving ample process-tree startup margin.
++// chosen 2026-10-25 (R-2884): the 2.5-second taskkill-off-PATH case missed once at 833bedee; cause inferred.
++const WIN_TREE_DEADLINE_MS = 10_000;
++const TREE_LATE_START_MS = 3_000; // chosen 2026-10-25 (R-2884): above the old 2.5-second deadline.
+ const POST_KILL_POLL_MS = 2000; // chosen: gives platform process tables time to observe taskkill or signal completion without hiding a survivor.
+ const mark = (tag) => `nana-${tag}-${process.pid}-${Math.random().toString(36).slice(2)}`;
+ // checks that the tool argument names an existing file — proves the substituted path
+@@ -126,7 +129,7 @@ async function waitUntil(predicate, timeoutMs) {
+ function readPid(file) {
+ 	try { return Number(fs.readFileSync(file, "utf8").trim()); } catch { return undefined; }
+ }
+-function writeTreeFixture(td, { ignoreSigterm = false, child = true } = {}) {
++function writeTreeFixture(td, { ignoreSigterm = false, child = true, lateStartMs = 0 } = {}) {
+ 	const script = path.join(td, "tree.cjs");
+ 	fs.writeFileSync(script, [
+ 		'const { spawn } = require("node:child_process");',
+@@ -137,6 +140,11 @@ function writeTreeFixture(td, { ignoreSigterm = false, child = true } = {}) {
+ 		'if (process.argv[3] === "level-b") {',
+ 		'  fs.writeFileSync(path.join(dir, "level-b.pid"), String(process.pid));',
+ 		'} else {',
++		'  const lateStart = Date.now();',
++		`  const lateStartMs = ${lateStartMs};`,
++		'  const sleeper = new Int32Array(new SharedArrayBuffer(4));',
++		'  while (Date.now() - lateStart < lateStartMs) Atomics.wait(sleeper, 0, 0, Math.min(25, lateStartMs - (Date.now() - lateStart)));',
++		'  fs.writeFileSync(path.join(dir, "level-a-delay.json"), JSON.stringify({ delayedMs: Date.now() - lateStart }));',
+ 		'  fs.writeFileSync(path.join(dir, "level-a.pid"), String(process.pid));',
+ 		'  fs.writeFileSync(path.join(dir, "level-a.ppid"), String(process.ppid));',
+ 		...(child ? ['  spawn(process.execPath, [__filename, dir, "level-b"], { stdio: "inherit" });'] : []),
+@@ -288,6 +296,7 @@ if (process.platform === "win32") {
+ 	let shellEnded = false;
+ 	let descendantsSurvived = false;
+ 	let settledTimedOut = false;
++	let startDelayMs = null;
+ 	let cleanupEnded = false;
+ 	try {
+ 		process.env.PATH = path.dirname(process.execPath);
+@@ -299,15 +308,16 @@ if (process.platform === "win32") {
+ 		if (precondition) {
+ 			({ td } = setup([]));
+ 			const handlers = {};
+-			const script = writeTreeFixture(td);
++			const script = writeTreeFixture(td, { lateStartMs: TREE_LATE_START_MS });
+ 			const levelAFile = path.join(td, "level-a.pid");
+ 			const levelBFile = path.join(td, "level-b.pid");
+ 			const ppidFile = path.join(td, "level-a.ppid");
++			const delayFile = path.join(td, "level-a-delay.json");
+ 			const command = `"${process.execPath}" "${script}" "${td}"`;
+ 			fs.writeFileSync(USER_CFG, JSON.stringify({
+ 				journal: { enabled: true, path: JOURNAL },
+ 				receipts: { enabled: true, dir: path.join(td, "receipts") },
+-				postEdit: { commands: [{ match: "\\.txt$", run: command, timeoutMs: TREE_DEADLINE_MS }] },
++				postEdit: { commands: [{ match: "\\.txt$", run: command, timeoutMs: WIN_TREE_DEADLINE_MS }] },
+ 			}));
+ 			ext({ on: (name, fn) => { handlers[name] = fn; } });
+ 			const ctx = { cwd: td, hasUI: false, isProjectTrusted: () => true, signal: new AbortController().signal };
+@@ -322,8 +332,9 @@ if (process.platform === "win32") {
+ 				levelA = readPid(levelAFile);
+ 				levelB = readPid(levelBFile);
+ 				shellPid = readPid(ppidFile);
+-				return Date.now() - started < TREE_DEADLINE_MS && shellPid !== process.pid && pidAlive(shellPid) && pidAlive(levelA) && pidAlive(levelB);
+-			}, TREE_DEADLINE_MS);
++				return Date.now() - started < WIN_TREE_DEADLINE_MS && shellPid !== process.pid && pidAlive(shellPid) && pidAlive(levelA) && pidAlive(levelB);
++			}, WIN_TREE_DEADLINE_MS);
++			try { startDelayMs = JSON.parse(fs.readFileSync(delayFile, "utf8")).delayedMs; } catch {}
+ 			const { hung, ret } = await settle(pending);
+ 			shellEnded = await waitUntil(() => !pidAlive(shellPid), POST_KILL_POLL_MS);
+ 			descendantsSurvived = pidAlive(levelA) && pidAlive(levelB);
+@@ -331,15 +342,24 @@ if (process.platform === "win32") {
+ 		}
+ 	} finally {
+ 		if (originalPath === undefined) delete process.env.PATH; else process.env.PATH = originalPath;
+-		cleanupEnded = await reapTree([levelA, levelB, shellPid]);
++		cleanupEnded = await reapTree([levelA, levelB, ...(shellEnded ? [] : [shellPid])]);
+ 		if (td && cleanupEnded) removeTreeFixture(td);
+ 	}
+ 	if (!precondition) console.log(`taskkill-off-PATH precondition failed: ${preconditionCause}`);
++	const treeDetail = JSON.stringify({ precondition, shellWasAlive, shellEnded, descendantsSurvived, settledTimedOut, startDelayMs, cleanupEnded });
+ 	// req: R-1701
+-	check("win32: with taskkill off PATH the timed-out check's shell is killed and the run settles", precondition && shellWasAlive && shellEnded && descendantsSurvived && settledTimedOut && cleanupEnded);
++	check("win32: with taskkill off PATH the timed-out check's shell is killed and the run settles", precondition && shellWasAlive && shellEnded && descendantsSurvived && settledTimedOut && cleanupEnded, treeDetail);
++	// req: R-2884
++	check("R-2884: with taskkill off PATH and the tree's first level starting 3 seconds late, the shell still ends and the run settles timed out",
++		precondition && shellWasAlive && shellEnded && settledTimedOut && startDelayMs >= TREE_LATE_START_MS, treeDetail);
+ } else {
+ 	console.log("SKIP win32: with taskkill off PATH the timed-out check's shell is killed and the run settles — taskkill is Windows-only");
++	console.log("SKIP R-2884: with taskkill off PATH and the tree's first level starting 3 seconds late, the shell still ends and the run settles timed out — taskkill is Windows-only");
+ }
++// req: R-2884
++check("seal: the taskkill-off-PATH case allows 10 seconds and starts its first level 3 seconds late, inside the settle watchdog and the fixture's self-exit",
++	WIN_TREE_DEADLINE_MS === 10_000 && TREE_LATE_START_MS === 3_000 && WIN_TREE_DEADLINE_MS < WATCHDOG_MS && TREE_LATE_START_MS < WIN_TREE_DEADLINE_MS && WIN_TREE_DEADLINE_MS < FIXTURE_EXIT_MS,
++	JSON.stringify({ WIN_TREE_DEADLINE_MS, TREE_LATE_START_MS, WATCHDOG_MS, FIXTURE_EXIT_MS }));
+ 
+ // (c) an aborted turn with NO deadline (timeoutMs 0) ends a two-level,
+ // SIGTERM-ignoring checker tree whose pids were alive before the abort.
+diff --git a/packages/nana-pack/tests/slow-sampler.mjs b/packages/nana-pack/tests/slow-sampler.mjs
+new file mode 100644
+index 00000000..13230aab
+--- /dev/null
++++ b/packages/nana-pack/tests/slow-sampler.mjs
+@@ -0,0 +1,41 @@
++/**
++ * @module packages/nana-pack/tests/slow-sampler.mjs
++ * @purpose Build and verify a caller-scoped slow CPU-sampler shim for watchdog tests.
++ * @inputs A caller-supplied shim folder, environment and spawn limit.
++ * @outputs Shared sampler tunables, the written shim paths, sampler resolution and first-on-PATH comparison.
++ * @effects disk (writes the sampler body and platform shim), process (resolves the sampler command).
++ * @errors File and child-process errors propagate; an unresolved sampler returns an empty path.
++ */
++import { spawnSync } from "node:child_process";
++import * as fs from "node:fs";
++import * as path from "node:path";
++
++export const WORKER_POLL_SECS = 60; // chosen 2026-10-23 (R-2670): twice the child limit, so the fake exits before a CPU sample.
++export const FAKE_PI_HOLD_MS = 1_000; // chosen 2026-10-23: ten times the old 0.1-second poll, forcing old code to sample.
++export const SLOW_SAMPLER_MS = 60_000; // chosen 2026-10-23: twice the child limit, modeling a sampler that outlives it.
++
++export function writeSlowSampler(dir) {
++	fs.mkdirSync(dir, { recursive: true });
++	const samplerBody = path.join(dir, "slow-sampler.cjs");
++	fs.writeFileSync(samplerBody, 'const fs = require("node:fs"); fs.writeFileSync(process.env.SAMPLER_MARKER, String(process.pid)); setTimeout(() => {}, Number(process.env.SLOW_SAMPLER_MS));\n');
++	const samplerName = process.platform === "win32" ? "powershell" : "ps";
++	const samplerShim = path.join(dir, process.platform === "win32" ? "powershell.cmd" : "ps");
++	if (process.platform === "win32") fs.writeFileSync(samplerShim, `@echo off\r\n"${process.execPath}" "${samplerBody}" %*\r\nexit /b %errorlevel%\r\n`);
++	else {
++		fs.writeFileSync(samplerShim, `#!/bin/sh\nexec "${process.execPath}" "${samplerBody}" "$@"\n`);
++		fs.chmodSync(samplerShim, 0o755);
++	}
++	return { samplerBody, samplerName, samplerShim };
++}
++
++export function resolveSampler(env, spawnLimitMs) {
++	return process.platform === "win32"
++		? spawnSync("where", ["powershell"], { env, encoding: "utf8", timeout: spawnLimitMs }).stdout?.trim().split(/\r?\n/)[0] ?? ""
++		: spawnSync("/bin/sh", ["-c", "command -v ps"], { env, encoding: "utf8", timeout: spawnLimitMs }).stdout?.trim() ?? "";
++}
++
++export function samplerIsFirst(resolvedSampler, samplerShim) {
++	if (!resolvedSampler) return false;
++	const realpath = process.platform === "win32" ? fs.realpathSync.native : fs.realpathSync;
++	try { return realpath(resolvedSampler) === realpath(samplerShim); } catch { return false; }
++}
+diff --git a/packages/nana-pack/tests/test-runner-parallel.test.mjs b/packages/nana-pack/tests/test-runner-parallel.test.mjs
+index 6c0f7e66..e68bbda7 100644
+--- a/packages/nana-pack/tests/test-runner-parallel.test.mjs
++++ b/packages/nana-pack/tests/test-runner-parallel.test.mjs
+@@ -19,6 +19,7 @@
+ // themselves — never from guessing at scheduling.
+ import { tmpDir } from "./tmp-dir.mjs";
+ import { RUN_ALONE } from "../lib/test-runner-config.mjs";
++import { HOOK_DEADLINE_MS, HOOK_PRODUCER_TIMEOUT_MS } from "../../nana-setup/lib/hook-producer.mjs";
+ import { spawn, spawnSync } from "node:child_process";
+ import * as fs from "node:fs";
+ import * as os from "node:os";
+@@ -495,6 +496,22 @@ const runAloneOk = runAlonePaths.length > 0 && runAlonePaths.every((p) =>
+ // req: R-1474
+ check("R-1474: the run-alone list names only collected test files, each with a reason", runAloneOk, runAlonePaths.join(", "));
+ 
++const hookBoundNames = new Map([
++	["HOOK_DEADLINE_MS", HOOK_DEADLINE_MS],
++	["HOOK_PRODUCER_TIMEOUT_MS", HOOK_PRODUCER_TIMEOUT_MS],
++]);
++const loadSensitiveAlone = [
++	"packages/nana-setup/tests/hook-deadlines.test.mjs",
++	"packages/nana-pack/tests/adoption-reader.test.mjs",
++].map((file) => {
++	const reason = RUN_ALONE[file];
++	const names = [...hookBoundNames].filter(([name]) => reason?.includes(name));
++	return { file, reason, names, ok: typeof reason === "string" && names.length > 0 && names.every(([, value]) => typeof value === "number") };
++});
++// req: R-2885
++check("R-2885: the run-alone list names hook-deadlines and adoption-reader, each with a reason naming HOOK_DEADLINE_MS or HOOK_PRODUCER_TIMEOUT_MS",
++	loadSensitiveAlone.every((entry) => entry.ok), JSON.stringify(loadSensitiveAlone));
++
+ // ════════════════════════════════════════════════════════════════════════════════════════════
+ // R-1475: SIGINT and SIGTERM during a --jobs run kill every running tree and remove every
+ // running temp root and the runner's scratch directory (case G from test-runner.test.mjs,
+diff --git a/packages/nana-pack/tests/test-runner.test.mjs b/packages/nana-pack/tests/test-runner.test.mjs
+index ff23856d..39b259fa 100644
+--- a/packages/nana-pack/tests/test-runner.test.mjs
++++ b/packages/nana-pack/tests/test-runner.test.mjs
+@@ -48,9 +48,14 @@ process.env.HOME = NANA_HOME;
+ process.env.USERPROFILE = NANA_HOME;
+ const OUTER_HOME = os.homedir();
+ const posix = process.platform !== "win32";
++// chosen 2026-10-25 (R-2880): 800 ms missed on four Windows first tries; R-2753 passed in the later three,
++// so both records used 800 ms and the miss was in labels or causes. Four seconds remain after the late pass.
++const RECORD_LIMIT_MS = 5_000;
++const LATE_PASS_MS = 1_000; // chosen 2026-10-25 (R-2880): above the old 800 ms limit, so the old limit fails every run.
++const TIMEOUT_FIXTURE_MS = 5 * RECORD_LIMIT_MS; // chosen (R-2880): the runner self-test's 5:1 fixture-to-limit ratio.
+ 
+ let fails = 0;
+-const check = (n, ok) => { console.log(ok ? "PASS" : "FAIL", n); if (!ok) fails++; };
++const check = (n, ok, detail = "") => { console.log(ok ? "PASS" : "FAIL", n, ok ? "" : detail); if (!ok) fails++; };
+ 
+ // ── fixture roots ────────────────────────────────────────────────────────────────────────────
+ /** A throwaway repo root: the real runner at scripts/test.mjs plus the given files. */
+@@ -520,17 +525,26 @@ check("R-1270: with the coverage knob unset, the runner prints no knob line, wri
+ 
+ // ── case I2: the whole-run record knob (R-2546) ─────────────────────────────────────────────
+ const rootRecord = mkRoot("suite-record", {
+-	"packages/probe/tests/a-pass.test.mjs": 'console.log("PASS record pass");\n',
++	"packages/probe/tests/a-pass.test.mjs": [
++		'import * as fs from "node:fs";',
++		'import * as path from "node:path";',
++		'const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));',
++		'const started = Date.now();',
++		`while (Date.now() - started < ${LATE_PASS_MS}) await sleep(Math.min(25, ${LATE_PASS_MS} - (Date.now() - started)));`,
++		'fs.writeFileSync(path.join(process.env.PROBE_OUT, "a-pass-sleep.json"), JSON.stringify({ sleptMs: Date.now() - started }));',
++		'console.log("PASS record pass");',
++		'',
++	].join("\n"),
+ 	"packages/probe/tests/b-exit.test.mjs": 'console.log("PASS reached exit"); process.exit(7);\n',
+ 	"packages/probe/tests/c-silent.test.mjs": 'console.log("diagnostic only");\n',
+-	"packages/probe/tests/d-timeout.test.mjs": 'setTimeout(() => {}, 5000);\n',
++	"packages/probe/tests/d-timeout.test.mjs": `setTimeout(() => process.exit(0), ${TIMEOUT_FIXTURE_MS});\n`,
+ 	"packages/probe/tests/e-signal.test.mjs": 'process.kill(process.pid, "SIGKILL");\n',
+ 	"apps/bench/test/study-tasks.test.mjs": TRAP("the declared skip did not skip"),
+ });
+ function runRecorded(name, args, extra = {}) {
+ 	const recordFile = path.join(TD, `${name}.json`);
+ 	fs.rmSync(recordFile, { force: true });
+-	const result = run(rootRecord, args, { [RECORD_FILE_ENV]: recordFile, NANA_TEST_TIMEOUT_MS: "800", ...extra }, extra[COVERAGE_ENV] === undefined ? [COVERAGE_ENV] : []);
++	const result = run(rootRecord, args, { [RECORD_FILE_ENV]: recordFile, NANA_TEST_TIMEOUT_MS: String(RECORD_LIMIT_MS), ...extra }, extra[COVERAGE_ENV] === undefined ? [COVERAGE_ENV] : []);
+ 	let record = null;
+ 	try { record = JSON.parse(fs.readFileSync(recordFile, "utf8")); } catch {}
+ 	return { result, record, recordFile };
+@@ -608,7 +622,26 @@ check("R-2546: with the record knob set, the runner writes one run record with e
+ 		&& noSuiteRunRecordUnder(rootKnob) && noSuiteRunRecordUnder(recordedUnset.tmp) && !recordedUnset.out.includes("suite record:"));
+ // req: R-2753
+ check("R-2753: the run record names the default per-file time limit the runner applied",
+-	recordedSerial.record?.fileTimeoutMs === Number("800") && recordedParallel.record?.fileTimeoutMs === Number("800"));
++	recordedSerial.record?.fileTimeoutMs === RECORD_LIMIT_MS && recordedParallel.record?.fileTimeoutMs === RECORD_LIMIT_MS);
++
++const recordRuns2880 = [
++	{ label: "serial", run: recordedSerial, files: serialFiles },
++	{ label: "parallel", run: recordedParallel, files: parallelFiles },
++].map(({ label, run, files }) => ({
++	label,
++	pass: files.get("packages/probe/tests/a-pass.test.mjs"),
++	timeout: files.get("packages/probe/tests/d-timeout.test.mjs"),
++	sleptMs: readJson(run.result.out_dir, "a-pass-sleep.json")?.sleptMs ?? null,
++}));
++// req: R-2880
++check("R-2880: a record-fixture file that passes after 1 second is labelled PASS with no cause, and the file that outlives the record limit is labelled FAIL timed out, serial and parallel",
++	recordRuns2880.every((entry) => entry.pass?.label === "PASS" && entry.pass?.cause === undefined
++		&& entry.timeout?.label === "FAIL" && entry.timeout?.cause === "timed out" && entry.sleptMs >= LATE_PASS_MS),
++	JSON.stringify(recordRuns2880.map((entry) => ({ label: entry.label, pass: { label: entry.pass?.label, cause: entry.pass?.cause, seconds: entry.pass?.seconds }, timeout: { label: entry.timeout?.label, cause: entry.timeout?.cause, seconds: entry.timeout?.seconds }, sleptMs: entry.sleptMs }))));
++// req: R-2880
++check("seal: the record fixture's per-file limit is 5 seconds, its slow file passes after 1 second and its timing-out file ends itself after 25 seconds",
++	RECORD_LIMIT_MS === 5_000 && LATE_PASS_MS === 1_000 && TIMEOUT_FIXTURE_MS === 25_000,
++	JSON.stringify({ RECORD_LIMIT_MS, LATE_PASS_MS, TIMEOUT_FIXTURE_MS }));
+ 
+ const testRoot

@@ -1,0 +1,26 @@
+0b8a0452a36a5ba7d72c7f975f769d8b1d526037
+Sat Oct 17 21:13:25 2026 -0400
+win-session-start: fix the 4 remaining Windows path-payload checks — derive the expected form from displayPath() itself, add comparison detail
+
+Windows run 2 showed the same 4 path-payload checks still failing after
+build 3's hand-rolled escape fix: that fix only substituted the three known
+control characters for their \uXXXX escapes, but displayPath() ALSO
+doubles every backslash once a path is flagged unsafe — confirmed locally
+by calling displayPath() on a hand-built Windows-shaped path (every "\"
+became "\\"). The expected form now comes from displayPath(file) /
+displayPath(dir) directly, so it is correct on both separator styles by
+construction. Each of the four checks also gets a detail argument: the
+expected file/dir forms, how many of each were found, the total
+IGNORE_PATH_PAYLOAD count, and the block's first 300 characters.
+
+Doubled backslashes in the quoted output are the SAME JSON-string-literal
+convention displayPath uses for every unsafe path (POSIX or Windows) —
+standard and unambiguous, not a misleading rendering, so this is a test
+fix only; the product is unchanged.
+
+objective-golden.test.mjs unchanged on macOS (1236 pass). map:check and
+requirements-trace are clean; seat-titles.mjs 1 reports 0 missing.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_017csAddct6odxmmjefavpCV
+

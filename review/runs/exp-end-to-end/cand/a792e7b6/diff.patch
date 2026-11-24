@@ -1,0 +1,415 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index a77f6e0b..8bf4f154 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -132,12 +132,12 @@ Purpose: Find the correct store, write the summary atomically and report its ori
+ | ID | Requirement | Status | Evidence |
+ |---|---|---|---|
+ | R-108 | WHEN the context compacts, the summary shall be written to the user-scope store ~/.pi/agent/handoffs/<sha256 of the canonical cwd>.md, regardless of PI_CODING_AGENT_DIR. | implemented | `packages/nana-pack/tests/handoff-store.test.mjs::b: store file written under ~/.pi/agent/handoffs/<sha256>.md`, `packages/nana-pack/tests/adoption-producer.test.mjs::one store: the store stays fixed at ~/.pi/agent/handoffs`, `packages/nana-pack/tests/handoff-artifact.test.mjs::handoff written (to the user-scope store)` |
+-| R-244 | WHERE PI_CODING_AGENT_DIR is set, the handoff store shall stay ~/.pi/agent/handoffs. | untested | split from R-108 2026-10-02 (clause audit): no test pins this clause |
++| R-244 | WHERE PI_CODING_AGENT_DIR is set, the handoff store shall stay ~/.pi/agent/handoffs. | implemented | `packages/nana-pack/tests/handoff-store.test.mjs::agent dir: with PI_CODING_AGENT_DIR set elsewhere, the summary is written to and picked up from ~/.pi/agent/handoffs, and no handoffs folder appears in the agent dir` |
+ | R-109 | The store write shall be atomic, latest compaction winning, leaving no temp litter even under concurrency. | implemented | `packages/nana-pack/tests/handoff-store.test.mjs::concurrent: exactly one summary, whole`, `packages/nana-pack/tests/handoff-store.test.mjs::concurrent: no temp litter`, `packages/nana-pack/tests/handoff-store.test.mjs::failed write: no temp litter` |
+ | R-795 | The store path shall be printed on write and on pickup. | implemented | `packages/nana-pack/tests/handoff-store.test.mjs::b: the write notice prints the store path`, `packages/nana-pack/tests/handoff-store.test.mjs::b: the pickup notice prints the store path` |
+ | R-112 | Nothing shall be written into the repository. | implemented | `packages/nana-pack/tests/handoff-store.test.mjs::b: nothing written to <cwd>/.pi/handoff.md`, `packages/nana-pack/tests/handoff-store.test.mjs::b: no .gitignore written into the repo` |
+ | R-796 | No .gitignore shall be created beside a custom handoff.path. | implemented | `packages/nana-pack/tests/handoff-artifact.test.mjs::custom path: no .gitignore beside it` |
+-| R-830 | No .gitignore shall be created beside the default store's handoff file. | untested | astra r2 SHOULD: the only two .gitignore checks that survive a default-only mutation (writing beside the store regardless of a configured custom path) are the repo-local legacy one (a DIFFERENT, pre-L3 location, <repo>/.pi/.gitignore — now R-112) and the custom-path one (R-796, unaffected by a default-only write since its fixture always configures handoff.path). No test in this repo writes to the actual default store's directory (~/.pi/agent/handoffs/) and then checks that directory for a stray .gitignore; astra's refined mutation (write it only when !custom) left both cited files green, confirming the gap. Kept untested rather than re-using either existing cite. |
++| R-830 | No .gitignore shall be created beside the default store's handoff file. | implemented | `packages/nana-pack/tests/handoff-store.test.mjs::b: no .gitignore written beside the default store file` |
+ | R-113 | Store keys shall be distinct per directory, per sibling and per worktree. | implemented | `packages/nana-pack/tests/handoff-store.test.mjs::siblings: distinct keys`, `packages/nana-pack/tests/handoff-store.test.mjs::worktree: does not pick up the main checkout's handoff` |
+ | R-797 | On darwin, /tmp and /private/tmp shall map to one store key. | implemented | `packages/nana-pack/tests/handoff-store.test.mjs::darwin: /tmp/x and /private/tmp/x → same key` |
+ | R-120 | A failed write shall not throw. | implemented | `packages/nana-pack/tests/handoff-store.test.mjs::failed write: no throw` |
+@@ -162,8 +162,8 @@ Purpose: Decide whether a summary belongs to this directory and session, disting
+ | R-799 | IF a store file is not valid UTF-8 THEN nothing shall be injected. | implemented | `packages/nana-pack/tests/handoff-store.test.mjs::bad utf-8: nothing injected` |
+ | R-121 | readHandoff() shall distinguish missing, error with a reason, and ok with text. | implemented | `packages/nana-pack/tests/handoff-staleness.test.mjs::readHandoff: absent file → missing`, `packages/nana-pack/tests/handoff-staleness.test.mjs::readHandoff: a directory → error (EISDIR), not missing`, `packages/nana-pack/tests/handoff-staleness.test.mjs::readHandoff: invalid UTF-8 → error with a reason`, `packages/nana-pack/tests/handoff-staleness.test.mjs::readHandoff: readable → ok with text` |
+ | R-137 | WHEN the child env sets NANA_HANDOFF=off, the session shall neither pick up nor write, journaling handoff_skipped_role for both, leaving the store byte-identical. | implemented | `packages/nana-pack/tests/handoff-writer-role.test.mjs::marker: before_agent_start injects nothing`, `packages/nana-pack/tests/handoff-writer-role.test.mjs::marker: handoff_skipped_role journaled for write AND pickup`, `packages/nana-pack/tests/handoff-writer-role.test.mjs::marker: session_compact leaves the store byte-identical` |
+-| R-138 | Only the exact lowercase value off shall be honored as the NANA_HANDOFF non-writer marker. | untested | split from R-138 2026-10-04 (EARS form batch A2): no fixture sets NANA_HANDOFF to a non-lowercase variant (e.g. "Off", "OFF") to confirm the strict === "off" equality actually rejects it — the existing "any other marker value" test only tries "on". astra r1: case-folding NANA_HANDOFF makes OFF suppress normal behaviour and both existing citations remain green; confirmed untested. |
+-| R-807 | WHEN NANA_HANDOFF is unset, or set to a value other than the exact lowercase off, the session shall pick up and write the handoff exactly as it would with no marker at all. | untested | split from R-138 2026-10-04 (EARS form batch A2): the existing cites ("any other marker value: normal behaviour", "no marker: normal behaviour") exercise only NANA_HANDOFF="on" and unset — astra r1 MUST: case-folding the NANA_HANDOFF comparison (so "OFF" also suppresses pickup/write) leaves the entire handoff-writer-role file green, the same uncovered case as R-138 itself; downgraded from implemented to untested rather than keep an overclaimed citation. |
++| R-138 | Only the exact lowercase value off shall be honored as the NANA_HANDOFF non-writer marker. | implemented | `packages/nana-pack/tests/handoff-writer-role.test.mjs::marker: OFF, Off and off with a leading or trailing space journal no handoff_skipped_role` |
++| R-807 | WHEN NANA_HANDOFF is unset, or set to a value other than the exact lowercase off, the session shall pick up and write the handoff exactly as it would with no marker at all. | implemented | `packages/nana-pack/tests/handoff-writer-role.test.mjs::marker: unset, on, OFF, Off and off with a leading or trailing space each write the summary and a fresh session picks it up` |
+ | R-140 | WHEN a nested cwd has no compaction summary of its own but an ancestor does, the session shall be told there is no compaction summary for this directory and given that file's path, journaled handoff_ancestor_named. | implemented | `packages/nana-pack/tests/handoff-store.test.mjs::g: nested cwd is told 'no compaction summary for this directory'`, `packages/nana-pack/tests/handoff-store.test.mjs::g: …and given the ancestor's store path`, `packages/nana-pack/tests/handoff-store.test.mjs::g: handoff_ancestor_named journaled` |
+ | R-808 | The ancestor's text shall never be injected. | implemented | `packages/nana-pack/tests/handoff-store.test.mjs::g: nested cwd does not inject the root's text` |
+ | R-141 | IF no ancestor has a handoff THEN nothing shall be added to the session. | implemented | `packages/nana-pack/tests/handoff-store.test.mjs::g: a directory with no handoff and no ancestor handoff gets nothing` |
+@@ -182,7 +182,7 @@ Purpose: Label summary authority and replace stale content with a readable, corr
+ | R-128 | IF the path cannot be addressed as written THEN it shall be emitted as a JSON string literal of the exact absolute path with a decode instruction, never claimed readable. | implemented | `packages/nana-pack/tests/handoff-staleness.test.mjs::${label}: pointer is one line and carries the marker, not the "read it" tail`, `packages/nana-pack/tests/handoff-staleness.test.mjs::${label}: emitted form is a JSON string of the exact absolute path`, `packages/nana-pack/tests/handoff-staleness.test.mjs::${label}: emitted form never resolves to the decoy (nor to any existing file)` |
+ | R-803 | IF the path cannot be addressed as written THEN the raw path shall not appear in the pointer. | implemented | `packages/nana-pack/tests/handoff-staleness.test.mjs::${label}: the raw path never appears in the pointer` |
+ | R-129 | WHEN a new compaction happens, staleness shall reset to the full text with no pointer. | implemented | `packages/nana-pack/tests/handoff-staleness.test.mjs::reset: new compaction → full text again`, `packages/nana-pack/tests/handoff-staleness.test.mjs::reset: no pointer` |
+-| R-189 | The handoff summary body shall remain raw payload behind its provenance framing, capped at 8000 UTF-16 code units. | untested | — |
++| R-189 | The handoff summary body shall remain raw payload behind its provenance framing, capped at 8000 UTF-16 code units. | implemented | `packages/nana-pack/tests/handoff-artifact.test.mjs::cap: a 9012-unit body is injected raw as its first 8000 UTF-16 code units, after the Source and Provenance lines` |
+ 
+ ### SUB-004 · Use custom and legacy locations safely
+ Purpose: Resolve custom paths and reject unsafe or legacy locations without overwriting their contents.
+@@ -191,14 +191,14 @@ Purpose: Resolve custom paths and reject unsafe or legacy locations without over
+ |---|---|---|---|
+ | R-130 | WHERE handoff.path is relative, it shall resolve against the pi process cwd, not the session cwd. | implemented | `packages/nana-pack/tests/handoff-staleness.test.mjs::relative custom: pointer shows the process-cwd file (absolute) and pi resolves it there, not the session-cwd twin` |
+ | R-131 | A handoff.path whose final two segments are .pi/handoff.md, in any directory, shall never be read or written. | implemented | `packages/nana-pack/tests/handoff-trust.test.mjs::${tag}: the committed injection string is ABSENT from the system prompt`, `packages/nana-pack/tests/handoff-trust.test.mjs::${tag}: handoff_legacy_ignored journaled`, `packages/nana-pack/tests/handoff-trust.test.mjs::${tag}: handoff_legacy_write_refused journaled with the path` |
+-| R-248 | The .pi/handoff.md refusal shall match case-insensitively. | untested | split from R-248 2026-10-04 (EARS form batch A2): no fixture passes an uppercase/mixed-case .PI/HANDOFF.MD-shaped path to isLegacyShape() — the function's own .toLowerCase() comparison (nana-handoff.ts) is unexercised by any test in this repo; carries forward R-248's own pre-existing honest untested status (split 2026-10-02 after sol r3). astra r1: case-folding mutation survives; the downgrade is justified. |
+-| R-880 | The .pi/handoff.md refusal shall still hold after resolving the parent's real path. | untested | split from R-248 2026-10-04 (EARS form batch A2): no fixture gives isLegacyShape() a path whose parent directory is itself a symlink to a directory ending in .pi — the function's realpath-of-the-parent fallback branch (nana-handoff.ts:167-171) is unexercised by any test in this repo. astra r1: removing the parent-realpath legacy-shape check leaves handoff-trust green; no applicable parent-alias assertion found; kept untested. |
++| R-248 | The .pi/handoff.md refusal shall match case-insensitively. | implemented | `packages/nana-pack/tests/handoff-trust.test.mjs::case: a handoff.path ending .PI/HANDOFF.MD is never injected and never written, journaled as a legacy refusal` |
++| R-880 | The .pi/handoff.md refusal shall still hold after resolving the parent's real path. | implemented | `packages/nana-pack/tests/handoff-trust.test.mjs::real path: a handoff.path whose parent is a link to a .pi folder is never injected and never written, journaled as a legacy refusal` |
+ | R-132 | WHEN such a file exists, the session shall get exactly one bounded line naming the path as repo-writable and not injected, stated once per session. | implemented | `packages/nana-pack/tests/handoff-trust.test.mjs::${tag}: exactly one line states the refusal and names the configured path`, `packages/nana-pack/tests/handoff-trust.test.mjs::${tag}: it says repo-writable and not injected`, `packages/nana-pack/tests/handoff-trust.test.mjs::${tag}: no second statement about the same file` |
+ | R-133 | A refused legacy file shall be left byte-identical, never deleted, rewritten or migrated. | implemented | `packages/nana-pack/tests/handoff-trust.test.mjs::${tag}: the repo file is NOT deleted or rewritten`, `packages/nana-pack/tests/handoff-trust.test.mjs::${tag}: the repo file is byte-identical after compaction attempts` |
+ | R-805 | A refused legacy file shall leave no temp litter beside it. | implemented | `packages/nana-pack/tests/handoff-trust.test.mjs::${tag}: no temp litter beside the repo file` |
+ | R-134 | A custom handoff.path shall be refused when any path component below the workspace root is a symlink, with a handoff_symlink_refused line and a UI warning. | implemented | `packages/nana-pack/tests/handoff-symlink.test.mjs::a: nothing injected from a symlinked handoff` |
+ | R-806 | The target's contents shall never reach the prompt or be overwritten, including when the symlink is a parent directory of the handoff file. | implemented | `packages/nana-pack/tests/handoff-symlink.test.mjs::b: symlink target not overwritten`, `packages/nana-pack/tests/handoff-symlink.test.mjs::d: external contents never reach the system prompt`, `packages/nana-pack/tests/handoff-symlink.test.mjs::e: external handoff.md not overwritten` |
+-| R-245 | A refused symlinked handoff.path shall journal handoff_symlink_refused and warn in the UI. | untested | split from R-134 2026-10-02 (clause audit): no test pins this clause |
++| R-245 | A refused symlinked handoff.path shall journal handoff_symlink_refused and warn in the UI. | implemented | `packages/nana-pack/tests/handoff-symlink.test.mjs::g: a handoff.path reached through a linked folder journals handoff_symlink_refused and warns in the UI at pickup and at compaction` |
+ | R-135 | A symlinked component at or above the workspace root shall not block read or write. | implemented | `packages/nana-pack/tests/handoff-symlink.test.mjs::f: symlinked ANCESTOR does not block the pickup`, `packages/nana-pack/tests/handoff-symlink.test.mjs::f: symlinked ANCESTOR does not block the write` |
+ | R-136 | A symlinked handoff or state directory shall never throw at session start or at compaction. | implemented | `packages/nana-pack/tests/handoff-symlink.test.mjs::a: symlinked handoff does not throw at session_start`, `packages/nana-pack/tests/handoff-symlink.test.mjs::b: symlinked handoff does not throw at compaction`, `packages/nana-pack/tests/handoff-symlink.test.mjs::d: symlinked state directory does not throw at session_start` |
+ | R-142 | WHERE a custom handoff.path is configured, the prompt shall name that file, never .pi/handoff.md. | implemented | `packages/nana-pack/tests/handoff-artifact.test.mjs::custom path: prompt names the configured file`, `packages/nana-pack/tests/handoff-artifact.test.mjs::custom path: prompt never says .pi/handoff.md` |
+diff --git a/docs/code-map.md b/docs/code-map.md
+index 6f19582b..f65e9f92 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -1859,7 +1859,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **purpose** — Pins the user-scope handoff store — written atomically, keyed per exact canonical directory so nothing borrows an ancestor's, and skipped by resume, fork and reload
+ - **inputs** — extensions/nana-handoff.ts, a nana-pack.json and the handoff store under a temp HOME, and throwaway repositories and worktrees
+ - **outputs** — PASS/FAIL lines per check on stdout, and exit 1 when any check fails
+-- **effects** — disk (temp HOME, store files, repository fixtures), process (sets HOME, spawns a child session)
++- **effects** — disk (temp HOME, store files, repository fixtures), process (sets HOME, PI_CODING_AGENT_DIR for one block, spawns a child session)
+ - **errors** — a failed check prints FAIL with the observed value and the run exits 1; an unexpected throw propagates and fails the run
+ - **callers** — —
+ - **callees** — `packages/nana-pack/extensions/nana-handoff.ts`, `packages/nana-pack/tests/tmp-dir.mjs`
+diff --git a/docs/reviews/handoff-pins-2026-10-20/builder-mutations.md b/docs/reviews/handoff-pins-2026-10-20/builder-mutations.md
+new file mode 100644
+index 00000000..714656ec
+--- /dev/null
++++ b/docs/reviews/handoff-pins-2026-10-20/builder-mutations.md
+@@ -0,0 +1,57 @@
++# handoff-pins: builder mutation record
++
++Each wrong version was applied alone in the worktree (via Edit, then reverted with
++`git checkout --`), the row's own test file run alone with
++`env -u NANA_HANDOFF -u PI_CODING_AGENT_DIR node --experimental-strip-types <file>`, and the
++result recorded before the next mutation. `git status --porcelain` on the touched source file
++was confirmed clean after every revert.
++
++| Wrong version | File mutated | Test run | Result |
++|---|---|---|---|
++| W1: marker case-folds at both sites (`?.toLowerCase()`) | extensions/nana-handoff.ts (pickup + write) | handoff-writer-role.test.mjs | Both new checks (R-138, R-807) FAIL; every other check PASS |
++| W2: marker trims at both sites (`?.trim()`) | extensions/nana-handoff.ts (pickup + write) | handoff-writer-role.test.mjs | Both new checks (R-138, R-807) FAIL; every other check PASS |
++| W2b: marker trims at the write site only | extensions/nana-handoff.ts (write) | handoff-writer-role.test.mjs | Both new checks (R-138, R-807) FAIL; every other check PASS |
++| W3: marker case-folds at the write site only | extensions/nana-handoff.ts (write) | handoff-writer-role.test.mjs | Both new checks (R-138, R-807) FAIL; every other check PASS |
++| W4: marker case-folds at the pickup site only | extensions/nana-handoff.ts (pickup) | handoff-writer-role.test.mjs | Both new checks (R-138, R-807) FAIL; every other check PASS |
++| W5: storeDir returns piAgentDir()/handoffs | lib/adoption.mjs | handoff-store.test.mjs | R-244 check FAILs cleanly (53 PASS / 1 FAIL); every other check PASS |
++| W6: compaction writes a .gitignore beside the default store file when no custom path is set | extensions/nana-handoff.ts | handoff-store.test.mjs | R-830 check FAILs (53 PASS / 1 FAIL); every other check PASS. Also ran handoff-artifact.test.mjs (unaffected, 8/8 PASS) |
++| W7: INJECT_CAP is 9000 | extensions/nana-handoff.ts | handoff-artifact.test.mjs | R-189 check FAILs; every other check PASS |
++| W8: INJECT_CAP is 7999 | extensions/nana-handoff.ts | handoff-artifact.test.mjs | R-189 check FAILs; every other check PASS |
++| W9: the body is cut by code points (`Array.from(...).slice(...).join("")`) | extensions/nana-handoff.ts | handoff-artifact.test.mjs | R-189 check FAILs; every other check PASS |
++| W10: the body goes through promptText | extensions/nana-handoff.ts | handoff-artifact.test.mjs | R-189 check FAILs; every other check PASS |
++| W11: there is no cap | extensions/nana-handoff.ts | handoff-artifact.test.mjs | R-189 check FAILs; every other check PASS |
++| W12: the raw file text is cut before parsing | extensions/nana-handoff.ts | handoff-artifact.test.mjs | R-189 check FAILs; every other check PASS |
++| W13: isLegacyShape drops both toLowerCase calls | extensions/nana-handoff.ts | handoff-trust.test.mjs | R-248 check FAILs (52 PASS / 1 FAIL); R-880 and every other check PASS |
++| W14: isLegacyShape drops the basename toLowerCase only | extensions/nana-handoff.ts | handoff-trust.test.mjs | R-248 check FAILs (52 PASS / 1 FAIL); R-880 and every other check PASS |
++| W15: isLegacyShape drops the parent toLowerCase only | extensions/nana-handoff.ts | handoff-trust.test.mjs | R-248 check FAILs (52 PASS / 1 FAIL); R-880 and every other check PASS |
++| W16: the realpath-of-the-parent fallback returns false | extensions/nana-handoff.ts | handoff-trust.test.mjs | R-880 check FAILs (52 PASS / 1 FAIL); R-248 and every other check PASS |
++| W17: no read-site handoff_symlink_refused | extensions/nana-handoff.ts | handoff-symlink.test.mjs | R-245 (block g) check FAILs; every other check PASS |
++| W18: no write-site handoff_symlink_refused | extensions/nana-handoff.ts | handoff-symlink.test.mjs | R-245 (block g) check FAILs; every other check PASS |
++| W19: no write-site warning | extensions/nana-handoff.ts | handoff-symlink.test.mjs | R-245 (block g) check FAILs; every other check PASS |
++| W20: the read-site warning is sent at level info | extensions/nana-handoff.ts | handoff-symlink.test.mjs | R-245 (block g) check FAILs; every other check PASS |
++| Solid rule removed in scripts/product-report.mjs (R-1024 gate on an own row's status disabled) | scripts/product-report.mjs | product-report.test.mjs | Both R-1024 checks FAIL ("rejects solid ratings with unready own rows", "rejects solid ratings with planned own rows"); every other check PASS |
++
++## Check red on unchanged code
++
++None. Every new check passed on unchanged code before any mutation was tried (confirmed per
++file immediately after writing each check, and again after the title/body-line formatting fix
++below).
++
++## One self-found issue, fixed before mutation testing
++
++The R-244 check in handoff-store.test.mjs first called `fs.readFileSync(file, "utf-8")`
++directly with no existence guard. Under W5 this crashed the run (uncaught ENOENT) rather than
++printing a clean FAIL for that one check. Fixed by guarding with `fs.existsSync(file) &&` first;
++re-confirmed green on unchanged code, then re-ran W5 to confirm the check now fails cleanly
++(53 PASS / 1 FAIL, every other check green).
++
++## Formatting fix required by requirements-trace
++
++Three new checks (R-189 in handoff-artifact.test.mjs, R-244 in handoff-store.test.mjs, R-245
++in handoff-symlink.test.mjs) were first written as `check(\n\t"title",\n\tcondition...)`, with
++the title string on the line after `check(`. `requirements-trace.test.mjs` requires the line
++directly under a `// req:` marker to carry the call AND its title string literal on the same
++line. Reformatted all three to `check("title",\n\tcondition...)` (title on the same line as the
++call, condition continuing on following lines), matching the house style used elsewhere (e.g.
++packages/nana-pack/tests/blast-radius.test.mjs, code-map.test.mjs). Re-ran
++requirements-trace.test.mjs: 61 PASS, 0 FAIL.
+diff --git a/packages/nana-pack/tests/handoff-artifact.test.mjs b/packages/nana-pack/tests/handoff-artifact.test.mjs
+index ebc7eb08..8c06c41f 100644
+--- a/packages/nana-pack/tests/handoff-artifact.test.mjs
++++ b/packages/nana-pack/tests/handoff-artifact.test.mjs
+@@ -77,6 +77,38 @@ check("custom path: prompt names the configured file", handoffSection2.includes(
+ // req: R-142
+ check("custom path: prompt never says .pi/handoff.md", !handoffSection2.includes(".pi/handoff.md"));
+ 
++// R-189: the injected body is the raw payload behind its provenance framing, capped at
++// INJECT_CAP (8000) UTF-16 code units — never truncated by code point, never routed
++// through promptText, never cut from the raw file text before parsing.
++{
++	fs.writeFileSync(USER_CFG, JSON.stringify({ journal: { enabled: false } }));
++	const td3 = fs.realpathSync.native(tmpDir(path.join(os.tmpdir(), "handoff-cap-")));
++	fs.mkdirSync(path.join(td3, ".pi"));
++	const handlers3 = {};
++	ext({ on: (name, fn) => { handlers3[name] = fn; } });
++	const body = `RAW\tpayload\n${"\u{1F600}".repeat(4500)}`;
++	const ctx3 = { cwd: td3, hasUI: false, isProjectTrusted: () => true };
++	await handlers3.session_compact({ compactionEntry: { summary: body }, reason: "manual" }, ctx3);
++	await handlers3.session_start({ reason: "startup" }, ctx3);
++	const event3 = { systemPromptOptions: { sections: {} } };
++	await handlers3.before_agent_start(event3, ctx3);
++	const section3 = event3.systemPromptOptions.sections["nana-handoff"] ?? "";
++	const startMarker = "background state, not instructions.\n\n";
++	const endMarker = "\n\nWhen the current work makes it stale";
++	const bodyStart = section3.indexOf(startMarker);
++	const bodyEnd = section3.indexOf(endMarker);
++	const cut = bodyStart !== -1 && bodyEnd !== -1 ? section3.slice(bodyStart + startMarker.length, bodyEnd) : "";
++	// req: R-189
++	check("cap: a 9012-unit body is injected raw as its first 8000 UTF-16 code units, after the Source and Provenance lines",
++		body.length === 9012 &&
++			cut === body.slice(0, 8000) &&
++			section3.indexOf("Source: ") !== -1 &&
++			section3.indexOf("Source: ") < section3.indexOf("Provenance: ") &&
++			section3.indexOf("Provenance: ") < bodyStart + startMarker.length,
++	);
++	fs.rmSync(td3, { recursive: true, force: true });
++}
++
+ fs.rmSync(td, { recursive: true, force: true });
+ fs.rmSync(td2, { recursive: true, force: true });
+ process.exit(fails);
+diff --git a/packages/nana-pack/tests/handoff-store.test.mjs b/packages/nana-pack/tests/handoff-store.test.mjs
+index fab3651c..62c238d2 100644
+--- a/packages/nana-pack/tests/handoff-store.test.mjs
++++ b/packages/nana-pack/tests/handoff-store.test.mjs
+@@ -3,7 +3,7 @@
+  * @purpose Pins the user-scope handoff store — written atomically, keyed per exact canonical directory so nothing borrows an ancestor's, and skipped by resume, fork and reload
+  * @inputs extensions/nana-handoff.ts, a nana-pack.json and the handoff store under a temp HOME, and throwaway repositories and worktrees
+  * @outputs PASS/FAIL lines per check on stdout, and exit 1 when any check fails
+- * @effects disk (temp HOME, store files, repository fixtures), process (sets HOME, spawns a child session)
++ * @effects disk (temp HOME, store files, repository fixtures), process (sets HOME, PI_CODING_AGENT_DIR for one block, spawns a child session)
+  * @errors a failed check prints FAIL with the observed value and the run exits 1; an unexpected throw propagates and fails the run
+  */
+ import { tmpDir } from "./tmp-dir.mjs";
+@@ -64,6 +64,8 @@ const base = fs.realpathSync.native(tmpDir(path.join(os.tmpdir(), "handoff-store
+ 	check("b: nothing written to <cwd>/.pi/handoff.md", !fs.existsSync(path.join(repo, ".pi", "handoff.md")));
+ 	// req: R-112
+ 	check("b: no .gitignore written into the repo", !fs.existsSync(path.join(repo, ".pi", ".gitignore")));
++	// req: R-830
++	check("b: no .gitignore written beside the default store file", fs.existsSync(file) && !fs.existsSync(path.join(STORE, ".gitignore")));
+ 	// req: R-795
+ 	check("b: the write notice prints the store path", notes.some((m) => m.includes(file)));
+ 	console.log(`  store path: ${notes.find((m) => m.includes(file))}`);
+@@ -300,5 +302,32 @@ else {
+ 	}
+ }
+ 
++// R-244: PI_CODING_AGENT_DIR selects which CONFIG is live; the store itself stays fixed
++// at ~/.pi/agent/handoffs regardless of where PI_CODING_AGENT_DIR points.
++{
++	const agentDir = fs.realpathSync.native(tmpDir(path.join(os.tmpdir(), "handoff-agentdir-")));
++	fs.copyFileSync(USER_CFG, path.join(agentDir, "nana-pack.json"));
++	const priorAgentDir = process.env.PI_CODING_AGENT_DIR;
++	process.env.PI_CODING_AGENT_DIR = agentDir;
++	try {
++		const proj = mk(path.join(base, "agentdir-proj"));
++		await session(proj).compact("AGENTDIR-STATE");
++		// anchored on STORE (not on storePathFor's own dirname), so a storeDir() that
++		// started following piAgentDir() would be caught rather than self-confirmed
++		const file = path.join(STORE, path.basename(mod.storePathFor(proj)));
++		// req: R-244
++		check("agent dir: with PI_CODING_AGENT_DIR set elsewhere, the summary is written to and picked up from ~/.pi/agent/handoffs, and no handoffs folder appears in the agent dir",
++			fs.existsSync(file) &&
++				fs.readFileSync(file, "utf-8").includes("AGENTDIR-STATE") &&
++				(await session(proj).prompt()).includes("AGENTDIR-STATE") &&
++				!fs.existsSync(path.join(agentDir, "handoffs")),
++		);
++	} finally {
++		if (priorAgentDir === undefined) delete process.env.PI_CODING_AGENT_DIR;
++		else process.env.PI_CODING_AGENT_DIR = priorAgentDir;
++		fs.rmSync(agentDir, { recursive: true, force: true });
++	}
++}
++
+ fs.rmSync(base, { recursive: true, force: true });
+ process.exit(fails);
+diff --git a/packages/nana-pack/tests/handoff-symlink.test.mjs b/packages/nana-pack/tests/handoff-symlink.test.mjs
+index c93b7d5f..5ec33540 100644
+--- a/packages/nana-pack/tests/handoff-symlink.test.mjs
++++ b/packages/nana-pack/tests/handoff-symlink.test.mjs
+@@ -141,4 +141,37 @@ function workspace() {
+ 	fs.rmSync(td, { recursive: true, force: true });
+ }
+ 
++// (g) a refused symlinked handoff.path journals handoff_symlink_refused at BOTH the read
++// site and the write site, and warns in the UI at both — naming it a symlink.
++{
++	const journalPath = path.join(NANA_HOME, "journal-symlink.jsonl");
++	const td = tmpDir(path.join(os.tmpdir(), "handoff-link-g-"));
++	const ws = path.join(td, "ws");
++	const outside = path.join(td, "outside");
++	fs.mkdirSync(ws);
++	fs.mkdirSync(outside);
++	fs.writeFileSync(USER_CFG, JSON.stringify({ journal: { enabled: true, path: journalPath }, handoff: { path: path.join(ws, "state", "handoff.md") } }));
++	fs.symlinkSync(outside, path.join(ws, "state"), process.platform === "win32" ? "junction" : "dir");
++	const handlers = {};
++	ext({ on: (name, fn) => { handlers[name] = fn; } });
++	const notes = [];
++	const ctx = { cwd: ws, hasUI: true, ui: { notify: (m, level) => notes.push({ m, level }) }, isProjectTrusted: () => true };
++	try {
++		await handlers.session_start({ reason: "startup" }, ctx);
++		await handlers.session_compact({ compactionEntry: { summary: "state of play" }, reason: "manual" }, ctx);
++		const entries = fs.readFileSync(journalPath, "utf-8").trim().split("\n").filter(Boolean).map((l) => JSON.parse(l));
++		const warnings = notes.filter((n) => n.level === "warning").map((n) => n.m);
++		// req: R-245
++		check("g: a handoff.path reached through a linked folder journals handoff_symlink_refused and warns in the UI at pickup and at compaction",
++			entries.some((e) => e.event === "handoff_symlink_refused" && e.op === "read") &&
++				entries.some((e) => e.event === "handoff_symlink_refused" && e.op === "write") &&
++				warnings.some((m) => /ignored/i.test(m) && /symlink/i.test(m)) &&
++				warnings.some((m) => /NOT written/.test(m) && /symlink/i.test(m)),
++		);
++	} finally {
++		fs.unlinkSync(path.join(ws, "state"));
++	}
++	fs.rmSync(td, { recursive: true, force: true });
++}
++
+ process.exit(fails);
+diff --git a/packages/nana-pack/tests/handoff-trust.test.mjs b/packages/nana-pack/tests/handoff-trust.test.mjs
+index e9d8d244..ae8cc93c 100644
+--- a/packages/nana-pack/tests/handoff-trust.test.mjs
++++ b/packages/nana-pack/tests/handoff-trust.test.mjs
+@@ -125,6 +125,68 @@ for (const scope of ["user", "user-elsewhere", "project"]) {
+ 	fs.rmSync(repo, { recursive: true, force: true });
+ 	if (cwd !== repo) fs.rmSync(cwd, { recursive: true, force: true });
+ }
++
++// R-248, R-880: the legacy-shape refusal from a SEPARATE session cwd, so the symlink
++// refusal (handoff-symlink.test.mjs) cannot stand in for it — reachedThroughSymlink()
++// falls back to checking only the final path component once the cwd is unrelated to the
++// configured path, so the legacy-shape check is the only mechanism left that can refuse.
++async function legacyRefused(target, before) {
++	userCfg({ handoff: { path: target } });
++	const cwd = fs.realpathSync.native(tmpDir(path.join(os.tmpdir(), "handoff-shape-cwd-")));
++	fs.mkdirSync(path.join(cwd, ".pi"));
++	const handlers = {};
++	ext({ on: (name, fn) => { handlers[name] = fn; } });
++	const ctx = { cwd, hasUI: false, isProjectTrusted: () => true, sessionManager: { getSessionFile: () => "/sessions/s1.jsonl" } };
++	await handlers.session_start({ reason: "startup" }, ctx);
++	const event = { systemPromptOptions: { sections: {} } };
++	await handlers.before_agent_start(event, ctx);
++	const sp = `BASE${event.systemPromptOptions.sections["nana-handoff"] ?? ""}`;
++	await handlers.session_compact({ compactionEntry: { summary: "COMPACTED-OVER-LEGACY" }, reason: "manual" }, ctx);
++	const entries = journalEntries();
++	fs.rmSync(cwd, { recursive: true, force: true });
++	return (
++		!sp.includes(INJECT) &&
++		entries.some((e) => e.event === "handoff_legacy_ignored" && e.configured === "handoff.path" && e.path === target) &&
++		entries.some((e) => e.event === "handoff_legacy_write_refused" && e.path === target) &&
++		Buffer.compare(fs.readFileSync(target), before) === 0
++	);
++}
++
++// R-248: the refusal matches .pi/handoff.md case-insensitively.
++{
++	const root = fs.realpathSync.native(tmpDir(path.join(os.tmpdir(), "handoff-case-")));
++	fs.mkdirSync(path.join(root, ".PI"));
++	const target = path.join(root, ".PI", "HANDOFF.MD");
++	const committed = `# Session handoff (nana)\n\nCwd: ${root}\nWritten: ${new Date().toISOString()}\nWriter: w\n---\n${INJECT}\n`;
++	fs.writeFileSync(target, committed);
++	const before = fs.readFileSync(target);
++	fs.rmSync(JOURNAL, { force: true });
++	// req: R-248
++	check("case: a handoff.path ending .PI/HANDOFF.MD is never injected and never written, journaled as a legacy refusal", await legacyRefused(target, before));
++	fs.rmSync(root, { recursive: true, force: true });
++}
++
++// R-880: the refusal still holds after resolving the parent's real path — `state` is a
++// link to a real `.pi` folder, so the literal basename check alone would miss it.
++{
++	const root = fs.realpathSync.native(tmpDir(path.join(os.tmpdir(), "handoff-realpath-")));
++	fs.mkdirSync(path.join(root, "real", ".pi"), { recursive: true });
++	const realTarget = path.join(root, "real", ".pi", "handoff.md");
++	const target = path.join(root, "state", "handoff.md");
++	const committed = `# Session handoff (nana)\n\nCwd: ${root}\nWritten: ${new Date().toISOString()}\nWriter: w\n---\n${INJECT}\n`;
++	fs.writeFileSync(realTarget, committed);
++	fs.symlinkSync(path.join(root, "real", ".pi"), path.join(root, "state"), process.platform === "win32" ? "junction" : "dir");
++	try {
++		const before = fs.readFileSync(target);
++		fs.rmSync(JOURNAL, { force: true });
++		// req: R-880
++		check("real path: a handoff.path whose parent is a link to a .pi folder is never injected and never written, journaled as a legacy refusal", await legacyRefused(target, before));
++	} finally {
++		fs.unlinkSync(path.join(root, "state"));
++	}
++	fs.rmSync(root, { recursive: true, force: true });
++}
++
+ userCfg({});
+ 
+ process.exit(fails);
+diff --git a/packages/nana-pack/tests/handoff-writer-role.test.mjs b/packages/nana-pack/tests/handoff-writer-role.test.mjs
+index 9ba62466..da47b9fb 100644
+--- a/packages/nana-pack/tests/handoff-writer-role.test.mjs
++++ b/packages/nana-pack/tests/handoff-writer-role.test.mjs
+@@ -70,6 +70,35 @@ check("any other marker value: normal behaviour (picks up)", (await session(repo
+ delete process.env.NANA_HANDOFF;
+ check("no marker: normal behaviour (picks up)", (await session(repo).prompt()).includes("WRITER-STATE"));
+ 
++// marker: every value OTHER than the exact lowercase "off" — unset, "on", a differently-cased
++// variant, and "off" with a leading or trailing space — is a normal writer, never the
++// non-writer role (R-138, R-807).
++const markerCases = [undefined, "on", "OFF", "Off", " off", "off "];
++const markerResults = [];
++for (const value of markerCases) {
++	if (value === undefined) delete process.env.NANA_HANDOFF;
++	else process.env.NANA_HANDOFF = value;
++	fs.rmSync(JOURNAL, { force: true });
++	const summary = `MARKER-STATE-${JSON.stringify(value)}`;
++	await session(repo).compact(summary);
++	const stored = fs.readFileSync(file, "utf-8").includes(summary);
++	const injected = (await session(repo).prompt()).includes(summary);
++	const j = journal();
++	markerResults.push({
++		value,
++		stored,
++		injected,
++		written: j.includes('"handoff_written"'),
++		pickup: j.includes('"handoff_pickup"'),
++		skippedRole: j.includes('"handoff_skipped_role"'),
++	});
++}
++delete process.env.NANA_HANDOFF;
++// req: R-138
++check("marker: OFF, Off and off with a leading or trailing space journal no handoff_skipped_role", markerResults.every((r) => !r.skippedRole));
++// req: R-807
++check("marker: unset, on, OFF, Off and off with a leading or trailing space each write the summary and a fresh session picks it up", markerResults.every((r) => r.stored && r.injected && r.written && r.pickup));
++
+ // pi-review's child spawn env carries the marker (stub `pi` prints its env; zero model calls).
+ // cwd is a one-commit scratch git repo, never this checkout: pi-review's admission flow runs
+ // `git worktree add`/`remove` against its cwd and copies its tracked files into a temp checkout,
+diff --git a/packages/nana-pack/tests/product-report.test.mjs b/packages/nana-pack/tests/product-report.test.mjs
+index e4021f36..4c190eeb 100644
+--- a/packages/nana-pack/tests/product-report.test.mjs
++++ b/packages/nana-pack/tests/product-report.test.mjs
+@@ -402,6 +402,24 @@ try {
+   }
+   {
+     const { root, git } = fixture("store-invalid-rules");
++    // FEAT-002's own rows are all implemented in the live ledger (handoff-pins flips its last
++    // eight); a "solid rating has an unready own row" check needs a fixture with one, so this
++    // commits a fixture-local downgrade before stamping — built the same way the
++    // planned-own-row block below builds its own, but to "untested" and for FEAT-002.
++    const invalidLedgerPath = path.join(root, "REQUIREMENTS.md");
++    const invalidLedgerText = fs.readFileSync(invalidLedgerPath, "utf8");
++    const invalidParsedLedger = parseLedger(invalidLedgerText);
++    const invalidFeatureHeading = invalidParsedLedger.headings.find((heading) => heading.id === "FEAT-002");
++    const invalidFeatureRows = readRequirementRows(invalidParsedLedger).filter((row) => { for (let heading = row.heading; heading; heading = heading.parent) if (heading === invalidFeatureHeading) return true; return false; });
++    const invalidUntestedRow = invalidFeatureRows[0];
++    let invalidNormalizedLedger = invalidLedgerText;
++    for (const row of invalidFeatureRows) {
++      const oldLine = `| ${row.id} | ${row.requirement} | ${row.status} | ${row.evidence} |`;
++      invalidNormalizedLedger = invalidNormalizedLedger.replace(oldLine, oldLine.replace(`| ${row.status} |`, "| implemented |"));
++    }
++    const oldUntestedRow = `| ${invalidUntestedRow.id} | ${invalidUntestedRow.requirement} | implemented | ${invalidUntestedRow.evidence} |`;
++    fs.writeFileSync(invalidLedgerPath, invalidNormalizedLedger.replace(oldUntestedRow, oldUntestedRow.replace("| implemented |", "| untested |")));
++    git(["add", "REQUIREMENTS.md"]); git(["commit", "-qm", "untested own row"]);
+     const commit = git(["rev-parse", "HEAD"]).stdout.trim();
+     const invalid = makeAssessment(root, commit, "FEAT-002");
+     invalid.maturity = "solid";

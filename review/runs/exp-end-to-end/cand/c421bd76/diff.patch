@@ -1,0 +1,302 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 1ceb652e..2121e800 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -1132,7 +1132,7 @@ Purpose: Keep reviewer roles separate, suppress unrelated context mutation, appl
+ | R-3766 | Both reviewer launchers shall omit tree movement and choose known bugs solely from the brief Feature line. | implemented | `packages/nana-pack/tests/review-paperwork.test.mjs::M2: both prompts omit movement and use only the brief feature known bugs` |
+ | R-3767 | Both reviewer launchers shall admit a fourth revision without an extra flag and refuse --over-cap with a message that round caps were removed. | implemented | `packages/nana-pack/tests/review-paperwork.test.mjs::M3: both launchers record fourth revisions and refuse removed flag` |
+ | R-3768 | nana-land shall land a verified LAND-covered tip with passing CI without kept review texts or text notes, while refusing absent LAND, same-revision non-LAND, live reviews and uncovered commits. | implemented | `packages/nana-pack/tests/review-paperwork.test.mjs::M4: land needs LAND coverage plus CI but no kept texts` |
+-| R-3769 | Both reviewer launchers and nana-land shall read legacy records containing over-cap fields, kept-text references and round numbers with macOS and Windows path spellings without changing those records. | implemented | `packages/nana-pack/tests/review-paperwork.test.mjs::M5: both launchers and land preserve old store records and path spellings` |
++| R-3769 | Both reviewer launchers and nana-land shall read legacy records containing snapshot revisions, over-cap fields, kept-text references and round numbers with macOS and Windows path spellings without changing those records. | implemented | `packages/nana-pack/tests/review-paperwork.test.mjs::M5: both launchers and land preserve old store records and path spellings` |
+ | R-3770 | The toolkit shall remove the movement CLI, movement libraries and ledger CLI while preserving the git report helper behavior and passing its map, README, tree and runner-list checks. | untested | Coverage removed; behavior stays. |
+ | R-3771 | The shared working pattern, AGENTS, both objective files, seat guide, pack README and requirements skill shall omit the removed review paperwork obligations while preserving marker equality. | untested | Coverage removed; behavior stays. |
+ | R-3772 | WHEN HEAD changes during a Claude review seeded with legacy records, the launcher shall exit nonzero, record no verified LAND for either revision, release the reservation, preserve legacy records and leave nana-land refusing. | implemented | `packages/nana-pack/tests/review-paperwork.test.mjs::M8: changed HEAD refuses Claude LAND and releases with legacy records intact` |
+@@ -2773,7 +2773,7 @@ Read by: R-291 · person: agents and reviewers can generate an outline to inspec
+ Parked: R-291 · since 2026-10-25: no code reads the optional local outline; a code reader would reopen this hold
+ Made by: R-1014 · land: scripts/test-locked.mjs, scripts/product-report.mjs · A-045
+ Made by: R-1014 · manual: npm run report refreshes the hand report; only fallback locked lands write the clone copy, never CI lands
+-Read by: R-1014 · person: the seat reads the land copy's test status at each fallback land (issue 243)
++Read by: R-1014 · person: the seat reads the land copy's capability purposes, outcomes and feature counts at each fallback land (issue 243)
+ Parked: R-1014 · since 2026-10-23: the local land copy has no code reader; a session-start line that consumes that copy deletes this line
+ Made by: R-616 · suite: scripts/test.mjs
+ Made by: R-616 · CI: .github/workflows/ci.yml, scripts/test.mjs · A-034
+diff --git a/docs/known-bugs/FEAT-007.md b/docs/known-bugs/FEAT-007.md
+index a5af143e..7f3b6673 100644
+--- a/docs/known-bugs/FEAT-007.md
++++ b/docs/known-bugs/FEAT-007.md
+@@ -3,18 +3,12 @@
+ *One line per known bug in this feature, moved from HANDOFF.md on 2026-10-21 and kept word for word. A review finding that does not block a land goes here as one line.*
+ 
+ - pi-review has no verdict re-ask; an unread verdict still needs a new review, unlike claude-review's confirmation path.
+-- Clean revision: a derivation killed outright leaves its scratch folder in the OS temp folder. Nothing reclaims it later.
+-- Clean revision: on Windows, antivirus might hold a new object and make the scratch removal fail. That would turn a good result into a refusal. It is a guess; one Windows CI run did not show it.
+-- Clean revision: a configured clean filter runs during each derivation. It may write outside the scratch folder or give a different result each run; the README says so.
+-- Clean revision: dirty-tree snapshot values change once when this lands, so land it with no review running. Old ledger lines stay as they are.
+ - Clean revision (review): deriving the tree refreshes the timestamps of objects git re-hashes, so git's cleanup keeps unreachable copies of them a little longer.
+ - Clean revision (review): an ignored file force-added and staged, not committed, now reviews as the plain commit, but the reviewer's copy still shows it. nana-land refuses while it stays staged. Unstaged afterwards, the land goes ahead on a review that saw one extra file.
+ - Clean revision: each derivation takes about a third of a second longer on nana-pi.
+-- Clean revision: no test or wrong-code pair covers the scratch folder's removal or the refusal of a path holding a newline. Neither covers an untracked nested repository with commits. No pair runs on Windows, so only the Windows CI check pins the alternates file's form there.
+ - Unread verdict (unread-verdict-loud): a bold first verdict line that agrees with the final line still leaves the round empty. Accepting it would loosen the verdict reader, which is the owner's call.
+ - Unread verdict (unread-verdict-loud): exit 1 from pi-review or review-ledger run no longer always means no round was spent. The notice says when one was.
+ - Unread verdict (unread-verdict-loud): when the tree changes during a review, the launchers print only the old changed-tree message, with no notice.
+-- Unread verdict (unread-verdict-loud): for a review of a dirty tree, the notice names the snapshot revision. nana-land refuses that snapshot's commit.
+ - Unread verdict (unread-verdict-loud): a re-review of a revision already counted shows an unchanged count of rounds left. Reviews still running count as used.
+ - Unread verdict (unread-verdict-loud): no check pins the empty-output reason or the notice's opening words, which name the item, revision and round. No wrong-code pair runs on Windows.
+ - Unread verdict (unread-verdict-loud): the notice has no length cap. It escapes plain control characters, but 8-bit control characters and Unicode line separators reach the terminal raw. The plan said none would.
+@@ -99,7 +93,6 @@
+ - Review runner (lane-temp-cleanup, attack): pi-review crashes on an uncaught write error when its standard-error pipe closes mid-review, as pi-worker did before lane-temp-cleanup. Fixing it is a review-tool lane.
+ - Pid liveness (hard-kill-watcher, plan): review-round keeps its own private pid-liveness copy; the shared `pidAlive` now lives in process-tree.mjs.
+ - Claude review launcher (impact-artifacts, round 1): the Opus reviewer also wrote its verdict in its first sentence, as the writing rule asks (inferred). The ledger refused the round, so the lane needed a confirmation round.
+-- Review movement (review-movement, plan): the movement reads HEAD's committed ledger. A dirty-tree review with uncommitted ledger edits reads none, or leaves the edits out, with no sign of it.
+ - Review movement (review-movement, plan): claude-review computes the movement at launch, so a commit before admission can make the section's head differ from the reviewed revision. `tree movement: none` names no revision.
+ - Review movement (review-movement, plan): the base is always the local `main`. A project that branches lanes from elsewhere gets a not-computed line or a movement against `main`, and says so only by its revisions.
+ - Review movement (review-movement, plan): a local `main` that lags its remote gives a movement that includes rows already landed upstream.
+@@ -122,7 +115,6 @@
+ - Keep movement (keep-movement, plan): a `--repo` naming a subfolder gets no movement file and no message, since the ledger check reads relative to that folder (the independent check saw it).
+ - Keep movement (keep-movement, plan): a failed movement write is pinned only through a read-only file; root on POSIX can write it, so that case skips there.
+ - Review movement (review-movement, final review): claude-review computes the prompt's movement before review-ledger admits the review; a commit in that gap pairs one revision's movement with the next revision's review. keep's file computes its own copy, so it does not inherit the gap.
+-- Keep movement (keep-movement, land review): R-2910's test leaves out the plan's uncommitted ledger edit before the first keep, so nothing pins that the file reports HEAD and not the working tree.
+ - Carry (one-reviewer): `packages/nana-pack/README.md` omits legacy land from its roster example and compatibility warning; manually copied rosters fail on older checkouts.
+ - Carry (one-reviewer): `bin/claude-review.mjs` refuses only exact lowercase `--role land`; other case spellings pass as ordinary reviews.
+ - Carry (one-reviewer): `REQUIREMENTS.md` CAP-02 still describes reviewer and land models; retired R-2967's evidence names an obsolete test title.
+diff --git a/docs/known-bugs/FEAT-029.md b/docs/known-bugs/FEAT-029.md
+index 9d0d2835..c6c7c4d3 100644
+--- a/docs/known-bugs/FEAT-029.md
++++ b/docs/known-bugs/FEAT-029.md
+@@ -18,8 +18,8 @@
+ - Impact artifacts (impact-artifacts, plan): the parse chain loads a TypeScript module, so the block needs Node's type stripping, Node 22.18 or later. On an older Node it prints the artifact note every time.
+ - Impact artifacts (impact-artifacts, plan): other projects get nothing, because the templates ship no ledger parse.
+ - Impact artifacts (impact-artifacts, final review): R-2820's check never asserts the `—` for an artifact with no readers. It names files only by absolute path, never by a relative, `./` or native-separator form.
+-- Impact artifacts (impact-artifacts, final review): R-2823's check counts one note per failure case but runs no command. Only R-1278's copied shim checks the kept output and exit code, and only for an unloadable parse.
+-- Impact artifacts (impact-artifacts, final review): on a Node older than 22.18, R-1272 and R-2822 fail in the suite rather than degrade to the artifact note.
++- Impact artifacts (impact-artifacts, final review): R-2823's "keep the generator's output and exit code" clause has no command-level check since R-1278's copied-shim fixture was removed.
++- Impact artifacts (impact-artifacts, final review): on a Node older than 22.18, R-2822 fails in the suite rather than degrading to the artifact note.
+ - Lane class (lane-class): the script reads both manifests before any prefix rule, so a `--root` without them exits 1 even for a path a prefix rule would have classed (read from the code, not run).
+ - Lane class (lane-class): R-2969's row says the project section, but its check matches the line anywhere in AGENTS.md. The byte-identical template check keeps it out of the marker region only.
+ - Lane class (lane-class): the script counts every file under nana-setup's bin and lib as install, but the definition names install, uninstall and doctor. Over the 193 past lanes with a recorded class, 12 that changed only the install-check instrument, the README rehearsal or the project command print install where the judged class is ordinary (`seat-check-51e3b35d.md`). They get more review, not less.
+diff --git a/docs/known-bugs/FEAT-031.md b/docs/known-bugs/FEAT-031.md
+index 80f42208..cb971e79 100644
+--- a/docs/known-bugs/FEAT-031.md
++++ b/docs/known-bugs/FEAT-031.md
+@@ -93,10 +93,8 @@
+ - Suite records (suite-records, plan): a baseline older than 300 runs reads as none.
+ - Suite records (suite-records, plan): a commit made during a run is not seen. The record names the HEAD the run started at.
+ - Suite records (suite-records, plan): a runner crash leaves no record.
+-- Suite records (suite-records, final review r1): the land's rerun loop reuses one record file and does not clear it between files. If a rerun child dies before writing, the previous run's record is read, so only the stored record's labels are wrong; the exit code stays nonzero.
+ - Suite records (suite-records, final review r1): a prune error after the record is stored, such as EBUSY on Windows, replaces the two closing lines with one problem line. The exit code is unaffected.
+ - Suite records (suite-records, final review r1): every stored run re-reads main's whole history with `rev-list --parents`. It is cheap at this repo's size but grows with history.
+-- Suite records (suite-records, final review r2): R-2548's row now holds three clauses (no record for filtered or stopped runs, no knob for filtered runs, the rerun stop) under one test title. The test asserts each clause.
+ - Run-alone list (ci-jobs, seat): review-ledger now runs alone at four jobs, so the seat Mac's locked full suite grew from about 350 s to 456 s (build 4, 2026-10-22). Only its reservation-renewal section is load-sensitive; splitting that section into its own file would win the time back. windows-local-suite (2026-11-01) kept the run-alone review-ledger.test.mjs to its load-sensitive blocks (races, crashed and expired reservations, signals, renewal, completion race) and moved the rest into three pool files; that file took 47 s alone in a parallel run on a Windows laptop, and the seat Mac's figure is not re-measured.
+ - Run-alone list (ci-jobs, seat): each CI run at four found one more load-sensitive file (post-edit-utf8 on Windows, review-ledger on macOS). Others may surface; each joins the list with its run as provenance.
+ - Run-alone list (ci-jobs, final review): the 350 s to 456 s figure above predates review-outputs-kept's extra review-ledger tests, so it may now be low; the ci-jobs land's suite record read 470.6 s.
+@@ -123,7 +121,6 @@
+ - Mutation runner (lane-temp-cleanup plan): the mutation runner's child environment keeps `CLAUDE_CONFIG_DIR`, unlike the suite runner. The two test files that start a Claude build now clear it themselves.
+ - Locked suite (pi-version-support, CI): "handled signals wait for suite termination before releasing the lock" failed once on CI's macOS suite leg at 291f8a14; the lane touched no runner code, and the check passed locally and on the other legs.
+ - Suite records (report-at-land, plan): the store keeps 300 records, about 5 to 6 days at the 2026-10-22 pace, not the 9 days its comment says. When no record in HEAD's history remains, the report says so.
+-- Suite records (report-at-land, seat pairs): no test pins that the suite record's land prefix comes from the shared land test. A version that compares only the land tip with HEAD changes nothing but the prefix on a hand measure's record lines.
+ - Product report at land (report-at-land, final review): a stop signal during the report build releases the lock while the build finishes. The rename is atomic and the exit code stays the signal's, but another suite can start before this run returns.
+ - Windows flakes (report-names-artifacts CI, 2026-10-24): one re-run attempt at 6ea795eb took 1,181 s against 956 s. In it, project-stale failed seven checks with empty producer output. That file passed in the other two attempts (a slow runner, inferred).
+ - CI timing (2026-10-24): the Windows suite leg ran in two bands across five runs that day, 877 to 956 s or 1,180 to 1,197 s. In them, land.test.mjs took 241 to 249 s or 349 to 357 s, though no lane touched it (two runner pools, inferred).
+diff --git a/docs/known-bugs/FEAT-039.md b/docs/known-bugs/FEAT-039.md
+index 24d5f1d3..197fcd5c 100644
+--- a/docs/known-bugs/FEAT-039.md
++++ b/docs/known-bugs/FEAT-039.md
+@@ -114,4 +114,4 @@
+ - Visual check (visual-check, final review): R-3143's test does not check the usage line, nor `--reference` given with `--before`; the code handles both.
+ - Visual check (visual-check, final review): the R-3145 demo fixture is a made-up two-line answer, not the adversary's recorded hive answer the plan named.
+ - Visual check (visual-check, final review): the watchdog writes the child's error stream into reader.md, so a Claude Code warning can add a stray line.
+-- Land report (ci-suite, plan residual): a land that uses CI as the suite does not refresh the land report; fallback lands and hand runs do.
++- Land report (ci-suite, plan residual): a land that uses CI as the suite does not refresh the land report; only fallback lands do. Hand report runs refresh the hand report.
+diff --git a/packages/nana-pack/README.md b/packages/nana-pack/README.md
+index 2d992893..991768a2 100644
+--- a/packages/nana-pack/README.md
++++ b/packages/nana-pack/README.md
+@@ -172,36 +172,23 @@ Both launchers record reviews through `bin/review-round.mjs`, the user-scope rev
+ - **A round is a revision.** Revision = the reviewed tree's git `HEAD`, as a full sha.
+   Any number of reviews on one revision — sol and astra, ten reviewers, the same role twice — are
+   **one** round: a round is one review pass over one state of the work, and a fix makes a new
+-  commit, hence a new round. Re-reviewing a revision earns no new round. A **dirty tree** is its own state (W7c amend, 2026-10-18): the revision is the
+-  tree `git add -A` would record on top of HEAD, plus any dirty or new nested repository; when that
+-  differs from HEAD, the revision is `<HEAD sha>+snap:<full sha256 of the working-state snapshot>`.
+-  Derivation adds and removes nothing in the repository, never writes its real index, and runs
+-  none of its hooks — a throwaway index is seeded from HEAD (never a copy of the real one) and a
+-  throwaway object folder borrows the repo's objects through its own *objects/info/alternates*
+-  file (one absolute path per line; a git-internal path, not one of nana-pi's own files). Because
+-  that lookup re-hashes every file against a stat-less index, git may refresh (touch the mtime of,
+-  never resize) an object it would write that already exists in the real store; content, size and
+-  mode never change. Because the tree is what git itself would stage, git's own
+-  `core.fileMode`, `core.autocrlf`, `core.symlinks`, `.gitattributes`, clean filters and ignores
+-  apply, so a checkout **git itself calls clean reads clean** here too — whatever raw bytes or
+-  filesystem mode happen to be on disk (an `rsync`'d Windows checkout, a lost execute bit under
+-  `core.fileMode=false`, a CRLF checkout under `core.autocrlf=true`). A configured clean filter runs
+-  during derivation and may write outside the throwaway folder or behave non-deterministically; a
+-  non-reproducible dirty tree then refuses pi-review's checkout equality check (below), not this
+-  derivation. It never renders a diff, so diff/color/prefix config cannot merge two states, and
+-  staging does not change it: staged and unstaged of one content are **one** revision (so `git add`
+-  alone earns no round, and so does `git rm --cached` of content still checked out unchanged),
+-  while a new untracked, non-ignored file or directory is a new state. Reverting to an
+-  already-reviewed state earns no round. Ledger lines carry both parts as `head` and `snapshot`
+-  (`snapshot: null` when clean). **Any git failure refuses admission** with git's error — it is
+-  never read as "clean". `--revision` is only a fallback when the reviewed git tree has no HEAD; otherwise it must resolve to HEAD's commit or it is refused. `--role` is audit metadata only.
++  commit, hence a new round. Re-reviewing a revision earns no new round.
++  **Both reviewers require a clean tree.** Modified tracked files, staged changes and non-ignored
++  untracked files refuse with `uncommitted paths` before any reservation, consuming no round.
++  Commit or remove those paths before reviewing; ignored files are allowed.
++  Admission uses `git --no-optional-locks status --porcelain=v1 -z --untracked-files=all`, leaving
++  the real index's bytes and mtime unchanged. Git's normalization applies: a CRLF checkout under
++  `core.autocrlf=true`, a lost execute bit under `core.fileMode=false`, and a clean checkout under
++  `core.safecrlf=true` retain the plain HEAD sha. New records carry `head` and `snapshot: null`;
++  legacy `+snap` records remain readable but no new dirty-tree review is admitted.
++  **Any git failure refuses admission** with git's error — it is never read as "clean". `--revision` is only a fallback when the reviewed git tree has no HEAD; otherwise it must resolve to HEAD's commit or it is refused. `--role` is audit metadata only.
+ - **A completed review earns the round, including one whose recorded verdict is empty — with one exception.** A stall, an infrastructure failure
+   or a timeout returns the reservation. The exception is below: a completion whose tree changed
+   during the review still consumes the round, as *unverified*. A completion must own a live reservation: an expired, pruned or
+   replaced reservation records nothing. **Completion re-derives the revision:** if the tree changed
+   during the review, the verdict is *not* recorded as valid (`verdict-unverified` in the audit,
+   exit 1), yet the round **is** consumed for the admitted revision (tally line `unverified: true`,
+-  `completedAs: <new revision>`). A tree edited mid-review was read in no single state, so no state
++  `completedAs: <new revision>`, or null when the tree is dirty or underivable). A tree edited mid-review was read in no single state, so no state
+   can own the verdict; counting nothing instead would make every review free for anyone editing
+   during it.
+ - **Ledger** (`~/.pi/agent/` — always; `PI_CODING_AGENT_DIR` does not move it, so a shell variable cannot reset the tally):
+@@ -246,7 +233,7 @@ node "$HOME/nana-pi/packages/nana-pack/bin/claude-review.mjs" --item <slug> --tr
+ 
+ The launcher requires `--item`, `--tree`, `--brief` and `--out`; it accepts an absolute brief path or resolves a relative brief path against the
+ reviewed tree and resolves the output path against the launcher folder. It reads the reviewer model from the
+-machine roster and refuses uncommitted tracked changes or untracked non-ignored files before admission, naming up to ten paths: commit or remove them, then review. Ignored files are allowed. Unlike this live-tree launcher, `pi-review` uses its separate immutable-checkout path and still supports dirty snapshots. It sends the brief, shared review standard and read-only reviewer sentence on standard
++machine roster and refuses uncommitted tracked changes or untracked non-ignored files before admission, naming up to ten paths: commit or remove them, then review. Ignored files are allowed. The same clean-tree rule applies to `pi-review`, which runs and completes in a detached worktree at the admitted HEAD. It refuses initialized submodules, removes its checkout on handled exits and reclaims dead-owner review worktrees on a later launch. It sends the brief, shared review standard and read-only reviewer sentence on standard
+ input, then runs `claude -p --model <model> --allowedTools Read,Grep,Glob,Bash --disallowedTools Edit,Write,NotebookEdit`
+ directly through `lib/review-run.mjs`, which admits, spawns, records and releases the review. It preserves a nonzero reviewer exit status and refuses an unread or unverified verdict. A pi reviewer entry is refused before
+ admission and must use `pi-review`; there is no fallback model. Set the Claude Code reviewer from a
+@@ -284,7 +271,7 @@ Push-run records use the same proof rules as PR records. Merge main in the lane,
+ Nana-pi generates its map and requirements outline instead of tracking them: `npm run map` writes an optional ignored local `docs/code-map.md`, and `npm run req:tree` writes an optional ignored local `docs/requirements-tree.md`.
+ `npm run map:check` validates the current graph and launch reasons; `node scripts/requirements-tree.mjs --check` validates the ledger and renders its outline. Neither check reads a local output. `npm run map:search -- "<need>"` renders a current map in memory.
+ 
+-`nana-land merge --tree <integration-worktree> --main <main-checkout> --suite "<command>" --reviewed <sha>=<item> [--reviewed <sha>=<item> ...] [--fixes-red <run-id>]` accepts only those options; no option bypasses review. Keep a clean source tree and a clean tracked state in the checkout on `main`; both checkouts must share one Git repository. Every lane-authored commit the merge adds must be covered by a named reviewed revision, and each named revision needs a verified `LAND` review at version 2 for its canonical item and SHA. Any verified non-LAND verdict for a named commit or snapshot refuses the merge, even under another item; an in-flight review also refuses. Where `origin` is on github.com and the tip tracks a workflow under `.github/workflows`, the helper refuses until the newest CI run of each workflow for the tip has passed at its latest attempt. It refuses before the suite when `gh` cannot read the runs, a run is absent or unfinished, or a newest run did not succeed. With no run, it diagnoses the origin-matched upstream PR state. It stays a one-read lane-CI gate, with no polling or gh write. For a capacity-cancelled run it points to `nana-ci-wait --tip <tip>` (`bin/nana-ci-wait.mjs`), the separate bounded waiter; use `--branch <remote-head>` when the source has no origin upstream, and optionally `--repo <owner/repo>` matching origin. The waiter targets github.com and origin explicitly, checks the PR head and mergeability, then polls for up to two hours. It re-runs failed jobs at most twice per workflow only with complete attempt-matched cancellation evidence, waiting for each attempt to advance. Before each rerun it rereads the PR head; a superseded tip exits 1 naming both SHAs without a write. Red runs name each failed job and the test files on its job-log `FAIL` lines. Skipped and neutral jobs are harmless; the tip's `.github/workflows/ci.yml` Linux suite failure is advisory only under its declared continue-on-error rule and a cancelled run. Blocking failures, timeouts and incomplete job evidence never authorize a re-run. A manual cancellation also matches this rule. The command needs Node.js, Git and an authenticated GitHub CLI, like the land tool; its tests inject Node fake gh commands. A successful land prints one `ci:` line per workflow; elsewhere one land note says why CI was not read. The helper retries a nonzero run-list exit once, never a timeout or spawn error. Passing CI stands in for the local suite only when every highest-attempt same-platform leg record from a judged run has an empty `filters` array, final files and exit 0. A pack record must also name complete land and module packs, its module selection and its changed collected nonmanual tests with selection reasons. Shards must agree on that selection, and their union must contain every selected module file and changed test. Ordinary substring-filtered records and pack records missing land or module proof never qualify. On the fast-forward path, missing or old records and failed or over-budget reads require the local suite. A lane changing a workflow or the canonical test runner also requires it, even with passing CI. The helper prints one `suite:` line naming CI's run, attempt and platform, or local with its reason. End records carry `suite` and `suiteWhy`; CI lands have null `suiteMs`, and record readers show `suite ci`. Otherwise the helper runs the suite in the source tree with `NANA_LAND_TIP` set to the source tip's full SHA. After a passing local suite it also writes the product report for the tip and prints a land note naming the page. CI lands refresh neither the land report nor local suite records; hand runs and fallback lands refresh them. Lines the suite prints with the `[nana-land]` land-note prefix appear in success output too. Immediately before merging it rechecks both checkouts, the verdicts, live reservations and main's captured HEAD under the ledger lock. Kept review text is not a land prerequisite and produces no land notes. It performs one `git merge --ff-only`, verifies containment, and requires the main ref equal to the tip with clean tracked state before success. Do not operate the main checkout during a land: a branch switch in the instant between the final check and merge is not defended, but a detected switch prevents success and the helper refuses afterwards without success records. Git refuses an untracked collision with a landed path. The helper never pushes or writes HANDOFF/session archive text. A legacy version-1 LAND does not authorize a land; every pre-change revision needs a fresh review. On success the helper prints the push command and release status. An attempt that reaches land recording writes a start and, when ended, an end record; an interrupted attempt may leave only its start, while argument refusals and a `--main` outside any repository write nothing, and each ended attempt ends with one `[nana-land] land record:` line. After a successful merge it prints the shared local `releaseStatus` result, which exports `selectReleaseTag` and `countTemplateCommits`, reports main against origin/main as of the last fetch, never fetches, and never runs `git tag` because its named form creates a tag.
++`nana-land merge --tree <integration-worktree> --main <main-checkout> --suite "<command>" --reviewed <sha>=<item> [--reviewed <sha>=<item> ...] [--fixes-red <run-id>]` accepts only those options; no option bypasses review. Keep a clean source tree and a clean tracked state in the checkout on `main`; both checkouts must share one Git repository. Every lane-authored commit the merge adds must be covered by a named reviewed revision, and each named revision needs a verified `LAND` review at version 2 for its canonical item and SHA. Any verified non-LAND verdict for a named commit or snapshot refuses the merge, even under another item; an in-flight review also refuses. Where `origin` is on github.com and the tip tracks a workflow under `.github/workflows`, the helper refuses until the newest CI run of each workflow for the tip has passed at its latest attempt. It refuses before the suite when `gh` cannot read the runs, a run is absent or unfinished, or a newest run did not succeed. With no run, it diagnoses the origin-matched upstream PR state. It stays a one-read lane-CI gate, with no polling or gh write. For a capacity-cancelled run it points to `nana-ci-wait --tip <tip>` (`bin/nana-ci-wait.mjs`), the separate bounded waiter; use `--branch <remote-head>` when the source has no origin upstream, and optionally `--repo <owner/repo>` matching origin. The waiter targets github.com and origin explicitly, checks the PR head and mergeability, then polls for up to two hours. It re-runs failed jobs at most twice per workflow only with complete attempt-matched cancellation evidence, waiting for each attempt to advance. Before each rerun it rereads the PR head; a superseded tip exits 1 naming both SHAs without a write. Red runs name each failed job and the test files on its job-log `FAIL` lines. Skipped and neutral jobs are harmless; the tip's `.github/workflows/ci.yml` Linux suite failure is advisory only under its declared continue-on-error rule and a cancelled run. Blocking failures, timeouts and incomplete job evidence never authorize a re-run. A manual cancellation also matches this rule. The command needs Node.js, Git and an authenticated GitHub CLI, like the land tool; its tests inject Node fake gh commands. A successful land prints one `ci:` line per workflow; elsewhere one land note says why CI was not read. The helper retries a nonzero run-list exit once, never a timeout or spawn error. Passing CI stands in for the local suite only when every highest-attempt same-platform leg record from a judged run has an empty `filters` array, final files and exit 0. A pack record must also name complete land and module packs, its module selection and its changed collected nonmanual tests with selection reasons. Shards must agree on that selection, and their union must contain every selected module file and changed test. Ordinary substring-filtered records and pack records missing land or module proof never qualify. On the fast-forward path, missing or old records and failed or over-budget reads require the local suite. A lane changing a workflow or the canonical test runner also requires it, even with passing CI. The helper prints one `suite:` line naming CI's run, attempt and platform, or local with its reason. End records carry `suite` and `suiteWhy`; CI lands have null `suiteMs`, and record readers show `suite ci`. Otherwise the helper runs the suite in the source tree with `NANA_LAND_TIP` set to the source tip's full SHA. After a passing local suite it also writes the product report for the tip and prints a land note naming the page. CI lands refresh neither the land report nor local suite records; fallback lands refresh both. Hand report runs refresh only the hand report. Lines the suite prints with the `[nana-land]` land-note prefix appear in success output too. Immediately before merging it rechecks both checkouts, the verdicts, live reservations and main's captured HEAD under the ledger lock. Kept review text is not a land prerequisite and produces no land notes. It performs one `git merge --ff-only`, verifies containment, and requires the main ref equal to the tip with clean tracked state before success. Do not operate the main checkout during a land: a branch switch in the instant between the final check and merge is not defended, but a detected switch prevents success and the helper refuses afterwards without success records. Git refuses an untracked collision with a landed path. The helper never pushes or writes HANDOFF/session archive text. A legacy version-1 LAND does not authorize a land; every pre-change revision needs a fresh review. On success the helper prints the push command and release status. An attempt that reaches land recording writes a start and, when ended, an end record; an interrupted attempt may leave only its start, while argument refusals and a `--main` outside any repository write nothing, and each ended attempt ends with one `[nana-land] land record:` line. After a successful merge it prints the shared local `releaseStatus` result, which exports `selectReleaseTag` and `countTemplateCommits`, reports main against origin/main as of the last fetch, never fetches, and never runs `git tag` because its named form creates a tag.
+ 
+ In nana-pi, lanes land without waiting for Windows; Windows runs on main after each land, and a red main blocks further lands. The fix lands through `nana-land` with `--fixes-red <run-id>`. The option must name the newest completed red push run for captured main, with readable jobs and records; green or unfinished runs refuse. The helper rechecks that run and attempt immediately before the fast-forward, including premerged lane tips. A successful land records its `fixesRed` run ID; every other gate remains unchanged. The toolkit manifest selects this policy; other projects keep their existing workflow contract. The lane requires the macOS suite and both macOS install checks; Windows seats also use that macOS suite proof instead of waiting for a Windows lane run. Before landing, the helper reads the newest main push run and requires it to match captured main, with every macOS and Windows suite and install-check leg successful. Missing runs or required jobs refuse; Linux remains advisory for lands. Main's report and the land gate share required-job validation and shard completeness checks.
+ 
+diff --git a/packages/nana-pack/bin/review-round.mjs b/packages/nana-pack/bin/review-round.mjs
+index ab817729..0c49f81d 100644
+--- a/packages/nana-pack/bin/review-round.mjs
++++ b/packages/nana-pack/bin/review-round.mjs
+@@ -162,9 +162,7 @@ export function repoKeyOf(tree) {
+   throw new Error(`git rev-parse --git-common-dir failed in ${tree} — admission refused`);
+ }
+ 
+-/** Repository identity + the reviewed tree's revision parts. repo = repoKeyOf(tree) (shared by all
+- *  worktrees of one repository). Non-Git admission throws; legacy `path:` keys are readable only in
+- *  existing tallies. Every scope requires a clean tree. */
++/** Resolve the reviewed repository root, retaining git's discovery diagnostic before safety checks. */
+ export function reviewRoot(cwd = process.cwd()) {
+   const tree = resolve(cwd);
+   const r = gitOut(tree, ['rev-parse', '--show-toplevel'], { okStatus: [0, 128] });
+@@ -176,6 +174,7 @@ export function reviewRoot(cwd = process.cwd()) {
+   return realPath(top, { mustExist: true });
+ }
+ 
++/** Repository identity and clean HEAD. Legacy path keys and snapshot records remain read-only history. */
+ export function treeScope(cwd = process.cwd()) {
+   const root = reviewRoot(cwd);
+   const { head, snapshot } = workingState(root);
+diff --git a/packages/nana-pack/lib/build-records-config.mjs b/packages/nana-pack/lib/build-records-config.mjs
+index 777f681a..dda0235f 100644
+--- a/packages/nana-pack/lib/build-records-config.mjs
++++ b/packages/nana-pack/lib/build-records-config.mjs
+@@ -7,7 +7,7 @@
+  * @errors none
+  */
+ 
+-// chosen (D1, R-2596, 2026-10-22): beside nana/runtime-map.json and nana/suite-runs in the git common folder.
++// chosen (D1, R-2596, 2026-10-22): beside nana/suite-runs in the git common folder.
+ export const BUILD_RECORDS_SUBPATH = "nana/build-records.jsonl";
+ // contract (R-2596, R-2600): readers skip records of every other schema.
+ export const BUILD_RECORD_SCHEMA = 1;
+diff --git a/packages/nana-pack/skills/requirements/SKILL.md b/packages/nana-pack/skills/requirements/SKILL.md
+index 03a67604..48566bef 100644
+--- a/packages/nana-pack/skills/requirements/SKILL.md
++++ b/packages/nana-pack/skills/requirements/SKILL.md
+@@ -126,7 +126,7 @@ Once the ledger has a tree (capability → feature → subgroup headings), add e
+ 
+ A maker feature declares its own artifact reader as `Read by: A-nnn · <kind>: <detail>` and a hold as `Parked: A-nnn · since <YYYY-MM-DD>: <reason>`; `runtime` is a reason-bearing reader kind on artifact and deliverable lines. A product capability is a product stage or step with tangible deliverables; a constraint capability is a cross-cutting property. Every capability field is optional. In a capability's own span, outside code fences and in any order, `Kind:` is exactly `product` or `constraint`; `Deliverables:` is a comma-separated list of R or G row IDs; `Needs:` and `Binds:` are comma-separated lists of capability IDs; and `Retired:` is a comma-separated list of live successor capability IDs. Lists contain single IDs, not ranges, wildcards or duplicates. Without `Kind:`, the checker treats `Deliverables:`, `Needs:` and `Binds:` as prose. A feature under a kinded capability may carry `Artifact: A-nnn · <name> · <class>: <location> · <run>: <writer or reason>` lines after its lifecycle lines and before any subgroup. The classes are `tracked`, `clone store`, `user-home store`, `other project`, `git ref` and `CI record`; a retired entry keeps its ID with `retired: <reason or successor>`. After its entries, a feature names each artifact registered elsewhere that its own behavior reads as `Reads: A-nnn · <tracked reader path>[, <tracked reader path>]`; it never lists an artifact registered in its own span. The outline lists each feature's artifact IDs and read IDs after its Parent line. A live product capability may repeat `Made by:` and `Read by:` lines in its own span. Write automatic makers as `Made by: <row> · <run>: <tracked code path>[, <path>…][ · <artifact>]`, where the run is `session start`, `suite`, `land`, `review`, `build`, `CI`, `hook` or `extension`; write hand-made artifacts as `Made by: <row> · manual: <reason>[ · <artifact>]`. A third part may name `A-nnn[, …]` or `built from: A-nnn[, …]`; a named entry binds the claim's run and every registry writer, while a built-from list needs only live IDs. Write machine readers as `Read by: <row> · code: <path>[, <path>…]` or `Read by: <row> · prompt: <path>`, and other readers as `Read by: <row> · person: <reason>` or `Read by: <row> · rule: <reason>`. Code paths and unregistered ledger-relative artifact paths must be tracked at HEAD. A clone-store registry entry earns a record age only at one of the sealed age-table locations under that key's exact run and one writer; every other class follows the page's class-specific age rule. The tree checker prints report-only notes for missing, unreadable, untracked or invalid registry claims. A deliverable the owner holds back carries `Parked: <row> · since <YYYY-MM-DD>: <reason>`. The date is the day of the owner's decision, and the reason says what holds it and what reopens it. The count line leaves a parked deliverable out of its total and ends with `, <n> more parked`. A parked deliverable that code makes and reads still counts as made and read by code, with a note. Unpark by deleting the line.
+ 
+-The product report opens on an Overview: what needs the owner, what is broken, maker and reader gaps, stale or unmeasured ages and each stage's deliverable count. The product report's Product view orders capability kinds, shows constraint coverage with gaps, and puts retired capabilities last. Each product deliverable shows one line with the checker's code-made and code-read marks, its readable reader kinds, a parked mark and its oldest artifact's age or why it has none; its home feature's page shows its written maker, reader and `Parked:` claims and one artifact block naming its registered outputs and inputs, their class-specific ages or why no artifact is written down. Tracked entries show their git age; the registered clone stores at age-table keys show runtime or newest-record data from HEAD; every other class says its age is not measured. Product cards list active or frozen features with no deliverable and their artifacts, while constraint cards list their active or frozen features' artifacts. The Artifacts view shows both artifact attention lists, each entry linked to its maker feature. Feature details show the live entries they register and every artifact their `Reads:` lines name, then their deliverables' blocks and one card per registered live entry with its age, run, reading features and deliverables.
++The product report opens on an Overview: what needs the owner, what is broken, maker and reader gaps, stale or unmeasured ages and each stage's deliverable count. The product report's Product view orders capability kinds, shows constraint coverage with gaps, and puts retired capabilities last. Each product deliverable shows one line with the checker's code-made and code-read marks, its readable reader kinds, a parked mark and its oldest artifact's age or why it has none; its home feature's page shows its written maker, reader and `Parked:` claims and one artifact block naming its registered outputs and inputs, their class-specific ages or why no artifact is written down. Tracked entries show their git age; the registered clone stores at age-table keys show newest-record ages from HEAD; every other class says its age is not measured. Product cards list active or frozen features with no deliverable and their artifacts, while constraint cards list their active or frozen features' artifacts. The Artifacts view shows both artifact attention lists, each entry linked to its maker feature. Feature details show the live entries they register and every artifact their `Reads:` lines name, then their deliverables' blocks and one card per registered live entry with its age, run, reading features and deliverables.
+ 
+ The capability rules carry five amendments:
+ 1. A constraint names every product capability it binds, keeps explicit shares, and carries one tested row per bound stage; there is no implicit every-stage target.
+diff --git a/packages/nana-pack/tests/review-ledger-state.test.mjs b/packages/nana-pack/tests/review-ledger-state.test.mjs
+index c1852d4c..3cda5ed1 100644
+--- a/packages/nana-pack/tests/review-ledger-state.test.mjs
++++ b/packages/nana-pack/tests/review-ledger-state.test.mjs
+@@ -145,7 +145,12 @@ import { tmp, outs, PI_WORKER, mod, home, agent, tallyFile, auditFile, resDir, f
+ 
+ // 16. Git-clean normalized checkouts admit as plain HEAD, without writing the real index.
+ {
+- const revOf = d => mod.resolveRevision(undefined, mod.treeScope(d), d);
++ const revOf = d => {
++  const admitted = mod.admit(["--item", "normalized", "--tree", d], { home, launcher: "test" });
++  if (!admitted.ok) throw new Error(admitted.message);
++  mod.release(admitted.id, { home });
++  return admitted.res.revision;
++ };
+  const S = repo("S", 1);
+  const index = path.join(S.d, ".git", "index"), before = fs.readFileSync(index), stat = fs.statSync(index);
+  const clean = revOf(S.d);
+diff --git a/packages/nana-pack/tests/review-paperwork.test.mjs b/packages/nana-pack/tests/review-paperwork.test.mjs
+index afbb9da4..fe40cec3 100644
+--- a/packages/nana-pack/tests/review-paperwork.test.mjs
++++ b/packages/nana-pack/tests/review-paperwork.test.mjs
+@@ -59,7 +59,7 @@ const tally = f => rows(store.ledgerPaths(f.home).tally);
+ function seedLegacy(f) {
+   const legacy = [
+     { v: 1, kind: 'round', repo: 'path:/old/mac checkout', item: 'old', revision: 'old-a', round: 9, overCap: 'historic reason', text: { sha256: 'a'.repeat(64), bytes: 42 } },
+-    { v: 2, kind: 'round', repo: 'path:C:\\old checkout\\.git', item: 'old', revision: 'old-b', round: 10, override: 'historic', verdict: 'LAND' },
++    { v: 2, kind: 'round', repo: 'path:C:\\old checkout\\.git', item: 'old', revision: `old-b+snap:${'b'.repeat(64)}`, round: 10, override: 'historic', verdict: 'LAND' },
+   ];
+   // Each record may carry trailing blanks, but an empty physical record is invalid.
+   write(store.ledgerPaths(f.home).tally, legacy.map(r => JSON.stringify(r) + ' \t').join('\r\n'));
+diff --git a/packages/nana-pack/tests/suite-records.test.mjs b/packages/nana-pack/tests/suite-records.test.mjs
+index 85eace6e..31defb0f 100644
+--- a/packages/nana-pack/tests/suite-records.test.mjs
++++ b/packages/nana-pack/tests/suite-records.test.mjs
+@@ -1,7 +1,7 @@
+ /**
+  * @module packages/nana-pack/tests/suite-records.test.mjs
+  * @purpose Pin whole-run suite records at the runner-to-locked-suite boundary.
+- * @inputs The real locked suite and runner, temporary git repositories, injected suite commands, locks, platforms, and record paths.
++ * @inputs The real locked suite and runner, temporary git repositories, injected suite commands, locks and record paths.
+  * @outputs Nine requirement-tagged PASS or FAIL checks and a nonzero exit when one fails.
+  * @effects process (runs bounded fixture suites), disk (temporary repositories, a linked worktree, locks, records, and runner fixtures).
+  * @errors Reports the requirement title whose record behavior differs and exits nonzero.
+@@ -103,7 +103,7 @@ const realStore = path.join(realCommon, ...STORE_SUBPATH.split("/"));
+ const realStoreBefore = snapshot(realStore);
+ const fakeLog = path.join(TD, "fake.jsonl");
+ let caseNumber = 0;
+-function runCase({ args = [], cwd = fixture.linked, exit = 0, mode = "pass", extraEnv = {}, tempRoot, platform = "darwin", now } = {}) {
++function runCase({ args = [], cwd = fixture.linked, exit = 0, mode = "pass", extraEnv = {}, tempRoot, now } = {}) {
+ 	caseNumber++;
+ 	const caseRoot = tempRoot ?? path.join(TD, `case-${caseNumber}`);
+ 	if (tempRoot === undefined) fs.mkdirSync(caseRoot, { recursive: true });
+@@ -115,7 +115,7 @@ function runCase({ args = [], cwd = fixture.linked, exit = 0, mode = "pass", ext
+ 		NANA_FAKE_LOG: fakeLog,
+ 		NANA_FAKE_MODE: mode,
+ 		NANA_FAKE_EXIT: String(exit),
+-		NANA_LOCKED_OPTIONS: JSON.stringify({ tempRoot: caseRoot, platform }),
++		NANA_LOCKED_OPTIONS: JSON.stringify({ tempRoot: caseRoot }),
+ 		...(now ? { NANA_FAKE_NOW: now } : {}),
+ 		...extraEnv,
+ 	};
+diff --git a/packages/nana-pack/tests/test-runner-parallel.test.mjs b/packages/nana-pack/tests/test-runner-parallel.test.mjs
+index d48f0348..cff77852 100644
+--- a/packages/nana-pack/tests/test-runner-parallel.test.mjs
++++ b/packages/nana-pack/tests/test-runner-parallel.test.mjs
+@@ -32,7 +32,6 @@ const RUNNER_SOURCE = fs.readFileSync(RUNNER, "utf8");
+ const LIB_DIR = path.join(REPO, "packages", "nana-pack", "lib");
+ const LIB_NAMES = [...new Set([
+ 	...[...RUNNER_SOURCE.matchAll(/from\s+"\.\.\/packages\/nana-pack\/lib\/([\w.-]+\.mjs)"/g)].map((m) => m[1]),
+-	"land-config.mjs",
+ ])];
+ const TD = tmpDir(path.join(os.tmpdir(), "runner-parallel-test-"));
+ const posix = process.platform !== "win32";

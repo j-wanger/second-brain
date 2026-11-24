@@ -1,0 +1,17 @@
+153e3d4499ace1daa8da3c3f06517c6bf8f1c386
+Sun Oct 18 13:49:06 2026 -0400
+win-review-tests: Windows win32 paths for the review tools' tests (brief 1)
+
+immutable-review, review-ledger and worker-lane crashed on Windows before most
+of their checks ran: a raw D:\ path handed to import(), a #!/bin/sh fake pi
+that win32's piLaunch (.com/.exe/.bat/.cmd only) never finds, and an
+unconditional prompt-1 read. Add a shared win32-only fake-pi.mjs helper that
+lays pi out the way piLaunch resolves an npm global install, port each sh
+stub's behaviour to a Node body, declare the SIGTERM/exec-bit/NTFS-mode/git-shim
+cases SKIP on win32, and canonicalize worktree-porcelain path comparisons so
+the short-vs-long 8.3 TEMP mismatch (kept on purpose per the hard rule) shows
+only in the named FAILs lane W7c will fix. macOS counts unchanged: 17, 155, 52.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_017csAddct6odxmmjefavpCV
+

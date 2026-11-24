@@ -1,0 +1,161 @@
+diff --git a/docs/reviews/doctor-fix-line-2026-10-20/build-brief-1.md b/docs/reviews/doctor-fix-line-2026-10-20/build-brief-1.md
+new file mode 100644
+index 00000000..7db71030
+--- /dev/null
++++ b/docs/reviews/doctor-fix-line-2026-10-20/build-brief-1.md
+@@ -0,0 +1,54 @@
++# Build brief: doctor-fix-line, build 1
++Feature: FEAT-015 · Diagnose the active environment
++Class: install/hook/gate. Threat model: honest machine states are in scope. A forged plan, label or home is out.
++Rows: R-1990 to R-1996 only, from block R-1990 to R-1999. Row text, design, line forms and red evidence are in must-meet.md here.
++Base: main after win-hook-settings-repair lands.
++
++## Change
++1. REQUIREMENTS.md: add R-1990 to R-1996 at the end of FEAT-015's table, after R-1766, as untested. Flip each row to implemented when its check passes.
++2. lib/doctor.mjs, diagnose only:
++   - `add(status, label, detail, installLabel)` stores installLabel only when one is given.
++   - Three rows pass it: rule nana-personal.md → "rule nana-personal.md (private)"; shared memory index → "shared memory MEMORY.md"; pi objective file → "pi nana-objective.md".
++   - Change no other row's status, label or detail.
++   - Header @outputs: a row may carry installLabel.
++3. bin/nana-setup.mjs, runDoctor only:
++   - When bad.length > 0, in one try: refuseCwdRelativePiHome(layout, "this install"), then install(layout, { dryRun: true }). Catch SetupError only and rethrow anything else.
++   - A ✗ row is install's when a dry-run row with status created or updated has the label `row.installLabel ?? row.label`.
++   - Print the four forms from must-meet.md exactly, each with today's ! suffix. Leave the all-good line, the !-only line and the exit code unchanged.
++   - Header @effects and @outputs: name the dry run (it writes nothing and may start `pi --version`) and the four forms.
++4. packages/nana-setup/README.md:
++   - After the "Doctor's `pi executable` row" paragraph, add one paragraph. It says install's dry run decides which ✗ rows the last line gives to install, and lists the rest by hand. It says a row with no install step, such as PATH resolves pi-review, is listed by hand. It says the dry run writes nothing, and what the refusal form prints.
++   - Add the new test file's row to the tests table, next to doctor-quiet.
++5. New tests/doctor-fix-line.test.mjs with the six-tag header, holding M1 to M7:
++   - Put each `// req:` directly above `check("<title>", …` on one line, with the exact titles from must-meet.md.
++   - Run the CLI with spawnSync(process.execPath, …) inside withPiStub.
++   - Env: HOME and USERPROFILE are the scratch home. Delete PI_CODING_AGENT_DIR, CLAUDE_CONFIG_DIR, NANA_SHARED_MEMORY_DIR, NANA_KNOWLEDGE_HOME and NANA_SETUP_PLATFORM. M4 instead sets NANA_SETUP_PLATFORM=win32 and passes no --home.
++   - Fixtures: pi-subagents package.json at the imported PI_SUBAGENTS_FLOOR, and the knowledge sources.json `{"roots":[]}`. Each cwd is a fresh folder without .pi.
++   - M1 and M6: one empty home that has pi-subagents. M6 walks the home before and after doctor (type, path, link target, file bytes) and compares the two walks.
++   - M2: `install --home` with no pi-subagents. Expect exactly `1 missing — fix by hand as each ✗ line says: pi pi-subagents`.
++   - M3: a folder with a SKILL.md at .claude/skills/spec before install, with pi-subagents present. After install, remove rules nana-soul.md and nana-standards.md. Expect exactly `3 missing — fix by hand as each ✗ line says: skill spec; then run: nana-setup install for the other 2`.
++   - M4: first assert the home's .local/bin is not an entry of process.env.PATH (split on path.delimiter). Then assert PATH resolves pi-review is a ✗ row and among the by-hand labels.
++   - M5: settings.json is `{"hooks": {},}`. Match `^\d+ missing — nana-setup install will not run until this is fixed: .*settings\.json is not valid JSON`.
++   - M7: run doctor on the M2 home and on the M3 home, each from a cwd holding `.pi/nana-pack.json` `{}`. Expect both exact lines with ` (and see the 1 ! above)`.
++   - The summary is the last non-empty stdout line. A ✗ label is the text after ✗ up to the first two-space gap. No skip on any leg.
++6. Regenerate docs/code-map.md (npm run map) and docs/requirements-tree.md (npm run req:tree). Keep map:check, readme:check and the trace green.
++
++## Wrong code first; each must turn its check red
++- W1 (join by row.label) → M1; W2 (any dry-run status counts) → M3.
++- W3 (PATH resolves pi-review gets installLabel "PATH pi-review") → M4; W4 (refusal prints today's line) → M5.
++- W5 (install without dryRun) → M6; W6 (no ! suffix on either by-hand form) → M7.
++- W6b (no suffix on the mixed form only) → M7; W7 (all-by-hand prints today's line) → M2.
++- W8 (`for the other <by-hand count>`) → M3.
++In a seat table, never spell a pi launch as a literal spawn("pi".
++
++## Rules and Done
++- Run single files only: doctor-fix-line, relative-agent-dir, doctor-quiet, doctor-detail, install, win32-degrade, stale-copies, skills-and-standards, retired-artifacts. Never edit HANDOFF.md or docs/sessions/. Add no inline tunable and no new module.
++- Done when:
++  - M1 to M7 pass on macOS.
++  - W1 to W8 and W6b each ran red.
++  - The eight existing files pass.
++  - R-1990 to R-1996 are implemented with their titles as evidence.
++  - map, README and trace checks are green.
++
++## Report, at most 10 lines
++VERDICT; commits; PASS/FAIL per check; wrong-code results; counts for the eight files; files touched; what was not done.
+\ No newline at end of file
+diff --git a/docs/reviews/doctor-fix-line-2026-10-20/must-meet.md b/docs/reviews/doctor-fix-line-2026-10-20/must-meet.md
+new file mode 100644
+index 00000000..38982cfb
+--- /dev/null
++++ b/docs/reviews/doctor-fix-line-2026-10-20/must-meet.md
+@@ -0,0 +1,62 @@
++# doctor-fix-line — must-meet
++
++Feature: FEAT-015 · Diagnose the active environment
++Class: install/hook/gate (doctor). Ladder: reviewer, land reviewer, the seat's wrong-code pairs, one independent check, the mutation runner. Run install-check on macOS before nana-land.
++Build: complex. The larger builder runs it through pi-worker.
++Threat model: honest machine states are in scope: fresh, installed, partly installed, a foreign skill folder, an unparseable settings.json, win32 with the bin folder off the Path. A forged plan, label or home is out.
++
++Feature: when doctor finds ✗ rows, its last line names `nana-setup install` only for the ✗ rows install's own dry run would repair. It lists every other ✗ row by label as a fix by hand, and it names install's refusal when install would refuse the home. Exit codes, row text, the !-only line and `all good` stay as they are.
++
++## What is wrong (main 531ff1ec, temp copy, macOS)
++runDoctor prints `<n> missing — run: nana-setup install` for any ✗:
++- `install --home` without pi-subagents: `1 missing — run: …`. Install never installs pi-subagents.
++- A foreign folder at skills/spec plus two removed rules: `3 missing — run: …`. Install refuses spec.
++- settings.json `{"hooks": {},}`: `34 missing — run: …`. Install aborts before any write.
++- A forced-win32 real home: `… missing — run: …` beside ✗ PATH resolves pi-review. Install cannot put the bin folder on the Path.
++- git grep finds no test that pins the summary line.
++
++## Design
++- Install decides. Only when some row is ✗, runDoctor calls refuseCwdRelativePiHome(layout, "this install"), then install(layout, { dryRun: true }). A ✗ row is install's when a dry-run row labelled `row.installLabel ?? row.label` has status created or updated. Every other ✗ row is a fix by hand. A SetupError is the refusal; any other error propagates. Prior art: R-1762 asks stepSkills' dry run the same question.
++- diagnose's add() takes an optional 4th argument, installLabel, stored only when given. Three rows pass it: rule nana-personal.md → "rule nana-personal.md (private)"; shared memory index → "shared memory MEMORY.md"; pi objective file → "pi nana-objective.md". Rows with no install row (node floor, pi executable, pi-subagents, mcp.json, projectFile, PATH resolves pi-review, pi package source, desk service) are by hand by construction.
++- Last-line forms. Each keeps today's ` (and see the <w> ! above)` while w > 0.
++  - All rows are install's: `<n> missing — run: nana-setup install`, byte-identical to today.
++  - None is install's: `<n> missing — fix by hand as each ✗ line says: <labels>`
++  - Mixed: `<n> missing — fix by hand as each ✗ line says: <labels>; then run: nana-setup install for the other <m>`
++  - Refusal: `<n> missing — nana-setup install will not run until this is fixed: <first line of the refusal>`
++  - Labels appear in row order, once each, joined by `, `.
++
++## Must-meet (packages/nana-setup/tests/doctor-fix-line.test.mjs::title)
++| # | Row | Test title | Red today |
++|---|---|---|---|
++| M1 | R-1990 | `R-1990: when install repairs every ✗ row, the summary reads n missing — run: nana-setup install` | Control, green on main. W1 turns it red (probed). |
++| M2 | R-1991 | `R-1991: when no ✗ row is install's, the summary lists each as a fix by hand and never names install` | Red: main prints `1 missing — run: …`. |
++| M3 | R-1992 | `R-1992: a refused skill and two missing rules: the summary lists only the skill by hand and gives install the other 2` | Red: main prints `3 missing — run: …`. W2 and W8 turn it red. |
++| M4 | R-1993 | `R-1993: on win32's real home with its bin folder off the Path, the summary lists PATH resolves pi-review as a fix by hand` | Red on main. W3 turns it red. NANA_SETUP_PLATFORM=win32 on every leg, no skip. |
++| M5 | R-1994 | `R-1994: when install refuses the home, the summary names the refusal instead of telling the user to run install` | Red on main. W4 turns it red. |
++| M6 | R-1995 | `R-1995: doctor on a home install would change leaves every file, folder and link unchanged` | Pin, green on main. W5 turns it red. |
++| M7 | R-1996 | `R-1996: with a ! row, both by-hand summary forms still end with the ! count` | Red on main. W6, W6b and W7 turn it red. |
++Row text is in the rows list. These rows stay guarded: R-341 (exit 1; M2 to M7 assert it), R-346, and R-1546 with R-1851 (`all good` unchanged).
++
++## Evidence (temp copy of main 531ff1ec, macOS)
++- The amended test passes 7/7 on a prototype of about 25 lines, both natively and with every run forced to win32.
++- On main code, M1 and M6 pass and the other 5 fail.
++- Each wrong code turned its named check red:
++  - W1 (join by row.label only) → M1
++  - W2 (any dry-run status counts) → M3
++  - W3 (PATH resolves pi-review → "PATH pi-review") → M4
++  - W4 (a refusal prints today's line) → M5
++  - W5 (install without dryRun) → M6
++  - W6 (drop the ! suffix from both by-hand forms) → M7
++  - W6b (drop it from the mixed form only) → M7
++  - W7 (all-by-hand prints today's line) → M2 and M7
++  - W8 (install gets the by-hand count) → M3. The plan's one-rule M3 missed W8.
++- Existing files on the prototype: relative-agent-dir 30/30, doctor-quiet 4/4, doctor-detail 68/68, stale-copies 13/13, win32-degrade 87/87, retired-artifacts 47/47.
++- Six odd homes probed. None crashed doctor; .claude as a file takes the refusal form. Doctor's run time did not change (0.33 s against 0.32 to 0.37 s).
++
++## Known limits
++- PATH resolves pi-review is always listed by hand, including when the bin folder is on PATH and only the link or shim is missing, which install does fix. The narrowed R-1993 does not demand this.
++- The summary trusts install's prediction. A leftover settings lock (the dry run takes no lock), rules or .pi saved as a file, a failed knowledge build or a failed `pi install` still get "run install".
++- "As each ✗ line says": some ✗ lines name no fix, such as desk service, a corrupt knowledge index, an unparseable nana-pack.json, and a POSIX skill link to another folder.
++- The refusal form shows only the first line. No test pins the relative PI_CODING_AGENT_DIR refusal branch.
++- On a real home with unregistered pi packages, the dry run starts `pi --version` once more.
++- Native Windows is not probed. Forced win32 on macOS is the only evidence until the lane's Windows CI leg runs.
+\ No newline at end of file
+diff --git a/docs/reviews/doctor-fix-line-2026-10-20/plan-attack.md b/docs/reviews/doctor-fix-line-2026-10-20/plan-attack.md
+new file mode 100644
+index 00000000..10c5953b
+--- /dev/null
++++ b/docs/reviews/doctor-fix-line-2026-10-20/plan-attack.md
+@@ -0,0 +1,25 @@
++# doctor-fix-line — plan attack (one adversary)
++
++Verdict: AMEND
++
++AMEND. The design holds: install's own dry run decides which ✗ rows install repairs, and there is prior art for that (the stale-copies bin asks stepSkills' dry run the same question, R-1762). I rebuilt the plan's prototype in a temp clone of main 531ff1ec, since win-silent-skips has now landed. All 7 checks pass, natively and with every run forced to win32. On main code, M1 and M6 pass and the other 5 fail. W1 to W7 each turn their named check red. The existing test files pass: relative-agent-dir 30, doctor-quiet 4, doctor-detail 68, stale-copies 13, win32-degrade 87, retired-artifacts 47. A doctor run on a fresh home takes 0.33 s with the dry run and 0.32 to 0.37 s without it. The dry run wrote nothing in any home I probed. I also probed six odd homes: .claude as a file, rules as a file, .pi as a file, agent as a file, an unreadable skills folder, and nana-memory as a file. None crashed doctor; .claude as a file takes the refusal form.
++
++Amendments:
++(1) R-1993 was wider than its test. It required PATH resolves pi-review to be listed by hand on win32 in every case. That includes a bin folder already on the Path with only the shim missing, which install does fix. That would write a known limit into a requirement. The row is now narrowed to "that home's bin folder is not on the Path", and the test checks that condition first.
++(2) M3 could not tell install's count from the by-hand count: both were 1. A new wrong code, W8 (install gets the by-hand count), passed the plan's M3. M3 now removes two rules, so the expected line is "3 missing — … skill spec; then run: nana-setup install for the other 2". W8 turned it red in the probe.
++(3) R-1996 covered both by-hand forms, but its test covered only the all-by-hand form. M7 now also checks the mixed form. W6b, which drops the ! suffix only from the mixed form, turned it red in the probe.
++(4) R-1990, R-1991 and R-1992 now say the dry run completes. Without that, a refusal also met R-1991's "none of them", so R-1991 and R-1994 could both apply. R-1990 and R-1994 now also require at least one ✗ row, so they stay clear of the all-good and !-only paths.
++(5) R-1996 now defines w as the number of ! rows.
++
++Lane class confirmed: install/hook/gate, because it changes doctor.
++
++Files: packages/nana-setup/bin/nana-setup.mjs (runDoctor and its header), packages/nana-setup/lib/doctor.mjs (diagnose's add closure plus three add calls, and the header), packages/nana-setup/tests/doctor-fix-line.test.mjs (new), packages/nana-setup/README.md, REQUIREMENTS.md, docs/code-map.md and docs/requirements-tree.md (both regenerated). The seat alone handles HANDOFF.md (the stale-copies-hooks doctor skill-advice residual and the win-path-commands bin-off-the-Path residual), docs/sessions/ and docs/reviews/doctor-fix-line-<date>/.
++
++Conflicts:
++- win-silent-skips has landed; there is no overlap.
++- win-hook-settings-repair is landing now. Its README tests-table row goes right after win32-degrade, and win32-degrade sits right after doctor-quiet, where this lane adds its row. It also changes install's win32 settings plan, which this lane reads; no check here depends on that plan. Build from main after it lands.
++- win-watchdog-cpu-read, mutation-runner-win-lock and review-test-waits share only REQUIREMENTS.md and the generated docs, so their merges are mechanical.
++- In this slate, setup-checkout-spelling and win-config-json-path were not visible to me. This lane's doctor.mjs edits are around lines 306, 356-366, 399 and 428. If win-config-json-path touches the objective-path reads (lines 424-428), a textual conflict is likely; I infer this and did not check it. If a doctor/install disagreement follows, the summary honestly lists that row by hand. Whichever slate lane lands second merges main and gets a confirmation round.
++- The steps write only in the lane worktree and the OS temp folder. M4's real home is the scratch HOME and USERPROFILE, and the dry run never starts a pi install.
++
++Most likely wrong: the claim that native Windows behaves the way forced win32 does on macOS. M2's exact string needs a native Windows `install --home` to leave only pi-subagents ✗. M3 needs native win32 to refuse the foreign spec folder. Only the lane's Windows CI leg proves either. Second most likely wrong: the claim that install's dry run is a faithful judge. A leftover settings lock, rules saved as a file, and a failed knowledge build or pi install still get "run install".

@@ -1,0 +1,39 @@
+21f181b152a78084c84aa04cbd7ca8b491f3027b
+Sun Oct 4 02:28:20 2026 -0400
+astra r2 fixes: one shall per row, mutation-proven tests, invalid MCP servers fail first
+
+MUST 1 (REQUIREMENTS.md, doctor-detail.test.mjs): R-366/367/368 each held two literal
+"shall"s — reworded to one compound-consequence shall each (naming the path and the
+literal required values, never recommending install), matching the precedent R-360
+already sets. Split off R-372 for the new mcp.json server-shape behavior (SHOULD 4
+below). Strengthened evidence: R-366/367/368's tests now assert the config's own path
+and "forceTopLevelAsync: true"/"maxSubagentDepth: 1" appear literally in the repair
+text; R-369's snapshot is the bytes WRITTEN before any diagnose() call, not a disk
+re-read taken after subagentCheck()'s own first call (which could not catch a
+first-call rewrite); R-371 adds a marker-present-but-not-first-line case.
+
+Mutation proof, run before committing (doctor.mjs backed up, mutated in place one
+mutation at a time, restored byte-identical after each — see the report for full
+detail): (i) stripping the config path from every repair message → 7 tests red; (ii)
+accepting the marker anywhere in the body (not just the first line) → 1 test red; (iii)
+rewriting every present config to a fixed object inside diagnose() → 1 test red (R-369).
+All three mutations the round-1 test suite missed are now caught.
+
+SHOULD (README): narrowed packages/nana-setup/README.md's "every top-level subagent
+launch" claim the same way the pack README already was. Corrected the pack README's
+Known-limits exception to name the structured delegation bridge's foregroundOnly path
+precisely (delegation-adapters.js:170-189 via prompt-template-bridge.js:144-176) instead
+of an untraced /delegate.
+
+SHOULD (doctor.mjs, R-372): an mcp.json server entry that is not a plain object now
+fails, naming the server, BEFORE the exposure check — replacing the test that pinned
+skipping it.
+
+Verification: five setup test files PASS individually; rail green (446/446 traced);
+map:check 0 problems; readme:check 5 problems (unchanged pre-existing environmental
+gap); npm test alone: 89 files, 87 PASS/1 FAIL/1 SKIP, 5395 pass/2 fail/6 skip, exit 1
+— sole failure is that same pre-existing readme-check.test.mjs gap.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_017csAddct6odxmmjefavpCV
+

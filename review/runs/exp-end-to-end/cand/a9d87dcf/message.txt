@@ -1,0 +1,21 @@
+a9d87dcfc71eb0e62f218523e2e18d116d25a93d
+Sat Nov 7 05:06:13 2026 -0500
+fix(leak-guard): scan aliased roots and every introduced blob
+
+Widen R-3751 to given and real spellings on all platforms, retaining the
+supplied tmpdir spelling. Update R-3750 to scan changed blobs at every
+introduced commit from the base/tip merge-base and label hits with hashes.
+Explain merge-base semantics in CLI usage and the pack README.
+
+Add only the two requested regression cases, with original wrong-code
+failures and code-mutation/restoration evidence. Existing M2/M3/M4 object
+oracles and M6/M7 diagnostics now include commit hashes; M7's failure
+injection follows the replacement diff-tree command.
+
+Caller audit: updated CLI usage and test callers. pi-worker forwards the
+new result through the shared renderer without adaptation; build-report
+continues ignoring leak metadata. No other callers need changes.
+
+Touched run: 5 files PASS, 153 checks pass, 0 fail. Map, README, requirements
+tree and syntax checks pass. Full suite is delegated to CI by AGENTS.md.
+

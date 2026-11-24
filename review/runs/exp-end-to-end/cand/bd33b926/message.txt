@@ -1,0 +1,31 @@
+bd33b926280a256d248a770cfc98b3017028c30d
+Sun Oct 18 00:22:56 2026 -0400
+win-install-shape: declare the two known win32 gaps Windows run 1 found
+
+skills-and-standards.test.mjs section 4 ("occupied skill dir"): on real win32, mirrorDirsProblem
+refuses only a symlink or junction at the skill path, not a plain pre-existing directory, so
+linkFile's copy branch backs the owner's SKILL.md up and overwrites it with the pack's copy,
+exiting 0 — the opposite of POSIX's refusal. Per the seat's ruling, this lane declares that
+shape rather than fixing it: the win32 branch now asserts install exits 0, the owner's bytes
+survive in one .bak- file inside the skill folder, no .bak- folder appears at the skills root,
+the installed SKILL.md matches the pack's source, and --dry-run reports the change without
+writing anything; doctor reads the mirror as healthy. Confirmed against the real CLI with
+NANA_SETUP_PLATFORM=win32 forced. POSIX assertions are unchanged.
+
+retired-artifacts.test.mjs's quoted-context-hook check: git history shows no released Windows
+install ever wrote this retired hook, in any form — bash hooks were unconditionally "skipped
+(win32: bash hook)" from the first win32 commit (b39518f, 2026-09-18), and the hook was retired
+from the install flow entirely on 2026-10-07 (b965bd0), five days before win32 hooks shipped in
+any form at all (7b46022, 2026-10-12, exec form directly). The fixture's path.join-built quoted
+entry is therefore fictional on win32: removeRetiredContextHook's own template puts a forward
+slash before the filename, which a real win32 path.join string never produces (confirmed with
+path.win32.join), so the entry is simply unrecognised and left in place. The win32 branch now
+expects that entry to survive, SKIPs with the reason, and keeps the POSIX removal assertion
+unchanged.
+
+packages/nana-setup/tests/skills-and-standards.test.mjs
+packages/nana-setup/tests/retired-artifacts.test.mjs
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_017csAddct6odxmmjefavpCV
+

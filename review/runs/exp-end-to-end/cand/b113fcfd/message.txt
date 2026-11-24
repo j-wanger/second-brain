@@ -1,0 +1,13 @@
+b113fcfd239901111fa3dda6e8056331d02ab67f
+Sat Oct 17 15:23:39 2026 -0400
+win-project-files: fix the stub-delimiter check against a CRLF checkout of templates/_shared
+
+The LF-normalized \`shared\` fixed the CRLF-doubling bug at the first block's :26, but then
+mismatched agentsStub()'s own RAW (checkout-native) read of the same file on an autocrlf=true
+clone. Keep a separate \`sharedRaw\` for that one comparison; every other fixture in this file
+builds its AGENTS.md body as literal LF, so the product detects LF and writes the canonical
+section back as LF regardless of how this repo's own files were checked out.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_017csAddct6odxmmjefavpCV
+

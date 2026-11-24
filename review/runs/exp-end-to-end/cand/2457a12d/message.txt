@@ -1,0 +1,22 @@
+2457a12d2ade51b963dfe8a57371464f613c5133
+Sat Oct 17 13:42:04 2026 -0400
+runtime-map: the impact command's runtime lines (MM3, MM4, MM5, MM7)
+
+scripts/code-map.mjs still calls the generator's main unchanged, so --write, --render and
+--check keep their byte-for-byte output and exit code (R-1276 holds by construction: neither
+reads the data file). For --impact only, after the static output, it resolves the runtime data
+path and loads it: with no data (missing, unreadable or another schema version), one note
+naming `npm run map:measure` after the generator's output, exiting with the generator's own
+code (R-1273). With data, a block per named file — the measured test files that ran it,
+longest first, with seconds and a non-PASS label, or the zero line for one no test ran — then
+the not-counted closing line (R-1272). A tracked file added, removed or changed since the
+measurement marks every block stale, the zero block included (R-1274).
+
+runtime-map.test.mjs's remaining four checks spawn the real CLI against this checkout, fed
+fixture data built from the checkout's own current tracked list and hashes (computed with the
+real hashFile at check time), so every case holds on any checkout, dirty or not, and nothing
+here reads or writes this clone's real data. 8/8 PASS.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_017csAddct6odxmmjefavpCV
+

@@ -1,0 +1,40 @@
+4c4afa5b71804261ec8c5935a5685844e146a486
+Sun Oct 18 19:12:46 2026 -0400
+win-review-paths: one canonical-path function closes the land/review tools' spelling fail-open (R-1350 to R-1356)
+
+Two spellings of one folder (case, an 8.3 short name, a link, a \\?\ prefix, or on darwin an
+NFD/NFC form) were treated as two different folders by review-round, pi-review and nana-land.
+On Windows CI's short temp path this broke five behaviours, and two of them (a live fail-open in
+nana-land's non-LAND-verdict check, and a vacuous pi-review cleanup check) are confirmed live bugs
+on this Mac too, not just inferred for Windows.
+
+Fix: packages/nana-pack/lib/real-path.mjs exports realPath (native realpath, falling back to the
+deepest existing ancestor for a missing path, and to JS realpath for any other native error) and
+gitPathKey (NFC on darwin only). review-round.mjs's new repoKeyOf(tree) builds the one repo key
+(git: + realPath of git's own --path-format=absolute --git-common-dir, falling back to the
+relative form) that review-round's ledger key, nana-land's --tree/--main check and ledger key, and
+review-ledger report --repo all now call, so they cannot drift apart. realOut and workingState's
+--out exclusion go through realPath/gitPathKey too, fixing the tracked/untracked --out bypass
+(R-1350/R-1351) for every spelling, including the darwin NFD case. pi-review's reclaim and
+end-of-run cleanup checks, and nana-land's cleanup worktree match and merge path, follow the same
+rule (R-1352 to R-1355); nana-land's merge now also refuses on a non-LAND verdict or an in-flight
+review recorded through a spelled path (R-1356, closing the fail-open).
+
+New test: packages/nana-pack/tests/path-spelling.test.mjs (GP1-GP7), one must-meet row each. Each
+check builds every spelling available on this platform (a case flip, a link, and on darwin an
+NFD/NFC pair) and runs it against the unchanged code first to confirm it fails, then against the
+fix. 9/9 pass on macOS.
+
+Windows-portability fixes folded into land.test.mjs, moved here from the review-tools lane's cut
+(docs/reviews/win-review-tests-2026-10-18/plan-cut.md): core.autocrlf false in repo(), the
+repo-root path through fileURLToPath instead of URL#pathname, every suite/node -e shell string
+quoted so cmd.exe parses it the same as sh, and the one cleanup assertion that must now expect
+git's own registered (real) path rather than the --worktree argument's spelling.
+
+REQUIREMENTS.md: R-1350 through R-1356 flipped planned to implemented, each with its GP test as
+evidence. packages/nana-pack/README.md's item-key paragraph now names the native real path, not
+plain realpath. docs/code-map.md regenerated (286 modules).
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_017csAddct6odxmmjefavpCV
+

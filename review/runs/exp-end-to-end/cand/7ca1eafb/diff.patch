@@ -1,0 +1,39 @@
+diff --git a/packages/nana-pack/lib/pipe-guard.mjs b/packages/nana-pack/lib/pipe-guard.mjs
+index 510fcf5c..bbb7fce1 100644
+--- a/packages/nana-pack/lib/pipe-guard.mjs
++++ b/packages/nana-pack/lib/pipe-guard.mjs
+@@ -127,7 +127,7 @@ function scanPowerShellRange(source, start, stopAtClose, spans) {
+ 		}
+ 		if (ch === "`" && i + 1 < source.length) {
+ 			live += hidden(ch) + hidden(source[i + 1]);
+-			if (source[i + 1] === "\n" || source[i + 1] === "\r") tokenStart = true;
++			tokenStart = source[i + 1] === "\n" || source[i + 1] === "\r";
+ 			i += 2;
+ 			continue;
+ 		}
+diff --git a/packages/nana-pack/tests/pipe-guard-pwsh-oracle.test.mjs b/packages/nana-pack/tests/pipe-guard-pwsh-oracle.test.mjs
+index 73d94218..5e70d94f 100644
+--- a/packages/nana-pack/tests/pipe-guard-pwsh-oracle.test.mjs
++++ b/packages/nana-pack/tests/pipe-guard-pwsh-oracle.test.mjs
+@@ -91,6 +91,8 @@ const tokenStartCases = [
+ 	["dollar before line comment marker", "$#c", true],
+ 	["word subexpression before line comment marker", "a$(1)#c", true],
+ 	["escaped space before line comment marker", "a` #c", true],
++	["leading escape before line comment marker", "`a#c", true],
++	["leading escape before block comment marker", "`a<#c", true],
+ 	["braced variable before line comment marker", "${a}#c", true],
+ 	["quoted part before block comment marker", "a'b'<#c", true],
+ 	["indexed variable starts a comment", "$a[0]#c", false],
+diff --git a/packages/nana-pack/tests/pwsh-oracle.mjs b/packages/nana-pack/tests/pwsh-oracle.mjs
+index 748c39a9..cffc1ae9 100644
+--- a/packages/nana-pack/tests/pwsh-oracle.mjs
++++ b/packages/nana-pack/tests/pwsh-oracle.mjs
+@@ -56,7 +56,7 @@ function mulberry32(seed) {
+ }
+ 
+ const atoms = [
+-	"alpha", "$a", "$a[0]", "${a}", "$env:X[0]", "a#b", "a<#b", "a@'b'", 'a@"b"',
++	"alpha", "$a", "$a[0]", "${a}", "$env:X[0]", "`a#b", "a#b", "a<#b", "a@'b'", 'a@"b"',
+ 	"'a''b'", '"a`"b"', "‘a’’b’", "'a‛", '“a””b”', '"a„',
+ 	"$(Write-Output inner)", "a$(Write-Output inner)b", "(Write-Output inner)", "{ Write-Output inner }",
+ 	'"a$(Write-Output \'inner\')b"',

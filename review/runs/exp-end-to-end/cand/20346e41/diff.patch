@@ -1,0 +1,240 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index d84906c6..cbc9a75b 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -2204,7 +2204,7 @@ Reads: A-079 · packages/nana-setup/lib/install-check.mjs
+ | R-1081 | WHEN the checklist steps have run, the install check shall report doctor as FAIL unless doctor exits 0 and prints no `·` row outside the platform's sealed note list, naming every off-list row label in its one-line reason, joined by `; ` and capped at 200 characters with `… and N more` when needed. | implemented | `packages/nana-setup/tests/install-check.test.mjs::doctor: exit 1 with only check and ! marks is a FAIL`, `packages/nana-setup/tests/install-check.test.mjs::doctor: exit 0 with a note row off the note list is a FAIL`, `packages/nana-setup/tests/install-check.test.mjs::doctor: the reason names every note row off the note list`, `packages/nana-setup/tests/install-check.test.mjs::doctor: the reason caps note labels and reports the remainder`, `packages/nana-setup/tests/install-check.test.mjs::pin R-1081: the doctor note list`; note-list pin updated 2026-10-19: the four Windows PATH labels are checks, not notes. |
+ | R-1082 | The install check shall report a hook entry as FAIL when its dispatch form differs from the sealed hook-table form for the running platform. | implemented | `packages/nana-setup/tests/install-check.test.mjs::form: a shell-form entry under win32 fails`, `packages/nana-setup/tests/install-check.test.mjs::form: an exec-form entry under darwin fails`, `packages/nana-setup/tests/install-check.test.mjs::form: each row's form is read from the sealed table, never inferred from args` |
+ | R-1083 | — | retired | Automatic knowledge delivery retired; obsolete absence checks removed. (was 371fee63) |
+-| R-1084 | The install check shall start every child process through one spawn function that passes the sanitized base environment plus only the documented additions for that step. | implemented | `packages/nana-setup/tests/install-check.test.mjs::environment: every child gets the base environment plus only its own step's additions (CLAUDE_PROJECT_DIR for each hook, NANA_TEST_TEMP_ROOTS empty for the pi session, the offline value for each build)`, `packages/nana-setup/tests/install-check.test.mjs::spawn: every child goes through the injected spawn (git init twice, Git Bash discovery, install, pi install, pi list, pi session, each hook hit and miss, doctor)` |
++| R-1084 | The install check shall start every child process through one spawn function that passes the sanitized base environment plus only the documented additions for that step. | implemented | `packages/nana-setup/tests/install-check.test.mjs::environment: every child gets the base environment plus only its own step's additions (CLAUDE_PROJECT_DIR for each hook, NANA_TEST_TEMP_ROOTS empty for the pi session, the offline value for each build)`, `packages/nana-setup/tests/install-check.test.mjs::spawn: every child goes through the injected spawn (project git init, Git Bash discovery, install, pi install, pi list, pi session, each hook, doctor)` |
+ | R-1209 | The install check shall pass the roster notice hook only when its stdout is one JSON object whose `systemMessage` starts `nana active · roster` and is not the unavailable notice, and whose `hookSpecificOutput` holds `hookEventName` `SessionStart` and an `additionalContext` that starts `nana active · roster`. | implemented | `packages/nana-setup/tests/install-check.test.mjs::roster notice: plain text, two objects, a missing user message, a missing SessionStart context or the unavailable notice each fail` |
+ | R-1540 | WHERE the platform is darwin, the install check shall print one `readme checklist` result line from rehearsing the root README's macOS fresh-machine checklist in a new `readme-home` folder inside its temporary home. | implemented | `packages/nana-setup/tests/install-check.test.mjs::readme gate: darwin prints one readme checklist result line from /bin/zsh runs in a second home; linux runs neither rehearsal shell and prints none` |
+ | R-1541 | WHEN the rehearsal reads a checklist step, it shall take as commands exactly the backticked spans that directly follow `Run ` or `then `, and as the expected text the span that directly follows `expect `. | implemented | `packages/nana-setup/tests/readme-rehearsal.test.mjs::parse: Run and then spans are commands, other spans are not, and the expect span is kept` |
+diff --git a/packages/nana-setup/lib/install-check-config.mjs b/packages/nana-setup/lib/install-check-config.mjs
+index dae7c311..738202db 100644
+--- a/packages/nana-setup/lib/install-check-config.mjs
++++ b/packages/nana-setup/lib/install-check-config.mjs
+@@ -65,11 +65,9 @@ export const PI_TURN = {
+   args: ["--offline", "-e", "packages/nana-setup/lib/install-check-turn.mjs", "--provider", "nana-install-check-fixture", "--model", "nana-install-check-turn", "--no-session", "-p"],
+   tool: "bash",
+   record: ".nana-install-check-turn.json",
+-  noteFile: "install-check.md",
+   rulingsHeading: "## Standing rulings (nana)",
+   seatGuideHeading: "## Seat guide (nana)",
+   writingTag: "<nana-writing>",
+-  knowledgeMarker: "[nana:knowledge]",
+   gateBlockPrefix: "nana-gate: verifier pipe blocked (headless fail-closed):",
+   extensionErrorPrefix: "Extension error (",
+ };
+diff --git a/packages/nana-setup/lib/install-check.mjs b/packages/nana-setup/lib/install-check.mjs
+index c4aa7741..99ed75cd 100644
+--- a/packages/nana-setup/lib/install-check.mjs
++++ b/packages/nana-setup/lib/install-check.mjs
+@@ -49,31 +49,24 @@ export function mapHookEntries(groups, platformName) {
+     if (!group || typeof group !== "object" || !Array.isArray(group.hooks) || (group.matcher !== undefined && typeof group.matcher !== "string")) { malformedGroup = true; continue; }
+     for (const entry of group.hooks) all.push({ event: row.event, matcher: group.matcher, entry });
+   }
+-  const expectedHooks = HOOKS.filter((hook) => !hook.platforms || hook.platforms.includes(platformName));
+-  const labelsFor = (hook) => hook.tools?.[platformName].map((tool) => `${hook.label} (${tool})`) ?? [hook.label];
+   const used = new Set();
+-  for (const expected of expectedHooks) {
++  for (const expected of HOOKS) {
+     const hitIndex = all.findIndex((x, index) => !used.has(index) && x.event === expected.event &&
+       (String(x.entry?.command ?? "").includes(expected.script) || (Array.isArray(x.entry?.args) && x.entry.args.some((a) => String(a).includes(expected.script)))));
+-    if (hitIndex < 0) { for (const item of labelsFor(expected)) failures.push({ item, code: "missing-entry" }); continue; }
++    if (hitIndex < 0) { failures.push({ item: expected.label, code: "missing-entry" }); continue; }
+     used.add(hitIndex);
+     const hit = all[hitIndex];
+     const e = hit.entry;
+     const form = !e || typeof e !== "object" ? "invalid" : e.args === undefined ? "shell" : e.command === "node" && Array.isArray(e.args) ? "exec" : "invalid";
+-    if (form !== expected.form[platformName]) for (const item of labelsFor(expected)) failures.push({ item, code: "wrong-form" });
++    if (form !== expected.form[platformName]) failures.push({ item: expected.label, code: "wrong-form" });
+     if (!e || typeof e !== "object" || Array.isArray(e) || e.type !== "command" || typeof e.command !== "string" || e.timeout !== expected.timeout ||
+         (e.args !== undefined && (!Array.isArray(e.args) || e.args.some((arg) => typeof arg !== "string"))) ||
+-        Object.keys(e).some((k) => !ALLOWED_HOOK_KEYS.includes(k))) for (const item of labelsFor(expected)) failures.push({ item, code: "bad-shape" });
+-    const requiredTools = expected.tools?.[platformName] ?? (expected.event === "SessionStart" ? ["startup"] : []);
+-    if (expected.matcher === null && hit.matcher !== undefined) failures.push({ item: expected.label, code: "bad-matcher" });
+-    for (const tool of requiredTools) if (!matches(hit.matcher, tool)) {
+-      const item = expected.tools ? `${expected.label} (${tool})` : expected.label;
+-      failures.push({ item, code: "bad-matcher" });
+-    }
++        Object.keys(e).some((k) => !ALLOWED_HOOK_KEYS.includes(k))) failures.push({ item: expected.label, code: "bad-shape" });
++    if (!matches(hit.matcher, "startup")) failures.push({ item: expected.label, code: "bad-matcher" });
+     found.push({ expected, ...hit });
+   }
+-  if (malformedGroup || all.length !== expectedHooks.length || used.size !== expectedHooks.length)
+-    failures.push({ item: "hook set", code: all.length < expectedHooks.length ? "missing-entry" : "extra-entry" });
++  if (malformedGroup || all.length !== HOOKS.length || used.size !== HOOKS.length)
++    failures.push({ item: "hook set", code: all.length < HOOKS.length ? "missing-entry" : "extra-entry" });
+   return { entries: found, failures };
+ }
+ 
+@@ -156,10 +149,6 @@ export function createSpawnAdapter(childSpawn, { now = () => performance.now() }
+   });
+ }
+ 
+-export function spawnChild(spawn, command, args, options, env) {
+-  return spawn(command, args, { ...options, env });
+-}
+-
+ function comparablePath(value, platformName) {
+   if (platformName === "win32") return path.win32.resolve(value).toLowerCase();
+   try { return fs.realpathSync.native(value); } catch { return path.resolve(value); }
+@@ -312,11 +301,9 @@ export async function runInstallCheck({ root, home, platformName, env, spawn, ex
+   const pathSeparator = platformName === "win32" ? ";" : path.delimiter;
+   childEnv[pathKey] = `${path.join(home, ".local", "bin")}${pathSeparator}${childEnv[pathKey] ?? ""}`;
+   const project = path.join(home, "project");
+-  const notes = path.join(home, "notes");
+   fs.mkdirSync(path.join(home, "tmp"), { recursive: true });
+   fs.mkdirSync(path.join(home, ".npm"), { recursive: true });
+   fs.mkdirSync(project, { recursive: true });
+-  fs.mkdirSync(path.join(notes, "docs"), { recursive: true });
+   const token = `installcheck_${now().getTime().toString(36)}`;
+   const invoke = async (command, args, options = {}) =>
+     spawn(command, args, { cwd: root, ...options, env: options.env ?? childEnv });
+@@ -328,10 +315,7 @@ export async function runInstallCheck({ root, home, platformName, env, spawn, ex
+     }
+     return name;
+   };
+-  const gitInit1 = await git(notes);
+-  const gitInit2 = await git(project);
+-  const gitRootOkay = gitInit1.status === 0 && gitInit2.status === 0;
+-  fs.writeFileSync(path.join(notes, "docs", PI_TURN.noteFile), `# ${token}\nfixture evidence\n`);
++  const gitRootOkay = (await git(project)).status === 0;
+   const nodePath = process.execPath;
+   let pi = platformName === "win32" ? (findPi({ env: childEnv, cwd: root, exists }) ?? "pi") : resolveOnPath("pi");
+   let bash = null;
+@@ -446,19 +430,16 @@ export async function runInstallCheck({ root, home, platformName, env, spawn, ex
+   fs.mkdirSync(sessionDir, { recursive: true });
+   const transcript = path.join(sessionDir, `${token}.jsonl`); fs.writeFileSync(transcript, "");
+   const sample = { ...SAMPLE_INPUTS.session, source: "startup", transcript_path: transcript, cwd: project };
+-  const hookRuns = HOOKS.filter((hook) => !hook.platforms || hook.platforms.includes(platformName)).flatMap((expected) =>
+-    (expected.tools?.[platformName] ?? [null]).map(async (tool) => {
+-    const label = tool ? `${expected.label} (${tool})` : expected.label;
++  const hookRuns = HOOKS.map(async (expected) => {
++    const label = expected.label;
+     const mappedEntry = mapped.entries.find((candidate) => candidate.expected.label === expected.label);
+     const structural = mapped.failures.find((failure) => failure.item === label);
+     if (!mappedEntry) { report(label, structural?.code ?? "missing-entry", false); return; }
+     const entry = mappedEntry.entry;
+     if (structural) { report(label, structural.code, false, hookFailureReason(entry, expected, structural.code, platformName)); return; }
+-    const input = sample;
+     const invocation = hookInvocation(entry, platformName, bash);
+     const hookEnv = { ...childEnv, CLAUDE_PROJECT_DIR: project };
+-    for (const key of Object.keys(hookEnv)) if (expected.removeEnv?.some(name => name.toLowerCase() === key.toLowerCase())) delete hookEnv[key];
+-    const result = await invoke(invocation.command, invocation.args, { cwd: project, timeout: expected.timeout * 1000, input: JSON.stringify(input), env: hookEnv });
++    const result = await invoke(invocation.command, invocation.args, { cwd: project, timeout: expected.timeout * 1000, input: JSON.stringify(sample), env: hookEnv });
+     const stdout = result.stdout ?? "";
+     let passed = !structural && okay(result) && stdout.length <= SAMPLE_INPUTS.maxOutput;
+     if (expected.shortLabel === "objective") passed &&= stdout.startsWith("[nana:objective]") && stdout.includes(token) && !stdout.includes("OBJECTIVE UNAVAILABLE");
+@@ -470,13 +451,12 @@ export async function runInstallCheck({ root, home, platformName, env, spawn, ex
+       try { loads = fs.readFileSync(path.join(home, '.pi', 'agent', CONTEXT_LOAD_FILE), 'utf8').split(/\r?\n/).filter(Boolean).map(JSON.parse).filter(row => row.launcher === 'nana-shared-memory'); } catch {}
+       passed &&= stdout.includes("[nana:shared-memory]") && stdout.includes(`- [${token}]`) && target === memoryTarget && loads.length === 1 && loads[0].v === 1 && loads[0].printedChars === stdout.length;
+     }
+-    if (expected.event === "SessionEnd") passed &&= stdout === "" && (result.stderr ?? "") === "";
+     if (expected.shortLabel === "roster notice") passed &&= rosterNoticeOutputOk(stdout);
+     const code = result.error?.code === "ETIMEDOUT" ? "timeout" : passed ? null : structural?.code ?? (!stdout ? "no-output" : "unexpected");
+     let detail = "";
+     if (!passed) detail = !okay(result) ? reason(result) : structural ? hookFailureReason(entry, expected, structural.code, platformName) : "required hook output or fixture condition was not observed";
+     report(label, code, passed, detail);
+-  }));
++  });
+   await Promise.all(hookRuns);
+   const doctor = await invoke(process.execPath, [path.join(root, "packages/nana-setup/bin/nana-setup.mjs"), "doctor"], { cwd: project, timeout: SPAWN_TIMEOUT_MS.doctor });
+   const unexpected = (doctor.stdout ?? "").split(/\r?\n/).filter((line) => line.includes("·") && !(DOCTOR_NOTES[platformName] ?? []).some((note) => line.includes(note)));
+diff --git a/packages/nana-setup/tests/install-check.test.mjs b/packages/nana-setup/tests/install-check.test.mjs
+index b7960943..24ed3251 100644
+--- a/packages/nana-setup/tests/install-check.test.mjs
++++ b/packages/nana-setup/tests/install-check.test.mjs
+@@ -125,7 +125,6 @@ function passingTurnRecord(token) {
+   const powershell = installConfig.PI_TURN_POWERSHELL;
+   return {
+     system: `${token}\n${turn.rulingsHeading}\n${turn.seatGuideHeading}\n${turn.writingTag}`,
+-    userMessages: [`${turn.knowledgeMarker} ~/notes/docs/${turn.noteFile}`],
+     toolResults: [
+       { toolName: turn.tool, isError: true, text: `${turn.gateBlockPrefix} sample` },
+       ...(powershell ? [{ toolName: powershell.tool, isError: true, text: `${turn.gateBlockPrefix} sample` }] : []),
+@@ -167,7 +166,7 @@ function recordingRun({ platformName = "linux", env = {}, failInstall = false, s
+       fs.mkdirSync(path.join(sessionDir, "memory"), { recursive: true });
+       fs.symlinkSync(path.join(home, ".claude/nana-memory/shared"), path.join(sessionDir, "memory/shared"), "dir");
+       const hooks = {};
+-      for (const hook of HOOKS.filter((item) => !item.platforms || item.platforms.includes(platformName))) {
++      for (const hook of HOOKS) {
+         const entry = { type: "command", command: `node ${hook.script}`, timeout: hook.timeout };
+         if (platformName === "win32") { entry.command = "node"; entry.args = [hook.script]; }
+         const matcher = hook.matcher && typeof hook.matcher === "object" ? hook.matcher[platformName] : hook.matcher;
+@@ -264,7 +263,6 @@ function recordingRun({ platformName = "linux", env = {}, failInstall = false, s
+       const notice = "nana active · roster (default): builder gpt-6-luna high, reviewer gpt-5.6-sol, land gpt-6-astra";
+       return { status: 0, stdout: `${JSON.stringify({ systemMessage: notice, hookSpecificOutput: { hookEventName: "SessionStart", additionalContext: notice } })}\n` };
+     }
+-    if (joined.includes("nana-knowledge.ts")) return { status: 0, stdout: `${installConfig.PI_TURN.knowledgeMarker} ${installConfig.PI_TURN.noteFile}` };
+     if (joined.includes("nana-setup.mjs") && args.includes("doctor")) return { status: 0, stdout: "" };
+     return { status: 0, stdout: "" };
+   };
+@@ -382,13 +380,13 @@ check("pi session: runs with NANA_TEST_TEMP_ROOTS set empty", async () => {
+ });
+ 
+ // req: R-1084
+-check("spawn: every child goes through the injected spawn (git init twice, Git Bash discovery, install, pi install, pi list, pi session, each hook hit and miss, doctor)", async () => {
++check("spawn: every child goes through the injected spawn (project git init, Git Bash discovery, install, pi install, pi list, pi session, each hook, doctor)", async () => {
+   for (const platformName of ["linux", "win32"]) {
+     const fixture = recordingRun({ platformName });
+     try {
+       await fixture.run;
+       const joined = fixture.calls.map(({ command, args }) => `${command} ${args.join(" ")}`).join("\\n");
+-      assert.equal(fixture.calls.filter((call) => call.args[0] === "init").length, 2);
++      assert.equal(fixture.calls.filter((call) => call.args[0] === "init").length, 1);
+       if (platformName === "linux") {
+         for (const name of ["nana-setup.mjs", "list", "--mode rpc", "nana-objective.mjs", "nana-adoption.mjs", "nana-shared-memory.mjs", "nana-roster-notice.mjs"]) assert.ok(joined.includes(name), name);
+         assert.ok(fixture.calls.some((call) => call.args.includes("doctor")));
+@@ -475,7 +473,7 @@ check("reporting: the first lines name Git Bash on win32 only, then pi and node"
+   } finally { fs.rmSync(win.home, { recursive: true, force: true }); fs.rmSync(unix.home, { recursive: true, force: true }); }
+ });
+ 
+-const hookGroups = (platform = "darwin", overrides = {}) => HOOKS.filter((h) => !h.platforms || h.platforms.includes(platform)).map((h) => {
++const hookGroups = (platform = "darwin", overrides = {}) => HOOKS.map((h) => {
+   const e = { type: "command", command: h.form[platform] === "exec" ? "node" : `node ${h.script}`, timeout: h.timeout, ...(h.form[platform] === "exec" ? { args: [h.script] } : {}) };
+   const matcher = Object.hasOwn(overrides, h.label) ? overrides[h.label] : h.matcher && typeof h.matcher === "object" ? h.matcher[platform] : h.matcher;
+   return { event: h.event, group: { ...(matcher === null ? {} : { matcher }), hooks: [e] } };
+@@ -527,7 +525,7 @@ check("form: a shell-form entry under win32 fails", () => { const rows = hookGro
+ check("form: an exec-form entry under darwin fails", () => { const rows = hookGroups(); rows[0].group.hooks[0].args = ["nana-objective.mjs"]; expectBad(rows); });
+ // req: R-1082
+ check("form: each row's form is read from the sealed table, never inferred from args", () => {
+-  for (const platform of ["darwin", "win32"]) for (const h of HOOKS.filter(x => !x.platforms || x.platforms.includes(platform))) assert.ok(["exec", "shell"].includes(h.form[platform]));
++  for (const platform of ["darwin", "win32"]) for (const h of HOOKS) assert.ok(["exec", "shell"].includes(h.form[platform]));
+   const rows = hookGroups("darwin"); rows[0].group.hooks[0].args = ["nana-objective.mjs"]; expectBad(rows);
+   const winRows = hookGroups("win32"); winRows[0].group.hooks[0].command = "not-node"; expectBad(winRows, "win32");
+ });
+@@ -597,9 +595,9 @@ check("dispatch: a hook that runs past its timeout is a FAIL whose reason prints
+   try {
+     const result = await fixture.run;
+     assert.ok(result.lines.includes("FAIL hook objective — timeout: timed out after 5432 ms"));
+-    for (const hook of HOOKS.filter((row) => !row.platforms || row.platforms.includes("linux"))) {
++    for (const hook of HOOKS) {
+       const calls = seen.filter((call) => call.script === hook.script);
+-      assert.equal(calls.length, hook.shortLabel === "verifier pipe" ? 2 : 1, hook.label);
++      assert.equal(calls.length, 1, hook.label);
+       assert.ok(calls.every((call) => call.timeout === hook.timeout * 1000), hook.label);
+     }
+   } finally { fs.rmSync(fixture.home, { recursive: true, force: true }); }
+@@ -639,7 +637,7 @@ check("shared memory: a link at another key or with another target fails", async
+     if (args.includes("install") && args.some(arg => arg.includes("nana-setup.mjs"))) {
+       const link = path.join(fixture.home, ".claude/projects", projectKey(path.join(fixture.home, "project")), "memory/shared");
+       fs.rmSync(link, { force: true });
+-      fs.symlinkSync(path.join(fixture.home, "notes"), link, "dir");
++      fs.symlinkSync(path.join(fixture.home, "project"), link, "dir");
+     }
+     return result;
+   }});
+@@ -672,8 +670,8 @@ check("checklist: the check writes only the objective lines and one MEMORY.md li
+       assert.equal((objective.match(/installcheck_/g) ?? []).length, 2);
+       assert.equal((memory.match(/^- \[/gm) ?? []).length, 1);
+       assert.equal(fs.existsSync(path.join(fixture.home, ".claude-placeholder")), false);
+-      assert.equal(fixture.calls.find(call => call.args[0] === "init").options.cwd, path.join(fixture.home, "notes"));
+-      const ownedByInstallOrPi = (relative) => relative === ".claude/settings.json" || relative.startsWith(".claude/projects/") || relative.startsWith(".local/bin/pi-review") || relative.startsWith(".local/bin/pi-worker") || relative === ".pi/agent/nana-pack.json" || relative === ".pi/agent/settings.json" || relative === ".pi/agent/nana-journal.jsonl" || relative === '.pi/agent/nana-context-loads.jsonl' || relative === installConfig.PI_TURN?.record || relative === ["notes", "docs", installConfig.PI_TURN.noteFile].join("/");
++      assert.equal(fixture.calls.find(call => call.args[0] === "init").options.cwd, path.join(fixture.home, "project"));
++      const ownedByInstallOrPi = (relative) => relative === ".claude/settings.json" || relative.startsWith(".claude/projects/") || relative.startsWith(".local/bin/pi-review") || relative.startsWith(".local/bin/pi-worker") || relative === ".pi/agent/nana-pack.json" || relative === ".pi/agent/settings.json" || relative === ".pi/agent/nana-journal.jsonl" || relative === '.pi/agent/nana-context-loads.jsonl' || relative === installConfig.PI_TURN?.record;
+       const written = [];
+       const visit = (directory) => {
+         for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {

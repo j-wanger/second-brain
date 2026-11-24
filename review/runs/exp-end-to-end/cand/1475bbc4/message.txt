@@ -1,0 +1,18 @@
+1475bbc4ff7083c42bd17bd952ce6f8e7957d830
+Fri Nov 6 23:18:54 2026 -0500
+test(setup): normalize retired-hook fixture paths on Windows
+
+The missing-clone row already matches. The second diagnosis writes native
+backslash-only paths on Windows, while the invocation reader requires a
+forward-slash script suffix. Normalize both fixture targets to the spelling
+the released installer emits; do not broaden production ownership rules.
+
+Link the existing diagnosis test to R-3741 rather than retired R-393.
+No function return or error contract changed; no production callers changed.
+
+Checks: doctor-detail (72), injected-win32 doctor-detail (72), win32-hook-repair
+(14), seat-pull-off (8), injected native Windows paths (0 raw/2 normalized
+retired rows), map, README, requirements trace, diff whitespace.
+Wrong-code pair: disable retired diagnostic loop -> doctor-detail fails;
+restore loop -> passes. Full suite belongs to hosted CI under AGENTS.md.
+

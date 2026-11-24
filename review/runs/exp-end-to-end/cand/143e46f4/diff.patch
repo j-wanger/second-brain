@@ -1,0 +1,581 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 2f2c4e6f..8249dfa4 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -2894,7 +2894,7 @@ Read by: A-086 · code: scripts/component-audit.mjs, scripts/hive-page.mjs
+ | R-3171 | The city shall place each audited component once, name drift both ways while rendering dark or vacant lots, and refuse malformed hand plans and publishing overrides without changing the v1 component contract, accepting part places that borrow a placed component's light without placing it, boolean built road marks and chapter flows, and refusing unknown parts, non-boolean built marks and undeclared flows. | implemented | `packages/nana-pack/tests/hive-city.test.mjs::R-3171: one city plan names drift both ways and refuses malformed sources before output` |
+ | R-3172 | The city shall deterministically place the reception tower on an open central plaza inside the park, with halls ringing the plaza, the fence outside the halls, entry facing town and the land gate as the only exit, town outside, edge north and customers beyond, within sealed bounds and clearance, rejecting lattice and single-radius controls for named lots and houses, with five quiet house types facing local streets in separated blocks and at least the build-11 floor of 30 house lots in the whole-city layout, rendered with one instance batch per house type. | implemented | `packages/nana-pack/tests/hive-city.test.mjs::R-3172: radial city separates districts and rejects grid and ring controls`, `packages/nana-pack/tests/hive-city.test.mjs::R-3172: dense town scale retains chosen lot and housing dimensions`, `packages/nana-pack/tests/hive-city.test.mjs::R-3172: whole-city housing retains the build-11 floor with one instance batch per house type` |
+ | R-3173 | The built city shall match its layout's lots and streets, with solid white outlined kerbed trays, wider two-lane journey streets, a raised ring on piers, narrow locals, gatehouses and painted tray names, lane-keeping outlined mid-grey crates sized at 0.28 worker heights and 40 percent of a lane, a lit request crate, pallets on the raised ring and outbound loaded trucks returning empty, no tray dashes and ground-or-tray return legs, connected door frontage, no third-lot intrusion, exactly entry and land-gate fence crossings with forward work passing land gate then customs, and visible return ribbons along streets at least 0.3 lane widths wide, solid ink built returns and dark dashed unbuilt returns at separate lateral offsets with painted names, active returns retaining a 3 px screen-width floor and a 7 px painted-name height floor, adding no return trays or avenues, with a return packet from the land gate along built returns to drafting, packets retaining a 9 px minimum screen marker and an eight-sample fading 0.35 s trail. | implemented | `packages/nana-pack/tests/hive-city.test.mjs::R-3173: scene streets match pale narrow connected frontage and the single outbound gate`, `packages/nana-pack/tests/hive-assets.test.mjs::R-3173: cargo shares worker scale and forty percent lane clearance`, `packages/nana-pack/tests/hive-city.test.mjs::R-3122: sheet runner bay carriers and outbound truck travel between places after batching`, `packages/nana-pack/tests/hive-city.test.mjs::R-3173: packets retain nine pixel markers and eight fading trail samples over 0.35 seconds` |
+-| R-3174 | The scroll tour shall map page position monotonically to a continuous fractional stage across fourteen chapter spans of one reading screen plus at most half a travel screen (at least 0.8 screens at 1280 and 390 px), ease the displayed stage monotonically toward the page-selected target with a 0.15 s critically damped follow that reaches it within 0.5 s of last input and holds stage and camera unchanged for the next 2 s, render only from one animation loop with card updates keyed by chapter or fade bucket, keep measured camera steps below 0.12 eye-target distances per frame during one-way short-tick and smooth scrolling using front-loaded smooth travel, fade outgoing cards fully before incoming cards within the last 15 percent with an upward slide and at most one opacity above 0.05, drive a flat-plan-to-tower opening with hierarchical streets and building footprints below an opaque calm title band at 1280 and 390 px only by scroll (still and reduced motion skip it), frame phone targets between header and card, scroll rail destinations to chapter starts without a separate camera flight, preserve numbered labels and hash anchors, offer side places in exploration, keep each chapter place's projected centre in the middle horizontal third above the card and frame both ends of every listed flow at 1280 and 390 px, framing the way back from its participating lots and roads rather than whole-city bounds, emphasize listed return ribbons at full opacity while others dim to 0.25, and keep chapter text within 40 words and each sentence within 24 words. | implemented | `packages/nana-pack/tests/hive-city.test.mjs::R-3174: request journey frames fourteen narrated chapters`, `packages/nana-pack/tests/hive-city.test.mjs::R-3174: scroll position maps to continuous stage without short-input dead zones`, `packages/nana-pack/tests/hive-city.test.mjs::R-3174: eased scroll settles within half a second then holds for two seconds`, `packages/nana-pack/tests/hive-page.test.mjs::R-3126: rail order and active cards retain the complete component story`, `packages/nana-pack/tests/hive-city.test.mjs::R-3174: card boundary never overlaps readable text and slides upward`, `packages/nana-pack/tests/hive-city.test.mjs::R-3174: every chapter keeps a reading screen at desktop and phone widths`, `packages/nana-pack/tests/hive-city.test.mjs::R-3174: opening is a scroll-driven flat plan ending at the tower`, `packages/nana-pack/tests/hive-city.test.mjs::R-3174: phone chapter targets project above the card and below the header`, `packages/nana-pack/tests/hive-city.test.mjs::R-3174: opening title keeps an opaque calm band while the plan fades` |
++| R-3174 | The scroll tour shall map page position monotonically to a continuous fractional stage across fourteen chapter spans of one reading screen plus at most half a travel screen (at least 0.8 screens at 1280 and 390 px), ease the displayed stage monotonically toward the page-selected target with a 0.15 s critically damped follow that reaches it within 0.5 s of last input and holds stage and camera unchanged for the next 2 s, render only from one animation loop with card updates keyed by chapter or fade bucket, keep measured camera steps below 0.12 eye-target distances per frame during one-way short-tick and smooth scrolling using front-loaded smooth travel and a 1.4 fitting-distance allowance for non-opening single-lot stops, fade outgoing cards fully before incoming cards within the last 15 percent with an upward slide and at most one opacity above 0.05, drive a flat-plan-to-tower opening with hierarchical streets and building footprints below an opaque calm title band at 1280 and 390 px only by scroll (still and reduced motion skip it), frame phone targets between header and card, scroll rail destinations to chapter starts without a separate camera flight, preserve numbered labels and hash anchors, offer side places in exploration, keep each chapter place's projected centre in the middle horizontal third above the card and frame both ends of every listed flow at 1280 and 390 px, framing the way back from its participating lots and roads rather than whole-city bounds, emphasize listed return ribbons at full opacity while others dim to 0.25, and keep chapter text within 40 words and each sentence within 24 words. | implemented | `packages/nana-pack/tests/hive-city.test.mjs::R-3174: request journey frames fourteen narrated chapters`, `packages/nana-pack/tests/hive-city.test.mjs::R-3174: scroll position maps to continuous stage without short-input dead zones`, `packages/nana-pack/tests/hive-city.test.mjs::R-3174: eased scroll settles within half a second then holds for two seconds`, `packages/nana-pack/tests/hive-page.test.mjs::R-3126: rail order and active cards retain the complete component story`, `packages/nana-pack/tests/hive-city.test.mjs::R-3174: card boundary never overlaps readable text and slides upward`, `packages/nana-pack/tests/hive-city.test.mjs::R-3174: every chapter keeps a reading screen at desktop and phone widths`, `packages/nana-pack/tests/hive-city.test.mjs::R-3174: opening is a scroll-driven flat plan ending at the tower`, `packages/nana-pack/tests/hive-city.test.mjs::R-3174: phone chapter targets project above the card and below the header`, `packages/nana-pack/tests/hive-city.test.mjs::R-3174: opening title keeps an opaque calm band while the plan fades` |
+ | R-3175 | The explore gesture binding shall select on taps without camera or hash effects, orbit on drags and bound pinch zoom without selecting, ignore tour taps, show a tap-a-building card without Enter for unselected exploration and enter selected structures only through Enter. | implemented | `packages/nana-pack/tests/hive-city.test.mjs::R-3175: real gesture binding never enters or changes hash on phone taps swipes or pinches` |
+ | R-3176 | The publisher and Pages shall ship paired graph documents. | retired | The city plan ships with the app; paired graph publishing is removed. |
+ | R-3177 | The city shall use visibly distinct window materials for audited lit, half-lit and dark states, keeping full target forms for dark and future lots and stating all three states in the landing legend, with roof strips visible from above distinguishing at least three lit and two dark named places at 1280 px, lighting part places by their component's audit with an unbuilt outgoing return capped at half-lit, naming unbuilt flows in From the work without absent or no-gap claims for part places, and stating in both legends that dark dashed roads are returns not built yet. | implemented | `packages/nana-pack/tests/hive-city.test.mjs::R-3177: window lights follow audit status and dark target forms stay complete` |
+diff --git a/apps/hive/README.md b/apps/hive/README.md
+index 45c78299..c1eee8dc 100644
+--- a/apps/hive/README.md
++++ b/apps/hive/README.md
+@@ -40,7 +40,7 @@ Ground streets are shaded solid white trays with raised kerbs and density-faded
+ 
+ Entrance windows and broad rooftop clerestories carry audit status: lit means sound, half-lit means partial or gap, and dark means absent or future. Lit roofs remain visible from above; dark roofs have no lit strip. Dark lots keep their target form. Four workshop bays provide two lit crews and two dark capacity lots. A shared jointed white figure kit has ink outlines, grey accents, role equipment and soft contact shadows. The seat turns the dish; planner and adversary exchange a sheet. Three builders carry crates at each lit bay, including a carrier on the yard's actual tray route. A runner carries the drafting sheet to the yard. Four interpolated limb poses make carrying, climbing and operating readable. Sparse town residents walk local trays at lower density. A separate loaded truck follows the declared review-to-land-gate-to-customs tray through the fence. The tower has a descending crate lift; drafting feeds the sheet between desks; dispatch has a translating gantry and each bay a swinging jib with a stepped rising frame. Inspection turns its crate under a viewing frame. Review has a stair lift and stamp arm. The land gate's twin leaves require a stamped crate inside their arrival zone. Customs raises a barrier and lights a scanner; freight trucks return empty. Theater reels turn and rings broadcast from its roof. A courthouse clock and a water-tower wheel animate the town. Work mechanisms loop every four seconds. Braced bay jibs stand beside and above the opened roof, swing a suspended crate into the opening and lower it each loop. Rear roof lights leave the crane silhouette clear; inspection retains its offset load. Checkpoint porches leave the central operating lane open so workers and leaves remain visible. Dark future lots have no workers or moving mechanisms; their cargo beacons stay unlit. Still and reduced motion hold clear poses. Local block trays connect the town frontages as well as the ring spokes, filling the housing belt without reducing houses for speed. The whole-city layout retains at least build 11's 30 house lots. Five quiet house types face local trays in separated blocks: pitched roofs, terraces, two-storey homes, rows of three and tree yards. Narrow height variation, setbacks and gaps replace the global housing grid. Recent and in-flight activity remain capped data, not duplicate idle figures or success claims. The audit is a judgement, not a current test result. Feature cells retain their exact implemented-row fill ratios.
+ 
+-Each chapter supplies one camera keyframe. Blends interpolate orbit distance logarithmically and pull back during distant target moves. Streets join neighbouring halls, a plaza avenue, a town ring and short local links. Both chapter and overview poses fit projected corners, avoiding an oversized bounding sphere while retaining the complete building. The overview includes the housing belt over the full viewport. Label safe bands follow the actual controls. On phones the projection centre shifts into the band between the header and the measured card top, without changing the chapter target.
++Each chapter supplies one camera keyframe. Blends interpolate orbit distance logarithmically and pull back during distant target moves. Streets join neighbouring halls, a plaza avenue, a town ring and short local links. Both chapter and overview poses fit projected corners, avoiding an oversized bounding sphere while retaining the complete building. Non-opening single-lot stops retain a 1.4 fitting-distance allowance, preserving measured zoom-step margin after broad road chapters. The overview includes the housing belt over the full viewport. Label safe bands follow the actual controls. On phones the projection centre shifts into the band between the header and the measured card top, without changing the chapter target.
+ 
+ Shape controls use a serve-only override containing `{ "place-or-component-id": [x, z] }`:
+ 
+diff --git a/apps/hive/config.mjs b/apps/hive/config.mjs
+index 22a4df86..04b59012 100644
+--- a/apps/hive/config.mjs
++++ b/apps/hive/config.mjs
+@@ -22,7 +22,8 @@ export const TOUR_SCROLL = Object.freeze({ readingScreens: 1, travelCap: 0.5, tr
+ // contract (city-loop plan, 2026-10-31, R-3174): bounded chapter and sentence narration.
+ // chosen frame fractions: reserve the phone's tall card and header, and the desktop rail.
+ // chosen (build 2, 2026-10-31, R-3174): 65-degree return lens keeps the town in the foreground.
+-export const NARRATION = Object.freeze({ chapterWords: 40, sentenceWords: 24, returnFov: 65, phoneFrameFraction: 0.28, desktopFrameFraction: 0.65, unbuiltLegend: 'Dark dashed roads are returns not built yet.' });
++// chosen closeupPadding (2026-10-31, R-3174): 1.4 adds step margin on the measured land-gate-to-customs zoom.
++export const NARRATION = Object.freeze({ chapterWords: 40, sentenceWords: 24, returnFov: 65, closeupPadding: 1.4, phoneFrameFraction: 0.28, desktopFrameFraction: 0.65, unbuiltLegend: 'Dark dashed roads are returns not built yet.' });
+ // chosen (city-loop, 2026-10-31, R-3173): readable ribbons occupy 0.3 lane widths;
+ // separate opposite offsets prevent a dashed gap from looking like a built return.
+ // chosen (build 2, 2026-10-31, R-3173): ground-painted names start at 1.8 units;
+diff --git a/apps/hive/tour.mjs b/apps/hive/tour.mjs
+index e533c277..c2b3e43d 100644
+--- a/apps/hive/tour.mjs
++++ b/apps/hive/tour.mjs
+@@ -80,7 +80,9 @@ export function tourPose(chapters, progress, aspect = 1) {
+       // Roads may widen the lens; they must never drag the place toward an edge.
+       bounds.min[0] = place.x - reach; bounds.max[0] = place.x + reach;
+     }
+-    return focus({ ...ch.model, bounds, chambers: [] }, null, aspect, ch.id === 'library' ? NARRATION.returnFov : undefined, fraction);
++    const pose = focus({ ...ch.model, bounds, chambers: [] }, null, aspect, ch.id === 'library' ? NARRATION.returnFov : undefined, fraction);
++    if (ch.place && !ch.visits.length && !ch.flows.length) return { ...pose, position: pose.position.map((v, axis) => pose.target[axis] + (v - pose.target[axis]) * NARRATION.closeupPadding) };
++    return pose;
+   };
+   const a = anchor(chapters[i]);
+   if (Number.isInteger(p)) return a;
+diff --git a/docs/reviews/city-loop-2026-10-31/build2-followup.md b/docs/reviews/city-loop-2026-10-31/build2-followup.md
+new file mode 100644
+index 00000000..1b86b7fc
+--- /dev/null
++++ b/docs/reviews/city-loop-2026-10-31/build2-followup.md
+@@ -0,0 +1,57 @@
++# Build 2 — tip verification follow-up
++
++This record supersedes the timing-margin paragraph in `build2-notes.md`. It does not replace the frame/spec judgement there.
++
++## Closures
++
++1. The visible return loop, centred chapter places and unannotated packet strips remain as recorded in build 2.
++2. The gate-to-customs zoom now has measured margin below the existing 0.12 relative camera-step limit. Broad road framing stays unchanged. Non-opening single-lot stops retain a sealed 1.4 fitting-distance allowance; today that applies to customs. The main place remains centred, and its complete bounds still fit.
++
++## Requirement, test, code order
++
++Amended R-3174 first to state the allowance. Extended its existing `R-3174: request journey frames fourteen narrated chapters` test to pin 1.4 and compare the actual single-lot pose distance to the imported camera fit at both widths. No new test was added.
++
++`build2-wrong-closeup.txt` records exit 1 against the absent allowance. The production change then adds `NARRATION.closeupPadding` in `apps/hive/config.mjs` and applies it in `apps/hive/tour.mjs`. `build2-margin-city.txt` records exit 0, all 19 checks. The README states the allowance. No other row changed in this follow-up.
++
++## Measurement boundary departure
++
++The unmodified gesture CLI can read the previous frame after same-document hash navigation. Its ready attribute survives the hash change. On the first pushed tip it failed its street-pixel check twice; this was not a street-material failure.
++
++`build2-tip-readiness-probe.txt` records the exact state at the failed read:
++
++```text
++PIXEL_READ_STATE {"hash":"#overview","chapter":"workshop","stage":"5","target":"5","ready":"webgl","pose":"{\"target\":[61.117,4.65,5.859],\"position\":[61.117,748.878,1100.312]}"}
++```
++
++The probe imports the existing exported gesture `main`; it wraps only the pixel-read call to report the page state in that same call. It does not change the assertions, page, camera, materials or route.
++
++To measure the intended chapter, `/tmp/city-loop-2-gesture-guard.mjs` imports that same `main` and the shared Playwright resolver. It wraps `browser.newPage` so `page.goto` also awaits `data-hive-chapter` matching the requested hash. All checker cases and assertions remain the original ones. This is an external measurement-boundary departure, like the already documented 390 px capture wrapper. The repository's gesture checker and ready-mark implementation are unchanged; no suite test imports the wrapper.
++
++With that boundary guarded, a 17.9 ms frame exposed a separate actual camera-step peak: 0.135274 on the gate-to-customs transition. `build2-tip-guard-step.txt` retains it. The 1.4 single-lot allowance addresses that peak rather than changing the threshold, clock, scroll rate or assertion.
++
++## Final guarded measurement before the follow-up commit
++
++`build2-margin-gesture.txt`: exit 0, **gesture checks: 26 passed, 0 failed**.
++
++| Width / input | Original before p95 ms | Corrected after p95 ms | Corrected max relative step | Reversals / stage reversals |
++|---|---:|---:|---:|---|
++| 1280 / ticks | 10.0 | 9.9 | 0.0355 | 0 / 0 |
++| 1280 / smooth | 10.0 | 10.2 | 0.0906 | 0 / 0 |
++| 390 / ticks | 16.7 | 16.8 | 0.0633 | 0 / 0 |
++| 390 / smooth | 10.3 | 16.7 | 0.0692 | 0 / 0 |
++
++Every p95 remains below 20 ms. Settling is exact, with no long task, reversal, idle drift, geometry allocation or shadow rebuild. First-use packet buffer uploads remain disclosed in the original record.
++
++## Precedent, scope and open question
++
++The fit still imports `focus` and preserves the precedent's target and orbit pose. No helper was copied or moved. No plan flow, narration, material, window, return ribbon, packet, gesture binding or protected file changed in this follow-up.
++
++Open question for the seat: should a later checker-only change make same-document ready waiting chapter-aware? The external guard proves the current rendered page, but the unmodified CLI retains that measurement race. This builder did not broaden the product fix into that checker change or post a GitHub issue.
++
++The first follow-up locked run passed all 8765 assertions but exited 1 because its redirected log was already staged. The runner correctly reported that tracked file changing during the run. `build2-full-suite-followup-failed.txt` retains that command error. The corrected foreground run writes to the OS temp directory; its completed output is copied into the reviewed record only afterward.
++
++Corrected foreground locked suite: exit 0. Full output: `build2-full-suite-followup.txt`.
++
++**242 files: 240 PASS, 0 FAIL, 2 SKIP, 0 WARN · checks: 8765 pass, 0 fail, 44 skip · 612.1s**
++
++The final response reports the follow-up tip's named checks and finished CI. Captures for chapters 07, 08, 12, 13 and the visits remain the same rendered geometry and poses; the final tip is captured again outside git before reporting.
+diff --git a/docs/reviews/city-loop-2026-10-31/build2-full-suite-followup-failed.txt b/docs/reviews/city-loop-2026-10-31/build2-full-suite-followup-failed.txt
+new file mode 100644
+index 00000000..7f9514d6
+--- /dev/null
++++ b/docs/reviews/city-loop-2026-10-31/build2-full-suite-followup-failed.txt
+@@ -0,0 +1,255 @@
++
++> nana-pi@0.5.0 test:locked
++> node scripts/test-locked.mjs
++
++
++> nana-pi@0.5.0 test
++> node scripts/test.mjs --jobs=4
++
++PASS  packages/nana-knowledge/tests/ledger-parse.test.mjs             21 pass, 1 skip  0.1s
++PASS  packages/nana-knowledge/tests/incremental-build.test.mjs        30 pass  0.1s
++PASS  packages/nana-knowledge/tests/render.test.mjs                   69 pass  0.1s
++PASS  packages/nana-knowledge/tests/tokenize.test.mjs                 18 pass  0.1s
++PASS  packages/nana-knowledge/tests/discovery.test.mjs                37 pass  0.3s
++PASS  packages/nana-knowledge/tests/unreadable-root.test.mjs          7 pass  0.3s
++PASS  packages/nana-pack/tests/adoption-producer.test.mjs             62 pass  0.3s
++PASS  packages/nana-pack/tests/agent-dir-config.test.mjs              100 pass  0.3s
++PASS  packages/nana-knowledge/tests/recover.test.mjs                  11 pass  1.7s
++PASS  packages/nana-pack/tests/agent-dir-var-spellings.test.mjs       60 pass  0.2s
++PASS  packages/nana-pack/tests/ask-shape.test.mjs                     4 pass  0.0s
++PASS  packages/nana-pack/tests/blast-radius.test.mjs                  8 pass  0.9s
++PASS  packages/nana-knowledge/tests/sources-file.test.mjs             10 pass  3.4s
++PASS  packages/nana-pack/tests/agent-dir-parity.test.mjs              56 pass  3.4s
++PASS  packages/nana-pack/tests/brief-check.test.mjs                   4 pass  2.2s
++PASS  packages/nana-pack/tests/build-report.test.mjs                  5 pass  2.3s
++PASS  packages/nana-pack/tests/ci-workflow.test.mjs                   25 pass  0.0s
++PASS  packages/nana-pack/tests/ci-records.test.mjs                    6 pass  3.8s
++PASS  packages/nana-pack/tests/agent-dir-hostile.test.mjs             28 pass  8.7s
++PASS  packages/nana-pack/tests/code-map-launch.test.mjs               12 pass  1.9s
++PASS  packages/nana-pack/tests/code-search.test.mjs                   9 pass  0.6s
++PASS  packages/nana-pack/tests/code-map.test.mjs                      48 pass  3.2s
++PASS  packages/nana-pack/tests/config-display-text.test.mjs           38 pass  0.1s
++PASS  packages/nana-pack/tests/config-gate-fallback.test.mjs          42 pass  1.0s
++PASS  packages/nana-pack/tests/config-handlers-malformed.test.mjs     99 pass  0.5s
++PASS  packages/nana-pack/tests/config-normalize.test.mjs              23 pass  0.7s
++PASS  packages/nana-pack/tests/build-records.test.mjs                 7 pass  12.7s
++PASS  packages/nana-pack/tests/config-trust.test.mjs                  27 pass  0.6s
++PASS  packages/nana-pack/tests/display-surfaces.test.mjs              181 pass  0.3s
++PASS  packages/nana-pack/tests/first-look.test.mjs                    8 pass  0.1s
++PASS  packages/nana-pack/tests/claude-review.test.mjs                 10 pass, 1 skip  10.9s
++PASS  packages/nana-pack/tests/frontier-golden.test.mjs               1 pass  0.6s
++PASS  packages/nana-pack/tests/frontier-summary.test.mjs              8 pass  0.9s
++PASS  packages/nana-pack/tests/gate-config-robustness.test.mjs        4 pass  0.1s
++PASS  packages/nana-pack/tests/frontier.test.mjs                      53 pass  1.8s
++PASS  packages/nana-pack/tests/gate-policy-paths.test.mjs             93 pass  0.9s
++PASS  packages/nana-pack/tests/gate-rm-inside.test.mjs                11 pass  2.1s
++PASS  packages/nana-pack/tests/gate-rm-outside.test.mjs               14 pass, 3 skip  0.4s
++PASS  packages/nana-pack/tests/gate-self-protection.test.mjs          101 pass  0.2s
++PASS  packages/nana-pack/tests/gate-status.test.mjs                   23 pass  0.2s
++PASS  packages/nana-pack/tests/config-project-gate-fallback.test.mjs  28 pass  8.7s
++PASS  packages/nana-pack/tests/gate-survives-mutation.test.mjs        38 pass  0.4s
++PASS  packages/nana-pack/tests/handoff-artifact.test.mjs              9 pass  0.1s
++PASS  packages/nana-pack/tests/handoff-asks.test.mjs                  5 pass  0.0s
++PASS  packages/nana-pack/tests/handoff-staleness.test.mjs             78 pass  0.2s
++PASS  packages/nana-pack/tests/handoff-store.test.mjs                 54 pass  0.2s
++PASS  packages/nana-pack/tests/handoff-symlink.test.mjs               15 pass  0.1s
++PASS  packages/nana-pack/tests/handoff-trust.test.mjs                 53 pass  0.1s
++PASS  packages/nana-pack/tests/handoff-writer-role.test.mjs           9 pass  1.3s
++PASS  packages/nana-pack/tests/hive-assets.test.mjs                   5 pass  0.1s
++PASS  packages/nana-pack/tests/gate-corpus.test.mjs                   227 pass  8.3s
++PASS  packages/nana-pack/tests/handoff-issues.test.mjs                12 pass  3.2s
++PASS  packages/nana-pack/tests/hive-page.test.mjs                     10 pass  5.4s
++PASS  packages/nana-pack/tests/identity-scan.test.mjs                 8 pass  15.7s
++PASS  packages/nana-pack/tests/issue-watch.test.mjs                   26 pass  3.6s
++PASS  packages/nana-pack/tests/immutable-review.test.mjs              22 pass  18.5s
++PASS  packages/nana-pack/tests/known-bugs.test.mjs                    4 pass  0.1s
++PASS  packages/nana-pack/tests/keep-movement.test.mjs                 8 pass  6.7s
++PASS  packages/nana-pack/tests/component-audit.test.mjs               11 pass  43.9s
++PASS  packages/nana-pack/tests/land-ci-records.test.mjs               7 pass  14.5s
++PASS  packages/nana-pack/tests/lane-class.test.mjs                    12 pass  2.6s
++PASS  packages/nana-pack/tests/lane-watcher.test.mjs                  1 pass  0.0s
++PASS  packages/nana-pack/tests/lane-write-guard.test.mjs              16 pass, 2 skip  0.1s
++PASS  packages/nana-pack/tests/lifecycle-journal.test.mjs             6 pass  0.1s
++PASS  packages/nana-pack/tests/lifecycle-reload.test.mjs              12 pass  0.1s
++PASS  packages/nana-pack/tests/line-endings.test.mjs                  1 pass  3.6s
++PASS  packages/nana-pack/tests/land-records.test.mjs                  7 pass  19.6s
++PASS  packages/nana-pack/tests/main-ci.test.mjs                       1 pass  0.1s
++PASS  packages/nana-pack/tests/linked-launch.test.mjs                 5 pass  1.1s
++PASS  packages/nana-pack/tests/mutation-runner-takeover.test.mjs      3 pass  1.1s
++PASS  packages/nana-pack/tests/nana-roster-set.test.mjs               8 pass  1.4s
++PASS  packages/nana-pack/tests/nana-roster.test.mjs                   19 pass  0.5s
++PASS  packages/nana-pack/tests/notify-dispatch.test.mjs               5 pass  0.1s
++PASS  packages/nana-pack/tests/notify-fallback.test.mjs               28 pass  9.3s
++PASS  packages/nana-pack/tests/hive-city.test.mjs                     19 pass  71.0s
++PASS  packages/nana-pack/tests/objective-injection.test.mjs           69 pass  0.1s
++PASS  packages/nana-pack/tests/outside-reader.test.mjs                7 pass  0.1s
++PASS  packages/nana-pack/tests/pack-config-utf16.test.mjs             5 pass, 1 skip  1.2s
++PASS  packages/nana-pack/tests/pages-workflow.test.mjs                4 pass  0.0s
++PASS  packages/nana-pack/tests/objective-golden.test.mjs              1280 pass  34.4s
++PASS  packages/nana-pack/tests/pi-install.test.mjs                    7 pass  0.2s
++PASS  packages/nana-pack/tests/pipe-guard-pwsh-oracle.test.mjs        38 pass, 2 skip  0.0s
++PASS  packages/nana-pack/tests/pipe-guard.test.mjs                    230 pass  0.3s
++PASS  packages/nana-pack/tests/planner-prompt.test.mjs                11 pass  0.0s
++PASS  packages/nana-pack/tests/post-edit-default-timeout.test.mjs     2 pass  0.1s
++PASS  packages/nana-pack/tests/post-edit-file-queue.test.mjs          5 pass  2.4s
++PASS  packages/nana-pack/tests/path-spelling.test.mjs                 11 pass  31.1s
++PASS  packages/nana-pack/tests/post-edit-status.test.mjs              32 pass, 1 skip  1.8s
++PASS  packages/nana-pack/tests/mutation-runner.test.mjs               42 pass  58.5s
++PASS  packages/nana-pack/tests/process-tree.test.mjs                  5 pass, 1 skip  0.2s
++PASS  packages/nana-pack/tests/post-edit-values-named.test.mjs        6 pass  0.5s
++PASS  packages/nana-pack/tests/product-detail.test.mjs                4 pass  1.6s
++PASS  packages/nana-pack/tests/post-edit-hardening.test.mjs           23 pass, 2 skip  12.1s
++PASS  packages/nana-pack/tests/readme-check.test.mjs                  11 pass  0.3s
++PASS  packages/nana-pack/tests/real-path.test.mjs                     2 pass  0.0s
++PASS  packages/nana-pack/tests/product-overview.test.mjs              15 pass  5.0s
++PASS  packages/nana-pack/tests/rename-retry.test.mjs                  2 pass  0.1s
++PASS  packages/nana-pack/tests/requirement-rows.test.mjs              5 pass  0.6s
++PASS  packages/nana-pack/tests/release-status.test.mjs                7 pass  2.6s
++PASS  packages/nana-pack/tests/requirements-cap-kinds.test.mjs        9 pass  0.6s
++PASS  packages/nana-pack/tests/requirements-deliverables.test.mjs     21 pass  0.7s
++PASS  packages/nana-pack/tests/requirements-moved.test.mjs            10 pass  0.5s
++PASS  packages/nana-pack/tests/land.test.mjs                          66 pass  94.1s
++PASS  packages/nana-pack/tests/requirements-trace.test.mjs            61 pass  4.8s
++PASS  packages/nana-pack/tests/requirements-tree.test.mjs             98 pass  2.7s
++PASS  packages/nana-pack/tests/requirements-unclaimed.test.mjs        6 pass  2.4s
++PASS  packages/nana-pack/tests/review-launch.test.mjs                 7 pass, 2 skip  1.1s
++PASS  packages/nana-pack/tests/review-movement.test.mjs               2 pass  0.0s
++PASS  packages/nana-pack/tests/review-round.test.mjs                  33 pass  0.0s
++PASS  packages/nana-pack/tests/review-standard.test.mjs               7 pass  1.4s
++PASS  packages/nana-pack/tests/requirements-regroup.test.mjs          63 pass  28.8s
++PASS  packages/nana-pack/tests/review-timeline.test.mjs               12 pass  7.7s
++PASS  packages/nana-pack/tests/roster-notice.test.mjs                 16 pass  0.3s
++PASS  packages/nana-pack/tests/rulings.test.mjs                       21 pass  0.1s
++PASS  packages/nana-pack/tests/requirements-lift.test.mjs             65 pass  41.1s
++PASS  packages/nana-pack/tests/runtime-land.test.mjs                  11 pass  17.7s
++PASS  packages/nana-pack/tests/skill-claims.test.mjs                  30 pass  0.1s
++PASS  packages/nana-pack/tests/product-report.test.mjs                97 pass  63.8s
++PASS  packages/nana-pack/tests/runtime-map.test.mjs                   15 pass  22.3s
++PASS  packages/nana-pack/tests/template-release.test.mjs              5 pass  3.8s
++PASS  packages/nana-pack/tests/suite-records.test.mjs                 9 pass  13.7s
++PASS  packages/nana-pack/tests/template-acceptance.test.mjs           12 pass  13.3s
++PASS  packages/nana-pack/tests/review-test-waits.test.mjs             5 pass  52.8s
++PASS  packages/nana-pack/tests/test-runner-parallel.test.mjs          11 pass  32.8s
++PASS  packages/nana-pack/tests/ts-syntax-check.test.mjs               6 pass  1.8s
++PASS  packages/nana-pack/tests/test-runner.test.mjs                   52 pass  30.3s
++PASS  packages/nana-pack/tests/visual-reader.test.mjs                 5 pass  0.1s
++PASS  packages/nana-pack/tests/watchdog-cpu.test.mjs                  4 pass, 1 skip  15.9s
++PASS  packages/nana-pack/tests/win-command.test.mjs                   47 pass, 1 skip  0.0s
++PASS  packages/nana-pack/tests/win32-launch.test.mjs                  5 pass, 8 skip  0.1s
++PASS  packages/nana-pack/tests/windows-skip-lines.test.mjs            8 pass  0.0s
++PASS  packages/nana-pack/tests/watchdog-exit.test.mjs                 6 pass  16.5s
++PASS  packages/nana-pack/tests/templates-render.test.mjs              173 pass  86.1s
++PASS  packages/nana-pack/tests/writing-check.test.mjs                 47 pass  0.5s
++PASS  packages/nana-pack/tests/worker-claude.test.mjs                 21 pass, 2 skip  30.6s
++PASS  packages/nana-pack/tests/writing-trial-extractor.test.mjs       15 pass  0.1s
++PASS  packages/nana-pack/tests/worker-lane.test.mjs                   67 pass  30.8s
++PASS  packages/nana-setup/tests/agent-dir-consumers.test.mjs          13 pass  0.8s
++PASS  packages/nana-pack/tests/writing-injection.test.mjs             30 pass  1.5s
++PASS  packages/nana-setup/tests/claude-config-dir.test.mjs            7 pass  2.1s
++PASS  packages/nana-setup/tests/checkout-converge.test.mjs            6 pass  2.9s
++PASS  packages/nana-setup/tests/copy-record.test.mjs                  8 pass  2.1s
++PASS  packages/nana-setup/tests/checkout-spelling.test.mjs            6 pass  5.6s
++PASS  packages/nana-setup/tests/doctor-fix-line.test.mjs              15 pass  4.2s
++PASS  packages/nana-setup/tests/doctor-knowledge.test.mjs             5 pass  0.8s
++PASS  packages/nana-setup/tests/desk-service.test.mjs                 46 pass  9.0s
++PASS  packages/nana-setup/tests/doctor-memory-links.test.mjs          12 pass  1.9s
++PASS  packages/nana-setup/tests/doctor-package-source.test.mjs        10 pass  1.9s
++PASS  packages/nana-setup/tests/doctor-pi-dependencies.test.mjs       3 pass  1.9s
++PASS  packages/nana-setup/tests/doctor-quiet.test.mjs                 7 pass  1.4s
++PASS  packages/nana-setup/tests/doctor-release.test.mjs               2 pass  1.1s
++PASS  packages/nana-setup/tests/doctor-trust.test.mjs                 1 pass  0.4s
++PASS  packages/nana-setup/tests/entry-guidance.test.mjs               17 pass  0.4s
++PASS  packages/nana-setup/tests/fresh-machine.test.mjs                9 pass  0.1s
++PASS  packages/nana-setup/tests/frontier-hook.test.mjs                1 pass  1.7s
++PASS  packages/nana-setup/tests/fsops.test.mjs                        17 pass  0.0s
++PASS  packages/nana-setup/tests/hook-producers.test.mjs               13 pass  0.1s
++PASS  packages/nana-setup/tests/doctor-runtime.test.mjs               21 pass  3.4s
++SKIP  packages/nana-setup/tests/hooks-win32-exec.test.mjs             runs only on the Windows leg (process.platform !== "win32")
++PASS  packages/nana-setup/tests/doctor-detail.test.mjs                72 pass  14.3s
++PASS  packages/nana-setup/tests/install-overlap.test.mjs              4 pass  0.2s
++PASS  packages/nana-setup/tests/hooks-closed-output.test.mjs          7 pass  1.1s
++PASS  packages/nana-setup/tests/install-check.test.mjs                142 pass  1.7s
++PASS  packages/nana-setup/tests/objective-path-shapes.test.mjs        5 pass, 1 skip  5.7s
++PASS  packages/nana-setup/tests/paths.test.mjs                        5 pass  0.0s
++PASS  packages/nana-setup/tests/pi-install-pin.test.mjs               10 pass  0.1s
++PASS  packages/nana-setup/tests/install.test.mjs                      110 pass  9.7s
++PASS  packages/nana-setup/tests/linked-claude-folder.test.mjs         10 pass  10.6s
++PASS  packages/nana-setup/tests/project-dismiss.test.mjs              14 pass  0.5s
++PASS  packages/nana-setup/tests/project-key.test.mjs                  13 pass, 1 skip  0.0s
++PASS  packages/nana-setup/tests/pi-registration.test.mjs              72 pass, 3 skip  5.0s
++PASS  packages/nana-setup/tests/project-odd-seeds.test.mjs            8 pass  3.8s
++PASS  packages/nana-setup/tests/project-working-region.test.mjs       28 pass  0.3s
++PASS  packages/nana-setup/tests/project-stale.test.mjs                11 pass  4.5s
++PASS  packages/nana-setup/tests/readme-rehearsal.test.mjs             8 pass  0.1s
++PASS  packages/nana-setup/tests/realpath-fallback.test.mjs            3 pass  3.8s
++PASS  packages/nana-setup/tests/relative-agent-dir.test.mjs           31 pass  2.1s
++PASS  packages/nana-setup/tests/restore.test.mjs                      15 pass  1.7s
++PASS  packages/nana-setup/tests/retired-artifacts.test.mjs            47 pass  4.0s
++PASS  packages/nana-setup/tests/roster-notice-hook.test.mjs           4 pass  0.6s
++PASS  packages/nana-setup/tests/rulings-install.test.mjs              12 pass  3.8s
++PASS  packages/nana-setup/tests/seat-rule.test.mjs                    17 pass  0.0s
++PASS  packages/nana-setup/tests/settings-lock.test.mjs                6 pass, 2 skip  3.8s
++PASS  packages/nana-setup/tests/settings-merge.test.mjs               221 pass  5.3s
++PASS  packages/nana-setup/tests/shared-link-state.test.mjs            7 pass  0.1s
++PASS  packages/nana-setup/tests/shared-memory-budget.test.mjs         7 pass  0.4s
++PASS  packages/nana-setup/tests/shared-memory-hook.test.mjs           43 pass  0.8s
++PASS  packages/nana-setup/tests/shared-memory-input.test.mjs          3 pass  0.1s
++PASS  packages/nana-setup/tests/project.test.mjs                      124 pass  37.9s
++PASS  packages/nana-setup/tests/skills-and-standards.test.mjs         88 pass  8.0s
++PASS  packages/nana-setup/tests/stale-copies.test.mjs                 14 pass  7.5s
++PASS  packages/nana-setup/tests/state-manifest.test.mjs               21 pass  1.0s
++PASS  packages/nana-pack/tests/templates-update.test.mjs              34 pass  167.8s
++PASS  packages/nana-setup/tests/trust.test.mjs                        13 pass  1.3s
++PASS  packages/nana-setup/tests/uninstall.test.mjs                    31 pass  2.2s
++PASS  packages/nana-setup/tests/win-shims.test.mjs                    2 pass, 6 skip  0.3s
++PASS  packages/nana-setup/tests/verifier-pipe.test.mjs                31 pass  2.8s
++PASS  packages/nana-setup/tests/win32-hook-repair.test.mjs            14 pass  2.8s
++PASS  packages/nana-setup/tests/writing-rule.test.mjs                 4 pass  0.0s
++PASS  packages/nana-stage/tests/blocks.test.mjs                       116 pass  0.1s
++PASS  packages/nana-setup/tests/win32-degrade.test.mjs                88 pass  6.9s
++PASS  packages/nana-setup/tests/pi-launch-limits.test.mjs             22 pass, 2 skip  66.5s
++PASS  apps/desk/test/app-listener.test.mjs                            76 pass  6.5s
++PASS  apps/desk/test/changes-endpoint.test.mjs                        88 pass  2.9s
++PASS  apps/desk/test/host-rule.test.mjs                               30 pass  1.3s
++PASS  apps/desk/test/knowledge-home-isolation.test.mjs                1 pass  0.1s
++PASS  apps/desk/test/live-feel.test.mjs                               64 pass  0.0s
++PASS  apps/desk/test/origin-rule.test.mjs                             11 pass  0.6s
++PASS  apps/desk/test/pi-087-entries.test.mjs                          11 pass  1.0s
++PASS  apps/desk/test/crash-paths.test.mjs                             42 pass  3.6s
++PASS  apps/desk/test/pi-rpc-contract.test.mjs                         10 pass  0.4s
++PASS  apps/desk/test/pi-resolution.test.mjs                           43 pass  1.2s
++PASS  apps/desk/test/pi-session-parity.test.mjs                       42 pass  1.0s
++PASS  apps/desk/test/buffer-caps.test.mjs                             30 pass  8.5s
++PASS  apps/desk/test/spawn-and-persist.test.mjs                       122 pass  2.6s
++PASS  apps/desk/test/teardown-invariants.test.mjs                     18 pass  6.3s
++PASS  packages/nana-setup/tests/stale-copies-slow.test.mjs            2 pass  38.5s
++PASS  apps/bench/test/agentdir.test.mjs                               26 pass  0.0s
++PASS  apps/bench/test/aggregate.test.mjs                              62 pass  0.0s
++PASS  apps/bench/test/argv.test.mjs                                   32 pass, 1 skip  0.0s
++PASS  apps/desk/test/usage-line.test.mjs                              6 pass  3.1s
++PASS  apps/bench/test/catch-ledger.test.mjs                           78 pass  1.5s
++PASS  apps/desk/test/stage-key-persistence.test.mjs                   82 pass  14.2s
++PASS  apps/bench/test/evaluator-hardening.test.mjs                    68 pass  2.4s
++PASS  apps/bench/test/nested.test.mjs                                 59 pass  0.0s
++PASS  apps/bench/test/checkers.test.mjs                               92 pass  3.6s
++PASS  apps/bench/test/ops.test.mjs                                    48 pass  0.3s
++PASS  apps/bench/test/plan.test.mjs                                   57 pass  0.1s
++SKIP  apps/bench/test/study-tasks.test.mjs                            needs apps/bench/.ext/pi-web-access (not present)
++PASS  apps/bench/test/integration.test.mjs                            48 pass  2.1s
++PASS  apps/bench/test/usage.test.mjs                                  90 pass  0.0s
++PASS  apps/bench/test/timeout.test.mjs                                12 pass  1.6s
++PASS  apps/desk/test/prompt-detach.test.mjs                           24 pass  19.8s
++PASS  apps/bench/test/orchestration-paths.test.mjs                    94 pass  7.4s
++PASS  packages/nana-knowledge/tests/extension.test.mjs                38 pass  3.6s
++PASS  packages/nana-knowledge/tests/hook.test.mjs                     98 pass  4.9s
++PASS  packages/nana-pack/tests/adoption-reader.test.mjs               56 pass  2.1s
++PASS  packages/nana-pack/tests/bounded-read.test.mjs                  4 pass  0.1s
++PASS  packages/nana-pack/tests/post-edit-utf8.test.mjs                4 pass  0.3s
++PASS  packages/nana-pack/tests/review-ledger.test.mjs                 171 pass  146.5s
++PASS  packages/nana-pack/tests/test-locked.test.mjs                   17 pass  5.1s
++PASS  packages/nana-setup/tests/hook-deadlines.test.mjs               7 pass  34.3s
++FAIL tracked repository files changed by tests: docs/reviews/city-loop-2026-10-31/build2-full-suite-followup.txt
++
++242 files: 240 PASS, 1 FAIL, 2 SKIP, 0 WARN · checks: 8765 pass, 0 fail, 44 skip · 612.7s
++suite record: baseline 811ed082 age 3h coverage yes wall 612.8s -> 612.7s; slower: none
++suite record: 240 PASS, 1 FAIL; failed: tracked repository files changed by tests: docs/reviews/city-loop-2026-10-31/build2-full-suite-followup.txt [unnamed]; passed only without coverage: none; this lane: 5 full runs, 50.8 min
+diff --git a/docs/reviews/city-loop-2026-10-31/build2-full-suite-followup.txt b/docs/reviews/city-loop-2026-10-31/build2-full-suite-followup.txt
+new file mode 100644
+index 00000000..410342db
+--- /dev/null
++++ b/docs/reviews/city-loop-2026-10-31/build2-full-suite-followup.txt
+@@ -0,0 +1,254 @@
++
++> nana-pi@0.5.0 test:locked
++> node scripts/test-locked.mjs
++
++
++> nana-pi@0.5.0 test
++> node scripts/test.mjs --jobs=4
++
++PASS  packages/nana-knowledge/tests/ledger-parse.test.mjs             21 pass, 1 skip  0.1s
++PASS  packages/nana-knowledge/tests/incremental-build.test.mjs        30 pass  0.1s
++PASS  packages/nana-knowledge/tests/render.test.mjs                   69 pass  0.1s
++PASS  packages/nana-knowledge/tests/tokenize.test.mjs                 18 pass  0.1s
++PASS  packages/nana-knowledge/tests/discovery.test.mjs                37 pass  0.3s
++PASS  packages/nana-knowledge/tests/unreadable-root.test.mjs          7 pass  0.3s
++PASS  packages/nana-pack/tests/adoption-producer.test.mjs             62 pass  0.3s
++PASS  packages/nana-pack/tests/agent-dir-config.test.mjs              100 pass  0.3s
++PASS  packages/nana-knowledge/tests/recover.test.mjs                  11 pass  1.7s
++PASS  packages/nana-pack/tests/agent-dir-var-spellings.test.mjs       60 pass  0.2s
++PASS  packages/nana-pack/tests/ask-shape.test.mjs                     4 pass  0.0s
++PASS  packages/nana-pack/tests/blast-radius.test.mjs                  8 pass  0.8s
++PASS  packages/nana-knowledge/tests/sources-file.test.mjs             10 pass  3.3s
++PASS  packages/nana-pack/tests/agent-dir-parity.test.mjs              56 pass  3.4s
++PASS  packages/nana-pack/tests/brief-check.test.mjs                   4 pass  2.1s
++PASS  packages/nana-pack/tests/build-report.test.mjs                  5 pass  2.3s
++PASS  packages/nana-pack/tests/ci-workflow.test.mjs                   25 pass  0.0s
++PASS  packages/nana-pack/tests/ci-records.test.mjs                    6 pass  3.8s
++PASS  packages/nana-pack/tests/agent-dir-hostile.test.mjs             28 pass  8.7s
++PASS  packages/nana-pack/tests/code-map-launch.test.mjs               12 pass  1.9s
++PASS  packages/nana-pack/tests/code-search.test.mjs                   9 pass  0.6s
++PASS  packages/nana-pack/tests/code-map.test.mjs                      48 pass  3.2s
++PASS  packages/nana-pack/tests/config-display-text.test.mjs           38 pass  0.1s
++PASS  packages/nana-pack/tests/config-gate-fallback.test.mjs          42 pass  1.0s
++PASS  packages/nana-pack/tests/config-handlers-malformed.test.mjs     99 pass  0.5s
++PASS  packages/nana-pack/tests/config-normalize.test.mjs              23 pass  0.7s
++PASS  packages/nana-pack/tests/build-records.test.mjs                 7 pass  12.7s
++PASS  packages/nana-pack/tests/config-trust.test.mjs                  27 pass  0.6s
++PASS  packages/nana-pack/tests/display-surfaces.test.mjs              181 pass  0.3s
++PASS  packages/nana-pack/tests/first-look.test.mjs                    8 pass  0.1s
++PASS  packages/nana-pack/tests/claude-review.test.mjs                 10 pass, 1 skip  10.8s
++PASS  packages/nana-pack/tests/frontier-golden.test.mjs               1 pass  0.6s
++PASS  packages/nana-pack/tests/frontier-summary.test.mjs              8 pass  0.9s
++PASS  packages/nana-pack/tests/gate-config-robustness.test.mjs        4 pass  0.1s
++PASS  packages/nana-pack/tests/frontier.test.mjs                      53 pass  1.8s
++PASS  packages/nana-pack/tests/gate-policy-paths.test.mjs             93 pass  0.9s
++PASS  packages/nana-pack/tests/gate-rm-inside.test.mjs                11 pass  2.1s
++PASS  packages/nana-pack/tests/gate-rm-outside.test.mjs               14 pass, 3 skip  0.4s
++PASS  packages/nana-pack/tests/gate-self-protection.test.mjs          101 pass  0.2s
++PASS  packages/nana-pack/tests/gate-status.test.mjs                   23 pass  0.2s
++PASS  packages/nana-pack/tests/config-project-gate-fallback.test.mjs  28 pass  8.7s
++PASS  packages/nana-pack/tests/gate-survives-mutation.test.mjs        38 pass  0.4s
++PASS  packages/nana-pack/tests/handoff-artifact.test.mjs              9 pass  0.1s
++PASS  packages/nana-pack/tests/handoff-asks.test.mjs                  5 pass  0.0s
++PASS  packages/nana-pack/tests/handoff-staleness.test.mjs             78 pass  0.2s
++PASS  packages/nana-pack/tests/handoff-store.test.mjs                 54 pass  0.2s
++PASS  packages/nana-pack/tests/handoff-symlink.test.mjs               15 pass  0.1s
++PASS  packages/nana-pack/tests/handoff-trust.test.mjs                 53 pass  0.1s
++PASS  packages/nana-pack/tests/handoff-writer-role.test.mjs           9 pass  1.3s
++PASS  packages/nana-pack/tests/hive-assets.test.mjs                   5 pass  0.1s
++PASS  packages/nana-pack/tests/gate-corpus.test.mjs                   227 pass  8.3s
++PASS  packages/nana-pack/tests/handoff-issues.test.mjs                12 pass  3.2s
++PASS  packages/nana-pack/tests/hive-page.test.mjs                     10 pass  5.4s
++PASS  packages/nana-pack/tests/identity-scan.test.mjs                 8 pass  15.6s
++PASS  packages/nana-pack/tests/issue-watch.test.mjs                   26 pass  3.6s
++PASS  packages/nana-pack/tests/immutable-review.test.mjs              22 pass  18.4s
++PASS  packages/nana-pack/tests/known-bugs.test.mjs                    4 pass  0.1s
++PASS  packages/nana-pack/tests/keep-movement.test.mjs                 8 pass  6.7s
++PASS  packages/nana-pack/tests/component-audit.test.mjs               11 pass  43.9s
++PASS  packages/nana-pack/tests/land-ci-records.test.mjs               7 pass  14.5s
++PASS  packages/nana-pack/tests/lane-class.test.mjs                    12 pass  2.6s
++PASS  packages/nana-pack/tests/lane-watcher.test.mjs                  1 pass  0.0s
++PASS  packages/nana-pack/tests/lane-write-guard.test.mjs              16 pass, 2 skip  0.1s
++PASS  packages/nana-pack/tests/lifecycle-journal.test.mjs             6 pass  0.1s
++PASS  packages/nana-pack/tests/lifecycle-reload.test.mjs              12 pass  0.1s
++PASS  packages/nana-pack/tests/line-endings.test.mjs                  1 pass  3.6s
++PASS  packages/nana-pack/tests/land-records.test.mjs                  7 pass  19.6s
++PASS  packages/nana-pack/tests/main-ci.test.mjs                       1 pass  0.1s
++PASS  packages/nana-pack/tests/linked-launch.test.mjs                 5 pass  1.1s
++PASS  packages/nana-pack/tests/mutation-runner-takeover.test.mjs      3 pass  1.0s
++PASS  packages/nana-pack/tests/nana-roster-set.test.mjs               8 pass  1.4s
++PASS  packages/nana-pack/tests/nana-roster.test.mjs                   19 pass  0.5s
++PASS  packages/nana-pack/tests/notify-dispatch.test.mjs               5 pass  0.1s
++PASS  packages/nana-pack/tests/notify-fallback.test.mjs               28 pass  9.3s
++PASS  packages/nana-pack/tests/hive-city.test.mjs                     19 pass  71.1s
++PASS  packages/nana-pack/tests/objective-injection.test.mjs           69 pass  0.1s
++PASS  packages/nana-pack/tests/outside-reader.test.mjs                7 pass  0.1s
++PASS  packages/nana-pack/tests/pack-config-utf16.test.mjs             5 pass, 1 skip  1.2s
++PASS  packages/nana-pack/tests/pages-workflow.test.mjs                4 pass  0.0s
++PASS  packages/nana-pack/tests/objective-golden.test.mjs              1280 pass  34.3s
++PASS  packages/nana-pack/tests/pi-install.test.mjs                    7 pass  0.2s
++PASS  packages/nana-pack/tests/pipe-guard-pwsh-oracle.test.mjs        38 pass, 2 skip  0.0s
++PASS  packages/nana-pack/tests/pipe-guard.test.mjs                    230 pass  0.3s
++PASS  packages/nana-pack/tests/planner-prompt.test.mjs                11 pass  0.0s
++PASS  packages/nana-pack/tests/post-edit-default-timeout.test.mjs     2 pass  0.1s
++PASS  packages/nana-pack/tests/post-edit-file-queue.test.mjs          5 pass  2.4s
++PASS  packages/nana-pack/tests/path-spelling.test.mjs                 11 pass  31.1s
++PASS  packages/nana-pack/tests/post-edit-status.test.mjs              32 pass, 1 skip  1.8s
++PASS  packages/nana-pack/tests/mutation-runner.test.mjs               42 pass  58.5s
++PASS  packages/nana-pack/tests/process-tree.test.mjs                  5 pass, 1 skip  0.2s
++PASS  packages/nana-pack/tests/post-edit-values-named.test.mjs        6 pass  0.5s
++PASS  packages/nana-pack/tests/product-detail.test.mjs                4 pass  1.5s
++PASS  packages/nana-pack/tests/post-edit-hardening.test.mjs           23 pass, 2 skip  12.1s
++PASS  packages/nana-pack/tests/readme-check.test.mjs                  11 pass  0.3s
++PASS  packages/nana-pack/tests/real-path.test.mjs                     2 pass  0.0s
++PASS  packages/nana-pack/tests/product-overview.test.mjs              15 pass  5.0s
++PASS  packages/nana-pack/tests/rename-retry.test.mjs                  2 pass  0.1s
++PASS  packages/nana-pack/tests/requirement-rows.test.mjs              5 pass  0.6s
++PASS  packages/nana-pack/tests/release-status.test.mjs                7 pass  2.6s
++PASS  packages/nana-pack/tests/requirements-cap-kinds.test.mjs        9 pass  0.6s
++PASS  packages/nana-pack/tests/requirements-deliverables.test.mjs     21 pass  0.7s
++PASS  packages/nana-pack/tests/requirements-moved.test.mjs            10 pass  0.5s
++PASS  packages/nana-pack/tests/land.test.mjs                          66 pass  93.9s
++PASS  packages/nana-pack/tests/requirements-trace.test.mjs            61 pass  4.8s
++PASS  packages/nana-pack/tests/requirements-tree.test.mjs             98 pass  2.7s
++PASS  packages/nana-pack/tests/requirements-unclaimed.test.mjs        6 pass  2.4s
++PASS  packages/nana-pack/tests/review-launch.test.mjs                 7 pass, 2 skip  1.2s
++PASS  packages/nana-pack/tests/review-movement.test.mjs               2 pass  0.0s
++PASS  packages/nana-pack/tests/review-round.test.mjs                  33 pass  0.0s
++PASS  packages/nana-pack/tests/review-standard.test.mjs               7 pass  1.4s
++PASS  packages/nana-pack/tests/requirements-regroup.test.mjs          63 pass  28.8s
++PASS  packages/nana-pack/tests/review-timeline.test.mjs               12 pass  7.9s
++PASS  packages/nana-pack/tests/roster-notice.test.mjs                 16 pass  0.3s
++PASS  packages/nana-pack/tests/rulings.test.mjs                       21 pass  0.1s
++PASS  packages/nana-pack/tests/requirements-lift.test.mjs             65 pass  41.2s
++PASS  packages/nana-pack/tests/runtime-land.test.mjs                  11 pass  17.6s
++PASS  packages/nana-pack/tests/skill-claims.test.mjs                  30 pass  0.1s
++PASS  packages/nana-pack/tests/product-report.test.mjs                97 pass  64.0s
++PASS  packages/nana-pack/tests/runtime-map.test.mjs                   15 pass  22.2s
++PASS  packages/nana-pack/tests/template-release.test.mjs              5 pass  3.8s
++PASS  packages/nana-pack/tests/suite-records.test.mjs                 9 pass  13.7s
++PASS  packages/nana-pack/tests/template-acceptance.test.mjs           12 pass  13.4s
++PASS  packages/nana-pack/tests/review-test-waits.test.mjs             5 pass  53.1s
++PASS  packages/nana-pack/tests/test-runner-parallel.test.mjs          11 pass  32.8s
++PASS  packages/nana-pack/tests/test-runner.test.mjs                   52 pass  30.2s
++PASS  packages/nana-pack/tests/visual-reader.test.mjs                 5 pass  0.1s
++PASS  packages/nana-pack/tests/ts-syntax-check.test.mjs               6 pass  1.8s
++PASS  packages/nana-pack/tests/watchdog-cpu.test.mjs                  4 pass, 1 skip  15.8s
++PASS  packages/nana-pack/tests/win-command.test.mjs                   47 pass, 1 skip  0.0s
++PASS  packages/nana-pack/tests/win32-launch.test.mjs                  5 pass, 8 skip  0.2s
++PASS  packages/nana-pack/tests/windows-skip-lines.test.mjs            8 pass  0.0s
++PASS  packages/nana-pack/tests/watchdog-exit.test.mjs                 6 pass  16.6s
++PASS  packages/nana-pack/tests/worker-claude.test.mjs                 21 pass, 2 skip  30.6s
++PASS  packages/nana-pack/tests/templates-render.test.mjs              173 pass  86.8s
++PASS  packages/nana-pack/tests/writing-check.test.mjs                 47 pass  0.5s
++PASS  packages/nana-pack/tests/writing-trial-extractor.test.mjs       15 pass  0.1s
++PASS  packages/nana-pack/tests/worker-lane.test.mjs                   67 pass  31.1s
++PASS  packages/nana-setup/tests/agent-dir-consumers.test.mjs          13 pass  0.8s
++PASS  packages/nana-pack/tests/writing-injection.test.mjs             30 pass  1.5s
++PASS  packages/nana-setup/tests/claude-config-dir.test.mjs            7 pass  2.3s
++PASS  packages/nana-setup/tests/checkout-converge.test.mjs            6 pass  3.3s
++PASS  packages/nana-setup/tests/copy-record.test.mjs                  8 pass  2.1s
++PASS  packages/nana-setup/tests/checkout-spelling.test.mjs            6 pass  5.7s
++PASS  packages/nana-setup/tests/doctor-fix-line.test.mjs              15 pass  4.2s
++PASS  packages/nana-setup/tests/doctor-knowledge.test.mjs             5 pass  0.8s
++PASS  packages/nana-setup/tests/desk-service.test.mjs                 46 pass  8.9s
++PASS  packages/nana-setup/tests/doctor-memory-links.test.mjs          12 pass  1.9s
++PASS  packages/nana-setup/tests/doctor-package-source.test.mjs        10 pass  1.9s
++PASS  packages/nana-setup/tests/doctor-pi-dependencies.test.mjs       3 pass  1.9s
++PASS  packages/nana-setup/tests/doctor-quiet.test.mjs                 7 pass  1.4s
++PASS  packages/nana-setup/tests/doctor-release.test.mjs               2 pass  1.0s
++PASS  packages/nana-setup/tests/doctor-trust.test.mjs                 1 pass  0.4s
++PASS  packages/nana-setup/tests/entry-guidance.test.mjs               17 pass  0.3s
++PASS  packages/nana-setup/tests/fresh-machine.test.mjs                9 pass  0.1s
++PASS  packages/nana-setup/tests/frontier-hook.test.mjs                1 pass  1.7s
++PASS  packages/nana-setup/tests/fsops.test.mjs                        17 pass  0.0s
++PASS  packages/nana-setup/tests/hook-producers.test.mjs               13 pass  0.1s
++PASS  packages/nana-setup/tests/doctor-runtime.test.mjs               21 pass  3.5s
++SKIP  packages/nana-setup/tests/hooks-win32-exec.test.mjs             runs only on the Windows leg (process.platform !== "win32")
++PASS  packages/nana-setup/tests/doctor-detail.test.mjs                72 pass  14.3s
++PASS  packages/nana-setup/tests/install-overlap.test.mjs              4 pass  0.2s
++PASS  packages/nana-setup/tests/hooks-closed-output.test.mjs          7 pass  1.1s
++PASS  packages/nana-setup/tests/install-check.test.mjs                142 pass  1.8s
++PASS  packages/nana-setup/tests/objective-path-shapes.test.mjs        5 pass, 1 skip  5.5s
++PASS  packages/nana-setup/tests/paths.test.mjs                        5 pass  0.0s
++PASS  packages/nana-setup/tests/pi-install-pin.test.mjs               10 pass  0.1s
++PASS  packages/nana-setup/tests/install.test.mjs                      110 pass  9.7s
++PASS  packages/nana-setup/tests/linked-claude-folder.test.mjs         10 pass  10.5s
++PASS  packages/nana-setup/tests/project-dismiss.test.mjs              14 pass  0.5s
++PASS  packages/nana-setup/tests/project-key.test.mjs                  13 pass, 1 skip  0.0s
++PASS  packages/nana-setup/tests/pi-registration.test.mjs              72 pass, 3 skip  4.8s
++PASS  packages/nana-setup/tests/project-odd-seeds.test.mjs            8 pass  3.8s
++PASS  packages/nana-setup/tests/project-working-region.test.mjs       28 pass  0.2s
++PASS  packages/nana-setup/tests/project-stale.test.mjs                11 pass  4.6s
++PASS  packages/nana-setup/tests/readme-rehearsal.test.mjs             8 pass  0.1s
++PASS  packages/nana-setup/tests/realpath-fallback.test.mjs            3 pass  3.8s
++PASS  packages/nana-setup/tests/relative-agent-dir.test.mjs           31 pass  2.0s
++PASS  packages/nana-setup/tests/restore.test.mjs                      15 pass  1.9s
++PASS  packages/nana-setup/tests/retired-artifacts.test.mjs            47 pass  3.8s
++PASS  packages/nana-setup/tests/roster-notice-hook.test.mjs           4 pass  0.6s
++PASS  packages/nana-setup/tests/rulings-install.test.mjs              12 pass  3.8s
++PASS  packages/nana-setup/tests/seat-rule.test.mjs                    17 pass  0.0s
++PASS  packages/nana-setup/tests/settings-lock.test.mjs                6 pass, 2 skip  3.8s
++PASS  packages/nana-setup/tests/settings-merge.test.mjs               221 pass  5.4s
++PASS  packages/nana-setup/tests/shared-link-state.test.mjs            7 pass  0.0s
++PASS  packages/nana-setup/tests/shared-memory-budget.test.mjs         7 pass  0.4s
++PASS  packages/nana-setup/tests/shared-memory-hook.test.mjs           43 pass  0.7s
++PASS  packages/nana-setup/tests/shared-memory-input.test.m

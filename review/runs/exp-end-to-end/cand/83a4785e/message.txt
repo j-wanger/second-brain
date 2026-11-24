@@ -1,0 +1,19 @@
+83a4785ebf682aafc0037a2210e5fe570035eb21
+Mon Oct 19 07:52:18 2026 -0400
+win-gate-tmp: tests for /tmp, spelling pairs, and pi's path forms (red)
+
+Four checks in lane-write-guard.test.mjs, tagged R-1430 to R-1433: /tmp as a
+temp root only off Windows, another spelling of the OS temp folder or the
+lane folder (case, native-vs-as-given, a dir link/junction, and a
+differently-cased root/cwd pair for the relative case), and `~`, `@`,
+file:// targets judged at the path pi actually writes to. Each spelling
+check runs a non-vacuity control first — a sibling under the suite's HOME —
+and SKIPs rather than counting a vacuous PASS.
+
+On macOS: R-1430 PASS; R-1431, R-1432 and R-1433 FAIL (today's bugs); one
+pair-level SKIP (R-1432's OS-spelling pair, equal strings — the lane root
+was already canonical). No control SKIP. The nine existing checks are
+untouched and stay green. No fix yet; commit 2 carries it.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+

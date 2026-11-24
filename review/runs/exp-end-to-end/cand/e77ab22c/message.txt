@@ -1,0 +1,39 @@
+e77ab22c7bd1f468ececa06d1d7341b5992ad52e
+Sun Oct 18 00:01:05 2026 -0400
+win-install-shape: assert the declared win32 install shape in the five install test files
+
+install.test.mjs, skills-and-standards.test.mjs, retired-artifacts.test.mjs,
+state-manifest.test.mjs and uninstall.test.mjs branch their POSIX-shaped assertions on
+process.platform: win32 gets no ~/.claude/hooks files (exec-form settings entries, checked
+through entryInvokes), byte-equal copies for the rules and the requirements mirror, SKIPPED
+for the spec/py-* skills and the four PATH links, and uninstall's POSIX round-trips SKIP with
+the owner's 2026-10-17 "unsupported for now" reason while the forced-win32 refusal check keeps
+running on every platform.
+
+Also: normalise path separators against the product's forward-slash-joined knowledge hook
+path (install.test.mjs); strip \r in parseFrontmatterIndependently for a CRLF seed checkout;
+build the CLI path with fileURLToPath, not a raw .pathname (state-manifest.test.mjs); skip the
+NTFS-illegal control-character fixture name on win32; replace unlinkSync with a recursive
+rmSync for the win32 skill-mirror directory (skills-and-standards.test.mjs); expect the win32
+exec-form knowledge hook entry (retired-artifacts.test.mjs).
+
+Found and fixed a real test bug along the way: skills-and-standards.test.mjs section 7c forced
+POSIX-vs-win32 behaviour by env override, but on a REAL win32 run its single iteration was
+mislabelled "posix" and asserted a symlink that never exists there.
+
+Found, left failing, and reporting rather than silently asserting around: on a real win32
+install, an owner's own plain directory occupying .claude/skills/requirements (same name, no
+symlink) is NOT refused the way POSIX refuses it — stepSkills' mirror backs up and overwrites
+the owner's SKILL.md there. skills-and-standards.test.mjs section 4 ("occupied skill dir") is
+left asserting the POSIX refusal, so it will fail on the Windows CI leg; this is a real
+install-shape gap, not a test issue, and belongs in a new install-class lane.
+
+packages/nana-setup/tests/install.test.mjs
+packages/nana-setup/tests/skills-and-standards.test.mjs
+packages/nana-setup/tests/retired-artifacts.test.mjs
+packages/nana-setup/tests/state-manifest.test.mjs
+packages/nana-setup/tests/uninstall.test.mjs
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_017csAddct6odxmmjefavpCV
+

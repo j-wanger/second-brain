@@ -1,0 +1,201 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index d6f21c96..479dba74 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -339,7 +339,7 @@ Artifact: A-089 · context load log · user-home store: <pi agent dir>/nana-cont
+ | R-3753 | The leak CLI shall exit 1 on hits or unread over-cap skips, 0 on clean ranges and 2 on unknown refs. | implemented | `packages/nana-pack/tests/leak-scan.test.mjs::M6: CLI blocks hits and unread skips and rejects unknown refs` |
+ | R-3754 | WHEN a lane builder commits its home path or its scan fails, pi-worker shall keep leak hits or an unavailable reason and print diagnostics after build-end without changing outcome or exit. | implemented | `packages/nana-pack/tests/leak-scan.test.mjs::M7: lane end warns after build line without changing outcome or exit` |
+ | R-3755 | The build report shall print identical lines with or without the optional leaks field. | implemented | `packages/nana-pack/tests/leak-scan.test.mjs::M8: build report lines ignore optional leak metadata` |
+-| R-3756 | The leak scanner's sealed per-file byte cap shall be 1048576 bytes. | implemented | `packages/nana-pack/tests/leak-scan.test.mjs::seal: leak file cap is 1048576 bytes` |
++| R-3756 | The leak scanner's sealed per-file byte cap shall be 4194304 bytes. | implemented | `packages/nana-pack/tests/leak-scan.test.mjs::seal: leak file cap is 4194304 bytes` |
+ | R-3747 | WHEN a function's return or raise changes, the planner prompt shall require one must-meet line per caller found at plan time by freshly searching the repo for the function's name and by running the project's map impact command, stating its observable contract, never "still works" alone, with an example naming a traceback and a NaN. | implemented | `packages/nana-pack/tests/builder-context.test.mjs::R-3747: planner requires fresh-search and map-impact caller contracts with traceback and NaN examples` |
+ | R-3733 | The builder preamble shall end with the frozen bc13 lessons section, delivered to both pi and Claude Code lane builders. | implemented | `packages/nana-pack/tests/builder-context.test.mjs::R-3733: frozen lessons end the preamble and reach both builder runtimes` |
+ | R-3734 | The builder private-helper rule shall direct dropping the leading underscore, updating existing callers, importing the public name and never importing a private name from another module, while requiring the brief to name a shared-module move. | implemented | `packages/nana-pack/tests/builder-context.test.mjs::R-3734: private helpers become public without unnamed shared moves` |
+diff --git a/docs/reviews/leak-guard-2026-11-06/build-report.md b/docs/reviews/leak-guard-2026-11-06/build-report.md
+index 128bc743..7858f240 100644
+--- a/docs/reviews/leak-guard-2026-11-06/build-report.md
++++ b/docs/reviews/leak-guard-2026-11-06/build-report.md
+@@ -48,6 +48,8 @@ Every mutation restored the original source in a finally block. No assertion was
+ - Initial `node packages/nana-pack/tests/leak-scan.test.mjs`: 1 against wrong code; `wrong-code.txt`.
+ - Corrected `node packages/nana-pack/tests/leak-scan.test.mjs`: 0; nine checks; `green.txt`.
+ - Temporary mutation driver: 0; nine of nine mutants rejected; `mutations.txt`.
++- Initial committed-tip gate: 1; it correctly skipped the 1,229,982-byte requirements ledger under the initial 1 MiB cap.
++- Cap revision: R-3756 changed first to 4194304 bytes; its updated seal failed against the old config (exit 1, `cap-retune-red.txt`). Only then was the config changed. The larger cap admits the real ledger while retaining the same over-cap refusal contract.
+ - Initial touched runner: 1; stale copied-worker fixtures and last-line assertion; `touched-initial.txt`.
+ - Intermediate touched runner: 1 only because the generated map needed refreshing after fixture edits.
+ - `node scripts/code-map.mjs --write`: 0; `map.txt`.
+diff --git a/docs/reviews/leak-guard-2026-11-06/cap-retune-red.txt b/docs/reviews/leak-guard-2026-11-06/cap-retune-red.txt
+new file mode 100644
+index 00000000..3ecbfd55
+--- /dev/null
++++ b/docs/reviews/leak-guard-2026-11-06/cap-retune-red.txt
+@@ -0,0 +1,9 @@
++PASS M1: exact preamble sentence and chained seat bullet
++PASS M2: identity range has no outside allowlist bleed
++PASS M3: tip blobs range deletions and new rename paths
++PASS M4: literal home and temp forms honor suffix boundaries
++PASS M6: CLI blocks hits and unread skips and rejects unknown refs
++PASS M7: lane end warns after build line without changing outcome or exit
++PASS M5: CLI worker and record never echo matched text
++PASS M8: build report lines ignore optional leak metadata
++FAIL seal: leak file cap is 4194304 bytes ERR_ASSERTION
+diff --git a/docs/reviews/leak-guard-2026-11-06/green.txt b/docs/reviews/leak-guard-2026-11-06/green.txt
+index 56514a5d..7464c990 100644
+--- a/docs/reviews/leak-guard-2026-11-06/green.txt
++++ b/docs/reviews/leak-guard-2026-11-06/green.txt
+@@ -6,4 +6,4 @@ PASS M6: CLI blocks hits and unread skips and rejects unknown refs
+ PASS M7: lane end warns after build line without changing outcome or exit
+ PASS M5: CLI worker and record never echo matched text
+ PASS M8: build report lines ignore optional leak metadata
+-PASS seal: leak file cap is 1048576 bytes
++PASS seal: leak file cap is 4194304 bytes
+diff --git a/docs/reviews/leak-guard-2026-11-06/mutations.txt b/docs/reviews/leak-guard-2026-11-06/mutations.txt
+index 7a3d067e..c4ae58ee 100644
+--- a/docs/reviews/leak-guard-2026-11-06/mutations.txt
++++ b/docs/reviews/leak-guard-2026-11-06/mutations.txt
+@@ -7,7 +7,7 @@ PASS M6: CLI blocks hits and unread skips and rejects unknown refs
+ PASS M7: lane end warns after build line without changing outcome or exit
+ PASS M5: CLI worker and record never echo matched text
+ PASS M8: build report lines ignore optional leak metadata
+-PASS seal: leak file cap is 1048576 bytes
++PASS seal: leak file cap is 4194304 bytes
+ M2: code mutant exit=1; named test red=true
+ PASS M1: exact preamble sentence and chained seat bullet
+ FAIL M2: identity range has no outside allowlist bleed ERR_ASSERTION
+@@ -17,7 +17,7 @@ FAIL M6: CLI blocks hits and unread skips and rejects unknown refs ERR_ASSERTION
+ FAIL M7: lane end warns after build line without changing outcome or exit ERR_ASSERTION
+ PASS M5: CLI worker and record never echo matched text
+ PASS M8: build report lines ignore optional leak metadata
+-PASS seal: leak file cap is 1048576 bytes
++PASS seal: leak file cap is 4194304 bytes
+ M3: code mutant exit=1; named test red=true
+ PASS M1: exact preamble sentence and chained seat bullet
+ PASS M2: identity range has no outside allowlist bleed
+@@ -27,7 +27,7 @@ PASS M6: CLI blocks hits and unread skips and rejects unknown refs
+ PASS M7: lane end warns after build line without changing outcome or exit
+ PASS M5: CLI worker and record never echo matched text
+ PASS M8: build report lines ignore optional leak metadata
+-PASS seal: leak file cap is 1048576 bytes
++PASS seal: leak file cap is 4194304 bytes
+ M4: code mutant exit=1; named test red=true
+ PASS M1: exact preamble sentence and chained seat bullet
+ PASS M2: identity range has no outside allowlist bleed
+@@ -37,7 +37,7 @@ PASS M6: CLI blocks hits and unread skips and rejects unknown refs
+ PASS M7: lane end warns after build line without changing outcome or exit
+ FAIL M5: CLI worker and record never echo matched text ERR_ASSERTION
+ PASS M8: build report lines ignore optional leak metadata
+-PASS seal: leak file cap is 1048576 bytes
++PASS seal: leak file cap is 4194304 bytes
+ M5: code mutant exit=1; named test red=true
+ PASS M1: exact preamble sentence and chained seat bullet
+ FAIL M2: identity range has no outside allowlist bleed ERR_ASSERTION
+@@ -47,7 +47,7 @@ PASS M6: CLI blocks hits and unread skips and rejects unknown refs
+ PASS M7: lane end warns after build line without changing outcome or exit
+ FAIL M5: CLI worker and record never echo matched text ERR_ASSERTION
+ PASS M8: build report lines ignore optional leak metadata
+-PASS seal: leak file cap is 1048576 bytes
++PASS seal: leak file cap is 4194304 bytes
+ M6: code mutant exit=1; named test red=true
+ PASS M1: exact preamble sentence and chained seat bullet
+ PASS M2: identity range has no outside allowlist bleed
+@@ -57,7 +57,7 @@ FAIL M6: CLI blocks hits and unread skips and rejects unknown refs ERR_ASSERTION
+ PASS M7: lane end warns after build line without changing outcome or exit
+ FAIL M5: CLI worker and record never echo matched text ERR_ASSERTION
+ PASS M8: build report lines ignore optional leak metadata
+-PASS seal: leak file cap is 1048576 bytes
++PASS seal: leak file cap is 4194304 bytes
+ M7: code mutant exit=1; named test red=true
+ PASS M1: exact preamble sentence and chained seat bullet
+ PASS M2: identity range has no outside allowlist bleed
+@@ -67,7 +67,7 @@ PASS M6: CLI blocks hits and unread skips and rejects unknown refs
+ FAIL M7: lane end warns after build line without changing outcome or exit TypeError
+ PASS M5: CLI worker and record never echo matched text
+ PASS M8: build report lines ignore optional leak metadata
+-PASS seal: leak file cap is 1048576 bytes
++PASS seal: leak file cap is 4194304 bytes
+ M8: code mutant exit=1; named test red=true
+ PASS M1: exact preamble sentence and chained seat bullet
+ PASS M2: identity range has no outside allowlist bleed
+@@ -77,7 +77,7 @@ PASS M6: CLI blocks hits and unread skips and rejects unknown refs
+ PASS M7: lane end warns after build line without changing outcome or exit
+ PASS M5: CLI worker and record never echo matched text
+ FAIL M8: build report lines ignore optional leak metadata ERR_ASSERTION
+-PASS seal: leak file cap is 1048576 bytes
++PASS seal: leak file cap is 4194304 bytes
+ seal: code mutant exit=1; named test red=true
+ PASS M1: exact preamble sentence and chained seat bullet
+ FAIL M2: identity range has no outside allowlist bleed ERR_ASSERTION
+@@ -87,4 +87,4 @@ FAIL M6: CLI blocks hits and unread skips and rejects unknown refs ERR_ASSERTION
+ FAIL M7: lane end warns after build line without changing outcome or exit ERR_ASSERTION
+ PASS M5: CLI worker and record never echo matched text
+ PASS M8: build report lines ignore optional leak metadata
+-FAIL seal: leak file cap is 1048576 bytes ERR_ASSERTION
++FAIL seal: leak file cap is 4194304 bytes ERR_ASSERTION
+diff --git a/docs/reviews/leak-guard-2026-11-06/touched-tests.txt b/docs/reviews/leak-guard-2026-11-06/touched-tests.txt
+index bff19341..fe734002 100644
+--- a/docs/reviews/leak-guard-2026-11-06/touched-tests.txt
++++ b/docs/reviews/leak-guard-2026-11-06/touched-tests.txt
+@@ -1,19 +1,19 @@
+-PASS  packages/nana-pack/tests/build-records.test.mjs       7 pass  12.1s
++PASS  packages/nana-pack/tests/build-records.test.mjs       7 pass  12.2s
+ PASS  packages/nana-pack/tests/build-report.test.mjs        5 pass  2.2s
+ PASS  packages/nana-pack/tests/builder-context.test.mjs     7 pass  3.9s
+ PASS  packages/nana-pack/tests/code-map.test.mjs            48 pass  3.2s
+-PASS  packages/nana-pack/tests/context-anatomy.test.mjs     23 pass  51.5s
+-PASS  packages/nana-pack/tests/credential-strip.test.mjs    6 pass  22.5s
++PASS  packages/nana-pack/tests/context-anatomy.test.mjs     23 pass  50.9s
++PASS  packages/nana-pack/tests/credential-strip.test.mjs    6 pass  22.6s
+ PASS  packages/nana-pack/tests/identity-scan.test.mjs       8 pass  15.2s
+ PASS  packages/nana-pack/tests/lane-watcher.test.mjs        2 pass  0.0s
+-PASS  packages/nana-pack/tests/leak-scan.test.mjs           9 pass  5.5s
++PASS  packages/nana-pack/tests/leak-scan.test.mjs           9 pass  5.6s
+ PASS  packages/nana-pack/tests/main-ci.test.mjs             1 pass  0.1s
+ PASS  packages/nana-pack/tests/product-report.test.mjs      97 pass  58.0s
+ PASS  packages/nana-pack/tests/readme-check.test.mjs        11 pass  0.3s
+-PASS  packages/nana-pack/tests/requirements-trace.test.mjs  61 pass  4.8s
++PASS  packages/nana-pack/tests/requirements-trace.test.mjs  61 pass  4.3s
+ PASS  packages/nana-pack/tests/requirements-tree.test.mjs   98 pass  2.5s
+-PASS  packages/nana-pack/tests/worker-claude.test.mjs       24 pass, 3 skip  31.5s
+-PASS  packages/nana-pack/tests/worker-lane.test.mjs         68 pass  30.0s
++PASS  packages/nana-pack/tests/worker-claude.test.mjs       24 pass, 3 skip  31.3s
++PASS  packages/nana-pack/tests/worker-lane.test.mjs         68 pass  30.1s
+ PASS  packages/nana-setup/tests/seat-rule.test.mjs          21 pass  0.0s
+ 
+-17 files: 17 PASS, 0 FAIL, 0 SKIP, 0 WARN · checks: 496 pass, 0 fail, 3 skip · 243.8s
++17 files: 17 PASS, 0 FAIL, 0 SKIP, 0 WARN · checks: 496 pass, 0 fail, 3 skip · 242.9s
+diff --git a/packages/nana-pack/README.md b/packages/nana-pack/README.md
+index e16845e8..68abada7 100644
+--- a/packages/nana-pack/README.md
++++ b/packages/nana-pack/README.md
+@@ -803,7 +803,7 @@ Read the clone's builds from any checkout with `node "$HOME/nana-pi/packages/nan
+ 
+ Before a lane push, chain `node "$HOME/nana-pi/packages/nana-pack/bin/leak-scan.mjs" --base main --tip HEAD` with `&&` to the push, from the lane checkout. Fix a flagged commit before pushing. The CLI needs Node and git, not pi. It uses nana-pi's checkout-relative `identity-scan.config.json`, even for lanes in other projects. The library in `lib/leak-scan.mjs` counts words through the identity scanner's public counting API, never its tree/allowlist scan.
+ 
+-The scan reads changed tip blobs and repository-relative names, not dirty worktree files. Deleted files are excluded and renames use the new path. Identity hits carry only the word index and count; literal home and real temp-root hits carry only a kind and count. Windows recognizes native, slash and msys forms case-insensitively; a machine-path match needs a separator, quote, whitespace or end boundary. The sealed cap in `lib/leak-scan-config.mjs` is 1048576 bytes per file, checked before requesting blob content. Each hit and skip prints a line, followed by a summary. Exit 0 means clean, 1 means hits or unread skips, and 2 means usage or scan unavailable. A skip blocks: the seat can inspect that file and push by hand.
++The scan reads changed tip blobs and repository-relative names, not dirty worktree files. Deleted files are excluded and renames use the new path. Identity hits carry only the word index and count; literal home and real temp-root hits carry only a kind and count. Windows recognizes native, slash and msys forms case-insensitively; a machine-path match needs a separator, quote, whitespace or end boundary. The sealed cap in `lib/leak-scan-config.mjs` is 4194304 bytes per file, checked before requesting blob content. Each hit and skip prints a line, followed by a summary. Exit 0 means clean, 1 means hits or unread skips, and 2 means usage or scan unavailable. A skip blocks: the seat can inspect that file and push by hand.
+ 
+ At normal lane build end, pi-worker scans `buildStart.tip..HEAD` before appending the record. Its optional `leaks` field holds `{hits, skipped}` or `{unavailable}`. The same diagnostic lines follow the build-end line on stderr with `pi-worker: ` prefixes, without changing outcome or exit. Plain and role workers do not scan; hard-stop watcher records have no scan. Build-report and product-report keep their existing output when reading records with or without this field.
+ 
+diff --git a/packages/nana-pack/lib/leak-scan-config.mjs b/packages/nana-pack/lib/leak-scan-config.mjs
+index 910f67e0..bd0e4e0f 100644
+--- a/packages/nana-pack/lib/leak-scan-config.mjs
++++ b/packages/nana-pack/lib/leak-scan-config.mjs
+@@ -6,5 +6,5 @@
+  * @effects none
+  * @errors none
+  */
+-// chosen (2026-11-06, R-3756): bound log and snapshot reads while admitting ordinary source files.
+-export const LEAK_FILE_MAX_BYTES = 1048576;
++// chosen (2026-11-06, R-3756): bound log and snapshot reads while admitting the 1.23 MB requirements ledger.
++export const LEAK_FILE_MAX_BYTES = 4194304;
+diff --git a/packages/nana-pack/tests/leak-scan.test.mjs b/packages/nana-pack/tests/leak-scan.test.mjs
+index fe93ef30..f14b01dd 100644
+--- a/packages/nana-pack/tests/leak-scan.test.mjs
++++ b/packages/nana-pack/tests/leak-scan.test.mjs
+@@ -149,5 +149,5 @@ await check('M8: build report lines ignore optional leak metadata',()=>{
+   assert.equal(render({}),render(withLeaks));
+ });
+ // req: R-3756
+-await check('seal: leak file cap is 1048576 bytes',async()=>assert.equal((await import('../lib/leak-scan-config.mjs')).LEAK_FILE_MAX_BYTES,1048576));
++await check('seal: leak file cap is 4194304 bytes',async()=>assert.equal((await import('../lib/leak-scan-config.mjs')).LEAK_FILE_MAX_BYTES,4194304));
+ fs.rmSync(temp,{recursive:true,force:true});process.exitCode=failures?1:0;

@@ -1,0 +1,21 @@
+c99e32984875c808c8dd860de06d451741349cc3
+Mon Oct 19 08:10:03 2026 -0400
+watchdog-exit: WE1-WE6 checks (rows implemented) and the exit-on-process-end fix
+
+pi-watchdog.mjs's runOnce now races each poll against the child's own 'exit'/'error'
+event through a per-attempt `ended` promise, registered before the poll loop starts,
+instead of only a timer; the after-loop success wait becomes `await ended` instead of
+a 'close' listener attached only on a wake, which could register after 'close' had
+already fired for a signal-killed child and leave the await unsettled forever
+(pi-review's exit 13, a stale review checkout and reservation, and pi-worker leaving
+its lane lock behind).
+
+Add packages/nana-pack/tests/watchdog-exit.test.mjs (WE1-WE6, req R-1390 to R-1395)
+and flip those rows to implemented with their test as evidence. review-ledger,
+immutable-review and worker-lane pass with the same counts as at the branch point
+(155/155, 17/17, 52/52); review-ledger drops from ~119s to ~91s on this machine with
+the fix. One sentence added to the watchdog paragraph in packages/nana-pack/README.md.
+docs/code-map.md regenerated for the new test module.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+

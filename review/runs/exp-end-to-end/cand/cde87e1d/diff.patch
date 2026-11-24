@@ -1,0 +1,327 @@
+diff --git a/docs/reviews/ci-pi-pin-2026-10-13/CHANGE.md b/docs/reviews/ci-pi-pin-2026-10-13/CHANGE.md
+index da02f2d8..d91c59f4 100644
+--- a/docs/reviews/ci-pi-pin-2026-10-13/CHANGE.md
++++ b/docs/reviews/ci-pi-pin-2026-10-13/CHANGE.md
+@@ -56,8 +56,8 @@ feat/install-check reserves R-1070–R-1089 and uses up to R-1084; no branch use
+ | ID | Change | Text (draft) |
+ |---|---|---|
+ | R-1090 | added (FEAT-019) | Every root CI workflow step that installs pi shall pass npm's `--before` flag set to the declared pi resolution cutoff `PI_BEFORE`. |
+-| R-1091 | added (FEAT-019) | The root CI workflow shall declare the pi resolution cutoff exactly once, as a double-quoted `PI_BEFORE` value that is a valid UTC instant in the form `YYYY-MM-DDTHH:MM:SSZ`, in its workflow-level `env:` beside `PI_VERSION`. |
+-| R-1092 | added (FEAT-019) | The repository shall not set npm's `before` configuration through an `npm_config_before` environment variable in its CI workflow, in any letter case, or through a `before` line in a repository `.npmrc`. |
++| R-1091 | added (FEAT-019) | The root CI workflow shall declare the pi resolution cutoff exactly once, as the double-quoted `PI_BEFORE` value `2026-10-04T06:57:57Z` (a valid UTC instant in the form `YYYY-MM-DDTHH:MM:SSZ`), in its workflow-level `env:` beside `PI_VERSION`. |
++| R-1092 | added (FEAT-019) | The repository shall not set npm's `before` configuration through an `npm_config_before` environment variable in its CI workflow, in any letter case, or through a `before` line in the repository-root `.npmrc`. |
+ 
+ R-597, R-686, R-996, R-1031 and R-1032 keep their text and tests. R-950 and R-951 (fresh-machine checklist)
+ are unchanged; see §6 item 1. The requirements-tree leaf total moves from 1,070 to 1,073.
+@@ -146,7 +146,7 @@ setup-uv and action-major pins; an upstream issue; pre-existing Ubuntu and Windo
+   `new Date(v).toISOString() === v.replace("Z", ".000Z")`, which rejects rollover dates.
+ - `// req: R-1091` "the pi resolution cutoff is sealed at the seat's install moment": the only copy of the
+   literal, `PI_BEFORE: "2026-10-04T06:57:57Z"`.
+-- `// req: R-1092` "npm's before is never set through the environment or a repository .npmrc": no
++- `// req: R-1092` "npm's before is never set through the environment or a repository-root .npmrc": no
+   non-comment line of `ci.yml` matches `/npm_config_before/i`, and no `.npmrc` at the repository root holds a
+   `before` line.
+ 
+@@ -160,7 +160,7 @@ ${{ env.PI_BEFORE }}` in the suite `env:` → R-1092; retuned to `2026-10-05T00:
+ check, naming R-1091.
+ 
+ **Seat, before the build review.** Install the built line, expanded with its env values, into a scratch
+-prefix and read `npm ls --prefix <p> -g @earendil-works/pi-codemode` (expect 1.0.2); import pi's main entry
++prefix and read `npm ls --prefix <p> -g --all`: all eight `@earendil-works` packages at 1.0.2 (sol plan r1 SHOULD 2); import pi's main entry
+ from that prefix (expect no SyntaxError); `test:locked`, `map:check`, `readme:check` green; `req:tree` run.
+ 
+ **CI on the draft PR, red first.** The baseline is the three post-drift runs in §1.
+@@ -184,7 +184,7 @@ since 2026-10-05 (INFERRED); the seat's locked suite on that same tree is the co
+    that install the desk will not start and the bench's in-process load fails (INFERRED from CI and the
+    import chain; not run locally). This conflicts with the rule that every README claim is true; this Mac
+    is unaffected. Trade: fixing it here changes the command users type and grows an urgent lane; leaving
+-   it breaks a fresh macOS seat until the follow-up. Decision: a follow-up lane right after this one
++   it breaks a fresh macOS seat until the follow-up. Decision: a follow-up lane after the install-check lane (Jake's queue names install-check next; sol plan r1 MUST 2)
+    that appends the same cutoff to those three commands and extends R-951's check to read `PI_BEFORE` from
+    `ci.yml`, so README and CI cannot drift and install-check's line mirrors README step 2 exactly. It is not Jake's call: it
+    restores a README promise without changing what a user installs. `apps/bench/README.md:26` and the desk's fix
+@@ -209,3 +209,8 @@ since 2026-10-05 (INFERRED); the seat's locked suite on that same tree is the co
+ 6. **Research side effect.** Two probes appended 8 lines (handoff_missing, session_start, objective_pickup,
+    session_shutdown, twice each) to `~/.pi/agent/nana-journal.jsonl` at 2026-10-13T11:43:23–24Z; left in
+    place for Jake to keep or delete.
++
++## Plan review
++
++- 2026-10-13, sol plan r1 LAND-WITH-FIXES 92/100 (`sol-plan-r1.md`), the one round a small lane gets. Applied: R-1091 states the sealed value; the README follow-up runs after install-check, per Jake's queue; R-1092 names the repository-root `.npmrc`; the seat's scratch check asserts all eight package versions.
++- 2026-10-13, seat amendment before the build: ONE push instead of two. The red-first evidence is local — the seat's acceptance script fails 23 of 33 at launch (`acceptance-launch.txt`) and passes 33 of 33 on a prototype of §3's fix, including all 18 drift files against a scratch install of the pinned line — so a tests-only CI push would add a 25-minute cycle and no information.
+diff --git a/docs/reviews/ci-pi-pin-2026-10-13/acceptance-launch.txt b/docs/reviews/ci-pi-pin-2026-10-13/acceptance-launch.txt
+new file mode 100644
+index 00000000..9aa0ff1a
+--- /dev/null
++++ b/docs/reviews/ci-pi-pin-2026-10-13/acceptance-launch.txt
+@@ -0,0 +1,35 @@
++MISS (a) PI_BEFORE is declared exactly once in the file → 0 (want 1)
++MISS (a) the workflow env holds PI_BEFORE, double-quoted, sealed value → false (want true)
++ok   (a) at least two pi install lines
++MISS (a) every pi install line ends with the cutoff flag → false (want true)
++ok   (a) no npm_config_before anywhere in the workflow
++ok   (a) no before line in a repository-root .npmrc
++ok   (b) the suite install line was found
++ok   (b) the pinned install exits 0
++ok   (b) the pinned tree holds pi-coding-agent
++MISS (b) every @earendil-works package in the pinned tree is 1.0.2 (at least eight) → false (want true)
++MISS (b) pi's main entry imports from the pinned tree → 1 (want 0)
++MISS (b) apps/desk/test/app-listener.test.mjs passes against the pinned tree → 1 (want 0)
++MISS (b) apps/desk/test/buffer-caps.test.mjs passes against the pinned tree → 1 (want 0)
++MISS (b) apps/desk/test/changes-endpoint.test.mjs passes against the pinned tree → 1 (want 0)
++MISS (b) apps/desk/test/crash-paths.test.mjs passes against the pinned tree → 1 (want 0)
++MISS (b) apps/desk/test/host-rule.test.mjs passes against the pinned tree → 1 (want 0)
++MISS (b) apps/desk/test/origin-rule.test.mjs passes against the pinned tree → 1 (want 0)
++MISS (b) apps/desk/test/pi-087-entries.test.mjs passes against the pinned tree → 1 (want 0)
++MISS (b) apps/desk/test/pi-session-parity.test.mjs passes against the pinned tree → 1 (want 0)
++MISS (b) apps/desk/test/prompt-detach.test.mjs passes against the pinned tree → 1 (want 0)
++MISS (b) apps/desk/test/spawn-and-persist.test.mjs passes against the pinned tree → 1 (want 0)
++MISS (b) apps/desk/test/stage-key-persistence.test.mjs passes against the pinned tree → 13 (want 0)
++MISS (b) apps/desk/test/teardown-invariants.test.mjs passes against the pinned tree → 1 (want 0)
++MISS (b) apps/desk/test/usage-line.test.mjs passes against the pinned tree → 1 (want 0)
++MISS (b) packages/nana-pack/tests/agent-dir-parity.test.mjs passes against the pinned tree → 1 (want 0)
++MISS (b) packages/nana-pack/tests/config-project-gate-fallback.test.mjs passes against the pinned tree → 1 (want 0)
++MISS (b) packages/nana-pack/tests/config-trust.test.mjs passes against the pinned tree → 1 (want 0)
++MISS (b) packages/nana-pack/tests/objective-golden.test.mjs passes against the pinned tree → 1 (want 0)
++MISS (b) packages/nana-pack/tests/post-edit-file-queue.test.mjs passes against the pinned tree → 1 (want 0)
++ok   (c) the unpinned control install exits 0
++ok   (c) the unpinned control resolves pi-codemode past 1.0.x
++ok   (c) the unpinned control fails pi's import with the missing export
++ok   (c) a drift file fails against the unpinned control
++cases: 10/33
++ci-pi-pin acceptance: 23 mismatch(es)
+diff --git a/docs/reviews/ci-pi-pin-2026-10-13/acceptance.mjs b/docs/reviews/ci-pi-pin-2026-10-13/acceptance.mjs
+new file mode 100644
+index 00000000..da1b37e7
+--- /dev/null
++++ b/docs/reviews/ci-pi-pin-2026-10-13/acceptance.mjs
+@@ -0,0 +1,99 @@
++// Seat acceptance for lane ci-pi-pin (frozen; written before the build, 2026-10-13). Run from the worktree root:
++//   node docs/reviews/ci-pi-pin-2026-10-13/acceptance.mjs
++// (A) reads .github/workflows/ci.yml like a reviewer; (B) installs CI's own pi line, expanded with ci.yml's env
++// values, into a scratch prefix and checks the resolved tree, an import of pi's main entry, and the 18 test files
++// the pi-codemode 1.2.0 drift broke; (C) a control: the same line WITHOUT the cutoff must reproduce the break.
++// Network: two npm installs. Nothing is installed globally; every install uses --prefix under the OS temp folder.
++import { spawnSync } from "node:child_process";
++import * as fs from "node:fs";
++import * as os from "node:os";
++import * as path from "node:path";
++
++const root = process.cwd();
++let bad = 0, n = 0;
++const out = (title, got, want) => {
++	n++;
++	const ok = JSON.stringify(got) === JSON.stringify(want);
++	if (!ok) bad++;
++	console.log(`${ok ? "ok  " : "MISS"} ${title}${ok ? "" : ` → ${JSON.stringify(got).slice(0, 300)} (want ${JSON.stringify(want)})`}`);
++};
++const SEALED = "2026-10-04T06:57:57Z";
++const DRIFT_FILES = [
++	"apps/desk/test/app-listener.test.mjs", "apps/desk/test/buffer-caps.test.mjs", "apps/desk/test/changes-endpoint.test.mjs",
++	"apps/desk/test/crash-paths.test.mjs", "apps/desk/test/host-rule.test.mjs", "apps/desk/test/origin-rule.test.mjs",
++	"apps/desk/test/pi-087-entries.test.mjs", "apps/desk/test/pi-session-parity.test.mjs", "apps/desk/test/prompt-detach.test.mjs",
++	"apps/desk/test/spawn-and-persist.test.mjs", "apps/desk/test/stage-key-persistence.test.mjs", "apps/desk/test/teardown-invariants.test.mjs",
++	"apps/desk/test/usage-line.test.mjs", "packages/nana-pack/tests/agent-dir-parity.test.mjs",
++	"packages/nana-pack/tests/config-project-gate-fallback.test.mjs", "packages/nana-pack/tests/config-trust.test.mjs",
++	"packages/nana-pack/tests/objective-golden.test.mjs", "packages/nana-pack/tests/post-edit-file-queue.test.mjs",
++];
++
++// (A) the workflow text
++const ci = fs.readFileSync(path.join(root, ".github/workflows/ci.yml"), "utf8");
++const live = ci.split("\n").filter((l) => !/^\s*#/.test(l));
++const envBlock = /^env:\n((?:[ \t]+.*\n|\n)*?)(?=^\S)/m.exec(ci)?.[1] ?? "";
++const val = (k) => new RegExp(`^\\s+${k}:\\s*"?([^"\\n]+?)"?\\s*$`, "m").exec(envBlock)?.[1] ?? null;
++out("(a) PI_BEFORE is declared exactly once in the file", live.filter((l) => /^\s*PI_BEFORE:/.test(l)).length, 1);
++out("(a) the workflow env holds PI_BEFORE, double-quoted, sealed value", /^\s+PI_BEFORE: "2026-10-04T06:57:57Z"\s*$/m.test(envBlock), true);
++const installs = live.filter((l) => l.includes("@earendil-works/pi-coding-agent"));
++out("(a) at least two pi install lines", installs.length >= 2, true);
++out("(a) every pi install line ends with the cutoff flag", installs.every((l) => l.trimEnd().endsWith(' --before="${PI_BEFORE}"')), true);
++out("(a) no npm_config_before anywhere in the workflow", live.some((l) => /npm_config_before/i.test(l)), false);
++const npmrc = path.join(root, ".npmrc");
++out("(a) no before line in a repository-root .npmrc", fs.existsSync(npmrc) && /^\s*before\s*=/m.test(fs.readFileSync(npmrc, "utf8")), false);
++
++// (B) the suite job's own install line, expanded and pointed at a scratch prefix
++const PI_VERSION = val("PI_VERSION"), PI_BEFORE = val("PI_BEFORE");
++const suiteLine = installs.find((l) => /^\s*- run: npm i -g/.test(l)) ?? "";
++const expand = (line, before) => line.replace(/^\s*- run:\s*/, "").replace(/\$\{PI_VERSION\}/g, PI_VERSION ?? "").replace(/\$\{PI_BEFORE\}/g, before ?? "");
++const install = (cmd, prefix) => spawnSync("bash", ["-c", cmd.replace(/^npm i -g /, `npm i -g --prefix "${prefix}" `)], { encoding: "utf8", timeout: 10 * 60 * 1000 });
++const tree = (prefix) => {
++	const r = spawnSync("npm", ["ls", "--prefix", prefix, "-g", "--all", "--json"], { encoding: "utf8" });
++	const seen = new Map();
++	const walk = (deps) => { for (const [name, d] of Object.entries(deps ?? {})) { if (name.startsWith("@earendil-works/")) seen.set(name, d.version); walk(d.dependencies); } };
++	try { walk(JSON.parse(r.stdout).dependencies); } catch {}
++	return seen;
++};
++const importMain = (prefix) => spawnSync(process.execPath, ["-e", `import(${JSON.stringify(path.join(prefix, "lib/node_modules/@earendil-works/pi-coding-agent/dist/index.js"))}).then(()=>console.log("imported"),(e)=>{console.error(String(e));process.exit(1)})`], { encoding: "utf8" });
++const envFor = (prefix) => {
++	const e = { ...process.env };
++	for (const k of Object.keys(e)) if (/^(NANA_|PI_CODING_AGENT_DIR$|npm_config_)/i.test(k)) delete e[k];
++	return { ...e, PATH: `${path.join(prefix, "bin")}${path.delimiter}${e.PATH}`, npm_config_prefix: prefix };
++};
++const runFile = (rel, prefix) => {
++	const file = path.join(root, rel);
++	const cwd = rel.startsWith("apps/desk") ? path.join(root, "apps/desk") : path.join(root, "packages/nana-pack");
++	return spawnSync(process.execPath, ["--experimental-strip-types", file], { cwd, env: envFor(prefix), encoding: "utf8", timeout: 5 * 60 * 1000 });
++};
++
++const pinned = fs.mkdtempSync(path.join(os.tmpdir(), "seat-pin-"));
++const control = fs.mkdtempSync(path.join(os.tmpdir(), "seat-nopin-"));
++try {
++	out("(b) the suite install line was found", suiteLine.length > 0, true);
++	const pi = install(expand(suiteLine, PI_BEFORE), pinned);
++	out("(b) the pinned install exits 0", pi.status, 0);
++	const t = tree(pinned);
++	out("(b) the pinned tree holds pi-coding-agent", t.get("@earendil-works/pi-coding-agent"), "1.0.2");
++	out("(b) every @earendil-works package in the pinned tree is 1.0.2 (at least eight)", t.size >= 8 && [...t.values()].every((v) => v === "1.0.2"), true);
++	out("(b) pi's main entry imports from the pinned tree", importMain(pinned).status, 0);
++	for (const rel of DRIFT_FILES) {
++		const r = runFile(rel, pinned);
++		out(`(b) ${rel} passes against the pinned tree`, r.status, 0);
++	}
++
++	// (C) control: the same line without the cutoff reproduces the break
++	const noPin = expand(suiteLine, null).replace(/\s*--before="?"?\s*$/, "");
++	const c = install(noPin, control);
++	out("(c) the unpinned control install exits 0", c.status, 0);
++	out("(c) the unpinned control resolves pi-codemode past 1.0.x", /^1\.[1-9]/.test(tree(control).get("@earendil-works/pi-codemode") ?? ""), true);
++	const ci2 = importMain(control);
++	out("(c) the unpinned control fails pi's import with the missing export", ci2.status !== 0 && /does not provide an export named/.test(ci2.stderr), true);
++	out("(c) a drift file fails against the unpinned control", runFile("packages/nana-pack/tests/objective-golden.test.mjs", control).status !== 0, true);
++} finally {
++	fs.rmSync(pinned, { recursive: true, force: true });
++	fs.rmSync(control, { recursive: true, force: true });
++}
++
++console.log(`cases: ${n - bad}/${n}`);
++console.log(`ci-pi-pin acceptance: ${bad} mismatch(es)`);
++process.exit(bad ? 1 : 0);
+diff --git a/docs/reviews/ci-pi-pin-2026-10-13/build-brief-1.md b/docs/reviews/ci-pi-pin-2026-10-13/build-brief-1.md
+new file mode 100644
+index 00000000..c6ba982a
+--- /dev/null
++++ b/docs/reviews/ci-pi-pin-2026-10-13/build-brief-1.md
+@@ -0,0 +1,49 @@
++# Lane ci-pi-pin — build brief 1 (2026-10-13 · feat/ci-pi-pin · worktree ~/nana-pi-wt/ci-pi-pin)
++
++**Builder: pi gpt-6-luna.** Fresh session, THREE items, URGENT and small. The contract is `CHANGE.md` in this
++folder (sol plan r1 LAND-WITH-FIXES 92/100, fixes applied; read §2, §3 and §5 only). Threat model: honest
++variation in our tools and registries in scope; deliberate forgery out. New requirement IDs: R-1090–R-1092 only.
++
++## Item 1 — rows first (CHANGE §2)
++Add R-1090, R-1091 and R-1092 to FEAT-019 after R-1032, with exactly the text in §2's table, status `untested`
++until item 2's tests exist, then `implemented` citing them. `npm run req:tree`. In
++`packages/nana-pack/tests/requirements-tree.test.mjs` the leaf total moves 1,070 → 1,073 in all three places
++(`:38` title, `:52` assertion, `:53` message).
++
++## Item 2 — four checks in `packages/nana-pack/tests/ci-workflow.test.mjs`, RED before item 3
++Exact titles (`node docs/reviews/ci-pi-pin-2026-10-13/seat-titles.mjs 1` must print `0 missing`), each with its
++`// req:` line directly above, each doing what CHANGE §5 says:
++- `every pi install in CI resolves at the declared cutoff` — `// req: R-1090`; every NON-COMMENT line naming
++  `@earendil-works/pi-coding-agent` (with or without `@version`) ends with ` --before="${PI_BEFORE}"`; at least two
++  such lines; the suite and release job bodies hold one each.
++- `the pi resolution cutoff is declared once, quoted, in UTC ISO form beside PI_VERSION` — `// req: R-1091`.
++- `the pi resolution cutoff is sealed at the seat's install moment` — `// req: R-1091`; the ONLY copy of the
++  literal `2026-10-04T06:57:57Z` in any test.
++- `npm's before is never set through the environment or a repository-root .npmrc` — `// req: R-1092`.
++Run the file before item 3: the R-1090 and both R-1091 checks FAIL, R-1092 passes. Then apply each of §5's
++"Wrong code first" mutations to a COPY of `ci.yml` (never to an assertion) and confirm the named check goes red;
++record `<mutation>: red <title>` in the report.
++
++## Item 3 — the fix in `.github/workflows/ci.yml` (CHANGE §3)
++The `PI_BEFORE` key with §3's provenance comment, beside `PI_VERSION` in the workflow `env:`; append
++` --before="${PI_BEFORE}"` to the end of the suite and release install lines. Nothing else in the file changes.
++
++## Done — do not report DONE until all of these pass on your last commit
++`seat-titles.mjs 1` → `0 missing`; `npm run req:tree`; `npm run map:check`; `npm run readme:check`;
++`npm run test:locked` (0 failed); and from the worktree root
++`node docs/reviews/ci-pi-pin-2026-10-13/acceptance.mjs > docs/reviews/ci-pi-pin-2026-10-13/acceptance-output.txt 2>&1`
++→ exit 0, `ci-pi-pin acceptance: 0 mismatch(es)` (it installs CI's own pi line into scratch prefixes and runs the
++18 drift files; it fails 23 of 33 at launch — `acceptance-launch.txt`). Commit the output. Then push the branch
++and open a DRAFT pull request against `main` titled "ci-pi-pin (draft, for CI)" (no approval needed — Jake,
++2026-10-11). Wait for its CI run (poll no faster than every 60 s) and report the macOS suite job's summary line
++and failing files, and the Ubuntu and Windows summary lines.
++
++## Rules
++No suite test runs, imports or copies a seat script. Do not edit `CHANGE.md`, `acceptance.mjs`,
++`seat-titles.mjs`, `HANDOFF.md` or `docs/sessions/`. Do not touch README install commands (a follow-up lane).
++Commit with explicit paths; message file under `$TMPDIR`. Keep gate-trigger text out of command strings.
++
++## Report
++≤ 25 lines, first line `VERDICT: DONE | PARTIAL | BLOCKED`: commits; the four titles and each mutation's red
++check; the `test:locked` summary line; the LAST TWO LINES of `acceptance-output.txt`; the CI run ID with the three
++suite summary lines; the one claim most likely wrong.
+diff --git a/docs/reviews/ci-pi-pin-2026-10-13/seat-titles.mjs b/docs/reviews/ci-pi-pin-2026-10-13/seat-titles.mjs
+new file mode 100644
+index 00000000..d13f93cf
+--- /dev/null
++++ b/docs/reviews/ci-pi-pin-2026-10-13/seat-titles.mjs
+@@ -0,0 +1,36 @@
++// Seat title check for lane ci-pi-pin (frozen; written by the seat before the build, 2026-10-13). Run from the
++// worktree root: node docs/reviews/ci-pi-pin-2026-10-13/seat-titles.mjs 1
++// Each title must appear verbatim as a check("…") title in ci-workflow.test.mjs with a // req: line above it.
++import * as fs from "node:fs";
++
++const FILE = "packages/nana-pack/tests/ci-workflow.test.mjs";
++const REQUIRED = {
++	"1": [
++		["every pi install in CI resolves at the declared cutoff", ["R-1090"]],
++		["the pi resolution cutoff is declared once, quoted, in UTC ISO form beside PI_VERSION", ["R-1091"]],
++		["the pi resolution cutoff is sealed at the seat's install moment", ["R-1091"]],
++		["npm's before is never set through the environment or a repository-root .npmrc", ["R-1092"]],
++	],
++};
++
++const session = process.argv[2];
++if (!REQUIRED[session]) { console.log(`usage: seat-titles.mjs <${Object.keys(REQUIRED).join("|")}>`); process.exit(2); }
++const lines = fs.readFileSync(FILE, "utf8").split("\n");
++const found = new Map();
++lines.forEach((line, i) => {
++	const m = /^\s*check\(\s*"((?:[^"\\]|\\.)*)"/.exec(line);
++	if (!m) return;
++	const title = JSON.parse(`"${m[1]}"`);
++	const above = (lines[i - 1] ?? "").trim();
++	found.set(title, /^\/\/\s*req:/.test(above) ? above : "");
++});
++let bad = 0;
++for (const [title, rows] of REQUIRED[session]) {
++	if (!found.has(title)) { bad++; console.log(`MISSING  ${title}`); continue; }
++	const req = found.get(title);
++	const missingRows = rows.filter((r) => !new RegExp(`\\b${r}\\b`).test(req));
++	if (missingRows.length) { bad++; console.log(`NO-REQ   ${title} — the line above must name ${missingRows.join(", ")} (saw ${JSON.stringify(req)})`); continue; }
++	console.log(`ok       ${title}`);
++}
++console.log(`seat-titles ${session}: ${bad} missing`);
++process.exit(bad ? 1 : 0);
+diff --git a/docs/reviews/ci-pi-pin-2026-10-13/sol-plan-r1.md b/docs/reviews/ci-pi-pin-2026-10-13/sol-plan-r1.md
+new file mode 100644
+index 00000000..0fdbcdc6
+--- /dev/null
++++ b/docs/reviews/ci-pi-pin-2026-10-13/sol-plan-r1.md
+@@ -0,0 +1,27 @@
++Score: **92/100**
++
++**MUST — `docs/reviews/ci-pi-pin-2026-10-13/CHANGE.md:59,147`**  
++R-1091 does not state the sealed cutoff value, but its cited test rejects every retune. The test therefore enforces more than the requirement. Add `2026-10-04T06:57:57Z` to R-1091 while retaining one `shall`.
++
++**MUST — `docs/reviews/ci-pi-pin-2026-10-13/CHANGE.md:107-109,187-189`**  
++The declaration schedules both `feat/install-check` and the README lane immediately after this lane. Jake’s queue names install-check next. Change the README follow-up to run after install-check, or ask Jake to reorder the queue. The repair itself is not Jake’s call; overriding his sequence is.
++
++**SHOULD — `docs/reviews/ci-pi-pin-2026-10-13/CHANGE.md:60,149-151`**  
++R-1092 says “a repository `.npmrc`,” while its check covers only the repository-root file. Say “repository-root `.npmrc`” so the row and evidence have identical scope.
++
++**SHOULD — `docs/reviews/ci-pi-pin-2026-10-13/CHANGE.md:42-44,163-165,200-202`**  
++The observable outcome promises all eight scoped packages at 1.0.2, but build verification reads only codemode. Have the scratch check assert all eight versions. A permanent CI tree probe can remain hardening work.
++
++**NOTE — `docs/reviews/ci-pi-pin-2026-10-13/research-npm.md:181-195`**  
++The cutoff provenance and window are sound. The proposed instant reproduced the seat’s complete tree and lies within the verified window.
++
++**NOTE — `docs/reviews/ci-pi-pin-2026-10-13/CHANGE.md:58-60,140-158`**  
++Each row has exactly one `shall`. The revised R-1090 design catches versioned and unversioned install lines. The named mutations otherwise turn their stated checks red.
++
++**NOTE — `docs/reviews/ci-pi-pin-2026-10-13/CHANGE.md:107-109,132-134`**  
++Landing this lane first is complete for current main. After merging main, `feat/install-check` must append the same flag to its third install line before landing.
++
++**NOTE — `docs/reviews/ci-pi-pin-2026-10-13/CHANGE.md:111-127,193-199`**  
++None of the rejected alternatives is better for this urgent lane. Staying on pi 1.0.2 avoids an unrelated compatibility migration and does not require Jake’s approval.
++
++VERDICT: LAND-WITH-FIXES

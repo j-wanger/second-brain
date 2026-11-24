@@ -1,0 +1,37 @@
+bbae2a4cf49a51d14a5522478246833426ef36fe
+Mon Oct 5 18:38:11 2026 -0400
+Code map: detect new URL(...) dynamic imports, surface untraced tests (R-945..R-947)
+
+Jake's call 2026-10-05 ("Fix the map"): the TypeScript code-map generator only
+matched a bare string-literal argument to import(...), so the
+`await import(new URL("../lib/x.mjs", import.meta.url).href)` form most of
+this repo's own tests use was invisible. Fixes:
+
+- templates/typescript/template/scripts/code-map.mjs: a new DYNAMIC_URL regex
+  records an edge for new URL(<literal>, import.meta.url) — bare, .href or
+  .pathname, with or without a second import() argument. A non-literal URL
+  (template string, variable) still creates no edge (R-945, tracked as an
+  open question for both generators).
+- Both generators (code-map.mjs, code_map.py) now print an "untraced tests: N
+  of M ..." line on every --impact run, naming the part of the blast radius
+  the map still cannot see (R-946 TypeScript, R-947 Python).
+- packages/nana-pack/tests/code-map.test.mjs: pins both rows against this
+  repo's real graph; also fixes a latent gap the fix exposed (the repo's own
+  "no module in a package imports an app" check did not exempt test-root
+  modules, which G-007 allows to import anything).
+- packages/nana-pack/tests/templates-render.test.mjs: pins the untraced-test
+  line on a freshly rendered scaffold, both languages.
+- Both templates' own code-map test suites get the same fixture-level tests
+  (G-011), verified by hand against a fresh `uvx copier` render (vitest 54/54,
+  pytest 59/59).
+- templates/_shared/working-under-nana-pi.md + AGENTS.md: --impact "names the
+  tests that cover it" was never true (tests are mapped, not matched); now it
+  names the tests that import the module and counts the ones it cannot link.
+- docs/code-map.md regenerated: 245 edges over the same 172 modules (144
+  before), 0 new problems; 27 of 77 non-test modules now show no direct test
+  caller (56 before); 13 of 95 test modules are still untraced (67 before),
+  named in REQUIREMENTS.md.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_017csAddct6odxmmjefavpCV
+

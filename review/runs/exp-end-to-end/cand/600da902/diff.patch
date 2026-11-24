@@ -1,0 +1,579 @@
+diff --cc docs/reviews/setup-bugs-2026-10-04/astra-brief.md
+index 00000000,00000000..0a08f41d
+new file mode 100644
+--- /dev/null
++++ b/docs/reviews/setup-bugs-2026-10-04/astra-brief.md
+@@@ -1,0 -1,0 +1,18 @@@
+++# Review brief — three nana-setup bug fixes (reviewer: gpt-6-astra)
+++
+++Roles: Sonnet built it; you review; Fable rules on landing. Worktree `~/nana-pi-wt/setup-bugs`, branch `feat/setup-bugs`, base `main` `ae15067`, commit `8fd0dca`. The worker's report is `worker-report.md` in this folder. Review `git diff main..HEAD` in full.
+++
+++The three claims came from one model's review each, during the pi 1.0 acceptance run:
+++1. `project-key.mjs`: `readlinkSync` throws past the no-error contract.
+++2. `paths.mjs:84`: `--home "$HOME"` sets isRealHome.
+++3. `fsops.mjs`: `writeIfChanged` writes through a symlink.
+++The worker reports all three as real bugs, each reproduced, fixed and mutation-proven (rows R-377 to R-379).
+++
+++Attack:
+++- Re-run each reproduction against the base commit, and each fix against the branch. Do the tests prove the defect, or only the fix?
+++- Claim 2: is a `--home` equal to the real home meant to be a test run, by the CLI's documented contract (README, `--help`, the isRealHome comment, git history)? What else reads isRealHome, and does the change alter any real install path (for example `nana-setup install --home ~` used on purpose)?
+++- Claim 3: does the new lstat guard change behaviour for a caller that relied on writing through a symlink on purpose (grep every `writeIfChanged` caller)? Does doctor or install now report a skip where it used to write?
+++- Claim 1: the injected `readlinkSync` parameter. Is it the least machinery for a test seam here, and is it consistent with how the package injects resources (nana-standards.md "inject resources")?
+++- Rows: EARS, one `shall`, and each cited test pins its clause.
+++
+++Verdict format: ranked findings (MUST / SHOULD / NOTE) with file:line, evidence and the smallest fix; then `VERDICT: LAND` or `VERDICT: BLOCK` and a score out of 10.
+diff --cc docs/reviews/setup-bugs-2026-10-04/astra-r1.log
+index 00000000,00000000..5ec2affd
+new file mode 100644
+--- /dev/null
++++ b/docs/reviews/setup-bugs-2026-10-04/astra-r1.log
+@@@ -1,0 -1,0 +1,13 @@@
+++pi-review: note — --retries 2 = 2 re-attempt(s) after the first (3 attempt(s) total); before T2b it meant 2 attempt(s) total
+++pi-review: item "setup-bugs" (git:/Users/jwang/nana-pi/.git): 0 round(s) used (0 completed, 0 review(s) in flight); admitted as round 1/3 (adversarial @ 8fd0dcaafe7c)
+++[pi-review] attempt 1/3
+++  [pi-review a1] cpu=0.8s flat=0/15
+++  [pi-review a1] cpu=0.9s flat=0/15
+++  [pi-review a1] cpu=1.02s flat=0/15
+++  [pi-review a1] cpu=1.22s flat=0/15
+++  [pi-review a1] cpu=1.24s flat=0/15
+++  [pi-review a1] cpu=1.29s flat=0/15
+++  [pi-review a1] cpu=1.4s flat=0/15
+++  [pi-review a1] cpu=1.57s flat=0/15
+++  [pi-review a1] cpu=1.69s flat=0/15
+++[pi-review] SUCCESS on attempt 1 (5560 chars → /Users/jwang/nana-pi/docs/reviews/setup-bugs-2026-10-04/astra-r1.md; round 1)
+diff --cc docs/reviews/setup-bugs-2026-10-04/astra-r1.md
+index 00000000,00000000..08ce7ddf
+new file mode 100644
+--- /dev/null
++++ b/docs/reviews/setup-bugs-2026-10-04/astra-r1.md
+@@@ -1,0 -1,0 +1,80 @@@
+++## Findings
+++
+++### MUST 1 — A skipped plist still triggers service replacement
+++**`packages/nana-setup/lib/fsops.mjs:148–149`; caller: `packages/nana-setup/lib/steps.mjs:570–586`**
+++
+++The new `SKIPPED` result is not handled by `stepDesk`. It proceeds to `launchctl`, potentially stopping a working service and bootstrapping an unchanged, stale, or dangling plist.
+++
+++**Executed evidence:** With a symlinked plist and stubbed `launchctl` reporting an existing service:
+++- Base overwrote the target and reloaded.
+++- Branch preserved the target and reported `desk plist: skipped`, but still called `print`, `bootout`, and `bootstrap`, reporting `reloaded`.
+++
+++The preservation fix is correct; its caller needs to honor the refusal. A dangling link can now leave the service stopped because bootstrap cannot read the plist.
+++
+++**Smallest fix:** Return before invoking `launchctl` when the plist write is `SKIPPED`. Add caller-level tests covering live and dangling symlinks, unchanged target bytes, and zero service-management calls.
+++
+++### MUST 2 — R-379 claims a no-read guarantee its evidence does not pin
+++**`REQUIREMENTS.md:863`; `packages/nana-setup/tests/fsops.test.mjs:36–55`**
+++
+++The cited tests pin skipped status and preserved target contents. They do not establish “instead of reading … through it.”
+++
+++**Executed mutation:** I inserted a caught `fs.readFileSync(target, "utf8")` before the new guard. All ten tests still passed, despite violating that clause.
+++
+++The cited checks also omit the existing assertions that the links remain symlinks; those assertions do not verify unchanged link destinations.
+++
+++**Smallest fix:** Instrument reads and assert none target either link. Assert unchanged link destinations, and cite/mark those checks. Alternatively, split the unpinned clauses into honestly classified rows.
+++
+++### SHOULD — Correct the readlink test’s reproduction explanation
+++**`packages/nana-setup/tests/shared-link-state.test.mjs:14–19,54`**
+++
+++The claim that external injection into the module’s filesystem binding is impossible is false. Updating Node’s CommonJS builtin exports and calling `syncBuiltinESMExports()` reaches the ESM binding.
+++
+++More importantly, running this committed test against base does **not** reproduce a throw. Base ignores its fourth argument, reads the healthy link, and returns `"linked"`. The failing assertion demonstrates API/behavior differences, not the original error path.
+++
+++**Executed independent reproduction:** I wrapped `lstatSync` to remove the fixture link immediately after obtaining its real stats. Native `readlinkSync` then:
+++- Threw `ENOENT` on base.
+++- Returned `"absent"` through the branch’s catch.
+++
+++**Smallest fix:** Correct the comments and distinguish the deterministic fix test from the base reproduction. Keeping the optional injection is reasonable: it is narrow, avoids global mutation, and follows the resource-injection standard. The existing `afterTempWrite` seam establishes a comparable package precedent.
+++
+++## Contract and compatibility assessment
+++
+++### Claim 1: confirmed
+++The uncaught readlink failure is real, and the fix handles it. R-377 uses WHEN and one `shall`; its cited branch test pins the failure-to-`"absent"` behavior.
+++
+++### Claim 2: confirmed against the documented contract
+++**`packages/nana-setup/lib/paths.mjs:82–84`**
+++
+++This is not merely inferred test intent:
+++- README line 233 explicitly forbids `pi install` and `launchctl` under `--home`.
+++- `--help` describes the flag as intended for “tests, dry machines.”
+++- The original commit, `54b5088`, already contained the unconditional override comment and README promise.
+++
+++Every production reader of `isRealHome` is in `stepDesk`, `stepPiRegister`, or doctor’s package-registration/service checks.
+++
+++Consequently, intentional `install --home ~` changes behavior: it still writes files under that home, but no longer registers pi packages or loads the service. Doctor suppresses its launchctl probe and treats absent registration as a note. That restores the documented contract; use no `--home` for a real installation.
+++
+++The flag does **not** make filesystem writes safe when pointed at the real home.
+++
+++R-378 uses WHILE and one `shall`; its cited test directly pins the reported equality case. Base failed that check; branch passed.
+++
+++### Claim 3: confirmed, with the caller defect above
+++Repository-wide caller inspection found only one production `writeIfChanged` caller: the desk plist step.
+++
+++An owner intentionally using a symlinked plist loses write-through updates. That is consistent with README line 225’s existing prohibition, not a newly invented policy. Install now reports the plist skipped. Doctor does not call this primitive and continues reading through the plist link.
+++
+++R-379 has one `shall`; its WHERE wording describes a runtime condition rather than an optional feature. WHEN would express that condition more clearly.
+++
+++## Verification
+++
+++- Reviewed the complete eight-file `git diff main..HEAD`.
+++- Confirmed base `ae15067` and branch `8fd0dca`.
+++- New tests against base: six failed checks; against branch: all 16 passed.
+++- Independently reproduced the native readlink failure and the service-call regression.
+++- `npm test -- nana-setup requirements`: **18 files passed; 685 checks passed; 3 checks skipped**.
+++- `npm run map:check`: passed.
+++- `npm run readme:check`: failed on five missing local dependency/vendor paths. The base archive showed the same five, plus its absent `.git`.
+++- `worker-report.md` was absent; its reproduction and mutation records could not be inspected.
+++- No tracked files changed.
+++
+++**VERDICT: BLOCK — 7/10**
+diff --cc docs/reviews/setup-bugs-2026-10-04/astra-r2-brief.md
+index 00000000,00000000..0c3ef63d
+new file mode 100644
+--- /dev/null
++++ b/docs/reviews/setup-bugs-2026-10-04/astra-r2-brief.md
+@@@ -1,0 -1,0 +1,8 @@@
+++# Review brief — nana-setup bug fixes, ROUND 2 (reviewer: gpt-6-astra)
+++
+++The worktree and branch are unchanged. Your round 1 was BLOCK, 7/10 (`astra-r1.md` in this folder). The fix commit is `0bc93eb`.
+++1. Re-derive closure of MUST 1, MUST 2 and the SHOULD from the artifact. Re-run your own probes: the symlinked and the dangling plist with a stubbed launchctl (count service calls); your caught-read mutation before the guard; and the base reproduction of the readlink throw.
+++2. Review `git diff 8fd0dca..0bc93eb` as new code. Check especially the `syncBuiltinESMExports` monkeypatch in two test files: it must be restored on every path, so it cannot leak into other tests run in the same process.
+++3. Re-audit R-377 to R-380: one `shall` each, and each cited test pins its clause.
+++4. State plainly any residuals to RECORD rather than block on.
+++Verdict format as before.
+diff --cc docs/reviews/setup-bugs-2026-10-04/astra-r2.log
+index 00000000,00000000..e4528d1a
+new file mode 100644
+--- /dev/null
++++ b/docs/reviews/setup-bugs-2026-10-04/astra-r2.log
+@@@ -1,0 -1,0 +1,15 @@@
+++pi-review: note — --retries 2 = 2 re-attempt(s) after the first (3 attempt(s) total); before T2b it meant 2 attempt(s) total
+++pi-review: item "setup-bugs" (git:/Users/jwang/nana-pi/.git): 1 round(s) used (1 completed, 0 review(s) in flight); admitted as round 2/3 (adversarial @ 0bc93eb29046)
+++[pi-review] attempt 1/3
+++  [pi-review a1] cpu=0.87s flat=0/15
+++  [pi-review a1] cpu=0.93s flat=0/15
+++  [pi-review a1] cpu=0.96s flat=0/15
+++  [pi-review a1] cpu=1.01s flat=0/15
+++  [pi-review a1] cpu=1.05s flat=0/15
+++  [pi-review a1] cpu=1.27s flat=0/15
+++  [pi-review a1] cpu=1.5s flat=0/15
+++  [pi-review a1] cpu=1.61s flat=0/15
+++  [pi-review a1] cpu=1.69s flat=0/15
+++  [pi-review a1] cpu=1.79s flat=0/15
+++  [pi-review a1] cpu=1.93s flat=0/15
+++[pi-review] SUCCESS on attempt 1 (6068 chars → /Users/jwang/nana-pi/docs/reviews/setup-bugs-2026-10-04/astra-r2.md; round 2)
+diff --cc docs/reviews/setup-bugs-2026-10-04/astra-r2.md
+index 00000000,00000000..5b9187d0
+new file mode 100644
+--- /dev/null
++++ b/docs/reviews/setup-bugs-2026-10-04/astra-r2.md
+@@@ -1,0 -1,0 +1,122 @@@
+++## Findings
+++
+++### MUST 1 — Both filesystem monkeypatches can escape restoration
+++**`packages/nana-setup/tests/fsops.test.mjs:43–57`; `packages/nana-setup/tests/shared-link-state.test.mjs:54–74`**
+++
+++Both helpers mutate the CommonJS filesystem exports and call `syncBuiltinESMExports()` **before entering `try/finally`**. If that initial synchronization throws, neither restores its patch.
+++
+++**Executed evidence:** I extracted the committed helpers unchanged and installed a throwing getter on another filesystem export, `statSync`. Calling each helper invoked Node’s real synchronization function:
+++
+++```text
+++fsops.test.mjs threw: other builtin spy getter
+++CJS leaked: true ESM leaked: true
+++
+++shared-link-state.test.mjs threw: other builtin spy getter
+++CJS leaked: true ESM leaked: true
+++```
+++
+++This requires an unusual same-process instrumentation interaction, not an ordinary filesystem failure. Nevertheless, it violates this round’s explicit every-path restoration requirement.
+++
+++Separately, I forced each callback to throw. Both helpers correctly restored the CommonJS and ESM bindings on that path. The gap is specifically setup failure.
+++
+++**Smallest fix:** Put patch installation and initial synchronization inside the protected `try`. Retain restoration in `finally`. Add a setup-failure regression alongside the callback-throw check.
+++
+++### MUST 2 — R-380 overclaims the dry-run reporting behavior
+++**`REQUIREMENTS.md:864`; `packages/nana-setup/lib/steps.mjs:572–577`**
+++
+++R-380 unconditionally promises that a skipped plist write produces a skipped `desk launchctl` report. However, the dry-run return precedes that report.
+++
+++**Executed evidence:** With a dangling plist and `{ dryRun: true }`, `stepDesk()` returned only:
+++
+++```json
+++[{
+++  "label": "desk plist",
+++  "status": "skipped",
+++  "detail": "a symlink is there — left untouched, nothing read or written through it"
+++}]
+++```
+++
+++No service call occurs; the safety behavior is correct. The reporting clause and its `implemented` classification are too broad. The cited tests exercise only non-dry-run calls.
+++
+++**Smallest fix:** Qualify R-380’s reporting promise as applying outside dry-run, preserving existing behavior. Alternatively, move the skipped-write handling before the dry-run return and test that reporting contract.
+++
+++## Round-one closure
+++
+++### MUST 1 — Closed for actual installation
+++
+++The new guard returns before every `launchctl` invocation when the plist write is skipped.
+++
+++My independent probe used temporary layouts with `isRealHome: true` and a PATH-first stub reporting an existing service:
+++
+++| Plist entry | Plist report | Service report | Service calls |
+++|---|---|---|---:|
+++| Live symlink | skipped | skipped | 0 |
+++| Dangling symlink | skipped | skipped | 0 |
+++| Directory | skipped | skipped | 0 |
+++| Ordinary absent file | created | updated | 3 |
+++
+++The ordinary-file control called `print`, `bootout`, and `bootstrap`. Live-target bytes remained unchanged; the dangling target was not created.
+++
+++This closes the service-replacement defect without disabling normal installation.
+++
+++### MUST 2 — Closed
+++
+++The read instrumentation now detects the previously surviving mutation.
+++
+++I inserted a caught `fs.readFileSync(target, "utf8")` before the symlink guard in a scratch copy:
+++
+++```text
+++FAIL no read targets the live symlink or its destination
+++FAIL no read targets the dangling symlink or its (missing) destination
+++```
+++
+++The other 12 checks passed. The new assertions discriminate the no-read clause independently of preserved bytes and skipped status.
+++
+++The tests also check unchanged link destinations, and R-379 cites those assertions.
+++
+++### SHOULD — Closed
+++
+++The comments now distinguish the injected unit test from the original failure reproduction.
+++
+++I independently removed each fixture link immediately after native `lstatSync` returned its genuine stats, without passing an injected argument:
+++
+++```text
+++ae15067: native readlinkSync THREW ENOENT
+++0bc93eb: sharedLinkState returned absent
+++```
+++
+++The explanation of `syncBuiltinESMExports()` is now accurate. Keeping the narrow optional injection remains reasonable.
+++
+++## Requirement audit
+++
+++All four rows contain exactly one `shall`.
+++
+++| Row | Cited evidence and clause coverage | Assessment |
+++|---|---|---|
+++| **R-377** | Injected failure checks `"absent"`; native-race checks separately assert no throw and `"absent"`. | Pinned. |
+++| **R-378** | Explicit `home: os.homedir()` asserts `isRealHome === false`. | Pins the specified equal-home override case. |
+++| **R-379** | Live/dangling cases assert skipped status, preserved target bytes or absence, zero recorded target reads, and unchanged link destinations. | Pinned for the implemented synchronous read path; mutation killed. |
+++| **R-380** | Live/dangling cases assert skipped service status and zero stub calls. | Pins ordinary execution, but not the unconditional dry-run reporting promise. MUST 2. |
+++
+++## Residuals to RECORD, not block on
+++
+++- The symlink guard is a pre-check, not race-proof filesystem enforcement. Concurrent path replacement and symlinked ancestors remain outside this fix.
+++- Doctor still reads through a plist symlink; installation refusing to manage that plist does not establish doctor failure.
+++- The new read spy observes `readFileSync`, not every possible filesystem-reading API. Revisit instrumentation if the implementation changes APIs.
+++- Native Windows and real launchd operation were not exercised. Service verification used a stub and never touched the real service.
+++- README checking remains blocked by five missing local dependency/vendor paths, matching the round-one environment failures.
+++
+++## Verification
+++
+++Reviewed the complete six-file `git diff 8fd0dca..0bc93eb`, including generated map changes.
+++
+++Executed:
+++
+++- `npm test -- nana-setup requirements` — **18 files passed; 704 checks passed; 3 checks skipped**.
+++- `npm run map:check` — **0 problems**.
+++- `npm run readme:check` — **5 missing-path problems**.
+++- Independent service-call, native-readlink, caught-read mutation, callback-restoration, setup-restoration, and dry-run probes.
+++
+++No tracked files changed.
+++
+++**VERDICT: BLOCK — 8/10**
+diff --cc docs/reviews/setup-bugs-2026-10-04/land-ruling.md
+index 00000000,00000000..cd1db328
+new file mode 100644
+--- /dev/null
++++ b/docs/reviews/setup-bugs-2026-10-04/land-ruling.md
+@@@ -1,0 -1,0 +1,100 @@@
+++# Landing ruling — `feat/setup-bugs` → `main` (2026-10-04)
+++
+++Ruler: Fable (read-only; this file is the only write). Inputs: `git diff main..feat/setup-bugs`
+++(8fd0dca, 0bc93eb, f371934 on ae15067; main is still ae15067, so the branch fast-forwards),
+++`worker-report.md`, `astra-r1.md` (BLOCK 7), `astra-r2.md` (BLOCK 8), `seat-verify-after-r2.md`.
+++`[V]` = I read or ran it today. `[A]` = astra ran it, I read the log. `[I]` = inferred.
+++
+++Stakes: medium-blast, reversible. Three installer primitives change; the only live-machine
+++surface touched is `launchctl` under `install --desk`, and every change narrows what runs.
+++
+++## 1. Verdict: LAND, with one merge edit
+++
+++One reason. All three defects are reproduced against base and pinned against the branch, and
+++the two rounds of astra BLOCKs closed by execution. Round 1's two MUSTs and one SHOULD closed in
+++`0bc93eb` `[A]`. Round 2's two MUSTs closed in `f371934`, which astra never saw; it touches tests,
+++one row and the README only `[V]`, and I replayed its one code-shaped claim myself (§4). No fourth
+++round is needed.
+++
+++My runs in the worktree `[V]`:
+++
+++| Check | Result |
+++|---|---|
+++| `npm test -- nana-setup` (suite runner, fresh HOME per file) | 17 files PASS, 709 checks pass, 0 fail, 3 skip |
+++| `fsops.test.mjs` · `paths.test.mjs` · `shared-link-state.test.mjs` · `desk-service.test.mjs` | 17 · 4 · 7 · 33 pass, each exit 0 |
+++| `requirements-trace` | 539 rows, 465 implemented and traced, 2 planned, 65 untested, 7 violated; exit 0 |
+++| `map:check` | 172 modules, 0 problems |
+++| `readme:check` on the branch | 544 claims, 5 problems — all the worktree's missing `apps/bench/.ext` and `node_modules` |
+++| `readme:check` on main (ae15067, full checkout) | 543 claims, 0 problems — the branch adds one claim and it passes |
+++| round-3 mutation (§4) | patch + first sync moved back outside `try` → both leak checks red in both files |
+++
+++The diff is eleven files and nothing else `[V]`: three one-purpose fixes (`fsops.mjs` lstat
+++guard, `paths.mjs` one token, `project-key.mjs` try/catch plus the seam), one caller fix
+++(`steps.mjs` early return), four tests, four rows, the map, the README block. The worktree is
+++clean.
+++
+++## 2. Claim 2 — `--home ~` no longer registers pi or loads the desk service
+++
+++**Declared already. No new sentence is owed.** The contract users read says this before the fix:
+++
+++- `packages/nana-setup/README.md:233` — "Never touches the live machine under `--home` — no
+++  `pi install`, no `launchctl`. That is what makes the tests safe." `[V]`
+++- `--help` (`bin/nana-setup.mjs:45`, mirrored at `README.md:306`) — `--home <dir>  put every
+++  user-scope location under <dir> (tests, dry machines)` `[V]`
+++- `paths.mjs:82-83`, the `isRealHome` doc comment — false "whenever a --home/--claude-home/--pi-home
+++  override is in play" `[V]`
+++- The run output names the skip and its cause per step: `pi packages — not registered (--home
+++  override in play)`, `desk launchctl — not loaded (--home override in play)` `[V, steps.mjs:581,723]`
+++
+++The fix makes the code match the declaration; it is not a contract change under the CLAUDE.md
+++rule, so the README and `--help` stand as written. R-378 records the equal-path edge in the
+++ledger. Blast radius `[V]`: three production readers of `isRealHome` (`stepDesk`, `stepPiRegister`,
+++doctor's registration and launchctl probe); no script, hook, plist or doc in the repo invokes
+++`nana-setup` with `--home` outside tests. Astra's one caution stands and is already implied by
+++`--help`: `--home ~` still writes under the real home while skipping registration — a half
+++install, reported as such on every line. Not worth a README line.
+++
+++## 3. Residuals, one line each
+++
+++| # | Residual | Recorded |
+++|---|---|---|
+++| 1 | The symlink guard is a pre-check, not race-proof enforcement (TOCTOU, symlinked ancestors). | README "Known residuals" bullet 1 `[V]` |
+++| 2 | `doctor` still reads the plist through a symlink (`doctor.mjs:410`). | README bullet 2 `[V]` |
+++| 3 | The no-read spy covers `fs.readFileSync` only. | README bullet 3 `[V]` |
+++| 4 | Native win32 and real launchd are unexercised; `launchctl` is a PATH stub. | README bullet 4 `[V]` |
+++| 5 | `readme:check` 5 problems in the worktree. **Misplaced** — a worktree-environment fact, false on main (0 problems). | README bullet 5 → **drop at merge** (§5); the fact lives in `astra-r2.md` and `worker-report.md` |
+++| 6 | R-358 (pi-packages step reports skipped under `--home`) stays `untested`; R-378 pins the predicate, R-314 pins launchctl under a throwaway home, nothing pins `stepPiRegister`'s branch. Pre-existing, not this lane's. | `REQUIREMENTS.md:498`, status `untested` `[V]` |
+++| 7 | The setup-failure regression asserts a Node internal: `syncBuiltinESMExports()` reads every `fs` export, so a throwing getter propagates (Node 22.22.2, no `engines` pin). A Node that stops doing that fails the `threw` check loudly; delete that one check then — the two leak checks still pin the restore. | This ruling |
+++| 8 | `desk-service.test.mjs`'s "regular file" control is the only check that reaches `launchctl`, through the PATH-first stub. If the stub were ever not first, the real `gui/<uid>/com.nana.pi-desk` would be booted out and a temp plist bootstrapped. Node resolves `spawnSync` through `process.env.PATH` at call time, so the stub holds, and the control's `>= 2` logged calls prove it live. Optional hardening: one probe call must land in the log before the control runs, else skip it. | This ruling |
+++| 9 | If `syncBuiltinESMExports()` throws again inside `finally`, the helper fails loudly instead of leaking. Acceptable for a test helper. | `seat-verify-after-r2.md` |
+++
+++## 4. What astra did not name — nothing I block on
+++
+++Round 3 (`f371934`) had no astra pass. I checked it as new code `[V]`:
+++
+++- `recordingReads` and `withLinkDeletedRightAfterLstat` now install the patch and run the first
+++  sync inside `try`; `finally` restores and re-syncs. I replayed the pre-round-3 ordering on a
+++  scratch copy of the package: `setup-failure: the CJS … did not leak` and `… the ESM … did not
+++  leak` go red in both files; the committed ordering passes 17 and 7. The regression discriminates.
+++- R-380 now reads "outside a dry run". `stepDesk` returns on `o.dryRun` before the SKIPPED check
+++  `[V, steps.mjs:572-579]`; the two dry-run checks pin exactly that single-entry output and zero
+++  calls. The row is as wide as its evidence, no wider.
+++- `writeIfChanged` returns SKIPPED only from the two new guards `[V, fsops.mjs:146-162]`, so the
+++  early return in `stepDesk` cannot fire on an idempotent re-run; UNCHANGED still reaches
+++  `launchctl print` as before. A directory in the way used to propagate EISDIR from `writeFileSync`;
+++  it is now SKIPPED, inside the module's declared contract.
+++- Rows R-377 to R-380: one `shall` each, EARS lead-ins, every cited check exists and carries its
+++  `req:` marker (the rail would exit 1 otherwise) `[V]`. R-373 to R-375 stay unused by the
+++  writing-trial ruling; R-376 is taken. No ID reused `[V]`.
+++- Items 7 and 8 above are the two hazards astra did not name. Neither reaches production code;
+++  both are recorded here.
+++
+++## 5. Merge-commit edits for the seat
+++
+++1. **Drop README "Known residuals" bullet 5** (`packages/nana-setup/README.md:247-248`, the
+++   `readme:check` line). It describes the worktree, not the package, and is false on main.
+++2. Commit the review corpus `docs/reviews/setup-bugs-2026-10-04/` with the land; it is untracked
+++   on main `[V]`.
+++3. Fast-forward is possible; use `--no-ff` if the lane wants a merge commit to carry edit 1.
+++
+++Nothing else. The code lands as written.
+diff --cc docs/reviews/setup-bugs-2026-10-04/seat-verify-after-r2.md
+index 00000000,00000000..490617a0
+new file mode 100644
+--- /dev/null
++++ b/docs/reviews/setup-bugs-2026-10-04/seat-verify-after-r2.md
+@@@ -1,0 -1,0 +1,11 @@@
+++# Seat verification after astra r2 — 2026-10-04
+++
+++astra r2 was BLOCK 8/10 on two items. The fix commit is `f371934`. Round 3 was not spent, because both items are small and checkable by execution.
+++
+++| astra r2 item | Check | Result |
+++|---|---|---|
+++| MUST 1 patch escape | Read `recordingReads` (fsops.test.mjs:50–65): the patch and the first `syncBuiltinESMExports()` sit inside `try`, and the restore sits in `finally`. Both files carry a setup-failure regression (a throwing `statSync` getter, then no leak asserted). | Both test files exit 0. The worker reports the old ordering turns the regression red. |
+++| MUST 2 R-380 dry run | R-380 now reads "outside a dry run". The worker added a test that pins the dry-run boundary and kept dry-run output unchanged. | desk-service.test.mjs exits 0, with 33 checks. |
+++| Rows | R-377 to R-380 | one `shall` each, `implemented` |
+++
+++Residual: if `syncBuiltinESMExports()` throws again inside `finally`, the test fails loudly rather than leaking silently. That is acceptable for a test helper.
+diff --cc docs/reviews/setup-bugs-2026-10-04/worker-report.md
+index 00000000,00000000..2d8ffdb2
+new file mode 100644
+--- /dev/null
++++ b/docs/reviews/setup-bugs-2026-10-04/worker-report.md
+@@@ -1,0 -1,0 +1,133 @@@
+++# setup-bugs-2026-10-04 — worker report
+++
+++Worktree: `~/nana-pi-wt/setup-bugs`, branch `feat/setup-bugs`, cut from main `ae15067`.
+++Commits: `8fd0dca` (round 1), `0bc93eb` (round 2, astra r1 fixes below).
+++
+++**Correction to round 1 (claim 1):** the claim below that Node's ESM `fs` namespace
+++is frozen and unreachable from outside the module is **false** — astra r1's SHOULD
+++finding showed `require('fs')` mutation + `node:module`'s `syncBuiltinESMExports()`
+++reaches it. See the astra r1 section for the corrected test and the true base
+++reproduction it adds. The injected-seam parameter itself stood; only the test's
+++explanation and its claim to be "the" reproduction were wrong.
+++
+++## Claim 1 — project-key.mjs:50-56, readlinkSync uncaught
+++
+++**BUG.** Reproduction: Node's ESM `import * as fs from "node:fs"` namespace is frozen
+++(confirmed empirically — assignment, `Object.defineProperty`, and mutating the CJS
+++`exports` object via `createRequire` all fail or go unobserved), so no real race or
+++external failure can be injected into the module's own `fs` binding. Added a 4th,
+++optional `readlinkSync` parameter (default: the real one, no production caller
+++passes it) purely as a test seam. `tests/shared-link-state.test.mjs`, pre-fix: calling
+++`sharedLinkState` with an injected `readlinkSync` that throws ENOENT threw past the
+++function — FAIL. Fix: wrapped the call in try/catch, returning `"absent"` (matching
+++the module's own `@errors none` contract). Row **R-377**. Mutation: reverted the
+++try/catch only (kept the seam) → test went red (`FAIL ... not a throw`); restored →
+++green.
+++
+++## Claim 2 — paths.mjs:84, isRealHome vs --home
+++
+++**BUG.** The doc comment (lines 82-83) says isRealHome is false "whenever a
+++--home/--claude-home/--pi-home override is in play," but the code only excluded
+++`claudeHome`/`piHome`. `resolveLayout({ home: os.homedir() })` (the literal
+++`--home "$HOME"` case) read `isRealHome: true` — confirmed by running it directly
+++pre-fix. No existing test caught this because every test uses a throwaway temp dir
+++for `--home`, never a value equal to the real home. Fix: added `&& !opts.home`. Row
+++**R-378**, `tests/paths.test.mjs`. Mutation: reverted the one token → FAIL; restored
+++→ PASS.
+++
+++## Claim 3 — fsops.mjs:140-152, writeIfChanged symlink write-through
+++
+++**BUG.** `tests/fsops.test.mjs` pre-fix: a target that is a live symlink to a file
+++outside the write path got overwritten through the link (`victim.txt`'s content
+++clobbered, status `UPDATED` not `SKIPPED`); a dangling symlink's missing target got
+++materialized (status `CREATED`, file now exists at the link's target) — both FAIL,
+++confirming the claim against the module's own documented contract ("a symlink ... in
+++the way is returned as SKIPPED and never written through," matching `linkFile` and
+++`seedFile`). Fix: added the same `lstat` guard the other two primitives use — a
+++symlink or directory in the way is SKIPPED, untouched. Row **R-379**. Mutation:
+++reverted the guard → 4 of 10 checks red (both overwrite and the two status checks);
+++restored → all 10 green.
+++
+++## Totals
+++
+++- `node scripts/requirements-trace.mjs` — exit 0, 538 rows (464 implemented, 464 traced).
+++- `npm run map:check` — exit 0, 172 modules, 0 problems (3 new test files added, map
+++  regenerated and committed).
+++- `npm test` (full suite, run twice) — exit 1 both times, solely from
+++  `packages/nana-pack/tests/readme-check.test.mjs` (5 problems: `apps/bench/.ext`
+++  and `node_modules` absent) — the worktree's documented environmental gap (no root
+++  `node_modules`, no `apps/bench/.ext`), not a regression. All other 94 files passed:
+++  95 files, 93 PASS / 1 FAIL / 1 SKIP, 5488 checks pass / 2 fail / 6 skip. The three
+++  new/touched test files (`fsops.test.mjs` 10 pass, `paths.test.mjs` 4 pass,
+++  `shared-link-state.test.mjs` 2 pass) were clean in both runs.
+++
+++## Expect a reviewer to break
+++
+++Claim 1's fix: the injectable `readlinkSync` parameter is production-code surface
+++added solely to make an otherwise-unforceable failure testable. A reviewer may argue
+++this is scope creep beyond "the smallest fix," or may want the seam named/shaped
+++differently (e.g. an injectable `fs` object instead of one function) for consistency
+++with other modules in the package, none of which currently accept DI.
+++
+++## astra r1 (BLOCK 7/10, `docs/reviews/setup-bugs-2026-10-04/astra-r1.md`) — round 2
+++
+++### MUST 1 — stepDesk ignored SKIPPED and still called launchctl
+++
+++**BUG, confirmed by astra.** Reproduction: a hand-built `layout` (`isRealHome: true`)
+++with a `launchctl` stub placed first on PATH (a fake executable logging every
+++invocation). A live symlinked plist and a dangling one both still drove `print` +
+++`bootout` + `bootstrap` and reported "reloaded" — matching astra's executed
+++evidence exactly. Fix: `stepDesk` now returns right after the `SKIPPED` check,
+++before any launchctl call, reporting `desk launchctl: skipped`. New caller-level
+++tests in `tests/desk-service.test.mjs` (live symlink, dangling symlink, zero
+++launchctl calls, target bytes unchanged, plus a regression case confirming the
+++ordinary path still calls launchctl). Row **R-380**. Mutation: removing the early
+++return turned 4 checks red (both status checks and both "zero calls" checks);
+++restored, all green.
+++
+++### MUST 2 — R-379 promised "instead of reading ... through it" with no test pinning it
+++
+++**BUG, confirmed by astra.** Astra's mutation (a caught, discarded
+++`fs.readFileSync(target)` inserted before the lstat guard) left all ten prior
+++`fsops.test.mjs` checks green. Fix (test-only; no further code change needed —
+++the guard already returns before any read): instrumented the REAL
+++`fs.readFileSync` globally for the duration of one call via `require('fs')` +
+++`syncBuiltinESMExports()`, and asserted no recorded call targets the link or its
+++destination; also asserted the link's destination path is unchanged. Reworded
+++**R-379** from WHERE to WHEN (it describes a runtime condition, not an optional
+++feature). Mutation: replayed astra's exact mutation verbatim — both new checks
+++went red; restored, green.
+++
+++### SHOULD — shared-link-state.test.mjs's reproduction claim was wrong
+++
+++**Confirmed by astra; fixed.** The file's comment claiming Node's ESM `fs` binding
+++is unreachable from outside the module was false, and — astra's sharper point —
+++the committed test never actually reproduced the bug against true base (`ae15067`):
+++that commit's 3-argument function ignores an unused 4th call argument and returns
+++`"linked"`. Added a true reproduction: wrap the real `fs.lstatSync` (via
+++`require('fs')` + `syncBuiltinESMExports()`) to delete the link immediately after
+++it returns the genuine stat, so native `readlinkSync` throws `ENOENT` with no seam
+++involved at all. Kept the injected-seam test too (astra ruled it reasonable,
+++precedented by `install.test.mjs`'s `afterTempWrite`), relabeled as the narrower
+++deterministic unit check it actually is. Mutation: reverting R-377's try/catch
+++turns both the true-reproduction and the seam test red; restored, both green.
+++
+++### Totals (round 2)
+++
+++- `node scripts/requirements-trace.mjs` — exit 0, 539 rows (465 implemented, 465 traced).
+++- `npm run map:check` — exit 0, 172 modules, 0 problems (map regenerated and committed).
+++- `npm test` (full suite, once) — exit 1, solely `packages/nana-pack/tests/readme-check.test.mjs`
+++  (5 problems: `apps/bench/.ext` and `node_modules` absent) — same known environmental
+++  gap as round 1, not a regression. 95 files: 93 PASS / 1 FAIL / 1 SKIP, 5507 checks
+++  pass / 2 fail / 6 skip. Touched files clean: `desk-service.test.mjs` 31 pass,
+++  `fsops.test.mjs` 14 pass, `shared-link-state.test.mjs` 4 pass, `paths.test.mjs` 4
+++  pass, `project-key.test.mjs` 13 pass + 1 skip.
+++
+++### Expect a reviewer to break
+++
+++The `syncBuiltinESMExports()` global-monkeypatch technique mutates the process-wide
+++`fs` binding for the duration of one synchronous call. It's restored in a `finally`
+++and the window is a single synchronous call with no I/O yield, but a reviewer may
+++still want this pattern confined to a shared test helper rather than repeated
+++inline in two files, to keep the blast radius of a mistake (an un-restored patch)
+++smaller as more tests adopt it.
+diff --cc packages/nana-setup/README.md
+index 65100f83,b59417b4..01c14867
+--- a/packages/nana-setup/README.md
++++ b/packages/nana-setup/README.md
+@@@ -233,6 -233,20 +233,18 @@@ instructions from the ones pi reads
+  - **Never touches the live machine under `--home`** — no `pi install`, no `launchctl`. That is
+    what makes the tests safe.
+  
++ **Known residuals (astra r1/r2 review lane, 2026-10-04) — recorded, not blocking:**
++ 
++ - The symlink guard (`writeIfChanged`, `linkFile`, `seedFile`) is a pre-check, not race-proof
++   filesystem enforcement; concurrent path replacement and symlinked ancestors are outside it.
++ - `doctor` still reads the desk plist through a symlink — install refusing to manage a
++   symlinked plist does not make `doctor`'s own read of it safe too.
++ - The read-instrumentation test for `writeIfChanged` (`tests/fsops.test.mjs`) spies on
++   `fs.readFileSync` only, not every filesystem-reading API; revisit it if the implementation
++   changes which call it reads through.
++ - Native Windows and real launchd operation are unexercised by the desk-service tests — they
++   stub `launchctl` and never touch the real service or a real win32 box.
+ -- `readme:check` fails on 5 missing-path problems in a worktree that lacks root dependencies
+ -  and a bench vendor extension — environmental, not a regression (same 5 since round 1).
++ 
+  ## Idempotence
+  
+  Re-running is the normal case: the second run prints `nothing to do — everything was already in

@@ -1,0 +1,74 @@
+diff --git a/apps/desk/test/app-listener.test.mjs b/apps/desk/test/app-listener.test.mjs
+index 7f0ad995..a820c8a9 100644
+--- a/apps/desk/test/app-listener.test.mjs
++++ b/apps/desk/test/app-listener.test.mjs
+@@ -10,7 +10,8 @@
+ // Drives the REAL desk server with two app manifests against a STUB `pi`
+ // that records its argv + cwd and speaks just enough RPC. Zero-dep.
+ // Run: node apps/desk/test/app-listener.test.mjs   (exit 0 = all PASS)
+-import { tmpDir, removeTmpDir } from "./tmp-dir.mjs";
++import { tmpDir } from "./tmp-dir.mjs";
++import { removeTmpDir } from "./tmp-dir.mjs";
+ import { spawn, execFile } from "node:child_process";
+ import fs from "node:fs";
+ import os from "node:os";
+diff --git a/docs/reviews/desk-page-retire-ci/build4-desk.log b/docs/reviews/desk-page-retire-ci/build4-desk.log
+new file mode 100644
+index 00000000..4dbb3313
+--- /dev/null
++++ b/docs/reviews/desk-page-retire-ci/build4-desk.log
+@@ -0,0 +1,12 @@
++PASS  apps/desk/test/app-listener.test.mjs              76 pass  6.6s
++PASS  apps/desk/test/buffer-caps.test.mjs               1 pass  0.3s
++PASS  apps/desk/test/host-rule.test.mjs                 30 pass  0.8s
++PASS  apps/desk/test/knowledge-home-isolation.test.mjs  1 pass  0.1s
++PASS  apps/desk/test/origin-rule.test.mjs               11 pass  0.4s
++PASS  apps/desk/test/page-retire.test.mjs               4 pass, 2 skip  5.7s
++PASS  apps/desk/test/pi-resolution.test.mjs             43 pass  1.3s
++PASS  apps/desk/test/pi-rpc-contract.test.mjs           10 pass  0.4s
++PASS  apps/desk/test/stage-key-persistence.test.mjs     2 pass  1.4s
++PASS  apps/desk/test/usage-line.test.mjs                6 pass  2.8s
++
++10 files: 10 PASS, 0 FAIL, 0 SKIP, 0 WARN · checks: 184 pass, 0 fail, 2 skip · 20.1s
+diff --git a/docs/reviews/desk-page-retire-ci/build4-report.md b/docs/reviews/desk-page-retire-ci/build4-report.md
+new file mode 100644
+index 00000000..9a241ce4
+--- /dev/null
++++ b/docs/reviews/desk-page-retire-ci/build4-report.md
+@@ -0,0 +1,14 @@
++# Build 4: test-runner source check
++
++- Restored the exact standalone tmpDir import in `apps/desk/test/app-listener.test.mjs`; kept removeTmpDir as a separate import.
++- Preserved build 3's awaited host shutdown, Windows taskkill tree termination and retrying helper cleanup unchanged.
++- The existing repository-wide source check covers all surviving test files touched by this lane. It found the combined import, not a new direct temporary-directory call.
++- Requirement: R-917, unchanged. No contract change, new rows, new tests, assertion edits or tunables.
++- Wrong/right pair: unchanged build 3 source fails the existing source check (exit 1); split imports pass it (exit 0). Logs: `source-before.log`, `source-after.log` in this folder.
++- `node scripts/test.mjs test-runner`: exit 0; 2 files pass, 64 checks pass.
++- `node scripts/test.mjs apps/desk/test`: exit 0; 10 files pass, 184 checks pass, 2 browser checks skip because Playwright is unavailable. Log: `build4-desk.log` in this folder.
++- `node scripts/code-map.mjs --check`: exit 0; 0 problems.
++- `node scripts/readme-check.mjs`: exit 0; 1041 claims, 0 problems.
++- `git diff --check`: exit 0.
++- Lane class: ordinary. No precedent departures or known-bug edits.
++- CI covers the full suite under AGENTS.md. No full suite, native Windows run, browser run, push or CI lookup performed here.
+diff --git a/docs/reviews/desk-page-retire-ci/source-after.log b/docs/reviews/desk-page-retire-ci/source-after.log
+new file mode 100644
+index 00000000..4f0ce7dc
+--- /dev/null
++++ b/docs/reviews/desk-page-retire-ci/source-after.log
+@@ -0,0 +1,4 @@
++PASS  packages/nana-pack/tests/test-runner-parallel.test.mjs  11 pass  33.4s
++PASS  packages/nana-pack/tests/test-runner.test.mjs           53 pass  30.9s
++
++2 files: 2 PASS, 0 FAIL, 0 SKIP, 0 WARN · checks: 64 pass, 0 fail, 0 skip · 64.7s
+diff --git a/docs/reviews/desk-page-retire-ci/source-before.log b/docs/reviews/desk-page-retire-ci/source-before.log
+new file mode 100644
+index 00000000..1dbb0a10
+--- /dev/null
++++ b/docs/reviews/desk-page-retire-ci/source-before.log
+@@ -0,0 +1,6 @@
++PASS  packages/nana-pack/tests/test-runner-parallel.test.mjs  11 pass  33.3s
++FAIL  packages/nana-pack/tests/test-runner.test.mjs           52 pass, 1 fail  30.9s  — exit 1
++      | FAIL the source check detects direct mkdtemp calls while ignoring only generated leak fixtures 
++
++2 files: 1 PASS, 1 FAIL, 0 SKIP, 0 WARN · checks: 63 pass, 1 fail, 0 skip · 64.6s
++failed: packages/nana-pack/tests/test-runner.test.mjs

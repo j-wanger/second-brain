@@ -1,0 +1,459 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index 96829d17..55556fef 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -4,7 +4,7 @@ The toolkit repo: adoption of pi, the nana pack, knowledge search, and project t
+ 
+ Support: macOS tested; lanes land without waiting for Windows; Windows runs on main after each land, and a red main blocks further lands; Linux and Windows run in hosted CI, where the Windows suite leg blocks release and the Linux suite leg does not; Linux has no recorded machine install; on Windows the Claude Code hooks run from the checkout and need Claude Code 2.1.139 or later, the pack's PATH commands are shims that need the bin folder on PATH, and the review and builder launchers run through node from the checkout with an npm-installed pi.
+ 
+-Startup: read `HANDOFF.md`; look up only affected `REQUIREMENTS.md` rows by ID (grep or requirements skill). Read the landscape document only for pi API questions.
++Startup: a seat reads `HANDOFF.md`; every session looks up only affected `REQUIREMENTS.md` rows by ID (grep or requirements skill). Read the landscape document only for pi API questions.
+ 
+ ## Objective contract
+ 
+@@ -59,7 +59,7 @@ See the seat guide for defaults and the roster command; the shared section below
+ <!-- nana:working-under-nana-pi begin -->
+ ## Working under nana-pi
+ 
+-The bullets below describe pi sessions; other runtimes receive only the surfaces listed here. At startup, read `HANDOFF.md`, look up affected `REQUIREMENTS.md` rows by ID (grep or the requirements skill), and read the landscape doc only for pi API questions.
++The bullets below describe pi sessions; other runtimes receive only the surfaces listed here. At startup, a seat reads `HANDOFF.md`; every session looks up affected `REQUIREMENTS.md` rows by ID (grep or the requirements skill) and reads the landscape doc only for pi API questions.
+ 
+ | Runtime | Context and rules | Checks and state |
+ |---|---|---|
+@@ -87,7 +87,7 @@ Objective: nearest project unless user-disabled; none for launcher-role children
+ 
+ ### Requirements-first
+ 
+-Change the applicable requirement row first, then tagged tests, then code. Keep evidence and status honest; consult the requirements skill and affected rows for the full contract.
++Validation first: name how to check the result before code, run it small and early, and add a test only when it pins a failure that happened, the main use of a kept feature, or a safety line (privacy, credentials, rm, identity, Windows paths). Change the affected requirement row first. In nana-pi this overrides the standards file's preventive tests, including its pin test per sealed tunable. Keep evidence and status honest; consult the requirements skill and affected rows for the full contract.
+ 
+ ### Navigation
+ 
+@@ -138,4 +138,4 @@ The suite also fails when HANDOFF's Next or Open for the owner section holds a l
+ 
+ ### The tree in briefs, reviews and lands
+ 
+-A lane brief names its feature as `Feature: FEAT-nnn · <label>`. A lane brief carries a Precedent section unless it is marked `Card: fix`. Both review launchers select known bugs from the brief's feature line.
++A lane brief names its feature as `Feature: FEAT-nnn · <label>`. A lane brief carries a Precedent section and a `Validation:` line unless it is marked `Card: fix`. Both review launchers select known bugs from the brief's feature line.
+diff --git a/OBJECTIVE.md b/OBJECTIVE.md
+index 3f8570ff..1388fdec 100644
+--- a/OBJECTIVE.md
++++ b/OBJECTIVE.md
+@@ -11,4 +11,4 @@
+ 
+ - A new lane opens only by editing the priority line above (one dated commit).
+ - Session close scores the session against the two lines: CLEAR, STRETCH, or CANNOT.
+-- Design leads machinery: must-meet tests come before code; surfaces are feel-validated by use.
++- Design leads machinery: name how to check the result before code; surfaces are feel-validated by use.
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index a13a0134..ca7bd261 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -341,7 +341,7 @@ Read by: A-089 · person: the seat inspects private per-launch context measureme
+ | R-3754 | WHEN a lane builder commits its home path or its scan fails, pi-worker shall keep leak hits or an unavailable reason and print diagnostics after build-end without changing outcome or exit. | implemented | `packages/nana-pack/tests/leak-scan.test.mjs::M7: lane end warns after build line without changing outcome or exit` |
+ | R-3755 | The build report shall print identical lines with or without the optional leaks field. | implemented | `packages/nana-pack/tests/leak-scan.test.mjs::M8: build report lines ignore optional leak metadata` |
+ | R-3756 | The leak scanner's sealed per-file byte cap shall be 4194304 bytes. | implemented | `packages/nana-pack/tests/leak-scan.test.mjs::seal: leak file cap is 4194304 bytes` |
+-| R-3747 | WHEN a function's return or raise changes, the planner prompt shall require one must-meet line per caller found at plan time by freshly searching the repo for the function's name and by running the project's map impact command, stating its observable contract, never "still works" alone, with an example naming a traceback and a NaN. | implemented | `packages/nana-pack/tests/builder-context.test.mjs::R-3747: planner requires fresh-search and map-impact caller contracts with traceback and NaN examples` |
++| R-3747 | WHEN a function's return or raise changes, the planner prompt shall require one Validation line per caller found at plan time by freshly searching the repo for the function's name and by running the project's map impact command, stating its observable contract, never "still works" alone, with an example naming a traceback and a NaN. | implemented | `packages/nana-pack/tests/builder-context.test.mjs::R-3747: planner requires fresh-search and map-impact caller contracts with traceback and NaN examples` |
+ | R-3733 | The builder preamble shall end with the frozen bc13 lessons section, delivered to both pi and Claude Code lane builders. | implemented | `packages/nana-pack/tests/builder-context.test.mjs::R-3733: frozen lessons end the preamble and reach both builder runtimes` |
+ | R-3734 | The builder private-helper rule shall direct dropping the leading underscore, updating existing callers, importing the public name and never importing a private name from another module, while requiring the brief to name a shared-module move. | implemented | `packages/nana-pack/tests/builder-context.test.mjs::R-3734: private helpers become public without unnamed shared moves` |
+ | R-3735 | WHEN a brief carries the line `Card: fix`, has a complete `Serves:` line and omits Precedent, pi-worker shall launch at any lane size with one stderr line naming the exception. | implemented | `packages/nana-pack/tests/builder-context.test.mjs::R-3735: fix cards without precedent launch at every lane size with one exception line` |
+@@ -837,7 +837,7 @@ Reads: A-061 · packages/nana-pack/bin/pi-worker.mjs
+ | R-3524 | WHEN a roster slot changes, set shall preserve a written top-level `lanes` and never add an absent one, while the resolver keeps lanes outside the roster object for older readers. | implemented | `packages/nana-pack/tests/nana-roster-set.test.mjs::R-3524: lanes stays outside roster, set keeps a written limit and never adds an absent one` |
+ | R-3525 | The rulings file shall replace the 2026-10-31 fixed build-cap bullet with exactly one final 2026-11-01 bullet directing each machine to its roster command's lanes line, default included, and allowing at most two more lanes in planning. | implemented | `packages/nana-pack/tests/rulings.test.mjs::R-3525: the final ruling points each machine to its roster limit and replaces the fixed cap` |
+ | R-2950 | The planner prompt shall list its instruction sources in winning-conflict order: the owner's words for the lane, the rulings file, this project's post-marker AGENTS.md section, the shared working pattern, and the prompt itself, naming pack files through `$HOME/nana-pi/` paths. | implemented | `packages/nana-pack/tests/planner-prompt.test.mjs::R-2950: planner prompt names its sources in conflict order and resolves pack paths` |
+-| R-2951 | The planner prompt shall request, in order, Purpose, marked Assumptions and Open choices, Questions for the owner, then Feature, threat model, Precedent, Outside precedent and must-meet tests, with the specified purpose for a fix. | implemented | `packages/nana-pack/tests/planner-prompt.test.mjs::R-2951: planner prompt requests Questions for the owner in plan-section order` |
++| R-2951 | The planner prompt shall request, in order, Purpose, marked Assumptions and Open choices, Questions for the owner, then Feature, threat model, Precedent, Outside precedent and Validation, with the specified purpose for a fix. | implemented | `packages/nana-pack/tests/planner-prompt.test.mjs::R-2951: planner prompt requests Questions for the owner in plan-section order` |
+ | R-2952 | WHEN a new capability has no agreed reading, the planner prompt shall define an agreed reading as the owner's words already choosing one meaning and request two or three readings with consequences, a recommended pick and no plan. | implemented | `packages/nana-pack/tests/planner-prompt.test.mjs::R-2952: without an agreed reading the planner returns readings and no plan` |
+ | R-2953 | The planner prompt shall state the forecast, earlier-plan grounding and map-impact plus literal-search rules, and name no `docs/reviews/` path or `must-meet.md`. | implemented | `packages/nana-pack/tests/planner-prompt.test.mjs::R-2953: planner prompt pins its planning and forecast rules without scratch-plan pointers` |
+ | R-2954 | The planner prompt shall specify parser-compatible Feature and Precedent forms and direct the planner to read the feature's known-bug file when present. | implemented | `packages/nana-pack/tests/planner-prompt.test.mjs::R-2954: a plan in the prompt form passes brief parsing and precedent checking` |
+@@ -859,13 +859,14 @@ Reads: A-061 · packages/nana-pack/bin/pi-worker.mjs
+ | R-3011 | WHEN the planner returns readings instead of a plan, the planner prompt shall put the top questions for each reading in the same message. | implemented | `packages/nana-pack/tests/planner-prompt.test.mjs::R-3011: readings put the top questions for each reading in the same message` |
+ | R-3012 | The seat guide shall direct the seat to post a plan's questions as one `ask` issue before building, labelled `blocking` if any cost is `hard to undo` and `optional` otherwise, with a blocking title ending `(default: go)`. | retired | Removed by rules-lessons; plan questions stay in the plan and report. |
+ | R-3013 | WHILE a plan's questions issue is blocking, the seat guide shall direct the seat to wait for the owner's answer, report `YOUR CALL` and start other lanes; an optional build starts on defaults and differing answers go in the next brief; `None.` posts nothing. | retired | Removed by rules-lessons; builds no longer wait on a plan-question issue. |
+-| R-3030 | The planner prompt shall order Feature, Threat model, Precedent, Outside precedent and Must-meet tests without making Outside precedent optional. | implemented | `packages/nana-pack/tests/planner-prompt.test.mjs::R-3030: planner prompt makes Outside precedent part of the required section order` |
++| R-3030 | The planner prompt shall order Feature, Threat model, Precedent, Outside precedent and Validation without making Outside precedent optional. | implemented | `packages/nana-pack/tests/planner-prompt.test.mjs::R-3030: planner prompt makes Outside precedent part of the required section order` |
+ | R-3031 | Under Outside precedent, the planner prompt shall require one open-source project for the lane's main part, its licence, an `adopt`, `borrow` or `skip` call with a reason, any other public reference after it, or `none:` with where the planner looked. | implemented | `packages/nana-pack/tests/planner-prompt.test.mjs::R-3031: planner prompt requires a licensed outside project or a located none` |
+ | R-732 | pi-worker shall run a worker under the same watchdog while importing no ledger module, recording nothing and touching no ledger file. | retired | R-2603 narrows it to the review ledger; lane builds keep build records, R-2596. |
+ | R-733 | pi-worker shall refuse review options before running anything. | implemented | `packages/nana-pack/tests/review-ledger-launch.test.mjs::pi-worker refuses review options (--item)` |
+ | R-734 | A worker shall succeed when pi exits 0 with non-empty output, with no review shape required. | implemented | `packages/nana-pack/tests/review-ledger-state.test.mjs::a worker reply with NO review token succeeds (exit 0, output written)` |
+ | R-735 | A worker shall not be retried by default. | implemented | `packages/nana-pack/tests/review-ledger-state.test.mjs::a failing worker is NOT retried by default (1 attempt, exit 1)` |
+ | R-3948 | IF a lane brief lacks a nonempty `Serves:` line naming a numbered roadmap step with its contribution or `owner YYYY-MM-DD` with the owner's words, THEN pi-worker shall refuse before starting pi, while accepting either complete form with LF, CRLF, trailing whitespace or no final newline. | implemented | `packages/nana-pack/tests/brief-check.test.mjs::R-3948: Serves refuses missing empty and malformed values and launches complete roadmap or owner forms` |
++| R-3986 | IF a lane brief lacks `Card: fix` and a nonempty `Validation:` line, THEN pi-worker shall refuse before starting pi with one line naming the form. | implemented | `packages/nana-pack/tests/brief-check.test.mjs::R-3986: Validation refuses missing or empty feature briefs before pi and accepts complete or fix briefs` |
+ | R-3949 | The lane brief vocabulary shall seal the alignment label as `Serves:`. | implemented | `packages/nana-pack/tests/brief-check.test.mjs::R-3949: the alignment label is sealed as Serves:` |
+ | R-3950 | The standing rulings shall carry roadmap-first launches, validation-first precedence, decision-changing adversary points, the exploration bar, bounded autonomy, real runs, simple designs, parked pi-durable and the reduction keep list. | untested | Guidance moved from private memory; checked by reading and prompt composition, not a new wording test. |
+ | R-3951 | The seat guide shall carry current-base measurement and reproduction, class fixes after a second fix, main-deletion preservation, date checks, sibling defect sweeps, side-by-side classifier checks, priority measures and pre-launch alignment judgement. | untested | Condensed seat procedures; checked by reading and prompt composition. |
+@@ -931,7 +932,7 @@ Reads: A-061 · packages/nana-pack/bin/pi-worker.mjs
+ | R-966 | The pack documentation and seat guide shall describe lane mode and its limits, with local overrides after the shared marker region. | implemented | `packages/nana-pack/tests/templates-working.test.mjs::working pattern names lane launcher and keeps local overrides after marker region`, `packages/nana-pack/tests/templates-working.test.mjs::pack README documents lane preamble, write gap, ceiling, and trust notice` |
+ | R-628 | The canonical builder preamble shall forbid pnpm, npm, and npx install, exec, add, and dlx operations at a worktree root. | implemented | `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble forbids the named package-manager operations at a worktree root` |
+ | R-1110 | The canonical builder preamble shall state the twelve original builder rules. | retired | Replaced 2026-11-01 by R-3436, which preserves the unchanged rules and replaces the local-full-suite and CI-wait instructions. |
+-| R-3436 | The builder preamble shall retain R-1110's unchanged rules, replace its three obsolete lines with touched-tests-before-commit, no builder pushes, and branch/full-SHA/seat-check reporting, and say to run the full suite unless the repository's AGENTS.md says CI covers it, with the lock and exit-code instructions, exactly once. | implemented | `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble carries: wrong code first`, `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble carries: must-meet tests and no other new test, with the seal-test exception`, `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble carries: await every async case`, `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble carries: CRLF and whitespace cases`, `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble carries: IDs from the brief's range`, `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble carries: no suite test runs a seat script`, `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble carries: no unnamed test deleted`, `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble carries: touched tests before each commit`, `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble carries: seat checks before DONE`, `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble carries: long output outside the repository and no raw output committed`, `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble carries: no builder push`, `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble carries: branch tip and seat checks in the report`, `packages/nana-pack/tests/worker-lane.test.mjs::R-3436: the preamble runs the full suite unless AGENTS says CI covers it, and contains none of the replaced lines`; FEAT-008, replaces R-1110. |
++| R-3436 | The builder preamble shall retain its safety and reporting rules, use brief-named validation and eligible tests instead of preventive tests, replace its three obsolete lines with touched-tests-before-commit, no builder pushes, and branch/full-SHA/seat-check reporting, and say to run the full suite unless the repository's AGENTS.md says CI covers it, with the lock and exit-code instructions, exactly once. | implemented | `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble carries: validation first`, `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble carries: brief-named eligible tests`, `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble carries: await every async case`, `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble carries: CRLF and whitespace cases`, `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble carries: IDs from the brief's range`, `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble carries: no suite test runs a seat script`, `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble carries: no unnamed test deleted`, `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble carries: touched tests before each commit`, `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble carries: seat checks before DONE`, `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble carries: long output outside the repository and no raw output committed`, `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble carries: no builder push`, `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble carries: branch tip and seat checks in the report`, `packages/nana-pack/tests/worker-lane.test.mjs::R-3436: the preamble runs the full suite unless AGENTS says CI covers it, and contains none of the replaced lines`; FEAT-008, replaces R-1110. |
+ | R-1140 | The seat guide `packages/nana-setup/claude/rules/nana-seat.md` shall state each of its retained rules, the one-reviewer-plus-CI rule and R-3536's role-launch rule exactly once, each as its own bullet, and hold no other bullet, numbered or not: launch in the background and end the turn, one foreground command in pi; first-look after build 1 on any page a person looks at, with its mode flags and one owner question; outside reader after first-look on product-page lanes, its top new finding in the owner report and known-bug lines only for real defects; no reading or judging of partial work and no re-run of checks while a builder or reviewer runs; act on its completion notification or a monitor's failure or stall signal, in that turn; verify once at the end; findings back in the next brief; before the turn ends, name and start the work that waits on nothing else, each lane's own steps staying in order; the full suite run whole, never in parts, no long run split while a full suite runs on the same machine, and a check that fails on a time limit re-run alone before it counts as a failure; no more lanes building than this machine's roster command's lanes line allows and two more in planning, a lane in planning having no build yet and no builder working in it, and a lane counting as building from its first build until it lands or closes; the builder preamble and review standard named, not restated; one brief checklist under R-3898, with no plan-question posting or answer-wait bullets; automatically save quoted owner learning on enabled personal machines to both stores until delivery, show saves for veto and confirm only an explicit owner yes; UI build briefs from the canonical template, with seat picks by default and owner stars replacing them. | retired | Validation-first CI fix: the fixed inventory no longer constrains guide additions. Former evidence: `packages/nana-setup/tests/seat-rule.test.mjs::seat guide holds only retained rules and the brief checklist`, `packages/nana-setup/tests/seat-rule.test.mjs::seat guide carries: launch in the background and end the turn`, `packages/nana-setup/tests/seat-rule.test.mjs::seat guide carries: no reading or judging partial work mid-run`, `packages/nana-setup/tests/seat-rule.test.mjs::seat guide carries: act on completion or a monitor's failure or stall`, `packages/nana-setup/tests/seat-rule.test.mjs::seat guide carries: verify once at the end`, `packages/nana-setup/tests/seat-rule.test.mjs::seat guide carries: findings back in the next brief`, `packages/nana-setup/tests/seat-rule.test.mjs::seat guide carries: no more lanes building than the roster command's lanes line, two in planning, each slot defined`, `packages/nana-setup/tests/seat-rule.test.mjs::seat guide carries: name and start independent work before the turn ends, lane steps in order`, `packages/nana-setup/tests/seat-rule.test.mjs::seat guide carries: full suite whole, no split beside a full suite, a time-limit failure re-run alone`, `packages/nana-setup/tests/seat-rule.test.mjs::seat guide carries: preamble and review standard named, not restated` |
+ | R-1141 | The seat guide shall open, before its first bullet, with one sentence that scopes it to the session that launches builders and reviewers and says a session started as a builder or reviewer skips it. | untested | Validation-first CI fix removes the exact scope-sentence pin. |
+ | R-3020 | WHEN nana-setup install runs, THEN it shall install nana-seat.md in pi's active agent directory as a link to the canonical Claude rule on POSIX or a byte-equal Windows copy, with the manifest-owned path removed by uninstall. | implemented | `packages/nana-setup/tests/rulings-install.test.mjs::install installs the pi seat guide and uninstall removes its manifest-owned link` |
+@@ -3330,7 +3331,7 @@ declared `exempt` with their reasons. Generated and checked by `npm run map` /
+ | R-2661 | WHEN a mapped non-test module outside the declared tree-kill exceptions holds a code line that starts taskkill or signals a negative pid, the scan shall name that file and line and fail the suite. | retired | `packages/nana-pack/tests/process-tree.test.mjs::R-2661: the tree-kill scan names each planted taskkill or negative-pid line outside the exceptions, and finds none in the repository` |
+ | R-2663 | The shipped rulings file shall carry exactly one dated ruling that a helper's second caller imports it rather than copying it, and that the plan's Precedent section names any move of a private helper to a shared module. | implemented | `packages/nana-pack/tests/rulings.test.mjs::R-2663: the rulings file carries one dated ruling that a helper's second caller imports it and the plan names any move` |
+ | R-920 | The standards rule shall stay one screen, imperative, and distinct from nana-soul.md. | untested | astra r1 2026-10-04 (EARS form batch B gap audit): no record pins "imperative, and distinct from nana-soul.md"; 6b worklist. |
+-| R-1301 | The coding standards and the requirements skill shall write one requirement row per must-meet test, no wider than the test, and ask every land's reviewer whether the feature works for its user. | implemented | `packages/nana-setup/tests/skills-and-standards.test.mjs::R-1301: the coding standards and the requirements skill write one row per must-meet test no wider than the test, and drop clause-by-clause pinning` |
++| R-1301 | The coding standards shall write one requirement row per must-meet test, no wider than the test, and ask every land's reviewer whether the feature works for its user. | implemented | `packages/nana-setup/tests/skills-and-standards.test.mjs::R-1301: the coding standards and the requirements skill write one row per must-meet test no wider than the test, and drop clause-by-clause pinning` |
+ | R-1480 | The coding standards rule, the requirements skill and the shared G-005 row shall each carry the words "a pi extension's default export counts as its named entry point". | implemented | `packages/nana-setup/tests/skills-and-standards.test.mjs::R-1480: the coding standards rule, the requirements skill and the shared G-005 row each say a pi extension's default export counts as its named entry point` |
+ | G-001 | WHEN a value tunes behaviour (a threshold, cap, weight, budget, timeout, port, path, model name, seed or vocabulary), it shall be defined once in a declared configuration surface and read by name. A contract number is a sealed tunable in that surface with provenance naming its row, pinned by one test, and a retune is a requirement diff first. | untested | — |
+ | G-002 | Every tunable shall carry its provenance beside its definition: the source and date for a measured value, or the word chosen and the reason for a chosen one. | untested | — |
+diff --git a/packages/nana-pack/README.md b/packages/nana-pack/README.md
+index 341401fd..9a7b3fb7 100644
+--- a/packages/nana-pack/README.md
++++ b/packages/nana-pack/README.md
+@@ -564,6 +564,8 @@ Before starting either runtime, lane mode prints the checked entry count, HEAD s
+ 
+ Every lane brief, including `Card: fix`, also needs `Serves: roadmap step <N>` plus one sentence on its contribution to OBJECTIVE.md, or `Serves: owner YYYY-MM-DD` plus the owner's words. Missing, empty or malformed values refuse before the lock or builder. LF, CRLF, trailing spaces or tabs and no final newline are accepted. This checks completeness, not alignment: before launch the seat re-reads the priority and judges the best use of its slot. Role and legacy workers do not require this line.
+ 
++A non-fix lane brief also needs a nonempty `Validation:` line naming the run that checks the result and what it must show. Missing or empty values refuse after the Serves check and before the lock or builder; `Card: fix` may omit it. Slot launches are unchanged.
++
+ Lane launches set `NANA_WORKTREE_ROOT` and `NANA_ROLE=worker`; a Claude Code launch also sets the sealed child values described above. The gate refuses edit/write targets outside that root and the temporary roots it counts: the real `os.tmpdir()`, and on Windows a differing `TMP` too — except a temp folder that resolves to a drive or filesystem root, the home folder, or a folder above the home folder, which does not count. `/tmp` is a separate rule on every system but Windows: it counts as a temporary root regardless, even when it resolves under the home folder. Each target is judged at the path pi's own edit/write tools actually write it to — pi's `~`, `@` and `file://` forms are expanded first — and every root and target is compared by its true on-disk spelling (case, 8.3 short names, and symlinks all fold to the same real path), not by the literal string typed. This does not cover writes performed by bash or another process. The gate is advisory; the sandbox/container is the boundary.
+ 
+ Lane mode holds an exclusive-create pid lock file for the worker lifetime. Any existing lock refuses the launch, naming its path and recorded pid when readable; a later launch never reclaims it automatically. The hard-stop watcher releases only a lock that still names its pi-worker and only after the recorded builder group is gone; on Windows it keeps the lock for a builder launched through `cmd.exe`. A builder's tool command in its own process group can still outlive that builder group. Before removing a lock by hand, confirm that no builder process group or tool process for that worktree is running. The lane wall-clock ceiling is **28,800 seconds (8 hours)**; `--max-secs N` overrides it for one launch. The ceiling kills the entire builder process group and reports FAILED. If no affirmative trust record covers the worktree, the launcher prints a legacy `trust: none for <worktree>` notice and continues. The pack no longer runs per-edit commands. After taking the lock, a lane build appends a start record before the builder starts and an end record before releasing the lock on each handled exit. Its final build-record stderr line gives this build's outcome, elapsed minutes and recorded cost, followed by the lane summary.
+diff --git a/packages/nana-pack/lib/brief-config.mjs b/packages/nana-pack/lib/brief-config.mjs
+index c8c3b5ca..c7f7c249 100644
+--- a/packages/nana-pack/lib/brief-config.mjs
++++ b/packages/nana-pack/lib/brief-config.mjs
+@@ -2,7 +2,7 @@
+  * @module packages/nana-pack/lib/brief-config.mjs
+  * @purpose Define sealed vocabulary and bounded git-list output for lane brief completeness checks.
+  * @inputs none
+- * @outputs Precedent, fix-card, Serves and feature-line tokens, accepted trailing punctuation, and git output cap.
++ * @outputs Precedent, fix-card, Serves, Validation and feature-line tokens, accepted trailing punctuation, and git output cap.
+  * @effects none
+  * @errors none
+  */
+@@ -16,6 +16,8 @@ export const FEATURE_LINE_PREFIX = "Feature: ";
+ export const FIX_CARD_LINE = "Card: fix";
+ /** Contract (memory-sort plan, R-3949): lane briefs declare their priority contribution. */
+ export const SERVES_LINE_PREFIX = "Serves:";
++/** Contract (T1 plan, R-3986): follows the Serves completeness precedent. */
++export const VALIDATION_LINE_PREFIX = "Validation:";
+ /** Measured: 263 list entries in 110 of 388 tracked build briefs end a path-like first token with `:`; 106 in 72 with `,` (2026-10-22 adversary M2). */
+ export const PRECEDENT_TRAILING_PUNCTUATION = ",;.):";
+ /** Chosen: 65,536 bytes is about four times the largest real-brief path listing measured on 2026-10-22 and stays below Node's 1 MiB default. */
+diff --git a/packages/nana-pack/lib/brief-precedent.mjs b/packages/nana-pack/lib/brief-precedent.mjs
+index 4c021430..4a7ff858 100644
+--- a/packages/nana-pack/lib/brief-precedent.mjs
++++ b/packages/nana-pack/lib/brief-precedent.mjs
+@@ -1,6 +1,6 @@
+ /**
+  * @module packages/nana-pack/lib/brief-precedent.mjs
+- * @purpose Check a lane brief's precedent, Serves completeness and feature context against its worktree's injected HEAD reader.
++ * @purpose Check a lane brief's precedent, Serves and Validation completeness and feature context against its worktree's injected HEAD reader.
+  * @inputs Brief text or path, worktree root, an injected git runner, and tracked paths for pure predicates.
+  * @outputs Parsed entries, path judgments, or the worker-compatible refusal/launch line and known-bug path.
+  * @effects disk (the launch check reads the brief and regular known-bug file metadata)
+@@ -8,7 +8,7 @@
+  */
+ import { readFileSync, statSync } from "node:fs";
+ import * as path from "node:path";
+-import { FEATURE_LINE_PREFIX, FIX_CARD_LINE, PRECEDENT_LIST_MAX_BYTES, PRECEDENT_NONE, PRECEDENT_QUOTE_CAP, PRECEDENT_SECTION, PRECEDENT_TRAILING_PUNCTUATION, SERVES_LINE_PREFIX } from "./brief-config.mjs";
++import { FEATURE_LINE_PREFIX, FIX_CARD_LINE, PRECEDENT_LIST_MAX_BYTES, PRECEDENT_NONE, PRECEDENT_QUOTE_CAP, PRECEDENT_SECTION, PRECEDENT_TRAILING_PUNCTUATION, SERVES_LINE_PREFIX, VALIDATION_LINE_PREFIX } from "./brief-config.mjs";
+ import { isNamed } from "./frontier-config.mjs";
+ import { KNOWN_BUGS_DIR } from "./known-bugs-config.mjs";
+ import { scanListSections } from "./markdown-list-sections.mjs";
+@@ -66,7 +66,7 @@ function normalizeEntry(entry) {
+ 	return { kind: unsafe ? "invalid-path" : "path", value, line: entry.line, bullet };
+ }
+ 
+-/** Parse the first Precedent section, Feature and Serves lines, and explicit fix-card marker. */
++/** Parse the first Precedent section, Feature, Serves and Validation lines, and explicit fix-card marker. */
+ export function readBrief(text) {
+ 	const source = text.startsWith("\uFEFF") ? text.slice(1) : text;
+ 	const section = scanListSections(source, {
+@@ -81,14 +81,16 @@ export function readBrief(text) {
+ 	let feature = null;
+ 	let fixCard = false;
+ 	let serves = null;
++	let validation = null;
+ 	for (const line of source.split(/\r\n|\r|\n/)) {
+ 		const trimmed = line.replace(/[ \t]+$/u, "");
+ 		if (trimmed === FIX_CARD_LINE) fixCard = true;
+ 		if (serves === null && trimmed.startsWith(SERVES_LINE_PREFIX)) serves = trimmed.slice(SERVES_LINE_PREFIX.length).trim();
++		if (validation === null && trimmed.startsWith(VALIDATION_LINE_PREFIX)) validation = trimmed.slice(VALIDATION_LINE_PREFIX.length).trim();
+ 		const match = featurePattern.exec(trimmed);
+ 		if (match && feature === null) feature = match[1];
+ 	}
+-	return { precedent: section ? section.entries.map(normalizeEntry) : null, feature, fixCard, serves };
++	return { precedent: section ? section.entries.map(normalizeEntry) : null, feature, fixCard, serves, validation };
+ }
+ 
+ /** Folder-aware membership against paths returned by git ls-tree. */
+@@ -147,6 +149,9 @@ export function checkBriefForLaunch({ briefPath, worktreeRoot, gitRunner }) {
+ 	if (!/^(?:roadmap step [1-9]\d*\b|owner \d{4}-\d{2}-\d{2}\b)[ \t]*(?:[:—–-][ \t]*)?[^\s:—–-].*$/u.test(parsedBrief.serves ?? "")) {
+ 		return refusal(`${SERVES_LINE_PREFIX} name roadmap step <N> plus this lane's contribution, or owner YYYY-MM-DD plus the owner's words`);
+ 	}
++	if (!parsedBrief.fixCard && !parsedBrief.validation) {
++		return refusal(`${VALIDATION_LINE_PREFIX} name the run that checks the result and what it must show, or mark a small fix brief Card: fix`);
++	}
+ 	let knownBugRelative = "none";
+ 	let knownBugPath = null;
+ 	if (parsedBrief.feature) {
+diff --git a/packages/nana-pack/prompts/builder-preamble.md b/packages/nana-pack/prompts/builder-preamble.md
+index 8330269a..676dfed6 100644
+--- a/packages/nana-pack/prompts/builder-preamble.md
++++ b/packages/nana-pack/prompts/builder-preamble.md
+@@ -20,10 +20,8 @@ Scope
+ - Keep gate-trigger text out of bash command strings.
+ 
+ Tests
+-- Follow requirement diff → tagged tests → code.
+-- Write the must-meet tests your brief names and no other new test, except the one test that pins each new sealed tunable. Edit an existing test only where your change makes it false, and list each such edit in your report.
+-- Wrong code first: run each new test against the obvious wrong implementation and see it fail before you write the code.
+-- Mutation proof breaks the CODE, never inverts the assertion.
++- Change the affected requirement rows first, then the code. Run the validation your brief names, small and early, and report its command and result.
++- Write only the new tests your brief names: a test pins a failure that happened, the main use of a kept feature, or a safety line (privacy, credentials, rm, identity, Windows paths). Edit an existing test only where your change makes it false, and list each such edit in your report.
+ - A test harness awaits every async case under a per-case limit.
+ - A change that reads text line by line gets CRLF, trailing space or tab, and no-final-newline cases.
+ - No test writes the repository it runs in; put fixtures in the OS temp directory.
+@@ -45,7 +43,7 @@ Before you report
+ 
+ Report shape:
+ First line: `VERDICT: DONE`, `VERDICT: PARTIAL` or `VERDICT: BLOCKED`.
+-Then commits; per item, files, rows, mutation pairs, commands and exit codes; the branch, the tip's full SHA and the seat checks run on it, or the full-suite summary line with its check count where you ran it; and what was not done.
++Then commits; per item, files, rows, the validation run and its result, commands and exit codes; the branch, the tip's full SHA and the seat checks run on it, or the full-suite summary line with its check count where you ran it; and what was not done.
+ 
+ ## Lessons from earlier work
+ Lessons from earlier work on this repository (project memory):
+diff --git a/packages/nana-pack/prompts/planner.md b/packages/nana-pack/prompts/planner.md
+index b6f38b2a..b12894e1 100644
+--- a/packages/nana-pack/prompts/planner.md
++++ b/packages/nana-pack/prompts/planner.md
+@@ -19,7 +19,7 @@ Then write **Questions for the owner**. Write each question as five labelled lin
+ 
+ When you return readings instead of a plan, put the top questions for each reading in the same message.
+ 
+-Then write the **Feature** line, **Threat model**, **Precedent**, **Outside precedent**, and **Must-meet** tests.
++Then write the **Feature** line, **Threat model**, **Precedent**, **Outside precedent**, and **Validation**.
+ Write `Serves: roadmap step <N>` plus one sentence on this lane's contribution to OBJECTIVE.md, or `Serves: owner YYYY-MM-DD` plus the owner's words. This declares a contribution; it does not prove alignment.
+ 
+ An agreed reading is the owner's own words that already choose one meaning, such as a pre-written plan, a pick, or a go on a slate line that described the lane. For new capability without an agreed reading, return two or three readings of the intent, each with its consequences, recommend a pick, and do not write a plan. A fix that restores agreed behaviour plans straight away.
+@@ -30,12 +30,12 @@ An earlier plan is grounding for a decision it records, never a format to copy.
+ Run `npm run map:search -- "<need>"` for each part of the lane; under Precedent, name what you took from the results, adding to your own list rather than replacing it.
+ For code files, use the project's map impact command to forecast callers and tests. For files the map does not cover, search tests and checkers for the path and every literal the change breaks.
+ 
+-Write the Feature line at the start of a line as `Feature: FEAT-nnn · <label>`. Write every plan section, from Purpose through Must-meet, as a `##` heading. Under **Precedent**, each entry names one tracked path, in backticks or as its first word, or uses `none: <reason>`. A leading code span wins; otherwise, when the first word has no slash or file extension, the first backticked span wins if present; otherwise the first word wins. Under **Outside precedent**, name one open-source project for the lane's main part, with its licence and one of `adopt`, `borrow` or `skip` and a reason; put any other public reference after it. When none applies, write `none:` with where you looked. Read the feature's known-bug file when one exists.
++Write the Feature line at the start of a line as `Feature: FEAT-nnn · <label>`. Write every plan section, from Purpose through Validation, as a `##` heading. Under **Precedent**, each entry names one tracked path, in backticks or as its first word, or uses `none: <reason>`. A leading code span wins; otherwise, when the first word has no slash or file extension, the first backticked span wins if present; otherwise the first word wins. Under **Outside precedent**, name one open-source project for the lane's main part, with its licence and one of `adopt`, `borrow` or `skip` and a reason; put any other public reference after it. When none applies, write `none:` with where you looked. Read the feature's known-bug file when one exists.
+ 
+ For a reused helper, write its Precedent entry as `call <symbol> (<path:lines>) rather than re-implementing it — <what it does>`. In the actual bullet, leave call and the symbol unbackticked and put only the path and line reference in the first code span, inside the parentheses, so the parser selects the path. If it is private, drop the leading underscore, update its existing callers, and import the public name; never import a private name from another module. A move to a shared module needs the brief to name it.
+ Mark small fix briefs with the line `Card: fix`; those briefs may omit Precedent. Plans and feature briefs still require Precedent.
+ 
+-For each must-meet test, say what it proves and what exact sentence or result it pins. Keep tests to the requirements of the change.
++Under **Validation**, name the run that checks the result, its input and the exact result it must show; the brief carries it as one `Validation:` line. Name a new test only when it pins a failure that happened, the main use of a kept feature, or a safety line (privacy, credentials, rm, identity, Windows paths), or where the project's own rules require one, and say what it pins. Do not demand new tests.
+ 
+ ## Lessons for plans and adversary briefs
+ 
+@@ -50,4 +50,4 @@ For portable fixtures, resolve expected temp paths with `fs.realpathSync.native`
+ For a format written by several repositories, inventory shapes from every writer before tightening its parser; pin each corpus to a commit and recount on the current base. Validate a hand-written lexer against the language's own tokenizer rather than accumulating guessed boundary cases. Give drafters the request's exact words and a row/file budget; put untraceable additions under options, not requirements.
+ 
+ Tracked plans and briefs use repo-relative paths or `~/...`, never absolute home or temp paths. Run the identity scan before committing them.
+-When a change alters what a function returns or raises, list each caller found at plan time by freshly searching the repo for the function's name and by running the project's map impact command as its own must-meet line stating the caller's observable contract, never just "still works". For example: "the report has no NaN; the CLI exits non-zero with a message, never a traceback".
++When a change alters what a function returns or raises, list each caller found at plan time by freshly searching the repo for the function's name and by running the project's map impact command as its own Validation line stating the caller's observable contract, never just "still works". For example: "the report has no NaN; the CLI exits non-zero with a message, never a traceback".
+diff --git a/packages/nana-pack/skills/requirements/SKILL.md b/packages/nana-pack/skills/requirements/SKILL.md
+index 233b9d7c..9d1cf5ed 100644
+--- a/packages/nana-pack/skills/requirements/SKILL.md
++++ b/packages/nana-pack/skills/requirements/SKILL.md
+@@ -19,20 +19,21 @@ contradicts the row; the cell carries the residual) · `retired`.
+ Evidence in a sibling repo is cited with the repo as a prefix and that repo's own test directory
+ (`other-repo:test/x.test.mjs::title`), lives in that repo's suite, and is exempt from the local rail.
+ 
+-## 1. The workflow — diff, then tests, then code
++## 1. The workflow — validation, rows, then code
+ 
+-New behaviour is a **requirement diff first**. In order, every time:
++In order, every time:
+ 
+-1. **Diff the rows.** Add one row per must-meet test, written no wider than the test; retire a
+-   row the change removes. Never renumber. Write the row before you decide the design — if you
+-   cannot state it as one falsifiable `shall` sentence, you do not yet know what you are
+-   building.
+-2. **Write the tests, carrying the markers.** A `# req: R-001` (Python) or `// req: R-001`
++1. **Name the validation.** State the run, its input and the exact result it must show.
++2. **Diff the rows.** Add one row per behaviour, no wider than its check; retire a row the
++   change removes. Never renumber. Write the row before code as one falsifiable `shall` sentence.
++3. **Write only the tests the brief names, carrying the markers.** Add a test only when it pins
++   a failure that happened, the main use of a kept feature, or a safety line (privacy,
++   credentials, rm, identity, Windows paths). Do not demand new tests. A `# req: R-001` (Python) or `// req: R-001`
+    (JS/TS) comment directly above the test's call declares the rows that test evidences.
+    Stacked markers merge into one declaration. A new row lands `planned` or `untested` with
+    no marker, or `implemented` with the marker and the test green — never `implemented` ahead
+    of the test.
+-3. **Then the code.** The suite is the gate; the rail is what keeps the ledger honest.
++4. **Then the code.** The suite is the gate; the rail is what keeps the ledger honest.
+ 
+ The rail fails the suite when a status disagrees with the markers: an `implemented` row with
+ no marker and no external evidence, an `untested`/`planned`/`violated` row that a marker
+diff --git a/packages/nana-pack/tests/brief-check.test.mjs b/packages/nana-pack/tests/brief-check.test.mjs
+index 053ccf8a..a0993df4 100644
+--- a/packages/nana-pack/tests/brief-check.test.mjs
++++ b/packages/nana-pack/tests/brief-check.test.mjs
+@@ -79,7 +79,7 @@ for (const [label, value, accepted] of [
+ 	["owner", "owner 2026-11-08: run this lane.", true],
+ ]) {
+ 	for (const [ending, suffix] of [["\n", "\n"], ["\r\n", " \t\r\n"], ["\n", ""]]) {
+-		const text = `Precedent:${ending}- seed${ending}${value === null ? "" : `Serves: ${value}${suffix}`}`;
++		const text = `Validation: fixture run.${ending}Precedent:${ending}- seed${ending}${value === null ? "" : `Serves: ${value}${suffix}`}`;
+ 		const brief = writeBrief("serves.md", text);
+ 		fs.rmSync(marker, { force: true });
+ 		const launched = runWorker(brief);
+@@ -94,6 +94,25 @@ check("R-3948: Serves refuses missing empty and malformed values and launches co
+ // req: R-3949
+ check("R-3949: the alignment label is sealed as Serves:", briefConfig.SERVES_LINE_PREFIX === "Serves:");
+ 
++// The adopted context-trim plan still demanded preventive tests; launch must name validation.
++const validationResults = [];
++for (const [label, value, fix, accepted] of [
++	["missing", null, false, false], ["empty", "", false, false], ["whitespace", " \t", false, false],
++	["complete", "fixture run shows success", false, true], ["fix", null, true, true],
++]) {
++	for (const [ending, suffix] of [["\n", "\n"], ["\r\n", " \t\r\n"], ["\n", ""]]) {
++		const text = `\uFEFFServes: roadmap step 3: validate launches.${ending}Precedent:${ending}- seed${ending}${fix ? `Card: fix${ending}` : ""}## Validation${ending}${value === null ? "" : `Validation: ${value}${suffix}`}`;
++		const brief = writeBrief("validation.md", text);
++		fs.rmSync(marker, { force: true });
++		const launched = runWorker(brief);
++		validationResults.push({ label, ending, suffix, ok: launched.status === (accepted ? 0 : 1) &&
++			fs.existsSync(marker) === accepted && (accepted || selectedLine(launched.stderr) ===
++			"pi-worker: lane refused: Validation: name the run that checks the result and what it must show, or mark a small fix brief Card: fix") });
++	}
++}
++// req: R-3986
++check("R-3986: Validation refuses missing or empty feature briefs before pi and accepts complete or fix briefs", validationResults.every((r) => r.ok), JSON.stringify(validationResults.filter((r) => !r.ok)));
++
+ // Literal compatibility fixtures from anatomy-label-check, ci-suite,
+ // ci-timing-records and build-records briefs/plans (copied, never read at runtime).
+ const compatibility = [
+@@ -131,7 +150,7 @@ const selectionCases = [
+ const selectionResults = [];
+ for (const [bullet, expected] of selectionCases) {
+ 	for (const ending of ["\n", "\r\n", ""]) {
+-		const text = `Serves: roadmap step 3: exercise selection.\n## Precedent\n${bullet} \t`.replaceAll("\n", ending === "\r\n" ? "\r\n" : "\n") + ending;
++		const text = `Serves: roadmap step 3: exercise selection.\nValidation: fixture run.\n## Precedent\n${bullet} \t`.replaceAll("\n", ending === "\r\n" ? "\r\n" : "\n") + ending;
+ 		const brief = writeBrief("selection.md", text);
+ 		fs.rmSync(marker, { force: true });
+ 		const launched = runWorker(brief);
+diff --git a/packages/nana-pack/tests/build-records.test.mjs b/packages/nana-pack/tests/build-records.test.mjs
+index 84feee19..68cb8ad5 100644
+--- a/packages/nana-pack/tests/build-records.test.mjs
++++ b/packages/nana-pack/tests/build-records.test.mjs
+@@ -62,7 +62,7 @@ const LEDGER = path.join(COMMON, ...BUILD_RECORDS_SUBPATH.split("/"));
+ const LOCK = path.join(GIT_DIR, "nana-lane.lock");
+ const INSIDE_BRIEF = path.join(LANE, "brief.md");
+ const OUTSIDE_BRIEF = path.join(TD, "outside-brief.md");
+-const BRIEF_TEXT = "Serves: roadmap step 3: exercise build records.\r\nFeature: FEAT-006 · Build records\r\n\r\nPrecedent:\r\n- seed \t";
++const BRIEF_TEXT = "Serves: roadmap step 3: exercise build records.\r\nValidation: fixture run.\r\nFeature: FEAT-006 · Build records\r\n\r\nPrecedent:\r\n- seed \t";
+ fs.writeFileSync(INSIDE_BRIEF, BRIEF_TEXT);
+ fs.writeFileSync(OUTSIDE_BRIEF, BRIEF_TEXT);
+ 
+diff --git a/packages/nana-pack/tests/builder-context.test.mjs b/packages/nana-pack/tests/builder-context.test.mjs
+index 2b546aab..ff1fbed3 100644
+--- a/packages/nana-pack/tests/builder-context.test.mjs
++++ b/packages/nana-pack/tests/builder-context.test.mjs
+@@ -61,7 +61,7 @@ function fixture() {
+  fs.writeFileSync(path.join(agent,'nana-pack.json'), JSON.stringify({roster:{scout:null,builder:{provider:'fake',model:'fake',thinking:null},largerBuilder:{runtime:'claude-code',model:'fable'},reviewer:{provider:'fake',model:'review',thinking:null},land:null}}));
+  return { root, briefPath, capture,
+   check(text, laneSize) { fs.writeFileSync(briefPath,text); return checkBriefForLaunch({briefPath,worktreeRoot:lane,laneSize,gitRunner:args=>git(lane,args)}); },
+-  run(text,size) { fs.writeFileSync(briefPath,text.replace(/^(\uFEFF)?/u, '$1Serves: roadmap step 3: exercise builder context.\n')); return spawnSync(process.execPath,[path.join(pack,'bin/pi-worker.mjs'),'--lane','example','--brief',briefPath,'--lane-size',size,'--out',path.join(root,'out'),'--poll','0.1'],{cwd:lane,encoding:'utf8',timeout:20_000,env:{...process.env,HOME:home,USERPROFILE:home,PI_CODING_AGENT_DIR:agent,CLAUDE_CONFIG_DIR:home,PATH:`${bin}${path.delimiter}${process.env.PATH}`,BC_CAPTURE:capture}}); },
++  run(text,size) { fs.writeFileSync(briefPath,text.replace(/^(\uFEFF)?/u, '$1Serves: roadmap step 3: exercise builder context.\nValidation: fixture run.\n')); return spawnSync(process.execPath,[path.join(pack,'bin/pi-worker.mjs'),'--lane','example','--brief',briefPath,'--lane-size',size,'--out',path.join(root,'out'),'--poll','0.1'],{cwd:lane,encoding:'utf8',timeout:20_000,env:{...process.env,HOME:home,USERPROFILE:home,PI_CODING_AGENT_DIR:agent,CLAUDE_CONFIG_DIR:home,PATH:`${bin}${path.delimiter}${process.env.PATH}`,BC_CAPTURE:capture}}); },
+   close() { fs.rmSync(root,{recursive:true,force:true}); }
+  };
+ }
+@@ -108,7 +108,7 @@ await check('R-3737: planner specifies helper calls fix markers and the identica
+ // req: R-3747
+ await check('R-3747: planner requires fresh-search and map-impact caller contracts with traceback and NaN examples', options, () => {
+  const text=planner();
+- assert.ok(text.includes('When a change alters what a function returns or raises, list each caller found at plan time by freshly searching the repo for the function\'s name and by running the project\'s map impact command as its own must-meet line stating the caller\'s observable contract, never just "still works".'));
++ assert.ok(text.includes('When a change alters what a function returns or raises, list each caller found at plan time by freshly searching the repo for the function\'s name and by running the project\'s map impact command as its own Validation line stating the caller\'s observable contract, never just "still works".'));
+  assert.ok(text.includes('For example: "the report has no NaN; the CLI exits non-zero with a message, never a traceback".'));
+ });
+ // req: R-3738
+diff --git a/packages/nana-pack/tests/child-context.test.mjs b/packages/nana-pack/tests/child-context.test.mjs
+index a30c2923..6f1b5aa4 100644
+--- a/packages/nana-pack/tests/child-context.test.mjs
++++ b/packages/nana-pack/tests/child-context.test.mjs
+@@ -30,7 +30,7 @@ function fixture() {
+   write(path.join(agent,'nana-pack.json'), JSON.stringify({ roster, journal: { enabled: false } }));
+   write(path.join(agent,'nana-rulings.md'), '# Rulings\r\nRuling text. \t');
+   write(path.join(lane,'OBJECTIVE.md'), '# Objective\n\n**Objective:** Test child context.\n');
+-  const brief = path.join(lane,'brief.md'); write(brief,'Feature: FEAT-013 · Fixture\nServes: roadmap step 3 — child context fixture\nPrecedent:\n- seed\n');
++  const brief = path.join(lane,'brief.md'); write(brief,'Feature: FEAT-013 · Fixture\nServes: roadmap step 3 — child context fixture\nValidation: fixture run.\nPrecedent:\n- seed\n');
+   const capture = path.join(dir,'calls.jsonl'), log = path.join(agent,'nana-context-loads.jsonl');
+   const factories = ['nana-objective','nana-rulings','nana-writing'];
+   const moduleSource = factories.map((name,i) => `import e${i} from ${JSON.stringify(pathToFileURL(path.join(pack,'extensions',name+'.ts')).href)};`).join('\n') + `
+diff --git a/packages/nana-pack/tests/context-anatomy.test.mjs b/packages/nana-pack/tests/context-anatomy.test.mjs
+index 1c12ec71..b24e25a5 100644
+--- a/packages/nana-pack/tests/context-anatomy.test.mjs
++++ b/packages/nana-pack/tests/context-anatomy.test.mjs
+@@ -46,7 +46,7 @@ if(a.includes('-p')&&!p&&!prompts.length){let t='';process.stdin.on('data',c=>t+
+   const env = { ...process.env, HOME: home, USERPROFILE: home, PI_CODING_AGENT_DIR: agent, PATH: `${bin}${path.delimiter}${process.env.PATH}`, RECORD: record };
+   delete env.CLAUDE_CONFIG_DIR;
+   const brief = path.join(lane, 'brief.md');
+-  const briefText = 'Serves: roadmap step 3: exercise context logging.\r\nFeature: FEAT-006 · Fixture\r\nTouch `quoted needle` and `-p`. \t\r\n\r\n## Precedent\r\n- seed';
++  const briefText = 'Serves: roadmap step 3: exercise context logging.\r\nValidation: fixture run.\r\nFeature: FEAT-006 · Fixture\r\nTouch `quoted needle` and `-p`. \t\r\n\r\n## Precedent\r\n- seed';
+   write(brief, briefText);
+   const bug = path.join(lane, 'docs/known-bugs/FEAT-006.md');
+   const log = path.join(agent, 'nana-context-loads.jsonl');
+diff --git a/packages/nana-pack/tests/credential-strip.test.mjs b/packages/nana-pack/tests/credential-strip.test.mjs
+index 764709b4..b238dec7 100644
+--- a/packages/nana-pack/tests/credential-strip.test.mjs
++++ b/packages/nana-pack/tests/credential-strip.test.mjs
+@@ -54,7 +54,7 @@ function git(...args) {
+ fs.writeFileSync(base.GIT_CONFIG_GLOBAL, '');
+ git('init', '-q', '-b', 'main');
+ fs.writeFileSync(path.join(repo, 'seed'), 'fixture\n');
+-fs.writeFileSync(path.join(repo, 'brief.md'), 'Serves: roadmap step 3: exercise isolation.\nFixture review.\n\nPrecedent:\n- seed\n');
++fs.writeFileSync(path.join(repo, 'brief.md'), 'Serves: roadmap step 3: exercise isolation.\nValidation: fixture run.\nFixture review.\n\nPrecedent:\n- seed\n');
+ git('add', 'seed', 'brief.md'); git('commit', '-qm', 'fixture'); git('worktree', 'add', '-qb', 'feat/fixture', lane);
+ const program = path.join(temp, 'program.cjs'), marker = path.join(temp, 'invoked');
+ fs.writeFileSync(program, `require('node:fs').appendFileSync(process.env.FIXTURE_MARKER, process.argv[2] + '\\n');\nif(process.argv[2] === 'helper') process.stdout.write('username=fixture\\npassword=fixture-only\\n'); else process.stdout.write('fixture-only\\n');\n`);
+diff --git a/packages/nana-pack/tests/leak-scan.test.mjs b/packages/nana-pack/tests/leak-scan.test.mjs
+index 9823df1e..d4e9d2cd 100644
+--- a/packages/nana-pack/tests/leak-scan.test.mjs
++++ b/packages/nana-pack/tests/leak-scan.test.mjs
+@@ -157,7 +157,7 @@ await check('M7: lane end warns after build line without changing outcome or exi
+   const f=fixture(), lane=path.join(temp,'lane'), bin=path.join(temp,'bin'), agent=path.join(temp,'agent'), home=path.join(temp,'private-home');
+   for(const p of [bin,agent,home])fs.mkdirSync(p);
+   git(f.cwd,'worktree','add','-qb','feat/fixture',lane);
+-  const brief=path.join(temp,'brief.md');fs.writeFileSync(brief,'Serves: roadmap step 3: exercise leak scanning.\nPrecedent:\n- outside.log\n');
++  const brief=path.join(temp,'brief.md');fs.writeFileSync(brief,'Serves: roadmap step 3: exercise leak scanning.\nValidation: fixture run.\nPrecedent:\n- outside.log\n');
+   fs.writeFileSync(path.join(agent,'nana-pack.json'),JSON.stringify({roster:{scout:null,builder:{provider:'fixture',model:'fixture',thinking:null},largerBuilder:null,reviewer:{provider:'fixture',model:'fixture',thinking:null},land:null}}));
+   const body=`const fs=require('node:fs'),cp=require('node:child_process');fs.writeFileSync('build.log',process.env.FIXTURE_LEAK==='yes'?(process.platform==='win32'?process.env.USERPROFILE:process.env.HOME)+'/log ${word}':'clean');for(const args of [['add','build.log'],['-c','user.name=Fixture','-c','user.email=fixture@example.invalid','-c','commit.gpgsign=false','commit','--allow-empty','-qm','build']]){if(cp.spawnSync('git',args).status!==0)process.exit(2)}console.log('built');`;
+   if(process.platform==='win32')writeFakePi(bin,body);else fs.writeFileSync(path.join(bin,'pi'),`#!${process.execPath}\n${body}`,{mode:0o755});
+diff --git a/packages/nana-pack/tests/one-reviewer.test.mjs b/packages/nana-pack/tests/one-reviewer.test.mjs
+index aa74580a..208de7a1 100644
+--- a/packages/nana-pack/tests/one-reviewer.test.mjs
++++ b/packages/nana-pack/tests/one-reviewer.test.mjs
+@@ -169,8 +169,6 @@ await test('M7: all role guidance states one reviewer plus CI and the shared mar
+     assert.match(text, /[Ee]very lane gets one reviewer plus CI/);
+     assert.doesNotMatch(text, /land reviewer|seat land review|\bchecker\b|wrong-code pairs|mutation runner|lane class/i);
+   }
+-  const preamble = fs.readFileSync(path.join(pack, 'prompts/builder-preamble.md'), 'utf8');
+-  assert.match(preamble, /Wrong code first/); assert.match(preamble, /Mutation proof/);
+ });
+ 
+ // req: R-3764
+diff --git a/packages/nana-pack/tests/planner-prompt.test.mjs b/packages/nana-pack/tests/planner-prompt.test.mjs
+index 032314a1..ad7bfde1 100644
+--- a/packages/nana-pack/tests/planner-prompt.test.mjs
++++ b/packages/nana-pack/tests/planner-prompt.test.mjs
+@@ -40,14 +40,14 @@ check("R-2950: planner prompt names its sources in conflict order and resolves p
+ 
+ // req: R-2951
+ check("R-2951: planner prompt requests Questions for the owner in plan-section order", (() => {
+-	const terms = ["First write **Purpose**", "Then write marked **Assumptions**", "**Open choices**", "**Questions for the owner**", "Then write the **Feature** line", "**Threat model**", "**Precedent**", "**Outside precedent**", "**Must-meet**"];
++	const terms = ["First write **Purpose**", "Then write marked **Assumptions**", "**Open choices**", "**Questions for the owner**", "Then write the **Feature** line", "**Threat model**", "**Precedent**", "**Outside precedent**", "**Validation**"];
+ 	const offsets = terms.map((term) => prompt.indexOf(term));
+ 	return offsets.every((offset) => offset >= 0) && offsets.every((offset, i) => i === 0 || offsets[i - 1] < offset) &&
+ 		prompt.includes("For a fix, name the row, ruling or contract it restores.");
+ })(), prompt);
+ 
+ // req: R-3030
+-check("R-3030: planner prompt makes Outside precedent part of the required section order", prompt.includes("Then write the **Feature** line, **Threat model**, **Precedent**, **Outside precedent**, and **Must-meet** tests."), prompt);
++check("R-3030: planner prompt makes Outside precedent part of the required section order", prompt.includes("Then write the **Feature** line, **Threat model**, **Precedent**, **Outside precedent**, and **Validation**."), prompt);
+ 
+ // req: R-3031
+ check("R-3031: planner prompt requires a licensed outside project or a located none", 

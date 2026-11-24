@@ -1,0 +1,44 @@
+diff --git a/packages/nana-pack/tests/requirements-regroup.test.mjs b/packages/nana-pack/tests/requirements-regroup.test.mjs
+index bf48c928..79bbba25 100644
+--- a/packages/nana-pack/tests/requirements-regroup.test.mjs
++++ b/packages/nana-pack/tests/requirements-regroup.test.mjs
+@@ -363,11 +363,21 @@ if (process.platform !== "win32") {
+ 
+ // ================================================================== T6
+ {
++  // A real file one level above any case root (every case root is scratchRoot/cases/<N>-...),
++  // so the "leads outside the root" mutation pair (5/3) cannot be masked by the missing-path
++  // refusal — that only happens when `../outside.txt` does not exist, which it now does.
++  mkdirSync(join(scratchRoot, "cases"), { recursive: true });
++  writeFileSync(join(scratchRoot, "cases", "outside.txt"), "not under any fixture root\n");
+   const cases = [
+     ["FEAT-005 names no evidence path", variant((q) => { delete q.regroup.evidence["FEAT-005"]; }), ["FEAT-005"]],
+     ["FEAT-005's evidence list is empty", variant((q) => { q.regroup.evidence["FEAT-005"] = []; }), ["FEAT-005"]],
+     ["FEAT-005 names a missing path", variant((q) => { q.regroup.evidence["FEAT-005"] = ["src/report/missing.mjs"]; }), ["src/report/missing.mjs"]],
+     ["FEAT-005 names a path that `..` leads outside the root", variant((q) => { q.regroup.evidence["FEAT-005"] = ["../outside.txt"]; }), ["FEAT-005"]],
++    // An "active" feature with no rows anywhere (not even in a subgroup) is a gap in
++    // disguise; it needs evidence just as a "proposed" gap does (Also fix, build brief 2).
++    ["an active feature with no rows and no evidence path is refused like a gap", variant((q) => {
++      q.tree[1].features.push({ id: "FEAT-006", label: "Archive analyst pages", purpose: "Archive the rendered analyst pages after the case closes; no row holds it yet.", status: "active", from: [], rows: [], subgroups: [] });
++    }), ["FEAT-006"]],
+   ];
+   const { ok, why } = allRefused(cases);
+   const pass = runFx("backslash-pass", fxProposal());
+diff --git a/scripts/requirements-regroup.mjs b/scripts/requirements-regroup.mjs
+index 014daa3f..1c80dd45 100644
+--- a/scripts/requirements-regroup.mjs
++++ b/scripts/requirements-regroup.mjs
+@@ -235,9 +235,11 @@ function evidenceProblems(proposal, rootDir) {
+   const problems = [];
+   const evidence = proposal.regroup?.evidence ?? {};
+   for (const x of flattenProposalNodes(proposal)) {
+-    if (x.level !== 2 || (x.node.status ?? "") !== "proposed") continue;
++    // A feature with no rows of its own and none in any subgroup is a gap whatever its
++    // declared status says — an "active" label does not dodge R-1174's evidence demand.
++    if (x.level !== 2 || !(x.node.status === "proposed" || featureRowIds(x.node).length === 0)) continue;
+     const paths = evidence[x.id];
+-    if (!Array.isArray(paths) || paths.length === 0) { problems.push(`${x.id}: proposed feature names no evidence path`); continue; }
++    if (!Array.isArray(paths) || paths.length === 0) { problems.push(`${x.id}: a gap feature with no rows names no evidence path`); continue; }
+     for (const raw of paths) if (!existsUnder(rootDir, raw)) problems.push(`${x.id}: evidence path "${raw}" does not exist under the root`);
+   }
+   return problems;

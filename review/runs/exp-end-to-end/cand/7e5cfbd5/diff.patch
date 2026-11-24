@@ -1,0 +1,186 @@
+diff --git a/.gitattributes b/.gitattributes
+index 02cce279..3ac07cc5 100644
+--- a/.gitattributes
++++ b/.gitattributes
+@@ -1 +1,2 @@
++* text=auto eol=lf
+ packages/nana-setup/tests/fixtures/retired/** -whitespace
+diff --git a/packages/nana-pack/lib/mutation-runner.mjs b/packages/nana-pack/lib/mutation-runner.mjs
+index 09c8407e..57ccccee 100644
+--- a/packages/nana-pack/lib/mutation-runner.mjs
++++ b/packages/nana-pack/lib/mutation-runner.mjs
+@@ -191,7 +191,9 @@ export function resetScratch(dir, tip, _config) {
+ 	}
+ 	const noHooks = path.join(path.dirname(dir), "no-hooks");
+ 	const hooksArg = fs.existsSync(noHooks) ? ["-c", `core.hooksPath=${noHooks}`] : [];
+-	const r1 = sh("git", [...hooksArg, "-C", dir, "reset", "-q", "--hard", tip]);
++	// core.autocrlf=false (R-1322): the reset checks files out again, and the scratch worktree
++	// must hold the committed bytes whatever the repository's own autocrlf setting is.
++	const r1 = sh("git", [...hooksArg, "-c", "core.autocrlf=false", "-C", dir, "reset", "-q", "--hard", tip]);
+ 	if (r1.status !== 0) throw new Error(`git reset failed: ${r1.stderr}`);
+ 	const r2 = sh("git", [...hooksArg, "-C", dir, "clean", "-fdxq"]);
+ 	if (r2.status !== 0) throw new Error(`git clean failed: ${r2.stderr}`);
+@@ -367,7 +369,10 @@ async function runOneShard(pairs, ctx) {
+ 	const offSignals = () => { for (const sig of ["SIGINT", "SIGTERM"]) process.off(sig, sigHandlers[sig]); };
+ 
+ 	try {
+-		const add = sh("git", ["-c", `core.hooksPath=${noHooks}`, "-C", repoRoot, "worktree", "add", "--detach", wt, tipSha]);
++		// core.autocrlf=false (R-1322): the new scratch worktree holds the committed bytes
++		// whatever the repository's own autocrlf setting is, so a multi-line anchor that spans
++		// a line break still matches.
++		const add = sh("git", ["-c", `core.hooksPath=${noHooks}`, "-c", "core.autocrlf=false", "-C", repoRoot, "worktree", "add", "--detach", wt, tipSha]);
+ 		if (add.status !== 0) { log(`seat-mutate: worktree add ${tipSha} failed: ${short(add.stderr, 300)}`); return finish(EXIT_REFUSED); }
+ 		const worktreeReal = fs.realpathSync.native(wt);
+ 
+diff --git a/templates/typescript/template/scripts/code-map.mjs b/templates/typescript/template/scripts/code-map.mjs
+index 68b8399e..4f10f14e 100644
+--- a/templates/typescript/template/scripts/code-map.mjs
++++ b/templates/typescript/template/scripts/code-map.mjs
+@@ -371,7 +371,7 @@ function tagProblem(order, fields) {
+  * @returns {{ok: true, fields: Record<string, string>} | {ok: false, problem: string}}
+  */
+ export function parseContractHeader(source) {
+-	const lines = source.split("\n");
++	const lines = source.split(/\r?\n/);
+ 	const opened = headerStart(lines);
+ 	if (opened.problem !== undefined)
+ 		return { ok: false, problem: opened.problem };
+@@ -797,7 +797,10 @@ export function checkRepo(root) {
+ 			`${config.mapPath} does not exist; run '${config.runner} map'`,
+ 		);
+ 	} else {
+-		const onDisk = readFileSync(mapFile, "utf8");
++		// normalized once here (R-1321): a CRLF-saved map file still matches the LF render this
++		// generator always produces, and every line-end match below reads a line that never
++		// carries a trailing \r.
++		const onDisk = readFileSync(mapFile, "utf8").replace(/\r\n/g, "\n");
+ 		const listed = new Set(mapEntries(onDisk));
+ 		for (const path of graph.order) {
+ 			if (!listed.has(path))
+diff --git a/templates/typescript/template/scripts/readme-check.mjs b/templates/typescript/template/scripts/readme-check.mjs
+index 5b12b81e..d4b22daa 100644
+--- a/templates/typescript/template/scripts/readme-check.mjs
++++ b/templates/typescript/template/scripts/readme-check.mjs
+@@ -282,7 +282,7 @@ export function loadConfig(root) {
+ export function shellLines(text) {
+ 	const out = [];
+ 	let lang = null;
+-	for (const [i, line] of text.split("\n").entries()) {
++	for (const [i, line] of text.split(/\r?\n/).entries()) {
+ 		const fence = FENCE.exec(line);
+ 		if (fence) {
+ 			lang = lang === null ? fence[1].toLowerCase() : null;
+@@ -322,7 +322,7 @@ export function looksLikePath(token) {
+ function fencedLines(text) {
+ 	const out = new Set();
+ 	let open = false;
+-	for (const [i, line] of text.split("\n").entries()) {
++	for (const [i, line] of text.split(/\r?\n/).entries()) {
+ 		if (FENCE.test(line)) {
+ 			open = !open;
+ 			out.add(i + 1);
+@@ -348,7 +348,7 @@ export function commandSpan(span) {
+ export function inlineCommandClaims(text) {
+ 	const out = [];
+ 	const fenced = fencedLines(text);
+-	for (const [i, line] of text.split("\n").entries()) {
++	for (const [i, line] of text.split(/\r?\n/).entries()) {
+ 		if (fenced.has(i + 1)) continue;
+ 		for (const span of line.matchAll(BACKTICK)) {
+ 			for (const part of span[1].split(CHAIN)) {
+@@ -385,7 +385,7 @@ function backtickedPaths(line, n) {
+ 
+ export function pathClaims(text) {
+ 	const out = [];
+-	for (const [i, line] of text.split("\n").entries())
++	for (const [i, line] of text.split(/\r?\n/).entries())
+ 		out.push(...backtickedPaths(line, i + 1));
+ 	for (const [line, command] of shellLines(text)) {
+ 		for (const token of command.split(/\s+/)) {
+@@ -398,7 +398,7 @@ export function pathClaims(text) {
+ 
+ export function flagClaims(text) {
+ 	const out = [];
+-	for (const [i, line] of text.split("\n").entries()) {
++	for (const [i, line] of text.split(/\r?\n/).entries()) {
+ 		const scripts = [...line.matchAll(SCRIPT)].map((m) => m[1]);
+ 		if (!scripts.length) continue;
+ 		for (const flag of new Set(line.match(FLAG) ?? [])) {
+@@ -410,7 +410,7 @@ export function flagClaims(text) {
+ 
+ export function headings(text) {
+ 	return text
+-		.split("\n")
++		.split(/\r?\n/)
+ 		.map((line) => HEADING.exec(line))
+ 		.filter(Boolean)
+ 		.map((m) => m[1].toLowerCase());
+@@ -419,7 +419,7 @@ export function headings(text) {
+ /** The prose before the first `##`, with the title line dropped. */
+ export function firstParagraph(text) {
+ 	const out = [];
+-	for (const line of text.split("\n")) {
++	for (const line of text.split(/\r?\n/)) {
+ 		if (line.startsWith("## ")) break;
+ 		if (line.startsWith("# ") || FENCE.test(line)) continue;
+ 		if (line.trim()) out.push(line.trim());
+diff --git a/templates/typescript/template/tests/requirements-trace.ts b/templates/typescript/template/tests/requirements-trace.ts
+index f71d9c65..046cce86 100644
+--- a/templates/typescript/template/tests/requirements-trace.ts
++++ b/templates/typescript/template/tests/requirements-trace.ts
+@@ -69,7 +69,7 @@ export function requirementRowId(line: string): string | null {
+ }
+ 
+ function assertNoNearMissRows(text: string, file: string): void {
+-	for (const [index, rawLine] of text.split("\n").entries()) {
++	for (const [index, rawLine] of text.split(/\r?\n/).entries()) {
+ 		const line = stripWhitespaceEnd(rawLine);
+ 		if (!ROW_CANDIDATE.test(line)) continue;
+ 		if (requirementRowId(line) !== null) continue;
+@@ -235,7 +235,7 @@ export function citesOf(evidence: string): string[] {
+ /** Parse already-normalized REQUIREMENTS.md text (the file reader removed its leading BOM) into rows by ID. Throws on a malformed table. */
+ export function loadRequirements(text: string): Map<string, Row> {
+ 	const rows = new Map<string, Row>();
+-	for (const rawLine of text.split("\n")) {
++	for (const rawLine of text.split(/\r?\n/)) {
+ 		const normalized = stripWhitespaceEnd(rawLine);
+ 		if (requirementRowId(rawLine) === null && !ROW.test(normalized)) continue;
+ 		const m = ROW.exec(normalized);
+@@ -271,7 +271,7 @@ export function loadRequirements(text: string): Map<string, Row> {
+  */
+ export function shallCounts(text: string): Map<string, number> {
+ 	const counts = new Map<string, number>();
+-	for (const rawLine of text.split("\n")) {
++	for (const rawLine of text.split(/\r?\n/)) {
+ 		if (requirementRowId(rawLine) === null) continue;
+ 		const m = ROW.exec(stripWhitespaceEnd(rawLine));
+ 		if (!m) continue;
+@@ -337,7 +337,9 @@ export function scanSource(
+ 	callNames: string[] = CALL_NAMES,
+ ): Marked[] {
+ 	const call0 = callNames === CALL_NAMES ? CALL : callRegex(callNames);
+-	const lines = withoutLeadingBom(source).split("\n").map(stripWhitespaceEnd);
++	const lines = withoutLeadingBom(source)
++		.split(/\r?\n/)
++		.map(stripWhitespaceEnd);
+ 	const found: Marked[] = [];
+ 	let i = 0;
+ 	while (i < lines.length) {
+@@ -532,7 +534,7 @@ export function check(root: string, options: CheckOptions = {}): CheckResult {
+ 	if (hasGeneral) {
+ 		const rowCells = (source: string): Map<string, string[]> => {
+ 			const found = new Map<string, string[]>();
+-			for (const rawLine of source.split("\n")) {
++			for (const rawLine of source.split(/\r?\n/)) {
+ 				if (requirementRowId(rawLine) === null) continue;
+ 				const match = ROW.exec(stripWhitespaceEnd(rawLine));
+ 				if (!match) continue;
+@@ -570,7 +572,7 @@ export function check(root: string, options: CheckOptions = {}): CheckResult {
+ 			([id, cells]) => `| ${id} | ${cells.join(" | ")} |`,
+ 		);
+ 		text = `${projectText
+-			.split("\n")
++			.split(/\r?\n/)
+ 			.map(stripWhitespaceEnd)
+ 			.filter((line) => requirementRowId(line) === null)
+ 			.join("\n")}\n${mergedLines.join("\n")}\n`;

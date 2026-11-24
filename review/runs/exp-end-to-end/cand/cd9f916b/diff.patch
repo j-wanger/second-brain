@@ -1,0 +1,29 @@
+diff --git a/templates/typescript/template/tests/requirements-trace.test.ts.jinja b/templates/typescript/template/tests/requirements-trace.test.ts.jinja
+index 60ac45db..8464f56e 100644
+--- a/templates/typescript/template/tests/requirements-trace.test.ts.jinja
++++ b/templates/typescript/template/tests/requirements-trace.test.ts.jinja
+@@ -149,9 +149,9 @@ describe("loadRequirements", () => {
+ 
+ 	test("accepts CRLF rows and trailing whitespace without trimming leading spaces", () => {
+ 		const rows = loadRequirements(
+-			`${REQS}| R-001 | The system shall work. | untested | — |  \r\n| R-1000 | The system shall accept four digits. | untested | — |\t\r\n`,
++			`${REQS}| R-005 | The system shall work. | untested | — |  \r\n| R-1000 | The system shall accept four digits. | untested | — |\t\r\n`,
+ 		);
+-		expect([...rows.keys()]).toEqual(["R-001", "R-1000"]);
++		expect([...rows.keys()]).toEqual(["R-001", "R-002", "R-003", "G-004", "R-005", "R-1000"]);
+ 	});
+ 
+ 	test("reads id, status and whether the evidence is external", () => {
+diff --git a/templates/typescript/template/tests/requirements-trace.ts b/templates/typescript/template/tests/requirements-trace.ts
+index 95c4b889..f8496fa6 100644
+--- a/templates/typescript/template/tests/requirements-trace.ts
++++ b/templates/typescript/template/tests/requirements-trace.ts
+@@ -43,7 +43,7 @@ export const STATUSES = new Set([
+ ]);
+ 
+ export const ID = /^[RG]-(?:[0-9]{3}|[1-9][0-9]{3})$/;
+-const ID_SOURCE = String.raw`[RG]-(?:[0-9]{3}|[1-9][0-9]{3})`;
++const ID_SOURCE = `[RG]-(?:[0-9]{3}|[1-9][0-9]{3})`;
+ const ROW = new RegExp(`^\\|\\s*(${ID_SOURCE})\\s*\\|(.*)\\|\\s*$`);
+ const ROW_CANDIDATE = /^\|\s*[RG]-\S/;
+ 

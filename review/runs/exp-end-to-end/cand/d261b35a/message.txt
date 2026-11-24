@@ -1,0 +1,25 @@
+d261b35a3c1a39ae0c5247d99eb32e75226a1c7d
+Thu Nov 12 09:03:43 2026 -0500
+fix: allow bounded inside deletes in strict rm guard
+
+Update R-4261 before code and narrow R-4262 to its malformed-input and
+invalid-cwd evidence. Resolve safe final-part expansions through the
+canonical literal prefix, and resolve plain deletion segments beside
+complex commands. Keep indirect and substitution deletes conservative;
+judge find exec deletion actions by their start folders. Find -H with
+dynamic roots remains unresolved because it can follow matched links.
+
+Reuse detectionSegments from gate-shell; no return or error API changes,
+and no caller changes. Keep every behavioral change behind strict mode,
+leaving pi's non-strict path unchanged.
+
+Update setup runtime warnings and documentation, align both Gate lines,
+and record the seven remaining review notes without altering old bugs.
+Replace only the obsolete build-glob deny assertion; add bounded hook
+cases for the brief's inside deletes and outside/nested safety lines.
+
+Validation: rm-guard 4 pass; gate-rm 25 pass/3 platform skips;
+doctor 58 pass; templates-working 6 pass; project-working-region 27 pass;
+known-bugs 3 pass; requirements trace/tree, map, README and Gate writing
+checks pass. CI covers the full suite per AGENTS.md.
+

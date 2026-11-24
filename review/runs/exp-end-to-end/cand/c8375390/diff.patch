@@ -1,0 +1,65 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 6fda579d..caf0ca81 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -3086,7 +3086,7 @@ Reads: A-009 · packages/nana-pack/lib/suite-records.mjs
+ | R-3852 | If diff or graph reading fails or a fail-safe path changes, the selector shall run the entire module pack and print the cause. | implemented | `packages/nana-pack/tests/test-packs-runner.test.mjs::M3: unreadable diffs graph errors and policy changes run all module files` |
+ | R-3853 | CI shall run land and affected module tests on macOS PRs, adding release for release paths, changed release tests or their graph dependencies and cancelling superseded PRs, while main runs land, main, module and retire on all platforms without cancellation. | implemented | `packages/nana-pack/tests/test-packs-ci.test.mjs::M4: PR CI selects macOS packs release watches and cancellation while main runs every OS`; `packages/nana-pack/tests/test-packs-runner.test.mjs::M11: acceptance-win-cmd replay selects edited release tests and release import callers` |
+ | R-3854 | The land suite proof shall accept complete successful lane pack records including land and module selection, while refusing ordinary filtered runs and pack records without land. | implemented | `packages/nana-pack/tests/test-packs-ci.test.mjs::M5: land accepts complete lane pack records and refuses filtered or landless proof` |
+-| R-3855 | The land pack and direct CI repository checks shall guard every core capability named in the ci-packs design and critic, preserving each moved case's requirement markers and assertions. | implemented | `packages/nana-pack/tests/test-packs-core.test.mjs::M6: all core capabilities have land guards and moved cases keep their bytes` |
++| R-3855 | The land pack shall guard every core capability named in the ci-packs design and critic, preserving each moved case's requirement markers and assertions. | implemented | `packages/nana-pack/tests/test-packs-core.test.mjs::M6: all core capabilities have land guards and moved cases keep their bytes` |
+ | R-3856 | Pack argument prefixes, pack names, watch globs and fail-safe paths shall carry provenance and be pinned by a test naming this row, with collection policy frozen. | implemented | `packages/nana-pack/tests/test-packs.test.mjs::M7: R-3856 watch globs and fail-safe paths are sealed with provenance` |
+ | R-3857 | Main CI shall run every previously collected file except release and manual packs and files explicitly deleted by main, including remaining retire files, and fail for a failing retire test. | implemented | `packages/nana-pack/tests/test-packs-ci.test.mjs::M8: main keeps all collected nonrelease files and an injected retire failure fails its command` |
+ | R-3858 | Complete-pack locked runs shall serialize under the machine lock, retain both records and release the lock, while path-filtered runs skip the lock. | implemented | `packages/nana-pack/tests/test-packs-runner.test.mjs::M9: complete-pack locked runs serialize retain records and path filters bypass` |
+diff --git a/docs/known-bugs/FEAT-031.md b/docs/known-bugs/FEAT-031.md
+index e7cdbd10..57cee65e 100644
+--- a/docs/known-bugs/FEAT-031.md
++++ b/docs/known-bugs/FEAT-031.md
+@@ -1,5 +1,12 @@
+ # FEAT-031 — known bugs
+ 
++- Test retirement (test-retire, review round 1, SHOULD): `requirements-unclaimed.test.mjs` moved from release to main, so template and trace-script pull requests no longer run it; every main platform now runs it, including Windows uvx pytest shards, at an unmeasured cost.
++- Test retirement (test-retire, review round 1, SHOULD): the R-070/R-774 fold tests only `gate.allowPatterns = null`, not all three arrays null, and no longer checks that a benign edit passes to distinguish built-in denies from fail-closed blocking of everything.
++- Test retirement (test-retire, review round 1, NOTE): the trace test's CLI spawn now has a 20 s limit instead of none, bounding a whole-repository checker despite this lane retiring that pattern; its measured runtime was about 0.2 s.
++- Test retirement (test-retire, review round 1, NOTE): `Repository checks` runs only on macOS, so Linux and Windows lose the full map and README command-line runs previously made by deleted land cases; in-process checks remain.
++- Test retirement (test-retire, review round 1, NOTE): test-packs-ci M8 now excuses test files deleted by a lane commit, which supports retirement lanes but loosens the check.
++- Test retirement (test-retire, review round 1, NOTE): R-2482 remains implemented while its evidence pins only the limit constant, as its Evidence cell states.
++
+ - Records move (records-move, review round 1, S2): the one-time evidence command spawns git hash-object per protected file (3,211 before the merge-only folders were restored), taking 73 s on macOS; its former live-repository test could block the event loop past the harness timer. Fixture tests remain, but no land-pack test checks the live repository.
+ - Records move (records-move, review round 1, S3): relative reviews/<folder> paths without the docs/ prefix are not recognised; a frozen design document's reference was missed, though the archive command can recover the records.
+ 
+diff --git a/packages/nana-pack/lib/test-packs-config.mjs b/packages/nana-pack/lib/test-packs-config.mjs
+index 8c815c54..67d71d94 100644
+--- a/packages/nana-pack/lib/test-packs-config.mjs
++++ b/packages/nana-pack/lib/test-packs-config.mjs
+@@ -146,7 +146,7 @@ export const TEST_PACKS = Object.freeze({
+   "packages/nana-pack/tests/requirements-deliverables.test.mjs": "module",
+   "packages/nana-pack/tests/requirements-lift.test.mjs": "module",
+   "packages/nana-pack/tests/requirements-regroup.test.mjs": "module",
+-  "packages/nana-pack/tests/requirements-trace.test.mjs": "main",
++  "packages/nana-pack/tests/requirements-trace.test.mjs": "land",
+   "packages/nana-pack/tests/requirements-tree.test.mjs": "land",
+   "packages/nana-pack/tests/requirements-unclaimed.test.mjs": "main",
+   "packages/nana-pack/tests/review-launch.test.mjs": "main",
+diff --git a/packages/nana-pack/tests/test-packs-core.test.mjs b/packages/nana-pack/tests/test-packs-core.test.mjs
+index c4572114..a0d5ce83 100644
+--- a/packages/nana-pack/tests/test-packs-core.test.mjs
++++ b/packages/nana-pack/tests/test-packs-core.test.mjs
+@@ -17,7 +17,7 @@ import { check, REPO } from "./pack-fixtures.mjs";
+ await check("M6: all core capabilities have land guards and moved cases keep their bytes", () => {
+   const pack = "packages/nana-pack/tests/", setup = "packages/nana-setup/tests/";
+   const guards = [
+-    ...["adoption-producer", "agent-dir-config", "bounded-read", "config-gate-fallback", "config-handlers-malformed", "config-normalize", "config-trust", "credential-gate", "first-look", "frontier-summary", "gate-corpus", "gate-policy-paths", "gate-rm-inside", "gate-self-protection", "issue-watch", "land", "lane-write-guard", "main-ci", "nana-roster", "objective-injection", "outside-reader", "pipe-guard", "readme-check", "requirements-tree", "review-standard", "roster-notice", "rulings", "skill-claims", "visual-reader", "writing-check", "data-pack-land", "ci-workflow",
++    ...["adoption-producer", "agent-dir-config", "bounded-read", "config-gate-fallback", "config-handlers-malformed", "config-normalize", "config-trust", "credential-gate", "first-look", "frontier-summary", "gate-corpus", "gate-policy-paths", "gate-rm-inside", "gate-self-protection", "issue-watch", "land", "lane-write-guard", "main-ci", "nana-roster", "objective-injection", "outside-reader", "pipe-guard", "readme-check", "requirements-trace", "requirements-tree", "review-standard", "roster-notice", "rulings", "skill-claims", "visual-reader", "writing-check", "data-pack-land", "ci-workflow",
+       "leak-scan-cli", "identity-tree", "worker-refusal", "objective-smoke", "templates-working", "win32-forced", "claude-review-launch", "agent-dir-policy", "agent-dir-resolver", "code-map-land", "brief-check", "writing-injection", "frontier", "known-bugs", "handoff-issues"].map(name => `${pack}${name}.test.mjs`),
+     ...["agent-dir-consumers", "doctor-runtime", "fsops", "hook-producers", "install", "paths", "pi-registration", "project-key", "project-working-region", "roster-notice-hook", "settings-merge", "shared-memory-hook", "shared-memory-input", "uninstall", "doctor-floor", "win-shims-sh"].map(name => `${setup}${name}.test.mjs`),
+     "apps/desk/test/host-rule.test.mjs",
+@@ -28,7 +28,7 @@ await check("M6: all core capabilities have land guards and moved cases keep the
+   }
+   const workflow = fs.readFileSync(path.join(REPO, ".github/workflows/ci.yml"), "utf8");
+   assert.match(workflow, /name: Repository checks[\s\S]*?node scripts\/requirements-trace\.mjs/);
+-  assert.equal(TEST_PACKS[`${pack}requirements-trace.test.mjs`], "main");
++  assert.equal(TEST_PACKS[`${pack}requirements-trace.test.mjs`], "land");
+   const manifest = JSON.parse(fs.readFileSync(path.join(REPO, "docs/reviews/ci-packs/moves.json"), "utf8"));
+   assert(manifest.moves.length >= 6);
+   for (const move of manifest.moves) {

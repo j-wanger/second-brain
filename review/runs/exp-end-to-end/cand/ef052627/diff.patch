@@ -1,0 +1,138 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index e3fb2dae..d001d29d 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -794,6 +794,8 @@ A bounded read validates only the bytes it reads. Before decoding it trims a tra
+ | R-4142 | WHEN a shorter final message lacks a verdict, the Stop hook shall count only length, passive and banned findings. | implemented | `packages/nana-setup/tests/waking-stop.test.mjs::R-4142: short nonreports count only length passive and banned` |
+ | R-4143 | WHEN an unquoted final message claims nothing waits on the owner, the Stop hook shall add a bounded finding naming open blocking asks and retain its other findings if the issue reader fails. | implemented | `packages/nana-setup/tests/waking-stop.test.mjs::R-4143: nothing-waits claims check blocking asks and reader failures preserve other parts` |
+ | R-4144 | WHEN both wake and writing findings apply, the Stop hook shall return one block with the wake reminder first. | implemented | `packages/nana-setup/tests/waking-stop.test.mjs::R-4144: wake and writing share one block with the wake first` |
++| R-4210 | WHEN a seat's verdict-led final message lacks the phrase "median lane" outside an active Stop retry, the Stop hook shall block with a measures finding. | implemented | `packages/nana-setup/tests/waking-stop.test.mjs::R-4210: verdict statuses require measures` |
++| R-4211 | WHEN a seat's LANDED-led final message lacks a line starting "Deferred:" or "Validation:" outside an active Stop retry, the Stop hook shall block naming the missing lines. | implemented | `packages/nana-setup/tests/waking-stop.test.mjs::R-4211: landing reports require deferred and validation lines` |
+ | R-690 | WHERE --report is given and no first prose sentence exists, the checker shall report a missing verdict. | implemented | `packages/nana-pack/tests/writing-check.test.mjs::verdict: empty input does NOT pass` |
+ | R-742 | WHEN no path is given, the writing checker shall read the text from stdin. | implemented | `packages/nana-pack/tests/writing-check.test.mjs::stdin: a piped text is checked and named -` |
+ | R-743 | WHEN paths are given, the checker shall check each file and prefix each finding with the path and the line of the finding's first retained character, the verdict finding excepted (it carries line 1). | implemented | `packages/nana-pack/tests/writing-check.test.mjs::files: two files, findings carry path:line (different, non-1 lines)`, `packages/nana-pack/tests/writing-check.test.mjs::line (CLI): a length finding starting after a soft-wrapped boundary gets line 2, not 1`, `packages/nana-pack/tests/writing-check.test.mjs::line (CLI): a passive finding starting after a soft-wrapped boundary gets line 2, not 1 (astra r2 repro)` |
+diff --git a/packages/nana-pack/lib/waking-config.mjs b/packages/nana-pack/lib/waking-config.mjs
+index 647dac85..4ccb6a62 100644
+--- a/packages/nana-pack/lib/waking-config.mjs
++++ b/packages/nana-pack/lib/waking-config.mjs
+@@ -25,6 +25,11 @@ export const LANE_TOOL_LAUNCHES = [
+ export const WAKING_GIT_TIMEOUT_MS = 2000;
+ /** chosen: two counted sentences includes the approved two-sentence status-report failure. */
+ export const REPORT_SENTENCE_MIN = 2;
++/** contract (seat-tools brief, 2026-11-12, R-4210): measures marker in verdict-led statuses. */
++export const MEASURES_PHRASE = "median lane";
++/** contract (seat-tools brief, 2026-11-12, R-4211): landing reports name deferrals and validation. */
++export const LANDING_VERDICTS = ["LANDED"];
++export const LANDING_LINES = ["Deferred:", "Validation:"];
+ /** chosen: a dozen findings keeps the correction actionable without flooding Stop output. */
+ export const WRITING_FINDING_CAP = 12;
+ /** chosen: bound finding details and issue titles while leaving room for the correction instruction. */
+diff --git a/packages/nana-pack/lib/waking-guards.mjs b/packages/nana-pack/lib/waking-guards.mjs
+index c3a6156a..ebb2b65c 100644
+--- a/packages/nana-pack/lib/waking-guards.mjs
++++ b/packages/nana-pack/lib/waking-guards.mjs
+@@ -8,8 +8,8 @@
+  */
+ import { LAUNCHER_ROLES } from "./frontier-summary-config.mjs";
+ import { commandIndex, splitCommand, tokens } from "./gate-shell.ts";
+-import { LANE_TOOL_LAUNCHES, OWNER_WINDOW_MS, WAKE_INTERVAL_MINUTES, REPORT_SENTENCE_MIN, WRITING_FINDING_CAP, WRITING_REASON_CAP } from "./waking-config.mjs";
+-import { checkText, extractBlocks } from "./writing-check.mjs";
++import { LANDING_LINES, LANDING_VERDICTS, LANE_TOOL_LAUNCHES, MEASURES_PHRASE, OWNER_WINDOW_MS, WAKE_INTERVAL_MINUTES, REPORT_SENTENCE_MIN, WRITING_FINDING_CAP, WRITING_REASON_CAP } from "./waking-config.mjs";
++import { checkText, extractBlocks, hasVerdictWord } from "./writing-check.mjs";
+ 
+ function nothingWaits(text) {
+  const prose = extractBlocks(text).bannedLines.map(line => line.text).join("\n")
+@@ -24,6 +24,14 @@ function writingReason(text, readIssues) {
+  const report = result.stats.verdict || result.stats.sentences >= REPORT_SENTENCE_MIN;
+  const findings = result.findings.filter(finding => report || ["length", "passive", "banned"].includes(finding.check))
+   .map(finding => `${finding.check} (line ${finding.line}): ${finding.detail}`);
++ if (hasVerdictWord(text) && !text.includes(MEASURES_PHRASE)) {
++  findings.push("measures: a verdict-led status carries both measures (median lane hours and code removed since 7 November)");
++ }
++ if (hasVerdictWord(text, LANDING_VERDICTS)) {
++  const lines = text.split(/\r\n|\r|\n/);
++  const missing = LANDING_LINES.filter(prefix => !lines.some(line => line.startsWith(prefix)));
++  if (missing.length) findings.push(`landing: missing line(s) starting ${missing.join(" and ")}`);
++ }
+  if (nothingWaits(text)) {
+   try {
+    const issues = readIssues?.();
+diff --git a/packages/nana-pack/lib/writing-check.mjs b/packages/nana-pack/lib/writing-check.mjs
+index 208a4f17..e9312148 100644
+--- a/packages/nana-pack/lib/writing-check.mjs
++++ b/packages/nana-pack/lib/writing-check.mjs
+@@ -183,9 +183,9 @@ export function bannedFindings(text) {
+ }
+ 
+ /** True only when a listed uppercase verdict is the first token, allowing leading emphasis markers. */
+-function hasVerdictWord(text) {
++export function hasVerdictWord(text, verdictWords = VERDICT_WORDS) {
+ 	const firstToken = text.trim().replace(/^(?:[*_~]{1,2})*/, "");
+-	return VERDICT_WORDS.some((word) => new RegExp(`^${escapeRegExp(word)}(?=$|[\\s.,!?;:])`).test(firstToken));
++	return verdictWords.some((word) => new RegExp(`^${escapeRegExp(word)}(?=$|[\\s.,!?;:])`).test(firstToken));
+ }
+ 
+ /** null when the first prose sentence carries a verdict word/phrase (no finding); a finding
+diff --git a/packages/nana-setup/tests/waking-stop.test.mjs b/packages/nana-setup/tests/waking-stop.test.mjs
+index 5aa9d6e4..4760d6df 100644
+--- a/packages/nana-setup/tests/waking-stop.test.mjs
++++ b/packages/nana-setup/tests/waking-stop.test.mjs
+@@ -57,7 +57,7 @@ await test("R-4140: a final report blocks once with bounded writing findings", {
+ // req: R-4141
+ await test("R-4141: active Stop, set roles and absent or clean messages abstain", { timeout: 45000 }, () => {
+  const root = noLane();
+- for (const text of [undefined, "", "  ", "DONE: the lane landed. Main CI passed.", "Which branch?"]) {
++ for (const text of [undefined, "", "  ", "DONE: the lane landed; median lane hours 1, code removed since 7 November 0. Main CI passed.", "Which branch?"]) {
+   const result = invoke(root, { hook_event_name: "Stop", session_crons: [], last_assistant_message: text });
+   assert.equal(result.status, 0, result.stderr);
+   assert.equal(result.stdout, "");
+@@ -123,6 +123,49 @@ await test("R-4143: nothing-waits claims check blocking asks and reader failures
+  assert.ok(bounded.reason.length < 1800);
+ });
+ 
++// req: R-4210
++await test("R-4210: verdict statuses require measures", { timeout: 45000 }, () => {
++ const root = noLane();
++ for (const verdict of ["OPEN", "LANDED", "BLOCKED", "DONE", "FAILED", "CARRIED", "YOUR CALL"]) {
++  const text = `${verdict}: checks passed.\nDeferred: none.\nValidation: green.`;
++  assert.match(block(invoke(root, { hook_event_name: "Stop", last_assistant_message: text })), /measures:.*median lane hours and code removed since 7 November/);
++  const clean = invoke(root, { hook_event_name: "Stop", last_assistant_message: `${text}\nmedian lane hours 1, code removed since 7 November 0.` });
++  assert.equal(clean.status, 0, clean.stderr);
++  assert.equal(clean.stdout, "");
++ }
++ for (const extra of [{ stop_hook_active: true }, { role: "builder" }]) {
++  const payload = { hook_event_name: "Stop", last_assistant_message: "DONE: checks passed.", ...extra };
++  const result = extra.role ? spawnSync(process.execPath, [hook], { cwd: root, encoding: "utf8", timeout: 10000,
++   env: { PATH: process.env.PATH, SystemRoot: process.env.SystemRoot, CLAUDE_PROJECT_DIR: root, NANA_ROLE: extra.role }, input: JSON.stringify(payload) }) : invoke(root, payload);
++  assert.equal(result.status, 0, result.stderr);
++  assert.equal(result.stdout, "");
++ }
++});
++
++// req: R-4211
++await test("R-4211: landing reports require deferred and validation lines", { timeout: 45000 }, () => {
++ const root = noLane();
++ const opening = "LANDED: median lane hours 1, code removed since 7 November 0.";
++ for (const ending of ["\n", " \r\n", "\t\r\n", ""]) {
++  for (const missing of [["Deferred:"], ["Validation:"], ["Deferred:", "Validation:"]]) {
++   const text = [opening, ...["Deferred:", "Validation:"].filter(line => !missing.includes(line)).map(line => `${line} none.`)].join(ending || "\n") + ending;
++   const reason = block(invoke(root, { hook_event_name: "Stop", last_assistant_message: text }));
++   for (const line of missing) assert.ok(reason.includes(line), reason);
++  }
++  const text = [opening, "Deferred: none.", "Validation: passed."].join(ending || "\n") + ending;
++  const result = invoke(root, { hook_event_name: "Stop", last_assistant_message: text });
++  assert.equal(result.status, 0, result.stderr);
++  assert.equal(result.stdout, "");
++ }
++ for (const active of [true, false]) {
++  const result = spawnSync(process.execPath, [hook], { cwd: root, encoding: "utf8", timeout: 10000,
++   env: { PATH: process.env.PATH, SystemRoot: process.env.SystemRoot, CLAUDE_PROJECT_DIR: root, ...(active ? {} : { NANA_ROLE: "reviewer" }) },
++   input: JSON.stringify({ hook_event_name: "Stop", stop_hook_active: active, last_assistant_message: opening }) });
++  assert.equal(result.status, 0, result.stderr);
++  assert.equal(result.stdout, "");
++ }
++});
++
+ // req: R-4144
+ await test("R-4144: wake and writing share one block with the wake first", { timeout: 45000 }, () => {
+  const reason = block(invoke(fixture(), { hook_event_name: "Stop", session_crons: [], last_assistant_message: report }));

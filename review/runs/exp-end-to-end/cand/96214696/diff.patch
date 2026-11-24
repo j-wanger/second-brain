@@ -1,0 +1,318 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 51a7f68c..16446ae5 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -1411,19 +1411,19 @@ Also applies: R-193, R-307, R-347, R-378, R-392, R-589, R-650, R-909, R-959, R-9
+ | R-2021 | IF pi does not answer `pi --version` within the pi version limit, THEN doctor shall stop waiting at that limit and report the pi executable row ✗ on the real home, naming `pi --version` and the limit in seconds. | implemented | `packages/nana-setup/tests/pi-launch-limits.test.mjs::R-2021: a pi that hangs on --version makes doctor stop at the limit and report pi executable ✗ naming pi --version and the limit` |
+ | R-1037 | Doctor's missing-pi detail shall use the exported install hint that install's missing-pi detail also uses. | implemented | `packages/nana-setup/tests/doctor-runtime.test.mjs::missing pi names the shared install hint`, `packages/nana-setup/tests/doctor-runtime.test.mjs::install missing-pi detail imports the same hint and never reaches install` |
+ | R-1070 | The install check shall print one PASS, FAIL or XFAIL line for each item it checks, append ` — <code>: <reason>` to every FAIL or XFAIL line with a one-line reason of at most 200 characters (and known-red owner and expiry on XFAIL), leave PASS lines unchanged, and exit non-zero when any line is FAIL. | implemented | `packages/nana-setup/tests/install-check.test.mjs::FAIL timeout report includes its measured duration`, `packages/nana-setup/tests/install-check.test.mjs::FAIL exit report includes status and the last stderr line`, `packages/nana-setup/tests/install-check.test.mjs::multiline FAIL reason collapses whitespace and is capped at 200 characters`, `packages/nana-setup/tests/install-check.test.mjs::XFAIL report includes code, known-red owner and expiry`, `packages/nana-setup/tests/install-check.test.mjs::PASS report has no reason suffix`, `packages/nana-setup/tests/install-check.test.mjs::wrong-form report names the observed and expected hook dispatch forms`, `packages/nana-setup/tests/install-check.test.mjs::reporting: a run with any FAIL line exits non-zero and a run of only PASS lines exits 0`, `packages/nana-setup/tests/install-check.test.mjs::reporting: the first lines name Git Bash on win32 only, then pi and node`, `packages/nana-setup/tests/install-check.test.mjs::pi turn: a nonzero exit or a missing record, run token, rulings heading, writing section or knowledge message each fails the pi turn line, and a full record passes`, `packages/nana-setup/tests/install-check.test.mjs::pin R-1070 R-1080: the known-red list with each entry's code, owner and expiry` |
+-| R-1071 | WHEN the install check runs, it shall start every process with one base environment (HOME and USERPROFILE set to a new temporary home; TMPDIR, TEMP and TMP set to that home's `tmp` folder; `npm_config_cache` set to its `.npm` folder; every variable in its sealed override list and every caller `npm_config_*` variable removed), run `nana-setup install` from the checkout with no `--home`, `--claude-home` or `--pi-home` flag, and report install as FAIL unless it exits 0. | implemented | `packages/nana-setup/tests/install-check.test.mjs::environment removes overrides and redirects home, temp and npm cache`, `packages/nana-setup/tests/install-check.test.mjs::environment: every override variable and every caller npm_config_* variable is removed, without case on win32`, `packages/nana-setup/tests/install-check.test.mjs::environment: every child gets the base environment plus only its own step's additions (CLAUDE_PROJECT_DIR for each hook, NANA_TEST_TEMP_ROOTS empty for the pi session)`, `packages/nana-setup/tests/install-check.test.mjs::install invokes real-home mode without sandbox flags`, `packages/nana-setup/tests/install-check.test.mjs::install: the command line carries no override flag`, `packages/nana-setup/tests/install-check.test.mjs::install: an install that exits non-zero prints FAIL install with its exit status`, `packages/nana-setup/tests/install-check.test.mjs::platform: NANA_SETUP_PLATFORM in the caller changes nothing` |
++| R-1071 | WHEN the install check runs, it shall start every process with one base environment (HOME and USERPROFILE set to a new temporary home; TMPDIR, TEMP and TMP set to that home's `tmp` folder; `npm_config_cache` set to its `.npm` folder; every variable in its sealed override list and every caller `npm_config_*` variable removed), run `nana-setup install` from the checkout with no `--home`, `--claude-home` or `--pi-home` flag, and report install as FAIL unless it exits 0. | implemented | `packages/nana-setup/tests/install-check.test.mjs::environment removes overrides and redirects home, temp and npm cache`, `packages/nana-setup/tests/install-check.test.mjs::environment: every override variable and every caller npm_config_* variable is removed, without case on win32`, `packages/nana-setup/tests/install-check.test.mjs::environment: every child gets the base environment plus only its own step's additions (CLAUDE_PROJECT_DIR for each hook, NANA_TEST_TEMP_ROOTS empty for the pi session, the offline value for each build)`, `packages/nana-setup/tests/install-check.test.mjs::install invokes real-home mode without sandbox flags`, `packages/nana-setup/tests/install-check.test.mjs::install: the command line carries no override flag`, `packages/nana-setup/tests/install-check.test.mjs::install: an install that exits non-zero prints FAIL install with its exit status`, `packages/nana-setup/tests/install-check.test.mjs::platform: NANA_SETUP_PLATFORM in the caller changes nothing` |
+ | R-1072 | WHEN install has exited 0, the install check shall carry out the fresh-machine checklist's later steps against the temporary home (`pi install npm:pi-subagents@` doctor's floor; objective lines carrying the run token; the bin folder first on PATH). | implemented | `packages/nana-setup/tests/install-check.test.mjs::checklist: the check writes only the objective lines and one MEMORY.md line, and puts the bin folder first on PATH`, `packages/nana-setup/tests/install-check.test.mjs::checklist: pi install npm:pi-subagents uses doctor's floor, from the fixture project, launched as install launches pi` |
+ | R-1073 | WHEN install has exited 0, the install check shall report pi registration as FAIL unless `pi list` lists user packages whose resolved paths equal the checkout's `packages/nana-pack` and `packages/nana-knowledge` folders, neither marked `(filtered)`. | implemented | `packages/nana-setup/tests/install-check.test.mjs::pi list resolves both user packages and rejects filtered entries`, `packages/nana-setup/tests/install-check.test.mjs::pi list: colour codes are stripped`, `packages/nana-setup/tests/install-check.test.mjs::pi list: a relative ../../ source still matches`, `packages/nana-setup/tests/install-check.test.mjs::pi list: D:\ matches d:\ on win32`, `packages/nana-setup/tests/install-check.test.mjs::pi list: a (filtered) entry fails`, `packages/nana-setup/tests/install-check.test.mjs::pi list: runs from the fixture project with no PI_CODING_AGENT_DIR` |
+ | R-1074 | The install check shall report the hook set as FAIL unless the temporary home's Claude Code `settings.json` has exactly the sealed entries, groups, allowed keys, timeout, matcher semantics and matcher coverage. | implemented | `packages/nana-setup/tests/install-check.test.mjs::hook set: an exact set passes`, `packages/nana-setup/tests/install-check.test.mjs::hook set: a missing row fails`, `packages/nana-setup/tests/install-check.test.mjs::hook set: a duplicate entry fails`, `packages/nana-setup/tests/install-check.test.mjs::hook set: an unmapped extra entry fails`, `packages/nana-setup/tests/install-check.test.mjs::hook set: a missing type, async true, a shell field, non-string args, or a missing or non-5 timeout each fail`, `packages/nana-setup/tests/install-check.test.mjs::hook set: a group without the matcher-and-hooks nesting fails`, `packages/nana-setup/tests/install-check.test.mjs::matcher: *, empty and omitted admit everything`, `packages/nana-setup/tests/install-check.test.mjs::matcher: list separators admit only the exact listed tools`, `packages/nana-setup/tests/install-check.test.mjs::matcher: ^Bash$ admits Bash`, `packages/nana-setup/tests/install-check.test.mjs::matcher: NotBash does not admit Bash`, `packages/nana-setup/tests/install-check.test.mjs::matcher: a resume SessionStart matcher fails`, `packages/nana-setup/tests/install-check.test.mjs::matcher: win32 requires PowerShell in the verifier matcher`, `packages/nana-setup/tests/install-check.test.mjs::pin R-1074 R-1082: the hook table with its form columns and the allowed entry keys` |
+ | R-1075 | The install check shall run each hook entry as Claude Code's documented dispatch does, with the fixture project as cwd and `CLAUDE_PROJECT_DIR` added to the base environment, and report FAIL unless it exits 0 within its sealed timeout. | implemented | `packages/nana-setup/tests/install-check.test.mjs::dispatch: an entry with args runs as exec form with no shell`, `packages/nana-setup/tests/install-check.test.mjs::dispatch: an entry without args runs /bin/sh -c on POSIX and Git Bash bash -c on win32`, `packages/nana-setup/tests/install-check.test.mjs::dispatch: Git Bash is derived from git.exe in cmd, bin or mingw64\bin, and System32\bash.exe is refused`, `packages/nana-setup/tests/install-check.test.mjs::dispatch: each hook runs in the fixture project with CLAUDE_PROJECT_DIR set to it`, `packages/nana-setup/tests/install-check.test.mjs::dispatch: on win32 Git Bash discovery reads the path variable under any letter case and uses the injected exists`, `packages/nana-setup/tests/install-check.test.mjs::dispatch: every SessionStart entry starts before any of them finishes`, `packages/nana-setup/tests/install-check.test.mjs::dispatch: a hook that runs past its timeout is a FAIL whose reason prints the duration` |
+ | R-1076 | WHEN the SessionStart entries run with the SessionStart sample input, the install check shall pass them only when their sealed output and shared-memory link conditions hold and each stdout is within the configured cap. | implemented | `packages/nana-setup/tests/install-check.test.mjs::objective: the failure marker fails even though it starts with [nana:objective]`, `packages/nana-setup/tests/install-check.test.mjs::objective: output without the run token fails`, `packages/nana-setup/tests/install-check.test.mjs::adoption: ADOPTION UNAVAILABLE fails`, `packages/nana-setup/tests/install-check.test.mjs::adoption: output that does not name the project fails`, `packages/nana-setup/tests/install-check.test.mjs::shared memory: output without the seeded '- [' line fails`, `packages/nana-setup/tests/install-check.test.mjs::shared memory: a link at another key or with another target fails`, `packages/nana-setup/tests/install-check.test.mjs::output: a 10,001-character stdout fails` |
+ | R-1077 | The install check shall pass the verifier entry only when each tool's hit sample prints the expected single PreToolUse ask JSON line and its miss sample prints nothing. | implemented | `packages/nana-setup/tests/install-check.test.mjs::verifier: an allow decision fails`, `packages/nana-setup/tests/install-check.test.mjs::verifier: a missing hookEventName fails`, `packages/nana-setup/tests/install-check.test.mjs::verifier: malformed JSON fails`, `packages/nana-setup/tests/install-check.test.mjs::verifier: two JSON lines fail`, `packages/nana-setup/tests/install-check.test.mjs::verifier: a miss sample that prints anything fails` |
+-| R-1079 | WHEN install has exited 0, the install check shall report the pi session as FAIL unless its RPC response lists `reload-runtime`, the pi session receives the base environment plus `NANA_TEST_TEMP_ROOTS` set empty, and the user-scope journal gains a `directory_unadopted` line naming the fixture project. | implemented | `packages/nana-setup/tests/install-check.test.mjs::pi session: runs with NANA_TEST_TEMP_ROOTS set empty`, `packages/nana-setup/tests/install-check.test.mjs::pi session: a get_commands response without reload-runtime prints FAIL pi session`, `packages/nana-setup/tests/install-check.test.mjs::pi session: a journal without a directory_unadopted line for the fixture project prints FAIL pi session`, `packages/nana-setup/tests/install-check.test.mjs::environment: every child gets the base environment plus only its own step's additions (CLAUDE_PROJECT_DIR for each hook, NANA_TEST_TEMP_ROOTS empty for the pi session)`, `packages/nana-setup/tests/install-check.test.mjs::Windows JSON journal path matches parsed cwd and rejects other events or folders`, `packages/nana-setup/tests/install-check.test.mjs::win32 pi command preserves ComSpec verbatim argv launch options` |
++| R-1079 | WHEN install has exited 0, the install check shall report the pi session as FAIL unless its RPC response lists `reload-runtime`, the pi session receives the base environment plus `NANA_TEST_TEMP_ROOTS` set empty, and the user-scope journal gains a `directory_unadopted` line naming the fixture project. | implemented | `packages/nana-setup/tests/install-check.test.mjs::pi session: runs with NANA_TEST_TEMP_ROOTS set empty`, `packages/nana-setup/tests/install-check.test.mjs::pi session: a get_commands response without reload-runtime prints FAIL pi session`, `packages/nana-setup/tests/install-check.test.mjs::pi session: a journal without a directory_unadopted line for the fixture project prints FAIL pi session`, `packages/nana-setup/tests/install-check.test.mjs::environment: every child gets the base environment plus only its own step's additions (CLAUDE_PROJECT_DIR for each hook, NANA_TEST_TEMP_ROOTS empty for the pi session, the offline value for each build)`, `packages/nana-setup/tests/install-check.test.mjs::Windows JSON journal path matches parsed cwd and rejects other events or folders`, `packages/nana-setup/tests/install-check.test.mjs::win32 pi command preserves ComSpec verbatim argv launch options` |
+ | R-1080 | The install check shall print XFAIL only when the item appears on the running platform's sealed known-red list, the failure code matches, and the run date precedes the entry expiry; otherwise FAIL is printed, including when a listed item passes, whose reason names the listed code and owner. | implemented | `packages/nana-setup/tests/install-check.test.mjs::reporting matches known-red fingerprint and expiry and rejects unexpected passes`, `packages/nana-setup/tests/install-check.test.mjs::reporting: a listed item failing with its sealed code before its expiry prints XFAIL`, `packages/nana-setup/tests/install-check.test.mjs::reporting: a listed item failing with a different code prints FAIL`, `packages/nana-setup/tests/install-check.test.mjs::reporting: a listed item failing on or after its expiry prints FAIL`, `packages/nana-setup/tests/install-check.test.mjs::reporting: an unexpected pass names the listed code and owner`, `packages/nana-setup/tests/install-check.test.mjs::pin R-1070 R-1080: the known-red list with each entry's code, owner and expiry` |
+ | R-1081 | WHEN the checklist steps have run, the install check shall report doctor as FAIL unless doctor exits 0 and prints no `·` row outside the platform's sealed note list, naming every off-list row label in its one-line reason, joined by `; ` and capped at 200 characters with `… and N more` when needed. | implemented | `packages/nana-setup/tests/install-check.test.mjs::doctor: exit 1 with only check and ! marks is a FAIL`, `packages/nana-setup/tests/install-check.test.mjs::doctor: exit 0 with a note row off the note list is a FAIL`, `packages/nana-setup/tests/install-check.test.mjs::doctor: a known-red note row is an XFAIL`, `packages/nana-setup/tests/install-check.test.mjs::doctor: the reason names every note row off the note list`, `packages/nana-setup/tests/install-check.test.mjs::doctor: the reason caps note labels and reports the remainder`, `packages/nana-setup/tests/install-check.test.mjs::pin R-1081: the doctor note list`; note-list pin updated 2026-10-19: the four Windows PATH labels are checks, not notes. |
+ | R-1082 | The install check shall report a hook entry as FAIL when its dispatch form differs from the sealed hook-table form for the running platform. | implemented | `packages/nana-setup/tests/install-check.test.mjs::form: a shell-form entry under win32 fails`, `packages/nana-setup/tests/install-check.test.mjs::form: an exec-form entry under darwin fails`, `packages/nana-setup/tests/install-check.test.mjs::form: each row's form is read from the sealed table, never inferred from args`, `packages/nana-setup/tests/install-check.test.mjs::pin R-1074 R-1082: the hook table with its form columns and the allowed entry keys` |
+ | R-1083 | The install check shall pass the knowledge entry only when its prompt prints a bounded `[nana:knowledge]` block naming the fixture note's file. | implemented | `packages/nana-setup/tests/install-check.test.mjs::knowledge: an empty output fails`, `packages/nana-setup/tests/install-check.test.mjs::knowledge: a win32 ~\notes\docs\install-check.md pointer matches by file name` |
+-| R-1084 | The install check shall start every child process through one spawn function that passes the sanitized base environment plus only the documented additions for that step. | implemented | `packages/nana-setup/tests/install-check.test.mjs::environment: every child gets the base environment plus only its own step's additions (CLAUDE_PROJECT_DIR for each hook, NANA_TEST_TEMP_ROOTS empty for the pi session)`, `packages/nana-setup/tests/install-check.test.mjs::spawn: every child goes through the injected spawn (git init twice, Git Bash discovery, install, pi install, pi list, pi session, each hook hit and miss, doctor)` |
++| R-1084 | The install check shall start every child process through one spawn function that passes the sanitized base environment plus only the documented additions for that step. | implemented | `packages/nana-setup/tests/install-check.test.mjs::environment: every child gets the base environment plus only its own step's additions (CLAUDE_PROJECT_DIR for each hook, NANA_TEST_TEMP_ROOTS empty for the pi session, the offline value for each build)`, `packages/nana-setup/tests/install-check.test.mjs::spawn: every child goes through the injected spawn (git init twice, Git Bash discovery, install, pi install, pi list, pi session, each hook hit and miss, doctor)` |
+ | R-1209 | The install check shall pass the roster notice hook only when its stdout is one JSON object whose `systemMessage` starts `nana active · roster` and is not the unavailable notice, and whose `hookSpecificOutput` holds `hookEventName` `SessionStart` and an `additionalContext` that starts `nana active · roster`. | implemented | `packages/nana-setup/tests/install-check.test.mjs::roster notice: plain text, two objects, a missing user message, a missing SessionStart context or the unavailable notice each fail` |
+ | R-1540 | WHERE the platform is darwin, the install check shall print one `readme checklist` result line from rehearsing the root README's macOS fresh-machine checklist in a new `readme-home` folder inside its temporary home. | implemented | `packages/nana-setup/tests/install-check.test.mjs::readme gate: darwin prints one readme checklist result line from /bin/zsh runs in a second home; linux runs neither rehearsal shell and prints none` |
+ | R-1541 | WHEN the rehearsal reads a checklist step, it shall take as commands exactly the backticked spans that directly follow `Run ` or `then `, and as the expected text the span that directly follows `expect `. | implemented | `packages/nana-setup/tests/readme-rehearsal.test.mjs::parse: Run and then spans are commands, other spans are not, and the expect span is kept` |
+@@ -1454,6 +1454,13 @@ Also applies: R-193, R-307, R-347, R-378, R-392, R-589, R-650, R-909, R-959, R-9
+ | R-2074 | IF the temporary home's review tally does not hold exactly one round line for a run's sealed item, or that line's verdict is not the sealed verdict, THEN the install check shall report that run's line as FAIL. | implemented | `packages/nana-setup/tests/install-check.test.mjs::pi-review ledger: no round line, two round lines or a round line whose verdict is not the sealed verdict for the run's item each fail that run's line` |
+ | R-2075 | IF the record the review fixture writes during a run, after the install check removed any earlier record, does not hold the checkout's whole review standard in its system prompt, the run token in its user message and the reviewer role, THEN the install check shall report that run's line as FAIL. | implemented | `packages/nana-setup/tests/install-check.test.mjs::pi-review record: a record missing the whole review standard, the run token or the reviewer role fails, and on win32 the cmd run's record cannot pass the sh run` |
+ | R-2076 | The install-check review fixture extension shall sit under packages/nana-setup at its sealed path, outside every extension directory that a pi package manifest in the checkout lists. | implemented | `packages/nana-setup/tests/install-check.test.mjs::fixture: the review fixture extension sits under packages/nana-setup outside every pi package manifest's extension directories` |
++| R-2681 | WHERE the platform is not win32, the install check shall start one lane build by the path of the temporary home's bin `pi-worker` launcher, from a linked worktree of the review repository on the sealed lane's `feat/` branch, with the sealed lane and launcher arguments, a brief and an output file outside that worktree, and the sealed offline environment value. | implemented | `packages/nana-setup/tests/install-check.test.mjs::pi-worker launch: off win32, one build starts by the path of the temporary home's bin pi-worker from a linked worktree of the review repository on the sealed lane branch, with the sealed arguments, a brief and output outside that worktree and the offline value` |
++| R-2682 | WHERE the platform is win32, the install check shall start two lane builds, one through the temporary home's `pi-worker.cmd` under the command interpreter and one through Git Bash with a command that names `pi-worker` bare, each from its own linked worktree on its own sealed lane branch with its own brief and output file. | implemented | `packages/nana-setup/tests/install-check.test.mjs::pi-worker launch: on win32, the temporary home's pi-worker.cmd starts under the command interpreter and Git Bash runs a command naming pi-worker bare, each once from its own worktree on its own lane branch with its own brief and output` |
++| R-2683 | The install check shall print one result line per build run, `pi-worker` off win32 and `pi-worker (cmd)` then `pi-worker (sh)` on win32, that is PASS only when the run exited 0 within the sealed build timeout and the last two non-blank lines of its output file are the review fixture's answer line and verdict line. | implemented | `packages/nana-setup/tests/install-check.test.mjs::pi-worker lines: one line per run, PASS only when the run exits 0 in time and its output's last two non-blank lines are the fixture's answer and verdict lines` |
++| R-2684 | IF the record the review fixture writes during a build run, after the install check removed any earlier record, does not hold in its system prompt the checkout's builder preamble rendered for that run's worktree and branch, the run's whole brief and nana's writing tag, or does not hold the worker role, THEN the install check shall report that run's line as FAIL. | implemented | `packages/nana-setup/tests/install-check.test.mjs::pi-worker record: a record missing the rendered builder preamble, the whole brief, the writing tag or the worker role fails, and on win32 the cmd run's record cannot pass the sh run` |
++| R-2685 | IF the review repository's build ledger does not hold exactly one start record and one end record for a run's sealed lane, sharing one build id, with the fixture's provider and model in the start record and outcome ok with exit 0 in the end record, THEN the install check shall report that run's line as FAIL. | implemented | `packages/nana-setup/tests/install-check.test.mjs::pi-worker ledger: no record, a start without an end, two starts, a mismatched build id, only another lane's records, another provider or model, or an end that is not ok with exit 0 each fail that run's line` |
++| R-2686 | IF a build run's start record does not name the lane lock file in that run's worktree folder under the review repository's git folder, or that file still exists after the run, THEN the install check shall report that run's line as FAIL. | implemented | `packages/nana-setup/tests/install-check.test.mjs::pi-worker lock: a start record naming another lock path, or a lane lock still present after the run, fails that run's line` |
++| R-2687 | IF a build run's launcher exits with a nonzero status, THEN the install check shall name in that run's FAIL line the exit status and the first non-blank line of the run's output file, or the launcher's last standard-error line when that file is missing or blank. | implemented | `packages/nana-setup/tests/install-check.test.mjs::pi-worker exit: a failed build's line names the exit status and pi's first output line, or the launcher's last stderr line when there is no output, such as a lane refusal` |
+ | R-953 | WHERE the platform is not win32, doctor shall report whether the first executable pi-review on PATH resolves to this checkout's pi-review. | implemented | `packages/nana-setup/tests/doctor-runtime.test.mjs::real pi-review target on PATH passes without a repair remedy`, `packages/nana-setup/tests/doctor-runtime.test.mjs::earlier executable shadow is rejected by realpath`, `packages/nana-setup/tests/doctor-runtime.test.mjs::missing pi-review names the PATH fix`, `packages/nana-setup/tests/doctor-runtime.test.mjs::PATH mismatch under override is informational`, `packages/nana-setup/tests/doctor-runtime.test.mjs::firstOnPath skips empty and non-executable entries` |
+ | R-997 | WHEN a user-scope pi package entry is a remote spelling of this repository or has this repository's identity at a real path outside the checkout doctor runs from, doctor shall report ✗ naming the entry and resolved path. | implemented | `packages/nana-setup/tests/doctor-package-source.test.mjs::remote entry names pi's own managed clone as foreign`, `packages/nana-setup/tests/doctor-package-source.test.mjs::same git identity outside checkout is reported by resolved path` |
+ | R-998 | WHEN every user-scope pi package entry with this repository's identity resolves inside the checkout doctor runs from, doctor shall report ✓ naming that checkout as the tree supplying hooks and rules. | implemented | `packages/nana-setup/tests/doctor-package-source.test.mjs::relative package entries within checkout name the supplying tree` |
+diff --git a/docs/code-map.md b/docs/code-map.md
+index be7fee5b..6f56fb5e 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -3228,7 +3228,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ 
+ - **purpose** — Defines the independent sealed contract and tunables for the install check.
+ - **inputs** — None.
+-- **outputs** — Hook, environment, retry, known-red, doctor-note and filesystem-path contracts.
++- **outputs** — Hook, environment, retry, review, build, known-red, doctor-note and filesystem-path contracts.
+ - **effects** — none
+ - **errors** — None.
+ - **callers** — `packages/nana-setup/lib/install-check-review.mjs`, `packages/nana-setup/lib/install-check-turn.mjs`, `packages/nana-setup/lib/install-check.mjs`, `packages/nana-setup/lib/readme-rehearsal.mjs`, `packages/nana-setup/tests/install-check.test.mjs`, `packages/nana-setup/tests/readme-rehearsal.test.mjs`
+@@ -3258,7 +3258,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ 
+ - **purpose** — Implements pure install-check contracts and the isolated subprocess runner.
+ - **inputs** — Sealed configuration, process environment, platform, clock and spawn function.
+-- **outputs** — Child results, item judgments, environment construction and failure diagnostics.
++- **outputs** — Child results, review and build judgments, environment construction and failure diagnostics.
+ - **effects** — disk, process
+ - **errors** — Child failures become item results; invalid hook shapes are reported as failures.
+ - **callers** — `packages/nana-setup/bin/install-check.mjs`, `packages/nana-setup/tests/install-check.test.mjs`, `packages/nana-setup/tests/readme-rehearsal.test.mjs`, `packages/nana-setup/tests/win-shims.test.mjs`, `packages/nana-setup/tests/win32-degrade.test.mjs`
+diff --git a/docs/requirements-tree.md b/docs/requirements-tree.md
+index 63070696..84d28441 100644
+--- a/docs/requirements-tree.md
++++ b/docs/requirements-tree.md
+@@ -109,7 +109,7 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+     Parent: CAP-03 · Rows: 21 · IDs: R-174–R-188, R-819–R-824
+ - **CAP-04 · Bring nana to each project and maintain it**
+   Purpose: Install the toolkit, adopt projects, diagnose its environment and manage its lifecycle.
+-  Parent: — · Rows: 552 · IDs: R-143–R-158, R-190, R-191, R-194, R-199, R-300–R-346, R-349–R-372, R-377–R-385, R-387–R-404, R-462, R-464, R-468, R-469, R-581, R-582, R-584–R-587, R-589–R-597, R-640, R-645–R-647, R-650–R-654, R-660–R-669, R-673–R-679, R-683, R-684, R-686–R-688, R-736–R-741, R-804, R-809–R-813, R-825, R-827, R-848, R-849, R-858, R-859, R-900–R-909, R-921–R-932, R-936–R-939, R-950–R-959, R-964, R-980, R-985–R-991, R-995–R-999, R-1031–R-1037, R-1039, R-1050, R-1051, R-1053–R-1061, R-1063, R-1064, R-1070–R-1084, R-1090–R-1094, R-1096, R-1100–R-1104, R-1111, R-1126–R-1128, R-1142, R-1150–R-1153, R-1193, R-1205–R-1209, R-1213, R-1214, R-1300, R-1310–R-1313, R-1320, R-1321, R-1330, R-1340, R-1360, R-1420–R-1426, R-1440–R-1443, R-1530, R-1531, R-1540–R-1546, R-1580–R-1586, R-1590–R-1593, R-1600–R-1606, R-1610–R-1618, R-1670, R-1690, R-1713, R-1750–R-1752, R-1760–R-1766, R-1780–R-1782, R-1790–R-1796, R-1810–R-1812, R-1850–R-1855, R-1860, R-1861, R-1870, R-1871, R-1880–R-1889, R-1900–R-1904, R-1930–R-1932, R-1940–R-1944, R-1972, R-1974, R-1980–R-1985, R-1990–R-1997, R-2000–R-2004, R-2010–R-2015, R-2020–R-2027, R-2050–R-2052, R-2060, R-2061, R-2070–R-2076, R-2080–R-2085, R-2091, R-2130–R-2133, R-2180–R-2184, R-2200–R-2205, R-2230–R-2237, R-2260–R-2263, R-2280–R-2282, R-2290–R-2294, R-2300–R-2303, R-2310–R-2313, R-2315–R-2318, R-2320–R-2325, R-2390–R-2394, R-2397, R-2398, R-2410–R-2412, R-2420–R-2423, R-2498, R-2499, R-2556–R-2559, R-2577, R-2584, R-2623–R-2628, R-2652
++  Parent: — · Rows: 559 · IDs: R-143–R-158, R-190, R-191, R-194, R-199, R-300–R-346, R-349–R-372, R-377–R-385, R-387–R-404, R-462, R-464, R-468, R-469, R-581, R-582, R-584–R-587, R-589–R-597, R-640, R-645–R-647, R-650–R-654, R-660–R-669, R-673–R-679, R-683, R-684, R-686–R-688, R-736–R-741, R-804, R-809–R-813, R-825, R-827, R-848, R-849, R-858, R-859, R-900–R-909, R-921–R-932, R-936–R-939, R-950–R-959, R-964, R-980, R-985–R-991, R-995–R-999, R-1031–R-1037, R-1039, R-1050, R-1051, R-1053–R-1061, R-1063, R-1064, R-1070–R-1084, R-1090–R-1094, R-1096, R-1100–R-1104, R-1111, R-1126–R-1128, R-1142, R-1150–R-1153, R-1193, R-1205–R-1209, R-1213, R-1214, R-1300, R-1310–R-1313, R-1320, R-1321, R-1330, R-1340, R-1360, R-1420–R-1426, R-1440–R-1443, R-1530, R-1531, R-1540–R-1546, R-1580–R-1586, R-1590–R-1593, R-1600–R-1606, R-1610–R-1618, R-1670, R-1690, R-1713, R-1750–R-1752, R-1760–R-1766, R-1780–R-1782, R-1790–R-1796, R-1810–R-1812, R-1850–R-1855, R-1860, R-1861, R-1870, R-1871, R-1880–R-1889, R-1900–R-1904, R-1930–R-1932, R-1940–R-1944, R-1972, R-1974, R-1980–R-1985, R-1990–R-1997, R-2000–R-2004, R-2010–R-2015, R-2020–R-2027, R-2050–R-2052, R-2060, R-2061, R-2070–R-2076, R-2080–R-2085, R-2091, R-2130–R-2133, R-2180–R-2184, R-2200–R-2205, R-2230–R-2237, R-2260–R-2263, R-2280–R-2282, R-2290–R-2294, R-2300–R-2303, R-2310–R-2313, R-2315–R-2318, R-2320–R-2325, R-2390–R-2394, R-2397, R-2398, R-2410–R-2412, R-2420–R-2423, R-2498, R-2499, R-2556–R-2559, R-2577, R-2584, R-2623–R-2628, R-2652, R-2681–R-2687
+   Kind: product
+   Deliverables: R-301, R-327, R-1150, R-341, R-1070, R-596
+   - **FEAT-013 · Install and connect harness runtimes**
+@@ -159,7 +159,7 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+     Purpose: Report what is installed, configured or unhealthy with concrete repair guidance and accurate active-source attribution.
+     Status: active
+     Also applies: R-193, R-307, R-347, R-378, R-392, R-589, R-650, R-909, R-959, R-964, R-980, R-985, R-2023, R-2024
+-    Parent: CAP-04 · Rows: 150 · IDs: R-341–R-344, R-346, R-362, R-364–R-372, R-377, R-393, R-399, R-586, R-654, R-666, R-667, R-673–R-675, R-937, R-952, R-953, R-990, R-991, R-997–R-999, R-1037, R-1055, R-1057, R-1060, R-1070–R-1077, R-1079–R-1084, R-1096, R-1209, R-1540–R-1545, R-1580–R-1586, R-1600–R-1606, R-1750–R-1752, R-1760–R-1766, R-1790–R-1796, R-1810–R-1812, R-1853–R-1855, R-1972, R-1974, R-1980, R-1983, R-1990–R-1997, R-2000–R-2004, R-2021, R-2070–R-2076, R-2084, R-2085, R-2091, R-2180–R-2183, R-2230–R-2237, R-2280, R-2281, R-2292–R-2294, R-2320–R-2325, R-2410–R-2412
++    Parent: CAP-04 · Rows: 157 · IDs: R-341–R-344, R-346, R-362, R-364–R-372, R-377, R-393, R-399, R-586, R-654, R-666, R-667, R-673–R-675, R-937, R-952, R-953, R-990, R-991, R-997–R-999, R-1037, R-1055, R-1057, R-1060, R-1070–R-1077, R-1079–R-1084, R-1096, R-1209, R-1540–R-1545, R-1580–R-1586, R-1600–R-1606, R-1750–R-1752, R-1760–R-1766, R-1790–R-1796, R-1810–R-1812, R-1853–R-1855, R-1972, R-1974, R-1980, R-1983, R-1990–R-1997, R-2000–R-2004, R-2021, R-2070–R-2076, R-2084, R-2085, R-2091, R-2180–R-2183, R-2230–R-2237, R-2280, R-2281, R-2292–R-2294, R-2320–R-2325, R-2410–R-2412, R-2681–R-2687
+   - **FEAT-016 · Start the local development desk**
+     Purpose: Bind the intended pi runtime and run the local desk with appropriate platform and service behavior.
+     Status: frozen (the owner 2026-10-10: the desk stays frozen until he reopens it)
+diff --git a/packages/nana-setup/README.md b/packages/nana-setup/README.md
+index df62913d..923d5148 100644
+--- a/packages/nana-setup/README.md
++++ b/packages/nana-setup/README.md
+@@ -455,13 +455,13 @@ An absolute `CLAUDE_CONFIG_DIR` is honoured when neither `--claude-home` nor `--
+ 
+ ## Install check
+ 
+-Run `node packages/nana-setup/bin/install-check.mjs` from the repository root. The check installs nana into a temporary home, registers the checked-out pi extensions, installs pi-subagents, starts a pi RPC session, runs one scripted pi turn, runs one offline review through each installed pi-review launcher against a throwaway repository, simulates Claude Code hook dispatch, and runs doctor. The scripted turn and review use local test models: they make no network request and call no real model. Its child processes receive the temporary home and temporary/cache folders; the check does not install nana into the caller's real home. The check depends on Node, Git, pi and npm registry access. The pi-subagents install is retried up to three times, five seconds apart, after an exit failure, and each failed attempt prints a NOTE line with npm's error-code line.
++Run `node packages/nana-setup/bin/install-check.mjs` from the repository root. The check installs nana into a temporary home, registers the checked-out pi extensions, installs pi-subagents, starts a pi RPC session, runs one scripted pi turn, runs one offline review through each installed pi-review launcher against a throwaway repository, simulates Claude Code hook dispatch, and runs doctor. After doctor it starts one offline lane build through each installed pi-worker launcher, in its own linked worktree of that throwaway repository. The scripted turn, reviews and builds use local test models: they make no network request and call no real model. Before the builds, the check points the temporary home's roster builder at the test model and lists the review fixture in pi's user settings. Its child processes receive the temporary home and temporary/cache folders; the sanitized base environment removes `PI_CODING_AGENT_DIR`, `PI_CODING_AGENT_SESSION_DIR`, `CLAUDE_CONFIG_DIR`, nana's override variables and caller npm configuration. Each build adds only `PI_OFFLINE=1`. The check does not install nana into the caller's real home. The check depends on Node, Git, pi and npm registry access. The pi-subagents install is retried up to three times, five seconds apart, after an exit failure, and each failed attempt prints a NOTE line with npm's error-code line.
+ 
+ After doctor, macOS and Windows also rehearse the root README's platform fresh-machine checklist as written and print one `readme checklist` result line. Each step's commands are the backticked spans that directly follow `Run ` or `then `, joined with ` && ` and run from a second home (`readme-home`, inside the install-check home, never reused). macOS uses one `/bin/zsh -l -c` call. Windows uses one verbatim `cmd.exe /d /v:off /s /c "<joined>"` call. Linux runs neither rehearsal shell and prints no `readme checklist` line.
+ 
+ The rehearsal environment removes `ZDOTDIR`, redirects the package.json repository URL to the checkout and allows file-only git transport. Its npm global prefix is inside the second home: macOS puts the prefix's `bin` folder before the caller's PATH, while Windows puts the prefix itself, the home's `.local\bin` folder and the caller's Path in that order, joined with literal `;`. The Windows bin entry stands in for checklist step 5, which writes the user Path and cannot run inside the temporary process environment. Step 2's pi install runs for real over the network into that prefix. `nana-setup trust ` commands get `--yes` appended because no terminal can answer the prompt; every other command runs as written. `readme checklist` is FAIL unless some step names both commands and expected text and every command step exits 0 within its sealed timeout with its expected text in stdout. It names the first failing step and command, or the missing expectation.
+ 
+-On FAIL, the check prints the hooks block and the last knowledge-pull record after the result lines. The pi session fails on an extension error or an unavailable notice, widget or status. The adoption hook fails on a stale-install or stale-check-unavailable line. A pi-review run fails on a timeout, launch or exit failure, a missing or non-LAND final verdict, a missing single LAND tally for its item, or a fixture record missing the whole review standard, run token or reviewer role. Its review ledger belongs to the temporary home, not the caller's home. The check sets one failing post-edit command in the temporary home's nana-pack.json. The scripted turn covers pi's objective, rulings, writing and knowledge prompt injections, nana-gate blocking the Bash verifier sample, and a file write whose result must carry that post-edit check's failure line. On Windows the turn enables pi's PowerShell tool, and nana-gate must block the PowerShell verifier sample. It does not cover the UI confirmation path. The check proves that the documented installation and selected installed hooks run in this fixture on the current runner. It does not start Claude Code or prove the result on every machine. Installed Windows hooks run directly in exec form (`node` with arguments, no shell). A Windows green result is not a substitute for a rehearsal on the owner's Windows machine.
++On FAIL, the check prints the hooks block and the last knowledge-pull record after the result lines. The pi session fails on an extension error or an unavailable notice, widget or status. The adoption hook fails on a stale-install or stale-check-unavailable line. A pi-review run fails on a timeout, launch or exit failure, a missing or non-LAND final verdict, a missing single LAND tally for its item, or a fixture record missing the whole review standard, run token or reviewer role. A pi-worker run fails on a timeout, launch or exit failure, wrong final answer and verdict lines, missing rendered preamble, brief, writing tag or worker role, a missing or wrong build-record pair, or a wrong or unreleased lane lock. A failed build line names pi-worker's refusal or pi's own first error line. The review and build ledgers belong to the temporary home, not the caller's home. The check sets one failing post-edit command in the temporary home's nana-pack.json. The scripted turn covers pi's objective, rulings, writing and knowledge prompt injections, nana-gate blocking the Bash verifier sample, and a file write whose result must carry that post-edit check's failure line. On Windows the turn enables pi's PowerShell tool, and nana-gate must block the PowerShell verifier sample. It does not cover the UI confirmation path. The check proves that the documented installation and selected installed hooks run in this fixture on the current runner. It does not start Claude Code or prove the result on every machine. Installed Windows hooks run directly in exec form (`node` with arguments, no shell). A Windows green result is not a substitute for a rehearsal on the owner's Windows machine.
+ 
+ ## Tests
+ 
+diff --git a/packages/nana-setup/lib/install-check-config.mjs b/packages/nana-setup/lib/install-check-config.mjs
+index f71db1b6..a2541778 100644
+--- a/packages/nana-setup/lib/install-check-config.mjs
++++ b/packages/nana-setup/lib/install-check-config.mjs
+@@ -2,7 +2,7 @@
+  * @module packages/nana-setup/lib/install-check-config.mjs
+  * @purpose Defines the independent sealed contract and tunables for the install check.
+  * @inputs None.
+- * @outputs Hook, environment, retry, known-red, doctor-note and filesystem-path contracts.
++ * @outputs Hook, environment, retry, review, build, known-red, doctor-note and filesystem-path contracts.
+  * @effects none
+  * @errors None.
+  */
+@@ -23,8 +23,9 @@ export const ROSTER_NOTICE_PREFIX = "nana active · roster";
+ export const ROSTER_NOTICE_UNAVAILABLE_PREFIX = "nana active · roster notice unavailable (";
+ // Contract value: documented command-hook fields, excluding fields which alter dispatch, read 2026-10-12.
+ export const ALLOWED_HOOK_KEYS = ["type", "command", "args", "timeout", "statusMessage"];
+-// Contract values: environment readers in nana-pack, nana-knowledge and nana-setup, audited 2026-10-12.
+-export const OVERRIDE_ENV = ["PI_CODING_AGENT_DIR", "CLAUDE_CONFIG_DIR", "NANA_SHARED_MEMORY_DIR", "NANA_KNOWLEDGE_HOME", "NANA_ROLE", "NANA_SETUP_PLATFORM", "NANA_TEST_TEMP_ROOTS", "NANA_HANDOFF"];
++// Contract values: environment readers in nana-pack, nana-knowledge and nana-setup, audited 2026-10-12;
++// PI_CODING_AGENT_SESSION_DIR contract: pi 1.0.2 environment-variables.md and build-records.mjs:44, read 2026-10-23.
++export const OVERRIDE_ENV = ["PI_CODING_AGENT_DIR", "PI_CODING_AGENT_SESSION_DIR", "CLAUDE_CONFIG_DIR", "NANA_SHARED_MEMORY_DIR", "NANA_KNOWLEDGE_HOME", "NANA_ROLE", "NANA_SETUP_PLATFORM", "NANA_TEST_TEMP_ROOTS", "NANA_HANDOFF"];
+ // Contract path: nana-knowledge/lib/paths.ts, read 2026-10-13.
+ export const PULL_LOG_PATH = [".pi", "agent", "nana-knowledge", "pull.log"];
+ // Provenance: Windows install-check run 38393751564 after main merge; every hook passed, 2026-10-13.
+@@ -124,13 +125,39 @@ export const PI_REVIEW = (() => {
+     role: "reviewer", // Contract: pi-review.mjs child role (R-2075).
+   };
+ })();
++// Contract values: pi-worker.mjs, brief-precedent.mjs and build-records-config.mjs, read 2026-10-23;
++// fixture-only lanes and folders are chosen to isolate deterministic offline lane builds.
++export const PI_BUILD = {
++  runs: {
++    default: [{ label: "pi-worker", lane: "install-check-build", form: "path" }], // Chosen 2026-10-23 (R-2681, R-2683): one path launch off Windows, as the review's.
++    win32: [{ label: "pi-worker (cmd)", lane: "install-check-build-cmd", form: "cmd" }, { label: "pi-worker (sh)", lane: "install-check-build-sh", form: "sh" }], // Chosen 2026-10-23 (R-2682, R-2683): cmd then Git Bash; each worktree needs its own lane.
++  },
++  worktreeFolder: "build-worktrees", // Chosen 2026-10-23 (R-2681, R-2682): worktrees stay outside the review repository.
++  outFolder: "build-out", // Chosen 2026-10-23 (R-2681): briefs and outputs stay outside every worktree.
++  branchPrefix: "feat/", // Contract: pi-worker.mjs:104, read 2026-10-23 (R-2681).
++  briefHeading: "# Install check build", // Chosen 2026-10-23 (R-2684): names the build in the fixture record so a reader can tell it from the review.
++  briefTask: "Build nothing and report one line for", // Chosen 2026-10-23 (R-2684): a run token follows it.
++  precedentLabel: "Precedent:", // Contract: brief-config.mjs:10 and brief-precedent.mjs:53, read 2026-10-23 (R-2681).
++  launcherArgs: ["--lane-size", "small", "--max-secs", "120"], // Contract: pack README small-lane launch; 120 s ends before the check timeout (R-2681).
++  env: { PI_OFFLINE: "1" }, // Contract: pi 1.0.2 cli.md:229-230; lane mode refuses pi arguments (R-2681).
++  roster: { scout: null, builder: { provider: PI_REVIEW.provider, model: PI_REVIEW.model, thinking: null }, largerBuilder: null, reviewer: { provider: PI_REVIEW.provider, model: PI_REVIEW.model, thinking: null }, land: null }, // Contract: R-1122 roster shape; chosen fixture model and default thinking (R-2685).
++  settings: { path: [".pi", "agent", "settings.json"], key: "extensions" }, // Contract: pi 1.0.2 settings.md Resources (R-2684).
++  ledger: [".git", "nana", "build-records.jsonl"], // Contract: build-records-config.mjs:10, read 2026-10-23 (R-2685).
++  recordKinds: { start: "start", end: "end" }, // Contract: build-records-config.mjs:12-14, read 2026-10-23 (R-2685).
++  recordSchema: 1, // Contract: build-records-config.mjs:12-14, read 2026-10-23 (R-2685).
++  lock: { gitFolder: [".git", "worktrees"], file: "nana-lane.lock" }, // Contract: pi-worker.mjs:382; git names metadata after the worktree folder (R-2686).
++  preamble: { file: "packages/nana-pack/prompts/builder-preamble.md", worktree: "{{WORKTREE}}", branch: "{{BRANCH}}" }, // Contract: pi-worker.mjs:146-147, read 2026-10-23 (R-2684).
++  role: "worker", // Contract: pi-worker.mjs:188, read 2026-10-23 (R-2684).
++  outcome: "ok", // Contract: build-records-config.mjs:17, read 2026-10-23 (R-2685).
++};
+ // Probe 2026-10-19: RPC output with pi-subagents was 21,699 bytes and placed a widget after
+ // byte 20,970. The unavailable word is chosen to cover nana's explicit degraded-state notices.
+ export const PI_SESSION = { unavailableWord: "unavailable", maxOutput: 100000 };
+ // Chosen 2026-10-12: bound network and doctor subprocesses within the 20-minute CI job.
+ // Probe 2026-10-19: the offline faux turn took 0.66 s; 60 s leaves cold Windows runner headroom.
+ // Chosen 2026-10-20: review gets 180 s, above one 75 s stall bound plus its 15 s poll (R-2073).
+-export const SPAWN_TIMEOUT_MS = { install: 300000, pi: 300000, list: 60000, session: 60000, turn: 60000, review: 180000, hook: 5000, doctor: 120000, git: 30000 };
++// Chosen 2026-10-23: build gets 180 s, above pi-worker's 120 s ceiling plus startup, brief checks and record writes (R-2683).
++export const SPAWN_TIMEOUT_MS = { install: 300000, pi: 300000, list: 60000, session: 60000, turn: 60000, review: 180000, build: 180000, hook: 5000, doctor: 120000, git: 30000 };
+ // Contract values: the macOS and Windows fresh-machine checklist rehearsal grammar and sandbox shape
+ // (R-1540 to R-1546, R-1853 to R-1855), chosen 2026-10-19 to run each checklist as written.
+ export const README_REHEARSAL = {
+diff --git a/packages/nana-setup/lib/install-check.mjs b/packages/nana-setup/lib/install-check.mjs
+index 0ea6d06b..12366ac3 100644
+--- a/packages/nana-setup/lib/install-check.mjs
++++ b/packages/nana-setup/lib/install-check.mjs
+@@ -2,14 +2,14 @@
+  * @module packages/nana-setup/lib/install-check.mjs
+  * @purpose Implements pure install-check contracts and the isolated subprocess runner.
+  * @inputs Sealed configuration, process environment, platform, clock and spawn function.
+- * @outputs Child results, item judgments, environment construction and failure diagnostics.
++ * @outputs Child results, review and build judgments, environment construction and failure diagnostics.
+  * @effects disk, process
+  * @errors Child failures become item results; invalid hook shapes are reported as failures.
+  */
+ import fs from "node:fs";
+ import path from "node:path";
+ import { performance } from "node:perf_hooks";
+-import { ALLOWED_HOOK_KEYS, DOCTOR_NOTES, HOOKS, KNOWN_RED, OVERRIDE_ENV, PI_REVIEW, PI_SESSION, PI_TURN, PI_TURN_EDIT, PI_TURN_POWERSHELL, PULL_LOG_PATH, README_REHEARSAL, ROSTER_NOTICE_PREFIX, ROSTER_NOTICE_UNAVAILABLE_PREFIX, SAMPLE_INPUTS, SPAWN_TIMEOUT_MS, PI_SUBAGENTS_RETRY } from "./install-check-config.mjs";
++import { ALLOWED_HOOK_KEYS, DOCTOR_NOTES, HOOKS, KNOWN_RED, OVERRIDE_ENV, PI_BUILD, PI_REVIEW, PI_SESSION, PI_TURN, PI_TURN_EDIT, PI_TURN_POWERSHELL, PULL_LOG_PATH, README_REHEARSAL, ROSTER_NOTICE_PREFIX, ROSTER_NOTICE_UNAVAILABLE_PREFIX, SAMPLE_INPUTS, SPAWN_TIMEOUT_MS, PI_SUBAGENTS_RETRY } from "./install-check-config.mjs";
+ import { PI_SUBAGENTS_FLOOR } from "./doctor.mjs";
+ import { findPi, winCommand } from "../../nana-pack/lib/win-command.mjs";
+ import { projectKey } from "./project-key.mjs";
+@@ -283,6 +283,40 @@ export function judgePiReview({ launch, reviewText, tallyText, record, standard,
+   return { passed: true, code: null, detail: "" };
+ }
+ 
++export function judgePiWorker({ launch, outputText, record, preamble, brief, ledgerText, lane, expectedLock, lockExists, platformName = process.platform }) {
++  if (launch?.error?.code === "ETIMEDOUT") return { passed: false, code: "timeout", detail: `build timed out after ${launch.ms ?? 0} ms` };
++  if (launch?.error) return { passed: false, code: "launch", detail: launch.error.message ?? launch.error.code ?? "worker launcher could not start" };
++  if (launch?.status !== 0) {
++    const outputLine = typeof outputText === "string" ? outputText.split(/\r?\n/).find((line) => line.trim() !== "")?.trim() : null;
++    const stderrLine = String(launch?.stderr ?? "").split(/\r?\n/).filter((line) => line.trim() !== "").at(-1)?.trim();
++    return { passed: false, code: "exit", detail: `exit status ${launch?.status ?? "unknown"}${outputLine || stderrLine ? `; ${outputLine || stderrLine}` : ""}` };
++  }
++  if (typeof outputText !== "string") return { passed: false, code: "missing-report", detail: "build output could not be read" };
++  const reportLines = outputText.split(/\r?\n/).filter((line) => line.trim() !== "");
++  if (reportLines.at(-2) !== PI_REVIEW.answer || reportLines.at(-1) !== PI_REVIEW.verdictLine) return { passed: false, code: "report", detail: `last two non-blank build lines are not ${PI_REVIEW.answer} and ${PI_REVIEW.verdictLine}` };
++  if (!isPlainObject(record)) return { passed: false, code: "missing-record", detail: `no readable ${PI_REVIEW.record} record` };
++  const system = typeof record.system === "string" ? record.system : "";
++  if (typeof preamble !== "string" || !preamble || !system.includes(preamble)) return { passed: false, code: "preamble", detail: "worker system prompt does not hold the rendered builder preamble" };
++  if (typeof brief !== "string" || !brief || !system.includes(brief)) return { passed: false, code: "brief", detail: "worker system prompt does not hold the whole brief" };
++  if (!system.includes(PI_TURN.writingTag)) return { passed: false, code: "writing", detail: `worker system prompt does not hold ${PI_TURN.writingTag}` };
++  if (record.role !== PI_BUILD.role) return { passed: false, code: "role", detail: `worker record role is not ${PI_BUILD.role}` };
++  const rows = [];
++  try {
++    for (const line of String(ledgerText ?? "").split(/\r\n|\r|\n/)) if (line.trim()) rows.push(JSON.parse(line));
++  } catch {
++    return { passed: false, code: "build-record", detail: "build ledger has an unreadable line" };
++  }
++  const starts = rows.filter((row) => row?.v === PI_BUILD.recordSchema && row?.kind === PI_BUILD.recordKinds.start && row?.lane === lane);
++  const ends = starts.length === 1 ? rows.filter((row) => row?.v === PI_BUILD.recordSchema && row?.kind === PI_BUILD.recordKinds.end && row?.build === starts[0]?.build) : [];
++  if (starts.length !== 1 || ends.length !== 1 || starts[0]?.provider !== PI_REVIEW.provider || starts[0]?.model !== PI_REVIEW.model || ends[0]?.outcome !== PI_BUILD.outcome || ends[0]?.exit !== 0) {
++    return { passed: false, code: "build-record", detail: `build ledger does not hold exactly one accepted pair for lane ${lane}` };
++  }
++  if (typeof starts[0]?.lock !== "string" || comparablePath(starts[0].lock, platformName) !== comparablePath(expectedLock, platformName) || lockExists) {
++    return { passed: false, code: "lock", detail: `lane lock is not released at ${expectedLock}` };
++  }
++  return { passed: true, code: null, detail: "" };
++}
++
+ function shellQuote(value) {
+   return `'${String(value).replaceAll("'", `'\\''`)}'`;
+ }
+@@ -398,6 +432,18 @@ export async function runInstallCheck({ root, home, platformName, env, spawn, ex
+     const powershellJudgment = judgePiPowerShell({ record: turnRecord });
+     report(PI_TURN_POWERSHELL.item, turnTimedOut ? "timeout" : powershellJudgment.code, !turnTimedOut && powershellJudgment.passed, turn.error ? reason(turn) : powershellJudgment.detail);
+   }
++  const launchInstalled = async (name, form, args, { cwd, timeout, env: launchEnv = childEnv }) => {
++    if (form === "path") return invoke(path.join(home, ".local", "bin", name), args, { cwd, timeout, env: launchEnv });
++    if (form === "cmd") {
++      const launch = winCommand(path.join(home, ".local", "bin", `${name}.cmd`), args, { comspec: childEnv.ComSpec });
++      return launch.refused
++        ? { status: null, error: Object.assign(new Error(launch.refused), { code: "ELAUNCH" }) }
++        : invoke(launch.command, launch.args, { ...launch.options, cwd, timeout, env: launchEnv });
++    }
++    if (!bash) return { status: null, error: Object.assign(new Error("Git Bash was not found"), { code: "ELAUNCH" }) };
++    const commandLine = [name, ...args].map(shellQuote).join(" ");
++    return invoke(bash, [], { cwd, timeout, input: `${commandLine}\n`, env: launchEnv });
++  };
+   const reviewRepo = path.join(home, PI_REVIEW.repoFolder);
+   const reviewOut = path.join(home, PI_REVIEW.outFolder);
+   fs.mkdirSync(reviewRepo, { recursive: true });
+@@ -421,18 +467,8 @@ export async function runInstallCheck({ root, home, platformName, env, spawn, ex
+     let launched;
+     if (reviewGitFailure) {
+       launched = { status: null, error: Object.assign(new Error(`review repository setup failed: ${reason(reviewGitFailure)}`), { code: "ELAUNCH" }) };
+-    } else if (run.form === "path") {
+-      launched = await invoke(path.join(home, ".local", "bin", "pi-review"), reviewArgs, { cwd: reviewRepo, timeout: SPAWN_TIMEOUT_MS.review });
+-    } else if (run.form === "cmd") {
+-      const launch = winCommand(path.join(home, ".local", "bin", "pi-review.cmd"), reviewArgs, { comspec: childEnv.ComSpec });
+-      launched = launch.refused
+-        ? { status: null, error: Object.assign(new Error(launch.refused), { code: "ELAUNCH" }) }
+-        : await invoke(launch.command, launch.args, { ...launch.options, cwd: reviewRepo, timeout: SPAWN_TIMEOUT_MS.review });
+-    } else if (!bash) {
+-      launched = { status: null, error: Object.assign(new Error("Git Bash was not found"), { code: "ELAUNCH" }) };
+     } else {
+-      const commandLine = ["pi-review", ...reviewArgs].map(shellQuote).join(" ");
+-      launched = await invoke(bash, [], { cwd: reviewRepo, timeout: SPAWN_TIMEOUT_MS.review, input: `${commandLine}\n` });
++      launched = await launchInstalled("pi-review", run.form, reviewArgs, { cwd: reviewRepo, timeout: SPAWN_TIMEOUT_MS.review });
+     }
+     let reviewText = null; try { reviewText = fs.readFileSync(output, "utf8"); } catch {}
+     let tallyText = null; try { tallyText = fs.readFileSync(reviewTallyPath, "utf8"); } catch {}
+@@ -505,6 +541,60 @@ export async function runInstallCheck({ root, home, platformName, env, spawn, ex
+     doctorDetail = `${kept.join("; ")}${kept.length ? "; " : ""}… and ${labels.length - kept.length} more`;
+   }
+   report("doctor", labels.length ? "note-row" : doctor.error?.code === "ETIMEDOUT" ? "timeout" : "exit", okay(doctor) && labels.length === 0, labels.length ? doctorDetail : okay(doctor) ? "" : reason(doctor));
++  const buildRuns = platformName === "win32" ? PI_BUILD.runs.win32 : PI_BUILD.runs.default;
++  const buildOut = path.join(home, PI_BUILD.outFolder);
++  const worktreeParent = path.join(home, PI_BUILD.worktreeFolder);
++  fs.mkdirSync(buildOut, { recursive: true });
++  fs.mkdirSync(worktreeParent, { recursive: true });
++  const packConfigPath = path.join(home, ".pi", "agent", "nana-pack.json");
++  const piSettingsPath = path.join(home, ...PI_BUILD.settings.path);
++  let buildSetupError = null;
++  try {
++    const packConfig = JSON.parse(fs.readFileSync(packConfigPath, "utf8"));
++    const piSettings = JSON.parse(fs.readFileSync(piSettingsPath, "utf8"));
++    if (!isPlainObject(packConfig) || !isPlainObject(piSettings)) throw new Error("temporary home's roster or pi settings could not be edited");
++    const extensions = Array.isArray(piSettings[PI_BUILD.settings.key]) ? piSettings[PI_BUILD.settings.key] : [];
++    const fixtureExtension = path.join(root, PI_REVIEW.fixture);
++    fs.writeFileSync(packConfigPath, `${JSON.stringify({ ...packConfig, roster: PI_BUILD.roster }, null, 2)}\n`);
++    fs.writeFileSync(piSettingsPath, `${JSON.stringify({ ...piSettings, [PI_BUILD.settings.key]: extensions.includes(fixtureExtension) ? extensions : [...extensions, fixtureExtension] }, null, 2)}\n`);
++  } catch {
++    buildSetupError = "temporary home's roster or pi settings could not be edited";
++  }
++  let preambleSource = null;
++  try { preambleSource = fs.readFileSync(path.join(root, PI_BUILD.preamble.file), "utf8"); } catch {}
++  const buildLedgerPath = path.join(reviewRepo, ...PI_BUILD.ledger);
++  for (const run of buildRuns) {
++    const branch = `${PI_BUILD.branchPrefix}${run.lane}`;
++    const worktree = path.join(worktreeParent, run.lane);
++    const briefPath = path.join(buildOut, `${run.lane}-brief.md`);
++    const outputPath = path.join(buildOut, `${run.lane}.md`);
++    const runToken = `${token}-${run.lane}`;
++    const brief = `${PI_BUILD.briefHeading}\n\n${PI_BUILD.briefTask} ${runToken}\n\n${PI_BUILD.precedentLabel}\n- ${PI_REVIEW.fixtureFile}\n`;
++    fs.writeFileSync(briefPath, brief);
++    fs.rmSync(reviewRecordPath, { force: true });
++    let launched;
++    if (reviewGitFailure) {
++      launched = { status: null, error: Object.assign(new Error(`review repository setup failed: ${reason(reviewGitFailure)}`), { code: "ELAUNCH" }) };
++    } else if (buildSetupError) {
++      launched = { status: null, error: Object.assign(new Error(buildSetupError), { code: "ELAUNCH" }) };
++    } else {
++      const worktreeResult = await reviewGit(["worktree", "add", "--quiet", "-b", branch, worktree]);
++      if (!okay(worktreeResult)) launched = { status: null, error: Object.assign(new Error(`build worktree setup failed: ${reason(worktreeResult)}`), { code: "ELAUNCH" }) };
++      else {
++        const buildArgs = ["--lane", run.lane, "--brief", briefPath, "--out", outputPath, ...PI_BUILD.launcherArgs];
++        launched = await launchInstalled("pi-worker", run.form, buildAr

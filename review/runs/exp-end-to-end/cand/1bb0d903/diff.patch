@@ -1,0 +1,97 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index c106dbe4..6dff1434 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -34,7 +34,7 @@ Invariant: launcher-role children get no objective block; otherwise only user-sc
+   frontier seeds `OBJECTIVE.md` / `HANDOFF.md` / `docs/sessions/README.md`, which the language
+   templates pull in with a Jinja `include` (the loader root is the repo root), the skill
+   `adopt-structure` copies, and `nana-setup project` fills. Edit them there, never in a copy.
+-- `docs/` — design docs, review corpora (`docs/reviews/<slice>-<date>/`), and `docs/sessions/`.
++- `docs/` — design docs and the review-history pointer. Lane records live outside the repository in `~/nana-records/<project>/<lane>/` (Windows `%USERPROFILE%\nana-records\<project>\<lane>\`); `<project>` is the repository folder name.
+ - `research/` — grounded landscape knowledge. `research/raw/` holds the deep-research
+   artifacts the distilled files were written from.
+ 
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index b8285497..bc216fc0 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -860,7 +860,7 @@ Reads: A-061 · packages/nana-pack/bin/pi-worker.mjs
+ | R-3895 | The shared working section and AGENTS marker region shall match byte-for-byte without a pre-review notes step while the rulings retain the ban on writing after land. | implemented | `packages/nana-pack/tests/templates-working.test.mjs::M2: shared land guidance drops pre-review notes and keeps the post-land writing ban` |
+ | R-3896 | HANDOFF, its seed, AGENTS and the builder Scope shall omit the narrative-in-sessions sentence and session-archives restriction respectively. | implemented | `packages/nana-pack/tests/templates-working.test.mjs::M3: narrative and session-archive references are removed` |
+ | R-3897 | The builder preamble shall prescribe tracked deletion, shared tmpDir use, test-runner checks after test-file changes and a test search for removed or renamed text. | implemented | `packages/nana-pack/tests/worker-lane.test.mjs::M4: tracked deletion uses git rm`; `packages/nana-pack/tests/worker-lane.test.mjs::M4: test temp folders use shared tmpDir without mkdtemp`; `packages/nana-pack/tests/worker-lane.test.mjs::M4: test file changes run the test-runner checks`; `packages/nana-pack/tests/worker-lane.test.mjs::M4: removed and renamed text gets a test search before reporting` |
+-| R-3898 | The seat guide shall carry one brief checklist naming ID ranges, tracked precedent, removal authority, whole-part commits, exported CI logs, committed review briefs and hot-file serialization. | untested | Shipped checklist remains; wording check removed. |
++| R-3898 | The seat guide shall carry one brief checklist naming ID ranges, tracked precedent, removal authority, whole-part commits, exported CI logs, committed review briefs and hot-file serialization. | retired | Replaced by R-4025; lane records leave the repository. |
+ | R-3899 | The shared pattern, AGENTS, installed Claude rulings, pi-injected rulings and both rendered language templates shall omit pre-review notes instructions while the rulings retain the post-land writing ban. | implemented | `packages/nana-pack/tests/templates-render.test.mjs::${language}: M6 rendered working region equals the shared bytes without a notes step`; R-3895 covers shared/AGENTS equality. |
+ | R-3900 | The seat guide inventory shall replace exactly two ask bullets with one brief checklist and keep the parallel-build guidance anchored between retained rules. | retired | Validation-first CI fix removes fixed inventory and paragraph-order pins; R-3898 retains the brief checklist. |
+ | R-3901 | The builder preamble and seat brief checklist shall allow only brief-named known-bug line removals and forbid every other known-bugs edit. | untested | Shipped checklist remains; wording check removed. R-2510 pins the builder scope only. |
+@@ -3087,6 +3087,9 @@ Reads: A-009 · packages/nana-pack/lib/suite-records.mjs
+ 
+ | ID | Requirement | Status | Evidence |
+ |---|---|---|---|
++| R-4025 | The seat guide shall carry a brief checklist naming ID ranges, tracked precedent, removal authority, whole-part commits, exported CI logs, lane records outside the repository and hot-file serialization. | untested | Manual inspection of the shipped seat guide. |
++| R-4026 | The seat guide shall leave automatic profile saving off until a profile reader exists, retaining the profile store. | untested | Manual inspection of the shipped seat guide. |
++| R-4027 | Lane instructions shall direct briefs, plans, review texts, CI excerpts and evidence to ~/nana-records/<project>/<lane>/ outside the repository, with project naming the repository folder and the Windows home equivalent. | untested | Manual inspection of the seat guide, planner and builder preamble. |
+ | R-3965 | The shared working section shall contain at most 4500 characters, with its cap defined once in the working configuration. | implemented | `packages/nana-pack/tests/templates-working.test.mjs::M1: shared working section fits its character cap`; `packages/nana-pack/tests/templates-working.test.mjs::seal: WORKING_SECTION_CHAR_CAP is 4500` |
+ | R-3966 | The shipped seat guide shall load in full for a pi seat within the unchanged seat-guide read cap. | implemented | `packages/nana-pack/tests/templates-working.test.mjs::M2: shipped seat guide loads in full for a pi seat`; `packages/nana-setup/tests/seat-rule.test.mjs::shipped seat guide is nonempty valid UTF-8 within the loader cap`; unchanged event delivery: `packages/nana-pack/tests/rulings.test.mjs::pi seat receives the complete installed guide under its fixed heading` |
+ | R-3967 | Every rule removed from the shared working section shall have a named seat-side home or a deletion reason in the lane report. | untested | Manual M3 table in the agents-trim lane report; reviewer verifies against the diff. |
+diff --git a/docs/known-bugs/FEAT-031.md b/docs/known-bugs/FEAT-031.md
+index c3a61fd5..67bd7f1c 100644
+--- a/docs/known-bugs/FEAT-031.md
++++ b/docs/known-bugs/FEAT-031.md
+@@ -1,5 +1,10 @@
+ # FEAT-031 — known bugs
+ 
++- lane-checks' batched start-time read records a pid's start time the first time the test sees it, which can be after the process exited; on Windows a reused pid could then be matched (and its tree killed) or leave a null start time that fails teardown (win-class review 3, SHOULD; inferred, no observed case).
++- lane-checks' refresh skips pids it already tracks, so a reused pid inside one fixture keeps the old start time; one slow batched query leaves every member of that batch without a start time (review 3, NOTEs).
++- R-640's canonical POSIX `/tmp` root is unpinned: the alias checks test only the first temp root (review 2, NOTE 4).
++- Outside CI on a machine without 8.3 names, `win32-launch` and `build-records` print SKIP and then report PASS under the combined title (review 2, NOTE 5).
++
+ - Context trim (agents-trim, review round 1, SHOULD 3): pi seats reach the issue-posting rules only through the seat-guide pointer.
+ - Context trim (agents-trim, review round 1, NOTE): "a finding outside the model is a residual" has no home.
+ - Context trim (agents-trim, review round 1, NOTE): the pointer to the unplaced known-bug file is gone for other projects.
+diff --git a/packages/nana-pack/prompts/builder-preamble.md b/packages/nana-pack/prompts/builder-preamble.md
+index 676dfed6..1971f697 100644
+--- a/packages/nana-pack/prompts/builder-preamble.md
++++ b/packages/nana-pack/prompts/builder-preamble.md
+@@ -34,7 +34,7 @@ Tests
+ 
+ Before you report
+ - Before reporting, grep tests for every sentence, path and file name the change removed or renamed.
+-- Committed logs and evidence use repo-relative paths, ~ or $TMPDIR, never an absolute home or temp path.
++- Lane records (briefs, plans, review texts, CI excerpts and evidence) go to `~/nana-records/<project>/<lane>/` (Windows `%USERPROFILE%\nana-records\<project>\<lane>\`), never into the repository; `<project>` is the repository folder name. Record text uses repo-relative paths, ~ or $TMPDIR, never an absolute home or temp path.
+ - Each commit follows a green run of the tests your change touches.
+ - Run the repository's full suite unless its `AGENTS.md` says CI covers it, with one machine lock when the repo declares one. Read every exit code standalone; no pipe before `&&` or a commit.
+ - Run every seat check your brief names on your last commit. DONE means each one passes; a title check passes only at `0 missing`.
+diff --git a/packages/nana-pack/prompts/planner.md b/packages/nana-pack/prompts/planner.md
+index 29abc468..a21f5613 100644
+--- a/packages/nana-pack/prompts/planner.md
++++ b/packages/nana-pack/prompts/planner.md
+@@ -51,5 +51,5 @@ For portable fixtures, resolve expected temp paths with `fs.realpathSync.native`
+ 
+ For a format written by several repositories, inventory shapes from every writer before tightening its parser; pin each corpus to a commit and recount on the current base. Validate a hand-written lexer against the language's own tokenizer rather than accumulating guessed boundary cases. Give drafters the request's exact words and a row/file budget; put untraceable additions under options, not requirements.
+ 
+-Tracked plans and briefs use repo-relative paths or `~/...`, never absolute home or temp paths. Run the identity scan before committing them.
++Plans and briefs go to `~/nana-records/<project>/<lane>/` (Windows `%USERPROFILE%\nana-records\<project>\<lane>\`), never into the repository; `<project>` is the repository folder name. Record text uses repo-relative paths or `~/...`, never absolute home or temp paths.
+ When a change alters what a function returns or raises, list each caller found at plan time by freshly searching the repo for the function's name and by running the project's map impact command as its own Validation line stating the caller's observable contract, never just "still works". For example: "the report has no NaN; the CLI exits non-zero with a message, never a traceback".
+diff --git a/packages/nana-setup/claude/rules/nana-seat.md b/packages/nana-setup/claude/rules/nana-seat.md
+index 155aff86..d4d8bf22 100644
+--- a/packages/nana-setup/claude/rules/nana-seat.md
++++ b/packages/nana-setup/claude/rules/nana-seat.md
+@@ -27,7 +27,7 @@ This rule is for the seat, the session that launches builders and reviewers; a s
+   Name the tests and known-bug lines a removal lane may delete.
+   Require whole-part commits for large lanes.
+   Export CI logs when the builder must read a failure.
+-  Commit the review brief before the first push.
++  Lane records (briefs, plans, review texts, CI excerpts and evidence) go to `~/nana-records/<project>/<lane>/` (Windows `%USERPROFILE%\nana-records\<project>\<lane>\`), never into the repository; `<project>` is the repository folder name.
+   Serialize lanes sharing `templates/_shared/working-under-nana-pi.md`, `AGENTS.md`, `packages/nana-setup/claude/rules/nana-seat.md`, `code-map.config.json`, `packages/nana-pack/tests/code-map-launch.test.mjs` or `REQUIREMENTS.md`.
+   Name `node scripts/requirements-trace.mjs` among every brief's seat checks, including small fix briefs.
+ - Before you end your turn, name and start what waits on nothing else: another lane's build, separate research agents. Each lane's own steps stay in order.
+@@ -37,7 +37,7 @@ This rule is for the seat, the session that launches builders and reviewers; a s
+ - Keep no more lanes building than the lanes line of this machine's roster command allows, `node "$HOME/nana-pi/packages/nana-pack/bin/nana-roster.mjs"`, and at most two more in planning. A lane in planning has no build yet and no builder working in it. A lane counts as building from its first build until it lands or closes.
+ - The builder preamble holds the builder's rules and the review standard holds the reviewer's. Judge review findings by the review standard, and restate neither in a brief.
+ 
+-- On an enabled personal machine, automatically save quoted preferences, corrections, facts and thinking about the owner to both the private profile and today's shared memory until delivery lands. Run `node "$HOME/nana-pi/packages/nana-pack/bin/nana-profile.mjs" save`; never enable saving on a machine without the owner's choice. Show each Saved: line in your reply so the owner can retract it; confirm only on an explicit owner yes with new owner words. Never save as a builder or reviewer, from a linked worktree, or from a disabled machine. Decisions belong in nana-rulings.md and open threads in GitHub issues.
++- Automatic profile saving stays off until something reads the profile (default, 2026-11-10); the private profile store stays. Decisions belong in nana-rulings.md and open threads in GitHub issues.
+ 
+ At session start, run the main CI check command when the block names it, and run it again after each land once that land's main run finishes. Use `--post` when it reports red.
+ Land the reviewed fix through `nana-land … --fixes-red <run>`.

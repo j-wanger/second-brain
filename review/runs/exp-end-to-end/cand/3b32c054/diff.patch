@@ -1,0 +1,232 @@
+diff --cc HANDOFF.md
+index c24f3b2f,c24f3b2f..2fff2cd4
+--- a/HANDOFF.md
++++ b/HANDOFF.md
+@@@ -36,7 -36,7 +36,7 @@@
+  
+  ## Landed 2026-10-04 — EARS form batch 0
+  
+--- **EARS form batch 0 LANDED 2026-10-04** (`docs/reviews/ears-form-2026-10-04/`): the trace rail counts `shall` per row and fails over a declared allowance (G-013 to G-015). A rendered project sets it with `PROJECT_EARS_ALLOWANCE` or the `requirements_ears_allowance` ini option. nana-pi's own is `EARS_ALLOWANCE`: 194, lowered at every landing and sealed. Part G's six origins split into G-016 to G-022, each directly after its origin. Off form: 200 → 194 → 157 after A1 → 124 after A2 → 100 after A3 (A3's read-and-replay found 27 of 46 implemented rows with an uncovered condition; all 27 downgraded to untested with the uncovered words as the 6b worklist). → 53 after B (79.5% gap rate; per Fable's trigger, B promoted nothing: 17 implemented on astra's read, 94 untested with the uncovered words as the 6b worklist). C, the last batch, splits for form only: every split-born row starts untested, one worktree at a time. Each lands on a mechanical verifier plus one astra round (`batch0-land-ruling.md` §5). aml-desk's rail copy and basketball-geek are out of scope; the check reaches them only at the next pushed tag.
+++- **EARS form batch 0 LANDED 2026-10-04** (`docs/reviews/ears-form-2026-10-04/`): the trace rail counts `shall` per row and fails over a declared allowance (G-013 to G-015). A rendered project sets it with `PROJECT_EARS_ALLOWANCE` or the `requirements_ears_allowance` ini option. nana-pi's own is `EARS_ALLOWANCE`: 194, lowered at every landing and sealed. Part G's six origins split into G-016 to G-022, each directly after its origin. Off form: 200 → 194 → 157 after A1 → 124 after A2 → 100 after A3 (A3's read-and-replay found 27 of 46 implemented rows with an uncovered condition; all 27 downgraded to untested with the uncovered words as the 6b worklist). → 53 after B (79.5% gap rate; per Fable's trigger, B promoted nothing: 17 implemented on astra's read, 94 untested with the uncovered words as the 6b worklist). → 0 after C (form only: 69 split rows untested, origins unchanged). Lane close (Fable) pending, one worktree at a time. Each lands on a mechanical verifier plus one astra round (`batch0-land-ruling.md` §5). aml-desk's rail copy and basketball-geek are out of scope; the check reaches them only at the next pushed tag.
+  - **EARS form batch A1 BUILT 2026-10-04**, branch `feat/ears-a1` (`docs/reviews/ears-form-2026-10-04/batch-a1.json`, `apply-batch.mjs`): REQUIREMENTS.md Part A §1–4 (objective, trust, gate, post-edit). 37 off-form origins split into 37 new rows (R-758 to R-794), one merge (R-050, two wordings of one promise). Off form: 194 → 157; `EARS_ALLOWANCE` lowered and sealed to 157, both seals and G-013's evidence count updated. `apply-batch.mjs` is reusable, re-runnable (idempotent) and self-verifying against `batch0-land-ruling.md` §5's checklist — all green. Of the 37 new rows, 32 are `implemented` (a cited test's assertion independently pins that clause) and 5 are `untested` (standard evidence sentence); no sibling-cite matches. Awaiting one gpt-6-astra review round, then the seat's land. Next: A2 (§5–9), merge A3 in if this round is clean.
+  
+  ## Landing-day chores (T2b) — DONE 2026-09-28
+diff --cc REQUIREMENTS.md
+index 0da65aba,e65b065c..43aaaaa9
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@@ -770,8 -777,12 +777,12 @@@ A bounded read validates only the byte
+  | ID | Requirement | Status | Evidence |
+  |---|---|---|---|
+  | R-414 | The spawn route shall treat the trust field as a strict boolean, mapping true to the trust flag, false to the deny flag, and an omitted or non-boolean value to no flag at all. | implemented | `apps/desk/test/spawn-and-persist.test.mjs::approve:false → pi -na (project config IGNORED, not left to saved trust)`, `apps/desk/test/spawn-and-persist.test.mjs::approve:true → pi -a`, `apps/desk/test/spawn-and-persist.test.mjs::approve omitted → no trust flag (a non-desk client still gets pi's own default)`, `apps/desk/test/spawn-and-persist.test.mjs::approve non-boolean → no trust flag (never guessed from a truthy string)` |
+- | R-415 | A resource shall be classified project-controlled by where its real path lives rather than by which config named it, a packages entry shall resolve only in its declared scope, and IF project trust is declined THEN a resource resolving inside the session cwd shall make the spawn refuse with no child started. | implemented | `apps/desk/test/spawn-and-persist.test.mjs::a GLOBAL settings entry pointing inside the project is labelled project`, `apps/desk/test/spawn-and-persist.test.mjs::a GLOBAL package entry is not resolved from the PROJECT's install dir`, `apps/desk/test/spawn-and-persist.test.mjs::trust unchecked + a project extension → spawn REFUSED`, `apps/desk/test/spawn-and-persist.test.mjs::…and no child was started for it` |
+- | R-416 | WHEN built-in tools are unchecked for a spawn, the server shall pass them as an exclusion list and never as a strict allowlist, shall pass no tool flag at all when nothing is narrowed, and shall refuse an unknown tool name or a non-array request. | implemented | `apps/desk/test/spawn-and-persist.test.mjs::unchecked built-ins ride out as -xt`, `apps/desk/test/spawn-and-persist.test.mjs::…and never as -t, which would drop the extension tools too`, `apps/desk/test/spawn-and-persist.test.mjs::no narrowing → no tool flag at all (pure pi defaults)`, `apps/desk/test/spawn-and-persist.test.mjs::an unknown tool name is refused, never spliced into the -xt list`, `apps/desk/test/spawn-and-persist.test.mjs::a non-array excludeTools is refused` |
++ | R-415 | A resource shall be classified project-controlled by where its real path lives rather than by which config named it. | implemented | `apps/desk/test/spawn-and-persist.test.mjs::a GLOBAL settings entry pointing inside the project is labelled project`, `apps/desk/test/spawn-and-persist.test.mjs::a GLOBAL package entry is not resolved from the PROJECT's install dir`, `apps/desk/test/spawn-and-persist.test.mjs::trust unchecked + a project extension → spawn REFUSED`, `apps/desk/test/spawn-and-persist.test.mjs::…and no child was started for it` |
++ | R-475 | A packages entry shall resolve only in its declared scope. | untested | split from R-415 2026-10-04 (EARS form batch C): no recorded red mutation per named condition; 6b worklist |
++ | R-476 | IF project trust is declined THEN a resource resolving inside the session cwd shall make the spawn refuse with no child started. | untested | split from R-415 2026-10-04 (EARS form batch C): no recorded red mutation per named condition; 6b worklist |
++ | R-416 | WHEN built-in tools are unchecked for a spawn, the server shall pass them as an exclusion list and never as a strict allowlist. | implemented | `apps/desk/test/spawn-and-persist.test.mjs::unchecked built-ins ride out as -xt`, `apps/desk/test/spawn-and-persist.test.mjs::…and never as -t, which would drop the extension tools too`, `apps/desk/test/spawn-and-persist.test.mjs::no narrowing → no tool flag at all (pure pi defaults)`, `apps/desk/test/spawn-and-persist.test.mjs::an unknown tool name is refused, never spliced into the -xt list`, `apps/desk/test/spawn-and-persist.test.mjs::a non-array excludeTools is refused` |
+ -| R-477 | WHEN nothing is narrowed, the server shall pass no tool flag at all. | untested | split from R-416 2026-10-04 (EARS form batch C): no recorded red mutation per named condition; 6b worklist |
+ -| R-478 | The server shall refuse an unknown tool name or a non-array request. | untested | split from R-416 2026-10-04 (EARS form batch C): no recorded red mutation per named condition; 6b worklist |
+++| R-477 | WHEN a spawn request narrows no tools, the desk server shall pass no tool flag at all. | untested | split from R-416 2026-10-04 (EARS form batch C): no recorded red mutation per named condition; 6b worklist |
+++| R-478 | The desk server shall refuse a spawn request whose tool exclusion names an unknown tool or is not an array. | untested | split from R-416 2026-10-04 (EARS form batch C): no recorded red mutation per named condition; 6b worklist |
+  | R-417 | The resources route shall report the global and the project built-in tool sets separately so a client can pick by the trust decision, with a missing or non-array project list reported as absent rather than as a list. | implemented | `apps/desk/test/spawn-and-persist.test.mjs::resources reports the GLOBAL defaultTools`, `apps/desk/test/spawn-and-persist.test.mjs::…and the PROJECT one separately, so the client can pick by the trust box`, `apps/desk/test/spawn-and-persist.test.mjs::a cwd with no .pi/settings.json reports project:null (→ the global list)`, `apps/desk/test/spawn-and-persist.test.mjs::a non-array project defaultTools is reported as absent, not as a list` |
+  | R-418 | The spawn picker shall recompute the effective built-in tool set from the resources route on every cwd change and on every flip of the trust box. | untested | — |
+  
+diff --cc docs/reviews/ears-form-2026-10-04/batch-c-astra-brief.md
+index 00000000,00000000..af838016
+new file mode 100644
+--- /dev/null
++++ b/docs/reviews/ears-form-2026-10-04/batch-c-astra-brief.md
+@@@ -1,0 -1,0 +1,7 @@@
+++# Review brief — EARS split batch C, the last batch (reviewer: gpt-6-astra, ONE round, FORM only)
+++
+++Worktree `~/nana-pi-wt/ears-c`, branch `feat/ears-c`, base `main` `70ef61e`, commit `85f033d`. C splits for form only (`bc-method-ruling.md` trigger): every split-born row is `untested`; every origin keeps its status and cites for its first clause; no merges; no mutations. C covers §27–47 (desk and bench): 53 origins, 69 new rows. Off form 53 → 0. Your B review (`batch-b-astra-r1.md`) shows the form failure classes.
+++1. Run the verifier with `--base main` and `refusal-test.mjs`: both green, nothing changed. Confirm `ears: 0 rows off form (allowance 0)`. Confirm the desk ID-block widening (R-468 to R-499, then R-940 onward) collides with nothing.
+++2. FORM, the only MUSTs: read every origin as it was on main against its clauses on the branch. Report each lost, narrowed or merged promise and each dropped condition or scope. Each split sentence must stand alone (a named subject; no "it", "that" or "the run").
+++3. STATUS check, mechanical: is every split-born row `untested`, with the standard sentence and no new `// req:` marker? Does every origin keep its main-branch status? Does an origin that keeps `implemented` now carry a first clause its cites still address? Flag any origin whose remaining first clause is no longer what its cite tests, as a NOTE.
+++Verdict: `VERDICT: LAND` with no form MUST, otherwise `VERDICT: BLOCK`, with a score out of 10.
+diff --cc docs/reviews/ears-form-2026-10-04/batch-c-astra-r1.log
+index 00000000,00000000..d0d45c63
+new file mode 100644
+--- /dev/null
++++ b/docs/reviews/ears-form-2026-10-04/batch-c-astra-r1.log
+@@@ -1,0 -1,0 +1,12 @@@
+++pi-review: note — --retries 2 = 2 re-attempt(s) after the first (3 attempt(s) total); before T2b it meant 2 attempt(s) total
+++pi-review: item "ears-form-c" (git:/Users/jwang/nana-pi/.git): 0 round(s) used (0 completed, 0 review(s) in flight); admitted as round 1/3 (adversarial @ 85f033dbdf1b)
+++[pi-review] attempt 1/3
+++  [pi-review a1] cpu=1.23s flat=0/15
+++  [pi-review a1] cpu=1.39s flat=0/15
+++  [pi-review a1] cpu=1.51s flat=0/15
+++  [pi-review a1] cpu=1.87s flat=0/15
+++  [pi-review a1] cpu=1.93s flat=0/15
+++  [pi-review a1] cpu=2.11s flat=0/15
+++  [pi-review a1] cpu=2.3s flat=0/15
+++  [pi-review a1] cpu=2.57s flat=0/15
+++[pi-review] SUCCESS on attempt 1 (6761 chars → /Users/jwang/nana-pi/docs/reviews/ears-form-2026-10-04/batch-c-astra-r1.md; round 1)
+diff --cc docs/reviews/ears-form-2026-10-04/batch-c-astra-r1.md
+index 00000000,00000000..9df14db5
+new file mode 100644
+--- /dev/null
++++ b/docs/reviews/ears-form-2026-10-04/batch-c-astra-r1.md
+@@@ -1,0 -1,0 +1,151 @@@
+++# Batch C — one-round, form-only review
+++
+++**VERDICT: BLOCK**  
+++**Score: 6/10**
+++
+++Reviewed `feat/ears-c` at `85f033d` against `main` at `70ef61e`.
+++
+++Mechanical checks pass. Status preservation passes. Form still needs correction: an added restriction narrows grader-error accounting, and several extracted sentences lack standalone scope.
+++
+++## 1. Command verification
+++
+++Executed:
+++
+++```sh
+++node docs/reviews/ears-form-2026-10-04/apply-batch.mjs \
+++  docs/reviews/ears-form-2026-10-04/batch-c.json --base main
+++node docs/reviews/ears-form-2026-10-04/refusal-test.mjs
+++node packages/nana-pack/tests/requirements-trace.test.mjs
+++git diff --check
+++git status --short
+++```
+++
+++| Check | Result |
+++|---|---|
+++| Batch verifier | **ALL CHECKS GREEN**, zero rows added |
+++| Refusal test | **ALL PASS**, affected files byte-identical |
+++| Requirements trace tests | **8 passed** |
+++| EARS report | **`ears: 0 rows off form (allowance 0)`** |
+++| Diff whitespace | Clean |
+++| Worktree before and after verification | Clean |
+++
+++Independent row comparisons confirmed:
+++
+++- **53 origins**, **69 split-born rows**, **122 resulting clauses**.
+++- No duplicate requirement IDs.
+++- No split-born ID existed on `main`.
+++- The desk ranges **R-468–R-499** and **R-940–R-959** were entirely unoccupied on `main`.
+++- Desk allocation uses **R-468–R-499**, then **R-940–R-942**. No collisions.
+++- No merges, new requirement markers or behavioral test edits.
+++
+++I ran no mutations and did not rerun the full repository suite.
+++
+++## 2. FORM — MUSTs
+++
+++I read every origin from `main` against its resulting clauses: **26 desk origins** and **27 bench origins**.
+++
+++### MUST 1 — Restore accounting for every grader error
+++
+++**`REQUIREMENTS.md:1002`, R-531 → R-571**
+++
+++The original second promise says:
+++
+++> every grader error shall be recorded undecided and excluded from every success denominator while still appearing in the state counts.
+++
+++R-571 adds:
+++
+++> In a composite checker …
+++
+++That restricts a general accounting promise to composite checkers. Grader errors from ordinary checkers and post-processing lose the explicit guarantee.
+++
+++The original citations corroborate the broader scope:
+++
+++- `apps/bench/test/integration.test.mjs:196` checks a post-processing failure.
+++- `apps/bench/test/aggregate.test.mjs:57–59` checks denominator exclusion and state counting independently of composite-checker execution.
+++
+++**Remove the composite-checker restriction from R-571.**
+++
+++### MUST 2 — Preserve the distinct spawn-tool cases
+++
+++**`REQUIREMENTS.md:784–785`, R-416 → R-477/R-478**
+++
+++Repeating “WHEN built-in tools are unchecked” mechanically produces the contradictory R-477 condition:
+++
+++> WHEN built-in tools are unchecked … when nothing is narrowed.
+++
+++The original explicitly promises a separate **no-narrowing** outcome. Its citation invokes a spawn without `excludeTools`:
+++
+++`apps/desk/test/spawn-and-persist.test.mjs:485–488`.
+++
+++R-478 likewise conditions malformed-request refusal on tools being unchecked, although a non-array request need not describe any valid unchecked selection.
+++
+++**State the cases independently:**
+++
+++- No narrowing → no tool flag.
+++- Unknown tool name or non-array exclusion request → refusal.
+++
+++Keep the unchecked-tools condition on R-416’s exclusion-list promise.
+++
+++### MUST 3 — Make absence of a signed verdict unambiguous
+++
+++**`REQUIREMENTS.md:989`, R-525 → R-564**
+++
+++The standalone sentence is:
+++
+++> No signed line shall be a failure.
+++
+++Read literally, this prohibits treating any signed line as a failure. The intended promise concerns **receiving zero signed lines**.
+++
+++The original citation makes that distinction explicit:
+++
+++`apps/bench/test/evaluator-hardening.test.mjs:100` passes `{ verdict: null }` and checks ordinary failure, not grader error.
+++
+++**Use an explicit condition and named subject**, for example:
+++
+++> IF evaluator output contains no signed verdict line, THEN the bench shall record a failure rather than a grader error.
+++
+++The ambiguity existed within the origin; extraction has not satisfied the required standalone form.
+++
+++### MUST 4 — Restore standalone subjects and scope
+++
+++These sentences still depend on neighboring clauses for their referents or operational scope.
+++
+++| Location | Origin → row | Missing subject or scope | Required correction |
+++|---|---|---|---|
+++| `REQUIREMENTS.md:805` | R-422 → R-482 | “the answer” no longer identifies the changes-bar response for a live session. | Name that response and retain all three failure conditions. |
+++| `REQUIREMENTS.md:870` | R-449 → R-494 | “The manifest” and “the child” depend on the preceding app-listener clause. | Name the app manifest and its listener’s child. |
+++| `REQUIREMENTS.md:873` | R-450 → R-496 | “mid-wait” omits the wait for manifest-tool readiness; “the request” is unidentified. | Name the readiness wait and session request. |
+++| `REQUIREMENTS.md:877` | R-452 → R-498 | “dialog” loses the app-listener extension-dialog scope. | Name the app listener’s extension dialog. |
+++| `REQUIREMENTS.md:928` | R-504 → R-547 | “A request outside any window” does not identify model requests or watched-tool execution windows. | Restore both subjects from the original spend-accounting context. |
+++| `REQUIREMENTS.md:974` | R-520 → R-559 | “a second pass” no longer names interrupt salvage. | Name a second interrupt-salvage pass and the record protected against duplicate writes. |
+++| `REQUIREMENTS.md:1011` | R-534 retained clause | “the run” remains the unnamed subject explicitly prohibited by the brief. | Name the bench run using the pinned fixture. |
+++| `REQUIREMENTS.md:1020` | R-536 → R-574 | “Agreement” no longer identifies agreement over the review corpus. | Name review-corpus rater agreement. |
+++
+++These are form corrections, not requests for additional promises or tests.
+++
+++No additional lost or merged promise was identified.
+++
+++## 3. STATUS — mechanical check
+++
+++| Check | Result |
+++|---|---|
+++| Split-born rows marked `untested` | **69/69** |
+++| Standard batch-C evidence sentence | **69/69**, exact match |
+++| New `// req:` markers | **0** |
+++| Origins retaining main-branch status | **53/53** |
+++| Origins retaining exact evidence cells | **53/53** |
+++| Retained implemented origins | **44** |
+++| Retained untested origins | **9** |
+++
+++I read the retained implemented clauses against their cited assertions. **No origin was left citing only a promise moved into a sibling.** Each retains citations addressing its remaining first clause.
+++
+++That is a citation-relevance check, not a fresh certification of every condition. There is no mutation-coverage gap rate for this form-only batch.
+++
+++## 4. Disposition
+++
+++Correct the form findings in both `REQUIREMENTS.md` and `batch-c.json`, then rerun the verifier, refusal test and trace tests.
+++
+++The verdict rests **only on form MUSTs**. Status preservation and ID allocation pass.
+++
+++**VERDICT: BLOCK**  
+++**Score: 6/10**
+diff --cc docs/reviews/ears-form-2026-10-04/batch-c-seat-verify.md
+index 00000000,00000000..f90c5ab6
+new file mode 100644
+--- /dev/null
++++ b/docs/reviews/ears-form-2026-10-04/batch-c-seat-verify.md
+@@@ -1,0 -1,0 +1,4 @@@
+++# EARS batch C — seat close, 2026-10-04
+++
+++C split for form only (Fable's trigger). astra r1 was BLOCK on four form items; status and IDs passed: 69/69 split rows untested, 53/53 origins kept their status and cites, no orphaned citation. The worker fixed all twelve rows in `df83d1c`. The seat read every corrected row. Seat edit in the merge commit: R-477 and R-478 name the desk server and the spawn request's tool exclusion, so they stand alone.
+++Checks: verifier `--base main` exit 0; rail `ears: 0 rows off form (allowance 0)`.

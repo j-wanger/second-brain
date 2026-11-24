@@ -1,0 +1,53 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 9a11c3eb..7f76088f 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -1621,7 +1621,7 @@ Reads: A-080 · packages/nana-setup/lib/steps.mjs, packages/nana-setup/lib/fsops
+ | R-3916 | WHEN NANA_ROLE is a launcher role, the pi writing extension shall omit its writing section while preserving no-role delivery and writing.enabled false. | implemented | `packages/nana-pack/tests/child-context.test.mjs::M2: launcher roles omit writing while seats retain the rule and live disable` |
+ | R-3917 | The composed lane builder prompt shall state that committed files carry no owner name and nothing about the owner's work. | implemented | `packages/nana-pack/tests/child-context.test.mjs::M3: real lane argv delivers the committed-file privacy rule` |
+ | R-3918 | Lane builders, adversary slot children including the builder fallback, and pi reviewers shall retain a launcher role, enabled nana-gate and credential-read refusal. | implemented | `packages/nana-pack/tests/child-context.test.mjs::M4: every pi child path keeps extensions and credential refusal` |
+-| R-3919 | Each pi worker and reviewer launch log shall list objective, rulings, writing and stale sections with character counts from their extension composition, zero for skipped sections and unavailable for unmeasurable sections. | implemented | `packages/nana-pack/tests/child-context.test.mjs::M5: pi logs composed sections including zero skips and unavailable measurements` |
++| R-3919 | Each pi worker and reviewer launch log shall list objective, rulings, writing and stale sections with character counts from their delivered extension composition in the child's working directory regardless of source line endings, zero for skipped sections and unavailable for unmeasurable sections. | implemented | `packages/nana-pack/tests/child-context.test.mjs::M5: pi logs composed sections including zero skips and unavailable measurements` |
+ | R-3920 | Each Claude worker and reviewer launch log shall list tree CLAUDE.md imports, CLAUDE.local.md, .claude/CLAUDE.md, recursive rules and user CLAUDE.md and rules with character counts or unavailable for unreadable files, distinguishing excluded files. | implemented | `packages/nana-pack/tests/child-context.test.mjs::M6: both Claude launchers log all instruction surfaces imports and unreadable files` |
+ | R-3799 | WHEN install finds released verifier wiring, it shall remove that wiring and stop installing the hook, while doctor reports remaining verifier wiring as retired with nana-setup install as its fix. | implemented | `packages/nana-setup/tests/retired-artifacts.test.mjs::M1: install retires released verifier forms and owned links while doctor names the fix` |
+ | R-3800 | The pack shall contain no handoff, post-edit or notify extension and complete the install-check pi turn on macOS and Windows. | implemented | `packages/nana-pack/tests/setup-retire.test.mjs::M2: real pi discovery loads the pack without retired extensions`; the real offline pi turn is checked by the install check (macOS locally, Windows in CI). |
+diff --git a/docs/code-map.md b/docs/code-map.md
+index d561b998..dece55bf 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -2581,7 +2581,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **errors** — Failed assertions set exit 1.
+ - **callers** — —
+ - **callees** — `packages/nana-pack/extensions/nana-writing.ts`, `packages/nana-pack/lib/frontier-summary-config.mjs`, `packages/nana-pack/tests/fake-pi.mjs`, `packages/nana-pack/tests/tmp-dir.mjs`
+-- **unresolved launches** — line 75: spawnSync; binding line 105; binding line 114; binding line 128; binding line 137; binding line 154
++- **unresolved launches** — line 75: spawnSync; binding line 105; binding line 114; binding line 129; binding line 138; binding line 155
+ 
+ ### `packages/nana-pack/tests/ci-records.test.mjs`
+ 
+diff --git a/packages/nana-pack/bin/pi-review.mjs b/packages/nana-pack/bin/pi-review.mjs
+index 9151c580..c404c63a 100755
+--- a/packages/nana-pack/bin/pi-review.mjs
++++ b/packages/nana-pack/bin/pi-review.mjs
+@@ -231,7 +231,9 @@ try {
+   }
+   const parts = [...suppliedParts, ...knownBugs.parts, contextPart('standard', reviewStandard.path, reviewStandardText)];
+   const childEnv = { ...process.env, ...REVIEWER_CHILD_ENV, NANA_REVIEW_ROOT: tempRoot, ...credentialStripEnv(process.env) };
+-  const measured = await piContextLoad({ cwd: tempRootReal, env: childEnv, args: w.piArgs, sections: true });
++  // Match runWatchdog's cwd spelling: objective text includes paths, and Windows
++  // can preserve an 8.3 temp path that realPath expands to a different length.
++  const measured = await piContextLoad({ cwd: tempRoot, env: childEnv, args: w.piArgs, sections: true });
+   parts.push(...measured.parts, ...measured.sections);
+   const onSpawn = () => appendContextLoad({ launcher: 'pi-review', role: 'reviewer', slot: 'reviewer', runtime: 'pi', piVersion: measured.piVersion, model: piOption(w.piArgs,'--model','-m'), cwd: sourceRoot, childCwd: tempRootReal, item: optionValue('--item'), parts });
+   const stopHeartbeat = startHeartbeat(adm.res); // a live, renewing review never loses its reservation
+diff --git a/packages/nana-pack/tests/child-context.test.mjs b/packages/nana-pack/tests/child-context.test.mjs
+index 29442707..d4d17af6 100644
+--- a/packages/nana-pack/tests/child-context.test.mjs
++++ b/packages/nana-pack/tests/child-context.test.mjs
+@@ -122,6 +122,7 @@ test('M4: every pi child path keeps extensions and credential refusal',async()=>
+ test('M5: pi logs composed sections including zero skips and unavailable measurements',async()=>{
+  for(const kind of ['pi-worker','slot','pi-review']){
+   const f=fixture();
++  write(path.join(f.lane,'OBJECTIVE.md'),'# Objective\r\n\r\n**Objective:** Test child context. \t\r\n**Current priority:** Count delivered text. \t');
+   write(path.join(f.agent,'nana-rulings.md'),fs.readFileSync(path.join(pack,'rules/nana-rulings.md'),'utf8'));
+   const format=JSON.parse(fs.readFileSync(path.join(f.pkg,'package.json'),'utf8')).type;
+   assert.equal(format,'module',`${kind} section loader module format: actual=${format} expected=module`);

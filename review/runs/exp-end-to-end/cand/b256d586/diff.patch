@@ -1,0 +1,387 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 8b8f99e0..74ec0500 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -1956,7 +1956,10 @@ Reads: A-079 · packages/nana-setup/lib/install-check.mjs
+ | R-2714 | WHEN doctor reads every dependency in pi's own package scope listed in the `dependencies` of the pi package that the `pi` on PATH runs from, and none is newer than that package's own version, doctor shall print a ✓ `pi dependencies` row naming that version and the number of packages read. | implemented | `packages/nana-setup/tests/doctor-pi-dependencies.test.mjs::R-2714: a pi package whose own packages are at or below its version, nested or hoisted, prints a ✓ pi dependencies row naming its version and count` |
+ | R-2715 | IF doctor finds no pi package for the `pi` on PATH, or that package's own version is not exactly three dot-separated numbers, or, with no listed dependency read as newer, a listed dependency is missing or its version is not exactly three dot-separated numbers, THEN doctor shall print a `·` `pi dependencies` row naming what it could not read, never ✗. | implemented | `packages/nana-setup/tests/doctor-pi-dependencies.test.mjs::R-2715: a pi outside any package, a pre-release or missing version, a missing dependency or an unreadable version prints a · pi dependencies row, never ✗` |
+ | R-1070 | The install check shall print one PASS, FAIL or XFAIL line for each item it checks, append ` — <code>: <reason>` to every FAIL or XFAIL line with a one-line reason of at most 200 characters (and known-red owner and expiry on XFAIL), leave PASS lines unchanged, and exit non-zero when any line is FAIL. | implemented | `packages/nana-setup/tests/install-check.test.mjs::FAIL timeout report includes its measured duration`, `packages/nana-setup/tests/install-check.test.mjs::FAIL exit report includes status and the last stderr line`, `packages/nana-setup/tests/install-check.test.mjs::multiline FAIL reason collapses whitespace and is capped at 200 characters`, `packages/nana-setup/tests/install-check.test.mjs::XFAIL report includes code, known-red owner and expiry`, `packages/nana-setup/tests/install-check.test.mjs::PASS report has no reason suffix`, `packages/nana-setup/tests/install-check.test.mjs::wrong-form report names the observed and expected hook dispatch forms`, `packages/nana-setup/tests/install-check.test.mjs::reporting: a run with any FAIL line exits non-zero and a run of only PASS lines exits 0`, `packages/nana-setup/tests/install-check.test.mjs::reporting: the first lines name Git Bash on win32 only, then pi and node`, `packages/nana-setup/tests/install-check.test.mjs::pi turn: a nonzero exit or a missing record, run token, rulings heading, writing section or knowledge message each fails the pi turn line, and a full record passes`, `packages/nana-setup/tests/install-check.test.mjs::pin R-1070 R-1080: the known-red list with each entry's code, owner and expiry` |
+-| R-1071 | WHEN the install check runs, it shall start every process with one base environment (HOME and USERPROFILE set to a new temporary home; TMPDIR, TEMP and TMP set to that home's `tmp` folder; `npm_config_cache` set to its `.npm` folder; every variable in its sealed override list and every caller `npm_config_*` variable removed), run `nana-setup install` from the checkout with no `--home`, `--claude-home` or `--pi-home` flag, and report install as FAIL unless it exits 0. | implemented | `packages/nana-setup/tests/install-check.test.mjs::environment removes overrides and redirects home, temp and npm cache`, `packages/nana-setup/tests/install-check.test.mjs::environment: every override variable and every caller npm_config_* variable is removed, without case on win32`, `packages/nana-setup/tests/install-check.test.mjs::environment: every child gets the base environment plus only its own step's additions (CLAUDE_PROJECT_DIR for each hook, NANA_TEST_TEMP_ROOTS empty for the pi session, the offline value for each build)`, `packages/nana-setup/tests/install-check.test.mjs::install invokes real-home mode without sandbox flags`, `packages/nana-setup/tests/install-check.test.mjs::install: the command line carries no override flag`, `packages/nana-setup/tests/install-check.test.mjs::install: an install that exits non-zero prints FAIL install with its exit status`, `packages/nana-setup/tests/install-check.test.mjs::platform: NANA_SETUP_PLATFORM in the caller changes nothing` |
++| R-1071 | WHEN the install check runs, it shall start every process with one base environment (HOME and USERPROFILE set to a new temporary home; TMPDIR, TEMP and TMP set to that home's `tmp` folder; `npm_config_cache` set to its `.npm` folder; every variable in its sealed override list and every caller `npm_config_*` variable removed), run `nana-setup install` from the checkout with no `--home`, `--claude-home` or `--pi-home` flag, and report install as FAIL unless it exits 0. | implemented | `packages/nana-setup/tests/install-check.test.mjs::sealed override list removes every listed key and caller npm config keys case-insensitively`, `packages/nana-setup/tests/install-check.test.mjs::environment removes overrides and redirects home, temp and npm cache`, `packages/nana-setup/tests/install-check.test.mjs::environment: every override variable and every caller npm_config_* variable is removed, without case on win32`, `packages/nana-setup/tests/install-check.test.mjs::environment: every child gets the base environment plus only its own step's additions (CLAUDE_PROJECT_DIR for each hook, NANA_TEST_TEMP_ROOTS empty for the pi session, the offline value for each build)`, `packages/nana-setup/tests/install-check.test.mjs::install invokes real-home mode without sandbox flags`, `packages/nana-setup/tests/install-check.test.mjs::install: the command line carries no override flag`, `packages/nana-setup/tests/install-check.test.mjs::install: an install that exits non-zero prints FAIL install with its exit status`, `packages/nana-setup/tests/install-check.test.mjs::platform: NANA_SETUP_PLATFORM in the caller changes nothing` |
++| R-3713 | WHEN the install-check caller supplies a lane boundary in any key casing, the sandbox environment shall remove it. | implemented | `packages/nana-setup/tests/install-check-builder-env.test.mjs::builder boundary is removed in every key casing` |
++| R-3714 | WHEN the install-check post-edit fixture runs under a sanitized builder environment, the real gate and post-edit handler shall produce a passing judgment, while a restored non-temp-exempt lane boundary produces write-error. | implemented | `packages/nana-setup/tests/install-check-builder-env.test.mjs::sanitized builder fixture passes real gate post-edit and judge` |
++| R-3715 | The install check shall classify every shared builder-child environment addition and credential-strip addition as removed or explicitly kept, rejecting an unclassified addition. | implemented | `packages/nana-setup/tests/install-check-builder-env.test.mjs::every shared builder and credential addition has a sealed decision` |
+ | R-1072 | WHEN install has exited 0, the install check shall carry out the fresh-machine checklist's later steps against the temporary home (`pi install npm:pi-subagents@` doctor's floor; objective lines carrying the run token; the bin folder first on PATH). | implemented | `packages/nana-setup/tests/install-check.test.mjs::checklist: the check writes only the objective lines and one MEMORY.md line, and puts the bin folder first on PATH`, `packages/nana-setup/tests/install-check.test.mjs::checklist: pi install npm:pi-subagents uses doctor's floor, from the fixture project, launched as install launches pi` |
+ | R-1073 | WHEN install has exited 0, the install check shall report pi registration as FAIL unless `pi list` lists user packages whose resolved paths equal the checkout's `packages/nana-pack` and `packages/nana-knowledge` folders, neither marked `(filtered)`. | implemented | `packages/nana-setup/tests/install-check.test.mjs::pi list resolves both user packages and rejects filtered entries`, `packages/nana-setup/tests/install-check.test.mjs::pi list: colour codes are stripped`, `packages/nana-setup/tests/install-check.test.mjs::pi list: a relative ../../ source still matches`, `packages/nana-setup/tests/install-check.test.mjs::pi list: D:\ matches d:\ on win32`, `packages/nana-setup/tests/install-check.test.mjs::pi list: a (filtered) entry fails`, `packages/nana-setup/tests/install-check.test.mjs::pi list: runs from the fixture project with no PI_CODING_AGENT_DIR` |
+ | R-1074 | The install check shall report the hook set as FAIL unless the temporary home's Claude Code `settings.json` has exactly the sealed entries, groups, allowed keys, timeout, matcher semantics and matcher coverage. | implemented | `packages/nana-setup/tests/install-check.test.mjs::hook set: an exact set passes`, `packages/nana-setup/tests/install-check.test.mjs::hook set: a missing row fails`, `packages/nana-setup/tests/install-check.test.mjs::hook set: a duplicate entry fails`, `packages/nana-setup/tests/install-check.test.mjs::hook set: an unmapped extra entry fails`, `packages/nana-setup/tests/install-check.test.mjs::hook set: a missing type, async true, a shell field, non-string args, or a missing or non-5 timeout each fail`, `packages/nana-setup/tests/install-check.test.mjs::hook set: a group without the matcher-and-hooks nesting fails`, `packages/nana-setup/tests/install-check.test.mjs::matcher: *, empty and omitted admit everything`, `packages/nana-setup/tests/install-check.test.mjs::matcher: list separators admit only the exact listed tools`, `packages/nana-setup/tests/install-check.test.mjs::matcher: ^Bash$ admits Bash`, `packages/nana-setup/tests/install-check.test.mjs::matcher: NotBash does not admit Bash`, `packages/nana-setup/tests/install-check.test.mjs::matcher: a resume SessionStart matcher fails`, `packages/nana-setup/tests/install-check.test.mjs::matcher: win32 requires PowerShell in the verifier matcher`, `packages/nana-setup/tests/install-check.test.mjs::pin R-1074 R-1082: the hook table with its form columns and the allowed entry keys` |
+diff --git a/docs/code-map.md b/docs/code-map.md
+index 1d0c9eac..8268fa5f 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -10,7 +10,7 @@ contract header at the top of each module; `npm run map:check` fails when this f
+ and the code disagree (G-009, G-010). `npm run map:impact <file...>` prints a
+ change's transitive callers and callees (G-011).
+ 
+-Covers `scripts`, `apps/desk`, `apps/bench`, `apps/hive`, `packages/nana-pack/lib`, `packages/nana-pack/bin`, `packages/nana-pack/extensions`, `packages/nana-knowledge/lib`, `packages/nana-knowledge/bin`, `packages/nana-knowledge/extensions`, `packages/nana-stage/lib`, `packages/nana-stage/extensions`, `packages/nana-setup/lib`, `packages/nana-setup/bin`, `packages/nana-setup/claude/hooks`, `packages/nana-pack/tests`, `packages/nana-knowledge/tests`, `packages/nana-stage/tests`, `packages/nana-setup/tests`, `apps/desk/test`, `apps/bench/test` — 605 modules, as declared in
++Covers `scripts`, `apps/desk`, `apps/bench`, `apps/hive`, `packages/nana-pack/lib`, `packages/nana-pack/bin`, `packages/nana-pack/extensions`, `packages/nana-knowledge/lib`, `packages/nana-knowledge/bin`, `packages/nana-knowledge/extensions`, `packages/nana-stage/lib`, `packages/nana-stage/extensions`, `packages/nana-setup/lib`, `packages/nana-setup/bin`, `packages/nana-setup/claude/hooks`, `packages/nana-pack/tests`, `packages/nana-knowledge/tests`, `packages/nana-stage/tests`, `packages/nana-setup/tests`, `apps/desk/test`, `apps/bench/test` — 606 modules, as declared in
+ `code-map.config.json`.
+ 
+ **Layer direction** (G-007): a module may import from its own layer or the one
+@@ -1908,7 +1908,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **outputs** — Lane/watchdog and lane-watcher limits and files, default builder and roster values, Claude Code builder flags, tools, carry allowlists and env, roster slot/runtime tokens, reviewer child env, Windows npm-layout values, and pi package identity.
+ - **effects** — none
+ - **errors** — none
+-- **callers** — `packages/nana-pack/bin/claude-review.mjs`, `packages/nana-pack/bin/nana-roster.mjs`, `packages/nana-pack/bin/pi-review.mjs`, `packages/nana-pack/bin/pi-watchdog.mjs`, `packages/nana-pack/bin/pi-worker.mjs`, `packages/nana-pack/bin/review-launch.mjs`, `packages/nana-pack/bin/review-ledger.mjs`, `packages/nana-pack/lib/claude-launch.mjs`, `packages/nana-pack/lib/claude-settings-carry.mjs`, `packages/nana-pack/lib/lane-watcher.mjs`, `packages/nana-pack/lib/roster-notice.mjs`, `packages/nana-pack/lib/roster-roles.mjs`, `packages/nana-pack/lib/roster-set.mjs`, `packages/nana-pack/tests/build-report.test.mjs`, `packages/nana-pack/tests/context-anatomy.test.mjs`, `packages/nana-pack/tests/credential-strip.test.mjs`, `packages/nana-pack/tests/fake-pi.mjs`, `packages/nana-pack/tests/nana-roster-set.test.mjs`, `packages/nana-pack/tests/nana-roster.test.mjs`, `packages/nana-pack/tests/outside-reader.test.mjs`, `packages/nana-pack/tests/pack-config-utf16.test.mjs`, `packages/nana-pack/tests/review-launch.test.mjs`, `packages/nana-pack/tests/roster-notice.test.mjs`, `packages/nana-pack/tests/rulings.test.mjs`, `packages/nana-pack/tests/visual-reader.test.mjs`, `packages/nana-pack/tests/watchdog-cpu.test.mjs`, `packages/nana-pack/tests/win32-launch.test.mjs`, `packages/nana-pack/tests/worker-claude.test.mjs`, `packages/nana-pack/tests/worker-lane.test.mjs`, `packages/nana-setup/lib/pi-dependencies.mjs`, `packages/nana-setup/lib/stale-copies.mjs`, `packages/nana-setup/tests/objective-path-shapes.test.mjs`, `packages/nana-setup/tests/pi-launch-limits.test.mjs`, `packages/nana-setup/tests/project-stale.test.mjs`, `scripts/outside-reader.mjs`, `scripts/visual-reader.mjs`
++- **callers** — `packages/nana-pack/bin/claude-review.mjs`, `packages/nana-pack/bin/nana-roster.mjs`, `packages/nana-pack/bin/pi-review.mjs`, `packages/nana-pack/bin/pi-watchdog.mjs`, `packages/nana-pack/bin/pi-worker.mjs`, `packages/nana-pack/bin/review-launch.mjs`, `packages/nana-pack/bin/review-ledger.mjs`, `packages/nana-pack/lib/claude-launch.mjs`, `packages/nana-pack/lib/claude-settings-carry.mjs`, `packages/nana-pack/lib/lane-watcher.mjs`, `packages/nana-pack/lib/roster-notice.mjs`, `packages/nana-pack/lib/roster-roles.mjs`, `packages/nana-pack/lib/roster-set.mjs`, `packages/nana-pack/tests/build-report.test.mjs`, `packages/nana-pack/tests/context-anatomy.test.mjs`, `packages/nana-pack/tests/credential-strip.test.mjs`, `packages/nana-pack/tests/fake-pi.mjs`, `packages/nana-pack/tests/nana-roster-set.test.mjs`, `packages/nana-pack/tests/nana-roster.test.mjs`, `packages/nana-pack/tests/outside-reader.test.mjs`, `packages/nana-pack/tests/pack-config-utf16.test.mjs`, `packages/nana-pack/tests/review-launch.test.mjs`, `packages/nana-pack/tests/roster-notice.test.mjs`, `packages/nana-pack/tests/rulings.test.mjs`, `packages/nana-pack/tests/visual-reader.test.mjs`, `packages/nana-pack/tests/watchdog-cpu.test.mjs`, `packages/nana-pack/tests/win32-launch.test.mjs`, `packages/nana-pack/tests/worker-claude.test.mjs`, `packages/nana-pack/tests/worker-lane.test.mjs`, `packages/nana-setup/lib/pi-dependencies.mjs`, `packages/nana-setup/lib/stale-copies.mjs`, `packages/nana-setup/tests/install-check-builder-env.test.mjs`, `packages/nana-setup/tests/objective-path-shapes.test.mjs`, `packages/nana-setup/tests/pi-launch-limits.test.mjs`, `packages/nana-setup/tests/project-stale.test.mjs`, `scripts/outside-reader.mjs`, `scripts/visual-reader.mjs`
+ - **callees** — —
+ 
+ ### `packages/nana-pack/extensions/nana-frontier-summary.ts`
+@@ -2219,7 +2219,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **outputs** — Credential controls and appended resets in both git environment forms.
+ - **effects** — none
+ - **errors** — Throws for an invalid inherited config count rather than launching an ambiguously configured child.
+-- **callers** — `packages/nana-pack/bin/claude-review.mjs`, `packages/nana-pack/bin/pi-review.mjs`, `packages/nana-pack/bin/pi-worker.mjs`, `packages/nana-pack/bin/review-ledger.mjs`, `packages/nana-pack/tests/context-anatomy.test.mjs`, `packages/nana-pack/tests/credential-strip.test.mjs`, `packages/nana-pack/tests/worker-claude.test.mjs`
++- **callers** — `packages/nana-pack/bin/claude-review.mjs`, `packages/nana-pack/bin/pi-review.mjs`, `packages/nana-pack/bin/pi-worker.mjs`, `packages/nana-pack/bin/review-ledger.mjs`, `packages/nana-pack/tests/context-anatomy.test.mjs`, `packages/nana-pack/tests/credential-strip.test.mjs`, `packages/nana-pack/tests/worker-claude.test.mjs`, `packages/nana-setup/tests/install-check-builder-env.test.mjs`
+ - **callees** — `packages/nana-pack/lib/credential-strip-config.mjs`
+ 
+ ### `packages/nana-pack/lib/display.mjs`
+@@ -4217,7 +4217,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **outputs** — The validated package root and the source used to resolve it.
+ - **effects** — process (runs npm or PATH lookup commands), disk (reads package metadata).
+ - **errors** — Throws an Error naming each candidate that could not be resolved.
+-- **callers** — `packages/nana-pack/tests/build-records.test.mjs`, `packages/nana-pack/tests/build-report.test.mjs`, `packages/nana-pack/tests/config-project-gate-fallback.test.mjs`, `packages/nana-pack/tests/config-trust.test.mjs`, `packages/nana-pack/tests/handoff-staleness.test.mjs`, `packages/nana-pack/tests/objective-golden.test.mjs`, `packages/nana-pack/tests/pi-install.test.mjs`, `packages/nana-pack/tests/post-edit-file-queue.test.mjs`, `packages/nana-pack/tests/post-edit-status.test.mjs`
++- **callers** — `packages/nana-pack/tests/build-records.test.mjs`, `packages/nana-pack/tests/build-report.test.mjs`, `packages/nana-pack/tests/config-project-gate-fallback.test.mjs`, `packages/nana-pack/tests/config-trust.test.mjs`, `packages/nana-pack/tests/handoff-staleness.test.mjs`, `packages/nana-pack/tests/objective-golden.test.mjs`, `packages/nana-pack/tests/pi-install.test.mjs`, `packages/nana-pack/tests/post-edit-file-queue.test.mjs`, `packages/nana-pack/tests/post-edit-status.test.mjs`, `packages/nana-setup/tests/install-check-builder-env.test.mjs`
+ - **callees** — —
+ - **repo-code launches** — line 30: spawn · line 38: spawn
+ 
+@@ -5161,7 +5161,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **outputs** — Hook, environment, retry, review, build, known-red, doctor-note and filesystem-path contracts.
+ - **effects** — none
+ - **errors** — None.
+-- **callers** — `packages/nana-pack/tests/memory-session-end.test.mjs`, `packages/nana-setup/lib/install-check-review.mjs`, `packages/nana-setup/lib/install-check-turn.mjs`, `packages/nana-setup/lib/install-check.mjs`, `packages/nana-setup/lib/readme-rehearsal.mjs`, `packages/nana-setup/tests/install-check.test.mjs`, `packages/nana-setup/tests/memory-end-wiring.test.mjs`, `packages/nana-setup/tests/readme-rehearsal.test.mjs`, `packages/nana-setup/tests/rulings-install.test.mjs`
++- **callers** — `packages/nana-pack/tests/memory-session-end.test.mjs`, `packages/nana-setup/lib/install-check-review.mjs`, `packages/nana-setup/lib/install-check-turn.mjs`, `packages/nana-setup/lib/install-check.mjs`, `packages/nana-setup/lib/readme-rehearsal.mjs`, `packages/nana-setup/tests/install-check-builder-env.test.mjs`, `packages/nana-setup/tests/install-check.test.mjs`, `packages/nana-setup/tests/memory-end-wiring.test.mjs`, `packages/nana-setup/tests/readme-rehearsal.test.mjs`, `packages/nana-setup/tests/rulings-install.test.mjs`
+ - **callees** — `packages/nana-setup/lib/memory-end-config.mjs`
+ 
+ ### `packages/nana-setup/lib/install-check-review.mjs`
+@@ -5191,7 +5191,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **outputs** — Child results, review and build judgments, environment construction and failure diagnostics.
+ - **effects** — disk, process
+ - **errors** — Child failures become item results; invalid hook shapes are reported as failures.
+-- **callers** — `packages/nana-setup/bin/install-check.mjs`, `packages/nana-setup/tests/install-check.test.mjs`, `packages/nana-setup/tests/memory-end-wiring.test.mjs`, `packages/nana-setup/tests/readme-rehearsal.test.mjs`, `packages/nana-setup/tests/win-shims.test.mjs`, `packages/nana-setup/tests/win32-degrade.test.mjs`
++- **callers** — `packages/nana-setup/bin/install-check.mjs`, `packages/nana-setup/tests/install-check-builder-env.test.mjs`, `packages/nana-setup/tests/install-check.test.mjs`, `packages/nana-setup/tests/memory-end-wiring.test.mjs`, `packages/nana-setup/tests/readme-rehearsal.test.mjs`, `packages/nana-setup/tests/win-shims.test.mjs`, `packages/nana-setup/tests/win32-degrade.test.mjs`
+ - **callees** — `packages/nana-pack/lib/context-load-log.mjs`, `packages/nana-pack/lib/win-command.mjs`, `packages/nana-setup/bin/nana-setup.mjs`, `packages/nana-setup/lib/doctor.mjs`, `packages/nana-setup/lib/install-check-config.mjs`, `packages/nana-setup/lib/project-key.mjs`, `packages/nana-setup/lib/readme-rehearsal.mjs`, `packages/nana-setup/lib/stale-copies-config.mjs`
+ - **repo-code launches** — line 160: spawn · line 345: spawn
+ 
+@@ -5694,6 +5694,16 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **unresolved launches** — line 107: spawnSync · line 280: spawnSync
+ - **repo-code launches** — line 132: spawnSync; binding line 143; binding line 150; binding line 157; binding line 181; binding line 187; binding line 191; binding line 197; binding line 225; binding line 234; binding line 244; binding line 271; binding line 272 · line 223: spawnSync
+ 
++### `packages/nana-setup/tests/install-check-builder-env.test.mjs`
++
++- **purpose** — Pin builder environment isolation and its real gate/post-edit consequence.
++- **inputs** — Shared launcher definitions, installed pi loader, temporary sandbox fixtures.
++- **outputs** — Sequential PASS/FAIL cases and exit status.
++- **effects** — disk, process
++- **errors** — Failed assertions set exit code one; each async case has a deadline.
++- **callers** — —
++- **callees** — `packages/nana-pack/bin/worker-config.mjs`, `packages/nana-pack/lib/credential-strip.mjs`, `packages/nana-pack/tests/pi-install.mjs`, `packages/nana-setup/lib/install-check-config.mjs`, `packages/nana-setup/lib/install-check.mjs`, `packages/nana-setup/tests/tmp-dir.mjs`
++
+ ### `packages/nana-setup/tests/install-check.test.mjs`
+ 
+ - **purpose** — Pins install-check configuration, pure matching, environment and reporting contracts.
+@@ -6085,7 +6095,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **outputs** — The created temporary directory path.
+ - **effects** — disk (creates and removes temporary directories), process (registers exit cleanup)
+ - **errors** — Propagates directory creation errors and ignores cleanup errors.
+-- **callers** — `packages/nana-setup/tests/agent-dir-consumers.test.mjs`, `packages/nana-setup/tests/checkout-converge.test.mjs`, `packages/nana-setup/tests/checkout-spelling.test.mjs`, `packages/nana-setup/tests/claude-config-dir.test.mjs`, `packages/nana-setup/tests/copy-record.test.mjs`, `packages/nana-setup/tests/desk-service.test.mjs`, `packages/nana-setup/tests/doctor-detail.test.mjs`, `packages/nana-setup/tests/doctor-fix-line.test.mjs`, `packages/nana-setup/tests/doctor-knowledge.test.mjs`, `packages/nana-setup/tests/doctor-memory-links.test.mjs`, `packages/nana-setup/tests/doctor-package-source.test.mjs`, `packages/nana-setup/tests/doctor-pi-dependencies.test.mjs`, `packages/nana-setup/tests/doctor-quiet.test.mjs`, `packages/nana-setup/tests/doctor-release.test.mjs`, `packages/nana-setup/tests/doctor-runtime.test.mjs`, `packages/nana-setup/tests/doctor-trust.test.mjs`, `packages/nana-setup/tests/entry-guidance.test.mjs`, `packages/nana-setup/tests/fresh-machine.test.mjs`, `packages/nana-setup/tests/frontier-hook.test.mjs`, `packages/nana-setup/tests/fsops.test.mjs`, `packages/nana-setup/tests/hook-deadlines.test.mjs`, `packages/nana-setup/tests/hooks-closed-output.test.mjs`, `packages/nana-setup/tests/install-check.test.mjs`, `packages/nana-setup/tests/install-overlap.test.mjs`, `packages/nana-setup/tests/install.test.mjs`, `packages/nana-setup/tests/linked-claude-folder.test.mjs`, `packages/nana-setup/tests/memory-end-hook.test.mjs`, `packages/nana-setup/tests/memory-end-wiring.test.mjs`, `packages/nana-setup/tests/objective-path-shapes.test.mjs`, `packages/nana-setup/tests/pi-install-pin.test.mjs`, `packages/nana-setup/tests/pi-launch-limits.test.mjs`, `packages/nana-setup/tests/pi-registration.test.mjs`, `packages/nana-setup/tests/project-dismiss.test.mjs`, `packages/nana-setup/tests/project-odd-seeds.test.mjs`, `packages/nana-setup/tests/project-stale.test.mjs`, `packages/nana-setup/tests/project-working-region.test.mjs`, `packages/nana-setup/tests/project.test.mjs`, `packages/nana-setup/tests/readme-rehearsal.test.mjs`, `packages/nana-setup/tests/realpath-fallback.test.mjs`, `packages/nana-setup/tests/relative-agent-dir.test.mjs`, `packages/nana-setup/tests/restore.test.mjs`, `packages/nana-setup/tests/retired-artifacts.test.mjs`, `packages/nana-setup/tests/roster-notice-hook.test.mjs`, `packages/nana-setup/tests/rulings-install.test.mjs`, `packages/nana-setup/tests/settings-lock.test.mjs`, `packages/nana-setup/tests/settings-merge.test.mjs`, `packages/nana-setup/tests/shared-link-state.test.mjs`, `packages/nana-setup/tests/shared-memory-budget.test.mjs`, `packages/nana-setup/tests/shared-memory-hook.test.mjs`, `packages/nana-setup/tests/shared-memory-input.test.mjs`, `packages/nana-setup/tests/skills-and-standards.test.mjs`, `packages/nana-setup/tests/stale-copies-slow.test.mjs`, `packages/nana-setup/tests/stale-copies.test.mjs`, `packages/nana-setup/tests/state-manifest.test.mjs`, `packages/nana-setup/tests/stub-pi.mjs`, `packages/nana-setup/tests/trust.test.mjs`, `packages/nana-setup/tests/uninstall.test.mjs`, `packages/nana-setup/tests/verifier-pipe.test.mjs`, `packages/nana-setup/tests/win-shims.test.mjs`, `packages/nana-setup/tests/win32-degrade.test.mjs`, `packages/nana-setup/tests/win32-hook-repair.test.mjs`
++- **callers** — `packages/nana-setup/tests/agent-dir-consumers.test.mjs`, `packages/nana-setup/tests/checkout-converge.test.mjs`, `packages/nana-setup/tests/checkout-spelling.test.mjs`, `packages/nana-setup/tests/claude-config-dir.test.mjs`, `packages/nana-setup/tests/copy-record.test.mjs`, `packages/nana-setup/tests/desk-service.test.mjs`, `packages/nana-setup/tests/doctor-detail.test.mjs`, `packages/nana-setup/tests/doctor-fix-line.test.mjs`, `packages/nana-setup/tests/doctor-knowledge.test.mjs`, `packages/nana-setup/tests/doctor-memory-links.test.mjs`, `packages/nana-setup/tests/doctor-package-source.test.mjs`, `packages/nana-setup/tests/doctor-pi-dependencies.test.mjs`, `packages/nana-setup/tests/doctor-quiet.test.mjs`, `packages/nana-setup/tests/doctor-release.test.mjs`, `packages/nana-setup/tests/doctor-runtime.test.mjs`, `packages/nana-setup/tests/doctor-trust.test.mjs`, `packages/nana-setup/tests/entry-guidance.test.mjs`, `packages/nana-setup/tests/fresh-machine.test.mjs`, `packages/nana-setup/tests/frontier-hook.test.mjs`, `packages/nana-setup/tests/fsops.test.mjs`, `packages/nana-setup/tests/hook-deadlines.test.mjs`, `packages/nana-setup/tests/hooks-closed-output.test.mjs`, `packages/nana-setup/tests/install-check-builder-env.test.mjs`, `packages/nana-setup/tests/install-check.test.mjs`, `packages/nana-setup/tests/install-overlap.test.mjs`, `packages/nana-setup/tests/install.test.mjs`, `packages/nana-setup/tests/linked-claude-folder.test.mjs`, `packages/nana-setup/tests/memory-end-hook.test.mjs`, `packages/nana-setup/tests/memory-end-wiring.test.mjs`, `packages/nana-setup/tests/objective-path-shapes.test.mjs`, `packages/nana-setup/tests/pi-install-pin.test.mjs`, `packages/nana-setup/tests/pi-launch-limits.test.mjs`, `packages/nana-setup/tests/pi-registration.test.mjs`, `packages/nana-setup/tests/project-dismiss.test.mjs`, `packages/nana-setup/tests/project-odd-seeds.test.mjs`, `packages/nana-setup/tests/project-stale.test.mjs`, `packages/nana-setup/tests/project-working-region.test.mjs`, `packages/nana-setup/tests/project.test.mjs`, `packages/nana-setup/tests/readme-rehearsal.test.mjs`, `packages/nana-setup/tests/realpath-fallback.test.mjs`, `packages/nana-setup/tests/relative-agent-dir.test.mjs`, `packages/nana-setup/tests/restore.test.mjs`, `packages/nana-setup/tests/retired-artifacts.test.mjs`, `packages/nana-setup/tests/roster-notice-hook.test.mjs`, `packages/nana-setup/tests/rulings-install.test.mjs`, `packages/nana-setup/tests/settings-lock.test.mjs`, `packages/nana-setup/tests/settings-merge.test.mjs`, `packages/nana-setup/tests/shared-link-state.test.mjs`, `packages/nana-setup/tests/shared-memory-budget.test.mjs`, `packages/nana-setup/tests/shared-memory-hook.test.mjs`, `packages/nana-setup/tests/shared-memory-input.test.mjs`, `packages/nana-setup/tests/skills-and-standards.test.mjs`, `packages/nana-setup/tests/stale-copies-slow.test.mjs`, `packages/nana-setup/tests/stale-copies.test.mjs`, `packages/nana-setup/tests/state-manifest.test.mjs`, `packages/nana-setup/tests/stub-pi.mjs`, `packages/nana-setup/tests/trust.test.mjs`, `packages/nana-setup/tests/uninstall.test.mjs`, `packages/nana-setup/tests/verifier-pipe.test.mjs`, `packages/nana-setup/tests/win-shims.test.mjs`, `packages/nana-setup/tests/win32-degrade.test.mjs`, `packages/nana-setup/tests/win32-hook-repair.test.mjs`
+ - **callees** — —
+ 
+ ### `packages/nana-setup/tests/trust.test.mjs`
+diff --git a/docs/requirements-tree.md b/docs/requirements-tree.md
+index 174b151d..73c60da5 100644
+--- a/docs/requirements-tree.md
++++ b/docs/requirements-tree.md
+@@ -163,7 +163,7 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+     Parent: CAP-03 · Rows: 21 · IDs: R-174–R-188, R-819–R-824
+ - **CAP-04 · Bring nana to each project and maintain it**
+   Purpose: Install the toolkit, adopt projects, diagnose its environment and manage its lifecycle.
+-  Parent: — · Rows: 593 · IDs: R-143–R-158, R-190, R-191, R-194, R-199, R-300–R-346, R-349–R-372, R-377–R-385, R-387–R-404, R-462, R-464, R-468, R-469, R-581, R-582, R-584–R-587, R-589–R-597, R-640, R-645–R-647, R-650–R-654, R-660–R-669, R-673–R-679, R-683, R-684, R-686–R-688, R-736–R-741, R-804, R-809–R-813, R-825, R-827, R-848, R-849, R-858, R-859, R-900–R-909, R-921–R-932, R-936–R-939, R-950–R-959, R-964, R-980, R-985–R-991, R-995–R-999, R-1031–R-1037, R-1039, R-1050, R-1051, R-1053–R-1061, R-1063, R-1064, R-1070–R-1084, R-1090–R-1094, R-1096, R-1100–R-1104, R-1111, R-1126–R-1128, R-1142, R-1150–R-1153, R-1193, R-1205–R-1209, R-1213, R-1214, R-1300, R-1310–R-1313, R-1320, R-1321, R-1330, R-1340, R-1360, R-1420–R-1426, R-1440–R-1443, R-1530, R-1531, R-1540–R-1546, R-1580–R-1586, R-1590–R-1593, R-1600–R-1606, R-1610–R-1618, R-1670, R-1690, R-1713, R-1750–R-1752, R-1760–R-1766, R-1780–R-1782, R-1790–R-1796, R-1810–R-1812, R-1850–R-1855, R-1860, R-1861, R-1870, R-1871, R-1880–R-1889, R-1900–R-1904, R-1930–R-1932, R-1940–R-1944, R-1972, R-1974, R-1980–R-1985, R-1990–R-1997, R-2000–R-2004, R-2010–R-2015, R-2020–R-2027, R-2050–R-2052, R-2060, R-2061, R-2070–R-2076, R-2080–R-2085, R-2091, R-2130–R-2133, R-2180–R-2184, R-2200–R-2205, R-2230–R-2237, R-2260–R-2263, R-2280–R-2282, R-2290–R-2294, R-2300–R-2303, R-2310–R-2313, R-2315–R-2318, R-2320–R-2325, R-2390–R-2394, R-2397, R-2398, R-2410–R-2412, R-2420–R-2423, R-2498, R-2499, R-2556–R-2559, R-2577, R-2584, R-2623–R-2628, R-2652, R-2671–R-2674, R-2681–R-2687, R-2701–R-2705, R-2711–R-2717, R-2760–R-2765, R-2850–R-2852, R-2870–R-2872, R-2890–R-2895
++  Parent: — · Rows: 596 · IDs: R-143–R-158, R-190, R-191, R-194, R-199, R-300–R-346, R-349–R-372, R-377–R-385, R-387–R-404, R-462, R-464, R-468, R-469, R-581, R-582, R-584–R-587, R-589–R-597, R-640, R-645–R-647, R-650–R-654, R-660–R-669, R-673–R-679, R-683, R-684, R-686–R-688, R-736–R-741, R-804, R-809–R-813, R-825, R-827, R-848, R-849, R-858, R-859, R-900–R-909, R-921–R-932, R-936–R-939, R-950–R-959, R-964, R-980, R-985–R-991, R-995–R-999, R-1031–R-1037, R-1039, R-1050, R-1051, R-1053–R-1061, R-1063, R-1064, R-1070–R-1084, R-1090–R-1094, R-1096, R-1100–R-1104, R-1111, R-1126–R-1128, R-1142, R-1150–R-1153, R-1193, R-1205–R-1209, R-1213, R-1214, R-1300, R-1310–R-1313, R-1320, R-1321, R-1330, R-1340, R-1360, R-1420–R-1426, R-1440–R-1443, R-1530, R-1531, R-1540–R-1546, R-1580–R-1586, R-1590–R-1593, R-1600–R-1606, R-1610–R-1618, R-1670, R-1690, R-1713, R-1750–R-1752, R-1760–R-1766, R-1780–R-1782, R-1790–R-1796, R-1810–R-1812, R-1850–R-1855, R-1860, R-1861, R-1870, R-1871, R-1880–R-1889, R-1900–R-1904, R-1930–R-1932, R-1940–R-1944, R-1972, R-1974, R-1980–R-1985, R-1990–R-1997, R-2000–R-2004, R-2010–R-2015, R-2020–R-2027, R-2050–R-2052, R-2060, R-2061, R-2070–R-2076, R-2080–R-2085, R-2091, R-2130–R-2133, R-2180–R-2184, R-2200–R-2205, R-2230–R-2237, R-2260–R-2263, R-2280–R-2282, R-2290–R-2294, R-2300–R-2303, R-2310–R-2313, R-2315–R-2318, R-2320–R-2325, R-2390–R-2394, R-2397, R-2398, R-2410–R-2412, R-2420–R-2423, R-2498, R-2499, R-2556–R-2559, R-2577, R-2584, R-2623–R-2628, R-2652, R-2671–R-2674, R-2681–R-2687, R-2701–R-2705, R-2711–R-2717, R-2760–R-2765, R-2850–R-2852, R-2870–R-2872, R-2890–R-2895, R-3713–R-3715
+   Kind: product
+   Deliverables: R-301, R-327, R-1150, R-341, R-1070, R-596
+   - **FEAT-013 · Install and connect harness runtimes**
+@@ -217,7 +217,7 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+     Purpose: Report what is installed, configured or unhealthy with concrete repair guidance and accurate active-source attribution.
+     Status: active
+     Also applies: R-193, R-307, R-347, R-378, R-392, R-589, R-650, R-909, R-959, R-964, R-980, R-985, R-2023, R-2024
+-    Parent: CAP-04 · Rows: 164 · IDs: R-341–R-344, R-346, R-362, R-364–R-372, R-377, R-393, R-399, R-586, R-654, R-666, R-667, R-673–R-675, R-937, R-952, R-953, R-990, R-991, R-997–R-999, R-1037, R-1055, R-1057, R-1060, R-1070–R-1077, R-1079–R-1084, R-1096, R-1209, R-1540–R-1545, R-1580–R-1586, R-1600–R-1606, R-1750–R-1752, R-1760–R-1766, R-1790–R-1796, R-1810–R-1812, R-1853–R-1855, R-1972, R-1974, R-1980, R-1983, R-1990–R-1997, R-2000–R-2004, R-2021, R-2070–R-2076, R-2084, R-2085, R-2091, R-2180–R-2183, R-2230–R-2237, R-2280, R-2281, R-2292–R-2294, R-2320–R-2325, R-2410–R-2412, R-2681–R-2687, R-2701–R-2703, R-2705, R-2713–R-2715
++    Parent: CAP-04 · Rows: 167 · IDs: R-341–R-344, R-346, R-362, R-364–R-372, R-377, R-393, R-399, R-586, R-654, R-666, R-667, R-673–R-675, R-937, R-952, R-953, R-990, R-991, R-997–R-999, R-1037, R-1055, R-1057, R-1060, R-1070–R-1077, R-1079–R-1084, R-1096, R-1209, R-1540–R-1545, R-1580–R-1586, R-1600–R-1606, R-1750–R-1752, R-1760–R-1766, R-1790–R-1796, R-1810–R-1812, R-1853–R-1855, R-1972, R-1974, R-1980, R-1983, R-1990–R-1997, R-2000–R-2004, R-2021, R-2070–R-2076, R-2084, R-2085, R-2091, R-2180–R-2183, R-2230–R-2237, R-2280, R-2281, R-2292–R-2294, R-2320–R-2325, R-2410–R-2412, R-2681–R-2687, R-2701–R-2703, R-2705, R-2713–R-2715, R-3713–R-3715
+     Artifacts: A-022, A-048
+     Reads: A-001, A-004, A-006, A-007, A-009, A-010, A-011, A-012, A-013, A-016, A-021, A-025, A-052, A-053, A-054, A-058, A-060, A-061, A-062, A-063, A-064, A-065, A-066, A-069, A-071, A-079
+   - **FEAT-016 · Start the local development desk**
+diff --git a/docs/reviews/builder-install-check-2026-11-02/adversary-brief.md b/docs/reviews/builder-install-check-2026-11-02/adversary-brief.md
+new file mode 100644
+index 00000000..3b839f94
+--- /dev/null
++++ b/docs/reviews/builder-install-check-2026-11-02/adversary-brief.md
+@@ -0,0 +1,34 @@
++# Adversary brief — builder-install-check plan
++
++You are the one adversary for a nana-pi lane plan. You attack the plan; you do not rewrite it, build anything, or edit any repository file. You are read-only: read, grep, find, and bash for read-only commands and small probes only.
++- Probes write only under the system temp folder, and remove what they create. You may import the gate in-process, as the plan's probe did.
++- Do not run `install-check.mjs` itself: it installs into a sandbox and starts pi sessions, and this laptop is memory-limited to one heavy run, which a build is using.
++- Never read, print or use a stored credential. No GitHub API calls.
++- Never run the full suite.
++
++Working directory: the lane worktree, branch `feat/builder-install-check`, based on main 99fd0d18. The machine is Windows 11 with Node 22. In PowerShell, set the path first: `$env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')`. Set `NODE_NO_WARNINGS=1` when importing `.ts` files.
++
++## Read
++
++- The plan: `docs/reviews/builder-install-check-2026-11-02/plan.md`.
++- `packages/nana-setup/lib/install-check.mjs` (`buildEnvironment`, the pi turn setup around 330-420, `judgePiPostEdit`), `packages/nana-setup/lib/install-check-config.mjs`.
++- `packages/nana-pack/extensions/nana-gate.ts` (`laneWriteHit`, and every other `process.env` read), `packages/nana-pack/lib/gate-temp-roots.ts`.
++- `packages/nana-pack/bin/pi-worker.mjs` (every child env it builds), `packages/nana-pack/bin/worker-config.mjs`, `packages/nana-pack/bin/pi-review.mjs`, `packages/nana-pack/lib/credential-strip.mjs`.
++- `packages/nana-setup/tests/install-check.test.mjs` (R-1071 checks); `packages/nana-pack/prompts/planner.md`; `scripts/lane-class.mjs`.
++
++## Hunt for
++
++- Is `NANA_WORKTREE_ROOT` the whole cause? Find every other builder-child variable that changes what install-check's pi turns or hook checks see, for example `NANA_HANDOFF` (already overridden), the credential strip's `GIT_CONFIG_*` (does any install-check step use git credentials or git config that `credential.helper=` breaks?), `PI_*` variables, `CLAUDE_*`. Probe the gate and the post-edit extension in-process with the full builder env if you can.
++- Which other install-check items could fail under a builder for the same reason (other writes outside `<home>/project`, the pi-worker build item at line 591 that itself sets env, the README rehearsal)? Is the "pi post-edit" item just the first to be hit?
++- M3's audit: is reading pi-worker's child-env names feasible without starting pi-worker? Is the plan's export a sound way, or does it couple install-check tests to pi-worker internals the wrong way (layer direction: nana-setup importing nana-pack)?
++- Are M1 to M3 falsifiable? Does M2 test the real interaction or a stand-in?
++- Rows: behaviour, not implementation; the lane class (install); anything missed.
++
++## Output
++
++Your final reply is the whole attack, in Markdown:
++- numbered findings, each labelled MUST (the plan would produce a wrong or unprovable lane) or SHOULD;
++- for each, evidence (file:line, or a probe and its result) and a concrete fix;
++- at the end, the counts of MUST and SHOULD.
++
++Keep it tight.
+diff --git a/docs/reviews/builder-install-check-2026-11-02/build-1-first.txt b/docs/reviews/builder-install-check-2026-11-02/build-1-first.txt
+new file mode 100644
+index 00000000..fc0525e6
+--- /dev/null
++++ b/docs/reviews/builder-install-check-2026-11-02/build-1-first.txt
+@@ -0,0 +1,374 @@
++
++COMMAND node packages/nana-setup/tests/install-check.test.mjs
++PASS sealed hook table and allowed entry shape
++PASS roster notice: plain text, two objects, a missing user message, a missing SessionStart context or the unavailable notice each fail
++PASS hook mapping rejects wrong dispatch forms on both platform families
++PASS environment removes overrides and redirects home, temp and npm cache
++PASS sealed override list removes every listed key and caller npm config keys case-insensitively
++PASS install invokes real-home mode without sandbox flags
++PASS pi list resolves both user packages and rejects filtered entries
++PASS dispatch chooses direct exec or platform shell
++PASS FAIL timeout report includes its measured duration
++PASS FAIL exit report includes status and the last stderr line
++PASS multiline FAIL reason collapses whitespace and is capped at 200 characters
++PASS XFAIL report includes code, known-red owner and expiry
++PASS PASS report has no reason suffix
++PASS wrong-form report names the observed and expected hook dispatch forms
++PASS win32 pi command preserves ComSpec verbatim argv launch options
++PASS Windows JSON journal path matches parsed cwd and rejects other events or folders
++PASS sealed known-red entries carry item, failure code, owner and expiry
++PASS reporting matches known-red fingerprint and expiry and rejects unexpected passes
++PASS readme gate: darwin prints one readme checklist result line from /bin/zsh runs in a second home; linux runs neither rehearsal shell and prints none
++PASS readme gate: win32 prints one readme checklist result line from cmd.exe runs in a second home, ending on the Windows checklist's last step
++PASS environment: every override variable and every caller npm_config_* variable is removed, without case on win32
++PASS environment: HOME, USERPROFILE, TMPDIR, TEMP, TMP and npm_config_cache point into the temporary home
++PASS environment: every child gets the base environment plus only its own step's additions (CLAUDE_PROJECT_DIR for each hook, NANA_TEST_TEMP_ROOTS empty for the pi session, the offline value for each build)
++PASS pi session: a get_commands response without reload-runtime prints FAIL pi session
++PASS pi session: a journal without a directory_unadopted line for the fixture project prints FAIL pi session
++PASS pi session: runs with NANA_TEST_TEMP_ROOTS set empty
++PASS spawn: every child goes through the injected spawn (git init twice, Git Bash discovery, install, pi install, pi list, pi session, each hook hit and miss, doctor)
++PASS install: an install that exits non-zero prints FAIL install with its exit status
++PASS install: the command line carries no override flag
++PASS platform: NANA_SETUP_PLATFORM in the caller changes nothing
++PASS pi launch: on win32, pi install, pi list and the session go through findPi and winCommand
++PASS reporting: a run with any FAIL line exits non-zero and a run of only PASS lines exits 0
++PASS reporting: a listed item failing with its sealed code before its expiry prints XFAIL
++PASS reporting: a listed item failing with a different code prints FAIL
++PASS reporting: a listed item failing on or after its expiry prints FAIL
++PASS reporting: an unexpected pass names the listed code and owner
++PASS reporting: the first lines name Git Bash on win32 only, then pi and node
++PASS pin R-1071: the override list
++PASS pin R-1070 R-1080: the known-red list with each entry's code, owner and expiry
++PASS hook set: an exact set passes
++PASS hook set: a missing row fails
++PASS hook set: a duplicate entry fails
++PASS hook set: an unmapped extra entry fails
++PASS hook set: a missing type, async true, a shell field, non-string args, or a missing or non-5 timeout each fail
++PASS hook set: a group without the matcher-and-hooks nesting fails
++PASS matcher: *, empty and omitted admit everything
++PASS matcher: 'Bash, PowerShell' and 'Bash|PowerShell' admit both tools
++PASS matcher: list separators admit only the exact listed tools
++PASS matcher: ^Bash$ admits Bash
++PASS matcher: NotBash does not admit Bash
++PASS matcher: a resume SessionStart matcher fails
++PASS matcher: win32 requires PowerShell in the verifier matcher
++PASS form: a shell-form entry under win32 fails
++PASS form: an exec-form entry under darwin fails
++PASS form: each row's form is read from the sealed table, never inferred from args
++PASS pin R-1074 R-1082: the hook table with its form columns and the allowed entry keys
++PASS dispatch: an entry with args runs as exec form with no shell
++PASS dispatch: an entry without args runs /bin/sh -c on POSIX and Git Bash bash -c on win32
++PASS dispatch: Git Bash is derived from git.exe in cmd, bin or mingw64\bin, and System32\bash.exe is refused
++PASS dispatch: a PATH folder without git.exe yields no Git Bash
++PASS dispatch: on win32 Git Bash discovery reads the path variable under any letter case and uses the injected exists
++PASS dispatch: each hook runs in the fixture project with CLAUDE_PROJECT_DIR set to it
++PASS dispatch: every SessionStart entry starts before any of them finishes
++PASS dispatch: each hook's spawn timeout is its row's timeout × 1000
++PASS dispatch: a hook that runs past its timeout is a FAIL whose reason prints the duration
++PASS objective: the failure marker fails even though it starts with [nana:objective]
++PASS objective: output without the run token fails
++PASS adoption: ADOPTION UNAVAILABLE fails
++PASS adoption: output that does not name the project fails
++PASS shared memory: output without the seeded '- [' line fails
++PASS shared memory: a link at another key or with another target fails
++PASS output: a 10,001-character stdout fails
++PASS verifier: an allow decision fails
++PASS verifier: a missing hookEventName fails
++PASS verifier: malformed JSON fails
++PASS verifier: two JSON lines fail
++PASS verifier: a miss sample that prints anything fails
++PASS knowledge: an empty output fails
++PASS knowledge: a win32 ~\notes\docs\install-check.md pointer matches by file name
++PASS roster notice: plain text, not JSON, fails the run's roster row
++PASS roster notice: the unavailable notice fails the run's roster row
++PASS roster notice: a missing hookEventName fails the run's roster row
++PASS roster notice: a wrong prefix fails the run's roster row
++PASS checklist: the check writes only the objective lines and one MEMORY.md line, and puts the bin folder first on PATH
++PASS checklist: pi install npm:pi-subagents uses doctor's floor, from the fixture project, launched as install launches pi
++PASS doctor: exit 1 with only check and ! marks is a FAIL
++PASS doctor: exit 0 with a note row off the note list is a FAIL
++PASS doctor: the reason names every note row off the note list
++PASS doctor: the reason caps note labels and reports the remainder
++PASS doctor: a win32 note row off the empty known-red list is a FAIL
++PASS doctor: a known-red note row is an XFAIL
++PASS diagnostics: a run with a FAIL line prints the settings hooks block and the last pull.log record after the result lines
++PASS diagnostics: missing settings and pull.log files print could-not-be-read lines with their error codes
++PASS diagnostics: malformed settings print the error name and an empty pull.log prints none
++PASS pin R-1096: the pull.log path under the temporary home
++PASS pin R-1081: the doctor note list
++PASS pi list: colour codes are stripped
++PASS pi list: a relative ../../ source still matches
++PASS pi list: D:\ matches d:\ on win32
++PASS pi list: a (filtered) entry fails
++PASS pi list: runs from the fixture project with no PI_CODING_AGENT_DIR
++PASS verifier row: on win32 one entry whose matcher admits Bash and PowerShell satisfies the hook set and both verifier lines
++PASS verifier row: on win32 an entry whose matcher admits only Bash fails the PowerShell line
++PASS verifier row: on darwin one entry admitting Bash satisfies the verifier line and no PowerShell line is printed
++PASS spawn adapter: a child killed at its timeout reports ETIMEDOUT and its duration
++PASS spawn adapter: stdout is kept to 10,001 characters, so a 10,001-character output fails the cap
++PASS timeout: a hook past its timeout reports the timeout code, not no-output
++PASS pi turn: one turn runs from the fixture project with the base environment, the sealed arguments, one prompt argument holding the prompt and run token, and timeout, through winCommand on win32, and prints one pi turn line
++PASS pi turn: a nonzero exit or a missing record, run token, rulings heading, writing section or knowledge message each fails the pi turn line, and a full record passes
++PASS install-check requires the pi seat-guide heading in the live seat turn
++PASS pi turn: a missing bash tool result, one not marked as an error, or one without the gate block text each fails the pi turn line
++PASS pi turn: an extension error on stderr or a stale line in the system prompt fails the pi turn line though every expected text is present
++PASS pi session: an extension_error event or an unavailable notice, widget or status fails the pi session line though get_commands lists reload-runtime, and the session spawn carries the sealed output cap
++PASS adoption: a stale line or a stale-check unavailable line fails though the output names the project
++PASS fixture: the turn's fixture extension sits under packages/nana-setup outside every pi package manifest's extension directories
++PASS pin R-1790 to R-1796: the turn's sealed fixture path, provider, model, arguments, tool, record file, timeout and expected texts, and the session's unavailable word and output cap
++PASS pi post-edit config: before the turn, the installed nana-pack.json keeps its other keys and holds one post-edit command that matches only the fixture file and, run as nana-post-edit runs it, makes the running node print the file and exit with the sealed code
++PASS pi post-edit config: a missing, unparseable or non-object installed nana-pack.json is left as install left it
++PASS pi post-edit: one line per run, PASS only when a write result not marked as an error holds a check line with the sealed exit text and the run token
++PASS pi turn tools: on win32 the sealed tool list naming powershell comes before the sealed turn arguments, and linux and darwin carry no tool list
++PASS pi powershell gate: win32 prints one line, PASS only when an errored powershell result starts with the gate block text, and linux and darwin print none
++PASS pi-review repo: under a git config that forbids a guessed identity and requires signing, real git commits the sealed fixture file in a review repository at the sealed folder outside the fixture project
++PASS pi-review launch: off win32, one review starts by the path of the temporary home's bin pi-review from the review repository with the sealed item and arguments, an output outside that repository and a prompt holding the run token
++PASS pi-review launch: on win32, the temporary home's pi-review.cmd starts under the command interpreter and Git Bash runs a command naming pi-review bare, each once from the review repository with its own item and output
++PASS pi-review lines: one line per run, PASS only when the run exits 0 in time and its output's last non-blank line is exactly the sealed verdict line
++PASS pi-review ledger: no round line, two round lines or a round line whose verdict is not the sealed verdict for the run's item each fail that run's line
++PASS pi-review record: a record missing the whole review standard, the run token or the reviewer role fails, and on win32 the cmd run's record cannot pass the sh run
++PASS fixture: the review fixture extension sits under packages/nana-setup outside every pi package manifest's extension directories
++PASS pin R-2070 to R-2076: the review's sealed fixture, provider, model, arguments, runs, items, labels, folders, git options, prompt, verdict, record, tally and standard paths, and timeout
++PASS pi-worker launch: off win32, one build starts by the path of the temporary home's bin pi-worker from a linked worktree of the review repository on the sealed lane branch, with the sealed arguments, a brief and output outside that worktree and the offline value
++PASS pi-worker launch: on win32, the temporary home's pi-worker.cmd starts under the command interpreter and Git Bash runs a command naming pi-worker bare, each once from its own worktree on its own lane branch with its own brief and output
++PASS pi-worker lines: one line per run, PASS only when the run exits 0 in time and its output's last two non-blank lines are the fixture's answer and verdict lines
++PASS pi-worker record: a record missing the rendered builder preamble, the whole brief, the writing tag or the worker role fails, and on win32 the cmd run's record cannot pass the sh run
++PASS pi-worker ledger: no record, a start without an end, two starts, a mismatched build id, only another lane's records, another provider or model, or an end that is not ok with exit 0 each fail that run's line
++PASS pi-worker lock: a start record naming another lock path, or a lane lock still present after the run, fails that run's line
++PASS pi-worker exit: a failed build's line names the exit status and pi's first output line, or the launcher's last stderr line when there is no output, such as a lane refusal
++PASS pin R-2681 to R-2687: the build's sealed runs, lanes, labels, folders, brief text, launcher arguments, offline value, roster, settings path, ledger, record kinds, lock, preamble, role and outcome, and its timeout above the lane ceiling
++PASS pin R-2000 to R-2004: the post-edit item, tool, fixture file, match, placeholder, failure lead, check source and exit code, and the PowerShell item, tool, platforms and tool list
++PASS R-2480: a pi-subagents install that exits 1 and then 0 prints PASS pi-subagents after one sealed pause
++PASS R-2481: each pi-subagents install attempt that exits 1 prints one NOTE line naming its number, the attempt count and that attempt's npm error-code line
++PASS R-2480: the pi-subagents retry is sealed at three attempts, a five-second pause and npm's two error-code line leads
++PASS R-2486: a pi-subagents install that times out runs once and prints FAIL pi-subagents with its timeout
++EXIT 0
++
++COMMAND node packages/nana-setup/tests/install-check-builder-env.test.mjs
++PASS builder boundary is removed in every key casing
++M2 portable branch: non-exempt; leaked boundary blocked
++PASS sanitized builder fixture passes real gate post-edit and judge
++PASS every shared builder and credential addition has a sealed decision
++3/3 passed
++EXIT 0
++
++COMMAND node packages/nana-pack/tests/worker-lane.test.mjs
++PASS non-lane repeated worker options keep the legacy first-occurrence behaviour 
++PASS non-lane usage text remains the legacy form 
++PASS lane options with missing values refuse before pi spawn 
++PASS lane mode refuses the main checkout before starting pi 
++PASS lane mode refuses a nested cwd 
++PASS lane mode refuses a missing brief before starting pi 
++PASS lane mode refuses a brief directory with a named failure 
++PASS lane mode refuses a switched lane branch before starting pi 
++PASS R-2578: a lane brief with no Precedent section, an empty one or a reasonless none is refused before the lock and before pi starts 
++PASS R-2579: Precedent entries not tracked at HEAD are refused, each one named 
++PASS R-2580: honest Precedent forms pass and the launch line names the checked entry count 
++PASS R-2616: a numbered step list straight after a plain Precedent list is not read as entries 
++PASS R-2617: a bold Precedent label line starts the Precedent section 
++PASS R-2618: a brief with no Precedent section is told the label stands on a line of its own 
++PASS R-2619: bold and punctuated Precedent paths are checked as the bare path 
++PASS R-2883: worker-lane's launcher runs a fake pi that holds one second to exit 0 without starting a CPU sampler slower than the child limit, and no other launch finds that sampler 
++PASS seal: worker-lane's launches have a 30-second limit and poll less often than that 
++PASS R-2620: a heading such as Precedent audit is not read as the Precedent section 
++PASS R-2581: the named feature's known-bug file follows the brief as the third prompt, and nothing follows when the feature has none 
++PASS seal: a brief's precedent section is Precedent, its no-precedent entry starts none: and its feature line starts Feature: 
++PASS verified lane passes preamble and validated brief as ordered file paths 
++PASS every pi-worker child receives NANA_ROLE=worker 
++PASS lane preamble forbids the named package-manager operations at a worktree root 
++PASS R-2510: the builder preamble forbids editing HANDOFF.md, the known-bugs folder and session archives 
++PASS R-3650: the builder preamble forbids reading, printing or using a stored credential exactly once 
++PASS R-2582: the builder preamble tells the builder to read its Precedent files first, follow their pattern and report each departure 
++PASS R-2662: the builder preamble tells the builder to import a needed function, never copy it, and stop on a private helper the brief does not move 
++PASS R-2583: the builder preamble frames the attached known bugs as context to report, not to fix 
++PASS lane preamble carries: wrong code first 
++PASS lane preamble carries: must-meet tests and no other new test, with the seal-test exception 
++PASS lane preamble carries: await every async case 
++PASS lane preamble carries: CRLF and whitespace cases 
++PASS lane preamble carries: IDs from the brief's range 
++PASS lane preamble carries: no suite test runs a seat script 
++PASS lane preamble carries: no unnamed test deleted 
++PASS lane preamble carries: touched tests before each commit 
++PASS lane preamble carries: seat checks before DONE 
++PASS lane preamble carries: long output to a committed file 
++PASS lane preamble carries: no builder push 
++PASS lane preamble carries: branch tip and seat checks in the report 
++PASS R-3436: the preamble runs the full suite unless AGENTS says CI covers it, and contains none of the replaced lines 
++PASS lane passes only the sealed roster and fixed brief instruction 
++PASS lane mode refuses all caller pi arguments before lock or spawn 
++PASS lane refuses caller tools without edit and write 
++PASS lane refuses tool-control forms -t, --tools, --exclude-tools, --no-tools 
++PASS lane refuses resource-disabling forms -nc, --no-context-files, -ne, --no-extensions, -na, --no-approve 
++PASS lane refuses retries before launch 
++PASS lane passes the machine roster builder to pi, each flag once 
++PASS lane omits --thinking when the machine roster builder thinking is null 
++PASS lane refuses a refused roster before starting pi, naming the file 
++PASS lane ignores a roster in project .pi/nana-pack.json 
++PASS lane prints the resolved builder and roster source on stderr before starting pi 
++PASS lane size larger starts pi with the larger-lane builder's provider, model and thinking, each flag once 
++PASS lane size larger with no larger-lane builder starts pi with the builder 
++PASS lane size small starts pi with the builder even when largerBuilder is set 
++PASS lane size with a missing or unknown value refuses before pi spawn 
++PASS lane size larger prints the larger-lane builder line before starting pi 
++PASS with a larger-lane builder set, a launch with no lane size, the --lane-size=larger form included, is refused before lock or spawn, naming largerBuilder and both sizes 
++(node:23108) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of <lane-worktree>/templates/typescript/template/tests/requirements-trace.ts is not specified and it doesn't parse as CommonJS.
++Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
++To eliminate this warning, add "type": "module" to <lane-worktree>\package.json.
++(Use `node --trace-warnings ...` to show where the warning was created)
++PASS synchronized concurrent lane launchers spawn exactly one pi 
++SKIP production lane revalidation refuses changed branch before pi spawn — Node's Windows PATH search tries only .com/.exe, so the extensionless gi

@@ -1,0 +1,622 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index a1a0c547..ea727a85 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -340,7 +340,7 @@ Outcome: A developer can accept a bounded change with understandable review evid
+ ## FEAT-006 · Launch builders with execution limits
+ Purpose: Launch workers in identified worktrees with the current argument, lock, time and selected tool-write limits; semantic change scope is a separate proposed feature.
+ Status: active
+-Also applies: R-137, R-623, R-700, R-702, R-728, R-831, R-846
++Also applies: R-137, R-623, R-700, R-702, R-728, R-831, R-846, R-1890, R-1891, R-1892, R-1893
+ 
+ | ID | Requirement | Status | Evidence |
+ |---|---|---|---|
+@@ -464,6 +464,10 @@ Purpose: Keep reviewer roles separate, suppress unrelated context mutation, appl
+ | R-1393 | IF pi is killed by a signal the watchdog did not send, THEN pi-review shall count that attempt as failed, run the next attempt, and after the last failed attempt exit 1 with its review checkout removed and its reservation released. | implemented | `packages/nana-pack/tests/watchdog-exit.test.mjs::R-1393: pi-review retries a pi killed by a signal, then removes its checkout and releases its reservation` |
+ | R-1394 | WHILE pi's CPU time stays flat, the watchdog shall kill it as stalled only after --stall-secs seconds have passed. | implemented | `packages/nana-pack/tests/watchdog-exit.test.mjs::R-1394: a flat-CPU pi is stalled only after --stall-secs` |
+ | R-1395 | IF pi is killed by a signal the watchdog did not send during a pi-worker --lane run, THEN pi-worker shall exit 1 with its lane lock removed, so the next --lane run in that worktree starts pi. | implemented | `packages/nana-pack/tests/watchdog-exit.test.mjs::R-1395: a pi-worker lane whose pi is killed by a signal exits 1 and frees its lane lock for the next run` |
++| R-1890 | WHERE the platform is win32, WHEN Windows PowerShell writes numbers with a decimal comma, the watchdog shall let a busy pi run until pi exits, without stopping it as stalled. | untested | Windows-only; awaits the lane's Windows CI |
++| R-1891 | WHEN the watchdog's CPU sample parser reads a CPU read's output, it shall return seconds for a whole count of 100-nanosecond ticks on win32 or a ps time of the form [dd-][hh:]mm:ss[.fraction] elsewhere, ignoring surrounding whitespace, and no number for any other text. | implemented | `packages/nana-pack/tests/watchdog-cpu.test.mjs::R-1891: the CPU sample parser reads whole Windows ticks and ps times, and no number from comma, point or empty text`, `packages/nana-pack/tests/watchdog-cpu.test.mjs::R-1891 seal: WIN_CPU_TICKS_PER_SECOND is 10,000,000` |
++| R-1892 | IF a CPU read of a running pi fails or prints text the CPU sample parser returns no number for, THEN the watchdog shall print `cpu=unreadable` in that poll's line and count that poll as flat against the last CPU time it read. | implemented | `packages/nana-pack/tests/watchdog-cpu.test.mjs::R-1892: unreadable CPU samples print unreadable and count as flat against the last readable time` |
++| R-1893 | IF pi exits while the watchdog reads its CPU time, THEN the watchdog shall end that attempt by pi's own exit status, printing no STALL line. | implemented | `packages/nana-pack/tests/watchdog-cpu.test.mjs::R-1893: a pi that exits during a CPU read ends by its own exit status, whether the read fails or repeats the last time` |
+ | R-702 | The watchdog shall carry no review-shape predicate. | untested | downgraded 2026-10-04 (EARS form batch A3, astra r2 gap audit §2): no record pins "review-shape predicate — renaming an always-true predicate to `reviewShaped` changes its name, not its semantics." No new mutation was recorded this round (bc-method-ruling.md §4: gaps are listed, not gated — downgrade now, worklist for 6b). |
+ | R-831 | The watchdog shall import no ledger or review module. | untested | split from R-702, downgraded 2026-10-04 (EARS form batch A3, astra r2 gap audit §2): no record pins "ledger — the actual record imports `review-shape.mjs`; no ledger-module import record is attached." No new mutation was recorded this round (bc-method-ruling.md §4: gaps are listed, not gated — downgrade now, worklist for 6b). |
+ | R-727 | pi-review shall have no worker mode. | untested | downgraded 2026-10-04 (EARS form batch A3, astra r2 gap audit §2): no record pins "no worker mode — changing refusal's exit code does not introduce a worker mode." No new mutation was recorded this round (bc-method-ruling.md §4: gaps are listed, not gated — downgrade now, worklist for 6b). |
+diff --git a/docs/code-map.md b/docs/code-map.md
+index 16cabef0..ac15a71e 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -5,7 +5,7 @@ contract header at the top of each module; `npm run map:check` fails when this f
+ and the code disagree (G-009, G-010). `npm run map:impact <file...>` prints a
+ change's transitive callers and callees (G-011).
+ 
+-Covers `scripts`, `apps/desk`, `apps/bench`, `packages/nana-pack/lib`, `packages/nana-pack/bin`, `packages/nana-pack/extensions`, `packages/nana-knowledge/lib`, `packages/nana-knowledge/bin`, `packages/nana-knowledge/extensions`, `packages/nana-stage/lib`, `packages/nana-stage/extensions`, `packages/nana-setup/lib`, `packages/nana-setup/bin`, `packages/nana-setup/claude/hooks`, `packages/nana-pack/tests`, `packages/nana-knowledge/tests`, `packages/nana-stage/tests`, `packages/nana-setup/tests`, `apps/desk/test`, `apps/bench/test` — 326 modules, as declared in
++Covers `scripts`, `apps/desk`, `apps/bench`, `packages/nana-pack/lib`, `packages/nana-pack/bin`, `packages/nana-pack/extensions`, `packages/nana-knowledge/lib`, `packages/nana-knowledge/bin`, `packages/nana-knowledge/extensions`, `packages/nana-stage/lib`, `packages/nana-stage/extensions`, `packages/nana-setup/lib`, `packages/nana-setup/bin`, `packages/nana-setup/claude/hooks`, `packages/nana-pack/tests`, `packages/nana-knowledge/tests`, `packages/nana-stage/tests`, `packages/nana-setup/tests`, `apps/desk/test`, `apps/bench/test` — 327 modules, as declared in
+ `code-map.config.json`.
+ 
+ **Layer direction** (G-007): a module may import from its own layer or the one
+@@ -1027,8 +1027,8 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ ### `packages/nana-pack/bin/pi-watchdog.mjs`
+ 
+ - **purpose** — Start pi (on win32 through its npm Node entry) under a CPU-liveness watchdog that kills and retries attempts whose CPU time stays flat and cleans up child trees on termination signals.
+-- **inputs** — the launcher's argv before `--` (--out, --stall-secs, --retries, --poll) and the pi args after it, the child's CPU seconds from `ps` or PowerShell, the caller's accept(text) predicate, and, on win32, PATH, PATHEXT and pi's npm package's `package.json`
+-- **outputs** — {ok, text, attempt} with captured output, signal-aborted status, per-poll `cpu=…s flat=n/m`, STALL and attempt lines on stderr, the RETRIES_NOTICE string, a parse {error}, and piLaunch's own `{command, args}` or `{refused}`
++- **inputs** — the launcher's argv before `--` (--out, --stall-secs, --retries, --poll) and the pi args after it, the child's CPU time from `ps` or the PowerShell TotalProcessorTime tick read, the caller's accept(text) predicate, and, on win32, PATH, PATHEXT and pi's npm package's `package.json`
++- **outputs** — {ok, text, attempt} with captured output, signal-aborted status, parseCpuSample seconds/null, per-poll `cpu=…s` or `cpu=unreadable` flat=n/m, STALL and attempt lines on stderr, the RETRIES_NOTICE string, a parse {error}, and piLaunch's own `{command, args}` or `{refused}`
+ - **effects** — process (spawns pi detached per attempt with NANA_HANDOFF=off — by name, its located `.exe`/`.com`, or node with its entry on win32 — kills its process tree on a stall or signal, shells out to ps via execSync), disk (a mkdtemp dir per attempt holding the child's stdout and stderr; on win32 a PATH lookup, a `package.json` read and the entry's stat)
+ - **errors** — never throws — a bad invocation returns {error:'usage'} or a named message for a non-positive --stall-secs/--poll or a non-whole --retries, a spawn failure or stall returns ok:false with the partial text, and a win32 launch refusal is returned as `{refused}` and treated as a failed attempt
+ - **callers** — `packages/nana-pack/bin/pi-review.mjs`, `packages/nana-pack/bin/pi-worker.mjs`, `packages/nana-pack/bin/review-ledger.mjs`
+@@ -1086,9 +1086,9 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ 
+ ### `packages/nana-pack/bin/worker-config.mjs`
+ 
+-- **purpose** — Define the sealed launcher values: the lane ceiling, the default builder and roster, and pi's npm package identity.
++- **purpose** — Define the sealed launcher values: the lane ceiling, Windows CPU tick scale, default builder and roster, and pi's npm package identity.
+ - **inputs** — none
+-- **outputs** — LANE_MAX_SECS, LANE_DEFAULTS, ROSTER_DEFAULTS, ROSTER_SLOTS, NULLABLE_SLOTS, OPTIONAL_SLOTS, CLAUDE_CODE_SLOTS, CLAUDE_CODE_RUNTIME, CLAUDE_CODE_SUBAGENT_MODELS, SLOT_PRINT_ORDER, LANE_SIZE_SLOTS, LARGER_BUILDER_LABEL, THINKING_LEVELS, PI_PACKAGE, PI_BIN_NAME, REVIEWER_CHILD_ENV, NPM_DIRS, PI_MODEL_SHELL_ENV, SLOT_NULL_TOKENS, DEFAULT_THINKING_TOKEN
++- **outputs** — LANE_MAX_SECS, WIN_CPU_TICKS_PER_SECOND, LANE_DEFAULTS, ROSTER_DEFAULTS, ROSTER_SLOTS, NULLABLE_SLOTS, OPTIONAL_SLOTS, CLAUDE_CODE_SLOTS, CLAUDE_CODE_RUNTIME, CLAUDE_CODE_SUBAGENT_MODELS, SLOT_PRINT_ORDER, LANE_SIZE_SLOTS, LARGER_BUILDER_LABEL, THINKING_LEVELS, PI_PACKAGE, PI_BIN_NAME, REVIEWER_CHILD_ENV, NPM_DIRS, PI_MODEL_SHELL_ENV, SLOT_NULL_TOKENS, DEFAULT_THINKING_TOKEN
+ - **effects** — none
+ - **errors** — none
+ - **callers** — `packages/nana-pack/bin/nana-roster.mjs`, `packages/nana-pack/bin/pi-review.mjs`, `packages/nana-pack/bin/pi-watchdog.mjs`, `packages/nana-pack/bin/pi-worker.mjs`, `packages/nana-pack/bin/review-ledger.mjs`, `packages/nana-pack/lib/roster-notice.mjs`, `packages/nana-pack/lib/roster-set.mjs`, `packages/nana-pack/tests/fake-pi.mjs`, `packages/nana-pack/tests/nana-roster-set.test.mjs`, `packages/nana-pack/tests/nana-roster.test.mjs`, `packages/nana-pack/tests/roster-notice.test.mjs`, `packages/nana-pack/tests/rulings.test.mjs`, `packages/nana-pack/tests/worker-lane.test.mjs`
+@@ -1721,7 +1721,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **outputs** — the same directory, now holding pi.cmd, its npm package.json and the body as cli.js
+ - **effects** — disk (creates the directory if missing, writes three files under it)
+ - **errors** — none; a write failure throws through node:fs
+-- **callers** — `packages/nana-pack/tests/handoff-writer-role.test.mjs`, `packages/nana-pack/tests/immutable-review.test.mjs`, `packages/nana-pack/tests/land.test.mjs`, `packages/nana-pack/tests/path-spelling.test.mjs`, `packages/nana-pack/tests/review-ledger.test.mjs`, `packages/nana-pack/tests/review-standard.test.mjs`, `packages/nana-pack/tests/watchdog-exit.test.mjs`, `packages/nana-pack/tests/worker-lane.test.mjs`
++- **callers** — `packages/nana-pack/tests/handoff-writer-role.test.mjs`, `packages/nana-pack/tests/immutable-review.test.mjs`, `packages/nana-pack/tests/land.test.mjs`, `packages/nana-pack/tests/path-spelling.test.mjs`, `packages/nana-pack/tests/review-ledger.test.mjs`, `packages/nana-pack/tests/review-standard.test.mjs`, `packages/nana-pack/tests/watchdog-cpu.test.mjs`, `packages/nana-pack/tests/watchdog-exit.test.mjs`, `packages/nana-pack/tests/worker-lane.test.mjs`
+ - **callees** — `packages/nana-pack/bin/worker-config.mjs`
+ 
+ ### `packages/nana-pack/tests/frontier.test.mjs`
+@@ -2371,7 +2371,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **outputs** — The created temporary directory path.
+ - **effects** — disk (creates and removes temporary directories), process (registers exit cleanup)
+ - **errors** — Propagates directory creation errors and ignores cleanup errors.
+-- **callers** — `packages/nana-pack/tests/adoption-producer.test.mjs`, `packages/nana-pack/tests/adoption-reader.test.mjs`, `packages/nana-pack/tests/agent-dir-config.test.mjs`, `packages/nana-pack/tests/agent-dir-hostile.test.mjs`, `packages/nana-pack/tests/agent-dir-parity.test.mjs`, `packages/nana-pack/tests/agent-dir-var-spellings.test.mjs`, `packages/nana-pack/tests/blast-radius.test.mjs`, `packages/nana-pack/tests/bounded-read.test.mjs`, `packages/nana-pack/tests/code-map.test.mjs`, `packages/nana-pack/tests/config-display-text.test.mjs`, `packages/nana-pack/tests/config-gate-fallback.test.mjs`, `packages/nana-pack/tests/config-handlers-malformed.test.mjs`, `packages/nana-pack/tests/config-normalize.test.mjs`, `packages/nana-pack/tests/config-project-gate-fallback.test.mjs`, `packages/nana-pack/tests/config-trust.test.mjs`, `packages/nana-pack/tests/display-surfaces.test.mjs`, `packages/nana-pack/tests/frontier.test.mjs`, `packages/nana-pack/tests/gate-config-robustness.test.mjs`, `packages/nana-pack/tests/gate-corpus.test.mjs`, `packages/nana-pack/tests/gate-policy-paths.test.mjs`, `packages/nana-pack/tests/gate-rm-inside.test.mjs`, `packages/nana-pack/tests/gate-self-protection.test.mjs`, `packages/nana-pack/tests/gate-status.test.mjs`, `packages/nana-pack/tests/gate-survives-mutation.test.mjs`, `packages/nana-pack/tests/handoff-artifact.test.mjs`, `packages/nana-pack/tests/handoff-staleness.test.mjs`, `packages/nana-pack/tests/handoff-store.test.mjs`, `packages/nana-pack/tests/handoff-symlink.test.mjs`, `packages/nana-pack/tests/handoff-trust.test.mjs`, `packages/nana-pack/tests/handoff-writer-role.test.mjs`, `packages/nana-pack/tests/immutable-review.test.mjs`, `packages/nana-pack/tests/land.test.mjs`, `packages/nana-pack/tests/lane-write-guard.test.mjs`, `packages/nana-pack/tests/lifecycle-reload.test.mjs`, `packages/nana-pack/tests/line-endings.test.mjs`, `packages/nana-pack/tests/linked-launch.test.mjs`, `packages/nana-pack/tests/mutation-runner.test.mjs`, `packages/nana-pack/tests/nana-roster-set.test.mjs`, `packages/nana-pack/tests/nana-roster.test.mjs`, `packages/nana-pack/tests/notify-fallback.test.mjs`, `packages/nana-pack/tests/objective-golden.test.mjs`, `packages/nana-pack/tests/objective-injection.test.mjs`, `packages/nana-pack/tests/path-spelling.test.mjs`, `packages/nana-pack/tests/pi-install.test.mjs`, `packages/nana-pack/tests/pipe-guard.test.mjs`, `packages/nana-pack/tests/post-edit-file-queue.test.mjs`, `packages/nana-pack/tests/post-edit-hardening.test.mjs`, `packages/nana-pack/tests/post-edit-status.test.mjs`, `packages/nana-pack/tests/post-edit-utf8.test.mjs`, `packages/nana-pack/tests/product-report.test.mjs`, `packages/nana-pack/tests/pwsh-oracle.mjs`, `packages/nana-pack/tests/readme-check.test.mjs`, `packages/nana-pack/tests/release-status.test.mjs`, `packages/nana-pack/tests/requirements-lift.test.mjs`, `packages/nana-pack/tests/requirements-moved.test.mjs`, `packages/nana-pack/tests/requirements-regroup.test.mjs`, `packages/nana-pack/tests/requirements-trace.test.mjs`, `packages/nana-pack/tests/requirements-tree.test.mjs`, `packages/nana-pack/tests/requirements-unclaimed.test.mjs`, `packages/nana-pack/tests/review-ledger.test.mjs`, `packages/nana-pack/tests/review-standard.test.mjs`, `packages/nana-pack/tests/review-timeline.test.mjs`, `packages/nana-pack/tests/roster-notice.test.mjs`, `packages/nana-pack/tests/rulings.test.mjs`, `packages/nana-pack/tests/runtime-map.test.mjs`, `packages/nana-pack/tests/skill-claims.test.mjs`, `packages/nana-pack/tests/template-acceptance.test.mjs`, `packages/nana-pack/tests/template-release.test.mjs`, `packages/nana-pack/tests/templates-render.test.mjs`, `packages/nana-pack/tests/templates-update.test.mjs`, `packages/nana-pack/tests/test-locked.test.mjs`, `packages/nana-pack/tests/test-runner-parallel.test.mjs`, `packages/nana-pack/tests/test-runner.test.mjs`, `packages/nana-pack/tests/ts-syntax-check.test.mjs`, `packages/nana-pack/tests/watchdog-exit.test.mjs`, `packages/nana-pack/tests/win32-launch.test.mjs`, `packages/nana-pack/tests/worker-lane.test.mjs`, `packages/nana-pack/tests/writing-check.test.mjs`, `packages/nana-pack/tests/writing-injection.test.mjs`, `packages/nana-pack/tests/writing-trial-extractor.test.mjs`
++- **callers** — `packages/nana-pack/tests/adoption-producer.test.mjs`, `packages/nana-pack/tests/adoption-reader.test.mjs`, `packages/nana-pack/tests/agent-dir-config.test.mjs`, `packages/nana-pack/tests/agent-dir-hostile.test.mjs`, `packages/nana-pack/tests/agent-dir-parity.test.mjs`, `packages/nana-pack/tests/agent-dir-var-spellings.test.mjs`, `packages/nana-pack/tests/blast-radius.test.mjs`, `packages/nana-pack/tests/bounded-read.test.mjs`, `packages/nana-pack/tests/code-map.test.mjs`, `packages/nana-pack/tests/config-display-text.test.mjs`, `packages/nana-pack/tests/config-gate-fallback.test.mjs`, `packages/nana-pack/tests/config-handlers-malformed.test.mjs`, `packages/nana-pack/tests/config-normalize.test.mjs`, `packages/nana-pack/tests/config-project-gate-fallback.test.mjs`, `packages/nana-pack/tests/config-trust.test.mjs`, `packages/nana-pack/tests/display-surfaces.test.mjs`, `packages/nana-pack/tests/frontier.test.mjs`, `packages/nana-pack/tests/gate-config-robustness.test.mjs`, `packages/nana-pack/tests/gate-corpus.test.mjs`, `packages/nana-pack/tests/gate-policy-paths.test.mjs`, `packages/nana-pack/tests/gate-rm-inside.test.mjs`, `packages/nana-pack/tests/gate-self-protection.test.mjs`, `packages/nana-pack/tests/gate-status.test.mjs`, `packages/nana-pack/tests/gate-survives-mutation.test.mjs`, `packages/nana-pack/tests/handoff-artifact.test.mjs`, `packages/nana-pack/tests/handoff-staleness.test.mjs`, `packages/nana-pack/tests/handoff-store.test.mjs`, `packages/nana-pack/tests/handoff-symlink.test.mjs`, `packages/nana-pack/tests/handoff-trust.test.mjs`, `packages/nana-pack/tests/handoff-writer-role.test.mjs`, `packages/nana-pack/tests/immutable-review.test.mjs`, `packages/nana-pack/tests/land.test.mjs`, `packages/nana-pack/tests/lane-write-guard.test.mjs`, `packages/nana-pack/tests/lifecycle-reload.test.mjs`, `packages/nana-pack/tests/line-endings.test.mjs`, `packages/nana-pack/tests/linked-launch.test.mjs`, `packages/nana-pack/tests/mutation-runner.test.mjs`, `packages/nana-pack/tests/nana-roster-set.test.mjs`, `packages/nana-pack/tests/nana-roster.test.mjs`, `packages/nana-pack/tests/notify-fallback.test.mjs`, `packages/nana-pack/tests/objective-golden.test.mjs`, `packages/nana-pack/tests/objective-injection.test.mjs`, `packages/nana-pack/tests/path-spelling.test.mjs`, `packages/nana-pack/tests/pi-install.test.mjs`, `packages/nana-pack/tests/pipe-guard.test.mjs`, `packages/nana-pack/tests/post-edit-file-queue.test.mjs`, `packages/nana-pack/tests/post-edit-hardening.test.mjs`, `packages/nana-pack/tests/post-edit-status.test.mjs`, `packages/nana-pack/tests/post-edit-utf8.test.mjs`, `packages/nana-pack/tests/product-report.test.mjs`, `packages/nana-pack/tests/pwsh-oracle.mjs`, `packages/nana-pack/tests/readme-check.test.mjs`, `packages/nana-pack/tests/release-status.test.mjs`, `packages/nana-pack/tests/requirements-lift.test.mjs`, `packages/nana-pack/tests/requirements-moved.test.mjs`, `packages/nana-pack/tests/requirements-regroup.test.mjs`, `packages/nana-pack/tests/requirements-trace.test.mjs`, `packages/nana-pack/tests/requirements-tree.test.mjs`, `packages/nana-pack/tests/requirements-unclaimed.test.mjs`, `packages/nana-pack/tests/review-ledger.test.mjs`, `packages/nana-pack/tests/review-standard.test.mjs`, `packages/nana-pack/tests/review-timeline.test.mjs`, `packages/nana-pack/tests/roster-notice.test.mjs`, `packages/nana-pack/tests/rulings.test.mjs`, `packages/nana-pack/tests/runtime-map.test.mjs`, `packages/nana-pack/tests/skill-claims.test.mjs`, `packages/nana-pack/tests/template-acceptance.test.mjs`, `packages/nana-pack/tests/template-release.test.mjs`, `packages/nana-pack/tests/templates-render.test.mjs`, `packages/nana-pack/tests/templates-update.test.mjs`, `packages/nana-pack/tests/test-locked.test.mjs`, `packages/nana-pack/tests/test-runner-parallel.test.mjs`, `packages/nana-pack/tests/test-runner.test.mjs`, `packages/nana-pack/tests/ts-syntax-check.test.mjs`, `packages/nana-pack/tests/watchdog-cpu.test.mjs`, `packages/nana-pack/tests/watchdog-exit.test.mjs`, `packages/nana-pack/tests/win32-launch.test.mjs`, `packages/nana-pack/tests/worker-lane.test.mjs`, `packages/nana-pack/tests/writing-check.test.mjs`, `packages/nana-pack/tests/writing-injection.test.mjs`, `packages/nana-pack/tests/writing-trial-extractor.test.mjs`
+ - **callees** — —
+ 
+ ### `packages/nana-pack/tests/ts-syntax-check.test.mjs`
+@@ -2384,6 +2384,16 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **callers** — —
+ - **callees** — `packages/nana-pack/tests/tmp-dir.mjs`
+ 
++### `packages/nana-pack/tests/watchdog-cpu.test.mjs`
++
++- **purpose** — Pin culture-independent watchdog CPU reads, strict sample parsing, unreadable-sample stalls, and exit-during-read handling.
++- **inputs** — pi-worker.mjs, pi-watchdog.mjs, worker-config.mjs, fake pi and CPU-reader executables, and temporary marker files.
++- **outputs** — PASS/FAIL/SKIP lines for R-1890 through R-1893 and a nonzero status when a check fails.
++- **effects** — disk (temporary fixtures and output files), process (pi-worker, fake pi, ps or PowerShell readers).
++- **errors** — failed assertions or fixture time limits print FAIL and make the test exit nonzero.
++- **callers** — —
++- **callees** — `packages/nana-pack/tests/fake-pi.mjs`, `packages/nana-pack/tests/tmp-dir.mjs`
++
+ ### `packages/nana-pack/tests/watchdog-exit.test.mjs`
+ 
+ - **purpose** — Pins that the watchdog ends an attempt the moment pi exits, by any code or by a signal the watchdog did not send, rather than at the next poll tick or on a close listener that may have already fired.
+diff --git a/docs/requirements-tree.md b/docs/requirements-tree.md
+index 273ddaa8..4a8a6735 100644
+--- a/docs/requirements-tree.md
++++ b/docs/requirements-tree.md
+@@ -47,17 +47,17 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+     Parent: CAP-01 · Rows: 16 · IDs: R-376, R-690, R-742–R-755
+ - **CAP-02 · Deliver controlled changes**
+   Purpose: Give builders, reviewers and the integration step separate responsibilities and concrete records.
+-  Parent: — · Rows: 177 · IDs: R-139, R-192, R-246, R-249, R-285, R-286, R-588, R-620–R-625, R-628, R-700–R-735, R-831–R-847, R-850–R-855, R-919, R-960–R-963, R-965–R-979, R-981, R-992, R-1002–R-1011, R-1105–R-1110, R-1120–R-1125, R-1140, R-1141, R-1190–R-1192, R-1212, R-1350–R-1356, R-1370–R-1378, R-1390–R-1395, R-1400–R-1407, R-1430–R-1433, R-1560–R-1565, R-1620–R-1623, R-1634, R-1636, R-1680–R-1683, R-1720–R-1723
++  Parent: — · Rows: 181 · IDs: R-139, R-192, R-246, R-249, R-285, R-286, R-588, R-620–R-625, R-628, R-700–R-735, R-831–R-847, R-850–R-855, R-919, R-960–R-963, R-965–R-979, R-981, R-992, R-1002–R-1011, R-1105–R-1110, R-1120–R-1125, R-1140, R-1141, R-1190–R-1192, R-1212, R-1350–R-1356, R-1370–R-1378, R-1390–R-1395, R-1400–R-1407, R-1430–R-1433, R-1560–R-1565, R-1620–R-1623, R-1634, R-1636, R-1680–R-1683, R-1720–R-1723, R-1890–R-1893
+   - **FEAT-006 · Launch builders with execution limits**
+     Purpose: Launch workers in identified worktrees with the current argument, lock, time and selected tool-write limits; semantic change scope is a separate proposed feature.
+     Status: active
+-    Also applies: R-137, R-623, R-700, R-702, R-728, R-831, R-846
++    Also applies: R-137, R-623, R-700, R-702, R-728, R-831, R-846, R-1890, R-1891, R-1892, R-1893
+     Parent: CAP-02 · Rows: 41 · IDs: R-285, R-286, R-628, R-732–R-735, R-847, R-960–R-963, R-965, R-966, R-1110, R-1120–R-1125, R-1140, R-1141, R-1190–R-1192, R-1212, R-1400–R-1407, R-1430–R-1433, R-1634, R-1636
+   - **FEAT-007 · Review a specific revision independently**
+     Purpose: Review an identified snapshot with controlled rounds, role isolation, liveness and attributable verdicts.
+     Status: active
+     Also applies: R-137, R-732, R-1125
+-    Parent: CAP-02 · Rows: 118 · IDs: R-139, R-192, R-246, R-249, R-620–R-625, R-700–R-731, R-831–R-846, R-850–R-855, R-919, R-967–R-974, R-992, R-1008, R-1010, R-1105–R-1108, R-1350–R-1354, R-1370–R-1378, R-1390–R-1395, R-1560–R-1565, R-1620–R-1623, R-1680–R-1683, R-1720–R-1723
++    Parent: CAP-02 · Rows: 122 · IDs: R-139, R-192, R-246, R-249, R-620–R-625, R-700–R-731, R-831–R-846, R-850–R-855, R-919, R-967–R-974, R-992, R-1008, R-1010, R-1105–R-1108, R-1350–R-1354, R-1370–R-1378, R-1390–R-1395, R-1560–R-1565, R-1620–R-1623, R-1680–R-1683, R-1720–R-1723, R-1890–R-1893
+     - **SUB-006 · Identify and freeze the review target**
+       Purpose: Name the review item, derive its content revision and materialize the intended snapshot with explicit scope limits.
+       Parent: FEAT-007 · Rows: 27 · IDs: R-621, R-624, R-703–R-706, R-708–R-710, R-712, R-713, R-832, R-833, R-835, R-836, R-967, R-968, R-1352, R-1370–R-1378
+@@ -66,7 +66,7 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+       Parent: FEAT-007 · Rows: 18 · IDs: R-192, R-707, R-711, R-714–R-716, R-719, R-720, R-726, R-729, R-834, R-837, R-840–R-842, R-850, R-971, R-972
+     - **SUB-008 · Run and stop an isolated reviewer**
+       Purpose: Keep reviewer roles separate, suppress unrelated context mutation, apply watchdog and retry rules, and stop child processes cleanly.
+-      Parent: FEAT-007 · Rows: 34 · IDs: R-139, R-246, R-623, R-700, R-702, R-727, R-728, R-831, R-846, R-851, R-854, R-919, R-973, R-974, R-1105–R-1108, R-1353, R-1354, R-1390–R-1395, R-1680–R-1683, R-1720–R-1723
++      Parent: FEAT-007 · Rows: 38 · IDs: R-139, R-246, R-623, R-700, R-702, R-727, R-728, R-831, R-846, R-851, R-854, R-919, R-973, R-974, R-1105–R-1108, R-1353, R-1354, R-1390–R-1395, R-1680–R-1683, R-1720–R-1723, R-1890–R-1893
+     - **SUB-009 · Accept and record a valid result**
+       Purpose: Require the expected completion evidence and a valid reservation while invalidating results for changed review state.
+       Parent: FEAT-007 · Rows: 12 · IDs: R-249, R-701, R-717, R-718, R-838, R-839, R-969, R-1010, R-1620–R-1623
+@@ -381,6 +381,10 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+ | R-1001 | FEAT-028 | FEAT-014 | 1 |
+ | R-1008 | FEAT-007 | FEAT-008 | 1 |
+ | R-1125 | FEAT-006 | FEAT-007 | 1 |
++| R-1890 | FEAT-007 | FEAT-006 | 1 |
++| R-1891 | FEAT-007 | FEAT-006 | 1 |
++| R-1892 | FEAT-007 | FEAT-006 | 1 |
++| R-1893 | FEAT-007 | FEAT-006 | 1 |
+ | G-004 | FEAT-033 | FEAT-029 | 1 |
+ | G-007 | FEAT-033 | FEAT-029 | 1 |
+ | G-008 | FEAT-033 | FEAT-029 | 1 |
+diff --git a/docs/reviews/win-watchdog-cpu-read-2026-10-19/build-1-suite.log b/docs/reviews/win-watchdog-cpu-read-2026-10-19/build-1-suite.log
+new file mode 100644
+index 00000000..48b41c96
+--- /dev/null
++++ b/docs/reviews/win-watchdog-cpu-read-2026-10-19/build-1-suite.log
+@@ -0,0 +1,179 @@
++
++> nana-pi@0.5.0 test:locked
++> node scripts/test-locked.mjs
++
++
++> nana-pi@0.5.0 test
++> node scripts/test.mjs --jobs=4
++
++PASS  packages/nana-knowledge/tests/ledger-parse.test.mjs             21 pass, 1 skip  0.1s
++PASS  packages/nana-knowledge/tests/render.test.mjs                   69 pass  0.1s
++PASS  packages/nana-knowledge/tests/incremental-build.test.mjs        27 pass  0.1s
++PASS  packages/nana-knowledge/tests/tokenize.test.mjs                 18 pass  0.1s
++PASS  packages/nana-knowledge/tests/discovery.test.mjs                37 pass  0.3s
++PASS  packages/nana-pack/tests/agent-dir-config.test.mjs              98 pass  0.3s
++PASS  packages/nana-pack/tests/adoption-producer.test.mjs             62 pass  0.3s
++PASS  packages/nana-pack/tests/agent-dir-var-spellings.test.mjs       60 pass  0.2s
++PASS  packages/nana-pack/tests/adoption-reader.test.mjs               44 pass  1.2s
++PASS  packages/nana-pack/tests/ci-workflow.test.mjs                   13 pass  0.0s
++PASS  packages/nana-pack/tests/blast-radius.test.mjs                  8 pass  0.9s
++PASS  packages/nana-pack/tests/config-display-text.test.mjs           38 pass  0.1s
++PASS  packages/nana-pack/tests/code-map.test.mjs                      48 pass  0.7s
++PASS  packages/nana-pack/tests/config-gate-fallback.test.mjs          38 pass  0.7s
++PASS  packages/nana-pack/tests/config-handlers-malformed.test.mjs     98 pass  0.4s
++PASS  packages/nana-pack/tests/config-normalize.test.mjs              23 pass  0.9s
++PASS  packages/nana-pack/tests/agent-dir-parity.test.mjs              56 pass  3.2s
++PASS  packages/nana-pack/tests/config-trust.test.mjs                  27 pass  0.7s
++PASS  packages/nana-pack/tests/display-surfaces.test.mjs              181 pass  0.3s
++PASS  packages/nana-pack/tests/gate-config-robustness.test.mjs        4 pass  0.1s
++PASS  packages/nana-pack/tests/frontier.test.mjs                      45 pass  1.3s
++PASS  packages/nana-pack/tests/gate-policy-paths.test.mjs             93 pass  0.9s
++PASS  packages/nana-pack/tests/gate-rm-inside.test.mjs                7 pass  1.7s
++PASS  packages/nana-pack/tests/gate-self-protection.test.mjs          101 pass  0.2s
++PASS  packages/nana-pack/tests/gate-status.test.mjs                   23 pass  0.2s
++PASS  packages/nana-pack/tests/gate-survives-mutation.test.mjs        38 pass  0.4s
++PASS  packages/nana-pack/tests/handoff-artifact.test.mjs              7 pass  0.1s
++PASS  packages/nana-pack/tests/handoff-asks.test.mjs                  5 pass  0.0s
++PASS  packages/nana-pack/tests/handoff-staleness.test.mjs             78 pass  0.3s
++PASS  packages/nana-pack/tests/handoff-store.test.mjs                 52 pass  0.3s
++PASS  packages/nana-pack/tests/handoff-symlink.test.mjs               14 pass  0.1s
++PASS  packages/nana-pack/tests/handoff-trust.test.mjs                 51 pass  0.1s
++PASS  packages/nana-pack/tests/agent-dir-hostile.test.mjs             28 pass  9.6s
++PASS  packages/nana-pack/tests/handoff-writer-role.test.mjs           7 pass  1.5s
++PASS  packages/nana-pack/tests/config-project-gate-fallback.test.mjs  27 pass  8.6s
++PASS  packages/nana-pack/tests/lane-write-guard.test.mjs              13 pass, 1 skip  0.1s
++PASS  packages/nana-pack/tests/lifecycle-reload.test.mjs              12 pass  0.1s
++PASS  packages/nana-pack/tests/gate-corpus.test.mjs                   227 pass  8.4s
++PASS  packages/nana-pack/tests/line-endings.test.mjs                  1 pass  2.0s
++PASS  packages/nana-pack/tests/linked-launch.test.mjs                 5 pass  1.0s
++PASS  packages/nana-pack/tests/nana-roster-set.test.mjs               8 pass  1.5s
++PASS  packages/nana-pack/tests/nana-roster.test.mjs                   18 pass  0.4s
++PASS  packages/nana-pack/tests/notify-fallback.test.mjs               28 pass  9.3s
++PASS  packages/nana-pack/tests/immutable-review.test.mjs              18 pass  15.6s
++PASS  packages/nana-pack/tests/objective-injection.test.mjs           69 pass  0.1s
++PASS  packages/nana-pack/tests/objective-golden.test.mjs              1236 pass  27.4s
++PASS  packages/nana-pack/tests/pi-install.test.mjs                    7 pass  0.3s
++PASS  packages/nana-pack/tests/pipe-guard-pwsh-oracle.test.mjs        38 pass, 2 skip  0.0s
++PASS  packages/nana-pack/tests/pipe-guard.test.mjs                    84 pass  0.2s
++PASS  packages/nana-pack/tests/post-edit-file-queue.test.mjs          5 pass  2.4s
++PASS  packages/nana-pack/tests/land.test.mjs                          52 pass  45.0s
++PASS  packages/nana-pack/tests/post-edit-status.test.mjs              32 pass, 1 skip  1.8s
++PASS  packages/nana-pack/tests/post-edit-utf8.test.mjs                4 pass  0.3s
++PASS  packages/nana-pack/tests/path-spelling.test.mjs                 11 pass  34.5s
++PASS  packages/nana-pack/tests/readme-check.test.mjs                  11 pass  0.3s
++PASS  packages/nana-pack/tests/mutation-runner.test.mjs               38 pass  48.4s
++PASS  packages/nana-pack/tests/requirement-rows.test.mjs              5 pass  0.5s
++PASS  packages/nana-pack/tests/release-status.test.mjs                7 pass  2.8s
++PASS  packages/nana-pack/tests/requirements-moved.test.mjs            4 pass  0.4s
++PASS  packages/nana-pack/tests/post-edit-hardening.test.mjs           22 pass, 1 skip  12.1s
++PASS  packages/nana-pack/tests/requirements-trace.test.mjs            61 pass  6.1s
++PASS  packages/nana-pack/tests/requirements-tree.test.mjs             93 pass  0.8s
++PASS  packages/nana-pack/tests/requirements-unclaimed.test.mjs        6 pass  3.1s
++PASS  packages/nana-pack/tests/product-report.test.mjs                71 pass  25.4s
++PASS  packages/nana-pack/tests/review-round.test.mjs                  33 pass  0.0s
++PASS  packages/nana-pack/tests/review-standard.test.mjs               7 pass  1.7s
++PASS  packages/nana-pack/tests/requirements-regroup.test.mjs          63 pass  31.1s
++PASS  packages/nana-pack/tests/roster-notice.test.mjs                 16 pass  0.4s
++PASS  packages/nana-pack/tests/rulings.test.mjs                       10 pass  0.2s
++PASS  packages/nana-pack/tests/review-timeline.test.mjs               11 pass  10.6s
++PASS  packages/nana-pack/tests/skill-claims.test.mjs                  30 pass  0.1s
++PASS  packages/nana-pack/tests/runtime-map.test.mjs                   8 pass  5.8s
++PASS  packages/nana-pack/tests/template-release.test.mjs              5 pass  5.8s
++PASS  packages/nana-pack/tests/template-acceptance.test.mjs           12 pass  14.0s
++PASS  packages/nana-pack/tests/requirements-lift.test.mjs             65 pass  50.9s
++PASS  packages/nana-pack/tests/test-runner-parallel.test.mjs          8 pass  28.3s
++PASS  packages/nana-pack/tests/test-runner.test.mjs                   44 pass  17.8s
++PASS  packages/nana-pack/tests/ts-syntax-check.test.mjs               6 pass  1.7s
++PASS  packages/nana-pack/tests/watchdog-cpu.test.mjs                  4 pass, 1 skip  15.9s
++PASS  packages/nana-pack/tests/templates-render.test.mjs              168 pass  74.2s
++PASS  packages/nana-pack/tests/win-command.test.mjs                   47 pass, 1 skip  0.0s
++PASS  packages/nana-pack/tests/win32-launch.test.mjs                  5 pass, 8 skip  0.1s
++PASS  packages/nana-pack/tests/worker-lane.test.mjs                   52 pass  11.0s
++PASS  packages/nana-pack/tests/writing-check.test.mjs                 46 pass  0.5s
++PASS  packages/nana-pack/tests/writing-injection.test.mjs             27 pass  0.3s
++PASS  packages/nana-pack/tests/writing-trial-extractor.test.mjs       12 pass  0.1s
++PASS  packages/nana-pack/tests/watchdog-exit.test.mjs                 6 pass  16.5s
++PASS  packages/nana-setup/tests/agent-dir-consumers.test.mjs          13 pass  0.8s
++PASS  packages/nana-setup/tests/desk-service.test.mjs                 46 pass  8.7s
++PASS  packages/nana-setup/tests/doctor-knowledge.test.mjs             3 pass  0.5s
++PASS  packages/nana-setup/tests/doctor-detail.test.mjs                68 pass  10.0s
++PASS  packages/nana-setup/tests/doctor-memory-links.test.mjs          12 pass  1.7s
++PASS  packages/nana-setup/tests/doctor-quiet.test.mjs                 4 pass  0.8s
++PASS  packages/nana-setup/tests/doctor-package-source.test.mjs        10 pass  1.5s
++PASS  packages/nana-setup/tests/doctor-release.test.mjs               2 pass  1.1s
++PASS  packages/nana-setup/tests/doctor-trust.test.mjs                 1 pass  0.4s
++PASS  packages/nana-setup/tests/entry-guidance.test.mjs               17 pass  0.3s
++PASS  packages/nana-setup/tests/fresh-machine.test.mjs                5 pass  0.0s
++PASS  packages/nana-setup/tests/fsops.test.mjs                        17 pass  0.0s
++PASS  packages/nana-setup/tests/hook-producers.test.mjs               10 pass  0.1s
++SKIP  packages/nana-setup/tests/hooks-win32-exec.test.mjs             runs only on the Windows leg (process.platform !== "win32")
++PASS  packages/nana-setup/tests/install-check.test.mjs                114 pass  0.7s
++PASS  packages/nana-setup/tests/doctor-runtime.test.mjs               21 pass  3.0s
++PASS  packages/nana-setup/tests/paths.test.mjs                        5 pass  0.0s
++PASS  packages/nana-setup/tests/pi-install-pin.test.mjs               8 pass  0.0s
++PASS  packages/nana-setup/tests/pi-registration.test.mjs              65 pass, 3 skip  3.3s
++PASS  packages/nana-setup/tests/project-dismiss.test.mjs              14 pass  0.5s
++PASS  packages/nana-setup/tests/project-key.test.mjs                  13 pass, 1 skip  0.0s
++PASS  packages/nana-setup/tests/project-working-region.test.mjs       28 pass  0.3s
++PASS  packages/nana-setup/tests/install.test.mjs                      106 pass  8.1s
++PASS  packages/nana-setup/tests/readme-rehearsal.test.mjs             6 pass  0.1s
++PASS  packages/nana-setup/tests/relative-agent-dir.test.mjs           30 pass  1.8s
++PASS  packages/nana-setup/tests/restore.test.mjs                      14 pass  1.7s
++PASS  packages/nana-setup/tests/retired-artifacts.test.mjs            48 pass  3.8s
++PASS  packages/nana-setup/tests/roster-notice-hook.test.mjs           4 pass  0.6s
++PASS  packages/nana-setup/tests/rulings-install.test.mjs              8 pass  2.1s
++PASS  packages/nana-setup/tests/seat-rule.test.mjs                    13 pass  0.0s
++PASS  packages/nana-setup/tests/settings-merge.test.mjs               219 pass  4.1s
++PASS  packages/nana-setup/tests/shared-link-state.test.mjs            7 pass  0.0s
++PASS  packages/nana-setup/tests/shared-memory-hook.test.mjs           43 pass  0.7s
++PASS  packages/nana-setup/tests/shared-memory-input.test.mjs          3 pass  0.1s
++PASS  packages/nana-setup/tests/skills-and-standards.test.mjs         83 pass  6.4s
++PASS  packages/nana-pack/tests/templates-update.test.mjs              34 pass  131.8s
++PASS  packages/nana-setup/tests/state-manifest.test.mjs               20 pass  1.1s
++PASS  packages/nana-setup/tests/project.test.mjs                      123 pass  31.7s
++PASS  packages/nana-setup/tests/stale-copies.test.mjs                 13 pass  7.8s
++PASS  packages/nana-pack/tests/review-ledger.test.mjs                 165 pass  167.7s
++PASS  packages/nana-setup/tests/trust.test.mjs                        13 pass  1.6s
++PASS  packages/nana-setup/tests/win-shims.test.mjs                    2 pass, 5 skip  0.3s
++PASS  packages/nana-setup/tests/writing-rule.test.mjs                 3 pass  0.0s
++PASS  packages/nana-stage/tests/blocks.test.mjs                       116 pass  0.1s
++PASS  packages/nana-setup/tests/uninstall.test.mjs                    31 pass  2.4s
++PASS  packages/nana-setup/tests/verifier-pipe.test.mjs                29 pass  3.0s
++PASS  apps/desk/test/changes-endpoint.test.mjs                        88 pass  3.4s
++PASS  packages/nana-setup/tests/win32-degrade.test.mjs                87 pass  6.9s
++PASS  apps/desk/test/app-listener.test.mjs                            76 pass  6.8s
++PASS  apps/desk/test/knowledge-home-isolation.test.mjs                1 pass  0.1s
++PASS  apps/desk/test/live-feel.test.mjs                               64 pass  0.0s
++PASS  apps/desk/test/origin-rule.test.mjs                             11 pass  0.6s
++PASS  apps/desk/test/host-rule.test.mjs                               30 pass  1.3s
++PASS  apps/desk/test/pi-087-entries.test.mjs                          11 pass  1.1s
++PASS  apps/desk/test/pi-rpc-contract.test.mjs                         10 pass  0.4s
++PASS  apps/desk/test/crash-paths.test.mjs                             42 pass  3.7s
++PASS  apps/desk/test/pi-resolution.test.mjs                           43 pass  1.3s
++PASS  apps/desk/test/pi-session-parity.test.mjs                       42 pass  1.0s
++PASS  apps/desk/test/buffer-caps.test.mjs                             30 pass  8.5s
++PASS  apps/desk/test/spawn-and-persist.test.mjs                       122 pass  2.7s
++PASS  apps/desk/test/usage-line.test.mjs                              6 pass  3.2s
++PASS  apps/bench/test/agentdir.test.mjs                               26 pass  0.0s
++PASS  apps/bench/test/aggregate.test.mjs                              62 pass  0.0s
++PASS  apps/bench/test/argv.test.mjs                                   32 pass, 1 skip  0.0s
++PASS  apps/bench/test/catch-ledger.test.mjs                           76 pass  1.0s
++PASS  apps/desk/test/teardown-invariants.test.mjs                     18 pass  6.7s
++PASS  apps/bench/test/evaluator-hardening.test.mjs                    68 pass  2.4s
++PASS  apps/bench/test/checkers.test.mjs                               92 pass  3.6s
++PASS  apps/bench/test/nested.test.mjs                                 59 pass  0.0s
++PASS  apps/bench/test/ops.test.mjs                                    48 pass  0.3s
++PASS  apps/bench/test/integration.test.mjs                            48 pass  2.1s
++PASS  apps/bench/test/plan.test.mjs                                   57 pass  0.1s
++SKIP  apps/bench/test/study-tasks.test.mjs                            needs apps/bench/.ext/pi-web-access (not present)
++PASS  apps/bench/test/timeout.test.mjs                                12 pass  1.6s
++PASS  apps/bench/test/usage.test.mjs                                  90 pass  0.0s
++PASS  apps/desk/test/stage-key-persistence.test.mjs                   82 pass  14.6s
++PASS  apps/bench/test/orchestration-paths.test.mjs                    91 pass  7.3s
++PASS  apps/desk/test/prompt-detach.test.mjs                           24 pass  19.8s
++PASS  packages/nana-knowledge/tests/extension.test.mjs                38 pass  3.5s
++PASS  packages/nana-knowledge/tests/hook.test.mjs                     98 pass  4.8s
++PASS  packages/nana-pack/tests/bounded-read.test.mjs                  4 pass  0.1s
++PASS  packages/nana-pack/tests/test-locked.test.mjs                   17 pass  4.7s
++
++169 files: 167 PASS, 0 FAIL, 2 SKIP, 0 WARN · checks: 7731 pass, 0 fail, 26 skip · 288.2s
+diff --git a/packages/nana-pack/README.md b/packages/nana-pack/README.md
+index ea5f3be0..b49f2e7b 100644
+--- a/packages/nana-pack/README.md
++++ b/packages/nana-pack/README.md
+@@ -87,7 +87,9 @@ An independent review is run by a `pi` (Codex) call, and that endpoint intermitt
+ `pi` has no request timeout, so it hangs with 0 CPU forever. `pi-review` runs the call under a
+ liveness watchdog: it polls the child's CPU time and, if that stays flat for `--stall-secs`, kills
+ the whole process group and retries with a fresh session (`--retries N` = re-attempts after the
+-first; default 2). The watchdog ends an attempt as soon as pi exits, rather than waiting for the
++first; default 2). On Windows the CPU read is a whole tick count, so a decimal-comma culture cannot zero it.
++An unreadable sample prints `cpu=unreadable` and counts as flat, so a dead reader stops each attempt after `--stall-secs`; a pi that exits during a read ends by its own exit status.
++The watchdog ends an attempt as soon as pi exits, rather than waiting for the
+ next poll tick, and treats a pi killed by a signal the watchdog did not send as a failed attempt
+ that is retried. SIGINT, SIGTERM and SIGHUP kill and reap the child tree and release a review reservation (exit 130, 143 and 129 respectively). A review is "produced" only when the child exits 0 *and* the output file is
+ non-empty *and* contains a case-sensitive line-start `VERDICT` word (the predicate lives
+diff --git a/packages/nana-pack/bin/pi-watchdog.mjs b/packages/nana-pack/bin/pi-watchdog.mjs
+index 92341545..b4297737 100644
+--- a/packages/nana-pack/bin/pi-watchdog.mjs
++++ b/packages/nana-pack/bin/pi-watchdog.mjs
+@@ -3,11 +3,11 @@
+  * @purpose Start pi (on win32 through its npm Node entry) under a CPU-liveness watchdog that kills
+  *  and retries attempts whose CPU time stays flat and cleans up child trees on termination signals.
+  * @inputs the launcher's argv before `--` (--out, --stall-secs, --retries, --poll) and the pi args after
+- *  it, the child's CPU seconds from `ps` or PowerShell, the caller's accept(text) predicate, and, on
+- *  win32, PATH, PATHEXT and pi's npm package's `package.json`
+- * @outputs {ok, text, attempt} with captured output, signal-aborted status, per-poll `cpu=…s flat=n/m`, STALL and
+- *  attempt lines on stderr, the RETRIES_NOTICE string, a parse {error}, and piLaunch's own
+- *  `{command, args}` or `{refused}`
++ *  it, the child's CPU time from `ps` or the PowerShell TotalProcessorTime tick read, the caller's
++ *  accept(text) predicate, and, on win32, PATH, PATHEXT and pi's npm package's `package.json`
++ * @outputs {ok, text, attempt} with captured output, signal-aborted status, parseCpuSample seconds/null,
++ *  per-poll `cpu=…s` or `cpu=unreadable` flat=n/m, STALL and attempt lines on stderr, the
++ *  RETRIES_NOTICE string, a parse {error}, and piLaunch's own `{command, args}` or `{refused}`
+  * @effects process (spawns pi detached per attempt with NANA_HANDOFF=off — by name, its located
+  *  `.exe`/`.com`, or node with its entry on win32 — kills its process tree on a stall or signal,
+  *  shells out to ps via execSync), disk (a mkdtemp dir per attempt holding the child's stdout and
+@@ -38,7 +38,7 @@ import { tmpdir } from 'node:os';
+ import { dirname, join } from 'node:path';
+ import * as path from 'node:path';
+ import { findPi } from '../lib/win-command.mjs';
+-import { PI_PACKAGE, PI_BIN_NAME, NPM_DIRS } from './worker-config.mjs';
++import { PI_PACKAGE, PI_BIN_NAME, NPM_DIRS, WIN_CPU_TICKS_PER_SECOND } from './worker-config.mjs';
+ 
+ /**
+  * Resolve how to launch pi on this platform (R-1125). Not win32: pi by name, argv unchanged —
+@@ -124,20 +124,36 @@ export function parseWatchdogArgv(argv, { defaultRetries = 2 } = {}) {
+ export const RETRIES_NOTICE = (tag, n) =>
+   `${tag}: note — --retries ${n} = ${n} re-attempt(s) after the first (${n + 1} attempt(s) total); before T2b it meant ${n} attempt(s) total\n`;
+ 
+-// CPU-time (seconds) of a pid via `ps -o time=` (mm:ss or hh:mm:ss). 0 if gone.
++/** Parse one CPU reader result as seconds. Windows emits a whole .NET TimeSpan tick count;
++ *  ps emits [dd-][hh:]mm:ss[.fraction]. Surrounding whitespace is ignored; all other text is
++ *  unreadable and returns null. */
++export function parseCpuSample(raw, platform = process.platform) {
++  if (typeof raw !== 'string') return null;
++  const text = raw.trim();
++  if (platform === 'win32') {
++    if (!/^\d+$/.test(text)) return null;
++    const ticks = Number(text);
++    return Number.isFinite(ticks) ? ticks / WIN_CPU_TICKS_PER_SECOND : null;
++  }
++  const match = /^(?:(\d+)-)?(?:(\d+):)?(\d+):([0-5]\d(?:\.\d+)?)$/.exec(text);
++  if (!match) return null;
++  const days = Number(match[1] ?? 0);
++  const hours = Number(match[2] ?? 0);
++  const minutes = Number(match[3]);
++  const seconds = Number(match[4]);
++  const total = days * 86400 + hours * 3600 + minutes * 60 + seconds;
++  return Number.isFinite(total) ? total : null;
++}
++
++// CPU-time (seconds) of a pid via a whole TimeSpan tick count on win32 or ps time elsewhere.
+ function cpuSeconds(pid) {
+   try {
+-    if (process.platform === 'win32') {
+-      const raw = execSync(`powershell -NoProfile -Command \"(Get-Process -Id ${pid}).CPU\"`, { encoding: 'utf8' }).trim();
+-      const seconds = Number(raw);
+-      return Number.isFinite(seconds) ? seconds : 0;
+-    }
+-    const raw = execSync(`ps -o time= -p ${pid}`, { encoding: 'utf8' }).trim();
+-    if (!raw) return 0;
+-    const parts = raw.split(':').map(Number);
+-    return parts.reduce((acc, n) => acc * 60 + n, 0);
++    const raw = process.platform === 'win32'
++      ? execSync(`powershell -NoProfile -Command \"(Get-Process -Id ${pid}).TotalProcessorTime.Ticks\"`, { encoding: 'utf8' })
++      : execSync(`ps -o time= -p ${pid}`, { encoding: 'utf8' });
++    return parseCpuSample(raw);
+   } catch {
+-    return 0;
++    return null;
+   }
+ }
+ 
+@@ -225,9 +241,16 @@ async function runOnce(tag, { piArgs, stallSecs, pollSecs, cwd, accept = nonEmpt
+       return { ok: false, text: readOut(), ceiling: true };
+     }
+     const cpu = cpuSeconds(child.pid);
+-    if (cpu === lastCpu) flatPolls++; else flatPolls = 0;
+-    lastCpu = cpu;
+-    process.stderr.write(`  [${tag} a${attempt}] cpu=${cpu}s flat=${flatPolls}/${maxFlat}\n`);
++    await new Promise((r) => setImmediate(r));
++    if (child.exitCode !== null || child.signalCode !== null) break;
++    if (cpu === null) {
++      flatPolls++;
++      process.stderr.write(`  [${tag} a${attempt}] cpu=unreadable flat=${flatPolls}/${maxFlat}\n`);
++    } else {
++      if (cpu === lastCpu) flatPolls++; else flatPolls = 0;
++      lastCpu = cpu;
++      process.stderr.write(`  [${tag} a${attempt}] cpu=${cpu}s flat=${flatPolls}/${maxFlat}\n`);
++    }
+     if (flatPolls >= maxFlat) {
+       process.stderr.write(`  [${tag} a${attempt}] STALL (${stallSecs}s flat CPU) — killing group\n`);
+       killGroup(child);
+diff --git a/packages/nana-pack/bin/worker-config.mjs b/packages/nana-pack/bin/worker-config.mjs
+index d053c84f..1e1cd7eb 100644
+--- a/packages/nana-pack/bin/worker-config.mjs
++++ b/packages/nana-pack/bin/worker-config.mjs
+@@ -1,8 +1,8 @@
+ /**
+  * @module packages/nana-pack/bin/worker-config.mjs
+- * @purpose Define the sealed launcher values: the lane ceiling, the default builder and roster, and pi's npm package identity.
++ * @purpose Define the sealed launcher values: the lane ceiling, Windows CPU tick scale, default builder and roster, and pi's npm package identity.
+  * @inputs none
+- * @outputs LANE_MAX_SECS, LANE_DEFAULTS, ROSTER_DEFAULTS, ROSTER_SLOTS, NULLABLE_SLOTS, OPTIONAL_SLOTS,
++ * @outputs LANE_MAX_SECS, WIN_CPU_TICKS_PER_SECOND, LANE_DEFAULTS, ROSTER_DEFAULTS, ROSTER_SLOTS, NULLABLE_SLOTS, OPTIONAL_SLOTS,
+  *  CLAUDE_CODE_SLOTS, CLAUDE_CODE_RUNTIME, CLAUDE_CODE_SUBAGENT_MODELS, SLOT_PRINT_ORDER, LANE_SIZE_SLOTS,
+  *  LARGER_BUILDER_LABEL, THINKING_LEVELS, PI_PACKAGE, PI_BIN_NAME, REVIEWER_CHILD_ENV, NPM_DIRS,
+  *  PI_MODEL_SHELL_ENV, SLOT_NULL_TOKENS, DEFAULT_THINKING_TOKEN
+@@ -11,6 +11,8 @@
+  */
+ // chosen 28,800 seconds: eight hours covers the measured 20,495-second longest builder round (hardening program, 2026-10-07).
+ export const LANE_MAX_SECS = 28_800;
++// contract: .NET TimeSpan.TicksPerSecond, 100-nanosecond ticks (R-1891)
++export const WIN_CPU_TICKS_PER_SECOND = 10_000_000;
+ // Jake's roster ruling, 2026-10-06; since the roster lane (2026-10-13) a machine's roster lives in the user-scope nana-pack.json (R-1120-R-1122), and LANE_DEFAULTS is the default builder only.
+ export const LANE_DEFAULTS = Object.freeze({
+   provider: 'openai-codex',
+diff --git a/packages/nana-pack/tests/immutable-review.test.mjs b/packages/nana-pack/tests/immutable-review.test.mjs
+index 9b75cabc..16152b28 100644
+--- a/packages/nana-pack/tests/immutable-review.test.mjs
++++ b/packages/nana-pack/tests/immutable-review.test.mjs
+@@ -20,6 +20,9 @@ const reviewRound = await import(pathToFileURL(path.join(bin, "review-round.mjs"
+ const root = fs.realpathSync(tmpDir(path.join(os.tmpdir(), "immutable-review-test-")));
+ const fakeBin = path.join(root, "fake-bin");
+ fs.mkdirSync(fakeBin);
++const STALL_FAKE_LIFETIME_MS = 180_000; // chosen: 180 seconds lets a loaded Windows runner reach the watchdog stall decision.
++const STALL_FAKE_LIFETIME_SECS = STALL_FAKE_LIFETIME_MS / 1000;
++const STALL_CHECK_GUARD_MS = 120_000; // chosen: 120 seconds bounds the stall check below the fake's own lifetime.
+ // The observed argv ("$*"/argv) may itself carry embedded newlines once an appended system
+ // prompt is multi-line text (R-1105): write it as the file's tail, after exactly three header
+ // lines, so a reader can split the header and rejoin the remainder, rather than one blind
+@@ -34,7 +37,7 @@ fs.appendFileSync(process.env.OBSERVE, process.argv.slice(2).join(" "));
+ const waitFor = process.env.WAIT_FOR;
+ function finish() {
+   if (process.env.MODE === "fail") process.exit(1);
+-  if (process.env.MODE === "stall") { setTimeout(() => {}, 30000); return; }
++  if (process.env.MODE === "stall") { setTimeout(() => {}, ${STALL_FAKE_LIFETIME_MS}); return; }
+   console.log("VERDICT: LAND");
+ }
+ function poll() {
+@@ -50,7 +53,7 @@ printf '%s\\n' "$$" > "$OBSERVE_PID"
+ printf '%s\\n%s\\n%s\\n' "$PWD" "$NANA_REVIEW_ROOT" "$NANA_ROLE" > "$OBSERVE"
+ printf '%s' "$*" >> "$OBSERVE"
+ while [ -n "$WAIT_FOR" ] && [ ! -e "$WAIT_FOR" ]; do sleep 0.05; done
+-case "$MODE" in fail) exit 1;; stall) exec sleep 30;; *) echo 'VERDICT: LAND';; esac
++case "$MODE" in fail) exit 1;; stall) exec sleep ${STALL_FAKE_LIFETIME_SECS};; *) echo 'VERDICT: LAND';; esac
+ `);
+   fs.chmodSync(fakePi, 0o755);
+ }
+@@ -209,7 +212,7 @@ const afterFailure = git(repo, "worktree", "list", "--porcelain");
+ // req: R-967
+ check("temporary worktree registration is removed after child failure", fail.status === 1 && !afterFailure.includes("nana-review-"), fail.stderr);
+ const stall = spawnSync(process.execPath, [piReview, "--item", "stall", "--out", path.join(root, "stall.md"), "--poll", "0.1", "--stall-secs", "0.2", "--retries", "0", "--", "-p", "review"], {
+-  cwd: repo, env: env({ OBSERVE: path.join(root, "stall-observe"), MODE: "stall" }), encoding: "utf8", timeout: 30000,
++  cwd: repo, env: env({ OBSERVE: path.join(root, "stall-observe"), MODE: "stall" }), encoding: "utf8", timeout: STALL_CHECK_GUARD_MS,
+ });
+ const afterStall = git(repo, "worktree", "list", "--porcelain");
+ // req: R-967
+diff --git a/packages/nana-pack/tests/watchdog-cpu.test.mjs b/packages/nana-pack/tests/watchdog-cpu.test.mjs
+new file mode 100644
+index 00000000..b54acd02
+--- /dev/null
++++ b/packages/nana-pack/tests/watchdog-cpu.test.mjs
+@@ -0,0 +1,223 @@
++/**
++ * @module packages/nana-pack/tests/watchdog-cpu.test.mjs
++ * @purpose Pin culture-independent watchdog CPU reads, strict sample parsing, unreadable-sample stalls, and exit-during-read handling.
++ * @inputs pi-worker.mjs, pi-watchdog.mjs, worker-config.mjs, fake pi and CPU-reader executables, and temporary marker files.
++ * @outputs PASS/FAIL/SKIP lines for R-1890 through R-1893 and a nonzero status when a check fails.
++ * @effects disk (temporary fixtures and output files), process (pi-worker, fake pi, ps or PowerShell readers).
++ * @errors failed assertions or fixture time limits print FAIL and make the test exit nonzero.
++ */
++import { tmpDir } from "./tmp-dir.mjs";
++import { writeFakePi } from "./fake-pi.mjs";
++import { spawn, spawnSync } from "node:child_process";
++import * as fs from "node:fs";
++import * as os from "node:os";
++import * as path from "node:path";
++import { fileURLToPath, pathToFileURL } from "node:url";
++
++const packageRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
++const PI_WORKER = path.join(packageRoot, "bin", "pi-worker.mjs");
++let parseCpuSample;
++let watchdogLoadError = "";
++try { ({ parseCpuSample } = await import(pathToFileURL(path.join(packageRoot, "bin", "pi-watchdog.mjs")).href)); }
++catch (error) { watchdogLoadError = error.message; }
++let WIN_CPU_TICKS_PER_SECOND;
++let configLoadError = "";
++try { ({ WIN_CPU_TICKS_PER_SECOND } = await import(pathToFileURL(path.join(packageRoot, "bin", "worker-config.mjs")).href)); }
++catch (error) { configLoadError = error.message; }
++
++let failures = 0;
++const check = (name, ok, detail = "") => { console.log(ok ? "PASS" : "FAIL", name, ok ? "" : detail); if (!ok) failures++; };
++const root = fs.realpathSync(tmpDir(path.join(os.tmpdir(), "watchdog-cpu-test-")));
++
++// Every duration is named and chosen so a stuck fixture cannot hold the test file indefinitely.
++const FIXTURE_HANG_BOUND_MS = 30_000; // chosen: the brief's 30-second cap is far beyond the four-poll stall case.
++const FIXTURE_RELEASE_POLL_MS = 10; // chosen: prompt marker pickup without materially changing one-second polls.
++const READER_EXIT_POLL_MS = 10; // chosen: prompt process-exit observation without a tight busy loop.
++const READER_EXIT_WAIT_MS = 1_000; // chosen: the brief's one-second wait bounds reader observation after EXITED.
++const WORKER_POLL_SECS = 1; // chosen: the brief requires one-second M1, M3 and M4 polls.
++const WORKER_STALL_SECS = 3; // chosen: the brief requires a three-poll flat budget.
++const M1_PI_SPIN_CAP_MS = 120_000; // chosen: the brief's cap leaves loaded Windows PowerShell ample time for four reads.
++const M1_CONTROL_GUARD_MS = 30_000; // chosen: one Windows PowerShell control call should finish well inside 30 seconds.
++const M1_CASE_GUARD_MS = 180_000; // chosen: the brief's guard covers four slow Windows PowerShell starts on loaded CI.
++const M3_CASE_GUARD_MS = 30_000; // chosen: four one-second reads plus cleanup stay well inside 30 seconds.
++const M4_CASE_GUARD_MS = 30_000; // chosen: three polls and one release read stay well inside 30 seconds.
++
++function killTree(child) {
++  if (!child?.pid) return;
++  try {
++    if (process.platform === "win32") spawnSync("taskkill", ["/T", "/F", "/PID", String(child.pid)], { stdio: "ignore" });
++    else process.kill(-child.pid, "SIGKILL");
++  } catch { /* already gone */ }
++}
++
++async function runProcess(command, args, options, limitMs, onStderr = () => {}) {
++  const child = spawn(command, args, { ...options, detached: true });
++  let stdout = "", stderr = "";
++  child.stdout?.on("data", (chunk) => { stdout += chunk.toString("utf8"); });
++  child.stderr?.on("data", (chunk) => { stderr += chunk.toString("utf8"); onStderr(stderr); });
++  return await new Promise((resolve) => {
++    let settled = false;
++    const finish = (result) => { if (settled) return; settled = true; clearTimeout(guard); resolve({ ...result, stdout, stderr }); };
++    const guard = setTimeout(() => { killTree(child); finish({ code: null, signal: "TIMEOUT", timedOut: true }); }, limitMs);
++    child.on("error", (error) => finish({ code: null, signal: null, error }));
++    child.on("close", (code, signal) => finish({ code, signal, timedOut: false }));
++  });
++}
++
++function installFakePi(dir) {
++  const body = `const fs = require("node:fs");
++const hangBoundMs = Number(process.env.FIXTURE_HANG_BOUND_MS);
++const releasePollMs = Number(process.env.FIXTURE_RELEASE_POLL_MS);
++if (process.env.FAKE_MODE === "hang") {
++  setTimeout(() => process.exit(2), hangBoundMs);
++} else if (process.env.FAKE_MODE === "release") {
++  const poll = () => {
++    if (!fs.existsSync(process.env.RELEASE)) { setTimeout(poll, releasePollMs); return; }
++    fs.writeFileSync(process.env.EXITED, "exited\\n");
++    console.log("fake pi released");
++  };
++  poll();
++} else if (process.env.FAKE_MODE === "busy") {
++  const until = Date.now() + Number(process.env.M1_PI_SPIN_CAP_MS);
++  while (!fs.existsSync(process.env.RELEASE) && Date.now() < until) {}
++  if (!fs.existsSync(process.env.RELEASE)) process.exit(2);
++  console.log("fake pi released");
++} else {
++  process.exit(2);
++}
++`;
++  if (process.platform === "win32") writeFakePi(dir, body);
++  else {
++    const bodyPath = path.join(dir, "fake-pi.cjs");
++    fs.mkdirSync(dir, { recursive: true });
++    fs.writeFileSync(bodyPath, body);
++    fs.writeFileSync(path.join(dir, "pi"), `#!/bin/sh\nexec "${process.execPath}" "${bodyPath}" "$@"\n`);
++    fs.chmodSync(path.join(dir, "pi"), 0o755);
++  }
++}
++
++const fixtureB = path.join(root, "fixture-b");
++installFakePi(fixtureB);
++const readerBody = path.join(fixtureB, "cpu-reader.cjs");
++fs.writeFileSync(readerBody, `const fs = require("node:fs");
++const args = process.argv.slice(2);
++const joined = args.join(" ");
++const commandPid = /-Id\\s+(\\d+)/i.exec(joined)?.[1];
++const pid = Number(commandPid || args.findLast((arg) => /^\\d+$/.test(arg)));
++const counter = process.env.READER_COUNTER;
++let index = 0;
++try { index = Number(fs.readFileSync(counter, "utf8")); } catch {}
++fs.writeFileSync(counter, String(index + 1));
++const sequence = process.env.READER_SEQ.split(",");
++const action = sequence[index % sequence.length];
++const good = () => console.log(process.platform === "win32" ? "5000000" : 

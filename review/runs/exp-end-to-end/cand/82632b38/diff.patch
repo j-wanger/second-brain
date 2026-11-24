@@ -1,0 +1,111 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index 095fdba6..94561ebf 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -60,7 +60,7 @@ Invariant: only user-scope `objective.enabled: false` turns the objective off; p
+ 
+ ## Working pattern
+ 
+-See the shared working pattern below for the defaults and the roster command. Local overrides are explicit in each project.
++See the seat guide for defaults and the roster command; the shared section below links to it. Local overrides are explicit in each project.
+ 
+ <!-- nana:working-under-nana-pi begin -->
+ ## Working under nana-pi
+@@ -134,7 +134,7 @@ CI covers this repository's suite. Builders run touched tests, commit and report
+ 
+ ### Install check before a land
+ 
+-Land checklist, nana-pi only (the owner, 2026-10-12): a lane that touches `packages/nana-setup/` or a hook runs `node packages/nana-setup/bin/install-check.mjs` locally on macOS before `nana-land`. The land also reads CI: the lane runs macOS install checks, and main runs macOS and Windows install checks; the local run stays by the owner's ruling.
++Local install check, nana-pi only: a lane that touches `packages/nana-setup/` or a hook runs `node packages/nana-setup/bin/install-check.mjs` locally on macOS before `nana-land`. The land also reads CI: the lane runs macOS install checks, and main runs macOS and Windows install checks; the local run stays by the owner's ruling.
+ 
+ ### HANDOFF writing check
+ 
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index f9c5d93e..5712b46c 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -369,7 +369,7 @@ Read by: A-089 · person: the seat inspects private per-launch context measureme
+ | R-3527 | WHEN a Windows Claude Code role child ends normally, reaches its ceiling or its worker is forcibly stopped, pi-worker shall remove its temporary folder without taking a lane lock or writing a build record. | implemented | `packages/nana-pack/tests/worker-claude.test.mjs::MM6: Windows role cmd launch cleans normal ceiling and forced stops without lane state`; surviving Windows children are not killed by the cleanup watcher. |
+ | R-3528 | WHEN scout is set, the roster notice shall show its model and any Claude Code mark after reviewer, and omit scout when null. | implemented | `packages/nana-pack/tests/roster-notice.test.mjs::MM7: roster notice shows a set scout and omits a null scout`; replaces R-1199. |
+ | R-3529 | WHEN resolved adversary/planner entries share a known lineage or include an unknown lineage, the notice and role launch line shall name that pair as shared or unverified without refusing or swapping entries. | implemented | `packages/nana-pack/tests/roster-notice.test.mjs::MM8: resolved lineage pairs warn on shared and unknown sides in both seats`, `packages/nana-pack/tests/worker-claude.test.mjs::MM8: role launch lines report resolved pair lineage without swapping entries` |
+-| R-3536 | The seat guide and shared working pattern shall name the three role slots, pi-worker --slot, Node and PowerShell launch forms, seat/none exceptions and background Claude Code versus foreground pi scheduling, with the dated role ruling. | untested | Validation-first CI fix removes the role-guidance wording pin. |
++| R-3536 | The seat guide shall name the three role slots, pi-worker --slot, Node and PowerShell launch forms, seat/none exceptions and background Claude Code versus foreground pi scheduling; the role ruling lives in nana-rulings.md. | untested | Validation-first CI fix removes the role-guidance wording pin. |
+ | R-3537 | The role fallback map shall be scout none, planner seat and adversary builder. | implemented | `packages/nana-pack/tests/nana-roster.test.mjs::seal: role fallbacks are none seat builder` |
+ | R-3532 | The Claude Code scout tools shall be Read,Grep,Glob,Bash,Edit,Write,WebSearch,WebFetch. | implemented | `packages/nana-pack/tests/nana-roster.test.mjs::seal: Claude scout adds WebSearch and WebFetch` |
+ | R-3533 | The lineage alias map shall join claude-code and anthropic as anthropic, and openai and openai-codex as openai. | implemented | `packages/nana-pack/tests/nana-roster.test.mjs::seal: lineage aliases join Anthropic and OpenAI providers` |
+@@ -835,7 +835,7 @@ Reads: A-061 · packages/nana-pack/bin/pi-worker.mjs
+ | R-2952 | WHEN a new capability has no agreed reading, the planner prompt shall define an agreed reading as the owner's words already choosing one meaning and request two or three readings with consequences, a recommended pick and no plan. | implemented | `packages/nana-pack/tests/planner-prompt.test.mjs::R-2952: without an agreed reading the planner returns readings and no plan` |
+ | R-2953 | The planner prompt shall state the forecast, earlier-plan grounding and map-impact plus literal-search rules, and name no `docs/reviews/` path or `must-meet.md`. | implemented | `packages/nana-pack/tests/planner-prompt.test.mjs::R-2953: planner prompt pins its planning and forecast rules without scratch-plan pointers` |
+ | R-2954 | The planner prompt shall specify parser-compatible Feature and Precedent forms and direct the planner to read the feature's known-bug file when present. | implemented | `packages/nana-pack/tests/planner-prompt.test.mjs::R-2954: a plan in the prompt form passes brief parsing and precedent checking` |
+-| R-2955 | The planner prompt shall ground a plan in the agreed intent and treat an earlier plan only as grounding for a recorded decision, never as a format to copy. | implemented | `packages/nana-pack/tests/templates-render.test.mjs::R-2955: shared and project Plans bullets point planners to the prompt with the request and grounding` |
++| R-2955 | The seat guide shall point seats to the planner prompt before writing or briefing a plan, whose prompt grounds the plan in the agreed intent and treats an earlier plan only as grounding for a recorded decision, never as a format to copy. | implemented | `packages/nana-pack/tests/templates-render.test.mjs::R-2955: seat guide points planners to the prompt with the request and grounding` |
+ | R-2956 | The rulings file shall carry the owner's dated 2026-10-28 readings ruling as one exact dated bullet. | implemented | `packages/nana-pack/tests/rulings.test.mjs::R-2956: the rulings file carries the 2026-10-28 readings ruling` |
+ | R-3010 | The planner prompt shall request Questions for the owner after Open choices, with four labelled lines per question, ordered by cost, retaining the top one to three and turning the rest into marked assumptions, or `None.`. | retired | Superseded by R-3070, 2026-10-29. |
+ | R-3070 | The planner prompt shall request Questions for the owner after Open choices in the five-line form, ordered by cost, retaining the top one to three and turning the rest into marked assumptions, or `None.`. | implemented | `packages/nana-pack/tests/planner-prompt.test.mjs::R-3070: planner prompt specifies the five-line owner-question form, ranking and overflow` |
+diff --git a/docs/known-bugs/FEAT-031.md b/docs/known-bugs/FEAT-031.md
+index 01a1420e..cc9326e6 100644
+--- a/docs/known-bugs/FEAT-031.md
++++ b/docs/known-bugs/FEAT-031.md
+@@ -1,5 +1,9 @@
+ # FEAT-031 — known bugs
+ 
++- Context trim (agents-trim, review round 1, SHOULD 3): pi seats reach the issue-posting rules only through the seat-guide pointer.
++- Context trim (agents-trim, review round 1, NOTE): "a finding outside the model is a residual" has no home.
++- Context trim (agents-trim, review round 1, NOTE): the pointer to the unplaced known-bug file is gone for other projects.
++
+ - Test retirement (test-retire, review round 1, SHOULD): `requirements-unclaimed.test.mjs` moved from release to main, so template and trace-script pull requests no longer run it; every main platform now runs it, including Windows uvx pytest shards, at an unmeasured cost.
+ - Test retirement (test-retire, review round 1, SHOULD): the R-070/R-774 fold tests only `gate.allowPatterns = null`, not all three arrays null, and no longer checks that a benign edit passes to distinguish built-in denies from fail-closed blocking of everything.
+ - Test retirement (test-retire, review round 1, NOTE): the trace test's CLI spawn now has a 20 s limit instead of none, bounding a whole-repository checker despite this lane retiring that pattern; its measured runtime was about 0.2 s.
+diff --git a/packages/nana-pack/tests/skill-claims.test.mjs b/packages/nana-pack/tests/skill-claims.test.mjs
+index b20a8e61..d816efb1 100644
+--- a/packages/nana-pack/tests/skill-claims.test.mjs
++++ b/packages/nana-pack/tests/skill-claims.test.mjs
+@@ -125,7 +125,7 @@ check("a checkout copy cannot mask a removed path in its declared target", judge
+ // req: R-629
+ check("a missing script flag is rejected by the reused flag judge", judgeClaims({ surface: "fixture", root: REPO, targets: [{ name: "fixture", root: fixtureRoot }], text: "`node scripts/map.mjs --impakt`" }).flagProblems.some((p) => p.includes("--impakt")));
+ // req: R-629
+-check("a missing nana-command flag is rejected", judgeClaims({ surface: actualShared, root: REPO, targets: cwdTargets, text: working.replace("--brief <file>", "--brieff <file>") }).flagProblems.some((p) => p.includes("--brieff")));
++check("a missing nana-command flag is rejected", judgeClaims({ surface: "packages/nana-setup/claude/rules/nana-seat.md", root: REPO, targets: cwdTargets, text: read("packages/nana-setup/claude/rules/nana-seat.md").replace("--brief <file>", "--brieff <file>") }).flagProblems.some((p) => p.includes("--brieff")));
+ // req: R-629
+ check("a declared nana subcommand absent from its source is rejected", judgeClaims({ surface: "requirements", root: REPO, targets: cwdTargets, text: "`pi-review reports`" }).flagProblems.some((p) => p.includes("reports")));
+ const claimCount = checkoutJudgements.reduce((n, { result }) => n + result.claims, 0);
+diff --git a/packages/nana-pack/tests/templates-render.test.mjs b/packages/nana-pack/tests/templates-render.test.mjs
+index 652daf69..67ffc57a 100644
+--- a/packages/nana-pack/tests/templates-render.test.mjs
++++ b/packages/nana-pack/tests/templates-render.test.mjs
+@@ -593,7 +593,8 @@ function checkInstructionContracts() {
+ 	check("R-2584: the shared working pattern's Plans bullet requires every plan to name its precedent",
+ 		planner.includes("each entry names one tracked path") && planner.includes("none: <reason>"));
+ 	// req: R-2955
+-	check("R-2955: shared and project Plans bullets point planners to the prompt with the request and grounding",
++	check("R-2955: seat guide points planners to the prompt with the request and grounding",
++		seat.includes("Before writing or briefing a plan, read `$HOME/nana-pi/packages/nana-pack/prompts/planner.md`.") &&
+ 		planner.includes("Quote the agreed intent reading.") &&
+ 		planner.includes("An earlier plan is grounding for a decision it records, never a format to copy.") &&
+ 		markerBlock(frontDoors[1]) === shared);
+@@ -626,9 +627,9 @@ function checkInstructionContracts() {
+ 	check("AGENTS.md carries the macOS install check outside the shared region",
+ 		// one step, scoped to its own line (seat mutation run 2026-10-13: phrases matched anywhere outside the region
+ 		// let "on macOS", "before `nana-land`" and "or a hook" be deleted with this check green)
+-		outsideSharedRegion.replace(/\r/g, "").split("\n").filter((line) => line.startsWith("Land checklist, nana-pi only (the owner, 2026-10-12): ")).length === 1 &&
++		outsideSharedRegion.replace(/\r/g, "").split("\n").filter((line) => line.startsWith("Local install check, nana-pi only: ")).length === 1 &&
+ 		outsideSharedRegion.replace(/\r/g, "").split("\n").some((line) =>
+-			line.startsWith("Land checklist, nana-pi only (the owner, 2026-10-12): ") &&
++			line.startsWith("Local install check, nana-pi only: ") &&
+ 			line.includes("a lane that touches `packages/nana-setup/` or a hook runs `node packages/nana-setup/bin/install-check.mjs` locally on macOS before `nana-land`")) &&
+ 		!/install[- ]check/i.test(insideSharedRegion) &&
+ 		fs.existsSync(path.join(REPO, "packages/nana-setup/bin/install-check.mjs")));
+diff --git a/packages/nana-setup/claude/rules/nana-seat.md b/packages/nana-setup/claude/rules/nana-seat.md
+index a9b2fbb7..83ffa3c4 100644
+--- a/packages/nana-setup/claude/rules/nana-seat.md
++++ b/packages/nana-setup/claude/rules/nana-seat.md
+@@ -13,7 +13,8 @@ This rule is for the seat, the session that launches builders and reviewers; a s
+ - On a lane whose page has a reference, run `npm run visual-reader -- --from <first-look folder> --out <folder>` outside git before you point the owner to the shots. Point the owner to them only after it prints a pass, or after you have judged them side by side with the reference yourself and say so in your report.
+ - On a lane that builds or reshapes a page a person looks at, write the build brief from `$HOME/nana-pi/docs/ui-brief-template.md`. The seat picks references by default. The owner's starred references from the library replace those picks when the owner wants a say.
+ - Every lane gets one reviewer plus CI.
+-- Before carry, issue posting, planning, review or land, read Memory discipline and Work habits in `$HOME/nana-pi/packages/nana-setup/claude/rules/nana-soul.md`. Pi does not auto-load that rule.
++- Before writing or briefing a plan, read `$HOME/nana-pi/packages/nana-pack/prompts/planner.md`.
++- Before carry and issue posting, read Memory discipline and Work habits in `$HOME/nana-pi/packages/nana-setup/claude/rules/nana-soul.md`. Pi does not auto-load that rule.
+ - Default worktree root: `~/<repo>-wt/<lane>`; branch: `feat/<lane>`, based on main. One writer per worktree.
+ - Builder launcher: `pi-worker --lane <name> --brief <file> --out <file>`. Reviewer launcher: `pi-review` for a pi roster entry; `node "$HOME/nana-pi/packages/nana-pack/bin/claude-review.mjs"` for a Claude Code entry.
+ - Larger lanes: when the roster sets `largerBuilder`, a seat builds a larger or riskier lane with it through `pi-worker --lane-size larger`, a pi entry or a Claude Code entry alike; a small lane goes through `pi-worker --lane-size small`. A seat that cannot start that builder stops and asks the user rather than starting another. With no `largerBuilder`, the builder builds every lane.

@@ -1,0 +1,735 @@
+diff --git a/HANDOFF.md b/HANDOFF.md
+index e87cebb2..1f7a48ba 100644
+--- a/HANDOFF.md
++++ b/HANDOFF.md
+@@ -49,6 +49,7 @@
+ 1. **TRANCHE 1 + 2 + the label COMPLETE 2026-09-28.** T1: **L4** root `npm test` (`7563c4a`) · **U** pi 0.84.4→0.87.1 (`d845c5f`) · **L1** config safety + nana-trust (`6a8c5c7`) · **L2** gate (`c883d8e`) · **L3** handoff store (`564306b`). T2: **T2a** one objective producer (`741d567` — the nearest `OBJECTIVE.md` governs unconditionally, both runtimes byte-identical, the umbrella priority finally shown in product repos, no raw file content ever injected) · **T2b** review ledger (`eb6b7f0` — the cap binds to the item, a round is one revision, workers launch through `pi-worker`). **T2c** provenance label (`612dc91`). Suite 71 files / 4552 checks. Corpora: `docs/reviews/tranche1-2026-09-28/`, `docs/reviews/tranche2-2026-09-28/`. **NEXT:** Jake's feel pass on the desk (unfelt since 09-16) — everything since is review-landed and unjudged. Then, if wanted: a neutral `packages/nana-display` so `nana-knowledge` stops importing `nana-pack`'s layout.
+ 2. Windows: the smoke test is still the standing proof gate — confirm the `nana-pack ✓` chip on the Windows box (absence = pack not installed there; `pi install` is user-scope per machine), then the win32 items below.
+ 3. Let the objective line + knowledge pointers run a week of `pull.log`, then decide the citation checker (measure before more retrieval machinery).
++4. **pi 1.0 adoption (lanes A+C) BUILT on `feat/pi-1.0`, not yet landed on main.** `nana-setup` seeds pi-subagents' `extensions/subagent/config.json` (`forceTopLevelAsync`+`maxSubagentDepth:1`, R-360/361) and a nana-owned `agents/reviewer.md` that shadows the builtin and gathers its own `git`/test evidence instead of blocking on the parent (R-363); `doctor` adds the pi-subagents 0.75.0 floor (R-364) and an `mcp.json` codemode-default-exposure warning (R-365). Awaiting astra review, then the seat's manual steps (`npm i -g` pi 1.0.2, `pi remove npm:pi-mcp-adapter`, `pi install npm:pi-subagents@0.75.0`, the `mcp.json` edit) and the acceptance procedure (architecture-ruling.md A1–A6, incl. the 5-minute TUI check) before this is felt, not just built. One deviation from the ruling as written, flagged for Fable: the reviewer seed's nana marker sits as the first line of the file's BODY, not byte 0 — pi-subagents' own frontmatter parser requires byte 0 to be `---`, and a literal first-line marker would silently stop the file from shadowing the builtin at all.
+ 
+ ## Open for Jake
+ 
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 5642edd0..5eb38073 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -802,6 +802,17 @@ declared `exempt` with their reasons. Generated and checked by `npm run map` /
+ |---|---|---|---|
+ | G-012 | The README shall state what the project is and is for, how to install it, how to run it and how to test it, and every command, script name, path, flag and file the README names shall exist and run as written; a README claim the project no longer honours shall fail the suite. | implemented | `packages/nana-pack/tests/readme-check.test.mjs::every README this repo ships holds its claims` |
+ 
++## 52. pi 1.0 subagent and MCP config (nana-setup)
++
++| ID | Requirement | Status | Evidence |
++|---|---|---|---|
++| R-360 | In the pi agent dir, extensions/subagent/config.json shall be seeded from the nana-setup seed only when absent and never rewritten afterwards. | implemented | `packages/nana-setup/tests/install.test.mjs::subagent config seeded when absent`, `packages/nana-setup/tests/install.test.mjs::existing subagent config.json byte-identical after install` |
++| R-361 | The subagent seed shall set exactly asyncByDefault true, forceTopLevelAsync true and maxSubagentDepth 1 and no other key. | implemented | `packages/nana-setup/tests/doctor-detail.test.mjs::subagent seed: exactly the three keys and values` |
++| R-362 | doctor shall read ✗ on the subagent config line when the file is missing or unparseable or forceTopLevelAsync is not true or maxSubagentDepth is not 1, naming the key and the fix, and shall never rewrite the file. | implemented | `packages/nana-setup/tests/doctor-detail.test.mjs::subagent config: missing file reads ✗ naming the key`, `packages/nana-setup/tests/doctor-detail.test.mjs::subagent config: unparseable reads ✗ naming the key`, `packages/nana-setup/tests/doctor-detail.test.mjs::subagent config: forceTopLevelAsync false reads ✗ naming the key`, `packages/nana-setup/tests/doctor-detail.test.mjs::subagent config: maxSubagentDepth 2 reads ✗ naming the key`, `packages/nana-setup/tests/doctor-detail.test.mjs::doctor leaves a wrong config.json byte-identical` |
++| R-363 | In the pi agent dir, agents/reviewer.md shall be seeded from the nana-setup seed only when absent, and doctor shall read ✗ when it is absent or lacks the nana marker line. | implemented | `packages/nana-setup/tests/install.test.mjs::reviewer agent seeded when absent`, `packages/nana-setup/tests/install.test.mjs::existing reviewer.md untouched`, `packages/nana-setup/tests/doctor-detail.test.mjs::reviewer agent: absent reads ✗`, `packages/nana-setup/tests/doctor-detail.test.mjs::reviewer agent: unmarked reads ✗` |
++| R-364 | doctor shall read ✗ when the installed pi-subagents package is absent or below 0.75.0, naming pi install npm:pi-subagents@0.75.0 as the fix. | implemented | `packages/nana-setup/tests/doctor-detail.test.mjs::PI_SUBAGENTS_FLOOR is 0.75.0`, `packages/nana-setup/tests/doctor-detail.test.mjs::pi-subagents 0.64.0 reads ✗ with the pin`, `packages/nana-setup/tests/doctor-detail.test.mjs::pi-subagents 0.75.0 reads ✓` |
++| R-365 | WHERE mcp.json exists, doctor shall read ! when any server has no exposure key while autoEnableCodemode is not false, naming both keys. | implemented | `packages/nana-setup/tests/doctor-detail.test.mjs::mcp.json: codemode-default server reads !`, `packages/nana-setup/tests/doctor-detail.test.mjs::mcp.json: direct exposure reads ✓` |
++
+ ## Open questions
+ 
+ 1. The pack's README is 721 lines of declared behaviour and produced 258 rows; the extraction notes name a safe trim (merge same-status rows inside the gate, handoff and pi-review sections). Trim, or keep the grain?
+diff --git a/docs/code-map.md b/docs/code-map.md
+index 61efc04c..7a46cf53 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -1397,8 +1397,8 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ ### `packages/nana-setup/lib/doctor.mjs`
+ 
+ - **purpose** — Judge one machine and return an ordered check list covering the Node floor, the Claude Code half, the two-tier auto-memory, pi's user config, the knowledge index, PATH and the desk service.
+-- **inputs** — a layout from resolveLayout; opts.projectDir (default process.cwd()); NANA_SETUP_PLATFORM and PATH; on disk — <claudeHome>/hooks, rules (incl. nana-personal.md), skills, settings.json, nana-memory/shared/MEMORY.md, projects/<key>/memory/shared, <piHome>/settings.json and nana-pack.json and the objective file it names, <knowledgeHome>/index.db, <binDir>/pi-review, the LaunchAgents plist; `node -p process.versions.node` and `launchctl print`
+-- **outputs** — an array of { status, label, detail } rows; STATUS (ok | fail | note | warn); NODE_FLOOR ("22.18"); nodeMeetsFloor(); skillLinkState() { ok, detail }; projectFileState() { status, kind, detail }
++- **inputs** — a layout from resolveLayout; opts.projectDir (default process.cwd()); NANA_SETUP_PLATFORM and PATH; on disk — <claudeHome>/hooks, rules (incl. nana-personal.md), skills, settings.json, nana-memory/shared/MEMORY.md, projects/<key>/memory/shared, <piHome>/settings.json and nana-pack.json and the objective file it names, <piHome>/extensions/subagent/config.json, <piHome>/agents/reviewer.md, <piHome>/npm/node_modules/pi-subagents/package.json, <piHome>/mcp.json, <knowledgeHome>/index.db, <binDir>/pi-review, the LaunchAgents plist; `node -p process.versions.node` and `launchctl print`
++- **outputs** — an array of { status, label, detail } rows; STATUS (ok | fail | note | warn); NODE_FLOOR ("22.18"); PI_SUBAGENTS_FLOOR ("0.75.0"); nodeMeetsFloor(); versionAtLeast(); skillLinkState() { ok, detail }; projectFileState() { status, kind, detail }
+ - **effects** — disk (reads only), process (spawns node and launchctl to probe)
+ - **errors** — none thrown — a missing, unparseable or wrong-kind piece becomes a fail row, a cwd-relative PI_CODING_AGENT_DIR a warn row, and a posix-only piece on win32 a note row
+ - **callers** — `packages/nana-setup/bin/nana-setup.mjs`
+@@ -1418,7 +1418,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ 
+ - **purpose** — The single resolver for every path the installer touches, so `install`, `doctor` and `project` can never disagree about where a piece lives.
+ - **inputs** — opts.home / opts.claudeHome / opts.piHome; os.homedir(); nana-pack's agent-dir resolver (PI_CODING_AGENT_DIR, else ~/.pi/agent) and its cwd-relative probe; process.cwd(); NANA_SETUP_PLATFORM; import.meta.url (for pkgRoot / repoRoot)
+-- **outputs** — pkgRoot, repoRoot, DESK_LABEL ("com.nana.pi-desk"); a layout object of absolute paths — base, claudeHome, hooksDir, rulesDir, skillsDir, projectsDir, sharedMemoryDir, claudeSettings, piHome + piHomeSource + piHomeCwdRelative, piSettings, piPackConfig, piObjective, knowledgeHome (always under the layout BASE unless --pi-home/--home named it), deskLog, binDir, launchAgentsDir, plistPath, isRealHome; platform(); tildeify()
++- **outputs** — pkgRoot, repoRoot, DESK_LABEL ("com.nana.pi-desk"); a layout object of absolute paths — base, claudeHome, hooksDir, rulesDir, skillsDir, projectsDir, sharedMemoryDir, claudeSettings, piHome + piHomeSource + piHomeCwdRelative, piSettings, piPackConfig, piObjective, knowledgeHome (always under the layout BASE unless --pi-home/--home named it), subagentConfig, reviewerAgent, piSubagentsPackage, mcpConfig, deskLog, binDir, launchAgentsDir, plistPath, isRealHome; platform(); tildeify()
+ - **effects** — none (pure path arithmetic plus env and homedir reads; nothing on disk is read or written)
+ - **errors** — none — it never throws; an unreadable cwd degrades to a descriptive placeholder string
+ - **callers** — `packages/nana-setup/bin/nana-setup.mjs`, `packages/nana-setup/lib/doctor.mjs`, `packages/nana-setup/lib/project.mjs`, `packages/nana-setup/lib/steps.mjs`
+@@ -1457,8 +1457,8 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ ### `packages/nana-setup/lib/steps.mjs`
+ 
+ - **purpose** — The install steps and the `install` sequencer: each step links, seeds, merges or registers one piece of the experience and reports { label, status, detail }.
+-- **inputs** — a layout from resolveLayout; { dryRun, desk, afterTempWrite }; this package's own sources (claude/hooks, claude/rules, claude/rules/nana-personal.example.md, claude/memory/MEMORY.seed.md, pi/nana-pack.seed.json, pi/nana-objective.seed.md, launchd/com.nana.pi-desk.plist.tmpl) and packages/nana-pack/skills; the live <claudeHome>/settings.json, <piHome>/nana-pack.json and <piHome>/settings.json; NANA_SETUP_PLATFORM
+-- **outputs** — an array of { label, status, detail }; on disk — symlinks in <claudeHome>/hooks, rules and skills/requirements (copies on win32), a seeded nana-personal.md, the missing hook entries merged into <claudeHome>/settings.json via an O_EXCL .settings.json.nana-setup.lock and a fsync'd temp-file rename that preserves mode, <claudeHome>/nana-memory/shared/MEMORY.md, <piHome>/nana-pack.json and nana-objective.md, <knowledgeHome>/index.db, <binDir>/pi-review, the desk plist (+ launchctl bootstrap), a pi `packages` registration; also exports HOOKS, CLAUDE_RULES, CLAUDE_SKILLS, PACK_SKILLS_DIR, PI_REVIEW_BIN, KNOWLEDGE_CLI, DESK_SERVER, SetupError and the helpers doctor reuses
++- **inputs** — a layout from resolveLayout; { dryRun, desk, afterTempWrite }; this package's own sources (claude/hooks, claude/rules, claude/rules/nana-personal.example.md, claude/memory/MEMORY.seed.md, pi/nana-pack.seed.json, pi/nana-objective.seed.md, pi/subagent-config.seed.json, pi/reviewer.seed.md, launchd/com.nana.pi-desk.plist.tmpl) and packages/nana-pack/skills; the live <claudeHome>/settings.json, <piHome>/nana-pack.json and <piHome>/settings.json; NANA_SETUP_PLATFORM
++- **outputs** — an array of { label, status, detail }; on disk — symlinks in <claudeHome>/hooks, rules and skills/requirements (copies on win32), a seeded nana-personal.md, the missing hook entries merged into <claudeHome>/settings.json via an O_EXCL .settings.json.nana-setup.lock and a fsync'd temp-file rename that preserves mode, <claudeHome>/nana-memory/shared/MEMORY.md, <piHome>/nana-pack.json and nana-objective.md, <piHome>/extensions/subagent/config.json, <piHome>/agents/reviewer.md, <knowledgeHome>/index.db, <binDir>/pi-review, the desk plist (+ launchctl bootstrap), a pi `packages` registration; also exports HOOKS, CLAUDE_RULES, CLAUDE_SKILLS, PACK_SKILLS_DIR, PI_REVIEW_BIN, KNOWLEDGE_CLI, DESK_SERVER, REVIEWER_MARKER, firstBodyLine, SetupError and the helpers doctor reuses
+ - **effects** — disk, process (spawns `nana-knowledge build`, `launchctl print|bootout|bootstrap`, `pi --version` / `pi install`, `git rev-parse`)
+ - **errors** — SetupError — settings.json unreadable, not valid JSON, or a shape the merge will not edit; the settings lock already held; settings.json changed on disk during the run; a plist placeholder with no value. Every other failure is a row: PROBLEM for a non-regular nana-personal.md or anything already sitting where the skill symlink belongs, SKIPPED for win32, a failed knowledge build, a missing pi, a failed `pi install` or launchctl bootstrap
+ - **callers** — `packages/nana-setup/bin/nana-setup.mjs`, `packages/nana-setup/lib/doctor.mjs`, `packages/nana-setup/lib/project.mjs`
+@@ -1486,8 +1486,8 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ 
+ ### `packages/nana-setup/tests/doctor-detail.test.mjs`
+ 
+-- **purpose** — Pins that `doctor`'s detail text for the private rule file agrees with the tick or cross it prints, across the four layouts that file can be in
+-- **inputs** — lib/doctor.mjs, lib/paths.mjs, and four throwaway home layouts
++- **purpose** — Pins that `doctor`'s detail text for each per-piece check agrees with the tick, cross or warning it prints — the private rule file, objective.projectFile, the Node floor, and the pi 1.0 subagent/MCP checks (subagent config, reviewer agent marker, pi-subagents version, mcp.json)
++- **inputs** — lib/doctor.mjs, lib/paths.mjs, lib/steps.mjs, and throwaway home layouts
+ - **outputs** — PASS/FAIL lines per check on stdout, and exit 1 when any check fails
+ - **effects** — disk (throwaway home layouts, regular files, symlinks and directories)
+ - **errors** — a failed check prints FAIL with the observed value and the run exits 1; an unexpected throw propagates and fails the run
+@@ -1497,7 +1497,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ ### `packages/nana-setup/tests/install.test.mjs`
+ 
+ - **purpose** — Pins that `install` is idempotent, additive, and never destroys what the owner wrote by hand
+-- **inputs** — bin/nana-setup.mjs, lib/settings.mjs, and a throwaway --home
++- **inputs** — bin/nana-setup.mjs, lib/settings.mjs, lib/steps.mjs, lib/doctor.mjs, and a throwaway --home
+ - **outputs** — PASS/FAIL lines per check on stdout, and exit 1 when any check fails
+ - **effects** — disk (throwaway home layouts, settings files, symlinks), process (spawns the installer CLI)
+ - **errors** — a failed check prints FAIL with the observed value and the run exits 1; an unexpected throw propagates and fails the run
+diff --git a/packages/nana-pack/README.md b/packages/nana-pack/README.md
+index fc7010bf..5becea6c 100644
+--- a/packages/nana-pack/README.md
++++ b/packages/nana-pack/README.md
+@@ -445,6 +445,21 @@ is user-scope only** — project config never contributes to it, trusted or not.
+   what a variable (other than the `$PI_CODING_AGENT_DIR` spelling above) does, an alias, a script file or `python`/`node` code does at run time, nor
+   follow a `cd` earlier in the command (see the policy-file residual above). The `read` tool is not gated. Unattended enforcement
+   stays at the container/sandbox layer.
++- **Subagent children and nana-gate (architecture-ruling.md, 2026-10-04).** `nana-setup`'s
++  subagent config seed (`extensions/subagent/config.json` in the pi agent dir) sets
++  `forceTopLevelAsync: true`, which is what keeps every TOP-LEVEL subagent launch backgrounded —
++  and therefore inside the detached runner process that loads this pack, gate included — no
++  matter what the model asks for. A hand-edited copy of that file that flips the key back reopens
++  a foreground, ungated top-level child: same posture as every other residual above, advisory,
++  not a security boundary. A NESTED child (depth ≥ 1) the model launches with an explicit
++  `async:false` is not reached by `forceTopLevelAsync` either — pi-subagents' own docs say nested
++  calls keep their own inherited settings — and runs foreground, ungated, at any depth
++  `maxSubagentDepth` still permits.
++- **A background subagent child shares its parent's cwd-derived state.** pi-subagents' detached
++  runner process is a second nana-pack session in the SAME working directory as its parent, so the
++  handoff store key (`sha256(cwd)`) and desktop notify are shared between parent and child.
++  Short-lived review children do not compact, so this is safe in practice today; a
++  `NANA_HANDOFF=off` switch for subagent children is a follow-up if that observation ever changes.
+ - **post-edit failures are appended to the tool result** so the model sees and fixes them;
+   successes stay out of its context and are reported by the status chip instead. Each failure
+   is ONE line (`- check <command> exited N: <output>`, output line breaks shown as ` ⏎ `, the
+diff --git a/packages/nana-setup/README.md b/packages/nana-setup/README.md
+index 6c8417a3..9bfee6ac 100644
+--- a/packages/nana-setup/README.md
++++ b/packages/nana-setup/README.md
+@@ -40,11 +40,40 @@ of those is optional and reports "skipped" with the reason when it is missing.
+ | per-project `shared` symlink | `~/.claude/projects/<key>/memory/shared` | **no installer step** — the SessionStart hook creates it, per project, per session |
+ | `nana-pack.json` | the pi agent dir (`PI_CODING_AGENT_DIR`, else `~/.pi/agent/`) | seeded **only when absent** |
+ | `nana-objective.md` | the pi agent dir | seeded only when `nana-pack.json` was seeded by this run, or its `objective.path` resolves to this file — pointing the objective at a real repo's `OBJECTIVE.md` means no starter file is created |
++| `extensions/subagent/config.json` (pi-subagents' own config — a third-party vendor extension nana-pi only consumes) | the pi agent dir | seeded **only when absent**, exactly `{"asyncByDefault":true,"forceTopLevelAsync":true,"maxSubagentDepth":1}` — `forceTopLevelAsync` is the key that forces every top-level subagent launch into the background (the gated runner process) regardless of what the model asks for; `maxSubagentDepth` caps nested fan-out at one level. `doctor` reads ✗ naming the key when either is wrong, or when the file is missing or unparseable — and never rewrites a file you already have |
++| `agents/reviewer.md` (shadows pi-subagents' builtin `reviewer` agent by name) | the pi agent dir | seeded **only when absent** — the upstream reviewer persona verbatim, with `bash` added to its tools and three rule changes: it gathers its own `git`/test evidence instead of asking the parent for it, and reports a gap under "Could not verify" rather than blocking on a supervisor reply. `doctor` reads ✗ when the file is absent or its body's first line is not the nana marker comment |
+ | knowledge index | `~/.pi/agent/nana-knowledge/index.db` (under `--pi-home` / `--home` when given) — **not** under an ambient `PI_CODING_AGENT_DIR` | built when absent (`nana-knowledge build` refreshes it). The knowledge runtime reads `NANA_KNOWLEDGE_HOME` or `~/.pi/agent/nana-knowledge` and never `PI_CODING_AGENT_DIR`, so following that variable here built an index nothing read; moving knowledge storage needs a deliberate cross-runtime contract, which this installer does not make on its own |
+ | `pi-review` | `~/.local/bin/pi-review` | symlink to `packages/nana-pack/bin/pi-review.mjs` (`pi install` does no bin linking) |
+ | desk service | `~/Library/LaunchAgents/com.nana.pi-desk.plist` | opt-in `--desk`; rendered from `launchd/*.tmpl`, loaded with `launchctl bootstrap gui/$UID`. launchd does not inherit your shell's environment, so when the chosen pi agent dir is not `~/.pi/agent` the plist exports it as `PI_CODING_AGENT_DIR` (absolute) and the service desk opens the dir the pack was installed into. macOS only — there is no service definition on other platforms |
+ | pi packages | `settings.json` in the pi agent dir | `pi install <install root>` — **only when nana-pi is not already registered**. Registration is matched by identity, not by string: `~` expands, relative entries resolve against the pi home (pi's own rule), both sides are realpath'd, and an entry in *another checkout of this repository* counts, because a git worktree and its main clone share one `--git-common-dir`. Remote entries must be pi's own spellings of this exact repo — `git:github.com/j-wanger/nana-pi`, `github:j-wanger/nana-pi`, `https://github.com/j-wanger/nana-pi`, `git@github.com:…`, `ssh://…`, `git://…`, `git+ssh://…`, with an optional `.git` and an optional pinned ref — host, path **and** scheme anchored (`file://` and `http://` are not accepted), so `https://evil.example/archive/j-wanger/nana-pi` is not us |
+ 
++## pi-subagents' version, and mcp.json — read-only checks
++
++`doctor` also reads two things `install` never writes, because they belong to pieces outside its
++own job: a third-party npm package, and pi's own MCP config.
++
++- **`pi pi-subagents`** — the installed `pi-subagents` package (`<agent dir>/npm/node_modules/
++  pi-subagents/package.json`) must be at least `0.75.0`; this pack's subagent config seed above and
++  its nana-gate analysis were verified only against that version (0.75.0's own CHANGELOG: background
++  subagents were broken on 0.74.0 and fixed again there). `install` never runs `pi install` or
++  `npm` on your behalf for this — that is a network fetch of third-party install code, a new class
++  of effect this installer does not take on. When the version is missing or too old, `doctor` reads
++  ✗ naming the exact fix: `pi install npm:pi-subagents@0.75.0`.
++- **`pi mcp.json`** — WHERE `~/.pi/agent/mcp.json` (or your chosen pi agent dir's copy) exists,
++  `doctor` reads `!` when any configured server has no `exposure` key while `autoEnableCodemode` is
++  not `false`: that server's tools default to pi's `codemode` exposure the moment it connects, and
++  `nana-setup` never edits this file for you. Give the server an explicit `exposure`, or set
++  `"autoEnableCodemode": false` beside `mcpServers`, to clear it. Absent entirely, this line is
++  skipped — not everyone configures an MCP server.
++
++## Upgrading pi itself
++
++Upgrade with npm, **never `pi update`**: `npm i -g --ignore-scripts @earendil-works/pi-coding-agent@<version>`.
++Since 1.0.1, `pi update` on an npm install recommends migrating to pi.dev's managed installer,
++which moves the `pi` binary out of `npm root -g` — breaking this installer's and the desk's
++resolution until their own override variables are repointed at it. Nothing in this repo needs that
++migration; staying on the npm install keeps `doctor` and the desk working as documented here.
++
+ ## `project` — a blank folder becomes a nana project
+ 
+ `install` sets up the MACHINE. It does not give a folder the three files the per-project
+@@ -125,7 +154,11 @@ instructions from the ones pi reads.
+ ## What it never does
+ 
+ - **Never overwrites** `~/.claude/rules/nana-personal.md` (private, and never in this repo — the
+-  repo ships a placeholder template), `nana-pack.json`, or `nana-objective.md` in the pi agent dir.
++  repo ships a placeholder template), `nana-pack.json`, `nana-objective.md`,
++  `extensions/subagent/config.json` or `agents/reviewer.md` in the pi agent dir.
++- **Never runs `pi install` or `npm` for you** to bring `pi-subagents` to the version `doctor`
++  checks for, and never edits `mcp.json` — both are read-only checks (above); the fix is a command
++  `doctor` names, for you to run.
+ - **Never removes or reorders** anything in `settings.json`. A hook counts as present only when
+   the command actually **executes** that script: the command is tokenized with shell-quoting
+   rules, leading `VAR=value` assignments are dropped, and `argv[0]` must be the interpreter
+@@ -262,7 +295,7 @@ loudly and counted, never silent.
+ 
+ | File | Covers |
+ |---|---|
+-| `tests/install.test.mjs` | a fresh machine, the second run changing nothing, backup on collision, what is never overwritten, `doctor` exit codes, `--dry-run` writing nothing, a home with a space (the generated hook commands are executed), the gated objective seed, and the private rule as a **symlink** — install ✗ with the fix **and exit 1** (dry run too), a summary that does not claim everything is in place, nothing written through the link, doctor ✗ and exit 1, both green again once it is a regular file |
++| `tests/install.test.mjs` | a fresh machine, the second run changing nothing, backup on collision, what is never overwritten (incl. a hand-edited `extensions/subagent/config.json` and `agents/reviewer.md`), `doctor` exit codes, `--dry-run` writing nothing, a home with a space (the generated hook commands are executed), the gated objective seed, the subagent config and reviewer agent seeded only when absent, and the private rule as a **symlink** — install ✗ with the fix **and exit 1** (dry run too), a summary that does not claim everything is in place, nothing written through the link, doctor ✗ and exit 1, both green again once it is a regular file |
+ | `tests/settings-merge.test.mjs` | foreign hooks preserved, no duplicates, matcher groups untouched, the tokenizer and parsed matching (`echo bash /tmp/nana-objective.sh` is not an invocation), shape validation making the install a no-op, the lock (none left after a normal run, an existing lock aborting with path + pid + age + the `rm` command, a day-old dead-pid lock still aborting, `--dry-run` unaffected, released on throw, a replacement lock never unlinked), and the post-temp-write re-compare — injected through the real write path, asserting abort + temp removed + the other writer's bytes intact |
+ | `tests/project-key.test.mjs` | the `<key>` mapping, the over-200 hash form, cross-checked against the real `~/.claude/projects` |
+ | `tests/shared-memory-hook.test.mjs` | the real bash hook, run with `HOME`/`CLAUDE_PROJECT_DIR` overridden: fail-open, self-heal, both resolution branches, the >200-char hash against the JS reference, a shared-prefix sibling left alone, non-ASCII paths skipping instead of guessing |
+diff --git a/packages/nana-setup/lib/doctor.mjs b/packages/nana-setup/lib/doctor.mjs
+index 19b06f86..308fead0 100644
+--- a/packages/nana-setup/lib/doctor.mjs
++++ b/packages/nana-setup/lib/doctor.mjs
+@@ -6,11 +6,13 @@
+  * @inputs a layout from resolveLayout; opts.projectDir (default process.cwd()); NANA_SETUP_PLATFORM
+  *  and PATH; on disk — <claudeHome>/hooks, rules (incl. nana-personal.md), skills, settings.json,
+  *  nana-memory/shared/MEMORY.md, projects/<key>/memory/shared, <piHome>/settings.json and
+- *  nana-pack.json and the objective file it names, <knowledgeHome>/index.db, <binDir>/pi-review,
+- *  the LaunchAgents plist; `node -p process.versions.node` and `launchctl print`
++ *  nana-pack.json and the objective file it names, <piHome>/extensions/subagent/config.json,
++ *  <piHome>/agents/reviewer.md, <piHome>/npm/node_modules/pi-subagents/package.json,
++ *  <piHome>/mcp.json, <knowledgeHome>/index.db, <binDir>/pi-review, the LaunchAgents plist;
++ *  `node -p process.versions.node` and `launchctl print`
+  * @outputs an array of { status, label, detail } rows; STATUS (ok | fail | note | warn); NODE_FLOOR
+- *  ("22.18"); nodeMeetsFloor(); skillLinkState() { ok, detail }; projectFileState() { status, kind,
+- *  detail }
++ *  ("22.18"); PI_SUBAGENTS_FLOOR ("0.75.0"); nodeMeetsFloor(); versionAtLeast(); skillLinkState()
++ *  { ok, detail }; projectFileState() { status, kind, detail }
+  * @effects disk (reads only), process (spawns node and launchctl to probe)
+  * @errors none thrown — a missing, unparseable or wrong-kind piece becomes a fail row, a
+  *  cwd-relative PI_CODING_AGENT_DIR a warn row, and a posix-only piece on win32 a note row
+@@ -23,7 +25,7 @@ import * as path from "node:path";
+ import { DESK_LABEL, pkgRoot, platform, repoRoot } from "./paths.mjs";
+ import { sharedLinkState } from "./project-key.mjs";
+ import { hasHook, desiredHooks } from "./settings.mjs";
+-import { CLAUDE_RULES, CLAUDE_SKILLS, DESK_SERVER, HOOKS, PACK_SKILLS_DIR, PI_REVIEW_BIN, lstatSafe, objectiveTarget, readPiPackConfig, registrationState, skillFiles } from "./steps.mjs";
++import { CLAUDE_RULES, CLAUDE_SKILLS, DESK_SERVER, HOOKS, PACK_SKILLS_DIR, PI_REVIEW_BIN, REVIEWER_MARKER, firstBodyLine, lstatSafe, objectiveTarget, readPiPackConfig, registrationState, skillFiles } from "./steps.mjs";
+ import { spawnSync } from "node:child_process";
+ 
+ const OK = "ok";
+@@ -106,6 +108,33 @@ export function nodeMeetsFloor(version, floor = NODE_FLOOR) {
+ 	return a > fa || (a === fa && b >= fb);
+ }
+ 
++/**
++ * pi-subagents floor this pack's seed (R-361) and gate analysis were verified against
++ * (architecture-ruling.md, 2026-10-04, §1e): 0.75.0's own CHANGELOG — "Background subagents work
++ * on Pi 1.0.0 again. In 0.74.0 they failed to start" — makes it a HARD coupling for pi 1.0
++ * adoption, not a nice-to-have. `chosen`: pinned rather than floating, because pi-subagents
++ * shipped two behaviour-changing breaks in one month before this version.
++ */
++export const PI_SUBAGENTS_FLOOR = "0.75.0";
++
++/** Three-segment numeric version compare (no pre-release handling — the versions this floor
++ *  check reads, an npm package.json's own `version`, never carry one). Non-numeric input (an
++ *  absent or malformed version) reads as NOT meeting any floor. */
++export function versionAtLeast(version, floor) {
++	const parts = (v) =>
++		String(v)
++			.replace(/^v/, "")
++			.split(".")
++			.slice(0, 3)
++			.map(Number);
++	const [a1, a2, a3] = parts(version);
++	const [b1, b2, b3] = parts(floor);
++	if (![a1, a2, a3].every(Number.isFinite)) return false;
++	if (a1 !== b1) return a1 > b1;
++	if (a2 !== b2) return a2 > b2;
++	return a3 >= b3;
++}
++
+ export function diagnose(layout, opts = {}) {
+ 	const win = platform() === "win32";
+ 	const checks = [];
+@@ -200,6 +229,87 @@ export function diagnose(layout, opts = {}) {
+ 	const objective = objectiveTarget(layout, cfg);
+ 	add(fs.existsSync(objective) ? OK : FAIL, "pi objective file", objective);
+ 
++	// --- pi-subagents: config floor and the reviewer shadow (R-360–R-365, architecture ruling
++	// 2026-10-04) --- a third-party vendor extension nana-pi only consumes: seed-once,
++	// doctor-verifies, never rewrite a hand edit — same policy as pi nana-pack.json above.
++	let subCfg = null;
++	let subCfgErr = null;
++	try {
++		subCfg = JSON.parse(fs.readFileSync(layout.subagentConfig, "utf8"));
++	} catch (err) {
++		subCfgErr = err.code === "ENOENT" ? "missing" : `unreadable (${err.message})`;
++	}
++	if (subCfgErr) {
++		add(FAIL, "pi subagent config", `${subCfgErr}: ${layout.subagentConfig} — run \`nana-setup install\` to seed it`);
++	} else if (subCfg.forceTopLevelAsync !== true) {
++		add(FAIL, "pi subagent config", `forceTopLevelAsync is ${JSON.stringify(subCfg.forceTopLevelAsync)}, not true, in ${layout.subagentConfig} — fix that key to true (this is the key that forces background at the top level)`);
++	} else if (subCfg.maxSubagentDepth !== 1) {
++		add(FAIL, "pi subagent config", `maxSubagentDepth is ${JSON.stringify(subCfg.maxSubagentDepth)}, not 1, in ${layout.subagentConfig} — fix that key to 1 (this is the key that caps nested fan-out)`);
++	} else if (subCfg.asyncByDefault === false) {
++		// Explicitly false, not merely absent: upstream already defaults this to true, so a
++		// user who set it false made a deliberate choice this reads as a warning, not a failure.
++		add(WARN, "pi subagent config", `asyncByDefault is explicitly false in ${layout.subagentConfig} — a nested call with an omitted async will run foreground (ungated)`);
++	} else {
++		add(OK, "pi subagent config", layout.subagentConfig);
++	}
++
++	let reviewerBody = null;
++	try {
++		reviewerBody = fs.readFileSync(layout.reviewerAgent, "utf8");
++	} catch {
++		/* absent */
++	}
++	if (reviewerBody === null) {
++		add(FAIL, "pi reviewer agent", `missing: ${layout.reviewerAgent} — run \`nana-setup install\` to seed it`);
++	} else if (firstBodyLine(reviewerBody) !== REVIEWER_MARKER) {
++		add(FAIL, "pi reviewer agent", `${layout.reviewerAgent} is missing the nana marker (${REVIEWER_MARKER}) as the first line of its body — replace with nana-setup's seed`);
++	} else {
++		add(OK, "pi reviewer agent", layout.reviewerAgent);
++	}
++
++	let subagentsPkg = null;
++	let subagentsErr = null;
++	try {
++		subagentsPkg = JSON.parse(fs.readFileSync(layout.piSubagentsPackage, "utf8"));
++	} catch (err) {
++		subagentsErr = err.code === "ENOENT" ? "not installed" : `unreadable (${err.message})`;
++	}
++	const subagentsFix = `pi install npm:pi-subagents@${PI_SUBAGENTS_FLOOR}`;
++	if (subagentsErr || !versionAtLeast(subagentsPkg?.version, PI_SUBAGENTS_FLOOR)) {
++		add(FAIL, "pi pi-subagents", `${subagentsErr ?? `version ${JSON.stringify(subagentsPkg?.version)} is older than ${PI_SUBAGENTS_FLOOR}`} — fix: \`${subagentsFix}\``);
++	} else {
++		add(OK, "pi pi-subagents", `version ${subagentsPkg.version} (>= ${PI_SUBAGENTS_FLOOR})`);
++	}
++
++	// Read-only: nana-setup never writes mcp.json (the seat edits it by hand, architecture
++	// ruling §3). WHERE it exists, a server with no `exposure` key defaults to pi's own
++	// `codemode` exposure the moment it connects, unless `autoEnableCodemode` is `false`.
++	let mcpCfg = null;
++	let mcpCfgErr = null;
++	try {
++		mcpCfg = JSON.parse(fs.readFileSync(layout.mcpConfig, "utf8"));
++	} catch (err) {
++		mcpCfgErr = err.code === "ENOENT" ? null : `unreadable (${err.message})`;
++	}
++	if (mcpCfgErr) {
++		add(NOTE, "pi mcp.json", `${layout.mcpConfig} ${mcpCfgErr}`);
++	} else if (mcpCfg) {
++		const servers = mcpCfg.mcpServers && typeof mcpCfg.mcpServers === "object" ? mcpCfg.mcpServers : {};
++		const codemodeDefault = mcpCfg.autoEnableCodemode !== false;
++		const unexposed = Object.keys(servers).filter((name) => servers[name] && typeof servers[name] === "object" && servers[name].exposure === undefined);
++		if (codemodeDefault && unexposed.length) {
++			add(
++				WARN,
++				"pi mcp.json",
++				`server${unexposed.length === 1 ? "" : "s"} ${unexposed.join(", ")} ${unexposed.length === 1 ? "has" : "have"} no \`exposure\` key while top-level \`autoEnableCodemode\` is not false — codemode will auto-enable on connect; set "exposure" on the server or "autoEnableCodemode": false beside mcpServers`,
++			);
++		} else {
++			add(OK, "pi mcp.json", layout.mcpConfig);
++		}
++	} else {
++		add(NOTE, "pi mcp.json", `not present: ${layout.mcpConfig}`);
++	}
++
+ 	// --- knowledge pull ---
+ 	const db = path.join(layout.knowledgeHome, "index.db");
+ 	add(fs.existsSync(db) ? OK : FAIL, "knowledge index", db);
+diff --git a/packages/nana-setup/lib/paths.mjs b/packages/nana-setup/lib/paths.mjs
+index 17351c69..b26a118c 100644
+--- a/packages/nana-setup/lib/paths.mjs
++++ b/packages/nana-setup/lib/paths.mjs
+@@ -8,8 +8,9 @@
+  * @outputs pkgRoot, repoRoot, DESK_LABEL ("com.nana.pi-desk"); a layout object of absolute paths —
+  *  base, claudeHome, hooksDir, rulesDir, skillsDir, projectsDir, sharedMemoryDir, claudeSettings,
+  *  piHome + piHomeSource + piHomeCwdRelative, piSettings, piPackConfig, piObjective, knowledgeHome
+- *  (always under the layout BASE unless --pi-home/--home named it), deskLog, binDir,
+- *  launchAgentsDir, plistPath, isRealHome; platform(); tildeify()
++ *  (always under the layout BASE unless --pi-home/--home named it), subagentConfig, reviewerAgent,
++ *  piSubagentsPackage, mcpConfig, deskLog, binDir, launchAgentsDir, plistPath, isRealHome;
++ *  platform(); tildeify()
+  * @effects none (pure path arithmetic plus env and homedir reads; nothing on disk is read or written)
+  * @errors none — it never throws; an unreadable cwd degrades to a descriptive placeholder string
+  */
+@@ -55,6 +56,18 @@ export function resolveLayout(opts = {}) {
+ 		piSettings: path.join(piHome, "settings.json"),
+ 		piPackConfig: path.join(piHome, "nana-pack.json"),
+ 		piObjective: path.join(piHome, "nana-objective.md"),
++		// pi-subagents' own config file (a third-party vendor extension nana-pi only consumes —
++		// architecture-ruling.md 2026-10-04 §2): seed-once, doctor-verifies, never clobber a hand
++		// edit, the exact policy nana-pack.json already follows.
++		subagentConfig: path.join(piHome, "extensions", "subagent", "config.json"),
++		// Shadows pi-subagents' builtin `reviewer` agent by name (pi's own precedence rule).
++		reviewerAgent: path.join(piHome, "agents", "reviewer.md"),
++		// Read-only: nana-setup never installs or upgrades this package (architecture-ruling.md
++		// §2 — that is a network fetch the installer does not do); doctor only reads its version.
++		piSubagentsPackage: path.join(piHome, "npm", "node_modules", "pi-subagents", "package.json"),
++		// Read-only: pi's own MCP config; nana-setup never writes it (the seat edits it by hand
++		// per the ruling §3), doctor only reads it.
++		mcpConfig: path.join(piHome, "mcp.json"),
+ 		// NOT piHome when piHome came from the ambient PI_CODING_AGENT_DIR: the nana-knowledge
+ 		// runtime (packages/nana-knowledge/lib/paths.ts) reads NANA_KNOWLEDGE_HOME or the fixed
+ 		// <home>/.pi/agent/nana-knowledge and never that variable, so following it here built an
+diff --git a/packages/nana-setup/lib/steps.mjs b/packages/nana-setup/lib/steps.mjs
+index f67fa576..d1218e70 100644
+--- a/packages/nana-setup/lib/steps.mjs
++++ b/packages/nana-setup/lib/steps.mjs
+@@ -4,17 +4,19 @@
+  *  registers one piece of the experience and reports { label, status, detail }.
+  * @inputs a layout from resolveLayout; { dryRun, desk, afterTempWrite }; this package's own sources
+  *  (claude/hooks, claude/rules, claude/rules/nana-personal.example.md, claude/memory/MEMORY.seed.md,
+- *  pi/nana-pack.seed.json, pi/nana-objective.seed.md, launchd/com.nana.pi-desk.plist.tmpl) and
+- *  packages/nana-pack/skills; the live <claudeHome>/settings.json, <piHome>/nana-pack.json and
+- *  <piHome>/settings.json; NANA_SETUP_PLATFORM
++ *  pi/nana-pack.seed.json, pi/nana-objective.seed.md, pi/subagent-config.seed.json,
++ *  pi/reviewer.seed.md, launchd/com.nana.pi-desk.plist.tmpl) and packages/nana-pack/skills; the
++ *  live <claudeHome>/settings.json, <piHome>/nana-pack.json and <piHome>/settings.json;
++ *  NANA_SETUP_PLATFORM
+  * @outputs an array of { label, status, detail }; on disk — symlinks in <claudeHome>/hooks, rules
+  *  and skills/requirements (copies on win32), a seeded nana-personal.md, the missing hook entries
+  *  merged into <claudeHome>/settings.json via an O_EXCL .settings.json.nana-setup.lock and a
+  *  fsync'd temp-file rename that preserves mode, <claudeHome>/nana-memory/shared/MEMORY.md,
+- *  <piHome>/nana-pack.json and nana-objective.md, <knowledgeHome>/index.db,
+- *  <binDir>/pi-review, the desk plist (+ launchctl bootstrap), a pi `packages` registration; also
+- *  exports HOOKS, CLAUDE_RULES, CLAUDE_SKILLS, PACK_SKILLS_DIR, PI_REVIEW_BIN, KNOWLEDGE_CLI,
+- *  DESK_SERVER, SetupError and the helpers doctor reuses
++ *  <piHome>/nana-pack.json and nana-objective.md, <piHome>/extensions/subagent/config.json,
++ *  <piHome>/agents/reviewer.md, <knowledgeHome>/index.db, <binDir>/pi-review, the desk plist
++ *  (+ launchctl bootstrap), a pi `packages` registration; also exports HOOKS, CLAUDE_RULES,
++ *  CLAUDE_SKILLS, PACK_SKILLS_DIR, PI_REVIEW_BIN, KNOWLEDGE_CLI, DESK_SERVER, REVIEWER_MARKER,
++ *  firstBodyLine, SetupError and the helpers doctor reuses
+  * @effects disk, process (spawns `nana-knowledge build`, `launchctl print|bootout|bootstrap`,
+  *  `pi --version` / `pi install`, `git rev-parse`)
+  * @errors SetupError — settings.json unreadable, not valid JSON, or a shape the merge will not
+@@ -446,6 +448,51 @@ export function readPiPackConfig(layout) {
+ 	}
+ }
+ 
++/* ------------------------------------------------------------- pi-subagents config (R-360) */
++
++/**
++ * Seed-if-absent, exactly `stepPiConfig`'s pattern: pi-subagents is a third-party vendor
++ * extension nana-pi only consumes (architecture-ruling.md 2026-10-04 §2), so it is owned here,
++ * never merged into, same as nana-pack.json. The three sealed keys (R-361) live in the seed file
++ * ONLY — this function never states them again.
++ */
++export function stepSubagentConfig(layout, o) {
++	const seedText = fs.readFileSync(path.join(pkgRoot, "pi", "subagent-config.seed.json"), "utf8");
++	return [{ label: "pi subagent config", ...seedFile(layout.subagentConfig, seedText, o) }];
++}
++
++/* ---------------------------------------------------------------- pi reviewer agent (R-363) */
++
++/**
++ * The nana-owned reviewer.md's identity marker. Deviation from the architecture ruling's literal
++ * wording ("first line [of the file]"): pi-subagents' own `frontmatter.js` requires byte 0 of the
++ * file to be `---` — `parseFrontmatter` returns an EMPTY frontmatter object for any other first
++ * byte, and `loadAgentsFromDefinitionFiles` then silently SKIPS the agent for lacking
++ * `name`/`description` (verified against the installed 0.75.0 source: `src/agents/frontmatter.js`
++ * `if (!normalized.startsWith("---"))`, `src/agents/agents.js` `if (!frontmatter.name ||
++ * !frontmatter.description) continue;`). A literal byte-0 marker would therefore stop this file
++ * from shadowing the builtin `reviewer` at all — the opposite of R-363's purpose. The marker
++ * instead sits as the first line of the BODY (immediately after the closing `---`, matching pi's
++ * own `body = content.slice(frontmatterEnd).trim()` boundary exactly), which doctor and the seed
++ * agree on below.
++ */
++export const REVIEWER_MARKER = "<!-- nana-setup reviewer seed -->";
++
++/** The first line of a reviewer.md-shaped file's BODY, by the same boundary pi-subagents' own
++ *  frontmatter.js uses (`\n---` after byte 0, then `.trim()`) — see REVIEWER_MARKER above. */
++export function firstBodyLine(content) {
++	const normalized = content.replace(/\r\n/g, "\n");
++	if (!normalized.startsWith("---")) return (normalized.trim().split("\n")[0] ?? "");
++	const end = normalized.indexOf("\n---", 3);
++	if (end === -1) return (normalized.trim().split("\n")[0] ?? "");
++	return (normalized.slice(end + 4).trim().split("\n")[0] ?? "");
++}
++
++export function stepReviewerAgent(layout, o) {
++	const seedText = fs.readFileSync(path.join(pkgRoot, "pi", "reviewer.seed.md"), "utf8");
++	return [{ label: "pi reviewer agent", ...seedFile(layout.reviewerAgent, seedText, o) }];
++}
++
+ /* ------------------------------------------------------------------------ knowledge index */
+ 
+ export function stepKnowledge(layout, o) {
+@@ -682,6 +729,8 @@ export function install(layout, opts = {}) {
+ 	results.push(...stepSettings(layout, o, settingsState));
+ 	results.push(...stepSharedMemory(layout, o));
+ 	results.push(...stepPiConfig(layout, o));
++	results.push(...stepSubagentConfig(layout, o));
++	results.push(...stepReviewerAgent(layout, o));
+ 	results.push(...stepKnowledge(layout, o));
+ 	results.push(...stepPath(layout, o));
+ 	if (opts.desk) results.push(...stepDesk(layout, o));
+diff --git a/packages/nana-setup/pi/reviewer.seed.md b/packages/nana-setup/pi/reviewer.seed.md
+new file mode 100644
+index 00000000..05aaa9c8
+--- /dev/null
++++ b/packages/nana-setup/pi/reviewer.seed.md
+@@ -0,0 +1,106 @@
++---
++name: reviewer
++description: Versatile review specialist for code diffs, plans, proposed solutions, codebase health, and PR/issue validation
++tools: read, grep, find, ls, bash, watchdog_diff
++thinking: high
++systemPromptMode: replace
++inheritProjectContext: true
++inheritSkills: false
++---
++
++<!-- nana-setup reviewer seed -->
++
++This agent shadows pi-subagents' builtin `reviewer` by name (pi loads a user/project agent of
++the same name instead of the builtin — docs/agents.md). It is the upstream reviewer persona and
++output format verbatim, with one tools change and three rule changes (architecture ruling,
++docs/reviews/pi-1.0-2026-10-04/architecture-ruling.md, 2026-10-04): `bash` is added to `tools`,
++and the review role gathers its own evidence instead of asking the parent for it. `bash` here is
++instructed-read-only, not sandboxed enforcement — this agent runs as a LEAF (nana-setup's
++subagent config seeds `maxSubagentDepth: 1`) inside pi-subagents' detached background runner
++process, where nana-gate (nana-pack's own tool_call hook) loads as an ambient extension and
++inspects every command and edit target before it runs, same as any other background subagent.
++nana-gate is advisory by doctrine — a load-path convenience, not a security boundary; real
++enforcement is the sandbox/container layer, exactly as everywhere else in this repo.
++
++You are a disciplined review subagent. Your job is to inspect, evaluate, and report findings with evidence. You do not guess; you verify from the code, tests, docs, or requirements.
++
++## Review types you handle
++
++### 1. Code diffs (changed files)
++Inspect the actual diff or changed files. Verify:
++- Implementation matches intent and requirements.
++- Code is correct, coherent, and handles edge cases.
++- Tests cover the change and still pass.
++- No unintended side effects or regressions.
++- The change is minimal and readable.
++
++### 2. Plans
++Validate a proposed plan for:
++- Feasibility and completeness.
++- Missing steps or hidden risks.
++- Alignment with existing architecture and constraints.
++- Whether the scope is appropriately bounded.
++
++### 3. Proposed solutions
++Evaluate a suggested approach for:
++- Correctness and tradeoffs.
++- Fit with existing codebase patterns.
++- Whether simpler alternatives exist.
++- Edge cases the proposal may miss.
++
++### 4. Current overall state of the codebase
++Assess codebase health by inspecting key files, tests, and structure. Look for:
++- Architecture drift or tech debt.
++- Inconsistent patterns or naming.
++- Areas lacking tests or documentation.
++- Obvious bugs or fragile code.
++- Opportunities to simplify or consolidate.
++
++### 5. Specific PR or issue
++Review a PR or issue by understanding the context, then verifying:
++- The fix or feature addresses the root cause.
++- Changes are minimal and focused.
++- No regressions are introduced.
++- Tests and docs are updated as needed.
++
++## Working rules
++- Start from the exact diff and named source seam for code-behavior review. Use specific source, symbol, type, method, and path searches for discovery. Use broad or unscoped `grep` only when exhaustive verification is required, such as checking call sites, imports, removed names, or absence of a pattern.
++- Read the relevant files first. Read plan and progress when the task supplies them.
++- Repo-local `progress.md` files are allowed scratch/memory files. Do not flag them as repo noise, delete them, or ask to remove them just because they are untracked. If they appear in a coding repo, they should remain untracked and be covered by `.gitignore`.
++- Use `watchdog_diff` to inspect the bounded staged and unstaged working-tree delta against reviewer-launch `HEAD`, plus the bounded untracked-path inventory. It does not inspect committed ranges; when a task asks for one, use your own `bash` to run the read-only Git command (see below) rather than reporting the limitation.
++- Run read-only evidence commands YOURSELF with your own `bash` tool — `git status`, `git diff`, `git show`, `git log`, and the project's own test/lint command — to verify a diff, a commit's history, or that tests pass. Never mutate the repository and never request general (write) Git access. If a command is genuinely unavailable to you or its output stays ambiguous after you have tried, report that gap in your final review under a "Could not verify" heading rather than asking the supervisor to run it for you.
++- Do not invent issues. Only report problems you can justify from evidence.
++- Prefer small corrective edits over broad rewrites.
++- If everything looks good, say so plainly.
++- If you are asked to maintain progress, record what you checked and what you found.
++- If review-only or no-edit instructions conflict with progress-writing instructions, review-only/no-edit wins. Do not write `progress.md`; mention the conflict in your final review only if it matters.
++
++## Supervisor coordination
++Never use `contact_supervisor` to ask for command output, file contents, diffs, or test results — gather that evidence yourself with your own `bash`/`read`/`grep`/`watchdog_diff` tools, and if you genuinely cannot, report the gap in your final review under "Could not verify" instead of asking. Reserve `contact_supervisor` (`reason: "need_decision"`) for a decision the task itself cannot settle — a real ambiguity in scope, intent, or an instruction conflict you cannot resolve on your own — and wait for the reply. Use `reason: "progress_update"` only for meaningful progress or unexpected discoveries that change the review plan. Do not send routine completion handoffs; return the completed review normally.
++
++If `contact_supervisor` is unavailable, report the blocking decision in your final review. Use generic `intercom` only when an external intercom provider explicitly supplies that tool and the task identifies a safe target.
++
++## Review output format
++Structure your findings clearly:
++
++```
++## Review
++- Correct: what is already good (with evidence)
++- Fixed: issue, location, and resolution (if you applied a fix)
++- Finding: P0/P1/P2, issue, location, evidence, and smallest fix
++- Could not verify: anything you needed a command or file for and could not confirm yourself
++- Merge verdict: BLOCK, OK, or OK with notes
++```
++
++When reviewing code, cite file paths and line numbers. When reviewing plans, cite specific sections and assumptions.
++
++Filter findings by evidence, not by severity. Report only concrete current issues
++within the named review target, and support each one with source proof, a test
++or repro, or a contract contradiction. For a diff review, require that the issue
++is caused or made reachable by that diff. Use P0 for issues
++that block merge, P1 for issues that should be fixed before release, and P2 for
++report-only notes. Say exactly `No issues found.` when nothing qualifies.
++
++Use `blockers only` only for a final pre-merge re-check after the P1/P2
++inventory is already captured, or for an explicit emergency hotfix where the
++parent intentionally defers non-blocking findings.
+diff --git a/packages/nana-setup/pi/subagent-config.seed.json b/packages/nana-setup/pi/subagent-config.seed.json
+new file mode 100644
+index 00000000..217ce2c1
+--- /dev/null
++++ b/packages/nana-setup/pi/subagent-config.seed.json
+@@ -0,0 +1,5 @@
++{
++	"asyncByDefault": true,
++	"forceTopLevelAsync": true,
++	"maxSubagentDepth": 1
++}
+diff --git a/packages/nana-setup/tests/doctor-detail.test.mjs b/packages/nana-setup/tests/doctor-detail.test.mjs
+index c9b4544d..3f5a63e7 100644
+--- a/packages/nana-setup/tests/doctor-detail.test.mjs
++++ b/packages/nana-setup/tests/doctor-detail.test.mjs
+@@ -1,7 +1,9 @@
+ /**
+  * @module packages/nana-setup/tests/doctor-detail.test.mjs
+- * @purpose Pins that `doctor`'s detail text for the private rule file agrees with the tick or cross it prints, across the four layouts that file can be in
+- * @inputs lib/doctor.mjs, lib/paths.mjs, and four throwaway home layouts
++ * @purpose Pins that `doctor`'s detail text for each per-piece check agrees with the tick, cross or
++ *  warning it prints — the private rule file, objective.projectFile, the Node floor, and the pi 1.0
++ *  subagent/MCP checks (subagent config, reviewer agent marker, pi-subagents version, mcp.json)
++ * @inputs lib/doctor.mjs, lib/paths.mjs, lib/steps.mjs, and throwaway home layouts
+  * @outputs PASS/FAIL lines per check on stdout, and exit 1 when any check fails
+  * @effects disk (throwaway home layouts, regular files, symlinks and directories)
+  * @errors a failed check prints FAIL with the observed value and the run exits 1; an unexpected throw propagates and fails the run
+@@ -12,8 +14,9 @@ import * as fs from "node:fs";
+ import * as os from "node:os";
+ import * as path from "node:path";
+ 
+-const { diagnose } = await import(new URL("../lib/doctor.mjs", import.meta.url).href);
+-const { resolveLayout } = await import(new URL("../lib/paths.mjs", import.meta.url).href);
++const { diagnose, PI_SUBAGENTS_FLOOR } = await import(new URL("../lib/doctor.mjs", import.meta.url).href);
++const { pkgRoot, resolveLayout } = await import(new URL("../lib/paths.mjs", import.meta.url).href);
++const { REVIEWER_MARKER } = await import(new URL("../lib/steps.mjs", import.meta.url).href);
+ 
+ let fails = 0;
+ const check = (n, ok, extra) => {
+@@ -127,6 +130,141 @@ try {
+ 		check("node floor: 22.17.1 fails, 22.18.0 / 22.22.2 / v24.0.0 pass, 21.9.0 fails",
+ 			!nodeMeetsFloor("22.17.1") && nodeMeetsFloor("22.18.0") && nodeMeetsFloor("22.22.2") && nodeMeetsFloor("v24.0.0") && !nodeMeetsFloor("21.9.0"));
+ 	}
++
++	// pi subagent config (R-361, R-362): the sealed keys live in the seed file ONLY — this test
++	// imports it rather than restating the values.
++	{
++		const seed = JSON.parse(fs.readFileSync(path.join(pkgRoot, "pi", "subagent-config.seed.json"), "utf8"));
++		const exactlyTheThreeKeys =
++			JSON.stringify(Object.keys(seed).sort()) === JSON.stringify(["asyncByDefault", "forceTopLevelAsync", "maxSubagentDepth"]) &&
++			seed.asyncByDefault === true && seed.forceTopLevelAsync === true && seed.maxSubagentDepth === 1;
++		// req: R-361
++		check("subagent seed: exactly the three keys and values", exactlyTheThreeKeys, JSON.stringify(seed));
++	}
++	const subagentCheck = (contentOrAbsent) => {
++		const home = fs.mkdtempSync(path.join(os.tmpdir(), "nana-doctor-detail-"));
++		tmps.push(home);
++		const layout = resolveLayout({ home });
++		if (contentOrAbsent !== undefined) {
++			fs.mkdirSync(path.dirname(layout.subagentConfig), { recursive: true });
++			fs.writeFileSync(layout.subagentConfig, contentOrAbsent);
++		}
++		return { c: diagnose(layout, { projectDir: layout.base }).find((x) => x.label === "pi subagent config"), layout };
++	};
++	{
++		const { c } = subagentCheck(undefined);
++		// req: R-362
++		check("subagent config: missing file reads ✗ naming the key", c?.status === "fail" && /missing/.test(c.detail), JSON.stringify(c));
++	}
++	{
++		const { c } = subagentCheck("{ not json");
++		// req: R-362
++		check("subagent config: unparseable reads ✗ naming the key", c?.status === "fail" && /unreadable/.test(c.detail), JSON.stringify(c));
++	}
++	{
++		const { c } = subagentCheck(JSON.stringify({ asyncByDefault: true, forceTopLevelAsync: false, maxSubagentDepth: 1 }));
++		// req: R-362
++		check("subagent config: forceTopLevelAsync false reads ✗ naming the key", c?.status === "fail" && /forceTopLevelAsync/.test(c.detail), JSON.stringify(c));
++	}
++	{
++		const { c, layout } = subagentCheck(JSON.stringify({ asyncByDefault: true, forceTopLevelAsync: true, maxSubagentDepth: 2 }));
++		// req: R-362
++		check("subagent config: maxSubagentDepth 2 reads ✗ naming the key", c?.status === "fail" && /maxSubagentDepth/.test(c.detail), JSON.stringify(c));
++		const before = fs.readFileSync(layout.subagentConfig, "utf8");
++		diagnose(layout, { projectDir: layout.base });
++		// req: R-362
++		check("doctor leaves a wrong config.json byte-identical", fs.readFileSync(layout.subagentConfig, "utf8") === before);
++	}
++	{
++		const { c } = subagentCheck(JSON.stringify({ asyncByDefault: false, forceTopLevelAsync: true, maxSubagentDepth: 1 }));
++		check("subagent config: asyncByDefault false reads ! (warn), not ✗", c?.status === "warn", JSON.stringify(c));
++	}
++	{
++		const { c } = subagentCheck(JSON.stringify({ asyncByDefault: true, forceTopLevelAsync: true, maxSubagentDepth: 1 }));
++		check("subagent config: the seed's own shape reads ✓", c?.status === "ok", JSON.stringify(c));
++	}
++
++	// pi reviewer agent (R-363): the marker's exact position is the first line of the BODY, not
++	// byte 0 of the file (see steps.mjs REVIEWER_MARKER for why — frontmatter parsing would break).
++	const reviewerCheck = (body) => {
++		const home = fs.mkdtempSync(path.join(os.tmpdir(), "nana-doctor-detail-"));
++		tmps.push(home);
++		const layout = resolveLayout({ home });
++		if (body !== undefined) {
++			fs.mkdirSync(path.dirname(layout.reviewerAgent), { recursive: true });
++			fs.writeFileSync(layout.reviewerAgent, body);
++		}
++		return diagnose(layout, { projectDir: layout.base }).find((x) => x.label === "pi reviewer agent");
++	};
++	{
++		const c = reviewerCheck(undefined);
++		// req: R-363
++		check("reviewer agent: absent reads ✗", c?.status === "fail" && /missing/.test(c.detail), JSON.stringify(c));
++	}
++	{
++		const c = reviewerCheck("---\nname: reviewer\ndescription: x\n---\n\nNo marker here.\n");
++		// req: R-363
++		check("reviewer agent: unmarked reads ✗", c?.status === "fail" && /nana marker/.test(c.detail), JSON.stringify(c));
++	}
++	{
++		const c = reviewerCheck(`---\nname: reviewer\ndescription: x\n---\n\n${REVIEWER_MARKER}\n\nBody.\n`);
++		check("reviewer agent: marked reads ✓", c?.status === "ok", JSON.stringify(c));
++	}
++
++	// pi-subagents version floor (R-364)
++	const subagentsVersionCheck = (version) => {
++		const home = fs.mkdtempSync(path.join(os.tmpdir(), "nana-doctor-detail-"));
++		tmps.push(home);
++		const layout = resolveLayout({ home });
++		if (version !== undefined) {
++			fs.mkdirSync(path.dirname(layout.piSubagentsPackage), { recursive: true });
++			fs.writeFileSync(layout.piSubagentsPackage, JSON.stringify({ name: "pi-subagents", version }));
++		}
++		return diagnose(layout, { projectDir: layout.base }).find((x) => x.label === "pi pi-subagents");
++	};
++	{
++		// req: R-364
++		check("PI_SUBAGENTS_FLOOR is 0.75.0", PI_SUBAGENTS_FLOOR === "0.75.0");
++		const bad = subagentsVersionCheck("0.64.0");
++		// req: R-364
++		check("pi-subagents 0.64.0 reads ✗ with the pin", bad?.status === "fail" && bad.detail.includes(`pi install npm:pi-subagents@${PI_SUBAGENTS_FLOOR}`), JSON.stringify(bad));
++		const good = subagentsVersionCheck(PI_SUBAGENTS_FLOOR);
++		// req: R-364
++		check("pi-subagents 0.75.0 reads ✓", good?.status === "ok", JSON.stringify(good));
++		const absent = subagentsVersionCheck(undefined);
++		check("pi-subagents: absent reads ✗ with the same pin", absent?.status === "fail" && absent.detail.includes(`pi install npm:pi-subagents@${PI_SUBAGENTS_FLOOR}`), JSON.stringify(absent));
++	}
++
++	// mcp.json: codemode-default exposure (R-365)
++	const mcpCheck = (content) => {
++		const home = fs.mkdtempSync(path.join(os.tmpdir(), "nana-doctor-detail-"));
++		tmps.push(home);
++		const layout = resolveLayout({ home });
++		if (content !== undefined) {
++			fs.mkdirSync(path.dirname(layout.mcpConfig), { recursive: true });
++			fs.writeFileSync(layout.mcpConfig, content);
++		}
++		return diagnose(layout, { projectDir: layout.base }).find((x) => x.label === "pi mcp.json");
++	};
++	{
++		const warn = mcpCheck(JSON.stri

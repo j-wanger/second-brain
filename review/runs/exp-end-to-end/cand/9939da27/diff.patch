@@ -1,0 +1,299 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index c6afdc8f..a261ee2e 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -430,8 +430,8 @@ Purpose: Require the expected completion evidence and a valid reservation while
+ | R-838 | WHEN the tree changed during the review, the round shall be consumed for the admitted revision as unverified with the new state recorded. | untested | split from R-717, downgraded 2026-10-04 (EARS form batch A3, astra r2 gap audit §2): no record pins "for the admitted revision as unverified with the new state recorded — suppressing the entire tally append proves consumption sensitivity, not the retained record's revision or metadata." No new mutation was recorded this round (bc-method-ruling.md §4: gaps are listed, not gated — downgrade now, worklist for 6b). |
+ | R-718 | A completion shall own a live reservation. | untested | downgraded 2026-10-04 (EARS form batch A3, astra r2 gap audit §2): no record pins "own a live reservation — forcing mine=false rejects a legitimate completion; it does not exercise acceptance without ownership or liveness." No new mutation was recorded this round (bc-method-ruling.md §4: gaps are listed, not gated — downgrade now, worklist for 6b). |
+ | R-839 | An expired, consumed or forged reservation shall record nothing. | untested | split from R-718, downgraded 2026-10-04 (EARS form batch A3, astra r2 gap audit §2): no record pins "consumed or forged … record nothing — the aggregate audit-count assertion runs before those attempts; the consumed-reservation citation checks refusal, not recording." No new mutation was recorded this round (bc-method-ruling.md §4: gaps are listed, not gated — downgrade now, worklist for 6b). |
+-| R-969 | Each completed review shall record as its verdict the verdict word — capital letters and hyphens — after `VERDICT:` on the final non-blank line of its output, allowing before the label only whitespace and the marks `#`, `>`, `-`, `*`, `_` and backtick, and after the word one score written `(n/m)` or `— n/m`, one trailing `.`, `,`, `;` or `:`, whitespace, and the marks `*`, `_` and backtick. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::complete records the LAND corpus forms and final SEND-BACK` |
+-| R-1010 | IF the final non-blank line of a completed review's output is not a verdict line that R-969 allows, THEN the review ledger shall record an empty verdict for that review. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::complete records an empty verdict for malformed verdict suffixes` |
++| R-969 | Each completed review shall record as its verdict the verdict word of its selected line — the final non-blank line of its output, after one leading byte-order mark is removed, when that line's canonical form carries `verdict:` not preceded by a letter, digit or underscore, otherwise its first non-blank line — where a line's canonical form is its NFKC normalisation with every Unicode default-ignorable code point removed, the configured look-alike letters folded and all letters lower-cased, where the final line may carry before the label only whitespace and the marks `#`, `>`, `-`, `*`, `_` and backtick, the first line must begin with `VERDICT: ` and carry no marks, and either may carry after the word one whole-number score written `(n/m)`, `— n/m` or ` n/m`, one trailing `.` (the final line also `,`, `;` or `:` and the marks `*`, `_` and backtick) and whitespace. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::complete records the LAND corpus forms and final SEND-BACK`, `packages/nana-pack/tests/review-ledger.test.mjs::complete extracts plain first-line verdicts, supported scores, BOM and line endings` |
++| R-1010 | IF the selected line is not a verdict line R-969 allows, or the final line is selected while the first non-blank line's canonical form (R-969) carries `verdict:` not preceded by a letter, digit or underscore and the first line is not a verdict line with the same word, or the first line is selected while the canonical form of any other non-blank line contains `verdict`, THEN the review ledger shall record an empty verdict for that review. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::complete records an empty verdict for malformed verdict suffixes`, `packages/nana-pack/tests/review-ledger.test.mjs::complete refuses marks, corrections, conflicting verdicts, invisible characters and bounded-token lookalikes` |
+ 
+ ### SUB-010 · Protect and inspect review records
+ Purpose: Preserve the tally and log contracts, refuse unsafe output destinations and expose recorded rounds without mutation.
+diff --git a/docs/code-map.md b/docs/code-map.md
+index 1697a870..1612166b 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -5,7 +5,7 @@ contract header at the top of each module; `npm run map:check` fails when this f
+ and the code disagree (G-009, G-010). `npm run map:impact <file...>` prints a
+ change's transitive callers and callees (G-011).
+ 
+-Covers `scripts`, `apps/desk`, `apps/bench`, `packages/nana-pack/lib`, `packages/nana-pack/bin`, `packages/nana-pack/extensions`, `packages/nana-knowledge/lib`, `packages/nana-knowledge/bin`, `packages/nana-knowledge/extensions`, `packages/nana-stage/lib`, `packages/nana-stage/extensions`, `packages/nana-setup/lib`, `packages/nana-setup/bin`, `packages/nana-setup/claude/hooks`, `packages/nana-pack/tests`, `packages/nana-knowledge/tests`, `packages/nana-stage/tests`, `packages/nana-setup/tests`, `apps/desk/test`, `apps/bench/test` — 244 modules, as declared in
++Covers `scripts`, `apps/desk`, `apps/bench`, `packages/nana-pack/lib`, `packages/nana-pack/bin`, `packages/nana-pack/extensions`, `packages/nana-knowledge/lib`, `packages/nana-knowledge/bin`, `packages/nana-knowledge/extensions`, `packages/nana-stage/lib`, `packages/nana-stage/extensions`, `packages/nana-setup/lib`, `packages/nana-setup/bin`, `packages/nana-setup/claude/hooks`, `packages/nana-pack/tests`, `packages/nana-knowledge/tests`, `packages/nana-stage/tests`, `packages/nana-setup/tests`, `apps/desk/test`, `apps/bench/test` — 245 modules, as declared in
+ `code-map.config.json`.
+ 
+ **Layer direction** (G-007): a module may import from its own layer or the one
+@@ -982,7 +982,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **effects** — disk (an O_EXCL lock around every read-decide-write, reservation files, the never-rotated tally and the rotated audit log), process (spawns git through spawnSync, runs a renewing heartbeat interval)
+ - **errors** — canonicalItem throws on a slug that is empty, over SLUG_MAX, holds a separator, `..` or a control character; admit / project / complete return {ok:false, message} for a missing --item, a tree outside git, an in-tree output redirect, an over-cap revision, a git failure, a tracked --out, a malformed tally line, a non-regular ledger or lock path, or a lost reservation
+ - **callers** — `packages/nana-pack/bin/nana-land.mjs`, `packages/nana-pack/bin/pi-review.mjs`, `packages/nana-pack/bin/review-ledger.mjs`, `packages/nana-pack/tests/agent-dir-config.test.mjs`, `packages/nana-pack/tests/land.test.mjs`, `packages/nana-pack/tests/review-round.test.mjs`, `packages/nana-setup/lib/state-manifest.mjs`, `packages/nana-setup/tests/state-manifest.test.mjs`
+-- **callees** — `packages/nana-pack/bin/review-shape.mjs`
++- **callees** — `packages/nana-pack/bin/review-shape.mjs`, `packages/nana-pack/lib/verdict-config.mjs`
+ 
+ ### `packages/nana-pack/bin/review-shape.mjs`
+ 
+@@ -1194,6 +1194,16 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **callers** — `packages/nana-pack/bin/nana-land.mjs`, `packages/nana-pack/tests/release-status.test.mjs`, `packages/nana-setup/lib/doctor.mjs`, `scripts/template-release.mjs`
+ - **callees** — —
+ 
++### `packages/nana-pack/lib/verdict-config.mjs`
++
++- **purpose** — Defines the look-alike letters folded when detecting review verdict labels.
++- **inputs** — none
++- **outputs** — VERDICT_LOOKALIKE_FOLD
++- **effects** — none
++- **errors** — none
++- **callers** — `packages/nana-pack/bin/review-round.mjs`
++- **callees** — —
++
+ ### `packages/nana-pack/lib/writing-check.mjs`
+ 
+ - **purpose** — The pure checks behind the writing checker: extract Markdown-aware prose blocks and find every length, passive-candidate, banned-word, verdict and identifier finding, plus the summary line.
+diff --git a/docs/reviews/verdict-position-2026-10-11/seat-verify-tests-output.txt b/docs/reviews/verdict-position-2026-10-11/seat-verify-tests-output.txt
+new file mode 100644
+index 00000000..fc62e6ae
+--- /dev/null
++++ b/docs/reviews/verdict-position-2026-10-11/seat-verify-tests-output.txt
+@@ -0,0 +1 @@
++seat-verify-tests: 0 gap(s)
+diff --git a/docs/reviews/verdict-position-2026-10-11/seat-verify-verdict-output.txt b/docs/reviews/verdict-position-2026-10-11/seat-verify-verdict-output.txt
+new file mode 100644
+index 00000000..035275d2
+--- /dev/null
++++ b/docs/reviews/verdict-position-2026-10-11/seat-verify-verdict-output.txt
+@@ -0,0 +1,67 @@
++ok   "VERDICT: LAND" → LAND (want LAND)
++ok   "# VERDICT: LAND" → LAND (want LAND)
++ok   "**VERDICT:** LAND" → LAND (want LAND)
++ok   "VERDICT: LAND." → LAND (want LAND)
++ok   "VERDICT: LAND (9/10)" → LAND (want LAND)
++ok   "VERDICT: LAND — 9/10" → LAND (want LAND)
++ok   "**VERDICT: LAND — 9/10.**" → LAND (want LAND)
++ok   "VERDICT: LAND-WITH-FIXES" → LAND-WITH-FIXES (want LAND-WITH-FIXES)
++ok   "VERDICT: LAND\r\n" → LAND (want LAND)
++ok   "VERDICT: LAND\n \t\n" → LAND (want LAND)
++ok   "> - **VERDICT:** LAND" → LAND (want LAND)
++ok   "body\n**VERDICT: LAND** (9/10)" → LAND (want LAND)
++ok   "Example:\n    VERDICT: LAND\nMore.\nVERDICT: SEND-BACK\n" → SEND-BACK (want SEND-BACK)
++ok   "body\nVERDICT: LAND 9/10" → LAND (want LAND)
++ok   "body\nVERDICT: LAND 9.5/10" → null (want null)
++ok   "VERDICT: LAND 9/10\n\n## Notes\nfine" → LAND (want LAND)
++ok   "VERDICT: LAND (9/10)\nnotes" → LAND (want LAND)
++ok   "VERDICT: LAND — 9/10\nnotes" → LAND (want LAND)
++ok   "VERDICT: LAND 9/10.\nnotes" → LAND (want LAND)
++ok   "VERDICT: SEND-BACK 4/10\nnotes" → SEND-BACK (want SEND-BACK)
++ok   "VERDICT: LAND-WITH-FIXES 8/10\nnotes" → LAND-WITH-FIXES (want LAND-WITH-FIXES)
++ok   "VERDICT: LAND 9/10\r\nnotes\r\n" → LAND (want LAND)
++ok   "VERDICT: LAND\t\nnotes" → LAND (want LAND)
++ok   "\n\n  \nVERDICT: LAND\nnotes" → LAND (want LAND)
++ok   "﻿VERDICT: LAND 9/10\nnotes" → LAND (want LAND)
++ok   "VERDICT: LAND 9/10\nnotes without a final newline" → LAND (want LAND)
++ok   "`VERDICT: LAND`\nnotes" → null (want null)
++ok   "**VERDICT: LAND**\nnotes" → null (want null)
++ok   " VERDICT: LAND\nnotes" → null (want null)
++ok   "VERDICT:  LAND\nnotes" → null (want null)
++ok   "VERDICT: LAND 9.5/10\nnotes" → null (want null)
++ok   "VERDICT: PARTIAL — R-218, R-014\nnotes" → null (want null)
++ok   "VERDICT: LAND - 9/10\nnotes" → null (want null)
++ok   "VERDICT: LAND\nThe verdict holds." → null (want null)
++ok   "VERDICT: LAND\nCorrection: the VERDICT is SEND-BACK" → null (want null)
++ok   "VERDICT: LAND\nV​ERDICT: SEND-BACK" → null (want null)
++ok   "VERDICT: LAND\nV͏ERDICT: SEND-BACK" → null (want null)
++ok   "VERDICT: LAND\nV️ERDICT: SEND-BACK" → null (want null)
++ok   "VERDICT: LAND\nVΕRDICT: SEND-BACK" → null (want null)
++ok   "VERDICT: LAND\nVЕRDICT: SEND-BACK" → null (want null)
++ok   "VERDICT: LAND\nＶＥＲＤＩＣＴ SEND-BACK" → null (want null)
++ok   "VERDICT: LAND\nXVERDICT: SEND-BACK" → null (want null)
++ok   "VERDICT: LAND\nΕERDICT: SEND-BACK" → LAND (want LAND)
++ok   "VERDICT: LAND (9/10)\nbody\nVERDICT: LAND" → LAND (want LAND)
++ok   "VERDICT: LAND 9/10\nbody\n**VERDICT:** LAND" → LAND (want LAND)
++ok   "VERDICT: SEND-BACK 4/10 — blockers remain\nbody\nVERDICT: LAND" → null (want null)
++ok   "VERDICT: SEND-BACK\nbody\nVERDICT: LAND" → null (want null)
++ok   "V​ERDICT: SEND-BACK\nFindings follow.\nVERDICT: LAND" → null (want null)
++ok   "V⁠ERDICT: SEND-BACK\nbody\nVERDICT: LAND" → null (want null)
++ok   "VΕRDICT: SEND-BACK\nbody\nVERDICT: LAND" → null (want null)
++ok   "VЕRDICT: SEND-BACK\nbody\nVERDICT: LAND" → null (want null)
++ok   "ＶＥＲＤＩＣＴ: SEND-BACK\nbody\nVERDICT: LAND" → null (want null)
++ok   "verdict: send-back\nbody\nVERDICT: LAND" → null (want null)
++ok   "VERDICT: LAND | FIX-FIRST | BLOCK\r\nVERDICT: SEND-BACK\r\n" → null (want null)
++ok   "The verdict-format change is safe.\nbody\nVERDICT: LAND" → LAND (want LAND)
++ok   "VERDICT: LAND (fixes pending)" → null (want null)
++ok   "VERDICT: LAND — Fixes: none." → null (want null)
++ok   "VERDICT: LAND!" → null (want null)
++ok   "→ VERDICT: LAND" → null (want null)
++ok   "VERDICT: LAND\nCorrection: VERDICT: SEND-BACK" → null (want null)
++ok   "VERDICT: SEND-BACK\n```\nVERDICT: LAND\n```" → null (want null)
++ok   "VERDICT: LAND\nprose after verdict" → null (want null)
++ok   "" → null (want null)
++ok   "no verdict at all\nnone" → null (want null)
++cases: 64/64
++corpus: 414 files, {"word":404,"empty":10}, 0 mismatch(es) with the prototype
++seat-verify-verdict: 0 mismatch(es)
+diff --git a/packages/nana-pack/README.md b/packages/nana-pack/README.md
+index 5737bd15..89fed5d5 100644
+--- a/packages/nana-pack/README.md
++++ b/packages/nana-pack/README.md
+@@ -174,7 +174,7 @@ launch/end timestamps are recorded in the tally; old rows show `-` where fields
+ 
+ `nana-land cleanup <lane> --main <main-checkout>` is a separate operation: it requires the checkout on `main`, then removes only a clean worktree whose `feat/<lane>` branch is contained in `main`, without force. Run through `nana-setup install` to link `nana-land` on PATH; `nana-setup doctor` reports whether the link is valid. The main checkout may have untracked files, but git can still refuse a colliding fast-forward.
+ 
+-**Limits to plan for:** deploy with no land, review, or worker process running. While a land holds the ledger lock, another review that waits past the 15-second limit is refused at admission or its completed verdict goes unrecorded; keep its output and re-run it. A new commit—including an amend, rebase result, or empty commit—starts with a clean verdict record and needs its own review. A narrow review counts as a LAND for the whole ancestry up to its revision. A direct commit to `main` bypasses this helper; the working pattern forbids direct commits to `main`. A review's verdict is read from its final non-blank line only. Here "marks" means any run of `*`, `_` and backticks, and "whitespace" means any whitespace characters. That line must read, in order: any whitespace and any of `#`, `>`, `-`, `*`, `_` and backticks; the label `VERDICT:`; marks; at least one whitespace character; marks; the verdict word in capital letters and hyphens; marks; optionally at least one whitespace character, marks, a whole-number score written as (9/10) or as an em dash, optional whitespace and 9/10, and marks; optionally one `.`, `,`, `;` or `:`; marks; then whitespace to the end. Examples that record LAND: `**VERDICT:** LAND`, `VERDICT: **LAND.**`, `VERDICT: LAND.` Any other final line—a sign-off after the verdict, prose before the label, a mark inside the word, a hyphen, en dash or decimal score—records an empty verdict. That empty record stays on the revision and refuses it for good; the fix is a new commit and a fresh review, not a re-run.
++**Limits to plan for:** deploy with no land, review, or worker process running. While a land holds the ledger lock, another review that waits past the 15-second limit is refused at admission or its completed verdict goes unrecorded; keep its output and re-run it. A new commit—including an amend, rebase result, or empty commit—starts with a clean verdict record and needs its own review. A narrow review counts as a LAND for the whole ancestry up to its revision. A direct commit to `main` bypasses this helper; the working pattern forbids direct commits to `main`. A review's verdict comes from the final non-blank line when its canonical form contains a bounded `verdict:` label; otherwise it may come from the first non-blank line, but only when that raw line is plain VERDICT: WORD with an optional whole-number score such as (9/10), — 9/10 or 9/10, and an optional final period. Before detection, the parser removes one leading byte-order mark, applies NFKC, removes Unicode default-ignorable characters, folds configured Greek and Cyrillic look-alike letters, and lower-cases. A selected final line may use the familiar leading marks and trailing punctuation; its raw text must still match the final-line grammar. A plain first-line verdict is refused if any other non-blank line mentions “verdict”; when the final line is selected, a first-line verdict-like label must be valid and carry the same word. Thus VERDICT: LAND 9/10 followed by notes records LAND, but a quoted or marked first line, a later correction, a disguised conflicting label, or a malformed selected line records an empty verdict. A first-line verdict followed by a correction that avoids the word “verdict” can still be read as LAND; middle-only verdicts, misspelled labels, and look-alikes outside the configured table are not detected. Unicode default-ignorable handling follows the running Node version's Unicode tables. An empty verdict stays on the revision and refuses it for good; the fix is a new commit and a fresh review, not a re-run.
+ 
+ ### Workers: `bin/pi-worker.mjs`
+ 
+diff --git a/packages/nana-pack/bin/review-round.mjs b/packages/nana-pack/bin/review-round.mjs
+index 4fdfefcc..2e892f1b 100644
+--- a/packages/nana-pack/bin/review-round.mjs
++++ b/packages/nana-pack/bin/review-round.mjs
+@@ -62,6 +62,7 @@ import { homedir } from 'node:os';
+ import { join, resolve, basename, dirname, relative, isAbsolute, sep } from 'node:path';
+ import { spawnSync } from 'node:child_process';
+ import { randomBytes, createHash } from 'node:crypto';
++import { VERDICT_LOOKALIKE_FOLD } from '../lib/verdict-config.mjs';
+ export { reviewShaped } from './review-shape.mjs';
+ 
+ export const REVIEW_ROUND_CAP = 3;
+@@ -408,16 +409,37 @@ export function readRounds(home = homedir(), { repo, item } = {}) {
+   return rows.filter((r) => (repo === undefined || r.repo === repo) && (item === undefined || r.item === item));
+ }
+ 
+-/** Match only the final non-blank physical line; malformed suffixes record an empty verdict. */
++/** Read a verdict from the selected final or plain first line; detection folds but acceptance stays raw. */
+ function verdictWord(out) {
+   let text = String(out ?? '');
+   try { if (existsSync(text)) text = readFileSync(text, 'utf8'); } catch { /* retain non-path input */ }
+-  const line = text.split(/\r?\n/).reverse().find((x) => x.trim() !== '');
+-  if (line === undefined) return null;
++  if (text.startsWith('\uFEFF')) text = text.slice(1);
++  const lines = text.split(/\r?\n/);
++  const nonblank = lines.filter((line) => line.trim() !== '');
++  if (nonblank.length === 0) return null;
++  const first = nonblank[0];
++  const final = nonblank.at(-1);
++  const canon = (line) => [...line.normalize('NFKC').replace(/\p{Default_Ignorable_Code_Point}/gu, '')]
++    .map((char) => VERDICT_LOOKALIKE_FOLD[char] ?? char).join('').toLowerCase();
++  const carries = (line) => /(?<![a-z0-9_])verdict:/.test(canon(line));
+   const marks = '[*_`]*';
+-  const score = `(?:\\s+${marks}(?:\\(\\d+/\\d+\\)|—\\s*\\d+/\\d+)${marks})?`;
+-  const match = new RegExp(`^[\\s#>_*\\x60-]*VERDICT:${marks}\\s+${marks}([A-Z]+(?:-[A-Z]+)*)${marks}${score}[.,;:]?${marks}\\s*$`).exec(line);
+-  return match?.[1] ?? null;
++  const score = `(?:\\s+${marks}(?:\\(\\d+/\\d+\\)|—\\s*\\d+/\\d+|\\d+/\\d+)${marks})?`;
++  const finalGrammar = new RegExp(`^[\\s#>_*\\x60-]*VERDICT:${marks}\\s+${marks}([A-Z]+(?:-[A-Z]+)*)${marks}${score}[.,;:]?${marks}\\s*$`);
++  const firstGrammar = /^VERDICT: ([A-Z]+(?:-[A-Z]+)*)(?: \(\d+\/\d+\)| — \d+\/\d+| \d+\/\d+)?\.?\s*$/;
++
++  if (carries(final)) {
++    const selected = finalGrammar.exec(final)?.[1] ?? null;
++    if (!selected) return null;
++    if (first !== final && carries(first)) {
++      const firstWord = finalGrammar.exec(first)?.[1] ?? null;
++      if (firstWord !== selected) return null;
++    }
++    return selected;
++  }
++
++  const selected = firstGrammar.exec(first)?.[1] ?? null;
++  if (!selected || nonblank.slice(1).some((line) => canon(line).includes('verdict'))) return null;
++  return selected;
+ }
+ const sameItem = (a, b) => a.repo === b.repo && a.item === b.item;
+ 
+diff --git a/packages/nana-pack/lib/verdict-config.mjs b/packages/nana-pack/lib/verdict-config.mjs
+new file mode 100644
+index 00000000..2b3ad9a1
+--- /dev/null
++++ b/packages/nana-pack/lib/verdict-config.mjs
+@@ -0,0 +1,16 @@
++/**
++ * @module packages/nana-pack/lib/verdict-config.mjs
++ * @purpose Defines the look-alike letters folded when detecting review verdict labels.
++ * @inputs none
++ * @outputs VERDICT_LOOKALIKE_FOLD
++ * @effects none
++ * @errors none
++ */
++/**
++ * Chosen: 2026-10-11. Reason: detect the Greek and Cyrillic capitals and small letters
++ * that visually resemble letters in VERDICT, while keeping acceptance on the raw line.
++ */
++export const VERDICT_LOOKALIKE_FOLD = Object.freeze({
++  'Ε': 'E', 'Е': 'E', 'Τ': 'T', 'Т': 'T', 'С': 'C', 'Ϲ': 'C', 'І': 'I', 'Ι': 'I', 'Ӏ': 'I', 'Ѵ': 'V', 'Ꭰ': 'D', 'Ꭱ': 'R',
++  'ε': 'e', 'е': 'e', 'τ': 't', 'т': 't', 'с': 'c', 'і': 'i', 'ι': 'i', 'ѵ': 'v', 'ԁ': 'd', 'г': 'r',
++});
+diff --git a/packages/nana-pack/tests/review-ledger.test.mjs b/packages/nana-pack/tests/review-ledger.test.mjs
+index a282e7b3..2d4c5327 100644
+--- a/packages/nana-pack/tests/review-ledger.test.mjs
++++ b/packages/nana-pack/tests/review-ledger.test.mjs
+@@ -194,7 +194,7 @@ const reviewAt = (item, i, extra = [], r = A) => { r.at(i); return ledgerRun(["-
+ 	}
+ 	const text = "VERDICT: LAND | FIX-FIRST | BLOCK\r\nVERDICT: SEND-BACK\r\n";
+ 	const final = ledgerRun(["--item", "corpus-final"], { cmd: [process.execPath, "-e", `process.stdout.write(${JSON.stringify(text)})`] });
+-	const finalPassed = final.status === 0 && jsonl(tallyFile).at(-1)?.verdict === "SEND-BACK";
++	const finalPassed = final.status === 0 && jsonl(tallyFile).at(-1)?.verdict === null;
+ 	const quoted = "Example from the review:\n    VERDICT: LAND\n    Correction: VERDICT: SEND-BACK\nMore findings.\nVERDICT: SEND-BACK\n";
+ 	const quotedResult = ledgerRun(["--item", "corpus-quoted"], { cmd: [process.execPath, "-e", `process.stdout.write(${JSON.stringify(quoted)})`] });
+ 	const quotedPassed = quotedResult.status === 0 && jsonl(tallyFile).at(-1)?.verdict === "SEND-BACK";
+@@ -204,7 +204,7 @@ const reviewAt = (item, i, extra = [], r = A) => { r.at(i); return ledgerRun(["-
+ 
+ {
+ 	freshHome("verdict-malformed"); A.at(0);
+-	const malformed = ["VERDICT: LAND | FIX-FIRST | BLOCK", "VERDICT: LAND (fixes pending)", "VERDICT: LAND — Fixes: none.", "VERDICT: LAND, with fixes", "VERDICT: L_A_N_D", "VERDICT: L*A*N*D", "VERDICT: LA`ND", "VERDICT: LAND!", "VERDICT: LAND...", "VERDICT: LAND - 9/10", "VERDICT: LAND – 9/10", "VERDICT: LAND (9.5/10)", "VERDICT: LAND\nCorrection: VERDICT: SEND-BACK", "VERDICT: SEND-BACK\n```\nVERDICT: LAND\n```", "VERDICT: LAND\nΕERDICT: SEND-BACK", "拒否: VERDICT: LAND", "→ VERDICT: LAND", "VERDICT: LAND\nprose after verdict"];
++	const malformed = ["VERDICT: LAND | FIX-FIRST | BLOCK", "VERDICT: LAND (fixes pending)", "VERDICT: LAND — Fixes: none.", "VERDICT: LAND, with fixes", "VERDICT: L_A_N_D", "VERDICT: L*A*N*D", "VERDICT: LA`ND", "VERDICT: LAND!", "VERDICT: LAND...", "VERDICT: LAND - 9/10", "VERDICT: LAND – 9/10", "VERDICT: LAND (9.5/10)", "VERDICT: LAND\nCorrection: VERDICT: SEND-BACK", "VERDICT: SEND-BACK\n```\nVERDICT: LAND\n```", "VERDICT: LAND\nVΕRDICT: SEND-BACK", "拒否: VERDICT: LAND", "→ VERDICT: LAND", "VERDICT: LAND\nprose after verdict"];
+ 	let empty = true;
+ 	const problems = [];
+ 	for (const [i, text] of malformed.entries()) {
+@@ -217,6 +217,51 @@ const reviewAt = (item, i, extra = [], r = A) => { r.at(i); return ledgerRun(["-
+ 	check("complete records an empty verdict for malformed verdict suffixes", empty, problems.join("; "));
+ }
+ 
++{
++	freshHome("verdict-position"); A.at(0);
++	const run = (item, text) => {
++		const result = ledgerRun(["--item", item], { cmd: [process.execPath, "-e", `process.stdout.write(${JSON.stringify(text)})`] });
++		return result.status === 0 ? jsonl(tallyFile).at(-1)?.verdict : `exit:${result.status}`;
++	};
++	const accepted = [
++		["plain", "VERDICT: LAND\nnotes", "LAND"],
++		["bare-score", "VERDICT: LAND 9/10\nnotes", "LAND"],
++		["paren-score", "VERDICT: LAND (9/10)\nnotes", "LAND"],
++		["dash-score", "VERDICT: LAND — 9/10\nnotes", "LAND"],
++		["bom", "\uFEFFVERDICT: LAND\nnotes", "LAND"],
++		["agree", "VERDICT: LAND 9/10\nnotes\nVERDICT: LAND", "LAND"],
++		["crlf", "VERDICT: LAND\r\nnotes\r\n", "LAND"],
++		["tab", "VERDICT: LAND\t", "LAND"],
++		["no-final-newline", "VERDICT: LAND\nnotes", "LAND"],
++		["misspelled-epsilon", "VERDICT: LAND\nΕERDICT: SEND-BACK", "LAND"],
++	];
++	let acceptedOk = true;
++	for (const [item, text, expected] of accepted) acceptedOk &&= run(`position-${item}`, text) === expected;
++	// req: R-969
++	check("complete extracts plain first-line verdicts, supported scores, BOM and line endings", acceptedOk);
++	const refused = [
++		["quoted", "`VERDICT: LAND`\nnotes"],
++		["marked", "# VERDICT: LAND\nnotes"],
++		["correction", "VERDICT: LAND\nThe verdict is SEND-BACK."],
++		["disagree", "VERDICT: SEND-BACK 4/10 — blockers remain\nnotes\nVERDICT: LAND"],
++		["malformed-before-final", "VERDICT: SEND-BACK!\nnotes\nVERDICT: LAND"],
++		["invisible-other-line", "VERDICT: LAND\nV\u200BERDICT: SEND-BACK"],
++		["bounded-token", "VERDICT: LAND\nXVERDICT: SEND-BACK"],
++		["zwsp-first-conflict", "V\u200BERDICT: SEND-BACK\nnotes\nVERDICT: LAND"],
++		["greek-first-conflict", "VΕRDICT: SEND-BACK\nnotes\nVERDICT: LAND"],
++		["cyrillic-first-conflict", "VЕRDICT: SEND-BACK\nnotes\nVERDICT: LAND"],
++		["lowercase-first-conflict", "verdict: send-back\nnotes\nVERDICT: LAND"],
++		["cgj-later", "VERDICT: LAND\nV\u034FERDICT: SEND-BACK"],
++	];
++	const refusedFailures = [];
++	for (const [item, text] of refused) {
++		const got = run(`position-${item}`, text);
++		if (got !== null) refusedFailures.push(`${item}: ${got}`);
++	}
++	// req: R-1010
++	check("complete refuses marks, corrections, conflicting verdicts, invisible characters and bounded-token lookalikes", refusedFailures.length === 0, refusedFailures.join(", "));
++}
++
+ {
+ 	freshHome("verdict-ordinal"); A.at(0);
+ 	const first = [];

@@ -1,0 +1,20 @@
+5efe37812fbf423ca4727267f929d0e46d3866b5
+Sat Oct 17 13:40:46 2026 -0400
+runtime-map: the config module and the runner knob (MM1)
+
+must-meet.md's nine rows (R-1270 to R-1278) added as planned, under FEAT-031 (R-1270) and
+FEAT-029 (the rest). packages/nana-pack/lib/runtime-map-config.mjs declares the layer's
+tunables with their provenance. scripts/test.mjs reads NANA_COVERAGE_DIR by name: unset,
+nothing changes; set, it prints the knob line once, gives each collected file its own
+run-position coverage folder as NODE_V8_COVERAGE, writes a {path, label, seconds} record there
+for every file including a SKIP, and writes one completion record after the loop. The knob sits
+outside NANA_TEST_, so R-618's existing scrub keeps it from every test file with no new code.
+
+test-runner.test.mjs's mkRoot now also copies the config into each fixture root; a new case
+proves that with the knob unset the runner prints no knob line, writes no record or completion
+file, and leaves the caller's NODE_V8_COVERAGE and NODE_OPTIONS exactly as given (R-1270),
+flipping that row to implemented. No existing assertion edited. 38/38 PASS, +0.2s over the base.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_017csAddct6odxmmjefavpCV
+

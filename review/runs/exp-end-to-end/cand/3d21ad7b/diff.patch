@@ -1,0 +1,661 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index cdf33ab4..be96ff30 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -1614,6 +1614,14 @@ Status: active
+ | R-1381 | WHERE the platform is not win32, the test runner shall run each test file on the declared Windows skip list. | implemented | `packages/nana-pack/tests/test-runner.test.mjs::R-1381: off win32 each file on the declared Windows skip list runs` |
+ | R-1382 | WHERE the platform is win32, the test runner shall run each desk or bench test file that is not on the declared Windows skip list and whose other declared preconditions hold. | implemented | `packages/nana-pack/tests/test-runner.test.mjs::R-1382: win32 still runs each desk and bench file off the declared Windows skip list` |
+ | R-1383 | The declared Windows skip list shall name only test files the runner collects from apps/desk/test or apps/bench/test. | implemented | `packages/nana-pack/tests/test-runner.test.mjs::R-1383: the declared Windows skip list names only collected desk and bench test files` |
++| R-1470 | WHEN `--jobs=N` is given, the test runner shall keep up to N test files running at once, starting the next collected file as soon as a running one ends and never running more than N. | planned | — |
++| R-1471 | WHEN `--jobs=N` is given, the test runner shall report each file's label, check counts and failing-line excerpt, the warnings, the failed-file list, the self-test verdict, the totals and the exit code exactly as the same run without `--jobs`, apart from timings and the order of file blocks. | planned | — |
++| R-1472 | WHERE `--jobs=N` runs files at the same time, the test runner shall print each file's shown output and its result line together as one uninterrupted block. | planned | — |
++| R-1473 | WHERE a test file is on the declared run-alone list and `--jobs=N` is given with N greater than 1, the test runner shall run that file only while no other test file runs. | planned | — |
++| R-1474 | The declared run-alone list shall name only test files the runner collects, each with a non-empty reason. | planned | — |
++| R-1475 | WHEN the test runner receives SIGINT or SIGTERM while `--jobs=N` has several files running, the test runner shall kill every running file's process tree and remove every running file's temporary root and the runner's scratch directory before it exits. | planned | — |
++| R-1476 | WHEN the locked suite command runs npm test with no filter, the locked suite command shall pass `--jobs=` followed by NANA_SUITE_JOBS when that is set and not empty, otherwise by the declared suite job count. | planned | — |
++| R-1477 | IF a `--jobs` argument is not `--jobs=` followed by a whole number of 1 or more THEN the test runner shall exit 1 naming that argument before it starts any test file. | planned | — |
+ 
+ ## FEAT-032 · Keep instructions and documentation accurate
+ Purpose: Check documentation and skill commands against the interfaces and files they claim to describe.
+diff --git a/docs/requirements-tree.md b/docs/requirements-tree.md
+index 93c6e065..7e4ec497 100644
+--- a/docs/requirements-tree.md
++++ b/docs/requirements-tree.md
+@@ -220,7 +220,7 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+     Parent: CAP-06 · Rows: 22 · IDs: R-265, R-432, R-447–R-450, R-452–R-454, R-458, R-459, R-465, R-493–R-499, R-940, R-943, R-944
+ - **CAP-07 · Keep code and promises checkable**
+   Purpose: Make requirements, code structure, checks and engineering rules inspectable with explicit limits.
+-  Parent: — · Rows: 227 · IDs: R-084–R-107, R-243, R-247, R-287–R-294, R-544, R-578–R-580, R-583, R-598–R-619, R-626, R-627, R-629, R-644, R-648, R-649, R-655–R-658, R-680, R-681, R-756, R-757, R-782–R-794, R-860–R-864, R-866, R-868, R-870, R-898, R-899, R-910–R-918, R-920, R-948, R-949, R-993, R-994, R-1000, R-1001, R-1012–R-1030, R-1038, R-1040–R-1043, R-1154–R-1184, R-1187, R-1230–R-1244, R-1270–R-1278, R-1301, R-1322, R-1361, R-1380–R-1383, R-1460–R-1463, G-001–G-022
++  Parent: — · Rows: 235 · IDs: R-084–R-107, R-243, R-247, R-287–R-294, R-544, R-578–R-580, R-583, R-598–R-619, R-626, R-627, R-629, R-644, R-648, R-649, R-655–R-658, R-680, R-681, R-756, R-757, R-782–R-794, R-860–R-864, R-866, R-868, R-870, R-898, R-899, R-910–R-918, R-920, R-948, R-949, R-993, R-994, R-1000, R-1001, R-1012–R-1030, R-1038, R-1040–R-1043, R-1154–R-1184, R-1187, R-1230–R-1244, R-1270–R-1278, R-1301, R-1322, R-1361, R-1380–R-1383, R-1460–R-1463, R-1470–R-1477, G-001–G-022
+   - **FEAT-028 · Maintain requirement identity and trace links**
+     Purpose: Keep stable requirement records and syntactic test links, while making the checker's limited guarantees explicit.
+     Status: active
+@@ -240,7 +240,7 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+     Purpose: Execute the test suite with appropriate collection, isolation, liveness, output and environmental controls.
+     Status: active
+     Also applies: —
+-    Parent: CAP-07 · Rows: 58 · IDs: R-544, R-600–R-619, R-626, R-627, R-648, R-898, R-899, R-910–R-918, R-948, R-949, R-1230–R-1244, R-1270, R-1322, R-1380–R-1383
++    Parent: CAP-07 · Rows: 66 · IDs: R-544, R-600–R-619, R-626, R-627, R-648, R-898, R-899, R-910–R-918, R-948, R-949, R-1230–R-1244, R-1270, R-1322, R-1380–R-1383, R-1470–R-1477
+   - **FEAT-032 · Keep instructions and documentation accurate**
+     Purpose: Check documentation and skill commands against the interfaces and files they claim to describe.
+     Status: active
+diff --git a/packages/nana-pack/lib/test-runner-config.mjs b/packages/nana-pack/lib/test-runner-config.mjs
+new file mode 100644
+index 00000000..3c0c8a9a
+--- /dev/null
++++ b/packages/nana-pack/lib/test-runner-config.mjs
+@@ -0,0 +1,38 @@
++/**
++ * @module packages/nana-pack/lib/test-runner-config.mjs
++ * @purpose Declare the parallel test runner's tunables with their provenance.
++ * @inputs none
++ * @outputs JOBS_FLAG, SUITE_JOBS, SUITE_JOBS_ENV, RUN_ALONE
++ * @effects none
++ * @errors none
++ */
++// must-meet.md (docs/reviews/parallel-runner-2026-10-19/) is the plan of record: R-1470 to R-1477.
++// scripts/test.mjs and scripts/test-locked.mjs import every tunable here by name — never an
++// inline literal at a point of use.
++
++// contract (R-1470, R-1477): the test runner's --jobs argument prefix.
++export const JOBS_FLAG = "--jobs=";
++
++// chosen (must-meet.md measured table, 2026-10-19, the 10-core seat Mac, other lanes running):
++// 4 at once measured clean; 6 simulates 15-35s faster but adds load beside other lanes' builders;
++// 8 is slower. This is scripts/test-locked.mjs's default job count for an unfiltered run.
++export const SUITE_JOBS = 4;
++
++// contract (R-1476); chosen: a NANA_ name, so R-618's existing scrub already keeps it out of
++// every spawned test file's own env with no new code (the runner strips every ambient NANA_*
++// but the NANA_TEST_* knobs before building a test file's env).
++export const SUITE_JOBS_ENV = "NANA_SUITE_JOBS";
++
++// contract (R-1473, R-1474): a file on this list runs only while no other test file runs, when
++// --jobs=N is given with N greater than 1. Frozen so it can only be read, never mutated, by a
++// file this module does not control.
++// Chosen (must-meet.md measured table, 2026-10-19): each file here passed 8 of 8 runs under load
++// at --jobs=8, but its timing bound is load-sensitive by construction — running it alone instead
++// costs about 10s total across the four. A bound here is never loosened to make a file safe for
++// the pool; it joins this list instead.
++export const RUN_ALONE = Object.freeze({
++	"packages/nana-knowledge/tests/hook.test.mjs": "load-sensitive timing bounds (1500/1800 ms)",
++	"packages/nana-knowledge/tests/extension.test.mjs": "load-sensitive timing bounds (1000/1500 ms)",
++	"packages/nana-pack/tests/bounded-read.test.mjs": "load-sensitive timing bound (1000 ms)",
++	"packages/nana-pack/tests/test-locked.test.mjs": "load-sensitive timing bound (1200 ms) and 70-250 ms launch waits",
++});
+diff --git a/packages/nana-pack/tests/requirements-tree.test.mjs b/packages/nana-pack/tests/requirements-tree.test.mjs
+index 20b692e5..72dfd63e 100644
+--- a/packages/nana-pack/tests/requirements-tree.test.mjs
++++ b/packages/nana-pack/tests/requirements-tree.test.mjs
+@@ -37,7 +37,7 @@ check("R-291: committed outline equals a fresh render", map === actual.outline,
+ // req: R-291
+ check("R-291: committed outline fields and row IDs match the real ledger", checkOutlineFields(map, actual.parsed).length === 0, checkOutlineFields(map, actual.parsed).join("; "));
+ // req: R-291
+-check("R-291: every real heading's committed IDs survive expansion and leaf counts total 1,242", (() => {
++check("R-291: every real heading's committed IDs survive expansion and leaf counts total 1,250", (() => {
+   const outlineLines = map.split("\n");
+   let leafTotal = 0;
+   for (const heading of actual.parsed.headings) {
+@@ -51,8 +51,8 @@ check("R-291: every real heading's committed IDs survive expansion and leaf coun
+     if (!children) leafTotal += heading.rows.length;
+     if (ids.length !== source.length || [...ids].sort().join(",") !== [...source].sort().join(",")) return false;
+   }
+-  return leafTotal === 1242;
+-})(), "committed IDs differ or leaf total is not 1,242");
++  return leafTotal === 1250;
++})(), "committed IDs differ or leaf total is not 1,250");
+ function isDescendant(candidate, ancestor) {
+   let parent = candidate.parent;
+   while (parent) { if (parent === ancestor) return true; parent = parent.parent; }
+diff --git a/packages/nana-pack/tests/runtime-map.test.mjs b/packages/nana-pack/tests/runtime-map.test.mjs
+index 771e635c..ba4ed229 100644
+--- a/packages/nana-pack/tests/runtime-map.test.mjs
++++ b/packages/nana-pack/tests/runtime-map.test.mjs
+@@ -31,6 +31,7 @@ const TEST_LOCKED = path.join(REPO, "scripts", "test-locked.mjs");
+ const RUNTIME_MEASURE = path.join(REPO, "scripts", "runtime-measure.mjs");
+ const RUNTIME_MAP_CONFIG = path.join(REPO, "packages", "nana-pack", "lib", "runtime-map-config.mjs");
+ const WINDOWS_SKIPS_CONFIG = path.join(REPO, "packages", "nana-pack", "lib", "windows-skips-config.mjs");
++const TEST_RUNNER_CONFIG = path.join(REPO, "packages", "nana-pack", "lib", "test-runner-config.mjs");
+ const RUNTIME_MAP_READER = path.join(REPO, "packages", "nana-pack", "lib", "runtime-map.mjs");
+ const CODE_MAP = path.join(REPO, "scripts", "code-map.mjs");
+ const GENERATOR = path.join(REPO, "templates", "typescript", "template", "scripts", "code-map.mjs");
+@@ -65,6 +66,7 @@ const rootMM2 = mkGitFixture("mm2", {
+ 	"scripts/test.mjs": fs.readFileSync(RUNNER, "utf8"),
+ 	"packages/nana-pack/lib/runtime-map-config.mjs": fs.readFileSync(RUNTIME_MAP_CONFIG, "utf8"),
+ 	"packages/nana-pack/lib/windows-skips-config.mjs": fs.readFileSync(WINDOWS_SKIPS_CONFIG, "utf8"),
++	"packages/nana-pack/lib/test-runner-config.mjs": fs.readFileSync(TEST_RUNNER_CONFIG, "utf8"),
+ 	"packages/probe/moduleA.mjs": "export const A = 1;\n",
+ 	"packages/probe/moduleB.mjs": "export const B = 2;\n",
+ 	"packages/probe/moduleC.mjs": "export const C = 4;\n",
+@@ -432,6 +434,7 @@ const mainMM9 = mkGitFixture("mm9-main", {
+ 	"templates/typescript/template/scripts/code-map.mjs": fs.readFileSync(GENERATOR, "utf8"),
+ 	"packages/nana-pack/lib/runtime-map-config.mjs": fs.readFileSync(RUNTIME_MAP_CONFIG, "utf8"),
+ 	"packages/nana-pack/lib/windows-skips-config.mjs": fs.readFileSync(WINDOWS_SKIPS_CONFIG, "utf8"),
++	"packages/nana-pack/lib/test-runner-config.mjs": fs.readFileSync(TEST_RUNNER_CONFIG, "utf8"),
+ 	"packages/nana-pack/lib/runtime-map.mjs": fs.readFileSync(RUNTIME_MAP_READER, "utf8"),
+ 	"packages/probe/moduleMM9.mjs": "export const M = 1;\n",
+ 	"packages/probe/tests/a.test.mjs": [
+diff --git a/packages/nana-pack/tests/test-locked.test.mjs b/packages/nana-pack/tests/test-locked.test.mjs
+index 8cb6f390..798b1661 100644
+--- a/packages/nana-pack/tests/test-locked.test.mjs
++++ b/packages/nana-pack/tests/test-locked.test.mjs
+@@ -7,6 +7,7 @@
+  * @errors Reports failed contract checks and exits non-zero.
+  */
+ import { tmpDir } from "./tmp-dir.mjs";
++import { JOBS_FLAG, SUITE_JOBS } from "../lib/test-runner-config.mjs";
+ import { spawn, spawnSync } from "node:child_process";
+ import * as fs from "node:fs";
+ import * as os from "node:os";
+@@ -94,6 +95,34 @@ const readEvents = () => fs.existsSync(events) ? fs.readFileSync(events, "utf8")
+   fs.rmSync(LOCK, { recursive: true, force: true });
+ }
+ 
++{
++  const argsFile = path.join(ROOT, "npm-args-jobs.json");
++  const runUnfiltered = (extra = {}, deleteKeys = []) => {
++    fs.rmSync(LOCK, { recursive: true, force: true });
++    fs.rmSync(argsFile, { force: true });
++    const productionEnv = env({ npm_execpath: NPM_CLI, CAPTURE_NPM_ARGS: argsFile, ...extra });
++    delete productionEnv.NANA_SUITE_TEST_COMMAND;
++    for (const k of deleteKeys) delete productionEnv[k];
++    const result = spawnSync(process.execPath, [SCRIPT], { cwd: REPO, env: productionEnv, encoding: "utf8", timeout: 10000 });
++    const args = fs.existsSync(argsFile) ? JSON.parse(fs.readFileSync(argsFile, "utf8")) : [];
++    fs.rmSync(LOCK, { recursive: true, force: true });
++    return { status: result.status, args };
++  };
++  const unset = runUnfiltered({}, ["NANA_SUITE_JOBS"]);
++  const empty = runUnfiltered({ NANA_SUITE_JOBS: "" });
++  const overridden = runUnfiltered({ NANA_SUITE_JOBS: String(SUITE_JOBS + 1) });
++  const defaultArgs = JSON.stringify(["test", "--", `${JOBS_FLAG}${SUITE_JOBS}`]);
++  const overriddenArgs = JSON.stringify(["test", "--", `${JOBS_FLAG}${SUITE_JOBS + 1}`]);
++  // req: R-1476
++  check(
++    "R-1476: an unfiltered locked run passes --jobs= with NANA_SUITE_JOBS, or the declared suite job count when it is unset or empty, to npm test",
++    unset.status === 0 && JSON.stringify(unset.args) === defaultArgs
++      && empty.status === 0 && JSON.stringify(empty.args) === defaultArgs
++      && overridden.status === 0 && JSON.stringify(overridden.args) === overriddenArgs,
++    JSON.stringify({ unset, empty, overridden }),
++  );
++}
++
+ {
+   fs.rmSync(LOCK, { recursive: true, force: true });
+   fs.mkdirSync(LOCK, { recursive: true });
+diff --git a/packages/nana-pack/tests/test-runner-parallel.test.mjs b/packages/nana-pack/tests/test-runner-parallel.test.mjs
+new file mode 100644
+index 00000000..aa98daed
+--- /dev/null
++++ b/packages/nana-pack/tests/test-runner-parallel.test.mjs
+@@ -0,0 +1,451 @@
++/**
++ * @module packages/nana-pack/tests/test-runner-parallel.test.mjs
++ * @purpose Pin the test runner's --jobs=N parallel-pool contract (R-1470..R-1475, R-1477) from OUTSIDE it.
++ * @inputs scripts/test.mjs and every packages/nana-pack/lib/*.mjs module its own import lines name (copied
++ *  verbatim into each throwaway root, so the real bytes run, read from its source), the fixture test files
++ *  this file writes, and env PROBE_OUT it hands each child
++ * @outputs one PASS / FAIL line per check and a non-zero exit when any check failed
++ * @effects process (runs the copied runner as a child per case; two cases leave a running process tree the
++ *  runner must kill on signal, reaped here if it does not), disk (one mkdtemp tree holding every fixture
++ *  root, removed at exit)
++ * @errors a FAIL line naming the broken runner behaviour; a non-zero exit code
++ */
++// must-meet.md (docs/reviews/parallel-runner-2026-10-19/) is the plan of record: R-1470 to R-1475 and
++// R-1477 (R-1476 lives in test-locked.test.mjs instead, beside the command it changes).
++//
++// mkRoot copies the real scripts/test.mjs plus every packages/nana-pack/lib/*.mjs module ITS OWN import
++// lines name (parsed from its source, never a hardcoded list), so this file keeps copying the right
++// modules if the runner's own imports ever change. Fixtures report their observations by writing JSON
++// into $PROBE_OUT rather than printing, and derive overlap from {start, end} timestamps they record
++// themselves — never from guessing at scheduling.
++import { tmpDir } from "./tmp-dir.mjs";
++import { RUN_ALONE } from "../lib/test-runner-config.mjs";
++import { spawn, spawnSync } from "node:child_process";
++import * as fs from "node:fs";
++import * as os from "node:os";
++import * as path from "node:path";
++import { fileURLToPath } from "node:url";
++
++const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
++const RUNNER = path.join(REPO, "scripts", "test.mjs");
++const RUNNER_SOURCE = fs.readFileSync(RUNNER, "utf8");
++const LIB_DIR = path.join(REPO, "packages", "nana-pack", "lib");
++const LIB_NAMES = [...RUNNER_SOURCE.matchAll(/from\s+"\.\.\/packages\/nana-pack\/lib\/([\w.-]+\.mjs)"/g)].map((m) => m[1]);
++const TD = fs.realpathSync.native(tmpDir(path.join(os.tmpdir(), "runner-parallel-test-")));
++const posix = process.platform !== "win32";
++
++let fails = 0;
++const check = (n, ok, why = "") => { console.log(ok ? "PASS" : "FAIL", n, ok ? "" : why); if (!ok) fails++; };
++const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
++const sleepSync = (ms) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
++function gone(pid, budgetMs = 4000) {
++	const until = Date.now() + budgetMs;
++	for (;;) {
++		try { process.kill(pid, 0); } catch { return true; }
++		if (Date.now() > until) return false;
++		sleepSync(100);
++	}
++}
++const emptyDir = (d) => { try { return fs.readdirSync(d).length === 0; } catch { return false; } };
++
++// ── fixture roots ────────────────────────────────────────────────────────────────────────────
++/** A throwaway repo root: the real runner plus every lib module it imports, plus the given files. */
++function mkRoot(name, files) {
++	const root = path.join(TD, name);
++	fs.mkdirSync(path.join(root, "scripts"), { recursive: true });
++	fs.copyFileSync(RUNNER, path.join(root, "scripts", "test.mjs"));
++	fs.mkdirSync(path.join(root, "packages", "nana-pack", "lib"), { recursive: true });
++	for (const libName of LIB_NAMES) {
++		fs.copyFileSync(path.join(LIB_DIR, libName), path.join(root, "packages", "nana-pack", "lib", libName));
++	}
++	for (const [relPath, body] of Object.entries(files)) {
++		const p = path.join(root, relPath);
++		fs.mkdirSync(path.dirname(p), { recursive: true });
++		fs.writeFileSync(p, body);
++	}
++	return root;
++}
++
++/** Run the copied runner in `root`; returns {code, out, out_dir, tmp}. */
++function run(root, args = [], extraEnv = {}, timeoutMs = 120000) {
++	const tmp = tmpDir(path.join(TD, "tmpdir-"));
++	const out_dir = tmpDir(path.join(TD, "probeout-"));
++	const env = { ...process.env, TMPDIR: tmp, TEMP: tmp, TMP: tmp, PROBE_OUT: out_dir, ...extraEnv };
++	const r = spawnSync(process.execPath, [path.join(root, "scripts", "test.mjs"), ...args], {
++		cwd: root, env, encoding: "utf8", timeout: timeoutMs,
++	});
++	return { code: r.status, out: (r.stdout ?? "") + (r.stderr ?? ""), out_dir, tmp };
++}
++
++const totals = (out) => {
++	const m = /^(\d+) files: (\d+) PASS, (\d+) FAIL, (\d+) SKIP, (\d+) WARN · checks: (\d+) pass, (\d+) fail, (\d+) skip · [\d.]+s$/m.exec(out);
++	return m ? { files: +m[1], pass: +m[2], fail: +m[3], skip: +m[4], warn: +m[5], checks: { pass: +m[6], fail: +m[7], skip: +m[8] } } : null;
++};
++const readJson = (dir, name) => { try { return JSON.parse(fs.readFileSync(path.join(dir, name), "utf8")); } catch { return null; } };
++const intervalsOf = (outDir, names) => Object.fromEntries(names.map((n) => [n, readJson(outDir, `${n}.json`)]));
++
++/** The largest number of intervals ([{start,end}, ...]) overlapping at any instant. */
++function maxOverlap(intervals) {
++	const events = [];
++	for (const iv of intervals) {
++		if (!iv) continue;
++		events.push([iv.start, 1]);
++		events.push([iv.end, -1]);
++	}
++	events.sort((a, b) => a[0] - b[0] || a[1] - b[1]); // an end at the same instant is processed first
++	let cur = 0;
++	let max = 0;
++	for (const [, delta] of events) { cur += delta; if (cur > max) max = cur; }
++	return max;
++}
++
++/** A fixture that sleeps `ms`, then records {start, end} under `name`.json in $PROBE_OUT. */
++const sleepRecordFixture = (name, ms) => [
++	'import * as fs from "node:fs";',
++	'import * as path from "node:path";',
++	"const start = Date.now();",
++	`await new Promise((resolve) => setTimeout(resolve, ${ms}));`,
++	`fs.writeFileSync(path.join(process.env.PROBE_OUT, ${JSON.stringify(`${name}.json`)}), JSON.stringify({ start, end: Date.now() }));`,
++	'console.log("PASS ran");',
++	"",
++].join("\n");
++
++// ════════════════════════════════════════════════════════════════════════════════════════════
++// R-1470: --jobs=N keeps up to N files running at once; a freed slot starts the next file at
++// once, never in batches.
++// ════════════════════════════════════════════════════════════════════════════════════════════
++const root1470 = mkRoot("r1470", {
++	"packages/probe/tests/a.test.mjs": sleepRecordFixture("a", 3000),
++	"packages/probe/tests/b.test.mjs": sleepRecordFixture("b", 1000),
++	"packages/probe/tests/c.test.mjs": sleepRecordFixture("c", 1000),
++	"packages/probe/tests/d.test.mjs": sleepRecordFixture("d", 1000),
++});
++const run1470at2 = run(root1470, ["--jobs=2"]);
++const ivl1470at2 = intervalsOf(run1470at2.out_dir, ["a", "b", "c", "d"]);
++const run1470at3 = run(root1470, ["--jobs=3"]);
++const ivl1470at3 = intervalsOf(run1470at3.out_dir, ["a", "b", "c", "d"]);
++const overlap1470at2 = maxOverlap(Object.values(ivl1470at2));
++const overlap1470at3 = maxOverlap(Object.values(ivl1470at3));
++// the batching discriminator (must-meet.md #2): with a pool, c starts while a (3000ms) still runs;
++// with a "start N, wait for all N" batcher, c would only start once BOTH a and b have ended.
++const cStartsBeforeAEnds = !!ivl1470at2.a && !!ivl1470at2.c && ivl1470at2.c.start < ivl1470at2.a.end;
++// req: R-1470
++check(
++	"R-1470: --jobs=2 and --jobs=3 keep exactly that many files running and never more, and a freed slot starts the next file while a longer one still runs",
++	run1470at2.code === 0 && run1470at3.code === 0 && overlap1470at2 === 2 && overlap1470at3 === 3 && cStartsBeforeAEnds,
++	JSON.stringify({ overlap1470at2, overlap1470at3, ivl1470at2, ivl1470at3 }),
++);
++
++// ════════════════════════════════════════════════════════════════════════════════════════════
++// R-1471: a parallel run that overlaps reports everything a serial run reports, apart from
++// timings and file-block order.
++// ════════════════════════════════════════════════════════════════════════════════════════════
++const PASS_1471 = [
++	'import * as fs from "node:fs";',
++	'import * as path from "node:path";',
++	"const start = Date.now();",
++	"await new Promise((resolve) => setTimeout(resolve, 500));",
++	'fs.writeFileSync(path.join(process.env.PROBE_OUT, "pass.json"), JSON.stringify({ start, end: Date.now() }));',
++	'console.log("PASS ran");',
++	"",
++].join("\n");
++const RED_1471 = [
++	'import * as fs from "node:fs";',
++	'import * as path from "node:path";',
++	"const start = Date.now();",
++	"await new Promise((resolve) => setTimeout(resolve, 500));",
++	'fs.writeFileSync(path.join(process.env.PROBE_OUT, "red.json"), JSON.stringify({ start, end: Date.now() }));',
++	'console.log("not ok - diagnostic assertion");',
++	...Array.from({ length: 21 }, (_, i) => `console.log("FAIL diagnostic check ${i + 1}");`),
++	"process.exit(1);",
++	"",
++].join("\n");
++const WARN_1471 = [
++	"await new Promise((resolve) => setTimeout(resolve, 500));",
++	'console.log("FAIL is a reserved token here, not a failed check");',
++	'console.log("PASS exit 0 is the verdict");',
++	"",
++].join("\n");
++const ALLSKIP_1471 = [
++	"await new Promise((resolve) => setTimeout(resolve, 500));",
++	'console.log("SKIP a declared precondition is missing");',
++	'console.log("SKIP and another");',
++	"",
++].join("\n");
++const SILENT_1471 = [
++	"await new Promise((resolve) => setTimeout(resolve, 500));",
++	'console.log("silent file");',
++	"",
++].join("\n");
++const SIGNAL_1471 = [
++	"await new Promise((resolve) => setTimeout(resolve, 500));",
++	'process.kill(process.pid, "SIGKILL");',
++	"",
++].join("\n");
++const root1471 = mkRoot("r1471", {
++	"packages/probe/tests/pass.test.mjs": PASS_1471,
++	"packages/probe/tests/red.test.mjs": RED_1471,
++	"packages/probe/tests/warn.test.mjs": WARN_1471,
++	"packages/probe/tests/allskip.test.mjs": ALLSKIP_1471,
++	"packages/probe/tests/silent.test.mjs": SILENT_1471,
++	"packages/probe/tests/signal.test.mjs": SIGNAL_1471,
++	// a declared SKIP on every platform: the fixture root never has apps/bench/.ext/pi-web-access
++	"apps/bench/test/study-tasks.test.mjs": 'console.log("FAIL the declared study-tasks prerequisite skip did not skip");\nprocess.exit(1);\n',
++});
++const serial1471 = run(root1471, ["--self-test"]);
++const parallel1471 = run(root1471, ["--self-test", "--jobs=3"]);
++const passIvl1471 = readJson(parallel1471.out_dir, "pass.json");
++const redIvl1471 = readJson(parallel1471.out_dir, "red.json");
++const overlapped1471 = !!passIvl1471 && !!redIvl1471 && passIvl1471.start < redIvl1471.end && redIvl1471.start < passIvl1471.end;
++
++/** Per-file printed blocks: a result line plus any excerpt lines that directly follow it. */
++function blocksOf(output) {
++	const blocks = [];
++	let current = null;
++	for (const line of output.split(/\r?\n/)) {
++		if (/^(?:PASS|FAIL|SKIP) {2}/.test(line)) {
++			if (current) blocks.push(current.join("\n"));
++			current = [line];
++		} else if (current && line.startsWith("      | ")) {
++			current.push(line);
++		} else if (current) {
++			blocks.push(current.join("\n"));
++			current = null;
++		}
++	}
++	if (current) blocks.push(current.join("\n"));
++	return blocks;
++}
++const stripSeconds = (s) => s.replace(/\d+(?:\.\d+)?s/g, "Xs");
++const normalizedBlocks = (out) => blocksOf(out).map(stripSeconds).sort();
++const blocksMatch1471 = JSON.stringify(normalizedBlocks(serial1471.out)) === JSON.stringify(normalizedBlocks(parallel1471.out));
++const serialTotals1471 = totals(serial1471.out);
++const parallelTotals1471 = totals(parallel1471.out);
++const totalsMatch1471 = !!serialTotals1471 && JSON.stringify(serialTotals1471) === JSON.stringify(parallelTotals1471);
++const linesStartingWith = (out, prefix) => out.split(/\r?\n/).filter((l) => l.startsWith(prefix));
++const warnsMatch1471 = JSON.stringify(linesStartingWith(serial1471.out, "WARN ")) === JSON.stringify(linesStartingWith(parallel1471.out, "WARN "));
++const lineStartingWith = (out, prefix) => out.split(/\r?\n/).find((l) => l.startsWith(prefix)) ?? null;
++const failedMatch1471 = lineStartingWith(serial1471.out, "failed: ") === lineStartingWith(parallel1471.out, "failed: ");
++const selfTestLine1471 = lineStartingWith(serial1471.out, "self-test");
++const selfTestMatch1471 = selfTestLine1471 !== null
++	&& selfTestLine1471 === lineStartingWith(parallel1471.out, "self-test")
++	&& selfTestLine1471 === "self-test: every fixture got its expected verdict";
++// req: R-1471
++check(
++	"R-1471: a parallel run that overlaps reports every label, count, excerpt, warning, failed name, self-test verdict, total and exit code exactly as a serial run",
++	serial1471.code !== 0 && serial1471.code === parallel1471.code
++		&& overlapped1471 && totalsMatch1471 && warnsMatch1471 && failedMatch1471 && selfTestMatch1471 && blocksMatch1471,
++	JSON.stringify({ serialTotals1471, parallelTotals1471, overlapped1471, warnsMatch1471, failedMatch1471, selfTestMatch1471, blocksMatch1471, serialCode: serial1471.code, parallelCode: parallel1471.code }),
++);
++
++// ════════════════════════════════════════════════════════════════════════════════════════════
++// R-1472: files that ran at the same time print their shown output and result line as one
++// uninterrupted block.
++// ════════════════════════════════════════════════════════════════════════════════════════════
++/** A sequence of {owner, kind} entries: "tag" lines (by prefix) and each file's own result line. */
++function ownerSequence(out, spec) {
++	const seq = [];
++	for (const line of out.split(/\r?\n/)) {
++		if (line.startsWith(spec.tag1)) { seq.push({ owner: 1, kind: "tag" }); continue; }
++		if (line.startsWith(spec.tag2)) { seq.push({ owner: 2, kind: "tag" }); continue; }
++		if ((line.startsWith("PASS") || line.startsWith("FAIL")) && line.includes(spec.result1)) { seq.push({ owner: 1, kind: "result" }); continue; }
++		if ((line.startsWith("PASS") || line.startsWith("FAIL")) && line.includes(spec.result2)) { seq.push({ owner: 2, kind: "result" }); continue; }
++	}
++	return seq;
++}
++/**
++ * Exactly two contiguous groups (one transition — no other owner's line sits between two of
++ * this owner's lines), each holding both its tag lines and its own result line. The result
++ * line sits before the tags in plain/excerpt mode (printed right after the child exits) and
++ * after them in --verbose mode (streamed live, then the summary once the child exits) — R-1472
++ * only requires the block stay together, not a fixed internal order.
++ */
++function isContiguousPair(seq) {
++	if (seq.length === 0) return false;
++	let transitions = 0;
++	for (let i = 1; i < seq.length; i++) if (seq[i].owner !== seq[i - 1].owner) transitions++;
++	if (transitions !== 1) return false;
++	const has = (owner, kind) => seq.some((e) => e.owner === owner && e.kind === kind);
++	return has(1, "tag") && has(1, "result") && has(2, "tag") && has(2, "result");
++}
++// Each fixture also records {start, end}: without that, "no interleaving" would pass vacuously
++// against a runner that silently ignored --jobs and ran the two files one at a time (never
++// interleaving because they never overlapped at all) — overlap is a precondition, not a detail.
++const recordTiming = (name) => [
++	'import * as fs from "node:fs";',
++	'import * as path from "node:path";',
++	"const __start = Date.now();",
++	`process.on("exit", () => { try { fs.writeFileSync(path.join(process.env.PROBE_OUT, ${JSON.stringify(`${name}.json`)}), JSON.stringify({ start: __start, end: Date.now() })); } catch {} });`,
++].join("\n");
++const taggedLines = (tag, n, delayMs) => [
++	"const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));",
++	`for (let i = 1; i <= ${n}; i++) { await sleep(${delayMs}); console.log(${JSON.stringify(tag)} + "-" + String(i).padStart(4, "0")); }`,
++].join("\n");
++const rootV1472 = mkRoot("r1472-verbose", {
++	"packages/probe/tests/v1.test.mjs": [recordTiming("v1"), taggedLines("v1", 40, 25), 'console.log("PASS tagged fixture ran");', ""].join("\n"),
++	"packages/probe/tests/v2.test.mjs": [recordTiming("v2"), taggedLines("v2", 40, 25), 'console.log("PASS tagged fixture ran");', ""].join("\n"),
++});
++const verboseRun1472 = run(rootV1472, ["--verbose", "--jobs=2"]);
++const vSeq1472 = ownerSequence(verboseRun1472.out, { tag1: "v1-", tag2: "v2-", result1: "v1.test.mjs", result2: "v2.test.mjs" });
++const vOverlap1472 = maxOverlap([readJson(verboseRun1472.out_dir, "v1.json"), readJson(verboseRun1472.out_dir, "v2.json")]);
++
++const failTaggedLines = (tag, n, delayMs) => [
++	"const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));",
++	`for (let i = 1; i <= ${n}; i++) { await sleep(${delayMs}); console.log("FAIL " + ${JSON.stringify(tag)} + "-" + String(i).padStart(4, "0")); }`,
++	"process.exit(1);",
++].join("\n");
++const rootR1472 = mkRoot("r1472-plain", {
++	"packages/probe/tests/r1.test.mjs": [recordTiming("r1"), failTaggedLines("r1", 25, 25)].join("\n") + "\n",
++	"packages/probe/tests/r2.test.mjs": [recordTiming("r2"), failTaggedLines("r2", 25, 25)].join("\n") + "\n",
++});
++const plainRun1472 = run(rootR1472, ["--jobs=2"]);
++const plainSeq1472 = ownerSequence(plainRun1472.out, { tag1: "      | FAIL r1-", tag2: "      | FAIL r2-", result1: "r1.test.mjs", result2: "r2.test.mjs" });
++const rOverlap1472 = maxOverlap([readJson(plainRun1472.out_dir, "r1.json"), readJson(plainRun1472.out_dir, "r2.json")]);
++// req: R-1472
++check(
++	"R-1472: files that ran at the same time print their verbose output, or their failing excerpt, and their result line as uninterrupted blocks",
++	verboseRun1472.code === 0 && plainRun1472.code === 1 && vOverlap1472 === 2 && rOverlap1472 === 2
++		&& isContiguousPair(vSeq1472) && isContiguousPair(plainSeq1472),
++	JSON.stringify({ vSeq1472, plainSeq1472, vOverlap1472, rOverlap1472 }),
++);
++
++// ════════════════════════════════════════════════════════════════════════════════════════════
++// R-1473: a declared run-alone file runs only while no other file runs, with the others still
++// overlapping.
++// ════════════════════════════════════════════════════════════════════════════════════════════
++const REAL_CONFIG_COPY = "test-runner-config.real.mjs";
++function mkRootWithAloneOverride(name, aloneFile, files) {
++	const root = mkRoot(name, files);
++	const configDir = path.join(root, "packages", "nana-pack", "lib");
++	const configPath = path.join(configDir, "test-runner-config.mjs");
++	// Copy from the REPO's real module directly, never from the root's own copy: mkRoot only
++	// copies a lib module the runner's CURRENT import lines name, so before the runner is wired
++	// to import test-runner-config.mjs this root would not have one to copy from yet.
++	fs.mkdirSync(configDir, { recursive: true });
++	fs.copyFileSync(path.join(LIB_DIR, "test-runner-config.mjs"), path.join(configDir, REAL_CONFIG_COPY));
++	// ESM: a local export wins over a star re-export of the same name, so JOBS_FLAG, SUITE_JOBS and
++	// SUITE_JOBS_ENV stay real while RUN_ALONE is this fixture's own.
++	fs.writeFileSync(
++		configPath,
++		[
++			`export * from "./${REAL_CONFIG_COPY}";`,
++			`export const RUN_ALONE = Object.freeze({ ${JSON.stringify(aloneFile)}: "fixture: forced alone" });`,
++			"",
++		].join("\n"),
++	);
++	return root;
++}
++const root1473 = mkRootWithAloneOverride("r1473", "packages/probe/tests/b.test.mjs", {
++	"packages/probe/tests/a.test.mjs": sleepRecordFixture("a", 1000),
++	"packages/probe/tests/b.test.mjs": sleepRecordFixture("b", 1000),
++	"packages/probe/tests/c.test.mjs": sleepRecordFixture("c", 1000),
++	"packages/probe/tests/d.test.mjs": sleepRecordFixture("d", 1000),
++});
++const run1473 = run(root1473, ["--jobs=3"]);
++const ivl1473 = intervalsOf(run1473.out_dir, ["a", "b", "c", "d"]);
++const poolOverlap1473 = maxOverlap([ivl1473.a, ivl1473.c, ivl1473.d]);
++const poolEnd1473 = Math.max(ivl1473.a?.end ?? 0, ivl1473.c?.end ?? 0, ivl1473.d?.end ?? 0);
++const bRanAlone1473 = !!ivl1473.b && ivl1473.b.start >= poolEnd1473;
++// req: R-1473
++check(
++	"R-1473: a file on the run-alone list runs while no other file runs, and the other files still overlap",
++	run1473.code === 0 && poolOverlap1473 >= 2 && bRanAlone1473,
++	JSON.stringify({ ivl1473, poolOverlap1473, poolEnd1473 }),
++);
++
++// ════════════════════════════════════════════════════════════════════════════════════════════
++// R-1474: the declared run-alone list names only collected test files, each with a reason.
++// ════════════════════════════════════════════════════════════════════════════════════════════
++const runAlonePaths = Object.keys(RUN_ALONE);
++const COLLECTED_TEST_PATTERN = /^(?:packages\/[^/]+\/tests|apps\/(?:desk|bench)\/test)\/[^/]+\.test\.mjs$/;
++const runAloneOk = runAlonePaths.length > 0 && runAlonePaths.every((p) =>
++	COLLECTED_TEST_PATTERN.test(p) && fs.existsSync(path.join(REPO, p)) && typeof RUN_ALONE[p] === "string" && RUN_ALONE[p].trim().length > 0);
++// req: R-1474
++check("R-1474: the run-alone list names only collected test files, each with a reason", runAloneOk, runAlonePaths.join(", "));
++
++// ════════════════════════════════════════════════════════════════════════════════════════════
++// R-1475: SIGINT and SIGTERM during a --jobs run kill every running tree and remove every
++// running temp root and the runner's scratch directory (case G from test-runner.test.mjs,
++// doubled: two files run at once).
++// ════════════════════════════════════════════════════════════════════════════════════════════
++const hangFixture1475 = (n) => [
++	'import { spawn } from "node:child_process";',
++	'import * as fs from "node:fs";',
++	`fs.writeFileSync(process.env.PROBE_OUT + "/active-file-tmp${n}.txt", process.env.TMPDIR);`,
++	"// chosen: 15s exceeds the signal case's readiness window, and bounds both processes.",
++	'const grandchild = spawn(process.execPath, ["-e", "setTimeout(() => {}, 15000)"], { stdio: "ignore" });',
++	`fs.writeFileSync(process.env.PROBE_OUT + "/grandchild${n}.pid", String(grandchild.pid));`,
++	"setTimeout(() => process.exit(0), 15000);",
++	"",
++].join("\n");
++const root1475 = mkRoot("r1475", {
++	"packages/probe/tests/hang1.test.mjs": hangFixture1475(1),
++	"packages/probe/tests/hang2.test.mjs": hangFixture1475(2),
++});
++const signal1475Results = [];
++for (const [sig, expectedCode] of [["SIGINT", 130], ["SIGTERM", 143]]) {
++	const signalOut = tmpDir(path.join(TD, `r1475-out-${sig}-`));
++	const signalTmp = tmpDir(path.join(TD, `r1475-tmp-${sig}-`));
++	const signalRunner = spawn(process.execPath, [path.join(root1475, "scripts", "test.mjs"), "--jobs=2"], {
++		cwd: root1475,
++		env: { ...process.env, TMPDIR: signalTmp, TEMP: signalTmp, TMP: signalTmp, PROBE_OUT: signalOut, NANA_TEST_TIMEOUT_MS: "60000" },
++		stdio: ["ignore", "pipe", "pipe", "ipc"],
++	});
++	let signalOutput = "";
++	signalRunner.stdout.on("data", (chunk) => { signalOutput += chunk; });
++	signalRunner.stderr.on("data", (chunk) => { signalOutput += chunk; });
++	let tmp1, tmp2, pid1, pid2;
++	for (let i = 0; i < 100 && (!tmp1 || !tmp2 || !pid1 || !pid2); i++) {
++		try { tmp1 = fs.readFileSync(path.join(signalOut, "active-file-tmp1.txt"), "utf8"); } catch {}
++		try { tmp2 = fs.readFileSync(path.join(signalOut, "active-file-tmp2.txt"), "utf8"); } catch {}
++		try { pid1 = Number(fs.readFileSync(path.join(signalOut, "grandchild1.pid"), "utf8")); } catch {}
++		try { pid2 = Number(fs.readFileSync(path.join(signalOut, "grandchild2.pid"), "utf8")); } catch {}
++		if (!tmp1 || !tmp2 || !pid1 || !pid2) await wait(50);
++	}
++	if (posix) signalRunner.kill(sig);
++	else signalRunner.send({ type: "runner-terminate", signal: sig });
++	const signalExit = await new Promise((resolve) => signalRunner.on("close", (code, signal) => resolve({ code, signal })));
++	const tree1Gone = pid1 > 0 && gone(pid1);
++	const tree2Gone = pid2 > 0 && gone(pid2);
++	if (pid1 > 0 && !tree1Gone) { try { process.kill(pid1, "SIGKILL"); } catch {} }
++	if (pid2 > 0 && !tree2Gone) { try { process.kill(pid2, "SIGKILL"); } catch {} }
++	signal1475Results.push(
++		!!tmp1 && !!tmp2 && tree1Gone && tree2Gone
++			&& !fs.existsSync(tmp1) && !fs.existsSync(tmp2)
++			&& emptyDir(signalTmp) && signalExit.code === expectedCode && signalOutput.includes(sig),
++	);
++}
++// req: R-1475
++check(
++	"R-1475: SIGINT and SIGTERM during a parallel run kill every running tree and remove every running temp root (external signals on POSIX; handler trigger on Windows)",
++	signal1475Results.every(Boolean),
++	JSON.stringify(signal1475Results),
++);
++
++// ════════════════════════════════════════════════════════════════════════════════════════════
++// R-1477: a bad --jobs argument exits 1 naming it before any file starts.
++// ════════════════════════════════════════════════════════════════════════════════════════════
++const root1477 = mkRoot("r1477", {
++	"packages/probe/tests/marker.test.mjs": [
++		'import * as fs from "node:fs";',
++		'import * as path from "node:path";',
++		'fs.writeFileSync(path.join(process.env.PROBE_OUT, "marker.ran"), "1");',
++		'console.log("PASS ran");',
++		"",
++	].join("\n"),
++});
++const BAD_JOBS_ARGS = ["--jobs=0", "--jobs=abc", "--jobs=2.5", "--jobs=", "--jobs"];
++const badJobsResults = BAD_JOBS_ARGS.map((arg) => {
++	const r = run(root1477, [arg]);
++	return { arg, ok: r.code === 1 && r.out.includes(arg) && !fs.existsSync(path.join(r.out_dir, "marker.ran")) };
++});
++// req: R-1477
++check(
++	"R-1477: --jobs=0, --jobs=abc, --jobs=2.5, --jobs= and a bare --jobs each exit 1 naming the argument before any file starts",
++	badJobsResults.every((r) => r.ok),
++	JSON.stringify(badJobsResults),
++);
++
++fs.rmSync(TD, { recursive: true, force: true });
++console.log(fails ? `\n${fails} check(s) failed` : "\nall checks passed");
++process.exit(fails ? 1 : 0);
+diff --git a/packages/nana-pack/tests/test-runner.test.mjs b/packages/nana-pack/tests/test-runner.test.mjs
+index 9e11bed0..d0848eca 100644
+--- a/packages/nana-pack/tests/test-runner.test.mjs
++++ b/packages/nana-pack/tests/test-runner.test.mjs
+@@ -33,6 +33,7 @@ const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", ".
+ const RUNNER = path.join(REPO, "scripts", "test.mjs");
+ const RUNTIME_MAP_CONFIG = path.join(REPO, "packages", "nana-pack", "lib", "runtime-map-config.mjs");
+ const WINDOWS_SKIPS_CONFIG = path.join(REPO, "packages", "nana-pack", "lib", "windows-skips-config.mjs");
++const TEST_RUNNER_CONFIG = path.join(REPO, "packages", "nana-pack", "lib", "test-runner-config.mjs");
+ const TD = fs.realpathSync.native(tmpDir(path.join(os.tmpdir(), "runner-test-")));
+ // an isolated HOME for this file too, so it holds when run directly and not through the runner;
+ // OUTER_HOME is what a fixture's per-file HOME must NOT be
+@@ -55,6 +56,7 @@ function mkRoot(name, files) {
+ 	fs.mkdirSync(path.join(root, "packages", "nana-pack", "lib"), { recursive: true });
+ 	fs.copyFileSync(RUNTIME_MAP_CONFIG, path.join(root, "packages", "nana-pack", "lib", "runtime-map-config.mjs"));
+ 	fs.copyFileSync(WINDOWS_SKIPS_CONFIG, path.join(root, "packages", "nana-pack", "lib", "windows-skips-config.mjs"));
++	fs.copyFileSync(TEST_RUNNER_CONFIG, path.join(root, "packages", "nana-pack", "lib", "test-runner-config.mjs"));
+ 	for (const [rel, body] of Object.entries(files)) {
+ 		const p = path.join(root, rel);
+ 		fs.mkdirSync(path.dirname(p), { recursive: true });

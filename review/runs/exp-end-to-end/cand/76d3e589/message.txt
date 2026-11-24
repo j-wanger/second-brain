@@ -1,0 +1,28 @@
+76d3e589fe4064a6c37eedb059148e4e82fb87e4
+Sun Nov 8 18:02:17 2026 -0500
+feat(child-context): trim pi child guidance and measure launch instructions
+
+Implement M1-M6 / R-3915-R-3920. Keep the known-bug digest and adversary
+context-file policy unchanged. Preserve the privacy ruling in the builder
+preamble and retain role-scoped gate enforcement on every pi child path.
+
+Extend piContextLoad with opt-in section metadata from discovered prompt
+handlers. Update both callers, pi-worker and pi-review, including cancellation
+results. Existing default callers keep their result shape. contextPart accepts
+null as explicit unavailable metadata; existing string callers are unchanged.
+Claude worker launches and claude-review use the shared instruction-source
+walker. Reuse claudeConfigHome, realPath and configured instruction suffixes.
+
+Update judgePiWorker's existing fixture caller and consumer contract: a worker
+writing tag is now unexpected, while the seat-turn assertion stays unchanged.
+Adapt only existing tests whose part-count, copied-dependency or writing
+expectations became false. Refresh the map, requirement outline and READMEs.
+
+Green before commit: touched tests (12 files, 266 pass), land pack (71 files,
+2413 pass), test-runner, test-packs, map/README/trace/tree checks and macOS
+install-check (13 PASS lines). Mutation pairs and sanitized launch measurements
+are recorded in docs/plan/child-context/evidence.md and checks.log.
+
+Controlled builder delivery: 12878 -> 6577 measured characters. No real model
+launch, push or CI read. CI covers the full suite per AGENTS.md.
+

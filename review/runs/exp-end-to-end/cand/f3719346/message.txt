@@ -1,0 +1,34 @@
+f37193465af3b93509680ad816c2e87d06fccbe3
+Sun Oct 4 09:25:43 2026 -0400
+nana-setup: astra r2 fixes — protect monkeypatch setup inside try/finally, qualify R-380 for dry-run, record residuals
+
+Two findings from astra r2 (BLOCK 8/10, docs/reviews/setup-bugs-2026-10-04/astra-r2.md):
+
+- MUST 1 (fsops.test.mjs, shared-link-state.test.mjs): both syncBuiltinESMExports
+  helpers installed their patch and called the first sync BEFORE entering try/finally
+  — if that sync call itself throws (astra's repro: a throwing getter on an unrelated
+  fs export, statSync), neither the CJS nor the ESM binding gets restored. Moved
+  patch installation and the first sync call inside the protected try, restore stays
+  in finally. Added a setup-failure regression to each file (install the throwing
+  getter, call the helper, assert neither binding leaked, remove the getter).
+  Mutation: reverting to the pre-fix ordering turns both new checks red in each file.
+
+- MUST 2 (R-380): the row unconditionally promised a "desk launchctl: skipped" report
+  whenever the plist write is skipped, but stepDesk's early dry-run return fires
+  first, so a dry run never emits that second entry. Picked the smaller fix: qualified
+  R-380 to "outside a dry run" rather than moving the skipped-write check before the
+  dry-run return (which would change dry run's existing single-entry output). Added a
+  test pinning the actual boundary (dry run + a dangling plist returns exactly one
+  entry, zero launchctl calls), so the exclusion is verified, not just reworded.
+
+Recorded astra's five residuals (pre-check vs. race-proof enforcement, doctor reading
+through the plist symlink, the read-spy's single-API coverage, no native
+Windows/launchd exercise, the readme-check environmental gap) in
+packages/nana-setup/README.md's "What it never does" section.
+
+Rail, map:check and the full suite are green; the lone npm test failure
+(readme-check.test.mjs, 5 problems) is the same environmental gap as prior rounds.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_017csAddct6odxmmjefavpCV
+

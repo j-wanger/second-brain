@@ -1,0 +1,207 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 1ecd053d..e028cd45 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -874,7 +874,7 @@ cover).
+ | R-653 | The knowledge hook install migration shall preserve complete entries whose commands do not exactly match its generated command shape apart from the checkout path. | implemented | `packages/nana-setup/tests/settings-merge.test.mjs::install preserves customized knowledge hook entry byte-for-byte` |
+ | R-654 | Doctor shall name each uncovered pi manifest extension directory when registration is incomplete. | implemented | `packages/nana-setup/tests/pi-registration.test.mjs::doctor names nana-pack's uncovered extensions directory` |
+ | R-670 | `nana-setup trust <dir>` shall record an affirmative decision through pi's exported project-trust API, resolve npm through its Windows command shim on win32, print the trust store path, and refuse an agent directory or trust-store path resolving outside `--home` without writing when `--home` is supplied. | implemented | `packages/nana-setup/tests/trust.test.mjs::affirmative trust is saved by pi's ProjectTrustStore`, `packages/nana-setup/tests/trust.test.mjs::command prints pi trust store path`, `packages/nana-setup/tests/trust.test.mjs::Windows npm root uses the command shim with a fixed shell invocation`, `packages/nana-setup/tests/trust.test.mjs::--home refuses an external agent directory without writing`, `packages/nana-setup/tests/trust.test.mjs::--home refuses an in-home symlink to external storage without creating store or lock`, `packages/nana-setup/tests/trust.test.mjs::--home refuses external trust-store symlink before pi writes or creates a lock` |
+-| R-671 | WHEN `--yes` is absent or confirmation is declined THEN `nana-setup trust <dir>` shall leave the trust store byte-for-byte unchanged and record no decision; otherwise it records trust only after an affirmative interactive confirmation. | implemented | `packages/nana-setup/tests/trust.test.mjs::noninteractive command refuses without --yes and leaves a fresh decision absent`, `packages/nana-setup/tests/trust.test.mjs::interactive confirmation accepts or declines without unintended writes` |
++| R-671 | IF neither `--yes` is supplied nor an interactive confirmation is affirmative THEN `nana-setup trust <dir>` shall leave the trust store byte-for-byte unchanged and record no decision. | implemented | `packages/nana-setup/tests/trust.test.mjs::noninteractive command refuses without --yes and leaves a fresh decision absent`, `packages/nana-setup/tests/trust.test.mjs::interactive confirmation accepts or declines without unintended writes` |
+ | R-672 | `nana-setup trust <dir>` shall refuse an ambient relative `PI_CODING_AGENT_DIR` without writing a decision. | implemented | `packages/nana-setup/tests/trust.test.mjs::relative ambient agent dir is refused` |
+ | R-673 | `project --check` shall warn when the effective merged post-edit command set, normalized by the pack parser, is empty or contains only the starter placeholder, and summarize the warning with its actionable repair instead of recommending project setup. | implemented | `packages/nana-setup/tests/project.test.mjs::--check warns when effective post-edit commands are empty`, `packages/nana-setup/tests/project.test.mjs::--check warns when post-edit commands are still the starter placeholder`, `packages/nana-setup/tests/project.test.mjs::--check warns when all malformed post-edit commands are dropped`, `packages/nana-setup/tests/project.test.mjs::--check summarizes effective warnings with actionable repairs` |
+ | R-674 | WHEN project configuration exists without an affirmative trust record covering the folder THEN `project --check` and doctor shall warn, with doctor naming `nana-setup trust <dir>` as the repair. | implemented | `packages/nana-setup/tests/project.test.mjs::--check warns when project config has no affirmative trust decision`, `packages/nana-setup/tests/project.test.mjs::--check reads trust from its explicit layout without rewriting process environment`, `packages/nana-setup/tests/doctor-trust.test.mjs::doctor warns and prints trust command for an untrusted project configuration` |
+diff --git a/docs/code-map.md b/docs/code-map.md
+index 8e2632f4..7c26b11e 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -1722,7 +1722,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **effects** — disk (temporary SQLite databases).
+ - **errors** — a failed assertion prints FAIL and exits nonzero.
+ - **callers** — —
+-- **callees** — `packages/nana-setup/lib/doctor.mjs`, `packages/nana-setup/lib/paths.mjs`
++- **callees** — `packages/nana-setup/lib/doctor.mjs`, `packages/nana-setup/lib/paths.mjs`, `packages/nana-setup/tests/tmp-dir.mjs`
+ 
+ ### `packages/nana-setup/tests/doctor-trust.test.mjs`
+ 
+@@ -1732,7 +1732,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **effects** — disk (temporary project config and home).
+ - **errors** — a failed assertion prints FAIL and exits nonzero.
+ - **callers** — —
+-- **callees** — `packages/nana-setup/lib/doctor.mjs`, `packages/nana-setup/lib/paths.mjs`
++- **callees** — `packages/nana-setup/lib/doctor.mjs`, `packages/nana-setup/lib/paths.mjs`, `packages/nana-setup/tests/tmp-dir.mjs`
+ 
+ ### `packages/nana-setup/tests/entry-guidance.test.mjs`
+ 
+@@ -1742,7 +1742,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **effects** — disk (temporary project and home), process (runs the CLI).
+ - **errors** — a failed assertion prints FAIL and exits nonzero.
+ - **callers** — —
+-- **callees** — —
++- **callees** — `packages/nana-setup/tests/tmp-dir.mjs`
+ 
+ ### `packages/nana-setup/tests/fsops.test.mjs`
+ 
+@@ -1881,7 +1881,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **outputs** — The created temporary directory path.
+ - **effects** — disk (creates and removes temporary directories), process (registers exit cleanup)
+ - **errors** — Propagates directory creation errors and ignores cleanup errors.
+-- **callers** — `packages/nana-setup/tests/agent-dir-consumers.test.mjs`, `packages/nana-setup/tests/desk-service.test.mjs`, `packages/nana-setup/tests/doctor-detail.test.mjs`, `packages/nana-setup/tests/fsops.test.mjs`, `packages/nana-setup/tests/install.test.mjs`, `packages/nana-setup/tests/pi-registration.test.mjs`, `packages/nana-setup/tests/project-dismiss.test.mjs`, `packages/nana-setup/tests/project.test.mjs`, `packages/nana-setup/tests/relative-agent-dir.test.mjs`, `packages/nana-setup/tests/retired-artifacts.test.mjs`, `packages/nana-setup/tests/settings-merge.test.mjs`, `packages/nana-setup/tests/shared-link-state.test.mjs`, `packages/nana-setup/tests/shared-memory-hook.test.mjs`, `packages/nana-setup/tests/skills-and-standards.test.mjs`, `packages/nana-setup/tests/win32-degrade.test.mjs`
++- **callers** — `packages/nana-setup/tests/agent-dir-consumers.test.mjs`, `packages/nana-setup/tests/desk-service.test.mjs`, `packages/nana-setup/tests/doctor-detail.test.mjs`, `packages/nana-setup/tests/doctor-knowledge.test.mjs`, `packages/nana-setup/tests/doctor-trust.test.mjs`, `packages/nana-setup/tests/entry-guidance.test.mjs`, `packages/nana-setup/tests/fsops.test.mjs`, `packages/nana-setup/tests/install.test.mjs`, `packages/nana-setup/tests/pi-registration.test.mjs`, `packages/nana-setup/tests/project-dismiss.test.mjs`, `packages/nana-setup/tests/project.test.mjs`, `packages/nana-setup/tests/relative-agent-dir.test.mjs`, `packages/nana-setup/tests/retired-artifacts.test.mjs`, `packages/nana-setup/tests/settings-merge.test.mjs`, `packages/nana-setup/tests/shared-link-state.test.mjs`, `packages/nana-setup/tests/shared-memory-hook.test.mjs`, `packages/nana-setup/tests/skills-and-standards.test.mjs`, `packages/nana-setup/tests/trust.test.mjs`, `packages/nana-setup/tests/win32-degrade.test.mjs`
+ - **callees** — —
+ 
+ ### `packages/nana-setup/tests/trust.test.mjs`
+@@ -1892,7 +1892,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **effects** — disk (temporary trust store and project), process (runs the setup CLI and resolves the installed pi package).
+ - **errors** — a failed assertion prints FAIL and exits nonzero; unexpected errors fail the test.
+ - **callers** — —
+-- **callees** — `packages/nana-setup/lib/npm-root.mjs`, `packages/nana-setup/lib/trust-decision.mjs`
++- **callees** — `packages/nana-setup/lib/npm-root.mjs`, `packages/nana-setup/lib/trust-decision.mjs`, `packages/nana-setup/tests/tmp-dir.mjs`
+ 
+ ### `packages/nana-setup/tests/win32-degrade.test.mjs`
+ 
+diff --git a/packages/nana-setup/README.md b/packages/nana-setup/README.md
+index 95aeddd0..9e93678a 100644
+--- a/packages/nana-setup/README.md
++++ b/packages/nana-setup/README.md
+@@ -159,8 +159,8 @@ seeded `OBJECTIVE.md` (fill the date; the DRAFT lines are yours), then run
+ installer WRITES is `lstat`, not `existsSync`: a **dangling** symlink reads as absent to
+ `existsSync`, and seeding "the missing file" would write straight through the link to whatever it
+ names. (The two steps that only ask whether something OTHER than a seed exists — the knowledge
+-index and the desk server file — and `doctor`'s presence rows for the memory index, the objective
+-file and the knowledge index, use `existsSync`: nothing is written through those paths.) A symlink of any kind, or a
++index and the desk server file — and `doctor`'s presence rows for the memory index and the objective
++file use `existsSync`; doctor's knowledge row opens the index read-only: nothing is written through those paths.) A symlink of any kind, or a
+ directory, at a seed path is reported `skipped` naming what was found, and nothing is written
+ through it.
+ 
+diff --git a/packages/nana-setup/tests/desk-service.test.mjs b/packages/nana-setup/tests/desk-service.test.mjs
+index d4fef809..9cf96334 100644
+--- a/packages/nana-setup/tests/desk-service.test.mjs
++++ b/packages/nana-setup/tests/desk-service.test.mjs
+@@ -77,7 +77,7 @@ const plist = path.join(home, "Library", "LaunchAgents", "com.nana.pi-desk.plist
+ run(["install", "--home", home]);
+ check("no --desk: no plist is written", !fs.existsSync(plist));
+ 
+-const nodeLinkDir = fs.mkdtempSync(path.join(os.tmpdir(), "nana-desk-node-link-"));
++const nodeLinkDir = tmpDir(path.join(os.tmpdir(), "nana-desk-node-link-"));
+ tmps.push(nodeLinkDir);
+ const visibleNode = path.join(nodeLinkDir, "node");
+ fs.symlinkSync(process.execPath, visibleNode);
+@@ -257,7 +257,7 @@ check("doctor marks a sandbox desk service as not live-loaded", /· desk service
+ 
+ 	/* unload race and error-5 retry: fake launchctl stays loaded for N print probes. */
+ 	{
+-		const dir = fs.mkdtempSync(path.join(os.tmpdir(), "nana-desk-unload-race-"));
++		const dir = tmpDir(path.join(os.tmpdir(), "nana-desk-unload-race-"));
+ 		tmps.push(dir);
+ 		const layout = baseLayout(dir);
+ 		fs.mkdirSync(path.dirname(layout.plistPath), { recursive: true });
+@@ -280,7 +280,7 @@ check("doctor marks a sandbox desk service as not live-loaded", /· desk service
+ 
+ 	/* Error 5 is classified by status even when launchctl emits no text. */
+ 	{
+-		const dir = fs.mkdtempSync(path.join(os.tmpdir(), "nana-desk-status-only-"));
++		const dir = tmpDir(path.join(os.tmpdir(), "nana-desk-status-only-"));
+ 		tmps.push(dir);
+ 		const layout = baseLayout(dir);
+ 		fs.mkdirSync(path.dirname(layout.plistPath), { recursive: true });
+@@ -295,7 +295,7 @@ check("doctor marks a sandbox desk service as not live-loaded", /· desk service
+ 
+ 	/* A job that never becomes absent is bounded and not bootstrapped. */
+ 	{
+-		const dir = fs.mkdtempSync(path.join(os.tmpdir(), "nana-desk-unload-timeout-"));
++		const dir = tmpDir(path.join(os.tmpdir(), "nana-desk-unload-timeout-"));
+ 		tmps.push(dir);
+ 		const layout = baseLayout(dir);
+ 		fs.mkdirSync(path.dirname(layout.plistPath), { recursive: true });
+@@ -309,7 +309,7 @@ check("doctor marks a sandbox desk service as not live-loaded", /· desk service
+ 
+ 	/* A single hung print probe must not escape the sealed unload deadline. */
+ 	{
+-		const dir = fs.mkdtempSync(path.join(os.tmpdir(), "nana-desk-hung-print-"));
++		const dir = tmpDir(path.join(os.tmpdir(), "nana-desk-hung-print-"));
+ 		tmps.push(dir);
+ 		const layout = baseLayout(dir);
+ 		fs.mkdirSync(path.dirname(layout.plistPath), { recursive: true });
+diff --git a/packages/nana-setup/tests/doctor-knowledge.test.mjs b/packages/nana-setup/tests/doctor-knowledge.test.mjs
+index c3fc512e..87fcd364 100644
+--- a/packages/nana-setup/tests/doctor-knowledge.test.mjs
++++ b/packages/nana-setup/tests/doctor-knowledge.test.mjs
+@@ -8,13 +8,14 @@
+  */
+ import { createRequire } from "node:module";
+ import * as fs from "node:fs";
++import { tmpDir } from "./tmp-dir.mjs";
+ import * as os from "node:os";
+ import * as path from "node:path";
+ const require = createRequire(import.meta.url);
+ const { DatabaseSync } = require("node:sqlite");
+ const { diagnose, knowledgeIndexState } = await import(new URL("../lib/doctor.mjs", import.meta.url).href);
+ const { resolveLayout } = await import(new URL("../lib/paths.mjs", import.meta.url).href);
+-const home = fs.mkdtempSync(path.join(os.tmpdir(), "nana-doctor-db-"));
++const home = tmpDir(path.join(os.tmpdir(), "nana-doctor-db-"));
+ const layout = resolveLayout({ home });
+ fs.mkdirSync(layout.knowledgeHome, { recursive: true });
+ const dbPath = path.join(layout.knowledgeHome, "index.db");
+diff --git a/packages/nana-setup/tests/doctor-trust.test.mjs b/packages/nana-setup/tests/doctor-trust.test.mjs
+index d6832cb0..5662cacc 100644
+--- a/packages/nana-setup/tests/doctor-trust.test.mjs
++++ b/packages/nana-setup/tests/doctor-trust.test.mjs
+@@ -7,12 +7,13 @@
+  * @errors a failed assertion prints FAIL and exits nonzero.
+  */
+ import * as fs from "node:fs";
++import { tmpDir } from "./tmp-dir.mjs";
+ import * as os from "node:os";
+ import * as path from "node:path";
+ import { diagnose, STATUS } from "../lib/doctor.mjs";
+ import { resolveLayout } from "../lib/paths.mjs";
+ 
+-const root = fs.mkdtempSync(path.join(os.tmpdir(), "nana-doctor-trust-"));
++const root = tmpDir(path.join(os.tmpdir(), "nana-doctor-trust-"));
+ const projectDir = path.join(root, "project");
+ const home = path.join(root, "home");
+ fs.mkdirSync(path.join(projectDir, ".pi"), { recursive: true });
+diff --git a/packages/nana-setup/tests/entry-guidance.test.mjs b/packages/nana-setup/tests/entry-guidance.test.mjs
+index f3405df3..da4c8f35 100644
+--- a/packages/nana-setup/tests/entry-guidance.test.mjs
++++ b/packages/nana-setup/tests/entry-guidance.test.mjs
+@@ -8,6 +8,7 @@
+  */
+ import { spawnSync } from "node:child_process";
+ import * as fs from "node:fs";
++import { tmpDir } from "./tmp-dir.mjs";
+ import * as os from "node:os";
+ import * as path from "node:path";
+ const repo = path.resolve(new URL("../../..", import.meta.url).pathname);
+@@ -34,7 +35,7 @@ check("scaffold-ts completion list entries 1 and 2 are ratification and trust",
+ check("adopt-py completion list entries 1 and 2 are ratification and trust", firstTwoSteps(listEntries(skillText("adopt-py"), "First two steps:")));
+ // req: R-676
+ check("adopt-ts completion list entries 1 and 2 are ratification and trust", firstTwoSteps(listEntries(skillText("adopt-ts"), "First two steps:")));
+-const root = fs.mkdtempSync(path.join(os.tmpdir(), "nana-guidance-"));
++const root = tmpDir(path.join(os.tmpdir(), "nana-guidance-"));
+ const dir = path.join(root, "project");
+ fs.mkdirSync(dir);
+ const cli = path.join(repo, "packages/nana-setup/bin/nana-setup.mjs");
+diff --git a/packages/nana-setup/tests/trust.test.mjs b/packages/nana-setup/tests/trust.test.mjs
+index 84d28545..49b34279 100644
+--- a/packages/nana-setup/tests/trust.test.mjs
++++ b/packages/nana-setup/tests/trust.test.mjs
+@@ -8,6 +8,7 @@
+  */
+ import { spawnSync } from "node:child_process";
+ import * as fs from "node:fs";
++import { tmpDir } from "./tmp-dir.mjs";
+ import * as os from "node:os";
+ import * as path from "node:path";
+ 
+@@ -15,7 +16,7 @@ const pkg = path.resolve(new URL("..", import.meta.url).pathname);
+ const cli = path.join(pkg, "bin", "nana-setup.mjs");
+ const { decideTrust } = await import("../lib/trust-decision.mjs");
+ const { spawnNpmRoot } = await import("../lib/npm-root.mjs");
+-const root = fs.mkdtempSync(path.join(os.tmpdir(), "nana-trust-test-"));
++const root = tmpDir(path.join(os.tmpdir(), "nana-trust-test-"));
+ const home = path.join(root, "home");
+ const dir = path.join(root, "project");
+ fs.mkdirSync(dir, { recursive: true });

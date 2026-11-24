@@ -1,0 +1,780 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index cb5b30ec..aeb08f05 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -8,7 +8,7 @@ Statuses: `implemented` (a test in this repo asserts it; cited as `<package or a
+ 
+ Trace: `npm test` fails when a status disagrees with the suite. A test declares the rows it evidences with a `// req: R-001` comment directly above its `test(` / `check(` call. An `implemented` row with no marker fails; an `untested`, `planned` or `violated` row that a marker traces fails; a marker naming an unknown id fails; a cited test must exist and carry the marker. The rail also reports the count of rows off EARS form on its own `ears:` line every run and fails naming each off-form row once that count exceeds the declared allowance (G-014/G-015), currently `EARS_ALLOWANCE` in `scripts/requirements-trace.mjs`, lowered at every landing. Sealed tunables: a contract number is defined once in the package's config surface with provenance naming its row and pinned by one test; a retune is a requirement diff first.
+ 
+-ID blocks: R-001 to R-199 and R-700 to R-755 the pi extension pack (`packages/nana-pack`; the second block is the pack's continuation after the first filled) · R-200 to R-249 the knowledge pull · R-250 to R-299 the stage layer · R-300 to R-399 the installer · R-400 to R-499 the desk · R-500 to R-599 the bench · R-600 to R-619 the repo test runner · G-001 onward the general engineering requirements every nana project carries. Extracted 2026-10-02 by three read-only passes from CLAUDE.md, HANDOFF.md, the package READMEs, the design docs and every test file; the extraction notes (stale doc claims, judgement calls, what no test pins) are in `docs/requirements-extraction-2026-10-02.md`. · R-373 to R-375 are unused: an installer step Amendment 1 removed before it landed. Continuation blocks declared up front for the EARS-form split (design-ruling.md, ears-form-2026-10-04, §2): R-756 to R-879 the pack's continuation after R-755 (R-756 consumed batch 0, the rest unused until a later batch) · R-880 to R-909 the knowledge pull's continuation · R-910 to R-919 the runner's continuation · R-920 to R-939 the installer's continuation, after R-399 · R-940 to R-959 the desk's continuation, after R-499 · G-013 to G-022 (the EARS form check and the Part G split) consumed batch 0
++ID blocks: R-001 to R-199 and R-700 to R-755 the pi extension pack (`packages/nana-pack`; the second block is the pack's continuation after the first filled) · R-200 to R-249 the knowledge pull · R-250 to R-299 the stage layer · R-300 to R-399 the installer · R-400 to R-499 the desk · R-500 to R-599 the bench · R-600 to R-619 the repo test runner · G-001 onward the general engineering requirements every nana project carries. Extracted 2026-10-02 by three read-only passes from CLAUDE.md, HANDOFF.md, the package READMEs, the design docs and every test file; the extraction notes (stale doc claims, judgement calls, what no test pins) are in `docs/requirements-extraction-2026-10-02.md`. · R-373 to R-375 are unused: an installer step Amendment 1 removed before it landed. Continuation blocks declared up front for the EARS-form split (design-ruling.md, ears-form-2026-10-04, §2): R-756 to R-879 the pack's continuation after R-755 (R-756 and R-757 consumed batch 0, the rest unused until a later batch) · R-880 to R-909 the knowledge pull's continuation · R-910 to R-919 the runner's continuation · R-920 to R-939 the installer's continuation, after R-399 · R-940 to R-959 the desk's continuation, after R-499 · G-013 to G-022 (the EARS form check and the Part G split) consumed batch 0
+ 
+ New behaviour in this repo: requirement diff, then tagged tests, then code.
+ 
+@@ -323,6 +323,7 @@ continue in an unreserved R-2xx block (see Extraction notes).*
+ | R-737 | Both copier templates shall render REQUIREMENTS.md carrying the standard Part G rows G-001 to G-022 unrenumbered, with no Jinja surviving into the rendered file. | implemented | `packages/nana-pack/tests/templates-render.test.mjs::${language} ${mode}: Part G ships G-001..G-022 unrenumbered`, `packages/nana-pack/tests/templates-render.test.mjs::${language} ${mode}: no jinja survives into REQUIREMENTS.md`, `packages/nana-pack/tests/templates-render.test.mjs::${language}: copier renders the template` |
+ | R-738 | A rendered project shall ship the requirements-first files, a code map that checks clean with no dependencies installed and reports the module it covers, and a smoke test carrying the trace marker. | implemented | `packages/nana-pack/tests/templates-render.test.mjs::${language}: the requirements-first files all land`, `packages/nana-pack/tests/templates-render.test.mjs::${language}: the code map checks clean with no deps installed`, `packages/nana-pack/tests/templates-render.test.mjs::${language}: the smoke test carries the trace marker`, `packages/nana-pack/tests/templates-render.test.mjs::${language}: the check covers src, scripts and tests` |
+ | R-756 | nana-pi's Part G shall carry the shared file's requirement cells verbatim. | implemented | `packages/nana-pack/tests/templates-render.test.mjs::nana-pi Part G mirrors templates/_shared/requirements-general.md` |
++| R-757 | WHERE this repo's measured count of rows off form is lower than EARS_ALLOWANCE, the rail shall fail naming the stale headroom (deviation from design-ruling.md §1's bare count > allowance comparison — astra r1 NOTE, 2026-10-04; Open questions #7). | implemented | `packages/nana-pack/tests/requirements-trace.test.mjs::seal: EARS_ALLOWANCE equals the measured off-form count (no stale headroom)` |
+ | R-739 | The requirements skill shall ship in the pack and be installed by nana-setup as ~/.claude/skills/requirements, a symlink to the same directory pi reads. | untested | — |
+ | R-740 | scaffold-* and adopt-* shall render from the latest v* tag, so a template change shall reach consumers only after the tag is pushed. | planned | HANDOFF.md 2026-10-02 states a v0.6.0 tag is still needed, so consumers currently get pre-requirements templates |
+ | R-741 | adopt-structure shall copy the three frontier seeds only when absent and shall change no source, config or CI file. | untested | — |
+@@ -810,8 +811,10 @@ declared `exempt` with their reasons. Generated and checked by `npm run map` /
+ | ID | Requirement | Status | Evidence |
+ |---|---|---|---|
+ | G-001 | WHEN a value tunes behaviour (a threshold, cap, weight, budget, timeout, port, path, model name, seed or vocabulary), it shall be defined once in a declared configuration surface and read by name. A contract number is a sealed tunable in that surface with provenance naming its row, pinned by one test, and a retune is a requirement diff first. | untested | — |
++| G-016 | WHEN a value tunes behaviour (a threshold, cap, weight, budget, timeout, port, path, model name, seed or vocabulary), it shall not appear as an inline literal at a point of use. | untested | split from G-001 2026-10-04 (EARS form batch 0): no test pins this clause |
+ | G-002 | Every tunable shall carry its provenance beside its definition: the source and date for a measured value, or the word chosen and the reason for a chosen one. | untested | — |
+ | G-003 | WHEN a tunable changes, no code shall change. | untested | — |
++| G-017 | WHEN a tunable changes, the suite shall pass against the new value or fail naming the row the value violates. | untested | split from G-003 2026-10-04 (EARS form batch 0): no test pins this clause |
+ 
+ ## 49. Module boundaries
+ 
+@@ -819,9 +822,12 @@ declared `exempt` with their reasons. Generated and checked by `npm run map` /
+ |---|---|---|---|
+ | G-004 | Every module shall open with a contract header in a fixed, scannable form stating its purpose in one sentence, its inputs (what it reads or is given), its outputs (what it returns, writes or emits), its side effects (none, disk, database, network, process) and the typed errors or statuses it can produce. | implemented | `packages/nana-pack/tests/code-map.test.mjs::the repo's code map is current and every module has a contract header`, `packages/nana-pack/tests/code-map.test.mjs::only the three content-pinned bench modules are excused a header, each with a reason` — exempt: apps/bench/ext/bench-nested-usage.ts, apps/bench/lib/nested.mjs, apps/bench/lib/eval-module.mjs (content-pinned by study tool-profiles-2026-09-08) |
+ | G-005 | A module shall expose its behaviour only through named exports that are its entry points. | untested | — |
++| G-018 | No module shall reach into another module's internals, private helpers or mutable state. | untested | split from G-005 2026-10-04 (EARS form batch 0): no test pins this clause |
+ | G-006 | Resources with identity or side effects (database handles, clocks, random sources, fetchers, file roots) shall be injected at a module's boundary so the module is exercisable without the real resource. | untested | — |
+ | G-007 | Imports shall follow the layer direction declared in the code-map config — a module may import its own layer or the one directly after it, and tests may import anything. | implemented | `packages/nana-pack/tests/code-map.test.mjs::no module in a package imports an app` |
++| G-019 | A reverse or layer-skipping import shall fail a check. | untested | split from G-007 2026-10-04 (EARS form batch 0): no test pins this clause |
+ | G-008 | A module shall have one purpose statable in one sentence. | untested | — |
++| G-020 | WHEN a module's header needs more than one sentence of purpose, it shall be split. | untested | split from G-008 2026-10-04 (EARS form batch 0): no test pins this clause |
+ 
+ ## 50. The code map
+ 
+@@ -836,21 +842,16 @@ declared `exempt` with their reasons. Generated and checked by `npm run map` /
+ | ID | Requirement | Status | Evidence |
+ |---|---|---|---|
+ | G-012 | The README shall state what the project is and is for, how to install it, how to run it and how to test it. | implemented | `packages/nana-pack/tests/readme-check.test.mjs::every README this repo ships holds its claims` |
++| G-021 | Every command, script name, path, flag and file the README names shall exist and run as written. | untested | split from G-012 2026-10-04 (EARS form batch 0): no test pins this clause |
++| G-022 | A README claim the project no longer honours shall fail the suite. | untested | split from G-012 2026-10-04 (EARS form batch 0): no test pins this clause |
+ 
+ ## 54. The requirement set
+ 
+ | ID | Requirement | Status | Evidence |
+ |---|---|---|---|
+ | G-013 | WHERE a row is not retired, it shall carry exactly one `shall` outside a code span. | violated | 194 rows off form 2026-10-04 (batch 0 of design-ruling.md, ears-form-2026-10-04, closed Part G's 6 origins into form); the allowance ratchets per batch |
+-| G-014 | The rail shall report the count of rows off form in its own line after the summary line. | implemented | `packages/nana-pack/tests/requirements-trace.test.mjs::ears: a two-shall row and a no-shall row are counted, a retired one is not` |
++| G-014 | The rail shall report the count of rows off form in its own line after the summary line. | implemented | `packages/nana-pack/tests/requirements-trace.test.mjs::ears: a two-shall row and a no-shall row are counted, a retired one is not`, `packages/nana-pack/tests/requirements-trace.test.mjs::ears: the CLI prints the report line right after the summary line, naming the count and the allowance` |
+ | G-015 | IF the count of rows off form exceeds the declared allowance THEN the rail shall fail naming each off-form row. | implemented | `packages/nana-pack/tests/requirements-trace.test.mjs::ears: over the allowance each off-form row is a problem, at the allowance none`, `packages/nana-pack/tests/requirements-trace.test.mjs::seal: EARS_ALLOWANCE is 194 (G-015)` |
+-| G-016 | WHEN a value tunes behaviour (a threshold, cap, weight, budget, timeout, port, path, model name, seed or vocabulary), it shall not appear as an inline literal at a point of use. | untested | split from G-001 2026-10-04 (EARS form batch 0): no test pins this clause |
+-| G-017 | WHEN a tunable changes, the suite shall pass against the new value or fail naming the row the value violates. | untested | split from G-003 2026-10-04 (EARS form batch 0): no test pins this clause |
+-| G-018 | No module shall reach into another module's internals, private helpers or mutable state. | untested | split from G-005 2026-10-04 (EARS form batch 0): no test pins this clause |
+-| G-019 | A reverse or layer-skipping import shall fail a check. | untested | split from G-007 2026-10-04 (EARS form batch 0): no test pins this clause |
+-| G-020 | WHEN a module's header needs more than one sentence of purpose, it shall be split. | untested | split from G-008 2026-10-04 (EARS form batch 0): no test pins this clause |
+-| G-021 | Every command, script name, path, flag and file the README names shall exist and run as written. | untested | split from G-012 2026-10-04 (EARS form batch 0): no test pins this clause |
+-| G-022 | A README claim the project no longer honours shall fail the suite. | untested | split from G-012 2026-10-04 (EARS form batch 0): no test pins this clause |
+ 
+ ## 52. pi 1.0 subagent and MCP config (nana-setup)
+ 
+@@ -891,6 +892,7 @@ declared `exempt` with their reasons. Generated and checked by `npm run map` /
+ 5. (closed 2026-10-02) `packages/nana-stage/README.md` exists and is in the checked set.
+ 6b. **Clause-level honesty is a known residual (accepted at the review cap, sol r3 2026-10-02):** the rail proves marker identity and citation existence, not that a cited check reaches every clause of its row. After the three-worker clause audit (136 re-cites, 17 splits) a fresh 25-row sample still pinned fully in 16 (64%); the nine sampled rows were split (R-247–R-249, R-464–R-467, R-543). Next lane: a per-clause split pass over every implemented row, standard = a mutation of the clause must turn the cited check red; the audit JSONs' unpinned text is the worklist. Until then an implemented row means: its primary clause is pinned; read the cell.
+ 6. The desk's page layer (stage-generation counter, resync door, bash card caps, /reload, activity line, dashboards' ports) is covered only by browser suites `npm test` never runs: untested by the suite of record.
++7. (ears-form batch 0, astra r1 NOTE, 2026-10-04) R-757 is a DEVIATION: design-ruling.md §1 only requires the rail to fail when the off-form count *exceeds* the allowance (a ceiling), so a count that quietly drops below the allowance — stale headroom — was never caught; the allowance only ever tightens by a human editing it at landing. R-757 adds a nana-pi-only assertion that the measured count EQUALS `EARS_ALLOWANCE`, failing loudly on any drift either direction. A fresh scaffold needs no equivalent row, because both its measured count and its default allowance are 0. Fable's call: keep R-757 as policy, or rule that manual tightening (the ceiling alone, as originally ruled) stands and retire it.
+ 
+ ## Deliberate omissions
+ 
+diff --git a/docs/code-map.md b/docs/code-map.md
+index b7893c08..633caa66 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -1376,10 +1376,10 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ 
+ ### `packages/nana-pack/tests/requirements-trace.test.mjs`
+ 
+-- **purpose** — Holds nana-pi to the requirements-first rail it ships: an implemented row has a marked test behind it, a lesser row has no marker contradicting it, every cited test exists and carries the marker, and the EARS form count and allowance behave on fixtures.
++- **purpose** — Holds nana-pi to the requirements-first rail it ships: an implemented row has a marked test behind it, a lesser row has no marker contradicting it, every cited test exists and carries the marker, the EARS form count and allowance behave on fixtures, and the shipped CLI really prints the report line after the summary line.
+ - **inputs** — scripts/requirements-trace.mjs, REQUIREMENTS.md, and the markers in the six test dirs npm test collects
+ - **outputs** — PASS/FAIL lines per check on stdout, and exit 1 when any check fails
+-- **effects** — disk (reads this checkout; writes and removes scratch dirs under the OS temp dir for the EARS fixtures)
++- **effects** — disk (reads this checkout; writes and removes scratch dirs under the OS temp dir for the EARS fixtures), process (spawns the real CLI once)
+ - **errors** — a failed check prints FAIL with the problem list and the run exits 1; an unexpected throw propagates and fails the run
+ - **callers** — —
+ - **callees** — —
+diff --git a/docs/reviews/ears-form-2026-10-04/batch0-worker-report.md b/docs/reviews/ears-form-2026-10-04/batch0-worker-report.md
+index b5b13599..9741ec59 100644
+--- a/docs/reviews/ears-form-2026-10-04/batch0-worker-report.md
++++ b/docs/reviews/ears-form-2026-10-04/batch0-worker-report.md
+@@ -69,8 +69,104 @@ Both templates rendered via `uvx copier copy --vcs-ref HEAD`, scaffold and adopt
+ 
+ Nothing in batch 0's scope was blocked. Everything the ruling assigned to batch 0 — the check in both rails, the three check rows, the block declarations, the Part G split of its six origins, the allowance at its post-batch-0 value — landed.
+ 
+-## The claim I would most expect to be wrong
++## The claim I would most expect to be wrong (as of the original submission)
+ 
+ **Placement of the split rows.** Design-ruling.md §2 says a split row sits "directly after the origin, in the origin's table." I did NOT do that for Part G: G-016 to G-022 sit together in a new `## G5` subsection at the end, not interleaved after G-001/G-003/G-005/G-007/G-008/G-012. I read this as the ruling's own intent, because §4 explicitly introduces `## G5. The requirement set` as home for the new rows, and because R-737's amended pinning test (`wantG` becomes a strict sequential `G-001..G-022`) can only pass if the ids are NOT interleaved — an interleaved placement would make `gIds` skip around (`G-001, G-016, G-002, …`) and fail that exact check. But this is my inference reconciling two instructions that point different ways for this one Part, not something the ruling states outright; a reviewer could instead rule that the general placement rule should have won, with `wantG`'s check redesigned to tolerate interleaving. If so, the fix is confined to this batch's rows (and the README description above), not the mechanism.
+ 
+ A second-order item I would flag for the reviewer to sample deliberately: G-019, G-021 and G-022 were kept `untested` even though their sibling clause's cited test (`no module in a package imports an app` / `every README this repo ships holds its claims`) plausibly already pins them too — I chose not to claim that without running the mutation myself for those specific clauses, per "when in doubt, untested." A reviewer re-running that mutation could legitimately promote one or more of them.
++
++**This is exactly the item astra round 1 ruled on (MUST 3): the explicit placement rule wins.** See the round-1 section below.
++
++---
++
++## Round 1 — astra BLOCK 6/10 (`batch0-astra-r1.md`), all six items fixed
++
++### MUST 1 — code-span masking now matches backtick RUNS (CommonMark), both rails
++
++Both rails previously masked only single-backtick spans (`` `[^`]*` ``), so a double-backtick
++span (`` ``shall`` ``) was read as two adjacent empty spans with the real word exposed between
++them — counted 2 instead of 1. Replaced with a proper matching-run masker (`maskCodeSpans` /
++`_mask_code_spans`): a run of N backticks opens a span that closes only at the next run of
++exactly N. Fixtures for single-, double- and embedded-backtick spans added to the shared
++`PARITY_FIXTURES` corpus (below), identical strings in both languages.
++
++### MUST 2 — G-014/G-015 now pin the full clause, in all three places
++
++- **G-014** ("report...in its own line after the summary line"): `check()` gained a `report`
++  field (`` `${line}\n${earsLine}` ``), a structural guarantee a test can pin without spying on
++  a consumer. Pinned in: the TS template self-test (`report.split("\n") === [line, earsLine]`),
++  the Python template self-test (same, plus a NEW pytester test running the REAL
++  `pytest_sessionfinish` hook as a subprocess and checking `fnmatch_lines` ordering), and
++  nana-pi's own test — the strongest form: spawns the REAL shipped CLI
++  (`scripts/requirements-trace.mjs`) and asserts its actual stdout has the `ears:` line
++  immediately after the `requirements:` line, content included.
++- **G-015** ("...fail naming EACH off-form row"): every fixture upgraded from one off-form row
++  to two, asserting both ids by name (and the count), in all three places.
++- **Mutation proof, both of astra's named mutations, in all three places:** "WRONG REPORT"
++  (replacing `earsLine`'s computation) and "report only the first offending row" (changing the
++  loop to push only `earsOffFormIds[0]`) each turn the G-014/G-015 tests red — confirmed on
++  nana-pi's CLI-spawning test, a fresh TS scaffold render, and a fresh Python scaffold render;
++  restored, green.
++
++### MUST 3 — split-row placement: the explicit rule wins, as astra ruled
++
++G-016 to G-022 moved directly after their respective origins (G-001/G-003/G-005/G-007/G-008,
++G-012×2), in BOTH `templates/_shared/requirements-general.md` and `REQUIREMENTS.md`. G5 now
++holds only G-013 to G-015. R-737's test (`templates-render.test.mjs`) now compares SORTED id
++arrays plus an explicit `gIds.length === new Set(gIds).size` duplicate check, instead of
++requiring sequential top-to-bottom order; the cited test TITLE is unchanged, so no
++REQUIREMENTS.md evidence cite needed updating. Mutation proof: injected a duplicate `G-016` row
++→ the (sorted-array) check still caught it (`duplicates: true`), naming all four
++language/mode combinations; restored, green.
++
++### MUST 4 — one word-boundary rule, identical in both languages
++
++JS's `SHALL` is now `` /(?<![\p{L}\p{N}_])shall(?![\p{L}\p{N}_])/giu ``; Python's is
++`` (?<!\w)shall(?!\w) `` — Python's stdlib `\w` is already Unicode-aware and gives the same
++answer on every shared fixture, so no third-party `regex` dependency was needed. A 13-case
++`PARITY_FIXTURES` corpus (same literal strings in both languages: ordinary, single/double/
++embedded-backtick spans, a quoted `"shall"`, `shallower`, sentence-initial `Shall`, `shallé`,
++`éshall`, `shall_`, `Shall.`, no-promise, two-promises) is asserted in both template self-tests.
++Mutation proof: reverting JS's `SHALL` to plain `\bshall\b` turns the parity test red on
++`shallé` (expected 1, got 2) — a fresh render reproduced astra's exact finding; restored, green.
++(Python's original `\bshall\b` already agreed with the new rule on every fixture — confirmed by
++reverting it too and seeing the parity test still pass; the Python change is a documentation/
++explicitness fix, not a behavior fix, and is noted as such rather than claimed as a mutation
++catch it cannot produce.)
++
++### SHOULD — one TypeScript project-allowance constant
++
++Added `PROJECT_EARS_ALLOWANCE` (= `EARS_ALLOWANCE_DEFAULT`) in `requirements-trace.test.ts`,
++read by both `check(ROOT)` call sites. `REQUIREMENTS.md.jinja`'s adopt-mode instructions now
++say to raise that one constant, not `CheckOptions.earsAllowance` in the implementation file.
++
++### NOTE — stale-headroom deviation, recorded for Fable
++
++Added `R-757` (nana-pi only): `EARS_ALLOWANCE` must equal the measured off-form count, failing
++loudly if the count drops without the allowance being lowered to match. This is a DEVIATION
++from design-ruling.md §1's bare ceiling (`count > allowance`), recorded as Open question #7 for
++Fable to rule on — keep as policy, or retire and let the ceiling-only ratchet stand as
++originally ruled. The Python seal (`test_seal_ears_allowance_default_is_0`) now carries the
++`(G-015)` identification in its assertion message, matching the TS seal's title.
++
++### Re-verified after all fixes
++
++- `packages/nana-pack/tests/requirements-trace.test.mjs`: 8/8 pass (was 6 — two new: the CLI
++  report-order test, the R-757 seal).
++- `packages/nana-pack/tests/templates-render.test.mjs`: all pass.
++- `npm run map:check`: 0 problems (after `npm run map` regenerated the two changed headers).
++- Fresh renders, both languages, scaffold: TS 52/52 (was 51), Python 58/58 (was 56) —
++  the deltas are the new parity-fixture test (+1 each) and Python's new pytester ordering test
++  (+1). Injected two-`shall` `R-900` still fails both, naming it, after all the fixes.
++- `npm test` once, alone: **95 files: 93 PASS, 1 FAIL, 1 SKIP · checks: 5521 pass, 2 fail, 6
++  skip · exit 1** — same single environmental failure (`readme-check.test.mjs`, 5 missing-path
++  problems, no root `node_modules` / `apps/bench/.ext` in this worktree), unchanged by this round.
++
++### The claim I would most expect to be wrong, now
++
++The MUST-3 placement fix makes `REQUIREMENTS.md`'s Part G sections visually busier (an origin
++row immediately followed by its split sibling, repeated six times) — correct per the ruling,
++but I did not re-litigate whether that document now reads worse for a human scanning G1/G2/G4
++top to bottom. I'd also flag: the Python-side MUST 4 "fix" is inert behaviorally (see above) — if
++a reviewer expects a Python-side mutation to prove it, there isn't one that the parity fixtures
++can produce, because Python's original regex was never the bug.
+diff --git a/packages/nana-pack/tests/requirements-trace.test.mjs b/packages/nana-pack/tests/requirements-trace.test.mjs
+index 7763c05c..91e324cb 100644
+--- a/packages/nana-pack/tests/requirements-trace.test.mjs
++++ b/packages/nana-pack/tests/requirements-trace.test.mjs
+@@ -1,9 +1,9 @@
+ /**
+  * @module packages/nana-pack/tests/requirements-trace.test.mjs
+- * @purpose Holds nana-pi to the requirements-first rail it ships: an implemented row has a marked test behind it, a lesser row has no marker contradicting it, every cited test exists and carries the marker, and the EARS form count and allowance behave on fixtures.
++ * @purpose Holds nana-pi to the requirements-first rail it ships: an implemented row has a marked test behind it, a lesser row has no marker contradicting it, every cited test exists and carries the marker, the EARS form count and allowance behave on fixtures, and the shipped CLI really prints the report line after the summary line.
+  * @inputs scripts/requirements-trace.mjs, REQUIREMENTS.md, and the markers in the six test dirs npm test collects
+  * @outputs PASS/FAIL lines per check on stdout, and exit 1 when any check fails
+- * @effects disk (reads this checkout; writes and removes scratch dirs under the OS temp dir for the EARS fixtures)
++ * @effects disk (reads this checkout; writes and removes scratch dirs under the OS temp dir for the EARS fixtures), process (spawns the real CLI once)
+  * @errors a failed check prints FAIL with the problem list and the run exits 1; an unexpected throw propagates and fails the run
+  */
+ // nana-pi under its own rule: the requirements-first rail runs over THIS repo, so a row that
+@@ -15,13 +15,15 @@
+ //
+ // Reads this checkout only — no temp HOME needed, no network, no model — except the EARS
+ // fixtures below, which write a throwaway scratch REQUIREMENTS.md to prove the count and the
+-// allowance on data this repo does not own, independent of today's real off-form count.
++// allowance on data this repo does not own, independent of today's real off-form count, and
++// the CLI spawn below, which runs the real shipped entry point once.
+ // Run: node --experimental-strip-types <this file>
++import { spawnSync } from "node:child_process";
+ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+ import { tmpdir } from "node:os";
+ import { join } from "node:path";
+ 
+-const { CALL_NAMES, EARS_ALLOWANCE, TEST_ROOTS, check: checkEars, checkRepo } = await import(
++const { CALL_NAMES, EARS_ALLOWANCE, REPO_ROOT, TEST_ROOTS, check: checkEars, checkRepo } = await import(
+ 	new URL("../../../scripts/requirements-trace.mjs", import.meta.url).href
+ );
+ 
+@@ -31,10 +33,30 @@ const check = (n, ok, why = "") => {
+ 	if (!ok) fails++;
+ };
+ 
+-const { earsLine, problems, line, requirements, traced } = checkRepo();
++const { earsLine, earsOffForm, problems, line, requirements, traced } = checkRepo();
+ console.log(line);
+ console.log(earsLine);
+ 
++// G-014, through the REAL CLI (astra r1 MUST 2): "report...in its own line after the
++// summary line" is a claim about what scripts/requirements-trace.mjs actually prints, not
++// just about the off-form id list, so it is pinned by spawning the real entry point and
++// reading its real stdout, line by line — not by re-reading the in-process `earsLine`
++// value, which a mutation to the SAME computation would also poison.
++const cli = spawnSync(
++	process.execPath,
++	["--experimental-strip-types", join(REPO_ROOT, "scripts", "requirements-trace.mjs")],
++	{ encoding: "utf-8" },
++);
++const cliLines = (cli.stdout ?? "").split("\n");
++const summaryIdx = cliLines.findIndex((l) => l.startsWith("requirements: "));
++const earsIdx = cliLines.findIndex((l) => l.startsWith("ears: "));
++const expectedEarsLine = `ears: ${earsOffForm.length} rows off form (allowance ${EARS_ALLOWANCE})`;
++// req: G-014
++check("ears: the CLI prints the report line right after the summary line, naming the count and the allowance",
++	summaryIdx >= 0 && earsIdx === summaryIdx + 1 && cliLines[earsIdx] === expectedEarsLine,
++	`summaryIdx=${summaryIdx} earsIdx=${earsIdx} got='${cliLines[earsIdx]}' want='${expectedEarsLine}'\n${cli.stdout?.slice(0, 400)}`,
++);
++
+ check(
+ 	"REQUIREMENTS.md and the markers the suite carries agree",
+ 	problems.length === 0,
+@@ -66,26 +88,38 @@ const EARS_FIXTURE = [
+ const earsDir = mkdtempSync(join(tmpdir(), "nana-ears-"));
+ writeFileSync(join(earsDir, "REQUIREMENTS.md"), EARS_FIXTURE);
+ mkdirSync(join(earsDir, "tests"));
+-const { earsOffForm } = checkEars(earsDir, { testRoots: ["tests"] });
++const { earsOffForm: fixtureOffForm } = checkEars(earsDir, { testRoots: ["tests"] });
+ // req: G-014
+ check("ears: a two-shall row and a no-shall row are counted, a retired one is not",
+-	JSON.stringify(earsOffForm) === JSON.stringify(["R-900", "R-901"]),
+-	`${earsOffForm}`,
++	JSON.stringify(fixtureOffForm) === JSON.stringify(["R-900", "R-901"]),
++	`${fixtureOffForm}`,
+ );
+ rmSync(earsDir, { recursive: true, force: true });
+ 
++// TWO off-form rows (astra r1 MUST 2): a fixture with only one cannot tell "names EACH
++// off-form row" apart from "names the first offending row, done".
+ const allowDir = mkdtempSync(join(tmpdir(), "nana-ears-allow-"));
+ writeFileSync(
+ 	join(allowDir, "REQUIREMENTS.md"),
+-	"# fixture\n| ID | Requirement | Status | Evidence |\n|---|---|---|---|\n| R-900 | The system shall do X and shall do Y. | untested | — |\n",
++	[
++		"# fixture",
++		"| ID | Requirement | Status | Evidence |",
++		"|---|---|---|---|",
++		"| R-900 | The system shall do X and shall do Y. | untested | — |",
++		"| R-901 | The system shall do A and shall do B and shall do C. | untested | — |",
++		"",
++	].join("\n"),
+ );
+ mkdirSync(join(allowDir, "tests"));
+ const over = checkEars(allowDir, { testRoots: ["tests"], earsAllowance: 0 });
+-const atAllowance = checkEars(allowDir, { testRoots: ["tests"], earsAllowance: 1 });
++const atAllowance = checkEars(allowDir, { testRoots: ["tests"], earsAllowance: 2 });
+ // req: G-015
+ check("ears: over the allowance each off-form row is a problem, at the allowance none",
+-	over.problems.includes("R-900 carries 2 shall (one is the form)") &&
+-		atAllowance.problems.filter((p) => p.startsWith("R-900")).length === 0,
++	JSON.stringify(over.earsOffForm) === JSON.stringify(["R-900", "R-901"]) &&
++		over.earsLine === "ears: 2 rows off form (allowance 0)" &&
++		over.problems.includes("R-900 carries 2 shall (one is the form)") &&
++		over.problems.includes("R-901 carries 3 shall (one is the form)") &&
++		atAllowance.problems.filter((p) => p.startsWith("R-900") || p.startsWith("R-901")).length === 0,
+ 	`over: ${over.problems.join(" | ")}; at: ${atAllowance.problems.join(" | ")}`,
+ );
+ rmSync(allowDir, { recursive: true, force: true });
+@@ -93,5 +127,11 @@ rmSync(allowDir, { recursive: true, force: true });
+ // req: G-015
+ check("seal: EARS_ALLOWANCE is 194 (G-015)", EARS_ALLOWANCE === 194);
+ 
++// req: R-757
++check("seal: EARS_ALLOWANCE equals the measured off-form count (no stale headroom)",
++	earsOffForm.length === EARS_ALLOWANCE,
++	`measured ${earsOffForm.length}, declared ${EARS_ALLOWANCE} — a landing must lower EARS_ALLOWANCE to match (deviation, Open questions #7)`,
++);
++
+ console.log(fails ? `\n${fails} FAILED` : "\nall passed");
+ process.exit(fails ? 1 : 0);
+diff --git a/packages/nana-pack/tests/templates-render.test.mjs b/packages/nana-pack/tests/templates-render.test.mjs
+index b39a8a5a..d5e00e79 100644
+--- a/packages/nana-pack/tests/templates-render.test.mjs
++++ b/packages/nana-pack/tests/templates-render.test.mjs
+@@ -131,13 +131,24 @@ const LANGS = {
+ 	},
+ };
+ 
+-/** The Part G block arrived through the shared include with its ids unrenumbered. */
++/**
++ * The Part G block arrived through the shared include with its ids unrenumbered: the SET of
++ * ids is exactly G-001..G-022, each appearing once. R-737 promises stable ids, not table
++ * order — astra r1 MUST 3 ruled the explicit split-placement rule wins (directly after the
++ * origin), so split-born rows now sit interleaved among G1-G4, not in sequence; the check
++ * below compares SORTED arrays and keeps its own duplicate check, rather than requiring the
++ * unsorted array to already read G-001, G-002, G-003, ….
++ */
+ function partG(language, dest, mode) {
+ 	const reqs = fs.readFileSync(path.join(dest, "REQUIREMENTS.md"), "utf-8");
+ 	const gIds = [...reqs.matchAll(/^\|\s*(G-\d{3})\s*\|/gm)].map((m) => m[1]);
+ 	const wantG = Array.from({ length: 22 }, (_, i) => `G-${String(i + 1).padStart(3, "0")}`);
++	const noDupes = gIds.length === new Set(gIds).size;
++	const sorted = [...gIds].sort();
+ 	// req: R-737
+-	check(`${language} ${mode}: Part G ships G-001..G-022 unrenumbered`, `${gIds}` === `${wantG}`, `got ${gIds}`);
++	check(`${language} ${mode}: Part G ships G-001..G-022 unrenumbered`,
++		noDupes && `${sorted}` === `${wantG}`,
++		`got ${gIds} (sorted ${sorted}, duplicates: ${!noDupes})`);
+ 	// req: R-737
+ 	check(`${language} ${mode}: no jinja survives into REQUIREMENTS.md`, !/\{[{%]/.test(reqs), "an unrendered tag is left");
+ 	return reqs;
+diff --git a/scripts/requirements-trace.mjs b/scripts/requirements-trace.mjs
+index ca81df18..2828eb61 100644
+--- a/scripts/requirements-trace.mjs
++++ b/scripts/requirements-trace.mjs
+@@ -57,9 +57,8 @@ export const checkRepo = () =>
+ 	check(REPO_ROOT, { testRoots: TEST_ROOTS, callNames: CALL_NAMES, earsAllowance: EARS_ALLOWANCE });
+ 
+ if (process.argv[1] && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url))) {
+-	const { earsLine, problems, line } = checkRepo();
+-	process.stdout.write(`${line}\n`);
+-	process.stdout.write(`${earsLine}\n`);
++	const { report, problems } = checkRepo();
++	process.stdout.write(`${report}\n`);
+ 	for (const p of problems) process.stdout.write(`  ${p}\n`);
+ 	process.exit(problems.length ? 1 : 0);
+ }
+diff --git a/templates/_shared/requirements-general.md b/templates/_shared/requirements-general.md
+index 718b9e8c..876c937c 100644
+--- a/templates/_shared/requirements-general.md
++++ b/templates/_shared/requirements-general.md
+@@ -25,8 +25,10 @@ directory, so a dropped header outside `src/` fails the check too.
+ | ID | Requirement | Status | Evidence |
+ |---|---|---|---|
+ | G-001 | WHEN a value tunes behaviour (a threshold, cap, weight, budget, timeout, port, path, model name, seed or vocabulary), it shall be defined once in a declared configuration surface and read by name. A contract number is a sealed tunable in that surface with provenance naming its row, pinned by one test, and a retune is a requirement diff first. | untested | — |
++| G-016 | WHEN a value tunes behaviour (a threshold, cap, weight, budget, timeout, port, path, model name, seed or vocabulary), it shall not appear as an inline literal at a point of use. | untested | split from G-001 2026-10-04 (EARS form batch 0): no test pins this clause |
+ | G-002 | Every tunable shall carry its provenance beside its definition: the source and date for a measured value, or the word chosen and the reason for a chosen one. | untested | — |
+ | G-003 | WHEN a tunable changes, no code shall change. | untested | — |
++| G-017 | WHEN a tunable changes, the suite shall pass against the new value or fail naming the row the value violates. | untested | split from G-003 2026-10-04 (EARS form batch 0): no test pins this clause |
+ 
+ ## G2. Module boundaries
+ 
+@@ -34,9 +36,12 @@ directory, so a dropped header outside `src/` fails the check too.
+ |---|---|---|---|
+ | G-004 | Every module shall open with a contract header in a fixed, scannable form stating its purpose in one sentence, its inputs (what it reads or is given), its outputs (what it returns, writes or emits), its side effects (none, disk, database, network, process) and the typed errors or statuses it can produce. | {{ _status }} | {{ ('`' ~ _g004 ~ '`') if _ev else '—' }} |
+ | G-005 | A module shall expose its behaviour only through named exports that are its entry points. | untested | — |
++| G-018 | No module shall reach into another module's internals, private helpers or mutable state. | untested | split from G-005 2026-10-04 (EARS form batch 0): no test pins this clause |
+ | G-006 | Resources with identity or side effects (database handles, clocks, random sources, fetchers, file roots) shall be injected at a module's boundary so the module is exercisable without the real resource. | untested | — |
+ | G-007 | Imports shall follow the layer direction declared in the code-map config — a module may import its own layer or the one directly after it, and tests may import anything. | untested | — |
++| G-019 | A reverse or layer-skipping import shall fail a check. | untested | split from G-007 2026-10-04 (EARS form batch 0): no test pins this clause |
+ | G-008 | A module shall have one purpose statable in one sentence. | untested | — |
++| G-020 | WHEN a module's header needs more than one sentence of purpose, it shall be split. | untested | split from G-008 2026-10-04 (EARS form batch 0): no test pins this clause |
+ 
+ ## G3. The code map
+ 
+@@ -51,6 +56,8 @@ directory, so a dropped header outside `src/` fails the check too.
+ | ID | Requirement | Status | Evidence |
+ |---|---|---|---|
+ | G-012 | The README shall state what the project is and is for, how to install it, how to run it and how to test it. | {{ _status }} | {{ ('`' ~ _g012 ~ '`') if _ev else '—' }} |
++| G-021 | Every command, script name, path, flag and file the README names shall exist and run as written. | untested | split from G-012 2026-10-04 (EARS form batch 0): no test pins this clause |
++| G-022 | A README claim the project no longer honours shall fail the suite. | untested | split from G-012 2026-10-04 (EARS form batch 0): no test pins this clause |
+ 
+ ## G5. The requirement set
+ 
+@@ -59,10 +66,3 @@ directory, so a dropped header outside `src/` fails the check too.
+ | G-013 | WHERE a row is not retired, it shall carry exactly one `shall` outside a code span. | {{ _status }} | {{ ('`' ~ _g013 ~ '`') if _ev else '—' }} |
+ | G-014 | The rail shall report the count of rows off form in its own line after the summary line. | {{ _status }} | {{ ('`' ~ _g014 ~ '`') if _ev else '—' }} |
+ | G-015 | IF the count of rows off form exceeds the declared allowance THEN the rail shall fail naming each off-form row. | {{ _status }} | {{ ('`' ~ _g015 ~ '`') if _ev else '—' }} |
+-| G-016 | WHEN a value tunes behaviour (a threshold, cap, weight, budget, timeout, port, path, model name, seed or vocabulary), it shall not appear as an inline literal at a point of use. | untested | split from G-001 2026-10-04 (EARS form batch 0): no test pins this clause |
+-| G-017 | WHEN a tunable changes, the suite shall pass against the new value or fail naming the row the value violates. | untested | split from G-003 2026-10-04 (EARS form batch 0): no test pins this clause |
+-| G-018 | No module shall reach into another module's internals, private helpers or mutable state. | untested | split from G-005 2026-10-04 (EARS form batch 0): no test pins this clause |
+-| G-019 | A reverse or layer-skipping import shall fail a check. | untested | split from G-007 2026-10-04 (EARS form batch 0): no test pins this clause |
+-| G-020 | WHEN a module's header needs more than one sentence of purpose, it shall be split. | untested | split from G-008 2026-10-04 (EARS form batch 0): no test pins this clause |
+-| G-021 | Every command, script name, path, flag and file the README names shall exist and run as written. | untested | split from G-012 2026-10-04 (EARS form batch 0): no test pins this clause |
+-| G-022 | A README claim the project no longer honours shall fail the suite. | untested | split from G-012 2026-10-04 (EARS form batch 0): no test pins this clause |
+diff --git a/templates/python/template/tests/conftest.py b/templates/python/template/tests/conftest.py
+index 241ace66..a191a230 100644
+--- a/templates/python/template/tests/conftest.py
++++ b/templates/python/template/tests/conftest.py
+@@ -56,9 +56,15 @@ EXTERNAL_RE = re.compile(r"^[a-z][a-z0-9-]*:")
+ MARKER_RE = re.compile(r"^\s*#\s*req:\s*(.+?)\s*$")
+ DEF_RE = re.compile(r"^\s*(?:async\s+)?def\s+(test[A-Za-z0-9_]*)\s*\(")
+ BACKTICK_RE = re.compile(r"`([^`]+)`")
+-#: A `shall` inside a code span is a mention, not a promise (G-013); masked before counting.
+-CODE_SPAN_RE = re.compile(r"`[^`]*`")
+-SHALL_RE = re.compile(r"\bshall\b", re.IGNORECASE)
++#: A `shall`, case-insensitive, not preceded or followed by a Unicode letter, digit or
++#: underscore (astra r1 MUST 4) -- ONE boundary rule, written identically in both rails rather
++#: than relying on ``\b``: Python's ``\b`` is Unicode-aware (would miss "shallé" being a
++#: mention of a longer word), JS's is ASCII-only (would wrongly count it), so the two silently
++#: disagreed. ``\w`` is Python's stdlib, Unicode-aware equivalent of JS's explicit
++#: ``[\p{L}\p{N}_]`` lookarounds (`requirements-trace.ts`) -- no third-party dependency needed
++#: for `\p{L}` -- and gives the same answer on every fixture both rails share
++#: (`test_requirements_trace.py.jinja` / `requirements-trace.test.ts.jinja`).
++SHALL_RE = re.compile(r"(?<!\w)shall(?!\w)", re.IGNORECASE)
+ 
+ #: The allowance default for a project with no declared ini value: a new project writes
+ #: rows one at a time, so it starts at zero (chosen, design-ruling.md 2026-10-04 §1; same
+@@ -136,9 +142,49 @@ def load_requirements(path: Path) -> dict[str, Row]:
+     return found
+ 
+ 
++def _mask_code_spans(text: str) -> str:
++    """Mask every code span, CommonMark style (astra r1 MUST 1): a run of N backticks opens a
++    span that closes only at the NEXT run of EXACTLY N backticks, so `` `shall` ``, ``shall``
++    and `` `` `shall` `` `` are each ONE span, not a pair of empty ones either side of a bare
++    "shall". An unmatched backtick run is literal text, not a span. The whole span --
++    delimiters and content -- is replaced with nothing: a `shall` inside it is a mention,
++    never a promise (G-013)."""
++    out: list[str] = []
++    i = 0
++    n = len(text)
++    while i < n:
++        if text[i] != "`":
++            out.append(text[i])
++            i += 1
++            continue
++        j = i
++        while j < n and text[j] == "`":
++            j += 1
++        run = j - i
++        k = j
++        close_end = -1
++        while k < n:
++            if text[k] != "`":
++                k += 1
++                continue
++            m = k
++            while m < n and text[m] == "`":
++                m += 1
++            if m - k == run:
++                close_end = m
++                break
++            k = m
++        if close_end == -1:
++            out.append(text[i:j])  # no matching close: the opening run is literal text
++            i = j
++        else:
++            i = close_end  # mask the whole span, delimiters included
++    return "".join(out)
++
++
+ def _shall_count(requirement: str) -> int:
+     """Whole-word, case-insensitive `shall` tokens in a Requirement cell, code spans masked first."""
+-    return len(SHALL_RE.findall(CODE_SPAN_RE.sub("", requirement)))
++    return len(SHALL_RE.findall(_mask_code_spans(requirement)))
+ 
+ 
+ def shall_counts(text: str) -> dict[str, int]:
+@@ -280,7 +326,7 @@ def check(
+     test_roots: tuple[str, ...] = ("tests",),
+     call_names: tuple[str, ...] = CALL_NAMES,
+     ears_allowance: int = EARS_ALLOWANCE_DEFAULT,
+-) -> tuple[dict[str, Row], dict[str, list[str]], list[str], str, list[str], str]:
++) -> tuple[dict[str, Row], dict[str, list[str]], list[str], str, list[str], str, str]:
+     """Read a project's REQUIREMENTS.md, scan its test roots and report the disagreements,
+     including rows off EARS form (G-013/G-014/G-015).
+ 
+@@ -301,8 +347,12 @@ def check(
+     problems = trace_problems(requirements, traced)
+     if len(off_form) > ears_allowance:
+         problems += [f"{rid} carries {counts.get(rid, 0)} shall (one is the form)" for rid in off_form]
++    line = summary(requirements, traced)
+     ears_line = f"ears: {len(off_form)} rows off form (allowance {ears_allowance})"
+-    return requirements, traced, problems, summary(requirements, traced), off_form, ears_line
++    # `line` and `ears_line` joined by one newline, in that order -- a structural guarantee
++    # (G-014's "in its own line after the summary line") pinned without spying on a consumer.
++    report = f"{line}\n{ears_line}"
++    return requirements, traced, problems, line, off_form, ears_line, report
+ 
+ 
+ def _is_full_run(config: pytest.Config) -> bool:
+@@ -328,19 +378,22 @@ def pytest_sessionfinish(session: pytest.Session, exitstatus: int) -> None:
+     config = session.config
+     ears_allowance = config.getini("requirements_ears_allowance")
+     try:
+-        requirements, traced, problems, line, _off_form, ears_line = check(config.rootpath, ears_allowance=ears_allowance)
++        requirements, traced, problems, _line, _off_form, _ears_line, report = check(
++            config.rootpath, ears_allowance=ears_allowance
++        )
+     except pytest.UsageError as err:
+         # A malformed table or a bad marker is reported as a trace problem rather
+         # than an internal error: the point is a readable failure, not a traceback.
+-        requirements, traced, problems, line, ears_line = {}, {}, [str(err)], "requirements: unreadable", "ears: unreadable"
++        requirements, traced, problems = {}, {}, [str(err)]
++        report = "requirements: unreadable" + "\n" + "ears: unreadable"
+     if not requirements and not traced and not problems:
+         return
+     reporter = config.pluginmanager.get_plugin("terminalreporter")
+     full = _is_full_run(config)
+     if reporter is not None:
+         reporter.write_line("")
+-        reporter.write_line(line)
+-        reporter.write_line(ears_line)
++        for line_out in report.split("\n"):
++            reporter.write_line(line_out)
+         if problems:
+             head = "requirements trace FAILED:" if full else "requirements trace (partial run, informational):"
+             reporter.write_line(head, red=full)
+diff --git a/templates/python/template/tests/test_requirements_trace.py.jinja b/templates/python/template/tests/test_requirements_trace.py.jinja
+index 4a73d078..7b7ac365 100644
+--- a/templates/python/template/tests/test_requirements_trace.py.jinja
++++ b/templates/python/template/tests/test_requirements_trace.py.jinja
+@@ -48,6 +48,39 @@ REQS = """# reqs
+ 
+ MARK = "# req: "
+ 
++# Shared with requirements-trace.test.ts.jinja's PARITY_FIXTURES: the SAME strings and
++# expected counts in both languages (astra r1 MUST 1 + MUST 4) -- matching-run code-span
++# masking (single, double and embedded-backtick spans) and one word-boundary rule for
++# `shall`, case-insensitive, that neither language's native `\b` gave on its own.
++PARITY_FIXTURES: list[tuple[str, int]] = [
++    ("The system shall do one thing.", 1),
++    ("The system shall mention `shall` in backticks.", 1),
++    ("The system shall print ``shall``.", 1),
++    ("The system shall use `` `shall` `` as an example.", 1),
++    ('The system shall quote "shall" in output.', 2),
++    ("The shallower pool is shallow.", 0),
++    ("Shall the system respond.", 1),
++    ("The system shall print shallé.", 1),
++    ("The system shall print éshall.", 1),
++    ("The system shall print shall_.", 1),
++    ("Shall.", 1),
++    ("No promise word here.", 0),
++    ("The system shall do X and shall do Y.", 2),
++]
++
++
++def _fixture_shall_count(requirement_text: str) -> int:
++    """One Requirement cell, wrapped in a minimal table and read through the real,
++    public `shall_counts()` -- the actual cell-splitting and row-matching path, not a
++    private helper called directly."""
++    table = f"| ID | Requirement | Status | Evidence |\n|---|---|---|---|\n| R-999 | {requirement_text} | untested | — |\n"
++    return shall_counts(table).get("R-999", -1)
++
++
++def test_shall_count_parity_fixtures() -> None:
++    for text, expected in PARITY_FIXTURES:
++        assert _fixture_shall_count(text) == expected, f"{text!r}: expected {expected}"
++
+ 
+ def load_requirements_text(text: str, tmp: Path) -> dict[str, Row]:
+     """Parse a fixture table through the real reader, which takes a path."""
+@@ -258,9 +291,9 @@ def test_this_project_every_row_carries_exactly_one_shall(pytestconfig: pytest.C
+     # pins G-013 alone -- and reads against the project's declared
+     # requirements_ears_allowance ini option, the same value pytest_sessionfinish uses.
+     ears_allowance = pytestconfig.getini("requirements_ears_allowance")
+-    _, _, problems, _, _, ears_line = check(PROJECT, ears_allowance=ears_allowance)
++    _, _, problems, _, _, _, report = check(PROJECT, ears_allowance=ears_allowance)
+     ears_problems = [p for p in problems if p.endswith("(one is the form)")]
+-    assert ears_problems == [], f"{ears_line}: {ears_problems}"
++    assert ears_problems == [], f"{report}: {ears_problems}"
+ 
+ 
+ EARS_REQS = (
+@@ -274,19 +307,48 @@ EARS_REQS = (
+ {{ rq }} G-014
+ def test_ears_counts_a_two_shall_row_and_a_no_shall_row_but_not_a_retired_one(tmp_path: Path) -> None:
+     rows = load_requirements_text(EARS_REQS, tmp_path)
+-    assert ears_off_form(rows, shall_counts(EARS_REQS)) == ["R-900", "R-901"]
++    counts = shall_counts(EARS_REQS)
++    assert ears_off_form(rows, counts) == ["R-900", "R-901"]
++    # G-014: the count is reported on its OWN line, with the real count and allowance, AFTER
++    # the summary line (astra r1 MUST 2) -- pinned on `report`, the exact structure
++    # pytest_sessionfinish prints verbatim (conftest.py), not just the off-form id list.
++    (tmp_path / "REQUIREMENTS.md").write_text(EARS_REQS, encoding="utf-8")
++    (tmp_path / "tests").mkdir(exist_ok=True)
++    _, _, _, line, off_form, ears_line, report = check(tmp_path, ears_allowance=99)
++    assert off_form == ["R-900", "R-901"]
++    assert ears_line == "ears: 2 rows off form (allowance 99)"
++    assert report == f"{line}\n{ears_line}"
++    assert report.splitlines() == [line, ears_line]
++
++
++def test_ears_report_prints_after_the_summary_in_a_real_pytest_run(pytester: pytest.Pytester) -> None:
++    # The same claim as above, proven through the REAL pytest_sessionfinish hook's own
++    # terminal output rather than the returned tuple: fnmatch_lines checks these two
++    # patterns appear in THIS order in the actual run.
++    _project(pytester, EARS_REQS, _test_src())
++    result = pytester.runpytest_subprocess("-p", "no:cacheprovider")
++    result.stdout.fnmatch_lines(["requirements: * total*", "ears: 2 rows off form (allowance 0)"])
+ 
+ 
+ {{ rq }} G-015
+ def test_ears_over_the_allowance_each_off_form_row_is_a_problem_at_the_allowance_none(tmp_path: Path) -> None:
+-    text = REQS + "| R-900 | The system shall do X and shall do Y. | untested | — |\n"
++    # TWO off-form rows (astra r1 MUST 2): a fixture with only one cannot tell "names EACH
++    # off-form row" apart from "names the first offending row, done".
++    text = (
++        REQS
++        + "| R-900 | The system shall do X and shall do Y. | untested | — |\n"
++        + "| R-901 | The system shall do A and shall do B and shall do C. | untested | — |\n"
++    )
+     (tmp_path / "REQUIREMENTS.md").write_text(text, encoding="utf-8")
+     (tmp_path / "tests").mkdir()
+-    _, _, problems_over, _, _, _ = check(tmp_path, ears_allowance=0)
+-    _, _, problems_at, _, _, _ = check(tmp_path, ears_allowance=1)
++    _, _, problems_over, _, off_form_over, ears_line_over, _ = check(tmp_path, ears_allowance=0)
++    _, _, problems_at, _, _, _, _ = check(tmp_path, ears_allowance=2)
++    assert off_form_over == ["R-900", "R-901"]
++    assert ears_line_over == "ears: 2 rows off form (allowance 0)"
+     assert "R-900 carries 2 shall (one is the form)" in problems_over
+-    assert not any(p.startswith("R-900") for p in problems_at)
++    assert "R-901 carries 3 shall (one is the form)" in problems_over
++    assert not any(p.startswith(("R-900", "R-901")) for p in problems_at)
+ 
+ 
+ def test_seal_ears_allowance_default_is_0() -> None:
+-    assert EARS_ALLOWANCE_DEFAULT == 0
++    assert EARS_ALLOWANCE_DEFAULT == 0, "seal: EARS_ALLOWANCE_DEFAULT is 0 (G-015)"
+diff --git a/templates/typescript/template/REQUIREMENTS.md.jinja b/templates/typescript/template/REQUIREMENTS.md.jinja
+index 86be605c..580ee2a4 100644
+--- a/templates/typescript/template/REQUIREMENTS.md.jinja
++++ b/templates/typescript/template/REQUIREMENTS.md.jinja
+@@ -59,8 +59,8 @@ when you promote its row. Until every mapped module carries a contract header, t
+ self-test that checks THIS project's headers and map fails: that is the audit's work, not
+ a reason to delete the test. The EARS form check (G-013) also runs on day one: if the audit's
+ own rows land off form before they are split, declare the allowance at the count the first
+-run names (`CheckOptions.earsAllowance` in `tests/requirements-trace.ts`) rather than leaving
+-the rail red.
++run names by raising `PROJECT_EARS_ALLOWANCE` in `tests/requirements-trace.test.ts` — the ONE
++constant both of that file's `check(ROOT)` calls read — rather than leaving the rail red.
+ G-012 arrives the same way: `scripts/readme-check.mjs` checks that this project's README names
+ nothing that does not exist — run it, fix what it reports (or the README), and promote the
+ row when it is green.
+diff --git a/templates/typescript/template/tests/requirements-trace.test.ts.jinja b/templates/typescript/template/tests/requirements-trace.test.ts.jinja
+index 5c81e391..0ca7b78c 100644
+--- a/templates/typescript/template/tests/requirements-trace.test.ts.jinja
++++ b/templates/typescript/template/tests/requirements-trace.test.ts.jinja
+@@ -52,6 +52,44 @@ afterAll(() => {
+ 	for (const dir of scratch) rmSync(dir, { recursive: true, force: true });
+ });
+ 
++// Shared with test_requirements_trace.py.jinja's PARITY_FIXTURES: the SAME strings and
++// expected counts in both languages (astra r1 MUST 1 + MUST 4) — matching-run code-span
++// masking (single, double and embedded-backtick spans) and one word-boundary rule for
++// `shall`, case-insensitive, that neither language's native `\b` gave on its own.
++const PARITY_FIXTURES: [string, number][] = [
++	["The system shall do one thing.", 1],
++	["The system shall mention `shall` in backticks.", 1],
++	["The system shall print ``shall``.", 1],
++	["The system shall use `` `shall` `` as an example.", 1],
++	['The system shall quote "shall" in output.', 2],
++	["The shallower pool is shallow.", 0],
++	["Shall the system respond.", 1],
++	["The system shall print shallé.", 1],
++	["The system shall print éshall.", 1],
++	["The system shall print shall_.", 1],
++	["Shall.", 1],
++	["No promise word here.", 0],
++	["The system shall do X and shall do Y.", 2],
++];
++
++/**
++ * One Requirement cell, wrapped in a minimal table and read through the real, public
++ * `shallCounts()` — the actual cell-splitting and row-matching path, not the internal
++ * regex called directly.
++ */
++function fixtureShallCount(requirementText: string): number {
++	const table = `| ID | Requirement | Status | Evidence |\n|---|---|---|---|\n| R-999 | ${requirementText} | untested | — |\n`;
++	return shallCounts(table).get("R-999") ?? -1;
++}
++
++describe("shall count parity (shared with the Python rail)", () => {
++	test("both rails give the same count on every fixture", () => {
++		for (const [text, expected] of PARITY_FIXTURES) {
++			expect(fixtureShallCount(text), text).toBe(expected);
++		}
++	});
++});
++
+ describe("loadRequirements", () => {
+ 	test("reads id, status and whether the evidence is external", () => {
+ 		const rows = loadRequirements(REQS);
+@@ -308,9 +346,19 @@ describe("check options", () => {
+ 	});
+ });
+ 
++/**
++ * This project's declared EARS allowance (astra r1 SHOULD) — the ONE place to raise it.
++ * `check(ROOT)` has no project-wide config of its own, unlike Python's
++ * `requirements_ears_allowance` ini option, so both call sites below read this constant
++ * instead of each hard-coding (or drifting on) their own number. Default
++ * EARS_ALLOWANCE_DEFAULT; an adopted project with off-form rows before they are split
++ * raises this one constant, not CheckOptions.earsAllowance at each call site.
++ */
++const PROJECT_EARS_ALLOWANCE = EARS_ALLOWANCE_DEFAULT;
++
+ describe("this project", () => {
+ 	test("REQUIREMENTS.md status agrees with the markers in tests/", () => {
+-		const { problems, line } = check(ROOT);
++		const { problems, line } = check(ROOT, { earsAllowance: PROJECT_EARS_ALLOWANCE });
+ 		console.log(line);
+ 		expect(
+ 			problems,
+@@ -321,10 +369,9 @@ describe("this project", () => {
+ 	{{ rq }} G-013
+ 	test("this project: every row carries exactly one shall", () => {
+ 		// Filtered to the EARS problem shape, not the full `problems` list above, so this
+-		// pins G-013 alone — and reads against whatever earsAllowance this call declares
+-		// (CheckOptions.earsAllowance, default EARS_ALLOWANCE_DEFAULT), the same way an
+-		// adopted project's declared allowance is meant to be edited here.
+-		const { earsLine, problems } = check(ROOT);
++		// pins G-013 alone — and reads against PROJECT_EARS_ALLOWANCE, the one constant
++		// above both call sites share.
++		const { earsLine, problems } = check(ROOT, { earsAllowance: PROJECT_EARS_ALLOWANCE });
+ 		console.log(earsLine);
+ 		const earsProblems = problems.filter((p) => / carries \d+ shall \(one is the form\)$/.test(p));
+ 		expect(earsProblems, earsLine).toEqual([]);
+@@ -340,27 +387,49 @@ describe("ears form", () => {
+ `;
+ 		const rows = loadRequirements(text);
+ 		expect(earsOffForm(rows, shallCounts(text))).toEqual(["R-900", "R-901"]);
++
++		// G-014: the count is reported on its OWN line, with the real count and allowance,
++		// AFTER the summary line (astra r1 MUST 2) — pinned on `report`, the exact
++		// structure the CLI (scripts/requirements-trace.mjs) prints verbatim, not just the
++		// off-form id list above.
++		const dir = mkdtempSync(join(tmpdir(), "req-trace-ears-report-"));
++		scratch.push(dir);
++		writeFileSync(join(dir, "REQUIREMENTS.md"), text);
++		const { line, earsLine, earsOffForm: offForm, report } = check(dir, { earsAllowance: 99 });
++		expect(offForm).toEqual(["R-900", "R-901"]);
++		expect(earsLine).toBe("ears: 2 rows off form (allowance 99)");
++		expect(report).toBe(`${line}\n${earsLine}`);
++		expect(report.split("\n")).toEqual([line, earsLine]);
+ 	});
+ 
+ 	{{ rq }} G-015
+ 	test("ears: over the allowance each off-form row is a problem, at the allowance none", () => {
++		// TWO off-form rows (astra r1 MUST 2): a fixture with only one cannot 

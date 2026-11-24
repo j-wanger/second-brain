@@ -1,0 +1,134 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 1d3ef701..b3fcd21a 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -3140,7 +3140,7 @@ Reads: A-009 · packages/nana-pack/lib/suite-records.mjs
+ | R-3850 | Every collected test file shall belong to exactly one named pack, with an unassigned file failing land by name. | implemented | `packages/nana-pack/tests/test-packs.test.mjs::M1: every collected file has exactly one pack and omissions name the file` |
+ | R-3851 | Pack runs shall execute exactly their selected files, selecting module tests by import or launch reach, blind reach and watch hits, lane release tests individually by import or launch reach or template-input watches (copier.yml, templates/** and scripts/template-*.mjs), retaining setup-tail's existing lane selection, plus every changed collected nonmanual test, with recorded selection reasons checked by the CI reader. | implemented | `packages/nana-pack/tests/test-packs-runner.test.mjs::M2: pack execution selects exact land and affected module paths with reasons`; `packages/nana-pack/tests/test-packs-runner.test.mjs::M11: acceptance-win-cmd replay selects edited release tests and release import callers`; `packages/nana-pack/tests/test-packs-runner.test.mjs::M12: ci-wait replay selects and proves the edited main-pack test`; `packages/nana-pack/tests/test-packs-ci.test.mjs::M4: PR CI selects macOS packs release watches and cancellation while main runs every OS` |
+ | R-3852 | If diff or graph reading fails or a fail-safe path changes, the selector shall run the entire module pack and print the cause. | implemented | `packages/nana-pack/tests/test-packs-runner.test.mjs::M3: unreadable diffs graph errors and policy changes run all module files` |
+-| R-3853 | CI shall run land and affected module tests on macOS PRs, adding only individually selected release files rather than promoting the release pack for setup paths, release-test edits, graph dependencies or fail-safe (setup-tail retains its existing coverage triggers), and cancelling superseded PRs, while main runs land, main, module and retire on all platforms without cancellation. | implemented | `packages/nana-pack/tests/test-packs-ci.test.mjs::M4: PR CI selects macOS packs release watches and cancellation while main runs every OS`; `packages/nana-pack/tests/test-packs-runner.test.mjs::M11: acceptance-win-cmd replay selects edited release tests and release import callers` |
++| R-3853 | CI shall run land and affected module tests on macOS PRs, adding only individually selected release files for setup paths, release-test edits and graph dependencies (setup-tail retains its existing coverage triggers), adding every release file for a fail-safe lane including one whose diff cannot be read, and cancelling superseded PRs, while main runs land, main, module and retire on all platforms without cancellation. | implemented | `packages/nana-pack/tests/test-packs-ci.test.mjs::M4: PR CI selects macOS packs release watches and cancellation while main runs every OS`; `packages/nana-pack/tests/test-packs-runner.test.mjs::M11: acceptance-win-cmd replay selects edited release tests and release import callers`; `packages/nana-pack/tests/test-packs-ci.test.mjs::M4b: fail-safe policy and unreadable diff lanes select every release file` |
+ | R-3854 | The land suite proof shall accept complete successful lane pack records including land and module selection, while refusing ordinary filtered runs and pack records without land. | implemented | `packages/nana-pack/tests/test-packs-ci.test.mjs::M5: land accepts complete lane pack records and refuses filtered or landless proof` |
+ | R-3855 | The land pack shall guard every core capability named in the ci-packs design and critic. | implemented | `packages/nana-pack/tests/test-packs-core.test.mjs::M6: all core capabilities have land guards`; code-map's in-process check moves to the module pack; check:lane and CI still run map:check directly. |
+ | R-3856 | Pack argument prefixes, pack names, watch globs and fail-safe paths shall carry provenance and be pinned by a test naming this row, with collection policy frozen. | untested | Coverage removed; behavior stays. |
+diff --git a/packages/nana-pack/README.md b/packages/nana-pack/README.md
+index 6d2f9706..6db6ae02 100644
+--- a/packages/nana-pack/README.md
++++ b/packages/nana-pack/README.md
+@@ -262,11 +262,11 @@ so a verdict written before a last tool call may be absent from the output.
+ Feature branches (`feat/**`) run CI on their pushed tip, even when conflicts prevent GitHub's PR trigger.
+ Same-repository feature PR jobs skip; non-feature and fork PRs retain their own head-tip CI.
+ Both paths run macOS and advisory Linux lane packs plus macOS ceiling/floor install checks.
+-The lane also runs its selected test files on Windows, using the same land/module packs and `--changed-from=origin/main` as macOS.
++The lane also runs its selected test files on Windows, using the same land/module packs and `--changed-from=origin/main` as macOS. A fail-safe lane runs every release file, including when its diff cannot be read.
+ Selection includes changed tests and any collected nonmanual test whose text names a changed path's basename, including added, renamed and deleted paths.
+-For changed files under any `bin/` or `scripts/` folder, it also matches the basename without its last extension as an escaped whole word (`\b<stem>\b`), when that stem has at least 6 characters.
++For changed files under any `bin/` or `scripts/` folder, it also matches the basename without its last extension as an escaped whole word (`\b<stem>\b`), when that stem has at least 6 characters and is not followed directly by `/` or `\` (`(?![/\\])`); a following space still matches.
+ The declared hub basenames README.md, REQUIREMENTS.md, AGENTS.md and HANDOFF.md do not trigger name matching.
+-Suite records preserve `names <path>` or `names <stem> (<path>)` reasons separately from fail-safe module reasons; CI refuses records missing those selected tests.
++Suite records preserve `names <path>` or `names <stem> (<path>)` reasons separately from fail-safe module reasons; CI refuses records missing those selected tests. Records also keep each selected release file with its reasons (`selection.release`); land CI refuses a record selecting a release file the pack run did not run.
+ An empty selection allocates no Windows job. Full Windows shards and Windows install checks remain main-only; feature pushes cannot release.
+ The workflow marks skipped feature PR duplicates with a fixed run title; the waiter, land judge and artifact reader exclude only that title with matching event, workflow, feature branch and repository identity.
+ The waiter refuses every CONFLICTING PR with exit 1 and the merge-main remedy, before waiting for runs; it neither fetches nor inspects a merge tree.
+diff --git a/packages/nana-pack/tests/test-packs-ci.test.mjs b/packages/nana-pack/tests/test-packs-ci.test.mjs
+index fb11dcb4..24e7afc9 100644
+--- a/packages/nana-pack/tests/test-packs-ci.test.mjs
++++ b/packages/nana-pack/tests/test-packs-ci.test.mjs
+@@ -2,7 +2,7 @@
+  * @module packages/nana-pack/tests/test-packs-ci.test.mjs
+  * @purpose Pin event-specific CI packs and every pack-record consumer through real runner output.
+  * @inputs Workflow, pack membership, copied runner fixtures and injected GitHub artifact transport.
+- * @outputs Four awaited bounded must-meet verdicts.
++ * @outputs Five awaited bounded must-meet verdicts.
+  * @effects disk (OS temp only), process (runner and git children).
+  * @errors Failed assertions set exit 1.
+  */
+@@ -54,13 +54,18 @@ await check("M4: PR CI selects macOS packs release watches and cancellation whil
+   const land = "packages/probe/tests/land.test.mjs";
+   const membership = { [land]: "land", [data]: "release", [update]: "release", [tail]: "release" };
+   const root = fixtureRoot("release-watch", Object.fromEntries(Object.keys(membership).map(file => [file, 'console.log("PASS fixture");\n'])), membership);
++  put(root, "packages/probe/lib/input.mjs", "/**\n * @module packages/probe/lib/input.mjs\n * @purpose Fixture input.\n * @inputs none\n * @outputs none\n * @effects none\n * @errors none\n */\n");
++  put(root, "code-map.config.json", JSON.stringify({ roots: ["packages/probe/lib"], moduleExtensions: [".mjs"], layers: [{ id: "all", title: "All", blurb: "Fixture", match: ".*" }], packages: [{ id: "probe", prefix: "" }], mapPath: "map.md", ignore: [] }));
+   git(root, "init", "-b", "main"); git(root, "config", "user.name", "Fixture"); git(root, "config", "user.email", "fixture@example.invalid"); git(root, "add", "."); git(root, "commit", "-m", "base");
+   const { selectPackFiles } = await import("../../../scripts/test-packs.mjs");
+-  for (const file of ["templates/input.md", "copier.yml", "scripts/template-probe.mjs", "packages/nana-setup/lib/input.mjs", "package.json"]) {
++  const { repoGraph } = await import("../../../scripts/code-map.mjs");
++  for (const file of ["templates/input.md", "copier.yml", "scripts/template-probe.mjs", "packages/nana-setup/claude/input.md"]) {
+     put(root, file, "// changed input\n"); git(root, "add", "."); git(root, "commit", "-m", "input");
+-    const selected = await selectPackFiles({ root, files: Object.keys(membership), membership, packs: ["land", "module"], changedFrom: "HEAD~1", makeGraph: () => { throw new Error("uncertain graph"); } });
++    const selected = await selectPackFiles({ root, files: Object.keys(membership), membership, packs: ["land", "module"], changedFrom: "HEAD~1", makeGraph: () => repoGraph(root) });
+     assert(!selected.packs.includes("release"), file);
+-    const template = !file.startsWith("packages/nana-setup/") && file !== "package.json";
++    assert.equal(selected.selection.failSafe, null);
++    const template = !file.startsWith("packages/nana-setup/");
++    if (!template) assert.deepEqual(selected.selection.release, [{ path: tail, reasons: [`coverage hold packages/nana-setup/**: ${file}`] }]);
+     assert.deepEqual(selected.files.sort(), (template ? [land, data, update, tail] : [land, tail]).sort(), file);
+     assert(selected.selection.release.every(item => item.reasons.length));
+     const r = execute(root, ["--pack=land,module", "--changed-from=HEAD~1"]);
+@@ -77,6 +82,20 @@ await check("M4: PR CI selects macOS packs release watches and cancellation whil
+   assert.deepEqual(execute(root, ["--pack=release"]).record.files.map(f => f.path).sort(), [data, update, tail].sort());
+   assert.deepEqual(execute(root, ["--pack=land,main,module,retire"]).record.files.map(f => f.path), [land]);
+ });
++// req: R-3853
++await check("M4b: fail-safe policy and unreadable diff lanes select every release file", async () => {
++  const { selectPackFiles } = await import("../../../scripts/test-packs.mjs");
++  const { repoGraph } = await import("../../../scripts/code-map.mjs");
++  const membership = Object.fromEntries(Object.entries(TEST_PACKS).filter(([, pack]) => pack === "release"));
++  const files = Object.keys(membership);
++  for (const readDiff of [() => ["packages/nana-pack/lib/test-runner-config.mjs"], () => { throw new Error("diff unavailable"); }]) {
++    const selected = await selectPackFiles({ root: REPO, files, membership, packs: ["land", "module"], changedFrom: "main", readDiff, makeGraph: () => repoGraph(REPO) });
++    assert(selected.selection.failSafe);
++    assert.deepEqual(selected.files.sort(), [...files].sort());
++    assert.deepEqual(selected.selection.release.map(item => item.path).sort(), [...files].sort());
++    assert(selected.selection.release.every(item => item.reasons.includes(`fail-safe: ${selected.selection.failSafe}`)));
++  }
++});
+ // req: R-3854
+ await check("M5: land accepts complete lane pack records and refuses filtered or landless proof", () => {
+   const { root } = runnerFixture("proof");
+diff --git a/packages/nana-pack/tests/test-packs-runner.test.mjs b/packages/nana-pack/tests/test-packs-runner.test.mjs
+index ee886b48..fe2d80c4 100644
+--- a/packages/nana-pack/tests/test-packs-runner.test.mjs
++++ b/packages/nana-pack/tests/test-packs-runner.test.mjs
+@@ -100,6 +100,9 @@ await check("M11: acceptance-win-cmd replay selects edited release tests and rel
+       ? "packages/nana-pack/tests/release-status.test.mjs" : "packages/nana-pack/tests/template-release.test.mjs";
+     assert(selected.files.includes(expected), `release caller omitted for ${diff.join(",")}`);
+     assert(selected.selection.release.every(item => item.reasons.length));
++    const tail = selected.selection.release.find(item => item.path === "packages/nana-setup/tests/setup-tail.test.mjs");
++    if (diff.includes("packages/nana-pack/tests/template-release.test.mjs")) assert(tail?.reasons.includes("coverage hold: changed release test: packages/nana-pack/tests/template-release.test.mjs"));
++    if (diff.includes("packages/nana-pack/lib/release-status.mjs")) assert(tail?.reasons.includes("coverage hold: release caller of packages/nana-pack/lib/release-status.mjs"));
+     if (diff.length === 1 && diff[0].endsWith(".test.mjs")) {
+       for (const slow of ["data-pack", "templates-update"]) assert(!selected.files.includes(`packages/nana-pack/tests/${slow}.test.mjs`), `unrelated ${slow} selected`);
+     }
+@@ -113,7 +116,8 @@ await check("M11: acceptance-win-cmd replay selects edited release tests and rel
+     ["packages/nana-pack/lib/config.ts", "packages/nana-setup/tests/setup-tail.test.mjs", "names"],
+     ["packages/nana-pack/extensions/nana-gate.ts", "packages/nana-setup/tests/setup-tail.test.mjs", "names"],
+   ]) {
+-    const selected = await selectPackFiles({ root: REPO, files, packs: ["land", "module"], changedFrom: "main", readDiff: () => [input, "package.json"] });
++    const selected = await selectPackFiles({ root: REPO, files, packs: ["land", "module"], changedFrom: "main", readDiff: () => [input] });
++    assert.equal(selected.selection.failSafe, null);
+     assert(selected.files.includes(expected), `input route lost: ${input}`);
+     assert([...selected.selection.changedTests, ...selected.selection.nameMatches, ...selected.selection.release]
+       .some(item => item.path === expected && item.reasons.some(r => r.startsWith(reason))), `${input}: missing ${reason}`);
+diff --git a/scripts/test-packs.mjs b/scripts/test-packs.mjs
+index bd3feb1f..c73d495a 100644
+--- a/scripts/test-packs.mjs
++++ b/scripts/test-packs.mjs
+@@ -74,7 +74,7 @@ export async function selectPackFiles({ root, files, packs, changedFrom = null,
+   }
+   const nameMatches = new Set(selection.nameMatches.map(item => item.path));
+   if (changedTestsOnly) return { packs: [], selection, files: files.filter(file => changedTests.has(file) || nameMatches.has(file)) };
+-  // Release files supplement a lane individually; neither setup edits nor fail-safe promote a pack.
++  // Setup edits add only individually selected release files; a fail-safe lane adds every release file.
+   const lane = changedFrom && packs.includes("land") && packs.includes("module") && !packs.includes("main");
+   const releaseReasons = new Map();
+   const addRelease = (file, reason) => {
+@@ -117,7 +117,7 @@ export async function selectPackFiles({ root, files, packs, changedFrom = null,
+       if (selection.failSafe) { reasons.clear(); all(`fail-safe: ${selection.failSafe}`); }
+     }
+   }
+-  if (selection.failSafe) holdReleaseCoverage(`fail-safe: ${selection.failSafe}`);
++  if (selection.failSafe) for (const file of files) addRelease(file, `fail-safe: ${selection.failSafe}`);
+   selection.release = [...releaseReasons].sort(([a], [b]) => a.localeCompare(b)).map(([path, reasons]) => ({ path, reasons: [...reasons] }));
+   selection.module = [...reasons].sort(([a], [b]) => a.localeCompare(b)).map(([path, reasons]) => ({ path, reasons: [...reasons] }));
+   return { packs, selection, files: files.filter(file => changedTests.has(file) || nameMatches.has(file) || releaseReasons.has(file) || (packs.includes(membership[file]) && (membership[file] !== "module" || reasons.has(file)))) };

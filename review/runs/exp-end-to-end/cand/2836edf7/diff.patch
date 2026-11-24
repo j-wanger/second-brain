@@ -1,0 +1,236 @@
+diff --git a/packages/nana-setup/tests/install.test.mjs b/packages/nana-setup/tests/install.test.mjs
+index dc28be71..4712df01 100644
+--- a/packages/nana-setup/tests/install.test.mjs
++++ b/packages/nana-setup/tests/install.test.mjs
+@@ -118,7 +118,7 @@ if (process.platform !== "win32") {
+ 	// req: R-357
+ 	check("adoption Node hook is installed as a repo symlink", link(path.join(home, ".claude", "hooks", "nana-adoption.mjs")) === path.join(pkg, "claude", "hooks", "nana-adoption.mjs"));
+ } else {
+-	console.log("SKIP hook symlink checks (win32: stepHooks writes no ~/.claude/hooks file at all — every entry is wired in exec form from the checkout, checked below through entryInvokes)");
++	console.log("SKIP hook symlink checks (win32: stepHooks writes no ~/.claude/hooks file at all — every entry is wired in exec form from the checkout, pinned below by command/args shape)");
+ 	for (const h of ["nana-objective.mjs", "nana-adoption.mjs", "nana-shared-memory.mjs", "nana-roster-notice.mjs", "verifier-pipe.mjs"]) {
+ 		// req: R-301 R-985
+ 		check(`hook ${h} is not installed as a file on win32`, !fs.existsSync(path.join(home, ".claude", "hooks", h)));
+@@ -179,8 +179,17 @@ const commands = allHooks.map((h) => h.command);
+ check("retired context hook is absent from settings", !JSON.stringify(settings).includes("context-size-check.sh"));
+ // Read through entryInvokes (not .command alone), so this still passes on win32, where the real
+ // install (platform() === "win32" there, not forced) writes exec-form entries (R-1050).
++// entryInvokes ALSO accepts a shell-form `command` string on win32 (settings.mjs:152-157) — a
++// POSIX-shaped entry anchored in the checkout would keep this check green there too, so IS1's
++// "asserts exec-form hook entries" claim needs its own pin: command is exactly "node" and args
++// is an array, checked on the matched entry object, not just the boolean entryInvokes result.
+ for (const w of desiredHooks({ hooksDir: path.join(home, ".claude", "hooks"), repoRoot: repo })) {
+-	check(`settings.json wires ${w.marker}`, allHooks.some((h) => entryInvokes(h, w.spec, platform())));
++	const matched = allHooks.find((h) => entryInvokes(h, w.spec, platform()));
++	check(`settings.json wires ${w.marker}`, Boolean(matched));
++	if (process.platform === "win32") {
++		// req: R-1050
++		check(`settings.json wires ${w.marker} in exec form on win32`, matched?.command === "node" && Array.isArray(matched?.args));
++	}
+ }
+ // req: R-321
+ check("settings.json ends with a newline", fs.readFileSync(path.join(home, ".claude", "settings.json"), "utf8").endsWith("}\n"));
+@@ -425,6 +434,8 @@ check("dry run created nothing", fs.readdirSync(dry).length === 0, fs.readdirSyn
+ 		});
+ 		// req: R-319
+ 		check("space in home: the shared-memory hook printed its index", shared.stdout.includes("[nana:shared-memory]"), shared.stdout + shared.stderr);
++	} else {
++		console.log("SKIP space-in-home shell-quoting proofs (win32: no path enters a command string at all, exec form R-1050; hooks-win32-exec.test.mjs covers a spaced, shell-special-character path there)");
+ 	}
+ 	check("space in home: doctor exits 0", run(["doctor", "--home", spaced]).status === 0);
+ }
+diff --git a/packages/nana-setup/tests/retired-artifacts.test.mjs b/packages/nana-setup/tests/retired-artifacts.test.mjs
+index c659126a..2017e043 100644
+--- a/packages/nana-setup/tests/retired-artifacts.test.mjs
++++ b/packages/nana-setup/tests/retired-artifacts.test.mjs
+@@ -288,15 +288,23 @@ try {
+ 		const selectedSkill = path.join(alternateClaude, "skills", "spec");
+ 		copyTree(path.join(fixture, "spec"), defaultSkill);
+ 		copyTree(path.join(fixture, "spec"), selectedSkill);
++		// `spec` alone proves nothing on win32 (steps.mjs:263 drops it before `artifactHome` is
++		// even chosen, so the scoping question never arises): an empty `enforce` flag in BOTH
++		// homes is a retired artifact win32 DOES retire, and the seat's own probe against the
++		// real CLI confirmed it moves only the selected home's copy.
++		const defaultFlag = path.join(h, ".claude", "enforce");
++		const selectedFlag = path.join(alternateClaude, "enforce");
++		fs.mkdirSync(path.dirname(defaultFlag), { recursive: true });
++		fs.writeFileSync(defaultFlag, "");
++		fs.mkdirSync(path.dirname(selectedFlag), { recursive: true });
++		fs.writeFileSync(selectedFlag, "");
+ 		const result = run(["install", "--home", h, "--claude-home", alternateClaude]);
+-		// win32 SKIPs retiring the pi-only spec skill regardless of which Claude home it lives
+-		// under, so the selected home's copy stays exactly as the fixture left it.
+ 		if (process.platform !== "win32") {
+ 			// req: R-663
+ 			check("alternate Claude home scopes retirement away from the default home", result.status === 0 && fs.existsSync(path.join(defaultSkill, "SKILL.md")) && fs.realpathSync(selectedSkill) === fs.realpathSync(path.join(repo, "packages", "nana-pack", "skills", "spec")) && fs.existsSync(path.join(alternateClaude, "backups", `${date}-retired`, "skills", "spec", "SKILL.md")), result.stdout);
+ 		} else {
+ 			// req: R-663
+-			check("win32: alternate Claude home leaves the pi-only spec skill untouched there too", result.status === 0 && fs.existsSync(path.join(defaultSkill, "SKILL.md")) && fs.readFileSync(path.join(selectedSkill, "SKILL.md"), "utf8") === fs.readFileSync(path.join(fixture, "spec", "SKILL.md"), "utf8") && !fs.existsSync(path.join(alternateClaude, "backups", `${date}-retired`, "skills", "spec", "SKILL.md")), result.stdout);
++			check("win32: alternate Claude home scopes the enforce-flag retirement away from the default home", result.status === 0 && fs.existsSync(defaultFlag) && !fs.existsSync(selectedFlag) && fs.existsSync(path.join(alternateClaude, "backups", `${date}-retired`, "enforce")) && !fs.existsSync(path.join(h, ".claude", "backups", `${date}-retired`, "enforce")), result.stdout);
+ 		}
+ 	}
+ 	{
+diff --git a/packages/nana-setup/tests/skills-and-standards.test.mjs b/packages/nana-setup/tests/skills-and-standards.test.mjs
+index aa4f4789..b72626ac 100644
+--- a/packages/nana-setup/tests/skills-and-standards.test.mjs
++++ b/packages/nana-setup/tests/skills-and-standards.test.mjs
+@@ -201,6 +201,7 @@ try {
+ 	// stale-copy-repair case.
+ 	if (process.platform === "win32") {
+ 		console.log("SKIP stale-symlink relink (win32: the installed skill is a directory of copies, never a symlink)");
++		skips++;
+ 	} else {
+ 		const stale = freshHome();
+ 		run(["install", "--home", stale]);
+@@ -219,12 +220,13 @@ try {
+ 	}
+ 
+ 	/* --- 6. win32 degrade: a COPY of every file the skill ships, rules copied too --------- */
+-	if (process.platform === "win32") {
+-		console.log("SKIP win32 degrade (forcing the branch is only meaningful off win32)");
+-		skips++;
+-	} else {
++	// Forcing NANA_SETUP_PLATFORM is a no-op on a REAL win32 host (platform() already reads
++	// "win32" there) — not a reason to skip: doctor's stale-copy ✗ and install's "N files
++	// copied" line have no other Windows run anywhere in this suite. On every other host,
++	// forcing is still the only way to exercise this branch at all.
++	{
+ 		const w = freshHome();
+-		const env = { NANA_SETUP_PLATFORM: "win32" };
++		const env = process.platform === "win32" ? {} : { NANA_SETUP_PLATFORM: "win32" };
+ 		const r = run(["install", "--home", w], env);
+ 		check("win32: install exits 0", r.status === 0, r.stderr);
+ 		const target = path.join(w, ".claude", "skills", "requirements");
+@@ -275,29 +277,41 @@ try {
+ 		};
+ 
+ 		// 7a. win32 — the reproduced defect: install must EXIT 1 and leave the victim byte-identical
+-		if (process.platform === "win32") {
+-			console.log("SKIP win32 directory-link mirror (forcing the branch is only meaningful off win32)");
+-			skips++;
+-		} else {
+-			const env = { NANA_SETUP_PLATFORM: "win32" };
++		// Forcing NANA_SETUP_PLATFORM is a no-op on a REAL win32 host — run natively there instead
++		// of skipping: the no-write-through guard (mirrorDirsProblem, R-352) only ever executes
++		// under win(), and no other file in this suite exercises it on real Windows. A junction
++		// needs no elevated privilege there, unlike a plain symlink.
++		{
++			const env = process.platform === "win32" ? {} : { NANA_SETUP_PLATFORM: "win32" };
+ 			const h = freshHome();
+ 			const victim = plantVictim(h);
+ 			const before = snap(victim);
+ 			const target = path.join(h, ".claude", "skills", "requirements");
+ 			fs.mkdirSync(path.dirname(target), { recursive: true });
+-			fs.symlinkSync(victim, target); // the directory symlink / junction
+-			const r = run(["install", "--home", h], env);
+-			check("win32 dir link: install EXITS 1 — automation must not read this as success", r.status === 1, String(r.status));
+-			// req: R-352
+-			check("win32 dir link: ✗ naming the link and refusing to write through it", /✗ skill requirements\s+problem\s+a symlink or junction is already at .* — left untouched and NOT written through/.test(r.stdout), r.stdout);
+-			// req: R-352
+-			check("win32 dir link: the VICTIM tree is byte-identical", snap(victim) === before, `${before}\n  ->\n  ${snap(victim)}`);
+-			// req: R-352
+-			check("win32 dir link: no .bak was written into the victim", !fs.readdirSync(victim).some((f) => f.includes(".bak-")), fs.readdirSync(victim).join(","));
+-			check("win32 dir link: the link itself is left exactly as it was", fs.lstatSync(target).isSymbolicLink() && fs.readlinkSync(target) === victim);
+-			check("win32 dir link: --dry-run exits 1 too, and writes nothing", run(["install", "--home", h, "--dry-run"], env).status === 1 && snap(victim) === before);
+-			check("win32 dir link: doctor reads ✗ and exits 1", run(["doctor", "--home", h], env).status === 1 && /✗ skill requirements/.test(run(["doctor", "--home", h], env).stdout));
+-			// a regular FILE at the skill path is the same class: refused, not opened
++			let linked = true;
++			try {
++				fs.symlinkSync(victim, target, process.platform === "win32" ? "junction" : undefined); // the directory symlink / junction
++			} catch (error) {
++				linked = false;
++				console.log(`SKIP win32 directory-link mirror (could not create a junction here: ${error.message})`);
++				skips++;
++			}
++			if (linked) {
++				const r = run(["install", "--home", h], env);
++				check("win32 dir link: install EXITS 1 — automation must not read this as success", r.status === 1, String(r.status));
++				// req: R-352
++				check("win32 dir link: ✗ naming the link and refusing to write through it", /✗ skill requirements\s+problem\s+a symlink or junction is already at .* — left untouched and NOT written through/.test(r.stdout), r.stdout);
++				// req: R-352
++				check("win32 dir link: the VICTIM tree is byte-identical", snap(victim) === before, `${before}\n  ->\n  ${snap(victim)}`);
++				// req: R-352
++				check("win32 dir link: no .bak was written into the victim", !fs.readdirSync(victim).some((f) => f.includes(".bak-")), fs.readdirSync(victim).join(","));
++				check("win32 dir link: the link itself is left exactly as it was", fs.lstatSync(target).isSymbolicLink() && fs.readlinkSync(target) === victim);
++				check("win32 dir link: --dry-run exits 1 too, and writes nothing", run(["install", "--home", h, "--dry-run"], env).status === 1 && snap(victim) === before);
++				check("win32 dir link: doctor reads ✗ and exits 1", run(["doctor", "--home", h], env).status === 1 && /✗ skill requirements/.test(run(["doctor", "--home", h], env).stdout));
++			}
++			// a regular FILE at the skill path is the same class: refused, not opened — this case
++			// needs no link at all, so it runs unconditionally even if the junction above could not
++			// be created.
+ 			const h2 = freshHome();
+ 			fs.mkdirSync(path.join(h2, ".claude", "skills"), { recursive: true });
+ 			fs.writeFileSync(path.join(h2, ".claude", "skills", "requirements"), "not a dir\n");
+@@ -314,6 +328,7 @@ try {
+ 		// at the pack", it refuses every symlink/junction alike).
+ 		if (process.platform === "win32") {
+ 			console.log("SKIP posix dir-link relink (win32 refuses every skill-path symlink or junction outright — see 7a)");
++			skips++;
+ 		} else {
+ 			const h = freshHome();
+ 			const victim = plantVictim(h);
+@@ -374,6 +389,9 @@ try {
+ 			check("posix hook link: the decoy outside the repo is untouched", fs.readFileSync(decoy, "utf8") === "#!/bin/sh\necho DECOY\n");
+ 			// req: R-353
+ 			check("posix hook link: the hook now points into the repo", linkTarget(path.join(h, ".claude", "hooks", "nana-objective.mjs")) === path.join(pkg, "claude", "hooks", "nana-objective.mjs"));
++		} else {
++			console.log("SKIP posix hook link (win32: stepHooks skips hooks entirely — there is no hooks-dir symlink to traverse)");
++			skips++;
+ 		}
+ 	}
+ } finally {
+diff --git a/packages/nana-setup/tests/state-manifest.test.mjs b/packages/nana-setup/tests/state-manifest.test.mjs
+index e56ef491..1b0a6155 100644
+--- a/packages/nana-setup/tests/state-manifest.test.mjs
++++ b/packages/nana-setup/tests/state-manifest.test.mjs
+@@ -144,10 +144,11 @@ const symlinkPaths = spawnSync(process.execPath, [cli, "state", "--paths", "--ho
+ // req: R-957
+ check("wildcard parent symlink outside home is silently skipped", symlinkPaths.status === 0 && !symlinkPaths.stdout.includes("foreign.md") && !symlinkPaths.stderr.includes("linked"), `${symlinkPaths.stdout}\n${symlinkPaths.stderr}`);
+ for (const name of ["auth.json", "mcp-auth.json", "models.json", "models-store.json", "mcp.json"]) fs.chmodSync(path.join(agent, name), 0o600);
+-if (process.platform === "win32") {
+-  console.log("SKIP control-character durable names (win32: NTFS refuses a filename containing LF)");
+-} else {
+-  const control = path.join(home, ".claude", "nana-memory", "shared", "bad\nname.md");
++{
++  // The product's guard, `/[\u0000-\u001f\u007f]/`, has no platform branch. NTFS forbids LF
++  // (and every other code point 1-31) in a name, but allows DEL (U+007F) — Windows only
++  // forbids 1-31 and `<>:"/\|?*` — so the stand-in name still exercises the same regex there.
++  const control = path.join(home, ".claude", "nana-memory", "shared", process.platform === "win32" ? "bad\u007fname.md" : "bad\nname.md");
+   fs.mkdirSync(path.dirname(control), { recursive: true }); fs.writeFileSync(control, "bad");
+   const controlPaths = spawnSync(process.execPath, [cli, "state", "--paths", "--home", home], { encoding: "utf8" });
+   // req: R-957
+diff --git a/packages/nana-setup/tests/uninstall.test.mjs b/packages/nana-setup/tests/uninstall.test.mjs
+index 2afd4db6..5e7b52a6 100644
+--- a/packages/nana-setup/tests/uninstall.test.mjs
++++ b/packages/nana-setup/tests/uninstall.test.mjs
+@@ -26,13 +26,9 @@ const check = (title, ok, detail = "") => {
+ };
+ const run = (args, env = {}) => spawnSync(process.execPath, [cli, ...args], { encoding: "utf8", env: { ...process.env, ...env } });
+ 
+-// Uninstall is declared unsupported on Windows (the owner, 2026-10-17): lib/uninstall.mjs:41
+-// throws "uninstall is POSIX-only" as the very first line of `uninstall()`, before any of the
+-// round-trip scenarios below can run — every one of them would otherwise crash uncaught on
+-// win32. The forced-win32 and relative-ambient-home refusal checks further down (a block of
+-// their own, kept unconditional) already pin that exact contract on every platform.
+-if (process.platform !== "win32") {
+-
++// The no-confirmation-mode refusal (R-900) is checked BEFORE uninstall's own win32 gate even
++// runs (bin/nana-setup.mjs validates flags first), so it passes on every platform and stays
++// outside the gate below, unconditional.
+ {
+   const home = tmpDir(path.join(os.tmpdir(), "nana-uninstall-confirm-"));
+   const settings = path.join(home, ".claude", "settings.json");
+@@ -44,6 +40,13 @@ if (process.platform !== "win32") {
+   check("uninstall requires exactly one confirmation mode and changes nothing", result.status === 2 && fs.readFileSync(settings).equals(before), result.stderr);
+ }
+ 
++// Uninstall is declared unsupported on Windows (the owner, 2026-10-17): lib/uninstall.mjs:41
++// throws "uninstall is POSIX-only" as the very first line of `uninstall()`, before any of the
++// round-trip scenarios below can run — every one of them would otherwise crash uncaught on
++// win32. The forced-win32 and relative-ambient-home refusal checks further down (a block of
++// their own, kept unconditional) already pin that exact contract on every platform.
++if (process.platform !== "win32") {
++
+ {
+   const home = tmpDir(path.join(os.tmpdir(), "nana-uninstall-anchor-"));
+   const targetHome = tmpDir(path.join(os.tmpdir(), "nana-uninstall-other-checkout-"));

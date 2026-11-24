@@ -1,0 +1,69 @@
+bcfa9eb001375e0542818ad7971c952419089d6b
+Mon Oct 5 20:24:17 2026 -0400
+Astra r3 final: subtract the R-864 guard, finish R-860 whitespace evidence
+
+Astra r3 (docs/reviews/map-test-links-2026-10-05/astra-r3.md): BLOCK 6/10,
+cap spent, landing recommendation = seat decision. Both MUST 1/2 showed the
+R-864 guard losing real edges in ordinary code: a generator method's yielded
+import (`*load() { yield import(...); }`), a leading `*` multiplying an
+awaited import's property, and a real import whose physical line happened to
+start with `//` because a multi-line string or a backslash continuation put
+it there. All four are valid JavaScript main already handled correctly.
+
+Subtracted the guard. templates/typescript/template/scripts/code-map.mjs:
+removed onCommentLine/lineAt/LINE_TERMINATOR/keywordOffset and the gating in
+parseRelativeImports. The four patterns match raw source again, exactly as
+on main, with DYNAMIC_URL keeping its whitespace tolerance (R-860). No
+heuristic replaces it.
+
+R-864 retired the way R-863 was: one-line reason naming what it lost, id
+never reused. REQUIREMENTS.md's intro paragraph for section 13c now tells
+the whole arc — two filters tried, both subtracted, because each lost a real
+import instead of merely adding a spurious one.
+
+R-860's evidence (astra r3 MUST 3) now covers every whitespace position the
+row's text promises, each a distinct target: between import and (, between
+new and URL, between URL and (, inside URL(...)'s parens around the literal
+and the comma, around each dot of import.meta.url, before AND after the
+suffix dot for both .href and .pathname, and a newline between the URL's
+arguments and .href — ten fixtures total, plus a generator-method case for
+the URL form specifically. Mutation-verified in a scratch copy (not
+committed): one targeted regex mutation per position, each failing exactly
+the fixture(s) that share that token (the one universally-shared token,
+whitespace after the comma before import.meta.url, fails all ten, since
+every fixture happens to carry a plain space there — still caught, just not
+uniquely attributed).
+
+Both suites (packages/nana-pack/tests/code-map.test.mjs and the TS
+template's own fixture test) replace the guard's deleted negative matrix
+with preservation regressions: astra r3's four MUST 1/2 sources, the
+generator method with the URL form, and the CR / LF / CRLF / U+2028 / U+2029
+comment-ending cases — every one now yields its real edge. These are not
+tied to a numbered row (DYNAMIC's own basic matching is not R-860's or
+R-861's clause); they guard against reintroducing either retired filter.
+
+Open question 12 rewritten plainly, deleting every monotonicity/"can only
+drop" safety claim and the seat's multiplication-only sentence (24054aa),
+which described the now-removed guard: raw matching can create a spurious
+edge from text in a string, a template literal or a comment, for all four
+patterns; a spurious edge can silently suppress the untraced-test count or
+loudly fail --check naming a module that does not exist; two filters were
+tried and subtracted because each lost real imports; the Python generator
+(AST) has no such class.
+
+Edge diff vs 1dc1e69 (the pre-filter baseline): 245 -> 245, 0 removed,
+0 added, 0 problems both before and after.
+
+Re-verified: requirements-trace rail (802 rows, 0 off form, all passed),
+code-map.test.mjs (all passed), templates-render.test.mjs (68/68),
+npm run map:check (0 problems), rendered TypeScript by hand (pnpm check:
+80/80, 0 biome problems), rendered Python by hand (uv run pytest: 59/59),
+full npm test once (93 PASS / 1 FAIL -- the same pre-existing worktree-only
+readme-check gap; stage-key-persistence did not flake).
+
+Commits the astra-r2-brief.md, astra-r3-brief.md, astra-r3.md and
+astra-r3.log review files so the tree is clean.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_017csAddct6odxmmjefavpCV
+

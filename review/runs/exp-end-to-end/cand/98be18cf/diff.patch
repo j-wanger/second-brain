@@ -1,0 +1,359 @@
+diff --git a/apps/desk/test/app-listener.test.mjs b/apps/desk/test/app-listener.test.mjs
+index 2a697c35..7f0ad995 100644
+--- a/apps/desk/test/app-listener.test.mjs
++++ b/apps/desk/test/app-listener.test.mjs
+@@ -10,8 +10,8 @@
+ // Drives the REAL desk server with two app manifests against a STUB `pi`
+ // that records its argv + cwd and speaks just enough RPC. Zero-dep.
+ // Run: node apps/desk/test/app-listener.test.mjs   (exit 0 = all PASS)
+-import { tmpDir } from "./tmp-dir.mjs";
+-import { spawn } from "node:child_process";
++import { tmpDir, removeTmpDir } from "./tmp-dir.mjs";
++import { spawn, execFile } from "node:child_process";
+ import fs from "node:fs";
+ import os from "node:os";
+ import path from "node:path";
+@@ -147,6 +147,23 @@ let reportedApps = [];
+ server.stdout.on("data", (c) => (serverLog += c));
+ server.stderr.on("data", (c) => (serverLog += c));
+ 
++// Windows does not deliver Node's SIGTERM handlers. Kill the entire tree there,
++// then await both taskkill and the host's closed stdio before deleting its cwd.
++async function stopServer(child) {
++	if (child.exitCode !== null || child.signalCode !== null) return;
++	let timer;
++	const closed = new Promise((resolve, reject) => {
++		child.once("close", resolve);
++		timer = setTimeout(() => { child.kill("SIGKILL"); reject(new Error("host shutdown timeout")); }, 10000);
++	});
++	try {
++		const stopped = process.platform === "win32"
++			? new Promise((resolve, reject) => execFile("taskkill", ["/pid", String(child.pid), "/t", "/f"], { timeout: 10000 }, error => error ? reject(error) : resolve()))
++			: Promise.resolve(child.kill());
++		await Promise.all([closed, stopped]);
++	} finally { clearTimeout(timer); }
++}
++
+ let fails = 0;
+ const check = (n, ok, extra = "") => { console.log(ok ? "PASS" : "FAIL", n, extra); if (!ok) fails++; };
+ let A, B, D, Z;
+@@ -296,7 +313,7 @@ try {
+ 		const rE = await post(`http://127.0.0.1:${epsilonPort}`, "/api/session", {});
+ 		// req: R-450
+ 		check("dying child: POST /api/session → 502 naming the exit, not a 200 with tools=waiting", rE.status === 502 && /exited before its tools/.test((await rE.json()).error), String(rE.status));
+-	} finally { server2.kill(); }
++	} finally { await stopServer(server2); }
+ 
+ 	// ── manifest session written back atomically after spawn ──
+ 	const mA = JSON.parse(fs.readFileSync(path.join(appsDir, "alpha.json"), "utf-8"));
+@@ -386,7 +403,7 @@ try {
+ 	console.log("HARNESS ERROR", e, "\n--- server log ---\n" + serverLog);
+ 	fails = 99;
+ } finally {
+-	server.kill();
+-	fs.rmSync(tmp, { recursive: true, force: true });
++	await stopServer(server);
++	removeTmpDir(tmp);
+ }
+ process.exit(fails ? 1 : 0);
+diff --git a/apps/desk/test/tmp-dir.mjs b/apps/desk/test/tmp-dir.mjs
+index 9a0a2eb9..efe7570a 100644
+--- a/apps/desk/test/tmp-dir.mjs
++++ b/apps/desk/test/tmp-dir.mjs
+@@ -1,20 +1,27 @@
+ /**
+  * @module apps/desk/test/tmp-dir.mjs
+  * @purpose Create test temporary roots and remove them when the test process exits.
+- * @inputs A mkdtemp prefix.
+- * @outputs The created temporary directory path.
++ * @inputs A mkdtemp prefix or finished temporary root.
++ * @outputs The created temporary directory path, or removal of a finished root.
+  * @effects disk (creates and removes temporary directories), process (registers exit cleanup)
+- * @errors Propagates directory creation errors and ignores cleanup errors.
++ * @errors Explicit creation/removal errors propagate; exit-time cleanup errors are ignored.
+  */
+ import { mkdtempSync, rmSync } from "node:fs";
++import { TEMP_REMOVE_RETRIES, TEMP_REMOVE_RETRY_DELAY_MS } from "../../../packages/nana-pack/lib/test-runner-config.mjs";
+ 
+ const roots = new Set();
+ process.on("exit", () => {
+   for (const root of roots) {
+-    try { rmSync(root, { recursive: true, force: true }); } catch {}
++    try { removeTmpDir(root); } catch {}
+   }
+ });
+ 
++/** Remove a finished fixture with the runner's Windows busy-file retry policy. */
++export function removeTmpDir(root) {
++  rmSync(root, { recursive: true, force: true, maxRetries: TEMP_REMOVE_RETRIES, retryDelay: TEMP_REMOVE_RETRY_DELAY_MS });
++  roots.delete(root);
++}
++
+ export function tmpDir(prefix) {
+   const root = mkdtempSync(prefix);
+   roots.add(root);
+diff --git a/docs/code-map.md b/docs/code-map.md
+index e6358332..d305149f 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -638,12 +638,12 @@ The desk, the bench and this repo's own scripts — the entry points. They may i
+ ### `apps/desk/test/tmp-dir.mjs`
+ 
+ - **purpose** — Create test temporary roots and remove them when the test process exits.
+-- **inputs** — A mkdtemp prefix.
+-- **outputs** — The created temporary directory path.
++- **inputs** — A mkdtemp prefix or finished temporary root.
++- **outputs** — The created temporary directory path, or removal of a finished root.
+ - **effects** — disk (creates and removes temporary directories), process (registers exit cleanup)
+-- **errors** — Propagates directory creation errors and ignores cleanup errors.
++- **errors** — Explicit creation/removal errors propagate; exit-time cleanup errors are ignored.
+ - **callers** — `apps/desk/test/app-listener.test.mjs`, `apps/desk/test/buffer-caps.test.mjs`, `apps/desk/test/host-rule.test.mjs`, `apps/desk/test/origin-rule.test.mjs`, `apps/desk/test/page-retire.test.mjs`, `apps/desk/test/pi-resolution.test.mjs`, `apps/desk/test/pi-rpc-contract.test.mjs`, `apps/desk/test/stage-key-persistence.test.mjs`, `apps/desk/test/usage-line.test.mjs`
+-- **callees** — —
++- **callees** — `packages/nana-pack/lib/test-runner-config.mjs`
+ 
+ ### `apps/desk/test/usage-line.test.mjs`
+ 
+@@ -3028,7 +3028,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **outputs** — JOBS_FLAG, SUITE_JOBS, SUITE_JOBS_ENV, RUN_ALONE, the finished-file temporary-folder removal retry count and delay, and checkoutSpellingSkipReason
+ - **effects** — disk (checkoutSpellingSkipReason creates and removes one temporary probe folder)
+ - **errors** — checkoutSpellingSkipReason propagates temporary-folder creation errors
+-- **callers** — `packages/nana-pack/tests/lane-class.test.mjs`, `packages/nana-pack/tests/profile-fixture.mjs`, `packages/nana-pack/tests/runtime-map.test.mjs`, `packages/nana-pack/tests/test-locked.test.mjs`, `packages/nana-pack/tests/test-runner-parallel.test.mjs`, `packages/nana-pack/tests/test-runner.test.mjs`, `packages/nana-setup/tests/memory-end-hook.test.mjs`, `scripts/test-locked.mjs`, `scripts/test.mjs`
++- **callers** — `apps/desk/test/tmp-dir.mjs`, `packages/nana-pack/tests/lane-class.test.mjs`, `packages/nana-pack/tests/profile-fixture.mjs`, `packages/nana-pack/tests/runtime-map.test.mjs`, `packages/nana-pack/tests/test-locked.test.mjs`, `packages/nana-pack/tests/test-runner-parallel.test.mjs`, `packages/nana-pack/tests/test-runner.test.mjs`, `packages/nana-setup/tests/memory-end-hook.test.mjs`, `scripts/test-locked.mjs`, `scripts/test.mjs`
+ - **callees** — —
+ 
+ ### `packages/nana-pack/lib/tree-kill-scan.mjs`
+diff --git a/docs/reviews/desk-page-retire-ci/desk-tests.log b/docs/reviews/desk-page-retire-ci/desk-tests.log
+new file mode 100644
+index 00000000..22a0150d
+--- /dev/null
++++ b/docs/reviews/desk-page-retire-ci/desk-tests.log
+@@ -0,0 +1,12 @@
++PASS  apps/desk/test/app-listener.test.mjs              76 pass  6.4s
++PASS  apps/desk/test/buffer-caps.test.mjs               1 pass  0.3s
++PASS  apps/desk/test/host-rule.test.mjs                 30 pass  0.9s
++PASS  apps/desk/test/knowledge-home-isolation.test.mjs  1 pass  0.1s
++PASS  apps/desk/test/origin-rule.test.mjs               11 pass  0.4s
++PASS  apps/desk/test/page-retire.test.mjs               4 pass, 2 skip  5.7s
++PASS  apps/desk/test/pi-resolution.test.mjs             43 pass  1.3s
++PASS  apps/desk/test/pi-rpc-contract.test.mjs           10 pass  0.4s
++PASS  apps/desk/test/stage-key-persistence.test.mjs     2 pass  1.4s
++PASS  apps/desk/test/usage-line.test.mjs                6 pass  2.8s
++
++10 files: 10 PASS, 0 FAIL, 0 SKIP, 0 WARN · checks: 184 pass, 0 fail, 2 skip · 20.0s
+diff --git a/docs/reviews/desk-page-retire-ci/listener.log b/docs/reviews/desk-page-retire-ci/listener.log
+new file mode 100644
+index 00000000..d9ad1f5f
+--- /dev/null
++++ b/docs/reviews/desk-page-retire-ci/listener.log
+@@ -0,0 +1,76 @@
++PASS invalid manifests rejected at load (bad name, cwd, EMPTY tools and invalid ports) apps: Bad Name.json: name must be [a-z0-9-] | apps: arrayport.json: port: integer 0 or 1024-65535 | apps: badbuiltin.json: extensions: no such file builtin: | apps: badbuiltin2.json: extensions: no such file builtin:../x | apps: badcwd.json: cwd: no such directory /no/such/dir | apps: baddata.json: data: key 'Bad Key' must be [a-z0-9-] | apps: baddata2.json: data.ok: non-empty argv string[] | apps: badpage.json: page: no index.html in $TMPDIR/desk-apps-pxcVw9/nowhere | apps: emptyport.json: port: integer 0 or 1024-65535 | apps: falseport.json: port: integer 0 or 1024-65535 | apps: lowport.json: port: integer 0 or 1024-65535 | apps: notools.json: tools: a non-empty allowlist is required (an empty list would enable pi's default tools) | apps: nullport.json: port: integer 0 or 1024-65535 | apps: stringzeroport.json: port: integer 0 or 1024-65535
++PASS app-listener fixture requests port zero and reads distinct bound ports {"desk":49162,"apps":[{"name":"alpha","port":49163},{"name":"beta","port":49164},{"name":"delta","port":49165},{"name":"gamma","port":49166},{"name":"zeta","port":49167}]}
++PASS empty-tools app has no listener 
++PASS zeta (a builtin: entry mixed with real file extensions) loads and has a listener 
++PASS near-miss "builtin:" (empty name) rejected at load, same as a missing file apps: badbuiltin.json: extensions: no such file builtin:
++PASS near-miss "builtin:../x" rejected at load, same as a missing file apps: badbuiltin2.json: extensions: no such file builtin:../x
++PASS app port has no GET /api/live 404
++PASS app port has no POST /api/spawn 404
++PASS app port has no POST /api/session/1/bash 404
++PASS app port has no GET /api/settings 404
++PASS app port has no GET /api/sessions 404
++PASS app port has no DELETE /api/session/1 404
++PASS app port has no POST /api/session/1/rpc 404
++PASS manifest is read-only public info 
++PASS bad page / data manifests rejected at load apps: baddata.json: data: key 'Bad Key' must be [a-z0-9-] | apps: baddata2.json: data.ok: non-empty argv string[] | apps: badpage.json: page: no index.html in $TMPDIR/desk-apps-pxcVw9/nowhere
++PASS manifest exposes quick prompts (well-formed only) and data keys, never argv {"name":"gamma","title":"T","cwd":"$TMPDIR/desk-apps-pxcVw9/repo-a","mutating":[],"tools":["read","player_card"],"port":49166,"quick":[["panel","Show the panel"]],"data":["tape","boom","text","gone","slow"]}
++PASS app page served from the manifest's page dir 
++PASS app.js served from the page dir 
++PASS stage.js is the KIT's even when the page dir has its own 
++PASS alpha (no page) has no /app.js 
++PASS alpha (no page) serves the kit stage page 
++PASS data command runs with fixed argv in the app cwd; query string and body ignored {"label":"live","cwd":"/private$TMPDIR/desk-apps-pxcVw9/repo-a","argv":[]}
++PASS failing data command → 500 with its stderr, never a guess 500
++PASS non-JSON stdout → 500 
++PASS unstartable command → 500 
++PASS unknown data key → 404 
++PASS data command over the timeout → 504, killed 504
++PASS GET /api/data → 404 (no command-running GET exists for legacy cross-site fetches) 
++PASS cross-origin POST /api/data → 403 
++PASS text/plain POST /api/data (a form/simple request) → 403 
++PASS same-origin JSON POST /api/data → 200 
++PASS curl-style POST (no Origin, JSON) → 200 
++PASS body-less POST with no Origin and no content-type (a legacy simple request) → 403 
++PASS body-less POST with a form content-type → 403 
++PASS alpha (no data) → 404 on every data key 
++PASS no session yet → null 
++PASS events without a session → 404 
++PASS spawn returns a child {"id":"1","cwd":"$TMPDIR/desk-apps-pxcVw9/repo-a","state":"running","startedAt":1794074240737,"title":null,"openDialogs":0,"tools":"ready"}
++PASS three concurrent POST /api/session → ONE child 1 runs
++PASS child received a per-session NANA_STAGE_KEY 
++PASS child cwd is the manifest cwd, not the body's /private$TMPDIR/desk-apps-pxcVw9/repo-a
++PASS argv: -t from manifest (body tools ignored) --mode rpc --name T -na -t read,player_card --no-skills --no-extensions -e $TMPDIR/desk-apps-pxcVw9/ext-a.ts -e $TMPDIR/desk-apps-pxcVw9/nana-stage.ts
++PASS argv: -na for trust=no-approve (body approve ignored) --mode rpc --name T -na -t read,player_card --no-skills --no-extensions -e $TMPDIR/desk-apps-pxcVw9/ext-a.ts -e $TMPDIR/desk-apps-pxcVw9/nana-stage.ts
++PASS argv: --no-extensions + manifest -e in order (nana-stage last) --mode rpc --name T -na -t read,player_card --no-skills --no-extensions -e $TMPDIR/desk-apps-pxcVw9/ext-a.ts -e $TMPDIR/desk-apps-pxcVw9/nana-stage.ts
++PASS argv: --no-skills, no system prompt from body --mode rpc --name T -na -t read,player_card --no-skills --no-extensions -e $TMPDIR/desk-apps-pxcVw9/ext-a.ts -e $TMPDIR/desk-apps-pxcVw9/nana-stage.ts
++PASS second POST reattaches the same child 
++PASS GET /api/session now returns it 
++PASS child was told the expected tools (NANA_STAGE_EXPECT_TOOLS = manifest tools) read,player_card
++PASS session reports tools READY from the stub's status report ready
++PASS zeta spawned {"id":"2","cwd":"$TMPDIR/desk-apps-pxcVw9/repo-a","state":"running","startedAt":1794074241363,"title":null,"openDialogs":0,"tools":"ready"}
++PASS argv: a builtin:<name> extensions entry rides through as literal -e builtin:mcp, in manifest order --mode rpc --name T -na -t read,player_card --no-skills --no-extensions -e $TMPDIR/desk-apps-pxcVw9/ext-a.ts -e builtin:mcp -e $TMPDIR/desk-apps-pxcVw9/nana-stage.ts
++PASS silent child: POST /api/session held until the bound, then tools = unreported unreported after 1601 ms
++PASS silent child: prompts refused (409) — never run the model without the app's tools 409
++PASS silent child: GET /api/session shows unreported 
++PASS dying child: POST /api/session → 502 naming the exit, not a 200 with tools=waiting 502
++PASS manifest.session = sessionFile from get_state $TMPDIR/stub-24055.jsonl
++PASS no temp file left behind 
++PASS beta has no session while alpha does 
++PASS beta spawned its own child in its own cwd with -a 
++PASS desk has no live-session control API 
++PASS cross-origin (port A → port B) POST → 403 403
++PASS desk origin → app port POST → 403 403
++PASS own-origin prompt accepted 200
++PASS text/plain body → 403 403
++PASS entries: leafId + signed nana-block entry pass through 
++PASS entries: FORGED (unsigned) nana-block entry REDACTED, other custom entries kept 
++PASS entries: topology preserved — the forged node stays as a parent, so the reducer still reaches the valid block 
++PASS live: unsigned + other-call carriers stripped before broadcast ["blk_live_ok"]
++PASS entries: since cursor forwarded 
++PASS desk_hello on the app port names the app and carries the pending dialog [{"type":"extension_ui_request","id":"ui-1","method":"select","title":"Allow?","options":["Allow","Deny"]}]
++PASS foreign origin cannot answer the dialog 
++PASS own origin answers the dialog 
++PASS answering twice → 409 (dialog no longer open) 
++PASS timed dialog pending right after it arrives 
++PASS timed dialog gone from the snapshot after its timeout 
++PASS answering an expired dialog → 409 
+diff --git a/docs/reviews/desk-page-retire-ci/map-after.log b/docs/reviews/desk-page-retire-ci/map-after.log
+new file mode 100644
+index 00000000..c314e81e
+--- /dev/null
++++ b/docs/reviews/desk-page-retire-ci/map-after.log
+@@ -0,0 +1,16 @@
++PASS R-3149: anchors and exact launch literals link reciprocally without temporary-anchor guesses
++PASS R-3150: helper bindings resolve per site and non-launching references add no edge
++PASS R-3152: unresolved sites are numbered without guessing and stale lists fail check
++PASS R-3153: impact marks launch-only callers and reports enriched blind reach
++PASS R-3154: launch-only tests count as traced with one untraced of three
++PASS R-3155: repo-code programs require reasoned declarations and remain in blind reach
++PASS R-3156: every fixed-base callee survives or has a named loss reason
++PASS seal: R-3157 launch names
++PASS seal: R-3158 path-preserving calls
++PASS seal: R-3159 repo-code programs
++PASS seal: R-3160 inline-code flags
++PASS seal: launch impact labels
++(node:24139) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://./templates/typescript/template/tests/requirements-trace.ts is not specified and it doesn't parse as CommonJS.
++Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
++To eliminate this warning, add "type": "module" to ./package.json.
++(Use `node --trace-warnings ...` to show where the warning was created)
+diff --git a/docs/reviews/desk-page-retire-ci/map-before.log b/docs/reviews/desk-page-retire-ci/map-before.log
+new file mode 100644
+index 00000000..09ed9dd6
+--- /dev/null
++++ b/docs/reviews/desk-page-retire-ci/map-before.log
+@@ -0,0 +1,16 @@
++PASS R-3149: anchors and exact launch literals link reciprocally without temporary-anchor guesses
++PASS R-3150: helper bindings resolve per site and non-launching references add no edge
++PASS R-3152: unresolved sites are numbered without guessing and stale lists fail check
++PASS R-3153: impact marks launch-only callers and reports enriched blind reach
++PASS R-3154: launch-only tests count as traced with one untraced of three
++PASS R-3155: repo-code programs require reasoned declarations and remain in blind reach
++FAIL R-3156: every fixed-base callee survives or has a named loss reason lost edge: apps/desk/public/app.js -> apps/desk/public/changes.js
++PASS seal: R-3157 launch names
++PASS seal: R-3158 path-preserving calls
++PASS seal: R-3159 repo-code programs
++PASS seal: R-3160 inline-code flags
++PASS seal: launch impact labels
++(node:23918) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://./templates/typescript/template/tests/requirements-trace.ts is not specified and it doesn't parse as CommonJS.
++Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
++To eliminate this warning, add "type": "module" to ./package.json.
++(Use `node --trace-warnings ...` to show where the warning was created)
+diff --git a/docs/reviews/desk-page-retire-ci/map-check.log b/docs/reviews/desk-page-retire-ci/map-check.log
+new file mode 100644
+index 00000000..80c60c65
+--- /dev/null
++++ b/docs/reviews/desk-page-retire-ci/map-check.log
+@@ -0,0 +1 @@
++code map: 613 modules over scripts, apps/desk, apps/bench, apps/hive, packages/nana-pack/lib, packages/nana-pack/bin, packages/nana-pack/extensions, packages/nana-knowledge/lib, packages/nana-knowledge/bin, packages/nana-knowledge/extensions, packages/nana-stage/lib, packages/nana-stage/extensions, packages/nana-setup/lib, packages/nana-setup/bin, packages/nana-setup/claude/hooks, packages/nana-pack/tests, packages/nana-knowledge/tests, packages/nana-stage/tests, packages/nana-setup/tests, apps/desk/test, apps/bench/test; 0 without a usable contract header; 3 exempt; 0 problem(s)
+diff --git a/docs/reviews/desk-page-retire-ci/readme.log b/docs/reviews/desk-page-retire-ci/readme.log
+new file mode 100644
+index 00000000..39e821a7
+--- /dev/null
++++ b/docs/reviews/desk-page-retire-ci/readme.log
+@@ -0,0 +1 @@
++readme: 1041 claims checked; 0 problem(s)
+diff --git a/docs/reviews/desk-page-retire-ci/report.md b/docs/reviews/desk-page-retire-ci/report.md
+new file mode 100644
+index 00000000..8f6d507a
+--- /dev/null
++++ b/docs/reviews/desk-page-retire-ci/report.md
+@@ -0,0 +1,30 @@
++# Desk retirement CI repair
++
++## Scope and closures
++
++- R-3156: name all 26 fixed-base edges removed by desk retirement, including the pack agent-directory parity test's former parser edge. The existing history test is unchanged except for its named loss list.
++- App-listener cleanup: await both host shutdowns before removing fixture directories. Windows uses taskkill with tree termination and awaits its completion plus host stdio closure. POSIX uses the host's existing graceful shutdown, which stops its app children.
++- Use explicit retrying removal through the desk tmp-dir helper. Exit cleanup uses the same function. No skip-list changes.
++
++## Requirements and tests
++
++Existing contracts remain unchanged; no requirement diff, new rows, new tests or sealed tunables were needed for this fix. R-3156 already requires named reasons for removed edges. R-948 continues to pin distinct ephemeral listener ports.
++
++Existing test edits: the R-3156 loss list; the app-listener harness's two teardown sites and imports. No assertions were weakened or deleted.
++
++Wrong-code evidence: the original R-3156 test failed with the first missing desk edge (map-before.log, exit 1). After naming the desk-local edges, it failed on the pack agent-directory parity edge; adding that reason made it pass. No new test requires a mutation pair. The Windows EBUSY failure is supplied by the brief; this macOS host cannot reproduce or verify native Windows cleanup.
++
++## Precedent
++
++The fix brief permits omitting a Precedent section. The loss reasons follow the existing R-3156 map entries. Retry removal follows packages/nana-pack/tests/profile-fixture.mjs, importing the same test-runner retry constants instead of adding values. The existing apps/desk/test/tmp-dir.mjs had no retrying explicit cleanup API, so this change adds removeTmpDir there and reuses it from the exit handler and listener test. No helper was copied or moved.
++
++## Commands and results
++
++- `node packages/nana-pack/tests/code-map-launch.test.mjs`: before exit 1; after exit 0, 12 checks.
++- `node apps/desk/test/app-listener.test.mjs`: exit 0, 76 checks.
++- `node scripts/test.mjs apps/desk`: exit 0; 10 files: 10 PASS, 0 FAIL, 0 SKIP, 0 WARN; checks: 184 pass, 0 fail, 2 skip.
++- `node scripts/code-map.mjs --write`: exit 0.
++- `node scripts/code-map.mjs --check`: exit 0.
++- `node scripts/readme-check.mjs`: exit 0.
++
++Full suite deferred to CI under AGENTS.md. Browser tooling was unavailable, so the desk run declared two browser skips. Native Windows execution and pushing remain for the seat. No GitHub access, issues, session archives, HANDOFF edits or known-bug-file edits occurred.
+diff --git a/packages/nana-pack/tests/code-map-launch.test.mjs b/packages/nana-pack/tests/code-map-launch.test.mjs
+index a7c840b8..0e3099c0 100644
+--- a/packages/nana-pack/tests/code-map-launch.test.mjs
++++ b/packages/nana-pack/tests/code-map-launch.test.mjs
+@@ -140,6 +140,36 @@ await check("R-3155: repo-code programs require reasoned declarations and remain
+ // req: R-3156
+ await check("R-3156: every fixed-base callee survives or has a named loss reason", () => {
+ 	const losses = new Map([
++		...[
++			"apps/desk/public/app.js -> apps/desk/public/changes.js",
++			"apps/desk/public/app.js -> apps/desk/public/desk-client.mjs",
++			"apps/desk/public/app.js -> apps/desk/public/md.js",
++			"apps/desk/public/changes.js -> apps/desk/public/desk-client.mjs",
++			"apps/desk/server.mjs -> apps/desk/changes.mjs",
++			"apps/desk/test/changes-endpoint.test.mjs -> apps/desk/changes.mjs",
++			"apps/desk/test/changes-endpoint.test.mjs -> apps/desk/pi-session.mjs",
++			"apps/desk/test/changes-endpoint.test.mjs -> apps/desk/test/tmp-dir.mjs",
++			"apps/desk/test/crash-paths.test.mjs -> apps/desk/pi-session.mjs",
++			"apps/desk/test/crash-paths.test.mjs -> apps/desk/test/tmp-dir.mjs",
++			"apps/desk/test/live-feel.test.mjs -> apps/desk/public/desk-client.mjs",
++			"apps/desk/test/pi-087-entries.test.mjs -> apps/desk/pi-session.mjs",
++			"apps/desk/test/pi-087-entries.test.mjs -> apps/desk/test/tmp-dir.mjs",
++			"apps/desk/test/pi-session-parity.test.mjs -> apps/desk/pi-session.mjs",
++			"apps/desk/test/pi-session-parity.test.mjs -> apps/desk/test/tmp-dir.mjs",
++			"apps/desk/test/prompt-detach.test.mjs -> apps/desk/pi-session.mjs",
++			"apps/desk/test/prompt-detach.test.mjs -> apps/desk/test/tmp-dir.mjs",
++			"apps/desk/test/spawn-and-persist.test.mjs -> apps/desk/pi-session.mjs",
++			"apps/desk/test/spawn-and-persist.test.mjs -> apps/desk/test/tmp-dir.mjs",
++			"apps/desk/test/teardown-invariants.test.mjs -> apps/desk/pi-session.mjs",
++			"apps/desk/test/teardown-invariants.test.mjs -> apps/desk/test/tmp-dir.mjs",
++		].map(edge => [edge, "FEAT-016 retires the desk page, its changes/transcript controls and their tests; manifest app hosting remains."]),
++		...[
++			"apps/desk/test/app-listener.test.mjs -> apps/desk/pi-session.mjs",
++			"apps/desk/test/buffer-caps.test.mjs -> apps/desk/pi-session.mjs",
++			"apps/desk/test/stage-key-persistence.test.mjs -> apps/desk/pi-session.mjs",
++			"apps/desk/test/usage-line.test.mjs -> apps/desk/pi-session.mjs",
++			"packages/nana-pack/tests/agent-dir-parity.test.mjs -> apps/desk/pi-session.mjs",
++		].map(edge => [edge, "FEAT-016 app host no longer imports pi's transcript parser; surviving app tests no longer resolve that package."]),
+ 		["packages/nana-pack/bin/pi-worker.mjs -> packages/nana-pack/lib/json-text.mjs", "FEAT-041 moves settings carry into claude-settings-carry.mjs, which imports the JSON helpers."],
+ 		["packages/nana-pack/lib/roster-set.mjs -> packages/nana-pack/lib/bounded-read.mjs", "Config-write tail moved to pack-config-write.mjs; roster-set imports that shared writer."],
+ 		["packages/nana-pack/lib/roster-set.mjs -> packages/nana-pack/lib/json-text.mjs", "Config-write tail moved to pack-config-write.mjs; roster-set imports that shared writer."],

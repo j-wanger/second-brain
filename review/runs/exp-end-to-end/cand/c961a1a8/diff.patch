@@ -1,0 +1,306 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index a3e3382b..1ff2c2c2 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -3056,12 +3056,12 @@ Reads: A-009 · packages/nana-pack/lib/suite-records.mjs
+ | ID | Requirement | Status | Evidence |
+ |---|---|---|---|
+ | R-3928 | The records check shall protect folders named outside reviews and sessions by full path, folder name, expanded braces or a basename unique to one folder, and folders changed since 2026-11-01. | implemented | `packages/nana-pack/tests/records-move.test.mjs::M1: derive protections and reject missing or excess folders` |
+-| R-3929 | The records check shall reject missing protected folders and remaining unprotected folders except the declared open lanes. | implemented | `packages/nana-pack/tests/records-move.test.mjs::M1: derive protections and reject missing or excess folders` |
++| R-3929 | The records check shall judge only folders present at the pinned pre-move commit, rejecting missing protected folders and remaining unprotected folders while allowing folders created afterward. | implemented | `packages/nana-pack/tests/records-move.test.mjs::M1: derive protections and reject missing or excess folders`; `packages/nana-pack/tests/records-move.test.mjs::folders created after the pre-move commit pass` |
+ | R-3930 | The records check shall reject any protected folder whose tracked paths or blob IDs differ from the pre-move commit. | implemented | `packages/nana-pack/tests/records-move.test.mjs::M2: protected folders keep all tracked paths and blobs` |
+ | R-3931 | The review README shall name the last complete commit and offer a git command that successfully lists and reads a removed folder when run by the README check. | implemented | `packages/nana-pack/tests/records-move.test.mjs::M3: archive README command lists and reads removed records` |
+ | R-3932 | Moving old records shall preserve readable pending memory evidence from two eligible landed lanes, including an earlier pending lane, and lane brief paths. | implemented | `packages/nana-pack/tests/memory-run.test.mjs::M4: moving records preserves earlier pending evidence and lane briefs` |
+ | R-3933 | The objective output shall include the full current priority measuring net code lines removed from packages, apps, scripts and templates since 2026-11-07. | implemented | `packages/nana-pack/tests/records-move.test.mjs::M5: objective prints the full code-lines priority` |
+-| R-3934 | The records policy shall pin the pre-move commit, 2026-11-01 cutoff and five brief-declared open lane names. | implemented | `packages/nana-pack/tests/records-move.test.mjs::records policy seal` |
++| R-3934 | The records policy shall pin the pre-move commit and 2026-11-01 cutoff. | implemented | `packages/nana-pack/tests/records-move.test.mjs::records policy seal` |
+ | R-3850 | Every collected test file shall belong to exactly one named pack, with an unassigned file failing land by name. | implemented | `packages/nana-pack/tests/test-packs.test.mjs::M1: every collected file has exactly one pack and omissions name the file` |
+ | R-3851 | Pack runs shall execute exactly their selected files, selecting module tests by import or launch reach, blind reach and watch hits, plus every changed collected nonmanual test with a recorded changed-test reason checked by the CI reader. | implemented | `packages/nana-pack/tests/test-packs-runner.test.mjs::M2: pack execution selects exact land and affected module paths with reasons`; `packages/nana-pack/tests/test-packs-runner.test.mjs::M11: acceptance-win-cmd replay selects edited release tests and release import callers`; `packages/nana-pack/tests/test-packs-runner.test.mjs::M12: ci-wait replay selects and proves the edited main-pack test` |
+ | R-3852 | If diff or graph reading fails or a fail-safe path changes, the selector shall run the entire module pack and print the cause. | implemented | `packages/nana-pack/tests/test-packs-runner.test.mjs::M3: unreadable diffs graph errors and policy changes run all module files` |
+diff --git a/docs/plan/records-move-followup-evidence.md b/docs/plan/records-move-followup-evidence.md
+new file mode 100644
+index 00000000..235bb4a1
+--- /dev/null
++++ b/docs/plan/records-move-followup-evidence.md
+@@ -0,0 +1,36 @@
++# Records move: post-baseline folders
++
++Feature: FEAT-031. Rows changed: R-3929, R-3934. No IDs added.
++
++The checker judges only baseline folders. Protected folders retain their existing missing-folder and byte-preservation checks. Unprotected baseline folders must be absent. Later folders are allowed without a lane-name list.
++
++## Regression and mutation pair
++
++`folders created after the pre-move commit pass` creates and commits `docs/reviews/packs-win-skip/record.md` after pinning a synthetic baseline. With the original code (the obvious wrong implementation), the case fails; the runner exits 1. With the baseline-membership guard, it passes; the touched run exits 0. Assertions were not inverted. See `records-move-followup-red.log` and `records-move-followup-tests.log` in this folder.
++
++## Existing tests changed
++
++- M1 now rejects and removes the baseline `ci-packs-2026-11-08` folder instead of exempting it.
++- The policy seal no longer pins open-lane names; commit and cutoff assertions remain.
++- Memory-run M4 removes the obsolete `openLane` import and exemption. Its synthetic baseline selection already restricts candidates to baseline folders.
++
++The removed exported function had only two callers: the checker and memory-run M4. Both were updated. No shared helper was copied. The checker remains the precedent; no departures.
++
++## Commands before commit
++
++- `node scripts/test.mjs records-move`: 1, original implementation; 4 checks pass and 2 fail, including the new regression.
++- `node scripts/test.mjs records-move test-packs memory-run`: 0; 8 files, 50 checks pass.
++- `npm test -- --pack=land --jobs=4`: 0; 72 files, 2419 checks pass, 6 skip.
++- `node scripts/records-move.mjs`: 0; 126 protected, 0 problems.
++- `npm run map:check`: 0.
++- `npm run readme:check`: 0.
++- `node scripts/requirements-trace.mjs`: 0.
++- `node scripts/requirements-tree.mjs --check`: 0.
++
++Long command output is in the sibling `records-move-followup-*.log` files. Trace warning paths were normalized to repository-relative paths.
++
++Tests were searched for the removed policy sentence, clause and identifiers. No obsolete `openLane` or `openLanes` references remain in tests. No paths or files were renamed or removed. The old plan and evidence remain historical records.
++
++The complete FEAT-031 known-bug file was read. None of its listed bugs is touched; no known-bug lines were changed. The brief's post-baseline-folder failure is fixed.
++
++CI covers the full suite per AGENTS.md; no local full-suite fallback, Windows run, push or CI read was performed. No test files were added or removed. No open questions.
+diff --git a/docs/plan/records-move-followup-land.log b/docs/plan/records-move-followup-land.log
+new file mode 100644
+index 00000000..524e6cfd
+--- /dev/null
++++ b/docs/plan/records-move-followup-land.log
+@@ -0,0 +1,79 @@
++
++> nana-pi@0.5.0 test
++> node scripts/test.mjs --pack=land --jobs=4
++
++[packs] land: 72 selected files
++PASS  packages/nana-pack/tests/agent-dir-resolver.test.mjs         1 pass  0.1s
++PASS  packages/nana-pack/tests/agent-dir-policy.test.mjs           18 pass  0.1s
++PASS  packages/nana-pack/tests/agent-dir-var-spellings.test.mjs    60 pass  0.2s
++PASS  packages/nana-pack/tests/agent-dir-config.test.mjs           100 pass  0.3s
++PASS  packages/nana-pack/tests/ci-workflow.test.mjs                25 pass  0.0s
++PASS  packages/nana-pack/tests/adoption-producer.test.mjs          59 pass  0.3s
++PASS  packages/nana-pack/tests/claude-review-launch.test.mjs       2 pass  1.0s
++PASS  packages/nana-pack/tests/config-gate-fallback.test.mjs       42 pass  1.0s
++PASS  packages/nana-pack/tests/config-handlers-malformed.test.mjs  91 pass  0.3s
++PASS  packages/nana-pack/tests/config-normalize.test.mjs           18 pass  0.5s
++PASS  packages/nana-pack/tests/config-trust.test.mjs               25 pass  0.6s
++PASS  packages/nana-pack/tests/code-map-land.test.mjs              2 pass  2.4s
++PASS  packages/nana-pack/tests/first-look.test.mjs                 7 pass  0.1s
++PASS  packages/nana-pack/tests/data-pack-land.test.mjs             1 pass  1.0s
++PASS  packages/nana-pack/tests/frontier-summary.test.mjs           8 pass  0.8s
++PASS  packages/nana-pack/tests/frontier.test.mjs                   53 pass  1.7s
++PASS  packages/nana-pack/tests/gate-policy-paths.test.mjs          93 pass  0.9s
++PASS  packages/nana-pack/tests/credential-gate.test.mjs            4 pass  4.9s
++PASS  packages/nana-pack/tests/gate-self-protection.test.mjs       101 pass  0.2s
++PASS  packages/nana-pack/tests/gate-rm-inside.test.mjs             11 pass  2.2s
++PASS  packages/nana-pack/tests/handoff-issues.test.mjs             12 pass  3.1s
++PASS  packages/nana-pack/tests/gate-corpus.test.mjs                227 pass  8.8s
++PASS  packages/nana-pack/tests/known-bugs.test.mjs                 4 pass  0.1s
++PASS  packages/nana-pack/tests/identity-tree.test.mjs              2 pass  4.5s
++PASS  packages/nana-pack/tests/lane-write-guard.test.mjs           16 pass, 2 skip  0.1s
++PASS  packages/nana-pack/tests/leak-scan-cli.test.mjs              1 pass  0.8s
++PASS  packages/nana-pack/tests/main-ci.test.mjs                    1 pass  0.1s
++PASS  packages/nana-pack/tests/nana-roster.test.mjs                27 pass  1.5s
++PASS  packages/nana-pack/tests/objective-injection.test.mjs        69 pass  0.1s
++PASS  packages/nana-pack/tests/objective-smoke.test.mjs            37 pass  1.7s
++PASS  packages/nana-pack/tests/outside-reader.test.mjs             8 pass  0.1s
++PASS  packages/nana-pack/tests/pipe-guard.test.mjs                 230 pass  0.3s
++PASS  packages/nana-pack/tests/readme-check.test.mjs               11 pass  0.3s
++PASS  packages/nana-pack/tests/issue-watch.test.mjs                29 pass  8.5s
++PASS  packages/nana-pack/tests/requirements-trace.test.mjs         61 pass  5.0s
++PASS  packages/nana-pack/tests/requirements-tree.test.mjs          98 pass  2.7s
++PASS  packages/nana-pack/tests/review-standard.test.mjs            7 pass  1.4s
++PASS  packages/nana-pack/tests/roster-notice.test.mjs              21 pass  0.4s
++PASS  packages/nana-pack/tests/rulings.test.mjs                    23 pass  0.1s
++PASS  packages/nana-pack/tests/skill-claims.test.mjs               30 pass  0.1s
++PASS  packages/nana-pack/tests/templates-working.test.mjs          7 pass  0.0s
++PASS  packages/nana-pack/tests/brief-check.test.mjs                8 pass  28.9s
++PASS  packages/nana-pack/tests/test-packs-core.test.mjs            1 pass  0.3s
++PASS  packages/nana-pack/tests/test-packs-ci.test.mjs              4 pass  9.1s
++PASS  packages/nana-pack/tests/test-packs.test.mjs                 2 pass  0.0s
++PASS  packages/nana-pack/tests/visual-reader.test.mjs              5 pass  0.1s
++PASS  packages/nana-pack/tests/land.test.mjs                       31 pass  25.9s
++PASS  packages/nana-pack/tests/win32-forced.test.mjs               5 pass  0.1s
++PASS  packages/nana-pack/tests/test-packs-runner.test.mjs          5 pass  9.6s
++PASS  packages/nana-pack/tests/writing-check.test.mjs              47 pass  0.4s
++PASS  packages/nana-pack/tests/worker-refusal.test.mjs             8 pass  1.8s
++PASS  packages/nana-pack/tests/writing-injection.test.mjs          30 pass  1.4s
++PASS  packages/nana-setup/tests/doctor-floor.test.mjs              3 pass  0.1s
++PASS  packages/nana-setup/tests/agent-dir-consumers.test.mjs       13 pass  0.7s
++PASS  packages/nana-setup/tests/fsops.test.mjs                     17 pass  0.0s
++PASS  packages/nana-setup/tests/hook-producers.test.mjs            12 pass  0.1s
++PASS  packages/nana-setup/tests/doctor-runtime.test.mjs            21 pass  3.1s
++PASS  packages/nana-setup/tests/paths.test.mjs                     5 pass  0.0s
++PASS  packages/nana-setup/tests/pi-registration.test.mjs           72 pass, 3 skip  3.9s
++PASS  packages/nana-setup/tests/project-key.test.mjs               13 pass, 1 skip  0.0s
++PASS  packages/nana-setup/tests/project-working-region.test.mjs    28 pass  0.2s
++PASS  packages/nana-setup/tests/roster-notice-hook.test.mjs        4 pass  0.6s
++PASS  packages/nana-pack/tests/win-shards.test.mjs                 9 pass  12.5s
++PASS  packages/nana-setup/tests/install.test.mjs                   102 pass  9.0s
++PASS  packages/nana-setup/tests/shared-memory-input.test.mjs       3 pass  0.1s
++PASS  packages/nana-setup/tests/shared-memory-hook.test.mjs        43 pass  0.7s
++PASS  packages/nana-setup/tests/win-shims-sh.test.mjs              2 pass  0.4s
++PASS  apps/desk/test/host-rule.test.mjs                            30 pass  0.8s
++PASS  packages/nana-setup/tests/uninstall.test.mjs                 31 pass  2.3s
++PASS  packages/nana-setup/tests/settings-merge.test.mjs            213 pass  4.1s
++PASS  packages/nana-pack/tests/records-move.test.mjs               6 pass  58.1s
++PASS  packages/nana-pack/tests/bounded-read.test.mjs               4 pass  0.1s
++
++72 files: 72 PASS, 0 FAIL, 0 SKIP, 0 WARN · checks: 2419 pass, 0 fail, 6 skip · 75.9s
+diff --git a/docs/plan/records-move-followup-map.log b/docs/plan/records-move-followup-map.log
+new file mode 100644
+index 00000000..a092625d
+--- /dev/null
++++ b/docs/plan/records-move-followup-map.log
+@@ -0,0 +1,5 @@
++
++> nana-pi@0.5.0 map:check
++> node scripts/code-map.mjs --check
++
++code map: 546 modules over scripts, apps/desk, apps/bench, packages/nana-pack/lib, packages/nana-pack/bin, packages/nana-pack/extensions, packages/nana-knowledge/lib, packages/nana-knowledge/bin, packages/nana-knowledge/extensions, packages/nana-stage/lib, packages/nana-stage/extensions, packages/nana-setup/lib, packages/nana-setup/bin, packages/nana-setup/claude/hooks, packages/nana-pack/tests, packages/nana-knowledge/tests, packages/nana-stage/tests, packages/nana-setup/tests, apps/desk/test, apps/bench/test; 0 without a usable contract header; 0 problem(s)
+diff --git a/docs/plan/records-move-followup-readme.log b/docs/plan/records-move-followup-readme.log
+new file mode 100644
+index 00000000..4d7434b7
+--- /dev/null
++++ b/docs/plan/records-move-followup-readme.log
+@@ -0,0 +1,6 @@
++
++> nana-pi@0.5.0 readme:check
++> node scripts/readme-check.mjs
++
++readme: 790 claims checked; 0 problem(s)
++review archive: 0 problems
+diff --git a/docs/plan/records-move-followup-red.log b/docs/plan/records-move-followup-red.log
+new file mode 100644
+index 00000000..336c648b
+--- /dev/null
++++ b/docs/plan/records-move-followup-red.log
+@@ -0,0 +1,6 @@
++FAIL  packages/nana-pack/tests/records-move.test.mjs  4 pass, 2 fail  50.7s  — exit 1
++      | FAIL M1: derive protections and reject missing or excess folders AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++      | FAIL folders created after the pre-move commit pass AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++
++1 files: 0 PASS, 1 FAIL, 0 SKIP, 0 WARN · checks: 4 pass, 2 fail, 0 skip · 50.9s
++failed: packages/nana-pack/tests/records-move.test.mjs
+diff --git a/docs/plan/records-move-followup-tests.log b/docs/plan/records-move-followup-tests.log
+new file mode 100644
+index 00000000..effc01db
+--- /dev/null
++++ b/docs/plan/records-move-followup-tests.log
+@@ -0,0 +1,10 @@
++PASS  packages/nana-pack/tests/memory-run-recovery.test.mjs  7 pass  19.9s
++PASS  packages/nana-pack/tests/memory-run-seals.test.mjs     16 pass  1.1s
++PASS  packages/nana-pack/tests/memory-run.test.mjs           9 pass  44.0s
++PASS  packages/nana-pack/tests/records-move.test.mjs         6 pass  61.7s
++PASS  packages/nana-pack/tests/test-packs-ci.test.mjs        4 pass  8.1s
++PASS  packages/nana-pack/tests/test-packs-core.test.mjs      1 pass  0.3s
++PASS  packages/nana-pack/tests/test-packs-runner.test.mjs    5 pass  9.4s
++PASS  packages/nana-pack/tests/test-packs.test.mjs           2 pass  0.0s
++
++8 files: 8 PASS, 0 FAIL, 0 SKIP, 0 WARN · checks: 50 pass, 0 fail, 0 skip · 144.7s
+diff --git a/docs/plan/records-move-followup-trace.log b/docs/plan/records-move-followup-trace.log
+new file mode 100644
+index 00000000..57bd488e
+--- /dev/null
++++ b/docs/plan/records-move-followup-trace.log
+@@ -0,0 +1,6 @@
++requirements: 2717 total (2014 implemented · 8 planned · 567 retired · 125 untested · 3 violated); 2027 traced by tests
++ears: 0 rows off form (allowance 0)
++(node:8347) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of templates/typescript/template/tests/requirements-trace.ts is not specified and it doesn't parse as CommonJS.
++Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
++To eliminate this warning, add "type": "module" to package.json.
++(Use `node --trace-warnings ...` to show where the warning was created)
+diff --git a/docs/plan/records-move-followup-tree.log b/docs/plan/records-move-followup-tree.log
+new file mode 100644
+index 00000000..b0908cde
+--- /dev/null
++++ b/docs/plan/records-move-followup-tree.log
+@@ -0,0 +1,2 @@
++requirements tree: 0 problems; rows 2717; features 43
++deliverables: 18 of 21 made and read by code, 11 more parked
+diff --git a/packages/nana-pack/tests/memory-run.test.mjs b/packages/nana-pack/tests/memory-run.test.mjs
+index 33e65051..912dcfb8 100644
+--- a/packages/nana-pack/tests/memory-run.test.mjs
++++ b/packages/nana-pack/tests/memory-run.test.mjs
+@@ -15,7 +15,7 @@ import * as C from '../lib/memory-run-config.mjs';
+ import { repositoryFolder, readMemoryStore } from '../lib/memory-store.mjs';
+ import { resolveEvidence } from '../lib/memory-making.mjs';
+ import { startMemory, pendingUnits } from '../lib/memory-run.mjs';
+-import { deriveProtected, openLane, POLICY } from '../../../scripts/records-move.mjs';
++import { deriveProtected, POLICY } from '../../../scripts/records-move.mjs';
+ import { checkBriefForLaunch } from '../lib/brief-precedent.mjs';
+ import { runLand } from '../bin/nana-land.mjs';
+ import { withReviewLedgerLock } from '../bin/review-round.mjs';
+@@ -39,7 +39,7 @@ await check('M4: moving records preserves earlier pending evidence and lane brie
+  const before=await snapshot();
+  assert.deepEqual(before.map(([key])=>key),['review:later-2026-11-02/r1.md#0','review:earlier-2026-11-01/r1.md#0']);
+  const protectedSet=deriveProtected(f.main,{...POLICY,baseline:f.git(f.main,'rev-parse','HEAD')});
+- const removed=[...protectedSet.folders].filter(folder=>!protectedSet.protected.has(folder)&&!openLane(folder));
++ const removed=[...protectedSet.folders].filter(folder=>!protectedSet.protected.has(folder));
+  assert.deepEqual(removed,['obsolete-2026-10-20']);
+  f.git(f.main,'rm','-r','-q','--',...removed.map(folder=>`docs/reviews/${folder}`));f.git(f.main,'commit','-m','move old records');
+  assert.deepEqual(await snapshot(),before);
+diff --git a/packages/nana-pack/tests/records-move.test.mjs b/packages/nana-pack/tests/records-move.test.mjs
+index 7d254ee3..852307ee 100644
+--- a/packages/nana-pack/tests/records-move.test.mjs
++++ b/packages/nana-pack/tests/records-move.test.mjs
+@@ -41,13 +41,20 @@ await check('M1: derive protections and reject missing or excess folders',()=>{
+   assert.deepEqual([...result.protected.keys()].sort(),names.filter(n=>!['discard-2026-10-01','ci-packs-2026-11-08','ambiguous-a','ambiguous-b'].includes(n)).sort());
+  }
+  assert.ok(checkRecords(root,policy).problems.some(p=>p.includes('unprotected')&&p.includes('discard-')));
+- assert.ok(!checkRecords(root,policy).problems.some(p=>p.includes('unprotected')&&p.includes('ci-packs-')));
+- git('rm','-r','-q','--','docs/reviews/discard-2026-10-01','docs/reviews/ambiguous-a','docs/reviews/ambiguous-b');
++ assert.ok(checkRecords(root,policy).problems.some(p=>p.includes('unprotected')&&p.includes('ci-packs-')));
++ git('rm','-r','-q','--','docs/reviews/discard-2026-10-01','docs/reviews/ambiguous-a','docs/reviews/ambiguous-b','docs/reviews/ci-packs-2026-11-08');
+  assert.deepEqual(checkRecords(root,policy).problems,[]);
+  git('rm','-r','-q','--','docs/reviews/bare-2026-10-01');
+  assert.ok(checkRecords(root,policy).problems.some(p=>p.includes('missing')&&p.includes('bare-')));
+  });
+ });
++// req: R-3929
++await check('folders created after the pre-move commit pass',()=>fixture(({root,git,put})=>{
++ put('seed.md','baseline');git('add','.');git('commit','-m','before');
++ const policy={...POLICY,baseline:git('rev-parse','HEAD')};
++ put('docs/reviews/packs-win-skip/record.md','new record');git('add','.');git('commit','-m','after');
++ assert.deepEqual(checkRecords(root,policy).problems,[]);
++}));
+ // req: R-3930
+ await check('M2: protected folders keep all tracked paths and blobs',()=>fixture(({root,git,put})=>{
+  put('docs/reviews/kept-2026-10-01/a.md','first');put('docs/reviews/kept-2026-10-01/b.md','second');put('refs.md','kept-2026-10-01');git('add','.');git('commit','-m','before');
+@@ -84,5 +91,4 @@ await check('M5: objective prints the full code-lines priority',()=>fixture(({ro
+ await check('records policy seal',()=>{
+  assert.equal(POLICY.baseline,'3c3bd610853bd00bcaac5dab61528eb0eb4714f7');
+  assert.equal(POLICY.since,'2026-11-01');
+- assert.deepEqual(POLICY.openLanes,['ci-packs','ci-packs-2026-11-08','ledger-lock-win','child-context','records-move']);
+ });
+diff --git a/scripts/records-move.config.json b/scripts/records-move.config.json
+index 19ce9d8a..238d9e3d 100644
+--- a/scripts/records-move.config.json
++++ b/scripts/records-move.config.json
+@@ -1,5 +1,4 @@
+ {
+   "baseline": "3c3bd610853bd00bcaac5dab61528eb0eb4714f7",
+-  "since": "2026-11-01",
+-  "openLanes": ["ci-packs", "ci-packs-2026-11-08", "ledger-lock-win", "child-context", "records-move"]
++  "since": "2026-11-01"
+ }
+diff --git a/scripts/records-move.mjs b/scripts/records-move.mjs
+index 67e281e1..f4bd480a 100644
+--- a/scripts/records-move.mjs
++++ b/scripts/records-move.mjs
+@@ -53,9 +53,6 @@ export function deriveProtected(root,policy=POLICY) {
+  }
+  return {protected:protectedFolders,original,folders};
+ }
+-export function openLane(folder,policy=POLICY) {
+- return policy.openLanes.some(lane=>folder===lane||folder.replace(/-\d{4}-\d{2}-\d{2}$/u,'')===lane);
+-}
+ /** Compare the index's tracked blobs (including staged moves) and the checkout's bytes. */
+ export function checkRecords(root,policy=POLICY) {
+  const derived=deriveProtected(root,policy),current=new Map();
+@@ -69,7 +66,7 @@ export function checkRecords(root,policy=POLICY) {
+    if(!fs.existsSync(path.join(root,file))||git(root,['hash-object','--path',file,'--',file]).trim()!==blob){problems.push(`changed protected file: ${file}`);break;}
+   }
+  }
+- for(const folder of present)if(!derived.protected.has(folder)&&!openLane(folder,policy))problems.push(`unprotected folder remains: ${folder}`);
++ for(const folder of present)if(derived.folders.has(folder)&&!derived.protected.has(folder))problems.push(`unprotected folder remains: ${folder}`);
+  return {...derived,present,problems};
+ }
+ if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)) {

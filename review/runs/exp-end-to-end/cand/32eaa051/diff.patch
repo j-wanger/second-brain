@@ -1,0 +1,573 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 9119f532..ec47dff6 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -1446,6 +1446,10 @@ Reads: A-069 · packages/nana-pack/lib/config.ts, packages/nana-pack/extensions/
+ 
+ | ID | Requirement | Status | Evidence |
+ |---|---|---|---|
++| R-4260 | WHEN Claude Code sends a Bash deletion with `agent_id`, the rm guard shall deny an outside-cwd target without a temp exemption, tell the agent to leave it and report the path and reason to the seat, and give no decision for the seat or literal relative, dot-relative and absolute targets inside cwd. | implemented | `packages/nana-setup/tests/rm-guard.test.mjs::recorded agent outside deletion denies while seat and inside deletions stay silent` |
++| R-4261 | WHEN an agent's Bash deletion target cannot be resolved, including variables, globs, substitutions, nested shell deletes and unknown xargs input, the rm guard shall deny it for seat review. | implemented | `packages/nana-setup/tests/rm-guard.test.mjs::unresolved deletion targets deny for seat review` |
++| R-4262 | IF the Claude Code rm guard encounters malformed input or an internal failure, THEN it shall exit 0 with no decision and one stderr line. | implemented | `packages/nana-setup/tests/rm-guard.test.mjs::recorded agent outside deletion denies while seat and inside deletions stay silent` |
++| R-4263 | The setup installer shall wire the Bash PreToolUse rm guard in POSIX shell or native Windows exec form and expose its health through doctor and the install check. | untested | Shared hook lists feed doctor; install-check dispatches the installed entry. |
+ | R-035 | WHEN there is no UI, a dangerous or protected hit shall be blocked outright. | implemented | `packages/nana-pack/tests/gate-corpus.test.mjs::built-in BLOCK: ${JSON.stringify(c)}`, `packages/nana-pack/tests/gate-status.test.mjs::e: headless gate still blocks fail-closed`, `packages/nana-pack/tests/gate-status.test.mjs::e: headless gate does not throw without ctx.ui`, `packages/nana-pack/tests/gate-policy-paths.test.mjs::${t} ${p} is gated` |
+ | R-036 | WHEN interactive, Block shall be the first and default dialog choice. | implemented | `packages/nana-pack/tests/gate-corpus.test.mjs::interactive: Block is the first (default) choice` |
+ | R-762 | WHEN interactive, Allow once shall allow exactly that one call. | implemented | `packages/nana-pack/tests/gate-corpus.test.mjs::interactive: Allow once allows that call`, `packages/nana-pack/tests/gate-corpus.test.mjs::interactive: the SAME command asks again and Block blocks` |
+diff --git a/packages/nana-pack/lib/gate-rm-outside.ts b/packages/nana-pack/lib/gate-rm-outside.ts
+index 0e2c9e51..303b13a4 100644
+--- a/packages/nana-pack/lib/gate-rm-outside.ts
++++ b/packages/nana-pack/lib/gate-rm-outside.ts
+@@ -1,10 +1,10 @@
+ /**
+  * @module packages/nana-pack/lib/gate-rm-outside.ts
+- * @purpose Find readable non-recursive rm targets outside the working and accepted temp folders.
+- * @inputs shell segments, cwd, tool name, home, accepted temp roots, injected platform and environment, and the command's segmentable verdict
+- * @outputs a map from each rm segment with an outside target to that target's full path; gitBashPath and the Git Bash temp and drive constants
++ * @purpose Resolve deletion targets outside the working folder, with pi temp exemptions or strict agent-only checks.
++ * @inputs shell segments, cwd, tool name, home, accepted temp roots, platform/environment, segmentability and optional strict agent mode
++ * @outputs a map of outside or unresolved deletion segments to paths or reasons; gitBashPath and Git Bash temp/drive constants
+  * @effects disk (canonicalizes the cwd, temp roots, cd folders, and target parents)
+- * @errors never throws; an internal failure marks the segment text as outside
++ * @errors pi mode marks internal failures outside; strict mode rethrows for the caller's fail-open boundary
+  */
+ import * as path from "node:path";
+ import { within } from "./gate-temp-roots.ts";
+@@ -141,18 +141,20 @@ function cdFolder(args: string[], home: string): string | null {
+ /**
+  * Return each segment whose first readable rm target lies outside both the canonical cwd and every
+  * canonical accepted temp root. Segment processing is ordered so a preceding cd can move the base.
++ * Strict mode (Claude agents) accepts no temp roots, includes rmdir/unlink/find -delete/git clean,
++ * and reports unresolved targets; uncertain cd outcomes retain both possible bases.
+  */
+ export function rmOutsideTargets(
+ 	segments: Segment[],
+ 	cwd: string,
+ 	tool: string,
+-	{ home, tempRoots, segmentable, platform, env }: { home: string; tempRoots: string[]; segmentable: boolean; platform?: NodeJS.Platform; env?: NodeJS.ProcessEnv },
++	{ home, tempRoots, segmentable, platform, env, strict = false }: { home: string; tempRoots: string[]; segmentable: boolean; platform?: NodeJS.Platform; env?: NodeJS.ProcessEnv; strict?: boolean },
+ ): Map<Segment, string> {
+ 	const hits = new Map<Segment, string>();
+ 	try {
+ 		const powershell = tool === "powershell";
+ 		const cwdReal = realPath(cwd);
+-		const roots = [cwdReal, ...tempRoots.map((root) => realPath(root))];
++		const roots = [cwdReal, ...(strict ? [] : tempRoots.map((root) => realPath(root)))];
+ 		let folders: Folder[] = [{ typed: path.resolve(cwd), real: cwdReal }];
+ 
+ 		for (const segment of segments) {
+@@ -163,6 +165,28 @@ export function rmOutsideTargets(
+ 				const args = words.slice(index + 1);
+ 				const cdWords = powershell ? PS_CD_WORDS : CD_WORDS;
+ 
++				const deletion = ["rm", "rmdir", "unlink"].includes(command) ||
++					(command === "find" && args.includes("-delete")) ||
++					(command === "git" && (args[0] === "clean" || (args[0]?.startsWith("-") && args.includes("clean"))));
++				if (strict && !segmentable) {
++					// Strict callers cannot determine runtime input to xargs or a nested shell.
++					// Use the existing detection tokenizer, not a second shell parser.
++					const flat = tokens(segment.text);
++					const flatIndex = commandIndex(flat, true);
++					const flatCommand = base(flat[flatIndex] ?? "");
++					const indirect = flat.slice(0, flatIndex).some((word) => /^(?:xargs|sh|bash|zsh|dash|ksh|fish|eval)$/.test(base(word)));
++					const indirectDeletion = indirect && flat.some((word, i) => ["rm", "rmdir", "unlink"].includes(base(word)) ||
++						(base(word) === "find" && flat.slice(i + 1).includes("-delete")) ||
++						(base(word) === "git" && flat.slice(i + 1).includes("clean")));
++					const nestedDeletion = ["rm", "rmdir", "unlink"].includes(flatCommand) ||
++						(flatCommand === "find" && flat.includes("-delete")) ||
++						(flatCommand === "git" && flat[flatIndex + 1] === "clean");
++					if (deletion || nestedDeletion || indirectDeletion) {
++						hits.set(segment, `unresolved deletion: ${segment.text}`);
++						continue;
++					}
++				}
++
+ 				if (POP_WORDS.has(command)) {
+ 					folders = [];
+ 					continue;
+@@ -170,7 +194,7 @@ export function rmOutsideTargets(
+ 				if (cdWords.has(command)) {
+ 					const rawTyped = cdFolder(args, home);
+ 					const typed = rawTyped !== null && !powershell && platform !== undefined && env !== undefined ? gitBashPath(rawTyped, { platform, env }) : rawTyped;
+-					if (typed === null || typed.startsWith("$") || typed.startsWith("`") || /^~[^/\\]/.test(typed)) {
++					if (typed === null || typed.startsWith("$") || typed.startsWith("`") || /^~[^/\\]/.test(typed) || (strict && (DYNAMIC.test(typed) || typed.split(/[/\\]/).includes("..")))) {
+ 						folders = [];
+ 						continue;
+ 					}
+@@ -183,29 +207,66 @@ export function rmOutsideTargets(
+ 							next.push({ typed: nextTyped, real: realPath(nextTyped) });
+ 						}
+ 					}
+-					folders = segmentable ? next : [...folders, ...next].filter((folder, i, all) => all.findIndex((other) => other.real === folder.real) === i);
++					folders = segmentable && !strict ? next : [...folders, ...next].filter((folder, i, all) => all.findIndex((other) => other.real === folder.real) === i);
+ 					continue;
+ 				}
+ 
+-				if ((powershell && !PS_REMOVE.has(command)) || (!powershell && command !== "rm")) continue;
+-				const targets = powershell ? powershellTargets(args) : bashTargets(args);
++				if (strict ? !deletion : ((powershell && !PS_REMOVE.has(command)) || (!powershell && command !== "rm"))) continue;
++				let targets = powershell ? powershellTargets(args) : bashTargets(args);
++				if (strict && command === "find") {
++					// Predicates select within the roots; -L could traverse a link outside them.
++					if (args.some((word) => ["-L", "-follow", "-files0-from", "-f", "-D"].includes(word) || /^-O/.test(word))) {
++						hits.set(segment, `unresolved deletion: ${segment.text}`); continue;
++					}
++					let start = 0;
++					while (["-H", "-P", "--"].includes(args[start])) start++;
++					const rootsAndExpression = args.slice(start);
++					const end = rootsAndExpression.findIndex((word) => /^[-(!]/.test(word));
++					targets = rootsAndExpression.slice(0, end < 0 ? rootsAndExpression.length : end);
++					if (!targets.length) targets = ["."];
++				}
++				if (strict && command === "git") {
++					// Git global options can move the worktree or run arbitrary aliases.
++					if (args[0] !== "clean" || args.slice(1).some((word) => /^-(?:e|C|c)|^--(?:exclude|git-dir|work-tree)/.test(word))) {
++						hits.set(segment, `unresolved deletion: ${segment.text}`); continue;
++					}
++					targets = bashTargets(args.slice(1));
++					if (!targets.length) targets = ["."];
++				}
++				if (strict && !targets.length) { hits.set(segment, `unresolved deletion: ${segment.text}`); continue; }
+ 				for (const target of targets) {
++					// No expansion guesses. Parent steps can traverse a link before normalization;
++					// git pathspec magic and rmdir -p can delete beyond the literal target too.
++					if (strict && platform === "win32" && /^\/(?!\/)/.test(target) && gitBashPath(target, { platform, env }) === target) {
++						hits.set(segment, `unresolved shell root: ${target}`); break;
++					}
++					if (strict && (DYNAMIC.test(target) || target.startsWith(":") || target.split(/[/\\]/).includes("..") ||
++						(command === "rmdir" && args.some((arg) => arg === "--parents" || /^-[^-]*p/.test(arg))))) {
++						hits.set(segment, `unresolved target: ${target}`); break;
++					}
+ 					const absoluteLike = path.isAbsolute(powershell ? target.replaceAll("\\", path.sep) : target) || target.startsWith("~") || target.startsWith("$HOME") || target.startsWith("${HOME}") || (powershell && target.toLowerCase().startsWith("$env:"));
+ 					const bases = absoluteLike ? [{ typed: path.resolve(cwd), real: cwdReal }] : folders;
++					if (strict && !bases.length) { hits.set(segment, `unresolved target: ${target}`); break; }
+ 					for (const folder of bases) {
+ 						const placed = placedTarget(target, folder, home, powershell, platform, env);
+-						if (placed !== null && roots.every((root) => !strictWithin(root, placed.compared))) {
++						if (strict && placed === null) { hits.set(segment, `unresolved target: ${target}`); break; }
++						// Strict mode also follows the final link conservatively (including a trailing slash).
++						const compared = strict && placed ? realPath(placed.full) : placed?.compared;
++						const contains = strict ? within : strictWithin;
++						if (placed !== null && compared !== undefined && roots.every((root) => !contains(root, compared))) {
+ 							hits.set(segment, placed.full);
+ 							break;
+ 						}
+ 					}
+ 					if (hits.has(segment)) break;
+ 				}
+-			} catch {
++			} catch (error) {
++				if (strict) throw error;
+ 				hits.set(segment, path.resolve(cwd, segment.text));
+ 			}
+ 		}
+-	} catch {
++	} catch (error) {
++		if (strict) throw error;
+ 		for (const segment of segments) hits.set(segment, path.resolve(cwd || ".", segment.text));
+ 	}
+ 	return hits;
+diff --git a/packages/nana-setup/README.md b/packages/nana-setup/README.md
+index dab5f2d8..e3ce7771 100644
+--- a/packages/nana-setup/README.md
++++ b/packages/nana-setup/README.md
+@@ -33,7 +33,7 @@ A session-start producer still running at the launcher's 2,500 ms cap is stopped
+ 
+ | Piece | Where | How |
+ |---|---|---|
+-| `claude/hooks/nana-objective.mjs`, `claude/hooks/nana-adoption.mjs`, `claude/hooks/nana-shared-memory.mjs`, `claude/hooks/nana-roster-notice.mjs` | `~/.claude/hooks/` | **symlink** into `claude/hooks/` on POSIX — a `git pull` updates them |
++| `claude/hooks/nana-objective.mjs`, `claude/hooks/nana-adoption.mjs`, `claude/hooks/nana-shared-memory.mjs`, `claude/hooks/nana-roster-notice.mjs`, `claude/hooks/nana-rm-guard.mjs` | `~/.claude/hooks/` | **symlink** into `claude/hooks/` on POSIX — a `git pull` updates them |
+ | `claude/rules/nana-soul.md` (the identity) | `~/.claude/rules/` | **symlink** into `claude/rules/` |
+ | `claude/rules/nana-standards.md` (the coding standards) | `~/.claude/rules/` | **symlink** into `claude/rules/` — requirement-first, no inline tunables, one purpose per module with the six-tag header, the code map kept current, status honesty. Generic, language-agnostic; it does not repeat `claude/rules/nana-soul.md` |
+ | `claude/rules/nana-seat.md` (running builders and reviewers) | `~/.claude/rules/` | **symlink** into `claude/rules/` — the seat guide: background launches, no reading or judging partial work mid-run, verify once at the end |
+@@ -44,7 +44,7 @@ A session-start producer still running at the launcher's 2,500 ms cap is stopped
+ | `requirements`, `spec`, `py-lint`, `py-review`, `py-test` skills | matching `~/.claude/skills/<name>` | **symlinks** to the same runtime-neutral `packages/nana-pack/skills/<name>` directories pi reads on POSIX; **byte-equal managed copies** on Windows. Recognized stale nana-dev-kit copies are moved to dated backups outside the active skills root before linking or copying; unknown or edited directories are left untouched and doctor reads ✗. The `scaffold-*` and `adopt-*` skills remain pi-only because they assume pi |
+ | retired nana-dev-kit and broken Codex imports | `~/.claude/backups/` or `~/.agents/backups/` | recognized artifacts move to `<YYYY-MM-DD>-retired/` only after lstat and provenance checks; unknown content stays in place. A link at `spec`, `py-lint`, `py-review` or `py-test` is reported by its skill row, not as retired. `~/.agents/skills/synced/` is excluded. Existing repository context-warning markers are not scanned; install prints a reminder to remove them manually. Under a linked Claude home, install reports only the retired artifacts that are there and leaves them in place — an absent retired path prints no row |
+ | `~/.claude/rules/nana-personal.md` (private) | `~/.claude/rules/` | **copied from `claude/rules/nana-personal.example.md`, only when absent**, then never touched. It must be a REGULAR file: a symlink there aims your private text at some other file — plausibly one inside this repo, which is how a private rule gets committed — so install prints `✗ private rule is a symlink — replace with a regular file`, the summary refuses to say "everything was already in place", and doctor reads ✗ (lstat, not existsSync) |
+-| SessionStart hooks (retired prompt, session-end and verifier cleanup) | `~/.claude/settings.json` | missing active entries are added without reordering foreign entries; exact managed legacy SessionStart bash entries are migrated in place. Retired script invocations outside those exact entries are preserved and doctor reports them as problems. Install removes only the exact managed tilde form and released quoted absolute-path form for the retired context-size hook; variants are preserved. The Claude Code knowledge hook is retired (#342); use `nana-knowledge query`. Install removes only complete installer-shaped knowledge entries in shell or exec form, including quoted paths with spaces, and drops a matcher group only when that removal empties it. Doctor reports remaining knowledge wiring as a retired-hook failure until install removes it. Customized commands—including environment prefixes, interpreters, or arguments—are preserved as complete entries. The verifier hook is retired. Install removes complete installer-shaped shell and exec verifier entries and owned hook links; doctor names remaining wiring with `nana-setup install` as the fix. Foreign siblings and customized entries stay unchanged. The pi gate's shared predicate remains active. On native Windows (Claude Code ≥ 2.1.139), setup wires every hook entry in exec form instead — `"command": "node"` plus an `args` array Claude Code spawns directly with no shell — naming the checkout's own active scripts under `packages/nana-setup/claude/hooks/` with no path quoted, escaped or refused; an installer-shaped entry whose script no longer resolves inside the checkout, in either form, is replaced in place the next time install runs — a hand-written entry naming a different, customized target is left untouched. Windows also repairs the POSIX installer's active shell-form hook entries to exec form in place.
++| SessionStart and Bash PreToolUse hooks (retired prompt, session-end and verifier cleanup) | `~/.claude/settings.json` | missing active entries are added without reordering foreign entries; exact managed legacy SessionStart bash entries are migrated in place. Retired script invocations outside those exact entries are preserved and doctor reports them as problems. Install removes only the exact managed tilde form and released quoted absolute-path form for the retired context-size hook; variants are preserved. The Claude Code knowledge hook is retired (#342); use `nana-knowledge query`. Install removes only complete installer-shaped knowledge entries in shell or exec form, including quoted paths with spaces, and drops a matcher group only when that removal empties it. Doctor reports remaining knowledge wiring as a retired-hook failure until install removes it. Customized commands—including environment prefixes, interpreters, or arguments—are preserved as complete entries. The verifier hook is retired. Install removes complete installer-shaped shell and exec verifier entries and owned hook links; doctor names remaining wiring with `nana-setup install` as the fix. Foreign siblings and customized entries stay unchanged. The pi gate's shared predicate remains active. On native Windows (Claude Code ≥ 2.1.139), setup wires every hook entry in exec form instead — `"command": "node"` plus an `args` array Claude Code spawns directly with no shell — naming the checkout's own active scripts under `packages/nana-setup/claude/hooks/` with no path quoted, escaped or refused; an installer-shaped entry whose script no longer resolves inside the checkout, in either form, is replaced in place the next time install runs — a hand-written entry naming a different, customized target is left untouched. Windows also repairs the POSIX installer's active shell-form hook entries to exec form in place.
+ | shared auto-memory | `~/.claude/nana-memory/shared/MEMORY.md` | created when absent |
+ | per-project `shared` symlink | `~/.claude/projects/<key>/memory/shared` | **no installer step** — the SessionStart hook creates it, per project, per session |
+ | `nana-pack.json` | the pi agent dir (`PI_CODING_AGENT_DIR`, else `~/.pi/agent/`) | seeded **only when absent** |
+@@ -60,6 +60,8 @@ A session-start producer still running at the launcher's 2,500 ms cap is stopped
+ 
+ The pack no longer supplies per-edit checks, compaction-summary production or desktop notifications. Adoption journaling and pi's gate remain. Legacy `postEdit` and `handoff` configuration is accepted and ignored.
+ 
++**Agent deletion guard (Claude Code ≥ 2.1.317):** Bash PreToolUse `claude/hooks/nana-rm-guard.mjs` acts only on input carrying `agent_id`, from either a subagent or workflow agent. The main session gets no decision. It reuses `packages/nana-pack/lib/gate-rm-outside.ts` in strict mode: no temp exemptions; outside-folder and unresolved `rm`, `rmdir`, `unlink`, `find … -delete` and `git clean` targets deny. Literal relative, dot-relative and absolute inside-folder targets get no decision. Variables, globs, substitutions, nested shell deletes, unknown xargs input, parent steps and ambiguous Git options deny conservatively. The agent must leave the target and report its path and why deletion is needed to the seat; the seat approves by running the delete itself. On malformed input or internal failure the hook exits 0, emits no decision and writes one stderr line. This is a best-effort literal-command guard, not a sandbox: aliases, shell startup code, later script calls and filesystem races are outside its scope. Older Claude Code without `agent_id` cannot distinguish builders and gets no decision.
++
+ **Verifier-pipe guard (pi only):** the pi gate prompts when a masked pipeline's status reaches a commit without earlier active `pipefail`. Earlier live Bash text also prompts when it contains `errexit` anywhere, in any case and even inside a longer word, or contains a `set` word at any position followed within the same simple command—before the next `;`, `&`, `|`, newline or closing bracket—by an option word made of `-` and letters including `e`. A later `set +e` or `set +o errexit` never turns that text flag off, and `+o errexit` itself counts as enabling. Without earlier Bash errexit text, a `;` or a newline that discards the status does not prompt; `git.exe` and path spellings count as git. This is a best-effort text check: a pipeline or commit not present in the literal command text and reached through a later call is not matched; the sandbox is the boundary. Claude Code has no nana verifier hook.
+ 
+ The memory factory was cut on 2026-11-09. Install removes its managed session-end entry
+@@ -398,6 +400,7 @@ loudly and counted, never silent.
+ 
+ | File | Covers |
+ |---|---|
++| `tests/rm-guard.test.mjs` | recorded-shape agent outside deletion, seat and inside silence, malformed-input fail-open and unresolved-target safety |
+ | `tests/copy-record.test.mjs` | Windows rule, skill and pi rulings refreshes without backup noise; edited and unrecorded copies; and dry runs |
+ | `tests/install.test.mjs` | a fresh machine, the second run changing nothing, printing no retired skill-link row and adding no skipped rows, backup on collision, what is never overwritten, `doctor` exit codes, `--dry-run` writing nothing, a home with a space (the generated hook commands are executed), the gated objective seed, and the private rule as a **symlink** — install ✗ with the fix **and exit 1** (dry run too), a summary that does not claim everything is in place, nothing written through the link, doctor ✗ and exit 1, both green again once it is a regular file |
+ | `tests/settings-merge.test.mjs` | foreign hooks preserved, no duplicates, matcher groups untouched, the tokenizer and parsed matching, in-place migration of exact retired hook entries, and doctor detection of retired commands, shape validation making the install a no-op, the lock (none left after a normal run, a held lock stopping install before its first write with the full home unchanged, path + pid + age + the platform's removal commands reported, a day-old dead-pid lock still aborting, `--dry-run` unaffected, released on throw, a replacement lock never unlinked), and the post-temp-write re-compare — injected through the real write path, asserting abort + temp removed + the other writer's bytes intact |
+@@ -414,7 +417,7 @@ loudly and counted, never silent.
+ | `tests/doctor-runtime.test.mjs` | pi executable diagnostics and first executable pi-review PATH resolution |
+ | `tests/doctor-quiet.test.mjs` | doctor and `project --check` mute the SQLite ExperimentalWarning and MODULE_TYPELESS_PACKAGE_JSON warning while preserving unrelated Node warnings |
+ | `tests/doctor-fix-line.test.mjs` | doctor's final line gives install only the ✗ rows its dry run repairs, lists the rest by hand, reports a refusal, preserves ! counts, and writes nothing |
+-| `tests/win32-degrade.test.mjs` | install and doctor printing no hook-file row; all twelve PATH shim files, install idempotence and collision backup; doctor requiring both shim renderings; the four win32 settings entries wired in exec form; and rule-copy collision backups (symlink victim safety is in `tests/skills-and-standards.test.mjs`) |
++| `tests/win32-degrade.test.mjs` | install and doctor printing no hook-file row; all twelve PATH shim files, install idempotence and collision backup; doctor requiring both shim renderings; the active win32 settings entries wired in exec form; and rule-copy collision backups (symlink victim safety is in `tests/skills-and-standards.test.mjs`) |
+ | `tests/win32-hook-repair.test.mjs` | Windows repair of carried POSIX shell-form hooks and the first unquoted knowledge form; retired verifier cleanup; second-install and doctor health; owner look-alikes preserved byte-identically; doctor naming dead entries install leaves, and tolerating refused settings shapes |
+ | `tests/win-shims.test.mjs` | bare-name sh, cmd.exe and Windows PowerShell argument and exit-status handoff; PATH node selection; self-rewrite safety; and Windows PATH-resolution diagnosis |
+ | `tests/stale-copies.test.mjs` | Claude Code and pi stale-copy notices on POSIX and win32; exact doctor-label parity across hook links, hook settings, rules and skills; blocked skill paths or their linked parent to move; repair clearing the line; a byte-unchanged home; silence when current; and the checker failure marker |
+diff --git a/packages/nana-setup/claude/hooks/nana-rm-guard.mjs b/packages/nana-setup/claude/hooks/nana-rm-guard.mjs
+new file mode 100644
+index 00000000..6722bf96
+--- /dev/null
++++ b/packages/nana-setup/claude/hooks/nana-rm-guard.mjs
+@@ -0,0 +1,50 @@
++/**
++ * @module packages/nana-setup/claude/hooks/nana-rm-guard.mjs
++ * @purpose Deny outside-folder or unresolved Bash deletions only for Claude Code agents launched by the seat.
++ * @inputs PreToolUse stdin with agent_id, tool_name, tool_input.command and cwd; OS home and shell path environment.
++ * @outputs A PreToolUse deny decision or nothing; one stderr line on failure.
++ * @effects disk (reads stdin and canonicalizes target paths)
++ * @errors Every failure exits 0 with no decision and one stderr line.
++ */
++let reported = false;
++function failure() {
++ if (reported) return;
++ reported = true;
++ // Fixed text: never echo malformed payloads or filesystem errors into the transcript.
++ try { process.stderr.write("nana-rm-guard: unavailable; no decision\n"); } catch {}
++}
++process.stdout.on("error", failure);
++process.stderr.on("error", () => {});
++try {
++ const { readFileSync } = await import("node:fs");
++ const payload = JSON.parse(readFileSync(0, "utf8"));
++ if (!payload || typeof payload !== "object" || Array.isArray(payload)) throw new Error("invalid payload");
++ if (Object.hasOwn(payload, "agent_id") && payload.tool_name === "Bash") {
++  if (typeof payload.cwd !== "string" || !payload.cwd || typeof payload.tool_input?.command !== "string") throw new Error("invalid input");
++  // Node's built-in TS loader otherwise adds a multi-line package-type warning.
++  const warningListeners = process.listeners("warning");
++  process.removeAllListeners("warning");
++  process.on("warning", warning => {
++   if (warning?.code !== "MODULE_TYPELESS_PACKAGE_JSON") for (const listener of warningListeners) listener(warning);
++  });
++  const [{ rmOutsideTargets }, { splitCommand, detectionSegments }, { homedir }, { isAbsolute }] = await Promise.all([
++   import("../../../nana-pack/lib/gate-rm-outside.ts"),
++   import("../../../nana-pack/lib/gate-shell.ts"),
++   import("node:os"), import("node:path"),
++  ]);
++  if (!isAbsolute(payload.cwd)) throw new Error("invalid cwd");
++  const command = payload.tool_input.command;
++  const { segments, segmentable } = splitCommand(command);
++  const candidates = segmentable ? segments : [...segments, ...detectionSegments(command)];
++  const hits = rmOutsideTargets(candidates, payload.cwd, "bash", {
++   home: homedir(), tempRoots: [], segmentable, platform: process.platform, env: process.env, strict: true,
++  });
++  if (hits.size) {
++   const target = hits.values().next().value;
++   process.stdout.write(`${JSON.stringify({ hookSpecificOutput: {
++    hookEventName: "PreToolUse", permissionDecision: "deny",
++    permissionDecisionReason: `Deletion outside the working folder or unresolved target: ${target}. Do not delete it; leave it in place. Report the path and why deletion is needed to the seat. The seat decides and can run the delete itself.`,
++   } })}\n`);
++  }
++ }
++} catch { failure(); }
+diff --git a/packages/nana-setup/lib/install-check-config.mjs b/packages/nana-setup/lib/install-check-config.mjs
+index 738202db..baf3681e 100644
+--- a/packages/nana-setup/lib/install-check-config.mjs
++++ b/packages/nana-setup/lib/install-check-config.mjs
+@@ -12,6 +12,8 @@ export const HOOKS = [
+   { label: "hook adoption", shortLabel: "adoption", event: "SessionStart", matcher: "startup", script: "nana-adoption.mjs", timeout: 5, form: { darwin: "shell", linux: "shell", win32: "exec" } },
+   { label: "hook shared memory", shortLabel: "shared memory", event: "SessionStart", matcher: "startup", script: "nana-shared-memory.mjs", timeout: 5, form: { darwin: "shell", linux: "shell", win32: "exec" } },
+   { label: "hook roster notice", shortLabel: "roster notice", event: "SessionStart", matcher: "startup", script: "nana-roster-notice.mjs", timeout: 5, form: { darwin: "shell", linux: "shell", win32: "exec" } },
++  // Contract: R-4263, agent-only Bash PreToolUse guard (2026-11-12).
++  { label: "hook rm guard", shortLabel: "rm guard", event: "PreToolUse", matcher: "Bash", script: "nana-rm-guard.mjs", timeout: 5, form: { darwin: "shell", linux: "shell", win32: "exec" } },
+ ];
+ // contract: R-1209 — independent of nana-pack's roster-notice-config.mjs (the install check's
+ // own sealed contract), so a notice-config change cannot silently loosen what the check accepts.
+diff --git a/packages/nana-setup/lib/install-check.mjs b/packages/nana-setup/lib/install-check.mjs
+index 99ed75cd..066bd112 100644
+--- a/packages/nana-setup/lib/install-check.mjs
++++ b/packages/nana-setup/lib/install-check.mjs
+@@ -62,7 +62,7 @@ export function mapHookEntries(groups, platformName) {
+     if (!e || typeof e !== "object" || Array.isArray(e) || e.type !== "command" || typeof e.command !== "string" || e.timeout !== expected.timeout ||
+         (e.args !== undefined && (!Array.isArray(e.args) || e.args.some((arg) => typeof arg !== "string"))) ||
+         Object.keys(e).some((k) => !ALLOWED_HOOK_KEYS.includes(k))) failures.push({ item: expected.label, code: "bad-shape" });
+-    if (!matches(hit.matcher, "startup")) failures.push({ item: expected.label, code: "bad-matcher" });
++    if (!matches(hit.matcher, expected.matcher)) failures.push({ item: expected.label, code: "bad-matcher" });
+     found.push({ expected, ...hit });
+   }
+   if (malformedGroup || all.length !== HOOKS.length || used.size !== HOOKS.length)
+@@ -439,7 +439,10 @@ export async function runInstallCheck({ root, home, platformName, env, spawn, ex
+     if (structural) { report(label, structural.code, false, hookFailureReason(entry, expected, structural.code, platformName)); return; }
+     const invocation = hookInvocation(entry, platformName, bash);
+     const hookEnv = { ...childEnv, CLAUDE_PROJECT_DIR: project };
+-    const result = await invoke(invocation.command, invocation.args, { cwd: project, timeout: expected.timeout * 1000, input: JSON.stringify(sample), env: hookEnv });
++    const hookSample = expected.shortLabel === "rm guard"
++      ? { hook_event_name: "PreToolUse", agent_id: "install-check-agent", cwd: project, tool_name: "Bash", tool_input: { command: `rm -rf '${path.join(home, "outside-scratch")}'` } }
++      : sample;
++    const result = await invoke(invocation.command, invocation.args, { cwd: project, timeout: expected.timeout * 1000, input: JSON.stringify(hookSample), env: hookEnv });
+     const stdout = result.stdout ?? "";
+     let passed = !structural && okay(result) && stdout.length <= SAMPLE_INPUTS.maxOutput;
+     if (expected.shortLabel === "objective") passed &&= stdout.startsWith("[nana:objective]") && stdout.includes(token) && !stdout.includes("OBJECTIVE UNAVAILABLE");
+@@ -452,6 +455,18 @@ export async function runInstallCheck({ root, home, platformName, env, spawn, ex
+       passed &&= stdout.includes("[nana:shared-memory]") && stdout.includes(`- [${token}]`) && target === memoryTarget && loads.length === 1 && loads[0].v === 1 && loads[0].printedChars === stdout.length;
+     }
+     if (expected.shortLabel === "roster notice") passed &&= rosterNoticeOutputOk(stdout);
++    if (expected.shortLabel === "rm guard") {
++      let decision;
++      try { decision = JSON.parse(stdout).hookSpecificOutput; } catch {}
++      passed &&= decision?.hookEventName === "PreToolUse" && decision?.permissionDecision === "deny" && /seat/i.test(decision?.permissionDecisionReason ?? "");
++      for (const input of [
++        { ...hookSample, agent_id: undefined },
++        { ...hookSample, tool_input: { command: "rm -rf ./inside-scratch" } },
++      ]) {
++        const allowed = await invoke(invocation.command, invocation.args, { cwd: project, timeout: expected.timeout * 1000, input: JSON.stringify(input), env: hookEnv });
++        passed &&= okay(allowed) && allowed.stdout === "";
++      }
++    }
+     const code = result.error?.code === "ETIMEDOUT" ? "timeout" : passed ? null : structural?.code ?? (!stdout ? "no-output" : "unexpected");
+     let detail = "";
+     if (!passed) detail = !okay(result) ? reason(result) : structural ? hookFailureReason(entry, expected, structural.code, platformName) : "required hook output or fixture condition was not observed";
+diff --git a/packages/nana-setup/lib/settings.mjs b/packages/nana-setup/lib/settings.mjs
+index ad9a8b89..5018bb8f 100644
+--- a/packages/nana-setup/lib/settings.mjs
++++ b/packages/nana-setup/lib/settings.mjs
+@@ -167,7 +167,7 @@ export function entryInvokes(hook, spec, platform) {
+ export const CLAUDE_CODE_EXEC_FLOOR = "2.1.139";
+ 
+ /**
+- * The five active hook entries the nana experience needs, in the order they are added.
++ * The active hook entries the nana experience needs, in the order they are added.
+  *
+  * When `platform` is absent or not "win32", the output is byte-identical to `main`: every hook
+  * runs in shell form from `hooksDir` (the live symlinks under `~/.claude/hooks`), paths are
+@@ -177,7 +177,7 @@ export const CLAUDE_CODE_EXEC_FLOOR = "2.1.139";
+  * On win32 every entry is written in EXEC form instead — `command: "node"` plus an `args` array,
+  * which Claude Code spawns directly with no shell (hooks#exec-form-and-shell-form). There is
+  * never a usable symlink into `~/.claude/hooks` on this platform (stepHooks skips it), so every
+- * win32 script path names the CHECKOUT's own copy directly: the five hooks under
++ * win32 script path names the CHECKOUT's own copy directly: the hooks under
+  * `<repoRoot>/packages/nana-setup/claude/hooks/`. No path is quoted or escaped — exec form passes each
+  * `args` element exactly as written. The retired knowledge entry is matched separately, never written.
+  * The retired verifier is matched separately and never installed.
+@@ -198,11 +198,13 @@ export function desiredHooks({ hooksDir, repoRoot, platform }) {
+ 	const adoption = nodeHook("nana-adoption.mjs", "nana: unadopted repositories");
+ 	const shared = nodeHook("nana-shared-memory.mjs", "nana: shared memory index");
+ 	const rosterNotice = nodeHook("nana-roster-notice.mjs", "nana: roster notice");
++	const rmGuard = nodeHook("nana-rm-guard.mjs", "nana: agent deletion guard");
+ 	return [
+ 		{ event: "SessionStart", label: "SessionStart objective", marker: "nana-objective.mjs", spec: objective.spec, entry: objective.entry },
+ 		{ event: "SessionStart", label: "SessionStart adoption", marker: "nana-adoption.mjs", spec: adoption.spec, entry: adoption.entry },
+ 		{ event: "SessionStart", label: "SessionStart shared-memory", marker: "nana-shared-memory.mjs", spec: shared.spec, entry: shared.entry },
+ 		{ event: "SessionStart", label: "SessionStart roster notice", marker: "nana-roster-notice.mjs", spec: rosterNotice.spec, entry: rosterNotice.entry },
++		{ event: "PreToolUse", matcher: "Bash", label: "PreToolUse rm guard", marker: "nana-rm-guard.mjs", spec: rmGuard.spec, entry: rmGuard.entry },
+ 	];
+ }
+ 
+diff --git a/packages/nana-setup/lib/steps.mjs b/packages/nana-setup/lib/steps.mjs
+index 103a2396..8a6ecacb 100644
+--- a/packages/nana-setup/lib/steps.mjs
++++ b/packages/nana-setup/lib/steps.mjs
+@@ -54,7 +54,7 @@ import { openCopyRecord } from "./copy-record.mjs";
+ 
+ export class SetupError extends Error {}
+ 
+-export const HOOKS = ["nana-objective.mjs", "nana-adoption.mjs", "nana-shared-memory.mjs", "nana-roster-notice.mjs"];
++export const HOOKS = ["nana-objective.mjs", "nana-adoption.mjs", "nana-shared-memory.mjs", "nana-roster-notice.mjs", "nana-rm-guard.mjs"];
+ const RETIRED_HOOKS = ["context-size-check.sh", "nana-objective.sh", "nana-adoption.sh", "nana-shared-memory.sh", "verifier-pipe.mjs", ...RETIRED_HOOK_FILES];
+ /** The rules installed into ~/.claude/rules, each a symlink into claude/rules/ here —
+  *  except nana-writing.md and RULINGS_FILE, sourced from the pack (see ruleSource below;
+diff --git a/packages/nana-setup/tests/install-check.test.mjs b/packages/nana-setup/tests/install-check.test.mjs
+index 24ed3251..372fc408 100644
+--- a/packages/nana-setup/tests/install-check.test.mjs
++++ b/packages/nana-setup/tests/install-check.test.mjs
+@@ -263,6 +263,11 @@ function recordingRun({ platformName = "linux", env = {}, failInstall = false, s
+       const notice = "nana active · roster (default): builder gpt-6-luna high, reviewer gpt-5.6-sol, land gpt-6-astra";
+       return { status: 0, stdout: `${JSON.stringify({ systemMessage: notice, hookSpecificOutput: { hookEventName: "SessionStart", additionalContext: notice } })}\n` };
+     }
++    if (joined.includes("nana-rm-guard.mjs")) {
++      const input = JSON.parse(options.input);
++      return { status: 0, stdout: input.agent_id && input.tool_input.command.includes("outside-scratch")
++        ? JSON.stringify({ hookSpecificOutput: { hookEventName: "PreToolUse", permissionDecision: "deny", permissionDecisionReason: "Report the path to the seat." } }) : "" };
++    }
+     if (joined.includes("nana-setup.mjs") && args.includes("doctor")) return { status: 0, stdout: "" };
+     return { status: 0, stdout: "" };
+   };
+@@ -597,7 +602,7 @@ check("dispatch: a hook that runs past its timeout is a FAIL whose reason prints
+     assert.ok(result.lines.includes("FAIL hook objective — timeout: timed out after 5432 ms"));
+     for (const hook of HOOKS) {
+       const calls = seen.filter((call) => call.script === hook.script);
+-      assert.equal(calls.length, 1, hook.label);
++      assert.equal(calls.length, hook.shortLabel === "rm guard" ? 3 : 1, hook.label);
+       assert.ok(calls.every((call) => call.timeout === hook.timeout * 1000), hook.label);
+     }
+   } finally { fs.rmSync(fixture.home, { recursive: true, force: true }); }
+diff --git a/packages/nana-setup/tests/rm-guard.test.mjs b/packages/nana-setup/tests/rm-guard.test.mjs
+new file mode 100644
+index 00000000..969e4abf
+--- /dev/null
++++ b/packages/nana-setup/tests/rm-guard.test.mjs
+@@ -0,0 +1,81 @@
++/**
++ * @module packages/nana-setup/tests/rm-guard.test.mjs
++ * @purpose Pin recorded agent deletion input, seat identity and unresolved-target safety through the real hook.
++ * @inputs Recorded-shape PreToolUse stdin and OS-temporary lane folders.
++ * @outputs PASS lines or assertion failures.
++ * @effects disk (temporary fixtures), process (bounded hook children)
++ * @errors Assertion failures fail the test.
++ */
++import assert from "node:assert/strict";
++import { mkdirSync, writeFileSync } from "node:fs";
++import { join } from "node:path";
++import { tmpdir } from "node:os";
++import { fileURLToPath } from "node:url";
++import { spawnSync } from "node:child_process";
++import { tmpDir } from "./tmp-dir.mjs";
++import { test } from "./waking-fixture.mjs";
++
++const hook = fileURLToPath(new URL("../claude/hooks/nana-rm-guard.mjs", import.meta.url));
++const root = tmpDir(join(tmpdir(), "nana-rm-guard-"));
++const cwd = join(root, "lane");
++mkdirSync(cwd);
++writeFileSync(join(root, "outside"), "pre-existing\n");
++const payload = command => ({ session_id: "recorded-workflow", transcript_path: join(root, "transcript.jsonl"),
++ cwd, permission_mode: "bypassPermissions", hook_event_name: "PreToolUse", agent_id: "builder-1",
++ tool_name: "Bash", tool_input: { command }, tool_use_id: "toolu_recorded" });
++const invoke = input => spawnSync(process.execPath, [hook], { cwd, input, encoding: "utf8", timeout: 5000 });
++function run(value) {
++ const result = invoke(JSON.stringify(value));
++ assert.equal(result.status, 0, result.stderr);
++ assert.equal(result.stderr, "");
++ return result.stdout;
++}
++function denied(command) {
++ const output = JSON.parse(run(payload(command))).hookSpecificOutput;
++ assert.equal(output.hookEventName, "PreToolUse");
++ assert.equal(output.permissionDecision, "deny");
++ assert.match(output.permissionDecisionReason, /do not delete/i);
++ assert.match(output.permissionDecisionReason, /report.*path.*why.*seat/i);
++ assert.match(output.permissionDecisionReason, /seat.*decides/i);
++ return output.permissionDecisionReason;
++}
++
++// req: R-4260 R-4262
++await test("recorded agent outside deletion denies while seat and inside deletions stay silent", { timeout: 45000 }, () => {
++ assert.match(denied("rm -rf /tmp/x"), /x/);
++ for (const ending of ["\r\n", " \r\n", "\t\r\n", ""]) {
++  const result = invoke(JSON.stringify(payload("rm -rf /tmp/x")) + ending);
++  assert.equal(result.status, 0, result.stderr);
++  assert.equal(JSON.parse(result.stdout).hookSpecificOutput.permissionDecision, "deny");
++ }
++ const seat = payload("rm -rf /tmp/x");
++ delete seat.agent_id;
++ assert.equal(run(seat), "");
++ for (const command of ["rm -rf build", "rm -rf ./build", `rm -rf '${join(cwd, "build")}'`]) {
++  assert.equal(run(payload(command)), "", command);
++ }
++ for (const command of ["git status", "git log clean", "echo rm", "printf 'rm -rf /tmp/x'", "ls ./build"]) {
++  assert.equal(run(payload(command)), "", command);
++ }
++ assert.equal(run({ ...payload("rm -rf /tmp/x"), tool_name: "Read" }), "");
++ for (const input of ["{", "null", JSON.stringify({ ...payload("rm x"), cwd: 7 }), JSON.stringify({ ...payload("rm x"), cwd: "relative" })]) {
++  const result = invoke(input);
++  assert.equal(result.status, 0, result.stderr);
++  assert.equal(result.stdout, "");
++  assert.equal(result.stderr.trim().split(/\r?\n/).length, 1);
++  assert.match(result.stderr, /^nana-rm-guard:/);
++ }
++});
++
++// req: R-4261
++await test("unresolved deletion targets deny for seat review", { timeout: 45000 }, () => {
++ for (const command of ['rm -rf "$TARGET"', 'rm -rf build/*', 'rm -rf "$(printf /tmp/x)"',
++  'find /tmp/x -delete', 'find -H /tmp/x -delete', 'find -files0-from list -delete',
++  'find ./build -follow -delete', 'printf /tmp/x | xargs rm', 'bash -c "rm -rf /tmp/x"',
++  `rmdir '${join(root, "outside")}'`, `unlink '${join(root, "outside")}'`,
++  `git -C '${root}' clean -fd`, 'cd "$TARGET"; rm x', 'xargs -a list rm',
++  'bash -o pipefail -c "rm /tmp/x"', 'cd build/..; rm x']) denied(command);
++ for (const command of ["rmdir build", "unlink ./build", "find build -delete", "git clean -fd -- build"]) {
++  assert.equal(run(payload(command)), "", command);
++ }
++});
+diff --git a/packages/nana-setup/tests/settings-merge.test.mjs b/packages/nana-setup/tests/settings-merge.test.mjs
+index 0e5ef59c..1ef64d3d 100644
+--- a/packages/nana-setup/tests/settings-merge.test.mjs
++++ b/packages/nana-setup/tests/settings-merge.test.mjs
+@@ -36,7 +36,7 @@ const wanted = desiredHooks({ hooksDir: "/h", repoRoot: "/r" });
+ // Historical descriptors exercise public helpers, not install's active wanted set.
+ const historicalHooks = options => [...desiredHooks(options), retiredKnowledgeHook(options)];
+ const spec = (label) => (wanted.find((w) => w.label === label) ?? retiredKnowledgeHook()).spec;
+-check("four active hook entries are wanted", wanted.length === 4);
++check("five active hook entries are wanted", wanted.length === 5);
+ 
+ /* --- paths are quoted, so a space in the home or clone still runs --------------------- */
+ {
+@@ -89,7 +89,7 @@ check("four active hook entries are wanted", wanted.length === 4);
+ {
+ 	const s = {};
+ 	const r = mergeHooks(s, wanted);
+-	check("empty settings: all four active entries added", r.added.length === 4);
++	check("empty settings: all five active entries added", r.added.length === 5);
+ 	check("empty settings: one group per event", s.hooks.SessionStart.length === 1 && s.hooks.UserPromptSubmit === undefined);
+ 	// req: R-316
+ 	check("empty settings: merging again adds nothing", mergeHooks(s, wanted).added.length === 0);
+@@ -110,7 +110,7 @@ check("four active hook entries are wanted", wanted.length === 4);
+ 	};
+ 	const before = JSON.stringify(s.hooks.Stop);
+ 	const r = mergeHooks(s, wanted);
+-	check("the other four are added", r.added.length === 4);
++	check("the other five are added", r.added.length === 5);
+ 	// req: R-316
+ 	check("foreign SessionStart hook still first", s.hooks.SessionStart[0].hooks[0].command.endsWith("session-start.sh"));
+ 	// req: R-316
+@@ -163,6 +163,7 @@ check("four active hook entries are wanted", wanted.length === 4);
+ 		{ event: "SessionStart", label: "SessionStart adoption", marker: "nana-adoption.mjs", spec: { interpreters: ["node"], script: "nana-adoption.mjs" }, entry: { type: "command", command: "node '/h/nana-adoption.mjs'", timeout: 5, statusMessage: "nana: unadopted repositories" } },
+ 		{ event: "SessionStart", label: "SessionStart shared-memory", marker: "nana-shared-memory.mjs", spec: { interpreters: ["node"], script: "nana-shared-memory.mjs" }, entry: { type: "command", command: "node '/h/nana-shared-memory.mjs'", timeout: 5, statusMessage: "nana: shared memory index" } },
+ 		{ event: "SessionStart", label: "SessionStart roster notice", marker: "nana-roster-notice.mjs", spec: { interpreters: ["node"], script: "nana-roster-notice.mjs" }, entry: { type: "command", command: "node '/h/nana-roster-notice.mjs'", timeout: 5, statusMessage: "nana: roster notice" } },
++		{ event: "PreToolUse", matcher: "Bash", label: "PreToolUse rm guard", marker: "nana-rm-guard.mjs", spec: { interpreters: ["node"], script: "nana-rm-guard.mjs" }, entry: { type: "command", command: "node '/h/nana-rm-guard.mjs'", timeout: 5, statusMessage: "nana: agent deletion guard" } },
+ 	];
+ 	// req: R-1061
+ 	// req: R-1208
+diff --git a/packages/nana-setup/tests/win32-degrade.test.mjs b/packages/nana-setup/tests/win32-degrade.test.mjs
+index 645dfc86..32d6ade8 100644
+--- a/packages/nana-setup/tests/win32-degrade.test.mjs
++++ b/packages/nana-setup/tests/win32-degrade.test.mjs
+@@ -118,7 +118,7 @@ const hookScriptNames = win32Wanted.filter((w) => fs.existsSync(path.join(pkg, "
+ const printedLabels = (output) => output.split("\n").flatMap((row) => row.match(/^\s*\S\s(.+?)\s{2,}/)?.[1] ?? []);
+ const printsNoHookFileRows = (output) => {
+ 	const labels = printedLabels(output);
+-	return hookScriptNames.length === 4 && hookScriptNames.every((script) => labels.every((label) => !label.includes(script))) && win32Wanted.every((w) => labels.includes(`settings ${w.label}`));
++	return hookScriptNames.length === 5 && hookScriptNames.every((script) => labels.every((label) => !label.includes(script))) && win32Wanted.every((w) => labels.includes(`settings ${w.label}`));
+ };
+ // req: R-1860
+ check("win32 install prints no row labelled with a Claude Code hook script", printsNoHookFileRows(r.stdout), r.stdout);
+diff --git a/packages/nana-setup/tests/win32-hook-repair.test.mjs b/packages/nana-setup/tests/win32-hook-repair.test.mjs
+index f0207f81..30f5d1be 100644
+--- a/packages/nana-setup/tests/win32-hook-repair.test.mjs
++++ b/packages/nana-setup/tests/win32-hook-repair.test.mjs
+@@ -105,7 +105,7 @@ seed(f7Home, { hooks: { PreToolUse: clone(f7Groups) } });
+ const f7Install = run(['install', '--home', f7Home]);
+ const f7After = JSON.parse(fs.readFileSync(settingsPath(f7Home), 'utf8'));
+ // req: R-1888 R-1889
+-check('win32 install: owner verifier look-alikes and their extra keys stay byte-identical', f7Install.status === 0 && byteEqual(f7After.hooks.PreToolUse, f7Groups), f7Install.stdout);
++check('win32 install: owner verifier look-alikes and their extra keys stay byte-identical', f7Install.status === 0 && byteEqual(f7After.hooks.PreToolUse.map(group => ({ ...group, hooks: group.hooks.filter(hook => !hook.args?.[0]?.endsWith('/nana-rm-guard.mjs')) })), f7Groups), f7Install.stdout);
+ 
+ const f1Doctor = run(["doctor", "--home", f1Home]);
+ const f1BeforeSecond = fs.readFileSync(settingsPath(f1Home));
+@@ -149,7 +149,7 @@ seed(f4Home, { hooks: {
+ } });
+ const f4Install = run(["install", "--home", f4Home]);
+ const f4After = JSON.parse(fs.readFileSync(settingsPath(f4Home), "utf8"));
+-const f4Preserved = f4Install.status === 0 && byteEqual(f4After.hooks.SessionStart[0].hooks.slice(0, f4ObjectiveLookalikes.length), f4ObjectiveLookalikes) && byteEqual(f4After.hooks.PreToolUse.find((group) => group.matcher === "Bash")?.hooks, [f4Verifier]) && byteEqual(f4After.hooks.UserPromptSubmit[0].hooks, [f4Knowledge]);
++const f4Preserved = f4Install.status === 0 && byteEqual(f4After.hooks.SessionStart[0].hooks.slice(0, f4ObjectiveLookalikes.length), f4ObjectiveLookalikes) && byteEqual(f4After.hooks.PreToolUse.find((group) => group.matcher === "Bash")?.hooks.slice(0, 1), [f4Verifier]) && byteEqual(f4After.hooks.UserPromptSubmit[0].hooks, [f4Knowledge]);
+ // req: R-653
+ check("win32 install: shell-form look-alikes (timeout, message, quoting, folder) stay byte-identical", f4Preserved, `${f4Install.stdout}\n${JSON.stringify(f4After.hooks)}`);
+ 
+@@ -174,7 +174,7 @@ const vDoctor = run(["doctor", "--home", vHome]);
+ const slashPath = (value) => value.replaceAll("\\", "/");
+ const installCommand = (wanted) => [wanted.entry.command, ...wanted.entry.args].map(slashPath).join(" ");
+ const safeRoute = "remove that entry by hand, then run nana-setup install";
+-const vRowsRepairByHand = winWanted.every((wanted, index) => {
++const vRowsRepairByHand = winWanted.filter(wanted => wanted.event === "SessionStart").every((wanted, index) => {
+ 	const line = settingsLine(vDoctor.stdout, wanted.label);
+ 	const editRoute = `to edit instead, run ${installCommand(wanted)}`;
+ 	return line?.trimStart().startsWith("✗ ") && line.includes(slashPath(adviceDeadPaths[index])) && !line.slice(line.indexOf("install leaves")).includes("\\") && line.includes(safeRoute) && line.includes(editRoute) && line.indexOf(safeRoute) < line.indexOf(editRoute);

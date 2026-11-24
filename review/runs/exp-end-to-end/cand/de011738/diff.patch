@@ -1,0 +1,100 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 52596260..a749c395 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -359,7 +359,7 @@ Read by: A-089 · person: the seat inspects private per-launch context measureme
+ | R-3211 | WHEN either Claude Code launcher builds flag settings, it shall preserve settings-only Bedrock and Vertex credentials, endpoints and auth helpers through the shared allowlists without logging their values; claude-review adds sealed reviewer env, names itself in its carry line, and removes its external file on normal exit, ledger failure and SIGTERM. | implemented | `packages/nana-pack/tests/context-anatomy.test.mjs::R-3211: reviewer carries only allowed settings and cleans normal failure and signal exits`, `packages/nana-pack/tests/context-anatomy.test.mjs::R-3211: cloud carry preserves settings-only logins without exposing values` |
+ | R-3212 | WHEN feature known bugs exceed the digest budget, Claude Code builders and both reviewers shall deliver the unchanged header even when it alone exceeds the budget, then only whole lines matching brief terms (including each path's full basename and stem up to its first dot, subject to the existing minimum term length) in file order within the post-header budget, with an accurate omitted-lines duty to read the whole file and a configured sentence locating every feature's known bugs. | implemented | `packages/nana-pack/tests/context-anatomy.test.mjs::R-3212: over-cap digests and Claude builders keep only header and brief matches` |
+ | R-3213 | WHEN feature known bugs fit the digest budget, Claude Code builders shall deliver them unchanged. | implemented | `packages/nana-pack/tests/context-anatomy.test.mjs::R-3213: exactly-at-cap non-ASCII digests and Claude builder files pass unchanged` |
+-| R-3214 | WHEN the review brief names a feature with known bugs, both reviewers shall deliver the same configured context section selected from the brief's Feature line, with CRLF normalized to LF and over-budget whole lines matched on brief terms or the reviewed tree's changed files against the merge-base of HEAD and main (basename and stem included), falling back silently to brief terms if git fails or main is missing. | implemented | `packages/nana-pack/tests/context-anatomy.test.mjs::R-3214: both reviewers share brief-selected known bugs with a lead and no empty heading` |
++| R-3214 | WHEN the review brief names a feature with known bugs, both reviewers shall deliver the same configured context section selected from the brief's Feature line, with CRLF normalized to LF and over-budget whole lines matched on brief terms or the reviewed tree's changed files against the merge-base of HEAD and main with both names of renamed files included (full path, basename and name up to the first dot), falling back silently to brief terms if git fails or main is missing. | implemented | `packages/nana-pack/tests/context-anatomy.test.mjs::R-3214: both reviewers share brief-selected known bugs with a lead and no empty heading` |
+ | R-3215 | WHEN a Claude Code lane worker emits spawn or a Claude reviewer launches, or a pi child attempt ends, the launcher shall append one versioned load line recording time, launcher, role, runtime, model, reviewer effort where applicable, cwd, lane or item and source/full/delivered chars; plain non-lane workers log nothing. | implemented | `packages/nana-pack/tests/context-anatomy.test.mjs::R-3215: launchers log metadata and runtime-specific counts with default-home resolution` |
+ | R-3216 | IF logging fails, the agent dir is cwd-relative, the log sits inside a git worktree or the hook cannot import logging, THEN delivery shall remain unchanged with one stderr reason and no worktree log. | implemented | `packages/nana-pack/tests/context-anatomy.test.mjs::R-3216: failed unsafe and unavailable logging cannot alter launcher or hook delivery` |
+ | R-3987 | WHEN the shared-memory hook reads its index, it shall hold links starting `feedback_`, `reference_` or `project_` out before budgeting, keep other entries whole when they fit, print one held-count/full-index pointer, and log held entries as omitted. | implemented | `packages/nana-setup/tests/shared-memory-hook.test.mjs::R-3987: typed memories stay out before budgeting while kept entries print whole and held links are logged` |
+diff --git a/docs/known-bugs/FEAT-041.md b/docs/known-bugs/FEAT-041.md
+index 95d52158..fa114e84 100644
+--- a/docs/known-bugs/FEAT-041.md
++++ b/docs/known-bugs/FEAT-041.md
+@@ -10,7 +10,7 @@
+ - Context shaping (context-anatomy, seat measurement): the account email stays in the Claude reviewer's context; it comes from login, not settings.
+ - Context shaping (context-anatomy, seat measurement): a per-model effort level that is not a string blocks the fallback to the top-level level.
+ - Context shaping (context-anatomy, seat measurement): carried environment names match case-insensitively while the sealed environment overrides by exact name.
+-- Context shaping (context-anatomy build 2): a known-bug file's header is always delivered whole, so a large header can exceed a feature's share of the cap.
++- Context shaping (context-anatomy build 2): a known-bug file's header is always delivered whole, so a large header can exceed the post-header budget on its own.
+ - Context shaping (context-anatomy, final review): the Claude Code builder launched by pi-worker still gets no `--effort`; the reviewer now does.
+ - Context shaping (context-anatomy, final review): when brief-matched known-bug lines alone exceed the cap, some precedent-matched lines fold behind the read-the-whole-file line.
+ - Context shaping (context-anatomy, final review): the ancestor-exclusion glob escapes `]` as `[]]`, unverified across glob engines.
+@@ -37,4 +37,9 @@
+ - Context shaping (leak-guard, review round 1): a submodule entry in the range makes the scan exit 2 (loud, not silent), and Windows PowerShell 5.1 lacks the `&&` the seat-rule bullet uses.
+ - Carry (leak-guard): `lib/leak-scan.mjs` scans merge-commit first-parent diffs, flagging already-public main content brought into a lane.
+ - Carry (leak-guard): `lib/leak-scan.mjs` refuses unknown base or tip refs without identifying which ref failed.
++- Context shaping (kb-digest, review SHOULD 1; not a regression): broad stems such as `test`, `land`, `install` and `build` can fill the budget in file order before a specific line.
++- Context shaping (kb-digest, review): every backticked span gets full path, basename and name up to the first dot derivation (`read/write` gives `write`).
++- Context shaping (kb-digest, review): a stale local `main` adds main's files as terms.
++- Context shaping (kb-digest, review): a diff over 1 MiB drops all changed-file terms.
++- Context shaping (kb-digest, review): the git calls have no timeout.
+ - Carry (ci-flakes): `context-anatomy.test.mjs` no longer bounds post-deadline launcher delay in R-3732 beyond its twenty-second spawn timeout.
+diff --git a/docs/memory-factory-design-2026-10-31.md b/docs/memory-factory-design-2026-10-31.md
+index 304759fc..8c9b5561 100644
+--- a/docs/memory-factory-design-2026-10-31.md
++++ b/docs/memory-factory-design-2026-10-31.md
+@@ -54,7 +54,7 @@ The memory store is always private. Nothing in it reaches a public repo. A lesso
+ | Reviewers | the feature's known bugs; decisions the change must honour | — | user memory; the builder's reasoning |
+ | Lands and CI | — | — | they are sources for making, not consumers |
+ 
+-Claude Code builders and both reviewers share the feature known-bug digest. Files within its post-header budget pass unchanged. Over budget, it keeps the header and only whole lines matching brief Precedent paths or backticked spans, with no unmatched fill. The fold counts omitted lines, names the source to read, and points to `docs/known-bugs/` for every feature. Reviewers select the file from the brief's Feature line. Pi builders receive a read instruction instead.
++Claude Code builders and both reviewers share the feature known-bug digest. Files within its post-header budget pass unchanged. Over budget, it keeps the header and selects whole bug lines using the brief's Precedent paths or any backticked span: full path, basename, and name up to the first dot, with a minimum of four characters per term and no unmatched fill. Reviewers also add the reviewed tree's changed files against the merge-base of HEAD and main, with both names of renamed files (`--no-renames`), using the same derivation. If git fails or main is missing, reviewers silently fall back to brief terms alone. The fold counts omitted lines, names the source to read, and points to `docs/known-bugs/` for every feature. Reviewers select the file from the brief's Feature line. Pi builders receive a read instruction instead.
+ 
+ ## How retrieval works
+ 
+diff --git a/packages/nana-pack/README.md b/packages/nana-pack/README.md
+index e5759079..26048393 100644
+--- a/packages/nana-pack/README.md
++++ b/packages/nana-pack/README.md
+@@ -430,9 +430,9 @@ Role launches clean their private prompt/settings/capture folder on handled exit
+ 
+ Pi lane and slot children and pi reviewers pass `--no-skills` plus explicit `--skill` paths for the configured requirements, spec, py-lint, py-review and py-test skills. The launcher resolves them from its checkout's pack skills, then the setup-installed Claude skills folder (respecting `CLAUDE_CONFIG_DIR`). Each missing skill prints one named warning and does not block launch. Launcher-role pi children omit the objective block; their brief's `Serves:` line carries the priority. They keep their context files and extensions.
+ 
+-Pi lane builders get a read instruction naming the brief feature's known-bug file before changing code, not an inlined digest. A missing file, or a folder in its place, gets "No known bugs are recorded for this feature." Claude Code builders and both reviewers keep the digest. `lib/known-bug-digest-config.mjs` declares a 6,000 UTF-16-unit known-bug budget for text after the header. The header is always delivered whole, even when it alone exceeds the budget; headers do not consume that budget. Files whose remaining text fits pass unchanged. Larger files keep the original header, then only whole bug lines matching the brief's Precedent paths or backticked spans, or their basenames or extensionless basenames, with a minimum of four characters per term, within the remaining budget. Kept lines remain in file order, not age order. The final line counts omitted bug lines, tells the reader to read the whole source before reporting touched known bugs, and says every feature's known bugs live in `docs/known-bugs/`.
++Pi lane builders get a read instruction naming the brief feature's known-bug file before changing code, not an inlined digest. A missing file, or a folder in its place, gets "No known bugs are recorded for this feature." Claude Code builders and both reviewers keep the digest. `lib/known-bug-digest-config.mjs` declares a 6,000 UTF-16-unit known-bug budget for text after the header. The header is always delivered whole, even when it alone exceeds the budget; headers do not consume that budget. Files whose remaining text fits pass unchanged. Larger files keep the original header, then only whole bug lines matching the brief's Precedent paths or any backticked span, deriving each term's full path, basename and name up to the first dot, with a minimum of four characters per term, within the remaining budget. Kept lines remain in file order, not age order. The final line counts omitted bug lines, tells the reader to read the whole source before reporting touched known bugs, and says every feature's known bugs live in `docs/known-bugs/`.
+ 
+-Both review launchers also match on the reviewed tree's changed files: `git diff --name-only <merge-base of HEAD and main> HEAD`, using the same basename, extensionless basename and minimum length rules. If git fails or main is missing, they silently use brief terms alone. Builders keep brief terms only. Both review launchers add brief-selected feature known bugs; Claude puts them before the review standard. The brief's first Feature line selects the known-bug file. The fold line counts against that budget; when the budget is smaller than the fold line itself, the unchanged header and fold line still form the minimum delivery. If that feature has no readable file, no section is delivered. For pi, the first readable seat-supplied appended prompt file with a Feature line is the brief. A configured lead says recorded lines do not change a finding's class.
++Both review launchers also match on the reviewed tree's changed files: `git diff --no-renames --name-only <merge-base of HEAD and main> HEAD`, including both names of renamed files and using the same full path, basename, name up to the first dot and minimum length rules. If git fails or main is missing, they silently use brief terms alone. Builders keep brief terms only. Both review launchers add brief-selected feature known bugs; Claude puts them before the review standard. The brief's first Feature line selects the known-bug file. The fold line counts against that budget; when the budget is smaller than the fold line itself, the unchanged header and fold line still form the minimum delivery. If that feature has no readable file, no section is delivered. For pi, the first readable seat-supplied appended prompt file with a Feature line is the brief. A configured lead says recorded lines do not change a finding's class.
+ 
+ The shared Claude carry allowlist in `bin/worker-config.mjs` includes the five helper keys, network/login env (including settings-only Bedrock bearer/access/session credentials, cloud endpoints, auth-skip switches, Google credential file and the Foundry switch), `CLAUDE_CODE_GIT_BASH_PATH`, Bedrock and Vertex switches, `AWS_REGION`, `AWS_PROFILE`, `CLOUD_ML_REGION`, `ANTHROPIC_VERTEX_PROJECT_ID`, `ANTHROPIC_MODEL`, and the default Opus, Sonnet and Haiku model names. No hooks, permissions, MCP servers or arbitrary env keys are carried.
+ 
+diff --git a/packages/nana-pack/lib/known-bug-digest.mjs b/packages/nana-pack/lib/known-bug-digest.mjs
+index c8c6aa1f..a7bb31a0 100644
+--- a/packages/nana-pack/lib/known-bug-digest.mjs
++++ b/packages/nana-pack/lib/known-bug-digest.mjs
+@@ -53,7 +53,7 @@ export function reviewKnownBugSection(root, brief = '') {
+   try {
+     const git = args => execFileSync('git', args, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+     const base = git(['merge-base', 'HEAD', 'main']).trim();
+-    changedFiles = git(['diff', '--name-only', '-z', base, 'HEAD', '--']).split('\0').filter(Boolean);
++    changedFiles = git(['diff', '--no-renames', '--name-only', '-z', base, 'HEAD', '--']).split('\0').filter(Boolean);
+   } catch {} // Review delivery must not depend on git or a local main branch being available.
+   const digest = digestKnownBugs(file.text, file.source, brief, KNOWN_BUG_DIGEST_CHARS, changedFiles);
+   const parts = [{ name: 'known bugs', source: file.source, fullChars: file.text.length, deliveredChars: digest.text.length }];
+diff --git a/packages/nana-pack/tests/context-anatomy.test.mjs b/packages/nana-pack/tests/context-anatomy.test.mjs
+index b510fc21..ee1affb2 100644
+--- a/packages/nana-pack/tests/context-anatomy.test.mjs
++++ b/packages/nana-pack/tests/context-anatomy.test.mjs
+@@ -254,6 +254,17 @@ test('R-3214: both reviewers share brief-selected known bugs with a lead and no
+   assert.ok(folded.includes('- bug 1: child-context '));
+   const bigCr = launch(f, 'claude-review'); good(bigCr); const bigPr = launch(f, 'pi-review'); good(bigPr);
+   assert.ok(bigCr.call.stdin.includes(folded)); assert.equal(bigPr.call.prompts.at(-1).text, folded);
++  git(f.repo, 'update-ref', '-d', 'refs/heads/main');
++  assert.equal(reviewKnownBugSection(f.lane, bigBrief).text, `${KNOWN_BUG_SECTION_HEADING}\n\n${KNOWN_BUG_SECTION_LEAD}\n\n${digestKnownBugs(fs.readFileSync(path.join(f.lane, 'docs/known-bugs/FEAT-007.md'), 'utf8'), 'docs/known-bugs/FEAT-007.md', bigBrief).text}`);
++  const renamed = fixture();
++  write(path.join(renamed.lane, 'lib/retired-widget.test.mjs'), '// unchanged content\n');
++  git(renamed.lane, 'add', '-A'); git(renamed.lane, 'commit', '-qm', 'original file');
++  git(renamed.repo, 'merge', '--ff-only', 'feat/alpha');
++  git(renamed.lane, 'mv', 'lib/retired-widget.test.mjs', 'lib/current-widget.test.mjs');
++  write(renamed.bug, big.replace('- bug 0: ordinary', '- bug 0: retired-widget').replace('- bug 1: ordinary', '- bug 1: current-widget'));
++  git(renamed.lane, 'add', '-A'); git(renamed.lane, 'commit', '-qm', 'rename reviewed file');
++  const renameSection = reviewKnownBugSection(renamed.lane, renamed.briefText).text;
++  assert.ok(renameSection.includes('- bug 0: retired-widget ') && renameSection.includes('- bug 1: current-widget '));
+   write(f.brief, 'No feature.\n'); const empty = launch(f, 'pi-review'); good(empty); assert.ok(!empty.call.prompts.some(p=>p.text.includes(KNOWN_BUG_SECTION_HEADING)));
+   assert.equal(reviewKnownBugSection(f.lane, 'Feature: FEAT-999 · missing').text, null);
+   const one = '# Header\n\n- ' + '你'.repeat(capacity * 2);

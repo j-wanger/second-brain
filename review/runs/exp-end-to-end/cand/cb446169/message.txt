@@ -1,0 +1,18 @@
+cb446169b89c15b17a30fc7823a05ebd6818d163
+Mon Oct 19 08:00:15 2026 -0400
+win-gate-tmp: fix two bugs in the R-1430..R-1433 tests (still red, tests only)
+
+Two bugs from commit 2's test authoring, found before the fix landed:
+every "should be allowed" sub-check in R-1431 and R-1432 pushed the raw
+call() result (true = blocked) instead of negating it, so both checks
+failed regardless of what the gate actually did; and a stray `// req:
+R-1430` comment sat above a block opener instead of a check( call,
+which the requirements trace rail refuses to scan past.
+
+Verified against today's unfixed gate: R-1430 still PASSES, R-1431,
+R-1432 and R-1433 still FAIL, now for the reason the brief names
+(probed by temporarily reverting nana-gate.ts and rerunning). No
+assertion was loosened to make a check pass.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+

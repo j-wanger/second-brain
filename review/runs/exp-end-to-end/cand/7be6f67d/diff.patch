@@ -1,0 +1,245 @@
+diff --git a/docs/reviews/page-overview-2026-10-25/build-brief-3.md b/docs/reviews/page-overview-2026-10-25/build-brief-3.md
+new file mode 100644
+index 00000000..68c007be
+--- /dev/null
++++ b/docs/reviews/page-overview-2026-10-25/build-brief-3.md
+@@ -0,0 +1,24 @@
++Feature: FEAT-039 · See the product and its decisions in one report. Lane page-overview. Class: ordinary. Builder: pi-worker (small lane). Build session 3.
++
++Work in the lane worktree on feat/page-overview, at ccf3ad60 plus the seat's commit of this brief and the pairs files. The seat's wrong-code pairs at ccf3ad60 went 46 of 47 red (`docs/reviews/page-overview-2026-10-25/seat-mutate-ccf3ad60.txt`). Pair 11 survived: it swaps the optional and parked counts in Needs you's count line, and R-2921's fixture has one optional ask and one parked ask, so the line reads the same. The must-meet's red case "kinds swapped" is therefore unpinned. This session makes the two counts differ in that fixture, and changes nothing else. Do not edit product code, REQUIREMENTS.md, HANDOFF.md, `docs/sessions/`, `docs/known-bugs/`, the review tools, `templates/`, `packages/nana-setup/`, any checker, or any review-folder file.
++
++Precedent:
++- packages/nana-pack/tests/product-overview.test.mjs:68-77 — R-2921's case; its `handoff` fixture and its first `assert.deepEqual` are the two things this session changes.
++
++No private helper moves to a shared module.
++
++The task:
++1. In R-2921's `handoff` array, add one more optional ask under `## Open for the owner`, after the existing optional one, for example `- **[optional, since 2026-01-06] Opt two.** body`. The optional count becomes 2 and the parked count stays 1.
++2. In the same case's first `assert.deepEqual`, change the count line to `${L.asks}: 5 · ${L.blocking}: 2 · ${L.optional}: 2 · ${L.parked}: 1`. Every other expected line stays, including the two must-decide lines and their order.
++3. Keep the test title, the `req: R-2921` marker and every other clause unchanged. R-2921's row text and evidence stay.
++4. Try the red case by hand: in `scripts/product-report.mjs`, swap the optional and parked counts in Needs you's count line, run the overview test, see R-2921 fail, and restore the file. Do not commit the red case.
++
++Checks before your one commit: `npm test -- packages/nana-pack/tests/product-overview.test.mjs`; then `npm run test:locked` whole, with its output kept out of the worktree; `npm run map:check`; `npm run readme:check`; `node scripts/requirements-trace.mjs`; `node scripts/requirements-tree.mjs --check`; `node scripts/known-bugs.mjs --root .`; then `git status --short` must print nothing after the commit. Keep every escape sequence in test literals intact, including the `"\r\n"` join. Do not run the install check. Do not push.
++
++Seat check: `node docs/reviews/page-overview-2026-10-25/seat-titles.mjs all` must print `0 missing`.
++
++Commit once, with explicit paths: the one test file.
++
++Done: R-2921's fixture has two optional asks and one parked ask; the test passes and fails with the counts swapped; the full suite is green; the map, readme, trace, tree and known-bugs checks are green; the seat check prints `0 missing`; `git status --short` is empty; and the work is committed.
++
++Report (at most 8 lines after the VERDICT line): the commit sha; `git show --stat HEAD`'s summary line; the hand red case's FAIL line; the full suite's summary line; map, readme, trace, tree, known-bugs and seat-check status; any departure.
+diff --git a/docs/reviews/page-overview-2026-10-25/seat-mutate-ccf3ad60.txt b/docs/reviews/page-overview-2026-10-25/seat-mutate-ccf3ad60.txt
+new file mode 100644
+index 00000000..d0872350
+--- /dev/null
++++ b/docs/reviews/page-overview-2026-10-25/seat-mutate-ccf3ad60.txt
+@@ -0,0 +1,81 @@
++seat-mutate: lane page-overview, tip ccf3ad600901f71176fe1c393432e5b813e87660, table 2eb1f98f207845b9d5a5a090c97c33b801fb38409e105d6d84e4f8b4eb616d4a, merge-base e4d29927abe43a8cc6556a4ab371e22c8da53e0f, 47 pairs in 5 shards (10+10+9+9+9, round-robin, 4s apart), darwin, node v22.22.2, 2026-10-26T02:13:54.695Z
++DECLARED (seat) pairs 1 to 46 follow the must-meet's seat wrong-code list in order, one pair per item, except item 31, which splits; each names the rows the must-meet says it turns red
++DECLARED (seat) item 31 splits: 31a drops the unassessed count from the assessment count line; 31b drops unassessed features from the linked list under it. The build counts them in one place and lists them in another, so the item's 'left out of the assessment count' has two one-place forms
++DECLARED (seat) pair 7 names every overview check (R-2920 to R-2925 and R-2927), as the must-meet's 'and every overview check' says; R-2794's check renders #product and the seal renders nothing, so neither is named
++DECLARED (seat) pair 8: the renderer draws every overview line through one loop with no notion of which line is the blocking ask, so the pair draws every overview line, the blocking-ask line among them, with innerHTML; it runs product-report.test.mjs only, where R-1019's text-node check lives
++DECLARED (seat) pair 27 computes days from Date.now() in the tracked formatter, the one the fixture's boundary entry (A-002) reaches; pair 28 is one edit in the shared setAge helper, which records days only for text that starts with the tracked prefix, so the runtime and record formatters lose their days together
++DECLARED (seat) pairs 37 to 42 replace a guard's condition with `true`, so the guarded form always prints; pair 41 moves the stage lines outside the field-line guard in one edit
++DECLARED (seat) pair 21 is one contiguous edit in deliverables.mjs: the per-capability push takes its parked set from the listed rows any Parked: line names, in place of parkedRows, so a code-made and read row with a Parked: line (R-2641) counts parked on the stage and gap lines only; the checker's count line keeps parkedRows
++DECLARED (seat) pair 35 gives a constraint capability a stage line by pushing a zero byCapability entry in the non-product skip of checkDeliverables
++DECLARED (expected survivor, run) pair 11: run green end to end at ccf3ad60 (SURVIVED, product-overview.test.mjs 9 PASS); R-2921's fixture has one optional ask and one parked ask, so swapping their counts prints the same line; the must-meet's red 'kinds ... swapped' is unpinned for equal counts
++DECLARED (macOS) none is Windows-only, as the must-meet says
++DECLARED (product code) every pair edits product code: scripts/product-report.mjs or scripts/deliverables.mjs; no pair edits a test file or the ledger
++DECLARED (not expressible) none of the 46 items; as the must-meet says, the closed-question move is ledger text and pair 12 covers the parse it relies on
++DECLARED (seat) no alsoRed is declared: the table was written before any full run. Expected UNNAMED reds (inferred, not run): pair 1 also R-2921 to R-2925 and R-2927 (an empty hash renders Decisions, so their block lines read empty); pair 13 also R-2927 (its not-passed line is gone); pair 21 none beyond its two; pair 45 none in its two files
++[1/5] seat-mutate: lane page-overview, shard 1/5, tip ccf3ad600901f71176fe1c393432e5b813e87660, merge-base e4d29927abe43a8cc6556a4ab371e22c8da53e0f, 10 pairs, darwin, node v22.22.2, 2026-10-26T02:13:56.048Z
++[1/5] BASELINE ok   packages/nana-pack/tests/product-overview.test.mjs (exit 0, 9 PASS, 0 FAIL, )
++[1/5] BASELINE ok   packages/nana-pack/tests/requirements-tree.test.mjs (exit 0, 98 PASS, 0 FAIL, )
++[1/5] BASELINE ok   packages/nana-pack/tests/product-report.test.mjs (exit 0, 92 PASS, 0 FAIL, )
++[1/5] RESULT: 9/10 red (8 exactly their named titles, 0 with a named title green, 1 with an unnamed red), 1 survived [11]
++[2/5] seat-mutate: lane page-overview, shard 2/5, tip ccf3ad600901f71176fe1c393432e5b813e87660, merge-base e4d29927abe43a8cc6556a4ab371e22c8da53e0f, 10 pairs, darwin, node v22.22.2, 2026-10-26T02:13:59.886Z
++[2/5] BASELINE ok   packages/nana-pack/tests/product-overview.test.mjs (exit 0, 9 PASS, 0 FAIL, )
++[2/5] BASELINE ok   packages/nana-pack/tests/product-report.test.mjs (exit 0, 92 PASS, 0 FAIL, )
++[2/5] RESULT: 10/10 red (9 exactly their named titles, 0 with a named title green, 1 with an unnamed red), 0 survived
++[3/5] seat-mutate: lane page-overview, shard 3/5, tip ccf3ad600901f71176fe1c393432e5b813e87660, merge-base e4d29927abe43a8cc6556a4ab371e22c8da53e0f, 9 pairs, darwin, node v22.22.2, 2026-10-26T02:14:03.928Z
++[3/5] BASELINE ok   packages/nana-pack/tests/product-overview.test.mjs (exit 0, 9 PASS, 0 FAIL, )
++[3/5] BASELINE ok   packages/nana-pack/tests/product-report.test.mjs (exit 0, 92 PASS, 0 FAIL, )
++[3/5] RESULT: 9/9 red (8 exactly their named titles, 0 with a named title green, 1 with an unnamed red), 0 survived
++[4/5] seat-mutate: lane page-overview, shard 4/5, tip ccf3ad600901f71176fe1c393432e5b813e87660, merge-base e4d29927abe43a8cc6556a4ab371e22c8da53e0f, 9 pairs, darwin, node v22.22.2, 2026-10-26T02:14:08.044Z
++[4/5] BASELINE ok   packages/nana-pack/tests/product-overview.test.mjs (exit 0, 9 PASS, 0 FAIL, )
++[4/5] RESULT: 9/9 red (9 exactly their named titles, 0 with a named title green, 0 with an unnamed red), 0 survived
++[5/5] seat-mutate: lane page-overview, shard 5/5, tip ccf3ad600901f71176fe1c393432e5b813e87660, merge-base e4d29927abe43a8cc6556a4ab371e22c8da53e0f, 9 pairs, darwin, node v22.22.2, 2026-10-26T02:14:12.435Z
++[5/5] BASELINE ok   packages/nana-pack/tests/product-overview.test.mjs (exit 0, 9 PASS, 0 FAIL, )
++[5/5] RESULT: 9/9 red (9 exactly their named titles, 0 with a named title green, 0 with an unnamed red), 0 survived
++RED 1 views[""] back to "decisions" — 1/1 named: /^R-2920: /; UNNAMED red: [product-overview.test.mjs] R-2921: Needs you counts asks as blocking, optional and parked, lists each blocking ask's title in file order… | [product-overview.test.mjs] R-2922: Broken names the violated rows and the implemented rows that did not pass, split into failed and skip… | [product-overview.test.mjs] R-2923: Gaps names the unparked deliverables code does not make and read and the artifacts with no declared r… | [product-overview.test.mjs] R-2924: Stale counts live features' out-of-date and unassessed assessments, and artifacts older than the stal… | [product-overview.test.mjs] R-2925: What it does shows the checker's count line and one line per live product stage whose counts add up t… | [product-overview.test.mjs] R-2927: with no runtime data, no artifact registry or no deliverable lines, each overview line that reads it …; 7 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 2 the unknown-hash fallback back to "decisions" — 2/2 named: /^R-2920: / | /^unknown prototype hashes render the Overview/; 2 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 3 a "#shared": "shared" entry put back in views — 1/1 named: /^R-2920: /; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 4 nav lists Decisions before Overview — 1/1 named: /^R-2920: /; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 5 two OVERVIEW_BLOCKS entries swapped — 1/1 named: /^R-2920: /; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 6 one block's href changed to #product — 1/1 named: /^R-2920: /; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 7 the renderer reads OVERVIEW_BLOCKS from module scope in place of the model — 7/7 named: /^R-2920: / | /^R-2921: / | /^R-2922: / | /^R-2923: / | /^R-2924: / | /^R-2925: / | /^R-2927: /; 7 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 8 the overview's lines, the blocking-ask line among them, drawn with innerHTML — 1/1 named: /^renderer inserts all dynamic strings only through text nodes/; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 9 Needs you lists every ask's title — 1/1 named: /^R-2921: /; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 10 Needs you sorts blocking asks by since-date — 1/1 named: /^R-2921: /; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++GREEN 11 optional and parked counts swapped in the count line — SURVIVED
++RED 12 parseOpenQuestions breaks only on `# ` (level one) — 2/2 named: /^R-2921: / | /^R-1570: /; UNNAMED red: [product-report.test.mjs] R-1571: a ledger with no open questions heading, or none under it, still writes the page and says none are re…; 3 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 13 Broken drops the not-passed line — 1/1 named: /^R-2922: /; UNNAMED red: [product-overview.test.mjs] R-2927: with no runtime data, no artifact registry or no deliverable lines, each overview line that reads it …; 2 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 14 the overview's not-passed list filters on didNotPass without the implemented status test — 1/1 named: /^R-2922: /; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 15 the not-passed items line left out — 1/1 named: /^R-2922: /; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 16 the overview's not-passed list keeps only rows with a FAIL label — 1/1 named: /^R-2922: /; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 17 the split counts every row as skipped only — 1/1 named: /^R-2922: /; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 18 the no-recorded-run count drops the implemented status test — 1/1 named: /^R-2922: /; 1 FAIL total (1 file changed, 1 deletion(-))
++RED 19 the runtime age text left off the not-passed line — 1/1 named: /^R-2922: /; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 20 deliverable gaps taken as listed rows not made and read, ignoring parkedRows — 1/1 named: /^R-2923: /; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 21 stage and gap parked rows taken from the presence of a Parked: field line — 2/2 named: /^R-2923: / | /^R-2925: /; 2 FAIL total (1 file changed, 4 insertions(+), 3 deletions(-))
++RED 22 artifact gaps from the page's readIds and referencesFor join — 1/1 named: /^R-2923: /; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 23 the parked entry count dropped from Gaps — 1/1 named: /^R-2923: /; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 24 the deliverable note count dropped — 1/1 named: /^R-2923: /; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 25 artifact gaps in registry order (no sort) — 1/1 named: /^R-2923: /; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 26 Stale compares with >= — 1/1 named: /^R-2924: /; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 27 stale days computed from Date.now() (the tracked formatter) — 1/1 named: /^R-2924: /; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 28 days recorded only for the tracked formatter's ages — 1/1 named: /^R-2924: /; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 29 the not-measured and unknown counts merged into one — 1/1 named: /^R-2924: /; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 30 the beside counts printed only when the stale count is not 0 — 1/1 named: /^R-2924: /; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 31a unassessed features left out of the assessment count line — 1/1 named: /^R-2924: /; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 31b unassessed features left out of the assessment list — 1/1 named: /^R-2924: /; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 32 the liveFeature filter dropped — 1/1 named: /^R-2924: /; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 33 feature IDs printed as text, not links — 1/1 named: /^R-2924: /; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 34 stale entries sorted by days — 1/1 named: /^R-2924: /; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 35 a constraint capability gets a stage line — 1/1 named: /^R-2925: /; 1 FAIL total (1 file changed, 1 insertion(+))
++RED 36 the checker count line left out of What it does — 1/1 named: /^R-2925: /; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 37 the runtime guard dropped from the not-passed line — 1/1 named: /^R-2927: /; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 38 the registry guard dropped from the artifact gap line — 1/1 named: /^R-2927: /; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 39 the registry guard dropped from the stale artifact line — 1/1 named: /^R-2927: /; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 40 What it does takes deliverableLines[0] without the field-line guard — 1/1 named: /^R-2927: /; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 41 stage lines printed when the count line is absent — 1/1 named: /^R-2927: /; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 42 the deliverable gap line's guard dropped — 1/1 named: /^R-2927: /; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 43 an empty list renders its label over an empty list — 1/1 named: /^R-2794: a capability card whose list has no item /; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 44 an empty list renders nothing — 1/1 named: /^R-2794: a capability card whose list has no item /; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 45 the suffix back to `, <n> parked` — 2/2 named: /^R-2639: / | /^R-2642: /; 2 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 46 STALE_AGE_DAYS retuned to 31 — 2/2 named: /^seal: the overview's stale age is 30 days/ | /^R-2924: /; 2 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RESULT: 46/47 red (43 exactly their named titles, 0 with a named title green, 3 with an unnamed red), 1 survived [11], across 5 shards
+diff --git a/docs/reviews/page-overview-2026-10-25/seat-mutate.mjs b/docs/reviews/page-overview-2026-10-25/seat-mutate.mjs
+new file mode 100644
+index 00000000..93fe7d5f
+--- /dev/null
++++ b/docs/reviews/page-overview-2026-10-25/seat-mutate.mjs
+@@ -0,0 +1,122 @@
++#!/usr/bin/env node
++// Seat wrong-code pairs for lane page-overview (ordinary class), written by the seat 2026-10-25 at build tip ccf3ad60.
++// They follow the must-meet's "Seat wrong-code pairs" list (items 1 to 46; item 31 splits into a and b because the build counts and lists unassessed features in two places).
++// Run from the lane worktree root:
++//   SEAT_MUTATE_OUT=<file> node docs/reviews/page-overview-2026-10-25/seat-mutate.mjs
++import { runMutations } from "../../../packages/nana-pack/lib/mutation-runner.mjs";
++
++const PRM = "scripts/product-report.mjs";
++const DM = "scripts/deliverables.mjs";
++const PO = "packages/nana-pack/tests/product-overview.test.mjs";
++const PR = "packages/nana-pack/tests/product-report.test.mjs";
++const RT = "packages/nana-pack/tests/requirements-tree.test.mjs";
++const R_2920 = /^R-2920: /; // R-2920
++const R_2921 = /^R-2921: /; // R-2921
++const R_2922 = /^R-2922: /; // R-2922
++const R_2923 = /^R-2923: /; // R-2923
++const R_2924 = /^R-2924: /; // R-2924
++const R_2925 = /^R-2925: /; // R-2925
++const R_2927 = /^R-2927: /; // R-2927
++const R_2794_NEW = /^R-2794: a capability card whose list has no item /; // R-2794 (the new product-overview test, not product-report's)
++const R_1019_ROUTE = /^unknown prototype hashes render the Overview/; // R-1019 (product-report.test.mjs, the renamed routing check)
++const R_1019_TEXT = /^renderer inserts all dynamic strings only through text nodes/; // R-1019 (product-report.test.mjs)
++const R_1570 = /^R-1570: /; // R-1570 (product-report.test.mjs)
++const R_2642 = /^R-2642: /; // R-2642 (product-report.test.mjs)
++const R_2639 = /^R-2639: /; // R-2639 (requirements-tree.test.mjs)
++const SEAL = /^seal: the overview's stale age is 30 days/; // the seal (R-2924)
++const one = (file, anchor, replacement) => ({ file, anchor, replacement, times: 1 });
++
++// The source text at ccf3ad60 (plain strings, so `${...}` here is the product code's own template text).
++// Broken's not-passed count line, with its trailing separator before the items line.
++const NOT_PASSED_LINE = 'line(`${labels.notPassed}: ${runtimeData ? `${notPassed.length} · ${labels.failed}: ${failed} · ${labels.skippedOnly}: ${notPassed.length - failed} · ${labels.noRun}: ${noRun} · ${ages.get("overview:runtime")}` : `${labels.runtimeMissing}${runtimeReason}`}`), ';
++const NOT_PASSED_ITEMS = "...idsLine(notPassed)]";
++const FAIL_TEST = "uniqueFilesOf(row.evidence).some((file) => runStateOf(file)?.label === FAIL_LABEL)";
++const FAILED_COUNT = `const failed = notPassed.filter((row) => ${FAIL_TEST}).length;`;
++const ARTIFACT_GAPS = "const artifactGaps = consumers.filter(([, consumer]) => consumer.kinds.size === 0 && !consumer.park).map(([id]) => ({ id }));";
++const STALE_FILTER = "const staleEntries = liveEntries.filter((entry) => ageDays.get(`registry:${entry.id}`) > STALE_AGE_DAYS);";
++const STALE_BESIDE = " · ${labels.notMeasured}: ${notMeasured} · ${labels.unknown}: ${unmeasured.length - notMeasured}";
++const WHAT_IT_DOES = "    hasDeliverables ? [line(deliverableLines[0]), ...check.byCapability.map((capability) => line(`${capability.id} · ${capabilityById.get(capability.id).label}: ${capability.countText}`))] : [line(labels.noDeliverables)],";
++const STAGE_LINES = "...check.byCapability.map((capability) => line(`${capability.id} · ${capabilityById.get(capability.id).label}: ${capability.countText}`))";
++const EMPTY_LIST = 'if (!cap.artifactFeatures.items.length) paragraph(card, cap.artifactFeatures.label, "none");';
++// deliverables.mjs: the per-capability push the overview's Gaps and What it does read, and the non-product skip.
++const BYCAP_PUSH = [
++	"    byCapability.push({ id: capability.id, listed: listed.length, parked, madeAndRead,",
++	"      gapRows: listed.filter((row) => !parkedRows.has(row) && !madeRows.has(row)),",
++	"      countText: deliverableCountText(madeAndRead, listed.length - parked, parked) });",
++].join("\n");
++const BYCAP_PUSH_FIELD_PARKED = [
++	"    const fieldParked = new Set(fields.filter((field) => field.label === PARKED_LABEL).map((field) => parkClaim(field.body).id).filter((row) => listedSet.has(row)));",
++	"    byCapability.push({ id: capability.id, listed: listed.length, parked: fieldParked.size, madeAndRead,",
++	"      gapRows: listed.filter((row) => !fieldParked.has(row) && !madeRows.has(row)),",
++	"      countText: deliverableCountText(madeAndRead, listed.length - fieldParked.size, fieldParked.size) });",
++].join("\n");
++const NON_PRODUCT_SKIP = "      for (const field of fields) notes.push(note(`line ${field.line}: ${field.text} is outside a live Kind: product capability`));\n      continue;";
++const CONSTRAINT_STAGE = "      if (capabilityKind(capability) === \"constraint\") byCapability.push({ id: capability.id, listed: 0, parked: 0, madeAndRead: 0, gapRows: [], countText: deliverableCountText(0, 0, 0) });\n";
++
++const DECLARED = [
++	"(seat) pairs 1 to 46 follow the must-meet's seat wrong-code list in order, one pair per item, except item 31, which splits; each names the rows the must-meet says it turns red",
++	"(seat) item 31 splits: 31a drops the unassessed count from the assessment count line; 31b drops unassessed features from the linked list under it. The build counts them in one place and lists them in another, so the item's 'left out of the assessment count' has two one-place forms",
++	"(seat) pair 7 names every overview check (R-2920 to R-2925 and R-2927), as the must-meet's 'and every overview check' says; R-2794's check renders #product and the seal renders nothing, so neither is named",
++	"(seat) pair 8: the renderer draws every overview line through one loop with no notion of which line is the blocking ask, so the pair draws every overview line, the blocking-ask line among them, with innerHTML; it runs product-report.test.mjs only, where R-1019's text-node check lives",
++	"(seat) pair 27 computes days from Date.now() in the tracked formatter, the one the fixture's boundary entry (A-002) reaches; pair 28 is one edit in the shared setAge helper, which records days only for text that starts with the tracked prefix, so the runtime and record formatters lose their days together",
++	"(seat) pairs 37 to 42 replace a guard's condition with `true`, so the guarded form always prints; pair 41 moves the stage lines outside the field-line guard in one edit",
++	"(seat) pair 21 is one contiguous edit in deliverables.mjs: the per-capability push takes its parked set from the listed rows any Parked: line names, in place of parkedRows, so a code-made and read row with a Parked: line (R-2641) counts parked on the stage and gap lines only; the checker's count line keeps parkedRows",
++	"(seat) pair 35 gives a constraint capability a stage line by pushing a zero byCapability entry in the non-product skip of checkDeliverables",
++	"(expected survivor, run) pair 11: run green end to end at ccf3ad60 (SURVIVED, product-overview.test.mjs 9 PASS); R-2921's fixture has one optional ask and one parked ask, so swapping their counts prints the same line; the must-meet's red 'kinds ... swapped' is unpinned for equal counts",
++	"(macOS) none is Windows-only, as the must-meet says",
++	"(product code) every pair edits product code: scripts/product-report.mjs or scripts/deliverables.mjs; no pair edits a test file or the ledger",
++	"(not expressible) none of the 46 items; as the must-meet says, the closed-question move is ledger text and pair 12 covers the parse it relies on",
++	"(seat) no alsoRed is declared: the table was written before any full run. Expected UNNAMED reds (inferred, not run): pair 1 also R-2921 to R-2925 and R-2927 (an empty hash renders Decisions, so their block lines read empty); pair 13 also R-2927 (its not-passed line is gone); pair 21 none beyond its two; pair 45 none in its two files",
++];
++
++const PAIRS = [
++	{ n: "1", name: "views[\"\"] back to \"decisions\"", edits: [one(PRM, 'const views = { "": "overview",', 'const views = { "": "decisions",')], tests: [PO], expectRed: [R_2920] },
++	{ n: "2", name: "the unknown-hash fallback back to \"decisions\"", edits: [one(PRM, '? "detail" : "overview";', '? "detail" : "decisions";')], tests: [PO, PR], expectRed: [R_2920, R_1019_ROUTE] },
++	{ n: "3", name: "a \"#shared\": \"shared\" entry put back in views", edits: [one(PRM, '"#features": "features", "#issues": "issues"', '"#features": "features", "#shared": "shared", "#issues": "issues"')], tests: [PO], expectRed: [R_2920] },
++	{ n: "4", name: "nav lists Decisions before Overview", edits: [one(PRM, '[["Overview", "#overview", "overview"], ["Decisions", "#decisions", "decisions"],', '[["Decisions", "#decisions", "decisions"], ["Overview", "#overview", "overview"],')], tests: [PO], expectRed: [R_2920] },
++	{ n: "5", name: "two OVERVIEW_BLOCKS entries swapped", edits: [one(PRM, 'Object.freeze(["Needs you", "#decisions"]), Object.freeze(["Broken", "#issues"]),', 'Object.freeze(["Broken", "#issues"]), Object.freeze(["Needs you", "#decisions"]),')], tests: [PO], expectRed: [R_2920] },
++	{ n: "6", name: "one block's href changed to #product", edits: [one(PRM, 'Object.freeze(["Broken", "#issues"])', 'Object.freeze(["Broken", "#product"])')], tests: [PO], expectRed: [R_2920] },
++	{ n: "7", name: "the renderer reads OVERVIEW_BLOCKS from module scope in place of the model", edits: [one(PRM, "    for (const block of model.overview) {", "    for (const block of OVERVIEW_BLOCKS.map(([heading, href], index) => ({ heading, href, lines: model.overview[index].lines }))) {")], tests: [PO], expectRed: [R_2920, R_2921, R_2922, R_2923, R_2924, R_2925, R_2927] },
++	{ n: "8", name: "the overview's lines, the blocking-ask line among them, drawn with innerHTML", edits: [one(PRM, '      for (const line of block.lines) renderSegments(el("li", undefined, list), line);', '      for (const line of block.lines) el("li", undefined, list).innerHTML = line.map((segment) => segment.text ?? segment.feature.label).join("");')], tests: [PR], expectRed: [R_1019_TEXT] },
++	{ n: "9", name: "Needs you lists every ask's title", edits: [one(PRM, "...blocking.map((ask) =>", "...asks.map((ask) =>")], tests: [PO], expectRed: [R_2921] },
++	{ n: "10", name: "Needs you sorts blocking asks by since-date", edits: [one(PRM, "...blocking.map((ask) =>", "...[...blocking].sort((left, right) => left.tag.since.localeCompare(right.tag.since)).map((ask) =>")], tests: [PO], expectRed: [R_2921] },
++	{ n: "11", name: "optional and parked counts swapped in the count line", edits: [one(PRM, '${labels.optional}: ${kindCount("optional")} · ${labels.parked}: ${kindCount("parked")}', '${labels.optional}: ${kindCount("parked")} · ${labels.parked}: ${kindCount("optional")}')], tests: [PO], expectRed: [R_2921] },
++	{ n: "12", name: "parseOpenQuestions breaks only on `# ` (level one)", edits: [one(PRM, '    if (line.startsWith("#")) break;', '    if (line.startsWith("# ")) break;')], tests: [PO, PR], expectRed: [R_2921, R_1570] },
++	{ n: "13", name: "Broken drops the not-passed line", edits: [one(PRM, NOT_PASSED_LINE, "")], tests: [PO], expectRed: [R_2922] },
++	{ n: "14", name: "the overview's not-passed list filters on didNotPass without the implemented status test", edits: [one(PRM, NOT_PASSED_ITEMS, "...idsLine(rows.filter((row) => didNotPass(uniqueFilesOf(row.evidence).map(runStateOf))))]")], tests: [PO], expectRed: [R_2922] },
++	{ n: "15", name: "the not-passed items line left out", edits: [one(PRM, `, ${NOT_PASSED_ITEMS}`, "]")], tests: [PO], expectRed: [R_2922] },
++	{ n: "16", name: "the overview's not-passed list keeps only rows with a FAIL label", edits: [one(PRM, NOT_PASSED_ITEMS, `...idsLine(notPassed.filter((row) => ${FAIL_TEST}))]`)], tests: [PO], expectRed: [R_2922] },
++	{ n: "17", name: "the split counts every row as skipped only", edits: [one(PRM, FAILED_COUNT, "const failed = 0;")], tests: [PO], expectRed: [R_2922] },
++	{ n: "18", name: "the no-recorded-run count drops the implemented status test", edits: [one(PRM, '    if (row.status !== "implemented") return false;\n', "")], tests: [PO], expectRed: [R_2922] },
++	{ n: "19", name: "the runtime age text left off the not-passed line", edits: [one(PRM, ' · ${ages.get("overview:runtime")}', "")], tests: [PO], expectRed: [R_2922] },
++	{ n: "20", name: "deliverable gaps taken as listed rows not made and read, ignoring parkedRows", edits: [one(DM, "gapRows: listed.filter((row) => !parkedRows.has(row) && !madeRows.has(row)),", "gapRows: listed.filter((row) => !madeRows.has(row)),")], tests: [PO], expectRed: [R_2923] },
++	{ n: "21", name: "stage and gap parked rows taken from the presence of a Parked: field line", edits: [one(DM, BYCAP_PUSH, BYCAP_PUSH_FIELD_PARKED)], tests: [PO], expectRed: [R_2923, R_2925] },
++	{ n: "22", name: "artifact gaps from the page's readIds and referencesFor join", edits: [one(PRM, ARTIFACT_GAPS, "const artifactGaps = registry.entries.filter((entry) => entry.live && !reads.reads.some((read) => read.id === entry.id) && referencesFor(entry.id).length === 0).sort((left, right) => left.id.localeCompare(right.id)).map((entry) => ({ id: entry.id }));")], tests: [PO], expectRed: [R_2923] },
++	{ n: "23", name: "the parked entry count dropped from Gaps", edits: [one(PRM, "${artifactGaps.length} · ${labels.parked}: ${artifactParked}", "${artifactGaps.length}")], tests: [PO], expectRed: [R_2923] },
++	{ n: "24", name: "the deliverable note count dropped", edits: [one(PRM, " · ${labels.notes}: ${check.notes.length}", "")], tests: [PO], expectRed: [R_2923] },
++	{ n: "25", name: "artifact gaps in registry order (no sort)", edits: [one(PRM, "const consumers = [...check.artifactConsumers].sort(([left], [right]) => left.localeCompare(right));", "const consumers = [...check.artifactConsumers];")], tests: [PO], expectRed: [R_2923] },
++	{ n: "26", name: "Stale compares with >=", edits: [one(PRM, "ageDays.get(`registry:${entry.id}`) > STALE_AGE_DAYS", "ageDays.get(`registry:${entry.id}`) >= STALE_AGE_DAYS")], tests: [PO], expectRed: [R_2924] },
++	{ n: "27", name: "stale days computed from Date.now() (the tracked formatter)", edits: [one(PRM, "const days = wholeDays(headEpoch, record.epoch);", "const days = wholeDays(Date.now() / 1000, record.epoch);")], tests: [PO], expectRed: [R_2924] },
++	{ n: "28", name: "days recorded only for the tracked formatter's ages", edits: [one(PRM, "else { ages.set(key, age.text); ageDays.set(key, age.days); }", "else { ages.set(key, age.text); if (age.text.startsWith(LAST_CHANGED_PREFIX)) ageDays.set(key, age.days); }")], tests: [PO], expectRed: [R_2924] },
++	{ n: "29", name: "the not-measured and unknown counts merged into one", edits: [one(PRM, STALE_BESIDE, " · ${labels.notMeasured}: ${unmeasured.length}")], tests: [PO], expectRed: [R_2924] },
++	{ n: "30", name: "the beside counts printed only when the stale count is not 0", edits: [one(PRM, "`${staleEntries.length}" + STALE_BESIDE + "`", "`${staleEntries.length}${staleEntries.length ? `" + STALE_BESIDE + "` : ''}`")], tests: [PO], expectRed: [R_2924] },
++	{ n: "31a", name: "unassessed features left out of the assessment count line", edits: [one(PRM, " · ${labels.unassessed}: ${unassessed.length}", "")], tests: [PO], expectRed: [R_2924] },
++	{ n: "31b", name: "unassessed features left out of the assessment list", edits: [one(PRM, 'const assessmentItems = liveFeatures.filter((feature) => feature.assessmentState === "out of date" || feature.assessmentState === "unassessed");', "const assessmentItems = outdated;")], tests: [PO], expectRed: [R_2924] },
++	{ n: "32", name: "the liveFeature filter dropped", edits: [one(PRM, "const liveFeatures = features.filter(liveFeature);", "const liveFeatures = features;")], tests: [PO], expectRed: [R_2924] },
++	{ n: "33", name: "feature IDs printed as text, not links", edits: [one(PRM, "featureIds.push(featureSegment(feature.id));", "featureIds.push({ text: feature.id });")], tests: [PO], expectRed: [R_2924] },
++	{ n: "34", name: "stale entries sorted by days", edits: [one(PRM, STALE_FILTER, STALE_FILTER.replace(/;$/, ".sort((left, right) => ageDays.get(`registry:${right.id}`) - ageDays.get(`registry:${left.id}`));"))], tests: [PO], expectRed: [R_2924] },
++	{ n: "35", name: "a constraint capability gets a stage line", edits: [one(DM, NON_PRODUCT_SKIP, NON_PRODUCT_SKIP.replace("      continue;", `${CONSTRAINT_STAGE}      continue;`))], tests: [PO], expectRed: [R_2925] },
++	{ n: "36", name: "the checker count line left out of What it does", edits: [one(PRM, "hasDeliverables ? [line(deliverableLines[0]), ...check.byCapability", "hasDeliverables ? [...check.byCapability")], tests: [PO], expectRed: [R_2925] },
++	{ n: "37", name: "the runtime guard dropped from the not-passed line", edits: [one(PRM, "${runtimeData ? `${notPassed.length} · ", "${true ? `${notPassed.length} · ")], tests: [PO], expectRed: [R_2927] },
++	{ n: "38", name: "the registry guard dropped from the artifact gap line", edits: [one(PRM, "artifacts.hasRegistry ? `${artifactGaps.length}", "true ? `${artifactGaps.length}")], tests: [PO], expectRed: [R_2927] },
++	{ n: "39", name: "the registry guard dropped from the stale artifact line", edits: [one(PRM, "artifacts.hasRegistry ? `${staleEntries.length}", "true ? `${staleEntries.length}")], tests: [PO], expectRed: [R_2927] },
++	{ n: "40", name: "What it does takes deliverableLines[0] without the field-line guard", edits: [one(PRM, "    hasDeliverables ? [line(deliverableLines[0])", "    true ? [line(deliverableLines[0])")], tests: [PO], expectRed: [R_2927] },
++	{ n: "41", name: "stage lines printed when the count line is absent", edits: [one(PRM, WHAT_IT_DOES, `    [...(hasDeliverables ? [line(deliverableLines[0])] : [line(labels.noDeliverables)]), ${STAGE_LINES}],`)], tests: [PO], expectRed: [R_2927] },
++	{ n: "42", name: "the deliverable gap line's guard dropped", edits: [one(PRM, "hasDeliverables ? `${deliverableGaps.length}", "true ? `${deliverableGaps.length}")], tests: [PO], expectRed: [R_2927] },
++	{ n: "43", name: "an empty list renders its label over an empty list", edits: [one(PRM, EMPTY_LIST, 'if (false) paragraph(card, cap.artifactFeatures.label, "none");')], tests: [PO], expectRed: [R_2794_NEW] },
++	{ n: "44", name: "an empty list renders nothing", edits: [one(PRM, EMPTY_LIST, "if (!cap.artifactFeatures.items.length) { /* nothing */ }")], tests: [PO], expectRed: [R_2794_NEW] },
++	{ n: "45", name: "the suffix back to `, <n> parked`", edits: [one(DM, '${parked ? `, ${parked} more parked` : ""}', '${parked ? `, ${parked} parked` : ""}')], tests: [RT, PR], expectRed: [R_2639, R_2642] },
++	{ n: "46", name: "STALE_AGE_DAYS retuned to 31", edits: [one(PRM, "export const STALE_AGE_DAYS = 30;", "export const STALE_AGE_DAYS = 31;")], tests: [PO], expectRed: [SEAL, R_2924] },
++];
++
++process.exitCode = await runMutations({ lane: "page-overview", self: import.meta.url, tip: "ccf3ad60", declared: DECLARED, pairs: PAIRS });

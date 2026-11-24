@@ -1,0 +1,116 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index f3195153..454c85bb 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -90,7 +90,7 @@ pi deliberately has no user-level `AGENTS.md`; shared auto-memory and nana-soul
+ ### Working pattern
+ 
+ - Default worktree root: `~/<repo>-wt/<lane>`; branch: `feat/<lane>`, based on main. One writer per worktree.
+-- Review corpus: `docs/reviews/<lane>-<date>/`. Builder launcher: `pi-worker --lane <name> --brief <file>`; reviewer launcher: `pi-review`.
++- Review corpus: `docs/reviews/<lane>-<date>/`. Builder launcher: `pi-worker --lane <name> --brief <file> --out <file>`; reviewer launcher: `pi-review`.
+ - Review ladder: package reviewer, then land reviewer when blast radius warrants both. Maximum three rounds per item; a different model lineage reviews the work.
+ - Land checklist: resolve review findings or record residuals at point of use; use `nana-land` with a clean `main` checkout and clean source, verified review rounds, and the suite on the reviewed tip; rerun the suite if either checkout changes, and rely on the helper's immediate pre-merge checks, ff-only merge, and containment verification. Cleanup is a separate operation, only for a clean `feat/<lane>` worktree contained in `main`. Then run map, README, and locked full-suite checks; commit explicit paths and report evidence.
+ - Project-specific overrides belong in that project's own section AFTER this marker region; `nana-setup project` replaces everything between the markers.
+diff --git a/README.md b/README.md
+index 88d42259..d2436466 100644
+--- a/README.md
++++ b/README.md
+@@ -170,7 +170,7 @@ node nana-pi/packages/nana-setup/bin/nana-setup.mjs doctor
+ ```
+ 
+ Copier renders the latest `v*` tag, never HEAD — tags are cut only by
+-`npm run release -- [--ref <rev>] [--push]`, which runs the gate first; CI runs it after a green suite on main. The first hosted run remains unproven until the seat records it. `npm run template:accept -- [--src <repo>] [--ref <rev>]` runs the four rendered project checks. Pinned pack installs (`@ref`) need a ref that contains the root manifest —
++`npm run release -- [--ref <rev>] [--push]`, which runs the gate first; CI runs it after a green suite on main. The first green hosted run cut v0.6.4 on 2026-10-08. A passing gate prints no summary line, and the non-blocking Linux suite leg still fails one symlink-escape check. `npm run template:accept -- [--src <repo>] [--ref <rev>]` runs the four rendered project checks. Pinned pack installs (`@ref`) need a ref that contains the root manifest —
+ tags v0.4.0 and earlier predate it, so pin a commit (or any later `v*` tag) instead.
+ 
+ ### From a local clone
+diff --git a/packages/nana-pack/README.md b/packages/nana-pack/README.md
+index ce7351bb..93e23fed 100644
+--- a/packages/nana-pack/README.md
++++ b/packages/nana-pack/README.md
+@@ -9,6 +9,8 @@ something they install), and `package.json` declares no `dependencies` or
+ `devDependencies`. Tests are zero-dep `node packages/nana-pack/tests/*.test.mjs`; the
+ ones that load a real extension skip themselves when pi is not installed globally.
+ 
++Residual: the update-path legs in `tests/templates-update.test.mjs` do not assert three brief-named outcomes directly (no drift line on a fresh render; a Part G status survives an update; deleting a project's REQUIREMENTS-general.md restores exactly the nine legacy problems); focused fixtures in the same file pin the behaviour.
++
+ ## Skills
+ 
+ | Skill | What it does |
+diff --git a/packages/nana-pack/skills/adopt-py/SKILL.md b/packages/nana-pack/skills/adopt-py/SKILL.md
+index 36316a8b..16f1011a 100644
+--- a/packages/nana-pack/skills/adopt-py/SKILL.md
++++ b/packages/nana-pack/skills/adopt-py/SKILL.md
+@@ -87,7 +87,7 @@ Files written by an adopt render into an empty folder:
+ 
+ No README/src/tests starters are emitted.
+ First two steps:
+-1. Ratify `OBJECTIVE.md`: ask the owner for one objective line and one current-priority line; write their words over the placeholders and DRAFT suffix, fill `<date>`, and never invent either line.
++1. Ratify `OBJECTIVE.md`: ask the owner for one objective line and one current-priority line; write their words over the placeholders and DRAFT suffix, fill `<date>`, and never invent either line. If the owner defers, leave the DRAFT lines and say so in the handover.
+ 2. Trust the folder: `nana-setup trust <dir>`.
+ 
+ 4. **Reconcile from `git diff`** — merge THEIR content into OUR structure,
+diff --git a/packages/nana-pack/skills/adopt-ts/SKILL.md b/packages/nana-pack/skills/adopt-ts/SKILL.md
+index 31165574..5f893b9a 100644
+--- a/packages/nana-pack/skills/adopt-ts/SKILL.md
++++ b/packages/nana-pack/skills/adopt-ts/SKILL.md
+@@ -104,7 +104,7 @@ Files written by an adopt render into an empty folder:
+ - `tsconfig.json`
+ 
+ First two steps:
+-1. Ratify `OBJECTIVE.md`: ask the owner for one objective line and one current-priority line; write their words over the placeholders and DRAFT suffix, fill `<date>`, and never invent either line.
++1. Ratify `OBJECTIVE.md`: ask the owner for one objective line and one current-priority line; write their words over the placeholders and DRAFT suffix, fill `<date>`, and never invent either line. If the owner defers, leave the DRAFT lines and say so in the handover.
+ 2. Trust the folder: `nana-setup trust <dir>`.
+ 
+ 4. **Reconcile from `git diff`** — merge THEIR content into OUR structure:
+diff --git a/packages/nana-pack/skills/scaffold-py/SKILL.md b/packages/nana-pack/skills/scaffold-py/SKILL.md
+index dbaf9f5c..ab7923f2 100644
+--- a/packages/nana-pack/skills/scaffold-py/SKILL.md
++++ b/packages/nana-pack/skills/scaffold-py/SKILL.md
+@@ -37,7 +37,7 @@ check in the suite, and `scripts/code_map.py` with `--check` wired into post-edi
+    continuation breaks.)
+ 
+ 4. **The first two project steps**:
+-   1. Ratify `OBJECTIVE.md`: ask the owner for one objective line and one current-priority line; write their words over the placeholders and DRAFT suffix, fill `<date>`, and never invent either line.
++   1. Ratify `OBJECTIVE.md`: ask the owner for one objective line and one current-priority line; write their words over the placeholders and DRAFT suffix, fill `<date>`, and never invent either line. If the owner defers, leave the DRAFT lines and say so in the handover.
+    2. Trust the folder: `nana-setup trust <dir>`.
+ 5. Then complete the other printed next steps: `git init` + first commit,
+    `uv sync`, `uv run pre-commit install`, `uv run pytest` — and confirm the
+diff --git a/packages/nana-pack/skills/scaffold-ts/SKILL.md b/packages/nana-pack/skills/scaffold-ts/SKILL.md
+index bde03a43..d107d0a2 100644
+--- a/packages/nana-pack/skills/scaffold-ts/SKILL.md
++++ b/packages/nana-pack/skills/scaffold-ts/SKILL.md
+@@ -37,7 +37,7 @@ check in the suite, and `scripts/code-map.mjs` with `--check` wired into post-ed
+    continuation breaks.)
+ 
+ 4. **The first two project steps**:
+-   1. Ratify `OBJECTIVE.md`: ask the owner for one objective line and one current-priority line; write their words over the placeholders and DRAFT suffix, fill `<date>`, and never invent either line.
++   1. Ratify `OBJECTIVE.md`: ask the owner for one objective line and one current-priority line; write their words over the placeholders and DRAFT suffix, fill `<date>`, and never invent either line. If the owner defers, leave the DRAFT lines and say so in the handover.
+    2. Trust the folder: `nana-setup trust <dir>`.
+ 5. Then complete the other printed next steps: `git init` + first commit,
+    `pnpm install`, `pnpm check` (typecheck + lint + test + readme:check), commit the lockfile —
+diff --git a/packages/nana-setup/README.md b/packages/nana-setup/README.md
+index 41b347a6..17e11470 100644
+--- a/packages/nana-setup/README.md
++++ b/packages/nana-setup/README.md
+@@ -199,6 +199,7 @@ Doctor's `release status` row is informational (·). It counts template commits
+ 
+ - A bare `uvx copier copy` project keeps the seeded objective's DRAFT lines until an owner ratifies them through the relevant scaffold or adopt skill; copier alone does not ask for either line.
+ - A copier-born project has no month log until `nana-setup project` runs; the distinct entry routes are not collapsed into one setup path.
++- `tests/install.test.mjs` and `tests/win32-degrade.test.mjs` fail when started from an untrusted working folder: their CLI subprocesses inherit that folder's trust state. The suite runs them from the repo, so it stays green.
+ 
+ ## What it never does
+ 
+diff --git a/templates/_shared/working-under-nana-pi.md b/templates/_shared/working-under-nana-pi.md
+index 2a91b581..53082f94 100644
+--- a/templates/_shared/working-under-nana-pi.md
++++ b/templates/_shared/working-under-nana-pi.md
+@@ -22,7 +22,7 @@ pi deliberately has no user-level `AGENTS.md`; shared auto-memory and nana-soul
+ ### Working pattern
+ 
+ - Default worktree root: `~/<repo>-wt/<lane>`; branch: `feat/<lane>`, based on main. One writer per worktree.
+-- Review corpus: `docs/reviews/<lane>-<date>/`. Builder launcher: `pi-worker --lane <name> --brief <file>`; reviewer launcher: `pi-review`.
++- Review corpus: `docs/reviews/<lane>-<date>/`. Builder launcher: `pi-worker --lane <name> --brief <file> --out <file>`; reviewer launcher: `pi-review`.
+ - Review ladder: package reviewer, then land reviewer when blast radius warrants both. Maximum three rounds per item; a different model lineage reviews the work.
+ - Land checklist: resolve review findings or record residuals at point of use; use `nana-land` with a clean `main` checkout and clean source, verified review rounds, and the suite on the reviewed tip; rerun the suite if either checkout changes, and rely on the helper's immediate pre-merge checks, ff-only merge, and containment verification. Cleanup is a separate operation, only for a clean `feat/<lane>` worktree contained in `main`. Then run map, README, and locked full-suite checks; commit explicit paths and report evidence.
+ - Project-specific overrides belong in that project's own section AFTER this marker region; `nana-setup project` replaces everything between the markers.

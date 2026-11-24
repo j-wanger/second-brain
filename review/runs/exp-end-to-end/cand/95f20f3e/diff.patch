@@ -1,0 +1,1290 @@
+diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml
+index 944c96d1..f2f61a04 100644
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -151,7 +151,6 @@ jobs:
+           npm run readme:check
+           node scripts/requirements-trace.mjs
+           node scripts/requirements-tree.mjs --check
+-          node scripts/component-audit.mjs --check
+           if [ -f scripts/records-move.mjs ]; then node scripts/records-move.mjs; fi
+       # contract (R-3853, R-3857): retire stays on main; the runner adds release on release-path hits.
+       - run: npm test -- --jobs=${{ env.NANA_CI_JOBS }} --pack=${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && 'land,main,module,retire' || 'land,module' }} ${{ github.ref != 'refs/heads/main' && '--changed-from=origin/main' || '' }}
+diff --git a/README.md b/README.md
+index 64cba460..376dcce6 100644
+--- a/README.md
++++ b/README.md
+@@ -129,7 +129,7 @@ are not counted. Generate the capability outline with `npm run req:tree` using `
+ The report commands share the bounded read-only Git runner in `scripts/git-runner.mjs`.
+ `scripts/requirements-regroup.mjs` checks a drafted and reviewed proposal (a lift mapping plus one `regroup` object) against the lift and the regroup rules and writes the owner's review page: `node "$HOME/nana-pi/scripts/requirements-regroup.mjs" --root <dir> --proposal <file> --out <page>`.
+ `node scripts/identity-scan.mjs [--root <dir>]` scans tracked paths and content against digest counts; add a pinned allowlist entry by hand with its path, counts, reason and manifest-backed pin. With `--stdin`, it scans standard input instead, prints only each hit's word index and count, and exits 0 clean, 1 on a hit or 2 on bad use. It never echoes input text.
+-`scripts/ts-syntax-check.mjs` compiles TypeScript without evaluating it; run it by hand for changed `.ts` files. `nana-setup` installs the `requirements` skill that drives all of it (including an audit mode that
++`nana-setup` installs the `requirements` skill that drives all of it (including an audit mode that
+ extracts rows from a project that has none yet) into both pi and Claude Code, plus a
+ `packages/nana-setup/claude/rules/nana-standards.md` rule carrying the same bar in prose. The pattern was proven in a work project
+ (2026-10-01/02) before it was promoted here.
+@@ -314,8 +314,6 @@ Canonical upstream coordinates: repo <https://github.com/earendil-works/pi>, npm
+ 
+ ## Run the product report
+ 
+-The component audit at `docs/components/nana-pi.json` tracks workflow and governance parts, their feature coverage, evidence-based status and conversation asks. Run `node scripts/component-audit.mjs --check` to validate the tracked source and print staleness and code-map coverage; `node scripts/component-audit.mjs --out <file>` writes derived contract data, and `node scripts/component-audit.mjs --asks` prints asks ready for the seat to scan and post. The audit uses `scripts/component-contract.mjs` and sealed values in `scripts/component-audit-config.mjs`. A folder part such as `packages/nana-setup/` makes `recentCommits` read busy whenever a file below it changes.
+-
+ The product report is a generated HTML ledger of capabilities, features, requirement rows, open asks, the ledger's open questions, and the git revision behind the report. The page opens on the Overview, with Needs you, Broken, Gaps, Stale and What it does blocks. An artifact counts as stale past 30 whole days, counted to HEAD's commit time. Closed questions under `## Closed questions` stay off the page. Its stage view orders capability kinds, shows product deliverables and constraint coverage with gaps, and puts retired capabilities last. Run `npm run report`; `scripts/product-report.mjs` writes the ignored page under docs/product-report/out. The command accepts `--root <dir>`, `--out <file>` and `--packets <dir>` to generate refresh packets, and on any nana project with the tree: `node "$HOME/nana-pi/scripts/product-report.mjs" --root .`. See [the assessment refresh guide](docs/product-report/assess-brief.md). Each passing fallback land through the locked suite also writes the page for the landed tip into the nana folder of the clone's shared git directory and prints a land note naming it; the published copy changes only when a seat republishes that page. A deliverable whose named clone-store entry matches a sealed age-table binding shows the runtime measurement or newest record that HEAD contains. Claude Code seats republish the report to the same link; pi seats open the generated file. The report refuses malformed ledger or ask input. The suite's historical stamp check needs full git history; `npm run report` itself does not. Under each row, every test its evidence cites in this repository lists its own title and file, linked to that file's GitHub page when the origin remote is a GitHub repository, beside each test file's label from the clone's last `npm run map:measure` — marked "changed since" when the file or a file it ran moved since that run, or "No recorded run" with no label when the runtime data has none. A row citing no test in this repository says so.
+ 
+ The Issues view also lists every implemented row that did not pass in this clone's last measured run, headed by the count of rows listed: a row lands there when any file it cites last recorded FAIL, or when every file it cites has a recorded run and none recorded PASS. A file with no recorded run counts neither way. A label marked "changed since" still decides that listing, and the report still shows the "changed since" mark beside it.
+@@ -335,7 +333,7 @@ CI covers event-selected test packs. Builders run touched tests, commit and repo
+ 
+ On a shared machine, run a fallback full suite with `npm run test:locked` (implemented by `scripts/test-locked.mjs`); it serializes full runs across worktrees. Add a path substring after `--` for an unlocked filtered run, such as `npm run test:locked -- packages/nana-pack/tests/test-locked.test.mjs`. Two runs reclaiming the same dead holder's lock at the same instant may both proceed; this can share CPU but cannot lose suite data.
+ 
+-Each unfiltered locked run keeps a suite record in the suite-runs store beneath the clone's shared git directory. Its two closing record lines name the clean baseline and slower files, then repeat the PASS and FAIL counts and every failure with its class and cause, followed by this lane's full-run count and minutes. A land prefixes both lines so its success report retains them. Each CI suite leg uploads the same runner record. `node scripts/ci-records.mjs [<rev>]` prints each leg's totals and slowest files. After a CI-checked land, nana-land keeps the tip's records in the ci-runs store beside suite-runs and notes files that reached half their recorded per-file limit.
++Each unfiltered locked run keeps a suite record in the suite-runs store beneath the clone's shared git directory. Its two closing record lines name the clean baseline and slower files, then repeat the PASS and FAIL counts and every failure with its class and cause, followed by this lane's full-run count and minutes. A land prefixes both lines so its success report retains them. Each CI suite leg uploads the same runner record. After a CI-checked land, nana-land keeps the tip's records in the ci-runs store beside suite-runs and notes files that reached half their recorded per-file limit.
+ 
+ `npm test` from the repo root (`scripts/test.mjs`) runs every `packages/*/tests/*.test.mjs`
+ one file at a time, each from its package dir with a fresh
+diff --git a/docs/components/contract.json b/docs/components/contract.json
+deleted file mode 100644
+index 72e9727d..00000000
+--- a/docs/components/contract.json
++++ /dev/null
+@@ -1,50 +0,0 @@
+-{
+-  "contract": "nana-components",
+-  "version": 1,
+-  "kinds": [
+-    "workflow",
+-    "governance"
+-  ],
+-  "statuses": [
+-    "sound",
+-    "partial",
+-    "gap",
+-    "absent"
+-  ],
+-  "documentFields": [
+-    "contract",
+-    "version",
+-    "project",
+-    "components"
+-  ],
+-  "componentFields": [
+-    "id",
+-    "name",
+-    "metaphor",
+-    "kind",
+-    "parts",
+-    "features",
+-    "status",
+-    "gap",
+-    "ask",
+-    "evidence",
+-    "activity"
+-  ],
+-  "featureFields": [
+-    "id",
+-    "label",
+-    "rows",
+-    "implemented"
+-  ],
+-  "askFields": [
+-    "question",
+-    "default",
+-    "gains",
+-    "cost",
+-    "otherwise"
+-  ],
+-  "activityFields": [
+-    "recentCommits",
+-    "inFlight"
+-  ]
+-}
+diff --git a/docs/components/fixture.json b/docs/components/fixture.json
+deleted file mode 100644
+index 043a075d..00000000
+--- a/docs/components/fixture.json
++++ /dev/null
+@@ -1,152 +0,0 @@
+-{
+-  "contract": "nana-components",
+-  "version": 1,
+-  "project": "fixture",
+-  "components": [
+-    {
+-      "id": "workshop",
+-      "name": "Workshop",
+-      "metaphor": "A workshop where builders make one lane at a time",
+-      "kind": "workflow",
+-      "parts": [
+-        "packages/nana-pack/bin/pi-worker.mjs",
+-        "packages/nana-pack/bin/pi-watchdog.mjs"
+-      ],
+-      "features": [
+-        {
+-          "id": "FEAT-006",
+-          "label": "Launch builders with execution limits",
+-          "rows": 10,
+-          "implemented": 9
+-        }
+-      ],
+-      "status": "sound",
+-      "gap": null,
+-      "ask": null,
+-      "evidence": [
+-        "packages/nana-pack/bin/pi-worker.mjs",
+-        "FEAT-006"
+-      ],
+-      "activity": {
+-        "recentCommits": 3,
+-        "inFlight": 1
+-      }
+-    },
+-    {
+-      "id": "library",
+-      "name": "Library",
+-      "metaphor": "A library the agent reads before it guesses",
+-      "kind": "workflow",
+-      "parts": [
+-        "packages/nana-setup/claude/hooks/nana-shared-memory.mjs",
+-        "packages/nana-knowledge/lib/query.ts"
+-      ],
+-      "features": [
+-        {
+-          "id": "FEAT-003",
+-          "label": "Index and connect existing knowledge sources",
+-          "rows": 8,
+-          "implemented": 6
+-        },
+-        {
+-          "id": "FEAT-004",
+-          "label": "Retrieve relevant context with provenance",
+-          "rows": 4,
+-          "implemented": 4
+-        }
+-      ],
+-      "status": "gap",
+-      "gap": "Fixture gap: the shared index is printed whole under a cap, so the newest entries drop first.",
+-      "ask": {
+-        "question": "Fixture question: should memory move from a printed index to a searched store?",
+-        "default": "keep the printed index",
+-        "gains": "Fixture: no new moving part; misses entries past the cap.",
+-        "cost": "easy to undo",
+-        "otherwise": "Fixture: plan a searched-store lane."
+-      },
+-      "evidence": [
+-        "packages/nana-setup/lib/shared-memory-config.mjs",
+-        "R-2343"
+-      ],
+-      "activity": {
+-        "recentCommits": 0,
+-        "inFlight": 0
+-      }
+-    },
+-    {
+-      "id": "key-cabinet",
+-      "name": "Key cabinet",
+-      "metaphor": "A locked cabinet for secrets",
+-      "kind": "workflow",
+-      "parts": [],
+-      "features": [],
+-      "status": "absent",
+-      "gap": "Fixture gap: no component holds secrets.",
+-      "ask": null,
+-      "evidence": [
+-        "AGENTS.md"
+-      ],
+-      "activity": {
+-        "recentCommits": 0,
+-        "inFlight": 0
+-      }
+-    },
+-    {
+-      "id": "review-hall",
+-      "name": "Review hall",
+-      "metaphor": "A hall where a different reviewer reads each revision",
+-      "kind": "governance",
+-      "parts": [
+-        "packages/nana-pack/bin/pi-review.mjs",
+-        "packages/nana-pack/bin/review-round.mjs"
+-      ],
+-      "features": [
+-        {
+-          "id": "FEAT-007",
+-          "label": "Review a specific revision independently",
+-          "rows": 12,
+-          "implemented": 11
+-        }
+-      ],
+-      "status": "partial",
+-      "gap": "Fixture gap: the review round is pinned, the reviewer's reading is not.",
+-      "ask": null,
+-      "evidence": [
+-        "packages/nana-pack/bin/pi-review.mjs",
+-        "FEAT-007"
+-      ],
+-      "activity": {
+-        "recentCommits": 2,
+-        "inFlight": 0
+-      }
+-    },
+-    {
+-      "id": "land-gate",
+-      "name": "Land gate",
+-      "metaphor": "A gate that opens only for a reviewed revision",
+-      "kind": "governance",
+-      "parts": [
+-        "packages/nana-pack/bin/nana-land.mjs"
+-      ],
+-      "features": [
+-        {
+-          "id": "FEAT-008",
+-          "label": "Integrate and clean up reviewed changes",
+-          "rows": 0,
+-          "implemented": 0
+-        }
+-      ],
+-      "status": "sound",
+-      "gap": null,
+-      "ask": null,
+-      "evidence": [
+-        "packages/nana-pack/bin/nana-land.mjs",
+-        "FEAT-008"
+-      ],
+-      "activity": {
+-        "recentCommits": 5,
+-        "inFlight": 0
+-      }
+-    }
+-  ]
+-}
+diff --git a/docs/components/nana-pi.json b/docs/components/nana-pi.json
+deleted file mode 100644
+index 872eba8d..00000000
+--- a/docs/components/nana-pi.json
++++ /dev/null
+@@ -1,500 +0,0 @@
+-{
+-  "contract": "nana-components",
+-  "version": 1,
+-  "project": "nana-pi",
+-  "components": [
+-    {
+-      "id": "compass",
+-      "name": "Compass",
+-      "metaphor": "Direction kept in view",
+-      "kind": "workflow",
+-      "parts": [
+-        "packages/nana-pack/bin/nana-objective.mjs",
+-        "packages/nana-pack/bin/nana-frontier-summary.mjs",
+-        "HANDOFF.md",
+-        "packages/nana-pack/bin/nana-adoption.mjs",
+-        "packages/nana-pack/bin/nana-frontier.mjs"
+-      ],
+-      "features": [
+-        "FEAT-001",
+-        "FEAT-002"
+-      ],
+-      "status": "sound",
+-      "gap": null,
+-      "ask": null,
+-      "evidence": [
+-        "packages/nana-pack/bin/nana-objective.mjs"
+-      ],
+-      "auditedAt": "a2ad3f2121ae96aa0eb6e70d12d060d5918714c7",
+-      "anchors": []
+-    },
+-    {
+-      "id": "queue",
+-      "name": "Queue",
+-      "metaphor": "Open questions and next items as issues",
+-      "kind": "workflow",
+-      "parts": [
+-        "packages/nana-pack/lib/handoff-issues.mjs",
+-        "packages/nana-pack/lib/ask-shape.mjs",
+-        "packages/nana-pack/bin/nana-issue-watch.mjs",
+-        "packages/nana-pack/bin/nana-roster.mjs"
+-      ],
+-      "features": [
+-        "FEAT-002",
+-        "FEAT-005"
+-      ],
+-      "status": "sound",
+-      "gap": null,
+-      "ask": null,
+-      "evidence": [
+-        "packages/nana-pack/lib/handoff-issues.mjs"
+-      ],
+-      "auditedAt": "a2ad3f2121ae96aa0eb6e70d12d060d5918714c7",
+-      "anchors": []
+-    },
+-    {
+-      "id": "library",
+-      "name": "Library",
+-      "metaphor": "A library the agent reads before it guesses",
+-      "kind": "workflow",
+-      "parts": [
+-        "packages/nana-setup/claude/hooks/nana-shared-memory.mjs",
+-        "packages/nana-knowledge/"
+-      ],
+-      "features": [
+-        "FEAT-003",
+-        "FEAT-004"
+-      ],
+-      "status": "gap",
+-      "gap": "The shared index descriptions are already cut to stubs at every session start; at about 125 entries, newest whole entries begin dropping. nana-pi stores and reviews durable records, but does not search them as memory.",
+-      "ask": {
+-        "question": "Should shared memory move from a printed index to a searched, reviewed store?",
+-        "default": "plan a memory redesign lane that evaluates a searched, reviewed store, using the machine-local memory MCP tools as prior art",
+-        "gains": "Gains searched retrieval, review and scale beyond the printed index; misses the printed index’s simplicity and may add maintenance.",
+-        "cost": "easy to undo: keep the printed index while the lane evaluates alternatives",
+-        "otherwise": "Keep the printed index and address its truncation limits."
+-      },
+-      "evidence": [
+-        "packages/nana-setup/claude/hooks/nana-shared-memory.mjs",
+-        "R-2343"
+-      ],
+-      "auditedAt": "a2ad3f2121ae96aa0eb6e70d12d060d5918714c7",
+-      "anchors": [
+-        "measured 2026-10-29: 80 entries; about 16,700 characters; 9,000-character budget"
+-      ]
+-    },
+-    {
+-      "id": "drafting-table",
+-      "name": "Drafting table",
+-      "metaphor": "Plans and briefs before building",
+-      "kind": "workflow",
+-      "parts": [
+-        "packages/nana-pack/prompts/planner.md",
+-        "packages/nana-pack/lib/brief-precedent.mjs"
+-      ],
+-      "features": [
+-        "FEAT-006"
+-      ],
+-      "status": "sound",
+-      "gap": null,
+-      "ask": null,
+-      "evidence": [
+-        "packages/nana-pack/prompts/planner.md"
+-      ],
+-      "auditedAt": "a2ad3f2121ae96aa0eb6e70d12d060d5918714c7",
+-      "anchors": []
+-    },
+-    {
+-      "id": "workshop",
+-      "name": "Workshop",
+-      "metaphor": "Builders make one lane at a time",
+-      "kind": "workflow",
+-      "parts": [
+-        "packages/nana-pack/bin/pi-worker.mjs",
+-        "packages/nana-pack/bin/pi-watchdog.mjs",
+-        "packages/nana-pack/bin/worker-config.mjs",
+-        "packages/nana-pack/bin/build-report.mjs",
+-        "packages/nana-pack/bin/brief-check.mjs"
+-      ],
+-      "features": [
+-        "FEAT-006"
+-      ],
+-      "status": "sound",
+-      "gap": null,
+-      "ask": null,
+-      "evidence": [
+-        "packages/nana-pack/bin/pi-worker.mjs"
+-      ],
+-      "auditedAt": "a2ad3f2121ae96aa0eb6e70d12d060d5918714c7",
+-      "anchors": []
+-    },
+-    {
+-      "id": "tool-belt",
+-      "name": "Tool belt",
+-      "metaphor": "Skills and commands the agent carries",
+-      "kind": "workflow",
+-      "parts": [
+-        "packages/nana-pack/skills/",
+-        "packages/nana-pack/extensions/"
+-      ],
+-      "features": [
+-        "FEAT-014",
+-        "FEAT-023"
+-      ],
+-      "status": "sound",
+-      "gap": null,
+-      "ask": null,
+-      "evidence": [
+-        "packages/nana-pack/skills/"
+-      ],
+-      "auditedAt": "a2ad3f2121ae96aa0eb6e70d12d060d5918714c7",
+-      "anchors": []
+-    },
+-    {
+-      "id": "eyes",
+-      "name": "Eyes",
+-      "metaphor": "A browser that looks at the page",
+-      "kind": "workflow",
+-      "parts": [
+-        "scripts/first-look.mjs",
+-        "scripts/outside-reader.mjs",
+-        "scripts/playwright-resolve.mjs",
+-        "scripts/first-look-config.mjs",
+-        "scripts/outside-reader-config.mjs"
+-      ],
+-      "features": [
+-        "FEAT-039"
+-      ],
+-      "status": "sound",
+-      "gap": null,
+-      "ask": null,
+-      "evidence": [
+-        "scripts/first-look.mjs"
+-      ],
+-      "auditedAt": "a2ad3f2121ae96aa0eb6e70d12d060d5918714c7",
+-      "anchors": []
+-    },
+-    {
+-      "id": "notice-board",
+-      "name": "Notice board",
+-      "metaphor": "The product report",
+-      "kind": "workflow",
+-      "parts": [
+-        "scripts/product-report.mjs",
+-        ".github/workflows/pages.yml",
+-        "scripts/ci-records.mjs",
+-        "scripts/readme-check.mjs",
+-        "scripts/runtime-measure.mjs",
+-        "scripts/test-locked.mjs",
+-        "scripts/test.mjs"
+-      ],
+-      "features": [
+-        "FEAT-039"
+-      ],
+-      "status": "sound",
+-      "gap": null,
+-      "ask": null,
+-      "evidence": [
+-        "scripts/product-report.mjs"
+-      ],
+-      "auditedAt": "a2ad3f2121ae96aa0eb6e70d12d060d5918714c7",
+-      "anchors": []
+-    },
+-    {
+-      "id": "setup",
+-      "name": "Setup",
+-      "metaphor": "One command brings nana to a machine",
+-      "kind": "workflow",
+-      "parts": [
+-        "packages/nana-setup/"
+-      ],
+-      "features": [
+-        "FEAT-013",
+-        "FEAT-015",
+-        "FEAT-018"
+-      ],
+-      "status": "sound",
+-      "gap": null,
+-      "ask": null,
+-      "evidence": [
+-        "packages/nana-setup/",
+-        "packages/nana-setup/tests/setup-tail.test.mjs",
+-        "packages/nana-setup/tests/install-check.test.mjs"
+-      ],
+-      "auditedAt": "d8f5840cfc17120e2108fcd54f85832b33d7e271",
+-      "anchors": []
+-    },
+-    {
+-      "id": "release-route",
+-      "name": "Release route",
+-      "metaphor": "Templates ship only after acceptance",
+-      "kind": "workflow",
+-      "parts": [
+-        "scripts/template-release.mjs",
+-        "scripts/template-acceptance.mjs",
+-        ".github/workflows/ci.yml"
+-      ],
+-      "features": [
+-        "FEAT-019",
+-        "FEAT-031"
+-      ],
+-      "status": "partial",
+-      "gap": "Document-only CI selection is parked; main and pull requests still run the full suite.",
+-      "ask": null,
+-      "evidence": [
+-        "scripts/template-release.mjs"
+-      ],
+-      "auditedAt": "a2ad3f2121ae96aa0eb6e70d12d060d5918714c7",
+-      "anchors": ["R-3178"]
+-    },
+-    {
+-      "id": "lab",
+-      "name": "Lab",
+-      "metaphor": "Experiments with costed evidence",
+-      "kind": "workflow",
+-      "parts": [
+-        "apps/bench/"
+-      ],
+-      "features": [
+-        "FEAT-034",
+-        "FEAT-035",
+-        "FEAT-036",
+-        "FEAT-037",
+-        "FEAT-038"
+-      ],
+-      "status": "partial",
+-      "gap": "An experiment-interpretation row remains planned.",
+-      "ask": null,
+-      "evidence": [
+-        "apps/bench/",
+-        "R-539"
+-      ],
+-      "auditedAt": "a2ad3f2121ae96aa0eb6e70d12d060d5918714c7",
+-      "anchors": [
+-        "R-539"
+-      ]
+-    },
+-    {
+-      "id": "key-cabinet",
+-      "name": "Key cabinet",
+-      "metaphor": "A locked cabinet for secrets",
+-      "kind": "workflow",
+-      "parts": [],
+-      "features": [],
+-      "status": "absent",
+-      "gap": "No nana-pi component provides a secrets cabinet.",
+-      "ask": null,
+-      "evidence": [
+-        "AGENTS.md"
+-      ],
+-      "auditedAt": "a2ad3f2121ae96aa0eb6e70d12d060d5918714c7",
+-      "anchors": []
+-    },
+-    {
+-      "id": "night-shift",
+-      "name": "Night shift",
+-      "metaphor": "Unattended multi-lane orchestration",
+-      "kind": "workflow",
+-      "parts": [],
+-      "features": [],
+-      "status": "absent",
+-      "gap": "No unattended multi-lane orchestrator exists; the two-lane limit and independent review are deliberate governance decisions.",
+-      "ask": null,
+-      "evidence": [
+-        "AGENTS.md"
+-      ],
+-      "auditedAt": "a2ad3f2121ae96aa0eb6e70d12d060d5918714c7",
+-      "anchors": []
+-    },
+-    {
+-      "id": "rulings",
+-      "name": "Rulings",
+-      "metaphor": "Decisions that govern the toolkit",
+-      "kind": "governance",
+-      "parts": [
+-        "packages/nana-pack/rules/nana-rulings.md",
+-        "packages/nana-pack/extensions/nana-rulings.ts"
+-      ],
+-      "features": [
+-        "FEAT-001"
+-      ],
+-      "status": "sound",
+-      "gap": null,
+-      "ask": null,
+-      "evidence": [
+-        "packages/nana-pack/rules/nana-rulings.md"
+-      ],
+-      "auditedAt": "a2ad3f2121ae96aa0eb6e70d12d060d5918714c7",
+-      "anchors": []
+-    },
+-    {
+-      "id": "review-ladder",
+-      "name": "Review ladder",
+-      "metaphor": "A different reviewer reads each revision",
+-      "kind": "governance",
+-      "parts": [
+-        "packages/nana-pack/bin/pi-review.mjs",
+-        "packages/nana-pack/bin/claude-review.mjs",
+-        "packages/nana-pack/bin/review-round.mjs",
+-        "packages/nana-pack/prompts/review-standard.md",
+-        "packages/nana-pack/bin/review-launch.mjs",
+-        "packages/nana-pack/lib/review-run.mjs",
+-        "packages/nana-pack/bin/review-shape.mjs",
+-        "packages/nana-pack/bin/review-timeline.mjs"
+-      ],
+-      "features": [
+-        "FEAT-007"
+-      ],
+-      "status": "sound",
+-      "gap": null,
+-      "ask": null,
+-      "evidence": [
+-        "packages/nana-pack/bin/pi-review.mjs"
+-      ],
+-      "auditedAt": "a2ad3f2121ae96aa0eb6e70d12d060d5918714c7",
+-      "anchors": []
+-    },
+-    {
+-      "id": "land-gate",
+-      "name": "Land gate",
+-      "metaphor": "A gate that opens only for a reviewed revision",
+-      "kind": "governance",
+-      "parts": [
+-        "packages/nana-pack/bin/nana-land.mjs"
+-      ],
+-      "features": [
+-        "FEAT-008"
+-      ],
+-      "status": "partial",
+-      "gap": "Windows shard wall time awaits the post-land main push run (R-3820).",
+-      "ask": null,
+-      "evidence": [
+-        "packages/nana-pack/bin/nana-land.mjs"
+-      ],
+-      "auditedAt": "a2ad3f2121ae96aa0eb6e70d12d060d5918714c7",
+-      "anchors": ["R-3820"]
+-    },
+-    {
+-      "id": "requirement-contract",
+-      "name": "Requirement contract",
+-      "metaphor": "Rows connect intent to checked behavior",
+-      "kind": "governance",
+-      "parts": [
+-        "REQUIREMENTS.md",
+-        "scripts/requirements-trace.mjs",
+-        "scripts/requirements-tree.mjs",
+-        "scripts/component-audit.mjs",
+-        "scripts/component-audit-config.mjs",
+-        "scripts/component-contract.mjs",
+-        "scripts/deliverables.mjs",
+-        "scripts/known-bugs.mjs",
+-        "scripts/git-runner.mjs",
+-        "scripts/requirements-regroup.mjs",
+-        "scripts/requirements-lift.mjs",
+-        "scripts/requirements-lift-proof.mjs",
+-        "scripts/requirements-tree.mjs",
+-        "scripts/requirements-trace.mjs"
+-      ],
+-      "features": [
+-        "FEAT-028"
+-      ],
+-      "status": "sound",
+-      "gap": null,
+-      "ask": null,
+-      "evidence": [
+-        "scripts/requirements-tree.mjs"
+-      ],
+-      "auditedAt": "a2ad3f2121ae96aa0eb6e70d12d060d5918714c7",
+-      "anchors": []
+-    },
+-    {
+-      "id": "code-map",
+-      "name": "Code map",
+-      "metaphor": "A map of modules and their connections",
+-      "kind": "governance",
+-      "parts": [
+-        "scripts/code-map.mjs",
+-        "code-map.config.json",
+-        "scripts/code-map-launch.mjs",
+-        "scripts/code-search.mjs",
+-        "scripts/code-search-config.mjs"
+-      ],
+-      "features": [
+-        "FEAT-029"
+-      ],
+-      "status": "sound",
+-      "gap": null,
+-      "ask": null,
+-      "evidence": [
+-        "scripts/code-map.mjs"
+-      ],
+-      "auditedAt": "a2ad3f2121ae96aa0eb6e70d12d060d5918714c7",
+-      "anchors": []
+-    },
+-    {
+-      "id": "command-gate",
+-      "name": "Command gate",
+-      "metaphor": "A shared check before protected actions",
+-      "kind": "governance",
+-      "parts": [
+-        "packages/nana-pack/extensions/nana-gate.ts",
+-        "packages/nana-pack/lib/"
+-      ],
+-      "features": [
+-        "FEAT-009",
+-        "FEAT-010",
+-        "FEAT-011"
+-      ],
+-      "status": "sound",
+-      "gap": null,
+-      "ask": null,
+-      "evidence": [
+-        "packages/nana-pack/extensions/nana-gate.ts"
+-      ],
+-      "auditedAt": "a2ad3f2121ae96aa0eb6e70d12d060d5918714c7",
+-      "anchors": []
+-    },
+-    {
+-      "id": "identity-scan",
+-      "name": "Identity scan",
+-      "metaphor": "A check that keeps identity words out",
+-      "kind": "governance",
+-      "parts": [
+-        "scripts/identity-scan.mjs"
+-      ],
+-      "features": [
+-        "FEAT-002"
+-      ],
+-      "status": "sound",
+-      "gap": null,
+-      "ask": null,
+-      "evidence": [
+-        "scripts/identity-scan.mjs"
+-      ],
+-      "auditedAt": "a2ad3f2121ae96aa0eb6e70d12d060d5918714c7",
+-      "anchors": []
+-    },
+-    {
+-      "id": "writing-rule",
+-      "name": "Writing rule",
+-      "metaphor": "A shared rule for writing to the owner",
+-      "kind": "governance",
+-      "parts": [
+-        "packages/nana-pack/rules/nana-writing.md",
+-        "packages/nana-pack/bin/nana-writing.mjs",
+-        "scripts/ts-syntax-check.mjs"
+-      ],
+-      "features": [
+-        "FEAT-005"
+-      ],
+-      "status": "sound",
+-      "gap": null,
+-      "ask": null,
+-      "evidence": [
+-        "packages/nana-pack/rules/nana-writing.md"
+-      ],
+-      "auditedAt": "a2ad3f2121ae96aa0eb6e70d12d060d5918714c7",
+-      "anchors": []
+-    }
+-  ]
+-}
+diff --git a/packages/nana-pack/README.md b/packages/nana-pack/README.md
+index 40b71478..2be65c9e 100644
+--- a/packages/nana-pack/README.md
++++ b/packages/nana-pack/README.md
+@@ -482,27 +482,6 @@ and the ledger returns the reservation. A killed launcher can leave `claude` run
+ reservation, which the next admission prunes. Claude print mode supplies only its final assistant turn,
+ so a verdict written before a last tool call may be absent from the output.
+ 
+-`node bin/review-timeline.mjs --item <slug> [--repo <path>]` prints one lane's review timeline as
+-markdown: every round the ledger recorded for that item in the selected repository (the current
+-folder by default), in ledger order, each review with its short revision, role, model, verdict and
+-duration. It reads each new round's hash-addressed kept text from the tally and store, falling back
+-for old rounds to the audit log plus its one rotated generation and the output path recorded there; it
+-writes nothing. Under a sent-back review whose recorded file's last `VERDICT:` line still reads
+-`SEND-BACK`, it lists that file's MUST findings by title — a heading reading `MUST — <title>`; a bare
+-`MUST` heading or `**MUST**` line opening a section whose findings are every sibling of the first
+-item form seen in it (a deeper heading, a numbered item, a bullet, or a bold-led paragraph whose bold
+-text is not a label ending in `:`); or a line that, after an optional list marker and emphasis marks,
+-starts with `MUST —`. No SHOULD or NOTE item is ever listed. A sent-back review with no recorded file,
+-a gone file, a disagreeing last verdict, or no readable MUST states which of those holds instead of
+-findings. An unverified, no-verdict or older (version 1) review line is marked rather than
+-guessed. Every field collapses whitespace to one space, and every review file is named by its file
+-name alone — never an absolute path. Known limits: a relative recorded path, a rotated-away audit
+-generation, or an older tally line with no end time reads as no file recorded; a review file moved or
+-deleted after its run reads as gone; the timeline searches no folder but the one the ledger recorded,
+-so run it while that folder still exists (the seat runs it at land, from the session that ran the
+-reviews); a MUST layout outside the five above may read as unreadable or list a detail line; markdown
+-only, no diagram.
+-
+ ### Land helper: `bin/nana-land.mjs`
+ 
+ Feature branches (`feat/**`) run CI on their pushed tip, even when generated-file conflicts prevent GitHub's PR trigger.
+@@ -583,16 +562,8 @@ The Claude builder uses the same ancestor-only `claudeMdExcludes` policy as the
+ 
+ Before starting either runtime, lane mode prints the checked entry count, HEAD sha and attached known-bug path or `none`. It also prints one builder line with the roster's source and the entry's runtime tokens: pi's provider, model and thinking, or `claude-code <model>`. The line uses `builder (larger lanes):` when the set larger slot runs and plain `builder:` for a fallback. Sealed values live in `bin/worker-config.mjs`; changing one requires a requirements diff. Caller overrides are unsupported. The plain non-lane worker invocation is unchanged and reads no roster.
+ 
+-To check a brief without starting a builder or taking the lane lock:
+-
+-```bash
+-node "$HOME/nana-pi/packages/nana-pack/bin/brief-check.mjs" --brief <file> --tree <worktree>
+-```
+-
+ Every lane brief, including `Card: fix`, also needs `Serves: roadmap step <N>` plus one sentence on its contribution to OBJECTIVE.md, or `Serves: owner YYYY-MM-DD` plus the owner's words. Missing, empty or malformed values refuse before the lock or builder. LF, CRLF, trailing spaces or tabs and no final newline are accepted. This checks completeness, not alignment: before launch the seat re-reads the priority and judges the best use of its slot. Role and legacy workers do not require this line.
+ 
+-`brief-check` calls the same precedent, Serves and known-bug check as `pi-worker`. A relative `--brief` resolves from `--tree`; when it cannot read that brief, its `brief-check:` line names the absolute path it tried. It prints the same `pi-worker: lane refused: …` line and exits 1 on refusal, or the same `pi-worker: precedent: …; known bugs: …` launch line and exits 0 on success. It starts no builder.
+-
+ Lane launches set `NANA_WORKTREE_ROOT` and `NANA_ROLE=worker`; a Claude Code launch also sets the sealed child values described above. The gate refuses edit/write targets outside that root and the temporary roots it counts: the real `os.tmpdir()`, and on Windows a differing `TMP` too — except a temp folder that resolves to a drive or filesystem root, the home folder, or a folder above the home folder, which does not count. `/tmp` is a separate rule on every system but Windows: it counts as a temporary root regardless, even when it resolves under the home folder. Each target is judged at the path pi's own edit/write tools actually write it to — pi's `~`, `@` and `file://` forms are expanded first — and every root and target is compared by its true on-disk spelling (case, 8.3 short names, and symlinks all fold to the same real path), not by the literal string typed. This does not cover writes performed by bash or another process. The gate is advisory; the sandbox/container is the boundary.
+ 
+ Lane mode holds an exclusive-create pid lock file for the worker lifetime. Any existing lock refuses the launch, naming its path and recorded pid when readable; a later launch never reclaims it automatically. The hard-stop watcher releases only a lock that still names its pi-worker and only after the recorded builder group is gone; on Windows it keeps the lock for a builder launched through `cmd.exe`. A builder's tool command in its own process group can still outlive that builder group. Before removing a lock by hand, confirm that no builder process group or tool process for that worktree is running. The lane wall-clock ceiling is **28,800 seconds (8 hours)**; `--max-secs N` overrides it for one launch. The ceiling kills the entire builder process group and reports FAILED. If no affirmative trust record covers the worktree, the launcher prints a legacy `trust: none for <worktree>` notice and continues. The pack no longer runs per-edit commands. After taking the lock, a lane build appends a start record before the builder starts and an end record before releasing the lock on each handled exit. Its final build-record stderr line gives this build's outcome, elapsed minutes and recorded cost, followed by the lane summary.
+@@ -627,7 +598,7 @@ Claude Code log lines are unchanged: workers log on spawn and reviewers at launc
+ 
+ Lane builds share `<git common folder>/nana/build-records.jsonl` across one clone. Each schema-1 JSON line is a `start` or `end` record joined by its build id. A hard stop the detached watcher observes gets a `stopped` end with exit `-`, a null signal and matched session usage. An unpaired start is reported as `no end` and now means a build still running, an exception, or a hard stop the watcher did not observe. A Claude Code start records provider `claude-code`, its model and null thinking. Tokens and cost are field-wise sums of pi-ai Usage values in matching pi sessions, not recalculations from token buckets, so a Claude Code build's cost is unknown. Missing, unreadable or over-cap sessions leave the cost unknown and name the session folder. Record-write failures are report-only and do not stop the builder or change its result.
+ 
+-Read the clone's builds from any checkout with `node "$HOME/nana-pi/packages/nana-pack/bin/build-report.mjs" [--repo <path>] [--lane <name>]`. The report prints each build, lane totals, clone totals, unpriced builds and skipped ledger lines. It then prints land attempts, land lane lines and a land total; land records have no retention. Build records are per clone, have no retention, and cover lane-mode pi and Claude Code builders only. A stall is `failed`; `no end` does not distinguish a live build, an exception or an unobserved hard stop. The cost is pi's model-catalog figure rather than a subscription bill. A custom pi `sessionDir` setting is not followed unless `PI_CODING_AGENT_SESSION_DIR` selects it.
++Build and land records are per clone and have no retention. Build records cover lane-mode pi and Claude Code builders only. A stall is `failed`; `no end` does not distinguish a live build, an exception or an unobserved hard stop. The cost is pi's model-catalog figure rather than a subscription bill. A custom pi `sessionDir` setting is not followed unless `PI_CODING_AGENT_SESSION_DIR` selects it.
+ 
+ #### Commit-range leak guard
+ 
+@@ -635,7 +606,7 @@ Before a lane push, chain `node "$HOME/nana-pi/packages/nana-pack/bin/leak-scan.
+ 
+ The scan reads each commit's changed blobs and repository-relative names after the base/tip merge-base, not dirty worktree files. Leaks remain flagged when later commits clean or delete them. Deletion entries are excluded and renames use the new path. Hits and skips include the commit's short hash beside the path. Identity hits carry only the word index and count; literal home and temp-root hits carry only a kind and count. Every platform matches both given and real-path spellings of home and temp. Windows recognizes native, slash and msys forms case-insensitively; a machine-path match needs a separator, quote, whitespace or end boundary. The sealed cap in `lib/leak-scan-config.mjs` is 4194304 bytes per file, checked before requesting blob content. Each hit and skip prints a line, followed by a summary. Exit 0 means clean, 1 means hits or unread skips, and 2 means usage or scan unavailable. A skip blocks: the seat can inspect that file and push by hand.
+ 
+-At normal lane build end, pi-worker scans `buildStart.tip..HEAD` before appending the record. Its optional `leaks` field holds `{hits, skipped}` or `{unavailable}`. The same diagnostic lines follow the build-end line on stderr with `pi-worker: ` prefixes, without changing outcome or exit. Plain and role workers do not scan; hard-stop watcher records have no scan. Build-report and product-report keep their existing output when reading records with or without this field.
++At normal lane build end, pi-worker scans `buildStart.tip..HEAD` before appending the record. Its optional `leaks` field holds `{hits, skipped}` or `{unavailable}`. The same diagnostic lines follow the build-end line on stderr with `pi-worker: ` prefixes, without changing outcome or exit. Plain and role workers do not scan; hard-stop watcher records have no scan. Product-report keeps its existing output when reading records with or without this field.
+ 
+ This is a seat-chained gate, not an enforced hook. It retains the identity tokenizer's gaps and misses encoded machine paths such as JSON-escaped Windows paths and file URLs whose separators are encoded. Seat rule copies refresh on the next setup install. Committed logs use repo-relative paths, `~` or `$TMPDIR` instead of absolute machine paths.
+ 
+@@ -849,18 +820,6 @@ Red or missing required main CI blocks the next nana-pi land; `--fixes-red` perm
+ Feature pushes, non-feature PRs and fork PRs run macOS and Linux lane packs, selected Windows tests and macOS install checks; main pushes retain full Windows shards and install checks.
+ Tests: `tests/main-ci.test.mjs` injects gh and fixture records without network calls.
+ 
+-## HANDOFF frontier checker (`bin/nana-frontier.mjs`)
+-
+-This report-only CLI checks a HANDOFF document's 1,200-word budget and frontier structure: multi-line entries beneath Landed headings, landed markers in Next or Open for the owner, unresolved numbered references, overdue explicit dates, and missing Open for the owner tags. It also checks the document's size against one default read (51,200 bytes or 2,000 lines: pi 1.0.2's read tool limits, the smaller of the two seats' limits), and reports a Where things stand, Next or Open for the owner section placed after a Landed or Carried residuals heading or ending past that read.
+-
+-```bash
+-node packages/nana-pack/bin/nana-frontier.mjs HANDOFF.md
+-node packages/nana-pack/bin/nana-frontier.mjs --today 2026-10-06 HANDOFF.md
+-node packages/nana-pack/bin/nana-frontier.mjs --strict HANDOFF.md
+-```
+-
+-It prints `file:line: kind: detail` findings and a summary. The default clock uses the current UTC date; `--today` injects a deterministic `YYYY-MM-DD` date. Findings do not change the default exit status; `--strict` exits nonzero when findings exist. A blank line ends a list entry, so a later indented paragraph is not joined to it. Tests: `packages/nana-pack/tests/frontier.test.mjs`.
+-
+ ## Writing checker (`bin/nana-writing.mjs`) — adopted, report-only
+ 
+ Zero-dep, Node only, cross-platform; the pure checks live in
+diff --git a/packages/nana-pack/bin/brief-check.mjs b/packages/nana-pack/bin/brief-check.mjs
+deleted file mode 100755
+index 01bfb9e5..00000000
+--- a/packages/nana-pack/bin/brief-check.mjs
++++ /dev/null
+@@ -1,50 +0,0 @@
+-#!/usr/bin/env node
+-/**
+- * @module packages/nana-pack/bin/brief-check.mjs
+- * @purpose Check a lane brief's precedent and known-bug context without starting a builder.
+- * @inputs argv (--brief <file> --tree <worktree>), the brief, and the worktree HEAD.
+- * @outputs The same precedent refusal or launch line pi-worker emits for that brief and worktree.
+- * @effects disk (reads paths), process (runs git and writes stderr)
+- * @errors Exit 1 on invalid arguments, unreadable paths, or a refused brief; otherwise exit 0.
+- */
+-import { readFileSync, realpathSync } from "node:fs";
+-import * as path from "node:path";
+-import { execFileSync } from "node:child_process";
+-import { checkBriefForLaunch } from "../lib/brief-precedent.mjs";
+-
+-const USAGE = "usage: brief-check.mjs --brief <file> --tree <worktree>\n";
+-const args = process.argv.slice(2);
+-const values = new Map();
+-let invalid = args.length !== 4;
+-for (let index = 0; index < args.length; index += 2) {
+-	const flag = args[index];
+-	const value = args[index + 1];
+-	if ((flag !== "--brief" && flag !== "--tree") || !value || value.startsWith("-") || values.has(flag)) invalid = true;
+-	else values.set(flag, value);
+-}
+-if (invalid || !values.has("--brief") || !values.has("--tree")) {
+-	process.stderr.write(USAGE);
+-	process.exit(1);
+-}
+-
+-let worktreeRoot;
+-try { worktreeRoot = realpathSync(path.resolve(values.get("--tree"))); }
+-catch {
+-	process.stderr.write("brief-check: worktree does not exist or is unreadable\n");
+-	process.exit(1);
+-}
+-const briefPath = path.resolve(worktreeRoot, values.get("--brief"));
+-try { readFileSync(briefPath); }
+-catch {
+-	process.stderr.write(`brief-check: cannot read brief at ${briefPath}; a relative --brief resolves from --tree\n`);
+-	process.exit(1);
+-}
+-const result = checkBriefForLaunch({
+-	briefPath,
+-	worktreeRoot,
+-	gitRunner: (gitArgs, options = {}) => execFileSync("git", gitArgs, {
+-		cwd: worktreeRoot, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], ...options,
+-	}),
+-});
+-process.stderr.write(`${result.line}\n`);
+-process.exit(result.ok ? 0 : 1);
+diff --git a/packages/nana-pack/bin/build-report.mjs b/packages/nana-pack/bin/build-report.mjs
+deleted file mode 100644
+index ab6def1e..00000000
+--- a/packages/nana-pack/bin/build-report.mjs
++++ /dev/null
+@@ -1,75 +0,0 @@
+-#!/usr/bin/env node
+-/**
+- * @module packages/nana-pack/bin/build-report.mjs
+- * @purpose Print clone-shared build and land records as attempt, lane, and total lines.
+- * @inputs argv (--repo <path>, --lane <name>), repository identity from repoKeyOf, and bounded build and land ledgers.
+- * @outputs Build lines followed by land attempt, lane, total, or unavailable lines; runBuildReport for bounded tests.
+- * @effects process (git repository lookup), disk (bounded ledger and matching session reads)
+- * @errors Return/exit 1 on invalid arguments, a non-repository --repo, or an unreadable/over-cap build ledger; land-ledger failures report with exit 0.
+- */
+-import * as fs from "node:fs";
+-import * as path from "node:path";
+-import { fileURLToPath } from "node:url";
+-
+-import { buildRecordsPath, buildReportLines, readBuildLedger } from "../lib/build-records.mjs";
+-import { BUILD_LEDGER_READ_MAX_BYTES } from "../lib/build-records-config.mjs";
+-import { landRecordsPath, landReportLines, readLandLedger } from "../lib/land-records.mjs";
+-import { LAND_LEDGER_READ_MAX_BYTES } from "../lib/land-records-config.mjs";
+-import { repoKeyOf } from "./review-round.mjs";
+-
+-/** Run the report with injectable writers and ledger cap; return the process status. */
+-export function runBuildReport(args, {
+-	cwd = process.cwd(),
+-	stdout = process.stdout,
+-	stderr = process.stderr,
+-	ledgerReadMaxBytes = BUILD_LEDGER_READ_MAX_BYTES,
+-	landLedgerReadMaxBytes = LAND_LEDGER_READ_MAX_BYTES,
+-} = {}) {
+-	let repoPath = cwd;
+-	let lane = null;
+-	let invalid = false;
+-	for (let index = 0; index < args.length; index += 2) {
+-		const flag = args[index];
+-		const value = args[index + 1];
+-		if ((flag !== "--repo" && flag !== "--lane") || !value || value.startsWith("-") || (flag === "--repo" && repoPath !== cwd) || (flag === "--lane" && lane !== null)) invalid = true;
+-		else if (flag === "--repo") repoPath = value;
+-		else lane = value;
+-	}
+-	if (invalid || args.length % 2 !== 0) {
+-		stderr.write("build-report: usage: build-report.mjs [--repo <path>] [--lane <name>]\n");
+-		return 1;
+-	}
+-	let common;
+-	try { common = repoKeyOf(path.resolve(cwd, repoPath)).replace(/^git:/, ""); }
+-	catch {
+-		stderr.write(`build-report: --repo is not a git repository: ${repoPath}\n`);
+-		return 1;
+-	}
+-	let buildLines;
+-	try {
+-		const ledger = readBuildLedger(buildRecordsPath(common), { maxBytes: ledgerReadMaxBytes });
+-		buildLines = buildReportLines(ledger.records, { badLines: ledger.badLines, lane }).lines;
+-	} catch (error) {
+-		stderr.write(`build-report: ${error.message}\n`);
+-		return 1;
+-	}
+-	const lines = [...buildLines];
+-	try {
+-		const ledger = readLandLedger(landRecordsPath(common), { maxBytes: landLedgerReadMaxBytes });
+-		if (ledger.records.length || ledger.badLines) lines.push(...landReportLines(ledger.records, { badLines: ledger.badLines, lane }).lines);
+-	} catch (error) {
+-		lines.push(`land records unavailable: ${error.message}`);
+-	}
+-	stdout.write(`${lines.join("\n")}\n`);
+-	return 0;
+-}
+-
+-function isMain() {
+-	if (!process.argv[1]) return false;
+-	try {
+-		const invoked = process.platform === "win32" ? fs.realpathSync.native(process.argv[1]) : fs.realpathSync(process.argv[1]);
+-		const module = process.platform === "win32" ? fs.realpathSync.native(fileURLToPath(import.meta.url)) : fs.realpathSync(fileURLToPath(import.meta.url));
+-		return process.platform === "win32" ? invoked.toLowerCase() === module.toLowerCase() : invoked === module;
+-	} catch { return path.resolve(process.argv[1]) === fileURLToPath(import.meta.url); }
+-}
+-if (isMain()) process.exitCode = runBuildReport(process.argv.slice(2));
+diff --git a/packages/nana-pack/bin/nana-frontier.mjs b/packages/nana-pack/bin/nana-frontier.mjs
+deleted file mode 100644
+index 04fa5c4a..00000000
+--- a/packages/nana-pack/bin/nana-frontier.mjs
++++ /dev/null
+@@ -1,49 +0,0 @@
+-#!/usr/bin/env node
+-/**
+- * @module packages/nana-pack/bin/nana-frontier.mjs
+- * @purpose Reports structural drift in a HANDOFF frontier without changing the document.
+- * @inputs a HANDOFF path, optional --today YYYY-MM-DD clock and optional --strict flag
+- * @outputs one file:line finding per issue followed by a summary; strict mode sets failure status
+- * @effects disk (reads the named HANDOFF)
+- * @errors unreadable input and malformed options or dates are reported; errors exit nonzero only in strict mode
+- */
+-import * as fs from "node:fs";
+-import { checkFrontier, frontierSummaryLine, isDate } from "../lib/frontier-check.mjs";
+-
+-const args = process.argv.slice(2);
+-let strict = args.includes("--strict");
+-let today = new Date().toISOString().slice(0, 10);
+-let file = null;
+-for (let i = 0; i < args.length; i++) {
+-	if (args[i] === "--strict") strict = true;
+-	else if (args[i] === "--today" && args[i + 1]) today = args[++i];
+-	else if (args[i].startsWith("--today=")) today = args[i].slice(8);
+-	else if (args[i].startsWith("-")) {
+-		console.error(`unknown option: ${args[i]}`);
+-		process.exit(strict ? 1 : 0);
+-	} else if (file === null) file = args[i];
+-	else {
+-		console.error("expected one HANDOFF path");
+-		process.exit(strict ? 1 : 0);
+-	}
+-}
+-if (!isDate(today)) {
+-	console.error(`invalid --today date: ${today}`);
+-	process.exit(strict ? 1 : 0);
+-}
+-if (!file) {
+-	console.error("usage: nana-frontier.mjs [--strict] [--today YYYY-MM-DD] <HANDOFF.md>");
+-	process.exit(strict ? 1 : 0);
+-}
+-let text;
+-try {
+-	text = fs.readFileSync(file, "utf8");
+-} catch (error) {
+-	console.log(`${file}:0: error: ${error.message}`);
+-	console.log("summary findings=1");
+-	process.exit(strict ? 1 : 0);
+-}
+-const result = checkFrontier(text, today);
+-for (const finding of result.findings) console.log(`${file}:${finding.line}: ${finding.kind}: ${finding.detail}`);
+-console.log(frontierSummaryLine(result));
+-process.exitCode = strict && result.findings.length > 0 ? 1 : 0;
+diff --git a/packages/nana-pack/bin/review-timeline.mjs b/packages/nana-pack/bin/review-timeline.mjs
+deleted file mode 100644
+index 28beb97c..00000000
+--- a/packages/nana-pack/bin/review-timeline.mjs
++++ /dev/null
+@@ -1,171 +0,0 @@
+-#!/usr/bin/env node
+-/**
+- * @module packages/nana-pack/bin/review-timeline.mjs
+- * @purpose Print one lane's recorded review rounds, in ledger order, with the MUST findings a
+- *  sent-back review's kept text or legacy recorded file states.
+- * @inputs argv (--item <slug> [--repo <path>]), the user-scope review ledger (tally, kept-text store
+- *  and audit log through readRounds/ledgerPaths), and legacy review files the audit log recorded
+- * @outputs markdown on stdout; one stderr message and exit 1 on bad input or nothing to print
+- * @effects disk (reads the ledger and recorded review files only)
+- * @errors exit 1 with one message, no stack, on a missing or blank --item, a non-git --repo, a
+- *  malformed tally, or no recorded review for the selected item and repository
+- */
+-import { existsSync, readFileSync } from "node:fs";
+-import { basename, isAbsolute, resolve } from "node:path";
+-import { canonicalItem, ledgerPaths, readReviewText, readRounds, repoKeyOf, reviewTextPath } from "./review-round.mjs";
+-import { readBounded } from "../lib/bounded-read.mjs";
+-import { mustTitlesOf, verdictWordOf } from "../lib/review-findings.mjs";
+-import {
+-	MARK_NO_VERDICT,
+-	MARK_UNVERIFIED,
+-	MISSING_FIELD,
+-	REVIEW_TIMELINE_STATEMENTS,
+-	SHORT_REVISION_CHARS,
+-	WORD_MUST,
+-	WORD_SEND_BACK,
+-} from "../lib/review-timeline-config.mjs";
+-
+-function optValue(argv, name) {
+-	const i = argv.indexOf(name);
+-	return i >= 0 ? argv[i + 1] : undefined;
+-}
+-
+-const collapse = (s) => String(s ?? "").replace(/\s+/g, " ").trim();
+-
+-function formatDuration(ms) {
+-	if (!Number.isFinite(ms)) return null;
+-	const totalSec = Math.max(0, Math.round(ms / 1000));
+-	const h = Math.floor(totalSec / 3600);
+-	const m = Math.floor((totalSec % 3600) / 60);
+-	const s = totalSec % 60;
+-	return h >= 1 ? `${h}h ${String(m).padStart(2, "0")}m` : `${m}m ${String(s).padStart(2, "0")}s`;
+-}
+-
+-/** Every verdict / verdict-unverified audit record from the current log and its one rotated
+- *  generation, skipping a line that does not parse. Read-only. */
+-function readAuditRecords(home) {
+-	const p = ledgerPaths(home);
+-	const out = [];
+-	for (const file of [p.rotated, p.audit]) {
+-		if (!existsSync(file)) continue;
+-		for (const line of readFileSync(file, "utf8").split("\n")) {
+-			if (!line.trim()) continue;
+-			let rec;
+-			try {
+-				rec = JSON.parse(line);
+-			} catch {
+-				continue;
+-			}
+-			if (rec && (rec.kind === "verdict" || rec.kind === "verdict-unverified")) out.push(rec);
+-		}
+-	}
+-	return out;
+-}
+-
+-const auditKey = (r) => [r.repo, r.item, r.revision, r.role, r.endedAt].join("\u0000");
+-
+-/** The absolute recorded output path for a tally row, or null when none is recorded (no joining
+- *  audit record, or its `out` is not absolute). */
+-function recordedFileOf(row, auditByKey) {
+-	const out = auditByKey.get(auditKey(row))?.out;
+-	return out && isAbsolute(out) ? out : null;
+-}
+-
+-/** The lines describing a sent-back review's own findings, or the single R-1562 line stating why
+- *  none could be read. A modern tally line never falls back to its audit path. */
+-function findingsLines(row, auditByKey, home) {
+-	let file;
+-	let name;
+-	let text;
+-	let kept = false;
+-	if (Object.hasOwn(row, "text")) {
+-		kept = true;
+-		file = reviewTextPath(home, row.text);
+-		name = file ? basename(file) : "kept review text";
+-		try {
+-			const stored = readReviewText(home, row.text);
+-			if (!stored) return [`  - review file: ${name} (${REVIEW_TIMELINE_STATEMENTS.keptTextGone})`];
+-			text = stored.text;
+-		} catch {
+-			return [`  - review file: ${name} (${REVIEW_TIMELINE_STATEMENTS.keptTextGone})`];
+-		}
+-	} else {
+-		file = recordedFileOf(row, auditByKey);
+-		if (!file) return [`  - ${REVIEW_TIMELINE_STATEMENTS.noFileRecorded}`];
+-		name = basename(file);
+-		if (!existsSync(file)) return [`  - review file: ${name} (${REVIEW_TIMELINE_STATEMENTS.fileGone})`];
+-		try {
+-			text = readBounded(file).toString("utf8");
+-		} catch {
+-			return [`  - review file: ${name} (${REVIEW_TIMELINE_STATEMENTS.fileGone})`];
+-		}
+-	}
+-	if (verdictWordOf(text) !== WORD_SEND_BACK) {
+-		const statement = kept ? REVIEW_TIMELINE_STATEMENTS.keptVerdictDisagrees : REVIEW_TIMELINE_STATEMENTS.verdictDisagrees;
+-		return [`  - review file: ${name} (${statement})`];
+-	}
+-	const titles = mustTitlesOf(text);
+-	if (titles.length === 0) return [`  - review file: ${name} (${REVIEW_TIMELINE_STATEMENTS.noMustReadable})`];
+-	return [`  - review file: ${name}`, ...titles.map((t) => `    - ${WORD_MUST} — ${t}`)];
+-}
+-
+-function reviewLine(row) {
+-	const model = collapse(row.model) || MISSING_FIELD;
+-	const verdict = row.verdict ? collapse(row.verdict) : MARK_NO_VERDICT;
+-	const duration = formatDuration(row.durationMs);
+-	const marks = [];
+-	if (row.unverified) marks.push(MARK_UNVERIFIED);
+-	const markText = marks.length ? ` (${marks.join("; ")})` : "";
+-	return `- role: ${collapse(row.role) || MISSING_FIELD} · model: ${model} · verdict: ${verdict} · duration: ${duration ?? MISSING_FIELD}${markText}`;
+-}
+-
+-/** Group rows into rounds numbered by each revision's first appearance, tally order preserved
+- *  inside a round, then render the markdown timeline. Pure given its inputs. */
+-function render(item, rows, auditByKey, home) {
+-	const roundOf = new Map();
+-	const buckets = new Map();
+-	for (const row of rows) {
+-		if (!roundOf.has(row.revision)) roundOf.set(row.revision, roundOf.size + 1);
+-		const n = roundOf.get(row.revision);
+-		if (!buckets.has(n)) buckets.set(n, []);
+-		buckets.get(n).push(row);
+-	}
+-	const lines = [`# Review timeline — ${item}`, ""];
+-	for (const n of [...buckets.keys()].sort((a, b) => a - b)) {
+-		const bucket = buckets.get(n);
+-		lines.push(`## Round ${n} — ${String(bucket[0].revision).slice(0, SHORT_REVISION_CHARS)}`, "");
+-		for (const row of bucket) {
+-			lines.push(reviewLine(row));
+-			if (row.verdict === WORD_SEND_BACK) lines.push(...findingsLines(row, auditByKey, home));
+-		}
+-		lines.push("");
+-	}
+-	return lines.join("\n").replace(/\n+$/, "\n");
+-}
+-
+-function main() {
+-	const argv = process.argv.slice(2);
+-	const rawItem = optValue(argv, "--item");
+-	const repoOpt = optValue(argv, "--repo");
+-	if (!rawItem || !rawItem.trim()) throw new Error("--item <slug> is required");
+-	const item = canonicalItem(rawItem);
+-	let repo;
+-	try {
+-		repo = repoKeyOf(resolve(repoOpt ?? process.cwd()));
+-	} catch (e) {
+-		throw new Error(repoOpt ? `--repo is not a git repository: ${repoOpt}` : e.message);
+-	}
+-	const home = process.env.HOME ?? process.env.USERPROFILE;
+-	const rows = readRounds(home, { repo, item });
+-	if (rows.length === 0) throw new Error(`no review recorded for item ${JSON.stringify(rawItem)} in this repository`);
+-	const auditByKey = new Map();
+-	for (const rec of readAuditRecords(home)) auditByKey.set(auditKey(rec), rec);
+-	process.stdout.write(render(item, rows, auditByKey, home));
+-}
+-
+-try {
+-	main();
+-} catch (e) {
+-	process.stderr.write(`review-timeline: ${e.message}\n`);
+-	process.exit(1);
+-}
+diff --git a/packages/nana-pack/lib/review-timeline-config.mjs b/packages/nana-pack/lib/review-timeline-config.mjs
+index 40f5c71d..1931a167 100644
+--- a/packages/nana-pack/lib/review-timeline-config.mjs
++++ b/packages/nana-pack/lib/review-timeline-config.mjs
+@@ -1,40 +1,14 @@
+ /**
+  * @module packages/nana-pack/lib/review-timeline-config.mjs
+- * @purpose Tunables, contract words and fixed statements the review timeline prints, each with its
+- *  provenance, so no inline literal carries review-timeline's behavior at its point of use.
++ * @purpose Bound finding titles and name the MUST classification used by review findings.
+  * @inputs none
+- * @outputs SHORT_REVISION_CHARS, FINDING_MAX_CHARS, WORD_MUST, WORD_SHOULD, WORD_NOTE, WORD_SEND_BACK,
+- *  REVIEW_TIMELINE_STATEMENTS, MARK_UNVERIFIED, MARK_NO_VERDICT, MISSING_FIELD
++ * @outputs FINDING_MAX_CHARS, WORD_MUST
+  * @effects none
+  * @errors none
+  */
+ 
+-/** chosen (review-timeline): 12 characters keep a revision recognizable in a compact timeline. */
+-export const SHORT_REVISION_CHARS = 12;
+-
+-/** chosen (2026-10-19): long enough to keep a reviewer's own finding title readable end to end,
+- *  short enough that one finding cannot grow into the rest of the timeline's budget. */
++/** chosen (2026-10-19): keep a reviewer's finding title readable without unbounded output. */
+ export const FINDING_MAX_CHARS = 200;
+ 
+-/** contract: prompts/review-standard.md ("Classify each finding MUST, SHOULD or NOTE", the
+- *  `VERDICT: LAND` / `VERDICT: SEND-BACK` line). */
++/** contract: prompts/review-standard.md (Classify each finding MUST, SHOULD or NOTE). */
+ export const WORD_MUST = "MUST";
+-export const WORD_SHOULD = "SHOULD";
+-export const WORD_NOTE = "NOTE";
+-export const WORD_SEND_BACK = "SEND-BACK";
+-
+-/** contract: R-1562 — the four cases a sent-back review's findings can fail to read, stated in
+- *  place of findings instead of silently printing none. */
+-export const REVIEW_TIMELINE_STATEMENTS = Object.freeze({
+-	noFileRecorded: "no review file recorded",
+-	fileGone: "review file gone",
+-	verdictDisagrees: "the file's verdict disagrees with the ledger",
+-	keptVerdictDisagrees: "the kept text's verdict disagrees with the ledger: the two verdict parsers drifted",
+-	keptTextGone: "kept review text gone",
+-	noMustReadable: "no MUST readable",
+-});
+-
+-/** contract: R-1563 — the marks a review's own line carries. */
+-export const MARK_UNVERIFIED = "unverified";
+-export const MARK_NO_VERDICT = "no verdict";
+-export const MISSING_FIELD = "-";
+diff --git a/packages/nana-pack/lib/test-packs-config.mjs b/packages/nana-pack/lib/test-packs-config.mjs
+index d8b07364..2497272a 100644
+--- a/packages/nana-pack/lib/test-packs-config.mjs
++++ b/packages/nana-pack/lib/test-packs-config.mjs
+@@ -35,7 +35,6 @@ export const TEST_PACKS = Object.freeze({
+   "packages/nana-pack/tests/bounded-read.test.mjs": "land",
+   "packages/nana-pack/tests/brief-check.test.mjs": "land",
+   "packages/nana-pack/tests/build-records.test.mjs": "module",
+-  "packages/nana-pack/tests/build-report.test.mjs": "module",
+   "packages/nana-pack/tests/builder-context.test.mjs": "module",
+   "packages/nana-pack/tests/ci-records.test.mjs": "module",
+   "packages/nana-pack/tests/ci-wait.test.mjs": "main",
+@@ -45,7 +44,6 @@ export const TEST_PACKS = Object.freeze({
+   "packages/nana-pack/tests/code-map-launch.test.mjs": "module",
+   "packages/nana-pack/tests/code-map.test.mjs": "module",
+   "packages/nana-pack/tests/code-search.test.mjs": "module",
+-  "packages/nana-pack/tests/component-audit.test.mjs": "module",
+   "packages/nana-pack/tests/config-display-text.test.mjs": "module",
+   "packages/nana-pack/tests/config-gate-fallback.test.mjs": "land",
+   "packages/nana-pack/tests/config-handlers-malformed.test.mjs": "land",
+@@ -148,7 +146,6 @@ export const TEST_PACKS = Object.freeze({
+   "packages/nana-pack/tests/review-round.test.mjs": "module",
+   "packages/nana-pack/tests/review-s

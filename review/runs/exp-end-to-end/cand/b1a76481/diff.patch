@@ -1,0 +1,152 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index c94d6356..4b7f0fab 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -97,6 +97,7 @@ pi deliberately has no user-level `AGENTS.md`; shared auto-memory and nana-soul
+ - Land checklist: resolve review findings or record residuals at point of use; use `nana-land` with a clean `main` checkout and clean source, verified review rounds, and the suite on the reviewed tip; rerun the suite if either checkout changes, and rely on the helper's immediate pre-merge checks, ff-only merge, and containment verification. Every commit reaching main must be covered by a revision every reviewer accepted; there are no exemptions, and never commit directly to main. Put HANDOFF and session notes in the reviewed change before its final round; nothing is written after a land. For a confirmation round over cap, use the standard reason: `confirmation round on the final tip after fixes to named findings or a merge of current main`. Cleanup is a separate operation, only for a clean `feat/<lane>` worktree contained in `main`. Then run map, README, and locked full-suite checks; commit explicit paths and report evidence.
+ - Default pattern: a change that touches code with tests goes through the pattern; questions and one-line fixes get a direct answer. The builder, reviewer and land models come from this machine's roster, printed by `node "$HOME/nana-pi/packages/nana-pack/bin/nana-roster.mjs"`. Where pi-worker and pi-review are not on PATH (Windows), run them as `node "$HOME/nana-pi/packages/nana-pack/bin/pi-worker.mjs"` and `node "$HOME/nana-pi/packages/nana-pack/bin/pi-review.mjs"` with the same arguments.
+ - Seat land review: when the roster sets no land model (it prints `land: seat`), the seat writes its land review as `docs/reviews/<lane>-<date>/seat-land.md` in the lane's reviewed change before the final round; the independent slice review still covers every land.
++- Seat guide: while a builder or reviewer runs, the seat does not read or judge its partial work, and it acts when the run completes. The full guide is `$HOME/nana-pi/packages/nana-setup/claude/rules/nana-seat.md`; Claude Code loads it as a rule.
+ - Project-specific overrides belong in that project's own section AFTER this marker region; `nana-setup project` replaces everything between the markers.
+ <!-- nana:working-under-nana-pi end -->
+ 
+diff --git a/docs/code-map.md b/docs/code-map.md
+index 9deda2ad..620a7967 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -5,7 +5,7 @@ contract header at the top of each module; `npm run map:check` fails when this f
+ and the code disagree (G-009, G-010). `npm run map:impact <file...>` prints a
+ change's transitive callers and callees (G-011).
+ 
+-Covers `scripts`, `apps/desk`, `apps/bench`, `packages/nana-pack/lib`, `packages/nana-pack/bin`, `packages/nana-pack/extensions`, `packages/nana-knowledge/lib`, `packages/nana-knowledge/bin`, `packages/nana-knowledge/extensions`, `packages/nana-stage/lib`, `packages/nana-stage/extensions`, `packages/nana-setup/lib`, `packages/nana-setup/bin`, `packages/nana-setup/claude/hooks`, `packages/nana-pack/tests`, `packages/nana-knowledge/tests`, `packages/nana-stage/tests`, `packages/nana-setup/tests`, `apps/desk/test`, `apps/bench/test` — 263 modules, as declared in
++Covers `scripts`, `apps/desk`, `apps/bench`, `packages/nana-pack/lib`, `packages/nana-pack/bin`, `packages/nana-pack/extensions`, `packages/nana-knowledge/lib`, `packages/nana-knowledge/bin`, `packages/nana-knowledge/extensions`, `packages/nana-stage/lib`, `packages/nana-stage/extensions`, `packages/nana-setup/lib`, `packages/nana-setup/bin`, `packages/nana-setup/claude/hooks`, `packages/nana-pack/tests`, `packages/nana-knowledge/tests`, `packages/nana-stage/tests`, `packages/nana-setup/tests`, `apps/desk/test`, `apps/bench/test` — 264 modules, as declared in
+ `code-map.config.json`.
+ 
+ **Layer direction** (G-007): a module may import from its own layer or the one
+@@ -2474,6 +2474,16 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **callers** — —
+ - **callees** — `packages/nana-setup/lib/paths.mjs`, `packages/nana-setup/lib/retired.mjs`, `packages/nana-setup/lib/steps.mjs`, `packages/nana-setup/tests/stub-pi.mjs`, `packages/nana-setup/tests/tmp-dir.mjs`
+ 
++### `packages/nana-setup/tests/seat-rule.test.mjs`
++
++- **purpose** — Pins that the seat guide opens with exactly one scope sentence and carries each of its eight rules exactly once, with no other bullet.
++- **inputs** — packages/nana-setup/claude/rules/nana-seat.md
++- **outputs** — PASS/FAIL lines per check on stdout, and exit 1 when any check fails
++- **effects** — disk (reads the guide file)
++- **errors** — a failed check prints FAIL with the observed value and the run exits 1; a missing guide file reads as empty text, so every check below fails
++- **callers** — —
++- **callees** — —
++
+ ### `packages/nana-setup/tests/settings-merge.test.mjs`
+ 
+ - **purpose** — Pins that the settings.json merge adds active hooks and removes only the exact retired hook — other people's hooks, keys and ordering survive, an unparsable or unrecognised file stops the installer before anything moves, and the write is atomic
+diff --git a/packages/nana-setup/README.md b/packages/nana-setup/README.md
+index 23d48998..e2bbd1b7 100644
+--- a/packages/nana-setup/README.md
++++ b/packages/nana-setup/README.md
+@@ -37,6 +37,7 @@ macOS, only against the real home).
+ | `claude/hooks/nana-objective.mjs`, `claude/hooks/nana-adoption.mjs`, `claude/hooks/nana-shared-memory.mjs`, `claude/hooks/verifier-pipe.mjs` | `~/.claude/hooks/` | **symlink** into `claude/hooks/` on POSIX — a `git pull` updates them |
+ | `claude/rules/nana-soul.md` (the identity) | `~/.claude/rules/` | **symlink** into `claude/rules/` |
+ | `claude/rules/nana-standards.md` (the coding standards) | `~/.claude/rules/` | **symlink** into `claude/rules/` — requirement-first, no inline tunables, one purpose per module with the six-tag header, the code map kept current, status honesty. Generic, language-agnostic; it does not repeat `claude/rules/nana-soul.md` |
++| `claude/rules/nana-seat.md` (running builders and reviewers) | `~/.claude/rules/` | **symlink** into `claude/rules/` — the seat guide: background launches, no reading or judging partial work mid-run, verify once at the end |
+ | `packages/nana-pack/rules/nana-writing.md` (writing for Jake — trial, 2026-10-04) | `~/.claude/rules/nana-writing.md` | **symlink** — sourced from `packages/nana-pack/rules/`, not this package's own `claude/rules/`, because the `nana-writing` pack extension reads the SAME file for pi (one source, two runtimes — design-ruling.md Amendment 1, 2026-10-04, §A1) |
+ | `requirements`, `spec`, `py-lint`, `py-review`, `py-test` skills | matching `~/.claude/skills/<name>` | **symlinks** to the same runtime-neutral `packages/nana-pack/skills/<name>` directories pi reads. Recognized stale nana-dev-kit copies are moved to dated backups outside the active skills root before linking; unknown or edited directories are left untouched and doctor reads ✗. The `scaffold-*` and `adopt-*` skills remain pi-only because they assume pi |
+ | retired nana-dev-kit and broken Codex imports | `~/.claude/backups/` or `~/.agents/backups/` | recognized artifacts move to `<YYYY-MM-DD>-retired/` only after lstat and provenance checks; unknown content stays in place. `~/.agents/skills/synced/` is excluded. Existing repository context-warning markers are not scanned; install prints a reminder to remove them manually |
+diff --git a/packages/nana-setup/claude/rules/nana-seat.md b/packages/nana-setup/claude/rules/nana-seat.md
+new file mode 100644
+index 00000000..a037d896
+--- /dev/null
++++ b/packages/nana-setup/claude/rules/nana-seat.md
+@@ -0,0 +1,12 @@
++# Nana — Running builders and reviewers
++
++This rule is for the seat, the session that launches builders and reviewers; a session started as a builder or reviewer skips it.
++
++- In Claude Code, launch each builder or reviewer as a background task and end your turn. In pi, run it as one foreground command with no timeout.
++- While a builder or reviewer runs, do not read or judge its partial output, transcript, diffs or test results. Do not re-run its checks before it ends.
++- Leave a running builder or reviewer alone until its completion notification arrives or a monitor reports a failure or a stall. Then act in that turn.
++- Verify once, when the build ends. Re-run the seat checks your brief names, read the builder's report, and look at every page or command output the change produces.
++- After any change of your own to code or tests, re-run the lane's mutation runner before the review.
++- Send findings on a build back in the next brief instead of fixing the builder's work yourself.
++- Keep at most two lanes in flight, a nana default. While one runs, work the other or end your turn.
++- The builder preamble holds the builder's rules and the review standard holds the reviewer's. Judge review findings by the review standard, and restate neither in a brief.
+diff --git a/packages/nana-setup/lib/state-manifest.mjs b/packages/nana-setup/lib/state-manifest.mjs
+index ee9d064e..11cbf1c7 100644
+--- a/packages/nana-setup/lib/state-manifest.mjs
++++ b/packages/nana-setup/lib/state-manifest.mjs
+@@ -56,7 +56,7 @@ export function stateRows(layout) {
+   seed("subagent config.json", layout.subagentConfig, SUBAGENT_CONFIG_SEED, "rebuildable");
+   seed("reviewer.md", layout.reviewerAgent, REVIEWER_SEED, "rebuildable");
+   for (const name of ["nana-objective.mjs", "nana-adoption.mjs", "nana-shared-memory.mjs", "verifier-pipe.mjs"]) rebuild(`hook ${name}`, p(layout.hooksDir, name));
+-  for (const name of ["nana-soul.md", "nana-standards.md", "nana-writing.md"]) rebuild(`rule link ${name}`, p(layout.rulesDir, name));
++  for (const name of ["nana-soul.md", "nana-standards.md", "nana-writing.md", "nana-seat.md"]) rebuild(`rule link ${name}`, p(layout.rulesDir, name));
+   for (const name of ["requirements", "spec", "py-lint", "py-review", "py-test"]) rebuild(`skill link ${name}`, p(layout.skillsDir, name));
+   for (const name of ["pi-review", "pi-worker", "nana-land", "nana-setup"]) rebuild(`bin link ${name}`, p(layout.binDir, name));
+   rebuild("desk plist", layout.plistPath, "plist", "nana-setup");
+diff --git a/packages/nana-setup/lib/steps.mjs b/packages/nana-setup/lib/steps.mjs
+index f71708cd..9980d791 100644
+--- a/packages/nana-setup/lib/steps.mjs
++++ b/packages/nana-setup/lib/steps.mjs
+@@ -45,7 +45,7 @@ export const HOOKS = ["nana-objective.mjs", "nana-adoption.mjs", "nana-shared-me
+ const RETIRED_HOOKS = ["nana-objective.sh", "nana-adoption.sh", "nana-shared-memory.sh"];
+ /** The rules installed into ~/.claude/rules, each a symlink into claude/rules/ here —
+  *  except nana-writing.md, sourced from the pack (see ruleSource below; Amendment 1, §A1). */
+-export const CLAUDE_RULES = ["nana-soul.md", "nana-standards.md", "nana-writing.md"];
++export const CLAUDE_RULES = ["nana-soul.md", "nana-standards.md", "nana-writing.md", "nana-seat.md"];
+ /** nana-writing.md ships with the pack, not with this package, because the pi half (the
+  *  nana-writing.ts extension) reads the SAME file — one source for both runtimes, the way
+  *  PACK_SKILLS_DIR already shares the requirements skill (design-ruling.md Amendment 1, §A1). */
+diff --git a/packages/nana-setup/tests/restore.test.mjs b/packages/nana-setup/tests/restore.test.mjs
+index 725909f2..e71bb606 100644
+--- a/packages/nana-setup/tests/restore.test.mjs
++++ b/packages/nana-setup/tests/restore.test.mjs
+@@ -49,7 +49,7 @@ const sourceRows = stateRows(sourceLayout);
+ const durable = sourceRows.filter((row) => row.class === "durable");
+ const NON_DURABLE_FIXTURE_STORES = [
+   "subagent config.json", "reviewer.md", "hook nana-objective.mjs", "hook nana-adoption.mjs", "hook nana-shared-memory.mjs", "hook verifier-pipe.mjs",
+-  "rule link nana-soul.md", "rule link nana-standards.md", "rule link nana-writing.md", "skill link requirements", "skill link spec", "skill link py-lint", "skill link py-review", "skill link py-test",
++  "rule link nana-soul.md", "rule link nana-standards.md", "rule link nana-writing.md", "rule link nana-seat.md", "skill link requirements", "skill link spec", "skill link py-lint", "skill link py-review", "skill link py-test",
+   "bin link pi-review", "bin link pi-worker", "bin link nana-land", "bin link nana-setup", "desk plist", "pi-subagents package manifest", "knowledge index", "project memory shared links",
+   "project trust", "review ledger lock", "review ledger reservations", "suite lock", "knowledge shown", "knowledge build lock", "desk log", "MCP cache", "handoffs", "nana journal",
+   "auth.json", "mcp-auth.json", "models.json", "models-store.json", "mcp.json", "Claude credentials", "Claude settings", "Claude login", "pi sessions", "Claude transcripts", "pi bench agent", "desk stage keys",
+diff --git a/packages/nana-setup/tests/state-manifest.test.mjs b/packages/nana-setup/tests/state-manifest.test.mjs
+index b83a3883..ad14d511 100644
+--- a/packages/nana-setup/tests/state-manifest.test.mjs
++++ b/packages/nana-setup/tests/state-manifest.test.mjs
+@@ -54,11 +54,11 @@ const installTargets = [
+   path.join(ownerLayout.rulesDir, "nana-personal.md"), ownerLayout.piPackConfig, ownerLayout.piObjective,
+   ownerLayout.subagentConfig, ownerLayout.reviewerAgent, path.join(ownerLayout.knowledgeHome, "index.db"),
+   ...["nana-objective.mjs", "nana-adoption.mjs", "nana-shared-memory.mjs", "verifier-pipe.mjs"].map((name) => path.join(ownerLayout.hooksDir, name)),
+-  ...["nana-soul.md", "nana-standards.md", "nana-writing.md"].map((name) => path.join(ownerLayout.rulesDir, name)),
++  ...["nana-soul.md", "nana-standards.md", "nana-writing.md", "nana-seat.md"].map((name) => path.join(ownerLayout.rulesDir, name)),
+   ...["requirements", "spec", "py-lint", "py-review", "py-test"].map((name) => path.join(ownerLayout.skillsDir, name)),
+   ...["pi-review", "pi-worker", "nana-land", "nana-setup"].map((name) => path.join(ownerLayout.binDir, name)),
+ ];
+-const installKinds = ["settings-entry", "seed", "seed", "seed", "seed", "seed", "seed", "generated", ...Array(16).fill("link")];
++const installKinds = ["settings-entry", "seed", "seed", "seed", "seed", "seed", "seed", "generated", ...Array(17).fill("link")];
+ const uncoveredInstallTargets = installTargets.filter((target, index) => !installedRows.some((row) => row.owner === "nana-setup" && row.kind === installKinds[index] && (row.source.startsWith("packages/nana-setup/lib/steps.mjs") || row.source === "packages/nana-knowledge/lib/paths.ts" || path.isAbsolute(row.source)) && path.resolve(row.path) === path.resolve(target)));
+ const missingInstallTargets = installTargets.filter((target) => { try { fs.lstatSync(target); return false; } catch { return true; } });
+ // req: R-954
+diff --git a/packages/nana-setup/tests/uninstall.test.mjs b/packages/nana-setup/tests/uninstall.test.mjs
+index e7f4e2a0..12c7bac0 100644
+--- a/packages/nana-setup/tests/uninstall.test.mjs
++++ b/packages/nana-setup/tests/uninstall.test.mjs
+@@ -285,7 +285,7 @@ const run = (args, env = {}) => spawnSync(process.execPath, [cli, ...args], { en
+   const afterDry = snapshot(dryHome);
+   const dryRows = dryResult.stdout.split("\n").filter((line) => /^  [ +–✗·]/u.test(line));
+   const dryLabels = dryRows.map((line) => line.slice(4).split(/\s{2,}/u)[0]).sort();
+-  const expectedLabels = ["settings hooks", "private rule", "shared memory seed", "pi pack config", "pi objective", "subagent config.json", "reviewer.md", "hook nana-objective.mjs", "hook nana-adoption.mjs", "hook nana-shared-memory.mjs", "hook verifier-pipe.mjs", "rule link nana-soul.md", "rule link nana-standards.md", "rule link nana-writing.md", "skill link requirements", "skill link spec", "skill link py-lint", "skill link py-review", "skill link py-test", "bin link pi-review", "bin link pi-worker", "bin link nana-land", "bin link nana-setup", "desk plist", "pi registration", path.join(dryLayout.knowledgeHome, "index.db")].sort();
++  const expectedLabels = ["settings hooks", "private rule", "shared memory seed", "pi pack config", "pi objective", "subagent config.json", "reviewer.md", "hook nana-objective.mjs", "hook nana-adoption.mjs", "hook nana-shared-memory.mjs", "hook verifier-pipe.mjs", "rule link nana-soul.md", "rule link nana-standards.md", "rule link nana-writing.md", "rule link nana-seat.md", "skill link requirements", "skill link spec", "skill link py-lint", "skill link py-review", "skill link py-test", "bin link pi-review", "bin link pi-worker", "bin link nana-land", "bin link nana-setup", "desk plist", "pi registration", path.join(dryLayout.knowledgeHome, "index.db")].sort();
+   const second = run(["uninstall", "--yes", "--home", dryHome]);
+   const third = run(["uninstall", "--yes", "--home", dryHome]);
+   // req: R-903 R-904 R-905 R-906 R-907
+diff --git a/templates/_shared/working-under-nana-pi.md b/templates/_shared/working-under-nana-pi.md
+index 8619f483..14c4c48b 100644
+--- a/templates/_shared/working-under-nana-pi.md
++++ b/templates/_shared/working-under-nana-pi.md
+@@ -29,4 +29,5 @@ pi deliberately has no user-level `AGENTS.md`; shared auto-memory and nana-soul
+ - Land checklist: resolve review findings or record residuals at point of use; use `nana-land` with a clean `main` checkout and clean source, verified review rounds, and the suite on the reviewed tip; rerun the suite if either checkout changes, and rely on the helper's immediate pre-merge checks, ff-only merge, and containment verification. Every commit reaching main must be covered by a revision every reviewer accepted; there are no exemptions, and never commit directly to main. Put HANDOFF and session notes in the reviewed change before its final round; nothing is written after a land. For a confirmation round over cap, use the standard reason: `confirmation round on the final tip after fixes to named findings or a merge of current main`. Cleanup is a separate operation, only for a clean `feat/<lane>` worktree contained in `main`. Then run map, README, and locked full-suite checks; commit explicit paths and report evidence.
+ - Default pattern: a change that touches code with tests goes through the pattern; questions and one-line fixes get a direct answer. The builder, reviewer and land models come from this machine's roster, printed by `node "$HOME/nana-pi/packages/nana-pack/bin/nana-roster.mjs"`. Where pi-worker and pi-review are not on PATH (Windows), run them as `node "$HOME/nana-pi/packages/nana-pack/bin/pi-worker.mjs"` and `node "$HOME/nana-pi/packages/nana-pack/bin/pi-review.mjs"` with the same arguments.
+ - Seat land review: when the roster sets no land model (it prints `land: seat`), the seat writes its land review as `docs/reviews/<lane>-<date>/seat-land.md` in the lane's reviewed change before the final round; the independent slice review still covers every land.
++- Seat guide: while a builder or reviewer runs, the seat does not read or judge its partial work, and it acts when the run completes. The full guide is `$HOME/nana-pi/packages/nana-setup/claude/rules/nana-seat.md`; Claude Code loads it as a rule.
+ - Project-specific overrides belong in that project's own section AFTER this marker region; `nana-setup project` replaces everything between the markers.

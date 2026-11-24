@@ -1,0 +1,22 @@
+8b0b239511c537abf0abb55fe0051c762f0324b8
+Tue Nov 10 12:12:00 2026 -0500
+Correct carried evidence and atomically publish check fixtures
+
+Mark R-707 untested: complete still numbers distinct revisions. Restore the
+first duplicate-age known-bug sentence, without the R-2799 clause.
+Remove validateStore, which has no live callers, its exclusive exactKeys and
+schema constants, and its now-unused synchronous read import; validDate stays
+because the issue reader still calls it. No callers require updates.
+
+Publish process records and check-started through same-folder temporary files
+and renameSync; ignore unpublished process-record names. This fixes the
+recorded empty-JSON fixture race without parse retries or new sleeps.
+
+Final safety audit restores R-1995's unchanged-home snapshot, including its
+helpers, because it catches deletion or mutation by doctor. Clean up the
+trailing blank line left by the settings cut. These are the only final-audit
+changes carried after the area commits.
+
+Validation: lane-checks, product-report, product-detail, product-overview,
+doctor-fix-line and seat-pull-off pass alone; check:lane passes.
+

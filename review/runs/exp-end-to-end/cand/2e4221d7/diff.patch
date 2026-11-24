@@ -1,0 +1,229 @@
+diff --git a/README.md b/README.md
+index 31dbf470..90a35748 100644
+--- a/README.md
++++ b/README.md
+@@ -78,11 +78,12 @@ written no wider than its test, and an independent reviewer checks every land. T
+ literals, a six-tag contract header on every module, named exports and injected resources, and a
+ generated code map whose `--check` is in the suite and whose `--impact` gives a change's blast
+ radius before you touch a module. Both templates ship the file, the rail and the map script, and nana-pi runs them on ITSELF:
+-`npm run map` rewrites `docs/code-map.md`, `npm run map:check` fails when the map and the code
+-disagree, `npm run map:impact -- <file...>` prints a change's blast radius, and
++`npm run map` writes an optional ignored local `docs/code-map.md`; `npm run map:check` validates
++headers, layers, imports and launch reasons without reading any local map, `npm run map:impact -- <file...>` prints a change's blast radius, and
+ `npm run map:search -- "<need>"` suggests five non-test precedent modules with purpose and ranking reasons,
+ then one hop of their callees (tests included). This local, dependency-free search uses whole headers,
+-paths and ledger artifact lines, without network or model calls; it adds to the planner's own list.
++paths and ledger artifact lines, without network or model calls; it renders the current map in memory,
++never reads a local copy, and adds to the planner's own list.
+ Nana-pi's wrapper adds exact anchored launch/path links under every mapped root to the written map,
+ `--check` and `--impact`; the template stays unchanged. Launch-only callers carry `[launch/path]`.
+ The map lists unresolved launch lines without basename guesses. Impact lists every test that holds
+@@ -116,7 +117,7 @@ inside the clone's shared git folder, outside the repository, and records which
+ and how long it took. `npm run map:impact` lists the artifacts a named file writes and reads, their
+ recorded readers, the measured tests under each named file, the measured tip, time, age, checkout
+ drift and main's movement; it marks stale only a test that ran a file which has since changed or been removed. Copies run from a temporary folder and children stopped by a signal
+-are not counted. Generate the capability outline with `npm run req:tree` using `scripts/requirements-tree.mjs`; its `scripts/deliverables.mjs` check also prints report-only notes when a product deliverable's `Made by:` or `Read by:` claim is missing, unreadable or names a path not tracked at HEAD, and its count line leaves out a deliverable held by a `Parked:` line, then says how many it holds. `node scripts/known-bugs.mjs --root <dir>` checks `docs/known-bugs` entry names against active or frozen features, reports over-window file sizes without failing for them, and exits 1 on a name finding. Any other nana project checks its own tree with `node "$HOME/nana-pi/scripts/requirements-tree.mjs" --root <dir>` — no outline, just its problems, or a `0 problems` line followed by any deliverable count and notes. A flat ledger with no tree yet lifts into it with `node "$HOME/nana-pi/scripts/requirements-lift.mjs" --root <dir>`, a dry run that prints the plan and a proof line and writes nothing until `--write` is given on a ledger git tracks and that matches HEAD in every worktree; `scripts/requirements-lift-proof.mjs` holds the proof it calls, independent of the apply step.
++are not counted. Generate an optional ignored local `docs/requirements-tree.md` with `npm run req:tree` using `scripts/requirements-tree.mjs`; `node scripts/requirements-tree.mjs --check` validates the ledger and renders the outline without reading a local copy; its `scripts/deliverables.mjs` check also prints report-only notes when a product deliverable's `Made by:` or `Read by:` claim is missing, unreadable or names a path not tracked at HEAD, and its count line leaves out a deliverable held by a `Parked:` line, then says how many it holds. `node scripts/known-bugs.mjs --root <dir>` checks `docs/known-bugs` entry names against active or frozen features, reports over-window file sizes without failing for them, and exits 1 on a name finding. Any other nana project checks its own tree with `node "$HOME/nana-pi/scripts/requirements-tree.mjs" --root <dir>` — no outline, just its problems, or a `0 problems` line followed by any deliverable count and notes. A flat ledger with no tree yet lifts into it with `node "$HOME/nana-pi/scripts/requirements-lift.mjs" --root <dir>`, a dry run that prints the plan and a proof line and writes nothing until `--write` is given on a ledger git tracks and that matches HEAD in every worktree; `scripts/requirements-lift-proof.mjs` holds the proof it calls, independent of the apply step.
+ The report commands share the bounded read-only Git runner in `scripts/git-runner.mjs`.
+ `scripts/requirements-regroup.mjs` checks a drafted and reviewed proposal (a lift mapping plus one `regroup` object) against the lift and the regroup rules and writes the owner's review page: `node "$HOME/nana-pi/scripts/requirements-regroup.mjs" --root <dir> --proposal <file> --out <page>`.
+ `node scripts/identity-scan.mjs [--root <dir>]` scans tracked paths and content against digest counts; add a pinned allowlist entry by hand with its path, counts, reason and manifest-backed pin. With `--stdin`, it scans standard input instead, prints only each hit's word index and count, and exits 0 clean, 1 on a hit or 2 on bad use. It never echoes input text.
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index b2922db5..e15d21d6 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -2926,7 +2926,7 @@ cover).
+ | R-3158 | The path-preserving calls shall be sealed at fileURLToPath, url.fileURLToPath, realpathSync, fs.realpathSync, realpathSync.native, fs.realpathSync.native and realPath. | implemented | `packages/nana-pack/tests/code-map-launch.test.mjs::seal: R-3158 path-preserving calls` |
+ | R-3159 | The repo-code programs shall be sealed at pi, PI_BIN, piBin, piPath, PI_PATH, bash, sh, cmd, cmd.exe, powershell, powershell.exe and pwsh. | implemented | `packages/nana-pack/tests/code-map-launch.test.mjs::seal: R-3159 repo-code programs` |
+ | R-3160 | The inline-code flags shall be sealed at -e, -p, --eval, --print and --input-type. | implemented | `packages/nana-pack/tests/code-map-launch.test.mjs::seal: R-3160 inline-code flags` |
+-| R-3000 | WHEN a module starts a mapped repo bin or script by a literal path, nana-pi's written map shall include the launch in both caller and callee lists, reject stale launch links in map:check, and describe doctor work in planner vocabulary. | implemented | `packages/nana-pack/tests/code-search.test.mjs::R-3000: written launch links are reciprocal and stale links fail the map check` |
++| R-3000 | WHEN a module starts a mapped repo bin or script by a literal path, nana-pi's generated map shall include the launch in both caller and callee lists, render current links independently of a local map, and describe doctor work in planner vocabulary. | implemented | `packages/nana-pack/tests/code-search.test.mjs::R-3000: generated launch links are reciprocal and checks ignore stale local links` |
+ | R-3001 | WHEN `npm run map:search -- "<need>"` runs, the search shall rank the whole header, path and ledger artifact lines, print the top five non-test modules with path, purpose and ranking reasons, then their callees including tests. | implemented | `packages/nana-pack/tests/code-search.test.mjs::R-3001: search prints five non-tests with reasons then callees using headers paths and artifacts` |
+ | R-3002 | On the ten committed needs at their fixed base commits with each base's ledger, the printed top five plus callees shall contain a mean share of at least 0.75 of each lane's distinct `reused_code` plus `extended` answer paths; missing history fails naming its commit. | implemented | `packages/nana-pack/tests/code-search.test.mjs::R-3002: ten fixed-base needs meet the printed-output reuse floor without skipping missing history` |
+ | R-3003 | For identical need, map and ledger text, the search shall print identical bytes without network or model access. | implemented | `packages/nana-pack/tests/code-search.test.mjs::R-3003: identical search inputs give identical bytes with no network or model dependency` |
+@@ -3104,7 +3104,7 @@ Reads: A-009 · packages/nana-pack/lib/suite-records.mjs
+ | R-3811 | The Python earlier-tag checks shall judge the retained pytest result after regenerating and checking the fixture map with the same uvx Python toolchain. | implemented | `packages/nana-pack/tests/templates-update.test.mjs::Python earlier-tag update prints Part G drift` |
+ | R-3812 | Each changed flaky check shall reject its corresponding wrong behavior, retaining its original behavioral proof. | implemented | `packages/nana-pack/tests/worker-lane.test.mjs::R-2883: worker-lane's launcher runs a fake pi that holds one second to exit 0 without starting a CPU sampler slower than the child limit, and no other launch finds that sampler`; `packages/nana-pack/tests/templates-update.test.mjs::Python earlier-tag update prints Part G drift` |
+ | R-3813 | Under controlled timers the context deadline shall remain pending at 2999 ms and kill the child with an unavailable timed-out result at 3000 ms. | retired | Helper-start removes the measurement child and controlled deadline check. |
+-| R-3814 | The updated Python fixture shall run its unchanged retained pytest suite with the exact six-cell drift line and reject a corrupted map through its retained map test. | implemented | `packages/nana-pack/tests/templates-update.test.mjs::Python earlier-tag update prints Part G drift`; `packages/nana-pack/tests/templates-update.test.mjs::R-3814: retained Python map test rejects a corrupted regenerated map` |
++| R-3814 | The updated Python fixture shall run its unchanged retained pytest suite with the exact seven-cell drift line and reject a corrupted map through its retained map test. | implemented | `packages/nana-pack/tests/templates-update.test.mjs::Python earlier-tag update prints Part G drift`; `packages/nana-pack/tests/templates-update.test.mjs::R-3814: retained Python map test rejects a corrupted regenerated map` |
+ | R-3680 | The real-ledger heading check shall compare parsed headings with raw ledger heading lines by ID and line in order, require all three levels and non-empty purposes, and accept added valid headings without a test edit. | implemented | `packages/nana-pack/tests/requirements-tree.test.mjs::R-288: all real headings have non-empty purposes` |
+ | R-3681 | The real-ledger CRLF check shall compare the complete parse and problem list of explicitly LF-normalized text with its CRLF copy without a literal heading count. | implemented | `packages/nana-pack/tests/requirements-tree.test.mjs::R-1158: a CRLF ledger gives the same problems and line numbers as its LF copy` |
+ | R-3178 | WHEN only documents change, the selector shall include every possible document reader. | planned | Parked: selection dropped; see `docs/reviews/selective-ci-2026-10-30/measure.mjs` and that folder's `measure-*.txt` measurements. |
+diff --git a/docs/known-bugs/FEAT-008.md b/docs/known-bugs/FEAT-008.md
+index e8a1b721..ab7a260d 100644
+--- a/docs/known-bugs/FEAT-008.md
++++ b/docs/known-bugs/FEAT-008.md
+@@ -81,7 +81,5 @@
+ - Carry (land-fix-red): `nana-land.mjs` holds the review-ledger lock during its final main-CI reread, delaying review admission and completion.
+ - Carry (land-fix-red): `main-ci.mjs` marks cancelled main runs with complete records red-readable, allowing `--fixes-red` to authorize them.
+ - Carry (land-merged-tests): `nana-land.mjs` swallows merge-coverage computation errors, leaving only uncovered-commit diagnostics without the refusal cause.
+-- Carry (land-merged-tests): `ci-wait.mjs` waits for generated-only conflicting PRs although `nana-land.mjs` refuses their tips when main has moved.
+-- Carry (land-merged-tests): `packages/nana-pack/README.md` suggests rebuilding generators on conflicts, omitting clean textual merges whose generated output also needs rebuilding.
+ - Carry (land-merged-tests): `nana-land.mjs` checks review coverage before moved-main refusal, so hand-resolved lane merges can hide the needed main-merge remedy.
+ - Carry (land-merged-tests): `packages/nana-pack/README.md` phrases `merge.renormalize=false`, `check-attr --source`, `git ≥ 2.40` and `bors-ng` lack direct tests after M9's removal.
+diff --git a/packages/nana-pack/README.md b/packages/nana-pack/README.md
+index 54754108..02804065 100644
+--- a/packages/nana-pack/README.md
++++ b/packages/nana-pack/README.md
+@@ -269,15 +269,16 @@ so a verdict written before a last tool call may be absent from the output.
+ 
+ ### Land helper: `bin/nana-land.mjs`
+ 
+-Feature branches (`feat/**`) run CI on their pushed tip, even when generated-file conflicts prevent GitHub's PR trigger.
++Feature branches (`feat/**`) run CI on their pushed tip, even when conflicts prevent GitHub's PR trigger.
+ Same-repository feature PR jobs skip; non-feature and fork PRs retain their own head-tip CI.
+ Both paths run macOS and advisory Linux lane packs plus macOS ceiling/floor install checks.
+ The lane also runs its selected test files on Windows, using the same land/module packs and `--changed-from=origin/main` as macOS.
+ An empty selection allocates no Windows job. Full Windows shards and Windows install checks remain main-only; feature pushes cannot release.
+ The workflow marks skipped feature PR duplicates with a fixed run title; the waiter, land judge and artifact reader exclude only that title with matching event, workflow, feature branch and repository identity.
+-For conflicting feature PRs, the waiter fetches origin main and reuses the land helper's attribute and merge-tree validation without running generators.
+-Only the sealed generated paths qualify; real conflicts, unsupported semantics, failed fetches and unreadable output retain the existing refusal.
+-Push-run records use the same proof rules as PR records. Merge main in the lane, rebuild generated conflicts, push and wait for CI on that merge before landing.
++The waiter refuses every CONFLICTING PR with exit 1 and the merge-main remedy, before waiting for runs; it neither fetches nor inspects a merge tree.
++Push-run records use the same proof rules as PR records. Merge main in the lane, get conflict resolutions reviewed, push and wait for CI on that merge before landing.
++Nana-pi generates its map and requirements outline instead of tracking them: `npm run map` writes an optional ignored local `docs/code-map.md`, and `npm run req:tree` writes an optional ignored local `docs/requirements-tree.md`.
++`npm run map:check` validates the current graph and launch reasons; `node scripts/requirements-tree.mjs --check` validates the ledger and renders its outline. Neither check reads a local output. `npm run map:search -- "<need>"` renders a current map in memory.
+ 
+ `nana-land merge --tree <integration-worktree> --main <main-checkout> --suite "<command>" --reviewed <sha>=<item> [--reviewed <sha>=<item> ...] [--fixes-red <run-id>]` accepts only those options; no option bypasses review. Keep a clean source tree and a clean tracked state in the checkout on `main`; both checkouts must share one Git repository. Every lane-authored commit the merge adds must be covered by a named reviewed revision, and each named revision needs a verified `LAND` review at version 2 for its canonical item and SHA. Any verified non-LAND verdict for a named commit or snapshot refuses the merge, even under another item; an in-flight review also refuses. Where `origin` is on github.com and the tip tracks a workflow under `.github/workflows`, the helper refuses until the newest CI run of each workflow for the tip has passed at its latest attempt. It refuses before the suite when `gh` cannot read the runs, a run is absent or unfinished, or a newest run did not succeed. With no run, it diagnoses the origin-matched upstream PR state. It stays a one-read lane-CI gate, with no polling or gh write. For a capacity-cancelled run it points to `nana-ci-wait --tip <tip>` (`bin/nana-ci-wait.mjs`), the separate bounded waiter; use `--branch <remote-head>` when the source has no origin upstream, and optionally `--repo <owner/repo>` matching origin. The waiter targets github.com and origin explicitly, checks the PR head and mergeability, then polls for up to two hours. It re-runs failed jobs at most twice per workflow only with complete attempt-matched cancellation evidence, waiting for each attempt to advance. Before each rerun it rereads the PR head; a superseded tip exits 1 naming both SHAs without a write. Red runs name each failed job and the test files on its job-log `FAIL` lines. Skipped and neutral jobs are harmless; the tip's `.github/workflows/ci.yml` Linux suite failure is advisory only under its declared continue-on-error rule and a cancelled run. Blocking failures, timeouts and incomplete job evidence never authorize a re-run. A manual cancellation also matches this rule. The command needs Node.js, Git and an authenticated GitHub CLI, like the land tool; its tests inject Node fake gh commands. A successful land prints one `ci:` line per workflow; elsewhere one land note says why CI was not read. After a CI-checked merge, it reads the tip's CI suite records, keeps them in the clone's ci-runs store, and prints the reader's lines. It notes each non-skipped file at or above half its record's per-file limit. The records read stops after its total budget; a read or store failure becomes one land note and never refuses the completed land. The helper retries a nonzero run-list exit once, never a timeout or spawn error. Passing CI stands in for the local suite only when every highest-attempt same-platform leg record from a judged run has an empty `filters` array, final files and exit 0. A pack record must also name complete land and module packs, its module selection and its changed collected nonmanual tests with selection reasons. Shards must agree on that selection, and their union must contain every selected module file and changed test. Ordinary substring-filtered records and pack records missing land or module proof never qualify. On the fast-forward path, missing or old records and failed or over-budget reads require the local suite. A lane changing a workflow or the canonical test runner also requires it, even with passing CI. The helper prints one `suite:` line naming CI's run, attempt and platform, or local with its reason. End records carry `suite` and `suiteWhy`; CI lands have null `suiteMs`, and record readers show `suite ci`. Otherwise the helper runs the suite in the source tree with `NANA_LAND_TIP` set to the source tip's full SHA. Off Windows, the locked suite measures the runtime map; on Windows, it runs once without measuring and prints a land note. After a passing local suite it also writes the product report for the tip and prints a land note naming the page. CI lands refresh neither the runtime map, the land report nor local suite records; hand runs and fallback lands refresh them. Lines the suite prints with the `[nana-land]` land-note prefix appear in success output too. Immediately before merging it rechecks both checkouts, the verdicts, live reservations and main's captured HEAD under the ledger lock. Kept review text is not a land prerequisite and produces no land notes. It performs one `git merge --ff-only`, verifies containment, and requires the main ref equal to the tip with clean tracked state before success. Do not operate the main checkout during a land: a branch switch in the instant between the final check and merge is not defended, but a detected switch prevents success and the helper refuses afterwards without success records. Git refuses an untracked collision with a landed path. The helper never pushes or writes HANDOFF/session archive text. A legacy version-1 LAND does not authorize a land; every pre-change revision needs a fresh review. On success the helper prints the push command and release status. An attempt that reaches land recording writes a start and, when ended, an end record; an interrupted attempt may leave only its start, while argument refusals and a `--main` outside any repository write nothing, and each ended attempt ends with one `[nana-land] land record:` line. After a successful merge it prints the shared local `releaseStatus` result, which exports `selectReleaseTag` and `countTemplateCommits`, reports main against origin/main as of the last fetch, never fetches, and never runs `git tag` because its named form creates a tag.
+ 
+@@ -285,9 +286,9 @@ In nana-pi, lanes land without waiting for Windows; Windows runs on main after e
+ 
+ The declared local-suite fallback paths are `.github/workflows/` and `scripts/test.mjs`.
+ 
+-A tip already contained by a descendant main refuses without an empty merge. When the tip does not contain current main, the helper refuses without changing main: run `git merge main` in the lane; for a generated-file conflict take main's side and rebuild with its generator; push, wait for that tip's CI, then land. The helper never creates a merge commit. A lane merge needs no new review when its first parent is covered, its second parent is in captured main's history and its tree equals the computed clean merge of those parents, including regenerated outputs. Coverage propagates through such merges; a hidden edit or uncovered first parent refuses, naming the uncovered commits. The source tip, including any covered merges, goes through the same CI and local-suite fallback checks as other fast-forward tips.
++A tip already contained by a descendant main refuses without an empty merge. When the tip does not contain current main, the helper refuses without changing main: run `git merge main` in the lane; push, wait for that tip's CI, then land (conflict resolutions and other edits need review). The helper never creates a merge commit. A lane merge needs no new review when its first parent is covered, its second parent is in captured main's history and its tree equals the computed conflict-free merge of those parents. Coverage propagates through such merges; a hidden edit or uncovered first parent refuses, naming the uncovered commits. The source tip, including any covered merges, goes through the same CI and local-suite fallback checks as other fast-forward tips.
+ 
+-Supported semantics require git ≥ 2.40 for `git check-attr --source`. The helper accepts git's built-in three-way textual merge with default rename detection, including separate hunks in one file and rename/edit merges. It sets `merge.renormalize=false`, forces the built-in text default driver and rename detection despite repository settings, refuses any changed `.gitattributes`, and refuses a `merge` attribute in either parent for any path changed on either side, including rename sources and destinations, custom drivers, union and binary merges. A configured generated path changed on both sides is regenerated even when its separate hunks merge textually. Unsupported commands, failed git calls and malformed merge-tree output refuse. For conflicts only in `docs/code-map.md` and `docs/requirements-tree.md`, the helper runs their own sealed Node write argv and then both check argv, never a shell or npm, with a 30000 ms limit per command. It ignores generator report text: only exit codes and output bytes count. It uses an unregistered OS-temp checkout and private index against the repository object store, and compares the final tree to the merge-tree result, not HEAD. Only contract output paths may change; tracked, index-only, untracked and ignored non-contract changes refuse with `generatorScope`. Before execution it guards the merged code-map mapPath, source roots (including symlink ancestors), and requirements-tree script target against the contract and temp boundary. Generator failure or timeout refuses with `generatorFailed`; a failed post-write check refuses with `generatorCheck`. Every tree-computation refusal retains the lane merge, push and CI remedy; other edits need review. The finally removes only its own temp directory and index, never pruning worktrees. A process kill can leave that temp folder and index but no registration or ref. This is not filesystem confinement: generator writes outside the temporary directory are a residual, as are scripts deliberately built to forge output. Lane CI is read once; a run starting after that snapshot is not seen.
++Supported semantics require git ≥ 2.40 for `git check-attr --source`. The helper accepts git's built-in three-way textual merge with default rename detection, including separate hunks in one file and rename/edit merges. It sets `merge.renormalize=false`, forces the built-in text default driver and rename detection despite repository settings, refuses any changed `.gitattributes`, and refuses a `merge` attribute in either parent for any path changed on either side, including rename sources and destinations, custom drivers, union and binary merges. Every conflict refuses computed coverage; there is no generated-path exception or generator execution. Unsupported commands, failed git calls and malformed merge-tree output refuse. Every tree-computation refusal retains the lane merge, push and CI remedy; conflict resolutions and other edits need review. Tree computation changes no checkout, index or ref. Lane CI is read once; a run starting after that snapshot is not seen.
+ 
+ `nana-land cleanup <lane> --main <main-checkout>` is a separate operation: it requires the checkout on `main`, then removes only a clean worktree whose `feat/<lane>` branch is contained in `main`, without force. Run through `nana-setup install` to link `nana-land` on PATH; `nana-setup doctor` reports whether the link is valid. The main checkout may have untracked files, but git can still refuse a colliding fast-forward.
+ 
+diff --git a/packages/nana-pack/rules/nana-rulings.md b/packages/nana-pack/rules/nana-rulings.md
+index 4e927ad0..ab0993d2 100644
+--- a/packages/nana-pack/rules/nana-rulings.md
++++ b/packages/nana-pack/rules/nana-rulings.md
+@@ -23,7 +23,7 @@ These rulings guide the seat, the session that plans lanes and launches builders
+ - 2026-10-22: A helper's second caller imports it rather than copying it. A plan's Precedent section names any move of a private helper to a shared module.
+ - 2026-10-28: Before the seat plans new capability, it brings the owner two or three readings of the intent, once per request; a fix that restores agreed behaviour plans straight away.
+ - 2026-11-07: Every lane gets one reviewer plus CI.
+-- 2026-11-09: An independent reviewer accepts every authored revision that reaches main. The lane merges current main; that merge needs no new review when its first parent is covered, its second parent is in main's history and its tree matches nana-land's computed merge, including generated-file regeneration. CI must pass on that merge before landing. Nobody commits to main directly, and nothing is written after a land. The fix lands through `nana-land` with `--fixes-red <run-id>`.
++- 2026-11-09: An independent reviewer accepts every authored revision that reaches main. The lane merges current main; that merge needs no new review when its first parent is covered, its second parent is in main's history and its tree matches nana-land's computed merge. CI must pass on that merge before landing. Nobody commits to main directly, and nothing is written after a land. The fix lands through `nana-land` with `--fixes-red <run-id>`.
+ - 2026-11-08: Roadmap first in nana-pi: leave a build slot empty unless its lane names the roadmap step it serves. A brief carries `Serves: roadmap step <N>` with one sentence on its contribution, or `Serves: owner YYYY-MM-DD` with the owner's words. pi-worker checks completeness, not alignment.
+ - 2026-11-08: Validation first in nana-pi: name how to check the result, run it small and early, and add a test only when it pins a failure that happened, the main use of a kept feature, or a safety line (privacy, credentials, rm, identity, Windows paths). In nana-pi this wins over the standards file, including its one pin test per sealed tunable. A feature brief names its run on a `Validation:` line. One adversary serves each plan that has a design choice; none serves a cut or fix card.
+ - 2026-11-04: Exploration artifacts get at most one review: usable means they load and their reference passes. Fix unusable blockers; record other gaps. Harden for scored use only where observed results warrant it.
+diff --git a/packages/nana-pack/skills/requirements/SKILL.md b/packages/nana-pack/skills/requirements/SKILL.md
+index 9d1cf5ed..03a67604 100644
+--- a/packages/nana-pack/skills/requirements/SKILL.md
++++ b/packages/nana-pack/skills/requirements/SKILL.md
+@@ -96,8 +96,8 @@ import fails the check · one purpose per module.
+ The map is generated from the import graph plus those headers, and the check is in the suite:
+ 
+ ```
+-pnpm map            # regenerate docs/code-map.md
+-pnpm map:check      # fails on a missing/malformed header, a stale entry, a layer violation
++pnpm map            # write a current docs/code-map.md (local and ignored in nana-pi)
++pnpm map:check      # headers and layers; stale entries too where the project tracks its map
+ pnpm map:impact <files>    # no `--`: pnpm forwards it literally; transitive callers and callees
+ npm run map:impact -- <files>    # npm requires `--` to forward arguments
+ uv run python scripts/code_map.py --impact <files>
+@@ -108,9 +108,10 @@ Spelled with the project's runner: `pnpm map:check` / `npm run map:check` over
+ project. Run the map and README checks yourself before committing; nana runs no per-edit checks.
+ 
+ **Before touching a mapped module, run the impact command on it** and work from the blast radius
+-it reports, upstream and downstream. At every land, the check is green: a stale map entry, a
+-missing or malformed header or an undeclared cross-layer import blocks the land, and the
+-regenerated map is committed with the change.
++it reports, upstream and downstream. At every land, the check is green: a missing or malformed
++header or an undeclared cross-layer import blocks the land. Where a project tracks its code
++map, stale entries also block; regenerate and commit the map with the change. Where it generates
++the map without tracking it (nana-pi), `map:check` proves it builds and no map is committed.
+ 
+ **The README is checked the same way (G-012).** A README claim is a row whose evidence is the
+ readme check, not prose: `pnpm readme:check` / `uv run python scripts/readme_check.py` verifies
+@@ -121,7 +122,7 @@ source, and every script the project ships is named somewhere in the README. It
+ suite and on every README edit. **When the README names a command that no longer exists, fix
+ the README or fix the command — never the check.**
+ 
+-Once the ledger has a tree (capability → feature → subgroup headings), add each new row — including one the audit extracts — to the table of the feature it serves, and name its shares in the requirement diff. Features carry lifecycle `Status:` lines and cross-feature `Also applies:` links. Before changing a row, find every feature that lists it: in nana-pi, the outline's shared-requirements index; in a project with no outline, search the ledger for its ID. The project owner decides every change to the tree; the seat proposes a change and declares it. A new capability, feature or subgroup takes an unused ID and a non-empty `Purpose:` line; CAP-90, FEAT-900 and SUB-900 to SUB-904 are reserved for the general-engineering feature. Artifact IDs use the separate A-001 to A-999 space, are allocated in order and are never reused. A builder adds artifact entries and cross-feature read lines like rows within the feature its brief names; the reviewer reads registry and read changes in the diff, and the owner may overrule them. Keep the `## Open questions` heading for unresolved owner decisions. Move a closed question, with its number and note, under a `## Closed questions` heading below the open ones; the product report lists only the open ones.
++Once the ledger has a tree (capability → feature → subgroup headings), add each new row — including one the audit extracts — to the table of the feature it serves, and name its shares in the requirement diff. Features carry lifecycle `Status:` lines and cross-feature `Also applies:` links. Before changing a row, find every feature that lists it: search the ledger for its ID, including in nana-pi. The project owner decides every change to the tree; the seat proposes a change and declares it. A new capability, feature or subgroup takes an unused ID and a non-empty `Purpose:` line; CAP-90, FEAT-900 and SUB-900 to SUB-904 are reserved for the general-engineering feature. Artifact IDs use the separate A-001 to A-999 space, are allocated in order and are never reused. A builder adds artifact entries and cross-feature read lines like rows within the feature its brief names; the reviewer reads registry and read changes in the diff, and the owner may overrule them. Keep the `## Open questions` heading for unresolved owner decisions. Move a closed question, with its number and note, under a `## Closed questions` heading below the open ones; the product report lists only the open ones.
+ 
+ A maker feature declares its own artifact reader as `Read by: A-nnn · <kind>: <detail>` and a hold as `Parked: A-nnn · since <YYYY-MM-DD>: <reason>`; `runtime` is a reason-bearing reader kind on artifact and deliverable lines. A product capability is a product stage or step with tangible deliverables; a constraint capability is a cross-cutting property. Every capability field is optional. In a capability's own span, outside code fences and in any order, `Kind:` is exactly `product` or `constraint`; `Deliverables:` is a comma-separated list of R or G row IDs; `Needs:` and `Binds:` are comma-separated lists of capability IDs; and `Retired:` is a comma-separated list of live successor capability IDs. Lists contain single IDs, not ranges, wildcards or duplicates. Without `Kind:`, the checker treats `Deliverables:`, `Needs:` and `Binds:` as prose. A feature under a kinded capability may carry `Artifact: A-nnn · <name> · <class>: <location> · <run>: <writer or reason>` lines after its lifecycle lines and before any subgroup. The classes are `tracked`, `clone store`, `user-home store`, `other project`, `git ref` and `CI record`; a retired entry keeps its ID with `retired: <reason or successor>`. After its entries, a feature names each artifact registered elsewhere that its own behavior reads as `Reads: A-nnn · <tracked reader path>[, <tracked reader path>]`; it never lists an artifact registered in its own span. The outline lists each feature's artifact IDs and read IDs after its Parent line. A live product capability may repeat `Made by:` and `Read by:` lines in its own span. Write automatic makers as `Made by: <row> · <run>: <tracked code path>[, <path>…][ · <artifact>]`, where the run is `session start`, `suite`, `land`, `review`, `build`, `CI`, `hook` or `extension`; write hand-made artifacts as `Made by: <row> · manual: <reason>[ · <artifact>]`. A third part may name `A-nnn[, …]` or `built from: A-nnn[, …]`; a named entry binds the claim's run and every registry writer, while a built-from list needs only live IDs. Write machine readers as `Read by: <row> · code: <path>[, <path>…]` or `Read by: <row> · prompt: <path>`, and other readers as `Read by: <row> · person: <reason>` or `Read by: <row> · rule: <reason>`. Code paths and unregistered ledger-relative artifact paths must be tracked at HEAD. A clone-store registry entry earns a record age only at one of the sealed age-table locations under that key's exact run and one writer; every other class follows the page's class-specific age rule. The tree checker prints report-only notes for missing, unreadable, untracked or invalid registry claims. A deliverable the owner holds back carries `Parked: <row> · since <YYYY-MM-DD>: <reason>`. The date is the day of the owner's decision, and the reason says what holds it and what reopens it. The count line leaves a parked deliverable out of its total and ends with `, <n> more parked`. A parked deliverable that code makes and reads still counts as made and read by code, with a note. Unpark by deleting the line.
+ 
+@@ -142,7 +143,7 @@ A lane brief names its feature as `Feature: FEAT-nnn · <label>`. Both review la
+ 
+ Lift the flat ledger with `node "$HOME/nana-pi/scripts/requirements-lift.mjs" --root .`: a dry run that shows the plan and the proof line, writing nothing — every purpose is a "Not yet sorted:" placeholder. If the ledger holds uncommitted edits, tell the owner; never commit, stash or discard another session's lines to get past the refusal. Run `--write` only after the owner's yes, and only while REQUIREMENTS.md matches HEAD in every worktree of the repository — the lift refuses otherwise, naming the reason. A shape the default refuses (a hand-built partial tree, say) needs a hand fix to the ledger, or a hand-written mapping file applied with `--mapping` — `--emit-mapping` only writes for a ledger the default already accepts, or one that already passes the tree checker. Check the tree, then commit `REQUIREMENTS.md` by its own path with the proof line in the commit message; the reviewer re-runs `--verify <base>` on the tip. Lift only when no other lane is editing the ledger.
+ 
+-**Regroup a flat or lifted ledger (R-1180)** into the capabilities and features the owner approves: `node "$HOME/nana-pi/scripts/requirements-regroup.mjs" --root . --proposal <file> --out <page>`. The proposal is a lift mapping plus one `regroup` object naming what was read (`regroup.read`), a reason per reported line (`regroup.reasons`), text-placed rows (`regroup.placed`), a gap's evidence (`regroup.evidence`) and the review record (`regroup.review`). The drafter reads `req:` markers and Evidence cells, each module's `@purpose` header, the code map, the README's first paragraph, `OBJECTIVE.md` and HANDOFF rulings that freeze or retire work — never session archives or review corpora. A reviewer of another model lineage, or a same-family reviewer named as such, checks every row's placement and every purpose, outcome and section reason before the owner sees the page. Show the page; `--write` with the proposal as `--mapping` runs only after the owner's yes, with the proposal committed, and the reviewer then runs `--verify <base> --mapping <proposal>`. A gap in the tree becomes a `proposed` feature with no rows, never a hand-added row. Before a regroup that moves features, strip the capability fields from the capabilities involved, then add them back.
++**Regroup a flat or lifted ledger (R-1180)** into the capabilities and features the owner approves: `node "$HOME/nana-pi/scripts/requirements-regroup.mjs" --root . --proposal <file> --out <page>`. The proposal is a lift mapping plus one `regroup` object naming what was read (`regroup.read`), a reason per reported line (`regroup.reasons`), text-placed rows (`regroup.placed`), a gap's evidence (`regroup.evidence`) and the review record (`regroup.review`). The drafter reads `req:` markers and Evidence cells, each module's `@purpose` header, the code map (write a current local map first with the project's map command; `npm run map` in nana-pi), the README's first paragraph, `OBJECTIVE.md` and HANDOFF rulings that freeze or retire work — never session archives or review corpora. A reviewer of another model lineage, or a same-family reviewer named as such, checks every row's placement and every purpose, outcome and section reason before the owner sees the page. Show the page; `--write` with the proposal as `--mapping` runs only after the owner's yes, with the proposal committed, and the reviewer then runs `--verify <base> --mapping <proposal>`. A gap in the tree becomes a `proposed` feature with no rows, never a hand-added row. Before a regroup that moves features, strip the capability fields from the capabilities involved, then add them back.
+ 
+ ## 5. Audit mode — an existing project with no rows yet
+ 
+diff --git a/packages/nana-pack/tests/code-map-land.test.mjs b/packages/nana-pack/tests/code-map-land.test.mjs
+index 1b313051..51086966 100644
+--- a/packages/nana-pack/tests/code-map-land.test.mjs
++++ b/packages/nana-pack/tests/code-map-land.test.mjs
+@@ -1,7 +1,7 @@
+ /**
+  * @module packages/nana-pack/tests/code-map-land.test.mjs
+- * @purpose Holds nana-pi to the code-map rule it ships — every mapped module carries a contract header, the map on disk is current, the layer direction holds, and a test module is covered like any other
+- * @inputs scripts/code-map.mjs, code-map.config.json, docs/code-map.md and the modules under the configured roots
++ * @purpose Holds nana-pi to the code-map rule it ships — every mapped module carries a contract header, the map builds from current sources, the layer direction holds, and a test module is covered like any other
++ * @inputs scripts/code-map.mjs, code-map.config.json and the modules under the configured roots
+  * @outputs PASS/FAIL lines per check on stdout, and exit 1 when any check fails
+  * @effects disk (reads this checkout; writes a scratch copy of one test module for the mutation check), process (runs the map CLI and a syntax check as child processes)
+  * @errors a failed check prints FAIL with the observed value and the run exits 1; an unexpected throw propagates and fails the run
+diff --git a/packages/nana-pack/tests/code-search.test.mjs b/packages/nana-pack/tests/code-search.test.mjs
+index 03becf8c..c49c7f5b 100644
+--- a/packages/nana-pack/tests/code-search.test.mjs
++++ b/packages/nana-pack/tests/code-search.test.mjs
+@@ -35,7 +35,7 @@ const mapText = (mods) => mods.map((m) => `### \`${m.path}\`\n\n${Object.entries
+ const header = (path, purpose) => `/**\n * @module ${path}\n * @purpose ${purpose}\n * @inputs none\n * @outputs none\n * @effects none\n * @errors none\n */\n`;
+ 
+ // req: R-3000
+-await check("R-3000: written launch links are reciprocal and stale links fail the map check", async () => {
++await check("R-3000: generated launch links are reciprocal and checks ignore stale local links", async () => {
+ 	const { writeMap, checkRepo } = await import("../../../scripts/code-map.mjs");
+ 	const root = tmpDir(join(tmpdir(), "code-search-launch-"));
+ 	const put = (p, s) => { mkdirSync(dirname(join(root, p)), { recursive: true }); writeFileSync(join(root, p), s); };
+@@ -55,7 +55,9 @@ await check("R-3000: written launch links are reciprocal and stale links fail th
+ 		assert(readFileSync(join(root, "map.md"), "utf8").includes("`tests/launch.test.mjs`"));
+ 		put("tests/launch.test.mjs", header("tests/launch.test.mjs", "Start a repo script by path.") + 'spawnSync(process.execPath, ["../scripts/other.mjs"]);');
+ 		result = checkRepo(root);
+-		assert(result.problems.some((p) => /stale/.test(p)), result.problems.join("\n"));
++		assert.deepEqual(result.problems, []);
++		assert(!result.graph.modules.get("scripts/tool.mjs").callers.includes("tests/launch.test.mjs"));
++		assert(result.markdown.includes('### `tests/launch.test.mjs`'));
+ 		writeMap(root);
+ 		assert.deepEqual(checkRepo(root).problems, []);
+ 		const doctor = readFileSync(join(ROOT, "packages/nana-setup/lib/doctor.mjs"), "utf8").split("*/")[0];
+diff --git a/packages/nana-pack/tests/templates-update.test.mjs b/packages/nana-pack/tests/templates-update.test.mjs
+index cc3db1a5..dde55261 100644
+--- a/packages/nana-pack/tests/templates-update.test.mjs
++++ b/packages/nana-pack/tests/templates-update.test.mjs
+@@ -264,7 +264,7 @@ if (!haveCopier || !hasOldTag || !havePytest) {
+    pythonPytestOutput = `${pytestRun.stdout ?? ""}${pytestRun.stderr ?? ""}`;
+    pythonPytestExit = pytestRun.status ?? 1;
+    // req: R-583 R-3811 R-3812 R-3814
+-   check("Python earlier-tag update prints Part G drift", pythonPytestExit === 0 && pythonPytestOutput.includes("part g: 6 cells in REQUIREMENTS.md differ from REQUIREMENTS-general.md (the file governs): G-001, G-003, G-005, G-007, G-008, G-012"), `exit ${pythonPytestExit}; ${pythonPytestOutput.slice(-600)}`);
++   check("Python earlier-tag update prints Part G drift", pythonPytestExit === 0 && pythonPytestOutput.includes("part g: 7 cells in REQUIREMENTS.md differ from REQUIREMENTS-general.md (the file governs): G-001, G-003, G-005, G-007, G-008, G-010, G-012"), `exit ${pythonPytestExit}; ${pythonPytestOutput.slice(-600)}`);
+   }
+   if (generalExists && language === "python") {
+    const mapPath = join(dest, "docs", "code-map.md");
+diff --git a/packages/nana-setup/claude/rules/nana-standards.md b/packages/nana-setup/claude/rules/nana-standards.md
+index 668e1972..75434bf0 100644
+--- a/packages/nana-setup/claude/rules/nana-standards.md
++++ b/packages/nana-setup/claude/rules/nana-standards.md
+@@ -47,9 +47,10 @@ live in `nana-soul.md`; this file is only the mechanics.) Where a project carrie
+ 
+ - Run the impact command before touching a mapped module, and work from its blast radius —
+   upstream and downstream both.
+-- `map:check` is green at every land. A stale map entry, a missing or malformed header, or an
+-  undeclared cross-component import blocks the land; regenerate and commit the map with the
+-  change.
++- `map:check` is green at every land. A missing or malformed header or an undeclared
++  cross-component import blocks the land. Where a project tracks its code map, stale entries
++  also block: regenerate and commit the map with the change. Where it generates the map
++  without tracking it (nana-pi), `map:check` proves it builds and no map is committed.
+ 
+ ## README is a contract
+ 

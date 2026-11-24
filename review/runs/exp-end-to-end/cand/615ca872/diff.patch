@@ -1,0 +1,491 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 8d375f9b..7c6049be 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -52,7 +52,7 @@ New behaviour in this repo: requirement diff, then tagged tests, then code.
+ | R-026 | IF the store is unusable THEN the remedy shall name the object that is actually wrong and the fix to do first, never /trust alone. | implemented | `packages/nana-pack/tests/objective-golden.test.mjs::T2c store owned by another user: label names the store and the repair, never /trust alone`, `packages/nana-pack/tests/objective-golden.test.mjs::T2c store owned by another user: reason named`, `packages/nana-pack/tests/objective-golden.test.mjs::T2c malformed store: pi's /trust path throws (getEntry) and cannot repair it (setMany)`, `packages/nana-pack/tests/objective-golden.test.mjs::T2c ${label}: label is its own paragraph right before "governing:"`, `packages/nana-pack/tests/objective-golden.test.mjs::T2c ${label}: trustRecord problem === ${problem}, store === the active store` |
+ | R-759 | IF the store is unusable THEN the remedy shall never name a store that does not exist. | implemented | `packages/nana-pack/tests/objective-golden.test.mjs::T2c ${label}: label is its own paragraph right before "governing:"` |
+ | R-027 | IF the store lock path is obstructed or holds a fresh or future-dated lock THEN the folder shall be labelled. | implemented | `packages/nana-pack/tests/objective-golden.test.mjs::T17 ${k}: pi left the lock in place`, `packages/nana-pack/tests/objective-golden.test.mjs::T17 WHY (${k}, ${rec ? "affirmative" : "no"} record): pi's get() AND /trust's set() throw ELOCKED`, `packages/nana-pack/tests/objective-golden.test.mjs::T2c ${label}: ${want ? "LABELLED" : "not labelled"}` |
+-| R-760 | IF the store lock path holds a fresh or future-dated empty lock THEN the remedy shall never tell the owner to delete or move the lock. | implemented | `packages/nana-pack/tests/objective-golden.test.mjs::T17 ${k}: remedy never tells the owner to delete or move the lock`; narrowed 2026-10-04 from "obstructed or fresh or future-dated", a clause carried over from R-027 that contradicted the documented contract: an obstructed lock path (a file, a link or a non-empty folder) is never a running pi's lock and pi never clears it, so its remedy names it and says to move it aside first, which is R-026 |
++| R-760 | IF the store lock path holds a fresh or future-dated lock folder that is empty or cannot be read THEN the remedy shall never tell the owner to delete or move the lock. | implemented | `packages/nana-pack/tests/objective-golden.test.mjs::T17 ${k}: remedy never tells the owner to delete or move the lock`, `packages/nana-pack/tests/objective-golden.test.mjs::T17 astra r1 regression: pi's genuinely acquired lock reads store locked, not obstructed`, `packages/nana-pack/tests/objective-golden.test.mjs::T17 astra r1 regression: remedy never tells the owner to delete or move the lock`; widened 2026-10-05 (astra r1 BLOCK) to also cover an UNREADABLE lock folder — the narrowed 2026-10-04 text covered only a readable empty lock. astra acquired a real proper-lockfile lock under a restrictive umask (mode 333, contents unlistable), which the old code classified as lock path obstructed and move it aside even though it is genuinely held: readdirSync throwing is not evidence of non-emptiness, and pi's own stale-reclaim never reads the folder either, only stats and conditionally rmdirs it, so a fresh or future-dated unreadable folder is exactly as held as a readable one. A stale unreadable folder stays obstructed, since we cannot prove it is the empty folder pi's rule would reclaim. Narrowed 2026-10-04 from obstructed or fresh or future-dated, a clause carried over from R-027 that contradicted the documented contract: an obstructed lock path, a file, a link or a non-empty folder, is never a running pi's lock and pi never clears it, so its remedy names it and says to move it aside first, which is R-026 |
+ | R-028 | A store owned by another user shall count as not vouched, and one owned by this user as vouched. | implemented | `packages/nana-pack/tests/objective-golden.test.mjs::T2c store owned by another user: fail closed (not vouched)`, `packages/nana-pack/tests/objective-golden.test.mjs::T2c store owned by this user: vouched` |
+ | R-029 | WHERE PI_CODING_AGENT_DIR is relative, every remedy shall pin the absolute active agent dir and name the active store. | implemented | `packages/nana-pack/tests/objective-golden.test.mjs::T16 the printed pin is the absolute active agent dir`, `packages/nana-pack/tests/objective-golden.test.mjs::T16 nested session is labelled; the remedy pins the ABSOLUTE active agent dir and names the active store`, `packages/nana-pack/tests/objective-golden.test.mjs::T12 relative override: resolved against process.cwd() (pi's resolvePath)` |
+ | R-030 | WHERE the override is set, the default store ~/.pi/agent/trust.json shall never be consulted, so a stale affirmative there cannot suppress the label. | implemented | `packages/nana-pack/tests/objective-golden.test.mjs::T16 old advice: pi's /trust wrote <product>/agent/trust.json, NOT the active store`, `packages/nana-pack/tests/objective-golden.test.mjs::T16 old advice: the nested session is STILL labelled`, `packages/nana-pack/tests/objective-golden.test.mjs::T16 old advice: pi agrees (its nested get() is not true)` |
+@@ -907,7 +907,7 @@ A bounded read validates only the bytes it reads. Before decoding it trims a tra
+ | R-460 | A child being torn down, including one whose stdin failed, shall go through one escalation that keeps it counted toward the live-session limit until the process is really gone. | implemented | `apps/desk/test/crash-paths.test.mjs::…the desk escalates to SIGKILL and the process is really gone`, `apps/desk/test/crash-paths.test.mjs::…a child whose stdin failed is not written off as exited while it still runs`, `apps/desk/test/teardown-invariants.test.mjs::the retained child still occupies a slot: the 5th spawn is refused`, `apps/desk/test/teardown-invariants.test.mjs::after the SIGKILL deadline the record is RETAINED (pid still alive)`, `apps/desk/test/teardown-invariants.test.mjs::once the pid is really gone the record is dropped` |
+ | R-942 | The record of a child being torn down, including one whose stdin failed, shall be dropped only on real exit. | untested | split from R-460 2026-10-04 (EARS form batch C): no recorded red mutation per named condition; 6b worklist |
+ | R-943 | WHERE an app manifest's extensions entry exactly matches builtin:<name>, it shall be accepted with no filesystem check; every other entry, including a near-miss such as builtin: or builtin:../x, still needs an existing file. | implemented | added 2026-10-05 (edge-builtin-mcp lane, seat follow-up): `apps/desk/test/app-listener.test.mjs::zeta (a builtin: entry mixed with real file extensions) loads and has a listener`, `apps/desk/test/app-listener.test.mjs::near-miss "builtin:" (empty name) rejected at load, same as a missing file`, `apps/desk/test/app-listener.test.mjs::near-miss "builtin:../x" rejected at load, same as a missing file` |
+-| R-944 | WHEN spawnChild narrows an app session's resources, a builtin:<name> extensions entry shall be passed through as -e builtin:<name>, never through the project-path refusal. | implemented | added 2026-10-05 (edge-builtin-mcp lane, seat follow-up): `apps/desk/test/app-listener.test.mjs::argv: a builtin:<name> extensions entry rides through as literal -e builtin:mcp, in manifest order` |
++| R-944 | WHEN spawnChild narrows a session's resources, a builtin:<name> extensions entry shall be passed through as -e builtin:<name>, never through the project-path refusal. | implemented | added 2026-10-05 (edge-builtin-mcp lane, seat follow-up): `apps/desk/test/app-listener.test.mjs::argv: a builtin:<name> extensions entry rides through as literal -e builtin:mcp, in manifest order`, `apps/desk/test/spawn-and-persist.test.mjs::…argv carries -e builtin:mcp under -na`, `apps/desk/test/spawn-and-persist.test.mjs::…a real project-path extension is STILL refused under the same denial (the exemption is narrow)`, `apps/desk/test/spawn-and-persist.test.mjs::a near-miss (builtin:../x) is refused as a project path, never exempted as a builtin ref`; widened 2026-10-05 (astra r1 SHOULD) from an app session's to a session's — spawnChild is shared with the general desk endpoint POST /api/spawn, where approve:false with no manifest trust makes the project-path refusal live (an app manifest always disables it, so the original app-listener tests alone could not have caught a regression here; astra's mutation calling refuseProject on the builtin branch stayed green on all 75 of those, confirmed reproduced, and goes red on the new general-spawn test) |
+ | R-461 | A malformed request target, a broadcast to a disconnected client and a manifest that parses to a non-object shall each be answered or skipped with the desk still serving. | implemented | `apps/desk/test/crash-paths.test.mjs::GET ${target} → 400, desk survives`, `apps/desk/test/crash-paths.test.mjs::a normal target still routes`, `apps/desk/test/crash-paths.test.mjs::…the bad manifest was logged and skipped`, `apps/desk/test/crash-paths.test.mjs::…and the OTHER app's listener is serving`, `apps/desk/test/crash-paths.test.mjs::…the client is TOLD the event was dropped, not silently starved`, `apps/desk/test/crash-paths.test.mjs::a broadcast with a disconnected client in the fan-out does not kill the desk` |
+ | R-467 | A non-object or pathologically deep child event shall be skipped with the desk still serving and its clients told what was dropped. | untested | split 2026-10-02 after sol r3 (clause audit): the cited checks do not reach this clause |
+ 
+diff --git a/apps/desk/README.md b/apps/desk/README.md
+index ef56fe87..8e2b0782 100644
+--- a/apps/desk/README.md
++++ b/apps/desk/README.md
+@@ -581,6 +581,10 @@ would send it twice.
+   path `refuseProject` can refuse (`apps.mjs` `isBuiltinExtensionRef`); pi itself refuses an
+   unknown builtin name at spawn time. The edge app (`~/.pi/agent/apps/edge.json`) is the first
+   consumer: `extensions: ["<repo>/.pi/extensions/edge-mcp.ts", "builtin:mcp", "<nana-stage path>"]`.
++  `spawnChild` is shared code: the general desk endpoint `POST /api/spawn` (`resources.extensions`)
++  now accepts a `builtin:<name>` entry too, exempt from the project-path refusal there exactly as
++  for an app manifest, even when `approve:false` would otherwise refuse a real project path
++  (astra r1 follow-up, `apps/desk/test/spawn-and-persist.test.mjs`).
+ - **The edge app no longer loads `pi-mcp-adapter`.** Its six tools are now pi's built-in MCP
+   tools, named `mcp__edge__<tool>` (not the adapter's unprefixed names); nana-stage's carrier
+   extraction moved with it (`packages/nana-stage/README.md`, R-282/R-283/R-284). `apps/desk/test/
+diff --git a/apps/desk/test/spawn-and-persist.test.mjs b/apps/desk/test/spawn-and-persist.test.mjs
+index 2cbbeddd..eef03585 100644
+--- a/apps/desk/test/spawn-and-persist.test.mjs
++++ b/apps/desk/test/spawn-and-persist.test.mjs
+@@ -265,6 +265,25 @@ try {
+ 	check("…and with trust on it fails on its own merits (no such extension)", r.status >= 400 && /no such extension/.test((await r.json()).error || ""), String(r.status));
+ 	for (const c of await fetch(`${BASE}/api/live`).then((x) => x.json())) await fetch(`${BASE}/api/session/${c.id}`, { method: "DELETE" });
+ 
++	// ── A3. astra r1 SHOULD: spawnChild is shared with the GENERAL /api/spawn, not just an app
++	// listener's POST /api/session (where denyProject is always false — app manifests disable
++	// project-path refusal on purpose). Under an ACTUAL project-trust denial (approve:false, no
++	// manifest trust), a builtin:<name> entry must still ride through unrefused, while a real
++	// project-path extension right beside it is still refused — proving the exemption is narrow. ──
++	const before3 = rpcRuns().length;
++	r = await post("/api/spawn", { cwd: repo, approve: false, resources: { extensions: ["builtin:mcp"] } });
++	check("trust unchecked + builtin:mcp → spawn ACCEPTED (never a project path to refuse)", r.status === 200, String(r.status));
++	argv = await lastRpcArgv(before3 + 1);
++	// req: R-944
++	check("…argv carries -e builtin:mcp under -na", / -na /.test(argv) && argv.includes("-e builtin:mcp"), argv);
++	r = await post("/api/spawn", { cwd: repo, approve: false, resources: { extensions: [projExt] } });
++	// req: R-944
++	check("…a real project-path extension is STILL refused under the same denial (the exemption is narrow)", r.status >= 400 && /project trust/.test((await r.json()).error || ""), String(r.status));
++	r = await post("/api/spawn", { cwd: repo, approve: false, resources: { extensions: ["builtin:../x"] } });
++	// req: R-944
++	check("a near-miss (builtin:../x) is refused as a project path, never exempted as a builtin ref", r.status >= 400 && /project trust/.test((await r.json()).error || ""), String(r.status));
++	for (const c of await fetch(`${BASE}/api/live`).then((x) => x.json())) await fetch(`${BASE}/api/session/${c.id}`, { method: "DELETE" });
++
+ 	// ── B + C. title derivation: no tools, fenced data, capped — and the append chains ──
+ 	const q = await post("/api/derive-titles", { files: [INJECT_FILE, LONG_FILE] }).then((x) => x.json());
+ 	check("two unnamed sessions queued", q.queued === 2, JSON.stringify(q));
+diff --git a/docs/agent-frontend-design-2026-09-04.md b/docs/agent-frontend-design-2026-09-04.md
+index c4390ec6..f1eb3df8 100644
+--- a/docs/agent-frontend-design-2026-09-04.md
++++ b/docs/agent-frontend-design-2026-09-04.md
+@@ -117,10 +117,15 @@ verified against (§11).
+   `structuredContent.structuredContent.blocks` (pi puts the server's own `CallToolResult` at
+   `structuredContent`), not `details.mcpResult.structuredContent.blocks`. `nana-stage` extracts
+   from `details.blocks` (pi-extension tools, unchanged) or that built-in carrier.
+-- **No adapter cap, no overflow case.** pi's built-in MCP never truncates or omits
+-  `structuredContent` — only the model-facing text, at 20 KB, which `nana-stage` doesn't read.
+-  The adapter's `outputGuard.detailsMaxBytes` cap and its "block too large for the adapter cap"
+-  error have no replacement (`packages/nana-stage` R-278, retired).
++- **No adapter cap, no overflow case — and no aggregate bound either (residual, astra r1
++  2026-10-05).** pi's built-in MCP never truncates or omits `structuredContent` — only the
++  model-facing text, at 20 KB, which `nana-stage` doesn't read. The adapter's
++  `outputGuard.detailsMaxBytes` cap and its "block too large for the adapter cap" error have no
++  replacement (`packages/nana-stage` R-278, retired) — and per-block caps (64 KiB block JSON, 500
++  table rows, bounded chart series/points, 256 KiB rendered text) do not bound block COUNT or the
++  aggregate structured bytes of one tool result: 200 valid cards in one built-in MCP result
++  produced 200 accepted entries and a 12 MB patch, no error. No cap added in this lane; see
++  `packages/nana-stage/README.md`.
+ - **The carrier-drop mechanism is now explicit, not an artifact of `stripCarrier`.** On success
+   AND on rejection, `nana-stage`'s patch never sets `structuredContent`: pi deletes a tool
+   result's `structuredContent` when a handler replaces `content` without also returning it, so
+diff --git a/docs/reviews/edge-builtin-mcp-2026-10-04/worker-report.md b/docs/reviews/edge-builtin-mcp-2026-10-04/worker-report.md
+index 7a5334d8..78b1608c 100644
+--- a/docs/reviews/edge-builtin-mcp-2026-10-04/worker-report.md
++++ b/docs/reviews/edge-builtin-mcp-2026-10-04/worker-report.md
+@@ -14,6 +14,30 @@ installed source/docs, or **[I]** inferred.
+ not a workaround, pi's own grammar for loading a built-in extension back under `--no-extensions`
+ (cli.md). Built with that one addition; the full chain is proven live, including the real e2e.
+ 
++**astra r1 (BLOCK, 7/10) — all four findings addressed, 2026-10-05.** Read in full at
++`docs/reviews/edge-builtin-mcp-2026-10-04/astra-r1.md` (left untracked, with `astra-r1.log` — the
++seat commits those). One line each:
++1. MUST, R-760: a genuinely held, empty-but-unreadable proper-lockfile lock (astra's own probe,
++   mode 333 under a restrictive umask) was classified "lock path obstructed" / move it aside;
++   `lockProblem()` now checks staleness before the readdir verdict, so a fresh/future-dated
++   unreadable folder reads "store locked" like a readable one, and a stale unreadable folder
++   still reads obstructed. New T17 cases (two held, one stale-obstructed, one reproducing
++   astra's exact acquired-lock probe with pi's own `proper-lockfile`) and a mutation restoring
++   the old classification turns 18 checks red.
++2. SHOULD: the shared `spawnChild` is also the general `POST /api/spawn`, where
++   `approve:false` makes the project-path refusal live (an app manifest never does); added that
++   case to `apps/desk/test/spawn-and-persist.test.mjs` (R-944, widened from "an app session's"
++   to "a session's"), reproduced astra's mutation staying green on the old 75 app-listener tests
++   and confirmed it turns the new general-spawn test red.
++3. SHOULD: "no residual" was wrong — block count and aggregate structured bytes are unbounded
++   (astra's probe: 200 valid cards, 12 MB patch, no error); replaced the claim in
++   `packages/nana-stage/README.md`, the design doc and the `blocks.mjs` comment with the true
++   limitation. No cap added, as instructed.
++4. MUST: corrected the "Machine steps" section below — the running desk loads every manifest
++   once and keeps the old `spawnChild` code; only an explicit desk-server restart after both the
++   merge and the manifest replacement picks up either, and the vendor directory comes out last,
++   after a live verification, not before.
++
+ **Commits:**
+ - nana-pi `feat/edge-builtin-mcp`: `1ed473411338494e4062f29e724d24ccc299879c`,
+   `ec080dc` (report hashes), `4737027bca66633444e6618f7173e8574335d18a` (seat follow-up:
+@@ -172,6 +196,24 @@ confirmed empty before and after):**
+ | `npm run map:check` | 0 | 172 modules, 0 problems |
+ | `node scripts/readme-check.mjs --check` | 1 | 549 claims, 1 problem (`node_modules` only — environmental, see below) |
+ 
++**astra r1 follow-up — same five, plus the spawn test file touched for fix 2, `apps/bench/.ext`
++symlinked in again for this one re-run, then removed (tree clean before and after apart from the
++two untracked astra-r1 files):**
++
++| Check | Exit | Result |
++|---|---|---|
++| `node --experimental-strip-types packages/nana-pack/tests/objective-golden.test.mjs` | 0 | 1,157 pass, 0 fail |
++| `node packages/nana-stage/tests/blocks.test.mjs` | 0 | 116 pass, 0 fail |
++| `node apps/desk/test/app-listener.test.mjs` | 0 | 75 pass, 0 fail |
++| `node --experimental-strip-types apps/desk/test/spawn-and-persist.test.mjs` | 0 | 120 pass, 0 fail |
++| `node scripts/requirements-trace.mjs` | 0 | `requirements: 793 total (506 implemented · 1 planned · 2 retired · 277 untested · 7 violated); 506 traced by tests` / `ears: 0 rows off form (allowance 0)` |
++| `npm run map:check` | 0 | 172 modules, 0 problems |
++| `node scripts/readme-check.mjs --check` (`.ext` symlinked) | 1 | 550 claims, 1 problem (`node_modules` only) |
++| `node scripts/readme-check.mjs --check` (baseline, no symlink) | 1 | 550 claims, 5 problems — the same 5 as every prior run, unchanged by this round |
++
++Did not rerun the full `npm test` or the e2e suite in this round either, per the seat's
++instruction (the seat runs the full suite after merge).
++
+ Did not rerun the full `npm test` or the e2e suite, per the seat's instruction (the seat runs the
+ full suite after merge).
+ 
+@@ -364,25 +406,41 @@ adapter path, prefixes the six tool names) and `mutating` (prefixed). `port`, `t
+ 
+ ## Machine steps the seat must do after landing
+ 
++**Corrected (astra r1 MUST, 2026-10-05): my original step 5 ("respawning just the edge child
++picks up the new manifest") is wrong, and the order below fixes it.** The running desk loads
++every manifest ONCE at startup, keeps that parsed object live inside its app listener, and
++spawns every later child from THAT retained object, not from a fresh re-read of `edge.json`.
++The running desk ALSO still runs the pre-lane `spawnChild()` code. astra reproduced this live:
++loaded a temporary manifest, replaced its file on disk with prefixed tools and `builtin:mcp`,
++and found the retained in-memory object still held the old tools/extensions; calling
++`writeManifestSession()` afterward wrote those stale values back to the manifest FILE. So
++respawning the edge child alone does neither: it spawns from the stale retained object, and a
++session writeback can silently undo a manual edit to `edge.json`. These are machine steps for
++the seat; I did not perform any of them (the hard rule forbids touching `~/edge-screener`,
++`~/.pi/agent/apps/edge.json`, `~/.pi/agent/apps/vendor/`, and the running desk on
++7317/7320/7321 — including restarting it, which is now itself one of these steps).
++
+ 1. Merge `feat/edge-builtin-mcp` into nana-pi `main`, and `feat/builtin-mcp` into edge-screener's
+    `p87-setup` (not `main` — the edge desk code lives on `p87-setup`).
+ 2. Update the live `~/edge-screener` checkout to that merged `p87-setup` state (pulls in
+    `.pi/extensions/edge-mcp.ts`, the deleted `.pi/mcp.json`, the `mcp_server.py` docstring fix).
+-3. Replace `~/.pi/agent/apps/edge.json` with the JSON above.
+-4. Remove `~/.pi/agent/apps/vendor/` (the pi-mcp-adapter vendor tree) — nothing reads it any
+-   more; I found no other reference to it anywhere in nana-pi's live code or docs (the only other
+-   hit, `apps/bench/studies/tool-profiles-2026-09-08/fixture/...`, is a frozen benchmark artifact,
+-   left untouched).
+-5. Stop and respawn the edge app's **own** child session (not the desk server on 7317/7320/7321
+-   itself) so it picks up the new manifest — e.g. `DELETE` then `POST /api/session` on the edge
+-   app's listener (port 7321), or the desk UI's own session controls. I did not do this myself:
+-   the hard rule names 7321 among the ports I may never stop or restart, and this step only makes
+-   sense against the real `~/edge-screener` + the real `~/.pi/agent/apps/edge.json`, neither of
+-   which I touched.
+-6. After that restart, a quick live smoke check (same shape as probe (d) above, or just a real
+-   prompt through the desk UI) is worth doing once, since the live machine's `uv`/python env at
+-   `~/edge-screener` could in principle differ from the worktree's (it didn't, here, but I ran
+-   everything against the worktree, never the live checkout, by the hard rule).
++3. Replace `~/.pi/agent/apps/edge.json` with the JSON in this report.
++4. Restart the desk server (`launchd com.nana.pi-desk`) AT ONCE after step 3 — create no edge
++   session in between the manifest replacement and the restart, so the desk never loads the new
++   manifest text with the old `spawnChild()` code, or the old manifest with the new code. The
++   restart is what makes the desk re-read every manifest fresh and load the landed `apps.mjs`/
++   `server.mjs`; nothing short of a restart does.
++5. Only then verify: the edge session (port 7321) reports the new manifest (`GET /api/manifest`
++   shows the six `mcp__edge__*` tool names), and a live smoke prompt through it actually stages
++   signed blocks (the same shape as probe (d) in this report, or a real prompt through the desk
++   UI) — since the live machine's `uv`/python env at `~/edge-screener` could in principle differ
++   from the worktree's, and this is the first time the landed code runs against the real paths.
++6. Only after step 5 confirms the new manifest is live and working, remove
++   `~/.pi/agent/apps/vendor/` (the pi-mcp-adapter vendor tree) — nothing reads it any more; I
++   found no other reference to it anywhere in nana-pi's live code or docs (the only other hit,
++   `apps/bench/studies/tool-profiles-2026-09-08/fixture/...`, is a frozen benchmark artifact,
++   left untouched). Removing it before step 5 confirms success would leave no way back if the
++   restart surfaces a problem the worktree didn't.
+ 
+ ## Residuals
+ 
+@@ -396,7 +454,16 @@ adapter path, prefixes the six tool names) and `mutating` (prefixed). `port`, `t
+   owns, so I fixed only the README's claim, not the gap itself.
+ - The over-cap/overflow scenario the old e2e tested (adapter `outputGuard.detailsMaxBytes`) has
+   no built-in-MCP equivalent and was retired, not replaced; the rejection mechanics it exercised
+-  stay pinned at the unit level only (R-255, pre-existing).
++  stay pinned at the unit level only (R-255, pre-existing). **Corrected (astra r1 SHOULD, 2026-10-05):**
++  retiring that scenario does not mean nothing is unbounded. Per-block caps hold (64 KiB block
++  JSON, 500 table rows, bounded chart series/points, 256 KiB rendered text), but block COUNT and
++  the aggregate structured bytes of one tool result are unbounded: astra's probe put 200 valid
++  cards in one built-in MCP result and got 200 accepted entries and a 12,049,148-byte patch, no
++  error — pi's built-in MCP keeps the whole structured result in memory regardless of block
++  count, and the desk's stdout/SSE limits sit downstream of validation, signing and ledger
++  construction. No cap was added in this lane (not asked for; would need a sealed value and a
++  deterministic over-cap test, and would still not be a transport-level, pre-allocation bound).
++  Updated `packages/nana-stage/README.md` to state this instead of "no residual."
+ - `edge_screener/desk/mcp_server.py`'s docstring said "Five tools"; it is six — fixed in passing
+   while rewriting the docstring for the carrier change (not a separate finding worth its own
+   line, noted here only for completeness).
+@@ -415,5 +482,6 @@ edge_screener.desk.mcp_server` under the real `~/edge-screener` checkout and the
+ agent` behaves identically to the worktree's. I never ran anything against either (hard rule), so
+ this is **[I]** inferred from the worktree being a plain git worktree of the same repo, branched
+ from `p87-setup` at `085a3a5f` (the brief's own starting point) — not a different environment in
+-any way I can see, but genuinely untested on the real paths. Machine step 6 above covers it.
++any way I can see, but genuinely untested on the real paths. Machine step 5 above (verify the
++live manifest and a live smoke prompt) covers it.
+ 
+diff --git a/packages/nana-pack/README.md b/packages/nana-pack/README.md
+index 98770873..234e98b7 100644
+--- a/packages/nana-pack/README.md
++++ b/packages/nana-pack/README.md
+@@ -729,13 +729,20 @@ is user-scope only** — project config never contributes to it, trusted or not.
+     its store with `mkdir <store>.lock` (proper-lockfile) and takes over an existing lock only
+     when it is **stale by proper-lockfile's own rule** — an empty folder whose mtime is more
+     than 10 s in the past (`lockfile.js` `isLockStale`); otherwise it retries for ~0.2 s and
+-    throws. So an empty lock folder is NOT evidence the store is usable: a fresh one (a running
+-    pi's lock) or one dated in the future is "store locked" — even a recorded `true` is
+-    labelled, and the remedy says another pi holds the lock, that it clears on its own once
++    throws — and pi's own reclaim only ever `stat`s and conditionally `rmdir`s the lock, never
++    reads its contents. So an empty lock folder is NOT evidence the store is usable: a fresh one
++    (a running pi's lock) or one dated in the future is "store locked" — even a recorded `true`
++    is labelled, and the remedy says another pi holds the lock, that it clears on its own once
+     that pi finishes, to wait and restart the session, and never to remove it (it may belong to
+-    a running pi). Only a stale empty folder counts as usable (pi reclaims it). A file, a link
+-    or a non-empty folder there is "lock path obstructed" — pi never clears it, every pi trust
+-    lookup and `/trust` throw, and the label names the lock path and what occupies it. It
++    a running pi). An UNREADABLE lock folder is held exactly the same way when it is fresh or
++    future-dated: proper-lockfile's own `mkdir`, under a restrictive umask, can leave a
++    genuinely acquired, empty lock with no read bit, so a failed directory listing is not by
++    itself evidence of a non-empty folder. Only a STALE empty-or-unreadable folder counts as
++    usable (pi reclaims it; an unreadable one that is stale but turns out not to be empty stays
++    obstructed, since nothing here can prove its emptiness the way pi's own `rmdir` effectively
++    does). A file, a link or a non-empty readable folder there is "lock path obstructed" at any
++    age — pi never clears it, every pi trust lookup and `/trust` throw, and the label names the
++    lock path and what occupies it. It
+     never names a store that does not exist. `/trust` alone cannot be relied on then: pi's own
+     `/trust` reads the store (under that lock) before showing its selector and throws on a
+     malformed file, and its write needs the folder and the file writable. Its rewrite *can*
+diff --git a/packages/nana-pack/lib/objective.ts b/packages/nana-pack/lib/objective.ts
+index 4d4c7830..eff4c7e5 100644
+--- a/packages/nana-pack/lib/objective.ts
++++ b/packages/nana-pack/lib/objective.ts
+@@ -268,10 +268,18 @@ const PI_LOCK_STALE_MS = 10_000;
+  * `stat.mtime.getTime() < Date.now() - options.stale`, stale 10000. So pi can use an OCCUPIED lock path
+  * only when it is an empty real folder that is stale by that exact comparison — then pi reclaims it, and
+  * since time only moves forward, a folder stale now is stale when pi looks. Otherwise every get()/set() throws:
+- * - "lock path obstructed": a file, a link (rmdir → ENOTDIR; a dangling one → ELOCKED) or a non-empty
+- *   folder (rmdir → ENOTEMPTY) — never cleared by pi;
++ * - "lock path obstructed": a file, a link (rmdir → ENOTDIR; a dangling one → ELOCKED), a non-empty
++ *   folder (rmdir → ENOTEMPTY, readable at any age), or an UNREADABLE folder that is also stale — never
++ *   cleared by pi, or not provably so (we cannot confirm it is the empty folder pi's own rule would
++ *   reclaim, and if it is not, "move it aside" remains the right advice);
+  * - "store locked": an empty folder that is NOT stale — a live pi's lock, or one dated in the future
+- *   (held until 10 s past that date). Not evidence of usability: our verdict is startup-only.
++ *   (held until 10 s past that date) — INCLUDING when we cannot read it (astra r1, 2026-10-05):
++ *   proper-lockfile's own mkdir, under a restrictive umask, can leave a genuinely held, empty lock with
++ *   no read bit (observed mode 333), so `readdirSync` throwing EACCES is not by itself evidence the
++ *   folder is non-empty. pi's own stale-reclaim (`stat` + conditional `rmdir`) never needs to READ the
++ *   folder either — only `stat` it and, if stale, `rmdir` it — so an unreadable folder is exactly as
++ *   usable to pi as a readable one; only staleness decides. Not evidence of usability: our verdict is
++ *   startup-only.
+  */
+ function lockProblem(lock: string): WriteProblem | null {
+ 	let st: fs.Stats;
+@@ -283,18 +291,27 @@ function lockProblem(lock: string): WriteProblem | null {
+ 	const obstructed = (detail: string): WriteProblem => ({ problem: "lock path obstructed", object: lock, detail });
+ 	if (st.isSymbolicLink()) return obstructed("a symbolic link");
+ 	if (!st.isDirectory()) return obstructed(st.isFile() ? "a file" : "a non-folder entry");
+-	try {
+-		if (fs.readdirSync(lock).length) return obstructed("a non-empty folder");
+-	} catch {
+-		return obstructed("an unreadable folder");
+-	}
++	// Staleness first (pi's own stale-reclaim test), so the readdir verdict below can use it: an
++	// unreadable folder's held-ness turns on staleness, not on whether WE can list it.
+ 	const mtime = st.mtime.getTime();
+ 	const now = Date.now();
+-	if (mtime < now - PI_LOCK_STALE_MS) return null; // pi's own isLockStale: it removes this and locks
+-	const detail = mtime > now
++	const stale = mtime < now - PI_LOCK_STALE_MS;
++	const heldDetail = mtime > now
+ 		? `dated in the future (${new Date(mtime).toISOString()}), so pi treats it as held until 10 s after that time`
+ 		: "less than 10 s old, so pi treats it as held";
+-	return { problem: "store locked", object: lock, detail };
++	try {
++		if (fs.readdirSync(lock).length) return obstructed("a non-empty folder"); // readable + non-empty: never pi's lock, any age
++	} catch {
++		// Unreadable: we cannot confirm emptiness ourselves. pi's own reclaim does not need to read the
++		// folder's contents either (stat + rmdir), so a FRESH or future-dated unreadable folder is
++		// exactly what a genuinely acquired, empty proper-lockfile lock looks like from here (astra r1:
++		// mode 333 under a restrictive umask) — pi treats it as HELD, never recommend moving it. A STALE
++		// unreadable folder stays obstructed: unlike pi's own rmdir, we have no way to verify it is
++		// empty, and if it is not, "move it aside" is still the right advice.
++		return stale ? obstructed("an unreadable folder") : { problem: "store locked", object: lock, detail: `unreadable, and ${heldDetail}` };
++	}
++	if (stale) return null; // pi's own isLockStale: it removes this and locks
++	return { problem: "store locked", object: lock, detail: heldDetail };
+ }
+ 
+ /**
+diff --git a/packages/nana-pack/tests/objective-golden.test.mjs b/packages/nana-pack/tests/objective-golden.test.mjs
+index 2d5a1e6f..98d3af80 100644
+--- a/packages/nana-pack/tests/objective-golden.test.mjs
++++ b/packages/nana-pack/tests/objective-golden.test.mjs
+@@ -8,6 +8,7 @@
+  */
+ import { spawnSync } from "node:child_process";
+ import * as fs from "node:fs";
++import { createRequire } from "node:module";
+ import * as os from "node:os";
+ import * as path from "node:path";
+ import { fileURLToPath } from "node:url";
+@@ -1074,6 +1075,109 @@ for (const e of ["extensions", "skills", "prompts", "themes", "SYSTEM.md", "APPE
+ 			check(`T17 WHY (stale empty lock, ${rec ? "affirmative" : "no"} record): pi's get() and set() succeed, get() === ${rec === true}`, !eGet && !eSet && (got === true) === (rec === true), `${eGet?.code} / ${eSet?.code} / ${got}`);
+ 		}
+ 	}
++	// astra r1 BLOCK: an UNREADABLE lock folder is not necessarily obstructed. A genuinely acquired,
++	// EMPTY proper-lockfile lock can lose its read bit under a restrictive umask (astra's probe: mode
++	// 333), so readdirSync throwing EACCES is not by itself evidence of non-emptiness. Fresh/future-dated
++	// + unreadable must read exactly like the readable held cases above (never move/delete advice);
++	// STALE + unreadable stays "lock path obstructed" — we cannot prove it is empty, and if it is not,
++	// "move it aside" is still correct. win32's chmod does not restrict directory listing the same way,
++	// so these cases are POSIX-only.
++	if (process.platform !== "win32") {
++		const unreadableHeld = {
++			"fresh unreadable lock folder": {
++				make: (l) => { fs.mkdirSync(l, { recursive: true }); const t = new Date(); fs.utimesSync(l, t, t); fs.chmodSync(l, 0o333); },
++				detail: "unreadable, and less than 10 s old, so pi treats it as held",
++			},
++			"future-dated unreadable lock folder": {
++				make: (l) => { fs.mkdirSync(l, { recursive: true }); fs.utimesSync(l, future, future); fs.chmodSync(l, 0o333); },
++				detail: `unreadable, and dated in the future (${future.toISOString()}), so pi treats it as held until 10 s after that time`,
++			},
++		};
++		for (const [k, { make, detail }] of Object.entries(unreadableHeld)) {
++			for (const rec of [true, undefined]) {
++				const w = productWorld(); if (rec) writeStore(w, { [w.product]: true });
++				const lock = `${store(w)}.lock`; make(lock);
++				try {
++					await provenance(`${k}, ${rec ? "affirmative" : "no"} record`, w, true, { problem: "store locked", object: lock, detail });
++					const t = await golden(`T17 ${k}, ${rec ? "affirmative" : "no"} record (remedy)`, w, w.product, () => {});
++					// req: R-760
++					check(`T17 ${k}: remedy never tells the owner to delete or move the lock`, !/move it aside|delete|remove (it|the lock|\S+\.lock) first/.test(t.split("\n").find((l) => l.startsWith("To clear this label: ")) ?? "") && t.includes("do not remove it yourself"), t);
++					if (piMod) {
++						make(lock); // re-date + re-chmod: the runtimes above took time
++						const { eGet, eSet } = piOps(w);
++						// req: R-027
++						check(`T17 WHY (${k}, ${rec ? "affirmative" : "no"} record): pi's get() AND /trust's set() throw ELOCKED`, eGet?.code === "ELOCKED" && eSet?.code === "ELOCKED", `${eGet?.code} / ${eSet?.code}`);
++						// req: R-027
++						check(`T17 ${k}: pi left the lock in place`, fs.existsSync(lock));
++					}
++				} finally {
++					try { fs.chmodSync(lock, 0o700); } catch {} // restore before scratch cleanup
++				}
++			}
++		}
++		// A STALE unreadable lock folder is not provably pi's own reclaimable lock: we cannot read it to
++		// confirm emptiness, so it stays obstructed rather than silently assuming pi will take it over.
++		{
++			const w = productWorld();
++			const lock = `${store(w)}.lock`;
++			const makeStaleUnreadable = () => { fs.mkdirSync(lock, { recursive: true }); const old = new Date(Date.now() - 60000); fs.utimesSync(lock, old, old); fs.chmodSync(lock, 0o333); };
++			makeStaleUnreadable();
++			try {
++				// A negative control, not an R-760 pin: R-760 covers only the fresh/future-dated
++				// (held) case; a STALE unreadable folder stays obstructed, outside that row's scope.
++				await provenance("stale unreadable lock folder (stays obstructed)", w, true, { problem: "lock path obstructed", object: lock, detail: "an unreadable folder" });
++			} finally {
++				// pi's own get()/set() inside provenance() can reclaim a genuinely stale, empty lock
++				// (rmdir+mkdir needs no read permission on the target) even though WE call it
++				// obstructed, so the folder may already be gone by the time we try to restore it.
++				try { fs.chmodSync(lock, 0o700); } catch {}
++			}
++		}
++		// astra r1 exact regression: pi's OWN proper-lockfile primitive (trust-manager.js:114 —
++		// lockfile.lockSync(dir, {realpath:false, lockfilePath})), acquired under the same restrictive
++		// umask astra used, must read "store locked", never "lock path obstructed".
++		if (piMod) {
++			let lockfileLib = null;
++			try { lockfileLib = createRequire(piIndex)("proper-lockfile"); } catch {}
++			if (lockfileLib) {
++				const w = productWorld();
++				const lockDir = path.dirname(store(w));
++				fs.mkdirSync(lockDir, { recursive: true });
++				const lock = `${store(w)}.lock`;
++				const oldUmask = process.umask(0o444);
++				let release = null;
++				try { release = lockfileLib.lockSync(lockDir, { realpath: false, lockfilePath: lock }); } finally { process.umask(oldUmask); }
++				try {
++					const mode = fs.statSync(lock).mode & 0o777;
++					check("T17 astra r1 regression: pi's own acquired lock (proper-lockfile under umask 0o444) has mode 333", mode === 0o333, mode.toString(8));
++					let readErr = null;
++					try { fs.readdirSync(lock); } catch (e) { readErr = e; }
++					check("T17 astra r1 regression: readdirSync on the acquired lock throws EACCES, as astra found", readErr?.code === "EACCES", String(readErr?.code));
++					// A REAL lock's mtime can land a hair before or after our own Date.now() read (clock/FS
++					// timestamp granularity), flipping "less than 10 s old" vs. "dated in the future" — both
++					// mean HELD, so this checks the invariant (store locked, never obstructed, held-shaped
++					// detail), not which of the two sub-messages won that race. The two SYNTHETIC cases above
++					// pin each exact message deterministically (mtime set by us via utimesSync).
++					enter(w);
++					let rec;
++					try { rec = trustRecord(w.product); } finally { leave(); }
++					const heldDetail = /^unreadable, and (less than 10 s old, so pi treats it as held|dated in the future \([^)]+\), so pi treats it as held until 10 s after that time)$/;
++					// req: R-760
++					check("T17 astra r1 regression: pi's genuinely acquired lock reads store locked, not obstructed", rec.problem === "store locked" && heldDetail.test(rec.detail ?? ""), JSON.stringify(rec));
++					const t = await golden("T17 astra r1 regression: remedy", w, w.product, () => {});
++					// req: R-760
++					check("T17 astra r1 regression: remedy never tells the owner to delete or move the lock", !/move it aside|delete|remove (it|the lock|\S+\.lock) first/.test(t.split("\n").find((l) => l.startsWith("To clear this label: ")) ?? "") && t.includes("do not remove it yourself"), t);
++				} finally {
++					try { fs.chmodSync(lock, 0o700); } catch {}
++					try { release?.(); } catch {}
++				}
++			} else {
++				console.log("SKIP T17 astra r1 regression: proper-lockfile not resolvable from the installed pi package");
++			}
++		}
++	} else {
++		console.log("SKIP T17 unreadable lock cases: chmod does not restrict directory listing the same way on win32");
++	}
+ }
+ // T18 (r6, astra MED): a DANGLING link on the agent dir path is not absence — pi's recursive mkdir fails
+ // through it (ENOENT), so ordinary /trust cannot work; the link itself is named.
+diff --git a/packages/nana-stage/README.md b/packages/nana-stage/README.md
+index b4923589..cd09165c 100644
+--- a/packages/nana-stage/README.md
++++ b/packages/nana-stage/README.md
+@@ -47,7 +47,18 @@ returning it (pi's own extension runner, `emitToolResult`), so the raw, unstampe
+ never rides `tool_execution_end` into a live stage — proved live over the real RPC chain by
+ `apps/desk/test/stage-chain-edge.e2e.mjs`. There is no built-in equivalent of the adapter's
+ `outputGuard.detailsMaxBytes` cap: pi never truncates or omits `structuredContent` (only the
+-model-facing text, at 20 KB), so that scenario (`retired` R-278) has no replacement — no residual.
++model-facing text, at 20 KB), so that scenario (`retired` R-278) has no replacement.
++
++**Residual (astra r1, 2026-10-05): the aggregate carrier is unbounded.** The per-block caps hold
++— 64 KiB block JSON, 500 table rows, bounded chart series/points, 256 KiB rendered result text —
++but nothing bounds block COUNT or the aggregate structured bytes of one tool result. astra's
++probe: 200 individually valid cards in one built-in MCP result produced 200 accepted entries and
++a 12,049,148-byte patch, no error. pi's built-in MCP keeps the whole structured result in memory
++(its own `convertMcpResult`) regardless of block count; the desk's own
++stdout/SSE limits sit downstream of validation, signing and ledger construction, so they do not
++protect any of those three. No cap is added in this lane — a sealed aggregate byte/count cap and
++a deterministic over-cap carrier test would close it, but that is still not a transport-level,
++pre-allocation bound (the whole result is already in memory before any cap here could run).
+ 
+ Design: `docs/agent-frontend-design-2026-09-04.md` §3.1 (the contract) and §3.2 (the ledger).
+ 
+diff --git a/packages/nana-stage/lib/blocks.mjs b/packages/nana-stage/lib/blocks.mjs
+index a8c61612..b49bf513 100644
+--- a/packages/nana-stage/lib/blocks.mjs
++++ b/packages/nana-stage/lib/blocks.mjs
+@@ -365,7 +365,12 @@ export function processToolResult(event, { now = () => new Date().toISOString(),
+ 		if (sign) b.produced_by.sig = sign(b);
+ 		stamped.push(b);
+ 	}
+-	// Bounded per block AND over the whole result: a tool may return many blocks.
++	// The MODEL-FACING TEXT is bounded per block AND over the whole result (MAX_BLOCK_TEXT_BYTES,
++	// MAX_RESULT_TEXT_BYTES) — but `stamped` itself, which rides into the patch's `details.blocks`
++	// and one ledger entry per block, is not: block COUNT and the aggregate structured bytes of one
++	// tool result are unbounded (astra r1, 2026-10-05 — packages/nana-stage/README.md residual;
++	// 200 valid cards in one result produced 200 entries and a 12 MB patch, no error). Not capped
++	// here on purpose this lane; a cap would need a sealed value and its own over-cap test.
+ 	const text = clampText(stamped.filter((b) => b.show).map(renderBlockText).join("\n\n") || "(blocks hidden: show=false)", MAX_RESULT_TEXT_BYTES, `${event.toolName} result text`);
+ 	const details = stripCarrier(event.details);
+ 	return {

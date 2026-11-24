@@ -1,0 +1,36 @@
+41542d6aaae34bbc0317f91d97f7c8af9eb66bd3
+Sat Oct 17 23:25:07 2026 -0400
+win-pi-handoff: fix Windows-only test false failures in handoff, display, post-edit and frontier
+
+Per docs/reviews/windows-fixes-2026-10-17/rows.json (L9) and
+docs/reviews/win-pi-handoff-2026-10-17/build-brief-1.md: seven test files assert against
+raw JSON-escaped text, POSIX-joined paths, 8.3 short temp roots or NTFS-illegal filenames.
+Edited the assertions only, so the 92 Windows checks that will now run instead of crashing
+measure the same behaviour the macOS run already measures.
+
+- handoff-store.test.mjs:196, handoff-trust.test.mjs:111,118: parse each journal line with
+  JSON.parse and compare its event/path fields, instead of a substring match on the raw
+  JSON line (JSON.stringify escapes a Windows path's backslashes, so the raw path never
+  appears as a literal substring).
+- frontier.test.mjs:44: replaceAll(dir + path.sep, "<fixture>/") so the separator after the
+  replaced fixture dir matches the golden on win32 too.
+- handoff-staleness.test.mjs:87,111,139,159: build the expected pointer with
+  `~${path.sep}` instead of a hard-coded "~/", matching how the product (and pi's win32
+  expansion) actually renders the store path.
+- post-edit-file-queue.test.mjs:67: pass the order-log path through process.env.ORDER_LOG
+  instead of interpolating a Windows backslashed path into the `node -e` source, where a
+  "\n" byte sequence in the path would otherwise truncate the script.
+- handoff-artifact.test.mjs:60: realpath td2 with fs.realpathSync.native so a Windows
+  runner's 8.3-short temp root doesn't trip the product's own "~" guard.
+- display-surfaces.test.mjs:164,222,276,294 and their four dependent assertions: each
+  part-2 hostile-name probe picks an NTFS-legal hostile name on win32 (U+2028 in place of
+  LF, U+202E kept, ESC and ":" dropped), gated on a new top-of-file WIN32 const, so every
+  probe still runs end-to-end instead of crashing on an illegal mkdir/writeFile.
+
+All seven files verified on macOS before and after (counts unchanged): display-surfaces
+181, frontier 45, handoff-artifact 7, handoff-staleness 78, handoff-store 52,
+handoff-trust 51, post-edit-file-queue 5 — 419 checks total. map:check and
+requirements-trace both exit 0.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+

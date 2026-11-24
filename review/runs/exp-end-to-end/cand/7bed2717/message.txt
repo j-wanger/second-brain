@@ -1,0 +1,27 @@
+7bed2717814556ce620dfba187dc420ba47d0583
+Mon Oct 12 22:47:35 2026 -0400
+cc-hooks-windows: final review r2 fixes (<# token boundary, evidence gaps, README)
+
+sol r2 MUST 1: startsPowerShellComment now gates BOTH `#` and `<#` behind the same
+token-boundary rule, in both PowerShell scanners (matchPowerShellParen, liveTextPowerShell) —
+`issue<#123` no longer opens a block comment that swallows a live pipe before `git commit`.
+Pinned with sol's repro and the same case inside a `$(...)` subexpression, plus a negative case
+confirming a genuine boundary `<#...#>` still hides its body (pipe-guard.test.mjs), and through
+decideHook (verifier-pipe.test.mjs). The win32-degrade row rename this forced is recorded in
+test-title-map.json.
+
+sol r2 MUST 2-3, astra r2 MUST 1, SHOULD 2: closed the evidence gaps final review r2 found.
+R-1055's cell now cites build 4's wrong-matcher/wrong-event/outside-checkout/duplicate doctor
+cases. R-1056 gets a new settings-merge.test.mjs case with a real file outside the checkout
+(repository suffix, OS temp folder) so realpathSync genuinely mismatches instead of throwing on
+a missing path. R-1060 gets a recording claude stub proving doctor never shells out to it, on
+forced win32 and the host platform. R-937's "at least four" skipped-row check is now eight
+individual per-label assertions. R-1058/1063/1064 cite the final-tip CI run (38333416292, job
+115088051917) instead of a stale one.
+
+sol r2 SHOULD 2, astra r2 SHOULD 3: nana-setup/README.md's knowledge-migration sentence now
+opens "On POSIX" (Windows' broader recognition follows in the next sentence), and the verifier
+matcher cell escapes its table pipe as `Bash\|PowerShell`.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+

@@ -1,0 +1,550 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 6c8e52c0..e6ec57f0 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -374,7 +374,7 @@ Purpose: Name the review item, derive its content revision and materialize the i
+ | R-832 | A call without --item, or with a flag in its place, shall be refused loudly without a stack. | untested | split from R-703 2026-10-04 (EARS form batch A3): no assertion checks noStack() for either named case. The 'without it' case (`no --item → refused with the required-item message`) checks only the message text. The only process-level noStack() check near --item (`--item ${bad} refused, no stack`) exercises a malformed SLUG VALUE (`../item`, `a/b`, `..`, an over-length string) — R-704's case, not 'without it' or 'with a flag in its place'. The 'flag in its place' case is proven only at the pure-function level (`review-round.test.mjs::--item --role: a flag is not an item`, a bare `throws()`), never at the process/stack level. |
+ | R-704 | A slug shall be NFKC-normalized, trimmed, lowercased and whitespace-collapsed, and refused when it holds a separator, .. or a control character, or exceeds 128 chars. | implemented | `packages/nana-pack/tests/review-round.test.mjs::slug: NFKC (fullwidth ≡ ascii)`, `packages/nana-pack/tests/review-round.test.mjs::slug: trim + casefold + collapse whitespace`, `packages/nana-pack/tests/review-round.test.mjs::slug bound is ${SLUG_MAX} (exactly ${SLUG_MAX} accepted)`, `packages/nana-pack/tests/review-round.test.mjs::slug ${JSON.stringify(bad.slice(0, 12))}${bad.length > 12 ? "…" : ""} rejected` |
+ | R-705 | An item shall use the reviewed tree's real git common dir plus the slug, so launcher cwd and `--tree` selection cannot create a second scope for that tree. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::two worktrees: one repo identity in the tally`, `packages/nana-pack/tests/review-ledger.test.mjs::scratch launcher cwd with --tree uses the reviewed repository scope` |
+-| R-1352 | WHEN one repository is reviewed through two spellings of its folder (the launcher's cwd and `--tree`), review-ledger run, pi-review and review-ledger report `--repo` shall use one repository key, `git:` plus the canonical path of its git common dir, so the round cap counts both spellings as one item and the report prints that item's rounds under either spelling. | planned | — |
++| R-1352 | WHEN one repository is reviewed through two spellings of its folder (the launcher's cwd and `--tree`), review-ledger run, pi-review and review-ledger report `--repo` shall use one repository key, `git:` plus the canonical path of its git common dir, so the round cap counts both spellings as one item and the report prints that item's rounds under either spelling. | implemented | `packages/nana-pack/tests/path-spelling.test.mjs::GP3: one repository reviewed through two spellings of its folder is one ledger item, under one repo key, reported under either spelling` |
+ | R-706 | WHERE the cwd is outside git, the tally scope shall be the cwd's realpath. | retired | Retired 2026-10-06: scope now derives only from an explicit or default reviewed git tree; outside-git admission is refused. |
+ | R-833 | WHERE the cwd is outside git, --revision shall be accepted as given. | retired | Retired 2026-10-06: a revision cannot supply repository identity; admission outside the reviewed git tree is refused. |
+ | R-708 | WHEN the working tree's content differs from HEAD, the revision shall be the HEAD sha plus a content-snapshot sha256, recorded as head and snapshot in the ledger line, with snapshot null on a clean tree. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::clean tree → the bare HEAD sha`, `packages/nana-pack/tests/review-ledger.test.mjs::the full sha-256 is retained (64 hex)`, `packages/nana-pack/tests/review-ledger.test.mjs::dirty tree review → round 1, ledger line {revision:<sha>+snap:<64hex>, head:<sha>, snapshot:<64hex>}`, `packages/nana-pack/tests/review-ledger.test.mjs::commit the change → a new revision (clean sha, snapshot null), a new round` |
+@@ -436,8 +436,8 @@ Purpose: Keep reviewer roles separate, suppress unrelated context mutation, appl
+ | R-1107 | The review standard shall require a last line of exactly `VERDICT: LAND` when no MUST finding stands or `VERDICT: SEND-BACK` otherwise, optionally followed by a score, and no LAND-WITH-FIXES verdict. | implemented | `packages/nana-pack/tests/review-standard.test.mjs::review standard asks for a last-line LAND or SEND-BACK verdict` |
+ | R-1108 | The review standard shall define a MUST as a missing or empty must-meet test, a broken main use the brief names, or a harm from its listed set, and limit a confirmation round to the change since the round its brief names. | implemented | `packages/nana-pack/tests/review-standard.test.mjs::R-1108: the review standard makes a missing or empty must-meet test, a broken main use on a named platform and the four listed harms a MUST, and every other finding a known bug` |
+ | R-973 | WHEN NANA_ROLE is reviewer, the nana-knowledge hook shall suppress knowledge output and pull-log writes. | implemented | `packages/nana-knowledge/tests/hook.test.mjs::reviewer role skips output and pull-log writes` |
+-| R-1353 | WHEN a registered `nana-review-<pid>-` checkout and the temp folder are spelled differently, pi-review shall reclaim that checkout at startup when its owning pid is dead. | planned | — |
+-| R-1354 | WHEN pi-review's own review checkout registration remains after its cleanup and git and the temp folder spell that checkout differently (slash direction, a link), pi-review shall report the remaining registration and exit 1. | planned | — |
++| R-1353 | WHEN a registered `nana-review-<pid>-` checkout and the temp folder are spelled differently, pi-review shall reclaim that checkout at startup when its owning pid is dead. | implemented | `packages/nana-pack/tests/path-spelling.test.mjs::GP4: a dead review checkout registered under one spelling of the temp folder is reclaimed when pi-review's own temp folder env points at another` |
++| R-1354 | WHEN pi-review's own review checkout registration remains after its cleanup and git and the temp folder spell that checkout differently (slash direction, a link), pi-review shall report the remaining registration and exit 1. | implemented | `packages/nana-pack/tests/path-spelling.test.mjs::GP5: a remaining review checkout registration is reported and refused when the temp folder is spelled differently` |
+ 
+ ### SUB-009 · Accept and record a valid result
+ Purpose: Require the expected completion evidence and a valid reservation while invalidating results for changed review state.
+@@ -469,8 +469,8 @@ Purpose: Preserve the tally and log contracts, refuse unsafe output destinations
+ | R-724 | IF --out resolves to a tracked path inside the reviewed tree THEN the review shall be refused before it runs, with the file untouched and nothing reserved. | implemented | `packages/nana-pack/tests/immutable-review.test.mjs::pi-review refuses tracked --out before checkout or admission and leaves the file untouched`, `packages/nana-pack/tests/review-ledger.test.mjs::a TRACKED --out is refused before the review runs (file untouched, nothing reserved)`, `packages/nana-pack/tests/review-ledger.test.mjs::a TRACKED file named ..notes.md is in-tree and refused (file untouched)`, `packages/nana-pack/tests/review-ledger.test.mjs::review-ledger check refuses a tracked --out too` |
+ | R-725 | Another in-tree non-ignored --out shall warn, still run, and be excluded from its own review's snapshot. | untested | downgraded 2026-10-04 (EARS form batch A3, astra r2 gap audit §2): no record pins "warn, still run — removing snapshot exclusion leaves warning and execution intact." No new mutation was recorded this round (bc-method-ruling.md §4: gaps are listed, not gated — downgrade now, worklist for 6b). |
+ | R-845 | An --out path outside the reviewed tree, or one that is ignored inside it, shall be silent. | untested | split from R-725, downgraded 2026-10-04 (EARS form batch A3, astra r2 gap audit §2): no record pins "outside the reviewed tree — only the ignored-inside-tree case has a record." No new mutation was recorded this round (bc-method-ruling.md §4: gaps are listed, not gated — downgrade now, worklist for 6b). |
+-| R-1350 | WHEN `--out` names a tracked file of the reviewed tree through a second spelling of a folder on its path (another letter case, an 8.3 short name, a link, a `\\?\` prefix or another Unicode form), review-ledger run, review-ledger check and pi-review shall refuse it before the review runs, leaving the file byte-identical and nothing reserved or counted. | planned | — |
+-| R-1351 | WHEN `--out` names an untracked, non-ignored file inside the reviewed tree through a second spelling of a folder on its path, pi-review and review-ledger run shall warn that it is in the tree, run the review and leave the file out of the review's snapshot and out of pi-review's review checkout, so a tree otherwise equal to HEAD records the bare HEAD sha. | planned | — |
++| R-1350 | WHEN `--out` names a tracked file of the reviewed tree through a second spelling of a folder on its path (another letter case, an 8.3 short name, a link, a `\\?\` prefix or another Unicode form), review-ledger run, review-ledger check and pi-review shall refuse it before the review runs, leaving the file byte-identical and nothing reserved or counted. | implemented | `packages/nana-pack/tests/path-spelling.test.mjs::GP1: a tracked --out reached through a second spelling of a folder on its path is refused before the review runs (review-ledger run, review-ledger check, pi-review)` |
++| R-1351 | WHEN `--out` names an untracked, non-ignored file inside the reviewed tree through a second spelling of a folder on its path, pi-review and review-ledger run shall warn that it is in the tree, run the review and leave the file out of the review's snapshot and out of pi-review's review checkout, so a tree otherwise equal to HEAD records the bare HEAD sha. | implemented | `packages/nana-pack/tests/path-spelling.test.mjs::GP2: an untracked in-tree --out reached through a second spelling of a folder on its path warns, runs, and stays out of the snapshot and the review checkout` |
+ | R-730 | roundFromOutPath shall stay exported and unchanged for external callers while nothing in the cap reads file names. | implemented | `packages/nana-pack/tests/review-round.test.mjs::roundFromOutPath (deprecated) still reads both conventions`, `packages/nana-pack/tests/review-round.test.mjs::roundFromOutPath (deprecated) null cases unchanged` |
+ | R-731 | Ledger storage shall not be bounded overall: the tally grows one line per completed verdict and is read in full at every admission. | untested | — |
+ | R-620 | WHEN stdout or stderr is a regular file whose device and inode resolve to a non-ignored path in the reviewed tree, admission shall be refused before the review runs with the offending path named. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::tracked stdout and untracked stderr redirects into the reviewed tree are refused through both launchers` |
+@@ -498,8 +498,8 @@ Also applies: R-705, R-708, R-717, R-969, R-992, R-1008
+ | R-1006 | IF a review of a named reviewed revision, or of a working-state snapshot of that commit, is in flight when the land merge command reads the round records, THEN the command shall refuse without merging. | implemented | `packages/nana-pack/tests/land.test.mjs::an in-flight review of the reviewed tip refuses without merging`, `packages/nana-pack/tests/land.test.mjs::an in-flight snapshot review of the reviewed tip refuses without merging`, `packages/nana-pack/tests/land.test.mjs::an in-flight review of a different commit does not block land` |
+ | R-1007 | WHEN a land merge succeeds, the land merge command shall print no HANDOFF or session-archive text. | implemented | `packages/nana-pack/tests/land.test.mjs::successful land output keeps push and release status but has no archive stubs` |
+ | R-1009 | IF `--tree` and `--main` do not share one git common directory, THEN the land merge command shall refuse before resolving any reviewed revision or reading any review record. | implemented | `packages/nana-pack/tests/land.test.mjs::a separate clone is refused before reviewed-SHA resolution or ledger reading` |
+-| R-1355 | WHEN `--tree`, `--main` or a cleanup worktree is named through a second spelling of its folder, the land merge and cleanup commands shall treat it as the folder git registered, so merge finds one git common dir and the LAND rounds recorded for that repository, and cleanup matches the worktree to its registration. | planned | — |
+-| R-1356 | IF a non-LAND verdict for a named reviewed revision, or a review still in flight, was recorded through a second spelling of the repository's folder, THEN the land merge command shall refuse without merging. | planned | — |
++| R-1355 | WHEN `--tree`, `--main` or a cleanup worktree is named through a second spelling of its folder, the land merge and cleanup commands shall treat it as the folder git registered, so merge finds one git common dir and the LAND rounds recorded for that repository, and cleanup matches the worktree to its registration. | implemented | `packages/nana-pack/tests/path-spelling.test.mjs::GP6(i): nana-land merge treats --main through a second spelling as the registered checkout`, `packages/nana-pack/tests/path-spelling.test.mjs::GP6(ii): nana-land merge treats --tree through a second spelling as the registered checkout`, `packages/nana-pack/tests/path-spelling.test.mjs::GP6(iii): nana-land cleanup matches a worktree named through a second spelling to its registration` |
++| R-1356 | IF a non-LAND verdict for a named reviewed revision, or a review still in flight, was recorded through a second spelling of the repository's folder, THEN the land merge command shall refuse without merging. | implemented | `packages/nana-pack/tests/path-spelling.test.mjs::GP7: a non-LAND verdict or an in-flight review recorded through a second spelling of the repository's folder refuses the land` |
+ | R-1011 | The land merge command shall count as authorising only a verified LAND round record written at tally version 2 (R-1008). | implemented | `packages/nana-pack/tests/land.test.mjs::a version-1 LAND alone refuses on the first tally reading`, `packages/nana-pack/tests/land.test.mjs::a version-1-only second tally reading refuses after the suite` |
+ | R-979 | The cleanup command shall remove only a clean, main-contained feat/<lane> worktree when the supplied checkout is on main and delete its branch with git branch -d. | implemented | `packages/nana-pack/tests/land.test.mjs::cleanup refuses a contained branch when checkout is not on main`, `packages/nana-pack/tests/land.test.mjs::cleanup refuses a branch not contained by main`, `packages/nana-pack/tests/land.test.mjs::cleanup refuses untracked dirt in a contained worktree`, `packages/nana-pack/tests/land.test.mjs::cleanup refuses a branch checked out in multiple worktrees`, `packages/nana-pack/tests/land.test.mjs::cleanup reports a lane branch deleted before cleanup`, `packages/nana-pack/tests/land.test.mjs::cleanup removes a contained feat branch without force` |
+ | R-981 | The pack README and AGENTS.md shall document the land helper's clean-checkout, verified-review, suite-before-merge, revalidation, ff-only, containment, and separate safe-cleanup pattern. | implemented | `packages/nana-pack/tests/land.test.mjs::README and AGENTS describe the land helper` |
+diff --git a/docs/code-map.md b/docs/code-map.md
+index c8c5c50c..810cde8f 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -5,7 +5,7 @@ contract header at the top of each module; `npm run map:check` fails when this f
+ and the code disagree (G-009, G-010). `npm run map:impact <file...>` prints a
+ change's transitive callers and callees (G-011).
+ 
+-Covers `scripts`, `apps/desk`, `apps/bench`, `packages/nana-pack/lib`, `packages/nana-pack/bin`, `packages/nana-pack/extensions`, `packages/nana-knowledge/lib`, `packages/nana-knowledge/bin`, `packages/nana-knowledge/extensions`, `packages/nana-stage/lib`, `packages/nana-stage/extensions`, `packages/nana-setup/lib`, `packages/nana-setup/bin`, `packages/nana-setup/claude/hooks`, `packages/nana-pack/tests`, `packages/nana-knowledge/tests`, `packages/nana-stage/tests`, `packages/nana-setup/tests`, `apps/desk/test`, `apps/bench/test` — 284 modules, as declared in
++Covers `scripts`, `apps/desk`, `apps/bench`, `packages/nana-pack/lib`, `packages/nana-pack/bin`, `packages/nana-pack/extensions`, `packages/nana-knowledge/lib`, `packages/nana-knowledge/bin`, `packages/nana-knowledge/extensions`, `packages/nana-stage/lib`, `packages/nana-stage/extensions`, `packages/nana-setup/lib`, `packages/nana-setup/bin`, `packages/nana-setup/claude/hooks`, `packages/nana-pack/tests`, `packages/nana-knowledge/tests`, `packages/nana-stage/tests`, `packages/nana-setup/tests`, `apps/desk/test`, `apps/bench/test` — 286 modules, as declared in
+ `code-map.config.json`.
+ 
+ **Layer direction** (G-007): a module may import from its own layer or the one
+@@ -962,7 +962,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **effects** — process (runs git and a suite command), disk (git merge and worktree cleanup).
+ - **errors** — Invalid arguments, failed preconditions, suite failures, and git failures return a named refusal without continuing.
+ - **callers** — `packages/nana-pack/tests/land.test.mjs`
+-- **callees** — `packages/nana-pack/bin/review-round.mjs`, `packages/nana-pack/lib/release-status.mjs`
++- **callees** — `packages/nana-pack/bin/review-round.mjs`, `packages/nana-pack/lib/real-path.mjs`, `packages/nana-pack/lib/release-status.mjs`
+ 
+ ### `packages/nana-pack/bin/nana-objective.mjs`
+ 
+@@ -1002,7 +1002,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **effects** — disk (writes --out plus the ledger's reservation, tally and audit files), process (the watchdog's `pi` child, the reservation heartbeat, the exit code)
+ - **errors** — exit 1 when admission is refused (over the cap, a git failure, a bad --out, bad args, a missing, non-regular or blank review standard), when every attempt stalled or failed, or when the round could not be recorded; exit 0 otherwise
+ - **callers** — —
+-- **callees** — `packages/nana-pack/bin/pi-watchdog.mjs`, `packages/nana-pack/bin/review-round.mjs`, `packages/nana-pack/bin/review-shape.mjs`
++- **callees** — `packages/nana-pack/bin/pi-watchdog.mjs`, `packages/nana-pack/bin/review-round.mjs`, `packages/nana-pack/bin/review-shape.mjs`, `packages/nana-pack/lib/real-path.mjs`
+ 
+ ### `packages/nana-pack/bin/pi-watchdog.mjs`
+ 
+@@ -1042,7 +1042,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **effects** — disk (an O_EXCL lock around every read-decide-write, reservation files, the never-rotated tally and the rotated audit log), process (spawns git through spawnSync, runs a renewing heartbeat interval)
+ - **errors** — canonicalItem throws on a slug that is empty, over SLUG_MAX, holds a separator, `..` or a control character; admit / project / complete return {ok:false, message} for a missing --item, a tree outside git, an in-tree output redirect, an over-cap revision, a git failure, a tracked --out, a malformed tally line, a non-regular ledger or lock path, or a lost reservation
+ - **callers** — `packages/nana-pack/bin/nana-land.mjs`, `packages/nana-pack/bin/pi-review.mjs`, `packages/nana-pack/bin/review-ledger.mjs`, `packages/nana-pack/tests/agent-dir-config.test.mjs`, `packages/nana-pack/tests/land.test.mjs`, `packages/nana-pack/tests/review-round.test.mjs`, `packages/nana-setup/lib/state-manifest.mjs`, `packages/nana-setup/tests/state-manifest.test.mjs`
+-- **callees** — `packages/nana-pack/bin/review-shape.mjs`, `packages/nana-pack/lib/verdict-config.mjs`
++- **callees** — `packages/nana-pack/bin/review-shape.mjs`, `packages/nana-pack/lib/real-path.mjs`, `packages/nana-pack/lib/verdict-config.mjs`
+ 
+ ### `packages/nana-pack/bin/review-shape.mjs`
+ 
+@@ -1284,6 +1284,16 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **callers** — `packages/nana-pack/extensions/nana-handoff.ts`, `packages/nana-pack/extensions/nana-objective.ts`, `packages/nana-pack/extensions/nana-writing.ts`
+ - **callees** — —
+ 
++### `packages/nana-pack/lib/real-path.mjs`
++
++- **purpose** — The one canonical-path function the land and review tools key and compare folders by, so two spellings of one folder (case, an 8.3 short name, a link, a `\\?\` prefix or a Unicode form) resolve the same.
++- **inputs** — a path string and, for realPath, an optional mustExist flag
++- **outputs** — realPath(p, opts): the folder's native spelling on disk; gitPathKey(s): s normalized for a git-path compare
++- **effects** — disk (reads: realpathSync.native / realpathSync walk up to an existing ancestor)
++- **errors** — realPath throws (as realpathSync does) when mustExist is true and p does not exist; otherwise it never throws
++- **callers** — `packages/nana-pack/bin/nana-land.mjs`, `packages/nana-pack/bin/pi-review.mjs`, `packages/nana-pack/bin/review-round.mjs`
++- **callees** — —
++
+ ### `packages/nana-pack/lib/release-status.mjs`
+ 
+ - **purpose** — Report local release lag and main divergence without changing Git state.
+@@ -1561,7 +1571,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **outputs** — the same directory, now holding pi.cmd, its npm package.json and the body as cli.js
+ - **effects** — disk (creates the directory if missing, writes three files under it)
+ - **errors** — none; a write failure throws through node:fs
+-- **callers** — `packages/nana-pack/tests/immutable-review.test.mjs`, `packages/nana-pack/tests/review-ledger.test.mjs`, `packages/nana-pack/tests/worker-lane.test.mjs`
++- **callers** — `packages/nana-pack/tests/immutable-review.test.mjs`, `packages/nana-pack/tests/path-spelling.test.mjs`, `packages/nana-pack/tests/review-ledger.test.mjs`, `packages/nana-pack/tests/worker-lane.test.mjs`
+ - **callees** — `packages/nana-pack/bin/worker-config.mjs`
+ 
+ ### `packages/nana-pack/tests/frontier.test.mjs`
+@@ -1804,6 +1814,16 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **callers** — —
+ - **callees** — `packages/nana-pack/extensions/nana-objective.ts`, `packages/nana-pack/lib/config.ts`, `packages/nana-pack/tests/tmp-dir.mjs`
+ 
++### `packages/nana-pack/tests/path-spelling.test.mjs`
++
++- **purpose** — Pins GP1-GP7 (W7c): the land and review tools treat two spellings of one folder — another letter case, an 8.3 short name, a link, a `\\?\` prefix or another Unicode form — as one folder.
++- **inputs** — bin/review-ledger.mjs, bin/pi-review.mjs, bin/nana-land.mjs, bin/review-round.mjs, a fake pi on PATH, and temporary git repositories and worktrees built under a temporary HOME
++- **outputs** — PASS/FAIL/SKIP lines per check on stdout, and a nonzero exit when any check fails
++- **effects** — disk (temp HOME, git repositories, worktrees, symlinks/junctions, ledger files), process (spawns the review CLIs, a fake pi and git)
++- **errors** — a failed check prints FAIL with the observed detail and the run exits 1; an unexpected throw propagates and fails the run
++- **callers** — —
++- **callees** — `packages/nana-pack/tests/fake-pi.mjs`, `packages/nana-pack/tests/tmp-dir.mjs`
++
+ ### `packages/nana-pack/tests/pi-install.mjs`
+ 
+ - **purpose** — Resolve the real installed pi package consistently for pack tests.
+@@ -2081,7 +2101,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **outputs** — The created temporary directory path.
+ - **effects** — disk (creates and removes temporary directories), process (registers exit cleanup)
+ - **errors** — Propagates directory creation errors and ignores cleanup errors.
+-- **callers** — `packages/nana-pack/tests/adoption-producer.test.mjs`, `packages/nana-pack/tests/adoption-reader.test.mjs`, `packages/nana-pack/tests/agent-dir-config.test.mjs`, `packages/nana-pack/tests/agent-dir-hostile.test.mjs`, `packages/nana-pack/tests/agent-dir-parity.test.mjs`, `packages/nana-pack/tests/agent-dir-var-spellings.test.mjs`, `packages/nana-pack/tests/bounded-read.test.mjs`, `packages/nana-pack/tests/code-map.test.mjs`, `packages/nana-pack/tests/config-display-text.test.mjs`, `packages/nana-pack/tests/config-gate-fallback.test.mjs`, `packages/nana-pack/tests/config-handlers-malformed.test.mjs`, `packages/nana-pack/tests/config-normalize.test.mjs`, `packages/nana-pack/tests/config-project-gate-fallback.test.mjs`, `packages/nana-pack/tests/config-trust.test.mjs`, `packages/nana-pack/tests/display-surfaces.test.mjs`, `packages/nana-pack/tests/frontier.test.mjs`, `packages/nana-pack/tests/gate-config-robustness.test.mjs`, `packages/nana-pack/tests/gate-corpus.test.mjs`, `packages/nana-pack/tests/gate-policy-paths.test.mjs`, `packages/nana-pack/tests/gate-self-protection.test.mjs`, `packages/nana-pack/tests/gate-status.test.mjs`, `packages/nana-pack/tests/gate-survives-mutation.test.mjs`, `packages/nana-pack/tests/handoff-artifact.test.mjs`, `packages/nana-pack/tests/handoff-staleness.test.mjs`, `packages/nana-pack/tests/handoff-store.test.mjs`, `packages/nana-pack/tests/handoff-symlink.test.mjs`, `packages/nana-pack/tests/handoff-trust.test.mjs`, `packages/nana-pack/tests/handoff-writer-role.test.mjs`, `packages/nana-pack/tests/immutable-review.test.mjs`, `packages/nana-pack/tests/land.test.mjs`, `packages/nana-pack/tests/lane-write-guard.test.mjs`, `packages/nana-pack/tests/lifecycle-reload.test.mjs`, `packages/nana-pack/tests/line-endings.test.mjs`, `packages/nana-pack/tests/mutation-runner.test.mjs`, `packages/nana-pack/tests/nana-roster.test.mjs`, `packages/nana-pack/tests/notify-fallback.test.mjs`, `packages/nana-pack/tests/objective-golden.test.mjs`, `packages/nana-pack/tests/objective-injection.test.mjs`, `packages/nana-pack/tests/pi-install.test.mjs`, `packages/nana-pack/tests/pipe-guard.test.mjs`, `packages/nana-pack/tests/post-edit-file-queue.test.mjs`, `packages/nana-pack/tests/post-edit-hardening.test.mjs`, `packages/nana-pack/tests/post-edit-status.test.mjs`, `packages/nana-pack/tests/product-report.test.mjs`, `packages/nana-pack/tests/readme-check.test.mjs`, `packages/nana-pack/tests/release-status.test.mjs`, `packages/nana-pack/tests/requirements-lift.test.mjs`, `packages/nana-pack/tests/requirements-regroup.test.mjs`, `packages/nana-pack/tests/requirements-trace.test.mjs`, `packages/nana-pack/tests/requirements-tree.test.mjs`, `packages/nana-pack/tests/review-ledger.test.mjs`, `packages/nana-pack/tests/review-standard.test.mjs`, `packages/nana-pack/tests/roster-notice.test.mjs`, `packages/nana-pack/tests/runtime-map.test.mjs`, `packages/nana-pack/tests/skill-claims.test.mjs`, `packages/nana-pack/tests/template-acceptance.test.mjs`, `packages/nana-pack/tests/template-release.test.mjs`, `packages/nana-pack/tests/templates-render.test.mjs`, `packages/nana-pack/tests/templates-update.test.mjs`, `packages/nana-pack/tests/test-locked.test.mjs`, `packages/nana-pack/tests/test-runner.test.mjs`, `packages/nana-pack/tests/ts-syntax-check.test.mjs`, `packages/nana-pack/tests/win32-launch.test.mjs`, `packages/nana-pack/tests/worker-lane.test.mjs`, `packages/nana-pack/tests/writing-check.test.mjs`, `packages/nana-pack/tests/writing-injection.test.mjs`, `packages/nana-pack/tests/writing-trial-extractor.test.mjs`
++- **callers** — `packages/nana-pack/tests/adoption-producer.test.mjs`, `packages/nana-pack/tests/adoption-reader.test.mjs`, `packages/nana-pack/tests/agent-dir-config.test.mjs`, `packages/nana-pack/tests/agent-dir-hostile.test.mjs`, `packages/nana-pack/tests/agent-dir-parity.test.mjs`, `packages/nana-pack/tests/agent-dir-var-spellings.test.mjs`, `packages/nana-pack/tests/bounded-read.test.mjs`, `packages/nana-pack/tests/code-map.test.mjs`, `packages/nana-pack/tests/config-display-text.test.mjs`, `packages/nana-pack/tests/config-gate-fallback.test.mjs`, `packages/nana-pack/tests/config-handlers-malformed.test.mjs`, `packages/nana-pack/tests/config-normalize.test.mjs`, `packages/nana-pack/tests/config-project-gate-fallback.test.mjs`, `packages/nana-pack/tests/config-trust.test.mjs`, `packages/nana-pack/tests/display-surfaces.test.mjs`, `packages/nana-pack/tests/frontier.test.mjs`, `packages/nana-pack/tests/gate-config-robustness.test.mjs`, `packages/nana-pack/tests/gate-corpus.test.mjs`, `packages/nana-pack/tests/gate-policy-paths.test.mjs`, `packages/nana-pack/tests/gate-self-protection.test.mjs`, `packages/nana-pack/tests/gate-status.test.mjs`, `packages/nana-pack/tests/gate-survives-mutation.test.mjs`, `packages/nana-pack/tests/handoff-artifact.test.mjs`, `packages/nana-pack/tests/handoff-staleness.test.mjs`, `packages/nana-pack/tests/handoff-store.test.mjs`, `packages/nana-pack/tests/handoff-symlink.test.mjs`, `packages/nana-pack/tests/handoff-trust.test.mjs`, `packages/nana-pack/tests/handoff-writer-role.test.mjs`, `packages/nana-pack/tests/immutable-review.test.mjs`, `packages/nana-pack/tests/land.test.mjs`, `packages/nana-pack/tests/lane-write-guard.test.mjs`, `packages/nana-pack/tests/lifecycle-reload.test.mjs`, `packages/nana-pack/tests/line-endings.test.mjs`, `packages/nana-pack/tests/mutation-runner.test.mjs`, `packages/nana-pack/tests/nana-roster.test.mjs`, `packages/nana-pack/tests/notify-fallback.test.mjs`, `packages/nana-pack/tests/objective-golden.test.mjs`, `packages/nana-pack/tests/objective-injection.test.mjs`, `packages/nana-pack/tests/path-spelling.test.mjs`, `packages/nana-pack/tests/pi-install.test.mjs`, `packages/nana-pack/tests/pipe-guard.test.mjs`, `packages/nana-pack/tests/post-edit-file-queue.test.mjs`, `packages/nana-pack/tests/post-edit-hardening.test.mjs`, `packages/nana-pack/tests/post-edit-status.test.mjs`, `packages/nana-pack/tests/product-report.test.mjs`, `packages/nana-pack/tests/readme-check.test.mjs`, `packages/nana-pack/tests/release-status.test.mjs`, `packages/nana-pack/tests/requirements-lift.test.mjs`, `packages/nana-pack/tests/requirements-regroup.test.mjs`, `packages/nana-pack/tests/requirements-trace.test.mjs`, `packages/nana-pack/tests/requirements-tree.test.mjs`, `packages/nana-pack/tests/review-ledger.test.mjs`, `packages/nana-pack/tests/review-standard.test.mjs`, `packages/nana-pack/tests/roster-notice.test.mjs`, `packages/nana-pack/tests/runtime-map.test.mjs`, `packages/nana-pack/tests/skill-claims.test.mjs`, `packages/nana-pack/tests/template-acceptance.test.mjs`, `packages/nana-pack/tests/template-release.test.mjs`, `packages/nana-pack/tests/templates-render.test.mjs`, `packages/nana-pack/tests/templates-update.test.mjs`, `packages/nana-pack/tests/test-locked.test.mjs`, `packages/nana-pack/tests/test-runner.test.mjs`, `packages/nana-pack/tests/ts-syntax-check.test.mjs`, `packages/nana-pack/tests/win32-launch.test.mjs`, `packages/nana-pack/tests/worker-lane.test.mjs`, `packages/nana-pack/tests/writing-check.test.mjs`, `packages/nana-pack/tests/writing-injection.test.mjs`, `packages/nana-pack/tests/writing-trial-extractor.test.mjs`
+ - **callees** — —
+ 
+ ### `packages/nana-pack/tests/ts-syntax-check.test.mjs`
+diff --git a/packages/nana-pack/README.md b/packages/nana-pack/README.md
+index 6fc9babe..fbd0f9e9 100644
+--- a/packages/nana-pack/README.md
++++ b/packages/nana-pack/README.md
+@@ -96,8 +96,9 @@ counted in a user-scope ledger — never from the output file name, and the same
+ - **Item** = `{repository, slug}`. `--item <slug>` is **required**; a call without it is refused
+   loudly. The slug is canonicalized — NFKC, trimmed, lowercased (JavaScript `toLowerCase`, not Unicode case folding), internal whitespace collapsed
+   (`" Scope  ONE "` ≡ `"scope one"`) — and refused if it contains `/`, `\`, `..` or a control
+-  character, or exceeds **128 characters**. The repository is the realpath of the git **common
+-  dir** of the reviewed tree, so every worktree of one repository shares an item, while the same slug in an unrelated
++  character, or exceeds **128 characters**. The repository is the native real path (the folder's spelling on disk —
++  case, long names, a resolved link) of the git **common dir** of the reviewed tree, so two spellings of one folder
++  share the item, every worktree of one repository shares an item, while the same slug in an unrelated
+   repository is a different item. (Chosen over the remote URL: it exists for every repository,
+   needs no URL normalization, and cannot be changed by `git remote set-url`. Cost: a fresh clone
+   at a new path is a new scope.) `--tree <path>` selects the reviewed tree and defaults to the launcher cwd; outside git admission is refused. A scratch launcher must pass `--tree <path inside the reviewed repository>`.
+diff --git a/packages/nana-pack/bin/nana-land.mjs b/packages/nana-pack/bin/nana-land.mjs
+index 299eb7dc..912eddcd 100755
+--- a/packages/nana-pack/bin/nana-land.mjs
++++ b/packages/nana-pack/bin/nana-land.mjs
+@@ -12,8 +12,9 @@ import { realpathSync } from "node:fs";
+ import os from "node:os";
+ import path from "node:path";
+ import { fileURLToPath } from "node:url";
+-import { canonicalItem, withReviewLedgerLock } from "./review-round.mjs";
++import { canonicalItem, withReviewLedgerLock, repoKeyOf } from "./review-round.mjs";
+ import { releaseStatus } from "../lib/release-status.mjs";
++import { realPath } from "../lib/real-path.mjs";
+ 
+ const gitDefault = (cwd, args) => spawnSync("git", args, { cwd, encoding: "utf8", maxBuffer: 16 * 1024 * 1024 });
+ const commandDefault = (command, cwd) => spawnSync(command, { cwd, shell: true, encoding: "utf8", maxBuffer: 16 * 1024 * 1024 });
+@@ -66,16 +67,14 @@ function reviewedPairs(pairs) {
+ export function runLand({ tree, main, suite, reviewed = [], home = os.homedir(), runGit = gitDefault, runCommand = commandDefault, withReviewLedgerLock: lockReviews = withReviewLedgerLock, readReleaseStatus = releaseStatus }) {
+ 	try {
+ 		tree = path.resolve(tree); main = path.resolve(main);
+-		const treeCommon = git(runGit, tree, "rev-parse", "--git-common-dir");
+-		const mainCommon = git(runGit, main, "rev-parse", "--git-common-dir");
+-		if (realpathSync(path.resolve(tree, treeCommon)) !== realpathSync(path.resolve(main, mainCommon))) throw new Error("--tree and --main must share one git repository");
++		const repo = repoKeyOf(tree);
++		if (repo !== repoKeyOf(main)) throw new Error("--tree and --main must share one git repository");
+ 		if (git(runGit, main, "branch", "--show-current") !== "main") throw new Error("main checkout is not on branch main");
+ 		assertCleanTracked(runGit, main, "main checkout");
+ 		assertCleanTracked(runGit, tree, "source tree");
+ 		const capturedMain = git(runGit, main, "rev-parse", "refs/heads/main");
+ 		const tip = git(runGit, tree, "rev-parse", "HEAD^{commit}");
+ 		if (!isAncestor(runGit, capturedMain, tip, main)) throw new Error("main is not an ancestor of the source tip; fast-forward is impossible");
+-		const repo = `git:${realpathSync(path.resolve(tree, treeCommon))}`;
+ 		const refs = reviewedPairs(reviewed).map(({ sha, item }) => {
+ 			if (!/^[0-9a-f]{40,64}$/i.test(sha)) throw new Error(`review revision ${sha} is not a plain commit SHA`);
+ 			if (git(runGit, tree, "cat-file", "-t", sha) !== "commit") throw new Error(`review revision ${sha} is not a plain commit SHA`);
+@@ -145,15 +144,17 @@ export function runCleanup(lane, { main, worktree, runGit = gitDefault } = {}) {
+ 		if (!registeredPath) throw new Error(`cannot resolve worktree for ${branch}`);
+ 		worktree = path.resolve(worktree ?? registeredPath);
+ 		try {
+-			if (realpathSync(worktree) !== realpathSync(registeredPath)) throw new Error(`worktree path does not match registered branch ${branch}`);
++			if (realPath(worktree, { mustExist: true }) !== realPath(registeredPath, { mustExist: true })) throw new Error(`worktree path does not match registered branch ${branch}`);
+ 		} catch (error) { throw new Error(error.message.includes("does not match") ? error.message : `worktree for ${branch} is missing or unavailable: ${error.message}`); }
+ 		const status = git(runGit, worktree, "status", "--porcelain");
+ 		if (status) throw new Error(`worktree ${worktree} is dirty`);
+ 		const branchSha = git(runGit, main, "rev-parse", branch);
+ 		if (!isAncestor(runGit, branchSha, "refs/heads/main", main)) throw new Error(`branch ${branch} is not contained in main`);
+-		git(runGit, main, "worktree", "remove", worktree);
++		// Remove by git's OWN registered spelling (not the possibly differently spelled --worktree
++		// argument): worktree remove must match what git registered, or it refuses on some platforms.
++		git(runGit, main, "worktree", "remove", registeredPath);
+ 		git(runGit, main, "branch", "-d", branch);
+-		return { code: 0, text: `removed ${worktree} and ${branch}\n` };
++		return { code: 0, text: `removed ${registeredPath} and ${branch}\n` };
+ 	} catch (error) { return { code: 1, text: `refused: ${error.message}\n` }; }
+ }
+ 
+diff --git a/packages/nana-pack/bin/pi-review.mjs b/packages/nana-pack/bin/pi-review.mjs
+index 193b027c..357a71b5 100755
+--- a/packages/nana-pack/bin/pi-review.mjs
++++ b/packages/nana-pack/bin/pi-review.mjs
+@@ -24,12 +24,13 @@
+ // Exit: 0 = a review was produced (written to --out) and its verdict recorded; 1 = refused, all
+ // retries stalled, bad args, or the verdict could not be recorded.
+ 
+-import { chmodSync, copyFileSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readlinkSync, realpathSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
++import { chmodSync, copyFileSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readlinkSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
+ import { tmpdir } from 'node:os';
+ import { dirname, join, relative, resolve, sep } from 'node:path';
+ import { fileURLToPath } from 'node:url';
+ import { spawnSync } from 'node:child_process';
+-import { admit, complete, release, startHeartbeat, treeScope, resolveRevision, inTreeRedirect, outInTree } from './review-round.mjs';
++import { admit, complete, release, startHeartbeat, treeScope, resolveRevision, inTreeRedirect, outInTree, realOut } from './review-round.mjs';
++import { realPath, gitPathKey } from '../lib/real-path.mjs';
+ import { reviewShaped } from './review-shape.mjs';
+ import { parseWatchdogArgv, runWatchdog, RETRIES_NOTICE } from './pi-watchdog.mjs';
+ 
+@@ -69,10 +70,10 @@ const sourceTree = resolve(process.cwd(), optionValue('--tree', '.'));
+ const outPath = resolve(process.cwd(), w.outPath);
+ const sourceScope = treeScope(sourceTree, { exclude: [outPath] });
+ const sourceRevision = resolveRevision(optionValue('--revision'), sourceScope, sourceScope.root);
+-const sourceRoot = realpathSync(sourceScope.root);
++const sourceRoot = realPath(sourceScope.root, { mustExist: true });
+ let sourceOutWarning = null;
+ const sourceRedirect = inTreeRedirect(sourceRoot);
+-let tempRoot = null, admittedId = null, setupSignal = null;
++let tempRoot = null, tempRootReal = null, admittedId = null, setupSignal = null;
+ const setupSignalHandlers = new Map(['SIGINT', 'SIGTERM', 'SIGHUP'].map((signal) => [signal, () => { setupSignal = signal; }]));
+ for (const [signal, handler] of setupSignalHandlers) process.on(signal, handler);
+ const git = (cwd, args) => {
+@@ -87,8 +88,8 @@ const reclaimDeadReviewWorktrees = () => {
+   let reclaimed = false;
+   for (const path of paths) {
+     let canonicalPath;
+-    try { canonicalPath = realpathSync(path); } catch { canonicalPath = resolve(path); }
+-    const tempRelative = relative(realpathSync(tmpdir()), canonicalPath);
++    try { canonicalPath = realPath(path); } catch { canonicalPath = resolve(path); }
++    const tempRelative = relative(realPath(tmpdir()), canonicalPath);
+     if (tempRelative === '..' || tempRelative.startsWith(`..${sep}`) || tempRelative === '') continue;
+     const match = /^nana-review-(\d+)-/.exec(path.split(/[\\/]/).at(-1));
+     if (!match) continue;
+@@ -115,13 +116,19 @@ const removeWorktree = () => {
+   const registrations = spawnSync('git', ['worktree', 'list', '--porcelain'], { cwd: sourceRoot, encoding: 'utf8' });
+   if (registrations.error) throw registrations.error;
+   if (registrations.status !== 0) throw new Error('cannot verify worktree cleanup');
+-  if (registrations.stdout.split(/\r?\n/).includes(`worktree ${tempRoot}`)) throw new Error(`worktree registration remains: ${tempRoot}`);
++  const tempTarget = tempRootReal ?? (() => { try { return realPath(tempRoot); } catch { return resolve(tempRoot); } })();
++  const remaining = registrations.stdout.split(/\r?\n/).some((l) => {
++    if (!l.startsWith('worktree ')) return false;
++    let p; try { p = realPath(l.slice(9)); } catch { p = resolve(l.slice(9)); }
++    return p === tempTarget;
++  });
++  if (remaining) throw new Error(`worktree registration remains: ${tempRoot}`);
+ };
+ const copySnapshot = (root, target, excludedPath = null) => {
+   const files = [...new Set([...list(root, ['ls-tree', '-r', '-z', '--name-only', 'HEAD']), ...list(root, ['ls-files', '-z']), ...list(root, ['ls-files', '--others', '--exclude-standard', '-z'])])];
+   for (const p of files) {
+     const from = join(root, p), to = join(target, p);
+-    if (excludedPath && resolve(from) === excludedPath) continue;
++    if (excludedPath && gitPathKey(resolve(from)) === gitPathKey(excludedPath)) continue;
+     let st;
+     try { st = lstatSync(from); } catch (e) { if (e.code === 'ENOENT' || e.code === 'ENOTDIR') { rmSync(to, { recursive: true, force: true }); continue; } throw e; }
+     mkdirSync(dirname(to), { recursive: true });
+@@ -157,10 +164,12 @@ try {
+   rmSync(tempRoot, { recursive: true, force: true });
+   const add = spawnSync('git', ['worktree', 'add', '--detach', tempRoot, sourceScope.head], { cwd: sourceRoot, encoding: 'utf8' });
+   if (add.status !== 0) throw new Error(`cannot create detached review worktree: ${(add.stderr || '').trim()}`);
++  tempRootReal = realPath(tempRoot, { mustExist: true });
+   if (setupSignal) throw new Error(`aborted by ${setupSignal} while preparing the immutable checkout`);
+-  const outputRelative = relative(sourceRoot, outPath);
+-  const checkoutOutPath = outputRelative === '..' || outputRelative.startsWith(`..${sep}`) ? outPath : resolve(tempRoot, outputRelative);
+-  copySnapshot(sourceRoot, tempRoot, outputRelative === '..' || outputRelative.startsWith(`..${sep}`) ? null : outPath);
++  const outReal = realOut(outPath);
++  const outputRelative = relative(sourceRoot, outReal);
++  const checkoutOutPath = outputRelative === '..' || outputRelative.startsWith(`..${sep}`) ? outReal : resolve(tempRoot, outputRelative);
++  copySnapshot(sourceRoot, tempRoot, outputRelative === '..' || outputRelative.startsWith(`..${sep}`) ? null : outReal);
+   const checkoutScope = treeScope(tempRoot, { exclude: [checkoutOutPath] });
+   const checkoutRevision = resolveRevision(sourceScope.head, checkoutScope, checkoutScope.root);
+   if (checkoutRevision !== sourceRevision) throw new Error(`dirty snapshot could not be reproduced exactly (source ${sourceRevision}, checkout ${checkoutRevision}); review refused without consuming a round`);
+diff --git a/packages/nana-pack/bin/review-ledger.mjs b/packages/nana-pack/bin/review-ledger.mjs
+index fdb2f18b..0846ebb3 100755
+--- a/packages/nana-pack/bin/review-ledger.mjs
++++ b/packages/nana-pack/bin/review-ledger.mjs
+@@ -24,10 +24,10 @@
+ //       would a review of this tree's revision be admitted? exit 0 yes / 1 no. Takes the lock,
+ //       writes nothing (no reservation, no pruning).
+ 
+-import { spawn, spawnSync } from 'node:child_process';
+-import { realpathSync, writeFileSync } from 'node:fs';
++import { spawn } from 'node:child_process';
++import { writeFileSync } from 'node:fs';
+ import { resolve } from 'node:path';
+-import { admit, complete, project, readRounds, release, startHeartbeat } from './review-round.mjs';
++import { admit, complete, project, readRounds, release, repoKeyOf, startHeartbeat } from './review-round.mjs';
+ import { reviewShaped } from './review-shape.mjs';
+ 
+ const [cmd, ...rest] = process.argv.slice(2);
+@@ -45,10 +45,7 @@ if (cmd === 'report') {
+   const repoPath = ownOption('--repo');
+   let repo;
+   if (repoPath) {
+-    const resolved = resolve(repoPath);
+-    const git = spawnSync('git', ['rev-parse', '--git-common-dir'], { cwd: resolved, encoding: 'utf8' });
+-    if (git.status !== 0) die(`--repo is not a git repository: ${repoPath}`);
+-    repo = `git:${realpathSync(resolve(resolved, git.stdout.trim()))}`;
++    try { repo = repoKeyOf(resolve(repoPath)); } catch { die(`--repo is not a git repository: ${repoPath}`); }
+   }
+   const home = process.env.HOME ?? process.env.USERPROFILE;
+   for (const r of readRounds(home, { item, repo })) {
+diff --git a/packages/nana-pack/bin/review-round.mjs b/packages/nana-pack/bin/review-round.mjs
+index edc3c364..5bfd7c06 100644
+--- a/packages/nana-pack/bin/review-round.mjs
++++ b/packages/nana-pack/bin/review-round.mjs
+@@ -63,6 +63,7 @@ import { join, resolve, basename, dirname, relative, isAbsolute, sep } from 'nod
+ import { spawnSync } from 'node:child_process';
+ import { randomBytes, createHash } from 'node:crypto';
+ import { VERDICT_LOOKALIKE_FOLD } from '../lib/verdict-config.mjs';
++import { realPath, gitPathKey } from '../lib/real-path.mjs';
+ export { reviewShaped } from './review-shape.mjs';
+ 
+ export const REVIEW_ROUND_CAP = 3;
+@@ -147,20 +148,34 @@ function gitOut(cwd, args, { okStatus = [0] } = {}) {
+   return r;
+ }
+ 
+-/** Repository identity + the reviewed tree's revision parts. repo = realpath of the git common dir
+- *  (shared by all worktrees of one repository). Non-Git admission throws; legacy `path:` keys are
+- *  readable only in existing tallies. `exclude` = absolute paths left out of the snapshot. */
++/** `git:` + the canonical common-dir path shared by every worktree of one repository (W7c). Tries
++ *  the absolute form first — correct across a symlinked or firmlinked tree spelling, and across a
++ *  main checkout, where the plain flag gives only a relative `.git` (SHOULD 1); falls back to the
++ *  relative form (older git) resolved against `tree` (prior art: nana-setup/lib/steps.mjs:841). This
++ *  is the ONE repo-key builder: the ledger key here, nana-land's key and common-dir check, and
++ *  review-ledger report `--repo` all call it, so they cannot drift apart (R2/N1/N2/L1). */
++export function repoKeyOf(tree) {
++  for (const args of [['--path-format=absolute', '--git-common-dir'], ['--git-common-dir']]) {
++    const r = spawnSync('git', ['-c', 'core.fsmonitor=false', '-c', 'core.untrackedCache=false', 'rev-parse', ...args], { cwd: tree, encoding: 'utf8' });
++    if (r.status === 0 && r.stdout.trim()) return `git:${realPath(resolve(tree, r.stdout.trim()), { mustExist: true })}`;
++  }
++  throw new Error(`git rev-parse --git-common-dir failed in ${tree} — admission refused`);
++}
++
++/** Repository identity + the reviewed tree's revision parts. repo = repoKeyOf(tree) (shared by all
++ *  worktrees of one repository). Non-Git admission throws; legacy `path:` keys are readable only in
++ *  existing tallies. `exclude` = absolute paths left out of the snapshot. */
+ export function treeScope(cwd = process.cwd(), { exclude = [] } = {}) {
+   const tree = resolve(cwd);
+-  const r = gitOut(tree, ['rev-parse', '--git-common-dir', '--show-toplevel'], { okStatus: [0, 128] });
++  const r = gitOut(tree, ['rev-parse', '--show-toplevel'], { okStatus: [0, 128] });
+   if (r.status !== 0) {
+     if (/not a git repository/i.test(r.stderr)) throw new Error('run from the reviewed tree or pass --tree <path inside it>');
+     throw new Error(`git rev-parse failed in ${tree}: ${r.stderr.trim().split('\n')[0]} — admission refused`);
+   }
+-  const [common, top] = r.stdout.trim().split('\n');
+-  const root = realpathSync(top);
++  const top = r.stdout.trim();
++  const root = realPath(top, { mustExist: true });
+   const { head, snapshot } = workingState(root, exclude);
+-  return { repo: `git:${realpathSync(resolve(tree, common))}`, inGit: true, root, head, snapshot };
++  return { repo: repoKeyOf(tree), inGit: true, root, head, snapshot };
+ }
+ 
+ function headOf(root) {
+@@ -205,11 +220,11 @@ export function workingState(root, exclude = []) {
+   }
+   for (const p of nulList(gitOut(root, ['ls-files', '-z', '--others', '--exclude-standard']).stdout)) paths.add(p.replace(/\/$/, ''));
+   for (const p of inHead.keys()) if (inHead.get(p).startsWith('160000 ')) gitlink.set(p, gitlink.get(p) ?? inHead.get(p).split(' ')[1]);
+-  const skip = new Set(exclude.map((x) => relUnder(root, x)).filter(Boolean));
++  const skip = new Set(exclude.map((x) => relUnder(root, realOut(x))).filter(Boolean).map(gitPathKey));
+ 
+   const records = [], ids = [];
+   for (const p of [...paths].sort(byteOrder)) {
+-    if (skip.has(p)) continue;
++    if (skip.has(gitPathKey(p))) continue;
+     if (p.includes('�')) throw new Error(`path ${JSON.stringify(p)} is not valid UTF-8 — the snapshot cannot read it; admission refused`);
+     const full = join(root, p);
+     let st;
+@@ -249,7 +264,7 @@ export function relUnder(root, abs) {
+  *  its parent; a dangling symlink leaf is followed to where the write would create its target. */
+ export function realOut(p, hops = 0) {
+   if (hops > 40) throw new Error(`--out ${p}: too many levels of symbolic links — refused`);
+-  try { return realpathSync(p); } catch (e) { if (e.code !== 'ENOENT') throw e; }
++  try { return realPath(p, { mustExist: true }); } catch (e) { if (e.code !== 'ENOENT') throw e; }
+   let st = null;
+   try { st = lstatSync(p); } catch (e) { if (e.code !== 'ENOENT' && e.code !== 'ENOTDIR') throw e; }
+   if (st?.isSymbolicLink()) return realOut(resolve(dirname(p), readlinkSync(p)), hops + 1);
+diff --git a/packages/nana-pack/lib/real-path.mjs b/packages/nana-pack/lib/real-path.mjs
+new file mode 100644
+index 00000000..334c2490
+--- /dev/null
++++ b/packages/nana-pack/lib/real-path.mjs
+@@ -0,0 +1,66 @@
++/**
++ * @module packages/nana-pack/lib/real-path.mjs
++ * @purpose The one canonical-path function the land and review tools key and compare folders by, so two
++ *  spellings of one folder (case, an 8.3 short name, a link, a `\\?\` prefix or a Unicode form) resolve the same.
++ * @inputs a path string and, for realPath, an optional mustExist flag
++ * @outputs realPath(p, opts): the folder's native spelling on disk; gitPathKey(s): s normalized for a
++ *  git-path compare
++ * @effects disk (reads: realpathSync.native / realpathSync walk up to an existing ancestor)
++ * @errors realPath throws (as realpathSync does) when mustExist is true and p does not exist; otherwise
++ *  it never throws
++ */
++// real-path.mjs (W7c, 2026-10-18) — native realpath everywhere, because native returns the spelling ON
++// DISK (case, long name, resolved symlink), which is what git already prints, while JS realpathSync keeps
++// a typed case, an 8.3 short name or a lowercase drive letter. No case folding: native already returns the
++// case on disk, and folding would change every Windows ledger key once (see review-round.mjs, nana-land.mjs,
++// review-ledger.mjs). No `\\?\` strip: libuv's native resolver is believed to remove it already (inferred;
++// a Windows-only spelling in the must-meet tests measures this).
++import { realpathSync } from 'node:fs';
++import { dirname, basename, join, resolve } from 'node:path';
++
++const MISSING = new Set(['ENOENT', 'ENOTDIR']);
++
++/** Canonicalize the deepest existing ancestor of `abs` and append the rest of the path unchanged. */
++function canonicalizeMissing(abs) {
++  let cur = dirname(abs);
++  const tail = [basename(abs)];
++  for (;;) {
++    try {
++      return join(realpathSync.native(cur), ...tail);
++    } catch (e) {
++      if (!MISSING.has(e.code)) {
++        try { return join(realpathSync(cur), ...tail); } catch { return abs; }
++      }
++      const parent = dirname(cur);
++      if (parent === cur) return abs; // nothing on this path exists at all
++      tail.unshift(basename(cur));
++      cur = parent;
++    }
++  }
++}
++
++/**
++ * The folder's (or file's) spelling on disk: `fs.realpathSync.native(path.resolve(p))`.
++ * - Missing (`ENOENT`/`ENOTDIR`): with `mustExist`, throws, as `realpathSync` does today; otherwise
++ *   canonicalizes the deepest existing ancestor and appends the rest unchanged.
++ * - Any other native error: falls back to `fs.realpathSync(abs)` (today's result), so a volume whose
++ *   native resolver fails still works as it did before this function existed.
++ */
++export function realPath(p, { mustExist = false } = {}) {
++  const abs = resolve(p);
++  try {
++    return realpathSync.native(abs);
++  } catch (e) {
++    if (MISSING.has(e.code)) {
++      if (mustExist) throw e;
++      return canonicalizeMissing(abs);
++    }
++    try { return realpathSync(abs); } catch { return abs; }
++  }
++}
++
++/** `s` normalized for a git-path compare: NFC on darwin (APFS/HFS+ store NFD; git lists NFC), `s`
++ *  unchanged elsewhere. No case folding. */
++export function gitPathKey(s) {
++  return process.platform === 'darwin' ? s.normalize('NFC') : s;
++}
+diff --git a/packages/nana-pack/tests/land.test.mjs b/packages/nana-pack/tests/land.test.mjs
+index 1b3dfaa3..61b972c6 100644
+--- a/packages/nana-pack/tests/land.test.mjs
++++ b/packages/nana-pack/tests/land.test.mjs
+@@ -8,9 +8,10 @@
+  */
+ import assert from "node:assert/strict";
+ import { execFileSync } from "node:child_process";
+-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
++import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
+ import os from "node:os";
+ import path from "node:path";
++import { fileURLToPath } from "node:url";
+ import { tmpDir } from "./tmp-dir.mjs";
+ import { parseLandArgs, runLand as executeLand, runCleanup } from "../bin/nana-land.mjs";
+ import { admit, complete, withReviewLedgerLock } from "../bin/review-round.mjs";
+@@ -23,6 +24,7 @@ const git = (cwd, ...args) => execFileSync("git", args, { cwd, encoding: "utf8",
+ const repo = (root, name) => {
+ 	const dir = path.join(root, name); mkdirSync(dir, { recursive: true });
+ 	git(dir, "init", "-b", "main"); git(dir, "config", "user.email", "land@test"); git(dir, "config", "user.name", "Land Test");
++	git(dir, "config", "core.autocrlf", "false"); // W7c: a checked-out byte pins, whatever the host's own config is
+ 	writeFileSync(path.join(dir, "base.txt"), "base\n"); git(dir, "add", "base.txt"); git(dir, "commit", "-m", "base"); return dir;
+ };
+ const commit = (dir, file, data, message) => { writeFileSync(path.join(dir, file), data); git(dir, "add", file); git(dir, "commit", "-m", message); return git(dir, "rev-parse", "HEAD"); };
+@@ -56,20 +58,20 @@ check("merge preflight refuses a non-main checkout", () => {
+ 	const root = tmpDir(path.join(os.tmpdir(), "land-main-")); const main = repo(root, "main");
+ 	git(main, "checkout", "-b", "other");
+ 	const feature = tree(main, "integration"); commit(feature, "next.txt", "next\n", "next");
+-	const out = runLand({ tree: feature, main, suite: "node -e 'process.exit(0)'", reviewed: [] }); assert.notEqual(out.code, 0); assert.match(out.text, /main/i);
++	const out = runLand({ tree: feature, main, suite: 'node -e "process.exit(0)"', reviewed: [] }); assert.notEqual(out.code, 0); assert.match(out.text, /main/i);
+ });
+ // req: R-975
+ check("tracked main changes refuse before running the suite", () => {
+ 	const root = tmpDir(path.join(os.tmpdir(), "land-dirty-main-")); const main = repo(root, "main");
+ 	const feature = tree(main, "integration"); commit(feature, "next.txt", "next\n", "next"); writeFileSync(path.join(main, "base.txt"), "dirty\n");
+-	const out = runLand({ tree: feature, main, suite: "node -e 'process.exit(0)'", reviewed: [] });
++	const out = runLand({ tree: feature, main, suite: 'node -e "process.exit(0)"', reviewed: [] });
+ 	assert.notEqual(out.code, 0); assert.match(out.text, /main checkout has tracked changes/i);
+ });
+ // req: R-975
+ check("tracked source changes refuse before running the suite", () => {
+ 	const root = tmpDir(path.join(os.tmpdir(), "land-dirty-source-")); const main = repo(root, "main");
+ 	const feature = tree(main, "integration"); commit(feature, "next.txt", "next\n", "next"); writeFileSync(path.join(feature, "base.txt"), "dirty\n");
+-	const out = runLand({ tree: feature, main, suite: "node -e 'process.exit(0)'", reviewed: [] });
++	const out = runLand({ tree: feature, main, suite: 'node -e "process.exit(0)"', reviewed: [] });
+ 	assert.notEqual(out.code, 0); assert.match(out.text, /tracked changes/i);
+ });
+ // req: R-975
+@@ -165,7 +167,7 @@ check("suite-time main divergence refuses before merge", () => {
+ check("non-fast-forward source tip refuses before running the suite", () => {
+ 	const root = tmpDir(path.join(os.tmpdir(), "land-no-ff-")); const main = repo(root, "main");
+ 	const feature = tree(main, "integration"); commit(feature, "next.txt", "next\n", "next"); commit(main, "parallel.txt", "parallel\n", "parallel");
+-	const out = runLand({ tree: feature, main, suite: "node -e 'process.exit(0)'", reviewed: [] });
++	const out = runLand({ tree: feature, main, suite: 'node -e "process.exit(0)"', reviewed: [] });
+ 	assert.notEqual(out.code, 0); assert.match(out.text, /ancestor/i);
+ });
+ // req: R-976
+@@ -175,7 +177,7 @@ check("a reviewed SHA must be ancestor of the source tip and match a LAND record
+ 	const home = path.join(root, "home"); mkdirSync(path.join(home, ".pi", "agent"), { recursive: true });
+ 	const common = path.resolve(feature, git(feature, "rev-parse", "--git-common-dir"));
+ 	writeFileSync(path.join(home, ".pi", "agent", "review-ledger.rounds.jsonl"), JSON.stringify({ v: 1, kind: "round", repo: `git:${common}`, item: "item", revision: tip, verdict: "NO-GO" }) + "\n");
+-	const out = runLand({ tree: feature, main, suite: "node -e 'process.exit(0)'", reviewed: [`${tip}=item`], home }); assert.notEqual(out.code, 0); assert.match(out.text, /LAND/i);
++	const out = runLand({ tree: feature, main, suite: 'node -e "process.exit(0)"', reviewed: [`${tip}=item`], home }); assert.notEqual(out.code, 0); assert.match(out.text, /LAND/i);
+ });
+ // req: R-976
+ check("a matching-item LAND round for a different revision cannot authorize a merge", () => {
+@@ -205,7 +207,7 @@ check("uncovered integration commits are refused and named", () => {
+ 	const integrationSha = commit(feature, "integrated.txt", "integration\n", "integration"); const tip = commit(feature, "second-integration.txt", "second\n", "second integration");
+ 	const home = path.join(root, "home"); mkdirSync(path.join(home, ".pi", "agent"), { recursive: true });
+ 	git(feature, "checkout", "--detach", reviewedSha); reviewTip(feature, home); git(feature, "checkout", "integration");
+-	const out = runLand({ tree: feature, main, suite: "node -e 'process.exit(0)'", reviewed: [`${reviewedSha}=item`], home });
++	const out = runLand({ tree: feature, main, suite: 'node -e "process.exit(0)"', reviewed: [`${reviewedSha}=item`], home });
+ 	assert.notEqual(out.code, 0); assert.match(out.text, /uncovered commits/); assert(out.text.includes(tip)); assert(out.text.includes(integrationSha)); assert.equal(git(main, "rev-parse", "HEAD"), git(main, "rev-parse", "main"));
+ });
+ // req: R-976
+@@ -217,7 +219,7 @@ check("main commits outside the reviewed ancestry are not reported as unreviewed
+ 	const mergeSha = git(feature, "rev-parse", "HEAD"); const tip = commit(feature, "integration.txt", "integration\n", "integration");
+ 	const home = path.join(root, "home"); mkdirSync(path.join(home, ".pi", "agent"), { recursive: true });
+ 	reviewTip(feature, home); const reviewedTip = git(feature, "rev-parse", "HEAD");
+-	const out = runLand({ tree: feature, main, suite

@@ -1,0 +1,490 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 3363f7a0..964a29d6 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -338,7 +338,13 @@ Also applies: R-137, R-623, R-700, R-702, R-728, R-831, R-846
+ | R-735 | A worker shall not be retried by default. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::a failing worker is NOT retried by default (1 attempt, exit 1)` |
+ | R-847 | A pi-worker invocation's explicit --retries shall opt in with a mutation warning. | untested | split from R-735, downgraded 2026-10-04 (EARS form batch A3, astra r2 gap audit §2): no record pins "explicit --retries shall opt in — removing the mutation warning leaves retry opt-in intact." No new mutation was recorded this round (bc-method-ruling.md §4: gaps are listed, not gated — downgrade now, worklist for 6b). |
+ | R-960 | WHEN pi-worker receives lane options, it shall refuse missing or invalid option values and any existing worktree lock before spawning, naming the lock path and recorded pid when readable and requiring manual removal only after confirming no builder or pi process group for that worktree is running, while preserving non-lane usage output. | implemented | `packages/nana-pack/tests/worker-lane.test.mjs::lane options with missing values refuse before pi spawn`, `packages/nana-pack/tests/worker-lane.test.mjs::lane mode refuses the main checkout before starting pi`, `packages/nana-pack/tests/worker-lane.test.mjs::lane mode refuses a nested cwd`, `packages/nana-pack/tests/worker-lane.test.mjs::lane mode refuses a missing brief before starting pi`, `packages/nana-pack/tests/worker-lane.test.mjs::lane mode refuses a brief directory with a named failure`, `packages/nana-pack/tests/worker-lane.test.mjs::lane mode refuses a switched lane branch before starting pi`, `packages/nana-pack/tests/worker-lane.test.mjs::synchronized concurrent lane launchers spawn exactly one pi`, `packages/nana-pack/tests/worker-lane.test.mjs::unreadable worktree lock is refused`, `packages/nana-pack/tests/worker-lane.test.mjs::production lane revalidation refuses changed branch before pi spawn`, `packages/nana-pack/tests/worker-lane.test.mjs::handled worker exit removes its worktree lock`, `packages/nana-pack/tests/worker-lane.test.mjs::existing worktree lock refuses and names path and pid`, `packages/nana-pack/tests/worker-lane.test.mjs::non-lane usage text remains the legacy form` |
+-| R-961 | WHEN pi-worker runs in lane mode, it shall refuse every caller argument after -- and --retries greater than zero, and construct pi arguments using the roster openai-codex, gpt-6-luna, high, read,grep,find,bash,edit,write, the rendered preamble path, validated brief path, and fixed lane instruction. | implemented | `packages/nana-pack/tests/worker-lane.test.mjs::verified lane passes preamble and validated brief as ordered file paths`, `packages/nana-pack/tests/worker-lane.test.mjs::lane passes only the sealed roster and fixed brief instruction`, `packages/nana-pack/tests/worker-lane.test.mjs::lane mode refuses all caller pi arguments before lock or spawn`, `packages/nana-pack/tests/worker-lane.test.mjs::lane refuses retries before launch`, `packages/nana-pack/tests/worker-lane.test.mjs::lane refuses tool-control forms -t, --tools, --exclude-tools, --no-tools`, `packages/nana-pack/tests/worker-lane.test.mjs::lane refuses resource-disabling forms -nc, --no-context-files, -ne, --no-extensions, -na, --no-approve` |
++| R-961 | WHEN pi-worker runs in lane mode, it shall refuse every caller argument after --, --retries greater than zero and a roster the roster resolver refuses, and construct pi arguments using the resolved builder's provider and model, its thinking level when one is set, the tools read,grep,find,bash,edit,write, the rendered preamble path, validated brief path, and fixed lane instruction. | implemented | `packages/nana-pack/tests/worker-lane.test.mjs::verified lane passes preamble and validated brief as ordered file paths`, `packages/nana-pack/tests/worker-lane.test.mjs::lane passes only the sealed roster and fixed brief instruction`, `packages/nana-pack/tests/worker-lane.test.mjs::lane passes the machine roster builder to pi, each flag once`, `packages/nana-pack/tests/worker-lane.test.mjs::lane omits --thinking when the machine roster builder thinking is null`, `packages/nana-pack/tests/worker-lane.test.mjs::lane refuses a refused roster before starting pi, naming the file`, `packages/nana-pack/tests/worker-lane.test.mjs::lane mode refuses all caller pi arguments before lock or spawn`, `packages/nana-pack/tests/worker-lane.test.mjs::lane refuses retries before launch`, `packages/nana-pack/tests/worker-lane.test.mjs::lane refuses tool-control forms -t, --tools, --exclude-tools, --no-tools`, `packages/nana-pack/tests/worker-lane.test.mjs::lane refuses resource-disabling forms -nc, --no-context-files, -ne, --no-extensions, -na, --no-approve`; reworded 2026-10-13 (roster lane) from "using the roster openai-codex, gpt-6-luna, high, …". |
++| R-1120 | WHILE the user-scope nana-pack.json in pi's active agent dir is absent or holds no roster key, the roster resolver shall return the default roster: no scout, builder openai-codex gpt-6-luna high, reviewer openai-codex gpt-5.6-sol, and land openai-codex gpt-6-astra, the last two with pi's default thinking. | implemented | `packages/nana-pack/tests/nana-roster.test.mjs::sealed default roster is luna high builder, sol reviewer, astra land and no scout`, `packages/nana-pack/tests/nana-roster.test.mjs::absent user nana-pack.json yields the default roster`, `packages/nana-pack/tests/nana-roster.test.mjs::user nana-pack.json without a roster yields the default roster`; Jake named the roles (2026-10-06); the provider and model ids are the seat's. |
++| R-1121 | WHEN the user-scope nana-pack.json in pi's active agent dir holds a valid roster, the roster resolver shall return its scout, builder, reviewer and land exactly as written, taking no slot or field from the default and reading no roster from a project's .pi/nana-pack.json. | implemented | `packages/nana-pack/tests/nana-roster.test.mjs::a valid machine roster replaces every slot, keeping a null scout and a null land`, `packages/nana-pack/tests/nana-roster.test.mjs::a machine roster saved with a byte-order mark and CRLF line endings is read`, `packages/nana-pack/tests/nana-roster.test.mjs::the roster is read from PI_CODING_AGENT_DIR, not the home agent dir`, `packages/nana-pack/tests/nana-roster.test.mjs::a project .pi/nana-pack.json roster is never read`, `packages/nana-pack/tests/worker-lane.test.mjs::lane ignores a roster in project .pi/nana-pack.json` |
++| R-1122 | IF the user-scope nana-pack.json is present but unreadable, not a regular file, over the bounded-read cap, or not a JSON object after one leading byte-order mark is removed, or its roster is not an object holding exactly scout, builder, reviewer and land, where builder and reviewer are entries, scout and land are entries or null, and each entry holds exactly a provider and model that are non-empty with no whitespace or control character and a thinking that is one of pi's seven levels or null, THEN the roster resolver shall return a refusal naming the file and the failing slot or field. | implemented | `packages/nana-pack/tests/nana-roster.test.mjs::each invalid roster shape is refused naming the slot or field`, `packages/nana-pack/tests/nana-roster.test.mjs::an unreadable or malformed user nana-pack.json is refused naming the file` |
++| R-1123 | WHEN the roster command runs, it shall either print one line per slot giving provider, model and thinking (`default` for null), `none` for a null scout and `seat` for a null land, then a source line naming `default` or the file, and exit 0, or print the resolver's refusal on stderr and exit 1. | implemented | `packages/nana-pack/tests/nana-roster.test.mjs::roster command prints one line per slot and the source`, `packages/nana-pack/tests/nana-roster.test.mjs::roster command prints a refused roster on stderr and exits 1` |
++| R-1124 | WHEN pi-worker lane mode has resolved the roster, it shall print to stderr, before starting pi, exactly one line `pi-worker: builder: <provider> <model> <thinking>; source: <source>`, with `default` for a null thinking and, as the source, `default` or the user-scope file's path. | implemented | `packages/nana-pack/tests/worker-lane.test.mjs::lane prints the resolved builder and roster source on stderr before starting pi`, `packages/nana-pack/tests/win32-launch.test.mjs::Windows: lane pi-worker prints the builder line and starts the npm-installed pi entry with node and the lane argv` |
++| R-1125 | WHERE the platform is win32, pi-worker and pi-review shall start a `.cmd` or `.bat` pi that findPi locates as the running Node executable, with the `pi` bin entry of the @earendil-works/pi-coding-agent package that npm's global or `.bin` layout places beside that shim as the first argument and the pi arguments unchanged after it, start a located `.exe` or `.com` pi directly with those arguments, write a named `pi launch refused` reason on stderr and start nothing when no pi is found or that package, its `pi` bin or its entry file is missing, unreadable, not that package or outside it, and resolve a lane's paths by native real path. | implemented | `packages/nana-pack/tests/win32-launch.test.mjs::win32 launch runs the npm pi package's bin entry with the running node and the arguments unchanged`, `packages/nana-pack/tests/win32-launch.test.mjs::win32 launch starts a pi.exe directly`, `packages/nana-pack/tests/win32-launch.test.mjs::win32 launch refuses with a named reason when pi, its package, its bin or its entry is missing`, `packages/nana-pack/tests/win32-launch.test.mjs::non-win32 launch is pi by name with the arguments unchanged`, `packages/nana-pack/tests/win32-launch.test.mjs::Windows: lane pi-worker prints the builder line and starts the npm-installed pi entry with node and the lane argv`, `packages/nana-pack/tests/win32-launch.test.mjs::Windows: non-lane pi-worker hands pi line breaks, %, !, quotes and a trailing backslash unchanged`, `packages/nana-pack/tests/win32-launch.test.mjs::Windows: pi-review hands the review standard to pi as text`, `packages/nana-pack/tests/win32-launch.test.mjs::Windows: a busy pi is not stopped as stalled`, `packages/nana-pack/tests/win32-launch.test.mjs::Windows: a pi.cmd with no npm package beside it starts nothing and leaves no capture directory`, `packages/nana-pack/tests/win32-launch.test.mjs::Windows: lane pi-worker starts pi from a short or differently cased worktree path`; `review-ledger run` still starts its command by name, so `review-ledger run -- pi …` is not covered on Windows. |
+ | R-962 | WHEN NANA_WORKTREE_ROOT is non-empty, the gate shall refuse edit/write targets outside that real root and the real OS temp or /tmp roots after existing path checks, resolving only ENOENT ancestors and refusing existing entries that cannot be realpathed; bash writes remain outside this guard and unset roots leave ordinary sessions unchanged. | implemented | `packages/nana-pack/tests/lane-write-guard.test.mjs::parent traversal outside lane is blocked`, `packages/nana-pack/tests/lane-write-guard.test.mjs::symlink escape outside lane is blocked`, `packages/nana-pack/tests/lane-write-guard.test.mjs::dangling in-lane symlink to missing outside target is blocked`, `packages/nana-pack/tests/lane-write-guard.test.mjs::symlink loop is blocked`, `packages/nana-pack/tests/lane-write-guard.test.mjs::ordinary sessions leave an unresolvable symlink target unchanged`, `packages/nana-pack/tests/lane-write-guard.test.mjs::temporary output remains allowed`, `packages/nana-pack/tests/lane-write-guard.test.mjs::bash writes stay explicitly outside this gate guard`, `packages/nana-pack/tests/lane-write-guard.test.mjs::empty worktree root changes no existing path decision` |
+ | R-963 | WHEN pi-worker runs in lane mode, it shall terminate the child process group after the chosen 28,800-second wall-clock ceiling unless --max-secs overrides it. | implemented | `packages/nana-pack/tests/worker-lane.test.mjs::sealed lane ceiling is 28,800 seconds`, `packages/nana-pack/tests/worker-lane.test.mjs::max-secs override kills and names the lane wall-clock ceiling`, `packages/nana-pack/tests/worker-lane.test.mjs::wall-clock ceiling kills the worker process group`, chosen 28,800 seconds (8 hours): longest measured builder round 20,495 seconds, hardening program 2026-10-07. |
+ | R-965 | WHEN the worktree has no affirmative pi trust record, lane mode shall print the trust notice before launch without refusing. | implemented | `packages/nana-pack/tests/worker-lane.test.mjs::missing trust prints notice before worker attempt`, `packages/nana-pack/tests/worker-lane.test.mjs::affirmative trust record suppresses notice` |
+@@ -351,7 +357,7 @@ Also applies: R-137, R-623, R-700, R-702, R-728, R-831, R-846
+ ## FEAT-007 · Review a specific revision independently
+ Purpose: Review an identified snapshot with controlled rounds, role isolation, liveness and attributable verdicts.
+ Status: active
+-Also applies: R-137, R-732
++Also applies: R-137, R-732, R-1125
+ 
+ ### SUB-006 · Identify and freeze the review target
+ Purpose: Name the review item, derive its content revision and materialize the intended snapshot with explicit scope limits.
+@@ -696,6 +702,7 @@ Purpose: Install the shared resources and seed missing private or runtime config
+ | R-736 | Every skill shall be a single SKILL.md whose frontmatter carries a name matching its directory and a description stating when to use it and what not to use it for. | untested | — |
+ | R-739 | The requirements skill shall ship in the pack and be installed by nana-setup as ~/.claude/skills/requirements, a symlink to the same directory pi reads. | untested | — |
+ | R-301 | WHERE the platform is not win32, the four Claude Code Node hooks and the three rules (nana-soul.md, nana-standards.md, nana-writing.md) shall be installed into ~/.claude/ as symlinks into their source copies. | implemented | `packages/nana-setup/tests/install.test.mjs::hook ${h} is a symlink into the repo`, `packages/nana-setup/tests/install.test.mjs::rule nana-soul.md is a symlink into the repo`, `packages/nana-setup/tests/install.test.mjs::rule nana-standards.md is a symlink into the repo`, `packages/nana-setup/tests/install.test.mjs::rule nana-writing.md is a symlink into the repo (sourced from the pack, not nana-setup's own claude/rules)` |
++| R-1128 | nana-soul shall carry the shared working pattern's default-pattern and seat land review bullets byte for byte, as the Claude Code seat's copy. | implemented | `packages/nana-pack/tests/templates-render.test.mjs::nana-soul carries the shared default-pattern and seat land review bullets` |
+ | R-357 | The nana-adoption.mjs SessionStart hook shall be installed into ~/.claude/hooks/ as a symlink into the repo's own copy. | implemented | `packages/nana-setup/tests/install.test.mjs::adoption Node hook is installed as a repo symlink` |
+ | R-302 | The requirements skill shall be installed at ~/.claude/skills/requirements as a symlink to the pack skill directory pi already reads, so both runtimes get one source. | implemented | `packages/nana-setup/tests/skills-and-standards.test.mjs::~/.claude/skills/requirements is a symlink to the PACK skill`, `packages/nana-setup/tests/skills-and-standards.test.mjs::pi reads the same file (the pack's skills dir is the pi skills root)`, `packages/nana-setup/tests/install.test.mjs::skill requirements is a symlink to the pack skill` |
+ | R-303 | The shipped skill shall declare the requirements name with every trigger phrase its description must carry. | untested | astra r1 2026-10-04 (EARS form batch B gap audit): no record pins "declare the requirements name"; 6b worklist. |
+@@ -873,6 +880,8 @@ Purpose: Provide the Python and TypeScript scaffold/adopt outputs with their sha
+ | R-1102 | The shared working pattern shall forbid any edit once every reviewer has said LAND. | implemented | `packages/nana-pack/tests/templates-render.test.mjs::shared working pattern freezes edits after an all-LAND review` |
+ | R-1103 | The shared working pattern shall require an urgent fix to ship alone, with its hardening in a later lane. | implemented | `packages/nana-pack/tests/templates-render.test.mjs::shared working pattern ships urgent fixes alone` |
+ | R-1104 | The shared working pattern shall state that pi-review appends the review standard so its briefs omit the bar, that a review with no MUST finding is LAND, that LAND-WITH-FIXES is retired, and that a confirmation round reviews only the change since the last round. | implemented | `packages/nana-pack/tests/templates-render.test.mjs::shared working pattern states the review bar for seats` |
++| R-1126 | The shared working pattern shall state that a change that touches code with tests goes through the pattern and questions and one-line fixes get a direct answer, with the builder, reviewer and land models of the roster that `node "$HOME/nana-pi/packages/nana-pack/bin/nana-roster.mjs"` prints, and that where pi-worker and pi-review are not on PATH a seat runs `node "$HOME/nana-pi/packages/nana-pack/bin/pi-worker.mjs"` and `node "$HOME/nana-pi/packages/nana-pack/bin/pi-review.mjs"`. | implemented | `packages/nana-pack/tests/templates-render.test.mjs::shared working pattern makes the pattern the default with the machine roster` |
++| R-1127 | The shared working pattern shall state that, when the roster sets no land model, the seat writes its land review as `docs/reviews/<lane>-<date>/seat-land.md` in the lane's reviewed change before the final round, and that the independent slice review still covers every land. | implemented | `packages/nana-pack/tests/templates-render.test.mjs::shared working pattern gives the land review to the seat when the roster sets no land model` |
+ 
+ ### SUB-020 · Preserve existing content and honor opt-outs
+ Purpose: Recognize existing filesystem entries, preview changes and honor an explicit decision that a repository is not a nana project.
+@@ -1041,7 +1050,7 @@ Status: active
+ | R-587 | IF git, main, copier.yml, a plain vX.Y.Z tag or the origin/main tracking ref is unavailable THEN the release-status reader shall return a line naming what is missing instead of throwing. | implemented | `packages/nana-pack/tests/release-status.test.mjs::names each unavailable release input without throwing` |
+ | R-740 | scaffold-* and adopt-* shall render from the latest v* tag. | untested | v0.6.0 and v0.6.1 are pushed (v0.6.1 on 2026-10-04 at the EARS lane close); nothing in this suite exercises tag-gated rendering (R-848), so the clause is unpinned (lane-close-ruling.md §6). |
+ | R-848 | A template change shall reach consumers only after the tag is pushed. | untested | split from R-740 2026-10-04 (EARS form batch A3): no test pins this clause. templates-render.test.mjs renders both templates from the local `templates/` source tree directly (design-ruling.md §0's render test), never through a pushed git tag or `uvx copier` against a remote ref, so tag-gated distribution is not exercised in this repo's suite. |
+-| R-684 | The root README, root AGENTS.md and nana-setup README shall each carry exactly one `Support:` line, identical across the three and equal to the canonical line its test holds, stating: macOS tested; Linux and Windows in hosted CI with non-blocking suite legs; no recorded machine install on Linux; on Windows the Claude Code hooks run from the checkout and need Claude Code `CLAUDE_CODE_EXEC_FLOOR` or later, no PATH command, and the review and builder launchers unavailable; launchd macOS-only — and no competing broad Windows parity language. | implemented | `packages/nana-pack/tests/templates-render.test.mjs::three front doors carry one identical scoped platform claim` |
++| R-684 | The root README, root AGENTS.md and nana-setup README shall each carry exactly one `Support:` line, identical across the three and equal to the canonical line its test holds, stating: macOS tested; Linux and Windows in hosted CI with non-blocking suite legs; no recorded machine install on Linux; on Windows the Claude Code hooks run from the checkout and need Claude Code `CLAUDE_CODE_EXEC_FLOOR` or later, no PATH command, and the review and builder launchers run through node from the checkout with an npm-installed pi; launchd macOS-only — and no competing broad Windows parity language. | implemented | `packages/nana-pack/tests/templates-render.test.mjs::three front doors carry one identical scoped platform claim`; reworded 2026-10-13 (roster lane, FEAT-019): the Windows launchers now run through pi's npm Node entry (R-1125) instead of being unavailable. |
+ | R-593 | WHEN template acceptance runs, it shall render each language's scaffold before its adopt overlay from the resolved commit SHA, seeding the adopt fixture before overlay. | implemented | `packages/nana-pack/tests/template-acceptance.test.mjs::renders all four modes with the exact resolved SHA and prepares adopt overlays`, `packages/nana-pack/tests/template-acceptance.test.mjs::a dirty template edit is excluded from a SHA render` |
+ | R-594 | The acceptance runner shall return success only when every check in all four language and mode combinations passes, otherwise failing with the language, mode, command, and tool named. | implemented | `packages/nana-pack/tests/template-acceptance.test.mjs::acceptance invokes the exact check command matrix in every combination`, `packages/nana-pack/tests/template-acceptance.test.mjs::a timed-out check fails and names its complete command`, `packages/nana-pack/tests/template-acceptance.test.mjs::map failures report the executable and script`, `packages/nana-pack/tests/template-acceptance.test.mjs::command failures continue all combinations and ENOENT names pnpm`, `packages/nana-pack/tests/template-acceptance.test.mjs::a single adopt mypy failure names its command while later combinations still run`, `packages/nana-pack/tests/template-acceptance.test.mjs::missing tools fail closed and name the tool`, `packages/nana-pack/tests/template-acceptance.test.mjs::CLI executes from paths with spaces and encoded-looking names and reports missing uvx` |
+ | R-595 | The declared acceptance commands shall match each template's CI check job, except for the documented TypeScript install substitution. | implemented | `packages/nana-pack/tests/template-acceptance.test.mjs::declared commands mirror each template CI check job with the install substitution` |
+diff --git a/docs/requirements-tree.md b/docs/requirements-tree.md
+index 38c69e54..5914892d 100644
+--- a/docs/requirements-tree.md
++++ b/docs/requirements-tree.md
+@@ -47,16 +47,16 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+     Parent: CAP-01 · Rows: 16 · IDs: R-376, R-690, R-742–R-755
+ - **CAP-02 · Deliver controlled changes**
+   Purpose: Give builders, reviewers and the integration step separate responsibilities and concrete records.
+-  Parent: — · Rows: 111 · IDs: R-139, R-192, R-246, R-249, R-285, R-286, R-588, R-620–R-625, R-628, R-700–R-735, R-831–R-847, R-850–R-855, R-919, R-960–R-963, R-965–R-979, R-981, R-992, R-1002–R-1011, R-1105–R-1110
++  Parent: — · Rows: 117 · IDs: R-139, R-192, R-246, R-249, R-285, R-286, R-588, R-620–R-625, R-628, R-700–R-735, R-831–R-847, R-850–R-855, R-919, R-960–R-963, R-965–R-979, R-981, R-992, R-1002–R-1011, R-1105–R-1110, R-1120–R-1125
+   - **FEAT-006 · Launch builders with execution limits**
+     Purpose: Launch workers in identified worktrees with the current argument, lock, time and selected tool-write limits; semantic change scope is a separate proposed feature.
+     Status: active
+     Also applies: R-137, R-623, R-700, R-702, R-728, R-831, R-846
+-    Parent: CAP-02 · Rows: 15 · IDs: R-285, R-286, R-628, R-732–R-735, R-847, R-960–R-963, R-965, R-966, R-1110
++    Parent: CAP-02 · Rows: 21 · IDs: R-285, R-286, R-628, R-732–R-735, R-847, R-960–R-963, R-965, R-966, R-1110, R-1120–R-1125
+   - **FEAT-007 · Review a specific revision independently**
+     Purpose: Review an identified snapshot with controlled rounds, role isolation, liveness and attributable verdicts.
+     Status: active
+-    Also applies: R-137, R-732
++    Also applies: R-137, R-732, R-1125
+     Parent: CAP-02 · Rows: 80 · IDs: R-139, R-192, R-246, R-249, R-620–R-625, R-700–R-731, R-831–R-846, R-850–R-855, R-919, R-967–R-974, R-992, R-1008, R-1010, R-1105–R-1108
+     - **SUB-006 · Identify and freeze the review target**
+       Purpose: Name the review item, derive its content revision and materialize the intended snapshot with explicit scope limits.
+@@ -103,18 +103,18 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+     Parent: CAP-03 · Rows: 21 · IDs: R-174–R-188, R-819–R-824
+ - **CAP-04 · Bring nana to each project and maintain it**
+   Purpose: Install the toolkit, adopt projects, diagnose its environment and manage its lifecycle.
+-  Parent: — · Rows: 281 · IDs: R-143–R-158, R-190, R-191, R-194, R-199, R-300–R-346, R-349–R-372, R-377–R-385, R-387–R-404, R-462, R-464, R-468, R-469, R-581, R-582, R-584–R-587, R-589–R-597, R-640, R-645–R-647, R-650–R-654, R-660–R-669, R-673–R-679, R-683, R-684, R-686–R-688, R-736–R-741, R-804, R-809–R-813, R-825, R-827, R-848, R-849, R-858, R-859, R-900–R-909, R-921–R-932, R-936–R-939, R-950–R-959, R-964, R-980, R-985–R-991, R-995–R-999, R-1031–R-1037, R-1039, R-1050, R-1051, R-1053–R-1061, R-1063, R-1064, R-1070–R-1084, R-1090–R-1092, R-1100–R-1104, R-1111
++  Parent: — · Rows: 284 · IDs: R-143–R-158, R-190, R-191, R-194, R-199, R-300–R-346, R-349–R-372, R-377–R-385, R-387–R-404, R-462, R-464, R-468, R-469, R-581, R-582, R-584–R-587, R-589–R-597, R-640, R-645–R-647, R-650–R-654, R-660–R-669, R-673–R-679, R-683, R-684, R-686–R-688, R-736–R-741, R-804, R-809–R-813, R-825, R-827, R-848, R-849, R-858, R-859, R-900–R-909, R-921–R-932, R-936–R-939, R-950–R-959, R-964, R-980, R-985–R-991, R-995–R-999, R-1031–R-1037, R-1039, R-1050, R-1051, R-1053–R-1061, R-1063, R-1064, R-1070–R-1084, R-1090–R-1092, R-1100–R-1104, R-1111, R-1126–R-1128
+   - **FEAT-013 · Install and connect harness runtimes**
+     Purpose: Install and identify the intended runtime resources, hooks, skills, commands and configuration while preserving foreign content.
+     Status: active
+     Also applies: R-004
+-    Parent: CAP-04 · Rows: 94 · IDs: R-190, R-191, R-194, R-199, R-300–R-326, R-345, R-349–R-353, R-357–R-361, R-363, R-378, R-379, R-381–R-384, R-387, R-388, R-391, R-392, R-589, R-663, R-665, R-679, R-687, R-688, R-736, R-739, R-825, R-827, R-921–R-927, R-932, R-936, R-938, R-939, R-950, R-951, R-964, R-980, R-985, R-995, R-1033–R-1036, R-1039, R-1050, R-1051, R-1053, R-1054, R-1058, R-1061, R-1063, R-1064, R-1111
++    Parent: CAP-04 · Rows: 95 · IDs: R-190, R-191, R-194, R-199, R-300–R-326, R-345, R-349–R-353, R-357–R-361, R-363, R-378, R-379, R-381–R-384, R-387, R-388, R-391, R-392, R-589, R-663, R-665, R-679, R-687, R-688, R-736, R-739, R-825, R-827, R-921–R-927, R-932, R-936, R-938, R-939, R-950, R-951, R-964, R-980, R-985, R-995, R-1033–R-1036, R-1039, R-1050, R-1051, R-1053, R-1054, R-1058, R-1061, R-1063, R-1064, R-1111, R-1128
+     - **SUB-011 · Select the active runtime and home**
+       Purpose: Resolve the intended executable and agent locations and provide the matching fresh-machine setup instructions.
+       Parent: FEAT-013 · Rows: 11 · IDs: R-190, R-191, R-194, R-199, R-345, R-825, R-827, R-932, R-950, R-951, R-1111
+     - **SUB-012 · Deliver commands, hooks and workflow resources**
+       Purpose: Install the shared resources and seed missing private or runtime configuration with known resource contracts.
+-      Parent: FEAT-013 · Rows: 24 · IDs: R-301–R-303, R-306, R-308–R-311, R-357, R-360, R-361, R-363, R-589, R-665, R-687, R-688, R-736, R-739, R-921, R-964, R-980, R-985, R-1054, R-1064
++      Parent: FEAT-013 · Rows: 25 · IDs: R-301–R-303, R-306, R-308–R-311, R-357, R-360, R-361, R-363, R-589, R-665, R-687, R-688, R-736, R-739, R-921, R-964, R-980, R-985, R-1054, R-1064, R-1128
+     - **SUB-013 · Connect hooks and packages without duplication**
+       Purpose: Recognize equivalent hook commands and package registrations while retaining unrelated settings and entries.
+       Parent: FEAT-013 · Rows: 20 · IDs: R-316–R-319, R-323–R-326, R-384, R-392, R-679, R-922, R-923, R-927, R-1033–R-1036, R-1039, R-1061
+@@ -128,7 +128,7 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+     Purpose: Seed and update the project working structure and templates, expose adoption needs and obtain the actual owner objective.
+     Status: active
+     Also applies: R-345, R-383, R-578, R-579, R-583, R-673, R-674, R-681, R-687, R-740, R-1000, R-1001
+-    Parent: CAP-04 · Rows: 67 · IDs: R-143–R-158, R-327–R-340, R-385, R-395, R-581, R-582, R-590–R-592, R-640, R-645–R-647, R-676, R-683, R-737, R-738, R-741, R-809–R-813, R-849, R-858, R-859, R-928–R-931, R-986–R-989, R-1100–R-1104
++    Parent: CAP-04 · Rows: 69 · IDs: R-143–R-158, R-327–R-340, R-385, R-395, R-581, R-582, R-590–R-592, R-640, R-645–R-647, R-676, R-683, R-737, R-738, R-741, R-809–R-813, R-849, R-858, R-859, R-928–R-931, R-986–R-989, R-1100–R-1104, R-1126, R-1127
+     - **SUB-016 · Recognize projects that need adoption**
+       Purpose: Detect eligible repository roots and report actionable adoption candidates with bounded, honest and safely rendered signals.
+       Parent: FEAT-014 · Rows: 24 · IDs: R-143–R-157, R-640, R-645–R-647, R-809–R-813
+@@ -140,7 +140,7 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+       Parent: FEAT-014 · Rows: 9 · IDs: R-339, R-591, R-592, R-741, R-849, R-929, R-986–R-988
+     - **SUB-019 · Render language templates**
+       Purpose: Provide the Python and TypeScript scaffold/adopt outputs with their shared requirement set, working instructions and clean checks.
+-      Parent: FEAT-014 · Rows: 13 · IDs: R-581, R-582, R-590, R-683, R-737, R-738, R-858, R-859, R-1100–R-1104
++      Parent: FEAT-014 · Rows: 15 · IDs: R-581, R-582, R-590, R-683, R-737, R-738, R-858, R-859, R-1100–R-1104, R-1126, R-1127
+     - **SUB-020 · Preserve existing content and honor opt-outs**
+       Purpose: Recognize existing filesystem entries, preview changes and honor an explicit decision that a repository is not a nana project.
+       Parent: FEAT-014 · Rows: 6 · IDs: R-158, R-333, R-334, R-338, R-340, R-385
+@@ -380,6 +380,7 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+ | R-992 | FEAT-007 | FEAT-008 | 1 |
+ | R-1001 | FEAT-028 | FEAT-014 | 1 |
+ | R-1008 | FEAT-007 | FEAT-008 | 1 |
++| R-1125 | FEAT-006 | FEAT-007 | 1 |
+ | G-004 | FEAT-033 | FEAT-029 | 1 |
+ | G-007 | FEAT-033 | FEAT-029 | 1 |
+ | G-008 | FEAT-033 | FEAT-029 | 1 |
+diff --git a/packages/nana-pack/bin/worker-config.mjs b/packages/nana-pack/bin/worker-config.mjs
+index 589693f5..416822fb 100644
+--- a/packages/nana-pack/bin/worker-config.mjs
++++ b/packages/nana-pack/bin/worker-config.mjs
+@@ -1,8 +1,8 @@
+ /**
+  * @module packages/nana-pack/bin/worker-config.mjs
+- * @purpose Define the sealed wall-clock ceiling for lane workers.
++ * @purpose Define the sealed wall-clock ceiling for lane workers and pi's npm package identity.
+  * @inputs none
+- * @outputs LANE_MAX_SECS and LANE_DEFAULTS
++ * @outputs LANE_MAX_SECS, LANE_DEFAULTS, PI_PACKAGE, PI_BIN_NAME, NPM_DIRS
+  * @effects none
+  * @errors none
+  */
+@@ -15,3 +15,10 @@ export const LANE_DEFAULTS = Object.freeze({
+   thinking: 'high',
+   tools: 'read,grep,find,bash,edit,write',
+ });
++
++// contract: pi 1.0.2 package.json name and bin {"pi": "dist/bundle/cli.js"}, read 2026-10-13.
++export const PI_PACKAGE = '@earendil-works/pi-coding-agent';
++export const PI_BIN_NAME = 'pi';
++// contract: npm 10.9.7's bin-links 5.0.0 bin-target.js — a shim's package sits in the sibling
++// node_modules (the global layout) or one level up through node_modules/.bin (the local layout).
++export const NPM_DIRS = Object.freeze(['node_modules', '.bin']);
+diff --git a/packages/nana-pack/tests/requirements-tree.test.mjs b/packages/nana-pack/tests/requirements-tree.test.mjs
+index 4af4b7ff..a7fd6090 100644
+--- a/packages/nana-pack/tests/requirements-tree.test.mjs
++++ b/packages/nana-pack/tests/requirements-tree.test.mjs
+@@ -35,7 +35,7 @@ check("R-291: committed outline equals a fresh render", map === actual.outline,
+ // req: R-291
+ check("R-291: committed outline fields and row IDs match the real ledger", checkOutlineFields(map, actual.parsed).length === 0, checkOutlineFields(map, actual.parsed).join("; "));
+ // req: R-291
+-check("R-291: every real heading's committed IDs survive expansion and leaf counts total 1,100", (() => {
++check("R-291: every real heading's committed IDs survive expansion and leaf counts total 1,109", (() => {
+   const outlineLines = map.split("\n");
+   let leafTotal = 0;
+   for (const heading of actual.parsed.headings) {
+@@ -49,8 +49,8 @@ check("R-291: every real heading's committed IDs survive expansion and leaf coun
+     if (!children) leafTotal += heading.rows.length;
+     if (ids.length !== source.length || [...ids].sort().join(",") !== [...source].sort().join(",")) return false;
+   }
+-  return leafTotal === 1100;
+-})(), "committed IDs differ or leaf total is not 1,100");
++  return leafTotal === 1109;
++})(), "committed IDs differ or leaf total is not 1,109");
+ function isDescendant(candidate, ancestor) {
+   let parent = candidate.parent;
+   while (parent) { if (parent === ancestor) return true; parent = parent.parent; }
+diff --git a/packages/nana-pack/tests/win32-launch.test.mjs b/packages/nana-pack/tests/win32-launch.test.mjs
+new file mode 100644
+index 00000000..86ac65c2
+--- /dev/null
++++ b/packages/nana-pack/tests/win32-launch.test.mjs
+@@ -0,0 +1,308 @@
++/**
++ * @module packages/nana-pack/tests/win32-launch.test.mjs
++ * @purpose Pin pi-watchdog's Node-entry Windows launcher: forced win32 against injected fake
++ *  volumes on every leg, and a real npm-installed fake pi package on the Windows leg.
++ * @inputs pi-watchdog.mjs's piLaunch, injected win32 path/env/exists/isFile/readText fixtures,
++ *  worker-config.mjs's PI_PACKAGE/PI_BIN_NAME, and, on win32, a real npm pack+install of a fake
++ *  pi package plus pi-worker.mjs/pi-review.mjs child runs
++ * @outputs named PASS/FAIL/SKIP lines
++ * @effects disk (temp fixtures; on win32 a real npm global install under a temp prefix), process
++ *  (on win32, npm pack/install and pi-worker/pi-review child processes)
++ * @errors a missing piLaunch export fails every forced title, not the whole file; failed
++ *  assertions exit nonzero
++ */
++import { tmpDir } from "./tmp-dir.mjs";
++import { spawn, spawnSync } from "node:child_process";
++import * as fs from "node:fs";
++import * as os from "node:os";
++import * as path from "node:path";
++import { fileURLToPath, pathToFileURL } from "node:url";
++
++const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
++const watchdogUrl = pathToFileURL(path.join(root, "bin", "pi-watchdog.mjs")).href;
++let piLaunch, loadError = "";
++try { ({ piLaunch } = await import(watchdogUrl)); } catch (e) { loadError = e.message; }
++const { findPi } = await import(pathToFileURL(path.join(root, "lib", "win-command.mjs")).href);
++const { PI_PACKAGE, PI_BIN_NAME, LANE_DEFAULTS } = await import(pathToFileURL(path.join(root, "bin", "worker-config.mjs")).href);
++const workerBin = path.join(root, "bin", "pi-worker.mjs");
++const reviewBin = path.join(root, "bin", "pi-review.mjs");
++
++let fails = 0;
++const check = (name, ok, detail = "") => { console.log(ok ? "PASS" : "FAIL", name, ok ? "" : detail); if (!ok) fails++; };
++
++// ---------------------------------------------------------------- forced win32, every leg
++const DIR = Symbol("dir");
++const temp = fs.realpathSync(tmpDir(path.join(os.tmpdir(), "win32-launch-")));
++let volumes = 0;
++function fakeVolume() {
++	const vroot = path.join(temp, `vol-${++volumes}`);
++	fs.mkdirSync(vroot, { recursive: true });
++	const segs = (p) => { const m = /^([A-Za-z]):\\(.*)$/.exec(path.win32.resolve(p)); return m ? [m[1].toUpperCase(), ...m[2].split("\\").filter(Boolean)] : null; };
++	const child = (dir, name) => { try { return fs.readdirSync(dir).find((e) => e.toLowerCase() === name.toLowerCase()); } catch { return undefined; } };
++	const host = (p) => {
++		const s = segs(p);
++		if (!s) return null;
++		let dir = vroot;
++		for (const name of s) { const hit = child(dir, name); if (hit === undefined) return null; dir = path.join(dir, hit); }
++		return dir;
++	};
++	const put = (p, content) => {
++		const s = segs(p);
++		let dir = vroot;
++		for (const name of s.slice(0, -1)) { const hit = child(dir, name); dir = path.join(dir, hit ?? name); fs.mkdirSync(dir, { recursive: true }); }
++		const target = path.join(dir, s.at(-1));
++		if (content === DIR) fs.mkdirSync(target, { recursive: true }); else fs.writeFileSync(target, content);
++	};
++	return {
++		put,
++		exists: (p) => { const h = host(p); try { return h !== null && !fs.lstatSync(h).isDirectory(); } catch { return false; } },
++		isFile: (p) => { const h = host(p); try { return h !== null && fs.statSync(h).isFile(); } catch { return false; } },
++		readText: (p) => { const h = host(p); if (h === null) throw Object.assign(new Error(`ENOENT: no such file or directory, open '${p}'`), { code: "ENOENT" }); return fs.readFileSync(h, "utf8"); },
++	};
++}
++// npm cmd-shim 7.0.0's template, as written for pi.
++const CMD_SHIM = "@ECHO off\r\nGOTO start\r\n:find_dp0\r\nSET dp0=%~dp0\r\nEXIT /b\r\n:start\r\nSETLOCAL\r\nCALL :find_dp0\r\n\r\nIF EXIST \"%dp0%\\node.exe\" (\r\n  SET \"_prog=%dp0%\\node.exe\"\r\n) ELSE (\r\n  SET \"_prog=node\"\r\n  SET PATHEXT=%PATHEXT:;.JS;=;%\r\n)\r\n\r\nendLocal & goto #_undefined_# 2>NUL || title %COMSPEC% & \"%_prog%\"  \"%dp0%\\node_modules\\@earendil-works\\pi-coding-agent\\dist\\bundle\\cli.js\" %*\r\n";
++const pkgJson = (over = {}) => JSON.stringify({ name: PI_PACKAGE, version: "0.0.0-fake", bin: { [PI_BIN_NAME]: "dist/bundle/cli.js" }, ...over });
++const npmPackage = (v, folder, { pkg = pkgJson(), entryKind = "file" } = {}) => {
++	const dir = `${folder}\\@earendil-works\\pi-coding-agent`;
++	if (pkg !== null) v.put(`${dir}\\package.json`, pkg);
++	if (entryKind === "file") v.put(`${dir}\\dist\\bundle\\cli.js`, "#!/usr/bin/env node\n");
++	if (entryKind === "dir") v.put(`${dir}\\dist\\bundle\\cli.js`, DIR);
++	return dir;
++};
++const npmGlobal = (opts = {}, shim = "pi.cmd") => { const v = fakeVolume(); v.put(`C:\\npm\\${shim}`, CMD_SHIM); npmPackage(v, "C:\\npm\\node_modules", opts); return v; };
++const EXEC = "C:\\Program Files\\nodejs\\node.exe";
++const PI_ARGS = ["--append-system-prompt", "line one\nline two\r\nline three", "-p", "a%PATH%b !x! \"q\" ^&|<>", "trailing\\", "--name", "pi-worker-a1-12345"];
++const GLOBAL_ENTRY = "C:\\npm\\node_modules\\@earendil-works\\pi-coding-agent\\dist\\bundle\\cli.js";
++const PATH_GLOBAL = "C:\\a;C:\\npm";
++const launch = (v, PATH, platform = "win32") => {
++	if (typeof piLaunch !== "function") return { threw: `piLaunch is not exported${loadError ? ` (${loadError})` : ""}` };
++	try { return piLaunch([...PI_ARGS], { platform, env: { PATH }, cwd: "C:\\work", exists: v.exists, isFile: v.isFile, readText: v.readText, execPath: EXEC }); }
++	catch (e) { return { threw: e.message }; }
++};
++
++{
++	const g1 = npmGlobal();
++	const r1 = launch(g1, PATH_GLOBAL);
++	const r2 = launch(npmGlobal({}, "PI.CMD"), PATH_GLOBAL);
++	const r3 = launch(npmGlobal({ pkg: pkgJson({ bin: "dist/bundle/cli.js" }) }), PATH_GLOBAL);
++	const r4 = launch(npmGlobal({}, "pi.bat"), PATH_GLOBAL);
++	const v5 = fakeVolume(); v5.put("C:\\p\\node_modules\\.bin\\pi.cmd", CMD_SHIM); npmPackage(v5, "C:\\p\\node_modules");
++	const r5 = launch(v5, "C:\\p\\node_modules\\.bin");
++	const v6 = fakeVolume(); v6.put("C:\\p\\Node_Modules\\.BIN\\pi.cmd", CMD_SHIM); npmPackage(v6, "C:\\p\\Node_Modules");
++	const r6 = launch(v6, "C:\\p\\Node_Modules\\.BIN");
++	const matches = (r, entry) => r.command === EXEC && typeof r.args?.[0] === "string" && r.args[0].toLowerCase() === entry.toLowerCase() && JSON.stringify(r.args?.slice(1)) === JSON.stringify(PI_ARGS);
++	// req: R-1125
++	check("win32 launch runs the npm pi package's bin entry with the running node and the arguments unchanged",
++		matches(r1, GLOBAL_ENTRY) && matches(r2, GLOBAL_ENTRY) && matches(r3, GLOBAL_ENTRY) && matches(r4, GLOBAL_ENTRY) &&
++		matches(r5, "C:\\p\\node_modules\\@earendil-works\\pi-coding-agent\\dist\\bundle\\cli.js") &&
++		matches(r6, "C:\\p\\node_modules\\@earendil-works\\pi-coding-agent\\dist\\bundle\\cli.js"),
++		JSON.stringify({ r1, r2, r3, r4, r5, r6 }));
++}
++
++{
++	const exeVol = fakeVolume();
++	exeVol.put("C:\\npm\\PI.EXE", "MZ");
++	npmPackage(exeVol, "C:\\npm\\node_modules"); // a package too, so sending it through node would be a wrong answer, not a refusal
++	const exePath = findPi({ env: { PATH: PATH_GLOBAL }, cwd: "C:\\work", exists: exeVol.exists });
++	const r = launch(exeVol, PATH_GLOBAL);
++	// req: R-1125
++	check("win32 launch starts a pi.exe directly", r.command === exePath && JSON.stringify(r.args) === JSON.stringify(PI_ARGS), JSON.stringify({ r, exePath }));
++}
++
++{
++	const NO_PACKAGE = ["pnpm", "Volta", "pi.dev"];
++	const cases = [
++		["no pi on PATH", () => launch(npmGlobal(), "C:\\empty"), ["pi is not on PATH"]],
++		["a Volta-shaped pi.cmd, no package beside it", () => { const v = fakeVolume(); v.put("C:\\Users\\u\\AppData\\Local\\Volta\\bin\\pi.cmd", "@echo off\r\nvolta run %~n0 %*\r\n"); return launch(v, "C:\\Users\\u\\AppData\\Local\\Volta\\bin"); }, NO_PACKAGE],
++		["a pnpm-global-shaped pi.cmd, package under global\\v11", () => { const v = fakeVolume(); v.put("C:\\Users\\u\\AppData\\Local\\pnpm\\bin\\pi.cmd", "@SETLOCAL\r\n\"%~dp0\\..\\global\\v11\\abc123\\node_modules\\@earendil-works\\pi-coding-agent\\dist\\bundle\\cli.js\" %*\r\n"); npmPackage(v, "C:\\Users\\u\\AppData\\Local\\pnpm\\global\\v11\\abc123\\node_modules"); return launch(v, "C:\\Users\\u\\AppData\\Local\\pnpm\\bin"); }, NO_PACKAGE],
++		["a pi.dev-managed-shaped pi.cmd, package under install\\releases", () => { const v = fakeVolume(); v.put("C:\\Users\\u\\.pi\\agent\\bin\\pi.cmd", "@ECHO off\r\nnode \"%~dp0pi-launcher.js\" %*\r\n"); v.put("C:\\Users\\u\\.pi\\agent\\bin\\pi-launcher.js", "// launcher\n"); npmPackage(v, "C:\\Users\\u\\.pi\\agent\\install\\releases\\1.0.2\\node_modules"); return launch(v, "C:\\Users\\u\\.pi\\agent\\bin"); }, NO_PACKAGE],
++		["package.json names another package", () => launch(npmGlobal({ pkg: pkgJson({ name: "@earendil-works/not-pi" }) }), PATH_GLOBAL), ["package.json"]],
++		["package.json is invalid JSON", () => launch(npmGlobal({ pkg: "{\"name\": " }), PATH_GLOBAL), ["package.json"]],
++		["package.json declares no bin", () => launch(npmGlobal({ pkg: JSON.stringify({ name: PI_PACKAGE, version: "0.0.0-fake" }) }), PATH_GLOBAL), ["bin"]],
++		["package.json's bin object has no pi key", () => launch(npmGlobal({ pkg: pkgJson({ bin: { "pi-other": "dist/bundle/cli.js" } }) }), PATH_GLOBAL), ["bin"]],
++		["the bin escapes the package", () => { const v = npmGlobal({ pkg: pkgJson({ bin: { [PI_BIN_NAME]: "..\\..\\..\\evil.js" } }) }); v.put("C:\\npm\\evil.js", "// outside\n"); return launch(v, PATH_GLOBAL); }, ["outside"]],
++		["the entry is missing", () => launch(npmGlobal({ entryKind: "none" }), PATH_GLOBAL), ["cli.js"]],
++		["the entry is a directory", () => launch(npmGlobal({ entryKind: "dir" }), PATH_GLOBAL), ["cli.js"]],
++	];
++	const results = cases.map(([label, run, fragments]) => {
++		const r = run();
++		const ok = r.command === undefined && typeof r.refused === "string" && r.refused.length > 0 && fragments.every((f) => r.refused.includes(f));
++		return [label, ok, r];
++	});
++	// req: R-1125
++	check("win32 launch refuses with a named reason when pi, its package, its bin or its entry is missing",
++		results.every(([, ok]) => ok),
++		JSON.stringify(results.filter(([, ok]) => !ok)));
++}
++
++{
++	// req: R-1125
++	check("non-win32 launch is pi by name with the arguments unchanged",
++		["darwin", "linux"].every((platform) => { const r = launch(npmGlobal(), PATH_GLOBAL, platform); return r.command === "pi" && JSON.stringify(r.args) === JSON.stringify(PI_ARGS); }));
++}
++
++// ---------------------------------------------------------------- Windows leg only
++const WINDOWS_TITLES = [
++	"Windows: lane pi-worker prints the builder line and starts the npm-installed pi entry with node and the lane argv",
++	"Windows: non-lane pi-worker hands pi line breaks, %, !, quotes and a trailing backslash unchanged",
++	"Windows: pi-review hands the review standard to pi as text",
++	"Windows: a busy pi is not stopped as stalled",
++	"Windows: a pi.cmd with no npm package beside it starts nothing and leaves no capture directory",
++	"Windows: lane pi-worker starts pi from a short or differently cased worktree path",
++];
++
++if (process.platform !== "win32") {
++	for (const title of WINDOWS_TITLES) console.log(`SKIP ${title} — Windows leg only`);
++} else {
++	const prefix = path.join(os.tmpdir(), "nana pi prefix &()");
++	fs.mkdirSync(prefix, { recursive: true });
++	const pkgDir = path.join(temp, "fake-pi-pkg");
++	fs.mkdirSync(path.join(pkgDir, "dist", "bundle"), { recursive: true });
++	const record = path.join(temp, "record.jsonl");
++	fs.writeFileSync(path.join(pkgDir, "package.json"), JSON.stringify({ name: PI_PACKAGE, version: "0.0.0-fake", bin: { [PI_BIN_NAME]: "dist/bundle/cli.js" } }));
++	fs.writeFileSync(path.join(pkgDir, "dist", "bundle", "cli.js"), `#!/usr/bin/env node
++const fs = require("node:fs");
++const argv = process.argv.slice(2);
++fs.appendFileSync(${JSON.stringify(record)}, JSON.stringify({ execPath: process.execPath, entry: process.argv[1], argv, ppid: process.ppid, cwd: process.cwd() }) + "\\n");
++const spinIdx = argv.indexOf("--spin-secs");
++if (spinIdx >= 0) { const until = Date.now() + Number(argv[spinIdx + 1]) * 1000; while (Date.now() < until) {} }
++console.log("VERDICT: LAND");
++`);
++	// Invoke npm's JS CLI directly (process.execPath + npm_execpath) so a prefix or pack
++	// destination holding a space stays one argv entry on Windows (pi-registration.test.mjs:319-325).
++	const npmCli = process.env.npm_execpath;
++	const tgz = npmCli
++		? spawnSync(process.execPath, [npmCli, "pack", "--pack-destination", temp], { cwd: pkgDir, encoding: "utf8" })
++		: { status: 1, stderr: "npm_execpath is not set" };
++	const tgzPath = tgz.status === 0 ? path.join(temp, tgz.stdout.trim().split(/\r?\n/).pop()) : null;
++	const installed = tgzPath && npmCli
++		? spawnSync(process.execPath, [npmCli, "install", "--global", "--prefix", prefix, "--offline", "--ignore-scripts", tgzPath], { encoding: "utf8" })
++		: { status: 1, stderr: tgz.stderr || "npm pack failed or npm_execpath is not set" };
++	const shim = path.join(prefix, "pi.cmd");
++	const env = { ...process.env, PATH: `${prefix}${path.delimiter}${process.env.PATH ?? ""}`, HOME: temp, USERPROFILE: temp, TEMP: temp, TMP: temp, PI_CODING_AGENT_DIR: path.join(temp, "empty-agent-dir") };
++	const found = installed.status === 0 ? findPi({ env, cwd: prefix }) : null;
++	const ready = installed.status === 0 && found === shim;
++	if (!ready) {
++		console.log(`FAIL Windows fixture: npm install or findPi precondition did not hold (${installed.stderr || found})`);
++		fails++;
++		for (const title of WINDOWS_TITLES) console.log(`SKIP ${title} — fixture precondition failed`);
++	} else {
++		const readRecord = () => { try { return fs.readFileSync(record, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)); } catch { return []; } };
++		const entryPath = path.join(pkgDir, "dist", "bundle", "cli.js");
++		// Confirm the installed package's entry really is this fixture's (npm copies the file).
++		const installedEntry = path.join(prefix, "node_modules", "@earendil-works", "pi-coding-agent", "dist", "bundle", "cli.js");
++
++		// -- lane pi-worker --
++		fs.rmSync(record, { force: true });
++		const laneRepo = path.join(temp, "lane-repo"), laneWt = path.join(temp, "lane-wt");
++		fs.mkdirSync(laneRepo, { recursive: true });
++		const git = (cwd, ...args) => spawnSync("git", ["-c", "user.name=t", "-c", "user.email=t@example.invalid", ...args], { cwd, encoding: "utf8" });
++		git(laneRepo, "init", "-q");
++		fs.writeFileSync(path.join(laneRepo, "seed"), "seed\n");
++		git(laneRepo, "add", "seed"); git(laneRepo, "commit", "-qm", "seed");
++		git(laneRepo, "worktree", "add", "-qb", "feat/winlane", laneWt);
++		const brief = path.join(temp, "brief.md");
++		fs.writeFileSync(brief, "brief content\n");
++		const laneOut = path.join(temp, "lane-out.md");
++		const laneRun = spawnSync(process.execPath, [workerBin, "--poll", "0.1", "--stall-secs", "15", "--out", laneOut, "--lane", "winlane", "--brief", brief], { cwd: laneWt, encoding: "utf8", timeout: 60000, env });
++		const laneCalls = readRecord();
++		const expectedArgv = ["--provider", LANE_DEFAULTS.provider, "--model", LANE_DEFAULTS.model, "--thinking", LANE_DEFAULTS.thinking, "-t", LANE_DEFAULTS.tools];
++		const builderLine = laneRun.stderr.split(/\r?\n/).find((l) => l.startsWith("pi-worker: builder:"));
++		// req: R-1125 R-1124
++		check("Windows: lane pi-worker prints the builder line and starts the npm-installed pi entry with node and the lane argv",
++			laneRun.status === 0 && Boolean(builderLine) && laneCalls.length === 1 &&
++			laneCalls[0].execPath.toLowerCase() === process.execPath.toLowerCase() &&
++			laneCalls[0].entry.toLowerCase() === installedEntry.toLowerCase() &&
++			laneCalls[0].ppid === laneRun.pid &&
++			expectedArgv.every((v, i) => laneCalls[0].argv[i] === v) &&
++			laneCalls[0].argv.includes("--name"),
++			JSON.stringify({ laneRun, laneCalls }));
++
++		// -- non-lane pi-worker, raw argv unchanged --
++		fs.rmSync(record, { force: true });
++		const rawArgs = ["--append-system-prompt", "line one\nline two\r\nline three", "-p", 'a%PATH%b !x! "q" ^&|<>', "trailing\\"];
++		const nonLaneOut = path.join(temp, "non-lane-out.md");
++		const nonLaneRun = spawnSync(process.execPath, [workerBin, "--poll", "0.1", "--stall-secs", "15", "--out", nonLaneOut, "--", ...rawArgs], { cwd: temp, encoding: "utf8", timeout: 60000, env });
++		const nonLaneCalls = readRecord();
++		// req: R-1125
++		check("Windows: non-lane pi-worker hands pi line breaks, %, !, quotes and a trailing backslash unchanged",
++			nonLaneRun.status === 0 && nonLaneCalls.length === 1 && rawArgs.every((v, i) => nonLaneCalls[0].argv[i] === v),
++			JSON.stringify({ nonLaneRun, nonLaneCalls }));
++
++		// -- pi-review --
++		fs.rmSync(record, { force: true });
++		const reviewTree = path.join(temp, "review-tree");
++		fs.mkdirSync(reviewTree, { recursive: true });
++		git(reviewTree, "init", "-q");
++		fs.writeFileSync(path.join(reviewTree, "f"), "f\n");
++		git(reviewTree, "add", "f"); git(reviewTree, "commit", "-qm", "f");
++		const reviewBriefPath = path.join(temp, "review-brief.md");
++		fs.writeFileSync(reviewBriefPath, "line one\nline two\n");
++		const reviewOut = path.join(temp, "review-out.md");
++		const reviewRun = spawnSync(process.execPath, [reviewBin, "--item", "winlaunch", "--tree", reviewTree, "--poll", "0.1", "--stall-secs", "15", "--out", reviewOut, "--", "--provider", "p", "--model", "m", "-p", reviewBriefPath], { cwd: temp, encoding: "utf8", timeout: 60000, env });
++		const reviewCalls = readRecord();
++		const reviewStandard = fs.readFileSync(path.join(root, "prompts", "review-standard.md"), "utf8");
++		// req: R-1125
++		check("Windows: pi-review hands the review standard to pi as text",
++			reviewRun.status === 0 && reviewCalls.length >= 1 && reviewCalls[0].argv.includes(reviewStandard) && /INFO Windows pi-review revision:/.test(reviewRun.stderr),
++			JSON.stringify({ reviewRun, reviewCalls: reviewCalls.map((c) => ({ ...c, argv: "elided" })) }));
++
++		// -- a busy pi is not stalled --
++		fs.rmSync(record, { force: true });
++		const busyOut = path.join(temp, "busy-out.md");
++		const busyRun = spawnSync(process.execPath, [workerBin, "--poll", "1", "--stall-secs", "3", "--out", busyOut, "--", "-p", "busy", "--spin-secs", "12"], { cwd: temp, encoding: "utf8", timeout: 60000, env });
++		// req: R-1125
++		check("Windows: a busy pi is not stopped as stalled", busyRun.status === 0 && !/STALL/.test(busyRun.stderr), busyRun.stderr);
++
++		// -- a pi.cmd with no package beside it --
++		fs.rmSync(record, { force: true });
++		const voltaDir = path.join(temp, "volta-shim");
++		fs.mkdirSync(voltaDir, { recursive: true });
++		fs.writeFileSync(path.join(voltaDir, "pi.cmd"), "@echo off\r\nvolta run %~n0 %*\r\n");
++		const voltaEnv = { ...env, PATH: `${voltaDir}${path.delimiter}${env.PATH}` };
++		const noPkgOut = path.join(temp, "no-pkg-out.md");
++		// The child's own TEMP/TMP point at `temp` (set above), so its mkdtemp capture dir would
++		// land there too, not under this test process's own os.tmpdir().
++		const beforeDirs = fs.readdirSync(temp);
++		const noPkgRun = spawnSync(process.execPath, [workerBin, "--poll", "0.1", "--stall-secs", "15", "--out", noPkgOut, "--", "-p", "x"], { cwd: temp, encoding: "utf8", timeout: 60000, env: voltaEnv });
++		const afterDirs = fs.readdirSync(temp);
++		const newCaptureDirs = afterDirs.filter((d) => !beforeDirs.includes(d) && /^pi-review-/.test(d));
++		// req: R-1125
++		check("Windows: a pi.cmd with no npm package beside it starts nothing and leaves no capture directory",
++			noPkgRun.status === 1 && /pi launch refused/.test(noPkgRun.stderr) && readRecord().length === 0 && newCaptureDirs.length === 0,
++			JSON.stringify({ noPkgRun, newCaptureDirs }));
++
++		// -- a short or differently cased worktree path --
++		fs.rmSync(record, { force: true });
++		const longRepo = path.join(temp, "A-Long-Named-Folder-Repo");
++		const longWt = path.join(temp, "A-Long-Named-Folder-Wt");
++		fs.mkdirSync(longRepo, { recursive: true });
++		git(longRepo, "init", "-q");
++		fs.writeFileSync(path.join(longRepo, "seed"), "seed\n");
++		git(longRepo, "add", "seed"); git(longRepo, "commit", "-qm", "seed");
++		git(longRepo, "worktree", "add", "-qb", "feat/altpath", longWt);
++		const swapCase = (s) => [...s].map((c) => (c === c.toUpperCase() ? c.toLowerCase() : c.toUpperCase())).join("");
++		const flippedDrive = longWt.replace(/^([A-Za-z]):/, (m, d) => `${d === d.toLowerCase() ? d.toUpperCase() : d.toLowerCase()}:`);
++		const flippedCase = flippedDrive.replace(/[^\\]+$/, swapCase); // drive letter AND the final folder's case flipped
++		const caseOut = path.join(temp, "case-out.md");
++		const caseRun = spawnSync(process.execPath, [workerBin, "--poll", "0.1", "--stall-secs", "15", "--out", caseOut, "--lane", "altpath", "--brief", brief], { cwd: flippedCase, encoding: "utf8", timeout: 60000, env });
++		const shortPathProbe = spawnSync("powershell", ["-NoProfile", "-Command", `(New-Object -ComObject Scripting.FileSystemObject).GetFolder('${longWt}').ShortPath`], { encoding: "utf8" });
++		const shortPath = shortPathProbe.status === 0 ? shortPathProbe.stdout.trim() : null;
++		let shortRunOk = true, shortNote = "";
++		if (!shortPath || shortPath.toLowerCase() === longWt.toLowerCase()) {
++			shortNote = "SKIP short-path launch: this volume keeps no 8.3 short name";
++			console.log(shortNote);
++		} else {
++			const shortRun = spawnSync(process.execPath, [workerBin, "--poll", "0.1", "--stall-secs", "15", "--out", path.join(temp, "short-out.md"), "--lane", "altpath", "--brief", brief], { cwd: shortPath, encoding: "utf8", timeout: 60000, env });
++			shortRunOk = shortRun.status === 0;
++			shortNote = JSON.stringify(shortRun);
++		}
++		// req: R-1125
++		check("Windows: lane pi-worker starts pi from a short or differently cased worktree path",
++			caseRun.status === 0 && shortRunOk, `${JSON.stringify(caseRun)} ${shortNote}`);
++	}
++}
++
++console.log(fails ? `${fails} FAILED` : "all passed");
++process.exit(fails ? 1 : 0);

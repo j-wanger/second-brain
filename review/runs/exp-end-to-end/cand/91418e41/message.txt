@@ -1,0 +1,25 @@
+91418e417db537296e078cd660a2ecdd566a9e75
+Sun Oct 18 20:37:25 2026 -0400
+win-review-paths: fix seat audit MUSTs on build 1 (brief 2)
+
+MUST 1: outInTree/workingState/copySnapshot now fall back to on-disk identity
+(dev+ino) when a case-only git rename leaves the index/HEAD spelling diverged
+from the disk spelling, so a tracked --out under that divergence is still
+refused and an untracked one still stays out of the snapshot/checkout.
+MUST 2: GP7 now spells the MAIN checkout (detached at the tip), not the linked
+feature worktree whose common-dir is already canonical regardless of spelling.
+MUST 3: review-standard.test.mjs's pack copy now includes lib/real-path.mjs.
+MUST 4: GP1 now also builds the 8.3 short name and a \\?\ prefix on win32, and
+the test's own temp root is no longer resolved to its long form.
+SHOULDs taken: repoKeyOf rejects an echoed --path-format flag; every spelling
+check SKIPs rather than vacuously passes when no second spelling exists; GP6(iii)
+exercises every feature-worktree spelling, not only the first; realOut no longer
+throws uncaught on an --out under a regular-file ancestor (ENOTDIR); realPath
+with mustExist throws on ELOOP/EACCES instead of returning the unresolved path;
+land.test.mjs compares the registered worktree path through realPath on both
+sides; README documents the one-time Windows key restart and the firmlink --out
+limit.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_017csAddct6odxmmjefavpCV
+

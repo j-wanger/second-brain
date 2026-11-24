@@ -1,0 +1,35 @@
+1dafdb3323252753da9fb041db122e99db605c69
+Sat Oct 17 18:28:07 2026 -0400
+win-claude-hooks: fix 3 Windows CI failures from run 1 — flip R-1330 to implemented, render's JSON-literal check, verifier-pipe's link assumption
+
+Windows CI run 39073656911 (draft PR #17) showed KH1 passing (R-1330's
+only gap), so flip it to implemented.
+
+render.test.mjs: "the hostile filename renders as ONE escaped JSON
+literal" failed on Windows because the newline/ESC spelling fixups
+(JSON.stringify shorthand -> the renderer's \uXXXX form) ran unconditionally
+over legalName's path too. legalName never carries those two control
+chars, so on win32 the fixup regex found a false match instead: the
+fixture's own temp dir is literally nk-render-<id>, and the path
+separator right before it is a backslash immediately followed by "n" —
+exactly the shorthand the regex exists to fix. Gate both fixups on
+nameOk (evilName only, which genuinely has them); the always-present
+em-dash fixup still runs for both names. Verified against the real
+renderer for both a POSIX evilName path and a backslash-separated
+legalName path built by hand.
+
+verifier-pipe.test.mjs: "installed symlink asks on a verifier-pipe hit"
+failed on Windows because desiredHooks' win32 branch builds args[0] with
+a literal forward slash while `hook` here is built with path.join's
+native (all-backslash) separator — an exact string compare never
+matches even though both name the same file. Compare realpathSync of
+each side instead. Retitled to "installed hook..." since win32 writes
+no symlink to name; updated R-984/R-985's evidence citations to match.
+
+Each file's macOS pass count is unchanged (69, 29); verified render's
+fix and verifier-pipe's fix under a hand-built win32 path and a local
+win32 simulation (NANA_SETUP_PLATFORM=win32) respectively.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_017csAddct6odxmmjefavpCV
+

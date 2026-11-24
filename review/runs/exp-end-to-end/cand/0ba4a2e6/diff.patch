@@ -1,0 +1,72 @@
+diff --git a/packages/nana-setup/tests/desk-service.test.mjs b/packages/nana-setup/tests/desk-service.test.mjs
+index 1942ad85..053c4c3a 100644
+--- a/packages/nana-setup/tests/desk-service.test.mjs
++++ b/packages/nana-setup/tests/desk-service.test.mjs
+@@ -49,12 +49,19 @@ if (process.platform !== "darwin") {
+ 	process.exit(fails);
+ }
+ 
++const { PI_SUBAGENTS_FLOOR } = await import(new URL("../lib/doctor.mjs", import.meta.url).href);
++
+ const tmps = [];
+ function freshHome() {
+ 	const td = fs.mkdtempSync(path.join(os.tmpdir(), "nana-setup-desk-"));
+ 	tmps.push(td);
+ 	fs.mkdirSync(path.join(td, ".pi", "agent", "nana-knowledge"), { recursive: true });
+ 	fs.writeFileSync(path.join(td, ".pi", "agent", "nana-knowledge", "sources.json"), JSON.stringify({ roots: [] }));
++	// doctor's pi-subagents version check (R-364) reads a vendor package nana-setup never
++	// installs — seed it at the floor so this fixture reads as an already-set-up machine.
++	const subagentsDir = path.join(td, ".pi", "agent", "npm", "node_modules", "pi-subagents");
++	fs.mkdirSync(subagentsDir, { recursive: true });
++	fs.writeFileSync(path.join(subagentsDir, "package.json"), JSON.stringify({ name: "pi-subagents", version: PI_SUBAGENTS_FLOOR }));
+ 	return td;
+ }
+ const run = (args) => spawnSync(process.execPath, [cli, ...args], { encoding: "utf8" });
+diff --git a/packages/nana-setup/tests/skills-and-standards.test.mjs b/packages/nana-setup/tests/skills-and-standards.test.mjs
+index c50aff5d..d85b4888 100644
+--- a/packages/nana-setup/tests/skills-and-standards.test.mjs
++++ b/packages/nana-setup/tests/skills-and-standards.test.mjs
+@@ -19,6 +19,7 @@ const cli = path.join(pkg, "bin", "nana-setup.mjs");
+ const repo = path.resolve(pkg, "..", "..");
+ const SKILL_SRC = path.join(repo, "packages", "nana-pack", "skills", "requirements");
+ const RULE_SRC = path.join(pkg, "claude", "rules", "nana-standards.md");
++const { PI_SUBAGENTS_FLOOR } = await import(new URL("../lib/doctor.mjs", import.meta.url).href);
+ 
+ let passes = 0;
+ let fails = 0;
+@@ -35,6 +36,11 @@ function freshHome() {
+ 	tmps.push(td);
+ 	fs.mkdirSync(path.join(td, ".pi", "agent", "nana-knowledge"), { recursive: true });
+ 	fs.writeFileSync(path.join(td, ".pi", "agent", "nana-knowledge", "sources.json"), JSON.stringify({ roots: [] }));
++	// doctor's pi-subagents version check (R-364) reads a vendor package nana-setup never
++	// installs — seed it at the floor so this fixture reads as an already-set-up machine.
++	const subagentsDir = path.join(td, ".pi", "agent", "npm", "node_modules", "pi-subagents");
++	fs.mkdirSync(subagentsDir, { recursive: true });
++	fs.writeFileSync(path.join(subagentsDir, "package.json"), JSON.stringify({ name: "pi-subagents", version: PI_SUBAGENTS_FLOOR }));
+ 	return td;
+ }
+ const run = (args, env) => spawnSync(process.execPath, [cli, ...args], { encoding: "utf8", env: { ...process.env, ...env } });
+diff --git a/packages/nana-setup/tests/win32-degrade.test.mjs b/packages/nana-setup/tests/win32-degrade.test.mjs
+index 215ab5d6..15a4ec6c 100644
+--- a/packages/nana-setup/tests/win32-degrade.test.mjs
++++ b/packages/nana-setup/tests/win32-degrade.test.mjs
+@@ -17,6 +17,7 @@ import * as path from "node:path";
+ 
+ const pkg = path.resolve(new URL("..", import.meta.url).pathname);
+ const cli = path.join(pkg, "bin", "nana-setup.mjs");
++const { PI_SUBAGENTS_FLOOR } = await import(new URL("../lib/doctor.mjs", import.meta.url).href);
+ 
+ let fails = 0;
+ const check = (n, ok, extra) => {
+@@ -30,6 +31,11 @@ function freshHome() {
+ 	tmps.push(td);
+ 	fs.mkdirSync(path.join(td, ".pi", "agent", "nana-knowledge"), { recursive: true });
+ 	fs.writeFileSync(path.join(td, ".pi", "agent", "nana-knowledge", "sources.json"), JSON.stringify({ roots: [] }));
++	// doctor's pi-subagents version check (R-364) reads a vendor package nana-setup never
++	// installs — seed it at the floor so this fixture reads as an already-set-up machine.
++	const subagentsDir = path.join(td, ".pi", "agent", "npm", "node_modules", "pi-subagents");
++	fs.mkdirSync(subagentsDir, { recursive: true });
++	fs.writeFileSync(path.join(subagentsDir, "package.json"), JSON.stringify({ name: "pi-subagents", version: PI_SUBAGENTS_FLOOR }));
+ 	return td;
+ }
+ const run = (args, env = {}) => spawnSync(process.execPath, [cli, ...args], { encoding: "utf8", env: { ...process.env, ...env } });

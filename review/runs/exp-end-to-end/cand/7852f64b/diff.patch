@@ -1,0 +1,226 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index 7c837926..6b67291b 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -13,8 +13,8 @@ what it answers — append dated addenda when facts drift, pi releases fast).
+ 
+ ## Objective contract (both runtimes, one producer: `packages/nana-pack/lib/objective.ts`)
+ 
+-- Session start injects the nearest `OBJECTIVE.md` walking UP from the session cwd — always, no
+-  opt-in; with none found, the user-scope umbrella (`objective.path`) governs. Its default is
++- Session start injects the nearest `OBJECTIVE.md` walking UP from the session cwd unless
++  user-scope `objective.enabled: false` turns the objective off; project config cannot. With none found, the user-scope umbrella (`objective.path`) governs. Its default is
+   `nana-objective.md` in pi's ACTIVE agent dir (`piAgentDir()`: `PI_CODING_AGENT_DIR` when set —
+   a relative value resolves against the process cwd — else `~/.pi/agent`), and a relative
+   `objective.path` resolves against that same dir, never the session cwd. Project config can
+@@ -107,6 +107,8 @@ what it answers — append dated addenda when facts drift, pi releases fast).
+ - **Review cap = 3 rounds per item** — `pi-review` refuses r4+ without `--over-cap "<what
+   changed>"`. Instrument or implement instead of taking another round.
+ - Residuals from a review are recorded one line each (package README / Known limits), not
++  carried in someone's head.
++
+ ## Working under nana-pi
+ 
+ This project runs under the nana-pi pack: seven pi extensions (gate, post-edit,
+diff --git a/README.md b/README.md
+index 716f3d4a..0e917a57 100644
+--- a/README.md
++++ b/README.md
+@@ -7,9 +7,9 @@ Sibling repo to `~/nana-agent-loop`.
+ - `research/` — grounded landscape knowledge. Start with `research/pi-landscape-2026-09-01.md`
+   (adoption verdict + full capability map, adversarially verified). `research/raw/` holds the
+   deep-research artifacts it was distilled from.
+-- `packages/` — our pi packages, chiefly the nana extension pack covering the four hook
+-  classes (pre-tool permission gating, post-edit format/lint/test triggers, session lifecycle,
+-  notifications/observability) plus scaffold + dev-workflow skills. Installable via
++- `packages/` — our pi packages, chiefly the nana extension pack: seven extensions (gate,
++  post-edit, lifecycle, notify, handoff, objective, writing), plus scaffold + dev-workflow
++  skills. Installable via
+   `pi install git:` or a local path — which ships the extensions of `nana-pack` and
+   `nana-knowledge` (the two the root `package.json` manifests) plus the pack's skills.
+   `nana-stage`'s extension is NOT in that manifest: the desk loads it per app.
+@@ -25,8 +25,9 @@ Sibling repo to `~/nana-agent-loop`.
+   carries a `template-drift` job that goes red when the project is behind the latest tag.
+ - `packages/nana-knowledge/` — knowledge pull: a local BM25 (FTS5) index over the
+   markdown knowledge stores on this machine, queried from a Claude Code
+-  `UserPromptSubmit` hook and injected as a few pointers at the moment of a live
+-  decision. Zero dependencies; read-only on every source. See
++  `UserPromptSubmit` hook and from pi's `before_agent_start` through one shared hook CLI,
++  then injected as a few pointers at the moment of a live decision. Zero dependencies;
++  read-only on every source. See
+   `packages/nana-knowledge/README.md`.
+ - `packages/nana-setup/` — the one-command bootstrap for everything that is NOT a pi extension:
+   the Claude Code half (hooks, rules, skills, `settings.json` wiring, the two-tier auto-memory), the
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 51d1def4..91cd0c92 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -422,7 +422,7 @@ continue in an unreserved R-2xx block (see Extraction notes).*
+ | R-738 | A rendered project shall ship the requirements-first files, a code map that checks clean with no dependencies installed and reports the module it covers, and a smoke test carrying the trace marker. | implemented | `packages/nana-pack/tests/templates-render.test.mjs::${language}: the requirements-first files all land`, `packages/nana-pack/tests/templates-render.test.mjs::${language}: the code map checks clean with no deps installed`, `packages/nana-pack/tests/templates-render.test.mjs::${language}: the smoke test carries the trace marker`, `packages/nana-pack/tests/templates-render.test.mjs::${language}: the check covers src, scripts and tests` |
+ | R-858 | WHEN a project is rendered from either template with default answers, its own lint and format gates shall pass with no edits. | untested | added 2026-10-05 (audit fix A); downgraded from implemented 2026-10-05 (sol r1 BLOCK MUST 1): manually proven on a fresh `--vcs-ref HEAD` render, both languages, scaffold AND adopt mode — `uv sync` + `uv run ruff check .` + `uv run ruff format --check .` + `uv run pytest` + `uv run pre-commit run --all-files` all exit 0 (python); `pnpm install` + `pnpm check` (lint+typecheck+test, 52/52) exit 0 (typescript) — but no `req:` marker claims this, because `packages/nana-pack/tests/templates-render.test.mjs`'s three lint checks (unmarked) SKIP silently, exit 0, when `uvx`/ruff/biome cannot be resolved (proven: a PATH with only Node makes both languages SKIP and the suite still exit 0), and even when they run they invoke `uvx ruff` / `pnpm dlx @biomejs/biome` directly rather than the rendered project's own installed commands (`uv run ruff` / `pnpm lint`) — real regression-catchers on a machine that has the tools, not proof of this row |
+ | R-756 | nana-pi's Part G shall carry the shared file's requirement cells verbatim. | implemented | `packages/nana-pack/tests/templates-render.test.mjs::nana-pi Part G mirrors templates/_shared/requirements-general.md` |
+-| R-859 | AGENTS.md's "Working under nana-pi" section shall carry templates/_shared/working-under-nana-pi.md verbatim. | implemented | `packages/nana-pack/tests/templates-render.test.mjs::AGENTS.md's Working under nana-pi section is byte-identical to the shared file`, `packages/nana-pack/tests/templates-render.test.mjs::…and a one-byte drift is caught, not silently passed (mutation)`; added 2026-10-05 (audit fix B) — CLAUDE.md is a symlink to AGENTS.md, so this covers both; every template's AGENTS.md.jinja also includes the same shared file at render time, a separate path pinned for nana-setup project by its own pre-existing project.test.mjs check named AGENTS.md carries the canonical section verbatim |
++| R-859 | AGENTS.md shall place the verbatim shared Working under nana-pi section after a blank line and a complete preceding paragraph ending in a sentence terminator. | implemented | `packages/nana-pack/tests/templates-render.test.mjs::AGENTS.md's Working under nana-pi section is byte-identical to the shared file`, `packages/nana-pack/tests/templates-render.test.mjs::AGENTS.md keeps the complete preamble before the shared section`; added 2026-10-05 (audit fix B) — CLAUDE.md is a symlink to AGENTS.md, so this covers both; every template's AGENTS.md.jinja also includes the same shared file at render time, a separate path pinned for nana-setup project by its own pre-existing project.test.mjs check named AGENTS.md carries the canonical section verbatim |
+ | R-757 | WHERE this repo's measured count of rows off form is lower than EARS_ALLOWANCE, the repository suite shall fail naming the stale headroom. | implemented | `packages/nana-pack/tests/requirements-trace.test.mjs::seal: EARS_ALLOWANCE equals the measured off-form count (no stale headroom)`; deviation from design-ruling.md §1, kept at landing (Open questions 7) |
+ | R-739 | The requirements skill shall ship in the pack and be installed by nana-setup as ~/.claude/skills/requirements, a symlink to the same directory pi reads. | untested | — |
+ | R-740 | scaffold-* and adopt-* shall render from the latest v* tag. | untested | v0.6.0 and v0.6.1 are pushed (v0.6.1 on 2026-10-04 at the EARS lane close); nothing in this suite exercises tag-gated rendering (R-848), so the clause is unpinned (lane-close-ruling.md §6). |
+@@ -1153,6 +1153,11 @@ declared `exempt` with their reasons. Generated and checked by `npm run map` /
+ | G-012 | The README shall state what the project is and is for, how to install it, how to run it and how to test it. | implemented | `packages/nana-pack/tests/readme-check.test.mjs::every README this repo ships holds its claims` |
+ | G-021 | Every command, script name, path, flag and file the README names shall exist and run as written. | untested | split from G-012 2026-10-04 (EARS form batch 0): no test pins this clause |
+ | G-022 | A README claim the project no longer honours shall fail the suite. | untested | split from G-012 2026-10-04 (EARS form batch 0): no test pins this clause |
++| R-655 | The README checker configuration shall declare each install-produced path it checks as external with its reason. | implemented | `packages/nana-pack/tests/readme-check.test.mjs::install-produced README paths are declared external with reasons` |
++| R-656 | The README checker CLI shall reject unknown or multiple mode arguments with usage and exit status 2. | implemented | `packages/nana-pack/tests/readme-check.test.mjs::CLI rejects unknown and multiple modes with usage` |
++| R-657 | The requirements skill shall give runnable map commands for pnpm, npm and Python without passing a literal separator to pnpm. | implemented | `packages/nana-pack/tests/readme-check.test.mjs::requirements skill documents runner-specific map commands` |
++| R-658 | The front-door descriptions shall identify both knowledge-pull runtimes and all seven extension functions. | implemented | `packages/nana-pack/tests/readme-check.test.mjs::front-door descriptions name both runtimes and all seven extensions` |
++| R-659 | The repo-specific objective contract shall state that user-scope objective.enabled false disables injection while project config cannot. | implemented | `packages/nana-pack/tests/readme-check.test.mjs::repo objective contract accurately documents the opt-out` |
+ 
+ ## 54. The requirement set
+ 
+diff --git a/package.json b/package.json
+index 7260862c..34c22de3 100644
+--- a/package.json
++++ b/package.json
+@@ -1,7 +1,7 @@
+ {
+ 	"name": "nana-pi",
+ 	"version": "0.5.0",
+-	"description": "nana-pi bundle: the nana-pack pi extensions (gate, post-edit, lifecycle, notify) + the nana-knowledge prompt-time knowledge pull + scaffold/adopt/dev skills, installable straight from this repo via `pi install git:`",
++	"description": "nana-pi bundle: seven nana-pack pi extensions (gate, post-edit, lifecycle, notify, handoff, objective, writing) + the nana-knowledge prompt-time knowledge pull + scaffold/adopt/dev skills, installable straight from this repo via `pi install git:`",
+ 	"keywords": ["pi-package"],
+ 	"license": "MIT",
+ 	"repository": "github:j-wanger/nana-pi",
+@@ -10,7 +10,7 @@
+ 		"map": "node scripts/code-map.mjs --write",
+ 		"map:check": "node scripts/code-map.mjs --check",
+ 		"map:impact": "node scripts/code-map.mjs --impact",
+-		"readme:check": "node scripts/readme-check.mjs --check"
++		"readme:check": "node scripts/readme-check.mjs"
+ 	},
+ 	"pi": {
+ 		"extensions": ["packages/nana-pack/extensions", "packages/nana-knowledge/extensions"],
+diff --git a/packages/nana-pack/package.json b/packages/nana-pack/package.json
+index 138f2ec6..263c5987 100644
+--- a/packages/nana-pack/package.json
++++ b/packages/nana-pack/package.json
+@@ -1,7 +1,7 @@
+ {
+ 	"name": "nana-pi-pack",
+ 	"version": "0.4.0",
+-	"description": "Nana's pi extension pack: permission gate, post-edit format/lint triggers, session lifecycle journal, desktop notifications, scaffold/adopt + dev skills",
++	"description": "Nana's seven pi extensions: gate, post-edit, lifecycle, notify, handoff, objective, writing; plus scaffold/adopt and dev skills",
+ 	"keywords": ["pi-package"],
+ 	"license": "MIT",
+ 	"bin": {
+diff --git a/packages/nana-pack/skills/requirements/SKILL.md b/packages/nana-pack/skills/requirements/SKILL.md
+index 710a1837..8f866713 100644
+--- a/packages/nana-pack/skills/requirements/SKILL.md
++++ b/packages/nana-pack/skills/requirements/SKILL.md
+@@ -98,9 +98,11 @@ layer-skipping import fails the check · one purpose per module.
+ The map is generated from the import graph plus those headers, and the check is in the suite:
+ 
+ ```
+-map            # regenerate docs/code-map.md
+-map:check      # fails on a missing/malformed header, a stale entry, a layer violation
+-map:impact -- <changed-files>    # transitive callers and callees: the blast radius
++pnpm map            # regenerate docs/code-map.md
++pnpm map:check      # fails on a missing/malformed header, a stale entry, a layer violation
++pnpm map:impact <files>    # no `--`: pnpm forwards it literally; transitive callers and callees
++npm run map:impact -- <files>    # npm requires `--` to forward arguments
++uv run python scripts/code_map.py --impact <files>
+ ```
+ 
+ Spelled with the project's runner: `pnpm map:check` / `npm run map:check` over
+diff --git a/packages/nana-pack/tests/readme-check.test.mjs b/packages/nana-pack/tests/readme-check.test.mjs
+index 6a754378..873d447a 100644
+--- a/packages/nana-pack/tests/readme-check.test.mjs
++++ b/packages/nana-pack/tests/readme-check.test.mjs
+@@ -48,6 +48,34 @@ const cli = spawnSync(process.execPath, [path.join(REPO_ROOT, "scripts", "readme
+ });
+ check("scripts/readme-check.mjs --check exits 0", cli.status === 0, `${cli.stdout ?? ""}${cli.stderr ?? ""}`);
+ 
++const config = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "readme-check.config.json"), "utf-8"));
++const external = new Map(config.externalPaths.map((entry) => [entry.path, entry.reason]));
++// req: R-655
++check("install-produced README paths are declared external with reasons", ["node_modules", "apps/bench/.ext", "apps/bench/.ext/pi-web-access"].every((item) => external.get(item)?.trim().length > 0));
++
++const invalidModes = [["--check", "--list"], ["--bogus"]].map((args) => {
++	const result = spawnSync(process.execPath, [path.join(REPO_ROOT, "scripts", "readme-check.mjs"), ...args], { cwd: REPO_ROOT, encoding: "utf-8" });
++	const output = `${result.stdout ?? ""}${result.stderr ?? ""}`;
++	return { args, ok: result.status === 2 && output.includes("Usage:") && output.includes("--list"), output };
++});
++// req: R-656
++check("CLI rejects unknown and multiple modes with usage", invalidModes.every((result) => result.ok), invalidModes.map((result) => `${result.args.join(" ")}: ${result.output.slice(-300)}`).join("\n"));
++
++const skill = fs.readFileSync(path.join(REPO_ROOT, "packages/nana-pack/skills/requirements/SKILL.md"), "utf-8");
++// req: R-657
++check("requirements skill documents runner-specific map commands", skill.includes("pnpm map:impact <files>") && skill.includes("npm run map:impact -- <files>") && skill.includes("uv run python scripts/code_map.py --impact <files>") && !skill.includes("map:impact -- <changed-files>"));
++
++const rootReadme = fs.readFileSync(path.join(REPO_ROOT, "README.md"), "utf-8");
++const rootPackage = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "package.json"), "utf-8"));
++const packPackage = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "packages/nana-pack/package.json"), "utf-8"));
++const seven = ["gate", "post-edit", "lifecycle", "notify", "handoff", "objective", "writing"];
++// req: R-658
++check("front-door descriptions name both runtimes and all seven extensions", rootReadme.includes("UserPromptSubmit") && rootReadme.includes("before_agent_start") && [rootReadme, rootPackage.description, packPackage.description].every((text) => seven.every((name) => text.includes(name))));
++
++const objective = fs.readFileSync(path.join(REPO_ROOT, "AGENTS.md"), "utf-8").split("## Working under nana-pi")[0];
++// req: R-659
++check("repo objective contract accurately documents the opt-out", /user-scope `objective\.enabled: false` turns the objective off/.test(objective) && /project config cannot/i.test(objective));
++
+ // A command the README names INLINE is a claim too (G-012): `npm test` in a sentence is the
+ // same promise as the same line in a fence. The mutation runs through the real CLI in a
+ // scratch root — every repo entry symlinked, README.md mutated and scripts/ COPIED so the
+diff --git a/packages/nana-pack/tests/templates-render.test.mjs b/packages/nana-pack/tests/templates-render.test.mjs
+index 73d0ccd7..6d9a1b4a 100644
+--- a/packages/nana-pack/tests/templates-render.test.mjs
++++ b/packages/nana-pack/tests/templates-render.test.mjs
+@@ -192,6 +192,10 @@ function checkAgentsMdMirrorsWorkingUnderNanaPi() {
+ 	const shared = fs.readFileSync(path.join(REPO, "templates", "_shared", "working-under-nana-pi.md"), "utf-8");
+ 	// req: R-859
+ 	check("AGENTS.md's Working under nana-pi section is byte-identical to the shared file", agents.endsWith(shared));
++	const prefix = agents.slice(0, -shared.length);
++	const paragraph = prefix.trimEnd().split(/\n\s*\n/).at(-1) ?? "";
++	// req: R-859
++	check("AGENTS.md keeps the complete preamble before the shared section", prefix.endsWith("\n\n") && /[.!?]$/.test(paragraph));
+ 
+ 	// Mutation, in a scratch copy only (the real AGENTS.md is never touched): dropping the
+ 	// final byte must flip the SAME predicate from true to false, proving the check is live
+diff --git a/readme-check.config.json b/readme-check.config.json
+index 1c67a3f4..5722a264 100644
+--- a/readme-check.config.json
++++ b/readme-check.config.json
+@@ -11,6 +11,18 @@
+   ],
+   "undocumented": [],
+   "externalPaths": [
++    {
++      "path": "node_modules",
++      "reason": "produced by the install step this README documents; gitignored, never committed; in the knowledge README, a directory name inside a wiki root that the index skips"
++    },
++    {
++      "path": "apps/bench/.ext",
++      "reason": "produced by the install step this README documents; gitignored, never committed"
++    },
++    {
++      "path": "apps/bench/.ext/pi-web-access",
++      "reason": "produced by the install step this README documents; gitignored, never committed"
++    },
+     {
+       "path": "auth.json",
+       "reason": "pi's ACTIVE agent dir (`PI_CODING_AGENT_DIR` when set, else `~/.pi/agent`) — or, for `settings.json`, that dir or `~/.claude`; never a file in this repo"
+diff --git a/templates/typescript/template/scripts/readme-check.mjs b/templates/typescript/template/scripts/readme-check.mjs
+index 3ea4189f..174f79b3 100644
+--- a/templates/typescript/template/scripts/readme-check.mjs
++++ b/templates/typescript/template/scripts/readme-check.mjs
+@@ -603,8 +603,10 @@ export const PROJECT_ROOT = resolve(
+  */
+ export function main(argv, root = PROJECT_ROOT) {
+ 	const mode = argv[0] ?? "--check";
+-	if (mode !== "--check" && mode !== "--list")
+-		throw new Error(`unknown mode '${mode}' (expected --check or --list)`);
++	if (argv.length > 1 || (mode !== "--check" && mode !== "--list")) {
++		process.stderr.write("Usage: readme-check.mjs [--check | --list]\n");
++		return 2;
++	}
+ 	const { claims: found, problems, line } = checkProject(root);
+ 	if (mode === "--list")
+ 		for (const c of found) process.stdout.write(`${c.kind}: ${c.text}\n`);

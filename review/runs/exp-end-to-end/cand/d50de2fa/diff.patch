@@ -1,0 +1,635 @@
+diff --git a/README.md b/README.md
+index c85b05f8..a41240b2 100644
+--- a/README.md
++++ b/README.md
+@@ -261,6 +261,16 @@ active test's process tree. `apps/bench/test/*.test.mjs` is in it (stubs, zero m
+ deliberately failing file to prove the runner turns red. On win32 the runner also SKIPs each
+ desk or bench file on the declared Windows skip list
+ (`packages/nana-pack/lib/windows-skips-config.mjs`), printing that file's reason without
+-starting it. `node scripts/template-acceptance.mjs`
++starting it.
++
++`npm test -- --jobs=N` keeps up to N collected files running at once (default 1), reporting
++the same labels, counts, excerpts, warnings, failed list, self-test verdict, totals and exit
++code as a serial run, apart from timings and the order file blocks print in; a file on the
++declared run-alone list (`packages/nana-pack/lib/test-runner-config.mjs`) still runs alone,
++after every other file's pool has drained. `npm run test:locked` with no filter passes
++`--jobs=` with the declared suite job count from that same module; `NANA_SUITE_JOBS`
++overrides it, and `NANA_SUITE_JOBS=1` restores today's serial run.
++
++`node scripts/template-acceptance.mjs`
+ runs the separate rendered-template acceptance gate; `--src <repo>` and `--ref <rev>` select
+ its source and commit. It is intentionally not collected by `npm test`.
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index be96ff30..f4e3904c 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -1614,14 +1614,14 @@ Status: active
+ | R-1381 | WHERE the platform is not win32, the test runner shall run each test file on the declared Windows skip list. | implemented | `packages/nana-pack/tests/test-runner.test.mjs::R-1381: off win32 each file on the declared Windows skip list runs` |
+ | R-1382 | WHERE the platform is win32, the test runner shall run each desk or bench test file that is not on the declared Windows skip list and whose other declared preconditions hold. | implemented | `packages/nana-pack/tests/test-runner.test.mjs::R-1382: win32 still runs each desk and bench file off the declared Windows skip list` |
+ | R-1383 | The declared Windows skip list shall name only test files the runner collects from apps/desk/test or apps/bench/test. | implemented | `packages/nana-pack/tests/test-runner.test.mjs::R-1383: the declared Windows skip list names only collected desk and bench test files` |
+-| R-1470 | WHEN `--jobs=N` is given, the test runner shall keep up to N test files running at once, starting the next collected file as soon as a running one ends and never running more than N. | planned | — |
+-| R-1471 | WHEN `--jobs=N` is given, the test runner shall report each file's label, check counts and failing-line excerpt, the warnings, the failed-file list, the self-test verdict, the totals and the exit code exactly as the same run without `--jobs`, apart from timings and the order of file blocks. | planned | — |
+-| R-1472 | WHERE `--jobs=N` runs files at the same time, the test runner shall print each file's shown output and its result line together as one uninterrupted block. | planned | — |
+-| R-1473 | WHERE a test file is on the declared run-alone list and `--jobs=N` is given with N greater than 1, the test runner shall run that file only while no other test file runs. | planned | — |
+-| R-1474 | The declared run-alone list shall name only test files the runner collects, each with a non-empty reason. | planned | — |
+-| R-1475 | WHEN the test runner receives SIGINT or SIGTERM while `--jobs=N` has several files running, the test runner shall kill every running file's process tree and remove every running file's temporary root and the runner's scratch directory before it exits. | planned | — |
+-| R-1476 | WHEN the locked suite command runs npm test with no filter, the locked suite command shall pass `--jobs=` followed by NANA_SUITE_JOBS when that is set and not empty, otherwise by the declared suite job count. | planned | — |
+-| R-1477 | IF a `--jobs` argument is not `--jobs=` followed by a whole number of 1 or more THEN the test runner shall exit 1 naming that argument before it starts any test file. | planned | — |
++| R-1470 | WHEN `--jobs=N` is given, the test runner shall keep up to N test files running at once, starting the next collected file as soon as a running one ends and never running more than N. | implemented | `packages/nana-pack/tests/test-runner-parallel.test.mjs::R-1470: --jobs=2 and --jobs=3 keep exactly that many files running and never more, and a freed slot starts the next file while a longer one still runs` |
++| R-1471 | WHEN `--jobs=N` is given, the test runner shall report each file's label, check counts and failing-line excerpt, the warnings, the failed-file list, the self-test verdict, the totals and the exit code exactly as the same run without `--jobs`, apart from timings and the order of file blocks. | implemented | `packages/nana-pack/tests/test-runner-parallel.test.mjs::R-1471: a parallel run that overlaps reports every label, count, excerpt, warning, failed name, self-test verdict, total and exit code exactly as a serial run` |
++| R-1472 | WHERE `--jobs=N` runs files at the same time, the test runner shall print each file's shown output and its result line together as one uninterrupted block. | implemented | `packages/nana-pack/tests/test-runner-parallel.test.mjs::R-1472: files that ran at the same time print their verbose output, or their failing excerpt, and their result line as uninterrupted blocks` |
++| R-1473 | WHERE a test file is on the declared run-alone list and `--jobs=N` is given with N greater than 1, the test runner shall run that file only while no other test file runs. | implemented | `packages/nana-pack/tests/test-runner-parallel.test.mjs::R-1473: a file on the run-alone list runs while no other file runs, and the other files still overlap` |
++| R-1474 | The declared run-alone list shall name only test files the runner collects, each with a non-empty reason. | implemented | `packages/nana-pack/tests/test-runner-parallel.test.mjs::R-1474: the run-alone list names only collected test files, each with a reason` |
++| R-1475 | WHEN the test runner receives SIGINT or SIGTERM while `--jobs=N` has several files running, the test runner shall kill every running file's process tree and remove every running file's temporary root and the runner's scratch directory before it exits. | implemented | `packages/nana-pack/tests/test-runner-parallel.test.mjs::R-1475: SIGINT and SIGTERM during a parallel run kill every running tree and remove every running temp root (external signals on POSIX; handler trigger on Windows)` |
++| R-1476 | WHEN the locked suite command runs npm test with no filter, the locked suite command shall pass `--jobs=` followed by NANA_SUITE_JOBS when that is set and not empty, otherwise by the declared suite job count. | implemented | `packages/nana-pack/tests/test-locked.test.mjs::R-1476: an unfiltered locked run passes --jobs= with NANA_SUITE_JOBS, or the declared suite job count when it is unset or empty, to npm test` |
++| R-1477 | IF a `--jobs` argument is not `--jobs=` followed by a whole number of 1 or more THEN the test runner shall exit 1 naming that argument before it starts any test file. | implemented | `packages/nana-pack/tests/test-runner-parallel.test.mjs::R-1477: --jobs=0, --jobs=abc, --jobs=2.5, --jobs= and a bare --jobs each exit 1 naming the argument before any file starts` |
+ 
+ ## FEAT-032 · Keep instructions and documentation accurate
+ Purpose: Check documentation and skill commands against the interfaces and files they claim to describe.
+diff --git a/docs/code-map.md b/docs/code-map.md
+index 8cd99fa4..ecb8210c 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -5,7 +5,7 @@ contract header at the top of each module; `npm run map:check` fails when this f
+ and the code disagree (G-009, G-010). `npm run map:impact <file...>` prints a
+ change's transitive callers and callees (G-011).
+ 
+-Covers `scripts`, `apps/desk`, `apps/bench`, `packages/nana-pack/lib`, `packages/nana-pack/bin`, `packages/nana-pack/extensions`, `packages/nana-knowledge/lib`, `packages/nana-knowledge/bin`, `packages/nana-knowledge/extensions`, `packages/nana-stage/lib`, `packages/nana-stage/extensions`, `packages/nana-setup/lib`, `packages/nana-setup/bin`, `packages/nana-setup/claude/hooks`, `packages/nana-pack/tests`, `packages/nana-knowledge/tests`, `packages/nana-stage/tests`, `packages/nana-setup/tests`, `apps/desk/test`, `apps/bench/test` — 292 modules, as declared in
++Covers `scripts`, `apps/desk`, `apps/bench`, `packages/nana-pack/lib`, `packages/nana-pack/bin`, `packages/nana-pack/extensions`, `packages/nana-knowledge/lib`, `packages/nana-knowledge/bin`, `packages/nana-knowledge/extensions`, `packages/nana-stage/lib`, `packages/nana-stage/extensions`, `packages/nana-setup/lib`, `packages/nana-setup/bin`, `packages/nana-setup/claude/hooks`, `packages/nana-pack/tests`, `packages/nana-knowledge/tests`, `packages/nana-stage/tests`, `packages/nana-setup/tests`, `apps/desk/test`, `apps/bench/test` — 294 modules, as declared in
+ `code-map.config.json`.
+ 
+ **Layer direction** (G-007): a module may import from its own layer or the one
+@@ -733,22 +733,22 @@ The desk, the bench and this repo's own scripts — the entry points. They may i
+ ### `scripts/test-locked.mjs`
+ 
+ - **purpose** — Serialize unfiltered suite runs across worktrees while allowing filtered runs concurrently.
+-- **inputs** — Filter arguments, NANA_SUITE_LOCK_DIR, and an optional fixture command override.
++- **inputs** — Filter arguments, NANA_SUITE_LOCK_DIR, NANA_SUITE_JOBS, and an optional fixture command override.
+ - **outputs** — The invoked suite's exit code.
+ - **effects** — disk (lock directory), process (spawns npm or the injected command).
+ - **errors** — Propagates suite failures through the process exit code and reports lock errors.
+ - **callers** — —
+-- **callees** — —
++- **callees** — `packages/nana-pack/lib/test-runner-config.mjs`
+ 
+ ### `scripts/test.mjs`
+ 
+ - **purpose** — The canonical test runner — run every collected `*.test.mjs` file in its own process tree with a fresh temp HOME and report one line each.
+-- **inputs** — argv (--verbose, --self-test, path substrings), env NANA_TEST_SELFTEST, NANA_TEST_TIMEOUT_MS and NANA_COVERAGE_DIR (runtime-map's coverage knob), the test files directly under each package's tests/ dir, apps/desk/test and apps/bench/test (e2e, studies and fixture dirs excluded), and on win32 the declared Windows skip list (windows-skips-config.mjs)
+-- **outputs** — one PASS / FAIL / SKIP line per file with its check counts and timing, the first 20 failing lines of a red file in non-verbose mode, a totals line with warnings and the self-test verdict, and the exit code; while NANA_COVERAGE_DIR is set, also the knob line and, per file, a coverage folder with a path/label/seconds record, plus one completion record naming the collected file count
++- **inputs** — argv (--verbose, --self-test, --jobs=N, path substrings), env NANA_TEST_SELFTEST, NANA_TEST_TIMEOUT_MS and NANA_COVERAGE_DIR (runtime-map's coverage knob), the test files directly under each package's tests/ dir, apps/desk/test and apps/bench/test (e2e, studies and fixture dirs excluded), the declared run-alone list (test-runner-config.mjs), and on win32 the declared Windows skip list (windows-skips-config.mjs)
++- **outputs** — one PASS / FAIL / SKIP line per file with its check counts and timing, the first 20 failing lines of a red file in non-verbose mode, a totals line with warnings and the self-test verdict, and the exit code; with --jobs=N greater than 1 the same report apart from timings and file-block order, each file's shown output and result line written together as one block; while NANA_COVERAGE_DIR is set, also the knob line and, per file, a coverage folder with a path/label/seconds record, plus one completion record naming the collected file count
+ - **effects** — process (spawns each file as `node --experimental-strip-types` in its own group with a child env scrubbed of every ambient NANA_* but the NANA_TEST_* knobs, and of PI_CODING_AGENT_DIR, kills that group or taskkills the tree on timeout, SIGINT or SIGTERM), disk (a mkdtemp scratch dir, a per-file temp HOME and the self-test fixtures, all removed on every exit path; while NANA_COVERAGE_DIR is set, a record and a completion file under that folder, never removed by this runner)
+ - **errors** — exit 1 when any file failed, timed out, died on a signal, matched nothing, or a self-test fixture missed its expected verdict; exit 130 on SIGINT and 143 on SIGTERM; exit 0 otherwise
+ - **callers** — —
+-- **callees** — `packages/nana-pack/lib/runtime-map-config.mjs`, `packages/nana-pack/lib/windows-skips-config.mjs`
++- **callees** — `packages/nana-pack/lib/runtime-map-config.mjs`, `packages/nana-pack/lib/test-runner-config.mjs`, `packages/nana-pack/lib/windows-skips-config.mjs`
+ 
+ ### `scripts/ts-syntax-check.mjs`
+ 
+@@ -1364,6 +1364,16 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **callers** — `packages/nana-pack/tests/runtime-map.test.mjs`, `scripts/code-map.mjs`, `scripts/runtime-measure.mjs`
+ - **callees** — `packages/nana-pack/lib/runtime-map-config.mjs`
+ 
++### `packages/nana-pack/lib/test-runner-config.mjs`
++
++- **purpose** — Declare the parallel test runner's tunables with their provenance.
++- **inputs** — none
++- **outputs** — JOBS_FLAG, SUITE_JOBS, SUITE_JOBS_ENV, RUN_ALONE
++- **effects** — none
++- **errors** — none
++- **callers** — `packages/nana-pack/tests/test-locked.test.mjs`, `packages/nana-pack/tests/test-runner-parallel.test.mjs`, `scripts/test-locked.mjs`, `scripts/test.mjs`
++- **callees** — —
++
+ ### `packages/nana-pack/lib/verdict-config.mjs`
+ 
+ - **purpose** — Defines the look-alike letters folded when detecting review verdict labels.
+@@ -2142,7 +2152,17 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **effects** — process (spawns fixture runners), disk (temporary fixtures and lock state).
+ - **errors** — Reports failed contract checks and exits non-zero.
+ - **callers** — —
+-- **callees** — `packages/nana-pack/tests/tmp-dir.mjs`
++- **callees** — `packages/nana-pack/lib/test-runner-config.mjs`, `packages/nana-pack/tests/tmp-dir.mjs`
++
++### `packages/nana-pack/tests/test-runner-parallel.test.mjs`
++
++- **purpose** — Pin the test runner's --jobs=N parallel-pool contract (R-1470..R-1475, R-1477) from OUTSIDE it.
++- **inputs** — scripts/test.mjs and every packages/nana-pack/lib/*.mjs module its own import lines name (copied verbatim into each throwaway root, so the real bytes run, read from its source), the fixture test files this file writes, and env PROBE_OUT it hands each child
++- **outputs** — one PASS / FAIL line per check and a non-zero exit when any check failed
++- **effects** — process (runs the copied runner as a child per case; two cases leave a running process tree the runner must kill on signal, reaped here if it does not), disk (one mkdtemp tree holding every fixture root, removed at exit)
++- **errors** — a FAIL line naming the broken runner behaviour; a non-zero exit code
++- **callers** — —
++- **callees** — `packages/nana-pack/lib/test-runner-config.mjs`, `packages/nana-pack/tests/tmp-dir.mjs`
+ 
+ ### `packages/nana-pack/tests/test-runner.test.mjs`
+ 
+@@ -2161,7 +2181,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **outputs** — The created temporary directory path.
+ - **effects** — disk (creates and removes temporary directories), process (registers exit cleanup)
+ - **errors** — Propagates directory creation errors and ignores cleanup errors.
+-- **callers** — `packages/nana-pack/tests/adoption-producer.test.mjs`, `packages/nana-pack/tests/adoption-reader.test.mjs`, `packages/nana-pack/tests/agent-dir-config.test.mjs`, `packages/nana-pack/tests/agent-dir-hostile.test.mjs`, `packages/nana-pack/tests/agent-dir-parity.test.mjs`, `packages/nana-pack/tests/agent-dir-var-spellings.test.mjs`, `packages/nana-pack/tests/bounded-read.test.mjs`, `packages/nana-pack/tests/code-map.test.mjs`, `packages/nana-pack/tests/config-display-text.test.mjs`, `packages/nana-pack/tests/config-gate-fallback.test.mjs`, `packages/nana-pack/tests/config-handlers-malformed.test.mjs`, `packages/nana-pack/tests/config-normalize.test.mjs`, `packages/nana-pack/tests/config-project-gate-fallback.test.mjs`, `packages/nana-pack/tests/config-trust.test.mjs`, `packages/nana-pack/tests/display-surfaces.test.mjs`, `packages/nana-pack/tests/frontier.test.mjs`, `packages/nana-pack/tests/gate-config-robustness.test.mjs`, `packages/nana-pack/tests/gate-corpus.test.mjs`, `packages/nana-pack/tests/gate-policy-paths.test.mjs`, `packages/nana-pack/tests/gate-self-protection.test.mjs`, `packages/nana-pack/tests/gate-status.test.mjs`, `packages/nana-pack/tests/gate-survives-mutation.test.mjs`, `packages/nana-pack/tests/handoff-artifact.test.mjs`, `packages/nana-pack/tests/handoff-staleness.test.mjs`, `packages/nana-pack/tests/handoff-store.test.mjs`, `packages/nana-pack/tests/handoff-symlink.test.mjs`, `packages/nana-pack/tests/handoff-trust.test.mjs`, `packages/nana-pack/tests/handoff-writer-role.test.mjs`, `packages/nana-pack/tests/immutable-review.test.mjs`, `packages/nana-pack/tests/land.test.mjs`, `packages/nana-pack/tests/lane-write-guard.test.mjs`, `packages/nana-pack/tests/lifecycle-reload.test.mjs`, `packages/nana-pack/tests/line-endings.test.mjs`, `packages/nana-pack/tests/mutation-runner.test.mjs`, `packages/nana-pack/tests/nana-roster-set.test.mjs`, `packages/nana-pack/tests/nana-roster.test.mjs`, `packages/nana-pack/tests/notify-fallback.test.mjs`, `packages/nana-pack/tests/objective-golden.test.mjs`, `packages/nana-pack/tests/objective-injection.test.mjs`, `packages/nana-pack/tests/path-spelling.test.mjs`, `packages/nana-pack/tests/pi-install.test.mjs`, `packages/nana-pack/tests/pipe-guard.test.mjs`, `packages/nana-pack/tests/post-edit-file-queue.test.mjs`, `packages/nana-pack/tests/post-edit-hardening.test.mjs`, `packages/nana-pack/tests/post-edit-status.test.mjs`, `packages/nana-pack/tests/product-report.test.mjs`, `packages/nana-pack/tests/readme-check.test.mjs`, `packages/nana-pack/tests/release-status.test.mjs`, `packages/nana-pack/tests/requirements-lift.test.mjs`, `packages/nana-pack/tests/requirements-moved.test.mjs`, `packages/nana-pack/tests/requirements-regroup.test.mjs`, `packages/nana-pack/tests/requirements-trace.test.mjs`, `packages/nana-pack/tests/requirements-tree.test.mjs`, `packages/nana-pack/tests/review-ledger.test.mjs`, `packages/nana-pack/tests/review-standard.test.mjs`, `packages/nana-pack/tests/roster-notice.test.mjs`, `packages/nana-pack/tests/runtime-map.test.mjs`, `packages/nana-pack/tests/skill-claims.test.mjs`, `packages/nana-pack/tests/template-acceptance.test.mjs`, `packages/nana-pack/tests/template-release.test.mjs`, `packages/nana-pack/tests/templates-render.test.mjs`, `packages/nana-pack/tests/templates-update.test.mjs`, `packages/nana-pack/tests/test-locked.test.mjs`, `packages/nana-pack/tests/test-runner.test.mjs`, `packages/nana-pack/tests/ts-syntax-check.test.mjs`, `packages/nana-pack/tests/win32-launch.test.mjs`, `packages/nana-pack/tests/worker-lane.test.mjs`, `packages/nana-pack/tests/writing-check.test.mjs`, `packages/nana-pack/tests/writing-injection.test.mjs`, `packages/nana-pack/tests/writing-trial-extractor.test.mjs`
++- **callers** — `packages/nana-pack/tests/adoption-producer.test.mjs`, `packages/nana-pack/tests/adoption-reader.test.mjs`, `packages/nana-pack/tests/agent-dir-config.test.mjs`, `packages/nana-pack/tests/agent-dir-hostile.test.mjs`, `packages/nana-pack/tests/agent-dir-parity.test.mjs`, `packages/nana-pack/tests/agent-dir-var-spellings.test.mjs`, `packages/nana-pack/tests/bounded-read.test.mjs`, `packages/nana-pack/tests/code-map.test.mjs`, `packages/nana-pack/tests/config-display-text.test.mjs`, `packages/nana-pack/tests/config-gate-fallback.test.mjs`, `packages/nana-pack/tests/config-handlers-malformed.test.mjs`, `packages/nana-pack/tests/config-normalize.test.mjs`, `packages/nana-pack/tests/config-project-gate-fallback.test.mjs`, `packages/nana-pack/tests/config-trust.test.mjs`, `packages/nana-pack/tests/display-surfaces.test.mjs`, `packages/nana-pack/tests/frontier.test.mjs`, `packages/nana-pack/tests/gate-config-robustness.test.mjs`, `packages/nana-pack/tests/gate-corpus.test.mjs`, `packages/nana-pack/tests/gate-policy-paths.test.mjs`, `packages/nana-pack/tests/gate-self-protection.test.mjs`, `packages/nana-pack/tests/gate-status.test.mjs`, `packages/nana-pack/tests/gate-survives-mutation.test.mjs`, `packages/nana-pack/tests/handoff-artifact.test.mjs`, `packages/nana-pack/tests/handoff-staleness.test.mjs`, `packages/nana-pack/tests/handoff-store.test.mjs`, `packages/nana-pack/tests/handoff-symlink.test.mjs`, `packages/nana-pack/tests/handoff-trust.test.mjs`, `packages/nana-pack/tests/handoff-writer-role.test.mjs`, `packages/nana-pack/tests/immutable-review.test.mjs`, `packages/nana-pack/tests/land.test.mjs`, `packages/nana-pack/tests/lane-write-guard.test.mjs`, `packages/nana-pack/tests/lifecycle-reload.test.mjs`, `packages/nana-pack/tests/line-endings.test.mjs`, `packages/nana-pack/tests/mutation-runner.test.mjs`, `packages/nana-pack/tests/nana-roster-set.test.mjs`, `packages/nana-pack/tests/nana-roster.test.mjs`, `packages/nana-pack/tests/notify-fallback.test.mjs`, `packages/nana-pack/tests/objective-golden.test.mjs`, `packages/nana-pack/tests/objective-injection.test.mjs`, `packages/nana-pack/tests/path-spelling.test.mjs`, `packages/nana-pack/tests/pi-install.test.mjs`, `packages/nana-pack/tests/pipe-guard.test.mjs`, `packages/nana-pack/tests/post-edit-file-queue.test.mjs`, `packages/nana-pack/tests/post-edit-hardening.test.mjs`, `packages/nana-pack/tests/post-edit-status.test.mjs`, `packages/nana-pack/tests/product-report.test.mjs`, `packages/nana-pack/tests/readme-check.test.mjs`, `packages/nana-pack/tests/release-status.test.mjs`, `packages/nana-pack/tests/requirements-lift.test.mjs`, `packages/nana-pack/tests/requirements-moved.test.mjs`, `packages/nana-pack/tests/requirements-regroup.test.mjs`, `packages/nana-pack/tests/requirements-trace.test.mjs`, `packages/nana-pack/tests/requirements-tree.test.mjs`, `packages/nana-pack/tests/review-ledger.test.mjs`, `packages/nana-pack/tests/review-standard.test.mjs`, `packages/nana-pack/tests/roster-notice.test.mjs`, `packages/nana-pack/tests/runtime-map.test.mjs`, `packages/nana-pack/tests/skill-claims.test.mjs`, `packages/nana-pack/tests/template-acceptance.test.mjs`, `packages/nana-pack/tests/template-release.test.mjs`, `packages/nana-pack/tests/templates-render.test.mjs`, `packages/nana-pack/tests/templates-update.test.mjs`, `packages/nana-pack/tests/test-locked.test.mjs`, `packages/nana-pack/tests/test-runner-parallel.test.mjs`, `packages/nana-pack/tests/test-runner.test.mjs`, `packages/nana-pack/tests/ts-syntax-check.test.mjs`, `packages/nana-pack/tests/win32-launch.test.mjs`, `packages/nana-pack/tests/worker-lane.test.mjs`, `packages/nana-pack/tests/writing-check.test.mjs`, `packages/nana-pack/tests/writing-injection.test.mjs`, `packages/nana-pack/tests/writing-trial-extractor.test.mjs`
+ - **callees** — —
+ 
+ ### `packages/nana-pack/tests/ts-syntax-check.test.mjs`
+diff --git a/packages/nana-pack/tests/test-locked.test.mjs b/packages/nana-pack/tests/test-locked.test.mjs
+index 798b1661..ed8d6e92 100644
+--- a/packages/nana-pack/tests/test-locked.test.mjs
++++ b/packages/nana-pack/tests/test-locked.test.mjs
+@@ -114,8 +114,7 @@ const readEvents = () => fs.existsSync(events) ? fs.readFileSync(events, "utf8")
+   const defaultArgs = JSON.stringify(["test", "--", `${JOBS_FLAG}${SUITE_JOBS}`]);
+   const overriddenArgs = JSON.stringify(["test", "--", `${JOBS_FLAG}${SUITE_JOBS + 1}`]);
+   // req: R-1476
+-  check(
+-    "R-1476: an unfiltered locked run passes --jobs= with NANA_SUITE_JOBS, or the declared suite job count when it is unset or empty, to npm test",
++  check("R-1476: an unfiltered locked run passes --jobs= with NANA_SUITE_JOBS, or the declared suite job count when it is unset or empty, to npm test",
+     unset.status === 0 && JSON.stringify(unset.args) === defaultArgs
+       && empty.status === 0 && JSON.stringify(empty.args) === defaultArgs
+       && overridden.status === 0 && JSON.stringify(overridden.args) === overriddenArgs,
+diff --git a/packages/nana-pack/tests/test-runner-parallel.test.mjs b/packages/nana-pack/tests/test-runner-parallel.test.mjs
+index aa98daed..c5f5e43a 100644
+--- a/packages/nana-pack/tests/test-runner-parallel.test.mjs
++++ b/packages/nana-pack/tests/test-runner-parallel.test.mjs
+@@ -130,8 +130,7 @@ const overlap1470at3 = maxOverlap(Object.values(ivl1470at3));
+ // with a "start N, wait for all N" batcher, c would only start once BOTH a and b have ended.
+ const cStartsBeforeAEnds = !!ivl1470at2.a && !!ivl1470at2.c && ivl1470at2.c.start < ivl1470at2.a.end;
+ // req: R-1470
+-check(
+-	"R-1470: --jobs=2 and --jobs=3 keep exactly that many files running and never more, and a freed slot starts the next file while a longer one still runs",
++check("R-1470: --jobs=2 and --jobs=3 keep exactly that many files running and never more, and a freed slot starts the next file while a longer one still runs",
+ 	run1470at2.code === 0 && run1470at3.code === 0 && overlap1470at2 === 2 && overlap1470at3 === 3 && cStartsBeforeAEnds,
+ 	JSON.stringify({ overlap1470at2, overlap1470at3, ivl1470at2, ivl1470at3 }),
+ );
+@@ -231,8 +230,7 @@ const selfTestMatch1471 = selfTestLine1471 !== null
+ 	&& selfTestLine1471 === lineStartingWith(parallel1471.out, "self-test")
+ 	&& selfTestLine1471 === "self-test: every fixture got its expected verdict";
+ // req: R-1471
+-check(
+-	"R-1471: a parallel run that overlaps reports every label, count, excerpt, warning, failed name, self-test verdict, total and exit code exactly as a serial run",
++check("R-1471: a parallel run that overlaps reports every label, count, excerpt, warning, failed name, self-test verdict, total and exit code exactly as a serial run",
+ 	serial1471.code !== 0 && serial1471.code === parallel1471.code
+ 		&& overlapped1471 && totalsMatch1471 && warnsMatch1471 && failedMatch1471 && selfTestMatch1471 && blocksMatch1471,
+ 	JSON.stringify({ serialTotals1471, parallelTotals1471, overlapped1471, warnsMatch1471, failedMatch1471, selfTestMatch1471, blocksMatch1471, serialCode: serial1471.code, parallelCode: parallel1471.code }),
+@@ -302,8 +300,7 @@ const plainRun1472 = run(rootR1472, ["--jobs=2"]);
+ const plainSeq1472 = ownerSequence(plainRun1472.out, { tag1: "      | FAIL r1-", tag2: "      | FAIL r2-", result1: "r1.test.mjs", result2: "r2.test.mjs" });
+ const rOverlap1472 = maxOverlap([readJson(plainRun1472.out_dir, "r1.json"), readJson(plainRun1472.out_dir, "r2.json")]);
+ // req: R-1472
+-check(
+-	"R-1472: files that ran at the same time print their verbose output, or their failing excerpt, and their result line as uninterrupted blocks",
++check("R-1472: files that ran at the same time print their verbose output, or their failing excerpt, and their result line as uninterrupted blocks",
+ 	verboseRun1472.code === 0 && plainRun1472.code === 1 && vOverlap1472 === 2 && rOverlap1472 === 2
+ 		&& isContiguousPair(vSeq1472) && isContiguousPair(plainSeq1472),
+ 	JSON.stringify({ vSeq1472, plainSeq1472, vOverlap1472, rOverlap1472 }),
+@@ -335,11 +332,15 @@ function mkRootWithAloneOverride(name, aloneFile, files) {
+ 	);
+ 	return root;
+ }
++// a (pool) ends well before c and d (pool): a wrong pool that lets an "alone" file start as
++// soon as ANY slot frees, rather than once the WHOLE pool has drained, would start b around
++// when a ends — while c and d are still running — and this fixture is built to catch exactly
++// that (W7: an alone file only waits for a free slot).
+ const root1473 = mkRootWithAloneOverride("r1473", "packages/probe/tests/b.test.mjs", {
+-	"packages/probe/tests/a.test.mjs": sleepRecordFixture("a", 1000),
+-	"packages/probe/tests/b.test.mjs": sleepRecordFixture("b", 1000),
+-	"packages/probe/tests/c.test.mjs": sleepRecordFixture("c", 1000),
+-	"packages/probe/tests/d.test.mjs": sleepRecordFixture("d", 1000),
++	"packages/probe/tests/a.test.mjs": sleepRecordFixture("a", 600),
++	"packages/probe/tests/b.test.mjs": sleepRecordFixture("b", 500),
++	"packages/probe/tests/c.test.mjs": sleepRecordFixture("c", 2000),
++	"packages/probe/tests/d.test.mjs": sleepRecordFixture("d", 2000),
+ });
+ const run1473 = run(root1473, ["--jobs=3"]);
+ const ivl1473 = intervalsOf(run1473.out_dir, ["a", "b", "c", "d"]);
+@@ -347,8 +348,7 @@ const poolOverlap1473 = maxOverlap([ivl1473.a, ivl1473.c, ivl1473.d]);
+ const poolEnd1473 = Math.max(ivl1473.a?.end ?? 0, ivl1473.c?.end ?? 0, ivl1473.d?.end ?? 0);
+ const bRanAlone1473 = !!ivl1473.b && ivl1473.b.start >= poolEnd1473;
+ // req: R-1473
+-check(
+-	"R-1473: a file on the run-alone list runs while no other file runs, and the other files still overlap",
++check("R-1473: a file on the run-alone list runs while no other file runs, and the other files still overlap",
+ 	run1473.code === 0 && poolOverlap1473 >= 2 && bRanAlone1473,
+ 	JSON.stringify({ ivl1473, poolOverlap1473, poolEnd1473 }),
+ );
+@@ -416,8 +416,7 @@ for (const [sig, expectedCode] of [["SIGINT", 130], ["SIGTERM", 143]]) {
+ 	);
+ }
+ // req: R-1475
+-check(
+-	"R-1475: SIGINT and SIGTERM during a parallel run kill every running tree and remove every running temp root (external signals on POSIX; handler trigger on Windows)",
++check("R-1475: SIGINT and SIGTERM during a parallel run kill every running tree and remove every running temp root (external signals on POSIX; handler trigger on Windows)",
+ 	signal1475Results.every(Boolean),
+ 	JSON.stringify(signal1475Results),
+ );
+@@ -440,8 +439,7 @@ const badJobsResults = BAD_JOBS_ARGS.map((arg) => {
+ 	return { arg, ok: r.code === 1 && r.out.includes(arg) && !fs.existsSync(path.join(r.out_dir, "marker.ran")) };
+ });
+ // req: R-1477
+-check(
+-	"R-1477: --jobs=0, --jobs=abc, --jobs=2.5, --jobs= and a bare --jobs each exit 1 naming the argument before any file starts",
++check("R-1477: --jobs=0, --jobs=abc, --jobs=2.5, --jobs= and a bare --jobs each exit 1 naming the argument before any file starts",
+ 	badJobsResults.every((r) => r.ok),
+ 	JSON.stringify(badJobsResults),
+ );
+diff --git a/scripts/test-locked.mjs b/scripts/test-locked.mjs
+index 3ef612c3..fbe65573 100644
+--- a/scripts/test-locked.mjs
++++ b/scripts/test-locked.mjs
+@@ -2,7 +2,7 @@
+ /**
+  * @module scripts/test-locked.mjs
+  * @purpose Serialize unfiltered suite runs across worktrees while allowing filtered runs concurrently.
+- * @inputs Filter arguments, NANA_SUITE_LOCK_DIR, and an optional fixture command override.
++ * @inputs Filter arguments, NANA_SUITE_LOCK_DIR, NANA_SUITE_JOBS, and an optional fixture command override.
+  * @outputs The invoked suite's exit code.
+  * @effects disk (lock directory), process (spawns npm or the injected command).
+  * @errors Propagates suite failures through the process exit code and reports lock errors.
+@@ -12,6 +12,7 @@ import * as fs from "node:fs";
+ import * as os from "node:os";
+ import * as path from "node:path";
+ import { randomUUID } from "node:crypto";
++import { JOBS_FLAG, SUITE_JOBS, SUITE_JOBS_ENV } from "../packages/nana-pack/lib/test-runner-config.mjs";
+ 
+ // chosen: keep the machine-wide lock in the user's private home, independent of each worktree.
+ const LOCK_DIR = process.env.NANA_SUITE_LOCK_DIR || path.join(os.homedir(), ".nana", "suite.lock");
+@@ -107,9 +108,14 @@ function commandSpec() {
+     }
+     return { command: TEST_COMMAND[0], args: [...TEST_COMMAND.slice(1), ...FILTERS], options: {} };
+   }
++  // R-1476: an unfiltered run passes --jobs=, naming NANA_SUITE_JOBS when it is set and not
++  // empty, else the declared suite job count. A filtered run is unchanged (R-627 holds). The
++  // runner itself validates the value (R-1477) — a bad NANA_SUITE_JOBS fails the land closed.
++  const envJobs = process.env[SUITE_JOBS_ENV];
++  const jobsArg = `${JOBS_FLAG}${envJobs && envJobs.length > 0 ? envJobs : SUITE_JOBS}`;
+   return {
+     command: process.execPath,
+-    args: [process.env.npm_execpath, "test", ...(FILTERS.length ? ["--", ...FILTERS] : [])],
++    args: [process.env.npm_execpath, "test", "--", ...(FILTERS.length ? FILTERS : [jobsArg])],
+     options: {},
+   };
+ }
+diff --git a/scripts/test.mjs b/scripts/test.mjs
+index a180d1ba..a52010d2 100644
+--- a/scripts/test.mjs
++++ b/scripts/test.mjs
+@@ -3,14 +3,16 @@
+  * @module scripts/test.mjs
+  * @purpose The canonical test runner — run every collected `*.test.mjs` file in its own process tree with a
+  *  fresh temp HOME and report one line each.
+- * @inputs argv (--verbose, --self-test, path substrings), env NANA_TEST_SELFTEST, NANA_TEST_TIMEOUT_MS and
+- *  NANA_COVERAGE_DIR (runtime-map's coverage knob), the test files directly under each package's tests/
+- *  dir, apps/desk/test and apps/bench/test (e2e, studies and fixture dirs excluded), and on win32 the
+- *  declared Windows skip list (windows-skips-config.mjs)
++ * @inputs argv (--verbose, --self-test, --jobs=N, path substrings), env NANA_TEST_SELFTEST, NANA_TEST_TIMEOUT_MS
++ *  and NANA_COVERAGE_DIR (runtime-map's coverage knob), the test files directly under each package's tests/
++ *  dir, apps/desk/test and apps/bench/test (e2e, studies and fixture dirs excluded), the declared run-alone
++ *  list (test-runner-config.mjs), and on win32 the declared Windows skip list (windows-skips-config.mjs)
+  * @outputs one PASS / FAIL / SKIP line per file with its check counts and timing, the first 20 failing lines of a red
+- *  file in non-verbose mode, a totals line with warnings and the self-test verdict, and the exit code; while
+- *  NANA_COVERAGE_DIR is set, also the knob line and, per file, a coverage folder with a path/label/seconds
+- *  record, plus one completion record naming the collected file count
++ *  file in non-verbose mode, a totals line with warnings and the self-test verdict, and the exit code; with
++ *  --jobs=N greater than 1 the same report apart from timings and file-block order, each file's shown output
++ *  and result line written together as one block; while NANA_COVERAGE_DIR is set, also the knob line and,
++ *  per file, a coverage folder with a path/label/seconds record, plus one completion record naming the
++ *  collected file count
+  * @effects process (spawns each file as `node --experimental-strip-types` in its own group with a child env
+  *  scrubbed of every ambient NANA_* but the NANA_TEST_* knobs, and of PI_CODING_AGENT_DIR, kills that group or taskkills the tree on
+  *  timeout, SIGINT or SIGTERM), disk (a mkdtemp scratch dir, a per-file temp HOME and the self-test
+@@ -55,6 +57,9 @@
+ //                                the run must exit non-zero
+ //   NANA_TEST_SELFTEST=1 npm test   same as --self-test
+ //   npm test -- <substring>...   only files whose path contains one of the substrings
++//   npm test -- --jobs=N         keep up to N collected files running at once (default 1); a file
++//                                on the declared run-alone list (test-runner-config.mjs) still runs
++//                                alone, after the pool of every other file drains
+ import { spawn, spawnSync } from "node:child_process";
+ import { createHash } from "node:crypto";
+ import * as fs from "node:fs";
+@@ -63,6 +68,7 @@ import * as path from "node:path";
+ import { fileURLToPath } from "node:url";
+ import { COMPLETION_FILE, COVERAGE_ENV, KNOB_LINE, RECORD_FILE } from "../packages/nana-pack/lib/runtime-map-config.mjs";
+ import { WINDOWS_SKIPS } from "../packages/nana-pack/lib/windows-skips-config.mjs";
++import { JOBS_FLAG, RUN_ALONE } from "../packages/nana-pack/lib/test-runner-config.mjs";
+ 
+ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+ const argv = process.argv.slice(2);
+@@ -74,6 +80,24 @@ const DRAIN_MS = 2000; // after `exit`, how long stdio may stay open before we s
+ const KILL_GRACE_MS = 5000; // after a timeout kill, how long we wait for `exit` at all
+ const posix = process.platform !== "win32";
+ 
++// ── --jobs=N (R-1470, R-1477): refused before anything is collected or spawned ──────────────────
++const JOBS_RE = new RegExp(`^${JOBS_FLAG}([0-9]+)$`);
++function parseJobs(args) {
++	let n = 1;
++	for (const a of args) {
++		if (!a.startsWith("--jobs")) continue;
++		const m = JOBS_RE.exec(a);
++		const value = m ? Number(m[1]) : NaN;
++		if (!m || !Number.isSafeInteger(value) || value < 1) {
++			console.log(`[runner] bad --jobs argument: ${a}`);
++			process.exit(1);
++		}
++		n = value;
++	}
++	return n;
++}
++const jobs = parseJobs(argv);
++
+ const rel = (p) => path.relative(root, p).split(path.sep).join("/");
+ const isDir = (p) => {
+ 	try {
+@@ -83,10 +107,12 @@ const isDir = (p) => {
+ 	}
+ };
+ 
+-// ── cleanup: the active child's tree and the scratch dir, on EVERY exit path ────────────────
++// ── cleanup: every active child's tree and the scratch dir, on EVERY exit path ──────────────
++// Sets, not a single slot: at --jobs=N greater than 1 several files run at once, so more than
++// one child and one file temp root can be active together.
+ let scratch = null;
+-let active = null; // the running child, if any
+-let activeFileTmp = null;
++const active = new Set(); // every currently-running child
++const activeFileTmp = new Set(); // every currently-running file's temp root
+ 
+ /** Kill a child's whole tree. POSIX: it leads its own process group. win32: taskkill /T. */
+ function killTree(child) {
+@@ -106,12 +132,12 @@ function reapPipeHolder() {
+ }
+ 
+ function cleanup() {
+-	killTree(active);
+-	active = null;
+-	if (activeFileTmp) {
+-		try { fs.rmSync(activeFileTmp, { recursive: true, force: true }); } catch {}
+-		activeFileTmp = null;
++	for (const child of active) killTree(child);
++	active.clear();
++	for (const dir of activeFileTmp) {
++		try { fs.rmSync(dir, { recursive: true, force: true }); } catch {}
+ 	}
++	activeFileTmp.clear();
+ 	if (!scratch) return;
+ 	reapPipeHolder();
+ 	try {
+@@ -200,6 +226,9 @@ const FIXTURES = [
+ 		name: "runner-self-test-hang.test.mjs",
+ 		expect: "FAIL",
+ 		timeoutMs: 3000,
++		holdsPipe: true, // only this fixture writes pipe-holder.pid; reapPipeHolder() is gated on it
++		// so a sibling fixture ending first in a --jobs pool never reaps it before ITS OWN drain
++		// (must-meet.md item 3): that race lost the "stdio still open" note in 5 of 6 runs.
+ 		body: [
+ 			'import { spawn } from "node:child_process";',
+ 			'import * as fs from "node:fs";',
+@@ -215,8 +244,10 @@ const FIXTURES = [
+ ];
+ 
+ // ── one file ─────────────────────────────────────────────────────────────────────────────────
+-/** Run one file; resolve {code, signal, timedOut, pipesHeld, out}. Always bounded. */
+-function runFile(file, cwd, env, timeoutMs) {
++/** Run one file; resolve {code, signal, timedOut, pipesHeld, out}. Always bounded. `liveVerbose`
++ *  streams the child's output to stdout as it arrives; otherwise `out` only ever holds it, so a
++ *  caller running several files at once can print one file's whole block as a single write. */
++function runFile(file, cwd, env, timeoutMs, liveVerbose) {
+ 	return new Promise((resolve) => {
+ 		const child = spawn(process.execPath, ["--experimental-strip-types", file], {
+ 			cwd,
+@@ -225,12 +256,12 @@ function runFile(file, cwd, env, timeoutMs) {
+ 			detached: posix, // own process group, so one group kill takes the whole tree down
+ 			windowsHide: true,
+ 		});
+-		active = child;
++		active.add(child);
+ 		let out = "";
+ 		const take = (chunk) => {
+ 			const s = chunk.toString();
+ 			out += s;
+-			if (verbose) process.stdout.write(s);
++			if (liveVerbose) process.stdout.write(s);
+ 		};
+ 		child.stdout.on("data", take);
+ 		child.stderr.on("data", take);
+@@ -247,7 +278,7 @@ function runFile(file, cwd, env, timeoutMs) {
+ 			clearTimeout(graceTimer);
+ 			child.stdout.destroy();
+ 			child.stderr.destroy();
+-			if (active === child) active = null;
++			active.delete(child);
+ 			resolve({ code: exited?.code ?? null, signal: exited?.signal ?? null, timedOut, pipesHeld, out });
+ 		};
+ 		const timer = setTimeout(() => {
+@@ -364,70 +395,171 @@ const started = Date.now();
+ // ── the runtime-map coverage knob (R-1270): inert unless NANA_COVERAGE_DIR is set ──────────────
+ const coverageDir = process.env[COVERAGE_ENV] || null;
+ if (coverageDir) console.log(`${KNOB_LINE} ${coverageDir}`);
+-let coveragePosition = 0;
++// Coverage position is the file's place in the collected order, fixed up front — so it stays the
++// collection index regardless of the order files actually run or finish in (R-1470..R-1475 design).
++const coveragePositionOf = new Map(files.map((f, i) => [f, i]));
+ const writeRecord = (covFolder, record) => {
+ 	fs.mkdirSync(covFolder, { recursive: true });
+ 	fs.writeFileSync(path.join(covFolder, RECORD_FILE), JSON.stringify(record));
+ };
+ 
+-try {
+-	for (const file of files) {
++/** The declared skip reason for a file, or null: a SKIPS entry, else the win32 Windows-skip fallback. */
++function skipReasonFor(file) {
++	return SKIPS[rel(file)]?.() ?? (process.platform === "win32" && Object.hasOwn(WINDOWS_SKIPS, rel(file)) ? WINDOWS_SKIPS[rel(file)] : null);
++}
++
++/** Build one finished (non-skip) file's tallies, result line and excerpt lines from its run. */
++function reportOf(name, r, timeoutMs, fx, secs) {
++	const p = count(r.out, "PASS");
++	const f = count(r.out, "FAIL");
++	const s = count(r.out, "SKIP");
++	const exitedOk = r.code === 0 && !r.timedOut;
++	const noPassingCheck = exitedOk && p === 0;
++	const ok = exitedOk && !noPassingCheck;
++	const why = r.timedOut ? `timed out after ${timeoutMs / 1000}s` : noPassingCheck ? "no check passed and no skip was declared" : !ok ? `exit ${r.code ?? r.signal}` : "";
++	const held = r.pipesHeld ? `  (stdio still open ${DRAIN_MS / 1000}s after exit — a descendant holds it; not waited for)` : "";
++	const stat = `${p} pass${f ? `, ${f} fail` : ""}${s ? `, ${s} skip` : ""}  ${secs}s`;
++	const label = ok ? "PASS" : "FAIL";
++	const resultLine = `${label}  ${name.padEnd(width)}  ${stat}${why ? `  — ${why}` : ""}${held}`;
++	const excerpt = [];
++	if (!ok) {
++		const tail = r.out.trimEnd().split(/\r?\n/);
++		const shown = noPassingCheck ? tail.filter((l) => /^\s*SKIP\b/.test(l)) : tail.filter((l) => /^\s*(?:FAIL|not ok)\b/.test(l));
++		for (const l of (shown.length ? shown : tail).slice(0, 20)) excerpt.push(`      | ${l}`);
++	}
++	const mismatch = fx && fx.expect !== (ok ? (f ? "PASS+WARN" : "PASS") : "FAIL");
++	return { p, f, s, ok, label, resultLine, excerpt, warn: ok && f, mismatch };
++}
++
++if (jobs === 1) {
++	// Today's loop: one file at a time, in collection order, output printed as it happens.
++	// RUN_ALONE is never consulted — it only applies where --jobs=N is given with N greater than 1.
++	try {
++		for (const file of files) {
++			const name = display(file);
++			const covFolder = coverageDir ? path.join(coverageDir, String(coveragePositionOf.get(file)).padStart(4, "0")) : null;
++			const skipReason = skipReasonFor(file);
++			if (skipReason) {
++				tally.SKIP++;
++				console.log(`SKIP  ${name.padEnd(width)}  ${skipReason}`);
++				if (covFolder) writeRecord(covFolder, { path: rel(file), label: "SKIP", seconds: 0 });
++				continue;
++			}
++			const fx = fixtureOf.get(file);
++			const fileTmp = fs.mkdtempSync(path.join(os.tmpdir(), `nana-test-${process.pid}-`));
++			activeFileTmp.add(fileTmp);
++			const home = fs.mkdtempSync(path.join(scratch, "home-"));
++			const env = { ...BASE_ENV, HOME: home, USERPROFILE: home, TMPDIR: fileTmp, TEMP: fileTmp, TMP: fileTmp };
++			if (covFolder) env.NODE_V8_COVERAGE = covFolder;
++			if (process.platform === "win32") { env.TEMP = fileTmp; env.TMP = fileTmp; }
++			// run from the package dir (the dir holding tests/ or test/), the way every file was written
++			const cwd = fx ? scratch : path.dirname(path.dirname(file));
++			const timeoutMs = fx?.timeoutMs ?? TIMEOUT_MS;
++			const t0 = Date.now();
++			const r = await runFile(file, cwd, env, timeoutMs, verbose);
++			const secs = ((Date.now() - t0) / 1000).toFixed(1);
++			const rep = reportOf(name, r, timeoutMs, fx, secs);
++			checks.pass += rep.p;
++			checks.fail += rep.f;
++			checks.skip += rep.s;
++			tally[rep.label]++;
++			console.log(rep.resultLine);
++			if (covFolder) writeRecord(covFolder, { path: rel(file), label: rep.label, seconds: Number(secs) });
++			if (rep.warn) warns.push(`WARN ${name}: FAIL line with exit 0`);
++			if (rep.mismatch) selfTestMismatch.push(name);
++			if (!rep.ok) {
++				failed.push(name);
++				if (!verbose) for (const l of rep.excerpt) console.log(l);
++			}
++			if (fx?.holdsPipe) reapPipeHolder();
++			fs.rmSync(home, { recursive: true, force: true });
++			fs.rmSync(fileTmp, { recursive: true, force: true });
++			activeFileTmp.delete(fileTmp);
++		}
++	} finally {
++		cleanup();
++	}
++} else {
++	// --jobs=N greater than 1: a pool of N workers over every file off the declared run-alone list,
++	// in collection order; a freed slot takes the next file at once, never in batches (R-1470). A
++	// declared run-alone file runs by itself, after the pool drains (R-1473). Each file's output is
++	// buffered and written as one block when the file ends, never streamed live (R-1472) — two files
++	// printing at the same time would otherwise interleave on the shared stdout. WARN lines and the
++	// failed list are collected per file and replayed in collection order once every file is done
++	// (R-1471), regardless of the order files actually finished in.
++	const aloneHere = (file) => Object.hasOwn(RUN_ALONE, rel(file));
++	const poolFiles = files.filter((file) => !aloneHere(file));
++	const aloneFiles = files.filter(aloneHere);
++	const perFile = new Array(files.length); // collection-order record of each real file's outcome
++
++	async function runOne(file) {
++		const index = coveragePositionOf.get(file);
+ 		const name = display(file);
+-		const covFolder = coverageDir ? path.join(coverageDir, String(coveragePosition).padStart(4, "0")) : null;
+-		coveragePosition += 1;
+-		const skipReason = SKIPS[rel(file)]?.() ?? (process.platform === "win32" && Object.hasOwn(WINDOWS_SKIPS, rel(file)) ? WINDOWS_SKIPS[rel(file)] : null);
++		const covFolder = coverageDir ? path.join(coverageDir, String(index).padStart(4, "0")) : null;
++		const skipReason = skipReasonFor(file);
+ 		if (skipReason) {
+ 			tally.SKIP++;
+-			console.log(`SKIP  ${name.padEnd(width)}  ${skipReason}`);
++			process.stdout.write(`SKIP  ${name.padEnd(width)}  ${skipReason}\n`);
+ 			if (covFolder) writeRecord(covFolder, { path: rel(file), label: "SKIP", seconds: 0 });
+-			continue;
++			return;
+ 		}
+ 		const fx = fixtureOf.get(file);
+ 		const fileTmp = fs.mkdtempSync(path.join(os.tmpdir(), `nana-test-${process.pid}-`));
+-		activeFileTmp = fileTmp;
++		activeFileTmp.add(fileTmp);
+ 		const home = fs.mkdtempSync(path.join(scratch, "home-"));
+ 		const env = { ...BASE_ENV, HOME: home, USERPROFILE: home, TMPDIR: fileTmp, TEMP: fileTmp, TMP: fileTmp };
+ 		if (covFolder) env.NODE_V8_COVERAGE = covFolder;
+ 		if (process.platform === "win32") { env.TEMP = fileTmp; env.TMP = fileTmp; }
+-		// run from the package dir (the dir holding tests/ or test/), the way every file was written
+ 		const cwd = fx ? scratch : path.dirname(path.dirname(file));
+ 		const timeoutMs = fx?.timeoutMs ?? TIMEOUT_MS;
+ 		const t0 = Date.now();
+-		const r = await runFile(file, cwd, env, timeoutMs);
++		const r = await runFile(file, cwd, env, timeoutMs, false); // never live: this file may share the terminal with another
+ 		const secs = ((Date.now() - t0) / 1000).toFixed(1);
+-		const p = count(r.out, "PASS");
+-		const f = count(r.out, "FAIL");
+-		const s = count(r.out, "SKIP");
+-		checks.pass += p;
+-		checks.fail += f;
+-		checks.skip += s;
+-		const exitedOk = r.code === 0 && !r.timedOut;
+-		const noPassingCheck = exitedOk && p === 0;
+-		const ok = exitedOk && !noPassingCheck;
+-		const why = r.timedOut ? `timed out after ${timeoutMs / 1000}s` : noPassingCheck ? "no check passed and no skip was declared" : !ok ? `exit ${r.code ?? r.signal}` : "";
+-		const held = r.pipesHeld ? `  (stdio still open ${DRAIN_MS / 1000}s after exit — a descendant holds it; not waited for)` : "";
+-		const stat = `${p} pass${f ? `, ${f} fail` : ""}${s ? `, ${s} skip` : ""}  ${secs}s`;
+-		const label = ok ? "PASS" : "FAIL";
+-		tally[label]++;
+-		console.log(`${label}  ${name.padEnd(width)}  ${stat}${why ? `  — ${why}` : ""}${held}`);
+-		if (covFolder) writeRecord(covFolder, { path: rel(file), label, seconds: Number(secs) });
+-		if (ok && f) warns.push(`WARN ${name}: FAIL line with exit 0`);
+-		if (fx && fx.expect !== (ok ? (f ? "PASS+WARN" : "PASS") : "FAIL")) selfTestMismatch.push(name);
+-		if (!ok) {
+-			failed.push(name);
+-			if (!verbose) {
+-				const tail = r.out.trimEnd().split(/\r?\n/);
+-				const shown = noPassingCheck ? tail.filter((l) => /^\s*SKIP\b/.test(l)) : tail.filter((l) => /^\s*(?:FAIL|not ok)\b/.test(l));
+-				for (const l of (shown.length ? shown : tail).slice(0, 20)) console.log(`      | ${l}`);
+-			}
+-		}
+-		if (fx) reapPipeHolder();
++		const rep = reportOf(name, r, timeoutMs, fx, secs);
++		checks.pass += rep.p;
++		checks.fail += rep.f;
++		checks.skip += rep.s;
++		tally[rep.label]++;
++		let block = verbose ? r.out : "";
++		block += rep.resultLine + "\n";
++		if (!verbose) for (const l of rep.excerpt) block += l + "\n";
++		process.stdout.write(block); // one write: the whole block stays together on a shared stdout
++		if (covFolder) writeRecord(covFolder, { path: rel(file), label: rep.label, seconds: Number(secs) });
++		perFile[index] = { warn: rep.warn ? `WARN ${name}: FAIL line with exit 0` : null, failed: !rep.ok ? name : null, mismatch: rep.mismatch ? name : null };
++		if (fx?.holdsPipe) reapPipeHolder();
+ 		fs.rmSync(home, { recursive: true, force: true });
+ 		fs.rmSync(fileTmp, { recursive: true, force: true });
+-		activeFileTmp = null;
++		activeFileTmp.delete(fileTmp);
++	}
++
++	/** N workers pull the next queued file as soon as they are free — never started in batches. */
++	async function runPool(queue, size) {
++		let next = 0;
++		const workerCount = Math.max(1, Math.min(size, queue.length));
++		await Promise.all(
++			Array.from({ length: workerCount }, async () => {
++				for (;;) {
++					const i = next++;
++					if (i >= queue.length) return;
++					await runOne(queue[i]);
++				}
++			}),
++		);
++	}
++
++	try {
++		await runPool(poolFiles, jobs);
++		for (const file of aloneFiles) await runOne(file); // one at a time, after the pool drains
++	} finally {
++		cleanup();
++	}
++
++	for (const record of perFile) {
++		if (!record) continue; // a SKIP left no record
++		if (record.warn) warns.push(record.warn);
++		if (record.failed) failed.push(record.failed);
++		if (record.mismatch) selfTestMismatch.push(record.mismatch);
+ 	}
+-} finally {
+-	cleanup();
+ }
+ if (coverageDir) {
+ 	fs.mkdirSync(coverageDir, { recursive: true });

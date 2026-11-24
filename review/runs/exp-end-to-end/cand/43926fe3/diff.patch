@@ -1,0 +1,223 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 30f16699..af495dff 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -1614,7 +1614,7 @@ Status: active
+ | R-1381 | WHERE the platform is not win32, the test runner shall run each test file on the declared Windows skip list. | implemented | `packages/nana-pack/tests/test-runner.test.mjs::R-1381: off win32 each file on the declared Windows skip list runs` |
+ | R-1382 | WHERE the platform is win32, the test runner shall run each desk or bench test file that is not on the declared Windows skip list and whose other declared preconditions hold. | implemented | `packages/nana-pack/tests/test-runner.test.mjs::R-1382: win32 still runs each desk and bench file off the declared Windows skip list` |
+ | R-1383 | The declared Windows skip list shall name only test files the runner collects from apps/desk/test or apps/bench/test. | implemented | `packages/nana-pack/tests/test-runner.test.mjs::R-1383: the declared Windows skip list names only collected desk and bench test files` |
+-| R-1521 | The declared Windows skip list shall name no apps/bench test file. | planned | — |
++| R-1521 | The declared Windows skip list shall name no apps/bench test file. | implemented | `packages/nana-pack/tests/test-runner.test.mjs::R-1521: the declared Windows skip list names no bench test file` |
+ 
+ ## FEAT-032 · Keep instructions and documentation accurate
+ Purpose: Check documentation and skill commands against the interfaces and files they claim to describe.
+@@ -1834,7 +1834,7 @@ Status: active
+ | R-536 | Extraction from the review corpus shall be deterministic across runs with unique row ids and no silent drop, every top-level item being a row or logged as skipped. | implemented | `apps/bench/test/catch-ledger.test.mjs::extraction is deterministic (two runs byte-identical)`, `apps/bench/test/catch-ledger.test.mjs::row ids unique`, `apps/bench/test/catch-ledger.test.mjs::no silent drop: every top-level item is a row or logged`, `apps/bench/test/catch-ledger.test.mjs::seeded sample is order-independent and deterministic`, `apps/bench/test/catch-ledger.test.mjs::κ rejects unequal vectors` |
+ | R-574 | Agreement over the review corpus shall be computed as Cohen's kappa over equal-length rater vectors from a seeded order-independent sample. | untested | split from R-536 2026-10-04 (EARS form batch C): no recorded red mutation per named condition; 6b worklist |
+ | R-537 | A judge that is unavailable, exits nonzero, returns non-JSON, reports an error or silently answers on another model shall fail closed with nothing labelled. | implemented | `apps/bench/test/catch-ledger.test.mjs::judge missing → throws 'unavailable'`, `apps/bench/test/catch-ledger.test.mjs::judge exit 1 → throws`, `apps/bench/test/catch-ledger.test.mjs::judge non-JSON → throws`, `apps/bench/test/catch-ledger.test.mjs::judge is_error → throws`, `apps/bench/test/catch-ledger.test.mjs::judge silently on another model → throws`, `apps/bench/test/catch-ledger.test.mjs::CLI: judge unavailable → exit non-zero, nothing labelled`, `apps/bench/test/catch-ledger.test.mjs::labels: unverifiable quote forces 'unmatched' and keeps the raw claim` |
+-| R-1520 | WHEN the catch ledger calls its judge, the judge process shall start in the operating system's temporary folder. | planned | — |
++| R-1520 | WHEN the catch ledger calls its judge, the judge process shall start in the operating system's temporary folder. | implemented | `apps/bench/test/catch-ledger.test.mjs::R-1520: the judge child starts in the OS temp folder, not a fixed /tmp` |
+ | R-575 | A quote that cannot be verified shall force an unmatched disposition keeping the raw claim. | untested | split from R-537 2026-10-04 (EARS form batch C): no recorded red mutation per named condition; 6b worklist |
+ | R-538 | The catch ledger shall be measurement tooling only, so nothing in it may change review practice, model choice, roles or spend. | untested | — |
+ | R-576 | The build shall refuse to write the catch ledger's table when agreement on the top-level class falls below the gate, writing the measured kappa and the refusal instead. | untested | split from R-538 2026-10-04 (EARS form batch C): no recorded red mutation per named condition; 6b worklist |
+diff --git a/apps/bench/README.md b/apps/bench/README.md
+index b013e27c..6fcd7b57 100644
+--- a/apps/bench/README.md
++++ b/apps/bench/README.md
+@@ -39,10 +39,8 @@ npm test -- apps/bench                        # every bench test, from the repo
+ `--go` is mandatory for real spend: with no flag the runner only prints. `--keep` leaves each run's
+ temp workspace in place (evidence is saved either way).
+ 
+-On win32, four bench test files are not supported and declared Windows skips
+-(`packages/nana-pack/lib/windows-skips-config.mjs`): `agentdir` (asserts a `0700` directory, which
+-Windows has no POSIX mode bits to hold), `argv` and `usage` (expected values are written as POSIX
+-paths), and `catch-ledger` (its stub judges are extensionless shebang files Windows cannot start).
++Every bench test runs on win32; `agentdir`'s folder-mode check prints SKIP there, since Windows has
++no POSIX mode bits to hold a `0700` directory.
+ 
+ **Interrupting:** Ctrl-C signals the current child (and its process group), then — before exiting
+ 130 — drains what the child had already written with a bounded wait, confirms the whole group is
+diff --git a/apps/bench/lib/catch-judge.mjs b/apps/bench/lib/catch-judge.mjs
+index 622a0773..a62420c8 100644
+--- a/apps/bench/lib/catch-judge.mjs
++++ b/apps/bench/lib/catch-judge.mjs
+@@ -2,13 +2,14 @@
+  * @module apps/bench/lib/catch-judge.mjs
+  * @purpose The only place the catch ledger uses a model: the label and match prompts, their JSON
+  *  schemas, the judge invocation and the validation of what comes back.
+- * @inputs {model, system, prompt, schema, budgetUsd} per call; env CATCH_JUDGE_BIN (default
+- *  `claude`); row/report/fix-brief texts for prompt building
++ * @inputs {model, system, prompt, schema, budgetUsd, spawn} per call (spawn optional, default
++ *  node:child_process spawnSync); env CATCH_JUDGE_BIN (default `claude`); row/report/fix-brief
++ *  texts for prompt building
+  * @outputs exports MODELS and the label vocabularies
+  *  (TOP/SUB/DISP/ORIGIN/RELATION/SURFACE/VALIDITY), GUIDE/MATCH_GUIDE, labelSchema/matchSchema,
+  *  sha, callJudge, labelPrompt, validateLabels; callJudge returns {out, cost}
+- * @effects process (spawnSync of the judge CLI with cwd /tmp, 15 min timeout), network (the model
+- *  call that child makes)
++ * @effects process (spawns the judge CLI with cwd the OS temp folder, 15 min timeout), network
++ *  (the model call that child makes)
+  * @errors throws Error on judge unavailable, non-zero exit, non-JSON output, missing structured
+  *  output, or a model other than the one requested; validateLabels throws on a bad or incomplete
+  *  label set
+@@ -17,6 +18,7 @@
+ // semantic matching. Fail-closed: no mock, no fallback. Any judge failure throws; the CLI exits 1.
+ import { spawnSync } from "node:child_process";
+ import crypto from "node:crypto";
++import os from "node:os";
+ 
+ export const MODELS = { a: "claude-opus-5-5", b: "claude-sonnet-5", c: "claude-sonnet-5" };
+ export const TOP = ["functional", "evolvability", "false_positive", "not_a_finding"];
+@@ -110,10 +112,10 @@ Rules: an id must never appear in both same_as and covers for the same row. If t
+ export const sha = (s) => crypto.createHash("sha256").update(s).digest("hex").slice(0, 16);
+ 
+ /** One judge call. Throws on ANY failure: no mock, no fallback. */
+-export function callJudge({ model, system, prompt, schema, budgetUsd = 2 }) {
++export function callJudge({ model, system, prompt, schema, budgetUsd = 2, spawn = spawnSync }) {
+ 	const bin = process.env.CATCH_JUDGE_BIN || "claude";
+ 	const args = ["-p", "--model", model, "--output-format", "json", "--json-schema", JSON.stringify(schema), "--tools", "", "--strict-mcp-config", "--no-session-persistence", "--setting-sources", "", "--system-prompt", system, "--max-budget-usd", String(budgetUsd)];
+-	const r = spawnSync(bin, args, { input: prompt, encoding: "utf8", maxBuffer: 64 << 20, timeout: 15 * 60 * 1000, cwd: "/tmp" });
++	const r = spawn(bin, args, { input: prompt, encoding: "utf8", maxBuffer: 64 << 20, timeout: 15 * 60 * 1000, cwd: os.tmpdir() });
+ 	if (r.error) throw new Error(`judge unavailable: ${r.error.code || r.error.message}`);
+ 	if (r.status !== 0) throw new Error(`judge exited ${r.status}: ${(r.stderr || r.stdout || "").slice(0, 300)}`);
+ 	let j;
+diff --git a/apps/bench/test/agentdir.test.mjs b/apps/bench/test/agentdir.test.mjs
+index 65f7090b..88f2dc8d 100644
+--- a/apps/bench/test/agentdir.test.mjs
++++ b/apps/bench/test/agentdir.test.mjs
+@@ -72,7 +72,11 @@ try {
+ 	check("…pointing at the operator's file", path.resolve(dir, await fs.readlink(path.join(dir, "auth.json"))) === path.join(src, "auth.json"));
+ 	check("models.json copied when present (a catalog, not a credential)", prep.seeded.includes("models.json"));
+ 	const mode = (p) => fs.stat(p).then((s) => s.mode & 0o777);
+-	check("the dir is 0700", (await mode(dir)) === 0o700, (await mode(dir)).toString(8));
++	if (process.platform === "win32") {
++		console.log("SKIP the dir is 0700 — Windows has no POSIX mode bits to hold");
++	} else {
++		check("the dir is 0700", (await mode(dir)) === 0o700, (await mode(dir)).toString(8));
++	}
+ 
+ 	// 3. a stale dir is rebuilt, not merged into
+ 	await fs.writeFile(path.join(dir, "leftover.json"), "{}");
+diff --git a/apps/bench/test/argv.test.mjs b/apps/bench/test/argv.test.mjs
+index 7cdc56d8..bb7efb00 100644
+--- a/apps/bench/test/argv.test.mjs
++++ b/apps/bench/test/argv.test.mjs
+@@ -10,6 +10,7 @@
+ // study measures something other than what it registered, so every flag is pinned here.
+ // Run: node apps/bench/test/argv.test.mjs   (exit 0 = all PASS)
+ import fs from "node:fs";
++import os from "node:os";
+ import path from "node:path";
+ import { fileURLToPath } from "node:url";
+ import { ISOLATION_FLAGS, renderRun, validateProfile } from "../lib/profiles.mjs";
+@@ -123,10 +124,13 @@ for (const p of study.profiles) check(`study profile "${p.name}" validates`, thr
+ // A relative extension path resolves against the STUDY dir, never the process cwd
+ // (the child runs inside a throwaway fixture copy).
+ {
++	const base = path.join(os.tmpdir(), "nana-bench");
++	const studyDir = path.join(base, "studies", "s1");
+ 	const relProfile = { ...P("research"), extensions: P("research").extensions.map((e) => ({ ...e, path: "../../.ext/pi-web-access/node_modules/pi-web-access/index.ts" })) };
+-	const r = renderRun(relProfile, study, { ...ctx, studyDir: "/tmp/nana-bench/studies/s1" });
++	const r = renderRun(relProfile, study, { ...ctx, studyDir });
+ 	const i = r.argv.indexOf("-e");
+-	check("relative -e path is made absolute against studyDir", i >= 0 && r.argv[i + 1] === "/tmp/nana-bench/.ext/pi-web-access/node_modules/pi-web-access/index.ts", r.argv[i + 1]);
++	const expected = path.join(base, ".ext", "pi-web-access", "node_modules", "pi-web-access", "index.ts");
++	check("relative -e path is made absolute against studyDir", i >= 0 && r.argv[i + 1] === expected, r.argv[i + 1]);
+ }
+ 
+ process.exit(fails ? 1 : 0);
+diff --git a/apps/bench/test/usage.test.mjs b/apps/bench/test/usage.test.mjs
+index b1acb97b..5c52e799 100644
+--- a/apps/bench/test/usage.test.mjs
++++ b/apps/bench/test/usage.test.mjs
+@@ -286,7 +286,8 @@ check("the nested model id is surfaced for pricing", nestedNoPricer.nestedModels
+ 
+ 	// A BENCH_PI_ROOT that points nowhere must fail with the paths it tried, not fall back.
+ 	const prev = process.env.BENCH_PI_ROOT;
+-	process.env.BENCH_PI_ROOT = "/definitely/not/a/pi/install";
++	const wrongRoot = path.join(fixtureRoot, "definitely-not-a-pi-install");
++	process.env.BENCH_PI_ROOT = wrongRoot;
+ 	threw = null;
+ 	try {
+ 		await loadPiExports({ piBin: null });
+@@ -296,7 +297,7 @@ check("the nested model id is surfaced for pricing", nestedNoPricer.nestedModels
+ 	if (prev === undefined) delete process.env.BENCH_PI_ROOT;
+ 	else process.env.BENCH_PI_ROOT = prev;
+ 	// req: R-508
+-	check("a wrong BENCH_PI_ROOT fails and names the path tried", /definitely\/not\/a\/pi\/install/.test(threw ?? ""), (threw ?? "").slice(0, 80));
++	check("a wrong BENCH_PI_ROOT fails and names the path tried", (threw ?? "").includes(wrongRoot), (threw ?? "").slice(0, 80));
+ 	const workflowText = fs.readFileSync(path.join(here, "../../..", ".github/workflows/ci.yml"), "utf8");
+ 	const ciVersion = workflowText.match(/^  PI_VERSION: (\S+)$/m)?.[1];
+ 	const ciBefore = workflowText.match(/^  PI_BEFORE: "([^"]+)"$/m)?.[1];
+diff --git a/docs/code-map.md b/docs/code-map.md
+index 8cd99fa4..4cfc7c50 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -71,9 +71,9 @@ The desk, the bench and this repo's own scripts — the entry points. They may i
+ ### `apps/bench/lib/catch-judge.mjs`
+ 
+ - **purpose** — The only place the catch ledger uses a model: the label and match prompts, their JSON schemas, the judge invocation and the validation of what comes back.
+-- **inputs** — {model, system, prompt, schema, budgetUsd} per call; env CATCH_JUDGE_BIN (default `claude`); row/report/fix-brief texts for prompt building
++- **inputs** — {model, system, prompt, schema, budgetUsd, spawn} per call (spawn optional, default node:child_process spawnSync); env CATCH_JUDGE_BIN (default `claude`); row/report/fix-brief texts for prompt building
+ - **outputs** — exports MODELS and the label vocabularies (TOP/SUB/DISP/ORIGIN/RELATION/SURFACE/VALIDITY), GUIDE/MATCH_GUIDE, labelSchema/matchSchema, sha, callJudge, labelPrompt, validateLabels; callJudge returns {out, cost}
+-- **effects** — process (spawnSync of the judge CLI with cwd /tmp, 15 min timeout), network (the model call that child makes)
++- **effects** — process (spawns the judge CLI with cwd the OS temp folder, 15 min timeout), network (the model call that child makes)
+ - **errors** — throws Error on judge unavailable, non-zero exit, non-JSON output, missing structured output, or a model other than the one requested; validateLabels throws on a bad or incomplete label set
+ - **callers** — `apps/bench/catch-ledger.mjs`, `apps/bench/test/catch-ledger.test.mjs`
+ - **callees** — —
+@@ -203,9 +203,9 @@ The desk, the bench and this repo's own scripts — the entry points. They may i
+ ### `apps/bench/test/catch-ledger.test.mjs`
+ 
+ - **purpose** — Pins the catch ledger — structural extraction over the real review corpus, the kappa arithmetic, the matcher's stages, ledger uniqueness, and the judge's fail-closed contract with zero model calls
+-- **inputs** — lib/catch-extract.mjs, lib/catch-judge.mjs, lib/catch-stats.mjs, the docs/reviews corpus, and stub judge executables
++- **inputs** — lib/catch-extract.mjs, lib/catch-judge.mjs, lib/catch-stats.mjs, the docs/reviews corpus, and stub judge scripts run through node
+ - **outputs** — PASS/FAIL lines per check on stdout, and exit 1 when any check fails
+-- **effects** — disk (temp dirs, ledger files, reads the review corpus), process (spawns the stub judge executables)
++- **effects** — disk (temp dirs, ledger files, reads the review corpus), process (runs the stub judge scripts through node)
+ - **errors** — a failed check prints FAIL with the observed value and the run exits 1; an unexpected throw propagates and fails the run
+ - **callers** — —
+ - **callees** — `apps/bench/lib/catch-extract.mjs`, `apps/bench/lib/catch-judge.mjs`, `apps/bench/lib/catch-stats.mjs`, `apps/bench/test/tmp-dir.mjs`
+diff --git a/packages/nana-pack/lib/windows-skips-config.mjs b/packages/nana-pack/lib/windows-skips-config.mjs
+index ee34ffee..e5de2ef9 100644
+--- a/packages/nana-pack/lib/windows-skips-config.mjs
++++ b/packages/nana-pack/lib/windows-skips-config.mjs
+@@ -8,9 +8,11 @@
+  */
+ // Provenance: measured on CI Windows run 2 at 3bd044e
+ // (docs/reviews/win-impact-paths-2026-10-18/ci-windows-run-2.log); declared by Jake 2026-10-17.
+-// These 20 desk and bench files failed there and nowhere else — live-feel and the other nine
+-// bench files were green on that same run and keep running. R-1383 holds this list to only test
+-// files the runner actually collects from apps/desk/test or apps/bench/test.
++// These 16 desk files failed there and nowhere else — live-feel and the other nine bench files
++// were green on that same run and keep running. R-1383 holds this list to only test files the
++// runner actually collects from apps/desk/test or apps/bench/test.
++// The four bench entries this list once carried were removed 2026-10-19 by bench-win: fixed
++// instead (R-1520, R-1521).
+ 
+ // cause (desk, 13 files): resolvePiPackage's `npm root -g` and `pi --version` probes run .cmd
+ // shims through execFileSync with no shell, which Node does not run on Windows, and the error is
+@@ -24,15 +26,6 @@ const HARNESS_PATHNAME = "the harness passes new URL(..).pathname as a Windows p
+ // cause (desk, 1 file): a platform-independent result; macOS already covers it.
+ const LAUNCHER_REGEX = "a source scan whose launcher regex expects \"/\"; the result is platform-independent and already covered on macOS";
+ 
+-// cause (bench, 1 file): cannot exist on Windows, a real limit rather than a bug.
+-const NO_POSIX_MODE_BITS = "the test asserts the directory is 0700, which Windows has no POSIX mode bits to hold";
+-
+-// cause (bench, 2 files): a test bug — expectations are POSIX-shaped.
+-const POSIX_PATH_EXPECTATION = "expected values are written as POSIX paths";
+-
+-// cause (bench, 1 file): a test bug, with a suspected bench bug alongside it.
+-const SHEBANG_JUDGE = "stub judges are extensionless shebang files Windows cannot start (ENOENT); the judge's cwd: \"/tmp\" is also suspect (inferred)";
+-
+ const reason = (app, cause) => `win32: ${app} not supported on Windows (declared 2026-10-17): ${cause}`;
+ 
+ export const WINDOWS_SKIPS = Object.freeze({
+@@ -52,8 +45,4 @@ export const WINDOWS_SKIPS = Object.freeze({
+ 	"apps/desk/test/host-rule.test.mjs": reason("desk", HARNESS_PATHNAME),
+ 	"apps/desk/test/origin-rule.test.mjs": reason("desk", HARNESS_PATHNAME),
+ 	"apps/desk/test/knowledge-home-isolation.test.mjs": reason("desk", LAUNCHER_REGEX),
+-	"apps/bench/test/agentdir.test.mjs": reason("bench", NO_POSIX_MODE_BITS),
+-	"apps/bench/test/argv.test.mjs": reason("bench", POSIX_PATH_EXPECTATION),
+-	"apps/bench/test/usage.test.mjs": reason("bench", POSIX_PATH_EXPECTATION),
+-	"apps/bench/test/catch-ledger.test.mjs": reason("bench", SHEBANG_JUDGE),
+ });

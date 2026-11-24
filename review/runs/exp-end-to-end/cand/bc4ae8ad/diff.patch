@@ -1,0 +1,118 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index ec5d77dd..747471a8 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -2328,6 +2328,7 @@ Reads: A-079 · packages/nana-setup/lib/install-check.mjs
+ | R-1764 | WHEN the adoption hook runs and doctor would mark every rule, skill, hook link and hook settings row that nana-setup installs for Claude Code ✓ or as a note, THEN the adoption hook shall print no line that starts with the stale prefix or the stale-check unavailable prefix. | implemented | `packages/nana-setup/tests/stale-copies.test.mjs::R-1764: a current install adds no stale or unavailable line to the adoption hook output` |
+ | R-1765 | WHEN the adoption hook runs for a home that holds a nana-setup install record, THEN the adoption hook shall leave every file, folder and link under that home unchanged. | implemented | `packages/nana-setup/tests/stale-copies.test.mjs::R-1765: the adoption hook leaves every file, folder and link in the home unchanged` |
+ | R-1766 | WHEN `nana-setup install --dry-run` refuses a failed Claude Code skill because the Claude home or skills folder is a link, THEN the adoption hook's stale line shall stay on one line, name that linked folder rather than any skill path, name no nonexistent path to move, and include this checkout's install command. | implemented | `packages/nana-setup/tests/stale-copies.test.mjs::R-1766: a linked parent is the existing path to move before install` |
++| R-4350 | WHEN the stale-copies checker or the nana-rulings extension writes the stale line, THEN that line shall tell its reader to run this checkout's install command, ask the user first to move any paths it names to move, and never tell its reader to tell the user. | implemented | `packages/nana-setup/tests/stale-copies.test.mjs::R-4350: the stale line tells its reader to run the install and asks the user only to move paths` |
+ | R-2292 | WHEN a Claude home or skills folder is a link, THEN every ✗ skill row doctor prints shall name that linked folder, exactly as the adoption hook's stale line names it, to move aside. | implemented | `packages/nana-setup/tests/linked-claude-folder.test.mjs::R-2292: every ✗ skill row doctor prints for a linked Claude or skills folder names the folder the session-start line names, to move aside` |
+ | R-2293 | WHEN the folder doctor's ✗ skill rows name is moved aside and install runs again, THEN every skill row doctor prints shall read ✓. | untested | Setup test diet: preventive moved-folder recovery case removed. |
+ | R-2294 | WHEN a Claude home or skills folder is a link, the install dry run completes, and doctor finds ✗ skill rows, THEN doctor's final line shall list every one of them as a fix by hand. | implemented | `packages/nana-setup/tests/linked-claude-folder.test.mjs::R-2704: a Claude home, or its rules, shared-memory or (off win32) hooks folder, that is a link whose target cannot be reached makes install refuse before any write, naming that link, and a broken skills or win32 hooks link does not` |
+diff --git a/docs/known-bugs/FEAT-007.md b/docs/known-bugs/FEAT-007.md
+index 59ce362c..102fa5dd 100644
+--- a/docs/known-bugs/FEAT-007.md
++++ b/docs/known-bugs/FEAT-007.md
+@@ -88,7 +88,7 @@
+ - Claude review launcher (claude-review-launcher, final review): R-2564 checks the standard input that reaches a `.cmd` shim, not the argv, so a change to Windows argument quoting would pass it.
+ - Claude review launcher (claude-review-launcher, final review): the launcher neither accepts nor forwards `--revision`, so a round always records the tree's current HEAD; a seat cannot record a round for another commit through it.
+ - Review cost (audit re-check, 2026-10-22): no review round records its cost.
+-- Verdict reading (ci-timing-records, round 1): an Opus review opened with a bold "Verdict: LAND." line above its exact last-line `VERDICT: LAND`; the ledger read the round as unread (first-line conflict) and nana-land refuses that revision, so the round was lost and the lane took a new commit and a confirmation round.
++- Verdict reading (ci-timing-records, round 1; kb-carry review 1 SHOULD-1): a bold first verdict line that agrees with the final verdict line still reads as unread (first-line conflict). Since 2026-11-09, claude-review's re-ask recovers that round. pi-review has no re-ask, so its review must run again.
+ - Claude review launcher (claude-code-builder-parity, plan): claude-review's reviewer gets none of the Claude Code builder's switches (default permission mode, project and local settings with the carried settings file, no MCP servers, auto-memory off).
+ - Review runner (lane-temp-cleanup, attack): pi-review crashes on an uncaught write error when its standard-error pipe closes mid-review, as pi-worker did before lane-temp-cleanup. Fixing it is a review-tool lane.
+ - Pid liveness (hard-kill-watcher, plan): review-round keeps its own private pid-liveness copy; the shared `pidAlive` now lives in process-tree.mjs.
+diff --git a/docs/known-bugs/FEAT-013.md b/docs/known-bugs/FEAT-013.md
+index 95c0c364..057ff0f6 100644
+--- a/docs/known-bugs/FEAT-013.md
++++ b/docs/known-bugs/FEAT-013.md
+@@ -72,6 +72,7 @@
+ - Windows skill copies (win-claude-skills, review): two Windows-only checks in the retired-files test carry the marker of an older requirement for an occupied Windows skill path. That requirement's evidence does not list them.
+ - Windows skill copies (win-claude-skills, review): one retired-files check's title says install accepts a newly managed skill's link. On native Windows the check asserts a refusal instead, so its title reads wrong there.
+ - Retired backups (win-claude-skills, review, found on main too): the dated folder for retired files uses the UTC date. The backup inside a skill folder uses the local date. So the two can name different days.
++- Retired hook removal (win-hook-settings-repair, both reviews; kb-carry review 1 SHOULD-2): when install removes the retired verifier and that empties a Bash-only group, it drops the group whole, with any extra key the owner added (settings.mjs:322). Both reviewers called it contrived.
+ - Hook settings on Windows (win-hook-settings-repair, final review): a carried double-quoted session-start or knowledge entry reads as installed on Windows. So install adds no working entry beside it, and that hook stays dead there. The reviewer inferred this from the code. The older line on carried shapes says only that such entries stay.
+ - Hook settings on Windows (win-hook-settings-repair, land review): on Windows, a carried Mac home path counts as a full path on the current drive. Install rewrites it to run this checkout's hook. It does so even when the owner copied the hook files to that very path.
+ - Checkout spellings (setup-checkout-spelling, wrong-code pairs): no check runs three of the moved compares through a second spelling. They are the two compares for retired hook links and the one that finds node on the Path. Their wrong versions survived. No check loads pi's rulings extension through a second spelling either.
+diff --git a/docs/known-bugs/FEAT-015.md b/docs/known-bugs/FEAT-015.md
+index 168f3f78..30a93ed6 100644
+--- a/docs/known-bugs/FEAT-015.md
++++ b/docs/known-bugs/FEAT-015.md
+@@ -11,12 +11,12 @@
+ - readme-install: the rehearsal redirects only the home, temp, npm and git. A future machine-wide checklist command, such as brew or sudo, would change a local seat's machine. Only a comment above the checklist warns editors.
+ - readme-install: a node manager such as Volta ignores npm's prefix setting. It could send the rehearsal's global install into the real home. The seat infers this; nobody has probed it.
+ - readme-install: the rehearsal covers macOS and, since readme-windows-checklist, Windows. The README has no Linux checklist.
+-- Stale copies at session start (win-stale-copies): the line reaches the agent as session context, not the screen. Nothing checks that the agent tells the user.
++- Stale copies at session start (win-stale-copies, install-notice): the line reaches the agent as session context, not the screen. It tells the agent to run install, and nothing checks that it does. Where install refuses the fix (the settings, retired-backup and plain-file lines below), an agent that obeys reruns install every session.
+ - Stale copies at session start (win-stale-copies, stale-copies-hooks): the check now covers hook links and hook settings too. pi's config and registration, the command links on the path, the shared memory index and retired hooks stay doctor-only.
+ - Stale copies at session start (win-stale-copies, claude-config-dir): the check reads the Claude folder that Claude Code's config-folder variable names, else the default one. A machine installed with the Claude folder option and no such variable gets no line, because the default folder holds no install record. The seat infers this from the code. The plan expected a false line every session.
+-- Stale copies at session start (win-stale-copies): when pi loads the pack from a clone other than the setup checkout, pi shows the line every session. Install alone does not clear it. Doctor's package-source row names the fix.
++- Stale copies at session start (win-stale-copies, install-notice): when pi loads the pack from a clone other than the setup checkout, pi shows the line every session and names that clone's install. An agent that obeys relinks the machine's installed copies to that clone (inferred from the code). Doctor's package-source row names the right fix.
+ - Stale copies at session start (win-stale-copies): on macOS and Linux, a plain file holding the current text still counts as stale, as doctor counts it.
+-- Stale copies at session start (win-stale-copies): pi builders and reviewers carry the stale line too.
++- Stale copies at session start (install-notice): some agents that should not act still get the line, so they are told to run install. A Claude subagent gets it when it compacts: 1 of 4,788 subagent transcripts, on 2026-10-26 (seat count, 2026-11-13). Seat-run claude -p probes that load user settings get it too. So do pi-subagents children that load the parent's extensions (inferred from that package's docs). Launcher builders and reviewers get none: their Claude children load no user hooks, and pi drops the line for launcher roles.
+ - Stale copies at session start (win-stale-copies, pi-seat-live-turn): since pi-seat-live-turn, the install check fails when a fresh install prints the line. No test shows a live session printing it for a stale copy. No test pins the hook's time. The independent check measured about 100 ms more per session start.
+ - Stale copies at session start (win-stale-copies): no test holds settings with another session-start hook and no nana install. So a check that counted any session-start hook as an install would still pass. Only nana's own hook runs the check, so the gap does no harm in use.
+ - Stale copies at session start (stale-copies-hooks): no check pins that the line never names a skill path that does not exist. The seat's wrong-code version of that guard survived. In the tests, a missing skill path occurs only under a linked parent folder. Another branch of the code handles that case first.
+diff --git a/packages/nana-setup/README.md b/packages/nana-setup/README.md
+index d9cef6db..5448d37f 100644
+--- a/packages/nana-setup/README.md
++++ b/packages/nana-setup/README.md
+@@ -80,7 +80,7 @@ The shared-memory SessionStart hook writes its unchanged index before dynamicall
+ 2. Run `node packages/nana-setup/bin/nana-setup.mjs install`.
+ 3. Run `node packages/nana-setup/bin/nana-setup.mjs doctor`.
+ 
+-Session starts report unhealthy installed hook links, hook settings, rules, skills and pi rulings with this checkout's install command. Run `nana-setup project --check` on demand to report an adopted project's objective, frontier, session-log and navigation file health. When install refuses a skill path, the line first names that existing path to move aside; when a linked Claude home or skills folder causes the refusal, it names that linked folder instead. Doctor's ✗ skill rows name the same linked folder, and its final line lists them as a fix by hand when install's dry run completes. Under a linked Claude home or skills folder, doctor's legacy enforcement-flag and scaffolder rows name the linked folder and every present path to move out of the way by hand, because install will not back these up through that folder. Install refuses before any write when the Claude folder, its rules or shared-memory folder, the shared-memory folder's parent, or off Windows its hooks folder is a link whose target cannot be reached. The refusal names the link to move aside, and doctor's final line names that refusal.
++Session starts report unhealthy installed hook links, hook settings, rules, skills and pi rulings, and tell the session to run this checkout's install command. Run `nana-setup project --check` on demand to report an adopted project's objective, frontier, session-log and navigation file health. When install refuses a skill path, the line first asks the user to move that existing path aside; when a linked Claude home or skills folder causes the refusal, it names that linked folder instead. Doctor's ✗ skill rows name the same linked folder, and its final line lists them as a fix by hand when install's dry run completes. Under a linked Claude home or skills folder, doctor's legacy enforcement-flag and scaffolder rows name the linked folder and every present path to move out of the way by hand, because install will not back these up through that folder. Install refuses before any write when the Claude folder, its rules or shared-memory folder, the shared-memory folder's parent, or off Windows its hooks folder is a link whose target cannot be reached. The refusal names the link to move aside, and doctor's final line names that refusal.
+ 
+ Upgrade pi itself with `npm i -g --ignore-scripts @earendil-works/pi-coding-agent@1.4.0 --before=2026-10-23T18:35:54Z`. To stay at the supported floor, use `npm i -g --ignore-scripts @earendil-works/pi-coding-agent@1.0.3 --before=2026-10-05T08:40:00Z`. Pi 1.0.3 through 1.2.0 needs a cutoff from before the next pi release; doctor's `pi dependencies` row reports scoped dependencies installed newer than pi. Both commands are tested in the root CI workflow. Never run targetless `pi update`, `pi update --all` or `pi update --self`; `pi update <source>` and `pi update --extensions` update packages only.
+ 
+diff --git a/packages/nana-setup/lib/stale-copies.mjs b/packages/nana-setup/lib/stale-copies.mjs
+index 555c4b0e..122dc612 100644
+--- a/packages/nana-setup/lib/stale-copies.mjs
++++ b/packages/nana-setup/lib/stale-copies.mjs
+@@ -54,7 +54,7 @@ export function staleNotice(labels, movePaths = []) {
+ 	if (!labels.length) return "";
+ 	const command = `node "${path.join(pkgRoot, "bin", "nana-setup.mjs")}" install`;
+ 	const install = codeSpan(command) ?? "nana-setup install";
+-	if (!movePaths.length) return `${STALE_PREFIX} ${labels.join(", ")} — tell the user; they fix it with ${install}`;
++	if (!movePaths.length) return `${STALE_PREFIX} ${labels.join(", ")} — run ${install}`;
+ 	const moves = movePaths.map((movePath) => codeSpan(movePath) ?? `skill ${path.basename(movePath)}`);
+-	return `${STALE_PREFIX} ${labels.join(", ")} — tell the user; they move ${moves.join(", ")} out of the way, then fix it with ${install}`;
++	return `${STALE_PREFIX} ${labels.join(", ")} — ask the user to move ${moves.join(", ")} out of the way, then run ${install}`;
+ }
+diff --git a/packages/nana-setup/tests/stale-copies.test.mjs b/packages/nana-setup/tests/stale-copies.test.mjs
+index 9e18d5cc..7da3ab46 100644
+--- a/packages/nana-setup/tests/stale-copies.test.mjs
++++ b/packages/nana-setup/tests/stale-copies.test.mjs
+@@ -104,7 +104,7 @@ function unavailableLines(result) {
+ 
+ function labelsFrom(line) {
+ 	const body = line.slice(STALE_PREFIX.length).trimStart();
+-	const labelText = body.split(" — tell the user;")[0];
++	const labelText = body.split(" — ")[0];
+ 	return labelText ? labelText.split(", ") : [];
+ }
+ 
+@@ -364,6 +364,20 @@ const r1605 = currentSectionFacts.every(({ doctor, hasStale, rulings }) => docto
+ // req: R-1605
+ check("R-1605: a rulings copy doctor marks current sets no stale section", r1605, JSON.stringify(currentSectionFacts));
+ 
++const remedyLines = [
++	...brokenCases.flatMap((item) => staleLines(item.hook)),
++	...staleSectionFacts.map(({ stale }) => stale).filter((stale) => typeof stale === "string"),
++];
++const r4350 = remedyLines.every((line) => {
++	const spans = codeSpans(line);
++	if (line.includes("tell the user") || spans.at(-1) !== expectedCommand) return false;
++	if (spans.length === 1) return line.endsWith(` — run \`${expectedCommand}\``);
++	return line.slice(0, line.indexOf("`")).endsWith(" — ask the user to move ") &&
++		line.endsWith(`, then run \`${expectedCommand}\``);
++}) && remedyLines.some((line) => codeSpans(line).length > 1);
++// req: R-4350
++check("R-4350: the stale line tells its reader to run the install and asks the user only to move paths", r4350, JSON.stringify(remedyLines));
++
+ async function repairCase(item) {
+ 	const line = staleLines(item.hook)[0] ?? "";
+ 	const spans = codeSpans(line);

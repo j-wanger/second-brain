@@ -1,0 +1,51 @@
+5805aa2f8a95aecf03fde551a590078165a46739
+Mon Oct 5 19:35:19 2026 -0400
+Astra r1 round 2: confine string mis-lex to its own line, correct Open question 12
+
+Seat probe against cc0061b found the round-1 fix still loses a real edge:
+
+    if (x) /re"/.test(s);      <- `/` mis-lexed as division (regexAllowed false after `)`)
+    import("./a.mjs");         <- real import on the next line -> []  (LOST)
+
+The `/` is read as division, the stray `"` opens a quoted string, and — since
+the string scan did not stop at a line terminator — it ran past the newline
+looking for the next `"`, swallowing the import keyword into "string"
+content along the way.
+
+Fix: a single- or double-quoted string cannot hold a raw LineTerminator (CR,
+LF, U+2028, U+2029) in real JS, so codeMask()'s string scan now stops there
+too, same as a real tokenizer would call this unterminated. An escaped
+line continuation (`\` followed by a real newline) still works, since the
+escape check runs first. Confines the damage to the one bad line; the real
+import on the next line resolves again. Verified against the seat's exact
+probe for both quote kinds, and committed as new R-863 tests in
+packages/nana-pack/tests/code-map.test.mjs and the TS template's own fixture
+test (templates/typescript/template/tests/code-map.test.ts.jinja).
+
+Edge diff on nana-pi re-run after the fix: 245 -> 245, 0 removed, 0 added,
+0 problems both before and after (unchanged from round 1).
+
+What remains, honestly recorded (REQUIREMENTS.md Open question 12, part (c)
+rewritten — round 1's claim that this heuristic only ever produces a rare
+spurious edge, never costs a real one, was false): a `/` mis-lexed as
+division right before a stray BACKTICK cannot be fixed the same way, because
+a backtick legitimately opens template text that CAN span lines. Two
+measured, opposite outcomes from that one root cause, confirmed against
+parseRelativeImports directly (not pinned by any test — the point is to
+record the gap, not to claim either reading as correct):
+``if (x) /re`/.test(s);`` then `import("./a.mjs");` on the next line LOSES
+that edge (the bogus template consumes to EOF); ``if (x) /z`/.test(1);``
+then a `` `mid from "./fake.mjs" post`; `` on the next line ADDS a spurious
+one (an unrelated later backtick closes the bogus template early, resyncing
+to code mode mid-text). The direction is not guaranteed.
+
+Re-verified: requirements-trace rail (801 rows, 0 off form, all passed),
+code-map.test.mjs (all passed), templates-render.test.mjs (68/68),
+npm run map:check (0 problems), rendered TypeScript by hand (pnpm check:
+63/63, 0 biome problems), full npm test once (93 PASS / 1 FAIL — the same
+pre-existing worktree-only readme-check gap; stage-key-persistence did not
+flake).
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_017csAddct6odxmmjefavpCV
+

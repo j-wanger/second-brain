@@ -1,0 +1,264 @@
+diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml
+index de1850c1..8f7b9a4e 100644
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -86,7 +86,7 @@ jobs:
+       NANA_TEST_TIMEOUT_MS: "900000"
+       # chosen: one stable name in each leg's temporary folder, outside the checkout
+       NANA_CI_RECORD_NAME: "nana-suite-record.json"
+-      # contract (R-3820): strictly under 20 minutes; measured per shard, not summed.
++      # contract (R-3820): report-only 20-minute warning; measured per shard, not summed.
+       NANA_CI_SHARD_MAX_SECONDS: "1200"
+     steps:
+       - uses: actions/checkout@v4
+@@ -111,7 +111,7 @@ jobs:
+         if: matrix.os == 'windows-latest'
+         env:
+           NANA_SUITE_RECORD_FILE: ${{ runner.temp }}/${{ env.NANA_CI_RECORD_NAME }}
+-      - name: Check Windows shard wall time
++      - name: Report Windows shard wall time
+         if: ${{ !cancelled() && matrix.os == 'windows-latest' }}
+         env:
+           NANA_SUITE_RECORD_FILE: ${{ runner.temp }}/${{ env.NANA_CI_RECORD_NAME }}
+@@ -124,7 +124,8 @@ jobs:
+           const line = `Windows shard ${record.shard?.index}/${record.shard?.count}: ${seconds}s`;
+           console.log(line);
+           fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${line}\n`);
+-          if (!Number.isFinite(seconds) || seconds < 0 || !(seconds < Number(process.env.NANA_CI_SHARD_MAX_SECONDS))) process.exitCode = 1;
++          if (!Number.isFinite(seconds) || seconds < 0) console.log("::warning::Windows shard wall time is unavailable or invalid");
++          else if (seconds >= Number(process.env.NANA_CI_SHARD_MAX_SECONDS)) console.log(`::warning::${line} exceeds the report-only wall-time bound`);
+           // win-shards wall check end
+           NODE
+       - uses: actions/upload-artifact@v4
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 3aed230c..4b4e26b8 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -1196,9 +1196,9 @@ Reads: A-022 · packages/nana-pack/bin/nana-land.mjs, packages/nana-pack/lib/lan
+ | R-3817 | On main pushes, the CI workflow shall run three Windows suite shards, retain the unsharded macOS and advisory Linux legs, and upload a distinct suite record for each shard. | implemented | `packages/nana-pack/tests/win-shards.test.mjs::M3: CI runs three Windows shards with distinct artifacts and unchanged other legs` |
+ | R-3818 | When Windows legs are present, the land CI check and main CI report shall accept Windows only when every expected shard has a passing job and record, refusing failed, cancelled, skipped or missing shards. | implemented | `packages/nana-pack/tests/win-shards.test.mjs::M4: land and main require every successful Windows shard` |
+ | R-3819 | The land suite proof and main CI report shall continue to accept historical single-record Windows runs. | implemented | `packages/nana-pack/tests/win-shards.test.mjs::M5: historical single-record Windows runs still pass both readers` |
+-| R-3820 | On main push runs, the slowest Windows shard shall finish in under 1200 seconds, with each shard's wall time recorded in the build report. | planned | M6; pending the seat's main push run. |
++| R-3820 | On main push runs, each Windows shard shall report its wall time and warn at 1200 seconds or more without failing the job for runner slowness. | planned | M6; pending the seat's main push run. |
+ | R-3821 | The workflow release job shall depend on all Windows shards succeeding, blocking each failed, cancelled or skipped shard while Linux remains advisory. | implemented | `packages/nana-pack/tests/win-shards.test.mjs::M7: release blocks each failed cancelled or skipped Windows shard and Linux stays advisory` |
+-| R-3822 | On partial reruns, the land CI check and main CI report shall select each shard's latest execution and count each file once, accepting a carried successful shard but refusing a later failed execution or missing latest record. | implemented | `packages/nana-pack/tests/win-shards.test.mjs::M8: partial reruns select the latest execution per shard and count each file once` |
++| R-3822 | On partial reruns, the land CI check and main CI report shall select each shard's latest execution and count each file once, accepting a carried successful shard whose job started before its newest record was created regardless of reported attempt number, but refusing a later failed execution or missing latest record, including when the job start time is absent. | implemented | `packages/nana-pack/tests/win-shards.test.mjs::M8: partial reruns select the latest execution per shard and count each file once` |
+ | R-3823 | With two runner jobs, sharded timestamp fixtures shall execute every assigned file exactly once and no unassigned file, overlap ordinary files and isolate RUN_ALONE files, including on native Windows CI. | implemented | `packages/nana-pack/tests/win-shards.test.mjs::M9: real sharded two-job runner executes only assigned files and isolates RUN_ALONE` |
+ | R-3824 | On pull requests the workflow shall run only macOS and Linux suites and macOS ceiling and floor install checks, while main pushes run every leg including three Windows shards and both Windows install checks. | implemented | `packages/nana-pack/tests/win-main-only.test.mjs::M10: PR matrices omit Windows and main push matrices include every leg` |
+ | R-3825 | In nana-pi, the lane CI check shall accept passing required non-Windows legs without Windows, using macOS suite proof even on Windows seats, refuse failed, cancelled or missing required macOS legs, and keep Linux advisory. | implemented | `packages/nana-pack/tests/win-main-only.test.mjs::M11: lanes require macOS legs but not Windows and Linux stays advisory` |
+diff --git a/docs/code-map.md b/docs/code-map.md
+index 27c71fb4..d83a6c27 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -4534,7 +4534,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **errors** — Assertion failures set exit code 1.
+ - **callers** — —
+ - **callees** — `packages/nana-pack/lib/ci-records.mjs`, `packages/nana-pack/lib/land-ci.mjs`, `packages/nana-pack/lib/main-ci.mjs`, `packages/nana-pack/lib/test-runner-config.mjs`, `packages/nana-pack/tests/land-fixtures.mjs`, `packages/nana-pack/tests/tmp-dir.mjs`, `scripts/test.mjs`
+-- **unresolved launches** — line 58: spawnSync; binding line 104; binding line 181 · line 137: spawnSync
++- **unresolved launches** — line 58: spawnSync; binding line 104; binding line 183 · line 137: spawnSync
+ 
+ ### `packages/nana-pack/tests/win32-launch.test.mjs`
+ 
+diff --git a/docs/reviews/win-shards-2026-11-07/build3-green.log b/docs/reviews/win-shards-2026-11-07/build3-green.log
+new file mode 100644
+index 00000000..dd40d990
+--- /dev/null
++++ b/docs/reviews/win-shards-2026-11-07/build3-green.log
+@@ -0,0 +1,9 @@
++PASS M1: real file shards are stable disjoint and complete across path spellings
++PASS M2: bad shards refuse before any file executes
++PASS M3: CI runs three Windows shards with distinct artifacts and unchanged other legs
++PASS M4: land and main require every successful Windows shard
++PASS M5: historical single-record Windows runs still pass both readers
++PASS M6: CI reports each Windows shard's wall time and warns without failing at 20 minutes
++PASS M7: release blocks each failed cancelled or skipped Windows shard and Linux stays advisory
++PASS M8: partial reruns select the latest execution per shard and count each file once
++PASS M9: real sharded two-job runner executes only assigned files and isolates RUN_ALONE
+diff --git a/docs/reviews/win-shards-2026-11-07/build3-map-check.log b/docs/reviews/win-shards-2026-11-07/build3-map-check.log
+new file mode 100644
+index 00000000..c655f9f0
+--- /dev/null
++++ b/docs/reviews/win-shards-2026-11-07/build3-map-check.log
+@@ -0,0 +1 @@
++code map: 570 modules over scripts, apps/desk, apps/bench, packages/nana-pack/lib, packages/nana-pack/bin, packages/nana-pack/extensions, packages/nana-knowledge/lib, packages/nana-knowledge/bin, packages/nana-knowledge/extensions, packages/nana-stage/lib, packages/nana-stage/extensions, packages/nana-setup/lib, packages/nana-setup/bin, packages/nana-setup/claude/hooks, packages/nana-pack/tests, packages/nana-knowledge/tests, packages/nana-stage/tests, packages/nana-setup/tests, apps/desk/test, apps/bench/test; 0 without a usable contract header; 0 problem(s)
+diff --git a/docs/reviews/win-shards-2026-11-07/build3-readme-check.log b/docs/reviews/win-shards-2026-11-07/build3-readme-check.log
+new file mode 100644
+index 00000000..f26245a2
+--- /dev/null
++++ b/docs/reviews/win-shards-2026-11-07/build3-readme-check.log
+@@ -0,0 +1 @@
++readme: 926 claims checked; 0 problem(s)
+diff --git a/docs/reviews/win-shards-2026-11-07/build3-report.md b/docs/reviews/win-shards-2026-11-07/build3-report.md
+new file mode 100644
+index 00000000..a4ba68bb
+--- /dev/null
++++ b/docs/reviews/win-shards-2026-11-07/build3-report.md
+@@ -0,0 +1,36 @@
++# Build 3 — round 1 fixes
++
++## Closures
++
++- MUST: shard carry-forward now uses job start time versus the newest artifact creation time, independently of reported attempt. Missing start time does not prove carry-forward.
++- SHOULD 1: Windows shard wall time prints to the log and summary; reaching 1200 seconds emits a warning, not a failing exit.
++
++## Files and rows
++
++- `REQUIREMENTS.md`: clarified R-3822 carry-forward and missing-start behavior; changed R-3820 to report-only. R-3820 remains planned pending printed hosted times from the seat.
++- `packages/nana-pack/lib/land-ci.mjs`: removed the attempt-metadata restriction on timestamp carry-forward.
++- `.github/workflows/ci.yml`: replaced wall-time failure with a warning; retained printed shard times.
++- `packages/nana-pack/tests/win-shards.test.mjs`: existing shared fixture now reports attempt 2 for every Windows job, with earlier starts for carried jobs. M4 consequently exercises that shape too. M8 retains failed/missing latest record refusals and adds absent-start refusal. M6 now requires successful exits and boundary warnings at 1200 and 1200.1 seconds, with no warning at 1199.9 seconds. No new tests or tunables.
++- `docs/code-map.md`: regenerated after the source change.
++
++## Wrong-code / fixed-code pairs
++
++The updated existing tests ran against unchanged production code first. `node packages/nana-pack/tests/win-shards.test.mjs` exited 1: M4 and M8 rejected valid carried shards, and M6 rejected the old failing wall-time step. After the fixes, the same command exited 0 with all nine checks passing. Assertions were not inverted for mutation proof.
++
++Evidence: `build3-wrong-first.log` and `build3-green.log` in this directory.
++
++## Verification
++
++- `node scripts/test.mjs win-shards ci-records land-ci main-ci`: exit 0; 7 files PASS; 37 checks pass, 0 fail, 0 skip (`build3-touched.log`).
++- `node scripts/test.mjs test-runner`: exit 0; 2 files PASS; 64 checks pass, 0 fail, 0 skip (`build3-test-runner.log`).
++- `node scripts/code-map.mjs --impact packages/nana-pack/lib/land-ci.mjs`: exit 0 before editing. Reviewed callers include ci-records, main-ci, land CI proof and nana-land; no API signatures changed and no callers needed changes.
++- Initial map check exited 1 for a stale map. `node scripts/code-map.mjs --write` exited 0; final `node scripts/code-map.mjs --check` exited 0 (`build3-map-check.log`).
++- `node scripts/readme-check.mjs`: exit 0 (`build3-readme-check.log`).
++- `node scripts/requirements-tree.mjs`: exit 0 (`build3-req-tree.log`).
++- `git diff --check`: exit 0.
++
++## Scope
++
++Card: fix names no Precedent section. No helper was added or copied; no precedent departures. Read the full FEAT-008 known-bug file; no listed known bug was changed or closed. The pre-existing unsharded missing-start residual remains outside this fix.
++
++SHOULD 2, SHOULD 3 and review notes were not acted on, as directed. No HANDOFF, known-bug file, session archive or issue was changed. CI covers the full suite under AGENTS.md; no local full run, push, CI read, model session or subagent. Hosted Windows timings remain for the seat.
+diff --git a/docs/reviews/win-shards-2026-11-07/build3-req-tree.log b/docs/reviews/win-shards-2026-11-07/build3-req-tree.log
+new file mode 100644
+index 00000000..f2166b5b
+--- /dev/null
++++ b/docs/reviews/win-shards-2026-11-07/build3-req-tree.log
+@@ -0,0 +1,2 @@
++requirements tree: 0 problems; rows 2602; features 43
++deliverables: 21 of 23 made and read by code, 15 more parked
+diff --git a/docs/reviews/win-shards-2026-11-07/build3-test-runner.log b/docs/reviews/win-shards-2026-11-07/build3-test-runner.log
+new file mode 100644
+index 00000000..82b9507d
+--- /dev/null
++++ b/docs/reviews/win-shards-2026-11-07/build3-test-runner.log
+@@ -0,0 +1,4 @@
++PASS  packages/nana-pack/tests/test-runner-parallel.test.mjs  11 pass  33.5s
++PASS  packages/nana-pack/tests/test-runner.test.mjs           53 pass  30.2s
++
++2 files: 2 PASS, 0 FAIL, 0 SKIP, 0 WARN · checks: 64 pass, 0 fail, 0 skip · 64.0s
+diff --git a/docs/reviews/win-shards-2026-11-07/build3-touched.log b/docs/reviews/win-shards-2026-11-07/build3-touched.log
+new file mode 100644
+index 00000000..6d675595
+--- /dev/null
++++ b/docs/reviews/win-shards-2026-11-07/build3-touched.log
+@@ -0,0 +1,9 @@
++PASS  packages/nana-pack/tests/ci-records.test.mjs       6 pass  3.3s
++PASS  packages/nana-pack/tests/land-ci-edge.test.mjs     2 pass  18.2s
++PASS  packages/nana-pack/tests/land-ci-read.test.mjs     6 pass  14.5s
++PASS  packages/nana-pack/tests/land-ci-records.test.mjs  7 pass  12.4s
++PASS  packages/nana-pack/tests/land-ci-suite.test.mjs    6 pass  27.9s
++PASS  packages/nana-pack/tests/main-ci.test.mjs          1 pass  0.1s
++PASS  packages/nana-pack/tests/win-shards.test.mjs       9 pass  10.6s
++
++7 files: 7 PASS, 0 FAIL, 0 SKIP, 0 WARN · checks: 37 pass, 0 fail, 0 skip · 87.3s
+diff --git a/docs/reviews/win-shards-2026-11-07/build3-wrong-first.log b/docs/reviews/win-shards-2026-11-07/build3-wrong-first.log
+new file mode 100644
+index 00000000..e756c736
+--- /dev/null
++++ b/docs/reviews/win-shards-2026-11-07/build3-wrong-first.log
+@@ -0,0 +1,27 @@
++PASS M1: real file shards are stable disjoint and complete across path spellings
++PASS M2: bad shards refuse before any file executes
++PASS M3: CI runs three Windows shards with distinct artifacts and unchanged other legs
++FAIL M4: land and main require every successful Windows shard AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++
++false !== true
++
++    at file://./packages/nana-pack/tests/win-shards.test.mjs:119:35
++    at check (file://./packages/nana-pack/tests/win-shards.test.mjs:28:14)
++    at file://./packages/nana-pack/tests/win-shards.test.mjs:118:7
++PASS M5: historical single-record Windows runs still pass both readers
++FAIL M6: CI reports each Windows shard's wall time and warns without failing at 20 minutes AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++
++1 !== 0
++
++    at file://./packages/nana-pack/tests/win-shards.test.mjs:138:10
++    at check (file://./packages/nana-pack/tests/win-shards.test.mjs:28:14)
++    at file://./packages/nana-pack/tests/win-shards.test.mjs:130:7
++PASS M7: release blocks each failed cancelled or skipped Windows shard and Linux stays advisory
++FAIL M8: partial reruns select the latest execution per shard and count each file once AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++
++false !== true
++
++    at file://./packages/nana-pack/tests/win-shards.test.mjs:162:47
++    at check (file://./packages/nana-pack/tests/win-shards.test.mjs:28:14)
++    at file://./packages/nana-pack/tests/win-shards.test.mjs:161:7
++PASS M9: real sharded two-job runner executes only assigned files and isolates RUN_ALONE
+diff --git a/packages/nana-pack/lib/land-ci.mjs b/packages/nana-pack/lib/land-ci.mjs
+index 006a4710..aa39cedb 100644
+--- a/packages/nana-pack/lib/land-ci.mjs
++++ b/packages/nana-pack/lib/land-ci.mjs
+@@ -109,10 +109,10 @@ export function ciSuiteLegs(result) {
+ 		for (const [index, item] of members) {
+ 			const job = jobs.get(index), record = item.record;
+ 			if (!job || job.status !== CI_DONE_STATUS || job.conclusion !== CI_PASS_CONCLUSION) problems.push(`${item.leg}: shard job did not pass`);
+-			// A carried job keeps its own run_attempt. With absent attempt metadata, only an
+-			// older started_at proves carry-forward; no timestamp must fail closed.
++			// GitHub can report the newest run_attempt even for carried jobs.
++			// Only an older started_at proves carry-forward; no timestamp fails closed.
+ 			const latestAttempt = Number(job?.run_attempt ?? run.run_attempt);
+-			const carried = job?.run_attempt === undefined && Date.parse(job?.started_at) < Date.parse(item.artifact?.created_at);
++			const carried = Date.parse(job?.started_at) < Date.parse(item.artifact?.created_at);
+ 			if (latestAttempt > item.attempt && !carried) problems.push(`${item.leg}: attempt ${latestAttempt} left no record`);
+ 			if (record.shard?.index !== index || record.shard?.count !== count) problems.push(`${item.leg}: record shard identity differs`);
+ 			if (record.platform !== members[0][1].record.platform || !Array.isArray(record.filters) || record.filters.length || !finalFiles(record).length || record.exitCode !== 0 || record.unnamedFailures?.length || finalFiles(record).some((file) => file.label === "FAIL")) problems.push(`${item.leg}: shard record did not pass an unfiltered suite`);
+diff --git a/packages/nana-pack/tests/win-shards.test.mjs b/packages/nana-pack/tests/win-shards.test.mjs
+index 9108f25b..7b6844e6 100644
+--- a/packages/nana-pack/tests/win-shards.test.mjs
++++ b/packages/nana-pack/tests/win-shards.test.mjs
+@@ -63,11 +63,11 @@ function execute(root, args, record = path.join(td, "record.json")) {
+ const run = { id: 71, workflow_id: 1, run_number: 1, run_attempt: 2, name: "ci", head_sha: sha, head_branch: "main", path: ".github/workflows/ci.yml", event: "push", status: "completed", conclusion: "success" };
+ const leg = (index) => `windows-latest-shard-${index}-of-3`;
+ const value = (index, failed = false) => ({ schema: 1, platform: "win32", filters: [], shard: { index, count: 3 }, files: [{ path: `file-${index}.test.mjs`, label: failed ? "FAIL" : "PASS", seconds: index }], unnamedFailures: [], exitCode: failed ? 1 : 0, jobs: 4, wallSeconds: index * 10, fileTimeoutMs: 900000 });
+-function ciFixture({ old = false, outcome = "success", absent, rerun, missingLatest = false, reversed = false } = {}) {
++function ciFixture({ old = false, outcome = "success", absent, rerun, missingLatest = false, reversed = false, noStart = false } = {}) {
+ 	const items = old ? [{ leg: "windows-latest", attempt: 1, record: { ...value(1), shard: undefined } }] : [1, 2, 3].filter((i) => i !== absent).map((i) => ({ leg: leg(i), attempt: 1, record: value(i, rerun === i ? !reversed : outcome === "failure" && i === 2) }));
+ 	if (rerun && !missingLatest) items.push({ leg: leg(rerun), attempt: 2, record: value(rerun, reversed) });
+ 	items.push(...["macos-latest", "ubuntu-latest"].map((leg) => ({ leg, attempt: 1, record: { ...value(1), platform: leg === "macos-latest" ? "darwin" : "linux", shard: undefined } })));
+-	const jobs = (old ? ["windows-latest"] : [leg(1), leg(2), leg(3)]).filter((name) => name !== leg(absent)).map((name) => ({ name: `suite (${name})`, status: "completed", conclusion: name === leg(rerun) ? (reversed ? "failure" : "success") : name === leg(2) ? outcome : "success", run_attempt: name === leg(rerun) ? 2 : 1 }));
++	const jobs = (old ? ["windows-latest"] : [leg(1), leg(2), leg(3)]).filter((name) => name !== leg(absent)).map((name) => ({ name: `suite (${name})`, status: "completed", conclusion: name === leg(rerun) ? (reversed ? "failure" : "success") : name === leg(2) ? outcome : "success", run_attempt: run.run_attempt, started_at: noStart ? undefined : `2026-11-07T0${name === leg(rerun) ? 2 : 0}:30:00Z` }));
+ 	jobs.push(...["macos-latest", "ubuntu-latest"].map((name) => ({ name: `suite (${name})`, status: "completed", conclusion: "success", run_attempt: 1 })), ...["macos-latest", "windows-latest"].flatMap((os) => ["ceiling", "floor"].map((pi) => ({ name: `install-check (${os}, ${pi})`, status: "completed", conclusion: "success", run_attempt: 1 }))));
+ 	const artifacts = items.map((item, i) => ({ id: i + 1, name: `suite-record-${item.leg}-${item.attempt}`, created_at: `2026-11-07T0${item.attempt}:00:00Z` }));
+ 	const runGit = (_cwd, args) => ({ status: 0, stdout: args[0] === "remote" ? "https://github.com/example/project.git\r\n" : sha });
+@@ -127,15 +127,17 @@ await check("M5: historical single-record Windows runs still pass both readers",
+ 	const result = ciFixture({ old: true }); assert.equal(result.proof.ok, true); assert.equal(result.main.red, false); assert.equal(result.land.code, 0, result.land.text); assert.equal(result.land.suiteRan, false);
+ });
+ // req-candidate: R-3820 (the seat must still measure this lane's real hosted CI run)
+-await check("M6: CI measures and enforces each Windows shard's under-20-minute wall time", () => {
++await check("M6: CI reports each Windows shard's wall time and warns without failing at 20 minutes", () => {
+ 	assert.match(workflow, /NANA_CI_SHARD_MAX_SECONDS: "1200"/);
+ 	const script = workflow.match(/\/\/ win-shards wall check begin\n([\s\S]*?)\n\s*\/\/ win-shards wall check end/)?.[1]; assert(script, "wall check exists");
+ 	const source = script.split("\n").map((line) => line.replace(/^ {10}/, "")).join("\n");
+ 	const record = path.join(td, "wall.json"), summary = path.join(td, "summary.md");
+-	for (const [seconds, expected] of [[1199.9, 0], [1200, 1], [1200.1, 1]]) {
++	for (const [seconds, warning] of [[1199.9, false], [1200, true], [1200.1, true]]) {
+ 		fs.writeFileSync(record, JSON.stringify({ wallSeconds: seconds }));
+ 		const result = spawnSync(process.execPath, ["--input-type=module", "-e", source], { encoding: "utf8", timeout: 10000, env: { ...process.env, NANA_SUITE_RECORD_FILE: record, GITHUB_STEP_SUMMARY: summary, NANA_CI_SHARD_MAX_SECONDS: "1200" } });
+-		assert.equal(result.status, expected, result.stderr); assert(fs.readFileSync(summary, "utf8").includes(String(seconds)));
++		assert.equal(result.status, 0, result.stderr); assert.match(result.stdout, new RegExp(`${seconds}s`));
++		assert.equal(result.stdout.includes("::warning::"), warning, result.stdout);
++		assert(fs.readFileSync(summary, "utf8").includes(String(seconds)));
+ 	}
+ });
+ // req: R-3821
+@@ -159,7 +161,7 @@ await check("M7: release blocks each failed cancelled or skipped Windows shard a
+ await check("M8: partial reruns select the latest execution per shard and count each file once", () => {
+ 	const good = ciFixture({ rerun: 2 }); assert.equal(good.proof.ok, true); assert.equal(good.main.red, false); assert.equal(good.land.code, 0, good.land.text); assert.equal(good.land.suiteRan, false);
+ 	assert.deepEqual(good.proof.records[0].record.files.map((f) => f.path).sort(), ["file-1.test.mjs", "file-2.test.mjs", "file-3.test.mjs"]);
+-	for (const options of [{ rerun: 2, reversed: true }, { rerun: 2, missingLatest: true }]) { const result = ciFixture(options); assert.equal(result.proof.ok, false); assert.equal(result.main.red, true); assert.equal(result.land.code, 1, result.land.text); assert.equal(result.land.suiteRan, false); assert(result.unchanged); }
++	for (const options of [{ rerun: 2, reversed: true }, { rerun: 2, missingLatest: true }, { rerun: 2, noStart: true }]) { const result = ciFixture(options); assert.equal(result.proof.ok, false); assert.equal(result.main.red, true); assert.equal(result.land.code, 1, result.land.text); assert.equal(result.land.suiteRan, false); assert(result.unchanged); }
+ });
+ // req: R-3823
+ await check("M9: real sharded two-job runner executes only assigned files and isolates RUN_ALONE", () => {

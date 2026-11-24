@@ -1,0 +1,1031 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index f2b81943..b5b3c67c 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -2506,7 +2506,7 @@ Also applies: R-458, R-459
+ 
+ | ID | Requirement | Status | Evidence |
+ |---|---|---|---|
+-| R-164 | Exactly one command shall be registered, named reload-runtime, carrying a description and not colliding with a pi built-in. | implemented | `packages/nana-pack/tests/lifecycle-reload.test.mjs::a: exactly one command is registered`, `packages/nana-pack/tests/lifecycle-reload.test.mjs::a: named reload-runtime`, `packages/nana-pack/tests/lifecycle-reload.test.mjs::a: does not collide with a pi built-in command`, `packages/nana-pack/tests/lifecycle-reload.test.mjs::a: carries a description (desk completion and TUI autocomplete both show it)` |
++| R-164 | Exactly one command shall be registered, named reload-runtime, carrying a description and not colliding with a pi built-in. | implemented | `packages/nana-pack/tests/lifecycle-reload.test.mjs::a: exactly one command is registered`, `packages/nana-pack/tests/lifecycle-reload.test.mjs::a: named reload-runtime`, `packages/nana-pack/tests/lifecycle-reload.test.mjs::a: does not collide with a pi built-in command`, `packages/nana-pack/tests/lifecycle-reload.test.mjs::a: carries a description (TUI autocomplete shows it)` |
+ | R-165 | WHEN /reload-runtime runs, it shall call ctx.reload() exactly once and return nothing. | implemented | `packages/nana-pack/tests/lifecycle-reload.test.mjs::b: the handler calls ctx.reload() exactly once`, `packages/nana-pack/tests/lifecycle-reload.test.mjs::b: …and returns nothing (terminal — no work on a stale ctx)` |
+ | R-419 | WHEN pi has not accepted a prompt within the detach window, the route shall answer pending with its own prompt id. | untested | Shared app prompt transport remains; its former desk-route harness retired with the page. No surviving test pins detachment. |
+ | R-479 | WHEN pi has not accepted a prompt within the detach window, the route shall later broadcast exactly one settled event for that prompt. | untested | split from R-419 2026-10-04 (EARS form batch C): no recorded red mutation per named condition; 6b worklist |
+@@ -3215,7 +3215,7 @@ Reads: A-009 · packages/nana-pack/lib/suite-records.mjs
+ | R-1322 | The mutation runner shall create and reset its scratch worktrees with `core.autocrlf` off, so each holds the committed bytes. | retired | Removed 2026-11-07: seat mutation runner retired. Former evidence: `packages/nana-pack/tests/mutation-runner.test.mjs::R-1322: a scratch worktree from a repository with core.autocrlf=true holds the committed LF bytes, and a pair whose anchor spans a line break applies` |
+ | R-1380 | WHERE the platform is win32, the test runner shall SKIP each test file on the declared Windows skip list without starting it, printing that file's declared reason. | implemented | `packages/nana-pack/tests/test-runner.test.mjs::R-1380: win32 SKIPs each file on the declared Windows skip list with its reason and never starts it` |
+ | R-1381 | WHERE the platform is not win32, the test runner shall run each test file on the declared Windows skip list. | implemented | `packages/nana-pack/tests/test-runner.test.mjs::R-1381: off win32 each file on the declared Windows skip list runs` |
+-| R-1382 | WHERE the platform is win32, the test runner shall run each desk or bench test file that is not on the declared Windows skip list and whose other declared preconditions hold. | implemented | `packages/nana-pack/tests/test-runner.test.mjs::R-1382: win32 still runs each desk and bench file off the declared Windows skip list` |
++| R-1382 | WHERE the platform is win32, the test runner shall run each bench test file that is not on the declared Windows skip list and whose other declared preconditions hold. | implemented | `packages/nana-pack/tests/test-runner.test.mjs::R-1382: win32 still runs each bench file off the declared Windows skip list` |
+ | R-1383 | The declared Windows skip list shall name only test files the runner collects from package tests directories or apps/desk/test or apps/bench/test. | implemented | `packages/nana-pack/tests/test-runner.test.mjs::R-1383: the declared Windows skip list names only collected test files` |
+ | R-1470 | WHEN `--jobs=N` is given, the test runner shall keep up to N test files running at once, starting the next collected file as soon as a running one ends and never running more than N. | implemented | `packages/nana-pack/tests/test-runner-parallel.test.mjs::R-1470: --jobs=2 and --jobs=3 keep exactly that many files running and never more, and a freed slot starts the next file while a longer one still runs` |
+ | R-1471 | WHEN `--jobs=N` is given, the test runner shall report each file's label, check counts and failing-line excerpt, the warnings, the failed-file list, the self-test verdict, the totals and the exit code exactly as the same run without `--jobs`, apart from timings and the order of file blocks. | implemented | `packages/nana-pack/tests/test-runner-parallel.test.mjs::R-1471: a parallel run that overlaps reports every label, count, excerpt, warning, failed name, self-test verdict, total and exit code exactly as a serial run` |
+@@ -3307,7 +3307,7 @@ Artifact: A-036 · requirements skill · tracked: packages/nana-pack/skills/requ
+ | R-2514 | WHEN a HANDOFF heading starts with "Open for" and a space, the product report shall list that section's entries as asks. | implemented | `packages/nana-pack/tests/product-report.test.mjs::an Open for heading with any name is read as the asks section` |
+ | R-2515 | WHEN a HANDOFF heading starts with "Open for" and a space, the frontier report shall apply its open-tag, misplaced-landed, overdue-date, section-order and read-window checks to that section. | implemented | `packages/nana-pack/tests/frontier.test.mjs::an Open for heading with any name gets every live-section check` |
+ | R-2516 | WHEN a transcript attaches the shipped writing rule under any "Writing for" title, the trial extractor shall count that session as rule-attached. | retired | `packages/nana-pack/tests/writing-trial-extractor.test.mjs::a rule attached under any Writing for title counts as attached` |
+-| R-2518 | The identity scan config shall hold only entries pinned by one of the sealed manifests, whose pin recomputes from the tracked bytes, or one of the sealed frozen-desk entries with its sealed counts. | implemented | `packages/nana-pack/tests/identity-scan.test.mjs::every allowlist entry is byte-pinned or frozen-desk` |
++| R-2518 | The identity scan config shall hold only entries pinned by one of the sealed manifests, whose pin recomputes from the tracked bytes. | implemented | `packages/nana-pack/tests/identity-scan.test.mjs::every allowlist entry is byte-pinned` |
+ | R-2519 | IF the identity scan is run with `--write-allowlist`, THEN it shall exit 2 and leave the config's bytes unchanged. | implemented | `packages/nana-pack/tests/identity-scan.test.mjs::the scan refuses to rewrite its allowlist` |
+ | R-2520 | WHEN git lists more than 1 MiB of tracked paths, the identity scan shall scan every tracked file. | implemented | `packages/nana-pack/tests/identity-scan.test.mjs::the scan reads a tracked list over 1 MiB` |
+ | R-2521 | WHEN a decision block names the owner by the first identity word or by a role word, the trial extractor shall count the block's fifth rubric part as present. | retired | `packages/nana-pack/tests/writing-trial-extractor.test.mjs::a decision naming the owner by name or by role scores its fifth part`; `packages/nana-pack/tests/writing-trial-extractor.test.mjs::seal: the extractor's owner word digest` |
+diff --git a/apps/desk/README.md b/apps/desk/README.md
+deleted file mode 100644
+index d6483820..00000000
+--- a/apps/desk/README.md
++++ /dev/null
+@@ -1,111 +0,0 @@
+-# Desk app host
+-
+-The desk process is a local app host for manifest-configured apps. The desk page was retired.
+-Its main port serves a short retired-page note with links to the configured apps.
+-The app listeners, stage page, signed blocks and launchd service remain.
+-
+-## Install and run
+-
+-The host has no package.json, build step or npm dependencies of its own.
+-It requires Node ≥ 22.19 and a globally installed `@earendil-works/pi-coding-agent`.
+-The host spawns pi in RPC mode; it no longer imports pi's transcript parser at startup.
+-
+-```bash
+-node apps/desk/server.mjs
+-# http://127.0.0.1:7317 (DESK_PORT overrides it; 4317 is reserved for OTLP)
+-```
+-
+-`nana-setup install --desk` still installs the opt-in macOS launchd service.
+-Doctor still checks that service, and uninstall still removes it.
+-Follow the [setup update and removal runbook](../../packages/nana-setup/README.md#updating-and-removing)
+-before updating a checkout used by a running service.
+-The running process uses the code it loaded at launch; restart it to load an update.
+-
+-## App manifests
+-
+-The host reads `~/.pi/agent/apps/<name>.json`, or the directory named by `DESK_APPS_DIR`, at startup.
+-Each valid manifest gets its own loopback port and browser origin.
+-Names use lowercase letters, digits and hyphens. Tools must be a non-empty allowlist.
+-
+-```json
+-{
+-  "port": 7320,
+-  "cwd": "~/my-app",
+-  "title": "My app",
+-  "tools": ["read"],
+-  "extensions": [],
+-  "skills": [],
+-  "trust": "no-approve"
+-}
+-```
+-
+-`extensions` accepts existing paths and pi's literal `builtin:<name>` references.
+-`page` optionally names an app-owned directory containing index.html, app.js and app.css.
+-Without it, the listener serves the kit stage page.
+-`data` optionally maps route keys to fixed command argument arrays, run in the app cwd.
+-`quick` contains label/prompt pairs, and `mutating` names tools whose completion triggers an app refresh.
+-`session` resumes an existing file; the host atomically updates it from the child's reported session file.
+-Production apps use stable ports; test fixtures request zero and read the bound ports from `GET /api/apps`.
+-
+-## Runtime surface matrix
+-
+-| Surface | Resources and behavior | Trust step |
+-|---|---|---|
+-| App child | Only manifest-listed skills and extensions load. No nana-pack surfaces load unless the manifest lists their extensions. `--no-skills` and `--no-extensions` disable discovery; list `builtin:mcp` explicitly when needed. | `/trust` is TUI-only: open the project in pi's terminal, run `/trust`, then restart the session. |
+-
+-The active agent directory is `PI_CODING_AGENT_DIR`, otherwise `~/.pi/agent`.
+-Relative overrides resolve once against the host's startup cwd and reach every child as an absolute path.
+-The manifest directory and stage-key store remain fixed under `~/.pi/agent`, independent of that override.
+-
+-## Contract notes
+-
+-- The main port serves only the retired note at `/` and `/index.html`, plus `GET /api/apps`.
+-  Removed desk-page APIs return 404 for requests that pass the boundary rules.
+-- Each app listener serves its page, shared stage assets and only its own app routes:
+-  session, events, prompt, ui-response, abort, entries, manifest and data commands.
+-  No general spawn, settings editor, transcript rail, rename, fork, export or RPC passthrough remains.
+-- Every listener enforces its own loopback Host and mutating-request Origin/JSON rules.
+-  A foreign Host or Origin receives 403. An absent Host or Origin remains valid for non-browser clients.
+-  These rules are browser guards, not authentication. Do not proxy or port-forward the host.
+-- A manifest fixes the child's cwd, tools, extensions, skills and one-run trust choice.
+-  Session-start request bodies cannot widen that declaration. Prompts wait for reported tool readiness.
+-- Stage assets retain theme tokens, markdown, tool cards and extension dialogs.
+-  Dialogs stay above the chat drawer and remain visible when that drawer closes.
+-- Stage keys remain one record per session header id under `~/.pi/agent/nana-desk/stage-keys/`.
+-  Restart and file rename reuse the latest issued key. Ledger reads verify against the child's key
+-  plus the session's recorded keys. Live blocks must match that child and the carrying tool event.
+-  Forged entries are redacted without removing their ancestry nodes.
+-- The stage-key store retains its existing limits: eight keys per session, private file modes,
+-  atomic replacement and best-effort persistence. Hygiene prunes only this host's sessions root,
+-  only after a successful, non-empty enumeration.
+-- Existing transport caps remain: 64 MiB decoded child lines, 8 MiB retained SSE output per client,
+-  64 pending RPCs per child, and 8 MiB stdout per data command. Oversized lines are dropped;
+-  slow clients disconnect; excess RPCs fail fast; oversized data commands are killed.
+-- App opens and prompts write privacy-bounded `desk_usage` lines to stdout, with exactly
+-  ts, event, surface and action. The retired note writes no usage line.
+-
+-## Known limits
+-
+-- Loopback is not a sandbox. Local processes running as the user can control apps and read signing keys.
+-- Session identity is child-reported, not cryptographically authenticated. Records are per session, not per app.
+-- Stage-key I/O and session enumeration remain synchronous. A hung filesystem stalls the process.
+-- Simultaneous writers to one session record can lose an addition; there is no cross-process lock.
+-- Failed key persistence preserves live verification but can lose continuity after restart.
+-  Unknown, lost or aged-out keys leave old blocks redacted.
+-- The child status, widget and unanswered-dialog maps remain unbounded.
+-- Extension commands can change sessions through prompts. No host fork/clone route remains to inherit keys.
+-- POSIX termination signals the named process, not all descendants. Windows uses taskkill's tree termination.
+-- Existing pi resolver and installed-pi probe tests retain their declared Windows skips.
+-  The manifest listener, Host, Origin, persistence, usage and retirement tests run there.
+-
+-## Tests
+-
+-```bash
+-node scripts/test.mjs apps/desk
+-```
+-
+-Unit tests use temporary homes and deterministic RPC stubs. The retirement test's browser cases
+-need Playwright (`playwright` or `playwright-core`) plus Chromium; `PW_ROOT` points to its project.
+-Those two cases declare a skip without browser tooling; all HTTP and persistence cases still run.
+-The remaining stage e2e suites run manually and use the same Playwright dependency.
+-`pi-session.mjs` keeps its resolver exports for existing consumers and resolver tests.
+diff --git a/apps/desk/apps.mjs b/apps/desk/apps.mjs
+deleted file mode 100644
+index 55053dc0..00000000
+--- a/apps/desk/apps.mjs
++++ /dev/null
+@@ -1,442 +0,0 @@
+-/**
+- * @module apps/desk/apps.mjs
+- * @purpose Run one dedicated loopback listener per app manifest, each its own browser origin
+- *  carrying only the routes a stage page needs.
+- * @inputs the apps dir of <name>.json manifests (default ~/.pi/agent/apps, DESK_APPS_DIR); the
+- *  desk server's child primitives via `deps`; static `dirs` (kit stage page, /desk-client.mjs,
+- *  /md.js, /blocks.mjs from packages/nana-stage, an optional manifest `page` dir); env HOME,
+- *  DESK_READY_BOUND_MS, DESK_DATA_TIMEOUT_MS, DESK_DATA_OUTPUT_CAP
+- * @outputs exports
+- *  verifiedBlocks/loadManifests/normalizeManifest/writeManifestSession/startAppListeners; usage
+- *  lines through injected deps; serves each app's page plus /api/session, /api/events (SSE), /api/prompt, /api/ui-response,
+- *  /api/abort, /api/entries, /api/manifest and POST /api/data/<key>; rewrites the manifest's
+- *  `session` atomically after a spawn
+- * @effects disk (reads manifests, rewrites the manifest session file), process (spawns the app's
+- *  pi child and the manifest's data commands), network (one 127.0.0.1 listener per app)
+- * @errors per-route JSON {error} at 400/403/404/409; a malformed manifest is skipped with a
+- *  logged reason instead of throwing; a prompt is refused while the manifest's tools are not
+- *  `ready`; a data command that fails, exceeds DESK_DATA_OUTPUT_CAP or times out is relayed as an
+- *  error
+- */
+-// apps.mjs — one listener PER APP for the UI-centric frontend
+-// (docs/agent-frontend-design-2026-09-04.md §3.4).
+-//
+-// Every app manifest in ~/.pi/agent/apps/<name>.json gets its own
+-// 127.0.0.1:<port> — its own browser origin, distinct from the desk (7317) and
+-// from every other app. A listener serves that app's stage host and exactly
+-// these routes; nothing else exists on it (no spawn, live, session/:id, bash,
+-// rpc passthrough, delete, settings):
+-//
+-//   POST /api/session            spawn this app's session from its manifest (held until nana-stage
+-//                                reports the manifest tools active: `tools` = ready | waiting |
+-//                                unreported | missing: …; prompts are refused unless ready),
+-//                                or return the live one
+-//   GET  /api/session            the live child, or null
+-//   GET  /api/events             SSE: desk_hello, then live events
+-//   POST /api/prompt             {message, mode?}
+-//   POST /api/ui-response        {id, value?|confirmed?|cancelled?}
+-//   POST /api/abort
+-//   GET  /api/entries?since=     get_entries passthrough (the one RPC a stage page needs)
+-//   GET  /api/manifest           {name, title, cwd, mutating, tools, quick} — read-only
+-//   POST /api/data/<key>         app-owned durable state: runs the manifest's `data[key]`
+-//                                command (cwd = manifest.cwd, fixed argv, body ignored,
+-//                                20 s timeout) and relays its JSON stdout; a POST so the
+-//                                Origin + JSON rule guards it like every mutating route
+-//   GET  /<page file>            when the manifest names a `page` dir, its index.html /
+-//                                app.js / app.css are served in place of the kit's stage
+-//                                page (the kit modules stay at their paths)
+-//
+-// Routes carry no app name and no child id: the listener IS the app and holds
+-// exactly one child reference. Everything about the spawn (cwd, tools → -t,
+-// extensions, skills, project trust → -a/-na, last session file) comes from the
+-// manifest; the client body is ignored. `session` is written back atomically
+-// after spawn from get_state.sessionFile so a restart reattaches the right file.
+-//
+-// The desk server owns the children; this module borrows its primitives via
+-// `deps` (no circular import, no second child map).
+-
+-import { spawn } from "node:child_process";
+-import fs from "node:fs";
+-import http from "node:http";
+-import path from "node:path";
+-import { verifyBlock } from "../../packages/nana-stage/lib/sign.mjs";
+-
+-// The provenance tooth (server side). A block reaches a page only if it carries
+-// a valid signature under this child's key AND, on the live path, was stamped by
+-// the very tool event carrying it. Used on tool_execution_end (server.mjs) and
+-// on the ledger read (/api/entries below).
+-export function verifiedBlocks(key, blocks, event) {
+-	if (!Array.isArray(blocks)) return [];
+-	return blocks.filter((b) => b && typeof b === "object" && verifyBlock(key, b)
+-		&& (!event || (b.produced_by.toolCallId === event.toolCallId && b.produced_by.tool === event.toolName)));
+-}
+-const ENTRY_TYPE = "nana-block";
+-// REDACT, never delete: an entry is a node in the session tree (id/parentId), and
+-// a forged one may sit in the ancestry of valid later entries. Dropping it would
+-// sever the path and blank a valid stage. The payload is replaced instead.
+-//
+-// `keys` is the LEDGER key set (server.mjs `ledgerKeys`): this child's key plus
+-// every key the desk recorded for the session it currently holds. An entry that
+-// matches none of them is redacted — an empty set redacts everything, which is the
+-// direction a failure has to fall.
+-function verifiedEntries(keys, entries) {
+-	return entries.map((e) => (e && e.type === "custom" && e.customType === ENTRY_TYPE && !keys.some((k) => verifyBlock(k, e.data))
+-		? { ...e, customType: "nana-block-rejected", data: { rejected: "unsigned or forged nana-block entry", id: e.data?.id ?? null } }
+-		: e));
+-}
+-
+-const isStr = (v) => typeof v === "string" && v.length > 0;
+-const strList = (v) => (Array.isArray(v) ? v.filter(isStr) : []);
+-// pi's own `-e`/`--extension` grammar (cli.md): "Load an extension file or builtin:<name>" — not
+-// a filesystem path, so it never passes `fs.existsSync` and is never a project path to refuse. pi
+-// itself refuses an unknown builtin name at spawn time; this is a syntax check only (probe
+-// 2026-10-04: built-in MCP support must be loaded explicitly with `-e builtin:mcp` once the
+-// session also passes `--no-extensions`, which disables built-in extensions too — cli.md -ne).
+-// Exported so server.mjs's spawnChild applies the identical rule to the SAME manifest field.
+-export const isBuiltinExtensionRef = (p) => /^builtin:[A-Za-z0-9_.-]+$/.test(p);
+-
+-export function loadManifests(dir) {
+-	const out = new Map();
+-	if (!fs.existsSync(dir)) return out;
+-	for (const f of fs.readdirSync(dir)) {
+-		if (!f.endsWith(".json")) continue;
+-		const name = f.slice(0, -5);
+-		const file = path.join(dir, f);
+-		let raw;
+-		try {
+-			raw = JSON.parse(fs.readFileSync(file, "utf-8"));
+-		} catch (e) {
+-			console.error(`apps: ${f}: ${e.message}`);
+-			continue;
+-		}
+-		// One bad manifest must cost exactly one app. A file holding `null` (valid
+-		// JSON, not an object) threw on `raw.port` and, because this runs at module
+-		// load, took the WHOLE desk down before it served anything.
+-		let m;
+-		try {
+-			m = raw && typeof raw === "object" && !Array.isArray(raw)
+-				? normalizeManifest(name, file, raw)
+-				: { error: "manifest must be a JSON object" };
+-		} catch (e) {
+-			m = { error: `unreadable manifest: ${e.message}` };
+-		}
+-		if (m.error) console.error(`apps: ${f}: ${m.error}`);
+-		else out.set(name, m);
+-	}
+-	return out;
+-}
+-
+-export function normalizeManifest(name, file, raw) {
+-	if (!/^[a-z0-9][a-z0-9-]*$/.test(name)) return { error: "name must be [a-z0-9-]" };
+-	const port = Number(raw.port);
+-	if (!Number.isInteger(port) || (raw.port !== 0 && (port < 1024 || port > 65535))) return { error: "port: integer 0 or 1024-65535" };
+-	const cwd = isStr(raw.cwd) ? raw.cwd.replace(/^~(?=$|\/)/, process.env.HOME || "") : "";
+-	if (!cwd || !fs.existsSync(cwd) || !fs.statSync(cwd).isDirectory()) return { error: `cwd: no such directory ${raw.cwd}` };
+-	const extensions = strList(raw.extensions);
+-	for (const p of extensions) if (!isBuiltinExtensionRef(p) && !fs.existsSync(p)) return { error: `extensions: no such file ${p}` };
+-	const skills = strList(raw.skills);
+-	for (const p of skills) if (!fs.existsSync(p)) return { error: `skills: no such path ${p}` };
+-	const trust = raw.trust === "approve" ? "approve" : "no-approve";
+-	// App-owned page + durable-state commands (slice 2). `page` is a directory the
+-	// listener serves three fixed files from; `data` maps a route key to a fixed
+-	// argv run in the app cwd. Both are manifest-side (trusted like `extensions`);
+-	// nothing about them is client-supplied.
+-	let page = null;
+-	if (raw.page !== undefined) {
+-		if (!isStr(raw.page)) return { error: "page: directory path" };
+-		page = raw.page.replace(/^~(?=$|\/)/, process.env.HOME || "");
+-		if (!fs.existsSync(path.join(page, "index.html"))) return { error: `page: no index.html in ${raw.page}` };
+-	}
+-	const data = {};
+-	if (raw.data !== undefined) {
+-		if (raw.data === null || typeof raw.data !== "object" || Array.isArray(raw.data)) return { error: "data: object of key → argv" };
+-		for (const [k, argv] of Object.entries(raw.data)) {
+-			if (!/^[a-z0-9][a-z0-9-]*$/.test(k)) return { error: `data: key '${k}' must be [a-z0-9-]` };
+-			if (!Array.isArray(argv) || !argv.length || !argv.every(isStr)) return { error: `data.${k}: non-empty argv string[]` };
+-			data[k] = argv;
+-		}
+-	}
+-	const quick = Array.isArray(raw.quick) ? raw.quick.filter((q) => Array.isArray(q) && q.length === 2 && q.every(isStr)) : [];
+-	const tools = strList(raw.tools);
+-	// An EMPTY allowlist would mean "pi defaults" (bash, edit, write...). Refuse
+-	// rather than silently widen: an app session names every tool it gets.
+-	if (!tools.length) return { error: "tools: a non-empty allowlist is required (an empty list would enable pi's default tools)" };
+-	return {
+-		name, file, port, cwd, extensions, skills, trust,
+-		tools,
+-		mutating: strList(raw.mutating),
+-		page, data, quick,
+-		title: isStr(raw.title) ? raw.title : name,
+-		session: isStr(raw.session) ? raw.session : null,
+-		raw,
+-	};
+-}
+-
+-// Atomic write-back of one field (temp file + rename) — the manifest is the
+-// server's own record of the app's last session file.
+-export function writeManifestSession(m, sessionFile) {
+-	m.session = sessionFile;
+-	const next = { ...m.raw, session: sessionFile };
+-	const tmp = `${m.file}.${process.pid}.tmp`;
+-	fs.writeFileSync(tmp, JSON.stringify(next, null, "\t") + "\n");
+-	fs.renameSync(tmp, m.file);
+-}
+-
+-// Explicit static map — no directory traversal, no listing. An app `page` dir
+-// overrides the three page files only; kit modules are always the kit's.
+-function staticMap(dirs, page) {
+-	const own = (f) => (page && fs.existsSync(path.join(page, f)) ? path.join(page, f) : null);
+-	return {
+-		"/": own("index.html") || path.join(dirs.stage, "index.html"),
+-		"/index.html": own("index.html") || path.join(dirs.stage, "index.html"),
+-		"/app.js": own("app.js"),
+-		"/app.css": own("app.css"),
+-		"/stage.js": path.join(dirs.stage, "stage.js"),
+-		"/stage.css": path.join(dirs.stage, "stage.css"),
+-		"/desk-client.mjs": path.join(dirs.public, "desk-client.mjs"),
+-		"/styles.css": path.join(dirs.public, "styles.css"),
+-		"/md.js": path.join(dirs.public, "md.js"),
+-		"/blocks.mjs": dirs.blocks,
+-	};
+-}
+-const MIME = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css" };
+-
+-export function startAppListeners({ manifests, deps, dirs }) {
+-	const servers = [];
+-	for (const m of manifests.values()) {
+-		const app = { manifest: m, childId: null, spawning: null, boundPort: null };
+-		const files = staticMap(dirs, m.page);
+-		for (const k of Object.keys(files)) if (!files[k]) delete files[k];
+-		const server = http.createServer((req, res) => handle(app, req, res, deps, files));
+-		server.listen(m.port, "127.0.0.1", () => {
+-			app.boundPort = server.address().port;
+-			console.log(`app ${m.name} → http://127.0.0.1:${app.boundPort}`);
+-		});
+-		server.on("error", (e) => console.error(`app ${m.name}: ${e.message}`));
+-		servers.push({ app, server });
+-	}
+-	return servers;
+-}
+-
+-// A `data` command's stdout has to be read whole — it is one JSON document — so the
+-// only ceiling is a byte cap. The timeout kills on TIME, which a command printing at
+-// full pipe speed reaches only after gigabytes. The cap is sized for page state a
+-// browser will actually parse; stderr is only ever reported as a tail, so it is held
+-// as one.
+-const DATA_OUTPUT_CAP = Number(process.env.DESK_DATA_OUTPUT_CAP) || 8 * 1024 * 1024;
+-const DATA_STDERR_TAIL = 8 * 1024;
+-// `killTree` is the desk's own lifecycle kill (server.mjs, passed in through deps):
+-// on win32 the child is a cmd.exe wrapper, so a bare kill leaves the real command —
+-// and anything it started that inherited this stdout — running. Both exits here go
+-// through it. The plain kill stays as the fallback for a caller that did not pass one.
+-function runData(argv, cwd, env, killTree) {
+-	return new Promise((resolve) => {
+-		let out = "", err = "", outBytes = 0, overCap = false;
+-		const proc = spawn(argv[0], argv.slice(1), { cwd, stdio: ["ignore", "pipe", "pipe"], env });
+-		const kill = () => (killTree ? killTree(proc, "SIGKILL") : proc.kill("SIGKILL"));
+-		const ms = Number(process.env.DESK_DATA_TIMEOUT_MS) || 20000; // env: tests only
+-		const timer = setTimeout(() => { kill(); resolve({ status: 504, body: { error: `data command timed out (${ms} ms)` } }); }, ms);
+-		proc.stdout.on("data", (c) => {
+-			if (overCap) return;
+-			outBytes += c.length; // a Buffer: the real byte count, not the decoded length
+-			out += c;
+-			if (outBytes > DATA_OUTPUT_CAP) {
+-				overCap = true;
+-				out = ""; // release it now, not at close
+-				clearTimeout(timer);
+-				kill();
+-				resolve({ status: 500, body: { error: `data output exceeded cap (${DATA_OUTPUT_CAP} bytes)` } });
+-			}
+-		});
+-		proc.stderr.on("data", (c) => (err = (err + c).slice(-DATA_STDERR_TAIL)));
+-		proc.on("error", (e) => { clearTimeout(timer); resolve({ status: 500, body: { error: `data command failed to start: ${e.message}` } }); });
+-		proc.on("close", (code) => {
+-			clearTimeout(timer);
+-			if (overCap) return; // already answered; this is the SIGKILL landing
+-			if (code !== 0) return resolve({ status: 500, body: { error: `data command exit ${code}`, stderr: err.slice(-600) } });
+-			try { resolve({ status: 200, body: JSON.parse(out) }); } catch { resolve({ status: 500, body: { error: "data command did not print JSON", stdout: out.slice(-300) } }); }
+-		});
+-	});
+-}
+-function liveChild(app, deps) {
+-	if (!app.childId) return null;
+-	const c = deps.children.get(app.childId);
+-	if (!c || c.state !== "running") return null;
+-	return c;
+-}
+-
+-// tools: "ready" | "waiting" | "unreported" | "missing: a,b". The DESK owns the state: an
+-// app child spawned with an expected tool list is "waiting" until nana-stage's report
+-// (statusKey nana-tools) says otherwise; if no report arrives within the bound it is
+-// "unreported" — never assumed ready. A child spawned without expected tools is ready.
+-const READY_BOUND_MS = Number(process.env.DESK_READY_BOUND_MS) || 35000; // env: tests only
+-function toolsState(c) {
+-	const st = c.statuses.get("nana-tools");
+-	if (st) return st;
+-	if (!c.toolsExpected) return "ready";
+-	return Date.now() - c.startedAt > READY_BOUND_MS ? "unreported" : "waiting";
+-}
+-function childInfo(id, c) {
+-	return { id, cwd: c.cwd, state: c.state, startedAt: c.startedAt, title: c.title, openDialogs: c.dialogs.size, tools: toolsState(c) };
+-}
+-// Hold until the child's tools state leaves "waiting" (report, exit, or the bound).
+-async function awaitTools(c) {
+-	while (toolsState(c) === "waiting" && c.state === "running") await new Promise((r) => setTimeout(r, 150));
+-	return toolsState(c);
+-}
+-
+-async function spawnForApp(app, deps) {
+-	const m = app.manifest;
+-	const id = deps.spawnChild({
+-		cwd: m.cwd,
+-		session: m.session && fs.existsSync(m.session) ? m.session : undefined,
+-		name: m.session ? undefined : m.title,
+-		tools: m.tools,
+-		trust: m.trust,
+-		resources: { skills: m.skills, extensions: m.extensions },
+-		app: m.name,
+-	});
+-	app.childId = id;
+-	const child = deps.children.get(id);
+-	try {
+-		const r = await deps.sendRpc(child, { type: "get_state" });
+-		// Record the child's stage key against the session it actually opened, before
+-		// any block is minted: a desk that dies before the first ledger read must still
+-		// be able to verify what this child signed.
+-		deps.noteStageSession(child, r?.data);
+-		const f = r?.data?.sessionFile;
+-		if (isStr(f) && f !== m.session) writeManifestSession(m, f);
+-	} catch (e) {
+-		console.error(`app ${m.name}: get_state after spawn failed: ${e.message}`);
+-	}
+-	return id;
+-}
+-
+-async function handle(app, req, res, deps, files) {
+-	const { json, readBody, sseHead, sseLine, sseWrite, originRejection, hostRejection, failRequest, sendRpc, promptChild, answerDialog } = deps;
+-	const m = app.manifest;
+-	try {
+-		// Inside the boundary: `GET /// HTTP/1.1` is a target Node's parser accepts
+-		// and `new URL` rejects — thrown out here it killed the whole desk process,
+-		// this listener and every other app's with it.
+-		let url;
+-		try {
+-			url = new URL(req.url, "http://localhost");
+-		} catch {
+-			return json(res, 400, { error: "malformed request URL" });
+-		}
+-		const p = url.pathname;
+-		// same DNS-rebind rule as the desk listener, against THIS app's port
+-		const badHost = hostRejection(req, app.boundPort ?? m.port);
+-		if (badHost) return json(res, 403, { error: badHost });
+-		if (req.method === "GET" && files[p]) {
+-			let data;
+-			try {
+-				data = fs.readFileSync(files[p]);
+-			} catch {
+-				return json(res, 404, { error: "not found" });
+-			}
+-			res.writeHead(200, { "content-type": MIME[path.extname(files[p])] || "application/octet-stream" });
+-			if (p === "/" || p === "/index.html") deps.usage(`app:${m.name}`, deps.usageOpen);
+-			return res.end(data);
+-		}
+-		if (!["GET", "HEAD", "OPTIONS"].includes(req.method)) {
+-			const bad = originRejection(req, app.boundPort ?? m.port);
+-			if (bad) return json(res, 403, { error: bad });
+-		}
+-		if (p === "/api/manifest" && req.method === "GET")
+-			return json(res, 200, { name: m.name, title: m.title, cwd: m.cwd, mutating: m.mutating, tools: m.tools, port: app.boundPort ?? m.port, quick: m.quick, data: Object.keys(m.data) });
+-		if (p.startsWith("/api/data/") && req.method === "POST") {
+-			// Running a command is state-changing in cost, so the route is a POST under the
+-			// same Origin + application/json rule as every other state-changing route: a
+-			// cross-site <img>/<script>/form cannot send a JSON body with our origin, and a
+-			// GET (which legacy clients could fire without Fetch Metadata) does not exist here.
+-			// The shared rule checks the content-type only when a body is present; a body-less
+-			// simple POST from a client that sends no Origin would slip past it. This route
+-			// runs a command, so it demands application/json unconditionally.
+-			if (!/^application\/json\b/i.test(String(req.headers["content-type"] || ""))) return json(res, 403, { error: "content-type must be application/json" });
+-			await readBody(req); // drained and ignored: nothing client-supplied reaches the command
+-			const key = p.slice("/api/data/".length);
+-			const argv = m.data[key];
+-			if (!argv) return json(res, 404, { error: "no such data key" });
+-			// Fixed argv from the manifest; the query string is ignored. The command's
+-			// stdout must be one JSON document. Failures are reported, never guessed.
+-			// same PATH fix-up the pi child gets (service managers ship a minimal PATH)
+-			const r = await runData(argv, m.cwd, deps.childEnv ? deps.childEnv() : process.env, deps.killTree);
+-			return json(res, r.status, r.body);
+-		}
+-		if (p === "/api/session" && req.method === "GET") {
+-			const c = liveChild(app, deps);
+-			return json(res, 200, c ? childInfo(app.childId, c) : null);
+-		}
+-		if (p === "/api/session" && req.method === "POST") {
+-			await readBody(req); // drained and IGNORED: nothing about the spawn is client-supplied
+-			let c = liveChild(app, deps);
+-			if (!c) {
+-				// Serialized: concurrent POSTs share one spawn (else two children, one orphaned).
+-				if (!app.spawning) app.spawning = spawnForApp(app, deps).finally(() => (app.spawning = null));
+-				await app.spawning;
+-				c = deps.children.get(app.childId);
+-			}
+-			await awaitTools(c);
+-			if (c.state !== "running") return json(res, 502, { error: `app session exited before its tools were ready (${toolsState(c)})`, exit: c.exitNote || null });
+-			return json(res, 200, childInfo(app.childId, c));
+-		}
+-		const child = liveChild(app, deps);
+-		if (!child) return json(res, 404, { error: "no live session for this app — POST /api/session first" });
+-		if (p === "/api/events" && req.method === "GET") {
+-			sseHead(res);
+-			const hello = {
+-				type: "desk_hello", id: app.childId, app: m.name, cwd: child.cwd, state: child.state, startedAt: child.startedAt,
+-				dialogs: [...child.dialogs.values()], statuses: Object.fromEntries(child.statuses),
+-				widgets: Object.fromEntries(child.widgets), title: child.title, queue: child.queue,
+-			};
+-			// guarded, same as the desk listener: a client that vanished between the
+-			// request and here must not throw inside this route
+-			if (!sseWrite(res, sseLine(hello))) return;
+-			// guarded too: a response the SSE cap already ended must not join the fan-out
+-			if (child.exitNote && !sseWrite(res, sseLine(child.exitNote))) return;
+-			child.clients.add(res);
+-			res.on("close", () => child.clients.delete(res));
+-			return;
+-		}
+-		if (p === "/api/prompt" && req.method === "POST") {
+-			// A prompt before the app's tools are active would run the model without them
+-			// (and the allowlist excludes the adapter's proxy): refuse, do not guess.
+-			const ts = toolsState(child);
+-			if (ts !== "ready") return json(res, 409, { error: ts === "waiting" ? "app tools not ready yet — retry" : `app tools ${ts}` });
+-			const r = await promptChild(child, await readBody(req));
+-			return json(res, r.status, r.body);
+-		}
+-		if (p === "/api/ui-response" && req.method === "POST") {
+-			const r = await answerDialog(child, await readBody(req));
+-			return json(res, r.status, r.body);
+-		}
+-		if (p === "/api/abort" && req.method === "POST") {
+-			const r = await sendRpc(child, { type: "abort" });
+-			return json(res, 200, { ok: r.success });
+-		}
+-		if (p === "/api/entries" && req.method === "GET") {
+-			const since = url.searchParams.get("since");
+-			// CONCURRENT, not serial: resolving the key set costs its own get_state RPC
+-			// (server.mjs `ledgerKeys`), and running it after get_entries would add that
+-			// round trip — and a second RPC timeout — to every ledger read. `ledgerKeys`
+-			// never rejects, so Promise.all here cannot lose the entries.
+-			const [keys, r] = await Promise.all([
+-				deps.ledgerKeys(child),
+-				sendRpc(child, since ? { type: "get_entries", since } : { type: "get_entries" }),
+-			]);
+-			if (!r.success) return json(res, 500, { error: r.error });
+-			// The provenance tooth, ledger path: a nana-block entry without a valid
+-			// signature under one of the keys the desk issued for this session (forged
+-			// by another extension, or a hand-edited session file) is redacted before
+-			// the page sees it. Blocks minted before a restart verify here — under an
+-			// older key of the same session — while the LIVE path stays this child's
+-			// key alone.
+-			return json(res, 200, { ...r.data, entries: verifiedEntries(keys, r.data.entries || []) });
+-		}
+-		json(res, 404, { error: "not found" });
+-	} catch (e) {
+-		failRequest(res, e);
+-	}
+-}
+diff --git a/apps/desk/pi-session.mjs b/apps/desk/pi-session.mjs
+deleted file mode 100644
+index 50182be2..00000000
+--- a/apps/desk/pi-session.mjs
++++ /dev/null
+@@ -1,376 +0,0 @@
+-/**
+- * @module apps/desk/pi-session.mjs
+- * @purpose Resolve the single pi install the desk both spawns and imports, and expose pi's own
+- *  session parser from that package root without ever rewriting a session file.
+- * @inputs env DESK_PI_BIN, DESK_PI_ROOT, PATH, npm_config_prefix, BUN_INSTALL, VOLTA_HOME; the pi
+- *  binary and the package.json files found walking up from it
+- * @outputs exports
+- *  PI_PACKAGE/PI_MIN_VERSION/parseSemver/compareSemver/sameVersion/resolvePiBin/piBinVersion/walkUpToPackage/piRootCandidates/resolvePiPackage/loadPiSession;
+- *  loadPiSession returns {parseSessionEntries, migrateSessionEntries, CURRENT_SESSION_VERSION}
+- *  from the same install the desk spawns
+- * @effects disk (reads package.json files and dynamic-imports the pi package), process
+- *  (execFileSync of the pi binary for --version, 8 s timeout)
+- * @errors throws Error when no pi binary is found, when its package root cannot be resolved, when
+- *  the version is below PI_MIN_VERSION, or when the imported install's version differs from the
+- *  binary's
+- */
+-/**
+- * How the desk finds pi — the binary it SPAWNS and the package it IMPORTS — and the
+- * rule that those two are the same install.
+- *
+- * The desk already requires pi at runtime (every live session is a `pi --mode rpc`
+- * child), so importing the same installation for session parsing adds no new
+- * dependency, only a version coupling. What we take (all from the package ROOT
+- * export, `@earendil-works/pi-coding-agent` → `dist/index.js`; never a deep
+- * `dist/...` path, which is not a supported entry point):
+- *
+- *   · `parseSessionEntries(text)`      — JSONL → entries, malformed lines skipped
+- *   · `migrateSessionEntries(entries)` — v1→v2→v3 IN MEMORY (never touches the file)
+- *   · `CURRENT_SESSION_VERSION`        — what the parser we imported understands
+- *
+- * Deliberately NOT taken: `SessionManager`. `SessionManager.open()` REWRITES the
+- * file when a migration applies (0.84.4 `session-manager.js` `_setSessionFile` →
+- * `_rewriteFile`). A read endpoint must never write the user's session file, so the
+- * desk migrates the parsed array in memory and leaves the bytes alone.
+- *
+- * ── Why resolution is fussy ──────────────────────────────────────────────────────
+- * Importing a DIFFERENT pi than the one we spawn is a silent-wrong-answer machine:
+- * the desk would render sessions with one version's parser while a child writes them
+- * with another's. `which pi` does not settle it. Under Volta the executable is a
+- * manager shim, not a symlink into the package; nvm/fnm/bun/custom prefixes each put
+- * the package somewhere else; and a stale copy under `~/.local` or Homebrew is
+- * exactly the kind of thing a "search the usual places" fallback finds first.
+- *
+- * So the package must be TIED to the executable, in this order:
+- *   1. `DESK_PI_ROOT` — the operator said so. Exclusive; nothing else is consulted,
+- *      and nothing is spawned (an override must not shell out to the binary the desk
+- *      manages on every start). It does NOT suspend the invariant: if the binary we
+- *      would spawn lives inside a DIFFERENT package, the desk refuses. Naming the
+- *      binary too (`DESK_PI_BIN`) is the one configuration where they may differ —
+- *      then both halves are the operator's explicit choice.
+- *   2. Walk up from `realpath(PI_BIN)`. A package containing the executable IS the
+- *      install, by construction. This is the normal npm/pnpm case and costs nothing.
+- *   3. Otherwise (a shim): ask `PI_BIN --version`, enumerate the layouts we can
+- *      detect, and accept ONE candidate whose package.json version equals it.
+- *      Zero matches, or two that we cannot tell apart → REFUSE and name them all.
+- * Every outcome is logged with the path that won, so "which parser is this desk
+- * running" is answerable from the startup line.
+- */
+-import { execFileSync } from "node:child_process";
+-import * as fs from "node:fs";
+-import * as os from "node:os";
+-import * as path from "node:path";
+-import { pathToFileURL } from "node:url";
+-
+-export const PI_PACKAGE = "@earendil-works/pi-coding-agent";
+-// Hard floor, not advice: below this the exports below were never verified, and a
+-// desk importing exports it cannot vouch for is worse than one that refuses to start.
+-export const PI_MIN_VERSION = "0.84.4";
+-
+-const REQUIRED = {
+-	parseSessionEntries: "function",
+-	migrateSessionEntries: "function",
+-	CURRENT_SESSION_VERSION: "number",
+-};
+-
+-// Two DIFFERENT version questions, and conflating them is how a wrong build slips in:
+-//   · TYING binary↔package asks "is this the same build?" → exact identity.
+-//   · the FLOOR asks "is this at least 0.84.4?" → semver precedence, in which a
+-//     prerelease sorts BELOW its release (0.84.4-beta.1 < 0.84.4), because a beta of
+-//     the version that introduced these exports need not have them yet.
+-// A version we cannot parse answers neither question, and must never read as "equal".
+-const SEMVER_RE = /^v?(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?(?:\+([0-9A-Za-z.-]+))?$/;
+-const normVersion = (v) => String(v ?? "").trim().replace(/^v/, "");
+-
+-export function parseSemver(v) {
+-	const m = SEMVER_RE.exec(String(v ?? "").trim());
+-	if (!m) return null;
+-	return { major: Number(m[1]), minor: Number(m[2]), patch: Number(m[3]), pre: m[4] ? m[4].split(".") : [], build: m[5] || "" };
+-}
+-
+-/** semver precedence: -1 | 0 | 1, or NULL when either side is not a semver. */
+-export function compareSemver(a, b) {
+-	const pa = parseSemver(a);
+-	const pb = parseSemver(b);
+-	if (!pa || !pb) return null;
+-	for (const k of ["major", "minor", "patch"]) if (pa[k] !== pb[k]) return pa[k] < pb[k] ? -1 : 1;
+-	if (!pa.pre.length && !pb.pre.length) return 0;
+-	if (!pa.pre.length) return 1; // a release outranks any of its prereleases
+-	if (!pb.pre.length) return -1;
+-	for (let i = 0; i < Math.max(pa.pre.length, pb.pre.length); i++) {
+-		const x = pa.pre[i];
+-		const y = pb.pre[i];
+-		if (x === undefined) return -1; // the shorter prerelease is the lower one
+-		if (y === undefined) return 1;
+-		const nx = /^\d+$/.test(x);
+-		const ny = /^\d+$/.test(y);
+-		if (nx && ny) {
+-			if (Number(x) !== Number(y)) return Number(x) < Number(y) ? -1 : 1;
+-			continue;
+-		}
+-		if (nx !== ny) return nx ? -1 : 1; // numeric identifiers rank below alphanumeric
+-		if (x !== y) return x < y ? -1 : 1;
+-	}
+-	return 0;
+-}
+-
+-/**
+- * Identity, for tying a package to the binary: the SAME build, not merely the same
+- * precedence — build metadata included, since two builds of one version are two
+- * different parsers. Anything unparsable ties to nothing.
+- */
+-export function sameVersion(a, b) {
+-	if (!parseSemver(a) || !parseSemver(b)) return false;
+-	return normVersion(a) === normVersion(b);
+-}
+-
+-// Service managers (launchd/systemd) hand out a minimal PATH that misses npm
+-// prefixes — resolve the pi binary once at startup instead of trusting PATH.
+-export function resolvePiBin() {
+-	// DESK_PI_BIN is the other half of DESK_PI_ROOT: it lets an operator name BOTH the
+-	// binary and the package, which is the only way the two are allowed to disagree.
+-	if (process.env.DESK_PI_BIN) return path.resolve(process.env.DESK_PI_BIN);
+-	const exe = process.platform === "win32" ? "pi.cmd" : "pi";
+-	const dirs = [
+-		...(process.env.PATH || "").split(path.delimiter).filter(Boolean),
+-		path.join(os.homedir(), ".local", "bin"),
+-		"/opt/homebrew/bin", "/usr/local/bin",
+-		path.join(os.homedir(), "AppData", "Roaming", "npm"),
+-	];
+-	for (const dir of dirs) {
+-		const full = path.join(dir, exe);
+-		try {
+-			fs.accessSync(full, fs.constants.X_OK);
+-			return full;
+-		} catch {}
+-	}
+-	return exe; // last resort: let spawn search PATH and fail loudly
+-}
+-
+-/** A directory is the package iff its package.json says so. */
+-function readPackageJson(root) {
+-	try {
+-		const pkg = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf-8"));
+-		return pkg?.name === PI_PACKAGE ? pkg : null;
+-	} catch {
+-		return null;
+-	}
+-}
+-
+-const realOrSelf = (p) => {
+-	try {
+-		return fs.realpathSync(p);
+-	} catch {
+-		return p;
+-	}
+-};
+-
+-/** Short-lived, never-throwing subprocess. Used only on the shim path. */
+-function run(cmd, args, cwd) {
+-	try {
+-		return String(execFileSync(cmd, args, { cwd, timeout: 8000, stdio: ["ignore", "pipe", "ignore"], encoding: "utf-8" })).trim();
+-	} catch {
+-		return null;
+-	}
+-}
+-
+-/** The version the executable we SPAWN reports, or null if it will not say. */
+-export function piBinVersion(piBin) {
+-	if (!piBin) return null;
+-	const out = run(piBin, ["--version"]);
+-	const m = out && /(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?)/.exec(out);
+-	return m ? m[1] : null;
+-}
+-
+-/** The package root that CONTAINS this executable, or null (shim / not installed). */
+-export function walkUpToPackage(piBin) {
+-	if (!piBin) return null;
+-	let dir;
+-	try {
+-		dir = path.dirname(fs.realpathSync(piBin));
+-	} catch {
+-		return null;
+-	}
+-	for (let i = 0; i < 6 && dir && dir !== path.dirname(dir); i++, dir = path.dirname(dir)) {
+-		if (readPackageJson(dir)) return dir;
+-	}
+-	return null;
+-}
+-
+-/**
+- * Every layout we can detect, each labelled with how we got there. Order is for the
+- * error report only — nothing here is trusted without the version tie.
+- */
+-export function piRootCandidates(piBin) {
+-	const out = [];
+-	const push = (root, via) => {
+-		if (root && !out.some((c) => c.root === root)) out.push({ root, via });
+-	};
+-	const inNodeModules = (prefixLibDir, via) => push(path.join(prefixLibDir, ...PI_PACKAGE.split("/")), via);
+-
+-	// npm's own answer, which follows .npmrc prefix, corepack and per-user configs
+-	const npmRoot = run("npm", ["root", "-g"]);
+-	if (npmRoot) inNodeModules(npmRoot, "npm root -g");
+-	if (process.env.npm_config_prefix) inNodeModules(path.join(process.env.npm_config_prefix, "lib", "node_modules"), "npm_config_prefix");
+-
+-	// Volta: the `pi` on PATH is a manager shim, so ask Volta where the real one is,
+-	// and also check its package image layout.
+-	const voltaHome = process.env.VOLTA_HOME || path.join(os.homedir(), ".volta");
+-	if (fs.existsSync(voltaHome)) {
+-		const real = run("volta", ["which", "pi"]);
+-		if (real) {
+-			const root = walkUpToPackage(real.split("\n").pop().trim());
+-			if (root) push(root, "volta which pi");
+-		}
+-		inNodeModules(path.join(voltaHome, "tools", "image", "packages", PI_PACKAGE, "lib", "node_modules"), "volta package image");
+-	}
+-
+-	// nvm / fnm / any node whose prefix carries its own global node_modules
+-	inNodeModules(path.join(path.dirname(realOrSelf(process.execPath)), "..", "lib", "node_modules"), "node prefix (nvm/fnm)");
+-	if (process.env.BUN_INSTALL) inNodeModules(path.join(process.env.BUN_INSTALL, "install", "global", "node_modules"), "bun");
+-	inNodeModules(path.join(os.homedir(), ".bun", "install", "global", "node_modules"), "bun");
+-
+-	// plain prefixes. Both os.homedir() AND the passwd home: a service manager can
+-	// hand us a different $HOME while the install sits in the real user's prefix.
+-	const homes = new Set();
+-	try {
+-		homes.add(os.homedir());
+-	} catch {}
+-	try {
+-		homes.add(os.userInfo().homedir);
+-	} catch {}
+-	for (const h of homes) {
+-		if (!h) continue;
+-		inNodeModules(path.join(h, ".local", "lib", "node_modules"), "~/.local prefix");
+-		inNodeModules(path.join(h, ".npm-global", "lib", "node_modules"), "~/.npm-global prefix");
+-		inNodeModules(path.join(h, "AppData", "Roaming", "npm", "node_modules"), "%APPDATA%\\npm");
+-	}
+-	inNodeModules("/opt/homebrew/lib/node_modules", "homebrew prefix");
+-	inNodeModules("/usr/local/lib/node_modules", "/usr/local prefix");
+-	inNodeModules("/usr/lib/node_modules", "/usr prefix");
+-	return out;
+-}
+-
+-const table = (rows) => rows.map((r) => `  ${r.root}\n      via ${r.via}${r.version ? `, version ${r.version}` : ", no package.json for " + PI_PACKAGE}`).join("\n");
+-const FIX = `Set DESK_PI_ROOT to the directory of the ${PI_PACKAGE} that this machine's \`pi\` runs from (it is used exclusively when set).`;
+-
+-/**
+- * Resolve the package that belongs to `piBin`. Returns {root, pkg, version, via,
+- * warnings}; throws an Error naming every path considered when it cannot be tied.
+- * Never imports anything — cheap enough for a test harness to call.
+- */
+-export function resolvePiPackage(piBin) {
+-	const warnings = [];
+-	if (process.env.DESK_PI_ROOT) {
+-		const root = path.resolve(process.env.DESK_PI_ROOT);
+-		const pkg = readPackageJson(root);
+-		if (!pkg) throw new Error(`DESK_PI_ROOT=${root} is not a ${PI_PACKAGE} package directory (no package.json with that name).\n${FIX}`);
+-		// The override does not suspend this module's one invariant: parse with the
+-		// install you spawn. When the tie is knowable for FREE — the executable lives
+-		// inside some OTHER package — a disagreement is a REFUSAL, not a warning: a
+-		// stale DESK_PI_ROOT in a service file would otherwise import one build and
+-		// spawn another for as long as nobody read the log. The operator can still say
+-		// "I mean both of these" by naming the binary too (DESK_PI_BIN), which is the
+-		// only configuration where the two halves are allowed to differ.
+-		// No `--version` probe here: an override must not make the desk shell out to
+-		// the binary it manages on every start.
+-		const contained = walkUpToPackage(piBin);
+-		if (contained && realOrSelf(contained) !== realOrSelf(root)) {
+-			const detail =
+-				`DESK_PI_ROOT=${root} is ${PI_PACKAGE} ${pkg.version}, but the pi the desk spawns (${piBin}) lives in ` +
+-				`${contained} (${readPackageJson(contained)?.version ?? "unknown"}).`;
+-			if (!process.env.DESK_PI_BIN)
+-				throw new Error(
+-					`${detail}\nThe desk would parse sessions with one install and spawn the other.\n` +
+-						`Fix: point DESK_PI_ROOT at ${contained}, or unset it (the binary's own package is found automatically).\n` +
+-						`If you really mean two different installs, set DESK_PI_BIN to the binary that goes with DESK_PI_ROOT.`,
+-				);
+-			warnings.push(`${detail} Both were named explicitly (DESK_PI_BIN + DESK_PI_ROOT), so the desk is parsing with one install and spawning another`);
+-		}
+-		return { root, pkg, version: pkg.version, via: "DESK_PI_ROOT", warnings };
+-	}
+-
+-	// 2. the package that CONTAINS the executable: tied by construction.
+-	const walked = walkUpToPackage(piBin);
+-	if (walked) {
+-		const pkg = readPackageJson(walked);
+-		return { root: walked, pkg, version: pkg.version, via: "PI_BIN walk-up", warnings };
+-	}
+-
+-	// 3. a shim (or no pi at all): the reported version is the only tie left.
+-	const candidates = piRootCandidates(piBin).map((c) => ({ ...c, version: readPackageJson(c.root)?.version ?? null }));
+-	const present = candidates.filter((c) => c.version);
+-	const binVersion = piBinVersion(piBin);
+-	if (!binVersion) {
+-		throw new Error(
+-			`cannot tie a ${PI_PACKAGE} installation to the pi the desk spawns.\n` +
+-				`  executable: ${piBin || "(none resolved)"}\n` +
+-				`  it is not inside a ${PI_PACKAGE} package (a manager shim?) and \`--version\` did not answer,\n` +
+-				`  so none of the installations found can be shown to be the same one.\n` +
+-				(present.length ? `Found:\n${table(present)}\n` : `No ${PI_PACKAGE} installation was found. Looked in:\n${table(candidates)}\n`) +
+-				FIX,
+-		);
+-	}
+-	const matched = [];
+-	for (const c of present) {
+-		if (!sameVersion(c.version, binVersion)) continue;
+-		const real = realOrSelf(c.root);
+-		if (!matched.some((m) => realOrSelf(m.root) === real)) matched.push(c);
+-	}
+-	if (matched.length === 0)
+-		throw new Error(
+-			`no installed ${PI_PACKAGE} matches the pi the desk spawns.\n` +
+-				`  executable: ${piBin} reports version ${binVersion}\n` +
+-				(present.length ? `Found instead:\n${table(present)}\n` : `No ${PI_PACKAGE} installation was found. Looked in:\n${table(candidates)}\n`) +
+-				FIX,
+-		);
+-	if (matched.length > 1)
+-		throw new Error(
+-			`more than one ${PI_PACKAGE} ${binVersion} installation could be the one behind ${piBin}, and they are different directories:\n${table(matched)}\n` +
+-				`Refusing to guess — importing the wrong one parses sessions with a different build than the one writing them.\n${FIX}`,
+-		);
+-	return { root: matched[0].root, pkg: readPackageJson(matched[0].root), version: matched[0].version, via: matched[0].via, warnings };
+-}
+-
+-/**
+- * Resolve + import pi's session parser. Throws with everything a maintainer needs to
+- * tell the three failures apart: no install / cannot be tied to the binary / the
+- * install is too old or does not export what we need.
+- */
+-export async function loadPiSession(piBin) {
+-	const { root, pkg, version, via, warnings } = resolvePiPackage(piBin);
+-	const floor = compareSemver(version, PI_MIN_VERSION);
+-	if (floor === null)
+-		throw new Error(
+-			`${PI_PACKAGE} at ${root} declares version ${JSON.stringify(version ?? null)}, which is not a semantic version.\n` +
+-				`The desk cannot tell whether that is at or above ${PI_MIN_VERSION}, and will not parse sessions with a build it cannot identify.\n` +
+-				`Fix: install a released ${PI_PACKAGE} (npm i -g ${PI_PACKAGE}), or set DESK_PI_ROOT to one.`,
+-		);
+-	if (floor < 0)
+-		throw new Error(
+-			`${PI_PACKAGE} at ${root} is ${version}; the desk's session reader requires >= ${PI_MIN_VERSION}.\n` +
+-				`Its session exports were only verified against ${PI_MIN_VERSION}, and parsing sessions with an unverified build is worse than refusing.\n` +
+-				`Fix: npm i -g ${PI_PACKAGE}`,
+-		);
+-	const entryPoint = path.join(root, pkg.exports?.["."]?.import || pkg.main || "dist/index.js");
+-	let mod;
+-	try {
+-		mod = await import(pathToFileURL(entryPoint).href);
+-	} catch (e) {
+-		throw new Error(`${PI_PACKAGE} was found at ${root} but its entry point ${entryPoint} would not import: ${e.message}`);
+-	}
+-	const missing = Object.entries(REQUIRED)
+-		.filter(([name, kind]) => typeof mod[name] !== kind)
+-		.map(([name, kind]) => `${name} (expected ${kind}, got ${typeof mod[name]})`);
+-	if (missing.length)
+-		throw new Error(
+-			`${PI_PACKAGE} ${version} at ${root} does not export what the desk's session reader needs:\n  ${missing.join("\n  ")}\n` +
+-				`These are root exports of ${PI_MIN_VERSION} (dist/index.d.ts). Upgrade pi, or pin the desk to a pi that has them.`,
+-		);
+-	return {
+-		parseSessionEntries: mod.parseSessionEntries,
+-		migrateSessionEntries: mod.migrateSessionEntries,
+-		CURRENT_SESSION_VERSION: mod.CURRENT_SESSION_VERSION,
+-		version, root, entryPoint, via, warnings,
+-	};
+-}
+diff --git a/apps/desk/public/desk-client.mjs b/apps/desk/public/desk-client.mjs
+deleted file mode 100644
+index c6d6e724..00000000
+--- a/apps/desk/public/desk-client.mjs
++++ /dev/null
+@@ -1,298 +0,0 @@
+-/**
+- * @module apps/desk/public/desk-client.mjs
+- * @purpose The shared, DOM-id-free client core both the desk page and the stage host render with,
+- *  so neither forks the other's rendering.
+- * @inputs explicit arguments only — a render ctx {container, toolRows, summarize?, decorate?},
+- *  message and tool-event objects, extension_ui_request payloads, and URLs for the transport
+- *  helpers
+- * @outputs exports
+- *  stripAnsi/el/contentBlocks/renderImage/argSummary/ARG_KEYS/toolActivity/activityVerb/parseSkillMessage/skillLabel/matchesUserEcho/toolRow/setToolStreaming/renderDiff/finishToolRow/buildDialog/openEventStream/postJson/rpcCall/JSON_HEADERS;
+- *  returns detached DOM nodes, strings and parsed JSON
+- * @effects network (openEventStream opens an EventSource; postJson and rpcCall POST JSON)
+- * @errors rpcCall rejects with Error(r.error) when the RPC reports an error or !success; postJson
+- *  resolves to the server's {error} body rather than rejecting; openEventStream reports transport
+- *  failures through its onError callback and drops an unparsable event line silently; the render
+- *  helpers throw nothing
+- */
+-// desk-client.mjs — the reusable nana code client core, extracted from app.js (2026-09-04).
+-//
+-// Pure module: no document ids, no globals, no desk state. Everything takes its
+-// targets as arguments. Two consumers: the desk itself (app.js) and the stage
+-// host (stage/). Keeping one copy is the point — a fork of app.js drifts.
+-//
+-//   rendering   el · contentBlocks · renderImage · argSummary
+-//               toolRow · setToolStreaming · renderDiff · finishToolRow
+-//   live text   activityVerb · toolActivity (the composer's activity line)
+-//               parseSkillMessage · skillLabel · matchesUserEcho
+-//   dialogs     buildDialog (extension_ui_request select/confirm/input/editor)
+-//   transport   openEventStream · postJson · rpcCall
+-//
+-// A render ctx is { container, toolRows: Map, summarize?(name, args), decorate?(row, m) }.
+-// `summarize` overrides the one-line argument summary per tool; `decorate` runs after a
+-// tool result is rendered (the desk uses both for its subagent card).
+-
+-export const stripAnsi = (s) => String(s ?? "").replace(/\x1b\[[0-9;]*m/g, "");
+-
+-export function el(tag, cls, text) {
+-	const e = document.createElement(tag);
+-	if (cls) e.className = cls;
+-	if (text !== undefined) e.textContent = text;
+-	return e;
+-}
+-
+-export function contentBlocks(content) {
+-	return typeof content === "string" ? [{ type: "text", text: content }] : content || [];
+-}
+-
+-expo

@@ -1,0 +1,18 @@
+c7886ee6c81bb147ee9e4310c331035b123fd5a7
+Thu Nov 12 08:09:44 2026 -0500
+Reuse unchanged check:lane passes by worktree content
+
+Update R-3996 before implementation. Keep a worktree-local git pass
+record keyed by a separate-index tree, main, Node, check list and runner
+source. Recheck content after the rail, invalidate an old pass before a
+full run, and expose --fresh through runner config with provenance.
+
+Add one bounded lane-checks fixture case for repeat reuse, tracked and
+untracked edits, commit-only reuse, fresh runs, failure/crash recovery,
+main movement and real-index preservation. Existing callers retain the
+same return/exit contract; no caller changes are needed.
+
+Document the root runner's cache contract in both consumer READMEs.
+Validation: lane-checks.test.mjs, full check:lane, tracked-edit full rail,
+--fresh full rail and controlled failure/runtime/hash probes passed.
+

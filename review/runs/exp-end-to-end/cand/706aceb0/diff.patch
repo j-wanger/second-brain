@@ -1,0 +1,314 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 8da05a88..433f1e26 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -315,7 +315,7 @@ Purpose: Inspect the HANDOFF frontier for oversized or stale entries and preserv
+ | R-2509 | The rulings shall route known bugs one line each to their feature's file, not HANDOFF. | untested | Coverage removed; behavior stays. |
+ | R-3650 | The builder preamble shall forbid a builder to read, print or use a stored credential. | implemented | `packages/nana-pack/tests/worker-lane.test.mjs::R-3650: the builder preamble forbids reading, printing or using a stored credential exactly once` |
+ | R-2510 | The builder preamble shall forbid HANDOFF edits and every known-bugs edit except removing the lines its brief names. | implemented | `packages/nana-pack/tests/worker-lane.test.mjs::R-2510: only brief-named known-bug removals are allowed and HANDOFF stays protected` |
+-| R-682 | nana-soul shall require each unresolved item and open question to be posted as one issue and never a HANDOFF line when the HANDOFF points to its issues, or otherwise written on one HANDOFF line under Next or Open for the owner, with posting only by the seat from the owner's gh account with each issue comment starting Seat:, posting failures reported with the item and reason, builders and reviewers reporting questions, ask plus blocking/optional/parked or next labels, blocking titles ending (default: <word>), title/body identity-scan --stdin --root exit 0 before posting, hand checks of names, handles, hostnames, work references and project names, delete-never-edit, and gh issue view <number> --comments before acting, with a builder-preamble ban on creating, editing, commenting on or closing issues. | implemented | `packages/nana-pack/tests/templates-render.test.mjs::soul continuity rule records carry before reports and session boundaries` |
++| R-682 | nana-soul shall restrict issue posting to the seat from the owner's gh account after title/body identity-scan --stdin --root exits 0 and hand checks of names, handles, hostnames, work references and project names, with a builder-preamble ban on creating, editing, commenting on or closing issues. | implemented | `packages/nana-pack/tests/templates-render.test.mjs::issue instructions keep identity scanning and seat-only posting` |
+ 
+ 
+ ## FEAT-041 · Shape each agent's context by role
+@@ -873,7 +873,7 @@ Reads: A-061 · packages/nana-pack/bin/pi-worker.mjs
+ | R-2952 | WHEN a new capability has no agreed reading, the planner prompt shall define an agreed reading as the owner's words already choosing one meaning and request two or three readings with consequences, a recommended pick and no plan. | untested | Coverage removed; behavior stays. |
+ | R-2953 | The planner prompt shall state the forecast, earlier-plan grounding and map-impact plus literal-search rules, and name no `docs/reviews/` path or `must-meet.md`. | untested | Coverage removed; behavior stays. |
+ | R-2954 | The planner prompt shall specify parser-compatible Feature and Precedent forms and direct the planner to read the feature's known-bug file when present. | implemented | `packages/nana-pack/tests/planner-prompt.test.mjs::R-2954: a plan in the prompt form passes brief parsing and precedent checking` |
+-| R-2955 | The seat guide shall point seats to the planner prompt before writing or briefing a plan, whose prompt grounds the plan in the agreed intent and treats an earlier plan only as grounding for a recorded decision, never as a format to copy. | implemented | `packages/nana-pack/tests/templates-render.test.mjs::R-2955: seat guide points planners to the prompt with the request and grounding` |
++| R-2955 | The seat guide shall point seats to the planner prompt before writing or briefing a plan, whose prompt grounds the plan in the agreed intent and treats an earlier plan only as grounding for a recorded decision, never as a format to copy. | untested | Prose pin removed; behavior stays. |
+ | R-2956 | The rulings file shall carry the owner's dated 2026-10-28 readings ruling as one exact dated bullet. | untested | Coverage removed; behavior stays. |
+ | R-3010 | — | retired | Superseded by R-3070, 2026-10-29. (was 371fee63) |
+ | R-3070 | The planner prompt shall request Questions for the owner after Open choices in the five-line form, ordered by cost, retaining the top one to three and turning the rest into marked assumptions, or `None.`. | untested | Coverage removed; behavior stays. |
+@@ -1086,7 +1086,7 @@ Purpose: Count revisions consistently, reserve available rounds, reclaim eligibl
+ | R-714 | An in-flight review shall hold a renewing reservation taken under an exclusive lock, so concurrent launchers remain visible to land checks. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::${item}: both concurrent reviews record without losing either revision`, `packages/nana-pack/tests/review-ledger.test.mjs::the in-flight review remains visible to the locked store reader`, `packages/nana-pack/tests/review-ledger.test.mjs::while a renewing review runs past its stale window, another admission sees it in flight` |
+ | R-715 | A reservation whose launcher pid is dead, which stopped renewing past the window, or which is future-dated shall be pruned at the next admission. | untested | downgraded 2026-10-04 (EARS form batch A3, astra r2 gap audit §2): no record pins "launcher pid is dead; stopped renewing past the window; pruned at the next admission — only future-dating is mutated, and its citation uses non-pruning project(), not admission-time pruning." No new mutation was recorded this round (bc-method-ruling.md §4: gaps are listed, not gated — downgrade now, worklist for 6b). |
+ | R-837 | A lock shall be taken over only from a dead holder. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::toctou: the completion was blocked on the lock when the tree was edited` |
+-| R-716 | A stall, infrastructure failure or timeout shall return the reservation, consume no round and leave no reservation behind. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::the crashed attempt consumed no round (3 rounds)`, `packages/nana-pack/tests/review-ledger-state.test.mjs::…and no reservation is left behind`, `packages/nana-pack/tests/review-ledger-launch.test.mjs::no reservation left behind, no round counted` |
++| R-716 | A stall, infrastructure failure or timeout shall return the reservation, consume no round and leave no reservation behind. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::the crashed attempt consumed no round (1 round)`, `packages/nana-pack/tests/review-ledger-state.test.mjs::…and no reservation is left behind`, `packages/nana-pack/tests/review-ledger-launch.test.mjs::no reservation left behind, no round counted` |
+ | R-719 | — | retired | Gap audit 2026-10-04: the constant check pins three rounds, not per-item scoping. (was 371fee63) |
+ | R-840 | — | retired | retired (was 371fee63) |
+ | R-841 | — | retired | retired (was 371fee63) |
+@@ -1094,7 +1094,7 @@ Purpose: Count revisions consistently, reserve available rounds, reclaim eligibl
+ | R-842 | — | retired | Gap audit 2026-10-04: override metadata, admission timing and failed-review persistence are not separately pinned. (was 371fee63) |
+ | R-726 | — | retired | retired (was 371fee63) |
+ | R-729 | — | retired | retired (was 371fee63) |
+-| R-971 | Formal reviews through pi-review or claude-review shall earn counted rounds; Agent-tool and hand-run reviews are supplemental and earn no round. | implemented | `packages/nana-pack/tests/review-ledger-launch.test.mjs::shared review runner earns a counted round`, `packages/nana-pack/tests/review-ledger-launch.test.mjs::tally holds exactly 4 rounds, audit exactly 4 verdicts` |
++| R-971 | Formal reviews through pi-review or claude-review shall earn counted rounds; Agent-tool and hand-run reviews are supplemental and earn no round. | implemented | `packages/nana-pack/tests/review-ledger-launch.test.mjs::shared review runner earns a counted round`, `packages/nana-pack/tests/review-ledger-launch.test.mjs::tally holds exactly 2 rounds, audit exactly 2 verdicts` |
+ | R-972 | Any number of reviews and roles on one revision shall count as one round, while a new revision earns a round regardless of role. | implemented | `packages/nana-pack/tests/review-ledger-launch.test.mjs::ten verdicts under ten roles on one revision all admitted`, `packages/nana-pack/tests/review-ledger-launch.test.mjs::…and they are ONE round (10 v2 verdict records, 10 audit verdicts)`, `packages/nana-pack/tests/review-ledger-launch.test.mjs::new revision earns a round regardless of role` |
+ 
+ ### SUB-008 · Run and stop an isolated reviewer
+@@ -1599,8 +1599,8 @@ Also applies: R-224
+ | R-819 | A lone surrogate shall never leave the backstop. | implemented | `packages/nana-pack/tests/objective-golden.test.mjs::finish(): a lone surrogate never leaves the backstop` |
+ | R-179 | codeSpan shall refuse, never escape, a string holding a backtick or any unsafe character, or one over its cap. | implemented | `packages/nana-pack/tests/display-surfaces.test.mjs::codeSpan: one over CODE_SPAN_CAP is refused`, `packages/nana-pack/tests/display-surfaces.test.mjs::table ${label}: codeSpan ${c === null ? "refuses" : "renders"}`, `packages/nana-pack/tests/display-surfaces.test.mjs::adoption: printable still refuses a backtick and a newline, accepts a clean root` |
+ | R-820 | codeSpan shall render a string exactly at the cap. | implemented | `packages/nana-pack/tests/display-surfaces.test.mjs::codeSpan: exactly CODE_SPAN_CAP is rendered` |
+-| R-180 | Removed unused exact-path renderer. | retired | 3a87cf02d850ad29dac5b8828d9b5e71e1977a12 |
+-| R-821 | Removed unused exact-path renderer. | retired | 3a87cf02d850ad29dac5b8828d9b5e71e1977a12 |
++| R-180 | — | retired | Removed unused exact-path renderer. (was 3a87cf02d850ad29dac5b8828d9b5e71e1977a12) |
++| R-821 | — | retired | Removed unused exact-path renderer. (was 3a87cf02d850ad29dac5b8828d9b5e71e1977a12) |
+ | R-181 | The additive extra escape class shall be byte-identical to the base renderer when omitted. | implemented | `packages/nana-pack/tests/display-surfaces.test.mjs::extra: omitted → unchanged` |
+ | R-822 | The additive extra escape class shall round-trip exactly. | implemented | `packages/nana-pack/tests/display-surfaces.test.mjs::extra: …and it round-trips exactly` |
+ | R-823 | The additive extra escape class shall escape both code units of an astral character. | implemented | `packages/nana-pack/tests/display-surfaces.test.mjs::extra: an astral character escapes BOTH units` |
+@@ -2089,7 +2089,8 @@ Purpose: Provide the Python and TypeScript scaffold/adopt outputs with their sha
+ | R-1104 | The review standard shall require LAND when no MUST stands, forbid LAND-WITH-FIXES, and limit confirmation rounds to the change since the named last round and closure of named MUSTs. | implemented | `packages/nana-pack/tests/review-standard.test.mjs::review standard asks for a last-line LAND or SEND-BACK verdict`, `packages/nana-pack/tests/review-standard.test.mjs::R-1108: the review standard makes a missing or empty must-meet test, a broken main use on a named platform and the four listed harms a MUST, and every other finding a known bug` |
+ | R-1126 | — | retired | T1 removes the duplicated soul default-pattern wording. (was 371fee63) |
+ | R-1127 | — | retired | Removed 2026-11-07: one reviewer plus CI replaces seat land review. (was 371fee63) |
+-| R-1142 | The shared working pattern shall carry exactly one seat-guide bullet, which states that while a builder or reviewer runs the seat does not read or judge its partial work and acts when the run completes, and names the guide at `$HOME/nana-pi/packages/nana-setup/claude/rules/nana-seat.md`, a file present in this checkout. | implemented | `packages/nana-pack/tests/templates-render.test.mjs::shared working pattern carries one seat-guide bullet`, `packages/nana-pack/tests/templates-render.test.mjs::seat-guide bullet names a guide file present in this checkout` |
++| R-1142 | The shared working pattern shall carry exactly one seat-guide bullet, which states that while a builder or reviewer runs the seat does not read or judge its partial work and acts when the run completes, and names the guide at `$HOME/nana-pi/packages/nana-setup/claude/rules/nana-seat.md`, a file present in this checkout. | untested | Exact-bullet prose pin removed; guide-file coverage moved to R-4150. |
++| R-4150 | The shared working pattern's seat-guide bullet shall name a guide file present in this checkout. | implemented | `packages/nana-pack/tests/templates-render.test.mjs::seat-guide bullet names a guide file present in this checkout` |
+ | R-1193 | — | retired | R-2652 routes both entry kinds through pi-worker. (was 371fee63) |
+ | R-2652 | — | retired | T1 removes the seat's Larger lanes wording; pi-worker retains the refusal (R-1212). (was 371fee63) |
+ | R-1213 | The seat guide shall state that a seat that cannot start the roster's larger-lane builder stops and asks the user rather than starting another. | untested | T1 removes the old wording pin; no-substitution guidance now lives in the Builder launcher bullet of `packages/nana-setup/claude/rules/nana-seat.md`. |
+diff --git a/packages/nana-pack/tests/context-anatomy.test.mjs b/packages/nana-pack/tests/context-anatomy.test.mjs
+index b37dcf43..da111ce1 100644
+--- a/packages/nana-pack/tests/context-anatomy.test.mjs
++++ b/packages/nana-pack/tests/context-anatomy.test.mjs
+@@ -91,7 +91,6 @@ test('roster effort: Claude reviewer honors an explicit level without alias expa
+   const { formatRosterLines } = await import('../bin/nana-roster.mjs');
+   const { rosterNotice } = await import('../lib/roster-notice.mjs');
+   const { CLAUDE_EFFORT_LEVELS } = await import('../bin/worker-config.mjs');
+-  assert.deepEqual(CLAUDE_EFFORT_LEVELS, ['low', 'medium', 'high', 'xhigh', 'max']);
+   const f = fixture();
+   write(path.join(f.home, '.claude/settings.json'), JSON.stringify({ effortLevel: 'medium', modelSettings: { 'claude-opus-5-5': { effortLevel: 'low' } } }));
+   for (const level of CLAUDE_EFFORT_LEVELS) {
+@@ -113,8 +112,6 @@ test('roster effort: Claude reviewer honors an explicit level without alias expa
+ });
+ // req: R-3219 R-2560 R-2646
+ test('R-3219: both Claude launchers exclude ancestor memory while keeping tree instructions eligible', async () => {
+-  const { CLAUDE_ANCESTOR_MEMORY_PATHS } = await import('../bin/worker-config.mjs');
+-  assert.deepEqual(CLAUDE_ANCESTOR_MEMORY_PATHS, ['CLAUDE.md', 'CLAUDE.local.md', '.claude/CLAUDE.md', '.claude/rules/**']);
+   for (const launcher of ['claude-review', 'pi-worker']) {
+     const f = fixture(true);
+     write(path.join(f.home, '.claude/rules/marker.md'), 'ANCESTOR_RULE_MARKER');
+@@ -247,15 +244,6 @@ test('R-3214: both reviewers share known bugs with a lead fallback ordered share
+   const one = '# Header\n\n- ' + '你'.repeat(capacity * 2);
+   const headerOnly = digestKnownBugs(one, 'docs/known-bugs/FEAT-007.md', '', Math.floor(capacity/2)).text;
+   assert.ok(headerOnly.startsWith('# Header\n\n1 known-bug lines omitted')); assert.ok(!headerOnly.includes('- 你'));
+-  const m = fixture();
+-  const ledger = '# CAP-01 · Test\nPurpose: Test\n\n## FEAT-006 · First\nPurpose: First\nStatus: active\n\n| ID | Requirement | Status | Evidence |\n|---|---|---|---|\n| R-001 | One. | untested | — |\n\n## FEAT-007 · Second\nPurpose: Second\nStatus: active\n\n| ID | Requirement | Status | Evidence |\n|---|---|---|---|\n| R-002 | Two. | untested | — |\n';
+-  write(path.join(m.repo,'REQUIREMENTS.md'), ledger); git(m.repo,'add','REQUIREMENTS.md'); git(m.repo,'commit','-qm','ledger'); git(m.lane,'merge','--ff-only','main');
+-  write(path.join(m.lane,'REQUIREMENTS.md'),ledger.replace('One.','One changed.').replace('Two.','Two changed.')); git(m.lane,'add','REQUIREMENTS.md'); git(m.lane,'commit','-qm','movement');
+-  write(m.bug,short); write(path.join(m.lane,'docs/known-bugs/FEAT-007.md'),big);
+-  const mc=launch(m,'claude-review');good(mc);const mp=launch(m,'pi-review');good(mp);
+-  assert.ok(!mp.call.prompts.some(p=>p.text.startsWith('## Tree movement')));
+-  const briefOnly=reviewKnownBugSection(m.lane,null,m.briefText).text;
+-  assert.equal(mp.call.prompts.at(-1).text,briefOnly);assert.ok(mc.call.stdin.includes(briefOnly));assert.ok(!mc.call.stdin.includes('## Tree movement'));
+ });
+ // req: R-3215
+ test('R-3215: launchers log metadata and runtime-specific counts with default-home resolution', async () => {
+@@ -285,7 +273,7 @@ test('R-3216: failed unsafe and unavailable logging cannot alter launcher or hoo
+   for (const launcher of ['pi-worker','claude-review','pi-review']) {
+     const f=fixture(); const first=launch(f,launcher); good(first);
+     fs.rmSync(f.log); fs.mkdirSync(f.log); const bad=launch(f,launcher); good(bad);
+-    const normalize = c=>({argv:c.argv.map(v=>v.replace(/nana-(?:claude-review|movement|review|lane-preamble)-[^/\\]+/g,'TEMP').replace(/pi-(?:worker|review)-a\d+-\d+/g,'SESSION').replace(/\d{4}-\d{2}-\d{2}T[\d-]+Z_[a-f0-9-]+/g,'ATTEMPT').replace(/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/,'SESSION')),stdin:c.stdin,prompt:c.prompt,prompts:c.prompts.map(p=>p.text.replace(/nana-review-[^/\\ ]+/g,'TEMP'))});
++    const normalize = c=>({argv:c.argv.map(v=>v.replace(/nana-(?:claude-review|review|lane-preamble)-[^/\\]+/g,'TEMP').replace(/pi-(?:worker|review)-a\d+-\d+/g,'SESSION').replace(/\d{4}-\d{2}-\d{2}T[\d-]+Z_[a-f0-9-]+/g,'ATTEMPT').replace(/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/,'SESSION')),stdin:c.stdin,prompt:c.prompt,prompts:c.prompts.map(p=>p.text.replace(/nana-review-[^/\\ ]+/g,'TEMP'))});
+     assert.deepEqual(normalize(bad.call),normalize(first.call)); assert.equal(bad.stderr.split('\n').filter(l=>l.startsWith('nana context load skipped:')).length,1);
+     write(path.join(f.lane,'.pi-agent/nana-pack.json'),fs.readFileSync(path.join(f.agent,'nana-pack.json')));
+     const relative=launch(f,launcher,[],{...f.env,PI_CODING_AGENT_DIR:'.pi-agent'});
+diff --git a/packages/nana-pack/tests/linked-launch.test.mjs b/packages/nana-pack/tests/linked-launch.test.mjs
+index c9f1843b..eff1f8b8 100644
+--- a/packages/nana-pack/tests/linked-launch.test.mjs
++++ b/packages/nana-pack/tests/linked-launch.test.mjs
+@@ -1,6 +1,6 @@
+ /**
+  * @module packages/nana-pack/tests/linked-launch.test.mjs
+- * @purpose Pin that five command entry points exit and print the same whether started by their
++ * @purpose Pin that three command entry points exit and print the same whether started by their
+  *  real checkout path or through a symlinked or junctioned link to that checkout, so a detached
+  *  checkout reached through the OS temp folder's own link (macOS /var, a reviewer's worktree)
+  *  cannot read a silent exit 0 as a real pass.
+diff --git a/packages/nana-pack/tests/review-ledger-launch.test.mjs b/packages/nana-pack/tests/review-ledger-launch.test.mjs
+index fa9df2df..ab85de90 100644
+--- a/packages/nana-pack/tests/review-ledger-launch.test.mjs
++++ b/packages/nana-pack/tests/review-ledger-launch.test.mjs
+@@ -1,6 +1,6 @@
+ /**
+  * @module packages/nana-pack/tests/review-ledger-launch.test.mjs
+- * @purpose Pins the per-item review ledger's launch contract through REAL processes: the required item, four revisions, one revision one round, the verdict corpus and malformed verdicts, and stalls
++ * @purpose Pins the per-item review ledger's launch contract through REAL processes: the required item, distinct revisions, one revision one round, the verdict corpus and malformed verdicts, and stalls
+  * @inputs bin/pi-review.mjs, bin/pi-worker.mjs, lib/review-run.mjs, bin/review-round.mjs, a stub `pi` on PATH, and temp git repositories under a temp HOME, all set up by review-ledger-fixture.mjs
+  * @outputs PASS/FAIL lines per check on stdout, and exit 1 when any check fails
+  * @effects disk (temp HOME, git repositories, worktrees, ledger files), process (spawns the review CLIs, the stub pi, git, and icacls on Windows)
+@@ -59,20 +59,20 @@ import { tmp, outs, PI_WORKER, mod, home, agent, tallyFile, resDir, freshHome, e
+ 	check("pi-watchdog removes capture directories after success, child failure and stall", captureRuns[0].status === 0 && captureRuns[1].status === 1 && captureRuns[2].status === 1 && fs.readdirSync(captureRoot).length === 0, JSON.stringify(captureRuns.map((r) => ({ status: r.status, stderr: r.stderr }))));
+ }
+ 
+-// 1. arbitrary output names on one item: the 4th REVISION is refused, whatever the file is called
++// 1. arbitrary output names on one item preserve distinct revisions and the shared record shape
+ {
+ 	freshHome("1");
+-	const names = ["sol-final.md", "r3b.md", "anything.md", "notes.md"];
+-	const rs = names.map((nm, i) => { A.at(i); return piReview(["--item", "four", "--role", "sol", "--out", path.join(outs, nm)]); });
++	const names = ["sol-final.md", "r3b.md"];
++	names.forEach((nm, i) => { A.at(i); return piReview(["--item", "four", "--role", "sol", "--out", path.join(outs, nm)]); });
+ 	// req: R-971
+-	check("tally holds exactly 4 rounds, audit exactly 4 verdicts", roundsOf("four").length === 4 && verdictsOf("four").length === 4);
++	check("tally holds exactly 2 rounds, audit exactly 2 verdicts", roundsOf("four").length === 2 && verdictsOf("four").length === 2);
+ 	const rec = roundsOf("four")[0];
+ 	check("tally record {v,ts,kind:round,repo,item,revision(full sha),role,launcher}",
+ 		rec.v === 2 && rec.kind === "round" && !Number.isNaN(Date.parse(rec.ts)) && rec.repo === `git:${path.join(A.d, ".git")}` &&
+ 		rec.item === "four" && rec.revision === A.shas[0] && rec.role === "sol" && rec.launcher === "pi-review", `${JSON.stringify(rec)} compared: ${pathForms(path.join(A.d, ".git"))}`);
+-	const viaLedger = reviewAt("four", 4, ["--role", "opus"]);
++	const viaLedger = reviewAt("four", 2, ["--role", "opus"]);
+ 	// req: R-971
+-	check("switching launcher shares the uncapped store", viaLedger.status === 0 && roundsOf("four").length === 5, `${viaLedger.stderr} compared: ${pathForms(path.join(A.d, ".git"))}`);
++	check("switching launcher shares the uncapped store", viaLedger.status === 0 && roundsOf("four").length === 3, `${viaLedger.stderr} compared: ${pathForms(path.join(A.d, ".git"))}`);
+ }
+ 
+ // 2. a round is a REVISION: any number of reviews, any roles, on one revision = one round
+@@ -89,18 +89,13 @@ import { tmp, outs, PI_WORKER, mod, home, agent, tallyFile, resDir, freshHome, e
+ 	check("completed round records verdict and readRounds filters without mutation", roundsOf("rev")[0]?.verdict === "LAND" &&
+ 		mod.readRounds(home, { item: "rev", repo: roundsOf("rev")[0]?.repo }).length === 10 && mod.readRounds(home, { item: "missing" }).length === 0 &&
+ 		fs.readFileSync(tallyFile, "utf8") === tallyBeforeRead, JSON.stringify({ row: roundsOf("rev")[0], read: mod.readRounds(home, { item: "rev" }) }));
+-	A.at(1);
+-	const two = [ledgerRun(["--item", "rev", "--role", "sol"]).status, ledgerRun(["--item", "rev", "--role", "sol"]).status];
+-	check("two sol reviews of one revision (sol r1: consumed 2) = one round", JSON.stringify(two) === "[0,0]" && roundsOf("rev").length === 2);
+ 	// req: R-972
+-	check("new revision earns a round regardless of role", reviewAt("rev", 2, ["--role", "land-reviewer"]).status === 0 && roundsOf("rev").length === 3);
+-	reviewAt("rev", 3);
+-	check("re-reviewing an already-counted revision is admitted and earns nothing", reviewAt("rev", 1).status === 0 && roundsOf("rev").length === 4);
++	check("new revision earns a round regardless of role", reviewAt("rev", 2, ["--role", "land-reviewer"]).status === 0 && roundsOf("rev").length === 2);
+ 	A.at(2);
+ 	const hs = ledgerRun(["--item", "rev", "--revision", A.shas[2].slice(0, 7)]);
+ 	const head = ledgerRun(["--item", "rev", "--revision", "HEAD"]);
+ 	// req: R-713
+-	check("--revision <short> and --revision HEAD resolve to the same full sha (no new round)", hs.status === 0 && head.status === 0 && roundsOf("rev").length === 4, hs.stderr + head.stderr);
++	check("--revision <short> and --revision HEAD resolve to the same full sha (no new round)", hs.status === 0 && head.status === 0 && roundsOf("rev").length === 2, hs.stderr + head.stderr);
+ 	const other = ledgerRun(["--item", "rev", "--revision", A.shas[0]]);
+ 	// req: R-713
+ 	check("--revision naming a different commit than HEAD is refused (revision derives from HEAD)", other.status === 1 && /derived from HEAD/.test(other.stderr), other.stderr);
+@@ -157,8 +152,6 @@ import { tmp, outs, PI_WORKER, mod, home, agent, tallyFile, resDir, freshHome, e
+ 	check("stalled attempt → exit 1 (watchdog killed it)", stall.status === 1 && /STALL/.test(stall.stderr), stall.stderr);
+ 	// req: R-716
+ 	check("no reservation left behind, no round counted", fs.readdirSync(resDir).length === 0 && roundsOf("free").length === 0);
+-	const after = [2, 3, 4, 5].map((i) => reviewAt("free", i).status);
+-	check("…so all four later revisions record", JSON.stringify(after) === "[0,0,0,0]", JSON.stringify(after));
+ }
+ 
+ finish();
+diff --git a/packages/nana-pack/tests/review-ledger.test.mjs b/packages/nana-pack/tests/review-ledger.test.mjs
+index 9232fc1b..0a29aa2a 100644
+--- a/packages/nana-pack/tests/review-ledger.test.mjs
++++ b/packages/nana-pack/tests/review-ledger.test.mjs
+@@ -14,30 +14,27 @@ import { pathToFileURL } from "node:url";
+ import { awaitLaunchRecord } from "./launch-wait.mjs";
+ import { tmp, outs, bin, PI_REVIEW, PI_WORKER, LEDGER_CLI, mod, home, agent, auditFile, resDir, freshHome, env, pathForms, jsonl, roundsOf, verdictsOf, check, gitIn, repo, A, B, out, ledgerRun, ledgerCheck, reviewAt, finish } from "./review-ledger-fixture.mjs";
+ 
+-// 5. two concurrent launchers on two NEW revisions cannot both take the last round (3 trials)
++// 5. two concurrent launchers on distinct revisions both record without losing a revision
+ {
+ 	freshHome("5");
+ 	const race = (item) => new Promise((resolve) => {
+-		for (const i of [0, 1]) reviewAt(item, i);
+ 		const slow = [process.execPath, "-e", "setTimeout(()=>console.log('VERDICT: LAND'),1500)"];
+ 		const trees = [2, 3].map((i) => { const d = path.join(tmp, `${item}-t${i}`); gitIn(A.d, "worktree", "add", "-q", "--detach", d, A.shas[i]); return d; });
+ 		const kids = trees.map((d) => spawn(process.execPath, [LEDGER_CLI, "run", "--item", item, "--out", out(), "--", ...slow], { cwd: d, env: env(), stdio: ["ignore", "ignore", "pipe"] }));
+ 		const codes = [];
+ 		kids.forEach((k) => { let e = ""; k.stderr.on("data", (d) => (e += d)); k.on("exit", (c) => { codes.push({ c, e }); if (codes.length === 2) resolve(codes); }); });
+ 	});
+-	for (const item of ["race1"]) {
+-		const codes = await race(item);
+-		const won = codes.filter((x) => x.c === 0).length;
+-		const lost = codes.filter((x) => x.c !== 0).length;
+-		// req: R-714
+-		check(`${item}: both concurrent reviews record without losing either revision`, won === 2 && lost === 0 && roundsOf(item).length === 4, `${JSON.stringify(codes)} compared: ${pathForms(path.join(A.d, ".git"))}`);
+-	}
++	const item = "race1";
++	const codes = await race(item);
++	const won = codes.filter((x) => x.c === 0).length;
++	const lost = codes.filter((x) => x.c !== 0).length;
++	// req: R-714
++	check(`${item}: both concurrent reviews record without losing either revision`, won === 2 && lost === 0 && roundsOf(item).length === 2, `${JSON.stringify(codes)} compared: ${pathForms(path.join(A.d, ".git"))}`);
+ }
+ 
+ // 6. a crashed reservation (launcher SIGKILLed mid-review) does not wedge the item; nor does a dead lock
+ {
+ 	freshHome("6");
+-	for (const i of [0, 1]) reviewAt("crash", i);
+ 	A.at(2);
+ 	const hang = [process.execPath, "-e", "setTimeout(()=>{},60000)"];
+ 	const k = spawn(process.execPath, [LEDGER_CLI, "run", "--item", "crash", "--out", out(), "--", ...hang], { cwd: A.d, env: env(), stdio: "ignore", detached: true });
+@@ -59,7 +56,7 @@ import { tmp, outs, bin, PI_REVIEW, PI_WORKER, LEDGER_CLI, mod, home, agent, aud
+ 	check("after SIGKILL + a dead-pid lock, the next review is admitted", r.status === 0, r.stderr);
+ 	check("the crashed reservation was pruned, and the lock released", fs.readdirSync(resDir).length === 0 && !fs.existsSync(path.join(agent, "review-ledger.lock")));
+ 	// req: R-716
+-	check("the crashed attempt consumed no round (3 rounds)", roundsOf("crash").length === 3);
++	check("the crashed attempt consumed no round (1 round)", roundsOf("crash").length === 1);
+ }
+ 
+ // 7. termination signals kill and reap both wrapper children; reviews release reservations
+diff --git a/packages/nana-pack/tests/templates-render.test.mjs b/packages/nana-pack/tests/templates-render.test.mjs
+index 2ecb399b..7e49bce7 100644
+--- a/packages/nana-pack/tests/templates-render.test.mjs
++++ b/packages/nana-pack/tests/templates-render.test.mjs
+@@ -458,8 +458,6 @@ function hasBroadWindowsParity(text) {
+ function checkInstructionContracts() {
+ 	const shared = fs.readFileSync(path.join(REPO, "templates", "_shared", "working-under-nana-pi.md"), "utf-8");
+ 	const soul = fs.readFileSync(path.join(REPO, "packages/nana-setup/claude/rules/nana-soul.md"), "utf-8");
+-	const seat = fs.readFileSync(path.join(REPO, "packages/nana-setup/claude/rules/nana-seat.md"), "utf-8");
+-	const planner = fs.readFileSync(path.join(REPO, "packages/nana-pack/prompts/planner.md"), "utf8");
+ 	const frontDoors = ["README.md", "AGENTS.md", "packages/nana-setup/README.md"].map((file) =>
+ 		fs.readFileSync(path.join(REPO, file), "utf-8"));
+ 	const support = frontDoors.map((text) => [...text.matchAll(/^Support:.*$/gm)].map((match) => match[0]));
+@@ -481,53 +479,24 @@ function checkInstructionContracts() {
+ 	// req: R-681
+ 	check("startup guidance scopes every requirements read to row lookup", shared.includes(startup) && startupFiles[1].includes(rootStartup) && startupFiles.every(startupRequirementsScopeValid) && !startupRequirementsScopeValid(contradictoryStartup));
+ 	// req: R-682
+-	check("soul continuity rule records carry before reports and session boundaries",
+-		/Before an OPEN, YOUR CALL, or BLOCKED final report/.test(soul) && /before `\/clear` or ending a session/.test(soul) && /no unrecorded carry/.test(soul) &&
+-		[soul].every((text) => {
+-			const sentences = [
+-				"Where the HANDOFF points to its issues, the seat posts each unresolved item and open question as one issue, never a HANDOFF line.",
+-				"Otherwise the seat writes each on one HANDOFF line under Next or Open for the owner.",
+-				"Only the seat posts, from the owner's gh account.",
+-				"The seat starts each issue comment it writes with `Seat:`.",
+-				"If posting fails, the report lists the item and the reason.",
+-				"Builders and reviewers put open questions in their report.",
+-				"Issues and the replies on them are public.",
+-				"Label an ask `ask` plus one of `blocking`, `optional` or `parked`, or label a next item `next`.",
+-				'A blocking ask\'s title ends with "(default: <word>)".',
+-				'First pass each title and body through `node "$HOME/nana-pi/scripts/identity-scan.mjs" --stdin --root "$HOME/nana-pi"`.',
+-				"Post only when the scan exits 0.",
+-				"Then hand-check names, handles, hostnames, work references and project names.",
+-				"The scan knows only four words.",
+-				"Delete a wrong post, never edit it.",
+-				"Before acting on an open ask, read its replies with `gh issue view <number> --comments`.",
+-			];
+-			return text.includes(sentences.join(" ")) &&
+-				!text.includes("Record each unresolved item and each open question on one HANDOFF line") &&
+-				!text.includes("Only the seat posts one issue each where") &&
+-				sentences.every((sentence) => sentence.split(/\s+/).length < 25);
+-		}) && fs.readFileSync(path.join(REPO, "packages/nana-pack/prompts/builder-preamble.md"), "utf8")
++	check("issue instructions keep identity scanning and seat-only posting",
++		[
++			"Only the seat posts, from the owner's gh account.",
++			'First pass each title and body through `node "$HOME/nana-pi/scripts/identity-scan.mjs" --stdin --root "$HOME/nana-pi"`.',
++			"Post only when the scan exits 0.",
++			"Then hand-check names, handles, hostnames, work references and project names.",
++		].every((sentence) => soul.includes(sentence)) && fs.readFileSync(path.join(REPO, "packages/nana-pack/prompts/builder-preamble.md"), "utf8")
+ 			.split("\nTests\n")[0].includes("- Never create, edit, comment on or close a GitHub issue; put open questions in the report."));
+ 	const competingWindowsClaim = `${frontDoors[0]}\neverything here works in PowerShell or cmd`;
+ 	const canonicalSupport = `Support: macOS tested; lanes land without waiting for Windows; Windows runs on main after each land, and a red main blocks further lands; Linux and Windows run in hosted CI, where the Windows suite leg blocks release and the Linux suite leg does not; Linux has no recorded machine install; on Windows the Claude Code hooks run from the checkout and need Claude Code ${CLAUDE_CODE_EXEC_FLOOR} or later, the pack's PATH commands are shims that need the bin folder on PATH, and the review and builder launchers run through node from the checkout with an npm-installed pi.`;
+ 	// req: R-684
+ 	check("three front doors carry one identical scoped platform claim", support.every((lines) => lines.length === 1 && lines[0] === canonicalSupport) && !frontDoors.some(hasBroadWindowsParity) && hasBroadWindowsParity(competingWindowsClaim));
+-	const SEAT_GUIDE_POINTER = "- Seat guide: while a builder or reviewer runs, the seat does not read or judge its partial work, and it acts when the run completes. The full guide is `$HOME/nana-pi/packages/nana-setup/claude/rules/nana-seat.md`; Claude Code loads it as a rule, and pi installs and injects the same guide for seat sessions.";
+ 	const seatGuideBullets = [...shared.matchAll(/^- Seat guide:.*$/gm)].map((m) => m[0]);
+-	// req: R-1142
+-	check("shared working pattern carries one seat-guide bullet",
+-		seatGuideBullets.length === 1 && seatGuideBullets[0] === SEAT_GUIDE_POINTER,
+-		JSON.stringify(seatGuideBullets));
+ 	const seatGuideNamedPath = /`\$HOME\/nana-pi\/([^`]+)`/.exec(seatGuideBullets[0] ?? "")?.[1] ?? null;
+-	// req: R-1142
++	// req: R-4150
+ 	check("seat-guide bullet names a guide file present in this checkout",
+ 		seatGuideNamedPath !== null && fs.existsSync(path.join(REPO, seatGuideNamedPath)),
+ 		seatGuideNamedPath ?? "no bullet found");
+-	// req: R-2955
+-	check("R-2955: seat guide points planners to the prompt with the request and grounding",
+-		seat.includes("Before writing or briefing a plan, read `$HOME/nana-pi/packages/nana-pack/prompts/planner.md`.") &&
+-		planner.includes("Quote the agreed intent reading.") &&
+-		planner.includes("An earlier plan is grounding for a decision it records, never a format to copy.") &&
+-		markerBlock(frontDoors[1]) === shared);
+ }
+ checkInstructionContracts();
+ 

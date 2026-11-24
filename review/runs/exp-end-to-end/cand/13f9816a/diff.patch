@@ -1,0 +1,407 @@
+diff --git a/docs/reviews/windows-local-suite-2026-11-01/build-brief-1.md b/docs/reviews/windows-local-suite-2026-11-01/build-brief-1.md
+new file mode 100644
+index 00000000..9a0a1a8d
+--- /dev/null
++++ b/docs/reviews/windows-local-suite-2026-11-01/build-brief-1.md
+@@ -0,0 +1,39 @@
++Feature: FEAT-031 · Run checks reliably and without contaminating work
++
++Lane windows-local-suite. Class: ordinary. Builder: pi-worker (small lane). Build session 1. This build runs on a Windows 11 laptop. Shell commands run in PowerShell or Git Bash; Node is on PATH.
++
++Build to the plan of record, `docs/reviews/windows-local-suite-2026-11-01/plan.md` (revision 2), which has taken the adversary's attack in `plan-attack.md`. Build rows R-3450 to R-3455 and must-meet M1 to M6 exactly as its Must-meet section says. Requirements first: add the six rows to the FEAT-031 table in `REQUIREMENTS.md` as `planned`, then write the tagged tests, then the changes, then set each row `implemented` with backticked `file::title` evidence.
++
++Why this lane exists: on a Windows laptop whose environment spells the variable `Path`, whose `tar` is the System32 bsdtar, and which is slower than the seat Mac, the locked suite fails in `restore`, the three pi lookup tests, and two files over the 300 s default per-file limit. Issue #213 holds the evidence. `timings-before.txt` in the lane folder holds per-check timings. It is a test-only lane: change no file under `packages/*/lib`, `packages/*/bin` or `scripts`. Never edit `packages/nana-pack/lib/test-runner-config.mjs`; if a must-meet seems to need it, stop and report.
++
++## Show your work
++
++- Before moving any check, record the check-name lists of `profile-store.test.mjs` and `review-ledger.test.mjs` from a run on this machine (every `PASS`/`FAIL`/`SKIP` line's name, sorted) to `names-before-win32.txt` in the lane folder. After the split, record the same for the new file set to `names-after-win32.txt`. The two must be equal multisets. The seat supplies the POSIX lists.
++- For each review-ledger block A3 names that you move, record repo A's `git rev-parse HEAD` and `git status --porcelain` at the block's entry, before and after the split, into `repo-a-state.txt`. They must be equal. Use a temporary print you remove before committing.
++- For M2's mutation, remove the slash normalization temporarily, run `restore.test.mjs`, save its output to `m2-mutation-win32.txt`, then restore the code.
++- Save local runs of `restore`, `env-path`, `pi-launch-limits`, `pi-registration` and `win32-launch` to `local-runs-win32.txt`.
++- Run the locked full suite as a plain foreground command with its output on screen, `npm run test:locked` with no filter, and save its file table to `suite-run-win32.txt`. This is M5's and M6's 240 s evidence.
++
++## Done when
++
++- M1 to M6 hold.
++- `RUN_ALONE` is unchanged.
++- Every moved check keeps its `// req:` tag, and every `REQUIREMENTS.md` evidence cell and `packages/nana-pack/README.md` line that names a moved check or file points at its new home.
++- The locked full suite passes on this machine except these known failures: `post-edit-utf8` (no Python here) and `template-acceptance` (no uv here). Do not install Python or uv.
++- `npm run map:check`, `npm run readme:check`, the requirements trace, the tree check, the known-bugs check and `node scripts/identity-scan.mjs --root .` are green.
++- `docs/known-bugs/FEAT-031.md` has its time-out lines updated, and `docs/known-bugs/FEAT-013.md` has one new line for `envValue`'s first-match rule (plan, Purpose).
++- No committed text names a person or a machine path: write `%APPDATA%` or `<home>`.
++- Commit explicit paths on `feat/windows-local-suite`. Do not push; the seat pushes.
++
++Report: every row and test changed; the before/after name counts; the per-file seconds for every profile-store and review-ledger file in the full run; whether O2's fallback was needed; each departure from the Precedent.
++
++## Precedent
++
++- `packages/nana-setup/tests/restore.test.mjs`: the archive check, its split (line 128), forbidden list (line 104) and guard (line 152).
++- `packages/nana-setup/lib/state-manifest.mjs`: the secret and disposable rows the forbidden list derives from.
++- `packages/nana-pack/tests/pi-install.mjs`: line 44 already splits command output on `/\r?\n/`.
++- `packages/nana-pack/lib/win-command.mjs`: `envValue` and `findOnPath`, the lookup the helper feeds (unchanged).
++- `packages/nana-setup/lib/install-check.mjs`: lines 333-336, the spelling-preserving env pattern the helper deliberately does not copy.
++- `packages/nana-pack/tests/memory-run.test.mjs`: with its `-recovery`, `-seals` and `-fixture` siblings, the split-suite shape both splits follow.
++- `packages/nana-pack/tests/profile-fixture.mjs`: the shared fixture both profile-store files import.
++- `packages/nana-pack/lib/test-runner-config.mjs`: `RUN_ALONE`, read-only for this lane.
+diff --git a/docs/reviews/windows-local-suite-2026-11-01/plan-attack.md b/docs/reviews/windows-local-suite-2026-11-01/plan-attack.md
+new file mode 100644
+index 00000000..39dc2676
+--- /dev/null
++++ b/docs/reviews/windows-local-suite-2026-11-01/plan-attack.md
+@@ -0,0 +1,51 @@
++# windows-local-suite — plan attack
++
++## Verdict
++
++The three root causes hold: CRLF splitting and backslash forbidden paths in the restore test, the duplicate `Path`/`PATH` key reaching `envValue`, and two files over the 300 s default. The plan around them has five problems. It is not an ordinary lane once `test-runner-config.mjs` is edited; `scripts/lane-class.mjs` returns `gate` for that file. It misses that a runner-wide timeout override exists and that CI already runs at 900 s, so the Windows CI leg was never held to the 300 s limit. The O1 default for profile-store cannot satisfy A4 and M5 together. The M5 budget is measured alone, but the file runs in the four-file pool, so the budget does not prove the claim it makes. The review-ledger split carries an unnamed shared state, repo A's HEAD and an untracked file, and the name-multiset pin cannot see it. Several must-meets also have pins that are wrong or can pass vacuously: M1's check count, M2's predicate, the scope of M3's row, and M5/M6 being measured on Windows only. Fix the findings below before building.
++
++## Findings
++
++1. **MUST: the lane class is `gate`, not `ordinary`.** `node scripts/lane-class.mjs --root . --files packages/nana-pack/lib/test-runner-config.mjs,...` prints `gate: packages/nana-pack/lib/test-runner-config.mjs — CI verdict nana-land reads`. M6 requires editing `RUN_ALONE` in that file (test-runner-config.mjs:60-69), so the header's `ordinary` came from a file list without it. The owner's words also say "ordinary". Change: keep the lane ordinary by leaving `RUN_ALONE` alone. `review-ledger.test.mjs` stays the run-alone file and keeps the load-sensitive blocks: §5 races (review-ledger.test.mjs:757), §6 crashed reservation (:777), §8 expired reservation (:833), §18 renewal (:1349) and §19 TOCTOU (:1385). The other blocks move to new pool files. Then drop the RUN_ALONE half of M6 and the `test-runner-config.mjs` forecast. If the builder must touch the config, the plan has to say gate and carry the gate-lane duties, and the owner has to be asked first.
++
++2. **MUST: the timeout premise is wrong.** The plan says "no per-file override exists" and, under Residuals, "The runner has no per-file limit override". But `scripts/test.mjs:89` reads `NANA_TEST_TIMEOUT_MS` for every file (R-612), and CI sets it to 900000 (`.github/workflows/ci.yml:77`, R-2558, "about twice review-ledger's projected 412 s at four on Windows"). So the Windows CI leg is not failing on time. Only a local run at the default fails. Change: rewrite Purpose item 3, A2 and Residuals to say this. State why splitting beats running the locked suite locally with `NANA_TEST_TIMEOUT_MS=900000`, for example that a land on a laptop uses the default and that `docs/known-bugs/FEAT-031.md:49` records lands failing on time-outs alone. Or adopt the env route and drop M5/M6.
++
++3. **MUST: O1's profile-store default contradicts A4 and M5.** The 39-save daily-cap loop (profile-store.test.mjs:44-45) sits inside check 1, "a save writes one shape record…" (:23-48), next to the shape, refusal and guide assertions. Putting "the daily-cap loop alone" in a part means splitting that check into two named checks. That breaks "each original check name appears exactly once" (A4, M5) and R-3230's evidence cell (REQUIREMENTS.md:513). Leaving check 1 whole leaves one part at about 165 s of the 180 s budget, about 8% margin, from one check that no file split can shorten. Change: either keep check 1 whole and reduce its cost (see finding 12), or allow the rename explicitly and update R-3230's evidence.
++
++4. **MUST: M5's 180 s alone budget does not prove "fits the 300 s limit under four-file load".** profile-store is not on `RUN_ALONE`, so it runs in the pool (scripts/test.mjs:516-518), next to the git-heavy `memory-run*` siblings that use the same fixture. A part that takes 165 s alone has no measured time under load. Change: add to M5, and to M6 for any part in the pool, a pin from one full `npm run test:locked` run on the reference laptop. Each part's reported seconds in the suite record must be ≤ 240 s, which is 80% of 300 s, and the run's file table goes in the lane folder. The alone budgets stay as a secondary check.
++
++5. **MUST: A3 is false. Blocks inherit repo A's state without naming it.** `A` and `B` are built once at module level (review-ledger.test.mjs:109). The `redirect` block (:686-709) writes the untracked `A/redirect.log` and never removes it, so every later block that uses A runs on a dirty tree, and the revision becomes HEAD plus a snapshot. These blocks use A without first calling `A.at()`: `0` (:127), `unread-rounds-left` (:398), `redirect` (:686), `shape` (:712), `13`/`14`/`15` (:1030, :1067, :1088), `17` (:1328), `20` (:1418) and `21` (:1551). They run on whatever HEAD and debris the previous block left. Moved into a fresh file, they start on a clean, branch-attached A at `shas[5]`. A check can still PASS there while it exercises a different revision form, and the M6 name multiset cannot tell. Change: A3 must name repo A's HEAD and working-tree state as shared state. The plan names the cut. The fixture or each moved block re-creates the inherited A state explicitly. The builder records A's `git rev-parse HEAD` and `git status --porcelain` at entry to each moved block, before and after the split, and shows they are equal.
++
++6. **MUST: M5 and M6 compare name lists recorded on Windows only.** The §7 signal block (review-ledger.test.mjs:806-831) runs only off win32, and its names are generated (`signal-${launcher}-${sig}`). The Windows timings show a single SKIP line for it. A split that drops §7, or that breaks the `10-ro` gating, keeps the Windows multisets equal. Change: record the before and after check-name lists from a POSIX run too. A CI macOS or Linux log of main against the branch is enough. Require equal multisets on each platform.
++
++7. **MUST: M1's pin says "passes with 15 checks".** The file has 15 `check(` calls today (`grep -c '^check('`). M1 and M2 each add one, so the count after the change is 17, unless those two checks live in another file, which the plan does not say. Change: write "17 checks, 0 failed", or name the file the two new checks live in.
++
++8. **MUST: M2 can pass vacuously.** (a) "A synthetic listing … built from the same forbidden list" is circular. If the listing comes from `forbiddenArchivePaths` and both sides go through the same normalization, the check passes whether or not the slash normalization exists. (b) Nothing pins that the real check (restore.test.mjs:152) calls the tested predicate. A copy in the unit check would pass while line 152 keeps the backslash bug. (c) On POSIX, `path.relative` already yields `/`, so the mutation "remove normalization" only fails on win32. Change: the synthetic listing is the literal string `.pi/agent/auth.json\r\n`. Line 152 and the new check call one named function. The mutated run on win32 is recorded in the lane folder.
++
++9. **MUST: M3's row is false on landing.** "WHEN a test prepends a folder to PATH in an environment object, it shall do so through one helper." About 25 test files do this without the helper and stay unchanged, for example `brief-check.test.mjs:69`, `review-ledger.test.mjs:65`, `worker-lane.test.mjs:86`, `land.test.mjs:902`, `review-launch.test.mjs:180`, and `win32-launch.test.mjs:298` (`voltaEnv`) in a file this lane edits. Change: scope the row to environment objects handed to an in-process lookup (`findPi`, `findOnPath`, `piLaunch`, `stepPiRegister`, `diagnose`), which is what M4 already says.
++
++10. **MUST: a Precedent entry breaks the planner rule.** The entry "`npm run map:search` results taken: …" does not start with a tracked path (planner.md:32). Change: split it into entries that start with `scripts/test.mjs`, `packages/nana-pack/lib/test-runner-config.mjs` and so on, each noting it came from map:search.
++
++11. **SHOULD: correct M4's trigger and make A1 concrete.** The failure needs only the `Path` spelling. `envValue` (win-command.mjs:14-17) returns the stale original value, so the fixture is never found, whether or not a real pi is installed: see pi-registration.test.mjs:380-385 (R-1033 FAIL, then SKIP) and win32-launch.test.mjs:197-201. CI also has an npm pi on PATH (`npm i -g` at ci.yml:91), so the npm pi does not explain why CI passes. The spelling does: CI's steps run under `shell: bash` (ci.yml:71), and Git Bash hands Node `PATH`. Change: M4's WHERE clause becomes "the variable is spelled `Path`". Add a local run without a real pi on PATH, and cite ci.yml:71 in A1.
++
++12. **SHOULD: consider a cheaper profile-store fix before splitting.** Most of check 1's 168 s is 39 CLI saves (profile-store.test.mjs:44). The cap is read from a counter file in the git folder (profile-guards.mjs:38-42), and the check counts record files (`files()`, profile-fixture.mjs:52-54). Seeding 38 records in one commit, plus a counter at 38, then making one real save and the refused one, keeps every assertion and saves about 2 minutes. That may make the profile-store split unnecessary. The git-stub idea does not work: the stub (profile-fixture.mjs:31-33) exists because `git remote get-url` expands `insteadOf`, and `pushInsteadOf` would send fetches to github.com. Change: record both options under Open choices with the measured share of the loop.
++
++13. **SHOULD: the M3 helper should write the key as `PATH`, and the pin should say so.** `withFixtureEnv` (pi-launch-limits.test.mjs:247-249) reads `fixture.env["PATH"]` and assigns it to `process.env`, and win32-launch.test.mjs:298 reads `env.PATH`. A helper that keeps the found spelling, which is the product's own pattern at install-check.mjs:333-336, satisfies M3 as written. It then sets `process.env.PATH` to the string `"undefined"` on Windows. Change: M3 pins `Object.keys(result).filter(k => /^path$/i.test(k))` equal to `["PATH"]`. Also decide whether case-folding applies off win32, where `Path` is a distinct variable.
++
++14. **SHOULD: add a regression guard that runs on every OS.** CI never spells the variable `Path`, so after landing only M3's unit check stands guard. Change: `env-path.test.mjs` scans the three files' source and fails on an object literal that spreads `process.env` and sets a `PATH:` key in an expression that reaches the listed lookups. Or simpler: no `{ ...process.env, PATH:` at all in those three files.
++
++15. **SHOULD: the forbidden list is incomplete.** restore.test.mjs:104 has no entry for `Claude login` (`.claude.json`), `pi sessions`, `pi bench agent` or `desk stage keys` (state-manifest.mjs:87-91). Today the slash-normalized `nonDurableFixtures` guard (restore.test.mjs:131-139, 152) and the secret-marker check (:193) cover them. Change: derive the forbidden list from `sourceRows` (class `secret`, with each wildcard row resolved to `transcript`) plus the nine disposable stores, instead of the hand list.
++
++16. **SHOULD: one Purpose claim is wrong as worded.** "No product file builds a PATH-spread env object" is false: `apps/desk/server.mjs:157` builds `{ ...process.env, …, PATH: merged }`. It only reaches spawns (server.mjs:475-487 and 1608-1616, apps.mjs:365 → apps.mjs:235), where Node keeps `PATH`, so the product reading still holds. Change: widen the grep scope to `apps/desk/*.mjs` and say "only spawned".
++
++17. **SHOULD: Precedent is missing nearer code.** It should add:
++    - `packages/nana-setup/lib/doctor.mjs:681`, which already documents this exact `Path`-outranks-`PATH` hazard.
++    - `packages/nana-setup/lib/install-check.mjs:333-336`, the product's spelling-preserving pattern, which the helper deliberately does not copy.
++    - `packages/nana-pack/tests/memory-run.test.mjs`, `memory-run-recovery.test.mjs`, `memory-run-seals.test.mjs` and `memory-run-fixture.mjs`, an existing split of one suite into siblings that includes a `-seals` file, which is the natural home for profile-store's 13 seals.
++    - `docs/known-bugs/FEAT-031.md:49` and `:77`, the time-outs at land, and "splitting that [renewal] section into its own file would win the time back". Update or remove those lines when the lane lands.
++
++18. **SHOULD: the forecast is missing traced evidence.** 18 profile-store and 69 review-ledger evidence cells cite `file::title` (for example REQUIREMENTS.md:513-532 and 720-860). The trace rail fails any cite whose title no longer carries its `// req:` tag in that file (templates/typescript/template/tests/requirements-trace.ts:547). Change: add the REQUIREMENTS.md evidence moves and `packages/nana-pack/README.md:689`, which names `tests/review-ledger.test.mjs`, to the forecast, and move every `// req:` tag with its check.
++
++19. **SHOULD: M6's "reservation, heartbeat or race" test is too broad.** "Reservation" appears in most blocks (§6 :741, §8 :833, §11 :983, §17 :1328, and others), so as written every part qualifies. Change: list the load-sensitive blocks by title, following finding 1.
++
++20. **SHOULD: A2 miscounts.** "About 90 checks" for review-ledger is wrong. The timings list 171 lines, 169 PASS and 2 SKIP, from 165 `check(` calls.
+diff --git a/docs/reviews/windows-local-suite-2026-11-01/plan.md b/docs/reviews/windows-local-suite-2026-11-01/plan.md
+new file mode 100644
+index 00000000..e5725131
+--- /dev/null
++++ b/docs/reviews/windows-local-suite-2026-11-01/plan.md
+@@ -0,0 +1,96 @@
++# windows-local-suite — plan (revision 2)
++
++Feature: FEAT-031 · Run checks reliably and without contaminating work
++
++Lane class (`node scripts/lane-class.mjs --root . --files <planned files>`, with `packages/nana-pack/lib/test-runner-config.mjs` deliberately NOT in the list): `ordinary`. Editing `test-runner-config.mjs` would make the lane `gate`, so this lane leaves `RUN_ALONE` unchanged. If the builder finds it must edit that file, it stops and reports; it does not edit it.
++
++Revision 2 takes every MUST in `plan-attack.md` and SHOULDs 11, 13, 14, 15, 16, 17, 18, 19 and 20. SHOULD 12 (seeding the daily cap) is kept as the fallback in O2.
++
++## Purpose
++
++The owner's words for this lane (relayed by the seat, 2026-11-01): "run one lane end to end up to review: windows-local-suite. It's an ordinary lane, test fixes only." The scope is the defects found by running the full suite on a Windows 11 laptop with Developer Mode on (issue #213):
++
++1. `restore.test.mjs:152` fails on every Windows machine whose `tar` is the bundled bsdtar, because the test splits tar's CRLF listing on `\n` (line 128). Its forbidden-path guard (line 104) cannot fire on Windows, because it compares backslash paths with tar's slash names.
++2. `pi-launch-limits`, `pi-registration` and `win32-launch` fail wherever Windows spells the variable `Path`. Each test builds `{ ...process.env, PATH: … }`, which then holds both `Path` and `PATH`, and hands that object to an in-process lookup (`findPi`, `stepPiRegister`, `diagnose`). `envValue` (`packages/nana-pack/lib/win-command.mjs:14-17`) takes the first case-insensitive key, `Path`, the stale original, so the fixture pi is never found. A real npm pi on PATH is then picked instead, if one exists; without one, the lookup finds nothing. Spawned children are unaffected: Node keeps one key, the lexicographically first, `PATH` (measured on the laptop). CI passes because its steps run under `shell: bash` (`.github/workflows/ci.yml:71`), and Git Bash hands Node `PATH`.
++3. `profile-store` (about 320 s alone) and `review-ledger` (about 397 s alone) exceed the runner's default 300 s per-file limit on the same laptop. CI is not affected: it sets `NANA_TEST_TIMEOUT_MS=900000` (`.github/workflows/ci.yml:77`, R-2558), and the runner reads that for every file (`scripts/test.mjs:89`, R-612). Splitting beats asking every local run to set the variable. A land or a seat's `npm run test:locked` on a laptop uses the default, and `docs/known-bugs/FEAT-031.md` already records lands failing on time-outs alone. Shorter files also spread better across the four-file pool.
++
++This is a fix. It restores R-958 (the restore archive contract), the preconditions of R-1033/R-1034 and R-2020 to R-2025 on Windows machines that spell the variable `Path`, and the FEAT-031 contract that the locked suite runs reliably on a supported machine.
++
++Product reading: the lookup does **not** prefer the npm shim over PATH order in real use. `findPi` walks PATH in order. In real use, `env` is `process.env`, which has exactly one PATH key. The only product file that builds a PATH-spread env object is `apps/desk/server.mjs:157`, and it hands that object only to spawns (`server.mjs:475-487`, `1608-1616`; `apps.mjs:365` → `apps.mjs:235`), where Node keeps `PATH`. `envValue`'s first-match rule differs from Node's spawn rule only for an object holding two spellings of one key. No product caller hands such an object to a lookup, so the difference is one FEAT-013 known bug, not a row. `packages/nana-setup/lib/doctor.mjs:681` already documents the `Path`-outranks-`PATH` hazard for the product.
++
++## Assumptions
++
++- A1: CI's Windows steps hand Node `PATH` because they run under `shell: bash` (ci.yml:71). The fix removes the duplicate key on every machine whatever the spelling, so it holds either way.
++- A2: the laptop timings (each file alone, nothing else running) are the reference. profile-store takes 320 s, of which check 1 is 168 s, mostly the 39-save daily-cap loop at lines 44-45. review-ledger takes 397 s: 165 `check(` calls, 169 PASS and 2 SKIP lines on Windows. Per-check timings are in `timings-before.txt` in this folder.
++- A3: review-ledger's blocks share module-level state: repos A and B (line 109), the counter behind `out()`, the stub folder and the home, and **repo A's HEAD and working tree**. The `redirect` block (lines 686-709) leaves the untracked `A/redirect.log`. These blocks use A without first calling `A.at()`, so they inherit whatever HEAD and debris the previous block left: `0` (:127), `unread-rounds-left` (:398), `redirect` (:686), `shape` (:712), `13`, `14`, `15` (:1030, :1067, :1088), `17` (:1328), `20` (:1418) and `21` (:1551). A block moved to a new file starts on fresh state, so the new file must recreate the state each moved block inherited (M6).
++- A4: splitting moves checks, never renames, merges or drops one. Every original check name appears exactly once across the files, on every platform.
++
++## Open choices
++
++- O1: review-ledger's cut. `review-ledger.test.mjs` stays the only run-alone file and keeps the load-sensitive blocks: §5 races (:757), §6 crashed reservation (:777), §8 expired reservation (:833), §18 renewal (:1349) and §19 TOCTOU (:1385), plus any block they depend on. All other blocks move into new pool files, as many as the M6 budget needs. Default: two pool files, `review-ledger-launch.test.mjs` and `review-ledger-verdicts.test.mjs`, cut at block boundaries, with the shared setup in `review-ledger-fixture.mjs`.
++- O2: profile-store's cut. Default: `profile-store.test.mjs` keeps check 1 (with its daily-cap loop) and the 13 seals. Checks 2 to 5 move to `profile-store-guards.test.mjs`. That follows the existing `memory-run*.test.mjs` sibling split. Fallback, only if check 1's file misses M5's budget in the full run: seed 38 records in one commit plus the counter file at 38 (`profile-guards.mjs:38-42`), then make the real 39th and 40th saves and the refused 41st. Every assertion stays, and about 2 minutes are saved. The seat accepts the fallback only with the measured run attached.
++- O3: the env helper. Default: `packages/nana-pack/tests/env-path.mjs`, exporting `withPathPrepended(env, dir, platform = process.platform)`. Setup tests import it by relative path.
++
++## Questions for the owner
++
++None.
++
++## Threat model
++
++In scope: honest variation in our tools' output and the machine. That means bsdtar's CRLF listing versus GNU tar's LF; Windows' `Path` spelling versus `PATH`; a real npm pi on PATH or none; a slower machine; four files at once. A test must pass on every such honest machine, and a guard such as the forbidden-path check must still fire there.
++
++Out of scope: deliberate forgery, such as a crafted tar that lies about its contents or an environment built to defeat the helper.
++
++Residuals:
++- `envValue`'s first-match rule (a FEAT-013 known bug, see Purpose).
++- About 25 other test files prepend to PATH with a spread. They hand the object only to spawns, where Node keeps `PATH`, so they are left unchanged.
++- A machine slower than the reference laptop may still need `NANA_TEST_TIMEOUT_MS`.
++
++## Precedent
++
++- `packages/nana-setup/tests/restore.test.mjs` — the archive check this lane fixes. Line 128 is the split, line 104 the forbidden list, line 152 the check. Its fixture guard (lines 131-139) already normalizes with `.split(path.sep).join("/")`.
++- `packages/nana-setup/lib/state-manifest.mjs` — the `secret` and disposable store rows (lines 87-91) the forbidden list is derived from instead of a hand list.
++- `packages/nana-pack/tests/pi-install.mjs` — line 44 already splits command output on `/\r?\n/`; M1 uses the same expression.
++- `packages/nana-pack/lib/win-command.mjs` — `envValue` and `findOnPath`, the lookup the helper must feed; unchanged.
++- `packages/nana-setup/lib/doctor.mjs` — line 681 documents the `Path`-outranks-`PATH` hazard.
++- `packages/nana-setup/lib/install-check.mjs` — lines 333-336 hold the product's spelling-preserving env pattern, which the helper deliberately does not copy: it writes `PATH`, because the tests read `env.PATH`.
++- `packages/nana-pack/tests/memory-run.test.mjs` — with `memory-run-recovery.test.mjs`, `memory-run-seals.test.mjs` and `memory-run-fixture.mjs`, an existing split of one suite into siblings over a shared fixture. Precedent for both splits.
++- `packages/nana-pack/tests/profile-fixture.mjs` — the shared fixture both profile-store files keep importing.
++- `packages/nana-pack/lib/test-runner-config.mjs` — found by `npm run map:search`. `RUN_ALONE` names `review-ledger.test.mjs` for its 1000 ms reservation window. It stays unchanged; the load-sensitive blocks stay in that file.
++- `scripts/test.mjs` — found by `npm run map:search`. `TIMEOUT_MS` (line 89) reads `NANA_TEST_TIMEOUT_MS` for every file.
++- `docs/known-bugs/FEAT-031.md` — the lines recording time-outs at land and suggesting "splitting that [renewal] section into its own file". This lane updates or removes them.
++
++## Outside precedent
++
++- Node.js `child_process` (MIT): the documented Windows rule that env keys are case-insensitive and the lexicographically first duplicate wins. **Borrow**: on win32, the helper removes every spelling of PATH and writes `PATH`, so in-process lookups and spawned children read the same value.
++- libarchive bsdtar (BSD-2-Clause): **skip**. No code is taken, only the fact that its Windows listing ends lines with CRLF.
++
++## Must-meet
++
++Requirement rows R-3450 to R-3455 are added to the FEAT-031 table in `REQUIREMENTS.md` before the tests, each tagged `// req: R-nnnn` on its check. Every existing `// req:` tag moves with its check. Every `REQUIREMENTS.md` evidence cell that cites a moved check's `file::title` is updated to its new file, and so is `packages/nana-pack/README.md:689`.
++
++- **M1 · R-3450** — WHEN the restore test reads tar's archive listing or the state listing, it shall split lines on CRLF or LF. Proves: the archive check compares names, not line endings. Pins:
++  - A new check, "tar listings split on CRLF and LF", asserting the shared listing parser maps `"a\r\nb/\r\n"` and `"a\nb/\n"` both to `["a", "b"]`.
++  - `restore.test.mjs` passing with **17 checks**, 0 failed, on the reference win32 laptop whose `tar` is the System32 bsdtar. Local run output goes in the lane folder.
++- **M2 · R-3451** — The restore test's forbidden-archive guard shall compare slash-separated relative paths drawn from the state manifest's secret and disposable rows, so a forbidden path inside the archive fails the check on every platform. Proves: the guard can fire on Windows. Pins:
++  - Line 152 and a new check, "a forbidden path in the archive listing is caught in slash form", call **one named function**. The new check feeds it the literal listing `".pi/agent/auth.json\r\n"`, parsed by M1's parser, and expects that name reported.
++  - A mutated run on the reference win32 laptop, with the slash normalization removed, makes the new check FAIL. Its output is recorded in the lane folder.
++- **M3 · R-3452** — WHEN a test hands an environment object with a prepended PATH folder to an in-process lookup (`findPi`, `findOnPath`, `stepPiRegister`, `diagnose`), it shall build it through `withPathPrepended`. On win32 the helper removes every letter-case spelling of PATH and writes the single key `PATH`; elsewhere it replaces only `PATH`. Proves: in-process lookups and spawned children see the same PATH. Pins, in a new `env-path.test.mjs`:
++  - `withPathPrepended({ Path: "A", other: "x" }, "B", "win32")` returns keys whose PATH spellings are exactly `["PATH"]`, with value `B;A`, keeps `other`, and leaves the input unchanged.
++  - The `"linux"` form keeps a distinct `Path` key untouched.
++  - A source scan finds no `...process.env` spread with a `PATH:` key in `pi-launch-limits.test.mjs`, `pi-registration.test.mjs` or `win32-launch.test.mjs`. The scan runs on every OS.
++- **M4 · R-3453** — WHERE the platform is win32 and the environment variable is spelled `Path`, `pi-launch-limits`, `pi-registration` and `win32-launch` shall select their own fixture pi. Proves: the #213 lookup failures are fixed at their cause. Pins:
++  - The three files pass on the reference laptop (variable spelled `Path`, `%APPDATA%\npm\pi.cmd` present), with local run output in the lane folder.
++  - An R-2021 doctor row reading the real pi's version is the failure this pins against.
++- **M5 · R-3454** — profile-store's checks shall be split across files so that each file reports at most 240 s in one full `npm run test:locked` run on the reference Windows laptop, with every original check name run exactly once. Pins:
++  - Before and after check-name lists, equal as multisets, recorded from the laptop **and** from one POSIX run (macOS seat or CI log).
++  - The full run's file table is recorded in the lane folder.
++  - Alone times are recorded as a secondary figure.
++- **M6 · R-3455** — review-ledger's checks shall be split so that the run-alone `review-ledger.test.mjs` keeps every load-sensitive block named in O1, and every file reports at most 240 s in the same full run, with every original check name run exactly once. Pins:
++  - Equal check-name multisets before and after, on the laptop and on one POSIX run. The POSIX run covers the §7 signal block (:806-831), which skips on win32.
++  - For each moved block that inherited repo A's state (A3), A's `git rev-parse HEAD` and `git status --porcelain` at the block's entry, recorded before and after the split, are equal.
++  - `RUN_ALONE` is unchanged.
++
++Expected changes (a forecast, not a limit):
++- tests: `restore.test.mjs`, `pi-launch-limits.test.mjs`, `pi-registration.test.mjs`, `win32-launch.test.mjs`, the new `env-path.mjs` and `env-path.test.mjs`, `profile-store.test.mjs` and the new `profile-store-guards.test.mjs`, `review-ledger.test.mjs` and the new fixture and pool files;
++- `REQUIREMENTS.md` rows and evidence cells, `packages/nana-pack/README.md`, the code map if new test files need entries, `docs/known-bugs/FEAT-031.md` and `docs/known-bugs/FEAT-013.md`.
+diff --git a/docs/reviews/windows-local-suite-2026-11-01/timings-before.txt b/docs/reviews/windows-local-suite-2026-11-01/timings-before.txt
+new file mode 100644
+index 00000000..5898c639
+--- /dev/null
++++ b/docs/reviews/windows-local-suite-2026-11-01/timings-before.txt
+@@ -0,0 +1,197 @@
++﻿# Per-check timings before the lane, reference Windows 11 laptop (Ryzen AI 9 365), each file run alone with its own HOME/TEMP, 2026-11-01.
++# Columns: seconds since start, seconds since the previous line, output line.
++
++## packages/nana-pack/tests/profile-store.test.mjs
++ 168.4s +168.4s  PASS a save writes one shape record into the private clone and nowhere else
++ 193.4s + 25.0s  PASS only a seat on an enabled machine may write
++ 237.6s + 44.1s  PASS trust rises only on the owner words across sessions
++ 299.9s + 62.3s  PASS retract and supersede hide the right records
++ 319.8s + 19.9s  PASS the pointer is configuration and the push target stays verified private
++ 319.8s +  0.0s  PASS seal: PROFILE_MEDIUM_SESSIONS is 3
++ 319.8s +  0.0s  PASS seal: PROFILE_SHOW_BUDGET is 4000
++ 319.8s +  0.0s  PASS seal: PROFILE_GIT_TIMEOUT_MS is 15000
++ 319.8s +  0.0s  PASS seal: PROFILE_LOCK_WAIT_MS covers 28 Git steps
++ 319.8s +  0.0s  PASS seal: PROFILE_LOCK_STALE_MS is 120000
++ 319.8s +  0.0s  PASS seal: PROFILE_PUSH_RETRIES is 1
++ 319.8s +  0.0s  PASS seal: PROFILE_LIMITS
++ 319.8s +  0.0s  PASS seal: PROFILE_SESSION_VARIABLES
++ 319.8s +  0.0s  PASS seal: PROFILE_STAMP_FORMAT
++ 319.8s +  0.0s  PASS seal: PROFILE_PATH_POLICY
++ 319.8s +  0.0s  PASS seal: PROFILE_REMOTE_FORMS
++ 319.8s +  0.0s  PASS seal: PROFILE_LAYOUT
++ 319.8s +  0.0s  PASS seal: PROFILE_WORDS
++exit 0 after 319.8s
++
++## packages/nana-pack/tests/review-ledger.test.mjs
++   4.1s +  4.1s  PASS no --item → refused with the required-item message 
++  12.9s +  8.8s  PASS pi-review --worker ×5 (sol r1 #3): every one refused, the review never runs 
++  14.0s +  1.1s  PASS review-ledger run earns a counted round 
++  15.2s +  1.1s  PASS review-ledger run starts its command with NANA_ROLE=reviewer and NANA_HANDOFF=off over a caller's worker role 
++  16.3s +  1.1s  PASS review-ledger run -- pi starts pi and records its round 
++  16.4s +  0.1s  PASS outside git without --tree → refused 
++  16.6s +  0.1s  PASS pi-worker runs a worker under the watchdog (exit 0, output written) 
++  16.6s +  0.0s  PASS pi-worker touched no ledger file 
++  28.3s + 11.7s  PASS pi-watchdog removes capture directories after success, child failure and stall 
++  28.4s +  0.1s  PASS pi-worker refuses review options (--item) 
++  28.4s +  0.0s  PASS pi-worker source never imports the ledger API 
++  39.7s + 11.3s  PASS sol-final.md / r3b.md / anything.md on revisions 1-3 admitted 
++  39.7s +  0.0s  PASS notes.md on a 4th revision refused 
++  39.7s +  0.0s  PASS tally holds exactly 3 rounds, audit exactly 3 verdicts 
++  39.7s +  0.0s  PASS tally record {v,ts,kind:round,repo,item,revision(full sha),role,launcher} 
++  40.3s +  0.6s  PASS switching launcher (review-ledger run) does not reset the count 
++  51.6s + 11.3s  PASS ten verdicts under ten roles on one revision all admitted 
++  51.6s +  0.0s  PASS …and they are ONE round (10 v2 verdict records, 10 audit verdicts) 
++  51.6s +  0.0s  PASS completed round records verdict and readRounds filters without mutation 
++  53.8s +  2.3s  PASS two sol reviews of one revision (sol r1: consumed 2) = one round 
++  55.0s +  1.2s  PASS new revision earns a round regardless of role 
++  55.6s +  0.6s  PASS fourth revision refused 
++  56.8s +  1.2s  PASS re-reviewing an already-counted revision is admitted and earns nothing 
++  59.4s +  2.6s  PASS --revision <short> and --revision HEAD resolve to the same full sha (no new round) 
++  60.0s +  0.6s  PASS --revision naming a different commit than HEAD is refused (revision derives from HEAD) 
++  60.6s +  0.6s  PASS unresolvable --revision inside git refused 
++  77.7s + 17.1s  PASS complete records the LAND corpus forms and final SEND-BACK 
++  98.4s + 20.7s  PASS complete records an empty verdict for malformed verdict suffixes 
++ 114.2s + 15.8s  PASS complete extracts plain first-line verdicts, supported scores, BOM and line endings 
++ 144.7s + 30.5s  PASS complete refuses marks, corrections, conflicting verdicts, invisible characters and bounded-token lookalikes 
++ 144.7s +  0.0s  PASS every configured verdict look-alike canonicalizes to its target 
++ 147.1s +  2.3s  PASS review-ledger run exits 1 when the recorded verdict is empty and 0 when it is a word 
++ 152.9s +  5.8s  PASS pi-review exits 1 without its success line when the recorded verdict is empty 
++ 160.4s +  7.5s  PASS an empty verdict prints one stderr line naming the selected line, its condition and the conflicting line 
++ 168.9s +  8.6s  PASS the empty-verdict line says nana-land refuses the revision and counts the rounds left 
++ 173.0s +  4.0s  PASS complete appends every verdict at v2 and returns the revision ordinal 
++ 175.1s +  2.2s  PASS report prints one line per verdict on a revision 
++ 179.8s +  4.7s  PASS R-2568: a recorded round keeps its review text by hash beside the tally 
++ 182.9s +  3.1s  PASS R-2660: a kept review text whose first rename fails with EPERM, EBUSY or EACCES is still kept and its round recorded, on every platform 
++ 185.0s +  2.0s  PASS R-2569: a missing or different output file at record time still records and keeps the captured verdict 
++ 186.0s +  1.0s  PASS R-2575: a failed store write records no round 
++ 191.4s +  5.4s  PASS R-2573: keep writes each kept review text of the item into the lane folder 
++ 194.0s +  2.5s  PASS R-2574: keep refuses a differing file and writes nothing 
++ 198.1s +  4.1s  PASS 'caseitem' after 3 rounds of 'CaseItem' refused (one item) 
++ 202.3s +  4.2s  PASS 'scope  one' after 3 rounds of 'scope one' refused 
++ 202.4s +  0.1s  PASS --item "../item" refused, no stack 
++ 202.4s +  0.1s  PASS --item "a/b" refused, no stack 
++ 202.5s +  0.1s  PASS --item ".." refused, no stack 
++ 202.6s +  0.1s  PASS --item "xxxxxxxxxx"… refused, no stack 
++ 207.3s +  4.7s  PASS same slug, unrelated repo B: its own item (admitted) 
++ 210.8s +  3.5s  PASS two worktrees: one repo identity in the tally 
++ 212.0s +  1.2s  PASS worktree W2 at A's already-counted revision: admitted, no new round 
++ 212.7s +  0.6s  PASS worktree W2 at a 4th revision: refused (the item is shared) 
++ 212.9s +  0.2s  PASS outside git refuses admission unless --tree names a reviewed repository 
++ 214.1s +  1.2s  PASS scratch launcher cwd with --tree uses the reviewed repository scope 
++ 217.0s +  2.9s  PASS pi-review --tree succeeds from a non-git scratch cwd 
++ 219.2s +  2.3s  PASS review-ledger child executes from selected directory, not repository root 
++ 219.8s +  0.6s  PASS legacy path-keyed tally rows remain readable 
++ 222.4s +  2.6s  PASS tracked stdout and untracked stderr redirects into the reviewed tree are refused through both launchers 
++ 239.6s + 17.2s  PASS prefixed verdict accepted by shape predicate is extracted into the recorded round 
++ 239.6s +  0.0s  PASS pi-review enforces the case-sensitive verdict line boundary 
++ 239.6s +  0.0s  PASS review-ledger enforces the case-sensitive verdict line boundary 
++ 242.0s +  2.4s  PASS infra failure → exit 1 
++ 248.5s +  6.5s  PASS stalled attempt → exit 1 (watchdog killed it) 
++ 248.5s +  0.0s  PASS no reservation left behind, no round counted 
++ 252.7s +  4.2s  PASS …so the item still has all 3 rounds, and the 4th is refused 
++ 258.1s +  5.4s  PASS race1: exactly one of two concurrent launchers wins the last round 
++ 263.4s +  5.3s  PASS race2: exactly one of two concurrent launchers wins the last round 
++ 268.7s +  5.3s  PASS race3: exactly one of two concurrent launchers wins the last round 
++ 274.8s +  6.1s  PASS the in-flight review holds the last round (check says no) 
++ 276.1s +  1.3s  PASS after SIGKILL + a dead-pid lock, the next review is admitted 
++ 276.1s +  0.0s  PASS the crashed reservation was pruned, and the lock released 
++ 276.1s +  0.0s  PASS the crashed attempt consumed no round (3 rounds) 
++ 276.1s +  0.0s  SKIP watchdog signals reap children, release review reservations and preserve signal exit codes — Windows has no POSIX signal to a process group
++ 279.5s +  3.4s  PASS the expired reservation is pruned; a replacement is admitted as round 3 
++ 280.0s +  0.5s  PASS complete(expired A) refused, NOT recorded 
++ 280.0s +  0.0s  PASS complete(B) recorded; the item has 3 rounds, never 4 
++ 280.0s +  0.0s  PASS completing B twice is refused (its reservation was consumed) 
++ 280.0s +  0.0s  PASS a forged reservation id records nothing 
++ 281.1s +  1.0s  PASS a future-dated reservation is stale (does not hold a round) 
++ 287.2s +  6.1s  PASS the audit log rotated twice (.1 holds only the 2nd generation; rot's verdicts are gone from it) 
++ 287.8s +  0.6s  PASS after two rotations, item rot's 4th revision is still refused 
++ 287.8s +  0.0s  PASS the tally never rotates 
++ 292.0s +  4.2s  PASS a corrupted round line refuses admission with file:line 
++ 293.2s +  1.2s  PASS …deleting the line is the documented repair (2 rounds left → admitted) 
++ 293.9s +  0.6s  PASS a record missing repo/revision is malformed too 
++ 293.9s +  0.0s  PASS an incomplete round line refuses admission naming file:line 
++ 296.4s +  2.6s  PASS every ledger file as a symlink is refused at once before the review, target untouched, no stack 
++ 298.3s +  1.9s  PASS every ledger data file that is a directory is refused before the review, naming the path, no stack 
++ 298.4s +  0.1s  SKIP an unwritable ledger directory is refused at once before the review, saying it must be writable, no stack — the hosted runner's account still wri
++ 299.1s +  0.7s  PASS lock path is a directory: refused at once with a message, no stack 
++ 300.9s +  1.9s  PASS check with a read-only reservations dir succeeds (it writes nothing) 
++ 300.9s +  0.0s  PASS check changed neither the tally, the audit nor the reservations (captured before check) 
++ 301.5s +  0.6s  PASS check on a machine with no ledger creates nothing 
++ 306.9s +  5.4s  PASS --over-cap --retries is refused (a flag is not a reason) 
++ 308.7s +  1.8s  PASS --over-cap '  ' is refused 
++ 308.7s +  0.0s  PASS no override was recorded by the spoofs 
++ 311.6s +  2.9s  PASS --over-cap 'instrumented X' runs 
++ 311.6s +  0.0s  PASS the override is recorded with reason, round and timestamp 
++ 311.6s +  0.0s  PASS the over-cap round carries the override in the tally 
++ 313.2s +  1.6s  PASS dirty tree review → round 1, ledger line {revision:<sha>+snap:<64hex>, head:<sha>, snapshot:<64hex>} 
++ 314.3s +  1.1s  PASS edit a tracked file (uncommitted) → round 2 
++ 315.5s +  1.2s  PASS revert the edit → original revision recognised, no new round 
++ 316.8s +  1.3s  PASS stage the same content → the same revision (index state is not work state), no new round 
++ 318.1s +  1.2s  PASS commit the change → a new revision (clean sha, snapshot null), a new round 
++ 318.7s +  0.6s  PASS explicit --revision HEAD on a dirty tree still carries the snapshot (4th state → refused) 
++ 318.9s +  0.2s  PASS a worker reply with NO review token succeeds (exit 0, output written) 
++ 318.9s +  0.0s  PASS …and ran exactly once (zero retries) 
++ 319.0s +  0.1s  PASS a failing worker is NOT retried by default (1 attempt, exit 1) 
++ 319.2s +  0.2s  PASS --retries 1 opts in explicitly, with a mutation warning (2 attempts) 
++ 321.6s +  2.4s  PASS pi-review still requires review shape (the same plain reply is no verdict) 
++ 321.6s +  0.0s  PASS pi-watchdog imports no ledger or review module 
++ 322.0s +  0.5s  PASS corrupt index → refused, the message names git's error, no stack, no round 
++ 322.3s +  0.2s  PASS check refuses too 
++ 323.0s +  0.7s  PASS clean tree → the bare HEAD sha 
++ 323.5s +  0.5s  PASS collapse: an untracked file is part of the state (≠ clean) 
++ 324.0s +  0.5s  PASS …and removing it returns to the clean sha 
++ 325.6s +  1.6s  PASS lost committed exec bit retains plain HEAD 
++ 326.9s +  1.3s  PASS CRLF checkout retains plain HEAD 
++ 327.9s +  1.0s  PASS cached removal of normalized content retains plain HEAD 
++ 328.7s +  0.8s  PASS …chmod back → the clean sha 
++ 331.0s +  2.2s  PASS normalized dirty copies share one snapshot 
++ 335.1s +  4.2s  PASS snapshot derivation leaves git metadata unchanged 
++ 336.5s +  1.4s  PASS clean checkout under core.autocrlf and core.safecrlf retains plain HEAD 
++ 338.5s +  2.0s  PASS scratch objects resolve a linked repository with special path characters 
++ 341.1s +  2.6s  PASS a clean submodule at its recorded commit → the bare HEAD sha 
++ 343.0s +  2.0s  PASS collapse: two different dirty submodule contents (both render '-dirty') → distinct 
++ 344.0s +  1.0s  PASS …submodule restored → the clean sha 
++ 344.0s +  0.0s  PASS the full sha-256 is retained (64 hex) 
++ 345.9s +  1.9s  PASS split: modified + new file — unstaged, intent-to-add, fully staged → ONE revision 
++ 346.9s +  1.0s  PASS split: diff.noprefix / mnemonicPrefix / color.ui / quotePath / renames set → same revision 
++ 347.4s +  0.5s  PASS split: ignored files (*.log, build/) do not change the revision 
++ 347.9s +  0.5s  PASS …nor does editing an ignored file 
++ 348.3s +  0.5s  PASS split: touching a file (mtime only) does not change the revision 
++ 349.6s +  1.3s  PASS split: `git rm --cached` (index only; the file is unchanged on disk) → still the clean sha 
++ 350.2s +  0.6s  PASS the review's own --out file inside the tree is excluded from its snapshot 
++ 351.6s +  1.4s  PASS edit during the review → exit 1, 'changed during the review', verdict NOT recorded as valid 
++ 351.6s +  0.0s  PASS …the round IS consumed for the admitted revision (tally: unverified, completedAs = the new state) 
++ 351.6s +  0.0s  PASS …and no reservation is left behind 
++ 353.0s +  1.5s  PASS a review whose --out lands inside the reviewed tree is stable (its own output is excluded) 
++ 357.0s +  4.0s  PASS while a renewing review runs past its stale window, another admission sees it in flight 
++ 359.0s +  2.0s  PASS …and the renewing review completes and is recorded (exit 0, round 1) 
++ 360.8s +  1.8s  PASS a live but NON-renewing owner is reclaimed after the window (0 in flight) 
++ 360.8s +  0.0s  PASS …and its late completion records nothing 
++ 361.9s +  1.0s  PASS renew() refreshes a reservation older than the old 12 h lease 
++ 362.4s +  0.5s  PASS …and completes 
++ 362.4s +  0.0s  PASS renew() of a consumed reservation returns false 
++ 363.1s +  0.8s  PASS toctou: admitted at the clean HEAD 
++ 365.2s +  2.1s  PASS toctou: the completion was blocked on the lock when the tree was edited 
++ 365.2s +  0.0s  PASS toctou: an edit made while completion waits on the lock → verdict recorded UNVERIFIED, not valid 
++ 366.3s +  1.1s  PASS a TRACKED --out is refused before the review runs (file untouched, nothing reserved) 
++ 367.1s +  0.8s  PASS …also when spelled through ../ (resolved) 
++ 367.9s +  0.8s  PASS …and a path tracked in HEAD but removed from the index 
++ 369.6s +  1.7s  PASS an untracked in-tree --out warns, the review still runs, and the output stays out of its snapshot 
++ 371.0s +  1.4s  PASS an ignored in-tree --out is silent 
++ 372.1s +  1.1s  PASS an --out outside the tree is silent 
++ 372.9s +  0.8s  PASS review-ledger check refuses a tracked --out too 
++ 373.6s +  0.8s  PASS a symlinked --out aimed at a tracked file is refused BEFORE the review (target byte-identical, nothing reserved or counted) 
++ 374.4s +  0.8s  PASS …through a chain of two links is refused BEFORE the review (target byte-identical, nothing reserved or counted) 
++ 374.6s +  0.2s  PASS a dangling --out link is resolved to where the write would land (in-tree → warns) 
++ 375.5s +  0.9s  PASS a TRACKED file named ..notes.md is in-tree and refused (file untouched) 
++ 376.9s +  1.4s  PASS an untracked ..draft.md is in-tree: warns, and is excluded from the snapshot (verdict verified) 
++ 376.9s +  0.0s  PASS relUnder: by segment 
++ 382.7s +  5.7s  PASS repeated FAILED over-cap launches: the audit rotates (never above the cap), overrides still recorded 
++ 390.1s +  7.4s  PASS report records metadata, omits unused override reasons, and reports real over-cap reason read-only 
++ 390.1s +  0.1s  PASS legacy rounds print - for every unavailable report field 
++ 390.1s +  0.0s  PASS Trust model declares wrapper-only formal rounds, supplemental reviews and revision-based counting 
++ 396.1s +  6.0s  PASS pi-review: explicit --retries → one-line notice 
++ 396.1s +  0.0s  PASS pi-review: no --retries → no notice 
++ 396.4s +  0.3s  PASS pi-worker: explicit --retries → notice; default → none 
++ 396.5s +  0.1s  PASS …a pi arg named --retries (after --) is not the flag 
++exit 0 after 397.0s

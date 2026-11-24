@@ -1,0 +1,13 @@
+79915c4c3f5b6e9a9df5c050da2aeb44a666af82
+Sat Nov 7 02:26:23 2026 -0500
+fix(leak-guard): admit the requirements ledger under the sealed cap
+
+The committed-tip gate correctly skipped the 1.23 MB ledger under the
+initial 1 MiB cap. Change R-3756 to 4 MiB first, run the changed seal
+against the old config and observe red, then change only the named config.
+All consumers still import the same cap; no caller changes are needed.
+
+Update README and evidence. Nine code mutants rejected again; all
+17 touched files green with 496 checks passed and 3 platform skips.
+The range gate now reports zero hits and zero skips.
+

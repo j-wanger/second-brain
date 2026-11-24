@@ -1,0 +1,451 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 67307f4f..6f7e31f2 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -458,7 +458,7 @@ Read by: A-088 · code: packages/nana-pack/lib/memory-score.mjs
+ | R-3189 | The memory maker shall ignore tool results, meta turns, sidechains, summaries, wrapper traffic, nonhuman origins and torn transcript lines. | implemented | `packages/nana-pack/tests/memory-making.test.mjs::noise yields nothing` |
+ | R-3190 | The memory maker shall attach the preceding question across notification traffic to short decisions and extract answered AskUserQuestion pairs. | implemented | `packages/nana-pack/tests/memory-making.test.mjs::decisions carry their question across notification traffic` |
+ | R-3191 | The memory maker shall extract distinct MUST titles per review lane, excluding planning and build prose, as low-trust worker lessons. | implemented | `packages/nana-pack/tests/memory-making.test.mjs::review MUSTs become worker candidates from reviewer output only` |
+-| R-3192 | The evidence resolver shall return both user sources or a review title, with stale for a removed title index and missing for absent evidence. | implemented | `packages/nana-pack/tests/memory-making.test.mjs::every evidence pointer resolves` |
++| R-3192 | The evidence resolver shall return both user sources or a review title, resolve seat evidence to its record quote, with stale for a removed title index and missing for absent evidence. | implemented | `packages/nana-pack/tests/memory-making.test.mjs::every evidence pointer resolves`; `packages/nana-pack/tests/memory-making.test.mjs::seat evidence resolves to its own quote` |
+ | R-3193 | The memory maker shall refuse checkout or symlinked final output folders, write private modes outside checkouts, and print only counts or safe failures. | implemented | `packages/nana-pack/tests/memory-making.test.mjs::real output stays private` |
+ | R-3194 | The memory maker shall default to the canonical repository path and its worktree project keys and read another key only by explicit selection. | implemented | `packages/nana-pack/tests/memory-making.test.mjs::default scope is this repo only` |
+ | R-3195 | The memory scorer shall print exact kind-and-pointer recall, all-candidate precision, false-per-labelled-turn and unlabelled counts, marking unlabelled runs unscored. | implemented | `packages/nana-pack/tests/memory-making.test.mjs::scoring prints exact counts over all candidates` |
+@@ -476,7 +476,7 @@ Read by: A-088 · code: packages/nana-pack/lib/memory-score.mjs
+ | R-3207 | The transcript day timezone shall be America/New_York. | implemented | `packages/nana-pack/tests/memory-making.test.mjs::seal: transcript day timezone` |
+ | R-3208 | The candidate output filename shall be candidates.jsonl. | implemented | `packages/nana-pack/tests/memory-making.test.mjs::seal: candidates filename` |
+ | R-3209 | The private checkout refusal line shall be memory: output must be outside git checkouts. | implemented | `packages/nana-pack/tests/memory-making.test.mjs::seal: private checkout refusal` |
+-| R-3210 | The shared candidate field list shall be id, type, kind, claim, quote, context, evidence, date, trust, source, roles, validFrom, invalidAt, supersedes. | implemented | `packages/nana-pack/tests/memory-making.test.mjs::seal: shared candidate fields` |
++| R-3250 | The shared candidate field list shall be id, type, kind, claim, quote, context, evidence, date, trust, source, roles, validFrom, invalidAt, supersedes. | implemented | `packages/nana-pack/tests/memory-making.test.mjs::seal: shared candidate fields` |
+ 
+ ## FEAT-005 · Communicate decisions clearly
+ Purpose: Deliver the preferred writing guidance and check report readability and structure.
+diff --git a/docs/code-map.md b/docs/code-map.md
+index 1af99a2a..fcfd1b67 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -2197,7 +2197,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ 
+ - **purpose** — Define the shared candidate shape and sealed deterministic memory-making baseline.
+ - **inputs** — none
+-- **outputs** — Named field list, patterns, caps, claim forms and private-output words.
++- **outputs** — Candidate shape, vocabularies, patterns, caps, claim forms and private-output words.
+ - **effects** — none
+ - **errors** — none
+ - **callers** — `packages/nana-pack/lib/memory-making.mjs`, `packages/nana-pack/tests/memory-making.test.mjs`
+diff --git a/docs/requirements-tree.md b/docs/requirements-tree.md
+index 3a9702e2..a7f2dbd9 100644
+--- a/docs/requirements-tree.md
++++ b/docs/requirements-tree.md
+@@ -4,7 +4,7 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+ 
+ - **CAP-01 · Maintain direction and useful context**
+   Purpose: Keep the agent aligned with the project and carry useful knowledge between work sessions.
+-  Parent: — · Rows: 289 · IDs: R-001–R-020, R-108–R-138, R-140–R-142, R-189, R-200–R-240, R-244, R-245, R-248, R-347, R-348, R-376, R-386, R-641, R-659, R-682, R-690, R-742–R-755, R-758, R-795–R-803, R-805–R-808, R-828, R-830, R-871–R-897, R-933–R-935, R-1410–R-1418, R-1710–R-1712, R-1910–R-1915, R-1970, R-1971, R-1973, R-2090, R-2092–R-2094, R-2160, R-2283–R-2285, R-2340–R-2346, R-2370–R-2376, R-2400–R-2409, R-2470–R-2473, R-2500–R-2510, R-2606–R-2613, R-2860–R-2863, R-2970–R-2977, R-2979, R-2990–R-2999, R-3188–R-3210
++  Parent: — · Rows: 289 · IDs: R-001–R-020, R-108–R-138, R-140–R-142, R-189, R-200–R-240, R-244, R-245, R-248, R-347, R-348, R-376, R-386, R-641, R-659, R-682, R-690, R-742–R-755, R-758, R-795–R-803, R-805–R-808, R-828, R-830, R-871–R-897, R-933–R-935, R-1410–R-1418, R-1710–R-1712, R-1910–R-1915, R-1970, R-1971, R-1973, R-2090, R-2092–R-2094, R-2160, R-2283–R-2285, R-2340–R-2346, R-2370–R-2376, R-2400–R-2409, R-2470–R-2473, R-2500–R-2510, R-2606–R-2613, R-2860–R-2863, R-2970–R-2977, R-2979, R-2990–R-2999, R-3188–R-3209, R-3250
+   Kind: product
+   Deliverables: R-001, R-108, R-873, R-201, R-217, R-749
+   - **FEAT-001 · Keep goals and priorities in view**
+@@ -54,7 +54,7 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+     Purpose: Turn past sessions and reviews into shaped, low-trust memory records that point back to their evidence, and keep them.
+     Status: active
+     Also applies: —
+-    Parent: CAP-01 · Rows: 23 · IDs: R-3188–R-3210
++    Parent: CAP-01 · Rows: 23 · IDs: R-3188–R-3209, R-3250
+     Artifacts: A-088
+   - **FEAT-005 · Communicate decisions clearly**
+     Purpose: Deliver the preferred writing guidance and check report readability and structure.
+diff --git a/docs/reviews/memory-making-2026-10-31/build-1.md b/docs/reviews/memory-making-2026-10-31/build-1.md
+index 797a09cd..fadcfd2b 100644
+--- a/docs/reviews/memory-making-2026-10-31/build-1.md
++++ b/docs/reviews/memory-making-2026-10-31/build-1.md
+@@ -25,7 +25,7 @@ No GitHub issue was created, edited, commented on or closed.
+ 
+ ## Rows and tests
+ 
+-Plan A16 authorizes the next free IDs: R-3188–R-3210 and A-088. All new rows are implemented.
++Plan A16 authorizes rows R-3188–R-3209 and A-088. The field-list row formerly labeled R-3210 is now R-3250; all rows are implemented.
+ Each evidence cell names the backticked test file and exact title.
+ No pre-existing requirement row changed.
+ 
+@@ -55,7 +55,7 @@ All following titles are in `packages/nana-pack/tests/memory-making.test.mjs`:
+ | R-3207 | seal: transcript day timezone |
+ | R-3208 | seal: candidates filename |
+ | R-3209 | seal: private checkout refusal |
+-| R-3210 | seal: shared candidate fields |
++| R-3250 | seal: shared candidate fields |
+ 
+ Existing test edits in `packages/nana-pack/tests/requirements-tree.test.mjs`:
+ 
+diff --git a/docs/reviews/memory-making-2026-10-31/build-2-suite.log b/docs/reviews/memory-making-2026-10-31/build-2-suite.log
+new file mode 100644
+index 00000000..cf06c617
+--- /dev/null
++++ b/docs/reviews/memory-making-2026-10-31/build-2-suite.log
+@@ -0,0 +1,255 @@
++
++> nana-pi@0.5.0 test:locked
++> node scripts/test-locked.mjs
++
++
++> nana-pi@0.5.0 test
++> node scripts/test.mjs --jobs=4
++
++PASS  packages/nana-knowledge/tests/ledger-parse.test.mjs             21 pass, 1 skip  0.1s
++PASS  packages/nana-knowledge/tests/incremental-build.test.mjs        30 pass  0.1s
++PASS  packages/nana-knowledge/tests/render.test.mjs                   69 pass  0.1s
++PASS  packages/nana-knowledge/tests/tokenize.test.mjs                 18 pass  0.1s
++PASS  packages/nana-knowledge/tests/discovery.test.mjs                37 pass  0.3s
++PASS  packages/nana-knowledge/tests/unreadable-root.test.mjs          7 pass  0.3s
++PASS  packages/nana-pack/tests/adoption-producer.test.mjs             62 pass  0.3s
++PASS  packages/nana-pack/tests/agent-dir-config.test.mjs              100 pass  0.3s
++PASS  packages/nana-knowledge/tests/recover.test.mjs                  11 pass  1.7s
++PASS  packages/nana-pack/tests/agent-dir-var-spellings.test.mjs       60 pass  0.2s
++PASS  packages/nana-pack/tests/ask-shape.test.mjs                     4 pass  0.0s
++PASS  packages/nana-pack/tests/blast-radius.test.mjs                  8 pass  0.9s
++PASS  packages/nana-knowledge/tests/sources-file.test.mjs             10 pass  3.3s
++PASS  packages/nana-pack/tests/agent-dir-parity.test.mjs              56 pass  3.4s
++PASS  packages/nana-pack/tests/brief-check.test.mjs                   4 pass  2.1s
++PASS  packages/nana-pack/tests/build-report.test.mjs                  5 pass  2.3s
++PASS  packages/nana-pack/tests/ci-workflow.test.mjs                   25 pass  0.0s
++PASS  packages/nana-pack/tests/ci-records.test.mjs                    6 pass  3.9s
++PASS  packages/nana-pack/tests/agent-dir-hostile.test.mjs             28 pass  8.9s
++PASS  packages/nana-pack/tests/code-map-launch.test.mjs               12 pass  2.0s
++PASS  packages/nana-pack/tests/code-search.test.mjs                   9 pass  0.6s
++PASS  packages/nana-pack/tests/code-map.test.mjs                      48 pass  3.3s
++PASS  packages/nana-pack/tests/config-display-text.test.mjs           38 pass  0.1s
++PASS  packages/nana-pack/tests/config-gate-fallback.test.mjs          42 pass  1.0s
++PASS  packages/nana-pack/tests/config-handlers-malformed.test.mjs     99 pass  0.5s
++PASS  packages/nana-pack/tests/config-normalize.test.mjs              23 pass  0.7s
++PASS  packages/nana-pack/tests/build-records.test.mjs                 7 pass  12.8s
++PASS  packages/nana-pack/tests/config-trust.test.mjs                  27 pass  0.6s
++PASS  packages/nana-pack/tests/display-surfaces.test.mjs              181 pass  0.3s
++PASS  packages/nana-pack/tests/first-look.test.mjs                    8 pass  0.1s
++PASS  packages/nana-pack/tests/claude-review.test.mjs                 10 pass, 1 skip  11.1s
++PASS  packages/nana-pack/tests/frontier-golden.test.mjs               1 pass  0.6s
++PASS  packages/nana-pack/tests/frontier-summary.test.mjs              8 pass  0.9s
++PASS  packages/nana-pack/tests/gate-config-robustness.test.mjs        4 pass  0.1s
++PASS  packages/nana-pack/tests/frontier.test.mjs                      53 pass  1.8s
++PASS  packages/nana-pack/tests/gate-policy-paths.test.mjs             93 pass  0.9s
++PASS  packages/nana-pack/tests/gate-rm-inside.test.mjs                11 pass  2.2s
++PASS  packages/nana-pack/tests/gate-rm-outside.test.mjs               14 pass, 3 skip  0.4s
++PASS  packages/nana-pack/tests/gate-self-protection.test.mjs          101 pass  0.2s
++PASS  packages/nana-pack/tests/gate-status.test.mjs                   23 pass  0.2s
++PASS  packages/nana-pack/tests/gate-survives-mutation.test.mjs        38 pass  0.4s
++PASS  packages/nana-pack/tests/config-project-gate-fallback.test.mjs  28 pass  8.9s
++PASS  packages/nana-pack/tests/handoff-asks.test.mjs                  5 pass  0.0s
++PASS  packages/nana-pack/tests/handoff-artifact.test.mjs              9 pass  0.1s
++PASS  packages/nana-pack/tests/handoff-staleness.test.mjs             78 pass  0.2s
++PASS  packages/nana-pack/tests/handoff-store.test.mjs                 54 pass  0.2s
++PASS  packages/nana-pack/tests/handoff-symlink.test.mjs               15 pass  0.1s
++PASS  packages/nana-pack/tests/handoff-trust.test.mjs                 53 pass  0.1s
++PASS  packages/nana-pack/tests/handoff-writer-role.test.mjs           9 pass  1.5s
++PASS  packages/nana-pack/tests/hive-assets.test.mjs                   5 pass  0.1s
++PASS  packages/nana-pack/tests/gate-corpus.test.mjs                   227 pass  8.4s
++PASS  packages/nana-pack/tests/handoff-issues.test.mjs                12 pass  3.3s
++PASS  packages/nana-pack/tests/hive-page.test.mjs                     10 pass  5.0s
++PASS  packages/nana-pack/tests/identity-scan.test.mjs                 8 pass  15.8s
++PASS  packages/nana-pack/tests/issue-watch.test.mjs                   26 pass  3.7s
++PASS  packages/nana-pack/tests/immutable-review.test.mjs              22 pass  19.0s
++PASS  packages/nana-pack/tests/known-bugs.test.mjs                    4 pass  0.1s
++PASS  packages/nana-pack/tests/component-audit.test.mjs               11 pass  40.7s
++PASS  packages/nana-pack/tests/keep-movement.test.mjs                 8 pass  6.9s
++PASS  packages/nana-pack/tests/land-ci-records.test.mjs               7 pass  15.4s
++PASS  packages/nana-pack/tests/lane-class.test.mjs                    12 pass  2.6s
++PASS  packages/nana-pack/tests/lane-watcher.test.mjs                  1 pass  0.0s
++PASS  packages/nana-pack/tests/lane-write-guard.test.mjs              16 pass, 2 skip  0.2s
++PASS  packages/nana-pack/tests/lifecycle-journal.test.mjs             6 pass  0.1s
++PASS  packages/nana-pack/tests/lifecycle-reload.test.mjs              12 pass  0.1s
++PASS  packages/nana-pack/tests/line-endings.test.mjs                  1 pass  2.9s
++PASS  packages/nana-pack/tests/land-records.test.mjs                  7 pass  20.7s
++PASS  packages/nana-pack/tests/main-ci.test.mjs                       1 pass  0.1s
++PASS  packages/nana-pack/tests/memory-making.test.mjs                 24 pass  0.2s
++PASS  packages/nana-pack/tests/linked-launch.test.mjs                 5 pass  1.1s
++PASS  packages/nana-pack/tests/mutation-runner-takeover.test.mjs      3 pass  1.0s
++PASS  packages/nana-pack/tests/nana-roster-set.test.mjs               8 pass  1.5s
++PASS  packages/nana-pack/tests/nana-roster.test.mjs                   19 pass  0.5s
++PASS  packages/nana-pack/tests/notify-dispatch.test.mjs               5 pass  0.1s
++PASS  packages/nana-pack/tests/notify-fallback.test.mjs               28 pass  9.3s
++PASS  packages/nana-pack/tests/hive-city.test.mjs                     19 pass  64.9s
++PASS  packages/nana-pack/tests/objective-injection.test.mjs           69 pass  0.1s
++PASS  packages/nana-pack/tests/outside-reader.test.mjs                7 pass  0.1s
++PASS  packages/nana-pack/tests/pack-config-utf16.test.mjs             5 pass, 1 skip  1.2s
++PASS  packages/nana-pack/tests/pages-workflow.test.mjs                4 pass  0.0s
++PASS  packages/nana-pack/tests/objective-golden.test.mjs              1280 pass  34.6s
++PASS  packages/nana-pack/tests/pi-install.test.mjs                    7 pass  0.3s
++PASS  packages/nana-pack/tests/pipe-guard-pwsh-oracle.test.mjs        38 pass, 2 skip  0.0s
++PASS  packages/nana-pack/tests/pipe-guard.test.mjs                    230 pass  0.3s
++PASS  packages/nana-pack/tests/planner-prompt.test.mjs                11 pass  0.0s
++PASS  packages/nana-pack/tests/post-edit-default-timeout.test.mjs     2 pass  0.1s
++PASS  packages/nana-pack/tests/post-edit-file-queue.test.mjs          5 pass  2.4s
++PASS  packages/nana-pack/tests/path-spelling.test.mjs                 11 pass  32.7s
++PASS  packages/nana-pack/tests/post-edit-status.test.mjs              32 pass, 1 skip  1.8s
++PASS  packages/nana-pack/tests/post-edit-values-named.test.mjs        6 pass  0.5s
++PASS  packages/nana-pack/tests/process-tree.test.mjs                  5 pass, 1 skip  0.2s
++PASS  packages/nana-pack/tests/product-detail.test.mjs                4 pass  1.5s
++PASS  packages/nana-pack/tests/mutation-runner.test.mjs               42 pass  59.8s
++PASS  packages/nana-pack/tests/product-overview.test.mjs              15 pass  4.9s
++PASS  packages/nana-pack/tests/readme-check.test.mjs                  11 pass  0.3s
++PASS  packages/nana-pack/tests/real-path.test.mjs                     2 pass  0.0s
++PASS  packages/nana-pack/tests/post-edit-hardening.test.mjs           23 pass, 2 skip  12.1s
++PASS  packages/nana-pack/tests/rename-retry.test.mjs                  2 pass  0.1s
++PASS  packages/nana-pack/tests/requirement-rows.test.mjs              5 pass  0.6s
++PASS  packages/nana-pack/tests/requirements-cap-kinds.test.mjs        9 pass  0.6s
++PASS  packages/nana-pack/tests/release-status.test.mjs                7 pass  2.5s
++PASS  packages/nana-pack/tests/requirements-deliverables.test.mjs     21 pass  0.7s
++PASS  packages/nana-pack/tests/requirements-moved.test.mjs            10 pass  0.5s
++PASS  packages/nana-pack/tests/land.test.mjs                          66 pass  98.2s
++PASS  packages/nana-pack/tests/requirements-trace.test.mjs            61 pass  5.3s
++PASS  packages/nana-pack/tests/requirements-tree.test.mjs             98 pass  2.7s
++PASS  packages/nana-pack/tests/requirements-unclaimed.test.mjs        6 pass  2.7s
++PASS  packages/nana-pack/tests/review-launch.test.mjs                 7 pass, 2 skip  1.2s
++PASS  packages/nana-pack/tests/review-movement.test.mjs               2 pass  0.0s
++PASS  packages/nana-pack/tests/review-round.test.mjs                  33 pass  0.0s
++PASS  packages/nana-pack/tests/review-standard.test.mjs               7 pass  1.4s
++PASS  packages/nana-pack/tests/requirements-regroup.test.mjs          63 pass  29.3s
++PASS  packages/nana-pack/tests/review-timeline.test.mjs               12 pass  7.9s
++PASS  packages/nana-pack/tests/roster-notice.test.mjs                 16 pass  0.3s
++PASS  packages/nana-pack/tests/rulings.test.mjs                       21 pass  0.1s
++PASS  packages/nana-pack/tests/requirements-lift.test.mjs             65 pass  42.2s
++PASS  packages/nana-pack/tests/runtime-land.test.mjs                  11 pass  17.6s
++PASS  packages/nana-pack/tests/skill-claims.test.mjs                  30 pass  0.1s
++PASS  packages/nana-pack/tests/product-report.test.mjs                97 pass  65.2s
++PASS  packages/nana-pack/tests/runtime-map.test.mjs                   15 pass  22.2s
++PASS  packages/nana-pack/tests/template-release.test.mjs              5 pass  3.6s
++PASS  packages/nana-pack/tests/suite-records.test.mjs                 9 pass  13.6s
++PASS  packages/nana-pack/tests/template-acceptance.test.mjs           12 pass  11.2s
++PASS  packages/nana-pack/tests/review-test-waits.test.mjs             5 pass  53.0s
++PASS  packages/nana-pack/tests/test-runner-parallel.test.mjs          11 pass  32.7s
++PASS  packages/nana-pack/tests/ts-syntax-check.test.mjs               6 pass  1.8s
++PASS  packages/nana-pack/tests/visual-reader.test.mjs                 5 pass  0.1s
++PASS  packages/nana-pack/tests/test-runner.test.mjs                   52 pass  30.2s
++PASS  packages/nana-pack/tests/watchdog-cpu.test.mjs                  4 pass, 1 skip  15.9s
++PASS  packages/nana-pack/tests/win-command.test.mjs                   47 pass, 1 skip  0.0s
++PASS  packages/nana-pack/tests/win32-launch.test.mjs                  5 pass, 8 skip  0.2s
++PASS  packages/nana-pack/tests/windows-skip-lines.test.mjs            8 pass  0.0s
++PASS  packages/nana-pack/tests/watchdog-exit.test.mjs                 6 pass  16.5s
++PASS  packages/nana-pack/tests/templates-render.test.mjs              173 pass  81.4s
++PASS  packages/nana-pack/tests/writing-check.test.mjs                 47 pass  0.5s
++PASS  packages/nana-pack/tests/writing-injection.test.mjs             30 pass  1.5s
++PASS  packages/nana-pack/tests/writing-trial-extractor.test.mjs       15 pass  0.1s
++PASS  packages/nana-setup/tests/agent-dir-consumers.test.mjs          13 pass  0.8s
++PASS  packages/nana-pack/tests/worker-claude.test.mjs                 21 pass, 2 skip  30.6s
++PASS  packages/nana-setup/tests/checkout-converge.test.mjs            6 pass  3.2s
++PASS  packages/nana-setup/tests/claude-config-dir.test.mjs            7 pass  2.1s
++PASS  packages/nana-pack/tests/worker-lane.test.mjs                   67 pass  31.5s
++PASS  packages/nana-setup/tests/copy-record.test.mjs                  8 pass  2.2s
++PASS  packages/nana-setup/tests/checkout-spelling.test.mjs            6 pass  5.7s
++PASS  packages/nana-setup/tests/doctor-fix-line.test.mjs              15 pass  4.1s
++PASS  packages/nana-setup/tests/doctor-knowledge.test.mjs             5 pass  0.8s
++PASS  packages/nana-setup/tests/doctor-memory-links.test.mjs          12 pass  2.0s
++PASS  packages/nana-setup/tests/desk-service.test.mjs                 46 pass  9.1s
++PASS  packages/nana-setup/tests/doctor-package-source.test.mjs        10 pass  1.8s
++PASS  packages/nana-setup/tests/doctor-quiet.test.mjs                 7 pass  1.6s
++PASS  packages/nana-setup/tests/doctor-pi-dependencies.test.mjs       3 pass  1.8s
++PASS  packages/nana-setup/tests/doctor-release.test.mjs               2 pass  1.1s
++PASS  packages/nana-setup/tests/doctor-trust.test.mjs                 1 pass  0.5s
++PASS  packages/nana-setup/tests/entry-guidance.test.mjs               17 pass  0.3s
++PASS  packages/nana-setup/tests/fresh-machine.test.mjs                9 pass  0.1s
++PASS  packages/nana-setup/tests/doctor-detail.test.mjs                72 pass  13.5s
++PASS  packages/nana-setup/tests/fsops.test.mjs                        17 pass  0.0s
++PASS  packages/nana-setup/tests/hook-producers.test.mjs               13 pass  0.1s
++PASS  packages/nana-setup/tests/doctor-runtime.test.mjs               21 pass  3.5s
++SKIP  packages/nana-setup/tests/hooks-win32-exec.test.mjs             runs only on the Windows leg (process.platform !== "win32")
++PASS  packages/nana-setup/tests/frontier-hook.test.mjs                1 pass  1.8s
++PASS  packages/nana-setup/tests/install-overlap.test.mjs              4 pass  0.2s
++PASS  packages/nana-setup/tests/hooks-closed-output.test.mjs          7 pass  1.1s
++PASS  packages/nana-setup/tests/install-check.test.mjs                142 pass  1.8s
++PASS  packages/nana-setup/tests/objective-path-shapes.test.mjs        5 pass, 1 skip  5.3s
++PASS  packages/nana-setup/tests/paths.test.mjs                        5 pass  0.0s
++PASS  packages/nana-setup/tests/pi-install-pin.test.mjs               10 pass  0.1s
++PASS  packages/nana-setup/tests/install.test.mjs                      110 pass  9.6s
++PASS  packages/nana-setup/tests/linked-claude-folder.test.mjs         10 pass  10.1s
++PASS  packages/nana-setup/tests/project-dismiss.test.mjs              14 pass  0.5s
++PASS  packages/nana-setup/tests/project-key.test.mjs                  13 pass, 1 skip  0.0s
++PASS  packages/nana-setup/tests/pi-registration.test.mjs              72 pass, 3 skip  4.9s
++PASS  packages/nana-setup/tests/project-odd-seeds.test.mjs            8 pass  3.7s
++PASS  packages/nana-setup/tests/project-working-region.test.mjs       28 pass  0.2s
++PASS  packages/nana-setup/tests/project-stale.test.mjs                11 pass  4.6s
++PASS  packages/nana-setup/tests/readme-rehearsal.test.mjs             8 pass  0.1s
++PASS  packages/nana-pack/tests/templates-update.test.mjs              34 pass  124.2s
++PASS  packages/nana-setup/tests/relative-agent-dir.test.mjs           31 pass  1.9s
++PASS  packages/nana-setup/tests/realpath-fallback.test.mjs            3 pass  3.6s
++PASS  packages/nana-setup/tests/restore.test.mjs                      15 pass  1.6s
++PASS  packages/nana-setup/tests/roster-notice-hook.test.mjs           4 pass  0.6s
++PASS  packages/nana-setup/tests/retired-artifacts.test.mjs            47 pass  3.7s
++PASS  packages/nana-setup/tests/seat-rule.test.mjs                    17 pass  0.0s
++PASS  packages/nana-setup/tests/rulings-install.test.mjs              12 pass  3.6s
++PASS  packages/nana-setup/tests/settings-lock.test.mjs                6 pass, 2 skip  3.6s
++PASS  packages/nana-setup/tests/shared-link-state.test.mjs            7 pass  0.0s
++PASS  packages/nana-setup/tests/shared-memory-budget.test.mjs         7 pass  0.4s
++PASS  packages/nana-setup/tests/shared-memory-hook.test.mjs           43 pass  0.7s
++PASS  packages/nana-setup/tests/shared-memory-input.test.mjs          3 pass  0.1s
++PASS  packages/nana-setup/tests/settings-merge.test.mjs               221 pass  4.8s
++PASS  packages/nana-setup/tests/skills-and-standards.test.mjs         88 pass  7.2s
++PASS  packages/nana-setup/tests/stale-copies.test.mjs                 14 pass  7.3s
++PASS  packages/nana-setup/tests/project.test.mjs                      124 pass  31.4s
++PASS  packages/nana-setup/tests/state-manifest.test.mjs               21 pass  1.0s
++PASS  packages/nana-setup/tests/trust.test.mjs                        13 pass  1.2s
++PASS  packages/nana-setup/tests/uninstall.test.mjs                    31 pass  2.3s
++PASS  packages/nana-setup/tests/win-shims.test.mjs                    2 pass, 6 skip  0.3s
++PASS  packages/nana-setup/tests/verifier-pipe.test.mjs                31 pass  2.7s
++PASS  packages/nana-setup/tests/win32-hook-repair.test.mjs            14 pass  2.7s
++PASS  packages/nana-setup/tests/writing-rule.test.mjs                 4 pass  0.0s
++PASS  packages/nana-stage/tests/blocks.test.mjs                       116 pass  0.1s
++PASS  packages/nana-setup/tests/win32-degrade.test.mjs                88 pass  6.7s
++PASS  apps/desk/test/app-listener.test.mjs                            76 pass  6.5s
++PASS  apps/desk/test/changes-endpoint.test.mjs                        88 pass  2.8s
++PASS  apps/desk/test/buffer-caps.test.mjs                             30 pass  8.6s
++PASS  apps/desk/test/host-rule.test.mjs                               30 pass  1.3s
++PASS  apps/desk/test/knowledge-home-isolation.test.mjs                1 pass  0.1s
++PASS  apps/desk/test/live-feel.test.mjs                               64 pass  0.0s
++PASS  apps/desk/test/crash-paths.test.mjs                             42 pass  3.6s
++PASS  apps/desk/test/origin-rule.test.mjs                             11 pass  0.6s
++PASS  apps/desk/test/pi-087-entries.test.mjs                          11 pass  1.0s
++PASS  apps/desk/test/pi-rpc-contract.test.mjs                         10 pass  0.4s
++PASS  apps/desk/test/pi-resolution.test.mjs                           43 pass  1.2s
++PASS  apps/desk/test/pi-session-parity.test.mjs                       42 pass  1.0s
++PASS  packages/nana-setup/tests/stale-copies-slow.test.mjs            2 pass  38.1s
++PASS  apps/desk/test/spawn-and-persist.test.mjs                       122 pass  2.6s
++PASS  packages/nana-setup/tests/pi-launch-limits.test.mjs             22 pass, 2 skip  66.4s
++PASS  apps/desk/test/usage-line.test.mjs                              6 pass  3.4s
++PASS  apps/bench/test/agentdir.test.mjs                               26 pass  0.0s
++PASS  apps/bench/test/aggregate.test.mjs                              62 pass  0.0s
++PASS  apps/bench/test/argv.test.mjs                                   32 pass, 1 skip  0.0s
++PASS  apps/desk/test/teardown-invariants.test.mjs                     18 pass  6.3s
++PASS  apps/bench/test/catch-ledger.test.mjs                           78 pass  1.5s
++PASS  apps/bench/test/evaluator-hardening.test.mjs                    68 pass  2.5s
++PASS  apps/bench/test/checkers.test.mjs                               92 pass  3.6s
++PASS  apps/bench/test/nested.test.mjs                                 59 pass  0.0s
++PASS  apps/bench/test/ops.test.mjs                                    48 pass  0.3s
++PASS  apps/bench/test/integration.test.mjs                            48 pass  2.1s
++PASS  apps/bench/test/plan.test.mjs                                   57 pass  0.1s
++SKIP  apps/bench/test/study-tasks.test.mjs                            needs apps/bench/.ext/pi-web-access (not present)
++PASS  apps/bench/test/timeout.test.mjs                                12 pass  1.6s
++PASS  apps/bench/test/usage.test.mjs                                  90 pass  0.0s
++PASS  apps/desk/test/stage-key-persistence.test.mjs                   82 pass  14.8s
++PASS  apps/desk/test/prompt-detach.test.mjs                           24 pass  19.9s
++PASS  apps/bench/test/orchestration-paths.test.mjs                    94 pass  7.4s
++PASS  packages/nana-knowledge/tests/extension.test.mjs                38 pass  3.6s
++PASS  packages/nana-knowledge/tests/hook.test.mjs                     98 pass  4.9s
++PASS  packages/nana-pack/tests/adoption-reader.test.mjs               56 pass  2.2s
++PASS  packages/nana-pack/tests/bounded-read.test.mjs                  4 pass  0.1s
++PASS  packages/nana-pack/tests/post-edit-utf8.test.mjs                4 pass  0.3s
++PASS  packages/nana-pack/tests/review-ledger.test.mjs                 171 pass  145.8s
++PASS  packages/nana-pack/tests/test-locked.test.mjs                   17 pass  5.1s
++PASS  packages/nana-setup/tests/hook-deadlines.test.mjs               7 pass  34.2s
++
++243 files: 241 PASS, 0 FAIL, 2 SKIP, 0 WARN · checks: 8789 pass, 0 fail, 44 skip · 597.1s
++suite record: baseline e5db630e age 10h coverage yes wall 615.4s -> 597.1s; slower: none
++suite record: 241 PASS, 0 FAIL; failed: none; passed only without coverage: none; this lane: 7 full runs, 71.9 min
+diff --git a/docs/reviews/memory-making-2026-10-31/mutations.txt b/docs/reviews/memory-making-2026-10-31/mutations.txt
+index f14e327b..fe358a67 100644
+--- a/docs/reviews/memory-making-2026-10-31/mutations.txt
++++ b/docs/reviews/memory-making-2026-10-31/mutations.txt
+@@ -20,6 +20,6 @@ R-3205: original exit 0 / mutant exit 1; caught by seal: wrapper tags
+ R-3206: original exit 0 / mutant exit 1; caught by seal: review exclusions
+ R-3208: original exit 0 / mutant exit 1; caught by seal: candidates filename
+ R-3209: original exit 0 / mutant exit 1; caught by seal: private checkout refusal
+-R-3210: original exit 0 / mutant exit 1; caught by seal: shared candidate fields
++R-3250: original exit 0 / mutant exit 1; caught by seal: shared candidate fields
+ R-3207: original exit 0 / mutant exit 1; caught by seal: transcript day timezone
+ restored: exit 0; 23 PASS
+diff --git a/docs/reviews/memory-making-2026-10-31/windows-fix-mutations.txt b/docs/reviews/memory-making-2026-10-31/windows-fix-mutations.txt
+index f14e327b..fe358a67 100644
+--- a/docs/reviews/memory-making-2026-10-31/windows-fix-mutations.txt
++++ b/docs/reviews/memory-making-2026-10-31/windows-fix-mutations.txt
+@@ -20,6 +20,6 @@ R-3205: original exit 0 / mutant exit 1; caught by seal: wrapper tags
+ R-3206: original exit 0 / mutant exit 1; caught by seal: review exclusions
+ R-3208: original exit 0 / mutant exit 1; caught by seal: candidates filename
+ R-3209: original exit 0 / mutant exit 1; caught by seal: private checkout refusal
+-R-3210: original exit 0 / mutant exit 1; caught by seal: shared candidate fields
++R-3250: original exit 0 / mutant exit 1; caught by seal: shared candidate fields
+ R-3207: original exit 0 / mutant exit 1; caught by seal: transcript day timezone
+ restored: exit 0; 23 PASS
+diff --git a/packages/nana-pack/README.md b/packages/nana-pack/README.md
+index 5700156a..d4eafbc6 100644
+--- a/packages/nana-pack/README.md
++++ b/packages/nana-pack/README.md
+@@ -122,7 +122,7 @@ precision over all candidates, labelled false candidates per labelled owner turn
+ and unlabelled counts. Any unlabelled candidate makes the run unscored.
+ Unknown candidates are not presumed false; zero denominators remain exact zero-over-zero counts.
+ 
+-`lib/memory-making.mjs` exports `resolveEvidence(pointer, roots)` for the checking
++`lib/memory-making.mjs` exports `resolveEvidence(pointer, roots, record)` for the checking
+ station. Claude pointers name both entry UUIDs; review pointers name the relative
+ file and title index from the shared review parser. Missing files return missing;
+ a removed title index returns stale. Supply `expectedTitle` in roots to detect a
+diff --git a/packages/nana-pack/lib/memory-making-config.mjs b/packages/nana-pack/lib/memory-making-config.mjs
+index 0cde6512..d18dad93 100644
+--- a/packages/nana-pack/lib/memory-making-config.mjs
++++ b/packages/nana-pack/lib/memory-making-config.mjs
+@@ -2,7 +2,7 @@
+  * @module packages/nana-pack/lib/memory-making-config.mjs
+  * @purpose Define the shared candidate shape and sealed deterministic memory-making baseline.
+  * @inputs none
+- * @outputs Named field list, patterns, caps, claim forms and private-output words.
++ * @outputs Candidate shape, vocabularies, patterns, caps, claim forms and private-output words.
+  * @effects none
+  * @errors none
+  */
+@@ -20,8 +20,12 @@ export const CORRECTION_FORM = "<quote> — correcting: <context>";
+ export const DECISION_FORM = "<quote> — answering: <context>";
+ // Chosen 2026-10-31, plan A4 (R-3203): first guess, not delivery policy.
+ export const ROLES = Object.freeze({ user: Object.freeze(["seat"]), worker: Object.freeze(["planner", "builder", "reviewer"]) });
+-// Contract: plan A3 (R-3204); no promotion in the making station.
++// Contract: plan A3 (R-3204); no promotion in the making station. trust and invalidAt are write-time values; readers derive effective state later.
+ export const STARTING_STATE = Object.freeze({ trust: "low", source: "extracted" });
++// The owner-profile store may also write saved; this station pins only extracted.
++export const SOURCE_WORDS = Object.freeze(["extracted", "saved"]);
++// Shared vocabulary; this station currently emits only correction and decision for user candidates.
++export const USER_KIND_WORDS = Object.freeze(["correction", "decision", "preference", "fact", "thinking"]);
+ // Chosen 2026-10-31, plan A6 (R-3205): older runtimes lack origin metadata.
+ export const WRAPPER_TAGS = Object.freeze(["<command", "<local-command", "<system-reminder", "<task-notification", "[Request interrupted"]);
+ // Contract: plan A12 (R-3206); plans, build notes and reports are not reviewer outputs.
+@@ -30,5 +34,7 @@ export const REVIEW_EXCLUDE = /(?:^plan|[-]plan[-]|^sol-plan-|^must-meet|brief|r
+ export const CANDIDATES_FILE = "candidates.jsonl";
+ // Contract: plan A14 (R-3209): fixed refusal, no private content in diagnostics.
+ export const PRIVATE_REFUSAL = "memory: output must be outside git checkouts";
+-// Contract: station 2 candidate shape, plan A2 (R-3210). Owner-profile imports this plain list.
++// Contract: station 2 candidate shape, plan A2 (R-3250). Owner-profile imports this plain list.
++// Seat-saved evidence is seat:<runtime>:<session key>:<date> and resolves to that record's quote.
++// trust and invalidAt record write-time values; effective state is derived by a later reader.
+ export const CANDIDATE_FIELDS = ["id", "type", "kind", "claim", "quote", "context", "evidence", "date", "trust", "source", "roles", "validFrom", "invalidAt", "supersedes"];
+diff --git a/packages/nana-pack/lib/memory-making.mjs b/packages/nana-pack/lib/memory-making.mjs
+index 73f62b5a..8dff7915 100644
+--- a/packages/nana-pack/lib/memory-making.mjs
++++ b/packages/nana-pack/lib/memory-making.mjs
+@@ -133,7 +133,9 @@ export async function extractMemory(options) {
+ }
+ /** Review indices resolve by the existing parser; removed indices are stale, absent files missing.
+  * Pass expectedTitle when checking a retained record to detect replacement at the same index. */
+-export async function resolveEvidence(pointer, roots) {
++export async function resolveEvidence(pointer, roots, record) {
++ const seat = /^seat:[^:]+:[^:]+:\d{4}-\d{2}-\d{2}$/u.test(pointer);
++ if (seat) return typeof record?.quote === "string" ? { status: "resolved", texts: [record.quote] } : { status: "missing" };
+  const review = /^review:(.+)#(\d+)$/u.exec(pointer);
+  if (review) {
+   const file = path.resolve(roots.reviewsRoot, review[1]);
+diff --git a/packages/nana-pack/tests/memory-making.test.mjs b/packages/nana-pack/tests/memory-making.test.mjs
+index af7e1133..2bccf08d 100644
+--- a/packages/nana-pack/tests/memory-making.test.mjs
++++ b/packages/nana-pack/tests/memory-making.test.mjs
+@@ -117,6 +117,11 @@ await check("every evidence pointer resolves", () => fixture(async ({ roots, add
+  assert.equal((await resolveEvidence("claude-code:absent#a+b", roots)).status, "missing");
+  assert.equal((await resolveEvidence("review:absent.md#0", roots)).status, "missing");
+ }));
++// req: R-3192
++await check("seat evidence resolves to its own quote", async () => {
++ const record = { evidence: "seat:pi:session-key:2026-10-31", quote: "The owner's exact words." };
++ assert.deepEqual(await resolveEvidence(record.evidence, {}, record), { status: "resolved", texts: [record.quote] });
++});
+ // req: R-3193
+ await check("real output stays private", () => fixture(async ({ root, roots, add }) => {
+  add(); let stdout = "", stderr = "";
+@@ -198,5 +203,5 @@ await check("seal: transcript day timezone", () => assert.equal(DAY_TIMEZONE, "A
+ await check("seal: candidates filename", () => assert.equal(C.CANDIDATES_FILE, "candidates.jsonl"));
+ // req: R-3209
+ await check("seal: private checkout refusal", () => assert.equal(C.PRIVATE_REFUSAL, "memory: output must be outside git checkouts"));
+-// req: R-3210
++// req: R-3250
+ await check("seal: shared candidate fields", () => assert.deepEqual(C.CANDIDATE_FIELDS, ["id", "type", "kind", "claim", "quote", "context", "evidence", "date", "trust", "source", "roles", "validFrom", "invalidAt", "supersedes"]));

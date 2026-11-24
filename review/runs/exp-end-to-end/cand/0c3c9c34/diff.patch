@@ -1,0 +1,436 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 51fee2e1..15d7f05a 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -977,8 +977,8 @@ cover).
+ | R-945 | WHEN the stage-key persistence test exercises a held post-fork confirmation concurrently with a ledger read, it shall use a test-configured confirmation budget above the production default. | implemented | `apps/desk/test/stage-key-persistence.test.mjs::run 3: a ledger read lands mid-fork under the generous test budget and inheritance survives` |
+ | R-946 | WHEN the stage-key persistence test delays a post-fork confirmation response by 1000 ms after request receipt, it shall assert that the destination inherits no keys. | implemented | `apps/desk/test/stage-key-persistence.test.mjs::run 3: a confirmation response delayed 1000 ms after request receipt confirms nothing` |
+ | R-947 | WHEN the stage-key persistence test starts its default-budget server with an ambient DESK_TEST_CONFIRM_BUDGET_MS, it shall assert that the default budget still rejects a response delayed by 3000 ms. | implemented | `apps/desk/test/stage-key-persistence.test.mjs::run 3: an ambient test budget cannot change the default confirmation budget` |
+-| R-948 | WHEN the app-listener fixture allocates listener ports, it shall use 16 distinct port numbers. | implemented | `apps/desk/test/app-listener.test.mjs::app-listener fixture allocates distinct free ports for its desk, apps and invalid manifests` |
+-| R-949 | WHEN the stage-key fixture allocates its app ports, it shall use distinct positive port numbers other than 4452 and 4453. | implemented | `apps/desk/test/stage-key-persistence.test.mjs::stage-key fixture allocates distinct dynamic app ports` |
++| R-948 | WHEN the app-listener test fixture runs, it shall request port zero for its desk and app listeners and verify their distinct OS-assigned bound ports (production manifests retain explicit stable ports). | implemented | `apps/desk/test/app-listener.test.mjs::app-listener fixture requests port zero and reads distinct bound ports` |
++| R-949 | WHEN stage-key fixture instances run concurrently, they shall request port zero and verify distinct OS-assigned app-listener ports, with both instances passing. | implemented | `apps/desk/test/stage-key-persistence.test.mjs::concurrent fixture instances request port zero, bind distinct OS-assigned app ports and pass` |
+ | R-461 | A malformed request target, a broadcast to a disconnected client and a manifest that parses to a non-object shall each be answered or skipped with the desk still serving. | implemented | `apps/desk/test/crash-paths.test.mjs::GET ${target} → 400, desk survives`, `apps/desk/test/crash-paths.test.mjs::a normal target still routes`, `apps/desk/test/crash-paths.test.mjs::…the bad manifest was logged and skipped`, `apps/desk/test/crash-paths.test.mjs::…and the OTHER app's listener is serving`, `apps/desk/test/crash-paths.test.mjs::…the client is TOLD the event was dropped, not silently starved`, `apps/desk/test/crash-paths.test.mjs::a broadcast with a disconnected client in the fan-out does not kill the desk` |
+ | R-467 | A non-object or pathologically deep child event shall be skipped with the desk still serving and its clients told what was dropped. | untested | split 2026-10-02 after sol r3 (clause audit): the cited checks do not reach this clause |
+ 
+diff --git a/apps/desk/README.md b/apps/desk/README.md
+index 2d1e4b86..1f4569d3 100644
+--- a/apps/desk/README.md
++++ b/apps/desk/README.md
+@@ -329,7 +329,8 @@ not just what the server does internally.
+   <kind> without project trust: <path>`. A client cannot spend the trust it just declined. App
+   listeners do not use `approve` at all: they carry the manifest's own
+   `trust: "approve" | "no-approve"`, and an operator-authored `no-approve` manifest may still name
+-  extensions inside its own cwd.
++  extensions inside its own cwd. Production app manifests specify explicit stable ports; port zero
++  is reserved for test fixtures, which discover each actual bound port from `GET /api/apps`.
+ 
+ ## Contract notes (2026-09-09 — four buffer caps)
+ 
+@@ -511,8 +512,9 @@ would send it twice.
+     before any later observation,
+     that session is simply never recorded.
+   - **All of it happens inside the one command, or not at all.** After the fork the desk retries
+-    the state read that identifies the new session up to three times inside a **1000 ms budget**:
+-    what is left of that budget is checked before each attempt, raced against each answer, and
++    the state read that identifies the new session up to three times inside a **1000 ms budget**.
++    Tests may set `DESK_TEST_CONFIRM_BUDGET_MS` for overlap cases; production uses the 1000 ms default.
++    What is left of that budget is checked before each attempt, raced against each answer, and
+     rechecked before an answer is accepted — so a reply that lands on or after the deadline is
+     ignored even if it beats the timer, and the command returns at the budget rather than at the
+     RPC's own timeout. If the destination is never confirmed, **that fork inherits nothing** —
+diff --git a/apps/desk/apps.mjs b/apps/desk/apps.mjs
+index db3c046d..42c500e1 100644
+--- a/apps/desk/apps.mjs
++++ b/apps/desk/apps.mjs
+@@ -129,7 +129,7 @@ export function loadManifests(dir) {
+ export function normalizeManifest(name, file, raw) {
+ 	if (!/^[a-z0-9][a-z0-9-]*$/.test(name)) return { error: "name must be [a-z0-9-]" };
+ 	const port = Number(raw.port);
+-	if (!Number.isInteger(port) || port < 1024 || port > 65535) return { error: "port: integer 1024-65535" };
++	if (!Number.isInteger(port) || port < 0 || port > 65535) return { error: "port: integer 0-65535" };
+ 	const cwd = isStr(raw.cwd) ? raw.cwd.replace(/^~(?=$|\/)/, process.env.HOME || "") : "";
+ 	if (!cwd || !fs.existsSync(cwd) || !fs.statSync(cwd).isDirectory()) return { error: `cwd: no such directory ${raw.cwd}` };
+ 	const extensions = strList(raw.extensions);
+@@ -204,11 +204,14 @@ const MIME = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/jav
+ export function startAppListeners({ manifests, deps, dirs }) {
+ 	const servers = [];
+ 	for (const m of manifests.values()) {
+-		const app = { manifest: m, childId: null, spawning: null };
++		const app = { manifest: m, childId: null, spawning: null, boundPort: null };
+ 		const files = staticMap(dirs, m.page);
+ 		for (const k of Object.keys(files)) if (!files[k]) delete files[k];
+ 		const server = http.createServer((req, res) => handle(app, req, res, deps, files));
+-		server.listen(m.port, "127.0.0.1", () => console.log(`app ${m.name} → http://127.0.0.1:${m.port}`));
++		server.listen(m.port, "127.0.0.1", () => {
++			app.boundPort = server.address().port;
++			console.log(`app ${m.name} → http://127.0.0.1:${app.boundPort}`);
++		});
+ 		server.on("error", (e) => console.error(`app ${m.name}: ${e.message}`));
+ 		servers.push({ app, server });
+ 	}
+@@ -324,7 +327,7 @@ async function handle(app, req, res, deps, files) {
+ 		}
+ 		const p = url.pathname;
+ 		// same DNS-rebind rule as the desk listener, against THIS app's port
+-		const badHost = hostRejection(req, m.port);
++		const badHost = hostRejection(req, app.boundPort ?? m.port);
+ 		if (badHost) return json(res, 403, { error: badHost });
+ 		if (req.method === "GET" && files[p]) {
+ 			let data;
+@@ -337,11 +340,11 @@ async function handle(app, req, res, deps, files) {
+ 			return res.end(data);
+ 		}
+ 		if (!["GET", "HEAD", "OPTIONS"].includes(req.method)) {
+-			const bad = originRejection(req, m.port);
++			const bad = originRejection(req, app.boundPort ?? m.port);
+ 			if (bad) return json(res, 403, { error: bad });
+ 		}
+ 		if (p === "/api/manifest" && req.method === "GET")
+-			return json(res, 200, { name: m.name, title: m.title, cwd: m.cwd, mutating: m.mutating, tools: m.tools, port: m.port, quick: m.quick, data: Object.keys(m.data) });
++			return json(res, 200, { name: m.name, title: m.title, cwd: m.cwd, mutating: m.mutating, tools: m.tools, port: app.boundPort ?? m.port, quick: m.quick, data: Object.keys(m.data) });
+ 		if (p.startsWith("/api/data/") && req.method === "POST") {
+ 			// Running a command is state-changing in cost, so the route is a POST under the
+ 			// same Origin + application/json rule as every other state-changing route: a
+diff --git a/apps/desk/server.mjs b/apps/desk/server.mjs
+index f1a941d6..4fa9c836 100644
+--- a/apps/desk/server.mjs
++++ b/apps/desk/server.mjs
+@@ -27,6 +27,7 @@
+  * imports for session parsing (see pi-session.mjs). Node >= 22.19 (pi's floor).
+  *
+  * Surfaces:
++ *   GET  /api/apps                  app listener names and actual bound ports
+  *   GET  /api/sessions              historical sessions from <agent dir>/sessions
+  *   GET  /api/transcript?file=      parsed read-only transcript (path must resolve inside sessions dir)
+  *   POST /api/pick-dir              open the NATIVE OS folder picker (Finder/Explorer/zenity); → {id}
+@@ -222,6 +223,7 @@ const RPC_TIMEOUTS = {
+ 
+ // ── RPC children ──
+ const children = new Map(); // id → child record
++let appListeners = [];
+ let nextId = 1;
+ 
+ // The desk's record of which stage signing keys it issued for which pi session
+@@ -2104,6 +2106,7 @@ const server = http.createServer(async (req, res) => {
+ 			if (bad) return json(res, 403, { error: bad });
+ 		}
+ 		if (req.method === "GET" && !p.startsWith("/api/") && serveStatic(res, p)) return;
++		if (p === "/api/apps" && req.method === "GET") return json(res, 200, appListeners.map(({ app, server: listener }) => ({ name: app.manifest.name, port: listener.address()?.port ?? null })));
+ 		if (p === "/api/sessions" && req.method === "GET") return json(res, 200, listSessions());
+ 		if (p === "/api/transcript" && req.method === "GET") {
+ 			const real = assertInsideSessions(url.searchParams.get("file") || "");
+@@ -2458,7 +2461,7 @@ server.listen(PORT, "127.0.0.1", () => {
+ // ── app listeners: one origin per app manifest (apps.mjs) ──
+ const APPS_DIR = process.env.DESK_APPS_DIR || path.join(os.homedir(), ".pi", "agent", "apps");
+ const HERE = path.dirname(fileURLToPath(import.meta.url));
+-startAppListeners({
++appListeners = startAppListeners({
+ 	manifests: loadManifests(APPS_DIR),
+ 	deps: { spawnChild, children, sendRpc, json, readBody, sseHead, sseLine, sseWrite, originRejection, hostRejection, failRequest, promptChild, answerDialog, childEnv, ledgerKeys, noteStageSession, killTree },
+ 	dirs: {
+diff --git a/apps/desk/test/app-listener.test.mjs b/apps/desk/test/app-listener.test.mjs
+index 62c42d4e..3bea2d3a 100644
+--- a/apps/desk/test/app-listener.test.mjs
++++ b/apps/desk/test/app-listener.test.mjs
+@@ -14,25 +14,11 @@ import { spawn } from "node:child_process";
+ import fs from "node:fs";
+ import os from "node:os";
+ import path from "node:path";
+-import net from "node:net";
+ import { reduceEntries } from "../../../packages/nana-stage/lib/blocks.mjs";
+ import { resolvePiBin, resolvePiPackage } from "../pi-session.mjs";
+ 
+-async function freePort() {
+-	for (;;) {
+-		const probe = net.createServer();
+-		try {
+-			await new Promise((resolve, reject) => probe.once("error", reject).listen(0, "127.0.0.1", resolve));
+-			const port = probe.address().port;
+-			await new Promise((resolve, reject) => probe.close((error) => error ? reject(error) : resolve()));
+-			return port;
+-		} catch (error) {
+-			probe.close(() => {});
+-			if (error.code !== "EADDRINUSE") throw error;
+-		}
+-	}
+-}
+-const [DESK, PA, PB, PZ, PG, PD, P_BADPAGE, P_BADDATA, P_BADDATA2, P_BADNAME, P_BADCWD, P_NOTOOLS, P_BADBUILTIN, P_BADBUILTIN2, P_EPSILON, DESK2] = await Promise.all(Array.from({ length: 16 }, freePort));
++const DESK_REQUESTED_PORT = 0;
++let DESK = 0, PA = 0, PB = 0, PZ = 0, PG = 0, PD = 0, P_BADPAGE = 0, P_BADDATA = 0, P_BADDATA2 = 0, P_BADNAME = 0, P_BADCWD = 0, P_NOTOOLS = 0, P_BADBUILTIN = 0, P_BADBUILTIN2 = 0, P_EPSILON = 0, DESK2 = 0;
+ const SERVER = new URL("../server.mjs", import.meta.url).pathname;
+ // The desk imports pi's session parser from the install tied to the `pi` it
+ // SPAWNS — and this test deliberately puts a stub `pi` first on PATH, which no
+@@ -109,9 +95,9 @@ process.stdin.on("end", () => process.exit(0));
+ `;
+ fs.writeFileSync(path.join(binDir, "pi"), STUB, { mode: 0o755 });
+ 
+-const manifest = (port, cwd, extra = {}) => ({ port, cwd, tools: ["read", "player_card"], extensions: [extA, extStage], trust: "no-approve", title: "T", ...extra });
++const manifest = (_port, cwd, extra = {}) => ({ port: 0, cwd, tools: ["read", "player_card"], extensions: [extA, extStage], trust: "no-approve", title: "T", ...extra });
+ // gamma: an app with its OWN page and durable-state data commands (slice 2 seam)
+-const G = `http://127.0.0.1:${PG}`;
++let G, Dl;
+ const pageDir = path.join(tmp, "page"); fs.mkdirSync(pageDir);
+ fs.writeFileSync(path.join(pageDir, "index.html"), "<!doctype html><title>gamma page</title><script type=module src=/stage.js></script><script type=module src=/app.js></script>");
+ fs.writeFileSync(path.join(pageDir, "app.js"), "// gamma app.js\n");
+@@ -131,7 +117,7 @@ fs.writeFileSync(path.join(appsDir, "badpage.json"), JSON.stringify(manifest(P_B
+ fs.writeFileSync(path.join(appsDir, "baddata.json"), JSON.stringify(manifest(P_BADDATA, cwdA, { data: { "Bad Key": ["node"] } })));
+ fs.writeFileSync(path.join(appsDir, "baddata2.json"), JSON.stringify(manifest(P_BADDATA2, cwdA, { data: { ok: "node -e 1" } })));
+ // delta: a child that NEVER reports its tools (its cwd name tells the stub to stay silent)
+-const Dl = `http://127.0.0.1:${PD}`;
++// assigned from the desk's bound-port response after startup
+ const cwdSilent = path.join(tmp, "repo-silent"); fs.mkdirSync(cwdSilent);
+ fs.writeFileSync(path.join(appsDir, "delta.json"), JSON.stringify(manifest(PD, cwdSilent)));
+ fs.writeFileSync(path.join(appsDir, "alpha.json"), JSON.stringify(manifest(PA, cwdA)));
+@@ -146,31 +132,45 @@ fs.writeFileSync(path.join(appsDir, "badbuiltin.json"), JSON.stringify(manifest(
+ fs.writeFileSync(path.join(appsDir, "badbuiltin2.json"), JSON.stringify(manifest(P_BADBUILTIN2, cwdA, { extensions: [extA, "builtin:../x"] })));
+ 
+ const server = spawn("node", [SERVER], {
+-	env: { ...process.env, DESK_PI_ROOT: PI_ROOT, DESK_PORT: String(DESK), DESK_APPS_DIR: appsDir, STUB_OUT: OUT, DESK_DATA_TIMEOUT_MS: "800", DESK_READY_BOUND_MS: "1500", PATH: `${binDir}${path.delimiter}${process.env.PATH}` },
++	env: { ...process.env, DESK_PI_ROOT: PI_ROOT, DESK_PORT: String(DESK_REQUESTED_PORT), DESK_APPS_DIR: appsDir, STUB_OUT: OUT, DESK_DATA_TIMEOUT_MS: "800", DESK_READY_BOUND_MS: "1500", PATH: `${binDir}${path.delimiter}${process.env.PATH}` },
+ 	stdio: ["ignore", "pipe", "pipe"],
+ });
+ let serverLog = "";
++let reportedApps = [];
+ server.stdout.on("data", (c) => (serverLog += c));
+ server.stderr.on("data", (c) => (serverLog += c));
+ 
+ let fails = 0;
+ const check = (n, ok, extra = "") => { console.log(ok ? "PASS" : "FAIL", n, extra); if (!ok) fails++; };
+-const A = `http://127.0.0.1:${PA}`, B = `http://127.0.0.1:${PB}`, D = `http://127.0.0.1:${DESK}`, Z = `http://127.0.0.1:${PZ}`;
++let A, B, D, Z;
+ const post = (base, p, body, origin = base) => fetch(base + p, { method: "POST", headers: { "content-type": "application/json", origin }, body: JSON.stringify(body ?? {}) });
+ const get = (base, p) => fetch(base + p).then((r) => r.json());
+ const stubRuns = () => fs.existsSync(OUT) ? fs.readFileSync(OUT, "utf-8").trim().split("\n").map((l) => JSON.parse(l)) : [];
+ 
+ try {
+ 	for (let i = 0; i < 40; i++) {
+-		try { await fetch(A + "/api/manifest"); await fetch(B + "/api/manifest"); await fetch(G + "/api/manifest"); await fetch(Dl + "/api/manifest"); await fetch(Z + "/api/manifest"); break; } catch { await new Promise((r) => setTimeout(r, 250)); }
++		const deskMatch = serverLog.match(/nana code → http:\/\/127\.0\.0\.1:(\d+)/);
++		if (deskMatch) DESK = Number(deskMatch[1]);
++		try {
++			if (DESK) {
++				reportedApps = await fetch(`http://127.0.0.1:${DESK}/api/apps`).then((r) => r.json());
++				const ports = Object.fromEntries(reportedApps.map(({ name, port }) => [name, port]));
++				if (ports.alpha && ports.beta && ports.gamma && ports.delta && ports.zeta) {
++					PA = ports.alpha; PB = ports.beta; PG = ports.gamma; PD = ports.delta; PZ = ports.zeta;
++					A = `http://127.0.0.1:${PA}`; B = `http://127.0.0.1:${PB}`; G = `http://127.0.0.1:${PG}`; Dl = `http://127.0.0.1:${PD}`; Z = `http://127.0.0.1:${PZ}`; D = `http://127.0.0.1:${DESK}`;
++					break;
++				}
++			}
++		} catch { /* listeners are still starting */ }
++		await new Promise((r) => setTimeout(r, 250));
+ 		if (i === 39) throw new Error("app listeners never came up: " + serverLog);
+ 	}
+ 	// req: R-447
+ 	check("invalid manifests rejected at load (bad name, bad cwd, EMPTY tools)", /Bad Name.json/.test(serverLog) && /badcwd.json/.test(serverLog) && /notools.json: tools: a non-empty/.test(serverLog), serverLog.split("\n").filter((l) => /apps:/.test(l)).join(" | "));
+ 	// req: R-948
+-	check("app-listener fixture allocates distinct free ports for its desk, apps and invalid manifests", new Set([DESK, PA, PB, PZ, PG, PD, P_BADPAGE, P_BADDATA, P_BADDATA2, P_BADNAME, P_BADCWD, P_NOTOOLS, P_BADBUILTIN, P_BADBUILTIN2, P_EPSILON, DESK2]).size === 16);
++	check("app-listener fixture requests port zero and reads distinct bound ports", DESK_REQUESTED_PORT === 0 && fs.readdirSync(appsDir).filter((name) => name.endsWith(".json")).every((name) => JSON.parse(fs.readFileSync(path.join(appsDir, name), "utf-8")).port === 0) && reportedApps.length === 5 && reportedApps.every(({ port }) => Number.isInteger(port) && port > 0) && new Set([DESK, ...reportedApps.map(({ port }) => port)]).size === 6, JSON.stringify({ desk: DESK, apps: reportedApps }));
+ 	// req: R-447
+-	check("empty-tools app has no listener", await fetch(`http://127.0.0.1:${P_NOTOOLS}/api/manifest`).then(() => false).catch(() => true));
++	check("empty-tools app has no listener", !reportedApps.some(({ name }) => name === "notools"));
+ 	// req: R-943
+ 	check("zeta (a builtin: entry mixed with real file extensions) loads and has a listener", (await get(Z, "/api/manifest")).name === "zeta");
+ 	// req: R-943
+@@ -270,10 +270,23 @@ try {
+ 	fs.writeFileSync(path.join(appsDir, "epsilon.json"), JSON.stringify(manifest(P_EPSILON, cwdDying)));
+ 	// (the server loads manifests at start — spawn a second server for this one app)
+ 	const OUT2 = path.join(tmp, "stub-out-2.jsonl");
+-	const server2 = spawn("node", [SERVER], { env: { ...process.env, DESK_PI_ROOT: PI_ROOT, DESK_PORT: String(DESK2), DESK_APPS_DIR: appsDir, STUB_OUT: OUT2, STUB_DIE_IN: "dying", DESK_READY_BOUND_MS: "5000", PATH: `${binDir}${path.delimiter}${process.env.PATH}` }, stdio: ["ignore", "pipe", "pipe"] });
++	const server2 = spawn("node", [SERVER], { env: { ...process.env, DESK_PI_ROOT: PI_ROOT, DESK_PORT: "0", DESK_APPS_DIR: appsDir, STUB_OUT: OUT2, STUB_DIE_IN: "dying", DESK_READY_BOUND_MS: "5000", PATH: `${binDir}${path.delimiter}${process.env.PATH}` }, stdio: ["ignore", "pipe", "pipe"] });
++	let server2Log = "";
++	server2.stdout.on("data", (c) => (server2Log += c)); server2.stderr.on("data", (c) => (server2Log += c));
+ 	try {
+-		for (let i = 0; i < 40; i++) { try { await fetch(`http://127.0.0.1:${P_EPSILON}/api/manifest`); break; } catch { await new Promise((r) => setTimeout(r, 250)); } }
+-		const rE = await post(`http://127.0.0.1:${P_EPSILON}`, "/api/session", {});
++		let epsilonPort = 0;
++		for (let i = 0; i < 40; i++) {
++			const m = server2Log.match(/nana code → http:\/\/127\.0\.0\.1:(\d+)/);
++			try {
++				if (m) {
++					const apps = await fetch(`http://127.0.0.1:${m[1]}/api/apps`).then((r) => r.json());
++					epsilonPort = apps.find(({ name }) => name === "epsilon")?.port || 0;
++					if (epsilonPort) break;
++				}
++			} catch { /* second server is still starting */ }
++			await new Promise((r) => setTimeout(r, 250));
++		}
++		const rE = await post(`http://127.0.0.1:${epsilonPort}`, "/api/session", {});
+ 		// req: R-450
+ 		check("dying child: POST /api/session → 502 naming the exit, not a 200 with tools=waiting", rE.status === 502 && /exited before its tools/.test((await rE.json()).error), String(rE.status));
+ 	} finally { server2.kill(); }
+diff --git a/apps/desk/test/stage-key-persistence.test.mjs b/apps/desk/test/stage-key-persistence.test.mjs
+index 1c402b8f..c50cb209 100644
+--- a/apps/desk/test/stage-key-persistence.test.mjs
++++ b/apps/desk/test/stage-key-persistence.test.mjs
+@@ -48,27 +48,11 @@ import crypto from "node:crypto";
+ import fs from "node:fs";
+ import os from "node:os";
+ import path from "node:path";
+-import net from "node:net";
+ import { signBlock } from "../../../packages/nana-stage/lib/sign.mjs";
+ import { resolvePiBin, resolvePiPackage } from "../pi-session.mjs";
+ import { StageKeyStore } from "../stage-keys.mjs";
+ 
+-// The desk and app ports are dynamically allocated so parallel worktrees do not collide.
+-async function freePort() {
+-	for (;;) {
+-		const probe = net.createServer();
+-		try {
+-			await new Promise((resolve, reject) => probe.once("error", reject).listen(0, "127.0.0.1", resolve));
+-			const port = probe.address().port;
+-			await new Promise((resolve, reject) => probe.close((error) => error ? reject(error) : resolve()));
+-			return port;
+-		} catch (error) {
+-			probe.close(() => {});
+-			if (error.code !== "EADDRINUSE") throw error;
+-		}
+-	}
+-}
+-const [PA, PB] = await Promise.all([freePort(), freePort()]);
++// Port zero asks the OS to bind each fixture listener atomically.
+ let DESK = 0;
+ const SERVER = new URL("../server.mjs", import.meta.url).pathname;
+ // stub `pi` first on PATH → name the real package explicitly, or the desk refuses
+@@ -255,13 +239,13 @@ process.stdin.on("end", () => process.exit(0));
+ `;
+ fs.writeFileSync(path.join(binDir, "pi"), STUB, { mode: 0o755 });
+ 
+-const manifest = (port, cwd) => ({ port, cwd, tools: ["read"], extensions: [extStage], trust: "no-approve", title: "T" });
+-fs.writeFileSync(path.join(appsDir, "alpha.json"), JSON.stringify(manifest(PA, cwdA)));
+-fs.writeFileSync(path.join(appsDir, "beta.json"), JSON.stringify(manifest(PB, cwdB)));
++const manifest = (cwd) => ({ port: 0, cwd, tools: ["read"], extensions: [extStage], trust: "no-approve", title: "T" });
++fs.writeFileSync(path.join(appsDir, "alpha.json"), JSON.stringify(manifest(cwdA)));
++fs.writeFileSync(path.join(appsDir, "beta.json"), JSON.stringify(manifest(cwdB)));
+ 
+ let fails = 0;
+ const check = (n, ok, extra = "") => { console.log(ok ? "PASS" : "FAIL", n, extra); if (!ok) fails++; };
+-const A = `http://127.0.0.1:${PA}`, B = `http://127.0.0.1:${PB}`;
++let PA = 0, PB = 0, A = "", B = "";
+ const D = () => `http://127.0.0.1:${DESK}`;
+ const post = (base, p, body, origin = base) => fetch(base + p, { method: "POST", headers: { "content-type": "application/json", origin }, body: JSON.stringify(body ?? {}) });
+ const get = (base, p) => fetch(base + p).then((r) => r.json());
+@@ -283,7 +267,15 @@ const setManifestSession = (n, file) => fs.writeFileSync(path.join(appsDir, `${n
+ 
+ let server = null;
+ let log = "";
+-async function startServer(run, ports, confirmBudget = null) {
++let firstRunPorts = [];
++const concurrentResult = path.join(TD, "concurrent-ports.json");
++const isConcurrentChild = process.argv.includes("--concurrent-fixture-child");
++const concurrentChild = isConcurrentChild ? null : spawn(process.execPath, [new URL(import.meta.url).pathname, "--concurrent-fixture-child"], {
++	env: { ...process.env, DESK_STAGEKEY_CONCURRENT_RESULT: concurrentResult },
++	stdio: "ignore",
++});
++const concurrentExit = concurrentChild ? new Promise((resolve) => concurrentChild.once("exit", resolve)) : null;
++async function startServer(run, confirmBudget = null) {
+ 	log = "";
+ 	DESK = 0; // never match the PREVIOUS run's startup line
+ 	const { DESK_TEST_CONFIRM_BUDGET_MS: _ambientConfirmBudget, ...parentEnv } = process.env;
+@@ -305,10 +297,23 @@ async function startServer(run, ports, confirmBudget = null) {
+ 	server.stdout.on("data", (c) => (log += c));
+ 	server.stderr.on("data", (c) => (log += c));
+ 	for (let i = 0; i < 60; i++) {
+-		// the desk prints the port it actually bound; the app listeners come up after it
++		// the desk prints its actual port and reports each app's actual bound port
+ 		const m = log.match(/nana code → http:\/\/127\.0\.0\.1:(\d+)/);
+ 		if (m) DESK = Number(m[1]);
+-		try { if (DESK) { for (const p of ports) await fetch(p + "/api/manifest"); return; } } catch { /* not up yet */ }
++		try {
++			if (DESK) {
++				const apps = await fetch(D() + "/api/apps").then((r) => r.json());
++				const byName = Object.fromEntries(apps.map(({ name, port }) => [name, port]));
++				if (Number.isInteger(byName.alpha) && Number.isInteger(byName.beta) && byName.alpha > 0 && byName.beta > 0) {
++					PA = byName.alpha; PB = byName.beta; A = `http://127.0.0.1:${PA}`; B = `http://127.0.0.1:${PB}`;
++					if (run === "1") {
++						if (process.env.DESK_STAGEKEY_CONCURRENT_RESULT) fs.writeFileSync(process.env.DESK_STAGEKEY_CONCURRENT_RESULT, JSON.stringify({ ports: [PA, PB], requested: ["alpha", "beta"].map((name) => JSON.parse(fs.readFileSync(path.join(appsDir, `${name}.json`), "utf-8")).port) }));
++						else firstRunPorts = [PA, PB];
++					}
++					return;
++				}
++			}
++		} catch { /* listeners are still starting */ }
+ 		await sleep(250);
+ 	}
+ 	throw new Error(`run ${run}: app listeners never came up: ${log}`);
+@@ -340,10 +345,8 @@ const spawns = (run, cwd) => fs.readFileSync(OUT, "utf-8").trim().split("\n").ma
+ 	.filter((r) => r.run === run && (!cwd || r.cwd === fs.realpathSync(cwd)));
+ 
+ try {
+-	// req: R-949
+-	check("stage-key fixture allocates distinct dynamic app ports", Number.isInteger(PA) && Number.isInteger(PB) && PA !== PB && PA > 0 && PB > 0 && ![4452, 4453].includes(PA) && ![4452, 4453].includes(PB));
+ 	// ── run 1: two fresh sessions (A for alpha, B for beta), one signed block each ──
+-	await startServer("1", [A, B]);
++	await startServer("1");
+ 	let s = await post(A, "/api/session", {}).then((r) => r.json());
+ 	check("run 1: alpha child spawned", s.state === "running" && s.tools === "ready", JSON.stringify(s));
+ 	await post(B, "/api/session", {}).then((r) => r.json());
+@@ -385,7 +388,7 @@ try {
+ 	fs.appendFileSync(fileA, JSON.stringify({ id: "hand2", parentId: "hand1", type: "custom", customType: "nana-block", data: foreign }) + "\n");
+ 
+ 	// ── run 2: RESTART, resume A. THE REGRESSION. ──
+-	await startServer("2", [A, B]);
++	await startServer("2");
+ 	s = await post(A, "/api/session", {}).then((r) => r.json());
+ 	check("run 2: alpha resumed", s.state === "running", JSON.stringify(s));
+ 	const run2 = spawns("2", cwdA);
+@@ -406,7 +409,7 @@ try {
+ 	const fileA2 = path.join(path.dirname(fileA), `renamed-${path.basename(fileA)}`);
+ 	fs.renameSync(fileA, fileA2);
+ 	setManifestSession("alpha", fileA2);
+-	await startServer("3", [A, B]);
++	await startServer("3");
+ 	s = await post(A, "/api/session", {}).then((r) => r.json());
+ 	ent = await get(A, "/api/entries");
+ 	// req: R-438
+@@ -497,7 +500,7 @@ try {
+ 	setManifestSession("alpha", fileZ);
+ 	fs.writeFileSync(TRACE_RESPONSES, "");
+ 	await stopServer();
+-	await startServer("3-overlap", [A, B], 10000);
++	await startServer("3-overlap", 10000);
+ 	s = await post(A, "/api/session", {}).then((r) => r.json());
+ 	// AN OVERLAPPING LEDGER READ MUST NOT DEFEAT THE FORK. Hold the state read the
+ 	// desk makes right after the fork, and slip a ledger read into that window: it
+@@ -600,7 +603,7 @@ try {
+ 	setManifestSession("alpha", beforeDefaultRestart?.data?.sessionFile);
+ 	await stopServer();
+ 	process.env.DESK_TEST_CONFIRM_BUDGET_MS = "10000";
+-	await startServer("3-default", [A, B]);
++	await startServer("3-default");
+ 	s = await post(A, "/api/session", {}).then((r) => r.json());
+ 	// THE CONFIRMATION BUDGET IS REAL. Fork from Z, whose record carries a key this
+ 	// child does NOT sign with: if the late answer were accepted, the destination would
+@@ -638,7 +641,7 @@ try {
+ 
+ 	// ── run 4: RESTART, resume B — two different keys, both recorded ──
+ 	setManifestSession("alpha", fileB);
+-	await startServer("4", [A, B]);
++	await startServer("4");
+ 	await post(A, "/api/session", {}).then((r) => r.json());
+ 	ent = await get(A, "/api/entries");
+ 	be = blockEntries(ent.entries);
+@@ -649,7 +652,7 @@ try {
+ 
+ 	// ── run 5: resume the fork nobody ever read the ledger of ──
+ 	setManifestSession("alpha", fileD);
+-	await startServer("5", [A, B]);
++	await startServer("5");
+ 	await post(A, "/api/session", {}).then((r) => r.json());
+ 	ent = await get(A, "/api/entries");
+ 	be = blockEntries(ent.entries);
+@@ -830,6 +833,13 @@ try {
+ 	fails++;
+ } finally {
+ 	await stopServer();
++	if (concurrentChild) {
++		const childCode = await concurrentExit;
++		const childReport = fs.existsSync(concurrentResult) ? JSON.parse(fs.readFileSync(concurrentResult, "utf-8")) : { ports: [], requested: [] };
++		const requested = ["alpha", "beta"].map((name) => JSON.parse(fs.readFileSync(path.join(appsDir, `${name}.json`), "utf-8")).port);
++		// req: R-949
++		check("concurrent fixture instances request port zero, bind distinct OS-assigned app ports and pass", fails === 0 && childCode === 0 && requested.every((port) => port === 0) && childReport.requested.every((port) => port === 0) && firstRunPorts.length === 2 && childReport.ports.length === 2 && new Set([...firstRunPorts, ...childReport.ports]).size === 4 && firstRunPorts.every((port) => Number.isInteger(port) && port > 0) && childReport.ports.every((port) => Number.isInteger(port) && port > 0), JSON.stringify({ childCode, parent: firstRunPorts, child: childReport }));
++	}
+ 	fs.rmSync(TD, { recursive: true, force: true });
+ }
+ console.log(fails ? `${fails} FAILED` : "all PASS");

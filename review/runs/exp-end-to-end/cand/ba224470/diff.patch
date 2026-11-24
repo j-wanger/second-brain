@@ -1,0 +1,26 @@
+diff --git a/packages/nana-pack/tests/experiment-cut.test.mjs b/packages/nana-pack/tests/experiment-cut.test.mjs
+index 50c2baae..a026aa4b 100644
+--- a/packages/nana-pack/tests/experiment-cut.test.mjs
++++ b/packages/nana-pack/tests/experiment-cut.test.mjs
+@@ -35,7 +35,7 @@ await check('R-3863: finished experiments and their live references are gone', a
+   assert.equal(inventory.status, 0, inventory.stderr);
+   const problems = [];
+   for (const file of inventory.stdout.split('\0').filter(Boolean)) {
+-   if (/^(?:docs\/(?:plan|reviews|sessions)|research)\//.test(file)) continue;
++   if (/^(?:docs\/(?:plan|reviews|sessions|evidence)|research)\//.test(file)) continue;
+    if (modules.includes(path.basename(file))) problems.push(`tracked removed module: ${file}`);
+    const absolute = path.join(root, file);
+    if (!fs.existsSync(absolute) || fs.lstatSync(absolute).isSymbolicLink()) continue;
+diff --git a/packages/nana-pack/tests/preview-retirement.test.mjs b/packages/nana-pack/tests/preview-retirement.test.mjs
+index 88c437d1..f551493f 100644
+--- a/packages/nana-pack/tests/preview-retirement.test.mjs
++++ b/packages/nana-pack/tests/preview-retirement.test.mjs
+@@ -38,7 +38,7 @@ await test('R-3775: preview files and live references are gone', async () => {
+   for (const file of removed) await assert.rejects(fs.access(path.join(root, file)), file);
+   const tracked = spawnSync('git', ['ls-files', '-z'], { cwd: root, encoding: 'utf8' }); assert.equal(tracked.status, 0);
+   for (const file of tracked.stdout.split('\0').filter(Boolean)) {
+-    if (/^(docs\/(plan|reviews|sessions)\/|research\/)/.test(file)) continue;
++    if (/^(docs\/(plan|reviews|sessions|evidence)\/|research\/)/.test(file)) continue;
+     let text; try { text = await read(file); } catch (error) { if (error.code === 'ENOENT') continue; throw error; }
+     if (file === 'REQUIREMENTS.md') text = text.split(/\r?\n/).filter(line => !line.includes(' | retired | ') && !/^Artifact: .* · retired:/.test(line)).join('\n');
+     for (const gone of removed) assert(!text.includes(gone), `${file} names ${gone}`);

@@ -1,0 +1,102 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 9d657fa0..0ba2813d 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -1447,7 +1447,7 @@ Reads: A-069 · packages/nana-pack/lib/config.ts, packages/nana-pack/extensions/
+ | ID | Requirement | Status | Evidence |
+ |---|---|---|---|
+ | R-4260 | WHEN Claude Code sends a Bash deletion with `agent_id`, the rm guard shall deny an outside-cwd target without a temp exemption, tell the agent to leave it and report the path and reason to the seat, and give no decision for the seat or literal relative, dot-relative and absolute targets inside cwd. | implemented | `packages/nana-setup/tests/rm-guard.test.mjs::recorded agent outside deletion denies while seat and inside deletions stay silent` |
+-| R-4261 | WHEN an agent's Bash deletion target cannot be resolved, including variables, unsafe globs or braces, dollar or backtick substitutions in the deletion segment, nested shell deletes and unknown xargs input, the rm guard shall deny it for seat review, reading backslash-LF but not backslash-CRLF as a continuation and allowing rm's final-part globs and slash-free brace groups without parent steps when their literal prefix resolves inside cwd. | implemented | `packages/nana-setup/tests/rm-guard.test.mjs::unresolved deletion targets deny for seat review`; `packages/nana-setup/tests/rm-guard.test.mjs::column-zero LF continuations expose deletion targets but CRLF does not continue`; `packages/nana-setup/tests/rm-guard.test.mjs::backtick substitutions in deletion segments deny for seat review` |
++| R-4261 | WHEN an agent's Bash deletion target cannot be resolved, including variables, unsafe globs or braces, dollar or backtick substitutions in the deletion segment, nested shell deletes and unknown xargs input, the rm guard shall deny it for seat review, reading backslash-LF but not backslash-CRLF as a continuation, treating the escaped CR as a relative filename character on Windows as on POSIX, and allowing rm's final-part globs and slash-free brace groups without parent steps when their literal prefix resolves inside cwd. | implemented | `packages/nana-setup/tests/rm-guard.test.mjs::unresolved deletion targets deny for seat review`; `packages/nana-setup/tests/rm-guard.test.mjs::column-zero LF continuations expose deletion targets but CRLF does not continue`; `packages/nana-setup/tests/rm-guard.test.mjs::backtick substitutions in deletion segments deny for seat review` |
+ | R-4262 | IF the Claude Code rm guard encounters malformed input or an invalid cwd, THEN it shall exit 0 with no decision and one stderr line. | implemented | `packages/nana-setup/tests/rm-guard.test.mjs::recorded agent outside deletion denies while seat and inside deletions stay silent` |
+ | R-4263 | The setup installer shall wire the Bash PreToolUse rm guard in POSIX shell or native Windows exec form and expose its health through doctor and the install check. | untested | Shared hook lists feed doctor; install-check dispatches the installed entry. |
+ | R-035 | WHEN there is no UI, a dangerous or protected hit shall be blocked outright. | implemented | `packages/nana-pack/tests/gate-corpus.test.mjs::built-in BLOCK: ${JSON.stringify(c)}`, `packages/nana-pack/tests/gate-status.test.mjs::e: headless gate still blocks fail-closed`, `packages/nana-pack/tests/gate-status.test.mjs::e: headless gate does not throw without ctx.ui`, `packages/nana-pack/tests/gate-policy-paths.test.mjs::${t} ${p} is gated` |
+diff --git a/packages/nana-pack/lib/gate-shell.ts b/packages/nana-pack/lib/gate-shell.ts
+index 68341102..e11e1767 100644
+--- a/packages/nana-pack/lib/gate-shell.ts
++++ b/packages/nana-pack/lib/gate-shell.ts
+@@ -53,8 +53,8 @@ export function dequote(s: string, escapes = true): string {
+ const NESTING =
+ 	/^(\.|source)\s|(^|[\s;&|(!])(eval|xargs|source|parallel|watch)(\s|$)|(^|[\s;&|(/\\!])(sh|bash|zsh|dash|ksh|fish|su|cmd|pwsh|powershell)(\.exe)?\s(.*\s)?[-/](\w*c|command|encodedcommand|k)(\s|$)/i;
+ 
+-/** Quote-aware split. Never throws. */
+-export function splitCommand(cmd: string): { segments: Segment[]; segmentable: boolean } {
++/** Quote-aware split. Strict Bash callers preserve CR for escape tokenization. Never throws. */
++export function splitCommand(cmd: string, preserveCR = false): { segments: Segment[]; segmentable: boolean } {
+ 	const segments: Segment[] = [];
+ 	let ok = true;
+ 	let cur = "";
+@@ -62,7 +62,10 @@ export function splitCommand(cmd: string): { segments: Segment[]; segmentable: b
+ 	let q: string | null = null;
+ 	const push = (nextPiped: boolean) => {
+ 		if (cur.trim()) {
+-			segments.push({ text: cur.trim(), piped });
++			// Trimming an escaped CR leaves a lone backslash, a drive root on Windows.
++			// Keep CR for the strict tokenizer; pi retains its original trimming.
++			const text = preserveCR ? cur.trimStart().replace(/[^\S\r]+$/, "") : cur.trim();
++			segments.push({ text, piped });
+ 			piped = nextPiped;
+ 		} else piped = piped || nextPiped; // `a |\n sh` is still a pipe into sh
+ 		cur = "";
+diff --git a/packages/nana-setup/claude/hooks/nana-rm-guard.mjs b/packages/nana-setup/claude/hooks/nana-rm-guard.mjs
+index 6722bf96..ad1037b2 100644
+--- a/packages/nana-setup/claude/hooks/nana-rm-guard.mjs
++++ b/packages/nana-setup/claude/hooks/nana-rm-guard.mjs
+@@ -34,7 +34,7 @@ try {
+   ]);
+   if (!isAbsolute(payload.cwd)) throw new Error("invalid cwd");
+   const command = payload.tool_input.command;
+-  const { segments, segmentable } = splitCommand(command);
++  const { segments, segmentable } = splitCommand(command, true);
+   const candidates = segmentable ? segments : [...segments, ...detectionSegments(command)];
+   const hits = rmOutsideTargets(candidates, payload.cwd, "bash", {
+    home: homedir(), tempRoots: [], segmentable, platform: process.platform, env: process.env, strict: true,
+diff --git a/packages/nana-setup/tests/rm-guard.test.mjs b/packages/nana-setup/tests/rm-guard.test.mjs
+index a6549c90..3d74da81 100644
+--- a/packages/nana-setup/tests/rm-guard.test.mjs
++++ b/packages/nana-setup/tests/rm-guard.test.mjs
+@@ -10,7 +10,7 @@ import assert from "node:assert/strict";
+ import { mkdirSync, symlinkSync, writeFileSync } from "node:fs";
+ import { join } from "node:path";
+ import { tmpdir } from "node:os";
+-import { fileURLToPath } from "node:url";
++import { fileURLToPath, pathToFileURL } from "node:url";
+ import { spawnSync } from "node:child_process";
+ import { tmpDir } from "./tmp-dir.mjs";
+ import { test } from "./waking-fixture.mjs";
+@@ -23,7 +23,18 @@ writeFileSync(join(root, "outside"), "pre-existing\n");
+ const payload = command => ({ session_id: "recorded-workflow", transcript_path: join(root, "transcript.jsonl"),
+  cwd, permission_mode: "bypassPermissions", hook_event_name: "PreToolUse", agent_id: "builder-1",
+  tool_name: "Bash", tool_input: { command }, tool_use_id: "toolu_recorded" });
+-const invoke = input => spawnSync(process.execPath, [hook], { cwd, input, encoding: "utf8", timeout: 5000 });
++const forcedWindows = `
++ import path from 'node:path';
++ import { syncBuiltinESMExports } from 'node:module';
++ // Change ESM path bindings, not Node's own CommonJS loader paths.
++ const nativePath = { ...path };
++ Object.assign(path, path.win32);
++ syncBuiltinESMExports();
++ Object.assign(path, nativePath);
++ Object.defineProperty(process, 'platform', { value: 'win32' });
++ await import(${JSON.stringify(pathToFileURL(hook).href)});
++`;
++const invoke = (input, windows = false) => spawnSync(process.execPath, windows ? ["--input-type=module", "-e", forcedWindows] : [hook], { cwd, input, encoding: "utf8", timeout: 5000 });
+ function run(value) {
+  const result = invoke(JSON.stringify(value));
+  assert.equal(result.status, 0, result.stderr);
+@@ -103,7 +114,14 @@ await test("column-zero LF continuations expose deletion targets but CRLF does n
+   for (const ending of ["", "\n", " \n", "\t\n"]) {
+    denied("rm -rf build \\\n" + target + ending);
+   }
+-  assert.equal(run(payload("rm -rf build \\\r\n" + target)), "", target);
++  for (const ending of ["", "\n", " \n", "\t\n"]) {
++   const command = "rm -rf build \\\r\n" + target + ending;
++   assert.equal(run(payload(command)), "", target);
++   const windows = invoke(JSON.stringify({ ...payload(command), cwd: "C:\\lane" }), true);
++   assert.equal(windows.status, 0, windows.stderr);
++   assert.equal(windows.stderr, "");
++   assert.equal(windows.stdout, "", `win32: ${target}`);
++  }
+  }
+  assert.equal(run(payload("rm -rf build \\\nout")), "");
+ });

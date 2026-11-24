@@ -1,0 +1,24 @@
+c1fc1bd6a0c83ea2e47884c580ec6554da8ee7e7
+Fri Oct 16 00:08:54 2026 -0400
+regroup-shares: the lift carries each feature's share line; proof recount/accounting independent of also_applies
+
+Build brief 1 step 3 (CHANGE.md §3): one share reader -- a feature's Also applies line is
+exactly parseLedger's FEAT alsoAppliesLines[0]; every other one (fenced, head/tail, under a
+capability or subgroup, a second line, an unterminated allowed line, a flat ledger's) is refused
+by base-refusal, in every mode. The mapping gains also_applies/shares_added/shares_dropped
+validation: an undeclared drop or add, a drop not carried, an add already carried or of an
+unknown row, a sharing heading named by a capability or the tail, a non-array shares_added, and
+a repeated ID in any of the three lists (seat SHOULD 2) are each refused by name; empty
+shares_added/shares_dropped arrays mean no change (seat SHOULD 1). The writer keeps a feature's
+share line byte-identical, moved to right after Status, when it has exactly one source and
+declares no change; otherwise it regenerates the line from carried-less-dropped-plus-added, or
+drops it. The dry run prints one line per declared added/dropped share before the proof line
+(R-1183). The proof's recount (b) and line accounting (c) read carried/declared state from the
+input and the mapping only, never from also_applies, so a declared partial drop beside a silent
+one is still named (seat revision 2); expectedProseFor no longer treats a share line as
+positional prose (a). Fixes two ambiguous-prefix line lookups in T1 and T4's own fixtures
+(startsWith matched a longer sibling line) found while getting the new tests green.
+
+T1-T9 (packages/nana-pack/tests/requirements-lift.test.mjs, requirements-tree.test.mjs) now
+green; node scripts/test.mjs on both: 152/152 checks pass.
+

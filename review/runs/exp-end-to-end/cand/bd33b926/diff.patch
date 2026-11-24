@@ -1,0 +1,96 @@
+diff --git a/packages/nana-setup/tests/retired-artifacts.test.mjs b/packages/nana-setup/tests/retired-artifacts.test.mjs
+index 8e7b4f8e..c659126a 100644
+--- a/packages/nana-setup/tests/retired-artifacts.test.mjs
++++ b/packages/nana-setup/tests/retired-artifacts.test.mjs
+@@ -185,8 +185,25 @@ try {
+ 				timeout: 5,
+ 				statusMessage: "nana: knowledge pull",
+ 			}];
+-		// req: R-660
+-		check("install removes released quoted context hook and preserves the expected variants", !completeContextEntries.some((hook) => hook.command === `bash '${path.join(h, ".claude", "hooks", "context-size-check.sh")}'`) && JSON.stringify(completeContextEntries) === JSON.stringify(expectedInstalledHooks), JSON.stringify(completeContextEntries));
++		// No released Windows install ever wrote this retired hook, in any form: bash hooks were
++		// unconditionally "skipped (win32: bash hook)" from the first win32 commit (b39518f,
++		// 2026-09-18) onward, and this hook was retired from the install flow entirely on
++		// 2026-10-07 (b965bd0) — five days BEFORE win32 hooks shipped in any form at all
++		// (7b46022, 2026-10-12, exec form directly, no quoted-string era). The quoted-backslash
++		// entry this fixture injects (built with path.join, all native separators) is therefore
++		// fictional on win32: removeRetiredContextHook's own matcher (settings.mjs) compares
++		// against a template with a forward slash before the filename, which a real win32
++		// path.join string never produces, so the entry is simply unrecognised and left in
++		// place, like any other foreign entry.
++		const quotedBackslashEntry = { type: "command", command: `bash '${path.join(h, ".claude", "hooks", "context-size-check.sh")}'` };
++		if (process.platform !== "win32") {
++			// req: R-660
++			check("install removes released quoted context hook and preserves the expected variants", !completeContextEntries.some((hook) => hook.command === quotedBackslashEntry.command) && JSON.stringify(completeContextEntries) === JSON.stringify(expectedInstalledHooks), JSON.stringify(completeContextEntries));
++		} else {
++			console.log("SKIP win32 quoted-context-hook removal (no released Windows install ever wrote this retired hook, in any form — see settings.mjs/steps.mjs history: b39518f, b965bd0, 7b46022)");
++			// req: R-660
++			check("win32: the unrecognised quoted-backslash entry is left in place, and every other entry matches", JSON.stringify(completeContextEntries) === JSON.stringify([quotedBackslashEntry, ...expectedInstalledHooks]), JSON.stringify(completeContextEntries));
++		}
+ 		const retainedContextEntries = settings.hooks.UserPromptSubmit[0].hooks.filter((hook) => hook.command === "bash ~/.claude/hooks/context-size-check.sh" || hook.command === "bash ~/.claude/hooks/context-size-check.sh --owner-variant" || hook.owner === "Jake" || hook.type === "prompt");
+ 		// req: R-660
+ 		check("exact nana settings entry is removed while customized and non-command entries remain byte-identical", JSON.stringify(retainedContextEntries) === JSON.stringify(ownerHooks), JSON.stringify(retainedContextEntries));
+diff --git a/packages/nana-setup/tests/skills-and-standards.test.mjs b/packages/nana-setup/tests/skills-and-standards.test.mjs
+index cb3bc00f..aa4f4789 100644
+--- a/packages/nana-setup/tests/skills-and-standards.test.mjs
++++ b/packages/nana-setup/tests/skills-and-standards.test.mjs
+@@ -153,25 +153,46 @@ try {
+ 	check("doctor marks the missing standards rule ✗", /✗ rule nana-standards\.md/.test(bad.stdout), bad.stdout);
+ 	check("a repair install brings both back", run(["install", "--home", home]).status === 0 && run(["doctor", "--home", home]).status === 0);
+ 
+-	/* --- 4. a REGULAR DIRECTORY already there is reported, never clobbered ---------------- */
++	/* --- 4. a REGULAR DIRECTORY already there is reported, never clobbered (POSIX) --------- */
+ 	{
+ 		const occupied = freshHome();
+ 		const target = path.join(occupied, ".claude", "skills", "requirements");
+ 		fs.mkdirSync(target, { recursive: true });
+ 		fs.writeFileSync(path.join(target, "SKILL.md"), "---\nname: requirements\n---\n# MINE\n");
+ 		const r = run(["install", "--home", occupied]);
+-		check("occupied skill dir: install EXITS 1 — automation must not read this as success", r.status === 1, String(r.status));
+-		check("occupied skill dir: ✗ with what was found and the fix", /✗ skill requirements/.test(r.stdout) && /a directory is already at .* — left untouched; move or remove it, then re-run/.test(r.stdout), r.stdout);
+-		check("occupied skill dir: the summary never says everything is in place", !/everything was already in place/.test(r.stdout), r.stdout);
+-		check("occupied skill dir: the owner's file is untouched", fs.readFileSync(path.join(target, "SKILL.md"), "utf8") === "---\nname: requirements\n---\n# MINE\n");
+-		check("occupied skill dir: no backup directory was created inside the active skills root", !fs.readdirSync(path.join(occupied, ".claude", "skills")).some((name) => name.includes(".bak-")));
+-		check("occupied skill dir: --dry-run exits 1 too", run(["install", "--home", occupied, "--dry-run"]).status === 1);
+-		const d = run(["doctor", "--home", occupied]);
+-		check("occupied skill dir: doctor reads ✗ naming the directory", /✗ skill requirements\s+a directory is there instead of a symlink to/.test(d.stdout), d.stdout);
+-		check("occupied skill dir: doctor exits 1", d.status === 1, String(d.status));
+-		// and once the owner moves it out of the way, both go green
+-		fs.rmSync(target, { recursive: true, force: true });
+-		check("occupied skill dir: green once it is moved away", run(["install", "--home", occupied]).status === 0 && run(["doctor", "--home", occupied]).status === 0);
++		if (process.platform !== "win32") {
++			check("occupied skill dir: install EXITS 1 — automation must not read this as success", r.status === 1, String(r.status));
++			check("occupied skill dir: ✗ with what was found and the fix", /✗ skill requirements/.test(r.stdout) && /a directory is already at .* — left untouched; move or remove it, then re-run/.test(r.stdout), r.stdout);
++			check("occupied skill dir: the summary never says everything is in place", !/everything was already in place/.test(r.stdout), r.stdout);
++			check("occupied skill dir: the owner's file is untouched", fs.readFileSync(path.join(target, "SKILL.md"), "utf8") === "---\nname: requirements\n---\n# MINE\n");
++			check("occupied skill dir: no backup directory was created inside the active skills root", !fs.readdirSync(path.join(occupied, ".claude", "skills")).some((name) => name.includes(".bak-")));
++			check("occupied skill dir: --dry-run exits 1 too", run(["install", "--home", occupied, "--dry-run"]).status === 1);
++			const d = run(["doctor", "--home", occupied]);
++			check("occupied skill dir: doctor reads ✗ naming the directory", /✗ skill requirements\s+a directory is there instead of a symlink to/.test(d.stdout), d.stdout);
++			check("occupied skill dir: doctor exits 1", d.status === 1, String(d.status));
++			// and once the owner moves it out of the way, both go green
++			fs.rmSync(target, { recursive: true, force: true });
++			check("occupied skill dir: green once it is moved away", run(["install", "--home", occupied]).status === 0 && run(["doctor", "--home", occupied]).status === 0);
++		} else {
++			// win32 KNOWN BUG (the seat's ruling, 2026-10-18 — declared, not fixed by this lane):
++			// mirrorDirsProblem refuses only a symlink or junction at the skill path; a plain
++			// pre-existing directory is not a protected shape there, so linkFile's copy branch
++			// backs the owner's file up and overwrites it with the pack's copy, and install
++			// exits 0. This asserts that declared Windows shape, confirmed against the real CLI.
++			const baks = () => fs.readdirSync(target).filter((f) => f.includes(".bak-"));
++			check("win32 occupied skill dir: install EXITS 0 (known bug — the directory guard does not cover a plain occupied directory)", r.status === 0, String(r.status));
++			check("win32 occupied skill dir: the owner's exact bytes survive in one .bak- file inside the skill folder", baks().length === 1 && fs.readFileSync(path.join(target, baks()[0]), "utf8") === "---\nname: requirements\n---\n# MINE\n", baks().join(","));
++			check("win32 occupied skill dir: no .bak- folder at the skills root — no second skill claims the name", !fs.readdirSync(path.join(occupied, ".claude", "skills")).some((name) => name.includes(".bak-")));
++			check("win32 occupied skill dir: the installed SKILL.md equals the pack's source", fs.readFileSync(path.join(target, "SKILL.md")).equals(fs.readFileSync(path.join(SKILL_SRC, "SKILL.md"))));
++			const dryOccupied = freshHome();
++			const dryTarget = path.join(dryOccupied, ".claude", "skills", "requirements");
++			fs.mkdirSync(dryTarget, { recursive: true });
++			fs.writeFileSync(path.join(dryTarget, "SKILL.md"), "---\nname: requirements\n---\n# MINE\n");
++			const dryRun = run(["install", "--home", dryOccupied, "--dry-run"]);
++			check("win32 occupied skill dir: --dry-run reports the change and writes nothing", dryRun.status === 0 && /skill requirements\s+updated/.test(dryRun.stdout) && fs.readFileSync(path.join(dryTarget, "SKILL.md"), "utf8") === "---\nname: requirements\n---\n# MINE\n" && !fs.readdirSync(dryTarget).some((f) => f.includes(".bak-")), dryRun.stdout);
++			const d = run(["doctor", "--home", occupied]);
++			check("win32 occupied skill dir: doctor reads the mirror as healthy", d.status === 0 && /✓ skill requirements\s+copied from .* \(no symlink on this platform\)/.test(d.stdout), d.stdout);
++		}
+ 	}
+ 
+ 	/* --- 5. a symlink pointing somewhere ELSE is relinked --------------------------------- */

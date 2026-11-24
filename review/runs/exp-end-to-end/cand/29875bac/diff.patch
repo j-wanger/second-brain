@@ -1,0 +1,149 @@
+diff --cc HANDOFF.md
+index b18c7968,278b730f..19a8ee22
+--- a/HANDOFF.md
++++ b/HANDOFF.md
+@@@ -12,7 -12,7 +12,7 @@@
+  
+  1. **Current priority: the artifact work (the owner, 2026-10-23).** Each artifact comes from an existing run, is read by code, and shows its age. The owner's Windows run and checklist passed that day.
+  2. **2026-10-23 readings:** the 6.6 compaction replay and the seat's knowledge pull; the store stays frozen until then. The pull reading drops sessions named for pi-worker or pi-review; the owner then rules. If it stops, `nana-knowledge query` needs its own index refresh.
+- 3. **Lanes in flight (power mode continues; the owner, 2026-10-23).** The land keeping CI timings and the project check line are building.
+ -3. **Lanes in flight (power mode continues; the owner, 2026-10-23).** The hard-kill cleanup watcher and the land keeping CI timings are building.
+++3. **Lanes in flight (power mode continues; the owner, 2026-10-23).** The land keeping CI timings is building.
+  4. **Queue after that.** The artifact lanes come first, including nana-land printing and keeping the CI timing records (the owner, 2026-10-23). Then a settings file with a byte-order mark, the audit's seat calls and the review-timeline diagram. Seat work: after each land, check the land-written report's commit against main, then publish it to the owner's copy.
+  5. **Windows first-try failures.** On 2026-10-22, 15 CI failures hit tests no lane touched, and every re-run passed. The flaky-test lane hardened five causes on 2026-10-23. Nobody knows yet whether the install relay's new kill ends its Windows failures.
+  6. **Capability kinds (the owner, 2026-10-21).** Other projects gain the capability lines in place, each in its own session.
+diff --cc docs/code-map.md
+index 4efb0ae1,e54e1083..971d141d
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@@ -5,7 -5,7 +5,7 @@@ contract header at the top of each modu
+  and the code disagree (G-009, G-010). `npm run map:impact <file...>` prints a
+  change's transitive callers and callees (G-011).
+  
+- Covers `scripts`, `apps/desk`, `apps/bench`, `packages/nana-pack/lib`, `packages/nana-pack/bin`, `packages/nana-pack/extensions`, `packages/nana-knowledge/lib`, `packages/nana-knowledge/bin`, `packages/nana-knowledge/extensions`, `packages/nana-stage/lib`, `packages/nana-stage/extensions`, `packages/nana-setup/lib`, `packages/nana-setup/bin`, `packages/nana-setup/claude/hooks`, `packages/nana-pack/tests`, `packages/nana-knowledge/tests`, `packages/nana-stage/tests`, `packages/nana-setup/tests`, `apps/desk/test`, `apps/bench/test` — 427 modules, as declared in
+ -Covers `scripts`, `apps/desk`, `apps/bench`, `packages/nana-pack/lib`, `packages/nana-pack/bin`, `packages/nana-pack/extensions`, `packages/nana-knowledge/lib`, `packages/nana-knowledge/bin`, `packages/nana-knowledge/extensions`, `packages/nana-stage/lib`, `packages/nana-stage/extensions`, `packages/nana-setup/lib`, `packages/nana-setup/bin`, `packages/nana-setup/claude/hooks`, `packages/nana-pack/tests`, `packages/nana-knowledge/tests`, `packages/nana-stage/tests`, `packages/nana-setup/tests`, `apps/desk/test`, `apps/bench/test` — 423 modules, as declared in
+++Covers `scripts`, `apps/desk`, `apps/bench`, `packages/nana-pack/lib`, `packages/nana-pack/bin`, `packages/nana-pack/extensions`, `packages/nana-knowledge/lib`, `packages/nana-knowledge/bin`, `packages/nana-knowledge/extensions`, `packages/nana-stage/lib`, `packages/nana-stage/extensions`, `packages/nana-setup/lib`, `packages/nana-setup/bin`, `packages/nana-setup/claude/hooks`, `packages/nana-pack/tests`, `packages/nana-knowledge/tests`, `packages/nana-stage/tests`, `packages/nana-setup/tests`, `apps/desk/test`, `apps/bench/test` — 428 modules, as declared in
+  `code-map.config.json`.
+  
+  **Layer direction** (G-007): a module may import from its own layer or the one
+diff --cc docs/known-bugs/FEAT-006.md
+index be130003,c2218bd5..ce89afc6
+--- a/docs/known-bugs/FEAT-006.md
++++ b/docs/known-bugs/FEAT-006.md
+@@@ -94,23 -95,3 +94,23 @@@
+  - Lane temp files (lane-temp-cleanup, attack): a Windows console close ends pi-worker about 10 s later, and the CPU sampler can hold a signal longer, so cleanup may not run. SIGQUIT and SIGBREAK have no listener and leave the folder.
+  - Lane temp files (lane-temp-cleanup, attack): a signal queued in the start-up window is never dispatched when the builder launch is refused; pi-worker then exits 1 as a failed attempt, and cleanup still runs.
+  - Lane temp files (lane-temp-cleanup): build-records' test clears `CLAUDE_CONFIG_DIR`, but nothing pins it.
+- Hard-kill watcher (hard-kill-watcher, plan): on Windows the watcher ends no builder. A forced kill of pi-worker alone, without `/T`, leaves the builder running and may release the lock while it runs.
+- Hard-kill watcher (hard-kill-watcher, plan): on Windows a builder behind `cmd.exe`, or any builder after a kill without `/T`, keeps the lock until someone removes it by hand, as on main.
+- Hard-kill watcher (hard-kill-watcher, plan): `taskkill /T` can follow a dead parent's reused pid to the watcher, and a job that forbids breakaway takes the watcher with it.
+- Hard-kill watcher (hard-kill-watcher, plan): a kill while the one-shot hop lives leaves the key file, the folder and the lock. The window is tens of milliseconds on macOS and longer on Windows (inferred).
+- Hard-kill watcher (hard-kill-watcher, plan): a kill between the temp folder's creation and the hop's start leaves one empty folder, with no key file and no lock.
+- Hard-kill watcher (hard-kill-watcher, plan): a kill between the builder's spawn and its pid record means the watcher releases the lock without a builder check.
+- Hard-kill watcher (hard-kill-watcher, plan): the watcher refuses to signal a leader that started after the record. A reused pid whose start time it reads as not later, within one second, can still be signalled.
+- Hard-kill watcher (hard-kill-watcher, plan): a reused pi-worker pid delays cleanup until that process ends. Windows reuses pids sooner than macOS (inferred).
+- Hard-kill watcher (hard-kill-watcher, plan): where nothing reaps a zombie pi-worker, the watcher reads it as alive and waits. A container whose first process has no init may never reap it (inferred).
+- Hard-kill watcher (hard-kill-watcher, plan): the watcher's end record says `stopped` even when the builder had finished and pi-worker died writing its own end (inferred from code).
+- Hard-kill watcher (hard-kill-watcher, plan): a command the builder's tools run in its own process group survives the watcher, as it survives every stop on main.
+- Hard-kill watcher (hard-kill-watcher, plan): each running build carries one more node process, about 40 MB resident on macOS.
+- Hard-kill watcher (hard-kill-watcher, plan): if the watcher itself is killed, main's leftovers return. The watcher writes no diagnostics, so a failed removal leaves only the files.
+- Hard-kill watcher (hard-kill-watcher, plan): only macOS ran the probes. CI's Windows leg is the only check of the Windows paths, and no real pi or Claude builder ran under a hard kill.
+- Hard-kill watcher (hard-kill-watcher, independent check): if the builder's pid record cannot be read, because someone deleted the lane folder or the file, the watcher releases the lock without a builder check. A relaunch can then run a second builder in one worktree.
+- Hard-kill watcher (hard-kill-watcher, independent check): when the recorded builder is dead, the watcher still ends its process group. A stranger leading a group under the freed pid could lose a member; the kernel does not reuse a pid while its group exists.
+- Hard-kill watcher (hard-kill-watcher, independent check): the one-second start-time tolerance never helps a real builder on macOS, because the start time rounds down. It only widens the reuse window toward two seconds, so its stated reason is wrong.
+- Hard-kill watcher (hard-kill-watcher, independent check): a `stopped` end record can name a builder that still runs: when the lock stays because a builder may run, and when the pid record is missing. The pack README does not say so.
+- Hard-kill watcher (hard-kill-watcher, independent check): the start-time read reuses the watcher's git timeout, so retuning one retunes the other.
+- Hard-kill watcher (hard-kill-watcher, independent check): the builder's captured output now sits inside the lane folder, so deleting only that folder loses it (inferred).
+++- Hard-kill watcher (hard-kill-watcher, plan): on Windows the watcher ends no builder. A forced kill of pi-worker alone, without `/T`, leaves the builder running and may release the lock while it runs.
+++- Hard-kill watcher (hard-kill-watcher, plan): on Windows a builder behind `cmd.exe`, or any builder after a kill without `/T`, keeps the lock until someone removes it by hand, as on main.
+++- Hard-kill watcher (hard-kill-watcher, plan): `taskkill /T` can follow a dead parent's reused pid to the watcher, and a job that forbids breakaway takes the watcher with it.
+++- Hard-kill watcher (hard-kill-watcher, plan): a kill while the one-shot hop lives leaves the key file, the folder and the lock. The window is tens of milliseconds on macOS and longer on Windows (inferred).
+++- Hard-kill watcher (hard-kill-watcher, plan; land review): pi-worker takes the lane lock before it makes the temp folder and starts the watcher. A kill in that window leaves a stale lock, and perhaps an empty folder, to remove by hand.
+++- Hard-kill watcher (hard-kill-watcher, plan): a kill between the builder's spawn and its pid record means the watcher releases the lock without a builder check.
+++- Hard-kill watcher (hard-kill-watcher, plan): the watcher refuses to signal a leader that started after the record. A reused pid whose start time it reads as not later, within one second, can still be signalled.
+++- Hard-kill watcher (hard-kill-watcher, plan): a reused pi-worker pid delays cleanup until that process ends. Windows reuses pids sooner than macOS (inferred).
+++- Hard-kill watcher (hard-kill-watcher, plan): where nothing reaps a zombie pi-worker, the watcher reads it as alive and waits. A container whose first process has no init may never reap it (inferred).
+++- Hard-kill watcher (hard-kill-watcher, plan): the watcher's end record says `stopped` even when the builder had finished and pi-worker died writing its own end (inferred from code).
+++- Hard-kill watcher (hard-kill-watcher, plan): a command the builder's tools run in its own process group survives the watcher, as it survives every stop on main.
+++- Hard-kill watcher (hard-kill-watcher, plan): each running build carries one more node process, about 40 MB resident on macOS.
+++- Hard-kill watcher (hard-kill-watcher, plan): if the watcher itself is killed, main's leftovers return. The watcher writes no diagnostics, so a failed removal leaves only the files.
+++- Hard-kill watcher (hard-kill-watcher, plan): only macOS ran the probes. CI's Windows leg is the only check of the Windows paths, and no real pi or Claude builder ran under a hard kill.
+++- Hard-kill watcher (hard-kill-watcher, independent check): if the builder's pid record cannot be read, because someone deleted the lane folder or the file, the watcher releases the lock without a builder check. A relaunch can then run a second builder in one worktree.
+++- Hard-kill watcher (hard-kill-watcher, independent check): when the recorded builder is dead, the watcher still ends its process group. A stranger leading a group under the freed pid could lose a member; the kernel does not reuse a pid while its group exists.
+++- Hard-kill watcher (hard-kill-watcher, independent check): the one-second start-time tolerance never helps a real builder on macOS, because the start time rounds down. It only widens the reuse window toward two seconds, so its stated reason is wrong.
+++- Hard-kill watcher (hard-kill-watcher, independent check): a `stopped` end record can name a builder that still runs: when the lock stays because a builder may run, and when the pid record is missing. The pack README does not say so.
+++- Hard-kill watcher (hard-kill-watcher, independent check): the start-time read reuses the watcher's git timeout, so retuning one retunes the other.
+++- Hard-kill watcher (hard-kill-watcher, independent check): the builder's captured output now sits inside the lane folder, so deleting only that folder loses it (inferred).
+diff --cc docs/known-bugs/FEAT-014.md
+index 1d2456c5,7b609d9e..1b54fd10
+--- a/docs/known-bugs/FEAT-014.md
++++ b/docs/known-bugs/FEAT-014.md
+@@@ -60,5 -59,20 +59,22 @@@
+  - Project drift line (project-drift-notice, independent check): the role guard is an exact, case-sensitive match, so `Worker`, `REVIEWER` and ` worker` get the line, as the knowledge hook's compare does. Every launcher sets lowercase values.
+  - Project drift line (project-drift-notice, final review): the Claude producer writes the project line before its installed-copy check; if that later check throws, the hook launcher drops the producer's stdout for the unavailable marker, so that session loses the project line.
+  - Project drift line (project-drift-notice, land review): the no-path guard checks the project root but not this checkout's own path, so a toolkit checkout whose path holds `$` gives a command whose executable path expands in POSIX shells and PowerShell.
+- - Project drift check (win-flake-hardening, plan): R-2628's check failed once on a Windows pull-request leg on 2026-10-23 (run 39904357481) and passed on re-run; not yet diagnosed.
++ - Project drift check (win-flake-hardening, plan): R-2628's check failed once on a Windows pull-request leg on 2026-10-23 (run 39904357481) and passed on re-run; not yet diagnosed. R-2628 is retired, and R-2762 now runs its fixtures.
+  - Deliverable lines (park-honestly, final review): R-1150's CI maker, the release job, runs only on a push to main, never on a pull request run. Pull requests still run the render test in the suite; R-596 has the same gap.
++ - Project check line (project-check-line, plan): the line leaves out rows that need user config, git or TypeScript. They are the pack config, post-edit commands, project trust and the git row, which `project --check` still reports.
++ - Project check line (project-check-line, plan): the unmarked or malformed region warning is not named. Five adopted projects here read `!` and still get no working-section updates.
++ - Project check line (project-check-line, plan): the gate ignores a user-scope rename of the objective file. A renamed objective file with no markers gives no line.
++ - Project check line (project-check-line, plan): a repository that ships its own OBJECTIVE.md or a nana marker line is treated as adopted.
++ - Project check line (project-check-line, plan): the line names rows, not their details. The check gives each by-hand step.
++ - Project check line (project-check-line, plan): `project --check` prints a symlink target raw, so a target holding a newline breaks its one-row-per-line shape (measured).
++ - Project check line (project-check-line, plan): two names remain for one thing: the check's working region and the line's working section.
++ - Project check line (project-check-line, plan): a fresh scaffold or adoption gets a line naming the month log at its first session. It clears once `nana-setup project` runs.
++ - Project check line (project-check-line, plan): invalid UTF-8 inside the working region makes the check mark it ✗ by hand, while the line stays silent.
++ - Project check line (project-check-line, plan): a read-only AGENTS.md with a drifted region is named as a `project` fix that `project` then skips.
++ - Project check line (project-check-line, plan): a project that omits a seed on purpose gets the line at every session. Only the dismissal marker silences it, and that also drops adoption.
++ - Project check line (project-check-line, independent check): the rows now follow links on the producer path. A link into a hung mount can stall the Claude seat to its 2,500 ms limit, and pi's session start has no limit (inferred).
++ - Project check line (project-check-line, independent check): a root with an OBJECTIVE.md folder and a mode-000 AGENTS.md is sent to the check. That check crashes on the unreadable file before printing any row.
++ - Project check line (project-check-line, independent check): the nana-setup README's session-start paragraph no longer names the working-section line, which still prints.
++ - Project check line (project-check-line, seat pairs): no project test pins the check's row order; only the line's test catches a reorder. Only R-2762's mode-000 case pins the check's AGENTS.md read error.
+++- Project check line (project-check-line, final review): the line's by-hand split is a fixed rule, but the check's comes from a setup dry run. If setup learns or drops a row fix, the two drift, and only the by-hand fixtures link them.
+++- Project check line (project-check-line, final review): the line names the resolved real root, while the check names the path as given. On macOS the two differ for temp folders; this is harmless.
+diff --cc docs/sessions/2026-10.md
+index ac2fa8b0,46ff498d..14d61164
+--- a/docs/sessions/2026-10.md
++++ b/docs/sessions/2026-10.md
+@@@ -2,22 -2,22 +2,40 @@@
+  
+  *Newest first. Frontier in `HANDOFF.md`.*
+  
+ +## 2026-10-23 — hard-killed lane builds clean up after themselves
+ +
+ +Spend served the owner's 2026-10-23 pick "Hard-kill watcher (Recommended)", under the priority of the day (nana working the same for both seats in terminal mode); it carried into the artifact priority as authorized work. A hard kill of pi-worker (a pi seat's Esc, a closed terminal, a desk stop, a bash timeout) left the temp folder with the carried Claude settings, the capture folder, the lane lock and a running builder, and the build ledger had no end record.
+ +
+ +**The change.** Right after pi-worker makes its lane temp folder it starts a detached watcher through a one-shot hop (`packages/nana-pack/lib/lane-watcher.mjs`, `lane-watcher-child.mjs`). When pi-worker dies hard, the watcher ends the recorded builder's process group off Windows, only if that pid still belongs to a process started no later than the record (R-2726); removes the lane's temp files; writes the missing `stopped` end record (R-2725); and releases the lane lock only when it still names pi-worker and no recorded builder may still run (R-2722, R-2727). A second lane in the same temp folder is untouched (R-2728). `pidAlive` moved to process-tree.mjs, the lock release to `lib/lane-lock.mjs`, the end-record assembly to build-records.mjs, and the tests' `killWorkerTree` to a shared test module. Rows R-2720 to R-2728.
+ +
+ +**Seat decisions.** In `docs/reviews/hard-kill-watcher-2026-10-23/must-meet.md`: a gate lane (pi-watchdog runs inside every pi-review); the three-lens attack adopted (the start-time check, the lock rule, two lanes, the leader shape, deterministic waits, the watcher's cwd, the helper moves).
+ +
+ +**Builds.** Two. Build 1, 0233a934 (larger), built the lane; its locked full suite: 218 PASS, 0 FAIL, 2 SKIP. The seat found the builder's own mutation table committed under the package's tests folder, and R-2727's cmd.exe half unpinned (removing it kept the check green); build 2, 65b43672 (small), removed both stray files and widened R-2727's check.
+ +
+ +**Evidence.** 22 of 22 wrong-code pairs red at 0233a934 and 23 of 23 at 65b43672, pair 23 pinning the cmd.exe half (`seat-mutate-output-65b43672.txt`). The seat's probes on macOS: a SIGKILL of pi-worker alone, of a wrapper's parent-pid tree, a finished build and two lanes in one temp folder all ended clean, with no watcher left. The independent check at 65b43672 (`independent-check-65b43672.md`) ran 51 early kills, 14 tree kills during startup, 20 SIGTERM-then-SIGKILL runs and pid-reuse decoys: no MUST; its two SHOULDs are known limits.
+ +
+ +**Notes folded in.** The plan's and the independent check's limits are FEAT-006 lines; FEAT-006's lane-temp leftover line and FEAT-031's build-report leftover line close, and the build-records `no end` line narrows. review-round's private pid-liveness copy is a FEAT-007 line. report-at-land's final-review notes are FEAT-039 and FEAT-031 lines.
+ +
+ +**Landed lines moved here verbatim on 2026-10-23:**
+ +
+++- 2026-10-23: session start now names every failing file row of an adopted project, with its fix. Five projects here get the line once, and a fresh scaffold gets it until its project setup runs.
+++
++ ## 2026-10-23 — session start names every failing file row of an adopted project
++ 
++ Spend served the current priority (since 2026-10-23), appetite clause 3: other projects' checks reported. The owner picked "Project check line (Recommended)" from the seat's artifact slate. Before this lane the session line named only a differing working section; five of the ten adopted projects here failed a seed row and got no line.
++ 
++ **The change.** checkProject's file rows moved into `packages/nana-setup/lib/project-rows.mjs` as `projectFileRows`, with `seedEntry`, `lstat`, `today`, `CLAUDE_IMPORT` and `PLACEHOLDER_RE`; `project --check` calls it back and prints byte for byte as before. `projectStaleLine` now gates on an adopted project (an OBJECTIVE.md entry, or an AGENTS.md marker line outside code fences, R-2760) and names every row the check marks ✗ among the seven file rows, in the check's order (R-2761, R-2762), with by-hand rows sent to the check command and nothing read from an entry (R-2763). The skips hold (R-2764), and an unreadable AGENTS.md drops only the working section (R-2765). R-2624 and R-2628 retire; R-327 gains two prompt reader lines.
++ 
++ **Seat decisions.** In `docs/reviews/project-check-line-2026-10-23/must-meet.md`: a hook lane; the attack's S1 to S7 adopted as fixtures (R-2623's last line, AGENTS.md absent with CLAUDE.md odd, the BOM-kept decode, the lstat objective arm, both spans' no-path fallback, an invalid UTF-8 marked file, the check's AGENTS.md read error), and N6, N8, N9 and N12.
++ 
++ **Builds.** One. Build 1, 91ea70fe (larger), built the lane; its locked full suite: 217 PASS, 0 FAIL, 2 SKIP.
++ 
++ **Evidence.** 34 of 34 wrong-code pairs red at 91ea70fe (`seat-mutate-output-91ea70fe.txt`). The independent check at 91ea70fe (`independent-check-91ea70fe.md`): `project --check` byte-identical between main and the lane on all 19 home repositories and 17 of 18 odd-entry fixtures (the mode-000 case rejects the same way, with two stack frames different); P1 to P5 keep their exact lines, P6 to P10 each gain one line naming the sessions README, and every other repository stays silent; the line's own fix on a copy of P6 created exactly that file and cleared the line. No MUST, no SHOULD.
++ 
++ **Notes folded in.** The plan's, the attack's and the independent check's limits are FEAT-014 lines; FEAT-014's seeds-not-compared line closes, and its no-refresh line narrows to the working section.
++ 
++ **Landed lines moved here verbatim on 2026-10-23:**
++ 
+  - 2026-10-23: each land now writes the product report into the clone's shared git folder. The report shows the age of the suite and build records, so 9 of 41 deliverables show an age.
+  
+  ## 2026-10-23 — each land writes the product report; suite and build store ages

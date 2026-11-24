@@ -1,0 +1,150 @@
+diff --git a/docs/reviews/windows-ci-2026-10-11/CHANGE.md b/docs/reviews/windows-ci-2026-10-11/CHANGE.md
+index 253f4ece..f52fc8c3 100644
+--- a/docs/reviews/windows-ci-2026-10-11/CHANGE.md
++++ b/docs/reviews/windows-ci-2026-10-11/CHANGE.md
+@@ -3,7 +3,8 @@
+ *Lane `windows-ci` · branch `feat/windows-ci` · worktree `~/nana-pi-wt/windows-ci`, based on `main` at
+ `0818b72` · 2026-10-11. Feature: **FEAT-019 · Release usable templates and report support** (home of
+ the CI rows R-597, R-686, R-996 and the support line R-684). Order: why → plan → sol plan review (item
+-`windows-ci-plan`) → build → a CI run on a draft pull request → seat verification → sol build review →
++`windows-ci-plan`; r1 LAND-WITH-FIXES 6.5/10, its four MUSTs and two SHOULDs taken below) → build → a
++CI run on a draft pull request → seat verification → sol build review →
+ astra land review → Jake accepts. Runs in parallel with the product-report lane (Jake, 2026-10-11:
+ "Yes start windows ci in parallel").*
+ 
+@@ -19,29 +20,39 @@ three front doors (R-684), says "the pack runs on native Windows but is untested
+ **Observable outcome.**
+ 1. Every push to main and every pull request runs the full suite on `windows-latest` too, as a leg
+    whose failure does not block the release (like Linux today); macOS stays the blocking leg.
+-2. The first Windows run's failures are recorded, one line each, as the work list for the fix lanes
+-   that follow — this lane does not fix them.
++2. The Windows leg reaches `npm test` and prints the runner's totals: any bootstrap, shell, PATH or
++   tool-install failure is fixed IN this lane. Only failures produced by the running suite are
++   deferred — recorded one line each, with the commit and the Actions run link, as the work list for
++   the fix lanes that follow.
+ 3. The support line says what is true: Windows runs in hosted CI with a non-blocking suite leg.
+ 
+ ## 2. Requirement delta (FEAT-019)
+ 
+ | ID | Change | Text (draft) |
+ |---|---|---|
+-| R-1032 | added | The root CI suite job shall run on `windows-latest` as a leg whose failure does not block the release job. |
++| R-1031 | added | The root CI suite job shall run the suite on `windows-latest` in bash, reaching `npm test` after the same toolchain setup as the other legs. |
++| R-1032 | added | The root CI release job shall not depend on the Windows suite leg's success. |
+ | R-684 | reworded ("the native Windows pack untested" → Windows in hosted CI with a non-blocking suite leg) | The root README, root AGENTS.md and nana-setup README shall each carry exactly one `Support:` line, identical across the three, stating: macOS tested; Linux and Windows in hosted CI with non-blocking suite legs, and no recorded machine install on Linux; on Windows no Claude Code hook except the knowledge pull, no PATH command, and the review and builder launchers unavailable; launchd macOS-only — and no competing broad Windows parity language. |
+ 
+-(The rows' numbers follow the product-report lane's R-1012–R-1031; whichever lane lands second
+-renumbers if needed.)
++(The rows' numbers follow the product-report lane's R-1012–R-1030; whichever lane lands second
++renumbers if needed. R-684's support line becomes ONE exact canonical string, compared verbatim in all
++three front doors.)
+ 
+ ## 3. Scope
+ 
+ **In.** `.github/workflows/ci.yml`: `os: [macos-latest, ubuntu-latest, windows-latest]`;
+ `continue-on-error: ${{ matrix.os != 'macos-latest' }}`; bash as the default shell for the suite job
+ (`defaults: run: shell: bash`, so the pinned `test "$(pi --version)" = ...` step runs on Windows);
+-nothing else in the workflow. `packages/nana-pack/tests/ci-workflow.test.mjs` (R-597's pinned matrix
+-and continue-on-error lines; R-1032's test). The support line in `README.md`, `AGENTS.md` (outside the
++nothing else in the workflow. `packages/nana-pack/tests/ci-workflow.test.mjs`: R-597's pinned matrix
++and continue-on-error lines updated; R-1031's test asserts the suite-scoped bash default, the Windows
++matrix entry, required copier mode, the ordered toolchain setup, the global pi install, the version
++check and `npm test`; R-1032's test asserts the non-blocking expression for Windows and that the
++release still needs the suite. `README.md`'s three release descriptions (they say release follows "a
++green suite") say instead that release needs the blocking macOS leg, with Linux and Windows
++non-blocking. The support line in `README.md`, `AGENTS.md` (outside the
+ shared marker region) and `packages/nana-setup/README.md`, identical, and R-684's pinning test
+-(`templates-render.test.mjs`). `REQUIREMENTS.md` (the two rows), regenerated outline. `HANDOFF.md` and
++(`templates-render.test.mjs`) compares all three to ONE exact canonical line and keeps the separate
++broad-parity negative fixture. `REQUIREMENTS.md` (the two rows), regenerated outline. `HANDOFF.md` and
+ the session entry (seat, before the final review): the Windows failure list.
+ 
+ **NOT.** Fixing any Windows failure; the tree checker's CRLF gap; the install-and-hooks check; a
+@@ -53,7 +64,10 @@ Windows virtual machine; making Windows or Linux blocking.
+   and on pull requests). The lane branch is pushed and a DRAFT pull request opened once the build
+   passes locally — with Jake's approval, since both are outward-facing. The run's result becomes
+   evidence in the lane.
+-- The failure list names each failing test file and check with the first error line; where the cause
++- If the first run fails before `npm test` (setup, shell, PATH, a tool install), the lane fixes it and
++  pushes again until the leg reaches the suite and prints its totals.
++- The failure list carries the commit SHA and the Actions run URL, and names each failing test file
++  and check with the first error line; where the cause
+   is evident (path separators, CRLF, symlinks, a POSIX-only command), say so, else "cause not yet
+   known".
+ 
+@@ -61,5 +75,7 @@ Windows virtual machine; making Windows or Linux blocking.
+ 
+ `npm run test:locked` (macOS, local); the CI workflow test pins the new matrix and non-blocking
+ expression (mutation: drop `windows-latest` → red; make it blocking → red); the support-line test
+-pins the reworded line in all three files; the draft pull request's CI run shows the macOS leg green
+-and a completed Windows leg (pass or fail), and its failures land in the lane's records.
++compares all three files to the one exact line; the draft pull request's CI run shows the macOS leg
++green and a Windows leg that reached `npm test` and printed its totals (mutations: drop the bash
++default → R-1031's test red; drop `windows-latest` → red; make Windows blocking → R-1032's test red);
++its failures, with the commit and run link, land in the lane's records.
+diff --git a/docs/reviews/windows-ci-2026-10-11/sol-plan-r1.log b/docs/reviews/windows-ci-2026-10-11/sol-plan-r1.log
+new file mode 100644
+index 00000000..1cd31fc4
+--- /dev/null
++++ b/docs/reviews/windows-ci-2026-10-11/sol-plan-r1.log
+@@ -0,0 +1,13 @@
++pi-review: item "windows-ci-plan" (git:/Users/jwang/nana-pi/.git): 0 round(s) used (0 completed, 0 review(s) in flight); admitted as round 1/3 (sol @ 1b9e0fa46c71)
++[pi-review] attempt 1/3
++  [pi-review a1] cpu=0.84s flat=0/40
++  [pi-review a1] cpu=0.89s flat=0/40
++  [pi-review a1] cpu=0.95s flat=0/40
++  [pi-review a1] cpu=0.99s flat=0/40
++  [pi-review a1] cpu=1.04s flat=0/40
++  [pi-review a1] cpu=1.04s flat=1/40
++  [pi-review a1] cpu=1.04s flat=2/40
++  [pi-review a1] cpu=1.05s flat=0/40
++  [pi-review a1] cpu=1.05s flat=1/40
++  [pi-review a1] cpu=1.2s flat=0/40
++[pi-review] SUCCESS on attempt 1 (3895 chars → /private/tmp/claude-501/-Users-jwang-nana-pi/dea1c010-278e-4392-a90f-df947a3a8b71/scratchpad/wci-sol-plan-r1.md; round 1)
+diff --git a/docs/reviews/windows-ci-2026-10-11/sol-plan-r1.md b/docs/reviews/windows-ci-2026-10-11/sol-plan-r1.md
+new file mode 100644
+index 00000000..29a1d36f
+--- /dev/null
++++ b/docs/reviews/windows-ci-2026-10-11/sol-plan-r1.md
+@@ -0,0 +1,41 @@
++## MUST
++
++1. **`docs/reviews/windows-ci-2026-10-11/CHANGE.md:64-65` — completion does not prove the suite ran.**  
++   Evidence: setup failures skip `.github/workflows/ci.yml:31-35`, including `npm test`. The plan would still accept a “completed” failed leg and publish the Windows CI claim.  
++   Smallest fix: require the draft run to reach `npm test` and print the runner totals. Fix bootstrap, shell, PATH, or tool-install failures in this lane. Defer only failures produced by the running suite.
++
++2. **`docs/reviews/windows-ci-2026-10-11/CHANGE.md:62-63` — the proposed regression test does not pin the Windows execution path.**  
++   Evidence: it promises mutations for the matrix and non-blocking expression only. Removing the Bash default would leave those checks green while `test "$(pi --version)"` fails under PowerShell.  
++   Smallest fix: make the new test assert suite-scoped Bash, the Windows matrix entry, the non-blocking expression, required copier mode, ordered tool setup, global pi install, version verification, and `npm test`.
++
++3. **`docs/reviews/windows-ci-2026-10-11/CHANGE.md:30` — the new row joins two independently breakable promises.**  
++   Evidence: Windows can remain in the matrix while becoming blocking, or remain non-blocking while disappearing from the matrix. One test citation could then overclaim the combined row.  
++   Smallest fix: split this into one row requiring the Windows suite leg and another requiring that its failure not block release.
++
++4. **`packages/nana-pack/tests/templates-render.test.mjs:315-317` — positive phrase checks can preserve the obsolete Windows wording.**  
++   Evidence: the current test permits extra text in the single support line. Merely adding “Windows in hosted CI” would not necessarily reject “native Windows pack untested.”  
++   Smallest fix: define one exact canonical support line, compare all three front doors to it, and retain the separate broad-parity negative fixture.
++
++## SHOULD
++
++1. **`README.md:25`, `README.md:177`, `README.md:210` — three release descriptions remain ambiguous after this change.**  
++   Evidence: they say release follows a “green suite,” although Linux already fails without blocking and Windows will behave likewise.  
++   Smallest fix: state that release requires the blocking macOS leg, while Linux and Windows are non-blocking.
++
++2. **`docs/reviews/windows-ci-2026-10-11/CHANGE.md:44-45` — the failure record lacks a durable CI-run reference.**  
++   Evidence: test names and first errors cannot establish which revision or hosted run produced them.  
++   Smallest fix: record the commit SHA and Actions run URL beside the failure list.
++
++## NOTE
++
++- `.github/workflows/ci.yml:16-35` has the required setup order. GitHub-hosted Windows includes Git Bash, while setup-node, setup-uv, and pnpm setup amend PATH for later steps.
++- `.github/workflows/ci.yml:41-60` uses a fresh checkout and consumes no suite outputs. A tolerated Windows failure cannot change release contents.
++- `fail-fast: false` ensures a Windows test failure does not cancel macOS.
++- The release waits for every matrix leg. Windows can delay release even though an ordinary failure cannot veto it.
++- Cancellation, runner loss, registry outages, and GitHub service faults may still prevent the dependency from resolving successfully. Treat these as residual infrastructure cases.
++- A draft pull request is a sound pre-merge probe. The pull-request trigger runs draft PRs, while the release condition excludes every PR event.
++- The generated template workflows are unrelated. They describe consumer-project CI and do not pin the root matrix.
++- `packages/nana-pack/tests/ci-workflow.test.mjs:17-48` is the only test currently pinning the root matrix and release dependency.
++- Score: **6.5/10**. The release topology is sound, but the plan can currently claim Windows execution without reaching the suite.
++
++VERDICT: LAND-WITH-FIXES

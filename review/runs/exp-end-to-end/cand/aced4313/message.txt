@@ -1,0 +1,12 @@
+aced4313e9b34a9f8881c22da0186b1a51b45a78
+Sun Nov 8 17:06:57 2026 -0500
+fix: wait for Windows review ledger lock contention
+
+Reuse RENAME_RETRY_CODES and preserve LOCK_WAIT_MS; inject open/time/sleep into the existing lock for deterministic M1-M3 proofs (R-3925-R-3927).
+
+Amend R-1842 and its existing unwritable-folder test for the required wait; preserve its writable-directory diagnostic through the timeout error code.
+
+Callers checked: withReviewLedgerLock, admit, project and complete keep their existing default calls unchanged. No caller updates needed.
+
+Validation: touched review tests 189 pass; test-runner 64 pass; locked full suite 7241 pass, 0 fail, 45 skip. Map, README and requirements trace exit 0. Mutation evidence and command details: docs/reviews/ledger-lock-win/report.md.
+

@@ -1,0 +1,36 @@
+1dc1e694def4803a6ae6cc94b544caf9b47e365e
+Mon Oct 5 18:50:39 2026 -0400
+Seat review fixes: renumber R-945..947 to R-860..862, pin R-860's full breadth
+
+Seat verification of bbae2a4 confirmed the numbers and the G-007 fix but
+flagged two issues:
+
+1. ID carve: R-945/946/947 borrowed from the desk's R-940-959 continuation
+   block. Template rows already live in the pack's own continuation block
+   (R-756 to R-879: R-737, R-738, R-756, R-858, R-859) — renumbered to
+   R-860/R-861/R-862 (grep-confirmed unused) and reverted the desk-block
+   note; the pack-continuation clause now records R-860..862 instead.
+2. R-860 overclaim: nana-pi's suite only pinned the .href sub-case against
+   real code; bare/.pathname/a-second-argument were pinned only by the
+   template's own fixture (manually verified, not CI-enforced). Fixed by
+   pinning ALL of it in nana-pi's own suite: code-map.test.mjs now imports
+   parseRelativeImports directly from the template module (tests may import
+   anything; templates/ is not a mapped root) and asserts a crafted fixture
+   covers bare/.href/.pathname/second-argument (all resolve) and a template
+   string/a variable/a non-relative literal (all resolve to nothing). The
+   evidence cell now cites nana-pi tests only.
+
+Every // req: marker, evidence cell, section-13c prose, Open Questions items
+10/11 and the two in-template comments naming the old ids are updated.
+docs/code-map.md needed no regeneration (map:check: 0 problems, not stale —
+the new import is external to the graph, templates/ being ignored).
+
+Re-verified: requirements-trace rail (ears: 0 off form, all passed),
+code-map.test.mjs and templates-render.test.mjs (both all passed), full
+npm test (93 PASS / 1 FAIL — the same pre-existing readme-check
+environmental gap from missing root node_modules / apps/bench/.ext in this
+worktree, confirmed by the seat as worktree-only).
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_017csAddct6odxmmjefavpCV
+

@@ -1,0 +1,26 @@
+623a69eaab06b4332eab5ee1665b4569d92ed8d7
+Fri Nov 13 00:41:48 2026 -0500
+fix(tests): require matching process identity for lane-check survivors
+
+Keep R-4022's contract and record its survivor identity rule in evidence.
+Read marker identities before stopping, then count only matching start
+tokens and note reused pids from the final strict query. Reuse
+windowsProcesses for Windows holder names; leave product kills and
+teardown signal authorization unchanged.
+
+Replace recordedAlive callers in the fixture action interface, R-4022
+stop check and POSIX hard-killed caller check with identify/survivors.
+processStarts gains opt-in strict errors for identify and survivors;
+existing teardown callers retain their default behavior. Pin ETIMEDOUT
+in the existing fixture cleanup case.
+
+Consolidate the three Windows failure records in FEAT-006, keep the
+inferred cause unconfirmed, and remove only the named stale teardown
+and duplicate FEAT-031 entries.
+
+Validation: lane-checks 13 PASS; known-bugs, requirements trace/tree,
+map and README checks pass. Temporary-copy unreadable-pid stand-in
+fails on a4e96edc and passes with one note on the fix; different tokens
+pass. Strict query timeout fails by name without notes. The pid-only
+kill mutant still fails R-4022 naming the surviving child's start token.
+

@@ -1,0 +1,821 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 5f709268..68abfd5b 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -355,13 +355,13 @@ continue in an unreserved R-2xx block (see Extraction notes).*
+ | ID | Requirement | Status | Evidence |
+ |---|---|---|---|
+ | R-742 | WHEN no path is given, the writing checker shall read the text from stdin. | implemented | `packages/nana-pack/tests/writing-check.test.mjs::stdin: a piped text is checked and named -` |
+-| R-743 | WHEN paths are given, the checker shall check each file and prefix each finding with the path and line number. | implemented | `packages/nana-pack/tests/writing-check.test.mjs::files: two files, findings carry path:line (different, non-1 lines)` |
+-| R-744 | The checker shall report every sentence longer than SENTENCE_CAP words with its word count. | implemented | `packages/nana-pack/tests/writing-check.test.mjs::length: a 26-word sentence is reported with its count`, `packages/nana-pack/tests/writing-check.test.mjs::seal: SENTENCE_CAP is 25` |
++| R-743 | WHEN paths are given, the checker shall check each file and prefix each finding with the path and the line of the finding's first retained character. | implemented | `packages/nana-pack/tests/writing-check.test.mjs::files: two files, findings carry path:line (different, non-1 lines)`, `packages/nana-pack/tests/writing-check.test.mjs::line (CLI): a length finding starting after a soft-wrapped boundary gets line 2, not 1`, `packages/nana-pack/tests/writing-check.test.mjs::line (CLI): a passive finding starting after a soft-wrapped boundary gets line 2, not 1 (astra r2 repro)` |
++| R-744 | The checker shall report every sentence longer than SENTENCE_CAP words with its word count. | implemented | `packages/nana-pack/tests/writing-check.test.mjs::length: a 26-word sentence is reported with its count`, `packages/nana-pack/tests/writing-check.test.mjs::seal: SENTENCE_CAP is 25`, `packages/nana-pack/tests/writing-check.test.mjs::markdown: every over-cap sentence is reported, not just the first` |
+ | R-745 | The checker shall report every sentence that matches the passive-voice pattern and is not on the exception list, whole-word. | implemented | `packages/nana-pack/tests/writing-check.test.mjs::passive: "was edited by" is reported`, `packages/nana-pack/tests/writing-check.test.mjs::passive: "is indeed" exception is silent while "was written" (non-exception) is reported`, `packages/nana-pack/tests/writing-check.test.mjs::passive: "is needed" (the genuine passive astra found missed) is now caught`, `packages/nana-pack/tests/writing-check.test.mjs::passive: "is green" and "was wooden" (astra r1's false positives) are excepted` |
+ | R-746 | The checker shall report every occurrence of a banned word outside a code span, case-insensitive. | implemented | `packages/nana-pack/tests/writing-check.test.mjs::banned: Dogfooding is reported once`, `packages/nana-pack/tests/writing-check.test.mjs::banned: a banned word INSIDE a code span is not reported (a mention, not a use)`, `packages/nana-pack/tests/writing-check.test.mjs::banned (CLI): every occurrence on one line is reported, not just the first` |
+ | R-747 | WHERE --report is given, the checker shall report a first prose sentence that carries no whole verdict word or phrase, including when there is no first prose sentence at all. | implemented | `packages/nana-pack/tests/writing-check.test.mjs::report: "LANDED." passes, "The work went well." is reported`, `packages/nana-pack/tests/writing-check.test.mjs::verdict: "I reopened the case." does NOT pass (OPEN is a substring, not a whole word)`, `packages/nana-pack/tests/writing-check.test.mjs::verdict: empty input does NOT pass`, `packages/nana-pack/tests/writing-check.test.mjs::verdict: "DONE." (list marker stripped) passes`, `packages/nana-pack/tests/writing-check.test.mjs::verdict: "YOUR CALL" matches as the two-word phrase it is`, `packages/nana-pack/tests/writing-check.test.mjs::verdict (CLI): "I reopened the case." --report gives verdict=0/1 (acceptance #11)`, `packages/nana-pack/tests/writing-check.test.mjs::verdict (CLI): empty input --report does not read as passing`, `packages/nana-pack/tests/writing-check.test.mjs::verdict (CLI): a numbered list item's marker is stripped before the verdict check`, `packages/nana-pack/tests/writing-check.test.mjs::verdict (CLI): a heading does not stop the verdict check from reaching the next prose sentence` |
+-| R-748 | WHERE --report is given, the checker shall report every backtick span and every slash path, over prose blocks only. | implemented | `packages/nana-pack/tests/writing-check.test.mjs::report: a backtick span and a path are two findings`, `packages/nana-pack/tests/writing-check.test.mjs::report (CLI): --report is honoured — identifier AND verdict lines both appear`, `packages/nana-pack/tests/writing-check.test.mjs::report (CLI): without --report, no identifier or verdict line appears` |
+-| R-749 | The checker shall end its output with one summary line carrying the sentence count, the count of each check's findings, and (WHERE --report is given) the cross-file verdict share. | implemented | `packages/nana-pack/tests/writing-check.test.mjs::summary: last line parses and the counts match`, `packages/nana-pack/tests/writing-check.test.mjs::summary: one pass + one fail reads as verdict=1/2, not the first reading alone`, `packages/nana-pack/tests/writing-check.test.mjs::summary: outside --report, verdict reads n/a`, `packages/nana-pack/tests/writing-check.test.mjs::summary (CLI): the output ends with a summary line` |
++| R-748 | WHERE --report is given, the checker shall report every backtick span and every slash path, over prose blocks only — never a heading, a table row or a fence. | implemented | `packages/nana-pack/tests/writing-check.test.mjs::report: a backtick span and a path are two findings`, `packages/nana-pack/tests/writing-check.test.mjs::report (CLI): --report is honoured — identifier AND verdict lines both appear`, `packages/nana-pack/tests/writing-check.test.mjs::report (CLI): without --report, no identifier or verdict line appears`, `packages/nana-pack/tests/writing-check.test.mjs::markdown: identifiers in a heading, a table and a fence are never counted (prose only)` |
++| R-749 | The checker shall end its output with one summary line, as its LAST and only such line, carrying the sentence count, the count of each check's findings, and (WHERE --report is given) the cross-file verdict share. | implemented | `packages/nana-pack/tests/writing-check.test.mjs::summary: last line parses and the counts match`, `packages/nana-pack/tests/writing-check.test.mjs::summary: one pass + one fail reads as verdict=1/2, not the first reading alone`, `packages/nana-pack/tests/writing-check.test.mjs::summary: outside --report, verdict reads n/a`, `packages/nana-pack/tests/writing-check.test.mjs::summary (CLI): the output ends with a summary line`, `packages/nana-pack/tests/writing-check.test.mjs::summary (CLI): the summary is the LAST line and appears exactly once` |
+ | R-750 | The checker shall exit 0 regardless of its findings. | implemented | `packages/nana-pack/tests/writing-check.test.mjs::exit: a text with findings exits 0` |
+ 
+ G-001 and G-002 govern the tunables in `packages/nana-pack/lib/writing-config.mjs`; cited in that module's header, not duplicated here.
+@@ -375,10 +375,10 @@ seventh pack extension, `extensions/nana-writing.ts`, which appends the rule the
+ 
+ | ID | Requirement | Status | Evidence |
+ |---|---|---|---|
+-| R-751 | The pack shall append the writing rule's text to every session's system prompt under the heading ## Writing for Jake (nana). | implemented | `packages/nana-pack/tests/writing-injection.test.mjs::inject: the rule text follows the base prompt under its heading`, `packages/nana-pack/tests/writing-injection.test.mjs::inject: reason "${reason}" injects the rule` (startup/new/resume/fork/reload), `packages/nana-pack/tests/writing-injection.test.mjs::compose (stub): the writing block appears exactly once`, `packages/nana-pack/tests/writing-injection.test.mjs::compose (real pi 1.0.2): the writing block appears exactly once` |
+-| R-752 | IF the rule file is missing, unreadable or not valid UTF-8 THEN the extension shall inject nothing and journal writing_rule_unavailable with the cause. | implemented | `packages/nana-pack/tests/writing-injection.test.mjs::unavailable: ${label} injects nothing and journals the cause` (looped over missing file / a directory in its place / invalid UTF-8) |
+-| R-753 | The injected block shall not exceed WRITING_INJECT_CAP chars, with the truncation announced. | implemented | `packages/nana-pack/tests/writing-injection.test.mjs::cap: an oversized rule is cut at the cap and the cut is announced`, `packages/nana-pack/tests/writing-injection.test.mjs::seal: WRITING_INJECT_CAP is 4000` |
+-| R-754 | The extension shall read the rule at every session_start reason, so a reload picks up an edit. | implemented | `packages/nana-pack/tests/writing-injection.test.mjs::inject: reason "${reason}" injects the rule` (startup/new/resume/fork/reload), `packages/nana-pack/tests/writing-injection.test.mjs::reload: the original rule is injected first`, `packages/nana-pack/tests/writing-injection.test.mjs::reload: an edited rule is injected after session_start reason reload` |
++| R-751 | The pack shall append the writing rule's text to every session's system prompt under the heading ## Writing for Jake (nana), composing with the objective block without disturbing it. | implemented | `packages/nana-pack/tests/writing-injection.test.mjs::inject: the rule text follows the base prompt under its heading (production default)`, `packages/nana-pack/tests/writing-injection.test.mjs::inject: reason "${reason}" injects the rule (disposable fixture)` (startup/new/resume/fork/reload), `packages/nana-pack/tests/writing-injection.test.mjs::compose (stub): base, objective and writing each appear exactly once, objective before writing`, `packages/nana-pack/tests/writing-injection.test.mjs::compose (real pi 1.0.2): base, objective and writing each appear exactly once, objective before writing` |
++| R-752 | IF the rule path is missing, not a regular file, unreadable or not valid UTF-8 THEN the extension shall inject nothing and journal writing_rule_unavailable with the cause, without ever reading a non-regular resource (astra r2 MUST 1). | implemented | `packages/nana-pack/tests/writing-injection.test.mjs::unavailable: ${label} injects nothing and journals the cause` (looped over missing file / a directory in its place / invalid UTF-8), `packages/nana-pack/tests/writing-injection.test.mjs::unavailable: ${label} journal entry names the cause`, `packages/nana-pack/tests/writing-injection.test.mjs::MUST 1 (subprocess): a FIFO with no writer is refused instantly, never read, never hangs` |
++| R-753 | The injected block shall not exceed WRITING_INJECT_CAP chars, with the truncation announced, and the read itself shall never exceed WRITING_INJECT_CAP plus a bounded margin in bytes regardless of the file's actual size (astra r2 MUST 1). | implemented | `packages/nana-pack/tests/writing-injection.test.mjs::cap: an oversized rule is cut at the cap and the cut is announced`, `packages/nana-pack/tests/writing-injection.test.mjs::seal: WRITING_INJECT_CAP is 4000`, `packages/nana-pack/tests/writing-injection.test.mjs::MUST 1 (subprocess): a 64 MiB rule file under a 32 MiB heap cap does not crash, exits in time, block is capped` |
++| R-754 | The extension shall read the rule at every session_start reason, so a reload picks up an edit. | implemented | `packages/nana-pack/tests/writing-injection.test.mjs::inject: reason "${reason}" injects the rule (disposable fixture)` (startup/new/resume/fork/reload), `packages/nana-pack/tests/writing-injection.test.mjs::reload: the original rule is injected first`, `packages/nana-pack/tests/writing-injection.test.mjs::reload: an edited rule is injected after session_start reason reload` |
+ 
+ # Part B. Knowledge pull, stage layer, installer
+ 
+diff --git a/docs/code-map.md b/docs/code-map.md
+index 2c229f6e..943489e7 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -917,10 +917,10 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ ### `packages/nana-pack/extensions/nana-writing.ts`
+ 
+ - **purpose** — Append the "Writing for Jake" rule to every session's system prompt, read fresh at every session_start so a reload picks up an edit — the seventh pack extension.
+-- **inputs** — pi `session_start` (every reason) and `before_agent_start` events; the shipped rule file packages/nana-pack/rules/nana-writing.md; ctx (cwd)
+-- **outputs** — the rule block appended under "## Writing for Jake (nana)"; one journal line (writing_rule_unavailable) when the file is missing, unreadable or not valid UTF-8
+-- **effects** — disk (reads the rule file; appends the journal)
+-- **errors** — none — the handler swallows everything; an unusable rule injects nothing rather than throwing or blanking the prompt
++- **inputs** — pi `session_start` (every reason) and `before_agent_start` events; an injectable rule path (opts.rulePath, defaulting to the shipped packages/nana-pack/rules/nana-writing.md); ctx (cwd)
++- **outputs** — the rule block appended under "## Writing for Jake (nana)"; one journal line (writing_rule_unavailable) when the file is missing, not a regular file, unreadable or not valid UTF-8
++- **effects** — disk (stats and bounded-reads the rule file; appends the journal)
++- **errors** — none — the handler swallows everything; an unusable rule injects nothing rather than throwing, hanging or exhausting memory
+ - **callers** — —
+ - **callees** — `packages/nana-pack/lib/config.ts`, `packages/nana-pack/lib/writing-config.mjs`
+ 
+@@ -1117,7 +1117,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ ### `packages/nana-pack/tests/config-handlers-malformed.test.mjs`
+ 
+ - **purpose** — Pins that every registered nana-pack handler survives every malformed user config without throwing, while the gate still blocks and the problem is journaled once
+-- **inputs** — the six extensions under extensions/, malformed nana-pack.json variants, and a fresh temp HOME and workspace per variant
++- **inputs** — the seven extensions under extensions/, malformed nana-pack.json variants, and a fresh temp HOME and workspace per variant
+ - **outputs** — PASS/FAIL lines per check on stdout, and exit 1 when any check fails
+ - **effects** — disk (temp HOMEs, config files and workspaces), process (sets HOME and USERPROFILE)
+ - **errors** — a failed check prints FAIL with the observed value and the run exits 1; an unexpected throw propagates and fails the run
+@@ -1436,11 +1436,11 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ 
+ ### `packages/nana-pack/tests/writing-injection.test.mjs`
+ 
+-- **purpose** — Pins that the writing rule reaches every session's system prompt, that an unusable rule injects nothing and journals the cause, that the block is capped with the cut announced, that a reload re-reads an edit, and that this extension composes with nana-objective.ts on the installed pi 1.0.2
+-- **inputs** — extensions/nana-writing.ts, extensions/nana-objective.ts, the real shipped rule file (briefly swapped and always restored), and a temp HOME
++- **purpose** — Pins that the writing rule reaches every session's system prompt, composes with nana-objective on the installed pi 1.0.2 (base, objective and writing each once, in order), that an unusable or oversized or non-regular rule never crashes or hangs the process, and that none of this ever touches the real shipped rule file
++- **inputs** — extensions/nana-writing.ts (with an injected, disposable rulePath — never the shipped file), extensions/nana-objective.ts, a temp HOME, and (for the two resource-failure fixtures) a Node subprocess with a time limit
+ - **outputs** — PASS/FAIL lines per check on stdout, and exit 1 when any check fails
+-- **effects** — disk (temp HOME, journal; BRIEFLY overwrites the real rules/nana-writing.md for three fixtures, always restored in a try/finally even on failure), process (sets HOME/USERPROFILE; dynamically imports the installed pi package when present)
+-- **errors** — a failed check prints FAIL with the observed value and the run exits 1; an unexpected throw propagates (after the finally restores the rule file) and fails the run
++- **effects** — disk (temp HOME, journal, disposable rule-file fixtures only — the shipped rule file is read at most, never written), process (sets HOME/USERPROFILE; spawns bounded Node subprocesses for the FIFO and oversized-file fixtures; dynamically imports the installed pi package when present)
++- **errors** — a failed check prints FAIL with the observed value and the run exits 1; an unexpected throw propagates and fails the run
+ - **callers** — —
+ - **callees** — —
+ 
+diff --git a/docs/reviews/writing-trial-2026-10-04/tally.md b/docs/reviews/writing-trial-2026-10-04/tally.md
+index 9fbff535..e4f4eea5 100644
+--- a/docs/reviews/writing-trial-2026-10-04/tally.md
++++ b/docs/reviews/writing-trial-2026-10-04/tally.md
+@@ -1,19 +1,31 @@
+ # Writing trial — tally
+ 
+-Template for the seat (design-ruling.md Amendment 1, 2026-10-04, §A4, SHOULD 2). Filled by
+-hand, one row per day, from `node packages/nana-pack/bin/nana-writing.mjs --report` run once
+-per report sent and once per `HANDOFF.md` edit.
++Template for the seat (design-ruling.md Amendment 1, 2026-10-04, §A4, SHOULD 2; corpus
++separation per astra r2 SHOULD 3, 2026-10-04). Filled by hand, one row per day.
++
++**Two corpora, two invocations — never mixed.** A report is addressed to Jake and carries a
++verdict; a `HANDOFF.md` line does not (its scope paragraph excludes it from the verdict and
++identifier checks by design). Checking both the same way would distort the 20-report stop
++condition and blur two different targets.
++
++- **Reports**, once per report sent: `node packages/nana-pack/bin/nana-writing.mjs --report`
++  on the text. Record its sentence count and whether the verdict passed.
++- **`HANDOFF.md`**, once per edit: `node packages/nana-pack/bin/nana-writing.mjs HANDOFF.md`
++  (no `--report` — verdict and identifiers do not apply there). Record its sentence and
++  over-cap counts from the diff lines added that day.
+ 
+ **Landing date:** _(filled by the seat on landing)_
+ 
+-**Stop condition:** day 14 after landing, or 20 reports checked, whichever comes first.
+-Stop early after two lost-detail complaints — Jake saying a report dropped detail he needed.
++**Stop condition:** day 14 after landing, or 20 REPORTS checked (the `HANDOFF.md` corpus does
++not count toward this), whichever comes first. Stop early after two lost-detail complaints —
++Jake saying a report dropped detail he needed.
+ 
+-| Date | Reports checked | Verdict passes | Sentences | Over-cap | Lost-detail complaints |
+-|---|---|---|---|---|---|
+-| _(landing date)_ | 0 | 0/0 | 0 | 0 | 0 |
++| Date | Reports checked | Verdict passes | Report sentences | Report over-cap | HANDOFF sentences | HANDOFF over-cap | Lost-detail complaints |
++|---|---|---|---|---|---|---|---|
++| _(landing date)_ | 0 | 0/0 | 0 | 0 | 0 | 0 | 0 |
+ 
+-Targets (design-ruling.md §3, re-based on the Markdown-aware splitter): over-cap at or under a
+-quarter of the baseline share `baseline.md` measures on landing day; a verdict word in the
+-first sentence in 90% of reports; zero banned words. Then Jake's call: faster to read, nothing
++Targets (design-ruling.md §3, re-based on the Markdown-aware splitter), one set per corpus:
++over-cap at or under a quarter of the baseline share `baseline.md` measures on landing day,
++for REPORTS and for HANDOFF separately; a verdict word in the first sentence in 90% of
++reports; zero banned words in either corpus. Then Jake's call: faster to read, nothing
+ missing.
+diff --git a/packages/nana-pack/README.md b/packages/nana-pack/README.md
+index bc5aa36d..60190c51 100644
+--- a/packages/nana-pack/README.md
++++ b/packages/nana-pack/README.md
+@@ -269,10 +269,12 @@ carried a verdict word, out of `<n>` checked — and "n/a" otherwise.
+ 
+ It exits 0 whatever it finds — this CLI reports, it never blocks.
+ 
+-**Trial tally.** The seat runs one invocation per report sent (or per `HANDOFF.md` edit) and
+-records the day's counts in `docs/reviews/writing-trial-2026-10-04/tally.md`: reports checked,
+-verdict passes, sentences, over-cap count, and any lost-detail complaint. Stop at day 14 or 20
+-reports, whichever is first, or after two lost-detail complaints.
++**Trial tally.** The seat runs one invocation per report sent (`--report`) and a SEPARATE one
++per `HANDOFF.md` edit (no `--report` — verdict and identifiers do not apply there), recording
++the day's counts in `docs/reviews/writing-trial-2026-10-04/tally.md` in two columns, never
++mixed (astra r2 SHOULD 3): reports checked, verdict passes, report sentences/over-cap, HANDOFF
++sentences/over-cap, and any lost-detail complaint. Stop at day 14 or 20 REPORTS (HANDOFF does
++not count toward this), whichever is first, or after two lost-detail complaints.
+ 
+ **Markdown-aware splitting (Amendment 1 §A2).** A fence (3+ backticks/tildes) toggles fenced
+ state; every check skips a fenced line, banned included. A heading or a table row (`|`-led)
+@@ -286,8 +288,11 @@ one never splits early.
+ 
+ **Known limit.** No abbreviation engine: "e.g." and "vs." still split a sentence early —
+ recorded here, not fixed. The passive check is a regex heuristic, not a parser: the labelled
+-fixture in `tests/writing-check.test.mjs` measures it at 77.8% precision / 58.3% recall
+-(astra r1 SHOULD 1, 2026-10-04) and pins no number — a floor would be a tunable with no
++24-sentence diagnostic fixture in `tests/writing-check.test.mjs` currently measures 100.0%
++precision / 66.7% recall (astra r1 SHOULD 1 labelled the set, 2026-10-04; astra r2 SHOULD 1,
++2026-10-04, after the whole-word exception fix — the pre-fix measurement on the same labelled
++sentences was 77.8%/58.3%). These are diagnostic results on 24 sentences, not a general
++performance estimate, and the fixture pins no number — a floor would be a tunable with no
+ provenance, and the check is report-only.
+ 
+ ## What you will see
+diff --git a/packages/nana-pack/extensions/nana-writing.ts b/packages/nana-pack/extensions/nana-writing.ts
+index 5bb5ab7b..7cefe742 100644
+--- a/packages/nana-pack/extensions/nana-writing.ts
++++ b/packages/nana-pack/extensions/nana-writing.ts
+@@ -2,13 +2,14 @@
+  * @module packages/nana-pack/extensions/nana-writing.ts
+  * @purpose Append the "Writing for Jake" rule to every session's system prompt, read fresh at
+  *  every session_start so a reload picks up an edit — the seventh pack extension.
+- * @inputs pi `session_start` (every reason) and `before_agent_start` events; the shipped rule
+- *  file packages/nana-pack/rules/nana-writing.md; ctx (cwd)
++ * @inputs pi `session_start` (every reason) and `before_agent_start` events; an injectable rule
++ *  path (opts.rulePath, defaulting to the shipped packages/nana-pack/rules/nana-writing.md); ctx (cwd)
+  * @outputs the rule block appended under "## Writing for Jake (nana)"; one journal line
+- *  (writing_rule_unavailable) when the file is missing, unreadable or not valid UTF-8
+- * @effects disk (reads the rule file; appends the journal)
++ *  (writing_rule_unavailable) when the file is missing, not a regular file, unreadable or not
++ *  valid UTF-8
++ * @effects disk (stats and bounded-reads the rule file; appends the journal)
+  * @errors none — the handler swallows everything; an unusable rule injects nothing rather than
+- *  throwing or blanking the prompt
++ *  throwing, hanging or exhausting memory
+  */
+ /**
+  * nana-writing — the companion to nana-objective (design-ruling.md Amendment 1, 2026-10-04,
+@@ -25,10 +26,20 @@
+  * live getter over a SHARED options object, and a handler's `{systemPrompt}` return sets that
+  * object's `forceSystemPrompt` — so a later-registered extension's `event.systemPrompt` sees
+  * the EARLIER one's already-appended text, and composition holds (both blocks reach the
+- * model, each once). See writing-injection.test.mjs's pi-1.0.2 harness.
++ * model, each once, in registration order). See writing-injection.test.mjs's pi-1.0.2 harness.
+  *
+- * The rule file is NOT user-configurable (unlike the objective's): one file, shipped with the
+- * pack, read from where it lives on disk regardless of cwd.
++ * astra r2 MUST 1: the read must never crash or hang pi, regardless of what sits at the rule
++ * path. `buildBlock` therefore (a) `statSync`s first and refuses anything that is not a
++ * regular file — a FIFO with no writer blocks forever on `read()`, and this is the ONLY
++ * defense against that, since no read-side timeout exists in Node's sync fs API — and (b)
++ * never allocates or decodes more than WRITING_INJECT_CAP + READ_MARGIN bytes, however large
++ * the file is, so a 64 MiB (or larger) file cannot exhaust the heap. The margin exists so a
++ * multi-byte UTF-8 character split exactly at the read boundary can be detected and trimmed
++ * rather than misread as a genuinely invalid file.
++ *
++ * astra r2 MUST 4: the rule path is an optional second constructor argument, defaulting to the
++ * shipped file — pi's own call site (`ext(pi)`, one argument) is unaffected, so tests can point
++ * this at a disposable fixture instead of ever touching the real, installed rule file.
+  */
+ import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
+ import * as fs from "node:fs";
+@@ -36,49 +47,116 @@ import { fileURLToPath } from "node:url";
+ import { appendJournal, loadConfig } from "../lib/config.ts";
+ import { WRITING_INJECT_CAP } from "../lib/writing-config.mjs";
+ 
+-/** The shipped rule file. */
++/** The shipped rule file — the default when no path is injected. */
+ export const RULE_PATH = fileURLToPath(new URL("../rules/nana-writing.md", import.meta.url));
+ 
+ export const HEADING = "## Writing for Jake (nana)";
+ 
++/** chosen: the longest a UTF-8 sequence can be, so a read cut at exactly READ_MARGIN past the
++ *  cap can still have its possibly-split trailing character trimmed and decoded cleanly. */
++const READ_MARGIN = 4;
++
+ export interface BuildResult {
+ 	block: string | null;
+ 	cause: string | null;
+ }
+ 
++/** A human description of what occupies `path`, for a refusal message — never throws. */
++function describeKind(st: fs.Stats): string {
++	if (st.isDirectory()) return "a directory";
++	if (st.isFIFO()) return "a FIFO";
++	if (st.isSocket()) return "a socket";
++	if (st.isBlockDevice() || st.isCharacterDevice()) return "a device";
++	return "not a regular file";
++}
++
++/**
++ * Read at most `want` bytes of `fd`, looping on short reads (a regular file read can return
++ * fewer bytes than requested). Bounded: this never allocates more than `want` bytes regardless
++ * of the underlying file's size.
++ */
++function readBounded(fd: number, want: number): Buffer {
++	const buf = Buffer.allocUnsafe(want);
++	let total = 0;
++	while (total < want) {
++		const n = fs.readSync(fd, buf, total, want - total, total);
++		if (n === 0) break; // EOF
++		total += n;
++	}
++	return buf.subarray(0, total);
++}
++
++/** `full`, capped at WRITING_INJECT_CAP chars with the cut announced; `forceCut` is set when
++ *  the SOURCE may hold more bytes than were read, so completeness can never be claimed. */
++function capBlock(full: string, forceCut: boolean): BuildResult {
++	if (!forceCut && full.length <= WRITING_INJECT_CAP) return { block: full, cause: null };
++	const notice = `\n\n…(cut at ${WRITING_INJECT_CAP} chars)`;
++	const keep = Math.max(0, WRITING_INJECT_CAP - notice.length);
++	return { block: `${full.slice(0, keep)}${notice}`, cause: null };
++}
++
+ /**
+- * Read the rule file and build the injected block. `{ block: null, cause }` when the file is
+- * missing, unreadable or not valid UTF-8 (R-752). Otherwise the block is capped at
+- * WRITING_INJECT_CAP chars with the cut announced inside the text (R-753).
++ * Read the rule file and build the injected block. `{ block: null, cause }` when the path is
++ * missing, not a regular file, unreadable or not valid UTF-8 (R-752). Otherwise the block is
++ * capped at WRITING_INJECT_CAP chars with the cut announced inside the text (R-753) — and the
++ * read itself never exceeds WRITING_INJECT_CAP + READ_MARGIN bytes, whatever the file's actual
++ * size, so neither a FIFO nor an oversized file can crash or hang the caller (astra r2 MUST 1).
+  */
+ export function buildBlock(rulePath: string = RULE_PATH): BuildResult {
++	let st: fs.Stats;
++	try {
++		st = fs.statSync(rulePath); // follows a symlink; a dangling one throws ENOENT, same as missing
++	} catch (err) {
++		return { block: null, cause: `unreadable (${(err as Error).message})` };
++	}
++	if (!st.isFile()) {
++		return { block: null, cause: `not a regular file (${describeKind(st)})` };
++	}
++	const want = Math.min(st.size, WRITING_INJECT_CAP + READ_MARGIN);
++	const sourceMayExceedWant = st.size > want;
++	let fd: number;
++	try {
++		fd = fs.openSync(rulePath, "r");
++	} catch (err) {
++		return { block: null, cause: `unreadable (${(err as Error).message})` };
++	}
+ 	let bytes: Buffer;
+ 	try {
+-		bytes = fs.readFileSync(rulePath);
++		bytes = readBounded(fd, want);
+ 	} catch (err) {
+ 		return { block: null, cause: `unreadable (${(err as Error).message})` };
++	} finally {
++		fs.closeSync(fd);
+ 	}
+-	let text: string;
+ 	try {
+-		text = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
++		const text = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
++		return capBlock(`${HEADING}\n\n${text}`, sourceMayExceedWant);
+ 	} catch {
++		if (sourceMayExceedWant) {
++			// our OWN read boundary, not the file, may have split a multi-byte character —
++			// trim back up to READ_MARGIN bytes and retry once before calling the file invalid
++			for (let back = 1; back <= READ_MARGIN && bytes.length - back > 0; back++) {
++				try {
++					const text = new TextDecoder("utf-8", { fatal: true }).decode(bytes.subarray(0, bytes.length - back));
++					return capBlock(`${HEADING}\n\n${text}`, true);
++				} catch {
++					continue;
++				}
++			}
++		}
+ 		return { block: null, cause: "not valid UTF-8" };
+ 	}
+-	const full = `${HEADING}\n\n${text}`;
+-	if (full.length <= WRITING_INJECT_CAP) return { block: full, cause: null };
+-	const notice = `\n\n…(cut at ${WRITING_INJECT_CAP} chars)`;
+-	const keep = Math.max(0, WRITING_INJECT_CAP - notice.length);
+-	return { block: `${full.slice(0, keep)}${notice}`, cause: null };
+ }
+ 
+-export default function (pi: ExtensionAPI) {
++export default function (pi: ExtensionAPI, opts: { rulePath?: string } = {}) {
++	const rulePath = opts.rulePath ?? RULE_PATH;
+ 	let block: string | null = null;
+ 
+ 	pi.on("session_start", async (_event, ctx) => {
+ 		// every reason, deliberately — R-754: a reload must re-read the file from disk
+ 		block = null;
+ 		try {
+-			const { block: b, cause } = buildBlock();
++			const { block: b, cause } = buildBlock(rulePath);
+ 			block = b;
+ 			if (cause) {
+ 				const cfg = loadConfig(ctx);
+diff --git a/packages/nana-pack/lib/writing-check.mjs b/packages/nana-pack/lib/writing-check.mjs
+index ee84f4b4..9a660197 100644
+--- a/packages/nana-pack/lib/writing-check.mjs
++++ b/packages/nana-pack/lib/writing-check.mjs
+@@ -111,12 +111,18 @@ export function splitSentences(text) {
+ 		let m;
+ 		SENTENCE_END.lastIndex = 0;
+ 		while ((m = SENTENCE_END.exec(masked))) {
+-			const piece = joined.slice(start, m.index + 1).trim();
+-			if (piece) out.push({ text: piece, words: words(piece).length, line: lineAt(start) });
++			const raw = joined.slice(start, m.index + 1);
++			const piece = raw.trim();
++			// astra r2 MUST 2: the line is the sentence's FIRST RETAINED character, not the
++			// untrimmed slice start — a soft wrap joins two lines with one space, and that
++			// space (trimmed away here) sat at the untrimmed start, which is the PRECEDING
++			// line; the retained text always begins one line later.
++			if (piece) out.push({ text: piece, words: words(piece).length, line: lineAt(start + (raw.length - raw.trimStart().length)) });
+ 			start = m.index + 1;
+ 		}
+-		const rest = joined.slice(start).trim();
+-		if (rest) out.push({ text: rest, words: words(rest).length, line: lineAt(start) });
++		const rawRest = joined.slice(start);
++		const rest = rawRest.trim();
++		if (rest) out.push({ text: rest, words: words(rest).length, line: lineAt(start + (rawRest.length - rawRest.trimStart().length)) });
+ 	}
+ 	return out;
+ }
+@@ -146,8 +152,10 @@ export function passiveCandidate(sentenceText) {
+ }
+ 
+ /** "passive candidate", not "passive voice" (astra r1 SHOULD 1): the pattern is a heuristic,
+- *  measured at 77.8% precision / 58.3% recall on the labelled fixture in the test suite —
+- *  report-only, so a false positive costs one line, never a block. */
++ *  currently measured at 100.0% precision / 66.7% recall on the 24-sentence labelled
++ *  diagnostic fixture in the test suite (astra r2 SHOULD 1: the pre-fix measurement on the
++ *  same sentences was 77.8%/58.3%) — report-only, so a false positive costs one line, never a
++ *  block. */
+ export function passiveFindings(sentences) {
+ 	const out = [];
+ 	for (const s of countedSentences(sentences)) {
+diff --git a/packages/nana-pack/tests/config-handlers-malformed.test.mjs b/packages/nana-pack/tests/config-handlers-malformed.test.mjs
+index 3a52f3e3..7b39ccb4 100644
+--- a/packages/nana-pack/tests/config-handlers-malformed.test.mjs
++++ b/packages/nana-pack/tests/config-handlers-malformed.test.mjs
+@@ -1,7 +1,7 @@
+ /**
+  * @module packages/nana-pack/tests/config-handlers-malformed.test.mjs
+  * @purpose Pins that every registered nana-pack handler survives every malformed user config without throwing, while the gate still blocks and the problem is journaled once
+- * @inputs the six extensions under extensions/, malformed nana-pack.json variants, and a fresh temp HOME and workspace per variant
++ * @inputs the seven extensions under extensions/, malformed nana-pack.json variants, and a fresh temp HOME and workspace per variant
+  * @outputs PASS/FAIL lines per check on stdout, and exit 1 when any check fails
+  * @effects disk (temp HOMEs, config files and workspaces), process (sets HOME and USERPROFILE)
+  * @errors a failed check prints FAIL with the observed value and the run exits 1; an unexpected throw propagates and fails the run
+@@ -17,7 +17,7 @@ import * as path from "node:path";
+ // shown as one UI warning per session when a UI exists.
+ // Each variant: fresh temp HOME + USERPROFILE, fresh workspace, fresh registrations.
+ // Run: node --experimental-strip-types <this file>
+-const EXT = ["nana-gate", "nana-post-edit", "nana-objective", "nana-handoff", "nana-notify", "nana-lifecycle"];
++const EXT = ["nana-gate", "nana-post-edit", "nana-objective", "nana-handoff", "nana-notify", "nana-lifecycle", "nana-writing"];
+ const exts = {};
+ for (const n of EXT) exts[n] = (await import(new URL(`../extensions/${n}.ts`, import.meta.url).href)).default;
+ 
+diff --git a/packages/nana-pack/tests/writing-check.test.mjs b/packages/nana-pack/tests/writing-check.test.mjs
+index 56227f08..9db87882 100644
+--- a/packages/nana-pack/tests/writing-check.test.mjs
++++ b/packages/nana-pack/tests/writing-check.test.mjs
+@@ -260,6 +260,66 @@ check("seal: MIN_SENTENCE_WORDS is 3", MIN_SENTENCE_WORDS === 3);
+ 	check("markdown: the banned scan still reads a heading and a table row", headingHit && tableHit);
+ }
+ 
++/* ======================================================================================
++ * astra r2 MUST 2 — a sentence's line is its first RETAINED character, not the untrimmed
++ * slice start (a soft wrap's joining space sat on the PRECEDING line). CLI fixtures, exact
++ * line numbers, for both a length finding and a passive finding starting after a wrap.
++ * ====================================================================================== */
++{
++	const words26 = Array.from({ length: 26 }, (_, i) => `w${i}`).join(" ");
++	const r = run([], `DONE.\n${words26}.\n`);
++	// req: R-743
++	check("line (CLI): a length finding starting after a soft-wrapped boundary gets line 2, not 1", r.stdout.includes("-:2: length: 26 words") && !r.stdout.includes("-:1: length:"), r.stdout);
++}
++{
++	const r = run([], "DONE.\nThe file was edited by Jake.\n");
++	// req: R-743
++	check("line (CLI): a passive finding starting after a soft-wrapped boundary gets line 2, not 1 (astra r2 repro)", r.stdout.includes("-:2: passive:") && !r.stdout.includes("-:1: passive:"), r.stdout);
++}
++
++/* ======================================================================================
++ * astra r2 MUST 3 — four more surviving mutations, each with a fixture that distinguishes
++ * the correct clause from the mutated one.
++ * ====================================================================================== */
++{
++	// (a) R-744 "every sentence": mutating the checker to report only the FIRST over-cap
++	// sentence must be caught — two, in separate paragraphs, both over cap.
++	const words26 = Array.from({ length: 26 }, (_, i) => `w${i}`).join(" ");
++	const text = `${words26} first.\n\n${words26} second.`;
++	const findings = lengthFindings(splitSentences(text));
++	// req: R-744
++	check("markdown: every over-cap sentence is reported, not just the first", findings.length === 2, JSON.stringify(findings));
++}
++{
++	// (b) R-748 "over prose blocks only": mutating identifierFindings to scan headings,
++	// tables and fences too must be caught — one prose identifier, three non-prose ones
++	// that must NOT be counted.
++	const text = [
++		"# A heading with `code` and path/to/file.md",
++		"",
++		"| a `code` cell | b |",
++		"| --- | --- |",
++		"",
++		"```",
++		"a fenced `code` span and path/to/file.md",
++		"```",
++		"",
++		"A prose sentence with one `real` identifier here.",
++	].join("\n");
++	const findings = identifierFindings(text);
++	// req: R-748
++	check("markdown: identifiers in a heading, a table and a fence are never counted (prose only)", findings.length === 1 && findings[0].detail === "`real`", JSON.stringify(findings));
++}
++{
++	// (c) R-749 "end its output": the summary must be the LAST line, and UNIQUE — a
++	// mutation printing a trailer after it, or a second summary line, must be caught.
++	const r = run([], "plain text\n");
++	const lines = r.stdout.split("\n").filter((l) => l.length > 0);
++	const summaryLines = lines.filter((l) => /^summary /.test(l));
++	// req: R-749
++	check("summary (CLI): the summary is the LAST line and appears exactly once", lines.length > 0 && /^summary /.test(lines[lines.length - 1]) && summaryLines.length === 1, r.stdout);
++}
++
+ /* ======================================================================================
+  * Unpinned diagnostic (SHOULD 1): astra r1's labelled set, grown here to 24 sentences
+  * (12 true passive, 12 non-passive — 10 active progressives + 2 copular descriptions).
+diff --git a/packages/nana-pack/tests/writing-injection.test.mjs b/packages/nana-pack/tests/writing-injection.test.mjs
+index 6d75694b..f14562b2 100644
+--- a/packages/nana-pack/tests/writing-injection.test.mjs
++++ b/packages/nana-pack/tests/writing-injection.test.mjs
+@@ -1,21 +1,27 @@
+ /**
+  * @module packages/nana-pack/tests/writing-injection.test.mjs
+- * @purpose Pins that the writing rule reaches every session's system prompt, that an unusable rule injects nothing and journals the cause, that the block is capped with the cut announced, that a reload re-reads an edit, and that this extension composes with nana-objective.ts on the installed pi 1.0.2
+- * @inputs extensions/nana-writing.ts, extensions/nana-objective.ts, the real shipped rule file (briefly swapped and always restored), and a temp HOME
++ * @purpose Pins that the writing rule reaches every session's system prompt, composes with nana-objective on the installed pi 1.0.2 (base, objective and writing each once, in order), that an unusable or oversized or non-regular rule never crashes or hangs the process, and that none of this ever touches the real shipped rule file
++ * @inputs extensions/nana-writing.ts (with an injected, disposable rulePath — never the shipped file), extensions/nana-objective.ts, a temp HOME, and (for the two resource-failure fixtures) a Node subprocess with a time limit
+  * @outputs PASS/FAIL lines per check on stdout, and exit 1 when any check fails
+- * @effects disk (temp HOME, journal; BRIEFLY overwrites the real rules/nana-writing.md for three fixtures, always restored in a try/finally even on failure), process (sets HOME/USERPROFILE; dynamically imports the installed pi package when present)
+- * @errors a failed check prints FAIL with the observed value and the run exits 1; an unexpected throw propagates (after the finally restores the rule file) and fails the run
++ * @effects disk (temp HOME, journal, disposable rule-file fixtures only — the shipped rule file is read at most, never written), process (sets HOME/USERPROFILE; spawns bounded Node subprocesses for the FIFO and oversized-file fixtures; dynamically imports the installed pi package when present)
++ * @errors a failed check prints FAIL with the observed value and the run exits 1; an unexpected throw propagates and fails the run
+  */
+-// Gate: the writing rule reaches every session's system prompt via an APPEND, the way
+-// nana-objective.ts does — design-ruling.md Amendment 1, 2026-10-04, §A1, after astra r1
+-// MUST 1 (a context-file link can both hide a user's file and be hidden by one). R-752's
+-// unavailable causes and R-754's reload both need the REAL registered session_start handler
+-// (buildBlock alone cannot journal), so three fixtures below briefly overwrite the real
+-// packages/nana-pack/rules/nana-writing.md and ALWAYS restore it in a try/finally.
++// Gate, amended after astra r2 (BLOCK, 8/10):
++//   MUST 1 — a FIFO or an oversized rule file must never hang or crash the process. Tested in
++//   subprocesses with a time limit, because a hang in-process would hang this whole suite.
++//   MUST 4 — a test must NEVER touch the shipped rule file. The extension's default export now
++//   takes an optional `{ rulePath }` (the production call site, one argument, is unchanged), so
++//   every fixture below injects its OWN disposable file. The one test that reads the REAL file
++//   (R-751's base case) only ever READS it (fs.readFileSync), to prove the production default —
++//   never writes, moves or deletes it.
++//   MUST 3(d) — the composition regression now seeds a REAL objective and asserts the base
++//   prompt, the objective block and the writing block each appear exactly once, IN ORDER,
++//   through both a hand-rolled stub chain and the installed pi 1.0.2 ExtensionRunner.
+ import * as fs from "node:fs";
+ import * as os from "node:os";
+ import * as path from "node:path";
+ import { spawnSync } from "node:child_process";
++import { fileURLToPath } from "node:url";
+ 
+ let fails = 0;
+ const check = (n, ok, extra) => {
+@@ -42,162 +48,199 @@ process.env.HOME = home;
+ process.env.USERPROFILE = home;
+ fs.mkdirSync(path.join(home, ".pi", "agent"), { recursive: true });
+ 
+-const { default: writingExt, buildBlock, RULE_PATH, HEADING } = await import(new URL("../extensions/nana-writing.ts", import.meta.url).href);
++const writingExtUrl = new URL("../extensions/nana-writing.ts", import.meta.url).href;
++const { default: writingExt, RULE_PATH, HEADING } = await import(writingExtUrl);
+ const { default: objectiveExt } = await import(new URL("../extensions/nana-objective.ts", import.meta.url).href);
++const { HEADING: OBJECTIVE_HEADING } = await import(new URL("../lib/objective.ts", import.meta.url).href);
+ const { WRITING_INJECT_CAP } = await import(new URL("../lib/writing-config.mjs", import.meta.url).href);
+ 
+-// Defense in depth beyond withRule's own try/finally below (which already restores after
+-// every fixture): a final synchronous safety net on process exit, so a bug in a fixture, or
+-// in withRule itself, can never leave the REAL tracked rule file holding test content. (This
+-// is not theoretical — an earlier version of this file had an un-awaited withRule and did
+-// exactly that; fixed, but the belt stays on top of the suspenders.)
+-const ORIGINAL_RULE_BYTES = fs.readFileSync(RULE_PATH);
+-process.on("exit", () => {
+-	try {
+-		if (!fs.readFileSync(RULE_PATH).equals(ORIGINAL_RULE_BYTES)) fs.writeFileSync(RULE_PATH, ORIGINAL_RULE_BYTES);
+-	} catch {
+-		try {
+-			fs.writeFileSync(RULE_PATH, ORIGINAL_RULE_BYTES);
+-		} catch {
+-			/* nothing more we can do synchronously at exit */
+-		}
+-	}
+-});
+-
+ const journal = path.join(home, "journal.jsonl");
+ const userCfg = path.join(home, ".pi", "agent", "nana-pack.json");
+-fs.writeFileSync(userCfg, JSON.stringify({ journal: { enabled: true, path: journal } }));
++const objectiveFile = path.join(home, "OBJECTIVE.md");
++fs.writeFileSync(userCfg, JSON.stringify({ journal: { enabled: true, path: journal }, objective: { path: objectiveFile } }));
++fs.writeFileSync(objectiveFile, "**Objective:** ship the writing trial.\n\n**Current priority:** close astra r2.\n");
+ 
+-function session(ext) {
++const tmps = [];
++function tempDir() {
+ 	const td = fs.mkdtempSync(path.join(os.tmpdir(), "writing-inject-cwd-"));
+-	const handlers = {};
+-	ext({ on: (name, fn) => { handlers[name] = fn; } });
+-	return { td, handlers, ctx: { cwd: td, hasUI: false, isProjectTrusted: () => true } };
++	tmps.push(td);
++	return td;
+ }
+ 
+-/** Run `fn` with the REAL rule file replaced by `content` (or removed/directory'd when fn
+- *  mutates it itself), restoring the ORIGINAL bytes afterward no matter what. ASYNC, and every
+- *  caller MUST await it — fn is async, and an un-awaited finally would restore the file before
+- *  fn's own writes land (caught the hard way: it left the real rule file holding a test marker). */
+-async function withRule(mutate, fn) {
+-	const original = fs.readFileSync(RULE_PATH);
+-	try {
+-		mutate();
+-		return await fn();
+-	} finally {
+-		fs.rmSync(RULE_PATH, { force: true, recursive: true });
+-		fs.writeFileSync(RULE_PATH, original);
+-	}
++/** A fresh extension instance over `opts` (e.g. { rulePath }), with recorded handlers. */
++function session(ext, opts) {
++	const td = tempDir();
++	const handlers = {};
++	ext({ on: (name, fn) => { handlers[name] = fn; } }, opts);
++	return { td, handlers, ctx: { cwd: td, hasUI: false, isProjectTrusted: () => true } };
+ }
+ 
+-/* --- (a) inject: the rule text follows the base prompt under its heading (R-751) ------ */
++/* --- (a) inject: the PRODUCTION DEFAULT — reads the real file, never writes it (R-751) - */
+ {
+-	const { td, handlers, ctx } = session(writingExt);
++	const { td, handlers, ctx } = session(writingExt); // no opts: production default, RULE_PATH
+ 	await handlers.session_start({ reason: "startup" }, ctx);
+ 	const r = await handlers.before_agent_start({ systemPrompt: "BASE" }, ctx);
+-	const expected = fs.readFileSync(RULE_PATH, "utf8");
+-	const ok =
+-		!!r?.systemPrompt.startsWith("BASE") &&
+-		r.systemPrompt.includes(`BASE\n\n${HEADING}\n\n${expected}`);
++	const expected = fs.readFileSync(RULE_PATH, "utf8"); // READ only
++	const ok = !!r?.systemPrompt.startsWith("BASE") && r.systemPrompt.includes(`BASE\n\n${HEADING}\n\n${expected}`);
+ 	// req: R-751
+-	check("inject: the rule text follows the base prompt under its heading", ok, r?.systemPrompt);
+-	fs.rmSync(td, { recursive: true, force: true });
++	check("inject: the rule text follows the base prompt under its heading (production default)", ok, r?.systemPrompt);
+ }
+ 
+-// every session_start reason injects (R-754's "every reason" half)
++/* --- every session_start reason injects, over a DISPOSABLE fixture (R-751, R-754) ------ */
+ for (const reason of ["startup", "new", "resume", "fork", "reload"]) {
+-	const { td, handlers, ctx } = session(writingExt);
++	const rulePath = path.join(tempDir(), "rule.md");
++	fs.writeFileSync(rulePath, "Disposable fixture text.\n");
++	const { td, handlers, ctx } = session(writingExt, { rulePath });
+ 	await handlers.session_start({ reason }, ctx);
+ 	const r = await handlers.before_agent_start({ systemPrompt: "BASE" }, ctx);
+ 	// req: R-751 R-754
+-	check(`inject: reason "${reason}" injects the rule`, !!r?.systemPrompt.includes(HEADING));
+-	fs.rmSync(td, { recursive: true, force: true });
++	check(`inject: reason "${reason}" injects the rule (disposable fixture)`, !!r?.systemPrompt.includes(HEADING) && r.systemPrompt.includes("Disposable fixture text."));
+ }
+ 
+-/* --- (b) unavailable: missing / unreadable / invalid UTF-8 (R-752) -------------------- */
+-for (const [label, cause, mutate] of [
+-	["missing file", "unreadable (ENOENT", () => fs.rmSync(RULE_PATH, { force: true })],
+-	["unreadable (path is a directory)", "unreadable (EISDIR", () => {
+-		fs.rmSync(RULE_PATH, { force: true, recursive: true });
+-		fs.mkdirSync(RULE_PATH);
++/* --- (b) unavailable: missing / a directory / invalid UTF-8, all disposable (R-752) ---- */
++for (const [label, cause, mk] of [
++	["missing file", "unreadable (ENOENT", (p) => p], // never created
++	["a directory in its place", "not a regular file", (p) => {
++		fs.mkdirSync(p);
++		return p;
++	}],
++	["not valid UTF-8", "not valid UTF-8", (p) => {
++		fs.writeFileSync(p, Buffer.from([0xff, 0xfe, 0xfd, 0x00, 0x01]));
++		return p;
+ 	}],
+-	["not valid UTF-8", "not valid UTF-8", () => fs.writeFileSync(RULE_PATH, Buffer.from([0xff, 0xfe, 0xfd, 0x00, 0x01]))],
+ ]) {
+-	await withRule(mutate, async () => {
+-		const before = fs.existsSync(journal) ? fs.readFileSync(journal, "utf-8").trim().split("\n").filter(Boolean).length : 0;
+-		const { td, handlers, ctx } = session(writingExt);
+-		await handlers.session_start({ reason: "startup" }, ctx);
+-		const r = await handlers.before_agent_start({ systemPrompt: "BASE" }, ctx);
+-		// req: R-752
+-		check(`unavailable: ${label} injects nothing and journals the cause`, r === undefined, JSON.stringify(r));
+-		const lines = fs.readFileSync(journal, "utf-8").trim().split("\n").filter(Boolean).map((l) => JSON.parse(l));
+-		const added = lines.slice(before);
+-		check(`unavailable: ${label} journal entry names the cause`, added.some((l) => l.event === "writing_rule_unavailable" && l.cause?.startsWith(cause)), JSON.stringify(added));
+-		fs.rmSync(td, { recursive: true, force: true });
+-	});
++	const rulePath = mk(path.join(tempDir(), "rule.md"));
++	const before = fs.existsSync(journal) ? fs.readFileSync(journal, "utf-8").trim().split("\n").filter(Boolean).length : 0;
++	const { handlers, ctx } = session(writingExt, { rulePath });
++	await handlers.session_start({ reason: "startup" }, ctx);
++	const r = await handlers.before_agent_start({ systemPrompt: "BASE" }, ctx);
++	// req: R-752
++	check(`unavailable: ${label} injects nothing and journals the cause`, r === undefined, JSON.stringify(r));
++	const lines = fs.readFileSync(journal, "utf-8").trim().split("\n").filter(Boolean).map((l) => JSON.parse(l));
++	const added = lines.slice(before);
++	// req: R-752
++	check(`unavailable: ${label} journal entry names the cause`, added.some((l) => l.event === "writing_rule_unavailable" && l.cause?.startsWith(cause)), JSON.stringify(added));
+ }
+ 
+-/* --- (c) cap: an oversized rule is cut and the cut is announced, plus its seal (R-753) - */
++/* --- (c) cap: an oversized rule is cut and announced, plus its seal (R-753) — disposable - */
+ // req: R-753
+ check("seal: WRITING_INJECT_CAP is 4000", WRITING_INJECT_CAP === 4000);
+ {
+-	const huge = "A".repeat(WRITING_INJECT_CAP * 2);
+-	await withRule(() => fs.writeFileSync(RULE_PATH, huge), () => {
+-		const r = buildBlock();
+-		const ok = r.block !== null && r.block.length <= WRITING_INJECT_CAP && r.block.includes(`cut at ${WRITING_INJECT_CAP} chars`);
+-		// req: R-753
+-		check("cap: an oversized rule is cut at the cap and the cut is announced", ok, r.block?.length);
+-	});
++	const rulePath = path.join(tempDir(), "rule.md");
++	fs.writeFileSync(rulePath, "A".repeat(WRITING_INJECT_CAP * 2));
++	const { handlers, ctx } = session(writingExt, { rulePath });
++	await handlers.session_start({ reason: "startup" }, ctx);
++	const r = await handlers.before_agent_start({ systemPrompt: "BASE" }, ctx);
++	const block = r?.systemPrompt.slice("BASE\n\n".length) ?? "";
++	const ok = block.length <= WRITING_INJECT_CAP && block.includes(`cut at ${WRITING_INJECT_CAP} chars`);
++	// req: R-753
++	check("cap: an oversized rule is cut at the cap and the cut is announced", ok, block.length);
+ }
+ 
+-/* --- (d) reload: an edited rule is injected after session_start reason reload (R-754) - */
+-await withRule(
+-	() => {},
+-	async () => {
+-		const marker = `MARKER-${Date.now()}`;
+-		const { td, handlers, ctx } = session(writingExt);
+-		await handlers.session_start({ reason: "startup" }, ctx);
+-		const r1 = await handlers.before_agent_start({ systemPrompt: "BASE" }, ctx);
+-		// req: R-754
+-		check("reload: the original rule is injected first", !r1?.systemPrompt.includes(marker));
+-		fs.writeFileSync(RULE_PATH, `${marker}\n`);
+-		await handlers.session_start({ reason: "reload" }, ctx);
+-		const r2 = await handlers.before_agent_start({ systemPrompt: "BASE" }, ctx);
+-		// req: R-754
+-		check("reload: an edited rule is injected after session_start reason reload", !!r2?.systemPrompt.includes(marker), r2?.systemPrompt);
+-		fs.rmSync(td, { recursive: true, force: true });
+-	},
++/* --- (d) reload: an edited DISPOSABLE rule is injected after session_start reason reload (R-754) --- */
++{
++	const rulePath = path.join(tempDir(), "rule.md");
++	fs.writeFileSync(rulePath, "Original text.\n");
++	const marker = `MARKER-${Date.now()}`;
++	const { handlers, ctx } = session(writingExt, { rulePath });
++	await handlers.session_start({ reason: "startup" }, ctx);
++	const r1 = await handlers.before_agent_start({ systemPrompt: "BASE" }, ctx);
++	// req: R-754
++	check("reload: the original rule is injected first", !r1?.systemPrompt.includes(marker) && r1?.systemPrompt.includes("Original text."));
++	fs.writeFileSync(rulePath, `${marker}\n`);
++	await handlers.session_start({ reason: "reload" }, ctx);
++	const r2 = await handlers.before_agent_start({ systemPrompt: "BASE" }, ctx);
++	// req: R-754
++	check("reload: an edited rule is injected after session_start reason reload", !!r2?.systemPrompt.includes(marker), r2?.systemPrompt);
++}
++
++/* ======================================================================================
++ * astra r2 MUST 1 — a FIFO or an oversized file must never hang or crash the process.
++ * Run in SUBPROCESSES with a time limit: a hang here must never hang this suite.
++ * ====================================================================================== */
++const runnerPath = path.join(tempDir(), "runner.mjs");
++fs.writeFileSync(
++	runnerPath,
++	`const [, , extUrl, rulePath] = process.argv;\n` +
++		`const { buildBlock } = await import(extUrl);\n` +
++		`const r = buildBlock(rulePath);\n` +
++		`console.log(JSON.stringify({ hasBlock: r.block !== null, cause: r.cause, len: r.block ? r.block.length : null }));\n`,
+ );
++const TIME_LIMIT_MS = 5000;
++
++{
++	const fifoPath = path.join(tempDir(), "fifo.md");
++	try {
++		spawnSync("mkfifo", [fifoPath]);
++	} catch {
++		/* platform without mkfifo — the check below reports it, not a crash */
++	}
++	const start = Date.now();
++	const r = spawnSync(process.execPath, ["--experimental-strip-types", runnerPath, writingExtUrl, fifoPath], {
++		encoding: "utf8",
++		timeout: TIME_LIMIT_MS,
++	});
++	const elapsed = Date.now() - start;
++	const out = (() => {
++		try {
++			return JSON.parse(r.stdout.trim().split("\n").pop());
++		} catch {
++			return null;
++		}
++	})();
++	const fifoOk = fs.existsSync(fifoPath) && !r.signal && elapsed < TIME_LIMIT_MS && out?.hasBlock === false && out?.cause?.includes("not a regular file");
++	// req: R-752
++	check("MUST 1 (subprocess): a FIFO with no writer is refused instantly, never read, never hangs", fifoOk, JSON.stringify({ signal: r.signal, elapsed, out, stderr: r.stderr }));
++}
++
++{
++	const bigPath = path.join(tempDir(), "big.md");
++	const fd = fs.openSync(bigPath, "w");
++	fs.writeSync(fd, Buffer.alloc(64 * 1024 * 1024, 0x41)); // 64 MiB of 'A' — one bounded write, not a giant JS string
++	fs.closeSync(fd);
++	const start = Date.now();
++	const r = spawnSync(process.execPath, ["--max-old-space-size=32", "--experimental-strip-types", runnerPath, writingExtUrl, bigPath], {
++		encoding: "utf8",
++		timeout: TIME_LIMIT_MS,
++	});
++	const elapsed = Date.now() - start;
++	const out = (() => {
++		try {
++			return JSON.parse(r.stdout.trim().split("\n").pop());
++		} catch {
++			return null;
++		}
++	})();
++	const bigOk = !r.signal && r.status === 0 && elapsed < TIME_LIMIT_MS && out?.hasBlock === true && out?.len <= WRITING_INJECT_CAP;
++	// req: R-753
++	check("MUST 1 (subprocess): a 64 MiB rule file under a 32 MiB heap cap does not crash, exits in time, block is capped", bigOk, JSON.stringify({ signal: r.signal, status: r.status, elapsed, out, stderr: r.stderr }));
++	fs.rmSync(bigPath, { force: true });
++}
+ 
+-/* --- (e) composition: nana-objective AND nana-writing both reach the model, each once -- */
+-// Amendment 1's own stated risk: "two extensions returning systemPrompt compose". Stub harness
+-// first (always runs): chain the handlers exactly as pi's emitBeforeAgentStart does — the LATER
+-// handler reads the EARLIER one's already-appended systemPrompt via the live event getter.
++/* ======================================================================================
++ * astra r2 MUST 3(d) — composition: a REAL objective seeded, base + objective + writing
++ * each appear EXACTLY ONCE, IN ORDER (objective registered before writing).
++ * ====================================================================================== */
+ {
++	const rulePath = path.join(tempDir(), "rule.md");
++	fs.writeFileSync(rulePath, "Compose fixture text.\n");
+ 	const objSession = session(objectiveExt);
+-	const { handlers: objHandlers, ctx: objCtx } = objSession;
+-	await objHandlers.session_start({ reason: "startup" }, objCtx); // no objective file: injects nothing, which is fine — this fixture is about COMPOSITION, not content
+-	const writingSession = session(writingExt);
+-	const { handlers: wHandlers, ctx: wCtx } = writingSession;
+-	await wHandlers.session_start({ reason: "startup" }, wCtx);
++	await objSession.handlers.session_start({ reason: "startup" }, objSession.ctx);
++	const writingSession = session(writingExt, { rulePath });
++	await writingSession.handlers.session_start({ reason: "startup" }, writingSession.ctx);
+ 	let prompt = "BASE";
+-	const r1 = await objHandlers.before_agent_start({ systemPrompt: prompt }, objCtx);
++	const r1 = await objSession.handlers.before_agent_start({ systemPrompt: prompt }, objSession.ctx);
+ 	if (r1?.systemPrompt !== undefined) prompt = r1.systemPrompt;
+-	const r2 = await wHandlers.before_agent_start({ systemPrompt: prompt }, wCtx);
++	const r2 = await writingSession.handlers.before_agent_start({ systemPrompt: prompt }, writingSession.ctx);
+ 	if (r2?.systemPrompt !== undefined) prompt = r2.systemPrompt;
+-	const expected = fs.readFileSync(RULE_PATH, "utf8");
++	const objOnce = prompt.split(OBJECTIVE_HEADING).length - 1 === 1;
++	const writingOnce = prompt.split(HEADING).length - 1 === 1;
++	const inOrder = prompt.indexOf(OBJECTIVE_HEADING) !== -1 && prompt.indexOf(OBJECTIVE_HEADING) < prompt.indexOf(HEADING);
+ 	check("compose (stub): base prompt survives", prompt.startsWith("BASE"));
+ 	// req: R-751
+-	check("compose (stub): the writing block appears exactly once", prompt.split(HEADING).length - 1 === 1);
+-	check("compose (stub): the writing text is present", prompt.includes(expected));
+-	fs.rmSync(objSession.td, { recursive: true, force: true });
+-	fs.rmSync(writingSession.td, { recursive: true, force: true });
++	check("compose (stub): base, objective and writing each appear exactly once, objective before writing", objOnce && writingOnce && inOrde

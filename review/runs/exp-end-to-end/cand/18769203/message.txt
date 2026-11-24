@@ -1,0 +1,18 @@
+187692033c17457b23acd2f6e72a735e4e6f4620
+Mon Oct 12 15:05:38 2026 -0400
+cc-hooks-windows: restore the status-message gate, pin pair 18b, decouple removeInstallerHooks cases
+
+installerTarget never read statusMessage, so a stale or hand-written entry carrying a
+different status message was mis-repaired or mis-recognized through shape alone; the
+knowledge entry with a mismatched statusMessage now reads as not-the-installer's-own
+again, matching main's dropped `settings.mjs:276` gate (R-653). A missing statusMessage
+(every pre-existing fixture and stale-repair seed) still falls through to the shape
+checks unchanged, so real stale entries this lane itself ever wrote keep repairing.
+
+Added the missing pure case rejecting the POSIX prefixed knowledge form when it carries
+`args` on win32 (pair 18b was the one seat-mutate survivor), and guarded the forced-win32
+removeInstallerHooks block with optional chaining so a wrong removal no longer crashes
+before its second case runs (pair 16 in the seat-mutate output).
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+

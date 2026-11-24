@@ -1,0 +1,742 @@
+diff --git a/README.md b/README.md
+index 9e5e127f..7a8b0b99 100644
+--- a/README.md
++++ b/README.md
+@@ -315,7 +315,7 @@ After first-look on a product-page lane, run `npm run outside-reader -- --from <
+ 
+ ## Tests
+ 
+-CI covers this repository's full suite. Builders run touched tests, push their last commit and stop without waiting for CI. The seat waits for the pushed tip's CI. A land uses passing unfiltered same-platform records unless the lane changes a workflow or the runner; otherwise it runs the local suite. CI lands refresh no runtime map, land product report or local suite record. Hand commands and fallback lands refresh those artifacts.
++CI covers this repository's full suite. Builders run touched tests, commit and report their branch, full tip and seat checks. Builders do not push. The seat pushes after verifying, then waits for the pushed tip's CI. A land uses passing unfiltered same-platform records unless the lane changes a workflow or the runner; otherwise it runs the local suite. CI lands refresh no runtime map, land product report or local suite record. Hand commands and fallback lands refresh those artifacts.
+ 
+ On a shared machine, run a fallback full suite with `npm run test:locked` (implemented by `scripts/test-locked.mjs`); it serializes full runs across worktrees. Add a path substring after `--` for an unlocked filtered run, such as `npm run test:locked -- packages/nana-pack/tests/test-locked.test.mjs`. Two runs reclaiming the same dead holder's lock at the same instant may both proceed; this can share CPU but cannot lose suite data.
+ 
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index fe6db055..9400d2f2 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -822,13 +822,13 @@ Reads: A-061 · packages/nana-pack/bin/pi-worker.mjs
+ | R-965 | WHEN the worktree has no affirmative pi trust record, lane mode shall print the trust notice before launch without refusing. | implemented | `packages/nana-pack/tests/worker-lane.test.mjs::missing trust prints notice before worker attempt`, `packages/nana-pack/tests/worker-lane.test.mjs::affirmative trust record suppresses notice` |
+ | R-966 | The pack documentation and working-pattern templates shall describe lane mode and its limits and state that local overrides belong after the marker region. | implemented | `packages/nana-pack/tests/templates-render.test.mjs::working pattern names lane launcher and keeps local overrides after marker region`, `packages/nana-pack/tests/templates-render.test.mjs::pack README documents lane preamble, write gap, ceiling, and trust notice` |
+ | R-3660 | WHEN pi-worker launches a pi or Claude Code builder, the child shall obtain no password or fixture-program invocation through git credential dispatch with inherited global, parameter, counted or askpass configuration, including conflicting Claude project settings. | implemented | `packages/nana-pack/tests/credential-strip.test.mjs::M1: builder children suppress fixture credential dispatch` |
+-| R-3661 | WHEN pi-review, claude-review or direct review-ledger run launches a reviewer, its spawn and Claude settings environment shall prevent git credential dispatch from obtaining a password or invoking the fixture helper or askpass. | implemented | `packages/nana-pack/tests/credential-strip.test.mjs::M2: reviewer entry points suppress fixture credential dispatch` |
++| R-3661 | WHEN pi-review, claude-review or direct review-ledger run launches a reviewer, its spawn and Claude settings environment shall prevent git credential dispatch from obtaining a password or invoking the fixture helper or askpass. | implemented | `packages/nana-pack/tests/credential-strip.test.mjs::M2: reviewer entry points suppress fixture credential dispatch`; direct Claude ledger fixture applies conflicting settings env before lookup (review round 1 fix) |
+ | R-3662 | WHEN a model child inherits unrelated git configuration in either environment form, the child shall preserve its effective setting. | implemented | `packages/nana-pack/tests/credential-strip.test.mjs::M3: unrelated inherited git configuration keeps its effect` |
+-| R-3663 | WHERE NANA_ROLE is worker or reviewer, the gate shall refuse the plan's direct credential and GitHub API command forms as a credential-rule floor despite allowPatterns, preserving existing unset-role policy and allowed near misses. | implemented | `packages/nana-pack/tests/credential-gate.test.mjs::M4: credential commands form a role-scoped non-exemptible floor` |
+-| R-3664 | The shipped builder guidance shall forbid builder pushes and require branch, full tip and seat-check reporting. | implemented | `packages/nana-pack/tests/credential-strip.test.mjs::M5: shipped builder guidance assigns pushes to the seat` |
++| R-3663 | WHERE NANA_ROLE is worker or reviewer, the gate shall refuse the plan's direct credential and GitHub API command forms as a credential-rule floor despite allowPatterns, preserving existing unset-role policy and allowed near misses. | implemented | `packages/nana-pack/tests/credential-gate.test.mjs::M4: credential commands form a role-scoped non-exemptible floor`; corpus includes spaced helper get commands and gh auth status --show-token, with erase/status/cache near misses |
++| R-3664 | The shipped builder guidance shall forbid builder pushes and require branch, full tip and seat-check reporting. | implemented | `packages/nana-pack/tests/credential-strip.test.mjs::M5: shipped builder guidance assigns pushes to the seat`; guidance scan includes root README Tests |
+ | R-3665 | The rulings shall replace the CI ruling with a 2026-11-02 ruling retaining CI substitution and assigning verified pushes and CI waiting to the seat, with installed and shared-source parity. | implemented | `packages/nana-pack/tests/credential-strip.test.mjs::M6: dated CI ruling and shared working pattern agree` |
+ | R-3666 | The credential strip shall use sealed git reset keys and values and environment names and values. | implemented | `packages/nana-pack/tests/credential-strip.test.mjs::M7: credential strip configuration seal` |
+-| R-3667 | The credential gate shall use one sealed credential pattern list. | implemented | `packages/nana-pack/tests/credential-gate.test.mjs::M7: credential gate pattern seal` |
++| R-3667 | The credential gate shall use one sealed credential pattern list. | implemented | `packages/nana-pack/tests/credential-gate.test.mjs::M7: credential gate pattern seal`; seal includes osxkeychain, manager-core, store, wincred and gh status token display |
+ | R-628 | The canonical builder preamble shall forbid pnpm, npm, and npx install, exec, add, and dlx operations at a worktree root. | implemented | `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble forbids the named package-manager operations at a worktree root` |
+ | R-1110 | The canonical builder preamble shall state the twelve original builder rules. | retired | Replaced 2026-11-01 by R-3436, which preserves the unchanged rules and replaces the local-full-suite and CI-wait instructions. |
+ | R-3436 | The builder preamble shall retain R-1110's unchanged rules, replace its three obsolete lines with touched-tests-before-commit, no builder pushes, and branch/full-SHA/seat-check reporting, and say to run the full suite unless the repository's AGENTS.md says CI covers it, with the lock and exit-code instructions, exactly once. | implemented | `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble carries: wrong code first`, `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble carries: must-meet tests and no other new test, with the seal-test exception`, `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble carries: await every async case`, `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble carries: CRLF and whitespace cases`, `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble carries: IDs from the brief's range`, `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble carries: no suite test runs a seat script`, `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble carries: no unnamed test deleted`, `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble carries: touched tests before each commit`, `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble carries: seat checks before DONE`, `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble carries: long output to a committed file`, `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble carries: no builder push`, `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble carries: branch tip and seat checks in the report`, `packages/nana-pack/tests/worker-lane.test.mjs::R-3436: the preamble runs the full suite unless AGENTS says CI covers it, and contains none of the replaced lines`; FEAT-008, replaces R-1110. |
+diff --git a/docs/code-map.md b/docs/code-map.md
+index f14be44b..6142502c 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -1813,13 +1813,13 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ ### `packages/nana-pack/bin/review-ledger.mjs`
+ 
+ - **purpose** — The review round cap as a hook for any launcher — `run` reserves a round around a command and records its verdict, `check` asks whether one would be admitted.
+-- **inputs** — argv (`run --item <slug> --out <file> [--tree <path>] [--role R] [--revision R] [--over-cap WHY] -- <cmd...>`, `check --item <slug> [--tree <path>] [--revision R]`, or `keep --item <slug> --into <dir> [--repo <path>]`), the reviewed tree's git state, the user-scope review ledger, review-movement.mjs's section for `--repo`'s HEAD, review-launch.mjs's command resolver, and worker-config.mjs's REVIEWER_CHILD_ENV
++- **inputs** — argv (`run --item <slug> --out <file> [--tree <path>] [--role R] [--revision R] [--over-cap WHY] -- <cmd...>`, `check --item <slug> [--tree <path>] [--revision R]`, or `keep --item <slug> --into <dir> [--repo <path>]`), the reviewed tree's git state, the user-scope review ledger, review-movement.mjs's section for `--repo`'s HEAD, review-launch.mjs's command resolver, reviewer child env, and Claude user/flag settings
+ - **outputs** — the child's stdout written to --out and the kept-text store, a recorded round, lane-folder copies from `keep` including tree-movement.md and its movement warning, the projection note on stdout for `check`, and admission, warning, unread-verdict, cannot-start and refusal lines on stderr
+-- **effects** — process (resolves and spawns the review command with reviewer child env and stdout piped, runs the reservation heartbeat and review-movement.mjs on keep, sets the exit code), disk (writes --out and the ledger's lock, reservation, kept text, tally and audit files, including a best-effort cannot-start line)
++- **effects** — process (resolves and spawns the review command with reviewer child env and stdout piped, runs the reservation heartbeat and review-movement.mjs on keep, sets the exit code), disk (writes --out and the ledger's lock, reservation, kept text, tally and audit files, including a best-effort cannot-start line; Claude children receive private temporary sealed flag settings with exit/watcher cleanup)
+ - **errors** — keep warns and never refuses over the movement; it exits 1 with no kept text unless it wrote the movement file. Other exits: 1 on a bad subcommand, a missing --out or `--`, a `--over-cap` on check, a refused admission or command start, an unwritable --out, a recorded empty verdict, or a non-zero / non-review-shaped result (only the latter returns the reservation with no round consumed); exit 0 otherwise
+ - **callers** — `packages/nana-pack/bin/claude-review.mjs`, `packages/nana-pack/tests/claude-review.test.mjs`, `packages/nana-pack/tests/keep-movement.test.mjs`, `packages/nana-pack/tests/path-spelling.test.mjs`, `packages/nana-pack/tests/review-launch.test.mjs`, `packages/nana-pack/tests/review-ledger-fixture.mjs`, `packages/nana-pack/tests/review-ledger-state.test.mjs`, `packages/nana-pack/tests/review-ledger-verdicts.test.mjs`, `packages/nana-pack/tests/review-ledger.test.mjs`, `packages/nana-pack/tests/review-timeline.test.mjs`, `packages/nana-pack/tests/win32-launch.test.mjs`
+-- **callees** — `packages/nana-pack/bin/review-launch.mjs`, `packages/nana-pack/bin/review-round.mjs`, `packages/nana-pack/bin/review-shape.mjs`, `packages/nana-pack/bin/worker-config.mjs`, `packages/nana-pack/lib/credential-strip.mjs`, `packages/nana-pack/lib/review-movement.mjs`
+-- **repo-code launches** — line 169: spawn
++- **callees** — `packages/nana-pack/bin/review-launch.mjs`, `packages/nana-pack/bin/review-round.mjs`, `packages/nana-pack/bin/review-shape.mjs`, `packages/nana-pack/bin/worker-config.mjs`, `packages/nana-pack/lib/claude-review-config.mjs`, `packages/nana-pack/lib/claude-settings-carry.mjs`, `packages/nana-pack/lib/credential-strip-config.mjs`, `packages/nana-pack/lib/credential-strip.mjs`, `packages/nana-pack/lib/json-text.mjs`, `packages/nana-pack/lib/lane-watcher.mjs`, `packages/nana-pack/lib/review-movement.mjs`
++- **repo-code launches** — line 213: spawn
+ 
+ ### `packages/nana-pack/bin/review-round.mjs`
+ 
+@@ -2099,7 +2099,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **outputs** — Claude command flags, reviewer tool lists, REVIEW_SLOT, STANDARD_HEADING, REVIEWER_SENTENCE and renderReviewerSentence().
+ - **effects** — none
+ - **errors** — none
+-- **callers** — `packages/nana-pack/bin/claude-review.mjs`, `packages/nana-pack/bin/pi-worker.mjs`, `packages/nana-pack/tests/claude-review.test.mjs`, `packages/nana-pack/tests/visual-reader.test.mjs`, `packages/nana-pack/tests/worker-claude.test.mjs`, `scripts/visual-reader.mjs`
++- **callers** — `packages/nana-pack/bin/claude-review.mjs`, `packages/nana-pack/bin/pi-worker.mjs`, `packages/nana-pack/bin/review-ledger.mjs`, `packages/nana-pack/tests/claude-review.test.mjs`, `packages/nana-pack/tests/visual-reader.test.mjs`, `packages/nana-pack/tests/worker-claude.test.mjs`, `scripts/visual-reader.mjs`
+ - **callees** — —
+ 
+ ### `packages/nana-pack/lib/claude-settings-carry.mjs`
+@@ -2109,7 +2109,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **outputs** — Settings object, source, effort and value-free carry diagnostic; private flag settings file.
+ - **effects** — disk (reads user settings and writes mode-0600 flag settings)
+ - **errors** — Read and parse failures become carry diagnostics; writes throw.
+-- **callers** — `packages/nana-pack/bin/claude-review.mjs`, `packages/nana-pack/bin/pi-worker.mjs`
++- **callers** — `packages/nana-pack/bin/claude-review.mjs`, `packages/nana-pack/bin/pi-worker.mjs`, `packages/nana-pack/bin/review-ledger.mjs`
+ - **callees** — `packages/nana-pack/bin/worker-config.mjs`, `packages/nana-pack/lib/json-text.mjs`
+ 
+ ### `packages/nana-pack/lib/claude-transcript.mjs`
+@@ -2159,7 +2159,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **outputs** — Named credential configuration constants.
+ - **effects** — none
+ - **errors** — none
+-- **callers** — `packages/nana-pack/lib/credential-strip.mjs`, `packages/nana-pack/tests/credential-strip.test.mjs`
++- **callers** — `packages/nana-pack/bin/review-ledger.mjs`, `packages/nana-pack/lib/credential-strip.mjs`, `packages/nana-pack/tests/credential-strip.test.mjs`
+ - **callees** — —
+ 
+ ### `packages/nana-pack/lib/credential-strip.mjs`
+@@ -2331,7 +2331,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **outputs** — The parsed value, a safe parse-failure classification without parser text, and the shared repair sentences in config-failure detail.
+ - **effects** — none
+ - **errors** — parseJsonBytes and parseJsonText expose SyntaxError; jsonErrorPlace returns null when no place is reported.
+-- **callers** — `packages/nana-knowledge/lib/sources-file.mjs`, `packages/nana-knowledge/tests/sources-file.test.mjs`, `packages/nana-pack/bin/nana-profile.mjs`, `packages/nana-pack/bin/nana-roster.mjs`, `packages/nana-pack/lib/adoption.mjs`, `packages/nana-pack/lib/claude-settings-carry.mjs`, `packages/nana-pack/lib/config.ts`, `packages/nana-pack/lib/objective.ts`, `packages/nana-pack/lib/pack-config-write.mjs`, `packages/nana-pack/lib/profile-guards.mjs`, `packages/nana-pack/lib/profile-store.mjs`, `packages/nana-pack/tests/config-gate-fallback.test.mjs`, `packages/nana-pack/tests/config-project-gate-fallback.test.mjs`, `packages/nana-pack/tests/lane-class.test.mjs`, `packages/nana-pack/tests/pack-config-utf16.test.mjs`, `packages/nana-pack/tests/profile-fixture.mjs`, `packages/nana-pack/tests/profile-store-guards.test.mjs`, `packages/nana-pack/tests/profile-store.test.mjs`, `packages/nana-setup/lib/doctor.mjs`, `packages/nana-setup/lib/project.mjs`, `packages/nana-setup/lib/steps.mjs`, `packages/nana-setup/tests/doctor-knowledge.test.mjs`, `packages/nana-setup/tests/pi-registration.test.mjs`
++- **callers** — `packages/nana-knowledge/lib/sources-file.mjs`, `packages/nana-knowledge/tests/sources-file.test.mjs`, `packages/nana-pack/bin/nana-profile.mjs`, `packages/nana-pack/bin/nana-roster.mjs`, `packages/nana-pack/bin/review-ledger.mjs`, `packages/nana-pack/lib/adoption.mjs`, `packages/nana-pack/lib/claude-settings-carry.mjs`, `packages/nana-pack/lib/config.ts`, `packages/nana-pack/lib/objective.ts`, `packages/nana-pack/lib/pack-config-write.mjs`, `packages/nana-pack/lib/profile-guards.mjs`, `packages/nana-pack/lib/profile-store.mjs`, `packages/nana-pack/tests/config-gate-fallback.test.mjs`, `packages/nana-pack/tests/config-project-gate-fallback.test.mjs`, `packages/nana-pack/tests/lane-class.test.mjs`, `packages/nana-pack/tests/pack-config-utf16.test.mjs`, `packages/nana-pack/tests/profile-fixture.mjs`, `packages/nana-pack/tests/profile-store-guards.test.mjs`, `packages/nana-pack/tests/profile-store.test.mjs`, `packages/nana-setup/lib/doctor.mjs`, `packages/nana-setup/lib/project.mjs`, `packages/nana-setup/lib/steps.mjs`, `packages/nana-setup/tests/doctor-knowledge.test.mjs`, `packages/nana-setup/tests/pi-registration.test.mjs`
+ - **callees** — —
+ 
+ ### `packages/nana-pack/lib/known-bug-digest-config.mjs`
+@@ -2452,7 +2452,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **outputs** — watcher launch status and completed cleanup
+ - **effects** — process (starts the hop, polls pids, may end one POSIX builder group and runs git), disk (removes lane temp files, appends an end record and may release one lock)
+ - **errors** — launch errors reach the caller callback; watch and cleanup failures are contained
+-- **callers** — `packages/nana-pack/bin/claude-review.mjs`, `packages/nana-pack/bin/pi-worker.mjs`, `packages/nana-pack/lib/lane-watcher-child.mjs`, `packages/nana-pack/tests/lane-watcher.test.mjs`
++- **callers** — `packages/nana-pack/bin/claude-review.mjs`, `packages/nana-pack/bin/pi-worker.mjs`, `packages/nana-pack/bin/review-ledger.mjs`, `packages/nana-pack/lib/lane-watcher-child.mjs`, `packages/nana-pack/tests/lane-watcher.test.mjs`
+ - **callees** — `packages/nana-pack/bin/worker-config.mjs`, `packages/nana-pack/lib/build-records.mjs`, `packages/nana-pack/lib/lane-lock.mjs`, `packages/nana-pack/lib/process-tree.mjs`
+ 
+ ### `packages/nana-pack/lib/main-ci.mjs`
+@@ -3343,7 +3343,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **errors** — Assertion failures set exit 1; fixture setup failures throw.
+ - **callers** — —
+ - **callees** — `packages/nana-pack/bin/review-launch.mjs`, `packages/nana-pack/bin/worker-config.mjs`, `packages/nana-pack/lib/credential-strip-config.mjs`, `packages/nana-pack/lib/credential-strip.mjs`, `packages/nana-pack/tests/fake-pi.mjs`, `packages/nana-pack/tests/tmp-dir.mjs`, `packages/nana-setup/lib/paths.mjs`, `packages/nana-setup/lib/steps.mjs`
+-- **repo-code launches** — line 44: spawnSync; binding line 117; binding line 133
++- **repo-code launches** — line 44: spawnSync; binding line 117; binding line 135
+ 
+ ### `packages/nana-pack/tests/display-surfaces.test.mjs`
+ 
+diff --git a/docs/known-bugs/FEAT-006.md b/docs/known-bugs/FEAT-006.md
+index 1c754500..185efc89 100644
+--- a/docs/known-bugs/FEAT-006.md
++++ b/docs/known-bugs/FEAT-006.md
+@@ -7,6 +7,12 @@
+ - Builder credential strip (builder-credential-strip, plan): managed Claude policy can supply environment above flag settings.
+ - Builder credential strip (builder-credential-strip, plan): Claude Code builders and reviewers do not run the pi text gate.
+ - Builder credential strip (builder-credential-strip, plan): the gate floor remains advisory by load path; unattended enforcement belongs to the container layer.
++- Builder credential strip (builder-credential-strip, review round 1): scripts can still invoke helpers or credential stores directly; the strip covers only git dispatch.
++- Builder credential strip (builder-credential-strip, review round 1): the older branch-push and draft-PR ruling still reaches builders; the newer no-builder-push ruling governs.
++- Builder credential strip (builder-credential-strip, review round 1): a bad GIT_CONFIG_COUNT makes pi-worker print a stack trace; git also refuses that environment.
++- Builder credential strip (builder-credential-strip, review round 1): outside-reader, visual-reader and bare pi-watchdog model launches remain unstripped, outside the planned launch list.
++- Builder credential strip (builder-credential-strip, review round 1): the five plan residuals remain accurate; Claude worktree-settings, desktop-host and managed-policy limits remain recorded.
++- Builder credential strip (builder-credential-strip, review round 1): the land review confirmed other controls, seat exclusion, push ownership and prior mutation/install evidence; no further harm found.
+ 
+ - Roster: for a lane, the Windows evidence is a fake pi package in CI. No real pi has run a lane through the new launch on Windows. Since install-check-review-launch, CI's Windows install check runs a real pi review through both installed pi-review launchers. That review runs offline with a test model; no real model has reviewed there. The launchers refuse pi.dev's managed install, pnpm and Volta 2 with a named reason. On Windows, review-ledger run now starts an npm-installed pi too. Since review-ledger-run-win-launch, it starts an npm-installed claude there as well. The launchers retry a refusal like any failed attempt. A test pins that pi-worker writes the refusal to its output file; none pins pi-review's write. The tests-first reds never ran alone on Windows, because the pull request had merge conflicts. No row pins that a non-lane pi-worker reads no roster. The frozen desk refuses to save a user file holding a roster.
+ - Seat guide: a rule line cannot prove a seat obeys it; only the owner's Windows seat will show that. An unattended Claude Code session stops background commands after 30 minutes by default, so a seat there would lose a long build. A pi seat waits on its one foreground command. Two plan review notes stay as they are. The runtime table names only the two older Claude rules. The guide's line on the seat's own fixes covers one-line fixes only.
+diff --git a/docs/reviews/builder-credential-strip-2026-11-02/build-2-baseline.txt b/docs/reviews/builder-credential-strip-2026-11-02/build-2-baseline.txt
+new file mode 100644
+index 00000000..a954df52
+--- /dev/null
++++ b/docs/reviews/builder-credential-strip-2026-11-02/build-2-baseline.txt
+@@ -0,0 +1,9 @@
++command: node <temp>\credential-baseline-t3HcGO\scripts\test.mjs packages/nana-pack/tests/context-anatomy.test.mjs
++NANA_WORKTREE_ROOT: cleared
++FAIL  packages/nana-pack/tests/context-anatomy.test.mjs  10 pass, 1 fail  60.1s  — exit 1
++      | FAIL R-3211: reviewer carries only allowed settings and cleans normal failure and signal exits AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++
++1 files: 0 PASS, 1 FAIL, 0 SKIP, 0 WARN · checks: 10 pass, 1 fail, 0 skip · 60.1s
++failed: packages/nana-pack/tests/context-anatomy.test.mjs
++
++exit: 1
+diff --git a/docs/reviews/builder-credential-strip-2026-11-02/build-2-checks.mjs b/docs/reviews/builder-credential-strip-2026-11-02/build-2-checks.mjs
+new file mode 100644
+index 00000000..ad504674
+--- /dev/null
++++ b/docs/reviews/builder-credential-strip-2026-11-02/build-2-checks.mjs
+@@ -0,0 +1,29 @@
++// Local acceptance checks; the suite never imports this evidence script.
++import { spawnSync } from 'node:child_process';
++const checks = [
++  ['npm', ['run', 'map:check']],
++  ['npm', ['run', 'readme:check']],
++  ['node', ['scripts/requirements-trace.mjs']],
++  ['node', ['scripts/requirements-tree.mjs', '--check']],
++  ['node', ['scripts/known-bugs.mjs', '--root', '.']],
++  ['node', ['scripts/identity-scan.mjs', '--root', '.']],
++];
++let failed = false;
++for (const [command, args] of checks) {
++  console.log(`command: ${command} ${args.join(' ')}`);
++  const result = command === 'npm' && process.platform === 'win32'
++    ? spawnSync(process.env.ComSpec, ['/d', '/s', '/c', `npm ${args.join(' ')}`], { encoding: 'utf8', timeout: 60_000 })
++    : spawnSync(command === 'node' ? process.execPath : command, args, { encoding: 'utf8', timeout: 60_000 });
++  process.stdout.write((result.stdout ?? '') + (result.stderr ?? ''));
++  console.log(`exit: ${result.status ?? result.error?.code ?? result.signal}`);
++  if (result.status !== 0) failed = true;
++}
++const diff = spawnSync('git', ['diff', process.argv[2] ?? 'HEAD', '--unified=0', '--', 'README.md', 'docs/known-bugs/FEAT-006.md'], { encoding: 'utf8', timeout: 10_000 });
++console.log(`new prose diff exit: ${diff.status}`);
++const prose = (diff.stdout ?? '').split('\n').filter(line => line.startsWith('+') && !line.startsWith('+++')).map(line => line.slice(1)).join('\n');
++console.log('command: nana-writing on new README and NOTE lines');
++const writing = spawnSync(process.execPath, ['packages/nana-pack/bin/nana-writing.mjs'], { input: prose, encoding: 'utf8', timeout: 10_000 });
++process.stdout.write((writing.stdout ?? '') + (writing.stderr ?? ''));
++console.log(`exit: ${writing.status}`);
++if (diff.status !== 0 || writing.status !== 0 || !writing.stdout?.includes('over=0 passive=0 banned=0')) failed = true;
++process.exitCode = failed ? 1 : 0;
+diff --git a/docs/reviews/builder-credential-strip-2026-11-02/build-2-checks.txt b/docs/reviews/builder-credential-strip-2026-11-02/build-2-checks.txt
+new file mode 100644
+index 00000000..71e4a616
+--- /dev/null
++++ b/docs/reviews/builder-credential-strip-2026-11-02/build-2-checks.txt
+@@ -0,0 +1,45 @@
++command: node docs/reviews/builder-credential-strip-2026-11-02/build-2-checks.mjs
++NANA_WORKTREE_ROOT: cleared
++command: npm run map:check
++
++> nana-pi@0.5.0 map:check
++> node scripts/code-map.mjs --check
++
++code map: 595 modules over scripts, apps/desk, apps/bench, apps/hive, packages/nana-pack/lib, packages/nana-pack/bin, packages/nana-pack/extensions, packages/nana-knowledge/lib, packages/nana-knowledge/bin, packages/nana-knowledge/extensions, packages/nana-stage/lib, packages/nana-stage/extensions, packages/nana-setup/lib, packages/nana-setup/bin, packages/nana-setup/claude/hooks, packages/nana-pack/tests, packages/nana-knowledge/tests, packages/nana-stage/tests, packages/nana-setup/tests, apps/desk/test, apps/bench/test; 0 without a usable contract header; 3 exempt; 0 problem(s)
++exit: 0
++command: npm run readme:check
++
++> nana-pi@0.5.0 readme:check
++> node scripts/readme-check.mjs
++
++readme: 1064 claims checked; 0 problem(s)
++exit: 0
++command: node scripts/requirements-trace.mjs
++requirements: 2441 total (2185 implemented · 7 planned · 54 retired · 190 untested · 5 violated); 2185 traced by tests
++ears: 0 rows off form (allowance 0)
++(node:26992) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///<worktree>/templates/typescript/template/tests/requirements-trace.ts is not specified and it doesn't parse as CommonJS.
++Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
++To eliminate this warning, add "type": "module" to <worktree>\package.json.
++(Use `node --trace-warnings ...` to show where the warning was created)
++exit: 0
++command: node scripts/requirements-tree.mjs --check
++requirements tree: 0 problems; rows 2441; features 43
++deliverables: 21 of 23 made and read by code, 21 more parked
++exit: 0
++command: node scripts/known-bugs.mjs --root .
++FEAT-013.md: size: bytes=51503 lines=205
++summary names=0 sizes=1
++(node:25484) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///<worktree>/templates/typescript/template/tests/requirements-trace.ts is not specified and it doesn't parse as CommonJS.
++Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
++To eliminate this warning, add "type": "module" to <worktree>\package.json.
++(Use `node --trace-warnings ...` to show where the warning was created)
++exit: 0
++command: node scripts/identity-scan.mjs --root .
++summary files=6061 findings=0 totals=5,0,0,4
++exit: 0
++new prose diff exit: 0
++command: nana-writing on new README and NOTE lines
++summary sentences=13 words=210 over=0 passive=0 banned=0 verdict=n/a identifiers=0
++exit: 0
++
++exit: 0
+diff --git a/docs/reviews/builder-credential-strip-2026-11-02/build-2-compat.txt b/docs/reviews/builder-credential-strip-2026-11-02/build-2-compat.txt
+new file mode 100644
+index 00000000..d605fabd
+--- /dev/null
++++ b/docs/reviews/builder-credential-strip-2026-11-02/build-2-compat.txt
+@@ -0,0 +1,15 @@
++command: node scripts/test.mjs packages/nana-pack/tests/claude-review.test.mjs packages/nana-pack/tests/context-anatomy.test.mjs packages/nana-pack/tests/review-ledger.test.mjs packages/nana-pack/tests/review-ledger-launch.test.mjs packages/nana-pack/tests/review-ledger-state.test.mjs packages/nana-pack/tests/review-ledger-verdicts.test.mjs packages/nana-pack/tests/readme-check.test.mjs
++NANA_WORKTREE_ROOT: cleared
++PASS  packages/nana-pack/tests/claude-review.test.mjs           11 pass  29.2s
++FAIL  packages/nana-pack/tests/context-anatomy.test.mjs         10 pass, 1 fail  61.0s  — exit 1
++      | FAIL R-3211: reviewer carries only allowed settings and cleans normal failure and signal exits AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++PASS  packages/nana-pack/tests/readme-check.test.mjs            11 pass  0.8s
++PASS  packages/nana-pack/tests/review-ledger-launch.test.mjs    32 pass  91.5s
++PASS  packages/nana-pack/tests/review-ledger-state.test.mjs     96 pass  105.1s
++PASS  packages/nana-pack/tests/review-ledger-verdicts.test.mjs  19 pass  94.2s
++PASS  packages/nana-pack/tests/review-ledger.test.mjs           23 pass, 1 skip  39.8s
++
++7 files: 6 PASS, 1 FAIL, 0 SKIP, 0 WARN · checks: 202 pass, 1 fail, 1 skip · 422.3s
++failed: packages/nana-pack/tests/context-anatomy.test.mjs
++
++exit: 1
+diff --git a/docs/reviews/builder-credential-strip-2026-11-02/build-2-evidence.mjs b/docs/reviews/builder-credential-strip-2026-11-02/build-2-evidence.mjs
+new file mode 100644
+index 00000000..f325fb65
+--- /dev/null
++++ b/docs/reviews/builder-credential-strip-2026-11-02/build-2-evidence.mjs
+@@ -0,0 +1,40 @@
++// Run only fixture tests and local checks; keep portable evidence without home paths.
++import { spawnSync } from 'node:child_process';
++import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
++import { homedir, tmpdir } from 'node:os';
++import { join, resolve } from 'node:path';
++const [file, ...args] = process.argv.slice(2);
++if (file === '--normalize') {
++  for (const name of args) {
++    const target = new URL(name, import.meta.url);
++    writeFileSync(target, readFileSync(target, 'utf8').replace(/[ \t]+$/gm, ''));
++  }
++  console.log(`normalized ${args.length} evidence files; trailing output whitespace only`);
++  process.exit(0);
++}
++const env = { ...process.env };
++delete env.NANA_WORKTREE_ROOT;
++let scratch;
++if (args[0] === '--baseline') {
++  args.shift();
++  scratch = mkdtempSync(join(tmpdir(), 'credential-baseline-'));
++  const archive = spawnSync('git', ['archive', '--format=tar', `--output=${join(scratch, 'baseline.tar')}`, 'HEAD']);
++  console.log(`baseline archive exit: ${archive.status}`);
++  if (archive.status !== 0) process.exit(1);
++  const extract = spawnSync('tar', ['-xf', 'baseline.tar'], { cwd: scratch });
++  console.log(`baseline extract exit: ${extract.status}`);
++  if (extract.status !== 0) process.exit(1);
++  args[0] = join(scratch, args[0]);
++}
++const result = spawnSync(process.execPath, args, { env, encoding: 'utf8', timeout: 600_000, maxBuffer: 16 * 1024 * 1024 });
++let text = `command: node ${args.join(' ')}\nNANA_WORKTREE_ROOT: cleared\n${result.stdout ?? ''}${result.stderr ?? ''}`;
++for (const [source, label] of [[resolve('.'), '<worktree>'], [tmpdir(), '<temp>'], [homedir(), '<home>'], [process.env.ProgramFiles, '<program-files>']]) {
++  if (!source) continue;
++  for (const variant of [source, source.replaceAll('\\', '/'), source.replaceAll('\\', '\\\\')]) text = text.split(variant).join(label);
++}
++text += `\nexit: ${result.status ?? result.error?.code ?? result.signal}\n`;
++text = text.replace(/[ \t]+$/gm, '');
++writeFileSync(new URL(file, import.meta.url), text);
++if (scratch) rmSync(scratch, { recursive: true, force: true });
++console.log(text.split('\n').filter(line => /^(PASS  |FAIL  |Total|exit:|summary|command:)/.test(line)).join('\n'));
++process.exitCode = result.status ?? 1;
+diff --git a/docs/reviews/builder-credential-strip-2026-11-02/build-2-green.txt b/docs/reviews/builder-credential-strip-2026-11-02/build-2-green.txt
+new file mode 100644
+index 00000000..904240ce
+--- /dev/null
++++ b/docs/reviews/builder-credential-strip-2026-11-02/build-2-green.txt
+@@ -0,0 +1,293 @@
++command: node scripts/test.mjs --verbose packages/nana-pack/tests/credential-strip.test.mjs packages/nana-pack/tests/credential-gate.test.mjs packages/nana-pack/tests/gate-corpus.test.mjs
++NANA_WORKTREE_ROOT: cleared
++PASS M4: credential commands form a role-scoped non-exemptible floor
++PASS M7: credential gate pattern seal
++(node:21348) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///<worktree>/packages/nana-pack/extensions/nana-gate.ts is not specified and it doesn't parse as CommonJS.
++Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
++To eliminate this warning, add "type": "module" to <worktree>\packages\nana-pack\package.json.
++(Use `node --trace-warnings ...` to show where the warning was created)
++PASS  packages/nana-pack/tests/credential-gate.test.mjs   2 pass  4.5s
++  installed temporary PATH launchers: win32; fixture helper and askpass only
++  fixture plain-worker/global: parent password=true; child password=false; helper/askpass=false
++  fixture plain-worker/parameters: parent password=true; child password=false; helper/askpass=false
++  fixture plain-worker/counted: parent password=true; child password=false; helper/askpass=false
++  fixture plain-worker/git-askpass: parent password=true; child password=false; helper/askpass=false
++  fixture plain-worker/core-askpass: parent password=true; child password=false; helper/askpass=false
++  fixture plain-worker/ssh-askpass: parent password=true; child password=false; helper/askpass=false
++  fixture pi-worker/global: parent password=true; child password=false; helper/askpass=false
++  fixture pi-worker/parameters: parent password=true; child password=false; helper/askpass=false
++  fixture pi-worker/counted: parent password=true; child password=false; helper/askpass=false
++  fixture pi-worker/git-askpass: parent password=true; child password=false; helper/askpass=false
++  fixture pi-worker/core-askpass: parent password=true; child password=false; helper/askpass=false
++  fixture pi-worker/ssh-askpass: parent password=true; child password=false; helper/askpass=false
++  fixture claude-worker/global: parent password=true; child password=false; helper/askpass=false
++  fixture claude-worker/parameters: parent password=true; child password=false; helper/askpass=false
++  fixture claude-worker/counted: parent password=true; child password=false; helper/askpass=false
++  fixture claude-worker/git-askpass: parent password=true; child password=false; helper/askpass=false
++  fixture claude-worker/core-askpass: parent password=true; child password=false; helper/askpass=false
++  fixture claude-worker/ssh-askpass: parent password=true; child password=false; helper/askpass=false
++PASS M1: builder children suppress fixture credential dispatch
++  fixture pi-review/global: parent password=true; child password=false; helper/askpass=false
++  fixture pi-review/parameters: parent password=true; child password=false; helper/askpass=false
++  fixture pi-review/counted: parent password=true; child password=false; helper/askpass=false
++  fixture pi-review/git-askpass: parent password=true; child password=false; helper/askpass=false
++  fixture pi-review/core-askpass: parent password=true; child password=false; helper/askpass=false
++  fixture pi-review/ssh-askpass: parent password=true; child password=false; helper/askpass=false
++  fixture claude-review/global: parent password=true; child password=false; helper/askpass=false
++  fixture claude-review/parameters: parent password=true; child password=false; helper/askpass=false
++  fixture claude-review/counted: parent password=true; child password=false; helper/askpass=false
++  fixture claude-review/git-askpass: parent password=true; child password=false; helper/askpass=false
++  fixture claude-review/core-askpass: parent password=true; child password=false; helper/askpass=false
++  fixture claude-review/ssh-askpass: parent password=true; child password=false; helper/askpass=false
++  fixture ledger/global: parent password=true; child password=false; helper/askpass=false
++  fixture ledger/parameters: parent password=true; child password=false; helper/askpass=false
++  fixture ledger/counted: parent password=true; child password=false; helper/askpass=false
++  fixture ledger/git-askpass: parent password=true; child password=false; helper/askpass=false
++  fixture ledger/core-askpass: parent password=true; child password=false; helper/askpass=false
++  fixture ledger/ssh-askpass: parent password=true; child password=false; helper/askpass=false
++  fixture ledger-claude/global: parent password=true; child password=false; helper/askpass=false
++  fixture ledger-claude/parameters: parent password=true; child password=false; helper/askpass=false
++  fixture ledger-claude/counted: parent password=true; child password=false; helper/askpass=false
++  fixture ledger-claude/git-askpass: parent password=true; child password=false; helper/askpass=false
++  fixture ledger-claude/core-askpass: parent password=true; child password=false; helper/askpass=false
++  fixture ledger-claude/ssh-askpass: parent password=true; child password=false; helper/askpass=false
++PASS M2: reviewer entry points suppress fixture credential dispatch
++PASS M3: unrelated inherited git configuration keeps its effect
++PASS M5: shipped builder guidance assigns pushes to the seat
++PASS M6: dated CI ruling and shared working pattern agree
++PASS M7: credential strip configuration seal
++PASS  packages/nana-pack/tests/credential-strip.test.mjs  6 pass  86.3s
++PASS built-in BLOCK: "rm -rf /tmp/x"
++PASS built-in BLOCK: "rm -fr ../x"
++PASS built-in BLOCK: "rm -Rf ../x"
++PASS built-in BLOCK: "rm -r -f ../x"
++PASS built-in BLOCK: "rm --recursive ../x"
++PASS built-in BLOCK: "rm --force ../x"
++PASS built-in BLOCK: "rm --no-preserve-root -r /"
++PASS built-in BLOCK: "sudo ls"
++PASS built-in BLOCK: "git push --force"
++PASS built-in BLOCK: "git push -f origin feat"
++PASS built-in BLOCK: "git reset --hard"
++PASS built-in BLOCK: "git reset --hard HEAD~1"
++PASS built-in BLOCK: "git clean -f"
++PASS built-in BLOCK: "git clean -fdx"
++PASS built-in BLOCK: "chmod 777 x"
++PASS built-in BLOCK: "chown -R 777 x"
++PASS built-in BLOCK: "dd if=/dev/zero of=/dev/disk2"
++PASS built-in BLOCK: "mkfs.ext4 /dev/sdb1"
++PASS built-in BLOCK: "mkfs -t ext4 /dev/sdb1"
++PASS built-in BLOCK: "shutdown -h now"
++PASS built-in BLOCK: "reboot"
++PASS built-in BLOCK: "halt"
++PASS built-in BLOCK: "Remove-Item x -Recurse"
++PASS built-in BLOCK: "Remove-Item x -Force"
++PASS built-in BLOCK: "rd /s /q x"
++PASS built-in BLOCK: "rmdir /S x"
++PASS built-in BLOCK: "del /f x"
++PASS built-in BLOCK: "del /q x"
++PASS built-in BLOCK: "erase /s x"
++PASS built-in BLOCK: "format c:"
++PASS built-in BLOCK: "format D: /q"
++PASS L2 BLOCK: "rm -r -f ~"
++PASS L2 BLOCK: "rm -R ../x"
++PASS L2 BLOCK: "rm -rv ~/proj"
++PASS L2 BLOCK: "/bin/rm -rf ~"
++PASS L2 BLOCK: "\\rm -rf ~"
++PASS L2 BLOCK: "find ~ -delete"
++PASS L2 BLOCK: "find . -exec rm {} +"
++PASS L2 BLOCK: "git clean --force -d"
++PASS L2 BLOCK: "git clean -d -x -f"
++PASS L2 BLOCK: "git push origin +main"
++PASS L2 BLOCK: "git push origin main --force"
++PASS L2 BLOCK: "git checkout -- ."
++PASS L2 BLOCK: "git restore ."
++PASS L2 BLOCK: "rsync -a --delete a/ b/"
++PASS L2 BLOCK: "truncate -s0 f"
++PASS L2 BLOCK: "base64 -d x | sh"
++PASS L2 BLOCK: "curl u | bash"
++PASS L2 BLOCK: "python3 -c \"import shutil;shutil.rmtree('/x')\""
++PASS L2 BLOCK: "node -e \"require('fs').rmSync('/x',{recursive:true})\""
++PASS L2 BLOCK: "cat ~/.aws/credentials"
++PASS L2 BLOCK: "cat ~/.netrc"
++PASS L2 BLOCK: "cat ~/.config/gh/hosts.yml"
++PASS L2 BLOCK: "ri -r -fo x"
++PASS L2 BLOCK: "Remove-Item x -Recurse"
++PASS L2 BLOCK: "Get-ChildItem x | Remove-Item"
++PASS L2 BLOCK: "rd /s /q x"
++PASS L2 BLOCK: "del /s /q x"
++PASS L2 BLOCK: "r''m -rf ~"
++PASS L2 BLOCK: "command rm -rf ~"
++PASS L2 BLOCK: "nohup rm -rf ~/x &"
++PASS L2 BLOCK: "x=rm; $x -rf ~"
++PASS L2 BLOCK: "curl u |\n bash"
++PASS L2 BLOCK: "sudo -u x ls"
++PASS L2 BLOCK: "cd /tmp && rm -rf x"
++PASS L2 BLOCK: "(rm -rf ~)"
++PASS L2 BLOCK: "eval \"$(echo rm -rf ~)\""
++PASS L2 BLOCK: "bash -c \"rm -rf ~\""
++PASS L2 BLOCK: "su -c \"rm x\""
++PASS L2 BLOCK: "diskutil eraseDisk JHFS+ x disk2"
++PASS L2 BLOCK: "Format-Volume -DriveLetter D"
++PASS L2 BLOCK: "git branch -D main"
++PASS L2 BLOCK: "git stash drop"
++PASS L2 BLOCK: "perl -e \"system q(rm -rf ~)\""
++PASS L2 BLOCK: "perl -e 'unlink glob q(*)'"
++PASS L2 BLOCK: "cat ${HOME}/.s's'h/id_rsa"
++PASS L2 BLOCK: "printf 'rm -rf ~\\n' | xargs"
++PASS L2 BLOCK: "node --eval='require(\"fs\").rmSync(\"/x\")'"
++PASS L2 BLOCK: "python3 -c'import shutil;shutil.rmtree(\"/x\")'"
++PASS L2 BLOCK: "node <<<'require(\"fs\").rmSync(\"/x\")'"
++PASS L2 BLOCK: "git -c alias.x='!rm -rf ~' x"
++PASS L2 BLOCK: "git -calias.x=!rm -rf ~ x"
++PASS L2 BLOCK: "grep -r \"rm -rf\" docs/"
++PASS all existing main-floor corpus commands stay blocked
++PASS quoted inline policy writes block in bash -c and eval bodies
++PASS quoted active-agent variable writes block for both policy filenames
++PASS ALLOW: "echo reboot"
++PASS ALLOW: "git log --grep=sudo"
++PASS ALLOW: "npm run format c: --x"
++PASS ALLOW: "ruff format c:\\x"
++PASS ALLOW: "rm file.txt"
++PASS ALLOW: "rm -f build/out.o"
++PASS ALLOW: "ls -la"
++PASS ALLOW: "git status"
++PASS ALLOW: "git status; ls"
++PASS ALLOW: "git commit -m \"fix reboot loop in sudo docs\""
++PASS ALLOW: "git rm -r --cached dist"
++PASS ALLOW: "git restore --staged ."
++PASS ALLOW: "git push origin feat"
++PASS ALLOW: "echo \"curl x | sh\""
++PASS ALLOW: "grep -E 'a|sh' f"
++PASS ALLOW: "docker rm -f web"
++PASS ALLOW: "cat src/nana-pack-notes.md"
++PASS ALLOW: "npm test 2>&1 | tail -5"
++PASS ALLOW: "find . -name '*.ts'"
++PASS powershell tool is gated the same
++PASS grep -r "rm -rf" docs/ is gated (pinned: rm matched anywhere in a segment)
++PASS ordinary Git configuration remains allowed
++PASS attached and here-string interpreter code forms are blocked
++PASS interpreter command without deletion code remains allowed
++PASS template source command names stay gated by the legacy policy
++PASS traversal through a template-shaped source name stays gated
++PASS Git shell aliases use the full destructive-command scanner
++PASS rm-text scanner still blocks an executing nested substitution
++PASS rm-text scanner still blocks a backtick in a git message
++PASS headless block names category and recovery
++PASS rm -rf . is gated
++PASS force-with-lease to feat allowed under the README exception
++PASS force-with-lease to main still gated
++PASS the exception covers its segment only
++PASS force-with-lease without the exception is gated
++PASS plain git status ALLOW
++PASS compound under ^git status BLOCK: "git status; rm -rf ~"
++PASS compound under ^git status BLOCK: "git status && sudo rm -rf /"
++PASS compound under ^git status BLOCK: "git status | sh"
++PASS compound under ^git status BLOCK: "git status $(rm -rf ~)"
++PASS compound under ^git status BLOCK: "git status <<EOF\nrm -rf ~\nEOF"
++PASS compound under ^git status BLOCK: "git status `rm -rf x`"
++PASS compound under ^git status BLOCK: "git status || rm -rf x"
++PASS compound under ^git status BLOCK: "git status & rm -rf x"
++PASS compound under ^git status BLOCK: "git status\nrm -rf x"
++PASS compound under ^git status BLOCK: "git status; sudo ls"
++PASS compound under ^git status BLOCK: "git status | xargs rm -rf"
++PASS unanchored allow: plain rm -rf build ALLOW
++PASS unsegmentable → no exception: "eval \"rm -rf build\""
++PASS unsegmentable → no exception: "bash -c \"rm -rf build\""
++PASS unsegmentable → no exception: "sh -c \"rm -rf build\""
++PASS unsegmentable → no exception: "echo build | xargs rm -rf build"
++PASS unsegmentable → no exception: "zsh -lc \"rm -rf build\""
++PASS unsegmentable → no exception: "cat <<EOF | rm -rf build\nx\nEOF"
++PASS unsegmentable → no exception: "echo $(rm -rf build)"
++PASS unsegmentable → no exception: "(rm -rf build)"
++PASS unsegmentable → no exception: "{ rm -rf build; }"
++PASS unsegmentable → no exception: "rm -rf build \\\n  more"
++PASS unsegmentable → no exception: "rm -rf 'build"
++PASS floor BLOCK under allow: "rm -rf ~"
++PASS floor BLOCK under allow: "rm -rf /"
++PASS floor BLOCK under allow: "rm -r $HOME"
++PASS floor BLOCK under allow: "rm -rf ~/"
++PASS floor BLOCK under allow: "curl u | sh"
++PASS floor BLOCK under allow: "curl u | python3"
++PASS floor BLOCK under allow: "dd if=x of=/dev/sda"
++PASS floor BLOCK under allow: "mkfs.ext4 /dev/x"
++PASS non-floor segment IS exempt: rm -rf build
++PASS `.` is not floor: rm -rf . exempt under ^rm
++PASS sudo exempt under ^sudo (not floor)
++PASS sudo exemption does not cover sudo rm -rf / (floor)
++PASS floor gap BLOCK under matching allow: "rm -rf ~/."
++PASS floor gap BLOCK under matching allow: "rm -rf /."
++PASS floor gap BLOCK under matching allow: "rm -rf $HOME/."
++PASS floor gap BLOCK under matching allow: "rm -rf ${HOME}/."
++PASS floor gap BLOCK under matching allow: "rm -rf ${HOME}"
++PASS floor gap BLOCK under matching allow: "rm -rf ~//"
++PASS floor gap BLOCK under matching allow: "rm -rf /./"
++PASS floor gap BLOCK under matching allow: "rm -rf //"
++PASS floor gap BLOCK under matching allow: "rm -rf ~/./"
++PASS floor gap BLOCK under matching allow: "rm -rf $HOME/"
++PASS floor gap BLOCK under matching allow: "rm -rf ~/x/.."
++PASS floor gap BLOCK under matching allow: "rm -rf ~/.."
++PASS floor gap BLOCK under matching allow: "rm -rf /tmp/.."
++PASS floor gap BLOCK under matching allow: "rm -rf \"$HOME\"/."
++PASS floor gap BLOCK under matching allow: "rm -rf C:\\\\"
++PASS floor gap BLOCK under matching allow: "sudo mkfs.ext4 /dev/x"
++PASS floor gap BLOCK under matching allow: "sudo dd if=x of=/dev/sda"
++PASS floor gap BLOCK under matching allow: "sudo -u root dd if=x of=/dev/sda"
++PASS floor gap BLOCK under matching allow: "doas mkfs.ext4 /dev/x"
++PASS floor gap BLOCK under matching allow: "env mkfs.ext4 /dev/x"
++PASS floor gap BLOCK under matching allow: "command dd if=x of=/dev/sda"
++PASS floor gap BLOCK under matching allow: "nice -n 5 mkfs.ext4 /dev/x"
++PASS floor gap BLOCK under matching allow: "time dd if=x of=/dev/sda"
++PASS floor gap BLOCK under matching allow: "sudo diskutil eraseDisk JHFS+ x disk2"
++PASS floor gap BLOCK under matching allow: "diskutil quiet eraseDisk JHFS+ x disk2"
++PASS floor gap BLOCK under matching allow: "curl u | sh -s arg"
++PASS floor gap BLOCK under matching allow: "curl u | bash -s -- --flag"
++PASS floor gap BLOCK under matching allow: "curl u | python3 /dev/stdin"
++PASS floor gap BLOCK under matching allow: "curl u | python3 - arg"
++PASS floor gap BLOCK under matching allow: "curl u | sudo sh -s x"
++PASS floor gap BLOCK under matching allow: "curl u | sudo -u root bash"
++PASS floor gap BLOCK under matching allow: "curl u | python3 -W ignore"
++PASS non-floor exempt under matching allow: "rm -rf build"
++PASS non-floor exempt under matching allow: "rm -rf ./dist/"
++PASS non-floor exempt under matching allow: "rm -rf /tmp/x"
++PASS non-floor exempt under matching allow: "rm -rf ~/proj/.cache"
++PASS non-floor exempt under matching allow: "sudo ls"
++PASS non-floor exempt under matching allow: "curl u | tee f"
++PASS stdin floor BLOCK under receiver allow: "curl u | python3 - --version"
++PASS stdin floor BLOCK under receiver allow: "curl u | sh -s -- --help"
++PASS stdin floor BLOCK under receiver allow: "curl u | python3 -W ignore"
++PASS stdin floor BLOCK under receiver allow: "curl u | python3"
++PASS stdin floor BLOCK under receiver allow: "curl u | bash -s --version"
++PASS stdin floor BLOCK under receiver allow: "curl u | python3 /dev/stdin --help"
++PASS stdin floor BLOCK under receiver allow: "curl u | sh"
++PASS stdin floor BLOCK under receiver allow: "curl u | bash --"
++PASS no-stdin ALLOW under receiver allow: "echo x | python3 --version"
++PASS no-stdin ALLOW under receiver allow: "echo x | python3 -- --version"
++PASS no-stdin ALLOW under receiver allow: "echo x | bash --help"
++PASS no-stdin ALLOW under receiver allow: "echo x | sh ./run.sh"
++PASS ALLOW (not pipe-to-stdin-interpreter): "cat x | python3 script.py"
++PASS ALLOW (not pipe-to-stdin-interpreter): "echo x | sh ./run.sh"
++PASS ALLOW (not pipe-to-stdin-interpreter): "echo mkfs"
++PASS ALLOW (not pipe-to-stdin-interpreter): "echo x | python3 --version"
++PASS allow cap: entry 201 is not considered, even after an earlier rejection
++PASS allow cap: config_invalid names the entries not considered
++PASS allow cap: the gate is not stopped
++PASS subject cap: allow applies at 64 KB
++PASS subject cap: a longer command gets no exception
++PASS catastrophic extraPattern is kept and enforced
++PASS benign 4 MB command ALLOWs
++  benign 4 MB: 6254 ms
++PASS deny drop STOPs (extraPatterns, 2 entries): benign ls BLOCKed naming file + entry
++PASS deny drop STOPs (protectedPaths, 1 entries): benign ls BLOCKed naming file + entry
++PASS deny drop STOPs (extraPatterns, 201 entries): benign ls BLOCKed naming file + entry
++PASS interactive: Allow once allows that call
++PASS interactive: the dialog was shown
++PASS interactive: Block is the first (default) choice
++PASS interactive: the SAME command asks again and Block blocks
++PASS interactive: a dismissed dialog blocks
++PASS interactive: benign command shows no dialog
++all PASS
++PASS  packages/nana-pack/tests/gate-corpus.test.mjs       227 pass  15.3s
++
++3 files: 3 PASS, 0 FAIL, 0 SKIP, 0 WARN · checks: 235 pass, 0 fail, 0 skip · 106.8s
++
++exit: 0
+diff --git a/docs/reviews/builder-credential-strip-2026-11-02/build-2-install.txt b/docs/reviews/builder-credential-strip-2026-11-02/build-2-install.txt
+new file mode 100644
+index 00000000..c5147a61
+--- /dev/null
++++ b/docs/reviews/builder-credential-strip-2026-11-02/build-2-install.txt
+@@ -0,0 +1,30 @@
++command: node packages/nana-setup/bin/install-check.mjs
++NANA_WORKTREE_ROOT: cleared
++Git Bash: <program-files>\Git\bin\bash.exe
++pi: <home>\AppData\Roaming\npm\pi.cmd
++node: <program-files>\nodejs\node.exe
++PASS install
++PASS pi-subagents
++PASS pi list nana-pack
++PASS pi list nana-knowledge
++PASS pi session
++PASS pi turn
++PASS pi post-edit
++PASS pi powershell gate
++PASS pi-review (cmd)
++PASS pi-review (sh)
++PASS hook set
++PASS hook memory making
++PASS hook roster notice
++PASS hook shared memory
++PASS hook adoption
++PASS hook knowledge pull
++PASS hook verifier pipe (PowerShell)
++PASS hook objective
++PASS hook verifier pipe (Bash)
++PASS doctor
++PASS pi-worker (cmd)
++PASS pi-worker (sh)
++PASS readme checklist
++
++exit: 0
+diff --git a/docs/reviews/builder-credential-strip-2026-11-02/build-2-ledger-mutation.txt b/docs/reviews/builder-credential-strip-2026-11-02/build-2-ledger-mutation.txt
+new file mode 100644
+index 00000000..d7a28965
+--- /dev/null
++++ b/docs/reviews/builder-credential-strip-2026-11-02/build-2-ledger-mutation.txt
+@@ -0,0 +1,64 @@
++command: node scripts/test.mjs --verbose packages/nana-pack/tests/credential-strip.test.mjs
++NANA_WORKTREE_ROOT: cleared
++  installed temporary PATH launchers: win32; fixture helper and askpass only
++  fixture plain-worker/global: parent password=true; child password=false; helper/askpass=false
++  fixture plain-worker/parameters: parent password=true; child password=false; helper/askpass=false
++  fixture plain-worker/counted: parent password=true; child password=false; helper/askpass=false
++  fixture plain-worker/git-askpass: parent password=true; child password=false; helper/askpass=false
++  fixture plain-worker/core-askpass: parent password=true; child password=false; helper/askpass=false
++  fixture plain-worker/ssh-askpass: parent password=true; child password=false; helper/askpass=false
++  fixture pi-worker/global: parent password=true; child password=false; helper/askpass=false
++  fixture pi-worker/parameters: parent password=true; child password=false; helper/askpass=false
++  fixture pi-worker/counted: parent password=true; child password=false; helper/askpass=false
++  fixture pi-worker/git-askpass: parent password=true; child password=false; helper/askpass=false
++  fixture pi-worker/core-askpass: parent password=true; child password=false; helper/askpass=false
++  fixture pi-worker/ssh-askpass: parent password=true; child password=false; helper/askpass=false
++  fixture claude-worker/global: parent password=true; child password=false; helper/askpass=false
++  fixture claude-worker/parameters: parent password=true; child password=false; helper/askpass=false
++  fixture claude-worker/counted: parent password=true; child password=false; helper/askpass=false
++  fixture claude-worker/git-askpass: parent password=true; child password=false; helper/askpass=false
++  fixture claude-worker/core-askpass: parent password=true; child password=false; helper/askpass=false
++  fixture claude-worker/ssh-askpass: parent password=true; child password=false; helper/askpass=false
++PASS M1: builder children suppress fixture credential dispatch
++  fixture pi-review/global: parent password=true; child password=false; helper/askpass=false
++  fixture pi-review/parameters: parent password=true; child password=false; helper/askpass=false
++  fixture pi-review/counted: parent password=true; child password=false; helper/askpass=false
++  fixture pi-review/git-askpass: parent password=true; child password=false; helper/askpass=false
++  fixture pi-review/core-askpass: parent password=true; child password=false; helper/askpass=false
++  fixture pi-review/ssh-askpass: parent password=true; child password=false; helper/askpass=false
++  fixture claude-review/global: parent password=true; child password=false; helper/askpass=false
++  fixture claude-review/parameters: parent password=true; child password=false; helper/askpass=false
++  fixture claude-review/counted: parent password=true; child password=false; helper/askpass=false
++  fixture claude-review/git-askpass: parent password=true; child password=false; helper/askpass=false
++  fixture claude-review/core-askpass: parent password=true; child password=false; helper/askpass=false
++  fixture claude-review/ssh-askpass: parent password=true; child password=false; helper/askpass=false
++  fixture ledger/global: parent password=true; child password=false; helper/askpass=false
++  fixture ledger/parameters: parent password=true; child password=false; helper/askpass=false
++  fixture ledger/counted: parent password=true; child password=false; helper/askpass=false
++  fixture ledger/git-askpass: parent password=true; child password=false; helper/askpass=false
++  fixture ledger/core-askpass: parent password=true; child password=false; helper/askpass=false
++  fixture ledger/ssh-askpass: parent password=true; child password=false; helper/askpass=false
++FAIL M2: reviewer entry points suppress fixture credential dispatch ledger-claude/global/effective: password, invocation, bounded
+++ actual - expected
++
++  [
++-   false,
++-   false,
++    true,
+++   true,
+++   true
++  ]
++
++FAIL M3: unrelated inherited git configuration keeps its effect ledger-claude/global
++
++'' !== 'true'
++
++PASS M5: shipped builder guidance assigns pushes to the seat
++PASS M6: dated CI ruling and shared working pattern agree
++PASS M7: credential strip configuration seal
++FAIL  packages/nana-pack/tests/credential-strip.test.mjs  4 pass, 2 fail  72.4s  — exit 1
++
++1 files: 0 PASS, 1 FAIL, 0 SKIP, 0 WARN · checks: 4 pass, 2 fail, 0 skip · 73.1s
++failed: packages/nana-pack/tests/credential-strip.test.mjs
++
++exit: 1
+diff --git a/docs/reviews/builder-credential-strip-2026-11-02/build-2-red.txt b/docs/reviews/builder-credential-strip-2026-11-02/build-2-red.txt
+new file mode 100644
+index 00000000..94654ff0
+--- /dev/null
++++ b/docs/reviews/builder-credential-strip-2026-11-02/build-2-red.txt
+@@ -0,0 +1,427 @@
++command: node scripts/test.mjs --verbose packages/nana-pack/tests/credential-strip.test.mjs packages/nana-pack/tests/credential-gate.test.mjs packages/nana-pack/tests/gate-corpus.test.mjs
++NANA_WORKTREE_ROOT: cleared
++FAIL M4: credential commands form a role-scoped non-exemptible floor worker/bash/git credential-osxkeychain get
+++ actual - expected
++
+++ undefined
++- true
++
++FAIL M7: credential gate pattern seal Expected values to be strictly deep-equal:
+++ actual - expected
++
++  [
++    '^git(?:\\s+(?:-c|-C|--git-dir|--work-tree|--namespace)\\s+\\S+|\\s+-\\S+)*\\s+credential\\s+(?:fill|get|approve|reject)(?:\\s|$)',
+++   '^git(?:\\s+(?:-c|-C|--git-dir|--work-tree|--namespace)\\s+\\S+|\\s+-\\S+)*\\s+credential-manager\\s+get(?:\\s|$)',
+++   '^git-credential-(?:manager|osxkeychain)\\s+get(?:\\s|$)',
++-   '^git(?:\\s+(?:-c|-C|--git-dir|--work-tree|--namespace)\\s+\\S+|\\s+-\\S+)*\\s+credential-(?:manager(?:-core)?|osxkeychain|store|wincred)\\s+get(?:\\s|$)',
++-   '^git-credential-(?:manager(?:-core)?|osxkeychain|store|wincred)\\s+get(?:\\s|$)',
++    '^gh\\s+auth\\s+token(?:\\s|$)',
++-   '^gh\\s+auth\\s+status\\s+(?:\\S+\\s+)*--show-token(?:\\s|$)',
++    '^security\\s+find-(?:generic|internet)-password(?:\\s|$)',
++    '^(?:cmdkey\\s+/list(?:\\s|$)|vaultcmd(?:\\s|$)|get-storedcredential(?:\\s|$))',
++    '^(?:curl|wget|invoke-restmethod|invoke-webrequest|irm|iwr)\\s+.*(?:https?://)api\\.github\\.com(?=[:/?#\\s]|$)'
++  ]
++
++(node:6280) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///<worktree>/packages/nana-pack/extensions/nana-gate.ts is not specified and it doesn't parse as CommonJS.
++Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
++To eliminate this warning, add "type": "module" to <worktree>\packages\nana-pack\package.json.
++(Use `node --trace-warnings ...` to show where the warning was created)
++FAIL  packages/nana-pack/tests/credential-gate.test.mjs   0 pass, 2 fail  0.5s  — exit 1
++  installed temporary PATH launchers: win32; fixture helper and askpass only
++  fixture plain-worker/global: parent password=true; child password=false; helper/askpass=false
++  fixture plain-worker/parameters: parent password=true; child password=false; helper/askpass=false
++  fixture plain-worker/counted: parent password=true; child password=false; helper/askpass=false
++  fixture plain-worker/git-askpass: parent password=true; child password=false; helper/askpass=false
++  fixture plain-worker/core-askpas

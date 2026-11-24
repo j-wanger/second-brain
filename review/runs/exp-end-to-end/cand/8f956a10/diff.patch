@@ -1,0 +1,50 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index c70ec77a..9b58eb14 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -1414,7 +1414,7 @@ declared `exempt` with their reasons. Generated and checked by `npm run map` /
+ | R-954 | The state manifest shall assign every store exactly one class, owner, kind, path, source and restoration method. | implemented | `packages/nana-setup/tests/state-manifest.test.mjs::each manifest row has one allowed class and complete ownership metadata`, `packages/nana-setup/tests/state-manifest.test.mjs::shared settings and seed rows pin ownership and removal semantics`, `packages/nana-setup/tests/state-manifest.test.mjs::install seeds and generated stores pin exact owner and kind tuples`, `packages/nana-setup/tests/state-manifest.test.mjs::secret-capable stores are classified as secret`, `packages/nana-setup/tests/state-manifest.test.mjs::disposable cache and log tuples name their real owners and sources` |
+ | R-955 | Every path-valued layout key except declared containers and review-ledger paths shall map to manifest rows whose ledger rows exactly equal `ledgerPaths(home)`. | implemented | `packages/nana-setup/tests/state-manifest.test.mjs::every resolved layout path except declared containers is inventoried`, `packages/nana-setup/tests/state-manifest.test.mjs::manifest ledger paths equal ledgerPaths(home)` |
+ | R-956 | WHEN `nana-setup state` runs, the CLI shall print one row per store and write nothing. | implemented | `packages/nana-setup/tests/state-manifest.test.mjs::state prints exact row parity and preserves bytes, modes and mtimes`, `packages/nana-setup/tests/state-manifest.test.mjs::state --paths succeeds with mode-zero secrets and preserves bytes, modes and mtimes` |
+-| R-957 | WHEN `nana-setup state` or `nana-setup state --paths` runs, it shall reject any configured home root containing a glob metacharacter with exit 2 naming the root, require pairwise disjoint home roots and durable directory roots after realpath, refusing overlaps with exit 2 naming the pair, lstat every component from home down, print only home-relative regular durable files, silently skip symlinks and reject external stores, emitted paths beginning with `-` or emitted names holding a control character with exit 2 naming the store. | implemented | `packages/nana-setup/tests/state-manifest.test.mjs::paths output is home-relative regular-file durable-only output`, `packages/nana-setup/tests/state-manifest.test.mjs::wildcard parent symlink outside home is silently skipped`, `packages/nana-setup/tests/state-manifest.test.mjs::control-character durable names exit 2 and name the store`, `packages/nana-setup/tests/state-manifest.test.mjs::state --paths rejects an external durable store and names it`, `packages/nana-setup/tests/state-manifest.test.mjs::state --paths rejects leading-dash paths in custom homes`, `packages/nana-setup/tests/state-manifest.test.mjs::default disjoint home roots still produce a paths listing`, `packages/nana-setup/tests/state-manifest.test.mjs::refuses reversed symlink alias between Claude and pi home roots`, `packages/nana-setup/tests/state-manifest.test.mjs::refuses pi home nested beneath durable nana share`, `packages/nana-setup/tests/state-manifest.test.mjs::refuses Claude home nested beneath pi home at two depths`, `packages/nana-setup/tests/state-manifest.test.mjs::state refuses wildcard metacharacters in configured roots before output` |
++| R-957 | WHEN `nana-setup state --paths` runs, it shall reject any configured home root containing a glob metacharacter with exit 2 naming the root, require pairwise disjoint home roots and durable directory roots after realpath, refusing overlaps with exit 2 naming the pair, lstat every component from home down, print only home-relative regular durable files, silently skip symlinks and reject external stores, emitted paths beginning with `-` or emitted names holding a control character with exit 2 naming the store. | implemented | `packages/nana-setup/tests/state-manifest.test.mjs::paths output is home-relative regular-file durable-only output`, `packages/nana-setup/tests/state-manifest.test.mjs::wildcard parent symlink outside home is silently skipped`, `packages/nana-setup/tests/state-manifest.test.mjs::control-character durable names exit 2 and name the store`, `packages/nana-setup/tests/state-manifest.test.mjs::state --paths rejects an external durable store and names it`, `packages/nana-setup/tests/state-manifest.test.mjs::state --paths rejects leading-dash paths in custom homes`, `packages/nana-setup/tests/state-manifest.test.mjs::default disjoint home roots still produce a paths listing`, `packages/nana-setup/tests/state-manifest.test.mjs::refuses reversed symlink alias between Claude and pi home roots`, `packages/nana-setup/tests/state-manifest.test.mjs::refuses pi home nested beneath durable nana share`, `packages/nana-setup/tests/state-manifest.test.mjs::refuses Claude home nested beneath pi home at two depths`, `packages/nana-setup/tests/state-manifest.test.mjs::state refuses wildcard metacharacters in configured roots before output` |
+ | R-958 | WHEN a clean home is restored from the documented archive, it shall restore every independently defined durable fixture byte-equal and archive no non-durable fixture or symlink. | implemented | `packages/nana-setup/tests/restore.test.mjs::independent durable fixtures are all listed`, `packages/nana-setup/tests/restore.test.mjs::knowledge generated sidecars, reclaim lock and unknown future files are excluded`, `packages/nana-setup/tests/restore.test.mjs::archive excludes every independently derived non-durable fixture`, `packages/nana-setup/tests/restore.test.mjs::extracted archive entries contain no symlink of any target`, `packages/nana-setup/tests/restore.test.mjs::clean destination reports every durable store absent`, `packages/nana-setup/tests/restore.test.mjs::every independently expected durable fixture restores byte-equal`, `packages/nana-setup/tests/restore.test.mjs::destination has no secret markers`, `packages/nana-setup/tests/restore.test.mjs::destination has no symlink resolving into source home`, `packages/nana-setup/tests/restore.test.mjs::destination files contain no source-home path` |
+ | R-959 | WHEN the documented restore steps have run, doctor shall show project trust as `!` until trust is recorded, then exit 0 with no `✗` or `!`. | implemented | `packages/nana-setup/tests/restore.test.mjs::restored doctor reports project trust only`, `packages/nana-setup/tests/restore.test.mjs::trust clears the only doctor warning` |
+ 
+diff --git a/packages/nana-setup/tests/settings-merge.test.mjs b/packages/nana-setup/tests/settings-merge.test.mjs
+index 964c17d2..55ee318b 100644
+--- a/packages/nana-setup/tests/settings-merge.test.mjs
++++ b/packages/nana-setup/tests/settings-merge.test.mjs
+@@ -342,7 +342,7 @@ const run = (args, home) => spawnSync(process.execPath, [cli, ...args, "--home",
+ 	check("concurrent edit: the message says another process wrote to it", /changed on disk while nana-setup was running/.test(err?.message ?? ""));
+ 	const after = JSON.parse(fs.readFileSync(file, "utf8"));
+ 	check("concurrent edit: the foreign hook is intact", after.hooks.SessionStart[0].hooks.some((h) => h.command.includes("someone-elses.sh")));
+-	check("concurrent edit: our entries were NOT written", !JSON.stringify(after).includes("nana-objective.sh"));
++	check("concurrent edit: our entries were NOT written", !JSON.stringify(after).includes("nana-objective.mjs"));
+ 	check("concurrent edit: no temp file left behind", fs.readdirSync(path.join(home, ".claude")).every((f) => !f.includes(".tmp")));
+ 
+ 	// and with a fresh snapshot it goes through, atomically and with the mode kept
+diff --git a/packages/nana-setup/tests/shared-memory-input.test.mjs b/packages/nana-setup/tests/shared-memory-input.test.mjs
+index ad8e2375..a93cc8a7 100644
+--- a/packages/nana-setup/tests/shared-memory-input.test.mjs
++++ b/packages/nana-setup/tests/shared-memory-input.test.mjs
+@@ -37,5 +37,5 @@ let chunksRead = 0;
+ const stream = { isTTY: false, async *[Symbol.asyncIterator]() { chunksRead++; yield Buffer.alloc(STDIN_CAP + 4, 0x61); chunksRead++; yield Buffer.from("extra"); } };
+ const bounded = await readHookInput(stream);
+ // req: R-872
+-check("non-TTY input reads exactly the named byte bound", Buffer.byteLength(bounded) === STDIN_CAP && chunksRead === 1);
++check("non-TTY input reads exactly the named byte bound", STDIN_CAP === 65536 && Buffer.byteLength(bounded) === STDIN_CAP && chunksRead === 1);
+ if (failures) process.exitCode = 1;
+diff --git a/packages/nana-setup/tests/uninstall.test.mjs b/packages/nana-setup/tests/uninstall.test.mjs
+index 7c46489e..e7f4e2a0 100644
+--- a/packages/nana-setup/tests/uninstall.test.mjs
++++ b/packages/nana-setup/tests/uninstall.test.mjs
+@@ -148,7 +148,7 @@ const run = (args, env = {}) => spawnSync(process.execPath, [cli, ...args], { en
+   try { liveRows = uninstall({ ...layout, isRealHome: true, plistPath: plist }); }
+   finally { process.env.PATH = oldPath; }
+   // req: R-906
+-  check("loaded live-layout desk service is left after one print", fs.readFileSync(plist).equals(originalPlist) && fs.readFileSync(log, "utf8").trim().split("\\n").length === 1 && fs.readFileSync(log, "utf8").trim().startsWith("print ") && liveRows.some((row) => row.status === "problem" && row.detail.includes("launchctl bootout")));
++  check("loaded live-layout desk service is left after one print", fs.readFileSync(plist).equals(originalPlist) && fs.readFileSync(log, "utf8").trim().split("\n").length === 1 && fs.readFileSync(log, "utf8").trim().startsWith("print ") && liveRows.some((row) => row.status === "problem" && row.detail.includes("launchctl bootout")));
+   fs.writeFileSync(log, "");
+   process.env.PATH = `${stub}${path.delimiter}${oldPath || ""}`;
+   try { uninstall(layout); }

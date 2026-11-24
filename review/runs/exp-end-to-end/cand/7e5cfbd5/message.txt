@@ -1,0 +1,26 @@
+7e5cfbd5a1f2789b4bfe24e19455ec6ca8f95ee5
+Sat Oct 17 15:54:09 2026 -0400
+win-line-endings: the code — repo-wide LF checkout, CRLF-tolerant TS template scripts, autocrlf-off scratch worktrees (R-1320 to R-1322)
+
+- .gitattributes: add `* text=auto eol=lf`, keep the fixtures line. Every tracked
+  text file is already LF in the index, so nothing is renormalised.
+- templates/typescript/template/scripts/code-map.mjs: parseContractHeader splits
+  on /\r?\n/; checkRepo normalizes the on-disk map's CRLF before comparing it to
+  the always-LF fresh render and before scanning its ### headings.
+- templates/typescript/template/scripts/readme-check.mjs: every line split on
+  /\r?\n/ (shellLines, fencedLines, inlineCommandClaims, pathClaims, flagClaims,
+  headings, firstParagraph).
+- templates/typescript/template/tests/requirements-trace.ts: every line split on
+  /\r?\n/ (assertNoNearMissRows, loadRequirements, shallCounts, scanSource, the
+  Part G merge and its rebuilt text); reformatted to biome's line width.
+- packages/nana-pack/lib/mutation-runner.mjs: resetScratch's `git reset --hard`
+  and runMutations' `git worktree add` both take `-c core.autocrlf=false`, so a
+  scratch worktree holds the committed bytes whatever the repository's own
+  autocrlf setting is.
+
+Confirmed green: line-endings, mutation-runner and templates-render all pass
+(see the next commit for the LE3 fixture fix and LE2's uv-cache env override
+this surfaced).
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+

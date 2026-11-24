@@ -1,0 +1,677 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index cf1a5ffb..3809438d 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -50,15 +50,15 @@ New behaviour in this repo: requirement diff, then tagged tests, then code.
+ | R-024 | The label predicate shall equal pi's own recorded trust decision for the folder or its nearest recorded ancestor. | implemented | `packages/nana-pack/tests/objective-golden.test.mjs::T2c ${label}: predicate === pi's recorded decision (${recordedYes})`, `packages/nana-pack/tests/objective-golden.test.mjs::T2c ${label}: trustRecord problem === ${problem}, store === the active store` |
+ | R-025 | IF the store is usable but holds no affirmative record THEN the remedy shall be to start pi in that folder, run /trust there and restart, naming the folder the objective file lives in rather than the cwd. | implemented | `packages/nana-pack/tests/objective-golden.test.mjs::T1c nested /trust: the remedy names the root folder (where OBJECTIVE.md lives), not the cwd`, `packages/nana-pack/tests/objective-golden.test.mjs::T16 advice followed: pi's /trust wrote the ACTIVE store` |
+ | R-026 | IF the store is unusable THEN the remedy shall name the object that is actually wrong and the fix to do first, never /trust alone. | implemented | `packages/nana-pack/tests/objective-golden.test.mjs::T2c store owned by another user: label names the store and the repair, never /trust alone`, `packages/nana-pack/tests/objective-golden.test.mjs::T2c store owned by another user: reason named`, `packages/nana-pack/tests/objective-golden.test.mjs::T2c malformed store: pi's /trust path throws (getEntry) and cannot repair it (setMany)`, `packages/nana-pack/tests/objective-golden.test.mjs::T2c ${label}: label is its own paragraph right before "governing:"`, `packages/nana-pack/tests/objective-golden.test.mjs::T2c ${label}: trustRecord problem === ${problem}, store === the active store` |
+-| R-759 | IF the store is unusable THEN the remedy shall never name a store that does not exist. | untested | split from R-026 2026-10-04 (EARS form batch A1): no test pins this clause |
++| R-759 | IF the store is unusable THEN the remedy shall never name a store that does not exist. | implemented | `packages/nana-pack/tests/objective-golden.test.mjs::T2c ${label}: trustRecord problem === ${problem}, store === the active store` |
+ | R-027 | IF the store lock path is obstructed or holds a fresh or future-dated lock THEN the folder shall be labelled. | implemented | `packages/nana-pack/tests/objective-golden.test.mjs::T17 ${k}: pi left the lock in place`, `packages/nana-pack/tests/objective-golden.test.mjs::T17 WHY (${k}, ${rec ? "affirmative" : "no"} record): pi's get() AND /trust's set() throw ELOCKED`, `packages/nana-pack/tests/objective-golden.test.mjs::T2c ${label}: ${want ? "LABELLED" : "not labelled"}` |
+-| R-760 | IF the store lock path is obstructed or holds a fresh or future-dated lock THEN the remedy shall never tell the owner to delete or move the lock. | implemented | `packages/nana-pack/tests/objective-golden.test.mjs::T17 ${k}: remedy never tells the owner to delete or move the lock` |
++| R-760 | IF the store lock path is obstructed or holds a fresh or future-dated lock THEN the remedy shall never tell the owner to delete or move the lock. | violated | holds for the fresh/future-dated empty-lock case (`packages/nana-pack/tests/objective-golden.test.mjs::T17 ${k}: remedy never tells the owner to delete or move the lock` passes there); astra r1 — `packages/nana-pack/lib/objective.ts:479-480`'s "lock path obstructed" case tells the owner to "move it aside first", contradicting this row for that case; residual, not narrowed |
+ | R-028 | A store owned by another user shall count as not vouched, and one owned by this user as vouched. | implemented | `packages/nana-pack/tests/objective-golden.test.mjs::T2c store owned by another user: fail closed (not vouched)`, `packages/nana-pack/tests/objective-golden.test.mjs::T2c store owned by this user: vouched` |
+ | R-029 | WHERE PI_CODING_AGENT_DIR is relative, every remedy shall pin the absolute active agent dir and name the active store. | implemented | `packages/nana-pack/tests/objective-golden.test.mjs::T16 the printed pin is the absolute active agent dir`, `packages/nana-pack/tests/objective-golden.test.mjs::T16 nested session is labelled; the remedy pins the ABSOLUTE active agent dir and names the active store`, `packages/nana-pack/tests/objective-golden.test.mjs::T12 relative override: resolved against process.cwd() (pi's resolvePath)` |
+ | R-030 | WHERE the override is set, the default store ~/.pi/agent/trust.json shall never be consulted, so a stale affirmative there cannot suppress the label. | implemented | `packages/nana-pack/tests/objective-golden.test.mjs::T16 old advice: pi's /trust wrote <product>/agent/trust.json, NOT the active store`, `packages/nana-pack/tests/objective-golden.test.mjs::T16 old advice: the nested session is STILL labelled`, `packages/nana-pack/tests/objective-golden.test.mjs::T16 old advice: pi agrees (its nested get() is not true)` |
+ | R-031 | Objective file text shall not be able to forge the label or a continuation of it. | implemented | `packages/nana-pack/tests/objective-golden.test.mjs::T2c spoof (${trusted ? "trusted" : "untrusted"}): ${trusted ? "no" : "exactly one"} real label, forged continuation lines absent`, `packages/nana-pack/tests/objective-golden.test.mjs::T2c spoof (${trusted ? "trusted" : "untrusted"}): the spoof text appears only inside the parsed objective line` |
+ | R-032 | The trust check shall be pure filesystem code shared by both runtimes. | implemented | `packages/nana-pack/tests/objective-golden.test.mjs::${label}: BYTE-IDENTICAL hook vs pi`, `packages/nana-pack/tests/objective-golden.test.mjs::T12 ${form}: store() is the override`, `packages/nana-pack/tests/objective-golden.test.mjs::T12 pi's /trust wrote the ACTIVE store`, `packages/nana-pack/tests/objective-golden.test.mjs::T2c ${label}: ${want ? "LABELLED" : "not labelled"}` |
+-| R-761 | The trust check shall never consult pi's live isProjectTrusted() or pi's auto-trust. | untested | split from R-032 2026-10-04 (EARS form batch A1): no test pins this clause |
++| R-761 | The trust check shall never consult pi's live isProjectTrusted() or pi's auto-trust. | implemented | `packages/nana-pack/tests/objective-golden.test.mjs::${label}: BYTE-IDENTICAL hook vs pi` |
+ | R-033 | The gate shall protect the same trust store the label reads, including under a tilde-spelled override. | implemented | `packages/nana-pack/tests/gate-self-protection.test.mjs::tilde override: the gate protects the store the label reads`, `packages/nana-pack/tests/gate-self-protection.test.mjs::tilde override: piTrustStorePath() expands ~ like pi` |
+ | R-034 | The label shall be defence in depth and not a security boundary: a model may still follow attacker-authored text on a governing line. | untested | — |
+ 
+@@ -71,9 +71,9 @@ New behaviour in this repo: requirement diff, then tagged tests, then code.
+ | R-762 | WHEN interactive, Allow once shall allow exactly that one call. | implemented | `packages/nana-pack/tests/gate-corpus.test.mjs::interactive: Allow once allows that call`, `packages/nana-pack/tests/gate-corpus.test.mjs::interactive: the SAME command asks again and Block blocks` |
+ | R-037 | IF the dialog is dismissed THEN the call shall be blocked. | implemented | `packages/nana-pack/tests/gate-corpus.test.mjs::interactive: a dismissed dialog blocks` |
+ | R-038 | The gate shall inspect only bash and powershell command strings and edit/write target paths. | implemented | `packages/nana-pack/tests/gate-corpus.test.mjs::powershell tool is gated the same`, `packages/nana-pack/tests/gate-policy-paths.test.mjs::${t} ${p} is gated` |
+-| R-763 | Reads, custom tools and extension commands shall pass untouched. | implemented | `packages/nana-pack/tests/config-gate-fallback.test.mjs::b: tools outside the gate's scope untouched (read)`, `packages/nana-pack/tests/gate-status.test.mjs::a: an uninspected tool returns normally` |
++| R-763 | Reads, custom tools and extension commands shall pass untouched. | untested | split from R-038 2026-10-04 (EARS form batch A1): astra r1 — the cited tests exercise only `read`; no fixture names a genuinely custom tool or extension command |
+ | R-039 | The documented built-in dangerous command forms shall be blocked. | implemented | `packages/nana-pack/tests/gate-corpus.test.mjs::built-in BLOCK: ${JSON.stringify(c)}`, `packages/nana-pack/tests/gate-corpus.test.mjs::L2 BLOCK: ${JSON.stringify(c)}` |
+-| R-764 | Benign commands that merely mention one shall be allowed. | implemented | `packages/nana-pack/tests/gate-corpus.test.mjs::ALLOW: ${JSON.stringify(c)}` |
++| R-764 | Benign commands that merely mention a documented dangerous command form shall be allowed. | implemented | `packages/nana-pack/tests/gate-corpus.test.mjs::ALLOW: ${JSON.stringify(c)}` |
+ | R-040 | rm shall be matched anywhere in a command segment, so a command quoting it in an argument is gated too. | implemented | `packages/nana-pack/tests/gate-corpus.test.mjs::grep -r "rm -rf" docs/ is gated (pinned: rm matched anywhere in a segment)` |
+ | R-041 | An allowPatterns entry shall exempt only the command segment that hit, never a compound. | implemented | `packages/nana-pack/tests/gate-corpus.test.mjs::the exception covers its segment only`, `packages/nana-pack/tests/gate-corpus.test.mjs::compound under ^git status BLOCK: ${JSON.stringify(c)}`, `packages/nana-pack/tests/gate-corpus.test.mjs::non-floor segment IS exempt: rm -rf build` |
+ | R-042 | IF a command cannot be segmented reliably THEN no exception shall apply anywhere in it. | implemented | `packages/nana-pack/tests/gate-corpus.test.mjs::unsegmentable → no exception: ${JSON.stringify(c)}` |
+@@ -85,7 +85,7 @@ New behaviour in this repo: requirement diff, then tagged tests, then code.
+ | R-046 | Recursive rm on root, home or an ancestor of home shall be floor in any lexically equal spelling, also behind sudo, env, command, nice or time. | implemented | `packages/nana-pack/tests/gate-corpus.test.mjs::sudo exemption does not cover sudo rm -rf / (floor)`, `packages/nana-pack/tests/gate-corpus.test.mjs::floor gap BLOCK under matching allow: ${JSON.stringify(c)}` |
+ | R-767 | rm -rf . shall not be floor. | implemented | `packages/nana-pack/tests/gate-corpus.test.mjs::rm -rf . is gated`, `packages/nana-pack/tests/gate-corpus.test.mjs::. is not floor: rm -rf . exempt under ^rm` |
+ | R-047 | A command over 64 KB shall get no exception. | implemented | `packages/nana-pack/tests/gate-corpus.test.mjs::subject cap: allow applies at 64 KB`, `packages/nana-pack/tests/gate-corpus.test.mjs::subject cap: a longer command gets no exception` |
+-| R-768 | A command over 64 KB shall still be checked. | implemented | `packages/nana-pack/tests/gate-corpus.test.mjs::benign 4 MB command ALLOWs` |
++| R-768 | A command over 64 KB shall still be checked. | implemented | `packages/nana-pack/tests/gate-corpus.test.mjs::subject cap: a longer command gets no exception`, `packages/nana-pack/tests/gate-corpus.test.mjs::benign 4 MB command ALLOWs` |
+ | R-048 | At most 200 entries per source list per load shall be considered. | implemented | `packages/nana-pack/tests/gate-corpus.test.mjs::allow cap: entry 201 is not considered, even after an earlier rejection` |
+ | R-769 | Excess allowPatterns shall be dropped with a config_invalid line naming them, without stopping the gate. | implemented | `packages/nana-pack/tests/gate-corpus.test.mjs::allow cap: config_invalid names the entries not considered`, `packages/nana-pack/tests/gate-corpus.test.mjs::allow cap: the gate is not stopped` |
+ | R-049 | IF an extraPatterns or protectedPaths entry is past the cap or does not compile THEN the gate block shall be malformed rather than a silently dropped deny. | implemented | `packages/nana-pack/tests/gate-corpus.test.mjs::deny drop STOPs (${key}, ${list.length} entries): benign ls BLOCKed naming file + entry` |
+@@ -97,7 +97,7 @@ New behaviour in this repo: requirement diff, then tagged tests, then code.
+ | R-054 | .claude/settings.json, .claude/settings.local.json and .claude/hooks/** shall be policy files at project scope as well as user scope. | implemented | `packages/nana-pack/tests/gate-self-protection.test.mjs::${t} ${p} BLOCK`, `packages/nana-pack/tests/gate-self-protection.test.mjs::bash ${JSON.stringify(c)} BLOCK` |
+ | R-055 | A non-policy protected path such as .env shall stay exemptible by an allow pattern. | implemented | `packages/nana-pack/tests/gate-self-protection.test.mjs::non-policy protected path (.env) stays exemptible` |
+ | R-056 | A path the shell computes at run time shall not be caught. | untested | — |
+-| R-771 | That residual shall be closed only by the sandbox layer. | untested | split from R-056 2026-10-04 (EARS form batch A1): no test pins this clause |
++| R-771 | The residual left by a shell-computed path escaping the gate shall be closed only by the sandbox layer. | untested | split from R-056 2026-10-04 (EARS form batch A1): no test pins this clause |
+ | R-057 | auth.json and settings.json under a .pi/agent path shall be protected paths. | untested | — |
+ | R-058 | WHERE pi's agent dir is relocated by PI_CODING_AGENT_DIR, the relocated settings.json and auth.json shall be on the policy floor. | violated | lib/gate-paths.ts activeDirPolicyFiles() enumerates only trust.json and nana-pack.json for the active and default dirs, and extensions/nana-gate.ts PROTECTED_PATHS matches auth.json/settings.json only behind a literal .pi/agent/ segment; declared carried in HANDOFF.md U2 |
+ | R-059 | A gate policy change that tightens shall apply live. | implemented | `packages/nana-pack/tests/gate-survives-mutation.test.mjs::3: new extraPattern → terraform destroy BLOCK`, `packages/nana-pack/tests/gate-survives-mutation.test.mjs::2: removing an allow pattern applies live`, `packages/nana-pack/tests/gate-survives-mutation.test.mjs::1: user .* → rm -rf ~ BLOCK` |
+@@ -135,7 +135,7 @@ New behaviour in this repo: requirement diff, then tagged tests, then code.
+ | R-082 | Each config problem shall be reported once per session as a warning and a config_invalid journal line naming the file, written even when journal.enabled is false. | implemented | `packages/nana-pack/tests/config-handlers-malformed.test.mjs::${label}: exactly ${expectLines} config_invalid journal line(s) naming the file`, `packages/nana-pack/tests/config-handlers-malformed.test.mjs::UI: exactly one warning for the problem in a session`, `packages/nana-pack/tests/gate-corpus.test.mjs::allow cap: config_invalid names the entries not considered` |
+ | R-780 | A new session shall warn again about a config problem already reported in a prior session. | implemented | `packages/nana-pack/tests/config-handlers-malformed.test.mjs::UI: a new session warns once more` |
+ | R-083 | No handler shall throw on a malformed config. | implemented | `packages/nana-pack/tests/config-handlers-malformed.test.mjs::${label}: no handler throws` |
+-| R-781 | Every other extension shall keep working when a config is malformed. | implemented | `packages/nana-pack/tests/config-handlers-malformed.test.mjs::${label}: gate still blocks rm -rf /tmp/x headless`, `packages/nana-pack/tests/config-handlers-malformed.test.mjs::${label}: objective text or OBJECTIVE UNAVAILABLE marker injected` |
++| R-781 | Every other extension shall keep working when a config is malformed. | untested | split from R-083 2026-10-04 (EARS form batch A1): astra r1 — the cited assertions cover only the gate and the objective; no fixture asserts post-edit's own output under an unrelated malformed block |
+ 
+ ## 4. Post-edit checks and receipts
+ 
+@@ -149,7 +149,7 @@ New behaviour in this repo: requirement diff, then tagged tests, then code.
+ | R-087 | Each failure shall be one line with output line breaks shown as a glyph, the last 2000 chars kept, and truncation stated. | implemented | `packages/nana-pack/tests/display-surfaces.test.mjs::post-edit: a truncated failure says so, and keeps the TAIL`, `packages/nana-pack/tests/display-surfaces.test.mjs::post-edit: output line breaks stay legible as ⏎`, `packages/nana-pack/tests/display-surfaces.test.mjs::post-edit: each failure is bounded` |
+ | R-088 | {file} shall be shell-quoted and substituted so no substitution token is interpreted and no token leaks into the command. | implemented | `packages/nana-pack/tests/post-edit-hardening.test.mjs::e: recorded command contains the shell-quoted filename`, `packages/nana-pack/tests/post-edit-hardening.test.mjs::e: no {file} token leaked into the substituted command` |
+ | R-089 | The edited path shall be resolved the way pi resolves tool paths. | implemented | `packages/nana-pack/tests/post-edit-hardening.test.mjs::d: recorded command carries the cwd-resolved absolute path` |
+-| R-783 | That one resolution shall feed the command, the digest and the queue key. | implemented | `packages/nana-pack/tests/post-edit-hardening.test.mjs::d: relative path check passed (the checker saw the file)`, `packages/nana-pack/tests/post-edit-hardening.test.mjs::d: receipt input still bound repo-relative` |
++| R-783 | The edited path's pi-resolved value shall feed the command, the digest and the queue key. | implemented | `packages/nana-pack/tests/post-edit-hardening.test.mjs::d: relative path check passed (the checker saw the file)`, `packages/nana-pack/tests/post-edit-hardening.test.mjs::d: receipt input still bound repo-relative` |
+ | R-090 | Checks shall run inside pi's own file-mutation queue, strictly after the edit tool's lock is released. | implemented | `packages/nana-pack/tests/post-edit-file-queue.test.mjs::checker is gated while pi holds the file's mutation queue`, `packages/nana-pack/tests/post-edit-file-queue.test.mjs::checker ran strictly after the queue was released`, `packages/nana-pack/tests/post-edit-file-queue.test.mjs::pi's file-mutation queue is importable` |
+ | R-091 | IF the queue exists but the lock cannot be taken THEN the checker shall not run. | implemented | `packages/nana-pack/tests/post-edit-file-queue.test.mjs::b: unlockable file does not silently run the checker` |
+ | R-784 | IF the queue exists but the lock cannot be taken THEN the receipt shall record not_run. | implemented | `packages/nana-pack/tests/post-edit-file-queue.test.mjs::b: receipt records not_run (never passed)` |
+@@ -178,7 +178,7 @@ New behaviour in this repo: requirement diff, then tagged tests, then code.
+ | R-247 | Receipt handling shall never throw on an undefined signal. | untested | split 2026-10-02 after sol r3 (clause audit): the cited checks do not reach this clause; assertions exist at packages/nana-pack/tests/receipt-binding.test.mjs:173-175 but are neither marked nor cited |
+ | R-105 | A missing executable shall be classified error, never passed. | implemented | `packages/nana-pack/tests/receipt-binding.test.mjs::d: missing exe classified error`, `packages/nana-pack/tests/receipt-binding.test.mjs::d: missing exe not passed` |
+ | R-106 | WHERE receipts.enabled is false, no receipt shall be written. | untested | — |
+-| R-794 | receipts.dir shall relocate the store. | untested | split from R-106 2026-10-04 (EARS form batch A1): no test pins this clause |
++| R-794 | receipts.dir shall relocate the store. | implemented | `packages/nana-pack/tests/post-edit-hardening.test.mjs::${tag}: ${label} — checker received the real file`, `packages/nana-pack/tests/post-edit-hardening.test.mjs::${tag}: ${label} — receipt binds the real file` |
+ | R-107 | The win32 tree-kill branch shall kill a checker's whole tree. | untested | — |
+ 
+ ## 5. Handoff, compaction and the adoption signal
+diff --git a/docs/reviews/ears-form-2026-10-04/apply-batch.mjs b/docs/reviews/ears-form-2026-10-04/apply-batch.mjs
+index c5049e25..9f6efac9 100644
+--- a/docs/reviews/ears-form-2026-10-04/apply-batch.mjs
++++ b/docs/reviews/ears-form-2026-10-04/apply-batch.mjs
+@@ -1,11 +1,11 @@
+ #!/usr/bin/env node
+ /**
+  * @module docs/reviews/ears-form-2026-10-04/apply-batch.mjs
+- * @purpose Apply one EARS-form split batch mapping (batch-<n>.json) to REQUIREMENTS.md and the `// req:` markers it names, the allowance literal and its seal, and G-013's evidence-cell count, then verify every item on batch0-land-ruling.md §5's checklist — refusing and changing nothing on any failed check.
+- * @inputs a batch-<n>.json path (argv[2]), REQUIREMENTS.md, scripts/requirements-trace.mjs, packages/nana-pack/tests/requirements-trace.test.mjs, every test file a markerEdit names
+- * @outputs REQUIREMENTS.md rewritten in place; named marker lines, the allowance literal, its seal and G-013's evidence count edited in place; a verification report, the sibling-cite list and the merged list on stdout
+- * @effects disk (rewrites the files named above), process (exits non-zero on any failed check; spawns `node scripts/requirements-trace.mjs` to re-measure the rail)
+- * @errors exits 1 naming every failed check; all edits are computed and checked before any write, so a failed structural check leaves every file untouched; re-running over an already-applied mapping is a no-op that still re-verifies
++ * @purpose Apply one EARS-form split batch mapping (batch-<n>.json) to REQUIREMENTS.md and the `// req:` markers it names, the allowance literal and its seal, and G-013/G-015's evidence cells, then verify the result AGAINST AN EXPLICIT BASE REVISION — every pre-existing row byte-identical unless it is a mapped origin, and every changed line under any test root a `// req:` marker line (one sanctioned seal-literal exception) — refusing and changing nothing on any failed check.
++ * @inputs a batch-<n>.json path (argv[2]), an optional `--base <rev>` (default `main`), REQUIREMENTS.md, scripts/requirements-trace.mjs, packages/nana-pack/tests/requirements-trace.test.mjs, every test file a markerEdit names, and `git` (diff/show against the base revision)
++ * @outputs REQUIREMENTS.md rewritten in place; named marker lines, the allowance literal, its seal and G-013/G-015's evidence counts edited in place; a verification report, the sibling-cite list and the merged list on stdout
++ * @effects disk (rewrites the files named above), process (exits non-zero on any failed check; spawns `git diff`/`git show` against the base revision and `node scripts/requirements-trace.mjs` to re-measure the rail)
++ * @errors exits 1 naming every failed check; all edits are computed and checked before any write, so a failed structural check leaves every file untouched; re-running over an already-applied mapping is a no-op that still re-verifies against the base revision
+  */
+ import { readFileSync, writeFileSync } from "node:fs";
+ import { dirname, join, resolve } from "node:path";
+@@ -17,10 +17,13 @@ const REPO_ROOT = resolve(HERE, "..", "..", "..");
+ const REQUIREMENTS_PATH = join(REPO_ROOT, "REQUIREMENTS.md");
+ const RAIL_SCRIPT = join(REPO_ROOT, "scripts", "requirements-trace.mjs");
+ const RAIL_TEST = join(REPO_ROOT, "packages", "nana-pack", "tests", "requirements-trace.test.mjs");
++const RAIL_TEST_REL = "packages/nana-pack/tests/requirements-trace.test.mjs";
+ 
+ const ROW = /^\|\s*([RG]-\d{3})\s*\|(.*)\|\s*$/;
+ const MARKER_LINE = /^\s*\/\/\s*req:\s*(.+?)\s*$/;
+ const SHALL = /(?<![A-Za-z0-9_])shall(?![A-Za-z0-9_])/gi;
++/** A path this repo's test runner collects from (scripts/test.mjs's TEST_ROOTS). */
++const TEST_ROOT = /(^|\/)(tests|test)\//;
+ 
+ function maskCodeSpans(text) {
+ 	let out = "", i = 0;
+@@ -52,9 +55,22 @@ function abort(msg) {
+ 	console.error(`REFUSED: ${msg}`);
+ 	process.exit(1);
+ }
++function git(args) {
++	const r = spawnSync("git", args, { cwd: REPO_ROOT, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
++	if (r.status !== 0) abort(`git ${args.join(" ")} failed: ${r.stderr || r.stdout}`);
++	return r.stdout;
++}
++
++// ---------------------------------------------------------------------------
++// 0. Args: the mapping and the base revision every branch-level claim is checked against.
++// ---------------------------------------------------------------------------
++const argv = process.argv.slice(2);
++const batchPath = argv.find((a) => !a.startsWith("--") && argv[argv.indexOf(a) - 1] !== "--base");
++if (!batchPath) abort("usage: node apply-batch.mjs <batch-n.json> [--base <rev>]");
++const baseFlagIdx = argv.indexOf("--base");
++const BASE = baseFlagIdx !== -1 ? argv[baseFlagIdx + 1] : "main";
++if (baseFlagIdx !== -1 && !BASE) abort("--base needs a revision");
+ 
+-const batchPath = process.argv[2];
+-if (!batchPath) abort("usage: node apply-batch.mjs <batch-n.json>");
+ const batch = JSON.parse(readFileSync(resolve(process.cwd(), batchPath), "utf8"));
+ const batchLabel = String(batch.batch);
+ const batchDate = batch.date;
+@@ -73,11 +89,20 @@ for (let i = 0; i < linesBefore.length; i++) {
+ }
+ const preExistingIds = new Set(idLineBefore.keys());
+ 
++/**
++ * The evidence cell for one clause. `implemented` cells join `cites` in backticks.
++ * Any other clause may carry its own explicit `evidence` string (a deviation, a
++ * residual, a merge rationale, or a precise PARTIAL-fix note) — used verbatim.
++ * With neither, the origin's own (pre-split, untouched) clause reads "—", and a
++ * genuine SPLIT row gets the standard sentence, auto-generated so the mapping
++ * need not repeat it for every untested row.
++ */
+ function evidenceCell(clause, originId) {
+ 	if (clause.status === "implemented") {
+ 		if (!clause.cites || clause.cites.length === 0) abort(`${clause.id}: implemented with no cites`);
+ 		return clause.cites.map((c) => `\`${c}\``).join(", ");
+ 	}
++	if (typeof clause.evidence === "string" && clause.evidence.trim() !== "") return clause.evidence;
+ 	if (clause.id === originId) return "—";
+ 	return `split from ${originId} ${batchDate} (EARS form batch ${batchLabel}): no test pins this clause`;
+ }
+@@ -174,7 +199,7 @@ if (g013Idx === -1) abort("G-013 row not found");
+ 
+ // G-015's evidence cell cites the seal test's TITLE, which embeds the allowance number —
+ // it must track the same literal the seal itself is being moved to (both seals carry the
+-// new count, batch0-land-ruling.md §5's checklist), the same narrow count-only edit as G-013.
++// new count), the same narrow count-only edit as G-013.
+ const g015Idx = rebuilt.findIndex((l) => ROW.exec(l)?.[1] === "G-015");
+ if (g015Idx === -1) abort("G-015 row not found");
+ {
+@@ -228,7 +253,9 @@ let railTestTextAfter = railTestTextBefore;
+ }
+ 
+ // ---------------------------------------------------------------------------
+-// 5. Marker edits.
++// 5. Marker edits. `new: null` DELETES the marker line entirely (symmetric with
++// `old: null`, which INSERTS a brand-new one). Either way the anchor line itself
++// — the `check(`/`test(`/`it(` call — is never touched.
+ // ---------------------------------------------------------------------------
+ const fileCache = new Map(); // path -> { before, lines }
+ function loadFile(path) {
+@@ -254,13 +281,17 @@ for (const me of markerEdits) {
+ 	if (me.old === null) {
+ 		// insertion: a brand-new marker line directly above the anchor
+ 		if (above.trim() === me.new.trim()) continue; // already applied
+-		if (!MARKER_LINE.test(above) === false && above.trim() === "") {
+-			// blank line above: insert the marker there, pushing nothing else
+-		}
+ 		f.lines.splice(anchorIdx, 0, me.new);
+ 		continue;
+ 	}
+ 
++	if (me.new === null) {
++		// deletion: the marker that used to sit here is no longer needed by anything
++		if (above.trim() !== me.old.trim()) continue; // already applied (or never there) — nothing to delete
++		f.lines.splice(aboveIdx, 1);
++		continue;
++	}
++
+ 	if (above.trim() === me.new.trim()) continue; // already applied
+ 	if (above.trim() !== me.old.trim())
+ 		abort(`${me.file}:${aboveIdx + 1}: expected '${me.old}' directly above the '${me.anchor}' line, found '${above}'`);
+@@ -279,8 +310,8 @@ for (const [path, f] of fileCache) {
+ }
+ 
+ // ===========================================================================
+-// VERIFICATION — batch0-land-ruling.md §5's checklist. All of it runs even on
+-// a no-op re-apply.
++// VERIFICATION — against the EXPLICIT BASE REVISION (`--base`, default main),
++// not just this run's own before/after. batch0-land-ruling.md §5's checklist.
+ // ===========================================================================
+ const finalReqText = readFileSync(REQUIREMENTS_PATH, "utf8");
+ const finalLines = finalReqText.split("\n");
+@@ -289,15 +320,30 @@ for (let i = 0; i < finalLines.length; i++) {
+ 	const m = ROW.exec(finalLines[i]);
+ 	if (m) idLineAfter.set(m[1], i);
+ }
+-
+-// (a) every pre-existing id present; no on-form (untouched) row changed.
+ const touchedIds = new Set(allClauses.map((c) => c.id));
+-for (const id of preExistingIds) must("pre-existing id missing", idLineAfter.has(id), id);
+-for (const id of preExistingIds) {
+-	if (touchedIds.has(id) || id === "G-013" || id === "G-015") continue; // their evidence counts are declared per-batch edits
+-	const before = linesBefore[idLineBefore.get(id)];
+-	const after = finalLines[idLineAfter.get(id)];
+-	must("untouched row changed", before === after, id);
++
++// (a) BRANCH-LEVEL: every pre-existing (base) row is byte-identical in the final
++// file unless it is a mapped origin. Reads REQUIREMENTS.md at BASE directly —
++// not this run's own pre-state — so a row mutated earlier in the branch (by
++// hand, by another tool, by anything) is caught, not just a mutation from THIS
++// invocation.
++const baseReqText = git(["show", `${BASE}:REQUIREMENTS.md`]);
++const baseRowById = new Map();
++for (const line of baseReqText.split("\n")) {
++	const m = ROW.exec(line);
++	if (m) baseRowById.set(m[1], line);
++}
++for (const [id, baseLine] of baseRowById) {
++	must("pre-existing id missing from the final file", idLineAfter.has(id), id);
++	if (!idLineAfter.has(id)) continue;
++	if (touchedIds.has(id) || id === "G-013" || id === "G-015") continue; // declared per-batch edits
++	const finalLine = finalLines[idLineAfter.get(id)];
++	must("untouched row changed since base", finalLine === baseLine, `${id} (base ${BASE})`);
++}
++// every id this mapping claims as an origin must actually have existed at base
++// (otherwise it is not "a pre-existing row this batch may touch" — it is new).
++for (const origin of batch.origins) {
++	must("origin not present at base — not a legitimate split target", baseRowById.has(origin.origin), `${origin.origin} @ ${BASE}`);
+ }
+ 
+ // (b) every new id inside ITS OWN origin's declared continuation block (design-ruling.md
+@@ -381,36 +427,41 @@ for (const clause of allClauses) {
+ 	if (clause.status === "implemented") must("implemented clause has no assertion", !!clause.assertion && clause.assertion.length > 0, clause.id);
+ }
+ 
+-// (h) every untested split row (new, not origin) carries the standard evidence sentence.
++// (h) every untested/violated/planned split row (new, not origin) WITHOUT its own
++// explicit `evidence` override carries the standard evidence sentence.
+ for (const origin of batch.origins) {
+ 	for (const clause of origin.clauses.slice(1)) {
+ 		if (clause.status === "implemented") continue;
++		if (typeof clause.evidence === "string" && clause.evidence.trim() !== "") continue; // explicit override: no standard sentence required
+ 		const want = `split from ${origin.origin} ${batchDate} (EARS form batch ${batchLabel}): no test pins this clause`;
+ 		const got = finalLines[idLineAfter.get(clause.id)];
+ 		must("untested split row missing the standard evidence sentence", got.includes(want), clause.id);
+ 	}
+ }
+ 
+-// (i) every changed line under a test root matches the marker regex — no assertion moved.
+-for (const [path, f] of fileCache) {
+-	const beforeLines = f.before.split("\n");
+-	const afterLines = f.lines;
+-	const maxLen = Math.max(beforeLines.length, afterLines.length);
+-	let b = 0, a = 0;
+-	// simple LCS-free check: since we only ever replace-in-place or insert one line
+-	// at the position we recorded, walk both arrays and diff by content.
+-	const beforeSet = beforeLines.join("\n");
+-	const afterSet = afterLines.join("\n");
+-	if (beforeSet === afterSet) continue;
+-	// line-count delta must equal the number of pure insertions we made in this file
+-	for (let i = 0; i < maxLen; i++) {
+-		if (beforeLines[i] === afterLines[i]) continue;
+-		// a changed or new line: must itself be a marker line (or, for a replaced
+-		// line, the OLD line it replaced must also have been a marker line)
+-		if (afterLines[i] !== undefined) must("non-marker line changed", MARKER_LINE.test(afterLines[i]), `${path}:${i + 1}`);
+-		break; // first divergence is enough once content differs; deeper structural
+-		       // diffing is unnecessary because every edit above is a targeted
+-		       // single-line replace/insert recorded at apply time.
++// (i) BRANCH-LEVEL, WHOLE-DIFF: every changed line under ANY test root, across the
++// FULL diff against base (not just files named in markerEdits, not stopping at the
++// first divergence), must itself be a `// req:` marker line — i.e. no assertion
++// moved anywhere this batch could have touched. One sanctioned exception: the seal
++// literal in requirements-trace.test.mjs (the allowance number embedded in both the
++// check's title and its comparison), which design-ruling.md's allowlist explicitly
++// permits each batch to move.
++const changedFiles = git(["diff", BASE, "--name-only"]).split("\n").filter(Boolean);
++const testRootFiles = changedFiles.filter((f) => TEST_ROOT.test(f));
++for (const f of testRootFiles) {
++	const patch = git(["diff", BASE, "--", f]);
++	const sealOld = `"seal: EARS_ALLOWANCE is ${oldAllowance} (G-015)", EARS_ALLOWANCE === ${oldAllowance}`;
++	const sealNew = `"seal: EARS_ALLOWANCE is ${newAllowance} (G-015)", EARS_ALLOWANCE === ${newAllowance}`;
++	for (const line of patch.split("\n")) {
++		if (line.length === 0) continue;
++		const marker = line[0];
++		if (marker !== "+" && marker !== "-") continue; // diff metadata (diff/index/---/+++/@@): not content
++		if (marker === "+" && line.startsWith("+++")) continue;
++		if (marker === "-" && line.startsWith("---")) continue;
++		const content = line.slice(1);
++		if (MARKER_LINE.test(content)) continue;
++		if (f === RAIL_TEST_REL && (content.includes(sealOld) || content.includes(sealNew))) continue; // sanctioned per-batch seal move
++		must("non-marker line changed under a test root", false, `${f}: ${JSON.stringify(content)}`);
+ 	}
+ }
+ 
+@@ -425,7 +476,7 @@ for (const origin of batch.origins) {
+ 	}
+ }
+ 
+-console.log(`batch ${batchLabel}: ${fails.length === 0 ? "ALL CHECKS GREEN" : `${fails.length} CHECK(S) FAILED`}`);
++console.log(`batch ${batchLabel} (base ${BASE}): ${fails.length === 0 ? "ALL CHECKS GREEN" : `${fails.length} CHECK(S) FAILED`}`);
+ for (const f of fails) console.log(`  FAIL: ${f}`);
+ console.log(`rows added: ${rowsAddedThisBatch.length} (${rowsAddedThisBatch.join(", ")})`);
+ console.log(`sibling-cite list (${siblingCites.length}): ${siblingCites.join(", ") || "(none)"}`);
+diff --git a/docs/reviews/ears-form-2026-10-04/batch-a1-worker-report.md b/docs/reviews/ears-form-2026-10-04/batch-a1-worker-report.md
+index c8fafe9a..15d2ffc6 100644
+--- a/docs/reviews/ears-form-2026-10-04/batch-a1-worker-report.md
++++ b/docs/reviews/ears-form-2026-10-04/batch-a1-worker-report.md
+@@ -1,37 +1,45 @@
+ # Batch A1 worker report — EARS form split, Part A §1-4
+ 
+ Worker: Sonnet (build), worktree `~/nana-pi-wt/ears-a1`, branch `feat/ears-a1`, cut from main `3d7072b`.
+-Spec: `design-ruling.md` §2, `batch0-land-ruling.md` §5. Mapping: `batch-a1.json`. Applier/verifier: `apply-batch.mjs` (new, reusable by A2/A3/B/C).
++Spec: `design-ruling.md` §2, `batch0-land-ruling.md` §5. Mapping: `batch-a1.json`. Applier/verifier: `apply-batch.mjs`.
++Review history: astra r1 BLOCK 6/10 (`batch-a1-astra-r1.md`, 17 PINS / 3 PARTIAL) — fixed below.
+ 
+ ## Commit
+ 
+-One commit on `feat/ears-a1`, explicit paths (REQUIREMENTS.md, `scripts/requirements-trace.mjs`, `packages/nana-pack/tests/requirements-trace.test.mjs`, the 15 marker-edited test files, `apply-batch.mjs`, `batch-a1.json`, this report).
++Two commits on `feat/ears-a1`: the original build, then this round's fixes (explicit paths: REQUIREMENTS.md, `scripts/requirements-trace.mjs`, `packages/nana-pack/tests/requirements-trace.test.mjs`, the marker-edited test files, `apply-batch.mjs`, `batch-a1.json`, this report).
++
++## Astra r1 fixes
++
++- **MUST (overclaim) — R-763, R-781 downgraded to `untested`.** Both cited only `read`/gate+objective; no fixture exercises a genuinely custom tool, an extension command, or post-edit's own output under an unrelated malformed block. Markers removed.
++- **MUST — R-768 kept `implemented`**, gaining the `subject cap: a longer command gets no exception` cite: `commandHit()` always runs regardless of length (only the allow-exception eligibility is capped), so astra's inspection-bypass flips that assertion from BLOCK to ALLOW while leaving the originally-cited benign-4MB case green.
++- **SHOULD — apply-batch.mjs rewritten** to verify the BRANCH against `--base <rev>` (default `main`): every pre-existing row byte-identical unless a mapped origin (checked via `git show <base>:REQUIREMENTS.md`, not in-run state), and every changed line under any test root across the full `git diff <base>` a `// req:` marker line, with one sanctioned exception (the seal literal), scanning the whole diff without stopping at the first divergence. Added marker-deletion (`new: null`) support. Proved in a disposable copy: astra's two mutations (inverted catastrophic-regex assertion; R-001 rewritten to "shall inject nothing") together make the verifier exit 1, naming both.
++- **SHOULD — R-759, R-761, R-794 flipped to `implemented`** on astra-named existing assertions: T13's store-absent/folder-not-writable fixture (`trustRecord` object field) for R-759; the hook-vs-pi byte-identity assertion, which only pi's runtime can see `isProjectTrusted()`, for R-761; the six hostile-path receipt-binding assertions (fixed `receipts.dir`, HOME swapped mid-test) for R-794.
++- **SHOULD — R-760 set to `violated`.** `objective.ts:479-480` tells the owner to move an obstructed lock aside, contradicting the row for that case; the fresh/future-lock case still holds. Evidence cell records both; marker removed (a `violated` row must not be traced).
++- **SHOULD — R-764, R-771, R-783 reworded** to stand alone without "one"/"that residual"/"that one resolution".
+ 
+ ## Off-form count
+ 
+-- Before: **194** rows off form.
+-- After: **157** rows off form. §1-4 (the batch's own sections) at **zero** off form.
+-- Matches design-ruling.md's planned 194 → 157 exactly.
++194 → 157 (unchanged by this round; §1-4 still zero off form).
+ 
+ ## Rows added
+ 
+-37 origins → 37 new rows (R-758 to R-794): **32 implemented** (each cites a test read directly, with the real assertion that fails if the clause breaks), **5 untested** (R-759, R-761, R-771, R-777, R-794) carrying the standard evidence sentence. One origin's status was re-judged down on split (R-097's "no deadline" clause: the one cited test can't distinguish "no deadline" from "a deadline long enough not to matter here").
++37 new rows: **32 implemented**, **4 untested** (R-763, R-771, R-777, R-781), **1 violated** (R-760, new this round). Net change from round 1: R-759/R-761/R-794 untested→implemented; R-763/R-781 implemented→untested; R-760 implemented→violated.
+ 
+ ## Merged
+ 
+-1 — **R-050**: "shall be kept and enforced" and "shall not police the owner's own regex" are one promise proven by the same single existing test; splitting would hand the new row the origin's exact cite set (the sibling-cite failure shape the lane exists to catch).
++1 — R-050 (astra-confirmed: semantic equivalence, not shared cites).
+ 
+ ## Sibling-cite list
+ 
+-**0** — no new row's cite set duplicates its origin's.
++**0.**
+ 
+-## Verifier (`apply-batch.mjs`)
++## Verifier (`apply-batch.mjs --base main`)
+ 
+-`ALL CHECKS GREEN`, exit 0, and idempotent (a second run reports 0 rows added, still green). Every §5 checklist item passed: ids present and placed correctly inside the pack's declared continuation block (R-756–R-879), committed cells match the mapping, rail re-run clean, `ears:`/seals/G-013/G-015 carry 157, no sibling-cite duplicates. `git diff` over every touched test file shows only `// req:` marker-line edits plus the one sanctioned seal literal in `requirements-trace.test.mjs` — no assertion moved.
++`ALL CHECKS GREEN`, exit 0, idempotent. Branch-level check against `main` passes: every pre-existing row byte-identical unless mapped, every test-root diff line a marker (one sanctioned seal exception). Mutation-replay proof: exit 1, naming both injected defects.
+ 
+ ## Totals
+ 
+-- `node scripts/requirements-trace.mjs`: `ears: 157 rows off form (allowance 157)`, exit 0.
+-- `npm run map:check`: 172 modules, 0 problems, exit 0.
+-- `npm run readme:check`: 544 claims, 5 problems (all pre-existing environmental: missing `node_modules`/`apps/bench/.ext`), exit 0.
+-- `npm test`: 95 files — 93 PASS, 1 FAIL (`readme-check.test.mjs`, the same environmental cause), 1 SKIP; 5521 checks pass, 2 fail, 6 skip; exit 1 (the known environmental failure only — every batch-touched file passes).
++- Rail: `ears: 157 rows off form (allowance 157)`, exit 0.
++- `map:check`: 172 modules, 0 problems, exit 0.
++- `readme:check`: 5 pre-existing environmental problems, exit 0.
++- `npm test`: 93/95 files pass (the one failure is the same pre-existing environmental readme-check issue), 5521+ checks pass; exit 1 as expected.
+diff --git a/docs/reviews/ears-form-2026-10-04/batch-a1.json b/docs/reviews/ears-form-2026-10-04/batch-a1.json
+index a2d34c75..469834bd 100644
+--- a/docs/reviews/ears-form-2026-10-04/batch-a1.json
++++ b/docs/reviews/ears-form-2026-10-04/batch-a1.json
+@@ -3,7 +3,7 @@
+   "date": "2026-10-04",
+   "scope": "REQUIREMENTS.md Part A §1-4: the objective contract, trust and the provenance label, the gate, post-edit checks and receipts (packages/nana-pack) — 37 off-form origins split per design-ruling.md §2",
+   "seed": null,
+-  "notes": "One merge found: R-050 (\"shall be kept and enforced ... shall not police\" is one promise stated twice, both halves proven by the same single existing test — splitting would hand the new row the origin's exact cite set, the sibling-cite failure shape the lane exists to catch). Every other extra `shall` is a distinct promise. New-row status defaults to 'untested' unless an existing cited test, read directly (never guessed from its title), independently and specifically pins that clause by an assertion that would fail if the clause broke; when in doubt, untested, per design-ruling.md §2.",
++  "notes": "One merge found: R-050 (\"shall be kept and enforced ... shall not police\" is one promise stated twice, both halves proven by the same single existing test — splitting would hand the new row the origin's exact cite set, the sibling-cite failure shape the lane exists to catch). Every other extra `shall` is a distinct promise. New-row status defaults to 'untested' unless an existing cited test, read directly (never guessed from its title), independently and specifically pins that clause by an assertion that would fail if the clause broke; when in doubt, untested, per design-ruling.md §2. Revised after gpt-6-astra r1 BLOCK (batch-a1-astra-r1.md, 17 PINS/3 PARTIAL): R-763 and R-781 downgraded to untested (cited evidence covers only `read` / only the gate+objective, not the full promise); R-768 gained the subject-cap-exception cite that independently proves checking still runs; R-759, R-761 and R-794 flipped to implemented on astra-named existing assertions (T13 store-absent, hook-vs-pi equality, hostile-path receipt binding); R-760 flipped to violated recording objective.ts:479-480's obstructed-lock contradiction; R-764/R-771/R-783 reworded to stand alone.",
+   "origins": [
+     {
+       "origin": "R-016",
+@@ -65,12 +65,22 @@
+         {
+           "id": "R-759",
+           "text": "IF the store is unusable THEN the remedy shall never name a store that does not exist.",
+-          "status": "untested",
+-          "cites": [],
+-          "note": "every 'unusable store' fixture in objective-golden.test.mjs (malformed JSON, array, oversized, mode 000, FIFO, owned-by-another-user, lock-obstructed) is a store that DOES exist in some bad shape; no fixture exercises a genuinely NONEXISTENT store path, so nothing pins this clause"
++          "status": "implemented",
++          "cites": [
++            "packages/nana-pack/tests/objective-golden.test.mjs::T2c ${label}: trustRecord problem === ${problem}, store === the active store"
++          ],
++          "assertion": "r.object === (object ?? store(w)) — T13's 'override folder not writable, store absent' fixture passes object: ro (the folder) though the store file itself does not exist there; if the remedy instead blamed the nonexistent store path, r.object would equal store(w), not ro, and fail",
++          "note": "astra r1: this shared marker already carries R-024/R-026 for other provenance() scenarios; T13's store-absent fixture is the one that independently pins R-759"
+         }
+       ],
+-      "markerEdits": []
++      "markerEdits": [
++        {
++          "file": "packages/nana-pack/tests/objective-golden.test.mjs",
++          "anchor": "trustRecord problem === ${problem}, store === the active store",
++          "old": "// req: R-024 R-026",
++          "new": "// req: R-024 R-026 R-759"
++        }
++      ]
+     },
+     {
+       "origin": "R-027",
+@@ -90,11 +100,10 @@
+         {
+           "id": "R-760",
+           "text": "IF the store lock path is obstructed or holds a fresh or future-dated lock THEN the remedy shall never tell the owner to delete or move the lock.",
+-          "status": "implemented",
+-          "cites": [
+-            "packages/nana-pack/tests/objective-golden.test.mjs::T17 ${k}: remedy never tells the owner to delete or move the lock"
+-          ],
+-          "assertion": "!/move it aside|delete|remove (it|the lock|\\S+\\.lock) first/.test(the 'To clear this label:' line) && t.includes(\"do not remove it yourself\")"
++          "status": "violated",
++          "cites": [],
++          "evidence": "holds for the fresh/future-dated empty-lock case (`packages/nana-pack/tests/objective-golden.test.mjs::T17 ${k}: remedy never tells the owner to delete or move the lock` passes there); astra r1 — `packages/nana-pack/lib/objective.ts:479-480`'s \"lock path obstructed\" case tells the owner to \"move it aside first\", contradicting this row for that case; residual, not narrowed",
++          "note": "astra r1 MUST-adjacent SHOULD: objective.ts's obstructed-lock remedy text contradicts the promise; picked the single-row violated path over a further split, per the ruling's either/or. The marker on the fresh/future-lock test is removed since a violated row must not be traced (the rail's STALE check)."
+         }
+       ],
+       "markerEdits": [
+@@ -102,7 +111,7 @@
+           "file": "packages/nana-pack/tests/objective-golden.test.mjs",
+           "anchor": "remedy never tells the owner to delete or move the lock",
+           "old": "// req: R-027",
+-          "new": "// req: R-760"
++          "new": null
+         }
+       ]
+     },
+@@ -126,12 +135,22 @@
+         {
+           "id": "R-761",
+           "text": "The trust check shall never consult pi's live isProjectTrusted() or pi's auto-trust.",
+-          "status": "untested",
+-          "cites": [],
+-          "note": "no fixture mutates the code to CALL isProjectTrusted()/auto-trust and shows the result is unaffected or rejected; the existing cites show the check passes WITHOUT calling piMod in its primary path, but that is not a mutation-sensitive proof of non-consultation (piMod is used separately, only for the R-024 parity check)"
++          "status": "implemented",
++          "cites": [
++            "packages/nana-pack/tests/objective-golden.test.mjs::${label}: BYTE-IDENTICAL hook vs pi"
++          ],
++          "assertion": "hookText === piText, over the fixtures at lines 728/741 that pass isProjectTrusted: () => true with nothing recorded — runPi() is the only runtime given that callback (runHook() has no such parameter); if the label predicate consulted it, pi's output alone would change and the two runtimes would diverge",
++          "note": "astra r1: reversed from untested — the two named fixtures (\"in-session trust only\", \"F1: nana-only .pi/\") are exactly the isProjectTrusted()=true/nothing-recorded case, and only pi's side can even see that callback"
+         }
+       ],
+-      "markerEdits": []
++      "markerEdits": [
++        {
++          "file": "packages/nana-pack/tests/objective-golden.test.mjs",
++          "anchor": "BYTE-IDENTICAL hook vs pi",
++          "old": "// req: R-018 R-032",
++          "new": "// req: R-018 R-032 R-761"
++        }
++      ]
+     },
+     {
+       "origin": "R-036",
+@@ -189,12 +208,10 @@
+         {
+           "id": "R-763",
+           "text": "Reads, custom tools and extension commands shall pass untouched.",
+-          "status": "implemented",
+-          "cites": [
+-            "packages/nana-pack/tests/config-gate-fallback.test.mjs::b: tools outside the gate's scope untouched (read)",
+-            "packages/nana-pack/tests/gate-status.test.mjs::a: an uninspected tool returns normally"
+-          ],
+-          "assertion": "out.read === null (untouched by the gate's own fallback machinery); other === undefined for an uninspected tool call, which also published no status"
++          "status": "untested",
++          "cites": [],
++          "evidence": "split from R-038 2026-10-04 (EARS form batch A1): astra r1 — the cited tests exercise only `read`; no fixture names a genuinely custom tool or extension command",
++          "note": "astra r1 PARTIAL: both cites exercise only toolName \"read\"; no fixture anywhere names a genuinely custom tool or an extension command, so a mutation blocking everything except read leaves both green"
+         }
+       ],
+       "markerEdits": [
+@@ -202,13 +219,13 @@
+           "file": "packages/nana-pack/tests/config-gate-fallback.test.mjs",
+           "anchor": "b: tools outside the gate's scope untouched (read)",
+           "old": "// req: R-038",
+-          "new": "// req: R-763"
++          "new": null
+         },
+         {
+           "file": "packages/nana-pack/tests/gate-status.test.mjs",
+           "anchor": "a: an uninspected tool returns normally",
+           "old": "// req: R-038",
+-          "new": "// req: R-763"
++          "new": null
+         }
+       ]
+     },
+@@ -228,7 +245,7 @@
+         },
+         {
+           "id": "R-764",
+-          "text": "Benign commands that merely mention one shall be allowed.",
++          "text": "Benign commands that merely mention a documented dangerous command form shall be allowed.",
+           "status": "implemented",
+           "cites": [
+             "packages/nana-pack/tests/gate-corpus.test.mjs::ALLOW: ${JSON.stringify(c)}"
+@@ -376,12 +393,20 @@
+           "text": "A command over 64 KB shall still be checked.",
+           "status": "implemented",
+           "cites": [
++            "packages/nana-pack/tests/gate-corpus.test.mjs::subject cap: a longer command gets no exception",
+             "packages/nana-pack/tests/gate-corpus.test.mjs::benign 4 MB command ALLOWs"
+           ],
+-          "assertion": "(await run(`echo ${\"x\".repeat(4*1024*1024)}`)) === \"ALLOW\" — a 4 MB benign command is evaluated (not skipped) and correctly found benign"
++          "assertion": "commandHit() always runs regardless of length (lib/extensions/nana-gate.ts: only segmentable, not the hit check, is gated by MAX_SUBJECT) — \"a longer command gets no exception\" (dangerous `rm -rf build`+padding) stays BLOCK only because the dangerous-pattern check still ran; astra's inspection-bypass flips it to ALLOW (fails) while leaving the benign-4MB case green, since that command was never dangerous either way",
++          "note": "astra r1 PARTIAL: the originally-cited 'benign 4 MB command ALLOWs' alone doesn't distinguish checked-and-benign from bypassed-and-defaulted-ALLOW; adding the subject-cap exception test (previously R-047-only) closes that, since its outcome depends on the pattern check actually running"
+         }
+       ],
+       "markerEdits": [
++        {
++          "file": "packages/nana-pack/tests/gate-corpus.test.mjs",
++          "anchor": "subject cap: a longer command gets no exception",
++          "old": "// req: R-047",
++          "new": "// req: R-047 R-768"
++        },
+         {
+           "file": "packages/nana-pack/tests/gate-corpus.test.mjs",
+           "anchor": "benign 4 MB command ALLOWs",
+@@ -491,9 +516,10 @@
+         },
+         {
+           "id": "R-771",
+-          "text": "That residual shall be closed only by the sandbox layer.",
++          "text": "The residual left by a shell-computed path escaping the gate shall be closed only by the sandbox layer.",
+           "status": "untested",
+-          "cites": []
++          "cites": [],
++          "note": "astra r1 SHOULD: reworded to stand alone without 'that residual'"
+         }
+       ],
+       "markerEdits": []
+@@ -805,12 +831,10 @@
+         {
+           "id": "R-781",
+           "text": "Every other extension shall keep working when a config is malformed.",
+-          "status": "implemented",
+-          "cites": [
+-            "packages/nana-pack/tests/config-handlers-malformed.test.mjs::${label}: gate still blocks rm -rf /tmp/x headless",
+-            "packages/nana-pack/tests/config-handlers-malformed.test.mjs::${label}: objective text or OBJECTIVE UNAVAILABLE marker injected"
+-          ],
+-          "assertion": "gateOut.some(r => r?.block === true) and prompts.includes(\"OBJ: ship the thing\")||prompts.includes(\"OBJECTIVE UNAVAILABLE\") — the gate and the objective extension both still function despite one malformed handler"
++          "status": "untested",
++          "cites": [],
++          "evidence": "split from R-083 2026-10-04 (EARS form batch A1): astra r1 — the cited assertions cover only the gate and the objective; no fixture asserts post-edit's own output under an unrelated malformed block",
++          "note": "astra r1 PARTIAL: both cites check only the gate and the objective extension; no assertion anywhere checks post-edit's (or any other extension's) own output under an unrelated malformed block, e.g. notify = 7"
+         }
+       ],
+       "markerEdits": [
+@@ -818,13 +842,13 @@
+           "file": "packages/nana-pack/tests/config-handlers-malformed.test.mjs",
+           "anchor": "gate still blocks rm -rf /tmp/x headless",
+           "old": "// req: R-083",
+-          "new": "// req: R-781"
++          "new": null
+         },
+         {
+           "file": "packages/nana-pack/tests/config-handlers-malformed.test.mjs",
+           "anchor": "objective text or OBJECTIVE UNAVAILABLE marker injected",
+           "old": "// req: R-083",
+-          "new": "// req: R-781"
++          "new": null
+         }
+       ]
+     },
+@@ -876,7 +900,7 @@
+         },
+         {
+           "id": "R-783",
+-          "text": "That one resolution shall feed the command, the digest and the queue key.",
++          "text": "The edited path's pi-resolved value shall feed the command, the digest and the queue key.",
+           "status": "implemented",
+           "cites": [
+             "packages/nana-pack/tests/post-edit-hardening.test.mjs::d: relative path check passed (the checker saw the file)",
+@@ -1177,7 +1201,7 @@
+           "file": "packages/nana-pack/tests/post-edit-hardening.test.mjs",
+           "anchor": "— receipt binds the real file",
+           "old": "// req: R-103",
+-          "new": "// req: R-792"
++          "new": "// req: R-792 R-794"
+         }
+       ]
+     },
+@@ -1227,11 +1251,23 @@
+         {
+           "id": "R-794",
+           "text": "receipts.dir shall relocate the store.",
+-          "status": "untested",
+-          "cites": []
++          "status": "implemented",
++          "cites": [
++            "packages/nana-pack/tests/post-edit-hardening.test.mjs::${tag}: ${label} — checker received the real file",
++            "packages/nana-pack/tests/post-edit-hardening.test.mjs::${tag}: ${label} — receipt binds the real file"
++          ],
++          "assertion": "the (g,h,i) hostile-path fixtures set receipts.dir to a fixed path.join(td, \"receipts\") (never HOME-derived), then swap HOME during the write and restore it before reading; both assertions pass only because the configured dir is honored on both sides of that swap — if receipts.dir were ignored (falling back to the HOME-derived default), the write and the later read would disagree and r would be null/undefined",
++          "note": "astra r1: reversed from untested — these are the six hostile-path assertions astra named"
+         }
+       ],
+-      "markerEdits": []
++      "markerEdits": [
++        {
++          "file": "packages/nana-pack/tests/post-edit-hardening.test.mjs",
++          "anchor": "checker received the real file",
++          "old": "// req: R-092 R-103",
++          "new": "// req: R-092 R-103 R-794"
++        }
++      ]
+     }
+   ],
+   "merged": [
+diff --git a/packages/nana-pack/tests/config-gate-fallback.test.mjs b/packages/nana-pack/tests/config-gate-fallback.test.mjs
+index 44c93308..6924fb9d 100644
+--- a/packages/nana-pack/tests/config-gate-fallback.test.mjs
++++ b/packages/nana-pack/tests/config-gate-fallback.test.mjs
+@@ -105,7 +105,6 @@ const A = freshHome();
+ 		// req: R-064
+ 		check(`b: stop after restart — ${k} blocked with the repair reason`, out[k]?.block === true && STOP(A.cfg).test(out[k]?.reason ?? ""), JSON.stringify(out[k]));
+ 	check("b: the reason names the problem (invalid JSON)", /invalid JSON/.test(out.ls?.reason ?? ""), out.ls?.reason);
+-// req: R-763
+ 	check("b: tools outside the gate's scope untouched (read)", out.read === null);
+ }
+ 
+diff --git a/packages/nana-pack/tests/config-handlers-malformed.test.mjs b/packages/nana-pack/tests/config-handlers-malformed.test.mjs
+index 26d51254..31ad82cc 100644
+--- a/packages/nana-pack/tests/config-handlers-malformed.test.mjs
++++ b/packages/nana-pack/tests/config-handlers-malformed.test.mjs
+@@ -79,11 +79,9 @@ for (const [label, text, expectLines] of VARIANTS) {
+ 
+ 	// req: R-083
+ 	check(`${label}: no handler throws`, errors.length === 0, errors.join("; "));
+-// req: R-781
+ 	check(`${label}: gate still blocks rm -rf /tmp/x headless`, gateOut.some((r) => r?.block === true), JSON.stringify(gateOut));
+ 	// chain the before_agent_start results the way pi does (last systemPrompt wins in this fake)
+ 	const prompts = bas.filter(Boolean).map((r) => r.systemPrompt).join("\n");
+-// req: R-781
+ 	check(`${label}: objective text or OBJECTIVE UNAVAILABLE marker injected`, prompts.includes("OBJ: ship the thing") || prompts.includes("OBJECTIVE UNAVAILABLE"));
+ 	const journal = path.join(agent, "nana-journal.jsonl");
+ 	const lines = fs.existsSync(journal) ? fs.readFileSync(journal, "utf-8").trim().split("\n").filter(Boolean).map((l) => JSON.parse(l)) : [];
+diff --git a/packages/nana-pack/tests/gate-corpus.test.mjs b/packages/nana-pack/tests/gate-corpus.test.mjs
+index 865115ea..0a62bebc 100644
+--- a/packages/nana-pack/tests/gate-corpus.test.mjs
++++ b/packages/nana-pack/tests/gate-corpus.test.mjs
+@@ -191,7 +191,7 @@ const ALLOW = [
+ 	run = await gate({ allowPatterns: ["^rm -rf build"] });
+ 	// req: R-047
+ 	check("subject cap: allow applies at 64 KB", (await run(`rm -rf build ${"x".repeat(64 * 1024 - 13)}`)) === "ALLOW");
+-	// req: R-047
++	// req: R-047 R-768
+ 	check("subject cap: a longer command gets no exception", (await run(`rm -rf build ${"x".repeat(64 * 1024)}`)) === "BLOCK");
+ 	// A configured catastrophic regex is enforced as written: not probed, not dropped.
+ 	run = await gate({ extraPatterns: ["(a+)+$"] });
+di

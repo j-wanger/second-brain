@@ -1,0 +1,313 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 9ebf6dae..b6cb0270 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -719,7 +719,7 @@ cover).
+ | R-310 | The knowledge index shall be built when absent under the home the installer chose, agreeing with the knowledge runtime's own default, and never under an ambient PI_CODING_AGENT_DIR. | implemented | `packages/nana-setup/tests/agent-dir-consumers.test.mjs::MUST 2: installer knowledgeHome == the nana-knowledge runtime default under that override`, `packages/nana-setup/tests/agent-dir-consumers.test.mjs::MUST 2: with no override the two agree too`, `packages/nana-setup/tests/install.test.mjs::knowledge index built` |
+ | R-311 | pi-review shall be symlinked to ~/.local/bin/pi-review, be executable with a node shebang, and be declared as a bin by the pack. | implemented | `packages/nana-setup/tests/install.test.mjs::pi-review on PATH`, `packages/nana-setup/tests/install.test.mjs::pi-review is executable with a node shebang`, `packages/nana-setup/tests/install.test.mjs::nana-pack package.json declares the pi-review bin` |
+ | R-312 | WHEN a regular file occupies a path where a symlink belongs, it shall be renamed to <name>.bak-<YYYYMMDD> first: exactly one backup, the old content kept, and the backup named in the output. | implemented | `packages/nana-setup/tests/install.test.mjs::collision: exactly one backup written`, `packages/nana-setup/tests/install.test.mjs::collision: backup keeps the old content`, `packages/nana-setup/tests/install.test.mjs::collision: the backup is reported` |
+-| R-313 | --dry-run shall report the same decisions and exit codes and create nothing. | implemented | `packages/nana-setup/tests/install.test.mjs::dry run created nothing`, `packages/nana-setup/tests/install.test.mjs::dry run says would change`, `packages/nana-setup/tests/install.test.mjs::private rule symlink: --dry-run exits 1 too`, `packages/nana-setup/tests/install.test.mjs::objective seed: the dry run does not offer to create it` |
++| R-313 | --dry-run shall report the same decisions and exit codes and create nothing. | implemented | `packages/nana-setup/tests/install.test.mjs::dry run created nothing`, `packages/nana-setup/tests/install.test.mjs::dry run says would change`, `packages/nana-setup/tests/install.test.mjs::private rule symlink: --dry-run exits 1 too`, `packages/nana-setup/tests/install.test.mjs::objective seed: the dry run does not offer to create it`, `packages/nana-setup/tests/trust.test.mjs::trust dry run reports intended decision without writing` |
+ | R-314 | WHILE --home is in force, the installer shall never call pi install or launchctl. | implemented | `packages/nana-setup/tests/desk-service.test.mjs::launchctl is NOT called under --home`, `packages/nana-setup/tests/agent-dir-consumers.test.mjs::MUST 3: launchctl was not called` |
+ | R-358 | WHILE --home is in force, pi install shall not be run. | untested | split from R-314 2026-10-02 (clause audit): no test pins this clause |
+ | R-391 | WHILE --home is in force, the pi-packages step shall report skipped (--home override in play). | untested | split from R-358 2026-10-04 (EARS form batch B): no recorded red mutation per named condition; 6b worklist |
+@@ -832,13 +832,13 @@ cover).
+ | R-653 | The knowledge hook install migration shall preserve complete entries whose commands do not exactly match its generated command shape apart from the checkout path. | implemented | `packages/nana-setup/tests/settings-merge.test.mjs::install preserves customized knowledge hook entry byte-for-byte` |
+ | R-654 | Doctor shall name each uncovered pi manifest extension directory when registration is incomplete. | implemented | `packages/nana-setup/tests/pi-registration.test.mjs::doctor names nana-pack's uncovered extensions directory` |
+ | R-670 | `nana-setup trust <dir>` shall record an affirmative decision through pi's exported project-trust API and print the trust store path. | implemented | `packages/nana-setup/tests/trust.test.mjs::affirmative trust is saved by pi's ProjectTrustStore`, `packages/nana-setup/tests/trust.test.mjs::command prints pi trust store path` |
+-| R-671 | WHEN neither `--yes` nor an interactive confirmation is available, `nana-setup trust <dir>` shall refuse without recording trust. | implemented | `packages/nana-setup/tests/trust.test.mjs::noninteractive command refuses without --yes` |
++| R-671 | WHEN `--yes` is absent or confirmation is declined THEN `nana-setup trust <dir>` shall leave the trust store unchanged; otherwise it records trust only after an affirmative interactive confirmation. | implemented | `packages/nana-setup/tests/trust.test.mjs::noninteractive command refuses without --yes`, `packages/nana-setup/tests/trust.test.mjs::interactive confirmation accepts or declines without unintended writes` |
+ | R-672 | `nana-setup trust <dir>` shall refuse an ambient relative `PI_CODING_AGENT_DIR` without writing a decision. | implemented | `packages/nana-setup/tests/trust.test.mjs::relative ambient agent dir is refused` |
+-| R-673 | `project --check` shall warn when the effective merged post-edit command set is empty or contains only the starter placeholder. | implemented | `packages/nana-setup/tests/project.test.mjs::--check warns when effective post-edit commands are empty`, `packages/nana-setup/tests/project.test.mjs::--check warns when post-edit commands are still the starter placeholder` |
+-| R-674 | `project --check` shall warn when project configuration exists without an affirmative trust record covering the folder. | implemented | `packages/nana-setup/tests/project.test.mjs::--check warns when project config has no affirmative trust decision` |
++| R-673 | `project --check` shall warn when the effective merged post-edit command set, normalized by the pack parser, is empty or contains only the starter placeholder. | implemented | `packages/nana-setup/tests/project.test.mjs::--check warns when effective post-edit commands are empty`, `packages/nana-setup/tests/project.test.mjs::--check warns when post-edit commands are still the starter placeholder`, `packages/nana-setup/tests/project.test.mjs::--check warns when all malformed post-edit commands are dropped` |
++| R-674 | `project --check` shall warn when project configuration exists without an affirmative trust record covering the folder. | implemented | `packages/nana-setup/tests/project.test.mjs::--check warns when project config has no affirmative trust decision`, `packages/nana-setup/tests/project.test.mjs::--check reads trust from its explicit layout without rewriting process environment` |
+ | R-675 | Doctor shall report the knowledge index unhealthy when it cannot open the database read-only and complete a count query. | implemented | `packages/nana-setup/tests/doctor-knowledge.test.mjs::valid docs table is counted read-only`, `packages/nana-setup/tests/doctor-knowledge.test.mjs::doctor opens the knowledge database in read-only mode`, `packages/nana-setup/tests/doctor-knowledge.test.mjs::corrupt database is unhealthy` |
+ | R-676 | Copier, scaffold and adopt completion instructions, and `nana-setup project`, shall name objective ratification and folder trust as their first two steps in that order. | implemented | `packages/nana-setup/tests/entry-guidance.test.mjs::${rel}: completion path names ratification then trust`, `packages/nana-setup/tests/entry-guidance.test.mjs::copier has aligned instructions in adopt and both scaffold completion branches`, `packages/nana-setup/tests/entry-guidance.test.mjs::project output names ratification and trust` |
+-| R-677 | The desk installer shall wait for an unloaded launchd job within a bounded timeout before bootstrap and retry bootstrap once after error 5. | implemented | `packages/nana-setup/tests/desk-service.test.mjs::desk waits for unload and retries bootstrap once after error 5`, `packages/nana-setup/tests/desk-service.test.mjs::desk unload timeout reports a problem without bootstrapping`, `packages/nana-setup/tests/desk-service.test.mjs::desk unload timeout and poll cadence are sealed` |
++| R-677 | The desk installer shall wait for an unloaded launchd job within a bounded timeout before bootstrap and retry bootstrap once when its status is 5 or its output reports error 5. | implemented | `packages/nana-setup/tests/desk-service.test.mjs::desk waits for unload and retries bootstrap once after error 5`, `packages/nana-setup/tests/desk-service.test.mjs::status-only error 5 retries bootstrap once`, `packages/nana-setup/tests/desk-service.test.mjs::desk unload timeout reports a problem without bootstrapping`, `packages/nana-setup/tests/desk-service.test.mjs::desk unload timeout and poll cadence are sealed` |
+ | R-678 | The desk plist shall use the PATH-visible Node link when it resolves to the selected Node binary. | implemented | `packages/nana-setup/tests/desk-service.test.mjs::plist uses the PATH-visible link when it resolves to the selected node` |
+ | R-679 | Pi package coverage shall derive root-entry identity from the injected manifest root. | implemented | `packages/nana-setup/tests/pi-registration.test.mjs::fixture manifest root checkout identity covers its extension directories` |
+ 
+diff --git a/docs/code-map.md b/docs/code-map.md
+index c6231823..111a5bed 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -5,7 +5,7 @@ contract header at the top of each module; `npm run map:check` fails when this f
+ and the code disagree (G-009, G-010). `npm run map:impact <file...>` prints a
+ change's transitive callers and callees (G-011).
+ 
+-Covers `scripts`, `apps/desk`, `apps/bench`, `packages/nana-pack/lib`, `packages/nana-pack/bin`, `packages/nana-pack/extensions`, `packages/nana-knowledge/lib`, `packages/nana-knowledge/bin`, `packages/nana-knowledge/extensions`, `packages/nana-stage/lib`, `packages/nana-stage/extensions`, `packages/nana-setup/lib`, `packages/nana-setup/bin`, `packages/nana-pack/tests`, `packages/nana-knowledge/tests`, `packages/nana-stage/tests`, `packages/nana-setup/tests`, `apps/desk/test`, `apps/bench/test` — 176 modules, as declared in
++Covers `scripts`, `apps/desk`, `apps/bench`, `packages/nana-pack/lib`, `packages/nana-pack/bin`, `packages/nana-pack/extensions`, `packages/nana-knowledge/lib`, `packages/nana-knowledge/bin`, `packages/nana-knowledge/extensions`, `packages/nana-stage/lib`, `packages/nana-stage/extensions`, `packages/nana-setup/lib`, `packages/nana-setup/bin`, `packages/nana-pack/tests`, `packages/nana-knowledge/tests`, `packages/nana-stage/tests`, `packages/nana-setup/tests`, `apps/desk/test`, `apps/bench/test` — 177 modules, as declared in
+ `code-map.config.json`.
+ 
+ **Layer direction** (G-007): a module may import from its own layer or the one
+@@ -1462,7 +1462,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **effects** — disk (through install / setupProject / dismissProject), process (the child processes those steps spawn; sets process.exitCode)
+ - **errors** — exit 2 for an unknown option or command, no command, a SetupError (including a relative ambient PI_CODING_AGENT_DIR, a .nana-not-a-project marker, a missing parent directory); exit 1 when any row is ✗ or, for doctor, any ✗/! row, and for an unexpected throw (stack on stderr); exit 0 otherwise
+ - **callers** — —
+-- **callees** — `packages/nana-setup/lib/doctor.mjs`, `packages/nana-setup/lib/paths.mjs`, `packages/nana-setup/lib/project.mjs`, `packages/nana-setup/lib/steps.mjs`
++- **callees** — `packages/nana-setup/lib/doctor.mjs`, `packages/nana-setup/lib/paths.mjs`, `packages/nana-setup/lib/project.mjs`, `packages/nana-setup/lib/steps.mjs`, `packages/nana-setup/lib/trust-decision.mjs`
+ 
+ ### `packages/nana-setup/lib/doctor.mjs`
+ 
+@@ -1534,6 +1534,16 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **callers** — `packages/nana-setup/bin/nana-setup.mjs`, `packages/nana-setup/lib/doctor.mjs`, `packages/nana-setup/lib/project.mjs`, `packages/nana-setup/tests/desk-service.test.mjs`, `packages/nana-setup/tests/doctor-detail.test.mjs`, `packages/nana-setup/tests/install.test.mjs`, `packages/nana-setup/tests/pi-registration.test.mjs`, `packages/nana-setup/tests/settings-merge.test.mjs`, `packages/nana-setup/tests/writing-rule.test.mjs`
+ - **callees** — `packages/nana-setup/lib/fsops.mjs`, `packages/nana-setup/lib/paths.mjs`, `packages/nana-setup/lib/settings.mjs`
+ 
++### `packages/nana-setup/lib/trust-decision.mjs`
++
++- **purpose** — Apply trust confirmation and dry-run decisions before invoking the trust-store writer.
++- **inputs** — yes/dryRun flags, an async confirmation callback, and a trust-store writer callback.
++- **outputs** — whether trust was recorded and the decision label for CLI reporting.
++- **effects** — process (invokes the supplied writer only after affirmative confirmation outside dry-run).
++- **errors** — confirmation and writer errors propagate to the caller.
++- **callers** — `packages/nana-setup/bin/nana-setup.mjs`, `packages/nana-setup/tests/trust.test.mjs`
++- **callees** — —
++
+ ### `packages/nana-setup/tests/agent-dir-consumers.test.mjs`
+ 
+ - **purpose** — Pins that widening the agent-dir resolution never splits a producer from its consumer — the installer's knowledge home matches the runtime default, and the rendered desk plist carries the directory the installer chose
+@@ -1712,7 +1722,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **effects** — disk (temporary trust store and project), process (runs the setup CLI and resolves the installed pi package).
+ - **errors** — a failed assertion prints FAIL and exits nonzero; unexpected errors fail the test.
+ - **callers** — —
+-- **callees** — —
++- **callees** — `packages/nana-setup/lib/trust-decision.mjs`
+ 
+ ### `packages/nana-setup/tests/win32-degrade.test.mjs`
+ 
+diff --git a/packages/nana-pack/lib/config.ts b/packages/nana-pack/lib/config.ts
+index 978a158a..8859ff38 100644
+--- a/packages/nana-pack/lib/config.ts
++++ b/packages/nana-pack/lib/config.ts
+@@ -227,6 +227,12 @@ const commandList: Leaf = (v, where, problems) => {
+ 	return { ok: true, value: out };
+ };
+ 
++/** Normalize one post-edit list exactly as the config loader does; malformed entries are dropped. */
++export function normalizePostEditCommands(value: unknown): PostEditCommand[] {
++	const { blocks } = normalizeRaw({ postEdit: { commands: value } });
++	return (blocks.postEdit as { commands?: PostEditCommand[] } | undefined)?.commands ?? [];
++}
++
+ /** The config-file schema: block → leaf → validator. `gate.stopReason` is deliberately absent. */
+ const SCHEMA: Record<string, Record<string, Leaf>> = {
+ 	gate: { extraPatterns: regexList("i"), allowPatterns: regexList("i"), protectedPaths: regexList("i") },
+diff --git a/packages/nana-pack/lib/objective.ts b/packages/nana-pack/lib/objective.ts
+index c087d05d..9200ef5c 100644
+--- a/packages/nana-pack/lib/objective.ts
++++ b/packages/nana-pack/lib/objective.ts
+@@ -410,8 +410,8 @@ export interface TrustRecord {
+  * pi treats the project as untrusted.
+  * Opened non-blocking so a FIFO can never stall a hook.
+  */
+-export function trustRecord(dir: string): TrustRecord {
+-	const store = piTrustStorePath();
++export function trustRecord(dir: string, agentDir?: string): TrustRecord {
++	const store = agentDir ? path.join(path.resolve(agentDir), "trust.json") : piTrustStorePath();
+ 	let exists = true;
+ 	const result = (vouched: boolean, readProblem: TrustStoreProblem | null): TrustRecord => {
+ 		const w = writeProblem(store, exists);
+diff --git a/packages/nana-setup/bin/nana-setup.mjs b/packages/nana-setup/bin/nana-setup.mjs
+index 55eef765..6aa654aa 100755
+--- a/packages/nana-setup/bin/nana-setup.mjs
++++ b/packages/nana-setup/bin/nana-setup.mjs
+@@ -37,6 +37,7 @@ import { diagnose, STATUS } from "../lib/doctor.mjs";
+ import { repoRoot, resolveLayout, tildeify } from "../lib/paths.mjs";
+ import { checkProject, dismissProject, projectName, refuseIfDismissed, setupProject } from "../lib/project.mjs";
+ import { SetupError, install, installExitCode } from "../lib/steps.mjs";
++import { decideTrust } from "../lib/trust-decision.mjs";
+ 
+ const USAGE = `nana-setup — bootstrap the whole nana experience from this repo
+ 
+@@ -223,19 +224,27 @@ async function runTrust(opts) {
+ 	const dir = path.resolve(dirArg);
+ 	const layout = resolveLayout(opts);
+ 	refuseCwdRelativePiHome(layout, "this trust decision");
+-	if (!opts.yes) {
+-		if (!process.stdin.isTTY || !process.stdout.isTTY) throw new SetupError("trust needs --yes when no interactive confirmation is available");
+-		const prompt = createInterface({ input: process.stdin, output: process.stdout });
+-		let answer;
+-		try { answer = await prompt.question(`Record affirmative pi trust for ${dir}? [y/N] `); } finally { prompt.close(); }
+-		if (!/^y(es)?$/i.test(answer.trim())) throw new SetupError("trust decision not recorded (confirmation declined)");
+-	}
+-	const root = spawnSync("npm", ["root", "-g"], { encoding: "utf8" });
++	const npmEnv = { ...process.env };
++	delete npmEnv.HOME;
++	delete npmEnv.USERPROFILE;
++	const root = spawnSync("npm", ["root", "-g"], { encoding: "utf8", env: npmEnv });
+ 	if (root.status !== 0 || !root.stdout.trim()) throw new SetupError("cannot locate the globally installed pi package");
+ 	const trustModule = await import(pathToFileURL(path.join(root.stdout.trim(), "@earendil-works", "pi-coding-agent", "dist", "core", "trust-manager.js")).href);
+ 	const store = new trustModule.ProjectTrustStore(layout.piHome);
+-	store.set(dir, true);
+-	console.log(`Recorded affirmative pi project trust for ${dir}`);
++	const result = await decideTrust({
++		yes: opts.yes,
++		dryRun: opts.dryRun,
++		confirm: async () => {
++			if (!process.stdin.isTTY || !process.stdout.isTTY) throw new SetupError("trust needs --yes when no interactive confirmation is available");
++			const prompt = createInterface({ input: process.stdin, output: process.stdout });
++			let answer;
++			try { answer = await prompt.question(`Record affirmative pi trust for ${dir}? [y/N] `); } finally { prompt.close(); }
++			return /^y(es)?$/i.test(answer.trim());
++		},
++		write: () => store.set(dir, true),
++	});
++	if (result.decision === "declined") throw new SetupError("trust decision not recorded (confirmation declined)");
++	console.log(`${opts.dryRun ? "Would record" : "Recorded"} affirmative pi project trust for ${dir}`);
+ 	console.log(`Trust store: ${store.trustPath}`);
+ }
+ 
+diff --git a/packages/nana-setup/lib/project.mjs b/packages/nana-setup/lib/project.mjs
+index d7a9b773..500f7556 100644
+--- a/packages/nana-setup/lib/project.mjs
++++ b/packages/nana-setup/lib/project.mjs
+@@ -32,7 +32,6 @@
+ import { spawn, spawnSync } from "node:child_process";
+ import { pathToFileURL } from "node:url";
+ import * as fs from "node:fs";
+-import * as os from "node:os";
+ import * as path from "node:path";
+ import { CREATED, SKIPPED, UNCHANGED, seedFile } from "./fsops.mjs";
+ import { platform, repoRoot } from "./paths.mjs";
+@@ -433,18 +432,22 @@ export async function checkProject(dir, layout = {}) {
+ 	if (pack.ok) {
+ 		try { projectConfig = JSON.parse(fs.readFileSync(path.join(dir, ".pi", "nana-pack.json"), "utf8")); } catch { /* the file-presence row reports existence; diagnostics fail closed */ }
+ 	}
+-	const commands = pack.ok ? projectConfig?.postEdit?.commands : user?.postEdit?.commands;
+-	const starter = !Array.isArray(commands) || commands.length === 0 || commands.every((entry) => entry?.match === "(?!)");
++	let commands = user?.postEdit?.commands;
++	try {
++		const config = await import(pathToFileURL(path.join(repoRoot, "packages", "nana-pack", "lib", "config.ts")).href);
++		const normalize = config.normalizePostEditCommands;
++		const normalizeFile = (raw) => normalize(raw?.postEdit?.commands);
++		commands = pack.ok ? normalizeFile(projectConfig) : normalizeFile(user);
++		if (pack.ok && !Array.isArray(projectConfig?.postEdit?.commands)) commands = normalizeFile(user);
++	} catch { commands = []; /* if the pack parser cannot be loaded, report no effective checks */ }
++	const starter = commands.length === 0 || commands.every((entry) => entry.match === "(?!)");
+ 	checks.push({ label: "post-edit commands", ok: !starter, detail: starter ? "effective checker set is empty or still the starter placeholder — configure real postEdit.commands" : `${commands.length} effective checker command(s)` });
+ 	if (pack.ok) {
+ 		let vouched = false;
+-		const prior = process.env.PI_CODING_AGENT_DIR;
+ 		try {
+-			process.env.PI_CODING_AGENT_DIR = path.resolve(layout.piHome || path.join(os.homedir(), ".pi", "agent"));
+ 			const mod = await import(pathToFileURL(path.join(repoRoot, "packages", "nana-pack", "lib", "objective.ts")).href);
+-			vouched = mod.trustRecord(dir).vouched;
++			vouched = mod.trustRecord(dir, layout.piHome).vouched;
+ 		} catch { /* no usable affirmative pack trust record */ }
+-		finally { if (prior === undefined) delete process.env.PI_CODING_AGENT_DIR; else process.env.PI_CODING_AGENT_DIR = prior; }
+ 		checks.push({ label: "project trust", ok: vouched, detail: vouched ? "affirmative project trust recorded" : `no affirmative trust record covers this folder — run nana-setup trust <dir>` });
+ 	}
+ 	return checks;
+diff --git a/packages/nana-setup/lib/steps.mjs b/packages/nana-setup/lib/steps.mjs
+index cdb7a03e..d53ee4e2 100644
+--- a/packages/nana-setup/lib/steps.mjs
++++ b/packages/nana-setup/lib/steps.mjs
+@@ -645,7 +645,7 @@ export function stepDesk(layout, o) {
+ 	}
+ 	let bootstrap = spawnSync("launchctl", ["bootstrap", domain, layout.plistPath], { encoding: "utf8" });
+ 	const isIoError = (r) => /(?:error\s*5|input\/output error)/i.test(`${r.stderr || ""} ${r.stdout || ""}`);
+-	if (bootstrap.status !== 0 && isIoError(bootstrap) && waitForJobAbsent(service)) {
++	if (bootstrap.status !== 0 && (bootstrap.status === 5 || isIoError(bootstrap)) && waitForJobAbsent(service)) {
+ 		bootstrap = spawnSync("launchctl", ["bootstrap", domain, layout.plistPath], { encoding: "utf8" });
+ 	}
+ 	if (bootstrap.status !== 0) {
+diff --git a/packages/nana-setup/lib/trust-decision.mjs b/packages/nana-setup/lib/trust-decision.mjs
+new file mode 100644
+index 00000000..3cb98eb6
+--- /dev/null
++++ b/packages/nana-setup/lib/trust-decision.mjs
+@@ -0,0 +1,14 @@
++/**
++ * @module packages/nana-setup/lib/trust-decision.mjs
++ * @purpose Apply trust confirmation and dry-run decisions before invoking the trust-store writer.
++ * @inputs yes/dryRun flags, an async confirmation callback, and a trust-store writer callback.
++ * @outputs whether trust was recorded and the decision label for CLI reporting.
++ * @effects process (invokes the supplied writer only after affirmative confirmation outside dry-run).
++ * @errors confirmation and writer errors propagate to the caller.
++ */
++export async function decideTrust({ yes, dryRun, confirm, write }) {
++	if (!yes && !(await confirm())) return { recorded: false, decision: "declined" };
++	if (dryRun) return { recorded: false, decision: "would record affirmative trust" };
++	write();
++	return { recorded: true, decision: "recorded affirmative trust" };
++}
+diff --git a/packages/nana-setup/tests/desk-service.test.mjs b/packages/nana-setup/tests/desk-service.test.mjs
+index 2ed22378..797b1d55 100644
+--- a/packages/nana-setup/tests/desk-service.test.mjs
++++ b/packages/nana-setup/tests/desk-service.test.mjs
+@@ -269,6 +269,21 @@ check("doctor marks a sandbox desk service as not live-loaded", /· desk service
+ 		check("desk unload timeout and poll cadence are sealed", DESK_UNLOAD_TIMEOUT_MS === 2000 && DESK_UNLOAD_POLL_MS === 50, `${DESK_UNLOAD_TIMEOUT_MS}/${DESK_UNLOAD_POLL_MS}`);
+ 	}
+ 
++	/* Error 5 is classified by status even when launchctl emits no text. */
++	{
++		const dir = fs.mkdtempSync(path.join(os.tmpdir(), "nana-desk-status-only-"));
++		tmps.push(dir);
++		const layout = baseLayout(dir);
++		fs.mkdirSync(path.dirname(layout.plistPath), { recursive: true });
++		fs.writeFileSync(callLog, "");
++		const boots = path.join(dir, "boots");
++		fs.writeFileSync(stubPath, `#!/bin/sh\necho "$*" >> "${callLog}"\ncase "$1" in print) exit 1;; bootstrap) n=$(($(cat "${boots}" 2>/dev/null || echo 0)+1)); echo $n > "${boots}"; [ "$n" -eq 1 ] && exit 5; exit 0;; *) exit 0;; esac\n`);
++		fs.chmodSync(stubPath, 0o755);
++		const out = withStubFirst(() => stepDesk(layout, {}));
++		// req: R-677
++		check("status-only error 5 retries bootstrap once", out.every((row) => row.status !== PROBLEM) && Number(fs.readFileSync(boots, "utf8")) === 2, `${JSON.stringify(out)} ${calls().join(" | ")}`);
++	}
++
+ 	/* A job that never becomes absent is bounded and not bootstrapped. */
+ 	{
+ 		const dir = fs.mkdtempSync(path.join(os.tmpdir(), "nana-desk-unload-timeout-"));
+diff --git a/packages/nana-setup/tests/project.test.mjs b/packages/nana-setup/tests/project.test.mjs
+index c3e32063..ef02bd66 100644
+--- a/packages/nana-setup/tests/project.test.mjs
++++ b/packages/nana-setup/tests/project.test.mjs
+@@ -207,9 +207,18 @@ function walk(dir) {
+ 	check("--check warns when effective post-edit commands are empty", /! post-edit commands.*empty/.test(run(["project", dir, "--check", "--home", home]).stdout));
+ 	// req: R-674
+ 	check("--check warns when project config has no affirmative trust decision", /! project trust.*nana-setup trust/.test(run(["project", dir, "--check", "--home", home]).stdout));
++	const npmRoot = spawnSync("npm", ["root", "-g"], { encoding: "utf8" }).stdout.trim();
++	const { ProjectTrustStore } = await import(path.join(npmRoot, "@earendil-works", "pi-coding-agent", "dist", "core", "trust-manager.js"));
++	new ProjectTrustStore(path.join(home, ".pi", "agent")).set(dir, true);
++	const trustCheck = spawnSync(process.execPath, [cli, "project", dir, "--check", "--home", home], { encoding: "utf8", env: { ...process.env, PI_CODING_AGENT_DIR: path.join(home, "different-agent") } });
++	// req: R-674
++	check("--check reads trust from its explicit layout without rewriting process environment", /✓ project trust.*affirmative/.test(trustCheck.stdout), trustCheck.stdout);
+ 	fs.writeFileSync(path.join(dir, ".pi", "nana-pack.json"), JSON.stringify({ postEdit: { commands: [{ match: "(?!)", run: "your-formatter {file}" }] } }));
+ 	// req: R-673
+ 	check("--check warns when post-edit commands are still the starter placeholder", /! post-edit commands.*starter placeholder/.test(run(["project", dir, "--check", "--home", home]).stdout));
++	fs.writeFileSync(path.join(dir, ".pi", "nana-pack.json"), JSON.stringify({ postEdit: { commands: [{}, { match: "[", run: "bad" }, { match: ".*" }] } }));
++	// req: R-673
++	check("--check warns when all malformed post-edit commands are dropped", /! post-edit commands.*empty/.test(run(["project", dir, "--check", "--home", home]).stdout));
+ 
+ 	// ...and --check must NOT print ✓ over the thing setup refused to write: the objective
+ 	// still cannot be read (sol r2).
+diff --git a/packages/nana-setup/tests/trust.test.mjs b/packages/nana-setup/tests/trust.test.mjs
+index 5049f224..361147ab 100644
+--- a/packages/nana-setup/tests/trust.test.mjs
++++ b/packages/nana-setup/tests/trust.test.mjs
+@@ -13,6 +13,7 @@ import * as path from "node:path";
+ 
+ const pkg = path.resolve(new URL("..", import.meta.url).pathname);
+ const cli = path.join(pkg, "bin", "nana-setup.mjs");
++const { decideTrust } = await import("../lib/trust-decision.mjs");
+ const root = fs.mkdtempSync(path.join(os.tmpdir(), "nana-trust-test-"));
+ const home = path.join(root, "home");
+ const dir = path.join(root, "project");
+@@ -38,6 +39,16 @@ fs.mkdirSync(deniedDir);
+ const denied = run(["trust", deniedDir], { CI: "1" });
+ // req: R-671
+ check("noninteractive command refuses without --yes", denied.status !== 0 && store.get(deniedDir) === null && fs.readFileSync(path.join(agentDir, "trust.json"), "utf8") === before, `${denied.status} ${denied.stderr}`);
++const dryDir = path.join(root, "dry-project");
++fs.mkdirSync(dryDir);
++const dry = run(["trust", dryDir, "--yes", "--dry-run"]);
++// req: R-313
++check("trust dry run reports intended decision without writing", dry.status === 0 && /Would record affirmative pi project trust/.test(dry.stdout) && dry.stdout.includes(path.join(agentDir, "trust.json")) && store.get(dryDir) === null && fs.readFileSync(path.join(agentDir, "trust.json"), "utf8") === before, `${dry.status} ${dry.stdout} ${dry.stderr}`);
++let writes = 0;
++const accepted = await decideTrust({ yes: false, dryRun: false, confirm: async () => true, write: () => writes++ });
++const declined = await decideTrust({ yes: false, dryRun: false, confirm: async () => false, write: () => writes++ });
++// req: R-671
++check("interactive confirmation accepts or declines without unintended writes", accepted.recorded && !declined.recorded && writes === 1);
+ const rel = run(["trust", dir, "--yes"], { PI_CODING_AGENT_DIR: path.relative(process.cwd(), agentDir) });
+ // req: R-672
+ check("relative ambient agent dir is refused", rel.status !== 0 && /relative path/.test(rel.stderr), `${rel.status} ${rel.stderr}`);

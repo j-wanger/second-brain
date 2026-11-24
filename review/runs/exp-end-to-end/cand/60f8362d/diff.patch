@@ -1,0 +1,40 @@
+diff --git a/apps/desk/README.md b/apps/desk/README.md
+index 7b62a553..3647aaa4 100644
+--- a/apps/desk/README.md
++++ b/apps/desk/README.md
+@@ -743,12 +743,15 @@ is not":
+ - **The running desk is whatever was on disk when it started.** The launchd service
+   (`com.nana.pi-desk`, port 7317) keeps executing the `server.mjs` it loaded at launch — edits in
+   this repo, including everything above, do not reach it until it is restarted. Follow the nana-setup [updating and removal runbook](../../packages/nana-setup/README.md#updating-and-removing) before updating the checkout.
+-- **16 desk test files are declared Windows skips, not fixed for Windows.** `resolvePiPackage`
+-  cannot tie pi to a package there: its `npm root -g` and `pi --version` probes run `.cmd` shims
+-  through `execFileSync` with no shell, which Node does not run on win32, and the error is
+-  swallowed (inferred); the desk server then stops with "cannot start". The repo test runner
+-  (`packages/nana-pack/lib/windows-skips-config.mjs`) SKIPs those 16 files on win32 with that
+-  reason; `live-feel` and every other desk file keep running there.
++- **16 desk test files are declared Windows skips, not fixed for Windows.** 13 of them share one
++  cause: `resolvePiPackage` cannot tie pi to a package there — its `npm root -g` and `pi --version`
++  probes run `.cmd` shims through `execFileSync` with no shell, which Node does not run on win32,
++  and the error is swallowed (inferred); the desk server then stops with "cannot start". The other
++  three carry their own declared reason: `host-rule` and `origin-rule` fail because the harness
++  passes a Windows pathname into the same resolver bug, and `knowledge-home-isolation` fails on an
++  unrelated source-scan regex that expects `/`. Each file's own reason is declared in
++  `packages/nana-pack/lib/windows-skips-config.mjs`, which the repo test runner reads on win32;
++  `live-feel` and every other desk file keep running there.
+ 
+ Fixed and worth remembering: the 2026-09-02 double-rendered-user-message bug. `send()` appends
+ the user bubble optimistically *before* the POST and queues it; the `message_end` handler swaps
+diff --git a/packages/nana-pack/tests/test-runner.test.mjs b/packages/nana-pack/tests/test-runner.test.mjs
+index 22725e9b..9e11bed0 100644
+--- a/packages/nana-pack/tests/test-runner.test.mjs
++++ b/packages/nana-pack/tests/test-runner.test.mjs
+@@ -573,8 +573,8 @@ check("R-1380: win32 SKIPs each file on the declared Windows skip list with its
+ // req: R-1381
+ check("R-1381: off win32 each file on the declared Windows skip list runs", listedPaths.length > 0 && listedPaths.every((p) =>
+ 	labelFor(linuxRun.out, p) === "PASS" && ranMarker(linuxRun.out_dir, p)));
+-// req: R-1382
+ const unlistedDeskBenchPaths = windowsFixturePaths.filter((p) => !Object.hasOwn(WINDOWS_SKIPS, p));
++// req: R-1382
+ check("R-1382: win32 still runs each desk and bench file off the declared Windows skip list", unlistedDeskBenchPaths.length > 0 && unlistedDeskBenchPaths.every((p) =>
+ 	labelFor(win32Run.out, p) === "PASS" && ranMarker(win32Run.out_dir, p)));
+ // req: R-1383

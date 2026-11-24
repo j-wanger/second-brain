@@ -1,0 +1,38 @@
+eac6906748b3273daf43b27e527789be1a0df16f
+Sun Oct 4 11:39:27 2026 -0400
+EARS form batch 0, astra r2 fixes: ASCII-only boundary, a real print path, span-as-space
+
+Fixes all findings in batch0-astra-r2.md (BLOCK 7/10); round 3 is the
+last review round.
+
+- MUST 1: the word-boundary rule is now explicitly ASCII-only,
+  `[A-Za-z0-9_]` spelled out literally in both languages (never `\w` or
+  a Unicode property) -- version-independent, since the two runtimes
+  ship different Unicode databases (Node 22 = 17.0, Python 3.14 =
+  16.0.0; 4,657 codepoints disagreed). Behavior change: a non-ASCII
+  letter next to "shall" is now a boundary (shallé counts as 2, not 1).
+  Added astra's U+088F/U+A7F1 counterexamples and seven category cases
+  to the shared parity corpus, verified programmatically identical in
+  both languages before running the suite.
+- MUST 2: TypeScript gained printReport(), the one function every real
+  caller uses to print check()'s report; both "this project" tests now
+  call it, and the G-014 test spies on console.log around it. Astra's
+  exact `console.log("WRONG REPORT")` mutation inside the printing code
+  now turns that test red.
+- MUST 3: a masked code span is replaced by a single space in both
+  rails, never deleted outright -- deletion let `` sh`x`all `` misread
+  as "shall" and `` shall`x`é `` misread as one token, losing a real
+  one. Astra's three fixtures added, recomputed under the ASCII rule.
+- SHOULD: R-757 now says "the repository suite shall fail", matching
+  where the enforcement actually lives; generic check() and both
+  templates stay the ceiling-only count > allowance.
+- Residuals: astra r2's ruling to keep R-757 recorded in Open question
+  #7; its four residuals recorded as #8; batch-0.json's
+  rowsAddedThisBatch now includes R-757.
+
+Every fix proven by mutation, astra's exact mutations included, then
+restored. Rendered-template suites re-run in both languages.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_017csAddct6odxmmjefavpCV
+

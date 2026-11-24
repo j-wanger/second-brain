@@ -1,0 +1,18 @@
+54bc3aff52a2429ca8c875577e58fa3594e5398e
+Wed Nov 11 19:04:32 2026 -0500
+Fix checkout-sensitive review checks and refuse in-tree outputs
+
+Normalize CRLF at the shared reviewer known-bug read (R-3214), and
+compare immutable fixtures using git checkout text and symlink semantics.
+
+Refuse new and existing non-ignored in-tree outputs before reservation
+(R-725, R-1351), preserving tracked, redirect and ignored-path checks.
+Restore the existing dead-owner reclaim call before the clean-tree check.
+
+Caller audit: parseReview and pi-review already catch outInTree errors;
+update the direct dangling-link test caller to expect the new refusal.
+Update path-spelling diagnostics and the scoped known-bug notes.
+
+Validation: autocrlf=true three-file run: 30 checks pass; also passes
+with symlinks=false. Related tests and check:lane pass before commit.
+

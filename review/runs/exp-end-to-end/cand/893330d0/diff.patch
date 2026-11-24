@@ -1,0 +1,648 @@
+diff --git a/README.md b/README.md
+index 3c2c6880..5b37ee43 100644
+--- a/README.md
++++ b/README.md
+@@ -122,6 +122,8 @@ The experience has **two halves**, and both are installed from this repo:
+ 
+ ### Fresh machine (macOS), in order
+ 
++<!-- The install check runs the commands after Run and then in a new temporary home, and checks for the text after expect. -->
++
+ 1. Install Node ≥ 22.19 with a global npm prefix you can write without sudo (Homebrew, nvm/fnm, or a user prefix), and install git (`xcode-select --install` if it is missing).
+ 2. Run `npm i -g --ignore-scripts @earendil-works/pi-coding-agent@1.0.2 --before=2026-10-04T06:57:57Z`, then `pi --version`. Do not use pi's managed installer or `pi update`; see the setup README's “Update nana-pi” section.
+ 3. Run `git clone https://github.com/j-wanger/nana-pi ~/nana-pi`; keep the clone.
+@@ -129,7 +131,7 @@ The experience has **two halves**, and both are installed from this repo:
+ 5. Run `echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zprofile`, then open a new terminal.
+ 6. Run `pi install npm:pi-subagents@0.75.0`.
+ 7. Write your objective and current-priority lines over the placeholders in `~/.pi/agent/nana-objective.md`, or set `objective.path` in `~/.pi/agent/nana-pack.json` to an umbrella repo's `OBJECTIVE.md`.
+-8. Run `nana-setup trust ~/nana-pi` (it asks before it records), then `nana-setup doctor` from `~/nana-pi`; expect `all good`.
++8. Run `cd ~/nana-pi`, then `nana-setup trust ~/nana-pi` (it asks before it records), then `nana-setup doctor`; expect `all good`.
+ 
+ `uv` (both templates) and `pnpm` (TypeScript) are needed only to scaffold or adopt.
+ 
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index a87b6fd7..846e8f99 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -724,6 +724,7 @@ Purpose: Resolve the intended executable and agent locations and provide the mat
+ | R-1093 | Every `npm i` or `npm install` command for `@earendil-works/pi-coding-agent` in a README the readme check covers, and the missing-pi hint install and doctor print, shall carry the root CI workflow's `PI_VERSION` as `@earendil-works/pi-coding-agent@<PI_VERSION>` and its `PI_BEFORE` as an unquoted `--before=<PI_BEFORE>`. | implemented | `packages/nana-setup/tests/pi-install-pin.test.mjs::every README pi install command carries CI's PI_VERSION and an unquoted PI_BEFORE`, `packages/nana-setup/tests/pi-install-pin.test.mjs::the missing-pi hint carries CI's PI_VERSION and an unquoted PI_BEFORE`, `packages/nana-setup/tests/pi-install-pin.test.mjs::pi pin reads PI_VERSION and PI_BEFORE from the workflow env with LF or CRLF line ends`, `packages/nana-setup/tests/pi-install-pin.test.mjs::the missing-pi hint is built from the checkout's CI workflow by pi-pin`, `packages/nana-setup/tests/pi-install-pin.test.mjs::pin R-1093: the CI workflow path pi-pin reads`, `packages/nana-setup/tests/doctor-runtime.test.mjs::missing pi names the shared install hint`, `packages/nana-setup/tests/doctor-runtime.test.mjs::install missing-pi detail imports the same hint and never reaches install` |
+ | R-1094 | IF the root CI workflow cannot be read, or its `PI_VERSION` or `PI_BEFORE` value is missing or empty, or `PI_BEFORE` is not a valid UTC instant in the form `YYYY-MM-DDTHH:MM:SSZ`, THEN the missing-pi hint shall carry `<version>` and `<cutoff>` in their places, never an empty `--before=`. | implemented | `packages/nana-setup/tests/pi-install-pin.test.mjs::the missing-pi hint is built from the checkout's CI workflow by pi-pin`, `packages/nana-setup/tests/pi-install-pin.test.mjs::an unreadable or incomplete workflow gives a placeholder hint, never an empty cutoff`, `packages/nana-setup/tests/pi-install-pin.test.mjs::a cutoff with a space, a shell metacharacter or a rollover date gives a placeholder hint` |
+ | R-1111 | The fresh-machine checklist's doctor step shall record pi project trust for the clone with `nana-setup trust ~/nana-pi` before it runs doctor from the clone. | implemented | `packages/nana-setup/tests/fresh-machine.test.mjs::fresh-machine step 8 trusts the clone before doctor` |
++| R-1546 | The fresh-machine checklist's last step shall run `cd ~/nana-pi`, then the trust command, then `nana-setup doctor` as rehearsal commands, and expect `all good`. | implemented | `packages/nana-setup/tests/fresh-machine.test.mjs::last step runs cd ~/nana-pi, trust and doctor as commands and expects all good` |
+ | R-345 | IF PI_CODING_AGENT_DIR is an ambient relative path, THEN install, project and project --check shall refuse non-zero naming the resolved dir, the cwd it resolved against and the remedy, writing nothing anywhere. | implemented | `packages/nana-setup/tests/relative-agent-dir.test.mjs::${args.join(" ")}: names the resolved dir`, `packages/nana-setup/tests/relative-agent-dir.test.mjs::the refusal wrote no nana-pack.json anywhere`, `packages/nana-setup/tests/relative-agent-dir.test.mjs::the project refusal created nothing in the target`, `packages/nana-setup/tests/relative-agent-dir.test.mjs::${args.join(" ")}: ambient relative value exits non-zero`, `packages/nana-setup/tests/relative-agent-dir.test.mjs::${args.join(" ")}: says it is specific to the current working directory`, `packages/nana-setup/tests/relative-agent-dir.test.mjs::${args.join(" ")}: gives the remedy`, `packages/nana-setup/tests/relative-agent-dir.test.mjs::${args.join(" ")}: names the resolved dir and the cwd` |
+ | R-932 | An explicit --pi-home, relative or not, shall be used as given. | untested | astra r1 2026-10-04 (EARS form batch B gap audit): no record pins "shall be used as given"; 6b worklist. |
+ 
+@@ -1000,6 +1001,12 @@ Also applies: R-193, R-307, R-347, R-378, R-392, R-589, R-650, R-909, R-959, R-9
+ | R-1083 | The install check shall pass the knowledge entry only when its prompt prints a bounded `[nana:knowledge]` block naming the fixture note's file. | implemented | `packages/nana-setup/tests/install-check.test.mjs::knowledge: an empty output fails`, `packages/nana-setup/tests/install-check.test.mjs::knowledge: a win32 ~\notes\docs\install-check.md pointer matches by file name` |
+ | R-1084 | The install check shall start every child process through one spawn function that passes the sanitized base environment plus only the documented additions for that step. | implemented | `packages/nana-setup/tests/install-check.test.mjs::environment: every child gets the base environment plus only its own step's additions (CLAUDE_PROJECT_DIR for each hook, NANA_TEST_TEMP_ROOTS empty for the pi session)`, `packages/nana-setup/tests/install-check.test.mjs::spawn: every child goes through the injected spawn (git init twice, Git Bash discovery, install, pi install, pi list, pi session, each hook hit and miss, doctor)` |
+ | R-1209 | The install check shall pass the roster notice hook only when its stdout is one JSON object whose `systemMessage` starts `nana active · roster` and is not the unavailable notice, and whose `hookSpecificOutput` holds `hookEventName` `SessionStart` and an `additionalContext` that starts `nana active · roster`. | implemented | `packages/nana-setup/tests/install-check.test.mjs::roster notice: plain text, two objects, a missing user message, a missing SessionStart context or the unavailable notice each fail` |
++| R-1540 | WHERE the platform is darwin, the install check shall print one `readme checklist` result line from rehearsing the root README's macOS fresh-machine checklist in a new `readme-home` folder inside its temporary home. | implemented | `packages/nana-setup/tests/install-check.test.mjs::readme gate: darwin prints one readme checklist result line from /bin/zsh runs in a second home; linux and win32 run no /bin/zsh and print none` |
++| R-1541 | WHEN the rehearsal reads a checklist step, it shall take as commands exactly the backticked spans that directly follow `Run ` or `then `, and as the expected text the span that directly follows `expect `. | implemented | `packages/nana-setup/tests/readme-rehearsal.test.mjs::parse: Run and then spans are commands, other spans are not, and the expect span is kept` |
++| R-1542 | The rehearsal shall run each step that has commands as one `/bin/zsh -l -c` call joining them with ` && `, from the rehearsal home, with that home's base environment minus `ZDOTDIR`, plus only an npm global prefix inside that home whose bin folder precedes the caller's PATH, a git redirect of the package.json repository URL to the checkout, and file-only git transport. | implemented | `packages/nana-setup/tests/readme-rehearsal.test.mjs::run: each command step is one login zsh call from the rehearsal home with no ZDOTDIR, a home npm prefix ahead of the caller's PATH and only the clone redirect added` |
++| R-1543 | The rehearsal shall change a step command only by appending the sealed answer to a command that starts with a sealed prompting command. | implemented | `packages/nana-setup/tests/readme-rehearsal.test.mjs::plan: nana-setup trust gets --yes and every other command, the global npm install included, runs as written` |
++| R-1544 | The rehearsal shall keep each step's stdout up to its sealed output cap, beyond the 10,001-character hook cap. | implemented | `packages/nana-setup/tests/readme-rehearsal.test.mjs::output: a 20,000-character step output keeps its last line through the spawn adapter` |
++| R-1545 | The rehearsal shall stop at the first failing step and report `readme checklist` as PASS only when some step has both commands and expected text and every step with commands exits 0 within its sealed timeout with its expected text in its stdout, otherwise as FAIL naming the failing step's number and command or the missing expectation. | implemented | `packages/nana-setup/tests/readme-rehearsal.test.mjs::verdict: all steps ok passes; a nonzero exit, a timeout, missing expected text or no expected text anywhere fails naming the step, and later steps do not run` |
+ | R-1096 | WHEN any result line is FAIL, the install check shall print, after its result lines, a `settings hooks:` line holding the temporary home's Claude Code settings `hooks` block as one-line JSON and a `last pull.log record:` line holding the last non-blank line of that home's knowledge pull log or `none`, each reading `could not be read (<error code, else error name>)` when its file cannot be read or parsed. | implemented | `packages/nana-setup/tests/install-check.test.mjs::diagnostics: a run with a FAIL line prints the settings hooks block and the last pull.log record after the result lines`, `packages/nana-setup/tests/install-check.test.mjs::diagnostics: missing settings and pull.log files print could-not-be-read lines with their error codes`, `packages/nana-setup/tests/install-check.test.mjs::diagnostics: malformed settings print the error name and an empty pull.log prints none`, `packages/nana-setup/tests/install-check.test.mjs::pin R-1096: the pull.log path under the temporary home` |
+ | R-953 | WHERE the platform is not win32, doctor shall report whether the first executable pi-review on PATH resolves to this checkout's pi-review. | implemented | `packages/nana-setup/tests/doctor-runtime.test.mjs::real pi-review target on PATH passes without a repair remedy`, `packages/nana-setup/tests/doctor-runtime.test.mjs::earlier executable shadow is rejected by realpath`, `packages/nana-setup/tests/doctor-runtime.test.mjs::missing pi-review names the PATH fix`, `packages/nana-setup/tests/doctor-runtime.test.mjs::PATH mismatch under override is informational`, `packages/nana-setup/tests/doctor-runtime.test.mjs::firstOnPath skips empty and non-executable entries` |
+ | R-997 | WHEN a user-scope pi package entry is a remote spelling of this repository or has this repository's identity at a real path outside the checkout doctor runs from, doctor shall report ✗ naming the entry and resolved path. | implemented | `packages/nana-setup/tests/doctor-package-source.test.mjs::remote entry names pi's own managed clone as foreign`, `packages/nana-setup/tests/doctor-package-source.test.mjs::same git identity outside checkout is reported by resolved path` |
+diff --git a/docs/code-map.md b/docs/code-map.md
+index 43b15ed3..df51b11a 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -5,7 +5,7 @@ contract header at the top of each module; `npm run map:check` fails when this f
+ and the code disagree (G-009, G-010). `npm run map:impact <file...>` prints a
+ change's transitive callers and callees (G-011).
+ 
+-Covers `scripts`, `apps/desk`, `apps/bench`, `packages/nana-pack/lib`, `packages/nana-pack/bin`, `packages/nana-pack/extensions`, `packages/nana-knowledge/lib`, `packages/nana-knowledge/bin`, `packages/nana-knowledge/extensions`, `packages/nana-stage/lib`, `packages/nana-stage/extensions`, `packages/nana-setup/lib`, `packages/nana-setup/bin`, `packages/nana-setup/claude/hooks`, `packages/nana-pack/tests`, `packages/nana-knowledge/tests`, `packages/nana-stage/tests`, `packages/nana-setup/tests`, `apps/desk/test`, `apps/bench/test` — 297 modules, as declared in
++Covers `scripts`, `apps/desk`, `apps/bench`, `packages/nana-pack/lib`, `packages/nana-pack/bin`, `packages/nana-pack/extensions`, `packages/nana-knowledge/lib`, `packages/nana-knowledge/bin`, `packages/nana-knowledge/extensions`, `packages/nana-stage/lib`, `packages/nana-stage/extensions`, `packages/nana-setup/lib`, `packages/nana-setup/bin`, `packages/nana-setup/claude/hooks`, `packages/nana-pack/tests`, `packages/nana-knowledge/tests`, `packages/nana-stage/tests`, `packages/nana-setup/tests`, `apps/desk/test`, `apps/bench/test` — 299 modules, as declared in
+ `code-map.config.json`.
+ 
+ **Layer direction** (G-007): a module may import from its own layer or the one
+@@ -2381,7 +2381,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **outputs** — Hook, environment, known-red, doctor-note and filesystem-path contracts.
+ - **effects** — none
+ - **errors** — None.
+-- **callers** — `packages/nana-setup/lib/install-check.mjs`, `packages/nana-setup/tests/install-check.test.mjs`
++- **callers** — `packages/nana-setup/lib/install-check.mjs`, `packages/nana-setup/lib/readme-rehearsal.mjs`, `packages/nana-setup/tests/install-check.test.mjs`, `packages/nana-setup/tests/readme-rehearsal.test.mjs`
+ - **callees** — —
+ 
+ ### `packages/nana-setup/lib/install-check.mjs`
+@@ -2391,8 +2391,8 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **outputs** — Child results, item judgments, environment construction and failure diagnostics.
+ - **effects** — disk, process
+ - **errors** — Child failures become item results; invalid hook shapes are reported as failures.
+-- **callers** — `packages/nana-setup/bin/install-check.mjs`, `packages/nana-setup/tests/install-check.test.mjs`
+-- **callees** — `packages/nana-pack/lib/win-command.mjs`, `packages/nana-setup/lib/doctor.mjs`, `packages/nana-setup/lib/install-check-config.mjs`, `packages/nana-setup/lib/project-key.mjs`
++- **callers** — `packages/nana-setup/bin/install-check.mjs`, `packages/nana-setup/tests/install-check.test.mjs`, `packages/nana-setup/tests/readme-rehearsal.test.mjs`
++- **callees** — `packages/nana-pack/lib/win-command.mjs`, `packages/nana-setup/lib/doctor.mjs`, `packages/nana-setup/lib/install-check-config.mjs`, `packages/nana-setup/lib/project-key.mjs`, `packages/nana-setup/lib/readme-rehearsal.mjs`
+ 
+ ### `packages/nana-setup/lib/npm-root.mjs`
+ 
+@@ -2444,6 +2444,16 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **callers** — `packages/nana-setup/bin/nana-setup.mjs`, `packages/nana-setup/tests/project-working-region.test.mjs`, `packages/nana-setup/tests/project.test.mjs`
+ - **callees** — `packages/nana-setup/lib/fsops.mjs`, `packages/nana-setup/lib/paths.mjs`, `packages/nana-setup/lib/steps.mjs`
+ 
++### `packages/nana-setup/lib/readme-rehearsal.mjs`
++
++- **purpose** — Rehearses the root README's macOS fresh-machine checklist as written, in a second temporary home.
++- **inputs** — The root README text, the repo root's package.json repository field, a rehearsal home, a base environment and an injected spawn function.
++- **outputs** — One readme-checklist judgment: { item, code, passed, detail }.
++- **effects** — disk (creates the rehearsal home's folders, reads the root README and package.json), process (spawns the checklist's own commands through the injected spawn)
++- **errors** — Never throws; a step that cannot run or match is reported as a failed judgment.
++- **callers** — `packages/nana-setup/lib/install-check.mjs`, `packages/nana-setup/tests/fresh-machine.test.mjs`, `packages/nana-setup/tests/readme-rehearsal.test.mjs`
++- **callees** — `packages/nana-setup/lib/install-check-config.mjs`
++
+ ### `packages/nana-setup/lib/retired.mjs`
+ 
+ - **purpose** — Describe only legacy artifacts whose exact captured file fingerprints permit safe retirement.
+@@ -2632,7 +2642,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **effects** — disk (reads repository documentation and source).
+ - **errors** — failed checks exit nonzero.
+ - **callers** — —
+-- **callees** — `packages/nana-setup/lib/doctor.mjs`, `packages/nana-setup/lib/paths.mjs`, `packages/nana-setup/tests/tmp-dir.mjs`
++- **callees** — `packages/nana-setup/lib/doctor.mjs`, `packages/nana-setup/lib/paths.mjs`, `packages/nana-setup/lib/readme-rehearsal.mjs`, `packages/nana-setup/tests/tmp-dir.mjs`
+ 
+ ### `packages/nana-setup/tests/fsops.test.mjs`
+ 
+@@ -2754,6 +2764,16 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **callers** — —
+ - **callees** — `packages/nana-setup/lib/npm-root.mjs`, `packages/nana-setup/lib/project.mjs`, `packages/nana-setup/tests/tmp-dir.mjs`
+ 
++### `packages/nana-setup/tests/readme-rehearsal.test.mjs`
++
++- **purpose** — Pins the README rehearsal's parse grammar, answer rule, sandbox environment, output cap and stop-at-first-failure verdict.
++- **inputs** — Synthetic checklist fixtures, a stub spawn and the sealed README_REHEARSAL contract.
++- **outputs** — PASS/FAIL lines and a nonzero exit when any assertion fails.
++- **effects** — disk (OS-temp fixture roots and homes).
++- **errors** — A failed assertion exits nonzero.
++- **callers** — —
++- **callees** — `packages/nana-setup/lib/install-check-config.mjs`, `packages/nana-setup/lib/install-check.mjs`, `packages/nana-setup/lib/readme-rehearsal.mjs`, `packages/nana-setup/tests/tmp-dir.mjs`
++
+ ### `packages/nana-setup/tests/relative-agent-dir.test.mjs`
+ 
+ - **purpose** — Pins that an AMBIENT relative PI_CODING_AGENT_DIR is refused by `install`, `project` and `project --check` with the cwd and the remedy named, while an explicit --pi-home is honoured and `doctor` warns
+@@ -2891,7 +2911,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **outputs** — The created temporary directory path.
+ - **effects** — disk (creates and removes temporary directories), process (registers exit cleanup)
+ - **errors** — Propagates directory creation errors and ignores cleanup errors.
+-- **callers** — `packages/nana-setup/tests/agent-dir-consumers.test.mjs`, `packages/nana-setup/tests/desk-service.test.mjs`, `packages/nana-setup/tests/doctor-detail.test.mjs`, `packages/nana-setup/tests/doctor-knowledge.test.mjs`, `packages/nana-setup/tests/doctor-memory-links.test.mjs`, `packages/nana-setup/tests/doctor-package-source.test.mjs`, `packages/nana-setup/tests/doctor-release.test.mjs`, `packages/nana-setup/tests/doctor-runtime.test.mjs`, `packages/nana-setup/tests/doctor-trust.test.mjs`, `packages/nana-setup/tests/entry-guidance.test.mjs`, `packages/nana-setup/tests/fresh-machine.test.mjs`, `packages/nana-setup/tests/fsops.test.mjs`, `packages/nana-setup/tests/install-check.test.mjs`, `packages/nana-setup/tests/install.test.mjs`, `packages/nana-setup/tests/pi-install-pin.test.mjs`, `packages/nana-setup/tests/pi-registration.test.mjs`, `packages/nana-setup/tests/project-dismiss.test.mjs`, `packages/nana-setup/tests/project-working-region.test.mjs`, `packages/nana-setup/tests/project.test.mjs`, `packages/nana-setup/tests/relative-agent-dir.test.mjs`, `packages/nana-setup/tests/restore.test.mjs`, `packages/nana-setup/tests/retired-artifacts.test.mjs`, `packages/nana-setup/tests/roster-notice-hook.test.mjs`, `packages/nana-setup/tests/rulings-install.test.mjs`, `packages/nana-setup/tests/settings-merge.test.mjs`, `packages/nana-setup/tests/shared-link-state.test.mjs`, `packages/nana-setup/tests/shared-memory-hook.test.mjs`, `packages/nana-setup/tests/shared-memory-input.test.mjs`, `packages/nana-setup/tests/skills-and-standards.test.mjs`, `packages/nana-setup/tests/state-manifest.test.mjs`, `packages/nana-setup/tests/stub-pi.mjs`, `packages/nana-setup/tests/trust.test.mjs`, `packages/nana-setup/tests/uninstall.test.mjs`, `packages/nana-setup/tests/verifier-pipe.test.mjs`, `packages/nana-setup/tests/win32-degrade.test.mjs`
++- **callers** — `packages/nana-setup/tests/agent-dir-consumers.test.mjs`, `packages/nana-setup/tests/desk-service.test.mjs`, `packages/nana-setup/tests/doctor-detail.test.mjs`, `packages/nana-setup/tests/doctor-knowledge.test.mjs`, `packages/nana-setup/tests/doctor-memory-links.test.mjs`, `packages/nana-setup/tests/doctor-package-source.test.mjs`, `packages/nana-setup/tests/doctor-release.test.mjs`, `packages/nana-setup/tests/doctor-runtime.test.mjs`, `packages/nana-setup/tests/doctor-trust.test.mjs`, `packages/nana-setup/tests/entry-guidance.test.mjs`, `packages/nana-setup/tests/fresh-machine.test.mjs`, `packages/nana-setup/tests/fsops.test.mjs`, `packages/nana-setup/tests/install-check.test.mjs`, `packages/nana-setup/tests/install.test.mjs`, `packages/nana-setup/tests/pi-install-pin.test.mjs`, `packages/nana-setup/tests/pi-registration.test.mjs`, `packages/nana-setup/tests/project-dismiss.test.mjs`, `packages/nana-setup/tests/project-working-region.test.mjs`, `packages/nana-setup/tests/project.test.mjs`, `packages/nana-setup/tests/readme-rehearsal.test.mjs`, `packages/nana-setup/tests/relative-agent-dir.test.mjs`, `packages/nana-setup/tests/restore.test.mjs`, `packages/nana-setup/tests/retired-artifacts.test.mjs`, `packages/nana-setup/tests/roster-notice-hook.test.mjs`, `packages/nana-setup/tests/rulings-install.test.mjs`, `packages/nana-setup/tests/settings-merge.test.mjs`, `packages/nana-setup/tests/shared-link-state.test.mjs`, `packages/nana-setup/tests/shared-memory-hook.test.mjs`, `packages/nana-setup/tests/shared-memory-input.test.mjs`, `packages/nana-setup/tests/skills-and-standards.test.mjs`, `packages/nana-setup/tests/state-manifest.test.mjs`, `packages/nana-setup/tests/stub-pi.mjs`, `packages/nana-setup/tests/trust.test.mjs`, `packages/nana-setup/tests/uninstall.test.mjs`, `packages/nana-setup/tests/verifier-pipe.test.mjs`, `packages/nana-setup/tests/win32-degrade.test.mjs`
+ - **callees** — —
+ 
+ ### `packages/nana-setup/tests/trust.test.mjs`
+diff --git a/docs/requirements-tree.md b/docs/requirements-tree.md
+index 913310cd..5d01656f 100644
+--- a/docs/requirements-tree.md
++++ b/docs/requirements-tree.md
+@@ -103,15 +103,15 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+     Parent: CAP-03 · Rows: 21 · IDs: R-174–R-188, R-819–R-824
+ - **CAP-04 · Bring nana to each project and maintain it**
+   Purpose: Install the toolkit, adopt projects, diagnose its environment and manage its lifecycle.
+-  Parent: — · Rows: 321 · IDs: R-143–R-158, R-190, R-191, R-194, R-199, R-300–R-346, R-349–R-372, R-377–R-385, R-387–R-404, R-462, R-464, R-468, R-469, R-581, R-582, R-584–R-587, R-589–R-597, R-640, R-645–R-647, R-650–R-654, R-660–R-669, R-673–R-679, R-683, R-684, R-686–R-688, R-736–R-741, R-804, R-809–R-813, R-825, R-827, R-848, R-849, R-858, R-859, R-900–R-909, R-921–R-932, R-936–R-939, R-950–R-959, R-964, R-980, R-985–R-991, R-995–R-999, R-1031–R-1037, R-1039, R-1050, R-1051, R-1053–R-1061, R-1063, R-1064, R-1070–R-1084, R-1090–R-1094, R-1096, R-1100–R-1104, R-1111, R-1126–R-1128, R-1142, R-1150–R-1153, R-1193, R-1205–R-1209, R-1213, R-1214, R-1300, R-1310–R-1313, R-1320, R-1321, R-1330, R-1340, R-1360, R-1420–R-1426, R-1440–R-1443
++  Parent: — · Rows: 328 · IDs: R-143–R-158, R-190, R-191, R-194, R-199, R-300–R-346, R-349–R-372, R-377–R-385, R-387–R-404, R-462, R-464, R-468, R-469, R-581, R-582, R-584–R-587, R-589–R-597, R-640, R-645–R-647, R-650–R-654, R-660–R-669, R-673–R-679, R-683, R-684, R-686–R-688, R-736–R-741, R-804, R-809–R-813, R-825, R-827, R-848, R-849, R-858, R-859, R-900–R-909, R-921–R-932, R-936–R-939, R-950–R-959, R-964, R-980, R-985–R-991, R-995–R-999, R-1031–R-1037, R-1039, R-1050, R-1051, R-1053–R-1061, R-1063, R-1064, R-1070–R-1084, R-1090–R-1094, R-1096, R-1100–R-1104, R-1111, R-1126–R-1128, R-1142, R-1150–R-1153, R-1193, R-1205–R-1209, R-1213, R-1214, R-1300, R-1310–R-1313, R-1320, R-1321, R-1330, R-1340, R-1360, R-1420–R-1426, R-1440–R-1443, R-1540–R-1546
+   - **FEAT-013 · Install and connect harness runtimes**
+     Purpose: Install and identify the intended runtime resources, hooks, skills, commands and configuration while preserving foreign content.
+     Status: active
+     Also applies: R-004
+-    Parent: CAP-04 · Rows: 110 · IDs: R-190, R-191, R-194, R-199, R-300–R-326, R-345, R-349–R-353, R-357–R-361, R-363, R-378, R-379, R-381–R-384, R-387, R-388, R-391, R-392, R-589, R-663, R-665, R-679, R-687, R-688, R-736, R-739, R-825, R-827, R-921–R-927, R-932, R-936, R-938, R-939, R-950, R-951, R-964, R-980, R-985, R-995, R-1033–R-1036, R-1039, R-1050, R-1051, R-1053, R-1054, R-1058, R-1061, R-1063, R-1064, R-1093, R-1094, R-1111, R-1128, R-1205–R-1208, R-1330, R-1340, R-1420–R-1426
++    Parent: CAP-04 · Rows: 111 · IDs: R-190, R-191, R-194, R-199, R-300–R-326, R-345, R-349–R-353, R-357–R-361, R-363, R-378, R-379, R-381–R-384, R-387, R-388, R-391, R-392, R-589, R-663, R-665, R-679, R-687, R-688, R-736, R-739, R-825, R-827, R-921–R-927, R-932, R-936, R-938, R-939, R-950, R-951, R-964, R-980, R-985, R-995, R-1033–R-1036, R-1039, R-1050, R-1051, R-1053, R-1054, R-1058, R-1061, R-1063, R-1064, R-1093, R-1094, R-1111, R-1128, R-1205–R-1208, R-1330, R-1340, R-1420–R-1426, R-1546
+     - **SUB-011 · Select the active runtime and home**
+       Purpose: Resolve the intended executable and agent locations and provide the matching fresh-machine setup instructions.
+-      Parent: FEAT-013 · Rows: 13 · IDs: R-190, R-191, R-194, R-199, R-345, R-825, R-827, R-932, R-950, R-951, R-1093, R-1094, R-1111
++      Parent: FEAT-013 · Rows: 14 · IDs: R-190, R-191, R-194, R-199, R-345, R-825, R-827, R-932, R-950, R-951, R-1093, R-1094, R-1111, R-1546
+     - **SUB-012 · Deliver commands, hooks and workflow resources**
+       Purpose: Install the shared resources and seed missing private or runtime configuration with known resource contracts.
+       Parent: FEAT-013 · Rows: 28 · IDs: R-301–R-303, R-306, R-308–R-311, R-357, R-360, R-361, R-363, R-589, R-665, R-687, R-688, R-736, R-739, R-921, R-964, R-980, R-985, R-1054, R-1064, R-1128, R-1205–R-1207
+@@ -151,7 +151,7 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+     Purpose: Report what is installed, configured or unhealthy with concrete repair guidance and accurate active-source attribution.
+     Status: active
+     Also applies: R-193, R-307, R-347, R-378, R-392, R-589, R-650, R-909, R-959, R-964, R-980, R-985
+-    Parent: CAP-04 · Rows: 53 · IDs: R-341–R-344, R-346, R-362, R-364–R-372, R-377, R-393, R-399, R-586, R-654, R-666, R-667, R-673–R-675, R-937, R-952, R-953, R-990, R-991, R-997–R-999, R-1037, R-1055, R-1057, R-1060, R-1070–R-1077, R-1079–R-1084, R-1096, R-1209
++    Parent: CAP-04 · Rows: 59 · IDs: R-341–R-344, R-346, R-362, R-364–R-372, R-377, R-393, R-399, R-586, R-654, R-666, R-667, R-673–R-675, R-937, R-952, R-953, R-990, R-991, R-997–R-999, R-1037, R-1055, R-1057, R-1060, R-1070–R-1077, R-1079–R-1084, R-1096, R-1209, R-1540–R-1545
+   - **FEAT-016 · Start the local development desk**
+     Purpose: Bind the intended pi runtime and run the local desk with appropriate platform and service behavior.
+     Status: frozen (Jake 2026-10-10: the desk stays frozen until he reopens it)
+diff --git a/packages/nana-pack/tests/requirements-tree.test.mjs b/packages/nana-pack/tests/requirements-tree.test.mjs
+index f71cfb85..2810519f 100644
+--- a/packages/nana-pack/tests/requirements-tree.test.mjs
++++ b/packages/nana-pack/tests/requirements-tree.test.mjs
+@@ -37,7 +37,7 @@ check("R-291: committed outline equals a fresh render", map === actual.outline,
+ // req: R-291
+ check("R-291: committed outline fields and row IDs match the real ledger", checkOutlineFields(map, actual.parsed).length === 0, checkOutlineFields(map, actual.parsed).join("; "));
+ // req: R-291
+-check("R-291: every real heading's committed IDs survive expansion and leaf counts total 1,266", (() => {
++check("R-291: every real heading's committed IDs survive expansion and leaf counts total 1,273", (() => {
+   const outlineLines = map.split("\n");
+   let leafTotal = 0;
+   for (const heading of actual.parsed.headings) {
+@@ -51,8 +51,8 @@ check("R-291: every real heading's committed IDs survive expansion and leaf coun
+     if (!children) leafTotal += heading.rows.length;
+     if (ids.length !== source.length || [...ids].sort().join(",") !== [...source].sort().join(",")) return false;
+   }
+-  return leafTotal === 1266;
+-})(), "committed IDs differ or leaf total is not 1,266");
++  return leafTotal === 1273;
++})(), "committed IDs differ or leaf total is not 1,273");
+ function isDescendant(candidate, ancestor) {
+   let parent = candidate.parent;
+   while (parent) { if (parent === ancestor) return true; parent = parent.parent; }
+diff --git a/packages/nana-setup/README.md b/packages/nana-setup/README.md
+index 0fd07968..e94839a4 100644
+--- a/packages/nana-setup/README.md
++++ b/packages/nana-setup/README.md
+@@ -405,6 +405,8 @@ written — `project` reads the user-scope config to decide what to write) until
+ 
+ Run `node packages/nana-setup/bin/install-check.mjs` from the repository root. The check installs nana into a temporary home, registers the checked-out pi extensions, installs pi-subagents, starts a pi RPC session, simulates Claude Code hook dispatch, and runs doctor. Its child processes receive the temporary home and temporary/cache folders; the check does not install nana into the caller's real home. The check depends on Node, Git, pi and npm registry access.
+ 
++On macOS only, after doctor it also rehearses the root README's `### Fresh machine (macOS), in order` checklist as written, one `readme checklist` result line. Each step's commands are the backticked spans that directly follow `Run ` or `then `, run together as one `/bin/zsh -l -c` call from a second home (`readme-home`, inside the install-check home, never reused) with that home's base environment minus `ZDOTDIR`, plus a home npm global prefix whose `bin` folder precedes the caller's PATH (step 2's pi install then runs for real over the network, into that prefix), a git redirect of the package.json repository URL to the checkout and file-only git transport. `nana-setup trust ` commands get `--yes` appended, because no terminal is there to answer the prompt; every other command, the global npm install included, runs as written. `readme checklist` is FAIL unless some step names both commands and expected text and every step with commands exits 0 within its sealed timeout with its expected text in its stdout; it names the first failing step's number and command, or the missing expectation. Linux and win32 run no `/bin/zsh` and print no `readme checklist` line, because the README's only checklist is macOS-only.
++
+ On FAIL, it prints the hooks block and the last knowledge-pull record after the result lines. The check proves that the documented installation and selected installed hooks run in this fixture on the current runner. It does not start Claude Code, invoke pi prompt-time hooks, or prove the result on every machine. Windows follows the fresh-machine sequence without the PATH-link step: it installs nana into the temporary home, installs pi-subagents, writes the objective fixture, starts pi from the fixture project, runs each installed hook directly in exec form (`node` with arguments, no shell), and runs doctor. A Windows green result is not a substitute for Jake's Windows machine rehearsal.
+ 
+ ## Tests
+@@ -438,6 +440,7 @@ loudly and counted, never silent.
+ | `tests/pi-registration.test.mjs` | "already registered?" across relative, `~`, absolute, worktree-of-the-same-repo and every accepted remote spelling — plus the look-alike remotes that must NOT count. A false negative double-loads every extension; a false positive suppresses a real `pi install` |
+ | `tests/doctor-package-source.test.mjs` | pi package source diagnosis for remote entries, object-form sources, in-checkout relative entries, external worktree identity, clone-first remedy and unrelated packages |
+ | `tests/fresh-machine.test.mjs` | ordered README checklist and sourced Node, pi and pi-subagents versions |
++| `tests/readme-rehearsal.test.mjs` | the checklist's `Run`/`then`/`expect` parse grammar, the sealed answer rule, the rehearsal home's environment (no ZDOTDIR, the home npm prefix ahead of PATH, only the clone redirect added), the spawn adapter's configurable output cap, and the stop-at-first-failure verdict (all steps ok, a nonzero exit, a timeout, missing expected text, and no expected text anywhere) |
+ | `tests/doctor-runtime.test.mjs` | pi executable diagnostics and first executable pi-review PATH resolution |
+ | `tests/win32-degrade.test.mjs` | every still-posix-only step reporting `skipped (win32)`; the six win32 settings entries wired in exec form with matcher `Bash\|PowerShell`; doctor reading each settings row and the Node floor for real, plus the Claude Code floor note; an entry whose checkout has moved being repaired in place for every hook label; and the copy path backing up / never writing through a symlink |
+ | `tests/desk-service.test.mjs` | the plist rendering with resolved values, opt-in, and launchctl never being called from a test |
+diff --git a/packages/nana-setup/lib/install-check-config.mjs b/packages/nana-setup/lib/install-check-config.mjs
+index 30bfdfd9..2e11c52e 100644
+--- a/packages/nana-setup/lib/install-check-config.mjs
++++ b/packages/nana-setup/lib/install-check-config.mjs
+@@ -46,3 +46,21 @@ export const SAMPLE_INPUTS = {
+ };
+ // Chosen 2026-10-12: bound network and doctor subprocesses within the 20-minute CI job.
+ export const SPAWN_TIMEOUT_MS = { install: 300000, pi: 300000, list: 60000, session: 60000, hook: 5000, doctor: 120000, git: 30000 };
++// Contract values: the macOS fresh-machine checklist's rehearsal grammar and sandbox shape (R-1540 to R-1546),
++// each chosen 2026-10-19 to run the root README's checklist as written, in a second temporary home.
++export const README_REHEARSAL = {
++  item: "readme checklist", // contract: the install-check result-line item name (R-1540)
++  readme: "README.md", // contract: the rehearsed document, read from the repo root (R-1540)
++  heading: "### Fresh machine (macOS), in order", // contract: the checklist section this rehearses (R-1540)
++  platforms: ["darwin"], // chosen 2026-10-19: the README carries only a macOS checklist (R-1540)
++  home: "readme-home", // chosen 2026-10-19: a folder distinct from the install-check home, never reused (R-1540)
++  npmPrefix: ".npm-global", // chosen 2026-10-19: stands in for step 1's writable global npm prefix (R-1542)
++  shell: "/bin/zsh", // contract: macOS's default login shell (R-1542)
++  shellArgs: ["-l", "-c"], // contract: a login shell reads the profile files the checklist assumes (R-1542)
++  commandLeads: ["Run", "then"], // contract: the README's own command grammar (R-1541)
++  expectLead: "expect", // contract: the README's own expectation grammar (R-1541)
++  droppedEnv: ["ZDOTDIR"], // chosen 2026-10-19: a caller's ZDOTDIR would redirect the rehearsal's login shell away from its home (R-1542)
++  answers: [{ prefix: "nana-setup trust ", append: "--yes" }], // chosen 2026-10-19: no terminal is present to answer the trust prompt (R-1543)
++  stepTimeoutMs: 300000, // chosen 2026-10-19: bounds one step, including step 2's network pi install, within the CI job (R-1545)
++  maxOutput: 1000000, // chosen 2026-10-19: step 8's doctor output runs 7.5-7.9 KB today; headroom beyond the 10,001-character hook cap (R-1544)
++};
+diff --git a/packages/nana-setup/lib/install-check.mjs b/packages/nana-setup/lib/install-check.mjs
+index b939c16b..7c75b0d9 100644
+--- a/packages/nana-setup/lib/install-check.mjs
++++ b/packages/nana-setup/lib/install-check.mjs
+@@ -9,10 +9,11 @@
+ import fs from "node:fs";
+ import path from "node:path";
+ import { performance } from "node:perf_hooks";
+-import { ALLOWED_HOOK_KEYS, DOCTOR_NOTES, HOOKS, KNOWN_RED, OVERRIDE_ENV, PULL_LOG_PATH, ROSTER_NOTICE_PREFIX, ROSTER_NOTICE_UNAVAILABLE_PREFIX, SAMPLE_INPUTS, SPAWN_TIMEOUT_MS } from "./install-check-config.mjs";
++import { ALLOWED_HOOK_KEYS, DOCTOR_NOTES, HOOKS, KNOWN_RED, OVERRIDE_ENV, PULL_LOG_PATH, README_REHEARSAL, ROSTER_NOTICE_PREFIX, ROSTER_NOTICE_UNAVAILABLE_PREFIX, SAMPLE_INPUTS, SPAWN_TIMEOUT_MS } from "./install-check-config.mjs";
+ import { PI_SUBAGENTS_FLOOR } from "./doctor.mjs";
+ import { findPi, winCommand } from "../../nana-pack/lib/win-command.mjs";
+ import { projectKey } from "./project-key.mjs";
++import { runReadmeRehearsal } from "./readme-rehearsal.mjs";
+ 
+ export function buildEnvironment(source, home, platformName = process.platform) {
+   const env = {};
+@@ -132,7 +133,7 @@ export function createSpawnAdapter(childSpawn, { now = () => performance.now() }
+   return (command, args, options = {}) => new Promise((resolve) => {
+     const started = now();
+     let stdout = ""; let stderr = ""; let settled = false; let timedOut = false;
+-    const cap = (current, chunk) => (current + chunk.toString()).slice(0, 10001);
++    const cap = (current, chunk) => (current + chunk.toString()).slice(0, options.maxOutput ?? 10001);
+     let child; let timer;
+     const finish = (result) => {
+       if (settled) return;
+@@ -324,6 +325,12 @@ export async function runInstallCheck({ root, home, platformName, env, spawn, ex
+     doctorDetail = `${kept.join("; ")}${kept.length ? "; " : ""}… and ${labels.length - kept.length} more`;
+   }
+   report("doctor", labels.length ? "note-row" : doctor.error?.code === "ETIMEDOUT" ? "timeout" : "exit", okay(doctor) && labels.length === 0, labels.length ? doctorDetail : okay(doctor) ? "" : reason(doctor));
++  if (README_REHEARSAL.platforms.includes(platformName)) {
++    const readmeHome = path.join(home, README_REHEARSAL.home);
++    const readmeEnv = buildEnvironment(env, readmeHome, platformName);
++    const rehearsal = await runReadmeRehearsal({ root, home: readmeHome, env: readmeEnv, spawn });
++    report(rehearsal.item, rehearsal.code, rehearsal.passed, rehearsal.detail);
++  }
+   if (failed) {
+     const settingsPath = path.join(home, ".claude", "settings.json");
+     try {
+diff --git a/packages/nana-setup/lib/readme-rehearsal.mjs b/packages/nana-setup/lib/readme-rehearsal.mjs
+new file mode 100644
+index 00000000..d18dee97
+--- /dev/null
++++ b/packages/nana-setup/lib/readme-rehearsal.mjs
+@@ -0,0 +1,93 @@
++/**
++ * @module packages/nana-setup/lib/readme-rehearsal.mjs
++ * @purpose Rehearses the root README's macOS fresh-machine checklist as written, in a second temporary home.
++ * @inputs The root README text, the repo root's package.json repository field, a rehearsal home, a base environment and an injected spawn function.
++ * @outputs One readme-checklist judgment: { item, code, passed, detail }.
++ * @effects disk (creates the rehearsal home's folders, reads the root README and package.json), process (spawns the checklist's own commands through the injected spawn)
++ * @errors Never throws; a step that cannot run or match is reported as a failed judgment.
++ */
++import fs from "node:fs";
++import path from "node:path";
++import { README_REHEARSAL } from "./install-check-config.mjs";
++
++const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
++
++/** Parses the checklist's own `Run `/`then ` command grammar and `expect ` grammar (R-1541). */
++export function parseChecklist(text) {
++  const normalized = String(text).replace(/\r\n/g, "\n");
++  const start = normalized.indexOf(README_REHEARSAL.heading);
++  const body = start < 0 ? "" : normalized.slice(start + README_REHEARSAL.heading.length).split(/\n###\s/)[0];
++  const leadPattern = README_REHEARSAL.commandLeads.map(escapeRegExp).join("|");
++  const commandRe = new RegExp(`\\b(?:${leadPattern})\\s+\`([^\`]+)\``, "g");
++  const expectRe = new RegExp(`\\b${escapeRegExp(README_REHEARSAL.expectLead)}\\s+\`([^\`]+)\``);
++  return [...body.matchAll(/^\s*(\d+)\.\s+(.+)$/gm)].map((match) => {
++    const commands = [...match[2].matchAll(commandRe)].map((c) => c[1]);
++    const expectMatch = match[2].match(expectRe);
++    return { step: Number(match[1]), commands, expect: expectMatch ? expectMatch[1] : null };
++  });
++}
++
++/** Applies the sealed answer rule and nothing else (R-1543). */
++export function rehearsalPlan(steps) {
++  return steps.map((item) => ({
++    ...item,
++    commands: item.commands.map((command) => {
++      const rule = README_REHEARSAL.answers.find((answer) => command.startsWith(answer.prefix));
++      return rule ? `${command} ${rule.append}` : command;
++    }),
++  }));
++}
++
++function cloneUrl(root) {
++  const pkg = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8"));
++  const shorthand = String(pkg.repository ?? "");
++  const rest = shorthand.startsWith("github:") ? shorthand.slice("github:".length) : shorthand;
++  return `https://github.com/${rest}`;
++}
++
++/** Runs the checklist's planned steps from a fresh rehearsal home (R-1540, R-1542, R-1545). */
++export async function runReadmeRehearsal({ root, home, env, spawn }) {
++  fs.mkdirSync(home, { recursive: true });
++  fs.mkdirSync(path.join(home, "tmp"), { recursive: true });
++  fs.mkdirSync(path.join(home, ".npm"), { recursive: true });
++  const npmPrefixDir = path.join(home, README_REHEARSAL.npmPrefix);
++  fs.mkdirSync(npmPrefixDir, { recursive: true });
++
++  const stepEnv = { ...env };
++  for (const key of Object.keys(stepEnv)) {
++    if (README_REHEARSAL.droppedEnv.some((name) => key.toUpperCase() === name.toUpperCase())) delete stepEnv[key];
++  }
++  stepEnv.npm_config_prefix = npmPrefixDir;
++  stepEnv.PATH = `${path.join(npmPrefixDir, "bin")}${path.delimiter}${stepEnv.PATH ?? ""}`;
++  stepEnv.GIT_CONFIG_COUNT = "1";
++  stepEnv.GIT_CONFIG_KEY_0 = `url.${root}.insteadOf`;
++  stepEnv.GIT_CONFIG_VALUE_0 = cloneUrl(root);
++  stepEnv.GIT_ALLOW_PROTOCOL = "file";
++
++  const text = fs.readFileSync(path.join(root, README_REHEARSAL.readme), "utf8");
++  const steps = rehearsalPlan(parseChecklist(text));
++  const runnable = steps.filter((step) => step.commands.length > 0);
++  const hasTerminalStep = runnable.some((step) => step.expect);
++  if (!hasTerminalStep) {
++    return { item: README_REHEARSAL.item, code: "no-expectation", passed: false, detail: "no checklist step names both commands and expected text" };
++  }
++  for (const step of runnable) {
++    const joined = step.commands.join(" && ");
++    const result = await spawn(README_REHEARSAL.shell, [...README_REHEARSAL.shellArgs, joined], {
++      cwd: home,
++      env: stepEnv,
++      timeout: README_REHEARSAL.stepTimeoutMs,
++      maxOutput: README_REHEARSAL.maxOutput,
++    });
++    const timedOut = result?.error?.code === "ETIMEDOUT";
++    const okay = !result?.error && result?.status === 0;
++    if (!okay) {
++      const reason = timedOut ? "timed out" : `exit status ${result?.status ?? "unknown"}`;
++      return { item: README_REHEARSAL.item, code: timedOut ? "timeout" : "exit", passed: false, detail: `step ${step.step} (${joined}): ${reason}` };
++    }
++    if (step.expect && !String(result.stdout ?? "").includes(step.expect)) {
++      return { item: README_REHEARSAL.item, code: "missing-expectation", passed: false, detail: `step ${step.step} (${joined}): expected text "${step.expect}" not in stdout` };
++    }
++  }
++  return { item: README_REHEARSAL.item, code: null, passed: true, detail: "" };
++}
+diff --git a/packages/nana-setup/tests/fresh-machine.test.mjs b/packages/nana-setup/tests/fresh-machine.test.mjs
+index 0e6f0061..dcedb341 100644
+--- a/packages/nana-setup/tests/fresh-machine.test.mjs
++++ b/packages/nana-setup/tests/fresh-machine.test.mjs
+@@ -12,6 +12,7 @@ import * as path from "node:path";
+ import { fileURLToPath } from "node:url";
+ import { DESK_NODE_FLOOR, PI_SUBAGENTS_FLOOR } from "../lib/doctor.mjs";
+ import { resolveLayout } from "../lib/paths.mjs";
++import { parseChecklist, rehearsalPlan } from "../lib/readme-rehearsal.mjs";
+ 
+ let fails = 0;
+ const check = (title, ok, detail = "") => { console.log(ok ? "PASS" : "FAIL", title, ok ? "" : detail); if (!ok) fails++; };
+@@ -36,4 +37,14 @@ const step8Commands = [...step8.matchAll(/`([^`]+)`/g)].map((m) => m[1]).filter(
+ const step8Kinds = step8Commands.map((c) => c.split(/\s+/)[1]);
+ // req: R-1111
+ check("fresh-machine step 8 trusts the clone before doctor", step8Kinds.includes("trust") && step8Kinds.includes("doctor") && step8Kinds.indexOf("trust") < step8Kinds.indexOf("doctor"), step8);
++const rehearsalSteps = rehearsalPlan(parseChecklist(readme));
++const lastRehearsalStep = rehearsalSteps.at(-1);
++// req: R-1546
++check("last step runs cd ~/nana-pi, trust and doctor as commands and expects all good",
++  lastRehearsalStep?.commands.length === 3 &&
++  lastRehearsalStep.commands[0] === "cd ~/nana-pi" &&
++  lastRehearsalStep.commands[1] === "nana-setup trust ~/nana-pi --yes" &&
++  lastRehearsalStep.commands[2] === "nana-setup doctor" &&
++  lastRehearsalStep.expect === "all good",
++  JSON.stringify(lastRehearsalStep));
+ if (fails) process.exitCode = 1;
+diff --git a/packages/nana-setup/tests/install-check.test.mjs b/packages/nana-setup/tests/install-check.test.mjs
+index fb050680..4b15300d 100644
+--- a/packages/nana-setup/tests/install-check.test.mjs
++++ b/packages/nana-setup/tests/install-check.test.mjs
+@@ -13,7 +13,7 @@ import { fileURLToPath } from "node:url";
+ import os from "node:os";
+ import { EventEmitter } from "node:events";
+ import path from "node:path";
+-import { ALLOWED_HOOK_KEYS, DOCTOR_NOTES, HOOKS, KNOWN_RED, OVERRIDE_ENV, PULL_LOG_PATH } from "../lib/install-check-config.mjs";
++import { ALLOWED_HOOK_KEYS, DOCTOR_NOTES, HOOKS, KNOWN_RED, OVERRIDE_ENV, PULL_LOG_PATH, README_REHEARSAL } from "../lib/install-check-config.mjs";
+ import { buildEnvironment, classifyResult, createSpawnAdapter, formatResultLine, hookFailureReason, mapHookEntries, parsePiList, hookInvocation, findGitBash, journalHasUnadopted, runInstallCheck, rosterNoticeOutputOk } from "../lib/install-check.mjs";
+ import { projectKey } from "../lib/project-key.mjs";
+ import { tmpDir } from "./tmp-dir.mjs";
+@@ -186,6 +186,9 @@ function recordingRun({ platformName = "linux", env = {}, failInstall = false, s
+   const root = path.resolve(fileURLToPath(new URL("../../..", import.meta.url)));
+   const spawn = async (command, args, options) => {
+     calls.push({ command, args, options: { ...options, env: { ...options.env } } });
++    // The README rehearsal (darwin only) runs the real root README's checklist through /bin/zsh;
++    // stub every such call so the existing darwin checks below stay green.
++    if (command === "/bin/zsh") return { status: 0, stdout: "\n  all good.\n" };
+     const joined = `${command} ${args.join(" ")}`;
+     if (joined.includes("nana-setup.mjs") && args.includes("install")) {
+       if (failInstall) return { status: 1, stderr: "failed" };
+@@ -238,6 +241,28 @@ function recordingRun({ platformName = "linux", env = {}, failInstall = false, s
+   return { home, calls, run };
+ }
+ 
++// req: R-1540
++check("readme gate: darwin prints one readme checklist result line from /bin/zsh runs in a second home; linux and win32 run no /bin/zsh and print none", async () => {
++  for (const platformName of ["darwin", "linux", "win32"]) {
++    const fixture = recordingRun({ platformName });
++    try {
++      const result = await fixture.run;
++      const readmeLines = result.lines.filter((line) => line.includes(README_REHEARSAL.item));
++      const zshCalls = fixture.calls.filter((call) => call.command === README_REHEARSAL.shell);
++      if (platformName === "darwin") {
++        assert.equal(readmeLines.length, 1, result.lines.join("\n"));
++        assert.equal(readmeLines[0], `PASS ${README_REHEARSAL.item}`, result.lines.join("\n"));
++        assert.ok(zshCalls.length > 0);
++        const readmeHome = path.join(fixture.home, README_REHEARSAL.home);
++        assert.ok(zshCalls.every((call) => call.options.cwd === readmeHome && call.options.cwd !== fixture.home));
++      } else {
++        assert.equal(readmeLines.length, 0, result.lines.join("\n"));
++        assert.equal(zshCalls.length, 0);
++      }
++    } finally { fs.rmSync(fixture.home, { recursive: true, force: true }); }
++  }
++});
++
+ // req: R-1071
+ check("environment: every override variable and every caller npm_config_* variable is removed, without case on win32", () => {
+   const source = Object.fromEntries([...OVERRIDE_ENV.map((key) => [key.toLowerCase(), "bad"]), ["NPM_CONFIG_USERCONFIG", "bad"], ["nPm_CoNfIg_CaChE", "bad"], ["PATH", "/bin"]]);
+diff --git a/packages/nana-setup/tests/readme-rehearsal.test.mjs b/packages/nana-setup/tests/readme-rehearsal.test.mjs
+new file mode 100644
+index 00000000..df068630
+--- /dev/null
++++ b/packages/nana-setup/tests/readme-rehearsal.test.mjs
+@@ -0,0 +1,227 @@
++/**
++ * @module packages/nana-setup/tests/readme-rehearsal.test.mjs
++ * @purpose Pins the README rehearsal's parse grammar, answer rule, sandbox environment, output cap and stop-at-first-failure verdict.
++ * @inputs Synthetic checklist fixtures, a stub spawn and the sealed README_REHEARSAL contract.
++ * @outputs PASS/FAIL lines and a nonzero exit when any assertion fails.
++ * @effects disk (OS-temp fixture roots and homes).
++ * @errors A failed assertion exits nonzero.
++ */
++import assert from "node:assert/strict";
++import fs from "node:fs";
++import os from "node:os";
++import path from "node:path";
++import { EventEmitter } from "node:events";
++import { README_REHEARSAL } from "../lib/install-check-config.mjs";
++import { createSpawnAdapter } from "../lib/install-check.mjs";
++import { parseChecklist, rehearsalPlan, runReadmeRehearsal } from "../lib/readme-rehearsal.mjs";
++import { tmpDir } from "./tmp-dir.mjs";
++
++const CASE_TIMEOUT_MS = 30000;
++const cases = [];
++let failures = 0;
++const check = (title, fn) => cases.push({ title, fn });
++async function runChecks() {
++  for (const { title, fn } of cases) {
++    let timer;
++    try {
++      await Promise.race([
++        Promise.resolve().then(fn),
++        new Promise((_, reject) => { timer = setTimeout(() => reject(new Error(`case timed out after ${CASE_TIMEOUT_MS} ms`)), CASE_TIMEOUT_MS); }),
++      ]);
++      console.log("PASS", title);
++    } catch (error) {
++      failures++;
++      console.log("FAIL", title, error?.message ?? String(error));
++    } finally { clearTimeout(timer); }
++  }
++}
++
++function fixtureText({ eol = "\n", trailingSpace = false, finalNewline = true } = {}) {
++  const sp = trailingSpace ? "  " : "";
++  const lines = [
++    "# doc",
++    "",
++    README_REHEARSAL.heading,
++    "",
++    `1. Prep with a \`skip\` span and (\`also skip\`) a note.${sp}`,
++    `2. Run \`cmd one\`, then \`cmd two\` (\`skip too\`); expect \`needle\`.${sp}`,
++    "",
++    "### Next section",
++    "3. Out of scope.",
++  ];
++  let text = lines.join(eol);
++  if (finalNewline) text += eol;
++  return text;
++}
++
++// req: R-1541
++check("parse: Run and then spans are commands, other spans are not, and the expect span is kept", () => {
++  for (const variant of [
++    { eol: "\n", trailingSpace: false, finalNewline: true },
++    { eol: "\r\n", trailingSpace: false, finalNewline: true },
++    { eol: "\n", trailingSpace: true, finalNewline: true },
++    { eol: "\n", trailingSpace: false, finalNewline: false },
++  ]) {
++    const steps = parseChecklist(fixtureText(variant));
++    assert.equal(steps.length, 2, JSON.stringify(variant));
++    assert.deepEqual(steps[0], { step: 1, commands: [], expect: null }, JSON.stringify(variant));
++    assert.deepEqual(steps[1], { step: 2, commands: ["cmd one", "cmd two"], expect: "needle" }, JSON.stringify(variant));
++  }
++});
++
++function fixtureRoot(bodyLines) {
++  const root = tmpDir(path.join(os.tmpdir(), "nana-readme-rehearsal-root-"));
++  fs.writeFileSync(path.join(root, "package.json"), JSON.stringify({ repository: "github:fixture/repo" }));
++  fs.writeFileSync(path.join(root, "README.md"), [README_REHEARSAL.heading, "", ...bodyLines, ""].join("\n"));
++  return root;
++}
++
++// req: R-1542
++check("run: each command step is one login zsh call from the rehearsal home with no ZDOTDIR, a home npm prefix ahead of the caller's PATH and only the clone redirect added", async () => {
++  const root = fixtureRoot(["1. No commands here.", "2. Run `echo one`, then `echo two`; expect `done`."]);
++  const home = tmpDir(path.join(os.tmpdir(), "nana-readme-rehearsal-home-"));
++  try {
++    const env = { PATH: "/caller/bin", ZDOTDIR: "/caller/.zdotdir", HOME: home, OTHER: "x" };
++    const calls = [];
++    const spawn = async (command, args, options) => { calls.push({ command, args, options }); return { status: 0, stdout: "done" }; };
++    const result = await runReadmeRehearsal({ root, home, env, spawn });
++    assert.equal(result.passed, true, result.detail);
++    assert.equal(calls.length, 1);
++    const call = calls[0];
++    assert.equal(call.command, README_REHEARSAL.shell);
++    assert.deepEqual(call.args, [...README_REHEARSAL.shellArgs, "echo one && echo two"]);
++    assert.equal(call.options.cwd, home);
++    assert.equal(call.options.input, undefined);
++    assert.equal(Object.hasOwn(call.options.env, "ZDOTDIR"), false);
++    const prefixBin = path.join(home, README_REHEARSAL.npmPrefix, "bin");
++    assert.equal(call.options.env.PATH, `${prefixBin}${path.delimiter}${env.PATH}`);
++    assert.equal(call.options.env.npm_config_prefix, path.join(home, README_REHEARSAL.npmPrefix));
++    assert.equal(call.options.env.GIT_CONFIG_COUNT, "1");
++    assert.equal(call.options.env.GIT_CONFIG_KEY_0, `url.${root}.insteadOf`);
++    assert.equal(call.options.env.GIT_CONFIG_VALUE_0, "https://github.com/fixture/repo");
++    assert.equal(call.options.env.GIT_ALLOW_PROTOCOL, "file");
++    const { PATH: _p, npm_config_prefix: _n, GIT_CONFIG_COUNT: _c, GIT_CONFIG_KEY_0: _k, GIT_CONFIG_VALUE_0: _v, GIT_ALLOW_PROTOCOL: _g, ...restEnv } = call.options.env;
++    const { ZDOTDIR: _z, PATH: _origPath, ...restOriginal } = env;
++    assert.deepEqual(restEnv, restOriginal);
++  } finally { fs.rmSync(root, { recursive: true, force: true }); fs.rmSync(home, { recursive: true, force: true }); }
++});
++
++// req: R-1543
++check("plan: nana-setup trust gets --yes and every other command, the global npm install included, runs as written", () => {
++  const steps = [
++    { step: 2, commands: ["npm i -g --ignore-scripts @earendil-works/pi-coding-agent@1.0.2"], expect: null },
++    { step: 8, commands: ["cd ~/nana-pi", "nana-setup trust ~/nana-pi", "nana-setup doctor"], expect: "all good" },
++  ];
++  const planned = rehearsalPlan(steps);
++  assert.deepEqual(planned[0].commands, ["npm i -g --ignore-scripts @earendil-works/pi-coding-agent@1.0.2"]);
++  assert.deepEqual(planned[1].commands, ["cd ~/nana-pi", "nana-setup trust ~/nana-pi --yes", "nana-setup doctor"]);
++  assert.equal(planned[1].expect, "all good");
++  // rehearsalPlan applies the answer rule and nothing else: the input steps are left untouched.
++  assert.deepEqual(steps[1].commands, ["cd ~/nana-pi", "nana-setup trust ~/nana-pi", "nana-setup doctor"]);
++});
++
++// req: R-1544
++check("output: a 20,000-character step output keeps its last line through the spawn adapter", async () => {
++  const marker = "STEP-OUTPUT-END";
++  const childSpawn = () => {
++    const child = new EventEmitter();
++    child.stdout = new EventEmitter(); child.stderr = new EventEmitter(); child.stdin = { end() {} };
++    queueMicrotask(() => {
++      child.stdout.emit("data", "x".repeat(20000 - marker.length));
++      child.stdout.emit("data", marker);
++      child.emit("close", 0, null);
++    });
++    child.kill = () => {};
++    return child;
++  };
++  const adapter = createSpawnAdapter(childSpawn);
++  const result = await adapter("fake", [], { maxOutput: README_REHEARSAL.maxOutput });
++  assert.equal(result.stdout.length, 20000);
++  assert.ok(result.stdout.endsWith(marker));
++});
++
++// req: R-1545
++check("verdict: all steps ok passes; a nonzero exit, a timeout, missing expected text or no expected text anywhere fails naming the step, and later steps do not run", async () => {
++  const root = fixtureRoot(["1. Run `cmd-a`.", "2. Run `cmd-b`; expect `marker-b`.", "3. Run `cmd-c`."]);
++  const baseEnv = (home) => ({ PATH: "/caller/bin", HOME: home });
++  try {
++    {
++      const home = tmpDir(path.join(os.tmpdir(), "nana-readme-rehearsal-home-"));
++      const calls = [];
++      const spawn = async (command, args) => { const cmd = args.at(-1); calls.push(cmd); return { status: 0, stdout: cmd.includes("cmd-b") ? "marker-b seen" : "" }; };
++      const result = await runReadmeRehearsal({ root, home, env: baseEnv(home), spawn });
++      assert.equal(result.passed, true, result.detail);
++      assert.equal(result.code, null);
++      assert.deepEqual(calls, ["cmd-a", "cmd-b", "cmd-c"]);
++      fs.rmSync(home, { recursive: true, force: true });
++    }
++    {
++      const home = tmpDir(path.join(os.tmpdir(), "nana-readme-rehearsal-home-"));
++      const calls = [];
++      const spawn = async (command, args) => { const cmd = args.at(-1); calls.push(cmd); return cmd.includes("cmd-a") ? { status: 1, stdout: "" } : { status: 0, stdout: "marker-b seen" }; };
++      const result = await runReadmeRehearsal({ root, home, env: baseEnv(home), spawn });
++      assert.equal(result.passed, false);
++      assert.equal(result.code, "exit");
++      assert.match(result.detail, /\bstep 1\b/);
++      assert.match(result.detail, /cmd-a/);
++      assert.deepEqual(calls, ["cmd-a"]);
++      fs.rmSync(home, { recursive: true, force: true });
++    }
++    {
++      const home = tmpDir(path.join(os.tmpdir(), "nana-readme-rehearsal-home-"));
++      const calls = [];
++      const spawn = async (command, args) => { const cmd = args.at(-1); calls.push(cmd); return cmd.includes("cmd-b") ? { error: { code: "ETIMEDOUT" }, status: null, stdout: "" } : { status: 0, stdout: "" }; };
++      const result = await runReadmeRehearsal({ root, home, env: baseEnv(home), spawn });
++      assert.equal(result.passed, false);
++      assert.equal(result.code, "timeout");
++      assert.match(result.detail, /\bstep 2\b/);
++      assert.deepEqual(calls, ["cmd-a", "cmd-b"]);
++      fs.rmSync(home, { recursive: true, force: true });
++    }
++    {
++      const home = tmpDir(path.join(os.tmpdir(), "nana-readme-rehearsal-home-"));
++      const calls = [];
++      const spawn = async (command, args) => { const cmd = args.at(-1); calls.push(cmd); return { status: 0, stdout: cmd.includes("cmd-b") ? "no marker here" : "" }; };
++      const result = await runReadmeRehearsal({ root, home, env: baseEnv(home), spawn });
++      assert.equal(result.passed, false);
++      assert.match(result.detail, /\bstep 2\b/);
++      assert.match(result.detail, /marker-b/);
++      assert.deepEqual(calls, ["cmd-a", "cmd-b"]);
++      fs.rmSync(home, { recursive: true, force: tr

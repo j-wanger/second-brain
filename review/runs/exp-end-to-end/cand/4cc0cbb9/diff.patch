@@ -1,0 +1,173 @@
+diff --git a/docs/reviews/cc-hooks-windows-2026-10-12/astra-r3.md b/docs/reviews/cc-hooks-windows-2026-10-12/astra-r3.md
+new file mode 100644
+index 00000000..23795fac
+--- /dev/null
++++ b/docs/reviews/cc-hooks-windows-2026-10-12/astra-r3.md
+@@ -0,0 +1,66 @@
++## Review — 94/100
++
++Reviewed `7e6ce39..54b569b`. The reported production regressions are fixed. Two evidence-reference corrections remain; neither requires a production-code change.
++
++## MUST
++
++### 1. Finish R-937’s “every skipped line” evidence
++
++**Files:** `REQUIREMENTS.md:912`; `packages/nana-setup/tests/win32-degrade.test.mjs:122`; `packages/nana-setup/lib/doctor.mjs:362`
++
++The replacement assertions individually cover four hook rows, four PATH rows and the desk service. They omit the four skipped skill rows: `spec`, `py-lint`, `py-review` and `py-test`.
++
++Those rows already have an adequate assertion at `packages/nana-setup/tests/retired-artifacts.test.mjs:321`. I ran that file successfully. However, R-937 neither cites that test nor appears in its markers.
++
++**Smallest fix:** add R-937 to that existing test’s marker and cite its title in R-937’s Evidence cell. This completes astra round-2 MUST 1 without another fixture or implementation change.
++
++## SHOULD
++
++### 1. Bring the Windows evidence references forward
++
++**File:** `REQUIREMENTS.md:686,776–777`
++
++R-1064, R-1058 and R-1063 now cite run `38333416292`. That closes the previously requested update, but the supplied final-code run is `38342945583`, also recorded in `docs/sessions/2026-10.md:19`.
++
++**Smallest fix:** replace the three older run/job references with the final run and its verified Windows job. Keep the explicit **Windows-leg-only** qualification.
++
++## NOTE
++
++### Round-1 and round-2 closure
++
++- **PowerShell lexer:** `pipe-guard.mjs:111–205,224–320` now applies one boundary predicate to `#` and `<#` in both scans. Embedded hashes, URL fragments, embedded block-comment openers and subexpression-comment parentheses have positive regressions. The reported bypasses are closed.
++- **POSIX compatibility:** `settings.mjs:443` scans every group when no matcher is required. `settings.mjs:370` rejects both different and missing status messages. Command-only reading, writer output and stale-entry replacement retain main’s behavior. Seat acceptance confirms normalized Darwin settings equal main’s.
++- **Installer ownership:** `settings.mjs:410–411` requires the repository suffix. Same-basename customized targets remain foreign. R-923 now states the recognized-invocation scope and records unsupported Windows spellings.
++- **Execution evidence:** `hooks-win32-exec.test.mjs:108–175` uses each installed timeout, checks all five entries for successful execution/module errors, checks the seeded index line, and requires one non-empty JSON response line.
++- **Doctor and migration evidence:** R-1055 now cites the restrictive negative cases. `settings-merge.test.mjs:187–207` exercises an existing outside-checkout target. `win32-degrade.test.mjs:146–176` adds recording `claude` stubs. Only the R-937 citation completion above remains.
++- **Documentation:** `packages/nana-setup/README.md:44` now qualifies POSIX migration, restricts repair to installer-shaped entries and escapes the table’s matcher pipe. The obsolete knowledge-only test title is corrected.
++- **Jake’s check:** `jake-windows-check.md:27–80` adds fixture preflight and a per-run folder. It provides checkout-relative commands, the probe JSON, a same-command pipeline/commit and cleanup. HANDOFF and the session correctly leave actual Claude Code dispatch, routing and latency unproven.
++
++### Contract checks
++
++Every changed requirement sentence has exactly one `shall`. R-387 and R-936 remain retired; R-1052 remains withdrawn.
++
++The three Support lines are identical. `CLAUDE.md` remains a symlink to `AGENTS.md`; their bytes match. The shared runtime region matches the template.
++
++I read all seven committed mutation outputs and did not run the mutation runner. The final seat record reports **37/37 red**. That is consistent with the session narrative, not proof of exhaustive lexer coverage.
++
++The supplied Windows results and local locked-suite result remain separate evidence. The upstream macOS/Linux CI failure is correctly assigned to the urgent CI lane. I did not independently run Windows, PowerShell or the full suite.
++
++### Checks run
++
++| Check | Result |
++|---|---:|
++| Seat acceptance | 59/59 |
++| Test-title verification | 0 gaps |
++| Pipe guard | 69 pass |
++| Settings merge | 213 pass |
++| Forced-win32 degradation | 87 pass |
++| Verifier hook | 28 pass |
++| Template rendering | 124 pass |
++| Requirements tree | 78 pass |
++| Retired artifacts | Passed |
++| Map / README checks | Green |
++
++No additional production-code merge blocker found within the stated threat model. Checkout unchanged.
++
++VERDICT: LAND-WITH-FIXES
+diff --git a/docs/reviews/cc-hooks-windows-2026-10-12/build-brief-6.md b/docs/reviews/cc-hooks-windows-2026-10-12/build-brief-6.md
+new file mode 100644
+index 00000000..55f8c82d
+--- /dev/null
++++ b/docs/reviews/cc-hooks-windows-2026-10-12/build-brief-6.md
+@@ -0,0 +1,48 @@
++# Lane cc-hooks-windows — build brief 6 (2026-10-13 · feat/cc-hooks-windows · worktree ~/nana-pi-wt/cc-hooks-windows)
++
++**Builder: Claude Sonnet 5.5**, fresh session. TWO items from final review round 3 (`sol-r3.md` SEND-BACK 8/10,
++`astra-r3.md` LAND-WITH-FIXES 94/100; copied into this folder). The next review is an over-cap confirmation
++round on the final tip, so close both items completely and change nothing else.
++
++## Item 1 — the comment-boundary set is the spec's, not a subset (R-1062, R-1054; sol r3 MUST 1)
++`startsPowerShellComment` (`pipe-guard.mjs:105-116`) accepts a boundary only after whitespace or `; | & ( ) { }`,
++but its own comment cites the spec: a comment start "can also be preceded by any expression-terminating or
++statement-terminating character (such as `)`, `}`, `]`, `'`, `"`, or `;`)" (§2.2.3), and §2.3.3's
++generic-token-char exclusions (`{ } ( ) ; , | & $`, quotes, backtick, whitespace). Both directions fail open
++inside `$( … )`: recognising a comment PowerShell does not, or missing one it does, moves the `)` that closes the
++subexpression. sol's repro must return a reason:
++```
++"$(Write-Output 'hi'# )
++npm test | Select-Object -Last 1
++)"; git commit -m x
++```
++- Make the boundary set exactly the union the two cited sections name; list each character in the code comment
++  with the section it comes from. Where the spec is silent for a character, say so and choose the side that
++  keeps the text LIVE at the top level, and state that choice.
++- Cases in `pipe-guard.test.mjs` with `// req: R-1062` and a live `git commit`: sol's repro; one case per
++  boundary character proving `X#` starts a comment (inside `$( … )` so a wrong answer moves the close); one case
++  per word character proving `a#` does not. Pin sol's repro through `decideHook` (R-1054).
++
++## Item 2 — evidence references (astra r3 MUST 1, sol r3 SHOULD 1, astra r3 SHOULD 1)
++- R-937: add `R-937` to the `// req:` marker of the existing skill-row test at
++  `packages/nana-setup/tests/retired-artifacts.test.mjs:321` and cite its title in R-937's Evidence cell.
++- R-1058, R-1063, R-1064: after your code commit's CI run completes, cite THAT run and its Windows job (keep the
++  "Windows-leg only" wording) in a commit that changes only `REQUIREMENTS.md` and `docs/requirements-tree.md` if
++  regenerated. Say in the evidence that the run is on the last code commit.
++
++## Done — do not report DONE until all of these pass on your last commit
++`npm run req:tree`, `npm run map:check`, `npm run readme:check`, `npm run test:locked` (0 failed); both seat
++scripts; `SEAT_MUTATE_OUT=docs/reviews/cc-hooks-windows-2026-10-12/seat-mutate-build6-output.txt node docs/reviews/cc-hooks-windows-2026-10-12/seat-mutate.mjs`
++→ `0 survived`, no ANCHOR-MISS (the seat will re-anchor pairs 28 and 32 for your predicate if needed — if you see
++ANCHOR-MISS on them, report it rather than editing the runner); push; the Windows job's `pipe-guard`,
++`retired-artifacts` and `hooks-win32-exec` lines verbatim with the run ID. The macOS and Linux legs are red for
++the upstream pi-codemode reason; ignore that, but report any lane-file failure that is something else.
++
++## Rules
++Briefs 1–5 hold. Wrong code first. Do not edit `CHANGE.md`, the seat scripts, `jake-windows-check.md`,
++`HANDOFF.md` or `docs/sessions/`. When the CI run completes, read it and REPORT.
++
++## Report
++≤ 25 lines, first line `VERDICT: DONE | PARTIAL | BLOCKED`: commits; the boundary set with each character's
++source; the cases added; the `test:locked` summary line; the last line of each seat output; the Windows lines
++with the run ID; the one claim most likely wrong.
+diff --git a/docs/reviews/cc-hooks-windows-2026-10-12/sol-r3.md b/docs/reviews/cc-hooks-windows-2026-10-12/sol-r3.md
+new file mode 100644
+index 00000000..7538c847
+--- /dev/null
++++ b/docs/reviews/cc-hooks-windows-2026-10-12/sol-r3.md
+@@ -0,0 +1,41 @@
++## MUST
++
++1. **A valid PowerShell comment boundary can still hide a live pipeline.**  
++   `packages/nana-pack/lib/pipe-guard.mjs:105-116`
++
++   The comment cites `]`, `'`, `"`, comma, and `$` as token terminators, but the predicate accepts only whitespace and `;|&(){}`.
++
++   Reproduced:
++
++   ```powershell
++   "$(Write-Output 'hi'# )
++   npm test | Select-Object -Last 1
++   )"; git commit -m x
++   ```
++
++   PowerShell treats `#` after the closing quote as a comment. The scanner instead lets its `)` close the subexpression early and returns `null`, hiding the live pipeline. This violates R-1062.
++
++   **Smallest fix:** make the boundary predicate match every expression and generic-token terminator named by the cited specification. Add this case under R-1062 and through `decideHook`.
++
++## SHOULD
++
++1. **The Windows-only evidence cites a superseded CI run.**  
++   `REQUIREMENTS.md:686,776-777`
++
++   These rows cite run `38333416292`. The final-tip Windows evidence supplied for this review is run `38342945583`.
++
++   **Smallest fix:** update the three evidence cells with the final run and job.
++
++## NOTE
++
++- All round-one and round-two findings are otherwise closed.
++- Status-message matching rejects both different and missing messages.
++- POSIX writing, reading, and matcher-independent repair match main.
++- R-1055, R-1056, R-1060, and R-937 now cite clause-bearing tests.
++- Every reviewed requirement contains one `shall`; Windows-only rows identify that limitation.
++- Support lines, runtime-matrix copies, HANDOFF, session notes, and Jake’s repeatable check agree.
++- Verified locally: pipe guard 69 pass, settings merge 213 pass, forced-win32 87 pass, seat acceptance 59/59.
++- The committed mutation result is 37/37 red. The recorded locked suite is 137 files with zero failures.
++- **Score: 8/10.** The remaining lexer bypass blocks this gate-adjacent change.
++
++VERDICT: SEND-BACK

@@ -1,0 +1,21 @@
+0ba4a2e651a59430a59b5ae3ef692f8e1c6cab4d
+Sun Oct 4 01:37:43 2026 -0400
+Close the collateral regression: seed pi-subagents in the three fixtures R-364 broke
+
+desk-service.test.mjs, skills-and-standards.test.mjs and win32-degrade.test.mjs each
+build a throwaway --home with no pi-subagents installed; doctor's R-364 floor check
+correctly read them as unhealthy. Same one-line fix as install.test.mjs's freshHome():
+seed npm/node_modules/pi-subagents/package.json at PI_SUBAGENTS_FLOOR in each file's own
+fresh-home helper. No assertion changed.
+
+npm test (worktree, alone): 89 files: 87 PASS, 1 FAIL, 1 SKIP, 0 WARN · checks: 5380
+pass, 2 fail, 6 skip · exit 1. The one remaining failure, packages/nana-pack/tests/
+readme-check.test.mjs, is the pre-existing worktree baseline (87 PASS/1 FAIL before this
+lane's changes) and is environmental: the worktree lacks the untracked apps/bench/.ext/
+pi-web-access and the root node_modules/ that the main checkout (/Users/jwang/nana-pi,
+same commit c0a7849) has — confirmed by running that one test file there, read-only,
+unmodified: 0 problems, all PASS.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_017csAddct6odxmmjefavpCV
+

@@ -1,0 +1,58 @@
+d3c9e5ad3131f299b6f964c1079dce1c2de55493
+Mon Oct 5 09:40:13 2026 -0400
+audit fixes r2: sol r1 BLOCK 6/10 — R-858 untested, 6 categorical claims qualified, 3 more drifts
+
+1. R-858 returned to untested (MUST). The three availability-gated lint checks stay in
+   templates-render.test.mjs (they still catch a real regression on a machine that has the
+   tools) but lose their `// req:` markers: sol r1 reproduced a PATH with only Node making
+   both languages SKIP while the suite still exits 0, and even when the checks run they
+   invoke `uvx ruff` / `pnpm dlx @biomejs/biome` directly rather than the rendered project's
+   own installed commands. The Evidence cell now carries the manual fresh-render proof
+   (both languages, scaffold + adopt, 2026-10-05) plus both gaps, in prose.
+
+2. Six categorical claims in templates/_shared/working-under-nana-pi.md qualified against
+   code, then re-copied into AGENTS.md byte for byte (MUST). Each verified before writing:
+   - Objective: gated by user-scope objective.enabled (nana-objective.ts:71, `if
+     (!cfg.objective.enabled) return;`).
+   - Handoff: the store is the DEFAULT (lib/config.ts objective merge is user-scope only;
+     nana-handoff.ts reads `cfg.handoff.path` to override it, `cfg.handoff.enabled` to turn
+     it off entirely) — same qualification added to packages/nana-pack/README.md's Handoff
+     bullet opening sentence (L593), which stated the fixed path with no "by default".
+   - Notify: `cfg.notify.enabled` / `cfg.notify.headless` gate it, and the in-app fallback
+     only runs inside the OS notifier's own onFail callback (nana-notify.ts:119-144).
+   - Gate: "pi auth" protection is a literal `.pi/agent/` path-segment regex (PROTECTED_PATHS
+     in nana-gate.ts), so a relocated PI_CODING_AGENT_DIR's auth.json/settings.json misses it
+     (R-058, violated); symlink-target resolution (activeDirPolicyFiles in gate-paths.ts)
+     only walks the user/default agent dirs, never a project-scope policy file's own target
+     (HANDOFF.md U2's carried line, "a project-scope policy symlink target is not covered");
+     the loosening-waits-for-session_start rule is for ordinary valid changes — a
+     malformed-config stop clears live on repair (R-065, confirmed by
+     config-gate-fallback.test.mjs "c: repaired file — benign command allowed again" running
+     in the SAME session, no restart).
+
+3. research/pi-landscape-2026-09-01.md addendum, two fixes (SHOULD): pi-subagents below
+   0.75.0 is doctor.mjs's `add(FAIL, ...)` → `✗`, not `!` (I had mis-copied the `!` from the
+   adjacent mcp.json-codemode sentence in architecture-ruling.md). Added the sha256 hash
+   suffix pi appends to a colliding or over-64-char MCP tool name (docs/mcp.md,
+   dist/extensions/mcp/tools.js).
+
+4. REQUIREMENTS.md Part G intro (SHOULD): "73 modules in all" -> 172 total (npm run
+   map:check's own count), 77 non-test + 95 test, said what each counts.
+
+5. The shared file's (and three TypeScript-template sibling copies': AGENTS.md.jinja,
+   src/AGENTS.md, README.md.jinja) `pnpm map:impact -- <file...>` documents a command that
+   is live-reproduced broken: pnpm forwards `--` literally (unlike npm, which strips it),
+   so the CLI sees `--` as a second, bogus file argument ("-- [NOT A MAPPED MODULE]"),
+   confirmed against a real rendered TS project. Dropped the `--`. Checked the Python twin
+   (uv run python scripts/code_map.py --impact <file> — never used `--`, nothing to fix)
+   and the TypeScript template's two AGENTS.md copies, which carried the identical bug —
+   fixed those too (not explicitly named by the review, but the same verified defect).
+
+Gates (symlinked apps/bench/.ext + root node_modules, removed after): npm test 95/95 files
+5780/5780 checks 0 fail; map:check 172 modules 0 problems; readme:check 553 claims 0
+problems; requirements-trace 0 rows off form. Fresh re-render from this new HEAD, both
+languages, follows in the next commit's gate run.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_017csAddct6odxmmjefavpCV
+

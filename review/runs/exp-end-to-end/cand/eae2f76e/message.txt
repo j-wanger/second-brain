@@ -1,0 +1,36 @@
+eae2f76e4994c55f1cc479b9d2cef44b177c6c2a
+Sun Oct 4 05:47:07 2026 -0400
+Built: astra r3 fixes (BLOCK 8/10), the three narrow items for the last review round.
+
+MUST 1: the UTF-8 recovery loop no longer blindly trims 1-4 trailing bytes and accepts
+whichever cut happens to decode. trimIncompleteTail finds the last lead byte in the
+final 1-3 bytes and cuts there ONLY if its announced sequence is longer than the bytes
+present — a genuine read-boundary split, never an invalid byte. A lone 0xff at the tail
+is now refused with a cause instead of silently dropped. Four fixtures: a split euro
+sign and a split emoji (both accepted, no replacement char), 0xff at the tail and an
+invalid byte well inside the window (both refused). The module header, R-752 and the
+README narrow the claim to the bytes actually read, never an unread remainder.
+
+MUST 2: the composition test now seeds a distinctive, non-generic base-prompt sentinel
+through the installed pi 1.0.2 runner and asserts it, the objective block and the
+writing block each appear exactly once, in that order. astra's own mutation (an
+extension that discards the incoming systemPrompt and substitutes the literal "BASE")
+now turns both the stub and the real-pi composition tests red; the old loose
+startsWith("BASE") check could not have caught it, since the mutated text also starts
+with "BASE".
+
+MUST 3: R-753 is back to one shall (the injected-block character cap). The byte-read
+ceiling moves to new row R-755, pinned directly: readBudget is now exported and
+asserted to equal WRITING_INJECT_CAP + READ_MARGIN for any file at or above that size,
+plus a behavioral check that bytes placed exactly past the ceiling are never read. The
+64 MiB heap probe stays as corroboration, not the only evidence.
+
+Residuals: astra's seven round-3 residuals recorded one line each in the pack README's
+Behavior notes; the two that touch a row (R-743's verdict-line coordinate, R-753's
+byte-vs-character notice) mirrored in REQUIREMENTS.md Open questions. The FIFO
+subprocess fixture now SKIPs with a stated reason when mkfifo is unavailable, instead
+of failing.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_017csAddct6odxmmjefavpCV
+

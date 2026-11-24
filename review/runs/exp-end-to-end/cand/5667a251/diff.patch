@@ -1,0 +1,661 @@
+diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml
+index f2f61a04..9d950e39 100644
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -151,7 +151,6 @@ jobs:
+           npm run readme:check
+           node scripts/requirements-trace.mjs
+           node scripts/requirements-tree.mjs --check
+-          if [ -f scripts/records-move.mjs ]; then node scripts/records-move.mjs; fi
+       # contract (R-3853, R-3857): retire stays on main; the runner adds release on release-path hits.
+       - run: npm test -- --jobs=${{ env.NANA_CI_JOBS }} --pack=${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && 'land,main,module,retire' || 'land,module' }} ${{ github.ref != 'refs/heads/main' && '--changed-from=origin/main' || '' }}
+         if: matrix.os != 'windows-latest'
+diff --git a/README.md b/README.md
+index 90a35748..ac721196 100644
+--- a/README.md
++++ b/README.md
+@@ -17,7 +17,7 @@ Sibling repo to `~/nana-agent-loop`.
+   (greenfield) and `adopt-py`/`adopt-ts` (retrofit onto an existing project — adopt mode
+   emits configs only, source tree untouched). Opinionated Python and TypeScript stacks,
+   folder-by-feature, nested AGENTS.md, explicit project checks, and the three frontier seeds
+-  (`OBJECTIVE.md`, `HANDOFF.md`, `docs/sessions/`) from the one `templates/_shared` source
++  (`OBJECTIVE.md`, `HANDOFF.md`, `<project>/docs/sessions/`) from the one `templates/_shared` source
+   every path shares. The copier src is the
+   REPO ROOT (root `copier.yml`, `language` question) — canonically
+   `https://github.com/j-wanger/nana-pi.git` — so copies are tag-versioned and re-sync
+@@ -94,10 +94,10 @@ import-only links; the artifact block explains its `(no import path)` marks.
+ The search lives in `scripts/code-search.mjs`, with sealed trial settings in `scripts/code-search-config.mjs`;
+ `scripts/code-map-launch.mjs` adds the links using sealed vocabulary in `scripts/code-map-launch-config.mjs`.
+ The ten fixed-base needs are a hypothesis, not a general quality guarantee.
+-The command
+-`node scripts/records-move.mjs` is the one-time move evidence check against pre-move blobs,
+-tracked references and recent history using `scripts/records-move.config.json`.
+-The move kept 136 baseline folders and removed 212; unrelated lanes do not run a live-repository assertion.
++Lane records (briefs, plans, build and review texts, CI excerpts and evidence) live outside
++this checkout in `~/nana-records/<project>/<lane>/` (Windows `%USERPROFILE%\nana-records\<project>\<lane>\`);
++`<project>` is the repository folder name. Old records stay in git history;
++`docs/reviews/README.md` gives checked commands for both archive snapshots.
+ 
+ `npm run check:lane` runs the project-owned builder-stop rail in `scripts/check-lane.mjs`:
+ requirements trace, requirements-tree check, map check, README check, then test-packs,
+@@ -212,7 +212,7 @@ Before the first session:
+ 1. Ratify the two DRAFT lines in `OBJECTIVE.md`: give one objective line and one current-priority line; your words are written, never invented.
+ 2. Run `nana-setup trust <dir>`.
+ 
+-It seeds `OBJECTIVE.md`, `HANDOFF.md`, `docs/sessions/` (README + this month's file),
++In the generated project, it seeds `OBJECTIVE.md`, `HANDOFF.md`, `<project>/docs/sessions/` (README + this month's file),
+ `AGENTS.md` + a one-line `CLAUDE.md` import and a `.pi/nana-pack.json` on-ramp, `git init`s when
+ needed, and refreshes the knowledge index. Nothing existing is ever overwritten;
+ `project --check` prints one ✓/✗ per file. Scaffolded and adopted projects get the same three
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index bc216fc0..b7d86909 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -1616,7 +1616,6 @@ Made by: R-341 · manual: the owner runs nana-setup doctor by hand on the real h
+ Read by: R-341 · code: packages/nana-setup/lib/install-check.mjs
+ Read by: R-341 · person: the owner reads the real home's rows when running doctor; the output is not kept
+ Made by: R-1070 · CI: .github/workflows/ci.yml, packages/nana-setup/bin/install-check.mjs · A-022
+-Made by: R-1070 · manual: the seat runs the install check locally on macOS before a setup or hook lane's land, as AGENTS.md says · A-048
+ Read by: R-1070 · code: .github/workflows/ci.yml
+ Read by: R-1070 · code: packages/nana-pack/bin/nana-land.mjs, packages/nana-pack/lib/land-ci.mjs
+ Made by: R-596 · CI: .github/workflows/ci.yml, scripts/template-release.mjs · A-021
+@@ -2117,7 +2116,7 @@ Purpose: Report what is installed, configured or unhealthy with concrete repair
+ Status: active
+ Also applies: R-307, R-347, R-378, R-392, R-589, R-650, R-909, R-959, R-964, R-980, R-2023, R-2024
+ Artifact: A-022 · install-check job result · CI record: ci: .github/workflows/ci.yml#install-check · CI: .github/workflows/ci.yml, packages/nana-setup/bin/install-check.mjs
+-Artifact: A-048 · local install-check records · tracked: docs/reviews/*/install-check-*.txt · manual: the seat runs the install check locally on macOS before a setup or hook lane's land and commits its output to the lane's review folder
++Artifact: A-048 · local install-check records · retired: lane logs leave the repository; no check reads the private store
+ Reads: A-001 · packages/nana-setup/lib/doctor.mjs
+ Reads: A-004 · packages/nana-setup/lib/doctor.mjs
+ Reads: A-006 · packages/nana-setup/lib/install-check.mjs
+@@ -3087,6 +3086,7 @@ Reads: A-009 · packages/nana-pack/lib/suite-records.mjs
+ 
+ | ID | Requirement | Status | Evidence |
+ |---|---|---|---|
++| R-4028 | WHEN a build record names an absolute brief path outside the repository, the builder anatomy reader shall use that file to split the recorded addendum, retaining git-history fallback for old records. | implemented | `apps/bench/test/anatomy.test.mjs::R-3270: pushed parts and recorded attempts preserve committed context` |
+ | R-4025 | The seat guide shall carry a brief checklist naming ID ranges, tracked precedent, removal authority, whole-part commits, exported CI logs, lane records outside the repository and hot-file serialization. | untested | Manual inspection of the shipped seat guide. |
+ | R-4026 | The seat guide shall leave automatic profile saving off until a profile reader exists, retaining the profile store. | untested | Manual inspection of the shipped seat guide. |
+ | R-4027 | Lane instructions shall direct briefs, plans, review texts, CI excerpts and evidence to ~/nana-records/<project>/<lane>/ outside the repository, with project naming the repository folder and the Windows home equivalent. | untested | Manual inspection of the seat guide, planner and builder preamble. |
+@@ -3098,13 +3098,13 @@ Reads: A-009 · packages/nana-pack/lib/suite-records.mjs
+ | R-3962 | WHEN a lane merge resolves only generated-file conflicts with the computed regenerated tree over a covered first parent and a second parent in main history, nana-land shall count that merge as covered. | retired | gen-files lane removes generated-conflict coverage; generated outputs are untracked. |
+ | R-3963 | WHEN main is not contained in the source tip, nana-land shall refuse with the merge-in-lane, push and CI remedy without changing main, retaining fast-forward lands otherwise. | implemented | `packages/nana-pack/tests/land-merge.test.mjs::M4: moved main refuses with lane merge remedy and unchanged refs` |
+ | R-3964 | The live ruling shall require merging main in the lane and CI on that merge rather than landing without CI. | implemented | `packages/nana-pack/tests/land-merge.test.mjs::M5: live land guidance requires lane merge CI and computed review coverage` |
+-| R-3928 | The one-time records move check shall protect folders named outside reviews and sessions by full path, folder name, expanded braces or a basename unique to one folder, and folders changed since 2026-11-01 including first-parent merge changes. | implemented | `packages/nana-pack/tests/records-move.test.mjs::M1: derive protections and reject missing or excess folders` |
+-| R-3929 | The one-time records move check shall judge only folders present at the pinned pre-move commit, rejecting missing protected folders and remaining unprotected folders while allowing folders created afterward, without a live-repository assertion in the land pack. | implemented | `packages/nana-pack/tests/records-move.test.mjs::M1: derive protections and reject missing or excess folders`; `packages/nana-pack/tests/records-move.test.mjs::folders created after the pre-move commit pass` |
+-| R-3930 | The one-time records move check shall reject any protected folder whose tracked paths or blob IDs differ from the pre-move commit. | implemented | `packages/nana-pack/tests/records-move.test.mjs::M2: protected folders keep all tracked paths and blobs` |
+-| R-3931 | The review README shall name the last complete commit and offer a git command that successfully lists and reads a removed folder when run by the README check. | implemented | `packages/nana-pack/tests/records-move.test.mjs::M3: archive README command lists and reads removed records` |
++| R-3928 | The one-time records move check shall protect folders named outside reviews and sessions by full path, folder name, expanded braces or a basename unique to one folder, and folders changed since 2026-11-01 including first-parent merge changes. | retired | Records-out removes the retention checker; records remain in git history. |
++| R-3929 | The one-time records move check shall judge only folders present at the pinned pre-move commit, rejecting missing protected folders and remaining unprotected folders while allowing folders created afterward, without a live-repository assertion in the land pack. | retired | Records-out removes the retention checker; records remain in git history. |
++| R-3930 | The one-time records move check shall reject any protected folder whose tracked paths or blob IDs differ from the pre-move commit. | retired | Records-out removes the retention checker; records remain in git history. |
++| R-3931 | The review README shall name the last complete commit and offer a git command that successfully lists and reads a removed folder when run by the README check. | implemented | `packages/nana-pack/tests/readme-check.test.mjs::M3: archive README command lists and reads removed records` |
+ | R-3932 | Moving old records shall preserve readable pending memory evidence from two eligible landed lanes, including an earlier pending lane, and lane brief paths. | untested | Cut B 2026-11-09 removes the named factory test; record movement stays unchanged. Former evidence: `packages/nana-pack/tests/memory-run.test.mjs::M4: moving records preserves earlier pending evidence and lane briefs` |
+-| R-3933 | The objective output shall include the full current priority measuring net code lines removed from packages, apps, scripts and templates since 2026-11-07. | implemented | `packages/nana-pack/tests/records-move.test.mjs::M5: objective prints the full code-lines priority`; the lane-start sentence stays within the objective reader's existing line cap. |
+-| R-3934 | The records policy shall pin the pre-move commit and 2026-11-01 cutoff. | implemented | `packages/nana-pack/tests/records-move.test.mjs::records policy seal` |
++| R-3933 | The objective output shall include the full current priority measuring net code lines removed from packages, apps, scripts and templates since 2026-11-07. | implemented | `packages/nana-pack/tests/objective-injection.test.mjs::M5: objective prints the full code-lines priority`; the lane-start sentence stays within the objective reader's existing line cap. |
++| R-3934 | The records policy shall pin the pre-move commit and 2026-11-01 cutoff. | retired | Records-out removes the retention policy and its checker. |
+ | R-3850 | Every collected test file shall belong to exactly one named pack, with an unassigned file failing land by name. | implemented | `packages/nana-pack/tests/test-packs.test.mjs::M1: every collected file has exactly one pack and omissions name the file` |
+ | R-3851 | Pack runs shall execute exactly their selected files, selecting module tests by import or launch reach, blind reach and watch hits, plus every changed collected nonmanual test with a recorded changed-test reason checked by the CI reader. | implemented | `packages/nana-pack/tests/test-packs-runner.test.mjs::M2: pack execution selects exact land and affected module paths with reasons`; `packages/nana-pack/tests/test-packs-runner.test.mjs::M11: acceptance-win-cmd replay selects edited release tests and release import callers`; `packages/nana-pack/tests/test-packs-runner.test.mjs::M12: ci-wait replay selects and proves the edited main-pack test` |
+ | R-3852 | If diff or graph reading fails or a fail-safe path changes, the selector shall run the entire module pack and print the cause. | implemented | `packages/nana-pack/tests/test-packs-runner.test.mjs::M3: unreadable diffs graph errors and policy changes run all module files` |
+diff --git a/apps/bench/README.md b/apps/bench/README.md
+index 5c5e024a..4448d0fb 100644
+--- a/apps/bench/README.md
++++ b/apps/bench/README.md
+@@ -189,7 +189,7 @@ No causal claim follows from these descriptive counts. The seat's private baseli
+ anatomy.mjs         role anatomy CLI: segment, report, sample, agree, assemble, label (label spends)
+ lib/anatomy.mjs     private writer policy and counts-only subcommand boundary
+ lib/anatomy-config.mjs  vocabulary, rules, splitters, sampling and reporting choices with provenance
+-lib/anatomy-sessions.mjs  committed brief matching and multi-attempt pi context extraction
++lib/anatomy-sessions.mjs  absolute brief-file matching, historical fallback and multi-attempt pi context extraction
+ lib/anatomy-seat.mjs  streamed Claude Code seat adapter, boundaries and private event identity
+ lib/anatomy-slots.mjs  role-neutral kind totals, coverage, repeats, reads and correction joins
+ lib/anatomy-spans.mjs  lossless Markdown units and glue with deterministic labels
+diff --git a/apps/bench/lib/anatomy-sessions.mjs b/apps/bench/lib/anatomy-sessions.mjs
+index 676e23dc..aaef772b 100644
+--- a/apps/bench/lib/anatomy-sessions.mjs
++++ b/apps/bench/lib/anatomy-sessions.mjs
+@@ -1,7 +1,7 @@
+ /**
+  * @module apps/bench/lib/anatomy-sessions.mjs
+  * @purpose Extract ordered pushed context and pulls from pi builder sessions grouped through build records.
+- * @inputs Explicit sessions and repository roots, committed brief history and clone-shared ledgers.
++ * @inputs Explicit sessions and repository roots, absolute brief files, committed brief history and clone-shared ledgers.
+  * @outputs Private segmented contexts, counted exclusions, skip reasons and extraction denominators.
+  * @effects disk (explicit roots), process (read-only bounded git queries)
+  * @errors Filesystem or git discovery failures propagate to the counts-only CLI boundary.
+@@ -27,9 +27,18 @@ function git(repo, args, optional = false) {
+ }
+ function ledger(file, read) { return fs.existsSync(file) ? read(file).records : []; }
+ function briefAt(repo, start) {
+- if (!start?.tip || !start.brief) return null;
++ if (!start?.brief) return null;
+  let file = start.brief;
+- if (path.isAbsolute(file)) file = path.relative(repo, file);
++ if (path.isAbsolute(file)) {
++  try {
++   const text = fs.readFileSync(file, 'utf8');
++   return text ? { text, blob: null, file } : null;
++  } catch (error) {
++   if (!['ENOENT', 'ENOTDIR'].includes(error.code)) throw error;
++  }
++  file = path.relative(repo, file);
++ }
++ if (!start.tip) return null;
+  if (file.startsWith("..")) return null;
+  const blob = `${start.tip}:${slash(file)}`, text = git(repo, ["show", blob], true);
+  return text === null || !text ? null : { text, blob, file };
+diff --git a/apps/bench/test/anatomy-seat.test.mjs b/apps/bench/test/anatomy-seat.test.mjs
+index 054aae3b..e8eca8c9 100644
+--- a/apps/bench/test/anatomy-seat.test.mjs
++++ b/apps/bench/test/anatomy-seat.test.mjs
+@@ -313,7 +313,7 @@ async function builderGolden() {
+ await test('R-3648: reusable adapters labels and builder golden regression', async () => {
+  const actual = await builderGolden();
+  if (process.env.SEAT_RECORD_GOLDEN) put(process.env.SEAT_RECORD_GOLDEN, JSON.stringify(actual, null, 2) + '\n');
+- else assert.deepEqual(actual, JSON.parse(fs.readFileSync(new URL('../../../docs/reviews/seat-anatomy-2026-11-02/builder-golden.json', import.meta.url), 'utf8')));
++ else assert.deepEqual(actual, JSON.parse(fs.readFileSync(new URL('./fixtures/builder-golden.json', import.meta.url), 'utf8')));
+  const s = await segment(fixture([{ rows: [snapshot('system'), user('unique'), attachment('skill_listing', { content: 'x'.repeat(24000) })] }]));
+  let sent = 0; const labels = path.join(folder(), 'labels');
+  assert.equal((await cli(['label', '--in', s.out, '--out', labels], { runModel: async input => { sent += JSON.parse(input.prompt).length; return good(input); } })).exit, 0);
+diff --git a/apps/bench/test/anatomy.test.mjs b/apps/bench/test/anatomy.test.mjs
+index c9ab5258..425917ae 100644
+--- a/apps/bench/test/anatomy.test.mjs
++++ b/apps/bench/test/anatomy.test.mjs
+@@ -119,7 +119,7 @@ await test("R-3786: every anatomy CLI subcommand preserves fixture output", asyn
+  }
+ });
+ 
+-// req: R-3270
++// req: R-3270, R-4028
+ await test("R-3270: pushed parts and recorded attempts preserve committed context", async () => {
+  const f = fixture(); const result = extractContexts({ repo: f.repo, sessions: f.sessions });
+  assert.equal(result.contexts.length, 1); const c = result.contexts[0]; assert.equal(c.lane, "alpha"); assert.equal(c.attempts, 2); assert.equal(c.startTip, f.tip); assert.equal(c.briefBlob, `${f.tip}:${f.start.brief}`);
+@@ -132,6 +132,25 @@ await test("R-3270: pushed parts and recorded attempts preserve committed contex
+  assert.equal(c.excluded.filter((x) => x.reason === "compaction" && x.chars === 7).length, 2);
+  assert.equal(c.excluded.filter((x) => x.reason === "context-edit" && x.chars === 4).length, 2);
+  assert.equal(result.skipped.filter((s) => s.reason === "not-builder").length, 1);
++ // New build records point at private files; no committed copy of this text exists.
++ for (const eol of ['\n', '\r\n']) {
++  const outside = fixture();
++  const brief = outside.brief.replaceAll('\r\n', eol).replace('Synthetic', 'Outside-only');
++  const file = put(path.join(folder('private-records'), 'build-brief-1.md'), brief);
++  const ledgerFile = path.join(outside.repo, '.git/nana/build-records.jsonl');
++  jsonl(ledgerFile, readRows(ledgerFile).map(r => r.kind === 'start' ? { ...r, brief: file } : r));
++  for (const name of fs.readdirSync(outside.sd).filter(n => n.endsWith('.jsonl') && n !== 'review.jsonl')) {
++   const rows = readRows(path.join(outside.sd, name));
++   rows.find(r => r.message?.role === 'system').message.sections.addendum = `Preamble\n${brief}\n## Known bugs\nSynthetic mistake.`;
++   jsonl(path.join(outside.sd, name), rows);
++  }
++  const extracted = extractContexts({ repo: outside.repo, sessions: outside.sessions });
++  assert.equal(extracted.denominators.splitRecorded, 1);
++  assert.equal(extracted.contexts[0].briefBlob, null);
++  assert(extracted.contexts[0].parts.filter(p => p.name === 'brief').every(p => p.raw.includes(brief)));
++  fs.unlinkSync(file);
++  assert.equal(extractContexts({ repo: outside.repo, sessions: outside.sessions }).denominators.briefUnmatched, 2);
++ }
+  fs.unlinkSync(path.join(f.repo, ".git/nana/build-records.jsonl"));
+  const fallback = extractContexts({ repo: f.repo, sessions: f.sessions }); assert.equal(fallback.contexts.length, 2); assert(fallback.contexts.every((x) => x.parts.some((p) => p.name === "brief")));
+  const name = path.join(f.sd, "2026-01-01T00-00-03-000Z_unknown.jsonl"); jsonl(name, [{ type: "session", cwd: f.cwd }, { type: "session_info", name: "pi-worker-a1-unknown" }, { type: "message", message: { role: "system", sections: { addendum: "No matching brief." } } }]);
+diff --git a/docs/reviews/seat-anatomy-2026-11-02/builder-golden.json b/apps/bench/test/fixtures/builder-golden.json
+similarity index 100%
+rename from docs/reviews/seat-anatomy-2026-11-02/builder-golden.json
+rename to apps/bench/test/fixtures/builder-golden.json
+diff --git a/docs/reviews/README.md b/docs/reviews/README.md
+index 16cd162a..1f3034a9 100644
+--- a/docs/reviews/README.md
++++ b/docs/reviews/README.md
+@@ -1,32 +1,33 @@
+-# Review records
++# Record history
+ 
+-This folder holds referenced reviews, recent memory inputs and records for open lanes.
+-Old unreferenced folders live in git history, not the working tree.
+-Runtime dependencies: Git for reading history; Node.js for the retention check.
++Lane records (briefs, plans, build and review texts, CI excerpts and evidence) live in
++`~/nana-records/<project>/<lane>/`, never in the repository.
++On Windows, use `%USERPROFILE%\nana-records\<project>\<lane>\`.
++`<project>` is the repository folder name. The store is a plain private folder,
++not configuration; old records remain in git history.
++Runtime dependency: Git for reading history.
+ 
+-## Read an old folder
++## Older archive
+ 
+-The last commit containing every removed folder is
+-`5722fc0353e8ca718fe420bfef1f006ec3b3817c`.
+-From the repository root, this single command lists one removed folder and reads its brief:
++The earlier archive commit is `5722fc0353e8ca718fe420bfef1f006ec3b3817c`.
++From the repository root, list an archived folder and read its brief:
+ 
+ ```sh
+ git show 5722fc0353e8ca718fe420bfef1f006ec3b3817c:docs/reviews/adopt-closes-check-2026-10-19 5722fc0353e8ca718fe420bfef1f006ec3b3817c:docs/reviews/adopt-closes-check-2026-10-19/build-brief-1.md
+ ```
+ 
+-Substitute another historical folder and file in the two object names to read it.
+-The README check executes this command without a shell.
++## Remaining records
+ 
+-## One-time move evidence
++The pre-removal snapshot is `1bb0d90387a364e57185bba5717bdcff0ee768cc`.
++It contains the remaining reviews, plans, evidence and session archives.
++For example, the agents-trim brief exists here but not in the older archive:
+ 
+-Run `node scripts/records-move.mjs` from the repository root.
+-It derives protection from tracked references outside reviews and session archives,
+-including bare folder names, brace alternatives and unique file basenames.
+-For this move, it retains folders last changed on or after 2026-11-01,
+-including first-parent merge changes.
+-The move kept 136 baseline folders and removed 212 folders (3,288 files).
+-Protected folders keep all tracked files and blob IDs from the pre-move baseline.
+-This command checks the move once; no land-pack test asserts against the live repository.
+-New lane briefs can still live at `docs/reviews/<lane>/`.
++```sh
++git show 1bb0d90387a364e57185bba5717bdcff0ee768cc:docs/reviews/agents-trim 1bb0d90387a364e57185bba5717bdcff0ee768cc:docs/reviews/agents-trim/review-brief-1.md
++git show 1bb0d90387a364e57185bba5717bdcff0ee768cc:docs/plan 1bb0d90387a364e57185bba5717bdcff0ee768cc:docs/plan/agents-trim.md
++git show 1bb0d90387a364e57185bba5717bdcff0ee768cc:docs/evidence 1bb0d90387a364e57185bba5717bdcff0ee768cc:docs/evidence/land-fix-red/report.md
++git show 1bb0d90387a364e57185bba5717bdcff0ee768cc:docs/sessions 1bb0d90387a364e57185bba5717bdcff0ee768cc:docs/sessions/2026-10.md
++```
+ 
+-Session archives keep their historical references; use the commit above to resolve them.
++Substitute another historical folder and file in the object names to read it.
++The README check executes each command without a shell.
+diff --git a/packages/nana-pack/README.md b/packages/nana-pack/README.md
+index 3511eb79..4e42780b 100644
+--- a/packages/nana-pack/README.md
++++ b/packages/nana-pack/README.md
+@@ -679,7 +679,8 @@ Tests: `tests/main-ci.test.mjs` injects gh and fixture records without network c
+ 
+ Zero-dep, Node only, cross-platform; the pure checks live in
+ `lib/writing-check.mjs`, every tunable in `lib/writing-config.mjs` (spec:
+-`docs/reviews/writing-trial-2026-10-04/design-ruling.md` and its Amendment 1). The rule it is
++`5722fc0353e8ca718fe420bfef1f006ec3b3817c:docs/reviews/writing-trial-2026-10-04/design-ruling.md`
++and its Amendment 1, readable through the history pointer in `docs/reviews/README.md`). The rule it is
+ named by, `rules/nana-writing.md`, reaches pi through the `nana-writing` extension above (an
+ append, not a context-file link — Amendment 1 §A1, after astra r1 found a link could both hide
+ a user's own `AGENTS.md`/`CLAUDE.md` and be hidden by one). After `nana-setup install`, the
+@@ -716,7 +717,8 @@ It exits 0 whatever it finds — this CLI reports, it never blocks.
+ **Completed trial tally.** During the trial, the seat ran one invocation per report sent
+ (`--report`) and a separate one per `HANDOFF.md` edit (no `--report` — verdict and identifiers
+ did not apply there). It recorded the day's counts in
+-`docs/reviews/writing-trial-2026-10-04/tally.md` in two columns, never mixed (astra r2 SHOULD 3):
++`5722fc0353e8ca718fe420bfef1f006ec3b3817c:docs/reviews/writing-trial-2026-10-04/tally.md`
++in git history, in two columns, never mixed (astra r2 SHOULD 3):
+ reports checked, verdict passes, report sentences/over-cap, HANDOFF sentences/over-cap, and any
+ lost-detail complaint. The trial stopped at day 14 or 20 reports (HANDOFF did not count toward
+ this), whichever came first, or after two lost-detail complaints.
+@@ -1044,10 +1046,10 @@ project config never contributes to either one, trusted or not.
+   (file, directory, symlink) counts: it is a decision record whose content is never read. A root is
+   adopted by a project objective file (including the configured filename), a saved compaction summary, a dismissal
+   marker, or the complete Nana structure: a regular root `HANDOFF.md`, root `AGENTS.md`, and a
+-  `docs/sessions/` directory; `HANDOFF.md` alone does not count. Repository roots under the real
++  `<project>/docs/sessions/` directory in the adopted project; `HANDOFF.md` alone does not count. Repository roots under the real
+   operating-system temporary directory are excluded; on POSIX, the canonical `/tmp` root is excluded too.
+   `NANA_TEST_TEMP_ROOTS` is a test seam, not configuration: when set, the reader prints a warning; on a STARTUP session, the producer journals the override once per process. Resume, fork and reload sessions do not journal it. Adopt with `nana-setup project <dir>`; dismiss once with `nana-setup project <dir> --not-a-project`.
+-  The reader says listed repositories lack the complete Nana structure: a regular root `HANDOFF.md`, root `AGENTS.md`, and `docs/sessions/`. A `HANDOFF.md`-only repository remains listed, and the text does not claim it lacks that file.
++  The reader says listed repositories lack the complete Nana structure: a regular root `HANDOFF.md`, root `AGENTS.md`, and `<project>/docs/sessions/`. A `HANDOFF.md`-only repository remains listed, and the text does not claim it lacks that file.
+ - **Compaction** belongs to pi. Nana neither writes nor injects compaction summaries. Existing summaries remain untouched and still count as adoption evidence. Legacy `handoff`, `postEdit` and `notify` configuration blocks are accepted and ignored. `NANA_HANDOFF=off` continues to suppress adoption journaling in reviewer and worker children.
+ - **Objective** injects the user's objective + current priority file into every system
+   prompt, under `## Objective and current priority (nana)` plus one line charging the session
+diff --git a/packages/nana-pack/lib/test-packs-config.mjs b/packages/nana-pack/lib/test-packs-config.mjs
+index 1e8ca8d0..d7e65e70 100644
+--- a/packages/nana-pack/lib/test-packs-config.mjs
++++ b/packages/nana-pack/lib/test-packs-config.mjs
+@@ -127,7 +127,6 @@ export const TEST_PACKS = Object.freeze({
+   "packages/nana-pack/tests/requirements-tree.test.mjs": "land",
+   "packages/nana-pack/tests/requirements-unclaimed.test.mjs": "main",
+   "packages/nana-pack/tests/review-launch.test.mjs": "main",
+-  "packages/nana-pack/tests/records-move.test.mjs": "module",
+   "packages/nana-pack/tests/review-ledger-launch.test.mjs": "module",
+   "packages/nana-pack/tests/review-ledger-lock.test.mjs": "module",
+   "packages/nana-pack/tests/review-ledger-state.test.mjs": "module",
+diff --git a/packages/nana-pack/tests/adoption-reader.test.mjs b/packages/nana-pack/tests/adoption-reader.test.mjs
+index 936b70bc..5648ff51 100644
+--- a/packages/nana-pack/tests/adoption-reader.test.mjs
++++ b/packages/nana-pack/tests/adoption-reader.test.mjs
+@@ -108,7 +108,7 @@ fs.writeFileSync(path.join(dismissed, ".nana-not-a-project"), "x");
+ {
+ 	const readme = fs.readFileSync(path.join(here, "..", "README.md"), "utf8");
+ 	// req: R-645
+-	check("README: adoption forms and temporary-root exclusion are documented", ["project objective file", "saved compaction summary", "dismissal", "regular root `HANDOFF.md`", "root `AGENTS.md`", "`docs/sessions/` directory", "HANDOFF.md` alone does not count", "operating-system temporary directory", "canonical `/tmp` root", "`NANA_TEST_TEMP_ROOTS` is a test seam, not configuration", "reader prints a warning", "producer journals the override once", "listed repositories lack the complete Nana structure"].every((part) => readme.includes(part)));
++	check("README: adoption forms and temporary-root exclusion are documented", ["project objective file", "saved compaction summary", "dismissal", "regular root `HANDOFF.md`", "root `AGENTS.md`", "`<project>/docs/sessions/` directory", "HANDOFF.md` alone does not count", "operating-system temporary directory", "canonical `/tmp` root", "`NANA_TEST_TEMP_ROOTS` is a test seam, not configuration", "reader prints a warning", "producer journals the override once", "listed repositories lack the complete Nana structure"].every((part) => readme.includes(part)));
+ }
+ // Root recheck: complete Nana structure is adoption evidence, HANDOFF.md alone is not.
+ {
+diff --git a/packages/nana-pack/tests/objective-injection.test.mjs b/packages/nana-pack/tests/objective-injection.test.mjs
+index daf62633..30c65e51 100644
+--- a/packages/nana-pack/tests/objective-injection.test.mjs
++++ b/packages/nana-pack/tests/objective-injection.test.mjs
+@@ -7,6 +7,9 @@
+  * @errors a failed check prints FAIL with the observed value and the run exits 1; an unexpected throw propagates and fails the run
+  */
+ import { tmpDir } from "./tmp-dir.mjs";
++import assert from 'node:assert/strict';
++import { check as test } from './profile-fixture.mjs';
++import { produceObjective } from '../lib/objective.ts';
+ import * as fs from "node:fs";
+ import * as os from "node:os";
+ import * as path from "node:path";
+@@ -49,6 +52,20 @@ function session() {
+ 	return { td, handlers, ctx: { cwd: td, hasUI: false, isProjectTrusted: () => true } };
+ }
+ 
++// req: R-3933
++await test('M5: objective prints the full code-lines priority', () => {
++ const text = fs.readFileSync(new URL('../../../OBJECTIVE.md', import.meta.url), 'utf8');
++ const priority = text.split(/\r?\n/u).find(line => line.startsWith('**Current priority'));
++ assert.ok(priority.includes('net code lines removed from packages, apps, scripts and templates since 2026-11-07'));
++ const root = tmpDir(path.join(os.tmpdir(), 'objective-priority-'));
++ try {
++  fs.writeFileSync(path.join(root, 'OBJECTIVE.md'), text);
++  const output = produceObjective(root, { path: null });
++  assert.equal(output.unavailable, false);
++  assert.ok(output.text.includes(priority), 'full priority survives the output cap');
++ } finally { fs.rmSync(root, { recursive: true, force: true }); }
++});
++
+ // (a) pickup + injection: heading, file content, and the charge line.
+ {
+ 	writeUserCfg({ path: objectiveFile });
+@@ -353,4 +370,4 @@ fs.writeFileSync(objectiveFile, "**Objective:** build products with agents.\n\n*
+ }
+ 
+ fs.rmSync(home, { recursive: true, force: true });
+-process.exit(fails);
++process.exit(fails || process.exitCode ? 1 : 0);
+diff --git a/packages/nana-pack/tests/readme-check.test.mjs b/packages/nana-pack/tests/readme-check.test.mjs
+index bc57aaf4..4e02d758 100644
+--- a/packages/nana-pack/tests/readme-check.test.mjs
++++ b/packages/nana-pack/tests/readme-check.test.mjs
+@@ -7,6 +7,8 @@
+  * @errors a failed check prints FAIL with the problem list and the run exits 1; an unexpected throw propagates and fails the run
+  */
+ import { tmpDir } from "./tmp-dir.mjs";
++import assert from 'node:assert/strict';
++import { check as test } from './profile-fixture.mjs';
+ import { spawnSync } from "node:child_process";
+ import * as fs from "node:fs";
+ import * as os from "node:os";
+@@ -19,7 +21,7 @@ import * as path from "node:path";
+ //
+ // Reads this checkout only — no temp HOME needed, no network, no model.
+ // Run: node --experimental-strip-types <this file>
+-const { REPO_ROOT, checkProject, loadConfig } = await import(
++const { REPO_ROOT, checkProject, loadConfig, checkReviewArchive } = await import(
+ 	new URL("../../../scripts/readme-check.mjs", import.meta.url).href
+ );
+ 
+@@ -102,5 +104,33 @@ try {
+ 	fs.rmSync(scratch, { recursive: true, force: true });
+ }
+ 
++// req: R-3931
++await test('M3: archive README command lists and reads removed records', () => {
++ const text = fs.readFileSync(path.join(REPO_ROOT, 'docs/reviews/README.md'), 'utf8');
++ assert.match(text, /git show [a-f0-9]{40}:docs\/reviews\//u);
++ assert.deepEqual(checkReviewArchive(REPO_ROOT), []);
++ const root = tmpDir(path.join(os.tmpdir(), 'readme-archive-'));
++ const put = (file, value) => { fs.mkdirSync(path.dirname(path.join(root, file)), { recursive: true }); fs.writeFileSync(path.join(root, file), value); };
++ const git = (...args) => {
++  const r = spawnSync('git', ['-c', 'user.name=Example', '-c', 'user.email=example@example.invalid', ...args], { cwd: root, encoding: 'utf8', timeout: 20000 });
++  assert.equal(r.status, 0, r.stderr); return r.stdout.trim();
++ };
++ try {
++  git('init', '-q');
++  for (const m of text.matchAll(/^git show [a-f0-9]{40}:\S+ [a-f0-9]{40}:(\S+)$/gmu)) put(m[1], 'Synthetic archive record.');
++  git('add', '.'); git('commit', '-qm', 'archive');
++  const snapshot = text.replaceAll(/\b[a-f0-9]{40}\b/gu, git('rev-parse', 'HEAD'));
++  for (const eol of ['\n', '\r\n']) {
++   put('docs/reviews/README.md', snapshot.trimEnd().split('\n').map(line => line + ' \t').join(eol));
++   assert.deepEqual(checkReviewArchive(root), []);
++  }
++  // Corrupt only the later snapshot: checking just the older archive must fail.
++  put('docs/reviews/README.md', snapshot.replace(/(git show [a-f0-9]{40}:docs\/reviews\/agents-trim )([a-f0-9]{40})/u, (_, prefix) => prefix + '0'.repeat(40)));
++  assert.ok(checkReviewArchive(root).length > 0);
++  put('docs/reviews/README.md', snapshot.replaceAll(/\b[a-f0-9]{40}\b/gu, '0'.repeat(40)));
++  assert.ok(checkReviewArchive(root).length > 0, 'an unreadable archive must fail');
++ } finally { fs.rmSync(root, { recursive: true, force: true }); }
++});
++
+ console.log(fails ? `\n${fails} FAILED` : "\nall passed");
+-process.exit(fails ? 1 : 0);
++process.exit(fails || process.exitCode ? 1 : 0);
+diff --git a/packages/nana-pack/tests/records-move.test.mjs b/packages/nana-pack/tests/records-move.test.mjs
+deleted file mode 100644
+index 43086687..00000000
+--- a/packages/nana-pack/tests/records-move.test.mjs
++++ /dev/null
+@@ -1,98 +0,0 @@
+-/**
+- * @module packages/nana-pack/tests/records-move.test.mjs
+- * @purpose Pin protected record derivation and whole-folder preservation on temporary git repositories.
+- * @inputs Synthetic tracked references, dated commits and records policy.
+- * @outputs Awaited bounded PASS or FAIL cases.
+- * @effects disk, process
+- * @errors Assertions set exit code one.
+- */
+-import assert from 'node:assert/strict';
+-import fs from 'node:fs';
+-import os from 'node:os';
+-import path from 'node:path';
+-import { spawnSync } from 'node:child_process';
+-import { tmpDir } from "./tmp-dir.mjs";
+-import { check } from './profile-fixture.mjs';
+-import { deriveProtected, checkRecords, POLICY } from '../../../scripts/records-move.mjs';
+-import { checkReviewArchive, REPO_ROOT } from '../../../scripts/readme-check.mjs';
+-import { produceObjective } from '../lib/objective.ts';
+-
+-function fixture(fn) {
+- const root=tmpDir(path.join(os.tmpdir(),'records-move-'));
+- const git=(...args)=>{const r=spawnSync('git',args,{cwd:root,encoding:'utf8',timeout:20000,env:{...process.env,GIT_AUTHOR_NAME:'Example',GIT_AUTHOR_EMAIL:'example@example.invalid',GIT_COMMITTER_NAME:'Example',GIT_COMMITTER_EMAIL:'example@example.invalid',GIT_AUTHOR_DATE:'2026-10-20T12:00:00Z',GIT_COMMITTER_DATE:args.find(a=>a.startsWith('--date='))?.slice(7)??'2026-10-20T12:00:00Z'}});assert.equal(r.status,0,r.stderr);return r.stdout.trim();};
+- const put=(file,text)=>{fs.mkdirSync(path.dirname(path.join(root,file)),{recursive:true});fs.writeFileSync(path.join(root,file),text);};
+- try {git('init','--initial-branch=main');return fn({root,git,put});} finally {fs.rmSync(root,{recursive:true,force:true});}
+-}
+-// req: R-3928, R-3929
+-await check('M1: derive protections and reject missing or excess folders',()=>{
+- return fixture(({root,git,put})=>{
+- const names=['full-2026-10-01','bare-2026-10-01','tranche1-2026-09-28','tranche2-2026-09-28','unique-2026-10-01','recent-2026-10-01','discard-2026-10-01','ci-packs-2026-11-08','ambiguous-a','ambiguous-b','windows-2026-10-01'];
+- for(const name of names)put(`docs/reviews/${name}/common.md`,'record');
+- put('docs/reviews/unique-2026-10-01/only-here.txt','unique');
+- put('docs/sessions/archive.md','discard-2026-10-01');
+- put('docs/reviews/ambiguous-a/notes.md','discard-2026-10-01');
+- put('refs.md','seed');git('add','.');git('commit','-m','old');
+- put('docs/reviews/recent-2026-10-01/common.md','recent');git('add','.');git('commit','--date=2026-11-02T12:00:00Z','-m','recent');
+- git('checkout','-b','merge-only');
+- put('docs/reviews/merge-only/common.md','merge record');git('add','.');git('commit','-m','old branch change');
+- git('checkout','main');
+- put('unrelated.md','force merge');git('add','.');git('commit','-m','diverge');
+- git('merge','--no-ff','--no-commit','merge-only');git('commit','--date=2026-11-08T12:00:00Z','-m','recent merge');
+- const policy={...POLICY,baseline:git('rev-parse','HEAD')};
+- for(const [eol,final] of [['\r\n',true],['\n',false]]) {
+-  put('refs.md',['docs/reviews/full-2026-10-01/common.md','bare-2026-10-01','tranche{1,2}-2026-09-28','only-here.txt','common.md','docs\\reviews\\windows-2026-10-01\\common.md'].map(s=>s+' \t').join(eol)+(final?eol:''));
+-  const result=deriveProtected(root,policy);
+-  assert.deepEqual([...result.protected.keys()].sort(),[...names.filter(n=>!['discard-2026-10-01','ci-packs-2026-11-08','ambiguous-a','ambiguous-b'].includes(n)),'merge-only'].sort());
+- }
+- assert.ok(checkRecords(root,policy).problems.some(p=>p.includes('unprotected')&&p.includes('discard-')));
+- assert.ok(checkRecords(root,policy).problems.some(p=>p.includes('unprotected')&&p.includes('ci-packs-')));
+- git('rm','-r','-q','--','docs/reviews/discard-2026-10-01','docs/reviews/ambiguous-a','docs/reviews/ambiguous-b','docs/reviews/ci-packs-2026-11-08');
+- assert.deepEqual(checkRecords(root,policy).problems,[]);
+- git('rm','-r','-q','--','docs/reviews/bare-2026-10-01');
+- assert.ok(checkRecords(root,policy).problems.some(p=>p.includes('missing')&&p.includes('bare-')));
+- });
+-});
+-// req: R-3929
+-await check('folders created after the pre-move commit pass',()=>fixture(({root,git,put})=>{
+- put('seed.md','baseline');git('add','.');git('commit','-m','before');
+- const policy={...POLICY,baseline:git('rev-parse','HEAD')};
+- put('docs/reviews/packs-win-skip/record.md','new record');git('add','.');git('commit','-m','after');
+- assert.deepEqual(checkRecords(root,policy).problems,[]);
+-}));
+-// req: R-3930
+-await check('M2: protected folders keep all tracked paths and blobs',()=>fixture(({root,git,put})=>{
+- put('docs/reviews/kept-2026-10-01/a.md','first');put('docs/reviews/kept-2026-10-01/b.md','second');put('refs.md','kept-2026-10-01');git('add','.');git('commit','-m','before');
+- const policy={...POLICY,baseline:git('rev-parse','HEAD')};
+- assert.deepEqual(checkRecords(root,policy).problems,[]);
+- put('docs/reviews/kept-2026-10-01/a.md','changed');git('add','.');
+- assert.ok(checkRecords(root,policy).problems.some(p=>p.includes('changed')));
+- git('checkout',policy.baseline,'--','docs/reviews');git('rm','-q','--','docs/reviews/kept-2026-10-01/b.md');
+- assert.ok(checkRecords(root,policy).problems.some(p=>p.includes('changed')));
+- git('checkout',policy.baseline,'--','docs/reviews');put('docs/reviews/kept-2026-10-01/c.md','extra');git('add','.');
+- assert.ok(checkRecords(root,policy).problems.some(p=>p.includes('changed')));
+-}));
+-// req: R-3931
+-await check('M3: archive README command lists and reads removed records',()=>{
+- const text=fs.readFileSync(path.join(REPO_ROOT,'docs/reviews/README.md'),'utf8');
+- assert.match(text,/git show [a-f0-9]{40}:docs\/reviews\//u);
+- assert.deepEqual(checkReviewArchive(REPO_ROOT),[]);
+- fixture(({root,put})=>{
+-  put('docs/reviews/README.md',text.replaceAll(/\b[a-f0-9]{40}\b/gu,'0'.repeat(40)));
+-  assert.ok(checkReviewArchive(root).length>0,'an unreadable archive must fail');
+- });
+-});
+-// req: R-3933
+-await check('M5: objective prints the full code-lines priority',()=>fixture(({root,put})=>{
+- const text=fs.readFileSync(path.join(REPO_ROOT,'OBJECTIVE.md'),'utf8');
+- const priority=text.split(/\r?\n/u).find(line=>line.startsWith('**Current priority'));
+- assert.ok(priority.includes('net code lines removed from packages, apps, scripts and templates since 2026-11-07'));
+- put('OBJECTIVE.md',text);
+- const output=produceObjective(root,{path:null});
+- assert.equal(output.unavailable,false);
+- assert.ok(output.text.includes(priority),'full priority survives the output cap');
+-}));
+-// req: R-3934
+-await check('records policy seal',()=>{
+- assert.equal(POLICY.baseline,'3c3bd610853bd00bcaac5dab61528eb0eb4714f7');
+- assert.equal(POLICY.since,'2026-11-01');
+-});
+diff --git a/packages/nana-setup/README.md b/packages/nana-setup/README.md
+index b38a7528..ddcb9016 100644
+--- a/packages/nana-setup/README.md
++++ b/packages/nana-setup/README.md
+@@ -158,7 +158,7 @@ Limits recorded at landing (2026-10-04):
+ 
+ `install` sets up the MACHINE. It does not give a folder the three files the per-project
+ mechanisms read: `OBJECTIVE.md` (what session start prints, and what the close scores the
+-session against), `HANDOFF.md` (the frontier) and `docs/sessions/` (the narrative). Neither did
++session against), `HANDOFF.md` (the frontier) and `<project>/docs/sessions/` (the generated project's narrative). Neither did
+ anything else outside pi — the scaffold and adopt skills only exist inside pi, so a folder used
+ from Claude Code had no path to them at all. That gap is what `project` closes:
+ 
+diff --git a/scripts/readme-check.mjs b/scripts/readme-check.mjs
+index 02632b1a..0b93cf1d 100644
+--- a/scripts/readme-check.mjs
++++ b/scripts/readme-check.mjs
+@@ -30,17 +30,22 @@ export const REPO_ROOT = resolve(
+ 
+ export { loadConfig };
+ 
+-/** Execute only the documented read-only Git object command, never README shell text. */
++/** Execute only documented read-only Git object commands, never README shell text. */
+ export function checkReviewArchive(root=REPO_ROOT) {
+  const file=resolve(root,'docs/reviews/README.md');
+  if(!existsSync(file))return ['review archive README is missing'];
+  const text=readFileSync(file,'utf8');
+- const command=text.split(/\r?\n/u).map(line=>line.trim()).find(line=>line.startsWith('git show '));
+- const match=/^git show ([a-f0-9]{40}):(docs\/reviews\/[^\s/]+) \1:(\2\/[^\s]+)$/u.exec(command??'');
+- if(!match||!text.includes(`\`${match[1]}\``))return ['review archive command or commit is missing'];
+- const result=defaultGit(root,['show',`${match[1]}:${match[2]}`,`${match[1]}:${match[3]}`]);
+- return result.status===0&&result.stdout.includes(`tree ${match[1]}:${match[2]}`)&&result.stdout.trim().length>0
+-  ? [] : ['review archive command cannot list and read the removed folder'];
++ const commands=text.split(/\r?\n/u).map(line=>line.trim()).filter(line=>line.startsWith('git show '));
++ if(!commands.length)return ['review archive command or commit is missing'];
++ const problems=[];
++ for(const command of commands) {
++  const match=/^git show ([a-f0-9]{40}):(docs\/(?:reviews\/[^\s/]+|plan|evidence|sessions)) \1:(\2\/[^\s]+)$/u.exec(command);
++  if(!match||!text.includes(`\`${match[1]}\``)){problems.push('review archive command or commit is missing');continue;}
++  const result=defaultGit(root,['show',`${match[1]}:${match[2]}`,`${match[1]}:${match[3]}`]);
++  if(result.status!==0||!result.stdout.includes(`tree ${match[1]}:${match[2]}`)||!result.stdout.trim().length)
++   problems.push('review archive command cannot list and read the removed folder');
++ }
++ return problems;
+ }
+ 
+ /** Every configured README plus the executable historical-record pointer, checked. */
+diff --git a/scripts/records-move.config.json b/scripts/records-move.config.json
+deleted file mode 100644
+index 238d9e3d..00000000
+--- a/scripts/records-move.config.json
++++ /dev/null
+@@ -1,4 +0,0 @@
+-{
+-  "baseline": "3c3bd610853bd00bcaac5dab61528eb0eb4714f7",
+-  "since": "2026-11-01"
+-}
+diff --git a/scripts/records-move.mjs b/scripts/records-move.mjs
+deleted file mode 100644
+index a40ad60f..00000000
+--- a/scripts/records-move.mjs
++++ /dev/null
+@@ -1,74 +0,0 @@
+-/**
+- * @module scripts/records-move.mjs
+- * @purpose Derive and check the folders retained by the old review records move.
+- * @inputs Tracked repository text, review blob IDs, git history and records-move.config.json.
+- * @outputs Protection reasons and missing, changed or excess folder diagnostics.
+- * @effects disk, process
+- * @errors Git failures throw; check failures exit one.
+- */
+-import fs from 'node:fs';
+-import path from 'node:path';
+-import { fileURLToPath } from 'node:url';
+-import { defaultGit } from './git-runner.mjs';
+-
+-export const POLICY=JSON.parse(fs.readFileSync(new URL('./records-move.config.json',import.meta.url),'utf8'));
+-const prefix='docs/reviews/';
+-const folderOf=file=>file.startsWith(prefix)&&file.slice(prefix.length).includes('/')?file.slice(prefix.length).split('/')[0]:null;
+-function git(root,args) {
+- const r=defaultGit(root,args);if(r.status!==0)throw Error(`records: git ${args[0]} failed`);return r.stdout;
+-}
+-function tree(root,ref) {
+- return new Map(git(root,['ls-tree','-r','-z',ref,'--','docs/reviews/']).split('\0').filter(Boolean).map(row=>{const [meta,file]=row.split('\t');return [file,meta.split(' ')[2]];}));
+-}
+-/** Expand comma brace alternatives, including multiple braces, without shell evaluation. */
+-export function expandReferences(text) {
+- const brace=/([^\s`"'<>]*?)\{([^{}\s]+)\}([^\s`"'<>]*)/gu;
+- let expanded=text;
+- while(brace.test(expanded)) {brace.lastIndex=0;expanded=expanded.replace(brace,(_,a,b,c)=>b.split(',').map(v=>a+v+c).join(' '));brace.lastIndex=0;}
+- return expanded.replaceAll('\\','/');
+-}
+-/** Baseline candidates survive deletion, so removing a folder cannot erase its protection. */
+-export function deriveProtected(root,policy=POLICY) {
+- const original=tree(root,policy.baseline),folders=new Set([...original.keys()].map(folderOf).filter(Boolean));
+- const protectedFolders=new Map(),basenames=new Map();
+- const keep=(folder,reason)=>{if(!protectedFolders.has(folder))protectedFolders.set(folder,new Set());protectedFolders.get(folder).add(reason);};
+- for(const file of original.keys()) {const folder=folderOf(file);if(!folder)continue;const name=path.posix.basename(file);if(!basenames.has(name))basenames.set(name,new Set());basenames.get(name).add(folder);}
+- const files=git(root,['ls-files','-z']).split('\0').filter(file=>file&&!file.startsWith(prefix)&&!file.startsWith('docs/sessions/'));
+- for(const file of files) {
+-  let text;try{text=expandReferences(fs.readFileSync(path.join(root,file),'utf8'));}catch(e){if(e.code==='ENOENT')continue;throw e;}
+-  // Tokens preserve full paths and bare names while ignoring markdown punctuation.
+-  const tokens=new Set(text.split(/[^\w./-]+/u));
+-  for(const raw of tokens) {
+-   const token=raw.replace(/[./]+$/u,'');
+-   const folder=token.startsWith(prefix)?token.slice(prefix.length).split('/')[0]:token;
+-   if(folders.has(folder))keep(folder,`reference: ${file}`);
+-   const owners=basenames.get(token);if(owners?.size===1)keep([...owners][0],`basename: ${file}`);
+-  }
+- }
+- const history=git(root,['log','--format=@%cI','--name-only','--diff-merges=first-parent',policy.baseline,'--','docs/reviews/']);
+- const visited=new Set();let date='';
+- for(const line of history.split(/\r?\n/u).map(s=>s.trim())) {
+-  if(line.startsWith('@')){date=line.slice(1,11);continue;}
+-  const folder=folderOf(line);if(folder&&!visited.has(folder)){visited.add(folder);if(date>=policy.since)keep(folder,'recent');}
+- }
+- return {protected:protectedFolders,original,folders};
+-}
+-/** Compare the index's tracked blobs (including staged moves) and the checkout's bytes. */
+-export function checkRecords(root,policy=POLICY) {
+- const derived=deriveProtected(root,policy),current=new Map();
+- for(const row of git(root,['ls-files','-s','-z','--','docs/reviews/']).split('\0').filter(Boolean)) {const [meta,file]=row.split('\t');current.set(file,meta.split(' ')[1]);}
+- const present=new Set([...current.keys()].map(folderOf).filter(Boolean)),problems=[];
+- for(const [folder] of derived.protected) {
+-  if(!present.has(folder)){problems.push(`missing protected folder: ${folder}`);continue;}
+-  const entries=map=>[...map].filter(([file])=>folderOf(file)===folder).sort(([a],[b])=>a.localeCompare(b));
+-  if(JSON.stringify(entries(current))!==JSON.stringify(entries(derived.original)))problems.push(`changed protected folder: ${folder}`);
+-  else for(const [file,blob] of entries(current)) {
+-   if(!fs.existsSync(path.join(root,file))||git(root,['hash-object','--path',file,'--',file]).trim()!==blob){problems.push(`changed protected file: ${file}`);break;}
+-  }
+- }
+- for(const folder of present)if(derived.folders.has(folder)&&!derived.protected.has(folder))problems.push(`unprotected folder remains: ${folder}`);
+- return {...derived,present,problems};
+-}
+-if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)) {
+- try {const result=checkRecords(path.resolve(fileURLToPath(new URL('..',import.meta.url))));console.log(`records: ${result.protected.size} protected, ${result.problems.length} problems`);for(const problem of result.problems)console.log(problem);process.exitCode=Number(result.problems.length>0);}catch(e){console.error(e.message);process.exitCode=1;}
+-}

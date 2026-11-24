@@ -1,0 +1,24 @@
+6fac67971b14cb5a9527e52d7fb8b3141b914221
+Fri Nov 13 13:38:34 2026 -0500
+fix(ci): distinguish jobs that never acquired a runner
+
+Implement R-4410 through R-4412 with a shared exact-shape judge and
+attempt-conclusion guard. Bound main acquisition retries by GitHub's
+run_attempt without logging nonexistent executions or keeping false flakes.
+Cancelled attempts and started cancellations remain failures.
+
+Update callers in ci-wait classifyRun/waitForCi/waitForMainCi and mainCi
+for the new judges; update nana-land readRuns refusal wording only.
+Keep requiredCiJobs and mainCi's return shape unchanged. Document contracts,
+close the two named cancellation bugs and retain the four planned residuals.
+
+Replay the unchanged recorded-jobs fixture in the two new checks, including
+ordinary-land and fixes-red refusals. Existing test edits: give jobs() the
+recorded cancellation shape, make cancelled() capacity fixtures conclude
+failure, update M3's refusal wording, and exercise both never-started and
+cancelled-run supersession in M7. Extend main fixture inputs for the new check.
+
+Validation: both new checks fail on 917739c2 before the implementation;
+all 15 named seat checks pass before commit. CI covers the full suite per
+AGENTS.md; no push or live CI read.
+

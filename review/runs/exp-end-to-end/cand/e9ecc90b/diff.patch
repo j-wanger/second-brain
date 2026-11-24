@@ -1,0 +1,36 @@
+diff --git a/docs/reviews/knowledge-uplift-2026-10-09/README.md b/docs/reviews/knowledge-uplift-2026-10-09/README.md
+index f197bca3..df750531 100644
+--- a/docs/reviews/knowledge-uplift-2026-10-09/README.md
++++ b/docs/reviews/knowledge-uplift-2026-10-09/README.md
+@@ -14,4 +14,4 @@ Two independent read-only scripts compute it from this machine's `pull.log`, Cla
+ 
+ What it does NOT establish: 97% of the pointers come from builder sessions whose prompt is the same boilerplate, so the pull kept showing the same three files; prompts a person typed got 8 pointers, too few to bound. At the session level the bound is 0 of 87 (upper 4.2%). The decision on injection is Jake's (HANDOFF, Open for Jake).
+ 
+-Recompute: `node docs/reviews/knowledge-uplift-2026-10-09/uplift.mjs --since 2026-10-08T02:00:00Z --until 2026-10-09T17:00:00Z` (needs this machine's logs; read-only).
++Recompute with the skeptic's corrected script: `node docs/reviews/knowledge-uplift-2026-10-09/uplift-check.mjs` (needs this machine's logs; read-only apart from its `check-out.json`; it runs `sqlite3 -init /dev/null` so no startup file executes). `uplift.mjs` is kept as the analyst's record: its strict count matches, but its worktree-level sensitivity count still includes the one known false positive (a `git grep` exclusion pathspec), and its decoy floor excludes paths shown in the session at any time, while the skeptic's excludes only paths shown inside the window. The decoy floor is a base-rate illustration, not part of the decision rule.
+diff --git a/docs/reviews/knowledge-uplift-2026-10-09/uplift-check.mjs b/docs/reviews/knowledge-uplift-2026-10-09/uplift-check.mjs
+index 51ce6f2b..6cdbc863 100644
+--- a/docs/reviews/knowledge-uplift-2026-10-09/uplift-check.mjs
++++ b/docs/reviews/knowledge-uplift-2026-10-09/uplift-check.mjs
+@@ -434,7 +434,7 @@ result.positiveControl = {
+ // ---------- 6. decoy floors ----------
+ let indexPaths = [];
+ try {
+-	const outp = execFileSync("/usr/bin/sqlite3", [`file:${INDEX}?immutable=1`, "select distinct path from docs;"], { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
++	const outp = execFileSync("/usr/bin/sqlite3", ["-init", "/dev/null", `file:${INDEX}?immutable=1`, "select distinct path from docs;"], { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
+ 	indexPaths = outp.split("\n").filter(Boolean).filter((p) => !ARCHIVE.test(p));
+ } catch (e) { result.indexError = String(e.message).slice(0, 120); }
+ const decoy = { pool: indexPaths.length, n: 0, strict: 0, eq: 0, any: 0, strictExamples: [] };
+diff --git a/docs/sessions/2026-10.md b/docs/sessions/2026-10.md
+index 255212ae..81e9d013 100644
+--- a/docs/sessions/2026-10.md
++++ b/docs/sessions/2026-10.md
+@@ -4,7 +4,7 @@
+ 
+ ## 2026-10-09 — hardening tranche 6: instruments before more machinery (five lanes; the program ends)
+ 
+-Spend served the current priority. Same loop: `pi-worker --lane`, sol slice reviews, astra land reviews where the blast radius warranted, `nana-land`. A scoping workflow drafted all seven plan items and Fable challenged them: 6.4, 6.6 and 6.7 became seat acts, 6.2 split into two lanes, 6.3's AGENTS sentence was cut, and the 23 remaining three-digit IDs were allocated (8 used). Jake asked how many steps were left after three days of building; the seat offered to trim to the two decision-serving lanes, and Jake said "Keep going".
++Spend served the current priority. Same loop: `pi-worker --lane`, sol slice reviews, astra land reviews where the blast radius warranted, `nana-land`. A scoping workflow drafted all seven plan items and Fable challenged them: 6.4, 6.6 and 6.7 became seat acts, 6.2 split into two lanes, 6.3's AGENTS sentence was cut, and the 23 remaining three-digit IDs were allocated (7 used, R-241 reserved). Jake asked how many steps were left after three days of building; the seat offered to trim to the two decision-serving lanes, and Jake said "Keep going".
+ 
+ **Wave 0 (seat).** R-383 regained its closing pipe (the TypeScript rail had skipped the row); the 6.6 compaction-summary baseline was committed (10 compactions, nothing written or picked up since the role marker); four leaked test fixtures were killed (two alive almost eleven days). Sol's review blocked three seat overclaims in that commit — a Part G row flipped from a check that pins one claim class, "0 eligible" from a heuristic join, a writing-trial "stop" from a temporal proxy — and all three were withdrawn or relabelled before it landed. The 2026-10-18 writing-trial backstop binds.
+ 

@@ -1,0 +1,487 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index bcfb1459..ab9d55f9 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -333,8 +333,8 @@ Artifact: A-089 · context load log · user-home store: <pi agent dir>/nana-cont
+ |---|---|---|---|
+ | R-3748 | The builder preamble and seat guide shall carry the exact committed-path sentence under Before you report and the chained pre-push scan bullet once. | implemented | `packages/nana-pack/tests/leak-scan.test.mjs::M1: exact preamble sentence and chained seat bullet` |
+ | R-3749 | WHEN only r2-a.log enters a range with two stand-in identity words, the range scanner shall return exactly its indexed count without allowlist bleed from outside the range. | implemented | `packages/nana-pack/tests/leak-scan.test.mjs::M2: identity range has no outside allowlist bleed` |
+-| R-3750 | The range scanner shall read tip blobs rather than dirty files, exclude leaks before base and deleted files, and report renames at their new paths. | implemented | `packages/nana-pack/tests/leak-scan.test.mjs::M3: tip blobs range deletions and new rename paths` |
+-| R-3751 | The range scanner shall match injected native, slash, msys and Windows case variants of home and temp with suffix boundaries, including both given and real-path spellings on Windows, without matching longer home prefixes or symbolic home forms. | implemented | `packages/nana-pack/tests/leak-scan.test.mjs::M4: literal home and temp forms honor suffix boundaries`, `packages/nana-pack/tests/leak-scan.test.mjs::M4: Windows given and real spellings each count once` |
++| R-3750 | The range scanner shall read each commit's changed blobs after the base/tip merge-base rather than dirty files, retain leaks later cleaned or deleted, exclude pre-range leaks and deletion entries, and report renames at their new paths with a short commit hash. | implemented | `packages/nana-pack/tests/leak-scan.test.mjs::M3: tip blobs range deletions and new rename paths`, `packages/nana-pack/tests/leak-scan.test.mjs::M3: history retains removed leaks from the merge-base` |
++| R-3751 | The range scanner shall match injected native, slash, msys and Windows case variants of home and temp with suffix boundaries, including both given and real-path spellings on every platform, without matching longer home prefixes or symbolic home forms. | implemented | `packages/nana-pack/tests/leak-scan.test.mjs::M4: literal home and temp forms honor suffix boundaries`, `packages/nana-pack/tests/leak-scan.test.mjs::M4: Windows given and real spellings each count once`, `packages/nana-pack/tests/leak-scan.test.mjs::M4: every platform matches given and real machine roots once` |
+ | R-3752 | The CLI, worker leak diagnostics and serialized leak results shall omit matched identity words and injected machine paths. | implemented | `packages/nana-pack/tests/leak-scan.test.mjs::M5: CLI worker and record never echo matched text` |
+ | R-3753 | The leak CLI shall exit 1 on hits or unread over-cap skips, 0 on clean ranges and 2 on unknown refs. | implemented | `packages/nana-pack/tests/leak-scan.test.mjs::M6: CLI blocks hits and unread skips and rejects unknown refs` |
+ | R-3754 | WHEN a lane builder commits its home path or its scan fails, pi-worker shall keep leak hits or an unavailable reason and print diagnostics after build-end without changing outcome or exit. | implemented | `packages/nana-pack/tests/leak-scan.test.mjs::M7: lane end warns after build line without changing outcome or exit` |
+diff --git a/docs/code-map.md b/docs/code-map.md
+index 4dd66363..6c74969a 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -2549,10 +2549,10 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ 
+ ### `packages/nana-pack/lib/leak-scan.mjs`
+ 
+-- **purpose** — Scan changed tip blobs and their repository-relative names for identity words and literal machine paths.
++- **purpose** — Scan each range commit's changed blobs and repository-relative names for identity words and literal machine paths.
+ - **inputs** — Repository cwd, base/tip commit refs, optional digest config, home, temp root, platform and real-path resolver.
+ - **outputs** — Counts-only hits, visible skips, and shared diagnostic lines without matched text.
+-- **effects** — disk (checkout-relative config and machine-folder realpath), process (git diff and bounded blob reads)
++- **effects** — disk (checkout-relative config and machine-folder realpath), process (git history and bounded blob reads)
+ - **errors** — Throws fixed unavailable reasons for config, refs or git failures without echoing inputs.
+ - **callers** — `packages/nana-pack/bin/leak-scan.mjs`, `packages/nana-pack/bin/pi-worker.mjs`, `packages/nana-pack/tests/leak-scan.test.mjs`
+ - **callees** — `packages/nana-pack/lib/leak-scan-config.mjs`, `packages/nana-pack/lib/real-path.mjs`, `scripts/identity-scan.mjs`
+@@ -4046,7 +4046,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ 
+ ### `packages/nana-pack/tests/leak-scan.test.mjs`
+ 
+-- **purpose** — Pin the leak guard's eight must-meet cases and per-file byte seal.
++- **purpose** — Pin the leak guard's must-meet cases, round-one fixes and per-file byte seal.
+ - **inputs** — Injected digests and machine paths, shipped guidance, and OS-temp git ranges and fake builders.
+ - **outputs** — Awaited bounded PASS/FAIL cases with no matched text in diagnostics.
+ - **effects** — disk (OS-temp fixtures only), process (bounded git, CLI and fake worker children)
+diff --git a/docs/reviews/leak-guard-2026-11-07/r1-fixes-green.txt b/docs/reviews/leak-guard-2026-11-07/r1-fixes-green.txt
+new file mode 100644
+index 00000000..29985556
+--- /dev/null
++++ b/docs/reviews/leak-guard-2026-11-07/r1-fixes-green.txt
+@@ -0,0 +1,12 @@
++PASS M1: exact preamble sentence and chained seat bullet
++PASS M2: identity range has no outside allowlist bleed
++PASS M3: tip blobs range deletions and new rename paths
++PASS M4: literal home and temp forms honor suffix boundaries
++PASS M4: Windows given and real spellings each count once
++PASS M4: every platform matches given and real machine roots once
++PASS M3: history retains removed leaks from the merge-base
++PASS M6: CLI blocks hits and unread skips and rejects unknown refs
++PASS M7: lane end warns after build line without changing outcome or exit
++PASS M5: CLI worker and record never echo matched text
++PASS M8: build report lines ignore optional leak metadata
++PASS seal: leak file cap is 4194304 bytes
+diff --git a/docs/reviews/leak-guard-2026-11-07/r1-fixes-map-check.txt b/docs/reviews/leak-guard-2026-11-07/r1-fixes-map-check.txt
+new file mode 100644
+index 00000000..b749bb0f
+--- /dev/null
++++ b/docs/reviews/leak-guard-2026-11-07/r1-fixes-map-check.txt
+@@ -0,0 +1 @@
++code map: 622 modules over scripts, apps/desk, apps/bench, apps/hive, packages/nana-pack/lib, packages/nana-pack/bin, packages/nana-pack/extensions, packages/nana-knowledge/lib, packages/nana-knowledge/bin, packages/nana-knowledge/extensions, packages/nana-stage/lib, packages/nana-stage/extensions, packages/nana-setup/lib, packages/nana-setup/bin, packages/nana-setup/claude/hooks, packages/nana-pack/tests, packages/nana-knowledge/tests, packages/nana-stage/tests, packages/nana-setup/tests, apps/desk/test, apps/bench/test; 0 without a usable contract header; 3 exempt; 0 problem(s)
+diff --git a/docs/reviews/leak-guard-2026-11-07/r1-fixes-map-write.txt b/docs/reviews/leak-guard-2026-11-07/r1-fixes-map-write.txt
+new file mode 100644
+index 00000000..631001f5
+--- /dev/null
++++ b/docs/reviews/leak-guard-2026-11-07/r1-fixes-map-write.txt
+@@ -0,0 +1 @@
++docs/code-map.md: 622 modules
+diff --git a/docs/reviews/leak-guard-2026-11-07/r1-fixes-mutation-history.txt b/docs/reviews/leak-guard-2026-11-07/r1-fixes-mutation-history.txt
+new file mode 100644
+index 00000000..8db541a8
+--- /dev/null
++++ b/docs/reviews/leak-guard-2026-11-07/r1-fixes-mutation-history.txt
+@@ -0,0 +1,12 @@
++PASS M1: exact preamble sentence and chained seat bullet
++PASS M2: identity range has no outside allowlist bleed
++PASS M3: tip blobs range deletions and new rename paths
++PASS M4: literal home and temp forms honor suffix boundaries
++PASS M4: Windows given and real spellings each count once
++PASS M4: every platform matches given and real machine roots once
++FAIL M3: history retains removed leaks from the merge-base {"error":"ERR_ASSERTION","operator":"deepStrictEqual","actual":{"hits":[],"skipped":[]},"expected":{"hits":[{"path":"cleaned.log","commit":"dc703c8","kind":"identity","wordIndex":0,"count":1},{"path":"deleted.log","commit":"dc703c8","kind":"identity","wordIndex":0,"count":1}],"skipped":[]},"detail":{"child":{"exit":0,"signal":null}},"at":["    at fil<machine-path>","    at async check (fil<machine-path>"]}
++PASS M6: CLI blocks hits and unread skips and rejects unknown refs
++PASS M7: lane end warns after build line without changing outcome or exit
++PASS M5: CLI worker and record never echo matched text
++PASS M8: build report lines ignore optional leak metadata
++PASS seal: leak file cap is 4194304 bytes
+diff --git a/docs/reviews/leak-guard-2026-11-07/r1-fixes-mutation-roots.txt b/docs/reviews/leak-guard-2026-11-07/r1-fixes-mutation-roots.txt
+new file mode 100644
+index 00000000..e2f0eba0
+--- /dev/null
++++ b/docs/reviews/leak-guard-2026-11-07/r1-fixes-mutation-roots.txt
+@@ -0,0 +1,12 @@
++PASS M1: exact preamble sentence and chained seat bullet
++PASS M2: identity range has no outside allowlist bleed
++PASS M3: tip blobs range deletions and new rename paths
++PASS M4: literal home and temp forms honor suffix boundaries
++PASS M4: Windows given and real spellings each count once
++FAIL M4: every platform matches given and real machine roots once {"error":"ERR_ASSERTION","operator":"strictEqual","actual":0,"expected":1,"detail":{"child":{"exit":0,"signal":null}},"at":["    at fil<machine-path>","    at async check (fil<machine-path>"]}
++PASS M3: history retains removed leaks from the merge-base
++PASS M6: CLI blocks hits and unread skips and rejects unknown refs
++PASS M7: lane end warns after build line without changing outcome or exit
++PASS M5: CLI worker and record never echo matched text
++PASS M8: build report lines ignore optional leak metadata
++PASS seal: leak file cap is 4194304 bytes
+diff --git a/docs/reviews/leak-guard-2026-11-07/r1-fixes-readme.txt b/docs/reviews/leak-guard-2026-11-07/r1-fixes-readme.txt
+new file mode 100644
+index 00000000..f7390bea
+--- /dev/null
++++ b/docs/reviews/leak-guard-2026-11-07/r1-fixes-readme.txt
+@@ -0,0 +1 @@
++readme: 1095 claims checked; 0 problem(s)
+diff --git a/docs/reviews/leak-guard-2026-11-07/r1-fixes-report.md b/docs/reviews/leak-guard-2026-11-07/r1-fixes-report.md
+new file mode 100644
+index 00000000..6d77a3dc
+--- /dev/null
++++ b/docs/reviews/leak-guard-2026-11-07/r1-fixes-report.md
+@@ -0,0 +1,62 @@
++VERDICT: DONE
++
++# Round-one fixes — leak-guard
++
++Branch: `feat/leak-guard`. The final response gives the full committed tip and checks run on it.
++
++## Closures
++
++1. **Given and real machine roots on every platform.**
++   - Files: `packages/nana-pack/lib/leak-scan.mjs`, `packages/nana-pack/tests/leak-scan.test.mjs`, `REQUIREMENTS.md`, `packages/nana-pack/README.md`.
++   - Row: R-3751; no new IDs or sealed tunables.
++   - The matcher retains the supplied spelling and resolves its real spelling on every platform. Default temp input remains `tmpdir()`.
++   - New test: `M4: every platform matches given and real machine roots once`. It checks home and temp, both alias directions, all three platform modes, CRLF with trailing space/tab, no final newline, and the default temp input.
++   - Mutation pair: restrict alias expansion to win32 → exit 1, new M4 fails with 0 rather than 1 hit (`r1-fixes-mutation-roots.txt`); restore expansion → exit 0, new M4 passes (`r1-fixes-green.txt`, `r1-fixes-touched.txt`).
++2. **Leaks removed by later commits remain blocked.**
++   - Files: `packages/nana-pack/lib/leak-scan.mjs`, `packages/nana-pack/tests/leak-scan.test.mjs`, `REQUIREMENTS.md`, `packages/nana-pack/README.md`.
++   - Row: R-3750. The scanner visits every range commit, reads its changed blobs, and includes the short commit hash in each hit/skip and diagnostic path label.
++   - New test: `M3: history retains removed leaks from the merge-base`. Commit one leaks; commit two cleans one file and deletes another. Both earlier blobs remain flagged with commit one's short hash.
++   - Mutation pair: replace the commit walk with `[to]` → exit 1, new M3 fails with no hits (`r1-fixes-mutation-history.txt`); restore the walk → exit 0, new M3 passes (`r1-fixes-green.txt`, `r1-fixes-touched.txt`).
++3. **Divergent base refs use the merge-base.**
++   - Files: `packages/nana-pack/lib/leak-scan.mjs`, `packages/nana-pack/bin/leak-scan.mjs`, `packages/nana-pack/tests/leak-scan.test.mjs`, `packages/nana-pack/README.md`.
++   - Row: R-3750. Usage now says the scan starts at the base/tip merge-base.
++   - The same new M3 test advances main independently and leaves an older public leak untouched on the lane. The scan excludes that file and checks the usage explanation.
++
++The two new tests first ran against the original implementation: exit 1, both failed (`r1-fixes-wrong.txt`).
++
++## Existing tests changed
++
++Only `packages/nana-pack/tests/leak-scan.test.mjs` changed.
++
++- M2, original M3, and both original M4 cases: expected hit objects now include the short commit hash.
++- M6: expected CLI hit and skip lines include the short commit hash.
++- M7: expected worker diagnostic includes the short commit hash; the injected git failure targets `diff-tree` instead of the replaced `diff` call.
++- No assertions were inverted, tests deleted, or other existing test cases edited.
++- New tests retain the precedent's awaited, per-case-limited harness and OS-temp fixtures. Worker tests launch only fake builders.
++
++## Verification commands and exits
++
++- `node scripts/code-map.mjs --impact packages/nana-pack/lib/leak-scan.mjs packages/nana-pack/bin/leak-scan.mjs` — 0; inspected callers before edits.
++- `node packages/nana-pack/tests/leak-scan.test.mjs` — original wrong code 1; alias mutation 1; history mutation 1; restored code 0, 12 PASS.
++- `node scripts/test.mjs leak-scan.test.mjs build-records.test.mjs build-report.test.mjs worker-lane.test.mjs requirements-trace.test.mjs` — 0; 5 files PASS; 153 checks pass, 0 fail, 0 skip.
++- `node scripts/code-map.mjs --write` — 0; refreshed `docs/code-map.md`.
++- `node scripts/code-map.mjs --check` — 0; 622 modules, 0 problems.
++- `node scripts/readme-check.mjs` — 0; 1095 claims checked, 0 problems.
++- `node scripts/requirements-tree.mjs --root .` — 0; 2565 rows, 43 features, 0 problems.
++- `node scripts/lane-class.mjs --root . --files REQUIREMENTS.md,packages/nana-pack/lib/leak-scan.mjs,packages/nana-pack/bin/leak-scan.mjs,packages/nana-pack/tests/leak-scan.test.mjs,packages/nana-pack/README.md` — 0; ordinary.
++- `node --check packages/nana-pack/lib/leak-scan.mjs`, `node --check packages/nana-pack/bin/leak-scan.mjs`, `node --check packages/nana-pack/tests/leak-scan.test.mjs` — each 0.
++- `git diff --check` — 0.
++
++Long outputs are the sibling `r1-fixes-*.txt` evidence files. Committed evidence contains only repository-relative paths or redacted machine paths.
++
++## Precedent, callers, and remaining work
++
++Both named Precedent files were read before design. No departures: reuse the existing matcher, identity counter, real-path resolver, diagnostics, fixture helpers and bounded harness.
++
++Caller audit: the CLI and pi-worker forward scanner results through the shared diagnostic renderer. Neither requires a separate result adapter. The CLI usage and test callers were updated; pi-worker needs no code change. Build-report ignores leak metadata, as before.
++
++No listed FEAT-041 known bug was changed. Only the brief's three review findings were fixed. No open questions.
++
++The final response retains technical identifiers required by the builder-report contract; those are outside the owner-prose writing rule.
++
++The repository delegates its full suite to CI in `AGENTS.md`. No local full suite, native Windows run, push, CI read, GitHub action, model session, or subagent launch occurred. The seat still needs native Windows CI and independent review before landing.
+diff --git a/docs/reviews/leak-guard-2026-11-07/r1-fixes-touched.txt b/docs/reviews/leak-guard-2026-11-07/r1-fixes-touched.txt
+new file mode 100644
+index 00000000..7b625572
+--- /dev/null
++++ b/docs/reviews/leak-guard-2026-11-07/r1-fixes-touched.txt
+@@ -0,0 +1,7 @@
++PASS  packages/nana-pack/tests/build-records.test.mjs       7 pass  12.5s
++PASS  packages/nana-pack/tests/build-report.test.mjs        5 pass  2.2s
++PASS  packages/nana-pack/tests/leak-scan.test.mjs           12 pass  25.9s
++PASS  packages/nana-pack/tests/requirements-trace.test.mjs  61 pass  4.5s
++PASS  packages/nana-pack/tests/worker-lane.test.mjs         68 pass  31.0s
++
++5 files: 5 PASS, 0 FAIL, 0 SKIP, 0 WARN · checks: 153 pass, 0 fail, 0 skip · 76.5s
+diff --git a/docs/reviews/leak-guard-2026-11-07/r1-fixes-tree.txt b/docs/reviews/leak-guard-2026-11-07/r1-fixes-tree.txt
+new file mode 100644
+index 00000000..38b251f3
+--- /dev/null
++++ b/docs/reviews/leak-guard-2026-11-07/r1-fixes-tree.txt
+@@ -0,0 +1,2 @@
++requirements tree: 0 problems; rows 2565; features 43
++deliverables: 21 of 23 made and read by code, 21 more parked
+diff --git a/docs/reviews/leak-guard-2026-11-07/r1-fixes-wrong.txt b/docs/reviews/leak-guard-2026-11-07/r1-fixes-wrong.txt
+new file mode 100644
+index 00000000..06a0afc1
+--- /dev/null
++++ b/docs/reviews/leak-guard-2026-11-07/r1-fixes-wrong.txt
+@@ -0,0 +1,12 @@
++PASS M1: exact preamble sentence and chained seat bullet
++PASS M2: identity range has no outside allowlist bleed
++PASS M3: tip blobs range deletions and new rename paths
++PASS M4: literal home and temp forms honor suffix boundaries
++PASS M4: Windows given and real spellings each count once
++FAIL M4: every platform matches given and real machine roots once {"error":"ERR_ASSERTION","operator":"strictEqual","actual":0,"expected":1,"detail":{"child":{"exit":0,"signal":null}},"at":["    at fil<machine-path>","    at async check (fil<machine-path>"]}
++FAIL M3: history retains removed leaks from the merge-base {"error":"ERR_ASSERTION","operator":"deepStrictEqual","actual":{"hits":[{"path":"old-public.log","kind":"identity","wordIndex":0,"count":1}],"skipped":[]},"expected":{"hits":[{"path":"cleaned.log","commit":"1d04593","kind":"identity","wordIndex":0,"count":1},{"path":"deleted.log","commit":"1d04593","kind":"identity","wordIndex":0,"count":1}],"skipped":[]},"detail":{"child":{"exit":0,"signal":null}},"at":["    at fil<machine-path>","    at async check (fil<machine-path>"]}
++PASS M6: CLI blocks hits and unread skips and rejects unknown refs
++PASS M7: lane end warns after build line without changing outcome or exit
++PASS M5: CLI worker and record never echo matched text
++PASS M8: build report lines ignore optional leak metadata
++PASS seal: leak file cap is 4194304 bytes
+diff --git a/packages/nana-pack/README.md b/packages/nana-pack/README.md
+index 68abada7..acd5e3c9 100644
+--- a/packages/nana-pack/README.md
++++ b/packages/nana-pack/README.md
+@@ -803,7 +803,7 @@ Read the clone's builds from any checkout with `node "$HOME/nana-pi/packages/nan
+ 
+ Before a lane push, chain `node "$HOME/nana-pi/packages/nana-pack/bin/leak-scan.mjs" --base main --tip HEAD` with `&&` to the push, from the lane checkout. Fix a flagged commit before pushing. The CLI needs Node and git, not pi. It uses nana-pi's checkout-relative `identity-scan.config.json`, even for lanes in other projects. The library in `lib/leak-scan.mjs` counts words through the identity scanner's public counting API, never its tree/allowlist scan.
+ 
+-The scan reads changed tip blobs and repository-relative names, not dirty worktree files. Deleted files are excluded and renames use the new path. Identity hits carry only the word index and count; literal home and real temp-root hits carry only a kind and count. Windows recognizes native, slash and msys forms case-insensitively; a machine-path match needs a separator, quote, whitespace or end boundary. The sealed cap in `lib/leak-scan-config.mjs` is 4194304 bytes per file, checked before requesting blob content. Each hit and skip prints a line, followed by a summary. Exit 0 means clean, 1 means hits or unread skips, and 2 means usage or scan unavailable. A skip blocks: the seat can inspect that file and push by hand.
++The scan reads each commit's changed blobs and repository-relative names after the base/tip merge-base, not dirty worktree files. Leaks remain flagged when later commits clean or delete them. Deletion entries are excluded and renames use the new path. Hits and skips include the commit's short hash beside the path. Identity hits carry only the word index and count; literal home and temp-root hits carry only a kind and count. Every platform matches both given and real-path spellings of home and temp. Windows recognizes native, slash and msys forms case-insensitively; a machine-path match needs a separator, quote, whitespace or end boundary. The sealed cap in `lib/leak-scan-config.mjs` is 4194304 bytes per file, checked before requesting blob content. Each hit and skip prints a line, followed by a summary. Exit 0 means clean, 1 means hits or unread skips, and 2 means usage or scan unavailable. A skip blocks: the seat can inspect that file and push by hand.
+ 
+ At normal lane build end, pi-worker scans `buildStart.tip..HEAD` before appending the record. Its optional `leaks` field holds `{hits, skipped}` or `{unavailable}`. The same diagnostic lines follow the build-end line on stderr with `pi-worker: ` prefixes, without changing outcome or exit. Plain and role workers do not scan; hard-stop watcher records have no scan. Build-report and product-report keep their existing output when reading records with or without this field.
+ 
+diff --git a/packages/nana-pack/bin/leak-scan.mjs b/packages/nana-pack/bin/leak-scan.mjs
+index 09ff616f..6349c858 100755
+--- a/packages/nana-pack/bin/leak-scan.mjs
++++ b/packages/nana-pack/bin/leak-scan.mjs
+@@ -12,15 +12,16 @@ import { fileURLToPath } from 'node:url';
+ import { scanCommitRange, leakScanLines } from '../lib/leak-scan.mjs';
+ 
+ export function runLeakScan(argv, {stdout = process.stdout, stderr = process.stderr, ...options} = {}) {
++  const usage = 'usage: leak-scan.mjs --base <ref> --tip <ref> (scans from merge-base of base and tip)\n';
+   const refs = {};
+   for (let i=0; i<argv.length; i+=2) {
+     const flag=argv[i], value=argv[i+1];
+     if (!['--base','--tip'].includes(flag) || !value || value.startsWith('-') || refs[flag.slice(2)]) {
+-      stderr.write('usage: leak-scan.mjs --base <ref> --tip <ref>\n'); return 2;
++      stderr.write(usage); return 2;
+     }
+     refs[flag.slice(2)] = value;
+   }
+-  if (!refs.base || !refs.tip) {stderr.write('usage: leak-scan.mjs --base <ref> --tip <ref>\n');return 2;}
++  if (!refs.base || !refs.tip) {stderr.write(usage);return 2;}
+   try {
+     const result = scanCommitRange({...options,...refs});
+     for (const line of leakScanLines(result)) stdout.write(`${line}\n`);
+diff --git a/packages/nana-pack/lib/leak-scan.mjs b/packages/nana-pack/lib/leak-scan.mjs
+index 1c436c9d..5b5f4395 100644
+--- a/packages/nana-pack/lib/leak-scan.mjs
++++ b/packages/nana-pack/lib/leak-scan.mjs
+@@ -1,13 +1,13 @@
+ /**
+  * @module packages/nana-pack/lib/leak-scan.mjs
+- * @purpose Scan changed tip blobs and their repository-relative names for identity words and literal machine paths.
++ * @purpose Scan each range commit's changed blobs and repository-relative names for identity words and literal machine paths.
+  * @inputs Repository cwd, base/tip commit refs, optional digest config, home, temp root, platform and real-path resolver.
+  * @outputs Counts-only hits, visible skips, and shared diagnostic lines without matched text.
+- * @effects disk (checkout-relative config and machine-folder realpath), process (git diff and bounded blob reads)
++ * @effects disk (checkout-relative config and machine-folder realpath), process (git history and bounded blob reads)
+  * @errors Throws fixed unavailable reasons for config, refs or git failures without echoing inputs.
+  */
+ import { execFileSync } from 'node:child_process';
+-import { readFileSync, realpathSync } from 'node:fs';
++import { readFileSync } from 'node:fs';
+ import { homedir, tmpdir } from 'node:os';
+ import { countIdentityWords, validateConfig } from '../../../scripts/identity-scan.mjs';
+ import { LEAK_FILE_MAX_BYTES } from './leak-scan-config.mjs';
+@@ -21,7 +21,7 @@ function machineForms(value, platform) {
+   return [...new Set(forms)].filter(Boolean);
+ }
+ function machineCount(text, value, platform, resolveRealPath) {
+-  const spellings = platform === 'win32' && value ? [value, resolveRealPath(value)] : [value];
++  const spellings = value ? [value, resolveRealPath(value)] : [value];
+   const forms = [...new Set(spellings.flatMap(spelling=>machineForms(spelling, platform)))];
+   if (!forms.length) return 0;
+   const escaped = forms.sort((a,b)=>b.length-a.length).map(form=>form.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));
+@@ -29,15 +29,11 @@ function machineCount(text, value, platform, resolveRealPath) {
+   return [...text.matchAll(pattern)].length;
+ }
+ 
+-export function scanCommitRange({ cwd = process.cwd(), base, tip, config, home = homedir(), tmp, platform = process.platform, realPath: resolveRealPath = realPath } = {}) {
++export function scanCommitRange({ cwd = process.cwd(), base, tip, config, home = homedir(), tmp = tmpdir(), platform = process.platform, realPath: resolveRealPath = realPath } = {}) {
+   try {
+     config ??= JSON.parse(readFileSync(new URL('../../../identity-scan.config.json', import.meta.url), 'utf8'));
+     validateConfig(config);
+   } catch { throw new Error('identity config unavailable'); }
+-  if (tmp === undefined) {
+-    try { tmp = platform === 'win32' ? tmpdir() : realpathSync.native(tmpdir()); }
+-    catch { throw new Error('temp root unavailable'); }
+-  }
+   const git = (args, maxBuffer = Infinity) => {
+     try { return execFileSync('git', args, { cwd, maxBuffer, stdio: ['ignore','pipe','pipe'] }); }
+     catch { throw new Error('git range or blob unavailable'); }
+@@ -47,21 +43,26 @@ export function scanCommitRange({ cwd = process.cwd(), base, tip, config, home =
+     return git(['rev-parse','--verify','--end-of-options',`${ref}^{commit}`]).toString('utf8').trim();
+   };
+   const from = resolve(base), to = resolve(tip);
+-  const files = git(['diff','--name-only','-z','--diff-filter=d',from,to,'--']).toString('utf8').split('\0').filter(Boolean);
++  const start = git(['merge-base',from,to]).toString('utf8').trim();
++  const commits = git(['rev-list','--reverse',`${start}..${to}`]).toString('utf8').trim().split('\n').filter(Boolean);
+   const hits = [], skipped = [];
+-  for (const file of files) {
+-    // Inspect size before requesting bytes: an over-cap blob is never read, even partially.
+-    const object = `${to}:${file}`;
+-    const size = Number(git(['cat-file','-s',object]).toString('utf8').trim());
+-    if (!Number.isSafeInteger(size) || size < 0) throw new Error('blob size unavailable');
+-    if (size > LEAK_FILE_MAX_BYTES) { skipped.push({path:file,reason:`over ${LEAK_FILE_MAX_BYTES} byte cap`}); continue; }
+-    const content = git(['cat-file','blob',object], LEAK_FILE_MAX_BYTES).toString('utf8');
+-    const counts = countIdentityWords({path:file,content,config});
+-    counts.forEach((count,wordIndex)=> {if(count) hits.push({path:file,kind:'identity',wordIndex,count});});
+-    const text = `${file}\n${content}`;
+-    for (const [kind,value] of [['home',home],['temp',tmp]]) {
+-      const count = machineCount(text,value,platform,resolveRealPath);
+-      if (count) hits.push({path:file,kind,count});
++  for (const revision of commits) {
++    const commit = git(['rev-parse','--short',revision]).toString('utf8').trim();
++    const files = git(['diff-tree','--root','--no-commit-id','-r','-m','--first-parent','--find-renames','--name-only','-z','--diff-filter=d',revision,'--']).toString('utf8').split('\0').filter(Boolean);
++    for (const file of files) {
++      // Inspect size before requesting bytes: an over-cap blob is never read, even partially.
++      const object = `${revision}:${file}`;
++      const size = Number(git(['cat-file','-s',object]).toString('utf8').trim());
++      if (!Number.isSafeInteger(size) || size < 0) throw new Error('blob size unavailable');
++      if (size > LEAK_FILE_MAX_BYTES) { skipped.push({path:file,commit,reason:`over ${LEAK_FILE_MAX_BYTES} byte cap`}); continue; }
++      const content = git(['cat-file','blob',object], LEAK_FILE_MAX_BYTES).toString('utf8');
++      const counts = countIdentityWords({path:file,content,config});
++      counts.forEach((count,wordIndex)=> {if(count) hits.push({path:file,commit,kind:'identity',wordIndex,count});});
++      const text = `${file}\n${content}`;
++      for (const [kind,value] of [['home',home],['temp',tmp]]) {
++        const count = machineCount(text,value,platform,resolveRealPath);
++        if (count) hits.push({path:file,commit,kind,count});
++      }
+     }
+   }
+   return {hits,skipped};
+@@ -71,8 +72,8 @@ export function scanCommitRange({ cwd = process.cwd(), base, tip, config, home =
+ export function leakScanLines(result) {
+   if (result.unavailable) return [`leak scan unavailable: ${result.unavailable}`];
+   return [
+-    ...result.hits.map(hit=>`leak: ${hit.path}: ${hit.kind === 'identity' ? `identity word ${hit.wordIndex}` : `${hit.kind} path`} ×${hit.count}`),
+-    ...result.skipped.map(skip=>`leak scan skipped: ${skip.path}: ${skip.reason}`),
++    ...result.hits.map(hit=>`leak: ${hit.path} (${hit.commit}): ${hit.kind === 'identity' ? `identity word ${hit.wordIndex}` : `${hit.kind} path`} ×${hit.count}`),
++    ...result.skipped.map(skip=>`leak scan skipped: ${skip.path} (${skip.commit}): ${skip.reason}`),
+     `leak scan summary: ${result.hits.length} hits, ${result.skipped.length} skipped`,
+   ];
+ }
+diff --git a/packages/nana-pack/tests/leak-scan.test.mjs b/packages/nana-pack/tests/leak-scan.test.mjs
+index 683a9831..9886b1c4 100644
+--- a/packages/nana-pack/tests/leak-scan.test.mjs
++++ b/packages/nana-pack/tests/leak-scan.test.mjs
+@@ -1,6 +1,6 @@
+ /**
+  * @module packages/nana-pack/tests/leak-scan.test.mjs
+- * @purpose Pin the leak guard's eight must-meet cases and per-file byte seal.
++ * @purpose Pin the leak guard's must-meet cases, round-one fixes and per-file byte seal.
+  * @inputs Injected digests and machine paths, shipped guidance, and OS-temp git ranges and fake builders.
+  * @outputs Awaited bounded PASS/FAIL cases with no matched text in diagnostics.
+  * @effects disk (OS-temp fixtures only), process (bounded git, CLI and fake worker children)
+@@ -74,7 +74,7 @@ await check('M1: exact preamble sentence and chained seat bullet',()=>{
+ await check('M2: identity range has no outside allowlist bleed',async()=>{
+   const f=fixture();put(f.cwd,'r2-a.log',`${word} \t\r\n${word} \t`);const tip=commit(f.cwd);
+   identity={...options(f),tip};
+-  assert.deepEqual((await api()).scanCommitRange(identity),{hits:[{path:'r2-a.log',kind:'identity',wordIndex:0,count:2}],skipped:[]});
++  assert.deepEqual((await api()).scanCommitRange(identity),{hits:[{path:'r2-a.log',commit:git(f.cwd,'rev-parse','--short',tip),kind:'identity',wordIndex:0,count:2}],skipped:[]});
+ });
+ // req: R-3750
+ await check('M3: tip blobs range deletions and new rename paths',async()=>{
+@@ -82,7 +82,7 @@ await check('M3: tip blobs range deletions and new rename paths',async()=>{
+   put(f.cwd,'deleted.log',word);put(f.cwd,'old.log',word);const base=commit(f.cwd);
+   put(f.cwd,'committed.log',word);put(f.cwd,'clean.log','clean');fs.unlinkSync(path.join(f.cwd,'deleted.log'));git(f.cwd,'mv','old.log','new.log');
+   const tip=commit(f.cwd);put(f.cwd,'committed.log','fixed');put(f.cwd,'clean.log',word);
+-  assert.deepEqual(scanCommitRange({...options(f),base,tip}).hits,[{path:'committed.log',kind:'identity',wordIndex:0,count:1},{path:'new.log',kind:'identity',wordIndex:0,count:1}]);
++  assert.deepEqual(scanCommitRange({...options(f),base,tip}).hits,[{path:'committed.log',commit:git(f.cwd,'rev-parse','--short',tip),kind:'identity',wordIndex:0,count:1},{path:'new.log',commit:git(f.cwd,'rev-parse','--short',tip),kind:'identity',wordIndex:0,count:1}]);
+ });
+ // req: R-3751
+ await check('M4: literal home and temp forms honor suffix boundaries',async()=>{
+@@ -94,10 +94,10 @@ await check('M4: literal home and temp forms honor suffix boundaries',async()=>{
+     ['win32','C:\\Users\\ab','/c/Users/ab/x'],['win32','C:\\Users\\ab','c:\\uSERS\\AB\\x'],
+   ]) {
+     const f=fixture();put(f.cwd,'forms.log',text);const tip=commit(f.cwd);const opts={...options(f),tip,platform,home};forms.push(opts);
+-    assert.deepEqual(scanCommitRange(opts),{hits:[{path:'forms.log',kind:'home',count:1}],skipped:[]});
++    assert.deepEqual(scanCommitRange(opts),{hits:[{path:'forms.log',commit:git(f.cwd,'rev-parse','--short',tip),kind:'home',count:1}],skipped:[]});
+   }
+   const f=fixture();put(f.cwd,'negative.log','/home/abc/x ~/x $HOME/x');put(f.cwd,'temp.log','/scratch/fixture/x');commit(f.cwd);
+-  assert.deepEqual(scanCommitRange(options(f)).hits,[{path:'temp.log',kind:'temp',count:1}]);
++  assert.deepEqual(scanCommitRange(options(f)).hits,[{path:'temp.log',commit:git(f.cwd,'rev-parse','--short','HEAD'),kind:'temp',count:1}]);
+ });
+ // req: R-3751
+ await check('M4: Windows given and real spellings each count once',async()=>{
+@@ -110,12 +110,51 @@ await check('M4: Windows given and real spellings each count once',async()=>{
+           const f=fixture();put(f.cwd,'alias.log',text);commit(f.cwd);
+           detail={kind,given:given===short?'short':'long',real:real===short?'short':'long',normalized:text.replaceAll('\\','/').replaceAll(short.replaceAll('\\','/'),'<short>').replaceAll(long.replaceAll('\\','/'),'<long>').replaceAll('/c/Users/','<msys>/')};
+           const opts={...options(f),platform:'win32',[kind==='home'?'home':'tmp']:given,realPath:value=>value===given?real:value};
+-          assert.deepEqual(scanCommitRange(opts),{hits:[{path:'alias.log',kind,count:1}],skipped:[]});
++          assert.deepEqual(scanCommitRange(opts),{hits:[{path:'alias.log',commit:git(f.cwd,'rev-parse','--short','HEAD'),kind,count:1}],skipped:[]});
+         }
+       }
+     }
+   }
+ });
++// req: R-3751
++await check('M4: every platform matches given and real machine roots once',async()=>{
++  const {scanCommitRange}=await api();
++  for (const platform of ['darwin','linux','win32']) {
++    for (const kind of ['home','temp']) {
++      for (const [given,real] of [['/var/folders/fixture/T','/private/var/folders/fixture/T'],['/private/var/folders/fixture/T','/var/folders/fixture/T']]) {
++        for (const spelling of [given,real]) {
++          for (const ending of ['',' \t\r\n']) {
++            const f=fixture();put(f.cwd,'alias.log',spelling+'/log'+ending);commit(f.cwd);
++            const opts={...options(f),platform,[kind==='home'?'home':'tmp']:given,realPath:value=>value===given?real:value};
++            const result=scanCommitRange(opts);
++            assert.equal(result.hits.length,1);assert.equal(result.hits[0].kind,kind);assert.equal(result.hits[0].count,1);
++          }
++        }
++      }
++    }
++    // Keep the default's given spelling too, rather than canonicalizing it before matching.
++    for (const spelling of [os.tmpdir(),'/resolved/temp-fixture']) {
++      const f=fixture();put(f.cwd,'default.log',spelling+'/log');commit(f.cwd);
++      const result=scanCommitRange({...options(f),platform,home:'',tmp:undefined,realPath:value=>value===os.tmpdir()?'/resolved/temp-fixture':value});
++      assert.equal(result.hits.length,1);assert.equal(result.hits[0].kind,'temp');assert.equal(result.hits[0].count,1);
++    }
++  }
++});
++// req: R-3750
++await check('M3: history retains removed leaks from the merge-base',async()=>{
++  const {scanCommitRange,leakScanLines}=await api();const f=fixture();
++  put(f.cwd,'old-public.log',word);commit(f.cwd);
++  git(f.cwd,'checkout','-qb','lane');
++  put(f.cwd,'cleaned.log',word+' \t\r\n');put(f.cwd,'deleted.log',word);const leaking=commit(f.cwd);
++  put(f.cwd,'cleaned.log','clean');fs.unlinkSync(path.join(f.cwd,'deleted.log'));const tip=commit(f.cwd);
++  git(f.cwd,'checkout','main');put(f.cwd,'old-public.log','clean');commit(f.cwd);
++  const result=scanCommitRange({...options(f),base:'main',tip});
++  const short=git(f.cwd,'rev-parse','--short',leaking);
++  assert.deepEqual(result,{hits:[{path:'cleaned.log',commit:short,kind:'identity',wordIndex:0,count:1},{path:'deleted.log',commit:short,kind:'identity',wordIndex:0,count:1}],skipped:[]});
++  assert.ok(leakScanLines(result).includes(`leak: cleaned.log (${short}): identity word 0 ×1`));
++  let usage='';assert.equal((await cli()).runLeakScan([],{stderr:{write:s=>usage+=s}}),2);
++  assert.ok(usage.includes('merge-base'));
++});
+ // req: R-3753
+ await check('M6: CLI blocks hits and unread skips and rejects unknown refs',async()=>{
+   const {LEAK_FILE_MAX_BYTES}=await import('../lib/leak-scan-config.mjs');
+@@ -123,12 +162,12 @@ await check('M6: CLI blocks hits and unread skips and rejects unknown refs',asyn
+   const command=path.join(root,'packages/nana-pack/bin/leak-scan.mjs');
+   const invoke=(base,extra={})=>run(process.execPath,[command,'--base',base,'--tip','HEAD'],f.cwd,{env,...extra});
+   let r=invoke(f.base);detail={subcase:'clean range',expectedExit:0,actualExit:r.status};assert.equal(r.status,0);
+-  put(f.cwd,'home.log',env.HOME+'/log');commit(f.cwd);r=invoke(f.base);detail={subcase:'home hit',expectedExit:1,actualExit:r.status};assert.equal(r.status,1);assert.ok(r.stdout.includes('leak: home.log: home path ×1'));
++  put(f.cwd,'home.log',env.HOME+'/log');commit(f.cwd);r=invoke(f.base);detail={subcase:'home hit',expectedExit:1,actualExit:r.status};assert.equal(r.status,1);assert.ok(r.stdout.includes(`leak: home.log (${git(f.cwd,'rev-parse','--short','HEAD')}): home path ×1`));
+   const base=git(f.cwd,'rev-parse','HEAD');put(f.cwd,'large.log',Buffer.alloc(LEAK_FILE_MAX_BYTES+1,120));commit(f.cwd);
+   const marker=path.join(temp,'blob-reads');const preload=path.join(temp,'read-probe.mjs');
+   fs.writeFileSync(preload,`import cp from 'node:child_process';import fs from 'node:fs';import {syncBuiltinESMExports} from 'node:module';const original=cp.execFileSync;cp.execFileSync=(cmd,args,opts)=>{if(args.includes('cat-file')&&(args.includes('blob')||args.includes('-p')))fs.appendFileSync(${JSON.stringify(marker)},JSON.stringify(args)+'\\n');return original(cmd,args,opts)};syncBuiltinESMExports();`);
+   r=run(process.execPath,['--import',pathToFileURL(preload).href,command,'--base',base,'--tip','HEAD'],f.cwd,{env});
+-  detail={subcase:'unread over-cap skip',expectedExit:1,actualExit:r.status};assert.equal(r.status,1);assert.ok(r.stdout.includes('leak scan skipped: large.log:'));assert.equal(fs.existsSync(marker),false);
++  detail={subcase:'unread over-cap skip',expectedExit:1,actualExit:r.status};assert.equal(r.status,1);assert.ok(r.stdout.includes(`leak scan skipped: large.log (${git(f.cwd,'rev-parse','--short','HEAD')}):`));assert.equal(fs.existsSync(marker),false);
+   r=invoke('unknown-fixture-ref');detail={subcase:'unknown ref',expectedExit:2,actualExit:r.status};assert.equal(r.status,2);assert.ok(r.stderr.includes('unavailable'));
+ });
+ // req: R-3754
+@@ -141,7 +180,7 @@ await check('M7: lane end warns after build line without changing outcome or exi
+   const body=`const fs=require('node:fs'),cp=require('node:child_process');fs.writeFileSync('build.log',process.env.FIXTURE_LEAK==='yes'?(process.platform==='win32'?process.env.USERPROFILE:process.env.HOME)+'/log ${word}':'clean');for(const args of [['add','build.log'],['-c','user.name=Fixture','-c','user.email=fixture@example.invalid','-c','commit.gpgsign=false','commit','--allow-empty','-qm','build']]){if(cp.spawnSync('git',args).status!==0)process.exit(2)}console.log('built');`;
+   if(process.platform==='win32')writeFakePi(bin,body);else fs.writeFileSync(path.join(bin,'pi'),`#!${process.execPath}\n${body}`,{mode:0o755});
+   const preload=path.join(temp,'scan-failure.mjs');
+-  fs.writeFileSync(preload,`import cp from 'node:child_process';import {syncBuiltinESMExports} from 'node:module';const original=cp.execFileSync;cp.execFileSync=(cmd,args,opts)=>{if(args[0]==='diff')throw Error('fixture failure');return original(cmd,args,opts)};syncBuiltinESMExports();`);
++  fs.writeFileSync(preload,`import cp from 'node:child_process';import {syncBuiltinESMExports} from 'node:module';const original=cp.execFileSync;cp.execFileSync=(cmd,args,opts)=>{if(args[0]==='diff-tree')throw Error('fixture failure');return original(cmd,args,opts)};syncBuiltinESMExports();`);
+   workerRuns=[];
+   const ledger=buildRecordsPath(path.resolve(lane,git(lane,'rev-parse','--git-common-dir')));
+   for(const mode of ['clean','leak','failure']) {
+@@ -154,7 +193,7 @@ await check('M7: lane end warns after build line without changing outcome or exi
+   const [clean,leak,failure]=workerRuns;
+   detail={runs:workerRuns.map(({r,end})=>({exit:r.status,outcome:end.outcome,leaks:end.leaks}))};
+   assert.deepEqual(clean.end.leaks,{hits:[],skipped:[]});assert.deepEqual(leak.end.leaks.hits.filter(hit=>hit.kind==='home').map(hit=>({kind:hit.kind,count:hit.count})),[{kind:'home',count:1}]);
+-  const line='pi-worker: leak: build.log: home path ×1';assert.ok(leak.r.stderr.includes(line));const endIndex=leak.r.stderr.indexOf('pi-worker: build record:');assert.ok(endIndex>=0);assert.ok(leak.r.stderr.indexOf(line)>endIndex);
++  const line=`pi-worker: leak: build.log (${leak.end.leaks.hits.find(hit=>hit.kind==='home').commit}): home path ×1`;assert.ok(leak.r.stderr.includes(line));const endIndex=leak.r.stderr.indexOf('pi-worker: build record:');assert.ok(endIndex>=0);assert.ok(leak.r.stderr.indexOf(line)>endIndex);
+   assert.equal(typeof failure.end.leaks.unavailable,'string');assert.equal(failure.r.stderr.split('pi-worker: leak scan unavailable:').length,2);
+ });
+ // req: R-3752

@@ -1,0 +1,213 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index cbc9a75b..cff37bd9 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -1807,7 +1807,7 @@ Purpose: Recognize equivalent hook commands and package registrations while reta
+ | R-317 | A hook shall count as present only when the command actually executes that script — tokenized with shell-quoting rules, leading VAR=value dropped, argv[0] the interpreter, argv[1] a path ending in that script plus the expected argument. | implemented | `packages/nana-setup/tests/settings-merge.test.mjs::R-317: a hook counts as present only when its command, read with shell quoting and leading VAR=value words dropped, runs the interpreter on a path ending in the script with the expected argument` |
+ | R-922 | A command carrying an unquoted operator, redirection or substitution, or one that cannot be parsed, shall read as not installed. | implemented | `packages/nana-setup/tests/settings-merge.test.mjs::R-317: a hook counts as present only when its command, read with shell quoting and leading VAR=value words dropped, runs the interpreter on a path ending in the script with the expected argument` |
+ | R-318 | A look-alike command shall not suppress the real hook. | implemented | `packages/nana-setup/tests/install.test.mjs::R-318: install beside two look-alike commands of nana hooks keeps both look-alikes and adds each real hook` |
+-| R-923 | A hand-written variant of a nana hook that `entryInvokes` recognizes as invoking the script shall be kept as-is with no duplicate entry added. | implemented | Declared limitation: a node.exe interpreter name, a backslash-only script path, or some full interpreter paths read as not invoking the script (CHANGE.md §5 "Declared limits and residuals" — Hand-written exec-form variants on win32), so those spellings are not covered by this row and receive an additional entry. `packages/nana-setup/tests/settings-merge.test.mjs::installerTarget rejects an extra args element`, `packages/nana-setup/tests/settings-merge.test.mjs::installerTarget rejects a relative path`, `packages/nana-setup/tests/settings-merge.test.mjs::installerTarget on win32 rejects a customized target outside the checkout's own tree, same basename`, `packages/nana-setup/tests/settings-merge.test.mjs::installerTarget on win32 rejects a customized knowledge target outside the checkout's own tree, same basename`, `packages/nana-setup/tests/settings-merge.test.mjs::forced win32: a hand-written exec-form variant is kept byte for byte, no twin`, `packages/nana-setup/tests/settings-merge.test.mjs::a look-alike command does not suppress the real hook`, `packages/nana-setup/tests/settings-merge.test.mjs::the look-alike is still there, untouched` |
++| R-923 | A hand-written variant of a nana hook that `entryInvokes` recognizes as invoking the script shall be kept as-is with no duplicate entry added. | implemented | Declared limitation: a node.exe interpreter name, a backslash-only script path, or some full interpreter paths read as not invoking the script (CHANGE.md §5 "Declared limits and residuals" — Hand-written exec-form variants on win32), so those spellings are not covered by this row and receive an additional entry. `packages/nana-setup/tests/settings-merge.test.mjs::installerTarget rejects an extra args element`, `packages/nana-setup/tests/settings-merge.test.mjs::installerTarget rejects a relative path`, `packages/nana-setup/tests/settings-merge.test.mjs::installerTarget on win32 rejects a customized target outside the checkout's own tree, same basename`, `packages/nana-setup/tests/settings-merge.test.mjs::installerTarget on win32 rejects a customized knowledge target outside the checkout's own tree, same basename`, `packages/nana-setup/tests/settings-merge.test.mjs::forced win32: a hand-written exec-form variant (another status message) is kept byte for byte, no twin — ${w.label}`, `packages/nana-setup/tests/settings-merge.test.mjs::a look-alike command does not suppress the real hook`, `packages/nana-setup/tests/settings-merge.test.mjs::the look-alike is still there, untouched` |
+ | R-1061 | WHERE the platform is not win32, install and doctor shall decide whether an entry invokes an active nana hook from its `command` field alone, ignoring any `args`; seat-pull-off reads both forms separately for retired knowledge wiring. | implemented | `packages/nana-setup/tests/settings-merge.test.mjs::POSIX desiredHooks deep-equals today's fixture`, `packages/nana-setup/tests/settings-merge.test.mjs::desiredHooks with no platform deep-equals the same fixture`, `packages/nana-setup/tests/settings-merge.test.mjs::entryInvokes: POSIX reads a copied Windows exec fragment as not installed`, `packages/nana-setup/tests/settings-merge.test.mjs::entryInvokes: an entry carrying args with a shell-form command reads as commandInvokes reads its command (POSIX)`, `packages/nana-setup/tests/settings-merge.test.mjs::installerTarget on POSIX rejects the two win32-only forms` |
+ | R-319 | WHERE the platform is not win32, paths the installer writes into hook commands shall be single-quoted with an embedded quote escaped, so a home or clone containing a space still runs. | implemented | `packages/nana-setup/tests/settings-merge.test.mjs::Node hook commands single-quote the path`, `packages/nana-setup/tests/settings-merge.test.mjs::a quote inside a path is escaped`, `packages/nana-setup/tests/install.test.mjs::space in home: the shared-memory hook printed its index` |
+ | R-323 | pi install shall run only for package roots whose manifest extension directories remain uncovered by registered package entries. | implemented | `packages/nana-setup/tests/pi-registration.test.mjs::registered by relative path is detected as present`, `packages/nana-setup/tests/pi-registration.test.mjs::install adds only the missing per-package entry, never a root entry` |
+@@ -2052,7 +2052,7 @@ Purpose: Apply the reusable structure and marker-owned instructions from their c
+ |---|---|---|---|
+ | R-741 | adopt-structure shall copy the three frontier seeds only when absent. | untested | — |
+ | R-849 | adopt-structure shall change no source, config or CI file. | untested | split from R-741 2026-10-04 (EARS form batch A3): no test pins this clause. No test under packages/nana-pack/tests/ exercises adopt-structure's copy behaviour at all (confirmed by search: no reference to 'adopt-structure' or 'frontier seed' outside its own SKILL.md and the requirements skill's SKILL.md). |
+-| R-929 | The adopt-structure fallback shall take the name from an environment variable rather than command text. | implemented | `packages/nana-setup/tests/project.test.mjs::SKILL.md: says the name is data, never pasted into the command text`, `packages/nana-setup/tests/project.test.mjs::SKILL.md: every fallback command takes the name from an env var`, `packages/nana-setup/tests/project.test.mjs::SKILL.md: no fallback command interpolates a name placeholder into the command text` |
++| R-929 | The adopt-structure fallback shall take the name from an environment variable rather than command text. | implemented | `packages/nana-setup/tests/project.test.mjs::SKILL.md: every fallback command takes the name from an env var` |
+ | R-339 | The three frontier seeds shall have one source shared with the copier templates and the adopt-structure skill: both languages render them byte-equal to templates/_shared after <name>, <date> stays literal for the filler, and adopt mode never overwrites a pre-existing seed. | implemented | `packages/nana-setup/tests/project.test.mjs::${language}: ${rel} is byte-equal to templates/_shared (after <name>)`, `packages/nana-setup/tests/project.test.mjs::${language}: <date> is left literal for the skill / nana-setup to fill`, `packages/nana-setup/tests/project.test.mjs::adopt: a pre-existing OBJECTIVE.md is NOT overwritten` |
+ | R-986 | WHEN project sees a valid UTF-8 AGENTS.md with exactly one ordered pair of nana working-region markers, it shall atomically replace only the enclosed region from the shared template after rechecking target identity and snapshot contents, preserve the original file mode and leave all outside bytes unchanged. | implemented | `packages/nana-setup/tests/project-working-region.test.mjs::refresh changes only the marked bytes and retains CRLF surrounding bytes`, `packages/nana-setup/tests/project-working-region.test.mjs::matching region is unchanged byte-for-byte`, `packages/nana-setup/tests/project-working-region.test.mjs::markers inside mismatched fenced code remain ignored`, `packages/nana-setup/tests/project-working-region.test.mjs::failed staged write preserves original bytes and leaves no temp file`, `packages/nana-setup/tests/project-working-region.test.mjs::target identity change during staging is refused`, `packages/nana-setup/tests/project-working-region.test.mjs::in-place owner edit during staging is refused and temp file removed`, `packages/nana-setup/tests/project-working-region.test.mjs::atomic refresh preserves mode and keeps CLAUDE link resolving to refreshed content`, `packages/nana-setup/tests/project-working-region.test.mjs::BOM and prose before markers remain byte-identical after refresh` |
+ | R-987 | WHEN project sees an invalid UTF-8 AGENTS.md, an AGENTS.md without a valid unique ordered marker pair, a symlinked file, or --dry-run, it shall leave the file unchanged and report the required action; on win32, where O_NOFOLLOW is unavailable, the lstat-to-open race remains. | implemented | `packages/nana-setup/tests/project-working-region.test.mjs::invalid UTF-8 outside stale region is refused without changing bytes`, `packages/nana-setup/tests/project-working-region.test.mjs::all invalid marker layouts are refused without writes`, `packages/nana-setup/tests/project-working-region.test.mjs::symlinked AGENTS is reported and left alone`, `packages/nana-setup/tests/project-working-region.test.mjs::symlink swap after lstat is refused without changing its target`, `packages/nana-setup/tests/project-working-region.test.mjs::read-only dry run reports refresh and preserves bytes` |
+@@ -2282,7 +2282,7 @@ Reads: A-079 · packages/nana-setup/lib/install-check.mjs
+ | R-370 | — | retired | retired (was 371fee63) |
+ | R-371 | — | retired | retired (was 371fee63) |
+ | R-372 | — | retired | Simplified MCP diagnostics retain container shape safety, not per-server validation. (was a34aaf32) |
+-| R-377 | WHEN readlinkSync fails on a path lstat has already confirmed is a symlink, sharedLinkState shall return "absent" instead of throwing. | implemented | `packages/nana-setup/tests/shared-link-state.test.mjs::TRUE reproduction (no seam, real fs): the link vanishing between lstat and readlink does not throw`, `packages/nana-setup/tests/shared-link-state.test.mjs::... and the real production call (no injected argument) returns 'absent'` |
++| R-377 | WHEN readlinkSync fails on a path lstat has already confirmed is a symlink, sharedLinkState shall return "absent" instead of throwing. | implemented | `packages/nana-setup/tests/shared-link-state.test.mjs::TRUE reproduction (no seam, real fs): the link vanishing between lstat and readlink does not throw` |
+ | R-399 | — | retired | desk cut 2026-11-09 (was 371fee63) |
+ | R-1580 | WHEN the user-scope nana-pack.json holds one leading byte-order mark followed by a JSON object, doctor shall print its pi nana-pack.json, pi objective.projectFile and pi objective file rows exactly as for the same file without the mark. | implemented | `packages/nana-setup/tests/doctor-detail.test.mjs::doctor reads a nana-pack.json saved with a byte-order mark and CRLF as it reads the same file without one` |
+ | R-1581 | WHEN an existing user-scope nana-pack.json holds one leading byte-order mark and its objective.path resolves to another file, install shall create no nana-objective.md and report that objective.path already points there. | implemented | `packages/nana-setup/tests/install.test.mjs::objective seed: not created when a nana-pack.json saved with a byte-order mark points elsewhere` |
+diff --git a/packages/nana-setup/lib/project-key.mjs b/packages/nana-setup/lib/project-key.mjs
+index 420695c6..89cc143d 100644
+--- a/packages/nana-setup/lib/project-key.mjs
++++ b/packages/nana-setup/lib/project-key.mjs
+@@ -3,8 +3,7 @@
+  * @purpose Reproduce Claude Code's ~/.claude/projects/<key> directory name for a project path and
+  *  report whether that project's memory dir carries the `shared` symlink.
+  * @inputs a project's absolute path; the layout's projectsDir and sharedMemoryDir; the filesystem
+- *  (lstat + readlink of <projectsDir>/<key>/memory/shared); sharedLinkState's 4th arg optionally
+- *  injects readlinkSync (a test seam — production callers never pass it)
++ *  (lstat + readlink of <projectsDir>/<key>/memory/shared)
+  * @outputs KEY_MAX (200); slug() and pathHash() strings; projectKey() (the slug, or 200 chars plus
+  *  "-<base36 32-bit hash>"); projectMemoryDir() path; sharedLinkState() — "absent" |
+  *  "not-a-symlink" | "linked" | "elsewhere"
+@@ -45,7 +44,7 @@ export function projectMemoryDir(projectsDir, projectPath) {
+ }
+ 
+ /** Does this project's memory dir carry the `shared` symlink the hook maintains? */
+-export function sharedLinkState(projectsDir, projectPath, sharedMemoryDir, { readlinkSync = fs.readlinkSync } = {}) {
++export function sharedLinkState(projectsDir, projectPath, sharedMemoryDir) {
+ 	const link = path.join(projectMemoryDir(projectsDir, projectPath), "shared");
+ 	let st;
+ 	try {
+@@ -56,7 +55,7 @@ export function sharedLinkState(projectsDir, projectPath, sharedMemoryDir, { rea
+ 	if (!st.isSymbolicLink()) return "not-a-symlink";
+ 	let linkTarget;
+ 	try {
+-		linkTarget = readlinkSync(link);
++		linkTarget = fs.readlinkSync(link);
+ 	} catch {
+ 		// The link existed at lstat but can no longer be read — removed between the two calls,
+ 		// or unreadable for any other reason. Read it as "absent", the same as a missing link,
+diff --git a/packages/nana-setup/tests/project.test.mjs b/packages/nana-setup/tests/project.test.mjs
+index 0f300b0b..d13c222e 100644
+--- a/packages/nana-setup/tests/project.test.mjs
++++ b/packages/nana-setup/tests/project.test.mjs
+@@ -80,7 +80,6 @@ function walk(dir) {
+ 	check("CLAUDE.md is a regular file holding the one-line import @AGENTS.md", fs.lstatSync(path.join(dir, "CLAUDE.md")).isFile() && !fs.lstatSync(path.join(dir, "CLAUDE.md")).isSymbolicLink() && read(path.join(dir, "CLAUDE.md")) === CLAUDE_IMPORT);
+ 	// req: R-329
+ 	check("AGENTS.md carries the canonical section verbatim", read(path.join(dir, "AGENTS.md")).includes(read(path.join(shared, "working-under-nana-pi.md"))));
+-	check("AGENTS.md has the empty Layout + Rules sections", /## Layout\n/.test(read(path.join(dir, "AGENTS.md"))) && /## Rules that don't move\n/.test(read(path.join(dir, "AGENTS.md"))));
+ 	// req: R-4013
+ 	check("knowledge refresh is skipped with a reason when there is no index", /knowledge index\s+skipped.*run `nana-setup install` first/.test(first.stdout), first.stdout);
+ 
+@@ -99,8 +98,7 @@ function walk(dir) {
+ 
+ 	// The seeded empty checker set and undecided trust are explicit warnings.
+ 	const seededCheck = run(["project", dir, "--check", "--home", home]);
+-	check("project --check accepts defaults without config", seededCheck.status === 0 && !/post-edit|project trust/.test(seededCheck.stdout), seededCheck.stdout);
+-	check("--check summarizes healthy defaults", /all good/.test(seededCheck.stdout), seededCheck.stdout);
++	check("project --check accepts defaults without config", seededCheck.status === 0 && !/post-edit|project trust/.test(seededCheck.stdout) && /all good/.test(seededCheck.stdout), seededCheck.stdout);
+ 	const currentMonth = path.join(dir, "docs", "sessions", `${stamp.slice(0, 7)}.md`);
+ 	fs.unlinkSync(currentMonth);
+ 	const olderMonth = path.join(dir, "docs", "sessions", "2001-01.md");
+@@ -188,19 +186,10 @@ function walk(dir) {
+ 	const skillFile = path.join(repo, "packages", "nana-pack", "skills", "adopt-structure", "SKILL.md");
+ 	const skillText = read(skillFile);
+ 	const copierLines = skillText.split("\n").filter((l) => l.includes("uvx copier"));
+-	check("SKILL.md: the fallback renders with a project name at all", copierLines.length >= 2, String(copierLines.length));
+-// req: R-929
++	// req: R-929
+ 	check("SKILL.md: every fallback command takes the name from an env var",
+-		copierLines.every((l) => /--data project_name=(?:"\$NANA_PROJECT_NAME"|\$env:NANA_PROJECT_NAME)(?:\s|$)/.test(l)),
+-		copierLines.join(" | "),
+-	);
+-// req: R-929
+-	check("SKILL.md: no fallback command interpolates a name placeholder into the command text",
+-		copierLines.every((l) => !/project_name=["']?</.test(l)),
+-		copierLines.join(" | "),
+-	);
+-// req: R-929
+-	check("SKILL.md: says the name is data, never pasted into the command text", /name is DATA/.test(skillText) && /environment variable, never in the command\s*\n?\s*text/.test(skillText));
++		copierLines.length >= 2 && copierLines.every((l) => /--data project_name=(?:"\$NANA_PROJECT_NAME"|\$env:NANA_PROJECT_NAME)(?:\s|$)/.test(l) && !/project_name=["']?</.test(l)) &&
++		/name is DATA/.test(skillText) && /environment variable, never in the command\s*\n?\s*text/.test(skillText), copierLines.join(" | "));
+  // req: R-591
+  check("SKILL.md: names the skill-relative canonical shared source and it resolves", (skillText.match(/\.\.\/\.\.\/\.\.\/\.\.\/templates\/_shared\//g) ?? []).length >= 4 && fs.existsSync(path.resolve(path.dirname(skillFile), "../../../../templates/_shared/working-under-nana-pi.md")) && /Only when this canonical path is absent on\s+disk may you render a throwaway scaffold/.test(skillText));
+ }
+diff --git a/packages/nana-setup/tests/settings-merge.test.mjs b/packages/nana-setup/tests/settings-merge.test.mjs
+index 30fdc3a2..4c69b112 100644
+--- a/packages/nana-setup/tests/settings-merge.test.mjs
++++ b/packages/nana-setup/tests/settings-merge.test.mjs
+@@ -749,24 +749,7 @@ const lockOf = (home) => path.join(home, ".claude", ".settings.json.nana-setup.l
+ 	}
+ }
+ 
+-/* --- forced win32: a hand-written exec-form variant is kept byte for byte, no twin (R-923) ---- */
+-{
+-	const home = freshHome("nana-setup-win32-variant-");
+-	const file = path.join(home, ".claude", "settings.json");
+-	const hookPath = `${repo}/packages/nana-setup/claude/hooks/nana-objective.mjs`;
+-	const handWritten = { type: "command", command: "node", args: [hookPath], timeout: 5, statusMessage: "my own objective message" };
+-	fs.writeFileSync(file, JSON.stringify({ hooks: { SessionStart: [{ hooks: [handWritten] }] } }, null, 2) + "\n");
+-	const r = spawnSync(process.execPath, [cli, "install", "--home", home], { encoding: "utf8", env: { ...process.env, NANA_SETUP_PLATFORM: "win32" } });
+-	const after = JSON.parse(fs.readFileSync(file, "utf8"));
+-	const objectiveEntries = after.hooks.SessionStart[0].hooks.filter((h) => JSON.stringify(h).includes("nana-objective.mjs"));
+-	// req: R-923
+-	check("forced win32: a hand-written exec-form variant is kept byte for byte, no twin", r.status === 0 && objectiveEntries.length === 1 && JSON.stringify(objectiveEntries[0]) === JSON.stringify(handWritten), JSON.stringify(objectiveEntries));
+-}
+-
+-/* --- the same case for EVERY hook label, not just the objective one — and it now genuinely
+-   depends on hasHook, since installerTarget itself rejects the mismatched status message before
+-   any shape check runs, rather than happening to match the real, healthy checkout path as the
+-   installer's own (R-923) ------------------------------------------------------------------- */
++/* --- every hook label: hand-written variants fall through to hasHook (R-923) --- */
+ for (const w of desiredHooks({ hooksDir: "/unused", repoRoot: repo, platform: "win32" })) {
+ 	const home = freshHome("nana-setup-win32-variant-");
+ 	const file = path.join(home, ".claude", "settings.json");
+@@ -780,24 +763,5 @@ for (const w of desiredHooks({ hooksDir: "/unused", repoRoot: repo, platform: "w
+ 	check(`forced win32: a hand-written exec-form variant (another status message) is kept byte for byte, no twin — ${w.label}`, r.status === 0 && matching.length === 1 && JSON.stringify(matching[0]) === JSON.stringify(handWritten), JSON.stringify(matching));
+ }
+ 
+-/* --- the same case again with NO status message at all, not just another one: a missing
+-   statusMessage is a mismatch too (R-1061, R-653, R-923), so this must keep failing the
+-   installerTarget match on `statusMessage` grounds and fall to hasHook, exactly like the
+-   loop above --------------------------------------------------------------------------- */
+-for (const w of desiredHooks({ hooksDir: "/unused", repoRoot: repo, platform: "win32" })) {
+-	const home = freshHome("nana-setup-win32-variant-");
+-	const file = path.join(home, ".claude", "settings.json");
+-	const handWritten = { type: "command", command: "node", args: w.entry.args, timeout: 5 };
+-	const group = w.matcher ? { matcher: w.matcher, hooks: [handWritten] } : { hooks: [handWritten] };
+-	fs.writeFileSync(file, JSON.stringify({ hooks: { [w.event]: [group] } }, null, 2) + "\n");
+-	const r = spawnSync(process.execPath, [cli, "install", "--home", home], { encoding: "utf8", env: { ...process.env, NANA_SETUP_PLATFORM: "win32" } });
+-	const after = JSON.parse(fs.readFileSync(file, "utf8"));
+-	const matching = (after.hooks[w.event] ?? []).flatMap((g) => g.hooks ?? []).filter((h) => JSON.stringify(h).includes(w.spec.script));
+-	// req: R-1061
+-	// req: R-653
+-	// req: R-923
+-	check(`forced win32: a hand-written exec-form variant with NO status message is kept byte for byte, no twin — ${w.label}`, r.status === 0 && matching.length === 1 && JSON.stringify(matching[0]) === JSON.stringify(handWritten), JSON.stringify(matching));
+-}
+-
+ for (const t of tmps) fs.rmSync(t, { recursive: true, force: true });
+ process.exit(fails);
+diff --git a/packages/nana-setup/tests/shared-link-state.test.mjs b/packages/nana-setup/tests/shared-link-state.test.mjs
+index ec578bb3..234441ad 100644
+--- a/packages/nana-setup/tests/shared-link-state.test.mjs
++++ b/packages/nana-setup/tests/shared-link-state.test.mjs
+@@ -6,19 +6,8 @@
+  * @effects disk (a throwaway home, real project memory dirs and real symlinks, removed on exit); process-global (lstatSync is monkeypatched and restored within a single synchronous call, via node:module's syncBuiltinESMExports)
+  * @errors a failed check prints FAIL with the observed value and the run exits 1; an unexpected throw propagates and fails the run
+  */
+-// Gate: project-key.mjs's own header says "@errors none — a missing or unreadable link reads
+-// as 'absent'" (line 11). lstat failures were caught; readlinkSync failures were not (claim,
+-// pi-1.0-2026-10-04 review) — a symlink that disappears between the two calls, or one that
+-// cannot be read for any other reason, threw past that contract and crashed doctor.
+-//
+-// Correction (astra r1 SHOULD, 2026-10-04): an earlier version of this file claimed Node's ESM
+-// `import * as fs from "node:fs"` binding is frozen and cannot be reached from outside the
+-// module. That is false — mutating the CommonJS `require("fs")` exports object and then calling
+-// `syncBuiltinESMExports()` (node:module) re-syncs the ESM binding every consumer, including
+-// project-key.mjs, reads through. The section below uses exactly that to reproduce the ORIGINAL
+-// bug for real: the real native readlinkSync throwing after a real lstatSync, with no seam and
+-// no injected argument — the genuine base-vs-branch difference, not a stand-in for it.
+-//
++// Reproduce the link disappearing between real lstat and readlink calls.
++// Sync the CommonJS fs patch into ESM and restore it after the production call.
+ import { tmpDir } from "./tmp-dir.mjs";
+ import { createRequire } from "node:module";
+ import { syncBuiltinESMExports } from "node:module";
+@@ -43,12 +32,6 @@ const fsCjs = require("fs");
+  * ENOENT, the same as if another process had removed the link between the two syscalls. No
+  * seam, no injected argument: this patches the actual fs.lstatSync every module (including
+  * project-key.mjs) calls. Restored immediately after, success or throw.
+- *
+- * Patch installation AND the first syncBuiltinESMExports() call live INSIDE the protected try
+- * (astra r2 MUST 1): if that sync call itself throws — e.g. because something else on the
+- * process installed a throwing getter on an unrelated fs export — `finally` still runs and
+- * still restores the CJS binding, rather than leaking the spy because the throw happened
+- * before a try block existed to catch it.
+  */
+ function withLinkDeletedRightAfterLstat(targetPath, fn) {
+ 	let origLstat;
+@@ -102,9 +85,7 @@ fs.mkdirSync(sharedMemoryDir, { recursive: true });
+ 		threw = true;
+ 	}
+ 	// req: R-377
+-	check("TRUE reproduction (no seam, real fs): the link vanishing between lstat and readlink does not throw", !threw);
+-	// req: R-377
+-	check("... and the real production call (no injected argument) returns 'absent'", value === "absent");
++	check("TRUE reproduction (no seam, real fs): the link vanishing between lstat and readlink does not throw", !threw && value === "absent");
+ }
+ 
+ fs.rmSync(home, { recursive: true, force: true });

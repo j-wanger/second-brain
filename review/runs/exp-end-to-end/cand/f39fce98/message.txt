@@ -1,0 +1,20 @@
+f39fce98d9b0203e5d6c80565502bfa50af09c8b
+Thu Nov 12 02:13:03 2026 -0500
+fix(ci): keep network-unreadable evidence distinct from red
+
+Preserve gh classifications through artifact reads and report transport-only
+evidence gaps as unreadable, refusing land without a post suggestion.
+Keep both waiters polling inside their original budget and retain the last
+transport error on expiry. Observe uncertain rerun responses without replay.
+
+Callers updated: mainCi consumes readCiRecords ghFailures; waitForCi and
+waitForMainCi retry readiness, jobs and mainCi reads using the shared budget.
+ghResult preserves classified failures thrown by the budgeted runner seam.
+Other callers retain their existing fail-safe result handling.
+
+Update R-3183 and R-3723, document the contract, and add two injected-gh
+replays. Existing red and post assertions remain unchanged; their harness
+now uses the shared awaited per-case limit.
+
+Validation: eight touched files, 69 checks passed; lane checks passed.
+

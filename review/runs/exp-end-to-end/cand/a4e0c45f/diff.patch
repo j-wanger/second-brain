@@ -1,0 +1,415 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 8d74b341..d3716aa5 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -450,6 +450,12 @@ Also applies: R-137, R-623, R-700, R-702, R-728, R-831, R-846, R-1890, R-1891, R
+ | R-2582 | The builder preamble shall state once, on its own line, that a builder reads every file its brief's Precedent section names before designing, follows its pattern, and reports each departure with its reason. | implemented | `packages/nana-pack/tests/worker-lane.test.mjs::R-2582: the builder preamble tells the builder to read its Precedent files first, follow their pattern and report each departure` |
+ | R-2583 | The builder preamble shall state once, on its own line, that the known bugs following the brief are context, that a builder fixes only those its brief names, and that it reports each one its change touches. | implemented | `packages/nana-pack/tests/worker-lane.test.mjs::R-2583: the builder preamble frames the attached known bugs as context to report, not to fix` |
+ | R-2585 | WHEN brief-check runs on a brief and a worktree, it shall print the refusal or the launch line pi-worker prints for that brief and worktree, and exit 1 or 0 to match, without starting pi. | implemented | `packages/nana-pack/tests/brief-check.test.mjs::R-2585: brief-check prints what pi-worker would print for the same brief and starts nothing` |
++| R-2616 | WHEN a list item of the other marker kind, indented no more than the first entry, follows a plain `Precedent:` label's list with no blank line between, pi-worker shall end the Precedent section before that item. | implemented | `packages/nana-pack/tests/worker-lane.test.mjs::R-2616: a numbered step list straight after a plain Precedent list is not read as entries` |
++| R-2617 | WHEN a line holds only `**Precedent:**` or `**Precedent**:`, pi-worker shall read the list under it as the Precedent section. | implemented | `packages/nana-pack/tests/worker-lane.test.mjs::R-2617: a bold Precedent label line starts the Precedent section` |
++| R-2618 | IF a lane brief holds no Precedent section, THEN pi-worker shall refuse it naming both ways to start one: a Precedent heading, or a line holding only `Precedent:`. | implemented | `packages/nana-pack/tests/worker-lane.test.mjs::R-2618: a brief with no Precedent section is told the label stands on a line of its own` |
++| R-2619 | WHEN a Precedent entry writes its path in bold, or follows it with a colon or more than one trailing mark, pi-worker shall check the bare path. | implemented | `packages/nana-pack/tests/worker-lane.test.mjs::R-2619: bold and punctuated Precedent paths are checked as the bare path` |
++| R-2620 | WHEN a heading's title is Precedent followed by a word, pi-worker shall not read that heading as the Precedent section. | implemented | `packages/nana-pack/tests/worker-lane.test.mjs::R-2620: a heading such as Precedent audit is not read as the Precedent section` |
++| R-2621 | IF brief-check cannot read its brief, THEN it shall exit 1 naming the absolute path it tried and that a relative `--brief` resolves from `--tree`. | implemented | `packages/nana-pack/tests/brief-check.test.mjs::R-2621: brief-check names the brief path it tried and the base a relative brief resolves from` |
+ | R-847 | A pi-worker invocation's explicit --retries shall opt in with a mutation warning. | untested | split from R-735, downgraded 2026-10-04 (EARS form batch A3, astra r2 gap audit §2): no record pins "explicit --retries shall opt in — removing the mutation warning leaves retry opt-in intact." No new mutation was recorded this round (bc-method-ruling.md §4: gaps are listed, not gated — downgrade now, worklist for 6b). |
+ | R-960 | WHEN pi-worker receives lane options, it shall refuse missing or invalid option values and any existing worktree lock before spawning, naming the lock path and recorded pid when readable and requiring manual removal only after confirming no builder or pi process group for that worktree is running, while preserving non-lane usage output. | implemented | `packages/nana-pack/tests/worker-lane.test.mjs::lane options with missing values refuse before pi spawn`, `packages/nana-pack/tests/worker-lane.test.mjs::lane mode refuses the main checkout before starting pi`, `packages/nana-pack/tests/worker-lane.test.mjs::lane mode refuses a nested cwd`, `packages/nana-pack/tests/worker-lane.test.mjs::lane mode refuses a missing brief before starting pi`, `packages/nana-pack/tests/worker-lane.test.mjs::lane mode refuses a brief directory with a named failure`, `packages/nana-pack/tests/worker-lane.test.mjs::lane mode refuses a switched lane branch before starting pi`, `packages/nana-pack/tests/worker-lane.test.mjs::synchronized concurrent lane launchers spawn exactly one pi`, `packages/nana-pack/tests/worker-lane.test.mjs::unreadable worktree lock is refused`, `packages/nana-pack/tests/worker-lane.test.mjs::production lane revalidation refuses changed branch before pi spawn`, `packages/nana-pack/tests/worker-lane.test.mjs::handled worker exit removes its worktree lock`, `packages/nana-pack/tests/worker-lane.test.mjs::existing worktree lock refuses and names path and pid`, `packages/nana-pack/tests/worker-lane.test.mjs::non-lane usage text remains the legacy form` |
+ | R-961 | WHEN pi-worker runs in lane mode, it shall refuse every caller argument after --, --retries greater than zero and a roster the roster resolver refuses, and construct pi arguments using the provider and model of the roster's builder, or of the entry R-1190 selects under `--lane-size larger`, its thinking level when one is set, the tools read,grep,find,bash,edit,write, the rendered preamble path, validated brief path, and fixed lane instruction. | implemented | `packages/nana-pack/tests/worker-lane.test.mjs::verified lane passes preamble and validated brief as ordered file paths`, `packages/nana-pack/tests/worker-lane.test.mjs::lane passes only the sealed roster and fixed brief instruction`, `packages/nana-pack/tests/worker-lane.test.mjs::lane passes the machine roster builder to pi, each flag once`, `packages/nana-pack/tests/worker-lane.test.mjs::lane omits --thinking when the machine roster builder thinking is null`, `packages/nana-pack/tests/worker-lane.test.mjs::lane refuses a refused roster before starting pi, naming the file`, `packages/nana-pack/tests/worker-lane.test.mjs::lane mode refuses all caller pi arguments before lock or spawn`, `packages/nana-pack/tests/worker-lane.test.mjs::lane refuses retries before launch`, `packages/nana-pack/tests/worker-lane.test.mjs::lane refuses tool-control forms -t, --tools, --exclude-tools, --no-tools`, `packages/nana-pack/tests/worker-lane.test.mjs::lane refuses resource-disabling forms -nc, --no-context-files, -ne, --no-extensions, -na, --no-approve`, `packages/nana-pack/tests/worker-lane.test.mjs::lane size larger starts pi with the larger-lane builder's provider, model and thinking, each flag once`; reworded 2026-10-13 (roster lane) from "using the roster openai-codex, gpt-6-luna, high, …". |
+diff --git a/docs/code-map.md b/docs/code-map.md
+index 26c80351..950598ea 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -1467,7 +1467,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ ### `packages/nana-pack/lib/markdown-list-sections.mjs`
+ 
+ - **purpose** — Scan Markdown outside fences for named heading or label sections and their list entries.
+-- **inputs** — Markdown text, a heading-name predicate, and an optional exact label.
++- **inputs** — Markdown text, a heading-name predicate, and optional exact plain or bold label lines.
+ - **outputs** — Ordered sections with source lines and list entries whose continuation lines stay grouped.
+ - **effects** — none
+ - **errors** — None; absent sections produce an empty array.
+diff --git a/docs/known-bugs/FEAT-006.md b/docs/known-bugs/FEAT-006.md
+index edf993f8..b855b65e 100644
+--- a/docs/known-bugs/FEAT-006.md
++++ b/docs/known-bugs/FEAT-006.md
+@@ -35,3 +35,11 @@
+ - Known-bug attachment (precedent-first, plan): no size guard on the attached file; the largest today is 46,035 bytes, under one read window.
+ - Precedent check (precedent-first, plan): no tool reads the builder's departure report; it reaches review when the seat puts it in the review brief.
+ - brief-check (precedent-first, build 2): its lines start `pi-worker:`, because it prints exactly what pi-worker prints for the same brief.
++- Precedent check (brief-reader-fixes, plan): under a plain label, a bulleted list right after the list with no blank line is still read as entries (`Done:` then `- …`); a blank line ends the section.
++- Precedent check (brief-reader-fixes, plan): a plain-label list that switches from bullets to numbers, or numbers to bullets, drops the items after the switch unchecked; a change of bullet character alone does not end it.
++- Precedent check (brief-reader-fixes, plan): nested sub-list items stay entries and are refused by their first word.
++- Precedent check (brief-reader-fixes, plan): under a Precedent heading, every list up to the next heading of its level is read as entries, and a second label inside it does not end it.
++- Precedent check (brief-reader-fixes, plan): `Precedent: <path>` on one line is not a section, and a `## Precedent:` heading reads as no section.
++- Precedent check (brief-reader-fixes, plan): only `**` bold is read; `__` emphasis and bold heading titles are not, and `**` inside a path name is removed.
++- Precedent check (brief-reader-fixes, plan): a Markdown link entry is refused by its spelling.
++- Precedent check (brief-reader-fixes, plan): a heading such as `Precedent (audit)` still counts because only a following word excludes a heading.
+diff --git a/docs/requirements-tree.md b/docs/requirements-tree.md
+index 3b1be3f7..eba42b61 100644
+--- a/docs/requirements-tree.md
++++ b/docs/requirements-tree.md
+@@ -49,14 +49,14 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+     Parent: CAP-01 · Rows: 20 · IDs: R-376, R-690, R-742–R-755, R-2500–R-2503
+ - **CAP-02 · Deliver controlled changes**
+   Purpose: Give builders, reviewers and the integration step separate responsibilities and concrete records.
+-  Parent: — · Rows: 221 · IDs: R-139, R-192, R-246, R-249, R-285, R-286, R-588, R-620–R-625, R-628, R-700–R-735, R-831–R-847, R-850–R-855, R-919, R-960–R-963, R-965–R-979, R-981, R-992, R-1002–R-1011, R-1105–R-1110, R-1120–R-1125, R-1140, R-1141, R-1190–R-1192, R-1212, R-1350–R-1356, R-1370–R-1378, R-1390–R-1395, R-1400–R-1407, R-1430–R-1433, R-1560–R-1565, R-1620–R-1623, R-1634, R-1636, R-1680–R-1683, R-1720–R-1723, R-1840–R-1842, R-1890–R-1893, R-2250–R-2255, R-2270–R-2273, R-2430–R-2432, R-2560–R-2576, R-2578–R-2583, R-2585
++  Parent: — · Rows: 227 · IDs: R-139, R-192, R-246, R-249, R-285, R-286, R-588, R-620–R-625, R-628, R-700–R-735, R-831–R-847, R-850–R-855, R-919, R-960–R-963, R-965–R-979, R-981, R-992, R-1002–R-1011, R-1105–R-1110, R-1120–R-1125, R-1140, R-1141, R-1190–R-1192, R-1212, R-1350–R-1356, R-1370–R-1378, R-1390–R-1395, R-1400–R-1407, R-1430–R-1433, R-1560–R-1565, R-1620–R-1623, R-1634, R-1636, R-1680–R-1683, R-1720–R-1723, R-1840–R-1842, R-1890–R-1893, R-2250–R-2255, R-2270–R-2273, R-2430–R-2432, R-2560–R-2576, R-2578–R-2583, R-2585, R-2616–R-2621
+   Kind: product
+   Deliverables: R-1400, R-1008, R-1560, R-977
+   - **FEAT-006 · Launch builders with execution limits**
+     Purpose: Launch workers in identified worktrees with the current argument, lock, time and selected tool-write limits; semantic change scope is a separate proposed feature.
+     Status: active
+     Also applies: R-137, R-623, R-700, R-702, R-728, R-831, R-846, R-1890, R-1891, R-1892, R-1893, R-2584
+-    Parent: CAP-02 · Rows: 52 · IDs: R-285, R-286, R-628, R-732–R-735, R-847, R-960–R-963, R-965, R-966, R-1110, R-1120–R-1125, R-1140, R-1141, R-1190–R-1192, R-1212, R-1400–R-1407, R-1430–R-1433, R-1634, R-1636, R-2270–R-2273, R-2578–R-2583, R-2585
++    Parent: CAP-02 · Rows: 58 · IDs: R-285, R-286, R-628, R-732–R-735, R-847, R-960–R-963, R-965, R-966, R-1110, R-1120–R-1125, R-1140, R-1141, R-1190–R-1192, R-1212, R-1400–R-1407, R-1430–R-1433, R-1634, R-1636, R-2270–R-2273, R-2578–R-2583, R-2585, R-2616–R-2621
+   - **FEAT-007 · Review a specific revision independently**
+     Purpose: Review an identified snapshot with controlled rounds, role isolation, liveness and attributable verdicts.
+     Status: active
+diff --git a/packages/nana-pack/README.md b/packages/nana-pack/README.md
+index d3f85d1a..7570827b 100644
+--- a/packages/nana-pack/README.md
++++ b/packages/nana-pack/README.md
+@@ -292,7 +292,7 @@ pi-worker --out "$scratch/wp-a-out.md" --stall-secs 300 --poll 20 -- --provider
+ 
+ #### Lane builder
+ 
+-Use `pi-worker --lane <name> --brief <file> --out <file> [--max-secs N] [--stall-secs N] [--poll N] [--lane-size <small|larger>]` with no `--` or pi arguments. Lane mode requires cwd to be the real repository root of a linked worktree on exactly `feat/<name>`; the brief must be a readable regular file. Its first Precedent section must list at least one worktree-root-relative path tracked at that worktree's HEAD, or `none:` with a reason; invalid or unlisted paths refuse the launch before the lock. It refuses the main checkout, a nested cwd, detached or switched branches, invalid inputs, a roster the roster resolver refuses, a launch with no `--lane-size` once the roster sets `largerBuilder`, and every caller pi argument before acquiring the lock or starting pi. It resolves this machine's roster (see Machine roster below) and builds the complete pi argv itself: `--lane-size larger` starts the roster's larger-lane builder when that slot holds a pi entry (falling back to the builder when it is null, and refusing before the lock when it is a Claude Code entry — start it instead as a subagent from a Claude Code seat, or put a pi entry in `largerBuilder`); `--lane-size small`, or no `--lane-size` while `largerBuilder` is null, starts the builder. Either way it passes that entry's provider and model, `--thinking` when its thinking is set, tools `read,grep,find,bash,edit,write`, the rendered `prompts/builder-preamble.md` path, the validated brief path, and a fixed instruction naming the lane. The preamble precedes the brief. When the brief's first `Feature: FEAT-nnn` line has a regular feature-named file in the known-bugs directory, that file follows the brief as a third appended prompt; the unplaced file is never a fallback. Before starting pi it prints the checked entry count, HEAD sha and attached known-bug path or `none`. It also prints one line to stderr naming the resolved builder and the roster's source: `pi-worker: builder: <provider> <model> <thinking>; source: <default|file>` (`builder (larger lanes):` for a `--lane-size larger` launch whose `largerBuilder` slot is set; plain `builder:` when that slot is null and it falls back to the builder) — the same tokens `nana-roster` prints, so a valid but wrong model is visible on every lane launch. The sealed tool list and default builder are one value in `bin/worker-config.mjs`, following the owner's roster ruling (2026-10-06); changing either is a roster edit requiring a requirements diff. Caller overrides are not supported. The usual non-lane worker invocation is unchanged and reads no roster.
++Use `pi-worker --lane <name> --brief <file> --out <file> [--max-secs N] [--stall-secs N] [--poll N] [--lane-size <small|larger>]` with no `--` or pi arguments. Lane mode requires cwd to be the real repository root of a linked worktree on exactly `feat/<name>`; the brief must be a readable regular file. Its first Precedent section starts at a Precedent heading with no word after the name, or a line holding only `Precedent:`, plain or bold; a plain label's list ends at a blank line, heading, non-list line, or other marker kind at the first entry's indentation. The section must list at least one worktree-root-relative path tracked at that worktree's HEAD, or `none:` with a reason; invalid or unlisted paths refuse the launch before the lock. It refuses the main checkout, a nested cwd, detached or switched branches, invalid inputs, a roster the roster resolver refuses, a launch with no `--lane-size` once the roster sets `largerBuilder`, and every caller pi argument before acquiring the lock or starting pi. It resolves this machine's roster (see Machine roster below) and builds the complete pi argv itself: `--lane-size larger` starts the roster's larger-lane builder when that slot holds a pi entry (falling back to the builder when it is null, and refusing before the lock when it is a Claude Code entry — start it instead as a subagent from a Claude Code seat, or put a pi entry in `largerBuilder`); `--lane-size small`, or no `--lane-size` while `largerBuilder` is null, starts the builder. Either way it passes that entry's provider and model, `--thinking` when its thinking is set, tools `read,grep,find,bash,edit,write`, the rendered `prompts/builder-preamble.md` path, the validated brief path, and a fixed instruction naming the lane. The preamble precedes the brief. When the brief's first `Feature: FEAT-nnn` line has a regular feature-named file in the known-bugs directory, that file follows the brief as a third appended prompt; the unplaced file is never a fallback. Before starting pi it prints the checked entry count, HEAD sha and attached known-bug path or `none`. It also prints one line to stderr naming the resolved builder and the roster's source: `pi-worker: builder: <provider> <model> <thinking>; source: <default|file>` (`builder (larger lanes):` for a `--lane-size larger` launch whose `largerBuilder` slot is set; plain `builder:` when that slot is null and it falls back to the builder) — the same tokens `nana-roster` prints, so a valid but wrong model is visible on every lane launch. The sealed tool list and default builder are one value in `bin/worker-config.mjs`, following the owner's roster ruling (2026-10-06); changing either is a roster edit requiring a requirements diff. Caller overrides are not supported. The usual non-lane worker invocation is unchanged and reads no roster.
+ 
+ For a Claude Code lane builder, check the same brief and worktree without starting pi or taking the lane lock:
+ 
+@@ -300,7 +300,7 @@ For a Claude Code lane builder, check the same brief and worktree without starti
+ node "$HOME/nana-pi/packages/nana-pack/bin/brief-check.mjs" --brief <file> --tree <worktree>
+ ```
+ 
+-`brief-check` calls the same precedent and known-bug check as `pi-worker`. It prints the same `pi-worker: lane refused: …` line and exits 1 on refusal, or the same `pi-worker: precedent: …; known bugs: …` launch line and exits 0 on success. It starts no builder.
++`brief-check` calls the same precedent and known-bug check as `pi-worker`. A relative `--brief` resolves from `--tree`; when it cannot read that brief, its `brief-check:` line names the absolute path it tried. It prints the same `pi-worker: lane refused: …` line and exits 1 on refusal, or the same `pi-worker: precedent: …; known bugs: …` launch line and exits 0 on success. It starts no builder.
+ 
+ Lane launches set `NANA_WORKTREE_ROOT` and `NANA_ROLE=worker`. The gate refuses edit/write targets outside that root and the temporary roots it counts: the real `os.tmpdir()`, and on Windows a differing `TMP` too — except a temp folder that resolves to a drive or filesystem root, the home folder, or a folder above the home folder, which does not count. `/tmp` is a separate rule on every system but Windows: it counts as a temporary root regardless, even when it resolves under the home folder. Each target is judged at the path pi's own edit/write tools actually write it to — pi's `~`, `@` and `file://` forms are expanded first — and every root and target is compared by its true on-disk spelling (case, 8.3 short names, and symlinks all fold to the same real path), not by the literal string typed. This does not cover writes performed by bash or another process. The gate is advisory; the sandbox/container is the boundary.
+ 
+diff --git a/packages/nana-pack/bin/brief-check.mjs b/packages/nana-pack/bin/brief-check.mjs
+index c91af944..01bfb9e5 100755
+--- a/packages/nana-pack/bin/brief-check.mjs
++++ b/packages/nana-pack/bin/brief-check.mjs
+@@ -7,7 +7,7 @@
+  * @effects disk (reads paths), process (runs git and writes stderr)
+  * @errors Exit 1 on invalid arguments, unreadable paths, or a refused brief; otherwise exit 0.
+  */
+-import { realpathSync } from "node:fs";
++import { readFileSync, realpathSync } from "node:fs";
+ import * as path from "node:path";
+ import { execFileSync } from "node:child_process";
+ import { checkBriefForLaunch } from "../lib/brief-precedent.mjs";
+@@ -34,6 +34,11 @@ catch {
+ 	process.exit(1);
+ }
+ const briefPath = path.resolve(worktreeRoot, values.get("--brief"));
++try { readFileSync(briefPath); }
++catch {
++	process.stderr.write(`brief-check: cannot read brief at ${briefPath}; a relative --brief resolves from --tree\n`);
++	process.exit(1);
++}
+ const result = checkBriefForLaunch({
+ 	briefPath,
+ 	worktreeRoot,
+diff --git a/packages/nana-pack/lib/brief-config.mjs b/packages/nana-pack/lib/brief-config.mjs
+index 77f7f62b..76f708c6 100644
+--- a/packages/nana-pack/lib/brief-config.mjs
++++ b/packages/nana-pack/lib/brief-config.mjs
+@@ -12,7 +12,7 @@ export const PRECEDENT_SECTION = "Precedent";
+ export const PRECEDENT_NONE = "none:";
+ /** Contract: AGENTS.md's lane-brief convention and the requirements skill; R-2581. */
+ export const FEATURE_LINE_PREFIX = "Feature: ";
+-/** Chosen: 77 of 378 recorded build briefs put one of these marks after a path (2026-10-22 adversary M1). */
+-export const PRECEDENT_TRAILING_PUNCTUATION = ",;.)";
++/** Measured: 263 list entries in 110 of 388 tracked build briefs end a path-like first token with `:`; 106 in 72 with `,` (2026-10-22 adversary M2). */
++export const PRECEDENT_TRAILING_PUNCTUATION = ",;.):";
+ /** Chosen: 65,536 bytes is about four times the largest real-brief path listing measured on 2026-10-22 and stays below Node's 1 MiB default. */
+ export const PRECEDENT_LIST_MAX_BYTES = 65_536;
+diff --git a/packages/nana-pack/lib/brief-precedent.mjs b/packages/nana-pack/lib/brief-precedent.mjs
+index 12eba07e..a9467638 100644
+--- a/packages/nana-pack/lib/brief-precedent.mjs
++++ b/packages/nana-pack/lib/brief-precedent.mjs
+@@ -21,18 +21,23 @@ function entryText(entry) {
+ 	return entry.lines.map((line, index) => index === 0 ? line.replace(LIST_PREFIX, "") : line.trim()).join(" ").trim();
+ }
+ 
++function unsafePath(value) {
++	const segments = value.split("/");
++	return !value || value.startsWith("/") || value.startsWith("~") || WINDOWS_ABSOLUTE.test(value) || segments.includes("..");
++}
++
+ function normalizeEntry(entry) {
+-	const text = entryText(entry);
++	const text = entryText(entry).replaceAll("**", "");
+ 	if (text.startsWith(PRECEDENT_NONE)) {
+ 		const reason = text.slice(PRECEDENT_NONE.length).trim();
+ 		return { kind: reason ? "none" : "invalid-none", reason, value: PRECEDENT_NONE, line: entry.line };
+ 	}
+ 	let value = text.split(/\s+/, 1)[0]?.replaceAll("`", "") ?? "";
+-	if (value && PRECEDENT_TRAILING_PUNCTUATION.includes(value.at(-1))) value = value.slice(0, -1);
++	const unsafeBeforeMarks = unsafePath(value.replaceAll("\\", "/"));
++	while (value && PRECEDENT_TRAILING_PUNCTUATION.includes(value.at(-1))) value = value.slice(0, -1);
+ 	value = value.replace(LINE_SUFFIX, "").replaceAll("\\", "/");
+ 	if (value.startsWith("./")) value = value.slice(2);
+-	const segments = value.split("/");
+-	const unsafe = !value || value.startsWith("/") || value.startsWith("~") || WINDOWS_ABSOLUTE.test(value) || segments.includes("..");
++	const unsafe = unsafeBeforeMarks || unsafePath(value);
+ 	return { kind: unsafe ? "invalid-path" : "path", value, line: entry.line };
+ }
+ 
+@@ -40,8 +45,12 @@ function normalizeEntry(entry) {
+ export function readBrief(text) {
+ 	const source = text.startsWith("\uFEFF") ? text.slice(1) : text;
+ 	const section = scanListSections(source, {
+-		headingMatches: (title) => isNamed(title, PRECEDENT_SECTION),
+-		label: `${PRECEDENT_SECTION}:`,
++		headingMatches: (title) => {
++			if (!isNamed(title, PRECEDENT_SECTION)) return false;
++			const rest = title.trim().slice(PRECEDENT_SECTION.length).trimStart();
++			return !/^[\p{L}\p{N}]/u.test(rest);
++		},
++		label: [`${PRECEDENT_SECTION}:`, `**${PRECEDENT_SECTION}:**`, `**${PRECEDENT_SECTION}**:`],
+ 	})[0] ?? null;
+ 	const featurePattern = new RegExp(`^${FEATURE_LINE_PREFIX.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(FEAT-\\d{3})\\b`);
+ 	let feature = null;
+@@ -75,7 +84,10 @@ export function checkBriefForLaunch({ briefPath, worktreeRoot, gitRunner }) {
+ 	try { parsedBrief = readBrief(readFileSync(briefPath, "utf8")); }
+ 	catch { return refusal(`cannot read ${PRECEDENT_SECTION} section from brief`); }
+ 	const precedent = parsedBrief.precedent;
+-	if (precedent === null || precedent.length === 0 || precedent.some((entry) => entry.kind === "invalid-none")) {
++	if (precedent === null) {
++		return refusal(`${PRECEDENT_SECTION} section needs a ${PRECEDENT_SECTION} heading, or a line holding only ${PRECEDENT_SECTION}:, then one entry in either form: - <path> or - ${PRECEDENT_NONE} <reason>`);
++	}
++	if (precedent.length === 0 || precedent.some((entry) => entry.kind === "invalid-none")) {
+ 		return refusal(`${PRECEDENT_SECTION} section needs one entry in either form: - <path> or - ${PRECEDENT_NONE} <reason>`);
+ 	}
+ 	let head;
+diff --git a/packages/nana-pack/lib/markdown-list-sections.mjs b/packages/nana-pack/lib/markdown-list-sections.mjs
+index 8117cab6..351ca8e1 100644
+--- a/packages/nana-pack/lib/markdown-list-sections.mjs
++++ b/packages/nana-pack/lib/markdown-list-sections.mjs
+@@ -1,16 +1,20 @@
+ /**
+  * @module packages/nana-pack/lib/markdown-list-sections.mjs
+  * @purpose Scan Markdown outside fences for named heading or label sections and their list entries.
+- * @inputs Markdown text, a heading-name predicate, and an optional exact label.
++ * @inputs Markdown text, a heading-name predicate, and optional exact plain or bold label lines.
+  * @outputs Ordered sections with source lines and list entries whose continuation lines stay grouped.
+  * @effects none
+  * @errors None; absent sections produce an empty array.
+  */
+ const HEADING = /^ {0,3}(#{1,6})\s+(.+?)\s*#*\s*$/;
+-const LIST_ITEM = /^\s*(?:[-*+]\s+|\d+[.)]\s+)/;
+ 
+ const isHeading = (line) => /^ {0,3}#{1,6}\s+/.test(line);
+-const isListItem = (line) => LIST_ITEM.test(line);
++const isListItem = (line) => /^\s*(?:[-*+]\s+|\d+[.)]\s+)/.test(line);
++const listItemDetails = (line) => {
++	const match = /^(\s*)([-*+]|\d+[.)])\s+/.exec(line);
++	if (!match) return null;
++	return { indent: match[1].length, kind: /^\d/.test(match[2]) ? "ordered" : "bullet" };
++};
+ 
+ /** Return matching list sections in document order. */
+ export function scanListSections(text, { headingMatches, label = null }) {
+@@ -36,24 +40,29 @@ export function scanListSections(text, { headingMatches, label = null }) {
+ 		candidates.push({ index: heading.index, line: heading.index + 1, kind: "heading", end });
+ 	}
+ 	if (label !== null) {
++		const labels = Array.isArray(label) ? label : [label];
+ 		for (let index = 0; index < lines.length; index++) {
+-			if (outsideFence[index] && lines[index].trim() === label) candidates.push({ index, line: index + 1, kind: "label", end: lines.length });
++			if (outsideFence[index] && labels.includes(lines[index].trim())) candidates.push({ index, line: index + 1, kind: "label", end: lines.length });
+ 		}
+ 	}
+ 	candidates.sort((left, right) => left.index - right.index);
+ 
+ 	return candidates.map((section) => {
+ 		const entries = [];
++		let firstListItem = null;
+ 		for (let index = section.index + 1; index < section.end; index++) {
+ 			if (!outsideFence[index]) continue;
+ 			if (/^\s*$/.test(lines[index])) {
+ 				if (section.kind === "label" && entries.length > 0) break;
+ 				continue;
+ 			}
+-			if (!isListItem(lines[index])) {
++			const currentListItem = listItemDetails(lines[index]);
++			if (!currentListItem) {
+ 				if (section.kind === "label") break;
+ 				continue;
+ 			}
++			if (section.kind === "label" && firstListItem && currentListItem.kind !== firstListItem.kind && currentListItem.indent <= firstListItem.indent) break;
++			if (!firstListItem) firstListItem = currentListItem;
+ 			const entryLines = [lines[index]];
+ 			let next = index + 1;
+ 			while (next < section.end && !/^\s*$/.test(lines[next]) && !isListItem(lines[next]) && !isHeading(lines[next])) {
+diff --git a/packages/nana-pack/tests/brief-check.test.mjs b/packages/nana-pack/tests/brief-check.test.mjs
+index 74df41db..861a22ae 100644
+--- a/packages/nana-pack/tests/brief-check.test.mjs
++++ b/packages/nana-pack/tests/brief-check.test.mjs
+@@ -57,8 +57,8 @@ const writeBrief = (name, text) => {
+ const runWorker = (brief) => spawnSync(process.execPath, [worker, "--poll", "0.1", "--out", out, "--lane", "alpha", "--brief", brief], {
+ 	cwd: lane, encoding: "utf8", timeout: 15_000, env,
+ });
+-const runCheck = (brief) => spawnSync(process.execPath, [briefCheck, "--brief", brief, "--tree", lane], {
+-	cwd: lane, encoding: "utf8", timeout: 15_000, env,
++const runCheck = (brief, cwd = lane) => spawnSync(process.execPath, [briefCheck, "--brief", brief, "--tree", lane], {
++	cwd, encoding: "utf8", timeout: 15_000, env,
+ });
+ const selectedLine = (stderr) => stderr.split(/\r?\n/).find((line) => line.startsWith("pi-worker: lane refused:") || line.startsWith("pi-worker: precedent:")) ?? null;
+ const cases = [
+@@ -101,3 +101,16 @@ const check = (title, pass, detail = "") => {
+ };
+ // req: R-2585
+ check("R-2585: brief-check prints what pi-worker would print for the same brief and starts nothing", ok, JSON.stringify({ observations, sharedByBoth }));
++
++const unreadableName = "passing.md";
++const unreadableTreePath = path.join(lane, unreadableName);
++const unrelatedBrief = writeBrief(unreadableName, "Precedent:\n- seed\n");
++fs.rmSync(unreadableTreePath, { force: true });
++const unreadableResult = runCheck(unreadableName, temp);
++const unreadableLines = unreadableResult.stderr.trimEnd().split(/\r?\n/);
++const expectedTriedPath = path.resolve(lane, unreadableName);
++// req: R-2621
++check("R-2621: brief-check names the brief path it tried and the base a relative brief resolves from",
++	unreadableResult.status === 1 && unreadableLines.length === 1 && unreadableLines[0].startsWith("brief-check:") &&
++	unreadableLines[0].includes(expectedTriedPath) && unreadableLines[0].includes("--tree") &&
++	fs.existsSync(unrelatedBrief) && !fs.existsSync(unreadableTreePath), unreadableResult.stderr);
+diff --git a/packages/nana-pack/tests/worker-lane.test.mjs b/packages/nana-pack/tests/worker-lane.test.mjs
+index 792df501..5d7115b1 100644
+--- a/packages/nana-pack/tests/worker-lane.test.mjs
++++ b/packages/nana-pack/tests/worker-lane.test.mjs
+@@ -49,14 +49,14 @@ function writeStub(posixScript, nodeBody) {
+ 	if (process.platform === "win32") writeFakePi(stubDir, nodeBody);
+ 	else { fs.writeFileSync(pi, posixScript); fs.chmodSync(pi, 0o755); }
+ }
+-const mainPosixScript = (withMarker) => `#!/bin/sh\n${withMarker ? `echo spawned >> "${piSpawnMarker}"\n` : ""}printf '%s\\n' "$NANA_ROLE:$NANA_WORKTREE_ROOT"\nprev=0; n=0\nfor arg in "$@"; do printf '%s\\n' "$arg"; if [ "$prev" = 1 ]; then n=$((n+1)); cp "$arg" "${path.join(temp, "prompt-")}"$n; prev=0; elif [ "$arg" = "--append-system-prompt" ]; then prev=1; fi; done\n`;
++const mainPosixScript = (withMarker) => `#!/bin/sh\n${withMarker ? `echo spawned >> "${piSpawnMarker}"\n` : ""}printf '%s\n' "$NANA_ROLE:$NANA_WORKTREE_ROOT"\nprev=0; n=0\nfor arg in "$@"; do printf '%s\n' "$arg"; if [ "$prev" = 1 ]; then n=$((n+1)); cp "$arg" "${path.join(temp, "prompt-")}"$n; prev=0; elif [ "$arg" = "--append-system-prompt" ]; then prev=1; fi; done\n`;
+ const mainNodeBody = (withMarker) => `const fs = require("node:fs");
+-${withMarker ? `fs.appendFileSync(${JSON.stringify(piSpawnMarker)}, "spawned\\n");\n` : ""}process.stdout.write(process.env.NANA_ROLE + ":" + process.env.NANA_WORKTREE_ROOT + "\\n");
++${withMarker ? `fs.appendFileSync(${JSON.stringify(piSpawnMarker)}, "spawned\n");\n` : ""}process.stdout.write(process.env.NANA_ROLE + ":" + process.env.NANA_WORKTREE_ROOT + "\n");
+ const args = process.argv.slice(2);
+ let prev = false, n = 0;
+ const promptPrefix = ${JSON.stringify(path.join(temp, "prompt-"))};
+ for (const arg of args) {
+-  process.stdout.write(arg + "\\n");
++  process.stdout.write(arg + "\n");
+   if (prev) { n++; fs.copyFileSync(arg, promptPrefix + n); prev = false; }
+   else if (arg === "--append-system-prompt") prev = true;
+ }
+@@ -185,7 +185,7 @@ check("R-2580: honest Precedent forms pass and the launch line names the checked
+ 	const subfolderBrief = path.join(lane, "brief-fixtures", "nested-brief.md");
+ 	const cases = [
+ 		["slash separators", "Precedent:\n- tracked/nested.mjs\n", 1, brief],
+-		["backslash separators", "Precedent:\n- tracked\\nested.mjs\n", 1, brief],
++		["backslash separators", "Precedent:\n- tracked\nested.mjs\n", 1, brief],
+ 		["backticks", "Precedent:\n- `seed` note\n", 1, brief],
+ 		["single line suffix", "Precedent:\n- seed:12\n", 1, brief],
+ 		["range line suffix", "Precedent:\n- tracked/nested.mjs:12-40\n", 1, brief],
+@@ -218,6 +218,77 @@ check("R-2580: honest Precedent forms pass and the launch line names the checked
+ 	});
+ })());
+ 
++// req: R-2616
++check("R-2616: a numbered step list straight after a plain Precedent list is not read as entries", (() => {
++	const passes = [
++		"Precedent:\n- seed\nSteps:\n1. Run the next step\n2. Update another thing\n",
++		"Precedent:\n- seed\n1. Run the next step\n",
++		"Precedent:\n1. seed\n2. none: second entry\nThen:\n- Run the next step\n",
++	];
++	for (const text of passes) {
++		const result = runBriefText(text);
++		const line = result.stderr.split(/\r?\n/).find((entry) => entry.startsWith("pi-worker: precedent:"));
++		if (result.status !== 0 || !fs.existsSync(piSpawnMarker) || !line?.startsWith("pi-worker: precedent:")) return false;
++	}
++	for (const text of [
++		"Precedent:\n- seed — reuse the\nreader below\n* missing.mjs\n",
++		"Precedent:\n1. seed — reuse:\n   - the parser\n2. missing.mjs\n",
++		"Precedent:\n- seed — reuse:\n  1. the parser\n- missing.mjs\n",
++	]) {
++		const result = runBriefText(text);
++		if (result.status !== 1 || fs.existsSync(piSpawnMarker) || !result.stderr.includes('"missing.mjs" is not tracked')) return false;
++	}
++	return true;
++})());
++
++// req: R-2617
++check("R-2617: a bold Precedent label line starts the Precedent section", (() => {
++	for (const label of ["**Precedent:**", "**Precedent**:"]) {
++		const result = runBriefText(`${label}\n- seed\n`);
++		if (result.status !== 0 || !fs.existsSync(piSpawnMarker) || !result.stderr.includes("1 checked at HEAD")) return false;
++	}
++	const missing = runBriefText("**Precedent:**\n- missing.mjs\n");
++	return missing.status === 1 && !fs.existsSync(piSpawnMarker) && missing.stderr.includes('"missing.mjs" is not tracked');
++})());
++
++// req: R-2618
++check("R-2618: a brief with no Precedent section is told the label stands on a line of its own", (() => {
++	const phraseChecks = ["Precedent: seed — the inline form\n", "Feature: FEAT-006 · Missing\n"].map((text) => {
++		const result = runBriefText(text);
++		return result.status === 1 && result.stderr.includes("a Precedent heading") && result.stderr.includes("a line holding only Precedent:") && result.stderr.includes("- <path>") && result.stderr.includes("- none: <reason>") && !fs.existsSync(piSpawnMarker) && !fs.existsSync(laneLockPath);
++	});
++	const empty = runBriefText("## Precedent\n\n## Done\n");
++	const actualSection = runBriefText("Precedent: the rail is one source\n\n## Precedent\n- seed\n");
++	return phraseChecks.every(Boolean) && empty.status === 1 && !empty.stderr.includes("a Precedent heading") && actualSection.status === 0 && fs.existsSync(piSpawnMarker);
++})());
++
++// req: R-2619
++check("R-2619: bold and punctuated Precedent paths are checked as the bare path", (() => {
++	const passing = [
++		"- **seed** — note", "- **`tracked/nested.mjs`**:12,", "- seed:93-100).", "- seed: the reader",
++		"- `seed`: the reader", "- seed:12: note", "- **none:** no earlier code exists",
++	];
++	for (const entry of passing) {
++		const result = runBriefText(`Precedent:\n${entry}\n`);
++		if (result.status !== 0 || !fs.existsSync(piSpawnMarker) || !result.stderr.includes("1 checked at HEAD")) return false;
++	}
++	for (const entry of ["- *.mjs", "- [seed](seed)", "- tracked/..", "- **missing.mjs**"]) {
++		const result = runBriefText(`Precedent:\n${entry}\n`);
++		if (result.status !== 1 || fs.existsSync(piSpawnMarker)) return false;
++	}
++	return true;
++})());
++
++// req: R-2620
++check("R-2620: a heading such as Precedent audit is not read as the Precedent section", (() => {
++	const bypass = runBriefText("## Precedent audit\n- missing.mjs\n\n## Precedent\n- seed\n");
++	const noSection = runBriefText("## Precedent audit\n- seed\n");
++	const parenthetical = runBriefText("## Precedent (this lane's own)\n- seed\n");
++	const dash = runBriefText("## Precedent — the reader\n- seed\n");
++	return bypass.status === 0 && fs.existsSync(piSpawnMarker) && noSection.status === 1 && noSection.stderr.includes("a Precedent heading") &&
++		parenthetical.status === 0 && dash.status === 0;
++})());
++
+ // req: R-2581
+ check("R-2581: the named feature's known-bug file follows the brief as the third prompt, and nothing follows when the feature has none", (() => {
+ 	const bugRelative = "docs/known-bugs/FEAT-006.md";
+@@ -250,7 +321,7 @@ check("R-2581: the named feature's known-bug file follows the brief as the third
+ // req: R-2578 R-2581
+ check("seal: a brief's precedent section is Precedent, its no-precedent entry starts none: and its feature line starts Feature:", (() => {
+ 	const module = path.join(root, "lib", "brief-config.mjs");
+-	const probe = spawnSync(process.execPath, ["--input-type=module", "-e", `import { PRECEDENT_SECTION, PRECEDENT_NONE, FEATURE_LINE_PREFIX, PRECEDENT_TRAILING_PUNCTUATION, PRECEDENT_LIST_MAX_BYTES } from ${JSON.stringify(pathToFileURL(module).href)}; process.exit(PRECEDENT_SECTION === "Precedent" && PRECEDENT_NONE === "none:" && FEATURE_LINE_PREFIX === "Feature: " && PRECEDENT_TRAILING_PUNCTUATION === ",;.)" && PRECEDENT_LIST_MAX_BYTES === 65536 ? 0 : 1);`], { encoding: "utf8", timeout: 5000 });
++	const probe = spawnSync(process.execPath, ["--input-type=module", "-e", `import { PRECEDENT_SECTION, PRECEDENT_NONE, FEATURE_LINE_PREFIX, PRECEDENT_TRAILING_PUNCTUATION, PRECEDENT_LIST_MAX_BYTES } from ${JSON.stringify(pathToFileURL(module).href)}; process.exit(PRECEDENT_SECTION === "Precedent" && PRECEDENT_NONE === "none:" && FEATURE_LINE_PREFIX === "Feature: " && PRECEDENT_TRAILING_PUNCTUATION === ",;.):" && PRECEDENT_LIST_MAX_BYTES === 65536 ? 0 : 1);`], { encoding: "utf8", timeout: 5000 });
+ 	return probe.status === 0;
+ })());
+ 
+@@ -524,7 +595,7 @@ check("with a larger-lane builder set, a launch with no lane size, the --lane-si
+ 
+ const laneSpawnCount = path.join(temp, "lane-spawns");
+ writeStub(`#!/bin/sh\necho spawned >> "${laneSpawnCount}"\necho output\nsleep 3\n`,
+-	`const fs = require("node:fs");\nfs.appendFileSync(${JSON.stringify(laneSpawnCount)}, "spawned\\n");\nconsole.log("output");\nsetTimeout(() => {}, 3000);\n`);
++	`const fs = require("node:fs");\nfs.appendFileSync(${JSON.stringify(laneSpawnCount)}, "spawned\n");\nconsole.log("output");\nsetTimeout(() => {}, 3000);\n`);
+ const launchTogether = () => spawn(process.execPath, [worker, "--poll", "0.1", "--out", out, "--lane", "alpha", "--brief", brief], { cwd: lane, env: { ...process.env, PATH: `${stubDir}${path.delimiter}${process.env.PATH}`, HOME: temp, PI_CODING_AGENT_DIR: defaultAgentDir }, stdio: "ignore" });
+ const lockChildren = [launchTogether(), launchTogether()];
+ await Promise.all(lockChildren.map((child) => new Promise((resolve) => child.once("close", resolve))));
+@@ -571,7 +642,7 @@ const config = await import("../bin/worker-config.mjs");
+ check("sealed lane ceiling is 28,800 seconds", config.LANE_MAX_SECS === 28_800);
+ const descendantPid = path.join(temp, "descendant.pid");
+ writeStub(`#!/bin/sh\nsleep 30 &\necho $! > "${descendantPid}"\nwait\n`,
+-	`const { spawn } = require("node:child_process");\nconst fs = require("node:fs");\nconst child = spawn(process.execPath, ["-e", "setTimeout(()=>{}, 30000)"], { stdio: "ignore" });\nfs.writeFileSync(${JSON.stringify(descendantPid)}, String(child.pid) + "\\n");\nchild.on("exit", () => process.exit(0));\n`);
++	`const { spawn } = require("node:child_process");\nconst fs = require("node:fs");\nconst child = spawn(process.execPath, ["-e", "setTimeout(()=>{}, 30000)"], { stdio: "ignore" });\nfs.writeFileSync(${JSON.stringify(descendantPid)}, String(child.pid) + "\n");\nchild.on("exit", () => process.exit(0));\n`);
+ const capped = run(lane, ["--lane", "alpha", "--brief", brief, "--max-secs", "1", "--stall-secs", "10"]);
+ // req: R-963
+ check("max-secs override kills and names the lane wall-clock ceiling", capped.status === 1 && /wall-clock ceiling 1s reached/.test(capped.stderr));

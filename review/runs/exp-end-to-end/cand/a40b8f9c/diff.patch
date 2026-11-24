@@ -1,0 +1,727 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 139d4b9b..484a6976 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -3488,9 +3488,12 @@ Read by: A-098 · code: apps/bench/lib/anatomy-labels.mjs
+ 
+ | ID | Requirement | Status | Evidence |
+ |---|---|---|---|
+-| R-3640 | When segmenting Claude Code seat transcripts, anatomy shall retain only configured payload fields under their kind and delivery class with per-type coverage, recognizing imported hook status labels and attributing commandless additional context to the preceding same-event hook kind or hook-other. | implemented | `apps/bench/test/anatomy-seat.test.mjs::R-3640: payload fields kinds delivery and coverage`, `apps/bench/test/anatomy-seat.test.mjs::R-3640: seal seat extraction policy`, `apps/bench/test/anatomy-seat.test.mjs::R-3640: public hook labels and commandless attribution` |
++| R-3640 | When segmenting Claude Code seat transcripts, anatomy shall retain only configured payload fields under their kind and delivery class with per-type coverage, recognizing imported hook status labels and attributing commandless additional context to its start window's one context producer kind or hook-other. | implemented | `apps/bench/test/anatomy-seat.test.mjs::R-3640: payload fields kinds delivery and coverage`, `apps/bench/test/anatomy-seat.test.mjs::R-3640: seal seat extraction policy`, `apps/bench/test/anatomy-seat.test.mjs::R-3640: public hook labels and commandless attribution` |
+ | R-3641 | When start signals co-occur, anatomy shall coalesce boundary, summary and compact hooks across bookkeeping and attachments until assistant work, owner turns, tool results, queued commands or prompt hooks close the window, marking subsequent payload as turn. | implemented | `apps/bench/test/anatomy-seat.test.mjs::R-3641: coalesced starts and turn phases`, `apps/bench/test/anatomy-seat.test.mjs::R-3641: realistic compact attachment order` |
+ | R-3642 | When transcripts repeat UUIDs across resumes or forks, anatomy shall separate inherited payload from uniquely owned corpus payload with order-invariant sessions and counted skips. | implemented | `apps/bench/test/anatomy-seat.test.mjs::R-3642: inherited sessions order invariance and skips` |
++| R-3682 | When a start window contains one context producer kind, anatomy shall attribute commandless SessionStart context to that kind regardless of order, suffix or invocation ID, conserving report characters. | implemented | `apps/bench/test/anatomy-seat.test.mjs::R-3682: real-shaped window attribution conserves characters` |
++| R-3683 | When commandless SessionStart context has no successful producer in its window or has multiple producer kinds, anatomy shall retain hook-other without reaching across closed windows and count one ambiguity only for multiple kinds. | implemented | `apps/bench/test/anatomy-seat.test.mjs::R-3683: unresolved failed closed and competing producers never guess` |
++| R-3684 | When attributing commandless context, anatomy shall use producer labels and window rather than payload text or lengths, deduplicating only against the resolved producer and never counting stdout. | implemented | `apps/bench/test/anatomy-seat.test.mjs::R-3684: labels not text and producer-only dedupe` |
+ | R-3643 | When hooks or queued prompts have multiple representations, anatomy shall correlate by window and invocation while retaining separate deliveries and counted ambiguity. | implemented | `apps/bench/test/anatomy-seat.test.mjs::R-3643: hook invocation and queued owner identity` |
+ | R-3644 | When the seat calls tools, anatomy shall classify calls and partition result characters conservatively across their read classes. | implemented | `apps/bench/test/anatomy-seat.test.mjs::R-3644: seat tool classes conserve result characters`, `apps/bench/test/anatomy-seat.test.mjs::R-3644: seal seat class functions` |
+ | R-3645 | When reporting role contexts, anatomy shall count all retained kind characters and distinguish repeated delivery, exact duplicate payload and normalized duplicate units with named denominators. | implemented | `apps/bench/test/anatomy-seat.test.mjs::R-3645: complete kind totals and distinct repeat denominators` |
+diff --git a/apps/bench/lib/anatomy-config.mjs b/apps/bench/lib/anatomy-config.mjs
+index dcfc848c..0e6d69e9 100644
+--- a/apps/bench/lib/anatomy-config.mjs
++++ b/apps/bench/lib/anatomy-config.mjs
+@@ -111,8 +111,11 @@ export const SEAT_POLICY = Object.freeze({
+  rules: ['nana-soul', 'nana-standards', 'nana-writing', 'nana-rulings'], splitters: { tools: 'toolsAdded' },
+  instructions: { User: 'user-rules-other', Project: 'project-instructions', AutoMem: 'auto-memory' },
+  hooks: [['nana-objective', 'objective'], ['nana-adoption', 'adoption'], ['nana-roster-notice', 'roster-notice']],
++ // Contract 2026-11-02, roster-notice plan / R-3682..R-3684:
++ // nana-roster-notice emits hookSpecificOutput.additionalContext; other starts print text.
++ contextHooks: ['roster-notice'],
+  starts: ['startup', 'resume', 'clear', 'compact'], standing: ['system-prompt', 'project-instructions', 'auto-memory', 'user-rules-other', 'tools', 'environment'],
+- correlation: { invocation: 'toolUseID', envelope: 'additionalContext', human: 'humanTurn' },
++ correlation: { invocation: 'toolUseID', envelope: 'additionalContext', nestedEnvelope: 'hookSpecificOutput.additionalContext', human: 'humanTurn' },
+  tools: { read: 'Read', grep: 'Grep', find: 'Glob', bash: 'Bash', delegation: ['Agent', 'Task'], web: ['WebFetch', 'WebSearch'], skill: ['Skill'], write: ['Edit', 'Write', 'NotebookEdit'] },
+ });
+ // Chosen 2026-11-02, O3 / R-3644: seat-only classes never widen builder rows.
+diff --git a/apps/bench/lib/anatomy-seat.mjs b/apps/bench/lib/anatomy-seat.mjs
+index d33166c8..e91f9b77 100644
+--- a/apps/bench/lib/anatomy-seat.mjs
++++ b/apps/bench/lib/anatomy-seat.mjs
+@@ -58,7 +58,7 @@ const compare = (a, b) => { const x = rank(a), y = rank(b); return (x[0] === y[0
+  * Physical resume copies and forks retain their inherited prefixes separately.
+  * Parent edges break timestamp ties, so a tool result cannot precede its call.
+  */
+-export async function extractSeatContexts({ repo, projects }) {
++export async function extractSeatContexts({ repo, projects, policy = P }) {
+  const skipped = [], observe = row => skipped.push(row);
+  const files = transcriptFiles(projects, name => name === projectKey(path.resolve(repo)), { observe });
+  const owners = new Map(), descriptions = [];
+@@ -124,9 +124,8 @@ export async function extractSeatContexts({ repo, projects }) {
+    current.parts.push(p); if (inherited) current.inheritedChars += raw.length;
+    return p;
+   };
+-  // Correlation is per window and tool invocation, never corpus-wide text dedupe.
++  // Commandless attribution uses complete start windows, never adjacency or ids.
+   const windows = new Map();
+-  let precedingHook;
+   for (const e of sorted) {
+    if (boundaryOf(e)) {
+     const start = startKind(e);
+@@ -151,10 +150,10 @@ export async function extractSeatContexts({ repo, projects }) {
+      }
+     } else if (type === 'hook_success' || type === 'hook_additional_context') {
+      const raw = mark(strings(a.content)), event = hookEvent(a);
+-     const previous = precedingHook && hookEvent(precedingHook) === event &&
+-      (!a[P.correlation.invocation] || !precedingHook[P.correlation.invocation] || a[P.correlation.invocation] === precedingHook[P.correlation.invocation]) ? precedingHook : undefined;
+-     const kind = event === 'UserPromptSubmit' ? 'knowledge-pull' : hookKind(type === 'hook_additional_context' && !a.command ? previous ?? a : a);
+-     const p = push(kind, raw, e, { delivery: 'recorded-input', identity: a.command ?? kind, hook: { type, event, invocation: a[P.correlation.invocation] } });
++     const commandless = type === 'hook_additional_context' && !a.command;
++     const kind = event === 'UserPromptSubmit' ? 'knowledge-pull' : hookKind(a);
++     const labelled = hookLabels.some(h => h.entry.statusMessage === a.command);
++     const p = push(kind, raw, e, { delivery: 'recorded-input', identity: a.command ?? kind, hook: { type, event, commandless, producer: labelled && policy.contextHooks.includes(kind), invocation: a[P.correlation.invocation] } });
+      if (sessionHook(a) && window) { const group = windows.get(current) ?? []; group.push(p); windows.set(current, group); }
+     } else if (type === 'hook_cancelled') {
+      push('knowledge-pull', '', e, { reason: 'timed-out' }); current.events.push({ reason: 'timed-out', inherited });
+@@ -169,7 +168,6 @@ export async function extractSeatContexts({ repo, projects }) {
+      push(name, mark(fields.flatMap(key => field(a, key.split('.')))), e, { delivery });
+     } else push('attachment-other', '', e);
+    }
+-   precedingHook = ['hook_success', 'hook_additional_context'].includes(type) ? (a.command ? a : undefined) : undefined;
+    if (e.isCompactSummary) push('compaction-summary', textOnly(e), e, { delivery: 'recorded-input' });
+    else if (ownerTurn(e)) {
+     const p = push('owner', textOnly(e), e, { delivery: 'recorded-input', identity: e.uuid ?? `${current.id}:p${current.parts.length}`, uuid: e.uuid });
+@@ -187,13 +185,26 @@ export async function extractSeatContexts({ repo, projects }) {
+   for (const [c, group] of windows) {
+    const removed = new Set();
+    for (const add of group.filter(p => p.hook.type === 'hook_additional_context')) {
+-    const candidates = group.filter(p => p.hook.type === 'hook_success' && p.hook.event === add.hook.event && (!p.hook.invocation || !add.hook.invocation || p.hook.invocation === add.hook.invocation));
++    let candidates;
++    if (add.hook.commandless) {
++     candidates = group.filter(p => p.hook.type === 'hook_success' && p.hook.producer);
++     const kinds = new Set(candidates.map(p => p.name));
++     if (kinds.size !== 1) {
++      if (kinds.size > 1) c.ambiguous.push({ reason: 'hook-correlation', inherited: add.inherited });
++      continue;
++     }
++     add.name = add.identity = candidates[0].name;
++     const prefix = `${c.id}:p${c.parts.indexOf(add)}`;
++     add.spans = segmentPart(add.raw, P.splitters[add.name] ?? add.name, prefix);
++    } else {
++     candidates = group.filter(p => p.hook.type === 'hook_success' && p.hook.event === add.hook.event && (!p.hook.invocation || !add.hook.invocation || p.hook.invocation === add.hook.invocation));
++    }
+     const matches = candidates.filter(p => {
+-     let envelope; try { envelope = JSON.parse(p.raw)?.[P.correlation.envelope]; } catch { /* raw output */ }
+-     return p.raw.includes(add.raw) || (typeof envelope === 'string' && envelope.includes(add.raw));
++     let envelope; try { envelope = JSON.parse(p.raw); } catch { /* raw output */ }
++     return p.raw.includes(add.raw) || [P.correlation.envelope, P.correlation.nestedEnvelope].some(key => field(envelope, key.split('.')).some(value => value.includes(add.raw)));
+     });
+-    if (matches.length === 1) removed.add(add);
+-    else if (matches.length > 1 || candidates.length > 1) c.ambiguous.push({ reason: 'hook-correlation', inherited: add.inherited });
++    if (matches.length === 1 || (add.hook.commandless && matches.length > 0)) removed.add(add);
++    else if (matches.length > 1 || (!add.hook.commandless && candidates.length > 1)) c.ambiguous.push({ reason: 'hook-correlation', inherited: add.inherited });
+    }
+    c.parts = c.parts.filter(p => !removed.has(p));
+   }
+diff --git a/apps/bench/test/anatomy-seat.test.mjs b/apps/bench/test/anatomy-seat.test.mjs
+index 7aab7545..70f9ddfb 100644
+--- a/apps/bench/test/anatomy-seat.test.mjs
++++ b/apps/bench/test/anatomy-seat.test.mjs
+@@ -12,6 +12,7 @@ import fs from 'node:fs';
+ import os from 'node:os';
+ import path from 'node:path';
+ import { spawnSync } from 'node:child_process';
++import { extractSeatContexts } from '../lib/anatomy-seat.mjs';
+ import { runAnatomy } from '../lib/anatomy.mjs';
+ import { entriesIn } from '../../../packages/nana-pack/lib/claude-transcript.mjs';
+ import { projectKey } from '../../../packages/nana-setup/lib/project-key.mjs';
+@@ -137,12 +138,69 @@ await test('R-3640: public hook labels and commandless attribution', async () =>
+  for (const [i, h] of hooks.entries()) {
+   const s = await segment(fixture([{ rows: [hook('success', 'startup', { command: h.entry.statusMessage }),
+    attachment('hook_additional_context', { hookEvent: 'SessionStart', content: 'additional' })] }]));
+-  assert.deepEqual(parts(s).map(p => p.name), [expected[i], expected[i]]);
++  assert.deepEqual(parts(s).map(p => p.name), [expected[i], expected[i] === 'roster-notice' ? 'roster-notice' : 'hook-other']);
+  }
+  const s = await segment(fixture([{ rows: [attachment('hook_additional_context', { hookEvent: 'SessionStart', content: 'orphan' })] }]));
+  assert.equal(parts(s)[0].name, 'hook-other');
+ });
+ 
++const publicHooks = desiredHooks({ hooksDir: '', repoRoot: '' }).filter(h => h.event === 'SessionStart');
++const labelledHook = (kind, content = '', source = 'compact', extra = {}) => hook(content, source, { command: publicHooks.find(h => h.marker.includes(`nana-${kind}.`)).entry.statusMessage, toolUseID: 'group', ...extra });
++const commandless = (content, extra = {}) => attachment('hook_additional_context', { hookEvent: 'SessionStart', hookName: 'SessionStart', toolUseID: 'unrelated', content, ...extra });
++
++// req: R-3682
++await test('R-3682: real-shaped window attribution conserves characters', async () => {
++ for (const source of ['compact', 'startup', 'clear']) for (const early of [false, true]) {
++  const context = 'synthetic roster context';
++  const rows = [labelledHook('shared-memory', 'memory', source), labelledHook('roster-notice', '', source, { stdout: JSON.stringify({ hookSpecificOutput: { additionalContext: context } }) }), labelledHook('adoption', 'adoption', source), labelledHook('objective', 'objective', source)];
++  rows.splice(early ? 1 : rows.length, 0, commandless(context));
++  const s = await segment(fixture([{ rows }])), r = await report(s);
++  assert.equal(parts(s).find(p => p.raw === context)?.name, 'roster-notice', 'M1 resolved producer kind');
++  assert.equal(s.contexts.length, 1); assert.equal(s.contexts[0].start, source);
++  assert(parts(s).every(p => p.phase === 'standing'));
++  assert.equal(r.kinds.find(k => k.kind === 'roster-notice').chars, context.length, 'M1 report roster characters');
++  assert.equal(size(parts(s), 'objective'), 'objective'.length);
++  assert.equal(r.totals.recordedInputChars, context.length + 'memoryadoptionobjective'.length, 'M1 conserved total');
++  assert.deepEqual(assembleParts(s.contexts[0]).parts.map(p => p.text), parts(s).map(p => p.raw));
++ }
++});
++
++// req: R-3683
++await test('R-3683: unresolved failed closed and competing producers never guess', async () => {
++ for (const toolUseID of [undefined, 'group', 'different']) {
++  const s = await segment(fixture([{ rows: [labelledHook('objective', '', 'startup', { stdout: 'plain output\n' }), commandless('unresolved', { toolUseID })] }]));
++  assert.equal(parts(s).find(p => p.raw === 'unresolved').name, 'hook-other', `M2 no producer ${toolUseID ?? 'missing'}`);
++ }
++ const failed = labelledHook('roster-notice'); failed.attachment.type = 'hook_non_blocking_error';
++ const s = await segment(fixture([{ rows: [failed, hook('', 'compact', { command: 'foreign', stdout: '{"additionalContext":"notice"}' }), commandless('notice')] }]));
++ assert.equal(parts(s).find(p => p.raw === 'notice').name, 'hook-other', 'M2 failed and foreign hooks');
++ const closed = await segment(fixture([{ rows: [labelledHook('roster-notice'), assistant(), commandless('later')] }]));
++ assert.equal(closed.contexts.length, 2); assert.deepEqual(closed.contexts.map(c => c.start), ['compact', 'unknown']);
++ assert.equal(parts(closed).find(p => p.raw === 'later').name, 'hook-other', 'M2 closed window');
++ assert.equal(parts(closed).find(p => p.raw === 'later').phase, 'standing');
++ const competing = await segment(fixture([{ rows: [labelledHook('roster-notice'), commandless('ambiguous', { toolUseID: undefined }), labelledHook('objective')] }]), { adapters: { 'claude-code:seat': args => extractSeatContexts({ ...args, policy: { ...C.SEAT_POLICY, contextHooks: ['roster-notice', 'objective'] } }) } });
++ assert.equal(parts(competing).find(p => p.raw === 'ambiguous').name, 'hook-other', 'M2 competing producer kinds');
++ assert.equal(competing.contexts.flatMap(c => c.ambiguous).filter(a => a.reason === 'hook-correlation').length, 1, 'M2 exactly one ambiguity');
++});
++
++// req: R-3684, R-3643
++await test('R-3684: labels not text and producer-only dedupe', async () => {
++ for (const context of ['objective', 'shared memory', 'other content\r\n \t']) {
++  const s = await segment(fixture([{ rows: [labelledHook('roster-notice', '', 'startup', { stdout: JSON.stringify({ hookSpecificOutput: { additionalContext: context } }) }), labelledHook('objective', `prefix ${context} suffix`, 'startup'), commandless(context, { toolUseID: undefined })] }])), r = await report(s);
++  assert.equal(parts(s).find(p => p.raw === context)?.name, 'roster-notice', 'M3 objective overlap cannot remove roster');
++  assert.equal(size(parts(s), 'objective'), `prefix ${context} suffix`.length);
++  assert.equal(r.totals.recordedInputChars, context.length + `prefix ${context} suffix`.length, 'M3 stdout uncounted');
++  const swapped = await segment(fixture([{ rows: [labelledHook('objective', '', 'startup', { stdout: context }), commandless(context)] }]));
++  assert.equal(parts(swapped)[1].name, 'hook-other', 'M3 label swap changes attribution');
++ }
++ for (const envelope of [{ additionalContext: 'duplicate' }, { hookSpecificOutput: { additionalContext: 'duplicate' } }]) {
++  const raw = JSON.stringify(envelope);
++  const s = await segment(fixture([{ rows: [labelledHook('roster-notice', raw), commandless('duplicate')] }]));
++  assert.equal(parts(s).length, 1, 'M3 producer envelope dedupes once');
++  assert.equal(size(parts(s), 'roster-notice'), raw.length);
++ }
++});
++
+ // req: R-3642
+ await test('R-3642: inherited sessions order invariance and skips', async () => {
+  const prefix = [{ ...snapshot('system'), uuid: 'shared-system', timestamp: '2026-01-01T00:00:00Z' }, user('prefix', { uuid: 'shared-owner', timestamp: '2026-01-01T00:00:01Z' })];
+@@ -166,11 +224,12 @@ await test('R-3643: hook invocation and queued owner identity', async () => {
+  const q = s => attachment('queued_command', { prompt: s, humanTurn: true });
+  const s = await segment(fixture([{ rows: [snapshot('s'), hook('same', 'startup', { toolUseID: 'h1' }), additional('same', 'h1'), hook('{"additionalContext":"json"}', 'startup', { toolUseID: 'h2' }), additional('json', 'h2'), user('one'), hook('same', 'resume', { toolUseID: 'h3' }), user('two'), hook('changed', 'resume', { toolUseID: 'h4' }), hook('a', 'resume'), hook('b', 'resume'), additional('unsettled'), q('queued'), user('queued'), q('absent'), user('repeat'), user('repeat')] }]));
+  const r = await report(s);
+- assert.equal(size(parts(s), 'objective'), 4 + 28 + 4 + 7 + 1 + 1 + 9);
+- assert.equal(r.repeats.repeatedDelivery.chars, 4 + 7 + 1 + 1);
++ assert.equal(size(parts(s), 'objective'), 4 + 28 + 4 + 7 + 1 + 1);
++ assert.equal(r.repeats.repeatedDelivery.chars, 4 + 7 + 1 + 1 + 9);
+  assert.equal(r.ownerTurns, 6); assert.equal(r.events.find(e => e.reason === 'queued-unmatched').count, 1);
+- assert.equal(r.ambiguous.find(e => e.reason === 'hook-correlation').count, 1);
+- assert.equal(parts(s).filter(p => p.raw === 'same').length, 2);
++ assert.equal(r.ambiguous.find(e => e.reason === 'hook-correlation'), undefined);
++ assert.equal(size(parts(s), 'hook-other'), 4 + 4 + 9);
++ assert.equal(parts(s).filter(p => p.raw === 'same').length, 3);
+ });
+ 
+ // req: R-3644
+@@ -278,8 +337,9 @@ await test('R-3640: seal seat extraction policy', () => {
+   rules: ['nana-soul', 'nana-standards', 'nana-writing', 'nana-rulings'], splitters: { tools: 'toolsAdded' },
+   instructions: { User: 'user-rules-other', Project: 'project-instructions', AutoMem: 'auto-memory' },
+   hooks: [['nana-objective', 'objective'], ['nana-adoption', 'adoption'], ['nana-roster-notice', 'roster-notice']],
++  contextHooks: ['roster-notice'],
+   starts: ['startup', 'resume', 'clear', 'compact'], standing: ['system-prompt', 'project-instructions', 'auto-memory', 'user-rules-other', 'tools', 'environment'],
+-  correlation: { invocation: 'toolUseID', envelope: 'additionalContext', human: 'humanTurn' },
++  correlation: { invocation: 'toolUseID', envelope: 'additionalContext', nestedEnvelope: 'hookSpecificOutput.additionalContext', human: 'humanTurn' },
+   tools: { read: 'Read', grep: 'Grep', find: 'Glob', bash: 'Bash', delegation: ['Agent', 'Task'], web: ['WebFetch', 'WebSearch'], skill: ['Skill'], write: ['Edit', 'Write', 'NotebookEdit'] },
+  });
+ });
+diff --git a/docs/code-map.md b/docs/code-map.md
+index e1955040..c9a6cbc9 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -120,7 +120,7 @@ The desk, the bench and this repo's own scripts — the entry points. They may i
+ - **outputs** — Segmented contexts, private evidence aliases and counts-only skip denominators.
+ - **effects** — disk (explicit transcript roots only)
+ - **errors** — Read failures propagate to the sanitized CLI boundary.
+-- **callers** — `apps/bench/lib/anatomy.mjs`
++- **callers** — `apps/bench/lib/anatomy.mjs`, `apps/bench/test/anatomy-seat.test.mjs`
+ - **callees** — `apps/bench/lib/anatomy-config.mjs`, `apps/bench/lib/anatomy-pulls.mjs`, `apps/bench/lib/anatomy-spans.mjs`, `packages/nana-pack/lib/claude-transcript.mjs`, `packages/nana-pack/lib/memory-making-config.mjs`, `packages/nana-pack/lib/memory-making.mjs`, `packages/nana-pack/lib/memory-replay-config.mjs`, `packages/nana-setup/lib/project-key.mjs`, `packages/nana-setup/lib/settings.mjs`
+ 
+ ### `apps/bench/lib/anatomy-sessions.mjs`
+@@ -317,7 +317,7 @@ The desk, the bench and this repo's own scripts — the entry points. They may i
+ - **effects** — disk (OS-temp fixtures), process (bounded synthetic git)
+ - **errors** — Assertions set exit 1 and print only source locations.
+ - **callers** — —
+-- **callees** — `apps/bench/lib/anatomy-config.mjs`, `apps/bench/lib/anatomy-measures.mjs`, `apps/bench/lib/anatomy-spans.mjs`, `apps/bench/lib/anatomy.mjs`, `apps/bench/test/tmp-dir.mjs`, `packages/nana-pack/lib/claude-transcript.mjs`, `packages/nana-setup/lib/project-key.mjs`, `packages/nana-setup/lib/settings.mjs`
++- **callees** — `apps/bench/lib/anatomy-config.mjs`, `apps/bench/lib/anatomy-measures.mjs`, `apps/bench/lib/anatomy-seat.mjs`, `apps/bench/lib/anatomy-spans.mjs`, `apps/bench/lib/anatomy.mjs`, `apps/bench/test/tmp-dir.mjs`, `packages/nana-pack/lib/claude-transcript.mjs`, `packages/nana-setup/lib/project-key.mjs`, `packages/nana-setup/lib/settings.mjs`
+ 
+ ### `apps/bench/test/anatomy.test.mjs`
+ 
+diff --git a/docs/requirements-tree.md b/docs/requirements-tree.md
+index 1b7f7dce..3d84b59f 100644
+--- a/docs/requirements-tree.md
++++ b/docs/requirements-tree.md
+@@ -357,7 +357,7 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+     Reads: A-003, A-015, A-046, A-006, A-030, A-032, A-033
+ - **CAP-08 · Evaluate agent choices with credible evidence**
+   Purpose: Run controlled studies and interpret results without confusing missing measurement with success.
+-  Parent: — · Rows: 132 · IDs: R-500–R-543, R-545–R-577, R-691–R-699, R-1095, R-1500–R-1504, R-1520, R-2517, R-2770–R-2772, R-3270–R-3278, R-3390–R-3406, R-3640–R-3648
++  Parent: — · Rows: 135 · IDs: R-500–R-543, R-545–R-577, R-691–R-699, R-1095, R-1500–R-1504, R-1520, R-2517, R-2770–R-2772, R-3270–R-3278, R-3390–R-3406, R-3640–R-3648, R-3682–R-3684
+   Kind: product
+   Deliverables: R-509, R-532, R-507, R-535, R-536, R-694, R-3270, R-3390
+   - **FEAT-034 · Define reproducible comparisons**
+@@ -397,7 +397,7 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+     Purpose: Split real builder and seat contexts into units labelled by function, report recorded kinds and fetches, and keep spans for later cut or staged replay.
+     Status: active
+     Also applies: —
+-    Parent: CAP-08 · Rows: 35 · IDs: R-3270–R-3278, R-3390–R-3406, R-3640–R-3648
++    Parent: CAP-08 · Rows: 38 · IDs: R-3270–R-3278, R-3390–R-3406, R-3640–R-3648, R-3682–R-3684
+     Artifacts: A-092, A-098
+ 
+ | ID | Home | Also applies to | Count |
+diff --git a/docs/reviews/seat-anatomy-roster-notice-2026-11-02/build-1-green.txt b/docs/reviews/seat-anatomy-roster-notice-2026-11-02/build-1-green.txt
+new file mode 100644
+index 00000000..396a33b8
+--- /dev/null
++++ b/docs/reviews/seat-anatomy-roster-notice-2026-11-02/build-1-green.txt
+@@ -0,0 +1,126 @@
++
++COMMAND node apps/bench/test/anatomy-seat.test.mjs
++PASS R-3640: payload fields kinds delivery and coverage
++PASS R-3641: coalesced starts and turn phases
++PASS R-3641: realistic compact attachment order
++PASS R-3640: public hook labels and commandless attribution
++PASS R-3682: real-shaped window attribution conserves characters
++PASS R-3683: unresolved failed closed and competing producers never guess
++PASS R-3684: labels not text and producer-only dedupe
++PASS R-3642: inherited sessions order invariance and skips
++PASS R-3643: hook invocation and queued owner identity
++PASS R-3644: seat tool classes conserve result characters
++PASS R-3645: complete kind totals and distinct repeat denominators
++PASS R-3646: correction joins distinguish all outcomes and sources
++PASS R-3647: every seat command keeps tripwires private
++PASS R-3648: reusable adapters labels and builder golden regression
++PASS R-3640: seal seat extraction policy
++PASS R-3644: seal seat class functions
++seat anatomy: 16/16 checks passed
++exit 0
++
++COMMAND node apps/bench/test/anatomy.test.mjs
++PASS R-3270: pushed parts and recorded attempts preserve committed context
++PASS R-3271: configured labels and fence-aware spans tile exact input
++PASS R-3272: counts shares oversize duplicates sizes and zero supply
++synthetic subcommands 5; unsafe writers 3; private-text leaks 0
++PASS R-3273: all writers refuse unsafe output and all printers keep text private
++PASS R-3274: assembly uses spans and preserves whole cut and staged text
++PASS R-3275: wrapped and dedicated pulls count exact calls chars and functions
++PASS R-3276: blinded seeded sample and three-pair agreement reject unequal ids
++PASS R-3277: one complete count row per build sums attempt usage
++PASS R-3278: seal oversize threshold is 3000 UTF-16 chars
++anatomy: 9/9 checks passed
++exit 0
++
++COMMAND node apps/bench/test/anatomy-labels.test.mjs
++PASS R-3390: distinct blind texts are labelled once
++PASS R-3391: bounded batches charge unknown usage and print progress
++PASS R-3392: malformed batches are rejected whole
++PASS R-3393: unsafe destinations and echoed text stay private
++PASS R-3394: capped and killed runs resume only missing keys
++PASS R-3395: changed model or prompt refuses resume
++PASS R-3396: consecutive failure stop resets after success
++PASS R-3397: seal label model
++PASS R-3397: seal label effort
++PASS R-3398: seal system prompt hash
++PASS R-3391: seal batch unit limit
++PASS R-3391: seal batch char limit
++PASS R-3391: seal run token cap
++PASS R-3391: seal unknown usage charge
++PASS R-3391: seal progress interval
++PASS R-3396: seal failure streak
++PASS R-3390: seal order seed
++PASS R-3394: seal label file
++PASS R-3395: seal manifest file
++PASS R-3399: model pairs map normalized keys and preserve rule pairs
++PASS R-3400: weights count heavy keys once and expose disputed weight
++PASS R-3401: dual minima seeded ids and heavy boundary make blind sheets
++PASS R-3402: model shares have occurrence and per-part distinct denominators
++PASS R-3403: all report readers follow model labels and mark mixed pulls
++PASS R-3404: context dependence short raw boundary and empty counts
++PASS R-3405: readers refuse damage privately without changing files
++PASS R-3406: two sheet pairs pool every function once per key
++PASS R-3401: seal label sample minimum
++PASS R-3401: seal label heavy minimum
++PASS R-3404: seal label short chars
++anatomy labels: 30/30 checks passed
++exit 0
++
++COMMAND node packages/nana-pack/tests/test-runner.test.mjs
++PASS collects every test file directly under a package tests dir 
++PASS collection does not recurse and takes only .test.mjs files 
++PASS a path segment named fixtures is never collected 
++PASS each file runs with --experimental-strip-types from its package dir 
++PASS each file gets a fresh temp HOME and USERPROFILE, not the real one 
++PASS the temp HOME is per file, not shared between files 
++PASS every child disables git auto gc without replacing caller git config entries 
++PASS a failing file's TMPDIR and leaked contents are removed 
++PASS a file that exits non-zero is FAIL and the run exits 1 
++PASS a file killed by a signal is FAIL, naming its exit code (win32 has no signal to report) 
++PASS a FAIL line from an exit-0 file is a WARN and does not flip the verdict 
++PASS an exit-0 file that printed only SKIP lines is FAIL without a declared precondition 
++PASS a silent exit-0 file is FAIL without a declared precondition 
++PASS without --verbose a passing file's output is hidden and a failing file's diagnostic lines are shown 
++PASS in non-verbose mode a failing file prints its first 20 failing check lines 
++PASS one line per file, then a totals line with both tallies, exiting 1 on a failure 
++PASS each test gets a unique TMPDIR and the runner removes leaked temp contents 
++PASS ambient NANA_ vars are scrubbed from the child env and NANA_TEST_ knobs are kept 
++PASS PI_CODING_AGENT_DIR is scrubbed too and the rest of PI_ is left alone 
++PASS CLAUDE_CONFIG_DIR is scrubbed from the child env 
++PASS a file whose declared skip condition does not hold runs instead of skipping 
++PASS study tasks SKIP only when their declared extension prerequisite is absent 
++PASS study tasks run when their declared extension prerequisite exists 
++PASS R-1986: checkout spelling skips exactly when the temporary volume has no second letter-case spelling 
++PASS a substring argument runs only the files whose repo-relative path contains it 
++PASS --verbose streams a passing file's own output 
++PASS no match says so, exits 1, and still removes its scratch dir 
++PASS NANA_TEST_TIMEOUT_MS sets the per-file timeout and a timed-out file is FAIL 
++PASS the timeout kill takes the child's whole process tree with it 
++PASS the scratch dir is removed after the run 
++PASS a timed-out file's TMPDIR and leaked contents are removed 
++PASS tracked mutation fails naming the tracked file while untracked files do not appear 
++PASS tracked mutation is detected when the file was already dirty before the run 
++PASS staging an already-dirty tracked file is detected without a working-tree change 
++PASS after a child exits the runner waits only a bounded drain for stdio to close 
++PASS termination cleans the active process tree and runner temp roots (external signals on POSIX; handler trigger on Windows) 
++PASS --self-test adds the runner's own fixtures, each gets its expected verdict, and the run exits non-zero 
++PASS NANA_TEST_SELFTEST=1 is the same as --self-test 
++PASS R-1270: with the coverage knob unset, the runner prints no knob line, writes no record or completion file, and passes the caller's NODE_V8_COVERAGE and NODE_OPTIONS unchanged, absent or set 
++PASS R-2546: with the record knob set, the runner writes one run record with every file's label, seconds and cause, each unnamed failure, the exit code, wall seconds, job count, platform and coverage 
++PASS R-2753: the run record names the default per-file time limit the runner applied 
++PASS R-3433: whole-run records carry the actual path filters, empty for an unfiltered run 
++PASS R-2880: a record-fixture file that passes after 1 second is labelled PASS with no cause, and the file that outlives the record limit is labelled FAIL timed out, serial and parallel 
++PASS seal: the record fixture's per-file limit is 5 seconds, its slow file passes after 1 second and its timing-out file ends itself after 25 seconds 
++PASS the source check detects direct mkdtemp calls while ignoring only generated leak fixtures 
++PASS the shared temp helper removes its registered root when the process exits 
++PASS R-2666: a finished file whose temp folder stays busy gets one FAIL line naming the file, the folder and the code, counts as one failure, and every other file still runs, serial and parallel 
++PASS seal: a finished file's temp folder removal retries 5 times on a 100 ms step 
++PASS R-1380: win32 SKIPs each file on the declared Windows skip list with its reason and never starts it 
++PASS R-1381: off win32 each file on the declared Windows skip list runs 
++PASS R-1382: win32 still runs each desk and bench file off the declared Windows skip list 
++PASS R-1383: the declared Windows skip list names only collected desk and bench test files 
++PASS R-1521: the declared Windows skip list names no bench test file 
++
++all checks passed
++exit 0
+diff --git a/docs/reviews/seat-anatomy-roster-notice-2026-11-02/build-1-report.md b/docs/reviews/seat-anatomy-roster-notice-2026-11-02/build-1-report.md
+new file mode 100644
+index 00000000..90894671
+--- /dev/null
++++ b/docs/reviews/seat-anatomy-roster-notice-2026-11-02/build-1-report.md
+@@ -0,0 +1,58 @@
++# Build 1 technical record
++
++## Scope and rows
++
++Feature FEAT-042. Amended R-3640; implemented R-3682, R-3683 and R-3684 with backticked test-title evidence. Requirements changed before tagged tests; tests ran against unchanged baseline implementation before code changed.
++
++Baseline: `68a616bc35605e23d93955e8b40262e27115b843` (HEAD and origin/main at build start).
++
++## Implementation
++
++- `apps/bench/lib/anatomy-config.mjs`: sealed `contextHooks: ['roster-notice']` and nested envelope path, with contract provenance.
++- `apps/bench/lib/anatomy-seat.mjs`: retain imported `desiredHooks` labels and existing `hookKind`; a producer requires a recognized public SessionStart label and configured producer kind. Failed hooks and foreign labels do not qualify.
++- Remove adjacency correlation. Resolve commandless context after collecting its whole start window. Exactly one producer kind attributes; zero stays hook-other; multiple kinds stay hook-other with one ambiguity per entry. Invocation IDs do not participate.
++- O1: mutate name and identity, re-segment spans with the original part prefix. This avoids changing order, phase, delivery or inheritance.
++- Dedupe commandless context against successes of its resolved producer kind only. Inspect counted raw payloads and their top-level or nested JSON envelope; do not count or dedupe against stdout. A duplicate removes the additional part once.
++- Existing command-bearing invocation correlation remains unchanged. Closed windows never supply candidates to later segments.
++- Synthetic fixtures use the existing OS-temp fixture writer, including CRLF, trailing space/tab and no final newline. Every async test remains awaited and bounded by the existing per-case timer.
++
++## Wrong-code pairs
++
++`wrong-code.txt` records full runs of `node apps/bench/test/anatomy-seat.test.mjs`:
++
++1. Baseline implementation, new tests: exit 1, 13/16 green. M1 fails `M1 resolved producer kind` (line 158); M2 fails `M2 no producer missing` (line 172); M3 fails `M3 objective overlap cannot remove roster` (line 190).
++2. Baseline implementation, updated existing expectations and seal: exit 1, 9/16 green. The policy deep-equality assertion (line 329) rejects missing contextHooks and nestedEnvelope.
++3. Candidate implementation, before correcting two existing expectations: exit 1, 14/16 green; all three new tests and the seal pass.
++4. Candidate implementation, corrected existing expectations: exit 0, 16/16 green.
++
++Final candidate run in `build-1-green.txt`: exit 0, 16/16 green. These pairs break the code, not assertions: baseline implementation was the obvious wrong implementation. No real transcript text was read.
++
++## Existing-test edits and precedent departures
++
++- R-3640 public-label test: only roster-notice attributes; objective, adoption and shared-memory commandless context remains hook-other, as planned.
++- R-3640 seal: pin contextHooks and nestedEnvelope, as planned.
++- R-3643 invocation/queue test: objective loses nine unsettled characters, as planned. Additional necessary changes: commandless same/json remain hook-other without a producer, so hook-other gains 17 characters overall, same has three retained occurrences, and no hook ambiguity remains. The later nine-character hook-other delivery now contributes nine repeated-delivery characters. These changes follow Design 3–4; retaining the old assertions would preserve unsupported adjacency/dedupe behavior.
++- No payload-accounting fixture edit remains: script commands still classify successes, but only imported public labels qualify context producers.
++- No exports, helper copies, module moves or other precedent departures. The existing post-pass, imported labels and span segmenter are reused. README has no commandless attribution sentence, so it stays unchanged.
++- No listed known-bug item was touched or fixed.
++
++## Validation
++
++`build-1-green.txt` records four commands, each exit 0:
++
++- `node apps/bench/test/anatomy-seat.test.mjs`: 16/16 checks passed.
++- `node apps/bench/test/anatomy.test.mjs`: 9/9 checks passed.
++- `node apps/bench/test/anatomy-labels.test.mjs`: 30/30 checks passed.
++- `node packages/nana-pack/tests/test-runner.test.mjs`: all checks passed.
++
++`generators.txt`: `npm run map` and `node scripts/requirements-tree.mjs --write`, each exit 0. Generated code map and requirements tree are included.
++
++`checks.txt`: map, README, requirement trace, tree and known-bugs checks each exit 0; lane class ordinary. Machine paths in warning output are replaced with `<WORKTREE>`. After staging, `node scripts/identity-scan.mjs --root .` exited 0 with findings=0.
++
++## Not done
++
++A4 requires the other seat's frozen real-input counts, revision record and checksum. This builder cannot produce that evidence and did not edit seat-counts.md or access real transcripts.
++
++The pre-existing untracked adversary-brief.md and build-brief-1.md remain untouched and uncommitted.
++
++No push, per lane brief. No full local suite: AGENTS.md assigns it to CI; the seat must arrange CI validation. No CI run was started, waited for or read. No reviewer session was started. Installation-stale notice was reported, not repaired outside this lane's scope.
+diff --git a/docs/reviews/seat-anatomy-roster-notice-2026-11-02/checks.txt b/docs/reviews/seat-anatomy-roster-notice-2026-11-02/checks.txt
+new file mode 100644
+index 00000000..db06f13c
+--- /dev/null
++++ b/docs/reviews/seat-anatomy-roster-notice-2026-11-02/checks.txt
+@@ -0,0 +1,40 @@
++
++COMMAND npm run map:check
++
++> nana-pi@0.5.0 map:check
++> node scripts/code-map.mjs --check
++
++code map: 594 modules over scripts, apps/desk, apps/bench, apps/hive, packages/nana-pack/lib, packages/nana-pack/bin, packages/nana-pack/extensions, packages/nana-knowledge/lib, packages/nana-knowledge/bin, packages/nana-knowledge/extensions, packages/nana-stage/lib, packages/nana-stage/extensions, packages/nana-setup/lib, packages/nana-setup/bin, packages/nana-setup/claude/hooks, packages/nana-pack/tests, packages/nana-knowledge/tests, packages/nana-stage/tests, packages/nana-setup/tests, apps/desk/test, apps/bench/test; 0 without a usable contract header; 3 exempt; 0 problem(s)
++exit 0
++
++COMMAND npm run readme:check
++
++> nana-pi@0.5.0 readme:check
++> node scripts/readme-check.mjs
++
++readme: 1076 claims checked; 0 problem(s)
++exit 0
++
++COMMAND node scripts/requirements-trace.mjs --root .
++requirements: 2458 total (2201 implemented · 7 planned · 55 retired · 190 untested · 5 violated); 2201 traced by tests
++ears: 0 rows off form (allowance 0)
++(node:25396) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///<WORKTREE>/templates/typescript/template/tests/requirements-trace.ts is not specified and it doesn't parse as CommonJS.
++Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
++To eliminate this warning, add "type": "module" to <WORKTREE>\package.json.
++(Use `node --trace-warnings ...` to show where the warning was created)
++exit 0
++
++COMMAND node scripts/requirements-tree.mjs --root .
++requirements tree: 0 problems; rows 2458; features 43
++deliverables: 21 of 23 made and read by code, 21 more parked
++exit 0
++
++COMMAND node scripts/known-bugs.mjs --root .
++FEAT-013.md: size: bytes=51503 lines=205
++summary names=0 sizes=1
++(node:21556) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///<WORKTREE>/templates/typescript/template/tests/requirements-trace.ts is not specified and it doesn't parse as CommonJS.
++Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
++To eliminate this warning, add "type": "module" to <WORKTREE>\package.json.
++(Use `node --trace-warnings ...` to show where the warning was created)
++exit 0
++ordinary
+diff --git a/docs/reviews/seat-anatomy-roster-notice-2026-11-02/generators.txt b/docs/reviews/seat-anatomy-roster-notice-2026-11-02/generators.txt
+new file mode 100644
+index 00000000..33d7432a
+--- /dev/null
++++ b/docs/reviews/seat-anatomy-roster-notice-2026-11-02/generators.txt
+@@ -0,0 +1,7 @@
++
++> nana-pi@0.5.0 map
++> node scripts/code-map.mjs --write
++
++docs/code-map.md: 594 modules
++requirements tree: 0 problems; rows 2458; features 43
++deliverables: 21 of 23 made and read by code, 21 more parked
+diff --git a/docs/reviews/seat-anatomy-roster-notice-2026-11-02/plan-attack.md b/docs/reviews/seat-anatomy-roster-notice-2026-11-02/plan-attack.md
+new file mode 100644
+index 00000000..4af19a4c
+--- /dev/null
++++ b/docs/reviews/seat-anatomy-roster-notice-2026-11-02/plan-attack.md
+@@ -0,0 +1,55 @@
++## Attack
++
++1. **MUST — O2 contradicts M2 and preserves an unsupported guess.**
++
++   **Evidence:** `plan.md:24,55,58` retains preceding-hook attribution but requires `hook-other` when no JSON-output success exists. `apps/bench/lib/anatomy-seat.mjs:154–156` accepts a missing invocation ID as correlation.
++
++   **Probe:** An objective success followed by commandless context with no invocation ID attributes both parts to objective. The additional six characters should remain unresolved under M2.
++
++   **Fix:** Remove adjacency-only attribution for commandless SessionStart context. Amend R-3640 and its existing tests accordingly. Test missing, equal and differing invocation IDs; differing IDs alone let the unsafe fallback survive.
++
++2. **MUST — Empty content plus non-empty stdout does not establish a JSON-output producer.**
++
++   **Evidence:** `plan.md:16` makes this inference without validating it. The actual producer’s structured-output contract is established by `packages/nana-setup/claude/hooks/nana-roster-notice.mjs:59–63`; its public label comes from `packages/nana-setup/lib/settings.mjs:210`.
++
++   An empty or newline-only plain-text hook can satisfy the proposed shape. A sole such objective success would wrongly claim unrelated additional context. Conversely, harmless recording differences must not turn ordinary hooks into competing JSON producers. Failed hooks are explicitly in scope but absent from M1–M3.
++
++   **Fix:** Ground producer eligibility in the imported public label and known output contract, not merely output lengths. Keep unknown producers conservative. Add cases for empty/plain stdout, trailing-newline differences, failed `hook_non_blocking_error`, and foreign competitors. Describe the requirement as attribution behavior, not a supposedly reliable “JSON-output” detector.
++
++3. **MUST — Attribution can succeed and then lose its payload during deduplication.**
++
++   **Evidence:** `apps/bench/lib/anatomy-seat.mjs:190–196` independently removes additional context when any eligible success contains its text. Missing invocation IDs broaden those candidates. Nothing checks the newly attributed producer.
++
++   **Probe:** Empty roster success, objective content `notice objective`, then commandless `notice` without an invocation ID: the six-character additional part disappears. A new roster attribution alone would not prevent this.
++
++   A1’s future-envelope claim also overstates existing support: the configured envelope is top-level `additionalContext`, while the actual producer nests it under `hookSpecificOutput`.
++
++   **Fix:** Make attribution and dedupe share a resolved producer relationship. Do not dedupe against another hook merely because its content overlaps. Add a tagged R-3643 regression asserting retained roster characters, unchanged objective characters and conserved totals. Pin ambiguity once, including missing-ID cases that could otherwise trigger both passes.
++
++4. **MUST — O1 leaves ordering behavior unresolved, and M1 does not prove window ownership.**
++
++   **Evidence:** `plan.md:23` permits push-time attribution despite position variation being in scope. A second candidate appearing after the additional entry would make a push-time “unique” decision wrong.
++
++   The suffix-less entry does reach the current window when uninterrupted: `sessionHook` recognizes it, and `boundaryOf` treats it as a start signal (`anatomy-seat.mjs:33–34`). But after a closing event, `:133` opens a new segment with start `unknown`.
++
++   **Probe:** The real-shaped uninterrupted sequence produces one compact segment. Inserting an assistant before the additional entry produces two segments: compact and unknown, with the additional context in the latter.
++
++   **Fix:** Resolve attribution after collecting the complete eligible group, or require equivalent deferred validation. Add reordered-candidate tests and closure tests. Pin segment count, start type, phase and attribution; explicitly require conservative non-attribution across a closed window rather than silently broadening correlation.
++
++5. **SHOULD — A4 needs reproducible provenance, not merely a transferred Markdown file.**
++
++   **Evidence:** `plan.md:19` cites `r1-counts-run.txt` as the method, but that file contains only “counts regenerated: 14 sessions, 72 segments.” Live transcripts may change between runs, invalidating the requested exact decrease against old counts.
++
++   The report pipeline needs no new roster vocabulary: `REPORT_PARTS` already includes it, and `anatomy-slots.mjs:24–29` dynamically emits kinds in alphabetical order.
++
++   **Fix:** Run baseline and candidate against the same frozen input set on the Mac. Record code revisions, invocation, counts-only denominators and artifact checksum. Transfer only sanitized output, then include its commit in final review coverage. Generate tables by kind names, not positional indexes.
++
++### Test discrimination
++
++- **M1** catches current main and nearest-preceding-hook attribution.
++- **M2** catches unconditional roster assignment, but must include missing/equal IDs to catch O2.
++- **M3** catches payload-keyword attribution only if mutations have distinct asserted outcomes. It currently misses dedupe deletion and label-independent attribution; add overlap and label-swap cases.
++
++The planned file list reports **ordinary**. All probes used synthetic system-temp files and removed them; no repository files changed.
++
++**Counts: 4 MUST, 1 SHOULD.**
+diff --git a/docs/reviews/seat-anatomy-roster-notice-2026-11-02/plan.md b/docs/reviews/seat-anatomy-roster-notice-2026-11-02/plan.md
+new file mode 100644
+index 00000000..2c34ee17
+--- /dev/null
++++ b/docs/reviews/seat-anatomy-roster-notice-2026-11-02/plan.md
+@@ -0,0 +1,86 @@
++# Plan — seat-anatomy-roster-notice (revision 2, after `plan-attack.md`)
++
++## Purpose
++
++A fix that restores agreed behaviour. R-3640 says anatomy attributes commandless additional context to its hook's kind. The seat-anatomy round 1 review (both reviewer files in `docs/reviews/seat-anatomy-2026-11-02/`) found the roster notice's text arrives in a commandless `hook_additional_context` entry and always counts as `hook-other`. Build 4 added "preceding same-event hook" attribution, but the regenerated `seat-counts.md` still shows roster-notice 0 and hook-other 8,145. The seat's request: attribute that entry to the roster-notice kind by the public hook label or the hook group, never by transcript text; regenerate the counts.
++
++Real shape (content-free dump the Mac seat ran on its own transcripts, 2026-11-02, six windows, all alike):
++
++- The commandless entry: `type=hook_additional_context`, `hookName="SessionStart"` (no `:startup`/`:clear`/`:compact` suffix), `hookEvent=SessionStart`, keys `content,hookEvent,hookName,toolUseID,type`, about 207 chars, a `toolUseID` that differs from the group's.
++- It follows the LAST hook_success of the group, which is "nana: objective + current priority", never the roster notice.
++- The roster notice's own hook_success has `content` of length 0 and `stdout` of 282 or 504 chars. The hook prints JSON with `hookSpecificOutput.additionalContext` (`nana-roster-notice.mjs:59-63`); Claude Code moves that context into the separate commandless entry. The other nana SessionStart hooks print plain text.
++- So the build 4 rule never fires on real data: the invocation ids differ, and if they matched it would pick objective.
++
++## Design
++
++1. A context producer is a SessionStart hook whose public label (imported from `desiredHooks`) resolves to a kind listed in one new sealed policy field, `SEAT_POLICY.contextHooks`, holding `['roster-notice']`. Provenance: contract, `nana-roster-notice.mjs:59-63`, the only nana SessionStart hook that emits `additionalContext`. Output lengths play no part (attack 2).
++2. Attribution runs in the per-window post-pass, after the whole start window is collected (attack 4). For each commandless SessionStart `hook_additional_context` part in a window: the candidates are the window's `hook_success` parts from context producers. Exactly one candidate kind gives that kind. None gives `hook-other`. Two or more different producer kinds give `hook-other` plus one `hook-correlation` ambiguity. The part's spans are re-segmented under the new kind.
++3. The build 4 preceding-hook rule is removed for commandless entries (attack 1). Commandless context never takes a kind by adjacency or by matching invocation ids.
++4. Dedupe (R-3643) compares an attributed commandless part only with its resolved producer's own success part, never with another hook's content (attack 3). The envelope check reads the producer's `hookSpecificOutput.additionalContext` as well as the top-level `additionalContext`. A matching producer removes the duplicate once; otherwise the part stays.
++5. A window closed before the commandless entry arrives (assistant work, an owner turn) starts a new `unknown` segment. That segment has no producer, so the entry stays `hook-other`. Correlation never reaches back across a closed window.
++
++## Assumptions
++
++- A1: The roster notice stays the only nana SessionStart hook that emits `additionalContext`. A new one is added to `contextHooks` by the lane that adds it; until then its context counts as hook-other, never as roster-notice.
++- A2: A foreign (non-nana) hook that emits additionalContext in the same window is not a producer. Its context and the roster notice's are then indistinguishable, so with a foreign JSON hook present the roster notice's entry may still count as roster-notice. The threat model accepts this residual; the window has no shape that separates them without text.
++- A3: The roster notice's `stdout` (the JSON envelope) is not model-visible payload and stays uncounted, as today. Its `systemMessage` copy arrives as `hook_system_message`, which stays out of scope.
++- A4: The counts regeneration needs the Mac's transcripts. The Mac seat runs baseline (main) and candidate (lane tip) on one frozen copy of the input. It records both revisions, the invocation, the counts-only denominators and the output file's checksum, and sends back the sanitized `docs/reviews/seat-anatomy-2026-11-02/seat-counts.md` plus that record. The windows sub-seat commits both, and the final review covers that commit.
++
++## Open choices
++
++- O1: How the post-pass renames a part (re-push versus mutate name and spans). Builder decides and reports.
++
++## Questions for the owner
++
++None.
++
++## Feature
++
++Feature: FEAT-042 · Measure what each role's context is for
++
++Lane class: `node scripts/lane-class.mjs --root . --files apps/bench/lib/anatomy-seat.mjs,apps/bench/lib/anatomy-config.mjs,apps/bench/test/anatomy-seat.test.mjs,REQUIREMENTS.md,docs/reviews/seat-anatomy-2026-11-02/seat-counts.md` prints `ordinary`.
++
++## Threat model
++
++In scope: honest variation in Claude Code's recorded hook shapes. That covers the commandless entry's position, a hookName without a suffix and an unrelated toolUseID. It also covers empty content with JSON stdout, more or fewer nana hooks in a group, failed hooks (`hook_non_blocking_error`) and foreign hooks. Out of scope: a transcript forged to imitate a producer. A mis-attribution there is a residual, because anatomy is a descriptive count, not a gate.
++
++## Precedent
++
++- `apps/bench/lib/anatomy-seat.mjs`: `hookKind` (the status-label lookup through `desiredHooks`), the `precedingHook` attribution this lane removes for commandless entries, and the per-window `windows` post-pass. That pass already correlates hook_additional_context with hook_success parts and records `hook-correlation` ambiguity. The fix extends that pass and adds no new module.
++- `apps/bench/lib/anatomy-config.mjs`: `SEAT_POLICY.hooks` and `SEAT_POLICY.correlation`. `contextHooks` and the nested envelope path go here as policy, with provenance.
++- `packages/nana-setup/lib/settings.mjs`: the `desiredHooks` status labels, such as "nana: roster notice". Import them; never retype them.
++- `packages/nana-setup/claude/hooks/nana-roster-notice.mjs`: the JSON envelope the hook prints. Read it to confirm the contract.
++- `apps/bench/test/anatomy-seat.test.mjs`: the `hook`, `attachment` and `segment` fixture helpers, and the existing R-3640, R-3641 and R-3643 tests.
++- The map search for "hook additional context attribution" added `nana-roster-notice.mjs` and `settings.mjs`, both already listed above.
++
++## Outside precedent
++
++none: Claude Code's transcript attachment shapes are undocumented internals. The only references are the Mac dump above and the repo's own fixtures.
++
++## Must-meet
++
++Rows R-3682 to R-3684 (FEAT-042). Amend R-3640's text: commandless additional context takes its start window's one context producer's kind, or hook-other. Remove "preceding same-event hook".
++
++- M1 (R-3682): commandless SessionStart context counts as the kind of its window's one context producer. Use a real-shaped fixture in this order: shared memory, roster notice (empty content, JSON stdout), adoption and objective successes. All four share one toolUseID and a `:compact` suffix. Then add a commandless entry with `hookName: "SessionStart"` and a different toolUseID. Pins: the part's name is `roster-notice`, and the report's roster-notice chars equal the context's length. Objective's chars stay unchanged and the totals are conserved. Repeat with `:startup` and `:clear` groups. Repeat once with the commandless entry before the producer's success inside the same window, to prove order does not matter.
++- M2 (R-3683): the rule never guesses. Each pin is a separate case:
++  - No producer in the window gives `hook-other`. Run this with the commandless entry's invocation id missing, equal to objective's, and different from it.
++  - The roster notice failed (`hook_non_blocking_error`, no success) gives `hook-other`.
++  - A producer in an earlier window does not attribute a later window's entry. Pin the segment count and start type: an assistant entry closes the window before the commandless entry.
++  - Two producer kinds give `hook-other` and exactly one `hook-correlation` ambiguity. Use a synthetic second `contextHooks` entry injected through the policy argument, or the builder's equivalent.
++- M3 (R-3684): attribution uses labels and window, never text or lengths, and dedupe stays with the producer.
++  - Changing the context's text, to one naming "objective" or "shared memory", leaves the kind unchanged.
++  - Swapping the roster success's label for objective's moves attribution away from roster-notice.
++  - Objective content that contains the context's text does not remove the roster-notice part.
++  - The roster stdout's chars are counted nowhere.
++
++Expected existing-test edits:
++- R-3640's "public hook labels and commandless attribution" test: only roster-notice attributes, and the other three kinds give hook-other.
++- R-3643's objective total loses the nine `unsettled` chars to hook-other.
++- R-3640's seal test gains `contextHooks`.
++List each in the report.
++
++Seat checks after the build:
++- `node apps/bench/test/anatomy-seat.test.mjs`, `node apps/bench/test/anatomy.test.mjs` and `node apps/bench/test/anatomy-labels.test.mjs`.
++- `packages/nana-pack/tests/test-runner.test.mjs`.
++- The map, readme, trace, tree and known-bugs checks, and the identity scan.
++- Then A4's regeneration on the Mac. Its roster-notice row must be non-zero. Hook-other must change by the amount the baseline-versus-candidate record explains.
+diff --git a/docs/reviews/seat-anatomy-roster-notice-2026-11-02/wrong-code.txt b/docs/reviews/seat-anatomy-roster-notice-2026-11-02/wrong-code.txt
+new file mode 100644
+index 00000000..33f1d862
+--- /dev/null
++++ b/docs/reviews/seat-anatomy-roster-notice-2026-11-02/wrong-code.txt
+@@ -0,0 +1,88 @@
++PASS R-3640: payload fields kinds delivery and coverage
++PASS R-3641: coalesced starts and turn phases
++PASS R-3641: realistic compact attachment order
++PASS R-3640: public hook labels and commandless attribution
++FAIL R-3682: real-shaped window attribution conserves characters
++assertion anatomy-seat.test.mjs:158:10
++FAIL R-3683: unresolved failed closed and competing producers never guess
++assertion anatomy-seat.test.mjs:172:10
++FAIL R-3684: labels not text and producer-only dedupe
++assertion anatomy-seat.test.mjs:190:10
++PASS R-3642: inherited sessions order invariance and skips
++PASS R-3643: hook invocation and queued owner identity
++PASS R-3644: seat tool classes conserve result characters
++PASS R-3645: complete kind totals and distinct repeat denominators
++PASS R-3646: correction joins distinguish all outcomes and sources
++PASS R-3647: every seat command keeps tripwires private
++PASS R-3648: reusable adapters labels and builder golden regression
++PASS R-3640: seal seat extraction policy
++PASS R-3644: seal seat class functions
++seat anatomy: 13/16 checks passed
++
++main implementation exit 1
++FAIL R-3640: payload fields kinds delivery and coverage
++assertion anatomy-seat.test.mjs:93:64
++PASS R-3641: coalesced starts and turn phases
++PASS R-3641: realistic compact attachment order
++FAIL R-3640: public hook labels and commandless attribution
++assertion anatomy-seat.test.mjs:141:10
++FAIL R-3682: real-shaped window attribution conserves characters
++assertion anatomy-seat.test.mjs:158:10
++FAIL R-3683: unresolved failed closed and competing producers never guess
++assertion anatomy-seat.test.mjs:172:10
++FAIL R-3684: labels not text and producer-only dedupe
++assertion anatomy-seat.test.mjs:190:10
++PASS R-3642: inherited sessions order invariance and skips
++FAIL R-3643: hook invocation and queued owner identity
++assertion anatomy-seat.test.mjs:227:9
++PASS R-3644: seat tool classes conserve result characters
++PASS R-3645: complete kind totals and distinct repeat denominators
++PASS R-3646: correction joins distinguish all outcomes and sources
++PASS R-3647: every seat command keeps tripwires private
++PASS R-3648: reusable adapters labels and builder golden regression
++FAIL R-3640: seal seat extraction policy
++assertion ana

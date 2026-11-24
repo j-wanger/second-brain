@@ -1,0 +1,296 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 1e434dde..b5c7ef97 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -1155,7 +1155,7 @@ Purpose: Preserve the tally and log contracts, refuse unsafe output destinations
+ | R-845 | An --out path outside the reviewed tree, or one that is ignored inside it, shall be silent. | implemented | `packages/nana-pack/tests/review-ledger-state.test.mjs::an ignored in-tree --out is silent`, `packages/nana-pack/tests/review-ledger-state.test.mjs::an --out outside the tree is silent` |
+ | R-1350 | WHEN `--out` names a tracked file of the reviewed tree through a second spelling of a folder on its path (another letter case, an 8.3 short name, a link, a `\\?\` prefix or another Unicode form), claude-review and pi-review shall refuse it before the review runs, leaving the file byte-identical and nothing reserved or counted. | implemented | `packages/nana-pack/tests/path-spelling.test.mjs::GP1: a tracked --out reached through a second spelling of a folder on its path is refused before the review runs (shared review runner, review-ledger check, pi-review)` |
+ | R-1351 | WHEN `--out` names an untracked, non-ignored file inside the reviewed tree through a second spelling of a folder on its path, pi-review and claude-review shall warn that it is in the tree, run the review and leave the file out of the review's snapshot and out of pi-review's review checkout, so a tree otherwise equal to HEAD records the bare HEAD sha. | implemented | `packages/nana-pack/tests/path-spelling.test.mjs::GP2: an untracked in-tree --out reached through a second spelling of a folder on its path warns, runs, and stays out of the snapshot and the review checkout` |
+-| R-730 | roundFromOutPath shall stay exported and unchanged for external callers while nothing in the review store reads file names. | implemented | `packages/nana-pack/tests/review-round.test.mjs::roundFromOutPath (deprecated) still reads both conventions`, `packages/nana-pack/tests/review-round.test.mjs::roundFromOutPath (deprecated) null cases unchanged` |
++| R-730 | REVIEW_ROUND_CAP, roundFromOutPath and roundCapVerdict shall remain importable together as deprecated pure exports with their legacy behavior for external callers, while nana-pi uses neither cap export and the review store never reads file names. | implemented | `packages/nana-pack/tests/review-round.test.mjs::legacy forwarder named imports preserve pure compatibility`,  `packages/nana-pack/tests/review-round.test.mjs::roundFromOutPath (deprecated) still reads both conventions`, `packages/nana-pack/tests/review-round.test.mjs::roundFromOutPath (deprecated) null cases unchanged` |
+ | R-731 | Ledger storage shall not be bounded overall: the tally grows one line per completed verdict and is read in full at every admission. | untested | — |
+ | R-620 | WHEN stdout or stderr is a regular file whose device and inode resolve to a non-ignored path in the reviewed tree, admission shall be refused before the review runs with the offending path named. | implemented | `packages/nana-pack/tests/review-ledger-verdicts.test.mjs::tracked stdout and untracked stderr redirects into the reviewed tree are refused through both launchers` |
+ | R-622 | Existing tally records whose repository key uses the legacy path: prefix shall remain readable and retain their stored key. | implemented | `packages/nana-pack/tests/review-ledger-state.test.mjs::legacy path-keyed tally rows remain readable` |
+diff --git a/docs/code-map.md b/docs/code-map.md
+index 4bf70f32..cd6dc45c 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -1833,7 +1833,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ ### `packages/nana-pack/bin/pi-review.mjs`
+ 
+ - **purpose** — Run and record a pi review from an immutable checkout under the liveness watchdog.
+-- **inputs** — argv (--out, --item, --tree, --role, --revision, --over-cap, --stall-secs, --retries, --poll, then `--` and the pi args), the user-scope review ledger, the reviewed tree's git revision, and prompts/review-standard.md and the brief feature's known bugs
++- **inputs** — argv (--out, --item, --tree, --role, --revision, --stall-secs, --retries, --poll, then `--` and the pi args), the user-scope review ledger, the reviewed tree's git revision, and prompts/review-standard.md and the brief feature's known bugs
+ - **outputs** — the review text written to --out and the kept-text store, a round recorded in the ledger, an external temporary known-bug prompt file, and admission, warning and SUCCESS, FAILED or unread-verdict lines
+ - **effects** — disk (output, checkout, known-bug prompt and review store), process (git, watchdog child and heartbeat)
+ - **errors** — exit 1 when admission is refused (a git failure, a bad --out, bad args, a missing, non-regular or blank review standard), when every attempt stalled or failed, when the round could not be recorded, or when its recorded verdict is empty; exit 0 otherwise
+@@ -1875,7 +1875,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ ### `packages/nana-pack/bin/review-round.mjs`
+ 
+ - **purpose** — The review round ledger — admit, project, complete and release one per-item review round under a user-scope lock.
+-- **inputs** — a launcher's own argv (--item, --tree, --revision, --role, --out, --over-cap), the reviewed tree's git state (common dir, HEAD, tracked and non-ignored untracked content, git config and attributes), stdout/stderr file identities, captured review text, complete()'s optional rename seam, env NANA_REVIEW_RES_STALE_MS, and ledger files under ~/.pi/agent
++- **inputs** — a launcher's own argv (--item, --tree, --revision, --role, --out), the reviewed tree's git state (common dir, HEAD, tracked and non-ignored untracked content, git config and attributes), stdout/stderr file identities, captured review text, complete()'s optional rename seam, env NANA_REVIEW_RES_STALE_MS, and ledger files under ~/.pi/agent
+ - **outputs** — an admission or refusal with its note and warning, a reservation file, a round appended to the tally, a hash-addressed kept text, audit lines (rotated past LEDGER_MAX_BYTES), a heartbeat stopper, the projected round number, and completion results carrying the recorded verdict plus an unread-verdict note
+ - **effects** — disk (an O_EXCL lock around every read-decide-write, reservation files, the kept-text store, the never-rotated tally and the rotated audit log; a scratch index and object folder under the OS temp folder while deriving the working state, removed after each derivation), process (spawns git through spawnSync, runs a renewing heartbeat interval)
+ - **errors** — canonicalItem throws on a slug that is empty, over SLUG_MAX, holds a separator, `..` or a control character; admit / project / complete return {ok:false, message} for a missing --item, a tree outside git, an in-tree output redirect, a retired option, a git failure, a tracked --out, a malformed tally line, a non-regular ledger or lock path, or a lost reservation
+diff --git a/docs/reviews/review-paperwork-round-1/evidence.md b/docs/reviews/review-paperwork-round-1/evidence.md
+new file mode 100644
+index 00000000..eba910fa
+--- /dev/null
++++ b/docs/reviews/review-paperwork-round-1/evidence.md
+@@ -0,0 +1,41 @@
++# Round 1 repair evidence
++
++## Closures
++
++- Restored `REVIEW_ROUND_CAP` and `roundCapVerdict` as deprecated pure exports beside `roundFromOutPath`. Their comments state that nana-pi does not use them. No admission cap was restored.
++- Fixed the existing subcommand-rejection case: `review-ledger reports` named a removed package bin, so the judge skipped it. `pi-review reports` names a declared bin and still proves rejection.
++- Removed the movement-report description from the shared requirements organization text. Removed the retired option from both requested module input headers.
++
++## Requirements and tests
++
++- Updated existing R-730 before tests and code. No new row IDs or sealed tunables were introduced; the restored constant retains its legacy value.
++- Added one named-import compatibility check to `packages/nana-pack/tests/review-round.test.mjs`. It imports all three forwarder names together and pins the legacy value and pure verdict behavior.
++- Edited one existing assertion in `packages/nana-pack/tests/skill-claims.test.mjs`, changing only the command named by its input. No tests were removed.
++- Wrong code first: the new compatibility check failed with exit 1 because the module lacked `REVIEW_ROUND_CAP`; restoration passed with exit 0. This is the missing-export mutation pair.
++- The unchanged skill-claims case failed with exit 1 on the removed bin; the corrected fixture passed with exit 0.
++- No fixtures or async cases were added. Existing temporary fixture handling remains unchanged.
++
++## Commands
++
++All commands ran from the lane worktree. Companion logs contain full successful output.
++
++| Command | Exit | Result |
++| --- | --- | --- |
++| `node packages/nana-pack/tests/review-round.test.mjs` | 0 | compatibility and pure-rule checks pass |
++| `node packages/nana-pack/tests/skill-claims.test.mjs` | 0 | all claim checks pass |
++| `node scripts/test.mjs test-runner` | 0 | 2 files, 64 checks pass |
++| `node scripts/test.mjs review-paperwork requirements-trace` | 0 | 2 files, 71 checks pass |
++| `node scripts/code-map.mjs --write` | 0 | regenerated map |
++| `node scripts/code-map.mjs --check` | 0 | map current |
++| `node scripts/readme-check.mjs` | 0 | README checks pass |
++| `node scripts/requirements-tree.mjs --root .` | 0 | tree checks pass |
++| `git diff --check` | 0 | no whitespace errors |
++
++## Scope
++
++- Branch: `feat/review-paperwork`.
++- Caller search found no runtime callers of the two restored exports in nana-pi. No callers needed changes; only the compatibility test imports them.
++- Fix card names no Precedent section. Restored the original helper implementation in its original module; no helper was copied elsewhere.
++- Read the full FEAT-007 known-bug file. No listed known bug was changed by this repair.
++- Left the Windows leak-scan M4 intermittent failure untouched.
++- CI covers the full suite under AGENTS.md. No full local suite, Windows execution, CI lookup, push, sibling-repository change or issue action was performed.
+diff --git a/docs/reviews/review-paperwork-round-1/map-check.log b/docs/reviews/review-paperwork-round-1/map-check.log
+new file mode 100644
+index 00000000..80c60c65
+--- /dev/null
++++ b/docs/reviews/review-paperwork-round-1/map-check.log
+@@ -0,0 +1 @@
++code map: 613 modules over scripts, apps/desk, apps/bench, apps/hive, packages/nana-pack/lib, packages/nana-pack/bin, packages/nana-pack/extensions, packages/nana-knowledge/lib, packages/nana-knowledge/bin, packages/nana-knowledge/extensions, packages/nana-stage/lib, packages/nana-stage/extensions, packages/nana-setup/lib, packages/nana-setup/bin, packages/nana-setup/claude/hooks, packages/nana-pack/tests, packages/nana-knowledge/tests, packages/nana-stage/tests, packages/nana-setup/tests, apps/desk/test, apps/bench/test; 0 without a usable contract header; 3 exempt; 0 problem(s)
+diff --git a/docs/reviews/review-paperwork-round-1/map-write.log b/docs/reviews/review-paperwork-round-1/map-write.log
+new file mode 100644
+index 00000000..48d486c9
+--- /dev/null
++++ b/docs/reviews/review-paperwork-round-1/map-write.log
+@@ -0,0 +1 @@
++docs/code-map.md: 613 modules
+diff --git a/docs/reviews/review-paperwork-round-1/paperwork-trace.log b/docs/reviews/review-paperwork-round-1/paperwork-trace.log
+new file mode 100644
+index 00000000..e3aaef61
+--- /dev/null
++++ b/docs/reviews/review-paperwork-round-1/paperwork-trace.log
+@@ -0,0 +1,4 @@
++PASS  packages/nana-pack/tests/requirements-trace.test.mjs  61 pass  4.4s
++PASS  packages/nana-pack/tests/review-paperwork.test.mjs    10 pass  22.6s
++
++2 files: 2 PASS, 0 FAIL, 0 SKIP, 0 WARN · checks: 71 pass, 0 fail, 0 skip · 27.5s
+diff --git a/docs/reviews/review-paperwork-round-1/readme-check.log b/docs/reviews/review-paperwork-round-1/readme-check.log
+new file mode 100644
+index 00000000..a8d89886
+--- /dev/null
++++ b/docs/reviews/review-paperwork-round-1/readme-check.log
+@@ -0,0 +1 @@
++readme: 1083 claims checked; 0 problem(s)
+diff --git a/docs/reviews/review-paperwork-round-1/review-round.log b/docs/reviews/review-paperwork-round-1/review-round.log
+new file mode 100644
+index 00000000..e420e287
+--- /dev/null
++++ b/docs/reviews/review-paperwork-round-1/review-round.log
+@@ -0,0 +1,27 @@
++PASS legacy forwarder named imports preserve pure compatibility
++PASS no verdicts, no rounds
++PASS sol + astra on one revision = ONE round
++PASS ten roles on one revision = ONE round
++PASS the same role twice on one revision = ONE round (a revision, not a role count)
++PASS three revisions = three rounds
++PASS slug: trim + casefold + collapse whitespace
++PASS slug: CaseItem ≡ caseitem
++PASS slug: NFKC (fullwidth ≡ ascii)
++PASS slug "../item" rejected
++PASS slug "a/b" rejected
++PASS slug "a\\b" rejected
++PASS slug ".." rejected
++PASS slug "x..y" rejected
++PASS slug "" rejected
++PASS slug "   " rejected
++PASS slug "a\u0000b" rejected
++PASS slug "xxxxxxxxxxxx"… rejected
++PASS slug bound is 128 (exactly 128 accepted)
++PASS roundFromOutPath (deprecated) still reads both conventions
++PASS roundFromOutPath (deprecated) null cases unchanged
++PASS absent option is undefined
++PASS --over-cap --retries: a flag is not a reason
++PASS --over-cap '   ': blank is not a reason
++PASS --over-cap at the end: nothing is not a reason
++PASS --item --role: a flag is not an item
++PASS a real reason passes, trimmed
+diff --git a/docs/reviews/review-paperwork-round-1/skill-claims.log b/docs/reviews/review-paperwork-round-1/skill-claims.log
+new file mode 100644
+index 00000000..d0bee5ea
+--- /dev/null
++++ b/docs/reviews/review-paperwork-round-1/skill-claims.log
+@@ -0,0 +1,35 @@
++PASS surface table covers every skill and the shared working section 
++PASS surface table coverage detects a dropped entry 
++PASS every documented claim exemption has a reason 
++PASS checkout shared-section paths resolve 
++PASS checkout shared-section package-script claims use valid runner spelling 
++PASS checkout shared-section script flags and nana subcommands exist in source 
++PASS pnpm separator after a declared script is rejected 
++PASS npm separator remains valid 
++PASS unmodified requirements commands remain valid 
++PASS inline pnpm separator after a declared script is rejected 
++PASS runner-less script names are rejected 
++STALE exemption templates/_shared/working-under-nana-pi.md path 'nana-knowledge.ts'
++STALE exemption templates/_shared/working-under-nana-pi.md path 'nana-knowledge.ts hook'
++STALE exemption templates/_shared/working-under-nana-pi.md path 'nana-knowledge'
++PASS every checkout-target surface has no checkout path problems 
++PASS checkout shared-section claim paths resolve 
++PASS checkout skill package-script claims resolve for every declared checkout surface 
++PASS checkout skill claim flags and subcommands exist in source for every declared checkout surface 
++PASS checkout script spelling rules inspect all skill and shared surfaces 
++PASS a pnpm separator in scaffold-ts is caught without rendering 
++PASS a runner-less checkout script in py-review is caught without rendering 
++PASS missing pnpm test script is rejected 
++PASS missing pnpm build script is rejected 
++PASS runner spelling uses the declared target script inventory 
++PASS literal pnpm argument separator is rejected by the command judge 
++PASS a removed claimed path is rejected 
++PASS a checkout copy cannot mask a removed path in its declared target 
++PASS a missing script flag is rejected by the reused flag judge 
++PASS a missing nana-command flag is rejected 
++PASS a declared nana subcommand absent from its source is rejected 
++PASS node -e is reported as unjudged 
++PASS uv run pytest is reported as unjudged 
++PASS README unchecked list matches the exported classification 
++claims: 115 extracted, 26 command claims not judged (heads: @module, @purpose, @inputs, @outputs, @effects, @errors, uv, scripts/code-map.mjs, node, NANA_PROJECT_NAME='<the, uvx)
++all passed
+diff --git a/docs/reviews/review-paperwork-round-1/test-runner.log b/docs/reviews/review-paperwork-round-1/test-runner.log
+new file mode 100644
+index 00000000..314f2cef
+--- /dev/null
++++ b/docs/reviews/review-paperwork-round-1/test-runner.log
+@@ -0,0 +1,4 @@
++PASS  packages/nana-pack/tests/test-runner-parallel.test.mjs  11 pass  32.6s
++PASS  packages/nana-pack/tests/test-runner.test.mjs           53 pass  30.9s
++
++2 files: 2 PASS, 0 FAIL, 0 SKIP, 0 WARN · checks: 64 pass, 0 fail, 0 skip · 63.9s
+diff --git a/docs/reviews/review-paperwork-round-1/tree-check.log b/docs/reviews/review-paperwork-round-1/tree-check.log
+new file mode 100644
+index 00000000..3ce12b4e
+--- /dev/null
++++ b/docs/reviews/review-paperwork-round-1/tree-check.log
+@@ -0,0 +1,2 @@
++requirements tree: 0 problems; rows 2583; features 43
++deliverables: 20 of 22 made and read by code, 20 more parked
+diff --git a/packages/nana-pack/bin/pi-review.mjs b/packages/nana-pack/bin/pi-review.mjs
+index 569756ad..674205c5 100755
+--- a/packages/nana-pack/bin/pi-review.mjs
++++ b/packages/nana-pack/bin/pi-review.mjs
+@@ -2,7 +2,7 @@
+ /**
+  * @module packages/nana-pack/bin/pi-review.mjs
+  * @purpose Run and record a pi review from an immutable checkout under the liveness watchdog.
+- * @inputs argv (--out, --item, --tree, --role, --revision, --over-cap, --stall-secs, --retries, --poll, then `--`
++ * @inputs argv (--out, --item, --tree, --role, --revision, --stall-secs, --retries, --poll, then `--`
+  *  and the pi args), the user-scope review ledger, the reviewed tree's git revision, and
+  *  prompts/review-standard.md and the brief feature's known bugs
+  * @outputs the review text written to --out and the kept-text store, a round recorded in the ledger,
+diff --git a/packages/nana-pack/bin/review-round.mjs b/packages/nana-pack/bin/review-round.mjs
+index 709f40ad..26b6aadb 100644
+--- a/packages/nana-pack/bin/review-round.mjs
++++ b/packages/nana-pack/bin/review-round.mjs
+@@ -2,7 +2,7 @@
+  * @module packages/nana-pack/bin/review-round.mjs
+  * @purpose The review round ledger — admit, project, complete and release one per-item review round under a
+  *  user-scope lock.
+- * @inputs a launcher's own argv (--item, --tree, --revision, --role, --out, --over-cap), the reviewed tree's git
++ * @inputs a launcher's own argv (--item, --tree, --revision, --role, --out), the reviewed tree's git
+  *  state (common dir, HEAD, tracked and non-ignored untracked content, git config and attributes), stdout/stderr
+  *  file identities, captured review text, complete()'s optional rename seam, env NANA_REVIEW_RES_STALE_MS, and ledger files under ~/.pi/agent
+  * @outputs an admission or refusal with its note and warning, a reservation file, a round appended to the
+@@ -115,6 +115,17 @@ export function roundsUsed(entries) {
+   return new Set(entries.map((e) => e.revision)).size;
+ }
+ 
++/** @deprecated Pure legacy value kept for ~/nana-agent-loop's review-round.mjs forwarder.
++ * Nothing in nana-pi calls or consumes this cap export; review admission has no round cap. */
++export const REVIEW_ROUND_CAP = 3;
++
++/** @deprecated Pure legacy verdict kept for ~/nana-agent-loop's review-round.mjs forwarder.
++ * Nothing in nana-pi calls this helper; review admission has no round cap. */
++export function roundCapVerdict(projected, overCap) {
++  if (projected === null || projected === undefined || projected <= REVIEW_ROUND_CAP) return 'allow';
++  return overCap && String(overCap).trim() ? 'override' : 'refuse';
++}
++
+ /** @deprecated T2b: the store does not read file names (a basename parse was bypassed). Kept, pure
+  *  and unchanged, only so ~/nana-agent-loop's review-round.mjs forwarder still links. Nothing in
+  *  the store consumes it. */
+diff --git a/packages/nana-pack/tests/review-round.test.mjs b/packages/nana-pack/tests/review-round.test.mjs
+index ced8b9a0..6a7ff098 100644
+--- a/packages/nana-pack/tests/review-round.test.mjs
++++ b/packages/nana-pack/tests/review-round.test.mjs
+@@ -10,11 +10,18 @@
+ // slug is canonical; roundCapVerdict keeps its pre-T2b contract; roundFromOutPath survives only as
+ // a deprecated export for ~/nana-agent-loop's forwarder (its test's assertions are mirrored here).
+ // Process-level proofs: review-ledger.test.mjs. Run: node packages/nana-pack/tests/review-round.test.mjs
+-const { SLUG_MAX, roundsUsed, optValue, canonicalItem, roundFromOutPath } =
++import { REVIEW_ROUND_CAP, roundFromOutPath, roundCapVerdict } from '../bin/review-round.mjs';
++const { SLUG_MAX, roundsUsed, optValue, canonicalItem } =
+ 	await import(new URL("../bin/review-round.mjs", import.meta.url).href);
+ 
+ let fails = 0;
+ const check = (n, ok) => { console.log(ok ? "PASS" : "FAIL", n); if (!ok) fails++; };
++// req: R-730
++check("legacy forwarder named imports preserve pure compatibility",
++	REVIEW_ROUND_CAP === 3 && typeof roundFromOutPath === 'function' &&
++	[null, undefined, 1, 3].every(round => roundCapVerdict(round) === 'allow') &&
++	roundCapVerdict(4) === 'refuse' && roundCapVerdict(4, '   ') === 'refuse' &&
++	roundCapVerdict(4, 'legacy reason') === 'override');
+ const v = (revision, role) => ({ revision, role });
+ const throws = (f) => { try { f(); return false; } catch { return true; } };
+ 
+diff --git a/packages/nana-pack/tests/skill-claims.test.mjs b/packages/nana-pack/tests/skill-claims.test.mjs
+index dd57f676..b20a8e61 100644
+--- a/packages/nana-pack/tests/skill-claims.test.mjs
++++ b/packages/nana-pack/tests/skill-claims.test.mjs
+@@ -127,7 +127,7 @@ check("a missing script flag is rejected by the reused flag judge", judgeClaims(
+ // req: R-629
+ check("a missing nana-command flag is rejected", judgeClaims({ surface: actualShared, root: REPO, targets: cwdTargets, text: working.replace("--brief <file>", "--brieff <file>") }).flagProblems.some((p) => p.includes("--brieff")));
+ // req: R-629
+-check("a declared nana subcommand absent from its source is rejected", judgeClaims({ surface: "requirements", root: REPO, targets: cwdTargets, text: "`review-ledger reports`" }).flagProblems.some((p) => p.includes("reports")));
++check("a declared nana subcommand absent from its source is rejected", judgeClaims({ surface: "requirements", root: REPO, targets: cwdTargets, text: "`pi-review reports`" }).flagProblems.some((p) => p.includes("reports")));
+ const claimCount = checkoutJudgements.reduce((n, { result }) => n + result.claims, 0);
+ const unjudged = checkoutJudgements.flatMap(({ result }) => result.unjudgedCommands);
+ // req: R-599
+diff --git a/templates/_shared/requirements-organization.md b/templates/_shared/requirements-organization.md
+index 9270c26e..7dab9b6c 100644
+--- a/templates/_shared/requirements-organization.md
++++ b/templates/_shared/requirements-organization.md
+@@ -17,4 +17,4 @@ constraint. Its optional fields are `Kind: product` or `Kind: constraint`; comma
+ IDs on `Deliverables:`; comma-separated capability IDs on `Needs:` or `Binds:`; and live
+ successor capability IDs on `Retired:`. The checker reads these lines only in the capability's
+ own span, and treats `Deliverables:`, `Needs:` and `Binds:` as prose when `Kind:` is absent.
+-For each listed product deliverable, repeat `Made by:` and `Read by:` lines in that capability's own span; the tree checker reports missing reasons, unreadable claims and paths not tracked at HEAD as notes. A `Made by:` third part may name A-IDs directly or with `built from:`. The generated outline lists each feature's registered artifact and read IDs after its Parent line but leaves out artifact `Read by:` and `Parked:` lines. The movement report shows every registry, feature-read, artifact `Read by:` and artifact `Parked:` change to the reviewer.
++For each listed product deliverable, repeat `Made by:` and `Read by:` lines in that capability's own span; the tree checker reports missing reasons, unreadable claims and paths not tracked at HEAD as notes. A `Made by:` third part may name A-IDs directly or with `built from:`. The generated outline lists each feature's registered artifact and read IDs after its Parent line but leaves out artifact `Read by:` and `Parked:` lines. Reviewers inspect registry, feature-read, artifact `Read by:` and artifact `Parked:` changes in the requirements diff.

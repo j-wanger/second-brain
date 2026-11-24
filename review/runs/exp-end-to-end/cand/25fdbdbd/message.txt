@@ -1,0 +1,15 @@
+25fdbdbd0891e74bddc24fd5d41bf7814257e64e
+Mon Oct 12 23:18:15 2026 -0400
+cc-hooks-windows: fix the R-1056 outside-checkout fixture's path on real Windows
+
+CI run 38339959569 (Windows job 115108489520) showed the build-5 case for an existing
+outside-checkout knowledge target failing on native Windows: path.join gave an all-backslash
+target, and installerKnowledgeTarget's endsWith("/packages/nana-knowledge/bin/nana-knowledge.ts")
+check (forward-slash, matching the installer's own POSIX command text) never matched, so the
+entry read as not ours and was never replaced. Built with forward-slash concatenation instead,
+the same lesson win32-degrade.test.mjs's own outside-checkout fixtures already carry. Confirmed
+locally (settings-merge.test.mjs: 213 pass, 0 fail) and that the Windows job's failing-file set
+is otherwise unchanged from the pre-build-5 run (same pre-existing failures, nothing new).
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+

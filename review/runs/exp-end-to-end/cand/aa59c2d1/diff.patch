@@ -1,0 +1,562 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index 9aae596a..cd6841d9 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -93,7 +93,7 @@ pi deliberately has no user-level `AGENTS.md`; shared auto-memory and nana-soul
+ - Review ladder: Every lane gets one reviewer plus CI. The roster's reviewer reviews every lane. A different model lineage reviews the work. The final review must cover the exact tip that will land, or the accepted tip that `nana-land` merges current main into without conflict (a conflict only in the generated files the land contract names, rebuilt by their own generators, counts as no conflict); every later commit the lane authors needs its own accepted review coverage.
+ - Plans: a lane is one feature. The seat and one adversarial agent write its must-meet tests, about three to eight, one requirement row each, and the builder builds to them. The seat gives the planner the request and its grounding; an earlier plan is grounding for a decision it records, never a format to copy. Read `$HOME/nana-pi/packages/nana-pack/prompts/planner.md`. Every plan names its threat model: honest variation in our tools' output is in scope, deliberate forgery is out, and a finding outside the model is a residual. Every plan names its precedent, the nearest existing code for each part by path, or none with a reason. Plans get no review round. Urgent fixes ship alone and are hardened in a later lane. Once every reviewer says LAND, nothing more is edited.
+ - Review bar: `pi-review` appends the review standard to every review it runs; `claude-review` appends the same standard. Their briefs state the threat model but not the bar. A reviewer sends back only for a bug that blocks the feature or a harm the standard lists; every other finding is a known bug, recorded as one line in the known-bug file of the feature it concerns, `docs/known-bugs/<feature>.md` (or the unplaced file in that folder when no feature fits or the project has no tree), and fixed when someone hits it or next works on its feature. A review with no MUST finding says LAND; LAND-WITH-FIXES is retired because `nana-land` accepts only LAND. A confirmation round reviews only the change since the last round, and its brief names that revision.
+-- Land checklist: resolve review findings or record them as known bugs in their feature's file; use `nana-land` with a clean `main` checkout and clean source, verified review rounds, and CI or the local suite on the reviewed tip; where the project's `AGENTS.md` says CI covers its suite, on the fast-forward path, `nana-land` runs the suite only when the tip's CI cannot stand in; the clean-merge path refuses instead. Revalidate if either checkout changes, and rely on the helper's immediate pre-merge checks, ff-only merge, and containment verification. Where origin is on github.com and the tip tracks a workflow, `nana-land` also refuses until the newest CI run of each workflow for the tip has passed, so push the tip to its open pull request, do not cancel its run, and wait for CI. When main has moved since the accepted tip, `nana-land` merges current main into it; a merge with no conflict lands without new CI or review, and a conflict only in the generated files the land contract names, rebuilt by their own generators, counts as no conflict; every other conflicting merge refuses, so merge main in the lane and get that tip reviewed and through CI. In nana-pi, lanes land without waiting for Windows; Windows runs on main after each land, and a red main blocks further lands. Linux remains advisory. Every commit reaching main must be covered by a revision every reviewer accepted; the one exemption is that conflict-free merge, including generated-file conflicts resolved by their own generators; there are no others, and never commit directly to main. Put HANDOFF and session notes in the reviewed change before its final round; nothing is written after a land. Cleanup is a separate operation, only for a clean `feat/<lane>` worktree contained in `main`. Then run map and README checks and the suite check this project's AGENTS.md names; commit explicit paths and report evidence.
++- Land checklist: resolve review findings or record them as known bugs in their feature's file; use `nana-land` with a clean `main` checkout and clean source, verified review rounds, and CI or the local suite on the reviewed tip; where the project's `AGENTS.md` says CI covers its suite, on the fast-forward path, `nana-land` runs the suite only when the tip's CI cannot stand in; the clean-merge path refuses instead. Revalidate if either checkout changes, and rely on the helper's immediate pre-merge checks, ff-only merge, and containment verification. Where origin is on github.com and the tip tracks a workflow, `nana-land` also refuses until the newest CI run of each workflow for the tip has passed, so push the tip to its open pull request, do not cancel its run, and wait for CI. When main has moved since the accepted tip, `nana-land` merges current main into it; a merge with no conflict lands without new CI or review, and a conflict only in the generated files the land contract names, rebuilt by their own generators, counts as no conflict; every other conflicting merge refuses, so merge main in the lane and get that tip reviewed and through CI. In nana-pi, lanes land without waiting for Windows; Windows runs on main after each land, and a red main blocks further lands. The fix lands through `nana-land` with `--fixes-red <run-id>`. Linux remains advisory. Every commit reaching main must be covered by a revision every reviewer accepted; the one exemption is that conflict-free merge, including generated-file conflicts resolved by their own generators; there are no others, and never commit directly to main. Put HANDOFF and session notes in the reviewed change before its final round; nothing is written after a land. Cleanup is a separate operation, only for a clean `feat/<lane>` worktree contained in `main`. Then run map and README checks and the suite check this project's AGENTS.md names; commit explicit paths and report evidence.
+ - Default pattern: a change that touches code with tests goes through the pattern; questions and one-line fixes get a direct answer. The builder and reviewer models come from this machine's roster, printed by `node "$HOME/nana-pi/packages/nana-pack/bin/nana-roster.mjs"`. Start a pi reviewer with `pi-review`; start a Claude Code reviewer with `node "$HOME/nana-pi/packages/nana-pack/bin/claude-review.mjs"`. Where pi-worker and pi-review are not on PATH (Windows), run them as `node "$HOME/nana-pi/packages/nana-pack/bin/pi-worker.mjs"` and `node "$HOME/nana-pi/packages/nana-pack/bin/pi-review.mjs"` with the same arguments. Start scout (code scouting and research gathering), planner and adversary through `pi-worker --slot <slot> --brief <file> --out <file>`; a `seat` or `none` role runs in the seat. The seat guide gives Node and PowerShell forms and role scheduling.
+ - Larger lanes: when the roster sets `largerBuilder`, a seat builds a larger or riskier lane with it through `pi-worker --lane-size larger`, a pi entry or a Claude Code entry alike; a small lane goes through `pi-worker --lane-size small`. A seat that cannot start that builder stops and asks the user rather than starting another. With no `largerBuilder`, the builder builds every lane.
+ - Seat guide: while a builder or reviewer runs, the seat does not read or judge its partial work, and it acts when the run completes. The full guide is `$HOME/nana-pi/packages/nana-setup/claude/rules/nana-seat.md`; Claude Code loads it as a rule, and pi installs and injects the same guide for seat sessions.
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 99155600..0888b310 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -1213,9 +1213,17 @@ Reads: A-022 · packages/nana-pack/bin/nana-land.mjs, packages/nana-pack/lib/lan
+ | R-3821 | The workflow release job shall depend on all Windows shards succeeding, blocking each failed, cancelled or skipped shard while Linux remains advisory. | implemented | `packages/nana-pack/tests/win-shards.test.mjs::M7: release blocks each failed cancelled or skipped Windows shard and Linux stays advisory` |
+ | R-3822 | On partial reruns, the land CI check and main CI report shall select each shard's latest execution and count each file once, accepting a carried successful shard whose job started before its newest record was created regardless of reported attempt number, but refusing a later failed execution or missing latest record, including when the job start time is absent. | implemented | `packages/nana-pack/tests/win-shards.test.mjs::M8: partial reruns select the latest execution per shard and count each file once` |
+ | R-3823 | With two runner jobs, sharded timestamp fixtures shall execute every assigned file exactly once and no unassigned file, overlap ordinary files and isolate RUN_ALONE files, including on native Windows CI. | implemented | `packages/nana-pack/tests/win-shards.test.mjs::M9: real sharded two-job runner executes only assigned files and isolates RUN_ALONE` |
++| R-3872 | WHEN the seat names main's newest red push run with --fixes-red, nana-land shall land the reviewed CI-green fix and record that run. | implemented | `packages/nana-pack/tests/win-main-only.test.mjs::M1: fixes-red lands the reviewed green fix and records the red run` |
++| R-3873 | Without --fixes-red, nana-land shall refuse red main naming its run and leave main unchanged. | implemented | `packages/nana-pack/tests/win-main-only.test.mjs::M2: red main without fixes-red still refuses naming the run` |
++| R-3874 | IF --fixes-red names a different run, a green run or an unfinished run, THEN nana-land shall refuse unchanged. | implemented | `packages/nana-pack/tests/win-main-only.test.mjs::M3: wrong green and unfinished named runs refuse unchanged` |
++| R-3875 | On green main, nana-land shall refuse --fixes-red as unnecessary and retain ordinary lands without it. | implemented | `packages/nana-pack/tests/win-main-only.test.mjs::M4: green main rejects unnecessary fixes-red and ordinary lands still pass` |
++| R-3876 | The ruling and shared land checklist shall name --fixes-red as the fix landing path and keep the rendered working region equal. | implemented | `packages/nana-pack/tests/win-main-only.test.mjs::M5: ruling and shared checklist name the fixes-red landing path`; `packages/nana-pack/tests/land-clean-merge.test.mjs::M9: shared guidance, rendered region, README and ruling agree on the exemption` |
++| R-3877 | IF named main-run jobs or records cannot be read, THEN nana-land shall refuse with an evidence-read message, record no fixed run and leave main unchanged. | implemented | `packages/nana-pack/tests/win-main-only.test.mjs::M6: unreadable named main evidence is not red authorization` |
++| R-3878 | IF main gains a newer push run or the named run gains an attempt before merge, THEN both landing paths shall refuse changed main CI without changing refs or checkouts. | implemented | `packages/nana-pack/tests/win-main-only.test.mjs::M7: changed main CI refuses both landing paths without checkout writes` |
++| R-3879 | With --fixes-red, nana-land shall retain uncovered-commit, non-LAND-review, failed-lane-workflow, missing-macOS-job, failed-local-suite and ordinary-conflict refusals. | implemented | `packages/nana-pack/tests/win-main-only.test.mjs::M8: fixes-red preserves every other land refusal` |
+ | R-3824 | On pull requests the workflow shall run only macOS and Linux suites and macOS ceiling and floor install checks, while main pushes run every leg including three Windows shards and both Windows install checks. | implemented | `packages/nana-pack/tests/win-main-only.test.mjs::M10: PR matrices omit Windows and main push matrices include every leg` |
+ | R-3825 | In nana-pi, the lane CI check shall accept passing required non-Windows legs without Windows, using macOS suite proof even on Windows seats, refuse failed, cancelled or missing required macOS legs, and keep Linux advisory. | implemented | `packages/nana-pack/tests/win-main-only.test.mjs::M11: lanes require macOS legs but not Windows and Linux stays advisory` |
+-| R-3826 | In nana-pi, nana-land shall refuse while main's newest push run has a red or missing required leg, naming that leg including Windows shards and install checks, and accept once green; the main CI check reports those same required legs. | implemented | `packages/nana-pack/tests/win-main-only.test.mjs::M12: red or missing newest main legs block lands and match the main report`; `packages/nana-pack/tests/win-main-only.test.mjs::seal: toolkit required CI job vocabulary is fixed`; Linux remains advisory for lands. |
++| R-3826 | In nana-pi, nana-land shall refuse while main's newest push run has a red or missing required leg unless --fixes-red authorizes that run, naming that leg including Windows shards and install checks, and accept once green; the main CI check reports those same required legs. | implemented | `packages/nana-pack/tests/win-main-only.test.mjs::M12: red or missing newest main legs block lands and match the main report`; `packages/nana-pack/tests/win-main-only.test.mjs::seal: toolkit required CI job vocabulary is fixed`; Linux remains advisory for lands. |
+ | R-3827 | The release job shall run only on main pushes after all required legs pass including Windows, with the 2026-11-07 main-only Windows ruling in rulings, support text and the identical shared and AGENTS working region. | implemented | `packages/nana-pack/tests/win-main-only.test.mjs::M13: main-only release still needs Windows and all rule surfaces agree` |
+ | R-3720 | WHEN CI has no run for a tip, nana-land shall diagnose its origin-matched remote PR state without polling or writes, while nana-ci-wait checks that state before waiting, refusing missing, conflicting, stale or ambiguous heads and bounded UNKNOWN mergeability. | implemented | `packages/nana-pack/tests/ci-wait.test.mjs::M1: origin-matched remote PR readiness diagnoses absent CI without gating existing runs` |
+ | R-3721 | WHEN complete attempt-matched jobs show a capacity cancellation, nana-ci-wait shall request failed-job reruns at most twice per workflow, wait for attempt advancement before another request, and report three cancelled attempts as red. | implemented | `packages/nana-pack/tests/ci-wait.test.mjs::M2: capacity retries wait for attempt advancement and stop after two writes per workflow` |
+diff --git a/docs/code-map.md b/docs/code-map.md
+index e604f1f0..5ebf1c5b 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -1235,9 +1235,9 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **outputs** — Named helpers and command results naming reviews, CI runs, retained records, slow files, release status, and the land-record attempt.
+ - **effects** — process (runs git, gh, and a suite command), network (through gh), disk (git merge, land/CI record storage, and worktree cleanup).
+ - **errors** — Invalid arguments, missing review evidence, failed preconditions, unreadable or red CI, suite failures, and git failures return a named refusal.
+-- **callers** — `packages/nana-pack/tests/land-checks.mjs`, `packages/nana-pack/tests/land-ci-edge.test.mjs`, `packages/nana-pack/tests/land-ci-read.test.mjs`, `packages/nana-pack/tests/land-ci-records.test.mjs`, `packages/nana-pack/tests/land-fixtures.mjs`, `packages/nana-pack/tests/land-merge.test.mjs`, `packages/nana-pack/tests/land-records.test.mjs`, `packages/nana-pack/tests/land.test.mjs`, `packages/nana-pack/tests/memory-run.test.mjs`, `packages/nana-pack/tests/path-spelling.test.mjs`, `packages/nana-setup/lib/steps.mjs`, `packages/nana-setup/tests/install.test.mjs`
++- **callers** — `packages/nana-pack/tests/land-checks.mjs`, `packages/nana-pack/tests/land-ci-edge.test.mjs`, `packages/nana-pack/tests/land-ci-read.test.mjs`, `packages/nana-pack/tests/land-ci-records.test.mjs`, `packages/nana-pack/tests/land-fixtures.mjs`, `packages/nana-pack/tests/land-merge.test.mjs`, `packages/nana-pack/tests/land-records.test.mjs`, `packages/nana-pack/tests/land.test.mjs`, `packages/nana-pack/tests/memory-run.test.mjs`, `packages/nana-pack/tests/path-spelling.test.mjs`, `packages/nana-pack/tests/win-main-only.test.mjs`, `packages/nana-setup/lib/steps.mjs`, `packages/nana-setup/tests/install.test.mjs`
+ - **callees** — `packages/nana-pack/bin/review-round.mjs`, `packages/nana-pack/lib/ci-records.mjs`, `packages/nana-pack/lib/ci-wait.mjs`, `packages/nana-pack/lib/gh-runner.mjs`, `packages/nana-pack/lib/land-ci-records.mjs`, `packages/nana-pack/lib/land-ci.mjs`, `packages/nana-pack/lib/land-config.mjs`, `packages/nana-pack/lib/land-records-config.mjs`, `packages/nana-pack/lib/land-records.mjs`, `packages/nana-pack/lib/main-ci.mjs`, `packages/nana-pack/lib/memory-run-config.mjs`, `packages/nana-pack/lib/memory-run.mjs`, `packages/nana-pack/lib/real-path.mjs`, `packages/nana-pack/lib/record-ledger.mjs`, `packages/nana-pack/lib/release-status.mjs`, `packages/nana-pack/lib/suite-records-config.mjs`
+-- **unresolved launches** — line 189: spawnSync
++- **unresolved launches** — line 190: spawnSync
+ - **repo-code launches** — line 38: spawnSync
+ 
+ ### `packages/nana-pack/bin/nana-main-ci.mjs`
+@@ -1942,7 +1942,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **outputs** — Ledger paths and append/read results, CI waits, paired attempt views, and shared attempt, lane, total, and closing lines.
+ - **effects** — disk (record append and bounded ledger reads)
+ - **errors** — Appends return named failures; bounded reads throw ERR_TOO_LARGE or filesystem errors.
+-- **callers** — `apps/bench/lib/anatomy-sessions.mjs`, `packages/nana-pack/bin/build-report.mjs`, `packages/nana-pack/bin/nana-land.mjs`, `packages/nana-pack/tests/land-ci-suite.test.mjs`, `packages/nana-pack/tests/land-fixtures.mjs`, `packages/nana-pack/tests/memory-run.test.mjs`
++- **callers** — `apps/bench/lib/anatomy-sessions.mjs`, `packages/nana-pack/bin/build-report.mjs`, `packages/nana-pack/bin/nana-land.mjs`, `packages/nana-pack/tests/land-ci-suite.test.mjs`, `packages/nana-pack/tests/land-fixtures.mjs`, `packages/nana-pack/tests/memory-run.test.mjs`, `packages/nana-pack/tests/win-main-only.test.mjs`
+ - **callees** — `packages/nana-pack/lib/land-config.mjs`, `packages/nana-pack/lib/land-records-config.mjs`, `packages/nana-pack/lib/record-ledger.mjs`
+ 
+ ### `packages/nana-pack/lib/lane-lock.mjs`
+@@ -2000,7 +2000,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ 
+ - **purpose** — Report the newest main push CI run and its required legs, optionally posting one scanned seat issue.
+ - **inputs** — Repository cwd, environment, injected gh and optional git runners, scanner, temporary root, expected main SHA and advisory-Linux land mode.
+-- **outputs** — A verdict, per-leg failed paths and jobs, unfinished-run notice and exact posting command.
++- **outputs** — A verdict, evidenceReadable flag for completed runs, per-leg failed paths and jobs, unfinished-run notice and exact posting command.
+ - **effects** — disk (temporary CI downloads), process (local gh and identity scan), network (gh).
+ - **errors** — Unreadable CI, scan failures, launcher posting and gh failures return code 1 with a named line.
+ - **callers** — `packages/nana-pack/bin/nana-land.mjs`, `packages/nana-pack/bin/nana-main-ci.mjs`, `packages/nana-pack/lib/frontier-summary.mjs`, `packages/nana-pack/tests/main-ci.test.mjs`, `packages/nana-pack/tests/win-main-only.test.mjs`, `packages/nana-pack/tests/win-shards.test.mjs`
+@@ -4428,7 +4428,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **effects** — disk (OS temporary fixtures), process (local Git).
+ - **errors** — Assertions set exit code one.
+ - **callers** — —
+-- **callees** — `packages/nana-pack/lib/land-config.mjs`, `packages/nana-pack/lib/main-ci.mjs`, `packages/nana-pack/tests/land-fixtures.mjs`
++- **callees** — `packages/nana-pack/bin/nana-land.mjs`, `packages/nana-pack/lib/land-config.mjs`, `packages/nana-pack/lib/land-records.mjs`, `packages/nana-pack/lib/main-ci.mjs`, `packages/nana-pack/tests/land-fixtures.mjs`
+ 
+ ### `packages/nana-pack/tests/win-shards.test.mjs`
+ 
+diff --git a/docs/evidence/land-fix-red/audit.log b/docs/evidence/land-fix-red/audit.log
+new file mode 100644
+index 00000000..69a52b48
+--- /dev/null
++++ b/docs/evidence/land-fix-red/audit.log
+@@ -0,0 +1,32 @@
++stale: compass 26 commits since a2ad3f21
++stale: setup 38 commits since a2ad3f21
++stale: key-cabinet 740 commits since a2ad3f21
++stale: night-shift 740 commits since a2ad3f21
++stale: requirement-contract 211 commits since a2ad3f21
++stale: command-gate 92 commits since a2ad3f21
++unclaimed: packages/nana-pack/bin/leak-scan.mjs
++unclaimed: packages/nana-pack/bin/nana-ci-wait.mjs
++unclaimed: packages/nana-pack/bin/nana-curate.mjs
++unclaimed: packages/nana-pack/bin/nana-main-ci.mjs
++unclaimed: packages/nana-pack/bin/nana-memory.mjs
++unclaimed: packages/nana-pack/bin/nana-profile.mjs
++unclaimed: scripts/code-map-launch-config.mjs
++unclaimed: scripts/glob-match.mjs
++unclaimed: scripts/memory-curate.mjs
++unclaimed: scripts/memory-make.mjs
++unclaimed: scripts/memory-replay.mjs
++unclaimed: scripts/memory-run.mjs
++unclaimed: scripts/memory-score.mjs
++unclaimed: scripts/memory-shape-runners.mjs
++unclaimed: scripts/memory-shape.mjs
++unclaimed: scripts/outcome-compare.mjs
++unclaimed: scripts/outcome-meter.mjs
++unclaimed: scripts/outcome-score.mjs
++unclaimed: scripts/reader-common.mjs
++unclaimed: scripts/visual-reader-config.mjs
++unclaimed: scripts/visual-reader.mjs
++unclaimed: 21 of 271 mapped modules
++(node:85812) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://./templates/typescript/template/tests/requirements-trace.ts is not specified and it doesn't parse as CommonJS.
++Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
++To eliminate this warning, add "type": "module" to ./package.json.
++(Use `node --trace-warnings ...` to show where the warning was created)
+diff --git a/docs/evidence/land-fix-red/green.log b/docs/evidence/land-fix-red/green.log
+new file mode 100644
+index 00000000..d45f33d4
+--- /dev/null
++++ b/docs/evidence/land-fix-red/green.log
+@@ -0,0 +1,13 @@
++PASS M1: fixes-red lands the reviewed green fix and records the red run
++PASS M2: red main without fixes-red still refuses naming the run
++PASS M3: wrong green and unfinished named runs refuse unchanged
++PASS M4: green main rejects unnecessary fixes-red and ordinary lands still pass
++PASS M5: ruling and shared checklist name the fixes-red landing path
++PASS M6: unreadable named main evidence is not red authorization
++PASS M7: changed main CI refuses both landing paths without checkout writes
++PASS M8: fixes-red preserves every other land refusal
++PASS M10: PR matrices omit Windows and main push matrices include every leg
++PASS M11: lanes require macOS legs but not Windows and Linux stays advisory
++PASS M12: red or missing newest main legs block lands and match the main report
++PASS seal: toolkit required CI job vocabulary is fixed
++PASS M13: main-only release still needs Windows and all rule surfaces agree
+diff --git a/docs/evidence/land-fix-red/install.log b/docs/evidence/land-fix-red/install.log
+new file mode 100644
+index 00000000..4384d501
+--- /dev/null
++++ b/docs/evidence/land-fix-red/install.log
+@@ -0,0 +1,20 @@
++pi: ~/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/cli.js
++node: ~/.hermes/node/bin/node
++PASS install
++PASS pi-subagents
++PASS pi list nana-pack
++PASS pi list nana-knowledge
++PASS pi session
++PASS pi turn
++PASS pi post-edit
++PASS pi-review
++PASS hook set
++PASS hook memory making
++PASS hook roster notice
++PASS hook shared memory
++PASS hook verifier pipe (Bash)
++PASS hook adoption
++PASS hook objective
++PASS doctor
++PASS pi-worker
++PASS readme checklist
+diff --git a/docs/evidence/land-fix-red/map-check.log b/docs/evidence/land-fix-red/map-check.log
+new file mode 100644
+index 00000000..4ad62162
+--- /dev/null
++++ b/docs/evidence/land-fix-red/map-check.log
+@@ -0,0 +1,5 @@
++
++> nana-pi@0.5.0 map:check
++> node scripts/code-map.mjs --check
++
++code map: 560 modules over scripts, apps/desk, apps/bench, packages/nana-pack/lib, packages/nana-pack/bin, packages/nana-pack/extensions, packages/nana-knowledge/lib, packages/nana-knowledge/bin, packages/nana-knowledge/extensions, packages/nana-stage/lib, packages/nana-stage/extensions, packages/nana-setup/lib, packages/nana-setup/bin, packages/nana-setup/claude/hooks, packages/nana-pack/tests, packages/nana-knowledge/tests, packages/nana-stage/tests, packages/nana-setup/tests, apps/desk/test, apps/bench/test; 0 without a usable contract header; 0 problem(s)
+diff --git a/docs/evidence/land-fix-red/map.log b/docs/evidence/land-fix-red/map.log
+new file mode 100644
+index 00000000..514e0b05
+--- /dev/null
++++ b/docs/evidence/land-fix-red/map.log
+@@ -0,0 +1,5 @@
++
++> nana-pi@0.5.0 map
++> node scripts/code-map.mjs --write
++
++docs/code-map.md: 560 modules
+diff --git a/docs/evidence/land-fix-red/mutant-gates.log b/docs/evidence/land-fix-red/mutant-gates.log
+new file mode 100644
+index 00000000..95e82245
+--- /dev/null
++++ b/docs/evidence/land-fix-red/mutant-gates.log
+@@ -0,0 +1,64 @@
++PASS M1: fixes-red lands the reviewed green fix and records the red run
++FAIL M2: red main without fixes-red still refuses naming the run AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++
++0 !== 1
++
++    at file://./packages/nana-pack/tests/win-main-only.test.mjs:92:58
++    at check (file://./packages/nana-pack/tests/win-main-only.test.mjs:26:14)
++    at file://./packages/nana-pack/tests/win-main-only.test.mjs:91:7
++FAIL M3: wrong green and unfinished named runs refuse unchanged AssertionError [ERR_ASSERTION]: ci: ci run 71 attempt 1 (pull_request) success at becd1d12
++suite: ci run 71 attempt 1 platform darwin
++push command: git push
++release status: ready
++[nana-land] land record: landed, stage -, 0 min total, suite ci, - CI wait; no lane
++
++
++0 !== 1
++
++    at file://./packages/nana-pack/tests/win-main-only.test.mjs:97:43
++    at check (file://./packages/nana-pack/tests/win-main-only.test.mjs:26:14)
++    at file://./packages/nana-pack/tests/win-main-only.test.mjs:95:7
++FAIL M4: green main rejects unnecessary fixes-red and ordinary lands still pass AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++
++0 !== 1
++
++    at file://./packages/nana-pack/tests/win-main-only.test.mjs:102:52
++    at check (file://./packages/nana-pack/tests/win-main-only.test.mjs:26:14)
++    at file://./packages/nana-pack/tests/win-main-only.test.mjs:101:7
++PASS M5: ruling and shared checklist name the fixes-red landing path
++FAIL M6: unreadable named main evidence is not red authorization AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++
++0 !== 1
++
++    at file://./packages/nana-pack/tests/win-main-only.test.mjs:116:10
++    at check (file://./packages/nana-pack/tests/win-main-only.test.mjs:26:14)
++    at file://./packages/nana-pack/tests/win-main-only.test.mjs:113:7
++FAIL M7: changed main CI refuses both landing paths without checkout writes AssertionError [ERR_ASSERTION]: ci: ci run 71 attempt 1 (pull_request) success at 57a7e80d
++suite: ci run 71 attempt 1 platform darwin
++push command: git push
++release status: ready
++[nana-land] land record: landed, stage -, 0 min total, suite ci, - CI wait; no lane
++
++
++0 !== 1
++
++    at file://./packages/nana-pack/tests/win-main-only.test.mjs:123:10
++    at check (file://./packages/nana-pack/tests/win-main-only.test.mjs:26:14)
++    at file://./packages/nana-pack/tests/win-main-only.test.mjs:120:7
++PASS M8: fixes-red preserves every other land refusal
++PASS M10: PR matrices omit Windows and main push matrices include every leg
++PASS M11: lanes require macOS legs but not Windows and Linux stays advisory
++FAIL M12: red or missing newest main legs block lands and match the main report AssertionError [ERR_ASSERTION]: ci: ci run 71 attempt 1 (pull_request) success at b0e9b98f
++suite: ci run 71 attempt 1 platform darwin
++push command: git push
++release status: ready
++[nana-land] land record: landed, stage -, 0 min total, suite ci, - CI wait; no lane
++
++
++0 !== 1
++
++    at file://./packages/nana-pack/tests/win-main-only.test.mjs:165:59
++    at check (file://./packages/nana-pack/tests/win-main-only.test.mjs:26:14)
++    at file://./packages/nana-pack/tests/win-main-only.test.mjs:163:7
++PASS seal: toolkit required CI job vocabulary is fixed
++PASS M13: main-only release still needs Windows and all rule surfaces agree
+diff --git a/docs/evidence/land-fix-red/mutant-suite.log b/docs/evidence/land-fix-red/mutant-suite.log
+new file mode 100644
+index 00000000..d826948d
+--- /dev/null
++++ b/docs/evidence/land-fix-red/mutant-suite.log
+@@ -0,0 +1,24 @@
++PASS M1: fixes-red lands the reviewed green fix and records the red run
++PASS M2: red main without fixes-red still refuses naming the run
++PASS M3: wrong green and unfinished named runs refuse unchanged
++PASS M4: green main rejects unnecessary fixes-red and ordinary lands still pass
++PASS M5: ruling and shared checklist name the fixes-red landing path
++PASS M6: unreadable named main evidence is not red authorization
++PASS M7: changed main CI refuses both landing paths without checkout writes
++FAIL M8: fixes-red preserves every other land refusal AssertionError [ERR_ASSERTION]: ci: ci run 71 attempt 1 (pull_request) success at e54af438
++suite: local CI suite records could not be read
++push command: git push
++release status: ready
++[nana-land] land record: landed, stage -, 0 min total, 0 min suite, - CI wait; no lane
++
++
++0 !== 1
++
++    at file://./packages/nana-pack/tests/win-main-only.test.mjs:130:10
++    at check (file://./packages/nana-pack/tests/win-main-only.test.mjs:26:14)
++    at file://./packages/nana-pack/tests/win-main-only.test.mjs:127:7
++PASS M10: PR matrices omit Windows and main push matrices include every leg
++PASS M11: lanes require macOS legs but not Windows and Linux stays advisory
++PASS M12: red or missing newest main legs block lands and match the main report
++PASS seal: toolkit required CI job vocabulary is fixed
++PASS M13: main-only release still needs Windows and all rule surfaces agree
+diff --git a/docs/evidence/land-fix-red/readme.log b/docs/evidence/land-fix-red/readme.log
+new file mode 100644
+index 00000000..0a39152a
+--- /dev/null
++++ b/docs/evidence/land-fix-red/readme.log
+@@ -0,0 +1,5 @@
++
++> nana-pi@0.5.0 readme:check
++> node scripts/readme-check.mjs
++
++readme: 871 claims checked; 0 problem(s)
+diff --git a/docs/evidence/land-fix-red/regression.log b/docs/evidence/land-fix-red/regression.log
+new file mode 100644
+index 00000000..af67a66a
+--- /dev/null
++++ b/docs/evidence/land-fix-red/regression.log
+@@ -0,0 +1,8 @@
++PASS  packages/nana-pack/tests/land-ci-edge.test.mjs        2 pass  26.3s
++PASS  packages/nana-pack/tests/land-ci-suite.test.mjs       6 pass  41.2s
++PASS  packages/nana-pack/tests/land-records.test.mjs        7 pass  21.2s
++PASS  packages/nana-pack/tests/land.test.mjs                31 pass  29.9s
++PASS  packages/nana-pack/tests/requirements-trace.test.mjs  61 pass  5.2s
++PASS  packages/nana-pack/tests/win-shards.test.mjs          9 pass  13.7s
++
++6 files: 6 PASS, 0 FAIL, 0 SKIP, 0 WARN · checks: 116 pass, 0 fail, 0 skip · 138.2s
+diff --git a/docs/evidence/land-fix-red/report.md b/docs/evidence/land-fix-red/report.md
+new file mode 100644
+index 00000000..52b85f30
+--- /dev/null
++++ b/docs/evidence/land-fix-red/report.md
+@@ -0,0 +1,74 @@
++# land-fix-red technical report
++
++## Scope and rows
++
++Branch: `feat/land-fix-red`. One implementation commit; its SHA is in the builder's final report.
++
++- `REQUIREMENTS.md`: new FEAT-008 rows R-3872–R-3879, in M1–M8 order; R-3826 now names the authorized exception. No shares added.
++- `packages/nana-pack/bin/nana-land.mjs`: parses `--fixes-red`, validates current-main evidence, checks authorization again inside the final review lock on both paths, and writes `fixesRed` only in successful end records.
++- `packages/nana-pack/lib/main-ci.mjs`: adds `evidenceReadable` for completed-run reports, keeping all previous verdicts and output unchanged.
++- `packages/nana-pack/tests/win-main-only.test.mjs`: eight awaited, bounded must-meet cases, using its existing toolkit/main-CI fixture and the shared land/review helpers. M8 reuses this fixture with the option, rather than a separate harness.
++- `packages/nana-pack/tests/land-clean-merge.test.mjs`: updates only M9's now-false exact ruling string and adds R-3876 to its marker.
++- `packages/nana-pack/rules/nana-rulings.md`, `templates/_shared/working-under-nana-pi.md`, `AGENTS.md`: the requested fix-landing clause, with identical shared/rendered working regions.
++- `packages/nana-pack/README.md`: option, evidence, race check, record field and remaining gates.
++- `docs/code-map.md`, `docs/requirements-tree.md`: regenerated outputs.
++- `docs/evidence/land-fix-red/`: normalized logs and this report.
++
++No existing behavioral assertion was weakened or deleted. The existing fixture gained optional injection points; its original defaults remain unchanged.
++
++## Precedent and callers
++
++Read every brief precedent before implementation. Used the existing option loop, imported `mainCi`, reused injected `runGh`, and followed run-ID/attempt comparison from the clean-merge race precedent.
++
++Departures:
++
++- Added cases to `win-main-only.test.mjs`, not `land-ci-read.test.mjs`: its existing fixture already models all toolkit main and lane legs. This avoids copying a second CI harness.
++- Rechecks main authorization inside the final review lock, not before it: both landing paths need the freshest authorization immediately before their fast-forward. Normal lands retain their existing reads.
++- M2 already passed on baseline. Its failing wrong-code proof ran after implementation, not before it. That timing departs from the requested wrong-code-first order; the mutation itself changes code, never assertions.
++
++Caller search included `scripts/`. `nana-land` is the only consumer changed for the additive `mainCi` result field. The CLI consumes `code`; existing main-CI and shard tests consume existing fields. No existing caller needs a signature migration. Frontier consumers use `mainCiCommand`, which is unchanged. No private helper was imported or copied.
++
++## Mutation pairs
++
++All cases pass with restored code (`green.log`, then `tests.log`).
++
++- `wrong.log`: baseline rejects the new option; M1, M3–M8 fail, exit 1. M2 passes as the preserved behavior.
++- `mutant-gates.log`: disable named-run validation, the ordinary main gate and the final authorization recheck; M2, M3, M4, M6 and M7 fail, exit 1.
++- `mutant-suite.log`: ignore failed local-suite exit status; M8 fails at its suite-refusal case, exit 1.
++- M5's baseline failure pins the absent rule clause; M1's baseline failure pins the absent recovery option.
++
++No mutant remains. No new sealed tunable or line-by-line text reader was added.
++
++## Commands and exit codes
++
++Logs are adjacent to this file. Every exit was inspected separately.
++
++| Command | Exit | Evidence |
++| --- | --- | --- |
++| `npm run map:impact -- packages/nana-pack/bin/nana-land.mjs packages/nana-pack/lib/main-ci.mjs` | 0 | inspected before edits |
++| `node packages/nana-pack/tests/win-main-only.test.mjs` against baseline | 1 | `wrong.log` |
++| same command against gate mutant | 1 | `mutant-gates.log` |
++| same command against suite mutant | 1 | `mutant-suite.log` |
++| same command with restored implementation | 0 | `green.log`: 13 checks |
++| `npm run map` | 0 | `map.log` |
++| `npm run map:check` | 0 | `map-check.log` |
++| `npm run req:tree` | 0 | `tree.log` |
++| `npm run readme:check` | 0 | `readme.log` |
++| `node scripts/component-audit.mjs --check` | 0 | `audit.log`; advisory stale/unclaimed notes remain |
++| `node scripts/requirements-trace.mjs` | 0 | `trace.log`; 0 off-form rows |
++| scoped new-row citation/title check | 0 | `titles.log`: 0 missing |
++| grep both affected rule tests for the added sentence | 0 | `rule-grep.log` |
++| `node scripts/test.mjs packages/nana-pack/tests/win-main-only.test.mjs packages/nana-pack/tests/land-clean-merge.test.mjs packages/nana-pack/tests/main-ci.test.mjs packages/nana-pack/tests/land-clean-merge-race.test.mjs packages/nana-pack/tests/land-ci-read.test.mjs packages/nana-pack/tests/rulings.test.mjs` | 0 | `tests.log`: 6 files, 57 passing checks |
++| `node scripts/test.mjs packages/nana-pack/tests/land.test.mjs packages/nana-pack/tests/land-ci-edge.test.mjs packages/nana-pack/tests/land-ci-suite.test.mjs packages/nana-pack/tests/land-records.test.mjs packages/nana-pack/tests/win-shards.test.mjs packages/nana-pack/tests/requirements-trace.test.mjs` | 0 | `regression.log`: 6 files, 116 passing checks |
++| `node packages/nana-setup/bin/install-check.mjs` on macOS | 0 | `install.log`: 18 PASS lines |
++| `git diff --check` | 0 | no whitespace findings |
++
++The final report records repeated seat checks on the committed tip. No new test file was added, so the conditional test-runner check does not apply.
++
++## Limits and not done
++
++CI covers the full suite under AGENTS; no local full-suite run was required. No push, CI read, GitHub operation, real model launch or stored-credential access was performed. The install check uses its isolated fixture runtime.
++
++Read all of `docs/known-bugs/FEAT-008.md`. No listed bug is closed by this change. Related residuals remain: ordinary lane CI can change after its snapshot; separate review homes do not serialize; red-main exposure exists until the post-land push reports; ledger retention and interrupted-end limitations remain. The new main authorization check narrows only the named recovery path. No forbidden file was changed.
++
++No owner question remains. Independent review and hosted CI belong to the seat.
+diff --git a/docs/evidence/land-fix-red/rule-grep.log b/docs/evidence/land-fix-red/rule-grep.log
+new file mode 100644
+index 00000000..9f022570
+--- /dev/null
++++ b/docs/evidence/land-fix-red/rule-grep.log
+@@ -0,0 +1,2 @@
++packages/nana-pack/tests/win-main-only.test.mjs:107: const clause = "The fix lands through `nana-land` with `--fixes-red <run-id>`.";
++packages/nana-pack/tests/land-clean-merge.test.mjs:209: const ruling='- 2026-11-02: An independent reviewer accepts every revision that reaches main. The one exception: when nana-land merges current main into an accepted tip whose CI passed and git finds no conflict, that merge lands without new CI or review; a generated file the land contract names, changed on both sides and rebuilt by its own generator, counts as no conflict. Nobody commits to main directly. Notes go in before the final round, and nothing is written after a land. The fix lands through `nana-land` with `--fixes-red <run-id>`.';
+diff --git a/docs/evidence/land-fix-red/tests.log b/docs/evidence/land-fix-red/tests.log
+new file mode 100644
+index 00000000..cf6537cf
+--- /dev/null
++++ b/docs/evidence/land-fix-red/tests.log
+@@ -0,0 +1,8 @@
++PASS  packages/nana-pack/tests/land-ci-read.test.mjs           6 pass  15.8s
++PASS  packages/nana-pack/tests/land-clean-merge-race.test.mjs  2 pass  15.3s
++PASS  packages/nana-pack/tests/land-clean-merge.test.mjs       12 pass  42.2s
++PASS  packages/nana-pack/tests/main-ci.test.mjs                1 pass  0.1s
++PASS  packages/nana-pack/tests/rulings.test.mjs                23 pass  0.1s
++PASS  packages/nana-pack/tests/win-main-only.test.mjs          13 pass  82.8s
++
++6 files: 6 PASS, 0 FAIL, 0 SKIP, 0 WARN · checks: 57 pass, 0 fail, 0 skip · 156.7s
+diff --git a/docs/evidence/land-fix-red/titles.log b/docs/evidence/land-fix-red/titles.log
+new file mode 100644
+index 00000000..f6bc36d4
+--- /dev/null
++++ b/docs/evidence/land-fix-red/titles.log
+@@ -0,0 +1 @@
++titles: 0 missing
+diff --git a/docs/evidence/land-fix-red/trace.log b/docs/evidence/land-fix-red/trace.log
+new file mode 100644
+index 00000000..874cac83
+--- /dev/null
++++ b/docs/evidence/land-fix-red/trace.log
+@@ -0,0 +1,6 @@
++requirements: 2657 total (2199 implemented · 8 planned · 322 retired · 125 untested · 3 violated); 2209 traced by tests
++ears: 0 rows off form (allowance 0)
++(node:92124) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://./templates/typescript/template/tests/requirements-trace.ts is not specified and it doesn't parse as CommonJS.
++Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
++To eliminate this warning, add "type": "module" to ./package.json.
++(Use `node --trace-warnings ...` to show where the warning was created)
+diff --git a/docs/evidence/land-fix-red/tree.log b/docs/evidence/land-fix-red/tree.log
+new file mode 100644
+index 00000000..af88022b
+--- /dev/null
++++ b/docs/evidence/land-fix-red/tree.log
+@@ -0,0 +1,6 @@
++
++> nana-pi@0.5.0 req:tree
++> node scripts/requirements-tree.mjs --write
++
++requirements tree: 0 problems; rows 2657; features 43
++deliverables: 20 of 22 made and read by code, 12 more parked
+diff --git a/docs/evidence/land-fix-red/wrong.log b/docs/evidence/land-fix-red/wrong.log
+new file mode 100644
+index 00000000..d6a73868
+--- /dev/null
++++ b/docs/evidence/land-fix-red/wrong.log
+@@ -0,0 +1,82 @@
++FAIL M1: fixes-red lands the reviewed green fix and records the red run Error: unknown option --fixes-red
++    at parseLandArgs (file://./packages/nana-pack/bin/nana-land.mjs:167:75)
++    at file://./packages/nana-pack/tests/win-main-only.test.mjs:85:15
++    at check (file://./packages/nana-pack/tests/win-main-only.test.mjs:26:14)
++    at file://./packages/nana-pack/tests/win-main-only.test.mjs:84:7
++    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
++    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:665:26)
++    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
++PASS M2: red main without fixes-red still refuses naming the run
++FAIL M3: wrong green and unfinished named runs refuse unchanged AssertionError [ERR_ASSERTION]: The input did not match the regular expression /fixes-red/. Input:
++
++'refused: Main CI: run 70 4d44c2e4 red\n' +
++  'Main CI: suite (windows-latest-shard-1-of-3): failure\n' +
++  'Main CI: windows-latest-shard-1-of-3: shard job did not pass\n' +
++  'Main CI: suite (windows-latest-shard-1-of-3)\n' +
++  'Main CI: post: node "$HOME/nana-pi/packages/nana-pack/bin/nana-main-ci.mjs" --cwd "$TMPDIR/land-ci-windows-main-FNUBR5/main" --post\n' +
++  '[nana-land] land record: refused, stage ci, 0 min total, - suite, - CI wait; no lane\n'
++
++    at file://./packages/nana-pack/tests/win-main-only.test.mjs:97:96
++    at check (file://./packages/nana-pack/tests/win-main-only.test.mjs:26:14)
++    at file://./packages/nana-pack/tests/win-main-only.test.mjs:95:7
++FAIL M4: green main rejects unnecessary fixes-red and ordinary lands still pass AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++
++0 !== 1
++
++    at file://./packages/nana-pack/tests/win-main-only.test.mjs:102:52
++    at check (file://./packages/nana-pack/tests/win-main-only.test.mjs:26:14)
++    at file://./packages/nana-pack/tests/win-main-only.test.mjs:101:7
++FAIL M5: ruling and shared checklist name the fixes-red landing path AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
++
++  assert(read("packages/nana-pack/rules/nana-rulings.md").split("\n").find(line => line.startsWith("- 2026-11-02: An independent reviewer")).includes(clause))
++
++    at file://./packages/nana-pack/tests/win-main-only.test.mjs:108:2
++    at check (file://./packages/nana-pack/tests/win-main-only.test.mjs:26:14)
++    at file://./packages/nana-pack/tests/win-main-only.test.mjs:106:7
++FAIL M6: unreadable named main evidence is not red authorization AssertionError [ERR_ASSERTION]: The input did not match the regular expression /main CI evidence read/i. Input:
++
++'refused: Main CI: run 70: job listing failed: evidence unavailable\n' +
++  'Main CI: run 70 68aa70e4 red\n' +
++  'Main CI: suite (macos-latest): missing\n' +
++  'Main CI: install-check (macos-latest, ceiling): missing\n' +
++  'Main CI: install-check (macos-latest, floor): missing\n' +
++  'Main CI: suite (windows-latest-shard-1-of-3): missing\n' +
++  'Main CI: suite (windows-latest-shard-2-of-3): missing\n' +
++  'Main CI: suite (windows-latest-shard-3-of-3): missing\n' +
++  'Main CI: install-check (windows-latest, ceiling): missing\n' +
++  'Main CI: install-check (windows-latest, floor): missing\n' +
++  'Main CI: windows-latest: missing shard (expected 3 records and jobs); windows-latest-shard-1-of-3: shard job did not pass; windows-latest-shard-2-of-3: shard job did not pass; windows-latest-shard-3-of-3: shard job did not pass\n' +
++  'Main CI: post: node "$HOME/nana-pi/packages/nana-pack/bin/nana-main-ci.mjs" --cwd "$TMPDIR/land-ci-windows-main-tePyvT/main" --post\n' +
++  '[nana-land] land record: refused, stage ci, 0 min total, - suite, - CI wait; no lane\n'
++
++    at file://./packages/nana-pack/tests/win-main-only.test.mjs:116:45
++    at check (file://./packages/nana-pack/tests/win-main-only.test.mjs:26:14)
++    at file://./packages/nana-pack/tests/win-main-only.test.mjs:113:7
++FAIL M7: changed main CI refuses both landing paths without checkout writes AssertionError [ERR_ASSERTION]: The input did not match the regular expression /changed main CI/i. Input:
++
++'refused: Main CI: run 70 4db9efd5 red\n' +
++  'Main CI: suite (windows-latest-shard-1-of-3): failure\n' +
++  'Main CI: windows-latest-shard-1-of-3: shard job did not pass\n' +
++  'Main CI: suite (windows-latest-shard-1-of-3)\n' +
++  'Main CI: post: node "$HOME/nana-pi/packages/nana-pack/bin/nana-main-ci.mjs" --cwd "$TMPDIR/land-ci-windows-main-p4NpcL/main" --post\n' +
++  '[nana-land] land record: refused, stage ci, 0 min total, - suite, - CI wait; no lane\n'
++
++    at file://./packages/nana-pack/tests/win-main-only.test.mjs:123:63
++    at check (file://./packages/nana-pack/tests/win-main-only.test.mjs:26:14)
++    at file://./packages/nana-pack/tests/win-main-only.test.mjs:120:7
++FAIL M8: fixes-red preserves every other land refusal AssertionError [ERR_ASSERTION]: The input did not match the regular expression /install-check \(macos-latest, floor\)/. Input:
++
++'refused: Main CI: run 70 136f0313 red\n' +
++  'Main CI: suite (windows-latest-shard-1-of-3): missing\n' +
++  'Main CI: windows-latest: missing shard (expected 3 records and jobs)\n' +
++  'Main CI: post: node "$HOME/nana-pi/packages/nana-pack/bin/nana-main-ci.mjs" --cwd "$TMPDIR/land-ci-windows-main-OlguAI/main" --post\n' +
++  '[nana-land] land record: refused, stage ci, 0 min total, - suite, - CI wait; no lane\n'
++
++    at file://./packages/nana-pack/tests/win-main-only.test.mjs:130:63
++    at check (file://./packages/nana-pack/tests/win-main-only.test.mjs:26:14)
++    at file://./packages/nana-pack/tests/win-main-only.test.mjs:127:7
++PASS M10: PR matrices omit Windows and main push matrices include every leg
++PASS M11: lanes require macOS legs but not Windows and Linux stays advisory
++PASS M12: red or missing newest main legs block lands and match the main report
++PASS seal: toolkit required CI job vocabulary is fixed
++PASS M13: main-only release still needs Windows and all rule surfaces agree
+diff --git a/docs/requirements-tree.md b/docs/requirements-tree.md
+index b92f37e8..baf6170d 100644
+--- a/docs/requirements-tree.md
++++ b/docs/requirements-tree.md
+@@ -93,7 +93,7 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+     Reads: A-011
+ - **CAP-02 · Deliver controlled changes**
+   Purpose: Give builders, reviewers and the integration step separate responsibilities and concrete records.
+-  Parent: — · Rows: 404 · IDs: R-139, R-192, R-246, R-249, R-285, R-286, R-588, R-620–R-625, R-628, R-700–R-735, R-831–R-847, R-850–R-855, R-919, R-960–R-963, R-965–R-979, R-981, R-992, R-1002–R-1011, R-1105–R-1110, R-1120–R-1125, R-1140, R-1141, R-1190–R-1192, R-1212, R-1350–R-1356, R-1370–R-1378, R-1390–R-1395, R-1400–R-1407, R-1430–R-1433, R-1560–R-1565, R-1620–R-1623, R-1634, R-1636, R-1680–R-1683, R-1720–R-1723, R-1840–R-1842, R-1890–R-1893, R-2250–R-2255, R-2270–R-2273, R-2430–R-2432, R-2560–R-2576, R-2578–R-2583, R-2585–R-2592, R-2596–R-2603, R-2616–R-2621, R-2646–R-2651, R-2653–R-2655, R-2660, R-2662, R-2664, R-2665, R-2691–R-2694, R-2720–R-2728, R-2750–R-2752, R-2754–R-2756, R-2803, R-2810–R-2816, R-2900–R-2908, R-2910–R-2913, R-2950–R-2956, R-3010–R-3013, R-3020–R-3026, R-3030, R-3031, R-3070, R-3430–R-3432, R-3434–R-3436, R-3490, R-3491, R-3520–R-3522, R-3524, R-3525, R-3660–R-3667, R-3685, R-3686, R-3688–R-3697, R-3706–R-3712, R-3716–R-3725, R-3757–R-3774, R-3815–R-3834
++  Parent: — · Rows: 412 · IDs: R-139, R-192, R-246, R-249, R-285, R-286, R-588, R-620–R-625, R-628, R-700–R-735, R-831–R-847, R-850–R-855, R-919, R-960–R-963, R-965–R-979, R-981, R-992, R-1002–R-1011, R-1105–R-1110, R-1120–R-1125, R-1140, R-1141, R-1190–R-1192, R-1212, R-1350–R-1356, R-1370–R-1378, R-1390–R-1395, R-1400–R-1407, R-1430–R-1433, R-1560–R-1565, R-1620–R-1623, R-1634, R-1636, R-1680–R-1683, R-1720–R-1723, R-1840–R-1842, R-1890–R-1893, R-2250–R-2255, R-2270–R-2273, R-2430–R-2432, R-2560–R-2576, R-2578–R-2583, R-2585–R-2592, R-2596–R-2603, R-2616–R-2621, R-2646–R-2651, R-2653–R-2655, R-2660, R-2662, R-2664, R-2665, R-2691–R-2694, R-2720–R-2728, R-2750–R-2752, R-2754–R-2756, R-2803, R-2810–R-2816, R-2900–R-2908, R-2910–R-2913, R-2950–R-2956, R-3010–R-3013, R-3020–R-3026, R-3030, R-3031, R-3070, R-3430–R-3432, R-3434–R-3436, R-3490, R-3491, R-3520–R-3522, R-3524, R-3525, R-3660–R-3667, R-3685, R-3686, R-3688–R-3697, R-3706–R-3712, R-3716–R-3725, R-3757–R-3774, R-3815–R-3834, R-3872–R-3879
+   Kind: product
+   Deliverables: R-1400, R-1008, R-1560, R-977, R-2597, R-2811
+   - **FEAT-006 · Launch builders with execution limits**
+@@ -129,7 +129,7 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+     Purpose: Check merge prerequisites, integrate only changes every reviewer accepted, and remove only safe completed worktrees.
+     Status: active
+     Also applies: R-705, R-708, R-717, R-969, R-992, R-1008
+-    Parent: CAP-02 · Rows: 88 · IDs: R-588, R-975–R-979, R-981, R-1002–R-1007, R-1009, R-1011, R-1109, R-1355, R-1356, R-2586–R-2592, R-2750–R-2752, R-2754–R-2756, R-2810–R-2816, R-3430–R-3432, R-3434, R-3435, R-3490, R-3491, R-3688–R-3697, R-3706–R-3712, R-3720–R-3725, R-3815–R-3834
++    Parent: CAP-02 · Rows: 96 · IDs: R-588, R-975–R-979, R-981, R-1002–R-1007, R-1009, R-1011, R-1109, R-1355, R-1356, R-2586–R-2592, R-2750–R-2752, R-2754–R-2756, R-2810–R-2816, R-3430–R-3432, R-3434, R-3435, R-3490, R-3491, R-3688–R-3697, R-3706–R-3712, R-3720–R-3725, R-3815–R-3834, R-3872–R-3879
+     Artifacts: A-009, A-059, A-082
+     Reads: A-007, A-021, A-034, A-022
+ - **CAP-03 · Control trust and tool actions**
+diff --git a/packages/nana-pack/README.md b/packages/nana-pack/README.md
+index b5f7272c..623a5a60 100644
+--- a/packages/nana-pack/README.md
++++ b/packages/nana-pack/README.md
+@@ -661,9 +661,9 @@ only, no diagram.
+ 
+ ### Land helper: `bin/nana-land.mjs`
+ 
+-`nana-land merge --tree <integration-worktree> --main <main-checkout> --suite "<command>" --reviewed <sha>=<item> [--reviewed <sha>=<item> ...]` accepts only those four options; no option bypasses review. Keep a clean source tree and a clean tracked state in the checkout on `main`; both checkouts must share one Git repository. Every lane-authored commit the merge adds must be covered by a named reviewed revision, and each named revision needs a verified `LAND` review at version 2 for its canonical item and SHA. Any verified non-LAND verdict for a named commit or snapshot refuses the merge, even under another item; an in-flight review also refuses. Where `origin` is on github.com and the tip tracks a workflow under `.github/workflows`, the helper refuses until the newest CI run of each workflow for the tip has passed at its latest attempt. It refuses before the suite when `gh` cannot read the runs, a run is absent or unfinished, or a newest run did not succeed. With no run, it diagnoses the origin-matched upstream PR state. It stays a one-read gate (plus the clean-merge identity re-read), with no polling or gh write. For a capacity-cancelled run it points to `nana-ci-wait --tip <tip>` (`bin/nana-ci-wait.mjs`), the separate bounded waiter; use `--branch <remote-head>` when the source has no origin upstream, and optionally `--repo <owner/repo>` matching origin. The waiter targets github.com and origin explicitly, checks the PR head and mergeability, then polls for up to two hours. It re-runs failed jobs at most twice per workflow only with complete attempt-matched cancellation evidence, waiting for each attempt to advance. Skipped and neutral jobs are harmless; the tip's `.github/workflows/ci.yml` Linux suite failure is advisory only under its declared continue-on-error rule and a cancelled run. Blocking failures, timeouts and incomplete job evidence never authorize a re-run. A manual cancellation also matches this rule. The command needs Node.js, Git and an authenticated GitHub CLI, like the land tool; its tests inject Node fake gh commands. A successful land prints one `ci:` line per workflow; elsewhere one land note says why CI was not read. After a CI-checked merge, it reads the tip's CI suite records, keeps them in the clone's ci-runs store, and prints the reader's lines. It notes each non-skipped file at or above half its record's per-file limit. The records read stops after its total budget; a read or store failure becomes one land note and never refuses the completed land. The helper retries a nonzero run-list exit once, never a timeout or spawn error. Passing CI stands in for the local suite only when every highest-attempt same-platform leg record from a judged run has an empty `filters` array, final files and exit 0. On the fast-forward path, missing or old records and failed or over-budget reads require the local suite. A lane changing a workflow or the canonical test runner also requires it, even with passing CI. The helper prints one `suite:` line naming CI's run, attempt and platform, or local with its reason. End records carry `suite` and `suiteWhy`; CI lands have null `suiteMs`, and record readers show `suite ci`. Otherwise the helper runs the suite in the source tree with `NANA_LAND_TIP` set to the source tip's full SHA. Off Windows, the locked suite measures the runtime map; on Windows, it runs once without measuring and prints a land note. After a passing local suite it also writes the product report for the tip and prints a land note naming the page. CI lands refresh neither the runtime map, the land report nor local suite records; hand runs and fallback lands refresh them. Lines the suite prints with the `[nana-land]` land-note prefix appear in success output too. Immediately before merging it rechecks both checkouts, the verdicts, live reservations and main's captured HEAD under the ledger lock. Kept review text is not a land prerequisite and produces no land notes. It performs one `git merge --ff-only`, verifies containment, and requires the main ref equal to the tip or its merge commit with clean tracked state before success. Do not operate the main checkout during a land: a branch switch in the instant between the final check and merge is not defended, but a detected switch prevents success and the helper refuses afterwards without success records. Git refuses an untracked collision with a landed path. The helper never pushes or writes HANDOFF/session archive text. A legacy version-1 LAND does not authorize a land; every pre-change revision needs a fresh review. On success the helper prints the push command and release status. An attempt that reaches land recording writes a start and, when ended, an end record; an interrupted attempt may leave only its start, while argument refusals and a `--main` outside any repository write nothing, and each ended attempt ends with one `[nana-land] land record:` line. After a successful merge it prints the shared local `releaseStatus` result, which exports `selectReleaseTag` and `countTemplateCommits`, reports main against origin/main as of the last fetch, never fetches, and never runs `git tag` because its named form creates a tag.
++`nana-land merge --tree <integration-worktree> --main <main-checkout> --suite "<command>" --reviewed <sha>=<item> [--reviewed <sha>=<item> ...] [--fixes-red <run-id>]` accepts only those options; no option bypasses review. Keep a clean source tree and a clean tracked state in the checkout on `main`; both checkouts must share one Git repository. Every lane-authored commit the merge adds must be covered by a named reviewed revision, and each named revision needs a verified `LAND` review at version 2 for its canonical item and SHA. Any verified non-LAND verdict for a named commit or snapshot refuses the merge, even under another item; an in-flight review also refuses. Where `origin` is on github.com and the tip tracks a workflow under `.github/workflows`, the helper refuses until the newest CI run of each workflow for the tip has passed at its latest attempt. It refuses before the suite when `gh` cannot read the runs, a run is absent or unfinished, or a newest run did not succeed. With no run, it diagnoses the origin-matched upstream PR state. It stays a one-read gate (plus the clean-merge identity re-read), with no polling or gh write. For a capacity-cancelled run it points to `nana-ci-wait --tip <tip>` (`bin/nana-ci-wait.mjs`), the separate bounded waiter; use `--branch <remote-head>` when the source has no origin upstream, and optionally `--repo <owner/repo>` matching origin. The waiter targets github.com and origin explicitly, checks the PR head and mergeability, then polls for up to two hours. It re-runs failed jobs at most twice per workflow only with complete attempt-matched cancellation evidence, waiting for each attempt to advance. Skipped and neutral jobs are harmless; the tip's `.github/workflows/ci.yml` Linux suite failure is advisory only under its declared continue-on-error rule and a cancelled run. Blocking failures, timeouts and incomplete job evidence never authorize a re-run. A manual cancellation also matches this rule. The command needs Node.js, Git and an authenticated GitHub CLI, like the land tool; its tests inject Node fake gh commands. A successful land prints one `ci:` line per workflow; elsewhere one land note says why CI was not read. After a CI-checked merge, it reads the tip's CI suite records, keeps them in the clone's ci-runs store, and prints the reader's lines. It notes each non-skipped file at or above half its record's per-file limit. The records read stops after its total budget; a read or store failure becomes one land note and never refuses the completed land. The helper retries a nonzero run-list exit once, never a timeout or spawn error. Passing CI stands in for the local suite only when every highest-attempt same-platform leg record from a judged run has an empty `filters` array, final files and exit 0. On the fast-forward path, missing or old records and failed or over-budget reads require the local suite. A lane changing a workflow or the canonical test runner also requires it, even with passing CI. The helper prints one `suite:` line naming CI's run, attempt and platform, or local with its reason. End records carry `suite` and `suiteWhy`; CI lands have null `suiteMs`, and record readers show `suite ci`. Otherwise the helper runs the suite in the source tree with `NANA_LAND_TIP` set 

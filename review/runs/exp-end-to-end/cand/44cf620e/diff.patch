@@ -1,0 +1,622 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index d0ee430e..ed1fcfb3 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -687,7 +687,7 @@ Artifact: A-097 · replay rows · retired: completed private study; instruments
+ | R-3860 | WHEN pi runs a prompt with a built knowledge index, it shall receive no automatic knowledge pointers while explicit query output remains unchanged. | implemented | `packages/nana-knowledge/tests/pull-cut.test.mjs::R-3860: prompts have no knowledge producer and explicit query retains pointers` |
+ | R-3861 | WHEN a lane lands, nana-land shall start no memory run and print no memory line while the manual memory command remains usable. | implemented | `packages/nana-pack/tests/memory-run.test.mjs::R-3861: land never starts memory and the manual command still runs` |
+ | R-3862 | Setup shall retain a silent retired session-end placeholder that ignores stdin and exits 0 until machines reinstall, while install removes managed memory wiring and links without installing it, doctor names the install fix and the install check omits memory making. | implemented | `packages/nana-setup/tests/memory-pause.test.mjs::R-3862: install retires memory dispatch and doctor names the repair` |
+-| R-3863 | The repository shall ship no finished experiment modules or npm commands and retain no live references to their removed paths outside history and retired declarations. | implemented | `packages/nana-pack/tests/experiment-cut.test.mjs::R-3863: finished experiments and their live references are gone` |
++| R-3863 | The repository shall ship no finished experiment modules or npm commands and retain no live references to their removed paths outside history and retired declarations. | retired | Test retirement: direct map, README and trace checks cover live repository integrity. |
+ | R-3864 | The deliverables report read from the ledger shall check at least one deliverable, mark A-044, A-095 and A-097 retired, and emit no check notes. | implemented | `packages/nana-pack/tests/memory-cut-checks.test.mjs::R-3864: memory artifacts are retired without deliverable check notes` |
+ | R-3865 | WHEN uninstall runs directly on a pre-cut install, it shall remove managed session-end memory wiring and preserve foreign hooks. | implemented | `packages/nana-setup/tests/memory-pause.test.mjs::R-3865: uninstall directly retires pre-cut memory hooks and preserves foreign entries` |
+ | R-3866 | The offline install-check turn shall pass without knowledge messages and fail independently for missing gate, writing, rulings or seat-guide evidence. | implemented | `packages/nana-setup/tests/pull-cut-turn.test.mjs::R-3866: real offline turn needs no knowledge and retains four independent judges` |
+@@ -1516,8 +1516,8 @@ Reads: A-069 · packages/nana-pack/lib/config.ts, packages/nana-pack/extensions/
+ | R-2363 | WHEN a user nana-pack.json does not parse and no last-valid policy exists THEN its gate stop reason shall expose neither parser message text nor file text. | implemented | `packages/nana-pack/tests/config-gate-fallback.test.mjs::f: user parse stop exposes neither parser message nor file text` |
+ | R-2364 | WHEN a trusted project's nana-pack.json contains a JSON path with unescaped backslashes and no last-valid project policy exists THEN a bash call shall stop under the project scope with the displayed config path, parser-reported place, shared forward-slash repair advice, and one period before recovery. | implemented | `packages/nana-pack/tests/config-project-gate-fallback.test.mjs::project backslash parse stop carries project scope, safe place and forward-slash recovery` |
+ | R-069 | An untrusted or merely auto-trusted project's corrupted config shall be ignored without a stop. | implemented | `packages/nana-pack/tests/config-project-gate-fallback.test.mjs::control: untrusted corrupted project → ignored, no stop`, `packages/nana-pack/tests/config-project-gate-fallback.test.mjs::control: auto-trusted (undecided) corrupted project → ignored, no stop` |
+-| R-070 | A null or all-null gate array shall never throw. | implemented | `packages/nana-pack/tests/gate-config-robustness.test.mjs::a: null allowPatterns does not throw`, `packages/nana-pack/tests/gate-config-robustness.test.mjs::b: all-null gate arrays do not throw` |
+-| R-774 | A null or all-null gate array shall not disable the built-in denies. | implemented | `packages/nana-pack/tests/gate-config-robustness.test.mjs::b: built-in dangerous pattern still blocks headless` |
++| R-070 | A null or all-null gate array shall never throw. | implemented | `packages/nana-pack/tests/config-handlers-malformed.test.mjs::${label}: no handler throws` (includes null gate array variant). |
++| R-774 | A null or all-null gate array shall not disable the built-in denies. | implemented | `packages/nana-pack/tests/config-handlers-malformed.test.mjs::${label}: gate still blocks rm -rf /tmp/x headless` (includes null gate array variant). |
+ | R-080 | A malformed config leaf shall fall back to its default, or in a trusted project file to the user value for that leaf, leaving sibling leaves and blocks intact. | implemented | `packages/nana-pack/tests/config-normalize.test.mjs::${tag}: ${ok ? "valid → applied" : "invalid → default"}`, `packages/nana-pack/tests/config-normalize.test.mjs::${tag}: sibling ${block}.${l2} survives`, `packages/nana-pack/tests/config-normalize.test.mjs::${tag}: sibling block ${b2} survives`, `packages/nana-pack/tests/config-normalize.test.mjs::${tag}: ${block === "objective" ? "ignored (user scope only)" : ok ? "valid → applied" : "invalid → user value kept"}` |
+ | R-081 | Config normalization shall never widen the gate. | implemented | `packages/nana-pack/tests/config-normalize.test.mjs::${tag}: never widens`, `packages/nana-pack/tests/config-normalize.test.mjs::${tag}: malformed gate → conservative stop (fresh process, no valid policy)` |
+ | R-082 | Each config problem shall be reported once per session as a warning and a config_invalid journal line naming the file, written even when journal.enabled is false. | implemented | `packages/nana-pack/tests/config-handlers-malformed.test.mjs::${label}: exactly ${expectLines} config_invalid journal line(s) naming the file`, `packages/nana-pack/tests/config-handlers-malformed.test.mjs::UI: exactly one warning for the problem in a session`, `packages/nana-pack/tests/gate-corpus.test.mjs::allow cap: config_invalid names the entries not considered` |
+@@ -2653,7 +2653,7 @@ Also applies: R-256
+ | R-278 | WHERE blocks arrive through the MCP adapter, an omission summary shall become an error naming the cap. | retired | retired 2026-10-04 (edge-builtin-mcp lane, worker-report.md): no built-in equivalent — pi's built-in MCP never truncates or omits `structuredContent` (docs/mcp.md: only the model-facing text is cut, at 20 KB); the adapter's `outputGuard.detailsMaxBytes` cap this row described does not exist on that path, so there is nothing to port. |
+ | R-279 | WHERE blocks arrive through pi's built-in MCP carrier, a result carrying no blocks shall be left untouched. | implemented | reworded 2026-10-04 (edge-builtin-mcp lane) from "WHERE blocks arrive through the MCP adapter" — the adapter is gone, the clause's truth carries over to the built-in carrier. `packages/nana-stage/tests/blocks.test.mjs::non-block built-in MCP result (no blocks key) is untouched (null)` |
+ | R-282 | WHERE blocks arrive through pi's built-in MCP carrier (structuredContent.structuredContent.blocks) they shall be extracted from the structured result and stamped. | implemented | added 2026-10-04 (edge-builtin-mcp lane), supersedes R-263. `packages/nana-stage/tests/blocks.test.mjs::built-in MCP carrier found`, `packages/nana-stage/tests/blocks.test.mjs::built-in path: blocks extracted, stamped, carrier moved to details.blocks`, `packages/nana-stage/tests/blocks.test.mjs::built-in path: produced_by.tool is the mcp__ tool name` |
+-| R-283 | WHEN a tool result's blocks are stamped, the patch shall omit structuredContent so pi drops the raw, unstamped carrier from the live tool_execution_end event. | implemented | added 2026-10-04 (edge-builtin-mcp lane). `packages/nana-stage/tests/blocks.test.mjs::valid: patch carries no structuredContent (pi drops the raw carrier)`, `packages/nana-stage/tests/blocks.test.mjs::built-in path: patch carries no structuredContent (raw carrier dropped)`; also exercised live over the real RPC chain by apps/desk/test/stage-chain-edge.e2e.mjs, check "raw MCP carrier dropped from the live event" (not a formal citation: .e2e.mjs is outside the rail's scanned TEST_EXTENSIONS). |
++| R-283 | WHEN a tool result's blocks are stamped, the patch shall omit structuredContent so pi drops the raw, unstamped carrier from the live tool_execution_end event. | implemented | added 2026-10-04 (edge-builtin-mcp lane). `packages/nana-stage/tests/blocks.test.mjs::valid: patch carries no structuredContent (pi drops the raw carrier)`, `packages/nana-stage/tests/blocks.test.mjs::built-in path: patch carries no structuredContent (raw carrier dropped)`. |
+ | R-284 | IF any block from the built-in MCP carrier is malformed, THEN the rejection patch shall also omit structuredContent so the raw carrier never reaches the live event. | implemented | added 2026-10-04 (edge-builtin-mcp lane). `packages/nana-stage/tests/blocks.test.mjs::malformed: patch carries no structuredContent either (rejection drops the raw carrier too)`, `packages/nana-stage/tests/blocks.test.mjs::built-in path, malformed: isError, no entries, no structuredContent in the patch` |
+ 
+ ## FEAT-026 · Verify output provenance across session history
+@@ -3237,8 +3237,8 @@ Reads: A-009 · packages/nana-pack/lib/suite-records.mjs
+ | R-2172 | WHEN a takeover of a worktree-operation lock whose owner is dead, or whose content is unreadable and old, meets no error or one EPERM, EACCES or EBUSY at any one of its file reads, stats, links or removals, the mutation runner shall complete that takeover and a later waiter's takeover of the next dead owner's lock at that path, each before the wait limit. | retired | Removed 2026-11-07: seat mutation runner retired. Former evidence: `packages/nana-pack/tests/mutation-runner-takeover.test.mjs::R-2172: a takeover with no error or one transient error at any file operation still finishes, and so does the next takeover at that path, before the wait limit` |
+ | R-2480 | WHEN the install check's pi-subagents install exits non-zero, the install check shall run it again, up to the sealed attempt count with the sealed pause between attempts, and print PASS pi-subagents once an attempt exits 0. | retired | `packages/nana-setup/tests/install-check.test.mjs::R-2480: a pi-subagents install that exits 1 and then 0 prints PASS pi-subagents after one sealed pause`, `packages/nana-setup/tests/install-check.test.mjs::R-2480: the pi-subagents retry is sealed at three attempts, a five-second pause and npm's two error-code line leads` |
+ | R-2481 | WHEN a pi-subagents install attempt exits non-zero, the install check shall print one NOTE line naming that attempt's number, the sealed attempt count and npm's own error-code line from that attempt's output. | retired | `packages/nana-setup/tests/install-check.test.mjs::R-2481: each pi-subagents install attempt that exits 1 prints one NOTE line naming its number, the attempt count and that attempt's npm error-code line`, `packages/nana-setup/tests/install-check.test.mjs::R-2480: the pi-subagents retry is sealed at three attempts, a five-second pause and npm's two error-code line leads` |
+-| R-2482 | WHERE the platform is not win32, WHEN every nana-setup install in each stale-copies legacy fixture home takes six seconds longer, the stale-copies test shall still pass every check. | implemented | `packages/nana-setup/tests/stale-copies-slow.test.mjs::R-2482: off Windows, stale-copies passes every check when each install in its legacy fixture homes takes six seconds longer`, `packages/nana-setup/tests/stale-copies.test.mjs::R-2482: the stale-copies install-child limit is sealed at 20 seconds` |
+-| R-2483 | WHEN the stale-copies checker fails inside the linked Claude folder case's adoption hook, the stale-copies test shall name that hook run's exit status, signal, elapsed milliseconds and unavailable lines in the case's R-1761 failure detail. | implemented | `packages/nana-setup/tests/stale-copies-slow.test.mjs::R-2483: when the stale-copies checker fails inside the linked-claude adoption hook, the R-1761 failure names that hook run's status, signal, time and unavailable line` |
++| R-2482 | WHERE the platform is not win32, WHEN every nana-setup install in each stale-copies legacy fixture home takes six seconds longer, the stale-copies test shall still pass every check. | implemented | The six-second slow-install meta-run retired; remaining evidence pins only the child limit: `packages/nana-setup/tests/stale-copies.test.mjs::R-2482: the stale-copies install-child limit is sealed at 20 seconds` |
++| R-2483 | WHEN the stale-copies checker fails inside the linked Claude folder case's adoption hook, the stale-copies test shall name that hook run's exit status, signal, elapsed milliseconds and unavailable lines in the case's R-1761 failure detail. | implemented | `packages/nana-setup/tests/stale-copies.test.mjs::R-2483: when the stale-copies checker fails inside the linked-claude adoption hook, the R-1761 failure names that hook run's status, signal, time and unavailable line` |
+ | R-2484 | The launch-limit test shall accept a hung pi launch's stop time up to the launch limit, the relay settle window and the sealed 3.5-second hang-stop margin, a bound below the relay's backstop at the launch limit plus RELAY_BACKSTOP_MS. | implemented | `packages/nana-setup/tests/pi-launch-limits.test.mjs::R-2484: the launch-limit test accepts a stop up to the limit, the relay settle window and the sealed 3.5-second margin, below the relay backstop` |
+ | R-2485 | The pack-config-utf16 test shall launch Windows PowerShell with the sealed 60-second limit. | implemented | `packages/nana-pack/tests/pack-config-utf16.test.mjs::R-2485: the pack-config-utf16 test launches Windows PowerShell with the sealed 60-second limit` |
+ | R-2486 | IF a pi-subagents install attempt times out, THEN the install check shall not run it again. | retired | `packages/nana-setup/tests/install-check.test.mjs::R-2486: a pi-subagents install that times out runs once and prints FAIL pi-subagents with its timeout` |
+@@ -3591,14 +3591,14 @@ Read by: A-074 · person: an auditor checks the frozen fixture manifest
+ | R-2771 | The orchestration test shall preserve evidence it did not create byte for byte. | retired | Study runner tests retired 2026-11-07; previously `apps/bench/test/orchestration-paths.test.mjs::R-2771: evidence the shipped-study case did not create survives it byte for byte` |
+ | R-2772 | The orchestration tests shall leave every shipped study folder's recursive listing of paths, sizes and modification times, including folders, unchanged. | retired | Study runner tests retired 2026-11-07; previously `apps/bench/test/orchestration-paths.test.mjs::R-2772: the orchestration tests leave every shipped study folder's listing unchanged` |
+ | R-573 | Every content pin a study declares shall name a file that exists and match it on disk, the sidecar's accounting module and the trusted evaluator included. | retired | Study runner retired 2026-11-07; split from R-534 2026-10-04 (EARS form batch C): no recorded red mutation per named condition; 6b worklist |
+-| R-3783 | The retired study entry points and runner-only modules shall be absent without live imports outside historical records. | implemented | `apps/bench/test/retire.test.mjs::R-3783: runner modules are gone without live imports` |
+-| R-3784 | Moving the report glob helper shall preserve byte-identical deliverables and product-report output for identical repository inputs. | implemented | `apps/bench/test/retire.test.mjs::R-3784: report consumers keep byte-identical output` |
+-| R-3785 | The memory-shaping runners and anatomy labeller shall preserve their existing tested behavior after helper relocation. | implemented | `apps/bench/test/retire.test.mjs::R-3785: memory shaping and anatomy labeller retain behavior` |
+-| R-3786 | The anatomy CLI shall preserve each existing subcommand's output on synthetic fixtures. | implemented | `apps/bench/test/retire.test.mjs::R-3786: every anatomy CLI subcommand preserves fixture output` |
+-| R-3787 | Retirement shall preserve study records, retire removed contracts and keep map, README, tree, deliverables and component checks green without advertising study execution. | implemented | `apps/bench/test/retire.test.mjs::R-3787: records contracts and repository checks stay valid` |
+-| R-3788 | The requirements tree and regroup fixture builders shall copy the relocated report helper and preserve their existing assertions. | implemented | `apps/bench/test/retire.test.mjs::R-3788: tree and regroup fixture copies use relocated helper` |
+-| R-3789 | First-look shall capture a change to only the relocated report helper. | implemented | `apps/bench/test/retire.test.mjs::R-3789: first-look captures a helper-only change` |
+-| R-3790 | Every tracked study path shall retain its base bytes without additions or deletions. | implemented | `apps/bench/test/retire.test.mjs::R-3790: all tracked study paths retain their base bytes` |
++| R-3783 | The retired study entry points and runner-only modules shall be absent without live imports outside historical records. | retired | Test retirement: existing module coverage and direct repository checks replace this one-time removal guard. |
++| R-3784 | Moving the report glob helper shall preserve byte-identical deliverables and product-report output for identical repository inputs. | retired | Test retirement: deliverables and product-report behavior remain covered by their own tests. |
++| R-3785 | The memory-shaping runners and anatomy labeller shall preserve their existing tested behavior after helper relocation. | retired | Test retirement: memory-shaping and anatomy-labels run independently. |
++| R-3786 | The anatomy CLI shall preserve each existing subcommand's output on synthetic fixtures. | implemented | `apps/bench/test/anatomy.test.mjs::R-3786: every anatomy CLI subcommand preserves fixture output` |
++| R-3787 | Retirement shall preserve study records, retire removed contracts and keep map, README, tree, deliverables and component checks green without advertising study execution. | retired | Test retirement: direct repository checks replace the nested checker runs. |
++| R-3788 | The requirements tree and regroup fixture builders shall copy the relocated report helper and preserve their existing assertions. | retired | Test retirement: requirements-tree and requirements-regroup run independently. |
++| R-3789 | First-look shall capture a change to only the relocated report helper. | retired | Test retirement: first-look seals the helper path and exercises product capture. |
++| R-3790 | Every tracked study path shall retain its base bytes without additions or deletions. | retired | Test retirement: frozen study records remain tracked; no continuing product contract. |
+ 
+ ## FEAT-035 · Account for cost and uncertainty
+ Purpose: Measure direct and nested work with consistent usage semantics and report unknown or partially priced spend explicitly.
+diff --git a/apps/bench/test/anatomy.test.mjs b/apps/bench/test/anatomy.test.mjs
+index f4d10df2..c9ab5258 100644
+--- a/apps/bench/test/anatomy.test.mjs
++++ b/apps/bench/test/anatomy.test.mjs
+@@ -12,6 +12,7 @@ import fs from "node:fs";
+ import os from "node:os";
+ import path from "node:path";
+ import { spawnSync } from "node:child_process";
++import { fileURLToPath } from "node:url";
+ import { runAnatomy } from "../lib/anatomy.mjs";
+ import { extractContexts } from "../lib/anatomy-sessions.mjs";
+ import { segmentPart } from "../lib/anatomy-spans.mjs";
+@@ -86,6 +87,38 @@ const labelled = [
+  ["Report a known bug the change touches as one line in the report.", "output contract"],
+ ];
+ 
++// req: R-3786
++await test("R-3786: every anatomy CLI subcommand preserves fixture output", async () => {
++ const dir = folder("cli-output");
++ const input = path.join(dir, "input"); fs.mkdirSync(input);
++ const raw = "Do the synthetic task.\r\n \t";
++ const spans = segmentPart(raw, "brief", "fixture");
++ const context = { id: "fixture", lane: "alpha", buildNumber: 1, model: "fixture", verdict: "none", tokens: 0, wallMinutes: 0, landed: false, pulls: [], parts: [{ name: "brief", raw, spans }] };
++ fs.writeFileSync(path.join(input, "contexts.jsonl"), JSON.stringify(context));
++ const sheet = path.join(dir, "sheet.jsonl"); fs.writeFileSync(sheet, spans.filter(s => s.kind === "unit").map(s => JSON.stringify({ id: s.id, label: s.label })).join("\r\n"));
++ const repo = path.join(dir, "repo"), sessions = path.join(dir, "sessions"); fs.mkdirSync(repo); fs.mkdirSync(sessions);
++ const init = spawnSync("git", ["init", "-q", repo], { encoding: "utf8", timeout: LIMIT }); assert.equal(init.status, 0);
++ const empty = path.join(dir, "empty"); fs.mkdirSync(empty); fs.writeFileSync(path.join(empty, "contexts.jsonl"), "");
++ const cases = [
++  ["segment", "--repo", repo, "--sessions", sessions], ["report", "--in", input],
++  ["sample", "--in", input, "--seed", "fixture"], ["agree", "--in", input, "--a", sheet, "--b", sheet],
++  ["assemble", "--in", input, "--context", "fixture"], ["label", "--in", empty],
++ ];
++ for (const args of cases) {
++  const writer = ["segment", "sample", "assemble", "label"].includes(args[0]);
++  let stdout = "", stderr = "";
++  const expected = await runAnatomy([...args, ...(writer ? ["--out", path.join(dir, `${args[0]}-before`)] : [])], { stdout: s => { stdout += s; }, stderr: s => { stderr += s; }, runModel: () => { throw new Error("no calls"); } });
++  assert.equal(expected, 0, `${args[0]}: ${stderr}`);
++  const actual = spawnSync(process.execPath, ["apps/bench/anatomy.mjs", ...args, ...(writer ? ["--out", path.join(dir, `${args[0]}-after`)] : [])], { cwd: fileURLToPath(new URL("../../../", import.meta.url)), encoding: "utf8", timeout: LIMIT });
++  assert.equal(actual.status, expected, `${args[0]}: ${actual.stderr}`); assert.equal(actual.stdout, stdout); assert.equal(actual.stderr, stderr);
++  if (writer) {
++   const before = path.join(dir, `${args[0]}-before`), after = path.join(dir, `${args[0]}-after`);
++   assert.deepEqual(fs.readdirSync(after), fs.readdirSync(before));
++   for (const name of fs.readdirSync(before)) assert.deepEqual(fs.readFileSync(path.join(after, name)), fs.readFileSync(path.join(before, name)));
++  }
++ }
++});
++
+ // req: R-3270
+ await test("R-3270: pushed parts and recorded attempts preserve committed context", async () => {
+  const f = fixture(); const result = extractContexts({ repo: f.repo, sessions: f.sessions });
+diff --git a/apps/bench/test/retire.test.mjs b/apps/bench/test/retire.test.mjs
+deleted file mode 100644
+index dc036b3b..00000000
+--- a/apps/bench/test/retire.test.mjs
++++ /dev/null
+@@ -1,185 +0,0 @@
+-/**
+- * @module apps/bench/test/retire.test.mjs
+- * @purpose Pin the eight study-runner retirement contracts while preserving live anatomy and report consumers.
+- * @inputs This checkout, its pre-retirement git revision and synthetic OS-temp fixtures.
+- * @outputs Eight bounded PASS/FAIL cases and a failing exit code on regression.
+- * @effects disk (OS-temp fixtures only), process (offline git and tested CLIs; no model calls)
+- * @errors Assertion failures set exit 1.
+- */
+-import assert from "node:assert/strict";
+-import { tmpDir } from "./tmp-dir.mjs";
+-import fs from "node:fs";
+-import os from "node:os";
+-import path from "node:path";
+-import { spawnSync } from "node:child_process";
+-import { fileURLToPath, pathToFileURL } from "node:url";
+-
+-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
+-const base = "a562ff9a6a7eda7b06a75a5b58dac18bf977a25c";
+-const cuts = ["run.mjs", "aggregate.mjs", "catch-ledger.mjs", "ext/bench-nested-usage.ts", ...["nested", "pi-exports", "profiles", "catch-extract", "eval-module", "fixture", "agentdir", "plan", "checkers", "catch-stats"].map(n => `lib/${n}.mjs`)].map(p => `apps/bench/${p}`);
+-const read = p => fs.readFileSync(path.join(root, p), "utf8");
+-const run = (args, cwd = root) => {
+- const r = spawnSync(process.execPath, args, { cwd, encoding: "utf8", timeout: 120000, maxBuffer: 32 << 20 });
+- assert.equal(r.error, undefined); return r;
+-};
+-const git = (...args) => {
+- const r = spawnSync("git", args, { cwd: root, encoding: "utf8", timeout: 30000, maxBuffer: 32 << 20 });
+- assert.equal(r.status, 0, r.stderr); return r.stdout;
+-};
+-const temp = () => tmpDir(path.join(os.tmpdir(), "bench-retire-"));
+-async function test(title, fn) {
+- let timer;
+- try {
+-  await Promise.race([Promise.resolve().then(fn), new Promise((_, reject) => { timer = setTimeout(() => reject(new Error("case limit")), 180000); })]);
+-  console.log("PASS", title);
+- } catch (error) { console.log("FAIL", title, error.message); process.exitCode = 1; }
+- finally { clearTimeout(timer); }
+-}
+-const suiteFiles = files => {
+- for (const file of files) { const r = run(["--experimental-strip-types", file]); assert.equal(r.status, 0, `${file}\n${r.stdout}\n${r.stderr}`); assert.match(r.stdout, /PASS/); assert.doesNotMatch(r.stdout, /^FAIL/m); }
+-};
+-// Load the current consumer with only its glob import replaced by the pre-move function.
+-// Relative imports and import.meta.url retain their original meaning; nothing is written in the checkout.
+-async function withOriginalGlob(file, globUrl, overrides = {}) {
+- const url = pathToFileURL(path.join(root, file));
+- const source = read(file).replaceAll("import.meta.url", JSON.stringify(url.href)).replace(/(from\s+)(["'])(\.[^"']+)\2/g, (_, prefix, quote, spec) => {
+-  const target = spec.endsWith("/glob-match.mjs") || spec.endsWith("/checkers.mjs") ? globUrl : overrides[spec] ?? new URL(spec, url).href;
+-  return `${prefix}${JSON.stringify(target)}`;
+- });
+- const data = `data:text/javascript;base64,${Buffer.from(source).toString("base64")}`;
+- return { module: await import(data), url: data };
+-}
+-
+-// req: R-3783
+-await test("R-3783: runner modules are gone without live imports", async () => {
+- for (const file of cuts) assert.equal(fs.existsSync(path.join(root, file)), false, file);
+- const { parseRelativeImports } = await import("../../../templates/typescript/template/scripts/code-map.mjs");
+- for (const file of git("ls-files", "-z").split("\0").filter(p => /\.(mjs|ts|js)$/.test(p) && !/^(docs\/|research\/|apps\/bench\/studies\/)/.test(p) && fs.existsSync(path.join(root, p)))) {
+-  for (const spec of parseRelativeImports(read(file))) {
+-   const target = path.relative(root, path.resolve(path.dirname(path.join(root, file)), spec)).split(path.sep).join("/");
+-   assert.ok(!cuts.includes(target), `${file} imports ${target}`);
+-  }
+- }
+-});
+-
+-// req: R-3784
+-await test("R-3784: report consumers keep byte-identical output", async () => {
+- const original = git("show", `${base}:apps/bench/lib/checkers.mjs`);
+- const start = original.indexOf("export function globMatch(");
+- const body = original.slice(start, original.indexOf("\n}\n", start) + 3);
+- assert.ok(body.endsWith("\n}\n"));
+- const globUrl = `data:text/javascript;base64,${Buffer.from(body).toString("base64")}`;
+- const oldDeliverables = await withOriginalGlob("scripts/deliverables.mjs", globUrl);
+- const oldReport = await withOriginalGlob("scripts/product-report.mjs", globUrl, { "./deliverables.mjs": oldDeliverables.url });
+- const currentDeliverables = await import("../../../scripts/deliverables.mjs");
+- const currentReport = await import("../../../scripts/product-report.mjs");
+- const { parseLedger } = await import("../../../scripts/requirements-tree.mjs");
+- const parsed = parseLedger(read("REQUIREMENTS.md"));
+- const gitRunner = (args, options) => spawnSync("git", args, { ...options, encoding: "utf8" });
+- assert.ok(JSON.stringify(currentDeliverables.deliverableReport(parsed, root, gitRunner)) === JSON.stringify(oldDeliverables.module.deliverableReport(parsed, root, gitRunner)), "deliverables output differs");
+- const dir = temp();
+- try {
+-  const options = { root, gitRunner, readIssues: async () => ({ items: [], url: "https://example.invalid/issues" }), env: {} };
+-  await oldReport.module.generateReport({ ...options, out: path.join(dir, "before.html") });
+-  await currentReport.generateReport({ ...options, out: path.join(dir, "after.html") });
+-  assert.deepEqual(fs.readFileSync(path.join(dir, "after.html")), fs.readFileSync(path.join(dir, "before.html")));
+- } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+-});
+-
+-// req: R-3785
+-await test("R-3785: memory shaping and anatomy labeller retain behavior", async () => {
+- suiteFiles(["packages/nana-pack/tests/memory-shaping.test.mjs", "apps/bench/test/anatomy-labels.test.mjs"]);
+- const { readJsonl } = await import("../lib/jsonl.mjs");
+- const dir = temp();
+- try {
+-  for (const ending of ["\n", "\r\n", " \t\r\n", " \t"]) {
+-   const file = path.join(dir, "rows.jsonl"); const text = `{"id":1} \t\r\n{"id":2}${ending}`;
+-   fs.writeFileSync(file, text);
+-   assert.deepEqual(await readJsonl(file, { repair: false }), { rows: [{ id: 1 }, { id: 2 }], quarantined: 0 });
+-   assert.equal(fs.readFileSync(file, "utf8"), text);
+-  }
+- } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+-});
+-
+-// req: R-3786
+-await test("R-3786: every anatomy CLI subcommand preserves fixture output", async () => {
+- const { runAnatomy } = await import("../lib/anatomy.mjs");
+- const { segmentPart } = await import("../lib/anatomy-spans.mjs");
+- const dir = temp();
+- try {
+-  const input = path.join(dir, "input"); fs.mkdirSync(input);
+-  const raw = "Do the synthetic task.\r\n \t";
+-  const spans = segmentPart(raw, "brief", "fixture");
+-  const context = { id: "fixture", lane: "alpha", buildNumber: 1, model: "fixture", verdict: "none", tokens: 0, wallMinutes: 0, landed: false, pulls: [], parts: [{ name: "brief", raw, spans }] };
+-  fs.writeFileSync(path.join(input, "contexts.jsonl"), JSON.stringify(context));
+-  const sheet = path.join(dir, "sheet.jsonl"); fs.writeFileSync(sheet, spans.filter(s => s.kind === "unit").map(s => JSON.stringify({ id: s.id, label: s.label })).join("\r\n"));
+-  const repo = path.join(dir, "repo"), sessions = path.join(dir, "sessions"); fs.mkdirSync(repo); fs.mkdirSync(sessions);
+-  const init = spawnSync("git", ["init", "-q", repo], { encoding: "utf8", timeout: 10000 }); assert.equal(init.status, 0);
+-  const empty = path.join(dir, "empty"); fs.mkdirSync(empty); fs.writeFileSync(path.join(empty, "contexts.jsonl"), "");
+-  const cases = [
+-   ["segment", "--repo", repo, "--sessions", sessions], ["report", "--in", input],
+-   ["sample", "--in", input, "--seed", "fixture"], ["agree", "--in", input, "--a", sheet, "--b", sheet],
+-   ["assemble", "--in", input, "--context", "fixture"], ["label", "--in", empty],
+-  ];
+-  for (const args of cases) {
+-   const writer = ["segment", "sample", "assemble", "label"].includes(args[0]);
+-   let stdout = "", stderr = "";
+-   const expected = await runAnatomy([...args, ...(writer ? ["--out", path.join(dir, `${args[0]}-before`)] : [])], { stdout: s => { stdout += s; }, stderr: s => { stderr += s; }, runModel: () => { throw new Error("no calls"); } });
+-   assert.equal(expected, 0, `${args[0]}: ${stderr}`);
+-   const actual = run(["apps/bench/anatomy.mjs", ...args, ...(writer ? ["--out", path.join(dir, `${args[0]}-after`)] : [])]);
+-   assert.equal(actual.status, expected, `${args[0]}: ${actual.stderr}`); assert.equal(actual.stdout, stdout); assert.equal(actual.stderr, stderr);
+-   if (writer) {
+-    const before = path.join(dir, `${args[0]}-before`), after = path.join(dir, `${args[0]}-after`);
+-    assert.deepEqual(fs.readdirSync(after), fs.readdirSync(before));
+-    for (const name of fs.readdirSync(before)) assert.deepEqual(fs.readFileSync(path.join(after, name)), fs.readFileSync(path.join(before, name)));
+-   }
+-  }
+- } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+-});
+-
+-// req: R-3787
+-await test("R-3787: records contracts and repository checks stay valid", async () => {
+- const { loadRequirements } = await import("../../../templates/typescript/template/tests/requirements-trace.ts");
+- const rows = loadRequirements(read("REQUIREMENTS.md"));
+- const oldRows = loadRequirements(git("show", `${base}:REQUIREMENTS.md`));
+- for (const [id, row] of oldRows) {
+-  if (row.local.some(c => c.startsWith("apps/bench/test/")) && !row.local.some(c => c.includes("anatomy"))) assert.equal(rows.get(id).status, "retired", id);
+- }
+- for (const doc of ["README.md", "AGENTS.md", "apps/bench/README.md"]) assert.ok(!/(?:node )?apps\/bench\/(?:run|aggregate|catch-ledger)\.mjs/.test(read(doc)), doc);
+- for (const args of [["scripts/code-map.mjs", "--check"], ["scripts/requirements-tree.mjs", "--check"], ["scripts/readme-check.mjs"], ["scripts/component-audit.mjs", "--check"]]) {
+-  const result = run(args); assert.equal(result.status, 0, `${args.join(" ")}\n${result.stdout}\n${result.stderr}`);
+- }
+- assert.match(git("ls-files", "apps/bench/studies/"), /VERDICT\.md/); assert.match(git("ls-files", "apps/bench/studies/"), /RESULTS/);
+-});
+-
+-// req: R-3788
+-await test("R-3788: tree and regroup fixture copies use relocated helper", async () => {
+- for (const file of ["packages/nana-pack/tests/requirements-tree.test.mjs", "packages/nana-pack/tests/requirements-regroup.test.mjs"]) {
+-  assert.ok(read(file).includes("glob-match.mjs"), file); suiteFiles([file]);
+- }
+-});
+-
+-// req: R-3789
+-await test("R-3789: first-look captures a helper-only change", async () => {
+- const { runFirstLook } = await import("../../../scripts/first-look.mjs");
+- const { PAGE_SHAPING_PATHS } = await import("../../../scripts/first-look-config.mjs");
+- assert.ok(PAGE_SHAPING_PATHS.includes("scripts/glob-match.mjs"));
+- const dir = temp(); const lines = []; let reports = 0, shots = 0;
+- try {
+-  const code = await runFirstLook(["--page", "product", "--out", path.join(dir, "out")], {
+-   root: path.join(dir, "repo"), mergeBase: "base", changedPaths: ["scripts/glob-match.mjs"], stdout: s => lines.push(s),
+-   runReport: async (_root, out) => { reports++; fs.writeFileSync(out, "fixture"); return pathToFileURL(out).href; },
+-   browser: async () => ({ async newPage() { return { async goto() {}, async evaluate() { return []; }, async setViewportSize() {}, async screenshot() { shots++; }, async close() {} }; }, async close() {} }),
+-   readTree: async () => "fixture",
+-  });
+-  assert.equal(code, 0); assert.equal(reports, 2); assert.equal(shots, 4); assert.ok(!lines.some(s => s.includes("no page-shaping changes")));
+- } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+-});
+-
+-// req: R-3790
+-await test("R-3790: all tracked study paths retain their base bytes", async () => {
+- const prefix = "apps/bench/studies/";
+- assert.equal(git("diff", "--name-status", base, "--", prefix), "");
+- assert.equal(git("ls-files", "--others", "--exclude-standard", "--", prefix), "");
+- assert.deepEqual(git("ls-files", "--", prefix).trim().split("\n"), git("ls-tree", "-r", "--name-only", base, "--", prefix).trim().split("\n"));
+-});
+diff --git a/apps/desk/test/stage-chain-edge.e2e.mjs b/apps/desk/test/stage-chain-edge.e2e.mjs
+deleted file mode 100644
+index 21e65f2f..00000000
+--- a/apps/desk/test/stage-chain-edge.e2e.mjs
++++ /dev/null
+@@ -1,144 +0,0 @@
+-// E2E, the REAL MCP chain (slice 2, built-in MCP 2026-10-04): desk server → edge app listener →
+-// real `pi --mode rpc` child with pi's BUILT-IN MCP support (an app-owned extension registers the
+-// "edge" server with `pi.registerMcpServer`; `builtin:mcp` connects it; tools are `mcp__edge__*`)
+-// + nana-stage → one model turn → card + chart blocks from a Python MCP server.
+-// Proves: the structuredContent.structuredContent path carries blocks; nana-stage stamps/signs
+-// them and the model reads the canonical rendering; the raw carrier never reaches the live
+-// tool_execution_end event; the ledger replays them; and the app page + data routes serve.
+-//
+-// No adapter-cap ("outputGuard.detailsMaxBytes") overflow child here: pi's built-in MCP has no
+-// equivalent cap — structuredContent is never truncated or omitted by pi (docs/mcp.md) — so that
+-// scenario is retired, not ported (brief docs/reviews/edge-builtin-mcp-2026-10-04/brief.md Step 2).
+-// The over-cap REJECTION mechanics it exercised (an oversized block → isError, nothing staged)
+-// stay pinned at the unit level: packages/nana-stage/tests/blocks.test.mjs "oversize block (>64
+-// KiB) rejected" (R-255) and the malformed-block checks below.
+-//
+-// Run: node apps/desk/test/stage-chain-edge.e2e.mjs     (needs ~/edge-screener + uv + pi 1.0.2+)
+-// Exit 0 = pass, 1 = assertion failed, 2 = never settled, 3 = harness error.
+-import { tmpDir } from "./tmp-dir.mjs";
+-import { spawn } from "node:child_process";
+-import fs from "node:fs";
+-import os from "node:os";
+-import path from "node:path";
+-import { reduceEntries, renderBlockText } from "../../../packages/nana-stage/lib/blocks.mjs";
+-
+-const DESK = Number(process.env.DESK_TEST_PORT || 4421);
+-const APP = 4422;
+-const SERVER = new URL("../server.mjs", import.meta.url).pathname;
+-const HERE = path.dirname(new URL(import.meta.url).pathname);
+-const repo = process.env.EDGE_REPO || path.join(os.homedir(), "edge-screener");
+-const edgeMcpExt = path.join(repo, ".pi/extensions/edge-mcp.ts");
+-const stage = path.resolve(HERE, "../../../packages/nana-stage/extensions/nana-stage.ts");
+-const tmp = tmpDir(path.join(os.tmpdir(), "stage-chain-edge-"));
+-const appsDir = path.join(tmp, "apps");
+-fs.mkdirSync(appsDir);
+-const TOOLS = ["screen_panel", "screen_detail", "construction_table", "stop_table", "direction_board", "explore_screen"].map((t) => `mcp__edge__${t}`);
+-fs.writeFileSync(path.join(appsDir, "edge.json"), JSON.stringify({
+-	port: APP, title: "edge e2e", cwd: repo, tools: TOOLS, extensions: [edgeMcpExt, "builtin:mcp", stage], trust: "no-approve", mutating: ["mcp__edge__explore_screen"],
+-	page: path.join(repo, "desk"),
+-	data: { tape: ["uv", "run", "python", "-m", "edge_screener.desk.data", "tape"] },
+-}));
+-
+-// throwaway stage-key store: this test uses the real HOME, and the desk records a
+-// signing key per session it spawns — it must not write into the operator's own store.
+-const server = spawn("node", [SERVER], { env: { ...process.env, DESK_PORT: String(DESK), DESK_APPS_DIR: appsDir, DESK_STAGE_KEYS: path.join(tmp, "stage-keys"), NANA_KNOWLEDGE_HOME: path.join(tmp, "knowledge") }, stdio: ["ignore", "pipe", "pipe"] });
+-let log = "";
+-server.stdout.on("data", (c) => (log += c));
+-server.stderr.on("data", (c) => (log += c));
+-const A = `http://127.0.0.1:${APP}`;
+-let fails = 0;
+-const check = (n, ok, extra = "") => { console.log(ok ? "PASS" : "FAIL", n, extra); if (!ok) fails++; };
+-const die = (code) => { server.kill(); fs.rmSync(tmp, { recursive: true, force: true }); process.exit(code); };
+-const post = (base, p, body) => fetch(base + p, { method: "POST", headers: { "content-type": "application/json", origin: base }, body: JSON.stringify(body) }).then((r) => r.json());
+-
+-// run one prompt on an app port; resolve with {how, events} at agent_settled
+-function turn(base, message, ms = 240000) {
+-	return new Promise(async (resolve) => {
+-		const events = [];
+-		const ctl = new AbortController();
+-		let how = "timeout";
+-		const stream = fetch(base + "/api/events", { signal: ctl.signal }).then(async (res) => {
+-			const reader = res.body.getReader();
+-			let buf = "";
+-			for (;;) {
+-				const { value, done } = await reader.read();
+-				if (done) break;
+-				buf += new TextDecoder().decode(value);
+-				let i;
+-				while ((i = buf.indexOf("\n\n")) >= 0) {
+-					const chunk = buf.slice(0, i); buf = buf.slice(i + 2);
+-					const line = chunk.split("\n").find((l) => l.startsWith("data: "));
+-					if (!line) continue;
+-					try { const e = JSON.parse(line.slice(6)); events.push(e); if (e.type === "agent_settled" || e.type === "desk_exit") { how = e.type; ctl.abort(); return; } } catch {}
+-				}
+-			}
+-		}).catch(() => {});
+-		const timer = setTimeout(() => ctl.abort(), ms);
+-		await new Promise((r) => setTimeout(r, 400));
+-		const pr = await post(base, "/api/prompt", { message });
+-		if (!pr.ok) { clearTimeout(timer); ctl.abort(); return resolve({ how: "rejected:" + pr.error, events }); }
+-		await stream;
+-		clearTimeout(timer);
+-		resolve({ how, events });
+-	});
+-}
+-const ends = (events, tool) => events.filter((e) => e.type === "tool_execution_end" && e.toolName === tool);
+-
+-try {
+-	for (let i = 0; i < 40; i++) {
+-		try { await fetch(A + "/api/manifest"); break; } catch { await new Promise((r) => setTimeout(r, 250)); }
+-		if (i === 39) throw new Error("app listener never came up: " + log);
+-	}
+-	// page + data served before any session exists
+-	check("edge page served from the repo's desk/ dir", /edge desk/.test(await fetch(A + "/").then((r) => r.text())));
+-	const tape = await post(A, "/api/data/tape", {});
+-	check("data/tape runs the repo's data command", tape.label === "live" && tape.symbols > 500, JSON.stringify(tape).slice(0, 120));
+-
+-	const s = await post(A, "/api/session", {});
+-	check("real pi child spawned from the manifest", typeof s.id === "string", JSON.stringify(s));
+-	// POST /api/session is held until nana-stage reports the manifest's tools active (or names the
+-	// missing ones) — pi's built-in MCP connects the "edge" server and registers its direct tools
+-	// asynchronously (after session_start); the desk does not guess.
+-	check("session reports its tools READY (nana-stage status via RPC), no sleep", s.tools === "ready", String(s.tools));
+-
+-	const t1 = await turn(A, "Call the screen_detail tool with screen=amihud_illiquidity. Then reply with exactly one word: done");
+-	if (t1.how !== "agent_settled") { console.log("turn 1 never settled:", t1.how, "\n", log.slice(-2500), "\n", JSON.stringify(t1.events.slice(-4)).slice(0, 1500)); die(2); }
+-	const hello1 = t1.events.find((e) => e.type === "desk_hello");
+-	check("desk_hello carries nana-stage's own report (statuses.nana-tools = ready) — readiness was observed, not defaulted", hello1?.statuses?.["nana-tools"] === "ready", JSON.stringify(hello1?.statuses));
+-	const e1 = ends(t1.events, "mcp__edge__screen_detail");
+-	check("screen_detail ran as the built-in MCP tool mcp__edge__screen_detail", e1.length >= 1, `ends: ${t1.events.filter((e) => e.type === "tool_execution_end").map((e) => e.toolName).join(",")}`);
+-	const end = e1[0];
+-	const live = end?.result?.details?.blocks || [];
+-	check("built-in MCP path: two stamped blocks (card + chart) in result.details.blocks", live.length === 2 && live.map((b) => b.type).join() === "card,chart" && live.every((b) => b.produced_by?.tool === "mcp__edge__screen_detail" && b.produced_by?.args?.screen === "amihud_illiquidity"), JSON.stringify(live.map((b) => [b.type, b.produced_by?.tool])));
+-	check("blocks are signed", live.every((b) => typeof b.produced_by?.sig === "string" && b.produced_by.sig.length === 64));
+-	// req: R-283
+-	check("raw MCP carrier dropped from the live event (no unstamped structuredContent reaches tool_execution_end)", !("structuredContent" in (end?.result || {})), Object.keys(end?.result || {}).join(","));
+-	const txt = end?.result?.content?.[0]?.text || "";
+-	check("model-facing text == canonical rendering of both blocks", live.length === 2 && txt === live.map(renderBlockText).join("\n\n"), txt.slice(0, 120));
+-	check("chart block is the 675-point weekly OOS series with a scope naming the frame", live[1]?.series?.[0]?.points?.length > 500 && /initial_train=756/.test(live[1]?.scope || ""));
+-	check("tool result not an error", end?.isError !== true && end?.result?.isError !== true);
+-	const ent = await fetch(A + "/api/entries").then((r) => r.json());
+-	const stageBlocks = reduceEntries(ent.entries, ent.leafId);
+-	check("reload path: ledger reduces to the same two blocks", stageBlocks.length === 2 && JSON.stringify(stageBlocks) === JSON.stringify(live));
+-
+-	// the mutating tool: writes ONE file under reports/explore/, and the event names a mutating tool
+-	const before = new Set(fs.existsSync(path.join(repo, "reports/explore")) ? fs.readdirSync(path.join(repo, "reports/explore")) : []);
+-	const t2 = await turn(A, "Call the explore_screen tool with screen=high_52w. Then reply with exactly one word: done");
+-	check("explore turn settled", t2.how === "agent_settled", t2.how);
+-	const e2 = ends(t2.events, "mcp__edge__explore_screen");
+-	const after = fs.existsSync(path.join(repo, "reports/explore")) ? fs.readdirSync(path.join(repo, "reports/explore")).filter((f) => !before.has(f)) : [];
+-	check("explore_screen produced a table block and exactly one new report under reports/explore/", e2.length >= 1 && (e2[0].result?.details?.blocks || []).length === 1 && after.length === 1 && /-high_52w\.md$/.test(after[0]), JSON.stringify(after));
+-	check("explore block carries the NOT A VERDICT note", /NOT A VERDICT/.test(e2[0]?.result?.details?.blocks?.[0]?.note || ""));
+-	for (const f of after) fs.rmSync(path.join(repo, "reports/explore", f)); // leave the repo as found
+-
+-	// a refused call through the chain: partial name → error with suggestions, nothing minted
+-	const t3 = await turn(A, "Call the screen_detail tool with screen=amihud exactly as written (do not correct it, do not call any other tool), then reply with exactly one word: done");
+-	const e3 = ends(t3.events, "mcp__edge__screen_detail");
+-	check("refused call: isError with suggestions, no blocks, ledger unchanged", t3.how === "agent_settled" && e3.length >= 1 && (e3[0].isError === true || e3[0].result?.isError === true) && /amihud_illiquidity/.test(e3[0].result?.content?.[0]?.text || "") && !(e3[0].result?.details?.blocks || []).length, JSON.stringify({ how: t3.how, text: e3[0]?.result?.content?.[0]?.text?.slice(0, 160) }));
+-	const ent3 = await fetch(A + "/api/entries").then((r) => r.json());
+-	check("ledger has exactly the 3 blocks so far (card, chart, explore table)", reduceEntries(ent3.entries, ent3.leafId).length === 3);
+-} catch (e) {
+-	console.log("HARNESS ERROR", e, "\n--- server log ---\n" + log.slice(-2500));
+-	die(3);
+-}
+-die(fails ? 1 : 0);
+diff --git a/apps/desk/test/stage-page-edge.e2e.mjs b/apps/desk/test/stage-page-edge.e2e.mjs
+deleted file mode 100644
+index 7e3074a8..00000000
+--- a/apps/desk/test/stage-page-edge.e2e.mjs
++++ /dev/null
+@@ -1,143 +0,0 @@
+-// Browser E2E for the slice-2 seam: an app's OWN page (edge-screener/desk) over a stub pi.
+-// Proves the contract the chain test cannot: app-owned views paint from /api/data/*; a
+-// mutating tool's tool_execution_end → stage.js dispatches agent:changed → app.js re-fetches
+-// the shelf and the DOM changes; the chart block renders (SVG path + legend + table view).
+-// Run: PW_ROOT=<dir with playwright> node apps/desk/test/stage-page-edge.e2e.mjs
+-import { tmpDir } from "./tmp-dir.mjs";
+-import { spawn } from "node:child_process";
+-import fs from "node:fs";
+-import os from "node:os";
+-import path from "node:path";
+-import { createRequire } from "node:module";
+-import { resolvePiBin, resolvePiPackage } from "../pi-session.mjs";
+-
+-function resolvePlaywright() {
+-	const roots = [process.env.PW_ROOT, path.dirname(new URL(import.meta.url).pathname)].filter(Boolean);
+-	for (const r of roots) {
+-		const req = createRequire(path.join(r, "package.json"));
+-		for (const name of ["playwright", "playwright-core"]) { try { return req(name); } catch {} }
+-	}
+-	throw new Error("playwright not found — set PW_ROOT");
+-}
+-const { chromium } = resolvePlaywright();
+-
+-const DESK = Number(process.env.DESK_TEST_PORT || 4431);
+-const APP = 4432;
+-const SERVER = new URL("../server.mjs", import.meta.url).pathname;
+-// The desk imports pi's session parser from the install tied to the `pi` it
+-// SPAWNS — and this test deliberately puts a stub `pi` first on PATH, which no
+-// package contains. So the harness names the real package explicitly; without it
+-// the desk refuses to start rather than guess which install to parse with.
+-const PI_ROOT = process.env.DESK_PI_ROOT || resolvePiPackage(resolvePiBin()).root;
+-const pageDir = process.env.EDGE_PAGE || path.join(os.homedir(), "edge-screener", "desk");
+-const tmp = tmpDir(path.join(os.tmpdir(), "stage-page-edge-"));
+-const binDir = path.join(tmp, "bin"), appsDir = path.join(tmp, "apps"), cwd = path.join(tmp, "repo");
+-for (const d of [binDir, appsDir, cwd]) fs.mkdirSync(d, { recursive: true });
+-const COUNTER = path.join(tmp, "shelf-calls");
+-fs.writeFileSync(COUNTER, "0");
+-
+-// data commands: the shelf grows by one exploratory item per call (so a refresh is observable)
+-const shelfCmd = ["node", "-e", `const fs=require("node:fs");const n=Number(fs.readFileSync(${JSON.stringify(COUNTER)},"utf-8"))+1;fs.writeFileSync(${JSON.stringify(COUNTER)},String(n));const items=[{path:"reports/edge-verdict-corrected-live.md",kind:"verdicts",bytes:1,mtime:"2026-07-20T00:00:00Z"}];for(let i=0;i<n;i++)items.push({path:"reports/explore/x"+i+".md",kind:"exploratory",bytes:1,mtime:"2026-09-0"+(i+1)+"T00:00:00Z"});console.log(JSON.stringify({items}))`];
+-const tapeCmd = ["node", "-e", `console.log(JSON.stringify({label:"live",symbols:504,start:"2010-01-04",end:"2026-05-29",n_bars:4126,source:"yfinance"}))`];
+-const rosterCmd = ["node", "-e", `console.log(JSON.stringify({personas:[{id:"p",name:"Breakout Rider",tolerance_pct:25,engine:"x",candidate:false,last:{session:"s",direction:"high_52w",in_mandate:"0/4",signal:"refined"}}]}))`];
+-
+-const STAMP = { tool: "explore_screen", args: { screen: "high_52w" }, toolCallId: "c1", at: "2026-09-04T00:00:00.000Z" };
+-const TABLE = { id: "blk_explore_high_52w", type: "table", title: "high_52w — would hold today (exploratory)", scope: "fixture", columns: [{ key: "rank", label: "#", type: "number" }, { key: "symbol", label: "Symbol" }], rows: [{ rank: 1, symbol: "NVDA" }], note: "NOT A VERDICT", slot: "main", show: true, produced_by: STAMP };
+-const CHART = { id: "blk_oos_x", type: "chart", kind: "line", title: "x — OOS growth of $1 vs SPY", scope: "fixture", x: { type: "date", label: "week" }, y: { label: "growth of $1" }, series: [{ key: "s", label: "x", points: [["2013-01-04", 1], ["2013-01-11", 1.1], ["2013-01-18", 1.3]] }, { key: "spy", label: "SPY", points: [["2013-01-04", 1], ["2013-01-11", 1.02], ["2013-01-18", 1.01]] }], slot: "main", show: true, produced_by: { ...STAMP, tool: "screen_detail", args: { screen: "x" }, toolCallId: "c2" } };
+-
+-const SIGN = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../../../packages/nana-stage/lib/sign.mjs");
+-const STUB = `#!/usr/bin/env node
+-const say = (o) => process.stdout.write(JSON.stringify(o) + "\\n");
+-// like nana-stage: waiting first, ready shortly after — the page must gate on this
+-setTimeout(() => say({ type: "extension_ui_request", id: "st-0", method: "setStatus", statusKey: "nana-tools", statusText: "waiting" }), 50);
+-setTimeout(() => say({ type: "extension_ui_request", id: "st-1", method: "setStatus", statusKey: "nana-tools", statusText: "ready" }), 100);
+-let signBlock = null; const ready = import(${JSON.stringify(SIGN)}).then((m) => { signBlock = m.signBlock; });
+-const signed = (b) => ({ ...b, produced_by: { ...b.produced_by, sig: signBlock(process.env.NANA_STAGE_KEY, b) } });
+-const TABLE = ${JSON.stringify(TABLE)}; const CHART = ${JSON.stringify(CHART)};
+-const entries = [{ id: "e1", parentId: null, type: "message", message: { role: "user", content: [{ type: "text", text: "earlier" }] } }];
+-const addEntry = (block) => entries.push({ id: "e" + (entries.length + 1), parentId: "e" + entries.length, type: "custom", customType: "nana-block", data: block });
+-let buf = "";
+-process.stdin.on("data", (c) => {
+-	buf += c; let nl;
+-	while ((nl = buf.indexOf("\\n")) >= 0) {
+-		const line = buf.slice(0, nl); buf = buf.slice(nl + 1);
+-		if (!line.trim()) continue;
+-		let cmd; try { cmd = JSON.parse(line); } catch { continue; }
+-		const ok = (data) => say({ type: "response", id: cmd.id, command: cmd.type, success: true, data });
+-		switch (cmd.type) {
+-			case "get_state": ok({ isStreaming: false, isCompacting: false, sessionName: "stub", sessionFile: "/tmp/stage-page-edge-stub.jsonl", model: { provider: "stub", id: "stub" }, thinkingLevel: "off" }); break;
+-			case "get_entries": ready.then(() => ok({ entries, leafId: "e" + entries.length })); break;
+-			case "prompt": {
+-				ok({}); say({ type: "agent_start" });
+-				ready.then(() => {
+-					const emit = (block) => { const sb = signed(block); addEntry(sb);
+-						say({ type: "tool_execution_start", toolCallId: block.produced_by.toolCallId, toolName: block.produced_by.tool, args: block.produced_by.args });
+-						say({ type: "tool_execution_end", toolCallId: block.produced_by.toolCallId, toolName: block.produced_by.tool, isError: false, result: { content: [{ type: "text", text: "## " + block.title }], details: { blocks: [sb] } } }); };
+-					if (/explore/i.test(cmd.message)) emit(TABLE);
+-					if (/chart/i.test(cmd.message)) emit(CHART);
+-					say({ type: "message_end", message: { role: "assistant", content: [{ type: "text", text: "done." }] } });
+-					say({ type: "agent_end", messages: [] }); say({ type: "agent_settled" });
+-				});
+-				break;
+-			}
+-			default: ok({});
+-		}
+-	}
+-});
+-process.stdin.on("end", () => process.exit(0));
+-`;
+-fs.writeFileSync(path.join(binDir, "pi"), STUB, { mode: 0o755 });
+-fs.writeFileSync(path.join(appsDir, "edge.json"), JSON.stringify({ port: APP, title: "edge fixture", cwd, tools: ["screen_detail", "explore_screen"], extensions: [], trust: "no-approve", mutating: ["explore_screen"], page: pageDir, data: { tape: tapeCmd, shelf: shelfCmd, roster: rosterCmd }, quick: [["panel", "Show the panel"]] }));
+-
+-const server = spawn("node", [SERVER], { env: { ...process.env, DESK_PI_ROOT: PI_ROOT, DESK_PORT: String(DESK), DESK_APPS_DIR: appsDir, PATH: `${binDir}${path.delimiter}${process.env.PATH}` }, stdio: ["ignore", "pipe", "pipe"] });
+-let log = "";
+-server.stdout.on("data", (c) => (log += c));
+-server.stderr.on("data", (c) => (log += c));
+-const A = `http://127.0.0.1:${APP}`;
+-let fails = 0;
+-const check = (n, ok, extra = "") => { console.log(ok ? "PASS" : "FAIL", n, extra); if (!ok) fails++; };
+-let browser;
+-const die = (code) => { browser?.close().catch(() => {}); server.kill(); fs.rmSync(tmp, { recursive: true, force: true }); process.exit(code); };
+-
+-try {
+-	for (let i = 0; i < 40; i++) {
+-		try { await fetch(A + "/api/manifest"); break; } catch { await new Promise((r) => setTimeout(r, 250)); }
+-		if (i === 39) throw new Error("app listener never came up: " + log);
+-	}
+-	browser = await chromium.launch();
+-	const page = await browser.newPage({ viewport: { width: 1400, height: 900 } });
+-	const errors = [];
+-	page.on("pageerror", (e) => errors.push(e.message));
+-	await page.goto(A + "/");
+-	await page.waitForSelector("#chip.ok", { timeout: 10000 });
+-	await page.waitForSelector("#view-shelf .shelf-item", { timeout: 5000 });
+-	check("edge page boots on the stub with no page errors", errors.length === 0, errors.join(" | "));
+-	check("send enabled only after the observed waiting→ready report (session.tools = ready)", (await page.evaluate(() => document.getElementById("btn-send").disabled)) === false && (await page.evaluate(() => window.stage.blocks.length === 0)));
+-	check("app-owned views painted from /api/data: tape, roster, shelf", (await page.textContent('[data-view="tape"]')).includes("2010-01-04") && (await page.textContent('[data-view="roster"]')).includes("Breakout Rider") && (await page.textContent("#view-shelf .count")) === "(2)");
+-	check("per-app quick prompt rendered from the manifest", (await page.textContent("#quick")).includes("panel"));
+-
+-	// mutation → agent:changed → shelf refetch → DOM changes
+-	const calls0 = Number(fs.readFileSync(COUNTER, "utf-8"));
+-	await page.evaluate(() => window.stage.compose("explore high_52w"));
+-	await page.waitForFunction(() => document.querySelector("#view-shelf .count")?.textContent === "(3)", null, { timeout: 8000 });
+-	check("mutating tool end → agent:changed → shelf re-fetched and re-painted", Number(fs.readFileSync(COUNTER, "utf-8")) === calls0 + 1 && (await page.textContent("#view-shelf")).includes("explore/x1.md"));
+-	check("the explore table landed on the stage with its note", (await page.textContent("#slot-main")).includes("NOT A VERDICT"));
+-	// a non-mutating tool must NOT refetch
+-	await page.evaluate(() => window.stage.compose("show the chart"));
+-	await page.waitForSelector(".blk-chart svg.chart path.series", { timeout: 8000 });
+-	await page.waitForTimeout(400);
+-	check("non-mutating tool → no shelf refetch", Number(fs.readFileSync(COUNTER, "utf-8")) === calls0 + 1 && (await page.textContent("#view-shelf .count")) === "(3)");
+-	check("chart renders: 2 series paths, legend with 2 keys, y ticks", (await page.$$(".blk-chart path.series")).length === 2 && (await page.$$(".chart-legend .lg-item")).length === 2 && (await page.$$(".chart text.tick")).length >= 4);
+-	await page.click(".chart-foot .btn");
+-	check("chart table view lists the points", (await page.textContent(".chart-table")).includes("2013-01-18") && (await page.textContent(".chart-table")).includes("1.3"));
+-	// reload: app views repaint, stage replays both blocks from the ledger
+-	await page.reload();
+-	await page.waitForSelector("#chip.ok", { timeout: 10000 });
+-	await page.waitForFunction(() => window.stage?.blocks?.length === 2, null, { timeout: 8000 });
+-	await page.waitForSelector('[data-view="tape"] dd', { timeout: 5000 });
+-	check("reload: both blocks replayed from the ledger; app views repainted", (await page.$$(".blk")).length === 2 && (await page.textContent('[data-view="tape"]')).includes("504"), `${(await page.$$(".blk")).length} blocks; tape=${(await page.textContent('[data-view="tape"]')).slice(0, 60)}`);
+-} catch (e) {
+-	console.log("HARNESS ERROR", e, "\n--- server log ---\n" + log.slice(-2000));
+-	die(3);
+-}
+-die(fails ? 1 : 0);
+diff --git a/docs/code-map.md b/docs/code-map.md
+index 3f8c974e..83baf99a 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -10,7 +10,7 @@ contract header at the top of each module; `npm run map:check` fails when this f
+ and the code disagree (G-009, G-010). `npm run map:impact <file...>` prints a
+ change's transitive callers and callees (G-011).
+ 
+-Covers `scripts`, `apps/desk`, `apps/bench`, `packages/nana-pack/lib`, `packages/nana-pack/bin`, `packages/nana-pack/extensions`, `packages/nana-knowledge/lib`, `packages/nana-knowledge/bin`, `packages/nana-knowledge/extensions`, `packages/nana-stage/lib`, `packages/nana-stage/extensions`, `packages/nana-setup/lib`, `packages/nana-setup/bin`, `packages/nana-setup/claude/hooks`, `packages/nana-pack/tests`, `packages/nana-knowledge/tests`, `packages/nana-stage/tests`, `packages/nana-setup/tests`, `apps/desk/test`, `apps/bench/test` — 548 modules, as declared in
++Covers `scripts`, `apps/desk`, `apps/bench`, `packages/nana-pack/lib`, `packages/nana-pack/bin`, `packages/nana-pack/extensions`, `packages/nana-knowledge/lib`, `packages/nana-knowledge/bin`, `packages/nana-knowledge/extensions`, `packages/nana-stage/lib`, `packages/nana-stage/extensions`, `packages/nana-setup/lib`, `packages/nana-setup/bin`, `packages/nana-setup/claude/hooks`, `packages/nana-pack/tests`, `packages/nana-knowledge/tests`, `packages/nana-stage/tests`, `packages/nana-setup/tests`, `apps/desk/test`, `apps/bench/test` — 544 modules, as declared in
+ `code-map.config.json`.
+ 
+ **Layer direction** (G-007): a module may import from its own layer or the one
+@@ -34,7 +34,7 @@ The desk, the bench and this repo's own scripts

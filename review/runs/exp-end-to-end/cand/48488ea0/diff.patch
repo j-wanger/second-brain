@@ -1,0 +1,338 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 43460208..9cf1f842 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -483,8 +483,11 @@ continue in an unreserved R-2xx block (see Extraction notes).*
+ | R-691 | The writing-trial extractor shall select baseline sessions from every seat project except names containing -wt- or -private-tmp-, using each session's first-entry timestamp for the window. | implemented | `packages/nana-pack/tests/writing-trial-extractor.test.mjs::scope excludes worktree/private projects and windows by first entry` |
+ | R-692 | The writing-trial baseline unit shall be the last non-sidechain assistant message of at least 80 words in each eligible seat session. | implemented | `packages/nana-pack/tests/writing-trial-extractor.test.mjs::baseline chooses last qualifying main-thread assistant message` |
+ | R-693 | The writing-trial after corpus shall include only report-sized messages following a session attachment containing the canonical writing rule. | implemented | `packages/nana-pack/tests/writing-trial-extractor.test.mjs::after includes only report-sized messages after canonical rule attachment` |
+-| R-694 | The writing-trial extractor shall report both strict and lenient verdict-first results for baseline and after corpora. | implemented | `packages/nana-pack/tests/writing-trial-extractor.test.mjs::scoring reports strict and lenient verdict totals together` |
+-| R-695 | WHEN private preservation is requested, the extractor shall write normalized messages only to the requested output directory and emit session, timestamp and SHA-256 manifest entries. | implemented | `packages/nana-pack/tests/writing-trial-extractor.test.mjs::preservation writes normalized private text and matching session hash manifest` |
++| R-694 | The writing-trial extractor shall report both strict and lenient verdict-first results for baseline and after corpora. | implemented | `packages/nana-pack/tests/writing-trial-extractor.test.mjs::scoring reports strict and former first-sentence lenient totals together` |
++| R-695 | WHEN private preservation is requested, the extractor shall write normalized messages only to the requested output directory and emit session, timestamp and SHA-256 manifest entries. | implemented | `packages/nana-pack/tests/writing-trial-extractor.test.mjs::preservation writes normalized private text and matching session hash manifest`, `packages/nana-pack/tests/writing-trial-extractor.test.mjs::preservation refuses a symlink destination without changing its target` |
++| R-696 | WHEN a verified private corpus manifest is given, the extractor shall verify every listed file's SHA-256 and recompute its baseline measurements from those files. | implemented | `packages/nana-pack/tests/writing-trial-extractor.test.mjs::private corpus input verifies hashes and scores the exact preserved text` |
++| R-697 | The writing-trial extractor shall window after reports and checker tool calls by their own EDT timestamps and count checker calls by EDT day only after the canonical rule attachment. | implemented | `packages/nana-pack/tests/writing-trial-extractor.test.mjs::after reports obey their own date boundary and checker calls are per-day post-attachment` |
++| R-698 | The writing-trial extractor shall group structured decision paragraphs into ordered decisions and score the five required parts for each decision. | implemented | `packages/nana-pack/tests/writing-trial-extractor.test.mjs::redacted decision golden corpus groups boundaries and preserves ordered rubric parts` |
+ | R-742 | WHEN no path is given, the writing checker shall read the text from stdin. | implemented | `packages/nana-pack/tests/writing-check.test.mjs::stdin: a piped text is checked and named -` |
+ | R-743 | WHEN paths are given, the checker shall check each file and prefix each finding with the path and the line of the finding's first retained character, the verdict finding excepted (it carries line 1). | implemented | `packages/nana-pack/tests/writing-check.test.mjs::files: two files, findings carry path:line (different, non-1 lines)`, `packages/nana-pack/tests/writing-check.test.mjs::line (CLI): a length finding starting after a soft-wrapped boundary gets line 2, not 1`, `packages/nana-pack/tests/writing-check.test.mjs::line (CLI): a passive finding starting after a soft-wrapped boundary gets line 2, not 1 (astra r2 repro)` |
+ | R-744 | The checker shall report every sentence longer than SENTENCE_CAP words with its word count. | implemented | `packages/nana-pack/tests/writing-check.test.mjs::length: a 26-word sentence is reported with its count`, `packages/nana-pack/tests/writing-check.test.mjs::seal: SENTENCE_CAP is 25`, `packages/nana-pack/tests/writing-check.test.mjs::markdown: every over-cap sentence is reported, not just the first` |
+diff --git a/docs/reviews/writing-trial-2026-10-04/after.md b/docs/reviews/writing-trial-2026-10-04/after.md
+index d541f421..8e5dc088 100644
+--- a/docs/reviews/writing-trial-2026-10-04/after.md
++++ b/docs/reviews/writing-trial-2026-10-04/after.md
+@@ -1,17 +1,17 @@
+ # Treated after corpus, 2026-10-04 through 2026-10-07
+ 
+-The extractor selects only seat sessions whose instructions attachment contains the canonical writing rule, then includes each report-sized assistant main-thread message after that attachment. A sampled 2026-10-05 session (eddb9d32-a04d-4940-bf4f-7aa79f40ad8f) has the canonical attachment before its report at 2026-10-05T14:02:53.538Z; this is the observable treatment signal, not a file modification date or transcript mention.
++The extractor selects only seat sessions whose instructions attachment contains the canonical writing rule, then includes each report-sized assistant main-thread message after that attachment and within the requested EDT window. A sampled 2026-10-05 session (eddb9d32-a04d-4940-bf4f-7aa79f40ad8f) has the canonical attachment before its report at 2026-10-05T14:02:53.538Z; this is the observable treatment signal, not a file modification date or transcript mention.
+ 
+ | EDT day | Report-sized messages | Strict passes | Lenient passes |
+ |---|---:|---:|---:|
+-| 2026-10-04 | 3 | 2 | 3 |
+-| 2026-10-05 | 14 | 9 | 11 |
+-| 2026-10-06 | 7 | 4 | 5 |
+-| 2026-10-07 | 1 | 0 | 1 |
+-| **Total** | **25** | **15** | **20** |
++| 2026-10-04 | 3 | 2 | 2 |
++| 2026-10-05 | 14 | 9 | 10 |
++| 2026-10-06 | 7 | 4 | 4 |
++| 2026-10-07 | 1 | 0 | 0 |
++| **Total** | **25** | **15** | **16** |
+ 
+-The transcript scan found 22 checker invocations across these seven treated sessions; this invocation count is separate from the 25 extracted report-sized messages.
++The transcript scan found 21 checker tool calls across these seven treated sessions, by EDT day: 2026-10-04 1, 2026-10-05 13, and 2026-10-06 7. Counts include only Bash tool calls after the rule attachment and are separate from the 25 extracted report-sized messages.
+ 
+-Strict uses the committed R-747 uppercase verdict-first check. Lenient uses the committed prior case-insensitive anywhere-word check. Both baseline and after were measured by these same two checks; only the strict-to-strict or lenient-to-lenient comparison is like-for-like. The after-corpus shares are 15/25 strict and 20/25 lenient; the baseline shares are 0/32 strict and 21/32 lenient.
++Strict uses the committed R-747 uppercase verdict-first check. Lenient reproduces the former case-insensitive regex against only the first prose sentence. Both baseline and after were measured by the same two checks; only strict-to-strict or lenient-to-lenient comparisons are like-for-like. The after-corpus shares are 15/25 strict and 16/25 lenient; the baseline shares are 0/32 strict and 3/32 lenient. The October 5 row reproduces the audited 10/14 former-check result.
+ 
+ Recompute with `node docs/reviews/writing-trial-2026-10-04/extract.mjs --from 2026-10-04 --to 2026-10-07 --mode after` against the seat projects under `~/.claude/projects/`.
+diff --git a/docs/reviews/writing-trial-2026-10-04/rebaseline.md b/docs/reviews/writing-trial-2026-10-04/rebaseline.md
+index 9c3a7a57..e189a854 100644
+--- a/docs/reviews/writing-trial-2026-10-04/rebaseline.md
++++ b/docs/reviews/writing-trial-2026-10-04/rebaseline.md
+@@ -1,12 +1,17 @@
+ # Re-baseline, 2026-10-07
+ 
+-The seat ruling fixes the baseline window by **session start date**, EDT: 2026-09-20 through 2026-10-03 inclusive. The unit is the last assistant main-thread message of at least 80 words in each eligible seat session. Worktree project directories are excluded.
++The baseline window is by session start date, EDT: 2026-09-20 through 2026-10-03 inclusive. The unit is the last assistant main-thread message of at least 80 words in each eligible seat session. Worktree project directories are excluded.
+ 
+-| Row | Reports | Sentences | Over 25 words | Share | Verdict-first (published/lenient) | Verdict-first (strict) |
++| Row | Reports | Sentences | Over 25 words | Share | Former lenient verdict-first | Strict verdict-first |
+ |---|---:|---:|---:|---:|---:|---:|
+ | Published baseline.md | 35 | 1,178 | 370 | 31% | 6/35 | not recorded |
+-| Reproduced, 2026-10-07 | 32 | 1,169 | 368 | 31% | 21/32 | 0/32 |
++| Reproduced from verified private snapshot | 32 | 1,166 | 365 | 31% | 3/32 | 0/32 |
+ 
+-The 3-report difference is the window edge: this reproduction applies the ruled 2026-09-20 to 2026-10-03 session-start window, yielding 32 eligible reports. The 31% over-cap share and sentence count match the published corpus shape closely enough to validate scope. The published 6/35 verdict-first result came from an unrecorded hand method and is declared not reproducible. The committed lenient check finds any listed verdict word, case-insensitively, anywhere in the message; the strict check applies the committed R-747 first-token uppercase rule. Therefore the re-measured baseline verdicts are 21/32 lenient and 0/32 strict.
++The three-report difference is the window edge: the ruled 2026-09-20 to 2026-10-03 session-start window yields 32 eligible units. The published 6/35 lenient verdict-first figure is reproducible within that window gap: the former checker logic yields 3/32 here. It is not a match of identical populations, but the earlier claim that the verdict figure was not reproducible was wrong.
+ 
+-Source command: `node docs/reviews/writing-trial-2026-10-04/extract.mjs --from 2026-09-20 --to 2026-10-03 --mode baseline` against the seat projects under `~/.claude/projects/`. The 32 normalized texts remain private under `~/.local/share/nana/writing-trial-2026-10-04/baseline/`; `baseline-manifest.json` records only session IDs, timestamps and SHA-256 hashes.
++The former checker is the case-insensitive listed-verdict regex applied only to the first prose sentence. The strict check applies the committed R-747 uppercase first-token rule. The original table's 1,169 sentences and 368 over-cap count were inaccurate; scoring the exact preserved corpus yields 1,166 and 365. The committed extractor now reads the private text files named by the committed manifest, verifies every SHA-256, and recomputes this table without needing transcripts.
++
++Recompute from the preserved private files with:
++`node docs/reviews/writing-trial-2026-10-04/extract.mjs --manifest docs/reviews/writing-trial-2026-10-04/baseline-manifest.json --corpus-dir ~/.local/share/nana/writing-trial-2026-10-04/baseline`
++
++The manifest commits only session IDs, timestamps and SHA-256 hashes. Message text remains outside the repository.
+diff --git a/docs/reviews/writing-trial-2026-10-04/rubric.md b/docs/reviews/writing-trial-2026-10-04/rubric.md
+index c0410a58..6023cdd8 100644
+--- a/docs/reviews/writing-trial-2026-10-04/rubric.md
++++ b/docs/reviews/writing-trial-2026-10-04/rubric.md
+@@ -1,6 +1,6 @@
+ # Post-hoc YOUR CALL rubric
+ 
+-`extract.mjs` applies this fixed binary rubric to every paragraph containing `YOUR CALL` in the extracted corpus for the selected mode (baseline or treated after). A part scores 1 when its signal appears in that same paragraph, otherwise 0. This is a mechanical post-hoc proxy, not a claim of semantic completeness.
++`extract.mjs` applies this fixed binary rubric to every decision block that begins with a `YOUR CALL` marker in the extracted corpus for the selected mode (baseline or treated after). A decision continues through following numbered or labeled part paragraphs, up to the next marker. Parts score when their signal appears in the corresponding ordered part paragraph. This is a mechanical post-hoc proxy, not a claim of semantic completeness.
+ 
+ | Ordered part | Signal scored |
+ |---|---|
+@@ -10,4 +10,4 @@
+ | Recommendation | `recommend`, `recommendation`, `should`, `choose`, `prefer`, or `propose` |
+ | Why Jake decides | `your call`, `Jake`, `you decide`, or `your decision` |
+ 
+-Current after extract (`2026-10-04` through `2026-10-07`) scores every detected decision paragraph in the 25 extracted messages. The script prints session ID, message timestamp, five booleans and total without message text. Re-run against the same transcript snapshot to reproduce the scores.
++Current after extract (`2026-10-04` through `2026-10-07`) scores each marker-bounded decision in the 25 extracted messages. A redacted golden fixture pins two decisions, their five ordered part slots, and scores. The script prints session ID, message timestamp, ordered part signals and total without message text. Re-run against the same transcript snapshot to reproduce the scores.
+diff --git a/docs/reviews/writing-trial-2026-10-04/tally.md b/docs/reviews/writing-trial-2026-10-04/tally.md
+index 727f7830..4dd9fa38 100644
+--- a/docs/reviews/writing-trial-2026-10-04/tally.md
++++ b/docs/reviews/writing-trial-2026-10-04/tally.md
+@@ -31,7 +31,7 @@ Reviewer-harm trigger record: the “reviewers drop paths” trigger was checked
+ 
+ The pi half has no corpus yet: the journal does not distinguish Jake-facing UI output from worker or reviewer sessions.
+ 
+-The reproducible extractor is `extract.mjs`; the treated corpus and same-method baseline remeasurement are recorded in [after.md](after.md) and [rebaseline.md](rebaseline.md). The 2026-10-05 after count is 14 reports. The baseline uses the ruled session-start window and yields 32 units; the hand-published verdict count remains non-reproducible.
++The reproducible extractor is `extract.mjs`; the treated corpus and same-method baseline remeasurement are recorded in [after.md](after.md) and [rebaseline.md](rebaseline.md). The October 5 after count is 14 reports / 10 former-check passes. The baseline uses the ruled session-start window and yields 32 units / 3 former-check passes, close to the published 6/35 across the three-unit window gap.
+ 
+ Targets (design-ruling.md §3, re-based on the Markdown-aware splitter), one set per corpus:
+ over-cap at or under a quarter of the baseline share `baseline.md` measures on landing day,
+diff --git a/packages/nana-pack/lib/writing-trial-extractor.mjs b/packages/nana-pack/lib/writing-trial-extractor.mjs
+index 59dd70bf..72dddf2a 100644
+--- a/packages/nana-pack/lib/writing-trial-extractor.mjs
++++ b/packages/nana-pack/lib/writing-trial-extractor.mjs
+@@ -9,7 +9,7 @@
+ import crypto from "node:crypto";
+ import fs from "node:fs";
+ import path from "node:path";
+-import { checkText } from "./writing-check.mjs";
++import { checkText, splitSentences } from "./writing-check.mjs";
+ 
+ const RULE_TITLE = "# Nana — Writing for Jake";
+ const RULE_ANCHOR = "Put the verdict in the first sentence. Use one of:";
+@@ -71,22 +71,25 @@ function collect(root, from, to, mode = "baseline") {
+ 		if (!dateInRange(startDay, from, to)) continue;
+ 		const sessionId = entries.find((entry) => entry.sessionId)?.sessionId ?? path.basename(file, ".jsonl");
+ 		let ruleLoaded = false;
++		let treatedAt = null;
+ 		const messages = [];
+-		let checked = 0;
++		const checks = [];
+ 		for (const entry of entries) {
+-			if (isRuleAttachment(entry)) ruleLoaded = true;
++			if (isRuleAttachment(entry)) { ruleLoaded = true; treatedAt = entry.timestamp ?? entry.message?.timestamp; }
+ 			const timestamp = entry.timestamp ?? entry.message?.timestamp;
+ 			const day = edtDay(timestamp);
+ 			const body = assistantText(entry).replace(/\r\n?/gu, "\n").trim();
+ 			if (entry.isSidechain === false && body && WORDS(body) >= 80) messages.push({ body, timestamp, day, treated: ruleLoaded });
+-			const command = textFrom(entry.message?.content ?? entry.content ?? "");
+-			if (entry.type === "assistant" && command.includes("nana-writing.mjs") && command.includes("--report")) checked++;
++			const parts = entry.message?.content ?? entry.content;
++			const calls = Array.isArray(parts) ? parts.filter((part) => part?.type === "tool_use" && part.name === "Bash" && /(?:^|\/)nana-writing\.mjs\b/u.test(String(part.input?.command ?? part.input?.cmd ?? "")) && /--report\b/u.test(String(part.input?.command ?? part.input?.cmd ?? ""))) : [];
++			if (ruleLoaded && calls.length && dateInRange(day, from, to)) checks.push({ day, timestamp, count: calls.length });
+ 		}
+ 		if (mode === "baseline") {
+-			if (messages.length) sessions.push({ project, sessionId, checked, last: messages.at(-1) });
++			if (messages.length) sessions.push({ project, sessionId, checked: checks.reduce((sum, row) => sum + row.count, 0), checks, last: messages.at(-1) });
+ 		} else {
+-			const reports = messages.filter((message) => message.treated);
+-			if (reports.length) sessions.push({ project, sessionId, checked, reports });
++			const reports = messages.filter((message) => message.treated && dateInRange(message.day, from, to));
++			const eligibleChecks = checks.filter((row) => !treatedAt || new Date(row.timestamp) >= new Date(treatedAt));
++			if (reports.length || eligibleChecks.length) sessions.push({ project, sessionId, checked: eligibleChecks.reduce((sum, row) => sum + row.count, 0), checks: eligibleChecks, reports });
+ 		}
+ 	}
+ 	return sessions;
+@@ -98,21 +101,35 @@ function score(sessions, mode) {
+ 		const row = days.get(report.day) ?? { day: report.day, reports: 0, strictPasses: 0, lenientPasses: 0 };
+ 		row.reports++;
+ 		row.strictPasses += Number(checkText("-", report.body, { report: true }).stats.verdict);
+-		row.lenientPasses += Number(LENIENT.test(report.body));
++		row.lenientPasses += Number(LENIENT.test(splitSentences(report.body)[0]?.text ?? ""));
+ 		days.set(report.day, row);
+ 	}
+ 	const strictPasses = reports.filter((report) => checkText("-", report.body, { report: true }).stats.verdict).length;
+-	const lenientPasses = reports.filter((report) => LENIENT.test(report.body)).length;
++	const lenientPasses = reports.filter((report) => LENIENT.test(splitSentences(report.body)[0]?.text ?? "")).length;
+ 	const sentences = reports.reduce((sum, report) => sum + checkText("-", report.body).stats.sentences, 0);
+ 	const over = reports.reduce((sum, report) => sum + checkText("-", report.body).stats.over, 0);
+ 	return { reports: reports.length, sentences, over25: over, over25Percent: sentences ? Math.round(over / sentences * 100) : 0, strictPasses, lenientPasses, days: [...days.values()].sort((a, b) => a.day.localeCompare(b.day)), reportsDetail: reports.map(({ sessionId, timestamp, day, body }) => ({ sessionId, timestamp, day, body })) };
+ }
++function checksByDay(sessions) {
++	const days = new Map();
++	for (const session of sessions) for (const row of session.checks ?? []) days.set(row.day, (days.get(row.day) ?? 0) + row.count);
++	return [...days].sort(([a], [b]) => a.localeCompare(b)).map(([day, count]) => ({ day, count }));
++}
++
+ function scoreDecisions(reports) {
+ 	const rules = [/\b(?:tested|test|checked|ran|measured)\b/iu, /\b\d+(?:\.\d+)?%?\b/u, /\b(?:trade|trade-off|risk|cost|but|while|versus|vs\.?)\b/iu, /\b(?:recommend|recommendation|should|choose|prefer|propose)\b/iu, /\b(?:your call|Jake|you decide|your decision)\b/iu];
+-	return reports.flatMap((report) => report.body.split(/\n\s*\n/u).filter((block) => /\bYOUR CALL\b/iu.test(block)).map((block, index) => {
+-		const parts = rules.map((rule) => rule.test(block));
+-		return { sessionId: report.sessionId, timestamp: report.timestamp, decision: index + 1, parts, score: parts.filter(Boolean).length };
+-	}));
++	return reports.flatMap((report) => {
++		const decisions = [];
++		for (const block of report.body.split(/\n\s*\n/u)) {
++			if (/^\s*(?:#{1,6}\s*)?(?:decision\s+\d+\s*[:.)-]\s*)?YOUR CALL\b/iu.test(block)) decisions.push([block]);
++			else if (decisions.length && /^\s*(?:[1-5][.)]|(?:what|result|trade|recommendation|why)\b)/iu.test(block)) decisions.at(-1).push(block);
++		}
++		return decisions.map((blocks, index) => {
++			const partBlocks = blocks.slice(1, 6);
++			const orderedParts = rules.map((rule, part) => Boolean(partBlocks[part] && rule.test(partBlocks[part])));
++			return { sessionId: report.sessionId, timestamp: report.timestamp, decision: index + 1, orderedParts, parts: orderedParts, score: orderedParts.filter(Boolean).length };
++		});
++	});
+ }
+ function preserve(sessions, output) {
+ 	const destination = path.resolve(output);
+@@ -121,27 +138,41 @@ function preserve(sessions, output) {
+ 	for (const session of sessions) {
+ 		const normalized = `${session.last.body}\n`;
+ 		const filename = `${String(session.sessionId).replace(/[^a-zA-Z0-9_-]/gu, "_")}.txt`;
+-		fs.writeFileSync(path.join(destination, filename), normalized, { mode: 0o600 });
++		const target = path.join(destination, filename);
++		const fd = fs.openSync(target, "wx", 0o600);
++		try { fs.writeFileSync(fd, normalized); } finally { fs.closeSync(fd); }
+ 		manifest.push({ sessionId: session.sessionId, timestamp: session.last.timestamp, sha256: crypto.createHash("sha256").update(normalized).digest("hex") });
+ 	}
+ 	return manifest;
+ }
++function loadPrivateCorpus(manifestPath, corpusDirectory = path.dirname(path.resolve(manifestPath))) {
++	const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
++	const directory = path.resolve(corpusDirectory);
++	return manifest.map(({ sessionId, timestamp, sha256 }) => {
++		const filename = `${String(sessionId).replace(/[^a-zA-Z0-9_-]/gu, "_")}.txt`;
++		const target = path.join(directory, filename);
++		const body = fs.readFileSync(target, "utf8");
++		if (crypto.createHash("sha256").update(body).digest("hex") !== sha256) throw new Error(`private corpus hash mismatch: ${filename}`);
++		return { project: "private-manifest", sessionId, checked: 0, checks: [], last: { body: body.trim(), timestamp, day: edtDay(timestamp) } };
++	});
++}
++
+ function argumentsFrom(argv) {
+ 	const args = Object.fromEntries(argv.slice(2).map((arg, index, all) => arg.startsWith("--") ? [arg.slice(2), all[index + 1]?.startsWith("--") ? "" : all[index + 1]] : null).filter(Boolean));
+-	if (!args.from || !args.to || !["baseline", "after"].includes(args.mode ?? "baseline")) throw new Error("usage: node extract.mjs --from YYYY-MM-DD --to YYYY-MM-DD [--mode baseline|after] [--root DIR] [--preserve DIR]");
++	if ((!args.manifest && (!args.from || !args.to)) || !["baseline", "after"].includes(args.mode ?? "baseline")) throw new Error("usage: node extract.mjs --from YYYY-MM-DD --to YYYY-MM-DD [--mode baseline|after] [--root DIR] [--manifest FILE --corpus-dir DIR] [--preserve DIR]");
+ 	return args;
+ }
+ function runExtractor(argv) {
+ 	const args = argumentsFrom(argv);
+ 	const mode = args.mode ?? "baseline";
+-	const sessions = collect(args.root || DEFAULT_ROOT, args.from, args.to, mode);
++	const sessions = args.manifest ? loadPrivateCorpus(args.manifest, args["corpus-dir"]) : collect(args.root || DEFAULT_ROOT, args.from, args.to, mode);
+ 	const result = score(sessions, mode);
+ 	if (args.preserve) {
+ 		if (mode !== "baseline") throw new Error("private preservation is baseline-only");
+ 		const manifest = preserve(sessions, args.preserve);
+ 		process.stdout.write(`${JSON.stringify({ preserved: manifest.length, manifest }, null, 2)}\n`);
+ 	} else {
+-		process.stdout.write(`${JSON.stringify({ mode, sessionCount: sessions.length, checkedReports: sessions.reduce((sum, session) => sum + session.checked, 0), summary: Object.fromEntries(Object.entries(result).filter(([key]) => key !== "days" && key !== "reportsDetail")), days: result.days, rubric: { parts: ["tested", "numeric result", "trade", "recommendation", "why Jake decides"], decisions: scoreDecisions(result.reportsDetail) }, ...(mode === "after" ? { reportIds: result.reportsDetail.map(({ sessionId, timestamp, day }) => ({ sessionId, timestamp, day })) } : {}) }, null, 2)}\n`);
++		process.stdout.write(`${JSON.stringify({ mode, sessionCount: sessions.length, checkedReports: sessions.reduce((sum, session) => sum + session.checked, 0), checkedByDay: checksByDay(sessions), summary: Object.fromEntries(Object.entries(result).filter(([key]) => key !== "days" && key !== "reportsDetail")), days: result.days, rubric: { parts: ["tested", "numeric result", "trade", "recommendation", "why Jake decides"], decisions: scoreDecisions(result.reportsDetail) }, ...(mode === "after" ? { reportIds: result.reportsDetail.map(({ sessionId, timestamp, day }) => ({ sessionId, timestamp, day })) } : {}) }, null, 2)}\n`);
+ 	}
+ }
+-export { collect, preserve, runExtractor, score, scoreDecisions, transcriptFiles };
++export { checksByDay, collect, loadPrivateCorpus, preserve, runExtractor, score, scoreDecisions, transcriptFiles };
+diff --git a/packages/nana-pack/tests/writing-trial-extractor.test.mjs b/packages/nana-pack/tests/writing-trial-extractor.test.mjs
+index 4f23ee47..85beee3e 100644
+--- a/packages/nana-pack/tests/writing-trial-extractor.test.mjs
++++ b/packages/nana-pack/tests/writing-trial-extractor.test.mjs
+@@ -11,7 +11,7 @@ import crypto from "node:crypto";
+ import fs from "node:fs";
+ import os from "node:os";
+ import path from "node:path";
+-import { collect, preserve, score, transcriptFiles } from "../lib/writing-trial-extractor.mjs";
++import { checksByDay, collect, loadPrivateCorpus, preserve, score, scoreDecisions, transcriptFiles } from "../lib/writing-trial-extractor.mjs";
+ 
+ let failures = 0;
+ function check(title, run) {
+@@ -75,11 +75,12 @@ const attachment = { type: "attachment", timestamp: "2026-10-04T13:00:00Z", atta
+ 		assert.equal(sessions[0].sessionId, "treated");
+ 	});
+ 	// req: R-694
+-	check("scoring reports strict and lenient verdict totals together", () => {
+-		const result = score(sessions, "after");
++	check("scoring reports strict and former first-sentence lenient totals together", () => {
++		const body = `${long("A routine introduction.")}\n\n${long("DONE.")}`;
++		const result = score([{ sessionId: "later-verdict", reports: [{ body, timestamp: "2026-10-05T12:00:00Z", day: "2026-10-05" }] }], "after");
+ 		assert.equal(result.reports, 1);
+-		assert.equal(result.strictPasses, 1);
+-		assert.equal(result.lenientPasses, 1);
++		assert.equal(result.strictPasses, 0);
++		assert.equal(result.lenientPasses, 0);
+ 	});
+ 	f.cleanup();
+ }
+@@ -100,4 +101,66 @@ const attachment = { type: "attachment", timestamp: "2026-10-04T13:00:00Z", atta
+ 	});
+ 	f.cleanup();
+ }
++{
++	const f = fixture();
++	const outside = path.join(f.root, "outside.txt");
++	fs.writeFileSync(outside, "sentinel");
++	const destination = path.join(f.root, "private-output");
++	fs.mkdirSync(destination);
++	fs.symlinkSync(outside, path.join(destination, "trap.txt"));
++	const session = { sessionId: "trap", last: { body: "private", timestamp: "2026-09-20T12:00:00Z" } };
++	// req: R-695
++	check("preservation refuses a symlink destination without changing its target", () => {
++		assert.throws(() => preserve([session], destination), { code: "EEXIST" });
++		assert.equal(fs.readFileSync(outside, "utf8"), "sentinel");
++	});
++	f.cleanup();
++}
++{
++	const f = fixture();
++	const body = "Baseline words stay private and deterministic.";
++	const normalized = `${body}\n`;
++	const directory = path.join(f.root, "corpus");
++	fs.mkdirSync(directory);
++	fs.writeFileSync(path.join(directory, "saved.txt"), normalized);
++	const manifest = [{ sessionId: "saved", timestamp: "2026-09-21T12:00:00Z", sha256: crypto.createHash("sha256").update(normalized).digest("hex") }];
++	fs.writeFileSync(path.join(directory, "manifest.json"), JSON.stringify(manifest));
++	// req: R-696
++	check("private corpus input verifies hashes and scores the exact preserved text", () => {
++		const sessions = loadPrivateCorpus(path.join(directory, "manifest.json"));
++		assert.equal(sessions.length, 1);
++		assert.equal(score(sessions, "baseline").reports, 1);
++		fs.writeFileSync(path.join(directory, "saved.txt"), "changed");
++		assert.throws(() => loadPrivateCorpus(path.join(directory, "manifest.json")), /hash mismatch/u);
++	});
++	f.cleanup();
++}
++{
++	const f = fixture();
++	const early = "2026-10-05T13:00:00Z";
++	const after = "2026-10-05T15:00:00Z";
++	const call = { type: "tool_use", name: "Bash", input: { command: "node /tmp/nana-writing.mjs --report" } };
++	const treatmentAttachment = { ...attachment, timestamp: "2026-10-05T14:00:00Z" };
++	f.add("-Users-seat", "bounded", [entry("user", "2026-10-04T12:00:00Z", "start"), { type: "assistant", timestamp: early, isSidechain: false, message: { role: "assistant", content: [call] } }, treatmentAttachment, { type: "assistant", timestamp: early, isSidechain: false, message: { role: "assistant", content: [call] } }, { type: "assistant", timestamp: after, isSidechain: false, message: { role: "assistant", content: [call] } }, entry("assistant", after, long("DONE.")), entry("assistant", "2026-10-06T13:00:00Z", long("DONE.")), { type: "assistant", timestamp: "2026-10-06T13:00:00Z", isSidechain: false, message: { role: "assistant", content: [call] } }]);
++	const sessions = collect(f.root, "2026-10-04", "2026-10-05", "after");
++	// req: R-697
++	check("after reports obey their own date boundary and checker calls are per-day post-attachment", () => {
++		assert.equal(sessions[0].reports.length, 1);
++		assert.equal(sessions[0].checked, 1);
++		assert.deepEqual(checksByDay(sessions), [{ day: "2026-10-05", count: 1 }]);
++	});
++	f.cleanup();
++}
++{
++	const reports = [{ sessionId: "gold", timestamp: "2026-10-05T12:00:00Z", body: ["YOUR CALL — decision one", "1. What I tested", "2. Result: 3 passed", "3. Trade: speed versus safety", "4. Recommendation: choose A", "5. Why this is Jake's call", "", "YOUR CALL — decision two", "1. What I measured", "2. Result: 2 failures", "3. Risk is lower, but slower", "4. I recommend B", "5. Jake decides"].join("\n\n") }];
++	// req: R-698
++	check("redacted decision golden corpus groups boundaries and preserves ordered rubric parts", () => {
++		const decisions = scoreDecisions(reports);
++		assert.equal(decisions.length, 2);
++		assert.deepEqual(decisions[0].orderedParts, [true, true, true, true, true]);
++		assert.deepEqual(decisions[1].orderedParts, [true, true, true, true, true]);
++		assert.equal(decisions[0].score, 5);
++		assert.equal(decisions[1].score, 5);
++	});
++}
+ if (failures) process.exitCode = 1;

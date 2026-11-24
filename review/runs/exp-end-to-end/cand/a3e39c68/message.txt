@@ -1,0 +1,20 @@
+a3e39c683dfacd2ac28094ade69bf3f55512aff7
+Sat Oct 17 14:18:32 2026 -0400
+runtime-map: case I strips NODE_V8_COVERAGE from this process too (build brief 2)
+
+case I's deleteKeys never removed NODE_V8_COVERAGE, and Node copies a parent's own value into
+any child env that lacks the key regardless of what the constructed env object deletes — so a
+real `npm run map:measure` run, which sets the variable on every collected test file including
+this one, leaked its own coverage path into the "absent" fixture reads and failed the check.
+Fix: delete NODE_V8_COVERAGE from this process's own env before the three run() calls (restored
+after), the same move R-618's scrub test already makes for the knob variable itself, and add a
+third run where the caller sets NODE_V8_COVERAGE and the fixture must see that same value,
+pinning the title's "set" clause the first two runs left untested. No runner change; title kept.
+
+node scripts/test.mjs packages/nana-pack/tests/test-runner.test.mjs: 39/39 PASS, with and
+without NODE_V8_COVERAGE=<temp dir> set on the command. seat-titles.mjs 1: 0 missing.
+requirements-trace: exit 0.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_017csAddct6odxmmjefavpCV
+

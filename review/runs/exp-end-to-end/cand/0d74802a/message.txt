@@ -1,0 +1,18 @@
+0d74802ab0d014d059b904b473df6bfb60050fe6
+Fri Nov 13 02:26:00 2026 -0500
+fix: leave foreign recorded pids alone in lane-checks teardown
+
+Timestamp fixture process records and reject start tokens newer than their
+recording time. Update refresh consumers liveProcesses and killRecorded to
+exclude foreign members; explicit track-only members retain token matching.
+No external callers or product process-tree paths change.
+
+Extend the R-4022 cleanup case with the unrelated-child stale-record replay,
+update its requirement evidence, close the late-read known bug and correct
+the review-ledger failure attribution while retaining its uncertainty.
+
+Validation: all 13 lane-checks cases, review-ledger-state, known-bugs, map,
+requirements trace/tree and README checks pass. The new case fails against
+main 97af566d. A sleep replay kills the unrelated process on main after
+6049 ms; fixed teardown leaves it alive in 9 ms. Windows validation is deferred.
+

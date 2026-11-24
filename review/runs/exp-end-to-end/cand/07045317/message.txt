@@ -1,0 +1,36 @@
+0704531731b1771fad5133f1fa0042f4e445cfbf
+Sun Oct 4 11:05:45 2026 -0400
+EARS form batch 0, astra r1 fixes: matching-run backticks, one boundary, explicit placement
+
+Fixes all six findings in batch0-astra-r1.md (BLOCK 6/10):
+
+- MUST 1: code-span masking now matches backtick RUNS (CommonMark), not
+  single backticks, in both rails — a double-backtick span no longer
+  leaks its interior `shall` as a promise.
+- MUST 2: G-014/G-015 now assert the actual report line, its content,
+  and that it prints after the summary line (check()/check() gained a
+  `report` field; nana-pi's test spawns the real CLI). G-015's fixture
+  now carries two off-form rows and asserts both by name. Fixed in
+  nana-pi's test and both template self-tests.
+- MUST 3: split-born rows (G-016-G-022) moved directly after their
+  origins in both copies, per the explicit placement rule; G5 keeps
+  only G-013-G-015. R-737's test compares sorted id arrays plus an
+  explicit duplicate check instead of requiring sequential order.
+- MUST 4: one `shall` word-boundary rule, explicit lookarounds over
+  letter/digit/underscore in both languages, no longer relying on `\b`
+  (JS's is ASCII-only, Python's is Unicode-aware) — backed by a 13-case
+  parity fixture corpus shared verbatim between the two self-tests.
+- SHOULD: one TypeScript constant, PROJECT_EARS_ALLOWANCE, read by both
+  check(ROOT) call sites; REQUIREMENTS.md.jinja's instructions updated
+  to match.
+- NOTE: R-757 (nana-pi only) asserts the measured off-form count equals
+  the declared allowance, catching stale headroom; recorded as Open
+  question #7, a deviation for Fable to rule on at landing.
+
+Every fix proven by mutation (astra's named mutations included) in a
+disposable copy or render, confirmed red, then restored. Rendered-
+template suites re-run in both languages after all fixes.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_017csAddct6odxmmjefavpCV
+

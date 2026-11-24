@@ -1,0 +1,69 @@
+diff --git a/HANDOFF.md b/HANDOFF.md
+index 1f7a48ba..7f481a3a 100644
+--- a/HANDOFF.md
++++ b/HANDOFF.md
+@@ -49,7 +49,7 @@
+ 1. **TRANCHE 1 + 2 + the label COMPLETE 2026-09-28.** T1: **L4** root `npm test` (`7563c4a`) · **U** pi 0.84.4→0.87.1 (`d845c5f`) · **L1** config safety + nana-trust (`6a8c5c7`) · **L2** gate (`c883d8e`) · **L3** handoff store (`564306b`). T2: **T2a** one objective producer (`741d567` — the nearest `OBJECTIVE.md` governs unconditionally, both runtimes byte-identical, the umbrella priority finally shown in product repos, no raw file content ever injected) · **T2b** review ledger (`eb6b7f0` — the cap binds to the item, a round is one revision, workers launch through `pi-worker`). **T2c** provenance label (`612dc91`). Suite 71 files / 4552 checks. Corpora: `docs/reviews/tranche1-2026-09-28/`, `docs/reviews/tranche2-2026-09-28/`. **NEXT:** Jake's feel pass on the desk (unfelt since 09-16) — everything since is review-landed and unjudged. Then, if wanted: a neutral `packages/nana-display` so `nana-knowledge` stops importing `nana-pack`'s layout.
+ 2. Windows: the smoke test is still the standing proof gate — confirm the `nana-pack ✓` chip on the Windows box (absence = pack not installed there; `pi install` is user-scope per machine), then the win32 items below.
+ 3. Let the objective line + knowledge pointers run a week of `pull.log`, then decide the citation checker (measure before more retrieval machinery).
+-4. **pi 1.0 adoption (lanes A+C) BUILT on `feat/pi-1.0`, not yet landed on main.** `nana-setup` seeds pi-subagents' `extensions/subagent/config.json` (`forceTopLevelAsync`+`maxSubagentDepth:1`, R-360/361) and a nana-owned `agents/reviewer.md` that shadows the builtin and gathers its own `git`/test evidence instead of blocking on the parent (R-363); `doctor` adds the pi-subagents 0.75.0 floor (R-364) and an `mcp.json` codemode-default-exposure warning (R-365). Awaiting astra review, then the seat's manual steps (`npm i -g` pi 1.0.2, `pi remove npm:pi-mcp-adapter`, `pi install npm:pi-subagents@0.75.0`, the `mcp.json` edit) and the acceptance procedure (architecture-ruling.md A1–A6, incl. the 5-minute TUI check) before this is felt, not just built. One deviation from the ruling as written, flagged for Fable: the reviewer seed's nana marker sits as the first line of the file's BODY, not byte 0 — pi-subagents' own frontmatter parser requires byte 0 to be `---`, and a literal first-line marker would silently stop the file from shadowing the builtin at all.
++4. **pi 1.0 adoption (lanes A+C) LANDED 2026-10-04, UNVERIFIED until A1–A6 pass on pi 1.0.2.** `nana-setup` seeds pi-subagents' config (background mandatory, no nested subagents; R-360–R-362, R-366–R-369) and a nana-owned reviewer agent that gathers its own git/test evidence instead of pulling the parent in (R-363, R-370, R-371); `doctor` adds the pi-subagents 0.75.0 floor (R-364), the mcp.json codemode warning (R-365) and malformed-server failures (R-372). astra r1 BLOCK 7 → r2 BLOCK 8 → r3 LAND 9; Fable land ruling `docs/reviews/pi-1.0-2026-10-04/land-ruling.md` (§8 is the post-merge gate). Residual: the seed's `asyncByDefault: true` restates upstream's default and nothing reaches it under the other two keys; drop it at the next seed revision, R-361 diff first. Residual: the seven tests that resolve pi through `npm root -g` stay unpatched; a scratch-install upgrade check needs DESK_PI_ROOT-style plumbing first.
+ 
+ ## Open for Jake
+ 
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 700264b1..56a20c1e 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -811,7 +811,7 @@ declared `exempt` with their reasons. Generated and checked by `npm run map` /
+ | R-362 | doctor shall read ✗ on the subagent config line when the file is missing, naming nana-setup install as the fix. | implemented | `packages/nana-setup/tests/doctor-detail.test.mjs::subagent config: missing file reads ✗ naming nana-setup install as the fix` |
+ | R-363 | In the pi agent dir, agents/reviewer.md shall be seeded from the nana-setup seed only when absent. | implemented | `packages/nana-setup/tests/install.test.mjs::reviewer agent seeded when absent (full byte match with the seed)`, `packages/nana-setup/tests/install.test.mjs::existing reviewer.md untouched`, `packages/nana-setup/tests/install.test.mjs::reviewer agent: valid frontmatter independently parsed (byte 0 is ---, name/description/tools incl. bash)` |
+ | R-364 | doctor shall read ✗ when the installed pi-subagents package is absent or below 0.75.0, naming pi install npm:pi-subagents@0.75.0 as the fix. | implemented | `packages/nana-setup/tests/doctor-detail.test.mjs::PI_SUBAGENTS_FLOOR is 0.75.0`, `packages/nana-setup/tests/doctor-detail.test.mjs::pi-subagents 0.64.0 reads ✗ with the pin`, `packages/nana-setup/tests/doctor-detail.test.mjs::pi-subagents 0.75.0 reads ✓`, `packages/nana-setup/tests/doctor-detail.test.mjs::pi-subagents: absent reads ✗ with the same pin` |
+-| R-365 | WHERE mcp.json exists, doctor shall read ! when any server has no exposure key while autoEnableCodemode is not false, naming both keys. | implemented | `packages/nana-setup/tests/doctor-detail.test.mjs::mcp.json: codemode-default server reads !`, `packages/nana-setup/tests/doctor-detail.test.mjs::mcp.json: direct exposure reads ✓`, `packages/nana-setup/tests/doctor-detail.test.mjs::mcp.json: autoEnableCodemode false reads ✓ even without exposure` |
++| R-365 | WHERE mcp.json exists, parses to a JSON object and every mcpServers entry is a JSON object, doctor shall read ! when any server has no exposure key while autoEnableCodemode is not false, naming both keys. | implemented | `packages/nana-setup/tests/doctor-detail.test.mjs::mcp.json: codemode-default server reads !`, `packages/nana-setup/tests/doctor-detail.test.mjs::mcp.json: direct exposure reads ✓`, `packages/nana-setup/tests/doctor-detail.test.mjs::mcp.json: autoEnableCodemode false reads ✓ even without exposure` |
+ | R-366 | doctor shall read ✗ on the subagent config line, naming the file's own path and the literal required key values rather than running nana-setup install, when the file is present but its content is not valid JSON or not a JSON object. | implemented | `packages/nana-setup/tests/doctor-detail.test.mjs::subagent config: ${label} reads ✗ naming the path and the literal required values, never install (no crash)` (unparseable / null / an array / a number / a string, looped) |
+ | R-367 | doctor shall read ✗ on the subagent config line, naming that key and its literal required value rather than running nana-setup install, when forceTopLevelAsync is not true. | implemented | `packages/nana-setup/tests/doctor-detail.test.mjs::subagent config: forceTopLevelAsync false reads ✗ naming the key and its required value, never install` |
+ | R-368 | doctor shall read ✗ on the subagent config line, naming that key and its literal required value rather than running nana-setup install, when maxSubagentDepth is not 1. | implemented | `packages/nana-setup/tests/doctor-detail.test.mjs::subagent config: maxSubagentDepth 2 reads ✗ naming the key and its required value, never install` |
+@@ -822,6 +822,8 @@ declared `exempt` with their reasons. Generated and checked by `npm run map` /
+ 
+ ## Open questions
+ 
++- (pi 1.0 lane, 2026-10-04) mcp.json's own shape failures (not JSON, not an object, mcpServers not an object) are exercised by three uncited checks in packages/nana-setup/tests/doctor-detail.test.mjs but have no row. Add an R-366-shaped row, or declare them R-365's error handling.
++
+ 1. The pack's README is 721 lines of declared behaviour and produced 258 rows; the extraction notes name a safe trim (merge same-status rows inside the gate, handoff and pi-review sections). Trim, or keep the grain?
+ 2. R-058 (violated): a relocated agent dir's `settings.json` and `auth.json` sit outside the gate's protected floor. Fix the floor, or document the carry?
+ 3. The repo test runner's 17 rows are pinned only by its own `--self-test`; an external test is the honest closure.
+diff --git a/packages/nana-setup/README.md b/packages/nana-setup/README.md
+index 6250be91..f5f54eee 100644
+--- a/packages/nana-setup/README.md
++++ b/packages/nana-setup/README.md
+@@ -40,7 +40,7 @@ of those is optional and reports "skipped" with the reason when it is missing.
+ | per-project `shared` symlink | `~/.claude/projects/<key>/memory/shared` | **no installer step** — the SessionStart hook creates it, per project, per session |
+ | `nana-pack.json` | the pi agent dir (`PI_CODING_AGENT_DIR`, else `~/.pi/agent/`) | seeded **only when absent** |
+ | `nana-objective.md` | the pi agent dir | seeded only when `nana-pack.json` was seeded by this run, or its `objective.path` resolves to this file — pointing the objective at a real repo's `OBJECTIVE.md` means no starter file is created |
+-| `extensions/subagent/config.json` (pi-subagents' own config — a third-party vendor extension nana-pi only consumes) | the pi agent dir | seeded **only when absent**, exactly `{"asyncByDefault":true,"forceTopLevelAsync":true,"maxSubagentDepth":1}` — `forceTopLevelAsync` is the key that forces an ORDINARY, model-driven top-level `subagent` tool launch into the background (the gated runner process) regardless of what the model asks for (see `packages/nana-pack/README.md` Known limits for the exceptions it does not reach); `maxSubagentDepth` caps nested fan-out at one level. `doctor` reads ✗ naming the key and its required value when either is wrong, or when the file is missing or invalid — and never rewrites a file you already have |
++| `extensions/subagent/config.json` (pi-subagents' own config — a third-party vendor extension nana-pi only consumes) | the pi agent dir | seeded **only when absent**, exactly `{"asyncByDefault":true,"forceTopLevelAsync":true,"maxSubagentDepth":1}` — `forceTopLevelAsync` is the key that forces an ORDINARY, model-driven top-level `subagent` tool launch into the background (the gated runner process) regardless of what the model asks for (see `packages/nana-pack/README.md` Behavior notes for the exceptions it does not reach); `maxSubagentDepth` caps nested fan-out at one level. `doctor` reads ✗ naming the key and its required value when either is wrong, or when the file is missing or invalid — and never rewrites a file you already have |
+ | `agents/reviewer.md` (shadows pi-subagents' builtin `reviewer` agent by name) | the pi agent dir | seeded **only when absent** — the upstream reviewer persona verbatim, with `bash` added to its tools and three rule changes: it gathers its own `git`/test evidence instead of asking the parent for it, and reports a gap under "Could not verify" rather than blocking on a supervisor reply. `doctor` reads ✗ when the file is absent or its body's first line is not the nana marker comment |
+ | knowledge index | `~/.pi/agent/nana-knowledge/index.db` (under `--pi-home` / `--home` when given) — **not** under an ambient `PI_CODING_AGENT_DIR` | built when absent (`nana-knowledge build` refreshes it). The knowledge runtime reads `NANA_KNOWLEDGE_HOME` or `~/.pi/agent/nana-knowledge` and never `PI_CODING_AGENT_DIR`, so following that variable here built an index nothing read; moving knowledge storage needs a deliberate cross-runtime contract, which this installer does not make on its own |
+ | `pi-review` | `~/.local/bin/pi-review` | symlink to `packages/nana-pack/bin/pi-review.mjs` (`pi install` does no bin linking) |
+@@ -63,12 +63,18 @@ runner process, where nana-gate (`packages/nana-pack`'s own `tool_call` hook) lo
+ extension and inspects every command and edit target before it runs, the same as any other
+ background subagent. nana-gate is advisory by doctrine — a load-path convenience, not a security
+ boundary; real enforcement is the sandbox/container layer, exactly as everywhere else in this
+-repo. That guarantee covers the ordinary case only — see `packages/nana-pack/README.md` Known
+-limits for the two documented cases where a child does NOT load nana-gate even under this seeded
++repo. That guarantee covers the ordinary case only — see `packages/nana-pack/README.md` Behavior
++notes for the two documented cases where a child does NOT load nana-gate even under this seeded
+ config.
+ 
+ ## pi-subagents' version, and mcp.json — read-only checks
+ 
++Limits recorded at landing (2026-10-04):
++
++- While pi-mcp-adapter is installed, pi does not read mcp.json (pi 1.0.2 docs, mcp.md). doctor does not detect the adapter, so its `!` stays moot until the adapter is removed.
++- doctor's `pi reviewer agent` line reads any read error as missing and suggests install. Install's own row then names what is there, such as a directory or an unreadable file.
++- An unmarked reviewer.md reads ✗ because it is not nana's seed, not because it is broken. A reviewer you wrote reads ✗ by design. Adding the marker by hand turns it ✓ without the bash and evidence rules.
++
+ `doctor` also reads two things `install` never writes, because they belong to pieces outside its
+ own job: a third-party npm package, and pi's own MCP config.
+ 

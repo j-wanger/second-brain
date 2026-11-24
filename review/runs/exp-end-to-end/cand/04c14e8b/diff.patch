@@ -1,0 +1,574 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index f0c81d50..9d41636a 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -810,6 +810,13 @@ Purpose: Wire supported Windows integrations in their platform form, skip unsupp
+ | R-939 | WHERE the platform is win32, files the owner added shall be left alone. | untested | split from R-351 2026-10-04 (EARS form batch B): no recorded red mutation per named condition; 6b worklist |
+ | R-359 | WHERE the platform is win32, a file the owner added inside the mirrored skill directory shall be left alone. | untested | split from R-351 2026-10-02 (clause audit): no test pins this clause |
+ | R-352 | IF a directory symlink or a regular file occupies the win32 skill path, THEN install shall exit 1 naming it, leave the victim tree byte-identical and write no backup into it. | implemented | `packages/nana-setup/tests/skills-and-standards.test.mjs::win32 dir link: ✗ naming the link and refusing to write through it`, `packages/nana-setup/tests/skills-and-standards.test.mjs::win32 dir link: the VICTIM tree is byte-identical`, `packages/nana-setup/tests/skills-and-standards.test.mjs::win32 file-at-skill-path: install exits 1 and leaves the file`, `packages/nana-setup/tests/skills-and-standards.test.mjs::win32 dir link: no .bak was written into the victim` |
++| R-1420 | WHERE the platform is win32, IF a directory that nana-setup did not make occupies the requirements skill path, THEN install shall exit 1 with a ✗ line naming that directory and the move-or-remove fix. | implemented | `packages/nana-setup/tests/skills-and-standards.test.mjs::win32 occupied skill dir: install exits 1 with ✗ naming the directory and the fix` |
++| R-1421 | WHERE the platform is win32, IF a directory that nana-setup did not make occupies the requirements skill path, THEN install shall leave that directory's entries and bytes unchanged. | implemented | `packages/nana-setup/tests/skills-and-standards.test.mjs::win32 occupied skill dir: the owner's folder is byte-identical after install` |
++| R-1422 | WHERE the platform is win32, IF a directory that nana-setup did not make occupies the requirements skill path, THEN install --dry-run shall exit 1 with that directory unchanged. | implemented | `packages/nana-setup/tests/skills-and-standards.test.mjs::win32 occupied skill dir: --dry-run exits 1 and leaves the folder unchanged` |
++| R-1423 | WHERE the platform is win32, IF a directory that nana-setup did not make occupies the requirements skill path, THEN doctor shall mark the skill ✗ with a detail saying a directory is there instead of nana-setup's copy and to move it. | implemented | `packages/nana-setup/tests/skills-and-standards.test.mjs::win32 occupied skill dir: doctor reads ✗ — a directory instead of nana-setup's copy — with the move fix` |
++| R-1424 | WHERE the platform is win32, IF an unmarked directory at the requirements skill path holds a SKILL.md that, with CRLF read as LF, equals a version the pack shipped before the marker, THEN install shall exit 0 with the pack's current SKILL.md in place. | implemented | `packages/nana-setup/tests/skills-and-standards.test.mjs::win32 pre-marker copy: install exits 0 and refreshes a shipped older SKILL.md, LF and CRLF` |
++| R-1425 | WHERE the platform is win32, WHEN install writes the requirements skill mirror, it shall place a regular file named `.nana-setup-copy` inside it. | implemented | `packages/nana-setup/tests/skills-and-standards.test.mjs::win32 fresh mirror: install writes the .nana-setup-copy marker` |
++| R-1426 | WHERE the platform is win32, IF the requirements skill directory holds a copy that nana-setup install wrote and its SKILL.md has since changed, THEN install shall exit 0 with the pack's current SKILL.md in place. | implemented | `packages/nana-setup/tests/skills-and-standards.test.mjs::win32: install refreshes the stale copy` |
+ 
+ ## FEAT-014 · Create or adopt a project workspace
+ Purpose: Seed and update the project working structure and templates, expose adoption needs and obtain the actual owner objective.
+diff --git a/docs/code-map.md b/docs/code-map.md
+index 7655faf2..2ccf0dc8 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -2378,7 +2378,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ 
+ - **purpose** — The install steps and the `install` sequencer link, seed, retire, merge or register one piece of the experience and report { label, status, detail }.
+ - **inputs** — a layout from resolveLayout; { dryRun, desk, afterTempWrite }; this package's own sources (claude/hooks, claude/rules, claude/rules/nana-personal.example.md, claude/memory/MEMORY.seed.md, pi/nana-pack.seed.json, pi/nana-objective.seed.md, pi/subagent-config.seed.json, pi/reviewer.seed.md, launchd/com.nana.pi-desk.plist.tmpl) and packages/nana-pack/skills and packages/nana-pack/rules (the writing rule); the live <claudeHome>/settings.json, <piHome>/nana-pack.json and <piHome>/settings.json; NANA_SETUP_PLATFORM
+-- **outputs** — an array of { label, status, detail }; on disk — symlinks in <claudeHome>/hooks and rules (copies on win32), a seeded nana-personal.md, the missing hook entries merged into <claudeHome>/settings.json via an O_EXCL .settings.json.nana-setup.lock and a fsync'd temp-file rename that preserves mode, <claudeHome>/nana-memory/shared/MEMORY.md, <piHome>/nana-pack.json and nana-objective.md, <piHome>/extensions/subagent/config.json, <piHome>/agents/reviewer.md, <knowledgeHome>/index.db, <binDir>/pi-review, pi-worker, nana-land and nana-setup, the desk plist (+ launchctl bootstrap/kickstart), per-package pi `packages` registrations; also exports HOOKS, CLAUDE_RULES, PACK_RULES_DIR, ruleSource, CLAUDE_SKILLS, PACK_SKILLS_DIR, PI_REVIEW_BIN, PI_WORKER_BIN, KNOWLEDGE_CLI, DESK_SERVER, NANA_LAND_BIN, NANA_SETUP_BIN, PI_INSTALL_HINT, PRIVATE_RULE_SEED, SHARED_MEMORY_SEED, PI_PACK_SEED, PI_OBJECTIVE_SEED, SUBAGENT_CONFIG_SEED, REVIEWER_SEED, realpathSafe(), resolvePackageEntryPath(), REVIEWER_MARKER, firstBodyLine, directoryAncestorsAreSafe(), SetupError and the helpers doctor reuses
++- **outputs** — an array of { label, status, detail }; on disk — symlinks in <claudeHome>/hooks and rules (copies on win32), a seeded nana-personal.md, the missing hook entries merged into <claudeHome>/settings.json via an O_EXCL .settings.json.nana-setup.lock and a fsync'd temp-file rename that preserves mode, <claudeHome>/nana-memory/shared/MEMORY.md, <piHome>/nana-pack.json and nana-objective.md, <piHome>/extensions/subagent/config.json, <piHome>/agents/reviewer.md, <knowledgeHome>/index.db, <binDir>/pi-review, pi-worker, nana-land and nana-setup, the desk plist (+ launchctl bootstrap/kickstart), per-package pi `packages` registrations, the win32 skill mirror's SKILL_COPY_MARKER (".nana-setup-copy") file; also exports HOOKS, CLAUDE_RULES, PACK_RULES_DIR, ruleSource, CLAUDE_SKILLS, PACK_SKILLS_DIR, PI_REVIEW_BIN, PI_WORKER_BIN, KNOWLEDGE_CLI, DESK_SERVER, NANA_LAND_BIN, NANA_SETUP_BIN, PI_INSTALL_HINT, PRIVATE_RULE_SEED, SHARED_MEMORY_SEED, PI_PACK_SEED, PI_OBJECTIVE_SEED, SUBAGENT_CONFIG_SEED, REVIEWER_SEED, realpathSafe(), resolvePackageEntryPath(), REVIEWER_MARKER, firstBodyLine, directoryAncestorsAreSafe(), SKILL_COPY_MARKER, ownSkillCopy(), SetupError and the helpers doctor reuses
+ - **effects** — disk, process (spawns `nana-knowledge build`, `launchctl print|bootout|bootstrap`, `pi --version` / `pi install`, `git rev-parse`)
+ - **errors** — SetupError — settings.json unreadable, not valid JSON, or a shape the merge will not edit; the settings lock already held; settings.json changed on disk during the run; a plist placeholder with no value. Every other failure is a row: PROBLEM for a non-regular nana-personal.md, or anything already sitting where the skill symlink belongs, SKIPPED for win32, a failed knowledge build or missing pi, and PROBLEM for a failed per-package `pi install` or launchctl bootstrap/kickstart
+ - **callers** — `packages/nana-setup/bin/nana-setup.mjs`, `packages/nana-setup/lib/doctor.mjs`, `packages/nana-setup/lib/project.mjs`, `packages/nana-setup/lib/state-manifest.mjs`, `packages/nana-setup/lib/uninstall.mjs`, `packages/nana-setup/tests/desk-service.test.mjs`, `packages/nana-setup/tests/doctor-detail.test.mjs`, `packages/nana-setup/tests/doctor-memory-links.test.mjs`, `packages/nana-setup/tests/doctor-package-source.test.mjs`, `packages/nana-setup/tests/doctor-runtime.test.mjs`, `packages/nana-setup/tests/install.test.mjs`, `packages/nana-setup/tests/pi-install-pin.test.mjs`, `packages/nana-setup/tests/pi-registration.test.mjs`, `packages/nana-setup/tests/retired-artifacts.test.mjs`, `packages/nana-setup/tests/settings-merge.test.mjs`, `packages/nana-setup/tests/state-manifest.test.mjs`, `packages/nana-setup/tests/uninstall.test.mjs`, `packages/nana-setup/tests/win32-degrade.test.mjs`, `packages/nana-setup/tests/writing-rule.test.mjs`
+diff --git a/docs/requirements-tree.md b/docs/requirements-tree.md
+index 21e5f019..d4a35963 100644
+--- a/docs/requirements-tree.md
++++ b/docs/requirements-tree.md
+@@ -103,12 +103,12 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+     Parent: CAP-03 · Rows: 21 · IDs: R-174–R-188, R-819–R-824
+ - **CAP-04 · Bring nana to each project and maintain it**
+   Purpose: Install the toolkit, adopt projects, diagnose its environment and manage its lifecycle.
+-  Parent: — · Rows: 310 · IDs: R-143–R-158, R-190, R-191, R-194, R-199, R-300–R-346, R-349–R-372, R-377–R-385, R-387–R-404, R-462, R-464, R-468, R-469, R-581, R-582, R-584–R-587, R-589–R-597, R-640, R-645–R-647, R-650–R-654, R-660–R-669, R-673–R-679, R-683, R-684, R-686–R-688, R-736–R-741, R-804, R-809–R-813, R-825, R-827, R-848, R-849, R-858, R-859, R-900–R-909, R-921–R-932, R-936–R-939, R-950–R-959, R-964, R-980, R-985–R-991, R-995–R-999, R-1031–R-1037, R-1039, R-1050, R-1051, R-1053–R-1061, R-1063, R-1064, R-1070–R-1084, R-1090–R-1094, R-1096, R-1100–R-1104, R-1111, R-1126–R-1128, R-1142, R-1150–R-1153, R-1193, R-1205–R-1209, R-1213, R-1214, R-1300, R-1310–R-1313, R-1320, R-1321, R-1330, R-1340, R-1360
++  Parent: — · Rows: 317 · IDs: R-143–R-158, R-190, R-191, R-194, R-199, R-300–R-346, R-349–R-372, R-377–R-385, R-387–R-404, R-462, R-464, R-468, R-469, R-581, R-582, R-584–R-587, R-589–R-597, R-640, R-645–R-647, R-650–R-654, R-660–R-669, R-673–R-679, R-683, R-684, R-686–R-688, R-736–R-741, R-804, R-809–R-813, R-825, R-827, R-848, R-849, R-858, R-859, R-900–R-909, R-921–R-932, R-936–R-939, R-950–R-959, R-964, R-980, R-985–R-991, R-995–R-999, R-1031–R-1037, R-1039, R-1050, R-1051, R-1053–R-1061, R-1063, R-1064, R-1070–R-1084, R-1090–R-1094, R-1096, R-1100–R-1104, R-1111, R-1126–R-1128, R-1142, R-1150–R-1153, R-1193, R-1205–R-1209, R-1213, R-1214, R-1300, R-1310–R-1313, R-1320, R-1321, R-1330, R-1340, R-1360, R-1420–R-1426
+   - **FEAT-013 · Install and connect harness runtimes**
+     Purpose: Install and identify the intended runtime resources, hooks, skills, commands and configuration while preserving foreign content.
+     Status: active
+     Also applies: R-004
+-    Parent: CAP-04 · Rows: 103 · IDs: R-190, R-191, R-194, R-199, R-300–R-326, R-345, R-349–R-353, R-357–R-361, R-363, R-378, R-379, R-381–R-384, R-387, R-388, R-391, R-392, R-589, R-663, R-665, R-679, R-687, R-688, R-736, R-739, R-825, R-827, R-921–R-927, R-932, R-936, R-938, R-939, R-950, R-951, R-964, R-980, R-985, R-995, R-1033–R-1036, R-1039, R-1050, R-1051, R-1053, R-1054, R-1058, R-1061, R-1063, R-1064, R-1093, R-1094, R-1111, R-1128, R-1205–R-1208, R-1330, R-1340
++    Parent: CAP-04 · Rows: 110 · IDs: R-190, R-191, R-194, R-199, R-300–R-326, R-345, R-349–R-353, R-357–R-361, R-363, R-378, R-379, R-381–R-384, R-387, R-388, R-391, R-392, R-589, R-663, R-665, R-679, R-687, R-688, R-736, R-739, R-825, R-827, R-921–R-927, R-932, R-936, R-938, R-939, R-950, R-951, R-964, R-980, R-985, R-995, R-1033–R-1036, R-1039, R-1050, R-1051, R-1053, R-1054, R-1058, R-1061, R-1063, R-1064, R-1093, R-1094, R-1111, R-1128, R-1205–R-1208, R-1330, R-1340, R-1420–R-1426
+     - **SUB-011 · Select the active runtime and home**
+       Purpose: Resolve the intended executable and agent locations and provide the matching fresh-machine setup instructions.
+       Parent: FEAT-013 · Rows: 13 · IDs: R-190, R-191, R-194, R-199, R-345, R-825, R-827, R-932, R-950, R-951, R-1093, R-1094, R-1111
+@@ -123,7 +123,7 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+       Parent: FEAT-013 · Rows: 23 · IDs: R-300, R-304, R-305, R-307, R-312–R-315, R-320–R-322, R-353, R-358, R-378, R-379, R-381–R-383, R-391, R-663, R-924–R-926
+     - **SUB-015 · Apply the platform's supported installation**
+       Purpose: Wire supported Windows integrations in their platform form, skip unsupported ones, and maintain supported copies and mirrors without overwriting owner content.
+-      Parent: FEAT-013 · Rows: 18 · IDs: R-349–R-352, R-359, R-387, R-388, R-936, R-938, R-939, R-995, R-1050, R-1051, R-1053, R-1058, R-1063, R-1330, R-1340
++      Parent: FEAT-013 · Rows: 25 · IDs: R-349–R-352, R-359, R-387, R-388, R-936, R-938, R-939, R-995, R-1050, R-1051, R-1053, R-1058, R-1063, R-1330, R-1340, R-1420–R-1426
+   - **FEAT-014 · Create or adopt a project workspace**
+     Purpose: Seed and update the project working structure and templates, expose adoption needs and obtain the actual owner objective.
+     Status: active
+diff --git a/packages/nana-pack/tests/requirements-tree.test.mjs b/packages/nana-pack/tests/requirements-tree.test.mjs
+index afa23b89..9b8cea21 100644
+--- a/packages/nana-pack/tests/requirements-tree.test.mjs
++++ b/packages/nana-pack/tests/requirements-tree.test.mjs
+@@ -37,7 +37,7 @@ check("R-291: committed outline equals a fresh render", map === actual.outline,
+ // req: R-291
+ check("R-291: committed outline fields and row IDs match the real ledger", checkOutlineFields(map, actual.parsed).length === 0, checkOutlineFields(map, actual.parsed).join("; "));
+ // req: R-291
+-check("R-291: every real heading's committed IDs survive expansion and leaf counts total 1,215", (() => {
++check("R-291: every real heading's committed IDs survive expansion and leaf counts total 1,222", (() => {
+   const outlineLines = map.split("\n");
+   let leafTotal = 0;
+   for (const heading of actual.parsed.headings) {
+@@ -51,8 +51,8 @@ check("R-291: every real heading's committed IDs survive expansion and leaf coun
+     if (!children) leafTotal += heading.rows.length;
+     if (ids.length !== source.length || [...ids].sort().join(",") !== [...source].sort().join(",")) return false;
+   }
+-  return leafTotal === 1215;
+-})(), "committed IDs differ or leaf total is not 1,215");
++  return leafTotal === 1222;
++})(), "committed IDs differ or leaf total is not 1,222");
+ function isDescendant(candidate, ancestor) {
+   let parent = candidate.parent;
+   while (parent) { if (parent === ancestor) return true; parent = parent.parent; }
+diff --git a/packages/nana-setup/README.md b/packages/nana-setup/README.md
+index 6cef6713..23880c44 100644
+--- a/packages/nana-setup/README.md
++++ b/packages/nana-setup/README.md
+@@ -377,7 +377,7 @@ So a brand-new repo links itself on its first session. `/Users/jwang/aml-desk` 
+ Support: macOS tested; Linux and Windows run in hosted CI, where their suite legs are non-blocking; Linux has no recorded machine install; on Windows the Claude Code hooks run from the checkout and need Claude Code 2.1.139 or later, none of the pack's PATH commands are linked, and the review and builder launchers run through node from the checkout with an npm-installed pi; launchd is macOS-only.
+ 
+ On native Windows, nana-setup wires every Claude Code hook entry in exec form from the checkout, needing Claude Code 2.1.139 or later to run at all. Installer copies and skipped PATH commands are still implementation details, not a claim of broader supported parity.
+-On Windows the Claude Code `requirements` skill is the only one mirrored (a copy, not a link); `spec`, `py-lint`, `py-review` and `py-test` are skipped and stay pi-only there.
++On Windows the Claude Code `requirements` skill is the only one mirrored (a copy, not a link); `spec`, `py-lint`, `py-review` and `py-test` are skipped and stay pi-only there. A real directory at that skill path that nana-setup did not make — marked by a `.nana-setup-copy` file, byte-equal to the pack, or a pre-marker SKILL.md version the pack once shipped — is refused and left untouched, the same as macOS; install exits 1 naming it and doctor reads ✗.
+ 
+ ## Usage and options
+ 
+@@ -439,5 +439,5 @@ loudly and counted, never silent.
+ | `tests/doctor-runtime.test.mjs` | pi executable diagnostics and first executable pi-review PATH resolution |
+ | `tests/win32-degrade.test.mjs` | every still-posix-only step reporting `skipped (win32)`; the six win32 settings entries wired in exec form with matcher `Bash\|PowerShell`; doctor reading each settings row and the Node floor for real, plus the Claude Code floor note; an entry whose checkout has moved being repaired in place for every hook label; and the copy path backing up / never writing through a symlink |
+ | `tests/desk-service.test.mjs` | the plist rendering with resolved values, opt-in, and launchctl never being called from a test |
+-| `tests/skills-and-standards.test.mjs` | the `requirements` skill and the `claude/rules/nana-standards.md` rule: the frontmatter name and every trigger phrase the description must carry, a fresh machine getting both as symlinks into the repo, idempotence, doctor ✓ or ✗ with the fix named, a **regular directory** already at `~/.claude/skills/requirements` reported with install **exit 1** and the owner's file untouched and nothing backed up into the skills dir, a symlink pointing elsewhere relinked, and the forced win32 branch (a real directory of byte-equal copies, a stale copy caught by doctor and refreshed, a hand-written file backed up beside itself) |
++| `tests/skills-and-standards.test.mjs` | the `requirements` skill and the `claude/rules/nana-standards.md` rule: the frontmatter name and every trigger phrase the description must carry, a fresh machine getting both as symlinks into the repo, idempotence, doctor ✓ or ✗ with the fix named, a **regular directory** already at `~/.claude/skills/requirements` reported with install **exit 1** and the owner's file untouched and nothing backed up into the skills dir, a symlink pointing elsewhere relinked, and the forced win32 branch (a real directory of byte-equal copies, a stale copy caught by doctor and refreshed, a hand-written file backed up beside itself); on win32 a folder nana-setup did not make is refused the same way — install and `--dry-run` **exit 1** and leave it byte-identical, doctor reads ✗ — while a `.nana-setup-copy`-marked mirror or a pre-marker shipped SKILL.md (LF or CRLF) keeps refreshing and a fresh mirror gets the marker written |
+ | `tests/project.test.mjs` | `project` on a blank folder (every file, `git init`, the one-line `CLAUDE.md` import, the canonical section verbatim), the same import written with `NANA_SETUP_PLATFORM=win32` forced, the second run changing no bytes, `<date>`/`<name>` filled while the DRAFT placeholders survive, an existing objective, navigation, or sessions README left untouched, a CLAUDE.md-only folder getting no AGENTS.md, the user-scope postEdit shadow guard, `--dry-run` writing nothing, `--check` exit codes — plus the copier renders: both languages emit the three seeds byte-equal to `templates/_shared` (after `<name>`), and adopt mode does not overwrite a pre-existing `OBJECTIVE.md`. nana-pi's own committed `CLAUDE.md`, a regular file holding the import; a **dangling symlink** and a **directory** at a seed path reported as skipped with nothing written through them **and then read ✗ by `--check`**; a project `--name` full of shell and regex metacharacters (`$(…)`, backticks, `$&`) landing LITERALLY in the files with nothing executed; the `adopt-structure` fallback commands taking the name from an env var rather than command text; the CLAUDE.md import reading ✓, and an existing symlink still reading ✓ only when it RESOLVES to this project's AGENTS.md (dangling, `-> missing/AGENTS.md` and a link to another project all ✗, with exit 1); the AGENTS.md placeholder text reading ✗ and a refresh replacing it with the import file without ever writing through a link; `--check` mirroring setup (inside-a-repo ✓, a deliberately omitted pack config ✓); a **held build lock** reported as such and never as a rebuild (a live lock in a temp knowledge home); and the refresh **deadline** against a stub CLI that traps SIGTERM. The copier half SKIPs loudly (or FAILs under `NANA_TEST_REQUIRE_COPIER=1`) when `uvx` is not installed |
+diff --git a/packages/nana-setup/lib/doctor.mjs b/packages/nana-setup/lib/doctor.mjs
+index 1239ddc7..2f17135e 100644
+--- a/packages/nana-setup/lib/doctor.mjs
++++ b/packages/nana-setup/lib/doctor.mjs
+@@ -26,7 +26,7 @@ import { createRequire } from "node:module";
+ import { DESK_LABEL, pkgRoot, platform, repoRoot } from "./paths.mjs";
+ import { projectMemoryDir, sharedLinkState } from "./project-key.mjs";
+ import { hasHook, desiredHooks, hookTargets, knowledgeHookHealthy, commandInvokes, CLAUDE_CODE_EXEC_FLOOR } from "./settings.mjs";
+-import { CLAUDE_RULES, CLAUDE_SKILLS, NEW_CLAUDE_SKILLS, DESK_SERVER, HOOKS, PACK_SKILLS_DIR, PI_REVIEW_BIN, PI_WORKER_BIN, NANA_LAND_BIN, NANA_SETUP_BIN, PI_INSTALL_HINT, remoteMatches, entryMatches, resolvePackageEntryPath, realpathSafe, REVIEWER_MARKER, firstBodyLine, lstatSafe, objectiveTarget, readPiPackConfig, registrationState, ruleSource, skillFiles } from "./steps.mjs";
++import { CLAUDE_RULES, CLAUDE_SKILLS, NEW_CLAUDE_SKILLS, DESK_SERVER, HOOKS, PACK_SKILLS_DIR, PI_REVIEW_BIN, PI_WORKER_BIN, NANA_LAND_BIN, NANA_SETUP_BIN, PI_INSTALL_HINT, remoteMatches, entryMatches, resolvePackageEntryPath, realpathSafe, REVIEWER_MARKER, firstBodyLine, lstatSafe, objectiveTarget, ownSkillCopy, readPiPackConfig, registrationState, ruleSource, skillFiles } from "./steps.mjs";
+ import { spawnSync } from "node:child_process";
+ import { releaseStatus } from "../../nana-pack/lib/release-status.mjs";
+ import { findPi, winCommand } from "../../nana-pack/lib/win-command.mjs";
+@@ -98,6 +98,9 @@ export function skillLinkState(target, source) {
+ 		return current === canonicalSource ? { ok: true, detail: `-> ${source}` } : { ok: false, detail: `-> ${current ?? "(unreadable)"}, not ${source}` };
+ 	}
+ 	if (platform() !== "win32") return { ok: false, detail: `${st.isDirectory() ? "a directory" : "a regular file"} is there instead of a symlink to ${source} — move it, then re-run \`nana-setup install\`` };
++	// win32: a directory nana-setup did not make is refused, same as posix (R-1423)
++	if (st.isDirectory() && !ownSkillCopy(target, source))
++		return { ok: false, detail: `a directory is there instead of nana-setup's copy of ${source} — move it, then re-run \`nana-setup install\`` };
+ 	// win32: a copy of every file the source ships, byte for byte
+ 	const missing = [];
+ 	for (const f of skillFiles(source)) {
+diff --git a/packages/nana-setup/lib/skill-copy-history.json b/packages/nana-setup/lib/skill-copy-history.json
+new file mode 100644
+index 00000000..25413897
+--- /dev/null
++++ b/packages/nana-setup/lib/skill-copy-history.json
+@@ -0,0 +1,14 @@
++{
++  "7c5d576f0788fe5ecc8e41055dc7d5ed815613e4d53a96747476fe68e12801b1": "79114a0 2026-10-17",
++  "2f84208c955ce96b7a12fbfb793a4d28ed5b432bff1cdb1f3be8caedb61e8b3a": "0499e52 2026-10-16",
++  "3e4452f31360207d5783314d50c1e04952c57a99ea491283054a1f04db4a2f15": "14e1bdc 2026-10-16",
++  "04f4758e7c3e737e7ef044152aa9a9e00d5b33eb109ea20f35e55e2afeb30890": "3f2c50b 2026-10-15",
++  "e649450a9bd94a8d4a0a00b0e05a15ceb54df78e330ab8ce271af31839dba3bf": "1aad829 2026-10-14",
++  "0a1ddb5115b3a757ebbaee9df3dda1bf61f8d464b54216601bf38f26cd502225": "81dace0 2026-10-14",
++  "a8a6c6d2cae3c5b7a8f92c2003537bf5895c649506828dba09ff32d24d3680b2": "d2e010d 2026-10-14",
++  "b2032fb3c15231f21b26ef04ab5640e4948e0afe92e43a361fee89834dd5901c": "6459c53 2026-10-10",
++  "3e4abe62ea86409c3ca204a9b195e32e062980ff668c2b8ba12f103cd944dbb8": "8834e32 2026-10-10",
++  "03c2f85a00a15531984244238ff1cb66feee2702b15bb8385fe8cd216960a011": "5c6080a 2026-10-09",
++  "fcb8e9d473f2d07b991577f4b1b2f477df8710c8b6032225719d09fb80fa45da": "7852f64 2026-10-06",
++  "aef2f45aca4549a8e3e187f1b7a3677869c110fa78c1d0f1ba548aa0282b8a6d": "ec7c17c 2026-10-02"
++}
+diff --git a/packages/nana-setup/lib/steps.mjs b/packages/nana-setup/lib/steps.mjs
+index ebccb992..fdf60366 100644
+--- a/packages/nana-setup/lib/steps.mjs
++++ b/packages/nana-setup/lib/steps.mjs
+@@ -14,9 +14,10 @@
+  *  fsync'd temp-file rename that preserves mode, <claudeHome>/nana-memory/shared/MEMORY.md,
+  *  <piHome>/nana-pack.json and nana-objective.md, <piHome>/extensions/subagent/config.json,
+  *  <piHome>/agents/reviewer.md, <knowledgeHome>/index.db, <binDir>/pi-review, pi-worker, nana-land and nana-setup, the desk plist
+- *  (+ launchctl bootstrap/kickstart), per-package pi `packages` registrations; also exports HOOKS, CLAUDE_RULES,
++ *  (+ launchctl bootstrap/kickstart), per-package pi `packages` registrations, the win32 skill
++ *  mirror's SKILL_COPY_MARKER (".nana-setup-copy") file; also exports HOOKS, CLAUDE_RULES,
+  *  PACK_RULES_DIR, ruleSource, CLAUDE_SKILLS, PACK_SKILLS_DIR, PI_REVIEW_BIN, PI_WORKER_BIN, KNOWLEDGE_CLI,
+- *  DESK_SERVER, NANA_LAND_BIN, NANA_SETUP_BIN, PI_INSTALL_HINT, PRIVATE_RULE_SEED, SHARED_MEMORY_SEED, PI_PACK_SEED, PI_OBJECTIVE_SEED, SUBAGENT_CONFIG_SEED, REVIEWER_SEED, realpathSafe(), resolvePackageEntryPath(), REVIEWER_MARKER, firstBodyLine, directoryAncestorsAreSafe(), SetupError and the helpers doctor reuses
++ *  DESK_SERVER, NANA_LAND_BIN, NANA_SETUP_BIN, PI_INSTALL_HINT, PRIVATE_RULE_SEED, SHARED_MEMORY_SEED, PI_PACK_SEED, PI_OBJECTIVE_SEED, SUBAGENT_CONFIG_SEED, REVIEWER_SEED, realpathSafe(), resolvePackageEntryPath(), REVIEWER_MARKER, firstBodyLine, directoryAncestorsAreSafe(), SKILL_COPY_MARKER, ownSkillCopy(), SetupError and the helpers doctor reuses
+  * @effects disk, process (spawns `nana-knowledge build`, `launchctl print|bootout|bootstrap`,
+  *  `pi --version` / `pi install`, `git rev-parse`)
+  * @errors SetupError — settings.json unreadable, not valid JSON, or a shape the merge will not
+@@ -28,6 +29,7 @@
+  */
+ // The install steps. Each one reports {label, status, detail}; none of them prompts, and none
+ // of them overwrites something the owner wrote by hand (see fsops.mjs).
++import { createHash } from "node:crypto";
+ import { spawnSync } from "node:child_process";
+ import * as fs from "node:fs";
+ import * as os from "node:os";
+@@ -38,6 +40,7 @@ import { commandInvokes, desiredHooks, mergeHooks, mergeRepoHooks, migrateLegacy
+ import { matchesRetiredArtifact, retiredArtifacts } from "./retired.mjs";
+ import { findPi, winCommand } from "../../nana-pack/lib/win-command.mjs";
+ import { pinPiInstall, readPiPin } from "./pi-pin.mjs";
++import skillCopyHistory from "./skill-copy-history.json" with { type: "json" };
+ 
+ export class SetupError extends Error {}
+ 
+@@ -155,6 +158,46 @@ export function skillFiles(root) {
+ 	return out;
+ }
+ 
++/** The win32 mirror's ownership marker: a regular file whose presence alone marks a directory as
++ *  nana-setup's own copy. chosen: presence marks a win32 mirror nana-setup made; sealed by R-1425. */
++export const SKILL_COPY_MARKER = ".nana-setup-copy";
++/** Constant content: no path, no timestamp — a different checkout or a later day must never
++ *  rewrite it (plan-attack.md amendment 2). */
++const SKILL_COPY_MARKER_CONTENT = "nana-setup wrote this skill copy\n";
++
++/**
++ * True when the real directory at `target` is a win32 mirror nana-setup made or can safely keep
++ * refreshing, decided with `lstat` alone — never following a link:
++ *  1. it holds a regular file named SKILL_COPY_MARKER;
++ *  2. every file `skillFiles(source)` lists is byte-equal to the pack (doctor's own ✓ test);
++ *  3. its regular-file SKILL.md, read with CRLF turned into LF, hashes to a version this pack
++ *     shipped before the marker existed (`skill-copy-history.json`).
++ * Any other real directory there is one nana-setup did not make.
++ */
++export function ownSkillCopy(target, source) {
++	if (lstatSafe(path.join(target, SKILL_COPY_MARKER))?.isFile()) return true;
++	const files = skillFiles(source);
++	if (
++		files.length &&
++		files.every((f) => {
++			try {
++				return fs.readFileSync(path.join(target, f)).equals(fs.readFileSync(path.join(source, f)));
++			} catch {
++				return false;
++			}
++		})
++	)
++		return true;
++	if (!lstatSafe(path.join(target, "SKILL.md"))?.isFile()) return false;
++	try {
++		const text = fs.readFileSync(path.join(target, "SKILL.md"), "utf8").replace(/\r\n/g, "\n");
++		const hash = createHash("sha256").update(text).digest("hex");
++		return hash in skillCopyHistory;
++	} catch {
++		return false;
++	}
++}
++
+ /**
+  * Every directory the win32 mirror would write into, root first: the skill root plus one entry per
+  * subdirectory the source ships. Sorted, so an ancestor is always judged before its children.
+@@ -213,19 +256,34 @@ export function mirrorDirsProblem(target, files) {
+  * (sol r1, CRITICAL): `linkFile` only ever sees the leaf, so a directory symlink/junction at
+  * `~/.claude/skills/requirements` used to be traversed silently — the mirror backed up and
+  * overwrote the SKILL.md of whatever tree that link pointed at, a write outside `~/.claude`.
++ *
++ * win32 also refuses, the same as posix, a real directory it did not make: a directory there
++ * that fails `ownSkillCopy` is reported ✗ and left untouched before any write, dry run included
++ * (R-1420-R-1422). A mirror it wrote (or can keep refreshing) gets the `SKILL_COPY_MARKER` file
++ * after a successful copy, so the next run's ownership check needs no file-by-file compare.
+  */
+ export function linkSkill(target, source, o = {}) {
+ 	if (win()) {
+ 		const files = skillFiles(source);
+ 		const dirProblem = mirrorDirsProblem(target, files);
+ 		if (dirProblem) return dirProblem;
++		// A real directory nana-setup did not make is refused before any write, dry run
++		// included — never backed up, never opened as a second skill (R-1420, R-1421, R-1422).
++		if (lstatSafe(target)?.isDirectory() && !ownSkillCopy(target, source)) {
++			return {
++				status: PROBLEM,
++				detail: `a directory is already at ${target} — left untouched; move or remove it, then re-run`,
++			};
++		}
+ 		const results = files.map((f) => linkFile(path.join(target, f), path.join(source, f), { ...o, copyInstead: true }));
+ 		const problem = results.find((r) => r.status === PROBLEM);
+ 		if (problem) return problem;
+-		const changed = results.filter((r) => r.status !== UNCHANGED);
++		const marker = writeIfChanged(path.join(target, SKILL_COPY_MARKER), SKILL_COPY_MARKER_CONTENT, o);
++		const all = [...results, marker];
++		const changed = all.filter((r) => r.status !== UNCHANGED);
+ 		const detail = `${files.length} file${files.length === 1 ? "" : "s"} copied (no symlink on this platform)`;
+ 		if (!changed.length) return { status: UNCHANGED, detail };
+-		return { status: changed.length === files.length && !results.some((r) => r.status === UPDATED) ? CREATED : UPDATED, detail };
++		return { status: changed.length === all.length && !all.some((r) => r.status === UPDATED) ? CREATED : UPDATED, detail };
+ 	}
+ 	const st = lstatSafe(target);
+ 	const resolved = path.resolve(source);
+diff --git a/packages/nana-setup/tests/fixtures/skill-copy/requirements-0499e52.md b/packages/nana-setup/tests/fixtures/skill-copy/requirements-0499e52.md
+new file mode 100644
+index 00000000..67e5e1c1
+--- /dev/null
++++ b/packages/nana-setup/tests/fixtures/skill-copy/requirements-0499e52.md
+@@ -0,0 +1,198 @@
++---
++name: requirements
++description: Work the standing requirement set — REQUIREMENTS.md rows, the `req:` trace rail, sealed tunables, module contract headers, the code map, the README contract, the requirements tree, lifting a flat ledger into it and the regroup that follows. Use when the user mentions requirements, REQUIREMENTS.md, a requirement, trace, "which rows" cover something, no hardcoding, the code map, a module header, the README or readme-check, conflicts between rows, the requirements tree, a lift into the tree, a regroup, or asks what is failing now. Also for the audit mode that extracts rows from an existing project.
++---
++
++# Requirements — the standing set, the trace rail, the code map
++
++`REQUIREMENTS.md` is the project's numbered, standing contract. It outlives every task.
++Rows are EARS sentences (one `shall` per row, from the Ubiquitous, WHEN, WHILE, IF-THEN and
++WHERE templates) and they spec the **contract, not the design**. IDs are stable: never
++renumbered, never reused; a requirement that leaves the product keeps its ID with status
++`retired`. No `|` inside a cell.
++
++Statuses: `implemented` (a test asserts it, cited `tests/<file>::<test title>` — the project's
++test directory, `tests/` in a nana template) · `untested`
++(the code does it, nothing pins it) · `planned` (designed, not built) · `violated` (the code
++contradicts the row; the cell carries the residual) · `retired`.
++
++Evidence in a sibling repo is cited with the repo as a prefix and that repo's own test directory
++(`other-repo:test/x.test.mjs::title`), lives in that repo's suite, and is exempt from the local rail.
++
++## 1. The workflow — diff, then tests, then code
++
++New behaviour is a **requirement diff first**. In order, every time:
++
++1. **Diff the rows.** Add a row, split a row that now carries two clauses, retire a row the
++   change removes. Never renumber. Write the row before you decide the design — if you cannot
++   state it as one falsifiable `shall` sentence, you do not yet know what you are building.
++2. **Write the tests, carrying the markers.** A `# req: R-001` (Python) or `// req: R-001`
++   (JS/TS) comment directly above the test's call declares the rows that test evidences.
++   Stacked markers merge into one declaration. A new row lands `planned` or `untested` with
++   no marker, or `implemented` with the marker and the test green — never `implemented` ahead
++   of the test.
++3. **Then the code.** The suite is the gate; the rail is what keeps the ledger honest.
++
++The rail fails the suite when a status disagrees with the markers: an `implemented` row with
++no marker and no external evidence, an `untested`/`planned`/`violated` row that a marker
++traces, a marker naming an unknown ID, a duplicate ID, an unknown status, a `|` in a cell.
++
++## 2. Status honesty — the rule that keeps the ledger worth reading
++
++Before you flip a row to `implemented`, **name the clause each cited test pins.** Say it out
++loud, clause by clause. Then:
++
++- **A row's status is the weakest of its clauses.** A three-clause row with two pinned clauses
++  is not `implemented`.
++- **Split rather than overclaim.** If one clause is pinned and one is not, split the row (new
++  ID for the new half, the original keeps its ID) instead of calling the pair implemented.
++- **`violated` carries the residual in its own cell** — what the code actually does, and what
++  is left. A `violated` row with an empty Evidence cell is a dead row; nobody can close it.
++- A test that asserts *near* a clause does not pin it. Value-relative assertions
++  (`threshold ± 1`, "some rows came back") pin nothing a retune could break.
++- Mutation is the cheap proof: break the clause, watch the cited test go red. If it stays
++  green the citation is wrong.
++
++Workers write honest code and an optimistic ledger. That asymmetry is why §6 exists.
++
++## 3. Sealed tunables — no inline literals
++
++A number stated in a row is a **sealed tunable**, not a config default (ruling from the
++aml-desk C10 call, 2026-10-02, generalised):
++
++- Defined **once** per package in that package's declared configuration surface
++  (`config.mjs` / `config.py` / `config.ts`), read by name everywhere else. Never an inline
++  literal at a point of use.
++- **Provenance beside the definition**: the source and date for a measured value, or the word
++  `chosen` and the reason for a chosen one. Contract numbers read
++  `contract (design §n, R-001)`; requirement IDs use three or four ASCII digits, and four-digit IDs never start with zero.
++- **One test pins each sealed value to its row's number**, so a retune fails naming the row —
++  and the fix is a requirement diff, not a test edit. Every other assertion imports the name.
++- A value that tunes behaviour counts: threshold, cap, weight, budget, timeout, port, path,
++  model name, seed, distribution constant, vocabulary.
++- Retuning a tunable must change **no code**. If it does, the row is `violated`.
++
++Two failure directions to watch for, because they look opposite and are the same defect:
++value-relative tests let a retune pass while silently falsifying the row's text; literals
++duplicated into SQL and oracles make a retune break the build.
++
++## 4. Module headers and the code map
++
++Every module opens with the six-tag contract header:
++
++```
++@module  path/to/module
++@purpose one sentence — if it needs two, the module is two modules
++@inputs  what it reads or is given
++@outputs what it returns, writes or emits
++@effects none | disk | database | network | process
++@errors  the typed errors or statuses it can produce
++```
++
++Standing rules: named exports only (no reaching into another module's internals, private
++helpers or mutable state) · resources with identity or side effects (db handles, clocks,
++random sources, fetchers, file roots) injected at the boundary so the module is exercisable
++without the real resource · imports follow the declared layer direction, and a reverse or
++layer-skipping import fails the check · one purpose per module.
++
++The map is generated from the import graph plus those headers, and the check is in the suite:
++
++```
++pnpm map            # regenerate docs/code-map.md
++pnpm map:check      # fails on a missing/malformed header, a stale entry, a layer violation
++pnpm map:impact <files>    # no `--`: pnpm forwards it literally; transitive callers and callees
++npm run map:impact -- <files>    # npm requires `--` to forward arguments
++uv run python scripts/code_map.py --impact <files>
++```
++
++Spelled with the project's runner: `pnpm map:check` / `npm run map:check` over
++`scripts/code-map.mjs`, or `uv run python scripts/code_map.py --check` / `--impact` in a Python
++project. The post-edit check runs `--check` for you where the project wires one.
++
++**Before touching a mapped module, run the impact command on it** and work from the blast radius
++it reports, upstream and downstream. At every land, the check is green: a stale map entry, a
++missing or malformed header or an undeclared cross-layer import blocks the land, and the
++regenerated map is committed with the change.
++
++**The README is checked the same way (G-012).** A README claim is a row whose evidence is the
++readme check, not prose: `pnpm readme:check` / `uv run python scripts/readme_check.py` verifies
++that every command the README shows exists (a `scripts` key, or a real script file), every path
++and file it names resolves, it carries an install, a run and a test section plus a first
++paragraph saying what the project is for, every `--flag` it shows appears in that script's
++source, and every script the project ships is named somewhere in the README. It runs in the
++suite and on every README edit. **When the README names a command that no longer exists, fix
++the README or fix the command — never the check.**
++
++Once the ledger has a tree (capability → feature → subgroup headings), add each new row — including one the audit extracts — to the table of the feature it serves, and name its shares in the requirement diff. Features carry lifecycle `Status:` lines and cross-feature `Also applies:` links. Before changing a row, find every feature that lists it: in nana-pi, the outline's shared-requirements index; in a project with no outline, search the ledger for its ID. The project owner decides every change to the tree; the seat proposes a change and declares it. A new capability, feature or subgroup takes an unused ID and a non-empty `Purpose:` line; CAP-90, FEAT-900 and SUB-900 to SUB-904 are reserved for the general-engineering feature. Keep the `## Open questions` heading for unresolved owner decisions.
++
++A ledger without a requirements tree keeps its numbered sections; its next step is a lift into the tree, with every row kept byte-identical, then a regroup into capabilities and features that the owner approves. Until then, a ledger with rows and no tree yet is refused by the checker command and the product report with one line naming the row count, saying the ledger has no requirements tree yet, and pointing back here for the next step — in place of one problem per row.
++
++Check the tree with `node "$HOME/nana-pi/scripts/requirements-tree.mjs" --root .`. The product report (`node "$HOME/nana-pi/scripts/product-report.mjs" --root .`) needs the tree, `HANDOFF.md` and git in the project root to build.
++
++Lift the flat ledger with `node "$HOME/nana-pi/scripts/requirements-lift.mjs" --root .`: a dry run that shows the plan and the proof line, writing nothing — every purpose is a "Not yet sorted:" placeholder. If the ledger holds uncommitted edits, tell the owner; never commit, stash or discard another session's lines to get past the refusal. Run `--write` only after the owner's yes, and only while REQUIREMENTS.md matches HEAD in every worktree of the repository — the lift refuses otherwise, naming the reason. A shape the default refuses (a hand-built partial tree, say) needs a hand fix to the ledger, or a hand-written mapping file applied with `--mapping` — `--emit-mapping` only writes for a ledger the default already accepts, or one that already passes the tree checker. Check the tree, then commit `REQUIREMENTS.md` by its own path with the proof line in the commit message; the reviewer re-runs `--verify <base>` on the tip. Lift only when no other lane is editing the ledger.
++
++**Regroup a flat or lifted ledger (R-1180)** into the capabilities and features the owner approves: `node "$HOME/nana-pi/scripts/requirements-regroup.mjs" --root . --proposal <file> --out <page>`. The proposal is a lift mapping plus one `regroup` object naming what was read (`regroup.read`), a reason per reported line (`regroup.reasons`), text-placed rows (`regroup.placed`), a gap's evidence (`regroup.evidence`) and the review record (`regroup.review`). The drafter reads `req:` markers and Evidence cells, each module's `@purpose` header, the code map, the README's first paragraph, `OBJECTIVE.md` and HANDOFF rulings that freeze or retire work — never session archives or review corpora. A reviewer of another model lineage, or a same-family reviewer named as such, checks every row's placement and every purpose, outcome and section reason before the owner sees the page. Show the page; `--write` with the proposal as `--mapping` runs only after the owner's yes, with the proposal committed, and the reviewer then runs `--verify <base> --mapping <proposal>`. A gap in the tree becomes a `proposed` feature with no rows, never a hand-added row.
++
++## 5. Audit mode — an existing project with no rows yet
++
++Extract the standing set from what the project already knows, then find what cannot be true.
++
++**Pass 1 — extraction (read-only workers).** One worker per repo or per area, read-only, each
++briefed with:
++
++- **Areas** — the capabilities and features the worker drafts rows under once the ledger has a
++  tree (read the design docs, `HANDOFF.md`, phase plans and the test suite; nothing else is a
++  source).
++- **Statuses** — the five above, with the rule that `untested` is the honest default when the
++  code appears to hold a row and nothing checks, and `violated` is for code that contradicts a
++  documented rule.
++- **Evidence form** — `tests/<file>::<test title>` verbatim from the suite (the project's test
++  directory — `tests/` in a nana template), or `<repo>:` prefixed for a sibling, with that
++  repo's own spelling. A title you cannot copy exactly is not evidence.
++- **Extraction notes** — a separate file (`docs/requirements-extraction-<date>.md`): every
++  judgement call on a status, every stale doc claim found, every merged row whose clauses
++  should be split later, every artifact format or join key a consumer binds to. This file is
++  where the honest uncertainty goes so the rows can stay clean.
++
++Assemble the rows yourself; workers draft, the seat owns the file. Allocate ID blocks per
++repo or area up front (`R-001`–`R-199` repo A, `R-200`–`R-299` repo B, …) so later rows never
++need renumbering. Then place the markers mechanically (an idempotent script over the cited
++titles) and get the rail green.
++
++**Pass 2 — conflicts and failing-now.** A second read-only pass, two tables:
++
++- **Conflicts** — rows that cannot all hold at once. Each one: the row IDs, what the conflict
++  is, whose contract has to move, and **whose call it is** (the owner, or the seat). Carry them
++  in `REQUIREMENTS.md` under `## Open questions`, numbered, until ruled. A conflict is not a
++  bug report — it is a decision someone owes.
++- **Failing now** — rows whose status is false against the code or the artifacts: an
++  `implemented` row no test actually pins, a performance row that is a measured miss, a row the
++  committed data contradicts. Correct the statuses the same day the audit lands.
++
++Rule the conflicts that block the work **before** any cleanup pass, or the pass rewrites rows
++it should not touch. The seed's general-engineering feature (configuration and provenance,
++module boundaries, the code map, documentation — the README contract, G-012 — and the
++requirement set itself) already holds the G rows; the audit does not add them again.
++
++## 6. The review rule
++
++**Any pass that flips rows to `implemented` gets an independent reviewer** who reads the diff
++and asks, for every flipped row: *which clause does this cited test pin?* The reviewer did not
++write the code. Expect to lose rows — on aml-desk six of them, the first time.
++
++Also check what the reviewer is placed to catch and the author is not: a refactor that converts
++a real resource to a fake can delete that resource's only execution and stay green (coverage of
++the deleted path is the check), and an enumerated scan is complete only against the audit that
++produced it — invert the walk and let it find its own targets.
++
++## 7. What this skill does not do
++
++- **No per-task spec.** A spec is a task contract that dies when the task closes — that is the
++  `spec` skill. `REQUIREMENTS.md` is what evolves and is never thrown away. A task's spec may
++  cite rows; it never replaces them.
++- **No toolchain, no scaffolding.** A new project gets the file, the rail and the map script
++  from `scaffold-py` / `scaffold-ts`; an existing one gets the toolchain from `adopt-py` /
++  `adopt-ts` and the navigation layer from `adopt-structure`. Run this skill's audit mode after
++  any of those.
++- **No row authoring on the owner's behalf for intent.** Objective, priority and the conflict
++  rulings are the owner's. Draft, name the call, wait.
+diff --git a/packages/nana-setup/tests/skills-and-standards.test.mjs b/packages/nana-setup/tests/skills-and-standards.test.mjs
+index b72626ac..530e3315 100644
+--- a/packages/nana-setup/tests/skills-and-standards.test.mjs
++++ b/packages/nana-setup/tests/skills-and-standards.test.mjs
+@@ -58,6 +58,13 @@ const linkTarget = (p) => {
+ 		return null;
+ 	}
+ };
++const lstatSafe = (p) => {
++	try {
++		return fs.lstatSync(p);
++	} catch {
++		return null;
++	}
++};
+ 
+ try {
+ 	/* --- 0. the sources exist and are what the installer claims ------------------------- */
+@@ -174,27 +181,62 @@ try {
+ 			fs.rmSync(target, { recursive: true, force: true });
+ 			check("occupied skill dir: green once it is moved away", run(["install", "--home", occupied]).status === 0 && run(["doctor", "--home", occupied]).status === 0);
+ 		} else {
+-			// win32 KNOWN BUG (the seat's ruling, 2026-10-18 — declared, not fixed by this lane):
+-			// mirrorDirsProblem refuses only a symlink or junction at the skill path; a plain
+-			// pre-existing directory is not a protected shape there, so linkFile's copy branch
+-			// backs the owner's file up and overwrites it with the pack's copy, and install
+-			// exits 0. This asserts that declared Windows shape, confirmed against the real CLI.
+-			const baks = () => fs.readdirSync(target).filter((f) => f.includes(".bak-"));
+-			check("win32 occupied skill dir: install EXITS 0 (known bug — the directory guard does not cover a plain occupied directory)", r.status === 0, String(r.status));
+-			check("win32 occupied skill dir: the owner's exact bytes survive in one .bak- file inside the skill folder", baks().length === 1 && fs.readFileSync(path.join(target, baks()[0]), "utf8") === "---\nname: requirements\n---\n# MINE\n", baks().join(","));
+-			check("win32 occupied skill dir: no .bak- folder at the skills root — no second skill claims the name", !fs.readdirSync(path.join(occupied, ".claude", "skills")).some((name) => name.includes(".bak-")));
+-			check("win32 occupied skill dir: the installed SKILL.md equals the pack's source", fs.readFileSync(path.join(target, "SKILL.md")).equals(fs.readFileSync(path.join(SKILL_SRC, "SKILL.md"))));
+-			const dryOccupied = freshHome();
+-			const dryTarget = path.join(dryOccupied, ".claude", "skills", "requirements");
+-			fs.mkdirSync(dryTarget, { recursive: true });
+-			fs.writeFileSync(path.join(dryTarget, "SKILL.md"), "---\nname: requirements\n---\n# MINE\n");
+-			const dryRun = run(["install", "--home", dryOccupied, "--dry-run"]);
+-			check("win32 occupied skill dir: --dry-run reports the change and writes nothing", dryRun.status === 0 && /skill requirements\s+updated/.test(dryRun.stdout) && fs.readFileSync(path.join(dryTarget, "SKILL.md"), "utf8") === "---\nname: requirements\n---\n# MINE\n" && !fs.readdirSync(dryTarget).some((f) => f.includes(".bak-")), dryRun.stdout);
+-			const d = run(["doctor", "--home", occupied]);
+-			check("win32 occupied skill dir: doctor reads the mirror as healthy", d.status === 0 && /✓ skill requirements\s+copied from .* \(no symlink on this platform\)/.test(d.stdout), d.stdout);
++			console.log("SKIP win32 occupied skill dir (the POSIX refusal expects a symlink fix; section 4b runs the win32 refusal natively)");
++			skips++;
+ 		}
+ 	}
+ 
++	/* --- 4b. win32: a directory nana-setup did not make is refused, never clobbered ------- */
++	{
++		const env = process.platform === "win32" ? {} : { NANA_SETUP_PLATFORM: "win32" };
++		const snapshot = (dir) =>
++			fs
++				.readdirSync(dir, { recursive: true })
++				.sort()
++				.map((f) => {
++					const p = path.join(dir, f);
++					const st = fs.lstatSync(p);
++					return `${f}:${st.isDirectory() ? "dir" : st.isSymbolicLink() ? `link>${fs.readlinkSync(p)}` : fs.readFileSync(p).toString("hex")}`;
++				})
++				.join("|");
++
++		const occupied = freshHome();
++		const target = path.join(occupied, ".claude", "skills", "requirements");
++		fs.mkdirSync(target, { recursive: true });
++		fs.writeFileSync(path.join(target, "SKILL.md"), "---\nname: requirements\n---\n# MINE\n");
++		const before = snapshot(target);
++		const r = run(["install", "--home", occupied], env);
++		// req: R-1420
++		check("win32 occupied skill dir: install exits 1 with ✗ naming the directory and the fix", r.status === 1 && /✗ skill requirements/.test(r.stdout) && /a directory is already at .* — left untouched; move or remove it, then re-run/.test(r.stdout), `${r.status}\n${r.stdout}`);
++		// req: R-1421
++		check("win32 occupied skill dir: the owner's folder is byte-identical after install", snapshot(target) === before, `${before}\n  ->\n  ${snapshot(target)}`);
++		// req: R-1422
++		const dry = run(["install", "--home", occupied, "--dry-run"], env);
++		check("win32 occupied skill dir: --dry-run exits 1 and leaves the folder unchanged", dry.status === 1 && snapshot(target) === before, `${dry.status}\n${dry.stdout}`);
++		// req: R-1423
++		const d = run(["doctor", "--home", occupied], env);
++		check("win32 occupied skill dir: doctor reads ✗ — a directory instead of nana-setup's copy — with the move fix", d.status === 1 && /✗ skill requirements\s+a directory is there instead of nana-setup's copy of .* — move it, then re-run `nana-setup install`/.test(d.stdout), d.stdout);
++
++		// req: R-1424
++		const fixture = fs.readFileSync(path.join(pkg, "tests", "fixtures", "skill-copy", "requirements-0499e52.md"), "utf8").replace(/\r\n/g, "\n");
++		const preMarkerResults = [["LF", fixture], ["CRLF", fixture.replace(/\n/g, "\r\n")]].map(([label, body]) => {
++			const home = freshHome();
++			const preTarget = path.join(home, ".claude", "skills", "requirements");
++			fs.mkdirSync(preTarget, { recursive: true });
++			fs.writeFileSync(path.join(preTarget, "SKILL.md"), body);
++			const pr = run(["install", "--home", home], env);
++			return { label, ok: pr.status === 0 && fs.readFileSync(path.join(preTarget, "SKILL.md")).equals(fs.readFileSync(path.join(SKILL_SRC, "SKILL.md"))), status: pr.status, stdout: pr.stdout };
++		});
++		check("win32 pre-marker copy: install exits 0 and refreshes a shipped older SKILL.md, LF and CRLF", preMarkerResults.every((result) => result.ok), preMarkerResults.map((result) => `${result.label}: ${result.status}\n${result.stdout}`).join("\n---\n"));
++
++		// req: R-1425
++		const fresh = freshHome();
++		const freshTarget = path.join(fresh, ".claude", "skills", "requirements");
++		run(["install", "--home", fresh], env);
++		const markerStat = lstatSafe(path.join(freshTarget, ".nana-setup-copy"));
++		check("win32 fresh mirror: install writes the .nana-setup-copy marker", !!markerStat && markerStat.isFile() && !markerStat.isSymbolicLink());
++	}
++
+ 	/* --- 5. a symlink pointing somewhere ELSE is relinked --------------------------------- */
+ 	// win32 has no symlink here to begin with (the install above mirrored a directory of
+ 	// copies) — there is nothing stale to relink; section 6 below covers win32's own
+@@ -243,6 +285,7 @@ try {
+ 		const d = run(["doctor", "--home", w], env);
+ 		check("win32: doctor reads ✗ on a stale copy, naming the file", /✗ skill requirements\s+copy is stale or incomplete \(SKILL\.md\)/.test(d.stdout), d.stdout);
+ 		const fix = run(["install", "--home", w], env);
++		// req: R-1426
+ 		check("win32: install refreshes the stale copy", fix.status === 0 && fs.readFileSync(path.join(target, "SKILL.md")).equals(fs.readFileSync(path.join(SKILL_SRC, "SKILL.md"))));
+ 		const baks = fs.readdirSync(target).filter((f) => f.includes(".bak-"));
+ 		check("win32: the hand-written file was backed up, not destroyed", baks.length === 1 && fs.readFileSync(path.join(target, baks[0]), "utf8").includes("HAND-WRITTEN"), baks.join(","));

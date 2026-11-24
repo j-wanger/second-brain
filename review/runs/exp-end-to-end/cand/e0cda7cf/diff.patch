@@ -1,0 +1,116 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 6476833a..e6e754bc 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -1447,7 +1447,7 @@ Reads: A-069 · packages/nana-pack/lib/config.ts, packages/nana-pack/extensions/
+ | ID | Requirement | Status | Evidence |
+ |---|---|---|---|
+ | R-4260 | WHEN Claude Code sends a Bash deletion with `agent_id`, the rm guard shall deny an outside-cwd target without a temp exemption, tell the agent to leave it and report the path and reason to the seat, and give no decision for the seat or literal relative, dot-relative and absolute targets inside cwd. | implemented | `packages/nana-setup/tests/rm-guard.test.mjs::recorded agent outside deletion denies while seat and inside deletions stay silent` |
+-| R-4261 | WHEN an agent's Bash deletion target cannot be resolved, including variables, unsafe globs or braces, substitutions, nested shell deletes and unknown xargs input, the rm guard shall deny it for seat review, while allowing rm's final-part globs and slash-free brace groups without parent steps when their literal prefix resolves inside cwd. | implemented | `packages/nana-setup/tests/rm-guard.test.mjs::unresolved deletion targets deny for seat review` |
++| R-4261 | WHEN an agent's Bash deletion target cannot be resolved, including variables, unsafe globs or braces, dollar or backtick substitutions in the deletion segment, nested shell deletes and unknown xargs input, the rm guard shall deny it for seat review, reading backslash-LF but not backslash-CRLF as a continuation and allowing rm's final-part globs and slash-free brace groups without parent steps when their literal prefix resolves inside cwd. | implemented | `packages/nana-setup/tests/rm-guard.test.mjs::unresolved deletion targets deny for seat review`; `packages/nana-setup/tests/rm-guard.test.mjs::column-zero LF continuations expose deletion targets but CRLF does not continue`; `packages/nana-setup/tests/rm-guard.test.mjs::backtick substitutions in deletion segments deny for seat review` |
+ | R-4262 | IF the Claude Code rm guard encounters malformed input or an invalid cwd, THEN it shall exit 0 with no decision and one stderr line. | implemented | `packages/nana-setup/tests/rm-guard.test.mjs::recorded agent outside deletion denies while seat and inside deletions stay silent` |
+ | R-4263 | The setup installer shall wire the Bash PreToolUse rm guard in POSIX shell or native Windows exec form and expose its health through doctor and the install check. | untested | Shared hook lists feed doctor; install-check dispatches the installed entry. |
+ | R-035 | WHEN there is no UI, a dangerous or protected hit shall be blocked outright. | implemented | `packages/nana-pack/tests/gate-corpus.test.mjs::built-in BLOCK: ${JSON.stringify(c)}`, `packages/nana-pack/tests/gate-status.test.mjs::e: headless gate still blocks fail-closed`, `packages/nana-pack/tests/gate-status.test.mjs::e: headless gate does not throw without ctx.ui`, `packages/nana-pack/tests/gate-policy-paths.test.mjs::${t} ${p} is gated` |
+diff --git a/docs/known-bugs/FEAT-010.md b/docs/known-bugs/FEAT-010.md
+index 875a85d7..d7605a16 100644
+--- a/docs/known-bugs/FEAT-010.md
++++ b/docs/known-bugs/FEAT-010.md
+@@ -66,6 +66,6 @@
+ - Claude agent rm guard (review 1, 2026-11-12): git environment prefixes such as `GIT_WORK_TREE=…` and `GIT_DIR=…` are not judged.
+ - Claude agent rm guard (review 1, 2026-11-12): inline interpreter deletes, `rsync --delete`, `shred -u` and `git worktree remove` are not judged.
+ - Claude agent rm guard (review 1, 2026-11-12): `rm -rf <the cwd itself>` gets no decision.
+-- Claude agent rm guard (review 1, 2026-11-12): conservative over-denies include `rm -rf linkout` without a slash, `cd build; rm -rf ../out`, `xargs git rm` and a heredoc line starting with `rm`.
++- Claude agent rm guard (review 1, 2026-11-12): conservative over-denies include `rm -rf linkout` without a slash, `cd build; rm -rf ../out`, `xargs git rm` and a heredoc line starting with `rm` whose target is outside or unresolved.
+ - Claude agent rm guard (review 1, 2026-11-12): the hook trusts the input `cwd`; behaviour after a persistent `cd` is unverified.
+ - Claude agent rm guard (review 1, 2026-11-12): the PowerShell tool is not matched.
+diff --git a/packages/nana-pack/lib/gate-rm-outside.ts b/packages/nana-pack/lib/gate-rm-outside.ts
+index 521d96d3..55b0f9d5 100644
+--- a/packages/nana-pack/lib/gate-rm-outside.ts
++++ b/packages/nana-pack/lib/gate-rm-outside.ts
+@@ -65,9 +65,9 @@ function findDeletion(args: string[]): boolean {
+ 		/^-(exec|execdir|ok|okdir)$/.test(word) && ["rm", "rmdir", "unlink"].includes(base(args[i + 1] ?? "")));
+ }
+ 
+-function shellWords(text: string): string[] {
++function shellWords(text: string, strict: boolean): string[] {
+ 	const protectedBraces = withoutRedirections(text).replace(/\{[^{}\s]+\}/g, (word) => word.replaceAll("{", "\uE000").replaceAll("}", "\uE001"));
+-	return tokens(protectedBraces, true).map((word) => word.replaceAll("\uE000", "{").replaceAll("\uE001", "}"));
++	return tokens(protectedBraces, true, strict).map((word) => word.replaceAll("\uE000", "{").replaceAll("\uE001", "}"));
+ }
+ 
+ function withoutRedirections(text: string): string {
+@@ -174,7 +174,7 @@ export function rmOutsideTargets(
+ 
+ 		for (const segment of segments) {
+ 			try {
+-				const words = shellWords(segment.text);
++				const words = shellWords(segment.text, strict);
+ 				const index = commandIndex(words, true);
+ 				const command = base(words[index] ?? "");
+ 				const args = words.slice(index + 1);
+@@ -183,6 +183,10 @@ export function rmOutsideTargets(
+ 				const deletion = ["rm", "rmdir", "unlink"].includes(command) ||
+ 					(command === "find" && (args.includes("-delete") || (strict && findDeletion(args)))) ||
+ 					(command === "git" && (args[0] === "clean" || (args[0]?.startsWith("-") && args.includes("clean"))));
++				if (strict && deletion && segment.text.includes("`")) {
++					hits.set(segment, `unresolved deletion: ${segment.text}`);
++					continue;
++				}
+ 				if (strict && !segmentable) {
+ 					// Strict callers cannot determine runtime input to xargs or a nested shell.
+ 					// Use the existing detection tokenizer, not a second shell parser.
+diff --git a/packages/nana-pack/lib/gate-shell.ts b/packages/nana-pack/lib/gate-shell.ts
+index 2c8f7e80..68341102 100644
+--- a/packages/nana-pack/lib/gate-shell.ts
++++ b/packages/nana-pack/lib/gate-shell.ts
+@@ -128,7 +128,8 @@ export function detectionSegments(cmd: string): Segment[] {
+ 	return out;
+ }
+ 
+-export function tokens(text: string, preserveQuotedWords = false): string[] {
++/** Strict Bash callers may join backslash-LF outside single quotes; pi keeps its existing words. */
++export function tokens(text: string, preserveQuotedWords = false, joinLFContinuations = false): string[] {
+ 	if (!preserveQuotedWords) {
+ 		return dequote(text.replace(/\$\{HOME\}/g, "$HOME"))
+ 			.split(/[\s(){};|&`<>]+/)
+@@ -140,6 +141,11 @@ export function tokens(text: string, preserveQuotedWords = false): string[] {
+ 	let quote: string | null = null;
+ 	for (let i = 0; i < input.length; i++) {
+ 		const c = input[i];
++		// Bash continues only LF, not CRLF; an already escaped backslash is consumed below.
++		if (joinLFContinuations && quote !== "'" && c === "\\" && input[i + 1] === "\n") {
++			i++;
++			continue;
++		}
+ 		if (quote) {
+ 			if (c === quote) quote = null;
+ 			else if (quote === '"' && c === "\\" && /[\\"$`]/.test(input[i + 1] ?? "")) word += input[++i];
+diff --git a/packages/nana-setup/tests/rm-guard.test.mjs b/packages/nana-setup/tests/rm-guard.test.mjs
+index a658b76f..a6549c90 100644
+--- a/packages/nana-setup/tests/rm-guard.test.mjs
++++ b/packages/nana-setup/tests/rm-guard.test.mjs
+@@ -97,6 +97,24 @@ await test("outside expansions find exec roots and nested deletes deny", { timeo
+  }
+ });
+ 
++// req: R-4261
++await test("column-zero LF continuations expose deletion targets but CRLF does not continue", { timeout: 45000 }, () => {
++ for (const target of ["/tmp/x", "~/old", "../other"]) {
++  for (const ending of ["", "\n", " \n", "\t\n"]) {
++   denied("rm -rf build \\\n" + target + ending);
++  }
++  assert.equal(run(payload("rm -rf build \\\r\n" + target)), "", target);
++ }
++ assert.equal(run(payload("rm -rf build \\\nout")), "");
++});
++
++// req: R-4261
++await test("backtick substitutions in deletion segments deny for seat review", { timeout: 45000 }, () => {
++ for (const command of ['rm -rf build `cat list.txt`', 'rm -rf "build`cat list.txt`"',
++  'rmdir `cat list.txt`', 'unlink `cat list.txt`', 'find build -name `cat list.txt` -delete',
++  'git clean -fd -- build `cat list.txt`', 'rm -rf build >`cat list.txt`']) denied(command);
++});
++
+ // req: R-4261
+ await test("unresolved deletion targets deny for seat review", { timeout: 45000 }, () => {
+  for (const command of ['rm -rf "$TARGET"', 'rm -rf "$(printf /tmp/x)"',

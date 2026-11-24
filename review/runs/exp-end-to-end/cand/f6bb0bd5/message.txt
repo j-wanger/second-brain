@@ -1,0 +1,21 @@
+f6bb0bd5ae853053efe4dff0fc00c1ad985f0403
+Fri Oct 16 01:08:45 2026 -0400
+regroup-shares: close T4's also_applies escape hatch, tighten T8 to the validator's own wording, and fix two stale shares-refused comments (build brief 2)
+
+Build brief 2's three items: (1) T4's "share lost beside a declared drop" tamper now sets
+f2.also_applies = ["R-001"] (dropping R-005 too), so only a recount read from carried shares
+and declarations -- never from also_applies -- can still name R-005; reds the mutant that
+derives the recount from also_applies. (2) T8's matchers at test:1618, :1619, :1621 and :1624
+now require the validator's own refusal wording ("already carries", "is not a requirement
+row", "must be named by a feature, not the tail", "shares_added lists ... more than once"),
+so disabling any of those four validator pushes reds T8 instead of passing on the proof's or
+tree check's downstream wording. (3) scripts/requirements-lift.mjs:155-157 and :1199-1200 no
+longer say shares are refused in every ledger form; they now describe the one-reader rule
+(R-1181/R-1167 §3.1): only a non-first or unterminated "Also applies:" line is refused.
+
+Verified each fix reds under its named mutation (recount from also_applies; each of the four
+validator pushes disabled in turn), then reverted the mutation before committing.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_017csAddct6odxmmjefavpCV
+

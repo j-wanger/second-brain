@@ -1,0 +1,19 @@
+53971f762cc86d50cb9b1e10f53862e2328e66dd
+Sat Oct 17 14:46:17 2026 -0400
+runtime-map: move MM5's deletion case into its own fixture repository (build brief 4)
+
+The case wrote and deleted this checkout's own tracked .gitignore, restoring it in finally — a
+kill between the unlink and the restore would leave the real repository without the file. It now
+builds a throwaway git fixture under the test's temp folder (the same shape MM9 already builds:
+code-map.config.json, the shim, the generator, the two lib files), commits two tracked files,
+writes runtime data whose hashes match, deletes one of them unstaged, and runs the real
+scripts/code-map.mjs --impact in that fixture — asserting it exits with the generator's code and
+marks the queried (always-present) file's block stale. No line of this file writes, deletes or
+renames a path under this checkout.
+
+node scripts/test.mjs packages/nana-pack/tests/runtime-map.test.mjs: 8/8 PASS. git status --short
+clean after it. seat-titles.mjs 1: 0 missing. requirements-trace and code-map --check exit 0.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_017csAddct6odxmmjefavpCV
+

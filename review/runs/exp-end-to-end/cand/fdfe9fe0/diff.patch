@@ -1,0 +1,477 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index 1c8eb7ca..45077aa0 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -92,6 +92,8 @@ pi deliberately has no user-level `AGENTS.md`; shared auto-memory and nana-soul
+ - Default worktree root: `~/<repo>-wt/<lane>`; branch: `feat/<lane>`, based on main. One writer per worktree.
+ - Review corpus: `docs/reviews/<lane>-<date>/`. Builder launcher: `pi-worker --lane <name> --brief <file> --out <file>`; reviewer launcher: `pi-review`.
+ - Review ladder: package reviewer, then land reviewer when blast radius warrants both. Maximum three rounds per item; a different model lineage reviews the work. The final review must cover the exact tip that will land; every later commit needs its own accepted review coverage.
++- Plans: every plan names its threat model: honest variation in our tools' output is in scope, deliberate forgery is out, and a finding outside the model is a residual. A small lane gets one plan-review round and a gate or format lane two; after that only a named fail-open bug reopens the plan. Urgent fixes ship alone and are hardened in a later lane. Once every reviewer says LAND, nothing more is edited.
++- Review bar: `pi-review` appends the review standard to every review it runs, so its briefs state the threat model and lane class but not the bar. A review with no MUST finding says LAND; LAND-WITH-FIXES is retired because `nana-land` accepts only LAND. A confirmation round reviews only the change since the last round, and its brief names that revision.
+ - Land checklist: resolve review findings or record residuals at point of use; use `nana-land` with a clean `main` checkout and clean source, verified review rounds, and the suite on the reviewed tip; rerun the suite if either checkout changes, and rely on the helper's immediate pre-merge checks, ff-only merge, and containment verification. Every commit reaching main must be covered by a revision every reviewer accepted; there are no exemptions, and never commit directly to main. Put HANDOFF and session notes in the reviewed change before its final round; nothing is written after a land. For a confirmation round over cap, use the standard reason: `confirmation round on the final tip after fixes to named findings or a merge of current main`. Cleanup is a separate operation, only for a clean `feat/<lane>` worktree contained in `main`. Then run map, README, and locked full-suite checks; commit explicit paths and report evidence.
+ - Project-specific overrides belong in that project's own section AFTER this marker region; `nana-setup project` replaces everything between the markers.
+ <!-- nana:working-under-nana-pi end -->
+@@ -137,6 +139,10 @@ discards that scope's custom denies).
+ 
+ Run the full suite with `npm run test:locked` when worktrees share a machine. The command holds one machine-wide lock for full runs; path-filtered runs do not wait for it.
+ 
++### Install check before a land
++
++Land checklist, nana-pi only (Jake, 2026-10-12): a lane that touches `packages/nana-setup/` or a hook runs `node packages/nana-setup/bin/install-check.mjs` locally on macOS before `nana-land`, because `nana-land` reads no CI result.
++
+ ### The desk
+ 
+ Sessions here are visible and driveable on nana code (the desk, started separately) — a local browser
+diff --git a/README.md b/README.md
+index daa192df..f1fb397f 100644
+--- a/README.md
++++ b/README.md
+@@ -124,7 +124,7 @@ The experience has **two halves**, and both are installed from this repo:
+ 5. Run `echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zprofile`, then open a new terminal.
+ 6. Run `pi install npm:pi-subagents@0.75.0`.
+ 7. Write your objective and current-priority lines over the placeholders in `~/.pi/agent/nana-objective.md`, or set `objective.path` in `~/.pi/agent/nana-pack.json` to an umbrella repo's `OBJECTIVE.md`.
+-8. Run `nana-setup doctor` from `~/nana-pi`; expect `all good`.
++8. Run `nana-setup trust ~/nana-pi` (it asks before it records), then `nana-setup doctor` from `~/nana-pi`; expect `all good`.
+ 
+ `uv` (both templates) and `pnpm` (TypeScript) are needed only to scaffold or adopt.
+ 
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 2e1cee6f..3363f7a0 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -344,6 +344,7 @@ Also applies: R-137, R-623, R-700, R-702, R-728, R-831, R-846
+ | R-965 | WHEN the worktree has no affirmative pi trust record, lane mode shall print the trust notice before launch without refusing. | implemented | `packages/nana-pack/tests/worker-lane.test.mjs::missing trust prints notice before worker attempt`, `packages/nana-pack/tests/worker-lane.test.mjs::affirmative trust record suppresses notice` |
+ | R-966 | The pack documentation and working-pattern templates shall describe lane mode and its limits and state that local overrides belong after the marker region. | implemented | `packages/nana-pack/tests/templates-render.test.mjs::working pattern names lane launcher and keeps local overrides after marker region`, `packages/nana-pack/tests/templates-render.test.mjs::pack README documents lane preamble, write gap, ceiling, and trust notice` |
+ | R-628 | The canonical builder preamble shall forbid pnpm, npm, and npx install, exec, add, and dlx operations at a worktree root. | implemented | `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble forbids the named package-manager operations at a worktree root` |
++| R-1110 | The canonical builder preamble shall state each of twelve rules exactly once, each on its own line: wrong code first; fix the class; await every async case; CRLF and whitespace cases; IDs from the brief's range; no suite test runs a seat script; no unnamed test deleted; touched tests before each commit and the full suite before the last; seat checks before DONE; long output to a committed file; read CI once; the suite check count in the report. | implemented | `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble carries: wrong code first`, `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble carries: fix the class`, `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble carries: await every async case`, `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble carries: CRLF and whitespace cases`, `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble carries: IDs from the brief's range`, `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble carries: no suite test runs a seat script`, `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble carries: no unnamed test deleted`, `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble carries: touched tests before each commit and the full suite before the last`, `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble carries: seat checks before DONE`, `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble carries: long output to a committed file`, `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble carries: read CI once`, `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble carries: the suite check count in the report` |
+ | R-286 | The pi-worker child shall receive NANA_ROLE=worker. | implemented | `packages/nana-pack/tests/worker-lane.test.mjs::every pi-worker child receives NANA_ROLE=worker`; lane mode has set it since tranche 3; non-lane mode added 2026-10-09 under Jake's builder knowledge ruling (the pack README calls a worker a build agent) |
+ | R-285 | WHEN NANA_ROLE is worker, the nana-knowledge hook shall suppress knowledge output and pull-log writes. | implemented | `packages/nana-knowledge/tests/hook.test.mjs::worker role skips output and pull-log writes`; Jake ruling 2026-10-09: builder sessions get no automatic pull; the seat and typed pi sessions keep theirs until the 2026-10-23 re-measure |
+ 
+@@ -417,6 +418,10 @@ Purpose: Keep reviewer roles separate, suppress unrelated context mutation, appl
+ | R-846 | A pi argument named --retries, appearing after the `--` separator, shall not be read as the wrapper's own --retries flag. | untested | split from R-728 2026-10-04 (EARS form batch A3, astra r1 MUST 3): R-728's own section is pi-review (§10); the only existing cite exercising this exact behaviour, `…a pi arg named --retries (after --) is not the flag`, launches pi-WORKER, a neighbouring case (R-735/R-847's territory), not pi-review. No test exercises pi-review's own after-separator --retries handling (parseWatchdogArgv is shared code, but nothing launches pi-review itself with a post-separator --retries and checks RETRIES_NOTICE). |
+ | R-623 | WHEN pi-review or pi-worker receives SIGINT, SIGTERM or SIGHUP, the watchdog shall terminate and reap the child process tree, release any review reservation, and exit with 130, 143 or 129 respectively. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::watchdog signals reap children, release review reservations and preserve signal exit codes` |
+ | R-974 | The pi-review child shall receive NANA_ROLE=reviewer and the immutable checkout path in NANA_REVIEW_ROOT and its system prompt. | implemented | `packages/nana-pack/tests/immutable-review.test.mjs::dirty working state is reproduced exactly and reviewer runs in the immutable checkout` |
++| R-1105 | The pi-review child shall receive the text of `prompts/review-standard.md`, not its path, exactly once as an appended system prompt after the immutable-checkout sentence. | implemented | `packages/nana-pack/tests/immutable-review.test.mjs::pi-review appends the review standard text once after the immutable sentence` |
++| R-1106 | IF the review standard file is missing, unreadable or blank THEN pi-review shall exit 1 before admission, creating no reservation and starting no pi child. | implemented | `packages/nana-pack/tests/review-standard.test.mjs::missing review standard is refused before admission`, `packages/nana-pack/tests/review-standard.test.mjs::directory at the review standard path is refused before admission`, `packages/nana-pack/tests/review-standard.test.mjs::blank review standard is refused before admission` |
++| R-1107 | The review standard shall require a last line of exactly `VERDICT: LAND` when no MUST finding stands or `VERDICT: SEND-BACK` otherwise, optionally followed by a score, and no LAND-WITH-FIXES verdict. | implemented | `packages/nana-pack/tests/review-standard.test.mjs::review standard asks for a last-line LAND or SEND-BACK verdict` |
++| R-1108 | The review standard shall define a MUST as a finding that names a realistic input under the brief's threat model and a consequence from its listed set, and limit a confirmation round to the change since the round its brief names. | implemented | `packages/nana-pack/tests/review-standard.test.mjs::review standard defines a MUST and limits confirmation rounds to the delta` |
+ | R-973 | WHEN NANA_ROLE is reviewer, the nana-knowledge hook shall suppress knowledge output and pull-log writes. | implemented | `packages/nana-knowledge/tests/hook.test.mjs::reviewer role skips output and pull-log writes` |
+ 
+ ### SUB-009 · Accept and record a valid result
+@@ -479,6 +484,7 @@ Also applies: R-705, R-708, R-717, R-969, R-992, R-1008
+ | R-1011 | The land merge command shall count as authorising only a verified LAND round record written at tally version 2 (R-1008). | implemented | `packages/nana-pack/tests/land.test.mjs::a version-1 LAND alone refuses on the first tally reading`, `packages/nana-pack/tests/land.test.mjs::a version-1-only second tally reading refuses after the suite` |
+ | R-979 | The cleanup command shall remove only a clean, main-contained feat/<lane> worktree when the supplied checkout is on main and delete its branch with git branch -d. | implemented | `packages/nana-pack/tests/land.test.mjs::cleanup refuses a contained branch when checkout is not on main`, `packages/nana-pack/tests/land.test.mjs::cleanup refuses a branch not contained by main`, `packages/nana-pack/tests/land.test.mjs::cleanup refuses untracked dirt in a contained worktree`, `packages/nana-pack/tests/land.test.mjs::cleanup refuses a branch checked out in multiple worktrees`, `packages/nana-pack/tests/land.test.mjs::cleanup reports a lane branch deleted before cleanup`, `packages/nana-pack/tests/land.test.mjs::cleanup removes a contained feat branch without force` |
+ | R-981 | The pack README and AGENTS.md shall document the land helper's clean-checkout, verified-review, suite-before-merge, revalidation, ff-only, containment, and separate safe-cleanup pattern. | implemented | `packages/nana-pack/tests/land.test.mjs::README and AGENTS describe the land helper` |
++| R-1109 | nana-pi's `AGENTS.md` shall carry, outside the shared marker region, a land-checklist step that runs `packages/nana-setup/bin/install-check.mjs` locally on macOS before `nana-land` for any lane touching `packages/nana-setup/` or a hook. | implemented | `packages/nana-pack/tests/templates-render.test.mjs::AGENTS.md carries the macOS install check outside the shared region` |
+ | R-588 | WHEN a land merge succeeds, the land merge command shall print the main checkout's post-merge release status, a release-status failure leaving its exit code and success output unchanged. | implemented | `packages/nana-pack/tests/land.test.mjs::successful merge prints post-merge release status and divergence`, `packages/nana-pack/tests/land.test.mjs::release status failure after merge keeps success code and output`, `packages/nana-pack/tests/land.test.mjs::successful merge without copier reports only the origin release clause` |
+ 
+ # CAP-03 · Control trust and tool actions
+@@ -673,6 +679,7 @@ Purpose: Resolve the intended executable and agent locations and provide the mat
+ | R-827 | --pi-home shall beat --home and the ambient PI_CODING_AGENT_DIR, with no stray write into the ambient agent dir. | untested | astra r1 MUST (narrow overclaim): the existing cites prove --pi-home's PRECEDENCE (a resolver call, resolveLayout({home, piHome})) and --home's own no-ambient-write guarantee (an actual `install --home` run) — but no fixture ever performs an actual `install --pi-home` and checks what it writes. astra's probe — adding an ambient-directory write specifically during an `install --pi-home` run — left the entire cited agent-dir-parity suite green, since no assertion exercises that path. Downgraded from implemented to untested; the proven half (precedence; --home's own no-ambient-write) is recorded as the evidence for what IS covered, not for this row's stronger claim about --pi-home specifically. |
+ | R-950 | The root README shall carry one numbered macOS fresh-machine checklist whose steps name Node, the pinned pi install, this repository clone, nana-setup install, ~/.local/bin on PATH, pi-subagents, the machine objective and doctor, in that order. | implemented | `packages/nana-setup/tests/fresh-machine.test.mjs::fresh-machine checklist has eight ordered actions`, `packages/nana-setup/tests/fresh-machine.test.mjs::checklist objective paths name the resolved pi seed files` |
+ | R-951 | Each version named by the fresh-machine checklist shall equal its declared source floor or CI version. | implemented | `packages/nana-setup/tests/fresh-machine.test.mjs::checklist versions match Node, pi CI and pi-subagents sources` |
++| R-1111 | The fresh-machine checklist's doctor step shall record pi project trust for the clone with `nana-setup trust ~/nana-pi` before it runs doctor from the clone. | implemented | `packages/nana-setup/tests/fresh-machine.test.mjs::fresh-machine step 8 trusts the clone before doctor` |
+ | R-345 | IF PI_CODING_AGENT_DIR is an ambient relative path, THEN install, project and project --check shall refuse non-zero naming the resolved dir, the cwd it resolved against and the remedy, writing nothing anywhere. | implemented | `packages/nana-setup/tests/relative-agent-dir.test.mjs::${args.join(" ")}: names the resolved dir`, `packages/nana-setup/tests/relative-agent-dir.test.mjs::the refusal wrote no nana-pack.json anywhere`, `packages/nana-setup/tests/relative-agent-dir.test.mjs::the project refusal created nothing in the target`, `packages/nana-setup/tests/relative-agent-dir.test.mjs::${args.join(" ")}: ambient relative value exits non-zero`, `packages/nana-setup/tests/relative-agent-dir.test.mjs::${args.join(" ")}: says it is specific to the current working directory`, `packages/nana-setup/tests/relative-agent-dir.test.mjs::${args.join(" ")}: gives the remedy`, `packages/nana-setup/tests/relative-agent-dir.test.mjs::${args.join(" ")}: names the resolved dir and the cwd` |
+ | R-932 | An explicit --pi-home, relative or not, shall be used as given. | untested | astra r1 2026-10-04 (EARS form batch B gap audit): no record pins "shall be used as given"; 6b worklist. |
+ 
+@@ -861,6 +868,11 @@ Purpose: Provide the Python and TypeScript scaffold/adopt outputs with their sha
+ | R-859 | AGENTS.md and each rendered template AGENTS.md shall contain a marker-delimited shared working section byte-identical to the shared file, preceded by a complete paragraph. | implemented | `packages/nana-pack/tests/templates-render.test.mjs::AGENTS.md marker-owned section is byte-identical to the shared file`, `packages/nana-pack/tests/templates-render.test.mjs::AGENTS.md shared section follows a complete paragraph`, `packages/nana-pack/tests/templates-render.test.mjs::${language}: rendered AGENTS.md marker region matches shared bytes and follows a paragraph`; reworded 2026-10-06 for marker-owned region. |
+ | R-590 | The adopt-py and adopt-ts skills shall each list exactly the files an adopt render into an empty folder writes, mark all five copier-preserved files as written only when absent, and direct adopters to use the valid `allowBuilds` YAML block and inline conflict resolution, never rejected patches; the adopt-ts list names every script pinned by its rendered package manifest. | implemented | `packages/nana-pack/tests/templates-render.test.mjs::${language} adopt: skill file list exactly matches emitted files`, `packages/nana-pack/tests/templates-render.test.mjs::${language} adopt: all copier-preserved files are marked written only when absent`, `packages/nana-pack/tests/templates-render.test.mjs::typescript adopt: every rendered package script is named in adopt-ts`, `packages/nana-pack/tests/templates-render.test.mjs::typescript adopt: workspace build permission is valid YAML`, `packages/nana-pack/tests/templates-render.test.mjs::generated project update guidance is generic with adopted-project qualification` |
+ | R-683 | The shared templates shall provide generic defaults for worktree, branch, review corpus, launchers, review cap, lineage rule, land checklist, and local override points. | implemented | `packages/nana-pack/tests/templates-render.test.mjs::shared working pattern names generic defaults and local overrides` |
++| R-1100 | The shared working pattern shall require every plan to name its threat model, with honest variation in our tools' output in scope, deliberate forgery out of scope, and a finding outside the model recorded as a residual. | implemented | `packages/nana-pack/tests/templates-render.test.mjs::shared working pattern requires a threat model per plan` |
++| R-1101 | The shared working pattern shall cap plan review at one round for a small lane and two rounds for a gate or format lane, with only a named fail-open bug reopening a plan after its cap. | implemented | `packages/nana-pack/tests/templates-render.test.mjs::shared working pattern caps plan review at one or two rounds` |
++| R-1102 | The shared working pattern shall forbid any edit once every reviewer has said LAND. | implemented | `packages/nana-pack/tests/templates-render.test.mjs::shared working pattern freezes edits after an all-LAND review` |
++| R-1103 | The shared working pattern shall require an urgent fix to ship alone, with its hardening in a later lane. | implemented | `packages/nana-pack/tests/templates-render.test.mjs::shared working pattern ships urgent fixes alone` |
++| R-1104 | The shared working pattern shall state that pi-review appends the review standard so its briefs omit the bar, that a review with no MUST finding is LAND, that LAND-WITH-FIXES is retired, and that a confirmation round reviews only the change since the last round. | implemented | `packages/nana-pack/tests/templates-render.test.mjs::shared working pattern states the review bar for seats` |
+ 
+ ### SUB-020 · Preserve existing content and honor opt-outs
+ Purpose: Recognize existing filesystem entries, preview changes and honor an explicit decision that a repository is not a nana project.
+diff --git a/docs/code-map.md b/docs/code-map.md
+index 46870b83..42dcb89b 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -5,7 +5,7 @@ contract header at the top of each module; `npm run map:check` fails when this f
+ and the code disagree (G-009, G-010). `npm run map:impact <file...>` prints a
+ change's transitive callers and callees (G-011).
+ 
+-Covers `scripts`, `apps/desk`, `apps/bench`, `packages/nana-pack/lib`, `packages/nana-pack/bin`, `packages/nana-pack/extensions`, `packages/nana-knowledge/lib`, `packages/nana-knowledge/bin`, `packages/nana-knowledge/extensions`, `packages/nana-stage/lib`, `packages/nana-stage/extensions`, `packages/nana-setup/lib`, `packages/nana-setup/bin`, `packages/nana-setup/claude/hooks`, `packages/nana-pack/tests`, `packages/nana-knowledge/tests`, `packages/nana-stage/tests`, `packages/nana-setup/tests`, `apps/desk/test`, `apps/bench/test` — 257 modules, as declared in
++Covers `scripts`, `apps/desk`, `apps/bench`, `packages/nana-pack/lib`, `packages/nana-pack/bin`, `packages/nana-pack/extensions`, `packages/nana-knowledge/lib`, `packages/nana-knowledge/bin`, `packages/nana-knowledge/extensions`, `packages/nana-stage/lib`, `packages/nana-stage/extensions`, `packages/nana-setup/lib`, `packages/nana-setup/bin`, `packages/nana-setup/claude/hooks`, `packages/nana-pack/tests`, `packages/nana-knowledge/tests`, `packages/nana-stage/tests`, `packages/nana-setup/tests`, `apps/desk/test`, `apps/bench/test` — 258 modules, as declared in
+ `code-map.config.json`.
+ 
+ **Layer direction** (G-007): a module may import from its own layer or the one
+@@ -947,10 +947,10 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ ### `packages/nana-pack/bin/pi-review.mjs`
+ 
+ - **purpose** — Run a `pi` REVIEW under the liveness watchdog and the per-item round cap, recording the verdict only when a review was produced.
+-- **inputs** — argv (--out, --item, --tree, --role, --revision, --over-cap, --stall-secs, --retries, --poll, then `--` and the pi args), the user-scope review ledger, and the reviewed tree's git revision
++- **inputs** — argv (--out, --item, --tree, --role, --revision, --over-cap, --stall-secs, --retries, --poll, then `--` and the pi args), the user-scope review ledger, the reviewed tree's git revision, and prompts/review-standard.md
+ - **outputs** — the review text written to --out, a round recorded in the ledger, and the admission note, warnings and a SUCCESS / FAILED line on stderr
+ - **effects** — disk (writes --out plus the ledger's reservation, tally and audit files), process (the watchdog's `pi` child, the reservation heartbeat, the exit code)
+-- **errors** — exit 1 when admission is refused (over the cap, a git failure, a bad --out, bad args), when every attempt stalled or failed, or when the round could not be recorded; exit 0 otherwise
++- **errors** — exit 1 when admission is refused (over the cap, a git failure, a bad --out, bad args, a missing, non-regular or blank review standard), when every attempt stalled or failed, or when the round could not be recorded; exit 0 otherwise
+ - **callers** — —
+ - **callees** — `packages/nana-pack/bin/pi-watchdog.mjs`, `packages/nana-pack/bin/review-round.mjs`, `packages/nana-pack/bin/review-shape.mjs`
+ 
+@@ -1784,6 +1784,16 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **callers** — —
+ - **callees** — `packages/nana-pack/bin/review-round.mjs`
+ 
++### `packages/nana-pack/tests/review-standard.test.mjs`
++
++- **purpose** — Pins the review standard's required verdict and MUST text, and pi-review's refusal before admission when the standard file is missing, not a regular file, or blank.
++- **inputs** — packages/nana-pack/prompts/review-standard.md, a temporary copy of bin/, lib/verdict-config.mjs and prompts/, a stub pi executable, and a temporary git repository.
++- **outputs** — PASS/FAIL lines per check on stdout, and a nonzero exit when any check fails.
++- **effects** — disk (a pack copy, a scratch HOME and a scratch git repository under the OS temp dir), process (spawns the copied pi-review.mjs against a stub pi; POSIX only)
++- **errors** — a failed check prints FAIL with the observed value and the run exits 1; an unexpected throw propagates and fails the run
++- **callers** — —
++- **callees** — `packages/nana-pack/tests/tmp-dir.mjs`
++
+ ### `packages/nana-pack/tests/skill-claims.mjs`
+ 
+ - **purpose** — Judge path, package-script, flag, and nana-command claims on one declared surface.
+@@ -1871,7 +1881,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **outputs** — The created temporary directory path.
+ - **effects** — disk (creates and removes temporary directories), process (registers exit cleanup)
+ - **errors** — Propagates directory creation errors and ignores cleanup errors.
+-- **callers** — `packages/nana-pack/tests/adoption-producer.test.mjs`, `packages/nana-pack/tests/adoption-reader.test.mjs`, `packages/nana-pack/tests/agent-dir-config.test.mjs`, `packages/nana-pack/tests/agent-dir-hostile.test.mjs`, `packages/nana-pack/tests/agent-dir-parity.test.mjs`, `packages/nana-pack/tests/agent-dir-var-spellings.test.mjs`, `packages/nana-pack/tests/bounded-read.test.mjs`, `packages/nana-pack/tests/code-map.test.mjs`, `packages/nana-pack/tests/config-display-text.test.mjs`, `packages/nana-pack/tests/config-gate-fallback.test.mjs`, `packages/nana-pack/tests/config-handlers-malformed.test.mjs`, `packages/nana-pack/tests/config-normalize.test.mjs`, `packages/nana-pack/tests/config-project-gate-fallback.test.mjs`, `packages/nana-pack/tests/config-trust.test.mjs`, `packages/nana-pack/tests/display-surfaces.test.mjs`, `packages/nana-pack/tests/frontier.test.mjs`, `packages/nana-pack/tests/gate-config-robustness.test.mjs`, `packages/nana-pack/tests/gate-corpus.test.mjs`, `packages/nana-pack/tests/gate-policy-paths.test.mjs`, `packages/nana-pack/tests/gate-self-protection.test.mjs`, `packages/nana-pack/tests/gate-status.test.mjs`, `packages/nana-pack/tests/gate-survives-mutation.test.mjs`, `packages/nana-pack/tests/handoff-artifact.test.mjs`, `packages/nana-pack/tests/handoff-staleness.test.mjs`, `packages/nana-pack/tests/handoff-store.test.mjs`, `packages/nana-pack/tests/handoff-symlink.test.mjs`, `packages/nana-pack/tests/handoff-trust.test.mjs`, `packages/nana-pack/tests/handoff-writer-role.test.mjs`, `packages/nana-pack/tests/immutable-review.test.mjs`, `packages/nana-pack/tests/land.test.mjs`, `packages/nana-pack/tests/lane-write-guard.test.mjs`, `packages/nana-pack/tests/lifecycle-reload.test.mjs`, `packages/nana-pack/tests/notify-fallback.test.mjs`, `packages/nana-pack/tests/objective-golden.test.mjs`, `packages/nana-pack/tests/objective-injection.test.mjs`, `packages/nana-pack/tests/pi-install.test.mjs`, `packages/nana-pack/tests/pipe-guard.test.mjs`, `packages/nana-pack/tests/post-edit-file-queue.test.mjs`, `packages/nana-pack/tests/post-edit-hardening.test.mjs`, `packages/nana-pack/tests/post-edit-status.test.mjs`, `packages/nana-pack/tests/product-report.test.mjs`, `packages/nana-pack/tests/readme-check.test.mjs`, `packages/nana-pack/tests/release-status.test.mjs`, `packages/nana-pack/tests/requirements-trace.test.mjs`, `packages/nana-pack/tests/requirements-tree.test.mjs`, `packages/nana-pack/tests/review-ledger.test.mjs`, `packages/nana-pack/tests/skill-claims.test.mjs`, `packages/nana-pack/tests/template-acceptance.test.mjs`, `packages/nana-pack/tests/template-release.test.mjs`, `packages/nana-pack/tests/templates-render.test.mjs`, `packages/nana-pack/tests/templates-update.test.mjs`, `packages/nana-pack/tests/test-locked.test.mjs`, `packages/nana-pack/tests/test-runner.test.mjs`, `packages/nana-pack/tests/ts-syntax-check.test.mjs`, `packages/nana-pack/tests/worker-lane.test.mjs`, `packages/nana-pack/tests/writing-check.test.mjs`, `packages/nana-pack/tests/writing-injection.test.mjs`, `packages/nana-pack/tests/writing-trial-extractor.test.mjs`
++- **callers** — `packages/nana-pack/tests/adoption-producer.test.mjs`, `packages/nana-pack/tests/adoption-reader.test.mjs`, `packages/nana-pack/tests/agent-dir-config.test.mjs`, `packages/nana-pack/tests/agent-dir-hostile.test.mjs`, `packages/nana-pack/tests/agent-dir-parity.test.mjs`, `packages/nana-pack/tests/agent-dir-var-spellings.test.mjs`, `packages/nana-pack/tests/bounded-read.test.mjs`, `packages/nana-pack/tests/code-map.test.mjs`, `packages/nana-pack/tests/config-display-text.test.mjs`, `packages/nana-pack/tests/config-gate-fallback.test.mjs`, `packages/nana-pack/tests/config-handlers-malformed.test.mjs`, `packages/nana-pack/tests/config-normalize.test.mjs`, `packages/nana-pack/tests/config-project-gate-fallback.test.mjs`, `packages/nana-pack/tests/config-trust.test.mjs`, `packages/nana-pack/tests/display-surfaces.test.mjs`, `packages/nana-pack/tests/frontier.test.mjs`, `packages/nana-pack/tests/gate-config-robustness.test.mjs`, `packages/nana-pack/tests/gate-corpus.test.mjs`, `packages/nana-pack/tests/gate-policy-paths.test.mjs`, `packages/nana-pack/tests/gate-self-protection.test.mjs`, `packages/nana-pack/tests/gate-status.test.mjs`, `packages/nana-pack/tests/gate-survives-mutation.test.mjs`, `packages/nana-pack/tests/handoff-artifact.test.mjs`, `packages/nana-pack/tests/handoff-staleness.test.mjs`, `packages/nana-pack/tests/handoff-store.test.mjs`, `packages/nana-pack/tests/handoff-symlink.test.mjs`, `packages/nana-pack/tests/handoff-trust.test.mjs`, `packages/nana-pack/tests/handoff-writer-role.test.mjs`, `packages/nana-pack/tests/immutable-review.test.mjs`, `packages/nana-pack/tests/land.test.mjs`, `packages/nana-pack/tests/lane-write-guard.test.mjs`, `packages/nana-pack/tests/lifecycle-reload.test.mjs`, `packages/nana-pack/tests/notify-fallback.test.mjs`, `packages/nana-pack/tests/objective-golden.test.mjs`, `packages/nana-pack/tests/objective-injection.test.mjs`, `packages/nana-pack/tests/pi-install.test.mjs`, `packages/nana-pack/tests/pipe-guard.test.mjs`, `packages/nana-pack/tests/post-edit-file-queue.test.mjs`, `packages/nana-pack/tests/post-edit-hardening.test.mjs`, `packages/nana-pack/tests/post-edit-status.test.mjs`, `packages/nana-pack/tests/product-report.test.mjs`, `packages/nana-pack/tests/readme-check.test.mjs`, `packages/nana-pack/tests/release-status.test.mjs`, `packages/nana-pack/tests/requirements-trace.test.mjs`, `packages/nana-pack/tests/requirements-tree.test.mjs`, `packages/nana-pack/tests/review-ledger.test.mjs`, `packages/nana-pack/tests/review-standard.test.mjs`, `packages/nana-pack/tests/skill-claims.test.mjs`, `packages/nana-pack/tests/template-acceptance.test.mjs`, `packages/nana-pack/tests/template-release.test.mjs`, `packages/nana-pack/tests/templates-render.test.mjs`, `packages/nana-pack/tests/templates-update.test.mjs`, `packages/nana-pack/tests/test-locked.test.mjs`, `packages/nana-pack/tests/test-runner.test.mjs`, `packages/nana-pack/tests/ts-syntax-check.test.mjs`, `packages/nana-pack/tests/worker-lane.test.mjs`, `packages/nana-pack/tests/writing-check.test.mjs`, `packages/nana-pack/tests/writing-injection.test.mjs`, `packages/nana-pack/tests/writing-trial-extractor.test.mjs`
+ - **callees** — —
+ 
+ ### `packages/nana-pack/tests/ts-syntax-check.test.mjs`
+diff --git a/docs/requirements-tree.md b/docs/requirements-tree.md
+index d86479a2..38c69e54 100644
+--- a/docs/requirements-tree.md
++++ b/docs/requirements-tree.md
+@@ -47,17 +47,17 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+     Parent: CAP-01 · Rows: 16 · IDs: R-376, R-690, R-742–R-755
+ - **CAP-02 · Deliver controlled changes**
+   Purpose: Give builders, reviewers and the integration step separate responsibilities and concrete records.
+-  Parent: — · Rows: 105 · IDs: R-139, R-192, R-246, R-249, R-285, R-286, R-588, R-620–R-625, R-628, R-700–R-735, R-831–R-847, R-850–R-855, R-919, R-960–R-963, R-965–R-979, R-981, R-992, R-1002–R-1011
++  Parent: — · Rows: 111 · IDs: R-139, R-192, R-246, R-249, R-285, R-286, R-588, R-620–R-625, R-628, R-700–R-735, R-831–R-847, R-850–R-855, R-919, R-960–R-963, R-965–R-979, R-981, R-992, R-1002–R-1011, R-1105–R-1110
+   - **FEAT-006 · Launch builders with execution limits**
+     Purpose: Launch workers in identified worktrees with the current argument, lock, time and selected tool-write limits; semantic change scope is a separate proposed feature.
+     Status: active
+     Also applies: R-137, R-623, R-700, R-702, R-728, R-831, R-846
+-    Parent: CAP-02 · Rows: 14 · IDs: R-285, R-286, R-628, R-732–R-735, R-847, R-960–R-963, R-965, R-966
++    Parent: CAP-02 · Rows: 15 · IDs: R-285, R-286, R-628, R-732–R-735, R-847, R-960–R-963, R-965, R-966, R-1110
+   - **FEAT-007 · Review a specific revision independently**
+     Purpose: Review an identified snapshot with controlled rounds, role isolation, liveness and attributable verdicts.
+     Status: active
+     Also applies: R-137, R-732
+-    Parent: CAP-02 · Rows: 76 · IDs: R-139, R-192, R-246, R-249, R-620–R-625, R-700–R-731, R-831–R-846, R-850–R-855, R-919, R-967–R-974, R-992, R-1008, R-1010
++    Parent: CAP-02 · Rows: 80 · IDs: R-139, R-192, R-246, R-249, R-620–R-625, R-700–R-731, R-831–R-846, R-850–R-855, R-919, R-967–R-974, R-992, R-1008, R-1010, R-1105–R-1108
+     - **SUB-006 · Identify and freeze the review target**
+       Purpose: Name the review item, derive its content revision and materialize the intended snapshot with explicit scope limits.
+       Parent: FEAT-007 · Rows: 17 · IDs: R-621, R-624, R-703–R-706, R-708–R-710, R-712, R-713, R-832, R-833, R-835, R-836, R-967, R-968
+@@ -66,7 +66,7 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+       Parent: FEAT-007 · Rows: 18 · IDs: R-192, R-707, R-711, R-714–R-716, R-719, R-720, R-726, R-729, R-834, R-837, R-840–R-842, R-850, R-971, R-972
+     - **SUB-008 · Run and stop an isolated reviewer**
+       Purpose: Keep reviewer roles separate, suppress unrelated context mutation, apply watchdog and retry rules, and stop child processes cleanly.
+-      Parent: FEAT-007 · Rows: 14 · IDs: R-139, R-246, R-623, R-700, R-702, R-727, R-728, R-831, R-846, R-851, R-854, R-919, R-973, R-974
++      Parent: FEAT-007 · Rows: 18 · IDs: R-139, R-246, R-623, R-700, R-702, R-727, R-728, R-831, R-846, R-851, R-854, R-919, R-973, R-974, R-1105–R-1108
+     - **SUB-009 · Accept and record a valid result**
+       Purpose: Require the expected completion evidence and a valid reservation while invalidating results for changed review state.
+       Parent: FEAT-007 · Rows: 8 · IDs: R-249, R-701, R-717, R-718, R-838, R-839, R-969, R-1010
+@@ -77,7 +77,7 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+     Purpose: Check merge prerequisites, integrate only changes every reviewer accepted, and remove only safe completed worktrees.
+     Status: active
+     Also applies: R-705, R-708, R-717, R-969, R-992, R-1008
+-    Parent: CAP-02 · Rows: 15 · IDs: R-588, R-975–R-979, R-981, R-1002–R-1007, R-1009, R-1011
++    Parent: CAP-02 · Rows: 16 · IDs: R-588, R-975–R-979, R-981, R-1002–R-1007, R-1009, R-1011, R-1109
+ - **CAP-03 · Control trust and tool actions**
+   Purpose: Make trust decisions, action restrictions and policy changes visible and predictable.
+   Parent: — · Rows: 134 · IDs: R-021–R-083, R-174–R-188, R-193, R-195–R-197, R-242, R-630–R-639, R-670–R-672, R-759–R-781, R-819–R-824, R-826, R-829, R-856, R-857, R-865, R-982–R-984, R-1062
+@@ -103,15 +103,15 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+     Parent: CAP-03 · Rows: 21 · IDs: R-174–R-188, R-819–R-824
+ - **CAP-04 · Bring nana to each project and maintain it**
+   Purpose: Install the toolkit, adopt projects, diagnose its environment and manage its lifecycle.
+-  Parent: — · Rows: 275 · IDs: R-143–R-158, R-190, R-191, R-194, R-199, R-300–R-346, R-349–R-372, R-377–R-385, R-387–R-404, R-462, R-464, R-468, R-469, R-581, R-582, R-584–R-587, R-589–R-597, R-640, R-645–R-647, R-650–R-654, R-660–R-669, R-673–R-679, R-683, R-684, R-686–R-688, R-736–R-741, R-804, R-809–R-813, R-825, R-827, R-848, R-849, R-858, R-859, R-900–R-909, R-921–R-932, R-936–R-939, R-950–R-959, R-964, R-980, R-985–R-991, R-995–R-999, R-1031–R-1037, R-1039, R-1050, R-1051, R-1053–R-1061, R-1063, R-1064, R-1070–R-1084, R-1090–R-1092
++  Parent: — · Rows: 281 · IDs: R-143–R-158, R-190, R-191, R-194, R-199, R-300–R-346, R-349–R-372, R-377–R-385, R-387–R-404, R-462, R-464, R-468, R-469, R-581, R-582, R-584–R-587, R-589–R-597, R-640, R-645–R-647, R-650–R-654, R-660–R-669, R-673–R-679, R-683, R-684, R-686–R-688, R-736–R-741, R-804, R-809–R-813, R-825, R-827, R-848, R-849, R-858, R-859, R-900–R-909, R-921–R-932, R-936–R-939, R-950–R-959, R-964, R-980, R-985–R-991, R-995–R-999, R-1031–R-1037, R-1039, R-1050, R-1051, R-1053–R-1061, R-1063, R-1064, R-1070–R-1084, R-1090–R-1092, R-1100–R-1104, R-1111
+   - **FEAT-013 · Install and connect harness runtimes**
+     Purpose: Install and identify the intended runtime resources, hooks, skills, commands and configuration while preserving foreign content.
+     Status: active
+     Also applies: R-004
+-    Parent: CAP-04 · Rows: 93 · IDs: R-190, R-191, R-194, R-199, R-300–R-326, R-345, R-349–R-353, R-357–R-361, R-363, R-378, R-379, R-381–R-384, R-387, R-388, R-391, R-392, R-589, R-663, R-665, R-679, R-687, R-688, R-736, R-739, R-825, R-827, R-921–R-927, R-932, R-936, R-938, R-939, R-950, R-951, R-964, R-980, R-985, R-995, R-1033–R-1036, R-1039, R-1050, R-1051, R-1053, R-1054, R-1058, R-1061, R-1063, R-1064
++    Parent: CAP-04 · Rows: 94 · IDs: R-190, R-191, R-194, R-199, R-300–R-326, R-345, R-349–R-353, R-357–R-361, R-363, R-378, R-379, R-381–R-384, R-387, R-388, R-391, R-392, R-589, R-663, R-665, R-679, R-687, R-688, R-736, R-739, R-825, R-827, R-921–R-927, R-932, R-936, R-938, R-939, R-950, R-951, R-964, R-980, R-985, R-995, R-1033–R-1036, R-1039, R-1050, R-1051, R-1053, R-1054, R-1058, R-1061, R-1063, R-1064, R-1111
+     - **SUB-011 · Select the active runtime and home**
+       Purpose: Resolve the intended executable and agent locations and provide the matching fresh-machine setup instructions.
+-      Parent: FEAT-013 · Rows: 10 · IDs: R-190, R-191, R-194, R-199, R-345, R-825, R-827, R-932, R-950, R-951
++      Parent: FEAT-013 · Rows: 11 · IDs: R-190, R-191, R-194, R-199, R-345, R-825, R-827, R-932, R-950, R-951, R-1111
+     - **SUB-012 · Deliver commands, hooks and workflow resources**
+       Purpose: Install the shared resources and seed missing private or runtime configuration with known resource contracts.
+       Parent: FEAT-013 · Rows: 24 · IDs: R-301–R-303, R-306, R-308–R-311, R-357, R-360, R-361, R-363, R-589, R-665, R-687, R-688, R-736, R-739, R-921, R-964, R-980, R-985, R-1054, R-1064
+@@ -128,7 +128,7 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+     Purpose: Seed and update the project working structure and templates, expose adoption needs and obtain the actual owner objective.
+     Status: active
+     Also applies: R-345, R-383, R-578, R-579, R-583, R-673, R-674, R-681, R-687, R-740, R-1000, R-1001
+-    Parent: CAP-04 · Rows: 62 · IDs: R-143–R-158, R-327–R-340, R-385, R-395, R-581, R-582, R-590–R-592, R-640, R-645–R-647, R-676, R-683, R-737, R-738, R-741, R-809–R-813, R-849, R-858, R-859, R-928–R-931, R-986–R-989
++    Parent: CAP-04 · Rows: 67 · IDs: R-143–R-158, R-327–R-340, R-385, R-395, R-581, R-582, R-590–R-592, R-640, R-645–R-647, R-676, R-683, R-737, R-738, R-741, R-809–R-813, R-849, R-858, R-859, R-928–R-931, R-986–R-989, R-1100–R-1104
+     - **SUB-016 · Recognize projects that need adoption**
+       Purpose: Detect eligible repository roots and report actionable adoption candidates with bounded, honest and safely rendered signals.
+       Parent: FEAT-014 · Rows: 24 · IDs: R-143–R-157, R-640, R-645–R-647, R-809–R-813
+@@ -140,7 +140,7 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+       Parent: FEAT-014 · Rows: 9 · IDs: R-339, R-591, R-592, R-741, R-849, R-929, R-986–R-988
+     - **SUB-019 · Render language templates**
+       Purpose: Provide the Python and TypeScript scaffold/adopt outputs with their shared requirement set, working instructions and clean checks.
+-      Parent: FEAT-014 · Rows: 8 · IDs: R-581, R-582, R-590, R-683, R-737, R-738, R-858, R-859
++      Parent: FEAT-014 · Rows: 13 · IDs: R-581, R-582, R-590, R-683, R-737, R-738, R-858, R-859, R-1100–R-1104
+     - **SUB-020 · Preserve existing content and honor opt-outs**
+       Purpose: Recognize existing filesystem entries, preview changes and honor an explicit decision that a repository is not a nana project.
+       Parent: FEAT-014 · Rows: 6 · IDs: R-158, R-333, R-334, R-338, R-340, R-385
+diff --git a/docs/reviews/process-2026-10-13/acceptance-output.txt b/docs/reviews/process-2026-10-13/acceptance-output.txt
+new file mode 100644
+index 00000000..ee48e379
+--- /dev/null
++++ b/docs/reviews/process-2026-10-13/acceptance-output.txt
+@@ -0,0 +1,53 @@
++ok   (a) committed review standard is byte-equal to review-standard.proposed.md
++ok   (a) committed builder preamble is byte-equal to builder-preamble.proposed.md
++ok   (a) the shared file carries shared-text.proposed.md's bullets byte-equal, once, as whole lines
++ok   (a) the shared file is main's copy with exactly those bullets inserted after the Review ladder bullet
++ok   (a) AGENTS.md's shared region is byte-identical to the shared file
++ok   (a) CLAUDE.md is still a symlink to AGENTS.md
++ok   (b) AGENTS.md outside the shared markers carries one step: install check + macOS + nana-land (R-1109)
++ok   (b) the shared file names no install check (§3: it stays outside the markers)
++ok   (c) harness: the stub pi started and its argv was captured
++ok   (c) pi-review exits 0 against the stub
++ok   (c) the scratch home's ledger recorded a LAND round for the item
++ok   (c) the immutable-checkout sentence is appended exactly once (R-974 kept)
++ok   (c) the stub received the standard's text exactly once in its whole argv (R-1105)
++ok   (c) that text is one --append-system-prompt value of its own (R-1105)
++ok   (c) no argv element names the standard's path (R-1105)
++ok   (c) the standard is appended after the immutable-checkout sentence (R-1105)
++ok   (d) control: the pack copy with the standard present exits 0 and starts the stub
++ok   (d) standard missing: pi-review exits 1 (R-1106)
++ok   (d) standard missing: stderr names the file
++ok   (d) standard missing: no reservations directory in the scratch home
++ok   (d) standard missing: no admission note on stderr
++ok   (d) standard missing: the stub pi never started
++ok   (d) standard a directory: pi-review exits 1 (R-1106)
++ok   (d) standard a directory: stderr names the file
++ok   (d) standard a directory: no reservations directory in the scratch home
++ok   (d) standard a directory: no admission note on stderr
++ok   (d) standard a directory: the stub pi never started
++ok   (d) standard blank: pi-review exits 1 (R-1106)
++ok   (d) standard blank: stderr names the file
++ok   (d) standard blank: no reservations directory in the scratch home
++ok   (d) standard blank: no admission note on stderr
++ok   (d) standard blank: the stub pi never started
++ok   (e) README step 8 runs a nana-setup trust command before nana-setup doctor (R-1111)
++ok   (e) harness: nana-setup install --home <scratch> exits 0
++ok   (e) step 8's trust command, adapted to the scratch home and --yes, exits 0
++ok   (e) harness: step 8's doctor ran from the worktree
++ok   (e) doctor from the worktree shows a ✓ project trust row (R-1111)
++ok   (f) R-1100 is one row with exactly one "shall"
++ok   (f) R-1101 is one row with exactly one "shall"
++ok   (f) R-1102 is one row with exactly one "shall"
++ok   (f) R-1103 is one row with exactly one "shall"
++ok   (f) R-1104 is one row with exactly one "shall"
++ok   (f) R-1105 is one row with exactly one "shall"
++ok   (f) R-1106 is one row with exactly one "shall"
++ok   (f) R-1107 is one row with exactly one "shall"
++ok   (f) R-1108 is one row with exactly one "shall"
++ok   (f) R-1109 is one row with exactly one "shall"
++ok   (f) R-1110 is one row with exactly one "shall"
++ok   (f) R-1111 is one row with exactly one "shall"
++ok   (f) node scripts/requirements-tree.mjs --check exits 0
++ok   (g) git diff --name-only main...HEAD lists only §4 paths
++cases: 51/51
++process acceptance: 0 mismatch(es)
+diff --git a/packages/nana-pack/README.md b/packages/nana-pack/README.md
+index d875fc7e..df4b7bbf 100644
+--- a/packages/nana-pack/README.md
++++ b/packages/nana-pack/README.md
+@@ -153,6 +153,14 @@ scratch=$(mktemp -d)
+ pi-review --item <slug> --role sol --out "$scratch/sol-r1.md" -- --provider openai-codex -m gpt-5.6-sol -p "$(cat brief.md)"
+ ```
+ 
++**The review standard.** Before admission, `pi-review` reads `prompts/review-standard.md` and refuses —
++exit 1, no reservation, no checkout, no pi child — when the file is missing, not a regular file, or blank
++after trimming. Every admitted review receives its TEXT, never its path, as a second
++`--append-system-prompt` appended once, immediately after the immutable-checkout sentence, so a review
++brief states only the threat model and lane class and never repeats the bar. `review-ledger run` wraps
++any other launcher command as given and does **not** inject this text; a hand-rolled review brief must
++paste it itself.
++
+ **Any other launcher** (e.g. a hand-rolled `claude -p … > "$scratch/out.md"`) prefixes the same check —
+ `bin/review-ledger.mjs run` reserves the round, runs the command with stdout → `--out`, and records the verdict only if it exits 0 with a review-shaped output. The reviewed tree defaults to the launcher cwd; pass `--tree <path>` when launching from scratch:
+ 
+diff --git a/packages/nana-pack/bin/pi-review.mjs b/packages/nana-pack/bin/pi-review.mjs
+index f079a95b..193b027c 100755
+--- a/packages/nana-pack/bin/pi-review.mjs
++++ b/packages/nana-pack/bin/pi-review.mjs
+@@ -4,13 +4,15 @@
+  * @purpose Run a `pi` REVIEW under the liveness watchdog and the per-item round cap, recording the verdict
+  *  only when a review was produced.
+  * @inputs argv (--out, --item, --tree, --role, --revision, --over-cap, --stall-secs, --retries, --poll, then `--`
+- *  and the pi args), the user-scope review ledger, and the reviewed tree's git revision
++ *  and the pi args), the user-scope review ledger, the reviewed tree's git revision, and
++ *  prompts/review-standard.md
+  * @outputs the review text written to --out, a round recorded in the ledger, and the admission note,
+  *  warnings and a SUCCESS / FAILED line on stderr
+  * @effects disk (writes --out plus the ledger's reservation, tally and audit files), process (the
+  *  watchdog's `pi` child, the reservation heartbeat, the exit code)
+- * @errors exit 1 when admission is refused (over the cap, a git failure, a bad --out, bad args), when every
+- *  attempt stalled or failed, or when the round could not be recorded; exit 0 otherwise
++ * @errors exit 1 when admission is refused (over the cap, a git failure, a bad --out, bad args, a missing,
++ *  non-regular or blank review standard), when every attempt stalled or failed, or when the round could not
++ *  be recorded; exit 0 otherwise
+  */
+ // pi-review.mjs — run a `pi` (Codex) REVIEW under the liveness watchdog (pi-watchdog.mjs), with
+ // the per-item review round cap (review-round.mjs, T2b). Every launch here is a review: there is
+@@ -22,15 +24,17 @@
+ // Exit: 0 = a review was produced (written to --out) and its verdict recorded; 1 = refused, all
+ // retries stalled, bad args, or the verdict could not be recorded.
+ 
+-import { chmodSync, copyFileSync, lstatSync, mkdirSync, mkdtempSync, readlinkSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
++import { chmodSync, copyFileSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readlinkSync, realpathSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
+ import { tmpdir } from 'node:os';
+ import { dirname, join, relative, resolve, sep } from 'node:path';
++import { fileURLToPath } from 'node:url';
+ import { spawnSync } from 'node:child_process';
+ import { admit, complete, release, startHeartbeat, treeScope, resolveRevision, inTreeRedirect, outInTree } from './review-round.mjs';
+ import { reviewShaped } from './review-shape.mjs';
+ import { parseWatchdogArgv, runWatchdog, RETRIES_NOTICE } from './pi-watchdog.mjs';
+ 
+ const USAGE = 'usage: pi-review.mjs --out <file> --item <slug> [--tree <path>] [--role R] [--revision R] [--over-cap WHY] [--stall-secs N] [--retries N] [--poll N] -- <pi args...>\n';
++const REVIEW_STANDARD_URL = new URL('../prompts/review-standard.md', import.meta.url);
+ const w = parseWatchdogArgv(process.argv);
+ if (w.error) {
+   process.stderr.write(w.error === 'usage' ? USAGE : `pi-review: ${w.error}\n`);
+@@ -39,6 +43,22 @@ if (w.error) {
+ 
+ if (w.retriesExplicit) process.stderr.write(RETRIES_NOTICE('pi-review', w.retries));
+ 
++// R-1106 — read and validate the review standard before admission: no reservation, no checkout,
++// no pi child when it is missing, not a regular file, unreadable, or blank after trimming.
++const reviewStandardPath = fileURLToPath(REVIEW_STANDARD_URL);
++let reviewStandardText;
++try {
++  if (!statSync(REVIEW_STANDARD_URL).isFile()) throw new Error(`${reviewStandardPath} is not a regular file`);
++  reviewStandardText = readFileSync(REVIEW_STANDARD_URL, 'utf8');
++} catch (e) {
++  process.stderr.write(`pi-review: review standard refused: ${e.code === 'ENOENT' ? `${reviewStandardPath} is missing` : e.message}\n`);
++  process.exit(1);
++}
++if (!reviewStandardText.trim()) {
++  process.stderr.write(`pi-review: review standard refused: ${reviewStandardPath} is blank\n`);
++  process.exit(1);
++}
++
+ // Round cap — only the argv BEFORE `--` is consulted, so a pi arg can never satisfy or spoof
+ // --item/--over-cap.
+ const optionValue = (name, fallback = null) => {
+@@ -174,7 +194,7 @@ try {
+   const stopHeartbeat = startHeartbeat(adm.res); // a live, renewing review never loses its reservation
+   let r;
+   try {
+-    r = await runWatchdog('pi-review', { ...w, cwd: tempRoot, piArgs: [...w.piArgs, '--append-system-prompt', `Your cwd is an immutable checkout of revision ${sourceRevision} at ${tempRoot}; read files there, not in other worktrees`], childEnv: { NANA_ROLE: 'reviewer', NANA_REVIEW_ROOT: tempRoot }, accept: reviewShaped });
++    r = await runWatchdog('pi-review', { ...w, cwd: tempRoot, piArgs: [...w.piArgs, '--append-system-prompt', `Your cwd is an immutable checkout of revision ${sourceRevision} at ${tempRoot}; read files there, not in other worktrees`, '--append-system-prompt', reviewStandardText], childEnv: { NANA_ROLE: 'reviewer', NANA_REVIEW_ROOT: tempRoot }, accept: reviewShaped });
+   } finally {
+     stopHeartbeat();
+     if (!r?.ok) release(adm.id);
+diff --git a/packages/nana-pack/prompts/builder-preamble.md b/packages/nana-pack/prompts/builder-preamble.md
+index a2c486dd..8f90f7ed 100644
+--- a/packages/nana-pack/prompts/builder-preamble.md
++++ b/packages/nana-pack/prompts/builder-preamble.md
+@@ -2,17 +2,33 @@
+ 
+ You are a builder running in the verified lane worktree: {{WORKTREE}} on branch {{BRANCH}}.
+ 
++Scope
+ - Work only in that worktree. Commit on its lane branch with explicit paths and a message file written under `$TMPDIR`, never inside the worktree.
++- Never edit `HANDOFF.md` or session archives.
++- New requirement rows take IDs only from the range your brief names.
++- A findings list is closures only.
++- Never start model sessions or subagents.
++- Never run pnpm, npm, or npx install, exec, add, or dlx at a worktree root; render a template project into a temp directory and use that project's toolchain there.
++- Keep gate-trigger text out of bash command strings.
++
++Tests
+ - Follow requirement diff → tagged tests → code.
++- Wrong code first: run each new test against the obvious wrong implementation and see it fail before you write the code.
+ - Mutation proof breaks the CODE, never inverts the assertion.
+-- A findings list is closures only.
++- Fix the class, not the named example: cover every alias, option form and input shape the rule names.
++- A test harness awaits every async case under a per-case limit.
++- A change that reads text line by line gets CRLF, trailing space or tab, and no-final-newline cases.
+ - No test writes the repository it runs in; put fixtures in the OS temp directory.
++- No suite test runs, imports or copies a seat script.
++- Never delete a test your brief does not name.
++
++Before you report
++- Each commit follows a green run of the tests your change touches; your last commit follows a green full suite.
+ - Run the repository's full suite as its `AGENTS.md` says, including one machine lock when the repo declares one. Read every exit code standalone; no pipe before `&&` or a commit.
+-- Keep gate-trigger text out of bash command strings.
+-- Never start model sessions or subagents.
+-- Never edit `HANDOFF.md` or session archives.
+-- Never run pnpm, npm, or npx install, exec, add, or dlx at a worktree root; render a template project into a temp directory and use that project's toolchain there.
++- Run every seat check your brief names on your last commit. DONE means each one passes; a title check passes only at `0 missing`.
++- Send long script output to a committed file and paste only the lines your brief asks for.
++- When your brief asks for CI, read the finished run once and report. Do not wait for another notification.
+ 
+ Report shape:
+ First line: `VERDICT: DONE`, `VERDICT: PARTIAL` or `VERDICT: BLOCKED`.
+-Then commits; per item, files, rows, mutation pairs, commands and exit codes; the suite summary line; and what was not done.
++Then commits; per item, files, rows, mutation pairs, commands and exit codes; the suite summary line with its check count; and what was not done.
+diff --git a/packages/nana-pack/prompts/review-standard.md b/packages/nana-pack/prompts/review-standard.md
+new file mode 100644
+index 00000000..aedbe2d7
+--- /dev/null
++++ b/packages/nana-pack/prompts/review-standard.md
+@@ -0,0 +1,3 @@
++Classify each finding MUST, SHOULD or NOTE. A MUST names a realistic input under the brief's threat model and a consequence that matters: data lost or corrupted, a security or review boundary bypassed in practice, wrong output someone acts on, a broken install or hook, or a regression of behaviour main has today. If you cannot name both, the finding is a SHOULD or NOTE. Contrived inputs, rare edge cases, wording, citation bookkeeping and gaps in test evidence are SHOULD or NOTE.
++A confirmation round reviews only the change since the revision the brief names as the last round, and whether the named MUSTs are closed.
++The last line of your answer is exactly `VERDICT: LAND` when no MUST stands, or `VERDICT: SEND-BACK` when one does, optionally followed by a score such as 9/10. Do not use LAND-WITH-FIXES. Write no other verdict line, except an identical one on the first line when the brief asks for it.
+diff --git a/packages/nana-pack/tests/immutable-review.test.mjs b/packages/nana-pack/tests/immutable-review.test.mjs
+index 18860015..3c267df8 100644
+--- a/packages/nana-pack/tests/immutable-review.test.mjs
++++ b/packages/nana-pack/tests/immutable-review.test.mjs
+@@ -20,9 +20,13 @@ const root = fs.realpathSync(tmpDir(path.join(os.tmpdir(), "immutable-review-tes
+ const fakeBin = path.join(root, "fake-bin");
+ fs.mkdirSync(fakeBin);
+ const fakePi = path.join(fakeBin, "pi");
++// The observed argv ("$*") may itself carry embedded newlines once an appended system prompt is
++// multi-line text (R-1105): write it as the file's tail, after exactly three header lines, so a
++// reader can split the header and rejoin the remainder, rather than one blind split("\n").
+ fs.writeFileSync(fakePi, `#!/bin/sh
+ printf '%s\\n' "$$" > "$OBSERVE_PID"
+-printf '%s\\n%s\\n%s\\n%s\\n' "$PWD" "$NANA_REVIEW_ROOT" "$NANA_ROLE" "$*" > "$OBSERVE"
++printf '%s\\n%s\\n%s\\n' "$PWD" "$NANA_REVIEW_ROOT" "$NANA_ROLE" > "$OBSERVE"
++printf '%s' "$*" >> "$OBSERVE"
+ while [ -n "$WAIT_FOR" ] && [ ! -e "$WAIT_FOR" ]; do sleep 0.05; done
+ case "$MODE" in fail) exit 1;; stall) exec sleep 30;; *) echo 'VERDICT: LAND';; esac
+ `);
+@@ -83,7 +87,10 @@ const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+ const OBSERVE_WAIT_ITERATIONS = 200; // chosen: five seconds lets the child record launch state on loaded CI.
+ for (let i = 0; i < OBSERVE_WAIT_ITERATIONS && !fs.existsSync(observe); i++) await delay(25);
+ const launched = fs.existsSync(observe);
+-let observed = launched ? fs.readFileSync(observe, "utf8").trim().split("\n") : [];
++// Header is exactly three lines (cwd, NANA_REVIEW_ROOT, NANA_ROLE); the remainder is the raw
++// argv tail, rejoined verbatim even when it carries its own embedded newlines (R-1105).
++const observedParts = launched ? fs.readFileSync(observe, "utf8").split("\n") : [];
++let observed = launched ? [observedParts[0], observedParts[1], observedParts[2], observedParts.slice(3).join("\n")] : [];
+ const checkout = observed[0];
+ const snapshotCorrect = launched && fs.existsSync(observePid) && /^\d+\n?$/.test(fs.readFileSync(observePid, "utf8")) && fs.realpathSync(checkout) === fs.realpathSync(observed[1]) && observed[2] === "reviewer" &&
+   observed[3].includes(`Your cwd is an immutable checkout of revision ${revision} at ${observed[1]}; read files there, not in other worktrees`) &&
+@@ -106,6 +113,17 @@ const worktreesAfterSuccess = git(repo, "worktree", "list", "--porcelain");
+ // req: R-968
+ // req: R-974
+ check("dirty working state is reproduced exactly and reviewer runs in the immutable checkout", result === 0 && snapshotCorrect && row?.revision === revision, JSON.stringify({ result, observed, row, revision }));
++const standardPath = path.join(bin, "..", "prompts", "review-standard.md");
++const standardText = fs.readFileSync(standardPath, "utf8").trim();
++const argvStr = observed[3] ?? "";
++const immutableSentence = `Your cwd is an immutable checkout of revision ${revision} at ${observed[1]}; read files there, not in other worktrees`;
++const idxImmutable = argvStr.indexOf(immutableSentence);
++const idxStandard = standardText ? argvStr.indexOf(standardText) : -1;
++const standardOccurrences = standardText ? argvStr.split(standardText).length - 1 : 0;
++// req: R-1105
++check("pi-review appends the review standard text once after the immutable sentence",
++  launched && standardOccurrences === 1 && idxImmutable >= 0 && idxStandard > idxImmutable && !argvStr.includes("review-standard.md"),
++  JSON.stringify({ standardOccurrences, idxImmutable, idxStandard }));
+ // req: R-970
+ check("pi-review records its provider, model, actual attempts and duration",
+   row?.provider === "openai-codex" && row?.model === "gpt-5.6-sol" && row?.attempts === 1 && Number.isFinite(row?.durationMs) &&
+diff --git a/packages/nana-pack/tests/requirements-tree.test.mjs b/packages/nana-pack/tests/requirements-tree.test.mjs
+index 1b09c772..4af4b7ff 100644
+--- a/packages/nana-pack/tests/requirement

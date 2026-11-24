@@ -1,0 +1,35 @@
+297ce134753225136af1f54b4860b186feb308f4
+Mon Oct 19 08:00:51 2026 -0400
+win-gate-tmp: real temp roots, pi's own path forms, native spelling (green)
+
+Fixes the three bugs commit 2's tests exposed in nana-gate.ts's lane write
+guard: /tmp is no longer added as an extra Windows root (it is kept only
+on macOS and Linux); realOut resolves a target through resolveToolPath
+first, so `~`, `@` and file:// forms are judged at the path pi's own
+edit/write tools actually write them to, not at a literal path under cwd;
+and the lane root, each temp root and the target's deepest existing
+ancestor all fold through native realpath (falling back to the plain
+call when native throws), so a differently-cased or 8.3-spelled target
+resolves to the same real path pi would write to.
+
+R-1430 to R-1433 flip to implemented, evidence the new tests. Updated the
+lane-guard paragraph in packages/nana-pack/README.md to match: /tmp counts
+only on macOS and Linux, targets are judged where pi writes them, and TMP
+is never read when it differs from TEMP (known gap, unchanged).
+
+packages/nana-pack/tests/lane-write-guard.test.mjs: 13 PASS (9 existing,
+4 new), 1 pair-level SKIP (R-1432's OS-spelling pair: the lane root was
+already canonical, equal strings), 0 FAIL, no control SKIP. gate-corpus
+227, gate-policy-paths 93, gate-status 23, requirements-tree 89: all
+unchanged, all PASS. map:check, readme:check and requirements-trace.mjs
+clean.
+
+Mutation proof (wrong code tried on a scratch copy, then reverted):
+native realpath on the roots only -> R-1431 and R-1432 fail; the lane
+root left on plain realpath -> R-1432 fails; /tmp dropped on every
+platform -> R-1430 fails; path.resolve(cwd, target) kept (no
+resolveToolPath) -> R-1433 fails; every ~, @, file:// target refused
+outright -> R-1433 fails (its lane-path regression guards break).
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+

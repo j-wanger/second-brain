@@ -1,0 +1,17 @@
+e70ec9a3159af0800fa70dd22d6b381e9085b153
+Thu Oct 15 11:38:06 2026 -0400
+lift: T4 and T31 use fixtures out of ID order, so a sort-by-ID mutation changes their bytes
+
+Both T4's and T31's shared flatLedger() fixture happens to list rows in ascending ID
+order already, so apply()'s "sort a leaf by ID" mutation (1/5) reproduced the same
+output and survived. Each test now swaps R-001 and R-002 physically before lifting (a
+local edit, not a change to the shared flatLedger() fixture other tests depend on). T4
+also gains a row with trailing whitespace at the very end of its line, outside any cell
+(1/4) -- a line-end trim catches only that shape, not the existing in-cell trailing
+space. Hand-verified both mutations now red the suite (1/5 reds through both T4 and
+T31; a bonus: 3/11's "identity mapping lists rows sorted by ID" likely reds through the
+same T31 fixture too, not yet separately confirmed).
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_017csAddct6odxmmjefavpCV
+

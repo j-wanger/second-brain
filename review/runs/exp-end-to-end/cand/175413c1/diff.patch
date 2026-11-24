@@ -1,0 +1,164 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index b3fcd21a..90c8e4b2 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -3140,7 +3140,7 @@ Reads: A-009 · packages/nana-pack/lib/suite-records.mjs
+ | R-3850 | Every collected test file shall belong to exactly one named pack, with an unassigned file failing land by name. | implemented | `packages/nana-pack/tests/test-packs.test.mjs::M1: every collected file has exactly one pack and omissions name the file` |
+ | R-3851 | Pack runs shall execute exactly their selected files, selecting module tests by import or launch reach, blind reach and watch hits, lane release tests individually by import or launch reach or template-input watches (copier.yml, templates/** and scripts/template-*.mjs), retaining setup-tail's existing lane selection, plus every changed collected nonmanual test, with recorded selection reasons checked by the CI reader. | implemented | `packages/nana-pack/tests/test-packs-runner.test.mjs::M2: pack execution selects exact land and affected module paths with reasons`; `packages/nana-pack/tests/test-packs-runner.test.mjs::M11: acceptance-win-cmd replay selects edited release tests and release import callers`; `packages/nana-pack/tests/test-packs-runner.test.mjs::M12: ci-wait replay selects and proves the edited main-pack test`; `packages/nana-pack/tests/test-packs-ci.test.mjs::M4: PR CI selects macOS packs release watches and cancellation while main runs every OS` |
+ | R-3852 | If diff or graph reading fails or a fail-safe path changes, the selector shall run the entire module pack and print the cause. | implemented | `packages/nana-pack/tests/test-packs-runner.test.mjs::M3: unreadable diffs graph errors and policy changes run all module files` |
+-| R-3853 | CI shall run land and affected module tests on macOS PRs, adding only individually selected release files for setup paths, release-test edits and graph dependencies (setup-tail retains its existing coverage triggers), adding every release file for a fail-safe lane including one whose diff cannot be read, and cancelling superseded PRs, while main runs land, main, module and retire on all platforms without cancellation. | implemented | `packages/nana-pack/tests/test-packs-ci.test.mjs::M4: PR CI selects macOS packs release watches and cancellation while main runs every OS`; `packages/nana-pack/tests/test-packs-runner.test.mjs::M11: acceptance-win-cmd replay selects edited release tests and release import callers`; `packages/nana-pack/tests/test-packs-ci.test.mjs::M4b: fail-safe policy and unreadable diff lanes select every release file` |
++| R-3853 | CI shall run land and affected module tests on macOS PRs, adding only individually selected release files for setup paths, release-test edits and graph dependencies (setup-tail retains its existing coverage triggers), adding every release file for a lane with an execution-path change or unreadable diff or graph, keeping the setup-tail hold for a selection-path fail-safe, and cancelling superseded PRs, while main runs land, main, module and retire on all platforms without cancellation. | implemented | `packages/nana-pack/tests/test-packs-ci.test.mjs::M4: PR CI selects macOS packs release watches and cancellation while main runs every OS`; `packages/nana-pack/tests/test-packs-runner.test.mjs::M11: acceptance-win-cmd replay selects edited release tests and release import callers`; `packages/nana-pack/tests/test-packs-ci.test.mjs::M4b: fail-safe policy and unreadable diff lanes select every release file`; `packages/nana-pack/tests/test-packs-ci.test.mjs::M4c: selection-only fail-safe retains setup-tail without slow release files` |
+ | R-3854 | The land suite proof shall accept complete successful lane pack records including land and module selection, while refusing ordinary filtered runs and pack records without land. | implemented | `packages/nana-pack/tests/test-packs-ci.test.mjs::M5: land accepts complete lane pack records and refuses filtered or landless proof` |
+ | R-3855 | The land pack shall guard every core capability named in the ci-packs design and critic. | implemented | `packages/nana-pack/tests/test-packs-core.test.mjs::M6: all core capabilities have land guards`; code-map's in-process check moves to the module pack; check:lane and CI still run map:check directly. |
+ | R-3856 | Pack argument prefixes, pack names, watch globs and fail-safe paths shall carry provenance and be pinned by a test naming this row, with collection policy frozen. | untested | Coverage removed; behavior stays. |
+diff --git a/packages/nana-pack/README.md b/packages/nana-pack/README.md
+index 6db6ae02..12e7ffca 100644
+--- a/packages/nana-pack/README.md
++++ b/packages/nana-pack/README.md
+@@ -262,7 +262,7 @@ so a verdict written before a last tool call may be absent from the output.
+ Feature branches (`feat/**`) run CI on their pushed tip, even when conflicts prevent GitHub's PR trigger.
+ Same-repository feature PR jobs skip; non-feature and fork PRs retain their own head-tip CI.
+ Both paths run macOS and advisory Linux lane packs plus macOS ceiling/floor install checks.
+-The lane also runs its selected test files on Windows, using the same land/module packs and `--changed-from=origin/main` as macOS. A fail-safe lane runs every release file, including when its diff cannot be read.
++The lane also runs its selected test files on Windows, using the same land/module packs and `--changed-from=origin/main` as macOS. A lane runs every release file for an execution-path change (scripts/test.mjs, packages/nana-pack/lib/test-runner-config.mjs or package.json), an unreadable diff or an unreadable graph. A selection-path fail-safe keeps individual release selection and the setup-tail hold (M4b and M4c in tests/test-packs-ci.test.mjs).
+ Selection includes changed tests and any collected nonmanual test whose text names a changed path's basename, including added, renamed and deleted paths.
+ For changed files under any `bin/` or `scripts/` folder, it also matches the basename without its last extension as an escaped whole word (`\b<stem>\b`), when that stem has at least 6 characters and is not followed directly by `/` or `\` (`(?![/\\])`); a following space still matches.
+ The declared hub basenames README.md, REQUIREMENTS.md, AGENTS.md and HANDOFF.md do not trigger name matching.
+diff --git a/packages/nana-pack/lib/test-packs-config.mjs b/packages/nana-pack/lib/test-packs-config.mjs
+index 31702ee3..788eaeb9 100644
+--- a/packages/nana-pack/lib/test-packs-config.mjs
++++ b/packages/nana-pack/lib/test-packs-config.mjs
+@@ -243,8 +243,12 @@ export const TEST_PACKS = Object.freeze({
+ 
+ /** Fail closed rather than silently dropping a newly collected file. */
+ export function packProblems(files, membership = TEST_PACKS) {
+-  return files.filter(file => typeof membership[file] !== "string" || !PACK_NAMES.includes(membership[file]))
+-    .map(file => `test pack missing or ambiguous: ${file}`);
++  return [
++    ...files.filter(file => typeof membership[file] !== "string" || !PACK_NAMES.includes(membership[file]))
++      .map(file => `test pack missing or ambiguous: ${file}`),
++    ...EXECUTION_FAIL_SAFE_PATHS.filter(file => !Object.hasOwn(FAIL_SAFE_PATHS, file))
++      .map(file => `execution fail-safe path missing from FAIL_SAFE_PATHS: ${file}`),
++  ];
+ }
+ 
+ // contract (ci-packs M7, R-3856), chosen 2026-11-07: text readers have no import edges.
+@@ -272,6 +276,12 @@ export const FAIL_SAFE_PATHS = Object.freeze({
+   "package.json": "contract R-3856: runner command",
+   "code-map.config.json": "contract R-3856: graph configuration",
+ });
++// chosen (R-3853), 2026-11-12, release-failsafe build 2: execution paths; slow-tests review SHOULD-1
++export const EXECUTION_FAIL_SAFE_PATHS = Object.freeze([
++  "scripts/test.mjs",
++  "packages/nana-pack/lib/test-runner-config.mjs",
++  "package.json",
++]);
+ // contract (R-3851, R-3853), chosen 2026-11-12: retain setup-tail's only Windows
+ // execution route, including the old release-pack triggers, without promoting other files.
+ export const RELEASE_COVERAGE_HOLDS = Object.freeze({
+diff --git a/packages/nana-pack/tests/test-packs-ci.test.mjs b/packages/nana-pack/tests/test-packs-ci.test.mjs
+index 24e7afc9..e3de19ec 100644
+--- a/packages/nana-pack/tests/test-packs-ci.test.mjs
++++ b/packages/nana-pack/tests/test-packs-ci.test.mjs
+@@ -2,7 +2,7 @@
+  * @module packages/nana-pack/tests/test-packs-ci.test.mjs
+  * @purpose Pin event-specific CI packs and every pack-record consumer through real runner output.
+  * @inputs Workflow, pack membership, copied runner fixtures and injected GitHub artifact transport.
+- * @outputs Five awaited bounded must-meet verdicts.
++ * @outputs Six awaited bounded must-meet verdicts.
+  * @effects disk (OS temp only), process (runner and git children).
+  * @errors Failed assertions set exit 1.
+  */
+@@ -88,14 +88,30 @@ await check("M4b: fail-safe policy and unreadable diff lanes select every releas
+   const { repoGraph } = await import("../../../scripts/code-map.mjs");
+   const membership = Object.fromEntries(Object.entries(TEST_PACKS).filter(([, pack]) => pack === "release"));
+   const files = Object.keys(membership);
+-  for (const readDiff of [() => ["packages/nana-pack/lib/test-runner-config.mjs"], () => { throw new Error("diff unavailable"); }]) {
+-    const selected = await selectPackFiles({ root: REPO, files, membership, packs: ["land", "module"], changedFrom: "main", readDiff, makeGraph: () => repoGraph(REPO) });
++  const selectionPath = "packages/nana-pack/lib/test-packs-config.mjs";
++  const cases = [
++    ...["packages/nana-pack/lib/test-runner-config.mjs", "scripts/test.mjs", "package.json"].map(file => ({ readDiff: () => [selectionPath, file] })),
++    { readDiff: () => { throw new Error("diff unavailable"); } },
++    { readDiff: () => [selectionPath], makeGraph: () => { throw new Error("graph unavailable"); } },
++  ];
++  for (const { readDiff, makeGraph = () => repoGraph(REPO) } of cases) {
++    const selected = await selectPackFiles({ root: REPO, files, membership, packs: ["land", "module"], changedFrom: "main", readDiff, makeGraph });
+     assert(selected.selection.failSafe);
+     assert.deepEqual(selected.files.sort(), [...files].sort());
+     assert.deepEqual(selected.selection.release.map(item => item.path).sort(), [...files].sort());
+     assert(selected.selection.release.every(item => item.reasons.includes(`fail-safe: ${selected.selection.failSafe}`)));
+   }
+ });
++// req: R-3853
++await check("M4c: selection-only fail-safe retains setup-tail without slow release files", async () => {
++  const { selectPackFiles } = await import("../../../scripts/test-packs.mjs");
++  const { repoGraph } = await import("../../../scripts/code-map.mjs");
++  const membership = Object.fromEntries(Object.entries(TEST_PACKS).filter(([, pack]) => pack === "release"));
++  const selected = await selectPackFiles({ root: REPO, files: Object.keys(membership), membership, packs: ["land", "module"], changedFrom: "main", readDiff: () => ["packages/nana-pack/lib/test-packs-config.mjs"], makeGraph: () => repoGraph(REPO) });
++  assert.equal(selected.selection.failSafe, "policy path changed: packages/nana-pack/lib/test-packs-config.mjs");
++  assert.deepEqual(selected.files, ["packages/nana-setup/tests/setup-tail.test.mjs"]);
++  assert.deepEqual(selected.selection.release, [{ path: "packages/nana-setup/tests/setup-tail.test.mjs", reasons: [`coverage hold: fail-safe: ${selected.selection.failSafe}`] }]);
++});
+ // req: R-3854
+ await check("M5: land accepts complete lane pack records and refuses filtered or landless proof", () => {
+   const { root } = runnerFixture("proof");
+diff --git a/scripts/test-packs.mjs b/scripts/test-packs.mjs
+index c73d495a..7b08c79f 100644
+--- a/scripts/test-packs.mjs
++++ b/scripts/test-packs.mjs
+@@ -11,7 +11,7 @@ import { readFileSync } from "node:fs";
+ import path from "node:path";
+ import { CI_READ_TIMEOUT_MS, CHILD_OUTPUT_MAX_BYTES } from "../packages/nana-pack/lib/land-config.mjs";
+ import { globMatch } from "./glob-match.mjs";
+-import { TEST_PACKS, PACK_NAMES, WATCH_GLOBS, FAIL_SAFE_PATHS, RELEASE_GLOBS, RELEASE_COVERAGE_HOLDS, NAME_MATCH_HUBS, NAME_MATCH_STEM_FOLDERS, NAME_MATCH_STEM_MIN_LENGTH, packProblems } from "../packages/nana-pack/lib/test-packs-config.mjs";
++import { TEST_PACKS, PACK_NAMES, WATCH_GLOBS, FAIL_SAFE_PATHS, EXECUTION_FAIL_SAFE_PATHS, RELEASE_GLOBS, RELEASE_COVERAGE_HOLDS, NAME_MATCH_HUBS, NAME_MATCH_STEM_FOLDERS, NAME_MATCH_STEM_MIN_LENGTH, packProblems } from "../packages/nana-pack/lib/test-packs-config.mjs";
+ 
+ /** Read deduplicated paths from the merge base to the working tree, including untracked non-ignored files; NULs preserve whitespace in paths. */
+ export function changedPaths(root, ref) {
+@@ -45,11 +45,13 @@ export async function selectPackFiles({ root, files, packs, changedFrom = null,
+   const reasons = new Map();
+   const add = (file, reason, target = reasons) => { if (!target.has(file)) target.set(file, new Set()); target.get(file).add(reason); };
+   const all = reason => { for (const file of moduleFiles) add(file, reason); };
++  let unreadableInput = false;
+   if (changedFrom) {
+     try { selection.changedPaths = readDiff(root, changedFrom); }
+     catch (error) {
+       if (changedTestsOnly) throw error;
+       selection.failSafe = error.message;
++      unreadableInput = true;
+     }
+   }
+   const changedTests = new Set(selection.changedPaths.filter(file => files.includes(file) && membership[file] !== "manual"));
+@@ -74,7 +76,8 @@ export async function selectPackFiles({ root, files, packs, changedFrom = null,
+   }
+   const nameMatches = new Set(selection.nameMatches.map(item => item.path));
+   if (changedTestsOnly) return { packs: [], selection, files: files.filter(file => changedTests.has(file) || nameMatches.has(file)) };
+-  // Setup edits add only individually selected release files; a fail-safe lane adds every release file.
++  // Lanes promote every release file only for execution changes or unreadable inputs;
++  // selection-only fail-safes keep individual selection and the setup-tail hold.
+   const lane = changedFrom && packs.includes("land") && packs.includes("module") && !packs.includes("main");
+   const releaseReasons = new Map();
+   const addRelease = (file, reason) => {
+@@ -112,12 +115,20 @@ export async function selectPackFiles({ root, files, packs, changedFrom = null,
+           }
+           for (const file of blindReach(graph)) if (moduleFiles.includes(file)) add(file, "blind reach");
+           for (const changed of selection.changedPaths) for (const glob of Object.keys(WATCH_GLOBS)) if (globMatch(glob, changed)) all(`watch glob ${glob}: ${changed}`);
+-        } catch { selection.failSafe ??= "graph could not be read"; }
++        } catch {
++          selection.failSafe ??= "graph could not be read";
++          unreadableInput = true;
++        }
+       }
+       if (selection.failSafe) { reasons.clear(); all(`fail-safe: ${selection.failSafe}`); }
+     }
+   }
+-  if (selection.failSafe) for (const file of files) addRelease(file, `fail-safe: ${selection.failSafe}`);
++  if (selection.failSafe) {
++    holdReleaseCoverage(`fail-safe: ${selection.failSafe}`);
++    if (unreadableInput || selection.changedPaths.some(file => EXECUTION_FAIL_SAFE_PATHS.includes(file))) {
++      for (const file of files) addRelease(file, `fail-safe: ${selection.failSafe}`);
++    }
++  }
+   selection.release = [...releaseReasons].sort(([a], [b]) => a.localeCompare(b)).map(([path, reasons]) => ({ path, reasons: [...reasons] }));
+   selection.module = [...reasons].sort(([a], [b]) => a.localeCompare(b)).map(([path, reasons]) => ({ path, reasons: [...reasons] }));
+   return { packs, selection, files: files.filter(file => changedTests.has(file) || nameMatches.has(file) || releaseReasons.has(file) || (packs.includes(membership[file]) && (membership[file] !== "module" || reasons.has(file)))) };

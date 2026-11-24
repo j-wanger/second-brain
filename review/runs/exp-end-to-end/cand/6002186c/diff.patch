@@ -1,0 +1,242 @@
+diff --cc AGENTS.md
+index cb70b0b1,ec321625..4486cf70
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@@ -90,10 -90,10 +90,10 @@@ pi deliberately has no user-level `AGEN
+  ### Working pattern
+  
+  - Default worktree root: `~/<repo>-wt/<lane>`; branch: `feat/<lane>`, based on main. One writer per worktree.
+- - Review corpus: `docs/reviews/<lane>-<date>/`. Builder launcher: `pi-worker`; reviewer launcher: `pi-review`.
++ - Review corpus: `docs/reviews/<lane>-<date>/`. Builder launcher: `pi-worker --lane <name> --brief <file>`; reviewer launcher: `pi-review`.
+  - Review ladder: package reviewer, then land reviewer when blast radius warrants both. Maximum three rounds per item; a different model lineage reviews the work.
+ -- Land checklist: resolve review findings or record residuals at point of use; run map, README, and locked full-suite checks; commit explicit paths and report evidence.
+ +- Land checklist: resolve review findings or record residuals at point of use; use `nana-land` with a clean `main` checkout and clean source, verified review rounds, and the suite on the reviewed tip; rerun the suite if either checkout changes, and rely on the helper's immediate pre-merge checks, ff-only merge, and containment verification. Cleanup is a separate operation, only for a clean `feat/<lane>` worktree contained in `main`. Then run map, README, and locked full-suite checks; commit explicit paths and report evidence.
+- - **Local overrides to fill in:** worktree root and branch convention; corpus root; builder/reviewer launchers and roster; review-round cap; lineage constraints; land checklist and UI/test exemptions.
++ - Project-specific overrides belong in that project's own section AFTER this marker region; `nana-setup project` replaces everything between the markers.
+  <!-- nana:working-under-nana-pi end -->
+  
+  ### Requirements-first
+diff --cc docs/code-map.md
+index bfb5a4e6,3ce8fe9b..dece1ffe
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@@ -5,7 -5,7 +5,7 @@@ contract header at the top of each modu
+  and the code disagree (G-009, G-010). `npm run map:impact <file...>` prints a
+  change's transitive callers and callees (G-011).
+  
+- Covers `scripts`, `apps/desk`, `apps/bench`, `packages/nana-pack/lib`, `packages/nana-pack/bin`, `packages/nana-pack/extensions`, `packages/nana-knowledge/lib`, `packages/nana-knowledge/bin`, `packages/nana-knowledge/extensions`, `packages/nana-stage/lib`, `packages/nana-stage/extensions`, `packages/nana-setup/lib`, `packages/nana-setup/bin`, `packages/nana-setup/claude/hooks`, `packages/nana-pack/tests`, `packages/nana-knowledge/tests`, `packages/nana-stage/tests`, `packages/nana-setup/tests`, `apps/desk/test`, `apps/bench/test` — 202 modules, as declared in
+ -Covers `scripts`, `apps/desk`, `apps/bench`, `packages/nana-pack/lib`, `packages/nana-pack/bin`, `packages/nana-pack/extensions`, `packages/nana-knowledge/lib`, `packages/nana-knowledge/bin`, `packages/nana-knowledge/extensions`, `packages/nana-stage/lib`, `packages/nana-stage/extensions`, `packages/nana-setup/lib`, `packages/nana-setup/bin`, `packages/nana-setup/claude/hooks`, `packages/nana-pack/tests`, `packages/nana-knowledge/tests`, `packages/nana-stage/tests`, `packages/nana-setup/tests`, `apps/desk/test`, `apps/bench/test` — 203 modules, as declared in
+++Covers `scripts`, `apps/desk`, `apps/bench`, `packages/nana-pack/lib`, `packages/nana-pack/bin`, `packages/nana-pack/extensions`, `packages/nana-knowledge/lib`, `packages/nana-knowledge/bin`, `packages/nana-knowledge/extensions`, `packages/nana-stage/lib`, `packages/nana-stage/extensions`, `packages/nana-setup/lib`, `packages/nana-setup/bin`, `packages/nana-setup/claude/hooks`, `packages/nana-pack/tests`, `packages/nana-knowledge/tests`, `packages/nana-stage/tests`, `packages/nana-setup/tests`, `apps/desk/test`, `apps/bench/test` — 205 modules, as declared in
+  `code-map.config.json`.
+  
+  **Layer direction** (G-007): a module may import from its own layer or the one
+@@@ -1414,16 -1414,16 +1424,26 @@@ The pi extension pack, the knowledge pu
+  - **callers** — —
+  - **callees** — `packages/nana-pack/tests/tmp-dir.mjs`
+  
+ +### `packages/nana-pack/tests/land.test.mjs`
+ +
+ +- **purpose** — Pins the land helper's review checks, suite-before-merge order and safe cleanup.
+ +- **inputs** — nana-land.mjs and isolated temporary git repositories.
+ +- **outputs** — PASS/FAIL lines and a nonzero exit when a land contract fails.
+ +- **effects** — disk (temporary test repositories).
+ +- **errors** — Failed checks exit nonzero; unexpected exceptions fail the process.
+ +- **callers** — —
+ +- **callees** — `packages/nana-pack/bin/nana-land.mjs`, `packages/nana-pack/tests/tmp-dir.mjs`
+ +
++ ### `packages/nana-pack/tests/lane-write-guard.test.mjs`
++ 
++ - **purpose** — Pins the opt-in lane write boundary across traversal, symlink, missing-target, and unset-root cases.
++ - **inputs** — nana-gate, temporary worktree and outside directories
++ - **outputs** — named PASS/FAIL checks
++ - **effects** — disk (OS temp fixtures), process (environment)
++ - **errors** — failed assertions exit nonzero
++ - **callers** — —
++ - **callees** — `packages/nana-pack/extensions/nana-gate.ts`, `packages/nana-pack/tests/tmp-dir.mjs`
++ 
+  ### `packages/nana-pack/tests/lifecycle-reload.test.mjs`
+  
+  - **purpose** — Pins the `/reload-runtime` command the desk depends on — registered exactly once under a non-colliding name, carrying a description, and calling ctx.reload once
+@@@ -1571,9 -1571,19 +1591,19 @@@
+  - **outputs** — The created temporary directory path.
+  - **effects** — disk (creates and removes temporary directories), process (registers exit cleanup)
+  - **errors** — Propagates directory creation errors and ignores cleanup errors.
+- - **callers** — `packages/nana-pack/tests/adoption-producer.test.mjs`, `packages/nana-pack/tests/adoption-reader.test.mjs`, `packages/nana-pack/tests/agent-dir-config.test.mjs`, `packages/nana-pack/tests/agent-dir-hostile.test.mjs`, `packages/nana-pack/tests/agent-dir-parity.test.mjs`, `packages/nana-pack/tests/agent-dir-var-spellings.test.mjs`, `packages/nana-pack/tests/bounded-read.test.mjs`, `packages/nana-pack/tests/code-map.test.mjs`, `packages/nana-pack/tests/config-display-text.test.mjs`, `packages/nana-pack/tests/config-gate-fallback.test.mjs`, `packages/nana-pack/tests/config-handlers-malformed.test.mjs`, `packages/nana-pack/tests/config-normalize.test.mjs`, `packages/nana-pack/tests/config-project-gate-fallback.test.mjs`, `packages/nana-pack/tests/config-trust.test.mjs`, `packages/nana-pack/tests/display-surfaces.test.mjs`, `packages/nana-pack/tests/frontier.test.mjs`, `packages/nana-pack/tests/gate-config-robustness.test.mjs`, `packages/nana-pack/tests/gate-corpus.test.mjs`, `packages/nana-pack/tests/gate-policy-paths.test.mjs`, `packages/nana-pack/tests/gate-self-protection.test.mjs`, `packages/nana-pack/tests/gate-status.test.mjs`, `packages/nana-pack/tests/gate-survives-mutation.test.mjs`, `packages/nana-pack/tests/handoff-artifact.test.mjs`, `packages/nana-pack/tests/handoff-staleness.test.mjs`, `packages/nana-pack/tests/handoff-store.test.mjs`, `packages/nana-pack/tests/handoff-symlink.test.mjs`, `packages/nana-pack/tests/handoff-trust.test.mjs`, `packages/nana-pack/tests/handoff-writer-role.test.mjs`, `packages/nana-pack/tests/immutable-review.test.mjs`, `packages/nana-pack/tests/land.test.mjs`, `packages/nana-pack/tests/lifecycle-reload.test.mjs`, `packages/nana-pack/tests/notify-fallback.test.mjs`, `packages/nana-pack/tests/objective-golden.test.mjs`, `packages/nana-pack/tests/objective-injection.test.mjs`, `packages/nana-pack/tests/pipe-guard.test.mjs`, `packages/nana-pack/tests/post-edit-file-queue.test.mjs`, `packages/nana-pack/tests/post-edit-hardening.test.mjs`, `packages/nana-pack/tests/post-edit-status.test.mjs`, `packages/nana-pack/tests/readme-check.test.mjs`, `packages/nana-pack/tests/requirements-trace.test.mjs`, `packages/nana-pack/tests/review-ledger.test.mjs`, `packages/nana-pack/tests/templates-render.test.mjs`, `packages/nana-pack/tests/test-runner.test.mjs`, `packages/nana-pack/tests/writing-check.test.mjs`, `packages/nana-pack/tests/writing-injection.test.mjs`, `packages/nana-pack/tests/writing-trial-extractor.test.mjs`
+ -- **callers** — `packages/nana-pack/tests/adoption-producer.test.mjs`, `packages/nana-pack/tests/adoption-reader.test.mjs`, `packages/nana-pack/tests/agent-dir-config.test.mjs`, `packages/nana-pack/tests/agent-dir-hostile.test.mjs`, `packages/nana-pack/tests/agent-dir-parity.test.mjs`, `packages/nana-pack/tests/agent-dir-var-spellings.test.mjs`, `packages/nana-pack/tests/bounded-read.test.mjs`, `packages/nana-pack/tests/code-map.test.mjs`, `packages/nana-pack/tests/config-display-text.test.mjs`, `packages/nana-pack/tests/config-gate-fallback.test.mjs`, `packages/nana-pack/tests/config-handlers-malformed.test.mjs`, `packages/nana-pack/tests/config-normalize.test.mjs`, `packages/nana-pack/tests/config-project-gate-fallback.test.mjs`, `packages/nana-pack/tests/config-trust.test.mjs`, `packages/nana-pack/tests/display-surfaces.test.mjs`, `packages/nana-pack/tests/frontier.test.mjs`, `packages/nana-pack/tests/gate-config-robustness.test.mjs`, `packages/nana-pack/tests/gate-corpus.test.mjs`, `packages/nana-pack/tests/gate-policy-paths.test.mjs`, `packages/nana-pack/tests/gate-self-protection.test.mjs`, `packages/nana-pack/tests/gate-status.test.mjs`, `packages/nana-pack/tests/gate-survives-mutation.test.mjs`, `packages/nana-pack/tests/handoff-artifact.test.mjs`, `packages/nana-pack/tests/handoff-staleness.test.mjs`, `packages/nana-pack/tests/handoff-store.test.mjs`, `packages/nana-pack/tests/handoff-symlink.test.mjs`, `packages/nana-pack/tests/handoff-trust.test.mjs`, `packages/nana-pack/tests/handoff-writer-role.test.mjs`, `packages/nana-pack/tests/immutable-review.test.mjs`, `packages/nana-pack/tests/lane-write-guard.test.mjs`, `packages/nana-pack/tests/lifecycle-reload.test.mjs`, `packages/nana-pack/tests/notify-fallback.test.mjs`, `packages/nana-pack/tests/objective-golden.test.mjs`, `packages/nana-pack/tests/objective-injection.test.mjs`, `packages/nana-pack/tests/pipe-guard.test.mjs`, `packages/nana-pack/tests/post-edit-file-queue.test.mjs`, `packages/nana-pack/tests/post-edit-hardening.test.mjs`, `packages/nana-pack/tests/post-edit-status.test.mjs`, `packages/nana-pack/tests/readme-check.test.mjs`, `packages/nana-pack/tests/requirements-trace.test.mjs`, `packages/nana-pack/tests/review-ledger.test.mjs`, `packages/nana-pack/tests/templates-render.test.mjs`, `packages/nana-pack/tests/test-runner.test.mjs`, `packages/nana-pack/tests/worker-lane.test.mjs`, `packages/nana-pack/tests/writing-check.test.mjs`, `packages/nana-pack/tests/writing-injection.test.mjs`, `packages/nana-pack/tests/writing-trial-extractor.test.mjs`
+++- **callers** — `packages/nana-pack/tests/adoption-producer.test.mjs`, `packages/nana-pack/tests/adoption-reader.test.mjs`, `packages/nana-pack/tests/agent-dir-config.test.mjs`, `packages/nana-pack/tests/agent-dir-hostile.test.mjs`, `packages/nana-pack/tests/agent-dir-parity.test.mjs`, `packages/nana-pack/tests/agent-dir-var-spellings.test.mjs`, `packages/nana-pack/tests/bounded-read.test.mjs`, `packages/nana-pack/tests/code-map.test.mjs`, `packages/nana-pack/tests/config-display-text.test.mjs`, `packages/nana-pack/tests/config-gate-fallback.test.mjs`, `packages/nana-pack/tests/config-handlers-malformed.test.mjs`, `packages/nana-pack/tests/config-normalize.test.mjs`, `packages/nana-pack/tests/config-project-gate-fallback.test.mjs`, `packages/nana-pack/tests/config-trust.test.mjs`, `packages/nana-pack/tests/display-surfaces.test.mjs`, `packages/nana-pack/tests/frontier.test.mjs`, `packages/nana-pack/tests/gate-config-robustness.test.mjs`, `packages/nana-pack/tests/gate-corpus.test.mjs`, `packages/nana-pack/tests/gate-policy-paths.test.mjs`, `packages/nana-pack/tests/gate-self-protection.test.mjs`, `packages/nana-pack/tests/gate-status.test.mjs`, `packages/nana-pack/tests/gate-survives-mutation.test.mjs`, `packages/nana-pack/tests/handoff-artifact.test.mjs`, `packages/nana-pack/tests/handoff-staleness.test.mjs`, `packages/nana-pack/tests/handoff-store.test.mjs`, `packages/nana-pack/tests/handoff-symlink.test.mjs`, `packages/nana-pack/tests/handoff-trust.test.mjs`, `packages/nana-pack/tests/handoff-writer-role.test.mjs`, `packages/nana-pack/tests/immutable-review.test.mjs`, `packages/nana-pack/tests/land.test.mjs`, `packages/nana-pack/tests/lane-write-guard.test.mjs`, `packages/nana-pack/tests/lifecycle-reload.test.mjs`, `packages/nana-pack/tests/notify-fallback.test.mjs`, `packages/nana-pack/tests/objective-golden.test.mjs`, `packages/nana-pack/tests/objective-injection.test.mjs`, `packages/nana-pack/tests/pipe-guard.test.mjs`, `packages/nana-pack/tests/post-edit-file-queue.test.mjs`, `packages/nana-pack/tests/post-edit-hardening.test.mjs`, `packages/nana-pack/tests/post-edit-status.test.mjs`, `packages/nana-pack/tests/readme-check.test.mjs`, `packages/nana-pack/tests/requirements-trace.test.mjs`, `packages/nana-pack/tests/review-ledger.test.mjs`, `packages/nana-pack/tests/templates-render.test.mjs`, `packages/nana-pack/tests/test-runner.test.mjs`, `packages/nana-pack/tests/worker-lane.test.mjs`, `packages/nana-pack/tests/writing-check.test.mjs`, `packages/nana-pack/tests/writing-injection.test.mjs`, `packages/nana-pack/tests/writing-trial-extractor.test.mjs`
+  - **callees** — —
+  
++ ### `packages/nana-pack/tests/worker-lane.test.mjs`
++ 
++ - **purpose** — Pins fail-closed lane verification, preamble delivery, and the sealed worker ceiling.
++ - **inputs** — pi-worker, a temporary git repository/worktree, and a stub pi executable
++ - **outputs** — named PASS/FAIL checks
++ - **effects** — disk (OS temp fixtures), process (git and worker subprocesses)
++ - **errors** — failed assertions exit nonzero
++ - **callers** — —
++ - **callees** — `packages/nana-pack/bin/worker-config.mjs`, `packages/nana-pack/tests/tmp-dir.mjs`
++ 
+  ### `packages/nana-pack/tests/writing-check.test.mjs`
+  
+  - **purpose** — Pins the writing checker: stdin and file labelling with correct per-line numbers, the four always-on checks (banned outside a code span), the two --report-only checks with whole-word verdict/identifier handling, Markdown-aware splitting, the summary's exact shape and cross-file verdict share, one seal per exported config value, and the always-0 exit — plus astra r1's four CLI mutations and an unpinned passive precision/recall fixture
+@@@ -1627,7 -1637,7 +1657,7 @@@
+  ### `packages/nana-setup/lib/doctor.mjs`
+  
+  - **purpose** — Judge one machine and return an ordered check list covering its setup surfaces and memory links.
+- - **inputs** — a layout from resolveLayout; opts.projectDir (default process.cwd()); NANA_SETUP_PLATFORM and PATH; on disk — <claudeHome>/hooks, rules (incl. nana-personal.md), skills, settings.json, nana-memory/shared/MEMORY.md, projects/<key>/memory, <piHome>/settings.json and nana-pack.json and the objective file it names, cwd/.pi/nana-pack.json and pi's trust store, <piHome>/extensions/subagent/config.json, <piHome>/agents/reviewer.md, <piHome>/npm/node_modules/pi-subagents/package.json, <piHome>/mcp.json, <knowledgeHome>/index.db, <binDir>/pi-review and nana-land, the LaunchAgents plist; `node -p process.versions.node` and `launchctl print`
+ -- **inputs** — a layout from resolveLayout; opts.projectDir (default process.cwd()); NANA_SETUP_PLATFORM and PATH; on disk — <claudeHome>/hooks, rules (incl. nana-personal.md), skills, settings.json, nana-memory/shared/MEMORY.md, projects/<key>/memory, <piHome>/settings.json and nana-pack.json and the objective file it names, cwd/.pi/nana-pack.json and pi's trust store, <piHome>/extensions/subagent/config.json, <piHome>/agents/reviewer.md, <piHome>/npm/node_modules/pi-subagents/package.json, <piHome>/mcp.json, <knowledgeHome>/index.db, <binDir>/pi-review and pi-worker, the LaunchAgents plist; `node -p process.versions.node` and `launchctl print`
+++- **inputs** — a layout from resolveLayout; opts.projectDir (default process.cwd()); NANA_SETUP_PLATFORM and PATH; on disk — <claudeHome>/hooks, rules (incl. nana-personal.md), skills, settings.json, nana-memory/shared/MEMORY.md, projects/<key>/memory, <piHome>/settings.json and nana-pack.json and the objective file it names, cwd/.pi/nana-pack.json and pi's trust store, <piHome>/extensions/subagent/config.json, <piHome>/agents/reviewer.md, <piHome>/npm/node_modules/pi-subagents/package.json, <piHome>/mcp.json, <knowledgeHome>/index.db, <binDir>/pi-review, pi-worker and nana-land, the LaunchAgents plist; `node -p process.versions.node` and `launchctl print`
+  - **outputs** — an array of { status, label, detail } rows; knowledgeIndexState(), memoryLinkState(); STATUS (ok | fail | note | warn); NODE_FLOOR ("22.18"); DESK_NODE_FLOOR ("22.19"); PI_SUBAGENTS_FLOOR ("0.75.0"); parsePlistValues(); nodeMeetsFloor(); versionAtLeast(); skillLinkState() { ok, detail }; projectFileState() { status, kind, detail }
+  - **effects** — disk (reads only), process (spawns node and launchctl to probe)
+  - **errors** — none thrown — a missing, unparseable or wrong-kind piece becomes a fail row, a cwd-relative PI_CODING_AGENT_DIR a warn row, and a posix-only piece on win32 a note row
+@@@ -1708,7 -1718,7 +1738,7 @@@
+  
+  - **purpose** — The install steps and the `install` sequencer link, seed, retire, merge or register one piece of the experience and report { label, status, detail }.
+  - **inputs** — a layout from resolveLayout; { dryRun, desk, afterTempWrite }; this package's own sources (claude/hooks, claude/rules, claude/rules/nana-personal.example.md, claude/memory/MEMORY.seed.md, pi/nana-pack.seed.json, pi/nana-objective.seed.md, pi/subagent-config.seed.json, pi/reviewer.seed.md, launchd/com.nana.pi-desk.plist.tmpl) and packages/nana-pack/skills and packages/nana-pack/rules (the writing rule); the live <claudeHome>/settings.json, <piHome>/nana-pack.json and <piHome>/settings.json; NANA_SETUP_PLATFORM
+- - **outputs** — an array of { label, status, detail }; on disk — symlinks in <claudeHome>/hooks and rules (copies on win32), a seeded nana-personal.md, the missing hook entries merged into <claudeHome>/settings.json via an O_EXCL .settings.json.nana-setup.lock and a fsync'd temp-file rename that preserves mode, <claudeHome>/nana-memory/shared/MEMORY.md, <piHome>/nana-pack.json and nana-objective.md, <piHome>/extensions/subagent/config.json, <piHome>/agents/reviewer.md, <knowledgeHome>/index.db, <binDir>/pi-review and nana-land, the desk plist (+ launchctl bootstrap/kickstart), per-package pi `packages` registrations; also exports HOOKS, CLAUDE_RULES, PACK_RULES_DIR, ruleSource, CLAUDE_SKILLS, PACK_SKILLS_DIR, PI_REVIEW_BIN, KNOWLEDGE_CLI, DESK_SERVER, NANA_LAND_BIN, REVIEWER_MARKER, firstBodyLine, SetupError and the helpers doctor reuses
+ -- **outputs** — an array of { label, status, detail }; on disk — symlinks in <claudeHome>/hooks and rules (copies on win32), a seeded nana-personal.md, the missing hook entries merged into <claudeHome>/settings.json via an O_EXCL .settings.json.nana-setup.lock and a fsync'd temp-file rename that preserves mode, <claudeHome>/nana-memory/shared/MEMORY.md, <piHome>/nana-pack.json and nana-objective.md, <piHome>/extensions/subagent/config.json, <piHome>/agents/reviewer.md, <knowledgeHome>/index.db, <binDir>/pi-review and pi-worker, the desk plist (+ launchctl bootstrap/kickstart), per-package pi `packages` registrations; also exports HOOKS, CLAUDE_RULES, PACK_RULES_DIR, ruleSource, CLAUDE_SKILLS, PACK_SKILLS_DIR, PI_REVIEW_BIN, PI_WORKER_BIN, KNOWLEDGE_CLI, DESK_SERVER, REVIEWER_MARKER, firstBodyLine, SetupError and the helpers doctor reuses
+++- **outputs** — an array of { label, status, detail }; on disk — symlinks in <claudeHome>/hooks and rules (copies on win32), a seeded nana-personal.md, the missing hook entries merged into <claudeHome>/settings.json via an O_EXCL .settings.json.nana-setup.lock and a fsync'd temp-file rename that preserves mode, <claudeHome>/nana-memory/shared/MEMORY.md, <piHome>/nana-pack.json and nana-objective.md, <piHome>/extensions/subagent/config.json, <piHome>/agents/reviewer.md, <knowledgeHome>/index.db, <binDir>/pi-review, pi-worker and nana-land, the desk plist (+ launchctl bootstrap/kickstart), per-package pi `packages` registrations; also exports HOOKS, CLAUDE_RULES, PACK_RULES_DIR, ruleSource, CLAUDE_SKILLS, PACK_SKILLS_DIR, PI_REVIEW_BIN, PI_WORKER_BIN, KNOWLEDGE_CLI, DESK_SERVER, NANA_LAND_BIN, REVIEWER_MARKER, firstBodyLine, SetupError and the helpers doctor reuses
+  - **effects** — disk, process (spawns `nana-knowledge build`, `launchctl print|bootout|bootstrap`, `pi --version` / `pi install`, `git rev-parse`)
+  - **errors** — SetupError — settings.json unreadable, not valid JSON, or a shape the merge will not edit; the settings lock already held; settings.json changed on disk during the run; a plist placeholder with no value. Every other failure is a row: PROBLEM for a non-regular nana-personal.md, or anything already sitting where the skill symlink belongs, SKIPPED for win32, a failed knowledge build or missing pi, and PROBLEM for a failed per-package `pi install` or launchctl bootstrap/kickstart
+  - **callers** — `packages/nana-setup/bin/nana-setup.mjs`, `packages/nana-setup/lib/doctor.mjs`, `packages/nana-setup/lib/project.mjs`, `packages/nana-setup/tests/desk-service.test.mjs`, `packages/nana-setup/tests/doctor-detail.test.mjs`, `packages/nana-setup/tests/doctor-memory-links.test.mjs`, `packages/nana-setup/tests/install.test.mjs`, `packages/nana-setup/tests/pi-registration.test.mjs`, `packages/nana-setup/tests/settings-merge.test.mjs`, `packages/nana-setup/tests/writing-rule.test.mjs`
+diff --cc packages/nana-setup/lib/doctor.mjs
+index 4002a0a4,c0115fa9..ebd8edab
+--- a/packages/nana-setup/lib/doctor.mjs
++++ b/packages/nana-setup/lib/doctor.mjs
+@@@ -7,7 -7,7 +7,7 @@@
+   *  nana-pack.json and the objective file it names, cwd/.pi/nana-pack.json and pi's trust store,
+   *  <piHome>/extensions/subagent/config.json,
+   *  <piHome>/agents/reviewer.md, <piHome>/npm/node_modules/pi-subagents/package.json,
+-  *  <piHome>/mcp.json, <knowledgeHome>/index.db, <binDir>/pi-review and nana-land, the LaunchAgents plist;
+ - *  <piHome>/mcp.json, <knowledgeHome>/index.db, <binDir>/pi-review and pi-worker, the LaunchAgents plist;
+++ *  <piHome>/mcp.json, <knowledgeHome>/index.db, <binDir>/pi-review, pi-worker and nana-land, the LaunchAgents plist;
+   *  `node -p process.versions.node` and `launchctl print`
+   * @outputs an array of { status, label, detail } rows; knowledgeIndexState(), memoryLinkState(); STATUS (ok | fail | note | warn); NODE_FLOOR
+   *  ("22.18"); DESK_NODE_FLOOR ("22.19"); PI_SUBAGENTS_FLOOR ("0.75.0"); parsePlistValues(); nodeMeetsFloor(); versionAtLeast(); skillLinkState()
+@@@ -25,7 -25,7 +25,7 @@@ import { createRequire } from "node:mod
+  import { DESK_LABEL, pkgRoot, platform, repoRoot } from "./paths.mjs";
+  import { projectMemoryDir, sharedLinkState } from "./project-key.mjs";
+  import { hasHook, desiredHooks, knowledgeHookHealthy } from "./settings.mjs";
+- import { CLAUDE_RULES, CLAUDE_SKILLS, NEW_CLAUDE_SKILLS, DESK_SERVER, HOOKS, PACK_SKILLS_DIR, PI_REVIEW_BIN, NANA_LAND_BIN, REVIEWER_MARKER, firstBodyLine, lstatSafe, objectiveTarget, readPiPackConfig, registrationState, ruleSource, skillFiles } from "./steps.mjs";
+ -import { CLAUDE_RULES, CLAUDE_SKILLS, NEW_CLAUDE_SKILLS, DESK_SERVER, HOOKS, PACK_SKILLS_DIR, PI_REVIEW_BIN, PI_WORKER_BIN, REVIEWER_MARKER, firstBodyLine, lstatSafe, objectiveTarget, readPiPackConfig, registrationState, ruleSource, skillFiles } from "./steps.mjs";
+++import { CLAUDE_RULES, CLAUDE_SKILLS, NEW_CLAUDE_SKILLS, DESK_SERVER, HOOKS, PACK_SKILLS_DIR, PI_REVIEW_BIN, PI_WORKER_BIN, NANA_LAND_BIN, REVIEWER_MARKER, firstBodyLine, lstatSafe, objectiveTarget, readPiPackConfig, registrationState, ruleSource, skillFiles } from "./steps.mjs";
+  import { spawnSync } from "node:child_process";
+  
+  const OK = "ok";
+@@@ -499,14 -499,12 +499,17 @@@ export function diagnose(layout, opts 
+  	add(index.ok ? OK : FAIL, "knowledge index", `${db} — ${index.detail}`);
+  
+  	// --- PATH ---
+ -	if (win) { add(NOTE, "PATH pi-review", "skipped (win32)"); add(NOTE, "PATH pi-worker", "skipped (win32)"); }
+ -	else {
+ +	if (win) {
+ +		add(NOTE, "PATH pi-review", "skipped (win32)");
+++		add(NOTE, "PATH pi-worker", "skipped (win32)");
+ +		add(NOTE, "PATH nana-land", "skipped (win32)");
+ +	} else {
+  		const link = path.join(layout.binDir, "pi-review");
++ 		const worker = path.join(layout.binDir, "pi-worker");
+  		add(linkOk(link, PI_REVIEW_BIN) ? OK : FAIL, "PATH pi-review", `${link} -> ${PI_REVIEW_BIN}`);
++ 		add(linkOk(worker, PI_WORKER_BIN) ? OK : FAIL, "PATH pi-worker", `${worker} -> ${PI_WORKER_BIN}`);
+ +		const landLink = path.join(layout.binDir, "nana-land");
+ +		add(linkOk(landLink, NANA_LAND_BIN) ? OK : FAIL, "PATH nana-land", `${landLink} -> ${NANA_LAND_BIN}`);
+  		const onPath = (process.env.PATH || "").split(path.delimiter).includes(layout.binDir);
+  		if (!onPath) add(NOTE, "PATH contains ~/.local/bin", `${layout.binDir} is not on this shell's PATH`);
+  	}
+diff --cc packages/nana-setup/lib/steps.mjs
+index 47b197cf,be624c4a..3c3a9890
+--- a/packages/nana-setup/lib/steps.mjs
++++ b/packages/nana-setup/lib/steps.mjs
+@@@ -13,10 -13,10 +13,10 @@@
+   *  merged into <claudeHome>/settings.json via an O_EXCL .settings.json.nana-setup.lock and a
+   *  fsync'd temp-file rename that preserves mode, <claudeHome>/nana-memory/shared/MEMORY.md,
+   *  <piHome>/nana-pack.json and nana-objective.md, <piHome>/extensions/subagent/config.json,
+-  *  <piHome>/agents/reviewer.md, <knowledgeHome>/index.db, <binDir>/pi-review and nana-land, the desk plist
+ - *  <piHome>/agents/reviewer.md, <knowledgeHome>/index.db, <binDir>/pi-review and pi-worker, the desk plist
+++ *  <piHome>/agents/reviewer.md, <knowledgeHome>/index.db, <binDir>/pi-review, pi-worker and nana-land, the desk plist
+   *  (+ launchctl bootstrap/kickstart), per-package pi `packages` registrations; also exports HOOKS, CLAUDE_RULES,
+-  *  PACK_RULES_DIR, ruleSource, CLAUDE_SKILLS, PACK_SKILLS_DIR, PI_REVIEW_BIN, KNOWLEDGE_CLI,
++  *  PACK_RULES_DIR, ruleSource, CLAUDE_SKILLS, PACK_SKILLS_DIR, PI_REVIEW_BIN, PI_WORKER_BIN, KNOWLEDGE_CLI,
+ - *  DESK_SERVER, REVIEWER_MARKER, firstBodyLine, SetupError and the helpers doctor reuses
+ + *  DESK_SERVER, NANA_LAND_BIN, REVIEWER_MARKER, firstBodyLine, SetupError and the helpers doctor reuses
+   * @effects disk, process (spawns `nana-knowledge build`, `launchctl print|bootout|bootstrap`,
+   *  `pi --version` / `pi install`, `git rev-parse`)
+   * @errors SetupError — settings.json unreadable, not valid JSON, or a shape the merge will not
+@@@ -56,7 -56,7 +56,8 @@@ export const CLAUDE_SKILLS = ["requirem
+  export const NEW_CLAUDE_SKILLS = ["spec", "py-lint", "py-review", "py-test"];
+  export const PACK_SKILLS_DIR = path.join(repoRoot, "packages", "nana-pack", "skills");
+  export const PI_REVIEW_BIN = path.join(repoRoot, "packages", "nana-pack", "bin", "pi-review.mjs");
++ export const PI_WORKER_BIN = path.join(repoRoot, "packages", "nana-pack", "bin", "pi-worker.mjs");
+ +export const NANA_LAND_BIN = path.join(repoRoot, "packages", "nana-pack", "bin", "nana-land.mjs");
+  export const KNOWLEDGE_CLI = path.join(repoRoot, "packages", "nana-knowledge", "bin", "nana-knowledge.ts");
+  export const DESK_SERVER = path.join(repoRoot, "apps", "desk", "server.mjs");
+  
+@@@ -627,10 -627,10 +628,11 @@@ export function stepKnowledge(layout, o
+  /* ------------------------------------------------------------------------------ PATH bin */
+  
+  export function stepPath(layout, o) {
+- 	if (win()) return [skip("PATH pi-review"), skip("PATH nana-land")];
+ -	if (win()) return [skip("PATH pi-review"), skip("PATH pi-worker")];
+++	if (win()) return [skip("PATH pi-review"), skip("PATH pi-worker"), skip("PATH nana-land")];
+  	const r = linkFile(path.join(layout.binDir, "pi-review"), PI_REVIEW_BIN, o);
++ 	const worker = linkFile(path.join(layout.binDir, "pi-worker"), PI_WORKER_BIN, o);
+ -	const out = [{ label: "PATH pi-review", ...r }, { label: "PATH pi-worker", ...worker }];
+ +	const land = linkFile(path.join(layout.binDir, "nana-land"), NANA_LAND_BIN, o);
+- 	const out = [{ label: "PATH pi-review", ...r }, { label: "PATH nana-land", ...land }];
+++	const out = [{ label: "PATH pi-review", ...r }, { label: "PATH pi-worker", ...worker }, { label: "PATH nana-land", ...land }];
+  	const onPath = (process.env.PATH || "").split(path.delimiter).includes(layout.binDir);
+  	if (!onPath) out.push({ label: "PATH check", status: SKIPPED, detail: `${layout.binDir} is not on this shell's PATH — add it` });
+  	return out;
+diff --cc packages/nana-setup/tests/install.test.mjs
+index e88647ff,e46ed4c2..3aedd6ba
+--- a/packages/nana-setup/tests/install.test.mjs
++++ b/packages/nana-setup/tests/install.test.mjs
+@@@ -152,20 -151,19 +152,33 @@@ check("reviewer agent: valid frontmatte
+  check("knowledge index built", fs.existsSync(path.join(home, ".pi", "agent", "nana-knowledge", "index.db")));
+  // req: R-311
+  check("pi-review on PATH", link(path.join(home, ".local", "bin", "pi-review")) === path.join(repo, "packages", "nana-pack", "bin", "pi-review.mjs"));
+ +const landDoctorEvidence = (() => {
+ +	try {
+ +		const bin = path.join(home, ".local", "bin", "nana-land");
+ +		assert.equal(link(bin), path.join(repo, "packages", "nana-pack", "bin", "nana-land.mjs"));
+ +		assert.match(spawnSync(bin, [], { encoding: "utf8" }).stdout, /usage: nana-land/);
+ +		const healthy = run(["doctor", "--home", home]); assert.equal(healthy.status, 0, healthy.stdout); assert.match(healthy.stdout, /✓ PATH nana-land/);
+ +		const brokenHome = freshHome(); assert.equal(run(["install", "--home", brokenHome]).status, 0);
+ +		fs.unlinkSync(path.join(brokenHome, ".local", "bin", "nana-land"));
+ +		const missing = run(["doctor", "--home", brokenHome]); assert.notEqual(missing.status, 0, missing.stdout); assert.match(missing.stdout, /✗ PATH nana-land/);
+ +		return { ok: true };
+ +	} catch (error) { return { ok: false, detail: error.message }; }
+ +})();
+ +// req: R-980
+ +check("land bin is linked, executable, and doctor reports accurate state", landDoctorEvidence.ok, landDoctorEvidence.detail);
++ // req: R-964
++ check("pi-worker installed as PATH symlink", link(path.join(home, ".local", "bin", "pi-worker")) === path.join(repo, "packages", "nana-pack", "bin", "pi-worker.mjs"));
++ const workerDoctor = run(["doctor", "--home", home]);
++ // req: R-964
++ check("doctor reports the installed pi-worker link", workerDoctor.status === 0 && /PATH pi-worker/.test(workerDoctor.stdout));
++ const workerLink = path.join(home, ".local", "bin", "pi-worker");
++ fs.unlinkSync(workerLink);
++ fs.symlinkSync(path.join(repo, "packages", "nana-pack", "bin", "pi-review.mjs"), workerLink);
++ const wrongWorkerDoctor = run(["doctor", "--home", home]);
++ // req: R-964
++ check("doctor reports an incorrect pi-worker link", wrongWorkerDoctor.status === 1 && /✗\s+PATH pi-worker/.test(wrongWorkerDoctor.stdout));
++ fs.unlinkSync(workerLink);
++ fs.symlinkSync(path.join(repo, "packages", "nana-pack", "bin", "pi-worker.mjs"), workerLink);
+  // req: R-311
+  check("pi-review is executable with a node shebang", fs.readFileSync(path.join(repo, "packages", "nana-pack", "bin", "pi-review.mjs"), "utf8").startsWith("#!/usr/bin/env node") && (fs.statSync(path.join(repo, "packages", "nana-pack", "bin", "pi-review.mjs")).mode & 0o111) !== 0);
+  // req: R-311
+diff --cc templates/_shared/working-under-nana-pi.md
+index 6e613a86,d83f26e1..2a91b581
+--- a/templates/_shared/working-under-nana-pi.md
++++ b/templates/_shared/working-under-nana-pi.md
+@@@ -22,7 -22,7 +22,7 @@@ pi deliberately has no user-level `AGEN
+  ### Working pattern
+  
+  - Default worktree root: `~/<repo>-wt/<lane>`; branch: `feat/<lane>`, based on main. One writer per worktree.
+- - Review corpus: `docs/reviews/<lane>-<date>/`. Builder launcher: `pi-worker`; reviewer launcher: `pi-review`.
++ - Review corpus: `docs/reviews/<lane>-<date>/`. Builder launcher: `pi-worker --lane <name> --brief <file>`; reviewer launcher: `pi-review`.
+  - Review ladder: package reviewer, then land reviewer when blast radius warrants both. Maximum three rounds per item; a different model lineage reviews the work.
+ -- Land checklist: resolve review findings or record residuals at point of use; run map, README, and locked full-suite checks; commit explicit paths and report evidence.
+ +- Land checklist: resolve review findings or record residuals at point of use; use `nana-land` with a clean `main` checkout and clean source, verified review rounds, and the suite on the reviewed tip; rerun the suite if either checkout changes, and rely on the helper's immediate pre-merge checks, ff-only merge, and containment verification. Cleanup is a separate operation, only for a clean `feat/<lane>` worktree contained in `main`. Then run map, README, and locked full-suite checks; commit explicit paths and report evidence.
+- - **Local overrides to fill in:** worktree root and branch convention; corpus root; builder/reviewer launchers and roster; review-round cap; lineage constraints; land checklist and UI/test exemptions.
++ - Project-specific overrides belong in that project's own section AFTER this marker region; `nana-setup project` replaces everything between the markers.

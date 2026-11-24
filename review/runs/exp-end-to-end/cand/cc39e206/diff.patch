@@ -1,0 +1,466 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 0a10c4e7..78b51c39 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -1147,7 +1147,7 @@ Reads: A-022 · packages/nana-pack/bin/nana-land.mjs, packages/nana-pack/lib/lan
+ | R-3694 | WHEN a clean-merge land observes changed main, source tip, main tracked state, main branch or newest CI identity or result before its final lock, nana-land shall refuse without writes beyond the racer's own change; cooperating lands capturing one main serialize and a rerun merges the first land. | implemented | `packages/nana-pack/tests/land-clean-merge-race.test.mjs::M7: checkout and CI races refuse, cooperating lands serialize and rerun safely` |
+ | R-3695 | WHEN a supported clean textual merge combines a renamed export with a new caller of the old export, nana-land shall land it under the accepted semantic-breakage policy limit. | implemented | `packages/nana-pack/tests/land-clean-merge.test.mjs::M8: accepted policy limit lands a textually clean but semantically broken merge` |
+ | R-3696 | The shared guidance, rendered AGENTS, pack README and dated ruling shall agree on the conflict-free merge exemption, lane-authored later-commit coverage, supported semantics and stop-on-red checklist. | implemented | `packages/nana-pack/tests/land-clean-merge.test.mjs::M9: shared guidance, rendered region, README and ruling agree on the exemption` |
+-| R-3697 | Nana-land shall seal its clean-merge message, success prefix, refusal vocabulary, remedy and conflict-name cap of 10 in land-config with provenance. | implemented | `packages/nana-pack/tests/land-clean-merge.test.mjs::seal: clean-merge vocabulary and conflict-name cap are declared once` |
++| R-3697 | Nana-land shall seal its clean-merge message, success prefix, refusal vocabulary, remedy, conflict-name cap of 10 and Git settings for no renormalization, built-in text merging and rename detection in land-config with provenance. | implemented | `packages/nana-pack/tests/land-clean-merge.test.mjs::seal: clean-merge vocabulary and conflict-name cap are declared once` |
+ | R-3432 | IF the captured-main-to-tip diff names `.github/workflows/` or `scripts/test.mjs`, THEN nana-land shall run the local suite on the fast-forward path with reason `the lane changes the CI workflow or test runner`, but not for other scripts; on the clean-merge path it refuses if the lane contribution or main contribution names either proof path. | implemented | `packages/nana-pack/tests/land-ci-suite.test.mjs::R-3432: changed workflow or runner forces local coverage, but other scripts do not`, `packages/nana-pack/tests/land-ci-suite.test.mjs::seal: CI suite prefix, fallback paths and one run-list retry are declared once`; FEAT-008. |
+ | R-3434 | IF CI applies but cannot be read, has no run, or has an unfinished or unsuccessful newest run, THEN nana-land shall refuse before any suite, retrying a nonzero run-list exit once but never a timeout or spawn error. | implemented | `packages/nana-pack/tests/land-ci-suite.test.mjs::R-3434: unreadable, absent, unfinished and unsuccessful CI refuse before any suite`, `packages/nana-pack/tests/land-ci-suite.test.mjs::seal: CI suite prefix, fallback paths and one run-list retry are declared once`; FEAT-008. |
+ | R-3435 | WHEN a land reaches its suite decision, its end record shall name ci or local and the local reason, with no-CI lands local and skipped, every reader showing suite ci for CI lands, zero local suite minutes in their lane totals, and old records rendering unchanged. | implemented | `packages/nana-pack/tests/land-ci-suite.test.mjs::R-3435: land readers distinguish CI, local and legacy suite times without changing old lines`, `packages/nana-pack/tests/land-ci-suite.test.mjs::seal: CI suite prefix, fallback paths and one run-list retry are declared once`; FEAT-008. |
+diff --git a/docs/code-map.md b/docs/code-map.md
+index 2aab99a3..8ba77403 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -2388,7 +2388,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ 
+ - **purpose** — Declare land-time process, CI, and runtime-map contract values with their provenance.
+ - **inputs** — none
+-- **outputs** — Process bounds, CI scope, verdict and records-budget values, environment names, note prefix, platform policy, main ref, failure policy, display digits, and coverage metadata.
++- **outputs** — Process bounds, CI scope, clean-merge policy, verdict and records-budget values, environment names, note prefix, platform policy, main ref, failure policy, display digits, and coverage metadata.
+ - **effects** — none
+ - **errors** — none
+ - **callers** — `packages/nana-pack/bin/nana-land.mjs`, `packages/nana-pack/bin/nana-memory.mjs`, `packages/nana-pack/lib/ci-records.mjs`, `packages/nana-pack/lib/gh-runner-async.mjs`, `packages/nana-pack/lib/gh-runner.mjs`, `packages/nana-pack/lib/land-ci-records.mjs`, `packages/nana-pack/lib/land-ci.mjs`, `packages/nana-pack/lib/land-records-config.mjs`, `packages/nana-pack/lib/land-records.mjs`, `packages/nana-pack/lib/main-ci.mjs`, `packages/nana-pack/lib/runtime-map.mjs`, `packages/nana-pack/lib/suite-records-config.mjs`, `packages/nana-pack/tests/land-checks.mjs`, `packages/nana-pack/tests/land-ci-edge.test.mjs`, `packages/nana-pack/tests/land-ci-read.test.mjs`, `packages/nana-pack/tests/land-ci-records.test.mjs`, `packages/nana-pack/tests/land-ci-suite.test.mjs`, `packages/nana-pack/tests/land-clean-merge-race.test.mjs`, `packages/nana-pack/tests/land-clean-merge.test.mjs`, `packages/nana-pack/tests/land-merge.test.mjs`, `packages/nana-pack/tests/land.test.mjs`, `packages/nana-pack/tests/product-overview.test.mjs`, `packages/nana-pack/tests/product-report.test.mjs`, `packages/nana-pack/tests/requirements-regroup.test.mjs`, `packages/nana-pack/tests/runtime-land.test.mjs`, `packages/nana-pack/tests/runtime-map.test.mjs`, `packages/nana-pack/tests/suite-records.test.mjs`, `packages/nana-pack/tests/test-runner.test.mjs`, `scripts/ci-records.mjs`, `scripts/code-map.mjs`, `scripts/product-report.mjs`, `scripts/runtime-measure.mjs`, `scripts/test-locked.mjs`
+@@ -3748,7 +3748,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **errors** — Assertion failures set exit code one.
+ - **callers** — —
+ - **callees** — `packages/nana-pack/bin/review-round.mjs`, `packages/nana-pack/lib/land-config.mjs`, `packages/nana-pack/tests/land-fixtures.mjs`, `packages/nana-pack/tests/profile-fixture.mjs`, `scripts/test.mjs`
+-- **unresolved launches** — line 144: spawnSync · line 146: spawnSync
++- **unresolved launches** — line 147: spawnSync · line 149: spawnSync
+ 
+ ### `packages/nana-pack/tests/land-fixtures.mjs`
+ 
+diff --git a/docs/reviews/land-clean-merge-2026-11-02/green-ci-records.txt b/docs/reviews/land-clean-merge-2026-11-02/green-ci-records.txt
+new file mode 100644
+index 00000000..869b8b0f
+--- /dev/null
++++ b/docs/reviews/land-clean-merge-2026-11-02/green-ci-records.txt
+@@ -0,0 +1,9 @@
++PASS R-2750: after the merge, its containment check and outside the ledger lock, the land reads the tip's CI records from github.com in its gh environment and prints the reader's lines
++PASS R-2751: each CI record read at a land is kept once in the clone's ci-runs store with its tip, run, attempt, leg, event and time, never among local suite records
++PASS R-2752: the ci-runs store keeps only the newest CI_RECORDS_KEEP records
++PASS R-2754: a land notes each CI file at or above its share of the record's own per-file limit, slowest first and capped
++PASS R-2755: a CI-record failure after the merge is one land note and the land still succeeds
++PASS R-2756: the CI-record read starts no gh call past its budget and gives each call a whole-millisecond limit within the time left
++PASS seal: CI records are kept in nana/ci-runs up to 4000, files are noted at half their limit, and the read stops after 60 seconds
++
++all checks passed
+diff --git a/docs/reviews/land-clean-merge-2026-11-02/green-land-records.txt b/docs/reviews/land-clean-merge-2026-11-02/green-land-records.txt
+new file mode 100644
+index 00000000..a405b5e0
+--- /dev/null
++++ b/docs/reviews/land-clean-merge-2026-11-02/green-land-records.txt
+@@ -0,0 +1,9 @@
++PASS R-2810: a land attempt appends one start record under the main clone's git common folder before it compares the checkouts
++PASS R-2811: each way a land ends appends one end record naming its start, with a null suite time when the suite never ran
++PASS R-2812: a CI-passed land records the longest judged run span as its CI wait, and a run without times still lands with a null wait
++PASS R-2813: an unwritable land ledger leaves the land's verdict, merge and output unchanged and names why in one last line
++PASS R-2814: every ended land attempt's last line names it and its lane's land line exactly as the build report prints it
++PASS R-2816: the ledger lists the land records as a CAP-02 deliverable read by code at the store's own path
++PASS seal: land records live at nana/land-records.jsonl in schema 1, are read up to 32 MiB, and their line starts [nana-land] land record:
++
++all checks passed
+diff --git a/docs/reviews/land-clean-merge-2026-11-02/green-templates-render.txt b/docs/reviews/land-clean-merge-2026-11-02/green-templates-render.txt
+new file mode 100644
+index 00000000..1ce0a227
+--- /dev/null
++++ b/docs/reviews/land-clean-merge-2026-11-02/green-templates-render.txt
+@@ -0,0 +1,179 @@
++PASS nana-pi Part G mirrors templates/_shared/requirements-general.md 
++PASS seal: the known-bugs folder is docs/known-bugs 
++PASS AGENTS.md marker-owned section is byte-identical to the shared file 
++PASS AGENTS.md shared section follows a complete paragraph 
++PASS working pattern names lane launcher and keeps local overrides after marker region 
++PASS pack README documents lane preamble, write gap, ceiling, and trust notice 
++PASS …and a one-byte drift is caught, not silently passed (mutation) 
++PASS shared runtime matrix declares four runtime surfaces, ten capabilities, and the discovered source inventory 
++PASS startup guidance scopes every requirements read to row lookup 
++PASS soul continuity rule records carry before reports and session boundaries 
++PASS shared working pattern names generic defaults and local overrides 
++PASS three front doors carry one identical scoped platform claim 
++PASS shared working pattern makes the pattern the default with the machine roster 
++PASS R-1127: the shared seat land review applies in an install, hook or gate lane when the roster sets no land model 
++PASS nana-soul carries the shared default-pattern and seat land review bullets 
++PASS shared working pattern carries one seat-guide bullet 
++PASS seat-guide bullet names a guide file present in this checkout 
++PASS R-2652: the shared working pattern starts the larger-lane builder, pi or Claude Code, through pi-worker --lane-size larger and a small lane through --lane-size small 
++PASS shared working pattern says a seat that cannot start the larger-lane builder stops and asks the user 
++PASS shared working pattern says the builder builds every lane when the roster sets no larger-lane builder 
++PASS desk matrix states nana resources for every spawn class and the terminal trust step 
++PASS shared working pattern requires a threat model per plan 
++PASS R-2584: the shared working pattern's Plans bullet requires every plan to name its precedent 
++PASS R-2955: shared and project Plans bullets point planners to the prompt with the request and grounding 
++PASS R-1300: the shared working pattern gives an ordinary lane one final reviewer, defines install, hook and gate lanes, and says plans get no review round 
++PASS shared working pattern freezes edits after an all-LAND review 
++PASS shared working pattern ships urgent fixes alone 
++PASS shared working pattern states the review bar for seats 
++PASS R-2509: the shared working pattern records a non-blocking finding in its feature's known-bug file, not HANDOFF 
++PASS AGENTS.md carries the macOS install check outside the shared region 
++PASS requirements skill directs every row into the feature it serves, keeps a flat ledger's sections and names the owner 
++PASS scaffold and adopt skills direct rows into the feature each serves, keep a flat ledger's sections and name no Part G 
++PASS requirements skill names the tree check and the product report with a project root 
++PASS requirements skill names the lift's dry run, the owner's yes before --write, a clean ledger in every worktree, never discarding another session's lines, and only flags the lift has 
++PASS requirements skill's regroup paragraph names the regroup check, what the agent reads, a review of every placement and every purpose, outcome and section reason, the owner's yes before --write, --verify with --mapping and gaps as proposed features, and only flags the regroup has 
++PASS typescript: copier renders the template 
++PASS typescript scaffold: all declared skill claims resolve independently for scaffold-ts 
++PASS scaffold-ts: an unknown package script is rejected 
++PASS scaffold-ts: an inline pnpm separator mutation is rejected 
++PASS typescript scaffold: all declared skill claims resolve independently for spec 
++PASS typescript scaffold: all declared skill claims resolve independently for requirements 
++STALE exemption templates/_shared/working-under-nana-pi.md path 'nana-knowledge.ts hook'
++STALE exemption templates/_shared/working-under-nana-pi.md path 'nana-knowledge'
++PASS typescript scaffold: all declared skill claims resolve independently for templates/_shared/working-under-nana-pi.md 
++PASS typescript scaffold: a removed shared HANDOFF path is rejected 
++PASS typescript scaffold: all declared skill paths resolve independently 
++PASS typescript scaffold: all declared package-script commands resolve independently 
++PASS typescript scaffold: all declared flags and subcommands resolve independently 
++PASS typescript: rendered AGENTS.md marker region matches shared bytes and follows a paragraph 
++PASS typescript: the requirements-first files all land 
++PASS typescript scaffold: Part G ships G-001..G-022 unrenumbered 
++PASS typescript scaffold: no jinja survives into REQUIREMENTS.md 
++PASS typescript scaffold: REQUIREMENTS.md's organization section comes from the one shared source 
++PASS typescript scaffold: REQUIREMENTS.md passes the requirements tree checker 
++PASS typescript scaffold: every G row is homed in FEAT-900 under CAP-90 with no R row 
++PASS typescript scaffold: REQUIREMENTS.md says how rows are grouped, where a new row goes, who decides and how to check 
++PASS typescript: the example product row is implemented 
++PASS typescript: rendered policy config has the protected filename 
++PASS typescript: the smoke test carries the trace marker 
++PASS typescript: the rail self-test carries real req: markers 
++PASS typescript: the code map checks clean with no deps installed 
++PASS typescript: the check covers src, scripts and tests 
++PASS typescript: --impact prints the untraced-test count for a fresh scaffold 
++PASS typescript: a fresh scaffold passes biome check with no edits 
++PASS typescript: the scaffolded README passes readme-check with no deps installed 
++PASS typescript: readme-check --list prints its claims 
++PASS typescript: readme-check catches a command that is not a script 
++PASS typescript: readme-check catches a path that does not exist 
++PASS typescript: readme-check catches a missing test section 
++PASS typescript: readme-check catches an undocumented script 
++PASS typescript: a header dropped in tests/ fails the check 
++PASS typescript adopt: copier renders the template 
++PASS typescript adopt: all declared skill claims resolve independently for adopt-ts 
++PASS adopt-ts: a removed code-map test path is rejected 
++PASS typescript adopt: all declared skill claims resolve independently for adopt-structure 
++PASS typescript adopt: all declared skill claims resolve independently for templates/_shared/working-under-nana-pi.md 
++PASS typescript adopt: all declared skill paths resolve independently 
++PASS typescript adopt: all declared package-script commands resolve independently 
++PASS typescript adopt: all declared flags and subcommands resolve independently 
++PASS typescript adopt: skill file list exactly matches emitted files 
++PASS typescript adopt: all copier-preserved files are marked written only when absent 
++PASS typescript adopt: every rendered package script is named in adopt-ts 
++PASS typescript adopt: workspace build permission is valid YAML 
++PASS typescript adopt: the rail and the generator land too 
++PASS typescript adopt: no scaffold starters are written 
++PASS typescript adopt: Part G ships G-001..G-022 unrenumbered 
++PASS typescript adopt: no jinja survives into REQUIREMENTS.md 
++PASS typescript adopt: REQUIREMENTS.md's organization section comes from the one shared source 
++PASS typescript adopt: REQUIREMENTS.md passes the requirements tree checker 
++PASS typescript adopt: every G row is homed in FEAT-900 under CAP-90 with no R row 
++PASS typescript adopt: the product feature is proposed and holds no row 
++PASS typescript adopt: REQUIREMENTS.md says how rows are grouped, where a new row goes, who decides and how to check 
++PASS typescript adopt: no row claims implemented 
++PASS typescript adopt: every Part G row starts untested 
++PASS typescript adopt: no product row is invented 
++PASS typescript adopt: the confirm-the-statuses blockquote is gone 
++PASS typescript adopt: the rail self-test carries req-candidate, not req: 
++PASS typescript adopt: no jinja survives into the rail self-test 
++PASS typescript adopt: the first --check fails and names the regenerate command 
++PASS typescript adopt: the documented command generates the map 
++PASS typescript adopt: --check is green after that ONE command 
++PASS python: copier renders the template 
++PASS python scaffold: requirements-trace, code-map and readme-check tests pass under a cp1252 Python environment 
++PASS requirements: a misspelled code-map flag is rejected 
++PASS python scaffold: all declared skill claims resolve independently for scaffold-py 
++PASS scaffold-py: a removed code-map path is rejected 
++PASS python scaffold: all declared skill claims resolve independently for py-lint 
++PASS python scaffold: all declared skill claims resolve independently for py-test 
++PASS python scaffold: all declared skill claims resolve independently for py-review 
++PASS python scaffold: all declared skill claims resolve independently for spec 
++PASS python scaffold: all declared skill claims resolve independently for requirements 
++STALE exemption templates/_shared/working-under-nana-pi.md path 'nana-knowledge.ts hook'
++STALE exemption templates/_shared/working-under-nana-pi.md path 'nana-knowledge'
++PASS python scaffold: all declared skill claims resolve independently for templates/_shared/working-under-nana-pi.md 
++PASS python scaffold: a removed shared HANDOFF path is rejected 
++PASS python scaffold: all declared skill paths resolve independently 
++PASS python scaffold: all declared package-script commands resolve independently 
++PASS python scaffold: all declared flags and subcommands resolve independently 
++PASS python: rendered AGENTS.md marker region matches shared bytes and follows a paragraph 
++PASS python: the requirements-first files all land 
++PASS python scaffold: Part G ships G-001..G-022 unrenumbered 
++PASS python scaffold: no jinja survives into REQUIREMENTS.md 
++PASS python scaffold: REQUIREMENTS.md's organization section comes from the one shared source 
++PASS python scaffold: REQUIREMENTS.md passes the requirements tree checker 
++PASS python scaffold: every G row is homed in FEAT-900 under CAP-90 with no R row 
++PASS python scaffold: REQUIREMENTS.md says how rows are grouped, where a new row goes, who decides and how to check 
++PASS python: the example product row is implemented 
++PASS python: rendered policy config has the protected filename 
++PASS python: the smoke test carries the trace marker 
++PASS python: the rail self-test carries real req: markers 
++PASS python: the code map checks clean with no deps installed 
++PASS python: the check covers src, scripts and tests 
++PASS python: --impact prints the untraced-test count for a fresh scaffold 
++PASS python: a fresh scaffold passes ruff check with no edits 
++PASS python: a fresh scaffold is ruff-format clean with no edits 
++PASS python: the scaffolded README passes readme-check with no deps installed 
++PASS python: readme-check --list prints its claims 
++PASS python: readme-check catches a command naming a file that is gone 
++PASS python: readme-check catches a path that does not exist 
++PASS python: readme-check catches a missing test section 
++PASS python: readme-check catches an undocumented script 
++PASS python: a header dropped in tests/ fails the check 
++PASS python adopt: copier renders the template 
++PASS python adopt: requirements-trace, code-map and readme-check tests pass under a cp1252 Python environment 
++PASS python adopt: all declared skill claims resolve independently for adopt-py 
++PASS python adopt: all declared skill claims resolve independently for adopt-structure 
++PASS python adopt: all declared skill claims resolve independently for templates/_shared/working-under-nana-pi.md 
++PASS python adopt: all declared skill paths resolve independently 
++PASS python adopt: all declared package-script commands resolve independently 
++PASS python adopt: all declared flags and subcommands resolve independently 
++PASS python adopt: skill file list exactly matches emitted files 
++PASS python adopt: all copier-preserved files are marked written only when absent 
++PASS python adopt: the rail and the generator land too 
++PASS python adopt: no scaffold starters are written 
++PASS python adopt: Part G ships G-001..G-022 unrenumbered 
++PASS python adopt: no jinja survives into REQUIREMENTS.md 
++PASS python adopt: REQUIREMENTS.md's organization section comes from the one shared source 
++PASS python adopt: REQUIREMENTS.md passes the requirements tree checker 
++PASS python adopt: every G row is homed in FEAT-900 under CAP-90 with no R row 
++PASS python adopt: the product feature is proposed and holds no row 
++PASS python adopt: REQUIREMENTS.md says how rows are grouped, where a new row goes, who decides and how to check 
++PASS python adopt: no row claims implemented 
++PASS python adopt: every Part G row starts untested 
++PASS python adopt: no product row is invented 
++PASS python adopt: the confirm-the-statuses blockquote is gone 
++PASS python adopt: the rail self-test carries req-candidate, not req: 
++PASS python adopt: no jinja survives into the rail self-test 
++PASS python adopt: the first --check fails and names the regenerate command 
++PASS python adopt: the documented command generates the map 
++PASS python adopt: --check is green after that ONE command 
++PASS R-1321: each template's code-map, readme-check and trace scripts pass on a rendered project rewritten to CRLF 
++PASS R-2559: a fresh TypeScript scaffold pins Biome to the sealed exact version 2.5.15 
++PASS python: the readme check prints every line under ASCII and cp1252 output 
++PASS python: the code map check prints every line under ASCII and cp1252 output 
++PASS python: the code map impact view prints every line under ASCII and cp1252 output 
++PASS python: the readme check and code map print a non-ASCII path unescaped under UTF-8 output 
++PASS generated project update guidance is generic with adopted-project qualification 
++claims: 451 extracted, 119 command claims not judged (heads: scripts/code-map.mjs, uvx, pnpm, @module, @purpose, @inputs, @outputs, @effects, @errors, uv, node, scripts/readme-check.mjs, npx, yarn, NANA_PROJECT_NAME='<the, scripts/code_map.py, python, [FAIL], npm, scripts/readme_check.py)
++all passed
+diff --git a/docs/reviews/land-clean-merge-2026-11-02/identity-check.txt b/docs/reviews/land-clean-merge-2026-11-02/identity-check.txt
+index 6e67c754..64de6773 100644
+--- a/docs/reviews/land-clean-merge-2026-11-02/identity-check.txt
++++ b/docs/reviews/land-clean-merge-2026-11-02/identity-check.txt
+@@ -1 +1 @@
+-summary files=6371 findings=0 totals=5,0,0,4
++summary files=6377 findings=0 totals=5,0,0,4
+diff --git a/docs/reviews/land-clean-merge-2026-11-02/mutation-console-first.txt b/docs/reviews/land-clean-merge-2026-11-02/mutation-console-first.txt
+new file mode 100644
+index 00000000..2fcb0080
+--- /dev/null
++++ b/docs/reviews/land-clean-merge-2026-11-02/mutation-console-first.txt
+@@ -0,0 +1,16 @@
++seat-mutate: lane land-clean-merge, tip 54480dcca28886364a36e915ae31d3e0c6716261, table 99ea613ca599d08cf0983d23cae0b2204346a94bc8f7bda67cf0e0f5a7c3e48a, merge-base 68a616bc35605e23d93955e8b40262e27115b843, 9 pairs in 1 shards (9, round-robin, 0s apart), darwin, node v22.22.2, 2026-11-02T13:17:35.273Z
++[1/1] seat-mutate: lane land-clean-merge, shard 1/1, tip 54480dcca28886364a36e915ae31d3e0c6716261, merge-base 68a616bc35605e23d93955e8b40262e27115b843, 9 pairs, darwin, node v22.22.2, 2026-11-02T13:17:36.515Z
++[1/1] BASELINE ok   packages/nana-pack/tests/land-clean-merge.test.mjs (exit 0, 9 PASS, 0 FAIL, )
++[1/1] BASELINE ok   packages/nana-pack/tests/land-clean-merge-race.test.mjs (exit 0, 1 PASS, 0 FAIL, )
++[1/1] RESULT: 8/9 red (8 exactly their named titles, 0 with a named title green, 0 with an unnamed red), 1 survived [8]
++RED 1 treat a conflict as clean — 1/1 named: /^M4:/; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 2 accept malformed merge-tree output — 1/1 named: /^M3:/; 1 FAIL total (1 file changed, 1 insertion(+), 2 deletions(-))
++RED 3 skip merge attribute check — 1/1 named: /^M3:/; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 4 check proof paths only on lane side — 1/1 named: /^M5:/; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 5 skip the CI re-read — 1/1 named: /^M7:/; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 6 exempt lane-authored merge commits — 1/1 named: /^M6:/; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 7 fast-forward to tip instead of merge — 4/4 named: /^M1:/ | /^M2:/ | /^M3:/ | /^M8:/; 4 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++GREEN 8 drop captured-main recheck inside lock — SURVIVED
++RED 9 read merge CI instead of accepted-tip CI at re-read — 1/1 named: /^M1:/; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RESULT: 8/9 red (8 exactly their named titles, 0 with a named title green, 0 with an unnamed red), 1 survived [8], across 1 shards
++seat-mutate: merged output docs/reviews/land-clean-merge-2026-11-02/mutation-record.txt
+diff --git a/docs/reviews/land-clean-merge-2026-11-02/mutation-first.txt b/docs/reviews/land-clean-merge-2026-11-02/mutation-first.txt
+new file mode 100644
+index 00000000..359c89ea
+--- /dev/null
++++ b/docs/reviews/land-clean-merge-2026-11-02/mutation-first.txt
+@@ -0,0 +1,15 @@
++seat-mutate: lane land-clean-merge, tip 54480dcca28886364a36e915ae31d3e0c6716261, table 99ea613ca599d08cf0983d23cae0b2204346a94bc8f7bda67cf0e0f5a7c3e48a, merge-base 68a616bc35605e23d93955e8b40262e27115b843, 9 pairs in 1 shards (9, round-robin, 0s apart), darwin, node v22.22.2, 2026-11-02T13:17:35.273Z
++[1/1] seat-mutate: lane land-clean-merge, shard 1/1, tip 54480dcca28886364a36e915ae31d3e0c6716261, merge-base 68a616bc35605e23d93955e8b40262e27115b843, 9 pairs, darwin, node v22.22.2, 2026-11-02T13:17:36.515Z
++[1/1] BASELINE ok   packages/nana-pack/tests/land-clean-merge.test.mjs (exit 0, 9 PASS, 0 FAIL, )
++[1/1] BASELINE ok   packages/nana-pack/tests/land-clean-merge-race.test.mjs (exit 0, 1 PASS, 0 FAIL, )
++[1/1] RESULT: 8/9 red (8 exactly their named titles, 0 with a named title green, 0 with an unnamed red), 1 survived [8]
++RED 1 treat a conflict as clean — 1/1 named: /^M4:/; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 2 accept malformed merge-tree output — 1/1 named: /^M3:/; 1 FAIL total (1 file changed, 1 insertion(+), 2 deletions(-))
++RED 3 skip merge attribute check — 1/1 named: /^M3:/; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 4 check proof paths only on lane side — 1/1 named: /^M5:/; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 5 skip the CI re-read — 1/1 named: /^M7:/; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 6 exempt lane-authored merge commits — 1/1 named: /^M6:/; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 7 fast-forward to tip instead of merge — 4/4 named: /^M1:/ | /^M2:/ | /^M3:/ | /^M8:/; 4 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++GREEN 8 drop captured-main recheck inside lock — SURVIVED
++RED 9 read merge CI instead of accepted-tip CI at re-read — 1/1 named: /^M1:/; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RESULT: 8/9 red (8 exactly their named titles, 0 with a named title green, 0 with an unnamed red), 1 survived [8], across 1 shards
+diff --git a/docs/reviews/land-clean-merge-2026-11-02/red-git-settings.txt b/docs/reviews/land-clean-merge-2026-11-02/red-git-settings.txt
+new file mode 100644
+index 00000000..d10d0f9a
+--- /dev/null
++++ b/docs/reviews/land-clean-merge-2026-11-02/red-git-settings.txt
+@@ -0,0 +1,29 @@
++PASS M1: clean moved-main merge lands using only accepted-tip CI and review
++FAIL M2: clean merge content matches literals and an independent ordinary merge AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+++ actual - expected
++
+++ 'lane one\ntwo\nthree\nfour\nfive\nsix\nseven\neight\nnine\n'
++- 'lane one\ntwo\nthree\nfour\nfive\nsix\nseven\neight\nmain nine\n'
++
++    at file://<worktree>/packages/nana-pack/tests/land-clean-merge.test.mjs:74:11
++    at async check (file://<worktree>/packages/nana-pack/tests/profile-fixture.mjs:62:8)
++    at async file://<worktree>/packages/nana-pack/tests/land-clean-merge.test.mjs:48:1
++PASS M3: unsupported attributes and malformed or failing merge-tree refuse unchanged
++PASS M4: conflict names paths and the merge-review-CI remedy before any CI read
++PASS M5: merge eligibility requires applicable CI, suite proof and unchanged proof paths on both sides
++PASS M6: uncovered lane commits including a lane-authored merge remain refused
++PASS M8: accepted policy limit lands a textually clean but semantically broken merge
++PASS M9: shared guidance, rendered region, README and ruling agree on the exemption
++FAIL seal: clean-merge vocabulary and conflict-name cap are declared once AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+++ actual - expected
++
+++ undefined
++- [
++-   'merge.renormalize=false',
++-   'merge.default=text',
++-   'merge.renames=true'
++- ]
++
++    at file://<worktree>/packages/nana-pack/tests/land-clean-merge.test.mjs:178:9
++    at async check (file://<worktree>/packages/nana-pack/tests/profile-fixture.mjs:62:8)
++    at async file://<worktree>/packages/nana-pack/tests/land-clean-merge.test.mjs:174:1
+diff --git a/docs/reviews/land-clean-merge-2026-11-02/requirements-trace.txt b/docs/reviews/land-clean-merge-2026-11-02/requirements-trace.txt
+index 7eca9cdc..a35ed0e6 100644
+--- a/docs/reviews/land-clean-merge-2026-11-02/requirements-trace.txt
++++ b/docs/reviews/land-clean-merge-2026-11-02/requirements-trace.txt
+@@ -1,6 +1,6 @@
+ requirements: 2465 total (2208 implemented · 7 planned · 55 retired · 190 untested · 5 violated); 2208 traced by tests
+ ears: 0 rows off form (allowance 0)
+-(node:92542) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://<worktree>/templates/typescript/template/tests/requirements-trace.ts is not specified and it doesn't parse as CommonJS.
++(node:78926) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://<worktree>/templates/typescript/template/tests/requirements-trace.ts is not specified and it doesn't parse as CommonJS.
+ Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+ To eliminate this warning, add "type": "module" to <worktree>/package.json.
+ (Use `node --trace-warnings ...` to show where the warning was created)
+diff --git a/docs/reviews/land-clean-merge-2026-11-02/seat-mutate.mjs b/docs/reviews/land-clean-merge-2026-11-02/seat-mutate.mjs
+index 218df7fe..46d50fb6 100644
+--- a/docs/reviews/land-clean-merge-2026-11-02/seat-mutate.mjs
++++ b/docs/reviews/land-clean-merge-2026-11-02/seat-mutate.mjs
+@@ -13,5 +13,6 @@ const pairs=[
+  {n:'7',name:'fast-forward to tip instead of merge',tests:[clean],expectRed:[/^M1:/,/^M2:/,/^M3:/,/^M8:/],edits:[edit('"merge", "--ff-only", landedTip','"merge", "--ff-only", tip')]},
+  {n:'8',name:'drop captured-main recheck inside lock',tests:[race],expectRed:[/^M7:/],edits:[edit('if (git(runGit, main, "rev-parse", "HEAD") !== capturedMain) throw new Error("main checkout HEAD changed during suite");','// Wrong: captured main is not checked.')]},
+  {n:'9',name:'read merge CI instead of accepted-tip CI at re-read',tests:[clean],expectRed:[/^M1:/],edits:[edit('head_sha=${tip}&per_page=${CI_RUNS_PAGE_SIZE}','head_sha=${landedTip}&per_page=${CI_RUNS_PAGE_SIZE}')]},
++ {n:'10',name:'honor a custom default driver and disabled rename detection',tests:[clean],expectRed:[/^M2:/],edits:[edit('[...CLEAN_MERGE_GIT_CONFIG.flatMap((setting) => ["-c", setting]), "merge-tree",','["-c", "merge.renormalize=false", "merge-tree",')]},
+ ];
+ process.exitCode=await runMutations({lane:'land-clean-merge',self:import.meta.url,tip:'HEAD',branch:'feat/land-clean-merge',pairs});
+diff --git a/packages/nana-pack/README.md b/packages/nana-pack/README.md
+index 4d691258..ed1b8045 100644
+--- a/packages/nana-pack/README.md
++++ b/packages/nana-pack/README.md
+@@ -628,7 +628,7 @@ The declared local-suite fallback paths are `.github/workflows/` and `scripts/te
+ 
+ When main has moved since the accepted tip, the helper merges captured main into that tip; an eligible merge with no conflict lands without new CI or review. It requires applicable passing CI that proves the tip's suite; otherwise it refuses, never running the local suite on this path. It refuses if either the lane's contribution since the merge base or main's contribution to the merged tree changes a declared proof path, including deletions and renames. Only the merge made in this run is exempt from review; a lane-authored merge still needs coverage. The helper creates the tree with `git merge-tree --write-tree`, makes a commit with the accepted tip as first parent and captured main as second parent, then fast-forwards main to that commit. The source checkout stays unchanged. A conflict names up to ten paths and asks for a lane merge, review and CI.
+ 
+-Supported semantics require git ≥ 2.40 for `git check-attr --source`. The helper accepts git's built-in three-way textual merge with default rename detection, including separate hunks in one file and rename/edit merges. It sets `merge.renormalize=false`, refuses any changed `.gitattributes`, and refuses a `merge` attribute in either parent for a path changed on both sides, including custom drivers, union and binary merges. Unsupported commands, failed git calls and malformed merge-tree output refuse; the helper does not regenerate generated files. Before taking the ledger lock it re-reads the tip's newest CI runs without waiting and refuses a changed run id, attempt or result. A run starting after that snapshot is not seen; the fast-forward path still reads once.
++Supported semantics require git ≥ 2.40 for `git check-attr --source`. The helper accepts git's built-in three-way textual merge with default rename detection, including separate hunks in one file and rename/edit merges. It sets `merge.renormalize=false`, forces the built-in text default driver and rename detection despite repository settings, refuses any changed `.gitattributes`, and refuses a `merge` attribute in either parent for a path changed on both sides, including custom drivers, union and binary merges. Unsupported commands, failed git calls and malformed merge-tree output refuse; the helper does not regenerate generated files. Before taking the ledger lock it re-reads the tip's newest CI runs without waiting and refuses a changed run id, attempt or result. A run starting after that snapshot is not seen; the fast-forward path still reads once.
+ 
+ `nana-land cleanup <lane> --main <main-checkout>` is a separate operation: it requires the checkout on `main`, then removes only a clean worktree whose `feat/<lane>` branch is contained in `main`, without force. Run through `nana-setup install` to link `nana-land` on PATH; `nana-setup doctor` reports whether the link is valid. The main checkout may have untracked files, but git can still refuse a colliding fast-forward.
+ 
+diff --git a/packages/nana-pack/bin/nana-land.mjs b/packages/nana-pack/bin/nana-land.mjs
+index d592ee18..89d44054 100755
+--- a/packages/nana-pack/bin/nana-land.mjs
++++ b/packages/nana-pack/bin/nana-land.mjs
+@@ -20,7 +20,7 @@ import { changedSuitePaths, ciScope, githubRepoOf, judgeRuns, proveCiSuite } fro
+ import { budgetedGh, keepLandCiRecords } from "../lib/land-ci-records.mjs";
+ import { readCiRecords } from "../lib/ci-records.mjs";
+ import { CHILD_OUTPUT_MAX_BYTES, CI_HOST, CI_READ_TIMEOUT_MS, CI_RECORDS_BUDGET_MS, CI_RUN_LIST_RETRIES, SUITE_LINE_PREFIX, CI_REMOTE, CI_RUNS_PAGE_SIZE, CI_RUNS_PATH, CI_WORKFLOW_DIR, LAND_NOTE_PREFIX, LAND_TIP_ENV } from "../lib/land-config.mjs";
+-import { CLEAN_MERGE_MESSAGE, CLEAN_MERGE_PREFIX, CLEAN_MERGE_NAME_CAP, CLEAN_MERGE_REMEDY, CLEAN_MERGE_REASONS } from "../lib/land-config.mjs";
++import { CLEAN_MERGE_MESSAGE, CLEAN_MERGE_PREFIX, CLEAN_MERGE_NAME_CAP, CLEAN_MERGE_GIT_CONFIG, CLEAN_MERGE_REMEDY, CLEAN_MERGE_REASONS } from "../lib/land-config.mjs";
+ import { CI_RECORDS_KEEP, CI_SLOW_SHARE } from "../lib/suite-records-config.mjs";
+ import { appendLandRecord, landCiWaitMs, landRecordsPath, readLandLedger, renderLandLaneLine, renderLandRecordLine } from "../lib/land-records.mjs";
+ import { LAND_LEDGER_READ_MAX_BYTES, LAND_REASON_MAX_CHARS, LAND_RECORD_LINE_PREFIX, LAND_RECORD_SCHEMA } from "../lib/land-records-config.mjs";
+@@ -77,7 +77,7 @@ function cleanMergeTree(runGit, main, tip, capturedMain) {
+ 			if (shared.length && fields[i + 2] !== "unspecified") throw mergeRefusal("unsupported", `${fields[i]} has merge attribute ${fields[i + 2]} in ${parent}`);
+ 		}
+ 	}
+-	const result = runGit(main, ["-c", "merge.renormalize=false", "merge-tree", "--write-tree", "--name-only", "--no-messages", tip, capturedMain]);
++	const result = runGit(main, [...CLEAN_MERGE_GIT_CONFIG.flatMap((setting) => ["-c", setting]), "merge-tree", "--write-tree", "--name-only", "--no-messages", tip, capturedMain]);
+ 	const lines = String(result.stdout ?? "").split(/\r?\n/).map((line) => line.trimEnd());
+ 	if (lines.at(-1) === "") lines.pop();
+ 	if (result.error || ![0, 1].includes(result.status) || !objectId(lines[0] ?? "") ||
+diff --git a/packages/nana-pack/lib/land-config.mjs b/packages/nana-pack/lib/land-config.mjs
+index 9fd65795..f9eaa039 100644
+--- a/packages/nana-pack/lib/land-config.mjs
++++ b/packages/nana-pack/lib/land-config.mjs
+@@ -2,7 +2,7 @@
+  * @module packages/nana-pack/lib/land-config.mjs
+  * @purpose Declare land-time process, CI, and runtime-map contract values with their provenance.
+  * @inputs none
+- * @outputs Process bounds, CI scope, verdict and records-budget values, environment names, note prefix, platform policy, main ref, failure policy, display digits, and coverage metadata.
++ * @outputs Process bounds, CI scope, clean-merge policy, verdict and records-budget values, environment names, note prefix, platform policy, main ref, failure policy, display digits, and coverage metadata.
+  * @effects none
+  * @errors none
+  */
+@@ -48,6 +48,8 @@ export const CLEAN_MERGE_MESSAGE = "nana-land: merge current main into accepted
+ export const CLEAN_MERGE_PREFIX = "merged main:";
+ // chosen 2026-11-02 (R-3697, O2): name ten paths before eliding a long conflict list.
+ export const CLEAN_MERGE_NAME_CAP = 10;
++// contract (R-3689, R-3697, A2), chosen 2026-11-02: repository settings cannot select a default custom driver or disable rename detection.
++export const CLEAN_MERGE_GIT_CONFIG = Object.freeze(["merge.renormalize=false", "merge.default=text", "merge.renames=true"]);
+ // chosen 2026-11-02 (R-3697, O1): every merge refusal points back to the reviewed lane flow.
+ export const CLEAN_MERGE_REMEDY = "merge main into the lane, then review and CI that tip";
+ export const CLEAN_MERGE_REASONS = Object.freeze({
+diff --git a/packages/nana-pack/tests/land-clean-merge-race.test.mjs b/packages/nana-pack/tests/land-clean-merge-race.test.mjs
+index da7a4acf..14cdcc9c 100644
+--- a/packages/nana-pack/tests/land-clean-merge-race.test.mjs
++++ b/packages/nana-pack/tests/land-clean-merge-race.test.mjs
+@@ -16,7 +16,7 @@ import * as C from '../lib/land-config.mjs';
+ // req: R-3694
+ await check('M7: checkout and CI races refuse, cooperating lands serialize and rerun safely', () => {
+  for(const kind of ['main','source','dirt','branch','queued','failed','identity']) {
+-  const f=cleanMergeFixture(`m7-${kind}`); let ready=false, fired=false, expected=mergeSnapshot(f), lists=0;
++  const f=cleanMergeFixture(`m7-${kind}`); let ready=false, fired=false, expected=mergeSnapshot(f), lists=0, fastForwards=0;
+   const out=executeCleanMerge(f,{
+    afterGh:(args,_calls,result)=>{
+     if(args[0]==='run'&&args[1]==='download') ready=true;
+@@ -30,6 +30,7 @@ await check('M7: checkout and CI races refuse, cooperating lands serialize and r
+     return result;
+    },
+    runGit:(cwd,args)=>{
++    if(args[0]==='merge'&&args[1]==='--ff-only') fastForwards++;
+     if(ready&&!fired&&!['queued','failed','identity'].includes(kind)) {
+      fired=true;
+      if(kind==='main') commit(f.main,'racer.txt','racer\n','racer main');
+@@ -43,6 +44,7 @@ await check('M7: checkout and CI races refuse, cooperating lands serialize and r
+   });
+   assert(fired,`${kind} injection must run`); assert.equal(out.code,1,out.text); assert.equal(out.suites,0);
+   assert.deepEqual(mergeSnapshot(f),expected,kind);
++  assert.equal(fastForwards,0,`${kind}: rechecks must refuse before invoking the fast-forward`);
+   if(['queued','failed','identity'].includes(kind)) assert(out.text.includes(C.CLEAN_MERGE_REASONS.ciChanged),out.text);
+  }
+  const first=cleanMergeFixture('m7-two');
+diff --git a/packages/nana-pack/tests/land-clean-merge.test.mjs b/packages/nana-pack/tests/land-clean-merge.test.mjs
+index 56dd3d7a..64021c6e 100644
+--- a/packages/nana-pack/tests/land-clean-merge.test.mjs
++++ b/packages/nana-pack/tests/land-clean-merge.test.mjs
+@@ -49,6 +49,9 @@ await check('M2: clean merge content matches literals and an independent ordinar
+  const base = 'one\ntwo\nthree\nfour\nfive\nsix\nseven\neight\nnine\n';
+  for (const kind of ['hunks', 'rename', 'added']) {
+   const f = cleanMergeFixture(`m2-${kind}`, { 'shared.txt': base });
++  // Honest repository settings must not select a custom default driver or disable supported rename detection.
++  git(f.main, 'config', 'merge.default', 'keep'); git(f.main, 'config', 'merge.keep.driver', 'true');
++  git(f.main, 'config', 'merge.renames', 'false'); git(f.main, 'config', 'merge.renormalize', 'true');
+   let expected;
+   if (kind === 'hunks') {
+    commit(f.feature, 'shared.txt', base.replace('one\n', 'lane one\n'), 'first hunk');
+@@ -172,6 +175,7 @@ await check('seal: clean-merge vocabulary and conflict-name cap are declared onc
+  assert.equal(C.CLEAN_MERGE_MESSAGE,'nana-land: merge current main into accepted tip');
+  assert.equal(C.CLEAN_MERGE_PREFIX,'merged main:'); assert.equal(C.CLEAN_MERGE_NAME_CAP,10);
+  assert.equal(C.CLEAN_MERGE_REMEDY,'merge main into the lane, then review and CI that tip');
++ assert.deepEqual(C.CLEAN_MERGE_GIT_CONFIG,['merge.renormalize=false','merge.default=text','merge.renames=true']);
+  assert.deepEqual(C.CLEAN_MERGE_REASONS,{
+   conflict:'merge conflict', unsupported:'unsupported merge semantics', git:'git merge-tree failed',
+   noCi:'clean merge needs applicable CI', suite:'clean merge needs proven suite',

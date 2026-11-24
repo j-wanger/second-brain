@@ -1,0 +1,598 @@
+diff --git a/docs/reviews/writing-trial-2026-10-04/astra-r1.md b/docs/reviews/writing-trial-2026-10-04/astra-r1.md
+new file mode 100644
+index 00000000..5a95c883
+--- /dev/null
++++ b/docs/reviews/writing-trial-2026-10-04/astra-r1.md
+@@ -0,0 +1,188 @@
++## Ranked findings
++
++### MUST 1 — Installation can silently displace existing pi instructions
++
++**Files:** `packages/nana-setup/lib/steps.mjs:121–135`; `packages/nana-setup/lib/doctor.mjs:246–251`
++
++The installer checks only `AGENTS.md`. Pi selects the first usable file from `AGENTS.override.md`, `AGENTS.md`, `AGENTS.MD`, `CLAUDE.md`, `CLAUDE.MD` in each directory.
++
++**Executed evidence, installed pi 1.0.2:**
++- With user-scope `CLAUDE.md` present, pi initially loaded its instructions. Installation created `AGENTS.md`; pi then loaded only the writing rule. The old file survived, but its instructions disappeared from context.
++- With user-scope `AGENTS.override.md` present, pi did **not** load the writing rule. Doctor nevertheless reported ✓.
++
++**Smallest fix:** Check upstream’s context-file precedence before installing and diagnosing. Report foreign effective instructions without displacing them; detect an override that hides the rule. Amend R-373/R-375 and add both regression tests.
++
++### MUST 2 — The verdict check produces false success
++
++**File:** `packages/nana-pack/lib/writing-check.mjs:102–105`
++
++`upper.includes(w)` matches substrings, not verdict words. Missing text also passes.
++
++**Executed evidence:**
++- `I reopened the investigation today.` → `verdict=yes`, because “reopened” contains “OPEN”.
++- Empty input → `verdict=yes`.
++- `1. DONE. I checked the first file.` → `verdict=no`, because the first “sentence” is `1.`.
++- A heading followed by `DONE.` also fails.
++
++These errors directly corrupt the trial’s verdict-first share.
++
++**Smallest fix:** Match complete verdict words/phrases in the first prose sentence, handle Markdown prefixes, and reject or explicitly exclude empty reports. Add positive and negative fixtures through the CLI.
++
++### MUST 3 — The sentence measure changes with formatting, not writing quality
++
++**Files:** `packages/nana-pack/lib/writing-check.mjs:29–57`; `packages/nana-setup/claude/rules/nana-writing.md:30–32`
++
++Every physical newline ends a sentence. Markdown syntax contributes words and sentences. Code masking protects punctuation only; subsequent checks still receive the original code text.
++
++**Executed evidence:**
++- One 26-word sentence, wrapped into two 13-word lines, produced `sentences=2 over=0`.
++- The rule’s decision-point sentence contains **27 words**. Its wrapping makes R-376 pass. Joining that paragraph produces a length finding.
++- A table separator, `| --- | --- |`, counts as a five-word sentence.
++- Fenced code produced passive and banned findings; each triple-backtick fence produced an identifier finding for two backticks.
++- Unfolding ordinary continuation lines in `land-ruling.md` changed its result from **5/124 over-cap chunks (4.0%)** to **21/72 (29.2%)**.
++
++The ruling explicitly chose newline splitting. This is therefore a **design defect requiring Fable’s amendment**, not an unauthorized implementation deviation. It makes the proposed 10% sentence target unreliable.
++
++**Smallest fix:** Join soft-wrapped prose within paragraphs and list items; exclude headings, table separators and fenced code from prose counts. Keep the expressly accepted abbreviation limitation. Pin formatting-equivalent fixtures before collecting the baseline.
++
++### MUST 4 — The sealed-value contract is not implemented
++
++**Files:** `packages/nana-pack/lib/writing-config.mjs:16–47`; `packages/nana-pack/tests/writing-check.test.mjs:55–60`
++
++The named values have configuration homes and provenance, but only `SENTENCE_CAP` has an explicit seal. Even that value appears in two assertions rather than one.
++
++**Executed mutations in disposable copies:**
++
++| Mutation | Checker test exit |
++|---|---:|
++| `MIN_SENTENCE_WORDS`: 3 → 4 | 0 |
++| Verdict list reduced to `["LANDED"]` | 0 |
++| Exception list reduced to `["need"]` | 0 |
++| Added `"test"` to banned words | 0 |
++| Sentence cap: 25 → 24 | 2 — two assertions failed |
++
++**Smallest fix:** Add exactly one seal assertion per exported policy value, including regex source/flags and lists. Other tests should import the values instead of duplicating them.
++
++### MUST 5 — Several `implemented` rows lack clause-pinning evidence
++
++**Files:** `REQUIREMENTS.md:358–364,483–484,539`; `packages/nana-pack/tests/writing-check.test.mjs:40–108`; `packages/nana-setup/tests/writing-rule.test.mjs:37–84`
++
++All 14 reviewed rows have one `shall` and recognizable EARS forms. Marker presence is green; clause coverage is not.
++
++**Executed mutations:** All four changes below left the checker tests green:
++
++| Row | Broken clause |
++|---|---|
++| R-743 | Forced every CLI finding’s line number to `1` |
++| R-746 | Reported only the first banned occurrence per line |
++| R-747/R-748 | Made the CLI ignore `--report` |
++| R-749 | Removed the CLI’s summary output entirely |
++
++Additional gaps:
++- R-373 cites a symlink-only test for a row that also promises a Windows copy. Running that test with `NANA_SETUP_PLATFORM=win32` fails.
++- R-374/R-375 tests do not assert the promised remediation text.
++- R-301’s new writing-rule citation passes. Its existing “four hooks” claim still cites a loop covering only three; the adoption hook remains separately untested under R-357.
++
++**Smallest fix:** Add CLI-level assertions for the missing clauses and a Windows-copy fixture. Assert remediation content. Until then, split or downgrade the unpinned clauses rather than marking the whole rows implemented.
++
++### SHOULD 1 — Passive findings need calibration and an explicit limitation
++
++**Files:** `packages/nana-pack/lib/writing-config.mjs:18–30`; `packages/nana-pack/lib/writing-check.mjs:67–82`
++
++I labelled 12 passive sentences and 12 non-passive sentences containing “is” or “was”: ten active progressives and two copular descriptions.
++
++**Results:** TP 7, FN 5, FP 2, TN 10 — **77.8% precision, 58.3% recall** on this small diagnostic set.
++
++Misses included:
++- “The message was sent by Jake.”
++- “The task is done by Jake.”
++- “The evidence is needed by Jake.”
++- “The build was carefully tested by Jake.”
++- “The rule is read by every worker.”
++
++False positives included “Jake is green with envy” and “The desk was wooden.” The real handoff also flags “the rail are green.”
++
++**Smallest fix:** Call these *passive candidates*, document the measured limitation, and retain the labelled fixtures. Reconsider the prefix exception that exempts genuine passives such as “is needed.” That change needs a contract/test revision.
++
++### SHOULD 2 — Trial aggregation and stopping remain manual
++
++**Files:** `packages/nana-pack/lib/writing-check.mjs:160–173`; `packages/nana-pack/README.md:239–268`; `docs/reviews/writing-trial-2026-10-04/design-ruling.md:153–169`
++
++`over/sentences` is computable. The summary cannot provide a verdict-first **share** across files: it retains only the first non-null verdict.
++
++**Executed evidence:** One passing report followed by one failing report produced a combined `verdict=yes`.
++
++There is no checked-report counter, landing-date record or lost-detail counter. Manual collection is consistent with the ruling, but the README does not explain the procedure.
++
++**Smallest fix:** Document one invocation per report and a simple seat-maintained tally: reports checked, verdict passes, over-cap counts, landing date and lost-detail complaints. State the stop condition there: day 14 or 20 reports, whichever comes first; stop earlier after two lost-detail complaints.
++
++### SHOULD 3 — Foreign-file refusal follows the ruling but overstates installation failure
++
++**File:** `packages/nana-setup/lib/steps.mjs:137–155`
++
++A foreign `AGENTS.md` causes exit 1, including during dry-run. However, installation **continues through the other steps**; it does not abort the whole install.
++
++**Executed evidence:** Foreign regular files, dangling links and links into another repository stayed untouched. The CLI exited 1 while still creating other configuration files.
++
++**Smallest fix:** Fable should reconsider whether an optional style trial warrants an installation failure. At minimum, explain partial success and offer a preservation-first integration procedure, rather than implying that replacing existing user instructions is the remedy. This behavior matches R-374 today; it is not a worker deviation.
++
++## Notes and verification
++
++### NOTE — Pi delivery otherwise works, including reviewer and worker sessions
++
++**Files:** `packages/nana-setup/claude/rules/nana-writing.md:3–5`; installed pi `dist/core/resource-loader.js:115–190,460–466`
++
++I executed pi 1.0.2’s `DefaultResourceLoader` with project trust both false and true. It read the symlinked user rule in both cases. Project instructions, including a project `AGENTS.override.md`, **add another context layer**; they do not replace the user layer.
++
++This is not unconditional “every session”: user-directory overrides and explicit context disabling remain exceptions.
++
++Neither pack runner disables context loading, so `pi-review` and `pi-worker` inherit the rule. The explicit exclusion of reviews and worker reports makes that acceptable provisionally: exact paths remain appropriate in those technical records. Monitor the first post-install review corpus as the ruling requires.
++
++### NOTE — R-376’s citation is mechanically valid, but proves less than the prose implies
++
++**File:** `REQUIREMENTS.md:485`
++
++The cited test exists, runs the real checker and passes with zero findings in normal, non-report mode. That is valid evidence for the literal row. Using non-report mode is appropriate; the rule is not itself a Jake-facing report.
++
++The wording deviations are reasonable for Fable to ratify. However, the evidence does **not** establish compliance with the human sentence cap: the 27-word sentence escapes through wrapping. Keep the test citation; move the deviation ruling into the review record and shorten that sentence when fixing the measure.
++
++### NOTE — Installer safety checks passed within the exercised scope
++
++**Files:** `packages/nana-setup/lib/steps.mjs:121–158`; `packages/nana-setup/lib/doctor.mjs:246–251`
++
++- Dry-run created no writing-rule target.
++- Foreign files and links remained unchanged.
++- Simulated win32 installation created a byte-identical regular copy; the second run was unchanged.
++- A before/after filesystem snapshot around doctor matched, including contents, links, modes and mtimes.
++- Native Windows execution was not performed.
++
++### NOTE — Full diff includes main’s later acceptance work, not branch-authored deletion
++
++**Files:** `HANDOFF.md:52`; `docs/reviews/pi-1.0-2026-10-04/acceptance.md:1` on main
++
++I read all of `git diff main..HEAD`. Main is now `64a3297`; the merge base remains the brief’s `5ef596a`.
++
++The apparent acceptance-record deletions and handoff rollback disappear in `git diff main...HEAD`: they are main-only work since the branch point. Preserve them during integration; do not apply the two-dot diff as a replacement patch.
++
++## Executed check results
++
++| Check | Result |
++|---|---|
++| Checker tests | 11 passed |
++| Writing-rule tests | 8 passed |
++| Installer tests | 75 passed |
++| Requirement rail | 533 rows; 459 implemented/traced |
++| `map:check` | 167 modules; zero problems |
++| `readme:check` | Exit 1: five missing worktree paths |
++| Full `npm test` | **89 PASS, 1 FAIL, 1 SKIP** across 91 files; 5,415 checks passed |
++
++The sole failing test file was `readme-check.test.mjs`. Its missing paths are the same worktree dependency artifacts recorded in the previous land ruling, not new writing-lane claims.
++
++Real-text runs:
++- `HANDOFF.md`: 129 counted chunks, 52 over cap, 15 passive candidates, one banned occurrence.
++- `land-ruling.md`: 124 chunks, five over cap, eight passive candidates.
++- Seat-style fixtures exposed the verdict and formatting failures above. Versions and dotted paths stayed intact; abbreviations split early as documented.
++
++No repository changes were made.
++
++**VERDICT: BLOCK — 6/10.**
+diff --git a/docs/reviews/writing-trial-2026-10-04/tally.md b/docs/reviews/writing-trial-2026-10-04/tally.md
+new file mode 100644
+index 00000000..9fbff535
+--- /dev/null
++++ b/docs/reviews/writing-trial-2026-10-04/tally.md
+@@ -0,0 +1,19 @@
++# Writing trial — tally
++
++Template for the seat (design-ruling.md Amendment 1, 2026-10-04, §A4, SHOULD 2). Filled by
++hand, one row per day, from `node packages/nana-pack/bin/nana-writing.mjs --report` run once
++per report sent and once per `HANDOFF.md` edit.
++
++**Landing date:** _(filled by the seat on landing)_
++
++**Stop condition:** day 14 after landing, or 20 reports checked, whichever comes first.
++Stop early after two lost-detail complaints — Jake saying a report dropped detail he needed.
++
++| Date | Reports checked | Verdict passes | Sentences | Over-cap | Lost-detail complaints |
++|---|---|---|---|---|---|
++| _(landing date)_ | 0 | 0/0 | 0 | 0 | 0 |
++
++Targets (design-ruling.md §3, re-based on the Markdown-aware splitter): over-cap at or under a
++quarter of the baseline share `baseline.md` measures on landing day; a verdict word in the
++first sentence in 90% of reports; zero banned words. Then Jake's call: faster to read, nothing
++missing.
+diff --git a/packages/nana-pack/extensions/nana-writing.ts b/packages/nana-pack/extensions/nana-writing.ts
+new file mode 100644
+index 00000000..5bb5ab7b
+--- /dev/null
++++ b/packages/nana-pack/extensions/nana-writing.ts
+@@ -0,0 +1,96 @@
++/**
++ * @module packages/nana-pack/extensions/nana-writing.ts
++ * @purpose Append the "Writing for Jake" rule to every session's system prompt, read fresh at
++ *  every session_start so a reload picks up an edit — the seventh pack extension.
++ * @inputs pi `session_start` (every reason) and `before_agent_start` events; the shipped rule
++ *  file packages/nana-pack/rules/nana-writing.md; ctx (cwd)
++ * @outputs the rule block appended under "## Writing for Jake (nana)"; one journal line
++ *  (writing_rule_unavailable) when the file is missing, unreadable or not valid UTF-8
++ * @effects disk (reads the rule file; appends the journal)
++ * @errors none — the handler swallows everything; an unusable rule injects nothing rather than
++ *  throwing or blanking the prompt
++ */
++/**
++ * nana-writing — the companion to nana-objective (design-ruling.md Amendment 1, 2026-10-04,
++ * §A1, after astra r1 MUST 1): delivery moved from an agent-dir AGENTS.md link to a pack
++ * extension, because pi selects the first usable file of five names per directory
++ * (AGENTS.override.md, AGENTS.md, AGENTS.MD, CLAUDE.md, CLAUDE.MD) and a link in that race can
++ * both hide a user's own file AND be hidden by one. An append replaces nothing: no context
++ * file, project prompt or override can remove it.
++ *
++ * Uses the exact call nana-objective.ts uses: read at `session_start` for every reason
++ * (R-754 — a reload must pick up an edit to the rule), append
++ * `${event.systemPrompt}\n\n${block}` at `before_agent_start`. Verified against the installed
++ * pi 1.0.2 (`dist/core/extensions/runner.js` emitBeforeAgentStart): `event.systemPrompt` is a
++ * live getter over a SHARED options object, and a handler's `{systemPrompt}` return sets that
++ * object's `forceSystemPrompt` — so a later-registered extension's `event.systemPrompt` sees
++ * the EARLIER one's already-appended text, and composition holds (both blocks reach the
++ * model, each once). See writing-injection.test.mjs's pi-1.0.2 harness.
++ *
++ * The rule file is NOT user-configurable (unlike the objective's): one file, shipped with the
++ * pack, read from where it lives on disk regardless of cwd.
++ */
++import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
++import * as fs from "node:fs";
++import { fileURLToPath } from "node:url";
++import { appendJournal, loadConfig } from "../lib/config.ts";
++import { WRITING_INJECT_CAP } from "../lib/writing-config.mjs";
++
++/** The shipped rule file. */
++export const RULE_PATH = fileURLToPath(new URL("../rules/nana-writing.md", import.meta.url));
++
++export const HEADING = "## Writing for Jake (nana)";
++
++export interface BuildResult {
++	block: string | null;
++	cause: string | null;
++}
++
++/**
++ * Read the rule file and build the injected block. `{ block: null, cause }` when the file is
++ * missing, unreadable or not valid UTF-8 (R-752). Otherwise the block is capped at
++ * WRITING_INJECT_CAP chars with the cut announced inside the text (R-753).
++ */
++export function buildBlock(rulePath: string = RULE_PATH): BuildResult {
++	let bytes: Buffer;
++	try {
++		bytes = fs.readFileSync(rulePath);
++	} catch (err) {
++		return { block: null, cause: `unreadable (${(err as Error).message})` };
++	}
++	let text: string;
++	try {
++		text = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
++	} catch {
++		return { block: null, cause: "not valid UTF-8" };
++	}
++	const full = `${HEADING}\n\n${text}`;
++	if (full.length <= WRITING_INJECT_CAP) return { block: full, cause: null };
++	const notice = `\n\n…(cut at ${WRITING_INJECT_CAP} chars)`;
++	const keep = Math.max(0, WRITING_INJECT_CAP - notice.length);
++	return { block: `${full.slice(0, keep)}${notice}`, cause: null };
++}
++
++export default function (pi: ExtensionAPI) {
++	let block: string | null = null;
++
++	pi.on("session_start", async (_event, ctx) => {
++		// every reason, deliberately — R-754: a reload must re-read the file from disk
++		block = null;
++		try {
++			const { block: b, cause } = buildBlock();
++			block = b;
++			if (cause) {
++				const cfg = loadConfig(ctx);
++				appendJournal(cfg, { ts: new Date().toISOString(), cwd: ctx.cwd, event: "writing_rule_unavailable", cause });
++			}
++		} catch {
++			// never throw out of a handler
++		}
++	});
++
++	pi.on("before_agent_start", async (event, _ctx) => {
++		if (!block) return undefined;
++		return { systemPrompt: `${(event as any).systemPrompt}\n\n${block}` };
++	});
++}
+diff --git a/packages/nana-setup/claude/rules/nana-writing.md b/packages/nana-pack/rules/nana-writing.md
+similarity index 75%
+rename from packages/nana-setup/claude/rules/nana-writing.md
+rename to packages/nana-pack/rules/nana-writing.md
+index a3c23556..f3dbc75a 100644
+--- a/packages/nana-setup/claude/rules/nana-writing.md
++++ b/packages/nana-pack/rules/nana-writing.md
+@@ -20,16 +20,21 @@ and code are technical records. They are out of scope.
+ 
+ ## Words
+ 
+-- Use everyday words. Do not coin a word. Never use a word from the banned list in
+-  packages/nana-pack/lib/writing-config.mjs.
++- Use everyday words. Do not coin a word. Jake banned `dogfood`.
+ - Do not put a file path, an identifier, a code name or a row number in the prose.
+   The technical record holds them.
+ 
+ ## A decision point
+ 
+-A decision point carries five parts, in this order: what you tested, the result in
+-plain numbers, the trade, the recommendation, and why it is Jake's call. If it is not
+-his call, decide it and say so.
++A decision point carries five parts, in this order:
++
++1. what you tested
++2. the result in plain numbers
++3. the trade
++4. the recommendation
++5. why it is Jake's call
++
++If it is not his call, decide it and say so.
+ 
+ ## Check
+ 
+diff --git a/packages/nana-pack/tests/writing-injection.test.mjs b/packages/nana-pack/tests/writing-injection.test.mjs
+new file mode 100644
+index 00000000..6d75694b
+--- /dev/null
++++ b/packages/nana-pack/tests/writing-injection.test.mjs
+@@ -0,0 +1,237 @@
++/**
++ * @module packages/nana-pack/tests/writing-injection.test.mjs
++ * @purpose Pins that the writing rule reaches every session's system prompt, that an unusable rule injects nothing and journals the cause, that the block is capped with the cut announced, that a reload re-reads an edit, and that this extension composes with nana-objective.ts on the installed pi 1.0.2
++ * @inputs extensions/nana-writing.ts, extensions/nana-objective.ts, the real shipped rule file (briefly swapped and always restored), and a temp HOME
++ * @outputs PASS/FAIL lines per check on stdout, and exit 1 when any check fails
++ * @effects disk (temp HOME, journal; BRIEFLY overwrites the real rules/nana-writing.md for three fixtures, always restored in a try/finally even on failure), process (sets HOME/USERPROFILE; dynamically imports the installed pi package when present)
++ * @errors a failed check prints FAIL with the observed value and the run exits 1; an unexpected throw propagates (after the finally restores the rule file) and fails the run
++ */
++// Gate: the writing rule reaches every session's system prompt via an APPEND, the way
++// nana-objective.ts does — design-ruling.md Amendment 1, 2026-10-04, §A1, after astra r1
++// MUST 1 (a context-file link can both hide a user's file and be hidden by one). R-752's
++// unavailable causes and R-754's reload both need the REAL registered session_start handler
++// (buildBlock alone cannot journal), so three fixtures below briefly overwrite the real
++// packages/nana-pack/rules/nana-writing.md and ALWAYS restore it in a try/finally.
++import * as fs from "node:fs";
++import * as os from "node:os";
++import * as path from "node:path";
++import { spawnSync } from "node:child_process";
++
++let fails = 0;
++const check = (n, ok, extra) => {
++	console.log(ok ? "PASS" : "FAIL", n, ok ? "" : (extra ?? ""));
++	if (!ok) fails++;
++};
++
++// Found BEFORE any HOME swap (objective-golden.test.mjs's own discipline: `npm root -g` and
++// `command -v pi` are both HOME/PATH-sensitive, and the fixtures below override HOME).
++function findPiIndex() {
++	try {
++		const root = spawnSync("npm", ["root", "-g"], { encoding: "utf-8" }).stdout.trim();
++		const candidate = path.join(root, "@earendil-works", "pi-coding-agent", "dist", "index.js");
++		if (fs.existsSync(candidate)) return candidate;
++	} catch {
++		/* fall through */
++	}
++	return null;
++}
++const piIndexPath = findPiIndex();
++
++const home = fs.mkdtempSync(path.join(os.tmpdir(), "writing-inject-home-"));
++process.env.HOME = home;
++process.env.USERPROFILE = home;
++fs.mkdirSync(path.join(home, ".pi", "agent"), { recursive: true });
++
++const { default: writingExt, buildBlock, RULE_PATH, HEADING } = await import(new URL("../extensions/nana-writing.ts", import.meta.url).href);
++const { default: objectiveExt } = await import(new URL("../extensions/nana-objective.ts", import.meta.url).href);
++const { WRITING_INJECT_CAP } = await import(new URL("../lib/writing-config.mjs", import.meta.url).href);
++
++// Defense in depth beyond withRule's own try/finally below (which already restores after
++// every fixture): a final synchronous safety net on process exit, so a bug in a fixture, or
++// in withRule itself, can never leave the REAL tracked rule file holding test content. (This
++// is not theoretical — an earlier version of this file had an un-awaited withRule and did
++// exactly that; fixed, but the belt stays on top of the suspenders.)
++const ORIGINAL_RULE_BYTES = fs.readFileSync(RULE_PATH);
++process.on("exit", () => {
++	try {
++		if (!fs.readFileSync(RULE_PATH).equals(ORIGINAL_RULE_BYTES)) fs.writeFileSync(RULE_PATH, ORIGINAL_RULE_BYTES);
++	} catch {
++		try {
++			fs.writeFileSync(RULE_PATH, ORIGINAL_RULE_BYTES);
++		} catch {
++			/* nothing more we can do synchronously at exit */
++		}
++	}
++});
++
++const journal = path.join(home, "journal.jsonl");
++const userCfg = path.join(home, ".pi", "agent", "nana-pack.json");
++fs.writeFileSync(userCfg, JSON.stringify({ journal: { enabled: true, path: journal } }));
++
++function session(ext) {
++	const td = fs.mkdtempSync(path.join(os.tmpdir(), "writing-inject-cwd-"));
++	const handlers = {};
++	ext({ on: (name, fn) => { handlers[name] = fn; } });
++	return { td, handlers, ctx: { cwd: td, hasUI: false, isProjectTrusted: () => true } };
++}
++
++/** Run `fn` with the REAL rule file replaced by `content` (or removed/directory'd when fn
++ *  mutates it itself), restoring the ORIGINAL bytes afterward no matter what. ASYNC, and every
++ *  caller MUST await it — fn is async, and an un-awaited finally would restore the file before
++ *  fn's own writes land (caught the hard way: it left the real rule file holding a test marker). */
++async function withRule(mutate, fn) {
++	const original = fs.readFileSync(RULE_PATH);
++	try {
++		mutate();
++		return await fn();
++	} finally {
++		fs.rmSync(RULE_PATH, { force: true, recursive: true });
++		fs.writeFileSync(RULE_PATH, original);
++	}
++}
++
++/* --- (a) inject: the rule text follows the base prompt under its heading (R-751) ------ */
++{
++	const { td, handlers, ctx } = session(writingExt);
++	await handlers.session_start({ reason: "startup" }, ctx);
++	const r = await handlers.before_agent_start({ systemPrompt: "BASE" }, ctx);
++	const expected = fs.readFileSync(RULE_PATH, "utf8");
++	const ok =
++		!!r?.systemPrompt.startsWith("BASE") &&
++		r.systemPrompt.includes(`BASE\n\n${HEADING}\n\n${expected}`);
++	// req: R-751
++	check("inject: the rule text follows the base prompt under its heading", ok, r?.systemPrompt);
++	fs.rmSync(td, { recursive: true, force: true });
++}
++
++// every session_start reason injects (R-754's "every reason" half)
++for (const reason of ["startup", "new", "resume", "fork", "reload"]) {
++	const { td, handlers, ctx } = session(writingExt);
++	await handlers.session_start({ reason }, ctx);
++	const r = await handlers.before_agent_start({ systemPrompt: "BASE" }, ctx);
++	// req: R-751 R-754
++	check(`inject: reason "${reason}" injects the rule`, !!r?.systemPrompt.includes(HEADING));
++	fs.rmSync(td, { recursive: true, force: true });
++}
++
++/* --- (b) unavailable: missing / unreadable / invalid UTF-8 (R-752) -------------------- */
++for (const [label, cause, mutate] of [
++	["missing file", "unreadable (ENOENT", () => fs.rmSync(RULE_PATH, { force: true })],
++	["unreadable (path is a directory)", "unreadable (EISDIR", () => {
++		fs.rmSync(RULE_PATH, { force: true, recursive: true });
++		fs.mkdirSync(RULE_PATH);
++	}],
++	["not valid UTF-8", "not valid UTF-8", () => fs.writeFileSync(RULE_PATH, Buffer.from([0xff, 0xfe, 0xfd, 0x00, 0x01]))],
++]) {
++	await withRule(mutate, async () => {
++		const before = fs.existsSync(journal) ? fs.readFileSync(journal, "utf-8").trim().split("\n").filter(Boolean).length : 0;
++		const { td, handlers, ctx } = session(writingExt);
++		await handlers.session_start({ reason: "startup" }, ctx);
++		const r = await handlers.before_agent_start({ systemPrompt: "BASE" }, ctx);
++		// req: R-752
++		check(`unavailable: ${label} injects nothing and journals the cause`, r === undefined, JSON.stringify(r));
++		const lines = fs.readFileSync(journal, "utf-8").trim().split("\n").filter(Boolean).map((l) => JSON.parse(l));
++		const added = lines.slice(before);
++		check(`unavailable: ${label} journal entry names the cause`, added.some((l) => l.event === "writing_rule_unavailable" && l.cause?.startsWith(cause)), JSON.stringify(added));
++		fs.rmSync(td, { recursive: true, force: true });
++	});
++}
++
++/* --- (c) cap: an oversized rule is cut and the cut is announced, plus its seal (R-753) - */
++// req: R-753
++check("seal: WRITING_INJECT_CAP is 4000", WRITING_INJECT_CAP === 4000);
++{
++	const huge = "A".repeat(WRITING_INJECT_CAP * 2);
++	await withRule(() => fs.writeFileSync(RULE_PATH, huge), () => {
++		const r = buildBlock();
++		const ok = r.block !== null && r.block.length <= WRITING_INJECT_CAP && r.block.includes(`cut at ${WRITING_INJECT_CAP} chars`);
++		// req: R-753
++		check("cap: an oversized rule is cut at the cap and the cut is announced", ok, r.block?.length);
++	});
++}
++
++/* --- (d) reload: an edited rule is injected after session_start reason reload (R-754) - */
++await withRule(
++	() => {},
++	async () => {
++		const marker = `MARKER-${Date.now()}`;
++		const { td, handlers, ctx } = session(writingExt);
++		await handlers.session_start({ reason: "startup" }, ctx);
++		const r1 = await handlers.before_agent_start({ systemPrompt: "BASE" }, ctx);
++		// req: R-754
++		check("reload: the original rule is injected first", !r1?.systemPrompt.includes(marker));
++		fs.writeFileSync(RULE_PATH, `${marker}\n`);
++		await handlers.session_start({ reason: "reload" }, ctx);
++		const r2 = await handlers.before_agent_start({ systemPrompt: "BASE" }, ctx);
++		// req: R-754
++		check("reload: an edited rule is injected after session_start reason reload", !!r2?.systemPrompt.includes(marker), r2?.systemPrompt);
++		fs.rmSync(td, { recursive: true, force: true });
++	},
++);
++
++/* --- (e) composition: nana-objective AND nana-writing both reach the model, each once -- */
++// Amendment 1's own stated risk: "two extensions returning systemPrompt compose". Stub harness
++// first (always runs): chain the handlers exactly as pi's emitBeforeAgentStart does — the LATER
++// handler reads the EARLIER one's already-appended systemPrompt via the live event getter.
++{
++	const objSession = session(objectiveExt);
++	const { handlers: objHandlers, ctx: objCtx } = objSession;
++	await objHandlers.session_start({ reason: "startup" }, objCtx); // no objective file: injects nothing, which is fine — this fixture is about COMPOSITION, not content
++	const writingSession = session(writingExt);
++	const { handlers: wHandlers, ctx: wCtx } = writingSession;
++	await wHandlers.session_start({ reason: "startup" }, wCtx);
++	let prompt = "BASE";
++	const r1 = await objHandlers.before_agent_start({ systemPrompt: prompt }, objCtx);
++	if (r1?.systemPrompt !== undefined) prompt = r1.systemPrompt;
++	const r2 = await wHandlers.before_agent_start({ systemPrompt: prompt }, wCtx);
++	if (r2?.systemPrompt !== undefined) prompt = r2.systemPrompt;
++	const expected = fs.readFileSync(RULE_PATH, "utf8");
++	check("compose (stub): base prompt survives", prompt.startsWith("BASE"));
++	// req: R-751
++	check("compose (stub): the writing block appears exactly once", prompt.split(HEADING).length - 1 === 1);
++	check("compose (stub): the writing text is present", prompt.includes(expected));
++	fs.rmSync(objSession.td, { recursive: true, force: true });
++	fs.rmSync(writingSession.td, { recursive: true, force: true });
++}
++
++// Real pi 1.0.2: drive the ACTUAL emitBeforeAgentStart over the ACTUAL buildSystemPromptState
++// (dist/core/extensions/runner.js, dist/core/system-prompt.js) — not a stub. Skips loudly when
++// pi is not installed globally; this is the amendment's "most likely wrong" claim, so it is
++// checked against the real runtime, not only reasoned about.
++{
++	if (!piIndexPath) {
++		console.log("SKIP compose (real pi): @earendil-works/pi-coding-agent is not installed");
++	} else {
++		const { ExtensionRunner } = await import(`file://${piIndexPath}`);
++		const fakeExt = (p, eventMap) => {
++			const handlers = new Map();
++			for (const [event, fns] of Object.entries(eventMap)) handlers.set(event, fns);
++			return { path: p, handlers };
++		};
++		const objSession = session(objectiveExt);
++		await objSession.handlers.session_start({ reason: "startup" }, objSession.ctx);
++		const writingSession = session(writingExt);
++		await writingSession.handlers.session_start({ reason: "startup" }, writingSession.ctx);
++		const runner = new ExtensionRunner(
++			[
++				fakeExt("nana-objective", { before_agent_start: [objSession.handlers.before_agent_start] }),
++				fakeExt("nana-writing", { before_agent_start: [writingSession.handlers.before_agent_start] }),
++			],
++			{},
++			process.cwd(),
++			undefined,
++			undefined,
++		);
++		const result = await runner.emitBeforeAgentStart("USER", [], { cwd: process.cwd() });
++		const finalPrompt = result.systemPromptOptions.forceSystemPrompt ?? "";
++		const expected = fs.readFileSync(RULE_PATH, "utf8");
++		// req: R-751
++		check("compose (real pi 1.0.2): the writing block appears exactly once", finalPrompt.split(HEADING).length - 1 === 1, finalPrompt);
++		check("compose (real pi 1.0.2): the writing text is present", finalPrompt.includes(expected));
++		fs.rmSync(objSession.td, { recursive: true, force: true });
++		fs.rmSync(writingSession.td, { recursive: true, force: true });
++	}
++}
++
++fs.rmSync(home, { recursive: true, force: true });
++process.exit(fails);

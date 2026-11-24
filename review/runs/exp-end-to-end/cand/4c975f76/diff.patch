@@ -1,0 +1,572 @@
+diff --git a/README.md b/README.md
+index c85b05f8..d95781b9 100644
+--- a/README.md
++++ b/README.md
+@@ -245,7 +245,7 @@ Canonical upstream coordinates: repo <https://github.com/earendil-works/pi>, npm
+ 
+ ## Product report
+ 
+-The product report is a generated HTML ledger of capabilities, features, requirement rows, open asks, and the git revision behind the report. Run `npm run report`; `scripts/product-report.mjs` writes the ignored page under docs/product-report/out. The command accepts `--root <dir>`, `--out <file>` and `--packets <dir>` to generate refresh packets, and on any nana project with the tree: `node "$HOME/nana-pi/scripts/product-report.mjs" --root .`. See [the assessment refresh guide](docs/product-report/assess-brief.md). Claude Code seats republish the report to the same link; pi seats open the generated file. The report refuses malformed ledger or ask input. The suite's historical stamp check needs full git history; `npm run report` itself does not.
++The product report is a generated HTML ledger of capabilities, features, requirement rows, open asks, and the git revision behind the report. Run `npm run report`; `scripts/product-report.mjs` writes the ignored page under docs/product-report/out. The command accepts `--root <dir>`, `--out <file>` and `--packets <dir>` to generate refresh packets, and on any nana project with the tree: `node "$HOME/nana-pi/scripts/product-report.mjs" --root .`. See [the assessment refresh guide](docs/product-report/assess-brief.md). Claude Code seats republish the report to the same link; pi seats open the generated file. The report refuses malformed ledger or ask input. The suite's historical stamp check needs full git history; `npm run report` itself does not. Under each row, every test its evidence cites in this repository lists its own title and file, linked to that file's GitHub page when the origin remote is a GitHub repository, beside each test file's label from the clone's last `npm run map:measure` — marked "changed since" when the file or a file it ran moved since that run, or "No recorded run" with no label when the runtime data has none. A row citing no test in this repository says so.
+ 
+ ## Tests
+ 
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index cdf33ab4..59fcaabc 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -1691,7 +1691,13 @@ Also applies: R-287, R-288, R-289, R-290, R-292, R-293, R-294, R-878, R-1000
+ 
+ | ID | Requirement | Status | Evidence |
+ |---|---|---|---|
+-| R-1012 | WHEN the working tree is unchanged between them, two runs of the report command at the same commit shall write byte-identical product reports. | implemented | `packages/nana-pack/tests/product-report.test.mjs::same commit and tree produce byte-identical reports` |
++| R-1012 | WHEN the working tree, the origin remote and the runtime data are unchanged between them, two runs of the report command at the same commit shall write byte-identical product reports. | implemented | `packages/nana-pack/tests/product-report.test.mjs::same commit and tree produce byte-identical reports` |
++| R-1510 | The product report shall show, under each requirement row, each test its evidence cites in this repository as its own item carrying the test's title and its file path as separate text. | implemented | `packages/nana-pack/tests/product-report.test.mjs::R-1510: each cited test is its own item with title and file as separate text, for TypeScript and Python citations, and external or prose citations are not listed` |
++| R-1511 | The product report shall link each cited test's file, opening in a new tab, to that file's GitHub page at the report's commit only when the repository's origin remote is a GitHub repository. | implemented | `packages/nana-pack/tests/product-report.test.mjs::R-1511: cited test files link in a new tab to their GitHub page at the report's commit for each GitHub origin spelling, and nothing links otherwise` |
++| R-1512 | WHERE the runtime data holds a cited test's file, the product report shall show beside that test the file's recorded label, PASS, FAIL or SKIP, worded as its file's result in the last measured run. | implemented | `packages/nana-pack/tests/product-report.test.mjs::R-1512: a cited test shows its file's recorded PASS, FAIL or SKIP worded as the file's result, read from the clone's runtime data in a checkout and a linked worktree` |
++| R-1513 | IF a cited test's file, or any file the runtime data credits it with running, is missing or hashes differently from its recorded hash, THEN the product report shall mark that test's recorded label as changed since the run. | implemented | `packages/nana-pack/tests/product-report.test.mjs::R-1513: a recorded label is marked changed when the test file or a file it ran changed or is gone since the run, and unmarked otherwise` |
++| R-1514 | IF the runtime data is missing, unreadable or of another schema version, or holds no entry for a cited test's file, THEN the product report shall show that test as having no recorded run and no label. | implemented | `packages/nana-pack/tests/product-report.test.mjs::R-1514: missing, unreadable, other-schema or silent runtime data shows no recorded run and never a label` |
++| R-1515 | WHEN a requirement row's evidence cites no test in this repository, the product report shall say in that row that no test in this repository is cited. | implemented | `packages/nana-pack/tests/product-report.test.mjs::R-1515: a row citing no test in this repository says so, and a row citing one does not` |
+ | R-1013 | The product report shall state the full commit hash and commit date it was built from and whether the working tree was clean. | implemented | `packages/nana-pack/tests/product-report.test.mjs::rendered provenance section states exact commit, date, and clean state`, `packages/nana-pack/tests/product-report.test.mjs::git runner failures refuse report generation` |
+ | R-1014 | The product report shall show every capability in REQUIREMENTS.md with its purpose, its outcome and its features, with each displayed feature ID linked to its detail view and its status counts shown beside a stacked status bar. | implemented | `packages/nana-pack/tests/product-report.test.mjs::rendered #product cards show exact capability purpose, outcome, links and counts`, `packages/nana-pack/tests/product-report.test.mjs::product feature bars carry their model's exact segment values` |
+ | R-1015 | The product report shall show every feature with its purpose, its status, its requirement counts by status beside a stacked status bar, the requirements shared into it and the features that list its requirements, with each displayed feature ID linked to its detail view, and detail presenting a current, out of date or unassessed badge and any assessment under human labels before counts, shares and requirement rows. | implemented | `packages/nana-pack/tests/product-report.test.mjs::rendered #features and feature detail views show the feature facts and shared rows`, `packages/nana-pack/tests/product-report.test.mjs::feature summary cards render exact counts, status, incoming and outgoing shares`, `packages/nana-pack/tests/product-report.test.mjs::feature detail shows exact status counts and stacked bar segments` |
+diff --git a/docs/code-map.md b/docs/code-map.md
+index 8cd99fa4..781b759f 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -613,12 +613,12 @@ The desk, the bench and this repo's own scripts — the entry points. They may i
+ ### `scripts/product-report.mjs`
+ 
+ - **purpose** — Builds a deterministic HTML product ledger from the requirements tree, HANDOFF asks, and repository provenance.
+-- **inputs** — REQUIREMENTS.md, HANDOFF.md, an optional assessment store, the HTML template, repository root, output or packet directory, and injected git runner.
++- **inputs** — REQUIREMENTS.md, HANDOFF.md, an optional assessment store, the HTML template, repository root, output or packet directory, injected git runner, and the runtime-map data file at its resolved path.
+ - **outputs** — A complete product ledger HTML file, deterministic assessment packets, an exported report model and renderer, or assessment-store problem strings.
+ - **effects** — disk (reads sources and store, writes the report or packets), process (queries git and reports CLI errors).
+ - **errors** — Refuses malformed ledgers, asks or stores, git failures, and output failures with named diagnostics.
+ - **callers** — `packages/nana-pack/tests/product-report.test.mjs`
+-- **callees** — `packages/nana-pack/lib/handoff-asks.mjs`, `scripts/requirements-trace.mjs`, `scripts/requirements-tree.mjs`
++- **callees** — `packages/nana-pack/lib/handoff-asks.mjs`, `packages/nana-pack/lib/runtime-map-config.mjs`, `packages/nana-pack/lib/runtime-map.mjs`, `scripts/requirements-trace.mjs`, `scripts/requirements-tree.mjs`
+ 
+ ### `scripts/readme-check.mjs`
+ 
+@@ -1351,7 +1351,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **outputs** — RUNTIME_SCHEMA, COVERAGE_ENV, RECORD_FILE, COMPLETION_FILE, KNOB_LINE, DATA_FILE_ENV, DATA_SUBPATH, STOP_SIGNALS, STALE_MARK, NOTE_PREFIX, NOT_COUNTED, COVERAGE_PREFIX, SECONDS_DIGITS, STOP_WAIT_MS, TREE_LIST
+ - **effects** — none
+ - **errors** — none
+-- **callers** — `packages/nana-pack/lib/runtime-map.mjs`, `packages/nana-pack/tests/runtime-map.test.mjs`, `packages/nana-pack/tests/test-runner.test.mjs`, `scripts/code-map.mjs`, `scripts/runtime-measure.mjs`, `scripts/test.mjs`
++- **callers** — `packages/nana-pack/lib/runtime-map.mjs`, `packages/nana-pack/tests/runtime-map.test.mjs`, `packages/nana-pack/tests/test-runner.test.mjs`, `scripts/code-map.mjs`, `scripts/product-report.mjs`, `scripts/runtime-measure.mjs`, `scripts/test.mjs`
+ - **callees** — —
+ 
+ ### `packages/nana-pack/lib/runtime-map.mjs`
+@@ -1361,7 +1361,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **outputs** — the resolved data-file path, a file's sha256 hash, the parsed data or a reason it could not be read, the checkout drift, and the formatted --impact runtime block
+ - **effects** — disk (reads a file to hash it or to load the runtime data), process (spawns git for the common directory; every effect is injectable for tests)
+ - **errors** — never throws from loadRuntime, hashFile or checkoutDrift; dataPath throws when git itself fails
+-- **callers** — `packages/nana-pack/tests/runtime-map.test.mjs`, `scripts/code-map.mjs`, `scripts/runtime-measure.mjs`
++- **callers** — `packages/nana-pack/tests/runtime-map.test.mjs`, `scripts/code-map.mjs`, `scripts/product-report.mjs`, `scripts/runtime-measure.mjs`
+ - **callees** — `packages/nana-pack/lib/runtime-map-config.mjs`
+ 
+ ### `packages/nana-pack/lib/verdict-config.mjs`
+diff --git a/docs/requirements-tree.md b/docs/requirements-tree.md
+index 93c6e065..290be653 100644
+--- a/docs/requirements-tree.md
++++ b/docs/requirements-tree.md
+@@ -220,7 +220,7 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+     Parent: CAP-06 · Rows: 22 · IDs: R-265, R-432, R-447–R-450, R-452–R-454, R-458, R-459, R-465, R-493–R-499, R-940, R-943, R-944
+ - **CAP-07 · Keep code and promises checkable**
+   Purpose: Make requirements, code structure, checks and engineering rules inspectable with explicit limits.
+-  Parent: — · Rows: 227 · IDs: R-084–R-107, R-243, R-247, R-287–R-294, R-544, R-578–R-580, R-583, R-598–R-619, R-626, R-627, R-629, R-644, R-648, R-649, R-655–R-658, R-680, R-681, R-756, R-757, R-782–R-794, R-860–R-864, R-866, R-868, R-870, R-898, R-899, R-910–R-918, R-920, R-948, R-949, R-993, R-994, R-1000, R-1001, R-1012–R-1030, R-1038, R-1040–R-1043, R-1154–R-1184, R-1187, R-1230–R-1244, R-1270–R-1278, R-1301, R-1322, R-1361, R-1380–R-1383, R-1460–R-1463, G-001–G-022
++  Parent: — · Rows: 233 · IDs: R-084–R-107, R-243, R-247, R-287–R-294, R-544, R-578–R-580, R-583, R-598–R-619, R-626, R-627, R-629, R-644, R-648, R-649, R-655–R-658, R-680, R-681, R-756, R-757, R-782–R-794, R-860–R-864, R-866, R-868, R-870, R-898, R-899, R-910–R-918, R-920, R-948, R-949, R-993, R-994, R-1000, R-1001, R-1012–R-1030, R-1038, R-1040–R-1043, R-1154–R-1184, R-1187, R-1230–R-1244, R-1270–R-1278, R-1301, R-1322, R-1361, R-1380–R-1383, R-1460–R-1463, R-1510–R-1515, G-001–G-022
+   - **FEAT-028 · Maintain requirement identity and trace links**
+     Purpose: Keep stable requirement records and syntactic test links, while making the checker's limited guarantees explicit.
+     Status: active
+@@ -255,7 +255,7 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+     Purpose: Rebuild one report of the product, its features, their requirements and the decisions waiting on Jake, from the repo at any commit from its first build on.
+     Status: active
+     Also applies: R-287, R-288, R-289, R-290, R-292, R-293, R-294, R-878, R-1000
+-    Parent: CAP-07 · Rows: 23 · IDs: R-1012–R-1030, R-1040–R-1043
++    Parent: CAP-07 · Rows: 29 · IDs: R-1012–R-1030, R-1040–R-1043, R-1510–R-1515
+ - **CAP-08 · Evaluate agent choices with credible evidence**
+   Purpose: Run controlled studies and interpret results without confusing missing measurement with success.
+   Parent: — · Rows: 87 · IDs: R-500–R-543, R-545–R-577, R-691–R-699, R-1095
+diff --git a/packages/nana-pack/tests/product-report.test.mjs b/packages/nana-pack/tests/product-report.test.mjs
+index 2edeac4c..b31b47f8 100644
+--- a/packages/nana-pack/tests/product-report.test.mjs
++++ b/packages/nana-pack/tests/product-report.test.mjs
+@@ -51,9 +51,62 @@ function writeStore(root, features) {
+   fs.writeFileSync(storePath, JSON.stringify({ version: 1, features }, null, 2));
+   return storePath;
+ }
++// Replaces one row's Evidence cell in a fixture's own REQUIREMENTS.md, by line number, so a
++// test can exercise a cited-test shape without disturbing the row's requirement text or status.
++function setRowEvidence(root, id, evidence) {
++  const ledgerPath = path.join(root, "REQUIREMENTS.md");
++  const text = fs.readFileSync(ledgerPath, "utf8");
++  const target = readRequirementRows(parseLedger(text)).find((candidate) => candidate.id === id);
++  if (!target) throw new Error(`fixture row ${id} not found`);
++  const lines = text.split("\n");
++  lines[target.line - 1] = `| ${target.id} | ${target.requirement} | ${target.status} | ${evidence} |`;
++  fs.writeFileSync(ledgerPath, lines.join("\n"));
++}
++// Schema-1 runtime data at the fixture's own .git/nana/runtime-map.json (R-1278's default
++// place), never injected and never the real clone's.
++function writeRuntimeFile(root, data) {
++  const file = path.join(root, ".git", "nana", "runtime-map.json");
++  fs.mkdirSync(path.dirname(file), { recursive: true });
++  fs.writeFileSync(file, JSON.stringify(data));
++  return file;
++}
++// The one helper every new check renders through (must-meet.md, report-test-details-2026-10-19):
++// pull the renderer source and the report-data JSON from the HTML generateReport wrote, evaluate
++// the renderer in a fresh vm context (so a reference to an import or module constant the real
++// page cannot see throws exactly as it would in the browser), and render one hash into a stub DOM.
++function renderHtmlAt(html, hash = "") {
++  const prefix = "const renderInto = (";
++  const start = html.indexOf(prefix);
++  if (start === -1) throw new Error("renderer source not found in generated page");
++  const afterStart = start + prefix.length;
++  const close = /\);\r?\n(?=const data = JSON\.parse)/.exec(html.slice(afterStart));
++  if (!close) throw new Error("renderer close not found in generated page");
++  const source = html.slice(afterStart, afterStart + close.index);
++  const sandbox = {};
++  vm.runInNewContext(`renderInto = (${source});`, sandbox);
++  const dataMatch = html.match(/<script id="report-data" type="application\/json">([\s\S]*?)<\/script>/);
++  const model = JSON.parse(dataMatch[1]);
++  const handlers = [];
++  const rootNode = { tag: "main", children: [], appendChild(node) { this.children.push(node); }, replaceChildren(...children) { this.children = children; } };
++  const make = (tag) => { const node = { tag, children: [], attrs: {}, appendChild(child) { this.children.push(child); }, replaceChildren(...children) { this.children = children; }, setAttribute(name, value) { this.attrs[name] = value; }, addEventListener(type, callback) { handlers.push({ node: this, type, callback }); } }; Object.defineProperty(node, "textContent", { get() { return this.children.map((child) => child.textContent ?? child.text ?? "").join(""); }, set(value) { this.children = [{ text: String(value) }]; } }); return node; };
++  const document = { getElementById: () => rootNode, createElement: make, createTextNode: (value) => ({ text: String(value), get textContent() { return this.text; } }) };
++  sandbox.renderInto(document, model, { hash });
++  const flatten = (node) => [node, ...(node.children ?? []).flatMap(flatten)];
++  return { nodes: flatten(rootNode), root: rootNode, model, handlers };
++}
++// Finds a row's <article> card (detail/issues/requirements views share row()) by its heading's
++// leading "<id> " text, and that card's row-tests <ol> items.
++function cardFor(view, rowId) {
++  return view.nodes.find((node) => node.tag === "article" && node.children.some((child) => child.tag === "h3" && child.textContent.startsWith(`${rowId} `)));
++}
++function testItemsOf(card) {
++  return card?.children.find((child) => child.tag === "ol" && child.attrs?.class === "row-tests")?.children.filter((child) => child.tag === "li") ?? [];
++}
+ try {
+   {
+-    const { root } = fixture("deterministic");
++    const { root, git } = fixture("deterministic");
++    git(["remote", "add", "origin", "https://github.com/example-org/example-repo.git"]);
++    writeRuntimeFile(root, { schema: 1, hashes: { "packages/nana-pack/tests/product-report.test.mjs": "0".repeat(64) }, tests: { "packages/nana-pack/tests/product-report.test.mjs": { label: "PASS", seconds: 1, ran: [] } } });
+     const first = path.join(temp, "first.html"); const second = path.join(temp, "second.html");
+     await generateReport({ root, out: first }); await generateReport({ root, out: second });
+     // req: R-1012
+@@ -481,6 +534,188 @@ try {
+     // req: R-1021
+     check("rendered difference sections name added, removed, text-changed, and status-changed rows", renderedDifferences.length === 4 && renderedDifferences.every(Boolean), JSON.stringify(renderedDifferences));
+   }
++  {
++    const { root } = fixture("cited-tests");
++    setRowEvidence(root, "R-1013", "`packages/nana-pack/tests/widget.test.mjs::renders the widget`, `tests/test_widget.py::test_renders`, `other-repo:packages/nana-pack/tests/widget.test.mjs::renders the widget`, `Known gap: manual review only.`");
++    const out = path.join(temp, "cited-tests.html");
++    await generateReport({ root, out });
++    const html = fs.readFileSync(out, "utf8");
++    const detail = renderHtmlAt(html, "#FEAT-039");
++    const requirements = renderHtmlAt(html, "#requirements");
++    const expectedTests = [{ title: "renders the widget", file: "packages/nana-pack/tests/widget.test.mjs" }, { title: "test_renders", file: "tests/test_widget.py" }];
++    const checkView = (view) => { const items = testItemsOf(cardFor(view, "R-1013")); return items.length === 2 && expectedTests.every((expected) => items.some((item) => item.textContent.includes(expected.title) && item.textContent.includes(expected.file))); };
++    // req: R-1510
++    check("R-1510: each cited test is its own item with title and file as separate text, for TypeScript and Python citations, and external or prose citations are not listed",
++      checkView(detail) && checkView(requirements),
++      JSON.stringify({ detail: testItemsOf(cardFor(detail, "R-1013")).map((i) => i.textContent), requirements: testItemsOf(cardFor(requirements, "R-1013")).map((i) => i.textContent) }));
++  }
++  {
++    const { root, git } = fixture("origin-links");
++    setRowEvidence(root, "R-1014", "`packages/nana-pack/tests/thing.test.mjs::does the thing`");
++    setRowEvidence(root, "R-1015", "`packages/nana-pack/tests/../../../etc/passwd.test.mjs::traversal attempt`");
++    const commit = git(["rev-parse", "HEAD"]).stdout.trim();
++    const expectedHref = `https://github.com/example-org/example-repo/blob/${commit}/packages/nana-pack/tests/thing.test.mjs`;
++    const renderCard = async (label, rowId) => {
++      const out = path.join(temp, `origin-links-${label}.html`);
++      await generateReport({ root, out });
++      const html = fs.readFileSync(out, "utf8");
++      const view = renderHtmlAt(html, "#FEAT-039");
++      return testItemsOf(cardFor(view, rowId))[0];
++    };
++    const setOrigin = (url) => { git(["remote", "remove", "origin"]); if (url) git(["remote", "add", "origin", url]); };
++    const spellings = [
++      ["https", "https://github.com/example-org/example-repo.git"],
++      ["ssh", "ssh://git@github.com/example-org/example-repo.git"],
++      ["scp", "git@github.com:example-org/example-repo.git"],
++      ["https-no-git", "https://github.com/example-org/example-repo"],
++    ];
++    const spellingResults = [];
++    for (const [label, url] of spellings) {
++      setOrigin(url);
++      const item = await renderCard(label, "R-1014");
++      const link = item?.children.find((child) => child.tag === "a");
++      spellingResults.push([label, Boolean(link) && link.attrs.href === expectedHref && link.attrs.target === "_blank" && link.attrs.rel === "noopener noreferrer"]);
++    }
++    setOrigin(null);
++    const noOriginItem = await renderCard("none", "R-1014");
++    setOrigin("https://gitlab.com/example-org/example-repo.git");
++    const otherHostItem = await renderCard("other-host", "R-1014");
++    setOrigin("https://user:pass@github.com/example-org/example-repo.git");
++    const credentialsItem = await renderCard("credentials", "R-1014");
++    setOrigin("https://github.com/example-org/example-repo.git");
++    const traversalItem = await renderCard("traversal", "R-1015");
++    const hasLink = (item) => Boolean(item?.children.some((child) => child.tag === "a"));
++    // req: R-1511
++    check("R-1511: cited test files link in a new tab to their GitHub page at the report's commit for each GitHub origin spelling, and nothing links otherwise",
++      spellingResults.every(([, ok]) => ok) && !hasLink(noOriginItem) && !hasLink(otherHostItem) && !hasLink(credentialsItem) && !hasLink(traversalItem) && (traversalItem?.textContent ?? "").includes("traversal attempt"),
++      JSON.stringify({ spellingResults, noOrigin: hasLink(noOriginItem), otherHost: hasLink(otherHostItem), credentials: hasLink(credentialsItem), traversal: hasLink(traversalItem) }));
++  }
++  {
++    const { root, git } = fixture("run-state");
++    setRowEvidence(root, "R-1016", "`packages/nana-pack/tests/cited-one.test.mjs::covers one`, `tests/cited_two.py::covers_two`");
++    fs.writeFileSync(path.join(root, ".gitattributes"), "* -text\n");
++    const testsDir = path.join(root, "packages", "nana-pack", "tests");
++    fs.mkdirSync(testsDir, { recursive: true });
++    fs.writeFileSync(path.join(testsDir, "cited-one.test.mjs"), "// cited fixture one\n");
++    fs.mkdirSync(path.join(root, "tests"), { recursive: true });
++    fs.writeFileSync(path.join(root, "tests", "cited_two.py"), "# cited fixture two\n");
++    git(["add", "-A"]); git(["commit", "-qm", "cited fixture files"]);
++    const hashOne = createHash("sha256").update(fs.readFileSync(path.join(testsDir, "cited-one.test.mjs"))).digest("hex");
++    const hashTwo = createHash("sha256").update(fs.readFileSync(path.join(root, "tests", "cited_two.py"))).digest("hex");
++    writeRuntimeFile(root, {
++      schema: 1,
++      hashes: { "packages/nana-pack/tests/cited-one.test.mjs": hashOne, "tests/cited_two.py": hashTwo },
++      tests: {
++        "packages/nana-pack/tests/cited-one.test.mjs": { label: "PASS", seconds: 1.1, ran: ["packages/nana-pack/tests/cited-one.test.mjs"] },
++        "tests/cited_two.py": { label: "FAIL", seconds: 0.4, ran: ["tests/cited_two.py"] },
++      },
++    });
++    const checkoutOut = path.join(temp, "run-state-checkout.html");
++    await generateReport({ root, out: checkoutOut });
++    const worktreeDir = path.join(temp, "run-state-worktree");
++    git(["worktree", "add", "--detach", worktreeDir]);
++    const worktreeOut = path.join(temp, "run-state-worktree.html");
++    await generateReport({ root: worktreeDir, out: worktreeOut });
++    const itemsFor = (htmlPath) => testItemsOf(cardFor(renderHtmlAt(fs.readFileSync(htmlPath, "utf8"), "#FEAT-039"), "R-1016"));
++    const checkoutItems = itemsFor(checkoutOut);
++    const worktreeItems = itemsFor(worktreeOut);
++    const hasLabel = (items, file, label) => items.some((item) => item.textContent.includes(file) && /file.*last measured run:/i.test(item.textContent) && item.textContent.includes(label));
++    // req: R-1512
++    check("R-1512: a cited test shows its file's recorded PASS, FAIL or SKIP worded as the file's result, read from the clone's runtime data in a checkout and a linked worktree",
++      hasLabel(checkoutItems, "packages/nana-pack/tests/cited-one.test.mjs", "PASS") && hasLabel(checkoutItems, "tests/cited_two.py", "FAIL") &&
++      hasLabel(worktreeItems, "packages/nana-pack/tests/cited-one.test.mjs", "PASS") && hasLabel(worktreeItems, "tests/cited_two.py", "FAIL"),
++      JSON.stringify({ checkout: checkoutItems.map((i) => i.textContent), worktree: worktreeItems.map((i) => i.textContent) }));
++  }
++  {
++    const { root } = fixture("changed-since");
++    setRowEvidence(root, "R-1013", "`packages/nana-pack/tests/r1513-a.test.mjs::a`");
++    setRowEvidence(root, "R-1014", "`packages/nana-pack/tests/r1513-b.test.mjs::b`");
++    setRowEvidence(root, "R-1015", "`packages/nana-pack/tests/r1513-c.test.mjs::c`");
++    setRowEvidence(root, "R-1016", "`packages/nana-pack/tests/r1513-d.test.mjs::d`");
++    const testsDir = path.join(root, "packages", "nana-pack", "tests");
++    fs.mkdirSync(testsDir, { recursive: true });
++    const write = (name, content) => { fs.writeFileSync(path.join(testsDir, name), content); return createHash("sha256").update(content).digest("hex"); };
++    const hashA = write("r1513-a.test.mjs", "unchanged\n");
++    const hashB = write("r1513-b.test.mjs", "original\n");
++    const hashC = write("r1513-c.test.mjs", "will be deleted\n");
++    const hashD = write("r1513-d.test.mjs", "unchanged too\n");
++    const depPath = path.join(root, "packages", "nana-pack", "lib", "r1513-dep.mjs");
++    fs.mkdirSync(path.dirname(depPath), { recursive: true });
++    fs.writeFileSync(depPath, "original dep\n");
++    const depHash = createHash("sha256").update("original dep\n").digest("hex");
++    writeRuntimeFile(root, {
++      schema: 1,
++      hashes: {
++        "packages/nana-pack/tests/r1513-a.test.mjs": hashA,
++        "packages/nana-pack/tests/r1513-b.test.mjs": hashB,
++        "packages/nana-pack/tests/r1513-c.test.mjs": hashC,
++        "packages/nana-pack/tests/r1513-d.test.mjs": hashD,
++        "packages/nana-pack/lib/r1513-dep.mjs": depHash,
++      },
++      tests: {
++        "packages/nana-pack/tests/r1513-a.test.mjs": { label: "PASS", seconds: 1, ran: ["packages/nana-pack/tests/r1513-a.test.mjs"] },
++        "packages/nana-pack/tests/r1513-b.test.mjs": { label: "PASS", seconds: 1, ran: ["packages/nana-pack/tests/r1513-b.test.mjs"] },
++        "packages/nana-pack/tests/r1513-c.test.mjs": { label: "PASS", seconds: 1, ran: ["packages/nana-pack/tests/r1513-c.test.mjs"] },
++        "packages/nana-pack/tests/r1513-d.test.mjs": { label: "PASS", seconds: 1, ran: ["packages/nana-pack/tests/r1513-d.test.mjs", "packages/nana-pack/lib/r1513-dep.mjs"] },
++      },
++    });
++    fs.writeFileSync(path.join(testsDir, "r1513-b.test.mjs"), "changed\n");
++    fs.rmSync(path.join(testsDir, "r1513-c.test.mjs"));
++    fs.writeFileSync(depPath, "changed dep\n");
++    const out = path.join(temp, "changed-since.html");
++    await generateReport({ root, out });
++    const html = fs.readFileSync(out, "utf8");
++    const view = renderHtmlAt(html, "#FEAT-039");
++    const itemFor = (rowId) => testItemsOf(cardFor(view, rowId))[0];
++    const changedSince = (item) => /changed since/i.test(item?.textContent ?? "");
++    // req: R-1513
++    check("R-1513: a recorded label is marked changed when the test file or a file it ran changed or is gone since the run, and unmarked otherwise",
++      !changedSince(itemFor("R-1013")) && changedSince(itemFor("R-1014")) && changedSince(itemFor("R-1015")) && changedSince(itemFor("R-1016")),
++      JSON.stringify({ a: itemFor("R-1013")?.textContent, b: itemFor("R-1014")?.textContent, c: itemFor("R-1015")?.textContent, d: itemFor("R-1016")?.textContent }));
++  }
++  {
++    const { root } = fixture("no-run-state");
++    setRowEvidence(root, "R-1013", "`packages/nana-pack/tests/r1514.test.mjs::cited`");
++    const runtimeDir = path.join(root, ".git", "nana");
++    const runtimeFile = path.join(runtimeDir, "runtime-map.json");
++    fs.mkdirSync(runtimeDir, { recursive: true });
++    const render = async (label) => {
++      const out = path.join(temp, `no-run-state-${label}.html`);
++      await generateReport({ root, out });
++      const html = fs.readFileSync(out, "utf8");
++      const view = renderHtmlAt(html, "#FEAT-039");
++      return testItemsOf(cardFor(view, "R-1013"))[0];
++    };
++    const results = {};
++    results.missing = await render("missing");
++    fs.writeFileSync(runtimeFile, "{not json");
++    results.unreadable = await render("unreadable");
++    fs.writeFileSync(runtimeFile, JSON.stringify({ schema: 2, hashes: {}, tests: {} }));
++    results.otherSchema = await render("other-schema");
++    fs.writeFileSync(runtimeFile, JSON.stringify({ schema: 1, hashes: {}, tests: {} }));
++    results.silent = await render("silent");
++    const noRecorded = (item) => /no recorded run/i.test(item?.textContent ?? "") && !/\b(PASS|FAIL|SKIP)\b/.test(item?.textContent ?? "");
++    // req: R-1514
++    check("R-1514: missing, unreadable, other-schema or silent runtime data shows no recorded run and never a label",
++      Object.values(results).every(noRecorded),
++      JSON.stringify(Object.fromEntries(Object.entries(results).map(([k, v]) => [k, v?.textContent]))));
++  }
++  {
++    const { root } = fixture("none-cited");
++    setRowEvidence(root, "R-1013", "`No test in this repository covers this; manual review only.`");
++    setRowEvidence(root, "R-1014", "`packages/nana-pack/tests/r1515.test.mjs::cited`");
++    const out = path.join(temp, "none-cited.html");
++    await generateReport({ root, out });
++    const html = fs.readFileSync(out, "utf8");
++    const view = renderHtmlAt(html, "#FEAT-039");
++    const noneCard = cardFor(view, "R-1013");
++    const citedCard = cardFor(view, "R-1014");
++    const noneText = "Tests: none cited in this repository";
++    // req: R-1515
++    check("R-1515: a row citing no test in this repository says so, and a row citing one does not",
++      (noneCard?.textContent ?? "").includes(noneText) && !(citedCard?.textContent ?? "").includes(noneText),
++      JSON.stringify({ none: noneCard?.textContent, cited: citedCard?.textContent }));
++  }
+   {
+     // req: R-1027
+     check("validateStore accepts the real repository without a store", (await validateStore()).length === 0);
+diff --git a/packages/nana-pack/tests/requirements-tree.test.mjs b/packages/nana-pack/tests/requirements-tree.test.mjs
+index 20b692e5..265e1d2f 100644
+--- a/packages/nana-pack/tests/requirements-tree.test.mjs
++++ b/packages/nana-pack/tests/requirements-tree.test.mjs
+@@ -37,7 +37,7 @@ check("R-291: committed outline equals a fresh render", map === actual.outline,
+ // req: R-291
+ check("R-291: committed outline fields and row IDs match the real ledger", checkOutlineFields(map, actual.parsed).length === 0, checkOutlineFields(map, actual.parsed).join("; "));
+ // req: R-291
+-check("R-291: every real heading's committed IDs survive expansion and leaf counts total 1,242", (() => {
++check("R-291: every real heading's committed IDs survive expansion and leaf counts total 1,248", (() => {
+   const outlineLines = map.split("\n");
+   let leafTotal = 0;
+   for (const heading of actual.parsed.headings) {
+@@ -51,8 +51,8 @@ check("R-291: every real heading's committed IDs survive expansion and leaf coun
+     if (!children) leafTotal += heading.rows.length;
+     if (ids.length !== source.length || [...ids].sort().join(",") !== [...source].sort().join(",")) return false;
+   }
+-  return leafTotal === 1242;
+-})(), "committed IDs differ or leaf total is not 1,242");
++  return leafTotal === 1248;
++})(), "committed IDs differ or leaf total is not 1,248");
+ function isDescendant(candidate, ancestor) {
+   let parent = candidate.parent;
+   while (parent) { if (parent === ancestor) return true; parent = parent.parent; }
+diff --git a/scripts/product-report.mjs b/scripts/product-report.mjs
+index 9fdce064..b4ba5369 100644
+--- a/scripts/product-report.mjs
++++ b/scripts/product-report.mjs
+@@ -2,7 +2,7 @@
+ /**
+  * @module scripts/product-report.mjs
+  * @purpose Builds a deterministic HTML product ledger from the requirements tree, HANDOFF asks, and repository provenance.
+- * @inputs REQUIREMENTS.md, HANDOFF.md, an optional assessment store, the HTML template, repository root, output or packet directory, and injected git runner.
++ * @inputs REQUIREMENTS.md, HANDOFF.md, an optional assessment store, the HTML template, repository root, output or packet directory, injected git runner, and the runtime-map data file at its resolved path.
+  * @outputs A complete product ledger HTML file, deterministic assessment packets, an exported report model and renderer, or assessment-store problem strings.
+  * @effects disk (reads sources and store, writes the report or packets), process (queries git and reports CLI errors).
+  * @errors Refuses malformed ledgers, asks or stores, git failures, and output failures with named diagnostics.
+@@ -14,8 +14,10 @@ import { readFile, writeFile, mkdir, readdir } from "node:fs/promises";
+ import path from "node:path";
+ import { fileURLToPath } from "node:url";
+ import { checkTree, descendants, ledgerReadProblem, parseLedger, readRequirementRows } from "./requirements-tree.mjs";
+-import { WHITESPACE } from "./requirements-trace.mjs";
++import { WHITESPACE, citesOf } from "./requirements-trace.mjs";
+ import { splitOpenForJake } from "../packages/nana-pack/lib/handoff-asks.mjs";
++import { dataPath, hashFile, loadRuntime } from "../packages/nana-pack/lib/runtime-map.mjs";
++import { NOT_COUNTED } from "../packages/nana-pack/lib/runtime-map-config.mjs";
+ 
+ const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+ const TEMPLATE = path.join(path.dirname(fileURLToPath(import.meta.url)), "product-report/template.html");
+@@ -29,9 +31,43 @@ const validDate = (value) => {
+ const STORE_STATUSES = new Set(["implemented", "untested", "violated", "planned", "retired"]);
+ const FEATURE_STATUS = /^(?:proposed|active|frozen \(\S(?:.*\S)?\)|retired \(\S(?:.*\S)?\))$/;
+ const RAIL_ID = /^[RG]-(?:[0-9]{3}|[1-9][0-9]{3})$/;
++// contract (R-1511): the prefix every cited-test file link is built from.
++const GITHUB_BLOB_PREFIX = "https://github.com/";
++// contract (R-1511): the three origin-remote spellings a GitHub link is read from, each with an
++// optional ".git" suffix, matched strictly so another host or embedded credentials never matches.
++const GITHUB_REMOTE = /^(?:https:\/\/github\.com\/|git@github\.com:|ssh:\/\/git@github\.com\/)([^/]+)\/([^/]+?)(?:\.git)?$/;
+ const exactKeys = (value, keys) => value !== null && typeof value === "object" && !Array.isArray(value) && Object.keys(value).sort().join("\0") === [...keys].sort().join("\0");
+ const fingerprint = (row) => createHash("sha256").update(JSON.stringify([row.id, row.requirement, row.status])).digest("hex");
+ 
++// The cited-test rule (must-meet.md, report-test-details-2026-10-19): a citation holding "::", a
++// non-empty title, and a path with "/" and no ":". Split at the first "::". This is deliberately
++// looser than the trace rail's own isLocal (TypeScript-only, by file suffix): it also admits a
++// Python `tests/test_a.py::test_x` citation, and naturally excludes an `other-repo:` external
++// citation, since its path-before-"::" carries the prefix's own ":".
++function citedTestsOf(evidence) {
++  const tests = [];
++  for (const cite of citesOf(evidence)) {
++    const at = cite.indexOf("::");
++    if (at === -1) continue;
++    const file = cite.slice(0, at);
++    const title = cite.slice(at + 2).trim();
++    if (!title || !file.includes("/") || file.includes(":")) continue;
++    tests.push({ title, file });
++  }
++  return tests;
++}
++
++// href = GITHUB_BLOB_PREFIX + "o/r/blob/<commit>/" + URI-encoded segments (R-1511). No link for
++// no matched GitHub origin, an absolute path (an empty leading segment), or an empty, "." or ".."
++// segment — built from the matched owner/repo and encoded segments, never path.join, so a
++// traversal segment is refused rather than silently collapsed.
++function githubHref(repo, commit, file) {
++  if (!repo || !file) return null;
++  const segments = file.split("/");
++  if (segments.some((segment) => segment === "" || segment === "." || segment === "..")) return null;
++  return `${GITHUB_BLOB_PREFIX}${repo.owner}/${repo.repo}/blob/${commit}/${segments.map(encodeURIComponent).join("/")}`;
++}
++
+ function git(gitRunner, root, args) {
+   const result = gitRunner(args, { cwd: root, encoding: "utf8", env: { ...process.env, GIT_OPTIONAL_LOCKS: "0" } });
+   if (result?.status !== 0) throw new Error(`git ${args.join(" ")} failed: ${result?.stderr?.trim() || "unknown git error"}`);
+@@ -70,7 +106,29 @@ export function renderInto(document, model, { hash = "" } = {}) {
+     for (const status of ["implemented", "untested", "planned", "violated", "retired"]) { const amount = item.counts?.[status] ?? 0; const segment = el("span", undefined, bar); cls(segment, `status-segment status-${status}`); segment.setAttribute("style", `flex-grow:${amount}`); segment.setAttribute("aria-hidden", "true"); }
+     paragraph(wrap, "Counts", ["implemented", "untested", "planned", "violated", "retired"].map((status) => `${status} ${item.counts?.[status] ?? 0}`).join(" · "), "count-label"); return wrap;
+   };
+-  const row = (parent, item) => { const card = el("article", undefined, parent); cls(card, "requirement-card"); const heading = el("h3", undefined, card); cls(heading, "row-heading"); text(heading, `${item.id} `); const pill = el("span", item.status, heading); cls(pill, `status-pill status-${item.status}`); if (item.mark) paragraph(card, "Row type", item.mark); paragraph(card, "", item.requirement, "row-text"); paragraph(card, "", item.evidence, "row-evidence"); return card; };
++  const row = (parent, item) => {
++    const card = el("article", undefined, parent); cls(card, "requirement-card");
++    const heading = el("h3", undefined, card); cls(heading, "row-heading"); text(heading, `${item.id} `);
++    const pill = el("span", item.status, heading); cls(pill, `status-pill status-${item.status}`);
++    if (item.mark) paragraph(card, "Row type", item.mark);
++    paragraph(card, "", item.requirement, "row-text");
++    paragraph(card, "", item.evidence, "row-evidence");
++    const tests = item.tests ?? [];
++    if (!tests.length) paragraph(card, "", "Tests: none cited in this repository");
++    else {
++      const list = el("ol", undefined, card); cls(list, "row-tests");
++      for (const t of tests) {
++        const li = el("li", undefined, list);
++        text(li, `${t.title} — `);
++        const info = model.files?.[t.file];
++        if (info?.href) { const link = el("a", t.file, li); link.setAttribute("href", info.href); link.setAttribute("target", "_blank"); link.setAttribute("rel", "noopener noreferrer"); }
++        else text(li, t.file);
++        const run = info?.run;
++        text(li, run ? ` — File's last measured run: ${run.label}${run.changed ? " · changed since" : ""}` : " — No recorded run");
++      }
++    }
++    return card;
++  };
+   root.replaceChildren();
+   const title = view === "detail" ? `${feature.id} · ${feature.label}` : ({ decisions: "Decisions", product: "Product", features: "Features", shared: "Shared", issues: "Issues", requirements: "Requirements" })[view];
+   el("h1", "Nana pi product ledger", root); paragraph(root, "Commit", `${model.commit} · ${model.date} · Working tree: ${model.clean ? "clean" : "dirty"}`);
+@@ -97,15 +155,16 @@ export function renderInto(document, model, { hash = "" } = {}) {
+     countBar(root, feature);
+     const sharedBy = el("p", undefined, root); text(sharedBy, "Shared by: "); if (feature.sharedBy.length) feature.sharedBy.forEach((id, index) => { if (index) text(sharedBy, ", "); featureLink(sharedBy, id); }); else text(sharedBy, "None");
+     paragraph(root, "Shared rows", feature.shared.join(", ") || "None");
+-    el("h3", "Requirements", root); for (const item of feature.rows) row(root, item);
++    el("h3", "Requirements", root); if (model.runtime?.legend) paragraph(root, "", model.runtime.legend); for (const item of feature.rows) row(root, item);
+   }
+   if (view === "shared") for (const receiving of model.features) for (const id of receiving.shared) { const home = model.features.find((candidate) => candidate.rows.some((r) => r.id === id && r.mark === "own")); const item = receiving.rows.find((r) => r.id === id); const card = el("article", undefined, root); el("h3", id, card); paragraph(card, "Requirement", item?.requirement); const homeLine = el("p", undefined, card); text(homeLine, "Home feature: "); home ? featureLink(homeLine, home.id) : text(homeLine, "Unknown"); const receivingLine = el("p", undefined, card); text(receivingLine, "Receiving feature: "); featureLink(receivingLine, receiving.id); }
+-  if (view === "issues") for (const item of model.violated) row(root, item);
++  if (view === "issues") { if (model.runtime?.legend) paragraph(root, "", model.runtime.legend); for (const item of model.violated) row(root, item); }
+   if (view === "requirements") {
+     const search = el("input", undefined, root); search.setAttribute("type", "search"); search.setAttribute("aria-label", "Search requirements");
+     const status = el("select", undefined, root); status.setAttribute("aria-label", "Filter by status"); const featureFilter = el("select", undefined, root); featureFilter.setAttribute("aria-label", "Filter by feature");
+     const addOption = (select, value) => { const option = el("option", value || "All", select); option.setAttribute("value", value); };
+     addOption(status, ""); for (const value of ["implemented", "untested", "violated", "planned", "retired"]) addOption(status, value); addOption(featureFilter, ""); for (const item of model.features) addOption(featureFilter, item.id);
++    if (model.runtime?.legend) paragraph(root, "", model.runtime.legend);
+     const list = el("div", undefined, root); const all = []; for (const item of model.features) for (const r of item.rows) if (!all.some((entry) => entry.id === r.id)) all.push(r);
+     const update = () => { list.replaceChildren(); const candidates = featureFilter.value ? (model.features.find((item) => item.id === featureFilter.value)?.rows ?? []) : all; for (const item of candidates) if ((!search.value || `${item.id} ${item.requirement} ${item.evidence}`.toLowerCase().includes(search.value.toLowerCase())) && (!status.value || item.status === status.value)) row(list, item); };
+     search.addEventListener("input", update); status.addEventListener("change", update); featureFilter.addEventListener("change", update); update();
+@@ -218,6 +277,50 @@ export async function buildReport({ root = REPO_ROOT, gitRunner = (args, options
+   if (!/^[0-9a-f]{40}$/.test(commit)) throw new Error(`git rev-parse returned an invalid full commit hash: ${commit}`);
+   const date = git(gitRunner, root, ["log", "-1", "--format=%cI"]);
+   const dirty = git(gitRunner, root, ["status", "--porcelain", "--untracked-files=normal"]) !== "";
++
++  // R-1511: the origin remote, read without throwing — a missing origin, another host, or a
++  // runner that itself throws are all simply "no link", never a refusal.
++  let githubRepo = null;
++  try {
++    const originResult = gitRunner(["remote", "get-url", "origin"], { cwd: root, encoding: "utf8", env: { ...process.env, GIT_OPTIONAL_LOCKS: "0" } });
++    if (originResult?.status === 0) {
++      const match = GITHUB_REMOTE.exec(String(originResult.stdout ?? "").trim());
++      if (match) githubRepo = { owner: match[1], repo: match[2] };
++    }
++  } catch { /* no origin, or a runner that throws, is not an error (R-1511) */ }
++
++  // R-1512/R-1514: dataPath calls its git hook with {cwd} only (no encoding), so the hook is
++  // wrapped here to add it; a dataPath throw (no git-common-dir, e.g. not a git checkout at all)
++  // counts as no runtime data, same as a missing, unreadable or wrong-schema file.
++  const runtimeRunner = (args, options) => gitRunner(args, { encoding: "utf8", ...options });
++  let runtimeData = null;
++  let runtimeReason = "no runtime data";
++  try {
++    const loaded = loadRuntime(dataPath(root, { git: runtimeRunner }));
++    if (loaded.ok) runtimeData = loaded.data;
++    else runtimeReason = loaded.reason;
++  } catch { /* a dataPath throw counts as no runtime data (R-1514) */ }
++
++  // R-1513: a cited file's label is marked changed when it, or any file the runtime data credits
++  // it with running, is missing or hashes (cached, since many rows can cite the same file)
++  // differently from the recorded hash.
++  const hashCache = new Map();
++  const hashOf = (file) => { if (!hashCache.has(file)) hashCache.set(file, hashFile(path.resolve(root, file))); return hashCache.get(file); };
++  function runStateOf(file) {
++    if (!runtimeData) return null;
++    const entry = runtimeData.tests?.[file];
++    if (!entry) return null;
++    const covered = [file, ...(Array.isArray(entry.ran) ? entry.ran : [])];
++    const changed = covered.some((candidate) => hashOf(candidate) !== runtimeData.hashes?.[candidate]);
++    return { label: entry.label, changed };
++  }
++  const files = new Map();
++  function testsOf(evidence) {
++    return citedTestsOf(evidence).map(({ title, file }) => {
++      if (!files.has(file)) files.set(file, { href: githubHref(githubRepo, commit, file), run: runStateOf(file) });
++      return { title, file };
++    });
++  }
+   const storePath = path.join(root, "docs/product-report/assessments.json");
+   let storedFeatures = [];
+   try {
+@@ -250,11 +353,14 @@ export async function buildReport({ root = REPO_ROOT, gitRunner = (args, options
+     };
+     const stale = added.length || removed.length || changed.length || differences.purpose || differences.status;
+     const assessmentState = !assessment ? "unassessed" : stale ? "out of date" : "current";
+-    return { id: feature.id, label: feature.label, purpose: feature.purpose, status: feature.status, assessmentState, assessment, differences, counts, shared: sharedRows.map((row) => row.id), sharedBy: outgoing, rows: allRows.map((row) => ({ id: row.id, requirement: row.requirement, status: row.status, evidence: row.evidence, mark: ownRows.includes(row) ? "own" : "shared" })) };
++    return { id: feature.id, label: feature.label, purpose: feature.purpose, status: feature.status, assessmentState, assessment, differences, counts, shared: sharedRows.map((row) => row.id), sharedBy: outgoing, rows: allRows.map((row) => ({ id: row.id, requirement: row.requirement, status: row.status, evidence: row.evidence, mark: ownRows.includes(row) ? "own" : "shared", tests: testsOf(row.evidence) })) };
+   });
+   const capabilities = parsed.headings.filter((heading) => heading.id.startsWith("CAP-")).map((capability) => ({ id: capability.id, label: capability.label, purpose: capability.purpose, outcome: capability.outcome, features: features.filter((feature) => descendants(parsed, capability).some((heading) => heading.id === feature.id)).map((feature) => feature.id) }));
+   const violated = rows.filter((row) => row.status === "violated");
+-  const model = { commit, date, clean: !dirty, capabilities, features, violated: violated.map((row) => ({ id: row.id, requirement: row.requirement, status: row.status, evidence: row.evidence })), asks: asks.map(({ tag, title }) => ({ kind: tag.kind, since: tag.since, title: title.title, body: title.body })) };
++  // R-1512/R-1514 legend: the label is per file (not per cited test), what NOT_COUNTED excludes,
++  // and — only when there is no runtime data at all — the reason nothing is recorded anywhere.
++  const legend = `Each file's label is reported once, not per cited test — a run covering a file can hide a skipped check inside it. ${NOT_COUNTED}.${runtimeData ? "" : ` No recorded run anywhere in this report: ${runtimeReason}.`}`;
++  const model = { commit, date, clean: !dirty, capabilities, features, violated: violated.map((row) => ({ id: row.id, requirement: row.requirement, status: row.status, evidence: row.evidence, tests: testsOf(row.evidence) })), asks: asks.map(({ tag, title }) => ({ kind: tag.kind, since: tag.since, title: title.title, body: title.body })), files: Object.fromEntries(files), runtime: { legend } };
+   return { ...model, model, template: await readFile(TEMPLATE, "utf8") };
+ }
+ 
+diff --git a/scripts/product-report/template.html b/scripts/product-report/template.html
+index d797446d..64b8f692 100644
+--- a/scripts/product-report/template.html
++++ b/scripts/product-report/template.html
+@@ -8,7 +8,7 @@
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+ <style>
+-:root{color-scheme:light dark;--bg:#f4f2ec;--fg:#20231f;--panel:#fff;--line:#d8d7cf;--accent:#326b58;--status-implemented:#4e9a73;--status-untested:#d4a72c;--status-planned:#7689c4;--status-violated:#d66b5d;--status-retired:#8b9090}html[data-theme="dark"]{--bg:#171b19;--fg:#e6e9e4;--panel:#222825;--line:#434a45;--accent:#86c4a3;--status-implemented:#65b687;--status-untested:#e0bd54;--status-planned:#91a4df;--status-violated:#ed887a;--status-retired:#a3aaaa}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171b19;--fg:#e6e9e4;--panel:#222825;--line:#434a45;--accent:#86c4a3;--status-implemented:#65b687;--status-untested:#e0bd54;--status-planned:#91a4df;--status-violated:#ed887a;--status-retired:#a3aaaa}}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 'DM Sans',sans-serif}main{max-width:1100px;margin:auto;padding:2rem 1.25rem}h1,h2{line-height:1.2}h1{color:var(--accent)}article{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1rem;margin:1rem 0}.tabs{display:flex;flex-wrap:wrap;gap:.4rem;padding:1rem 0;border-bottom:1px solid var(--line)}.tabs a{padding:.55rem .9rem;border-radius:999px;text-decoration:none}.tabs a[aria-current="page"]{background:var(--accent);color:var(--panel);font-weight:700}a{color:var(--accent)}input,select{font:inherit;padding:.5rem;margin:.4rem}.counts{display:flex;align-items:center;gap:.8rem;margin:.65rem 0}.status-bar{display:flex;flex:0 0 120px;height:12px;overflow:hidden;border-radius:99px;background:var(--line)}.status-segment{min-width:0}.status-implemented,.status-pill.status-implemented{background:var(--status-implemented)}.status-untested,.status-pill.status-untested{background:var(--status-untested)}.status-planned,.status-pill.status-planned{background:var(--status-planned)}.status-violated,.status-pill.status-violated{background:var(--status-violated)}.status-retired,.status-pill.status-retired{background:var(--status-retired)}.count-label{margin:0;font-size:.85rem}.status-pill{display:inline-block;padding:.1rem .55rem;border-radius:999px;color:#17201a;font-size:.75rem;font-weight:700;vertical-align:middle}.row-heading{display:flex;align-items:center;gap:.5rem;margin:.1rem 0 .6rem}.row-text{margin:.3rem 0}.row-evidence{margin:.3rem 0 0;font: .8rem/1.45 'DM Mono',monospace;overflow-wrap:anywhere;color:var(--accent)}.assessment-badge{display:inline-block;padding:.2rem .7rem;border:1px solid var(--line);border-radius:999px;font-weight:700}.state-current{color:var(--status-implemented)}.state-out-of-date{color:var(--status-untested)}.state-unassessed{color:var(--status-retired)}.feature-status{font-size:.75rem;margin-left:.6rem;padding:.15rem .5rem;border:1px solid var(--line);border-radius:999px}@media(max-width:600px){main{padding:1rem .75rem}body{overflow-wrap:anywhere}.counts{align-items:flex-start;flex-direction:column}.status-bar{flex-basis:10px;width:100%}.row-evidence{overflow-wrap:anywhere;word-break:break-word}}
++:root{color-scheme:light dark;--bg:#f4f2ec;--fg:#20231f;--panel:#fff;--line:#d8d7cf;--accent:#326b58;--status-implemented:#4e9a73;--status-untested:#d4a72c;--status-planned:#7689c4;--status-violated:#d66b5d;--status-retired:#8b9090}html[data-theme="dark"]{--bg:#171b19;--fg:#e6e9e4;--panel:#222825;--line:#434a45;--accent:#86c4a3;--status-implemented:#65b687;--status-untested:#e0bd54;--status-planned:#91a4df;--status-violated:#ed887a;--status-retired:#a3aaaa}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171b19;--fg:#e6e9e4;--panel:#222825;--line:#434a45;--accent:#86c4a3;--status-implemented:#65b687;--status-untested:#e0bd54;--status-planned:#91a4df;--status-violated:#ed887a;--status-retired:#a3aaaa}}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 'DM Sans',sans-serif}main{max-width:1100px;margin:auto;padding:2rem 1.25rem}h1,h2{line-height:1.2}h1{color:var(--accent)}article{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1rem;margin:1rem 0}.tabs{display:flex;flex-wrap:wrap;gap:.4rem;padding:1rem 0;border-bottom:1px solid var(--line)}.tabs a{padding:.55rem .9rem;border-radius:999px;text-decoration:none}.tabs a[aria-current="page"]{background:var(--accent);color:var(--panel);font-weight:700}a{color:var(--accent)}input,select{font:inherit;padding:.5rem;margin:.4rem}.counts{display:flex;align-items:center;gap:.8rem;margin:.65rem 0}.status-bar{display:flex;flex:0 0 120px;height:12px;overflow:hidden;border-radius:99px;background:var(--line)}.status-segment{min-width:0}.status-implemented,.status-pill.status-implemented{background:var(--status-implemented)}.status-untested,.status-pill.status-untested{background:var(--status-untested)}.status-planned,.status-pill.status-planned{background:var(--status-planned)}.status-violated,.status-pill.status-violated{background:var(--status-violated)}.status-retired,.status-pill.status-retired{background:var(--status-retired)}.count-label{margin:0;font-size:.85rem}.status-pill{display:inline-block;padding:.1rem .55rem;border-radius:999px;color:#17201a;font-size:.75rem;font-weight:700;vertical-align:middle}.row-heading{display:flex;align-items:center;gap:.5rem;margin:.1rem 0 .6rem}.row-text{margin:.3rem 0}.row-evidence{margin:.3rem 0 0;font: .8rem/1.45 'DM Mono',monospace;overflow-wrap:anywhere;color:var(--accent)}.row-tests{margin:.4rem 0 0;padding-left:1.2rem;font-size:.85rem}.row-tests li{margin:.2rem 0;overflow-wrap:anywhere}.assessment-badge{display:inline-block;padding:.2rem .7rem;border:1px solid var(--line);border-radius:999px;font-weight:700}.state-current{color:var(--status-implemented)}.state-out-of-date{color:var(--status-untested)}.state-unassessed{color:var(--status-retired)}.feature-status{font-size:.75rem;margin-left:.6rem;padding:.15rem .5rem;border:1px solid var(--line);border-radius:999px}@media(max-width:600px){main{padding:1rem .75rem}body{overflow-wrap:anywhere}.counts{align-items:flex-start;flex-direction:column}.status-bar{flex-basis:10px;width:100%}.row-evidence{overflow-wrap:anywhere;word-break:break-word}}
+ </style>
+ </head>
+ <body><main id="report"></main>

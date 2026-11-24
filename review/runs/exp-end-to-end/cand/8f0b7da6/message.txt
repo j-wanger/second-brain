@@ -1,0 +1,15 @@
+8f0b7da6564ea34b5bbadb9370c0fa7eba6d9cdc
+Wed Oct 7 17:05:55 2026 -0400
+land/t2: registration fixture back under the runner temp root (astra integration r1)
+
+The R-679 identity fixture lived inside the checkout so it shared the
+checkout's git identity; a SIGKILLed test (runner timeout) skipped its exit
+cleanup and left it behind, so R-917's cleanup claim overclaimed. The
+fixture now lives under the per-file temp root the runner removes on every
+exit path, with a one-line `.git` pointer to the checkout's common git dir;
+it is only probed read-only. Mutation: without the pointer the identity
+check fails; with it, it passes.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_017csAddct6odxmmjefavpCV
+

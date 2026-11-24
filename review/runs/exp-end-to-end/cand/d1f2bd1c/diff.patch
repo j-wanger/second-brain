@@ -1,0 +1,61 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index d54fb952..07e0e6bb 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -158,7 +158,7 @@ The suite also fails when HANDOFF's Next or Open for the owner section holds a l
+ 
+ ### The tree in briefs, reviews and lands
+ 
+-A lane brief names its feature as `Feature: FEAT-nnn · <label>`. A lane brief carries a Precedent section, and pi-worker refuses one without it. pi-review and claude-review add the tree movement, computed against main by `scripts/requirements-moved.mjs`, to every reviewer's prompt, and the reviewer reads every feature it names. The seat's land report points the owner to the lane folder's tree-movement.md, which review-ledger keep writes before the final round.
++A lane brief names its feature as `Feature: FEAT-nnn · <label>`. A lane brief carries a Precedent section unless it is marked `Card: fix`. pi-review and claude-review add the tree movement, computed against main by `scripts/requirements-moved.mjs`, to every reviewer's prompt, and the reviewer reads every feature it names. The seat's land report points the owner to the lane folder's tree-movement.md, which review-ledger keep writes before the final round.
+ 
+ ### The desk
+ 
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 9e0c69e5..05025af4 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -331,7 +331,7 @@ Artifact: A-089 · context load log · user-home store: <pi agent dir>/nana-cont
+ 
+ | ID | Requirement | Status | Evidence |
+ |---|---|---|---|
+-| R-3747 | WHEN a function's return or raise changes, the planner prompt shall require one must-meet line per caller found at plan time by freshly searching the repo for the function's name and by running the project's map impact command, stating its observable contract, never "still works" alone, with an example naming a traceback and a NaN. | implemented | `packages/nana-pack/tests/builder-context.test.mjs::R-3747: planner requires each known caller observable contract with traceback and NaN examples` |
++| R-3747 | WHEN a function's return or raise changes, the planner prompt shall require one must-meet line per caller found at plan time by freshly searching the repo for the function's name and by running the project's map impact command, stating its observable contract, never "still works" alone, with an example naming a traceback and a NaN. | implemented | `packages/nana-pack/tests/builder-context.test.mjs::R-3747: planner requires fresh-search and map-impact caller contracts with traceback and NaN examples` |
+ | R-3733 | The builder preamble shall end with the frozen bc13 lessons section, delivered to both pi and Claude Code lane builders. | implemented | `packages/nana-pack/tests/builder-context.test.mjs::R-3733: frozen lessons end the preamble and reach both builder runtimes` |
+ | R-3734 | The builder private-helper rule shall direct dropping the leading underscore, updating existing callers, importing the public name and never importing a private name from another module, while requiring the brief to name a shared-module move. | implemented | `packages/nana-pack/tests/builder-context.test.mjs::R-3734: private helpers become public without unnamed shared moves` |
+ | R-3735 | WHEN a brief carries the line `Card: fix` and omits Precedent, pi-worker shall launch at any lane size with one stderr line naming the exception. | implemented | `packages/nana-pack/tests/builder-context.test.mjs::R-3735: fix cards without precedent launch at every lane size with one exception line` |
+diff --git a/docs/requirements-tree.md b/docs/requirements-tree.md
+index 94c86ae4..4b770632 100644
+--- a/docs/requirements-tree.md
++++ b/docs/requirements-tree.md
+@@ -4,7 +4,7 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+ 
+ - **CAP-01 · Maintain direction and useful context**
+   Purpose: Keep the agent aligned with the project and carry useful knowledge between work sessions.
+-  Parent: — · Rows: 472 · IDs: R-001–R-020, R-108–R-138, R-140–R-142, R-189, R-200–R-240, R-244, R-245, R-248, R-347, R-348, R-376, R-386, R-641, R-659, R-682, R-690, R-742–R-755, R-758, R-795–R-803, R-805–R-808, R-828, R-830, R-871–R-897, R-933–R-935, R-1410–R-1418, R-1710–R-1712, R-1910–R-1915, R-1970, R-1971, R-1973, R-2090, R-2092–R-2094, R-2160, R-2283–R-2285, R-2340–R-2346, R-2370–R-2376, R-2400–R-2409, R-2470–R-2473, R-2500–R-2510, R-2606–R-2613, R-2860–R-2863, R-2970–R-2977, R-2979, R-2990–R-2999, R-3188–R-3219, R-3230–R-3269, R-3290–R-3336, R-3340–R-3342, R-3350–R-3362, R-3370–R-3389, R-3410, R-3411, R-3437, R-3470–R-3474, R-3526–R-3529, R-3532–R-3537, R-3560–R-3577, R-3650, R-3698–R-3705, R-3733–R-3738
++  Parent: — · Rows: 473 · IDs: R-001–R-020, R-108–R-138, R-140–R-142, R-189, R-200–R-240, R-244, R-245, R-248, R-347, R-348, R-376, R-386, R-641, R-659, R-682, R-690, R-742–R-755, R-758, R-795–R-803, R-805–R-808, R-828, R-830, R-871–R-897, R-933–R-935, R-1410–R-1418, R-1710–R-1712, R-1910–R-1915, R-1970, R-1971, R-1973, R-2090, R-2092–R-2094, R-2160, R-2283–R-2285, R-2340–R-2346, R-2370–R-2376, R-2400–R-2409, R-2470–R-2473, R-2500–R-2510, R-2606–R-2613, R-2860–R-2863, R-2970–R-2977, R-2979, R-2990–R-2999, R-3188–R-3219, R-3230–R-3269, R-3290–R-3336, R-3340–R-3342, R-3350–R-3362, R-3370–R-3389, R-3410, R-3411, R-3437, R-3470–R-3474, R-3526–R-3529, R-3532–R-3537, R-3560–R-3577, R-3650, R-3698–R-3705, R-3733–R-3738, R-3747
+   Kind: product
+   Deliverables: R-001, R-108, R-873, R-201, R-217, R-749
+   - **FEAT-001 · Keep goals and priorities in view**
+@@ -40,7 +40,7 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+     Purpose: Give each launched agent bounded context for its role and record each delivery.
+     Status: active
+     Also applies: R-2560, R-2561, R-2581, R-2646, R-2647, R-2655
+-    Parent: CAP-01 · Rows: 26 · IDs: R-3210–R-3219, R-3526–R-3529, R-3532–R-3537, R-3733–R-3738
++    Parent: CAP-01 · Rows: 27 · IDs: R-3210–R-3219, R-3526–R-3529, R-3532–R-3537, R-3733–R-3738, R-3747
+     Artifacts: A-089
+   - **FEAT-003 · Index and connect existing knowledge sources**
+     Purpose: Discover, index and connect existing knowledge sources so relevant material can be retrieved across projects.
+diff --git a/packages/nana-pack/tests/builder-context.test.mjs b/packages/nana-pack/tests/builder-context.test.mjs
+index 66bc4de7..1622c9cb 100644
+--- a/packages/nana-pack/tests/builder-context.test.mjs
++++ b/packages/nana-pack/tests/builder-context.test.mjs
+@@ -89,7 +89,7 @@ test('R-3737: planner specifies helper calls fix markers and the identical priva
+  assert.ok(text.includes(privateSentence)); assert.ok(preamble().includes(privateSentence));
+ });
+ // req: R-3747
+-test('R-3747: planner requires each known caller observable contract with traceback and NaN examples', options, () => {
++test('R-3747: planner requires fresh-search and map-impact caller contracts with traceback and NaN examples', options, () => {
+  const text=planner();
+  assert.ok(text.includes('When a change alters what a function returns or raises, list each caller found at plan time by freshly searching the repo for the function\'s name and by running the project\'s map impact command as its own must-meet line stating the caller\'s observable contract, never just "still works".'));
+  assert.ok(text.includes('For example: "the report has no NaN; the CLI exits non-zero with a message, never a traceback".'));

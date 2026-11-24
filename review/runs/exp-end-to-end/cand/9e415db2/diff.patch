@@ -1,0 +1,375 @@
+diff --git a/docs/reviews/req-tree-2026-10-09/CHANGE-B.md b/docs/reviews/req-tree-2026-10-09/CHANGE-B.md
+index d105e42d..3662b650 100644
+--- a/docs/reviews/req-tree-2026-10-09/CHANGE-B.md
++++ b/docs/reviews/req-tree-2026-10-09/CHANGE-B.md
+@@ -52,9 +52,10 @@ they end FEAT-028's table after R-291.
+ Changed: R-291 (a lane row from increment 1, not yet on main) gains the new outline fields, so no
+ separate outline row is needed (Fable): "The committed `docs/requirements-tree.md` shall equal the
+ outline rendered from REQUIREMENTS.md, which lists for every capability, feature and subgroup heading
+-its ID, label, purpose, status, parent, row count, row IDs and shared requirements, and ends with an
+-index naming each shared requirement, its home feature and every feature that lists it."
+-R-292's evidence must cite a mutation pair per clause (once, not retired, homed elsewhere).
++its ID, label, purpose, parent, row count and row IDs, for every feature also its status and shared
++requirements, and ends with an index naming each shared requirement, its home feature and every
++feature that lists it."
++R-292's evidence must cite a mutation pair per clause (exists, once, not retired, homed elsewhere).
+ Retired: none. No pre-existing row (one on main) changes. The intro's reserve sentence records the
+ consumption (§4, intro edits).
+ 
+@@ -78,9 +79,14 @@ rules); `docs/code-map.md` (regenerated if headers change).
+ ID other than R-292–R-294; R-291's text beyond §2; the trace rail; templates or copier files; the ID format; the lane brief
+ template (next increment); subgroup or capability statuses; the HTML page.
+ 
+-**Allowlist.** As increment 1's, plus nothing new. **Frozen at this increment's approved commit:**
+-`CHANGE-B.md`, `tree-b.json`, `fixed-text-b.md`, `placement-review.md`, `placement-review.json`, and
+-every increment-1 frozen file.
++**Allowlist (exact).** `REQUIREMENTS.md` · `scripts/requirements-tree.mjs` ·
++`packages/nana-pack/tests/requirements-tree.test.mjs` · `docs/requirements-tree.md` ·
++`docs/requirements-sections-2026-10-09.md` · `packages/nana-pack/skills/requirements/SKILL.md` ·
++`docs/code-map.md` · in `docs/reviews/req-tree-2026-10-09/`: `move.mjs`, `prove.mjs`,
++`prove-output.txt`, new builder reports. Not `package.json`, not any README.
++**Frozen at this increment's approved commit (seat-owned; the builder runs, never edits):**
++`CHANGE-B.md`, `tree-b.json`, `fixed-text-b.md`, `placement-review.md`, `placement-review.json`,
++`seat-verify-b.sh`, the increment-B build briefs, and every increment-1 frozen file.
+ 
+ ## 4. Design
+ 
+@@ -139,7 +145,8 @@ only the outline diff.
+ 2. `npm run req:tree`, `npm run map`, `npm run map:check`, `npm run test:locked` → exit 0.
+ 3. Mutation pairs (code or scratch copies only, red then green): an `Also applies:` entry naming a
+    row homed in the same feature, a retired row, an unknown ID, and a duplicate (R-292, four); a
+-   feature with no `Status:`, and one with `Status: done` (R-293); a `proposed` feature and a
++   feature with no `Status:`, one with `Status: done`, and `frozen ()`, `retired ()` and a whitespace-only
++   reason (R-293), while all four legal forms are accepted; a `proposed` feature and a
+    `retired` feature each holding a row (R-294); an outline missing one shared row, one sharing
+    feature, or one status (R-291); proof runs on scratch copies: a moved row left in its old home,
+    a wrong `Status:` text, an `Also applies:` line with one ID dropped, and a `tree-b.json` with one
+@@ -163,7 +170,7 @@ changes ≤ 6 files and ≤ 600 lines, not counting the re-rendered ledger, outl
+ - R-139 (or a new row): pi-watchdog sets `NANA_HANDOFF=off` for every child — the R-137 share to
+   FEAT-006 rests on it, and no row states it. Carried in HANDOFF (the Open questions block is
+   byte-pinned by the proof).
+-- The ID format: four IDs remain after this increment.
++- The ID format: five IDs remain after this increment.
+ - Lane brief fields (`Feature:`, `Requirement delta:`, `Tree changes:`) and the land-time structure
+   diff, which make the governance rules checkable.
+ - Subgroup-level status, if partial freezes like the compaction store's need to show.
+diff --git a/docs/reviews/req-tree-2026-10-09/fixed-text-b.md b/docs/reviews/req-tree-2026-10-09/fixed-text-b.md
+index 1f9aea71..8945f8f5 100644
+--- a/docs/reviews/req-tree-2026-10-09/fixed-text-b.md
++++ b/docs/reviews/req-tree-2026-10-09/fixed-text-b.md
+@@ -35,8 +35,10 @@ subgroup IDs are never renumbered or reused.
+ A requirement's life. A new behaviour starts as a requirement diff in its home feature, then
+ tagged tests, then code. A new row names its shares in that diff. Before changing a row, find it in
+ the outline's shared index; a change to a shared row names its home and every feature that lists
+-it, and the review reads them all. A share is re-read when its row changes; otherwise it stands
+-until the next placement review. Retiring a row removes it from every `Also applies:` line in the
++it, and the review reads them all. A share is re-read in the same change when its row changes,
++when its row moves home, and when either feature changes purpose or status, splits, merges or
++retires; otherwise it stands until the next placement review. A frozen status is resolved in the
++change that follows the ruling it names. Retiring a row removes it from every `Also applies:` line in the
+ same change. A split keeps the original ID for the first clause; a merge retires the merged rows
+ with "superseded by <survivor>" in their Evidence.
+ 
+diff --git a/docs/reviews/req-tree-2026-10-09/placement-review.json b/docs/reviews/req-tree-2026-10-09/placement-review.json
+index 02213e59..3c23ab27 100644
+--- a/docs/reviews/req-tree-2026-10-09/placement-review.json
++++ b/docs/reviews/req-tree-2026-10-09/placement-review.json
+@@ -1,4 +1,5 @@
+ {
++ "erratum": "The critic summary and one consistency resolution propose moving R-948 AND R-945 to FEAT-031. The critic-additions verification (critic_additions_verification) upheld R-948 and REFUTED R-945, which stays in FEAT-026. tree-b.json applies the final decisions.",
+  "workflow": {
+   "results": [
+    {
+diff --git a/docs/reviews/req-tree-2026-10-09/placement-review.md b/docs/reviews/req-tree-2026-10-09/placement-review.md
+index 7dcd8260..2fb43bf0 100644
+--- a/docs/reviews/req-tree-2026-10-09/placement-review.md
++++ b/docs/reviews/req-tree-2026-10-09/placement-review.md
+@@ -182,8 +182,11 @@ Result: 17 moves, 113 shares over 95 requirements in 30 features, 992 rows kept
+ 
+ ## Consistency resolutions (critic)
+ 
++The critic's words, kept as written; where a later skeptic refuted one of its additions, a **Final** line says so. Its summary's "2 moves (R-948 and R-945)" became one move (R-948).
++
+ - R-484 was moved to FEAT-022 and shared to FEAT-023, but its split twin R-426 (Esc inside the diff window) had no FEAT-022 share. Resolution: share R-426 -> FEAT-022.
+ - R-949 (stage-key fixture requests port zero) was moved to FEAT-031, while its twin R-948 (app-listener fixture requests port zero) stayed in FEAT-027. R-945, a test-only budget from the same tranche, stayed in FEAT-026. Resolution: move R-948 and R-945 to FEAT-031. R-946 and R-947 assert product behaviour and stay.
++  - **Final:** R-948 moved to FEAT-031; R-945's move was REFUTED by the critic-additions skeptic and R-945 stays in FEAT-026 (see Refuted). The critic's text above is kept as written.
+ - R-623, R-702 and R-831 share FEAT-006 because pi-worker runs the shared watchdog. R-700 (stall kill), R-728 (--retries meaning) and R-846 (argv split) are the same imported code (runWatchdog, parseWatchdogArgv, RETRIES_NOTICE) but had no share. Resolution: share all three with FEAT-006. R-919 (capture-dir cleanup) is housekeeping and gets no share.
+ - R-781 says 'every other extension' but was shared only with FEAT-001, FEAT-002 and FEAT-030. nana-writing, nana-notify and nana-lifecycle also call loadConfig. Resolution: add FEAT-005 and FEAT-023. R-083 (no handler throws) is the narrower split parent and stays unshared, following the R-829 no-double-flag precedent.
+ - R-578 and R-579 share FEAT-014, but their sibling R-583 (drift printed without failing) did not, although the earlier-tag update test pins it. Resolution: share R-583 -> FEAT-014. R-580 is the no-general-file fallback for nana-pi itself and stays unshared.
+diff --git a/docs/reviews/req-tree-2026-10-09/seat-verify-b.sh b/docs/reviews/req-tree-2026-10-09/seat-verify-b.sh
+new file mode 100755
+index 00000000..30063ac1
+--- /dev/null
++++ b/docs/reviews/req-tree-2026-10-09/seat-verify-b.sh
+@@ -0,0 +1,111 @@
++#!/bin/bash
++# Seat verification for req-tree increment B (frozen; the builder runs it from the worktree root and
++# pastes its output verbatim). Every mutation runs on a scratch copy in the OS temp dir or a scratch
++# clone; the one outline mutation is restored by a trap. Each line ends with what is wanted.
++set -u
++W=$(git rev-parse --show-toplevel)
++BASE=6b9202a501a7fe03dfc834ab34cdfc212f6d92ce
++INPUTS=$(git -C "$W" log -1 --format=%H -- docs/reviews/req-tree-2026-10-09/tree-b.json)
++T=$(mktemp -d)
++OUT="$W/docs/requirements-tree.md"
++cp "$OUT" "$T/outline.bak"
++trap 'cp "$T/outline.bak" "$OUT"; rm -rf "$T"' EXIT
++cd "$W" || exit 2
++echo "inputs commit: $INPUTS"
++PROVE() { node docs/reviews/req-tree-2026-10-09/prove.mjs --approved $BASE --inputs "$2" "$1" docs/requirements-sections-2026-10-09.md >/dev/null 2>&1; echo $?; }
++echo "proof on the real ledger exit=$(PROVE REQUIREMENTS.md $INPUTS) (want 0)"
++
++# Ledger mutations for checkTree and the proof (python writes scratch copies).
++python3 - "$T" <<'EOF'
++import sys,re,json
++T=sys.argv[1]
++L=open('REQUIREMENTS.md').read().split('\n')
++def save(name,lines): open(f'{T}/{name}.md','w').write('\n'.join(lines))
++def idx(pred): return next(i for i,l in enumerate(L) if pred(l))
++rowre=re.compile(r'^\|\s*([RG]-\d{3})\s*\|')
++# feature map: line -> feature id; rows per feature; first Also applies line
++feat=None; home={}; alsoline=None; statuses={}
++for i,l in enumerate(L):
++    m=re.match(r'^## (FEAT-\d{3}) · ',l)
++    if m: feat=m.group(1)
++    elif l.startswith('# '): feat=None
++    if l.startswith('Status: ') and feat: statuses[feat]=i
++    if l.startswith('Also applies: ') and alsoline is None: alsoline=(i,feat)
++    mm=rowre.match(l)
++    if mm and feat: home[mm.group(1)]=(feat,i)
++ai,af=alsoline
++own=next(r for r,(f,_) in home.items() if f==af)
++retired=next(r for r,(f,i) in home.items() if f!=af and '| retired |' in L[i])
++first=L[ai].split(': ',1)[1].split(', ')[0]
++def withalso(extra):
++    a=list(L); a[ai]=a[ai]+', '+extra; return a
++save('r292-own-home',withalso(own)); save('r292-retired',withalso(retired))
++save('r292-unknown',withalso('R-298')); save('r292-duplicate',withalso(first))
++fs=sorted(statuses); f0=fs[0]; si=statuses[f0]
++a=list(L); del a[si]; save('r293-missing',a)
++for name,val in [('r293-done','Status: done'),('r293-frozen-empty','Status: frozen ()'),('r293-retired-empty','Status: retired ()'),('r293-whitespace','Status: frozen (   )')]:
++    a=list(L); a[si]=val; save(name,a)
++for name,val in [('r294-proposed','Status: proposed'),('r294-retired','Status: retired (merged into FEAT-002)')]:
++    a=list(L); a[si]=val; save(name,a)
++legal=["# CAP-01 · C","Purpose: c","Outcome: o",""]
++for n,s in enumerate(["proposed","active","frozen (a ruling)","retired (FEAT-002)"],1):
++    legal+= [f"## FEAT-00{n} · F{n}","Purpose: p",f"Status: {s}",""]
++    if s=="active": legal+=["| ID | Requirement | Status | Evidence |","|---|---|---|---|","| R-001 | A shall work. | untested | — |",""]
++open(f'{T}/legal.md','w').write('\n'.join(legal)+'\n')
++# proof mutations
++tb=json.load(open('docs/reviews/req-tree-2026-10-09/tree-b.json'))
++mv=tb['moves'][0]
++mi=idx(lambda l:l.startswith(f"| {mv['id']} |")); row=L[mi]
++a=list(L); del a[mi]
++tgt_hdr=idx(lambda l: l.startswith(f"## {mv['from']} · ") or l.startswith(f"### {mv['from']} · "))
++k=next(i for i in range(tgt_hdr,len(a)) if a[i].startswith('|---'))
++a.insert(k+1,row); save('proof-old-home',a)
++a=list(L); a[si]='Status: active (typo)' if L[si]=='Status: active' else 'Status: active'; save('proof-status',a)
++a=list(L); parts=L[ai].split(', '); a[ai]=', '.join(parts[:-1]) if len(parts)>1 else 'Also applies: '; save('proof-also-drop',a)
++EOF
++
++CHECK() { node --input-type=module -e "
++import { readFileSync } from 'node:fs';
++const { checkTree } = await import('$W/scripts/requirements-tree.mjs');
++const r = checkTree(readFileSync('$1','utf8'));
++console.log(r.problems.length);" 2>/dev/null || echo ERR; }
++echo "checkTree real ledger problems=$(CHECK REQUIREMENTS.md) (want 0)"
++for m in r292-own-home r292-retired r292-unknown r292-duplicate r293-missing r293-done r293-frozen-empty r293-retired-empty r293-whitespace r294-proposed r294-retired; do
++  echo "checkTree $m problems=$(CHECK $T/$m.md) (want >0)"
++done
++echo "checkTree four legal status forms problems=$(CHECK $T/legal.md) (want 0)"
++for m in proof-old-home proof-status proof-also-drop; do
++  echo "proof $m exit=$(PROVE $T/$m.md $INPUTS) (want 1)"
++done
++
++# tree-b.json with one label changed, committed in a scratch clone (never the lane repo).
++git clone -q --no-hardlinks "$W" "$T/clone" 2>/dev/null
++( cd "$T/clone" && git checkout -q "$INPUTS" && python3 - <<'EOF'
++import json
++p='docs/reviews/req-tree-2026-10-09/tree-b.json'; t=json.load(open(p))
++t['capabilities'][0]['features'][0]['label']+=' (renamed)'
++json.dump(t,open(p,'w'),indent=1,ensure_ascii=False)
++EOF
++git -c user.email=s@x -c user.name=seat commit -qam scratch && git rev-parse HEAD > "$T/mut.sha" )
++MUT=$(cat "$T/mut.sha" 2>/dev/null)
++( cd "$T/clone" && cp "$W/REQUIREMENTS.md" "$T/clone/REQUIREMENTS.md" && cp "$W/docs/requirements-sections-2026-10-09.md" "$T/clone/docs/requirements-sections-2026-10-09.md" && node "$W/docs/reviews/req-tree-2026-10-09/prove.mjs" --approved $BASE --inputs "$MUT" REQUIREMENTS.md docs/requirements-sections-2026-10-09.md >/dev/null 2>&1; echo "proof with a tree-b label changed exit=$? (want 1)" )
++
++# Outline mutations: the tree test must fail (restored by the trap).
++TEST() { node --experimental-strip-types packages/nana-pack/tests/requirements-tree.test.mjs >/dev/null 2>&1; echo $?; }
++echo "tree test on the real outline exit=$(TEST) (want 0)"
++python3 - "$OUT" <<'EOF'
++import sys,re
++p=sys.argv[1]; L=open(p).read().split('\n')
++i=next(i for i,l in enumerate(L) if re.match(r'^\|\s*[RG]-\d{3}\s*\|',l))
++del L[i]; open(p,'w').write('\n'.join(L))
++EOF
++echo "tree test with one shared-index row deleted exit=$(TEST) (want 1)"
++cp "$T/outline.bak" "$OUT"
++python3 - "$OUT" <<'EOF'
++import sys
++p=sys.argv[1]; t=open(p).read(); i=t.find('Status: '); j=t.find('\n',i); t=t[:i]+t[j+1:] if i>=0 else t+'\nX'
++open(p,'w').write(t)
++EOF
++echo "tree test with one status deleted exit=$(TEST) (want 1)"
++cp "$T/outline.bak" "$OUT"
++echo "outline restored: $(git -C "$W" diff --quiet -- docs/requirements-tree.md && echo yes || echo NO)"
+diff --git a/docs/reviews/req-tree-2026-10-09/sol-plan-b-r1-response.md b/docs/reviews/req-tree-2026-10-09/sol-plan-b-r1-response.md
+new file mode 100644
+index 00000000..876d2495
+--- /dev/null
++++ b/docs/reviews/req-tree-2026-10-09/sol-plan-b-r1-response.md
+@@ -0,0 +1,15 @@
++# Seat response to sol increment-B plan review r1 (LAND-WITH-FIXES, 7.5/10)
++
++All findings accepted and applied before the build (no second plan round; sol sees the result in
++the build review).
++
++| Finding | Change |
++|---|---|
++| MUST 1 — R-945 stale in the record | `placement-review.md`: a **Final** line under the critic's R-949/R-948/R-945 resolution and a note that the critic's "R-948 and R-945" became R-948 only; `placement-review.json`: a top-level `erratum`. The raw agent words are kept. |
++| MUST 2 — R-291 gave status and shares to every heading | R-291 now: common fields for every heading; "for every feature also its status and shared requirements"; the index. |
++| MUST 3 — `seat-verify-b.sh` absent | Written, frozen, named in the allowlist as seat-owned. |
++| MUST 4 — "four remain" | Five. |
++| SHOULD 1 — revalidation triggers | Governance text: a share is re-read when its row changes or moves home, or either feature changes purpose or status, splits, merges or retires; a frozen status is resolved in the change after its ruling. |
++| SHOULD 2 — R-293 grammar fixtures | `frozen ()`, `retired ()`, whitespace-only reason rejected; the four legal forms accepted (in `seat-verify-b.sh` and §5). |
++| SHOULD 3 — inherited allowlist too wide | Exact increment-B allowlist; no `package.json`, no README. |
++| SHOULD 4 — R-292 evidence clauses | "exists, once, not retired, homed elsewhere". |
+diff --git a/docs/reviews/req-tree-2026-10-09/sol-plan-b-r1.log b/docs/reviews/req-tree-2026-10-09/sol-plan-b-r1.log
+new file mode 100644
+index 00000000..db03127c
+--- /dev/null
++++ b/docs/reviews/req-tree-2026-10-09/sol-plan-b-r1.log
+@@ -0,0 +1,15 @@
++pi-review: note — --retries 2 = 2 re-attempt(s) after the first (3 attempt(s) total); before T2b it meant 2 attempt(s) total
++pi-review: item "req-tree-b-plan" (git:/Users/jwang/nana-pi/.git): 0 round(s) used (0 completed, 0 review(s) in flight); admitted as round 1/3 (sol @ 4e6e43c4f6df)
++[pi-review] attempt 1/3
++  [pi-review a1] cpu=0.77s flat=0/30
++  [pi-review a1] cpu=0.97s flat=0/30
++  [pi-review a1] cpu=1.47s flat=0/30
++  [pi-review a1] cpu=1.67s flat=0/30
++  [pi-review a1] cpu=1.68s flat=0/30
++  [pi-review a1] cpu=1.71s flat=0/30
++  [pi-review a1] cpu=1.82s flat=0/30
++  [pi-review a1] cpu=2.12s flat=0/30
++  [pi-review a1] cpu=2.33s flat=0/30
++  [pi-review a1] cpu=2.51s flat=0/30
++  [pi-review a1] cpu=2.66s flat=0/30
++[pi-review] SUCCESS on attempt 1 (6320 chars → /private/tmp/claude-501/-Users-jwang-nana-pi/dea1c010-278e-4392-a90f-df947a3a8b71/scratchpad/sol-plan-b-r1.md; round 1)
+diff --git a/docs/reviews/req-tree-2026-10-09/sol-plan-b-r1.md b/docs/reviews/req-tree-2026-10-09/sol-plan-b-r1.md
+new file mode 100644
+index 00000000..781ce50f
+--- /dev/null
++++ b/docs/reviews/req-tree-2026-10-09/sol-plan-b-r1.md
+@@ -0,0 +1,99 @@
++## Score: 7.5/10
++
++The plan is sound overall, and the frozen input is mechanically consistent. Four small plan defects need correction before building.
++
++### MUST
++
++1. **The placement record contradicts its final decision for R-945.**  
++   - `docs/reviews/req-tree-2026-10-09/placement-review.md:186` says to move R-945, although the refutation at line 163 keeps it in FEAT-026.
++   - `docs/reviews/req-tree-2026-10-09/placement-review.json:10568` and `:10610` repeat the stale move.
++   - The later verification correctly rejects that move at `placement-review.json:10629-10632`.
++   - `tree-b.json` correctly moves R-948 and R-949, not R-945.
++   - **Evidence:** I compared all 17 declared moves with the base and final trees. They match exactly.
++   - **Smallest fix:** Replace R-945 with R-949 in the stale consistency resolution and summary, in both placement-review files.
++
++2. **R-291 assigns feature-only fields to every heading.**  
++   - `docs/reviews/req-tree-2026-10-09/tree-b.json:1774` says every capability, feature, and subgroup lists its “status” and “shared requirements.”
++   - The plan only gives statuses and shares to features at `CHANGE-B.md:88-106`.
++   - Capability and subgroup statuses are explicitly outside scope at `CHANGE-B.md:77-79`.
++   - Rendering `—` would satisfy shape mechanically but misstate the contract.
++   - **Smallest fix:** Make R-291 require common fields for every heading, then status and shared requirements only for features.
++
++3. **The required seat verification script is absent and outside the declared increment.**  
++   - `docs/reviews/req-tree-2026-10-09/CHANGE-B.md:147` requires `seat-verify-b.sh`.
++   - No such file exists.
++   - `CHANGE-B.md:81-83` adds nothing to increment 1’s allowlist.
++   - **Evidence:** A repository search returned no matching file.
++   - **Smallest fix:** Add and freeze the script before builder launch, and name it in the allowlist. Alternatively, remove the script requirement and keep the explicit commands and mutations in section 5.
++
++4. **The reserve count is internally inconsistent.**  
++   - `CHANGE-B.md:42` correctly says R-295–R-299 leaves five IDs.
++   - `CHANGE-B.md:166` says four remain.
++   - **Smallest fix:** Change “four” to “five.”
++
++### SHOULD
++
++1. **Add lifecycle triggers for revalidating shares and frozen statuses.**  
++   - `fixed-text-b.md:35-39` re-reads a share only when its row changes, then leaves it until an unspecified placement review.
++   - A feature purpose change, split, merge, retirement, or home move can make a still-valid share semantically stale.
++   - A dated frozen reason can also remain after its ruling without violating R-293.
++   - **Smallest fix:** Require review of affected incoming and outgoing shares whenever a feature changes lifecycle or purpose, or a row changes home. Require resolution of a frozen status when its named ruling occurs.
++
++2. **Strengthen R-293’s grammar fixtures.**  
++   - `CHANGE-B.md:49` requires non-empty frozen and retired reasons.
++   - `CHANGE-B.md:140-143` only names deletion and `Status: done` mutations.
++   - **Smallest fix:** Add rejection cases for `frozen ()`, `retired ()`, and whitespace-only reasons. Add acceptance cases for all four legal forms.
++
++3. **Narrow the inherited allowlist.**  
++   - Increment 1’s allowlist includes `package.json` and the root README at `CHANGE.md:111-116`.
++   - Increment B needs neither.
++   - **Smallest fix:** State the exact increment-B modification allowlist instead of inheriting increment 1 wholesale.
++
++4. **Make the R-292 evidence sentence list all four clauses.**  
++   - `CHANGE-B.md:57` omits unknown-ID existence.
++   - `CHANGE-B.md:140-142` correctly lists duplicate, retired, unknown, and same-home mutations.
++   - **Smallest fix:** Add “exists” to line 57.
++
++### NOTE — proof
++
++The proposed proof retains the important guarantees.
++
++- `CHANGE-B.md:124-133` derives output from the original approved ledger and immutable increment-B inputs.
++- Exact whole-file comparison prevents loss, alteration, duplication, old-home retention, and changed metadata lines.
++- Comparing the two tree inputs prevents undeclared labels, purposes, order changes, and placements.
++- Retiring `--amendment` loses no guarantee because both original-intro substitutions move into `intro_edits`.
++- The build review should verify that each intro substitution is unique and mandatory.
++- The proof mutation set at `CHANGE-B.md:144-146` covers the critical new paths.
++
++### NOTE — frozen input
++
++Mechanical checks produced:
++
++- 1,009 base rows, each placed exactly once.
++- 1,012 final rows: the base plus R-292–R-294.
++- 17 actual moves, exactly matching `tree-b.json` and the Moves table.
++- 113 share links over 95 requirements across 30 features.
++- Every shared ID exists, is not retired, and is homed in another feature.
++- No duplicate share link exists.
++- 31 active features and seven well-formed frozen features.
++- No proposed or retired feature currently holds rows.
++- The placement workflow covers all 1,009 base IDs once, with no omissions or duplicates.
++
++R-291 through R-294 are testable as written, but R-291 needs the feature-only wording correction above. R-292 is multi-clause but remains auditable because the plan requires one mutation per clause.
++
++### NOTE — compatibility
++
++The added lines do not weaken existing consumers.
++
++- The trace rail recognizes only table lines beginning with an R-/G- ID at `templates/typescript/template/tests/requirements-trace.ts:45-46` and `:183-190`.
++- `req:rows` obtains rows through that rail and separately matches table rows at `scripts/requirement-rows.mjs:68-74`.
++- R-756’s mirror check matches only table rows at `packages/nana-pack/tests/templates-render.test.mjs:192-200`.
++- The code map and README checker do not parse ledger metadata.
++- `Status:` and `Also applies:` are neither headings nor table rows, so they cannot create false IDs or alter table parsing.
++- The tree checker itself is the only consumer requiring intentional extension.
++
++### NOTE — D4 facts
++
++The seven frozen features match the plan’s interpretation of the current desk freeze. The source ruling freezes discretionary desk hardening and permits the flaky-test fix and usage measurement at `docs/hardening-plan-2026-10-06.md:94`. The plan properly sends the disputed feature boundary to Jake for confirmation.
++
++VERDICT: LAND-WITH-FIXES
+diff --git a/docs/reviews/req-tree-2026-10-09/tree-b.json b/docs/reviews/req-tree-2026-10-09/tree-b.json
+index bfd11af2..801f8229 100644
+--- a/docs/reviews/req-tree-2026-10-09/tree-b.json
++++ b/docs/reviews/req-tree-2026-10-09/tree-b.json
+@@ -1771,7 +1771,7 @@
+   "R-288": "Every capability, feature and subgroup heading in REQUIREMENTS.md shall be followed, before any table or heading, by a `Purpose:` line with non-empty text.",
+   "R-289": "No two capability, feature or subgroup headings in REQUIREMENTS.md shall carry the same ID.",
+   "R-290": "Every feature heading and subgroup heading in REQUIREMENTS.md shall sit under a heading of the level directly above its own: a capability above a feature, a feature above a subgroup.",
+-  "R-291": "The committed `docs/requirements-tree.md` shall equal the outline rendered from REQUIREMENTS.md, which lists for every capability, feature and subgroup heading its ID, label, purpose, status, parent, row count, row IDs and shared requirements, and ends with an index naming each shared requirement, its home feature and every feature that lists it.",
++  "R-291": "The committed `docs/requirements-tree.md` shall equal the outline rendered from REQUIREMENTS.md, which lists for every capability, feature and subgroup heading its ID, label, purpose, parent, row count and row IDs, for every feature also its status and shared requirements, and ends with an index naming each shared requirement, its home feature and every feature that lists it.",
+   "R-292": "Every requirement ID on a feature's `Also applies:` line in REQUIREMENTS.md shall name, once, a requirement that is not retired and whose home is another feature.",
+   "R-293": "Every feature heading in REQUIREMENTS.md shall be followed, before any table, by a `Status:` line reading `proposed`, `active`, `frozen (<reason>)` or `retired (<successor or reason>)`.",
+   "R-294": "A feature whose `Status:` line in REQUIREMENTS.md reads `proposed` or `retired` shall hold no requirement rows."

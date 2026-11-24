@@ -1,0 +1,635 @@
+diff --git a/OBJECTIVE.md b/OBJECTIVE.md
+index 696db0e7..8bfe3c9b 100644
+--- a/OBJECTIVE.md
++++ b/OBJECTIVE.md
+@@ -5,7 +5,7 @@
+ 
+ **Objective (since 2026-11-09):** nana-pi is a thinking partner with a crew: the owner says what they want once, the seat turns that intent into small lanes that builders from the owner's roster run without the owner watching, and nothing reaches main until a reviewer from another model family accepts it and CI passes. What the owner and the seat agree lives in the tools that act at that moment, the same kit carries this loop to any project, and everything else must earn its place by use (the owner adopted this definition on 2026-11-09 with "Defaults", decision D1; it replaces the 2026-11-02 wording).
+ 
+-**Current priority (since 2026-11-08):** reduce nana-pi: cut machinery that does not earn its cost while keeping the core lane process, setup, the pack and templates working, using the na-na experiments as evidence (the owner, 2026-11-07: "start doing a reduction process on nana-pi, I want to cut down the extra unnecessary machineries while maintaining the core functionality and capability"; the owner adopted the seat roadmap on 2026-11-08: "Go with your recommendations", and the rethink train on 2026-11-09: "Defaults"). Order: the agents trim, waking, helper start, Cut A, the validation-first text and Cut B (memory factory) landed or landing on 2026-11-09; then a review-tool fix card, caller-aware lane test selection, the CI waiter fixes, the two test diets under the test-keep rule, the pre-push leak hook, the knowledge lookup trial, records out of the repo, and a structure pass. A lane starts only after the previous lane has LAND and green CI. Measures: median lane hours from first build to land, and net code lines removed from packages, apps, scripts and templates since 2026-11-07, excluding vendored and generated files. Review on: 2026-11-22. (Previous priority, 2026-11-02 to 2026-11-08: craft each role's context by design, measured by drop tests; the owner replaced it with reduction before its 2026-11-16 review, and its context work continues as the helper-start step.)
++**Current priority (since 2026-11-08):** reduce nana-pi: cut machinery that does not earn its cost while keeping the core lane process, setup, the pack and templates working, using the na-na experiments as evidence (the owner, 2026-11-07: "start doing a reduction process on nana-pi, I want to cut down the extra unnecessary machineries while maintaining the core functionality and capability"; the owner adopted the seat roadmap on 2026-11-08: "Go with your recommendations", and the rethink train on 2026-11-09: "Defaults"). Order: the agents trim, waking, helper start, Cut A, the validation-first text and Cut B (memory factory) landed or landing on 2026-11-09; then a review-tool fix card, caller-aware lane test selection, the CI waiter fixes, the two test diets under the test-keep rule, the pre-push leak hook, the knowledge lookup trial, records out of the repo, and a structure pass. A lane starts only after the previous lane has LAND and green CI. Measures: median lane hours from first build to land, and net code lines removed from packages, apps, scripts and templates since 2026-11-07, excluding vendored files. Review on: 2026-11-22. (Previous priority, 2026-11-02 to 2026-11-08: craft each role's context by design, measured by drop tests; the owner replaced it with reduction before its 2026-11-16 review, and its context work continues as the helper-start step.)
+ 
+ ## Rules
+ 
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index e89681bb..c9349609 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -631,8 +631,8 @@ Purpose: Make new enabled repository units once into a private, synchronized pro
+ | R-3291 | The maker shall sweep pending units after busy, capped or failed runs, finish malformed replies once, recover dead or expired locks, skip and count unparseable project files without blocking seat saves or resending done units, and distinguish local preparation and merge errors from busy outcomes. | retired | `packages/nana-pack/tests/memory-run.test.mjs::R-3291: pending units survive busy caps failures and stale locks`; `packages/nana-pack/tests/memory-run-recovery.test.mjs::R-3291: torn records do not block saves or repeat done units`; `packages/nana-pack/tests/memory-run-recovery.test.mjs::R-3291: empty seen files do not block saves or repeat done units`; `packages/nana-pack/tests/memory-run-recovery.test.mjs::R-3291: preparation failures are not busy` |
+ | R-3292 | The maker shall bound run calls and tokens and reserve then settle a shared UTC day budget, charging unknown usage pessimistically across concurrent repositories. | retired | `packages/nana-pack/tests/memory-run.test.mjs::R-3292: known and unknown usage obey run and shared day caps` |
+ | R-3293 | The maker shall read only enabled nonshallow repositories and post-start units from the main checkout's landed reviews and matching lane folders, retaining the enabled root identity across clones, worktrees and merged histories, listing review files by needed folder and refusing failed or over-cap listings rather than reporting zero pending. | retired | `packages/nana-pack/tests/memory-run.test.mjs::R-3293: only enabled post-start main sources use a stable root key`; `packages/nana-pack/tests/memory-run-recovery.test.mjs::R-3293: over-cap review listings fail loudly and lane discovery stays scoped` |
+-| R-3294 | The maker and seat saves shall converge across two clones with atomically published never-overwritten store files, git-local controls, short clone-lock holds, a 1000 millisecond local merge-lock wait and recovery of stale index locks and paused rebases before branch-dependent operations, keeping network steps outside the clone lock. | retired | `packages/nana-pack/tests/memory-run.test.mjs::R-3294: two machines and seat saves converge without machine files`; `packages/nana-pack/tests/memory-run-recovery.test.mjs::R-3291: torn records do not block saves or repeat done units`; `packages/nana-pack/tests/memory-run-recovery.test.mjs::R-3294: local merge waits for a brief seat lock`; `packages/nana-pack/tests/memory-run-seals.test.mjs::R-3294: seal local merge lock wait`; `packages/nana-pack/tests/memory-run-recovery.test.mjs::R-3294: paused rebase recovers before fetch and pending work completes` |
+-| R-3295 | The shared merge step shall keep one live normalized claim or unit and prefer the seat's saved record over extracted records. | retired | `packages/nana-pack/tests/memory-run.test.mjs::R-3295: one live normalized claim prefers the seat in either order` |
++| R-3294 | The maker and seat saves shall converge across two clones with atomically published never-overwritten store files, git-local controls, short clone-lock holds, a 1000 millisecond local merge-lock wait and recovery of stale index locks and paused rebases before branch-dependent operations, keeping network steps outside the clone lock. | untested | `packages/nana-pack/tests/memory-run.test.mjs::R-3294: two machines and seat saves converge without machine files`; `packages/nana-pack/tests/memory-run-recovery.test.mjs::R-3291: torn records do not block saves or repeat done units`; `packages/nana-pack/tests/memory-run-recovery.test.mjs::R-3294: local merge waits for a brief seat lock`; `packages/nana-pack/tests/memory-run-seals.test.mjs::R-3294: seal local merge lock wait`; `packages/nana-pack/tests/memory-run-recovery.test.mjs::R-3294: paused rebase recovers before fetch and pending work completes` |
++| R-3295 | The shared merge step shall keep one live normalized claim or unit and prefer the seat's saved record over extracted records. | untested | `packages/nana-pack/tests/memory-run.test.mjs::R-3295: one live normalized claim prefers the seat in either order` |
+ | R-3296 | The maker shall retain capped evidence only for stored records, resolve it after source deletion, print counts only and skip CI before reading sources. | retired | `packages/nana-pack/tests/memory-run.test.mjs::R-3296: narrow private evidence survives deletion without public text` |
+ | R-3297 | A successful known-lane land shall start making after containment and review-lock release independently of record retention, without changing its verdict or earlier lines; only the CLI supplies the real guarded detached starter. | retired | `packages/nana-pack/tests/memory-run.test.mjs::R-3297: land starts making only after the final merge and cannot alter its verdict` |
+ | R-3298 | The automatic start instant shall be 2026-10-31T18:16:00Z. | retired | `packages/nana-pack/tests/memory-run-seals.test.mjs::R-3298: seal start instant` |
+@@ -641,7 +641,7 @@ Purpose: Make new enabled repository units once into a private, synchronized pro
+ | R-3301 | The per-machine UTC day token cap shall be 1000000. | retired | `packages/nana-pack/tests/memory-run-seals.test.mjs::R-3301: seal day tokens` |
+ | R-3302 | Unknown usage shall charge 100000 tokens per call. | retired | `packages/nana-pack/tests/memory-run-seals.test.mjs::R-3302: seal unknown charge` |
+ | R-3303 | Maximum run time shall derive from the call cap plus one, multiplied by the shared batch timeout, with each model call starting only when elapsed time plus the batch timeout fits within it. | retired | `packages/nana-pack/tests/memory-run-seals.test.mjs::R-3303: seal derived run time`; `packages/nana-pack/tests/memory-run-recovery.test.mjs::R-3303: calls reserve their full timeout before starting` |
+-| R-3304 | Stale index-lock age shall be twice the profile git timeout. | retired | `packages/nana-pack/tests/memory-run-seals.test.mjs::R-3304: seal derived index age` |
++| R-3304 | Stale index-lock age shall be twice the profile git timeout. | untested | `packages/nana-pack/tests/memory-run-seals.test.mjs::R-3304: seal derived index age` |
+ | R-3305 | Evidence copies shall cap each text at the shared 1200 characters. | retired | `packages/nana-pack/tests/memory-run-seals.test.mjs::R-3305: seal evidence cap` |
+ | R-3306 | The making day boundary shall be UTC. | retired | `packages/nana-pack/tests/memory-run-seals.test.mjs::R-3306: seal UTC boundary` |
+ | R-3307 | Repository folder ids shall contain the first 16 hex characters with a full-root collision check. | retired | `packages/nana-pack/tests/memory-run-seals.test.mjs::R-3307: seal root folder length and collision refusal` |
+@@ -1106,7 +1106,9 @@ Purpose: Keep reviewer roles separate, suppress unrelated context mutation, appl
+ | R-2562 | IF the roster's reviewer slot holds a pi entry or the roster file is refused, THEN claude-review shall exit 1 before admission naming the slot and its entry or the file, with no claude started and no reservation or round. | implemented | `packages/nana-pack/tests/claude-review-launch.test.mjs::R-2562: a pi reviewer in the roster is refused before admission` |
+ | R-2563 | WHEN `nana-roster set reviewer claude-code <model>` names a Claude Code subagent model, nana-roster shall store it and print `reviewer: claude-code <model>`. | implemented | `packages/nana-pack/tests/nana-roster.test.mjs::R-2563: set reviewer claude-code opus is stored and printed` |
+ | R-2564 | WHERE the platform is win32, WHEN PATH resolves `claude` to a `.cmd` shim, claude-review shall start it with a brief holding `"`, `%`, `!` and line breaks unchanged on its standard input and record its round. | implemented | `packages/nana-pack/tests/claude-review.test.mjs::R-2564: Windows: claude-review starts a claude.cmd shim with a multi-line quoted brief on stdin and records a round`; Windows-leg-only |
+-| R-2565 | claude-review shall preserve the reviewer's output bytes and nonzero exit status, returning nonzero on admission, launch, recording or unread-verdict failure. | implemented | `packages/nana-pack/tests/claude-review.test.mjs::R-2565: claude-review passes the reviewer's outcome through` |
++| R-2565 | claude-review shall preserve the reviewer's output bytes and nonzero exit status, returning nonzero on admission, launch, recording or a second unread-verdict failure. | implemented | `packages/nana-pack/tests/claude-review.test.mjs::R-2565: claude-review passes the reviewer's outcome through` |
++| R-3989 | IF the reviewed tree has uncommitted tracked changes or untracked non-ignored files, THEN claude-review shall refuse before admission or a model call, naming up to ten paths and saying "commit or remove them, then review". | implemented | `packages/nana-pack/tests/claude-review-launch.test.mjs::an untracked hooks file refuses Claude before any model call` |
++| R-3990 | WHEN claude-review cannot read the reviewer's verdict, it shall resume that same review once asking only for the verdict line, record a readable reply, and fail without recording a round if the reply is still unread. | implemented | `packages/nana-pack/tests/claude-review.test.mjs::R-2565: claude-review passes the reviewer's outcome through` |
+ | R-2566 | IF claude-review receives `--over-cap`, THEN it shall refuse with a message that round caps were removed. | implemented | `packages/nana-pack/tests/review-paperwork.test.mjs::M3: both launchers record fourth revisions and refuse removed flag` |
+ | R-2567 | IF `--tree` is missing, or the brief or the review standard is missing, a directory, or blank, THEN claude-review shall exit 1 before admission naming what is missing, with no reservation and no claude started. | implemented | `packages/nana-pack/tests/claude-review.test.mjs::R-2567: a missing, directory or blank brief or standard is refused before admission` |
+ | R-1721 | WHEN the shared review runner's command's first word is `pi`, it shall start the pi that PATH resolves and record its review-shaped output as a round. | implemented | `packages/nana-pack/tests/review-ledger-launch.test.mjs::shared review runner -- pi starts pi and records its round` |
+@@ -1153,7 +1155,7 @@ Purpose: Require the expected completion evidence and a valid reservation while
+ | R-718 | A completion shall own a live reservation. | untested | downgraded 2026-10-04 (EARS form batch A3, astra r2 gap audit §2): no record pins "own a live reservation — forcing mine=false rejects a legitimate completion; it does not exercise acceptance without ownership or liveness." No new mutation was recorded this round (bc-method-ruling.md §4: gaps are listed, not gated — downgrade now, worklist for 6b). |
+ | R-839 | An expired, consumed or forged reservation shall record nothing. | untested | split from R-718, downgraded 2026-10-04 (EARS form batch A3, astra r2 gap audit §2): no record pins "consumed or forged … record nothing — the aggregate audit-count assertion runs before those attempts; the consumed-reservation citation checks refusal, not recording." No new mutation was recorded this round (bc-method-ruling.md §4: gaps are listed, not gated — downgrade now, worklist for 6b). |
+ | R-969 | Each completed review shall record as its verdict the verdict word of its selected line — the final non-blank line of its output, after one leading byte-order mark is removed, when that line's canonical form carries `verdict:` not preceded by a letter, digit or underscore, otherwise its first non-blank line — where a line's canonical form has Unicode default-ignorable code points removed, configured look-alike letters folded, NFKC applied, default-ignorables removed and look-alikes folded again, then all letters lower-cased, where the final line may carry before the label only whitespace and the marks `#`, `>`, `-`, `*`, `_` and backtick, the first line must begin with `VERDICT: ` and carry no marks, and either may carry after the word one whole-number score written `(n/m)`, `— n/m` or ` n/m`, one trailing `.` (the final line also `,`, `;` or `:` and the marks `*`, `_` and backtick) and whitespace. | implemented | `packages/nana-pack/tests/review-ledger-launch.test.mjs::complete records the LAND corpus forms and final SEND-BACK`, `packages/nana-pack/tests/review-ledger-verdicts.test.mjs::complete extracts plain first-line verdicts, supported scores, BOM and line endings` (including final-line bare scores), `packages/nana-pack/tests/review-ledger-verdicts.test.mjs::complete refuses marks, corrections, conflicting verdicts, invisible characters and bounded-token lookalikes` (including post-NFKC fold cases), `packages/nana-pack/tests/review-ledger-verdicts.test.mjs::every configured verdict look-alike canonicalizes to its target` |
+-| R-1010 | IF the selected line is not a verdict line R-969 allows, or the final line is selected while the first non-blank line's canonical form (R-969) carries `verdict:` not preceded by a letter, digit or underscore and the first line is not a verdict line with the same word, or the first line is selected while the canonical form of any non-blank line at a different position contains `verdict`, THEN the review ledger shall record an empty verdict for that review. | implemented | `packages/nana-pack/tests/review-ledger-launch.test.mjs::complete records an empty verdict for malformed verdict suffixes`, `packages/nana-pack/tests/review-ledger-verdicts.test.mjs::complete refuses marks, corrections, conflicting verdicts, invisible characters and bounded-token lookalikes` |
++| R-1010 | IF the selected line is not a verdict line R-969 allows, or the final line is selected while the first non-blank line's canonical form (R-969) carries `verdict:` not preceded by a letter, digit or underscore and that first line contains a whole folded label word LAND, SEND-BACK, BLOCK, FIX-FIRST, LAND-WITH-FIXES or the final label but is not a plain verdict line with the same word, or the first line is selected while the canonical form of any non-blank line at a different position contains `verdict`, THEN the review ledger shall record an empty verdict for that review. | implemented | `packages/nana-pack/tests/review-ledger-launch.test.mjs::complete records an empty verdict for malformed verdict suffixes`, `packages/nana-pack/tests/review-ledger-verdicts.test.mjs::complete refuses marks, corrections, conflicting verdicts, invisible characters and bounded-token lookalikes`, `packages/nana-pack/tests/review-ledger-verdicts.test.mjs::a recorded prose Verdict opener reads the final label but folded conflicting labels still refuse` |
+ | R-1620 | WHEN review-ledger run records a completed review, it shall exit 1 without its verdict-recorded line if the verdict is empty and otherwise retain its exit 0 and verdict-recorded line. | retired | `packages/nana-pack/tests/review-ledger-verdicts.test.mjs::review-ledger run exits 1 when the recorded verdict is empty and 0 when it is a word` |
+ | R-1621 | WHEN pi-review records a completed review, it shall exit 1 without its SUCCESS line if the verdict is empty and otherwise retain its exit 0 and SUCCESS line. | implemented | `packages/nana-pack/tests/review-ledger-verdicts.test.mjs::pi-review exits 1 without its success line when the recorded verdict is empty` |
+ | R-1622 | WHEN a completed review's recorded verdict is empty, its launcher shall print exactly one stderr line naming the selected physical line and escaped text, the condition that emptied it, and the first conflicting line and escaped text when one exists. | implemented | `packages/nana-pack/tests/review-ledger-verdicts.test.mjs::an empty verdict prints one stderr line naming the selected line, its condition and the conflicting line` |
+diff --git a/apps/bench/README.md b/apps/bench/README.md
+index 0e7395c6..5c5e024a 100644
+--- a/apps/bench/README.md
++++ b/apps/bench/README.md
+@@ -8,7 +8,6 @@ The study runners retired on 2026-11-07; recorded results and frozen fixture tre
+ Node ≥ 22.19 and git are required for builder extraction and reporting.
+ The optional `label` command needs an authenticated Claude CLI on PATH and makes paid calls.
+ There are no npm dependencies of its own and no Playwright requirement.
+-The isolated runner resolves the globally installed pi package only for pi-backed memory shaping, not anatomy commands.
+ 
+ ## Run and test
+ 
+@@ -199,8 +198,7 @@ lib/anatomy-measures.mjs  counts, shared normalization, agreement, blind samplin
+ lib/anatomy-labels.mjs  private capped model labelling, append, fingerprinted resume and shared read-only reader
+ lib/anatomy-stats.mjs  shared Cohen's kappa and seeded sampling
+ lib/jsonl.mjs       shared append-log reader with optional torn-tail repair
+-lib/usage.mjs       pi JSON stream parsing retained for memory shaping
+-lib/catch-judge.mjs  structured-output judge call retained for memory shaping and anatomy
++lib/catch-judge.mjs  structured-output judge call for anatomy labelling
+  test/              synthetic tests with no model calls
+ studies/            preserved records and frozen fixture trees; no active study runner
+ ```
+diff --git a/apps/bench/lib/usage.mjs b/apps/bench/lib/usage.mjs
+deleted file mode 100644
+index a142ca2c..00000000
+--- a/apps/bench/lib/usage.mjs
++++ /dev/null
+@@ -1,262 +0,0 @@
+-/**
+- * @module apps/bench/lib/usage.mjs
+- * @purpose Parse pi JSON event streams for isolated memory-shaping runners.
+- * @inputs the raw stream text of one run plus an optional pricer; pi-ai Usage objects carried on
+- *  message_end and tool results
+- * @outputs parseStream returns own and nested usage, completeness, final text, tool counts and stream diagnostics.
+- * @effects none
+- * @errors none thrown — an unterminated or malformed stream is reported through `settled: false`
+- *  and an unpriceable nested call through nestedCostReason.
+- */
+-// Parse a pi `--mode json` event stream into deterministic per-run metrics.
+-import { addUsage, emptyUsage } from "../../../packages/nana-pack/lib/pi-usage.mjs";
+-//
+-// TOKENS AND COST ARE PI'S ARITHMETIC, NOT OURS. Verified against pi 0.84.4 (2026-09-09):
+-//   · Every usage object in the stream is a pi-ai `Usage` — {input, output, cacheRead, cacheWrite,
+-//     cacheWrite1h?, reasoning?, totalTokens, cost{input, output, cacheRead, cacheWrite, total}} —
+-//     a public root export of `@earendil-works/pi-ai`. We carry those field names verbatim, so
+-//     there is no rename left to drift, and we take pi's `totalTokens` and pi's `cost` rather than
+-//     recomputing either. pi computed that cost with `calculateCost(model, usage)` — also a public
+-//     root export — using the real model pricing.
+-//   · The only arithmetic still ours is `addUsage`, a field-wise sum, because pi exports no
+-//     "add two Usage objects" helper.
+-//
+-// STREAM CONTRACT (docs/, not internals):
+-//   · `--mode json` writes one event per line; `message_end` carries the full authoritative
+-//     message (docs/json.md). `message_update.usage` is deliberately ignored — it "may remain zero
+-//     when a provider only reports usage at completion" (docs/json.md).
+-//   · Assistant messages carry their own usage; tool results may carry usage for nested LLM work
+-//     (docs/session-format.md). The two are kept STRICTLY apart: `tokens` is the run's own model
+-//     calls, `nested` is what its tools spent. Adding a tool's usage into both is how a consumer
+-//     that sums own+nested double-counts.
+-//   · `agent_end` is NOT terminal — "may still be followed by retry, compaction, or queued
+-//     continuations" (docs/rpc.md). The terminal marker is `agent_settled` (docs/rpc.md).
+-//   · Retries: `auto_retry_start`/`auto_retry_end`; compaction: `compaction_start`/`_end`;
+-//     extension faults: `extension_error` (all docs/rpc.md, docs/json.md).
+-
+-const num = (value) => typeof value === "number" && Number.isFinite(value) ? value : 0;
+-const ZERO_COST = () => ({ input: 0, output: 0, cacheRead: 0, cacheWrite: 0, total: 0 });
+-
+-const textOf = (m) => (Array.isArray(m?.content) ? m.content.filter((c) => c?.type === "text" && typeof c.text === "string").map((c) => c.text).join("") : "");
+-const toolCallsOf = (m) => (Array.isArray(m?.content) ? m.content.filter((c) => c?.type === "toolCall") : []);
+-
+-/**
+- * Parse a full `--mode json` stdout capture. Never throws; malformed lines are counted.
+- * An optional injected `pricer` prices nested usage pi did not price for us — the sidecar
+- * cannot know the search model's rates, so it reports zeros and we price them here with pi's
+- * `calculateCost`. Without a pricer, nested cost is `null` with a reason: never a guessed 0.
+- */
+-export function parseStream(text, { pricer = null } = {}) {
+-	const tokens = emptyUsage();
+-	const nested = emptyUsage();
+-	const toolCalls = {};
+-	const errors = [];
+-	const extensionErrors = [];
+-	const retryEvents = [];
+-	const nestedModels = new Set();
+-	// Nested usage kept PER MODEL, because pricing is per model: pooling it and pricing the pool
+-	// with whichever model happened to be first is wrong the moment a tool uses two.
+-	const nestedByModel = new Map();
+-	let turns = 0;
+-	let badLines = 0;
+-	let agentEnded = 0;
+-	let settled = false;
+-	let compactions = 0;
+-	let sessionId = null;
+-	let lastAssistant = null;
+-	let ownModel = null;
+-	let ownProvider = null;
+-	let usageMessages = 0;
+-	let usageEntries = 0; // pi `usage` entries (cache warming) folded into `tokens`
+-	let nestedMessages = 0;
+-	let nestedUnknown = false;
+-	let nestedUnknownReason = null;
+-	let nestedCalls = 0;
+-	let skippedOwnCalls = 0;
+-	const startedTools = new Map(); // toolCallId -> toolName
+-	const resultedCalls = new Set(); // toolCallIds that produced a toolResult message
+-
+-	for (const raw of String(text ?? "").split("\n")) {
+-		const line = raw.trim();
+-		if (!line) continue;
+-		let ev;
+-		try {
+-			ev = JSON.parse(line);
+-		} catch {
+-			badLines++;
+-			continue;
+-		}
+-		if (!ev || typeof ev !== "object") {
+-			badLines++;
+-			continue;
+-		}
+-		switch (ev.type) {
+-			case "session":
+-				sessionId = ev.id ?? null;
+-				break;
+-			case "turn_start":
+-				turns++;
+-				break;
+-			case "agent_end":
+-				agentEnded++;
+-				break;
+-			case "agent_settled":
+-				settled = true;
+-				break;
+-			case "entry_appended":
+-				// pi ≥ 0.86 persists cache-warm refreshes (cacheWarming "streaming", the default) as a
+-				// `usage` SESSION ENTRY, not an assistant message; json mode forwards it as
+-				// `entry_appended`. pi counts it in session totals (docs/session-format.md UsageEntry)
+-				// and so do we: it is the run's own model spend. Unknown `kind`s count too, per the doc.
+-				if (ev.entry?.type === "usage" && addUsage(tokens, ev.entry.usage)) usageEntries++;
+-				break;
+-			case "compaction_end":
+-				compactions++;
+-				break;
+-			case "auto_retry_start":
+-				retryEvents.push({ kind: "auto", attempt: ev.attempt ?? null, error: String(ev.errorMessage ?? "").slice(0, 200) });
+-				break;
+-			case "summarization_retry_attempt_start":
+-				retryEvents.push({ kind: "summarization", attempt: ev.attempt ?? null, error: "" });
+-				break;
+-			case "extension_error":
+-				extensionErrors.push(`${ev.extensionPath ?? "?"} on ${ev.event ?? "?"}: ${String(ev.error ?? "").slice(0, 200)}`);
+-				break;
+-			case "tool_execution_start":
+-				{
+-					const name = typeof ev.toolName === "string" ? ev.toolName : "(unknown)";
+-					toolCalls[name] = (toolCalls[name] || 0) + 1;
+-					if (ev.toolCallId) startedTools.set(ev.toolCallId, name);
+-				}
+-				break;
+-			case "message_end": {
+-				const m = ev.message;
+-				if (!m || typeof m !== "object") break;
+-				if (m.role === "toolResult") {
+-					if (m.toolCallId) resultedCalls.add(m.toolCallId);
+-					const bn = m.details?.benchNested;
+-					if (addUsage(nested, m.usage)) {
+-						nestedMessages++;
+-						nestedCalls += num(bn?.calls) || 1;
+-						// The sidecar reports usage PER MODEL, so a multi-model window is priced per
+-						// bucket rather than written off as unattributable. Older records that only
+-						// carry `models[]` fall back to the single-model case.
+-						const buckets = bn?.byModel && typeof bn.byModel === "object" ? Object.entries(bn.byModel) : null;
+-						if (buckets?.length) {
+-							for (const [key, u] of buckets) {
+-								if (!nestedByModel.has(key)) nestedByModel.set(key, emptyUsage());
+-								addUsage(nestedByModel.get(key), u);
+-							}
+-						} else {
+-							const seen = (bn?.models ?? []).filter(Boolean);
+-							const key = seen.length === 1 ? seen[0] : seen.length > 1 ? `ambiguous(${seen.join("+")})` : "unknown-model";
+-							if (!nestedByModel.has(key)) nestedByModel.set(key, emptyUsage());
+-							addUsage(nestedByModel.get(key), m.usage);
+-						}
+-					}
+-					// `unknown` is INDEPENDENT of whether some usage was also measured: one window
+-					// can hold a measured call and an unmeasurable one.
+-					if (bn?.unknown) {
+-						nestedUnknown = true;
+-						nestedUnknownReason = nestedUnknownReason ?? (bn.unknownReason ?? "unknown");
+-					}
+-					for (const mdl of bn?.models ?? []) nestedModels.add(mdl);
+-					if (num(bn?.skippedOwnCalls) > skippedOwnCalls) skippedOwnCalls = num(bn.skippedOwnCalls);
+-				}
+-				if (m.role === "assistant") {
+-					if (addUsage(tokens, m.usage)) usageMessages++;
+-					if (typeof m.model === "string") ownModel = m.model;
+-					if (typeof m.provider === "string") ownProvider = m.provider;
+-					lastAssistant = m;
+-					if (m.stopReason === "error" || m.stopReason === "aborted") errors.push(m.errorMessage || `stopReason=${m.stopReason}`);
+-				}
+-				break;
+-			}
+-		}
+-	}
+-
+-	// The sidecar cannot price the nested model, so it reports zero cost. Price each MODEL bucket
+-	// here with pi's own calculateCost and sum. Any bucket we cannot price makes the whole nested
+-	// cost null WITH a reason — a partial total would understate C's spend, which is the one number
+-	// this study must not get wrong.
+-	let nestedCost = nested.cost;
+-	let nestedCostReason = null;
+-	// The buckets we COULD price, retained even when another bucket makes `nestedCost` null.
+-	let pricedNestedCost = nested.cost;
+-	const nestedCostByModel = {};
+-	if (nested.totalTokens > 0 && nested.cost.total === 0) {
+-		if (!pricer) {
+-			nestedCost = null;
+-			pricedNestedCost = null;
+-			nestedCostReason = "no pricer supplied (pi's calculateCost was not loaded)";
+-		} else {
+-			const summed = ZERO_COST();
+-			const unpriced = [];
+-			for (const [key, bucket] of nestedByModel) {
+-				const slash = key.indexOf("/");
+-				const provider = slash > 0 ? key.slice(0, slash) : ownProvider;
+-				const model = key.startsWith("ambiguous(") || key === "unknown-model" ? null : slash > 0 ? key.slice(slash + 1) : key;
+-				const priced = model ? pricer(bucket, { model, provider }) : { cost: null, reason: `cannot attribute ${bucket.totalTokens} tokens to one model (${key})` };
+-				nestedCostByModel[key] = priced.cost ? priced.cost.total : null;
+-				if (!priced.cost) unpriced.push(`${key}: ${priced.reason}`);
+-				else for (const k of ["input", "output", "cacheRead", "cacheWrite", "total"]) summed[k] += num(priced.cost[k]);
+-			}
+-			pricedNestedCost = summed;
+-			if (unpriced.length) {
+-				nestedCost = null;
+-				nestedCostReason = unpriced.join("; ");
+-			} else {
+-				nestedCost = summed;
+-			}
+-		}
+-	}
+-
+-	// A tool call that started but never produced a toolResult MESSAGE means the stream stopped
+-	// mid-flight; the message is the authoritative record (docs/session-format.md).
+-	const dangling = [...startedTools.keys()].filter((id) => !resultedCalls.has(id));
+-	const unresolvedFinal = toolCallsOf(lastAssistant).filter((c) => !resultedCalls.has(c.id)).map((c) => c.name);
+-
+-	// In `--mode json` pi exits 0 even when the assistant errored, so completeness is derived from
+-	// the stream; the caller ALSO requires a clean process exit.
+-	const complete = settled && Boolean(lastAssistant) && errors.length === 0 && dangling.length === 0 && unresolvedFinal.length === 0;
+-
+-	return {
+-		complete,
+-		settled,
+-		tokens, // pi-ai Usage — the run's OWN model calls (incl. pi cache-warm refreshes, see usageEntries)
+-		nested, // pi-ai Usage — what its tools spent
+-		nestedCost, // pi's calculateCost applied per model bucket and summed, or null with a reason
+-		// The same arithmetic over only the buckets that priced — a LOWER BOUND, never a total.
+-		pricedNestedCost,
+-		nestedCostReason,
+-		nestedCostByModel,
+-		nestedByModel: Object.fromEntries([...nestedByModel].map(([k, v]) => [k, v.totalTokens])),
+-		nestedModels: [...nestedModels],
+-		nestedCalls,
+-		nestedMessages,
+-		// LLM requests the sidecar saw OUTSIDE any tool window — pi's own calls, correctly not
+-		// counted as nested. Reported so the scoping is auditable.
+-		skippedOwnCalls,
+-		// Never report an unmeasured nested call as zero cost.
+-		nestedUnknown,
+-		nestedUnknownReason,
+-		turns,
+-		toolCalls,
+-		finalText: textOf(lastAssistant),
+-		stopReason: lastAssistant?.stopReason ?? null,
+-		model: ownModel,
+-		provider: ownProvider,
+-		sessionId,
+-		agentEnded,
+-		compactions,
+-		retries: retryEvents.length,
+-		retryEvents,
+-		extensionErrors,
+-		usageMessages,
+-		usageEntries,
+-		badLines,
+-		dangling,
+-		unresolvedFinal,
+-		errors,
+-	};
+-}
+diff --git a/docs/code-map.md b/docs/code-map.md
+index e3b143e2..215e2157 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -10,7 +10,7 @@ contract header at the top of each module; `npm run map:check` fails when this f
+ and the code disagree (G-009, G-010). `npm run map:impact <file...>` prints a
+ change's transitive callers and callees (G-011).
+ 
+-Covers `scripts`, `apps/bench`, `packages/nana-pack/lib`, `packages/nana-pack/bin`, `packages/nana-pack/extensions`, `packages/nana-knowledge/lib`, `packages/nana-knowledge/bin`, `packages/nana-knowledge/extensions`, `packages/nana-setup/lib`, `packages/nana-setup/bin`, `packages/nana-setup/claude/hooks`, `packages/nana-pack/tests`, `packages/nana-knowledge/tests`, `packages/nana-setup/tests`, `apps/bench/test` — 488 modules, as declared in
++Covers `scripts`, `apps/bench`, `packages/nana-pack/lib`, `packages/nana-pack/bin`, `packages/nana-pack/extensions`, `packages/nana-knowledge/lib`, `packages/nana-knowledge/bin`, `packages/nana-knowledge/extensions`, `packages/nana-setup/lib`, `packages/nana-setup/bin`, `packages/nana-setup/claude/hooks`, `packages/nana-pack/tests`, `packages/nana-knowledge/tests`, `packages/nana-setup/tests`, `apps/bench/test` — 487 modules, as declared in
+ `code-map.config.json`.
+ 
+ **Layer direction** (G-007): a module may import from its own layer or the one
+@@ -178,16 +178,6 @@ The bench and this repo's own scripts — the entry points. They may import the
+ - **callers** — `apps/bench/lib/anatomy-labels.mjs`
+ - **callees** — —
+ 
+-### `apps/bench/lib/usage.mjs`
+-
+-- **purpose** — Parse pi JSON event streams for isolated memory-shaping runners.
+-- **inputs** — the raw stream text of one run plus an optional pricer; pi-ai Usage objects carried on message_end and tool results
+-- **outputs** — parseStream returns own and nested usage, completeness, final text, tool counts and stream diagnostics.
+-- **effects** — none
+-- **errors** — none thrown — an unterminated or malformed stream is reported through `settled: false` and an unpriceable nested call through nestedCostReason.
+-- **callers** — `packages/nana-pack/tests/brief-check.test.mjs`
+-- **callees** — `packages/nana-pack/lib/pi-usage.mjs`
+-
+ ### `apps/bench/test/anatomy-labels.test.mjs`
+ 
+ - **purpose** — Pin private capped anatomy labelling, resume and read-only measurement on synthetic stores.
+@@ -1644,7 +1634,7 @@ The pi extension pack, the knowledge pull and the setup bootstrap, plus scripts/
+ - **outputs** — emptyUsage, addUsage, totalTokens, costTotal, and the numeric/cost helpers used by bench parsing.
+ - **effects** — none
+ - **errors** — none; absent and non-finite fields contribute zero.
+-- **callers** — `apps/bench/lib/anatomy-sessions.mjs`, `apps/bench/lib/usage.mjs`, `apps/bench/test/anatomy.test.mjs`, `packages/nana-pack/lib/build-records.mjs`
++- **callers** — `apps/bench/lib/anatomy-sessions.mjs`, `apps/bench/test/anatomy.test.mjs`, `packages/nana-pack/lib/build-records.mjs`
+ - **callees** — —
+ 
+ ### `packages/nana-pack/lib/pipe-guard.mjs`
+@@ -1707,7 +1697,7 @@ The pi extension pack, the knowledge pull and the setup bootstrap, plus scripts/
+ - **errors** — Throws sealed refusal lines for local failures; sync returns classified transport failure.
+ - **callers** — `packages/nana-pack/bin/nana-profile.mjs`, `packages/nana-pack/lib/profile-guards.mjs`
+ - **callees** — `packages/nana-pack/lib/lane-lock.mjs`, `packages/nana-pack/lib/memory-run-config.mjs`, `packages/nana-pack/lib/profile-config.mjs`
+-- **repo-code launches** — line 20: spawnSync; binding line 101; binding line 109
++- **repo-code launches** — line 20: spawnSync; binding line 101
+ 
+ ### `packages/nana-pack/lib/prompt-sections.mjs`
+ 
+@@ -1788,7 +1778,7 @@ The pi extension pack, the knowledge pull and the setup bootstrap, plus scripts/
+ - **errors** — Returns nonzero for admission, launch, output, recording or unread-verdict failures; preserves nonzero child status.
+ - **callers** — `packages/nana-pack/bin/claude-review.mjs`, `packages/nana-pack/tests/brief-check.test.mjs`
+ - **callees** — `packages/nana-pack/bin/review-launch.mjs`, `packages/nana-pack/bin/review-round.mjs`, `packages/nana-pack/bin/review-shape.mjs`, `packages/nana-pack/bin/worker-config.mjs`, `packages/nana-pack/lib/claude-review-config.mjs`, `packages/nana-pack/lib/claude-settings-carry.mjs`, `packages/nana-pack/lib/credential-strip-config.mjs`, `packages/nana-pack/lib/credential-strip.mjs`, `packages/nana-pack/lib/json-text.mjs`, `packages/nana-pack/lib/lane-watcher.mjs`
+-- **repo-code launches** — line 81: spawn
++- **repo-code launches** — line 81: spawn; binding line 93; binding line 101
+ 
+ ### `packages/nana-pack/lib/review-standard.mjs`
+ 
+@@ -1922,9 +1912,9 @@ The pi extension pack, the knowledge pull and the setup bootstrap, plus scripts/
+ 
+ ### `packages/nana-pack/lib/verdict-config.mjs`
+ 
+-- **purpose** — Defines verdict-label look-alike folds and the diagnostic conditions for unread verdicts.
++- **purpose** — Defines verdict-label vocabulary, look-alike folds and diagnostic conditions for unread verdicts.
+ - **inputs** — none
+-- **outputs** — VERDICT_LOOKALIKE_FOLD and UNREAD_VERDICT_CONDITIONS frozen tables
++- **outputs** — VERDICT_LOOKALIKE_FOLD, FIRST_LINE_LABEL_WORDS and UNREAD_VERDICT_CONDITIONS frozen tables
+ - **effects** — none
+ - **errors** — none
+ - **callers** — `packages/nana-pack/bin/review-round.mjs`, `packages/nana-pack/tests/review-ledger-verdicts.test.mjs`
+@@ -2110,7 +2100,7 @@ The pi extension pack, the knowledge pull and the setup bootstrap, plus scripts/
+ - **effects** — disk (OS temp fixtures), process (git and bounded worker subprocesses)
+ - **errors** — A failed comparison prints its cases and exits nonzero.
+ - **callers** — —
+-- **callees** — `apps/bench/lib/anatomy.mjs`, `apps/bench/lib/usage.mjs`, `packages/nana-pack/bin/pi-worker.mjs`, `packages/nana-pack/bin/review-round.mjs`, `packages/nana-pack/lib/brief-config.mjs`, `packages/nana-pack/lib/brief-precedent.mjs`, `packages/nana-pack/lib/ci-records.mjs`, `packages/nana-pack/lib/review-run.mjs`, `packages/nana-pack/tests/fake-pi.mjs`, `packages/nana-pack/tests/test-runner.test.mjs`, `packages/nana-pack/tests/tmp-dir.mjs`
++- **callees** — `apps/bench/lib/anatomy.mjs`, `packages/nana-pack/bin/pi-worker.mjs`, `packages/nana-pack/bin/review-round.mjs`, `packages/nana-pack/lib/brief-config.mjs`, `packages/nana-pack/lib/brief-precedent.mjs`, `packages/nana-pack/lib/ci-records.mjs`, `packages/nana-pack/lib/review-run.mjs`, `packages/nana-pack/tests/fake-pi.mjs`, `packages/nana-pack/tests/test-runner.test.mjs`, `packages/nana-pack/tests/tmp-dir.mjs`
+ 
+ ### `packages/nana-pack/tests/build-records.test.mjs`
+ 
+@@ -2143,7 +2133,7 @@ The pi extension pack, the knowledge pull and the setup bootstrap, plus scripts/
+ - **errors** — Failed assertions set exit 1.
+ - **callers** — —
+ - **callees** — `packages/nana-pack/extensions/nana-writing.ts`, `packages/nana-pack/lib/frontier-summary-config.mjs`, `packages/nana-pack/tests/fake-pi.mjs`, `packages/nana-pack/tests/tmp-dir.mjs`
+-- **unresolved launches** — line 75: spawnSync; binding line 105; binding line 114; binding line 133
++- **unresolved launches** — line 80: spawnSync; binding line 110; binding line 119; binding line 138
+ 
+ ### `packages/nana-pack/tests/ci-records.test.mjs`
+ 
+@@ -2323,7 +2313,7 @@ The pi extension pack, the knowledge pull and the setup bootstrap, plus scripts/
+ - **errors** — Failed assertions set a nonzero exit status.
+ - **callers** — —
+ - **callees** — `packages/nana-pack/bin/claude-review.mjs`, `packages/nana-pack/bin/pi-worker.mjs`, `packages/nana-pack/bin/worker-config.mjs`, `packages/nana-pack/lib/context-load-log.mjs`, `packages/nana-pack/lib/credential-strip.mjs`, `packages/nana-pack/lib/known-bug-digest-config.mjs`, `packages/nana-pack/lib/known-bug-digest.mjs`, `packages/nana-pack/lib/real-path.mjs`, `packages/nana-pack/tests/fake-pi.mjs`, `packages/nana-pack/tests/tmp-dir.mjs`, `packages/nana-setup/claude/hooks/nana-shared-memory.mjs`, `packages/nana-setup/lib/shared-memory-config.mjs`
+-- **unresolved launches** — line 62: spawnSync; binding line 79; binding line 95; binding line 117; binding line 133; binding line 156; binding line 173; binding line 200; binding line 211; binding line 214; binding line 224; binding line 233; binding line 248; binding line 255; binding line 256; binding line 260; binding line 292 · line 276: spawnSync; binding line 266; binding line 268; binding line 279
++- **unresolved launches** — line 66: spawnSync; binding line 83; binding line 99; binding line 121; binding line 138; binding line 161; binding line 178; binding line 205; binding line 216; binding line 219; binding line 229; binding line 238; binding line 253; binding line 260; binding line 261; binding line 265; binding line 297 · line 281: spawnSync; binding line 271; binding line 273; binding line 284
+ 
+ ### `packages/nana-pack/tests/credential-gate.test.mjs`
+ 
+@@ -3343,7 +3333,7 @@ The pi extension pack, the knowledge pull and the setup bootstrap, plus scripts/
+ - **errors** — a failed check prints FAIL with the observed value and the run exits 1; an unexpected throw propagates and fails the run
+ - **callers** — —
+ - **callees** — `packages/nana-pack/bin/pi-review.mjs`, `packages/nana-pack/lib/verdict-config.mjs`, `packages/nana-pack/tests/review-ledger-fixture.mjs`
+-- **unresolved launches** — line 287: spawnSync
++- **unresolved launches** — line 302: spawnSync
+ 
+ ### `packages/nana-pack/tests/review-ledger.test.mjs`
+ 
+@@ -3365,7 +3355,7 @@ The pi extension pack, the knowledge pull and the setup bootstrap, plus scripts/
+ - **errors** — Assertions or per-case deadlines fail the case.
+ - **callers** — —
+ - **callees** — `packages/nana-pack/tests/fake-pi.mjs`, `packages/nana-pack/tests/land-fixtures.mjs`, `packages/nana-pack/tests/tmp-dir.mjs`, `scripts/git-runner.mjs`
+-- **unresolved launches** — line 57: spawnSync · line 153: spawn
++- **unresolved launches** — line 57: spawnSync · line 154: spawn
+ 
+ ### `packages/nana-pack/tests/review-round.test.mjs`
+ 
+diff --git a/docs/plan/review-paperwork.md b/docs/plan/review-paperwork.md
+index d1b586f5..eef423ca 100644
+--- a/docs/plan/review-paperwork.md
++++ b/docs/plan/review-paperwork.md
+@@ -36,6 +36,13 @@ Honest variation in our tools' output, old store records and Windows paths are i
+ - `packages/nana-pack/bin/nana-land.mjs` (`checkRecords`, lines 215–243): the review check simplified.
+ - `docs/plan/review-paperwork/removal-map.md` group 2: every file, test, row and checker to touch.
+ 
++## Review-fix follow-up contract (2026-11-09)
++
++- R-1010: a valid final verdict may follow a prose `Verdict:` opener without a folded verdict-label word. Conflicting labels and malformed agreeing label lines still refuse; every other selection rule stays fail-closed.
++- R-3989: the live-tree Claude launcher asks review-round's working-state reader to refuse tracked or non-ignored untracked changes before admission, listing at most ten paths. The separate immutable pi launch path retains dirty snapshots.
++- R-3990: the Claude launcher assigns a session id and resumes that exact review once for a verdict line only, with tools disabled. The original output remains at `--out`; completion keeps and reads the confirmation line. A failed or unread confirmation releases the reservation and records no round. No new review is requested.
++- Public API: `readVerdict` is exported from review-round for the shared runner and replay validation. `treeScope` forwards the optional `requireClean` flag to `workingState`; default behavior and existing return shapes stay unchanged.
++
+ ## Outside precedent
+ 
+ none: in-house process removal.
+diff --git a/docs/requirements-tree.md b/docs/requirements-tree.md
+index 4d5fd5a9..73f609a0 100644
+--- a/docs/requirements-tree.md
++++ b/docs/requirements-tree.md
+@@ -91,7 +91,7 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+     Reads: A-011
+ - **CAP-02 · Deliver controlled changes**
+   Purpose: Give builders, reviewers and the integration step separate responsibilities and concrete records.
+-  Parent: — · Rows: 446 · IDs: R-139, R-192, R-246, R-249, R-285, R-286, R-588, R-620–R-625, R-628, R-700–R-735, R-831–R-847, R-850–R-855, R-919, R-960–R-963, R-965–R-979, R-981, R-992, R-1002–R-1011, R-1105–R-1110, R-1120–R-1125, R-1140, R-1141, R-1190–R-1192, R-1212, R-1350–R-1356, R-1370–R-1378, R-1390–R-1395, R-1400–R-1407, R-1430–R-1433, R-1560–R-1565, R-1620–R-1623, R-1634, R-1636, R-1680–R-1683, R-1720–R-1723, R-1840–R-1842, R-1890–R-1893, R-2250–R-2255, R-2270–R-2273, R-2430–R-2432, R-2560–R-2576, R-2578–R-2583, R-2585–R-2592, R-2596–R-2603, R-2616–R-2621, R-2646–R-2651, R-2653–R-2655, R-2660, R-2662, R-2664, R-2665, R-2691–R-2694, R-2720–R-2728, R-2750–R-2752, R-2754–R-2756, R-2803, R-2810–R-2816, R-2900–R-2908, R-2910–R-2913, R-2950–R-2956, R-3010–R-3013, R-3020–R-3026, R-3030, R-3031, R-3070, R-3430–R-3432, R-3434–R-3436, R-3490, R-3491, R-3520–R-3522, R-3524, R-3525, R-3660–R-3667, R-3685, R-3686, R-3688–R-3697, R-3706–R-3712, R-3716–R-3725, R-3757–R-3774, R-3815–R-3834, R-3872–R-3879, R-3894–R-3904, R-3925–R-3927, R-3935–R-3944, R-3948–R-3953, R-3970–R-3972, R-3986
++  Parent: — · Rows: 448 · IDs: R-139, R-192, R-246, R-249, R-285, R-286, R-588, R-620–R-625, R-628, R-700–R-735, R-831–R-847, R-850–R-855, R-919, R-960–R-963, R-965–R-979, R-981, R-992, R-1002–R-1011, R-1105–R-1110, R-1120–R-1125, R-1140, R-1141, R-1190–R-1192, R-1212, R-1350–R-1356, R-1370–R-1378, R-1390–R-1395, R-1400–R-1407, R-1430–R-1433, R-1560–R-1565, R-1620–R-1623, R-1634, R-1636, R-1680–R-1683, R-1720–R-1723, R-1840–R-1842, R-1890–R-1893, R-2250–R-2255, R-2270–R-2273, R-2430–R-2432, R-2560–R-2576, R-2578–R-2583, R-2585–R-2592, R-2596–R-2603, R-2616–R-2621, R-2646–R-2651, R-2653–R-2655, R-2660, R-2662, R-2664, R-2665, R-2691–R-2694, R-2720–R-2728, R-2750–R-2752, R-2754–R-2756, R-2803, R-2810–R-2816, R-2900–R-2908, R-2910–R-2913, R-2950–R-2956, R-3010–R-3013, R-3020–R-3026, R-3030, R-3031, R-3070, R-3430–R-3432, R-3434–R-3436, R-3490, R-3491, R-3520–R-3522, R-3524, R-3525, R-3660–R-3667, R-3685, R-3686, R-3688–R-3697, R-3706–R-3712, R-3716–R-3725, R-3757–R-3774, R-3815–R-3834, R-3872–R-3879, R-3894–R-3904, R-3925–R-3927, R-3935–R-3944, R-3948–R-3953, R-3970–R-3972, R-3986, R-3989, R-3990
+   Kind: product
+   Deliverables: R-1400, R-1008, R-977, R-2597, R-2811
+   - **FEAT-006 · Launch builders with execution limits**
+@@ -105,7 +105,7 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+     Purpose: Review an identified snapshot with controlled rounds, role isolation, liveness and attributable verdicts.
+     Status: active
+     Also applies: R-2603, R-1125
+-    Parent: CAP-02 · Rows: 183 · IDs: R-139, R-192, R-246, R-249, R-620–R-625, R-700–R-731, R-831–R-846, R-850–R-855, R-919, R-967–R-974, R-992, R-1008, R-1010, R-1105–R-1108, R-1350–R-1354, R-1370–R-1378, R-1390–R-1395, R-1560–R-1565, R-1620–R-1623, R-1680–R-1683, R-1720–R-1723, R-1840–R-1842, R-1890–R-1893, R-2250–R-2255, R-2430–R-2432, R-2560–R-2576, R-2660, R-2900–R-2908, R-2910–R-2913, R-3757–R-3774
++    Parent: CAP-02 · Rows: 185 · IDs: R-139, R-192, R-246, R-249, R-620–R-625, R-700–R-731, R-831–R-846, R-850–R-855, R-919, R-967–R-974, R-992, R-1008, R-1010, R-1105–R-1108, R-1350–R-1354, R-1370–R-1378, R-1390–R-1395, R-1560–R-1565, R-1620–R-1623, R-1680–R-1683, R-1720–R-1723, R-1840–R-1842, R-1890–R-1893, R-2250–R-2255, R-2430–R-2432, R-2560–R-2576, R-2660, R-2900–R-2908, R-2910–R-2913, R-3757–R-3774, R-3989, R-3990
+     Artifacts: A-007, A-008, A-056, A-058
+     Reads: A-011
+     - **SUB-006 · Identify and freeze the review target**
+@@ -116,7 +116,7 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+       Parent: FEAT-007 · Rows: 18 · IDs: R-192, R-707, R-711, R-714–R-716, R-719, R-720, R-726, R-729, R-834, R-837, R-840–R-842, R-850, R-971, R-972
+     - **SUB-008 · Run and stop an isolated reviewer**
+       Purpose: Keep reviewer roles separate, suppress unrelated context mutation, apply watchdog and retry rules, and stop child processes cleanly.
+-      Parent: FEAT-007 · Rows: 74 · IDs: R-139, R-246, R-623, R-700, R-702, R-727, R-728, R-831, R-846, R-851, R-854, R-919, R-973, R-974, R-1105–R-1108, R-1353, R-1354, R-1390–R-1395, R-1680–R-1683, R-1720–R-1723, R-1890–R-1893, R-2250–R-2255, R-2430–R-2432, R-2560–R-2567, R-2900–R-2908, R-3765–R-3774
++      Parent: FEAT-007 · Rows: 76 · IDs: R-139, R-246, R-623, R-700, R-702, R-727, R-728, R-831, R-846, R-851, R-854, R-919, R-973, R-974, R-1105–R-1108, R-1353, R-1354, R-1390–R-1395, R-1680–R-1683, R-1720–R-1723, R-1890–R-1893, R-2250–R-2255, R-2430–R-2432, R-2560–R-2567, R-2900–R-2908, R-3765–R-3774, R-3989, R-3990
+     - **SUB-009 · Accept and record a valid result**
+       Purpose: Require the expected completion evidence and a valid reservation while invalidating results for changed review state.
+       Parent: FEAT-007 · Rows: 12 · IDs: R-249, R-701, R-717, R-718, R-838, R-839, R-969, R-1010, R-1620–R-1623
+diff --git a/packages/nana-pack/README.md b/packages/nana-pack/README.md
+index 57c1ec14..3858c915 100644
+--- a/packages/nana-pack/README.md
++++ b/packages/nana-pack/README.md
+@@ -245,7 +245,7 @@ node "$HOME/nana-pi/packages/nana-pack/bin/claude-review.mjs" --item <slug> --tr
+ 
+ The launcher requires `--item`, `--tree`, `--brief` and `--out`; it resolves the brief against the
+ reviewed tree and resolves the output path against the launcher folder. It reads the reviewer model from the
+-machine roster, sends the brief, shared review standard and read-only reviewer sentence on standard
++machine roster and refuses uncommitted tracked changes or untracked non-ignored files before admission, naming up to ten paths: commit or remove them, then review. Ignored files are allowed. Unlike this live-tree launcher, `pi-review` uses its separate immutable-checkout path and still supports dirty snapshots. It sends the brief, shared review standard and read-only reviewer sentence on standard
+ input, then runs `claude -p --model <model> --allowedTools Read,Grep,Glob,Bash --disallowedTools Edit,Write,NotebookEdit`
+ directly through `lib/review-run.mjs`, which admits, spawns, records and releases the review. It preserves a nonzero reviewer exit status and refuses an unread or unverified verdict. A pi reviewer entry is refused before
+ admission and must use `pi-review`; there is no fallback model. Set the Claude Code reviewer from a
+@@ -259,7 +259,7 @@ The reviewer adds `--setting-sources project,local`, an external `--settings` fi
+ 
+ Known limits: the reviewer uses the live tree, not an immutable checkout, so a reviewer or concurrent
+ builder edit makes the verdict unverified and consumes the round. It has no liveness watchdog, launcher
+-retry or retry beyond Claude Code's own request retries; a hung `claude` hangs the launcher. The ledger
++retry of the review itself; a hung `claude` hangs the launcher. An unread verdict gets one confirmation turn via the exact session id, with tools disabled and no new review. A second unread or failed reply returns the reservation without recording a round. On success, the original output stays at `--out` and the confirmed line is the captured text kept in the store and read for the record. The ledger
+ records the alias such as `opus`, not the resolved model id, and records a null provider. The launcher
+ is not on PATH and has no doctor line, so every platform starts it through Node. Read-only is an
+ instruction rather than enforcement because Bash is allowed. Only the reviewer slot is supported. On Windows the allowed tool list has no PowerShell. A logged-out `claude` exits 1
+@@ -450,6 +450,8 @@ the provider's limits. **Repair:** to reset an item, remove its
+ lines from `review-ledger.rounds.jsonl` only with the understanding that this erases the verdict history
+ used by the land check (and clear stale files under `review-ledger.reservations/`). Reviews have no round limit; the retired override flag is refused.
+ 
++When a valid final verdict follows a first-line `Verdict:` prose opener with no folded label word, the reader uses the final label. An opener holding a conflicting label still refuses, including case and configured Unicode look-alikes. Malformed agreeing verdict openers still refuse; other selection and grammar rules are unchanged.
++
+ ### Migration (callers outside this repo — document only)
+ 
+ - **`roundFromOutPath` is deprecated.** It is still exported (pure, unchanged) only so
+diff --git a/packages/nana-pack/bin/claude-review.mjs b/packages/nana-pack/bin/claude-review.mjs
+index ce6757c1..e04ce997 100755
+--- a/packages/nana-pack/bin/claude-review.mjs
++++ b/packages/nana-pack/bin/claude-review.mjs
+@@ -9,13 +9,14 @@
+  */
+ import { readFileSync, statSync, mkdtempSync, rmSync } from 'node:fs';
+ import { tmpdir } from 'node:os';
++import { randomUUID } from 'node:crypto';
+ import { resolve, join } from 'node:path';
+ import { piAgentDir } from '../lib/agent-dir.mjs';
+ import { credentialStripEnv } from '../lib/credential-strip.mjs';
+ import { readReviewStandard } from '../lib/review-standard.mjs';
+ import { runReview } from '../lib/review-run.mjs';
+ import { resolveRoster } from './nana-roster.mjs';
+-import { admit, release } from './review-round.mjs';
++import { admit, release, treeScope } from './review-round.mjs';
+ import { startLaneWatcher } from '../lib/lane-watcher.mjs';
+ import { CLAUDE_CODE_RUNTIME, DEFAULT_THINKING_TOKEN, CLAUDE_SETTING_SOURCES_FLAG, CLAUDE_BUILDER_SETTING_SOURCES, CLAUDE_SETTINGS_FLAG, CLAUDE_STRICT_MCP_FLAG, CLAUDE_EFFORT_FLAG, CLAUDE_BUILDER_CHILD_ENV, REVIEWER_CHILD_ENV } from './worker-config.mjs';
+ import { readClaudeBuilderSettings, writeClaudeBuilderSettings } from '../lib/claude-settings-carry.mjs';
+@@ -27,6 +28,9 @@ import {
+   CLAUDE_MODEL_FLAG,
+   CLAUDE_ALLOW_FLAG,
+   CLAUDE_DENY_FLAG,
++  CLAUDE_SESSION_FLAG,
++  CLAUDE_RESUME_FLAG,
++  VERDICT_CONFIRMATION_PROMPT,
+   REVIEWER_ALLOWED_TOOLS,
+   REVIEWER_DENIED_TOOLS,
+   REVIEW_SLOT,
+@@ -94,6 +98,7 @@ const knownBugs = reviewKnownBugSection(tree, null, brief.text);
+ const prompt = `${brief.text}\n\n${knownBugs.text === null ? '' : `${knownBugs.text}\n\n`}${STANDARD_HEADING}\n\n${standard.text}\n\n${renderReviewerSentence(value('--item'), tree)}\n`;
+ const ownArgs = ['--item', value('--item'), '--out', resolve(value('--out')), '--tree', tree];
+ for (const name of OPTIONAL) if (parsed.values.has(name)) ownArgs.push(name, value(name));
++try { treeScope(tree, { requireClean: true }); } catch (error) { die(error.message); }
+ // Admission precedes settings reads; the reservation belongs to this launcher, not an intermediary.
+ const admission = admit(ownArgs, { launcher: 'claude-review', model: reviewer.model, attempts: 1 });
+ if (!admission.ok) die(admission.message);
+@@ -113,10 +118,14 @@ writeClaudeBuilderSettings(settingsFile, carry);
+ const command = [CLAUDE_BIN, CLAUDE_PRINT_FLAG, CLAUDE_MODEL_FLAG, reviewer.model, CLAUDE_ALLOW_FLAG, REVIEWER_ALLOWED_TOOLS, CLAUDE_DENY_FLAG, REVIEWER_DENIED_TOOLS,
+   CLAUDE_SETTING_SOURCES_FLAG, CLAUDE_BUILDER_SETTING_SOURCES, CLAUDE_SETTINGS_FLAG, settingsFile, CLAUDE_STRICT_MCP_FLAG,
+   ...(carry.effort ? [CLAUDE_EFFORT_FLAG, carry.effort] : [])];
++const session = randomUUID();
++const retryCommand = [...command, CLAUDE_RESUME_FLAG, session, '--tools', ''];
++command.push(CLAUDE_SESSION_FLAG, session);
+ const parts = [contextPart('brief', briefPath, brief.text), ...knownBugs.parts, ...claudeInstructionParts({ cwd: tree }),
+   contextPart('standard', standard.path, standard.text),
+   { name: 'settings', source: carry.source, fullChars: carry.fullChars, deliveredChars: JSON.stringify(carry.settings).length }];
+ const status = await runReview(ownArgs, command, { admission, input: prompt,
++  unreadRetry: { command: retryCommand, input: VERDICT_CONFIRMATION_PROMPT },
+   onSpawn: () => appendContextLoad({ launcher: 'claude-review', role: 'reviewer', runtime: CLAUDE_CODE_RUNTIME, model: reviewer.model, effort: carry.effort, cwd: tree, item: value('--item'), parts }) });
+ process.exitCode = status;
+ cleanup();
+diff --git a/packages/nana-pack/bin/nana-land.mjs b/packages/nana-pack/bin/nana-land.mjs
+index 18f1cdd5..a694142b 100755
+--- a/packages/nana-pack/bin/nana-land.mjs
++++ b/packages/nana-pack/bin/nana-land.mjs
+@@ -481,7 +481,7 @@ function runRecordedLand(options) {
+ 	return { ...result, text: withLandRecordLine(result.text, renderLandRecordLine(end, laneLine)) };
+ }
+ 
+-/** Land and record the result; memory making is manual while automatic triggers are paused. */
++/** Land and record the result. */
+ export function runLand(options) {
+  return runRecordedLand(options);
+ }
+diff --git a/packages/nana-pack/bin/review-round.mjs b/packages/nana-pack/bin/review-round.mjs
+index 8113429c..5fc09660 100644
+--- a/packages/nana-pack/bin/review-round.mjs
++++ b/packages/nana-pack/bin/review-round.mjs
+@@ -56,7 +56,7 @@ import { homedir, tmpdir } from 'node:os';
+ import { join, resolve, basename, dirname, relative, isAbsolute, sep } from 'node:path';
+ import { spawnSync } from 'node:child_process';
+ import { randomBytes, createHash } from 'node:crypto';
+-import { UNREAD_VERDICT_CONDITIONS, VERDICT_LOOKALIKE_FOLD } from '../lib/verdict-config.mjs';
++import { UNREAD_VERDICT_CONDITIONS, VERDICT_LOOKALIKE_FOLD, FIRST_LINE_LABEL_WORDS } from '../lib/verdict-config.mjs';
+ import { realPath, gitPathKey, fileIdentity } from '../lib/real-path.mjs';
+ import { renameWithRetry, RENAME_RETRY_CODES } from '../lib/rename-retry.mjs';
+ export { reviewShaped } from './review-shape.mjs';
+@@ -182,7 +182,7 @@ export function repoKeyOf(tree) {
+ /** Repository identity + the reviewed tree's revision parts. repo = repoKeyOf(tree) (shared by all
+  *  worktrees of one repository). Non-Git admission throws; legacy `path:` keys are readable only in
+  *  existing tallies. `exclude` = absolute paths left out of the snapshot. */
+-export function treeScope(cwd = process.cwd(), { exclude = [] } = {}) {
++export function treeScope(cwd = process.cwd(), { exclude = [], requireClean = false } = {}) {
+   const tree = resolve(cwd);
+   const r = gitOut(tree, ['rev-parse', '--show-toplevel'], { okStatus: [0, 128] });
+   if (r.status !== 0) {
+@@ -191,7 +191,7 @@ export function treeScope(cwd = process.cwd(), { exclude = [] } = {}) {
+   }
+   const top = r.stdout.trim();
+   const root = realPath(top, { mustExist: true });
+-  const { head, snapshot } = workingState(root, exclude);
++  const { head, snapshot

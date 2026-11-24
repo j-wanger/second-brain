@@ -1,0 +1,31 @@
+8dab7bcb298c7d3c6676a389d0b4571a0c75cc8d
+Mon Oct 12 19:58:13 2026 -0400
+cc-hooks-windows: final review r1 fixes (PowerShell comment boundary, matcher scan, exec-form ownership, evidence)
+
+Three items from sol-r1/astra-r1 final reviews, build brief 4:
+
+1. R-1062 PowerShell lexer: a `#` now starts a comment only at a token boundary (start of
+   text/line, or after whitespace or one of `; | & ( { } )` — PowerShell Language Spec 3.0
+   §2.2.3/§2.3.3), so `issue#123` and a URL fragment stay literal instead of masking a live
+   commit. matchPowerShellParen now honours the same comment/block-comment/here-string/backtick
+   rules as the top-level scan when bounding a `$( ... )` subexpression, so a `)` inside a
+   comment can no longer close it early.
+
+2. settings.mjs: mergeRepoHooks scans every group for a matcher-less row again (main's
+   "otherwise every group" rule), not only matcher-less groups — a stale or healthy
+   installer-shaped entry under a foreign matcher-scoped group (e.g. `matcher: "*"`) is found
+   correctly. installerTarget's win32-exec ownership check now requires the entry's REPOSITORY
+   suffix (not merely the script's basename), so a customized target sharing only a basename is
+   kept untouched rather than repaired onto this checkout. R-923 scoped to recognized invocations
+   with its declared Windows-spelling limit recorded in evidence.
+
+3. Evidence: hooks-win32-exec.test.mjs now spawns every entry with its own declared timeout (no
+   added slack), records each duration, asserts exit 0 and no module-resolution error for all
+   five entries, and requires the verifier's ask to be exactly one JSON line naming
+   hookEventName PreToolUse. win32-degrade.test.mjs adds R-1055 cases for a wrong event/matcher,
+   a target that exists outside the checkout, and a good entry beside a stale duplicate; R-1060's
+   note check now pins its meaning, not only the version string. README and a stale test title
+   corrected (test-title-map.json).
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+

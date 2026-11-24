@@ -1,0 +1,142 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 48e931a0..b52c9657 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -976,6 +976,7 @@ cover).
+ | R-403 | WHERE the package root is overridden, the desk shall use it exclusively and spawn nothing to resolve. | implemented | `apps/desk/test/pi-resolution.test.mjs::DESK_PI_ROOT is used exclusively — nothing else is consulted`, `apps/desk/test/pi-resolution.test.mjs::…and it spawns nothing: the shim recorded no run`, `apps/desk/test/pi-resolution.test.mjs::an override that disagrees with the binary's own package → refuses`, `apps/desk/test/pi-resolution.test.mjs::…unless DESK_PI_BIN names the binary too, and then it is a warning` |
+ | R-469 | WHERE the package root is overridden, the desk shall still refuse an override that contradicts the binary unless the binary is named explicitly too, which downgrades the refusal to a warning. | untested | split from R-403 2026-10-04 (EARS form batch C): no recorded red mutation per named condition; 6b worklist |
+ | R-404 | The desk shall resolve pi's active agent directory once at startup and hand that one absolute directory to every child it spawns. | untested | — |
++| R-689 | The desk test suite shall drive the installed pi in RPC mode without a model call through the desk resolver and fail when a record field the desk reads is absent or renamed. | untested | — |
+ 
+ ## 28. Session reading, rail and transcript
+ 
+diff --git a/apps/desk/test/spawn-and-persist.test.mjs b/apps/desk/test/spawn-and-persist.test.mjs
+index 7f6383ff..51c5b2a0 100644
+--- a/apps/desk/test/spawn-and-persist.test.mjs
++++ b/apps/desk/test/spawn-and-persist.test.mjs
+@@ -44,7 +44,7 @@
+ //
+ // Run: node apps/desk/test/spawn-and-persist.test.mjs   (exit 0 = all PASS)
+ import { tmpDir } from "./tmp-dir.mjs";
+-import { execFileSync, spawn } from "node:child_process";
++import { spawn } from "node:child_process";
+ import fs from "node:fs";
+ import net from "node:net";
+ import os from "node:os";
+@@ -67,7 +67,7 @@ const SERVER = new URL("../server.mjs", import.meta.url).pathname;
+ // SPAWNS — and this test deliberately puts a stub `pi` first on PATH, which no
+ // package contains. So the harness names the real package explicitly; without it
+ // the desk refuses to start rather than guess which install to parse with.
+-const PI_ROOT = process.env.DESK_PI_ROOT || resolvePiPackage(resolvePiBin()).root;
++const PI_ROOT = resolvePiPackage(resolvePiBin()).root;
+ const TD = tmpDir(path.join(os.tmpdir(), "desk-spawn-"));
+ const binDir = path.join(TD, "bin");
+ const appsDir = path.join(TD, "apps");
+@@ -353,17 +353,12 @@ try {
+ 	const bigEntry = lines(BIG_FILE).at(-1);
+ 	check("…chains to that oversized entry, NOT to a new root", bigEntry.parentId === "g2", JSON.stringify({ ...bigEntry, name: bigEntry.name }));
+ 	// pi's OWN loader is the judge of whether the branch survived
+-	try {
+-		const piRoot = path.join(execFileSync("npm", ["root", "-g"], { encoding: "utf-8" }).trim(), "@earendil-works", "pi-coding-agent");
+-		const { SessionManager } = await import(path.join(piRoot, "dist", "core", "session-manager.js"));
+-		const mgr = SessionManager.open(BIG_FILE);
+-		const ctx = mgr.buildContextEntries();
+-		check("pi resumes at our entry (getLeafId)", mgr.getLeafId() === bigEntry.id, String(mgr.getLeafId()));
+-		check("pi still sees the conversation on the branch (3 entries, not 1)", ctx.length === 3 && ctx.map((e) => e.id).join(",") === `g1,g2,${bigEntry.id}`, ctx.map((e) => e.id).join(","));
+-		check("pi reports the new name", mgr.getSessionName() === "Big Tail", String(mgr.getSessionName()));
+-	} catch (e) {
+-		console.log("SKIP pi SessionManager cross-check (could not load the installed package):", e.message);
+-	}
++	const { SessionManager } = await import(path.join(PI_ROOT, "dist", "core", "session-manager.js"));
++	const mgr = SessionManager.open(BIG_FILE);
++	const ctx = mgr.buildContextEntries();
++	check("pi resumes at our entry (getLeafId)", mgr.getLeafId() === bigEntry.id, String(mgr.getLeafId()));
++	check("pi still sees the conversation on the branch (3 entries, not 1)", ctx.length === 3 && ctx.map((e) => e.id).join(",") === `g1,g2,${bigEntry.id}`, ctx.map((e) => e.id).join(","));
++	check("pi reports the new name", mgr.getSessionName() === "Big Tail", String(mgr.getSessionName()));
+ 
+ 	// C: an entry that exactly fills the last scan window is COMPLETE, not a fragment
+ 	check("fixture: the exact-boundary line really is one window", exactLine.length + 1 === BUDGET && exactNoNl.length === BUDGET, `${exactLine.length + 1} / ${exactNoNl.length} vs ${BUDGET}`);
+diff --git a/packages/nana-pack/tests/immutable-review.test.mjs b/packages/nana-pack/tests/immutable-review.test.mjs
+index 50d3d08b..18860015 100644
+--- a/packages/nana-pack/tests/immutable-review.test.mjs
++++ b/packages/nana-pack/tests/immutable-review.test.mjs
+@@ -21,8 +21,8 @@ const fakeBin = path.join(root, "fake-bin");
+ fs.mkdirSync(fakeBin);
+ const fakePi = path.join(fakeBin, "pi");
+ fs.writeFileSync(fakePi, `#!/bin/sh
+-printf '%s\\n%s\\n%s\\n%s\\n' "$PWD" "$NANA_REVIEW_ROOT" "$NANA_ROLE" "$*" > "$OBSERVE"
+ printf '%s\\n' "$$" > "$OBSERVE_PID"
++printf '%s\\n%s\\n%s\\n%s\\n' "$PWD" "$NANA_REVIEW_ROOT" "$NANA_ROLE" "$*" > "$OBSERVE"
+ while [ -n "$WAIT_FOR" ] && [ ! -e "$WAIT_FOR" ]; do sleep 0.05; done
+ case "$MODE" in fail) exit 1;; stall) exec sleep 30;; *) echo 'VERDICT: LAND';; esac
+ `);
+@@ -76,14 +76,16 @@ check("pre-existing untracked in-tree output warns and review proceeds", existin
+   reviewRound.readRounds(home, { item: "existing-output" }).length === 1, existingOutRun.stderr);
+ fs.rmSync(preexistingOut);
+ const args = [piReview, "--item", "immutable", "--role", "sol", "--revision", "main", "--out", out, "--poll", "0.1", "--stall-secs", "3", "--retries", "0", "--", "-p", "review", "--provider", "openai-codex", "-m", "gpt-5.6-sol"];
+-const child = spawn(process.execPath, args, { cwd: repo, env: env({ OBSERVE: observe, WAIT_FOR: release }) });
++const observePid = path.join(root, "observe-pid");
++const child = spawn(process.execPath, args, { cwd: repo, env: env({ OBSERVE: observe, OBSERVE_PID: observePid, WAIT_FOR: release }) });
+ const childClosed = new Promise((resolve) => child.on("close", (code) => resolve(code)));
+ const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+-for (let i = 0; i < 200 && !fs.existsSync(observe); i++) await delay(25);
++const OBSERVE_WAIT_ITERATIONS = 200; // chosen: five seconds lets the child record launch state on loaded CI.
++for (let i = 0; i < OBSERVE_WAIT_ITERATIONS && !fs.existsSync(observe); i++) await delay(25);
+ const launched = fs.existsSync(observe);
+ let observed = launched ? fs.readFileSync(observe, "utf8").trim().split("\n") : [];
+ const checkout = observed[0];
+-const snapshotCorrect = launched && fs.realpathSync(checkout) === fs.realpathSync(observed[1]) && observed[2] === "reviewer" &&
++const snapshotCorrect = launched && fs.existsSync(observePid) && /^\d+\n?$/.test(fs.readFileSync(observePid, "utf8")) && fs.realpathSync(checkout) === fs.realpathSync(observed[1]) && observed[2] === "reviewer" &&
+   observed[3].includes(`Your cwd is an immutable checkout of revision ${revision} at ${observed[1]}; read files there, not in other worktrees`) &&
+   fs.readFileSync(path.join(checkout, "tracked.txt"), "utf8") === "dirty tracked content\n" &&
+   !fs.existsSync(path.join(checkout, "deleted.txt")) &&
+diff --git a/packages/nana-pack/tests/post-edit-hardening.test.mjs b/packages/nana-pack/tests/post-edit-hardening.test.mjs
+index c8bf6a9b..b0c04e96 100644
+--- a/packages/nana-pack/tests/post-edit-hardening.test.mjs
++++ b/packages/nana-pack/tests/post-edit-hardening.test.mjs
+@@ -90,8 +90,9 @@ async function settle(promise) {
+ // A checker that installs a no-op SIGTERM handler and never exits. The unique
+ // marker rides in argv so `pgrep -f` can prove nothing was left running.
+ const POSIX = process.platform !== "win32";
++const FIXTURE_EXIT_MS = 30_000; // chosen: self-reap well after WATCHDOG_MS so broken kill paths stay observable.
+ const mark = (tag) => `nana-${tag}-${process.pid}-${Math.random().toString(36).slice(2)}`;
+-const ignoresSigterm = (marker) => `node -e "process.on('SIGTERM',()=>{});setInterval(()=>{},1000)" ${marker}`;
++const ignoresSigterm = (marker) => `node -e "process.on('SIGTERM',()=>{});setInterval(()=>{},1000);setTimeout(()=>process.exit(0),${FIXTURE_EXIT_MS})" ${marker}`;
+ // checks that the tool argument names an existing file — proves the substituted path
+ const EXISTS_CHECK = `node -e "process.exit(require('fs').existsSync(process.argv[1])?0:1)" {file}`;
+ function survivors(marker) {
+@@ -139,7 +140,7 @@ if (POSIX) {
+ 	fs.writeFileSync(spawner, [
+ 		'const { spawn } = require("node:child_process");',
+ 		"// grandchild ignores SIGTERM and inherits stdout, so the pipe stays open",
+-		`spawn(process.execPath, ["-e", "process.on('SIGTERM',()=>{});setInterval(()=>{},1000)", process.argv[2]], { stdio: "inherit" });`,
++		`spawn(process.execPath, ["-e", "process.on('SIGTERM',()=>{});setInterval(()=>{},1000);setTimeout(()=>process.exit(0),${FIXTURE_EXIT_MS})", process.argv[2]], { stdio: "inherit" });`,
+ 	].join("\n"));
+ 	const cmd = `node "${spawner}" ${marker}`;
+ 	fs.writeFileSync(USER_CFG, JSON.stringify({
+@@ -197,7 +198,7 @@ if (POSIX) {
+ 		'const { spawn } = require("node:child_process");',
+ 		"// detached => its OWN process group, out of reach of our group kill, and it",
+ 		"// keeps the inherited stdout pipe open so the run never closes on its own",
+-		`const c = spawn(process.execPath, ["-e", "process.on('SIGTERM',()=>{});setInterval(()=>{},1000)", process.argv[2]], { stdio: "inherit", detached: true });`,
++		`const c = spawn(process.execPath, ["-e", "process.on('SIGTERM',()=>{});setInterval(()=>{},1000);setTimeout(()=>process.exit(0),${FIXTURE_EXIT_MS})", process.argv[2]], { stdio: "inherit", detached: true });`,
+ 		"c.unref();",
+ 	].join("\n"));
+ 	const cmd = `node "${spawner}" ${marker}`;
+diff --git a/packages/nana-setup/tests/install.test.mjs b/packages/nana-setup/tests/install.test.mjs
+index 4b8c671a..bfd63bdf 100644
+--- a/packages/nana-setup/tests/install.test.mjs
++++ b/packages/nana-setup/tests/install.test.mjs
+@@ -78,9 +78,10 @@ function freshHome() {
+ 	return td;
+ }
+ 
++const NEUTRAL_CWD = tmpDir(path.join(os.tmpdir(), "nana-setup-cwd-"));
+ const run = (args) => args[0] === "doctor"
+-	? withPiStub(() => spawnSync(process.execPath, [cli, ...args], { encoding: "utf8" }))
+-	: spawnSync(process.execPath, [cli, ...args], { encoding: "utf8" });
++	? withPiStub(() => spawnSync(process.execPath, [cli, ...args], { cwd: NEUTRAL_CWD, encoding: "utf8" }))
++	: spawnSync(process.execPath, [cli, ...args], { cwd: NEUTRAL_CWD, encoding: "utf8" });
+ 
+ /* --- 1. a fresh machine: every piece lands ------------------------------------------- */
+ const home = freshHome();

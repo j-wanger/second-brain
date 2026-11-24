@@ -1,0 +1,191 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 0456d748..ec5d77dd 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -861,7 +861,7 @@ Reads: A-061 · packages/nana-pack/bin/pi-worker.mjs
+ | R-4004 | WHEN a pi lane check reports `fail` or `uncommitted` and the attempt has a session file, pi-worker shall resume that session once with closed stdin, the failing name and bounded output, under the same watchdog limits, instruct it to fix its own change without editing checks, tests, checker scripts or their configuration to pass (stopping and reporting a suspected wrong check instead), then print the resume commits' changed files without rename detection (both paths of a rename) and record that list with the resume and re-check result. | implemented | `packages/nana-pack/tests/lane-checks.test.mjs::R-4004: one same-session resume repairs a named failure or dirty single-quote test and commits a clean passing tip`, `packages/nana-pack/tests/lane-checks.test.mjs::resume rename diagnostics list both test paths` |
+ | R-4005 | WHEN the resumed builder leaves a second lane-check failure, pi-worker shall end the build as failed without another resume. | implemented | `packages/nana-pack/tests/lane-checks.test.mjs::R-4005: a second failure ends the build without a second resume` |
+ | R-4006 | — | retired | Superseded by R-4022: relay backstop distinguishes Windows tree kill from POSIX group kill and waits for settlement. (was 371fee63) |
+-| R-4022 | WHEN a stop signal arrives during lane checks, pi-worker shall stop the check tree through the shared relay, wait up to signal grace plus backstop for relay exit, record a relay exit error on expiry and force-kill the Windows relay tree or POSIX relay group with at most one further settle wait, finish any base checkout add before cleanup, remove its temporary base checkout and record the build as stopped. | implemented | `packages/nana-pack/tests/lane-checks.test.mjs::R-4022: a stop during tip or base checks kills the check tree and removes the base checkout`, `packages/nana-pack/tests/lane-checks.test.mjs::stop during base checkout add lets git finish before removing its worktree entry`; fixtures compare canonical cwd strings, await recorded processes before cleanup kills and verify start-time identity before each kill; no teardown survivor assertion (its R-4005 firing was a reused-pid false alarm); a stuck POSIX relay's separately detached command group is not covered by the backstop kill. |
++| R-4022 | WHEN a stop signal arrives during lane checks, pi-worker shall stop the check tree through the shared relay, wait up to signal grace plus backstop for relay exit, record a relay exit error on expiry and force-kill the Windows relay tree or POSIX relay group with at most one further settle wait, finish any base checkout add before cleanup, remove its temporary base checkout and record the build as stopped. | implemented | `packages/nana-pack/tests/lane-checks.test.mjs::R-4022: a stop during tip or base checks kills the check tree and removes the base checkout`, `packages/nana-pack/tests/lane-checks.test.mjs::stop during base checkout add lets git finish before removing its worktree entry`; fixtures compare canonical cwd strings, await recorded processes before cleanup kills and verify start-time identity before each kill; no teardown survivor assertion (its R-4005 firing was a reused-pid false alarm); the stop checks count a survivor only when its pid still reports the start token read while the check ran; a reused pid prints a note naming its holder; a stuck POSIX relay's separately detached command group is not covered by the backstop kill. |
+ | R-3998 | WHEN a lane check fails at both the built tip and the lane's starting commit with the same check name, pi-worker shall report red on base after checking a temporary detached checkout without changing the lane. | implemented | `packages/nana-pack/tests/lane-checks.test.mjs::R-3998: a named check already red on the starting commit reports red-on-base without another builder` |
+ | R-3996 | The project-owned `check:lane` command shall reuse a recorded full pass only for unchanged working-tree content (including tracked files matching ignore rules and untracked non-ignored files), main commit, main/HEAD merge base, Node version and check-list/script hash unless `--fresh` is given, preserving reuse across a commit of unchanged content, otherwise running requirements trace, requirements-tree check, map check, README check and the recorded lost-round test groups in order, stopping at the first failure and naming it. | implemented | packages/nana-pack/tests/lane-checks.test.mjs::R-3996: unchanged content reuses a full pass and edits force checks |
+ | R-3970 | WHEN a seat stops with an open lane and no recurring wake, the turn-end hook shall exit 0 and block with the lane name and an instruction to arm a recurring wake. | implemented | `packages/nana-setup/tests/waking-stop.test.mjs::R-3970: an open lane without a recurring wake blocks turn end` |
+diff --git a/docs/known-bugs/FEAT-006.md b/docs/known-bugs/FEAT-006.md
+index 61b3c58b..6503d1b4 100644
+--- a/docs/known-bugs/FEAT-006.md
++++ b/docs/known-bugs/FEAT-006.md
+@@ -1,14 +1,13 @@
+ # FEAT-006 — known bugs
+ 
+ - index-only states (a staged force-add of an ignored file; `git rm --cached` of an unchanged file left on disk) can change step 13's selection without changing the lane-check key (lane-check-skip review 2, 2026-11-12)
+-- Windows: lane-checks R-4022 (a stop during tip or base checks kills the check tree) failed with `onBase=true, relayDelay=7000: child pid survived the stop` on main fdb244a4 (2026-11-10) and on lane CI 43240235139 at 29829cc3 (2026-11-12); passed on rerun tips; cause unproven, possibly the stop arriving during work before the checks spawn (lane-check-skip, 2026-11-12)
++- Windows: lane-checks R-4022 failed in `onBase=true, relayDelay=7000` on fdb244a4 (check pid 9280), 29829cc3 (child pid 2836) and a4e96edc (cmd.exe pid 8476); inferred cause: Windows reused the killed pid and the check counted an unreadable identity as survival, unconfirmed until a Windows `R-4022 note:` shows a reused pid whose holder has an unreadable start and is neither node.exe nor cmd.exe; the stop checks now require the start token read while the check ran and note reused pids with their holder; a recurrence of `survived the stop` now means a real kill gap (lane-checks-r4022, 2026-11-13)
+ 
+ *One line per known bug in this feature, moved from HANDOFF.md on 2026-10-21 and kept word for word. A review finding that does not block a land goes here as one line.*
+ 
+ - Waking hook: the project-scope command's `$CLAUDE_PROJECT_DIR` expansion has not run on a Windows checkout path with spaces; this pre-existing path behavior cannot be checked from macOS.
+ 
+ - `build-records.test.mjs` gives each descendant process query the time left before its wait deadline; a query crossing it fails with ETIMEDOUT and leaves survivors unnamed, although R-2725's evidence says it reports survivors (win-ebusy review 1).
+-- Lane-check test teardown kills recorded process IDs without a start-time check, so on Windows a reused ID could end another test file's process (lane-checks-win review S-1).
+ - Builder credential strip (builder-credential-strip, plan): scripts can invoke a helper or credential store directly; the environment control stops git's dispatch, and the gate catches only direct shell forms.
+ - Builder credential strip (builder-credential-strip, plan): a child can remove the credential controls for its own subprocess.
+ - Builder credential strip (builder-credential-strip, plan): managed Claude policy can supply environment above flag settings.
+diff --git a/docs/known-bugs/FEAT-031.md b/docs/known-bugs/FEAT-031.md
+index a579113c..2785fc19 100644
+--- a/docs/known-bugs/FEAT-031.md
++++ b/docs/known-bugs/FEAT-031.md
+@@ -176,5 +176,4 @@
+ - Shard fixture coupling (lane-push-alone, review 1 NOTE-5): win-shards M9 uses the first non-knowledge RUN_ALONE key, so prepending lane-push-ci changed its fixture name from credential-strip without changing what it checks.
+ - Stem selection (stem-path, review 1 NOTE-2): folder names written as separate path.join arguments still over-select tests in scripts/test-packs.mjs; this costs time only.
+ - Short-path diagnostics (win-short-path, review 1 SHOULD-1): probeShortPath's failure detail omits stdout, hiding a returned long path or PowerShell output from callers that print only the detail.
+-- Stop check (req-skill-split, main record a4e96edc): lane-checks R-4022 failed on Windows shard 2 with "cmd.exe pid survived the stop"; no later fix is on main.
+ - Review ledger worktrees (priority-steps-2, main record 645f5100): review-ledger-state.test.mjs failed its Windows shard 2 worktree cases, the second main record after fdb244a4 on 2026-11-10; the cause remains unconfirmed.
+diff --git a/packages/nana-pack/tests/lane-checks.test.mjs b/packages/nana-pack/tests/lane-checks.test.mjs
+index 4b08bfe8..9b8c2b7e 100644
+--- a/packages/nana-pack/tests/lane-checks.test.mjs
++++ b/packages/nana-pack/tests/lane-checks.test.mjs
+@@ -14,6 +14,7 @@ import { join } from 'node:path';
+ import { fileURLToPath, pathToFileURL } from 'node:url';
+ import { tmpDir } from "./tmp-dir.mjs";
+ import { writeFakePi } from './fake-pi.mjs';
++import { windowsProcesses } from './process-tree-helper.mjs';
+ import { CASE_LIMIT_MS, withinCaseLimit } from './report-fixtures.mjs';
+ import { checkLane, laneCheckLines } from '../lib/lane-checks.mjs';
+ import { LANE_CHECK_PASS_FILE } from '../lib/test-runner-config.mjs';
+@@ -23,12 +24,13 @@ import { boundedSpawn, RELAY_BACKSTOP_MS, RELAY_PARENT_POLL_MS, RELAY_SIGNAL_GRA
+ 
+ // Exact OS start tokens, not pid liveness alone, authorize fixture cleanup signals.
+ // Read in batches by the test process; fixture preloads never launch native queries.
+-function processStarts(pids, { run = spawnSync } = {}) {
++function processStarts(pids, { run = spawnSync, strict = false } = {}) {
+   if (!pids.length) return new Map();
+   const windows = process.platform === 'win32';
+   const result = windows
+     ? run('powershell', ['-NoProfile', '-Command', `Get-Process -Id ${pids.join(',')} -ErrorAction SilentlyContinue | ForEach-Object { "$($_.Id) $($_.StartTime.ToUniversalTime().Ticks)" }`], { encoding: 'utf8', timeout: 10000, windowsHide: true })
+     : run('ps', ['-o', 'pid=', '-o', 'lstart=', '-p', pids.join(',')], { encoding: 'utf8', timeout: 10000, env: { ...process.env, LC_ALL: 'C' } });
++  if (strict && (result.error || result.signal)) throw new Error(`process identity query failed: ${result.error?.code ?? result.signal}`);
+   const starts = new Map();
+   for (const line of String(result.stdout ?? '').split(/\r?\n/)) {
+     const match = /^\s*(\d+)\s+(.+?)\s*$/.exec(line);
+@@ -36,6 +38,18 @@ function processStarts(pids, { run = spawnSync } = {}) {
+   }
+   return starts;
+ }
++function identify(pids) {
++  const distinct = [...new Set(pids)];
++  const starts = processStarts(distinct, { strict: true });
++  const missing = distinct.filter(pid => !starts.has(pid));
++  if (missing.length) throw new Error(`no start token for running pid ${missing.join(', ')}`);
++  return starts;
++}
++function survivors(identities) {
++  const running = [...identities.keys()].filter(pid => pidAlive(pid));
++  const starts = processStarts(running, { strict: true });
++  return { pids: running.filter(pid => starts.get(pid) === identities.get(pid)), running, starts };
++}
+ const worker = fileURLToPath(new URL('../bin/pi-worker.mjs', import.meta.url));
+ let failures = 0;
+ async function check(title, action) {
+@@ -77,10 +91,9 @@ async function fixture(action, baseSource = null, { first = '', afterCommit = ''
+     refresh();
+     const members = [...tracked.values()].filter(member => pidAlive(member.pid));
+     const starts = processStarts(members.map(member => member.pid));
+-    // An unreadable identity remains a cleanup failure, never permission to signal.
++    // Teardown waits on an unreadable identity but never signals it.
+     return members.filter(member => !member.start || !starts.has(member.pid) || starts.get(member.pid) === member.start);
+   };
+-  const recordedAlive = pid => liveProcesses().some(member => member.pid === pid);
+   const killRecorded = (pid, signal = 'SIGKILL', tree = true) => {
+     refresh();
+     const member = tracked.get(pid);
+@@ -146,7 +159,7 @@ async function fixture(action, baseSource = null, { first = '', afterCommit = ''
+   };
+   const commit = () => { git('add', '.'); git('commit', '-qF', message); };
+   let actionError;
+-  try { return await action({ root, repo, lane, env, base, put, launch, args, records, readCalls, git, commit, track, recordedAlive, killRecorded }); }
++  try { return await action({ root, repo, lane, env, base, put, launch, args, records, readCalls, git, commit, track, killRecorded }); }
+   catch (error) { actionError = error; throw error; }
+   finally {
+     try {
+@@ -347,6 +360,7 @@ await check('fixture cleanup keeps an action error with its cleanup error attach
+     const starts = processStarts([42], { run: () => ({ stdout: ` 42 native-start-token \t${ending}` }) });
+     assert.equal(starts.get(42), 'native-start-token');
+   }
++  assert.throws(() => processStarts([42], { strict: true, run: () => ({ error: { code: 'ETIMEDOUT' } }) }), /process identity query failed: ETIMEDOUT/);
+   const actionError = new Error('check tree is alive'), cleanupError = new Error('cleanup is busy');
+   const remove = (root, options) => { fs.rmSync(root, options); throw cleanupError; };
+   await assert.rejects(fixture(() => { throw actionError; }, null, { remove }), error => error === actionError && error.cleanupError === cleanupError);
+@@ -359,7 +373,7 @@ await check('R-4022: a stop during tip or base checks kills the check tree and r
+     { onBase: false }, { onBase: true },
+     { onBase: false, relayDelay: 2 * RELAY_SIGNAL_GRACE_MS },
+     { onBase: true, relayDelay: RELAY_BACKSTOP_MS + 2 * RELAY_SIGNAL_GRACE_MS },
+-  ]) await fixture(async ({ root, repo, lane, env, put, args, records, readCalls, track, recordedAlive, killRecorded }) => {
++  ]) await fixture(async ({ root, repo, lane, env, put, args, records, readCalls, track, killRecorded }) => {
+     const actual = (assertion, value) => `onBase=${onBase}, relayDelay=${relayDelay}: ${assertion}; actual=${JSON.stringify(value)}`;
+     const marker = join(root, 'check-started');
+     if (!onBase) put(lane, checkSource(root, false));
+@@ -395,6 +409,7 @@ await check('R-4022: a stop during tip or base checks kills the check tree and r
+       checkPids = JSON.parse(fs.readFileSync(marker, 'utf8'));
+       track(child.pid, 'worker');
+       for (const member of checkPids.pids) track(member.pid, member.role);
++      const identities = identify(checkPids.pids.map(member => member.pid));
+       assert.equal(checkPids.cwd === lane, !onBase, actual('check cwd matches lane', { cwd: checkPids.cwd, lane }));
+       assert.ok(checkPids.pids.some(member => member.role === 'check'), actual('check pid recorded', checkPids.pids));
+       assert.ok(checkPids.pids.some(member => member.role === 'child'), actual('child pid recorded', checkPids.pids));
+@@ -425,10 +440,24 @@ await check('R-4022: a stop during tip or base checks kills the check tree and r
+       }
+       assert.equal(end.laneChecks.cleanupError, undefined, actual('no cleanup error', end.laneChecks));
+       const deadline2 = Date.now() + 5000;
+-      while (checkPids.pids.some(member => recordedAlive(member.pid)) && Date.now() < deadline2) await new Promise(resolve => setTimeout(resolve, 20));
+-      for (const member of checkPids.pids) {
+-        const alive = recordedAlive(member.pid);
+-        assert.equal(alive, false, actual(`${member.role} pid ${member.pid} survived the stop`, alive));
++      let remaining = survivors(identities);
++      while (remaining.pids.length && Date.now() < deadline2) {
++        await new Promise(resolve => setTimeout(resolve, 20));
++        remaining = survivors(identities);
++      }
++      const members = [...new Map(checkPids.pids.map(member => [member.pid, member])).values()];
++      const reused = members.filter(member => remaining.running.includes(member.pid) && !remaining.pids.includes(member.pid));
++      let holders = [];
++      if (reused.length && process.platform === 'win32') {
++        try { holders = windowsProcesses(); } catch { /* the identity query already decided survival */ }
++      }
++      for (const member of reused) {
++        const name = holders.find(row => row.pid === member.pid)?.name ?? 'name unread';
++        console.log(`R-4022 note: ${member.role} pid ${member.pid} now belongs to another process (${name}, start ${remaining.starts.get(member.pid) ?? 'unreadable'})`);
++      }
++      for (const member of members) {
++        const start = remaining.pids.includes(member.pid) ? identities.get(member.pid) : undefined;
++        assert.equal(start, undefined, actual(`${member.role} pid ${member.pid} survived the stop`, start));
+       }
+       if (onBase) assert.equal(fs.existsSync(checkPids.cwd), false, actual('base checkout still exists', fs.existsSync(checkPids.cwd)));
+       const worktrees = spawnSync('git', ['worktree', 'list', '--porcelain'], { cwd: repo, env, encoding: 'utf8' });
+@@ -546,7 +575,7 @@ await check('a check with an escaped output-pipe holder still returns at the rel
+ // req: R-3997
+ await check('off Windows, a hard-killed check caller leaves no running check tree', async () => {
+   if (process.platform === 'win32') { console.log('SKIP parent-death relay polling is POSIX-only'); return; }
+-  await fixture(async ({ root, lane, env, put, commit, track, recordedAlive, killRecorded }) => {
++  await fixture(async ({ root, lane, env, put, commit, track, killRecorded }) => {
+     const marker = join(root, 'orphan-check');
+     put(lane, `const cp=require('node:child_process'), fs=require('node:fs');
+       const child=cp.spawn(process.execPath, ['-e', 'setTimeout(()=>{},15000)'], {stdio:'ignore'});
+@@ -564,10 +593,15 @@ await check('off Windows, a hard-killed check caller leaves no running check tre
+       while (!fs.existsSync(marker) && caller.exitCode === null && Date.now() < startDeadline) await new Promise(resolve => setTimeout(resolve, 20));
+       assert.ok(fs.existsSync(marker), 'check did not start'); pids = JSON.parse(fs.readFileSync(marker, 'utf8'));
+       track(caller.pid, 'caller'); track(pids.pid, 'check'); track(pids.child, 'child');
++      const identities = identify([pids.pid, pids.child]);
+       killRecorded(caller.pid); await ended;
+       const deadline = Date.now() + RELAY_PARENT_POLL_MS + RELAY_SIGNAL_GRACE_MS + 2000;
+-      while ((recordedAlive(pids.pid) || recordedAlive(pids.child)) && Date.now() < deadline) await new Promise(resolve => setTimeout(resolve, 20));
+-      assert.equal(recordedAlive(pids.pid), false); assert.equal(recordedAlive(pids.child), false);
++      let remaining = survivors(identities);
++      while (remaining.pids.length && Date.now() < deadline) {
++        await new Promise(resolve => setTimeout(resolve, 20));
++        remaining = survivors(identities);
++      }
++      assert.deepEqual(remaining.pids, []);
+     } finally {
+       if (caller.exitCode === null && caller.signalCode === null) killRecorded(caller.pid);
+       if (pids) for (const pid of [pids.pid, pids.child]) killRecorded(pid);

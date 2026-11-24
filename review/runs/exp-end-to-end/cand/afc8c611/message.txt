@@ -1,0 +1,17 @@
+afc8c611d3642370141b301e188b3721d426d7bb
+Fri Nov 13 02:59:51 2026 -0500
+fix: require process ownership for test cleanup
+
+Share processStarts through the brief-named process-tree test helper, read
+POSIX lstart under UTC, and keep UTC explicit in comparable start tokens.
+Distinguish an unread Windows holder query from an exited process.
+
+Update cleanProcess callers in hardCase, foreign-lock, own-group,
+reused-builder and two-lane cases to pass live ChildProcess objects or
+identities captured when pid files appear. Clean the own-group sibling
+by its recorded identity instead of signalling an exited group leader.
+Pin foreign pid-file safety and live builder cleanup in one bounded case.
+
+Correct R-4022 evidence and the named FEAT-006/FEAT-031 review notes.
+Product kill code and requirement EARS text stay unchanged.
+

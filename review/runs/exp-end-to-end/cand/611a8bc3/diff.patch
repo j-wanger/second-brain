@@ -1,0 +1,196 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 3809438d..5b1aef6b 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -50,7 +50,7 @@ New behaviour in this repo: requirement diff, then tagged tests, then code.
+ | R-024 | The label predicate shall equal pi's own recorded trust decision for the folder or its nearest recorded ancestor. | implemented | `packages/nana-pack/tests/objective-golden.test.mjs::T2c ${label}: predicate === pi's recorded decision (${recordedYes})`, `packages/nana-pack/tests/objective-golden.test.mjs::T2c ${label}: trustRecord problem === ${problem}, store === the active store` |
+ | R-025 | IF the store is usable but holds no affirmative record THEN the remedy shall be to start pi in that folder, run /trust there and restart, naming the folder the objective file lives in rather than the cwd. | implemented | `packages/nana-pack/tests/objective-golden.test.mjs::T1c nested /trust: the remedy names the root folder (where OBJECTIVE.md lives), not the cwd`, `packages/nana-pack/tests/objective-golden.test.mjs::T16 advice followed: pi's /trust wrote the ACTIVE store` |
+ | R-026 | IF the store is unusable THEN the remedy shall name the object that is actually wrong and the fix to do first, never /trust alone. | implemented | `packages/nana-pack/tests/objective-golden.test.mjs::T2c store owned by another user: label names the store and the repair, never /trust alone`, `packages/nana-pack/tests/objective-golden.test.mjs::T2c store owned by another user: reason named`, `packages/nana-pack/tests/objective-golden.test.mjs::T2c malformed store: pi's /trust path throws (getEntry) and cannot repair it (setMany)`, `packages/nana-pack/tests/objective-golden.test.mjs::T2c ${label}: label is its own paragraph right before "governing:"`, `packages/nana-pack/tests/objective-golden.test.mjs::T2c ${label}: trustRecord problem === ${problem}, store === the active store` |
+-| R-759 | IF the store is unusable THEN the remedy shall never name a store that does not exist. | implemented | `packages/nana-pack/tests/objective-golden.test.mjs::T2c ${label}: trustRecord problem === ${problem}, store === the active store` |
++| R-759 | IF the store is unusable THEN the remedy shall never name a store that does not exist. | implemented | `packages/nana-pack/tests/objective-golden.test.mjs::T2c ${label}: label is its own paragraph right before "governing:"` |
+ | R-027 | IF the store lock path is obstructed or holds a fresh or future-dated lock THEN the folder shall be labelled. | implemented | `packages/nana-pack/tests/objective-golden.test.mjs::T17 ${k}: pi left the lock in place`, `packages/nana-pack/tests/objective-golden.test.mjs::T17 WHY (${k}, ${rec ? "affirmative" : "no"} record): pi's get() AND /trust's set() throw ELOCKED`, `packages/nana-pack/tests/objective-golden.test.mjs::T2c ${label}: ${want ? "LABELLED" : "not labelled"}` |
+ | R-760 | IF the store lock path is obstructed or holds a fresh or future-dated lock THEN the remedy shall never tell the owner to delete or move the lock. | violated | holds for the fresh/future-dated empty-lock case (`packages/nana-pack/tests/objective-golden.test.mjs::T17 ${k}: remedy never tells the owner to delete or move the lock` passes there); astra r1 — `packages/nana-pack/lib/objective.ts:479-480`'s "lock path obstructed" case tells the owner to "move it aside first", contradicting this row for that case; residual, not narrowed |
+ | R-028 | A store owned by another user shall count as not vouched, and one owned by this user as vouched. | implemented | `packages/nana-pack/tests/objective-golden.test.mjs::T2c store owned by another user: fail closed (not vouched)`, `packages/nana-pack/tests/objective-golden.test.mjs::T2c store owned by this user: vouched` |
+@@ -149,7 +149,7 @@ New behaviour in this repo: requirement diff, then tagged tests, then code.
+ | R-087 | Each failure shall be one line with output line breaks shown as a glyph, the last 2000 chars kept, and truncation stated. | implemented | `packages/nana-pack/tests/display-surfaces.test.mjs::post-edit: a truncated failure says so, and keeps the TAIL`, `packages/nana-pack/tests/display-surfaces.test.mjs::post-edit: output line breaks stay legible as ⏎`, `packages/nana-pack/tests/display-surfaces.test.mjs::post-edit: each failure is bounded` |
+ | R-088 | {file} shall be shell-quoted and substituted so no substitution token is interpreted and no token leaks into the command. | implemented | `packages/nana-pack/tests/post-edit-hardening.test.mjs::e: recorded command contains the shell-quoted filename`, `packages/nana-pack/tests/post-edit-hardening.test.mjs::e: no {file} token leaked into the substituted command` |
+ | R-089 | The edited path shall be resolved the way pi resolves tool paths. | implemented | `packages/nana-pack/tests/post-edit-hardening.test.mjs::d: recorded command carries the cwd-resolved absolute path` |
+-| R-783 | The edited path's pi-resolved value shall feed the command, the digest and the queue key. | implemented | `packages/nana-pack/tests/post-edit-hardening.test.mjs::d: relative path check passed (the checker saw the file)`, `packages/nana-pack/tests/post-edit-hardening.test.mjs::d: receipt input still bound repo-relative` |
++| R-783 | The edited path's pi-resolved value shall feed the command, the digest and the queue key. | implemented | `packages/nana-pack/tests/post-edit-hardening.test.mjs::d: relative path check passed (the checker saw the file)`, `packages/nana-pack/tests/post-edit-hardening.test.mjs::d: receipt input still bound repo-relative`, `packages/nana-pack/tests/post-edit-file-queue.test.mjs::checker is gated while pi holds the file's mutation queue`, `packages/nana-pack/tests/post-edit-file-queue.test.mjs::checker ran strictly after the queue was released` |
+ | R-090 | Checks shall run inside pi's own file-mutation queue, strictly after the edit tool's lock is released. | implemented | `packages/nana-pack/tests/post-edit-file-queue.test.mjs::checker is gated while pi holds the file's mutation queue`, `packages/nana-pack/tests/post-edit-file-queue.test.mjs::checker ran strictly after the queue was released`, `packages/nana-pack/tests/post-edit-file-queue.test.mjs::pi's file-mutation queue is importable` |
+ | R-091 | IF the queue exists but the lock cannot be taken THEN the checker shall not run. | implemented | `packages/nana-pack/tests/post-edit-file-queue.test.mjs::b: unlockable file does not silently run the checker` |
+ | R-784 | IF the queue exists but the lock cannot be taken THEN the receipt shall record not_run. | implemented | `packages/nana-pack/tests/post-edit-file-queue.test.mjs::b: receipt records not_run (never passed)` |
+diff --git a/docs/reviews/ears-form-2026-10-04/apply-batch.mjs b/docs/reviews/ears-form-2026-10-04/apply-batch.mjs
+index 9f6efac9..10443c40 100644
+--- a/docs/reviews/ears-form-2026-10-04/apply-batch.mjs
++++ b/docs/reviews/ears-form-2026-10-04/apply-batch.mjs
+@@ -448,10 +448,22 @@ for (const origin of batch.origins) {
+ // permits each batch to move.
+ const changedFiles = git(["diff", BASE, "--name-only"]).split("\n").filter(Boolean);
+ const testRootFiles = changedFiles.filter((f) => TEST_ROOT.test(f));
++/**
++ * The seal line's COMPLETE, normalized form — anchored start to end, only the two
++ * numeric literals (which must agree with each other and with old/new allowance)
++ * free to vary. A substring match (the round-2 defect astra found) would let
++ * `EARS_ALLOWANCE === 157 || true` through, since that text still CONTAINS the
++ * valid substring; the trailing ` || true` only breaks a full-line anchor.
++ */
++const SEAL_LINE = /^check\("seal: EARS_ALLOWANCE is (\d+) \(G-015\)", EARS_ALLOWANCE === (\d+)\);$/;
++function isSanctionedSealLine(content) {
++	const m = SEAL_LINE.exec(content.trim());
++	if (!m) return false;
++	if (m[1] !== m[2]) return false; // the title's number and the comparison's number must agree
++	return m[1] === String(oldAllowance) || m[1] === String(newAllowance);
++}
+ for (const f of testRootFiles) {
+ 	const patch = git(["diff", BASE, "--", f]);
+-	const sealOld = `"seal: EARS_ALLOWANCE is ${oldAllowance} (G-015)", EARS_ALLOWANCE === ${oldAllowance}`;
+-	const sealNew = `"seal: EARS_ALLOWANCE is ${newAllowance} (G-015)", EARS_ALLOWANCE === ${newAllowance}`;
+ 	for (const line of patch.split("\n")) {
+ 		if (line.length === 0) continue;
+ 		const marker = line[0];
+@@ -460,7 +472,7 @@ for (const f of testRootFiles) {
+ 		if (marker === "-" && line.startsWith("---")) continue;
+ 		const content = line.slice(1);
+ 		if (MARKER_LINE.test(content)) continue;
+-		if (f === RAIL_TEST_REL && (content.includes(sealOld) || content.includes(sealNew))) continue; // sanctioned per-batch seal move
++		if (f === RAIL_TEST_REL && isSanctionedSealLine(content)) continue; // sanctioned per-batch seal move, whole line only
+ 		must("non-marker line changed under a test root", false, `${f}: ${JSON.stringify(content)}`);
+ 	}
+ }
+diff --git a/docs/reviews/ears-form-2026-10-04/batch-a1-worker-report.md b/docs/reviews/ears-form-2026-10-04/batch-a1-worker-report.md
+index 15d2ffc6..1d81a72a 100644
+--- a/docs/reviews/ears-form-2026-10-04/batch-a1-worker-report.md
++++ b/docs/reviews/ears-form-2026-10-04/batch-a1-worker-report.md
+@@ -2,11 +2,17 @@
+ 
+ Worker: Sonnet (build), worktree `~/nana-pi-wt/ears-a1`, branch `feat/ears-a1`, cut from main `3d7072b`.
+ Spec: `design-ruling.md` §2, `batch0-land-ruling.md` §5. Mapping: `batch-a1.json`. Applier/verifier: `apply-batch.mjs`.
+-Review history: astra r1 BLOCK 6/10 (`batch-a1-astra-r1.md`, 17 PINS / 3 PARTIAL) — fixed below.
++Review history: astra r1 BLOCK 6/10 (17 PINS/3 PARTIAL) — fixed. astra r2 BLOCK 8/10, mechanical only (19 PINS/1 PARTIAL, judgement bar passed) — fixed below.
+ 
+ ## Commit
+ 
+-Two commits on `feat/ears-a1`: the original build, then this round's fixes (explicit paths: REQUIREMENTS.md, `scripts/requirements-trace.mjs`, `packages/nana-pack/tests/requirements-trace.test.mjs`, the marker-edited test files, `apply-batch.mjs`, `batch-a1.json`, this report).
++Three commits on `feat/ears-a1`: the original build, the r1 fixes, and this round's mechanical fixes (explicit paths: REQUIREMENTS.md, `packages/nana-pack/tests/objective-golden.test.mjs`, `packages/nana-pack/tests/post-edit-file-queue.test.mjs`, `apply-batch.mjs`, `batch-a1.json`, this report).
++
++## Astra r2 fixes
++
++- **MUST — R-759's citation corrected.** The prior `trustRecord` cite checks the diagnostic object field, not the rendered advice; it stayed green when astra's mutation (objective.ts:485, render the store instead of the object in the "folder not writable" case) blamed the nonexistent store in the remedy text. Replaced with `label is its own paragraph right before "governing:"`, which builds its expected text from the test's own `object` — verified: the mutation turns it red for all four folder-not-writable fixtures (including both store-absent ones) while `trustRecord` stays green throughout, confirming the swap.
++- **MUST — R-783 gained queue-sensitive evidence.** Kept the command/digest cites; added `post-edit-file-queue.test.mjs`'s `checker is gated while pi holds the file's mutation queue` and `checker ran strictly after the queue was released` (external holder keyed on the real resolved path). Verified: astra's mutation (`nana-post-edit.ts:446`, `queue(abs, guarded)` → `queue(ctx.cwd, guarded)`) turns both new cites red while the original post-edit-hardening cites — which never exercise pi's queue — stay green.
++- **SHOULD — apply-batch.mjs's seal exception tightened.** Was a substring check (`content.includes(sealOld/sealNew)`), which let `EARS_ALLOWANCE === 157 || true` through since the valid substring is still present. Now a single anchored regex over the COMPLETE trimmed line, requiring the title's and the comparison's numbers to agree and equal old or new allowance — `|| true` breaks the end anchor. Verified in a disposable copy: astra's exact weakening now exits 1, naming the line; both round-1 mutation proofs (R-001 rewrite, inverted catastrophic-regex assertion) still exit 1 as before (no regression).
+ 
+ ## Astra r1 fixes
+ 
+diff --git a/docs/reviews/ears-form-2026-10-04/batch-a1.json b/docs/reviews/ears-form-2026-10-04/batch-a1.json
+index 469834bd..d2893ac5 100644
+--- a/docs/reviews/ears-form-2026-10-04/batch-a1.json
++++ b/docs/reviews/ears-form-2026-10-04/batch-a1.json
+@@ -3,7 +3,7 @@
+   "date": "2026-10-04",
+   "scope": "REQUIREMENTS.md Part A §1-4: the objective contract, trust and the provenance label, the gate, post-edit checks and receipts (packages/nana-pack) — 37 off-form origins split per design-ruling.md §2",
+   "seed": null,
+-  "notes": "One merge found: R-050 (\"shall be kept and enforced ... shall not police\" is one promise stated twice, both halves proven by the same single existing test — splitting would hand the new row the origin's exact cite set, the sibling-cite failure shape the lane exists to catch). Every other extra `shall` is a distinct promise. New-row status defaults to 'untested' unless an existing cited test, read directly (never guessed from its title), independently and specifically pins that clause by an assertion that would fail if the clause broke; when in doubt, untested, per design-ruling.md §2. Revised after gpt-6-astra r1 BLOCK (batch-a1-astra-r1.md, 17 PINS/3 PARTIAL): R-763 and R-781 downgraded to untested (cited evidence covers only `read` / only the gate+objective, not the full promise); R-768 gained the subject-cap-exception cite that independently proves checking still runs; R-759, R-761 and R-794 flipped to implemented on astra-named existing assertions (T13 store-absent, hook-vs-pi equality, hostile-path receipt binding); R-760 flipped to violated recording objective.ts:479-480's obstructed-lock contradiction; R-764/R-771/R-783 reworded to stand alone.",
++  "notes": "One merge found: R-050 (\"shall be kept and enforced ... shall not police\" is one promise stated twice, both halves proven by the same single existing test — splitting would hand the new row the origin's exact cite set, the sibling-cite failure shape the lane exists to catch). Every other extra `shall` is a distinct promise. New-row status defaults to 'untested' unless an existing cited test, read directly (never guessed from its title), independently and specifically pins that clause by an assertion that would fail if the clause broke; when in doubt, untested, per design-ruling.md §2. Revised after gpt-6-astra r1 BLOCK (batch-a1-astra-r1.md, 17 PINS/3 PARTIAL): R-763 and R-781 downgraded to untested (cited evidence covers only `read` / only the gate+objective, not the full promise); R-768 gained the subject-cap-exception cite that independently proves checking still runs; R-759, R-761 and R-794 flipped to implemented on astra-named existing assertions (T13 store-absent, hook-vs-pi equality, hostile-path receipt binding); R-760 flipped to violated recording objective.ts:479-480's obstructed-lock contradiction; R-764/R-771/R-783 reworded to stand alone. Revised again after gpt-6-astra r2 BLOCK, mechanical only (batch-a1-astra-r2.md, 19 PINS/1 PARTIAL, judgement bar passed): R-759's cite replaced (the prior trustRecord cite checked the diagnosis, not the rendered remedy text astra's mutation actually broke) with the paragraph assertion that builds its expected text from the test's own object; R-783 gained the post-edit-file-queue.test.mjs queue-sensitive cites astra named, keeping the command/digest ones.",
+   "origins": [
+     {
+       "origin": "R-016",
+@@ -67,18 +67,18 @@
+           "text": "IF the store is unusable THEN the remedy shall never name a store that does not exist.",
+           "status": "implemented",
+           "cites": [
+-            "packages/nana-pack/tests/objective-golden.test.mjs::T2c ${label}: trustRecord problem === ${problem}, store === the active store"
++            "packages/nana-pack/tests/objective-golden.test.mjs::T2c ${label}: label is its own paragraph right before \"governing:\""
+           ],
+-          "assertion": "r.object === (object ?? store(w)) — T13's 'override folder not writable, store absent' fixture passes object: ro (the folder) though the store file itself does not exist there; if the remedy instead blamed the nonexistent store path, r.object would equal store(w), not ro, and fail",
+-          "note": "astra r1: this shared marker already carries R-024/R-026 for other provenance() scenarios; T13's store-absent fixture is the one that independently pins R-759"
++          "assertion": "t.includes(LABEL(w.productFile, {store, problem, object, detail}, store)) built with the TEST's own object (e.g. ro, the real existing folder) for the T13 'folder not writable' fixtures (including the store-absent ones) — verified by running the mutation: objective.ts:485's 'folder not writable' remedy case rendering ${S} (the store) where it should render ${O} (the object) makes this exact check fail for all four folder-not-writable fixtures, while trustRecord (which reads the diagnosis, not the rendered text) stays green throughout, confirming trustRecord was the wrong cite and this one is the right one",
++          "note": "astra r2 MUST: the prior trustRecord cite checks the diagnostic object field, not the rendered advice text, so it passed under the exact mutation that should have failed it (blame the nonexistent store IN THE REMEDY). Replaced with the paragraph assertion, which builds its expected text from the test's own object and therefore fails when the remedy renders a different one. The sibling 'remedy ${problem ? ...}' check (line 671) asserts the identical defect but its title contains a nested backtick inside the ternary's true-branch, which the rail's regex-based title scanner cannot represent as a citation (the same class of bug R-767 hit in round 1), so it is left uncited here."
+         }
+       ],
+       "markerEdits": [
+         {
+           "file": "packages/nana-pack/tests/objective-golden.test.mjs",
+-          "anchor": "trustRecord problem === ${problem}, store === the active store",
+-          "old": "// req: R-024 R-026",
+-          "new": "// req: R-024 R-026 R-759"
++          "anchor": "label is its own paragraph right before \"governing:\"",
++          "old": "// req: R-021 R-026",
++          "new": "// req: R-021 R-026 R-759"
+         }
+       ]
+     },
+@@ -904,9 +904,12 @@
+           "status": "implemented",
+           "cites": [
+             "packages/nana-pack/tests/post-edit-hardening.test.mjs::d: relative path check passed (the checker saw the file)",
+-            "packages/nana-pack/tests/post-edit-hardening.test.mjs::d: receipt input still bound repo-relative"
++            "packages/nana-pack/tests/post-edit-hardening.test.mjs::d: receipt input still bound repo-relative",
++            "packages/nana-pack/tests/post-edit-file-queue.test.mjs::checker is gated while pi holds the file's mutation queue",
++            "packages/nana-pack/tests/post-edit-file-queue.test.mjs::checker ran strictly after the queue was released"
+           ],
+-          "assertion": "r?.status === \"checks_passed\" (the checker, fed that one resolution, saw the real file) AND r?.inputs?.[0]?.path === path.join(\"sub\", \"rel.txt\") (the same resolution also feeds the receipt's digest input, bound repo-relative)"
++          "assertion": "r?.status === \"checks_passed\" and r?.inputs?.[0]?.path === path.join(\"sub\", \"rel.txt\") cover the command/digest; the queue-key clause is independently covered by post-edit-file-queue.test.mjs, which holds withFileMutationQueue(target, ...) externally keyed on the real resolved path and asserts the checker is gated then runs strictly after release — verified by running astra's mutation (nana-post-edit.ts:446, queue(abs, guarded) -> queue(ctx.cwd, guarded)): both newly-cited assertions fail (the external holder's key no longer matches the checker's), while the originally-cited post-edit-hardening.test.mjs stays entirely green (that harness runs without pi's queue)",
++          "note": "astra r2 MUST: the two originally-cited assertions never exercise pi's file-mutation queue at all, so a wrong queue key was invisible to them; added the queue-sensitive evidence astra named, keeping the command/digest cites"
+         }
+       ],
+       "markerEdits": [
+@@ -921,6 +924,18 @@
+           "anchor": "d: receipt input still bound repo-relative",
+           "old": "// req: R-089",
+           "new": "// req: R-783"
++        },
++        {
++          "file": "packages/nana-pack/tests/post-edit-file-queue.test.mjs",
++          "anchor": "checker is gated while pi holds the file's mutation queue",
++          "old": "// req: R-090",
++          "new": "// req: R-090 R-783"
++        },
++        {
++          "file": "packages/nana-pack/tests/post-edit-file-queue.test.mjs",
++          "anchor": "checker ran strictly after the queue was released",
++          "old": "// req: R-090",
++          "new": "// req: R-090 R-783"
+         }
+       ]
+     },
+diff --git a/packages/nana-pack/tests/objective-golden.test.mjs b/packages/nana-pack/tests/objective-golden.test.mjs
+index 836db232..e901aa02 100644
+--- a/packages/nana-pack/tests/objective-golden.test.mjs
++++ b/packages/nana-pack/tests/objective-golden.test.mjs
+@@ -665,12 +665,12 @@ async function provenance(label, w, want, { cwd = w.product, isProjectTrusted, p
+ 	check(`T2c ${label}: product still governs`, t.includes(`governing: ${w.productFile}\n${OBJ("ship the widget.")}`), t);
+ 	// req: R-021 R-027 R-032
+ 	check(`T2c ${label}: ${want ? "LABELLED" : "not labelled"}`, want ? labelledOnce(t) : unlabelled(t), t);
+-	// req: R-021 R-026
++	// req: R-021 R-026 R-759
+ 	if (want) check(`T2c ${label}: label is its own paragraph right before "governing:"`, t.includes(`${HEAD}\n\n${LABEL(w.productFile, problem && { store: store(w), problem, object, detail }, store(w))}\n\ngoverning: `), t);
+ 	// req: R-025
+ 	if (want) check(`T2c ${label}: remedy ${problem ? `names ${object ?? "the store"}, "${problem}" and the fix; never /trust alone` : "is /trust from the folder (store usable)"}`,
+ 		problem ? repairRemedy(t, w, problem, object, detail) : t.includes(`\n${REMEDY_TRUST(path.dirname(w.productFile), store(w))}\n`) && !t.includes("trust store"), t);
+-	// req: R-024 R-026 R-759
++	// req: R-024 R-026
+ 	if (want) { enter(w); try { const r = trustRecord(w.product); check(`T2c ${label}: trustRecord problem === ${problem}, store === the active store`, r.problem === problem && r.store === store(w) && r.object === (object ?? store(w)) && r.detail === detail, JSON.stringify(r)); } finally { leave(); } }
+ 	if (piMod && piAgrees) {
+ 		enter(w);
+diff --git a/packages/nana-pack/tests/post-edit-file-queue.test.mjs b/packages/nana-pack/tests/post-edit-file-queue.test.mjs
+index da6786a7..9adc33e0 100644
+--- a/packages/nana-pack/tests/post-edit-file-queue.test.mjs
++++ b/packages/nana-pack/tests/post-edit-file-queue.test.mjs
+@@ -109,14 +109,14 @@ const readOrder = () => (fs.existsSync(orderLog) ? fs.readFileSync(orderLog, "ut
+ 	// bounded wait: if the checker is NOT gated it runs immediately, and this catches it
+ 	const deadline = Date.now() + 1500;
+ 	while (Date.now() < deadline && !readOrder().includes("checker")) await sleep(25);
+-	// req: R-090
++	// req: R-090 R-783
+ 	check("checker is gated while pi holds the file's mutation queue", !readOrder().includes("checker"));
+ 
+ 	fs.appendFileSync(orderLog, "released\n");
+ 	release();
+ 	await holder;
+ 	await fired;
+-	// req: R-090
++	// req: R-090 R-783
+ 	check("checker ran strictly after the queue was released", readOrder() === "released\nchecker\n");
+ }
+ 

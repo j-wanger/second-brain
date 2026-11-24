@@ -1,0 +1,20 @@
+f70605b0e4bdfa4cc88a9c3bf9e8d1732a85d870
+Sun Nov 8 10:33:00 2026 -0500
+Replace retired automatic-check guidance with manual project checks
+
+M1/R-3885, M3/R-3887 and M8/R-3892: name manual lint, format, types,
+tests, map, README and file-length checks in both templates and adoption.
+Copier exclusion preserves existing project config during deletion updates;
+skip_if_exists alone failed the new update test.
+
+Wrong-code first: all three new tests failed before changes. Clean and broken
+rendered fixtures now pass, including exact caps, CRLF, trailing whitespace
+and missing final newline. The TypeScript count treats a final newline as a
+terminator rather than an extra line. No policy file changed.
+
+Existing test changes: template rendering now expects no retired starter;
+six template test comments no longer claim an automatic gate. R-630 retains
+its gate tests but drops the now-false rendered-file citation.
+Validation: setup-tail + templates-render 178 checks (0); templates-update
+35 checks (0); map, requirement tree and README checks (0).
+

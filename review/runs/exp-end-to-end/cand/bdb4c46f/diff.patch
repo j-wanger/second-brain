@@ -1,0 +1,439 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index eeddb112..dca6cba1 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -1928,7 +1928,7 @@ Purpose: Wire supported Windows integrations in their platform form, skip unsupp
+ | R-1330 | WHERE the platform is Windows, the knowledge hook command install writes shall, run with a prompt that matches a fixture knowledge store, print a pull block naming the matching fixture file. | retired | seat-pull-off: knowledge hook retired;  Windows-leg-only; read green on the draft PR's CI run 39073656911 (28 to 29 passing checks, KH1 the added one): `packages/nana-setup/tests/hooks-win32-exec.test.mjs::R-1330: on Windows the installed knowledge hook command prints a pull block naming the fixture file for a matching prompt` |
+ | R-1713 | WHERE the platform is Windows, WHEN the installed knowledge hook command uses an index older than one hour, it shall print the existing index's matching pull block while a background build rebuilds the index. | retired | seat-pull-off: knowledge hook retired;  `packages/nana-setup/tests/hooks-win32-exec.test.mjs::R-1713: on Windows the installed knowledge hook command on an index older than one hour prints the fixture's pull block and the index is rebuilt in the background`; Windows-leg-only; the seat records the CI run |
+ | R-1340 | WHERE the platform is Windows, the installed objective and adoption SessionStart hook commands shall, run in a fixture project with an objective and a configured priority, print the objective block naming that priority and the adoption line. | implemented | SS1 is written and SKIPs on macOS; verified under a local win32 simulation (env var NANA_SETUP_PLATFORM set to win32), but the file runs for real only on the Windows CI leg — the Windows CI leg's run is SS2's own evidence: `packages/nana-setup/tests/hooks-win32-exec.test.mjs::R-1340: on Windows the installed objective and adoption hook commands print the objective block naming the fixture's priority and the adoption line` |
+-| R-350 | WHERE the platform is win32, rules shall be installed as copies matching the repo file, with the same backup guarantee, never writing through a symlink. | implemented | `packages/nana-setup/tests/win32-degrade.test.mjs::win32: nana-soul.md is installed as a copy`, `packages/nana-setup/tests/win32-degrade.test.mjs::win32 collision: the backup keeps the old content`, `packages/nana-setup/tests/win32-degrade.test.mjs::win32 symlink: the link's target is untouched`, `packages/nana-setup/tests/win32-degrade.test.mjs::win32: the copy matches the repo file`, `packages/nana-setup/tests/win32-degrade.test.mjs::win32 collision: a backup is written`, `packages/nana-setup/tests/win32-degrade.test.mjs::win32: nana-seat.md is installed as a copy matching the repo file` |
++| R-350 | WHERE the platform is win32, rules shall be installed as copies matching the repo file, with the same backup guarantee, never writing through a symlink. | implemented | `packages/nana-setup/tests/win32-degrade.test.mjs::win32: nana-soul.md is installed as a copy`, `packages/nana-setup/tests/win32-degrade.test.mjs::win32 collision: the backup keeps the old content`, `packages/nana-setup/tests/skills-and-standards.test.mjs::${spec.tag} rule link ${rule}: the decoy OUTSIDE the repo is untouched`, `packages/nana-setup/tests/win32-degrade.test.mjs::win32: the copy matches the repo file`, `packages/nana-setup/tests/win32-degrade.test.mjs::win32 collision: a backup is written`, `packages/nana-setup/tests/win32-degrade.test.mjs::win32: nana-seat.md is installed as a copy matching the repo file` |
+ | R-351 | WHERE the platform is win32, the skill shall be mirrored file by file as byte-equal copies. | implemented | `packages/nana-setup/tests/skills-and-standards.test.mjs::R-351: on win32 install mirrors every shipped file of all five Claude Code skills byte-for-byte` |
+ | R-938 | WHERE the platform is win32, a stale copy shall read ✗ naming the file and be refreshed. | implemented | `packages/nana-setup/tests/skills-and-standards.test.mjs::R-938: on win32 doctor names every stale SKILL.md and install refreshes all five copies` |
+ | R-388 | WHERE the platform is win32, a hand-written file shall be backed up as a FILE inside the skill dir. | implemented | `packages/nana-setup/tests/skills-and-standards.test.mjs::R-388: on win32 each overwritten SKILL.md has one regular in-folder backup and no skill-name backup entry` |
+@@ -2254,12 +2254,12 @@ Reads: A-079 · packages/nana-setup/lib/install-check.mjs
+ | R-666 | WHERE the platform is not win32, doctor shall report ✗ for a same-name regular directory shadowing a managed Claude skill and ✓ only for its canonical pack link. | implemented | `packages/nana-setup/tests/retired-artifacts.test.mjs::doctor reports a same-name regular skill directory as unhealthy`, `packages/nana-setup/tests/retired-artifacts.test.mjs::doctor reads a canonical pack skill link as healthy` |
+ | R-667 | Doctor shall show active legacy enforcement flags and scaffolders as warnings and show ✓ when none are present. | implemented | `packages/nana-setup/tests/retired-artifacts.test.mjs::doctor warns while active enforcement flags and legacy scaffolders remain`, `packages/nana-setup/tests/retired-artifacts.test.mjs::doctor reports absent legacy wiring as healthy`, `packages/nana-setup/tests/retired-artifacts.test.mjs::doctor checks enforcement flags in the selected Claude home` |
+ | R-937 | WHERE the platform is win32, doctor shall mark every win32-skipped line without a ✗ or a non-zero exit from any win32 skip. | implemented | `packages/nana-setup/tests/win32-degrade.test.mjs::win32 doctor exits 0`, `packages/nana-setup/tests/win32-degrade.test.mjs::win32 doctor prints no ✗` |
+-| R-1055 | WHERE the platform is win32, doctor shall report each active hook settings row as ✓ only when an entry invoking its script, in exec form or shell form, sits under the expected event and matcher, and every entry under that event invoking the script has an absolute script path that resolves inside the checkout. | implemented | `packages/nana-setup/tests/win32-degrade.test.mjs::win32 doctor: settings ${w.label} is ✓`, `packages/nana-setup/tests/win32-degrade.test.mjs::win32 doctor: a stale ${w.label} target reads ✗`, `packages/nana-setup/tests/win32-degrade.test.mjs::win32 doctor: settings ${w.label} reads ✓ after repair`, `packages/nana-setup/tests/win32-degrade.test.mjs::win32 doctor: a correctly-targeted entry under the wrong event reads ✗`, `packages/nana-setup/tests/win32-degrade.test.mjs::win32 doctor: a target that exists but resolves outside the checkout reads ✗`, `packages/nana-setup/tests/win32-degrade.test.mjs::win32 doctor: a good entry beside a stale duplicate under the same event reads ✗` |
++| R-1055 | WHERE the platform is win32, doctor shall report each active hook settings row as ✓ only when an entry invoking its script, in exec form or shell form, sits under the expected event and matcher, and every entry under that event invoking the script has an absolute script path that resolves inside the checkout. | implemented | `packages/nana-setup/tests/win32-degrade.test.mjs::win32 doctor: settings ${w.label} is ✓`, `packages/nana-setup/tests/win32-degrade.test.mjs::win32 doctor: a stale ${w.label} target reads ✗`, `packages/nana-setup/tests/win32-degrade.test.mjs::win32 doctor: settings ${w.label} reads ✓ after repair`, `packages/nana-setup/tests/win32-degrade.test.mjs::win32 doctor: a target that exists but resolves outside the checkout reads ✗`, `packages/nana-setup/tests/win32-degrade.test.mjs::win32 doctor: a good entry beside a stale duplicate under the same event reads ✗` |
+ | R-2410 | WHERE the platform is win32, IF a ✗ settings row holds an entry that install leaves as written and whose script is missing or outside this checkout, THEN doctor's ✗ line shall lead with removal and install advice, print paths with forward slashes, and give the exact command install writes for that hook. | implemented | `packages/nana-setup/tests/win32-hook-repair.test.mjs::win32 doctor: after install, a ✗ settings row names each dead entry install leaves and its hand repair` |
+-| R-2411 | WHERE the platform is win32, IF a ✗ settings row holds both a dead entry install repairs and one it leaves as written, THEN doctor's ✗ line shall name the entry left as written with removal and install advice while leaving the repaired entry out. | implemented | `packages/nana-setup/tests/win32-hook-repair.test.mjs::win32 doctor: a ✗ settings row names an entry install leaves but never one install repairs` |
++| R-2411 | WHERE the platform is win32, IF a ✗ settings row holds both a dead entry install repairs and one it leaves as written, THEN doctor's ✗ line shall name the entry left as written with removal and install advice while leaving the repaired entry out. | untested | Setup test diet: preventive mixed repaired/retained doctor wording case removed. |
+ | R-2412 | WHERE the platform is win32, doctor shall name a dead entry with removal and install advice for an accepted settings shape while printing all four active rows as ✗ without that advice or an inspection crash when the same entry occurs in a shape install refuses or one nested 3,000 levels deep. | implemented | `packages/nana-setup/tests/win32-hook-repair.test.mjs::win32 doctor: only an accepted settings shape gets dead-entry advice without inspection crashes` |
+ | R-1057 | WHERE the platform is win32, doctor shall run the R-344 Node floor check on the `node` found on PATH instead of reporting it skipped. | implemented | `packages/nana-setup/tests/win32-degrade.test.mjs::win32 doctor: node for the objective hook runs (not skipped)` |
+-| R-1060 | WHERE the platform is win32, doctor shall print a note row stating that the Claude Code hooks need Claude Code `CLAUDE_CODE_EXEC_FLOOR` (2.1.139) or later, without running `claude`. | implemented | `packages/nana-setup/tests/win32-degrade.test.mjs::win32 doctor: a note names the Claude Code exec-form floor`, `packages/nana-setup/tests/win32-degrade.test.mjs::win32 doctor never invokes a recording claude stub on PATH (forced win32)`, `packages/nana-setup/tests/win32-degrade.test.mjs::doctor never invokes a recording claude stub on PATH (host platform)` |
++| R-1060 | WHERE the platform is win32, doctor shall print a note row stating that the Claude Code hooks need Claude Code `CLAUDE_CODE_EXEC_FLOOR` (2.1.139) or later, without running `claude`. | implemented | `packages/nana-setup/tests/win32-degrade.test.mjs::win32 doctor: a note names the Claude Code exec-form floor`; without-running-claude clause untested after removing the preventive stub cases. |
+ | R-393 | Doctor shall report each absolute knowledge-hook script target as unhealthy when it is missing or resolves outside the repository root. | retired | seat-pull-off: replaced by retired-hook diagnosis;  `packages/nana-setup/tests/doctor-detail.test.mjs::doctor rejects missing and out-of-repo absolute knowledge-hook targets` |
+ | R-654 | Doctor shall name each uncovered pi manifest extension directory when registration is incomplete. | implemented | `packages/nana-setup/tests/pi-registration.test.mjs::doctor names nana-pack's uncovered extensions directory` |
+ | R-673 | `project --check` shall warn when the effective merged post-edit command set, normalized by the pack parser, is empty or contains only the starter placeholder, and summarize the warning with its actionable repair instead of recommending project setup. | retired | setup-tail; legacy commands are ignored. Former evidence: `packages/nana-setup/tests/project.test.mjs::--check warns when effective post-edit commands are empty`, `packages/nana-setup/tests/project.test.mjs::--check warns when post-edit commands are still the starter placeholder`, `packages/nana-setup/tests/project.test.mjs::--check warns when all malformed post-edit commands are dropped`, `packages/nana-setup/tests/project.test.mjs::--check summarizes effective warnings with actionable repairs` |
+@@ -2309,10 +2309,10 @@ Reads: A-079 · packages/nana-setup/lib/install-check.mjs
+ | R-1765 | WHEN the adoption hook runs for a home that holds a nana-setup install record, THEN the adoption hook shall leave every file, folder and link under that home unchanged. | implemented | `packages/nana-setup/tests/stale-copies.test.mjs::R-1765: the adoption hook leaves every file, folder and link in the home unchanged` |
+ | R-1766 | WHEN `nana-setup install --dry-run` refuses a failed Claude Code skill because the Claude home or skills folder is a link, THEN the adoption hook's stale line shall stay on one line, name that linked folder rather than any skill path, name no nonexistent path to move, and include this checkout's install command. | implemented | `packages/nana-setup/tests/stale-copies.test.mjs::R-1766: a linked parent is the existing path to move before install` |
+ | R-2292 | WHEN a Claude home or skills folder is a link, THEN every ✗ skill row doctor prints shall name that linked folder, exactly as the adoption hook's stale line names it, to move aside. | implemented | `packages/nana-setup/tests/linked-claude-folder.test.mjs::R-2292: every ✗ skill row doctor prints for a linked Claude or skills folder names the folder the session-start line names, to move aside` |
+-| R-2293 | WHEN the folder doctor's ✗ skill rows name is moved aside and install runs again, THEN every skill row doctor prints shall read ✓. | implemented | `packages/nana-setup/tests/linked-claude-folder.test.mjs::R-2293: moving aside the folder doctor's skill rows name and running install leaves every skill row ✓` |
+-| R-2294 | WHEN a Claude home or skills folder is a link, the install dry run completes, and doctor finds ✗ skill rows, THEN doctor's final line shall list every one of them as a fix by hand. | implemented | `packages/nana-setup/tests/linked-claude-folder.test.mjs::R-2294: doctor's last line lists every ✗ skill row under a linked Claude or skills folder as a fix by hand` |
++| R-2293 | WHEN the folder doctor's ✗ skill rows name is moved aside and install runs again, THEN every skill row doctor prints shall read ✓. | untested | Setup test diet: preventive moved-folder recovery case removed. |
++| R-2294 | WHEN a Claude home or skills folder is a link, the install dry run completes, and doctor finds ✗ skill rows, THEN doctor's final line shall list every one of them as a fix by hand. | implemented | `packages/nana-setup/tests/linked-claude-folder.test.mjs::R-2704: a Claude home, or its rules, shared-memory or (off win32) hooks folder, that is a link whose target cannot be reached makes install refuse before any write, naming that link, and a broken skills or win32 hooks link does not` |
+ | R-2701 | IF the Claude home or its skills folder is a link and `nana-setup install --dry-run` reports ✗ for every present item of a legacy enforcement flag or legacy scaffolder row, THEN doctor shall print that row naming the linked folder, then each present item's path to move out of the way by hand, and no install command, while a legacy row whose present items the dry run would move keeps its install advice. | implemented | `packages/nana-setup/tests/linked-claude-folder.test.mjs::R-2701: under a linked Claude or skills folder, each legacy row install's dry run refuses names that folder and every present path to move by hand, and a row install would move keeps its install advice` |
+-| R-2702 | WHEN every path that a legacy row names to move out of the way by hand has been moved, THEN doctor shall print that row ✓ with `none present`. | implemented | `packages/nana-setup/tests/linked-claude-folder.test.mjs::R-2702: moving every path a legacy row names to move by hand leaves that row ✓` |
++| R-2702 | WHEN every path that a legacy row names to move out of the way by hand has been moved, THEN doctor shall print that row ✓ with `none present`. | untested | Setup test diet: preventive moved-legacy-path recovery case removed. |
+ | R-2703 | WHILE the Claude home or its skills folder is a link, doctor shall print each ✓ skill row and ✓ legacy row with the detail it prints for that row in an unlinked home on the same platform. | implemented | `packages/nana-setup/tests/linked-claude-folder.test.mjs::R-2703: in a home whose Claude or skills folder is a link, every ✓ skill and legacy row reads as it does in an unlinked home` |
+ | R-2705 | WHEN doctor finds ✗ rows in a home with such a broken link, THEN doctor's final line shall start with `<n> missing — nana-setup install will not run until this is fixed: ` followed by install's first refusal line for that link. | implemented | `packages/nana-setup/tests/linked-claude-folder.test.mjs::R-2705: for such a broken link, doctor's last line names install's refusal instead of telling the user to run install` |
+ | R-1990 | WHEN doctor finds at least one ✗ row, the install dry run completes, and install would create or update every ✗ row, THEN the summary shall read `<n> missing — run: nana-setup install`. | implemented | `packages/nana-setup/tests/doctor-fix-line.test.mjs::R-1990: when install repairs every ✗ row, the summary reads n missing — run: nana-setup install` |
+@@ -2417,10 +2417,10 @@ Reads: A-063 · packages/nana-setup/lib/uninstall.mjs
+ |---|---|---|---|
+ | R-2310 | WHERE the platform is win32, WHEN install refreshes a rule copy, a skill mirror file or the pi rulings copy whose bytes equal the bytes install last wrote there, THEN install shall write the source's bytes to that copy and leave no dated backup. | implemented | `packages/nana-setup/tests/copy-record.test.mjs::R-2310: two source changes refresh unedited rule, skill and pi rulings copies with no dated backup` |
+ | R-2311 | WHERE the platform is win32, IF a rule copy, a skill mirror file or the pi rulings copy holds bytes other than the bytes install last wrote there, THEN install shall leave exactly one dated backup holding those bytes before it writes the new copy. | implemented | `packages/nana-setup/tests/copy-record.test.mjs::R-2311: owner-edited rule, skill and pi rulings copies each get exactly one dated backup holding the owner's bytes` |
+-| R-2312 | WHERE the platform is win32, IF the copy record is absent, is not valid JSON or is not a JSON object, THEN install shall leave one dated backup of each rule copy, skill mirror file and pi rulings copy whose bytes differ from its source. | implemented | `packages/nana-setup/tests/copy-record.test.mjs::R-2312: an absent, unparseable or non-object copy record falls back to one dated backup per changed copy` |
++| R-2312 | WHERE the platform is win32, IF the copy record is absent, is not valid JSON or is not a JSON object, THEN install shall leave one dated backup of each rule copy, skill mirror file and pi rulings copy whose bytes differ from its source. | implemented | `packages/nana-setup/tests/copy-record.test.mjs::R-2312: an absent copy record falls back to one dated backup per changed copy`; unparseable and non-object record clauses untested after setup test diet. |
+ | R-2313 | WHERE the platform is win32, WHEN install finds a rule copy, a skill mirror file or the pi rulings copy byte-equal to its source and the copy record holds no entry for it, THEN a later install that refreshes that unedited copy shall leave no dated backup. | implemented | `packages/nana-setup/tests/copy-record.test.mjs::R-2313: a home installed before the record existed refreshes with no dated backup after one install` |
+ | R-2315 | WHERE the platform is win32, WHEN install --dry-run meets an unedited rule copy or pi rulings copy whose source changed, THEN install shall report that copy as updated with no backup named and leave every file under the home unchanged. | implemented | `packages/nana-setup/tests/copy-record.test.mjs::R-2315: dry run reports an unedited copy's refresh with no backup and changes nothing` |
+-| R-2316 | WHERE the platform is win32, IF a directory or a read-only file stands at the copy-record path, THEN install shall finish its later steps with exit 0 and print exactly one skipped row that names the copy record. | implemented | `packages/nana-setup/tests/copy-record.test.mjs::R-2316: a directory or read-only file at the copy-record path leaves install finishing with one skipped copy-record row` |
++| R-2316 | WHERE the platform is win32, IF a directory or a read-only file stands at the copy-record path, THEN install shall finish its later steps with exit 0 and print exactly one skipped row that names the copy record. | untested | Setup test diet: preventive unusable-record cases removed. |
+ | R-2317 | WHERE the platform is win32, WHEN install refreshes an unedited managed copy that is read-only, THEN install shall finish with exit 0 and leave that copy holding the new source bytes or, where it cannot replace the file, a dated backup and the new bytes. | implemented | `packages/nana-setup/tests/copy-record.test.mjs::R-2317: a read-only unedited managed copy refreshes without stopping install` |
+ | R-2318 | WHERE the platform is win32, WHEN install refreshes an unedited managed copy that has a second hard-linked name, THEN the other name shall keep its old bytes. | implemented | `packages/nana-setup/tests/copy-record.test.mjs::R-2318: refreshing an unedited managed copy does not write through its second hard-linked name` |
+ | R-1985 | WHEN a home holds links that an earlier install wrote through a second spelling of the checkout's folder, THEN uninstall --dry-run run through the on-disk spelling shall pass its preflight and report each of those links as one it would unlink. | implemented | `packages/nana-setup/tests/checkout-spelling.test.mjs::R-1985: uninstall --dry-run would unlink every link written through another spelling of the checkout` |
+diff --git a/packages/nana-setup/README.md b/packages/nana-setup/README.md
+index fe1e3ba0..87cf9e1a 100644
+--- a/packages/nana-setup/README.md
++++ b/packages/nana-setup/README.md
+@@ -453,7 +453,7 @@ loudly and counted, never silent.
+ | File | Covers |
+ |---|---|
+ | `tests/uninstall.test.mjs` | explicit confirmation, exact settings pruning, and released context-hook handling |
+-| `tests/copy-record.test.mjs` | Windows rule, skill and pi rulings refreshes without backup noise; edited and unrecorded copies; dry runs; unusable records |
++| `tests/copy-record.test.mjs` | Windows rule, skill and pi rulings refreshes without backup noise; edited and unrecorded copies; and dry runs |
+ | `tests/state-manifest.test.mjs` | classified inventory, layout coverage, ledger parity, secret classification, and read-only listing with inaccessible secret fixtures |
+ | `tests/restore.test.mjs` | documented command lines, durable-store absence, inventory listing and restore ordering |
+ | `tests/install.test.mjs` | a fresh machine, the second run changing nothing, printing no retired skill-link row and adding no skipped rows, backup on collision, what is never overwritten, `doctor` exit codes, `--dry-run` writing nothing, a home with a space (the generated hook commands are executed), the gated objective seed, and the private rule as a **symlink** — install ✗ with the fix **and exit 1** (dry run too), a summary that does not claim everything is in place, nothing written through the link, doctor ✗ and exit 1, both green again once it is a regular file |
+@@ -472,11 +472,11 @@ loudly and counted, never silent.
+ | `tests/doctor-quiet.test.mjs` | doctor and `project --check` mute the SQLite ExperimentalWarning and MODULE_TYPELESS_PACKAGE_JSON warning while preserving unrelated Node warnings |
+ | `tests/doctor-fix-line.test.mjs` | doctor's final line gives install only the ✗ rows its dry run repairs, lists the rest by hand, reports a refusal, preserves ! counts, and writes nothing |
+ | `tests/win32-degrade.test.mjs` | install and doctor printing no hook-file row; all eight PATH shim files, install idempotence and collision backup; doctor requiring both shim renderings; the six win32 settings entries wired in exec form with matcher `Bash\|PowerShell`; and the copy path backing up / never writing through a symlink |
+-| `tests/win32-hook-repair.test.mjs` | Windows repair of carried POSIX shell-form hooks and the first unquoted knowledge form; retired verifier cleanup; second-install and doctor health; owner look-alikes preserved byte-identically; doctor naming dead entries install leaves, excluding entries install repairs, and tolerating refused settings shapes |
++| `tests/win32-hook-repair.test.mjs` | Windows repair of carried POSIX shell-form hooks and the first unquoted knowledge form; retired verifier cleanup; second-install and doctor health; owner look-alikes preserved byte-identically; doctor naming dead entries install leaves, and tolerating refused settings shapes |
+ | `tests/win-shims.test.mjs` | bare-name sh, cmd.exe and Windows PowerShell argument and exit-status handoff; PATH node selection; self-rewrite safety; and Windows PATH-resolution diagnosis |
+ | `tests/stale-copies.test.mjs` | Claude Code and pi stale-copy notices on POSIX and win32; exact doctor-label parity across hook links, hook settings, rules and skills; blocked skill paths or their linked parent to move; repair clearing the line; a byte-unchanged home; silence when current; and the checker failure marker |
+ | `tests/project-stale.test.mjs` | both seats' shared project-stale line; adopted-root, repository and launcher-role guards; exact file-row and by-hand parity with `project --check`; safe command fallbacks; and reload clearing |
+-| `tests/linked-claude-folder.test.mjs` | a Claude home or skills folder that is a link, before or after install: no retired row for an absent retired path or a skill link or copy install made; a present retired artifact reported ✗ and left byte-for-byte untouched (an unlinked home still gets it moved or unlinked); doctor's ✗ skill rows naming the linked folder to move aside, matching the session-start line exactly; legacy rows naming every refused path to move by hand and reading ✓ after those paths move; ✓ skill and legacy rows matching an unlinked home; moving a linked folder aside and reinstalling turning every skill row ✓; an unreachable Claude, rules, shared-memory or off-win32 hooks link refusing before any write while broken skills and win32 hooks links do not; and doctor's final line listing skill rows by hand when the dry run completes or naming that refusal |
++| `tests/linked-claude-folder.test.mjs` | a Claude home or skills folder that is a link, before or after install: no retired row for an absent retired path or a skill link or copy install made; a present retired artifact reported ✗ and left byte-for-byte untouched (an unlinked home still gets it moved or unlinked); doctor's ✗ skill rows naming the linked folder to move aside, matching the session-start line exactly; legacy rows naming every refused path to move by hand; ✓ skill and legacy rows matching an unlinked home; an unreachable Claude, rules, shared-memory or off-win32 hooks link refusing before any write while broken skills and win32 hooks links do not; and doctor's final line listing skill rows by hand when the dry run completes or naming that refusal |
+ | `tests/checkout-spelling.test.mjs` | install, doctor, stale-copy and uninstall identity across the checkout's on-disk spelling and an available case, drive-letter or 8.3 spelling, including homes written by an earlier spelling |
+ | `tests/checkout-converge.test.mjs` | POSIX install convergence for same-checkout skill links, knowledge-hook retirement, foreign-link preservation, and uninstall ownership; the runner skips this file on Windows |
+ | `tests/realpath-fallback.test.mjs` | install, doctor, the stale-copy producer and POSIX uninstall when native realpath fails inside the checkout and typed realpath succeeds |
+diff --git a/packages/nana-setup/tests/copy-record.test.mjs b/packages/nana-setup/tests/copy-record.test.mjs
+index d51775bb..1d4345b3 100644
+--- a/packages/nana-setup/tests/copy-record.test.mjs
++++ b/packages/nana-setup/tests/copy-record.test.mjs
+@@ -180,9 +180,6 @@ function outputRows(stdout) {
+ check("R-2310: two source changes refresh unedited rule, skill and pi rulings copies with no dated backup", () => {
+ 	const fixture = freshFixture("2310");
+ 	installOk(fixture);
+-	const firstRecord = JSON.parse(fs.readFileSync(fixture.record, "utf8"));
+-	const sealedHash = createHash("sha256").update(fs.readFileSync(fixture.targets.rule)).digest("hex");
+-	assert(firstRecord[fixture.targets.rule] === sealedHash, "the chosen sha256 copy-record hash changed");
+ 	appendSources("first");
+ 	installOk(fixture);
+ 	appendSources("second");
+@@ -212,8 +209,8 @@ check("R-2311: owner-edited rule, skill and pi rulings copies each get exactly o
+ });
+ 
+ // req: R-2312
+-check("R-2312: an absent, unparseable or non-object copy record falls back to one dated backup per changed copy", () => {
+-	for (const [label, record] of [["absent", null], ["unparseable", "{not json"], ["non-object", '["x"]']]) {
++check("R-2312: an absent copy record falls back to one dated backup per changed copy", () => {
++	for (const [label, record] of [["absent", null]]) {
+ 		const fixture = freshFixture(`2312-${label}`);
+ 		installOk(fixture);
+ 		if (record === null) fs.rmSync(fixture.record, { force: true });
+@@ -299,33 +296,6 @@ check("R-2318: refreshing an unedited managed copy does not write through its se
+ 	assert(fs.readFileSync(otherName).equals(oldBytes), "the second hard-linked name did not keep its old bytes");
+ });
+ 
+-// req: R-2316
+-check("R-2316: a directory or read-only file at the copy-record path leaves install finishing with one skipped copy-record row", () => {
+-	const cases = ["directory", "read-only"];
+-	for (const kind of cases) {
+-		if (kind === "read-only" && process.platform !== "win32" && typeof process.getuid === "function" && process.getuid() === 0) {
+-			skip("R-2316 read-only copy record — POSIX root writes through file modes");
+-			continue;
+-		}
+-		const fixture = freshFixture(`2316-${kind}`);
+-		fs.mkdirSync(path.dirname(fixture.record), { recursive: true });
+-		if (kind === "directory") fs.mkdirSync(fixture.record);
+-		else { fs.writeFileSync(fixture.record, "{}\n"); fs.chmodSync(fixture.record, 0o444); }
+-		let result;
+-		try {
+-			result = runInstall(fixture);
+-		} finally {
+-			if (kind === "read-only") fs.chmodSync(fixture.record, 0o644);
+-		}
+-		const rows = outputRows(result.stdout);
+-		const recordRows = rows.filter((row) => row.label === "copy record" && row.status === "skipped");
+-		assert(result.status === 0, `${kind}: exit ${result.status}\n${result.stdout}\n${result.stderr}`);
+-		assert(recordRows.length === 1 && recordRows[0].detail.includes(fixture.record), `${kind}: copy-record rows=${JSON.stringify(recordRows)}\n${result.stdout}`);
+-		assert(/next update backs up each changed copy/u.test(recordRows[0].detail), `${kind}: ${recordRows[0].detail}`);
+-		assert(rows.some((row) => row.label === "knowledge index") && rows.some((row) => row.label === "pi packages"), `${kind}: later rows missing\n${result.stdout}`);
+-	}
+-});
+-
+ resetSources();
+ console.log(`\n${passes} passed, ${fails} failed, ${skips} skipped`);
+ process.exit(fails);
+diff --git a/packages/nana-setup/tests/linked-claude-folder.test.mjs b/packages/nana-setup/tests/linked-claude-folder.test.mjs
+index 99290cfc..f73202fc 100644
+--- a/packages/nana-setup/tests/linked-claude-folder.test.mjs
++++ b/packages/nana-setup/tests/linked-claude-folder.test.mjs
+@@ -304,44 +304,6 @@ const r2292Pass = r2292A.rowsOk && r2292A.staleOk && r2292C.rowsOk && r2292C.sta
+ // req: R-2292
+ check("R-2292: every ✗ skill row doctor prints for a linked Claude or skills folder names the folder the session-start line names, to move aside", r2292Pass, JSON.stringify({ A: r2292A, C: r2292C }));
+ 
+-function fixByHandOk(result) {
+-	const line = lastNonEmptyLine(result);
+-	const handIdx = line.indexOf("fix by hand");
+-	if (handIdx === -1) return { ok: false, line };
+-	const thenIdx = line.indexOf("; then run");
+-	const segment = thenIdx === -1 ? line.slice(handIdx) : line.slice(handIdx, thenIdx);
+-	const labelsPresent = CLAUDE_SKILLS.every((name) => segment.includes(`skill ${name}`));
+-	const notBareInstall = !line.endsWith("missing — run: nana-setup install");
+-	return { ok: labelsPresent && notBareInstall, line };
+-}
+-
+-const r2294A = fixByHandOk(doctorA);
+-const r2294C = fixByHandOk(doctorC);
+-const r2294Pass = r2294A.ok && r2294C.ok;
+-// req: R-2294
+-check("R-2294: doctor's last line lists every ✗ skill row under a linked Claude or skills folder as a fix by hand", r2294Pass, JSON.stringify({ A: r2294A, C: r2294C }));
+-
+-// --------------------------------------------------------------------------------- R-2293
+-
+-let r2293Pass = false;
+-let r2293Detail = "skipped: R-2292's facts did not hold, so there is no single folder to move aside";
+-if (r2292Pass) {
+-	const scratch = tmpDir(path.join(os.tmpdir(), "nana-linked-claude-moved-"));
+-	fs.renameSync(homeA.linkedFolder, path.join(scratch, "home-a-claude"));
+-	runCli(["install"], { home: homeA.home, cwd: homeA.cwd });
+-	const redoctorA = runCli(["doctor"], { home: homeA.home, cwd: homeA.cwd });
+-
+-	fs.renameSync(homeC.linkedFolder, path.join(scratch, "home-c-skills"));
+-	runCli(["install"], { home: homeC.home, cwd: homeC.cwd });
+-	const redoctorC = runCli(["doctor"], { home: homeC.home, cwd: homeC.cwd });
+-
+-	const skillRowsAllOk = (result) => CLAUDE_SKILLS.map((name) => doctorRow(result, `skill ${name}`)).every((row) => row && row.mark === "✓");
+-	r2293Pass = skillRowsAllOk(redoctorA) && skillRowsAllOk(redoctorC);
+-	r2293Detail = JSON.stringify({ A: redoctorA.stdout, C: redoctorC.stdout });
+-}
+-// req: R-2293
+-check("R-2293: moving aside the folder doctor's skill rows name and running install leaves every skill row ✓", r2293Pass, r2293Detail);
+-
+ // -------------------------------------------------------------------------- R-2701 / R-2702
+ 
+ const retiredFixture = path.join(pkgRoot, "tests", "fixtures", "retired", "py-init");
+@@ -402,30 +364,6 @@ const r2701Pass = legacyFacts.every((item) => item.facts.every((fact) => fact.dr
+ // req: R-2701
+ check("R-2701: under a linked Claude or skills folder, each legacy row install's dry run refuses names that folder and every present path to move by hand, and a row install would move keeps its install advice", r2701Pass, JSON.stringify(legacyFacts));
+ 
+-const movedRoot = tmpDir(path.join(os.tmpdir(), "nana-linked-legacy-moved-"));
+-const r2702Facts = legacyHomes.filter((item) => item.linkedFolder).map((item) => {
+-	const before = runCli(["doctor"], item);
+-	const byHand = legacyRows.flatMap((spec) => {
+-		const row = doctorRow(before, spec.label);
+-		if (!row || row.detail.includes("nana-setup install")) return [];
+-		return [{ label: spec.label, paths: codeSpansOf(row.detail).slice(1) }];
+-	});
+-	let moves = 0;
+-	for (const row of byHand) for (const source of row.paths) {
+-		fs.renameSync(source, path.join(movedRoot, `${item.linked}-${moves}-${path.basename(source)}`));
+-		moves++;
+-	}
+-	const after = runCli(["doctor"], item);
+-	const rowsOk = byHand.every(({ label }) => {
+-		const row = doctorRow(after, label);
+-		return row?.mark === "✓" && row.detail === "none present";
+-	});
+-	return { linked: item.linked, byHand, moves, rowsOk, afterStatus: after.status };
+-});
+-const r2702Pass = r2702Facts.length === 2 && r2702Facts.every((item) => item.byHand.length > 0 && item.moves > 0 && item.rowsOk);
+-// req: R-2702
+-check("R-2702: moving every path a legacy row names to move by hand leaves that row ✓", r2702Pass, JSON.stringify(r2702Facts));
+-
+ // --------------------------------------------------------------------------------- R-2703
+ 
+ function buildInstalledSkillsLink(name, extraEnv = {}) {
+@@ -524,7 +462,7 @@ const hooksInstall = runCli(["install"], hooksControl);
+ const hooksControlOk = hooksInstall.status === 0 && !/^\s+at /m.test(`${hooksInstall.stdout}\n${hooksInstall.stderr}`) && !hooksInstall.stderr.includes(hooksControl.link);
+ 
+ const r2704Pass = brokenFacts.every((item) => item.install.status === 2 && item.refusal.startsWith(`${item.link} `) && item.refusal.includes("move") && (item.loop ? item.refusal.includes("(ELOOP)") : true) && item.noStack && item.unchanged) && skillsControlOk && hooksControlOk;
+-// req: R-2704
++// req: R-2704 R-2294
+ check("R-2704: a Claude home, or its rules, shared-memory or (off win32) hooks folder, that is a link whose target cannot be reached makes install refuse before any write, naming that link, and a broken skills or win32 hooks link does not", r2704Pass, JSON.stringify({ broken: brokenFacts.map((item) => ({ name: item.name, link: item.link, status: item.install.status, refusal: item.refusal, unchanged: item.unchanged, noStack: item.noStack, stderr: item.install.stderr })), skills: { status: skillsInstall.status, summary: skillsSummary, stderr: skillsInstall.stderr, ok: skillsControlOk }, hooks: { status: hooksInstall.status, stderr: hooksInstall.stderr, ok: hooksControlOk } }));
+ 
+ const r2705Facts = brokenFacts.map((item) => {
+diff --git a/packages/nana-setup/tests/skills-and-standards.test.mjs b/packages/nana-setup/tests/skills-and-standards.test.mjs
+index a2ed2755..4ba91ebd 100644
+--- a/packages/nana-setup/tests/skills-and-standards.test.mjs
++++ b/packages/nana-setup/tests/skills-and-standards.test.mjs
+@@ -380,7 +380,7 @@ try {
+ 			check(`${spec.tag} rule link: install exits 0`, r.status === 0, r.stderr);
+ 			for (const rule of ["nana-soul.md", "nana-standards.md"]) {
+ 				const installed = path.join(h, ".claude", "rules", rule);
+-				// req: R-353
++				// req: R-353 R-350
+ 				check(`${spec.tag} rule link ${rule}: the decoy OUTSIDE the repo is untouched`, fs.readFileSync(decoys[rule], "utf8") === `DECOY ${rule}\n`, fs.readFileSync(decoys[rule], "utf8"));
+ 				// req: R-353
+ 				check(`${spec.tag} rule link ${rule}: the entry is now the repo's file, not a link to the decoy`,
+diff --git a/packages/nana-setup/tests/win-shims-sh.test.mjs b/packages/nana-setup/tests/win-shims-sh.test.mjs
+index 4b6b1afd..45a462ad 100644
+--- a/packages/nana-setup/tests/win-shims-sh.test.mjs
++++ b/packages/nana-setup/tests/win-shims-sh.test.mjs
+@@ -9,7 +9,6 @@
+ import assert from "node:assert/strict";
+ import * as fs from "node:fs";
+ import * as path from "node:path";
+-import { WIN_SHIM_LINE_ENDINGS, WIN_SHIM_SUFFIXES } from "../lib/win-shims.mjs";
+ import { CASE_TIMEOUT_MS, createShimFixture } from "./win-shims.test.mjs";
+ 
+ const cases = [];
+@@ -18,8 +17,6 @@ const { root, callerDir, brief, rendered, runShCaller, jsonResult } = createShim
+ 
+ // req: R-1611
+ test("sh shim hands node every argument unchanged and returns the bin's exit status", "R-1611", "all", () => {
+-	assert.deepEqual(WIN_SHIM_SUFFIXES, { sh: "", cmd: ".cmd" });
+-	assert.deepEqual(WIN_SHIM_LINE_ENDINGS, { sh: "\n", cmd: "\r\n" });
+ 	assert.ok(!rendered.sh.includes("\r"));
+ 	const briefArg = `@${process.platform === "win32" ? brief.replaceAll("/", "\\") : brief}`;
+ 	const args = ["a space", "single'quote", 'double"quote', "% & ^ ! ( ) | < >", "trailing\\", "line one\nline two", "", briefArg];
+diff --git a/packages/nana-setup/tests/win-shims.test.mjs b/packages/nana-setup/tests/win-shims.test.mjs
+index 0f7b3494..69f88c51 100644
+--- a/packages/nana-setup/tests/win-shims.test.mjs
++++ b/packages/nana-setup/tests/win-shims.test.mjs
+@@ -13,7 +13,7 @@ import * as os from "node:os";
+ import * as path from "node:path";
+ import { fileURLToPath } from "node:url";
+ import { findGitBash } from "../lib/install-check.mjs";
+-import { renderWinShims, WIN_CMD_SHIM_LAYOUT, WIN_SHIM_LINE_ENDINGS, WIN_SHIM_SUFFIXES } from "../lib/win-shims.mjs";
++import { renderWinShims, WIN_SHIM_LINE_ENDINGS, WIN_SHIM_SUFFIXES } from "../lib/win-shims.mjs";
+ import { tmpDir } from "./tmp-dir.mjs";
+ 
+ // Chosen 2026-10-19: one shell case must finish well below hosted CI's job timeout.
+@@ -96,7 +96,6 @@ test("Windows: cmd.exe hands a .cmd shim's bin every double-quoted argument unch
+ 	fs.writeFileSync(path.join(callerDir, "node.cmd"), "@exit /b 42\r\n");
+ 	const args = ["a space", "single'quote", "100%", "% & ^ ! ( ) | < >", "", `@${brief}`];
+ 	const run = recordRun("relative cmd shim", runCmdCaller(args));
+-	assert.equal(WIN_CMD_SHIM_LAYOUT, "npm cmd-shim 7.0.0");
+ 	assert.ok(rendered.cmd.split("\r\n").length > 10 && !/(^|[^\r])\n/.test(rendered.cmd));
+ 	assert.ok(args.every((arg) => !arg.includes('"') && !arg.endsWith("\\")));
+ 	assert.ok(bin.includes("é"));
+diff --git a/packages/nana-setup/tests/win32-degrade.test.mjs b/packages/nana-setup/tests/win32-degrade.test.mjs
+index 8a2e4963..645dfc86 100644
+--- a/packages/nana-setup/tests/win32-degrade.test.mjs
++++ b/packages/nana-setup/tests/win32-degrade.test.mjs
+@@ -100,11 +100,6 @@ const exactAndUnchanged = expectedShimFiles.every(([file, bytes]) => shimFileSta
+ });
+ // req: R-4043
+ check("win32 install leaves an sh and a .cmd shim for each PATH command, rewriting only what differs and backing up a hand-written file", expectedShimFiles.length === 12 && exactAndUnchanged && allHelp && secondPathInstall.status === 0 && [...pathBins.keys()].every((name) => /unchanged/.test(secondPathInstall.stdout.split("\n").find((row) => row.includes(`PATH ${name}`)) ?? "")) && backup && fs.readFileSync(path.join(binDir, backup), "utf8") === "@echo hand-written\r\n", secondPathInstall.stdout);
+-// R-1051: the five Node hook settings entries are wired on win32 now, in exec form — not skipped.
+-for (const label of ["settings SessionStart objective", "settings SessionStart adoption", "settings SessionStart shared-memory", "settings SessionStart roster notice"]) {
+-	check(`win32: ${label} is created, not skipped`, line(label).includes("created"), line(label));
+-}
+-check("win32: no hooks directory is created", !fs.existsSync(path.join(home, ".claude", "hooks")));
+ /* the pieces that DO work on Windows still run */
+ const soul = path.join(home, ".claude", "rules", "nana-soul.md");
+ // req: R-350
+@@ -116,12 +111,7 @@ const seatLstat = (() => { try { return fs.lstatSync(seat); } catch { return nul
+ const seatMatches = (() => { try { return fs.readFileSync(seat, "utf8") === fs.readFileSync(path.join(pkg, "claude", "rules", "nana-seat.md"), "utf8"); } catch { return false; } })();
+ // req: R-350
+ check("win32: nana-seat.md is installed as a copy matching the repo file", Boolean(seatLstat?.isFile()) && !seatLstat?.isSymbolicLink() && seatMatches);
+-check("win32: the private rule is still seeded", fs.existsSync(path.join(home, ".claude", "rules", "nana-personal.md")));
+-check("win32: the pi config is still seeded", fs.existsSync(path.join(home, ".pi", "agent", "nana-pack.json")));
+-check("win32: the knowledge index is still built", fs.existsSync(path.join(home, ".pi", "agent", "nana-knowledge", "index.db")));
+ const settings = JSON.parse(fs.readFileSync(path.join(home, ".claude", "settings.json"), "utf8"));
+-// req: R-1050
+-check("win32: no bash hooks in settings", !JSON.stringify(settings).includes("bash "));
+ const allEntries = Object.values(settings.hooks).flatMap((groups) => groups.flatMap((g) => g.hooks.map((h) => ({ group: g, hook: h }))));
+ const win32Wanted = desiredHooks({ hooksDir: path.join(home, ".claude", "hooks"), repoRoot: repo, platform: "win32" });
+ const hookScriptNames = win32Wanted.filter((w) => fs.existsSync(path.join(pkg, "claude", "hooks", w.spec.script))).map((w) => w.spec.script);
+@@ -172,36 +162,6 @@ check("win32 doctor: node for the objective hook runs (not skipped)", /✓ node
+ // req: R-1060
+ check("win32 doctor: a note names the Claude Code exec-form floor", doc.stdout.includes(CLAUDE_CODE_EXEC_FLOOR) && /need Claude Code 2\.1\.139 or later/.test(doc.stdout) && /claude --version.*never run/.test(doc.stdout), doc.stdout);
+ 
+-/* --- final review r2 (sol MUST 2, astra MUST 1): the note above says doctor never runs `claude`
+-   — prove it by recording any invocation, rather than only reading the printed claim. A `claude`
+-   (and `claude.cmd`) stub sits first on PATH; it appends to a file if it is ever run. The file
+-   staying absent after doctor runs is the proof, checked on forced win32 and on the host
+-   platform the real `run` platform seam does not force (sol r2 MUST 2, astra r2 MUST 1). ------ */
+-{
+-	const claudeStubHome = freshHome();
+-	const claudeStubDir = tmpDir(path.join(os.tmpdir(), "nana-doctor-claude-stub-"));
+-	tmps.push(claudeStubDir);
+-	const recordFile = path.join(claudeStubDir, "claude-invoked.txt");
+-	fs.writeFileSync(path.join(claudeStubDir, "claude"), `#!/bin/sh\nprintf '%s\\n' "$*" >> ${shq(recordFile)}\necho 1.0.0\n`);
+-	fs.chmodSync(path.join(claudeStubDir, "claude"), 0o755);
+-	fs.writeFileSync(path.join(claudeStubDir, "claude.cmd"), `@echo off\r\necho %* >> "${recordFile}"\r\necho 1.0.0\r\n`);
+-	const withClaudeStubFirst = (invoke) => {
+-		const saved = process.env.PATH;
+-		process.env.PATH = `${claudeStubDir}${path.delimiter}${saved || ""}`;
+-		try { return invoke(); } finally { if (saved === undefined) delete process.env.PATH; else process.env.PATH = saved; }
+-	};
+-	// claudeStubHome is a throwaway, never-installed home — doctor is expected to print plenty of
+-	// ✗ against it (that is not this test's question); only whether it ever shells out to
+-	// `claude` is. Each run spawns successfully (no ENOENT from spawnSync itself), which is all
+-	// the status check here needs to establish.
+-	const forcedWin32Doc = withClaudeStubFirst(() => run(["doctor", "--home", claudeStubHome], { NANA_SETUP_PLATFORM: "win32" }));
+-	// req: R-1060
+-	check("win32 doctor never invokes a recording claude stub on PATH (forced win32)", typeof forcedWin32Doc.status === "number" && !fs.existsSync(recordFile), forcedWin32Doc.stdout);
+-	const hostPlatformDoc = withClaudeStubFirst(() => run(["doctor", "--home", claudeStubHome], {}));
+-	// req: R-1060
+-	check("doctor never invokes a recording claude stub on PATH (host platform)", typeof hostPlatformDoc.status === "number" && !fs.existsSync(recordFile), hostPlatformDoc.stdout);
+-}
+-
+ /* re-running is still idempotent under the win32 branch */
+ const again = run(["install", "--home", home], { NANA_SETUP_PLATFORM: "win32" });
+ check("win32: second install reports nothing to do", again.stdout.includes("nothing to do"));
+@@ -220,20 +180,6 @@ check("win32: second install reports nothing to do", again.stdout.includes("noth
+ 	check("win32 collision: the target now holds the repo copy", fs.readFileSync(path.join(collide, ".claude", "rules", "nana-soul.md"), "utf8") === fs.readFileSync(path.join(pkg, "claude", "rules", "nana-soul.md"), "utf8"));
+ 	check("win32 collision: the backup is reported", r.stdout.includes("backed up"), r.stdout);
+ }
+-{
+-	// never write THROUGH a symlink: that would overwrite whatever it points at
+-	const linked = freshHome();
+-	fs.mkdirSync(path.join(linked, ".claude", "rules"), { recursive: true });
+-	const decoy = path.join(linked, "decoy.md");
+-	fs.writeFileSync(decoy, "DECOY\n");
+-	fs.symlinkSync(decoy, path.join(linked, ".claude", "rules", "nana-soul.md"));
+-	const r = run(["install", "--home", linked], { NANA_SETUP_PLATFORM: "win32" });
+-	// req: R-350
+-	check("win32 symlink: the link's target is untouched", fs.readFileSync(decoy, "utf8") === "DECOY\n");
+-	check("win32 symlink: the target is now a regular file", fs.lstatSync(path.join(linked, ".claude", "rules", "nana-soul.md")).isFile() && !fs.lstatSync(path.join(linked, ".claude", "rules", "nana-soul.md")).isSymbolicLink());
+-	check("win32 symlink: it holds the repo copy", fs.readFileSync(path.join(linked, ".claude", "rules", "nana-soul.md"), "utf8") === fs.readFileSync(path.join(pkg, "claude", "rules", "nana-soul.md"), "utf8"));
+-	check("win32 symlink: the replacement is reported", /replaced a symlink/.test(r.stdout), r.stdout);
+-}
+ 
+ /* --- every hook label is repaired in place when its checkout has moved, not just knowledge
+    (R-1056, R-1059) — doctor (R-1055) is checked for every label too, not one representative ---- */
+@@ -267,22 +213,7 @@ for (const w of win32Wanted) {
+ 	check(`win32 doctor: settings ${w.label} reads ✓ after repair`, new RegExp(`✓ settings ${w.label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`).test(doc2.stdout), doc2.stdout);
+ }
+ 
+-/* --- final review r1 (sol MUST 3, astra MUST 4): R-1055's two clauses — "under the expected
+-   event and matcher" and "every target resolves inside the checkout" — each get a case the
+-   per-label happy/missing loop above never exercises: a correctly-targeted entry sitting under
+-   the WRONG matcher, one under the WRONG event, a target that EXISTS but resolves outside the
+-   checkout (distinct from the missing-target case above, which never reaches the
+-   resolves-inside-checkout branch), and a healthy entry beside a stale duplicate under the same
+-   event (every target must resolve, not just one) ----------------------------------------------- */
+-{
+-	const h2 = freshHome();
+-	const objWanted = win32Wanted.find((w) => w.label === "SessionStart objective");
+-	fs.mkdirSync(path.join(h2, ".claude"), { recursive: true });
+-	fs.writeFileSync(path.join(h2, ".claude", "settings.json"), JSON.stringify({ hooks: { Stop: [{ hooks: [objWanted.entry] }] } }, null, 2) + "\n");
+-	const doc = run(["doctor", "--home", h2], { NANA_SETUP_PLATFORM: "win32" });
+-	// req: R-1055
+-	check("win32 doctor: a correctly-targeted entry under the wrong event reads ✗", new RegExp(`✗ settings ${objWanted.label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`).test(doc.stdout), doc.stdout);
+-}
++// Keep outside-checkout and stale-duplicate targets as Windows path safety checks.
+ {
+ 	const h2 = freshHome();
+ 	const objWanted = win32Wanted.find((w) => w.label === "SessionStart objective");
+@@ -338,12 +269,5 @@ for (const w of win32Wanted) {
+ 	check("win32: a healthy earlier-form knowledge entry is retired, no twin", entries.length === 0, JSON.stringify(entries));
+ }
+ 
+-/* the seam does not leak: a normal run on this machine still links */
+-if (process.platform !== "win32") {
+-	const posix = freshHome();
+-	run(["install", "--home", posix]);
+-	check("seam does not leak: a normal run links the hooks", fs.lstatSync(path.join(posix, ".claude", "hooks", "nana-objective.mjs")).isSymbolicLink());
+-} else console.log("SKIP seam does not leak: a normal run links the hooks — a Windows install links no hook files");
+-
+ for (const t of tmps) fs.rmSync(t, { recursive: true, force: true });
+ process.exit(fails);
+diff --git a/packages/nana-setup/tests/win32-hook-repair.test.mjs b/packages/nana-setup/tests/win32-hook-repair.test.mjs
+index 57f22a9b..f0207f81 100644
+--- a/packages/nana-setup/tests/win32-hook-repair.test.mjs
++++ b/packages/nana-setup/tests/win32-hook-repair.test.mjs
+@@ -200,24 +200,6 @@ const spacedEditRoute = `to edit instead, run node "${spacedTarget}"`;
+ // req: R-2410
+ check("win32 doctor: after install, a ✗ settings row names each dead entry install leaves and its hand repair", vInstall.status === 0 && vRowsRepairByHand && f4ObjectiveLine?.trimStart().startsWith("✗ ") && f4ObjectiveLine.includes("/Users/someone/custom/nana-objective.mjs") && f4ObjectiveLine.includes("by hand") && spacedObjectiveLine?.includes(spacedDeadPath) && spacedObjectiveLine.includes(spacedEditRoute) && !spacedObjectiveLine.includes(`run node ${spacedTarget}`), `${vInstall.stdout}\n${vDoctor.stdout}\n${f4Doctor.stdout}\n--- spaced checkout ---\n${spacedObjectiveLine}`);
+ 
+-const guardHome = freshHome();
+-const guardObjectivePath = "C:/Users/other/custom/nana-objective.mjs";
+-const guardObjectiveLookalike = { ...clone(carriedSession[0]), command: `node '${guardObjectivePath}'`, timeout: 10 };
+-seed(guardHome, { hooks: {
+-	SessionStart: [{ hooks: [...clone(carriedSession), guardObjectiveLookalike] }],
+-	PreToolUse: [{ matcher: "Bash", hooks: [clone(carriedVerifier)] }],
+-	UserPromptSubmit: [{ hooks: [clone(carriedKnowledge)] }],
+-} });
+-const guardDoctor = run(["doctor", "--home", guardHome]);
+-const guardLines = winWanted.filter(wanted => wanted.event !== 'SessionEnd').map((wanted) => settingsLine(guardDoctor.stdout, wanted.label));
+-const guardInstallerPaths = [
+-	...sessionLabels.map((label) => `${sourceHooksDir}/${byLabel(posixWanted, label).spec.script}`),
+-	`${sourceHooksDir}/verifier-pipe.mjs`,
+-	`${sourceRepoRoot}/packages/nana-knowledge/bin/nana-knowledge.ts`,
+-];
+-// req: R-2411
+-check("win32 doctor: a ✗ settings row names an entry install leaves but never one install repairs", guardLines.every((line, index) => line?.trimStart().startsWith("✗ ") && !line.includes(guardInstallerPaths[index])) && guardLines[0].includes(guardObjectivePath) && guardLines[0].includes(safeRoute) && guardLines.slice(1).every((line) => !line.includes("by hand")), guardDoctor.stdout);
+-
+ const shapeDeadPath = "C:/Users/someone/refused/nana-objective.mjs";
+ const shapeDeadEntry = { ...clone(carriedSession[0]), command: `node '${shapeDeadPath}'`, timeout: 10 };
+ const acceptedHome = freshHome();

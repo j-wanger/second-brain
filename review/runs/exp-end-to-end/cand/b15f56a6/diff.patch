@@ -1,0 +1,306 @@
+diff --git a/docs/reviews/page-detail-2026-10-25/build-brief-4.md b/docs/reviews/page-detail-2026-10-25/build-brief-4.md
+new file mode 100644
+index 00000000..64018857
+--- /dev/null
++++ b/docs/reviews/page-detail-2026-10-25/build-brief-4.md
+@@ -0,0 +1,25 @@
++Feature: FEAT-039 · See the product and its decisions in one report. Lane page-detail. Class: ordinary. Builder: pi-worker (small lane). Build session 4.
++
++Work in the lane worktree on feat/page-detail, at 00c171ae plus the seat's commit of this brief and the pairs files. The seat's wrong-code pairs at 00c171ae went 49 of 50 red (`docs/reviews/page-detail-2026-10-25/seat-mutate-00c171ae.txt`). Pair 7 survived: it drops the two-part test from `readerKind` in `scripts/deliverables.mjs`, so a `Read by:` claim with three parts would gain a reader kind. No fixture in any test has a three-part `Read by:` claim, so nothing pins that test. This session adds one to R-2930's fixture and changes nothing else. Do not edit product code, REQUIREMENTS.md, HANDOFF.md, `docs/sessions/`, `docs/known-bugs/`, the review tools, `templates/`, `packages/nana-setup/`, any checker, or any review-folder file.
++
++Precedent:
++- packages/nana-pack/tests/product-detail.test.mjs:26-49 — R-2930's case; its `ids`, `fields` and `parts` are the three things this session changes.
++
++No private helper moves to a shared module.
++
++The task:
++1. In R-2930's case, change `ids` to seven rows (`[1, 2, 3, 4, 5, 6, 7]`).
++2. Append two lines to `fields`, after R-006's: `"Made by: R-007 · suite: make.mjs"` and `"Read by: R-007 · code: read.mjs · extra"`.
++3. Append to `parts` the expected text for R-007: `${NOT_READ_BY_CODE} · ${L.noReader}` (code makes it; its only reader claim has three parts, so it has no readable kind and code does not read it). If the rendered line differs, stop and report the actual line rather than change product code.
++4. Keep the test title, the `req: R-2930` marker, the CRLF and trailing-space rewrite, and every other clause unchanged. R-2930's row text and evidence stay.
++5. Try the red case by hand: in `scripts/deliverables.mjs`, remove the two-part condition from `readerKind`, run `npm test -- packages/nana-pack/tests/product-detail.test.mjs`, see R-2930 fail, and restore the file. Do not commit the red case.
++
++Checks before your one commit: `npm test --` with product-detail.test.mjs and requirements-deliverables.test.mjs; then `npm run test:locked` whole, with its output kept out of the worktree; `npm run map:check`; `npm run readme:check`; `node scripts/requirements-trace.mjs`; `node scripts/requirements-tree.mjs --check`; `node scripts/known-bugs.mjs --root .`; then `git status --short` must print nothing after the commit. Keep every escape sequence in test literals intact. Do not run the install check. Do not push.
++
++Seat check: `node docs/reviews/page-detail-2026-10-25/seat-titles.mjs all` must print `0 missing`.
++
++Commit once, with explicit paths: the one test file.
++
++Done: R-2930's fixture holds a three-part `Read by:` claim whose line reads not read by code with no readable reader; the test passes and fails with the two-part test removed; the full suite is green; the map, readme, trace, tree and known-bugs checks are green; the seat check prints `0 missing`; `git status --short` is empty; and the work is committed.
++
++Report (at most 8 lines after the VERDICT line): the commit sha; `git show --stat HEAD`'s summary line; the hand red case's FAIL line; the full suite's summary line; map, readme, trace, tree, known-bugs and seat-check status; any departure.
+diff --git a/docs/reviews/page-detail-2026-10-25/seat-mutate-00c171ae.txt b/docs/reviews/page-detail-2026-10-25/seat-mutate-00c171ae.txt
+new file mode 100644
+index 00000000..b6d1d4ce
+--- /dev/null
++++ b/docs/reviews/page-detail-2026-10-25/seat-mutate-00c171ae.txt
+@@ -0,0 +1,94 @@
++seat-mutate: lane page-detail, tip 00c171ae45d751e98d0721c43f55a11b9a7b18a4, table 7c36d5de8c820ed4feec2c9cc7f2ee738e18fec2f7b49cb71fcb346cb1cd820f, merge-base 3010a7ef8f1d7e6424e325efbd1130839ddd22a7, 50 pairs in 5 shards (10+10+10+10+10, round-robin, 4s apart), darwin, node v22.22.2, 2026-10-26T04:27:11.074Z
++DECLARED (seat) pairs 1 to 49 follow the must-meet's seat wrong-code list in order, one pair per item, except item 45, which splits; each names the rows the must-meet says it turns red
++DECLARED (seat) item 45 splits: 45a links each Overview artifact gap ID to its entry's capability; 45b links each Overview stale item to its entry's capability. The build appends the maker link in two places, so the item has two one-place forms
++DECLARED (seat) three pairs make one wrong behaviour with two text edits, applied in order: pair 5 adds readerClaim to the deliverables.mjs import and uses it (product-report.mjs does not import it at this tip); pair 21 first empties the detail sections loop, then inserts a copy of it right after the Reads: line loop (a move needs both, and the copy's text would make the original loop's anchor occur twice if inserted first); pair 41 puts a flow-group model back in the artifacts object and its h3/ul loop back in the Artifacts renderer
++DECLARED (expected survivor, run) pair 7: run green end to end at 00c171ae (SURVIVED, product-detail.test.mjs green after a 4 PASS baseline); R-006's `Read by: R-006 ·code: read.mjs` has no space after the separator, so the ` · ` split gives one part, parts[1] is empty and kind is "" with or without the two-part test; no R-2930 claim has three or more parts, so R-2930 is expected to stay green; the must-meet's red 'R-006' is unpinned for this mutation
++DECLARED (expected named-green, inferred) pair 28: artifactFlowLedger registers FEAT-120's live entries in A-ID order (A-001, A-002, A-005 to A-011), so registration order equals A-ID order there and R-2799 is expected to stay green; R-2932 (FEAT-001 registers A-002 then A-001) carries the pair
++DECLARED (seat) pair 38 runs product-report.test.mjs only: R-2932's entries are named after their IDs, so name order equals A-ID order there
++DECLARED (seat) pair 25 deletes the feature-ancestor walk, so R-002 under SUB-001 finds no home feature and buildReport throws a TypeError; R-2932 goes red on that throw, not on 'R-002 missing'
++DECLARED (seat) pairs 1 and 2 look up the home feature's block from model.features inside the Product branch and nest its claims (pair 1) or its artifact paragraphs (pair 2) under the item, the shape the item had before this lane
++DECLARED (seat) pair 29 is one edit in deliverables.mjs: deliverableClaims reads every capability's own field lines in place of the listing capability's. A page-only flatMap over the capabilities' claim maps would not reach CAP-51's stray R-5000 line, since deliverableClaims keeps only rows its capability lists. The edit also changes the checker's counts
++DECLARED (seat) pair 32 is one edit: a default `ages` parameter with an empty getter shadows the outer ages map inside artifactLinesFor, so every block line (direct, built-from and plain path) loses its age text and keeps its trailing separator
++DECLARED (seat) pair 39 drops the maker segments in the Artifacts renderer (value.slice(0, 1)), so both lists lose them in one edit
++DECLARED (seat) pairs 22 to 24 edit the model: the renderer draws one h3 per section the model holds, so 'always drawn' means a section with nothing under it in the model (pair 22 seeds every feature with an empty Deliverables section; pair 23 adds one when the first card section is made; pair 24 adds an empty Registered artifacts section to every feature after the card loop)
++DECLARED (seat) pair 46 names R-2931 and R-2932, the two checks in product-detail.test.mjs that render a detail view through the shipped renderer; product-report.test.mjs is not run for it because that file runs every check inside one try block, and its first vm render of a detail view with a section (R-1510's #FEAT-039 view, where R-1014's block sits) throws and ends the file, so its later detail checks (R-2542, R-2642, R-2790, R-2799 and the age rows) would print neither PASS nor FAIL and read as not reached
++DECLARED (seat) pair 49 is the one pair outside product-report.mjs and deliverables.mjs, in requirements-tree.mjs, as the must-meet names
++DECLARED (macOS) none is Windows-only, as the must-meet says
++DECLARED (product code) every pair edits product code: scripts/product-report.mjs, scripts/deliverables.mjs or, for pair 49, scripts/requirements-tree.mjs; no pair edits a test file or the ledger
++DECLARED (not expressible) none of the 49 items
++DECLARED (seat) no alsoRed is declared: the table was written before any full run. Expected UNNAMED reds (inferred, not run): pair 34 also R-2799 (A-001's card age is compared with the block line's text after its prefix, which now ends with a maker link) and R-2791 (its FEAT-091 lines must end with their age text, and now end with a maker link to FEAT-091); pair 47 also R-2542, R-2642, R-2790 and R-2799 (they find blocks by the h3's text, which innerHTML leaves empty in the stub); pair 48 also R-2799 (its card lines read text nodes); pairs 6, 7, 29 and 49 also change the tree checker, whose own test files are not run here
++[1/5] seat-mutate: lane page-detail, shard 1/5, tip 00c171ae45d751e98d0721c43f55a11b9a7b18a4, merge-base 3010a7ef8f1d7e6424e325efbd1130839ddd22a7, 10 pairs, darwin, node v22.22.2, 2026-10-26T04:27:11.843Z
++[1/5] BASELINE ok   packages/nana-pack/tests/product-detail.test.mjs (exit 0, 4 PASS, 0 FAIL, )
++[1/5] BASELINE ok   packages/nana-pack/tests/product-report.test.mjs (exit 0, 91 PASS, 0 FAIL, )
++[1/5] BASELINE ok   packages/nana-pack/tests/product-overview.test.mjs (exit 0, 9 PASS, 0 FAIL, )
++[1/5] RESULT: 10/10 red (8 exactly their named titles, 0 with a named title green, 2 with an unnamed red), 0 survived
++[2/5] seat-mutate: lane page-detail, shard 2/5, tip 00c171ae45d751e98d0721c43f55a11b9a7b18a4, merge-base 3010a7ef8f1d7e6424e325efbd1130839ddd22a7, 10 pairs, darwin, node v22.22.2, 2026-10-26T04:27:15.886Z
++[2/5] BASELINE ok   packages/nana-pack/tests/product-detail.test.mjs (exit 0, 4 PASS, 0 FAIL, )
++[2/5] BASELINE ok   packages/nana-pack/tests/product-report.test.mjs (exit 0, 91 PASS, 0 FAIL, )
++[2/5] RESULT: 9/10 red (8 exactly their named titles, 0 with a named title green, 1 with an unnamed red), 1 survived [7]
++[3/5] seat-mutate: lane page-detail, shard 3/5, tip 00c171ae45d751e98d0721c43f55a11b9a7b18a4, merge-base 3010a7ef8f1d7e6424e325efbd1130839ddd22a7, 10 pairs, darwin, node v22.22.2, 2026-10-26T04:27:19.945Z
++[3/5] BASELINE ok   packages/nana-pack/tests/product-detail.test.mjs (exit 0, 4 PASS, 0 FAIL, )
++[3/5] BASELINE ok   packages/nana-pack/tests/product-report.test.mjs (exit 0, 91 PASS, 0 FAIL, )
++[3/5] BASELINE ok   packages/nana-pack/tests/product-overview.test.mjs (exit 0, 9 PASS, 0 FAIL, )
++[3/5] RESULT: 10/10 red (8 exactly their named titles, 1 with a named title green, 1 with an unnamed red), 0 survived
++[4/5] seat-mutate: lane page-detail, shard 4/5, tip 00c171ae45d751e98d0721c43f55a11b9a7b18a4, merge-base 3010a7ef8f1d7e6424e325efbd1130839ddd22a7, 10 pairs, darwin, node v22.22.2, 2026-10-26T04:27:23.932Z
++[4/5] BASELINE ok   packages/nana-pack/tests/product-detail.test.mjs (exit 0, 4 PASS, 0 FAIL, )
++[4/5] BASELINE ok   packages/nana-pack/tests/product-report.test.mjs (exit 0, 91 PASS, 0 FAIL, )
++[4/5] BASELINE ok   packages/nana-pack/tests/product-overview.test.mjs (exit 0, 9 PASS, 0 FAIL, )
++[4/5] RESULT: 10/10 red (8 exactly their named titles, 0 with a named title green, 2 with an unnamed red), 0 survived
++[5/5] seat-mutate: lane page-detail, shard 5/5, tip 00c171ae45d751e98d0721c43f55a11b9a7b18a4, merge-base 3010a7ef8f1d7e6424e325efbd1130839ddd22a7, 10 pairs, darwin, node v22.22.2, 2026-10-26T04:27:28.025Z
++[5/5] BASELINE ok   packages/nana-pack/tests/product-detail.test.mjs (exit 0, 4 PASS, 0 FAIL, )
++[5/5] BASELINE ok   packages/nana-pack/tests/product-report.test.mjs (exit 0, 91 PASS, 0 FAIL, )
++[5/5] BASELINE ok   packages/nana-pack/tests/product-overview.test.mjs (exit 0, 9 PASS, 0 FAIL, )
++[5/5] RESULT: 10/10 red (10 exactly their named titles, 0 with a named title green, 0 with an unnamed red), 0 survived
++RED 1 the Product item still nests ul.deliverable-claims — 1/1 named: /^R-2930: /; UNNAMED red: [product-detail.test.mjs] R-2931: a Product view deliverable line ends with the largest day count of the artifacts it names, or why it …; 2 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 2 the Product item keeps its artifact paragraphs — 1/1 named: /^R-2930: /; UNNAMED red: [product-detail.test.mjs] R-2931: a Product view deliverable line ends with the largest day count of the artifacts it names, or why it …; 2 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 3 reader kinds sorted — 1/1 named: /^R-2930: /; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 4 reader kinds not deduplicated — 1/1 named: /^R-2930: /; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 5 the page builds reader kinds with readerClaim(claim.text) in place of claim.readerKind — 1/1 named: /^R-2930: /; 1 FAIL total (1 file changed, 2 insertions(+), 2 deletions(-))
++RED 6 readerKind set without the non-empty detail test — 2/2 named: /^R-2930: / | /^R-2542: /; 2 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++GREEN 7 readerKind set without the two-part test — SURVIVED
++RED 8 parked from the presence of a Parked: line — 1/1 named: /^R-2930: /; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 9 parked from any Parked: line on a row code does not make and read — 1/1 named: /^R-2930: /; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 10 parked never printed — 1/1 named: /^R-2930: /; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 11 marks dropped from the Product line — 2/2 named: /^R-2930: / | /^R-2542: /; UNNAMED red: [product-report.test.mjs] R-2642: a deliverable's block on its home feature's detail view lists its Parked line among its claims in led…; 3 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 12 the smallest day count in place of the largest — 1/1 named: /^R-2931: /; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 13 built-from entries counted as named — 1/1 named: /^R-2931: /; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 14 plural replaced by `${days} days` — 1/1 named: /^R-2931: /; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 15 age not measured and age unknown swapped — 1/1 named: /^R-2931: /; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 16 plain paths left out of the named set — 1/1 named: /^R-2931: /; 1 FAIL total (1 file changed, 1 deletion(-))
++RED 17 any unmeasured named artifact gives age unknown even with days — 1/1 named: /^R-2931: /; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 18 the day test written as truthiness, so 0 days reads as no day count — 1/1 named: /^R-2931: /; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 19 dead IDs skipped from the named set — 1/1 named: /^R-2931: /; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 20 blocks in row-table order — 1/1 named: /^R-2932: /; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 21 the sections rendered right after the Reads: line — 1/1 named: /^R-2932: /; 1 FAIL total (1 file changed, 2 insertions(+), 2 deletions(-))
++RED 22 the Deliverables heading always drawn — 1/1 named: /^R-2932: /; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 23 the Deliverables heading drawn when the feature has blocks or cards — 1/1 named: /^R-2932: /; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 24 the Registered artifacts heading always drawn — 1/1 named: /^R-2932: /; 1 FAIL total (1 file changed, 1 insertion(+))
++RED 25 home taken from the row's own heading, not its feature ancestor — 1/1 named: /^R-2932: /; 1 FAIL total (1 file changed, 1 deletion(-))
++RED 26 blocks also drawn on features that share the row — 2/2 named: /^R-2932: / | /^R-2542: /; 2 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 27 cards rendered before the blocks — 1/1 named: /^R-2932: /; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 28 cards in registration order — 1/2 named: /^R-2932: /; named but GREEN: /^R-2799: /; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 29 claims gathered from every capability span — 1/1 named: /^R-2542: /; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 30 Parked: claims dropped from the block — 1/1 named: /^R-2642: /; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 31 block artifact lines dropped — 9/9 named: /^R-2931: / | /^R-2790: / | /^R-2799: / | /^R-2544: / | /^R-2545: / | /^R-2744: / | /^R-2745: / | /^R-2791: / | /^R-2792: /; 9 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 32 block artifact lines drop their age — 9/9 named: /^R-2931: / | /^R-2790: / | /^R-2799: / | /^R-2544: / | /^R-2545: / | /^R-2744: / | /^R-2745: / | /^R-2791: / | /^R-2792: /; 9 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 33 the block line drops the maker link — 1/1 named: /^R-2790: /; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 34 the maker link added to every direct block line, own entries included — 1/1 named: /^R-2790: /; UNNAMED red: [product-report.test.mjs] R-2791: an unageable entry shows age not measured with its class, and the page is the same whatever the store… | [product-report.test.mjs] R-2799: each maker feature's detail view shows a card per live entry it registers with its class, location, a…; 3 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 35 cards still drawn on the Artifacts view — 2/2 named: /^R-2799: / | /^R-2801: /; 2 FAIL total (1 file changed, 1 insertion(+))
++RED 36 cards drawn on every feature's page — 2/2 named: /^R-2799: / | /^R-2932: /; 2 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 37 the card keeps its Made in self link — 1/1 named: /^R-2799: /; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 38 cards sorted by name — 1/1 named: /^R-2799: /; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 39 Artifacts list items without the maker link — 1/1 named: /^R-2801: /; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 40 Artifacts list items link the first reading feature in place of the maker — 1/1 named: /^R-2801: /; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 41 flow groups kept in the model and drawn — 1/1 named: /^R-2801: /; 1 FAIL total (1 file changed, 2 insertions(+))
++RED 42 the second list drops the manual reason — 1/1 named: /^R-2801: /; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 43 Overview artifact gap IDs without the maker link — 1/1 named: /^R-2923: /; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 44 Overview stale items without the maker link — 1/1 named: /^R-2924: /; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 45a Overview gap IDs link the entry's capability in place of its maker feature — 1/1 named: /^R-2923: /; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 45b Overview stale items link the entry's capability in place of its maker feature — 1/1 named: /^R-2924: /; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 46 renderInto reads DETAIL_HEADINGS from module scope — 2/2 named: /^R-2931: / | /^R-2932: /; 2 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 47 a block heading drawn with innerHTML — 1/1 named: /^renderer inserts all dynamic strings only through text nodes/; UNNAMED red: [product-report.test.mjs] R-2542: a deliverable lists its own capability's maker and reader claims in ledger order with the checker's c… | [product-report.test.mjs] R-2642: a deliverable's block on its home feature's detail view lists its Parked line among its claims in led… | [product-report.test.mjs] R-2790: each deliverable shows its named artifacts with their ages, what its output is built from, or that no… | [product-report.test.mjs] R-2799: each maker feature's detail view shows a card per live entry it registers with its class, location, a…; 5 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 48 a card line drawn with innerHTML — 1/1 named: /^renderer inserts all dynamic strings only through text nodes/; UNNAMED red: [product-report.test.mjs] R-2799: each maker feature's detail view shows a card per live entry it registers with its class, location, a…; 2 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED 49 the tree checker prints its deliverable lines with console.error — 2/2 named: /^R-2933: / | /^R-2543: /; 2 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RESULT: 49/50 red (42 exactly their named titles, 1 with a named title green, 6 with an unnamed red), 1 survived [7], across 5 shards
+diff --git a/docs/reviews/page-detail-2026-10-25/seat-mutate.mjs b/docs/reviews/page-detail-2026-10-25/seat-mutate.mjs
+new file mode 100644
+index 00000000..25941233
+--- /dev/null
++++ b/docs/reviews/page-detail-2026-10-25/seat-mutate.mjs
+@@ -0,0 +1,169 @@
++#!/usr/bin/env node
++// Seat wrong-code pairs for lane page-detail (ordinary class), written for the seat 2026-10-26 at build tip 00c171ae.
++// They follow the must-meet's "Seat wrong-code pairs" list (items 1 to 49; item 45 splits into a and b because the Overview builds its gap IDs and its stale items in two places).
++// Run from the lane worktree root:
++//   SEAT_MUTATE_OUT=<file> node docs/reviews/page-detail-2026-10-25/seat-mutate.mjs
++import { runMutations } from "../../../packages/nana-pack/lib/mutation-runner.mjs";
++
++const PRM = "scripts/product-report.mjs";
++const DM = "scripts/deliverables.mjs";
++const RTM = "scripts/requirements-tree.mjs";
++const PD = "packages/nana-pack/tests/product-detail.test.mjs";
++const PO = "packages/nana-pack/tests/product-overview.test.mjs";
++const PR = "packages/nana-pack/tests/product-report.test.mjs";
++const R_2930 = /^R-2930: /; // R-2930
++const R_2931 = /^R-2931: /; // R-2931
++const R_2932 = /^R-2932: /; // R-2932
++const R_2933 = /^R-2933: /; // R-2933
++const R_2923 = /^R-2923: /; // R-2923 (product-overview.test.mjs)
++const R_2924 = /^R-2924: /; // R-2924 (product-overview.test.mjs)
++const R_2542 = /^R-2542: /; // R-2542 (product-report.test.mjs)
++const R_2543 = /^R-2543: /; // R-2543 (product-report.test.mjs)
++const R_2544 = /^R-2544: /; // R-2544 (product-report.test.mjs)
++const R_2545 = /^R-2545: /; // R-2545 (product-report.test.mjs)
++const R_2642 = /^R-2642: /; // R-2642 (product-report.test.mjs)
++const R_2744 = /^R-2744: /; // R-2744 (product-report.test.mjs)
++const R_2745 = /^R-2745: /; // R-2745 (product-report.test.mjs)
++const R_2790 = /^R-2790: /; // R-2790 (product-report.test.mjs)
++const R_2791 = /^R-2791: /; // R-2791 (product-report.test.mjs)
++const R_2792 = /^R-2792: /; // R-2792 (product-report.test.mjs)
++const R_2799 = /^R-2799: /; // R-2799 (product-report.test.mjs)
++const R_2801 = /^R-2801: /; // R-2801 (product-report.test.mjs)
++const R_1019_TEXT = /^renderer inserts all dynamic strings only through text nodes/; // R-1019 (product-report.test.mjs)
++const AGE_ROWS = [R_2544, R_2545, R_2744, R_2745, R_2791, R_2792];
++const one = (file, anchor, replacement) => ({ file, anchor, replacement, times: 1 });
++
++// The source text at 00c171ae (plain strings, so `${...}` here is the product code's own template text).
++// Product view item and the home feature's block, looked up inside the Product branch (pairs 1 and 2).
++const PRODUCT_ITEM = "renderSegments(item, deliverable.segments);";
++const HOME_BLOCK = 'const block = model.features.find((owner) => owner.id === deliverable.home.id)?.detailSections?.flatMap((section) => section.blocks ?? []).find((candidate) => candidate.heading.startsWith(`${deliverable.id} · `));';
++// Reader part (pairs 3 to 5).
++const READERS_SET = "[...new Set(rowClaims.map((claim) => claim.readerKind).filter((kind) => kind !== null))]";
++const READERS_LIST = "rowClaims.map((claim) => claim.readerKind).filter((kind) => kind !== null)";
++const IMPORT_DELIVERABLES = 'deliverableClaims, deliverableCodeState, deliverableReport } from "./deliverables.mjs";';
++// deliverables.mjs readerKind (pairs 6 and 7).
++const READER_KIND_DETAIL = "READER_SET.has(kind) && detail.length > 0 ? kind : null;";
++const READER_KIND_PARTS = 'const readerKind = field.label === "Read by" && parts.length === 2 && ';
++// Parked part and marks (pairs 8 to 11).
++const PARKED = "const parked = !(codeState.madeByCode && codeState.readByCode) && !gapRows.includes(id);";
++const PARKED_PART = '${parked ? ` · ${OVERVIEW_LABELS.parked}` : ""}';
++const MARKS_PART = '${marks.map((mark) => ` · ${mark}`).join("")}';
++// Age part (pairs 12 to 19).
++const DAYS_RETURN = 'if (days.length) return plural(Math.max(...days), "day");';
++const NAMED_REGISTRY = '...(claim.registryKind === "artifact" ? claim.registryIds.map((id) => `registry:${id}`) : []),';
++const NAMED_PATH = "      ...(claim.artifact ? [`path:${claim.artifact}`] : []),\n";
++const DAYS_FILTER = "const days = named.filter((key) => ageDays.has(key)).map((key) => ageDays.get(key));";
++const UNMEASURED_PICK = "? OVERVIEW_LABELS.notMeasured : OVERVIEW_LABELS.unknown;";
++// Detail sections (pairs 20 to 28, 30, 31, 36, 46 to 48).
++const BLOCK_PUSH = "section.blocks.push({ heading, claims: rowClaims.map(({ label, text }) => ({ label, text })), artifactLines: artifactLinesFor(rowClaims, homeFeature.id) });";
++const READS_LINE_END = 'cls(p, "feature-artifact-line"); renderSegments(p, line.segments); }';
++const SECTIONS_LOOP = "for (const section of feature.detailSections ?? []) {";
++const SECTIONS_COPY = [
++	"for (const section of feature.detailSections ?? []) { el(\"h3\", section.heading, root);",
++	" for (const block of section.blocks ?? []) { const article = el(\"article\", undefined, root); cls(article, \"deliverable-block\"); el(\"h3\", block.heading, article);",
++	" if (block.claims.length) { const claims = el(\"ul\", undefined, article); cls(claims, \"deliverable-claims\"); for (const claim of block.claims) { const item = el(\"li\", undefined, claims); text(item, `${claim.label}: ${claim.text}`); } }",
++	" for (const line of block.artifactLines) { const p = el(\"p\", undefined, article); cls(p, \"deliverable-artifact\"); renderSegments(p, line); } }",
++	" for (const entry of section.cards ?? []) { const card = el(\"article\", undefined, root); cls(card, \"artifact-entry-card\"); el(\"h3\", entry.heading, card); for (const line of entry.lines) { const p = el(\"p\", undefined, card); renderSegments(p, line.segments); } } }",
++].join("");
++const HOME_WALK = '      while (homeHeading && !homeHeading.id.startsWith("FEAT-")) homeHeading = homeHeading.parent;\n';
++const CARD_PUSH = "section.cards.push({ heading: `${entry.id} · ${entry.name}`, lines });";
++const CARDS_END = "    }\n    artifacts = {\n      hasRegistry: true,";
++const CARD_LINE = 'for (const line of entry.lines) { const p = el("p", undefined, card); renderSegments(p, line.segments); }';
++const CARD_MADE_BY = "{ segments: [{ text: `Made by: ${entry.run}: ${makerDetail}` }] },";
++const CARD_MADE_IN = "{ segments: [{ text: \"Made in: \" }, featureSegment(entry.featureId, `${entry.featureId} · ${featureHeadingById.get(entry.featureId).label}`), { text: ` · ${entry.run}: ${makerDetail}` }] },";
++// Block artifact lines (pairs 32 to 34).
++const BLOCK_MAKER = "...(entry.featureId !== homeId ? makerSegments(entry) : [])";
++// Artifacts view (pairs 35, 39 to 42).
++const LIST_ITEMS_END = 'renderSegments(item, value); }\n      }\n';
++const CARDS_ON_ARTIFACTS = "      for (const owner of model.features) for (const section of owner.detailSections ?? []) for (const entry of section.cards ?? []) { const card = el(\"article\", undefined, root); cls(card, \"artifact-entry-card\"); el(\"h3\", entry.heading, card); for (const line of entry.lines) { const p = el(\"p\", undefined, card); renderSegments(p, line.segments); } }\n";
++const LIST_ITEM = 'for (const value of listModel.items) { const item = el("li", undefined, list); renderSegments(item, value); }';
++const MANUAL_ITEM_END = "· manual: ${entry.reason}` }, ...makerSegments(entry)]);";
++const MANUAL_REASON = " · manual: ${entry.reason}`";
++const LISTS_LOOP = "      for (const listModel of model.artifacts.lists) {";
++const FLOW_RENDER = "      for (const group of model.artifacts.flowGroups ?? []) { const heading = el(\"h3\", group.heading, root); cls(heading, \"artifact-flow-pair\"); const list = el(\"ul\", undefined, root); for (const flow of group.lines) { const item = el(\"li\", undefined, list); cls(item, \"artifact-flow-line\"); renderSegments(item, flow.segments); } }\n";
++const EMPTY_TEXT_NULL = "      emptyText: null,\n";
++const FLOW_MODEL = "      flowGroups: (() => { const groups = new Map(); for (const entry of liveEntries) for (const read of reads.reads.filter((item) => item.id === entry.id && item.capabilityId !== entry.capabilityId)) { const key = `${entry.capabilityId} → ${read.capabilityId}`; if (!groups.has(key)) groups.set(key, { heading: key, lines: [] }); groups.get(key).lines.push({ segments: [{ text: `${entry.run} · ${entry.id} · ${entry.name} · ` }, featureSegment(entry.featureId), { text: \" → \" }, featureSegment(read.featureId)] }); } return [...groups.values()]; })(),\n";
++// Overview maker links (pairs 43 to 45b).
++const GAP_ID = "{ text: id }, ...makerSegments(registry.byId.get(id))]";
++const STALE_ITEM_END = "days` }, ...makerSegments(entry)])";
++// requirements-tree.mjs deliverable lines (pair 49).
++const CHECKER_LINES = "for (const line of deliverableReportLines(parsed, ledgerFolder)) console.log(line);";
++// deliverables.mjs claim gathering (pair 29): the deliverableClaims loop, two-space indented, with its next line so the four-space loop in deliverableFieldLinesByRow does not match.
++const CLAIMS_LOOP = "  for (const field of ownFieldLines(parsed, capability, DELIVERABLE_LABELS)) {\n    const row = ROW_AT_START";
++const CLAIMS_LOOP_ALL = "  for (const field of parsed.headings.filter((heading) => heading.id?.startsWith(\"CAP-\")).flatMap((heading) => ownFieldLines(parsed, heading, DELIVERABLE_LABELS))) {\n    const row = ROW_AT_START";
++
++const DECLARED = [
++	"(seat) pairs 1 to 49 follow the must-meet's seat wrong-code list in order, one pair per item, except item 45, which splits; each names the rows the must-meet says it turns red",
++	"(seat) item 45 splits: 45a links each Overview artifact gap ID to its entry's capability; 45b links each Overview stale item to its entry's capability. The build appends the maker link in two places, so the item has two one-place forms",
++	"(seat) three pairs make one wrong behaviour with two text edits, applied in order: pair 5 adds readerClaim to the deliverables.mjs import and uses it (product-report.mjs does not import it at this tip); pair 21 first empties the detail sections loop, then inserts a copy of it right after the Reads: line loop (a move needs both, and the copy's text would make the original loop's anchor occur twice if inserted first); pair 41 puts a flow-group model back in the artifacts object and its h3/ul loop back in the Artifacts renderer",
++	"(expected survivor, run) pair 7: run green end to end at 00c171ae (SURVIVED, product-detail.test.mjs green after a 4 PASS baseline); R-006's `Read by: R-006 ·code: read.mjs` has no space after the separator, so the ` · ` split gives one part, parts[1] is empty and kind is \"\" with or without the two-part test; no R-2930 claim has three or more parts, so R-2930 is expected to stay green; the must-meet's red 'R-006' is unpinned for this mutation",
++	"(expected named-green, inferred) pair 28: artifactFlowLedger registers FEAT-120's live entries in A-ID order (A-001, A-002, A-005 to A-011), so registration order equals A-ID order there and R-2799 is expected to stay green; R-2932 (FEAT-001 registers A-002 then A-001) carries the pair",
++	"(seat) pair 38 runs product-report.test.mjs only: R-2932's entries are named after their IDs, so name order equals A-ID order there",
++	"(seat) pair 25 deletes the feature-ancestor walk, so R-002 under SUB-001 finds no home feature and buildReport throws a TypeError; R-2932 goes red on that throw, not on 'R-002 missing'",
++	"(seat) pairs 1 and 2 look up the home feature's block from model.features inside the Product branch and nest its claims (pair 1) or its artifact paragraphs (pair 2) under the item, the shape the item had before this lane",
++	"(seat) pair 29 is one edit in deliverables.mjs: deliverableClaims reads every capability's own field lines in place of the listing capability's. A page-only flatMap over the capabilities' claim maps would not reach CAP-51's stray R-5000 line, since deliverableClaims keeps only rows its capability lists. The edit also changes the checker's counts",
++	"(seat) pair 32 is one edit: a default `ages` parameter with an empty getter shadows the outer ages map inside artifactLinesFor, so every block line (direct, built-from and plain path) loses its age text and keeps its trailing separator",
++	"(seat) pair 39 drops the maker segments in the Artifacts renderer (value.slice(0, 1)), so both lists lose them in one edit",
++	"(seat) pairs 22 to 24 edit the model: the renderer draws one h3 per section the model holds, so 'always drawn' means a section with nothing under it in the model (pair 22 seeds every feature with an empty Deliverables section; pair 23 adds one when the first card section is made; pair 24 adds an empty Registered artifacts section to every feature after the card loop)",
++	"(seat) pair 46 names R-2931 and R-2932, the two checks in product-detail.test.mjs that render a detail view through the shipped renderer; product-report.test.mjs is not run for it because that file runs every check inside one try block, and its first vm render of a detail view with a section (R-1510's #FEAT-039 view, where R-1014's block sits) throws and ends the file, so its later detail checks (R-2542, R-2642, R-2790, R-2799 and the age rows) would print neither PASS nor FAIL and read as not reached",
++	"(seat) pair 49 is the one pair outside product-report.mjs and deliverables.mjs, in requirements-tree.mjs, as the must-meet names",
++	"(macOS) none is Windows-only, as the must-meet says",
++	"(product code) every pair edits product code: scripts/product-report.mjs, scripts/deliverables.mjs or, for pair 49, scripts/requirements-tree.mjs; no pair edits a test file or the ledger",
++	"(not expressible) none of the 49 items",
++	"(seat) no alsoRed is declared: the table was written before any full run. Expected UNNAMED reds (inferred, not run): pair 34 also R-2799 (A-001's card age is compared with the block line's text after its prefix, which now ends with a maker link) and R-2791 (its FEAT-091 lines must end with their age text, and now end with a maker link to FEAT-091); pair 47 also R-2542, R-2642, R-2790 and R-2799 (they find blocks by the h3's text, which innerHTML leaves empty in the stub); pair 48 also R-2799 (its card lines read text nodes); pairs 6, 7, 29 and 49 also change the tree checker, whose own test files are not run here",
++];
++
++const PAIRS = [
++	{ n: "1", name: "the Product item still nests ul.deliverable-claims", edits: [one(PRM, PRODUCT_ITEM, `${PRODUCT_ITEM} { ${HOME_BLOCK} if (block?.claims.length) { const claims = el("ul", undefined, item); cls(claims, "deliverable-claims"); for (const claim of block.claims) { const line = el("li", undefined, claims); text(line, \`\${claim.label}: \${claim.text}\`); } } }`)], tests: [PD], expectRed: [R_2930] },
++	{ n: "2", name: "the Product item keeps its artifact paragraphs", edits: [one(PRM, PRODUCT_ITEM, `${PRODUCT_ITEM} { ${HOME_BLOCK} for (const line of block?.artifactLines ?? []) { const p = el("p", undefined, item); cls(p, "deliverable-artifact"); renderSegments(p, line); } }`)], tests: [PD], expectRed: [R_2930] },
++	{ n: "3", name: "reader kinds sorted", edits: [one(PRM, `${READERS_SET};`, `${READERS_SET}.sort();`)], tests: [PD], expectRed: [R_2930] },
++	{ n: "4", name: "reader kinds not deduplicated", edits: [one(PRM, READERS_SET, READERS_LIST)], tests: [PD], expectRed: [R_2930] },
++	{ n: "5", name: "the page builds reader kinds with readerClaim(claim.text) in place of claim.readerKind", edits: [one(PRM, IMPORT_DELIVERABLES, IMPORT_DELIVERABLES.replace("deliverableReport }", "deliverableReport, readerClaim }")), one(PRM, READERS_LIST, 'rowClaims.filter((claim) => claim.label === "Read by").map((claim) => readerClaim(claim.text)).filter((reader) => reader.known && reader.detail).map((reader) => reader.kind)')], tests: [PD], expectRed: [R_2930] },
++	{ n: "6", name: "readerKind set without the non-empty detail test", edits: [one(DM, READER_KIND_DETAIL, "READER_SET.has(kind) ? kind : null;")], tests: [PD, PR], expectRed: [R_2930, R_2542] },
++	{ n: "7", name: "readerKind set without the two-part test", edits: [one(DM, READER_KIND_PARTS, 'const readerKind = field.label === "Read by" && ')], tests: [PD], expectRed: [R_2930] },
++	{ n: "8", name: "parked from the presence of a Parked: line", edits: [one(PRM, PARKED, 'const parked = rowClaims.some((claim) => claim.label === "Parked");')], tests: [PD], expectRed: [R_2930] },
++	{ n: "9", name: "parked from any Parked: line on a row code does not make and read", edits: [one(PRM, PARKED, 'const parked = !(codeState.madeByCode && codeState.readByCode) && rowClaims.some((claim) => claim.label === "Parked");')], tests: [PD], expectRed: [R_2930] },
++	{ n: "10", name: "parked never printed", edits: [one(PRM, PARKED_PART, "")], tests: [PD], expectRed: [R_2930] },
++	{ n: "11", name: "marks dropped from the Product line", edits: [one(PRM, MARKS_PART, "")], tests: [PD, PR], expectRed: [R_2930, R_2542] },
++	{ n: "12", name: "the smallest day count in place of the largest", edits: [one(PRM, "Math.max(...days)", "Math.min(...days)")], tests: [PD], expectRed: [R_2931] },
++	{ n: "13", name: "built-from entries counted as named", edits: [one(PRM, NAMED_REGISTRY, NAMED_REGISTRY.replace('claim.registryKind === "artifact" ?', "claim.registryKind ?"))], tests: [PD], expectRed: [R_2931] },
++	{ n: "14", name: "plural replaced by `${days} days`", edits: [one(PRM, 'plural(Math.max(...days), "day")', "`${Math.max(...days)} days`")], tests: [PD], expectRed: [R_2931] },
++	{ n: "15", name: "age not measured and age unknown swapped", edits: [one(PRM, UNMEASURED_PICK, "? OVERVIEW_LABELS.unknown : OVERVIEW_LABELS.notMeasured;")], tests: [PD], expectRed: [R_2931] },
++	{ n: "16", name: "plain paths left out of the named set", edits: [one(PRM, NAMED_PATH, "")], tests: [PD], expectRed: [R_2931] },
++	{ n: "17", name: "any unmeasured named artifact gives age unknown even with days", edits: [one(PRM, DAYS_RETURN, `if (named.some((key) => !ageDays.has(key))) return OVERVIEW_LABELS.unknown; ${DAYS_RETURN}`)], tests: [PD], expectRed: [R_2931] },
++	{ n: "18", name: "the day test written as truthiness, so 0 days reads as no day count", edits: [one(PRM, DAYS_FILTER, "const days = named.filter((key) => ageDays.get(key)).map((key) => ageDays.get(key));")], tests: [PD], expectRed: [R_2931] },
++	{ n: "19", name: "dead IDs skipped from the named set", edits: [one(PRM, NAMED_REGISTRY, NAMED_REGISTRY.replace("claim.registryIds.map(", "claim.registryIds.filter((id) => registry.byId.get(id)?.live).map("))], tests: [PD], expectRed: [R_2931] },
++	{ n: "20", name: "blocks in row-table order", edits: [one(PRM, BLOCK_PUSH, `${BLOCK_PUSH} section.blocks.sort((left, right) => rows.findIndex((item) => left.heading.startsWith(\`\${item.id} · \`)) - rows.findIndex((item) => right.heading.startsWith(\`\${item.id} · \`)));`)], tests: [PD], expectRed: [R_2932] },
++	{ n: "21", name: "the sections rendered right after the Reads: line", edits: [one(PRM, SECTIONS_LOOP, "for (const section of []) {"), one(PRM, READS_LINE_END, `${READS_LINE_END} ${SECTIONS_COPY}`)], tests: [PD], expectRed: [R_2932] },
++	{ n: "22", name: "the Deliverables heading always drawn", edits: [one(PRM, "detailSections: [], ", "detailSections: [{ heading: DETAIL_HEADINGS.deliverables, blocks: [] }], ")], tests: [PD], expectRed: [R_2932] },
++	{ n: "23", name: "the Deliverables heading drawn when the feature has blocks or cards", edits: [one(PRM, "if (!section) { section = { heading: DETAIL_HEADINGS.artifacts, cards: [] }; maker.detailSections.push(section); }", "if (!section) { if (!maker.detailSections.some((item) => item.blocks)) maker.detailSections.push({ heading: DETAIL_HEADINGS.deliverables, blocks: [] }); section = { heading: DETAIL_HEADINGS.artifacts, cards: [] }; maker.detailSections.push(section); }")], tests: [PD], expectRed: [R_2932] },
++	{ n: "24", name: "the Registered artifacts heading always drawn", edits: [one(PRM, CARDS_END, CARDS_END.replace("    artifacts = {", "    for (const item of features) if (!item.detailSections.some((candidate) => candidate.cards)) item.detailSections.push({ heading: DETAIL_HEADINGS.artifacts, cards: [] });\n    artifacts = {"))], tests: [PD], expectRed: [R_2932] },
++	{ n: "25", name: "home taken from the row's own heading, not its feature ancestor", edits: [one(PRM, HOME_WALK, "")], tests: [PD], expectRed: [R_2932] },
++	{ n: "26", name: "blocks also drawn on features that share the row", edits: [one(PRM, BLOCK_PUSH, `${BLOCK_PUSH} for (const sharer of features.filter((item) => item.shared.includes(id))) { let shared = sharer.detailSections.find((item) => item.blocks); if (!shared) { shared = { heading: DETAIL_HEADINGS.deliverables, blocks: [] }; sharer.detailSections.push(shared); } shared.blocks.push({ heading, claims: rowClaims.map(({ label, text }) => ({ label, text })), artifactLines: artifactLinesFor(rowClaims, homeFeature.id) }); }`)], tests: [PD, PR], expectRed: [R_2932, R_2542] },
++	{ n: "27", name: "cards rendered before the blocks", edits: [one(PRM, SECTIONS_LOOP, "for (const section of [...(feature.detailSections ?? [])].reverse()) {")], tests: [PD], expectRed: [R_2932] },
++	{ n: "28", name: "cards in registration order", edits: [one(PRM, "    for (const entry of liveEntries) {", "    for (const entry of registry.entries.filter((item) => item.live)) {")], tests: [PD, PR], expectRed: [R_2932, R_2799] },
++	{ n: "29", name: "claims gathered from every capability span", edits: [one(DM, CLAIMS_LOOP, CLAIMS_LOOP_ALL)], tests: [PR], expectRed: [R_2542] },
++	{ n: "30", name: "Parked: claims dropped from the block", edits: [one(PRM, "section.blocks.push({ heading, claims: rowClaims.map(", 'section.blocks.push({ heading, claims: rowClaims.filter((claim) => claim.label !== "Parked").map(')], tests: [PR], expectRed: [R_2642] },
++	{ n: "31", name: "block artifact lines dropped", edits: [one(PRM, "artifactLines: artifactLinesFor(rowClaims, homeFeature.id) });", "artifactLines: [] });")], tests: [PD, PR], expectRed: [R_2931, R_2790, R_2799, ...AGE_ROWS] },
++	{ n: "32", name: "block artifact lines drop their age", edits: [one(PRM, "const artifactLinesFor = (claims, homeId) => {", 'const artifactLinesFor = (claims, homeId, ages = { get: () => "" }) => {')], tests: [PD, PR], expectRed: [R_2931, R_2790, R_2799, ...AGE_ROWS] },
++	{ n: "33", name: "the block line drops the maker link", edits: [one(PRM, `, ${BLOCK_MAKER}`, "")], tests: [PR], expectRed: [R_2790] },
++	{ n: "34", name: "the maker link added to every direct block line, own entries included", edits: [one(PRM, BLOCK_MAKER, "...makerSegments(entry)")], tests: [PR], expectRed: [R_2790] },
++	{ n: "35", name: "cards still drawn on the Artifacts view", edits: [one(PRM, LIST_ITEMS_END, `${LIST_ITEMS_END}${CARDS_ON_ARTIFACTS}`)], tests: [PR], expectRed: [R_2799, R_2801] },
++	{ n: "36", name: "cards drawn on every feature's page", edits: [one(PRM, CARD_PUSH, `${CARD_PUSH} for (const other of features) { let own = other.detailSections.find((item) => item.cards); if (!own) { own = { heading: DETAIL_HEADINGS.artifacts, cards: [] }; other.detailSections.push(own); } if (own !== section) own.cards.push({ heading: \`\${entry.id} · \${entry.name}\`, lines }); }`)], tests: [PD, PR], expectRed: [R_2799, R_2932] },
++	{ n: "37", name: "the card keeps its Made in self link", edits: [one(PRM, CARD_MADE_BY, CARD_MADE_IN)], tests: [PR], expectRed: [R_2799] },
++	{ n: "38", name: "cards sorted by name", edits: [one(PRM, "    for (const entry of liveEntries) {", "    for (const entry of [...liveEntries].sort((left, right) => left.name.localeCompare(right.name))) {")], tests: [PR], expectRed: [R_2799] },
++	{ n: "39", name: "Artifacts list items without the maker link", edits: [one(PRM, LIST_ITEM, LIST_ITEM.replace("renderSegments(item, value);", "renderSegments(item, value.slice(0, 1));"))], tests: [PR], expectRed: [R_2801] },
++	{ n: "40", name: "Artifacts list items link the first reading feature in place of the maker", edits: [one(PRM, MANUAL_ITEM_END, '· manual: ${entry.reason}` }, { text: " · made in " }, featureSegment(reads.reads.find((read) => read.id === entry.id)?.featureId ?? entry.featureId)]);')], tests: [PR], expectRed: [R_2801] },
++	{ n: "41", name: "flow groups kept in the model and drawn", edits: [one(PRM, EMPTY_TEXT_NULL, `${EMPTY_TEXT_NULL}${FLOW_MODEL}`), one(PRM, LISTS_LOOP, `${FLOW_RENDER}${LISTS_LOOP}`)], tests: [PR], expectRed: [R_2801] },
++	{ n: "42", name: "the second list drops the manual reason", edits: [one(PRM, MANUAL_REASON, "`")], tests: [PR], expectRed: [R_2801] },
++	{ n: "43", name: "Overview artifact gap IDs without the maker link", edits: [one(PRM, GAP_ID, "{ text: id }]")], tests: [PO], expectRed: [R_2923] },
++	{ n: "44", name: "Overview stale items without the maker link", edits: [one(PRM, STALE_ITEM_END, "days` }])")], tests: [PO], expectRed: [R_2924] },
++	{ n: "45a", name: "Overview gap IDs link the entry's capability in place of its maker feature", edits: [one(PRM, GAP_ID, '{ text: id }, { text: " · made in " }, featureSegment(registry.byId.get(id).capabilityId)]')], tests: [PO], expectRed: [R_2923] },
++	{ n: "45b", name: "Overview stale items link the entry's capability in place of its maker feature", edits: [one(PRM, STALE_ITEM_END, 'days` }, { text: " · made in " }, featureSegment(entry.capabilityId)])')], tests: [PO], expectRed: [R_2924] },
++	{ n: "46", name: "renderInto reads DETAIL_HEADINGS from module scope", edits: [one(PRM, 'el("h3", section.heading, root);', 'el("h3", section.blocks ? DETAIL_HEADINGS.deliverables : DETAIL_HEADINGS.artifacts, root);')], tests: [PD], expectRed: [R_2931, R_2932] },
++	{ n: "47", name: "a block heading drawn with innerHTML", edits: [one(PRM, 'cls(article, "deliverable-block"); el("h3", block.heading, article);', 'cls(article, "deliverable-block"); el("h3", undefined, article).innerHTML = block.heading;')], tests: [PR], expectRed: [R_1019_TEXT] },
++	{ n: "48", name: "a card line drawn with innerHTML", edits: [one(PRM, CARD_LINE, 'for (const line of entry.lines) { const p = el("p", undefined, card); p.innerHTML = line.segments.map((segment) => segment.text ?? segment.feature.label).join(""); }')], tests: [PR], expectRed: [R_1019_TEXT] },
++	{ n: "49", name: "the tree checker prints its deliverable lines with console.error", edits: [one(RTM, CHECKER_LINES, CHECKER_LINES.replace("console.log(line)", "console.error(line)"))], tests: [PD, PR], expectRed: [R_2933, R_2543] },
++];
++
++process.exitCode = await runMutations({ lane: "page-detail", self: import.meta.url, tip: "00c171ae", declared: DECLARED, pairs: PAIRS });

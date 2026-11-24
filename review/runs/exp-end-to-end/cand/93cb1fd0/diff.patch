@@ -1,0 +1,85 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index 03261188..d60d806c 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -71,7 +71,7 @@ Objective: nearest project unless user-disabled; none for launcher-role children
+ ### Session guidance
+ 
+ - **Compaction summary:** compaction summaries are pi-owned background state, not the project frontier. Persist carry before a final report or session boundary. Builders and reviewers put open questions in their report; only the seat posts issues.
+-- **Gate:** Advisory pi gate inspects selected shell commands and protected edit/write targets. It is not a security boundary; see the pack README for exact scope and limits, including the interpreter code-operand path gap for floored settings, auth, MCP and extension files.
++- **Gate:** pi's advisory gate checks shells and protected edits/writes. nana-rm-guard.mjs guards Claude agent deletes, not the seat. Neither is a sandbox. The pack README lists limits, including interpreter code-operand gaps for floored settings, auth, MCP and extensions.
+ - **Post-edit:** nana runs no per-edit checks in either runtime; run project checks explicitly.
+ 
+ ### Working pattern
+diff --git a/packages/nana-pack/tests/templates-render.test.mjs b/packages/nana-pack/tests/templates-render.test.mjs
+index ea4526e8..643d4483 100644
+--- a/packages/nana-pack/tests/templates-render.test.mjs
++++ b/packages/nana-pack/tests/templates-render.test.mjs
+@@ -426,6 +426,7 @@ const RUNTIME_INVENTORY_TEXT = {
+ 	"nana-adoption": "`nana-adoption`",
+ 	"nana-knowledge": "`nana-knowledge`",
+ 	"nana-roster-notice.mjs": "nana-roster-notice.mjs",
++	"nana-rm-guard.mjs": "nana-rm-guard.mjs",
+ 	"nana-roster-notice": "`nana-roster-notice`",
+ 	"nana-rulings": "`nana-rulings`",
+ };
+diff --git a/packages/nana-setup/tests/retired-artifacts.test.mjs b/packages/nana-setup/tests/retired-artifacts.test.mjs
+index 8276bb51..9776e0b8 100644
+--- a/packages/nana-setup/tests/retired-artifacts.test.mjs
++++ b/packages/nana-setup/tests/retired-artifacts.test.mjs
+@@ -16,6 +16,7 @@ import { withPiStub } from "./stub-pi.mjs";
+ import { stepRetiredArtifacts } from "../lib/steps.mjs";
+ import assert from 'node:assert/strict';
+ import { resolveLayout } from "../lib/paths.mjs";
++import { desiredHooks } from "../lib/settings.mjs";
+ 
+ const pkg = path.resolve(fileURLToPath(new URL("..", import.meta.url)));
+ const cli = path.join(pkg, "bin", "nana-setup.mjs");
+@@ -88,7 +89,8 @@ function treeSnapshot(root) {
+         const result = run(['install', '--home', h], env);
+         if (result.status !== 0) throw new Error(result.stdout + result.stderr);
+         const after = JSON.parse(fs.readFileSync(layout.claudeSettings, 'utf8'));
+-        if (JSON.stringify(after.hooks.PreToolUse) !== JSON.stringify([{ matcher: 'Bash', owner: 'keep', hooks: [foreign] }])) throw new Error('managed verifier entries survive or foreign siblings changed');
++        const rmGuard = desiredHooks({ hooksDir: layout.hooksDir, repoRoot: repo, platform }).find(wanted => wanted.marker === 'nana-rm-guard.mjs').entry;
++         if (JSON.stringify(after.hooks.PreToolUse) !== JSON.stringify([{ matcher: 'Bash', owner: 'keep', hooks: [foreign, rmGuard] }])) throw new Error('managed verifier entries survive or foreign siblings changed');
+         if (fs.lstatSync(target, { throwIfNoEntry: false })) throw new Error('retired hook link remains installed');
+       }
+     }), new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('retirement case timeout')), 20_000); })]);
+@@ -117,7 +119,8 @@ function treeSnapshot(root) {
+       if (installed.status !== 0) throw new Error(installed.stdout + installed.stderr);
+       if (fs.existsSync(layout.subagentConfig) || fs.existsSync(layout.reviewerAgent)) throw new Error('unchanged old seeds survived install');
+       const after = JSON.parse(fs.readFileSync(layout.claudeSettings, 'utf8'));
+-      if (JSON.stringify(after.hooks.PreToolUse) !== JSON.stringify([{ matcher: 'Bash', hooks: [foreign] }])) throw new Error('install left a released verifier form or changed siblings');
++      const rmGuard = desiredHooks({ hooksDir: layout.hooksDir, repoRoot: repo, platform: process.env.NANA_SETUP_PLATFORM ?? process.platform }).find(wanted => wanted.marker === 'nana-rm-guard.mjs').entry;
++       if (JSON.stringify(after.hooks.PreToolUse) !== JSON.stringify([{ matcher: 'Bash', hooks: [foreign, rmGuard] }])) throw new Error('install left a released verifier form or changed siblings');
+     }), new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('old-home retirement timeout')), 20_000); })]);
+   } catch (error) { problem = error.message; }
+   finally { clearTimeout(timer); }
+diff --git a/packages/nana-setup/tests/seat-pull-off.test.mjs b/packages/nana-setup/tests/seat-pull-off.test.mjs
+index 4c6a1e92..0c7470c2 100644
+--- a/packages/nana-setup/tests/seat-pull-off.test.mjs
++++ b/packages/nana-setup/tests/seat-pull-off.test.mjs
+@@ -63,8 +63,8 @@ await test('R-3739: fresh POSIX and win32 installs omit only the knowledge entry
+     const after = installSettings(layout, {}, platform);
+     assert.equal(promptEntries(after).length, 0);
+     const wanted = desiredHooks({ hooksDir: layout.hooksDir, repoRoot, platform });
+-    assert.equal(wanted.length, 4);
+-    assert.deepEqual(wanted.map(w => w.spec.script), ['nana-objective.mjs', 'nana-adoption.mjs', 'nana-shared-memory.mjs', 'nana-roster-notice.mjs']);
++    assert.equal(wanted.length, 5);
++    assert.deepEqual(wanted.map(w => w.spec.script), ['nana-objective.mjs', 'nana-adoption.mjs', 'nana-shared-memory.mjs', 'nana-roster-notice.mjs', 'nana-rm-guard.mjs']);
+     for (const w of wanted) assert.deepEqual(after.hooks[w.event].find(g => g.matcher === w.matcher).hooks.find(h => h.statusMessage === w.entry.statusMessage), w.entry);
+   });
+ });
+diff --git a/templates/_shared/working-under-nana-pi.md b/templates/_shared/working-under-nana-pi.md
+index 83b67764..1f366ed8 100644
+--- a/templates/_shared/working-under-nana-pi.md
++++ b/templates/_shared/working-under-nana-pi.md
+@@ -14,7 +14,7 @@ Objective: nearest project unless user-disabled; none for launcher-role children
+ ### Session guidance
+ 
+ - **Compaction summary:** compaction summaries are pi-owned background state, not the project frontier. Persist carry before a final report or session boundary. Builders and reviewers put open questions in their report; only the seat posts issues.
+-- **Gate:** Advisory pi gate inspects selected shell commands and protected edit/write targets. It is not a security boundary; see the pack README for exact scope and limits, including the interpreter code-operand path gap for floored settings, auth, MCP and extension files.
++- **Gate:** pi's advisory gate checks shells and protected edits/writes. nana-rm-guard.mjs guards Claude agent deletes, not the seat. Neither is a sandbox. The pack README lists limits, including interpreter code-operand gaps for floored settings, auth, MCP and extensions.
+ - **Post-edit:** nana runs no per-edit checks in either runtime; run project checks explicitly.
+ 
+ ### Working pattern

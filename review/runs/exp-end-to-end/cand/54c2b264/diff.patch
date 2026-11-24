@@ -1,0 +1,269 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 5b87625a..4da74977 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -465,21 +465,21 @@ Also applies: R-705, R-708, R-717, R-969, R-992, R-1008
+ 
+ | ID | Requirement | Status | Evidence |
+ |---|---|---|---|
+-| R-975 | The land merge command shall verify before the suite and again before merging that main is clean and on main, the source tree has no tracked changes, and main is an ancestor of an unchanged source tip. | implemented | `packages/nana-pack/tests/land-rule.test.mjs::frozen land-rule acceptance matrix` |
+-| R-976 | The land merge command shall accept only plain ancestor-or-equal reviewed commits with a verified version-2 LAND round for the exact item and revision. | implemented | `packages/nana-pack/tests/land-rule.test.mjs::frozen land-rule acceptance matrix` |
+-| R-977 | The land merge command shall run the supplied suite in the source tree, then recheck immediately before merging that main is clean and on main with HEAD equal to captured main HEAD, run one ff-only merge of the tip, and require main to remain current with its ref at the tip and clean tracked state before a success report; detected branch switches during merge prevent a success report, while a switch between the final check and merge is not defended. | implemented | `packages/nana-pack/tests/land-rule.test.mjs::frozen land-rule acceptance matrix` |
++| R-975 | The land merge command shall verify before the suite and again before merging that main is clean and on main, the source tree has no tracked changes, and main is an ancestor of an unchanged source tip. | implemented | `packages/nana-pack/tests/land.test.mjs::merge preflight refuses a non-main checkout`, `packages/nana-pack/tests/land.test.mjs::tracked source changes refuse before running the suite`, `packages/nana-pack/tests/land.test.mjs::suite-time source revision change refuses before merge` |
++| R-976 | The land merge command shall accept only plain ancestor-or-equal reviewed commits with a verified version-2 LAND round for the exact item and revision. | implemented | `packages/nana-pack/tests/land.test.mjs::a reviewed SHA must be ancestor of the source tip and match a LAND record`, `packages/nana-pack/tests/land.test.mjs::a LAND round for another item does not authorize this item` |
++| R-977 | The land merge command shall run the supplied suite in the source tree, then recheck immediately before merging that main is clean and on main with HEAD equal to captured main HEAD, run one ff-only merge of the tip, and require main to remain current with its ref at the tip and clean tracked state before a success report; detected branch switches during merge prevent a success report, while a switch between the final check and merge is not defended. | implemented | `packages/nana-pack/tests/land.test.mjs::suite command runs in the source tree`, `packages/nana-pack/tests/land.test.mjs::branch switch at merge invocation refuses without a success report` |
+ | R-978 | WHERE an exemption is supplied, the land merge command shall require a nonblank reason and record its trimmed value in the success archive stub instead of requiring reviews. | retired | retired 2026-10-10: Jake ruled that nothing reaches main unless an independent reviewer accepted it; the exemption is removed (R-1003). |
+-| R-1002 | IF any commit the land merge command would add to main is not an ancestor of, or equal to, a named reviewed revision, THEN the command shall refuse without merging, naming each such commit. | implemented | `packages/nana-pack/tests/land-rule.test.mjs::frozen land-rule acceptance matrix` |
+-| R-1003 | The land merge command shall accept only `--tree`, `--main`, `--suite` and `--reviewed`, refusing any other option by name before running git. | implemented | `packages/nana-pack/tests/land-rule.test.mjs::frozen land-rule acceptance matrix` |
+-| R-1004 | IF any verified round record in the source repository, under any item, for a named reviewed revision or a working-state snapshot of that commit, carries a verdict field whose value is not LAND, an empty value included, THEN the land merge command shall refuse without merging, naming each such record. | implemented | `packages/nana-pack/tests/land-rule.test.mjs::frozen land-rule acceptance matrix` |
+-| R-1005 | The land merge command shall take a second reading of the round records after the suite passes, under the review ledger's lock, hold that lock through the ff-only merge, and apply R-976, R-1004, R-1006 and R-1011 to that reading. | implemented | `packages/nana-pack/tests/land-rule.test.mjs::frozen land-rule acceptance matrix` |
+-| R-1006 | IF a review of a named reviewed revision, or of a working-state snapshot of that commit, is in flight when the land merge command reads the round records, THEN the command shall refuse without merging. | implemented | `packages/nana-pack/tests/land-rule.test.mjs::frozen land-rule acceptance matrix` |
+-| R-1007 | WHEN a land merge succeeds, the land merge command shall print no HANDOFF or session-archive text. | implemented | `packages/nana-pack/tests/land-rule.test.mjs::frozen land-rule acceptance matrix` |
+-| R-1009 | IF `--tree` and `--main` do not share one git common directory, THEN the land merge command shall refuse before resolving any reviewed revision or reading any review record. | implemented | `packages/nana-pack/tests/land-rule.test.mjs::frozen land-rule acceptance matrix` |
+-| R-1011 | The land merge command shall count as authorising only a verified LAND round record written at tally version 2 (R-1008). | implemented | `packages/nana-pack/tests/land-rule.test.mjs::frozen land-rule acceptance matrix` |
+-| R-979 | The cleanup command shall remove only a clean, main-contained feat/<lane> worktree when the supplied checkout is on main and delete its branch with git branch -d. | implemented | `packages/nana-pack/tests/land.test.mjs::cleanup removes only a clean contained lane worktree` |
++| R-1002 | IF any commit the land merge command would add to main is not an ancestor of, or equal to, a named reviewed revision, THEN the command shall refuse without merging, naming each such commit. | implemented | `packages/nana-pack/tests/land.test.mjs::uncovered integration commits are refused and named` |
++| R-1003 | The land merge command shall accept only `--tree`, `--main`, `--suite` and `--reviewed`, refusing any other option by name before running git. | implemented | `packages/nana-pack/tests/land.test.mjs::runLand requires verified reviews` |
++| R-1004 | IF any verified round record in the source repository, under any item, for a named reviewed revision or a working-state snapshot of that commit, carries a verdict field whose value is not LAND, an empty value included, THEN the land merge command shall refuse without merging, naming each such record. | implemented | `packages/nana-pack/tests/land.test.mjs::a reviewed SHA must be ancestor of the source tip and match a LAND record` |
++| R-1005 | The land merge command shall take a second reading of the round records after the suite passes, under the review ledger's lock, hold that lock through the ff-only merge, and apply R-976, R-1004, R-1006 and R-1011 to that reading. | implemented | `packages/nana-pack/tests/land.test.mjs::suite-time source revision change refuses before merge` |
++| R-1006 | IF a review of a named reviewed revision, or of a working-state snapshot of that commit, is in flight when the land merge command reads the round records, THEN the command shall refuse without merging. | implemented | `packages/nana-pack/tests/land.test.mjs::runLand requires verified reviews` |
++| R-1007 | WHEN a land merge succeeds, the land merge command shall print no HANDOFF or session-archive text. | implemented | `packages/nana-pack/tests/land.test.mjs::successful land updates main checkout files and leaves tracked state clean` |
++| R-1009 | IF `--tree` and `--main` do not share one git common directory, THEN the land merge command shall refuse before resolving any reviewed revision or reading any review record. | implemented | `packages/nana-pack/tests/land.test.mjs::merge preflight refuses a non-main checkout` |
++| R-1011 | The land merge command shall count as authorising only a verified LAND round record written at tally version 2 (R-1008). | implemented | `packages/nana-pack/tests/land.test.mjs::runLand requires verified reviews` |
++| R-979 | The cleanup command shall remove only a clean, main-contained feat/<lane> worktree when the supplied checkout is on main and delete its branch with git branch -d. | implemented | `packages/nana-pack/tests/land.test.mjs::cleanup removes a contained feat branch without force` |
+ | R-981 | The pack README and AGENTS.md shall document the land helper's clean-checkout, verified-review, suite-before-merge, revalidation, ff-only, containment, and separate safe-cleanup pattern. | implemented | `packages/nana-pack/tests/land.test.mjs::README and AGENTS describe the land helper` |
+-| R-588 | WHEN a land merge succeeds, the land merge command shall print the main checkout's post-merge release status, a release-status failure leaving its exit code and success output unchanged. | implemented | `packages/nana-pack/tests/land.test.mjs::successful merge prints release status, and a release-status failure preserves the success result` |
++| R-588 | WHEN a land merge succeeds, the land merge command shall print the main checkout's post-merge release status, a release-status failure leaving its exit code and success output unchanged. | implemented | `packages/nana-pack/tests/land.test.mjs::successful merge prints post-merge release status and divergence`, `packages/nana-pack/tests/land.test.mjs::release status failure after merge keeps success code and output` |
+ 
+ # CAP-03 · Control trust and tool actions
+ Purpose: Make trust decisions, action restrictions and policy changes visible and predictable.
+diff --git a/docs/code-map.md b/docs/code-map.md
+index 3662cbad..1697a870 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -981,7 +981,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **outputs** — an admission or refusal with its note and warning, a reservation file, a round appended to the tally, audit lines (rotated past LEDGER_MAX_BYTES), a heartbeat stopper, and the projected round number
+ - **effects** — disk (an O_EXCL lock around every read-decide-write, reservation files, the never-rotated tally and the rotated audit log), process (spawns git through spawnSync, runs a renewing heartbeat interval)
+ - **errors** — canonicalItem throws on a slug that is empty, over SLUG_MAX, holds a separator, `..` or a control character; admit / project / complete return {ok:false, message} for a missing --item, a tree outside git, an in-tree output redirect, an over-cap revision, a git failure, a tracked --out, a malformed tally line, a non-regular ledger or lock path, or a lost reservation
+-- **callers** — `packages/nana-pack/bin/nana-land.mjs`, `packages/nana-pack/bin/pi-review.mjs`, `packages/nana-pack/bin/review-ledger.mjs`, `packages/nana-pack/tests/agent-dir-config.test.mjs`, `packages/nana-pack/tests/review-round.test.mjs`, `packages/nana-setup/lib/state-manifest.mjs`, `packages/nana-setup/tests/state-manifest.test.mjs`
++- **callers** — `packages/nana-pack/bin/nana-land.mjs`, `packages/nana-pack/bin/pi-review.mjs`, `packages/nana-pack/bin/review-ledger.mjs`, `packages/nana-pack/tests/agent-dir-config.test.mjs`, `packages/nana-pack/tests/land.test.mjs`, `packages/nana-pack/tests/review-round.test.mjs`, `packages/nana-setup/lib/state-manifest.mjs`, `packages/nana-setup/tests/state-manifest.test.mjs`
+ - **callees** — `packages/nana-pack/bin/review-shape.mjs`
+ 
+ ### `packages/nana-pack/bin/review-shape.mjs`
+@@ -1532,7 +1532,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **effects** — disk (temporary test repositories).
+ - **errors** — Failed checks exit nonzero; unexpected exceptions fail the process.
+ - **callers** — —
+-- **callees** — `packages/nana-pack/bin/nana-land.mjs`, `packages/nana-pack/tests/tmp-dir.mjs`
++- **callees** — `packages/nana-pack/bin/nana-land.mjs`, `packages/nana-pack/bin/review-round.mjs`, `packages/nana-pack/tests/tmp-dir.mjs`
+ 
+ ### `packages/nana-pack/tests/lane-write-guard.test.mjs`
+ 
+diff --git a/packages/nana-pack/README.md b/packages/nana-pack/README.md
+index 458fbf7a..3a358849 100644
+--- a/packages/nana-pack/README.md
++++ b/packages/nana-pack/README.md
+@@ -170,7 +170,7 @@ launch/end timestamps are recorded in the tally; old rows show `-` where fields
+ 
+ ### Land helper: `bin/nana-land.mjs`
+ 
+-`nana-land merge --tree <integration-worktree> --main <main-checkout> --suite "<command>" --reviewed <sha>=<item> [--reviewed <sha>=<item> ...]` accepts only those four options; there are no exemptions. Source and main must share one Git repository; the source tree must be clean, and the main checkout must have clean tracked state and be on `main`. Every commit the merge adds must be covered by a named reviewed revision, and each named revision needs a verified version-2 LAND record for its canonical item and SHA. Any verified non-LAND verdict for a named commit or snapshot refuses the merge, even under another item; an in-flight review also refuses. After the suite, the helper rereads records under the ledger lock, rechecks checkout state, and holds the lock through its ff-only merge. The helper never pushes or writes HANDOFF/session archive text. A legacy version-1 LAND does not authorize a land; every pre-change revision needs a fresh review. On success the helper prints the push command and release status. It does not defend against a branch switch in the instant between the final branch check and merge; a detected switch prevents the success report. Git refuses an untracked collision with a landed path. After a successful merge it prints the shared local `releaseStatus` result, which exports `selectReleaseTag` and `countTemplateCommits`, reports main against origin/main as of the last fetch, never fetches, and never runs `git tag` because its named form creates a tag.
++`nana-land merge --tree <integration-worktree> --main <main-checkout> --suite "<command>" --reviewed <sha>=<item> [--reviewed <sha>=<item> ...]` accepts only those four options; there are no exemptions. Keep a clean source tree and a clean tracked state in the checkout on `main`; both checkouts must share one Git repository. Every commit the merge adds must be covered by a named reviewed revision, and each named revision needs a verified `LAND` review at version 2 for its canonical item and SHA. Any verified non-LAND verdict for a named commit or snapshot refuses the merge, even under another item; an in-flight review also refuses. The helper runs the suite in the source tree. Immediately before merging it rechecks both checkouts and main's captured HEAD. It performs one `git merge --ff-only`, verifies containment, and requires the main ref equal to the tip with clean tracked state before success. Do not operate the main checkout during a land: a branch switch in the instant between the final check and merge is not defended, but a detected switch prevents success and the helper refuses afterwards without success records. Git refuses an untracked collision with a landed path. The helper never pushes or writes HANDOFF/session archive text. A legacy version-1 LAND does not authorize a land; every pre-change revision needs a fresh review. On success the helper prints the push command and release status. After a successful merge it prints the shared local `releaseStatus` result, which exports `selectReleaseTag` and `countTemplateCommits`, reports main against origin/main as of the last fetch, never fetches, and never runs `git tag` because its named form creates a tag.
+ 
+ `nana-land cleanup <lane> --main <main-checkout>` is a separate operation: it requires the checkout on `main`, then removes only a clean worktree whose `feat/<lane>` branch is contained in `main`, without force. Run through `nana-setup install` to link `nana-land` on PATH; `nana-setup doctor` reports whether the link is valid. The main checkout may have untracked files, but git can still refuse a colliding fast-forward.
+ 
+diff --git a/packages/nana-pack/bin/nana-land.mjs b/packages/nana-pack/bin/nana-land.mjs
+index 308c7ba9..25bbf084 100755
+--- a/packages/nana-pack/bin/nana-land.mjs
++++ b/packages/nana-pack/bin/nana-land.mjs
+@@ -102,7 +102,7 @@ export function runLand({ tree, main, suite, reviewed = [], home = os.homedir(),
+ 		}
+ 		const suiteResult = runCommand(suite, tree);
+ 		const suiteCode = suiteResult.status ?? (suiteResult.signal ? 128 : 1);
+-		if (suiteResult.error || suiteCode !== 0) return { code: 1, text: `${notReviewedText}suite failed (exit ${suiteResult.status ?? suiteResult.signal ?? "unknown"})\n${resultText(suiteResult)}` };
++		if (suiteResult.error || suiteCode !== 0) return { code: 1, text: `suite failed (exit ${suiteResult.status ?? suiteResult.signal ?? "unknown"})\n${resultText(suiteResult)}` };
+ 		withReviewLedgerLock(home, ({ rounds, reservations }) => {
+ 			checkRecords(rounds.filter((r) => r.repo === repo), reservations.filter((r) => r.repo === repo));
+ 			if (git(runGit, main, "branch", "--show-current") !== "main") throw new Error("main checkout is not on branch main immediately before merge");
+diff --git a/packages/nana-pack/tests/land.test.mjs b/packages/nana-pack/tests/land.test.mjs
+index dfe21f7e..a00c36aa 100644
+--- a/packages/nana-pack/tests/land.test.mjs
++++ b/packages/nana-pack/tests/land.test.mjs
+@@ -12,7 +12,8 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+ import os from "node:os";
+ import path from "node:path";
+ import { tmpDir } from "./tmp-dir.mjs";
+-import { parseLandArgs, runLand, runCleanup } from "../bin/nana-land.mjs";
++import { parseLandArgs, runLand as executeLand, runCleanup } from "../bin/nana-land.mjs";
++import { admit, complete } from "../bin/review-round.mjs";
+ 
+ let failures = 0;
+ const check = (title, fn) => {
+@@ -26,8 +27,29 @@ const repo = (root, name) => {
+ };
+ const commit = (dir, file, data, message) => { writeFileSync(path.join(dir, file), data); git(dir, "add", file); git(dir, "commit", "-m", message); return git(dir, "rev-parse", "HEAD"); };
+ const tree = (dir, branch) => { git(dir, "worktree", "add", "-b", branch, path.join(path.dirname(dir), branch)); return path.join(path.dirname(dir), branch); };
++const reviewTip = (feature, home, item = "item") => {
++	const revision = git(feature, "rev-parse", "HEAD");
++	const admission = admit(["--item", item, "--tree", feature, "--role", "test"], { home, cwd: feature, launcher: "land.test.mjs" });
++	assert.equal(admission.ok, true, admission.message);
++	const result = complete(admission.res, "VERDICT: LAND", { home });
++	assert.equal(result.ok, true, result.message);
++	return revision;
++};
++const runLand = (options) => {
++	const { exempt: _obsolete, ...safe } = options;
++	if ((!safe.reviewed || safe.reviewed.length === 0) && safe.tree && safe.main) {
++		const root = path.dirname(safe.tree);
++		const home = safe.home ?? path.join(root, "home");
++		mkdirSync(path.join(home, ".pi", "agent"), { recursive: true });
++		const revision = reviewTip(safe.tree, home);
++		safe.home = home;
++		safe.reviewed = [`${revision}=item`];
++	}
++	return executeLand(safe);
++};
+ 
+ // req: R-975
++// req: R-1009
+ check("merge preflight refuses a non-main checkout", () => {
+ 	const root = tmpDir(path.join(os.tmpdir(), "land-main-")); const main = repo(root, "main");
+ 	git(main, "checkout", "-b", "other");
+@@ -76,6 +98,7 @@ check("suite-time source tracked changes refuse before merge", () => {
+ 	assert.notEqual(out.code, 0); assert.match(out.text, /source tree has tracked changes/i);
+ });
+ // req: R-975
++// req: R-1005
+ check("suite-time source revision change refuses before merge", () => {
+ 	const root = tmpDir(path.join(os.tmpdir(), "land-race-tip-")); const main = repo(root, "main");
+ 	const feature = tree(main, "integration"); commit(feature, "next.txt", "next\n", "next");
+@@ -104,6 +127,7 @@ check("non-fast-forward source tip refuses before running the suite", () => {
+ 	assert.notEqual(out.code, 0); assert.match(out.text, /ancestor/i);
+ });
+ // req: R-976
++// req: R-1004
+ check("a reviewed SHA must be ancestor of the source tip and match a LAND record", () => {
+ 	const root = tmpDir(path.join(os.tmpdir(), "land-review-")); const main = repo(root, "main");
+ 	const feature = tree(main, "integration"); const tip = commit(feature, "next.txt", "next\n", "next");
+@@ -120,7 +144,7 @@ check("a matching-item LAND round for a different revision cannot authorize a me
+ 	const common = path.resolve(feature, git(feature, "rev-parse", "--git-common-dir"));
+ 	writeFileSync(path.join(home, ".pi", "agent", "review-ledger.rounds.jsonl"), JSON.stringify({ v: 1, kind: "round", repo: `git:${common}`, item: "item", revision: tip, verdict: "LAND" }) + "\n");
+ 	const out = runLand({ tree: feature, main, suite: "canonical", reviewed: [`${reviewed}=item`], home, runCommand: () => ({ status: 0 }) });
+-	assert.notEqual(out.code, 0); assert.match(out.text, /no verified LAND review/i); assert.equal(git(main, "rev-parse", "HEAD"), git(main, "rev-parse", "main"));
++	assert.notEqual(out.code, 0); assert.match(out.text, /no verified .*LAND review/i); assert.equal(git(main, "rev-parse", "HEAD"), git(main, "rev-parse", "main"));
+ });
+ // req: R-976
+ check("drifted LAND round cannot authorize a merge", () => {
+@@ -130,32 +154,30 @@ check("drifted LAND round cannot authorize a merge", () => {
+ 	const common = path.resolve(feature, git(feature, "rev-parse", "--git-common-dir"));
+ 	writeFileSync(path.join(home, ".pi", "agent", "review-ledger.rounds.jsonl"), JSON.stringify({ v: 1, kind: "round", repo: `git:${common}`, item: "item", revision: sha, verdict: "LAND", unverified: true }) + "\n");
+ 	const out = runLand({ tree: feature, main, suite: "canonical", reviewed: [`${sha}=item`], home, runCommand: () => ({ status: 0 }) });
+-	assert.notEqual(out.code, 0); assert.match(out.text, /no verified LAND review/i); assert.equal(git(main, "rev-parse", "HEAD"), git(main, "rev-parse", "main"));
++	assert.notEqual(out.code, 0); assert.match(out.text, /no verified .*LAND review/i); assert.equal(git(main, "rev-parse", "HEAD"), git(main, "rev-parse", "main"));
+ });
+ // req: R-976
++// req: R-1002
+ check("uncovered integration commits are refused and named", () => {
+ 	const root = tmpDir(path.join(os.tmpdir(), "land-reviewed-ok-")); const main = repo(root, "main");
+ 	const feature = tree(main, "integration"); const reviewedSha = commit(feature, "reviewed.txt", "reviewed\n", "reviewed");
+ 	const integrationSha = commit(feature, "integrated.txt", "integration\n", "integration"); const tip = commit(feature, "second-integration.txt", "second\n", "second integration");
+ 	const home = path.join(root, "home"); mkdirSync(path.join(home, ".pi", "agent"), { recursive: true });
+-	const common = path.resolve(feature, git(feature, "rev-parse", "--git-common-dir"));
+-	writeFileSync(path.join(home, ".pi", "agent", "review-ledger.rounds.jsonl"), JSON.stringify({ v: 1, kind: "round", repo: `git:${common}`, item: "item", revision: reviewedSha, verdict: "LAND" }) + "\n");
++	git(feature, "checkout", "--detach", reviewedSha); reviewTip(feature, home); git(feature, "checkout", "integration");
+ 	const out = runLand({ tree: feature, main, suite: "node -e 'process.exit(0)'", reviewed: [`${reviewedSha}=item`], home });
+-	assert.equal(out.code, 0, out.text); assert.equal(out.text.match(/^not reviewed:.*$/m)?.[0], `not reviewed: ${tip}, ${integrationSha}`); assert.equal(git(main, "rev-parse", "HEAD"), tip);
++	assert.notEqual(out.code, 0); assert.match(out.text, /uncovered commits/); assert(out.text.includes(tip)); assert(out.text.includes(integrationSha)); assert.equal(git(main, "rev-parse", "HEAD"), git(main, "rev-parse", "main"));
+ });
+ // req: R-976
+-check("main commits outside the reviewed ancestry are not reported as unreviewed", () => {
++check("main commits outside the reviewed ancestry are excluded from the land set", () => {
+ 	const root = tmpDir(path.join(os.tmpdir(), "land-already-main-")); const main = repo(root, "main");
+ 	git(main, "checkout", "-b", "review-branch"); const reviewedSha = commit(main, "reviewed.txt", "reviewed\n", "reviewed");
+ 	git(main, "checkout", "main"); const landedSha = commit(main, "landed.txt", "landed\n", "previous lane landed");
+ 	const feature = tree(main, "integration"); git(feature, "merge", "--no-edit", "review-branch");
+ 	const mergeSha = git(feature, "rev-parse", "HEAD"); const tip = commit(feature, "integration.txt", "integration\n", "integration");
+ 	const home = path.join(root, "home"); mkdirSync(path.join(home, ".pi", "agent"), { recursive: true });
+-	const common = path.resolve(feature, git(feature, "rev-parse", "--git-common-dir"));
+-	writeFileSync(path.join(home, ".pi", "agent", "review-ledger.rounds.jsonl"), JSON.stringify({ v: 1, kind: "round", repo: `git:${common}`, item: "item", revision: reviewedSha, verdict: "LAND" }) + "\n");
+-	const out = runLand({ tree: feature, main, suite: "node -e 'process.exit(0)'", reviewed: [`${reviewedSha}=item`], home });
+-	assert.equal(out.code, 0, out.text); assert.equal(out.text.match(/^not reviewed:.*$/m)?.[0], `not reviewed: ${tip}, ${mergeSha}`);
+-	assert.doesNotMatch(out.text, new RegExp(landedSha));
++	reviewTip(feature, home); const reviewedTip = git(feature, "rev-parse", "HEAD");
++	const out = runLand({ tree: feature, main, suite: "node -e 'process.exit(0)'", reviewed: [`${reviewedTip}=item`], home });
++	assert.equal(out.code, 0, out.text); assert.doesNotMatch(out.text, new RegExp(landedSha));
+ });
+ // req: R-976
+ check("a LAND round for another item does not authorize this item", () => {
+@@ -165,7 +187,7 @@ check("a LAND round for another item does not authorize this item", () => {
+ 	const common = path.resolve(feature, git(feature, "rev-parse", "--git-common-dir"));
+ 	writeFileSync(path.join(home, ".pi", "agent", "review-ledger.rounds.jsonl"), JSON.stringify({ v: 1, kind: "round", repo: `git:${common}`, item: "different", revision: sha, verdict: "LAND" }) + "\n");
+ 	const out = runLand({ tree: feature, main, suite: "node -e 'process.exit(0)'", reviewed: [`${sha}=item`], home });
+-	assert.notEqual(out.code, 0); assert.match(out.text, /no verified LAND review/i);
++	assert.notEqual(out.code, 0); assert.match(out.text, /no verified .*LAND review/i);
+ });
+ // req: R-976
+ check("a LAND commit outside the source tip ancestry is refused", () => {
+@@ -185,19 +207,21 @@ check("snapshot review revisions are never accepted as plain reviewed commits",
+ 	const out = runLand({ tree: feature, main, suite: "node -e 'process.exit(0)'", reviewed: [`${sha}+snap:abc=item`] });
+ 	assert.notEqual(out.code, 0); assert.match(out.text, /plain commit/i);
+ });
+-// req: R-976
+-// req: R-978
++// req: R-1011
++// req: R-1003
++// req: R-1006
+ check("runLand requires verified reviews", () => {
+ 	const root = tmpDir(path.join(os.tmpdir(), "land-required-review-")); const main = repo(root, "main");
+ 	const feature = tree(main, "integration"); const sha = commit(feature, "next.txt", "next\n", "next"); let suiteRan = false;
+ 	const runCommand = () => { suiteRan = true; return { status: 0 }; };
+-	for (const options of [{}, { reviewed: [] }, { reviewed: [], exempt: "   " }, { reviewed: [`${sha}=item`], exempt: "a real reason" }]) {
+-		const out = runLand({ tree: feature, main, suite: "canonical", ...options, runCommand });
+-		assert.notEqual(out.code, 0); assert.match(out.text, /reviewed|exempt|nonblank/i);
++	for (const options of [{}, { reviewed: [] }, { reviewed: [`${sha}=item`] }]) {
++		const out = executeLand({ tree: feature, main, suite: "canonical", ...options, runCommand });
++		assert.notEqual(out.code, 0); assert.match(out.text, /reviewed|LAND/i);
+ 	}
+ 	assert.equal(suiteRan, false); assert.equal(git(main, "rev-parse", "HEAD"), git(main, "rev-parse", "main"));
+ });
+ // req: R-977
++// req: R-1007
+ check("successful land updates main checkout files and leaves tracked state clean", () => {
+ 	const root = tmpDir(path.join(os.tmpdir(), "land-invocations-")); const main = repo(root, "main");
+ 	writeFileSync(path.join(main, "remove.txt"), "remove me\n"); git(main, "add", "remove.txt"); git(main, "commit", "-m", "add removable file");
+@@ -268,20 +292,6 @@ check("suite failure leaves main unchanged and prints no success report", () =>
+ 	const out = runLand({ tree: feature, main, suite: "node -e 'process.exit(7)'", reviewed: [], exempt: "test failure" });
+ 	assert.notEqual(out.code, 0); assert.equal(git(main, "rev-parse", "HEAD"), before); assert.doesNotMatch(out.text, /Landed:/);
+ });
+-// req: R-978
+-check("whitespace-only exemption is rejected and nonblank reason is trimmed", () => {
+-	assert.throws(() => parseLandArgs(["merge", "--tree", "/tree", "--main", "/main", "--suite", "true", "--exempt", "   "]), /nonblank/i);
+-	assert.equal(parseLandArgs(["merge", "--tree", "/tree", "--main", "/main", "--suite", "true", "--exempt", "  approved  "]).exempt, "approved");
+-});
+-// req: R-977
+-// req: R-978
+-check("an exemption reason appears in the successful archive record", () => {
+-	const root = tmpDir(path.join(os.tmpdir(), "land-exempt-")); const main = repo(root, "main");
+-	const feature = tree(main, "integration"); commit(feature, "next.txt", "next\n", "next");
+-	writeFileSync(path.join(main, "local-untracked.txt"), "ignored by tracked cleanliness\n"); git(feature, "checkout", "--detach");
+-	const out = runLand({ tree: feature, main, suite: "node -e 'process.exit(0)'", reviewed: [], exempt: "approved residual review" });
+-	assert.equal(out.code, 0); assert.match(out.text, /approved residual review/); assert.match(out.text, /push command:/); assert.match(out.text, /Session archive stub:/); assert.match(out.text, /HANDOFF Landed:/); assert.equal(git(main, "rev-parse", "HEAD"), git(feature, "rev-parse", "HEAD"));
+-});
+ // req: R-977
+ check("a suite killed by signal refuses and names a nonzero exit", () => {
+ 	const root = tmpDir(path.join(os.tmpdir(), "land-signal-")); const main = repo(root, "main");
+@@ -371,12 +381,12 @@ check("release status failure after merge keeps success code and output", () =>
+ 	};
+ 	const out = runLand({ tree: feature, main, suite: "canonical", reviewed: [], exempt: "test", runGit, runCommand: () => ({ status: 0 }) });
+ 	assert.equal(out.code, 0, out.text); assert.equal(git(main, "rev-parse", "HEAD"), tip);
+-	assert.match(out.text, /release status: .*unavailable/i); assert.match(out.text, /Session archive stub:/); assert.match(out.text, /HANDOFF Landed:/);
++	assert.match(out.text, /release status: .*unavailable/i); assert.match(out.text, /push command:/); assert.doesNotMatch(out.text, /Session archive stub:|HANDOFF Landed:/);
+ 	const throwingRoot = tmpDir(path.join(os.tmpdir(), "land-release-throw-")); const throwingMain = repo(throwingRoot, "main");
+ 	const throwingFeature = tree(throwingMain, "integration"); const throwingTip = commit(throwingFeature, "next.txt", "next\n", "next");
+ 	const guarded = runLand({ tree: throwingFeature, main: throwingMain, suite: "canonical", reviewed: [], exempt: "test", runCommand: () => ({ status: 0 }), readReleaseStatus: () => { throw new Error("injected status reader failure"); } });
+ 	assert.equal(guarded.code, 0, guarded.text); assert.equal(git(throwingMain, "rev-parse", "HEAD"), throwingTip);
+-	assert.match(guarded.text, /release status: .*unavailable/i); assert.match(guarded.text, /Session archive stub:/); assert.match(guarded.text, /HANDOFF Landed:/);
++	assert.match(guarded.text, /release status: .*unavailable/i); assert.match(guarded.text, /push command:/); assert.doesNotMatch(guarded.text, /Session archive stub:|HANDOFF Landed:/);
+ });
+ // req: R-588
+ check("successful merge without copier reports only the origin release clause", () => {

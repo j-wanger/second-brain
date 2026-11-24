@@ -1,0 +1,482 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 3cf6ff75..2f2c4e6f 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -2893,8 +2893,8 @@ Read by: A-086 · code: scripts/component-audit.mjs, scripts/hive-page.mjs
+ | R-3170 | The graph deriver shall count recorded relationships between components. | retired | City roads are declared handoffs; the graph deriver is removed. |
+ | R-3171 | The city shall place each audited component once, name drift both ways while rendering dark or vacant lots, and refuse malformed hand plans and publishing overrides without changing the v1 component contract, accepting part places that borrow a placed component's light without placing it, boolean built road marks and chapter flows, and refusing unknown parts, non-boolean built marks and undeclared flows. | implemented | `packages/nana-pack/tests/hive-city.test.mjs::R-3171: one city plan names drift both ways and refuses malformed sources before output` |
+ | R-3172 | The city shall deterministically place the reception tower on an open central plaza inside the park, with halls ringing the plaza, the fence outside the halls, entry facing town and the land gate as the only exit, town outside, edge north and customers beyond, within sealed bounds and clearance, rejecting lattice and single-radius controls for named lots and houses, with five quiet house types facing local streets in separated blocks and at least the build-11 floor of 30 house lots in the whole-city layout, rendered with one instance batch per house type. | implemented | `packages/nana-pack/tests/hive-city.test.mjs::R-3172: radial city separates districts and rejects grid and ring controls`, `packages/nana-pack/tests/hive-city.test.mjs::R-3172: dense town scale retains chosen lot and housing dimensions`, `packages/nana-pack/tests/hive-city.test.mjs::R-3172: whole-city housing retains the build-11 floor with one instance batch per house type` |
+-| R-3173 | The built city shall match its layout's lots and streets, with solid white outlined kerbed trays, wider two-lane journey streets, a raised ring on piers, narrow locals, gatehouses and painted tray names, lane-keeping outlined mid-grey crates sized at 0.28 worker heights and 40 percent of a lane, a lit request crate, pallets on the raised ring and outbound loaded trucks returning empty, no tray dashes and chapter-only air legs, connected door frontage, no third-lot intrusion, exactly entry and land-gate fence crossings with forward work passing land gate then customs, and visible return ribbons along streets at least 0.3 lane widths wide, solid lit built returns and dark dashed unbuilt returns at separate lateral offsets, adding no return trays or avenues, with a return packet from the land gate along built returns to drafting. | implemented | `packages/nana-pack/tests/hive-city.test.mjs::R-3173: scene streets match pale narrow connected frontage and the single outbound gate`, `packages/nana-pack/tests/hive-assets.test.mjs::R-3173: cargo shares worker scale and forty percent lane clearance`, `packages/nana-pack/tests/hive-city.test.mjs::R-3122: sheet runner bay carriers and outbound truck travel between places after batching` |
+-| R-3174 | The scroll tour shall map page position monotonically to a continuous fractional stage across fourteen chapter spans of one reading screen plus at most half a travel screen (at least 0.8 screens at 1280 and 390 px), ease the displayed stage monotonically toward the page-selected target with a 0.15 s critically damped follow that reaches it within 0.5 s of last input and holds stage and camera unchanged for the next 2 s, render only from one animation loop with card updates keyed by chapter or fade bucket, keep measured camera steps below 0.12 eye-target distances per frame during one-way short-tick and smooth scrolling using front-loaded smooth travel, fade outgoing cards fully before incoming cards within the last 15 percent with an upward slide and at most one opacity above 0.05, drive a flat-plan-to-tower opening with hierarchical streets and building footprints below an opaque calm title band at 1280 and 390 px only by scroll (still and reduced motion skip it), frame phone targets between header and card, scroll rail destinations to chapter starts without a separate camera flight, preserve numbered labels and hash anchors, offer side places in exploration, frame both ends of listed flows above the card at 1280 and 390 px, emphasize listed return ribbons at full opacity while others dim to 0.25, and keep chapter text within 40 words and each sentence within 24 words. | implemented | `packages/nana-pack/tests/hive-city.test.mjs::R-3174: request journey frames fourteen narrated chapters`, `packages/nana-pack/tests/hive-city.test.mjs::R-3174: scroll position maps to continuous stage without short-input dead zones`, `packages/nana-pack/tests/hive-city.test.mjs::R-3174: eased scroll settles within half a second then holds for two seconds`, `packages/nana-pack/tests/hive-page.test.mjs::R-3126: rail order and active cards retain the complete component story`, `packages/nana-pack/tests/hive-city.test.mjs::R-3174: card boundary never overlaps readable text and slides upward`, `packages/nana-pack/tests/hive-city.test.mjs::R-3174: every chapter keeps a reading screen at desktop and phone widths`, `packages/nana-pack/tests/hive-city.test.mjs::R-3174: opening is a scroll-driven flat plan ending at the tower`, `packages/nana-pack/tests/hive-city.test.mjs::R-3174: phone chapter targets project above the card and below the header`, `packages/nana-pack/tests/hive-city.test.mjs::R-3174: opening title keeps an opaque calm band while the plan fades` |
++| R-3173 | The built city shall match its layout's lots and streets, with solid white outlined kerbed trays, wider two-lane journey streets, a raised ring on piers, narrow locals, gatehouses and painted tray names, lane-keeping outlined mid-grey crates sized at 0.28 worker heights and 40 percent of a lane, a lit request crate, pallets on the raised ring and outbound loaded trucks returning empty, no tray dashes and ground-or-tray return legs, connected door frontage, no third-lot intrusion, exactly entry and land-gate fence crossings with forward work passing land gate then customs, and visible return ribbons along streets at least 0.3 lane widths wide, solid ink built returns and dark dashed unbuilt returns at separate lateral offsets with painted names, active returns retaining a 3 px screen-width floor and a 7 px painted-name height floor, adding no return trays or avenues, with a return packet from the land gate along built returns to drafting, packets retaining a 9 px minimum screen marker and an eight-sample fading 0.35 s trail. | implemented | `packages/nana-pack/tests/hive-city.test.mjs::R-3173: scene streets match pale narrow connected frontage and the single outbound gate`, `packages/nana-pack/tests/hive-assets.test.mjs::R-3173: cargo shares worker scale and forty percent lane clearance`, `packages/nana-pack/tests/hive-city.test.mjs::R-3122: sheet runner bay carriers and outbound truck travel between places after batching`, `packages/nana-pack/tests/hive-city.test.mjs::R-3173: packets retain nine pixel markers and eight fading trail samples over 0.35 seconds` |
++| R-3174 | The scroll tour shall map page position monotonically to a continuous fractional stage across fourteen chapter spans of one reading screen plus at most half a travel screen (at least 0.8 screens at 1280 and 390 px), ease the displayed stage monotonically toward the page-selected target with a 0.15 s critically damped follow that reaches it within 0.5 s of last input and holds stage and camera unchanged for the next 2 s, render only from one animation loop with card updates keyed by chapter or fade bucket, keep measured camera steps below 0.12 eye-target distances per frame during one-way short-tick and smooth scrolling using front-loaded smooth travel, fade outgoing cards fully before incoming cards within the last 15 percent with an upward slide and at most one opacity above 0.05, drive a flat-plan-to-tower opening with hierarchical streets and building footprints below an opaque calm title band at 1280 and 390 px only by scroll (still and reduced motion skip it), frame phone targets between header and card, scroll rail destinations to chapter starts without a separate camera flight, preserve numbered labels and hash anchors, offer side places in exploration, keep each chapter place's projected centre in the middle horizontal third above the card and frame both ends of every listed flow at 1280 and 390 px, framing the way back from its participating lots and roads rather than whole-city bounds, emphasize listed return ribbons at full opacity while others dim to 0.25, and keep chapter text within 40 words and each sentence within 24 words. | implemented | `packages/nana-pack/tests/hive-city.test.mjs::R-3174: request journey frames fourteen narrated chapters`, `packages/nana-pack/tests/hive-city.test.mjs::R-3174: scroll position maps to continuous stage without short-input dead zones`, `packages/nana-pack/tests/hive-city.test.mjs::R-3174: eased scroll settles within half a second then holds for two seconds`, `packages/nana-pack/tests/hive-page.test.mjs::R-3126: rail order and active cards retain the complete component story`, `packages/nana-pack/tests/hive-city.test.mjs::R-3174: card boundary never overlaps readable text and slides upward`, `packages/nana-pack/tests/hive-city.test.mjs::R-3174: every chapter keeps a reading screen at desktop and phone widths`, `packages/nana-pack/tests/hive-city.test.mjs::R-3174: opening is a scroll-driven flat plan ending at the tower`, `packages/nana-pack/tests/hive-city.test.mjs::R-3174: phone chapter targets project above the card and below the header`, `packages/nana-pack/tests/hive-city.test.mjs::R-3174: opening title keeps an opaque calm band while the plan fades` |
+ | R-3175 | The explore gesture binding shall select on taps without camera or hash effects, orbit on drags and bound pinch zoom without selecting, ignore tour taps, show a tap-a-building card without Enter for unselected exploration and enter selected structures only through Enter. | implemented | `packages/nana-pack/tests/hive-city.test.mjs::R-3175: real gesture binding never enters or changes hash on phone taps swipes or pinches` |
+ | R-3176 | The publisher and Pages shall ship paired graph documents. | retired | The city plan ships with the app; paired graph publishing is removed. |
+ | R-3177 | The city shall use visibly distinct window materials for audited lit, half-lit and dark states, keeping full target forms for dark and future lots and stating all three states in the landing legend, with roof strips visible from above distinguishing at least three lit and two dark named places at 1280 px, lighting part places by their component's audit with an unbuilt outgoing return capped at half-lit, naming unbuilt flows in From the work without absent or no-gap claims for part places, and stating in both legends that dark dashed roads are returns not built yet. | implemented | `packages/nana-pack/tests/hive-city.test.mjs::R-3177: window lights follow audit status and dark target forms stay complete` |
+diff --git a/apps/hive/README.md b/apps/hive/README.md
+index b72e90bc..45c78299 100644
+--- a/apps/hive/README.md
++++ b/apps/hive/README.md
+@@ -36,7 +36,7 @@ The publisher checks component data and the city plan before output. It atomical
+ 
+ `apps/hive/city.json` is the hand source: places, bearings, forms, declared handoffs, residents and journey narration. Plain reads the fourteen title/text pairs verbatim. Technical keeps component data; side places remain selectable in Explore. No coordinates, radii or counts belong there. `apps/hive/city.mjs` checks it and computes radial positions and clear streets. The tower stands alone on the central plaza at the origin. Park halls ring it in several radial bands, with no inner fence. The gate, customs and freight face north, with customers beyond. The fence has an entry and one work exit. Courthouse, records and style occupy the same civic quarter.
+ 
+-Ground streets are shaded solid white trays with raised kerbs and density-faded ink outlines. The journey has two lanes; locals stay narrow. A raised ring stands on piers, with sloped approaches. Gatehouses and painted tray names mark the mouths. Carryable mid-grey crates with ink edges keep their lanes. Worker height is the 1.8-unit reference: a crate is 0.28 worker heights (about half a metre) and occupies 40 percent of a lane. The request uses that same crate with a white beacon. Ring crates ride flat pallets; freight trucks leave loaded and return empty. Dimensions derive once from the worker height in the config. Declared built returns share the entry crossing and the existing streets. Lit solid ribbons show built returns; dark dashed ribbons show returns not built yet, on separate sides of shared streets. The active chapter emphasizes its listed returns and frames their ends with its visits. Air returns rise over the streets. A pulse falls from the owner's craft; its arrival dispatches the request packet along the journey tray. A second packet travels from the land gate via the review ladder and known-bug ledger back to drafting. The library's expanding roof rings stand for the seat's pull, never a builder's memory. Every ground lot has a door facing its own district street or the avenue. A malformed plan refuses the page. Drift renders: an unplaced component gets a vacant lot marked No place yet; a place missing from the audit stays complete and dark, marked Not in audit. The tracked-tree test rejects either drift. The review archive, known-bug ledger and main-CI watchtower borrow their parent component's light without placing it twice. An unbuilt outgoing return caps the archive at half-lit. From the work names each missing road. The seat checks main by hand at session start; customer feedback returns only through the owner. No tool checks customer template drift. Review records have no automatic road into a later plan. A test-owned flow table checks these claims against working code lines, including the worker pull gate and review-index exclusion.
++Ground streets are shaded solid white trays with raised kerbs and density-faded ink outlines. The journey has two lanes; locals stay narrow. A raised ring stands on piers, with sloped approaches. Gatehouses and painted tray names mark the mouths. Carryable mid-grey crates with ink edges keep their lanes. Worker height is the 1.8-unit reference: a crate is 0.28 worker heights (about half a metre) and occupies 40 percent of a lane. The request uses that same crate with a white beacon. Ring crates ride flat pallets; freight trucks leave loaded and return empty. Dimensions derive once from the worker height in the config. Declared built returns share the entry crossing and the existing streets. Solid ink ribbons show built returns; dark dashed ribbons show returns not built yet, on separate sides of shared streets. Ground-painted names and minimum screen widths keep the active returns readable. Every return follows ground or trays, including claims classified as air. The active chapter emphasizes its listed returns and frames their ends with its visits, keeping its main place in the middle horizontal third. The way back fits its participating lots and ground roads through a wider lens, not the whole-city bounds. A pulse falls from the owner's craft; its arrival dispatches the request packet along the journey tray. A second packet travels from the land gate via the review ladder and known-bug ledger back to drafting. The library's expanding roof rings stand for the seat's pull, never a builder's memory. Every ground lot has a door facing its own district street or the avenue. A malformed plan refuses the page. Drift renders: an unplaced component gets a vacant lot marked No place yet; a place missing from the audit stays complete and dark, marked Not in audit. The tracked-tree test rejects either drift. The review archive, known-bug ledger and main-CI watchtower borrow their parent component's light without placing it twice. An unbuilt outgoing return caps the archive at half-lit. From the work names each missing road. The seat checks main by hand at session start; customer feedback returns only through the owner. No tool checks customer template drift. Review records have no automatic road into a later plan. A test-owned flow table checks these claims against working code lines, including the worker pull gate and review-index exclusion.
+ 
+ Entrance windows and broad rooftop clerestories carry audit status: lit means sound, half-lit means partial or gap, and dark means absent or future. Lit roofs remain visible from above; dark roofs have no lit strip. Dark lots keep their target form. Four workshop bays provide two lit crews and two dark capacity lots. A shared jointed white figure kit has ink outlines, grey accents, role equipment and soft contact shadows. The seat turns the dish; planner and adversary exchange a sheet. Three builders carry crates at each lit bay, including a carrier on the yard's actual tray route. A runner carries the drafting sheet to the yard. Four interpolated limb poses make carrying, climbing and operating readable. Sparse town residents walk local trays at lower density. A separate loaded truck follows the declared review-to-land-gate-to-customs tray through the fence. The tower has a descending crate lift; drafting feeds the sheet between desks; dispatch has a translating gantry and each bay a swinging jib with a stepped rising frame. Inspection turns its crate under a viewing frame. Review has a stair lift and stamp arm. The land gate's twin leaves require a stamped crate inside their arrival zone. Customs raises a barrier and lights a scanner; freight trucks return empty. Theater reels turn and rings broadcast from its roof. A courthouse clock and a water-tower wheel animate the town. Work mechanisms loop every four seconds. Braced bay jibs stand beside and above the opened roof, swing a suspended crate into the opening and lower it each loop. Rear roof lights leave the crane silhouette clear; inspection retains its offset load. Checkpoint porches leave the central operating lane open so workers and leaves remain visible. Dark future lots have no workers or moving mechanisms; their cargo beacons stay unlit. Still and reduced motion hold clear poses. Local block trays connect the town frontages as well as the ring spokes, filling the housing belt without reducing houses for speed. The whole-city layout retains at least build 11's 30 house lots. Five quiet house types face local trays in separated blocks: pitched roofs, terraces, two-storey homes, rows of three and tree yards. Narrow height variation, setbacks and gaps replace the global housing grid. Recent and in-flight activity remain capped data, not duplicate idle figures or success claims. The audit is a judgement, not a current test result. Feature cells retain their exact implemented-row fill ratios.
+ 
+@@ -70,7 +70,7 @@ node packages/nana-pack/tests/pages-workflow.test.mjs
+ npm run test:locked
+ ```
+ 
+-Assets take THREE explicitly. Shared boxes, drums, hoops, beams, fences and ribbons live in `apps/hive/assets/parts.mjs`. District forms use that kit. Low-poly residents follow the bee builder's explicit THREE pattern. Housing reuses the existing house kit in one instanced mesh per type, with vertex colours retaining doors and roofs. The browser batches other immutable solids and density-faded edges, preserving component hit-test ranges and selected-road shading. Articulated joints remain separate. Distant crews and traffic retain a minimum ink point sized by the existing full-outline pixel threshold, so the whole-city view shows life without enlarging the shared human/crate geometry. Static architecture casts shadows cached once at full height behind the opaque opening; moving workers retain soft contact shadows. Scroll never rebuilds geometry or sun shadows. Overlay and label measurements are cached until chapter, visible-card, voice or viewport changes. Release hashes live in `scripts/hive-page-config.mjs`; all sealed city values live in `apps/hive/config.mjs`. Pure city, layout, tour, focus, text and gesture models run in Node. Tests use temporary output folders, geometry controls, actual EventTarget bindings and atomic publication. Served-page captures still judge WebGL appearance and phone scrolling.
++Assets take THREE explicitly. Shared boxes, drums, hoops, beams, fences and ribbons live in `apps/hive/assets/parts.mjs`. District forms use that kit. Low-poly residents follow the bee builder's explicit THREE pattern. Housing reuses the existing house kit in one instanced mesh per type, with vertex colours retaining doors and roofs. The browser batches other immutable solids and density-faded edges, preserving component hit-test ranges and selected-road shading. Articulated joints remain separate. Distant crews and traffic retain a minimum ink point sized by the existing full-outline pixel threshold. Packets retain a nine-pixel white marker with an ink rim and an eight-sample fading trail over 0.35 seconds. Each built return carries a packet; the gate-to-drafting packet keeps the complete loop. Still and reduced motion omit the moving trails. These screen marks preserve the shared human/crate geometry. Static architecture casts shadows cached once at full height behind the opaque opening; moving workers retain soft contact shadows. Scroll never rebuilds geometry or sun shadows. Overlay and label measurements are cached until chapter, visible-card, voice or viewport changes. Release hashes live in `scripts/hive-page-config.mjs`; all sealed city values live in `apps/hive/config.mjs`. Pure city, layout, tour, focus, text and gesture models run in Node. Tests use temporary output folders, geometry controls, actual EventTarget bindings and atomic publication. Served-page captures still judge WebGL appearance and phone scrolling.
+ 
+ On load without a hash, a plan drawing with the city's wide journey, ring, narrow local streets and simple building footprints appears below a clear title and Scroll to enter invitation. An opaque soft-edged band stays behind both lines while the drawing and letters fade, so city roads and buildings never cross the text. Signal pulses pass behind the band. Signal pulses loop without moving the camera. The first scroll span raises the city into 3D and descends onto the reception tower at chapter 01. No timed opening moves the camera away from the reader's position. Visual acceptance remains a served-page judgement, not a unit-test claim.
+ 
+diff --git a/apps/hive/assets/hive.mjs b/apps/hive/assets/hive.mjs
+index b2de24af..d4a061cf 100644
+--- a/apps/hive/assets/hive.mjs
++++ b/apps/hive/assets/hive.mjs
+@@ -9,10 +9,10 @@
+ import { buildCell } from './cell.mjs';
+ import { buildDistrict, animateDistrict } from './district.mjs';
+ import { buildResident, buildWorkplace, animateResident, animateWorkplace } from './residents.mjs';
+-import { STYLE, STREETS, CITY, DENSITY, WORKERS, CARGO, RETURNS } from '../config.mjs';
++import { STYLE, STREETS, CITY, DENSITY, WORKERS, CARGO, RETURNS, PACKETS } from '../config.mjs';
+ import { box, drum, hoop, fence, outline, trayName, houseInstances, cargo, ribbon } from './parts.mjs';
+ import { buildRoad } from './road.mjs';
+-import { visibleRoads } from '../city.mjs';
++import { visibleRoads, pathBetween } from '../city.mjs';
+ // Moved from the request's inline mapping for its return-packet and ribbon callers.
+ function laneOffset(points, model, offset = STREETS.laneWidth / 2) {
+   return points.map((p, i) => {
+@@ -25,9 +25,10 @@ function laneOffset(points, model, offset = STREETS.laneWidth / 2) {
+   });
+ }
+ export function emphasizeReturns(group, flows = []) {
++  for (const o of group.children) if (o.userData.packet?.ribbonPacket) o.userData.packet.active = flows.includes(o.userData.packet.flows[0]);
+   for (const o of group.children) if (o.userData.returnRibbon) {
+     const opacity = flows.includes(o.userData.returnRibbon.flow) ? 1 : RETURNS.dimFraction;
+-    o.traverse(mesh => { if (mesh.isMesh) mesh.material.opacity = opacity; });
++    o.traverse(mesh => { if (mesh.isMesh) mesh.material.opacity = mesh.userData.trayName && opacity !== 1 ? 0 : opacity; });
+   }
+ }
+ export function buildHive(THREE, model, materials) {
+@@ -108,13 +109,24 @@ export function buildHive(THREE, model, materials) {
+     const mesh = road.class === 'air' ? new THREE.Group() : buildRoad(THREE, { ...road, ringRadius: model.ringRadius }, materials);
+     mesh.userData.road = road.id; mesh.visible = visibleRoads(model.roads).includes(road); group.add(mesh);
+   }
++  const paintedSpans = new Set(), paintFrame = { number: -1, boxes: [] };
+   for (const road of (model.handoffs ?? []).filter(r => r.kind !== 'forward')) {
+     const object = new THREE.Group(), width = RETURNS.widthFraction * STREETS.laneWidth;
+     const offset = road.built ? RETURNS.builtOffset : RETURNS.unbuiltOffset;
+-    object.userData.returnRibbon = { flow: `${road.from}>${road.to}`, path: road.path, width, offset };
+-    const material = (road.built ? materials.windows.lit : materials.windows.dark).clone(); material.transparent = true; material.opacity = RETURNS.dimFraction;
+-    for (let i = 1; i < road.path.length; i++) {
+-      const a = road.path[i - 1], b = road.path[i], length = Math.hypot(...b.map((v, j) => v - a[j])); if (!length) continue;
++    const path = road.kind === 'air' ? pathBetween({ ...model, roads: model.roads.filter(r => r.class !== 'air') }, model.chambers.find(n => n.id === road.from), model.chambers.find(n => n.id === road.to)) : road.path;
++    object.userData.returnRibbon = { flow: `${road.from}>${road.to}`, path, width, offset };
++    const material = (road.built ? materials.ink : materials.windows.dark).clone(); material.transparent = true; material.opacity = RETURNS.dimFraction;
++    const projection = { value: 1 }, minimum = { value: 0 }, viewport = new THREE.Vector2();
++    material.onBeforeCompile = shader => {
++      shader.uniforms.returnProjection = projection; shader.uniforms.returnMinimum = minimum;
++      shader.vertexShader = 'attribute vec3 returnCentre; uniform float returnProjection; uniform float returnMinimum;\n' + shader.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>\nvec3 offset = position - returnCentre; float depth = length((modelViewMatrix * vec4(returnCentre, 1.0)).xyz); transformed = returnCentre + offset * max(1.0, returnMinimum * depth / (returnProjection * ${width.toFixed(6)}));`);
++    };
++    material.customProgramCacheKey = () => 'ground-return';
++    let nameSpan = 0, nameLength = 0;
++    for (let i = 1; i < path.length; i++) {
++      const a = path[i - 1], b = path[i], length = Math.hypot(...b.map((v, j) => v - a[j])); if (!length) continue;
++      const spanKey = [a.join(), b.join()].sort().join('/');
++      if (!paintedSpans.has(spanKey) && length > nameLength) { nameLength = length; nameSpan = i; }
+       const [start, end] = laneOffset([a, b], model, offset * STREETS.laneWidth);
+       const span = road.built ? length : STREETS.dashLength, step = road.built ? length : STREETS.dashLength + STREETS.dashGap;
+       for (let d = 0; d < length; d += step) {
+@@ -123,8 +135,48 @@ export function buildHive(THREE, model, materials) {
+         const mesh = ribbon(THREE, object, [p[0], p[2]], [q[0], q[2]], width, RETURNS.thickness, (p[1] + q[1]) / 2 + RETURNS.height, material);
+         mesh.rotation.x = -Math.atan2(q[1] - p[1], flat); mesh.scale.z = Math.hypot(flat, q[1] - p[1]) / (flat || 1);
+         mesh.userData.returnPiece = { dashed: !road.built };
++        mesh.updateMatrix();
++        const centre = new THREE.Vector3(), attr = mesh.geometry.attributes.position, centres = [];
++        for (let vertex = 0; vertex < attr.count; vertex++) { centre.fromBufferAttribute(attr, vertex); centre.x = 0; centre.applyMatrix4(mesh.matrix); centres.push(...centre.toArray()); }
++        mesh.geometry.setAttribute('returnCentre', new THREE.Float32BufferAttribute(centres, 3));
++        mesh.onBeforeRender = (renderer, scene, camera) => { renderer.getSize(viewport); projection.value = viewport.y / (2 * Math.tan(camera.fov * Math.PI / 360)); minimum.value = material.opacity === 1 ? RETURNS.minimumPixels : 0; };
+       }
+     }
++    if (nameSpan) {
++      paintedSpans.add([path[nameSpan - 1].join(), path[nameSpan].join()].sort().join('/'));
++      const [a, b] = laneOffset([path[nameSpan - 1], path[nameSpan]], model, offset * STREETS.laneWidth);
++      const paint = trayName(THREE, object, `${road.from} to ${road.to}`); paint.renderOrder = group.children.length + 1;
++      paint.scale.set((road.from.length + road.to.length + 4) * RETURNS.nameHeight / 3.5, RETURNS.nameHeight / 0.4, 1);
++      paint.rotation.set(-Math.PI / 2, 0, 0);
++      paint.position.set((a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + RETURNS.height + RETURNS.thickness, (a[2] + b[2]) / 2);
++      const base = paint.scale.clone(), origin = new THREE.Vector3(), cap = new THREE.Vector3(), view = new THREE.Vector2();
++      const name = paint.userData.trayName, candidates = [paint.position.toArray(), ...path.slice(1).map((b, i) => {
++        const [start, end] = laneOffset([path[i], b], model, offset * STREETS.laneWidth);
++        return [(start[0] + end[0]) / 2, (start[1] + end[1]) / 2 + RETURNS.height + RETURNS.thickness, (start[2] + end[2]) / 2];
++      })];
++      paint.onBeforeRender = (renderer, scene, camera) => {
++        if (!paint.material.opacity) return;
++        if (paintFrame.number !== renderer.info.render.frame) { paintFrame.number = renderer.info.render.frame; paintFrame.boxes = []; }
++        renderer.getSize(view);
++        let best, score = Infinity;
++        for (const candidate of candidates) {
++          origin.set(...candidate).project(camera); cap.set(...candidate); cap.z += RETURNS.nameHeight; cap.project(camera);
++          const pixels = Math.hypot((cap.x - origin.x) * view.x, (cap.y - origin.y) * view.y) / 2;
++          const heightScale = Math.max(1, RETURNS.namePixels / (pixels || 1));
++          cap.set(...candidate); cap.x += name.length * RETURNS.nameHeight; cap.project(camera);
++          const widthPixels = Math.abs(cap.x - origin.x) * view.x / 2, widthScale = Math.max(1, name.length * RETURNS.namePixels / (widthPixels || 1));
++          const w = widthPixels * widthScale, h = pixels * heightScale, x = (origin.x + 1) * view.x / 2, y = (1 - origin.y) * view.y / 2;
++          const box = { left: x - w / 2, right: x + w / 2, top: y - h, bottom: y + h };
++          const overlap = paintFrame.boxes.reduce((total, b) => total + Math.max(0, Math.min(box.right, b.right) - Math.max(box.left, b.left)) * Math.max(0, Math.min(box.bottom, b.bottom) - Math.max(box.top, b.top)), 0);
++          const outside = Math.max(0, -box.left) + Math.max(0, box.right - view.x) + Math.max(0, -box.top) + Math.max(0, box.bottom - view.y);
++          const cost = overlap + outside * w * h;
++          if (cost < score) { score = cost; best = { candidate, box, heightScale, widthScale }; }
++          if (!cost) break;
++        }
++        paint.position.set(...best.candidate); paint.scale.set(base.x * best.widthScale, base.y * best.heightScale, 1); paint.updateMatrixWorld();
++        paintFrame.boxes.push(best.box);
++      };
++    }
+     group.add(object);
+   }
+   if (model.fenceRadius) {
+@@ -150,12 +202,24 @@ export function buildHive(THREE, model, materials) {
+     const returnFlows = ['ladder>ledger', 'ledger>drafting'];
+     const connector = [...(model.handoffs.find(r => r.from === 'ladder' && r.to === 'land-gate')?.path ?? [])].reverse();
+     const returning = [...connector, ...returnFlows.flatMap(flow => model.handoffs.find(r => `${r.from}>${r.to}` === flow && r.built)?.path ?? [])];
+-    for (const [index, points] of [falling, journey, returning].entries()) {
+-      const elevated = index ? laneOffset(points, model, index === 2 ? 0 : STREETS.laneWidth / 2) : points;
++    const builtReturns = group.children.filter(o => o.userData.returnRibbon && model.handoffs.some(r => r.built && `${r.from}>${r.to}` === o.userData.returnRibbon.flow));
++    for (const [index, points] of [falling, journey, returning, ...builtReturns.map(o => o.userData.returnRibbon.path)].entries()) {
++      const elevated = index ? laneOffset(points, model, index === 2 ? 0 : index > 2 ? RETURNS.builtOffset * STREETS.laneWidth : STREETS.laneWidth / 2) : points;
+       const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(elevated.map(p => new THREE.Vector3(...p))), new THREE.LineDashedMaterial({ color: '#ffffff', dashSize: 1, gapSize: 0.6 })); line.computeLineDistances(); line.userData.signalTrace = true; group.add(line);
+       const packet = cargo(THREE, materials, group, { lit: true, pallet: index !== 0 });
+       const lengths = elevated.slice(1).map((p, i) => Math.hypot(...p.map((v, j) => v - elevated[i][j])));
+-      packet.userData.packet = { points: elevated, lengths, total: lengths.reduce((a, b) => a + b, 0), speed: 1 / WORKERS.loopSeconds, signal: index === 0, returning: index === 2, flows: index === 2 ? returnFlows : [] }; group.add(packet);
++      packet.userData.packet = { points: elevated, lengths, total: lengths.reduce((a, b) => a + b, 0), speed: 1 / WORKERS.loopSeconds, signal: index === 0, returning: index === 2, ribbonPacket: index > 2, flows: index === 2 ? returnFlows : index > 2 ? [builtReturns[index - 3].userData.returnRibbon.flow] : [] }; group.add(packet);
++      // A single point draw carries a white packet with an ink rim and its fading wake.
++      // The points remain on the sampled street; only their screen footprint is sealed.
++      const geometry = new THREE.BufferGeometry();
++      geometry.setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array((PACKETS.trailSamples + 1) * 3), 3));
++      geometry.setAttribute('alpha', new THREE.Float32BufferAttribute(new Float32Array(PACKETS.trailSamples + 1), 1));
++      const marker = new THREE.Points(geometry, new THREE.ShaderMaterial({ transparent: true, depthWrite: false,
++        uniforms: { minimumPixels: { value: PACKETS.minimumPixels }, pixelRatio: { value: 1 }, ink: { value: materials.ink.color }, paper: { value: materials.windows.lit.color } },
++        vertexShader: 'attribute float alpha; varying float fade; uniform float minimumPixels; uniform float pixelRatio; void main() { fade = alpha; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); gl_PointSize = minimumPixels * pixelRatio * sqrt(alpha); }',
++        fragmentShader: 'varying float fade; uniform vec3 ink; uniform vec3 paper; void main() { float radius = length(gl_PointCoord - vec2(0.5)); if (radius > 0.5) discard; gl_FragColor = vec4(mix(paper, ink, step(0.30, radius)), fade); }' }));
++      marker.frustumCulled = false; marker.onBeforeRender = renderer => { marker.material.uniforms.pixelRatio.value = renderer.getPixelRatio(); };
++      packet.add(marker); packet.userData.distanceMarker = marker;
+     }
+     const theater = model.chambers.find(n => n.id === 'theater');
+     if (theater && theater.material.status !== 'absent') for (let i = 0; i < 3; i++) {
+@@ -193,12 +257,23 @@ export function animateHive(group, phase, frozen) {
+     const p = o.userData.packet;
+     if (p) {
+       const cycle = phase * p.speed % 1;
+-      o.visible = frozen || (p.signal ? cycle < 0.2 : cycle >= 0.2);
+-      let distance = (frozen ? 0.15 : p.signal ? Math.min(1, cycle / 0.2) : Math.max(0, (cycle - 0.2) / 0.8)) * p.total;
+-      for (let i = 0; i < p.lengths.length; i++) {
+-        if (distance <= p.lengths[i] || i === p.lengths.length - 1) { const t = p.lengths[i] ? distance / p.lengths[i] : 0; o.position.set(...p.points[i].map((v, j) => v + (p.points[i + 1][j] - v) * t)); break; }
+-        distance -= p.lengths[i];
++      o.visible = p.active !== false && (frozen || (p.signal ? cycle < 0.2 : cycle >= 0.2));
++      const marker = o.userData.distanceMarker, positions = marker.geometry.attributes.position, alpha = marker.geometry.attributes.alpha;
++      marker.visible = true;
++      for (let sample = 0; sample <= PACKETS.trailSamples; sample++) {
++        const earlier = Math.max(0, cycle - sample / PACKETS.trailSamples * PACKETS.trailSeconds * p.speed);
++        let distance = (frozen ? 0.15 : p.signal ? Math.min(1, earlier / 0.2) : Math.max(0, (earlier - 0.2) / 0.8)) * p.total;
++        for (let i = 0; i < p.lengths.length; i++) {
++          if (distance <= p.lengths[i] || i === p.lengths.length - 1) {
++            const t = p.lengths[i] ? distance / p.lengths[i] : 0, point = p.points[i].map((v, j) => v + (p.points[i + 1][j] - v) * t);
++            if (!sample) o.position.set(...point);
++            positions.setXYZ(sample, point[0] - o.position.x, point[1] - o.position.y + CARGO.size, point[2] - o.position.z);
++            alpha.setX(sample, sample && frozen ? 0 : 1 - sample / (PACKETS.trailSamples + 1)); break;
++          }
++          distance -= p.lengths[i];
++        }
+       }
++      positions.needsUpdate = alpha.needsUpdate = true;
+     }
+     if (o.userData.broadcast) { const t = (phase * 0.15 + o.userData.broadcast.index / 3) % 1; o.scale.setScalar(1 + t * 4); }
+   });
+diff --git a/apps/hive/assets/parts.mjs b/apps/hive/assets/parts.mjs
+index bcd5301c..567ed6b6 100644
+--- a/apps/hive/assets/parts.mjs
++++ b/apps/hive/assets/parts.mjs
+@@ -116,7 +116,7 @@ export function outline(THREE, mesh) {
+ }
+ // A tiny original bitmap alphabet keeps painted names renderer- and DOM-independent.
+ export function trayName(THREE, parent, name) {
+-  const alphabet = { A:'0111010001111111000110001', B:'1111010001111101000111110', C:'0111110000100001000001111', D:'1111010001100011000111110', E:'1111110000111101000011111', F:'1111110000111101000010000', G:'0111110000101111000101111', H:'1000110001111111000110001', I:'1111100100001000010011111', J:'0011100010000101001001100', K:'1000110010111001001010001', L:'1000010000100001000011111', M:'1000111011101011000110001', N:'1000111001101011001110001', O:'0111010001100011000101110', P:'1111010001111101000010000', Q:'0111010001101011001001101', R:'1111010001111101001010001', S:'0111110000011100000111110', T:'1111100100001000010000100', U:'1000110001100011000101110', V:'1000110001100010101000100', W:'1000110001101011101110001', X:'1000101010001000101010001', Y:'1000101010001000010000100', Z:'1111100010001000100011111' };
++  const alphabet = { '1':'0010001100001000010001110', '-':'0000000000111110000000000', A:'0111010001111111000110001', B:'1111010001111101000111110', C:'0111110000100001000001111', D:'1111010001100011000111110', E:'1111110000111101000011111', F:'1111110000111101000010000', G:'0111110000101111000101111', H:'1000110001111111000110001', I:'1111100100001000010011111', J:'0011100010000101001001100', K:'1000110010111001001010001', L:'1000010000100001000011111', M:'1000111011101011000110001', N:'1000111001101011001110001', O:'0111010001100011000101110', P:'1111010001111101000010000', Q:'0111010001101011001001101', R:'1111010001111101001010001', S:'0111110000011100000111110', T:'1111100100001000010000100', U:'1000110001100011000101110', V:'1000110001100010101000100', W:'1000110001101011101110001', X:'1000101010001000101010001', Y:'1000101010001000010000100', Z:'1111100010001000100011111' };
+   const text = name.toUpperCase(), width = text.length * 6, pixels = new Uint8Array(width * 5 * 4);
+   for (let i = 0; i < text.length; i++) for (let y = 0; y < 5; y++) for (let x = 0; x < 5; x++) {
+     const p = ((4 - y) * width + i * 6 + x) * 4; pixels[p] = 23; pixels[p + 1] = 28; pixels[p + 2] = 25; pixels[p + 3] = alphabet[text[i]]?.[y * 5 + x] === '1' ? 255 : 0;
+@@ -148,10 +148,11 @@ export function batchStatic(THREE, root, model) {
+       }
+       if (o.isMesh && !o.material.map) {
+         const material = o.material, key = material.uuid;
+-        if (!groups.has(key)) groups.set(key, { material, positions: [], normals: [], cast: false });
++        if (!groups.has(key)) groups.set(key, { material, positions: [], normals: [], returnCentres: [], beforeRender: o.onBeforeRender, cast: false });
+         const g = groups.get(key), geometry = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone();
+         geometry.applyMatrix4(inverse.clone().multiply(o.matrixWorld));
+         g.positions.push(...geometry.attributes.position.array); g.normals.push(...geometry.attributes.normal.array); g.cast ||= o.castShadow;
++        if (geometry.attributes.returnCentre) g.returnCentres.push(...geometry.attributes.returnCentre.array);
+         geometry.dispose(); removed.push(o);
+       }
+       for (const c of [...o.children]) visit(c);
+@@ -160,7 +161,8 @@ export function batchStatic(THREE, root, model) {
+     for (const o of removed) o.removeFromParent();
+     for (const g of groups.values()) {
+       const geometry = new THREE.BufferGeometry(); geometry.setAttribute('position', new THREE.Float32BufferAttribute(g.positions, 3)); geometry.setAttribute('normal', new THREE.Float32BufferAttribute(g.normals, 3));
+-      const mesh = new THREE.Mesh(geometry, g.material); mesh.castShadow = g.cast; mesh.receiveShadow = true; mesh.userData.batched = true;
++      if (g.returnCentres.length) geometry.setAttribute('returnCentre', new THREE.Float32BufferAttribute(g.returnCentres, 3));
++      const mesh = new THREE.Mesh(geometry, g.material); mesh.onBeforeRender = g.beforeRender; mesh.castShadow = g.cast; mesh.receiveShadow = true; mesh.userData.batched = true;
+       if (parent.userData.road) mesh.userData.roadSurface = true;
+       parent.add(mesh);
+     }
+diff --git a/apps/hive/camera.mjs b/apps/hive/camera.mjs
+index 2844e16b..db64e987 100644
+--- a/apps/hive/camera.mjs
++++ b/apps/hive/camera.mjs
+@@ -10,12 +10,12 @@ import { STYLE, OVERVIEW_ELEVATION } from './config.mjs';
+ // Shift the projection, not the look-at target: positive offset lifts the subject above a bottom card.
+ export function viewCentreOffset(height, top, bottom) { return (bottom - top) / 2; }
+ // Frame the loop and its depot, using actual projected corners rather than a loose sphere.
+-export function overview(model, aspect = 1, elevation = OVERVIEW_ELEVATION) {
++export function overview(model, aspect = 1, elevation = OVERVIEW_ELEVATION, fov = STYLE.fov, frameFraction = 1) {
+   const campus = model.chambers;
+   if (!campus.length) return focus(model, null, aspect);
+   const min = model.bounds.min, max = model.bounds.max;
+   const target = min.map((v, i) => (v + max[i]) / 2), length = Math.hypot(elevation, 1);
+-  const vertical = Math.tan(STYLE.fov * Math.PI / 360), horizontal = vertical * aspect;
++  const lens = Math.tan(fov * Math.PI / 360), vertical = lens * frameFraction, horizontal = lens * aspect;
+   let distance = 0;
+   for (const x of [min[0], max[0]]) for (const y of [min[1], max[1]]) for (const z of [min[2], max[2]]) {
+     const dx = x - target[0], dy = y - target[1], dz = z - target[2];
+@@ -23,7 +23,7 @@ export function overview(model, aspect = 1, elevation = OVERVIEW_ELEVATION) {
+     distance = Math.max(distance, depth + Math.max(Math.abs(dx) / horizontal, Math.abs(up) / vertical) * STYLE.framePadding);
+   }
+   // Fit the complete viewport. Overlays do not move the optical centre.
+-  return { target, position: [target[0], target[1] + distance * elevation / length, target[2] + distance / length], fov: STYLE.fov };
++  return { target, position: [target[0], target[1] + distance * elevation / length, target[2] + distance / length], fov };
+ }
+ // A pose is an orbit keyframe; interpolate its scale, never Cartesian eye positions.
+ export function blendPose(a, b, t) {
+@@ -35,8 +35,8 @@ export function blendPose(a, b, t) {
+   const elevation = x.elevation * (1 - t) + y.elevation * t, target = a.target.map((v, i) => v + (b.target[i] - v) * t);
+   return { target, position: [target[0] + distance * Math.cos(elevation) * Math.sin(azimuth), target[1] + distance * Math.sin(elevation), target[2] + distance * Math.cos(elevation) * Math.cos(azimuth)], fov: a.fov + (b.fov - a.fov) * t };
+ }
+-export function focus(model, id, aspect = 1) {
++export function focus(model, id, aspect = 1, fov = STYLE.fov, frameFraction = 1) {
+   const bounds = model.chambers.find(c => c.id === id || c.component === id)?.bounds ?? model.bounds;
+   // Reuse the overview's projected-corner fit, rather than enclosing an oversized sphere.
+-  return overview({ ...model, bounds, chambers: [{}] }, aspect, STYLE.cameraElevation);
++  return overview({ ...model, bounds, chambers: [{}] }, aspect, STYLE.cameraElevation, fov, frameFraction);
+ }
+diff --git a/apps/hive/config.mjs b/apps/hive/config.mjs
+index 33819a37..22a4df86 100644
+--- a/apps/hive/config.mjs
++++ b/apps/hive/config.mjs
+@@ -21,11 +21,16 @@ export const TOUR_SCROLL = Object.freeze({ readingScreens: 1, travelCap: 0.5, tr
+ // chosen (2026-10-30, R-3122): human scale, four-second loops, three builders and one walker per six local trays.
+ // contract (city-loop plan, 2026-10-31, R-3174): bounded chapter and sentence narration.
+ // chosen frame fractions: reserve the phone's tall card and header, and the desktop rail.
+-export const NARRATION = Object.freeze({ chapterWords: 40, sentenceWords: 24, phoneFrameFraction: 0.28, desktopFrameFraction: 0.65, unbuiltLegend: 'Dark dashed roads are returns not built yet.' });
++// chosen (build 2, 2026-10-31, R-3174): 65-degree return lens keeps the town in the foreground.
++export const NARRATION = Object.freeze({ chapterWords: 40, sentenceWords: 24, returnFov: 65, phoneFrameFraction: 0.28, desktopFrameFraction: 0.65, unbuiltLegend: 'Dark dashed roads are returns not built yet.' });
+ // chosen (city-loop, 2026-10-31, R-3173): readable ribbons occupy 0.3 lane widths;
+ // separate opposite offsets prevent a dashed gap from looking like a built return.
++// chosen (build 2, 2026-10-31, R-3173): ground-painted names start at 1.8 units;
++// a 7 px paint height and 3 px ribbon floor preserve the return map on phones.
+ // chosen dimFraction (R-3174): keep context while the active chapter names its roads.
+-export const RETURNS = Object.freeze({ widthFraction: 0.3, dimFraction: 0.25, builtOffset: -0.2, unbuiltOffset: 0.2, height: 0.06, thickness: 0.04 });
++export const RETURNS = Object.freeze({ widthFraction: 0.3, dimFraction: 0.25, builtOffset: -0.2, unbuiltOffset: 0.2, height: 0.06, thickness: 0.04, nameHeight: 1.8, minimumPixels: 3, namePixels: 7 });
++// contract (city-loop build 2, R-3173): readable minimum marker with a short fading trail.
++export const PACKETS = Object.freeze({ minimumPixels: 9, trailSamples: 8, trailSeconds: 0.35 });
+ export const WORKERS = Object.freeze({ height: 1.8, loopSeconds: 4, crewSize: 3, townStride: 6 });
+ // contract (build 12 brief, R-3173): carryable half-metre crate; 40 percent of one lane.
+ // chosen palletHeight: a low flat carrier, derived from the same human unit.
+diff --git a/apps/hive/main.mjs b/apps/hive/main.mjs
+index ab91b0e3..2e495eb1 100644
+--- a/apps/hive/main.mjs
++++ b/apps/hive/main.mjs
+@@ -51,7 +51,7 @@ async function start(data, plan, model) {
+     // distance, without enlarging their geometry or changing the shared scale.
+     const markerGeometry = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3()]);
+     const markerMaterial = new THREE.PointsMaterial({ color: '#303831', size: OUTLINES.fullPixels, sizeAttenuation: false });
+-    const residents = []; hive.traverse(o => { if (o.userData.role || o.userData.traffic || o.userData.packet) residents.push(o); });
++    const residents = []; hive.traverse(o => { if (o.userData.role || o.userData.traffic) residents.push(o); });
+     for (const o of residents) { const mark = new THREE.Points(markerGeometry, o.userData.packet ? new THREE.PointsMaterial({ color: '#ffffff', size: OUTLINES.fullPixels, sizeAttenuation: false }) : markerMaterial); mark.position.y = (o.userData.traffic || o.userData.packet ? CARGO.size : WORKERS.height) / 2; o.add(mark); o.userData.distanceMarker = mark; }
+     outline = new THREE.Box3Helper(new THREE.Box3(), '#202622'); outline.visible = false; scene.add(outline);
+   } catch { renderer?.dispose(); renderer = null; rendererName = 'pixel'; }
+@@ -180,7 +180,7 @@ async function start(data, plan, model) {
+           const size = o.userData.traffic || o.userData.packet ? CARGO.size : WORKERS.height;
+           const pixels = size * height / (2 * Math.tan(camera.fov * Math.PI / 360) * camera.position.distanceTo(worldPosition));
+           o.visible = Boolean(o.userData.mechanism || o.userData.distanceMarker) || pixels >= OUTLINES.fadePixels;
+-          if (o.userData.distanceMarker) o.userData.distanceMarker.visible = pixels < OUTLINES.fullPixels;
++          if (o.userData.distanceMarker) o.userData.distanceMarker.visible = Boolean(o.userData.packet) || pixels < OUTLINES.fullPixels;
+         }
+       });
+       animateHive(hive, performance.now() / 1000, still || preference.matches);
+diff --git a/apps/hive/tour.mjs b/apps/hive/tour.mjs
+index 4367ae64..e533c277 100644
+--- a/apps/hive/tour.mjs
++++ b/apps/hive/tour.mjs
+@@ -8,6 +8,7 @@
+  */
+ import { focus, overview, blendPose } from './camera.mjs';
+ import { CITY, TOUR_SCROLL, NARRATION } from './config.mjs';
++import { pathBetween } from './city.mjs';
+ export function tour(model, plan) {
+   return plan.journey.map((step, i) => ({ ...step, number: String(i).padStart(2, '0'), name: step.title, model }));
+ }
+@@ -68,10 +69,18 @@ export function tourPose(chapters, progress, aspect = 1) {
+       return { ...pose, position: pose.position.map((v, axis) => pose.target[axis] + (v - pose.target[axis]) / fraction) };
+     }
+     const ids = new Set([ch.place, ...(ch.visits ?? []), ...(ch.flows ?? []).flatMap(f => f.split('>'))]);
+-    const lots = ch.place ? ch.model.chambers.filter(n => ids.has(n.id)) : ch.model.chambers;
+-    const bounds = ch.place ? { min: [0, 1, 2].map(axis => Math.min(...lots.map(n => n.bounds.min[axis]))), max: [0, 1, 2].map(axis => Math.max(...lots.map(n => n.bounds.max[axis]))) } : ch.model.bounds;
+-    const pose = focus({ ...ch.model, bounds, chambers: [] }, null, aspect / fraction);
+-    return { ...pose, position: pose.position.map((v, axis) => pose.target[axis] + (v - pose.target[axis]) / fraction) };
++    const lots = ch.model.chambers.filter(n => ids.has(n.id));
++    const roads = ch.model.handoffs.filter(r => ch.flows.includes(`${r.from}>${r.to}`));
++    // Air is a claim kind, not a licence for a floating return. Fit its ground road too.
++    const groundModel = { ...ch.model, roads: ch.model.roads.filter(r => r.class !== 'air') };
++    const points = roads.flatMap(r => r.kind === 'air' ? pathBetween(groundModel, ch.model.chambers.find(n => n.id === r.from), ch.model.chambers.find(n => n.id === r.to)) : r.path);
++    const bounds = { min: [0, 1, 2].map(axis => Math.min(...lots.map(n => n.bounds.min[axis]), ...points.map(p => p[axis]))), max: [0, 1, 2].map(axis => Math.max(...lots.map(n => n.bounds.max[axis]), ...points.map(p => p[axis]))) };
++    if (ch.place) {
++      const place = lots.find(n => n.id === ch.place), reach = Math.max(place.x - bounds.min[0], bounds.max[0] - place.x);
++      // Roads may widen the lens; they must never drag the place toward an edge.
++      bounds.min[0] = place.x - reach; bounds.max[0] = place.x + reach;
++    }
++    return focus({ ...ch.model, bounds, chambers: [] }, null, aspect, ch.id === 'library' ? NARRATION.returnFov : undefined, fraction);
+   };
+   const a = anchor(chapters[i]);
+   if (Number.isInteger(p)) return a;
+diff --git a/docs/code-map.md b/docs/code-map.md
+index 6b8c36d0..f33830eb 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -711,7 +711,7 @@ The desk, the bench and this repo's own scripts — the entry points. They may i
+ - **outputs** — Named problems and deterministic places, streets, handoffs and district radii.
+ - **effects** — none
+ - **errors** — Throws when a street cannot be routed around a footprint.
+-- **callers** — `apps/hive/assets/hive.mjs`, `apps/hive/layout.mjs`, `apps/hive/main.mjs`, `apps/hive/runtime.mjs`, `packages/nana-pack/tests/hive-city.test.mjs`, `scripts/hive-page.mjs`
++- **callers** — `apps/hive/assets/hive.mjs`, `apps/hive/layout.mjs`, `apps/hive/main.mjs`, `apps/hive/runtime.mjs`, `apps/hive/tour.mjs`, `packages/nana-pack/tests/hive-city.test.mjs`, `scripts/hive-page.mjs`
+ - **callees** — `apps/hive/config.mjs`, `apps/hive/layout.mjs`
+ 
+ ### `apps/hive/config.mjs`
+@@ -802,7 +802,7 @@ The desk, the bench and this repo's own scripts — the entry points. They may i
+ - **effects** — none
+ - **errors** — None for a validated city plan.
+ - **callers** — `apps/hive/main.mjs`, `packages/nana-pack/tests/hive-city.test.mjs`
+-- **callees** — `apps/hive/camera.mjs`, `apps/hive/config.mjs`
++- **callees** — `apps/hive/camera.mjs`, `apps/hive/city.mjs`, `apps/hive/config.mjs`
+ 
+ ### `scripts/blast-radius.mjs`
+ 
+diff --git a/docs/reviews/city-loop-2026-10-31/build2-asset-tests.txt b/docs/reviews/city-loop-2026-10-31/build2-asset-tests.txt
+new file mode 100644
+index 00000000..bf5c7b2f
+--- /dev/null
++++ b/docs/reviews/city-loop-2026-10-31/build2-asset-tests.txt
+@@ -0,0 +1,10 @@
++(node:68294) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of <repo>/apps/hive/vendor/three.module.js is not specified and it doesn't parse as CommonJS.
++Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
++To eliminate this warning, add "type": "module" to <repo>/package.json.
++(Use `node --trace-warnings ...` to show where the warning was created)
++PASS R-3123: explicit THREE builders run in Node within sealed triangle budgets
++PASS R-3124: three 0.186.1 module and core bytes retain their release hashes and MIT licence
++PASS R-3134: visual and serving defaults retain their sealed values and provenance
++PASS R-3134: outline density fade retains chosen pixel thresholds
++PASS R-3173: cargo shares worker scale and forty percent lane clearance
++5 hive asset checks passed
+diff --git a/docs/reviews/city-loop-2026-10-31/build2-captures-accepted.txt b/docs/reviews/city-loop-2026-10-31/build2-captures-accepted.txt
+new file mode 100644
+index 00000000..8d194f60
+--- /dev/null
++++ b/docs/reviews/city-loop-2026-10-31/build2-captures-accepted.txt
+@@ -0,0 +1,9 @@
++first-look: saved screenshots and reference in /tmp/city-loop-2-accepted/review-ladder
++first-look: saved screenshots and reference in /tmp/city-loop-2-accepted/land-gate
++first-look: saved screenshots and reference in /tmp/city-loop-2-accepted/library
++first-look: saved screenshots and reference in /tmp/city-loop-2-accepted/closing
++first-look: saved screenshots and reference in /tmp/city-loop-2-accepted/enter-ledger
++first-look: saved screenshots and reference in /tmp/city-loop-2-accepted/enter-archive
++first-look: saved screenshots and reference in /tmp/city-loop-2-accepted/enter-watchtower
++first-look: saved screenshots and reference in /tmp/city-loop-2-accepted/enter-key-cabinet
++first-look: saved screenshots and reference in /tmp/city-loop-2-accepted/explore-workshop
+diff --git a/docs/reviews/city-loop-2026-10-31/build2-captures-final.txt b/docs/reviews/city-loop-2026-10-31/build2-captures-final.txt
+new file mode 100644
+index 00000000..0677b9a4
+--- /dev/null
++++ b/docs/reviews/city-loop-2026-10-31/build2-captures-final.txt
+@@ -0,0 +1,4 @@
++first-look: saved screenshots and reference in /tmp/city-loop-2-final/review-ladder
++first-look: saved screenshots and reference in /tmp/city-loop-2-final/land-gate
++first-look: saved screenshots and reference in /tmp/city-loop-2-final/library
++first-look: saved screenshots and reference in /tmp/city-loop-2-final/closing
+diff --git a/docs/reviews/city-loop-2026-10-31/build2-captures-fit.txt b/docs/reviews/city-loop-2026-10-31/build2-captures-fit.txt
+new file mode 100644
+index 00000000..17e924d7
+--- /dev/null
++++ b/docs/reviews/city-loop-2026-10-31/build2-captures-fit.txt
+@@ -0,0 +1 @@
++first-look: saved screenshots and reference in /tmp/city-loop-2-fit/library
+diff --git a/docs/reviews/city-loop-2026-10-31/build2-captures-proof.txt b/docs/reviews/city-loop-2026-10-31/build2-captures-proof.txt
+new file mode 100644
+index 00000000..d33dd155
+--- /dev/null
++++ b/docs/reviews/city-loop-2026-10-31/build2-captures-proof.txt
+@@ -0,0 +1,9 @@
++first-look: saved screenshots and reference in /tmp/city-loop-2-proof/review-ladder
++first-look: saved screenshots and reference in /tmp/city-loop-2-proof/land-gate
++first-look: saved screenshots and reference in /tmp/city-loop-2-proof/library
++first-look: saved screenshots and reference in /tmp/city-loop-2-proof/closing
++first-look: saved screenshots and reference in /tmp/city-loop-2-proof/enter-ledger
++first-look: saved screenshots and reference in /tmp/city-loop-2-proof/enter-archive
++first-look: saved screenshots and reference in /tmp/city-loop-2-proof/enter-watchtower
++first-look: saved screenshots and reference in /tmp/city-loop-2-proof/enter-key-cabinet
++first-look: saved screenshots and reference in /tmp/city-loop-2-proof/explore-workshop
+diff --git a/docs/reviews/city-loop-2026-10-31/build2-captures-scale.txt b/docs/reviews/city-loop-2026-10-31/build2-captures-scale.txt
+new file mode 100644
+index 00000000..228b6516
+--- /dev/null
++++ b/docs/reviews/city-loop-2026-10-31/build2-captures-scale.txt
+@@ -0,0 +1 @@
++first-look: saved screenshots and reference in /tmp/city-loop-2-scale/library
+diff --git a/docs/reviews/city-loop-2026-10-31/build2-captures.txt b/docs/reviews/city-loop-2026-10-31/build2-captures.txt
+new file mode 100644
+index 00000000..705765e7
+--- /dev/null
++++ b/docs/reviews/city-loop-2026-10-31/build2-captures.txt
+@@ -0,0 +1 @@
++first-look: saved screenshots and reference in /tmp/city-loop-2-frames/library
+diff --git a/docs/reviews/city-loop-2026-10-31/build2-city-tests.txt b/docs/reviews/city-loop-2026-10-31/build2-city-tests.txt
+new file mode 100644
+index 00000000..a2477c7a
+--- /dev/null
++++ b/docs/reviews/city-loop-2026-10-31/build2-city-tests.txt
+@@ -0,0 +1,24 @@
++(node:70157) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of <repo>/templates/typescript/template/tests/requirements-trace.ts is not specified and it doesn't parse as CommonJS.
++Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
++To eliminate this warning, add "type": "module" to <repo>/package.json.
++(Use `node --trace-warnings ...` to show where the warning was created)
++PASS R-3171: one city plan names drift both ways and refuses malformed sources before output
++PASS R-3172: radial city separates districts and rejects grid and ring controls
++PASS R-3173: scene streets match pale narrow connected frontage and the single outbound gate
++PASS R-3174: request journey frames fourteen narrated chapters
++PASS R-3174: scroll position maps to continuous stage without short-input dead zones
++PASS R-3174: eased scroll settles within half a second then holds for two seconds
++PASS R-3172: dense town scale retains chosen lot and housing dimensions
++PASS R-3177: window lights follow audit status and dark target forms stay complete
++PASS R-3175: real gesture binding never enters or changes hash on phone taps swipes or pinches
++PASS R-3174: card boundary never overlaps readable text and slides upward
++PASS R-3174: every chapter keeps a reading screen at desktop and phone widths
++PASS R-3174: opening is a scroll-driven flat plan ending at the tower
++PASS R-3174: phone chapter targets project above the card and below the header
++PASS R-3172: whole-city housing retains the build-11 floor with one instance batch per house type
++PASS R-3174: opening title keeps an opaque calm band while the plan fades
++PASS R-3122: bay jib reaches over the opening and lowers a crate into it each loop
++PASS R-3122: sheet runner bay carriers and outbound truck travel betwee

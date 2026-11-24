@@ -1,0 +1,159 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 411f13c8..9fd05f93 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -1235,6 +1235,7 @@ Reads: A-022 · packages/nana-pack/bin/nana-land.mjs, packages/nana-pack/lib/lan
+ | ID | Requirement | Status | Evidence |
+ |---|---|---|---|
+ | R-3992 | WHEN a capacity-cancelled lane tip is no longer its remote branch head, nana-ci-wait shall exit 1 naming both SHAs without requesting a rerun. | implemented | `packages/nana-pack/tests/ci-wait.test.mjs::M7: superseded capacity waiters never rerun each other` |
++| R-4002 | WHEN nana-profile reports a local git failure, it shall print git stderr after the sealed refusal line with the home folder replaced by ~ and remote URL credentials removed. | implemented | `packages/nana-pack/tests/profile-store-guards.test.mjs::profile git detail redacts home and remote URL credentials after the sealed line` |
+ | R-3999 | IF a main wait cannot read a failed job log, it shall print log unavailable and continue with no failing files from that log. | implemented | `packages/nana-pack/tests/ci-wait.test.mjs::M11: recorded main rerun prints recovery and restart never requests a third attempt` |
+ | R-4000 | WHEN a capacity rerun's final readiness read is UNKNOWN at the same remote head, nana-ci-wait shall continue recovery rather than abandon it. | untested | Validation replay in the tool-fix lane. |
+ | R-3993 | WHEN a lane run ends red, nana-ci-wait shall name each failed job and the failing test paths found on its job-log FAIL lines. | implemented | `packages/nana-pack/tests/ci-wait.test.mjs::M8: red lane jobs print FAIL paths across line endings` |
+diff --git a/packages/nana-pack/README.md b/packages/nana-pack/README.md
+index 14fcc8b3..8df1ddd1 100644
+--- a/packages/nana-pack/README.md
++++ b/packages/nana-pack/README.md
+@@ -128,6 +128,7 @@ characters and folds omitted lines. No search cache exists.
+ 
+ One clone lock covers writes and sync, with dead-writer stale recovery. Offline saves stay
+ committed and exit successfully with a fixed `not pushed:` reason; explicit sync fails.
++Local git failures print stderr after the fixed refusal line, replacing the home folder with `~` and removing remote URL credentials.
+ A stopped rebase is aborted and reported before writing. Sync rebases unique append-only
+ paths and retries a rejected push once. Attributes disable line-ending conversion on Windows.
+ Caps bound daily saves, claim and quote length. Session identifiers use runtime shell variables
+diff --git a/packages/nana-pack/bin/nana-profile.mjs b/packages/nana-pack/bin/nana-profile.mjs
+index b6d63bd7..d9364193 100644
+--- a/packages/nana-pack/bin/nana-profile.mjs
++++ b/packages/nana-pack/bin/nana-profile.mjs
+@@ -9,6 +9,7 @@
+  */
+ import * as fs from 'node:fs';
+ import * as path from 'node:path';
++import { homedir } from 'node:os';
+ import { fileURLToPath } from 'node:url';
+ import { piAgentDir } from '../lib/agent-dir.mjs';
+ import { profileGuard, seatGuard, dailyCounter } from '../lib/profile-guards.mjs';
+@@ -125,7 +126,13 @@ export function runProfile(args,{agentDir=piAgentDir(),env=process.env,cwd=proce
+   });
+  } catch(e) {
+   const message=String(e?.message??''); const known=Object.values(W).some(v=>typeof v==='string'&&v===message)||W.reasons.some(r=>message===`${W.notPushed}${r}`);
+-  error(known?message:W.git);return 1;
++  error(known?message:W.git);
++  if(e?.detail) {
++   const home=homedir();
++   const detail=String(e.detail).replace(/\b[a-z][a-z0-9+.-]*:\/\/[^\s/]*@/gi, match=>match.slice(0,match.indexOf('://')+3));
++   error(detail.split(home).join('~').split(home.replaceAll('\\','/')).join('~'));
++  }
++  return 1;
+  }
+ }
+ if(process.argv[1]&&fs.realpathSync(process.argv[1])===fs.realpathSync(fileURLToPath(import.meta.url))) process.exitCode=runProfile(process.argv.slice(2));
+diff --git a/packages/nana-pack/lib/profile-config.mjs b/packages/nana-pack/lib/profile-config.mjs
+index b0658ec4..49ccfdfb 100644
+--- a/packages/nana-pack/lib/profile-config.mjs
++++ b/packages/nana-pack/lib/profile-config.mjs
+@@ -44,7 +44,8 @@ export const PROFILE_REMOTE_FORMS = Object.freeze([
+ ]);
+ // Chosen 2026-10-31 (R-3248): independent append-only records/events and git-local controls.
+ export const PROFILE_LAYOUT = Object.freeze({records:'records',events:'events',marker:'.nana-profile',lock:'nana-profile.lock',counter:'nana-profile-day.json',attributes:'* -text\n',readme:'Private owner profile. Records are append-only JSON; use nana-profile, never edit records by hand.\n'});
+-// Chosen 2026-10-31 (R-3249): fixed diagnostics reveal no transport or home path.
++// Chosen 2026-10-31 (R-3249): fixed diagnostic lines stay sealed.
++// R-4002: local git refusals append stderr separately, redacting home and URL credentials.
+ // Profile shape words and diagnostics remain compatible with existing records.
+ export const PROFILE_WORDS = Object.freeze({
+  initialized:'profile: initialized',synced:'profile: synced',saved:'Saved: ',notPushed:'not pushed: ',unverified:'profile: unverified remote',recovered:'profile: aborted stopped rebase',fold:'[nana:owner-profile] records left out: ',conflict:'[nana:owner-profile] competing superseders: ',
+diff --git a/packages/nana-pack/lib/profile-guards.mjs b/packages/nana-pack/lib/profile-guards.mjs
+index 6663896e..e6cc9265 100644
+--- a/packages/nana-pack/lib/profile-guards.mjs
++++ b/packages/nana-pack/lib/profile-guards.mjs
+@@ -11,7 +11,7 @@ import * as path from 'node:path';
+ import { fileURLToPath } from 'node:url';
+ import { canonicalCwd } from './adoption.mjs';
+ import { gitCommonDir } from './suite-records.mjs';
+-import { gitText } from './profile-sync.mjs';
++import { gitText, profileGitFailure } from './profile-sync.mjs';
+ import { parseJsonBytes } from './json-text.mjs';
+ import { readBounded } from './bounded-read.mjs';
+ import { PROFILE_LAYOUT as L, PROFILE_WORDS as W } from './profile-config.mjs';
+@@ -28,7 +28,8 @@ export function seatGuard(pointer,cwd,env,runGit) {
+ }
+ export function profileGuard(dir,runGit) {
+  let common,own;
+- try {common=fs.realpathSync(gitCommonDir(dir,{runGit}));own=fs.realpathSync(gitCommonDir(checkout,{runGit}));} catch {throw Error(W.git);}
++ const checkedGit=(root,args)=>{const result=runGit(root,args);if(result.error||result.status!==0)throw profileGitFailure(result);return result;};
++ try {common=fs.realpathSync(gitCommonDir(dir,{runGit:checkedGit}));own=fs.realpathSync(gitCommonDir(checkout,{runGit:checkedGit}));} catch(error) {if(error.detail!==undefined)throw error;throw Error(W.git);}
+  const inside=(base,target)=>{const relative=path.relative(base,target);return !relative||(!relative.startsWith(`..${path.sep}`)&&relative!=='..'&&!path.isAbsolute(relative));};
+  if(inside(own,common)||inside(checkout,common)||inside(path.dirname(own),common)) throw Error(W.checkout);
+  const remote=gitText(runGit,dir,['remote','get-url','--push','origin']); const ownUrl=runGit(checkout,['remote','get-url','--push','origin']);
+diff --git a/packages/nana-pack/lib/profile-sync.mjs b/packages/nana-pack/lib/profile-sync.mjs
+index 49d0c94e..49ba9eba 100644
+--- a/packages/nana-pack/lib/profile-sync.mjs
++++ b/packages/nana-pack/lib/profile-sync.mjs
+@@ -19,8 +19,11 @@ export function profileGit(env = process.env) {
+  if(env[W.gitCommandEnv]) { command=JSON.parse(env[W.gitCommandEnv]); if(!Array.isArray(command)||!command.length||command.some(x=>typeof x!=='string')) throw Error(W.git); }
+  return (cwd,args)=>spawnSync(command[0],[...command.slice(1),...args],{cwd,env,encoding:'utf8',timeout:PROFILE_GIT_TIMEOUT_MS,maxBuffer:PROFILE_PATH_POLICY.outputBytes,stdio:['ignore','pipe','pipe']});
+ }
++export function profileGitFailure(result) {
++ return Object.assign(Error(W.git),{detail:String(result?.stderr??'').trim()});
++}
+ export function gitText(runGit,dir,args) {
+- const r=runGit(dir,args); if(r.error||r.status!==0) throw Error(W.git); return String(r.stdout??'').trim();
++ const r=runGit(dir,args); if(r.error||r.status!==0) throw profileGitFailure(r); return String(r.stdout??'').trim();
+ }
+ /** Keep the precedent's pid-owned release; acquisition waits and evicts only old dead writers. */
+ export function withProfileLock(dir,runGit,fn,{waitMs=PROFILE_LOCK_WAIT_MS}={}) {
+@@ -49,7 +52,7 @@ export function recoverProfile(dir,runGit,log=()=>{},{now=()=>new Date()}={}) {
+ }
+ /** Never accidentally include unrelated staged changes in a private-record commit. */
+ export function commitProfile(dir,runGit,message) {
+- const result=runGit(dir,['status','--porcelain','-z']); if(result.error||result.status!==0) throw Error(W.git);
++ const result=runGit(dir,['status','--porcelain','-z']); if(result.error||result.status!==0) throw profileGitFailure(result);
+  const status=String(result.stdout??'');
+  // -z reports unquoted paths; status codes occupy the first three bytes.
+  const entries=status ? status.split('\0').filter(Boolean) : [];
+@@ -60,7 +63,7 @@ export function commitProfile(dir,runGit,message) {
+  }
+  gitText(runGit,dir,['add','--',...[L.records,L.events,STORE_LAYOUT.projects].filter(folder=>fs.existsSync(path.join(dir,folder)))]);
+  const diff=runGit(dir,['diff','--cached','--quiet']);
+- if(diff.status===1) gitText(runGit,dir,['commit','-m',message]); else if(diff.status!==0||diff.error) throw Error(W.git);
++ if(diff.status===1) gitText(runGit,dir,['commit','-m',message]); else if(diff.status!==0||diff.error) throw profileGitFailure(diff);
+ }
+ function reason(result) {
+  const text=String(result?.stderr??'');
+diff --git a/packages/nana-pack/tests/profile-store-guards.test.mjs b/packages/nana-pack/tests/profile-store-guards.test.mjs
+index 8b9ce861..3e042873 100644
+--- a/packages/nana-pack/tests/profile-store-guards.test.mjs
++++ b/packages/nana-pack/tests/profile-store-guards.test.mjs
+@@ -36,6 +36,31 @@ await check('the pointer is configuration and the push target stays verified pri
+  } finally {t.close();}
+ });
+ 
++// req: R-4002
++await check('profile git detail redacts home and remote URL credentials after the sealed line',async()=>{
++ const { runProfile } = await import('../bin/nana-profile.mjs');
++ const { gitText, commitProfile } = await import('../lib/profile-sync.mjs');
++ const C=await config(),t=fixture();
++ const previous={HOME:process.env.HOME,USERPROFILE:process.env.USERPROFILE};
++ try {
++  process.env.HOME=t.temp;process.env.USERPROFILE=t.temp;
++  const stderr=`fatal: cannot open ${path.join(t.temp,'private','index')}\nremote: https://user:token@host/example/profile.git refused`;
++  const failed=()=>({status:128,stderr});
++  for(const operation of [()=>gitText(failed,t.temp,['status']),()=>commitProfile(t.temp,failed,'fixture'),()=>commitProfile(t.temp,(_dir,args)=>args[0]==='status'?{status:0,stdout:''}:args[0]==='add'?{status:0}:failed(),'fixture')]) {
++   assert.throws(operation,e=>e.message===C.PROFILE_WORDS.git&&e.detail===stderr);
++  }
++  const lines=[];
++  const status=runProfile(['init','--dir',t.temp],{agentDir:path.join(t.temp,'agent'),cwd:t.temp,env:{},runGit:failed,error:line=>lines.push(line)});
++  assert.equal(status,1);assert.equal(lines[0],C.PROFILE_WORDS.git);
++  assert.match(lines[1],/fatal: cannot open ~/);assert.match(lines[1],/https:\/\/host\/example\/profile.git refused/);
++  assert.ok(!lines.join('\n').includes(t.temp));assert.ok(!lines.join('\n').includes('user:token'));
++  console.log(lines.join('\n'));
++ } finally {
++  for(const [key,value] of Object.entries(previous)) {if(value===undefined)delete process.env[key];else process.env[key]=value;}
++  t.close();
++ }
++});
++
+ // req: R-3410
+ await check('every profile command refuses under set launcher roles before reading the pointer',async()=>{
+  const C=await config(); const t=fixture();

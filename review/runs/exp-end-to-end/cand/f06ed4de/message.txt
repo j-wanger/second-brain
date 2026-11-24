@@ -1,0 +1,29 @@
+f06ed4de7e053f07eba30e6b20d825cdd47602b6
+Sun Oct 4 15:37:30 2026 -0400
+EARS form batch A2: astra r2 fixes (validate before write, per-record shape, R-796 split)
+
+Astra r2 BLOCK 8/10 (19 PINS/1 PARTIAL, 12/12 replays). Fixes:
+
+- MUST: apply-batch.mjs restructured so every check computable from the
+  mapping and in-memory computed text (mutation records, IDs, block/
+  placement, committed-cell text, the evidence sentence) runs before any
+  write; the two checks needing live files (rail spawn, whole-branch git
+  diff) run after and roll back every touched file on failure. Added
+  refusal-test.mjs, reproducing astra's exact case (drop R-110's record,
+  reword its sentence): asserts non-zero exit with all 18 affected files
+  byte-identical before/after.
+- SHOULD: every mutation record's shape is now validated individually
+  (file/break/cite/result), not `some(valid)` — a malformed record beside
+  a valid one now fails, naming the clause and record index.
+- SHOULD: R-796 split — the custom-path promise keeps its id and mutation;
+  a new untested row R-830 carries the default-store promise honestly (no
+  test in this repo checks ~/.pi/agent/handoffs/ for a stray .gitignore);
+  R-112 regains the repo-local legacy citation it held before this lane.
+
+Off-form unchanged (157 → 124). Verifier green against main, refusal test
+passes, rail and map:check green, full suite green but for the worktree's
+pre-existing environmental readme-check gap.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_017csAddct6odxmmjefavpCV
+

@@ -1,0 +1,26 @@
+fa83ab3af581d30d4c99912334a165b09ac12b8a
+Mon Oct 19 08:46:25 2026 -0400
+rulings-file: build 2 — runtime-table regression, E13 marker gap, Windows CI fix
+
+The new nana-rulings extension broke templates-render.test.mjs's runtime-matrix
+check (R-680 R-985): add the rulings surface to the shared runtime table
+(templates/_shared/working-under-nana-pi.md, mirrored in AGENTS.md) under
+"Writing rule / rulings", add RUNTIME_INVENTORY_TEXT["nana-rulings"], update the
+three matching row literals, exempt the bare nana-rulings.md path claim in
+skill-claims.mjs, and close must-meet.md's known limit 7.
+
+Strengthen R-1411's existing check in rulings.test.mjs so the unavailable
+marker must name the rulings file and `nana-setup install`, closing survivor
+E13 (a marker cut to "RULINGS UNAVAILABLE: <cause>." passed every test before).
+
+Fix rulings-install.test.mjs for a real Windows CI host (run 39250052854, 5
+pass/3 fail there): the three POSIX-only probes ran with no forced platform,
+so on native win32 they silently exercised win32 behavior and failed symlink
+and posix-copy assertions that don't apply there. Gate those three blocks on
+process.platform !== "win32" with a stated skip on an actual win32 host, since
+forcing a real symlink there needs a privilege this suite cannot assume;
+leave the win32-copy blocks and the platform-independent R-1414 sub-checks
+untouched and still able to fail on every host.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+

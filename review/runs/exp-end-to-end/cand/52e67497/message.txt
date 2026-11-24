@@ -1,0 +1,23 @@
+52e6749740f1c056b62acac79cb5f815279868e7
+Sun Oct 18 14:24:58 2026 -0400
+win-review-tests: fix seat audit MUSTs on build 1 (brief 2)
+
+The win32 fake pi in immutable-review.test.mjs crashed on every launch where
+OBSERVE_PID is unset (most runs): guard that write the same way the sh stub's
+failed redirect tolerates it. After check 11 (SIGKILLed-checkout reclaim,
+known-failing on Windows until W7c), remove the still-registered checkout in
+the test itself so checks 14 and 17 (unreproducible snapshot, nested repo
+refusal) see a real worktree list instead of the leftover entry check 11's
+own known bug leaves behind. In review-ledger.test.mjs, append a pathForms(...)
+short/long detail to every allowed-to-fail check that lacked one, per WR1;
+print the real admit() result at the HEAD-only-tracked check instead of the
+"" an undefined .message defaulted to. Also: guard the win32 "plain" stub's
+COUNT write (it crashed when COUNT is unset, masking R-701 on Windows), and
+fix the stale POSIX-no-op comment in immutable-review.test.mjs's canonPath.
+
+macOS unchanged: immutable-review 17 pass, review-ledger 155 pass, worker-lane
+52 pass. map:check and the requirements trace check both exit 0.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_017csAddct6odxmmjefavpCV
+

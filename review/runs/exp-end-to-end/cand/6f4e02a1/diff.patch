@@ -1,0 +1,380 @@
+diff --git a/HANDOFF.md b/HANDOFF.md
+index 9285ce50..3fe67bea 100644
+--- a/HANDOFF.md
++++ b/HANDOFF.md
+@@ -2,79 +2,56 @@
+ 
+ *Frontier only. Narrative lives in this repo's `docs/sessions/`. One line per live decision; drop a line once it is obvious-default, gone, or archived — rewrite, don't accumulate. The live sections come first (Where things stand, Next, Open for the owner), then Landed, then the Known bugs pointer.*
+ 
+-**No `OBJECTIVE.md` here.** nana-pi's objective IS the umbrella one, `~/nana-agent-loop/OBJECTIVE.md`: build products with agents, with nana-pi as the shared toolkit AND experience. Current priority (the owner, 2026-10-10; review 2026-10-24): nana working consistently in terminal mode, without the desk, for both seats (Claude Code, or pi with nana-pi), on macOS and Windows, installation and every hook included. (Both runtimes print it: the Claude Code SessionStart hook, and pi via the pack's `nana-objective`.)
++**No `OBJECTIVE.md` here.** nana-pi's objective is the umbrella one, `~/nana-agent-loop/OBJECTIVE.md`. Both runtimes print it and the current priority at session start.
+ 
+ ## Where things stand
+ 
+-- **The desk = "nana code"** (`apps/desk`), :7317 via `com.nana.pi-desk`, plus the two dashboards (:7320 / :7321). Frozen by the owner on 2026-10-10 until he reopens it; its two signing-key violations stay declared limits meanwhile.
++- **The desk = "nana code"** (`apps/desk`), :7317 via `com.nana.pi-desk`, plus the two dashboards (:7320 / :7321). Frozen by the owner on 2026-10-10 until the owner reopens it; its two signing-key violations stay declared limits meanwhile.
++- **This file's word budget.** On 2026-10-22 the seat moved the Landed lines to the session archive and shortened every ask, dropping none. The frontier checker prints the remaining count.
+ 
+ ## Next
+ 
+-1. **Priority review, 2026-10-24.** Met: the requirements tree, four-digit IDs and the land rule. Also met: the Windows CI runner and the fixes it found. All three legs read 0 failing, and the Windows leg blocks release. Partly met: install and hooks. CI's install check passes on macOS and Windows, but the owner's own Windows run at current main is pending (see Open). Checklist steps 1 and 7 on both systems, and Windows step 5, run by hand. None has run on a clean account or a fresh machine. The seat brings the review pack. It proposes whether the artifact work becomes the next priority.
++1. **Priority review, 2026-10-24.** Met: the requirements tree, four-digit IDs, the land rule, and the Windows CI runner with its fixes. Partly met: install and hooks. CI's install check passes on macOS and Windows, but the owner's own Windows run at current main is pending. No checklist step has run on a clean account or a fresh machine. The seat brings the review pack and proposes whether the artifact work becomes the next priority.
+ 2. **2026-10-23 readings:** the 6.6 compaction replay and the seat's knowledge pull; the store stays frozen until then. The pull reading drops sessions named for pi-worker or pi-review; the owner then rules. If it stops, `nana-knowledge query` needs its own index refresh.
+-3. **Queue (the owner, 2026-10-22: the artifact gap comes first; two lanes building plus one in planning):**
+-   - Next to build, in order:
+-     - The audit's next gaps: each closes a hand-made maker or a rule-only reader.
+-     - The builder launch in the install check.
+-     - The linked Claude folder's repair advice.
+-     - A settings file with a byte-order mark.
+-     - The audit's seat calls.
+-   - Seat work: regenerate and republish the product report in a reviewed change.
+-4. **Windows first-try failures.** The count restarts now that CI runs four test files at a time. Count first-try Windows failures over the next 20 CI runs. Before the 2026-10-21 fix, about 4 of 20 needed a re-run. The first since the restart came on 2026-10-22: one parallel-runner output check, and its re-run passed.
+-5. **Karpathy's other formats.** The review-timeline diagram is unblocked; nobody has started it.
+-6. **Capability kinds (the owner, 2026-10-21).** Other projects gain the capability lines in place, each in its own session.
++3. **Lanes in flight (power mode until 2026-10-24).** Building: land reads CI, build records and the session-start frontier. Planned: the project drift notice, then CI timing records once land reads CI lands. After them come Claude Code builder parity and shared helpers. A small lane parks the desk and orphan study deliverables when a build slot frees.
++4. **Queue after that.** It holds the builder launch in the install check and the linked Claude folder's repair advice. It also holds a settings file with a byte-order mark and the audit's seat calls. Seat work: regenerate and republish the product report in a reviewed change.
++5. **Windows first-try failures.** Count them over 20 CI runs since CI moved to four test files at a time. Two so far, both on 2026-10-22: a parallel-runner output check, then the objective hook row of main's install check. Each re-run passed. Before the 2026-10-21 fix, about 4 of 20 needed a re-run.
++6. **Karpathy's other formats.** Nothing blocks the review-timeline diagram any more, and nobody has started it.
++7. **Capability kinds (the owner, 2026-10-21).** Other projects gain the capability lines in place, each in its own session.
+ 
+ ## Open for the owner (each ask: blocking, optional or parked, and since when)
+ 
+-- **[blocking, since 2026-10-21] Your Windows run at current main, before 2026-10-24.** Default: yes. Your last run was 2026-10-16, and six Windows install and hook changes reached main since. Commit or stash your work, drop the old local launch branch, then pull main. Run `git rm -r --cached -q . && git reset --hard` once, because older checkouts keep Windows line endings. Then run the nana-setup install, doctor and the install check (`node packages/nana-setup/bin/install-check.mjs`). Check `claude --version` is 2.1.139 or later, and read the hook times in `claude --debug` against the 1.5-second producer limit. Last, watch one pi-worker lane: the seat should start the worker and wait without checking its partial work.
+-- **[optional, since 2026-10-21] The blocking-ask cap.** The attention-limit trial ran from 2026-10-06 to 2026-10-20 and ended with no blocking ask standing. Keep the cap of three blocking asks? Default: keep.
+-- **[optional, since 2026-10-21] The trust gap in the lane loop.** The trust capability binds the lane loop, but no tested trust row is shared there. Sharing the gate's pipe-check row onto the build and review features would close it. A share changes the tree, so it is your call.
+-- **[optional, since 2026-10-21] The install feature's known bugs.** Its file holds 177 known bugs in 46 KB, which is 90% of one pi read. It grows by about 2 KB each install lane. Split the feature, or let the seat prune lines that no longer hold? Default: prune.
+-- **[optional, since 2026-10-21] Known-bug files and the writing rule.** The writing rule covered HANDOFF lines, and known bugs were HANDOFF lines until today. Should the feature files count as technical records, outside the rule? Default: technical records.
+-- **[optional, since 2026-10-21] Personal project names.** About 15 personal project names stay in current files, with several thousand uses. They name neither you nor your work, so the scrub kept them. Keep them? Default: keep.
+-- **[optional, since 2026-10-21] The commit author.** Every commit, past and future, carries your legal name and your machine's name as its author. History stays, by your ruling. Changing the git author setting for new commits is your call. Default: leave it.
+-- **[optional, since 2026-10-19] Byte-order-mark rows (bom-pack-config, pi-settings-bom, pack-config-utf16).** All three lanes file their rows under diagnosing the active environment, install behaviour included. pack-config-utf16 adds gate, objective and roster rows there too. Should the install, project, gate and roster features share them? It is your call.
+-- **[optional, since 2026-10-19] Stale labels in the not-passed list (report-not-passed).** Should a test label marked changed since still decide the report's not-passed list? Today it does, so a stale skip keeps its row listed. Reversing it changes one rule and one requirement. It is your call.
+-- **[optional, since 2026-10-19] A dry run under a held lock (install-honest-report).** With another run's settings lock held, a dry run exits 0. The real run exits 2. One requirement lets the dry run pass the lock. Another says a dry run keeps the real run's exit codes. One way keeps both: the dry run previews past the lock, then exits 2 and names it. Which requirement gives way is your call, because it changes what the dry run promises. The install-dry-run-pi-packages lane left it open.
+-- **[optional, since 2026-10-19] Four more Claude skills on Windows (win-claude-skills).** On 2026-10-07 a design choice kept spec, py-lint, py-review and py-test off Windows. Nobody had tested Windows then. This lane installs them there under your 2026-10-10 priority. No ruling of yours covered it, so the seat decided it. The change is reversible and loses no data. Confirm that the Windows Claude Code seat should get these four skills.
+-- **[optional, since 2026-10-21] The pi upgrade.** pi 1.3.0 has been out since 2026-10-15. The README and CI pin pi 1.0.2 and install with `--before 2026-10-04`, which kept the pi-codemode 1.2.0 break away. pi 1.3.0 keeps the read tool's limits. Upgrading changes what every fresh install gets, so it is your call. Filing the upstream issue about the break is public, so that stays yours too.
+-- **[optional, since 2026-10-15] Lift your flat projects.** Each project's lift is its own lane, with your yes on its dry run. Trading-zone replaced a work project for the adoption refresh (2026-10-19). Confirm that project leaves the lift too; default: drop it. The order is then basketball-geek, whose rows went into git on 2026-10-20, then trading-zone.
+-- **[optional, since 2026-10-05] Background subagents.** You reported "Subagents still not working as background processes". One real gap: a subagent from a prompt template always runs in the foreground. Where did you see it — pi, the desk or Claude Code — and did the agent wait or never start one?
+-- **[optional, since 2026-10-07] One TUI check.** In a pi TUI session in an unfocused window, trigger a gate approval dialog. Expect a desktop notification "Approval needed in pi", or a recorded notifier failure.
++- **[blocking, since 2026-10-21] Your Windows run at current main, before 2026-10-24.** Default: yes. Commit or stash your work, drop the old launch branch, and pull main. Run `git rm -r --cached -q . && git reset --hard` once, for the old line endings. Then run install, doctor and `node packages/nana-setup/bin/install-check.mjs`. Check `claude --version` is 2.1.139 or later, and watch one pi-worker lane.
++- **[optional, since 2026-10-22] What a land waits for.** The land-reads-CI lane makes each land wait about 21 minutes for its tip's CI run. Nothing lands during a GitHub outage, urgent fixes included. Default: wait for the whole run.
++- **[optional, since 2026-10-22] Two planned-lane defaults.** A copier project's drift line compares against main, not its template tag. nana-land does not print the CI timing records yet. Default: both stand.
++- **[optional, since 2026-10-21] The blocking-ask cap.** The trial ended with no blocking ask standing. Keep the cap of three blocking asks? Default: keep.
++- **[optional, since 2026-10-21] The trust gap in the lane loop.** Sharing the gate's pipe-check row onto the build and review features would close it. A share changes the tree, so it is your call.
++- **[optional, since 2026-10-21] The install feature's known bugs.** Its file holds 177 lines in 46 KB and grows about 2 KB each install lane. Split the feature, or let the seat prune stale lines? Default: prune.
++- **[optional, since 2026-10-21] Known-bug files and the writing rule.** Should the feature files count as technical records, outside the rule? Default: technical records.
++- **[optional, since 2026-10-21] Personal project names.** About 15 stay in current files, naming neither you nor your work. Keep them? Default: keep.
++- **[optional, since 2026-10-21] The commit author.** Every commit carries your legal name and your machine's name. Changing the git author for new commits is your call. Default: leave it.
++- **[optional, since 2026-10-19] Byte-order-mark rows.** Three lanes filed them under diagnosing the active environment. Should the install, project, gate and roster features share them? It is your call.
++- **[optional, since 2026-10-19] Stale labels in the not-passed list.** A test label marked changed since still keeps its row in the report's not-passed list. Reverse that? It changes one rule and one requirement.
++- **[optional, since 2026-10-19] A dry run under a held lock.** The dry run exits 0 and the real run exits 2. Should the dry run preview past the lock, then exit 2 and name it? Either way one requirement gives way.
++- **[optional, since 2026-10-19] Four more Claude skills on Windows.** The seat now installs spec, py-lint, py-review and py-test there. Confirm the Windows Claude Code seat should get them.
++- **[optional, since 2026-10-21] The pi upgrade.** pi 1.3.0 is out, and the README and CI pin 1.0.2 installed with `--before 2026-10-04`. Upgrading, and filing the upstream issue about the codemode break, are yours.
++- **[optional, since 2026-10-15] Lift your flat projects.** Each lift is its own lane, with your yes on its dry run. Confirm the work project that left the adoption refresh leaves the lift too; default: drop it. Then basketball-geek, then trading-zone.
++- **[optional, since 2026-10-05] Background subagents.** You saw subagents not running in the background. Where was it: pi, the desk or Claude Code? Did the agent wait, or never start one?
++- **[optional, since 2026-10-07] One TUI check.** Trigger a gate approval in an unfocused pi TUI window. Expect an "Approval needed in pi" notification, or a recorded notifier failure.
+ - **[optional, since 2026-10-04] pi 1.0 screen-only parts.** FleetView and stopping a run in the TUI have had no feel check.
+-- **[optional, since 2026-09-29] The process is unfelt.** You meet the session-start block, the provenance label and the review cost every session. Judge them by use.
+-- **[optional, since 2026-10-02] REQUIREMENTS decisions.** Open questions 1, 6, 6b, 10–12 (the code-map three), 15 and 13's template half wait for you. Question 9 closed with four-digit IDs, and question 3 closed as stale. Five rows read violated, all desk rows declared during the desk freeze; the study-stop lane fixed R-542.
+-- **[optional, since 2026-10-08] Codex re-imports legacy skills.** The Codex app copies `~/.claude/skills` into `~/.agents/skills` nightly; install retires them again. Switch off its Claude-skill import, or let the seat retire the legacy dev and wiki skills (plan D2, step c).
+-- **[optional, since 2026-10-08] edge-screener.** Its land branch is now named `p87-setup` (local commit). Moving `main` to it and publishing are yours.
+-- **[optional, since 2026-10-09] Backups.** `nana-setup state --paths` feeds a tar backup, but no destination is set. Some repos lack a remote or hold unpushed commits. A clean-account checklist test needs your admin rights.
+-- **[optional, since 2026-10-09] Read protection.** Neither runtime stops a session reading a secret. Approve deny rules and the sandbox credential block? The sandbox is untested with pi.
+-- **[parked, since 2026-09-16] Changes-bar baseline.** The files-changed bar is git working tree versus HEAD, not attributed to the conversation. Switching is a design change.
+-- **[parked, since 2026-09-16] Raw-only wikis.** `agent-memory` and `agentic-engineering` are scrape-only. The index skips their `raw/` folders. This rides with hardening D2(c).
++- **[optional, since 2026-09-29] The process is unfelt.** Judge the session-start block, the provenance label and the review cost by use.
++- **[optional, since 2026-10-02] REQUIREMENTS decisions.** Open questions 1, 6, 6b, 10–12, 15 and 13's template half wait for you.
++- **[optional, since 2026-10-08] Codex re-imports legacy skills.** Switch off its nightly Claude-skill import, or let the seat retire the legacy dev and wiki skills?
++- **[optional, since 2026-10-08] edge-screener.** Moving `main` to its local `p87-setup` branch and publishing are yours.
++- **[optional, since 2026-10-09] Backups.** The tar backup has no destination, and some repos hold unpushed work. A clean-account test needs your admin rights.
++- **[optional, since 2026-10-09] Read protection.** Approve deny rules and the sandbox credential block? Nobody has tested the sandbox with pi.
++- **[parked, since 2026-09-16] Changes-bar baseline.** The files-changed bar is the working tree against HEAD, not the conversation. Switching is a design change.
++- **[parked, since 2026-09-16] Raw-only wikis.** The index skips the raw folders of two scrape-only wikis. This rides with hardening D2(c).
+ 
+ ## Landed (one line each; the narrative is in `docs/sessions/`)
+ 
+-- 2026-09-18 to 2026-10-20: one line each, moved verbatim on 2026-10-21 to the top of the October session archive (`docs/sessions/2026-10.md`).
+-- 2026-10-21: the owner's rulings on the capability design. Capabilities come in two kinds, product and constraint, with the seat's five amendments. A placement test runs before any regroup; it found none worth doing. Existing trees gain the fields in place. The pipe check stays as it is, which closes that ask.
+-- 2026-10-21: a capability in the requirements tree can now say what kind it is. A product capability is a stage, loop, tool family or service with deliverable rows. A constraint capability names the product stages it binds. Five optional lines carry this: kind, deliverables, needs, binds and retired. The tree checker reads them only in a capability's own span. It reads deliverables, needs and binds only once a kind is set. It reports a bad kind, a repeated line, and a deliverable that is retired or homed elsewhere. It reports a binding to anything but a live product capability. It also reports a need on a capability that is not earlier, and a retirement with a missing or retired successor. An untested or planned deliverable is a gap for the report, not a problem. The outline lists each field after the capability's parent line. Outlines from three past revisions render unchanged. The lift keeps every field line in place. The tree movement report now names capability moves and field changes; its output is unchanged when there are none. CI reads 0 failing on macOS, Linux and Windows. The install check passes on macOS and Windows. All 41 of the seat's wrong versions of the code turn a check red. The first build left four test gaps, and a second build closed them. No capability in this repo carries the fields yet; a later lane adds them.
+-- 2026-10-21: the product report now shows capability stages. Its Product view lists product capabilities first, then those with no kind, then constraint capabilities. Each group keeps document order, and retired capabilities come last, naming their successors. A product card names what it needs and lists its deliverables in the line's order. Each deliverable shows its status, its home feature and the features that use it. Any deliverable not implemented is marked as a gap. A constraint card lists each stage it binds, with the implemented shared rows that cover it, or a gap. Only active and frozen features count. A feature's detail view names its capability, and the kind when there is one. Counts, bars, stamps and assessment states stay as before. CI reads 0 failing on macOS, Linux and Windows. The install check passes on macOS and Windows. 18 of the seat's 19 wrong versions of the code turn a check red; the last is a test gap carried below.
+-- 2026-10-21: this repo's eight capabilities now carry kinds, deliverables and binds, added in place with no feature or row moved. Seven are product capabilities, each listing four to six deliverable rows. Trust and tool actions is the one constraint. It binds five stages: direction and context, the lane loop, setup, following and steering development, and the checkable tools. The seat proposed the lines with a workflow of eight proposers and one critic, which checked every row. A new check keeps every live capability kinded and every product capability listing deliverables. CI reads 0 failing on macOS, Linux and Windows. The install check passes on macOS and Windows. All 3 of the seat's wrong versions of the ledger turn that check red. The report's stage view shows three gaps. Two deliverables have no test yet. No tested trust row is shared into the lane loop.
+-- 2026-10-21: the owner's second set of rulings, on the seat's recommendations. The writing rule is adopted after its trial, and its adoption is a later lane. Known bugs move out of this file into one file per feature, also in a later lane. The owner-name scrub covers the current files only, with no history rewrite. With the owner's word, the seat deleted 92,773 old test folders from the macOS temp folder.
+-- 2026-10-21: this file now opens with its live sections, and the frontier checker reports what one default read misses. Before, Next started at line 1,022 of a 334 KB file. pi's read tool stops at 50 KB, so a pi seat saw only old landed lines. Now Where things stand, Next and Open for the owner come first, and 153 old landed lines moved to the session archive. The checker reports a live section placed after Landed or Carried residuals. It also reports a live section that ends past one default read, and a file over that read. A suite check keeps this repo's own file in that order. The file stays over the read window until known bugs move to one file per feature.
+-- 2026-10-21: the four first-try Windows CI failures now have fixes. The install check retries a failed pi-subagents install up to three times, five seconds apart. Each failed attempt prints a NOTE line with npm's own error code, which the main-push failure had lost. A timeout is never retried. Two test limits now come from measured runs: stale-copies gives an install 20 seconds, and the PowerShell child 60. The launch-limit test accepts a stop up to 7.5 seconds, still below the relay's own backstop. The linked Claude folder failure is diagnosed, not fixed: its failure line now names the hook run's status, time and output.
+-- 2026-10-21: on Windows, pi's gate now reads Git Bash's `/tmp` as the folder TMP names, or TEMP when TMP is unset, and `/c/…` as drive C:. It does this for the bash tool's rm targets and cd folders only. So a headless builder's `rm -f /tmp/out.txt` runs again, where it blocked since 2026-10-20. The unchanged temp-folder rule still decides, so a TMP at a drive root or the home folder still asks. PowerShell, macOS and Linux read paths as before.
+-- 2026-10-21: the owner's writing rule now runs as adopted. `nana-writing` is on PATH on macOS, Linux and Windows, and the rule requires the check before every report. A user-scope `writing.enabled` key turns pi's writing section off. The suite fails on a long or banned sentence in this file's live sections. The character cap no longer splits an emoji in two.
+-- 2026-10-21: known bugs moved out of this file. Each one now sits as one line in its feature's file in the known-bugs folder, word for word. This file dropped from 235 KB to 16 KB, so one default read takes it whole in pi and in Claude Code. A new check reports a misnamed or oversized known-bug file.
+-- 2026-10-21: current files no longer name the owner, outside the records. Prose says "the owner" and code names say owner. The asks heading here is now "Open for the owner", and the writing rule's title is "Writing for the owner". Every reader accepts any "Open for" heading followed by a space, so other projects' old headings keep working. A new suite scan fails any tracked file whose path or content holds one of four hashed identity words. It pins 882 record files at their word counts until the records lane scrubs them. Six files keep their bytes for a pin, and the frozen desk keeps two comments. CI reads 0 failing on macOS, Linux and Windows. The install check passes on macOS and Windows. All 9 of the seat's wrong versions of the code turn a check red.
+-- 2026-10-21: the records no longer name the owner or describe the owner's work. A script found the words by their hashes and replaced them by context in 882 record files. The builder reworded 14 lines that described the work in other words. The catch-ledger study's caches moved to their new keys, so its results rebuild byte for byte with no model call. The scan's allowlist now holds only the eight pinned files, and its writer is gone. CI reads 0 failing on macOS, Linux and Windows.
+-- 2026-10-22: each deliverable in the requirements tree now says what makes it and what reads it. A maker names its run and the code that runs it, or says it is made by hand and why. A reader names its code or prompt, or says a person or a rule reads it and why. The tree checker prints one note per gap in every mode and never fails a land on one. It also prints how many deliverables code both makes and reads: 12 of 38 here. The tree movement report lists a row whose lines changed. All 12 of the seat’s wrong versions of the code turn a check red.
+-- 2026-10-22: every land now measures the runtime map on the tip it lands, so main's map matches main after each land. The land's suite runs once under coverage. If a file fails only there, the land reruns just that file without coverage and prints a note. A failure that names no file is never rerun away. A write problem never fails a passing land, and a Windows land says it did not measure. Impact now names the map's tip, its age in hours, how many files differ and how far main has moved. It marks stale only the tests that ran a changed file, not the whole list. The hand measure writes through the same path, inside the suite lock. Stopping a land or a hand measure now ends the suite's whole process tree. Code now makes and reads 13 of the 38 deliverables. CI reads 0 failing on macOS, Linux and Windows. The install check passes on macOS and Windows. All 22 of the seat's wrong versions of the code turn a check red. An independent check ran real lands and found no material problem.
+-- 2026-10-22: a fresh TypeScript project passes its own lint again. Biome 2.6 began formatting Markdown and YAML on 2026-10-21, and the template took any 2.x release. So a fresh scaffold failed its own lint, and main's suite went red on every platform. The template now pins Biome 2.5.15 exactly, and the adopt skill adds it at that version. The render test lints with the pinned version, not the newest one. All 4 of the seat's wrong versions of the code turn a check red.
+-- 2026-10-22: every full locked suite run now keeps a record in its clone, and the same run compares against earlier ones. Lands, hand measures and plain locked runs store records; filtered and stopped runs store none. Two lines close each run. The first names the nearest clean record on main's line, a land first, and lists files that grew much slower. The second restates the final pass and fail counts and every failed file, then this lane's full runs and minutes. Each failing file gets one class: passed in another clean run at this tip, failed only under coverage, failed before too, or new. A record problem never changes the suite's exit code. Code now makes and reads 14 of the 39 deliverables. CI reads 0 failing on macOS, Linux and Windows. All 14 of the seat's wrong versions of the code turn a check red.
+-- 2026-10-22: the product report now shows what makes and reads each deliverable. Each one lists its own maker and reader lines as the ledger writes them. A deliverable that no code makes, or no code reads, carries a mark saying so. The Product view opens with the tree checker's own count line and notes, from one shared function. Where a maker names an artifact, the item shows its age. The runtime map shows its own tip, time and uncommitted files. Any other file shows the commits and days since its last change, with that commit's hash and subject. Six maker lines now name their artifact, so seven of the 39 deliverables show an age. Feature lists left the Product view; the Features view keeps them. CI reads 0 failing on macOS, Linux and Windows. All 16 of the seat's wrong versions of the code turn a check red.
+-- 2026-10-22: every recorded review now keeps its text. The ledger stores the exact bytes it read the verdict from, named by their hash, before it records the round. If the ledger cannot write the store, it records no round. A new keep command copies a lane's kept reviews into its review folder, and refuses if a file there holds other bytes. The review timeline reads findings from the kept text, so deleting a scratch folder no longer loses them. A land now needs an intact kept text for a LAND it relies on, or a record from before the store. It names the texts it used. All 17 of the seat's wrong versions of the code turn a check red, and one independent check found no material problem.
+-- 2026-10-22: CI now runs four test files at a time on every leg. Each CI wait drops from about 33 minutes to 15 to 21, set by the Windows leg. The per-file time limit in CI rose from 5 to 15 minutes, because one Windows file already took 299 seconds alone. Both values sit once in the workflow, each with its reason. Each suite leg now downloads copier once before its tests, so four template files no longer race that first download. Two load-sensitive test files joined the run-alone list, so this Mac's locked full suite grew from about 350 to 456 seconds. The Windows leg still prints full output. The Windows suite leg passed 3 of 3 runs at the lane's code tip. All 14 of the seat's wrong versions of the CI file turn a check red.
+-- 2026-10-22: Claude Code reviews now run through the product, not a scratch script. A new launcher reads the reviewer from this machine's roster and runs it through the review ledger. It sends the brief, the review standard and the reviewer sentence on standard input, so Windows quoting cannot change them. The roster's reviewer slot may now hold a Claude Code entry, and the seat sets it to Opus after this land. The launcher refuses a pi entry in that slot and names both remedies. All 19 of the seat's wrong versions of the code turn a check red, and one independent check found no material problem.
+-- 2026-10-22: plans and builder briefs now start from earlier code. Every plan names its precedent: the nearest existing code for each part, or none with a reason. A builder's brief carries a Precedent section, and the builder launcher refuses a brief without one. It also refuses an entry that is not committed in the lane, naming each one. The launcher then hands the builder its feature's known bugs after the brief. The builder's rules now say to read and follow the precedent, and to report each departure. A new check command gives a Claude Code builder's brief the same check. All 19 of the seat's wrong versions of the code turn a check red.
++- 2026-09-18 to 2026-10-22: one line each, moved verbatim to the October session archive (`docs/sessions/2026-10.md`), up to 2026-10-20 on 2026-10-21 and the rest on 2026-10-22.
++- 2026-10-22: the brief check now reads the Precedent forms seats write. A numbered step list right after a plain Precedent list no longer counts as entries. A bold label line starts the section, and a bold or punctuated path now reaches the check bare. A heading such as "Precedent audit" no longer counts. A brief with no section is told both ways to start one, and brief-check names the brief path it tried. All 17 of the seat's wrong versions of the code turn a check red.
+ 
+ ## Known bugs
+ 
+diff --git a/docs/known-bugs/FEAT-006.md b/docs/known-bugs/FEAT-006.md
+index b855b65e..33801419 100644
+--- a/docs/known-bugs/FEAT-006.md
++++ b/docs/known-bugs/FEAT-006.md
+@@ -43,3 +43,5 @@
+ - Precedent check (brief-reader-fixes, plan): only `**` bold is read; `__` emphasis and bold heading titles are not, and `**` inside a path name is removed.
+ - Precedent check (brief-reader-fixes, plan): a Markdown link entry is refused by its spelling.
+ - Precedent check (brief-reader-fixes, plan): a heading such as `Precedent (audit)` still counts because only a following word excludes a heading.
++- Precedent check (audit re-check, 2026-10-22): only briefs are checked; nothing checks a plan's must-meet for its Precedent section.
++- Known-bug attachment (audit re-check, 2026-10-22): it needs a `Feature:` line, which only nana-pi's own working section asks a brief to carry.
+diff --git a/docs/known-bugs/FEAT-007.md b/docs/known-bugs/FEAT-007.md
+index 505af07f..75f6059b 100644
+--- a/docs/known-bugs/FEAT-007.md
++++ b/docs/known-bugs/FEAT-007.md
+@@ -101,3 +101,4 @@
+ - Kept review texts (review-outputs-kept, land review): only CI's Windows leg runs the store write on Windows; the land reviewer's tests ran on macOS.
+ - Claude review launcher (claude-review-launcher, final review): R-2564 checks the standard input that reaches a `.cmd` shim, not the argv, so a change to Windows argument quoting would pass it.
+ - Claude review launcher (claude-review-launcher, final review): the launcher neither accepts nor forwards `--revision`, so a round always records the tree's current HEAD; a seat cannot record a round for another commit through it.
++- Review cost (audit re-check, 2026-10-22): no review round records its cost, and round durations are read only by the hand-run timeline report.
+diff --git a/docs/known-bugs/FEAT-008.md b/docs/known-bugs/FEAT-008.md
+index 4a1862ed..a80d3d4b 100644
+--- a/docs/known-bugs/FEAT-008.md
++++ b/docs/known-bugs/FEAT-008.md
+@@ -4,3 +4,4 @@
+ 
+ - Land rule: the helper checks that every recorded verdict is LAND, not who reviewed; the round records are a plain file; a narrow review counts for everything up to its revision; a direct commit to main bypasses it (the working pattern forbids that). Every revision reviewed before the land rule needs a fresh review.
+ - Lane cleanup (deliverable-fields land): when the lane branch's pushed copy lags its tip, cleanup removes the worktree, then git refuses to delete the branch as not fully merged. A rerun then refuses for lack of a worktree. The seat pushed the branch and deleted it with `git branch -d`.
++- Land record (audit re-check, 2026-10-22): a land writes no ledger line of its own; only the locked suite's land record in the clone shows it.
+diff --git a/docs/known-bugs/FEAT-009.md b/docs/known-bugs/FEAT-009.md
+index d0ac8221..96122eac 100644
+--- a/docs/known-bugs/FEAT-009.md
++++ b/docs/known-bugs/FEAT-009.md
+@@ -8,3 +8,4 @@
+ - Trust command (trust-finds-pi): when npm itself is missing or fails, the command keeps its older line. That line gives no install command.
+ - Trust command (trust-finds-pi): no check tells the load guard from the store guard. A build that swallows a failed load still passes both new checks, because the store guard then refuses. Its line then names no error code.
+ - Trust command (trust-finds-pi): a load of pi's trust module can throw something that is not an error object. The line can then print undefined as the cause, or the command can crash. Such a throw is unlikely.
++- Ignored project config (audit re-check, 2026-10-22): the ignored-config lines (930 on the seat's Mac) have no reader, and the trust constraint has no deliverable line that could carry them.
+diff --git a/docs/known-bugs/FEAT-010.md b/docs/known-bugs/FEAT-010.md
+index 4bf2053b..aa03bf2b 100644
+--- a/docs/known-bugs/FEAT-010.md
++++ b/docs/known-bugs/FEAT-010.md
+@@ -61,3 +61,4 @@
+ - Git Bash paths in the gate (gate-rm-gitbash-tmp, land review): the pack README says other shells and a hand-edited mount table are not translated. The gate still applies the Git for Windows reading there, since it cannot detect either case.
+ - Git Bash paths in the gate (gate-rm-gitbash-tmp, two reviews): on Windows without Git Bash, the test header promises 16 pass and 1 skip. The real count there is 15 pass and 2 skip.
+ - Git Bash paths in the gate (gate-rm-gitbash-tmp, final review): R-2492 says any spelling that starts with a slash and one letter reads as a drive. The code leaves a spelling with a backslash or a leading double slash unread, so it asks.
++- Gate blocks (audit re-check, 2026-10-22): a gate block is never kept, so no count of blocks exists.
+diff --git a/docs/known-bugs/FEAT-028.md b/docs/known-bugs/FEAT-028.md
+index dc2d2eae..d74945cd 100644
+--- a/docs/known-bugs/FEAT-028.md
++++ b/docs/known-bugs/FEAT-028.md
+@@ -54,3 +54,4 @@
+ - Deliverable lines (deliverable-fields, final review): the count trusts an automatic maker or a code reader whose path gets a "not tracked" note; the note shows.
+ - Deliverable lines (deliverable-fields, final review): the movement report lists a whitespace-only change to a maker or reader line, while a whitespace-only row edit prints none.
+ - Deliverable lines (report-deliverables, plan): a G row in `Deliverables:` can never carry maker or reader lines.
++- Deliverable count (audit re-check, 2026-10-22): no session-start reader shows the made-and-read count; the session-start frontier lane left it out.
+diff --git a/docs/known-bugs/FEAT-029.md b/docs/known-bugs/FEAT-029.md
+index b3f5b295..284c52d9 100644
+--- a/docs/known-bugs/FEAT-029.md
++++ b/docs/known-bugs/FEAT-029.md
+@@ -29,3 +29,4 @@
+ - Runtime map (runtime-map-live, final review r3): R-1277's check title still says "SIGINT or SIGTERM … a fake three-level suite", though the check now also sends SIGHUP and runs the orphan case.
+ - Runtime map (runtime-map-live, final review r3): the kill step signals single PIDs and walks the tree from the child 500 ms after the first signal, even if the child has exited. A PID reused in that window would get SIGKILL; main's group kill has the same kind of window.
+ - Runtime map (runtime-map-live, final review r3): a descendant that starts a new process group after the first walk, then loses its parent before the kill step, is never reached. The row promises only what the first signal reached and the root's group.
++- Precedent (audit re-check, 2026-10-22): no tool finds a sibling implementation for a planner; the seat and the adversary search by hand.
+diff --git a/docs/known-bugs/FEAT-031.md b/docs/known-bugs/FEAT-031.md
+index 37b835d8..6b329e68 100644
+--- a/docs/known-bugs/FEAT-031.md
++++ b/docs/known-bugs/FEAT-031.md
+@@ -79,3 +79,4 @@
+ - Run-alone list (ci-jobs, seat): each CI run at four found one more load-sensitive file (post-edit-utf8 on Windows, review-ledger on macOS). Others may surface; each joins the list with its run as provenance.
+ - Run-alone list (ci-jobs, final review): the 350 s to 456 s figure above predates review-outputs-kept's extra review-ledger tests, so it may now be low; the ci-jobs land's suite record read 470.6 s.
+ - Parallel suite (claude-review-launcher CI, 2026-10-22): test-runner-parallel's R-1472 check (files that ran together print unbroken blocks) failed once on the Windows leg at four files (run 39817507050, first try at 7d664b98); its re-run passed. If it fails again it joins the run-alone list with its runs as provenance.
++- Suite records (audit re-check, 2026-10-22): no session-start reader shows the last suite record's result.
+diff --git a/docs/known-bugs/FEAT-033.md b/docs/known-bugs/FEAT-033.md
+index a553da2a..e7b163c9 100644
+--- a/docs/known-bugs/FEAT-033.md
++++ b/docs/known-bugs/FEAT-033.md
+@@ -7,3 +7,4 @@
+ - g005-carveout: Python projects carry the pi wording too, where it does not apply. It is harmless.
+ - g005-carveout: on Windows, the rule and skill copies take the new wording only at the next install.
+ - g005-carveout: the product report's assessment of the engineering-standards feature stays out of date until the queued report refresh.
++- Precedent ruling (audit re-check, 2026-10-22): no test pins the ruling's content, the spec skill reads no code, and lessons and review findings reach no planner.
+diff --git a/docs/known-bugs/FEAT-039.md b/docs/known-bugs/FEAT-039.md
+index 60732854..0441fe14 100644
+--- a/docs/known-bugs/FEAT-039.md
++++ b/docs/known-bugs/FEAT-039.md
+@@ -39,3 +39,4 @@
+ - Product view (report-deliverables, plan): subjects and claims with backticks or `**` render as code or bold.
+ - Artifact age (report-deliverables, final review): the age takes the first commit in the date-ordered walk that lists the artifact. After a hand-resolved merge that keeps an older-dated side whole, it names main's commit while `git log -1 -- <path>` follows the side.
+ - Artifact age (report-deliverables, final review): every report build walks the whole history once, even for one named artifact. Passing the path to git would shrink the walk but changes which merge side it follows.
++- Not-passed rule (audit re-check, 2026-10-22): the artifact audit asked that one failing run not mark a requirement failed until a second run confirms it; no lane built that.
+diff --git a/docs/reviews/brief-reader-fixes-2026-10-22/seat-mutate-output-a4e0c45f.txt b/docs/reviews/brief-reader-fixes-2026-10-22/seat-mutate-output-a4e0c45f.txt
+new file mode 100644
+index 00000000..bac3dc2d
+--- /dev/null
++++ b/docs/reviews/brief-reader-fixes-2026-10-22/seat-mutate-output-a4e0c45f.txt
+@@ -0,0 +1,41 @@
++seat-mutate: lane brief-reader-fixes, tip a4e0c45f47463637ff72ab567f6b9f96f973ae46, table 4722c8ce9399a8d56efc7304ada9a9c581ac2a0ac081f4b57706f43782567d70, merge-base 61ac64f3e1c5feefef86cedb880e766b9506659c, 17 pairs in 5 shards (4+4+3+3+3, round-robin, 4s apart), darwin, node v22.22.2, 2026-10-22T22:34:28.286Z
++DECLARED (plan) p1 to p11 are the planner's: the label section keeps reading items of the other kind; it ends at any unindented non-list line; the kind boundary also on heading sections; kind compared by character; only **Precedent:** read as bold; the inline form read as a section; one trailing mark stripped, not a run; bold stripped only as a whole-token pair; every * stripped; the heading predicate left as plain isNamed; a heading counted only when exactly Precedent
++DECLARED (adversary) p12 to p17 are the adversary's: the kind boundary ignores indentation; the colon not stripped; ** removed after the none: check; brief-check refuses without the path; brief-check resolves the brief from its working folder; the unsafe-path check only after the mark strip
++DECLARED (seat) p3 runs the frontier and handoff-asks files as well, because heading sections must read as on main
++[1/5] seat-mutate: lane brief-reader-fixes, shard 1/5, tip a4e0c45f47463637ff72ab567f6b9f96f973ae46, merge-base 61ac64f3e1c5feefef86cedb880e766b9506659c, 4 pairs, darwin, node v22.22.2, 2026-10-22T22:34:29.208Z
++[1/5] BASELINE ok   packages/nana-pack/tests/worker-lane.test.mjs (exit 0, 65 PASS, 0 FAIL, )
++[1/5] BASELINE ok   packages/nana-pack/tests/brief-check.test.mjs (exit 0, 2 PASS, 0 FAIL, )
++[1/5] RESULT: 4/4 red (4 exactly their named titles, 0 with a named title green, 0 with an unnamed red), 0 survived
++[2/5] seat-mutate: lane brief-reader-fixes, shard 2/5, tip a4e0c45f47463637ff72ab567f6b9f96f973ae46, merge-base 61ac64f3e1c5feefef86cedb880e766b9506659c, 4 pairs, darwin, node v22.22.2, 2026-10-22T22:34:33.636Z
++[2/5] BASELINE ok   packages/nana-pack/tests/worker-lane.test.mjs (exit 0, 65 PASS, 0 FAIL, )
++[2/5] RESULT: 4/4 red (4 exactly their named titles, 0 with a named title green, 0 with an unnamed red), 0 survived
++[3/5] seat-mutate: lane brief-reader-fixes, shard 3/5, tip a4e0c45f47463637ff72ab567f6b9f96f973ae46, merge-base 61ac64f3e1c5feefef86cedb880e766b9506659c, 3 pairs, darwin, node v22.22.2, 2026-10-22T22:34:37.337Z
++[3/5] BASELINE ok   packages/nana-pack/tests/worker-lane.test.mjs (exit 0, 65 PASS, 0 FAIL, )
++[3/5] BASELINE ok   packages/nana-pack/tests/frontier.test.mjs (exit 0, 53 PASS, 0 FAIL, )
++[3/5] BASELINE ok   packages/nana-pack/tests/handoff-asks.test.mjs (exit 0, 5 PASS, 0 FAIL, )
++[3/5] RESULT: 3/3 red (1 exactly their named titles, 2 with a named title green, 2 with an unnamed red), 0 survived
++[4/5] seat-mutate: lane brief-reader-fixes, shard 4/5, tip a4e0c45f47463637ff72ab567f6b9f96f973ae46, merge-base 61ac64f3e1c5feefef86cedb880e766b9506659c, 3 pairs, darwin, node v22.22.2, 2026-10-22T22:34:41.692Z
++[4/5] BASELINE ok   packages/nana-pack/tests/worker-lane.test.mjs (exit 0, 65 PASS, 0 FAIL, )
++[4/5] RESULT: 3/3 red (2 exactly their named titles, 2 with a named title green, 1 with an unnamed red), 0 survived
++[5/5] seat-mutate: lane brief-reader-fixes, shard 5/5, tip a4e0c45f47463637ff72ab567f6b9f96f973ae46, merge-base 61ac64f3e1c5feefef86cedb880e766b9506659c, 3 pairs, darwin, node v22.22.2, 2026-10-22T22:34:45.625Z
++[5/5] BASELINE ok   packages/nana-pack/tests/worker-lane.test.mjs (exit 0, 65 PASS, 0 FAIL, )
++[5/5] BASELINE ok   packages/nana-pack/tests/brief-check.test.mjs (exit 0, 2 PASS, 0 FAIL, )
++[5/5] RESULT: 3/3 red (3 exactly their named titles, 0 with a named title green, 0 with an unnamed red), 0 survived
++RED p1 the label section keeps reading items of the other kind — 1/1 named: /^R-2616: /; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED p2 the label section ends at any unindented non-list line — 1/1 named: /^R-2616: /; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED p3 the kind boundary also on heading sections — (no named case); named but GREEN: /^R-2580: /, /^R-2620: /; UNNAMED red: [frontier.test.mjs] each bullet or numbered Open for the owner entry without a tag is reported <tmp> 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED p4 kind compared by character — 1/1 named: /^R-2616: /; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED p5 only **Precedent:** read as bold — 1/1 named: /^R-2617: /; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED p6 the inline form read as a section — 1/1 named: /^R-2618: /; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED p7 one trailing mark stripped, not a run — 1/1 named: /^R-2619: /; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED p8 bold stripped only as a whole-token pair — 1/1 named: /^R-2619: /; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED p9 every * stripped — (no named case); named but GREEN: /^R-2619: /; UNNAMED red: [worker-lane.test.mjs] R-2579: Precedent entries not tracked at HEAD are refused, each one named; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED p10 the heading predicate left as plain isNamed — 1/1 named: /^R-2620: /; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED p11 a heading counted only when exactly Precedent — 1/1 named: /^R-2620: /; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED p12 the kind boundary ignores indentation — 1/1 named: /^R-2616: /; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED p13 the colon not stripped — 1/1 named: /^R-2619: /; UNNAMED red: [worker-lane.test.mjs] seal: a brief's precedent section is Precedent, its no-precedent entry starts none: and its feature line star…; 2 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED p14 ** removed after the none: check — 1/1 named: /^R-2619: /; 1 FAIL total (1 file changed, 2 insertions(+), 2 deletions(-))
++RED p15 brief-check refuses without the path — 1/1 named: /^R-2621: /; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED p16 brief-check resolves the brief from its working folder — 1/1 named: /^R-2621: /; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED p17 the unsafe-path check only after the mark strip — 1/1 named: /^R-2619: /; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RESULT: 17/17 red (14 exactly their named titles, 4 with a named title green, 3 with an unnamed red), 0 survived, across 5 shards
+diff --git a/docs/reviews/brief-reader-fixes-2026-10-22/seat-mutate.mjs b/docs/reviews/brief-reader-fixes-2026-10-22/seat-mutate.mjs
+new file mode 100644
+index 00000000..9b425d3d
+--- /dev/null
++++ b/docs/reviews/brief-reader-fixes-2026-10-22/seat-mutate.mjs
+@@ -0,0 +1,90 @@
++#!/usr/bin/env node
++// Seat wrong-code pairs for lane brief-reader-fixes (ordinary lane), written by the seat 2026-10-22 after build 1, on the
++// shared runner, at tip a4e0c45f. They are the must-meet's seat-step pairs: the planner's eleven (p1 to p11) and the
++// adversary's six (p12 to p17). Run from the worktree root on macOS:
++//   SEAT_MUTATE_OUT=<file> node docs/reviews/brief-reader-fixes-2026-10-22/seat-mutate.mjs
++import { runMutations } from "../../../packages/nana-pack/lib/mutation-runner.mjs";
++
++const LIB = "packages/nana-pack/lib/brief-precedent.mjs";
++const SCAN = "packages/nana-pack/lib/markdown-list-sections.mjs";
++const CONFIG = "packages/nana-pack/lib/brief-config.mjs";
++const CHECK = "packages/nana-pack/bin/brief-check.mjs";
++const T = "packages/nana-pack/tests/worker-lane.test.mjs";
++const BC = "packages/nana-pack/tests/brief-check.test.mjs";
++const F = "packages/nana-pack/tests/frontier.test.mjs";
++const H = "packages/nana-pack/tests/handoff-asks.test.mjs";
++const R_2580 = /^R-2580: /; // R-2580
++const R_2616 = /^R-2616: /; // R-2616
++const R_2617 = /^R-2617: /; // R-2617
++const R_2618 = /^R-2618: /; // R-2618
++const R_2619 = /^R-2619: /; // R-2619
++const R_2620 = /^R-2620: /; // R-2620
++const R_2621 = /^R-2621: /; // R-2621
++const one = (file, anchor, replacement) => ({ file, anchor, replacement, times: 1 });
++
++const KIND_BREAK = 'if (section.kind === "label" && firstListItem && currentListItem.kind !== firstListItem.kind && currentListItem.indent <= firstListItem.indent) break;';
++const BOLD_STRIP = 'const text = entryText(entry).replaceAll("**", "");';
++const HEADING_REST = "return !/^[\\p{L}\\p{N}]/u.test(rest);";
++
++const DECLARED = [
++	"(plan) p1 to p11 are the planner's: the label section keeps reading items of the other kind; it ends at any unindented non-list line; the kind boundary also on heading sections; kind compared by character; only **Precedent:** read as bold; the inline form read as a section; one trailing mark stripped, not a run; bold stripped only as a whole-token pair; every * stripped; the heading predicate left as plain isNamed; a heading counted only when exactly Precedent",
++	"(adversary) p12 to p17 are the adversary's: the kind boundary ignores indentation; the colon not stripped; ** removed after the none: check; brief-check refuses without the path; brief-check resolves the brief from its working folder; the unsafe-path check only after the mark strip",
++	"(seat) p3 runs the frontier and handoff-asks files as well, because heading sections must read as on main",
++];
++
++const PAIRS = [
++	{ n: "p1", name: "the label section keeps reading items of the other kind", edits: [
++		one(SCAN, KIND_BREAK, ""),
++	], tests: [T], expectRed: [R_2616] },
++	{ n: "p2", name: "the label section ends at any unindented non-list line", edits: [
++		one(SCAN, "while (next < section.end && !/^\\s*$/.test(lines[next]) && !isListItem(lines[next]) && !isHeading(lines[next])) {", "while (next < section.end && !/^\\s*$/.test(lines[next]) && !isListItem(lines[next]) && !isHeading(lines[next]) && (section.kind !== \"label\" || /^\\s/.test(lines[next]))) {"),
++	], tests: [T], expectRed: [R_2616] },
++	{ n: "p3", name: "the kind boundary also on heading sections", edits: [
++		one(SCAN, KIND_BREAK, 'if (firstListItem && currentListItem.kind !== firstListItem.kind && currentListItem.indent <= firstListItem.indent) break;'),
++	], tests: [T, F, H], expectRed: [R_2580, R_2620] },
++	{ n: "p4", name: "kind compared by character", edits: [
++		one(SCAN, 'kind: /^\\d/.test(match[2]) ? "ordered" : "bullet"', 'kind: /^\\d/.test(match[2]) ? "ordered" : match[2]'),
++	], tests: [T], expectRed: [R_2616] },
++	{ n: "p5", name: "only **Precedent:** read as bold", edits: [
++		one(LIB, "label: [`${PRECEDENT_SECTION}:`, `**${PRECEDENT_SECTION}:**`, `**${PRECEDENT_SECTION}**:`],", "label: [`${PRECEDENT_SECTION}:`, `**${PRECEDENT_SECTION}:**`],"),
++	], tests: [T], expectRed: [R_2617] },
++	{ n: "p6", name: "the inline form read as a section", edits: [
++		one(SCAN, "labels.includes(lines[index].trim())", "labels.some((entry) => lines[index].trim().startsWith(entry))"),
++	], tests: [T], expectRed: [R_2618] },
++	{ n: "p7", name: "one trailing mark stripped, not a run", edits: [
++		one(LIB, "while (value && PRECEDENT_TRAILING_PUNCTUATION.includes(value.at(-1))) value = value.slice(0, -1);", "if (value && PRECEDENT_TRAILING_PUNCTUATION.includes(value.at(-1))) value = value.slice(0, -1);"),
++	], tests: [T], expectRed: [R_2619] },
++	{ n: "p8", name: "bold stripped only as a whole-token pair", edits: [
++		one(LIB, BOLD_STRIP, 'const text = entryText(entry).replace(/^\\*\\*(\\S+)\\*\\*(?=\\s|$)/, "$1");'),
++	], tests: [T], expectRed: [R_2619] },
++	{ n: "p9", name: "every * stripped", edits: [
++		one(LIB, BOLD_STRIP, 'const text = entryText(entry).replaceAll("*", "");'),
++	], tests: [T], expectRed: [R_2619] },
++	{ n: "p10", name: "the heading predicate left as plain isNamed", edits: [
++		one(LIB, HEADING_REST, "return true;"),
++	], tests: [T], expectRed: [R_2620] },
++	{ n: "p11", name: "a heading counted only when exactly Precedent", edits: [
++		one(LIB, HEADING_REST, 'return rest === "";'),
++	], tests: [T], expectRed: [R_2620] },
++	{ n: "p12", name: "the kind boundary ignores indentation", edits: [
++		one(SCAN, KIND_BREAK, 'if (section.kind === "label" && firstListItem && currentListItem.kind !== firstListItem.kind) break;'),
++	], tests: [T], expectRed: [R_2616] },
++	{ n: "p13", name: "the colon not stripped", edits: [
++		one(CONFIG, 'export const PRECEDENT_TRAILING_PUNCTUATION = ",;.):";', 'export const PRECEDENT_TRAILING_PUNCTUATION = ",;.)";'),
++	], tests: [T], expectRed: [R_2619] },
++	{ n: "p14", name: "** removed after the none: check", edits: [
++		one(LIB, BOLD_STRIP, "const text = entryText(entry);"),
++		one(LIB, 'let value = text.split(/\\s+/, 1)[0]?.replaceAll("`", "") ?? "";', 'let value = text.replaceAll("**", "").split(/\\s+/, 1)[0]?.replaceAll("`", "") ?? "";'),
++	], tests: [T], expectRed: [R_2619] },
++	{ n: "p15", name: "brief-check refuses without the path", edits: [
++		one(CHECK, "process.stderr.write(`brief-check: cannot read brief at ${briefPath}; a relative --brief resolves from --tree\\n`);", 'process.stderr.write("brief-check: cannot read brief\\n");'),
++	], tests: [BC], expectRed: [R_2621] },
++	{ n: "p16", name: "brief-check resolves the brief from its working folder", edits: [
++		one(CHECK, 'const briefPath = path.resolve(worktreeRoot, values.get("--brief"));', 'const briefPath = path.resolve(values.get("--brief"));'),
++	], tests: [BC], expectRed: [R_2621] },
++	{ n: "p17", name: "the unsafe-path check only after the mark strip", edits: [
++		one(LIB, "const unsafe = unsafeBeforeMarks || unsafePath(value);", "const unsafe = unsafePath(value);"),
++	], tests: [T], expectRed: [R_2619] },
++];
++
++process.exitCode = await runMutations({ lane: "brief-reader-fixes", self: import.meta.url, tip: "a4e0c45f", declared: DECLARED, pairs: PAIRS });
+diff --git a/docs/sessions/2026-10.md b/docs/sessions/2026-10.md
+index b0d10e6e..6f595b35 100644
+--- a/docs/sessions/2026-10.md
++++ b/docs/sessions/2026-10.md
+@@ -2,6 +2,44 @@
+ 
+ *Newest first. Frontier in `HANDOFF.md`.*
+ 
++## 2026-10-22 — the Precedent check reads the forms seats write; HANDOFF trimmed toward its word budget
++
++Spend served the owner's 2026-10-22 "Use power mode to continue work on remaining open items" and the pick "Brief reader fixes", which closes the five FEAT-006 notes precedent-first's final review left (LAND 61ac64f3). It also served the owner's "Seat prunes to budget" for this file.
++
++**The change.** `packages/nana-pack/lib/markdown-list-sections.mjs` takes a list of exact label lines and, on the label path only, ends a plain-label list at a list item of the other marker kind indented no more than the first entry; heading sections read as on main. `packages/nana-pack/lib/brief-precedent.mjs` accepts `Precedent:`, `**Precedent:**` and `**Precedent**:`; removes every `**` from an entry before the `none:` check; strips a run of trailing marks, now with the colon (`PRECEDENT_TRAILING_PUNCTUATION` retuned to `,;.):`, measured); runs the unsafe-path check before and after that strip; counts a Precedent heading only when no word follows the name; and gives the no-section refusal both start forms. `packages/nana-pack/bin/brief-check.mjs` names the absolute brief path it tried and that a relative `--brief` resolves from `--tree`. Rows R-2616 to R-2621 in FEAT-006; the pack README's lane-mode and brief-check paragraphs.
++
++**Seat decisions.** D1 to D7 in `docs/reviews/brief-reader-fixes-2026-10-22/must-meet.md`. The adversary shaped D1 (indentation-aware kind boundary, label path only), D3 (the new text only for the no-section case), D4 (the colon, the run of marks, the unsafe check on both sides) and D6 (brief-check keeps the worktree as its base; the planner's change of base would have broken R-2585 from the main checkout). Markdown links stay unread: 0 of 388 tracked build briefs use one.
++
++**Builds.** One small build (pi-worker, small lane), a4e0c45f. It wrote the plan's known limits into the FEAT-006 file itself, which the brief left to the seat; the lines match the plan's, so the seat kept them.
++
++**Evidence.** The seat's 17 wrong versions all turn a check red at a4e0c45f (`seat-mutate-output-a4e0c45f.txt`). Two reach a different check than planned: the kind boundary on heading sections turns the frontier checker's untagged-ask check red, the reading R-878 pins; stripping every `*` turns R-2579 red, not R-2619's `*.mjs` guard. The builder's locked full suite: `206 PASS, 0 FAIL, 2 SKIP`.
++
++**Notes folded in.** The five precedent-first notes: four are fixed here, and the fifth (brief-check's relative brief) now names its base. The seat's 2026-10-22 re-check of both audits found gaps recorded nowhere; each is now a known-bug line in its feature (FEAT-006, 007, 008, 009, 010, 028, 029, 031, 033, 039) or a Next line (the lanes in flight, the Windows first-try count). HANDOFF went from 4,132 to 1,390 words: the Landed lines below moved here verbatim, the slate lines were rewritten, and every ask was shortened with none dropped. It stays 190 words over the 1,200 budget.
++
++**Landed lines moved here verbatim on 2026-10-22:**
++
++- 2026-10-21: the owner's rulings on the capability design. Capabilities come in two kinds, product and constraint, with the seat's five amendments. A placement test runs before any regroup; it found none worth doing. Existing trees gain the fields in place. The pipe check stays as it is, which closes that ask.
++- 2026-10-21: a capability in the requirements tree can now say what kind it is. A product capability is a stage, loop, tool family or service with deliverable rows. A constraint capability names the product stages it binds. Five optional lines carry this: kind, deliverables, needs, binds and retired. The tree checker reads them only in a capability's own span. It reads deliverables, needs and binds only once a kind is set. It reports a bad kind, a repeated line, and a deliverable that is retired or homed elsewhere. It reports a binding to anything but a live product capability. It also reports a need on a capability that is not earlier, and a retirement with a missing or retired successor. An untested or planned deliverable is a gap for the report, not a problem. The outline lists each field after the capability's parent line. Outlines from three past revisions render unchanged. The lift keeps every field line in place. The tree movement report now names capability moves and field changes; its output is u

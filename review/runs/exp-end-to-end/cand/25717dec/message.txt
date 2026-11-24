@@ -1,0 +1,20 @@
+25717dec3734061d337027c9a767da69bbf2e7fa
+Sun Oct 18 14:26:03 2026 -0400
+win-template-tests: Windows path and skip fixes for the template and runner test files
+
+templates-update, template-acceptance, template-release and test-runner fail on Windows for
+test-only reasons: file-URL .pathname handed to git/copier/Python as /D:/..., a symlinked git
+under an extensionless name that libuv's win32 PATH search never finds, and two test-runner
+fixtures assuming a POSIX signal name and a POSIX-only declared skip. Add the shared
+git-only-path.mjs helper (win32: the real folder from `where git`, refusing if it also holds
+uvx; POSIX: unchanged which+symlink) and use it in template-acceptance and template-release;
+switch the remaining file-URL .pathname reads to fileURLToPath; make the test-runner's
+post-edit-hardening fixture, its signal-exit assertion and its totals platform-aware, since the
+runner's own declared pgrep skip never fires on win32.
+
+macOS counts unchanged: templates-update 34, template-acceptance 12, template-release 5,
+test-runner 39.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_017csAddct6odxmmjefavpCV
+

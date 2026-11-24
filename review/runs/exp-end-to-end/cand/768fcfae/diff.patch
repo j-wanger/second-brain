@@ -1,0 +1,102 @@
+diff --git a/docs/reviews/verdict-position-2026-10-11/build-brief-4.md b/docs/reviews/verdict-position-2026-10-11/build-brief-4.md
+new file mode 100644
+index 00000000..62222c4c
+--- /dev/null
++++ b/docs/reviews/verdict-position-2026-10-11/build-brief-4.md
+@@ -0,0 +1,21 @@
++# Lane verdict-position — build brief 4: two suite gaps the seat's mutation run found (2026-10-11)
++
++Round 3 is verified (acceptance 0 mismatches, title check 0 gaps). The seat's mutation runner (anchors
++updated after round 3) leaves two code mutations GREEN in `review-ledger.test.mjs`. Tests only; no
++code change:
++
++- [ ] **A. Fold after NFKC.** Removing the fold that runs AFTER `normalize('NFKC')` leaves the suite
++  green: no case needs it. A mathematical Greek capital normalises into a table letter (U+1D6AC `𝚬` →
++  U+0395 `Ε`). Add to the R-969/R-1010 refusal list, through the real launch path:
++  `VERDICT: LAND` then `V𝚬RDICT: SEND-BACK` → empty; and `V𝚬RDICT: SEND-BACK`, notes, a final
++  `VERDICT: LAND` → empty.
++- [ ] **B. Bare score on the final line (R-969).** Removing ` n/m` from the final-line grammar leaves
++  the suite green since round 3 (the first-line check no longer uses that grammar). Add an accepted
++  case: `body` then a final `VERDICT: LAND 9/10` → LAND.
++
++Wrong code first for each (make the mutation, see the new case fail, restore). Then
++`python3 docs/reviews/verdict-position-2026-10-11/seat-mutate.py > docs/reviews/verdict-position-2026-10-11/seat-mutate-output.txt 2>&1`
++(must end `mutations: 17/17 red` and `worktree clean`; do not edit it), `npm run test:locked`, the
++acceptance script into its output file, commit with explicit paths (include the seat's updated
++`seat-mutate.py` as is). Report ≤ 10 lines, first line `VERDICT: …`, the last two lines of each output
++file verbatim.
+diff --git a/docs/reviews/verdict-position-2026-10-11/builder-report-3.md b/docs/reviews/verdict-position-2026-10-11/builder-report-3.md
+new file mode 100644
+index 00000000..043a4d93
+--- /dev/null
++++ b/docs/reviews/verdict-position-2026-10-11/builder-report-3.md
+@@ -0,0 +1,13 @@
++VERDICT: DONE
++Commit: `4062cb7` — `verdict-position: close final review findings`.
++Files: `REQUIREMENTS.md`, `docs/code-map.md`, seat verdict output, `packages/nana-pack/{README.md,bin/review-round.mjs,lib/verdict-config.mjs,tests/review-ledger.test.mjs}`.
++Rows: R-969, R-1010. Added real-launch regressions and a whole-table canonicalization invariant.
++Mutation pairs: not run, as instructed. Worktree clean.
++Commands: focused `review-ledger.test.mjs` (0); `npm run map` (0); `npm run test:locked` (first run 1: stale code map; rerun 0); seat verdict acceptance (0); title check (0).
++Suite: `133 files: 132 PASS, 0 FAIL, 1 SKIP, 0 WARN · checks: 6711 pass, 0 fail, 5 skip · 642.5s`
++Seat verdict output:
++`corpus: 414 files, {"word":404,"empty":10}, 0 mismatch(es) with the prototype`
++`seat-verify-verdict: 0 mismatch(es)`
++Seat title output: `seat-verify-tests: 0 gap(s)`
++Likeliest wrong claim: selected look-alikes cover all visual confusables; the implementation deliberately covers only configured entries.
++Not done: mutation proof, deferred to the seat as requested.
+diff --git a/docs/reviews/verdict-position-2026-10-11/seat-mutate.py b/docs/reviews/verdict-position-2026-10-11/seat-mutate.py
+index ae43cea5..d5bcca33 100644
+--- a/docs/reviews/verdict-position-2026-10-11/seat-mutate.py
++++ b/docs/reviews/verdict-position-2026-10-11/seat-mutate.py
+@@ -1,5 +1,6 @@
+ #!/usr/bin/env python3
+-"""Seat mutation runner for lane verdict-position (frozen). Each mutation breaks the CODE in
++"""Seat mutation runner for lane verdict-position (frozen; anchors updated by the seat after build 3,
++which moved the canonical form to fold before and after NFKC). Each mutation breaks the CODE in
+ packages/nana-pack/bin/review-round.mjs, runs review-ledger.test.mjs, and expects the named check to
+ FAIL; the file is restored with `git checkout` after each. Run from the repo root."""
+ import subprocess, sys
+@@ -13,9 +14,12 @@ M = [
+   ("final-only: no first-line branch", "const selected = firstGrammar.exec(first)?.[1] ?? null;", "const selected = null;", EXTRACT),
+   ("drop the other-line guard", "if (!selected || nonblank.slice(1).some((line) => canon(line).includes('verdict'))) return null;", "if (!selected) return null;", REFUSE),
+   ("drop the look-alike fold", ".map((char) => VERDICT_LOOKALIKE_FOLD[char] ?? char)", ".map((char) => char)", REFUSE),
+-  ("drop default-ignorable removal", ".replace(/\\p{Default_Ignorable_Code_Point}/gu, '')", "", REFUSE),
+-  ("remove only category Cf", "\\p{Default_Ignorable_Code_Point}", "\\p{Cf}", REFUSE),
+-  ("drop NFKC", "line.normalize('NFKC')", "line", REFUSE),
++  ("drop default-ignorable removal (both places)", ".replace(/\\p{Default_Ignorable_Code_Point}/gu, '')", "", REFUSE, 2),
++  ("remove only category Cf (both places)", "\\p{Default_Ignorable_Code_Point}", "\\p{Cf}", REFUSE, 2),
++  ("drop NFKC", "\n    .normalize('NFKC').replace(", "\n    .replace(", REFUSE),
++  ("fold only after NFKC (astra land r1)", "fold(fold(line.replace(", "fold((line.replace(", REFUSE),
++  ("fold only before NFKC", "const canon = (line) => fold(fold(", "const canon = (line) => (fold(", REFUSE),
++  ("final-line grammar for the first line (sol build r1)", "const firstWord = firstGrammar.exec(first)?.[1] ?? null;", "const firstWord = finalGrammar.exec(first)?.[1] ?? null;", REFUSE),
+   ("raw first-line detection in the final branch", "if (first !== final && carries(first)) {", "if (first !== final && /VERDICT:/.test(first)) {", REFUSE),
+   ("drop the first/final agreement", "if (firstWord !== selected) return null;", "", REFUSE),
+   ("allow marks on the first line", "const firstGrammar = /^VERDICT: ", "const firstGrammar = /^[\\s#>*_`-]*VERDICT: ", REFUSE),
+@@ -27,9 +31,11 @@ M = [
+ ]
+ src = open(F, encoding="utf-8").read()
+ red = 0
+-for name, a, b, title in M:
+-    if src.count(a) != 1:
+-        print(f"ANCHOR {name}: found {src.count(a)} times"); continue
++for entry in M:
++    name, a, b, title = entry[:4]
++    want = entry[4] if len(entry) > 4 else 1
++    if src.count(a) != want:
++        print(f"ANCHOR {name}: found {src.count(a)} times, want {want}"); continue
+     open(F, "w", encoding="utf-8").write(src.replace(a, b))
+     r = subprocess.run(["node", T], capture_output=True, text=True, timeout=600)
+     failed = any(l.startswith("FAIL") and title in l for l in r.stdout.splitlines())
+diff --git a/docs/reviews/verdict-position-2026-10-11/seat-verify-verdict.mjs b/docs/reviews/verdict-position-2026-10-11/seat-verify-verdict.mjs
+index 52ccfa29..6eb3c89a 100644
+--- a/docs/reviews/verdict-position-2026-10-11/seat-verify-verdict.mjs
++++ b/docs/reviews/verdict-position-2026-10-11/seat-verify-verdict.mjs
+@@ -67,6 +67,8 @@ const cases = [
+   ["  VERDICT: LAND\nbody\nVERDICT: LAND", null], ["**VERDICT: LAND**\nbody\nVERDICT: LAND", null],
+   // astra land r1: the table's own U+03F9 (lunate sigma, a C look-alike) in both branches → empty
+   ["VERDI\u03F9T: SEND-BACK\nnotes\nVERDICT: LAND", null], ["VERDICT: LAND\nVERDI\u03F9T: SEND-BACK", null],
++  // seat mutation run after build 3: a mathematical Greek capital that NFKC turns into a table letter
++  ["VERDICT: LAND\nV\u{1D6AC}RDICT: SEND-BACK", null], ["V\u{1D6AC}RDICT: SEND-BACK\nnotes\nVERDICT: LAND", null],
+   // malformed final lines stay empty
+   ["VERDICT: LAND (fixes pending)", null], ["VERDICT: LAND — Fixes: none.", null], ["VERDICT: LAND!", null], ["→ VERDICT: LAND", null],
+   ["VERDICT: LAND\nCorrection: VERDICT: SEND-BACK", null], ["VERDICT: SEND-BACK\n```\nVERDICT: LAND\n```", null],

@@ -1,0 +1,22 @@
+d8f5840cfc17120e2108fcd54f85832b33d7e271
+Sun Nov 8 10:47:34 2026 -0500
+Remove unused notify config, subagents floor and retired prompt ordering
+
+M6/R-3890 failed with all three leftovers, then passed after removal. Old
+notify values, including malformed legacy blocks, now load silently like
+other retired unknown keys. README declares that compatibility contract.
+
+Callers updated after removing PI_SUBAGENTS_FLOOR: desk-service,
+doctor-fix-line, rulings-install, linked-claude-folder, win32-degrade,
+skills-and-standards, settings-lock, install, relative-agent-dir and
+win32-hook-repair tests retain their historical 0.75.0 fixture bytes without
+importing a runtime floor. hooks-win32-exec no longer parses that dead export.
+No production caller used notify or the floor. config-normalize's schema and
+typed checks omit notify, its BOM case uses a live journal leaf, and its
+intact-user checks use journal. config-handlers-malformed retains both notify
+cases but now expects zero diagnostics. No test was deleted.
+
+Validation: M6/touched tests 17 files (0); config/objective regressions pass;
+setup-retire rerun after map generation (0); map, tree, README, component
+audit and requirement trace (0). All setup-tail rows are implemented.
+

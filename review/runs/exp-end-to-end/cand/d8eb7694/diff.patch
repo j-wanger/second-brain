@@ -1,0 +1,248 @@
+diff --git a/docs/known-bugs/FEAT-031.md b/docs/known-bugs/FEAT-031.md
+index bf818242..bfdbea14 100644
+--- a/docs/known-bugs/FEAT-031.md
++++ b/docs/known-bugs/FEAT-031.md
+@@ -1,5 +1,7 @@
+ # FEAT-031 — known bugs
+ 
++- CI pack coverage (ci-packs, review round 3): `setup-tail.test.mjs` sits in the release pack, so no CI leg runs it on Windows, and PRs that change `nana-pack/lib/config.ts` or `nana-gate.ts` do not run its M2/M7 cases.
++
+ - Golden corpus (windows-first-try-2, review round 1): the CLAUDE_PROJECT_DIR control now requires "file not found" but runs the hook once without retry, so it can fail under load.
+ - Test coverage (windows-first-try-2, review round 1): R-3540 and R-3541 cite checks that still pass with the new helpers removed; m2-retry.mjs tests its own predicate rather than isLoadMarker.
+ - Golden retry (windows-first-try-2, review round 1): the T17 retry exclusion is keyed on the label text "T17 " and also drops the retry from two T17 cases that refresh no lock.
+diff --git a/docs/reviews/ci-packs/pr-checkout/checks.log b/docs/reviews/ci-packs/pr-checkout/checks.log
+new file mode 100644
+index 00000000..2e3c26c5
+--- /dev/null
++++ b/docs/reviews/ci-packs/pr-checkout/checks.log
+@@ -0,0 +1,6 @@
++PASS  packages/nana-pack/tests/test-packs-ci.test.mjs      4 pass  7.5s
++PASS  packages/nana-pack/tests/test-packs-core.test.mjs    1 pass  0.3s
++PASS  packages/nana-pack/tests/test-packs-runner.test.mjs  5 pass  8.8s
++PASS  packages/nana-pack/tests/test-packs.test.mjs         2 pass  0.0s
++
++4 files: 4 PASS, 0 FAIL, 0 SKIP, 0 WARN · checks: 12 pass, 0 fail, 0 skip · 17.0s
+diff --git a/docs/reviews/ci-packs/pr-checkout/land.log b/docs/reviews/ci-packs/pr-checkout/land.log
+new file mode 100644
+index 00000000..5e5efb4a
+--- /dev/null
++++ b/docs/reviews/ci-packs/pr-checkout/land.log
+@@ -0,0 +1,78 @@
++
++> nana-pi@0.5.0 test
++> node scripts/test.mjs --pack=land --jobs=4
++
++[packs] land: 71 selected files
++PASS  packages/nana-pack/tests/agent-dir-resolver.test.mjs         1 pass  0.1s
++PASS  packages/nana-pack/tests/agent-dir-policy.test.mjs           18 pass  0.1s
++PASS  packages/nana-pack/tests/agent-dir-var-spellings.test.mjs    60 pass  0.2s
++PASS  packages/nana-pack/tests/agent-dir-config.test.mjs           100 pass  0.3s
++PASS  packages/nana-pack/tests/ci-workflow.test.mjs                25 pass  0.0s
++PASS  packages/nana-pack/tests/adoption-producer.test.mjs          59 pass  0.3s
++PASS  packages/nana-pack/tests/claude-review-launch.test.mjs       2 pass  1.0s
++PASS  packages/nana-pack/tests/config-gate-fallback.test.mjs       42 pass  1.0s
++PASS  packages/nana-pack/tests/config-handlers-malformed.test.mjs  91 pass  0.3s
++PASS  packages/nana-pack/tests/config-normalize.test.mjs           18 pass  0.4s
++PASS  packages/nana-pack/tests/config-trust.test.mjs               25 pass  0.6s
++PASS  packages/nana-pack/tests/code-map-land.test.mjs              2 pass  2.4s
++PASS  packages/nana-pack/tests/first-look.test.mjs                 7 pass  0.0s
++PASS  packages/nana-pack/tests/data-pack-land.test.mjs             1 pass  0.7s
++PASS  packages/nana-pack/tests/frontier-summary.test.mjs           8 pass  0.8s
++PASS  packages/nana-pack/tests/frontier.test.mjs                   53 pass  1.7s
++PASS  packages/nana-pack/tests/gate-policy-paths.test.mjs          93 pass  0.8s
++PASS  packages/nana-pack/tests/credential-gate.test.mjs            4 pass  4.4s
++PASS  packages/nana-pack/tests/gate-self-protection.test.mjs       101 pass  0.2s
++PASS  packages/nana-pack/tests/gate-rm-inside.test.mjs             11 pass  1.9s
++PASS  packages/nana-pack/tests/handoff-issues.test.mjs             12 pass  3.2s
++PASS  packages/nana-pack/tests/gate-corpus.test.mjs                227 pass  8.2s
++PASS  packages/nana-pack/tests/known-bugs.test.mjs                 4 pass  0.1s
++PASS  packages/nana-pack/tests/issue-watch.test.mjs                29 pass  8.5s
++PASS  packages/nana-pack/tests/lane-write-guard.test.mjs           16 pass, 2 skip  0.1s
++PASS  packages/nana-pack/tests/leak-scan-cli.test.mjs              1 pass  0.8s
++PASS  packages/nana-pack/tests/main-ci.test.mjs                    1 pass  0.1s
++PASS  packages/nana-pack/tests/nana-roster.test.mjs                27 pass  1.4s
++PASS  packages/nana-pack/tests/objective-injection.test.mjs        69 pass  0.1s
++PASS  packages/nana-pack/tests/objective-smoke.test.mjs            37 pass  1.7s
++PASS  packages/nana-pack/tests/outside-reader.test.mjs             8 pass  0.1s
++PASS  packages/nana-pack/tests/pipe-guard.test.mjs                 230 pass  0.2s
++PASS  packages/nana-pack/tests/readme-check.test.mjs               11 pass  0.3s
++PASS  packages/nana-pack/tests/identity-tree.test.mjs              2 pass  16.3s
++PASS  packages/nana-pack/tests/requirements-tree.test.mjs          98 pass  2.6s
++PASS  packages/nana-pack/tests/review-standard.test.mjs            7 pass  1.4s
++PASS  packages/nana-pack/tests/requirements-trace.test.mjs         61 pass  5.0s
++PASS  packages/nana-pack/tests/rulings.test.mjs                    23 pass  0.1s
++PASS  packages/nana-pack/tests/roster-notice.test.mjs              21 pass  0.4s
++PASS  packages/nana-pack/tests/skill-claims.test.mjs               30 pass  0.1s
++PASS  packages/nana-pack/tests/templates-working.test.mjs          7 pass  0.0s
++PASS  packages/nana-pack/tests/test-packs-core.test.mjs            1 pass  0.3s
++PASS  packages/nana-pack/tests/brief-check.test.mjs                8 pass  28.7s
++PASS  packages/nana-pack/tests/test-packs.test.mjs                 2 pass  0.0s
++PASS  packages/nana-pack/tests/visual-reader.test.mjs              5 pass  0.1s
++PASS  packages/nana-pack/tests/test-packs-ci.test.mjs              4 pass  9.1s
++PASS  packages/nana-pack/tests/win32-forced.test.mjs               5 pass  0.1s
++PASS  packages/nana-pack/tests/land.test.mjs                       31 pass  25.8s
++PASS  packages/nana-pack/tests/test-packs-runner.test.mjs          5 pass  9.6s
++PASS  packages/nana-pack/tests/writing-check.test.mjs              47 pass  0.4s
++PASS  packages/nana-setup/tests/agent-dir-consumers.test.mjs       13 pass  0.7s
++PASS  packages/nana-setup/tests/doctor-floor.test.mjs              3 pass  0.1s
++PASS  packages/nana-pack/tests/worker-refusal.test.mjs             8 pass  1.9s
++PASS  packages/nana-setup/tests/fsops.test.mjs                     17 pass  0.0s
++PASS  packages/nana-setup/tests/hook-producers.test.mjs            12 pass  0.1s
++PASS  packages/nana-pack/tests/writing-injection.test.mjs          30 pass  1.4s
++PASS  packages/nana-setup/tests/paths.test.mjs                     5 pass  0.0s
++PASS  packages/nana-pack/tests/win-shards.test.mjs                 9 pass  12.7s
++PASS  packages/nana-setup/tests/project-key.test.mjs               13 pass, 1 skip  0.0s
++PASS  packages/nana-setup/tests/project-working-region.test.mjs    28 pass  0.2s
++PASS  packages/nana-setup/tests/doctor-runtime.test.mjs            21 pass  3.0s
++PASS  packages/nana-setup/tests/roster-notice-hook.test.mjs        4 pass  0.6s
++PASS  packages/nana-setup/tests/shared-memory-hook.test.mjs        43 pass  0.8s
++PASS  packages/nana-setup/tests/shared-memory-input.test.mjs       3 pass  0.1s
++PASS  packages/nana-setup/tests/pi-registration.test.mjs           72 pass, 3 skip  5.0s
++PASS  packages/nana-setup/tests/win-shims-sh.test.mjs              2 pass  0.4s
++PASS  packages/nana-setup/tests/uninstall.test.mjs                 31 pass  2.3s
++PASS  apps/desk/test/host-rule.test.mjs                            30 pass  0.8s
++PASS  packages/nana-setup/tests/settings-merge.test.mjs            213 pass  4.2s
++PASS  packages/nana-setup/tests/install.test.mjs                   102 pass  8.9s
++PASS  packages/nana-pack/tests/bounded-read.test.mjs               4 pass  0.1s
++
++71 files: 71 PASS, 0 FAIL, 0 SKIP, 0 WARN · checks: 2413 pass, 0 fail, 6 skip · 48.6s
+diff --git a/docs/reviews/ci-packs/pr-checkout/map.log b/docs/reviews/ci-packs/pr-checkout/map.log
+new file mode 100644
+index 00000000..6f032177
+--- /dev/null
++++ b/docs/reviews/ci-packs/pr-checkout/map.log
+@@ -0,0 +1,5 @@
++
++> nana-pi@0.5.0 map:check
++> node scripts/code-map.mjs --check
++
++code map: 544 modules over scripts, apps/desk, apps/bench, packages/nana-pack/lib, packages/nana-pack/bin, packages/nana-pack/extensions, packages/nana-knowledge/lib, packages/nana-knowledge/bin, packages/nana-knowledge/extensions, packages/nana-stage/lib, packages/nana-stage/extensions, packages/nana-setup/lib, packages/nana-setup/bin, packages/nana-setup/claude/hooks, packages/nana-pack/tests, packages/nana-knowledge/tests, packages/nana-stage/tests, packages/nana-setup/tests, apps/desk/test, apps/bench/test; 0 without a usable contract header; 0 problem(s)
+diff --git a/docs/reviews/ci-packs/pr-checkout/no-base.log b/docs/reviews/ci-packs/pr-checkout/no-base.log
+new file mode 100644
+index 00000000..59e517f6
+--- /dev/null
++++ b/docs/reviews/ci-packs/pr-checkout/no-base.log
+@@ -0,0 +1,5 @@
++FAIL  packages/nana-pack/tests/test-packs-ci.test.mjs  3 pass, 1 fail  7.4s  — exit 1
++      | FAIL M8: main keeps all collected nonrelease files and an injected retire failure fails its command Error: M8 requires main or origin/main to resolve to a commit; fetch the main branch before running this check.
++
++1 files: 0 PASS, 1 FAIL, 0 SKIP, 0 WARN · checks: 3 pass, 1 fail, 0 skip · 8.6s
++failed: packages/nana-pack/tests/test-packs-ci.test.mjs
+diff --git a/docs/reviews/ci-packs/pr-checkout/readme.log b/docs/reviews/ci-packs/pr-checkout/readme.log
+new file mode 100644
+index 00000000..8dd9c2d2
+--- /dev/null
++++ b/docs/reviews/ci-packs/pr-checkout/readme.log
+@@ -0,0 +1,5 @@
++
++> nana-pi@0.5.0 readme:check
++> node scripts/readme-check.mjs
++
++readme: 787 claims checked; 0 problem(s)
+diff --git a/docs/reviews/ci-packs/pr-checkout/remote-only.log b/docs/reviews/ci-packs/pr-checkout/remote-only.log
+new file mode 100644
+index 00000000..ca285ffb
+--- /dev/null
++++ b/docs/reviews/ci-packs/pr-checkout/remote-only.log
+@@ -0,0 +1,3 @@
++PASS  packages/nana-pack/tests/test-packs-ci.test.mjs  4 pass  7.6s
++
++1 files: 1 PASS, 0 FAIL, 0 SKIP, 0 WARN · checks: 4 pass, 0 fail, 0 skip · 8.8s
+diff --git a/docs/reviews/ci-packs/pr-checkout/report.md b/docs/reviews/ci-packs/pr-checkout/report.md
+new file mode 100644
+index 00000000..994eea47
+--- /dev/null
++++ b/docs/reviews/ci-packs/pr-checkout/report.md
+@@ -0,0 +1,50 @@
++# PR-checkout repair evidence
++
++## Change
++
++- `packages/nana-pack/tests/test-packs-ci.test.mjs`: M8 resolves `main^{commit}`, then `origin/main^{commit}`, using the existing bounded `git` helper from `pack-fixtures.mjs`. Neither resolving produces a clear fetch instruction.
++- Existing test edit: only M8's committed-inventory base resolution changed. Its title, assertions and `R-3857` marker remain unchanged.
++- Requirements: R-3857 remains unchanged; this repairs test portability, not the product contract. No new rows, tests, tunables or test files.
++- `docs/known-bugs/FEAT-031.md`: added only review 3's setup-tail coverage SHOULD. It remains open; no existing known-bug line was removed or changed. The complete file was read.
++- No Precedent section was supplied for this fix card. No helper was copied or moved; no caller contract changed.
++
++## Wrong-code pair
++
++The existing local-main-only implementation failed in a detached temporary checkout containing only the two remote-tracking refs: exit 1, 3 checks passed, M8 failed with `fatal: Not a valid object name main` (`wrong-code.log`). The repaired source in that same checkout passed: exit 0, 4 checks passed (`remote-only.log`). Assertions were never inverted.
++
++Deleting `refs/remotes/origin/main` from the temporary checkout made the repaired check fail with its explicit missing-base instruction: exit 1 (`no-base.log`). These were manual checkout probes, not new suite tests.
++
++## Checkout reproduction command
++
++Run from the lane worktree after committing; fetch locally, without credentials or network access:
++
++```sh
++source_repo=$PWD
++tip=$(git rev-parse HEAD)
++scratch=$(mktemp -d "${TMPDIR:-/tmp}/ci-packs-pr.XXXXXX")
++git -C "$scratch" init -q
++git -C "$scratch" fetch -q "$source_repo" \
++  main:refs/remotes/origin/main \
++  feat/ci-packs:refs/remotes/origin/feat/ci-packs
++git -C "$scratch" checkout -q --detach "$tip"
++git -C "$scratch" for-each-ref --format='%(refname)'
++(cd "$scratch"; node scripts/test.mjs test-packs-ci)
++```
++
++The final committed tip's fresh checkout result and SHA are reported by the builder after committing. Before commit, the same checkout shape with repaired source passed all 4 checks.
++
++## Green precommit checks
++
++| Command | Exit | Result | Log |
++| --- | --- | --- | --- |
++| `node scripts/test.mjs test-packs-ci test-packs` | 0 | 4 files; 12 passed checks | `checks.log` |
++| `npm test -- --pack=land --jobs=4` | 0 | 71 files; 2413 passed checks, 6 skipped | `land.log` |
++| `npm run map:check` | 0 | 544 modules; 0 problems | `map.log` |
++| `npm run readme:check` | 0 | 787 claims; 0 problems | `readme.log` |
++| `node scripts/requirements-trace.mjs` | 0 | 2710 rows; 2020 traced; 0 off-form rows | `trace.log` |
++
++`npm run map:impact -- packages/nana-pack/tests/test-packs-ci.test.mjs` exited 0 before editing. A literal search of tests for the removed local-main-only statement returned no matches (exit 1). No path or file was removed or renamed.
++
++## Not done
++
++No push, CI inspection, GitHub issue action or native Windows run. CI covers the full suite under AGENTS.md; the required land pack ran locally. The recorded setup-tail coverage limitation is not fixed by this repair.
+diff --git a/docs/reviews/ci-packs/pr-checkout/trace.log b/docs/reviews/ci-packs/pr-checkout/trace.log
+new file mode 100644
+index 00000000..514ee7ea
+--- /dev/null
++++ b/docs/reviews/ci-packs/pr-checkout/trace.log
+@@ -0,0 +1,6 @@
++requirements: 2710 total (2007 implemented · 8 planned · 567 retired · 125 untested · 3 violated); 2020 traced by tests
++ears: 0 rows off form (allowance 0)
++(node:63737) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://./templates/typescript/template/tests/requirements-trace.ts is not specified and it doesn't parse as CommonJS.
++Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
++To eliminate this warning, add "type": "module" to ./package.json.
++(Use `node --trace-warnings ...` to show where the warning was created)
+diff --git a/docs/reviews/ci-packs/pr-checkout/wrong-code.log b/docs/reviews/ci-packs/pr-checkout/wrong-code.log
+new file mode 100644
+index 00000000..c532cd69
+--- /dev/null
++++ b/docs/reviews/ci-packs/pr-checkout/wrong-code.log
+@@ -0,0 +1,5 @@
++FAIL  packages/nana-pack/tests/test-packs-ci.test.mjs  3 pass, 1 fail  7.3s  — exit 1
++      | FAIL M8: main keeps all collected nonrelease files and an injected retire failure fails its command AssertionError [ERR_ASSERTION]: fatal: Not a valid object name main
++
++1 files: 0 PASS, 1 FAIL, 0 SKIP, 0 WARN · checks: 3 pass, 1 fail, 0 skip · 8.5s
++failed: packages/nana-pack/tests/test-packs-ci.test.mjs
+diff --git a/packages/nana-pack/tests/test-packs-ci.test.mjs b/packages/nana-pack/tests/test-packs-ci.test.mjs
+index c4667f88..a363d6ca 100644
+--- a/packages/nana-pack/tests/test-packs-ci.test.mjs
++++ b/packages/nana-pack/tests/test-packs-ci.test.mjs
+@@ -77,7 +77,13 @@ await check("M8: main keeps all collected nonrelease files and an injected retir
+   const before = git(REPO, "ls-tree", "-r", "--name-only", "85ca2b75d458f8d69edcaa2bf1a4de8f0023610c").split("\n").filter(f => /^(?:packages\/[^/]+\/tests|apps\/(?:desk|bench)\/test)\/[^/]+\.test\.mjs$/.test(f));
+   const packs = suiteArgs("push").find(arg => arg.startsWith("--pack="))?.slice(7).split(","); assert(packs);
+   // Main owns retirements; compare its committed inventory, never the working tree.
+-  const onMain = new Set(git(REPO, "ls-tree", "-r", "--name-only", "main").split("\n"));
++  let base;
++  for (const ref of ["main", "origin/main"]) {
++    try { base = git(REPO, "rev-parse", "--verify", `${ref}^{commit}`); break; }
++    catch { /* PR checkouts have remote-tracking refs, not a local main. */ }
++  }
++  if (!base) throw new Error("M8 requires main or origin/main to resolve to a commit; fetch the main branch before running this check.");
++  const onMain = new Set(git(REPO, "ls-tree", "-r", "--name-only", base).split("\n"));
+   const retiredByMain = before.filter(file => !onMain.has(file));
+   for (const file of retiredByMain) assert(!fs.existsSync(path.join(REPO, file)), `main deletion restored: ${file}`);
+   for (const file of before) if (!retiredByMain.includes(file) && !["release", "manual"].includes(TEST_PACKS[file])) assert(packs.includes(TEST_PACKS[file]), file);

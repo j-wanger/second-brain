@@ -1,0 +1,560 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 9320c344..efbc9d68 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -1096,8 +1096,8 @@ Purpose: Keep reviewer roles separate, suppress unrelated context mutation, appl
+ 
+ | ID | Requirement | Status | Evidence |
+ |---|---|---|---|
+-| R-139 | pi-review shall set NANA_HANDOFF=off in every child env. | implemented | `packages/nana-pack/tests/handoff-writer-role.test.mjs::pi-review: child spawn env contains NANA_HANDOFF=off` |
+-| R-1683 | WHERE the platform is win32 and pi is an npm global install, pi-review shall start its pi child with NANA_HANDOFF=off in that child's environment. | implemented | `packages/nana-pack/tests/handoff-writer-role.test.mjs::pi-review: child spawn env contains NANA_HANDOFF=off` |
++| R-139 | pi-review shall set NANA_HANDOFF=off in every child env. | untested | Dedicated role test retired by small-cuts: no recorded failure or safety line. |
++| R-1683 | WHERE the platform is win32 and pi is an npm global install, pi-review shall start its pi child with NANA_HANDOFF=off in that child's environment. | untested | Dedicated role test retired by small-cuts: no recorded failure or safety line. |
+ | R-700 | pi-review shall run the review call under a liveness watchdog that kills the whole process group when CPU time stays flat for --stall-secs and retries with a fresh session. | implemented | `packages/nana-pack/tests/review-ledger-launch.test.mjs::stalled attempt → exit 1 (watchdog killed it)`, `packages/nana-pack/tests/review-ledger.test.mjs::after SIGKILL + a dead-pid lock, the next review is admitted` |
+ | R-246 | WHEN the watchdog kills a stalled review call, pi-review shall retry it with a fresh session. | untested | split from R-700 2026-10-02 (clause audit): no test pins this clause |
+ | R-919 | After reading captured child output, pi-watchdog shall remove its per-attempt capture directory on success, failure and stall. | implemented | `packages/nana-pack/tests/review-ledger-launch.test.mjs::pi-watchdog removes capture directories after success, child failure and stall` |
+diff --git a/code-map.config.json b/code-map.config.json
+index aa4421de..a072fe40 100644
+--- a/code-map.config.json
++++ b/code-map.config.json
+@@ -40,7 +40,6 @@
+     { "path": "packages/nana-pack/bin/nana-land.mjs", "reason": "Injected git command runner has caller-bound programs." },
+     { "path": "packages/nana-pack/bin/pi-watchdog.mjs", "reason": "Shell command text and chosen pi executable do not trace." },
+     { "path": "packages/nana-pack/lib/review-run.mjs", "reason": "Review command program comes from command arguments." },
+-    { "path": "packages/nana-pack/lib/gh-runner-async.mjs", "reason": "Injected executable is resolved at its callers." },
+     { "path": "packages/nana-pack/lib/lane-checks.mjs", "reason": "Project-owned check:lane script and resolved npm command can run repository code." },
+     { "path": "packages/nana-pack/lib/gh-runner.mjs", "reason": "Injected executable is resolved at its callers." },
+     { "path": "packages/nana-pack/lib/profile-sync.mjs", "reason": "Injected git executable is resolved at its callers, like gh-runner." },
+diff --git a/packages/nana-pack/lib/gh-runner-async.mjs b/packages/nana-pack/lib/gh-runner-async.mjs
+deleted file mode 100644
+index ff80fe3c..00000000
+--- a/packages/nana-pack/lib/gh-runner-async.mjs
++++ /dev/null
+@@ -1,48 +0,0 @@
+-/**
+- * @module packages/nana-pack/lib/gh-runner-async.mjs
+- * @purpose Run gh asynchronously through the shared command seam with bounded output and cancellation.
+- * @inputs Injected spawn and clock, cwd, argv, environment, timeout, output cap and abort signal.
+- * @outputs Promise of a ghResult-compatible process result.
+- * @effects process (spawns and kills gh), network (through gh).
+- * @errors Process errors, timeout, cancellation and output overflow become result errors, never rejected promises.
+- */
+-import { spawn as nodeSpawn } from "node:child_process";
+-import { ghEnvironment, ghFromEnvironment } from "./gh-runner.mjs";
+-import { CHILD_OUTPUT_MAX_BYTES } from "./land-config.mjs";
+-
+-export function ghAsync({ command = ["gh"], maxBuffer = CHILD_OUTPUT_MAX_BYTES, spawn = nodeSpawn, clock = globalThis } = {}) {
+-	return (cwd, args, { env = process.env, timeoutMs, signal } = {}) => new Promise((resolve) => {
+-		let child, timer, finished = false, bytes = 0;
+-		const stdout = [], stderr = [];
+-		const finish = (result, kill = false) => {
+-			if (finished) return;
+-			finished = true;
+-			if (timer !== undefined) clock.clearTimeout(timer);
+-			signal?.removeEventListener("abort", abort);
+-			if (kill) { try { child?.kill("SIGKILL"); } catch {} }
+-			child?.stdout?.destroy?.(); child?.stderr?.destroy?.();
+-			resolve({ status: null, stdout: Buffer.concat(stdout).toString("utf8"), stderr: Buffer.concat(stderr).toString("utf8"), nanaTimeoutMs: timeoutMs, ...result });
+-		};
+-		const abort = () => finish({ error: Object.assign(new Error("gh cancelled"), { code: "ABORT_ERR" }) }, true);
+-		if (signal?.aborted) { abort(); return; }
+-		if (!Number.isInteger(timeoutMs) || timeoutMs < 1) { finish({ error: new RangeError("gh timeout must be a positive whole number of milliseconds") }); return; }
+-		try {
+-			child = spawn(command[0], [...command.slice(1), ...args], { cwd, env: ghEnvironment(env), stdio: ["ignore", "pipe", "pipe"] });
+-			child.on("error", (error) => finish({ error }));
+-			child.on("close", (status, signal) => finish({ status, signal }));
+-			const collect = (target) => (data) => {
+-				const chunk = Buffer.from(data); bytes += chunk.length;
+-				if (bytes > maxBuffer) finish({ error: Object.assign(new Error("gh output exceeded cap"), { code: "ENOBUFS" }) }, true);
+-				else target.push(chunk);
+-			};
+-			child.stdout.on("data", collect(stdout)); child.stderr.on("data", collect(stderr));
+-			signal?.addEventListener("abort", abort, { once: true });
+-			timer = clock.setTimeout(() => finish({ error: Object.assign(new Error("gh timed out"), { code: "ETIMEDOUT" }) }, true), timeoutMs);
+-		} catch (error) { finish({ error }, true); }
+-	});
+-}
+-
+-/** Import the synchronous runner's command parsing and environment policy, not a second copy. */
+-export function ghAsyncFromEnvironment(env, options = {}) {
+-	return ghFromEnvironment(env, { ...options, factory: ghAsync });
+-}
+diff --git a/packages/nana-pack/lib/gh-runner.mjs b/packages/nana-pack/lib/gh-runner.mjs
+index 6b9d9797..5f437af5 100644
+--- a/packages/nana-pack/lib/gh-runner.mjs
++++ b/packages/nana-pack/lib/gh-runner.mjs
+@@ -1,12 +1,12 @@
+ /**
+  * @module packages/nana-pack/lib/gh-runner.mjs
+  * @purpose Run gh through one cross-platform command seam and classify its process results.
+- * @inputs Explicit optional timeout and output cap, cwd, argv, environment and command override.
+- * @outputs Synchronous process runners and success or named failure results.
++ * @inputs Timeout and output cap, cwd, argv, environment, command override, injected spawn and clock, abort signal.
++ * @outputs Synchronous or asynchronous process runners and success or named failure results.
+  * @effects process (spawns gh or the injected command), network (through gh).
+  * @errors Missing commands, timeouts, spawn errors and nonzero exits become classified results.
+  */
+-import { spawnSync } from "node:child_process";
++import { spawn as nodeSpawn, spawnSync } from "node:child_process";
+ import { CHILD_OUTPUT_MAX_BYTES } from "./land-config.mjs";
+ import { GH_COMMAND_ENV } from "./suite-records-config.mjs";
+ 
+@@ -40,6 +40,43 @@ export function ghFromEnvironment(env, { factory = ghDefault, ...options } = {})
+ 	return (cwd, args, { env: childEnv = env, ...callOptions } = {}) => run(cwd, args, { ...callOptions, env: childEnv });
+ }
+ 
++export function ghAsync({ command = ["gh"], maxBuffer = CHILD_OUTPUT_MAX_BYTES, spawn = nodeSpawn, clock = globalThis } = {}) {
++	return (cwd, args, { env = process.env, timeoutMs, signal } = {}) => new Promise((resolve) => {
++		let child, timer, finished = false, bytes = 0;
++		const stdout = [], stderr = [];
++		const finish = (result, kill = false) => {
++			if (finished) return;
++			finished = true;
++			if (timer !== undefined) clock.clearTimeout(timer);
++			signal?.removeEventListener("abort", abort);
++			if (kill) { try { child?.kill("SIGKILL"); } catch {} }
++			child?.stdout?.destroy?.(); child?.stderr?.destroy?.();
++			resolve({ status: null, stdout: Buffer.concat(stdout).toString("utf8"), stderr: Buffer.concat(stderr).toString("utf8"), nanaTimeoutMs: timeoutMs, ...result });
++		};
++		const abort = () => finish({ error: Object.assign(new Error("gh cancelled"), { code: "ABORT_ERR" }) }, true);
++		if (signal?.aborted) { abort(); return; }
++		if (!Number.isInteger(timeoutMs) || timeoutMs < 1) { finish({ error: new RangeError("gh timeout must be a positive whole number of milliseconds") }); return; }
++		try {
++			child = spawn(command[0], [...command.slice(1), ...args], { cwd, env: ghEnvironment(env), stdio: ["ignore", "pipe", "pipe"] });
++			child.on("error", (error) => finish({ error }));
++			child.on("close", (status, signal) => finish({ status, signal }));
++			const collect = (target) => (data) => {
++				const chunk = Buffer.from(data); bytes += chunk.length;
++				if (bytes > maxBuffer) finish({ error: Object.assign(new Error("gh output exceeded cap"), { code: "ENOBUFS" }) }, true);
++				else target.push(chunk);
++			};
++			child.stdout.on("data", collect(stdout)); child.stderr.on("data", collect(stderr));
++			signal?.addEventListener("abort", abort, { once: true });
++			timer = clock.setTimeout(() => finish({ error: Object.assign(new Error("gh timed out"), { code: "ETIMEDOUT" }) }, true), timeoutMs);
++		} catch (error) { finish({ error }, true); }
++	});
++}
++
++/** Share command parsing and environment policy with the synchronous runner. */
++export function ghAsyncFromEnvironment(env, options = {}) {
++	return ghFromEnvironment(env, { ...options, factory: ghAsync });
++}
++
+ export const firstLine = (value) => String(value ?? "").split(/\r?\n/).map((line) => line.trim()).find(Boolean) ?? "";
+ export function ghResult(runGh, cwd, args, options = { env: process.env }) {
+ 	let result;
+diff --git a/packages/nana-pack/lib/issue-watch.mjs b/packages/nana-pack/lib/issue-watch.mjs
+index 21c373ca..57e48150 100644
+--- a/packages/nana-pack/lib/issue-watch.mjs
++++ b/packages/nana-pack/lib/issue-watch.mjs
+@@ -10,7 +10,7 @@ import path from "node:path";
+ import { canonicalCwd, repoRootOf } from "./adoption.mjs";
+ import { BOUNDED_READ_CAP, readBounded } from "./bounded-read.mjs";
+ import { issuesPointer } from "./handoff-issues.mjs";
+-import { ghAsyncFromEnvironment } from "./gh-runner-async.mjs";
++import { ghAsyncFromEnvironment } from "./gh-runner.mjs";
+ import { ghResult } from "./gh-runner.mjs";
+ import { promptText } from "./display.mjs";
+ import { HANDOFF_FILE, ISSUES_FETCH_CAP, ISSUES_READ_LIMIT_MS, WATCH_COMMAND_PREFIX, WATCH_EXCERPT_CAP, WATCH_INTERVAL_MS, WATCH_OVERLAP_MS, WATCH_QUOTE_LABEL, WATCH_RUN_MS, WATCH_SEAT_MARKER } from "./frontier-summary-config.mjs";
+diff --git a/packages/nana-pack/lib/review-findings.mjs b/packages/nana-pack/lib/review-findings.mjs
+deleted file mode 100644
+index 931e28a3..00000000
+--- a/packages/nana-pack/lib/review-findings.mjs
++++ /dev/null
+@@ -1,166 +0,0 @@
+-/**
+- * @module packages/nana-pack/lib/review-findings.mjs
+- * @purpose Read a review file's own verdict word and its MUST finding titles, by text alone.
+- * @inputs the review file's text
+- * @outputs verdictWordOf(text), mustTitlesOf(text)
+- * @effects none
+- * @errors none
+- */
+-import { FINDING_MAX_CHARS, WORD_MUST } from "./review-timeline-config.mjs";
+-
+-const HEADING_RE = /^(#{1,6})\s+(.*)$/;
+-const NUMBERED_RE = /^(\s*)\d+[.)]\s+(.*)$/;
+-const BULLET_RE = /^(\s*)[-*+]\s+(.*)$/;
+-const BOLD_LEAD_RE = /^(\s*)\*\*([^*]+)\*\*/;
+-// Rule 1 and rule 3 both look for the word, an em dash, then the title text.
+-const MUST_DASH_RE = new RegExp(`^${WORD_MUST}\\s+—\\s+(.+)$`);
+-// A bare MUST heading, or a bare **MUST** line, opens a rule-2 section.
+-const BARE_MUST_BOLD_RE = new RegExp(`^\\s*\\*\\*${WORD_MUST}\\*\\*\\s*$`);
+-// Rule 3: an optional list marker, then optional emphasis/code marks, stripped before the MUST — test.
+-const RULE3_PREFIX_RE = /^\s*(?:\d+[.)]\s*|[-*+]\s*)?[*_`]*/;
+-const VERDICT_RE = /VERDICT:\s*[*_`#\s]*([A-Z][A-Z-]*)/;
+-
+-const isLabel = (boldText) => /:\s*$/.test(boldText.trim());
+-
+-/** Drop a leading list marker and every emphasis/code mark, collapse whitespace runs to one
+- *  space, then cut at the first sentence end or FINDING_MAX_CHARS, whichever comes first. */
+-function cleanTitle(raw) {
+-	let t = String(raw ?? "");
+-	t = t.replace(/^\s*(?:\d+[.)]|[-*+])\s+/, "");
+-	t = t.replace(/[*_`]+/g, "");
+-	t = t.replace(/\s+/g, " ").trim();
+-	const cut = new RegExp(`^(.{1,${FINDING_MAX_CHARS}}?[.!?])(?=\\s|$)`);
+-	const m = cut.exec(t);
+-	return m ? m[1] : t.slice(0, FINDING_MAX_CHARS);
+-}
+-
+-/** The verdict word on the text's LAST line (by position) carrying the literal `VERDICT:` label —
+- *  not necessarily the file's last line, so a verdict stated only on the first line is still read
+- *  when nothing later repeats the label. Split on \r?\n. Returns null when no line carries it. */
+-export function verdictWordOf(text) {
+-	const lines = String(text ?? "").split(/\r?\n/);
+-	for (let i = lines.length - 1; i >= 0; i--) {
+-		const m = VERDICT_RE.exec(lines[i]);
+-		if (m) return m[1];
+-	}
+-	return null;
+-}
+-
+-/**
+- * Every MUST finding title the text states, in document order, by three rules:
+- *  1. a heading reading `MUST — <title>` is one finding, atomic;
+- *  2. a bare `MUST` heading, or a bare `**MUST**` line, opens a section whose findings are every
+- *     sibling of the FIRST item form seen in it — a deeper heading, a numbered item, a bullet, or
+- *     a bold-led paragraph whose bold text is not a label ending in `:` — ending at a heading of
+- *     the same or a higher level;
+- *  3. a line that, after an optional list marker and emphasis marks, starts with `MUST —` is one
+- *     finding.
+- * A line counts once, toward whichever rule reaches it first. Split on \r?\n.
+- */
+-export function mustTitlesOf(text) {
+-	const lines = String(text ?? "").split(/\r?\n/);
+-	const counted = new Set();
+-	const findings = [];
+-
+-	// Rule 1: a heading reading MUST — <title> is its own, atomic finding.
+-	for (let i = 0; i < lines.length; i++) {
+-		const h = HEADING_RE.exec(lines[i]);
+-		if (!h) continue;
+-		const m = MUST_DASH_RE.exec(h[2].trim());
+-		if (m) {
+-			findings.push({ i, title: cleanTitle(m[1]) });
+-			counted.add(i);
+-		}
+-	}
+-
+-	// Rule 2: a MUST section (heading or bare **MUST** line) collects every sibling of its first
+-	// item's own form.
+-	for (let i = 0; i < lines.length; i++) {
+-		if (counted.has(i)) continue;
+-		const h = HEADING_RE.exec(lines[i]);
+-		let openerLevel = null;
+-		if (h && h[2].trim() === WORD_MUST) openerLevel = h[1].length;
+-		else if (BARE_MUST_BOLD_RE.test(lines[i])) openerLevel = Infinity;
+-		if (openerLevel === null) continue;
+-
+-		let end = lines.length;
+-		for (let j = i + 1; j < lines.length; j++) {
+-			const hh = HEADING_RE.exec(lines[j]);
+-			if (hh && hh[1].length <= openerLevel) {
+-				end = j;
+-				break;
+-			}
+-		}
+-
+-		let form = null;
+-		let indent = null;
+-		for (let j = i + 1; j < end; j++) {
+-			const line = lines[j];
+-			if (!line.trim()) continue;
+-			const hh = HEADING_RE.exec(line);
+-			if (hh) {
+-				form = "heading";
+-				indent = hh[1].length;
+-				break;
+-			}
+-			const nn = NUMBERED_RE.exec(line);
+-			if (nn) {
+-				form = "numbered";
+-				indent = nn[1].length;
+-				break;
+-			}
+-			const bb = BULLET_RE.exec(line);
+-			if (bb) {
+-				form = "bullet";
+-				indent = bb[1].length;
+-				break;
+-			}
+-			const boldM = BOLD_LEAD_RE.exec(line);
+-			if (boldM && !isLabel(boldM[2])) {
+-				form = "bold";
+-				indent = boldM[1].length;
+-				break;
+-			}
+-			break; // the first non-blank line in the section matches no item form: no findings here
+-		}
+-		if (!form) continue;
+-
+-		for (let j = i + 1; j < end; j++) {
+-			if (counted.has(j)) continue;
+-			const line = lines[j];
+-			if (!line.trim()) continue;
+-			let title = null;
+-			if (form === "heading") {
+-				const hh = HEADING_RE.exec(line);
+-				if (hh && hh[1].length === indent) title = cleanTitle(hh[2]);
+-			} else if (form === "numbered") {
+-				const nn = NUMBERED_RE.exec(line);
+-				if (nn && nn[1].length === indent) title = cleanTitle(nn[2]);
+-			} else if (form === "bullet") {
+-				const bb = BULLET_RE.exec(line);
+-				if (bb && bb[1].length === indent) title = cleanTitle(bb[2]);
+-			} else if (form === "bold") {
+-				const boldM = BOLD_LEAD_RE.exec(line);
+-				if (boldM && boldM[1].length === indent && !isLabel(boldM[2])) title = cleanTitle(boldM[2]);
+-			}
+-			if (title !== null) {
+-				findings.push({ i: j, title });
+-				counted.add(j);
+-			}
+-		}
+-	}
+-
+-	// Rule 3: a standalone line starting with MUST — (after an optional marker and marks).
+-	for (let i = 0; i < lines.length; i++) {
+-		if (counted.has(i)) continue;
+-		const stripped = lines[i].replace(RULE3_PREFIX_RE, "");
+-		const m = MUST_DASH_RE.exec(stripped);
+-		if (m) {
+-			findings.push({ i, title: cleanTitle(m[1]) });
+-			counted.add(i);
+-		}
+-	}
+-
+-	findings.sort((a, b) => a.i - b.i);
+-	return findings.map((f) => f.title);
+-}
+diff --git a/packages/nana-pack/lib/review-timeline-config.mjs b/packages/nana-pack/lib/review-timeline-config.mjs
+deleted file mode 100644
+index 1931a167..00000000
+--- a/packages/nana-pack/lib/review-timeline-config.mjs
++++ /dev/null
+@@ -1,14 +0,0 @@
+-/**
+- * @module packages/nana-pack/lib/review-timeline-config.mjs
+- * @purpose Bound finding titles and name the MUST classification used by review findings.
+- * @inputs none
+- * @outputs FINDING_MAX_CHARS, WORD_MUST
+- * @effects none
+- * @errors none
+- */
+-
+-/** chosen (2026-10-19): keep a reviewer's finding title readable without unbounded output. */
+-export const FINDING_MAX_CHARS = 200;
+-
+-/** contract: prompts/review-standard.md (Classify each finding MUST, SHOULD or NOTE). */
+-export const WORD_MUST = "MUST";
+diff --git a/packages/nana-pack/lib/test-packs-config.mjs b/packages/nana-pack/lib/test-packs-config.mjs
+index 0436d13d..cca5d542 100644
+--- a/packages/nana-pack/lib/test-packs-config.mjs
++++ b/packages/nana-pack/lib/test-packs-config.mjs
+@@ -73,7 +73,6 @@ export const TEST_PACKS = Object.freeze({
+   "packages/nana-pack/tests/gate-survives-mutation.test.mjs": "main",
+   "packages/nana-pack/tests/handoff-asks.test.mjs": "module",
+   "packages/nana-pack/tests/handoff-issues.test.mjs": "land",
+-  "packages/nana-pack/tests/handoff-writer-role.test.mjs": "module",
+   "packages/nana-pack/tests/identity-scan.test.mjs": "main",
+   "packages/nana-pack/tests/immutable-review.test.mjs": "main",
+   "packages/nana-pack/tests/issue-watch.test.mjs": "land",
+diff --git a/packages/nana-pack/tests/code-map-launch.test.mjs b/packages/nana-pack/tests/code-map-launch.test.mjs
+index eb8b0f5a..59e33af4 100644
+--- a/packages/nana-pack/tests/code-map-launch.test.mjs
++++ b/packages/nana-pack/tests/code-map-launch.test.mjs
+@@ -187,6 +187,10 @@ await check("R-3156: every fixed-base callee survives or has a named loss reason
+ 	losses.set("scripts/product-report.mjs -> apps/bench/lib/checkers.mjs", "Study checkers retired; globMatch moved to scripts/glob-match.mjs.");
+ 	// The one-reviewer cut retires these sources, including all of their former outgoing edges.
+ 	const retiredSources = new Map([
++		['packages/nana-pack/lib/review-findings.mjs', 'FEAT-031 small-cuts removes the unread review-timeline leftover and its configuration import.'],
++		['packages/nana-pack/tests/handoff-writer-role.test.mjs', 'FEAT-031 small-cuts retires a test with no recorded failure or safety line; R-139 and R-1683 remain untested.'],
++		['packages/nana-pack/tests/ledger-repo.mjs', 'FEAT-031 small-cuts inlines the sole fixture caller in one-reviewer.test.mjs.'],
++		['packages/nana-pack/lib/gh-runner-async.mjs', 'FEAT-031 small-cuts merges the asynchronous runner into gh-runner.mjs.'],
+ 		...['doctor-floor', 'doctor-release'].map(name => [`packages/nana-setup/tests/${name}.test.mjs`, 'FEAT-031 diet2 removes value-only floor pins and informational release fixtures; behaviour remains untested.']),
+ 		['apps/bench/lib/usage.mjs', 'FEAT-007 review fix removes the unused stream parser after the memory factory cut.'],
+ 		...['apps/bench/test/retire.test.mjs', ...['preview-retirement', 'gate-config-robustness', 'experiment-cut', 'memory-cut-checks'].map(name => `packages/nana-pack/tests/${name}.test.mjs`), 'packages/nana-setup/tests/stale-copies-slow.test.mjs'].map(file => [file, 'FEAT-031 test-retire removes the named Lane A test file; its live cases or markers move to kept tests.']),
+@@ -214,12 +218,14 @@ await check("R-3156: every fixed-base callee survives or has a named loss reason
+ 	losses.set('packages/nana-pack/bin/pi-worker.mjs -> packages/nana-pack/lib/lane-class-config.mjs', 'R-3761 removes lane classification from build output.');
+ 	losses.set('packages/nana-pack/bin/pi-worker.mjs -> scripts/lane-class.mjs', 'R-3761 removes lane classification from build output.');
+ 	for (const file of ['display-surfaces', 'config-handlers-malformed']) losses.set(`packages/nana-pack/tests/${file}.test.mjs -> packages/nana-pack/extensions/nana-post-edit.ts`, 'FEAT-013 removes the post-edit-only cases; surviving cases remain.');
+-	for (const file of ['display-surfaces', 'config-handlers-malformed', 'writing-injection', 'handoff-writer-role', 'adoption-producer']) losses.set(`packages/nana-pack/tests/${file}.test.mjs -> packages/nana-pack/extensions/nana-handoff.ts`, 'FEAT-013 removes handoff-only calls; adoption now imports nana-adoption.');
++	for (const file of ['display-surfaces', 'config-handlers-malformed', 'writing-injection', 'adoption-producer']) losses.set(`packages/nana-pack/tests/${file}.test.mjs -> packages/nana-pack/extensions/nana-handoff.ts`, 'FEAT-013 removes handoff-only calls; adoption now imports nana-adoption.');
+ 	losses.set('packages/nana-pack/tests/adoption-producer.test.mjs -> packages/nana-pack/lib/config.ts', 'FEAT-013 adoption now reads only user-scope adoptionSettings; the test still exercises config via its dynamic import.');
+ 	for (const target of ['packages/nana-setup/lib/settings.mjs', 'packages/nana-setup/lib/verifier-hook.mjs', 'packages/nana-pack/lib/pipe-guard.mjs', 'packages/nana-setup/bin/nana-setup.mjs']) losses.set(`packages/nana-setup/tests/verifier-pipe.test.mjs -> ${target}`, 'FEAT-013 retires the Claude wrapper cases, retaining the doctor and pi predicate documentation cases.');
+ 	losses.set('packages/nana-setup/tests/hook-producers.test.mjs -> packages/nana-setup/lib/verifier-hook.mjs', 'FEAT-013 retires the wrapper import-safety case with the library.');
+ 	for (const caller of ['lib/install-check.mjs', ...['install-check', 'doctor-fix-line', 'install', 'linked-claude-folder', 'relative-agent-dir', 'rulings-install', 'settings-lock', 'skills-and-standards', 'win32-degrade', 'win32-hook-repair'].map(name => `tests/${name}.test.mjs`)]) losses.set(`packages/nana-setup/${caller} -> packages/nana-setup/lib/doctor.mjs`, 'FEAT-013 removes the delegation-runtime floor import with the vendor install and retry.');
+ 	const retiredTargets = new Map([
++		['packages/nana-pack/tests/ledger-repo.mjs', 'FEAT-031 small-cuts inlines the sole fixture caller in one-reviewer.test.mjs.'],
++		['packages/nana-pack/lib/gh-runner-async.mjs', 'FEAT-031 small-cuts preserves both callers through gh-runner.mjs.'],
+ 		['apps/bench/lib/usage.mjs', 'FEAT-007 review fix removes the unused stream parser after the memory factory cut.'],
+ 		['scripts/requirements-moved.mjs', 'R-3770 rehomes the shared runner in git-runner.mjs and removes movement.'],
+ 		['packages/nana-pack/bin/review-ledger.mjs', 'R-3765 moves execution into review-run.mjs, shared with the test harness.'],
+diff --git a/packages/nana-pack/tests/handoff-writer-role.test.mjs b/packages/nana-pack/tests/handoff-writer-role.test.mjs
+deleted file mode 100644
+index f771df36..00000000
+--- a/packages/nana-pack/tests/handoff-writer-role.test.mjs
++++ /dev/null
+@@ -1,69 +0,0 @@
+-/**
+- * @module packages/nana-pack/tests/handoff-writer-role.test.mjs
+- * @purpose Pins that a session whose launcher set NANA_HANDOFF=off neither picks up nor writes the handoff, and that the role is never inferred from the tool list or the UI
+- * @inputs extensions/nana-handoff.ts, bin/pi-review.mjs, a stub `pi` on PATH (./fake-pi.mjs on win32), a temp HOME and a scratch git repository
+- * @outputs PASS/FAIL lines per check on stdout, and exit 1 when any check fails
+- * @effects disk (temp HOME, store files, a scratch git repository under the OS temp dir), process (sets HOME and NANA_HANDOFF, spawns pi-review with the stub pi on PATH, cwd the scratch repo)
+- * @errors a failed check prints FAIL with the observed value and the run exits 1; an unexpected throw propagates and fails the run
+- */
+-import { tmpDir } from "./tmp-dir.mjs";
+-import { writeFakePi } from "./fake-pi.mjs";
+-import { spawnSync } from "node:child_process";
+-import * as fs from "node:fs";
+-import * as os from "node:os";
+-import * as path from "node:path";
+-import { fileURLToPath } from "node:url";
+-// L3 invariant (e): a session whose LAUNCHER set NANA_HANDOFF=off is a non-writer — it
+-// neither picks up nor writes the handoff, and journals `handoff_skipped_role`. The role
+-// is never inferred from the tool list or hasUI. pi-review sets the marker in every
+-// child's spawn env; that is tested against a stub `pi` on PATH, not a live pi.
+-// Run: node --experimental-strip-types <this file>
+-const NANA_HOME = tmpDir(path.join(os.tmpdir(), "nana-home-"));
+-process.env.HOME = NANA_HOME;
+-process.env.USERPROFILE = NANA_HOME;
+-delete process.env.NANA_HANDOFF;
+-const USER_CFG = path.join(NANA_HOME, ".pi", "agent", "nana-pack.json");
+-const JOURNAL = path.join(NANA_HOME, "journal.jsonl");
+-fs.mkdirSync(path.dirname(USER_CFG), { recursive: true });
+-fs.writeFileSync(USER_CFG, JSON.stringify({ journal: { enabled: true, path: JOURNAL } }));
+-
+-let fails = 0;
+-const check = (n, ok) => { console.log(ok ? "PASS" : "FAIL", n); if (!ok) fails++; };
+-
+-// pi-review's child spawn env carries the marker (stub `pi` prints its env; zero model calls).
+-// cwd is a one-commit scratch git repo, never this checkout: pi-review's admission flow runs
+-// `git worktree add`/`remove` against its cwd and copies its tracked files into a temp checkout,
+-// which in a lane worktree registers a worktree against the main checkout's shared git folder.
+-const scratchRoot = fs.realpathSync(tmpDir(path.join(os.tmpdir(), "handoff-writer-role-")));
+-const stubBin = path.join(scratchRoot, "stub-bin");
+-if (process.platform === "win32") {
+-	writeFakePi(stubBin, `console.log("stub NANA_HANDOFF=" + (process.env.NANA_HANDOFF || "unset"));
+-console.log("VERDICT: LAND");
+-`);
+-} else {
+-	fs.mkdirSync(stubBin);
+-	fs.writeFileSync(path.join(stubBin, "pi"), '#!/bin/sh\necho "stub NANA_HANDOFF=${NANA_HANDOFF:-unset}"\necho "VERDICT: LAND"\n', { mode: 0o755 });
+-}
+-const reviewRepo = path.join(scratchRoot, "review-repo");
+-fs.mkdirSync(reviewRepo);
+-const git = (...args) => spawnSync("git", ["-c", "user.name=test", "-c", "user.email=test@example.invalid", "-c", "commit.gpgsign=false", ...args], { cwd: reviewRepo, encoding: "utf8" });
+-git("init", "-q", "-b", "main");
+-fs.writeFileSync(path.join(reviewRepo, "seed.txt"), "seed\n");
+-git("add", "seed.txt");
+-git("commit", "-qm", "seed");
+-const out = path.join(scratchRoot, "review.md"); // outside reviewRepo
+-const piReview = fileURLToPath(new URL("../bin/pi-review.mjs", import.meta.url));
+-const r = spawnSync(process.execPath, [piReview, "--item", "handoff-writer-role-test", "--out", out, "--poll", "1", "--stall-secs", "10", "--retries", "1", "--", "-p", "x"], {
+-	cwd: reviewRepo,
+-	// HOME → the temp dir: the T2b review ledger this call writes must never be the real one
+-	env: { ...process.env, HOME: scratchRoot, USERPROFILE: scratchRoot, PI_CODING_AGENT_DIR: path.join(scratchRoot, '.pi', 'agent'), PATH: `${stubBin}${path.delimiter}${process.env.PATH}` },
+-	encoding: "utf-8",
+-	timeout: 60_000,
+-});
+-const text = fs.existsSync(out) ? fs.readFileSync(out, "utf-8") : "";
+-// req: R-139 R-1683
+-check("pi-review: child spawn env contains NANA_HANDOFF=off", r.status === 0 && text.includes("NANA_HANDOFF=off"));
+-if (r.status !== 0) console.log(r.stderr);
+-fs.rmSync(scratchRoot, { recursive: true, force: true });
+-
+-process.exit(fails);
+diff --git a/packages/nana-pack/tests/issue-watch.test.mjs b/packages/nana-pack/tests/issue-watch.test.mjs
+index 55632f5e..2ea9fb43 100644
+--- a/packages/nana-pack/tests/issue-watch.test.mjs
++++ b/packages/nana-pack/tests/issue-watch.test.mjs
+@@ -14,7 +14,7 @@ import { EventEmitter } from "node:events";
+ import { spawn, spawnSync } from "node:child_process";
+ import { fileURLToPath, pathToFileURL } from "node:url";
+ import { watchIssues, watchCommand } from "../lib/issue-watch.mjs";
+-import { ghAsyncFromEnvironment } from "../lib/gh-runner-async.mjs";
++import { ghAsyncFromEnvironment } from "../lib/gh-runner.mjs";
+ import { frontierSummary } from "../lib/frontier-summary.mjs";
+ import extension from "../extensions/nana-frontier-summary.ts";
+ import * as config from "../lib/frontier-summary-config.mjs";
+diff --git a/packages/nana-pack/tests/ledger-repo.mjs b/packages/nana-pack/tests/ledger-repo.mjs
+deleted file mode 100644
+index d2f7d1da..00000000
+--- a/packages/nana-pack/tests/ledger-repo.mjs
++++ /dev/null
+@@ -1,30 +0,0 @@
+-/**
+- * @module packages/nana-pack/tests/ledger-repo.mjs
+- * @purpose Build caller-scoped temporary requirement-ledger repositories.
+- * @inputs A caller-supplied temporary folder and ledger text.
+- * @outputs Git runner, ledger writer and commit helper.
+- * @effects disk (temporary repositories), process (bounded git commands)
+- * @errors Git setup and file errors throw.
+- */
+-import { spawnSync } from 'node:child_process';
+-import { mkdirSync, writeFileSync } from 'node:fs';
+-import { join } from 'node:path';
+-
+-export const TABLE = '| ID | Requirement | Status | Evidence |\n|---|---|---|---|\n';
+-export function ledgerText(rows = '| R-001 | Row one. | untested | — |\n') {
+-  return `# CAP-01 · Cap\nPurpose: cap\n\n## FEAT-001 · Alpha\nPurpose: alpha\nStatus: active\n\n${TABLE}${rows}`;
+-}
+-export function ledgerRepo(dir) {
+-  mkdirSync(dir, { recursive: true });
+-  const env = { ...process.env };
+-  for (const key of Object.keys(env)) if (/^GIT_/.test(key)) delete env[key];
+-  function git(...args) {
+-    return spawnSync('git', ['-c', 'user.name=test', '-c', 'user.email=test@example.invalid', '-c', 'commit.gpgsign=false', '-c', 'core.autocrlf=false', ...args], { cwd: dir, encoding: 'utf8', env, timeout: 30_000 });
+-  }
+-  function writeLedger(text) { writeFileSync(join(dir, 'REQUIREMENTS.md'), text); }
+-  function commit(message) {
+-    const add = git('add', '-A'); if (add.status !== 0) throw new Error(`git add failed: ${add.stderr}`);
+-    const made = git('commit', '-qm', message); if (made.status !== 0) throw new Error(`git commit failed: ${made.stderr}`);
+-  }
+-  return { git, writeLedger, commit, env };
+-}
+diff --git a/packages/nana-pack/tests/one-reviewer.test.mjs b/packages/nana-pack/tests/one-reviewer.test.mjs
+index 1e2be670..8a5065a6 100644
+--- a/packages/nana-pack/tests/one-reviewer.test.mjs
++++ b/packages/nana-pack/tests/one-reviewer.test.mjs
+@@ -15,7 +15,6 @@ import { spawnSync } from 'node:child_process';
+ import { LEGACY_ROSTER_SLOTS } from '../bin/worker-config.mjs';
+ import { validateRosterShape, formatRosterLines } from '../bin/nana-roster.mjs';
+ import { rosterNotice } from '../lib/roster-notice.mjs';
+-import { ledgerRepo } from './ledger-repo.mjs';
+ import { gitShow } from './git-fixtures.mjs';
+ import { writeFakePi } from './fake-pi.mjs';
+ import { tmpDir } from "./tmp-dir.mjs";
+@@ -48,10 +47,14 @@ function launchFixture(dir) {
+   fs.mkdirSync(setupLib, { recursive: true });
+   for (const file of ['stale-copies-config.mjs', 'claude-config-home.mjs', 'bounded-spawn.mjs', 'bounded-spawn-child.mjs']) fs.copyFileSync(path.resolve(pack, '../nana-setup/lib', file), path.join(setupLib, file));
+   const repo = path.join(dir, 'repo');
+-  const fixture = ledgerRepo(repo);
+-  assert.equal(fixture.git('init', '-q', '-b', 'main').status, 0);
+-  fs.writeFileSync(path.join(repo, 'seed'), 'seed'); fixture.commit('seed');
+-  fs.writeFileSync(path.join(repo, 'brief.md'), 'Review the revision.'); fixture.commit('brief');
++  fs.mkdirSync(repo);
++  const gitEnv = { ...process.env };
++  for (const key of Object.keys(gitEnv)) if (/^GIT_/.test(key)) delete gitEnv[key];
++  const git = (...args) => spawnSync('git', ['-c', 'user.name=test', '-c', 'user.email=test@example.invalid', '-c', 'commit.gpgsign=false', '-c', 'core.autocrlf=false', ...args], { cwd: repo, encoding: 'utf8', env: gitEnv, timeout: 30_000 });
++  const commit = message => { for (const args of [['add', '-A'], ['commit', '-qm', message]]) { const result = git(...args); assert.equal(result.status, 0, result.stderr); } };
++  assert.equal(git('init', '-q', '-b', 'main').status, 0);
++  fs.writeFileSync(path.join(repo, 'seed'), 'seed'); commit('seed');
++  fs.writeFileSync(path.join(repo, 'brief.md'), 'Review the revision.'); commit('brief');
+   const bin = path.join(dir, 'fake-bin'); fs.mkdirSync(bin);
+   const record = path.join(dir, 'children.jsonl');
+   const body = `const fs=require('node:fs'); fs.appendFileSync(${JSON.stringify(record)},JSON.stringify(process.argv.slice(2))+'\\n'); process.stdin.resume(); process.stdin.on('end',()=>process.stdout.write('Review complete.\\nVERDICT: LAND\\n'));`;
+diff --git a/packages/nana-pack/tests/test-packs-ci.test.mjs b/packages/nana-pack/tests/test-packs-ci.test.mjs
+index 8076c544..209087a4 100644
+--- a/packages/nana-pack/tests/test-packs-ci.test.mjs
++++ b/packages/nana-pack/tests/test-packs-ci.test.mjs
+@@ -80,6 +80,7 @@ await check("M8: main keeps all collected nonrelease files and an injected retir
+   const diet2Retirements = new Set([
+     ...["doctor-floor", "doctor-release"].map(name => `packages/nana-setup/tests/${name}.test.mjs`),
+     "packages/nana-knowledge/tests/hook.test.mjs",
++    "packages/nana-pack/tests/handoff-writer-role.test.mjs",
+   ]);
+   for (const file of diet2Retirements) assert(!fs.existsSync(path.join(REPO, file)) && TEST_PACKS[file] === undefined, `diet2 retirement restored: ${file}`);
+   let base;

@@ -1,0 +1,137 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 7bbc8226..4aedea36 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -253,7 +253,7 @@ New behaviour in this repo: requirement diff, then tagged tests, then code.
+ | R-150 | An objective file renamed by user-scope objective.projectFile shall count as adoption. | implemented | `packages/nana-pack/tests/adoption-producer.test.mjs::objective: GOALS.md with objective.projectFile=GOALS.md → adopted, no line`, `packages/nana-pack/tests/adoption-producer.test.mjs::objective: without the setting GOALS.md is not an objective → line` |
+ | R-811 | The adoption predicate's chosen objective filename shall agree with lib/objective.ts's own projectFileName() for the same objective.projectFile value. | implemented | `packages/nana-pack/tests/adoption-producer.test.mjs::objective: adoption's name agrees with lib/objective.ts for ${JSON.stringify(v)}` |
+ | R-151 | WHEN the seat's hook runs the reader, it shall print the last 7 days of lines, newest first, at most 5 then a count, tagged [nana:adoption], ending with an action sentence that distinguishes no HANDOFF.md from no saved handoff, exit 0. | implemented | `packages/nana-pack/tests/adoption-reader.test.mjs::c: tagged [nana:adoption], exit 0`, `packages/nana-pack/tests/adoption-reader.test.mjs::c: newest first, capped at 5`, `packages/nana-pack/tests/adoption-reader.test.mjs::c: …and 2 more`, `packages/nana-pack/tests/adoption-reader.test.mjs::c: ends with the action sentence`, `packages/nana-pack/tests/adoption-reader.test.mjs::c: action wording distinguishes no HANDOFF.md from no saved handoff` |
+-| R-152 | Candidates shall be re-checked at print time, so a root with an objective file, saved handoff, dismissal marker, or a regular root HANDOFF.md plus AGENTS.md plus docs/sessions directory, and any gone or no-longer-repository root, drops with no cursor state. | implemented | `packages/nana-pack/tests/adoption-reader.test.mjs::reader: complete Nana structure root is dropped`, `packages/nana-pack/tests/adoption-reader.test.mjs::reader: HANDOFF.md-only root remains listed`, `packages/nana-pack/tests/adoption-reader.test.mjs::c: a root adopted after the line is dropped`, `packages/nana-pack/tests/adoption-reader.test.mjs::c: a dismissed root is dropped`, `packages/nana-pack/tests/adoption-reader.test.mjs::c: a gone root is dropped`, `packages/nana-pack/tests/adoption-reader.test.mjs::c: a root with a store entry now → nothing` |
++| R-152 | Candidates shall be re-checked at print time, so a root with an objective file, saved handoff, dismissal marker, or a regular root HANDOFF.md plus AGENTS.md plus docs/sessions directory, and any gone or no-longer-repository root, drops with no cursor state. | implemented | `packages/nana-pack/tests/adoption-reader.test.mjs::reader: complete Nana structure root is dropped`, `packages/nana-pack/tests/adoption-reader.test.mjs::reader: symlinked HANDOFF.md plus remaining structure remains listed`, `packages/nana-pack/tests/adoption-reader.test.mjs::reader: HANDOFF.md-only root remains listed`, `packages/nana-pack/tests/adoption-reader.test.mjs::c: a root adopted after the line is dropped`, `packages/nana-pack/tests/adoption-reader.test.mjs::c: a dismissed root is dropped`, `packages/nana-pack/tests/adoption-reader.test.mjs::c: a gone root is dropped`, `packages/nana-pack/tests/adoption-reader.test.mjs::c: a root with a store entry now → nothing` |
+ | R-640 | The adoption producer and reader shall skip repository roots whose real path is under the real operating-system temporary directory, including the canonical POSIX /tmp root, while allowing the declared test seam to supply fixture roots. | implemented | `packages/nana-pack/tests/adoption-producer.test.mjs::adoption: production temporary root is skipped without override`, `packages/nana-pack/tests/adoption-producer.test.mjs::adoption: canonical /tmp alias is skipped without override`, `packages/nana-pack/tests/adoption-reader.test.mjs::reader: production temporary root is skipped without override`, `packages/nana-pack/tests/adoption-reader.test.mjs::reader: canonical /tmp alias is skipped without override`, `packages/nana-pack/tests/adoption-producer.test.mjs::adoption: injected temporary parent skips producer root`, `packages/nana-pack/tests/adoption-reader.test.mjs::reader: injected temporary parent skips candidate`, `packages/nana-pack/tests/adoption-producer.test.mjs::adoption: design comment names complete Nana structure and temporary-root exclusion` |
+ | R-641 | The objective, handoff and writing injectors shall deliver their expected blocks through named system-prompt sections in canonical objective, handoff, writing order, preserving the relative order and values of every non-nana section, without replacing the complete prompt. | implemented | `packages/nana-pack/tests/writing-injection.test.mjs::compose: injector orders always produce canonical nana sections and preserve foreign sections` |
+ | R-642 | WHEN pi emits ui_prompt_start and notifications are enabled under the configured headless rules, the notifier shall send the fixed body Approval needed in pi. | implemented | `packages/nana-pack/tests/notify-fallback.test.mjs::prompt: ui_prompt_start emits one fixed-body notification`, `packages/nana-pack/tests/notify-fallback.test.mjs::prompt: disabled and headless without opt-in emit nothing`, `packages/nana-pack/tests/notify-fallback.test.mjs::prompt: headless opt-in attempts the fixed-body notification` |
+@@ -261,7 +261,7 @@ New behaviour in this repo: requirement diff, then tagged tests, then code.
+ | R-644 | The post-edit extension shall resolve edited paths through the shared gate path resolver. | implemented | `packages/nana-pack/tests/post-edit-hardening.test.mjs::path: post-edit imports the shared resolver and defines no local resolver`, `packages/nana-pack/tests/post-edit-hardening.test.mjs::path: malformed file URL post-edit path matches shared resolver` |
+ | R-645 | The pack README shall define all four adoption forms and the canonical operating-system temporary-root exclusion. | implemented | `packages/nana-pack/tests/adoption-reader.test.mjs::README: adoption forms and temporary-root exclusion are documented` |
+ | R-646 | WHEN NANA_TEST_TEMP_ROOTS is set, the adoption reader shall print one warning that identifies it as a test seam and shows its value. | implemented | `packages/nana-pack/tests/adoption-reader.test.mjs::reader: test seam emits the declared warning`, `packages/nana-pack/tests/adoption-reader.test.mjs::fail: journal.path is a directory → ADOPTION UNAVAILABLE, exit 0` |
+-| R-647 | WHEN NANA_TEST_TEMP_ROOTS is set, the adoption producer shall journal the override value once per process. | implemented | `packages/nana-pack/tests/adoption-producer.test.mjs::a: test seam override is journaled once with its value` |
++| R-647 | WHEN NANA_TEST_TEMP_ROOTS is set, the adoption producer shall journal its override value once per process near session start regardless of handoff state, and retry after an unsuccessful append. | implemented | `packages/nana-pack/tests/adoption-producer.test.mjs::adoption: failed override append leaves the once guard retryable`, `packages/nana-pack/tests/adoption-producer.test.mjs::adoption: test seam override is journaled once with its value when a stored handoff exists` |
+ | R-153 | WHEN there is nothing to report the reader shall print nothing at all. | implemented | `packages/nana-pack/tests/adoption-reader.test.mjs::c: the hook prints nothing when there is nothing`, `packages/nana-pack/tests/adoption-reader.test.mjs::c: absent journal (again) → empty stdout`, `packages/nana-pack/tests/adoption-reader.test.mjs::c: ${label} → empty stdout, exit 0` |
+ | R-154 | IF the journal exists but cannot be read THEN ADOPTION UNAVAILABLE: <why> shall be printed with exit 0. | implemented | `packages/nana-pack/tests/adoption-reader.test.mjs::fail: unreadable journal → ADOPTION UNAVAILABLE (EACCES), exit 0`, `packages/nana-pack/tests/adoption-reader.test.mjs::fail: journal.path is a directory → ADOPTION UNAVAILABLE, exit 0` |
+ | R-812 | Among an absent journal and one that exists but cannot be read, only the absent one shall be silent. | implemented | `packages/nana-pack/tests/adoption-reader.test.mjs::c: absent journal (again) → empty stdout`, `packages/nana-pack/tests/adoption-reader.test.mjs::fail: unreadable journal → ADOPTION UNAVAILABLE (EACCES), exit 0`, `packages/nana-pack/tests/adoption-reader.test.mjs::fail: journal.path is a directory → ADOPTION UNAVAILABLE, exit 0` |
+diff --git a/packages/nana-pack/extensions/nana-handoff.ts b/packages/nana-pack/extensions/nana-handoff.ts
+index dabe5645..cf9a06b8 100644
+--- a/packages/nana-pack/extensions/nana-handoff.ts
++++ b/packages/nana-pack/extensions/nana-handoff.ts
+@@ -304,6 +304,17 @@ export default function (pi: ExtensionAPI) {
+ 		legacyWriteNotified = false;
+ 		const reason = (event as any).reason;
+ 		if (reason !== "startup" && reason !== "new") return;
++		if (!adoptionOverrideJournaled && process.env.NANA_TEST_TEMP_ROOTS !== undefined) {
++			try {
++				const { journal } = adoptionSettings();
++				if (journal) {
++					fs.appendFileSync(journal, `${JSON.stringify({ ts: new Date().toISOString(), event: "adoption_test_temp_roots_override", value: process.env.NANA_TEST_TEMP_ROOTS })}\n`);
++					adoptionOverrideJournaled = true;
++				}
++			} catch {
++				// best-effort; leave the guard clear so a later session start can retry
++			}
++		}
+ 		let cfg;
+ 		try {
+ 			cfg = loadConfig(ctx);
+@@ -362,10 +373,6 @@ export default function (pi: ExtensionAPI) {
+ 						try {
+ 							// user-scope state: the one journal + objective name the reader computes too
+ 							const { journal, objectiveFile } = adoptionSettings();
+-							if (!adoptionOverrideJournaled && process.env.NANA_TEST_TEMP_ROOTS !== undefined && journal) {
+-								adoptionOverrideJournaled = true;
+-								fs.appendFileSync(journal, `${JSON.stringify({ ts: new Date().toISOString(), event: "adoption_test_temp_roots_override", value: process.env.NANA_TEST_TEMP_ROOTS })}\n`);
+-							}
+ 							const root = repoRootOf(canon);
+ 							// a root the reader would refuse is never journaled (its dedup could not see it)
+ 							const s = root && journal && printable(root) ? rootState(root, objectiveFile) : null;
+diff --git a/packages/nana-pack/lib/adoption.mjs b/packages/nana-pack/lib/adoption.mjs
+index b9a06219..054dbb14 100644
+--- a/packages/nana-pack/lib/adoption.mjs
++++ b/packages/nana-pack/lib/adoption.mjs
+@@ -114,7 +114,7 @@ export function rootState(root, objectiveFile = "OBJECTIVE.md") {
+ 	const handoffFile = path.join(root, "HANDOFF.md");
+ 	let regularHandoff = false;
+ 	try {
+-		regularHandoff = fs.statSync(handoffFile).isFile();
++		regularHandoff = fs.lstatSync(handoffFile).isFile();
+ 	} catch {
+ 		/* not an adoption marker */
+ 	}
+diff --git a/packages/nana-pack/tests/adoption-producer.test.mjs b/packages/nana-pack/tests/adoption-producer.test.mjs
+index 2a7db887..823b4873 100644
+--- a/packages/nana-pack/tests/adoption-producer.test.mjs
++++ b/packages/nana-pack/tests/adoption-producer.test.mjs
+@@ -75,6 +75,22 @@ check("adoption: design comment names complete Nana structure and temporary-root
+ 	check("one store: the store stays fixed at ~/.pi/agent/handoffs", lib.storeDir() === path.join(NANA_HOME, ".pi", "agent", "handoffs"));
+ }
+ 
++// Override journaling is attempted at session start, independent of a stored handoff, and retries after append failure.
++{
++	const r = repo("stored-handoff", []);
++	const stored = lib.storePathFor(r);
++	fs.mkdirSync(path.dirname(stored), { recursive: true });
++	fs.writeFileSync(stored, `Cwd: ${lib.canonicalCwd(r)}\nWriter: test\nWritten: ${new Date().toISOString()}\n---\nstored summary\n`);
++	const blockedJournal = mk(path.join(base, "blocked-journal"));
++	cfg({ journal: { enabled: true, path: blockedJournal } });
++	await prompt(r);
++	// req: R-647
++	check("adoption: failed override append leaves the once guard retryable", overrideJournal().length === 0);
++	cfg();
++	const output = await prompt(r);
++	// req: R-647
++	check("adoption: test seam override is journaled once with its value when a stored handoff exists", output.includes("stored summary") && overrideJournal().length === 1 && overrideJournal()[0].value === "");
++}
+ // (a) written once for a repo root with nothing — the line as emitted
+ {
+ 	const r = repo("bare", ["AGENTS.md", "docs/sessions/"]);
+@@ -115,6 +131,17 @@ check("adoption: design comment names complete Nana structure and temporary-root
+ 		check("a: no .git above → no line", reports().length === before);
+ 	}
+ }
++// A symlinked root HANDOFF.md is not the regular file required for complete-structure adoption.
++{
++	const r = repo("symlink-handoff", ["HANDOFF.md", "AGENTS.md", "docs/sessions/"]);
++	const target = path.join(base, "handoff-target.md");
++	fs.writeFileSync(target, "x\n");
++	fs.unlinkSync(path.join(r, "HANDOFF.md"));
++	fs.symlinkSync(target, path.join(r, "HANDOFF.md"));
++	await prompt(r);
++	// req: R-152
++	check("adoption: symlinked HANDOFF.md plus remaining structure remains unadopted", reportsFor(r).length === 1);
++}
+ // The complete Nana structure adopts; HANDOFF.md by itself does not.
+ {
+ 	const complete = repo("complete-nana", ["HANDOFF.md", "AGENTS.md", "docs/sessions/"]);
+diff --git a/packages/nana-pack/tests/adoption-reader.test.mjs b/packages/nana-pack/tests/adoption-reader.test.mjs
+index 7fb9070d..67630734 100644
+--- a/packages/nana-pack/tests/adoption-reader.test.mjs
++++ b/packages/nana-pack/tests/adoption-reader.test.mjs
+@@ -115,6 +115,19 @@ fs.writeFileSync(path.join(dismissed, ".nana-not-a-project"), "x");
+ 	// req: R-152
+ 	check("reader: HANDOFF.md-only root remains listed", r.stdout.includes(handoffOnly));
+ }
++// A symlinked root HANDOFF.md is not the regular file required for complete-structure adoption.
++{
++	const symlinked = repo("symlink-handoff");
++	fs.writeFileSync(path.join(symlinked, "AGENTS.md"), "x");
++	fs.mkdirSync(path.join(symlinked, "docs", "sessions"), { recursive: true });
++	const target = path.join(base, "handoff-target.md");
++	fs.writeFileSync(target, "x");
++	fs.symlinkSync(target, path.join(symlinked, "HANDOFF.md"));
++	fs.writeFileSync(JOURNAL, line(symlinked, 1));
++	const r = run();
++	// req: R-152
++	check("reader: symlinked HANDOFF.md plus remaining structure remains listed", r.stdout.includes(symlinked));
++}
+ // Production defaults skip real OS temporary roots; the override must be absent.
+ {
+ 	fs.writeFileSync(JOURNAL, line(handoffOnly, 1));

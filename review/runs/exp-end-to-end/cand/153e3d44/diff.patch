@@ -1,0 +1,707 @@
+diff --git a/docs/code-map.md b/docs/code-map.md
+index 11f34a66..c8c5c50c 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -5,7 +5,7 @@ contract header at the top of each module; `npm run map:check` fails when this f
+ and the code disagree (G-009, G-010). `npm run map:impact <file...>` prints a
+ change's transitive callers and callees (G-011).
+ 
+-Covers `scripts`, `apps/desk`, `apps/bench`, `packages/nana-pack/lib`, `packages/nana-pack/bin`, `packages/nana-pack/extensions`, `packages/nana-knowledge/lib`, `packages/nana-knowledge/bin`, `packages/nana-knowledge/extensions`, `packages/nana-stage/lib`, `packages/nana-stage/extensions`, `packages/nana-setup/lib`, `packages/nana-setup/bin`, `packages/nana-setup/claude/hooks`, `packages/nana-pack/tests`, `packages/nana-knowledge/tests`, `packages/nana-stage/tests`, `packages/nana-setup/tests`, `apps/desk/test`, `apps/bench/test` — 283 modules, as declared in
++Covers `scripts`, `apps/desk`, `apps/bench`, `packages/nana-pack/lib`, `packages/nana-pack/bin`, `packages/nana-pack/extensions`, `packages/nana-knowledge/lib`, `packages/nana-knowledge/bin`, `packages/nana-knowledge/extensions`, `packages/nana-stage/lib`, `packages/nana-stage/extensions`, `packages/nana-setup/lib`, `packages/nana-setup/bin`, `packages/nana-setup/claude/hooks`, `packages/nana-pack/tests`, `packages/nana-knowledge/tests`, `packages/nana-stage/tests`, `packages/nana-setup/tests`, `apps/desk/test`, `apps/bench/test` — 284 modules, as declared in
+ `code-map.config.json`.
+ 
+ **Layer direction** (G-007): a module may import from its own layer or the one
+@@ -1061,7 +1061,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **outputs** — LANE_MAX_SECS, LANE_DEFAULTS, ROSTER_DEFAULTS, ROSTER_SLOTS, NULLABLE_SLOTS, OPTIONAL_SLOTS, CLAUDE_CODE_SLOTS, CLAUDE_CODE_RUNTIME, CLAUDE_CODE_SUBAGENT_MODELS, SLOT_PRINT_ORDER, LANE_SIZE_SLOTS, LARGER_BUILDER_LABEL, THINKING_LEVELS, PI_PACKAGE, PI_BIN_NAME, NPM_DIRS
+ - **effects** — none
+ - **errors** — none
+-- **callers** — `packages/nana-pack/bin/nana-roster.mjs`, `packages/nana-pack/bin/pi-watchdog.mjs`, `packages/nana-pack/bin/pi-worker.mjs`, `packages/nana-pack/lib/roster-notice.mjs`, `packages/nana-pack/tests/nana-roster.test.mjs`, `packages/nana-pack/tests/roster-notice.test.mjs`, `packages/nana-pack/tests/worker-lane.test.mjs`
++- **callers** — `packages/nana-pack/bin/nana-roster.mjs`, `packages/nana-pack/bin/pi-watchdog.mjs`, `packages/nana-pack/bin/pi-worker.mjs`, `packages/nana-pack/lib/roster-notice.mjs`, `packages/nana-pack/tests/fake-pi.mjs`, `packages/nana-pack/tests/nana-roster.test.mjs`, `packages/nana-pack/tests/roster-notice.test.mjs`, `packages/nana-pack/tests/worker-lane.test.mjs`
+ - **callees** — —
+ 
+ ### `packages/nana-pack/extensions/nana-gate.ts`
+@@ -1554,6 +1554,16 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **callers** — —
+ - **callees** — `packages/nana-pack/extensions/nana-gate.ts`, `packages/nana-pack/extensions/nana-handoff.ts`, `packages/nana-pack/extensions/nana-post-edit.ts`, `packages/nana-pack/lib/adoption.mjs`, `packages/nana-pack/lib/display.mjs`, `packages/nana-pack/lib/objective.ts`, `packages/nana-pack/tests/tmp-dir.mjs`
+ 
++### `packages/nana-pack/tests/fake-pi.mjs`
++
++- **purpose** — Lay out a fake `pi` on win32 exactly the shape piLaunch (pi-watchdog.mjs) resolves an npm global install into, from a caller-supplied Node source body.
++- **inputs** — a directory to hold the fake (meant to sit first on PATH) and the Node source text to run as pi's body; PI_PACKAGE and PI_BIN_NAME from worker-config.mjs
++- **outputs** — the same directory, now holding pi.cmd, its npm package.json and the body as cli.js
++- **effects** — disk (creates the directory if missing, writes three files under it)
++- **errors** — none; a write failure throws through node:fs
++- **callers** — `packages/nana-pack/tests/immutable-review.test.mjs`, `packages/nana-pack/tests/review-ledger.test.mjs`, `packages/nana-pack/tests/worker-lane.test.mjs`
++- **callees** — `packages/nana-pack/bin/worker-config.mjs`
++
+ ### `packages/nana-pack/tests/frontier.test.mjs`
+ 
+ - **purpose** — Pins the report-only HANDOFF frontier checker against rewritten and legacy fixtures, structural findings, an injected date, and strict-mode exits.
+@@ -1702,7 +1712,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **effects** — disk (temporary repositories and worktrees), process (fake review launch).
+ - **errors** — failed assertions exit nonzero; unexpected process errors fail the test.
+ - **callers** — —
+-- **callees** — `packages/nana-pack/tests/tmp-dir.mjs`
++- **callees** — `packages/nana-pack/tests/fake-pi.mjs`, `packages/nana-pack/tests/tmp-dir.mjs`
+ 
+ ### `packages/nana-pack/tests/land.test.mjs`
+ 
+@@ -1942,7 +1952,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **effects** — disk (temp HOME, git repositories, worktrees, ledger files), process (spawns the review CLIs, the stub pi and git)
+ - **errors** — a failed check prints FAIL with the observed value and the run exits 1; an unexpected throw propagates and fails the run
+ - **callers** — —
+-- **callees** — `packages/nana-pack/lib/verdict-config.mjs`, `packages/nana-pack/tests/tmp-dir.mjs`
++- **callees** — `packages/nana-pack/lib/verdict-config.mjs`, `packages/nana-pack/tests/fake-pi.mjs`, `packages/nana-pack/tests/tmp-dir.mjs`
+ 
+ ### `packages/nana-pack/tests/review-round.test.mjs`
+ 
+@@ -2112,7 +2122,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **effects** — disk (OS temp fixtures), process (git and worker subprocesses)
+ - **errors** — failed assertions exit nonzero
+ - **callers** — —
+-- **callees** — `packages/nana-pack/bin/worker-config.mjs`, `packages/nana-pack/tests/tmp-dir.mjs`
++- **callees** — `packages/nana-pack/bin/worker-config.mjs`, `packages/nana-pack/tests/fake-pi.mjs`, `packages/nana-pack/tests/tmp-dir.mjs`
+ 
+ ### `packages/nana-pack/tests/writing-check.test.mjs`
+ 
+diff --git a/packages/nana-pack/tests/fake-pi.mjs b/packages/nana-pack/tests/fake-pi.mjs
+new file mode 100644
+index 00000000..c8059183
+--- /dev/null
++++ b/packages/nana-pack/tests/fake-pi.mjs
+@@ -0,0 +1,28 @@
++/**
++ * @module packages/nana-pack/tests/fake-pi.mjs
++ * @purpose Lay out a fake `pi` on win32 exactly the shape piLaunch (pi-watchdog.mjs) resolves an
++ *  npm global install into, from a caller-supplied Node source body.
++ * @inputs a directory to hold the fake (meant to sit first on PATH) and the Node source text to
++ *  run as pi's body; PI_PACKAGE and PI_BIN_NAME from worker-config.mjs
++ * @outputs the same directory, now holding pi.cmd, its npm package.json and the body as cli.js
++ * @effects disk (creates the directory if missing, writes three files under it)
++ * @errors none; a write failure throws through node:fs
++ */
++import * as fs from "node:fs";
++import * as path from "node:path";
++import { PI_PACKAGE, PI_BIN_NAME } from "../bin/worker-config.mjs";
++
++// piLaunch only checks that a win32 `pi.cmd` EXISTS before it looks for the npm package beside
++// it (R-1125); it never runs the shim. This writes exactly that layout — dir/pi.cmd (a
++// placeholder, never executed), dir/node_modules/<PI_PACKAGE>/package.json naming PI_BIN_NAME's
++// bin as cli.js, and dir/node_modules/<PI_PACKAGE>/cli.js holding `body` — so piLaunch starts
++// `body` directly with the running node (CommonJS; no "type":"module" is declared).
++export function writeFakePi(dir, body) {
++  fs.mkdirSync(dir, { recursive: true });
++  fs.writeFileSync(path.join(dir, "pi.cmd"), "@echo off\r\n");
++  const packageDir = path.join(dir, "node_modules", ...PI_PACKAGE.split("/"));
++  fs.mkdirSync(packageDir, { recursive: true });
++  fs.writeFileSync(path.join(packageDir, "package.json"), JSON.stringify({ name: PI_PACKAGE, bin: { [PI_BIN_NAME]: "cli.js" } }));
++  fs.writeFileSync(path.join(packageDir, "cli.js"), body);
++  return dir;
++}
+diff --git a/packages/nana-pack/tests/immutable-review.test.mjs b/packages/nana-pack/tests/immutable-review.test.mjs
+index 3c267df8..a946b094 100644
+--- a/packages/nana-pack/tests/immutable-review.test.mjs
++++ b/packages/nana-pack/tests/immutable-review.test.mjs
+@@ -7,32 +7,90 @@
+  * @errors failed assertions exit nonzero; unexpected process errors fail the test.
+  */
+ import { tmpDir } from "./tmp-dir.mjs";
++import { writeFakePi } from "./fake-pi.mjs";
+ import * as fs from "node:fs";
+ import * as os from "node:os";
+ import * as path from "node:path";
+ import { spawn, spawnSync } from "node:child_process";
+-import { fileURLToPath } from "node:url";
++import { fileURLToPath, pathToFileURL } from "node:url";
+ 
+ const bin = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "bin");
+ const piReview = path.join(bin, "pi-review.mjs");
+-const reviewRound = await import(path.join(bin, "review-round.mjs"));
++const reviewRound = await import(pathToFileURL(path.join(bin, "review-round.mjs")).href);
+ const root = fs.realpathSync(tmpDir(path.join(os.tmpdir(), "immutable-review-test-")));
+ const fakeBin = path.join(root, "fake-bin");
+ fs.mkdirSync(fakeBin);
+-const fakePi = path.join(fakeBin, "pi");
+-// The observed argv ("$*") may itself carry embedded newlines once an appended system prompt is
+-// multi-line text (R-1105): write it as the file's tail, after exactly three header lines, so a
+-// reader can split the header and rejoin the remainder, rather than one blind split("\n").
+-fs.writeFileSync(fakePi, `#!/bin/sh
++// The observed argv ("$*"/argv) may itself carry embedded newlines once an appended system
++// prompt is multi-line text (R-1105): write it as the file's tail, after exactly three header
++// lines, so a reader can split the header and rejoin the remainder, rather than one blind
++// split("\n"). win32 has no pi-the-sh-script (findPi only accepts .com/.exe/.bat/.cmd, and the
++// npm package it then expects sits beside it, R-1125): lay out that npm shape instead, through
++// the shared helper, with a Node port of the same body. POSIX keeps this sh script unchanged.
++if (process.platform === "win32") {
++  writeFakePi(fakeBin, `const fs = require("node:fs");
++fs.writeFileSync(process.env.OBSERVE_PID, String(process.pid) + "\\n");
++fs.writeFileSync(process.env.OBSERVE, process.cwd() + "\\n" + process.env.NANA_REVIEW_ROOT + "\\n" + process.env.NANA_ROLE + "\\n");
++fs.appendFileSync(process.env.OBSERVE, process.argv.slice(2).join(" "));
++const waitFor = process.env.WAIT_FOR;
++function finish() {
++  if (process.env.MODE === "fail") process.exit(1);
++  if (process.env.MODE === "stall") { setTimeout(() => {}, 30000); return; }
++  console.log("VERDICT: LAND");
++}
++function poll() {
++  if (waitFor && !fs.existsSync(waitFor)) { setTimeout(poll, 50); return; }
++  finish();
++}
++poll();
++`);
++} else {
++  const fakePi = path.join(fakeBin, "pi");
++  fs.writeFileSync(fakePi, `#!/bin/sh
+ printf '%s\\n' "$$" > "$OBSERVE_PID"
+ printf '%s\\n%s\\n%s\\n' "$PWD" "$NANA_REVIEW_ROOT" "$NANA_ROLE" > "$OBSERVE"
+ printf '%s' "$*" >> "$OBSERVE"
+ while [ -n "$WAIT_FOR" ] && [ ! -e "$WAIT_FOR" ]; do sleep 0.05; done
+ case "$MODE" in fail) exit 1;; stall) exec sleep 30;; *) echo 'VERDICT: LAND';; esac
+ `);
+-fs.chmodSync(fakePi, 0o755);
++  fs.chmodSync(fakePi, 0o755);
++}
+ const home = path.join(root, "home");
+-const env = (extra = {}) => ({ ...process.env, HOME: home, USERPROFILE: home, PATH: `${fakeBin}:${process.env.PATH}`, ...extra });
++const env = (extra = {}) => ({ ...process.env, HOME: home, USERPROFILE: home, PATH: `${fakeBin}${path.delimiter}${process.env.PATH}`, ...extra });
++// canonPath/includesWorktree compare a worktree path git prints (porcelain, always its own long
++// canonical form) against a path this test built from the OS temp root, which on a Windows CI
++// runner keeps the 8.3 short form (RUNNER~1) — kept deliberately (the hard rule below) so lane
++// W7c's product fix has a failing check to turn green. win32: native real path, which is the
++// product's own fsReal/R-1125 choice, falling back to a resolve+case-fold when the path is
++// already gone (a reclaimed or removed checkout). POSIX: unchanged — already-absolute, already
++// clean strings, so path.resolve is a no-op here.
++function canonPath(p) {
++  if (process.platform === "win32") {
++    try { return fs.realpathSync.native(p).replace(/^\\\\\?\\/, ""); }
++    catch { return path.win32.resolve(p).toLowerCase(); }
++  }
++  // POSIX: plain (non-native) realpath, already used elsewhere in this file (snapshotCorrect) —
++  // os.tmpdir() sits behind a symlink on macOS (/var -> /private/var) that git itself resolves
++  // in its own porcelain output, so an unresolved path.resolve() would under-match here.
++  try { return fs.realpathSync(p); } catch { return path.resolve(p); }
++}
++function worktreePaths(porcelain) {
++  return porcelain.split(/\r?\n/).filter((l) => l.startsWith("worktree ")).map((l) => l.slice("worktree ".length));
++}
++function includesWorktree(porcelain, target) {
++  if (!target) return false;
++  const want = canonPath(target);
++  return worktreePaths(porcelain).some((p) => canonPath(p) === want);
++}
++// Printed in the detail of every check the plan names as blocked, until W7c's product fix, by
++// the SAME short-vs-long mismatch (R-724/R-967/R-705): the tree root git reports (long) against
++// this process's own JS realpathSync of its short TEMP (RUNNER~1) — WR1's "short and long paths
++// it compared".
++const pathForms = (p) => {
++  let short = p, long = p;
++  try { short = fs.realpathSync(p); } catch { /* keep the raw path */ }
++  try { long = fs.realpathSync.native(p).replace(/^\\\\\?\\/, ""); } catch { /* keep the raw path */ }
++  return `short=${short} long=${long}`;
++};
+ const git = (cwd, ...args) => {
+   const r = spawnSync("git", ["-c", "user.name=test", "-c", "user.email=test@test", ...args], { cwd, encoding: "utf8" });
+   if (r.status !== 0) throw new Error(r.stderr);
+@@ -52,7 +110,11 @@ fs.writeFileSync(path.join(repo, "tracked.txt"), "dirty tracked content\n");
+ fs.rmSync(path.join(repo, "deleted.txt"));
+ fs.rmSync(path.join(repo, "staged-deleted.txt"));
+ git(repo, "add", "-u", "staged-deleted.txt");
+-fs.writeFileSync(path.join(repo, "name\nwith-newline.txt"), "newline filename\n");
++// NTFS refuses a control character (a bare newline included) in a file name; win32 substitutes
++// U+2028 (LINE SEPARATOR), which is legal there and still outside the plain-ASCII names every
++// other fixture here uses. The exact-newline claim stays POSIX-only.
++const hostileName = process.platform === "win32" ? "name\u2028with-newline.txt" : "name\nwith-newline.txt";
++fs.writeFileSync(path.join(repo, hostileName), "newline filename\n");
+ fs.symlinkSync("tracked.txt", path.join(repo, "link.txt"));
+ fs.writeFileSync(path.join(repo, "ignored.txt"), "do not copy\n");
+ const revision = reviewRound.resolveRevision(undefined, reviewRound.treeScope(repo), repo);
+@@ -69,7 +131,7 @@ const trackedOutTrees = git(repo, "worktree", "list", "--porcelain");
+ check("pi-review refuses tracked --out before checkout or admission and leaves the file untouched", trackedOut.status === 1 && /TRACKED file/.test(trackedOut.stderr) &&
+   fs.readFileSync(path.join(repo, "tracked.txt"), "utf8") === "dirty tracked content\n" && !fs.existsSync(path.join(root, "tracked-out-observe")) &&
+   !trackedOutTrees.split(/\r?\n/).some((line) => line.startsWith("worktree ") && line.includes("nana-review-")) &&
+-  reviewRound.readRounds(home, { item: "tracked-out" }).length === 0, JSON.stringify({ status: trackedOut.status, stderr: trackedOut.stderr, output: fs.readFileSync(path.join(repo, "tracked.txt"), "utf8"), observe: fs.existsSync(path.join(root, "tracked-out-observe")), trackedOutTrees }));
++  reviewRound.readRounds(home, { item: "tracked-out" }).length === 0, JSON.stringify({ status: trackedOut.status, stderr: trackedOut.stderr, output: fs.readFileSync(path.join(repo, "tracked.txt"), "utf8"), observe: fs.existsSync(path.join(root, "tracked-out-observe")), trackedOutTrees, compared: pathForms(path.join(repo, "tracked.txt")) }));
+ const preexistingOut = path.join(repo, "existing-output.md");
+ fs.writeFileSync(preexistingOut, "old untracked output\n");
+ const existingOutRun = spawnSync(process.execPath, [piReview, "--item", "existing-output", "--out", preexistingOut, "--retries", "0", "--", "-p", "review"], {
+@@ -77,7 +139,7 @@ const existingOutRun = spawnSync(process.execPath, [piReview, "--item", "existin
+ });
+ // req: R-967
+ check("pre-existing untracked in-tree output warns and review proceeds", existingOutRun.status === 0 && /WARNING/.test(existingOutRun.stderr) && fs.readFileSync(preexistingOut, "utf8").includes("VERDICT: LAND") &&
+-  reviewRound.readRounds(home, { item: "existing-output" }).length === 1, existingOutRun.stderr);
++  reviewRound.readRounds(home, { item: "existing-output" }).length === 1, `${existingOutRun.stderr} compared: ${pathForms(path.join(repo, "tracked.txt"))}`);
+ fs.rmSync(preexistingOut);
+ const args = [piReview, "--item", "immutable", "--role", "sol", "--revision", "main", "--out", out, "--poll", "0.1", "--stall-secs", "3", "--retries", "0", "--", "-p", "review", "--provider", "openai-codex", "-m", "gpt-5.6-sol"];
+ const observePid = path.join(root, "observe-pid");
+@@ -92,12 +154,16 @@ const launched = fs.existsSync(observe);
+ const observedParts = launched ? fs.readFileSync(observe, "utf8").split("\n") : [];
+ let observed = launched ? [observedParts[0], observedParts[1], observedParts[2], observedParts.slice(3).join("\n")] : [];
+ const checkout = observed[0];
++// Canonicalized NOW, while the checkout still exists: by the time check 7 (below) looks at it,
++// pi-review has already removed the worktree on success, and a canonicalize-at-use would throw
++// or (on win32) silently fall back for a path that is simply gone, not mismatched.
++const checkoutCanon = checkout ? canonPath(checkout) : "";
+ const snapshotCorrect = launched && fs.existsSync(observePid) && /^\d+\n?$/.test(fs.readFileSync(observePid, "utf8")) && fs.realpathSync(checkout) === fs.realpathSync(observed[1]) && observed[2] === "reviewer" &&
+   observed[3].includes(`Your cwd is an immutable checkout of revision ${revision} at ${observed[1]}; read files there, not in other worktrees`) &&
+   fs.readFileSync(path.join(checkout, "tracked.txt"), "utf8") === "dirty tracked content\n" &&
+   !fs.existsSync(path.join(checkout, "deleted.txt")) &&
+   !fs.existsSync(path.join(checkout, "staged-deleted.txt")) &&
+-  fs.readFileSync(path.join(checkout, "name\nwith-newline.txt"), "utf8") === "newline filename\n" &&
++  fs.readFileSync(path.join(checkout, hostileName), "utf8") === "newline filename\n" &&
+   fs.readlinkSync(path.join(checkout, "link.txt")) === "tracked.txt" &&
+   !fs.existsSync(path.join(checkout, "ignored.txt"));
+ // A commit to the source after admission must not change completion's checkout revision.
+@@ -112,7 +178,7 @@ const worktreesAfterSuccess = git(repo, "worktree", "list", "--porcelain");
+ // req: R-967
+ // req: R-968
+ // req: R-974
+-check("dirty working state is reproduced exactly and reviewer runs in the immutable checkout", result === 0 && snapshotCorrect && row?.revision === revision, JSON.stringify({ result, observed, row, revision }));
++check("dirty working state is reproduced exactly and reviewer runs in the immutable checkout", result === 0 && snapshotCorrect && row?.revision === revision, `${JSON.stringify({ result, observed, row, revision })} compared: ${pathForms(path.join(repo, "tracked.txt"))}`);
+ const standardPath = path.join(bin, "..", "prompts", "review-standard.md");
+ const standardText = fs.readFileSync(standardPath, "utf8").trim();
+ const argvStr = observed[3] ?? "";
+@@ -123,15 +189,16 @@ const standardOccurrences = standardText ? argvStr.split(standardText).length -
+ // req: R-1105
+ check("pi-review appends the review standard text once after the immutable sentence",
+   launched && standardOccurrences === 1 && idxImmutable >= 0 && idxStandard > idxImmutable && !argvStr.includes("review-standard.md"),
+-  JSON.stringify({ standardOccurrences, idxImmutable, idxStandard }));
++  `${JSON.stringify({ standardOccurrences, idxImmutable, idxStandard })} compared: ${pathForms(path.join(repo, "tracked.txt"))}`);
+ // req: R-970
+ check("pi-review records its provider, model, actual attempts and duration",
+   row?.provider === "openai-codex" && row?.model === "gpt-5.6-sol" && row?.attempts === 1 && Number.isFinite(row?.durationMs) &&
+   Date.parse(row?.startedAt) <= Date.parse(row?.endedAt), JSON.stringify(row));
+ // req: R-967
+-check("source commit during review does not void the admitted round", result === 0 && row?.revision === revision && git(repo, "rev-parse", "HEAD") !== initialHead);
++check("source commit during review does not void the admitted round", result === 0 && row?.revision === revision && git(repo, "rev-parse", "HEAD") !== initialHead,
++  `compared: ${pathForms(path.join(repo, "tracked.txt"))}`);
+ // req: R-967
+-check("temporary worktree registration is removed after success", !worktreesAfterSuccess.includes(checkout) && !fs.existsSync(checkout), worktreesAfterSuccess);
++check("temporary worktree registration is removed after success", !includesWorktree(worktreesAfterSuccess, checkoutCanon) && !fs.existsSync(checkout), worktreesAfterSuccess);
+ 
+ // Both a child failure and a deliberately non-reproducible source object refuse to leave a worktree.
+ const failOut = path.join(root, "failed.md");
+@@ -147,18 +214,25 @@ const stall = spawnSync(process.execPath, [piReview, "--item", "stall", "--out",
+ const afterStall = git(repo, "worktree", "list", "--porcelain");
+ // req: R-967
+ check("temporary worktree registration is removed after watchdog stall", stall.status === 1 && !afterStall.includes("nana-review-") && /STALL/.test(stall.stderr), stall.stderr);
+-const signalObserve = path.join(root, "signal-observe");
+-const signaled = spawn(process.execPath, [piReview, "--item", "signal", "--out", path.join(root, "signal.md"), "--poll", "0.1", "--stall-secs", "3", "--retries", "0", "--", "-p", "review"], {
+-  cwd: repo, env: env({ OBSERVE: signalObserve, OBSERVE_PID: path.join(root, "signal-pid"), WAIT_FOR: path.join(root, "never-release") }),
+-});
+-const signalClosed = new Promise((resolve) => signaled.on("close", (code) => resolve(code)));
+-for (let i = 0; i < 200 && !fs.existsSync(signalObserve); i++) await delay(25);
+-const signalCheckout = fs.existsSync(signalObserve) ? fs.readFileSync(signalObserve, "utf8").split("\n")[0] : "";
+-signaled.kill("SIGTERM");
+-const signalCode = await signalClosed;
+-const afterSignal = git(repo, "worktree", "list", "--porcelain");
+-// req: R-967
+-check("temporary worktree registration is removed after signal interruption", signalCode === 143 && !afterSignal.includes("nana-review-") && !fs.existsSync(signalCheckout), afterSignal);
++// Windows delivers no SIGTERM to a child process; TerminateProcess runs no handler there, so
++// pi-review's cleanup never fires and the spawned fake is left orphaned (KB4). Declared skip,
++// not spawned, on win32.
++if (process.platform !== "win32") {
++  const signalObserve = path.join(root, "signal-observe");
++  const signaled = spawn(process.execPath, [piReview, "--item", "signal", "--out", path.join(root, "signal.md"), "--poll", "0.1", "--stall-secs", "3", "--retries", "0", "--", "-p", "review"], {
++    cwd: repo, env: env({ OBSERVE: signalObserve, OBSERVE_PID: path.join(root, "signal-pid"), WAIT_FOR: path.join(root, "never-release") }),
++  });
++  const signalClosed = new Promise((resolve) => signaled.on("close", (code) => resolve(code)));
++  for (let i = 0; i < 200 && !fs.existsSync(signalObserve); i++) await delay(25);
++  const signalCheckout = fs.existsSync(signalObserve) ? fs.readFileSync(signalObserve, "utf8").split("\n")[0] : "";
++  signaled.kill("SIGTERM");
++  const signalCode = await signalClosed;
++  const afterSignal = git(repo, "worktree", "list", "--porcelain");
++  // req: R-967
++  check("temporary worktree registration is removed after signal interruption", signalCode === 143 && !afterSignal.includes("nana-review-") && !fs.existsSync(signalCheckout), afterSignal);
++} else {
++  console.log("SKIP temporary worktree registration is removed after signal interruption — Windows delivers no SIGTERM to a child; TerminateProcess runs no handler");
++}
+ 
+ const killedObserve = path.join(root, "killed-observe");
+ const killedPidFile = path.join(root, "killed-pid");
+@@ -168,6 +242,10 @@ const killedReview = spawn(process.execPath, [piReview, "--item", "killed", "--o
+ const killedClosed = new Promise((resolve) => killedReview.on("close", (code, signal) => resolve({ code, signal })));
+ for (let i = 0; i < 200 && !fs.existsSync(killedObserve); i++) await delay(25);
+ const killedCheckout = fs.existsSync(killedObserve) ? fs.readFileSync(killedObserve, "utf8").split("\n")[0] : "";
++// Canonicalized now, while the checkout still exists — the SIGKILL below never lets pi-review
++// clean it up itself, but the recovery run's own reclaim (the thing this check pins) may remove
++// it before a canonicalize-at-use would get the chance to resolve it.
++const killedCheckoutCanon = killedCheckout ? canonPath(killedCheckout) : "";
+ if (fs.existsSync(killedPidFile)) {
+   try { process.kill(Number(fs.readFileSync(killedPidFile, "utf8").trim()), "SIGKILL"); } catch {}
+ }
+@@ -180,7 +258,8 @@ const recovery = spawnSync(process.execPath, [piReview, "--item", "recovery", "-
+ const afterRecovery = git(repo, "worktree", "list", "--porcelain");
+ // req: R-967
+ check("next launch reclaims a SIGKILLed dead-owner checkout but leaves live-owner worktrees alone", recovery.status === 0 &&
+-  staleBeforeRecovery.includes(killedCheckout) && !fs.existsSync(killedCheckout) && !afterRecovery.includes(killedCheckout), JSON.stringify({ status: recovery.status, stderr: recovery.stderr, killedCheckout, staleBeforeRecovery, afterRecovery }));
++  includesWorktree(staleBeforeRecovery, killedCheckoutCanon) && !fs.existsSync(killedCheckout) && !includesWorktree(afterRecovery, killedCheckoutCanon),
++  `${JSON.stringify({ status: recovery.status, stderr: recovery.stderr, killedCheckout, staleBeforeRecovery, afterRecovery })} compared: ${pathForms(killedCheckout)}`);
+ 
+ const liveCheckout = path.join(os.tmpdir(), `nana-review-${process.pid}-live`);
+ git(repo, "worktree", "add", "--detach", liveCheckout, "HEAD");
+@@ -189,23 +268,30 @@ const liveOwnerRun = spawnSync(process.execPath, [piReview, "--item", "live-owne
+ });
+ const liveOwnerListed = git(repo, "worktree", "list", "--porcelain");
+ // req: R-967
+-check("startup reclamation never removes a live pid checkout", liveOwnerRun.status === 0 && fs.existsSync(liveCheckout) && liveOwnerListed.includes(liveCheckout), liveOwnerRun.stderr);
++check("startup reclamation never removes a live pid checkout", liveOwnerRun.status === 0 && fs.existsSync(liveCheckout) && includesWorktree(liveOwnerListed, liveCheckout), liveOwnerRun.stderr);
+ git(repo, "worktree", "remove", "--force", liveCheckout);
+ git(repo, "worktree", "prune");
+ 
+ // A failed git removal must fall back, prune, and verify that the stale registration is gone.
+-const gitShimDir = path.join(root, "git-shim");
+-fs.mkdirSync(gitShimDir);
+-const realGit = spawnSync("which", ["git"], { encoding: "utf8" }).stdout.trim();
+-fs.writeFileSync(path.join(gitShimDir, "git"), `#!/bin/sh\nif [ "$1" = worktree ] && [ "$2" = remove ]; then exit 1; fi\nexec '${realGit}' "$@"\n`);
+-fs.chmodSync(path.join(gitShimDir, "git"), 0o755);
+-const cleanupFailure = spawnSync(process.execPath, [piReview, "--item", "cleanup-fallback", "--out", path.join(root, "cleanup-fallback.md"), "--retries", "0", "--", "-p", "review"], {
+-  cwd: repo, env: env({ PATH: `${gitShimDir}:${fakeBin}:${process.env.PATH}`, OBSERVE: path.join(root, "cleanup-fallback-observe") }), encoding: "utf8", timeout: 30000,
+-});
+-const afterCleanupFailure = git(repo, "worktree", "list", "--porcelain");
+-// req: R-967
+-check("failed worktree removal falls back, prunes and verifies registration cleanup", cleanupFailure.status === 0 &&
+-  !afterCleanupFailure.includes("nana-review-") && !cleanupFailure.stderr.includes("cleanup failed"), JSON.stringify({ status: cleanupFailure.status, stderr: cleanupFailure.stderr, afterCleanupFailure }));
++// The shim is an extensionless "#!/bin/sh" file named `git`: Node's win32 PATH search for a name
++// with no extension tries only .com/.exe (R-1033), so it can never shadow git.exe there, and no
++// .cmd/.bat file could stand in either (that lookup tries no other extension). Declared skip.
++if (process.platform !== "win32") {
++  const gitShimDir = path.join(root, "git-shim");
++  fs.mkdirSync(gitShimDir);
++  const realGit = spawnSync("which", ["git"], { encoding: "utf8" }).stdout.trim();
++  fs.writeFileSync(path.join(gitShimDir, "git"), `#!/bin/sh\nif [ "$1" = worktree ] && [ "$2" = remove ]; then exit 1; fi\nexec '${realGit}' "$@"\n`);
++  fs.chmodSync(path.join(gitShimDir, "git"), 0o755);
++  const cleanupFailure = spawnSync(process.execPath, [piReview, "--item", "cleanup-fallback", "--out", path.join(root, "cleanup-fallback.md"), "--retries", "0", "--", "-p", "review"], {
++    cwd: repo, env: env({ PATH: `${gitShimDir}${path.delimiter}${fakeBin}${path.delimiter}${process.env.PATH}`, OBSERVE: path.join(root, "cleanup-fallback-observe") }), encoding: "utf8", timeout: 30000,
++  });
++  const afterCleanupFailure = git(repo, "worktree", "list", "--porcelain");
++  // req: R-967
++  check("failed worktree removal falls back, prunes and verifies registration cleanup", cleanupFailure.status === 0 &&
++    !afterCleanupFailure.includes("nana-review-") && !cleanupFailure.stderr.includes("cleanup failed"), JSON.stringify({ status: cleanupFailure.status, stderr: cleanupFailure.stderr, afterCleanupFailure }));
++} else {
++  console.log("SKIP failed worktree removal falls back, prunes and verifies registration cleanup — Node's Windows PATH search tries only .com/.exe, so an extensionless git shim cannot run");
++}
+ 
+ // Force a source change during the detach checkout; equality must fail before admission.
+ const mismatchItem = "mismatch-refusal";
+diff --git a/packages/nana-pack/tests/review-ledger.test.mjs b/packages/nana-pack/tests/review-ledger.test.mjs
+index e04eb36a..0545a49f 100644
+--- a/packages/nana-pack/tests/review-ledger.test.mjs
++++ b/packages/nana-pack/tests/review-ledger.test.mjs
+@@ -11,27 +11,45 @@
+ // repositories and worktrees, under a temp HOME. Each sol r1 bypass is pinned as a refusal here.
+ // Run: node packages/nana-pack/tests/review-ledger.test.mjs
+ import { tmpDir } from "./tmp-dir.mjs";
++import { writeFakePi } from "./fake-pi.mjs";
+ import { spawn, spawnSync } from "node:child_process";
+ import * as fs from "node:fs";
+ import * as os from "node:os";
+ import * as path from "node:path";
+-import { fileURLToPath } from "node:url";
++import { fileURLToPath, pathToFileURL } from "node:url";
+ import { VERDICT_LOOKALIKE_FOLD } from "../lib/verdict-config.mjs";
+ 
+ const bin = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "bin");
+ const PI_REVIEW = path.join(bin, "pi-review.mjs");
+ const PI_WORKER = path.join(bin, "pi-worker.mjs");
+ const LEDGER_CLI = path.join(bin, "review-ledger.mjs");
+-const mod = await import(path.join(bin, "review-round.mjs"));
++const mod = await import(pathToFileURL(path.join(bin, "review-round.mjs")).href);
+ const tmp = fs.realpathSync(tmpDir(path.join(os.tmpdir(), "review-ledger-test-")));
+ const stubs = path.join(tmp, "stubs");
+ const outs = path.join(tmp, "outs");
+ for (const d of [stubs, outs]) fs.mkdirSync(d, { recursive: true });
+ // the stub `pi`: STUB=verdict prints a verdict; fail = infra failure; stall = 0-CPU hang;
+-// plain = an ordinary worker reply with NO review token, counting its invocations in $COUNT
+-fs.writeFileSync(path.join(stubs, "pi"),
+-	'#!/bin/sh\n[ -z "$INVOKED" ] || echo invoked >> "$INVOKED"\ncase "$STUB" in fail) echo "503 upstream" ; exit 1;; stall) exec sleep 30;; sleeper) echo $$ > "$CHILD_PID"; exec sleep 30;; ignorer) trap "" INT TERM HUP; sleep 30 & echo $! > "$CHILD_PID"; wait;; plain) echo run >> "$COUNT"; echo "Implemented the change; edited src/a.ts.";; plain-review) printf "%s" "$STUB_TEXT";; *) echo "VERDICT: LAND";; esac\n');
+-fs.chmodSync(path.join(stubs, "pi"), 0o755);
++// plain = an ordinary worker reply with NO review token, counting its invocations in $COUNT.
++// win32 has no sh and no findPi match for an extensionless script (R-1125): lay out the npm
++// shape piLaunch expects instead, through the shared helper, with a Node port of the same
++// modes. `sleeper` and `ignorer` (section 7, process-group signals) stay POSIX-only — that
++// section is already gated off on win32 below — so the port carries every other mode.
++if (process.platform === "win32") {
++	writeFakePi(stubs, `const fs = require("node:fs");
++if (process.env.INVOKED) fs.appendFileSync(process.env.INVOKED, "invoked\\n");
++switch (process.env.STUB) {
++  case "fail": console.log("503 upstream"); process.exit(1); break;
++  case "stall": setTimeout(() => {}, 30000); break;
++  case "plain": fs.appendFileSync(process.env.COUNT, "run\\n"); console.log("Implemented the change; edited src/a.ts."); break;
++  case "plain-review": process.stdout.write(process.env.STUB_TEXT ?? ""); break;
++  default: console.log("VERDICT: LAND");
++}
++`);
++} else {
++	fs.writeFileSync(path.join(stubs, "pi"),
++		'#!/bin/sh\n[ -z "$INVOKED" ] || echo invoked >> "$INVOKED"\ncase "$STUB" in fail) echo "503 upstream" ; exit 1;; stall) exec sleep 30;; sleeper) echo $$ > "$CHILD_PID"; exec sleep 30;; ignorer) trap "" INT TERM HUP; sleep 30 & echo $! > "$CHILD_PID"; wait;; plain) echo run >> "$COUNT"; echo "Implemented the change; edited src/a.ts.";; plain-review) printf "%s" "$STUB_TEXT";; *) echo "VERDICT: LAND";; esac\n');
++	fs.chmodSync(path.join(stubs, "pi"), 0o755);
++}
+ 
+ let home, agent, tallyFile, auditFile, resDir;
+ const freshHome = (name) => {
+@@ -42,7 +60,17 @@ const freshHome = (name) => {
+ 	resDir = path.join(agent, "review-ledger.reservations");
+ 	fs.mkdirSync(home, { recursive: true });
+ };
+-const env = (extra = {}) => ({ ...process.env, HOME: home, USERPROFILE: home, PATH: `${stubs}:${process.env.PATH}`, ...extra });
++const env = (extra = {}) => ({ ...process.env, HOME: home, USERPROFILE: home, PATH: `${stubs}${path.delimiter}${process.env.PATH}`, ...extra });
++// Printed in the detail of a check the plan names as blocked, until W7c's product fix, by the
++// repo-key/--out short-vs-long split (R-705/R-724): the same path through JS realpathSync (which
++// on a Windows CI runner keeps the short RUNNER~1 TEMP, kept on purpose here) against its native
++// real path (the long form git itself reports) — WR1's "short and long paths it compared".
++const pathForms = (p) => {
++	let short = p, long = p;
++	try { short = fs.realpathSync(p); } catch { /* keep the raw path */ }
++	try { long = fs.realpathSync.native(p).replace(/^\\\\\?\\/, ""); } catch { /* keep the raw path */ }
++	return `short=${short} long=${long}`;
++};
+ const jsonl = (f) => (fs.existsSync(f) ? fs.readFileSync(f, "utf8").trim().split("\n").filter(Boolean).map(JSON.parse) : []);
+ const roundsOf = (item) => [...new Map(jsonl(tallyFile).filter((r) => r.item === item).map((r) => [r.revision, r])).values()];
+ const verdictsOf = (item) => jsonl(auditFile).filter((r) => r.kind === "verdict" && r.item === item);
+@@ -331,7 +359,9 @@ const reviewAt = (item, i, extra = [], r = A) => { r.at(i); return ledgerRun(["-
+ 	check("'caseitem' after 3 rounds of 'CaseItem' refused (one item)", reviewAt("caseitem", 3).status === 1);
+ 	for (let i = 0; i < 3; i++) reviewAt("scope one", i);
+ 	check("'scope  one' after 3 rounds of 'scope one' refused", reviewAt(" Scope  ONE ", 3).status === 1);
+-	for (const bad of ["../item", "a/b", "..", "x".repeat(50000)]) {
++	// chosen 20000: over SLUG_MAX (128, so still refused) and under Windows' 32,767-character
++	// command-line limit (CreateProcess), so the refusal is observed rather than a spawn error.
++	for (const bad of ["../item", "a/b", "..", "x".repeat(20000)]) {
+ 		const r = ledgerRun(["--item", bad]);
+ 		check(`--item ${JSON.stringify(bad.slice(0, 10))}${bad.length > 10 ? "…" : ""} refused, no stack`, r.status === 1 && /item/.test(r.stderr) && noStack(r), r.stderr);
+ 	}
+@@ -347,7 +377,8 @@ const reviewAt = (item, i, extra = [], r = A) => { r.at(i); return ledgerRun(["-
+ 	A.at(2);
+ 	ledgerRun(["--item", "wt"]);
+ 	// req: R-705
+-	check("two worktrees: one repo identity in the tally", new Set(roundsOf("wt").map((r) => r.repo)).size === 1 && roundsOf("wt").length === 3);
++	check("two worktrees: one repo identity in the tally", new Set(roundsOf("wt").map((r) => r.repo)).size === 1 && roundsOf("wt").length === 3,
++		`repos=${JSON.stringify(roundsOf("wt").map((r) => r.repo))} compared: ${pathForms(path.join(A.d, ".git"))} vs ${pathForms(path.join(W, ".git"))}`);
+ 	A.at(2, W);
+ 	check("worktree W2 at A's already-counted revision: admitted, no new round", ledgerRun(["--item", "wt"], { cwd: W }).status === 0 && roundsOf("wt").length === 3);
+ 	A.at(3, W);
+@@ -496,7 +527,10 @@ const reviewAt = (item, i, extra = [], r = A) => { r.at(i); return ledgerRun(["-
+ 	A.at(3);
+ 	// req: R-714
+ 	check("the in-flight review holds the last round (check says no)", ledgerCheck(["--item", "crash"]).status === 1);
+-	process.kill(-k.pid, "SIGKILL");
++	// win32: a negative pid is not a process-group signal there (libuv's uv_kill → OpenProcess(-pid)
++	// fails, ESRCH); taskkill /T reaches the same tree (k plus its hung grandchild) instead.
++	if (process.platform === "win32") spawnSync("taskkill", ["/T", "/F", "/PID", String(k.pid)]);
++	else process.kill(-k.pid, "SIGKILL");
+ 	await new Promise((r) => k.exitCode !== null || k.signalCode !== null ? r() : k.on("exit", r));
+ 	const deadPid = spawnSync(process.execPath, ["-e", "console.log(process.pid)"], { encoding: "utf8" }).stdout.trim();
+ 	fs.writeFileSync(path.join(agent, "review-ledger.lock"), deadPid);
+@@ -529,6 +563,8 @@ if (process.platform !== "win32") {
+ 	}
+ 	// req: R-623
+ 	check("watchdog signals reap children, release review reservations and preserve signal exit codes", signalsCleaned);
++} else {
++	console.log("SKIP watchdog signals reap children, release review reservations and preserve signal exit codes — Windows has no POSIX signal to a process group");
+ }
+ 
+ // 8. reservation ownership (sol r1 #6): an expired-then-replaced reservation is not completable
+@@ -600,12 +636,16 @@ if (process.platform !== "win32") {
+ 		check(`${name} as a symlink: refused BEFORE the review, target untouched, no stack`,
+ 			r.status === 1 && /symlink/.test(r.stderr) && fs.readFileSync(target, "utf8") === "" && !/admitted/.test(r.stderr) && noStack(r), r.stderr);
+ 	}
+-	freshHome("10-ro");
+-	fs.mkdirSync(agent, { recursive: true });
+-	fs.chmodSync(agent, 0o555);
+-	const ro = reviewAt("ro", 0);
+-	fs.chmodSync(agent, 0o755);
+-	check("read-only ledger directory: refused with a clear message, no stack", ro.status === 1 && /must be writable/.test(ro.stderr) && noStack(ro), ro.stderr);
++	if (process.platform !== "win32") {
++		freshHome("10-ro");
++		fs.mkdirSync(agent, { recursive: true });
++		fs.chmodSync(agent, 0o555);
++		const ro = reviewAt("ro", 0);
++		fs.chmodSync(agent, 0o755);
++		check("read-only ledger directory: refused with a clear message, no stack", ro.status === 1 && /must be writable/.test(ro.stderr) && noStack(ro), ro.stderr);
++	} else {
++		console.log("SKIP read-only ledger directory: refused with a clear message, no stack — NTFS has no directory write bit; chmod only toggles the read-only attribute");
++	}
+ 	freshHome("10-lockdir");
+ 	fs.mkdirSync(path.join(agent, "review-ledger.lock"), { recursive: true });
+ 	const t0 = Date.now();
+@@ -656,7 +696,8 @@ if (process.platform !== "win32") {
+ 	check("--over-cap 'instrumented X' runs", ok.status === 0, ok.stderr);
+ 	check("the override is recorded with reason, round and timestamp",
+ 		ov.length === 1 && ov[0].reason === "instrumented X" && ov[0].round === 4 && !Number.isNaN(Date.parse(ov[0].ts)), JSON.stringify(ov));
+-	check("the over-cap round carries the override in the tally", roundsOf("over").at(-1)?.override === "instrumented X" && roundsOf("over").length === 4);
++	check("the over-cap round carries the override in the tally", roundsOf("over").at(-1)?.override === "instrumented X" && roundsOf("over").length === 4,
++		`rounds=${JSON.stringify(roundsOf("over"))} compared: ${pathForms(path.join(A.d, ".git"))}`);
+ }
+ 
+ // 13. a DIRTY tree is its own state of the work: HEAD + the full sha256 of a content snapshot (fix r3)
+@@ -758,8 +799,12 @@ if (process.platform !== "win32") {
+ 	const M = repo("M", 1);
+ 	gitIn(M.d, "config", "core.fileMode", "false");
+ 	fs.chmodSync(path.join(M.d, "f"), 0o755);
+-	// req: R-709
+-	check("collapse: chmod +x under core.fileMode=false (git diff empty) → distinct", revOf(M.d) !== M.shas[0] && rendered(M.d) === "");
++	if (process.platform !== "win32") {
++		// req: R-709
++		check("collapse: chmod +x under core.fileMode=false (git diff empty) → distinct", revOf(M.d) !== M.shas[0] && rendered(M.d) === "");
++	} else {
++		console.log("SKIP collapse: chmod +x under core.fileMode=false (git diff empty) → distinct — NTFS stores no exec bit");
++	}
+ 	fs.chmodSync(path.join(M.d, "f"), 0o644);
+ 	check("…chmod back → the clean sha", revOf(M.d) === M.shas[0]);
+ 
+@@ -812,7 +857,8 @@ if (process.platform !== "win32") {
+ 	const outInTree = path.join(U.d, "review-out.md");
+ 	fs.writeFileSync(outInTree, "VERDICT: LAND");
+ 	check("the review's own --out file inside the tree is excluded from its snapshot",
+-		mod.resolveRevision(undefined, mod.treeScope(U.d, { exclude: [outInTree] }), U.d) === U.shas[0]);
++		mod.resolveRevision(undefined, mod.treeScope(U.d, { exclude: [outInTree] }), U.d) === U.shas[0],
++		`compared: ${pathForms(outInTree)}`);
+ }
+ 
+ // 17. completion re-derives the revision (sol r2 #12): a tree edited mid-review is not credited
+@@ -883,7 +929,7 @@ if (process.platform !== "win32") {
+ 	check("toctou: admitted at the clean HEAD", res.ok && res.res.revision === L.shas[0], res.message);
+ 	const lockFile = path.join(agent, "review-ledger.lock");
+ 	fs.writeFileSync(lockFile, String(process.pid)); // a LIVE holder: the child must wait, never take it over
+-	const script = `const m = await import(${JSON.stringify(path.join(bin, "review-round.mjs"))});` +
++	const script = `const m = await import(${JSON.stringify(pathToFileURL(path.join(bin, "review-round.mjs")).href)});` +
+ 		`const c = m.complete(${JSON.stringify(res.res)}, "toctou.md", { home: ${JSON.stringify(home)} });` +
+ 		`process.stdout.write(JSON.stringify(c));`;
+ 	let cout = "";
+diff --git a/packages/nana-pack/tests/worker-lane.test.mjs b/packages/nana-pack/tests/worker-lane.test.mjs
+index 75fa8536..dd3ac549 100644
+--- a/packages/nana-pack/tests/worker-lane.test.mjs
++++ b/packages/nana-pack/tests/worker-lane.test.mjs
+@@ -7,14 +7,18 @@
+  * @errors failed assertions exit nonzero
+  */
+ import { tmpDir } from "./tmp-dir.mjs";
++import { writeFakePi } from "./fake-pi.mjs";
+ import * as fs from "node:fs";
+ import * as os from "node:os";
+ import * as path from "node:path";
+ import { spawn, spawnSync } from "node:child_process";
+ import { fileURLToPath } from "node:url";
++// R-1125: win32 canonicalizes with the native real path, which keeps an 8.3 or differently cased
++// form the way git itself sees it (mirrors pi-worker's own fsReal); POSIX keeps the JS form.
++const real = (p) => (process.platform === "win32" ? fs.realpathSync.native(p) : fs.realpathSync(p));
+ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+ const worker = path.join(root, "bin", "pi-worker.mjs");
+-const temp = fs.realpathSync(tmpDir(path.join(os.tmpdir(), "worker-lane-")));
++const temp = real(tmpDir(path.join(os.tmpdir(), "worker-lane-")));
+ const repo = path.join(temp, "repo"), lane = path.join(temp, "lane"), stubDir = path.join(temp, "stub");
+ fs.mkdirSync(repo); fs.mkdirSync(stubDir);
+ const git = (cwd, ...args) => spawnSync("git", ["-c", "user.name=Test", "-c", "user.email=test@example.invalid", ...args], { cwd, encoding: "utf8" });
+@@ -23,12 +27,31 @@ if (initialized.status !== 0) throw new Error(initialized.stderr);
+ fs.writeFileSync(path.join(repo, "seed"), "seed\n");
+ git(repo, "add", "seed"); git(repo, "commit", "-qm", "seed");
+ git(repo, "worktree", "add", "-qb", "feat/alpha", lane);
+-const laneGitDir = fs.realpathSync(path.resolve(lane, git(lane, "rev-parse", "--git-dir").stdout.trim()));
++const laneGitDir = real(path.resolve(lane, git(lane, "rev-parse", "--git-dir").stdout.trim()));
+ const laneLockPath = path.join(laneGitDir, "nana-lane.lock");
+ const brief = path.join(temp, "brief.md"); fs.writeFileSync(brief, "lane brief content");
+ const pi = path.join(stubDir, "pi");
+ const piSpawnMarker = path.join(temp, "pi-spawn-marker");
+-fs.writeFileSync(pi, `#!/bin/sh\necho spawned >> "${piSpawnMarker}"\nprintf '%s\\n' "$NANA_ROLE:$NANA_WORKTREE_ROOT"\nprev=0; n=0\nfor arg in "$@"; do printf '%s\\n' "$arg"; if [ "$prev" = 1 ]; then n=$((n+1)); cp "$arg" "${path.join(temp, "prompt-")}"$n; prev=0; elif [ "$arg" = "--append-system-prompt" ]; then prev=1; fi; done\n`); fs.chmodSync(pi, 0o755);
++// writeStub lays out the fake `pi` for this platform: a POSIX #!/bin/sh script, unchanged from
++// before this lane, or (win32 only, R-1125/CHANGE.md §1) a Node body through fake-pi.mjs, placed
++// the way piLaunch finds an npm-installed pi rather than the sh stub it cannot launch on win32.
++function writeStub(posixScript, nodeBody) {
++	if (process.platform === "win32") writeFakePi(stubDir, nodeBody);
++	else { fs.writeFileSync(pi, posixScript); fs.chmodSync(pi, 0o755); }
++}
++const mainPosixScript = (withMarker) => `#!/bin/sh\n${withMarker ? `echo spawned >> "${piSpawnMarker}"\n` : ""}printf '%s\\n' "$NANA_ROLE:$NANA_WORKTREE_ROOT"\nprev=0; n=0\nfor arg in "$@"; do printf '%s\\n' "$arg"; if [ "$prev" = 1 ]; then n=$((n+1)); cp "$arg" "${path.join(temp, "prompt-")}"$n; prev=0; elif [ "$arg" = "--append-system-prompt" ]; then prev=1; fi; done\n`;
++const mainNodeBody = (withMarker) => `const fs = require("node:fs");
++${withMarker ? `fs.appendFileSync(${JSON.stringify(piSpawnMarker)}, "spawned\\n");\n` : ""}process.stdout.write(process.env.NANA_ROLE + ":" + process.env.NANA_WORKTREE_ROOT + "\\n");
++const args = process.argv.slice(2);
++let prev = false, n = 0;
++const promptPrefix = ${JSON.stringify(path.join(temp, "prompt-"))};
++for (const arg of args) {
++  process.stdout.write(arg + "\\n");
++  if (prev) { n++; fs.copyFileSync(arg, promptPrefix + n); prev = false; }
++  else if (arg === "--append-system-prompt") prev = true;
++}
++`;
++writeStub(mainPosixScript(true), mainNodeBody(true));
+ // An empty, fixed agent dir keeps an ambient PI_CODING_AGENT_DIR (e.g. a standalone run started
+ // from inside a pi session) from leaking into the roster resolver; scripts/test.mjs already
+ // scrubs the variable under `npm test`, so this is belt-and-suspenders. It is the same directory
+@@ -82,15 +105,19 @@ check("lane mode refuses a switched lane branch before starting pi", (() => { gi
+ const good = run(lane, ["--lane", "alpha", "--brief", path.relative(lane, brief)]);
+ const result = fs.existsSync(out) ? fs.readFileSync(out, "utf8") : "";
+ const promptPaths = result.split("\n").reduce((all, arg, i, args) => arg === "--append-system-prompt" ? [...all, args[i + 1]] : all, []);
++const prompt1Path = path.join(temp, "prompt-1");
++// A missing prompt-1 (the win32 stub's copy failed) fails this check by name rather than
++// throwing ENOENT and crashing the rest of the file.
++const prompt1Text = fs.existsSync(prompt1Path) ? fs.readFileSync(prompt1Path, "utf8") : "";
+ // req: R-961
+-check("verified lane passes preamble and validated brief as ordered file paths", good.status === 0 && /worker:/.test(result) && promptPaths.length === 2 && !fs.existsSync(promptPaths[0]) && promptPaths[1] === fs.realpathSync(brief) && fs.readFileSync(path.join(temp, "prompt-1"), "utf8").includes("on branch feat/alpha") && fs.readFileSync(path.join(temp, "prompt-2"), "utf8") === "lane brief content", `${good.stderr}${result} paths=${promptPaths.join(",")}`);
++check("verified lane passes preamble and validated brief as ordered file paths", good.status === 0 && /worker:/.test(result) && promptPaths.length === 2 && !fs.existsSync(promptPaths[0]) && promptPaths[1] === real(brief) && prompt1Text.includes("on branch feat/alpha") && fs.readFileSync(path.join(temp, "prompt-2"), "utf8") === "lane brief content", `${good.stderr}${result} paths=${promptPaths.join(",")}`);
+ const plainWorker = run(lane, [], { NANA_ROLE: "inherited" }, ["-p", "plain"]);
+ const plainResult = fs.existsSync(out) ? fs.readFileSync(out, "utf8") : "";
+ // req: R-286
+ check("every pi-worker child receives NANA_ROLE=worker", result.startsWith("worker:") && plainWorker.status === 0 && plainResult.startsWith("worker:"), `${result}\n${plainResult}`);
+ // req: R-628
+-check("lane preamble forbids the named package-manager operations at a worktree root", fs.readFileSync(path.join(temp, "prompt-1"), "utf8").includes("Never run pnpm, npm, or npx install, exec, add, or dlx at a worktree root"));
+-const preambleText = fs.readFileSync(path.join(temp, "prompt-1"), "utf8");
++check("lane preamble forbids the named package-manager operations at a worktree root", prompt1Text.includes("Never run pnpm, npm, or npx install, exec, add, or dlx at a worktree root"));
++const preambleText = prompt1Text;
+ const RULE_LINE = {
+ 	wrongCodeFirst: "Wrong code first: run each new test against the obvious wrong implementation and see it fail before you write the code.",
+ 	mustMeetTests: "Write the must-meet tests your brief names and no other new test, except the one test that pins each new sealed tunable. Edit an existing test only where your change makes it false, and list each such edit in your report.",
+@@ -333,26 +360,34 @@ check("with a larger-lane builder set, a launch with no lane size, the --lane-si
+ })());
+ 
+ const laneSpawnCount = path.join(temp, "lane-spawns");
+-fs.writeFileSync(pi, `#!/bin/sh\necho spawned >> "${laneSpawnCount}"\necho output\nsleep 3\n`); fs.chmodSync(pi, 0o755);
++writeStub(`#!/bin/sh\necho spawned >> "${laneSpawnCount}"\necho output\nsleep 3\n`,
++	`const fs = require("node:fs");\nfs.appendFileSync(${JSON.stringify(laneSpawnCount)}, "spawned\\n");\nconsole.log("output");\nsetTimeout(() => {}, 3000);\n`);
+ const launchTogether = () => spawn(process.execPath, [worker, "--poll", "0.1", "--out", out, "--lane", "alpha", "--brief", brief], { cwd: lane, env: { ...process.env, PATH: `${stubDir}${path.delimiter}${process.env.PATH}`, HOME: temp, PI_CODING_AGENT_DIR: defaultAgentDir }, stdio: "ignore" });
+ const lockChildren = [launchTogether(), launchTogether()];
+ await Promise.all(lockChildren.map((child) => new Promise((resolve) => child.once("close", resolve))));
+ // req: R-960
+ check("synchronized concurrent lane launchers spawn exactly one pi", fs.readFileSync(laneSpawnCount, "utf8").trim().split("\n").length === 1);
+-const gitCalls = path.join(temp, "git-branch-calls");
+-const gitWrapper = path.join(stubDir, "git");
+-fs.writeFileSync(gitWrapper, `#!/bin/sh\nif [ "$1" = "branch" ] && [ "$2" = "--show-current" ]; then n=$(cat "${gitCalls}" 2>/dev/null || echo 0); n=$((n+1)); echo "$n" > "${gitCalls}"; if [ "$n" -ge 2 ]; then echo feat/other; exit 0; fi; fi\nexec /usr/bin/git "$@"\n`); fs.chmodSync(gitWrapper, 0o755);
+-fs.rmSync(piSpawnMarker, { force: true });
+-const changedBranch = run(lane, ["--lane", "alpha", "--brief", brief], { PATH: `${stubDir}${path.delimiter}${process.env.PATH}` });
+-git(lane, "checkout", "-q", "feat/alpha");
+-fs.unlinkSync(gitWrapper);
+-fs.writeFileSync(pi, `#!/bin/sh\nprintf '%s\\n' "$NANA_ROLE:$NANA_WORKTREE_ROOT"\nprev=0; n=0\nfor arg in "$@"; do printf '%s\\n' "$arg"; if [ "$prev" = 1 ]; then n=$((n+1)); cp "$arg" "${path.join(temp, "prompt-")}"$n; prev=0; elif [ "$arg" = "--append-system-prompt" ]; then prev=1; fi; done\n`); fs.chmodSync(pi, 0o755);
+-// req: R-960
+-check("production lane revalidation refuses changed branch before pi spawn", changedBranch.status === 1 && changedBranch.stderr.includes("expected feat/alpha") && !fs.existsSync(piSpawnMarker) && !fs.existsSync(laneLockPath));
++// On win32 the wrapper below is never found: Node's PATH search for an extensionless name tries
++// only .com/.exe (R-1033/win-command.mjs), so the real git.exe runs and the branch never appears
++// changed. No .cmd/.bat stands in, because that lookup tries no other extension either.
++if (process.platform !== "win32") {
++	const gitCalls = path.join(temp, "git-branch-calls");
++	const gitWrapper = path.join(stubDir, "git");
++	fs.writeFileSync(gitWrapper, `#!/bin/sh\nif [ "$1" = "branch" ] && [ "$2" = "--show-current" ]; then n=$(cat "${gitCalls}" 2>/dev/null || echo 0); n=$((n+1)); echo "$n" > "${gitCalls}"; if [ "$n" -ge 2 ]; then echo feat/other; exit 0; fi; fi\nexec /usr/bin/git "$@"\n`); fs.chmodSync(gitWrapper, 0o755);
++	fs.rmSync(piSpawnMarker, { force: true });
++	const changedBranch = run(lane, ["--lane", "alpha", "--brief", brief], { PATH: `${stubDir}${path.delimiter}${process.env.PATH}` });
++	git(lane, "checkout", "-q", "feat/alpha");
++	fs.unlinkSync(gitWrapper);
++	// req: R-960
++	check("production lane revalidation refuses changed branch before pi spawn", changedBranch.status === 1 && changedBranch.stderr.includes("expected feat/alpha") && !fs.existsSync(piSpawnMarker) && !fs.existsSync(laneLockPath));
++} else {
++	console.log("SKIP production lane revalidation refuses changed branch before pi spawn — Node's Windows PATH search tries only .com/.exe, so the extensionless git wrapper cannot run");
++}
++writeStub(mainPosixScript(false), mainNodeBody(false));
+ // req: R-965
+ check("missing trust prints notice before worker attempt", good.stderr.indexOf("trust: none for") >= 0 && good.stderr.indexOf("trust: none for") < good.stderr.indexOf("attempt 1"));
+ const trustDir = path.join(temp, ".pi", "agent"); fs.mkdirSync(trustDir, { recursive: true });
+-fs.writeFileSync(path.join(trustDir, "trust.json"), JSON.stringify({ [fs.realpathSync(lane)]: true }));
++fs.writeFileSync(path.join(trustDir, "trust.json"), JSON.stringify({ [real(lane)]: true }));
+ const trusted = run(lane, ["--lane", "alpha", "--brief", brief]);
+ // req: R-965
+ check("affirmative trust record suppresses notice", trusted.status === 0 && !trusted.stderr.includes("trust: none for"));
+@@ -372,7 +407,8 @@ const config = await import("../bin/worker-config.mjs");
+ // req: R-963
+ check("sealed lane ceiling is 28,800 seconds", config.LANE_MAX_SECS === 28_800);
+ const descendantPid = path.join(temp, "descendant.pid");
+-fs.writeFileSync(pi, `#!/bin/sh\nsleep 30 &\necho $! > "${descendantPid}"\nwait\n`); fs.chmodSync(pi, 0o755);
++writeStub(`#!/bin/sh\nsleep 30 &\necho $! > "${descendantPid}"\nwait\n`,
++	`const { spawn } = require("node:child_process");\nconst fs = require("node:fs");\nconst child = spawn(process.execPath, ["-e", "setTimeout(()=>{}, 30000)"], { stdio: "ignore" });\nfs.writeFileSync(${JSON.stringify(descendantPid)}, String(child.pid) + "\\n");\nchild.on("exit", () => process.exit(0));\n`);
+ const capped = run(lane, ["--lane", "alpha", "--brief", brief, "--max-secs", "1", "--stall-secs", "10"]);
+ // req: R-963
+ check("max-secs override kills and names the lane wall-clock ceiling", capped.status === 1 && /wall-clock ceiling 1s reached/.test(capped.stderr));

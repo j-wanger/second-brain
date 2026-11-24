@@ -1,0 +1,193 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 12bead60..57ea7d2c 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -434,11 +434,11 @@ allocation because the pack has no IDs left; the lane brief permits R-918 or R-9
+ | R-623 | WHEN pi-review or pi-worker receives SIGINT, SIGTERM or SIGHUP, the watchdog shall terminate and reap the child process tree, release any review reservation, and exit with 130, 143 or 129 respectively. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::watchdog signals reap children, release review reservations and preserve signal exit codes` |
+ | R-624 | WHERE the reviewed tree is outside git, admission shall be refused with guidance to use --tree. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::outside git refuses admission unless --tree names a reviewed repository` |
+ | R-625 | Redirect detection shall not detect log files located inside initialized submodule contents. | untested | Declared limitation: parent repository redirect checks enumerate git paths and do not traverse submodule contents. |
+-| R-967 | WHEN pi-review admits a review, it shall derive the source revision, materialize tracked changes, deletions and untracked non-ignored files in a detached worktree, require exact revision equality before admission, run and complete there, and remove the worktree on every exit path. | implemented | `packages/nana-pack/tests/immutable-review.test.mjs::dirty working state is reproduced exactly and reviewer runs in the immutable checkout`, `packages/nana-pack/tests/immutable-review.test.mjs::source commit during review does not void the admitted round`, `packages/nana-pack/tests/immutable-review.test.mjs::temporary worktree registration is removed after success`, `packages/nana-pack/tests/immutable-review.test.mjs::temporary worktree registration is removed after child failure`, `packages/nana-pack/tests/immutable-review.test.mjs::temporary worktree registration is removed after watchdog stall`, `packages/nana-pack/tests/immutable-review.test.mjs::temporary worktree registration is removed after signal interruption`, `packages/nana-pack/tests/immutable-review.test.mjs::unreproducible dirty snapshot is refused before admission with no round or worktree` |
++| R-967 | WHEN pi-review admits a review, it shall derive the source revision, materialize tracked changes, deletions and untracked non-ignored files in a detached worktree, require exact revision equality before admission, run and complete there, and remove the worktree on every exit path. | implemented | `packages/nana-pack/tests/immutable-review.test.mjs::dirty working state is reproduced exactly and reviewer runs in the immutable checkout`, `packages/nana-pack/tests/immutable-review.test.mjs::source commit during review does not void the admitted round`, `packages/nana-pack/tests/immutable-review.test.mjs::temporary worktree registration is removed after success`, `packages/nana-pack/tests/immutable-review.test.mjs::temporary worktree registration is removed after child failure`, `packages/nana-pack/tests/immutable-review.test.mjs::temporary worktree registration is removed after watchdog stall`, `packages/nana-pack/tests/immutable-review.test.mjs::temporary worktree registration is removed after signal interruption`, `packages/nana-pack/tests/immutable-review.test.mjs::failed worktree removal falls back, prunes and verifies registration cleanup`, `packages/nana-pack/tests/immutable-review.test.mjs::unreproducible dirty snapshot is refused before admission with no round or worktree` |
+ | R-968 | WHEN a source tree contains a dirty submodule or nested repository, pi-review shall refuse before admission, consume no round, and omit ignored files from the checkout. | implemented | `packages/nana-pack/tests/immutable-review.test.mjs::dirty working state is reproduced exactly and reviewer runs in the immutable checkout`, `packages/nana-pack/tests/immutable-review.test.mjs::dirty submodule is refused before admission and consumes no round`, `packages/nana-pack/tests/immutable-review.test.mjs::nested repository is refused before admission and consumes no round` |
+-| R-969 | Each completed round shall record the first verdict word after VERDICT:. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::completed round records verdict and readRounds filters without mutation` |
++| R-969 | Each completed round shall record the first verdict word after VERDICT:. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::completed round records verdict and readRounds filters without mutation`, `packages/nana-pack/tests/review-ledger.test.mjs::prefixed verdict accepted by shape predicate is extracted into the recorded round` |
+ | R-992 | The exported readRounds(home, {repo, item}) reader shall return recorded rounds without writing the ledger. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::completed round records verdict and readRounds filters without mutation` |
+-| R-970 | The review-ledger report command shall print one read-only line per round with item, short revision, role, model, duration, attempts, verdict and over-cap reason, using - for unavailable legacy fields. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::report records provider, model, timestamps, duration, attempts, role and over-cap reason; report does not write`, `packages/nana-pack/tests/review-ledger.test.mjs::legacy rounds print - for every unavailable report field`, `packages/nana-pack/tests/immutable-review.test.mjs::pi-review records its provider, model, actual attempts and duration` |
++| R-970 | The review-ledger report command shall print one read-only line per round with item, short revision, role, model, duration, attempts, verdict and over-cap reason, using - for unavailable legacy fields. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::report records metadata, omits unused override reasons, and reports real over-cap reason read-only`, `packages/nana-pack/tests/review-ledger.test.mjs::legacy rounds print - for every unavailable report field`, `packages/nana-pack/tests/immutable-review.test.mjs::pi-review records its provider, model, actual attempts and duration` |
+ | R-971 | Formal reviews through pi-review or review-ledger run shall earn counted rounds; Agent-tool and hand-run reviews are supplemental and earn no round. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::tally holds exactly 3 rounds, audit exactly 3 verdicts`, `packages/nana-pack/tests/review-ledger.test.mjs::switching launcher (review-ledger run) does not reset the count`, `packages/nana-pack/tests/review-ledger.test.mjs::Trust model declares wrapper-only formal rounds, supplemental reviews and revision-based counting` |
+ | R-972 | Any number of reviews and roles on one revision shall count as one round, while a new revision earns a round regardless of role. | implemented | `packages/nana-pack/tests/review-ledger.test.mjs::ten verdicts under ten roles on one revision all admitted`, `packages/nana-pack/tests/review-ledger.test.mjs::…and they are ONE round (1 tally line, 10 audit verdicts)`, `packages/nana-pack/tests/review-ledger.test.mjs::new revision earns a round regardless of role`, `packages/nana-pack/tests/review-ledger.test.mjs::Trust model declares wrapper-only formal rounds, supplemental reviews and revision-based counting` |
+ | R-974 | The pi-review child shall receive NANA_ROLE=reviewer and the immutable checkout path in NANA_REVIEW_ROOT and its system prompt. | implemented | `packages/nana-pack/tests/immutable-review.test.mjs::dirty working state is reproduced exactly and reviewer runs in the immutable checkout` |
+diff --git a/packages/nana-pack/bin/pi-review.mjs b/packages/nana-pack/bin/pi-review.mjs
+index 91e806cd..efc367fc 100755
+--- a/packages/nana-pack/bin/pi-review.mjs
++++ b/packages/nana-pack/bin/pi-review.mjs
+@@ -62,9 +62,16 @@ const git = (cwd, args) => {
+ const list = (cwd, args) => git(cwd, args).split('\0').filter(Boolean);
+ const removeWorktree = () => {
+   if (!tempRoot) return;
+-  spawnSync('git', ['worktree', 'remove', '--force', tempRoot], { cwd: sourceRoot, stdio: 'ignore' });
+-  spawnSync('git', ['worktree', 'prune'], { cwd: sourceRoot, stdio: 'ignore' });
+-  rmSync(tempRoot, { recursive: true, force: true });
++  const removed = spawnSync('git', ['worktree', 'remove', '--force', tempRoot], { cwd: sourceRoot, stdio: 'ignore' });
++  if (removed.error) throw removed.error;
++  if (removed.status !== 0) rmSync(tempRoot, { recursive: true, force: true });
++  const pruned = spawnSync('git', ['worktree', 'prune', '--expire', 'now'], { cwd: sourceRoot, stdio: 'ignore' });
++  if (pruned.error) throw pruned.error;
++  if (pruned.status !== 0) throw new Error('git worktree prune failed');
++  const registrations = spawnSync('git', ['worktree', 'list', '--porcelain'], { cwd: sourceRoot, encoding: 'utf8' });
++  if (registrations.error) throw registrations.error;
++  if (registrations.status !== 0) throw new Error('cannot verify worktree cleanup');
++  if (registrations.stdout.split(/\r?\n/).includes(`worktree ${tempRoot}`)) throw new Error(`worktree registration remains: ${tempRoot}`);
+ };
+ const copySnapshot = (root, target) => {
+   const index = git(root, ['ls-files', '--stage', '-z']);
+@@ -76,7 +83,7 @@ const copySnapshot = (root, target) => {
+       if (status.status !== 0 || status.stdout.trim()) throw new Error(`dirty submodule cannot be materialized: ${p}`);
+     }
+   }
+-  const files = [...new Set([...list(root, ['ls-files', '-z']), ...list(root, ['ls-files', '--others', '--exclude-standard', '-z'])])];
++  const files = [...new Set([...list(root, ['ls-tree', '-r', '-z', '--name-only', 'HEAD']), ...list(root, ['ls-files', '-z']), ...list(root, ['ls-files', '--others', '--exclude-standard', '-z'])])];
+   for (const p of files) {
+     const from = join(root, p), to = join(target, p);
+     let st;
+diff --git a/packages/nana-pack/bin/review-round.mjs b/packages/nana-pack/bin/review-round.mjs
+index df49b248..38d9c82f 100644
+--- a/packages/nana-pack/bin/review-round.mjs
++++ b/packages/nana-pack/bin/review-round.mjs
+@@ -406,7 +406,7 @@ export function readRounds(home = homedir(), { repo, item } = {}) {
+ function verdictWord(out) {
+   let text = String(out ?? '');
+   try { if (existsSync(text)) text = readFileSync(text, 'utf8'); } catch { /* retain non-path input */ }
+-  return text.match(/^VERDICT:\s*(\S+)/m)?.[1] ?? null;
++  return text.match(/^[^\w\r\n]*VERDICT:\s*(\S+)/m)?.[1] ?? null;
+ }
+ const sameItem = (a, b) => a.repo === b.repo && a.item === b.item;
+ 
+@@ -538,7 +538,7 @@ export function admit(args, { launcher, pid = process.pid, home = homedir(), cwd
+       if (override) appendAudit(p, { kind: 'override', ...q.key, revision: q.revision, role: q.role, reason: override, round: d.round, launcher });
+       ensureDir(p.resDir);
+       const id = `${Date.now()}-${pid}-${randomBytes(6).toString('hex')}`;
+-      const res = { id, pid, ...q.key, revision: q.revision, role: q.role, out: q.out, launcher, override, cwd: q.cwd, revArg: q.revArg, exclude: q.exclude, provider: provider ?? null, model: model ?? null, overCapReason: q.overCap ?? null, attempts, startedAt: new Date().toISOString() };
++      const res = { id, pid, ...q.key, revision: q.revision, role: q.role, out: q.out, launcher, override, cwd: q.cwd, revArg: q.revArg, exclude: q.exclude, provider: provider ?? null, model: model ?? null, overCapReason: override ?? null, attempts, startedAt: new Date().toISOString() };
+       const fd = openSync(join(p.resDir, `${id}.json`), C.O_WRONLY | C.O_CREAT | C.O_EXCL | C.O_NOFOLLOW, 0o600);
+       try { writeSync(fd, JSON.stringify(res)); } finally { closeSync(fd); }
+       const note = `${d.where}; admitted as round ${d.round}/${REVIEW_ROUND_CAP}` +
+diff --git a/packages/nana-pack/tests/immutable-review.test.mjs b/packages/nana-pack/tests/immutable-review.test.mjs
+index 098d371c..a06fcf99 100644
+--- a/packages/nana-pack/tests/immutable-review.test.mjs
++++ b/packages/nana-pack/tests/immutable-review.test.mjs
+@@ -39,11 +39,14 @@ git(repo, "init", "-q");
+ fs.writeFileSync(path.join(repo, ".gitignore"), "ignored.txt\n");
+ fs.writeFileSync(path.join(repo, "tracked.txt"), "base\n");
+ fs.writeFileSync(path.join(repo, "deleted.txt"), "delete me\n");
+-git(repo, "add", ".gitignore", "tracked.txt", "deleted.txt");
++fs.writeFileSync(path.join(repo, "staged-deleted.txt"), "delete from index\n");
++git(repo, "add", ".gitignore", "tracked.txt", "deleted.txt", "staged-deleted.txt");
+ git(repo, "commit", "-qm", "base");
+ const initialHead = git(repo, "rev-parse", "HEAD");
+ fs.writeFileSync(path.join(repo, "tracked.txt"), "dirty tracked content\n");
+ fs.rmSync(path.join(repo, "deleted.txt"));
++fs.rmSync(path.join(repo, "staged-deleted.txt"));
++git(repo, "add", "-u", "staged-deleted.txt");
+ fs.writeFileSync(path.join(repo, "name\nwith-newline.txt"), "newline filename\n");
+ fs.symlinkSync("tracked.txt", path.join(repo, "link.txt"));
+ fs.writeFileSync(path.join(repo, "ignored.txt"), "do not copy\n");
+@@ -60,9 +63,10 @@ const launched = fs.existsSync(observe);
+ let observed = launched ? fs.readFileSync(observe, "utf8").trim().split("\n") : [];
+ const checkout = observed[0];
+ const snapshotCorrect = launched && fs.realpathSync(checkout) === fs.realpathSync(observed[1]) && observed[2] === "reviewer" &&
+-  observed[3].includes("Your cwd is an immutable checkout of revision") &&
++  observed[3].includes(`Your cwd is an immutable checkout of revision ${revision} at ${observed[1]}; read files there, not in other worktrees`) &&
+   fs.readFileSync(path.join(checkout, "tracked.txt"), "utf8") === "dirty tracked content\n" &&
+   !fs.existsSync(path.join(checkout, "deleted.txt")) &&
++  !fs.existsSync(path.join(checkout, "staged-deleted.txt")) &&
+   fs.readFileSync(path.join(checkout, "name\nwith-newline.txt"), "utf8") === "newline filename\n" &&
+   fs.readlinkSync(path.join(checkout, "link.txt")) === "tracked.txt" &&
+   !fs.existsSync(path.join(checkout, "ignored.txt"));
+@@ -117,10 +121,25 @@ const afterSignal = git(repo, "worktree", "list", "--porcelain");
+ // req: R-967
+ check("temporary worktree registration is removed after signal interruption", signalCode === 143 && !afterSignal.includes("nana-review-immutable-") && !fs.existsSync(signalCheckout), afterSignal);
+ 
++// A failed git removal must fall back, prune, and verify that the stale registration is gone.
++const gitShimDir = path.join(root, "git-shim");
++fs.mkdirSync(gitShimDir);
++const realGit = spawnSync("which", ["git"], { encoding: "utf8" }).stdout.trim();
++fs.writeFileSync(path.join(gitShimDir, "git"), `#!/bin/sh\nif [ "$1" = worktree ] && [ "$2" = remove ]; then exit 1; fi\nexec '${realGit}' "$@"\n`);
++fs.chmodSync(path.join(gitShimDir, "git"), 0o755);
++const cleanupFailure = spawnSync(process.execPath, [piReview, "--item", "cleanup-fallback", "--out", path.join(root, "cleanup-fallback.md"), "--retries", "0", "--", "-p", "review"], {
++  cwd: repo, env: env({ PATH: `${gitShimDir}:${fakeBin}:${process.env.PATH}`, OBSERVE: path.join(root, "cleanup-fallback-observe") }), encoding: "utf8", timeout: 30000,
++});
++const afterCleanupFailure = git(repo, "worktree", "list", "--porcelain");
++// req: R-967
++check("failed worktree removal falls back, prunes and verifies registration cleanup", cleanupFailure.status === 0 &&
++  !afterCleanupFailure.includes("nana-review-immutable-") && !cleanupFailure.stderr.includes("cleanup failed"), JSON.stringify({ status: cleanupFailure.status, stderr: cleanupFailure.stderr, afterCleanupFailure }));
++
+ // Force a source change during the detach checkout; equality must fail before admission.
+ const mismatchItem = "mismatch-refusal";
++const mismatchAdmissionProbe = path.join(root, "mismatch-admission-probe");
+ const mismatchHook = path.join(repo, git(repo, "rev-parse", "--git-path", "hooks"), "post-checkout");
+-fs.writeFileSync(mismatchHook, `#!/bin/sh\nprintf 'changed by checkout hook\\n' > '${path.join(repo, "tracked.txt")}'\n`);
++fs.writeFileSync(mismatchHook, `#!/bin/sh\nreservations='${path.join(home, ".pi", "agent", "review-ledger.reservations")}'\nif [ -d "$reservations" ] && [ "$(find "$reservations" -type f | wc -l | tr -d ' ')" -gt 0 ]; then touch '${mismatchAdmissionProbe}'; fi\nprintf 'changed by checkout hook\\n' > '${path.join(repo, "tracked.txt")}'\n`);
+ fs.chmodSync(mismatchHook, 0o755);
+ const mismatch = spawnSync(process.execPath, [piReview, "--item", mismatchItem, "--out", path.join(root, "mismatch.md"), "--", "-p", "review"], {
+   cwd: repo, env: env({ OBSERVE: path.join(root, "mismatch-observe") }), encoding: "utf8", timeout: 30000,
+@@ -129,7 +148,8 @@ fs.rmSync(mismatchHook, { force: true });
+ const afterMismatch = git(repo, "worktree", "list", "--porcelain");
+ // req: R-967
+ check("unreproducible dirty snapshot is refused before admission with no round or worktree", mismatch.status === 1 && /snapshot could not be reproduced exactly/.test(mismatch.stderr) &&
+-  reviewRound.readRounds(home, { item: mismatchItem }).length === 0 && !fs.existsSync(path.join(root, "mismatch-observe")) && !afterMismatch.includes("nana-review-immutable-"), mismatch.stderr);
++  reviewRound.readRounds(home, { item: mismatchItem }).length === 0 && !fs.existsSync(mismatchAdmissionProbe) &&
++  !fs.existsSync(path.join(root, "mismatch-observe")) && !afterMismatch.includes("nana-review-immutable-"), mismatch.stderr);
+ 
+ const submodule = path.join(repo, "dirty-submodule");
+ fs.mkdirSync(submodule);
+diff --git a/packages/nana-pack/tests/review-ledger.test.mjs b/packages/nana-pack/tests/review-ledger.test.mjs
+index 138dd699..9561295b 100644
+--- a/packages/nana-pack/tests/review-ledger.test.mjs
++++ b/packages/nana-pack/tests/review-ledger.test.mjs
+@@ -280,6 +280,11 @@ const reviewAt = (item, i, extra = [], r = A) => { r.at(i); return ledgerRun(["-
+ 	const ledgerAllowed = ledgerRun(["--item", "shape-ledger-allowed"], { cwd: A.d,
+ 		cmd: [process.execPath, "-e", `process.stdout.write(${JSON.stringify(accepted)})`] });
+ 	ledgerAccepts &&= ledgerAllowed.status === 0;
++	const prefixed = ledgerRun(["--item", "shape-prefixed-verdict"], { cwd: A.d,
++		cmd: [process.execPath, "-e", `process.stdout.write(${JSON.stringify("- VERDICT: BLOCK")})`] });
++	// req: R-969
++	check("prefixed verdict accepted by shape predicate is extracted into the recorded round",
++		prefixed.status === 0 && roundsOf("shape-prefixed-verdict")[0]?.verdict === "BLOCK", JSON.stringify(roundsOf("shape-prefixed-verdict")));
+ 	// req: R-701
+ 	check("pi-review enforces the case-sensitive verdict line boundary", piRejects && piAccepts);
+ 	// req: R-701
+@@ -829,20 +834,28 @@ if (process.platform !== "win32") {
+ {
+ 	freshHome("23");
+ 	A.at(0);
+-	const launch = ledgerRun(["--item", "report-item", "--role", "sol", "--over-cap", "approved exception"], {
++	const launch = ledgerRun(["--item", "report-item", "--role", "sol", "--over-cap", "not actually over cap"], {
+ 		cmd: [process.execPath, "-e", "console.log('VERDICT: LAND')", "--", "--provider", "anthropic", "--model", "claude-test-1"],
+ 	});
+ 	const current = roundsOf("report-item")[0];
+ 	const before = fs.readFileSync(tallyFile, "utf8");
+ 	const report = spawnSync(process.execPath, [LEDGER_CLI, "report", "--item", "report-item"], { cwd: A.d, env: env(), encoding: "utf8" });
+ 	const repoReport = spawnSync(process.execPath, [LEDGER_CLI, "report", "--repo", A.d, "--item", "report-item"], { cwd: A.d, env: env(), encoding: "utf8" });
++	const reportTally = fs.readFileSync(tallyFile, "utf8");
++	for (let i = 0; i < 3; i++) reviewAt("report-over-cap", i);
++	A.at(3);
++	const overCap = ledgerRun(["--item", "report-over-cap", "--over-cap", "approved exception"], { cwd: A.d });
++	const overCapRow = roundsOf("report-over-cap").at(-1);
++	const overCapReport = spawnSync(process.execPath, [LEDGER_CLI, "report", "--item", "report-over-cap"], { cwd: A.d, env: env(), encoding: "utf8" });
+ 	// req: R-970
+-	check("report records provider, model, timestamps, duration, attempts, role and over-cap reason; report does not write",
++	check("report records metadata, omits unused override reasons, and reports real over-cap reason read-only",
+ 		launch.status === 0 && current.provider === "anthropic" && current.model === "claude-test-1" &&
+ 		Date.parse(current.startedAt) <= Date.parse(current.endedAt) && Number.isFinite(current.durationMs) && current.attempts === 1 &&
+-		current.role === "sol" && current.overCap === "approved exception" &&
+-		/^report-item \| [a-f0-9]{12} \| sol \| claude-test-1 \| \d+ms \| 1 \| LAND \| approved_exception\n$/.test(report.stdout) &&
+-		report.status === 0 && repoReport.status === 0 && repoReport.stdout === report.stdout && fs.readFileSync(tallyFile, "utf8") === before, JSON.stringify({ current, report: report.stdout, repoReport: repoReport.stdout, status: report.status }));
++		current.role === "sol" && current.overCap === null &&
++		/^report-item \| [a-f0-9]{12} \| sol \| claude-test-1 \| \d+ms \| 1 \| LAND \| -\n$/.test(report.stdout) &&
++		report.status === 0 && repoReport.status === 0 && repoReport.stdout === report.stdout && reportTally === before &&
++		overCap.status === 0 && overCapRow?.overCap === "approved exception" && /\| approved_exception\n$/.test(overCapReport.stdout),
++		JSON.stringify({ current, report: report.stdout, repoReport: repoReport.stdout, overCapRow, overCapReport: overCapReport.stdout }));
+ 	const legacy = { v: 1, kind: "round", repo: current.repo, item: "legacy-report", revision: A.shas[1], role: "reviewer" };
+ 	fs.appendFileSync(tallyFile, JSON.stringify(legacy) + "\n");
+ 	const oldReport = spawnSync(process.execPath, [LEDGER_CLI, "report", "--item", "legacy-report"], { cwd: A.d, env: env(), encoding: "utf8" });

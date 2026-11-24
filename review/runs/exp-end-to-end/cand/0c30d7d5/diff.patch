@@ -1,0 +1,212 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 46f3ecc9..f1bd789a 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -1334,10 +1334,10 @@ Also applies: G-013, G-014, G-015
+ | R-292 | Every requirement ID on a feature's `Also applies:` line in REQUIREMENTS.md shall name, once, a requirement that is not retired and whose home is another feature. | implemented | `packages/nana-pack/tests/requirements-tree.test.mjs::R-292: shared requirement clauses reject invalid IDs` |
+ | R-293 | Every feature heading in REQUIREMENTS.md shall be followed, before any table, by a `Status:` line reading `proposed`, `active`, `frozen (<reason>)` or `retired (<successor or reason>)`. | implemented | `packages/nana-pack/tests/requirements-tree.test.mjs::R-293: feature lifecycle statuses are required and validated` |
+ | R-294 | A feature whose `Status:` line in REQUIREMENTS.md reads `proposed` or `retired` shall hold no requirement rows. | implemented | `packages/nana-pack/tests/requirements-tree.test.mjs::R-294: proposed and retired features have no rows` |
+-| R-1157 | WHEN the tree checker command runs with `--root <dir>` and no other argument, it shall check only `<dir>/REQUIREMENTS.md` and read or write no outline, printing each problem on stderr with exit 1, and otherwise printing its problem, row and feature counts with exit 0. | implemented | `packages/nana-pack/tests/requirements-tree.test.mjs::R-1157: --root checks another project's ledger, names its problems and writes no outline` |
++| R-1157 | WHEN the tree checker command runs with `--root <dir>` and no other argument, it shall check only `<dir>/REQUIREMENTS.md` and read or write no outline, printing each problem on stderr with exit 1, and otherwise printing its problem, row and feature counts with exit 0. | implemented | `packages/nana-pack/tests/requirements-tree.test.mjs::R-1157: --root checks another project's ledger, names its problems and writes no outline`, `packages/nana-pack/tests/requirements-tree.test.mjs::R-1157 fixture: a row outside its feature exits 1 naming it`, `packages/nana-pack/tests/requirements-tree.test.mjs::R-1157 fixture: --root <dir> --write exits 2 with usage` |
+ | R-1158 | The tree checker shall report the same problems, at the same line numbers, for a ledger with CRLF line endings as for the same ledger with LF line endings. | implemented | `packages/nana-pack/tests/requirements-tree.test.mjs::R-1158: a CRLF ledger gives the same problems and line numbers as its LF copy` |
+-| R-1159 | WHEN the tree checker reads a REQUIREMENTS.md that holds requirement rows but no capability or feature heading, it shall report one problem, which names the row count, says the ledger has no requirements tree yet and points to the requirements skill for the next step, in place of one problem per row. | implemented | `packages/nana-pack/tests/requirements-tree.test.mjs::R-1159: a ledger with rows and no tree gets one line naming the row count and the next step`, `packages/nana-pack/tests/product-report.test.mjs::a ledger with rows and no tree is refused with one problem line, not one per row` |
+-| R-1160 | WHEN a REQUIREMENTS.md holds a NUL byte or no requirement row, the tree checker command and the product report shall each refuse it with exit 1 and a named reason (for a NUL byte, that the file is likely UTF-16 and must be saved as UTF-8), the report writing no page. | implemented | `packages/nana-pack/tests/requirements-tree.test.mjs::R-1160: --root refuses a UTF-16 ledger and a ledger with no rows, naming the reason`, `packages/nana-pack/tests/product-report.test.mjs::a UTF-16 ledger and a ledger with no rows are refused by the report, naming the reason, and build no page` |
++| R-1159 | WHEN the tree checker reads a REQUIREMENTS.md that holds requirement rows but no capability or feature heading, it shall report one problem, which names the row count, says the ledger has no requirements tree yet and points to the requirements skill for the next step, in place of one problem per row. | implemented | `packages/nana-pack/tests/requirements-tree.test.mjs::R-1159: a ledger with rows and no tree gets one line naming the row count and the next step`, `packages/nana-pack/tests/requirements-tree.test.mjs::R-1159: a flat ledger's one line counts every requirement row, padded tables and rows after a blank line included`, `packages/nana-pack/tests/requirements-tree.test.mjs::R-1159: a ledger with subgroup headings but no capability or feature heading still gets the one line`, `packages/nana-pack/tests/product-report.test.mjs::a ledger with rows and no tree is refused with one problem line, not one per row` |
++| R-1160 | WHEN a REQUIREMENTS.md holds a NUL byte or no requirement row, the tree checker command and the product report shall each refuse it with exit 1 and a named reason (for a NUL byte, that the file is likely UTF-16 and must be saved as UTF-8), the report writing no page. | implemented | `packages/nana-pack/tests/requirements-tree.test.mjs::R-1160: --root refuses a UTF-16 ledger and a ledger with no rows, naming the reason`, `packages/nana-pack/tests/requirements-tree.test.mjs::R-1160: a tree ledger with a padded table header is not refused as having no rows`, `packages/nana-pack/tests/product-report.test.mjs::a UTF-16 ledger and a ledger with no rows are refused by the report, naming the reason, and build no page` |
+ | R-1161 | WHEN a REQUIREMENTS.md heading starts with a capability, feature or subgroup ID but does not match the tree heading form, the tree checker shall report a problem naming that heading's line number and the expected form, in place of R-1159's no-tree problem. | implemented | `packages/nana-pack/tests/requirements-tree.test.mjs::R-1161: a tree heading typed with "-" for "·" is named with its line and the expected form, not taken for a flat ledger` |
+ | R-1000 | The trace rail shall accept as a requirement ID an `R` or a `G`, a hyphen, and either three ASCII digits or four ASCII digits that do not start with zero, in REQUIREMENTS.md rows and in `req:` markers. | implemented | `packages/nana-pack/tests/requirements-trace.test.mjs::R-1000: both four-digit row prefixes load`, `packages/nana-pack/tests/requirements-trace.test.mjs::R-1000: TS markers accept four-digit R/G and reject zero, five and non-ASCII digits`, `packages/nana-pack/tests/requirements-trace.test.mjs::R-1000: Python rail reads four-digit R/G rows`, `packages/nana-pack/tests/requirements-trace.test.mjs::R-1000: Python row grammar rejects leading-zero, five-digit and non-ASCII IDs`, `packages/nana-pack/tests/requirements-trace.test.mjs::R-1000: Python markers accept four-digit R/G and reject zero, five and non-ASCII digits`, `packages/nana-pack/tests/requirements-trace.test.mjs::R-1000: both rails remove exactly one BOM from a double-BOM first-line row`, `packages/nana-pack/tests/requirements-trace.test.mjs::R-1000: a BOM and comma or U+2028 separated first-line marker list traces`, `packages/nana-pack/tests/requirements-trace.test.mjs::R-1000: Python BOM-prefixed scanned marker reads comma and U+2028 separators` |
+ | R-1001 | WHEN a line in REQUIREMENTS.md or REQUIREMENTS-general.md starts at column zero with a pipe, optional whitespace and `R-` or `G-` followed by a non-whitespace character, and is not a requirement row, the trace rail shall fail, naming the file and line. | implemented | `packages/nana-pack/tests/requirements-trace.test.mjs::R-1001: ${label} names ${filename}:${lineNo}`, `packages/nana-pack/tests/requirements-trace.test.mjs::R-1001: Python ${label} names ${filename}:${lineNo}`, `packages/nana-pack/tests/requirements-trace.test.mjs::R-1000: CRLF ledger and general rows are read and clean`, `packages/nana-pack/tests/requirements-trace.test.mjs::R-1000: spaces and tab after closing pipes are read and clean`, `packages/nana-pack/tests/requirements-trace.test.mjs::R-1001: U+2028 inside a cell is read and clean`, `packages/nana-pack/tests/requirements-trace.test.mjs::R-1001: U+0085 inside a cell is read and clean`, `packages/nana-pack/tests/requirements-trace.test.mjs::R-1001: U+200B after closing pipe names REQUIREMENTS.md:4`, `packages/nana-pack/tests/requirements-trace.test.mjs::R-1001: CRLF row missing its closing pipe fails at REQUIREMENTS.md:4`, `packages/nana-pack/tests/requirements-trace.test.mjs::R-1001: Python U+2028 inside a cell is read and clean`, `packages/nana-pack/tests/requirements-trace.test.mjs::R-1001: Python U+0085 inside a cell is read and clean`, `packages/nana-pack/tests/requirements-trace.test.mjs::R-1001: Python U+200B after closing pipe names REQUIREMENTS.md:4`, `packages/nana-pack/tests/requirements-trace.test.mjs::R-1001: Python CRLF row missing its closing pipe fails at REQUIREMENTS.md:4`, `packages/nana-pack/tests/requirements-trace.test.mjs::R-1001: U+0085, U+FEFF and U+00A0 around row cells and after the pipe read`, `packages/nana-pack/tests/requirements-trace.test.mjs::R-1001: Python reads U+0085, U+FEFF and U+00A0 around row cells and after the pipe`, `packages/nana-pack/tests/requirements-trace.test.mjs::R-1001: a leading BOM before the first row is ignored`, `packages/nana-pack/tests/requirements-trace.test.mjs::R-1001: Python ignores a leading BOM before the first row`, `packages/nana-pack/tests/requirements-trace.test.mjs::R-1001: U+200B after the closing pipe fails at REQUIREMENTS.md:4`, `packages/nana-pack/tests/requirements-trace.test.mjs::R-1001: Python rejects U+200B after closing pipe at REQUIREMENTS.md:4`, `packages/nana-pack/tests/requirements-trace.test.mjs::R-1000: both rails remove exactly one BOM from a double-BOM first-line row` |
+diff --git a/packages/nana-pack/tests/requirements-tree.test.mjs b/packages/nana-pack/tests/requirements-tree.test.mjs
+index 061b8771..e2c1eef1 100644
+--- a/packages/nana-pack/tests/requirements-tree.test.mjs
++++ b/packages/nana-pack/tests/requirements-tree.test.mjs
+@@ -7,13 +7,13 @@
+  * @errors A failed check prints its reason and exits non-zero.
+  */
+ import { spawnSync } from "node:child_process";
+-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
++import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+ import { tmpdir } from "node:os";
+ import { join } from "node:path";
+ import { fileURLToPath } from "node:url";
+ import { tmpDir } from "./tmp-dir.mjs";
+ import { ID } from "../../../scripts/requirements-trace.mjs";
+-import { checkTree, renderOutline, parseLedger, checkOutlineFields, compressRowIds, expandRowIds, readRequirementRows, descendants } from "../../../scripts/requirements-tree.mjs";
++import { checkTree, renderOutline, parseLedger, checkOutlineFields, compressRowIds, expandRowIds, readRequirementRows, descendants, ledgerReadProblem } from "../../../scripts/requirements-tree.mjs";
+ 
+ let fails = 0;
+ const check = (name, ok, why = "") => { console.log(ok ? "PASS" : "FAIL", name, ok ? "" : why); if (!ok) fails++; };
+@@ -251,14 +251,17 @@ const utf16 = (s) => Buffer.concat([Buffer.from([0xff, 0xfe]), Buffer.from(s, "u
+   const r = runTree(["--root", dir], cliScratch);
+   // req: R-1157
+   check("R-1157: --root checks another project's ledger, names its problems and writes no outline",
+-    r.status === 0 && lines(r.stdout).join("\n") === "requirements tree: 0 problems; rows 1; features 1" && own(r.stderr).length === 0,
++    r.status === 0 && lines(r.stdout).join("\n") === "requirements tree: 0 problems; rows 1; features 1" && own(r.stderr).length === 0 &&
++    !existsSync(join(dir, "docs")) && !existsSync(join(dir, "requirements-tree.md")),
+     `${r.status} ${r.stdout} ${r.stderr}`);
+   const outsideDir = writeLedger("t8-outside", OUTSIDE);
+   const broken = runTree(["--root", outsideDir], cliScratch);
++  // req: R-1157
+   check("R-1157 fixture: a row outside its feature exits 1 naming it",
+     broken.status === 1 && own(broken.stderr).some((l) => l.includes("is not in a feature or subgroup table")),
+     broken.stderr);
+   const bad = runTree(["--root", dir, "--write"], cliScratch);
++  // req: R-1157
+   check("R-1157 fixture: --root <dir> --write exits 2 with usage",
+     bad.status === 2 && /--root <dir>/.test(bad.stderr), bad.stderr);
+ }
+@@ -274,6 +277,18 @@ const utf16 = (s) => Buffer.concat([Buffer.from([0xff, 0xfe]), Buffer.from(s, "u
+     `${u1Err} / ${norows.stderr}`);
+ }
+ 
++{
++  // A table padded by a markdown formatter — here, one trailing space on the header line —
++  // fails the byte-exact "| ID | Requirement | Status | Evidence |" match, so the table
++  // (and its one row) goes unrecognised. That must not read as a ledger with no rows.
++  const PADDED_HEADER = "# CAP-01 · Cap\nPurpose: capability\n\n## FEAT-001 · Feature\nPurpose: feature\nStatus: active\n\n| ID | Requirement | Status | Evidence | \n|---|---|---|---|\n| R-001 | The thing shall work. | untested | — |\n";
++  const parsed = parseLedger(PADDED_HEADER);
++  // req: R-1160
++  check("R-1160: a tree ledger with a padded table header is not refused as having no rows",
++    ledgerReadProblem(PADDED_HEADER, parsed) === null,
++    String(ledgerReadProblem(PADDED_HEADER, parsed)));
++}
++
+ {
+   const TWO = `${TREE1}\n## FEAT-002 · Second\nStatus: active\n\n| R-002 | Another thing shall work. | untested | — |\n`;
+   const lf = checkTree(TWO), cr = checkTree(crlf(TWO));
+@@ -297,13 +312,44 @@ const utf16 = (s) => Buffer.concat([Buffer.from([0xff, 0xfe]), Buffer.from(s, "u
+ }
+ 
+ {
+-  const NEAR = "# CAP-01 - Cap\nPurpose: capability\n\n## FEAT-001 - Feature\nPurpose: feature\nStatus: active\n\n### SUB-001 - Sub\nPurpose: subgroup\n\n| ID | Requirement | Status | Evidence |\n|---|---|---|---|\n| R-001 | The thing shall work. | untested | — |\n| R-002 | The other thing shall work. | untested | — |\n";
++  // Two tables: one with a padded header (never recognised, so its rows never land in
++  // readRequirementRows), the other properly headed but with a blank line partway through
++  // (which drops the rows after it from readRequirementRows too). The raw per-line count
++  // must still find every one of the 5 rows.
++  let flat = "# A flat ledger\n\n## 1. Padded\n\n| ID | Requirement | Status | Evidence | \n|---|---|---|---|\n";
++  flat += "| R-001 | One thing shall work. | untested | — |\n";
++  flat += "| R-002 | Two thing shall work. | untested | — |\n";
++  flat += "\n## 2. Interrupted\n\n| ID | Requirement | Status | Evidence |\n|---|---|---|---|\n";
++  flat += "| R-003 | Three thing shall work. | untested | — |\n";
++  flat += "\n";
++  flat += "| R-004 | Four thing shall work. | untested | — |\n";
++  flat += "| R-005 | Five thing shall work. | untested | — |\n";
++  const r = checkTree(flat);
++  // req: R-1159
++  check("R-1159: a flat ledger's one line counts every requirement row, padded tables and rows after a blank line included",
++    r.problems.length === 1 && /\b5 requirement rows\b/.test(r.problems[0]) && /no requirements tree yet/.test(r.problems[0]) && /requirements skill/.test(r.problems[0]),
++    r.problems.join("; "));
++}
++
++{
++  // A lone subgroup heading has no capability or feature above it: the ledger has no tree
++  // yet, same as a plain numbered-section ledger, not a nesting problem for the stray SUB.
++  const SUB_ONLY = "### SUB-001 · Lonely\nPurpose: subgroup\n\n| ID | Requirement | Status | Evidence |\n|---|---|---|---|\n| R-001 | The thing shall work. | untested | — |\n| R-002 | The other thing shall work. | untested | — |\n";
++  const r = checkTree(SUB_ONLY);
++  // req: R-1159
++  check("R-1159: a ledger with subgroup headings but no capability or feature heading still gets the one line",
++    r.problems.length === 1 && /\b2 requirement rows\b/.test(r.problems[0]) && /no requirements tree yet/.test(r.problems[0]) && /requirements skill/.test(r.problems[0]),
++    r.problems.join("; "));
++}
++
++{
++  const NEAR = "# CAP-01 - Cap\nPurpose: capability\n\n## FEAT-001 - Feature\nPurpose: feature\nStatus: active\n\n### SUB-001 - Sub\nPurpose: subgroup\n\n| ID | Requirement | Status | Evidence |\n|---|---|---|---|\n| R-001 | The thing shall work. | untested | — |\n| R-002 | The other thing shall work. | untested | — |\n\n # CAP-02 - Indented\n\n#### SUB-002 - Deep\n";
+   const r = runTree(["--root", writeLedger("t15-near", NEAR)], cliScratch);
+   const nrLines = own(r.stderr);
+   const named = (n, kind) => nrLines.some((l) => new RegExp(`\\bline ${n}\\b`).test(l) && l.includes(`${kind}-`) && l.includes("·"));
+   // req: R-1161
+   check('R-1161: a tree heading typed with "-" for "·" is named with its line and the expected form, not taken for a flat ledger',
+-    r.status === 1 && named(1, "CAP") && named(4, "FEAT") && named(8, "SUB") && !nrLines.some((l) => l.includes("no requirements tree yet")) && !nrLines.some((l) => l.includes("not in a feature or subgroup table")),
++    r.status === 1 && named(1, "CAP") && named(4, "FEAT") && named(8, "SUB") && named(16, "CAP") && named(18, "SUB") && !nrLines.some((l) => l.includes("no requirements tree yet")) && !nrLines.some((l) => l.includes("not in a feature or subgroup table")),
+     nrLines.join(" | "));
+ }
+ 
+diff --git a/scripts/requirements-tree.mjs b/scripts/requirements-tree.mjs
+index 3342177a..a5274242 100644
+--- a/scripts/requirements-tree.mjs
++++ b/scripts/requirements-tree.mjs
+@@ -380,27 +380,40 @@ export function checkOutlineFields(outline, parsed) {
+   return problems;
+ }
+ // R-1161: a heading that looks like it is reaching for the tree form (a CAP/FEAT/SUB id at
+-// the right ATX level) but that the heading parser above rejects — wrong separator, wrong
+-// digit count, or anything else off the exact "# CAP-nn · Label" form for its level.
+-const TREE_HEADING_LIKE = /^#{1,3}\s*(CAP|FEAT|SUB)-\d+/;
+-const NEAR_MISS_FORM = { 1: "# CAP-nn · Label", 2: "## FEAT-nnn · Label", 3: "### SUB-nnn · Label" };
++// an ATX level, zero to three leading spaces and one to six #s, the same levels and leading
++// space the ATX parser above accepts) but that the heading parser above rejects — wrong
++// separator, wrong digit count, or anything else off the exact "# CAP-nn · Label" form.
++const TREE_HEADING_LIKE = /^\s{0,3}#{1,6}\s*(CAP|FEAT|SUB)-\d+/;
++const NEAR_MISS_FORM = { CAP: "# CAP-nn · Label", FEAT: "## FEAT-nnn · Label", SUB: "### SUB-nnn · Label" };
+ function checkNearMissHeadings(parsed) {
+   const problems = [];
+   for (let i = 0; i < parsed.lines.length; i++) {
+     if (parsed.opaque[i]) continue;
+     const line = parsed.lines[i];
+-    if (HEADING.test(line) || !TREE_HEADING_LIKE.test(line)) continue;
+-    const atx = ATX.exec(line);
+-    if (!atx) continue;
+-    const level = atx[1].length;
+-    problems.push(`line ${i + 1}: heading looks like a tree heading but is not in the form "${NEAR_MISS_FORM[level]}"`);
++    if (HEADING.test(line)) continue;
++    const nearMiss = TREE_HEADING_LIKE.exec(line);
++    if (!nearMiss) continue;
++    problems.push(`line ${i + 1}: heading looks like a tree heading but is not in the form "${NEAR_MISS_FORM[nearMiss[1]]}"`);
+   }
+   return problems;
+ }
++// R-1159 / R-1160: a raw count of requirement row lines, by requirementRowId alone, outside
++// code fences — never through readRequirementRows, whose table detection needs a byte-exact
++// "| ID | Requirement | Status | Evidence |" header and breaks a table at a blank line. A
++// padded header (a markdown formatter, or one trailing space) or a blank line inside a table
++// must not undercount the rows a no-tree ledger holds, or make a ledger that has rows read as
++// having none.
++function countRequirementRowLines(parsed) {
++  let count = 0;
++  for (let i = 0; i < parsed.lines.length; i++) {
++    if (!parsed.opaque[i] && requirementRowId(parsed.lines[i])) count++;
++  }
++  return count;
++}
+ // R-1159: the single line a ledger with rows and no capability or feature heading gets,
+ // in place of one "not in a feature or subgroup table" problem per row.
+-export function noTreeProblem(rows) {
+-  return `REQUIREMENTS.md holds ${rows.length} requirement rows and no capability or feature heading: this ledger has no requirements tree yet. The requirements skill describes the next step.`;
++export function noTreeProblem(rowCount) {
++  return `REQUIREMENTS.md holds ${rowCount} requirement rows and no capability or feature heading: this ledger has no requirements tree yet. The requirements skill describes the next step.`;
+ }
+ // R-1160: a ledger a text reader cannot trust — a NUL byte (almost always a UTF-16 file saved
+ // without converting it) or no requirement row at all. Shared by the tree checker CLI and the
+@@ -408,18 +421,25 @@ export function noTreeProblem(rows) {
+ // bytes that were never valid UTF-8 text to begin with.
+ export function ledgerReadProblem(text, parsed) {
+   if (text.includes("\u0000")) return "REQUIREMENTS.md: NUL byte; likely UTF-16 from Windows PowerShell 5.1; save it as UTF-8";
+-  if (readRequirementRows(parsed).length === 0) return "REQUIREMENTS.md: no requirement rows";
++  if (countRequirementRowLines(parsed) === 0) return "REQUIREMENTS.md: no requirement rows";
+   return null;
+ }
+ export function checkTree(text) {
+   const parsed = parseLedger(text);
+   const nearMiss = checkNearMissHeadings(parsed);
+-  const rows = readRequirementRows(parsed);
+-  // R-1159 / R-1161: with no real tree heading at all, a row-by-row "not in a feature or
+-  // subgroup table" flood is replaced by ONE line — the near-miss headings when any are
+-  // present (the ledger is reaching for a tree and typo'd it), else the plain no-tree line.
+-  const problems = parsed.headings.length === 0 && rows.length > 0
+-    ? [...(nearMiss.length ? nearMiss : [noTreeProblem(rows)]), ...checkPurposes(parsed), ...checkUniqueHeadingIds(parsed), ...checkNesting(parsed), ...checkLifecycleAndShares(parsed)]
++  const rowCount = countRequirementRowLines(parsed);
++  // R-1159: a capability or feature heading is what makes a tree, not a bare SUB heading on
++  // its own (it still nests under nothing, but that is a nesting problem, never this one).
++  const hasCapOrFeat = parsed.headings.some((h) => h.id.startsWith("CAP-") || h.id.startsWith("FEAT-"));
++  // R-1159 / R-1161: with no capability or feature heading at all, a row-by-row "not in a
++  // feature or subgroup table" flood (or a stray SUB heading's own nesting problem) is
++  // replaced by ONE line — the near-miss headings when any are present (the ledger is
++  // reaching for a tree and typo'd it), else the plain no-tree line. The ledger has no real
++  // tree yet, so the other structural checks (purposes, unique IDs, nesting, lifecycle), which
++  // only ever look at real CAP/FEAT/SUB headings, stay silent here; they resume once there is
++  // a tree to check.
++  const problems = !hasCapOrFeat && rowCount > 0
++    ? [...(nearMiss.length ? nearMiss : [noTreeProblem(rowCount)])]
+     : [...checkRowsUnderFeatures(parsed), ...checkPurposes(parsed), ...checkUniqueHeadingIds(parsed), ...checkNesting(parsed), ...checkLifecycleAndShares(parsed), ...nearMiss];
+   return { parsed, problems, outline: renderOutline(parsed) };
+ }

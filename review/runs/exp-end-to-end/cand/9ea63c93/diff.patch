@@ -1,0 +1,606 @@
+diff --git a/README.md b/README.md
+index 1944005b..91b2f5ce 100644
+--- a/README.md
++++ b/README.md
+@@ -27,7 +27,10 @@ Python templates offer a default-off `data_checks` answer. Opting in adds a stan
+ read-only checker, settings and a pytest entry point for eight data checks. Adoption preserves
+ existing pack files. Release acceptance runs default-off templates plus opted-in Python scaffold
+ and adoption projects through their native toolchains; the suite exercises this on macOS and
+-Windows too. Configure real inputs before treating a green data test as validation.
++Windows too. Configure real inputs before treating a green data test as validation. A missing configured
++store skips the optional data test and names the file; a present store's errors still fail.
++Release eligibility compares the template-surface trees, not commit counts, so a change and
++its full revert do not mint an empty template tag.
+ 
+ - `packages/nana-knowledge/` — explicit local BM25 (FTS5) search over this machine's
+   markdown knowledge stores. Use `nana-knowledge query`; automatic delivery is retired
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index b4170826..73baa184 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -2472,7 +2472,7 @@ Reads: A-022 · .github/workflows/ci.yml
+ 
+ | ID | Requirement | Status | Evidence |
+ |---|---|---|---|
+-| R-584 | WHEN main carries copier.yml, the release-status reader shall name the highest plain vX.Y.Z tag and count the commits on main after it that touch templates/ or copier.yml. | implemented | `packages/nana-pack/tests/release-status.test.mjs::counts only template-surface commits after the highest tag`, `packages/nana-pack/tests/release-status.test.mjs::selects the highest plain numeric release tag, not a prerelease or nearest tag` |
++| R-584 | WHEN main carries copier.yml, the release-status reader shall name the highest plain vX.Y.Z tag and report "template changes since <tag>" or "no template change since <tag>" from the tree difference on templates/ and copier.yml between that tag and main. | implemented | `packages/nana-pack/tests/release-status.test.mjs::reports only template-surface tree changes after the highest tag`, `packages/nana-pack/tests/release-status.test.mjs::selects the highest plain numeric release tag, not a prerelease or nearest tag` |
+ | R-585 | The release-status reader shall report main's ahead and behind counts against the local origin/main tracking ref, labelled as of the last fetch, running only read-only local git commands. | implemented | `packages/nana-pack/tests/release-status.test.mjs::reports local ahead and behind counts as of the last fetch`, `packages/nana-pack/tests/release-status.test.mjs::uses only the release reader's allowed read-only Git subcommands` |
+ | R-587 | IF git, main, copier.yml, a plain vX.Y.Z tag or the origin/main tracking ref is unavailable THEN the release-status reader shall return a line naming what is missing instead of throwing. | implemented | `packages/nana-pack/tests/release-status.test.mjs::names each unavailable release input without throwing` |
+ | R-740 | scaffold-* and adopt-* shall render from the latest v* tag. | untested | v0.6.0 and v0.6.1 are pushed (v0.6.1 on 2026-10-04 at the EARS lane close); nothing in this suite exercises tag-gated rendering (R-848), so the clause is unpinned (lane-close-ruling.md §6). |
+@@ -2481,7 +2481,7 @@ Reads: A-022 · .github/workflows/ci.yml
+ | R-593 | WHEN template acceptance runs, it shall render each language's scaffold before its adopt overlay from the resolved commit SHA, seeding the adopt fixture before overlay. | implemented | `packages/nana-pack/tests/template-acceptance.test.mjs::renders all four modes with the exact resolved SHA and prepares adopt overlays`, `packages/nana-pack/tests/template-acceptance.test.mjs::a dirty template edit is excluded from a SHA render` |
+ | R-594 | The acceptance runner shall return success only when every check in all four language and mode combinations passes, otherwise failing with the language, mode, command, and tool named. | implemented | `packages/nana-pack/tests/template-acceptance.test.mjs::acceptance invokes the exact check command matrix in every combination`, `packages/nana-pack/tests/template-acceptance.test.mjs::map failures report the executable and script`, `packages/nana-pack/tests/template-acceptance.test.mjs::a single adopt mypy failure names its command while later combinations still run`, `packages/nana-pack/tests/template-acceptance.test.mjs::CLI executes from paths with spaces and encoded-looking names and reports missing uvx` |
+ | R-595 | The declared acceptance commands shall match each template's CI check job, except for the documented TypeScript install substitution. | implemented | `packages/nana-pack/tests/template-acceptance.test.mjs::declared commands mirror each template CI check job with the install substitution` |
+-| R-596 | WHEN a contained commit changes the template release surface since the newest release tag and acceptance passes, the release command shall create the next annotated version tag and optionally push only that tag. | implemented | `packages/nana-pack/tests/template-release.test.mjs::green gate creates the next annotated tag and pushes only that tag`, `packages/nana-pack/tests/template-release.test.mjs::red gate and no template diff create no tag`, `packages/nana-pack/tests/template-release.test.mjs::a commit outside origin main is refused`, `packages/nana-pack/tests/template-release.test.mjs::a conflicting remote tag makes tag-only push fail without moving branches`, `packages/nana-pack/tests/template-release.test.mjs::release CLI runs its in-process gate from spaced and percent-looking checkout paths` |
++| R-596 | WHEN a contained commit's tree differs on the template release surface from the newest release tag and acceptance passes, the release command shall create the next annotated version tag and optionally push only that tag. | implemented | `packages/nana-pack/tests/template-release.test.mjs::green gate creates the next annotated tag and pushes only that tag`, `packages/nana-pack/tests/template-release.test.mjs::red gate and no template diff create no tag`, `packages/nana-pack/tests/template-release.test.mjs::a commit outside origin main is refused`, `packages/nana-pack/tests/template-release.test.mjs::a conflicting remote tag makes tag-only push fail without moving branches`, `packages/nana-pack/tests/template-release.test.mjs::release CLI runs its in-process gate from spaced and percent-looking checkout paths` |
+ | R-597 | The root CI workflow shall run the suite on pushes and pull requests and gate the main-branch release job on the success of the suite and install-check jobs. | implemented | `packages/nana-pack/tests/ci-workflow.test.mjs::root CI runs the suite on macOS, Linux, and Windows and gates tag release`, `packages/nana-pack/tests/ci-workflow.test.mjs::main pushes run the full suite on all systems without path filters or issue-writing permissions` |
+ | R-1078 | On main pushes, the root CI workflow shall run the install check in an `install-check` job on `macos-latest` and `windows-latest`, in bash, with its pinned pi installation and version check, timeout and no continue-on-error. | implemented | `packages/nana-pack/tests/ci-workflow.test.mjs::install check is a blocking macOS and Windows job`, `packages/nana-pack/tests/ci-workflow.test.mjs::R-2711: the install check runs on macOS and Windows at the ceiling and the floor pi, every leg installing and checking only its own version, then running the one ungated check step` |
+ | R-686 | The root CI suite job shall check out full history for tests that compare against historical commits. | implemented | `packages/nana-pack/tests/ci-workflow.test.mjs::suite checkout fetches full history for historical-commit tests` |
+@@ -3346,8 +3346,8 @@ Artifact: A-036 · requirements skill · tracked: packages/nana-pack/skills/requ
+ | R-2511 | The identity scan shall report every tracked file whose path or content carries an identity word outside the allowlist. | implemented | `packages/nana-pack/tests/identity-tree.test.mjs::no tracked file outside the allowlist carries an identity word`; `packages/nana-pack/tests/identity-tree.test.mjs::seal: identity word digests` |
+ | R-2512 | WHEN an identity word appears in any case, as a possessive, path segment, hyphen, snake_case or camelCase part, or file name, the identity scan shall report it. | implemented | `packages/nana-pack/tests/identity-scan.test.mjs::the scan finds identity words in every written form` |
+ | R-2513 | IF an allowlisted file's count for any identity word differs from its entry, THEN the identity scan shall report that file. | implemented | `packages/nana-pack/tests/identity-scan.test.mjs::an allowlisted file with one more, one fewer or swapped identity words is reported` |
+-| R-2514 | WHEN a HANDOFF heading starts with "Open for" and a space, the product report shall list that section's entries as asks. | implemented | `packages/nana-pack/tests/product-report.test.mjs::an Open for heading with any name is read as the asks section` |
+-| R-2515 | WHEN a HANDOFF heading starts with "Open for" and a space, the frontier report shall apply its open-tag, misplaced-landed, overdue-date, section-order and read-window checks to that section. | implemented | `packages/nana-pack/tests/frontier.test.mjs::an Open for heading with any name gets every live-section check` |
++| R-2514 | WHEN a HANDOFF heading starts with "Open for" and a space or is named "Open" (case-insensitive, with the shared matcher's accepted suffixes), the product report shall list that section's entries as asks. | implemented | `packages/nana-pack/tests/product-report.test.mjs::an Open or Open for heading is read as the asks section` |
++| R-2515 | WHEN a HANDOFF heading starts with "Open for" and a space or is named "Open" (case-insensitive, with the shared matcher's accepted suffixes), the frontier report shall apply its open-tag, misplaced-landed, overdue-date, section-order and read-window checks to that section. | implemented | `packages/nana-pack/tests/frontier.test.mjs::an Open or Open for heading gets every live-section check` |
+ | R-2516 | — | retired | retired (was 371fee63) |
+ | R-2518 | The identity scan config shall hold only entries pinned by one of the sealed manifests, whose pin recomputes from the tracked bytes. | implemented | `packages/nana-pack/tests/identity-scan.test.mjs::every allowlist entry is byte-pinned` |
+ | R-2519 | IF the identity scan is run with `--write-allowlist`, THEN it shall exit 2 and leave the config's bytes unchanged. | implemented | `packages/nana-pack/tests/identity-scan.test.mjs::the scan refuses to rewrite its allowlist` |
+@@ -3386,7 +3386,7 @@ declared `exempt` with their reasons. Generated and checked by `npm run map` /
+ | R-3840 | WHERE a Python scaffold opts into data checks, it shall contain the pack, starter settings and pytest entry point with a current code map and passing pytest as shipped, absent by default. | implemented | `packages/nana-pack/tests/data-pack.test.mjs::M1 optional Python scaffold ships exactly the opt-in pack` |
+ | R-3841 | The generic data pack shall detect seeded defects in its eight checks and leave the corresponding clean fixtures without error or warning findings. | implemented | `packages/nana-pack/tests/data-pack-land.test.mjs::M2 eight checks detect defects and accept clean fixtures` |
+ | R-3842 | When the entry point inspects a project whose normalizer initialises a file, it shall leave every project byte unchanged and report an explicit error instead of executing unsafe code. | implemented | `packages/nana-pack/tests/data-pack.test.mjs::M3 unsafe normalizer never changes project bytes` |
+-| R-3843 | The shipped pytest entry point shall print findings, fail on errors, pass on warnings and skip with an enable message when settings are absent. | implemented | `packages/nana-pack/tests/data-pack.test.mjs::M4 pytest prints errors and warnings and skips absent settings` |
++| R-3843 | The shipped pytest entry point shall print findings, fail on errors, pass on warnings and skip with an enable message when settings are absent or a message naming the missing configured store when that store is absent. | implemented | `packages/nana-pack/tests/data-pack.test.mjs::M4 pytest prints errors and warnings and skips absent settings`, `packages/nana-pack/tests/data-pack.test.mjs::configured absent store skips by filename while a present duplicate store fails` |
+ | R-3844 | On real-run pattern fixtures, the data pack shall detect crosswalk duplicates, scoped builtin hash identifiers and missing namespace members while accepting disjoint identifier domains, structured provenance and semantically different helpers without suppressions. | implemented | `packages/nana-pack/tests/data-pack.test.mjs::M5 real-run false-positive patterns stay clean without suppressions` |
+ | R-3845 | The optional data pack shall preserve existing pack files during adoption and arrive cleanly through an update from the previous release, including when that release already contains the current template bytes. | implemented | `packages/nana-pack/tests/data-pack.test.mjs::M6 adoption preserves pack files and previous release updates cleanly` |
+ | R-3846 | While committed duplicate keys remain in a live WAL, the pack shall report the duplicate or an explicit WAL database error without changing database or side-file bytes. | implemented | `packages/nana-pack/tests/data-pack.test.mjs::M7 live WAL cannot produce a clean keys verdict` |
+diff --git a/docs/hardening-plan-2026-10-06.md b/docs/hardening-plan-2026-10-06.md
+index 412d21e6..4a9637df 100644
+--- a/docs/hardening-plan-2026-10-06.md
++++ b/docs/hardening-plan-2026-10-06.md
+@@ -147,7 +147,7 @@ Each is self-contained; the seat can start everything in Tranche 1 without them.
+ |---|---|---|---|---|
+ | 4.1 | `copier update` re-syncs Part G (requirement row first; Part G's Requirement cells as a template-updated file the rail reads, Status and Evidence stay project-owned); an update-path test renders the previous tag, updates to HEAD, runs the rail | L3-01 | M | v0.6.0 → HEAD update leaves the rail green |
+ | 4.2 | Template acceptance gate: render both languages × scaffold/adopt, install, run each project's full native check; runs before every tag and in CI (after 1.1); a post-green release job cuts the tag instead of failing main | L8-09, L8-03 | M | Reverting the 10-05 lint fix turns the gate red |
+-| 4.3 | Non-blocking release-status line (template commits since the last tag, main vs origin) in doctor and at land time | L10-11 | S | — |
++| 4.3 | Non-blocking release-status line (template tree changes since the last tag, main vs origin) in doctor and at land time | L10-11 | S | — |
+ | 4.4 | Entry points: keep the distinct routes, align their completion messages (ratify the objective, trust the folder), test each route's declared contract; scaffold and adopt skills gain the ratify step; adopt skills list the real rendered files; `adopt-structure` names its source skill-relative; `nana-setup` and `pi-worker` installed on PATH and doctor-checked | L3-03, G1e-03, G1e-02, G1e-08, G1e-04, L4-11, G1e-07 | S | A fresh render's first session shows no `<the one thing this project is for>` line |
+ | 4.5 | Claim check for skills and the shared section (render-aware: paths, commands, flags) | G1e-01 | M | Re-introducing `map:impact --` in a skill fails it |
+ | 4.6 | Effective post-edit diagnostics: warn when the merged command set is empty or the starter, or when project config is ignored for want of trust; doctor's knowledge row opens and queries the index | L10-12, L3-06 | S | jev-research's empty set reads `!` |
+diff --git a/docs/known-bugs/FEAT-002.md b/docs/known-bugs/FEAT-002.md
+index 9ca1c771..d953cde9 100644
+--- a/docs/known-bugs/FEAT-002.md
++++ b/docs/known-bugs/FEAT-002.md
+@@ -13,7 +13,6 @@
+ - Handoff values (handoff-cap-surrogate plan): the stale pointer's length cap and the one-day constant carry no note of their source, as the coding standards ask.
+ - Handoff cut checks (handoff-cap-surrogate): the independent check ran on the first build only. It held over 11 probes, including pi's own loader and a real session's cut. The second build changed only one test, so nobody re-ran the check. The seat's pairs and that check ran on macOS only.
+ - Frontier checks (frontier-first, plan): nothing runs the checker at a land or in CI. The suite's R-2473 check is the one automatic pin, and only for this repo's file; other projects' files are checked by no suite.
+-- Frontier checks (frontier-first, plan): only the three live names count. The shared seed's Open heading is not Open for the owner, which predates this lane and also applies to the open-tag check.
+ - Frontier checks (frontier-first, plan): no test covers the byte count on a file with Windows line endings. The design counts each earlier line's carriage return.
+ - Frontier checks (frontier-first, plan): the read window copies pi 1.0.2's defaults; pi 1.3.0 keeps them. A pi upgrade that changes them needs the values retuned, and the two seals then fail naming R-2471 and R-2472.
+ - Frontier checks (frontier-first, plan): a single Landed line hundreds of words long is still not flagged; the landed-entry check covers only entries that span lines.
+@@ -32,7 +31,6 @@
+ - Known bugs (known-bugs, final review): in the move's first rule, a named lane with rows but no brief places the line by its own rows before the next named lane's brief is tried. So a tag naming a row-only lane, then a briefed lane, places by the first lane's rows. The move never hit this case.
+ - Known bugs (known-bugs, final review): the size check splits lines on a line feed only, and still passes R-2507. It differs only for a lone carriage return.
+ - Frontier block (session-start-frontier, plan): titles only; item bodies, Where things stand, Landed and the known bugs are not shown, so the startup rule to read HANDOFF.md stays.
+-- Frontier block (session-start-frontier, plan): a seed-shaped file shows no asks, because the seed's `## Open` heading is not an `Open for ` heading (6 of 14 local files).
+ - Frontier block (session-start-frontier, plan): most projects' titles are fallbacks, plain first lines cut at 160 characters rather than at a sentence end.
+ - Frontier block (session-start-frontier, plan): read at session start only; an edit shows at the next start, reload, resume, clear or compaction.
+ - Frontier block (session-start-frontier, plan): the repository root decides, so a sub-project folder with no `.git` of its own reads the enclosing repository's HANDOFF.md.
+diff --git a/packages/nana-pack/README.md b/packages/nana-pack/README.md
+index a64e9560..27897891 100644
+--- a/packages/nana-pack/README.md
++++ b/packages/nana-pack/README.md
+@@ -559,8 +559,11 @@ Tests: `tests/review-round.test.mjs` (rules), `tests/review-ledger.test.mjs`, `t
+ The `nana-frontier-summary` extension and the existing Claude Code objective hook read
+ `HANDOFF.md` from the repository root at every session start. Outside a repository, they read
+ it from the session folder. The bounded block quotes only top-level titles from the first Next
+-section and Open for the owner asks with their tag or no-tag label. The report-only frontier
+-check summary follows those titles.
++section and Open for the owner asks with their tag or no-tag label. Asks headings accept
++`Open for ` followed by any name, or bare `Open`, case-insensitively with the shared section
++matcher's whitespace, parenthesis and em-dash suffixes. The product report uses the same reader;
++all live-section frontier checks apply to both forms. New seeds use `Open for the owner`.
++The report-only frontier check summary follows those titles.
+ For projects without an issues pointer, blocking asks get selection priority, while displayed groups keep Next first and then blocking,
+ optional, parked and untagged asks.
+ 
+@@ -576,7 +579,7 @@ Run the producer directly with:
+ node packages/nana-pack/bin/nana-frontier-summary.mjs --cwd <dir>
+ ```
+ 
+-A project opts into issues when its Open for the owner section has no list item and holds
++A project opts into issues when its Open or Open for section has no list item and holds
+ an `https://github.com/<owner>/<repo>/issues` pointer paragraph. Plain URLs, angle brackets,
+ Markdown links, trailing slashes and query strings work. A GitHub paragraph with an unreadable pointer gets
+ one diagnostic line. Other projects retain the existing block without running gh.
+diff --git a/packages/nana-pack/lib/frontier-check.mjs b/packages/nana-pack/lib/frontier-check.mjs
+index 4a344a51..e6cc32d8 100644
+--- a/packages/nana-pack/lib/frontier-check.mjs
++++ b/packages/nana-pack/lib/frontier-check.mjs
+@@ -6,7 +6,7 @@
+  * @effects none
+  * @errors none; malformed content produces findings or empty sections.
+  */
+-import { ARCHIVE_SECTION_NAMES, HANDOFF_WORD_BUDGET, LIVE_SECTION_NAMES, NEXT_SECTION_NAME, OPEN_SECTION_NAME, OPEN_SECTION_PREFIX, READ_WINDOW_BYTES, READ_WINDOW_LINES, isNamed } from "./frontier-config.mjs";
++import { ARCHIVE_SECTION_NAMES, HANDOFF_WORD_BUDGET, LIVE_SECTION_NAMES, NEXT_SECTION_NAME, OPEN_SECTION_NAME, OPEN_SECTION_PREFIX, READ_WINDOW_BYTES, READ_WINDOW_LINES, isNamed, isOpenSection } from "./frontier-config.mjs";
+ import { splitOpenSection } from "./handoff-asks.mjs";
+ 
+ export const isDate = (value) => {
+@@ -17,6 +17,7 @@ export const isDate = (value) => {
+ };
+ const isHeading = (line) => /^\s{0,3}#{1,6}\s+/.test(line);
+ const isListItem = (line) => /^\s*(?:[-*+]\s+|\d+[.)]\s+)/.test(line);
++const liveSectionName = (title) => isOpenSection(title) ? OPEN_SECTION_PREFIX : LIVE_SECTION_NAMES.find((name) => isNamed(title, name));
+ 
+ export function checkFrontier(text, today) {
+ 	const lines = text.split(/\r\n|\r|\n/);
+@@ -41,6 +42,7 @@ export function checkFrontier(text, today) {
+ 		headingStacks[index] = [...stack];
+ 	}
+ 	const inSection = (index, title) => headingStacks[index]?.some((heading) => isNamed(heading.title, title)) ?? false;
++	const inOpenSection = (index) => headingStacks[index]?.some((heading) => isOpenSection(heading.title)) ?? false;
+ 	const findings = [];
+ 	const add = (line, kind, detail) => findings.push({ line, kind, detail });
+ 	const wordCount = text.trim().split(/\s+/).filter(Boolean).length;
+@@ -74,8 +76,8 @@ export function checkFrontier(text, today) {
+ 			const number = Number(ref[1]);
+ 			if (!nextItems.includes(number)) add(index + 1, "broken-reference", `item ${number} of Next does not resolve`);
+ 		}
+-		if ((inSection(index, NEXT_SECTION_NAME) || inSection(index, OPEN_SECTION_PREFIX)) && /\bLANDED\b/i.test(lines[index])) add(index + 1, "misplaced-landed", "LANDED appears under Next or Open for the owner");
+-		if (inSection(index, NEXT_SECTION_NAME) || inSection(index, OPEN_SECTION_PREFIX)) {
++		if ((inSection(index, NEXT_SECTION_NAME) || inOpenSection(index)) && /\bLANDED\b/i.test(lines[index])) add(index + 1, "misplaced-landed", "LANDED appears under Next or Open for the owner");
++		if (inSection(index, NEXT_SECTION_NAME) || inOpenSection(index)) {
+ 			const dateCue = /\b(?:due|deadline|by|until|verdict\s+on|review\s+on)\b[^;().\n]*?(\d{4}-\d{2}-\d{2})(?:\s*(?:to|through|[-–—])\s*(\d{4}-\d{2}-\d{2}))?/gi;
+ 			for (const due of lines[index].matchAll(dateCue)) {
+ 				const date = due[2] ?? due[1];
+@@ -97,7 +99,7 @@ export function checkFrontier(text, today) {
+ 		const archiveName = ARCHIVE_SECTION_NAMES.find((name) => isNamed(firstArchive.title, name));
+ 		for (const heading of headings) {
+ 			if (heading.index <= firstArchive.index) continue;
+-			const liveName = LIVE_SECTION_NAMES.find((name) => isNamed(heading.title, name));
++			const liveName = liveSectionName(heading.title);
+ 			if (liveName) add(heading.index + 1, "section-order", `${displayName(liveName)} comes after ${archiveName} at line ${firstArchive.index + 1}`);
+ 		}
+ 	}
+@@ -107,7 +109,7 @@ export function checkFrontier(text, today) {
+ 	while ((ending = endings.exec(text))) lineEnds.push(ending.index);
+ 	lineEnds.push(text.length);
+ 	for (const heading of headings) {
+-		const liveName = LIVE_SECTION_NAMES.find((name) => isNamed(heading.title, name));
++		const liveName = liveSectionName(heading.title);
+ 		if (!liveName) continue;
+ 		const endIndex = heading.end < lines.length ? heading.end - 1 : lines.length - 1 - (hasFinalEol ? 1 : 0);
+ 		const end = endIndex + 1;
+diff --git a/packages/nana-pack/lib/frontier-config.mjs b/packages/nana-pack/lib/frontier-config.mjs
+index 1baa7809..b26f8505 100644
+--- a/packages/nana-pack/lib/frontier-config.mjs
++++ b/packages/nana-pack/lib/frontier-config.mjs
+@@ -2,7 +2,7 @@
+  * @module packages/nana-pack/lib/frontier-config.mjs
+  * @purpose Defines the sealed word budget, read window and shared section-name matching for HANDOFF frontier reports.
+  * @inputs none
+- * @outputs HANDOFF_WORD_BUDGET, READ_WINDOW_BYTES, READ_WINDOW_LINES, NEXT_SECTION_NAME, OPEN_SECTION_PREFIX, OPEN_SECTION_NAME, LIVE_SECTION_NAMES, ARCHIVE_SECTION_NAMES, isNamed
++ * @outputs HANDOFF_WORD_BUDGET, READ_WINDOW_BYTES, READ_WINDOW_LINES, NEXT_SECTION_NAME, OPEN_SECTION_PREFIX, BARE_OPEN_SECTION_NAME, OPEN_SECTION_NAME, LIVE_SECTION_NAMES, ARCHIVE_SECTION_NAMES, isNamed, isOpenSection
+  * @effects none
+  * @errors none
+  */
+@@ -17,6 +17,8 @@ export const READ_WINDOW_LINES = 2000;
+ export const NEXT_SECTION_NAME = "Next";
+ /** Contract (R-2514, R-2515): an asks heading starts with this prefix, including its trailing space. */
+ export const OPEN_SECTION_PREFIX = "Open for ";
++/** Contract (R-2514, R-2515): accept existing projects' bare seed heading with isNamed suffixes. */
++export const BARE_OPEN_SECTION_NAME = "Open";
+ /** Chosen: findings use the role-neutral canonical name even when another name appears in a heading. */
+ export const OPEN_SECTION_NAME = "Open for the owner";
+ /** Contract value (R-2470, R-2471): this repo's frontier headings, and the names nana-soul.md uses. */
+@@ -24,6 +26,11 @@ export const LIVE_SECTION_NAMES = ["Where things stand", NEXT_SECTION_NAME, OPEN
+ /** Contract value (R-2470): this repo's archive headings. */
+ export const ARCHIVE_SECTION_NAMES = ["Landed", "Carried residuals"];
+ 
++/** Match both current asks headings and the bare heading shipped to existing projects. */
++export function isOpenSection(title) {
++	return isNamed(title, OPEN_SECTION_PREFIX) || isNamed(title, BARE_OPEN_SECTION_NAME);
++}
++
+ /** Match an exact section name with its accepted suffixes, or a declared trailing-space prefix. */
+ export function isNamed(title, name) {
+ 	const actual = title.trim().toLowerCase();
+diff --git a/packages/nana-pack/lib/handoff-asks.mjs b/packages/nana-pack/lib/handoff-asks.mjs
+index 7b174f92..8d9bbc66 100644
+--- a/packages/nana-pack/lib/handoff-asks.mjs
++++ b/packages/nana-pack/lib/handoff-asks.mjs
+@@ -1,18 +1,18 @@
+ /**
+  * @module packages/nana-pack/lib/handoff-asks.mjs
+- * @purpose Splits HANDOFF's Open for the owner section into raw entries with independent tag and title parses.
++ * @purpose Splits HANDOFF's Open or Open for sections into raw entries with independent tag and title parses.
+  * @inputs HANDOFF Markdown text.
+  * @outputs Ordered ask entries with source lines, frontier tags, and report titles and bodies.
+  * @effects none
+  * @errors None; absent sections and unparseable tags or titles yield empty results.
+  */
+-import { OPEN_SECTION_PREFIX, isNamed } from "./frontier-config.mjs";
++import { isOpenSection } from "./frontier-config.mjs";
+ import { scanListSections } from "./markdown-list-sections.mjs";
+ export const TAG = /\[(blocking|optional|parked),\s*since\s+(\d{4}-\d{2}-\d{2})\]/i;
+ const TITLE = /^\s*(?:[-*+]\s+|\d+[.)]\s+)\*\*\[(blocking|optional|parked),\s*since\s+(\d{4}-\d{2}-\d{2})\]\s+(.+?)\.\*\*(.*)$/i;
+ 
+ export function splitOpenSection(text) {
+-  const sections = scanListSections(text, { headingMatches: (title) => isNamed(title, OPEN_SECTION_PREFIX) });
++  const sections = scanListSections(text, { headingMatches: isOpenSection });
+   return sections.flatMap((section) => section.entries.map((entry) => {
+     const tagMatch = TAG.exec(entry.lines.join(" "));
+     const titleMatch = TITLE.exec(entry.lines[0]);
+diff --git a/packages/nana-pack/lib/handoff-issues.mjs b/packages/nana-pack/lib/handoff-issues.mjs
+index 87c9e2e8..04740a81 100644
+--- a/packages/nana-pack/lib/handoff-issues.mjs
++++ b/packages/nana-pack/lib/handoff-issues.mjs
+@@ -7,14 +7,14 @@
+  * @errors Missing gh, timeout, nonzero exit, organization authors and unreadable data become one status line.
+  */
+ import { performance } from "node:perf_hooks";
+-import { OPEN_SECTION_PREFIX, isNamed } from "./frontier-config.mjs";
++import { isOpenSection } from "./frontier-config.mjs";
+ import { ISSUES_FETCH_CAP, ISSUES_READ_LIMIT_MS, ISSUES_WRITE_RESERVE_MS } from "./frontier-summary-config.mjs";
+ import { ghFromEnvironment, ghResult } from "./gh-runner.mjs";
+ import { scanListSections } from "./markdown-list-sections.mjs";
+ 
+ /** List entries always win over a pointer; fenced examples never opt a project in. */
+ export function issuesPointer(text) {
+-	const sections = scanListSections(text, { headingMatches: (title) => isNamed(title, OPEN_SECTION_PREFIX) });
++	const sections = scanListSections(text, { headingMatches: isOpenSection });
+ 	if (!sections.length || sections.some((section) => section.entries.length)) return null;
+ 	const body = sections.map((section) => section.body).join("\n");
+ 	if (!body.includes("github.com")) return null;
+diff --git a/packages/nana-pack/lib/release-status.mjs b/packages/nana-pack/lib/release-status.mjs
+index ed9ea087..26009465 100644
+--- a/packages/nana-pack/lib/release-status.mjs
++++ b/packages/nana-pack/lib/release-status.mjs
+@@ -2,7 +2,7 @@
+  * @module packages/nana-pack/lib/release-status.mjs
+  * @purpose Report local release lag and main divergence without changing Git state.
+  * @inputs A repository path and an injectable `(cwd, args) => spawnSync-result` runner.
+- * @outputs Release line, tag, template commit count, ahead/behind counts, and missing inputs.
++ * @outputs Release line, tag, template tree-change flag, ahead/behind counts, and missing inputs.
+  * @effects process (spawns read-only git)
+  * @errors Missing or failed Git inputs become a status line and never escape as throws.
+  */
+@@ -31,12 +31,15 @@ export function selectReleaseTag(tags) {
+ 	return numeric[0] ?? null;
+ }
+ 
+-/** Parse a successful Git commit count. */
+-export function countTemplateCommits(output) {
+-	const text = String(output).trim();
+-	if (!/^\d+$/.test(text)) return null;
+-	const count = Number(text);
+-	return Number.isSafeInteger(count) ? count : null;
++/** Compare release trees; exit 1 means changed, while every other failure stays unavailable. */
++export function releaseSurfaceDiff({ repo, tag, sha, runGit = defaultRunGit }) {
++	try {
++		const result = runGit(repo, ["diff", "--quiet", tag, sha, "--", ...RELEASE_SURFACE]);
++		if (!result?.error && (result?.status === 0 || result?.status === 1)) return { changed: result.status === 1, error: null };
++		return { changed: null, error: String(result?.stderr || result?.error?.message || "git command failed").trim() };
++	} catch (error) {
++		return { changed: null, error: error?.message ?? "git command failed" };
++	}
+ }
+ 
+ function invoke(runGit, repo, args) {
+@@ -57,7 +60,7 @@ function invoke(runGit, repo, args) {
+ export function releaseStatus({ repo, runGit = defaultRunGit }) {
+ 	const missing = [];
+ 	let tag = null;
+-	let templateCommits = null;
++	let templateChanged = null;
+ 	let ahead = null;
+ 	let behind = null;
+ 	let mainAvailable = false;
+@@ -85,10 +88,10 @@ export function releaseStatus({ repo, runGit = defaultRunGit }) {
+ 					tag = selectReleaseTag(refs.text.split(/\r?\n/).filter(Boolean));
+ 					if (!tag) missing.push("plain vX.Y.Z release tag unavailable");
+ 					else {
+-						const count = invoke(runGit, repo, ["rev-list", "--count", `${tag}..${RELEASE_BRANCH_REF}`, "--", ...RELEASE_SURFACE]);
+-						templateCommits = count.ok ? countTemplateCommits(count.text) : null;
+-						if (templateCommits === null) missing.push(`template commit count unavailable${count.ok ? "" : ` (${count.text})`}`);
+-						else templateDetail = `${templateCommits} template commit${templateCommits === 1 ? "" : "s"} since ${tag}`;
++						const diff = releaseSurfaceDiff({ repo, tag, sha: RELEASE_BRANCH_REF, runGit });
++						templateChanged = diff.changed;
++						if (templateChanged === null) missing.push(`template tree difference unavailable (${diff.error})`);
++						else templateDetail = `${templateChanged ? "template changes" : "no template change"} since ${tag}`;
+ 					}
+ 				}
+ 			}
+@@ -113,5 +116,5 @@ export function releaseStatus({ repo, runGit = defaultRunGit }) {
+ 	if (originDetail) clauses.push(originDetail);
+ 	else if (!originAvailable) clauses.push("origin/main status unavailable");
+ 	if (missing.length) clauses.push(`missing: ${missing.join("; ")}`);
+-	return { line: clauses.join("; ") || "release status unavailable", tag, templateCommits, ahead, behind, missing };
++	return { line: clauses.join("; ") || "release status unavailable", tag, templateChanged, ahead, behind, missing };
+ }
+diff --git a/packages/nana-pack/tests/data-pack.test.mjs b/packages/nana-pack/tests/data-pack.test.mjs
+index 228ec1d8..c0bb70fb 100644
+--- a/packages/nana-pack/tests/data-pack.test.mjs
++++ b/packages/nana-pack/tests/data-pack.test.mjs
+@@ -2,7 +2,7 @@
+  * @module packages/nana-pack/tests/data-pack.test.mjs
+  * @purpose Exercise data-pack release acceptance and expose its bounded Python fixture runner.
+  * @inputs Current template sources, Copier, uv and the acceptance runner.
+- * @outputs Seven PASS/FAIL verdicts and the public py fixture runner.
++ * @outputs Eight PASS/FAIL verdicts and the public py fixture runner.
+  * @effects disk (temporary fixtures), process (bounded synchronous Python and Copier children).
+  * @errors Any failed assertion sets exit status 1.
+  */
+@@ -50,6 +50,29 @@ check("M1 optional Python scaffold ships exactly the opt-in pack", () => {
+   const before = fs.readFileSync(path.join(off, "tests/test_smoke.py"), "utf8");
+   assert.equal(fs.readFileSync(path.join(on, "tests/test_smoke.py"), "utf8"), before);
+ });
++// req: R-3843
++check("configured absent store skips by filename while a present duplicate store fails", () => {
++  const dest = render("absent-store", ["data_checks=true"]);
++  fs.writeFileSync(path.join(dest, "data-checks.json"), JSON.stringify({
++    project_root: ".", source_globs: ["src/**/*.py"], databases: [{ label: "fixture", path: "fixture.sqlite" }],
++    identifiers: { item_id: "INTEGER" }, keys: [{ db: "fixture", table: "items", columns: ["item_id"] }],
++    normalizer: {}, connectors: { network_patterns: [], network_modules: [], db_modules: [] },
++    lineage: { report_dirs: [], extensions: [], provenance_key: "provenance", required_fields: ["input_db"] },
++  }));
++  const pytest = () => spawnSync("uvx", ["--with", "pytest", "pytest", "-o", "addopts=", "-rs", "tests/test_data_checks.py"], {
++    cwd: dest, encoding: "utf8", timeout: 180_000, env: { ...process.env, PYTHONDONTWRITEBYTECODE: "1" },
++  });
++  const absent = pytest();
++  assert.equal(absent.status, 0, `${absent.stdout}${absent.stderr}`);
++  assert.match(absent.stdout, /1 skipped/);
++  assert.match(absent.stdout, /Data checks require missing database: fixture\.sqlite/);
++  assert(!fs.existsSync(path.join(dest, "fixture.sqlite")));
++  run("uvx", ["--with", "pytest", "python", "-c", "import sqlite3; c=sqlite3.connect('fixture.sqlite'); c.execute('CREATE TABLE items(item_id INTEGER)'); c.executemany('INSERT INTO items VALUES (?)', [(1,), (1,)]); c.commit(); c.close()"], dest);
++  const present = pytest();
++  assert.equal(present.status, 1, `${present.stdout}${present.stderr}`);
++  assert.match(present.stdout, /1 duplicated key values/);
++  assert.doesNotMatch(present.stdout, /1 skipped/);
++});
+ // req: R-3842
+ check("M3 unsafe normalizer never changes project bytes", () => { py("readonly"); });
+ // req: R-3843
+diff --git a/packages/nana-pack/tests/frontier-golden.test.mjs b/packages/nana-pack/tests/frontier-golden.test.mjs
+index c09c502f..7a34316f 100644
+--- a/packages/nana-pack/tests/frontier-golden.test.mjs
++++ b/packages/nana-pack/tests/frontier-golden.test.mjs
+@@ -64,7 +64,7 @@ fs.writeFileSync(fakeGh, `process.stdout.write(JSON.stringify([{number:1,title:"
+ const worlds = [
+ 	{ name: "issues", cwd: world("frontier-golden-issues", "## Next\nLocal pointer.\n## Open for the owner\nhttps://github.com/example/project/issues\n"), env: { [GH_COMMAND_ENV]: JSON.stringify([process.execPath, fakeGh]) } },
+ 	{ name: "full", cwd: world("frontier-golden-full", "## Next\n1. **Build the path.** body\n## Open for the owner\n- **[blocking, since 2026-10-01] Choose now.** body\n"), env: {} },
+-	{ name: "seed", cwd: world("frontier-golden-seed", "## Where things stand\n\n## Next\n- Fill this in.\n\n## Open\n- Fill this in.\n"), env: {} },
++	{ name: "seed", cwd: world("frontier-golden-seed", "## Where things stand\n\n## Next\n- Fill this in.\n\n## Open for the owner\n- Fill this in.\n"), env: {} },
+ 	{ name: "CRLF", cwd: world("frontier-golden-crlf", "## Next\r\n- Windows line\r\n"), env: {} },
+ 	{ name: "unreadable", cwd: world("frontier-golden-unreadable", "x", { unreadable: true }), env: {} },
+ 	{ name: "missing", cwd: world("frontier-golden-missing", null), env: {} },
+diff --git a/packages/nana-pack/tests/frontier-summary.test.mjs b/packages/nana-pack/tests/frontier-summary.test.mjs
+index 50cbf398..3de37e72 100644
+--- a/packages/nana-pack/tests/frontier-summary.test.mjs
++++ b/packages/nana-pack/tests/frontier-summary.test.mjs
+@@ -69,14 +69,14 @@ const lines = (text) => text?.split("\n") ?? [];
+ 	let at = -1;
+ 	const ordered = expectedInOrder.every((needle) => { const next = main.indexOf(needle, at + 1); if (next < 0) return false; at = next; return true; });
+ 	const withoutPath = (value) => value.replace(/^Read from .* at session start\./m, "Read from <path> at session start.");
+-	const crlf = block("## Next\r\n1. **CRLF title.** body\r\n## Open for the owner\r\n- **[optional, since 2026-10-01] CRLF ask.** body\r\n").text;
+-	const lf = block("## Next\n1. **CRLF title.** body\n## Open for the owner\n- **[optional, since 2026-10-01] CRLF ask.** body\n").text;
++	const crlf = block("## Next\r\n1. **CRLF title.** body\r\n## oPeN \t\r\n- **[optional, since 2026-10-01] CRLF ask.** body \t").text;
++	const lf = block("## Next\n1. **CRLF title.** body\n## oPeN \t\n- **[optional, since 2026-10-01] CRLF ask.** body \t").text;
+ 	const bom = block(`\uFEFF## Next\n- BOM title\n`).text;
+ 	const plainBom = block("## Next\n- BOM title\n").text;
+ 	const ok = ordered && !main.includes("nested item") && !main.includes("not live") && !main.includes("fenced") &&
+ 		fixtures[1].includes("- Plain bullet title") && fixtures[2].split("- Nested heading item").length === 2 && !fixtures[2].includes("Archived item") &&
+ 		fixtures[3].includes("[blocking, since 2026-10-01] Tagged without title") && !fixtures[4].includes("fenced only") &&
+-		fixtures[5].includes("Open for the owner: none found.") && fixtures[6].includes("Next: none found.") && fixtures[6].includes("Open for the owner: none found.") &&
++		fixtures[5].includes("- [no tag] seed item") && !fixtures[5].includes("Open for the owner: none found.") && fixtures[6].includes("Next: none found.") && fixtures[6].includes("Open for the owner: none found.") &&
+ 		withoutPath(crlf) === withoutPath(lf) && withoutPath(bom) === withoutPath(plainBom);
+ 	// req: R-2607
+ 	check("R-2607: Next titles and ask tags and titles are listed in block order, and nested items, fences and other sections are not", ok, main ?? "null");
+diff --git a/packages/nana-pack/tests/frontier.test.mjs b/packages/nana-pack/tests/frontier.test.mjs
+index b8c03531..bb7c5b40 100644
+--- a/packages/nana-pack/tests/frontier.test.mjs
++++ b/packages/nana-pack/tests/frontier.test.mjs
+@@ -32,22 +32,22 @@ const run = (file, today = "2026-10-06") => {
+ {
+ 	const dir = tmpDir(path.join(os.tmpdir(), "nana-frontier-open-prefix-"));
+ 	const findingKinds = [];
+-	for (const name of ["Avery", "Rowan"]) {
+-		const file = path.join(dir, `${name}.md`);
++	for (const [index, heading] of ["Open for Avery", "Open for Rowan", "Open", "oPeN (notes)", "OPEN—notes", "Open notes"].entries()) {
++		const file = path.join(dir, `${index}.md`);
+ 		const lines = [
+ 			"## Landed",
+ 			"- archived",
+-			`## Open for ${name}\t`,
++			`## ${heading} \t`,
+ 			"- LANDED; deadline 2026-10-05.",
+ 			...Array(READ_WINDOW_LINES + 1).fill("continuation "),
+ 		];
+-		fs.writeFileSync(file, lines.join("\r\n"));
++		fs.writeFileSync(file, lines.join(index % 2 ? "\r\n" : "\n").trimEnd() + " \t");
+ 		const output = run(file).stdout;
+ 		findingKinds.push([...new Set([...output.matchAll(/: ([a-z-]+):/g)].map((match) => match[1]))].sort());
+ 	}
+ 	const required = ["open-tag", "misplaced-landed", "overdue-date", "section-order", "read-window"];
+ 	// req: R-2515
+-	check("an Open for heading with any name gets every live-section check", JSON.stringify(findingKinds[0]) === JSON.stringify(findingKinds[1]) && required.every((kind) => findingKinds[0].includes(kind)), JSON.stringify(findingKinds));
++	check("an Open or Open for heading gets every live-section check", findingKinds.every((kinds) => JSON.stringify(kinds) === JSON.stringify(findingKinds[0]) && required.every((kind) => kinds.includes(kind))), JSON.stringify(findingKinds));
+ 	fs.rmSync(dir, { recursive: true, force: true });
+ }
+ 
+diff --git a/packages/nana-pack/tests/land-merge.test.mjs b/packages/nana-pack/tests/land-merge.test.mjs
+index 5527a596..78b7673c 100644
+--- a/packages/nana-pack/tests/land-merge.test.mjs
++++ b/packages/nana-pack/tests/land-merge.test.mjs
+@@ -240,7 +240,7 @@ check("successful merge prints post-merge release status and divergence", () =>
+ 	const bare = path.join(root, "origin.git"); git(root, "init", "--bare", bare); git(main, "remote", "add", "origin", bare); git(main, "push", "-u", "origin", "main");
+ 	const feature = tree(main, "integration"); commit(feature, "templates/new", "new\n", "template change");
+ 	const out = runLand({ tree: feature, main, suite: "canonical", reviewed: [], runCommand: () => ({ status: 0 }) });
+-	assert.equal(out.code, 0, out.text); assert.match(out.text, /release status: .*1 template commit.*v0\.1\.0.*main 1 ahead.*origin/i);
++	assert.equal(out.code, 0, out.text); assert.match(out.text, /release status: .*template changes since v0\.1\.0.*main 1 ahead.*origin/i);
+ });
+ // req: R-588 R-1007
+ check("release status failure after merge keeps success code and output", () => {
+diff --git a/packages/nana-pack/tests/product-report.test.mjs b/packages/nana-pack/tests/product-report.test.mjs
+index 2ed17e6c..d69850f7 100644
+--- a/packages/nana-pack/tests/product-report.test.mjs
++++ b/packages/nana-pack/tests/product-report.test.mjs
+@@ -130,13 +130,17 @@ try {
+   });
+   await withinCaseLimit("list asks and failed issue read", async () => {
+     const repo = fixture("pages-legacy"); let calls = 0;
+-    fs.writeFileSync(path.join(repo.root, "HANDOFF.md"), "## Open for Avery (notes)\n- **[optional, since 2026-10-10] Fixture question.**\n");
+     const after = path.join(temp, "pages-legacy.html");
+-    await generateReport({ root: repo.root, out: after, readIssues: () => { calls++; throw new Error("must not call"); } });
+-    const drawn = renderHtmlAt(fs.readFileSync(after, "utf8"), "#decisions");
++    const views = [];
++    for (const heading of ["Open for Avery (notes)", "Open", "oPeN (notes)", "OPEN—notes", "Open notes"]) {
++      fs.writeFileSync(path.join(repo.root, "HANDOFF.md"), `## ${heading} \t\r\n- **[optional, since 2026-10-10] Fixture question.** \t`);
++      await generateReport({ root: repo.root, out: after, readIssues: () => { calls++; throw new Error("must not call"); } });
++      views.push(renderHtmlAt(fs.readFileSync(after, "utf8"), "#decisions"));
++    }
++    const drawn = views[0];
+     const card = drawn.nodes.find(node => node.tag === "article" && node.children.some(child => child.tag === "h3" && child.textContent === "Fixture question"));
+     // req: R-2514
+-    check("an Open for heading with any name is read as the asks section", calls === 0 && drawn.model.asks.some(ask => ask.title === "Fixture question"));
++    check("an Open or Open for heading is read as the asks section", calls === 0 && views.every(view => view.model.asks.some(ask => ask.title === "Fixture question")));
+     // req: R-2983
+     check("R-2983: list-ask Decisions drawing matches main's captured text", card?.children[0]?.tag === "h3" && card.children.map(node => node.textContent).join("\n") === "Fixture question\nKind: optional\nSince: 2026-10-10\nAsk: ");
+     fs.writeFileSync(path.join(repo.root, "HANDOFF.md"), "## Open for the owner\nhttps://github.com/example-org/example-repo/issues\n");
+diff --git a/packages/nana-pack/tests/release-status.test.mjs b/packages/nana-pack/tests/release-status.test.mjs
+index 093ef173..ed7fcd93 100644
+--- a/packages/nana-pack/tests/release-status.test.mjs
++++ b/packages/nana-pack/tests/release-status.test.mjs
+@@ -28,10 +28,12 @@ const commit = (dir, file, text, message) => { const target = path.join(dir, fil
+ const origin = (root, dir) => { const bare = path.join(root, "origin.git"); git(root, "init", "--bare", bare); git(dir, "remote", "add", "origin", bare); git(dir, "push", "-u", "origin", "main"); return bare; };
+ 
+ // req: R-584
+-check("counts only template-surface commits after the highest tag", () => {
++check("reports only template-surface tree changes after the highest tag", () => {
+   const root = tmpDir(path.join(os.tmpdir(), "release-surface-")); const dir = repo(root); git(dir, "tag", "v0.1.0");
+   commit(dir, "templates/x", "one\n", "template change"); commit(dir, "copier.yml", "_subdirectory: templates/{{ language }}/template\n# two\n", "copier change"); commit(dir, "README.md", "docs\n", "docs change");
+-  const status = releaseStatus({ repo: dir }); assert.equal(status.tag, "v0.1.0"); assert.equal(status.templateCommits, 2); assert.match(status.line, /2 template commits?.*v0\.1\.0/);
++  const status = releaseStatus({ repo: dir }); assert.equal(status.tag, "v0.1.0"); assert.equal(status.templateChanged, true); assert.match(status.line, /template changes since v0\.1\.0/);
++  git(dir, "revert", "--no-edit", "HEAD~1", "HEAD~2");
++  const reverted = releaseStatus({ repo: dir }); assert.equal(reverted.templateChanged, false); assert.match(reverted.line, /no template change since v0\.1\.0/);
+ });
+ // req: R-584
+ check("selects the highest plain numeric release tag, not a prerelease or nearest tag", () => {
+@@ -52,7 +54,7 @@ check("uses only the release reader's allowed read-only Git subcommands", () =>
+   const root = tmpDir(path.join(os.tmpdir(), "release-allowlist-")); const dir = repo(root); origin(root, dir); git(dir, "tag", "v0.1.0");
+   const calls = []; const recording = (cwd, args) => { calls.push(args); return execFileSync("git", args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }) ? { status: 0, stdout: execFileSync("git", args, { cwd, encoding: "utf8" }), stderr: "" } : { status: 0, stdout: "", stderr: "" }; };
+   releaseStatus({ repo: dir, runGit: recording });
+-  const allowed = new Set(["rev-parse", "cat-file", "for-each-ref", "rev-list"]); assert(calls.length > 0);
++  const allowed = new Set(["rev-parse", "cat-file", "for-each-ref", "rev-list", "diff"]); assert(calls.length > 0);
+   for (const args of calls) assert(allowed.has(args[0]), `unexpected git subcommand ${args[0]}`);
+ });
+ // req: R-587
+diff --git a/packages/nana-pack/tests/template-release.test.mjs b/packages/nana-pack/tests/template-release.test.mjs
+index bd9d1439..a0332ce6 100644
+--- a/packages/nana-pack/tests/template-release.test.mjs
++++ b/packages/nana-pack/tests/template-release.test.mjs
+@@ -57,6 +57,10 @@ check("red gate and no template diff create no tag", () => {
+   const plain = setup("plain"); let calls = 0; const logs = [];
+   assert.equal(runRelease({ repo: plain.repo, gate: () => { calls++; return 0; }, log: (line) => logs.push(line) }), 0);
+   assert.equal(calls, 0); assert.match(logs.join("\n"), /nothing to release/);
++  const reverted = setup("reverted"); change(reverted.repo); git(reverted.repo, "revert", "--no-edit", "HEAD"); git(reverted.repo, "push", "origin", "main");
++  logs.length = 0;
++  assert.equal(runRelease({ repo: reverted.repo, gate: () => { calls++; return 0; }, log: (line) => logs.push(line) }), 0);
++  assert.equal(calls, 0); assert.deepEqual(logs, ["nothing to release"]); assert.equal(git(reverted.repo, "tag", "--points-at", "HEAD"), "");
+   const red = setup("red"); change(red.repo); git(red.repo, "push", "origin", "main"); calls = 0;
+   assert.equal(runRelease({ repo: red.repo, gate: () => { calls++; return 1; }, log: () => {} }), 1);
+   assert.equal(calls, 1); assert.equal(git(red.repo, "tag", "--points-at", "HEAD"), "");
+diff --git a/packages/nana-setup/README.md b/packages/nana-setup/README.md
+index 35d4fe24..37c864f2 100644
+--- a/packages/nana-setup/README.md
++++ b/packages/nana-setup/README.md
+@@ -253,7 +253,7 @@ Doctor's `pi executable` row checks `pi --version` and names the shared install
+ 
+ Install's dry run decides which ✗ rows doctor's last line gives to `nana-setup install`, and doctor lists the rest by hand. `PATH resolves pi-review` goes to install when the bin folder is already on PATH and no earlier PATH entry holds a pi-review; otherwise doctor lists it by hand. The dry run writes nothing. When install refuses the home, doctor prints `<n> missing — nana-setup install will not run until this is fixed: <first refusal line>`.
+ 
+-Doctor's `release status` row is informational (·). It counts template commits on main since the highest plain vX.Y.Z tag and compares main with origin/main as of the last fetch. It never fetches; the owner decides when to tag and push. The shared reader exports `selectReleaseTag` and `countTemplateCommits` for later release gates.
++Doctor's `release status` row is informational (·). It reports `template changes since <tag>` or `no template change since <tag>` from the tree difference on templates/ and copier.yml between the highest plain vX.Y.Z tag and main, and compares main with origin/main as of the last fetch. It never fetches; the owner decides when to tag and push. The shared reader exports `selectReleaseTag` and `releaseSurfaceDiff` for release gates.
+ 
+ ## Known limits
+ 
+diff --git a/scripts/template-release.mjs b/scripts/template-release.mjs
+index fd7320c0..665e491c 100644
+--- a/scripts/template-release.mjs
++++ b/scripts/template-release.mjs
+@@ -9,7 +9,7 @@
+ import { spawnSync } from "node:child_process";
+ import { realpathSync } from "node:fs";
+ import { fileURLToPath } from "node:url";
+-import { RELEASE_BRANCH_REF, RELEASE_REMOTE_REF, RELEASE_SURFACE, RELEASE_TAG_PATTERN, selectReleaseTag } from "../packages/nana-pack/lib/release-status.mjs";
++import { RELEASE_REMOTE_REF, RELEASE_TAG_PATTERN, releaseSurfaceDiff, selectReleaseTag } from "../packages/nana-pack/lib/release-status.mjs";
+ import { runAcceptance } from "./template-acceptance.mjs";
+ 
+ const defaultGit = (cwd, args) => spawnSync("git", args, { cwd, encoding: "utf8" });
+@@ -40,9 +40,9 @@ export function runRelease({ repo, ref = "HEAD", push = false, runGit = defaultG
+   if (!tags.ok) { log(`release failed: ${tags.error}`); return 1; }
+   const latest = selectReleaseTag(tags.out.split(/\r?\n/).filter(Boolean));
+   if (!latest) { log("release failed: no plain version tag exists"); return 1; }
+-  const count = call(runGit, repo, ["rev-list", "--count", `${latest}..${sha}`, "--", ...RELEASE_SURFACE]);
+-  if (!count.ok || !/^\d+$/.test(count.out)) { log("release failed: template commit count unavailable"); return 1; }
+-  if (Number(count.out) === 0) { log("nothing to release"); return 0; }
++  const diff = releaseSurfaceDiff({ repo, tag: latest, sha, runGit });
++  if (diff.changed === null) { log(`release failed: template tree difference unavailable (${diff.error})`); return 1; }
++  if (!diff.changed) { log("nothing to release"); return 0; }
+   const accepted = gate(repo, sha);
+   if (accepted !== 0) { log("release failed: template acceptance gate failed"); return 1; }
+   const [major, minor, patch] = latest.slice(1).split(".").map(Number);
+diff --git a/templates/_shared/HANDOFF.md b/templates/_shared/HANDOFF.md
+index a2771940..370648b2 100644
+--- a/templates/_shared/HANDOFF.md
++++ b/templates/_shared/HANDOFF.md
+@@ -8,7 +8,7 @@ Read `OBJECTIVE.md` first.*
+ 
+ - <what is true right now — replace this line>
+ 
+-## Open
++## Open for the owner
+ 
+ 1. <the first unresolved question, and who owns it — replace this line>
+ 
+diff --git a/templates/python/template/docs/code-map.md.jinja b/templates/python/template/docs/code-map.md.jinja
+index b9763e92..5968ad72 100644
+--- a/templates/python/template/docs/code-map.md.jinja
++++ b/templates/python/template/docs/code-map.md.jinja
+@@ -62,7 +62,7 @@ The suite. Its root is layerExempt, so a test may import any layer (G-007) - but
+ - **inputs** — data-checks.json beside the project root
+ - **outputs** — a findings table and pytest pass, fail or skip
+ - **effects** — disk (immutable data and source reads)
+-- **errors** — pytest failure on any error finding; skip when settings are absent
++- **errors** — pytest failure on any error finding; skip when settings or a database are absent
+ - **callers** — —
+ - **callees** — —
+ 
+diff --git a/templates/python/template/tests/{% if data_checks %}test_data_checks.py{% endif %} b/templates/python/template/tests/{% if data_checks %}test_data_checks.py{% endif %}
+index 0c53761d..ee9b1e13 100644
+--- a/templates/python/template/tests/{% if data_checks %}test_data_checks.py{% endif %}	
++++ b/templates/python/template/tests/{% if data_checks %}test_data_checks.py{% endif %}	
+@@ -3,7 +3,7 @@
+ @inputs data-checks.json beside the project root
+ @outputs a findings table and pytest pass, fail or skip
+ @effects disk (immutable data and source reads)
+-@errors pytest failure on any error finding; skip when settings are absent
++@errors pytest failure on any error finding; skip when settings or a database are absent
+ """
+ 
+ from pathlib import Path
+@@ -17,7 +17,11 @@ def test_data_checks() -> None:
+     settings = Path(__file__).resolve().parents[1] / "data-checks.json"
+     if not settings.exists():
+         pytest.skip("Enable data checks: add data-checks.json at the project root.")
+-    findings = run_all(load_settings(settings))
++    manifest = load_settings(settings)
++    for database in manifest["databases"]:
++        if not (Path(manifest["project_root"]) / database["path"]).exists():
++            pytest.skip(f"Data checks require missing database: {database['path']}")
++    findings = run_all(manifest)
+     table = format_findings(findings)
+     print(table)
+     assert not any(f["severity"] == "error" for f in findings), table

@@ -1,0 +1,676 @@
+diff --git a/OBJECTIVE.md b/OBJECTIVE.md
+index f9bf740f..f62e1c68 100644
+--- a/OBJECTIVE.md
++++ b/OBJECTIVE.md
+@@ -5,7 +5,7 @@
+ 
+ **Objective (since 2026-11-09):** nana-pi is a thinking partner with a crew: the owner says what they want once, the seat turns that intent into small lanes that builders from the owner's roster run without the owner watching, and nothing reaches main until a reviewer from another model family accepts it and CI passes. What the owner and the seat agree lives in the tools that act at that moment, the same kit carries this loop to any project, and everything else must earn its place by use (the owner adopted this definition on 2026-11-09 with "Defaults", decision D1; it replaces the 2026-11-02 wording).
+ 
+-**Current priority (since 2026-11-08):** reduce nana-pi: cut machinery that does not earn its cost while keeping the core lane process, setup, the pack and templates working, using the na-na experiments as evidence (the owner, 2026-11-07: "start doing a reduction process on nana-pi, I want to cut down the extra unnecessary machineries while maintaining the core functionality and capability"; the owner adopted the seat roadmap on 2026-11-08: "Go with your recommendations", and the rethink train on 2026-11-09: "Defaults"). Order: the agents trim, waking, helper start, Cut A, the validation-first text and Cut B (memory factory) landed or landing on 2026-11-09; then a review-tool fix card, a replay of the lost rounds and fast checks when a builder stops, the CI waiter fixes, the code map and requirements tree generated instead of committed, the two test diets under the test-keep rule, the pre-push leak hook, the knowledge lookup trial, records out of the repo, and a structure pass. A build may start once the previous lane has LAND and green lane CI. Measures: median lane hours from first build to land, and net code lines removed from packages, apps, scripts and templates since 2026-11-07, excluding vendored files. Review on: 2026-11-22. (Previous priority, 2026-11-02 to 2026-11-08: craft each role's context by design, measured by drop tests; the owner replaced it with reduction before its 2026-11-16 review, and its context work continues as the helper-start step.)
++**Current priority (since 2026-11-08):** reduce nana-pi: cut machinery that does not earn its cost while keeping the core lane process, setup, the pack and templates working, using the na-na experiments as evidence (the owner, 2026-11-07: "start doing a reduction process on nana-pi, I want to cut down the extra unnecessary machineries while maintaining the core functionality and capability"; the owner adopted the seat roadmap on 2026-11-08: "Go with your recommendations", and the rethink train on 2026-11-09: "Defaults"). Order: the agents trim, waking, helper start, Cut A, the validation-first text and Cut B (memory factory) landed or landing on 2026-11-09; then a review-tool fix card, a replay of the lost rounds and fast checks when a builder stops, the CI waiter fixes, the code map and requirements tree generated instead of committed, the two test diets under the test-keep rule, the pre-push leak hook, the knowledge comparison, records out of the repo, and a structure pass. A build may start once the previous lane has LAND and green lane CI. Measures: median lane hours from first build to land, and net code lines removed from packages, apps, scripts and templates since 2026-11-07, excluding vendored files. Review on: 2026-11-22. (Previous priority, 2026-11-02 to 2026-11-08: craft each role's context by design, measured by drop tests; the owner replaced it with reduction before its 2026-11-16 review, and its context work continues as the helper-start step.)
+ 
+ ## Rules
+ 
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index ab9f7912..8e865d6b 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -835,7 +835,7 @@ Reads: A-061 · packages/nana-pack/bin/pi-worker.mjs
+ | R-4003 | WHEN a checked lane has tracked or untracked changes, pi-worker shall report `uncommitted` with bounded path output instead of running its lane script. | implemented | `packages/nana-pack/tests/lane-checks.test.mjs::R-4003: tracked and untracked changes fail before the lane script runs` |
+ | R-4004 | WHEN a pi lane check reports `fail` or `uncommitted` and the attempt has a session file, pi-worker shall resume that session once with closed stdin, the failing name and bounded output, under the same watchdog limits, instruct it to fix its own change without editing checks, tests, checker scripts or their configuration to pass (stopping and reporting a suspected wrong check instead), then print the resume commits' changed files without rename detection (both paths of a rename) and record that list with the resume and re-check result. | implemented | `packages/nana-pack/tests/lane-checks.test.mjs::R-4004: one same-session resume repairs a named failure or dirty single-quote test and commits a clean passing tip`, `packages/nana-pack/tests/lane-checks.test.mjs::resume rename diagnostics list both test paths` |
+ | R-4005 | WHEN the resumed builder leaves a second lane-check failure, pi-worker shall end the build as failed without another resume. | implemented | `packages/nana-pack/tests/lane-checks.test.mjs::R-4005: a second failure ends the build without a second resume` |
+-| R-4006 | WHEN a stop signal arrives during lane checks, pi-worker shall stop the whole check process tree through the shared relay, wait for the relay's exit up to its signal grace plus backstop before ending the build (recording a relay exit error if that bound expires), finish any base checkout add before cleanup, clean up its temporary base checkout and record the build as stopped. | implemented | `packages/nana-pack/tests/lane-checks.test.mjs::R-4006: a stop during tip or base checks kills the check tree and removes the base checkout`, `packages/nana-pack/tests/lane-checks.test.mjs::stop during base checkout add lets git finish before removing its worktree entry`; tip/base check-stop case runs on Windows with native realpath identity comparisons; its fixtures await recorded process exits before removing temporary folders. |
++| R-4006 | WHEN a stop signal arrives during lane checks, pi-worker shall stop the whole check process tree through the shared relay, wait for the relay's exit up to its signal grace plus backstop before ending the build (recording a relay exit error and killing the relay's whole tree if that bound expires), finish any base checkout add before cleanup, clean up its temporary base checkout and record the build as stopped. | implemented | `packages/nana-pack/tests/lane-checks.test.mjs::R-4006: a stop during tip or base checks kills the check tree and removes the base checkout`, `packages/nana-pack/tests/lane-checks.test.mjs::stop during base checkout add lets git finish before removing its worktree entry`; tip/base check-stop case runs on Windows with native realpath identity comparisons; its fixtures await recorded process exits before removing temporary folders. |
+ | R-3998 | WHEN a lane check fails at both the built tip and the lane's starting commit with the same check name, pi-worker shall report red on base after checking a temporary detached checkout without changing the lane. | implemented | `packages/nana-pack/tests/lane-checks.test.mjs::R-3998: a named check already red on the starting commit reports red-on-base without another builder` |
+ | R-3996 | The project-owned `check:lane` command shall run requirements trace, requirements-tree check, map check, README check and the recorded lost-round test groups in order, stopping at the first failure and naming it. | untested | Historical-tip replay is seat validation, not suite evidence. |
+ | R-3970 | WHEN a seat stops with an open lane and no recurring wake, the turn-end hook shall exit 0 and block with the lane name and an instruction to arm a recurring wake. | implemented | `packages/nana-setup/tests/waking-stop.test.mjs::R-3970: an open lane without a recurring wake blocks turn end` |
+@@ -3170,8 +3170,8 @@ Reads: A-009 · packages/nana-pack/lib/suite-records.mjs
+ | R-2396 | The runner shall scrub CLAUDE_CONFIG_DIR from each child's env. | implemented | `packages/nana-pack/tests/test-runner.test.mjs::CLAUDE_CONFIG_DIR is scrubbed from the child env` |
+ | R-626 | A full suite run shall hold the machine-wide suite lock for its whole duration, release it on every handled exit, and reclaim a lock with a missing, empty, whitespace-only, or non-decimal pid file only when it is older than 60 seconds; simultaneous reclamation attempts on the same dead lock may both proceed, causing shared CPU use but no data loss. | implemented | `packages/nana-pack/tests/test-locked.test.mjs::two full suite commands do not overlap`, `packages/nana-pack/tests/test-locked.test.mjs::full runs hold the lock throughout each command`, `packages/nana-pack/tests/test-locked.test.mjs::normal full run releases its lock`, `packages/nana-pack/tests/test-locked.test.mjs::a nonzero suite exit is preserved and releases the lock`, `packages/nana-pack/tests/test-locked.test.mjs::pid initialization failure removes only the newly created lock`, `packages/nana-pack/tests/test-locked.test.mjs::handled signals wait for suite termination before releasing the lock`, `packages/nana-pack/tests/test-locked.test.mjs::the default lock lives under the temporary home`, `packages/nana-pack/tests/test-locked.test.mjs::a dead holder lock is reclaimed`, `packages/nana-pack/tests/test-locked.test.mjs::a pid-less lock older than one minute is reclaimed`, `packages/nana-pack/tests/test-locked.test.mjs::an expired whitespace-only pid lock is reclaimed`, `packages/nana-pack/tests/test-locked.test.mjs::a fresh empty-pid lock remains protected` |
+ | R-627 | WHEN suite filters are supplied, the locked test command shall run without waiting for the machine-wide suite lock. | implemented | `packages/nana-pack/tests/test-locked.test.mjs::a filtered run starts without waiting for a held lock`, `packages/nana-pack/tests/test-locked.test.mjs::npm CLI receives a Windows metacharacter filter as one literal argument without a shell while a lock is held` |
+-| R-916 | WHEN a test file fails in non-verbose mode, the runner shall print its failing `FAIL` or `not ok` output lines, capped at 20 lines. | implemented | `packages/nana-pack/tests/test-runner.test.mjs::in non-verbose mode a failing file prints its first 20 failing check lines` |
+-| R-917 | Each test file shall run with a unique temporary root supplied through TMPDIR and remove every test-created temporary root on process exit, including on failure or timeout, with its source check accepting either quote style for the shared temp-helper import and naming files that directly call mkdtempSync. | implemented | `packages/nana-pack/tests/test-runner.test.mjs::each test gets a unique TMPDIR and the runner removes leaked temp contents`, `packages/nana-pack/tests/test-runner.test.mjs::a timed-out file's TMPDIR and leaked contents are removed`, `packages/nana-pack/tests/test-runner.test.mjs::a failing file's TMPDIR and leaked contents are removed`, `packages/nana-pack/tests/test-runner.test.mjs::termination cleans the active process tree and runner temp roots (external signals on POSIX; handler trigger on Windows)`, `packages/nana-pack/tests/test-runner.test.mjs::the source check detects direct mkdtemp calls while ignoring only generated leak fixtures`, `packages/nana-pack/tests/test-runner.test.mjs::the shared temp helper removes its registered root when the process exits` |
++| R-916 | WHEN a test file fails in non-verbose mode, the runner shall print its first 20 failing `FAIL` or `not ok` output lines, or its last 20 stderr lines when no failing line was printed. | implemented | `packages/nana-pack/tests/test-runner.test.mjs::in non-verbose mode a failing file prints its first 20 failing check lines`, `packages/nana-pack/tests/test-runner.test.mjs::a nonzero exit without a failure line prints the stderr tail, serial and parallel` |
++| R-917 | Each test file shall run with a unique native-realpath temporary root supplied through TMPDIR, TEMP and TMP and remove every test-created temporary root on process exit, including on failure or timeout, with its source check accepting either quote style for the shared temp-helper import and naming files that directly call mkdtempSync. | implemented | `packages/nana-pack/tests/test-runner.test.mjs::each test gets a unique TMPDIR and the runner removes leaked temp contents`, `packages/nana-pack/tests/test-runner.test.mjs::an aliased suite temp root gives every child its native spelling`,  `packages/nana-pack/tests/test-runner.test.mjs::a timed-out file's TMPDIR and leaked contents are removed`, `packages/nana-pack/tests/test-runner.test.mjs::a failing file's TMPDIR and leaked contents are removed`, `packages/nana-pack/tests/test-runner.test.mjs::termination cleans the active process tree and runner temp roots (external signals on POSIX; handler trigger on Windows)`, `packages/nana-pack/tests/test-runner.test.mjs::the source check detects direct mkdtemp calls while ignoring only generated leak fixtures`, `packages/nana-pack/tests/test-runner.test.mjs::the shared temp helper removes its registered root when the process exits` |
+ | R-918 | The runner shall fail and name tracked repository files whose content or index state changes during a test run, ignoring untracked files. | implemented | `packages/nana-pack/tests/test-runner.test.mjs::tracked mutation fails naming the tracked file while untracked files do not appear`, `packages/nana-pack/tests/test-runner.test.mjs::tracked mutation is detected when the file was already dirty before the run`, `packages/nana-pack/tests/test-runner.test.mjs::staging an already-dirty tracked file is detected without a working-tree change` |
+ | R-898 | Every committed real-pi E2E harness and probe shall pass a temporary NANA_KNOWLEDGE_HOME to the process that launches pi. | retired | desk cut 2026-11-09; previously  `apps/desk/test/knowledge-home-isolation.test.mjs::real-pi launchers isolate the knowledge home` |
+ | R-899 | The acceptance driver shall remove its temporary knowledge home after the pi child closes on success or failure. | untested | |
+diff --git a/packages/nana-pack/rules/nana-rulings.md b/packages/nana-pack/rules/nana-rulings.md
+index 13fbd7a7..4683f851 100644
+--- a/packages/nana-pack/rules/nana-rulings.md
++++ b/packages/nana-pack/rules/nana-rulings.md
+@@ -38,3 +38,4 @@ These rulings guide the seat, the session that plans lanes and launches builders
+ - 2026-11-09: The memory factory is cut (owner D3). The owner profile store stays.
+ - 2026-11-09: A red main leg re-runs once at the same commit; a green re-run keeps lands open, and the flake is recorded per file and fixed in source. Lane tips do not run the full Windows suite for now. The lane-built code map and requirements tree move out of each lane's commits in their own lane.
+ - 2026-11-10: The next lane's build may start once the previous lane has LAND and green CI on its own tip, while main CI runs; a red main still blocks every land.
++- 2026-11-10: Process records move to a private folder outside the repo; old records stay in history. The knowledge lookup trial becomes a two-hour offline comparison with plain search, and a cut waits for the owner's explicit go. No outside-project lanes before the 2026-11-22 review.
+diff --git a/packages/nana-pack/tests/adoption-producer.test.mjs b/packages/nana-pack/tests/adoption-producer.test.mjs
+index c67f2ac3..d9636199 100644
+--- a/packages/nana-pack/tests/adoption-producer.test.mjs
++++ b/packages/nana-pack/tests/adoption-producer.test.mjs
+@@ -16,7 +16,7 @@ import { fileURLToPath } from "node:url";
+ // "missing" store entry with no configured handoff.path, in a git repo whose ROOT has no store
+ // entry / OBJECTIVE.md / .nana-not-a-project — and nothing reaches the prompt. Temp HOME.
+ // Run: node --experimental-strip-types <this file>
+-const NANA_HOME = fs.realpathSync.native(tmpDir(path.join(os.tmpdir(), "nana-home-")));
++const NANA_HOME = tmpDir(path.join(os.tmpdir(), "nana-home-"));
+ process.env.HOME = NANA_HOME;
+ process.env.USERPROFILE = NANA_HOME;
+ delete process.env.NANA_HANDOFF;
+@@ -60,7 +60,7 @@ const repo = (name, files = []) => {
+ 	for (const f of files) f.endsWith("/") ? mk(path.join(r, f)) : fs.writeFileSync(path.join(r, f), "x\n");
+ 	return r;
+ };
+-const base = fs.realpathSync.native(tmpDir(path.join(os.tmpdir(), "adoption-producer-")));
++const base = tmpDir(path.join(os.tmpdir(), "adoption-producer-"));
+ 
+ // req: R-640
+ check("adoption: design comment names complete Nana structure and temporary-root exclusion", HANDOFF_SOURCE.includes("a regular HANDOFF.md together with AGENTS.md and docs/sessions/") && HANDOFF_SOURCE.includes("real OS temporary directories (including canonical /tmp on POSIX) are skipped"));
+@@ -161,7 +161,7 @@ check("adoption: design comment names complete Nana structure and temporary-root
+ 	// req: R-640
+ 	check("adoption: production temporary root is skipped without override", reportsFor(r).length === 0);
+ 	if (process.platform !== "win32") {
+-		const aliasBase = fs.realpathSync.native(tmpDir(path.join(os.tmpdir(), "adoption-producer-alias-")));
++		const aliasBase = tmpDir(path.join(os.tmpdir(), "adoption-producer-alias-"));
+ 		const alias = path.join(aliasBase, "repo");
+ 		fs.mkdirSync(path.join(alias, ".git"), { recursive: true });
+ 		await prompt(alias);
+diff --git a/packages/nana-pack/tests/adoption-reader.test.mjs b/packages/nana-pack/tests/adoption-reader.test.mjs
+index 9e9a6ae9..26691988 100644
+--- a/packages/nana-pack/tests/adoption-reader.test.mjs
++++ b/packages/nana-pack/tests/adoption-reader.test.mjs
+@@ -18,7 +18,7 @@ import { fileURLToPath } from "node:url";
+ const here = path.dirname(fileURLToPath(import.meta.url));
+ const BIN = path.join(here, "..", "bin", "nana-adoption.mjs");
+ const HOOK = path.join(here, "..", "..", "nana-setup", "claude", "hooks", "nana-adoption.mjs");
+-const base = fs.realpathSync.native(tmpDir(path.join(os.tmpdir(), "adoption-reader-")));
++const base = tmpDir(path.join(os.tmpdir(), "adoption-reader-"));
+ const HOME = path.join(base, "home");
+ const AGENT = path.join(HOME, ".pi", "agent");
+ fs.mkdirSync(AGENT, { recursive: true });
+@@ -138,7 +138,7 @@ fs.writeFileSync(path.join(dismissed, ".nana-not-a-project"), "x");
+ 	// req: R-640
+ 	check("reader: production temporary root is skipped without override", temporary.stdout === "");
+ 	if (process.platform !== "win32") {
+-		const aliasBase = fs.realpathSync.native(tmpDir(path.join(os.tmpdir(), "adoption-reader-alias-")));
++		const aliasBase = tmpDir(path.join(os.tmpdir(), "adoption-reader-alias-"));
+ 		const aliasRepo = path.join(aliasBase, "repo");
+ 		fs.mkdirSync(path.join(aliasRepo, ".git"), { recursive: true });
+ 		fs.writeFileSync(JOURNAL, line(aliasRepo, 1));
+@@ -183,7 +183,7 @@ fs.writeFileSync(path.join(dismissed, ".nana-not-a-project"), "x");
+ 	fs.rmSync(path.join(AGENT, "nana-pack.json"));
+ }
+ {
+-	const hookBase = fs.realpathSync.native(tmpDir(path.join(os.tmpdir(), "adoption-hook-mark-")));
++	const hookBase = tmpDir(path.join(os.tmpdir(), "adoption-hook-mark-"));
+ 	const hookHome = path.join(hookBase, "home");
+ 	const hookAgent = path.join(hookHome, "active-agent");
+ 	const hookRoot = path.join(hookBase, "configured-only-root");
+@@ -201,7 +201,7 @@ fs.writeFileSync(path.join(dismissed, ".nana-not-a-project"), "x");
+ 	fs.rmSync(hookBase, { recursive: true, force: true });
+ }
+ {
+-	const hookBase = fs.realpathSync.native(tmpDir(path.join(os.tmpdir(), "adoption-hook-utf16-")));
++	const hookBase = tmpDir(path.join(os.tmpdir(), "adoption-hook-utf16-"));
+ 	const hookHome = path.join(hookBase, "home");
+ 	const hookAgent = path.join(hookHome, "active-agent");
+ 	const hookRoot = path.join(hookBase, "configured-journal-only-root");
+diff --git a/packages/nana-pack/tests/build-records.test.mjs b/packages/nana-pack/tests/build-records.test.mjs
+index 68cb8ad5..6f7d5adf 100644
+--- a/packages/nana-pack/tests/build-records.test.mjs
++++ b/packages/nana-pack/tests/build-records.test.mjs
+@@ -28,7 +28,7 @@ import { killWorkerTree } from "./process-tree-helper.mjs";
+ const HERE = path.dirname(fileURLToPath(import.meta.url));
+ const ROOT = path.resolve(HERE, "..");
+ const WORKER = path.join(ROOT, "bin", "pi-worker.mjs");
+-const TD = fs.realpathSync.native(tmpDir(path.join(os.tmpdir(), "build-records-test-")));
++const TD = tmpDir(path.join(os.tmpdir(), "build-records-test-"));
+ const HOME = path.join(TD, "home");
+ const AGENT = path.join(HOME, ".pi", "agent");
+ const REPO = path.join(TD, "repo");
+@@ -42,7 +42,6 @@ const WORKER_PID = path.join(TD, "worker-pid");
+ const PI_ROOT = findPiRoot().root;
+ const PI_ENTRY = path.join(PI_ROOT, JSON.parse(fs.readFileSync(path.join(PI_ROOT, "package.json"), "utf8")).exports?.["."]?.import ?? "dist/index.js");
+ const CASE_LIMIT_MS = 30_000;
+-const real = (value) => process.platform === "win32" ? fs.realpathSync.native(value) : fs.realpathSync(value);
+ const git = (cwd, ...args) => {
+ 	const result = spawnSync("git", ["-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid", ...args], { cwd, encoding: "utf8" });
+ 	if (result.status !== 0) throw new Error(`git ${args.join(" ")} failed: ${result.stderr}`);
+@@ -56,8 +55,8 @@ fs.writeFileSync(path.join(REPO, "seed"), "seed\n");
+ git(REPO, "add", "seed");
+ git(REPO, "commit", "-qm", "seed");
+ git(REPO, "worktree", "add", "-q", "-b", "feat/alpha", LANE);
+-const COMMON = real(path.resolve(LANE, git(LANE, "rev-parse", "--git-common-dir")));
+-const GIT_DIR = real(path.resolve(LANE, git(LANE, "rev-parse", "--git-dir")));
++const COMMON = path.resolve(LANE, git(LANE, "rev-parse", "--git-common-dir"));
++const GIT_DIR = path.resolve(LANE, git(LANE, "rev-parse", "--git-dir"));
+ const LEDGER = path.join(COMMON, ...BUILD_RECORDS_SUBPATH.split("/"));
+ const LOCK = path.join(GIT_DIR, "nana-lane.lock");
+ const INSIDE_BRIEF = path.join(LANE, "brief.md");
+@@ -175,7 +174,7 @@ const firstFieldsOk = start?.cwd === LANE && start?.sessionDir === sessionDir &&
+ resetRecords();
+ const outsideRun = runWorker({ brief: OUTSIDE_BRIEF });
+ const outsideStart = lines().find((row) => row.kind === "start");
+-const defaultSlotOk = outsideRun.status === 0 && outsideStart?.brief === real(OUTSIDE_BRIEF) && outsideStart?.slot === "builder" && outsideStart?.provider === "openai-codex" && outsideStart?.model === "gpt-6-luna" && outsideStart?.thinking === "high";
++const defaultSlotOk = outsideRun.status === 0 && outsideStart?.brief === OUTSIDE_BRIEF && outsideStart?.slot === "builder" && outsideStart?.provider === "openai-codex" && outsideStart?.model === "gpt-6-luna" && outsideStart?.thinking === "high";
+ const beforeRefusals = fs.existsSync(LEDGER) ? fs.readFileSync(LEDGER, "utf8") : "";
+ fs.writeFileSync(LOCK, "999999999\n");
+ const lockRefused = runWorker();
+@@ -244,9 +243,9 @@ let shortPathOk = true, shortPathDetail = "not run outside win32";
+ if (process.platform === "win32") {
+ 	const shortPathProbe = spawnSync("powershell", ["-NoProfile", "-Command", `(New-Object -ComObject Scripting.FileSystemObject).GetFolder('${LANE}').ShortPath`], { encoding: "utf8" });
+ 	const shortPath = shortPathProbe.status === 0 ? shortPathProbe.stdout.trim() : null;
+-	if (!shortPath || shortPath.toLowerCase() === LANE.toLowerCase()) {
+-		console.log("SKIP short-path build: this volume keeps no 8.3 short name");
+-	} else {
++	shortPathOk = Boolean(shortPath && shortPath.toLowerCase() !== LANE.toLowerCase());
++	shortPathDetail = JSON.stringify({ shortPath, lane: LANE, stderr: shortPathProbe.stderr });
++	if (shortPathOk) {
+ 		resetRecords();
+ 		const shortRun = runWorker({ cwd: shortPath });
+ 		const shortStart = lines().find((row) => row.kind === "start");
+@@ -282,8 +281,7 @@ fs.mkdirSync(COMMON, { recursive: true }); fs.writeFileSync(path.dirname(LEDGER)
+ const blockedPass = runWorker();
+ const blockedFail = runWorker({ env: { BR_MODE: "fail" } });
+ const blockedLines = [blockedPass, blockedFail].map((result) => result.stderr.split(/\r?\n/).filter((line) => line.startsWith(BUILD_RECORD_LINE_PREFIX)));
+-const realLedger = path.join(fs.realpathSync.native(COMMON), ...BUILD_RECORDS_SUBPATH.split("/"));
+-const ledgerPathMatches = (line) => line.includes(LEDGER) || line.includes(realLedger);
++const ledgerPathMatches = (line) => line.includes(LEDGER);
+ const startError = process.platform === "win32" ? /EEXIST|ENOTDIR|ENOENT/ : /EEXIST|ENOTDIR/;
+ const startFailureOk = blockedPass.status === 0 && blockedFail.status === 1 && blockedLines.every((found) => found.length === 1 && ledgerPathMatches(found[0]) && startError.test(found[0])) && fs.existsSync(SPAWNED);
+ fs.rmSync(path.dirname(LEDGER), { force: true });
+diff --git a/packages/nana-pack/tests/child-context.test.mjs b/packages/nana-pack/tests/child-context.test.mjs
+index 7a1f39df..02ca3dfe 100644
+--- a/packages/nana-pack/tests/child-context.test.mjs
++++ b/packages/nana-pack/tests/child-context.test.mjs
+@@ -16,7 +16,7 @@ import { tmpDir } from "./tmp-dir.mjs";
+ import { writeFakePi } from './fake-pi.mjs';
+ import { LAUNCHER_ROLES } from '../lib/frontier-summary-config.mjs';
+ const pack = fileURLToPath(new URL('../', import.meta.url));
+-const temp = fs.realpathSync.native(tmpDir(path.join(os.tmpdir(), 'child-context-')));
++const temp = tmpDir(path.join(os.tmpdir(), 'child-context-'));
+ const write = (file, text) => { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, text); };
+ const rows = file => fs.existsSync(file) ? fs.readFileSync(file, 'utf8').trim().split(/\r?\n/).filter(Boolean).map(JSON.parse) : [];
+ let serial = 0;
+diff --git a/packages/nana-pack/tests/ci-records.test.mjs b/packages/nana-pack/tests/ci-records.test.mjs
+index edd76635..7d475c1c 100644
+--- a/packages/nana-pack/tests/ci-records.test.mjs
++++ b/packages/nana-pack/tests/ci-records.test.mjs
+@@ -34,7 +34,7 @@ import vm from "node:vm";
+ const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
+ const RUNNER = path.join(REPO, "scripts", "test.mjs");
+ const WORKFLOW = fs.readFileSync(path.join(REPO, ".github", "workflows", "ci.yml"), "utf8");
+-const TD = fs.realpathSync.native(tmpDir(path.join(os.tmpdir(), "ci-records-test-")));
++const TD = tmpDir(path.join(os.tmpdir(), "ci-records-test-"));
+ const CASE_LIMIT_MS = 30_000;
+ const ORIGIN_URL = execFileSync("git", ["remote", "get-url", "origin"], { cwd: REPO, encoding: "utf8" }).trim();
+ const GITHUB_REPO = githubRepoOf(ORIGIN_URL);
+diff --git a/packages/nana-pack/tests/credential-strip.test.mjs b/packages/nana-pack/tests/credential-strip.test.mjs
+index 26556cc6..074da9bc 100644
+--- a/packages/nana-pack/tests/credential-strip.test.mjs
++++ b/packages/nana-pack/tests/credential-strip.test.mjs
+@@ -22,7 +22,7 @@ import { stepPath } from '../../nana-setup/lib/steps.mjs';
+ 
+ const pack = fileURLToPath(new URL('../', import.meta.url));
+ const root = path.resolve(pack, '../..');
+-const temp = fs.realpathSync.native(tmpDir(path.join(os.tmpdir(), 'credential-strip-')));
++const temp = tmpDir(path.join(os.tmpdir(), 'credential-strip-'));
+ // chosen: fixture cases must finish well before the suite's per-file watchdog.
+ const CASE_MS = 30_000;
+ // chosen: a fixture credential lookup must neither prompt nor outlast its parent case.
+diff --git a/packages/nana-pack/tests/data-pack.test.mjs b/packages/nana-pack/tests/data-pack.test.mjs
+index 3b0c5a11..39bd3bbe 100644
+--- a/packages/nana-pack/tests/data-pack.test.mjs
++++ b/packages/nana-pack/tests/data-pack.test.mjs
+@@ -16,7 +16,7 @@ import { tmpDir } from "./tmp-dir.mjs";
+ import { runAcceptance, ACCEPTANCE_COMMANDS } from "../../../scripts/template-acceptance.mjs";
+ 
+ const repo = fileURLToPath(new URL("../../../", import.meta.url));
+-const root = fs.realpathSync.native(tmpDir(path.join(os.tmpdir(), "data-pack-")));
++const root = tmpDir(path.join(os.tmpdir(), "data-pack-"));
+ let failures = 0;
+ const run = (cmd, args, cwd = root) => {
+   const r = spawnSync(cmd, args, { cwd, encoding: "utf8", timeout: 180_000, env: { ...process.env, PYTHONDONTWRITEBYTECODE: "1" } });
+diff --git a/packages/nana-pack/tests/display-surfaces.test.mjs b/packages/nana-pack/tests/display-surfaces.test.mjs
+index 9f968154..effeaa9e 100644
+--- a/packages/nana-pack/tests/display-surfaces.test.mjs
++++ b/packages/nana-pack/tests/display-surfaces.test.mjs
+@@ -19,7 +19,7 @@ import { fileURLToPath } from "node:url";
+ // closed code span in the seat's Markdown, no extra field in the file we write).
+ // Run: node --experimental-strip-types <this file>
+ const here = path.dirname(fileURLToPath(import.meta.url));
+-const HOME = fs.realpathSync.native(tmpDir(path.join(os.tmpdir(), "display-surfaces-")));
++const HOME = tmpDir(path.join(os.tmpdir(), "display-surfaces-"));
+ process.env.HOME = HOME;
+ process.env.USERPROFILE = HOME;
+ delete process.env.PI_CODING_AGENT_DIR;
+diff --git a/packages/nana-pack/tests/frontier-summary.test.mjs b/packages/nana-pack/tests/frontier-summary.test.mjs
+index 07f096c1..8e661ea9 100644
+--- a/packages/nana-pack/tests/frontier-summary.test.mjs
++++ b/packages/nana-pack/tests/frontier-summary.test.mjs
+@@ -154,7 +154,7 @@ const lines = (text) => text?.split("\n") ?? [];
+ 		const result = run(PRODUCER, ["--cwd", root]);
+ 		const file = path.join(root, "HANDOFF.md");
+ 		const outLines = result.stdout.trimEnd().split("\n");
+-		return { root, cause, result, ok: result.status === 0 && !result.signal && outLines[0] === FRONTIER_TAG && outLines[1] === FRONTIER_HEADING && outLines.length === 3 && outLines[2].startsWith(FRONTIER_UNAVAILABLE) && outLines[2].includes(cause) && outLines[2].includes(promptPath(path.join(fs.realpathSync.native(root), "HANDOFF.md"))) };
++		return { root, cause, result, ok: result.status === 0 && !result.signal && outLines[0] === FRONTIER_TAG && outLines[1] === FRONTIER_HEADING && outLines.length === 3 && outLines[2].startsWith(FRONTIER_UNAVAILABLE) && outLines[2].includes(cause) && outLines[2].includes(promptPath(path.join(root, "HANDOFF.md"))) };
+ 	});
+ 	// req: R-2611
+ 	check("R-2611: an unreadable HANDOFF.md gives one FRONTIER UNAVAILABLE line naming its cause and path", results.every((entry) => entry.ok), JSON.stringify(results.map(({ cause, result }) => ({ cause, status: result.status, out: result.stdout, signal: result.signal }))));
+diff --git a/packages/nana-pack/tests/handoff-issues.test.mjs b/packages/nana-pack/tests/handoff-issues.test.mjs
+index 7a6810be..595b581b 100644
+--- a/packages/nana-pack/tests/handoff-issues.test.mjs
++++ b/packages/nana-pack/tests/handoff-issues.test.mjs
+@@ -21,7 +21,7 @@ import { parseLedger } from "../../../scripts/requirements-tree.mjs";
+ import { artifactRegistry, ARTIFACT_CLASSES, ARTIFACT_LOCATION_SHAPES } from "../../../scripts/deliverables.mjs";
+ import { tmpDir } from "./tmp-dir.mjs";
+ const REPO = fileURLToPath(new URL("../../../", import.meta.url));
+-const TD = fs.realpathSync.native(tmpDir(path.join(os.tmpdir(), "handoff-issues-")));
++const TD = tmpDir(path.join(os.tmpdir(), "handoff-issues-"));
+ const file = path.join(TD, "HANDOFF.md");
+ const log = path.join(TD, "calls.jsonl");
+ const fake = path.join(TD, "gh.mjs");
+diff --git a/packages/nana-pack/tests/issue-watch.test.mjs b/packages/nana-pack/tests/issue-watch.test.mjs
+index 0e25f3e7..55632f5e 100644
+--- a/packages/nana-pack/tests/issue-watch.test.mjs
++++ b/packages/nana-pack/tests/issue-watch.test.mjs
+@@ -23,7 +23,7 @@ import { tmpDir } from "./tmp-dir.mjs";
+ import * as timing from "./issue-watch-timing.mjs";
+ import { killProcessTreeNoWait, pidAlive } from "../lib/process-tree.mjs";
+ const ROOT = fileURLToPath(new URL("../../../", import.meta.url));
+-const TD = fs.realpathSync.native(tmpDir(path.join(os.tmpdir(), "issue watch ")));
++const TD = tmpDir(path.join(os.tmpdir(), "issue watch "));
+ const summaryGh = path.join(TD, "summary-gh.mjs");
+ fs.writeFileSync(summaryGh, 'process.stdout.write(process.argv.includes("--jq") ? "User" : "[]");');
+ const ghEnv = { [GH_COMMAND_ENV]: JSON.stringify([process.execPath, summaryGh]) };
+diff --git a/packages/nana-pack/tests/lane-checks.test.mjs b/packages/nana-pack/tests/lane-checks.test.mjs
+index 3676b3ee..f91d15db 100644
+--- a/packages/nana-pack/tests/lane-checks.test.mjs
++++ b/packages/nana-pack/tests/lane-checks.test.mjs
+@@ -14,19 +14,15 @@ import { join } from 'node:path';
+ import { fileURLToPath, pathToFileURL } from 'node:url';
+ import { tmpDir } from "./tmp-dir.mjs";
+ import { writeFakePi } from './fake-pi.mjs';
+-import { withinCaseLimit } from './report-fixtures.mjs';
++import { CASE_LIMIT_MS, withinCaseLimit } from './report-fixtures.mjs';
+ import { checkLane, laneCheckLines } from '../lib/lane-checks.mjs';
+ import { buildEndRecord } from '../lib/build-records.mjs';
+ import { pidAlive, killProcessTree } from '../lib/process-tree.mjs';
+ import { boundedSpawn, RELAY_BACKSTOP_MS, RELAY_PARENT_POLL_MS, RELAY_SIGNAL_GRACE_MS, RELAY_SETTLE_MS } from '../../nana-setup/lib/bounded-spawn.mjs';
+ 
+-// Chosen: 10 seconds lets npm and a cold Node check start on loaded Windows runners;
+-// the former 1-second budget missed the holder in CI runs 42826448231 and 42841920622.
+-const PIPE_HOLDER_TIMEOUT_MS = 10_000;
+ const worker = fileURLToPath(new URL('../bin/pi-worker.mjs', import.meta.url));
+-let failures = 0, caseTitle;
++let failures = 0;
+ async function check(title, action) {
+-  caseTitle = title;
+   try { await withinCaseLimit(title, action); console.log('PASS', title); }
+   catch (error) {
+     failures++; console.log('FAIL', title, error.stack ?? error);
+@@ -38,28 +34,6 @@ async function fixture(action, baseSource = null, { first = '', afterCommit = ''
+   const repo = join(root, 'repo'), lane = join(root, 'lane'), bin = join(root, 'bin'), agent = join(root, 'agent');
+   fs.mkdirSync(repo); fs.mkdirSync(bin); fs.mkdirSync(agent);
+   const env = { ...process.env, HOME: root, USERPROFILE: root, PI_CODING_AGENT_DIR: agent, CLAUDE_CONFIG_DIR: root, PATH: `${bin}${process.platform === 'win32' ? ';' : ':'}${process.env.PATH}` };
+-  // Every Node descendant (worker, watcher, relay, npm and checks) records itself,
+-  // including detached pipe holders which can outlive boundedSpawn's result.
+-  const processRecords = join(root, 'processes'); fs.mkdirSync(processRecords);
+-  const recorder = join(root, 'record-process.cjs');
+-  fs.writeFileSync(recorder, `const fs=require('node:fs'), path=require('node:path'); const file=path.join(${JSON.stringify(processRecords)}, String(process.pid)); const temp=file+'.tmp'; fs.writeFileSync(temp, JSON.stringify({pid:process.pid, role:process.argv[1] || 'node'})); fs.renameSync(temp, file);`);
+-  env.NODE_OPTIONS = `${env.NODE_OPTIONS ?? ''} --require ${JSON.stringify(recorder)}`;
+-  const tracked = new Map();
+-  const track = (pid, role) => { if (Number.isInteger(pid)) tracked.set(pid, { pid, role }); };
+-  const label = caseTitle;
+-  const liveProcesses = () => {
+-    for (const name of fs.readdirSync(processRecords)) {
+-      if (!/^[1-9]\d*$/.test(name)) continue; // Ignore unpublished atomic-write temp files.
+-      const member = JSON.parse(fs.readFileSync(join(processRecords, name), 'utf8'));
+-      track(member.pid, member.role);
+-    }
+-    return [...tracked.values()].filter(member => pidAlive(member.pid));
+-  };
+-  const awaitExit = async () => {
+-    const deadline = Date.now() + RELAY_SIGNAL_GRACE_MS + RELAY_BACKSTOP_MS;
+-    while (liveProcesses().length && Date.now() < deadline) await new Promise(resolve => setImmediate(resolve));
+-    return liveProcesses();
+-  };
+   const gitArgs = ['-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid', '-c', 'commit.gpgsign=false'];
+   function gitAt(cwd, ...args) {
+     const r = spawnSync('git', [...gitArgs, ...args], { cwd, env, encoding: 'utf8', timeout: 10000 });
+@@ -112,18 +86,10 @@ async function fixture(action, baseSource = null, { first = '', afterCommit = ''
+   };
+   const commit = () => { git('add', '.'); git('commit', '-qF', message); };
+   let actionError;
+-  try { return await action({ root, repo, lane, env, base, put, launch, args, records, readCalls, git, commit, track }); }
++  try { return await action({ root, repo, lane, env, base, put, launch, args, records, readCalls, git, commit }); }
+   catch (error) { actionError = error; throw error; }
+   finally {
+     try {
+-      // Wait for natural relay/watcher shutdown first. The escaped pipe holder
+-      // and failure paths need explicit termination, but never signal strangers.
+-      const survivors = await awaitExit();
+-      for (const { pid } of survivors) {
+-        if (pidAlive(pid)) { try { process.kill(pid, 'SIGKILL'); } catch (error) { if (error.code !== 'ESRCH') throw error; } }
+-      }
+-      const remaining = await awaitExit();
+-      assert.deepEqual(remaining, [], `${label}: recorded processes survived fixture teardown`);
+       remove(root, { recursive: true, force: true });
+     }
+     catch (cleanupError) {
+@@ -254,7 +220,7 @@ await check('R-4006: a stop during tip or base checks kills the check tree and r
+     { onBase: false }, { onBase: true },
+     { onBase: false, relayDelay: 2 * RELAY_SIGNAL_GRACE_MS },
+     { onBase: true, relayDelay: RELAY_BACKSTOP_MS + 2 * RELAY_SIGNAL_GRACE_MS },
+-  ]) await fixture(async ({ root, repo, lane, env, put, args, records, readCalls, track }) => {
++  ]) await fixture(async ({ root, repo, lane, env, put, args, records, readCalls }) => {
+     const actual = (assertion, value) => `onBase=${onBase}, relayDelay=${relayDelay}: ${assertion}; actual=${JSON.stringify(value)}`;
+     const marker = join(root, 'check-started');
+     if (!onBase) put(lane, checkSource(root, false));
+@@ -279,7 +245,6 @@ await check('R-4006: a stop during tip or base checks kills the check tree and r
+       args.unshift('--import', pathToFileURL(preload).href);
+     }
+     const child = spawn(process.execPath, args, { cwd: lane, env, stdio: ['ignore', 'pipe', 'pipe'] });
+-    track(child.pid, 'worker');
+     let stderr = ''; child.stderr.on('data', data => { stderr += data; }); child.stdout.resume();
+     const ended = new Promise(resolve => child.once('exit', (code, signal) => resolve({ code, signal })));
+     let checkPids;
+@@ -288,8 +253,7 @@ await check('R-4006: a stop during tip or base checks kills the check tree and r
+       while (!fs.existsSync(marker) && child.exitCode === null && Date.now() < deadline) await new Promise(resolve => setTimeout(resolve, 20));
+       assert.ok(fs.existsSync(marker), actual('check-started marker exists', { exists: fs.existsSync(marker), stderr }));
+       checkPids = JSON.parse(fs.readFileSync(marker, 'utf8'));
+-      for (const member of checkPids.pids) track(member.pid, member.role);
+-      assert.equal(fs.realpathSync.native(checkPids.cwd) === fs.realpathSync.native(lane), !onBase, actual('check cwd matches lane', { cwd: checkPids.cwd, lane: fs.realpathSync.native(lane) }));
++      assert.equal(checkPids.cwd === lane, !onBase, actual('check cwd matches lane', { cwd: checkPids.cwd, lane }));
+       assert.ok(checkPids.pids.some(member => member.role === 'check'), actual('check pid recorded', checkPids.pids));
+       assert.ok(checkPids.pids.some(member => member.role === 'child'), actual('child pid recorded', checkPids.pids));
+       if (process.platform === 'win32' && checkPids.parentsReadable) {
+@@ -407,18 +371,31 @@ await check('stop during base checkout add lets git finish before removing its w
+ // req: R-3997
+ await check('a check with an escaped output-pipe holder still returns at the relay deadline', () => fixture(async ({ root, lane, env, put, commit }) => {
+   const marker = join(root, 'pipe-holder');
+-  put(lane, `const cp=require('node:child_process'), fs=require('node:fs');
+-    const child=cp.spawn(process.execPath, ['-e', 'setTimeout(()=>{},15000)'], {detached:true, stdio:['ignore',1,2]});
+-    const marker=${JSON.stringify(marker)};
+-    fs.writeFileSync(marker+'.tmp', String(child.pid)); fs.renameSync(marker+'.tmp', marker); child.unref();`);
++  const holder = `const fs=require('node:fs'), marker=${JSON.stringify(marker)};
++    fs.writeFileSync(marker+'.tmp', String(process.pid)); fs.renameSync(marker+'.tmp', marker); setTimeout(()=>{},15000);`;
++  put(lane, `const cp=require('node:child_process');
++    cp.spawn(process.execPath, ['-e', ${JSON.stringify(holder)}], {detached:true, stdio:['ignore',1,2]}).unref();`);
+   commit();
++  let watcher, started;
++  const ready = new Promise(resolve => {
++    watcher = fs.watch(root, () => {
++      if (!fs.existsSync(marker)) return;
++      started = Date.now(); watcher.close(); resolve();
++    });
++  });
++  const controller = new AbortController();
++  const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(CASE_LIMIT_MS)]);
++  const running = checkLane({ cwd: lane, env, signal, timeout: 100,
++    run: (command, args, options) => boundedSpawn(command, args, { ...options, ...(args.includes('check:lane') ? { timeoutStart: ready } : {}) }),
++  });
+   try {
+-    const started = Date.now();
+-    const result = await checkLane({ cwd: lane, env, timeout: PIPE_HOLDER_TIMEOUT_MS });
++    const result = await running;
++    assert.ok(started, 'the fixture must actually start its pipe holder');
+     assert.equal(result.status, 'error'); assert.match(result.output, /ETIMEDOUT/);
+-    assert.ok(Date.now() - started < PIPE_HOLDER_TIMEOUT_MS + RELAY_SETTLE_MS + 2500, 'pipe holder delayed the relay result');
+-    assert.ok(fs.existsSync(marker), 'the fixture must actually start its pipe holder');
++    assert.ok(Date.now() - started < RELAY_SETTLE_MS + RELAY_BACKSTOP_MS, 'pipe holder delayed the relay result');
+   } finally {
++    watcher.close(); controller.abort('SIGTERM');
++    await running;
+     if (fs.existsSync(marker)) {
+       const pid = Number(fs.readFileSync(marker, 'utf8'));
+       if (pidAlive(pid)) killProcessTree(pid, { fallback: signal => { try { process.kill(pid, signal); } catch {} } });
+diff --git a/packages/nana-pack/tests/leak-scan-cli.test.mjs b/packages/nana-pack/tests/leak-scan-cli.test.mjs
+index b771ddcc..6430bbdc 100644
+--- a/packages/nana-pack/tests/leak-scan-cli.test.mjs
++++ b/packages/nana-pack/tests/leak-scan-cli.test.mjs
+@@ -18,7 +18,7 @@ import { writeFakePi } from './fake-pi.mjs';
+ import { buildRecordsPath, buildReportLines, buildEndRecord } from '../lib/build-records.mjs';
+ 
+ const root = fileURLToPath(new URL('../../../', import.meta.url));
+-const temp = fs.realpathSync.native(tmpDir(path.join(os.tmpdir(), 'leak-guard-')));
++const temp = tmpDir(path.join(os.tmpdir(), 'leak-guard-'));
+ const word = 'quux';
+ const config = { wordDigests: [createHash('sha256').update(word).digest('hex')], wordLengths: [4], allowlist: [{path:'outside.log',counts:[1],reason:'byte-pinned'}] };
+ let failures = 0, serial = 0, detail;
+diff --git a/packages/nana-pack/tests/leak-scan.test.mjs b/packages/nana-pack/tests/leak-scan.test.mjs
+index 5e5b4c3a..a7dadd90 100644
+--- a/packages/nana-pack/tests/leak-scan.test.mjs
++++ b/packages/nana-pack/tests/leak-scan.test.mjs
+@@ -18,7 +18,7 @@ import { writeFakePi } from './fake-pi.mjs';
+ import { buildRecordsPath, buildReportLines, buildEndRecord, readBuildLedger } from '../lib/build-records.mjs';
+ 
+ const root = fileURLToPath(new URL('../../../', import.meta.url));
+-const temp = fs.realpathSync.native(tmpDir(path.join(os.tmpdir(), 'leak-guard-')));
++const temp = tmpDir(path.join(os.tmpdir(), 'leak-guard-'));
+ const word = 'quux';
+ const config = { wordDigests: [createHash('sha256').update(word).digest('hex')], wordLengths: [4], allowlist: [{path:'outside.log',counts:[1],reason:'byte-pinned'}] };
+ let failures = 0, serial = 0, detail;
+diff --git a/packages/nana-pack/tests/nana-roster-set.test.mjs b/packages/nana-pack/tests/nana-roster-set.test.mjs
+index 36cef1d5..85329f0c 100644
+--- a/packages/nana-pack/tests/nana-roster-set.test.mjs
++++ b/packages/nana-pack/tests/nana-roster-set.test.mjs
+@@ -222,7 +222,7 @@ const statesEqual = (a, b) => a.type === b.type && (a.type !== "file" || a.bytes
+ 		rWrite.ok === false && beforeWrite.equals(afterWrite) && entriesWrite.length === 1 && entriesWrite[0] === "nana-pack.json" &&
+ 		rRename.ok === false && beforeRename.equals(afterRename) && entriesRename.every((e) => e === "nana-pack.json" || e === "nana-pack.json.bak") &&
+ 		rRecord.ok === true && recorded !== null && recorded.text.includes("\"model\": \"b\"") &&
+-		fs.realpathSync.native(path.dirname(recorded.from)) === fs.realpathSync.native(path.dirname(fileRecord)),
++		path.dirname(recorded.from) === path.dirname(fileRecord),
+ 		JSON.stringify({ rNormal: { status: rNormal.status, entriesNormal }, rWrite, entriesWrite, rRename, entriesRename, rRecord: rRecord.ok }));
+ }
+ 
+diff --git a/packages/nana-pack/tests/path-spelling.test.mjs b/packages/nana-pack/tests/path-spelling.test.mjs
+index c939d9a2..ebae5728 100644
+--- a/packages/nana-pack/tests/path-spelling.test.mjs
++++ b/packages/nana-pack/tests/path-spelling.test.mjs
+@@ -27,10 +27,7 @@ const { admit, complete, readRounds, repoKeyOf } = await import(pathToFileURL(pa
+ const win32 = process.platform === "win32";
+ // chosen: an impossible owner outside the platform pid range.
+ const IMPOSSIBLE_PID = 2_147_483_647;
+-// MUST 4 (brief 2): do NOT resolve this to its long/native form. On Windows CI the runner's own
+-// os.tmpdir() is already a short 8.3-style path (e.g. under `RUNNER~1`) — the natural second
+-// spelling every repo and home built under it inherits for free. Each "canonical" ground truth
+-// below is still resolved explicitly, on its own, where it is declared.
++// The suite supplies a long temp root; each Windows case explicitly probes its short alias.
+ const tmpRoot = tmpDir(path.join(os.tmpdir(), "path-spelling-test-"));
+ const LEDGER_CLI = reviewRunHarness(tmpRoot);
+ 
+@@ -132,8 +129,8 @@ function otherSpellings(canonical, label) {
+     // folds a mere case difference away.
+     const shortProbe = spawnSync("powershell", ["-NoProfile", "-Command", `(New-Object -ComObject Scripting.FileSystemObject).GetFolder('${canonical}').ShortPath`], { encoding: "utf8" });
+     const shortPath = shortProbe.status === 0 ? shortProbe.stdout.trim() : null;
+-    if (shortPath && shortPath.toLowerCase() !== canonical.toLowerCase()) out.push({ kind: "8.3", path: shortPath });
+-    else console.log(`SKIP ${label} (8.3): this volume keeps no 8.3 short name`);
++    ok(shortPath && shortPath.toLowerCase() !== canonical.toLowerCase(), `${label}: a distinct 8.3 path is required: ${shortProbe.stderr}`);
++    out.push({ kind: "8.3", path: shortPath });
+   }
+   return out;
+ }
+@@ -397,7 +394,7 @@ const printSpelling = (label, kind, canonical, spelled) => console.log(`${label}
+   const gp4Repo = repo(tmpRoot, "gp4-repo");
+   commit(gp4Repo, "seed.txt", "seed\n", "base");
+   const canonicalRepo = fs.realpathSync.native(gp4Repo);
+-  const tempParent = fs.realpathSync.native(tmpDir(path.join(tmpRoot, "gp4-temp-")));
++  const tempParent = tmpDir(path.join(tmpRoot, "gp4-temp-"));
+   const spellings = otherSpellings(tempParent, "GP4");
+   // req: R-1353
+   if (spellings.length) check("GP4: a dead review checkout registered under one spelling of the temp folder is reclaimed when pi-review's own temp folder env points at another", () => {
+@@ -431,7 +428,7 @@ const printSpelling = (label, kind, canonical, spelled) => console.log(`${label}
+   const gp5Repo = repo(tmpRoot, "gp5-repo");
+   commit(gp5Repo, "seed.txt", "seed\n", "base");
+   const canonicalRepo = fs.realpathSync.native(gp5Repo);
+-  const tempParent = fs.realpathSync.native(tmpDir(path.join(tmpRoot, "gp5-temp-")));
++  const tempParent = tmpDir(path.join(tmpRoot, "gp5-temp-"));
+   const spellings = otherSpellings(tempParent, "GP5");
+   // req: R-1354
+   if (spellings.length) check("GP5: a remaining review checkout registration is reported and refused when the temp folder is spelled differently", () => {
+diff --git a/packages/nana-pack/tests/requirements-lift.test.mjs b/packages/nana-pack/tests/requirements-lift.test.mjs
+index 439c6dd4..a8c62765 100644
+--- a/packages/nana-pack/tests/requirements-lift.test.mjs
++++ b/packages/nana-pack/tests/requirements-lift.test.mjs
+@@ -70,7 +70,7 @@ try {
+       writeFileSync(join(other, "REQUIREMENTS.md"), `${text}\nConcurrent edit.\n`);
+       const refused = lift(["--root", dir, "--mapping", mapPath, "--write"]);
+       // req: R-1164
+-      check("a second worktree's dirty ledger refuses the write", refused.status === 1 && refused.stderr.includes(realpathSync.native(other)) && readFileSync(file).equals(before) && readFileSync(join(other, "REQUIREMENTS.md"), "utf8").endsWith("Concurrent edit.\n"), refused.stderr);
++      check("a second worktree's dirty ledger refuses the write", refused.status === 1 && refused.stderr.includes(other) && readFileSync(file).equals(before) && readFileSync(join(other, "REQUIREMENTS.md"), "utf8").endsWith("Concurrent edit.\n"), refused.stderr);
+       gitC(other, "checkout", "--", "REQUIREMENTS.md");
+       const written = lift(["--root", dir, "--mapping", mapPath, "--write"]);
+       const output = readFileSync(file, "utf8");
+diff --git a/packages/nana-pack/tests/review-ledger-launch.test.mjs b/packages/nana-pack/tests/review-ledger-launch.test.mjs
+index 63cd9917..c95ebe0f 100644
+--- a/packages/nana-pack/tests/review-ledger-launch.test.mjs
++++ b/packages/nana-pack/tests/review-ledger-launch.test.mjs
+@@ -77,7 +77,7 @@ import { tmp, outs, PI_WORKER, mod, home, agent, tallyFile, resDir, freshHome, e
+ 	check("tally holds exactly 4 rounds, audit exactly 4 verdicts", roundsOf("four").length === 4 && verdictsOf("four").length === 4);
+ 	const rec = roundsOf("four")[0];
+ 	check("tally record {v,ts,kind:round,repo,item,revision(full sha),role,launcher}",
+-		rec.v === 2 && rec.kind === "round" && !Number.isNaN(Date.parse(rec.ts)) && rec.repo === `git:${fs.realpathSync.native(path.join(A.d, ".git"))}` &&
++		rec.v === 2 && rec.kind === "round" && !Number.isNaN(Date.parse(rec.ts)) && rec.repo === `git:${path.join(A.d, ".git")}` &&
+ 		rec.item === "four" && rec.revision === A.shas[0] && rec.role === "sol" && rec.launcher === "pi-review", `${JSON.stringify(rec)} compared: ${pathForms(path.join(A.d, ".git"))}`);
+ 	const viaLedger = reviewAt("four", 4, ["--role", "opus"]);
+ 	// req: R-971
+diff --git a/packages/nana-pack/tests/review-ledger-state.test.mjs b/packages/nana-pack/tests/review-ledger-state.test.mjs
+index fabfdbdd..0cb0ed17 100644
+--- a/packages/nana-pack/tests/review-ledger-state.test.mjs
++++ b/packages/nana-pack/tests/review-ledger-state.test.mjs
+@@ -56,12 +56,12 @@ import { tmp, outs, bin, PI_REVIEW, PI_WORKER, LEDGER_CLI, mod, home, agent, tal
+ 		cmd: [process.execPath, "-e", "console.log(process.cwd()); console.log('VERDICT: LAND')"], outFile: viaTreeOut });
+ 	// req: R-621 R-705
+ 	check("scratch launcher cwd with --tree uses the reviewed repository scope",
+-		viaTree.status === 0 && roundsOf("tree-scope")[0]?.repo === `git:${fs.realpathSync.native(path.join(A.d, ".git"))}` &&
++		viaTree.status === 0 && roundsOf("tree-scope")[0]?.repo === `git:${path.join(A.d, ".git")}` &&
+ 		roundsOf("tree-scope")[0]?.revision === A.shas[0] && A.shas[0] !== B.shas[5] &&
+-		fs.realpathSync.native(fs.readFileSync(viaTreeOut, "utf8").split(/\r?\n/)[0]) === fs.realpathSync.native(A.d), viaTree.stderr);
++		fs.readFileSync(viaTreeOut, "utf8").split(/\r?\n/)[0] === A.d, viaTree.stderr);
+ 	const piTree = piReview(["--item", "pi-tree-scope", "--tree", A.d, "--out", out()], { cwd: scratch });
+ 	// req: R-621
+-	check("pi-review --tree succeeds from a non-git scratch cwd", piTree.status === 0 && roundsOf("pi-tree-scope")[0]?.repo === `git:${fs.realpathSync.native(path.join(A.d, ".git"))}`, `${piTree.stderr} compared: ${pathForms(path.join(A.d, ".git"))}`);
++	check("pi-review --tree succeeds from a non-git scratch cwd", piTree.status === 0 && roundsOf("pi-tree-scope")[0]?.repo === `git:${path.join(A.d, ".git")}`, `${piTree.stderr} compared: ${pathForms(path.join(A.d, ".git"))}`);
+ 	const nestedLauncher = path.join(A.d, "nested-launcher"), nestedTree = path.join(A.d, "nested-tree");
+ 	fs.mkdirSync(nestedLauncher); fs.mkdirSync(nestedTree);
+ 	const marker = path.join(tmp, "child-cwd-marker");
+@@ -499,7 +499,7 @@ fs.writeFileSync(path.join(A.d, "redirect.log"), "untouched");
+ 	const dangling = path.join(outs, "dangling.md");
+ 	fs.symlinkSync(path.join(O.d, "made-by-link.md"), dangling);
+ 	check("a dangling --out link is resolved to where the write would land (in-tree → warns)",
+-		/inside the reviewed tree/.test(mod.outInTree(fs.realpathSync.native(O.d), dangling) ?? ""));
++		/inside the reviewed tree/.test(mod.outInTree(O.d, dangling) ?? ""));
+ 	// "..notes.md" is a legitimate in-tree name: the check is by path SEGMENT, not string prefix
+ 	fs.writeFileSync(path.join(O.d, "..notes.md"), "NOTES\n");
+ 	gitIn(O.d, "add", "..notes.md"); gitIn(O.d, "commit", "-qm", "dotdot");
+diff --git a/packages/nana-pack/tests/runtime-land.test.mjs b/packages/nana-pack/tests/runtime-land.test.mjs
+index 3f5002f5..2ea8f475 100644
+--- a/packages/nana-pack/tests/runtime-land.test.mjs
++++ b/packages/nana-pack/tests/runtime-land.test.mjs
+@@ -41,7 +41,7 @@ const RUNTIME_MEASURE = path.join(REPO, "scripts", "runtime-measure.mjs");
+ const TEST_LOCKED_URL = pathToFileURL(TEST_LOCKED).href;
+ const RUNTIME_MEASURE_URL = pathToFileURL(RUNTIME_MEASURE).href;
+ const SUITE_RECORDS_CONFIG_URL = pathToFileURL(path.join(REPO, "packages", "nana-pack", "lib", "suite-records-config.mjs")).href;
+-const TD = fs.realpathSync.native(tmpDir(path.join(os.tmpdir(), "runtime-land-test-")));
++const TD = tmpDir(path.join(os.tmpdir(), "runtime-land-test-"));
+ const LAND_REPORT_SUBPATH = productReportModule.LAND_REPORT_SUBPATH ?? "nana/product-report.html";
+ const CASE_LIMIT_MS = 30_000;
+ const MEASURED_PLATFORM = "linux";
+@@ -278,7 +278,7 @@ await check("R-2740: a passing land writes the product report for HEAD under the
+ 		if (name === "report-measured-pass" || name === "report-rerun-pass") assert.match(ageFor(model, "R-8500"), new RegExp(`^measured at tip ${head.slice(0, TIP_DIGITS)} .*\\b0 commits?\\b`), name);
+ 		const notes = productReportNotes(c.result);
+ 		assert.equal(notes.length, 1, `${name}: ${c.result.stdout}`);
+-		assert.ok(notes[0].includes(fs.realpathSync.native(page)), `${name}: ${notes[0]}`);
++		assert.ok(notes[0].includes(page), `${name}: ${notes[0]}`);
+ 		assert.ok(notes[0].endsWith(`for ${head.slice(0, TIP_DIGITS)}`), `${name}: ${notes[0]}`);
+ 	}
+ 	const linkedCase = cases.find(([name]) => name === "report-linked")[1];
+diff --git a/packages/nana-pack/tests/runtime-map.test.mjs b/packages/nana-pack/tests/runtime-map.test.mjs
+index 6f218b08..15a448be 100644
+--- a/packages/nana-pack/tests/runtime-map.test.mjs
++++ b/packages/nana-pack/tests/runtime-map.test.mjs
+@@ -41,7 +41,7 @@ const TEST_RUNNER_CONFIG = path.join(REPO, "packages", "nana-pack", "lib", "test
+ const RUNTIME_MAP_READER = path.join(REPO, "packages", "nana-pack", "lib", "runtime-map.mjs");
+ const CODE_MAP = path.join(REPO, "scripts", "code-map.mjs");
+ const GENERATOR = path.join(REPO, "templates", "typescript", "template", "scripts", "code-map.mjs");
+-const TD = fs.realpathSync.native(tmpDir(path.join(os.tmpdir(), "runtime-map-test-")));
++const TD = tmpDir(path.join(os.tmpdir(), "runtime-map-test-"));
+ const posix = process.platform !== "win32";
+ 
+ let fails = 0;
+diff --git a/packages/nana-pack/tests/setup-retire.test.mjs b/packages/nana-pack/tests/setup-retire.test.mjs
+index 9354d732..ffcd4b19 100644
+--- a/packages/nana-pack/tests/setup-retire.test.mjs
++++ b/packages/nana-pack/tests/setup-retire.test.mjs
+@@ -61,7 +61,6 @@ await test('M2: real pi discovery loads the pack without retired extensions', ()
+ // req: R-3801
+ await test('M3: real discovery journals one canonical root per day and the real hook lists only unadopted roots', () => fixture(async ({ base, agent, cwd }) => {
+   const pi = await import(pathToFileURL(path.join(piRoot, 'dist', 'index.js')).href);
+-  const canonicalCwd = fs.realpathSync.native(cwd);
+   const journal = path.join(agent, 'nana-journal.jsonl');
+   const projectJournal = path.join(base, 'project.jsonl');
+   fs.writeFileSync(path.join(agent, 'nana-pack.json'), JSON.stringify({ handoff: { enabled: false } }));
+@@ -85,21 +84,20 @@ await test('M3: real discovery journals one canonical root per day and the real
+     return result.stdout;
+   };
+   await fire(cwd); await fire(sub);
+-  assert.deepEqual(events().map(e => e.cwd), [canonicalCwd]);
++  assert.deepEqual(events().map(e => e.cwd), [cwd]);
+   assert.ok(!fs.existsSync(projectJournal) || !fs.readFileSync(projectJournal, 'utf8').includes('directory_unadopted'));
+-  assert.ok(hook().includes(canonicalCwd));
++  assert.ok(hook().includes(cwd));
+   const RealDate = Date;
+   const future = RealDate.now() + 25 * 3_600_000;
+   globalThis.Date = class extends RealDate { constructor(...args) { super(...(args.length ? args : [future])); } static now() { return future; } };
+-  try { await fire(sub); await fire(cwd); assert.deepEqual(events().map(e => e.cwd), [canonicalCwd, canonicalCwd]); }
++  try { await fire(sub); await fire(cwd); assert.deepEqual(events().map(e => e.cwd), [cwd, cwd]); }
+   finally { globalThis.Date = RealDate; }
+   const adopted = path.join(base, 'adopted');
+   fs.mkdirSync(path.join(adopted, '.git'), { recursive: true });
+   fs.writeFileSync(path.join(adopted, 'OBJECTIVE.md'), 'Adopted.\n');
+   await fire(adopted);
+-  const canonicalAdopted = fs.realpathSync.native(adopted);
+-  assert.equal(events().filter(e => e.cwd === canonicalAdopted).length, 0);
+-  assert.ok(!hook().includes(canonicalAdopted));
++  assert.equal(events().filter(e => e.cwd === adopted).length, 0);
++  assert.ok(!hook().includes(adopted));
+ }));
+ 
+ // req: R-3804
+diff --git a/packages/nana-pack/tests/suite-records.test.mjs b/packages/nana-pack/tests/suite-records.test.mjs
+index c578794c..9999a2b5 100644
+--- a/packages/nana-pack/tests/suite-records.test.mjs
++++ b/packages/nana-pack/tests/suite-records.test.mjs
+@@ -33,7 +33,7 @@ import { tmpDir } from "./tmp-dir.mjs";
+ const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
+ const LOCKED = path.join(REPO, "scripts", "test-locked.mjs");
+ const RUNNER = path.join(REPO, "scripts", "test.mjs");
+-const TD = fs.realpathSync.native(tmpDir(path.join(os.tmpdir(), "suite-records-test-")));
++const TD = tmpDir(path.join(os.tmpdir(), "suite-records-test-"));
+ const CASE_LIMIT_MS = 20_000;
+ let failures = 0;
+ const check = (title, ok, detail = "") => {
+diff --git a/packages/nana-pack/tests/templates-render.test.mjs b/packages/nana-pack/tests/templates-render.test.mjs
+index 7cb031c4..3dc30c84 100644
+--- a/packages/nana-pack/tests/templates-render.test.mjs
++++ b/packages/nana-pack/tests/templates-render.test.mjs
+@@ -31,7 +31,7 @@ import { checkTree, readRequirementRows } from "../../../scripts/requirements-tr
+ // Needs `uvx copier`; without it every row SKIPs. Temp HOME.
+ // Run: node --experimental-strip-types <this file>
+ const { desiredHooks, CLAUDE_CODE_EXEC_FLOOR } = await import(new URL("../../nana-setup/lib/settings.mjs", import.meta.url).href);
+-const NANA_HOME = fs.realpathSync.native(tmpDir(path.join(os.tmpdir(), "nana-home-")));
++const NANA_HOME = tmpDir(path.join(os.tmpdir(), "nana-home-"));
+ process.env.HOME = NANA_HOME;
+ process.env.USERPROFILE = NANA_HOME;
+ 
+diff --git a/packages/nana-pack/tests/templates-update.test.mjs b/packages/nana-pack/tests/templates-update.test.mjs
+index dde55261..c258858f 100644
+--- a/packages/nana-pack/tests/templates-update.test.mjs
++++ b/packages/nana-pack/tests/templates-update.test.mjs
+@@ -7,19 +7,14 @@
+  * @errors Failed checks exit non-zero; unavailable optional Copier tooling is reported as SKIP
+  */
+ import { tmpDir } from "./tmp-dir.mjs";
+-import { existsSync, mkdirSync, readFileSync, readdirSync, realpathSync, writeFileSync } from "node:fs";
++import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 

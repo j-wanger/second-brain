@@ -1,0 +1,89 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index e3632214..390bb79b 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -347,10 +347,10 @@ Also applies: R-137, R-623, R-700, R-702, R-728, R-831, R-846
+ | R-1124 | WHEN pi-worker lane mode has resolved the roster, it shall print to stderr, before starting pi, exactly one line `pi-worker: builder: <provider> <model> <thinking>; source: <source>`, with `builder (larger lanes):` in place of `builder:` when it starts the larger-lane builder, `default` for a null thinking and, as the source, `default` or the user-scope file's path. | implemented | `packages/nana-pack/tests/worker-lane.test.mjs::lane prints the resolved builder and roster source on stderr before starting pi`, `packages/nana-pack/tests/win32-launch.test.mjs::Windows: lane pi-worker prints the builder line and starts the npm-installed pi entry with node and the lane argv`, `packages/nana-pack/tests/worker-lane.test.mjs::lane size larger prints the larger-lane builder line before starting pi` |
+ | R-1125 | WHERE the platform is win32, pi-worker and pi-review shall start a `.cmd` or `.bat` pi that findPi locates as the running Node executable, with the `pi` bin entry of the @earendil-works/pi-coding-agent package that npm's global or `.bin` layout places beside that shim as the first argument and the pi arguments unchanged after it, start a located `.exe` or `.com` pi directly with those arguments, write a named `pi launch refused` reason on stderr and start nothing when no pi is found or that package, its `pi` bin or its entry file is missing, unreadable, not that package or outside it, and resolve a lane's paths by native real path. | implemented | `packages/nana-pack/tests/win32-launch.test.mjs::win32 launch runs the npm pi package's bin entry with the running node and the arguments unchanged`, `packages/nana-pack/tests/win32-launch.test.mjs::win32 launch starts a pi.exe directly`, `packages/nana-pack/tests/win32-launch.test.mjs::win32 launch refuses with a named reason when pi, its package, its bin or its entry is missing`, `packages/nana-pack/tests/win32-launch.test.mjs::win32 launch refuses with a named reason, without throwing, when pi's bin is not a string`, `packages/nana-pack/tests/win32-launch.test.mjs::non-win32 launch is pi by name with the arguments unchanged`, `packages/nana-pack/tests/win32-launch.test.mjs::Windows: lane pi-worker prints the builder line and starts the npm-installed pi entry with node and the lane argv`, `packages/nana-pack/tests/win32-launch.test.mjs::Windows: non-lane pi-worker hands pi line breaks, %, !, quotes and a trailing backslash unchanged`, `packages/nana-pack/tests/win32-launch.test.mjs::Windows: pi-review hands the review standard to pi as text`, `packages/nana-pack/tests/win32-launch.test.mjs::Windows: a busy pi is not stopped as stalled`, `packages/nana-pack/tests/win32-launch.test.mjs::Windows: a pi.cmd with no npm package beside it starts nothing and leaves no capture directory`, `packages/nana-pack/tests/win32-launch.test.mjs::Windows: a refused launch writes its reason to --out`, `packages/nana-pack/tests/win32-launch.test.mjs::Windows: lane pi-worker starts pi from a short or differently cased worktree path`; review-ledger run still starts its command by name, so review-ledger run -- pi … is not covered on Windows. |
+ | R-962 | WHEN NANA_WORKTREE_ROOT is non-empty, the gate shall refuse edit/write targets outside that real root and the real OS temp or /tmp roots after existing path checks, resolving only ENOENT ancestors and refusing existing entries that cannot be realpathed; bash writes remain outside this guard and unset roots leave ordinary sessions unchanged. | implemented | `packages/nana-pack/tests/lane-write-guard.test.mjs::parent traversal outside lane is blocked`, `packages/nana-pack/tests/lane-write-guard.test.mjs::symlink escape outside lane is blocked`, `packages/nana-pack/tests/lane-write-guard.test.mjs::dangling in-lane symlink to missing outside target is blocked`, `packages/nana-pack/tests/lane-write-guard.test.mjs::symlink loop is blocked`, `packages/nana-pack/tests/lane-write-guard.test.mjs::ordinary sessions leave an unresolvable symlink target unchanged`, `packages/nana-pack/tests/lane-write-guard.test.mjs::temporary output remains allowed`, `packages/nana-pack/tests/lane-write-guard.test.mjs::bash writes stay explicitly outside this gate guard`, `packages/nana-pack/tests/lane-write-guard.test.mjs::empty worktree root changes no existing path decision` |
+-| R-1430 | WHEN NANA_WORKTREE_ROOT is non-empty, the gate shall allow an edit/write target under `/tmp` on macOS and Linux, and refuse one under the `\tmp` folder of the gate process's current drive on Windows when that folder lies outside the lane folder and the OS temp folder. | planned | — |
+-| R-1431 | WHEN NANA_WORKTREE_ROOT is non-empty and an edit/write target names a file in the OS temp folder through another spelling of that folder than the temp variable holds (letter case on a case-insensitive volume, an 8.3 short or long name, or a link), the gate shall allow it. | planned | — |
+-| R-1432 | WHEN NANA_WORKTREE_ROOT is non-empty and an edit/write target names a path in the lane folder through another spelling of that folder than NANA_WORKTREE_ROOT holds (letter case on a case-insensitive volume, an 8.3 short or long name, or a link), the gate shall allow it. | planned | — |
+-| R-1433 | WHEN NANA_WORKTREE_ROOT is non-empty and an edit/write target starts with `~`, `@` or `file://`, the gate shall judge the lane boundary at the path pi's edit and write tools write that target to. | planned | — |
++| R-1430 | WHEN NANA_WORKTREE_ROOT is non-empty, the gate shall allow an edit/write target under `/tmp` on macOS and Linux, and refuse one under the `\tmp` folder of the gate process's current drive on Windows when that folder lies outside the lane folder and the OS temp folder. | implemented | `packages/nana-pack/tests/lane-write-guard.test.mjs::/tmp is a temporary root on macOS and Linux and not on Windows` |
++| R-1431 | WHEN NANA_WORKTREE_ROOT is non-empty and an edit/write target names a file in the OS temp folder through another spelling of that folder than the temp variable holds (letter case on a case-insensitive volume, an 8.3 short or long name, or a link), the gate shall allow it. | implemented | `packages/nana-pack/tests/lane-write-guard.test.mjs::a temp file named through another spelling of the temp folder is allowed` |
++| R-1432 | WHEN NANA_WORKTREE_ROOT is non-empty and an edit/write target names a path in the lane folder through another spelling of that folder than NANA_WORKTREE_ROOT holds (letter case on a case-insensitive volume, an 8.3 short or long name, or a link), the gate shall allow it. | implemented | `packages/nana-pack/tests/lane-write-guard.test.mjs::a lane file named through another spelling of the lane folder is allowed` |
++| R-1433 | WHEN NANA_WORKTREE_ROOT is non-empty and an edit/write target starts with `~`, `@` or `file://`, the gate shall judge the lane boundary at the path pi's edit and write tools write that target to. | implemented | `packages/nana-pack/tests/lane-write-guard.test.mjs::home, at-sign and file URL targets are judged where pi writes them` |
+ | R-963 | WHEN pi-worker runs in lane mode, it shall terminate the child process group after the chosen 28,800-second wall-clock ceiling unless --max-secs overrides it. | implemented | `packages/nana-pack/tests/worker-lane.test.mjs::sealed lane ceiling is 28,800 seconds`, `packages/nana-pack/tests/worker-lane.test.mjs::max-secs override kills and names the lane wall-clock ceiling`, `packages/nana-pack/tests/worker-lane.test.mjs::wall-clock ceiling kills the worker process group`, chosen 28,800 seconds (8 hours): longest measured builder round 20,495 seconds, hardening program 2026-10-07. |
+ | R-965 | WHEN the worktree has no affirmative pi trust record, lane mode shall print the trust notice before launch without refusing. | implemented | `packages/nana-pack/tests/worker-lane.test.mjs::missing trust prints notice before worker attempt`, `packages/nana-pack/tests/worker-lane.test.mjs::affirmative trust record suppresses notice` |
+ | R-966 | The pack documentation and working-pattern templates shall describe lane mode and its limits and state that local overrides belong after the marker region. | implemented | `packages/nana-pack/tests/templates-render.test.mjs::working pattern names lane launcher and keeps local overrides after marker region`, `packages/nana-pack/tests/templates-render.test.mjs::pack README documents lane preamble, write gap, ceiling, and trust notice` |
+diff --git a/packages/nana-pack/README.md b/packages/nana-pack/README.md
+index 6fc9babe..b52e3c37 100644
+--- a/packages/nana-pack/README.md
++++ b/packages/nana-pack/README.md
+@@ -208,7 +208,7 @@ pi-worker --out "$scratch/wp-a-out.md" --stall-secs 300 --poll 20 -- --provider
+ 
+ Use `pi-worker --lane <name> --brief <file> --out <file> [--max-secs N] [--stall-secs N] [--poll N] [--lane-size <small|larger>]` with no `--` or pi arguments. Lane mode requires cwd to be the real repository root of a linked worktree on exactly `feat/<name>`; the brief must be a readable regular file. It refuses the main checkout, a nested cwd, detached or switched branches, invalid inputs, a roster the roster resolver refuses, a launch with no `--lane-size` once the roster sets `largerBuilder`, and every caller pi argument before acquiring the lock or starting pi. It resolves this machine's roster (see Machine roster below) and builds the complete pi argv itself: `--lane-size larger` starts the roster's larger-lane builder when that slot holds a pi entry (falling back to the builder when it is null, and refusing before the lock when it is a Claude Code entry — start it instead as a subagent from a Claude Code seat, or put a pi entry in `largerBuilder`); `--lane-size small`, or no `--lane-size` while `largerBuilder` is null, starts the builder. Either way it passes that entry's provider and model, `--thinking` when its thinking is set, tools `read,grep,find,bash,edit,write`, the rendered `prompts/builder-preamble.md` path, the validated brief path, and a fixed instruction naming the lane. The preamble precedes the brief. Before starting pi it prints one line to stderr naming the resolved builder and the roster's source: `pi-worker: builder: <provider> <model> <thinking>; source: <default|file>` (`builder (larger lanes):` for a `--lane-size larger` launch whose `largerBuilder` slot is set; plain `builder:` when that slot is null and it falls back to the builder) — the same tokens `nana-roster` prints, so a valid but wrong model is visible on every lane launch. The sealed tool list and default builder are one value in `bin/worker-config.mjs`, following Jake's roster ruling (2026-10-06); changing either is a roster edit requiring a requirements diff. Caller overrides are not supported. The usual non-lane worker invocation is unchanged and reads no roster.
+ 
+-Lane launches set `NANA_WORKTREE_ROOT` and `NANA_ROLE=worker`. The gate refuses edit/write targets outside that root, the real `os.tmpdir()` and `/tmp`; it resolves symlinks and missing nested paths through the nearest existing ancestor. This does not cover writes performed by bash or another process. The gate is advisory; the sandbox/container is the boundary.
++Lane launches set `NANA_WORKTREE_ROOT` and `NANA_ROLE=worker`. The gate refuses edit/write targets outside that root and the real `os.tmpdir()`; `/tmp` counts as a second temporary root on macOS and Linux only, never on Windows. Each target is judged at the path pi's own edit/write tools actually write it to — pi's `~`, `@` and `file://` forms are expanded first — and every root and target is compared by its true on-disk spelling (case, 8.3 short names, and symlinks all fold to the same real path), not by the literal string typed. `TMP` is never read when it differs from `TEMP` (a known gap, owner config). This does not cover writes performed by bash or another process. The gate is advisory; the sandbox/container is the boundary.
+ 
+ Lane mode holds an exclusive-create pid lock file for the worker lifetime. Any existing lock refuses the launch, naming its path and recorded pid when readable; automatic reclamation is deliberately disabled because a dead watchdog may leave its pi process group running. Before removing a lock by hand, confirm that no builder and no pi process group for that worktree is running. The lane wall-clock ceiling is **28,800 seconds (8 hours)**; `--max-secs N` overrides it for one launch. The ceiling kills the entire pi process group and reports FAILED. If no affirmative trust record covers the worktree, the launcher prints `trust: none for <worktree> — project post-edit checks are inert (nana-setup trust <dir>)` and continues; project post-edit commands are inert until pi trusts the directory.
+ 
+diff --git a/packages/nana-pack/extensions/nana-gate.ts b/packages/nana-pack/extensions/nana-gate.ts
+index 0bc3343c..13269c85 100644
+--- a/packages/nana-pack/extensions/nana-gate.ts
++++ b/packages/nana-pack/extensions/nana-gate.ts
+@@ -50,7 +50,7 @@ import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
+ import { compileRegexes, type GateConfig, journalFile, loadConfig, type NanaPackConfig, primeNanaTrust } from "../lib/config.ts";
+ import { displayPath, displayText } from "../lib/objective.ts";
+ import { verifierPipeReason } from "../lib/pipe-guard.mjs";
+-import { NANA_PACK_POLICY_RE, commandPolicyHit, pathCandidates, policyFileHit } from "../lib/gate-paths.ts";
++import { NANA_PACK_POLICY_RE, commandPolicyHit, pathCandidates, policyFileHit, resolveToolPath } from "../lib/gate-paths.ts";
+ import { type Danger, detectionSegments, dequote, segmentDanger, splitCommand } from "../lib/gate-shell.ts";
+ 
+ const PROTECTED_PATHS: RegExp[] = [
+@@ -162,9 +162,19 @@ function pathHit(subject: string, gate: Policy, cwd: string): Hit {
+ 	return p ? { label: "protected path", reason: String(p) } : null;
+ }
+ 
+-/** Resolve a possibly missing target through its nearest existing ancestor. */
++// Native realpath folds case and expands 8.3 short names to the true on-disk spelling;
++// plain fs.realpathSync keeps whatever case or short name was typed. Falls back to plain
++// when native throws (e.g. a filesystem without the native call).
++function real(p: string): string {
++	try {
++		return fs.realpathSync.native(p);
++	} catch {
++		return fs.realpathSync(p);
++	}
++}
++/** Resolve a possibly missing target through its nearest existing ancestor, at the path pi's own edit/write tools write it to. */
+ function realOut(target: string, cwd: string): string | null {
+-	let candidate = path.resolve(cwd, target);
++	let candidate = path.resolve(cwd, resolveToolPath(target, cwd));
+ 	const suffix: string[] = [];
+ 	while (true) {
+ 		try {
+@@ -178,7 +188,7 @@ function realOut(target: string, cwd: string): string | null {
+ 			continue;
+ 		}
+ 		try {
+-			return path.resolve(fs.realpathSync(candidate), ...suffix.reverse());
++			return path.resolve(real(candidate), ...suffix.reverse());
+ 		} catch {
+ 			return null;
+ 		}
+@@ -192,9 +202,10 @@ function laneWriteHit(subject: string, cwd: string): Hit {
+ 	const configured = process.env.NANA_WORKTREE_ROOT;
+ 	if (!configured) return null;
+ 	try {
+-		const root = fs.realpathSync(configured);
++		const root = real(configured);
+ 		const target = realOut(subject, cwd);
+-		const allowed = [root, os.tmpdir(), "/tmp"].map((p) => { try { return fs.realpathSync(p); } catch { return path.resolve(p); } });
++		const tempRoots = process.platform === "win32" ? [os.tmpdir()] : [os.tmpdir(), "/tmp"];
++		const allowed = [root, ...tempRoots.map((p) => { try { return real(p); } catch { return path.resolve(p); } })];
+ 		if (target && allowed.some((p) => within(target, p))) return null;
+ 		return { label: "lane write boundary", reason: `target is outside NANA_WORKTREE_ROOT and temporary directories (${configured})` };
+ 	} catch {

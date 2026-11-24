@@ -1,0 +1,261 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index ca4926bf..dceed36c 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -147,9 +147,9 @@ New behaviour in this repo: requirement diff, then tagged tests, then code.
+ | R-082 | Each config problem shall be reported once per session as a warning and a config_invalid journal line naming the file, written even when journal.enabled is false. | implemented | `packages/nana-pack/tests/config-handlers-malformed.test.mjs::${label}: exactly ${expectLines} config_invalid journal line(s) naming the file`, `packages/nana-pack/tests/config-handlers-malformed.test.mjs::UI: exactly one warning for the problem in a session`, `packages/nana-pack/tests/gate-corpus.test.mjs::allow cap: config_invalid names the entries not considered` |
+ | R-780 | A new session shall warn again about a config problem already reported in a prior session. | implemented | `packages/nana-pack/tests/config-handlers-malformed.test.mjs::UI: a new session warns once more` |
+ | R-083 | No handler shall throw on a malformed config. | implemented | `packages/nana-pack/tests/config-handlers-malformed.test.mjs::${label}: no handler throws` |
+-| R-982 | The shared verifier-pipe predicate shall return a reason when a pipeline precedes a git commit in a command list without earlier top-level active pipefail in the same Bash command list, and null otherwise, while treating PowerShell pipefail as inactive; this additive best-effort text check does not match a pipeline or commit that is not in the literal command text and is reached through a later call, and the sandbox is the boundary. | implemented | `packages/nana-pack/tests/pipe-guard.test.mjs::predicate table: ${name}` |
++| R-982 | The shared verifier-pipe predicate shall return a reason when a pipeline precedes a git commit in a command list without earlier top-level active pipefail in the same Bash command list, and null otherwise, while treating PowerShell pipefail as inactive; only a top-level standalone `set -o pipefail` or `set -<letters ending in o> pipefail` enables it, and any later `set +o pipefail` in the text cancels it; this additive best-effort text check does not match a pipeline or commit that is not in the literal command text and is reached through a later call, and the sandbox is the boundary. | implemented | `packages/nana-pack/tests/pipe-guard.test.mjs::predicate table: ${name}` |
+ | R-983 | WHEN a bash or PowerShell command reaches the pi gate, the gate shall apply the verifier-pipe predicate after existing checks and preserve the existing hit when one exists. | implemented | `packages/nana-pack/tests/pipe-guard.test.mjs::pi headless gate blocks with verifier-pipe reason`, `packages/nana-pack/tests/pipe-guard.test.mjs::pi interactive gate prompts with verifier-pipe reason`, `packages/nana-pack/tests/pipe-guard.test.mjs::pi gate allows a bare commit`, `packages/nana-pack/tests/pipe-guard.test.mjs::existing gate hit keeps precedence over the pipe reason`, `packages/nana-pack/tests/pipe-guard.test.mjs::other tool calls remain outside the gate`, `packages/nana-pack/tests/pipe-guard.test.mjs::allowPatterns cannot exempt the verifier-pipe floor` |
+-| R-984 | The installed Claude Code Bash PreToolUse hook shall ask with the predicate reason for a hit and allow with a stderr diagnostic on malformed input or hook error. | implemented | `packages/nana-setup/tests/verifier-pipe.test.mjs::Claude hook asks with the documented PreToolUse reason`, `packages/nana-setup/tests/verifier-pipe.test.mjs::Claude hook fails open on malformed JSON with stderr note`, `packages/nana-setup/tests/verifier-pipe.test.mjs::installed hook allows malformed event with stderr diagnostic`, `packages/nana-setup/tests/verifier-pipe.test.mjs::installed hook allows predicate errors with stderr diagnostic` |
++| R-984 | The installed Claude Code Bash PreToolUse hook shall emit `ask` with the predicate reason only on a hit, and otherwise abstain with empty stdout while reporting its errors on stderr. | implemented | `packages/nana-setup/tests/verifier-pipe.test.mjs::installed symlink asks on a verifier-pipe hit`, `packages/nana-setup/tests/verifier-pipe.test.mjs::installed symlink abstains on an unrelated command`, `packages/nana-setup/tests/verifier-pipe.test.mjs::installed symlink abstains on malformed JSON with stderr note`, `packages/nana-setup/tests/verifier-pipe.test.mjs::hook abstains on malformed event with stderr diagnostic`, `packages/nana-setup/tests/verifier-pipe.test.mjs::hook abstains on predicate errors with stderr diagnostic` |
+ | R-985 | The setup shall install and doctor-check the user-scope Node Bash PreToolUse hook on supported Claude Code platforms, omit it on win32, and declare the coverage and limitation in the runtime matrix and both READMEs. | implemented | `packages/nana-setup/tests/install.test.mjs::hook ${h} is a symlink into the repo`, `packages/nana-setup/tests/settings-merge.test.mjs::PreToolUse preserves the foreign hook and appends the Node verifier hook`, `packages/nana-setup/tests/verifier-pipe.test.mjs::setup wants a Node PreToolUse hook with exact script spec`, `packages/nana-setup/tests/verifier-pipe.test.mjs::doctor reports the missing user hook wiring unhealthy`, `packages/nana-setup/tests/verifier-pipe.test.mjs::doctor accepts the installed Node hook wiring`, `packages/nana-setup/tests/verifier-pipe.test.mjs::runtime matrix declares verifier-pipe surfaces for pi and Claude Code`, `packages/nana-setup/tests/verifier-pipe.test.mjs::both READMEs declare the user-scope live verifier-pipe change`, `packages/nana-setup/tests/verifier-pipe.test.mjs::pack README declares the Claude win32 hook limitation`, `packages/nana-setup/tests/verifier-pipe.test.mjs::setup README retains context retirement and knowledge migration guarantees`, `packages/nana-setup/tests/win32-degrade.test.mjs::win32: no Claude verifier PreToolUse entry is installed`, `packages/nana-setup/tests/win32-degrade.test.mjs::win32 doctor skips rather than expects a Claude verifier entry`, `packages/nana-pack/tests/templates-render.test.mjs::shared runtime matrix declares four runtime surfaces, ten capabilities, and the discovered source inventory` |
+ | R-781 | Every other extension shall keep working when a config is malformed. | untested | split from R-083 2026-10-04 (EARS form batch A1): astra r1 — the cited assertions cover only the gate and the objective; no fixture asserts post-edit's own output under an unrelated malformed block |
+ 
+diff --git a/docs/code-map.md b/docs/code-map.md
+index 1933c8d0..5f97c355 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -1588,10 +1588,10 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ 
+ - **purpose** — Ask before a Claude Code Bash command masks a verifier failure before commit.
+ - **inputs** — Claude Code PreToolUse JSON on stdin.
+-- **outputs** — a PreToolUse permission decision on stdout; diagnostics on stderr.
++- **outputs** — a hit decision on stdout; errors produce a stderr diagnostic and no decision.
+ - **effects** — process (reads stdin and writes stdout/stderr).
+-- **errors** — malformed input and internal errors allow the tool and emit a stderr diagnostic.
+-- **callers** — `packages/nana-setup/tests/verifier-pipe.test.mjs`
++- **errors** — malformed input and internal errors abstain with a stderr diagnostic.
++- **callers** — —
+ - **callees** — `packages/nana-setup/lib/verifier-hook.mjs`
+ 
+ ### `packages/nana-setup/lib/doctor.mjs`
+@@ -1696,12 +1696,12 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ 
+ ### `packages/nana-setup/lib/verifier-hook.mjs`
+ 
+-- **purpose** — Convert Claude Code PreToolUse input into a fail-open verifier-pipe decision.
++- **purpose** — Convert Claude Code PreToolUse input into an ask decision or fail-open abstention.
+ - **inputs** — parsed hook JSON and optionally an injected pipe-reason predicate.
+-- **outputs** — a hook response object and an optional diagnostic.
++- **outputs** — an optional hook response and an optional diagnostic.
+ - **effects** — none
+-- **errors** — predicate failures become allow responses with diagnostic text.
+-- **callers** — `packages/nana-setup/claude/hooks/verifier-pipe.mjs`
++- **errors** — predicate failures become abstentions with diagnostic text.
++- **callers** — `packages/nana-setup/claude/hooks/verifier-pipe.mjs`, `packages/nana-setup/tests/verifier-pipe.test.mjs`
+ - **callees** — `packages/nana-pack/lib/pipe-guard.mjs`
+ 
+ ### `packages/nana-setup/tests/agent-dir-consumers.test.mjs`
+@@ -1922,7 +1922,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **effects** — disk (throwaway home), process (runs the hook with fixture stdin).
+ - **errors** — an assertion failure exits nonzero.
+ - **callers** — —
+-- **callees** — `packages/nana-setup/claude/hooks/verifier-pipe.mjs`, `packages/nana-setup/lib/doctor.mjs`, `packages/nana-setup/lib/paths.mjs`, `packages/nana-setup/lib/settings.mjs`, `packages/nana-setup/tests/tmp-dir.mjs`
++- **callees** — `packages/nana-setup/lib/doctor.mjs`, `packages/nana-setup/lib/paths.mjs`, `packages/nana-setup/lib/settings.mjs`, `packages/nana-setup/lib/verifier-hook.mjs`, `packages/nana-setup/tests/tmp-dir.mjs`
+ 
+ ### `packages/nana-setup/tests/win32-degrade.test.mjs`
+ 
+diff --git a/packages/nana-pack/README.md b/packages/nana-pack/README.md
+index f8cb17f8..9a6b6269 100644
+--- a/packages/nana-pack/README.md
++++ b/packages/nana-pack/README.md
+@@ -33,7 +33,7 @@ Seven extensions giving pi the hook coverage we require (Claude Code parity clas
+ | `nana-objective` | The owner's objective + current priority in every system prompt | `session_start` (all reasons) + `before_agent_start` (inject) |
+ | `nana-writing` | The writing-for-Jake rule (trial) in every system prompt | `session_start` (all reasons) + `before_agent_start` (inject) |
+ 
+-**Verifier-pipe guard (user-scope):** every session will prompt before running a bash or PowerShell command that pipelines output before `git commit` without earlier active `pipefail`. Claude Code's Bash hook is unavailable on win32. This is an additive best-effort text check: a pipeline or commit not present in the literal command text and reached through a later call is not matched; the sandbox is the boundary. Existing gate checks keep precedence; this floor cannot be exempted by `allowPatterns`.
++**Verifier-pipe guard (user-scope):** every session will prompt before running a bash or PowerShell command that pipelines output before `git commit` without earlier active `pipefail`. Claude Code's hook abstains with empty stdout on non-matches and errors, leaving its normal permission flow in place; errors are diagnosed on stderr. Claude Code's Bash hook is unavailable on win32. This is an additive best-effort text check: a pipeline or commit not present in the literal command text and reached through a later call is not matched; the sandbox is the boundary. Existing gate checks keep precedence; this floor cannot be exempted by `allowPatterns`.
+ 
+ ## Install
+ 
+diff --git a/packages/nana-pack/lib/pipe-guard.mjs b/packages/nana-pack/lib/pipe-guard.mjs
+index acf53c8e..ca2e4388 100644
+--- a/packages/nana-pack/lib/pipe-guard.mjs
++++ b/packages/nana-pack/lib/pipe-guard.mjs
+@@ -98,13 +98,12 @@ export function verifierPipeReason(command, dialect = "bash") {
+ 			if (live[i] === "(" || live[i] === "{") depth++;
+ 			else if ((live[i] === ")" || live[i] === "}") && depth > 0) depth--;
+ 		}
+-		for (const m of live.matchAll(/(?:^|[;&|\n])\s*set\s+(-[^\s;&|]+)\s+pipefail\b/gi)) {
+-			const at = m.index ?? 0;
+-			if (topLevel[at] && !m[1].startsWith("+")) events.push({ at, kind: "enable" });
++		for (const m of live.matchAll(/(?:^|[;&\n])\s*set\s+(-(?:o|[a-z]*o))\s+pipefail\s*(?=$|[;&\n])/gi)) {
++			const at = (m.index ?? 0) + m[0].lastIndexOf("set");
++			if (topLevel[at]) events.push({ at, kind: "enable" });
+ 		}
+-		for (const m of live.matchAll(/(?:^|[;&|\n])\s*set\s+\+[^\s;&|]*o\s+pipefail\b/gi)) {
+-			const at = m.index ?? 0;
+-			if (topLevel[at]) events.push({ at, kind: "disable" });
++		for (const m of live.matchAll(/\bset\s+\+o\s+pipefail\b/gi)) {
++			events.push({ at: m.index ?? 0, kind: "disable" });
+ 		}
+ 	}
+ 	events.sort((a, b) => a.at - b.at);
+diff --git a/packages/nana-pack/tests/pipe-guard.test.mjs b/packages/nana-pack/tests/pipe-guard.test.mjs
+index 2be45a68..6f4508af 100644
+--- a/packages/nana-pack/tests/pipe-guard.test.mjs
++++ b/packages/nana-pack/tests/pipe-guard.test.mjs
+@@ -28,6 +28,9 @@ const cases = [
+ 	["quoted command substitution remains executable", "echo \"$(git log | head)\"; git commit -m ok", true],
+ 	["pipe inside subshell", "(git log | head); git commit -m ok", true],
+ 	["pipefail enabled", "set -o pipefail; npm test | tail; git commit -m ok", false],
++	["set errexit without pipefail is not an exemption", "set -e pipefail; npm test | tail; git commit", true],
++	["pipefail enabled only in pipeline is not an exemption", "set -o pipefail | cat; npm test | tail; git commit", true],
++	["nested disable cancels pipefail exemption", "set -o pipefail; (set +o pipefail; npm test | tail); git commit", true],
+ 	["pipefail only in subshell is inactive", "(echo start; set -o pipefail); npm test | tail; git commit -m ok", true],
+ 	["PowerShell Bash syntax does not enable pipefail", "set -o pipefail; npm test | tail; git commit -m ok", true, "powershell"],
+ 	["double-quoted backtick substitution pipeline", 'echo "`npm test | tail`"; git commit -m ok', true],
+diff --git a/packages/nana-setup/README.md b/packages/nana-setup/README.md
+index 0d4e8399..0b448c3e 100644
+--- a/packages/nana-setup/README.md
++++ b/packages/nana-setup/README.md
+@@ -36,7 +36,7 @@ index) and to `launchctl` (only with `--desk`, only on macOS, only against the r
+ | `requirements`, `spec`, `py-lint`, `py-review`, `py-test` skills | matching `~/.claude/skills/<name>` | **symlinks** to the same runtime-neutral `packages/nana-pack/skills/<name>` directories pi reads. Recognized stale nana-dev-kit copies are moved to dated backups outside the active skills root before linking; unknown or edited directories are left untouched and doctor reads ✗. The `scaffold-*` and `adopt-*` skills remain pi-only because they assume pi |
+ | retired nana-dev-kit and broken Codex imports | `~/.claude/backups/` or `~/.agents/backups/` | recognized artifacts move to `<YYYY-MM-DD>-retired/` only after lstat and provenance checks; unknown content stays in place. `~/.agents/skills/synced/` is excluded. Existing repository context-warning markers are not scanned; install prints a reminder to remove them manually |
+ | `~/.claude/rules/nana-personal.md` (private) | `~/.claude/rules/` | **copied from `claude/rules/nana-personal.example.md`, only when absent**, then never touched. It must be a REGULAR file: a symlink there aims your private text at some other file — plausibly one inside this repo, which is how a private rule gets committed — so install prints `✗ private rule is a symlink — replace with a regular file`, the summary refuses to say "everything was already in place", and doctor reads ✗ (lstat, not existsSync) |
+-| SessionStart + UserPromptSubmit + PreToolUse hooks | `~/.claude/settings.json` | missing active entries are added without reordering foreign entries. Install removes only the exact managed `bash ~/.claude/hooks/context-size-check.sh` invocation; variants are preserved. The knowledge hook is migrated in place only when its timeout and status metadata match and its command is exactly the installer form `NODE_NO_WARNINGS=1 node '<absolute checkout>/packages/nana-knowledge/bin/nana-knowledge.ts' hook`, allowing only the checkout path to differ. Customized commands—including environment prefixes, interpreters, or arguments—are preserved as complete entries. The Node Bash PreToolUse hook asks before a pipeline precedes `git commit` without active `pipefail`; malformed hook input allows with a stderr diagnostic. The Claude Code hooks, including this verifier hook, are unavailable on Windows, so no PreToolUse verifier entry is installed there.
++| SessionStart + UserPromptSubmit + PreToolUse hooks | `~/.claude/settings.json` | missing active entries are added without reordering foreign entries. Install removes only the exact managed `bash ~/.claude/hooks/context-size-check.sh` invocation; variants are preserved. The knowledge hook is migrated in place only when its timeout and status metadata match and its command is exactly the installer form `NODE_NO_WARNINGS=1 node '<absolute checkout>/packages/nana-knowledge/bin/nana-knowledge.ts' hook`, allowing only the checkout path to differ. Customized commands—including environment prefixes, interpreters, or arguments—are preserved as complete entries. The Node Bash PreToolUse hook asks before a pipeline precedes `git commit` without active `pipefail`; a non-match or hook error abstains with empty stdout, and errors write a diagnostic to stderr. Claude Code documents the no-decision behavior: “If no decision is returned, Claude Code continues with its normal permission flow” ([PreToolUse decision control](https://code.claude.com/docs/en/hooks#pretooluse-decision-control)). The Claude Code hooks, including this verifier hook, are unavailable on Windows, so no PreToolUse verifier entry is installed there.
+ | shared auto-memory | `~/.claude/nana-memory/shared/MEMORY.md` | created when absent |
+ | per-project `shared` symlink | `~/.claude/projects/<key>/memory/shared` | **no installer step** — the SessionStart hook creates it, per project, per session |
+ | `nana-pack.json` | the pi agent dir (`PI_CODING_AGENT_DIR`, else `~/.pi/agent/`) | seeded **only when absent** |
+@@ -48,7 +48,7 @@ index) and to `launchctl` (only with `--desk`, only on macOS, only against the r
+ | desk service | `~/Library/LaunchAgents/com.nana.pi-desk.plist` | opt-in `--desk`; rendered from `launchd/*.tmpl`, then loaded with `launchctl bootstrap gui/$UID` and started with plain `kickstart` on first load. After bootout it waits for launchd to report the job absent before bootstrap; an error-5 bootstrap gets one retry after the same wait. Every explicit `--desk` repair restarts an existing service with `kickstart -k`; bootstrap or kickstart failure exits 1. The plist uses a curated PATH (the node binary directory, `~/.local/bin`, Homebrew, `/usr/local/bin`, `/usr/bin`, `/bin`), not the installing shell's PATH. launchd does not inherit your shell's environment, so when the chosen pi agent dir is not `~/.pi/agent` the plist exports it as `PI_CODING_AGENT_DIR` (absolute). Doctor requires `launchctl print` state `running` and the plist's `ProgramArguments[0]` to exist and run Node ≥22.19. macOS only — there is no service definition on other platforms |
+ | pi packages | `settings.json` in the pi agent dir | Registration is complete only when every extension directory in the root `package.json` manifest is loaded. A root entry covers both manifests; per-package entries cover their own manifest. Install adds only missing per-package entries, never a root entry atop existing package entries. Paths use pi's matching rules (`~`, settings-relative paths, real paths and linked-worktree identity); exact remote entries are also recognized. |
+ 
+-**Verifier-pipe guard (user-scope):** every session will prompt before running a Claude Code Bash command that pipelines output before `git commit` without earlier active `pipefail`; this Claude Code hook is unavailable on win32. This is an additive best-effort text check: a pipeline or commit not present in the literal command text and reached through a later call is not matched; the sandbox is the boundary. Claude Code documents the response shape as `hookSpecificOutput` with `hookEventName: "PreToolUse"`, `permissionDecision: "ask"`, and `permissionDecisionReason` ([PreToolUse hook output](https://docs.anthropic.com/en/docs/claude-code/hooks#pretooluse-decision-control)). Hook errors allow the command and write a diagnostic to stderr.
++**Verifier-pipe guard (user-scope):** every session will prompt before running a Claude Code Bash command that pipelines output before `git commit` without earlier active `pipefail`; this Claude Code hook is unavailable on win32. This is an additive best-effort text check: a pipeline or commit not present in the literal command text and reached through a later call is not matched; the sandbox is the boundary. Claude Code documents the response shape as `hookSpecificOutput` with `hookEventName: "PreToolUse"`, `permissionDecision: "ask"`, and `permissionDecisionReason` ([PreToolUse hook output](https://docs.anthropic.com/en/docs/claude-code/hooks#pretooluse-decision-control)). Non-matches and hook errors abstain (empty stdout), so Claude Code's normal permission flow continues; errors write a diagnostic to stderr.
+ 
+ ## Updating the checkout with the desk
+ 
+diff --git a/packages/nana-setup/claude/hooks/verifier-pipe.mjs b/packages/nana-setup/claude/hooks/verifier-pipe.mjs
+index fabc020f..08b8b384 100644
+--- a/packages/nana-setup/claude/hooks/verifier-pipe.mjs
++++ b/packages/nana-setup/claude/hooks/verifier-pipe.mjs
+@@ -3,12 +3,11 @@
+  * @module packages/nana-setup/claude/hooks/verifier-pipe.mjs
+  * @purpose Ask before a Claude Code Bash command masks a verifier failure before commit.
+  * @inputs Claude Code PreToolUse JSON on stdin.
+- * @outputs a PreToolUse permission decision on stdout; diagnostics on stderr.
++ * @outputs a hit decision on stdout; errors produce a stderr diagnostic and no decision.
+  * @effects process (reads stdin and writes stdout/stderr).
+- * @errors malformed input and internal errors allow the tool and emit a stderr diagnostic.
++ * @errors malformed input and internal errors abstain with a stderr diagnostic.
+  */
+ import { readFileSync } from "node:fs";
+-import { fileURLToPath } from "node:url";
+ import { decideHook } from "../../lib/verifier-hook.mjs";
+ 
+ /** Run the installed hook protocol with injectable predicate and streams for executable tests. */
+@@ -17,13 +16,16 @@ export function runHook(rawInput, { predicate, stdout = process.stdout, stderr =
+ 	try {
+ 		input = JSON.parse(rawInput);
+ 	} catch (error) {
+-		stderr.write(`nana verifier-pipe: ${String(error)}; allowing\n`);
+-		stdout.write(`${JSON.stringify(decideHook(null).response)}\n`);
++		stderr.write(`nana verifier-pipe: ${String(error)}; abstaining\n`);
+ 		return;
+ 	}
+ 	const { response, diagnostic } = decideHook(input, predicate);
+ 	if (diagnostic) stderr.write(`nana verifier-pipe: ${diagnostic}\n`);
+-	stdout.write(`${JSON.stringify(response)}\n`);
++	if (response) stdout.write(`${JSON.stringify(response)}\n`);
+ }
+ 
+-if (process.argv[1] === fileURLToPath(import.meta.url)) runHook(readFileSync(0, "utf8"));
++try {
++	runHook(readFileSync(0, "utf8"));
++} catch (error) {
++	process.stderr.write(`nana verifier-pipe: ${String(error)}; abstaining\n`);
++}
+diff --git a/packages/nana-setup/lib/verifier-hook.mjs b/packages/nana-setup/lib/verifier-hook.mjs
+index 611d4102..52715bfe 100644
+--- a/packages/nana-setup/lib/verifier-hook.mjs
++++ b/packages/nana-setup/lib/verifier-hook.mjs
+@@ -1,26 +1,24 @@
+ /**
+  * @module packages/nana-setup/lib/verifier-hook.mjs
+- * @purpose Convert Claude Code PreToolUse input into a fail-open verifier-pipe decision.
++ * @purpose Convert Claude Code PreToolUse input into an ask decision or fail-open abstention.
+  * @inputs parsed hook JSON and optionally an injected pipe-reason predicate.
+- * @outputs a hook response object and an optional diagnostic.
++ * @outputs an optional hook response and an optional diagnostic.
+  * @effects none
+- * @errors predicate failures become allow responses with diagnostic text.
++ * @errors predicate failures become abstentions with diagnostic text.
+  */
+ import { verifierPipeReason } from "../../nana-pack/lib/pipe-guard.mjs";
+ 
+-const allowResponse = { hookSpecificOutput: { hookEventName: "PreToolUse", permissionDecision: "allow" } };
+-
+-/** Turn one hook event into a response; injected predicate errors fail open. */
++/** Turn one hook event into a response; unrelated input and errors abstain. */
+ export function decideHook(input, predicate = verifierPipeReason) {
+ 	try {
+ 		if (input?.hook_event_name !== "PreToolUse" || input?.tool_name !== "Bash" || typeof input?.tool_input?.command !== "string") {
+-			return { response: allowResponse, diagnostic: "malformed or unrelated hook input; allowing" };
++			return { response: null, diagnostic: "malformed or unrelated hook input; abstaining" };
+ 		}
+ 		const reason = predicate(input.tool_input.command);
+ 		return reason
+ 			? { response: { hookSpecificOutput: { hookEventName: "PreToolUse", permissionDecision: "ask", permissionDecisionReason: reason } }, diagnostic: "" }
+-			: { response: allowResponse, diagnostic: "" };
++			: { response: null, diagnostic: "" };
+ 	} catch (error) {
+-		return { response: allowResponse, diagnostic: `${String(error)}; allowing` };
++		return { response: null, diagnostic: `${String(error)}; abstaining` };
+ 	}
+ }
+diff --git a/packages/nana-setup/tests/verifier-pipe.test.mjs b/packages/nana-setup/tests/verifier-pipe.test.mjs
+index b695e99e..5dfd600b 100644
+--- a/packages/nana-setup/tests/verifier-pipe.test.mjs
++++ b/packages/nana-setup/tests/verifier-pipe.test.mjs
+@@ -14,7 +14,7 @@ import * as path from "node:path";
+ import { desiredHooks } from "../lib/settings.mjs";
+ import { diagnose } from "../lib/doctor.mjs";
+ import { resolveLayout } from "../lib/paths.mjs";
+-import { runHook } from "../claude/hooks/verifier-pipe.mjs";
++import { decideHook } from "../lib/verifier-hook.mjs";
+ 
+ let failures = 0;
+ const check = (title, pass, extra = "") => {
+@@ -24,24 +24,25 @@ const check = (title, pass, extra = "") => {
+ const pkg = path.resolve(new URL("..", import.meta.url).pathname);
+ const root = path.resolve(pkg, "..", "..");
+ const hook = path.join(pkg, "claude", "hooks", "verifier-pipe.mjs");
+-const invokeInstalledHook = (input) => spawnSync(process.execPath, [hook], { input, encoding: "utf8" });
++const installedHome = tmpDir(path.join(os.tmpdir(), "nana-pipe-installed-"));
++const install = spawnSync(process.execPath, [path.join(pkg, "bin", "nana-setup.mjs"), "install", "--home", installedHome], { encoding: "utf8" });
++const installedHook = path.join(installedHome, ".claude", "hooks", "verifier-pipe.mjs");
++const invokeInstalledHook = (input) => spawnSync(process.execPath, [installedHook], { input, encoding: "utf8" });
+ const hit = invokeInstalledHook(JSON.stringify({ hook_event_name: "PreToolUse", tool_name: "Bash", tool_input: { command: "npm test | tail -1 && git commit -m done" } }));
+ // req: R-984
+-check("Claude hook asks with the documented PreToolUse reason", hit.status === 0 && JSON.parse(hit.stdout).hookSpecificOutput.permissionDecision === "ask" && /permissionDecisionReason/.test(hit.stdout));
++check("installed symlink asks on a verifier-pipe hit", install.status === 0 && fs.realpathSync(installedHook) === hook && hit.status === 0 && JSON.parse(hit.stdout).hookSpecificOutput.permissionDecision === "ask" && /permissionDecisionReason/.test(hit.stdout));
++const ordinary = invokeInstalledHook(JSON.stringify({ hook_event_name: "PreToolUse", tool_name: "Bash", tool_input: { command: "git status" } }));
++// req: R-984
++check("installed symlink abstains on an unrelated command", ordinary.status === 0 && ordinary.stdout === "" && ordinary.stderr === "");
+ const invalid = invokeInstalledHook("{");
+ // req: R-984
+-check("Claude hook fails open on malformed JSON with stderr note", invalid.status === 0 && JSON.parse(invalid.stdout).hookSpecificOutput.permissionDecision === "allow" && /allowing/.test(invalid.stderr));
+-const capture = (raw, predicate) => {
+-	let stdout = "", stderr = "";
+-	runHook(raw, { predicate, stdout: { write: (text) => { stdout += text; } }, stderr: { write: (text) => { stderr += text; } } });
+-	return { stdout, stderr };
+-};
+-const malformedShape = capture(JSON.stringify({ tool_name: "Bash", tool_input: { command: "git log | head; git commit" } }));
++check("installed symlink abstains on malformed JSON with stderr note", invalid.status === 0 && invalid.stdout === "" && /nana verifier-pipe:/.test(invalid.stderr));
++const malformedShape = decideHook({ tool_name: "Bash", tool_input: { command: "git log | head; git commit" } });
+ // req: R-984
+-check("installed hook allows malformed event with stderr diagnostic", JSON.parse(malformedShape.stdout).hookSpecificOutput.permissionDecision === "allow" && /malformed/.test(malformedShape.stderr));
+-const thrown = capture(JSON.stringify({ hook_event_name: "PreToolUse", tool_name: "Bash", tool_input: { command: "git log | head; git commit" } }), () => { throw new Error("predicate failure"); });
++check("hook abstains on malformed event with stderr diagnostic", malformedShape.response === null && /malformed/.test(malformedShape.diagnostic));
++const thrown = decideHook({ hook_event_name: "PreToolUse", tool_name: "Bash", tool_input: { command: "git log | head; git commit" } }, () => { throw new Error("predicate failure"); });
+ // req: R-984
+-check("installed hook allows predicate errors with stderr diagnostic", JSON.parse(thrown.stdout).hookSpecificOutput.permissionDecision === "allow" && /predicate failure/.test(thrown.stderr) && /allowing/.test(thrown.stderr));
++check("hook abstains on predicate errors with stderr diagnostic", thrown.response === null && /predicate failure/.test(thrown.diagnostic) && /abstaining/.test(thrown.diagnostic));
+ 
+ const hooks = desiredHooks({ hooksDir: "/tmp/claude/hooks", repoRoot: root });
+ const pipe = hooks.find((entry) => entry.label === "PreToolUse verifier pipe");

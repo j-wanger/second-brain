@@ -1,0 +1,99 @@
+diff --cc docs/code-map.md
+index 5e41572d,19113382..94e42ca6
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@@ -5,7 -5,7 +5,7 @@@ contract header at the top of each modu
+  and the code disagree (G-009, G-010). `npm run map:impact <file...>` prints a
+  change's transitive callers and callees (G-011).
+  
+- Covers `scripts`, `apps/desk`, `apps/bench`, `packages/nana-pack/lib`, `packages/nana-pack/bin`, `packages/nana-pack/extensions`, `packages/nana-knowledge/lib`, `packages/nana-knowledge/bin`, `packages/nana-knowledge/extensions`, `packages/nana-stage/lib`, `packages/nana-stage/extensions`, `packages/nana-setup/lib`, `packages/nana-setup/bin`, `packages/nana-pack/tests`, `packages/nana-knowledge/tests`, `packages/nana-stage/tests`, `packages/nana-setup/tests`, `apps/desk/test`, `apps/bench/test` — 178 modules, as declared in
+ -Covers `scripts`, `apps/desk`, `apps/bench`, `packages/nana-pack/lib`, `packages/nana-pack/bin`, `packages/nana-pack/extensions`, `packages/nana-knowledge/lib`, `packages/nana-knowledge/bin`, `packages/nana-knowledge/extensions`, `packages/nana-stage/lib`, `packages/nana-stage/extensions`, `packages/nana-setup/lib`, `packages/nana-setup/bin`, `packages/nana-pack/tests`, `packages/nana-knowledge/tests`, `packages/nana-stage/tests`, `packages/nana-setup/tests`, `apps/desk/test`, `apps/bench/test` — 179 modules, as declared in
+++Covers `scripts`, `apps/desk`, `apps/bench`, `packages/nana-pack/lib`, `packages/nana-pack/bin`, `packages/nana-pack/extensions`, `packages/nana-knowledge/lib`, `packages/nana-knowledge/bin`, `packages/nana-knowledge/extensions`, `packages/nana-stage/lib`, `packages/nana-stage/extensions`, `packages/nana-setup/lib`, `packages/nana-setup/bin`, `packages/nana-pack/tests`, `packages/nana-knowledge/tests`, `packages/nana-stage/tests`, `packages/nana-setup/tests`, `apps/desk/test`, `apps/bench/test` — 184 modules, as declared in
+  `code-map.config.json`.
+  
+  **Layer direction** (G-007): a module may import from its own layer or the one
+@@@ -1122,18 -1132,8 +1162,18 @@@ The pi extension pack, the knowledge pu
+  - **effects** — disk (a temp dir), process (sets PI_CODING_AGENT_DIR)
+  - **errors** — a failed check prints FAIL with the observed value and the run exits 1; an unexpected throw propagates and fails the run
+  - **callers** — —
+- - **callees** — `packages/nana-pack/lib/gate-paths.ts`
++ - **callees** — `packages/nana-pack/lib/gate-paths.ts`, `packages/nana-pack/tests/tmp-dir.mjs`
+  
+ +### `packages/nana-pack/tests/bounded-read.test.mjs`
+ +
+ +- **purpose** — Verifies the shared bounded reader refuses special files and enforces its sealed byte ceiling.
+ +- **inputs** — packages/nana-pack/lib/bounded-read.mjs and temporary filesystem entries
+ +- **outputs** — PASS/FAIL lines and a nonzero exit when a bounded-read contract is violated
+ +- **effects** — disk (temporary files and FIFO)
+ +- **errors** — a failed check is printed and makes the process exit nonzero
+ +- **callers** — —
+ +- **callees** — `packages/nana-pack/extensions/nana-gate.ts`, `packages/nana-pack/lib/bounded-read.mjs`
+ +
+  ### `packages/nana-pack/tests/code-map.test.mjs`
+  
+  - **purpose** — Holds nana-pi to the code-map rule it ships — every mapped module carries a contract header, the map on disk is current, the layer direction holds, and a test module is covered like any other
+@@@ -1212,18 -1212,8 +1252,18 @@@
+  - **effects** — disk (temp HOME and written surfaces), process (sets HOME, spawns the surfaces that run as child processes)
+  - **errors** — a failed check prints FAIL with the observed value and the run exits 1; an unexpected throw propagates and fails the run
+  - **callers** — —
+- - **callees** — `packages/nana-pack/extensions/nana-gate.ts`, `packages/nana-pack/extensions/nana-handoff.ts`, `packages/nana-pack/extensions/nana-post-edit.ts`, `packages/nana-pack/lib/adoption.mjs`, `packages/nana-pack/lib/display.mjs`, `packages/nana-pack/lib/objective.ts`
++ - **callees** — `packages/nana-pack/extensions/nana-gate.ts`, `packages/nana-pack/extensions/nana-handoff.ts`, `packages/nana-pack/extensions/nana-post-edit.ts`, `packages/nana-pack/lib/adoption.mjs`, `packages/nana-pack/lib/display.mjs`, `packages/nana-pack/lib/objective.ts`, `packages/nana-pack/tests/tmp-dir.mjs`
+  
+ +### `packages/nana-pack/tests/frontier.test.mjs`
+ +
+ +- **purpose** — Pins the report-only HANDOFF frontier checker against rewritten and legacy fixtures, structural findings, an injected date, and strict-mode exits.
+ +- **inputs** — the frontier CLI, fixture HANDOFF files, and temporary oversized input
+ +- **outputs** — named PASS/FAIL checks and a nonzero test exit when an assertion fails
+ +- **effects** — disk (temporary input); process (spawns the CLI)
+ +- **errors** — failed assertions are reported and cause exit 1
+ +- **callers** — —
+ +- **callees** — `packages/nana-pack/lib/frontier-config.mjs`
+ +
+  ### `packages/nana-pack/tests/gate-config-robustness.test.mjs`
+  
+  - **purpose** — Pins that a malformed gate config never throws out of the tool_call handler, since a throw there is upstream-blocked and would wrongly refuse a benign edit
+@@@ -1252,7 -1242,7 +1292,7 @@@
+  - **effects** — disk (a temp HOME), process (sets HOME and USERPROFILE)
+  - **errors** — a failed check prints FAIL with the observed value and the run exits 1; an unexpected throw propagates and fails the run
+  - **callers** — —
+- - **callees** — `packages/nana-pack/extensions/nana-gate.ts`, `packages/nana-pack/lib/gate-paths.ts`
+ -- **callees** — `packages/nana-pack/extensions/nana-gate.ts`, `packages/nana-pack/tests/tmp-dir.mjs`
+++- **callees** — `packages/nana-pack/extensions/nana-gate.ts`, `packages/nana-pack/lib/gate-paths.ts`, `packages/nana-pack/tests/tmp-dir.mjs`
+  
+  ### `packages/nana-pack/tests/gate-self-protection.test.mjs`
+  
+diff --cc packages/nana-pack/tests/config-gate-fallback.test.mjs
+index 7b2f21fb,96cbb15a..079866d1
+--- a/packages/nana-pack/tests/config-gate-fallback.test.mjs
++++ b/packages/nana-pack/tests/config-gate-fallback.test.mjs
+@@@ -49,10 -50,10 +50,10 @@@ const bash = (call, command) => call("b
+  const blocked = (r) => r?.block === true;
+  const eq = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  const TRAILING = '{ "gate": { "extraPatterns": ["\\\\bterraform\\\\s+destroy\\\\b"], }, }';
+ -const STOP = (file) => new RegExp(`^nana-gate: user nana-pack\\.json gate block is malformed — repair it \\(${file.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}:.+\\)$`, "s");
+ +const STOP = (file) => new RegExp(`^nana-gate: user nana-pack\\.json gate block is malformed — repair it \\(${file.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}:.+\\)(?:\\. Recovery:.*)?$`, "s");
+  
+  // Runs the gate in a FRESH node process (no in-memory state) against HOME.
+- const CHILD = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "gatefb-child-")), "child.mjs");
++ const CHILD = path.join(tmpDir(path.join(os.tmpdir(), "gatefb-child-")), "child.mjs");
+  fs.writeFileSync(CHILD, `
+  const ext = (await import(${JSON.stringify(GATE_URL)})).default;
+  const h = {}; ext({ on: (n, fn) => { h[n] = fn; } });
+diff --cc packages/nana-pack/tests/gate-policy-paths.test.mjs
+index 66201559,36a46c17..d05b4036
+--- a/packages/nana-pack/tests/gate-policy-paths.test.mjs
++++ b/packages/nana-pack/tests/gate-policy-paths.test.mjs
+@@@ -14,12 -15,10 +15,12 @@@ import { tmpDir } from "./tmp-dir.mjs"
+  import * as fs from "node:fs";
+  import * as os from "node:os";
+  import * as path from "node:path";
+ +import { execFileSync } from "node:child_process";
+  
+- const NANA_HOME = fs.mkdtempSync(path.join(os.tmpdir(), "nana-home-"));
++ const NANA_HOME = tmpDir(path.join(os.tmpdir(), "nana-home-"));
+  process.env.HOME = NANA_HOME;
+  process.env.USERPROFILE = NANA_HOME;
+ +const gatePaths = await import(new URL("../lib/gate-paths.ts", import.meta.url).href);
+  const ext = (await import(new URL("../extensions/nana-gate.ts", import.meta.url).href)).default;
+  let handler;
+  ext({ on: (ev, fn) => { if (ev === "tool_call") handler = fn; } });

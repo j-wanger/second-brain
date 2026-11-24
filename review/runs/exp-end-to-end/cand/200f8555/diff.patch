@@ -1,0 +1,177 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 6bd196ac..e69b14d7 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -1010,7 +1010,7 @@ Reads: A-061 · packages/nana-pack/bin/pi-worker.mjs
+ | R-2727 | IF the builder pi-worker recorded still runs when the lane watcher's stop wait ends, or the platform is win32 and the builder was launched through cmd.exe, THEN the lane watcher shall leave the lane lock in place and still remove the lane's temp files. | implemented | `packages/nana-pack/tests/lane-watcher.test.mjs::R-2727: a watcher whose recorded builder still runs after the stop wait, or whose Windows builder ran through cmd.exe, keeps the lane lock and removes the temp files` |
+ | R-2728 | WHEN the lane watcher cleans up after one lane's pi-worker died, it shall leave another lane's running pi-worker, builder, watcher, temp folder and lane lock unchanged. | implemented | `packages/nana-pack/tests/worker-claude.test.mjs::R-2728: a hard kill of one lane's pi-worker while a second lane builds in the same temp folder leaves the second lane's build, files, lock and watcher untouched` |
+ | R-4370 | The test kill helper shall signal a spawned child only while its exit code and signal are both unset, signal a recorded pid only while its current start token equals the token read earlier or it started no later than its self-written pid file was written, and signal each listed member under that member's own record whatever the leader's state. | implemented | `packages/nana-pack/tests/test-kills.test.mjs::R-4370: test signals require live child or recorded ownership independently for every member`; `packages/nana-pack/tests/worker-claude.test.mjs::builder pid-file cleanup preserves an unrelated live process and still kills its live builder` |
+-| R-4371 | IF a .js, .mjs or .cjs module under packages/*/tests or apps/bench/test outside fixture folders contains a direct or bare kill call, process.kill alias, call/apply or bracket access, un-injected named tree-kill call or namespace/dynamic import or require of process-tree.mjs, taskkill string or TASKKILL_COMMAND, shell kill with a numeric or variable pid, /bin/kill, pkill, killall, Stop-Process or .Kill( route outside the scan's single-occurrence allowlist, excluding zero-signal probes and signals to process.pid, THEN the test-kill scan shall fail naming its file, line and route. | implemented | `packages/nana-pack/tests/test-kills.test.mjs::R-4371: test-kill scan rejects unowned signals and stale exceptions` |
++| R-4371 | IF a .js, .mjs or .cjs module under packages/*/tests or apps/bench/test outside fixture folders contains a direct or bare kill call, process.kill alias, destructuring, optional-chain, call/apply or literal bracket access, un-injected named tree-kill call or namespace/dynamic import or require of process-tree.mjs, case-insensitive raw-source taskkill occurrence or TASKKILL_COMMAND, split taskkill string concatenation, shell kill with a numeric, variable or concatenated pid, /bin/kill, pkill, killall, Stop-Process or .Kill( route outside the scan's single-occurrence allowlist and process-tree-helper.mjs (excluded), excluding zero-signal probes and signals to process.pid, THEN the test-kill scan shall fail naming its file, line and route. | implemented | `packages/nana-pack/tests/test-kills.test.mjs::R-4371: test-kill scan rejects unowned signals and stale exceptions` |
+ | R-2803 | The hard-kill temp check shall return, sorted, the name of every entry left in a case temp folder, file or folder, and report the folder empty only when it returns none. | implemented | `packages/nana-pack/tests/worker-claude.test.mjs::R-2803: the hard-kill temp check names every entry left in a case temp folder and calls it empty only when none is left` |
+ | R-1212 | IF pi-worker lane mode receives no `--lane-size` and the roster's larger-lane builder is not null, THEN it shall refuse before taking the worktree lock or starting pi, naming `largerBuilder`, `--lane-size larger` and `--lane-size small`. | implemented | `packages/nana-pack/tests/worker-lane.test.mjs::with a larger-lane builder set, a launch with no lane size, the --lane-size=larger form included, is refused before lock or spawn, naming largerBuilder and both sizes` |
+ | R-1400 | WHEN `nana-roster set` is given a roster slot, with or without the printed colon, followed by the tokens the roster command prints for a valid entry of that slot, `nana-roster set` shall write the user-scope nana-pack.json so that the roster resolver returns the previous roster with only that slot replaced, print on stdout the lines the roster command then prints and on stderr that slot's previous tokens, and exit 0. | implemented | `packages/nana-pack/tests/nana-roster-set.test.mjs::R-1400: set given a printed line's tokens replaces only that slot and prints the new roster and the old line, from an absent file and from a file roster` |
+@@ -1846,7 +1846,7 @@ Purpose: Recognize equivalent hook commands and package registrations while reta
+ | R-2130 | WHERE the platform is not win32, IF install's process group is killed with SIGKILL while install waits on a pi launch, THEN the pi launch relay shall end every process that launch started within the relay's parent-check interval plus its signal grace. | implemented | `packages/nana-setup/tests/pi-launch-limits.test.mjs::R-2130: a SIGKILL of install's whole process group ends the pi launch it waits on within the parent check and the signal grace` |
+ | R-2131 | WHERE the platform is not win32, IF install alone is killed with SIGKILL while it waits on a pi launch, THEN the pi launch relay shall end every process that launch started within the relay's parent-check interval plus its signal grace. | implemented | `packages/nana-setup/tests/pi-launch-limits.test.mjs::R-2131: a SIGKILL of install alone ends the pi launch it waits on within the parent check and the signal grace` |
+ | R-2132 | WHEN a `pi install` that install starts exits after writing up to 1 MiB to each of stdout and stderr, install shall report that step from pi's exit status and the last line of pi's error output. | implemented | `packages/nana-setup/tests/pi-launch-limits.test.mjs::R-2132: a pi install that writes just under 1 MiB of control characters to each of stdout and stderr reads created on exit 0 and failed with its last error line on exit 1` |
+-| R-2133 | WHERE the platform is not win32, IF install's process group receives SIGINT while install waits on a pi launch, THEN the pi launch relay shall wait its signal grace for that launch's processes to end before it kills them. | implemented | `packages/nana-setup/tests/pi-launch-limits.test.mjs::R-2133: SIGINT to install's process group, alone or with the relay signalled too, still lets a pi install that cleans up over two parent checks remove its lock before its processes end` |
++| R-2133 | WHERE the platform is not win32, IF install's process group receives SIGINT while install waits on a pi launch, THEN the pi launch relay shall let an install that cleans up over two parent checks remove its lock before its processes end, both with the relay left unsignalled and with a confirmed relay SIGINT (a skipped relay signal fails with relaySignalled:false). | implemented | `packages/nana-setup/tests/pi-launch-limits.test.mjs::R-2133: SIGINT to install's process group, alone or with the relay signalled too, still lets a pi install that cleans up over two parent checks remove its lock before its processes end` |
+ | R-2300 | WHERE the platform is win32, IF install alone is killed while it waits on a pi launch that R-2301 describes, THEN every process that launch started shall end within the relay's parent-check interval plus its signal grace. | implemented | `packages/nana-setup/tests/pi-launch-limits.test.mjs::R-2300: on Windows, a kill of install alone ends the npm pi launch it waits on within the parent check and the signal grace`; Windows-leg-only |
+ | R-2301 | WHERE the platform is win32, WHEN install, install --dry-run or doctor launches a located `.cmd` pi whose npm package resolves as R-1125 describes, it shall start that package's pi bin entry with the Node running it, the pi arguments unchanged and that launch's time limit and environment, without ComSpec. | implemented | `packages/nana-setup/tests/pi-launch-limits.test.mjs::R-2301: on win32, install, its dry run and doctor start an npm pi.cmd's package entry with the running Node, its limit, install's agent folder and a checkout path holding % and ! unchanged, never through ComSpec` |
+ | R-2302 | WHERE the platform is win32, IF a located `.cmd` pi has no npm package that resolves as R-1125 describes, THEN install, install --dry-run and doctor shall launch that pi through ComSpec as R-1034 and R-1035 describe. | implemented | `packages/nana-setup/tests/pi-launch-limits.test.mjs::R-2302: on win32, a pi.cmd with no npm package beside it, another package there, or the package's entry missing still runs through ComSpec in install, its dry run and doctor` |
+diff --git a/docs/known-bugs/FEAT-006.md b/docs/known-bugs/FEAT-006.md
+index ce2f17e7..3892fa42 100644
+--- a/docs/known-bugs/FEAT-006.md
++++ b/docs/known-bugs/FEAT-006.md
+@@ -2,7 +2,7 @@
+ 
+ - Owned test cleanup (owned-kill): POSIX start tokens have whole-second precision, so a pid reused within its record's second can read as ours; Linux lstart rests on a boot time that can move by a second, so the non-blocking leg can skip token-mode cleanup or adopt a pid reused within a second of its record; after a spawned leader exits, POSIX group cleanup reaches only members with records, so watchdog-cpu's guard and review-ledger case 6 no longer group-kill orphan pipe holders, which end on their own 30 s and 60 s limits; the record-time rule trusts file mtimes and the system clock; a token identity proves ownership only when read while the process was known to be ours, and the scan cannot see a token read at kill time.
+ 
+-- Owned test cleanup residuals (owned-kill review): an unreadable identity now skips cleanup at MM6, immutable-review and test-runner (NOTE-2); Windows tree kills retain a query-to-signal window (NOTE-3); the walk path can report a signal it did not send (NOTE-5); R-2721 can pass on a fallback single kill (NOTE-6); issue-watch's deadline handler loses group reach after the child exits (NOTE-7); the source scan does not resolve dynamically assembled command names or module paths, aliases of imported tree helpers, or computed process properties, does not scan other source extensions, and treats injected product-tree seams and kill-function defaults as non-signalling.
++- Owned test cleanup residuals (owned-kill review): an unreadable identity now skips cleanup at MM6, immutable-review and test-runner (NOTE-2); R-2303 on Windows runs two identity queries before its relay kill, and a failed query sends no signal and fails the case (NOTE-2); Windows tree kills retain a query-to-signal window (NOTE-3); on Linux a coarse mtime can make cleanup skip the R-2723 sibling, which ends on its own after 30 s (NOTE-4); the walk path can report a signal it did not send (NOTE-5); R-2721 can pass on a fallback single kill (NOTE-6); issue-watch's deadline handler loses group reach after the child exits (NOTE-7); the source scan does not resolve dynamically assembled command names or module paths, a second alias of an imported tree helper (such as `const stop = killProcessTree`), or computed process properties other than literal `kill` access, does not scan other source extensions, and treats injected product-tree seams and kill-function defaults as non-signalling.
+ 
+ - index-only states (a staged force-add of an ignored file; `git rm --cached` of an unchanged file left on disk) can change step 13's selection without changing the lane-check key (lane-check-skip review 2, 2026-11-12)
+ - Windows: lane-checks R-4022 failed in `onBase=true, relayDelay=7000` on fdb244a4 (check pid 9280), 29829cc3 (child pid 2836) and a4e96edc (cmd.exe pid 8476); fdb244a4 predates the identity check and used pid liveness alone, so any reused pid counted as survival; 29829cc3 and a4e96edc counted a reused pid only when its identity was unread; inferred cause: Windows reused the killed pid, confirmed only when a Windows `R-4022 note:` names a holder other than node.exe or cmd.exe; the stop checks now require the start token read while the check ran and distinguish reused pids from pids that exited during the query; `survived the stop` means a real kill gap, while `process identity query failed` or `no start token for running pid` means a slow or failed PowerShell query, does not show a kill gap, and still counts against 29 consecutive clean Windows legs; residual: a killed query that exits 1 with no output or partial output still reads as no survivors; two verbose main runs since d4e46d45 printed `exited during the identity query` notes and none named a holder (lane-checks-strict, 2026-11-13)
+diff --git a/packages/nana-pack/tests/test-kills.test.mjs b/packages/nana-pack/tests/test-kills.test.mjs
+index 34b6b3c9..eb1f028c 100644
+--- a/packages/nana-pack/tests/test-kills.test.mjs
++++ b/packages/nana-pack/tests/test-kills.test.mjs
+@@ -114,13 +114,18 @@ const treeCommand = ["task", "kill"].join("");
+ const productTest = "packages/nana-pack/tests/process-tree.test.mjs";
+ const allowedSites = [
+ 	{ file: productTest, text: "killProcessTree(parent.pid)", reason: "live spawned ChildProcess owned by this case" },
++	...[
++		{ context: `const ${treeCommand}Calls = [];`, reason: "declaration of the stub command-call collector" },
++		{ context: `${treeCommand}Calls.push(`, reason: "stub pushes into the command-call collector" },
++		{ context: `...${treeCommand}Calls,`, reason: "assertion reads the stub command-call collector" },
++	].map(entry => ({ file: productTest, text: treeCommand, ...entry })),
+ 	...[`"POSIX must not start ${treeCommand}"`, `"${treeCommand}"`,
+ 		`"R-2657: on Windows both forms start ${treeCommand} /T /F /PID once without a shell, signal no group, call the fallback once when ${treeCommand} cannot start or exits non-zero, and contain a throwing fallback"`,
+ 		`"R-2658: a pid of 0, 1, -1, 1.5, NaN, null or undefined signals nothing, starts no ${treeCommand} and calls no fallback"`,
+ 		`"R-2657: Windows ${treeCommand} reaches a real child tree without a shell"`,
+ 		`"SKIP R-2657: Windows ${treeCommand} reaches a real child tree without a shell"`,
+-	].map(text => ({ file: productTest, text, reason: "stub assertion or report text, not a command launch" })),
+-	{ file: "packages/nana-pack/tests/worker-claude.test.mjs", text: `"R-2721: Windows: ${treeCommand} /F /T of pi-worker's tree while a directly launched builder runs leaves no temp file, no lane lock and no watcher"`, reason: "report title, not a command launch" },
++	].flatMap(text => [...text.matchAll(new RegExp(`\\b${treeCommand}`, "gi"))].map(match => ({ file: productTest, text: match[0], context: text, reason: "stub assertion or report text, not a command launch" }))),
++	{ file: "packages/nana-pack/tests/worker-claude.test.mjs", text: treeCommand, context: `"R-2721: Windows: ${treeCommand} /F /T of pi-worker's tree while a directly launched builder runs leaves no temp file, no lane lock and no watcher"`, reason: "report title, not a command launch" },
+ ];
+ function signalSites(source) {
+ 	const hits = [];
+@@ -130,7 +135,7 @@ function signalSites(source) {
+ 		const { args, end } = callArguments(source, match.index + match[0].lastIndexOf("("));
+ 		if (args[1] !== "0" && args[0] !== "process.pid") add(match.index, source.slice(match.index, end));
+ 	}
+-	const processAccess = new RegExp(`\\bprocess\\s*(?:\\.\\s*${bareCall}\\b|\\[\\s*["']${bareCall}["']\\s*\\])`, "g");
++	const processAccess = new RegExp(`\\bprocess\\s*(?:\\??\\.\\s*${bareCall}\\b|(?:\\?\\.)?\\[\\s*["'\x60]${bareCall}["'\x60]\\s*\\])`, "g");
+ 	for (const match of source.matchAll(processAccess)) {
+ 		const rest = source.slice(match.index + match[0].length);
+ 		// A direct call was handled above; other accesses can alias or bind the signal route.
+@@ -157,20 +162,23 @@ function signalSites(source) {
+ 		}
+ 	}
+ 	for (const match of source.matchAll(/\b(?:import\s+\*\s+as\s+\w+\s+from\s*["'][^"']*process-tree\.mjs["']|(?:import|require)\s*\(\s*["'][^"']*process-tree\.mjs["']\s*\))/g)) add(match.index, match[0]);
+-	// String/template contents count even when the command has a prefix or .exe suffix.
++	// Raw source avoids quote pairing shifted by apostrophes in comments.
++	for (const match of source.matchAll(new RegExp(`\\b${treeCommand}`, "gi"))) add(match.index, match[0]);
++	const destructured = new RegExp(`\\b(?:const|let|var)\\s*\\{[^}]*\\b${bareCall}\\s*(?::[^,}]+)?[^}]*\\}\\s*=\\s*process\\b`, "g");
++	for (const match of source.matchAll(destructured)) add(match.index, match[0]);
++	// Keep the string pass only for command names split across concatenated literals.
+ 	const strings = /(["'`])(?:\\[\s\S]|(?!\1)[^\\])*?\1/g;
+-	for (const match of source.matchAll(strings)) {
+-		if (match[0].toLowerCase().includes(treeCommand)) add(match.index, match[0]);
+-	}
+ 	const concatenated = /(["'])(?:[^"'\\]|\\.)*\1(?:\s*\+\s*(["'])(?:[^"'\\]|\\.)*\2)+/g;
+ 	for (const match of source.matchAll(concatenated)) {
+ 		const text = [...match[0].matchAll(strings)].map(part => part[0].slice(1, -1)).join("");
+-		if (text.toLowerCase().includes(treeCommand)) add(match.index, match[0]);
++		if (text.toLowerCase().includes(treeCommand) && !new RegExp(`\\b${treeCommand}`, "i").test(match[0])) add(match.index, match[0]);
+ 	}
+ 	const commandName = new RegExp(`\\b${["TASK", "KILL_COMMAND"].join("")}\\b`, "g");
+ 	for (const match of source.matchAll(commandName)) add(match.index, match[0]);
+ 	const shell = new RegExp(`(?:/bin/${bareCall}\\b|\\b${bareCall}\\s+(?:-(?:[0-9]+|[A-Z]+)\\b|[0-9]+\\b|["']?\\$)|\\b${["p" + bareCall, bareCall + "all", "Stop" + "-Process"].join("|")}\\b)`, "gi");
+ 	for (const match of source.matchAll(shell)) add(match.index, match[0]);
++	const shellConcat = new RegExp(`["'\x60]${bareCall}\\s+["'\x60]\\s*\\+`, "gi");
++	for (const match of source.matchAll(shellConcat)) add(match.index, match[0]);
+ 	const dotNet = new RegExp(`\\.${"Ki" + "ll"}\\s*\\(`, "g");
+ 	for (const match of source.matchAll(dotNet)) add(match.index, match[0]);
+ 	const spawned = new RegExp(`\\b(?:spawn(?:Sync)?|exec(?:File)?(?:Sync)?)\\s*\\(\\s*(["'])${bareCall}\\1`, "g");
+@@ -184,7 +192,11 @@ function scanProblems(root, allowlist = allowedSites) {
+ 		if (file === "packages/nana-pack/tests/process-tree-helper.mjs") continue;
+ 		const source = fs.readFileSync(path.join(root, file), "utf8");
+ 		for (const hit of signalSites(source)) {
+-			const allowed = allowlist.find(entry => !seen.has(entry) && entry.file === file && entry.text === hit.text);
++			const lineStart = source.lastIndexOf("\n", hit.index - 1) + 1;
++			const lineEnd = source.indexOf("\n", hit.index);
++			const lineText = source.slice(lineStart, lineEnd < 0 ? source.length : lineEnd);
++			const allowed = allowlist.find(entry => !seen.has(entry) && entry.file === file && entry.text === hit.text
++				&& (!entry.context || lineText.includes(entry.context)));
+ 			if (allowed) { seen.add(allowed); continue; }
+ 			const line = source.slice(0, hit.index).split("\n").length;
+ 			problems.push(`${file}:${line}:${hit.text}`);
+@@ -210,6 +222,12 @@ await check("R-4371: test-kill scan rejects unowned signals and stale exceptions
+ 			`const tree = await import("${treePath}");`,
+ 			`const tree = require("${treePath}");`,
+ 			`${signalCall}.call(process, 42, "SIGKILL")`,
++			`process?.${bareCall}(42, "SIGKILL")`,
++			`process[\`${bareCall}\`](42, "SIGKILL")`,
++			`const { ${bareCall}: stop } = process; stop(42);`,
++			`exec("${bareCall} " + pid)`,
++			`spawnSync("${treeCommand}.exe", [])`,
++			`spawnSync("${treeCommand.toUpperCase()}", [])`,
+ 			`${signalCall}.apply(process, [42, "SIGKILL"])`,
+ 			`process["${bareCall}"](42, "SIGKILL")`,
+ 			`const stop = ${signalCall}; stop(42, "SIGKILL")`,
+@@ -218,7 +236,7 @@ await check("R-4371: test-kill scan rejects unowned signals and stale exceptions
+ 			`import { ${"kill" + "ProcessTree"} as stop } from "${treePath}"; stop(42);`,
+ 		];
+ 		for (const route of routes) for (const ending of ["\n", "\r\n", " \t\n", ""]) {
+-			fs.writeFileSync(path.join(scratch, file), `// route fixture${ending || "\n"}${route}${ending}`);
++			fs.writeFileSync(path.join(scratch, file), `// fixture's route${ending || "\n"}${route}${ending}`);
+ 			const hits = scanProblems(scratch, []);
+ 			assert.ok(hits.length > 0 && hits.every(hit => hit.startsWith(`${file}:2:`)), `missed route: ${route}`);
+ 		}
+diff --git a/packages/nana-setup/tests/pi-launch-limits.test.mjs b/packages/nana-setup/tests/pi-launch-limits.test.mjs
+index cf9a4a18..b6755a07 100644
+--- a/packages/nana-setup/tests/pi-launch-limits.test.mjs
++++ b/packages/nana-setup/tests/pi-launch-limits.test.mjs
+@@ -253,15 +253,17 @@ async function runCleanupSignalPhase(signalRelay) {
+ 	const started = await waitFor(() => fs.existsSync(fixture.lock) && fs.existsSync(fixture.ready) && readPids(fixture.pids).length >= 3);
+ 	const records = readPidRecords(fixture.pids);
+ 	const relayPid = records[0]?.ppid;
+-	// Capture while this fixture's pi still identifies its live relay as its parent.
++	// The token pins the process seen by this query just before the signal,
++	// not ownership of the pid recorded as this fixture's parent.
+ 	const relay = { pid: relayPid, start: started ? processStarts([relayPid]).get(relayPid) : null };
+-	if (started && signalRelay) killOwned(relay, { signal: "SIGINT" });
++	const relaySignals = started && signalRelay ? killOwned(relay, { signal: "SIGINT" }) : [];
++	const relaySignalled = relaySignals.length === 1 && relaySignals[0] === relayPid;
+ 	if (started) killOwned(child, { group: true, signal: "SIGINT" });
+ 	const exited = await Promise.race([exit, sleep(SIGNAL_CASE_BOUND_MS).then(() => false)]);
+ 	const cleaned = await waitFor(() => !fs.existsSync(fixture.lock));
+ 	const pids = readPids(fixture.pids);
+ 	const dead = await waitFor(() => pids.length >= 3 && pids.every((pid) => !processAlive(pid)));
+-	return { signalRelay, started: Boolean(started), relayPid, exited, cleaned: Boolean(cleaned), pids, dead: Boolean(dead) };
++	return { signalRelay, relaySignalled, started: Boolean(started), relayPid, exited, cleaned: Boolean(cleaned), pids, dead: Boolean(dead) };
+ }
+ 
+ function withFixtureEnv(fixture, run) {
+@@ -575,7 +577,8 @@ check("R-2303: on Windows, a kill of the pi launch relay alone ends the npm pi i
+ 	const records = readPidRecords(fixture.pids);
+ 	const relayPid = records[0]?.ppid;
+ 	const launchedPids = records.map(({ pid }) => pid);
+-	// Capture while this fixture's pi still identifies its live relay as its parent.
++	// The token pins the process seen by this query just before the signal,
++	// not ownership of the pid recorded as this fixture's parent.
+ 	const relay = { pid: relayPid, start: started ? processStarts([relayPid]).get(relayPid) : null };
+ 	if (started && relayPid) killOwned(relay);
+ 	const killedAt = Date.now();
+@@ -602,7 +605,7 @@ check("R-2133: SIGINT to install's process group, alone or with the relay signal
+ 	if (process.platform === "win32") return { skip: "Windows has no process-group SIGINT" };
+ 	const delayBelowGrace = CLEANUP_DELAY_MS < RELAY_SIGNAL_GRACE_MS;
+ 	const phases = [await runCleanupSignalPhase(false), await runCleanupSignalPhase(true)];
+-	return { ok: delayBelowGrace && phases.every(({ started, exited, cleaned, dead }) => started && exited && cleaned && dead), detail: JSON.stringify({ cleanupDelay: CLEANUP_DELAY_MS, signalGrace: RELAY_SIGNAL_GRACE_MS, phases }) };
++	return { ok: delayBelowGrace && phases.every(({ signalRelay, relaySignalled, started, exited, cleaned, dead }) => (!signalRelay || relaySignalled) && started && exited && cleaned && dead), detail: JSON.stringify({ cleanupDelay: CLEANUP_DELAY_MS, signalGrace: RELAY_SIGNAL_GRACE_MS, phases }) };
+ });
+ 
+ for (const testCase of cases) {

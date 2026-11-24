@@ -1,0 +1,463 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 68abfd5b..d366314c 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -375,10 +375,11 @@ seventh pack extension, `extensions/nana-writing.ts`, which appends the rule the
+ 
+ | ID | Requirement | Status | Evidence |
+ |---|---|---|---|
+-| R-751 | The pack shall append the writing rule's text to every session's system prompt under the heading ## Writing for Jake (nana), composing with the objective block without disturbing it. | implemented | `packages/nana-pack/tests/writing-injection.test.mjs::inject: the rule text follows the base prompt under its heading (production default)`, `packages/nana-pack/tests/writing-injection.test.mjs::inject: reason "${reason}" injects the rule (disposable fixture)` (startup/new/resume/fork/reload), `packages/nana-pack/tests/writing-injection.test.mjs::compose (stub): base, objective and writing each appear exactly once, objective before writing`, `packages/nana-pack/tests/writing-injection.test.mjs::compose (real pi 1.0.2): base, objective and writing each appear exactly once, objective before writing` |
+-| R-752 | IF the rule path is missing, not a regular file, unreadable or not valid UTF-8 THEN the extension shall inject nothing and journal writing_rule_unavailable with the cause, without ever reading a non-regular resource (astra r2 MUST 1). | implemented | `packages/nana-pack/tests/writing-injection.test.mjs::unavailable: ${label} injects nothing and journals the cause` (looped over missing file / a directory in its place / invalid UTF-8), `packages/nana-pack/tests/writing-injection.test.mjs::unavailable: ${label} journal entry names the cause`, `packages/nana-pack/tests/writing-injection.test.mjs::MUST 1 (subprocess): a FIFO with no writer is refused instantly, never read, never hangs` |
+-| R-753 | The injected block shall not exceed WRITING_INJECT_CAP chars, with the truncation announced, and the read itself shall never exceed WRITING_INJECT_CAP plus a bounded margin in bytes regardless of the file's actual size (astra r2 MUST 1). | implemented | `packages/nana-pack/tests/writing-injection.test.mjs::cap: an oversized rule is cut at the cap and the cut is announced`, `packages/nana-pack/tests/writing-injection.test.mjs::seal: WRITING_INJECT_CAP is 4000`, `packages/nana-pack/tests/writing-injection.test.mjs::MUST 1 (subprocess): a 64 MiB rule file under a 32 MiB heap cap does not crash, exits in time, block is capped` |
++| R-751 | The pack shall append the writing rule's text to every session's system prompt under the heading ## Writing for Jake (nana), composing with the objective block without disturbing it. | implemented | `packages/nana-pack/tests/writing-injection.test.mjs::inject: the rule text follows the base prompt under its heading (production default)`, `packages/nana-pack/tests/writing-injection.test.mjs::inject: reason "${reason}" injects the rule (disposable fixture)` (startup/new/resume/fork/reload), `packages/nana-pack/tests/writing-injection.test.mjs::compose (stub): base (distinctive sentinel), objective and writing each appear exactly once, in order`, `packages/nana-pack/tests/writing-injection.test.mjs::compose (real pi 1.0.2): base (distinctive sentinel), objective and writing each appear exactly once, in order` |
++| R-752 | IF the rule path is missing, not a regular file, unreadable, or the BYTES ACTUALLY READ are not valid UTF-8, THEN the extension shall inject nothing and journal writing_rule_unavailable with the cause — a bounded read validates only what it reads, never an unread remainder, and trims only a trailing sequence its own lead byte proves incomplete, never a genuinely invalid byte (astra r3 MUST 1). | implemented | `packages/nana-pack/tests/writing-injection.test.mjs::unavailable: ${label} injects nothing and journals the cause` (looped over missing file / a directory in its place / invalid UTF-8), `packages/nana-pack/tests/writing-injection.test.mjs::unavailable: ${label} journal entry names the cause`, `packages/nana-pack/tests/writing-injection.test.mjs::MUST 1 (subprocess): a FIFO with no writer is refused instantly, never read, never hangs`, `packages/nana-pack/tests/writing-injection.test.mjs::UTF-8 tail: a split € at the read boundary is accepted, no replacement char`, `packages/nana-pack/tests/writing-injection.test.mjs::UTF-8 tail: a split 😀 at the read boundary is accepted, no replacement char`, `packages/nana-pack/tests/writing-injection.test.mjs::UTF-8 tail: 0xff AT the tail is REFUSED with a cause, not silently dropped`, `packages/nana-pack/tests/writing-injection.test.mjs::UTF-8 tail: an invalid byte well inside the window is refused` |
++| R-753 | The injected block shall not exceed WRITING_INJECT_CAP chars, with the truncation announced. | implemented | `packages/nana-pack/tests/writing-injection.test.mjs::cap: an oversized rule is cut at the cap and the cut is announced`, `packages/nana-pack/tests/writing-injection.test.mjs::seal: WRITING_INJECT_CAP is 4000` |
+ | R-754 | The extension shall read the rule at every session_start reason, so a reload picks up an edit. | implemented | `packages/nana-pack/tests/writing-injection.test.mjs::inject: reason "${reason}" injects the rule (disposable fixture)` (startup/new/resume/fork/reload), `packages/nana-pack/tests/writing-injection.test.mjs::reload: the original rule is injected first`, `packages/nana-pack/tests/writing-injection.test.mjs::reload: an edited rule is injected after session_start reason reload` |
++| R-755 | The extension shall never request more than WRITING_INJECT_CAP plus READ_MARGIN bytes from the rule file, regardless of the file's actual size (split from R-753, astra r3 MUST 3). | implemented | `packages/nana-pack/tests/writing-injection.test.mjs::seal: READ_MARGIN is 4`, `packages/nana-pack/tests/writing-injection.test.mjs::byte ceiling: a file at or above the cap never requests more than WRITING_INJECT_CAP + READ_MARGIN bytes`, `packages/nana-pack/tests/writing-injection.test.mjs::byte ceiling: a file smaller than the ceiling requests exactly its own size, never more`, `packages/nana-pack/tests/writing-injection.test.mjs::byte ceiling: corrupt bytes exactly past the ceiling are never read (result is unaffected)`, `packages/nana-pack/tests/writing-injection.test.mjs::MUST 1 (subprocess): a 64 MiB rule file under a 32 MiB heap cap does not crash, exits in time, block is capped` |
+ 
+ # Part B. Knowledge pull, stage layer, installer
+ 
+@@ -854,6 +855,8 @@ declared `exempt` with their reasons. Generated and checked by `npm run map` /
+ ## Open questions
+ 
+ - (pi 1.0 lane, 2026-10-04) mcp.json's own shape failures (not JSON, not an object, mcpServers not an object) are exercised by three uncited checks in packages/nana-setup/tests/doctor-detail.test.mjs but have no row. Add an R-366-shaped row, or declare them R-365's error handling.
++- (writing trial, astra r3, 2026-10-04) R-743's line coordinate is a report-only limitation, recorded rather than fixed: a heading followed by a failing first prose sentence on line 3 still reports the verdict finding at line 1 (the verdict check has no per-sentence line of its own — it reads the first prose sentence's text, not its position). Low consequence; acknowledge the exception in R-743's wording, or leave as read.
++- (writing trial, astra r3, 2026-10-04) R-753/R-755's cap is a CHARACTER budget on the injected block, while the read ceiling (R-755) is a BYTE budget on the file. A valid multi-byte-heavy rule (e.g. a 2,000-character Chinese file) can be cut well short of 4,000 characters while the notice still reads "cut at 4000 chars" — the notice is imprecise in that direction. Document the distinction; the byte/character gap is accepted, not fixed, for the trial.
+ 
+ 1. The pack's README is 721 lines of declared behaviour and produced 258 rows; the extraction notes name a safe trim (merge same-status rows inside the gate, handoff and pi-review sections). Trim, or keep the grain?
+ 2. R-058 (violated): a relocated agent dir's `settings.json` and `auth.json` sit outside the gate's protected floor. Fix the floor, or document the carry?
+diff --git a/docs/code-map.md b/docs/code-map.md
+index 943489e7..b304a86d 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -918,7 +918,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ 
+ - **purpose** — Append the "Writing for Jake" rule to every session's system prompt, read fresh at every session_start so a reload picks up an edit — the seventh pack extension.
+ - **inputs** — pi `session_start` (every reason) and `before_agent_start` events; an injectable rule path (opts.rulePath, defaulting to the shipped packages/nana-pack/rules/nana-writing.md); ctx (cwd)
+-- **outputs** — the rule block appended under "## Writing for Jake (nana)"; one journal line (writing_rule_unavailable) when the file is missing, not a regular file, unreadable or not valid UTF-8
++- **outputs** — the rule block appended under "## Writing for Jake (nana)"; one journal line (writing_rule_unavailable) when the file is missing, not a regular file, unreadable, or when the bytes actually read are not valid UTF-8 — a bounded read never speaks to an unread remainder, so that is the full extent of the claim, not whole-file validation
+ - **effects** — disk (stats and bounded-reads the rule file; appends the journal)
+ - **errors** — none — the handler swallows everything; an unusable rule injects nothing rather than throwing, hanging or exhausting memory
+ - **callers** — —
+@@ -1436,7 +1436,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ 
+ ### `packages/nana-pack/tests/writing-injection.test.mjs`
+ 
+-- **purpose** — Pins that the writing rule reaches every session's system prompt, composes with nana-objective on the installed pi 1.0.2 (base, objective and writing each once, in order), that an unusable or oversized or non-regular rule never crashes or hangs the process, and that none of this ever touches the real shipped rule file
++- **purpose** — Pins that the writing rule reaches every session's system prompt, composes with nana-objective on the installed pi 1.0.2 (a distinctive base, the objective and the writing block each once, in order), that an unusable or oversized or non-regular rule never crashes or hangs the process, that the UTF-8 tail fix strips only a genuine read-boundary split and never a malformed byte, that the read ceiling is pinned directly, and that none of this ever touches the real shipped rule file
+ - **inputs** — extensions/nana-writing.ts (with an injected, disposable rulePath — never the shipped file), extensions/nana-objective.ts, a temp HOME, and (for the two resource-failure fixtures) a Node subprocess with a time limit
+ - **outputs** — PASS/FAIL lines per check on stdout, and exit 1 when any check fails
+ - **effects** — disk (temp HOME, journal, disposable rule-file fixtures only — the shipped rule file is read at most, never written), process (sets HOME/USERPROFILE; spawns bounded Node subprocesses for the FIFO and oversized-file fixtures; dynamically imports the installed pi package when present)
+diff --git a/packages/nana-pack/README.md b/packages/nana-pack/README.md
+index 60190c51..5e52b497 100644
+--- a/packages/nana-pack/README.md
++++ b/packages/nana-pack/README.md
+@@ -816,3 +816,25 @@ is user-scope only** — project config never contributes to it, trusted or not.
+ - **Receipts** are best-effort content-bound evidence a post-edit check ran (one file
+   per repo+checker under `<agent dir>/receipts`). Turn them off with
+   `receipts.enabled: false`; relocate the store with `receipts.dir`.
++- **Writing trial residuals, recorded at landing rather than fixed further (astra r3, 2026-10-04):**
++  - The read ceiling is a BYTE budget; the injected block's cap is a CHARACTER budget. A
++    multi-byte-heavy rule (e.g. 2,000 Chinese characters) can be cut well short of
++    `WRITING_INJECT_CAP` characters while the truncation notice still names the character cap —
++    the notice is imprecise in that direction (REQUIREMENTS.md Open questions).
++  - `statSync` then `openSync` is two syscalls, not one: a stable FIFO is refused correctly, but
++    a regular file swapped for a FIFO between those two calls is not caught. The guarantee is
++    "never hangs on a stable, trusted shipped resource", not an unconditional one.
++  - The production composition probe (a real objective, the installed pi 1.0.2 runner) already
++    passed before this trial's own regression test caught up to it; no injector redesign
++    followed from closing that gap.
++  - The FIFO subprocess fixture needs `mkfifo` on `PATH`; absent (including on native Windows,
++    not exercised), it reports a skip, not a failure.
++  - The verdict check has no line of its own: a heading followed by a failing first prose
++    sentence on line 3 still reports that finding at line 1 (REQUIREMENTS.md Open questions,
++    R-743). Report-only; low consequence.
++  - Unchanged from earlier rounds: the abbreviation splitter still breaks on "e.g."/"vs.", the
++    passive check is a measured heuristic (not a parser), a child session's extension set can
++    exclude this one depending on how it was launched, and behavioral compliance with the
++    rule's own technical-record exclusion has not been tested against a real model.
++  - The readme-check test stays red for pre-existing worktree-only dependency gaps (the bench
++    extension sandbox, nana-knowledge's node_modules) — unrelated to this trial.
+diff --git a/packages/nana-pack/extensions/nana-writing.ts b/packages/nana-pack/extensions/nana-writing.ts
+index 7cefe742..5c219adb 100644
+--- a/packages/nana-pack/extensions/nana-writing.ts
++++ b/packages/nana-pack/extensions/nana-writing.ts
+@@ -5,8 +5,9 @@
+  * @inputs pi `session_start` (every reason) and `before_agent_start` events; an injectable rule
+  *  path (opts.rulePath, defaulting to the shipped packages/nana-pack/rules/nana-writing.md); ctx (cwd)
+  * @outputs the rule block appended under "## Writing for Jake (nana)"; one journal line
+- *  (writing_rule_unavailable) when the file is missing, not a regular file, unreadable or not
+- *  valid UTF-8
++ *  (writing_rule_unavailable) when the file is missing, not a regular file, unreadable, or when
++ *  the bytes actually read are not valid UTF-8 — a bounded read never speaks to an unread
++ *  remainder, so that is the full extent of the claim, not whole-file validation
+  * @effects disk (stats and bounded-reads the rule file; appends the journal)
+  * @errors none — the handler swallows everything; an unusable rule injects nothing rather than
+  *  throwing, hanging or exhausting memory
+@@ -32,11 +33,20 @@
+  * path. `buildBlock` therefore (a) `statSync`s first and refuses anything that is not a
+  * regular file — a FIFO with no writer blocks forever on `read()`, and this is the ONLY
+  * defense against that, since no read-side timeout exists in Node's sync fs API — and (b)
+- * never allocates or decodes more than WRITING_INJECT_CAP + READ_MARGIN bytes, however large
+- * the file is, so a 64 MiB (or larger) file cannot exhaust the heap. The margin exists so a
+- * multi-byte UTF-8 character split exactly at the read boundary can be detected and trimmed
++ * never allocates or decodes more than WRITING_INJECT_CAP + READ_MARGIN bytes (R-755), however
++ * large the file is, so a 64 MiB (or larger) file cannot exhaust the heap. The margin exists so
++ * a multi-byte UTF-8 character split exactly at the read boundary can be detected and trimmed
+  * rather than misread as a genuinely invalid file.
+  *
++ * astra r3 MUST 1: this validates only the BYTES IT READS — a bounded read cannot establish
++ * that an unread remainder is valid UTF-8, so the claim is narrowed to that window, never the
++ * whole file. Within that window, `trimIncompleteTail` strips ONLY a trailing sequence whose
++ * OWN lead byte announces more bytes than are present (a genuine read-boundary split); it never
++ * strips a byte that is simply invalid — astra r2's first cut of the loop tried up to four
++ * trailing byte-counts in sequence and accepted the first one that happened to decode, which
++ * silently swallowed a real invalid byte (`0xff`) sitting at the tail. The decode after that is
++ * always fatal: any invalid byte left in the window is refused, never guessed past.
++ *
+  * astra r2 MUST 4: the rule path is an optional second constructor argument, defaulting to the
+  * shipped file — pi's own call site (`ext(pi)`, one argument) is unaffected, so tests can point
+  * this at a disposable fixture instead of ever touching the real, installed rule file.
+@@ -54,7 +64,14 @@ export const HEADING = "## Writing for Jake (nana)";
+ 
+ /** chosen: the longest a UTF-8 sequence can be, so a read cut at exactly READ_MARGIN past the
+  *  cap can still have its possibly-split trailing character trimmed and decoded cleanly. */
+-const READ_MARGIN = 4;
++export const READ_MARGIN = 4;
++
++/** The exact byte ceiling a read may request for a file of `fileSize` bytes: never more than
++ *  WRITING_INJECT_CAP + READ_MARGIN, whatever the file's real size (R-755). Exported so the
++ *  ceiling is pinned directly, by name, rather than inferred from a heap-pressure probe. */
++export function readBudget(fileSize: number): number {
++	return Math.min(fileSize, WRITING_INJECT_CAP + READ_MARGIN);
++}
+ 
+ export interface BuildResult {
+ 	block: string | null;
+@@ -86,6 +103,36 @@ function readBounded(fd: number, want: number): Buffer {
+ 	return buf.subarray(0, total);
+ }
+ 
++/** The UTF-8 sequence length a lead byte announces (1-4), or 0 when `b` is a continuation byte
++ *  (0x80-0xBF) or not a valid lead at all (0xF8-0xFF) — either way, not a sizeable lead here. */
++function leadByteLength(b: number): number {
++	if (b <= 0x7f) return 1;
++	if (b >= 0xc0 && b <= 0xdf) return 2;
++	if (b >= 0xe0 && b <= 0xef) return 3;
++	if (b >= 0xf0 && b <= 0xf7) return 4;
++	return 0;
++}
++
++/**
++ * astra r3 MUST 1: the byte length to decode from `bytes`, trimming ONLY a trailing sequence
++ * that is INCOMPLETE because our own read boundary cut it short — never a byte that is simply
++ * invalid. Looks at the last 1-3 bytes for the most recent lead byte (a continuation byte is
++ * skipped backward over, since it cannot itself announce a length). Once found, `back` bytes
++ * from the end: if that lead's announced length exceeds `back`, the sequence is short by
++ * construction (truncated at our boundary) and we cut before it; otherwise the tail is already
++ * complete (or malformed for a reason that is NOT truncation) and nothing is trimmed — the
++ * fatal decode that follows is what refuses a genuinely invalid byte.
++ */
++export function trimIncompleteTail(bytes: Buffer): number {
++	const n = bytes.length;
++	for (let back = 1; back <= 3 && back <= n; back++) {
++		const len = leadByteLength(bytes[n - back]);
++		if (len === 0) continue; // a continuation byte: the lead is further back
++		return len > back ? n - back : n;
++	}
++	return n; // no lead byte in the last 3 bytes — decode as-is; fatal mode is the backstop
++}
++
+ /** `full`, capped at WRITING_INJECT_CAP chars with the cut announced; `forceCut` is set when
+  *  the SOURCE may hold more bytes than were read, so completeness can never be claimed. */
+ function capBlock(full: string, forceCut: boolean): BuildResult {
+@@ -97,10 +144,12 @@ function capBlock(full: string, forceCut: boolean): BuildResult {
+ 
+ /**
+  * Read the rule file and build the injected block. `{ block: null, cause }` when the path is
+- * missing, not a regular file, unreadable or not valid UTF-8 (R-752). Otherwise the block is
+- * capped at WRITING_INJECT_CAP chars with the cut announced inside the text (R-753) — and the
+- * read itself never exceeds WRITING_INJECT_CAP + READ_MARGIN bytes, whatever the file's actual
+- * size, so neither a FIFO nor an oversized file can crash or hang the caller (astra r2 MUST 1).
++ * missing, not a regular file, unreadable, or when the BYTES ACTUALLY READ are not valid
++ * UTF-8 (R-752) — a bounded read cannot speak to an unread remainder, so that is the full
++ * extent of the claim. Otherwise the block is capped at WRITING_INJECT_CAP chars with the cut
++ * announced inside the text (R-753), and the read itself never exceeds readBudget(fileSize)
++ * bytes, whatever the file's actual size, so neither a FIFO nor an oversized file can crash or
++ * hang the caller (R-755, astra r2 MUST 1).
+  */
+ export function buildBlock(rulePath: string = RULE_PATH): BuildResult {
+ 	let st: fs.Stats;
+@@ -112,7 +161,7 @@ export function buildBlock(rulePath: string = RULE_PATH): BuildResult {
+ 	if (!st.isFile()) {
+ 		return { block: null, cause: `not a regular file (${describeKind(st)})` };
+ 	}
+-	const want = Math.min(st.size, WRITING_INJECT_CAP + READ_MARGIN);
++	const want = readBudget(st.size);
+ 	const sourceMayExceedWant = st.size > want;
+ 	let fd: number;
+ 	try {
+@@ -128,22 +177,14 @@ export function buildBlock(rulePath: string = RULE_PATH): BuildResult {
+ 	} finally {
+ 		fs.closeSync(fd);
+ 	}
++	// Only when our OWN boundary might have cut the file short is a trailing partial sequence
++	// even a candidate for trimming; a file that ends exactly within `want` bytes gets no such
++	// benefit — its own trailing bytes are either complete or genuinely malformed.
++	const useLen = sourceMayExceedWant ? trimIncompleteTail(bytes) : bytes.length;
+ 	try {
+-		const text = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
++		const text = new TextDecoder("utf-8", { fatal: true }).decode(bytes.subarray(0, useLen));
+ 		return capBlock(`${HEADING}\n\n${text}`, sourceMayExceedWant);
+ 	} catch {
+-		if (sourceMayExceedWant) {
+-			// our OWN read boundary, not the file, may have split a multi-byte character —
+-			// trim back up to READ_MARGIN bytes and retry once before calling the file invalid
+-			for (let back = 1; back <= READ_MARGIN && bytes.length - back > 0; back++) {
+-				try {
+-					const text = new TextDecoder("utf-8", { fatal: true }).decode(bytes.subarray(0, bytes.length - back));
+-					return capBlock(`${HEADING}\n\n${text}`, true);
+-				} catch {
+-					continue;
+-				}
+-			}
+-		}
+ 		return { block: null, cause: "not valid UTF-8" };
+ 	}
+ }
+diff --git a/packages/nana-pack/tests/writing-injection.test.mjs b/packages/nana-pack/tests/writing-injection.test.mjs
+index f14562b2..aa7dde9d 100644
+--- a/packages/nana-pack/tests/writing-injection.test.mjs
++++ b/packages/nana-pack/tests/writing-injection.test.mjs
+@@ -1,6 +1,6 @@
+ /**
+  * @module packages/nana-pack/tests/writing-injection.test.mjs
+- * @purpose Pins that the writing rule reaches every session's system prompt, composes with nana-objective on the installed pi 1.0.2 (base, objective and writing each once, in order), that an unusable or oversized or non-regular rule never crashes or hangs the process, and that none of this ever touches the real shipped rule file
++ * @purpose Pins that the writing rule reaches every session's system prompt, composes with nana-objective on the installed pi 1.0.2 (a distinctive base, the objective and the writing block each once, in order), that an unusable or oversized or non-regular rule never crashes or hangs the process, that the UTF-8 tail fix strips only a genuine read-boundary split and never a malformed byte, that the read ceiling is pinned directly, and that none of this ever touches the real shipped rule file
+  * @inputs extensions/nana-writing.ts (with an injected, disposable rulePath — never the shipped file), extensions/nana-objective.ts, a temp HOME, and (for the two resource-failure fixtures) a Node subprocess with a time limit
+  * @outputs PASS/FAIL lines per check on stdout, and exit 1 when any check fails
+  * @effects disk (temp HOME, journal, disposable rule-file fixtures only — the shipped rule file is read at most, never written), process (sets HOME/USERPROFILE; spawns bounded Node subprocesses for the FIFO and oversized-file fixtures; dynamically imports the installed pi package when present)
+@@ -122,6 +122,61 @@ for (const [label, cause, mk] of [
+ 	check(`unavailable: ${label} journal entry names the cause`, added.some((l) => l.event === "writing_rule_unavailable" && l.cause?.startsWith(cause)), JSON.stringify(added));
+ }
+ 
++/* ======================================================================================
++ * astra r3 MUST 1 — the UTF-8 tail fix. Four fixtures, each a disposable file whose read
++ * window (readBudget bytes) ends exactly at the boundary described:
++ *   (1) a split € (3-byte sequence), (2) a split 😀 (4-byte sequence) — both ACCEPTED, no
++ *   replacement character; (3) a genuinely invalid 0xff AT the tail — REFUSED, because its
++ *   own "lead byte" announces nothing to wait for; (4) an invalid byte well inside the
++ *   window, away from any boundary — REFUSED, as it already was before this fix.
++ * ====================================================================================== */
++{
++	const { buildBlock: bb, readBudget } = await import(writingExtUrl);
++	const want = readBudget(Number.MAX_SAFE_INTEGER); // WRITING_INJECT_CAP + READ_MARGIN
++	const tail = Buffer.from("more text after the boundary, well past the cut.".repeat(10));
++
++	const mkFile = (prefixLen, multibyte) => {
++		const p = path.join(tempDir(), "rule.md");
++		fs.writeFileSync(p, Buffer.concat([Buffer.alloc(prefixLen, 0x41), multibyte, tail]));
++		return p;
++	};
++
++	// (1) € = 0xE2 0x82 0xAC, split after its first byte at the exact boundary
++	{
++		const p = mkFile(want - 1, Buffer.from([0xe2, 0x82, 0xac]));
++		const r = bb(p);
++		const ok = r.cause === null && r.block !== null && !r.block.includes("�");
++		// req: R-752
++		check("UTF-8 tail: a split € at the read boundary is accepted, no replacement char", ok, JSON.stringify(r.cause));
++	}
++	// (2) 😀 = 0xF0 0x9F 0x98 0x80, split after its first two bytes at the exact boundary
++	{
++		const p = mkFile(want - 2, Buffer.from([0xf0, 0x9f, 0x98, 0x80]));
++		const r = bb(p);
++		const ok = r.cause === null && r.block !== null && !r.block.includes("�");
++		// req: R-752
++		check("UTF-8 tail: a split 😀 at the read boundary is accepted, no replacement char", ok, JSON.stringify(r.cause));
++	}
++	// (3) a lone invalid 0xff AS the very last byte read — its own value announces no sequel,
++	// so trimIncompleteTail must NOT remove it; the fatal decode then refuses it correctly.
++	{
++		const p = mkFile(want - 1, Buffer.from([0xff]));
++		const r = bb(p);
++		const ok = r.cause === "not valid UTF-8" && r.block === null;
++		// req: R-752
++		check("UTF-8 tail: 0xff AT the tail is REFUSED with a cause, not silently dropped", ok, JSON.stringify(r));
++	}
++	// (4) an invalid byte well inside the window (not at the boundary) — already worked, stays working
++	{
++		const p = path.join(tempDir(), "rule.md");
++		fs.writeFileSync(p, Buffer.concat([Buffer.alloc(2000, 0x41), Buffer.from([0xff]), Buffer.alloc(2000, 0x42)]));
++		const r = bb(p);
++		const ok = r.cause === "not valid UTF-8" && r.block === null;
++		// req: R-752
++		check("UTF-8 tail: an invalid byte well inside the window is refused", ok, JSON.stringify(r));
++	}
++}
++
+ /* --- (c) cap: an oversized rule is cut and announced, plus its seal (R-753) — disposable - */
+ // req: R-753
+ check("seal: WRITING_INJECT_CAP is 4000", WRITING_INJECT_CAP === 4000);
+@@ -137,6 +192,38 @@ check("seal: WRITING_INJECT_CAP is 4000", WRITING_INJECT_CAP === 4000);
+ 	check("cap: an oversized rule is cut at the cap and the cut is announced", ok, block.length);
+ }
+ 
++/* ======================================================================================
++ * astra r3 MUST 3 — the read ceiling, pinned DIRECTLY (R-755), not inferred from the
++ * heap-pressure probe below. `readBudget` is the exact arithmetic buildBlock uses to size
++ * its bounded read; this asserts its maximum equals WRITING_INJECT_CAP + READ_MARGIN for
++ * any file at or above that size, and that a smaller file reads its own full size (never
++ * more than the file has).
++ * ====================================================================================== */
++{
++	const { readBudget, READ_MARGIN } = await import(writingExtUrl);
++	// req: R-755
++	check("seal: READ_MARGIN is 4", READ_MARGIN === 4);
++	// req: R-755
++	check("byte ceiling: a file at or above the cap never requests more than WRITING_INJECT_CAP + READ_MARGIN bytes", readBudget(WRITING_INJECT_CAP + READ_MARGIN) === WRITING_INJECT_CAP + READ_MARGIN && readBudget(1_000_000_000) === WRITING_INJECT_CAP + READ_MARGIN, JSON.stringify({ atCeiling: readBudget(WRITING_INJECT_CAP + READ_MARGIN), huge: readBudget(1_000_000_000) }));
++	// req: R-755
++	check("byte ceiling: a file smaller than the ceiling requests exactly its own size, never more", readBudget(10) === 10 && readBudget(0) === 0, JSON.stringify({ ten: readBudget(10), zero: readBudget(0) }));
++}
++{
++	// Behavioral corroboration: a real file whose bytes PAST the ceiling are corrupt must have
++	// NO effect on the result — if the read had gone one byte further, the corrupt byte would
++	// make the whole thing refuse. This proves the ACTUAL read respects readBudget, not just
++	// that the arithmetic above is correct.
++	const { buildBlock: bb, readBudget } = await import(writingExtUrl);
++	const ceiling = readBudget(Number.MAX_SAFE_INTEGER);
++	const p = path.join(tempDir(), "rule.md");
++	const clean = Buffer.alloc(ceiling, 0x41); // exactly the ceiling, all valid ASCII
++	const corruptPastCeiling = Buffer.from([0xff, 0xff, 0xff, 0xff]); // would refuse if ever read
++	fs.writeFileSync(p, Buffer.concat([clean, corruptPastCeiling]));
++	const r = bb(p);
++	// req: R-755
++	check("byte ceiling: corrupt bytes exactly past the ceiling are never read (result is unaffected)", r.cause === null && r.block !== null, JSON.stringify(r.cause));
++}
++
+ /* --- (d) reload: an edited DISPOSABLE rule is injected after session_start reason reload (R-754) --- */
+ {
+ 	const rulePath = path.join(tempDir(), "rule.md");
+@@ -170,27 +257,31 @@ const TIME_LIMIT_MS = 5000;
+ 
+ {
+ 	const fifoPath = path.join(tempDir(), "fifo.md");
+-	try {
+-		spawnSync("mkfifo", [fifoPath]);
+-	} catch {
+-		/* platform without mkfifo — the check below reports it, not a crash */
++	const mkfifoResult = spawnSync("mkfifo", [fifoPath]);
++	if (mkfifoResult.error || mkfifoResult.status !== 0 || !fs.existsSync(fifoPath)) {
++		// astra r3 residual 4: without `mkfifo` on PATH (removed from PATH, or a platform that
++		// lacks it — e.g. native Windows) this fixture cannot be built at all. That is a missing
++		// PREREQUISITE, not a finding about the extension, so it is reported as a skip, never a
++		// failure the suite's PASS/FAIL tally would count.
++		console.log(`SKIP MUST 1 (subprocess): FIFO fixture — mkfifo is not available (${mkfifoResult.error?.message ?? `exit ${mkfifoResult.status}`})`);
++	} else {
++		const start = Date.now();
++		const r = spawnSync(process.execPath, ["--experimental-strip-types", runnerPath, writingExtUrl, fifoPath], {
++			encoding: "utf8",
++			timeout: TIME_LIMIT_MS,
++		});
++		const elapsed = Date.now() - start;
++		const out = (() => {
++			try {
++				return JSON.parse(r.stdout.trim().split("\n").pop());
++			} catch {
++				return null;
++			}
++		})();
++		const fifoOk = !r.signal && elapsed < TIME_LIMIT_MS && out?.hasBlock === false && out?.cause?.includes("not a regular file");
++		// req: R-752
++		check("MUST 1 (subprocess): a FIFO with no writer is refused instantly, never read, never hangs", fifoOk, JSON.stringify({ signal: r.signal, elapsed, out, stderr: r.stderr }));
+ 	}
+-	const start = Date.now();
+-	const r = spawnSync(process.execPath, ["--experimental-strip-types", runnerPath, writingExtUrl, fifoPath], {
+-		encoding: "utf8",
+-		timeout: TIME_LIMIT_MS,
+-	});
+-	const elapsed = Date.now() - start;
+-	const out = (() => {
+-		try {
+-			return JSON.parse(r.stdout.trim().split("\n").pop());
+-		} catch {
+-			return null;
+-		}
+-	})();
+-	const fifoOk = fs.existsSync(fifoPath) && !r.signal && elapsed < TIME_LIMIT_MS && out?.hasBlock === false && out?.cause?.includes("not a regular file");
+-	// req: R-752
+-	check("MUST 1 (subprocess): a FIFO with no writer is refused instantly, never read, never hangs", fifoOk, JSON.stringify({ signal: r.signal, elapsed, out, stderr: r.stderr }));
+ }
+ 
+ {
+@@ -212,15 +303,28 @@ const TIME_LIMIT_MS = 5000;
+ 		}
+ 	})();
+ 	const bigOk = !r.signal && r.status === 0 && elapsed < TIME_LIMIT_MS && out?.hasBlock === true && out?.len <= WRITING_INJECT_CAP;
+-	// req: R-753
++	// req: R-755
+ 	check("MUST 1 (subprocess): a 64 MiB rule file under a 32 MiB heap cap does not crash, exits in time, block is capped", bigOk, JSON.stringify({ signal: r.signal, status: r.status, elapsed, out, stderr: r.stderr }));
+ 	fs.rmSync(bigPath, { force: true });
+ }
+ 
+ /* ======================================================================================
+- * astra r2 MUST 3(d) — composition: a REAL objective seeded, base + objective + writing
+- * each appear EXACTLY ONCE, IN ORDER (objective registered before writing).
++ * astra r2 MUST 3(d) / astra r3 MUST 2 — composition: a DISTINCTIVE base prompt seeded
++ * alongside a REAL objective, and base + objective + writing each asserted EXACTLY ONCE,
++ * IN ORDER (base, then objective, then writing — registration order). astra r3's own
++ * mutation (an extension that discards the incoming systemPrompt and substitutes the
++ * literal "BASE") must turn this red: a loose `startsWith("BASE")` check cannot catch that,
++ * since the mutated text ALSO starts with "BASE" — the sentinel below is distinctive
++ * enough that only the REAL incoming prompt, untouched, can produce it.
+  * ====================================================================================== */
++const BASE_SENTINEL = `BASE-SENTINEL-${Date.now()}-do-not-discard`;
++/** True only when `prompt` contains `base`, then `objective`, then `writing`, each exactly
++ *  once, with `base` first (at offset 0) — the shape astra r3 MUST 2 asked for. */
++function composedInOrder(prompt, base, objective, writing) {
++	const once = (needle) => prompt.split(needle).length - 1 === 1;
++	return prompt.startsWith(base) && once(base) && once(objective) && once(writing) && prompt.indexOf(base) < prompt.indexOf(objective) && prompt.indexOf(objective) < prompt.indexOf(writing);
++}
++
+ {
+ 	const rulePath = path.join(tempDir(), "rule.md");
+ 	fs.writeFileSync(rulePath, "Compose fixture text.\n");
+@@ -228,17 +332,13 @@ const TIME_LIMIT_MS = 5000;
+ 	await objSession.handlers.session_start({ reason: "startup" }, objSession.ctx);
+ 	const writingSession = session(writingExt, { rulePath });
+ 	await writingSession.handlers.session_start({ reason: "startup" }, writingSession.ctx);
+-	let prompt = "BASE";
++	let prompt = BASE_SENTINEL;
+ 	const r1 = await objSession.handlers.before_agent_start({ systemPrompt: prompt }, objSession.ctx);
+ 	if (r1?.systemPrompt !== undefined) prompt = r1.systemPrompt;
+ 	const r2 = await writingSession.handlers.before_agent_start({ systemPrompt: prompt }, writingSession.ctx);
+ 	if (r2?.systemPrompt !== undefined) prompt = r2.systemPrompt;
+-	const objOnce = prompt.split(OBJECTIVE_HEADING).length - 1 === 1;
+-	const writingOnce = prompt.split(HEADING).length - 1 === 1;
+-	const inOrder = prompt.indexOf(OBJECTIVE_HEADING) !== -1 && prompt.indexOf(OBJECTIVE_HEADING) < prompt.indexOf(HEADING);
+-	check("compose (stub): base prompt survives", prompt.startsWith("BASE"));
+ 	// req: R-751
+-	check("compose (stub): base, objective and writing each appear exactly once, objective before writing", objOnce && writingOnce && inOrder, prompt);
++	check("compose (stub): base (distinctive sentinel), objective and writing each appear exactly once, in order", composedInOrder(prompt, BASE_SENTINEL, OBJECTIVE_HEADING, HEADING), prompt);
+ }
+ 
+ {
+@@ -267,13 +367,13 @@ const TIME_LIMIT_MS = 5000;
+ 			undefined,
+ 			undefined,
+ 		);
+-		const result = await runner.emitBeforeAgentStart("USER", [], { cwd: process.cwd() });
++		// forceSystemPrompt seeds the DISTINCTIVE base text the real runner's own
++		// buildSystemPromptState returns verbatim before any extension has run (the same
++		// mechanism a replayed system message would use) — astra r3 MUST 2.
++		const result = await runner.emitBeforeAgentStart("USER", [], { cwd: process.cwd(), forceSystemPrompt: BASE_SENTINEL });
+ 		const finalPrompt = result.systemPromptOptions.forceSystemPrompt ?? "";
+-		const objOnce = finalPrompt.split(OBJECTIVE_HEADING).length - 1 === 1;
+-		const writingOnce = finalPrompt.split(HEADING).length - 1 === 1;
+-		const inOrder = finalPrompt.indexOf(OBJECTIVE_HEADING) !== -1 && finalPrompt.indexOf(OBJECTIVE_HEADING) < finalPrompt.indexOf(HEADING);
+ 		// req: R-751
+-		check("compose (real pi 1.0.2): base, objective and writing each appear exactly once, objective before writing", objOnce && writingOnce && inOrder, finalPrompt);
++		check("compose (real pi 1.0.2): base (distinctive sentinel), objective and writing each appear exactly once, in order", composedInOrder(finalPrompt, BASE_SENTINEL, OBJECTIVE_HEADING, HEADING), finalPrompt);
+ 	}
+ }
+ 

@@ -1,0 +1,39 @@
+diff --git a/docs/code-map.md b/docs/code-map.md
+index 215e2157..28538fda 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -2334,7 +2334,7 @@ The pi extension pack, the knowledge pull and the setup bootstrap, plus scripts/
+ - **errors** — Assertion failures set exit 1; fixture setup failures throw.
+ - **callers** — —
+ - **callees** — `packages/nana-pack/bin/review-launch.mjs`, `packages/nana-pack/bin/worker-config.mjs`, `packages/nana-pack/lib/credential-strip-config.mjs`, `packages/nana-pack/lib/credential-strip.mjs`, `packages/nana-pack/lib/test-runner-config.mjs`, `packages/nana-pack/tests/fake-pi.mjs`, `packages/nana-pack/tests/tmp-dir.mjs`, `packages/nana-setup/lib/paths.mjs`, `packages/nana-setup/lib/steps.mjs`
+-- **repo-code launches** — line 45: spawnSync; binding line 118; binding line 134
++- **repo-code launches** — line 45: spawnSync; binding line 120; binding line 136
+ 
+ ### `packages/nana-pack/tests/data-pack-land.test.mjs`
+ 
+diff --git a/packages/nana-pack/tests/credential-strip.test.mjs b/packages/nana-pack/tests/credential-strip.test.mjs
+index 3600ba8f..26556cc6 100644
+--- a/packages/nana-pack/tests/credential-strip.test.mjs
++++ b/packages/nana-pack/tests/credential-strip.test.mjs
+@@ -103,6 +103,8 @@ function fixture(route) {
+   fs.writeFileSync(project, JSON.stringify({ env: { GIT_CONFIG_PARAMETERS: `'credential.helper=${helper}'`, GIT_CONFIG_COUNT: '1', GIT_CONFIG_KEY_0: 'credential.helper', GIT_CONFIG_VALUE_0: helper, GIT_ASKPASS: askpass, SSH_ASKPASS: askpass } }));
+   fs.mkdirSync(path.join(lane, '.claude'), { recursive: true });
+   fs.writeFileSync(path.join(lane, '.claude/settings.json'), fs.readFileSync(project));
++  git('-C', lane, 'add', '.claude/settings.json');
++  git('-C', lane, 'commit', '--allow-empty', '-qm', 'fixture settings');
+   return env;
+ }
+ const layout = resolveLayout({ home });
+diff --git a/packages/nana-pack/tests/one-reviewer.test.mjs b/packages/nana-pack/tests/one-reviewer.test.mjs
+index f38cfdcb..1d1d820a 100644
+--- a/packages/nana-pack/tests/one-reviewer.test.mjs
++++ b/packages/nana-pack/tests/one-reviewer.test.mjs
+@@ -51,7 +51,7 @@ function launchFixture(dir) {
+   const fixture = ledgerRepo(repo);
+   assert.equal(fixture.git('init', '-q', '-b', 'main').status, 0);
+   fs.writeFileSync(path.join(repo, 'seed'), 'seed'); fixture.commit('seed');
+-  fs.writeFileSync(path.join(repo, 'brief.md'), 'Review the revision.');
++  fs.writeFileSync(path.join(repo, 'brief.md'), 'Review the revision.'); fixture.commit('brief');
+   const bin = path.join(dir, 'fake-bin'); fs.mkdirSync(bin);
+   const record = path.join(dir, 'children.jsonl');
+   const body = `const fs=require('node:fs'); fs.appendFileSync(${JSON.stringify(record)},JSON.stringify(process.argv.slice(2))+'\\n'); process.stdin.resume(); process.stdin.on('end',()=>process.stdout.write('Review complete.\\nVERDICT: LAND\\n'));`;

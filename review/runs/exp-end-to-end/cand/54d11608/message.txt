@@ -1,0 +1,70 @@
+54d116084c08ebed0fcb7a51d710d64c709564d2
+Mon Oct 5 20:02:30 2026 -0400
+Astra r2 round 3: subtract the lexer, replace with a monotone comment-line guard
+
+Astra r2 (docs/reviews/map-test-links-2026-10-05/astra-r2.md): BLOCK 6/10. Every
+MUST was in the lexer itself: it LOST real edges in ordinary code (division
+mis-lexed after a completed template or object literal, a `//` comment ended
+by CR or U+2028, not just LF) and still fabricated edges from valid
+multi-line strings (an escaped CRLF continuation, a raw U+2028, both legal
+inside a string). The class it fixed (comment/string text making a spurious
+edge) changed 0 edges on nana-pi either way, and a lost edge is worse than a
+spurious one: a wrong --check failure names a module that does not exist,
+loudly; a silently missing edge hides a test with no symptom at all.
+
+Seat decision: subtract the lexer. templates/typescript/template/scripts/code-map.mjs:
+removed codeMask() and all gating. The four regexes (STATIC_FROM, BARE_IMPORT,
+DYNAMIC, DYNAMIC_URL) match raw source again, as on main, with DYNAMIC_URL
+keeping round 1's whitespace tolerance. In its place, R-864: a single
+monotone guard that can only DROP a match the four regexes already found,
+never add one — a match is skipped when its line's first non-blank
+characters are `//`, or are `*` with no `*/` anywhere on that line. Nothing
+else: no string handling, no `/*`-opening-line rule.
+
+R-863 (the retired lexer's row) is marked retired with the reason, id never
+reused. R-864 added (next free id, re-grepped). R-860's evidence gets three
+new whitespace fixtures (a space before .href, spaces around every dot in
+import.meta.url, a newline between the URL's arguments and .href) and R-864
+gets a 19-case, four-pattern x scenario matrix (// line / * line -> no edge;
+code line / trailing comment / block-comment-closes-earlier -> edge kept;
+BARE_IMPORT has 4 not 5 cases, since its own line-start anchor already rules
+out the fifth). Both suites pin this: packages/nana-pack/tests/code-map.test.mjs
+and the TS template's own fixture test.
+
+Mutation-verified in scratch copies (not committed): dropping the guard for
+STATIC_FROM, DYNAMIC or DYNAMIC_URL individually each fails only that
+pattern's // -line case; dropping the whitespace allowance right after the
+URL's closing paren fails only the space-before-.href case; dropping it
+around import.meta.url's dots fails only that case — each independently.
+
+Open question 12 rewritten plainly: text in a string, a template literal, a
+trailing comment, or a block comment whose line does not start with `*` can
+still create a spurious edge, for all four patterns, exactly as before this
+lane; a spurious edge can hide an untraced test or fail --check naming a
+module that does not exist; the Python generator (AST-based) has no such
+class. The JSX/HTML/backtick items are dropped — none apply once there is no
+lexer trying to distinguish code from non-code.
+
+Edge diff vs 1dc1e69 (the pre-lexer baseline): 245 -> 245, 0 removed, 0
+added, 0 problems both before and after.
+
+Probed astra r2's six MUST inputs directly against parseRelativeImports:
+template-literal division and object-literal division both keep the real
+edge; a // comment ended by CR and one ended by U+2028 both keep the real
+edge; the backslash-CRLF string continuation and the raw-U+2028-in-a-string
+fixtures each now return BOTH the spurious edge they're built to probe for
+AND the real edge on the next line — nothing is lost in any of the six.
+
+Re-verified: requirements-trace rail (802 rows, 0 off form, all passed),
+code-map.test.mjs (all passed), templates-render.test.mjs (68/68),
+npm run map:check (0 problems), rendered TypeScript by hand (pnpm check:
+82/82, 0 biome problems), rendered Python by hand (uv run pytest: 59/59),
+full npm test once (93 PASS / 1 FAIL -- the same pre-existing worktree-only
+readme-check gap; stage-key-persistence did not flake).
+
+Commits docs/reviews/map-test-links-2026-10-05/astra-r2.md and .log so the
+tree is clean before round 4.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_017csAddct6odxmmjefavpCV
+

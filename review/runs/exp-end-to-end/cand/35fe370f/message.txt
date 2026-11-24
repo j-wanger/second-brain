@@ -1,0 +1,42 @@
+35fe370fd4424cf9d57896600b5ad71ad868c2e9
+Sat Oct 17 23:48:05 2026 -0400
+win-pi-handoff: strip the \\?\ extended-path prefix and skip two Windows-only-impossible checks
+
+Per docs/reviews/win-pi-handoff-2026-10-17/build-brief-2.md, reading
+ci-windows-run-1.log (on 41542d6): three files still fall short of HD1 after the
+first round's separator/parse fixes landed (frontier, handoff-artifact, handoff-store
+and handoff-trust now pass).
+
+Confirmed from the code and the log, not just inferred: fs.realpathSync.native hands
+back the \\?\-prefixed extended-length form on this Windows runner (the post-edit
+checker's command text in the log shows the prefix doubled through JSON.stringify,
+proving it is a real 2-backslash prefix in the HOME string, not a display artifact).
+cmd.exe (shell: true) refuses that prefix as an unsupported UNC path. storeDir()
+reads os.homedir() (USERPROFILE) rather than the test's own HOME variable, so once
+the prefix is stripped at HOME's single point of origin, every path this file and
+the product both build from it — td's cwd for the spawned checker, and
+os.homedir()-based storeDir() — stay in the same ordinary DOS form.
+
+- display-surfaces.test.mjs:22: strip a leading \\?\ from HOME after the realpath.
+  Fixes both the two post-edit UNC-refusal FAILs and the :207/:215 storePathFor
+  ENOENT crash (same root cause, confirmed by the log's un-prefixed ENOENT path vs.
+  the prefixed post-edit cwd, both built from the one HOME value).
+- handoff-staleness.test.mjs:26: NANA_HOME now also goes through
+  fs.realpathSync.native + the same \\?\ strip — os.tmpdir() on this runner is the
+  8.3 short form (RUNNER~1), which the product's own "never shorten a path holding ~"
+  guard was treating as unsafe, so the pointer fell back to the full absolute path
+  instead of the ~-shortened form the "15d" checks (fixed last round) expect.
+- handoff-staleness.test.mjs:141 (the ≈290-char long-HOME block): wrapped in a win32
+  SKIP. The log shows Windows' own uv_os_homedir throwing ENOBUFS for a USERPROFILE
+  that long — a genuine Windows limit, not a test-portability bug — so the block
+  still runs everywhere else.
+- post-edit-file-queue.test.mjs:118 ("(b)" POSIX chmod lock-out guard): added the
+  missing win32 SKIP line; the two checks it gates already dropped silently on
+  win32, the guard just never said so.
+
+All three files verified on macOS before and after (counts unchanged): display-surfaces
+181, handoff-staleness 78, post-edit-file-queue 5 — 264 checks. map:check and
+requirements-trace both exit 0.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+

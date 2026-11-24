@@ -1,0 +1,169 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 6660d886..500ae6ff 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -712,13 +712,13 @@ Also applies: R-033, R-079, R-081, R-183, R-184, R-190, R-774, R-962
+ | R-982 | The shared verifier-pipe predicate shall return a reason when a pipeline precedes a git commit without an initial exact pipefail command, and null otherwise, treating PowerShell pipefail as inactive; only a first command exactly `set -o pipefail` or `set -<letters ending in o> pipefail` enables the exemption when followed by `;`, `&&` or newline and no later `set +o pipefail` appears, and only quoted heredoc bodies are skipped; this best-effort text check does not detect commands reached through a later call, and the sandbox is the boundary. | retired | superseded by R-2350–R-2354, 2026-10-20: a pipeline whose status `;` or a newline discards no longer asks |
+ | R-983 | WHEN a bash or PowerShell command reaches the pi gate, the gate shall apply the verifier-pipe predicate after existing checks and preserve the existing hit when one exists. | implemented | `packages/nana-pack/tests/pipe-guard.test.mjs::pi headless gate blocks with verifier-pipe reason`, `packages/nana-pack/tests/pipe-guard.test.mjs::pi interactive gate prompts with verifier-pipe reason`, `packages/nana-pack/tests/pipe-guard.test.mjs::pi gate allows a bare commit`, `packages/nana-pack/tests/pipe-guard.test.mjs::existing gate hit keeps precedence over the pipe reason`, `packages/nana-pack/tests/pipe-guard.test.mjs::other tool calls remain outside the gate`, `packages/nana-pack/tests/pipe-guard.test.mjs::allowPatterns cannot exempt the verifier-pipe floor` |
+ | R-984 | The installed Claude Code PreToolUse verifier hook shall emit `ask` with the predicate reason only on a hit, and otherwise abstain with empty stdout while reporting its errors on stderr. | implemented | `packages/nana-setup/tests/verifier-pipe.test.mjs::installed hook asks on a verifier-pipe hit`, `packages/nana-setup/tests/verifier-pipe.test.mjs::installed symlink abstains on an unrelated command`, `packages/nana-setup/tests/verifier-pipe.test.mjs::installed symlink abstains on malformed JSON with stderr note`, `packages/nana-setup/tests/verifier-pipe.test.mjs::installed hook reports malformed JSON shape on stderr`, `packages/nana-setup/tests/verifier-pipe.test.mjs::protocol writer reports predicate errors on stderr` |
+-| R-2350 | WHEN every masking pipeline before a git commit is either text inside a backslash-quoted heredoc body or has its exit status discarded by a `;`, a newline or a bash background `&`, including where PowerShell `$?` text stays literal inside a single-quoted string or behind a backtick escape, the verifier-pipe predicate shall return null in the bash and PowerShell dialects. | implemented | `packages/nana-pack/tests/pipe-guard.test.mjs::discarded status: ${name}` |
+-| R-2351 | WHEN `&&`, `&#124;&#124;`, an open pipeline continued after any stage over a line break or comment, a following bash `then` or `do`, bash `$?`, `${?}` or any `wait` after a backgrounded pipeline, PowerShell `$?` or native-command `$LASTEXITCODE` including inside an expandable string, expandable here-string or their `$( … )` subexpression, or bash errexit active at the pipeline including inside a group, after `then` or `do`, enabled after a subshell or command-substitution opener by `set -e` or `set -o errexit`, or preserved outside `( … )`, `$( … )`, a backtick substitution or a process substitution when `set +e` or `set +o errexit` occurs anywhere inside that group, reads a masking pipeline's exit status, directly or through the group or loop the pipeline ends, and a git commit follows, including `\git` because an unquoted backslash does not hide a following letter or digit, the verifier-pipe predicate shall return the verifier-pipe reason unless the leading pipefail exemption applies, treating line breaks hidden inside bash or PowerShell quotes and here-strings as spaces rather than status separators and closing a Bash double-quoted string when its closing quote follows an even number of backslashes. | implemented | `packages/nana-pack/tests/pipe-guard.test.mjs::consumed status: ${name}` |
++| R-2350 | WHEN every masking pipeline before a git commit is either text inside a backslash-quoted heredoc body or has its exit status discarded by a `;`, a newline or a bash background `&`, no bash pipeline has an earlier errexit-enabling `set` in live text, and PowerShell `$?` text stays literal inside a single-quoted string or behind a backtick escape, the verifier-pipe predicate shall return null in the bash and PowerShell dialects. | implemented | `packages/nana-pack/tests/pipe-guard.test.mjs::discarded status: ${name}` |
++| R-2351 | WHEN `&&`, `&#124;&#124;`, an open pipeline continued after any stage over a line break or comment, a following bash `then` or `do`, bash `$?`, `${?}` or any `wait` after a backgrounded pipeline, PowerShell `$?` or native-command `$LASTEXITCODE` including inside an expandable string, expandable here-string or their `$( … )` subexpression, or bash errexit active at a pipeline because `set -<letters including e>` or `set -o errexit` appears anywhere in the live text before that pipeline starts, at any command position (start, after a separator, an opener, a brace, `then`, `do`, or a case pattern's `)`), with `set +e` and `set +o errexit` never turning it off, reads a masking pipeline's exit status, directly or through the group or loop the pipeline ends, and a git commit follows, including `\git` because an unquoted backslash does not hide a following letter or digit, the verifier-pipe predicate shall return the verifier-pipe reason unless the leading pipefail exemption applies, treating line breaks hidden inside bash or PowerShell quotes and here-strings as spaces rather than status separators and closing a Bash double-quoted string when its closing quote follows an even number of backslashes. | implemented | `packages/nana-pack/tests/pipe-guard.test.mjs::consumed status: ${name}` |
+ | R-2352 | WHEN a masking pipeline's exit status is read before a git commit, the verifier-pipe predicate shall recognise git written as `git` or `git.exe` in any letter case, bare, behind a directory path, as one quoted word, after PowerShell's `&` call operator, or opening a bash backtick substitution. | implemented | `packages/nana-pack/tests/pipe-guard.test.mjs::git spelling: ${name}` |
+ | R-2353 | The verifier-pipe predicate shall return null for a `git` or `git.exe` call without the `commit` subcommand and for a program whose name merely ends in or contains `git`, such as `legit` or `my-git`, followed by the word `commit`. | implemented | `packages/nana-pack/tests/pipe-guard.test.mjs::not a commit: ${name}` |
+ | R-2354 | The verifier-pipe predicate shall exempt a command only when its first command is exactly `set -o pipefail` or `set -<letters ending in o> pipefail` followed by `;`, `&&` or a newline with no later `set +o pipefail`, treat PowerShell pipefail as inactive, skip only quoted heredoc bodies, and leave unmatched a command reached through a later call, the sandbox being the boundary. | implemented | `packages/nana-pack/tests/pipe-guard.test.mjs::predicate table: ${name}`, `packages/nana-setup/tests/verifier-pipe.test.mjs::both READMEs declare the literal-text later-call gap and the sandbox boundary` |
+ | R-2355 | WHEN the installed Claude Code verifier hook receives a Bash event, it shall abstain with empty stdout and stderr where a `;` discards the masking pipeline's status before `git commit`, and print exactly one ask line where `&&` reads it before `git.exe commit`. | implemented | `packages/nana-setup/tests/verifier-pipe.test.mjs::installed hook abstains on a discarded pipeline status and asks on git.exe commit` |
+-| R-2356 | The pack and setup READMEs shall state that the verifier-pipe guard prompts only when a masked pipeline's exit status can reach the commit, that a `;` or newline that discards it does not prompt, and that `git.exe` and path spellings count as git. | implemented | `packages/nana-setup/tests/verifier-pipe.test.mjs::both READMEs declare which pipelines the verifier-pipe guard asks on` |
++| R-2356 | The pack and setup READMEs shall state that the verifier-pipe guard prompts when a masked pipeline's exit status can reach the commit, that an earlier live-text bash `set -<letters including e>` or `set -o errexit` also makes the pipeline prompt despite a later disabling form or status-discarding `;` or newline, that otherwise such a discard does not prompt, and that `git.exe` and path spellings count as git. | implemented | `packages/nana-setup/tests/verifier-pipe.test.mjs::both READMEs declare which pipelines the verifier-pipe guard asks on` |
+ | R-2357 | WHEN a headless pi session calls the bash or powershell tool with a command in which a `;` discards a masking pipeline's exit status before `git commit`, the nana-gate shall let the call run. | implemented | `packages/nana-pack/tests/pipe-guard.test.mjs::pi headless gate lets a discarded pipeline status reach git commit` |
+ | R-1062 | WHERE the pipe guard's dialect is `powershell`, it shall treat a pipe as live only outside a single-quoted string, a single-quoted (`@'`) here-string, a `#` line comment, a `<# … #>` block comment and a backtick escape, and outside a double-quoted string or an expandable (`@"`) here-string except inside a `$( … )` subexpression there. | implemented | `packages/nana-pack/tests/pipe-guard.test.mjs::predicate table: ${name}` |
+ | R-1730 | WHERE pwsh is on the test machine's PATH, or the platform is win32 (Windows PowerShell), the pipe guard's PowerShell lexer shall report the same comment and string spans as that PowerShell's own tokenizer for every command of the seeded generated corpus. | implemented | `packages/nana-pack/tests/pipe-guard-pwsh-oracle.test.mjs::oracle: ${shell} reports the lexer's comment and string spans for every generated command`; CI run 39345087464: macOS pwsh PASS (22 pass, 1 skip), Ubuntu pwsh PASS (22 pass, 1 skip), Windows pwsh PASS and Windows PowerShell PASS (22 pass) |
+diff --git a/packages/nana-pack/README.md b/packages/nana-pack/README.md
+index 2c1ae31d..11eb0c3a 100644
+--- a/packages/nana-pack/README.md
++++ b/packages/nana-pack/README.md
+@@ -40,7 +40,7 @@ Nine extensions giving pi the hook coverage we require (Claude Code parity class
+ | `nana-roster-notice` | The roster notice, shown above the editor | `session_start` (startup, new, resume, fork) |
+ | `nana-rulings` | Nana's standing rulings, installed into pi's agent dir, in every system prompt | `session_start` (all reasons) + `before_agent_start` (inject) |
+ 
+-**Verifier-pipe guard (user-scope):** every session will prompt before running a bash or PowerShell command only when a masked pipeline's exit status can reach the commit without earlier active `pipefail`; a `;` or a newline that discards it does not prompt, and `git.exe` and path spellings count as git. Claude Code's hook abstains with empty stdout on non-matches and errors, leaving its normal permission flow in place; errors are diagnosed on stderr. The Claude Code hook is wired on native Windows too (Claude Code ≥ 2.1.139), with matcher `Bash|PowerShell`; its PowerShell judgments use the pipe guard's own PowerShell dialect, the same one the pi seat's `nana-gate` already uses for PowerShell. This is an additive best-effort text check: a pipeline or commit not present in the literal command text and reached through a later call is not matched; the sandbox is the boundary. Existing gate checks keep precedence; this floor cannot be exempted by `allowPatterns`. Wherever PowerShell is installed (on CI, always the Windows leg), a test compares the PowerShell dialect's comment and string spans with PowerShell's own tokenizer over generated commands. A comment glued to an operator, a redirection or a member access, and nested strings inside a string's `$( … )`, are known gaps.
++**Verifier-pipe guard (user-scope):** every session will prompt before running a bash or PowerShell command when a masked pipeline's exit status can reach the commit without earlier active `pipefail`. An earlier live-text Bash `set -<letters including e>` or `set -o errexit` also makes that pipeline prompt; a later `set +e` or `set +o errexit` never turns that text flag off, even before a status-discarding `;` or newline. Without that earlier Bash errexit text, a `;` or a newline that discards the status does not prompt, and `git.exe` and path spellings count as git. Claude Code's hook abstains with empty stdout on non-matches and errors, leaving its normal permission flow in place; errors are diagnosed on stderr. The Claude Code hook is wired on native Windows too (Claude Code ≥ 2.1.139), with matcher `Bash|PowerShell`; its PowerShell judgments use the pipe guard's own PowerShell dialect, the same one the pi seat's `nana-gate` already uses for PowerShell. This is an additive best-effort text check: a pipeline or commit not present in the literal command text and reached through a later call is not matched; the sandbox is the boundary. Existing gate checks keep precedence; this floor cannot be exempted by `allowPatterns`. Wherever PowerShell is installed (on CI, always the Windows leg), a test compares the PowerShell dialect's comment and string spans with PowerShell's own tokenizer over generated commands. A comment glued to an operator, a redirection or a member access, and nested strings inside a string's `$( … )`, are known gaps.
+ 
+ ## Install
+ 
+diff --git a/packages/nana-pack/lib/pipe-guard.mjs b/packages/nana-pack/lib/pipe-guard.mjs
+index 228ba72f..2f3c6d5f 100644
+--- a/packages/nana-pack/lib/pipe-guard.mjs
++++ b/packages/nana-pack/lib/pipe-guard.mjs
+@@ -27,7 +27,7 @@ const BASH_STATUS_CLOSER_WORDS = new Set(["fi", "done", "esac"]);
+ const BASH_STATUS_EXPANSION = /^(?:\$\?|\$\{\?\})/u;
+ const POWERSHELL_STATUS_EXPANSION = /^(?:\$\?|\$\{\?\}|\$LASTEXITCODE\b)/iu;
+ const BASH_BACKGROUND_WAIT = /(?:^|[;&\r\n])\s*wait\b/iu;
+-const BASH_ERREXIT_CHANGES = /(?:^|[;&{}\r\n]|\b(?:then|do)\b|(\$?\())\s*set\s+(?:([+-])([a-z]*e[a-z]*)|([+-])o\s+errexit)\b/giu;
++const BASH_ERREXIT_ENABLES = /(?:^|[;&|`(){}\r\n]|\b(?:then|do)\b)\s*set\s+(?:-[a-z]*e[a-z]*|-o\s+errexit)\b/giu;
+ const POWERSHELL_LAST_EXIT_CODE = /^\$LASTEXITCODE\b/iu;
+ const POWERSHELL_CMDLET_NAME = /^[a-z]+-[a-z][\w]*$/iu;
+ 
+@@ -145,16 +145,6 @@ function liveText(command, dialect = "bash") {
+ 			}
+ 			continue;
+ 		}
+-		if (ch === "`") {
+-			let end = i + 1;
+-			while (end < source.length && (source[end] !== "`" || escapedByOddBackslashes(source, end))) end++;
+-			if (end < source.length) {
+-				text += ` (${liveText(source.slice(i + 1, end))}) `;
+-				line += " ";
+-				i = end;
+-				continue;
+-			}
+-		}
+ 		if (ch === "'" || ch === '"') {
+ 			quote = ch; quoteStart = i; text += " "; line += ch; continue;
+ 		}
+@@ -457,31 +447,18 @@ function bracketClosers(live) {
+ 	return closers;
+ }
+ 
+-function bashErrexitStates(live, pipes, closers) {
+-	const changes = [...live.matchAll(BASH_ERREXIT_CHANGES)].map((match) => ({
+-		end: (match.index ?? 0) + match[0].length,
+-		sign: match[2] ?? match[4],
+-	}));
+-	const states = [];
+-	const scopes = [];
++function bashErrexitStates(live, pipes) {
++	const enables = [...live.matchAll(BASH_ERREXIT_ENABLES)]
++		.map((match) => (match.index ?? 0) + match[0].length);
++	let enable = 0;
+ 	let active = false;
+-	let change = 0;
+-	let cursor = 0;
+-	for (const pipe of pipes) {
+-		for (; cursor < pipe; cursor++) {
+-			if (live[cursor] === "(" && closers.has(cursor)) {
+-				scopes.push({ close: closers.get(cursor), active });
+-			} else if (live[cursor] === ")" && scopes.at(-1)?.close === cursor) {
+-				active = scopes.pop().active;
+-			}
+-			while (change < changes.length && changes[change].end <= cursor + 1) {
+-				active = changes[change].sign === "-";
+-				change++;
+-			}
++	return pipes.map((pipe) => {
++		while (enable < enables.length && enables[enable] <= pipe) {
++			active = true;
++			enable++;
+ 		}
+-		states.push(active);
+-	}
+-	return states;
++		return active;
++	});
+ }
+ 
+ function wordAt(text, at) {
+@@ -576,7 +553,7 @@ export function verifierPipeReason(command, dialect = "bash") {
+ 	if (initialPipefail) return null;
+ 	const pipes = pipelineStarts(live);
+ 	const closers = bracketClosers(live);
+-	const errexitStates = dialect === "powershell" ? [] : bashErrexitStates(live, pipes, closers);
++	const errexitStates = dialect === "powershell" ? [] : bashErrexitStates(live, pipes);
+ 	for (let i = 0; i < pipes.length; i++) {
+ 		const pipe = pipes[i];
+ 		const read = statusReadAfterPipeline(live, pipe, dialect, errexitStates[i] ?? false, closers);
+diff --git a/packages/nana-pack/tests/pipe-guard.test.mjs b/packages/nana-pack/tests/pipe-guard.test.mjs
+index 01e0e332..e388b00e 100644
+--- a/packages/nana-pack/tests/pipe-guard.test.mjs
++++ b/packages/nana-pack/tests/pipe-guard.test.mjs
+@@ -26,7 +26,6 @@ const discardedStatusCases = [
+ 	["bash background", "npm test | tail -5 & git commit -m x"],
+ 	["bash background followed by another command", "npm test | tail -5 & echo started && git commit -m x"],
+ 	["bash set -e after pipeline", "npm test | tail -5; set -e; git commit -m x"],
+-	["bash set +e disables errexit before pipeline", "set -e; set +e; npm test | tail -5; git commit -m x"],
+ 	["bash command substitution", 'echo "$(git log | head)"; git commit -m x'],
+ 	["bash backslash-quoted heredoc body is inactive", "cat <<\\EOF\nnpm test | tail && git commit\nEOF\ngit commit -m x"],
+ 	["bash question mark after an intervening command", "npm test | tail -5; x; echo $?; git commit -m x"],
+@@ -69,6 +68,15 @@ const consumedStatusCases = [
+ 	["bash until do", "until npm test | tail -5; do break; done; git commit -m x"],
+ 	["bash set -e", "set -e; npm test | tail -5; git commit -m x"],
+ 	["bash set -o errexit", "set -o errexit; npm test | tail -5; git commit -m x"],
++	["bash a later set +e does not turn errexit off", "set -e; set +e; npm test | tail -5; git commit -m x"],
++	["bash a subshell ending in a set +e pipeline returns its status to outer errexit", "set -e; (set +e; npm test | tail -5); git commit -m x"],
++	["bash an assignment ending in a set +e pipeline returns its status to outer errexit", "set -e; x=$(set +e; npm test | tail -5); git commit -m x"],
++	["bash a backtick assignment ending in a set +e pipeline returns its status to outer errexit", "set -e; x=`set +e; npm test | tail -5`; git commit -m x"],
++	["bash a subshell with cd ending in a set +e pipeline returns its status to outer errexit", "set -e; (cd app; set +e; npm test | tail -5); git commit -m checked"],
++	["bash case pattern close does not close the enclosing errexit scope", "(set -e; case \"$OSTYPE\" in darwin*) echo preparing;; esac; npm test | tail -5; git commit -m checked)"],
++	["bash case pattern close does not make a later set +e disable outer errexit", "set -e; (case \"$OSTYPE\" in darwin*) echo preparing;; esac; set +e; true); npm test | tail -5; git commit -m checked"],
++	["bash set -e directly after a case pattern enables errexit", "case \"$OSTYPE\" in darwin*) set -e;; esac; npm test | tail -5; git commit -m checked"],
++	["bash case pattern close does not hide a subshell pipeline status", "(case a in a) echo;; esac; npm test | tail -5) && git commit -m x"],
+ 	["bash errexit set inside brace group", "{ set -e; npm test | tail -5; }; git commit -m x"],
+ 	["bash errexit set inside subshell", "(set -e; npm test | tail -5; git commit -m x)"],
+ 	["bash outer errexit survives set +e inside a subshell", "set -e; (set +e; make lint); npm test | tail -5; git commit -m x"],
+diff --git a/packages/nana-setup/README.md b/packages/nana-setup/README.md
+index d19f32af..dca5b98c 100644
+--- a/packages/nana-setup/README.md
++++ b/packages/nana-setup/README.md
+@@ -62,7 +62,7 @@ A session-start producer still running at the launcher's 1500 ms limit is stoppe
+ | desk service | `~/Library/LaunchAgents/com.nana.pi-desk.plist` | opt-in `--desk`; rendered from `launchd/*.tmpl`, then loaded with `launchctl bootstrap gui/$UID` and started with plain `kickstart` on first load. After bootout it waits for launchd to report the job absent before bootstrap; an error-5 bootstrap gets one retry after the same wait. Every explicit `--desk` repair restarts an existing service with `kickstart -k`; bootstrap or kickstart failure exits 1. The plist uses a curated PATH (the node binary directory, `~/.local/bin`, Homebrew, `/usr/local/bin`, `/usr/bin`, `/bin`), not the installing shell's PATH. launchd does not inherit your shell's environment, so when the chosen pi agent dir is not `~/.pi/agent` the plist exports it as `PI_CODING_AGENT_DIR` (absolute). Doctor requires `launchctl print` state `running` and the plist's `ProgramArguments[0]` to exist and run Node ≥22.19. macOS only — there is no service definition on other platforms |
+ | pi packages | `settings.json` in the pi agent dir | Registration is complete only when every extension directory in the root `package.json` manifest is loaded. A root entry covers both manifests; per-package entries cover their own manifest. Install adds only missing per-package entries, never a root entry atop existing package entries. `install --dry-run` reports decisions made before the first `pi install`, otherwise reports what it would add, and starts no `pi install`. Paths use pi's matching rules (`~`, settings-relative paths, real paths and linked-worktree identity); exact remote entries are also recognized. On Windows, setup and doctor use the first supported external pi on PATH, not PowerShell aliases/functions or a working-directory command; `.cmd`/`.bat` paths or arguments containing `%`, `!`, a quote, line break or NUL, or an argument ending in backslash are refused for manual registration. Doctor reports the version under the same launch rules. Doctor's separate `pi package source` row reports whether the registered source is the checkout supplying hooks and rules. |
+ 
+-**Verifier-pipe guard (user-scope):** every session will prompt before running a Claude Code Bash or PowerShell command only when a masked pipeline's exit status can reach the commit without earlier active `pipefail`; a `;` or a newline that discards it does not prompt, and `git.exe` and path spellings count as git; on native Windows the guard covers PowerShell too, through the pipe guard's own PowerShell dialect (string, here-string and comment rules). This is an additive best-effort text check: a pipeline or commit not present in the literal command text and reached through a later call is not matched; the sandbox is the boundary. Claude Code documents the response shape as `hookSpecificOutput` with `hookEventName: "PreToolUse"`, `permissionDecision: "ask"`, and `permissionDecisionReason` ([PreToolUse hook output](https://docs.anthropic.com/en/docs/claude-code/hooks#pretooluse-decision-control)). Non-matches and hook errors abstain (empty stdout), so Claude Code's normal permission flow continues; errors write a diagnostic to stderr.
++**Verifier-pipe guard (user-scope):** every session will prompt before running a Claude Code Bash or PowerShell command when a masked pipeline's exit status can reach the commit without earlier active `pipefail`. An earlier live-text Bash `set -<letters including e>` or `set -o errexit` also makes that pipeline prompt; a later `set +e` or `set +o errexit` never turns that text flag off, even before a status-discarding `;` or newline. Without that earlier Bash errexit text, a `;` or a newline that discards the status does not prompt, and `git.exe` and path spellings count as git; on native Windows the guard covers PowerShell too, through the pipe guard's own PowerShell dialect (string, here-string and comment rules). This is an additive best-effort text check: a pipeline or commit not present in the literal command text and reached through a later call is not matched; the sandbox is the boundary. Claude Code documents the response shape as `hookSpecificOutput` with `hookEventName: "PreToolUse"`, `permissionDecision: "ask"`, and `permissionDecisionReason` ([PreToolUse hook output](https://docs.anthropic.com/en/docs/claude-code/hooks#pretooluse-decision-control)). Non-matches and hook errors abstain (empty stdout), so Claude Code's normal permission flow continues; errors write a diagnostic to stderr.
+ 
+ ## Updating and removing
+ 
+diff --git a/packages/nana-setup/tests/verifier-pipe.test.mjs b/packages/nana-setup/tests/verifier-pipe.test.mjs
+index 36439654..b28d73a8 100644
+--- a/packages/nana-setup/tests/verifier-pipe.test.mjs
++++ b/packages/nana-setup/tests/verifier-pipe.test.mjs
+@@ -205,7 +205,7 @@ check("pack README declares the Claude win32 verifier coverage", /Claude Code ho
+ // req: R-2354
+ check("both READMEs declare the literal-text later-call gap and the sandbox boundary", [packDeclaration, setupDeclaration].every((line) => /best-effort text check/.test(line) && /not present in the literal command text/.test(line) && /reached through a later call/.test(line) && /sandbox is the boundary/.test(line)));
+ // req: R-2356
+-check("both READMEs declare which pipelines the verifier-pipe guard asks on", [packDeclaration, setupDeclaration].every((line) => /a `;` or a newline/.test(line) && /does not prompt/.test(line) && /`git\.exe`/.test(line) && /path/.test(line)));
++check("both READMEs declare which pipelines the verifier-pipe guard asks on", [packDeclaration, setupDeclaration].every((line) => /a `;` or a newline/.test(line) && /does not prompt/.test(line) && line.includes("`set -<letters including e>`") && line.includes("`set -o errexit`") && /never turns that text flag off/.test(line) && /`git\.exe`/.test(line) && /path/.test(line)));
+ // final review r2 (sol SHOULD 2, astra SHOULD 3): the migration sentence now opens "On POSIX" —
+ // Windows also recognizes the legacy and exec forms, covered in the sentence that follows it.
+ // req: R-985

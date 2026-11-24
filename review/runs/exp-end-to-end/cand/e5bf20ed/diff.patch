@@ -1,0 +1,581 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 7ace4e88..df89c02f 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -518,6 +518,9 @@ Also applies: R-137, R-623, R-700, R-702, R-728, R-831, R-846, R-1890, R-1891, R
+ | R-2655 | WHEN pi-worker starts a Claude Code builder, it shall pass `--settings` naming one file outside the worktree that holds, from the user settings file (`settings.json` in `CLAUDE_CONFIG_DIR` when set, else in `.claude` under the home folder), only the carry keys and, under `env`, only the carry env names matched without regard to case, values unchanged; print one carry line naming them and no value; and remove the file once the builder ends. | implemented | `packages/nana-pack/tests/worker-claude.test.mjs::R-2655: a Claude Code builder gets a settings file outside the worktree carrying only the login keys and network env names from the user settings, named in one line without values, and gone after the build` |
+ | R-2664 | WHEN pi-worker writes a Claude Code builder's settings file, its `env` shall hold `NANA_ROLE=worker`, `NANA_WORKTREE_ROOT` set to the worktree, `NANA_HANDOFF=off`, `CLAUDE_CODE_DISABLE_AUTO_MEMORY=1` and both Bash time limits at the sealed builder limit, whatever the user settings `env` holds. | implemented | `packages/nana-pack/tests/worker-claude.test.mjs::R-2664: the builder's settings file holds the sealed builder env whatever the user settings env says` |
+ | R-2665 | IF the user settings file is missing, unreadable, not valid JSON or not a JSON object, THEN pi-worker shall print one carry line naming the file and the reason and no file content, and still start the Claude Code builder with a settings file whose `env` holds only the sealed builder env. | implemented | `packages/nana-pack/tests/worker-claude.test.mjs::R-2665: a missing, unreadable, malformed or non-object user settings file prints one carry line without its content, and the builder still starts with only the sealed env` |
++| R-2691 | IF pi-worker lane mode receives a review option (`--item`, `--role`, `--revision`, `--over-cap` or `--worker`), THEN it shall exit 1 with the review-option line before it reads the brief or the user Claude settings file, or writes any file in the OS temp folder. | implemented | `packages/nana-pack/tests/worker-claude.test.mjs::R-2691: in lane mode each review option exits 1 with the review-option line before the brief or the user Claude settings are read or any temp file is written` |
++| R-2692 | WHEN pi-worker lane mode ends after writing its temp files, by a finished build, a held-lock refusal, an invalid `--stall-secs`, an output file it cannot write, the wall-clock ceiling or, off win32, a SIGTERM stop or a closed standard-error pipe, it shall leave no file or folder of its own in the OS temp folder. | implemented | `packages/nana-pack/tests/worker-claude.test.mjs::R-2692: a finished build, a held lock, a bad stall option, an unwritable output, the ceiling and, off Windows, SIGTERM and a closed stderr each leave the temp folder empty` |
++| R-2693 | WHERE the platform is not win32, WHEN pi-worker lane mode receives SIGINT, SIGTERM or SIGHUP after it has written its temp files and before its builder starts, it shall exit with the code and abort line of a stop during the build and leave no temp file and no lane lock. | implemented | `packages/nana-pack/tests/worker-claude.test.mjs::R-2693: off Windows, SIGINT, SIGTERM or SIGHUP sent once the temp files exist and before the builder starts stops a Claude or pi build with the stop exit code and abort line and leaves no temp file and no lane lock` |
+ | R-1212 | IF pi-worker lane mode receives no `--lane-size` and the roster's larger-lane builder is not null, THEN it shall refuse before taking the worktree lock or starting pi, naming `largerBuilder`, `--lane-size larger` and `--lane-size small`. | implemented | `packages/nana-pack/tests/worker-lane.test.mjs::with a larger-lane builder set, a launch with no lane size, the --lane-size=larger form included, is refused before lock or spawn, naming largerBuilder and both sizes` |
+ | R-1400 | WHEN `nana-roster set` is given a roster slot, with or without the printed colon, followed by the tokens the roster command prints for a valid entry of that slot, `nana-roster set` shall write the user-scope nana-pack.json so that the roster resolver returns the previous roster with only that slot replaced, print on stdout the lines the roster command then prints and on stderr that slot's previous tokens, and exit 0. | implemented | `packages/nana-pack/tests/nana-roster-set.test.mjs::R-1400: set given a printed line's tokens replaces only that slot and prints the new roster and the old line, from an absent file and from a file roster` |
+ | R-1401 | WHEN `nana-roster set` writes the user-scope nana-pack.json, it shall keep every top-level member other than `roster` equal in value to that member of the file it read, including a file saved with a byte-order mark and CRLF line endings. | implemented | `packages/nana-pack/tests/nana-roster-set.test.mjs::R-1401: set keeps objective, gate and every other top-level member, from a file saved with a byte-order mark and CRLF` |
+diff --git a/docs/code-map.md b/docs/code-map.md
+index 64ac60ff..55fb40b7 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -1149,7 +1149,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **purpose** — Run a roster-selected pi or Claude Code worker under one lane check, lock, watchdog, prompt, settings and build-record lifecycle.
+ - **inputs** — argv, lane brief and HEAD, feature known bugs, machine roster, optional user Claude settings, git folders, and pi sessions
+ - **outputs** — worker output, launch and carry diagnostics, lane start/end records, and a final lane line
+-- **effects** — disk (temporary prompts/settings, output and build records), process (spawns and may kill pi or Claude Code child groups)
++- **effects** — disk (temporary prompts/settings, output and build records), process (registers no-op start-up signal listeners in lane mode, spawns and may kill pi or Claude Code child groups)
+ - **errors** — exit 1 on bad args, invalid lane, refused precedent/roster, failed worker, output failure or ceiling; settings-source and record failures report
+ - **callers** — —
+ - **callees** — `packages/nana-pack/bin/nana-roster.mjs`, `packages/nana-pack/bin/pi-watchdog.mjs`, `packages/nana-pack/bin/review-launch.mjs`, `packages/nana-pack/bin/worker-config.mjs`, `packages/nana-pack/lib/agent-dir.mjs`, `packages/nana-pack/lib/brief-precedent.mjs`, `packages/nana-pack/lib/build-records-config.mjs`, `packages/nana-pack/lib/build-records.mjs`, `packages/nana-pack/lib/claude-review-config.mjs`, `packages/nana-pack/lib/json-text.mjs`
+diff --git a/docs/lane-temp-cleanup-suite.txt b/docs/lane-temp-cleanup-suite.txt
+new file mode 100644
+index 00000000..3524d740
+--- /dev/null
++++ b/docs/lane-temp-cleanup-suite.txt
+@@ -0,0 +1,230 @@
++
++> nana-pi@0.5.0 test:locked
++> node scripts/test-locked.mjs
++
++
++> nana-pi@0.5.0 test
++> node scripts/test.mjs --jobs=4
++
++PASS  packages/nana-knowledge/tests/ledger-parse.test.mjs             21 pass, 1 skip  0.1s
++PASS  packages/nana-knowledge/tests/incremental-build.test.mjs        30 pass  0.1s
++PASS  packages/nana-knowledge/tests/render.test.mjs                   69 pass  0.1s
++PASS  packages/nana-knowledge/tests/tokenize.test.mjs                 18 pass  0.1s
++PASS  packages/nana-knowledge/tests/discovery.test.mjs                37 pass  0.3s
++PASS  packages/nana-knowledge/tests/unreadable-root.test.mjs          7 pass  0.4s
++PASS  packages/nana-pack/tests/adoption-producer.test.mjs             62 pass  0.3s
++PASS  packages/nana-pack/tests/agent-dir-config.test.mjs              100 pass  0.3s
++PASS  packages/nana-knowledge/tests/recover.test.mjs                  11 pass  1.9s
++PASS  packages/nana-pack/tests/adoption-reader.test.mjs               45 pass  1.5s
++PASS  packages/nana-pack/tests/agent-dir-var-spellings.test.mjs       60 pass  0.2s
++PASS  packages/nana-knowledge/tests/sources-file.test.mjs             7 pass  2.5s
++PASS  packages/nana-pack/tests/blast-radius.test.mjs                  8 pass  1.2s
++PASS  packages/nana-pack/tests/brief-check.test.mjs                   4 pass  2.3s
++PASS  packages/nana-pack/tests/agent-dir-parity.test.mjs              56 pass  3.9s
++PASS  packages/nana-pack/tests/build-report.test.mjs                  3 pass  1.8s
++PASS  packages/nana-pack/tests/ci-workflow.test.mjs                   21 pass  0.0s
++PASS  packages/nana-pack/tests/agent-dir-hostile.test.mjs             28 pass  8.5s
++PASS  packages/nana-pack/tests/ci-records.test.mjs                    6 pass  3.9s
++PASS  packages/nana-pack/tests/config-display-text.test.mjs           38 pass  0.1s
++PASS  packages/nana-pack/tests/code-map.test.mjs                      48 pass  0.8s
++PASS  packages/nana-pack/tests/config-gate-fallback.test.mjs          42 pass  1.1s
++PASS  packages/nana-pack/tests/config-handlers-malformed.test.mjs     99 pass  0.6s
++PASS  packages/nana-pack/tests/config-normalize.test.mjs              23 pass  0.7s
++PASS  packages/nana-pack/tests/config-trust.test.mjs                  27 pass  0.7s
++PASS  packages/nana-pack/tests/display-surfaces.test.mjs              181 pass  0.3s
++PASS  packages/nana-pack/tests/frontier-golden.test.mjs               1 pass  0.3s
++PASS  packages/nana-pack/tests/frontier-summary.test.mjs              6 pass  0.9s
++PASS  packages/nana-pack/tests/claude-review.test.mjs                 6 pass, 1 skip  8.0s
++PASS  packages/nana-pack/tests/gate-config-robustness.test.mjs        4 pass  0.1s
++PASS  packages/nana-pack/tests/frontier.test.mjs                      53 pass  2.0s
++PASS  packages/nana-pack/tests/gate-policy-paths.test.mjs             93 pass  0.9s
++PASS  packages/nana-pack/tests/build-records.test.mjs                 7 pass  14.1s
++PASS  packages/nana-pack/tests/gate-rm-outside.test.mjs               14 pass, 3 skip  0.6s
++PASS  packages/nana-pack/tests/gate-self-protection.test.mjs          101 pass  0.3s
++PASS  packages/nana-pack/tests/gate-status.test.mjs                   23 pass  0.2s
++PASS  packages/nana-pack/tests/gate-survives-mutation.test.mjs        38 pass  0.5s
++PASS  packages/nana-pack/tests/gate-rm-inside.test.mjs                11 pass  2.5s
++PASS  packages/nana-pack/tests/handoff-artifact.test.mjs              9 pass  0.1s
++PASS  packages/nana-pack/tests/handoff-asks.test.mjs                  5 pass  0.0s
++PASS  packages/nana-pack/tests/handoff-staleness.test.mjs             78 pass  0.3s
++PASS  packages/nana-pack/tests/handoff-store.test.mjs                 54 pass  0.3s
++PASS  packages/nana-pack/tests/handoff-symlink.test.mjs               15 pass  0.1s
++PASS  packages/nana-pack/tests/handoff-trust.test.mjs                 53 pass  0.1s
++PASS  packages/nana-pack/tests/config-project-gate-fallback.test.mjs  28 pass  9.6s
++PASS  packages/nana-pack/tests/handoff-writer-role.test.mjs           9 pass  1.6s
++PASS  packages/nana-pack/tests/known-bugs.test.mjs                    4 pass  0.1s
++PASS  packages/nana-pack/tests/gate-corpus.test.mjs                   227 pass  8.9s
++PASS  packages/nana-pack/tests/lane-write-guard.test.mjs              16 pass, 2 skip  0.1s
++PASS  packages/nana-pack/tests/lifecycle-journal.test.mjs             6 pass  0.1s
++PASS  packages/nana-pack/tests/lifecycle-reload.test.mjs              12 pass  0.1s
++PASS  packages/nana-pack/tests/line-endings.test.mjs                  1 pass  4.0s
++PASS  packages/nana-pack/tests/linked-launch.test.mjs                 5 pass  1.1s
++PASS  packages/nana-pack/tests/mutation-runner-takeover.test.mjs      3 pass  1.0s
++PASS  packages/nana-pack/tests/identity-scan.test.mjs                 7 pass  15.7s
++PASS  packages/nana-pack/tests/immutable-review.test.mjs              18 pass  16.3s
++PASS  packages/nana-pack/tests/nana-roster-set.test.mjs               8 pass  1.6s
++PASS  packages/nana-pack/tests/notify-dispatch.test.mjs               5 pass  0.1s
++PASS  packages/nana-pack/tests/nana-roster.test.mjs                   19 pass  0.6s
++PASS  packages/nana-pack/tests/notify-fallback.test.mjs               28 pass  9.4s
++PASS  packages/nana-pack/tests/objective-injection.test.mjs           69 pass  0.1s
++PASS  packages/nana-pack/tests/pack-config-utf16.test.mjs             5 pass, 1 skip  1.3s
++PASS  packages/nana-pack/tests/objective-golden.test.mjs              1280 pass  35.9s
++PASS  packages/nana-pack/tests/pi-install.test.mjs                    7 pass  0.3s
++PASS  packages/nana-pack/tests/pipe-guard-pwsh-oracle.test.mjs        38 pass, 2 skip  0.0s
++PASS  packages/nana-pack/tests/pipe-guard.test.mjs                    230 pass  0.3s
++PASS  packages/nana-pack/tests/post-edit-default-timeout.test.mjs     2 pass  0.1s
++PASS  packages/nana-pack/tests/post-edit-file-queue.test.mjs          5 pass  2.7s
++PASS  packages/nana-pack/tests/mutation-runner.test.mjs               39 pass  49.3s
++PASS  packages/nana-pack/tests/post-edit-status.test.mjs              32 pass, 1 skip  2.1s
++PASS  packages/nana-pack/tests/post-edit-values-named.test.mjs        6 pass  0.5s
++PASS  packages/nana-pack/tests/process-tree.test.mjs                  5 pass, 1 skip  0.2s
++PASS  packages/nana-pack/tests/path-spelling.test.mjs                 11 pass  35.0s
++PASS  packages/nana-pack/tests/readme-check.test.mjs                  11 pass  0.3s
++PASS  packages/nana-pack/tests/real-path.test.mjs                     2 pass  0.0s
++PASS  packages/nana-pack/tests/release-status.test.mjs                7 pass  2.8s
++PASS  packages/nana-pack/tests/rename-retry.test.mjs                  2 pass  0.1s
++PASS  packages/nana-pack/tests/requirement-rows.test.mjs              5 pass  0.6s
++PASS  packages/nana-pack/tests/requirements-cap-kinds.test.mjs        8 pass  0.4s
++PASS  packages/nana-pack/tests/requirements-deliverables.test.mjs     6 pass  0.5s
++PASS  packages/nana-pack/tests/post-edit-hardening.test.mjs           22 pass, 1 skip  12.1s
++PASS  packages/nana-pack/tests/requirements-moved.test.mjs            7 pass  0.5s
++PASS  packages/nana-pack/tests/requirements-regroup.test.mjs          63 pass  30.2s
++PASS  packages/nana-pack/tests/land.test.mjs                          66 pass  102.9s
++PASS  packages/nana-pack/tests/requirements-trace.test.mjs            61 pass  5.3s
++PASS  packages/nana-pack/tests/requirements-tree.test.mjs             96 pass  2.0s
++PASS  packages/nana-pack/tests/review-launch.test.mjs                 7 pass, 2 skip  1.3s
++PASS  packages/nana-pack/tests/requirements-unclaimed.test.mjs        6 pass  2.5s
++PASS  packages/nana-pack/tests/review-round.test.mjs                  33 pass  0.1s
++PASS  packages/nana-pack/tests/review-standard.test.mjs               7 pass  1.5s
++PASS  packages/nana-pack/tests/product-report.test.mjs                82 pass  46.9s
++PASS  packages/nana-pack/tests/roster-notice.test.mjs                 16 pass  0.3s
++PASS  packages/nana-pack/tests/rulings.test.mjs                       11 pass  0.1s
++PASS  packages/nana-pack/tests/requirements-lift.test.mjs             65 pass  44.8s
++PASS  packages/nana-pack/tests/runtime-land.test.mjs                  8 pass  6.1s
++PASS  packages/nana-pack/tests/skill-claims.test.mjs                  30 pass  0.1s
++PASS  packages/nana-pack/tests/review-timeline.test.mjs               12 pass  8.6s
++PASS  packages/nana-pack/tests/runtime-map.test.mjs                   10 pass  12.3s
++PASS  packages/nana-pack/tests/template-release.test.mjs              5 pass  4.7s
++PASS  packages/nana-pack/tests/template-acceptance.test.mjs           12 pass  13.7s
++PASS  packages/nana-pack/tests/suite-records.test.mjs                 9 pass  16.1s
++PASS  packages/nana-pack/tests/review-test-waits.test.mjs             5 pass  53.6s
++PASS  packages/nana-pack/tests/test-runner-parallel.test.mjs          10 pass  33.2s
++PASS  packages/nana-pack/tests/ts-syntax-check.test.mjs               6 pass  2.0s
++PASS  packages/nana-pack/tests/watchdog-cpu.test.mjs                  4 pass, 1 skip  16.0s
++PASS  packages/nana-pack/tests/test-runner.test.mjs                   49 pass  22.2s
++PASS  packages/nana-pack/tests/win-command.test.mjs                   47 pass, 1 skip  0.0s
++PASS  packages/nana-pack/tests/win32-launch.test.mjs                  5 pass, 8 skip  0.2s
++PASS  packages/nana-pack/tests/windows-skip-lines.test.mjs            8 pass  0.0s
++PASS  packages/nana-pack/tests/watchdog-exit.test.mjs                 6 pass  18.0s
++PASS  packages/nana-pack/tests/worker-claude.test.mjs                 13 pass, 1 skip  19.1s
++PASS  packages/nana-pack/tests/writing-check.test.mjs                 47 pass  0.5s
++PASS  packages/nana-pack/tests/writing-injection.test.mjs             30 pass  1.5s
++PASS  packages/nana-pack/tests/writing-trial-extractor.test.mjs       15 pass  0.1s
++PASS  packages/nana-setup/tests/agent-dir-consumers.test.mjs          13 pass  0.9s
++PASS  packages/nana-setup/tests/checkout-converge.test.mjs            6 pass  3.8s
++PASS  packages/nana-pack/tests/templates-render.test.mjs              172 pass  85.8s
++PASS  packages/nana-setup/tests/checkout-spelling.test.mjs            6 pass  7.1s
++PASS  packages/nana-setup/tests/claude-config-dir.test.mjs            7 pass  2.9s
++PASS  packages/nana-setup/tests/copy-record.test.mjs                  8 pass  2.3s
++PASS  packages/nana-setup/tests/desk-service.test.mjs                 46 pass  9.3s
++PASS  packages/nana-setup/tests/doctor-fix-line.test.mjs              15 pass  5.2s
++PASS  packages/nana-setup/tests/doctor-knowledge.test.mjs             3 pass  0.6s
++PASS  packages/nana-setup/tests/doctor-memory-links.test.mjs          12 pass  2.4s
++PASS  packages/nana-pack/tests/worker-lane.test.mjs                   65 pass  35.8s
++PASS  packages/nana-setup/tests/doctor-detail.test.mjs                72 pass  18.1s
++PASS  packages/nana-setup/tests/doctor-package-source.test.mjs        10 pass  2.4s
++PASS  packages/nana-setup/tests/doctor-release.test.mjs               2 pass  1.1s
++PASS  packages/nana-setup/tests/doctor-quiet.test.mjs                 7 pass  1.4s
++PASS  packages/nana-setup/tests/doctor-trust.test.mjs                 1 pass  0.5s
++PASS  packages/nana-setup/tests/entry-guidance.test.mjs               17 pass  0.3s
++PASS  packages/nana-setup/tests/fresh-machine.test.mjs                9 pass  0.1s
++PASS  packages/nana-setup/tests/fsops.test.mjs                        17 pass  0.0s
++PASS  packages/nana-setup/tests/frontier-hook.test.mjs                1 pass  1.8s
++PASS  packages/nana-setup/tests/hook-producers.test.mjs               13 pass  0.1s
++PASS  packages/nana-setup/tests/hooks-closed-output.test.mjs          7 pass  1.2s
++SKIP  packages/nana-setup/tests/hooks-win32-exec.test.mjs             runs only on the Windows leg (process.platform !== "win32")
++PASS  packages/nana-setup/tests/doctor-runtime.test.mjs               21 pass  4.5s
++PASS  packages/nana-setup/tests/install-overlap.test.mjs              4 pass  0.3s
++PASS  packages/nana-setup/tests/install-check.test.mjs                141 pass  1.7s
++PASS  packages/nana-setup/tests/linked-claude-folder.test.mjs         5 pass  3.0s
++PASS  packages/nana-setup/tests/objective-path-shapes.test.mjs        5 pass, 1 skip  6.4s
++PASS  packages/nana-setup/tests/paths.test.mjs                        5 pass  0.0s
++PASS  packages/nana-setup/tests/pi-install-pin.test.mjs               8 pass  0.1s
++PASS  packages/nana-setup/tests/install.test.mjs                      110 pass  11.3s
++PASS  packages/nana-setup/tests/pi-registration.test.mjs              72 pass, 3 skip  5.2s
++PASS  packages/nana-setup/tests/project-dismiss.test.mjs              14 pass  0.5s
++PASS  packages/nana-setup/tests/project-key.test.mjs                  13 pass, 1 skip  0.0s
++PASS  packages/nana-setup/tests/project-odd-seeds.test.mjs            8 pass  4.4s
++PASS  packages/nana-setup/tests/project-stale.test.mjs                7 pass  3.8s
++PASS  packages/nana-setup/tests/project-working-region.test.mjs       28 pass  0.4s
++PASS  packages/nana-setup/tests/hook-deadlines.test.mjs               6 pass  30.3s
++PASS  packages/nana-setup/tests/readme-rehearsal.test.mjs             8 pass  0.1s
++PASS  packages/nana-setup/tests/realpath-fallback.test.mjs            3 pass  4.8s
++PASS  packages/nana-setup/tests/relative-agent-dir.test.mjs           31 pass  2.2s
++PASS  packages/nana-setup/tests/restore.test.mjs                      14 pass  2.2s
++PASS  packages/nana-setup/tests/retired-artifacts.test.mjs            47 pass  4.8s
++PASS  packages/nana-setup/tests/roster-notice-hook.test.mjs           4 pass  0.8s
++PASS  packages/nana-setup/tests/rulings-install.test.mjs              8 pass  2.8s
++PASS  packages/nana-setup/tests/seat-rule.test.mjs                    13 pass  0.0s
++PASS  packages/nana-pack/tests/templates-update.test.mjs              34 pass  157.0s
++PASS  packages/nana-setup/tests/settings-lock.test.mjs                6 pass, 2 skip  4.4s
++PASS  packages/nana-setup/tests/shared-link-state.test.mjs            7 pass  0.0s
++PASS  packages/nana-setup/tests/shared-memory-budget.test.mjs         7 pass  0.6s
++PASS  packages/nana-setup/tests/shared-memory-hook.test.mjs           43 pass  0.8s
++PASS  packages/nana-setup/tests/shared-memory-input.test.mjs          3 pass  0.1s
++PASS  packages/nana-setup/tests/settings-merge.test.mjs               221 pass  5.4s
++PASS  packages/nana-setup/tests/pi-launch-limits.test.mjs             16 pass, 2 skip  44.2s
++PASS  packages/nana-setup/tests/skills-and-standards.test.mjs         88 pass  8.5s
++PASS  packages/nana-setup/tests/state-manifest.test.mjs               20 pass  1.0s
++PASS  packages/nana-setup/tests/trust.test.mjs                        13 pass  1.5s
++PASS  packages/nana-setup/tests/stale-copies.test.mjs                 14 pass  8.5s
++PASS  packages/nana-setup/tests/project.test.mjs                      124 pass  37.4s
++PASS  packages/nana-setup/tests/uninstall.test.mjs                    31 pass  2.6s
++PASS  packages/nana-setup/tests/win-shims.test.mjs                    2 pass, 6 skip  0.4s
++PASS  packages/nana-setup/tests/verifier-pipe.test.mjs                31 pass  3.1s
++PASS  packages/nana-setup/tests/writing-rule.test.mjs                 4 pass  0.0s
++PASS  packages/nana-stage/tests/blocks.test.mjs                       116 pass  0.1s
++PASS  packages/nana-setup/tests/win32-hook-repair.test.mjs            14 pass  2.9s
++PASS  packages/nana-setup/tests/win32-degrade.test.mjs                88 pass  7.2s
++PASS  apps/desk/test/app-listener.test.mjs                            76 pass  6.8s
++PASS  apps/desk/test/changes-endpoint.test.mjs                        88 pass  3.2s
++PASS  apps/desk/test/buffer-caps.test.mjs                             30 pass  8.4s
++PASS  apps/desk/test/knowledge-home-isolation.test.mjs                1 pass  0.1s
++PASS  apps/desk/test/live-feel.test.mjs                               64 pass  0.0s
++PASS  apps/desk/test/host-rule.test.mjs                               30 pass  1.3s
++PASS  apps/desk/test/origin-rule.test.mjs                             11 pass  0.6s
++PASS  apps/desk/test/pi-087-entries.test.mjs                          11 pass  1.0s
++PASS  apps/desk/test/crash-paths.test.mjs                             42 pass  3.7s
++PASS  apps/desk/test/pi-rpc-contract.test.mjs                         10 pass  0.4s
++PASS  apps/desk/test/pi-resolution.test.mjs                           43 pass  1.3s
++PASS  apps/desk/test/pi-session-parity.test.mjs                       42 pass  1.0s
++PASS  apps/desk/test/spawn-and-persist.test.mjs                       122 pass  2.6s
++PASS  apps/desk/test/teardown-invariants.test.mjs                     18 pass  6.3s
++PASS  apps/desk/test/usage-line.test.mjs                              6 pass  3.2s
++PASS  apps/bench/test/agentdir.test.mjs                               26 pass  0.0s
++PASS  apps/bench/test/aggregate.test.mjs                              62 pass  0.0s
++PASS  apps/bench/test/argv.test.mjs                                   32 pass, 1 skip  0.0s
++PASS  packages/nana-setup/tests/stale-copies-slow.test.mjs            2 pass  39.0s
++PASS  apps/bench/test/catch-ledger.test.mjs                           78 pass  1.6s
++PASS  apps/desk/test/stage-key-persistence.test.mjs                   82 pass  14.3s
++PASS  apps/bench/test/evaluator-hardening.test.mjs                    68 pass  2.5s
++PASS  apps/bench/test/nested.test.mjs                                 59 pass  0.0s
++PASS  apps/bench/test/ops.test.mjs                                    48 pass  0.3s
++PASS  apps/bench/test/integration.test.mjs                            48 pass  2.1s
++PASS  apps/bench/test/plan.test.mjs                                   57 pass  0.1s
++SKIP  apps/bench/test/study-tasks.test.mjs                            needs apps/bench/.ext/pi-web-access (not present)
++PASS  apps/bench/test/checkers.test.mjs                               92 pass  3.6s
++PASS  apps/bench/test/usage.test.mjs                                  90 pass  0.0s
++PASS  apps/bench/test/timeout.test.mjs                                12 pass  1.6s
++PASS  apps/desk/test/prompt-detach.test.mjs                           24 pass  19.9s
++PASS  apps/bench/test/orchestration-paths.test.mjs                    91 pass  7.5s
++PASS  packages/nana-knowledge/tests/extension.test.mjs                38 pass  3.6s
++PASS  packages/nana-knowledge/tests/hook.test.mjs                     98 pass  4.9s
++PASS  packages/nana-pack/tests/bounded-read.test.mjs                  4 pass  0.1s
++PASS  packages/nana-pack/tests/post-edit-utf8.test.mjs                4 pass  0.3s
++PASS  packages/nana-pack/tests/review-ledger.test.mjs                 171 pass  151.7s
++PASS  packages/nana-pack/tests/test-locked.test.mjs                   17 pass  5.1s
++
++218 files: 216 PASS, 0 FAIL, 2 SKIP, 0 WARN · checks: 8424 pass, 0 fail, 42 skip · 530.4s
++suite record: baseline 8c24e357 age 1h coverage yes wall 554s -> 530.4s; slower: none
++suite record: 216 PASS, 0 FAIL; failed: none; passed only without coverage: none; this lane: 2 full runs, 17.7 min
+diff --git a/docs/requirements-tree.md b/docs/requirements-tree.md
+index 16e639f6..994e1ffa 100644
+--- a/docs/requirements-tree.md
++++ b/docs/requirements-tree.md
+@@ -49,14 +49,14 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+     Parent: CAP-01 · Rows: 20 · IDs: R-376, R-690, R-742–R-755, R-2500–R-2503
+ - **CAP-02 · Deliver controlled changes**
+   Purpose: Give builders, reviewers and the integration step separate responsibilities and concrete records.
+-  Parent: — · Rows: 255 · IDs: R-139, R-192, R-246, R-249, R-285, R-286, R-588, R-620–R-625, R-628, R-700–R-735, R-831–R-847, R-850–R-855, R-919, R-960–R-963, R-965–R-979, R-981, R-992, R-1002–R-1011, R-1105–R-1110, R-1120–R-1125, R-1140, R-1141, R-1190–R-1192, R-1212, R-1350–R-1356, R-1370–R-1378, R-1390–R-1395, R-1400–R-1407, R-1430–R-1433, R-1560–R-1565, R-1620–R-1623, R-1634, R-1636, R-1680–R-1683, R-1720–R-1723, R-1840–R-1842, R-1890–R-1893, R-2250–R-2255, R-2270–R-2273, R-2430–R-2432, R-2560–R-2576, R-2578–R-2583, R-2585–R-2592, R-2596–R-2603, R-2616–R-2621, R-2646–R-2651, R-2653–R-2655, R-2660, R-2662, R-2664, R-2665
++  Parent: — · Rows: 258 · IDs: R-139, R-192, R-246, R-249, R-285, R-286, R-588, R-620–R-625, R-628, R-700–R-735, R-831–R-847, R-850–R-855, R-919, R-960–R-963, R-965–R-979, R-981, R-992, R-1002–R-1011, R-1105–R-1110, R-1120–R-1125, R-1140, R-1141, R-1190–R-1192, R-1212, R-1350–R-1356, R-1370–R-1378, R-1390–R-1395, R-1400–R-1407, R-1430–R-1433, R-1560–R-1565, R-1620–R-1623, R-1634, R-1636, R-1680–R-1683, R-1720–R-1723, R-1840–R-1842, R-1890–R-1893, R-2250–R-2255, R-2270–R-2273, R-2430–R-2432, R-2560–R-2576, R-2578–R-2583, R-2585–R-2592, R-2596–R-2603, R-2616–R-2621, R-2646–R-2651, R-2653–R-2655, R-2660, R-2662, R-2664, R-2665, R-2691–R-2693
+   Kind: product
+   Deliverables: R-1400, R-1008, R-1560, R-977, R-2597
+   - **FEAT-006 · Launch builders with execution limits**
+     Purpose: Launch workers in identified worktrees with the current argument, lock, time and selected tool-write limits, and keep one record of each build; semantic change scope is a separate proposed feature.
+     Status: active
+     Also applies: R-137, R-623, R-700, R-702, R-728, R-831, R-846, R-1890, R-1891, R-1892, R-1893, R-2584, R-2652
+-    Parent: CAP-02 · Rows: 78 · IDs: R-285, R-286, R-628, R-732–R-735, R-847, R-960–R-963, R-965, R-966, R-1110, R-1120–R-1125, R-1140, R-1141, R-1190–R-1192, R-1212, R-1400–R-1407, R-1430–R-1433, R-1634, R-1636, R-2270–R-2273, R-2578–R-2583, R-2585, R-2596–R-2603, R-2616–R-2621, R-2646–R-2651, R-2653–R-2655, R-2662, R-2664, R-2665
++    Parent: CAP-02 · Rows: 81 · IDs: R-285, R-286, R-628, R-732–R-735, R-847, R-960–R-963, R-965, R-966, R-1110, R-1120–R-1125, R-1140, R-1141, R-1190–R-1192, R-1212, R-1400–R-1407, R-1430–R-1433, R-1634, R-1636, R-2270–R-2273, R-2578–R-2583, R-2585, R-2596–R-2603, R-2616–R-2621, R-2646–R-2651, R-2653–R-2655, R-2662, R-2664, R-2665, R-2691–R-2693
+   - **FEAT-007 · Review a specific revision independently**
+     Purpose: Review an identified snapshot with controlled rounds, role isolation, liveness and attributable verdicts.
+     Status: active
+diff --git a/packages/nana-pack/README.md b/packages/nana-pack/README.md
+index 4841a792..27c1f2ad 100644
+--- a/packages/nana-pack/README.md
++++ b/packages/nana-pack/README.md
+@@ -279,8 +279,7 @@ A **worker** (a build agent, not a review) runs under the same watchdog through
+ which records no review round and can admit no verdict. `pi-review` has no
+ worker mode — `--worker` was removed, because a caller-controlled exemption on the review command
+ was itself the bypass (sol r1: five `VERDICT: LAND` outputs under `--worker`, zero recorded).
+-`pi-worker` refuses review options (`--item`, `--role`, `--revision`, `--over-cap`, `--worker`). A worker
+-succeeds when `pi` exits 0 with non-empty output; no review shape is required. Every worker child gets `NANA_ROLE=worker`, so the knowledge pull prints and logs nothing for it; `nana-knowledge query` still answers.
++`pi-worker` refuses review options (`--item`, `--role`, `--revision`, `--over-cap`, `--worker`) in either mode, before it reads a brief, the roster or Claude settings, or writes a temporary file. A worker succeeds when `pi` exits 0 with non-empty output; no review shape is required. Every worker child gets `NANA_ROLE=worker`, so the knowledge pull prints and logs nothing for it; `nana-knowledge query` still answers.
+ 
+ **A worker is not retried by default** (`--retries 0`). **Retrying a worker can repeat file
+ mutations**: a stalled or failed attempt may already have edited, written or run commands, and a
+@@ -296,7 +295,7 @@ pi-worker --out "$scratch/wp-a-out.md" --stall-secs 300 --poll 20 -- --provider
+ 
+ Use `pi-worker --lane <name> --brief <file> --out <file> [--max-secs N] [--stall-secs N] [--poll N] [--lane-size <small|larger>]` with no `--` or pi arguments. Lane mode requires cwd to be the real repository root of a linked worktree on exactly `feat/<name>`; the brief must be a readable regular file. Its first Precedent section starts at a Precedent heading with no word after the name, or a line holding only `Precedent:`, plain or bold; a plain label's list ends at a blank line, heading, non-list line, or other marker kind at the first entry's indentation. The section must list at least one worktree-root-relative path tracked at that worktree's HEAD, or `none:` with a reason; invalid or unlisted paths refuse the launch before the lock. It refuses the main checkout, a nested cwd, detached or switched branches, invalid inputs, a roster the roster resolver refuses, a launch with no `--lane-size` once the roster sets `largerBuilder`, and every caller pi argument before acquiring the lock or starting a builder. It resolves this machine's roster (see Machine roster below): `--lane-size larger` starts the roster's larger-lane builder, pi or Claude Code, falling back to the builder when that slot is null; `--lane-size small`, or no size while `largerBuilder` is null, starts the pi builder.
+ 
+-For a pi entry, lane mode builds the complete pi argv itself with the entry's provider and model, `--thinking` when set, tools `read,grep,find,bash,edit,write`, the rendered `prompts/builder-preamble.md` path, the validated brief path, and a fixed instruction naming the lane. For a Claude Code entry it starts `claude -p` with `--model <model> --permission-mode default --setting-sources project,local --settings <temporary-settings-file> --strict-mcp-config --tools Read,Grep,Glob,Bash,Edit,Write --allowedTools Read,Grep,Glob,Bash,Edit,Write --append-system-prompt-file <temporary-prompt-file>` followed by that instruction. The prompt file, outside the worktree, contains the rendered preamble, the brief and then any feature-named known-bug file; the unplaced file is never a fallback. The same temporary folder and `finally` cleanup cover the preamble, prompt and settings files.
++For a pi entry, lane mode builds the complete pi argv itself with the entry's provider and model, `--thinking` when set, tools `read,grep,find,bash,edit,write`, the rendered `prompts/builder-preamble.md` path, the validated brief path, and a fixed instruction naming the lane. For a Claude Code entry it starts `claude -p` with `--model <model> --permission-mode default --setting-sources project,local --settings <temporary-settings-file> --strict-mcp-config --tools Read,Grep,Glob,Bash,Edit,Write --allowedTools Read,Grep,Glob,Bash,Edit,Write --append-system-prompt-file <temporary-prompt-file>` followed by that instruction. The prompt file, outside the worktree, contains the rendered preamble, the brief and then any feature-named known-bug file; the unplaced file is never a fallback. The same temporary folder and `finally` cleanup cover the preamble, prompt and settings files. A refusal or handled signal after that folder exists removes it too. A pi seat's ordinary stop — Esc, a closed terminal, a desk stop or a Bash timeout — is the common hard kill; it leaves the settings file (mode 0600 in the mode-0700 folder), the capture folder and lane lock, and a running builder.
+ 
+ The Claude settings file carries from the user settings only `apiKeyHelper`, `awsCredentialExport`, `proxyAuthHelper` and the sealed network/login env allowlist, then writes the builder env last. Its source is `settings.json` under a non-empty `CLAUDE_CONFIG_DIR`, otherwise `~/.claude/settings.json`. Before the attempt, one `pi-worker: claude settings carry:` line names carried keys and env names, never values, or names a safe read/shape failure; the builder still starts with sealed env on such a failure. Flag settings beat global, project, local and ordinary process env, except inherited values under Claude's desktop-host entry point; managed policy still wins. The child process and settings file both hold `NANA_ROLE=worker`, `NANA_WORKTREE_ROOT`, `NANA_HANDOFF=off`, `CLAUDE_CODE_DISABLE_AUTO_MEMORY=1` and one-hour Bash default and maximum limits. Claude Code builds disable the flat-CPU stall stop, so `--stall-secs` has no effect on them; the wall-clock ceiling and signals still stop the process group.
+ 
+diff --git a/packages/nana-pack/bin/pi-worker.mjs b/packages/nana-pack/bin/pi-worker.mjs
+index 87f68b93..102f1556 100755
+--- a/packages/nana-pack/bin/pi-worker.mjs
++++ b/packages/nana-pack/bin/pi-worker.mjs
+@@ -4,7 +4,7 @@
+  * @purpose Run a roster-selected pi or Claude Code worker under one lane check, lock, watchdog, prompt, settings and build-record lifecycle.
+  * @inputs argv, lane brief and HEAD, feature known bugs, machine roster, optional user Claude settings, git folders, and pi sessions
+  * @outputs worker output, launch and carry diagnostics, lane start/end records, and a final lane line
+- * @effects disk (temporary prompts/settings, output and build records), process (spawns and may kill pi or Claude Code child groups)
++ * @effects disk (temporary prompts/settings, output and build records), process (registers no-op start-up signal listeners in lane mode, spawns and may kill pi or Claude Code child groups)
+  * @errors exit 1 on bad args, invalid lane, refused precedent/roster, failed worker, output failure or ceiling; settings-source and record failures report
+  */
+ import { accessSync, closeSync, constants, existsSync, mkdtempSync, openSync, readFileSync, realpathSync, rmSync, statSync, writeFileSync } from 'node:fs';
+@@ -36,6 +36,11 @@ const LANE_ONLY_FLAGS = ['--lane', '--brief', '--max-secs', '--lane-size'];
+ const all = process.argv;
+ const separator = all.indexOf('--');
+ const own = separator < 0 ? all : all.slice(0, separator);
++const reviewFlag = ['--item', '--role', '--revision', '--over-cap', '--worker'].find((flag) => own.includes(flag));
++if (reviewFlag) {
++	process.stderr.write(`pi-worker: ${reviewFlag} is a review option — pi-worker records nothing. A review goes through pi-review --item <slug>.\n`);
++	process.exit(1);
++}
+ const ownOptionNames = new Set(['--out', '--stall-secs', '--retries', '--poll', '--lane', '--brief', '--max-secs', '--lane-size']);
+ const ownValues = new Map();
+ let duplicateOwnOption = null;
+@@ -147,6 +152,8 @@ if (laneMode) {
+ 	const preamble = readFileSync(preamblePath, 'utf8').replaceAll('{{WORKTREE}}', cwd).replaceAll('{{BRANCH}}', branch);
+ 	laneRoot = cwd; laneGitDir = dirs[0]; laneCommonDir = dirs[1];
+ 	selectedBuilder = builder; selectedLaneSize = laneSize; selectedSlot = builderLabel === LARGER_BUILDER_LABEL ? 'largerBuilder' : 'builder';
++	for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(signal, () => {});
++	process.stderr.on('error', () => {});
+ 	const preambleDir = mkdtempSync(path.join(tmpdir(), 'nana-lane-preamble-'));
+ 	preambleFile = path.join(preambleDir, 'preamble.md');
+ 	writeFileSync(preambleFile, preamble);
+@@ -341,11 +348,6 @@ function buildEndLine() {
+ const w = parseWatchdogArgv(argv, { defaultRetries: 0 });
+ if (w.error) { if (preambleFile) rmSync(path.dirname(preambleFile), { recursive: true, force: true }); process.stderr.write(w.error === 'usage' ? (laneMode || own.some((arg) => LANE_ONLY_FLAGS.includes(arg)) ? LANE_USAGE : USAGE) : `pi-worker: ${w.error}\n`); process.exit(1); }
+ if (laneMode && w.retries > 0) laneFailure('--retries greater than zero is refused in lane mode');
+-const reviewFlag = ['--item', '--role', '--revision', '--over-cap', '--worker'].find((f) => w.ownArgs.includes(f));
+-if (reviewFlag) {
+-	process.stderr.write(`pi-worker: ${reviewFlag} is a review option — pi-worker records nothing. A review goes through pi-review --item <slug>.\n`);
+-	process.exit(1);
+-}
+ if (w.retriesExplicit && !laneMode) process.stderr.write(RETRIES_NOTICE('pi-worker', w.retries));
+ if (w.retries > 0 && !laneMode) process.stderr.write(`pi-worker: --retries ${w.retries} — a re-attempt REPEATS any file mutations the failed attempt already made\n`);
+ if (laneMode) {
+diff --git a/packages/nana-pack/tests/build-records.test.mjs b/packages/nana-pack/tests/build-records.test.mjs
+index 33268d76..607c1937 100644
+--- a/packages/nana-pack/tests/build-records.test.mjs
++++ b/packages/nana-pack/tests/build-records.test.mjs
+@@ -126,6 +126,7 @@ const baseEnv = () => {
+ 	const env = { ...process.env, HOME, USERPROFILE: HOME, PI_CODING_AGENT_DIR: AGENT, PATH: `${STUB}${path.delimiter}${process.env.PATH ?? ""}`, BR_SPAWNED: SPAWNED, BR_LEDGER: LEDGER, BR_SNAPSHOT: SNAPSHOT, BR_SESSION_MARKER: SESSION_MARKER, BR_CHILD_PID: CHILD_PID, BR_WORKER_PID: WORKER_PID };
+ 	delete env.PI_CODING_AGENT_SESSION_DIR;
+ 	delete env.BR_SWAP_LEDGER;
++	delete env.CLAUDE_CONFIG_DIR;
+ 	return env;
+ };
+ let outNumber = 0;
+diff --git a/packages/nana-pack/tests/worker-claude.test.mjs b/packages/nana-pack/tests/worker-claude.test.mjs
+index 22ff10c3..ee7da2d8 100644
+--- a/packages/nana-pack/tests/worker-claude.test.mjs
++++ b/packages/nana-pack/tests/worker-claude.test.mjs
+@@ -54,6 +54,7 @@ const PROMPT_COPY = path.join(TEMP, "prompt-copy.md");
+ const SETTINGS_COPY = path.join(TEMP, "settings-copy.json");
+ const PID_FILE = path.join(TEMP, "claude.pid");
+ const PI_MARKER = path.join(TEMP, "pi-spawned");
++const DECOY_CONFIG = path.join(TEMP, "decoy-claude-config");
+ let failures = 0;
+ 
+ const check = (title, ok, detail = "", skipped = false) => {
+@@ -81,7 +82,9 @@ const roster = {
+ 	land: null,
+ };
+ 
+-for (const directory of [REPO, HOME, AGENT, BIN]) fs.mkdirSync(directory, { recursive: true });
++for (const directory of [REPO, HOME, AGENT, BIN, DECOY_CONFIG]) fs.mkdirSync(directory, { recursive: true });
++fs.writeFileSync(path.join(DECOY_CONFIG, "settings.json"), JSON.stringify({ env: { HTTPS_PROXY: "http://decoy.invalid:9" } }));
++process.env.CLAUDE_CONFIG_DIR = DECOY_CONFIG;
+ git(REPO, "init", "-q", "-b", "main");
+ fs.writeFileSync(path.join(REPO, "seed"), "seed\n");
+ fs.mkdirSync(path.join(REPO, "docs", "known-bugs"), { recursive: true });
+@@ -120,25 +123,31 @@ if (process.platform === "win32") {
+ 	fs.writeFileSync(path.join(BIN, "pi"), `#!/bin/sh\nprintf 'spawned\\n' > "${PI_MARKER}"\nprintf 'fake pi\\n'\n`, { mode: 0o755 });
+ }
+ 
+-const baseEnv = (extra = {}) => ({
+-	...process.env,
+-	HOME,
+-	USERPROFILE: HOME,
+-	PI_CODING_AGENT_DIR: AGENT,
+-	PATH: `${BIN}${path.delimiter}${process.env.PATH ?? ""}`,
+-	WC_RECORD: RECORD,
+-	WC_PROMPT_COPY: PROMPT_COPY,
+-	WC_SETTINGS_COPY: SETTINGS_COPY,
+-	WC_PID_FILE: PID_FILE,
+-	WC_LOCK: LOCK,
+-	...extra,
+-});
++const baseEnv = (extra = {}) => {
++	const env = {
++		...process.env,
++		HOME,
++		USERPROFILE: HOME,
++		PI_CODING_AGENT_DIR: AGENT,
++		PATH: `${BIN}${path.delimiter}${process.env.PATH ?? ""}`,
++		WC_RECORD: RECORD,
++		WC_PROMPT_COPY: PROMPT_COPY,
++		WC_SETTINGS_COPY: SETTINGS_COPY,
++		WC_PID_FILE: PID_FILE,
++		WC_LOCK: LOCK,
++	};
++	delete env.CLAUDE_CONFIG_DIR;
++	return { ...env, ...extra };
++};
+ const writeBrief = (bytes) => { fs.writeFileSync(BRIEF, bytes); return BRIEF; };
+ const workerArgs = (brief = BRIEF, extra = []) => [
+ 	WORKER,
+ 	...(extra.includes("--poll") ? [] : ["--poll", "0.2"]),
+ 	...(extra.includes("--stall-secs") ? [] : ["--stall-secs", "2"]),
+-	"--out", OUT, "--lane", "alpha", "--brief", brief, "--lane-size", "larger", ...extra,
++	...(extra.includes("--out") ? [] : ["--out", OUT]),
++	"--lane", "alpha", "--brief", brief,
++	...(extra.includes("--lane-size") ? [] : ["--lane-size", "larger"]),
++	...extra,
+ ];
+ const runWorker = ({ brief = BRIEF, extra = [], env = {}, timeout = CASE_LIMIT_MS } = {}) => spawnSync(process.execPath, workerArgs(brief, extra), {
+ 	cwd: LANE,
+@@ -146,6 +155,38 @@ const runWorker = ({ brief = BRIEF, extra = [], env = {}, timeout = CASE_LIMIT_M
+ 	timeout,
+ 	env: baseEnv(env),
+ });
++const caseTemp = (name) => tmpDir(path.join(TEMP, `${name}-`));
++const tempEnv = (root, extra = {}) => ({ TMPDIR: root, TEMP: root, TMP: root, ...extra });
++const tempEmpty = (root) => fs.readdirSync(root).length === 0;
++const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
++const startWorker = ({ brief = BRIEF, extra = [], env = {} } = {}) => {
++	const child = spawn(process.execPath, workerArgs(brief, extra), { cwd: LANE, env: baseEnv(env), stdio: ["ignore", "ignore", "pipe"] });
++	let stderr = "";
++	child.stderr.on("data", (chunk) => { stderr += chunk; });
++	let forceTimer;
++	const closed = new Promise((resolve) => {
++		const timer = setTimeout(() => {
++			try { child.kill("SIGKILL"); } catch {}
++			forceTimer = setTimeout(() => resolve({ code: null, signal: "TIMEOUT" }), 1000);
++		}, CASE_LIMIT_MS);
++		child.once("close", (code, signal) => {
++			clearTimeout(timer);
++			clearTimeout(forceTimer);
++			resolve({ code, signal });
++		});
++	});
++	return { child, closed, stderr: () => stderr };
++};
++const waitFor = async (predicate, child, limit = 5000) => {
++	const deadline = Date.now() + limit;
++	while (!predicate() && child.exitCode === null && child.signalCode === null && Date.now() < deadline) await delay(1);
++	return predicate();
++};
++const stopFixtureBuilder = () => {
++	if (process.platform === "win32" || !fs.existsSync(PID_FILE)) return;
++	const pid = Number(fs.readFileSync(PID_FILE, "utf8"));
++	try { process.kill(-pid, "SIGKILL"); } catch { try { process.kill(pid, "SIGKILL"); } catch {} }
++};
+ const selectedBriefLine = (stderr) => stderr.split(/\r?\n/).find((line) => line.startsWith("pi-worker: lane refused:") || line.startsWith("pi-worker: precedent:")) ?? null;
+ const expectedPrompt = (briefBytes, withBugs, launchedCwd = LANE) => {
+ 	const worktree = process.platform === "win32" ? fs.realpathSync.native(launchedCwd) : fs.realpathSync(launchedCwd);
+@@ -404,6 +445,107 @@ for (const [name, reason, arrange] of failureCases) {
+ check("R-2665: a missing, unreadable, malformed or non-object user settings file prints one carry line without its content, and the builder still starts with only the sealed env",
+ 	failureObservations.every((item) => item.ok), JSON.stringify(failureObservations));
+ 
++fs.rmSync(homeSettings, { recursive: true, force: true });
++fs.writeFileSync(homeSettings, JSON.stringify({ apiKeyHelper: "/fake/early-helper", env: { ANTHROPIC_API_KEY: "sk-ant-EARLY-REFUSAL" } }));
++writeBrief("Precedent:\n- seed\n");
++const reviewOptionCases = [
++	["--item", ["--item", "x"]],
++	["--role", ["--role", "sol"]],
++	["--revision", ["--revision", "HEAD"]],
++	["--over-cap", ["--over-cap", "why"]],
++	["--worker", ["--worker"]],
++];
++const reviewOptionObservations = [];
++for (const [option, extra] of reviewOptionCases) {
++	removeArtifacts(); fs.rmSync(LOCK, { force: true });
++	const root = caseTemp(`review-${option.slice(2)}`);
++	const result = runWorker({ extra, env: tempEnv(root) });
++	reviewOptionObservations.push({ option, status: result.status, line: result.stderr.includes(`pi-worker: ${option} is a review option`), noCarry: !result.stderr.includes("pi-worker: claude settings carry:"), empty: tempEmpty(root), calls: readRows(RECORD).length, stderr: result.stderr });
++}
++removeArtifacts(); fs.rmSync(LOCK, { force: true });
++const missingBriefRoot = caseTemp("review-missing-brief");
++const missingBrief = path.join(TEMP, "does-not-exist.md");
++const missingBriefResult = runWorker({ brief: missingBrief, extra: ["--item", "x"], env: tempEnv(missingBriefRoot) });
++reviewOptionObservations.push({ option: "--item missing brief", status: missingBriefResult.status, line: missingBriefResult.stderr.includes("pi-worker: --item is a review option"), noCarry: !missingBriefResult.stderr.includes("pi-worker: claude settings carry:"), empty: tempEmpty(missingBriefRoot), calls: readRows(RECORD).length, stderr: missingBriefResult.stderr });
++// req: R-2691
++check("R-2691: in lane mode each review option exits 1 with the review-option line before the brief or the user Claude settings are read or any temp file is written",
++	reviewOptionObservations.every((item) => item.status === 1 && item.line && item.noCarry && item.empty && item.calls === 0), JSON.stringify(reviewOptionObservations));
++
++const cleanupObservations = [];
++const runCleanupCase = (name, options = {}, arrange = () => {}) => {
++	removeArtifacts(); fs.rmSync(LOCK, { force: true });
++	const root = caseTemp(`cleanup-${name}`);
++	arrange(root);
++	const result = runWorker({ ...options, env: tempEnv(root, options.env) });
++	cleanupObservations.push({ name, status: result.status, empty: tempEmpty(root), carry: result.stderr.split(/\r?\n/).filter((line) => line.startsWith("pi-worker: claude settings carry:")).length, error: result.stderr, lock: fs.existsSync(LOCK) });
++	fs.rmSync(LOCK, { force: true });
++	return result;
++};
++runCleanupCase("finished");
++runCleanupCase("held lock", {}, () => fs.writeFileSync(LOCK, "999999\n"));
++runCleanupCase("bad stall option", { extra: ["--stall-secs", "abc"] });
++const missingOutputParent = path.join(TEMP, "missing-output-parent");
++fs.rmSync(missingOutputParent, { recursive: true, force: true });
++runCleanupCase("unwritable output", { extra: ["--out", path.join(missingOutputParent, "out.md")] });
++runCleanupCase("ceiling", { extra: ["--max-secs", "1", "--stall-secs", "10"], env: { WC_SLEEP_MS: "10000" } });
++if (process.platform !== "win32") {
++	removeArtifacts(); fs.rmSync(LOCK, { force: true });
++	const signalRoot = caseTemp("cleanup-sigterm");
++	const signalRun = startWorker({ extra: ["--max-secs", "10", "--stall-secs", "10"], env: tempEnv(signalRoot, { WC_SLEEP_MS: "10000" }) });
++	const signalStarted = await waitFor(() => fs.existsSync(PID_FILE), signalRun.child);
++	if (signalStarted) signalRun.child.kill("SIGTERM");
++	const signalEnd = await signalRun.closed;
++	cleanupObservations.push({ name: "SIGTERM", status: signalEnd.code, empty: tempEmpty(signalRoot), started: signalStarted, abort: signalRun.stderr().includes("[pi-worker] aborted by SIGTERM"), lock: fs.existsSync(LOCK), error: signalRun.stderr() });
++	stopFixtureBuilder(); fs.rmSync(LOCK, { force: true });
++
++	removeArtifacts(); fs.rmSync(LOCK, { force: true });
++	const closedRoot = caseTemp("cleanup-closed-stderr");
++	const closedRun = startWorker({ extra: ["--max-secs", "10", "--stall-secs", "10"], env: tempEnv(closedRoot, { WC_SLEEP_MS: "1200" }) });
++	const closedStarted = await waitFor(() => fs.existsSync(PID_FILE), closedRun.child);
++	if (closedStarted) closedRun.child.stderr.destroy();
++	const closedEnd = await closedRun.closed;
++	cleanupObservations.push({ name: "closed stderr", status: closedEnd.code, empty: tempEmpty(closedRoot), started: closedStarted, lock: fs.existsSync(LOCK), error: closedRun.stderr() });
++	stopFixtureBuilder(); fs.rmSync(LOCK, { force: true });
++} else console.log("SKIP R-2692 SIGTERM and closed-stderr subcases — POSIX pipe and signal delivery only");
++const cleanupPass = cleanupObservations.every((item) => item.empty) &&
++	cleanupObservations.find((item) => item.name === "finished")?.status === 0 && cleanupObservations.find((item) => item.name === "finished")?.carry === 1 &&
++	cleanupObservations.find((item) => item.name === "held lock")?.status === 1 && cleanupObservations.find((item) => item.name === "held lock")?.carry === 1 &&
++	cleanupObservations.find((item) => item.name === "bad stall option")?.status === 1 && cleanupObservations.find((item) => item.name === "bad stall option")?.error.includes("pi-worker: --stall-secs and --poll must be positive numbers") &&
++	cleanupObservations.find((item) => item.name === "unwritable output")?.status === 1 && cleanupObservations.find((item) => item.name === "unwritable output")?.error.includes("[pi-worker] FAILED: cannot write") &&
++	cleanupObservations.find((item) => item.name === "ceiling")?.status === 1 && cleanupObservations.find((item) => item.name === "ceiling")?.carry === 1 &&
++	(process.platform === "win32" || (cleanupObservations.find((item) => item.name === "SIGTERM")?.status === 143 && cleanupObservations.find((item) => item.name === "SIGTERM")?.started && cleanupObservations.find((item) => item.name === "SIGTERM")?.abort && cleanupObservations.find((item) => item.name === "closed stderr")?.status === 0 && cleanupObservations.find((item) => item.name === "closed stderr")?.started));
++// req: R-2692
++check("R-2692: a finished build, a held lock, a bad stall option, an unwritable output, the ceiling and, off Windows, SIGTERM and a closed stderr each leave the temp folder empty",
++	cleanupPass, JSON.stringify(cleanupObservations));
++
++const startupSignalCase = async ({ signal, laneSize = "larger" }) => {
++	let last = null;
++	for (let attempt = 1; attempt <= 3; attempt++) {
++		removeArtifacts(); fs.rmSync(LOCK, { force: true });
++		const root = caseTemp(`startup-${laneSize}-${signal.toLowerCase()}-${attempt}`);
++		const marker = laneSize === "small" ? PI_MARKER : PID_FILE;
++		const run = startWorker({ extra: ["--lane-size", laneSize, "--max-secs", "10", "--stall-secs", "10"], env: tempEnv(root, { WC_SLEEP_MS: "10000" }) });
++		const hasTempFile = await waitFor(() => fs.readdirSync(root).length > 0, run.child);
++		const startedBeforeSignal = fs.existsSync(marker);
++		if (hasTempFile && !startedBeforeSignal) run.child.kill(signal);
++		const ended = await run.closed;
++		last = { signal, laneSize, attempt, hasTempFile, startedBeforeSignal, ended, empty: tempEmpty(root), lock: fs.existsSync(LOCK), abort: run.stderr().includes(`[pi-worker] aborted by ${signal}`), stderr: run.stderr() };
++		stopFixtureBuilder(); fs.rmSync(LOCK, { force: true });
++		if (hasTempFile && !startedBeforeSignal) return last;
++	}
++	return last;
++};
++let startupSignalObservations = [];
++if (process.platform !== "win32") {
++	for (const signal of ["SIGINT", "SIGTERM", "SIGHUP"]) startupSignalObservations.push(await startupSignalCase({ signal }));
++	startupSignalObservations.push(await startupSignalCase({ signal: "SIGTERM", laneSize: "small" }));
++} else console.log("SKIP R-2693: startup signal window — POSIX signal delivery only");
++const expectedSignalExit = { SIGINT: 130, SIGTERM: 143, SIGHUP: 129 };
++// req: R-2693
++check("R-2693: off Windows, SIGINT, SIGTERM or SIGHUP sent once the temp files exist and before the builder starts stops a Claude or pi build with the stop exit code and abort line and leaves no temp file and no lane lock",
++	process.platform === "win32" || (startupSignalObservations.length === 4 && startupSignalObservations.every((item) => item.hasTempFile && !item.startedBeforeSignal && item.ended.code === expectedSignalExit[item.signal] && item.abort && item.empty && !item.lock)),
++	JSON.stringify(startupSignalObservations), process.platform === "win32");
++
+ const literalCarryNames = [
+ 	"HTTPS_PROXY", "HTTP_PROXY", "NO_PROXY", "ALL_PROXY", "CLAUDE_CODE_PROXY_RESOLVES_HOSTS", "CLAUDE_CODE_PROXY_AUTH_HELPER_TTL_MS", "CLAUDE_CODE_ENABLE_PROXY_AUTH_HELPER",
+ 	"NODE_EXTRA_CA_CERTS", "CLAUDE_CODE_CERT_STORE", "CLAUDE_CODE_CLIENT_CERT", "CLAUDE_CODE_CLIENT_KEY", "CLAUDE_CODE_CLIENT_KEY_PASSPHRASE",

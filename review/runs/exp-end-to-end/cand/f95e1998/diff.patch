@@ -1,0 +1,207 @@
+diff --git a/docs/reviews/land-rule-2026-10-10/CHANGE.md b/docs/reviews/land-rule-2026-10-10/CHANGE.md
+index f8183d4c..9a4634a2 100644
+--- a/docs/reviews/land-rule-2026-10-10/CHANGE.md
++++ b/docs/reviews/land-rule-2026-10-10/CHANGE.md
+@@ -232,8 +232,10 @@ at merge; copier consumers get it at the next template tag, which needs main pus
+   `review-ledger run` does not return its reservation when completion fails; the reservation is
+   reclaimed when its process dies (unchanged).
+ - A review whose final non-blank line is not a bare verdict line — a sign-off after it, prose before
+-  the label, a score written with a hyphen, an en dash or a decimal — records an empty verdict and
+-  must be re-run; every brief asks for the bare verdict line last.
++  the label, a score written with a hyphen, an en dash or a decimal — records an empty verdict. That
++  record stays on the revision and refuses it for good (astra land r4): re-running the review does
++  not clear it; the fix is a new commit and a fresh review. Every brief asks for the bare verdict line
++  last.
+ - The helper enforces that every recorded verdict is LAND, not that the reviewers were independent;
+   neither the README nor the feature purpose claims otherwise.
+ 
+diff --git a/docs/reviews/land-rule-2026-10-10/astra-land-r4.log b/docs/reviews/land-rule-2026-10-10/astra-land-r4.log
+new file mode 100644
+index 00000000..677bad53
+--- /dev/null
++++ b/docs/reviews/land-rule-2026-10-10/astra-land-r4.log
+@@ -0,0 +1,15 @@
++pi-review: item "land-rule" (git:/Users/jwang/nana-pi/.git): 4 round(s) used (3 completed, 1 review(s) in flight); admitted as round 4/3 (revision already counted — no new round) (astra @ 6929fb02ab2f)
++[pi-review] attempt 1/3
++  [pi-review a1] cpu=0.91s flat=0/40
++  [pi-review a1] cpu=1.01s flat=0/40
++  [pi-review a1] cpu=1.01s flat=1/40
++  [pi-review a1] cpu=1.01s flat=2/40
++  [pi-review a1] cpu=1.05s flat=0/40
++  [pi-review a1] cpu=1.05s flat=1/40
++  [pi-review a1] cpu=1.05s flat=2/40
++  [pi-review a1] cpu=1.05s flat=3/40
++  [pi-review a1] cpu=1.05s flat=4/40
++  [pi-review a1] cpu=1.06s flat=0/40
++  [pi-review a1] cpu=1.18s flat=0/40
++  [pi-review a1] cpu=1.28s flat=0/40
++[pi-review] SUCCESS on attempt 1 (1883 chars → /private/tmp/claude-501/-Users-jwang-nana-pi/dea1c010-278e-4392-a90f-df947a3a8b71/scratchpad/landrule-astra-land-r4.md; round 4)
+diff --git a/docs/reviews/land-rule-2026-10-10/astra-land-r4.md b/docs/reviews/land-rule-2026-10-10/astra-land-r4.md
+new file mode 100644
+index 00000000..407e25d8
+--- /dev/null
++++ b/docs/reviews/land-rule-2026-10-10/astra-land-r4.md
+@@ -0,0 +1,42 @@
++## Scope
++
++Reviewed `git diff 1836fa3..6929fb02`. Build 10 closes both named parser paths. No merge blocker found.
++
++## MUST
++
++None.
++
++The parser validates only the final non-blank physical line. Closed fenced examples and non-English prefixes no longer preserve an earlier LAND.
++
++## SHOULD
++
++- `docs/sessions/2026-10.md`, **What it does**, still says “last `VERDICT:` line.” The Build paragraph correctly states the new rule.
++- Clarify recovery in `CHANGE.md` §5: rerunning the same revision cannot clear a recorded empty verdict. That record still blocks landing; a fresh commit needs fresh review.
++- Add permanent regression cases for rejected hyphen, en-dash, and decimal scores. Independent probes confirmed their rejection.
++
++These are nonblocking documentation and coverage improvements.
++
++## NOTE
++
++**Independent verification passed:**
++- Complete land tests.
++- Complete review-ledger tests.
++- Seven parser probes covering both reported defects, trailing sign-off, and unsupported score formats.
++
++Ledger-touching tests used scratch homes. The checkout remained unchanged. I did not repeat the full repository suite.
++
++`HANDOFF.md` describes the intended merged, unpushed state accurately, conditional on Jake’s checkpoint acceptance. The session’s build history accurately includes build 10; its summary sentence needs the correction above.
++
++This verdict does not replace sol’s parallel acceptance or Jake’s checkpoint.
++
++## Accepted residuals
++
++- Strict formatting can produce an empty verdict and require a fresh reviewed revision.
++- Reviewer independence and review scope remain procedural.
++- Ledger files remain editable; direct Git operations bypass the helper.
++- Narrow reviews authorize ancestry; new commit identities reset verdict history.
++- The documented checkout-switch race, deployment coordination, and lock-timeout limits remain accepted.
++
++**Score: 9/10.**
++
++VERDICT: LAND
+diff --git a/docs/reviews/land-rule-2026-10-10/build-brief-11.md b/docs/reviews/land-rule-2026-10-10/build-brief-11.md
+new file mode 100644
+index 00000000..71caf7b5
+--- /dev/null
++++ b/docs/reviews/land-rule-2026-10-10/build-brief-11.md
+@@ -0,0 +1,20 @@
++# Lane land-rule — continuation 10: astra's three SHOULDs (round 4: sol LAND 10/10, astra LAND 9/10)   (2026-10-11 · feat/land-rule)
++
++Both round-4 reviews accepted the change. Read `astra-land-r4.md`. The seat fixed two of its points
++(the session entry's verdict-line wording; CHANGE §5's recovery text). Two items for you; do both.
++
++- [ ] **A. Score regressions (R-1010).** Add to the R-1010 test in `review-ledger.test.mjs`: a score
++  after a hyphen (`VERDICT: LAND - 9/10`), after an en dash (`VERDICT: LAND – 9/10`), and a decimal
++  score (`VERDICT: LAND (9.5/10)`) each record an empty verdict.
++- [ ] **B. The README's limits paragraph** (`packages/nana-pack/README.md`, "Limits to plan for")
++  adds, in plain words: a review's verdict is read from its final non-blank line only, which must be a
++  bare `VERDICT:` line (an optional score `(n/m)` or `— n/m`); anything else — a sign-off after it,
++  prose before the label, another score form — records an empty verdict; that record stays on the
++  revision and refuses it for good, so the fix is a new commit and a fresh review, not a re-run.
++  Keep R-981's pinned patterns.
++
++Then: `npm run map:check`, `npm run readme:check`, `npm run test:locked` (must pass; report the
++summary line), commit, then both seat acceptance scripts into `seat-verify-land-output.txt` (both
++exit 0) and `python3 docs/reviews/land-rule-2026-10-10/seat-mutate.py > docs/reviews/land-rule-2026-10-10/seat-mutate-output.txt`
++(must print 17/17 red); commit. Rules as `build-brief.md`; frozen as before. Report ≤ 12 lines, first
++line `VERDICT: …`.
+diff --git a/docs/reviews/land-rule-2026-10-10/seat-verify-land.mjs b/docs/reviews/land-rule-2026-10-10/seat-verify-land.mjs
+index 48af77df..573bb54d 100644
+--- a/docs/reviews/land-rule-2026-10-10/seat-verify-land.mjs
++++ b/docs/reviews/land-rule-2026-10-10/seat-verify-land.mjs
+@@ -284,6 +284,9 @@ await inFlight("a review of a snapshot of the commit still in flight is refused"
+     ["an arrow prefix", "\u2192 VERDICT: LAND\n", "null"],
+     ["a blockquote and list prefix", "> - **VERDICT:** LAND\n", "LAND"],
+     ["prose after the final verdict line", "VERDICT: LAND\nThanks for the clean build.\n", "null"],
++    ["a score after a hyphen", "VERDICT: LAND - 9/10\n", "null"],
++    ["a score after an en dash", "VERDICT: LAND \u2013 9/10\n", "null"],
++    ["a decimal score", "VERDICT: LAND (9.5/10)\n", "null"],
+   ];
+   finals.forEach(([label, text, want], i) => {
+     review(r.tree, `parse-final-${i}`, "sol", text);
+diff --git a/docs/reviews/land-rule-2026-10-10/sol-build-r4.log b/docs/reviews/land-rule-2026-10-10/sol-build-r4.log
+new file mode 100644
+index 00000000..a12b0903
+--- /dev/null
++++ b/docs/reviews/land-rule-2026-10-10/sol-build-r4.log
+@@ -0,0 +1,34 @@
++pi-review: item "land-rule" (git:/Users/jwang/nana-pi/.git): 3 round(s) used (3 completed, 0 review(s) in flight); admitted as round 4/3 (sol @ 6929fb02ab2f) — OVER CAP, override recorded: confirmation round on the final tip after fixes to named findings
++[pi-review] attempt 1/3
++  [pi-review a1] cpu=0.92s flat=0/40
++  [pi-review a1] cpu=0.96s flat=0/40
++  [pi-review a1] cpu=1.03s flat=0/40
++  [pi-review a1] cpu=1.04s flat=0/40
++  [pi-review a1] cpu=1.08s flat=0/40
++  [pi-review a1] cpu=1.08s flat=1/40
++  [pi-review a1] cpu=1.09s flat=0/40
++  [pi-review a1] cpu=1.1s flat=0/40
++  [pi-review a1] cpu=1.1s flat=1/40
++  [pi-review a1] cpu=1.11s flat=0/40
++  [pi-review a1] cpu=1.11s flat=1/40
++  [pi-review a1] cpu=1.11s flat=2/40
++  [pi-review a1] cpu=1.11s flat=3/40
++  [pi-review a1] cpu=1.11s flat=4/40
++  [pi-review a1] cpu=1.11s flat=5/40
++  [pi-review a1] cpu=1.11s flat=6/40
++  [pi-review a1] cpu=1.11s flat=7/40
++  [pi-review a1] cpu=1.12s flat=0/40
++  [pi-review a1] cpu=1.25s flat=0/40
++  [pi-review a1] cpu=1.25s flat=1/40
++  [pi-review a1] cpu=1.26s flat=0/40
++  [pi-review a1] cpu=1.26s flat=1/40
++  [pi-review a1] cpu=1.26s flat=2/40
++  [pi-review a1] cpu=1.26s flat=3/40
++  [pi-review a1] cpu=1.26s flat=4/40
++  [pi-review a1] cpu=1.26s flat=5/40
++  [pi-review a1] cpu=1.26s flat=6/40
++  [pi-review a1] cpu=1.28s flat=0/40
++  [pi-review a1] cpu=1.32s flat=0/40
++  [pi-review a1] cpu=1.32s flat=1/40
++  [pi-review a1] cpu=1.37s flat=0/40
++[pi-review] SUCCESS on attempt 1 (802 chars → /private/tmp/claude-501/-Users-jwang-nana-pi/dea1c010-278e-4392-a90f-df947a3a8b71/scratchpad/landrule-sol-build-r4.md; round 4)
+diff --git a/docs/reviews/land-rule-2026-10-10/sol-build-r4.md b/docs/reviews/land-rule-2026-10-10/sol-build-r4.md
+new file mode 100644
+index 00000000..532f9e7d
+--- /dev/null
++++ b/docs/reviews/land-rule-2026-10-10/sol-build-r4.md
+@@ -0,0 +1,22 @@
++## MUST
++
++None.
++
++## SHOULD
++
++None.
++
++## NOTE
++
++- `packages/nana-pack/bin/review-round.mjs:415-420` now reads only the final non-blank line and applies the explicit grammar.
++- The fenced example, look-alike label, CJK prefix, arrow prefix, trailing prose, and valid Markdown-prefix cases behave correctly.
++- `packages/nana-pack/bin/nana-land.mjs:89-117` rechecks every named revision under the ledger lock and refuses non-LAND or in-flight reviews.
++- Focused ledger and land suites passed independently.
++- Both seat verification scripts passed with zero gaps.
++- The committed mutation evidence reports 17/17 mutations red.
++- Requirements-tree and code-map checks passed.
++- I found no remaining path that misreads a reviewer’s final word or lands a rejected named revision.
++
++**Score: 10/10.**
++
++VERDICT: LAND
+diff --git a/docs/sessions/2026-10.md b/docs/sessions/2026-10.md
+index 7aa6675e..3e507ff2 100644
+--- a/docs/sessions/2026-10.md
++++ b/docs/sessions/2026-10.md
+@@ -8,7 +8,7 @@ Spend served the current priority: the land rule is its third appetite item. Jak
+ 
+ **Plan.** Fable's consult replaced "a review's record rides the next change" with "nothing is written after a land". A seat workflow (four read-only checkers and a critic) then checked the plan against the code and found 16 errors, among them a scope that excluded the ledger code the fix lives in. sol reviewed the plan five times (4, 5, 6, 7, then LAND-WITH-FIXES at 9 out of 10). Each round closed a real hole: a race between the last reading and the merge, an echoed format line read as LAND, a separate clone with its own records, rejections lost before the change, old code in another worktree, marks inside the verdict word, and in-flight reviews of a snapshot.
+ 
+-**What it does.** The round records keep every completed verdict at tally version 2; old code refuses that tally, so it fails closed. A land needs a verified version-2 LAND for each named revision, and refuses when any verified verdict at that commit — any item, or a snapshot of it — is not LAND, when a review of it is in flight, when a commit is not covered, when the source and main are not one repository, or when an option other than the four it knows is passed. Its last reading runs under the ledger lock through the merge. The verdict is read from the last `VERDICT:` line by a pattern taken from every real verdict line in the review corpus. The helper prints no HANDOFF or session text. Jake's checkpoint 1: the every-verdict row also applies to the merge feature, whose purpose now reads "integrate only changes every reviewer accepted".
++**What it does.** The round records keep every completed verdict at tally version 2; old code refuses that tally, so it fails closed. A land needs a verified version-2 LAND for each named revision, and refuses when any verified verdict at that commit — any item, or a snapshot of it — is not LAND, when a review of it is in flight, when a commit is not covered, when the source and main are not one repository, or when an option other than the four it knows is passed. Its last reading runs under the ledger lock through the merge. The verdict is read from the final non-blank line, which must be a bare `VERDICT:` line by a pattern taken from every real verdict line in the review corpus. The helper prints no HANDOFF or session text. Jake's checkpoint 1: the every-verdict row also applies to the merge feature, whose purpose now reads "integrate only changes every reviewer accepted".
+ 
+ **Build.** Ten luna rounds. Round 1 got the behaviour right but deleted 36 of the 37 land tests (they used the retired option) and pointed eleven rows at one suite test that ran the seat's own acceptance script. The seat added a title-coverage check and split the rest into short checklist rounds; every test came back on reviewed fixtures, each new row got tests that pin it, and the old rows got their exact evidence back. The seat's own run of 15 mutation pairs then found four review-ledger tests whose bodies never ran: a function was passed to a check that takes true or false, so each printed PASS. Build 7 made them run and made that check refuse a function; all 15 pairs now turn their named test red. astra's land review then found that an annotated tag object named as the reviewed revision landed, and that the README missed four declared limits; build 8 fixed both, and moved the post-merge checks and release status back outside the ledger lock. sol's first review stalled on pi-review's 75-second watchdog while running long tests. Its second found that the new parser looked only at lines that START with the label, so `VERDICT: LAND` followed by `Correction: VERDICT: SEND-BACK` recorded LAND; build 9 takes the last line carrying the label anywhere, then applies the strict pattern. The old code showed the same class live: it took the FIRST verdict line, so sol's own SEND-BACK review, which quoted that example mid-text, was recorded as LAND, and the old helper would have accepted the revision. The seat read both reviews and held it. sol's third review found two more paths (a fenced example after the final verdict, and a non-English prefix such as `拒否:`), so build 10 reads only the final non-blank line, with an explicit set of marks allowed before the label. Records: `docs/reviews/land-rule-2026-10-10/`.
+ 

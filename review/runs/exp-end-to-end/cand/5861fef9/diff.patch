@@ -1,0 +1,723 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index c82900fb..7ba3d3f1 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -621,6 +621,35 @@ Purpose: Make new enabled repository units once into a private, synchronized pro
+ | R-3341 | The maker shall use the sealed fixed run, status, land and refusal vocabulary. | implemented | `packages/nana-pack/tests/memory-run-seals.test.mjs::R-3341: seal fixed words` |
+ | R-3342 | Trigger lane folders shall match the escaped anchored lane followed by an ISO day. | implemented | `packages/nana-pack/tests/memory-run-seals.test.mjs::R-3342: seal anchored escaped lane folder pattern` |
+ 
++### SUB-027 · Curate memory through the owner's review
++Purpose: Let a model propose merges and retirements of live memory records, and change the store only through the owner's accept.
++
++| ID | Requirement | Status | Evidence |
++|---|---|---|---|
++| R-3560 | The curator shall group shared owner-quote spans across areas, preserve groups in batches and split oversized groups in date order with a split count. | implemented | `packages/nana-pack/tests/memory-curation.test.mjs::shared owner words reach the proposer together` |
++| R-3561 | The propose command shall persist proposals without changing live records, trust, evidence or record bytes, leave a clean writable clone and print only counts and sizes. | implemented | `packages/nana-pack/tests/memory-curation.test.mjs::propose leaves live memory unchanged and writable` |
++| R-3562 | The queue shall lead with a privacy line and sizes, number proposals by characters freed then key, show capped claims, source, date, reason and absorbed counts, and fold to the shared profile budget except for its always-visible first entry. | implemented | `packages/nana-pack/tests/memory-curation.test.mjs::queue shows bounded numbered private decisions` |
++| R-3563 | The accept command shall require owner words, validate all prefixes and refuse overlapping selections after fetching before writing, and apply area-local immutable supersede or retract events including absorbed records in one clean commit. | implemented | `packages/nana-pack/tests/memory-curation.test.mjs::accept writes owner events atomically and refuses stale prefixes` |
++| R-3564 | The curator shall suppress rejected merge subsets and rejected retirements without new group members across synchronized clones. | implemented | `packages/nana-pack/tests/memory-curation.test.mjs::rejected subsets stay rejected across machines` |
++| R-3565 | The curator shall fail closed on unavailable or malformed replies, validate each proposal independently, prefer a saved survivor and bound calls through run and shared day caps. | implemented | `packages/nana-pack/tests/memory-curation.test.mjs::bad models fail closed and proposal validation is independent` |
++| R-3566 | Every curation command shall refuse roles, CI, linked worktrees, missing pointers or markers and damaged profile JSON before model work. | implemented | `packages/nana-pack/tests/memory-curation.test.mjs::all commands honor profile and seat refusals` |
++| R-3567 | The shared memory unit walk shall skip and count curation-review owner turns and ask answers while preserving later unrelated decisions. | implemented | `packages/nana-pack/tests/memory-making.test.mjs::curation review turns never become new memory` |
++| R-3568 | The shared quote-span threshold shall be 30 normalized characters. | implemented | `packages/nana-pack/tests/memory-curation.test.mjs::seal: quote span and boundary` |
++| R-3569 | The curation batch cap shall be 60 records. | implemented | `packages/nana-pack/tests/memory-curation.test.mjs::seal: batch records` |
++| R-3570 | The curation run call cap shall be 2. | implemented | `packages/nana-pack/tests/memory-curation.test.mjs::seal: call cap` |
++| R-3571 | The curation run token cap shall be 200000. | implemented | `packages/nana-pack/tests/memory-curation.test.mjs::seal: token cap` |
++| R-3572 | The queue claim cap shall be 300 characters. | implemented | `packages/nana-pack/tests/memory-curation.test.mjs::seal: queue claim cap` |
++| R-3573 | The proposal reason cap shall be 600 characters. | implemented | `packages/nana-pack/tests/memory-curation.test.mjs::seal: reason cap` |
++| R-3574 | The retirement classes shall be one-off, dated, covered and superseded. | implemented | `packages/nana-pack/tests/memory-curation.test.mjs::seal: retirement classes` |
++| R-3575 | The curator system prompt shall have SHA-256 bec06fa37683a2d468bd20dd143d690595b4b3830f615741d18bbc6c571d5dfa. | implemented | `packages/nana-pack/tests/memory-curation.test.mjs::seal: system prompt hash` |
++| R-3576 | The curation command pattern shall match memory:curate and nana-curate.mjs command tokens. | implemented | `packages/nana-pack/tests/memory-curation.test.mjs::seal: curation command pattern` |
++| R-3577 | Curation shall use projects/curation proposals and decisions with exclusive-create names and the sealed fields, privacy, counts, size, fold and refusal words. | implemented | `packages/nana-pack/tests/memory-curation.test.mjs::seal: curation layout and words` |
++| R-3698 | Accepted merge chains shall keep every earlier drop hidden from live memory, queue entries and size counts. | implemented | `packages/nana-pack/tests/memory-curation.test.mjs::merge chains keep earlier drops out of live queue and sizes` |
++| R-3699 | Retiring a survivor shall retract exactly its transitive absorbed chain, stopping at explicit retractions and leaving restored records independent. | implemented | `packages/nana-pack/tests/memory-curation.test.mjs::retirement takes absorbed chains but stops at retractions` |
++| R-3700 | Profile retractions shall restore the direct predecessor while preserving direct conflict lines, deterministic newest-target cycle winners and hidden incoming tails regardless of file order. | implemented | `packages/nana-pack/tests/profile-store-guards.test.mjs::chain retractions preserve direct conflicts and deterministic cycles` |
++| R-3701 | Curation accepts and two-clone synchronization in either order shall preserve all immutable record, event, proposal and decision bytes and converge on the chain survivor. | implemented | `packages/nana-pack/tests/memory-curation.test.mjs::accept manifests survive both clone sync orders` |
++| R-3702 | Persisted proposals with merged-away or explicitly retracted endpoints shall refuse as stale without new events, decisions or commits. | implemented | `packages/nana-pack/tests/memory-curation.test.mjs::persisted stale chain endpoints refuse without writes` |
++
+ ## FEAT-043 · Measure memory outcomes
+ Purpose: Count, per window of owner interactions and pooled, owner corrections and decisions given again, review findings that recur and each role's logged context size, so memory changes are judged against a measured baseline.
+ Status: active
+@@ -688,30 +717,6 @@ Purpose: Replay past owner corrections from their recorded context with and with
+ | R-3388 | Replay shall count citations at 8 shared words, time out calls at 900000 milliseconds and cap capture at 67108864 bytes. | implemented | `packages/nana-pack/tests/memory-replay.test.mjs::seal: citation and capture` |
+ | R-3389 | Replay shall use memory-replay.jsonl, plan.json, screen.jsonl, blind.jsonl and the runs and screen directories with the sealed attrition, sensitivity, confirmation, verdict and diagnostic vocabulary. | implemented | `packages/nana-pack/tests/memory-replay.test.mjs::seal: output and fixed words` |
+ 
+-### SUB-027 · Curate memory through the owner's review
+-Purpose: Let a model propose merges and retirements of live memory records, and change the store only through the owner's accept.
+-
+-| ID | Requirement | Status | Evidence |
+-|---|---|---|---|
+-| R-3560 | The curator shall group shared owner-quote spans across areas, preserve groups in batches and split oversized groups in date order with a split count. | implemented | `packages/nana-pack/tests/memory-curation.test.mjs::shared owner words reach the proposer together` |
+-| R-3561 | The propose command shall persist proposals without changing live records, trust, evidence or record bytes, leave a clean writable clone and print only counts and sizes. | implemented | `packages/nana-pack/tests/memory-curation.test.mjs::propose leaves live memory unchanged and writable` |
+-| R-3562 | The queue shall lead with a privacy line and sizes, number proposals by characters freed then key, show capped claims, source, date, reason and absorbed counts, and fold to the shared profile budget except for its always-visible first entry. | implemented | `packages/nana-pack/tests/memory-curation.test.mjs::queue shows bounded numbered private decisions` |
+-| R-3563 | The accept command shall require owner words, validate all prefixes and refuse overlapping selections after fetching before writing, and apply area-local immutable supersede or retract events including absorbed records in one clean commit. | implemented | `packages/nana-pack/tests/memory-curation.test.mjs::accept writes owner events atomically and refuses stale prefixes` |
+-| R-3564 | The curator shall suppress rejected merge subsets and rejected retirements without new group members across synchronized clones. | implemented | `packages/nana-pack/tests/memory-curation.test.mjs::rejected subsets stay rejected across machines` |
+-| R-3565 | The curator shall fail closed on unavailable or malformed replies, validate each proposal independently, prefer a saved survivor and bound calls through run and shared day caps. | implemented | `packages/nana-pack/tests/memory-curation.test.mjs::bad models fail closed and proposal validation is independent` |
+-| R-3566 | Every curation command shall refuse roles, CI, linked worktrees, missing pointers or markers and damaged profile JSON before model work. | implemented | `packages/nana-pack/tests/memory-curation.test.mjs::all commands honor profile and seat refusals` |
+-| R-3567 | The shared memory unit walk shall skip and count curation-review owner turns and ask answers while preserving later unrelated decisions. | implemented | `packages/nana-pack/tests/memory-making.test.mjs::curation review turns never become new memory` |
+-| R-3568 | The shared quote-span threshold shall be 30 normalized characters. | implemented | `packages/nana-pack/tests/memory-curation.test.mjs::seal: quote span and boundary` |
+-| R-3569 | The curation batch cap shall be 60 records. | implemented | `packages/nana-pack/tests/memory-curation.test.mjs::seal: batch records` |
+-| R-3570 | The curation run call cap shall be 2. | implemented | `packages/nana-pack/tests/memory-curation.test.mjs::seal: call cap` |
+-| R-3571 | The curation run token cap shall be 200000. | implemented | `packages/nana-pack/tests/memory-curation.test.mjs::seal: token cap` |
+-| R-3572 | The queue claim cap shall be 300 characters. | implemented | `packages/nana-pack/tests/memory-curation.test.mjs::seal: queue claim cap` |
+-| R-3573 | The proposal reason cap shall be 600 characters. | implemented | `packages/nana-pack/tests/memory-curation.test.mjs::seal: reason cap` |
+-| R-3574 | The retirement classes shall be one-off, dated, covered and superseded. | implemented | `packages/nana-pack/tests/memory-curation.test.mjs::seal: retirement classes` |
+-| R-3575 | The curator system prompt shall have SHA-256 bec06fa37683a2d468bd20dd143d690595b4b3830f615741d18bbc6c571d5dfa. | implemented | `packages/nana-pack/tests/memory-curation.test.mjs::seal: system prompt hash` |
+-| R-3576 | The curation command pattern shall match memory:curate and nana-curate.mjs command tokens. | implemented | `packages/nana-pack/tests/memory-curation.test.mjs::seal: curation command pattern` |
+-| R-3577 | Curation shall use projects/curation proposals and decisions with exclusive-create names and the sealed fields, privacy, counts, size, fold and refusal words. | implemented | `packages/nana-pack/tests/memory-curation.test.mjs::seal: curation layout and words` |
+-
+ ## FEAT-005 · Communicate decisions clearly
+ Purpose: Deliver the preferred writing guidance and check report readability and structure.
+ Status: active
+diff --git a/docs/known-bugs/FEAT-040.md b/docs/known-bugs/FEAT-040.md
+index 0bc860c3..d19bbf4e 100644
+--- a/docs/known-bugs/FEAT-040.md
++++ b/docs/known-bugs/FEAT-040.md
+@@ -58,3 +58,4 @@
+ - Session-end making (making-session-end, independent check): the settings doc comment still says "all six entries" and "timeout: 5"; the code uses each row's own timeout.
+ - Session-end making (making-session-end, land review round 1): the hook starts the detached run for every repository; a repository not enabled starts a node process that exits at the opt-in check without reading the profile or calling a model.
+ - Memory making (claude-cmd-launch, plan residual): `apps/bench/lib/catch-judge.mjs`'s own default spawn, used when no spawn is injected, still calls bare `claude`; the bench runs on the seat Mac.
++- Memory curation (memory-curation, review round 1): a skip covers only one owner turn.
+diff --git a/docs/requirements-tree.md b/docs/requirements-tree.md
+index 01179ae0..d865ce41 100644
+--- a/docs/requirements-tree.md
++++ b/docs/requirements-tree.md
+@@ -4,7 +4,7 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+ 
+ - **CAP-01 · Maintain direction and useful context**
+   Purpose: Keep the agent aligned with the project and carry useful knowledge between work sessions.
+-  Parent: — · Rows: 458 · IDs: R-001–R-020, R-108–R-138, R-140–R-142, R-189, R-200–R-240, R-244, R-245, R-248, R-347, R-348, R-376, R-386, R-641, R-659, R-682, R-690, R-742–R-755, R-758, R-795–R-803, R-805–R-808, R-828, R-830, R-871–R-897, R-933–R-935, R-1410–R-1418, R-1710–R-1712, R-1910–R-1915, R-1970, R-1971, R-1973, R-2090, R-2092–R-2094, R-2160, R-2283–R-2285, R-2340–R-2346, R-2370–R-2376, R-2400–R-2409, R-2470–R-2473, R-2500–R-2510, R-2606–R-2613, R-2860–R-2863, R-2970–R-2977, R-2979, R-2990–R-2999, R-3188–R-3219, R-3230–R-3269, R-3290–R-3336, R-3340–R-3342, R-3350–R-3362, R-3370–R-3389, R-3410, R-3411, R-3437, R-3470–R-3474, R-3526–R-3529, R-3532–R-3537, R-3560–R-3577, R-3650
++  Parent: — · Rows: 463 · IDs: R-001–R-020, R-108–R-138, R-140–R-142, R-189, R-200–R-240, R-244, R-245, R-248, R-347, R-348, R-376, R-386, R-641, R-659, R-682, R-690, R-742–R-755, R-758, R-795–R-803, R-805–R-808, R-828, R-830, R-871–R-897, R-933–R-935, R-1410–R-1418, R-1710–R-1712, R-1910–R-1915, R-1970, R-1971, R-1973, R-2090, R-2092–R-2094, R-2160, R-2283–R-2285, R-2340–R-2346, R-2370–R-2376, R-2400–R-2409, R-2470–R-2473, R-2500–R-2510, R-2606–R-2613, R-2860–R-2863, R-2970–R-2977, R-2979, R-2990–R-2999, R-3188–R-3219, R-3230–R-3269, R-3290–R-3336, R-3340–R-3342, R-3350–R-3362, R-3370–R-3389, R-3410, R-3411, R-3437, R-3470–R-3474, R-3526–R-3529, R-3532–R-3537, R-3560–R-3577, R-3650, R-3698–R-3702
+   Kind: product
+   Deliverables: R-001, R-108, R-873, R-201, R-217, R-749
+   - **FEAT-001 · Keep goals and priorities in view**
+@@ -60,7 +60,7 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+     Purpose: Turn past sessions and reviews into shaped, low-trust memory records that point back to their evidence, and keep them.
+     Status: active
+     Also applies: —
+-    Parent: CAP-01 · Rows: 105 · IDs: R-3188–R-3209, R-3230–R-3269, R-3290–R-3309, R-3340–R-3342, R-3350–R-3362, R-3410, R-3411, R-3470–R-3474
++    Parent: CAP-01 · Rows: 128 · IDs: R-3188–R-3209, R-3230–R-3269, R-3290–R-3309, R-3340–R-3342, R-3350–R-3362, R-3410, R-3411, R-3470–R-3474, R-3560–R-3577, R-3698–R-3702
+     Artifacts: A-088, A-090, A-091, A-093, A-100
+     - **SUB-023 · Keep a private owner profile**
+       Purpose: Keep what the seat learns about its owner in a private, synced store, ranked by trust the owner's words earn.
+@@ -71,19 +71,19 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+     - **SUB-024 · Make memory when sessions and lands end**
+       Purpose: Make new enabled repository units once into a private, synchronized project store through one merge step.
+       Parent: FEAT-040 · Rows: 36 · IDs: R-3290–R-3309, R-3340–R-3342, R-3350–R-3362
++    - **SUB-027 · Curate memory through the owner's review**
++      Purpose: Let a model propose merges and retirements of live memory records, and change the store only through the owner's accept.
++      Parent: FEAT-040 · Rows: 23 · IDs: R-3560–R-3577, R-3698–R-3702
+   - **FEAT-043 · Measure memory outcomes**
+     Purpose: Count, per window of owner interactions and pooled, owner corrections and decisions given again, review findings that recur and each role's logged context size, so memory changes are judged against a measured baseline.
+     Status: active
+     Also applies: —
+-    Parent: CAP-01 · Rows: 65 · IDs: R-3310–R-3336, R-3370–R-3389, R-3560–R-3577
++    Parent: CAP-01 · Rows: 47 · IDs: R-3310–R-3336, R-3370–R-3389
+     Artifacts: A-095, A-097
+     Reads: A-088, A-089, A-091
+     - **SUB-025 · Replay past corrections with and without memory**
+       Purpose: Replay past owner corrections from their recorded context with and without a candidate memory bundle, and judge blind whether the agent repeats the mistake, so a delivery is decided without waiting for field volume.
+       Parent: FEAT-043 · Rows: 20 · IDs: R-3370–R-3389
+-    - **SUB-027 · Curate memory through the owner's review**
+-      Purpose: Let a model propose merges and retirements of live memory records, and change the store only through the owner's accept.
+-      Parent: FEAT-043 · Rows: 18 · IDs: R-3560–R-3577
+   - **FEAT-005 · Communicate decisions clearly**
+     Purpose: Deliver the preferred writing guidance and check report readability and structure.
+     Status: active
+diff --git a/docs/reviews/curation-merge-chain-2026-11-02/adversary-brief.md b/docs/reviews/curation-merge-chain-2026-11-02/adversary-brief.md
+new file mode 100644
+index 00000000..e3c623a9
+--- /dev/null
++++ b/docs/reviews/curation-merge-chain-2026-11-02/adversary-brief.md
+@@ -0,0 +1,36 @@
++# Adversary brief — curation-merge-chain plan
++
++You are the one adversary for a nana-pi lane plan. You attack the plan; you do not rewrite it, build anything, or edit any repository file. You are read-only: read, grep, find, and bash for read-only commands and small probes only.
++- Probes write only under the system temp folder, and remove what they create. Use synthetic records and events only.
++- Never read any real owner profile or memory store (the folder named by `ownerProfile.dir` in any `nana-pack.json`, or `~/.claude`). Never run `nana-profile`, `nana-curate` or `nana-memory` against a real store.
++- Never read, print or use a stored credential.
++- Never run the full suite.
++
++Working directory: the lane worktree, branch `feat/curation-merge-chain`, based on main 497c5891. The machine is Windows 11 with Node 22. In PowerShell, set the path first: `$env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')`.
++
++## Read
++
++- The plan: `docs/reviews/curation-merge-chain-2026-11-02/plan.md`.
++- `packages/nana-pack/lib/profile-store.mjs`: `effectiveState` and `show` (the conflict marker).
++- `packages/nana-pack/bin/nana-curate.mjs`: the accept path.
++- `packages/nana-pack/lib/memory-curation.mjs`: `staleProposal`, `pendingQueue`, `sizeLine`, `renderQueue`.
++- `packages/nana-pack/tests/memory-curation.test.mjs`, `packages/nana-pack/tests/profile-store-guards.test.mjs`.
++- Rows R-3233, R-3563 and the R-356x/R-357x curation rows; `docs/known-bugs/FEAT-040.md`; `packages/nana-pack/prompts/planner.md`.
++
++## Hunt for
++
++- Confirm or refute the mechanism with a synthetic `effectiveState` probe: A→B, B→C. Does A come back on main's code? Does retiring C free A?
++- Is the Design's liveness rule sound? "Hidden when the target is not retracted and is live or itself hidden by a supersede": does it break the cycle rule, the concurrent-replacement conflict, or R-3233's "retract newer restores older"? What about a chain whose middle record is retracted, or whose end was retracted before the merge was accepted (staleProposal should refuse; check)?
++- Can a proposal written before a later accept still be accepted and create the chain in a bad direction (for example, merge B into A after A was dropped into B)? Does `staleProposal` stop every such case?
++- Design 2 / O1: does a transitive `supersedes` change the profile `show` conflict output, the "absorbed N" count, `sizeLine`, or any other reader of `supersedes` (grep every one)?
++- Are M1 to M4 falsifiable against main's code and the obvious wrong fixes (direct-only supersedes; a rule that never restores on retract)? Name a gap, including event-loss checks that could pass vacuously.
++- Rows: behaviour, not implementation; the lane class; anything missed.
++
++## Output
++
++Your final reply is the whole attack, in Markdown:
++- numbered findings, each labelled MUST (the plan would produce a wrong or unprovable lane) or SHOULD;
++- for each, evidence (file:line, or a probe and its result) and a concrete fix;
++- at the end, the counts of MUST and SHOULD.
++
++Keep it tight.
+diff --git a/docs/reviews/curation-merge-chain-2026-11-02/build-1-green.txt b/docs/reviews/curation-merge-chain-2026-11-02/build-1-green.txt
+new file mode 100644
+index 00000000..bdcea51c
+--- /dev/null
++++ b/docs/reviews/curation-merge-chain-2026-11-02/build-1-green.txt
+@@ -0,0 +1,262 @@
++
++COMMAND node packages/nana-pack/tests/memory-curation.test.mjs
++PASS shared owner words reach the proposer together
++PASS propose leaves live memory unchanged and writable
++PASS queue shows bounded numbered private decisions
++PASS accept writes owner events atomically and refuses stale prefixes
++PASS rejected subsets stay rejected across machines
++PASS bad models fail closed and proposal validation is independent
++PASS all commands honor profile and seat refusals
++PASS merge chains keep earlier drops out of live queue and sizes
++PASS retirement takes absorbed chains but stops at retractions
++PASS accept manifests survive both clone sync orders
++PASS persisted stale chain endpoints refuse without writes
++PASS seal: quote span and boundary
++PASS seal: batch records
++PASS seal: call cap
++PASS seal: token cap
++PASS seal: queue claim cap
++PASS seal: reason cap
++PASS seal: retirement classes
++PASS seal: system prompt hash
++PASS seal: curation command pattern
++PASS seal: curation layout and words
++EXIT 0
++
++COMMAND node packages/nana-pack/tests/profile-store-guards.test.mjs
++PASS only a seat on an enabled machine may write
++PASS trust rises only on the owner words across sessions
++PASS retract and supersede hide the right records
++PASS chain retractions preserve direct conflicts and deterministic cycles
++PASS the pointer is configuration and the push target stays verified private
++PASS every profile command refuses under set launcher roles before reading the pointer
++PASS record commands resolve unique 12-hex prefixes across profile and project areas
++EXIT 0
++
++COMMAND node packages/nana-pack/tests/profile-store.test.mjs
++PASS a save writes one shape record into the private clone and nowhere else
++PASS seal: PROFILE_MEDIUM_SESSIONS is 3
++PASS seal: PROFILE_SHOW_BUDGET is 4000
++PASS seal: PROFILE_GIT_TIMEOUT_MS is 15000
++PASS seal: PROFILE_LOCK_WAIT_MS covers 28 Git steps
++PASS seal: PROFILE_LOCK_STALE_MS is 120000
++PASS seal: PROFILE_PUSH_RETRIES is 1
++PASS seal: PROFILE_LIMITS
++PASS seal: PROFILE_SESSION_VARIABLES
++PASS seal: PROFILE_STAMP_FORMAT
++PASS seal: PROFILE_PATH_POLICY
++PASS seal: PROFILE_REMOTE_FORMS
++PASS seal: PROFILE_LAYOUT
++PASS seal: PROFILE_WORDS
++EXIT 0
++
++COMMAND node packages/nana-pack/tests/profile-sync.test.mjs
++PASS two machines converge without a merge
++PASS offline contention and a stopped rebase lose nothing
++EXIT 0
++
++COMMAND node packages/nana-pack/tests/memory-shaping.test.mjs
++PASS runner reply schema has an object root
++PASS model claims retain the shared candidate shape
++PASS kind pairing scores against independent primary and alternate labels
++PASS frozen inputs skip unpairable turns and count cuts
++PASS batch validation is source-specific exact and fail-closed
++PASS spend cap stops calls and unknown spend stays unknown
++PASS Claude isolation and private output survive failures
++PASS pi isolation parses the complete large stream and runner switch
++PASS seal: runner
++PASS seal: Claude model and effort
++PASS seal: pi model and thinking
++PASS seal: batch size
++PASS seal: run token cap
++PASS seal: Claude dollar cap
++PASS seal: owner cap
++PASS seal: seat cap
++PASS seal: timeout
++PASS seal: capture buffer
++PASS seal: system prompt hash
++PASS seal: output file and count words
++EXIT 0
++
++COMMAND node packages/nana-pack/tests/memory-replay.test.mjs
++PASS plan stratifies corrections without spend
++PASS context preserves past and replaces only memory slot
++PASS bundle uses pre-cut candidates and one oracle record
++PASS judge is isolated blind and fail-closed
++PASS decision reports paired statistics attrition and confirmation
++PASS caps stop at case boundaries and expose incomplete spend
++PASS screen selects repeats but run uses fresh draws
++PASS private commands and sealed Claude runners
++PASS seal: runners
++PASS seal: replay model and effort
++PASS seal: judge model and effort
++PASS seal: draws and screen rule
++PASS seal: dollar caps
++PASS seal: context and reply caps
++PASS seal: bundle budget
++PASS seal: slot markers and kept types
++PASS seal: statistic and blind bars
++PASS seal: prompt hashes
++PASS seal: citation and capture
++PASS seal: output and fixed words
++EXIT 0
++
++COMMAND node packages/nana-pack/tests/test-runner.test.mjs
++PASS collects every test file directly under a package tests dir
++PASS collection does not recurse and takes only .test.mjs files
++PASS a path segment named fixtures is never collected
++PASS each file runs with --experimental-strip-types from its package dir
++PASS each file gets a fresh temp HOME and USERPROFILE, not the real one
++PASS the temp HOME is per file, not shared between files
++PASS every child disables git auto gc without replacing caller git config entries
++PASS a failing file's TMPDIR and leaked contents are removed
++PASS a file that exits non-zero is FAIL and the run exits 1
++PASS a file killed by a signal is FAIL, naming its exit code (win32 has no signal to report)
++PASS a FAIL line from an exit-0 file is a WARN and does not flip the verdict
++PASS an exit-0 file that printed only SKIP lines is FAIL without a declared precondition
++PASS a silent exit-0 file is FAIL without a declared precondition
++PASS without --verbose a passing file's output is hidden and a failing file's diagnostic lines are shown
++PASS in non-verbose mode a failing file prints its first 20 failing check lines
++PASS one line per file, then a totals line with both tallies, exiting 1 on a failure
++PASS each test gets a unique TMPDIR and the runner removes leaked temp contents
++PASS ambient NANA_ vars are scrubbed from the child env and NANA_TEST_ knobs are kept
++PASS PI_CODING_AGENT_DIR is scrubbed too and the rest of PI_ is left alone
++PASS CLAUDE_CONFIG_DIR is scrubbed from the child env
++PASS a file whose declared skip condition does not hold runs instead of skipping
++PASS study tasks SKIP only when their declared extension prerequisite is absent
++PASS study tasks run when their declared extension prerequisite exists
++PASS R-1986: checkout spelling skips exactly when the temporary volume has no second letter-case spelling
++PASS a substring argument runs only the files whose repo-relative path contains it
++PASS --verbose streams a passing file's own output
++PASS no match says so, exits 1, and still removes its scratch dir
++PASS NANA_TEST_TIMEOUT_MS sets the per-file timeout and a timed-out file is FAIL
++PASS the timeout kill takes the child's whole process tree with it
++PASS the scratch dir is removed after the run
++PASS a timed-out file's TMPDIR and leaked contents are removed
++PASS tracked mutation fails naming the tracked file while untracked files do not appear
++PASS tracked mutation is detected when the file was already dirty before the run
++PASS staging an already-dirty tracked file is detected without a working-tree change
++PASS after a child exits the runner waits only a bounded drain for stdio to close
++PASS termination cleans the active process tree and runner temp roots (external signals on POSIX; handler trigger on Windows)
++PASS --self-test adds the runner's own fixtures, each gets its expected verdict, and the run exits non-zero
++PASS NANA_TEST_SELFTEST=1 is the same as --self-test
++PASS R-1270: with the coverage knob unset, the runner prints no knob line, writes no record or completion file, and passes the caller's NODE_V8_COVERAGE and NODE_OPTIONS unchanged, absent or set
++PASS R-2546: with the record knob set, the runner writes one run record with every file's label, seconds and cause, each unnamed failure, the exit code, wall seconds, job count, platform and coverage
++PASS R-2753: the run record names the default per-file time limit the runner applied
++PASS R-3433: whole-run records carry the actual path filters, empty for an unfiltered run
++PASS R-2880: a record-fixture file that passes after 1 second is labelled PASS with no cause, and the file that outlives the record limit is labelled FAIL timed out, serial and parallel
++PASS seal: the record fixture's per-file limit is 5 seconds, its slow file passes after 1 second and its timing-out file ends itself after 25 seconds
++PASS the source check detects direct mkdtemp calls while ignoring only generated leak fixtures
++PASS the shared temp helper removes its registered root when the process exits
++PASS R-2666: a finished file whose temp folder stays busy gets one FAIL line naming the file, the folder and the code, counts as one failure, and every other file still runs, serial and parallel
++PASS seal: a finished file's temp folder removal retries 5 times on a 100 ms step
++PASS R-1380: win32 SKIPs each file on the declared Windows skip list with its reason and never starts it
++PASS R-1381: off win32 each file on the declared Windows skip list runs
++PASS R-1382: win32 still runs each desk and bench file off the declared Windows skip list
++PASS R-1383: the declared Windows skip list names only collected desk and bench test files
++PASS R-1521: the declared Windows skip list names no bench test file
++
++all checks passed
++EXIT 0
++
++COMMAND node packages/nana-pack/tests/requirements-tree.test.mjs
++PASS R-287: every real requirement row is in a feature or subgroup table
++PASS R-288: all real headings have non-empty purposes
++PASS R-288: real ledger has no structural problems
++PASS R-289: real capability, feature and subgroup IDs are unique
++PASS R-290: real feature and subgroup headings have direct-level parents
++PASS R-291: committed outline equals a fresh render
++PASS R-291: committed outline fields and row IDs match the real ledger
++PASS R-291: every real heading's committed IDs survive expansion and the tree reads every row line once
++PASS R-1640: a row added to a real feature table passes the tree accounting with no test edit
++PASS R-1641: a requirement row line the tree parser drops fails the accounting naming its ID
++PASS R-1642: a row ID read under two headings fails the accounting naming its ID
++PASS R-1643: a row on a feature that has subgroups is counted once by the accounting
++PASS row reader returns text, G and four-digit rows in document order
++PASS capability Outcome is recorded
++PASS row reader returns its owning heading and descendant walk reaches it
++PASS shared row reader retains its owning home heading
++PASS R-291: FEAT-033 preserves G row IDs
++PASS R-291: parent row counts aggregate descendants
++PASS R-291: feature outline carries status and shared IDs
++PASS R-291 fixture: outline field check rejects a missing shared-index row
++PASS R-291 fixture: field check rejects one sharing feature removed from an index row
++PASS R-292: real shared IDs exist once, are live, and belong to another feature
++PASS R-293: every real feature has a valid status
++PASS R-294: proposed and retired real features hold no rows
++PASS R-287 fixture: row outside feature fails
++PASS R-287 fixture: row under ordinary heading fails
++PASS R-287 fixture: row after prose in feature fails
++PASS R-287 fixture: row after blank after table fails
++PASS R-287 fixture: header without delimiter fails
++PASS R-287 fixture: row in fenced code fails
++PASS R-287 fixture: setext heading closes feature table fails
++PASS R-288 fixture: setext heading interrupts purpose fails
++PASS R-290 fixture: setext level one closes capability fails
++PASS R-287 fixture: ATX-looking line in fence is opaque fails
++PASS R-290 fixture: thematic break after blank is not a heading fails
++PASS R-288 fixture: heading between capability and purpose fails
++PASS R-290 fixture: unrelated level-one heading closes capability fails
++PASS R-288 fixture: deleted purpose fails
++PASS R-288 fixture: empty purpose fails
++PASS R-289 fixture: duplicate feature ID fails
++PASS R-290 fixture: feature before capability fails
++PASS R-290 fixture: subgroup before feature fails
++PASS R-292 fixture: rejects unknown ID
++PASS R-292 fixture: rejects duplicate ID
++PASS R-292 fixture: rejects retired ID
++PASS R-292 fixture: rejects same-home ID
++PASS R-292 fixture: rejects duplicate share lines
++PASS R-293 fixture: duplicate status lines are named and rejected
++PASS R-293 fixture: status after a two-column Markdown table is rejected at its line
++PASS R-292 fixture: duplicate Also applies lines validate each listed ID
++PASS R-292: shared requirement clauses reject invalid IDs
++PASS R-1000: tree counts four-digit rows and accepts their cross-feature share
++PASS R-1000: row compression and range expansion cross R-999 to R-1000
++PASS R-287 fixture: U+0085 and U+001F rows load only inside a feature
++PASS R-287 fixture: whitespace-variant row outside a feature is refused
++PASS R-287 fixture: malformed requirement candidates are omitted from the outline
++PASS R-291 fixture: a leading BOM before the first heading is read
++PASS R-293 fixture: rejects missing status
++PASS R-293 fixture: rejects unknown status
++PASS R-293 fixture: rejects empty frozen status
++PASS R-293 fixture: rejects empty retired status
++PASS R-293 fixture: rejects blank reason status
++PASS R-293: feature lifecycle statuses are required and validated
++PASS R-293 fixture: accepts four lifecycle forms
++PASS R-294 fixture: proposed feature cannot hold rows
++PASS R-294 fixture: retired (FEAT-002) feature cannot hold rows
++PASS R-294: proposed and retired features have no rows
++PASS R-291: row ID compression retains and separates prefixes
++PASS R-291 property: compression round-trips R-001
++PASS R-291 property: compression round-trips R-001 R-002
++PASS R-291 property: compression round-trips R-001 R-002 R-003
++PASS R-291 property: compression round-trips R-001 R-002 R-003 R-004
++PASS R-291 property: compression round-trips R-001 R-003 R-004 R-008
++PASS R-291 property: compression round-trips R-004 R-002 R-003 G-001 G-003 G-002
++PASS R-291 fixture: independent field check catches a broken renderer dropping status
++PASS R-291 fixture: independent field check rejects missing shared index data
++PASS R-2785: the outline lists each feature's artifact IDs, the field check catches a dropped line, and the historical outlines are unchanged
++PASS R-2796: the outline lists each feature's read artifact IDs, the field check catches a dropped line, and the historical outlines are unchanged
++PASS R-291 fixture field check rejects altered ID
++PASS R-291 fixture field check rejects altered label
++PASS R-291 fixture field check rejects altered purpose
++PASS R-291 fixture field check rejects altered parent
++PASS R-291 fixture field check rejects altered row count
++PASS R-291 fixture field check rejects altered row IDs
++PASS R-1157: --root checks another project's ledger, names its problems and writes no outline
++PASS R-1157 fixture: a row outside its feature exits 1 naming it
++PASS R-1157 fixture: --root <dir> --write exits 2 with usage
++PASS R-1160: --root refuses a UTF-16 ledger and a ledger with no rows, naming the reason
++PASS R-1160: a tree ledger with a padded table header is not refused as having no rows
++PASS R-1158: a CRLF ledger gives the same problems and line numbers as its LF copy
++PASS R-1159: a ledger with rows and no tree gets one line naming the row count and the next step
++PASS R-1159: a flat ledger's one line counts every requirement row, padded tables and rows after a blank line included
++PASS R-1159: a flat ledger's count includes a requirement row inside a code fence, as the rail counts it
++PASS R-1159: a ledger with subgroup headings but no capability or feature heading still gets the one line
++PASS R-1161: a tree heading typed with "-" for "·" is named with its line and the expected form, not taken for a flat ledger
++PASS the tree checker prints deliverable notes in every mode and keeps its exit status and outline
++PASS the tree checker counts the deliverables made and read by code in every mode
++PASS R-2639: a parked deliverable leaves the count's total once and the line names the parked row count in every mode
++all passed
++EXIT 0
+diff --git a/docs/reviews/curation-merge-chain-2026-11-02/build-1.md b/docs/reviews/curation-merge-chain-2026-11-02/build-1.md
+new file mode 100644
+index 00000000..f3e7c7cc
+--- /dev/null
++++ b/docs/reviews/curation-merge-chain-2026-11-02/build-1.md
+@@ -0,0 +1,71 @@
++VERDICT: DONE
++
++## Rows and files
++
++- R-3698: implemented; chained accept liveness, queue exclusions and size forecast.
++- R-3699: implemented; transitive retirement, middle-retract boundary, exact retract payloads and size forecast.
++- R-3700: implemented; direct-predecessor restoration, exact conflict lines, two/three-node cycles, tied stamps, incoming tails and reversed enumeration.
++- R-3701: implemented; immutable manifests, exact event payloads and two-clone union in both sync orders.
++- R-3702: implemented; persisted stale keep, drop, explicitly retracted endpoint and old reverse-chain proposals refuse without writes or commits.
++- Evidence is backticked in REQUIREMENTS.md and tagged on the five new checks.
++- SUB-027 moved unchanged from FEAT-043 to FEAT-040; original R-3560 through R-3577 rows compare byte-identically.
++- docs/requirements-tree.md regenerated. The map generator ran but produced no map diff.
++
++## Code and readers
++
++- packages/nana-pack/lib/profile-store.mjs: effectiveState cuts links at retractions, suppresses predecessors through non-retracted chains, and uses DFS strongly connected components for deterministic terminal-cycle winners. Newest stamp wins; tied stamps choose the lexically greatest target, preserving the prior tie rule. A cycle with an outgoing standing continuation is hidden.
++- effectiveState computes unique, sorted absorbed IDs by reverse traversal through hidden non-retracted nodes, excluding the survivor itself. Existing direct supersedes stays unchanged for display.
++- packages/nana-pack/bin/nana-curate.mjs: accept-retire reads absorbed, not direct supersedes.
++- packages/nana-pack/lib/memory-curation.mjs: sizeLine and renderQueue read absorbed. staleProposal and pendingQueue need no edits: corrected shared liveness fixes their inputs.
++- show remains on direct supersedes; exact fork conflict output is pinned.
++- packages/nana-pack/README.md: only the accepting paragraph changed, explaining chain retention and the retract-restores exception.
++
++## Tests and wrong-code pairs
++
++New tests appear only in memory-curation.test.mjs and profile-store-guards.test.mjs. No existing test was edited or deleted. R-3233 remains byte-identical.
++
++wrong-code.txt contains the runs and named assertions:
++
++- Main code / M1: FAIL, “only newest keep live”; fixed code: PASS.
++- Main code / M2: FAIL, “transitive absorbed count”; fixed code: PASS.
++- Main code / M3: FAIL, “restored predecessor still absorbs earlier drops”; fixed code: PASS.
++- Main code / M4: FAIL, “synced chain survivor”; fixed code: PASS.
++- Main code / M5: FAIL, “stale keep refuses”; fixed code: PASS.
++- Direct-only absorbed code / M2: FAIL, “transitive absorbed count”; restored code: PASS.
++- Never-restore superseded records / M3: FAIL, “only direct predecessor restored”; restored code: PASS. This also breaks the unchanged R-3233 test.
++
++Failing test-file runs exited 1; fixed runs exited 0. Assertions were not inverted.
++
++The first main-code run exposed an incorrect synthetic sync URL and one interrupted guard run. The corrected transport run reached the intended M4 assertion. The new checks initially used a diagnostic check wrapper; final calls use the standard check name for requirement tracing. Assertion bodies did not change.
++
++## Commands and exit codes
++
++build-1-green.txt contains these eight complete runs, each exit 0:
++
++- node packages/nana-pack/tests/memory-curation.test.mjs
++- node packages/nana-pack/tests/profile-store-guards.test.mjs
++- node packages/nana-pack/tests/profile-store.test.mjs
++- node packages/nana-pack/tests/profile-sync.test.mjs
++- node packages/nana-pack/tests/memory-shaping.test.mjs
++- node packages/nana-pack/tests/memory-replay.test.mjs
++- node packages/nana-pack/tests/test-runner.test.mjs
++- node packages/nana-pack/tests/requirements-tree.test.mjs
++
++checks.txt records map:check, readme:check, requirements-trace, requirements-tree --check, known-bugs and lane-class, each exit 0. Lane class: ordinary. Identity scan runs after staging. Full suite is delegated to CI under AGENTS.md; this brief explicitly requires no push. No CI run was started, awaited or read.
++
++An initial requirements-trace run exited 1 because the trace grammar requires a standard check call; the new checks now use it. A one-time row comparison exceeded the default child-output buffer, exited 1, and passed with an explicit larger buffer. No production change resulted.
++
++## Precedent and review departures
++
++- Precedent departure: replaced alternating-liveness DFS with strongly connected component DFS to handle chains and cycles without file-order dependence. All immutable writers and fixture command boundaries retain their patterns.
++- Added a broader test manifest helper because the precedent snapshot covers records/events only; M4 also requires proposals and decisions.
++- No private helper exports, copies or moves were needed.
++- Review suggested extra write-side supersede events. Revision 2 replaces those with read-side liveness so already-written chains are fixed without new events. Retirement follows the transitive absorbed set as requested.
++- No other review-plan departures.
++
++## Known bugs touched and work not done
++
++- Closed: accepted merge chains resurrecting earlier drops.
++- Recorded only: the mandated FEAT-040 skip-covers-one-turn line. The specific brief authorizes this single append despite the general known-bug editing restriction. The skip behavior was not changed.
++- No other known bug was fixed. No real owner store, credential, issue, session archive or HANDOFF edit was used.
++- No push, full local suite, CI observation, model session or subagent launch. The seat retains review and CI responsibilities.
+diff --git a/docs/reviews/curation-merge-chain-2026-11-02/build-brief-1.md b/docs/reviews/curation-merge-chain-2026-11-02/build-brief-1.md
+new file mode 100644
+index 00000000..e3625fe4
+--- /dev/null
++++ b/docs/reviews/curation-merge-chain-2026-11-02/build-brief-1.md
+@@ -0,0 +1,66 @@
++Feature: FEAT-040 · Make and keep memory
++
++Lane curation-merge-chain. Class: ordinary. Builder: pi-worker (small lane). Build session 1. This build runs on the reference Windows 11 laptop; shell commands run in PowerShell or Git Bash, and Node is on PATH.
++
++Build to the plan of record, `docs/reviews/curation-merge-chain-2026-11-02/plan.md`. Its "Revision 2" section, written after the pi adversary's `plan-attack.md` and the seat's review text, overrides the sections above it, including Design and Must-meet. Build rows R-3698 to R-3702 and must-meet M1 to M5 exactly as Revision 2 says. Requirements first: rows, then tagged tests, then code.
++
++Why this lane exists: memory-curation review round 1 found that a merge chain brings back a record the owner already merged away. Plan Revision 2 quotes the finding.
++
++Threat model: honest variation in how owners and clones produce events is in scope: chains of any length, two clones syncing in either order, tied stamps, retirements anywhere in a chain, profile retracts mixed in. Hand-forged event files are out.
++
++Standing authorization: when a Precedent file has a private helper this lane needs, export it from its own module (never copy, never move it) and report each export as a departure.
++
++## Constraints
++
++- Edit only these:
++  - `packages/nana-pack/lib/profile-store.mjs`;
++  - `packages/nana-pack/bin/nana-curate.mjs`;
++  - `packages/nana-pack/lib/memory-curation.mjs`;
++  - `packages/nana-pack/tests/memory-curation.test.mjs`, and `packages/nana-pack/tests/profile-store-guards.test.mjs` only to add new checks (R-3233's check stays byte-identical);
++  - `packages/nana-pack/README.md`, the accepting paragraph only (Revision 2 item 7);
++  - `REQUIREMENTS.md`: the new rows, and moving the SUB-027 section with its rows unchanged from under FEAT-043 to under FEAT-040;
++  - `docs/known-bugs/FEAT-040.md`: append exactly one line, "- Memory curation (memory-curation, review round 1): a skip covers only one owner turn.";
++  - the generated files through their generators (`npm run map`, `node scripts/requirements-tree.mjs --write`);
++  - the lane folder;
++  - an export under the standing authorization only.
++- Never read a real owner profile or memory store, and never run `nana-profile`, `nana-curate` or `nana-memory` against one. Fixtures are synthetic, in the OS temp folder, as the existing tests do.
++- Never read, print or use a stored credential. No GitHub API calls.
++- No committed text names a person or a machine path.
++
++## Show your work
++
++Save each in `docs/reviews/curation-merge-chain-2026-11-02/`:
++- `wrong-code.txt`: each new check run against main's code (fails, naming the assertion) and against yours (passes); plus M2 against a direct-only absorbed set and M3 against a rule that never restores on retract, each failing;
++- `build-1-green.txt`: `node packages/nana-pack/tests/memory-curation.test.mjs`, `node packages/nana-pack/tests/profile-store-guards.test.mjs`, `node packages/nana-pack/tests/profile-store.test.mjs`, `node packages/nana-pack/tests/profile-sync.test.mjs`, `node packages/nana-pack/tests/memory-shaping.test.mjs`, `node packages/nana-pack/tests/memory-replay.test.mjs`, `node packages/nana-pack/tests/test-runner.test.mjs`, `node packages/nana-pack/tests/requirements-tree.test.mjs`.
++
++## Done when
++
++- M1 to M5 hold. R-3698 to R-3702 are `implemented` with backticked `file::title` evidence.
++- These are green:
++  - the test files above;
++  - `npm run map:check`;
++  - `npm run readme:check`;
++  - `node scripts/requirements-trace.mjs`;
++  - `node scripts/requirements-tree.mjs --check`;
++  - `node scripts/known-bugs.mjs --root .`;
++  - `node scripts/identity-scan.mjs --root .` after `git add`.
++- `node scripts/lane-class.mjs --root . --base origin/main` prints `ordinary`.
++- Commit explicit paths on `feat/curation-merge-chain`.
++
++Report:
++- the rows;
++- the liveness and `absorbed` code, and each reader you changed;
++- each existing-test edit with its reason;
++- each wrong-code run with its named assertion;
++- any export made under the standing authorization;
++- each departure from the Precedent and from the review's suggested fix.
++
++Commit, do not push, and stop. Report the full tip.
++
++## Precedent
++
++- `packages/nana-pack/lib/profile-store.mjs`: `effectiveState` (around 80-121) and `show` with its conflict lines (122-130).
++- `packages/nana-pack/bin/nana-curate.mjs`: the accept path (77-97).
++- `packages/nana-pack/lib/memory-curation.mjs`: `staleProposal`, `pendingQueue`, `sizeLine`, `renderQueue`.
++- `packages/nana-pack/tests/memory-curation.test.mjs`: the fixtures, the command runner and the accept checks (around 90-120).
++- `packages/nana-pack/tests/profile-store-guards.test.mjs`: the R-3233 check (69-90) and its two-clone fixture.
+diff --git a/docs/reviews/curation-merge-chain-2026-11-02/checks.txt b/docs/reviews/curation-merge-chain-2026-11-02/checks.txt
+new file mode 100644
+index 00000000..d271ed64
+--- /dev/null
++++ b/docs/reviews/curation-merge-chain-2026-11-02/checks.txt
+@@ -0,0 +1,53 @@
++
++COMMAND npm run map:check
++
++> nana-pi@0.5.0 map:check
++> node scripts/code-map.mjs --check
++
++code map: 599 modules over scripts, apps/desk, apps/bench, apps/hive, packages/nana-pack/lib, packages/nana-pack/bin, packages/nana-pack/extensions, packages/nana-knowledge/lib, packages/nana-knowledge/bin, packages/nana-knowledge/extensions, packages/nana-stage/lib, packages/nana-stage/extensions, packages/nana-setup/lib, packages/nana-setup/bin, packages/nana-setup/claude/hooks, packages/nana-pack/tests, packages/nana-knowledge/tests, packages/nana-stage/tests, packages/nana-setup/tests, apps/desk/test, apps/bench/test; 0 without a usable contract header; 3 exempt; 0 problem(s)
++EXIT 0
++
++COMMAND npm run readme:check
++
++> nana-pi@0.5.0 readme:check
++> node scripts/readme-check.mjs
++
++readme: 1086 claims checked; 0 problem(s)
++EXIT 0
++
++COMMAND node scripts/requirements-trace.mjs
++requirements: 2478 total (2221 implemented · 7 planned · 55 retired · 190 untested · 5 violated); 2221 traced by tests
++ears: 0 rows off form (allowance 0)
++(node:24800) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of templates/typescript/template/tests/requirements-trace.ts is not specified and it doesn't parse as CommonJS.
++Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
++To eliminate this warning, add "type": "module" to package.json.
++(Use `node --trace-warnings ...` to show where the warning was created)
++EXIT 0
++
++COMMAND node scripts/requirements-tree.mjs --check
++requirements tree: 0 problems; rows 2478; features 43
++deliverables: 21 of 23 made and read by code, 21 more parked
++EXIT 0
++
++COMMAND node scripts/known-bugs.mjs --root .
++FEAT-013.md: size: bytes=51503 lines=205
++summary names=0 sizes=1
++(node:25128) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of templates/typescript/template/tests/requirements-trace.ts is not specified and it doesn't parse as CommonJS.
++Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
++To eliminate this warning, add "type": "module" to package.json.
++(Use `node --trace-warnings ...` to show where the warning was created)
++EXIT 0
++
++COMMAND node scripts/lane-class.mjs --root . --base origin/main
++ordinary
++also reaches: packages/nana-pack/lib/profile-store.mjs — also reaches packages/nana-pack/bin/nana-land.mjs
++also reaches: packages/nana-pack/lib/profile-store.mjs — also reaches packages/nana-setup/bin/install-check.mjs
++also reaches: packages/nana-pack/lib/profile-store.mjs — also reaches packages/nana-setup/bin/nana-setup.mjs
++also reaches: packages/nana-pack/lib/profile-store.mjs — also reaches packages/nana-setup/bin/stale-copies.mjs
++also reaches: packages/nana-pack/lib/profile-store.mjs — also reaches packages/nana-setup/lib/doctor.mjs
++also reaches: packages/nana-pack/lib/profile-store.mjs — also reaches packages/nana-setup/lib/install-check.mjs
++EXIT 0
++
++COMMAND node scripts/identity-scan.mjs --root . (after git add)
++summary files=6414 findings=0 totals=5,0,0,4
++EXIT 0
+diff --git a/docs/reviews/curation-merge-chain-2026-11-02/plan-attack.md b/docs/reviews/curation-merge-chain-2026-11-02/plan-attack.md
+new file mode 100644
+index 00000000..ef4881db
+--- /dev/null
++++ b/docs/reviews/curation-merge-chain-2026-11-02/plan-attack.md
+@@ -0,0 +1,30 @@
++## Attack
++
++The mechanism is confirmed by an in-memory synthetic probe: A→B→C leaves **A and C live** on main. Retracting C and B leaves **A live**. No store was accessed or files changed.
++
++1. **MUST — Define absorption across retracted intermediates.**
++   **Evidence:** Design 1 excludes retracted targets, but Design 2 requests every transitive ancestor (`plan.md:22–23`). For A→B→C with B explicitly retracted, the probe returns A and C live. An unrestricted reverse closure for C includes A; retiring C would then retract an independently restored record. `sizeLine` would also predict its removal (`memory-curation.mjs:138`).
++
++   **Fix:** Specify whether a retraction cuts absorption traversal; preserving A1 requires that restored A remain independent. Add a middle-retraction case asserting live records, absorbed count, size prediction, and exactly which records a subsequent retire retracts. Define cycle traversal as unique IDs excluding the survivor itself.
++
++2. **MUST — O1’s existing-test criterion cannot preserve conflict output.**
++   **Evidence:** `profile-store.mjs:126–127` interprets shared `supersedes` members as competing replacements. For A→B, B→C and B→D, the probe’s direct sets produce one conflict line, for B. Transitive sets produce another, for A. Existing coverage only checks that a conflict marker exists (`profile-store-guards.test.mjs:85`), so that regression passes O1’s gate.
++
++   **Fix:** Separate direct replacement relationships from transitive retirement membership, or explicitly choose and test new conflict semantics. Pin exact conflict lines for this fork. Update all four behavioral consumers together: `show`, retirement writes (`nana-curate.mjs:93`), `sizeLine`, and `renderQueue` (`memory-curation.mjs:138,147`). Repository-wide search found no other behavioral `supersedes` readers.
++
++3. **MUST — “No events lost” needs a non-vacuous oracle.**
++   **Evidence:** M1 checks files “written so far”; M4 requires convergence and no event loss without specifying the expected union. Checking only enumerated survivors passes after deletion. The precedent’s byte snapshot occurs before any accepted merge events exist (`memory-curation.test.mjs:101,117`), so copying that pattern protects records but not the newly created event history.
++
++   **Fix:** After each successful accept, assert expected new event identities and payloads, then retain a path-to-bytes manifest. Require every later manifest to preserve it. Before syncing, capture both clones’ nonempty manifests and require their union on both clones afterward. Include proposal/decision files if “no record or event lost” covers the whole curation history.
++
++4. **SHOULD — Add explicit stale-proposal counterexamples, not just fresh sequential proposals.**
++   **Evidence:** `staleProposal` checks current liveness only (`memory-curation.mjs:71`); accept invokes it before writing (`nana-curate.mjs:83–86`). The probe confirms a retracted keep is refused. A reverse merge immediately after A→B is also stale because A is hidden. However, after main’s A→B→C resurrection, an older proposal keeping A and dropping C is **not stale**. The existing stale test covers a retirement target retracted remotely, not a merge endpoint.
++
++   **Fix:** Persist proposals before intervening accepts. Assert that hidden keeps, hidden drops, and retracted endpoints refuse without new events or decisions. State that legitimate restoration after an explicit profile retract is distinct from accidental resurrection.
++
++5. **SHOULD — Pin the promised graph boundaries and keep rows behavioral.**
++   **Evidence:** M1 and M4 reject main’s alternating-liveness bug; M2 rejects direct-only absorption; M3 rejects “never restore on retract.” But the threat model also promises tied stamps and retirement anywhere in a chain. M3’s inherited two-node cycle test does not pin equal-stamp ordering, longer cycles, or incoming chains (`profile-store.mjs:109–115`).
++
++   **Fix:** Extend the small synthetic matrix with equal-stamp cycles, incoming tails, and reversed record/event enumeration. Assert exact survivors and conflict output. Write R-3698–R-3701 around these observable outcomes, not where closure is computed. The lane-class command confirms **ordinary**.
++
++**Counts: 3 MUST, 2 SHOULD.**
+diff --git a/docs/reviews/curation-merge-chain-2026-11-02/plan.md b/docs/reviews/curation-merge-chain-2026-11-02/plan.md
+new file mode 100644
+index 00000000..502bc5b3
+--- /dev/null
++++ b/docs/reviews/curation-merge-chain-2026-11-02/plan.md
+@@ -0,0 +1,118 @@
++# Plan — curation-merge-chain
++
++## Purpose
++
++A fix that restores agreed behaviour. The seat relayed a SHOULD from the memory-curation round 1 review, which runs on the Mac and is not yet kept on main 497c5891: "a merge chain can bring back a record the owner already merged away". The agreed behaviour is R-3563: accept applies area-local immutable supersede or retract events, including absorbed records. The seat states the goal: an accepted merge never resurrects a record an earlier accepted merge retired, across chains of any length; no record or event lost.
++
++Mechanism, read from the code at 497c5891:
++
++- Accepting a merge writes one `supersede` event per dropped record, targeting the kept record (`nana-curate.mjs` accept, around line 89).
++- `effectiveState` (`profile-store.mjs` around 104-120) hides a record when any of its supersede edges targets a record that is *live*.
++- Chain: merge 1 keeps B and drops A, so A→B. Merge 2 keeps C and drops B, so B→C. B is now hidden, so it is not live, so A's only edge targets a non-live record, and A comes back. Length 2 is enough; each longer chain resurrects every second record.
++- The same hole through retirement: accepting a retire retracts the target and its *direct* `supersedes`. Retiring C after the chain retracts C and B, and A's edge to the retracted B frees A.
++
++## Assumptions
++
++- A1: R-3233's profile semantics stay: retracting a newer record restores the record it replaced (`profile-store-guards.test.mjs` "retract and supersede hide the right records": retract "New palette" shows "Old palette" again). The fix must distinguish "target hidden because it was itself superseded" (the chain continues; stay hidden) from "target retracted" (restore).
++- A2: Cycle resolution (newest supersede's target wins) and concurrent-replacement conflicts stay as they are.
++- A3: Records and events are never deleted or rewritten. The fix changes only how existing events are read, plus, at most, which retract events a new retire writes.
++
++## Design
++
++1. Liveness: a record is hidden when any supersede edge targets a record that is not retracted and is itself either live or hidden by a supersede (the chain continues to a standing end). A record hidden only because its target was retracted comes back, as today. Cycle handling stays.
++2. Absorbed set: `supersedes` on a live record lists every record whose supersede chain ends at it (transitive), not only direct edges. Accepting a retire then retracts the whole absorbed chain, and the queue's "absorbed N" counts it.
++
++## Open choices
++
++- O1: Whether design 2 changes `effectiveState`'s `supersedes` (shared with the profile's conflict marker) or `nana-curate` computes the transitive closure itself. Default: compute it in `effectiveState` only if the profile conflict output is unchanged for every existing test; otherwise in a curation-side helper. Builder reports which and why.
++
++## Questions for the owner
++
++None.
++
++## Feature
++
++Feature: FEAT-040 · Make and keep memory
++
++Lane class: `node scripts/lane-class.mjs --root . --files packages/nana-pack/lib/profile-store.mjs,packages/nana-pack/bin/nana-curate.mjs,packa

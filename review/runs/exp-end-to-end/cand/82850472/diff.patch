@@ -1,0 +1,1291 @@
+diff --git a/.github/workflows/pages.yml b/.github/workflows/pages.yml
+index c3f7e6fe..a9e99c3f 100644
+--- a/.github/workflows/pages.yml
++++ b/.github/workflows/pages.yml
+@@ -30,6 +30,11 @@ jobs:
+         env:
+           GH_TOKEN: ${{ github.token }}
+         run: node scripts/product-report.mjs --out site/index.html
++      - name: Build hive page
++        id: hive-page
++        run: node scripts/hive-page.mjs --out site/hive
++      - name: Check hive identity
++        run: node scripts/identity-scan.mjs --stdin --root . < site/hive/components.json
+       - name: Check page identity
+         run: node scripts/identity-scan.mjs --stdin --root . < site/index.html
+       - uses: actions/upload-pages-artifact@v3
+diff --git a/README.md b/README.md
+index 503ecea1..97a17253 100644
+--- a/README.md
++++ b/README.md
+@@ -275,6 +275,10 @@ Canonical upstream coordinates: repo <https://github.com/earendil-works/pi>, npm
+ 
+ ## Product report
+ 
++The separate [hive preview](apps/hive/README.md) draws components from the frozen data fixture. Run `node scripts/hive-page.mjs --serve` for a loopback look, or `node scripts/hive-page.mjs --out /tmp/nana-hive-preview` to publish a static folder. `scripts/hive-page-config.mjs` seals the vendored renderer release. This preview does not replace the report.
++
++Capture it through `scripts/first-look.mjs` with `--page url --hive`; existing `--page desk` URL capture still works.
++
+ The product report is a generated HTML ledger of capabilities, features, requirement rows, open asks, the ledger's open questions, and the git revision behind the report. The page opens on the Overview, with Needs you, Broken, Gaps, Stale and What it does blocks. An artifact counts as stale past 30 whole days, counted to HEAD's commit time. Closed questions under `## Closed questions` stay off the page. Its stage view orders capability kinds, shows product deliverables and constraint coverage with gaps, and puts retired capabilities last. Run `npm run report`; `scripts/product-report.mjs` writes the ignored page under docs/product-report/out. The command accepts `--root <dir>`, `--out <file>` and `--packets <dir>` to generate refresh packets, and on any nana project with the tree: `node "$HOME/nana-pi/scripts/product-report.mjs" --root .`. See [the assessment refresh guide](docs/product-report/assess-brief.md). Each passing land through the locked suite also writes the page for the landed tip into the nana folder of the clone's shared git directory and prints a land note naming it; the published copy changes only when a seat republishes that page. A deliverable whose named clone-store entry matches a sealed age-table binding shows the runtime measurement or newest record that HEAD contains. Claude Code seats republish the report to the same link; pi seats open the generated file. The report refuses malformed ledger or ask input. The suite's historical stamp check needs full git history; `npm run report` itself does not. Under each row, every test its evidence cites in this repository lists its own title and file, linked to that file's GitHub page when the origin remote is a GitHub repository, beside each test file's label from the clone's last `npm run map:measure` — marked "changed since" when the file or a file it ran moved since that run, or "No recorded run" with no label when the runtime data has none. A row citing no test in this repository says so.
+ 
+ The Issues view also lists every implemented row that did not pass in this clone's last measured run, headed by the count of rows listed: a row lands there when any file it cites last recorded FAIL, or when every file it cites has a recorded run and none recorded PASS. A file with no recorded run counts neither way. A label marked "changed since" still decides that listing, and the report still shows the "changed since" mark beside it.
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 843fcf14..01ab12f4 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -2837,6 +2837,8 @@ Also applies: R-287, R-288, R-289, R-290, R-292, R-293, R-294, R-878, R-1000
+ Artifact: A-045 · land product report · clone store: <git common dir>/nana/product-report.html · land: scripts/product-report.mjs
+ Artifact: A-073 · feature assessment store · tracked: docs/product-report/assessments.json · manual: an agent or person writes each feature's assessment by hand from the report's packets
+ Artifact: A-085 · public product report · CI record: ci: .github/workflows/pages.yml#github-pages · CI: .github/workflows/pages.yml
++Artifact: A-087 · public hive page · CI record: ci: .github/workflows/pages.yml#hive-page · CI: .github/workflows/pages.yml, scripts/hive-page.mjs
++Read by: A-087 · person: the owner reads the public hive page beside the product page
+ Read by: A-085 · person: the owner reads the public GitHub Pages report
+ Read by: A-073 · code: scripts/product-report.mjs
+ Reads: A-003 · scripts/product-report.mjs
+@@ -2849,6 +2851,21 @@ Reads: A-033 · scripts/product-report.mjs, packages/nana-pack/lib/suite-records
+ 
+ | ID | Requirement | Status | Evidence |
+ |---|---|---|---|
++| R-3120 | The hive layout shall place one chamber per component in contract order, one cell per feature or one dark cell when none, deterministically without cell overlap, with governance outside workflow bounds for the fixture and forty-component document. | implemented | `packages/nana-pack/tests/hive-page.test.mjs::R-3120: layout is deterministic, ordered and non-overlapping with a separate homes ring` |
++| R-3121 | The hive cells shall fill to implemented divided by rows, or zero for zero rows, with chamber materials keyed by every contract status and kind. | implemented | `packages/nana-pack/tests/hive-page.test.mjs::R-3121: honey ratios and material keys follow every contract status and kind` |
++| R-3122 | The hive shall show min(recentCommits + inFlight, BEE_CAP) bees per chamber, split into recent and in-flight bees, with BEE_CAP sealed at 12. | implemented | `packages/nana-pack/tests/hive-page.test.mjs::R-3122: activity gives capped recent and in-flight bees` |
++| R-3123 | The hive asset builders shall take THREE explicitly and run without WebGL, with cell and bee triangle budgets sealed at 120 and 160 respectively. | implemented | `packages/nana-pack/tests/hive-assets.test.mjs::R-3123: explicit THREE builders run in Node within sealed triangle budgets` |
++| R-3124 | The vendored three.js shall match the sealed SHA-256 values of release 0.186.1 module and core files and carry its MIT licence. | implemented | `packages/nana-pack/tests/hive-assets.test.mjs::R-3124: three 0.186.1 module and core bytes retain their release hashes and MIT licence` |
++| R-3125 | The pure camera focus shall frame every chamber bounding-box corner at phone and desktop aspects and return a whole-hive pose for unknown IDs. | implemented | `packages/nana-pack/tests/hive-page.test.mjs::R-3125: camera stops frame every chamber corner at phone and desktop aspects` |
++| R-3126 | The hive rail shall list all components in contract order, with a matching hash activating its card containing name, metaphor, kind, status, gap, ask and feature counts, and an unknown hash activating the landing card. | implemented | `packages/nana-pack/tests/hive-page.test.mjs::R-3126: rail order and active cards retain the complete component story` |
++| R-3127 | The hive shall select WebGL when available or pixel otherwise, honour forced pixel view, and refuse another contract name or version with one plain error and no scene. | implemented | `packages/nana-pack/tests/hive-page.test.mjs::R-3127: renderer choice falls back and incompatible data gives one error without a scene` |
++| R-3128 | The pixel hive shall draw one hex per cell on its sealed 320 by 240 grid, with data-derived honey fill and status colour inside the grid. | implemented | `packages/nana-pack/tests/hive-page.test.mjs::R-3128: pixel draw list fills one coloured hex per cell inside its sealed grid` |
++| R-3129 | The hive shall set its ready mark once after drawing with the renderer name and hold bee and camera state constant under still or reduced motion while animating otherwise. | implemented | `packages/nana-pack/tests/hive-page.test.mjs::R-3129: ready marks once after drawing and still or reduced motion freezes animation` |
++| R-3130 | The hive builder shall copy exactly the app files except its README plus fixture or supplied components.json, refusing another contract name or version with exit 1 and one line before creating output. | implemented | `packages/nana-pack/tests/hive-page.test.mjs::R-3130: builder copies exact app bytes and supplied data and refuses incompatible input atomically` |
++| R-3131 | The Pages workflow shall build the hive after the product page and scan the hive data before upload while retaining the product index. | implemented | `packages/nana-pack/tests/pages-workflow.test.mjs::R-3131: Pages builds the hive beside the product page and scans its data before upload` |
++| R-3132 | The hive server shall bind only 127.0.0.1, print its URL and return 404 for paths outside its folder. | implemented | `packages/nana-pack/tests/hive-page.test.mjs::R-3132: serve binds loopback and contains raw and encoded traversal paths` |
++| R-3133 | The first-look hive URL capture shall reduce motion, wait for the drawn ready mark before both-width screenshots with a sealed 15000 ms timeout, and fail with one named line for a timeout or centre pixels equal to the sealed background. | implemented | `packages/nana-pack/tests/first-look.test.mjs::R-3133: hive URL capture waits for drawing, reduces motion and names empty or timed-out canvases` |
++| R-3134 | The hive configuration shall seal its chosen status colours, kind rims, geometry scale, camera framing, motion, gesture, raster padding and loopback port defaults with provenance. | implemented | `packages/nana-pack/tests/hive-assets.test.mjs::R-3134: visual and serving defaults retain their sealed values and provenance` |
+ | R-3060 | WHEN outside-reader reads a first-look folder or a page URL, it shall write the sealed prompt, objective, newest capped known-bug bullets, capped diff when supplied, and capped visible text for every sealed view at both widths in that order, converting a file path to a file URL. | implemented | `packages/nana-pack/tests/outside-reader.test.mjs::R-3060: prompt orders bounded purpose, bugs, diff and both-width page views` |
+ | R-3061 | WHEN outside-reader launches pi, it shall launch once through the watchdog with cold flags, an @file prompt, roster model, reviewer child environment, empty temporary cwd outside the repository, no retry, no CPU stall limit and a 600-second wall-clock ceiling, saving the answer as reader.md. | implemented | `packages/nana-pack/tests/outside-reader.test.mjs::R-3061: pi runs once cold through the sealed watchdog in an empty external cwd` |
+ | R-3062 | WHEN outside-reader checks numbered findings after discarding a preamble, it shall accept a finding with any matching double-quoted phrase after normalising curly punctuation, edge punctuation and whitespace against the page text, marking findings without a match and printing finding and missing-quote counts. | implemented | `packages/nana-pack/tests/outside-reader.test.mjs::R-3062: recorded honest quotes pass and an invented finding is marked` |
+diff --git a/apps/hive/README.md b/apps/hive/README.md
+new file mode 100644
+index 00000000..428272ec
+--- /dev/null
++++ b/apps/hive/README.md
+@@ -0,0 +1,46 @@
++# The hive
++
++A separate static preview of nana-pi's components: a low-poly hive, a pixel fallback and readable component stories. It does not replace the product report. The visual reference is https://3dmk.com/; no code or assets come from that site.
++
++## Install
++
++Runtime dependencies: Node.js 22 or later for the publisher and local server; a modern browser with ES modules, fetch and Canvas 2D. WebGL2 enables 3D. Three.js 0.186.1 is vendored unmodified under `apps/hive/vendor/` with its MIT licence, so no package installation, CDN or font service is needed. Playwright is optional for first-look captures; the existing resolver finds the repository's toolchain.
++
++## Run
++
++From the repository root:
++
++```sh
++node scripts/hive-page.mjs --serve
++```
++
++Open the printed loopback URL, never a file URL. The server uses an available port; `--port` selects one. Add `?view=pixel` for the pixel renderer, or `?still` for a static frame. Reduced-motion preference also holds motion still. Drag horizontally to orbit, pinch to zoom, and swipe vertically to scroll. Tap a chamber or use the component rail to focus it. Component hashes are shareable. All cards remain readable below the scene on a phone.
++
++```sh
++node scripts/hive-page.mjs --out /tmp/nana-hive-preview
++node scripts/hive-page.mjs --out /tmp/nana-hive-custom --data docs/components/fixture.json
++```
++
++Choose an absent output folder: the publisher refuses an existing folder and stages the complete output before renaming it. The default data is the frozen fixture, not a live audit. The publisher checks the contract name and version; complete validation arrives with the audit lane's swap. `--data` also works with `--serve`.
++
++The output is the app minus this README, plus the component data. Pages publishes it beside the product page. Assets take THREE explicitly; layout, focus, text, raster and frame state work from Node without a DOM or graphics context. Visual values live in `apps/hive/config.mjs`; release hashes live in `scripts/hive-page-config.mjs`.
++
++Capture served URLs with the existing first-look URL path (desk mode remains supported):
++
++```sh
++node scripts/first-look.mjs --page url --hive --before http://127.0.0.1:8000 --after http://127.0.0.1:8000 --out /tmp/nana-hive-look
++```
++
++The capture reduces motion, waits for the renderer-named ready mark and refuses an empty centre region. The text layer states the renderer used. The URL's pixel query chooses the fallback for a second capture.
++
++## Test
++
++```sh
++node packages/nana-pack/tests/hive-page.test.mjs
++node packages/nana-pack/tests/hive-assets.test.mjs
++node packages/nana-pack/tests/first-look.test.mjs
++node packages/nana-pack/tests/pages-workflow.test.mjs
++npm run test:locked
++```
++
++The suite tests geometry, contract fixtures, camera bounds, reading models, raster draws, serving, publication and capture order. Real WebGL appearance, phone scrolling and browser gestures need a served-page look. A component's status is an audit judgement; honey reflects implemented requirement counts, not recent passing test runs. Bees count activity, not success. Many components make small cells in the whole-hive view; focus a component to inspect it. Pixel mode shows the whole diagram and uses the same rail and cards, without an orbit camera. Outside-reader's product-specific view list is not used for this preview.
+diff --git a/apps/hive/assets/bee.mjs b/apps/hive/assets/bee.mjs
+new file mode 100644
+index 00000000..08229be4
+--- /dev/null
++++ b/apps/hive/assets/bee.mjs
+@@ -0,0 +1,16 @@
++/**
++ * @module apps/hive/assets/bee.mjs
++ * @purpose Builds a reusable faceted bee with paired pale wings.
++ * @inputs Explicit THREE namespace and shared materials.
++ * @outputs A small THREE group requiring no WebGL context.
++ * @effects none
++ * @errors None.
++ */
++export function buildBee(THREE, materials) {
++  const group = new THREE.Group();
++  const body = new THREE.Mesh(new THREE.IcosahedronGeometry(0.7, 0), materials.bee); body.scale.set(1, 0.7, 1.5); group.add(body);
++  const head = new THREE.Mesh(new THREE.IcosahedronGeometry(0.42, 0), materials.ink); head.position.z = 0.9; group.add(head);
++  for (const z of [-0.35, 0.2]) { const band = new THREE.Mesh(new THREE.CylinderGeometry(0.53, 0.53, 0.2, 6), materials.ink); band.rotation.x = Math.PI / 2; band.position.z = z; group.add(band); }
++  for (const side of [-1, 1]) { const wing = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 0.7), materials.wing); wing.rotation.x = -Math.PI / 2; wing.rotation.y = side * 0.3; wing.position.set(side * 0.65, 0.5, 0); group.add(wing); }
++  return group;
++}
+diff --git a/apps/hive/assets/cell.mjs b/apps/hive/assets/cell.mjs
+new file mode 100644
+index 00000000..9c98f88b
+--- /dev/null
++++ b/apps/hive/assets/cell.mjs
+@@ -0,0 +1,25 @@
++/**
++ * @module apps/hive/assets/cell.mjs
++ * @purpose Builds a reusable six-sided wax cell with a data-height honey surface.
++ * @inputs Explicit THREE namespace, fill/dark cell data and shared materials.
++ * @outputs A low-poly THREE group with no renderer dependency.
++ * @effects none
++ * @errors None for valid fill.
++ */
++import { STYLE } from '../config.mjs';
++export function buildCell(THREE, cell, materials, status = 'sound', kind = 'workflow') {
++  const group = new THREE.Group();
++  const radius = STYLE.cellWidth / 2;
++  const base = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, 0.18, 6), cell.dark ? materials.status.absent : materials.dark);
++  base.position.y = cell.dark ? STYLE.cellHeight : 0;
++  group.add(base);
++  const wall = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, STYLE.cellHeight, 6, 1, true), materials.status[status]);
++  wall.material.side = THREE.DoubleSide; wall.position.y = STYLE.cellHeight / 2; group.add(wall);
++  const rim = new THREE.Mesh(new THREE.TorusGeometry(radius, 0.065, 3, 6), materials.rim[kind]);
++  rim.rotation.x = Math.PI / 2; rim.rotation.z = Math.PI / 6; rim.position.y = STYLE.cellHeight; group.add(rim);
++  if (cell.fill > 0) {
++    const honey = new THREE.Mesh(new THREE.CylinderGeometry(radius * 0.88, radius * 0.88, STYLE.cellHeight * cell.fill, 6), materials.honey);
++    honey.position.y = STYLE.cellHeight * cell.fill / 2; group.add(honey);
++  }
++  return group;
++}
+diff --git a/apps/hive/assets/hive.mjs b/apps/hive/assets/hive.mjs
+new file mode 100644
+index 00000000..07048b7e
+--- /dev/null
++++ b/apps/hive/assets/hive.mjs
+@@ -0,0 +1,22 @@
++/**
++ * @module apps/hive/assets/hive.mjs
++ * @purpose Assembles reusable cell and bee assets into pickable component chambers.
++ * @inputs Explicit THREE namespace, world layout and shared materials.
++ * @outputs A scene group with component and bee metadata.
++ * @effects none
++ * @errors None for valid layout.
++ */
++import { buildCell } from './cell.mjs';
++import { buildBee } from './bee.mjs';
++import { STYLE } from '../config.mjs';
++export function buildHive(THREE, model, materials) {
++  const group = new THREE.Group();
++  for (const c of model.chambers) {
++    const chamber = new THREE.Group(); chamber.userData.component = c.id;
++    for (const cell of c.cells) { const mesh = buildCell(THREE, cell, materials, c.material.status, c.kind); mesh.position.set(cell.x, 0, cell.z); chamber.add(mesh); }
++    const plate = new THREE.Mesh(new THREE.CylinderGeometry(c.radius, c.radius * 0.9, 0.35, 6), materials.rim[c.kind]); plate.position.set(c.x, -0.3, c.z); chamber.add(plate);
++    for (const activity of c.bees) { const bee = buildBee(THREE, materials); bee.scale.setScalar(STYLE.beeScale); bee.userData.bee = { ...activity, x: c.x, z: c.z }; chamber.add(bee); }
++    group.add(chamber);
++  }
++  return group;
++}
+diff --git a/apps/hive/assets/materials.mjs b/apps/hive/assets/materials.mjs
+new file mode 100644
+index 00000000..9081d738
+--- /dev/null
++++ b/apps/hive/assets/materials.mjs
+@@ -0,0 +1,19 @@
++/**
++ * @module apps/hive/assets/materials.mjs
++ * @purpose Builds shared faceted materials from status and kind keys.
++ * @inputs Explicit THREE namespace.
++ * @outputs Material palette and pure status/kind colour tables.
++ * @effects none
++ * @errors None.
++ */
++import { STATUS_COLORS, KIND_RIMS } from '../config.mjs';
++export { STATUS_COLORS, KIND_RIMS };
++export function buildMaterials(THREE) {
++  const material = color => new THREE.MeshStandardMaterial({ color, flatShading: true, roughness: 0.8 });
++  return {
++    status: Object.fromEntries(Object.entries(STATUS_COLORS).map(([key, color]) => [key, material(color)])),
++    rim: Object.fromEntries(Object.entries(KIND_RIMS).map(([key, color]) => [key, material(color)])),
++    honey: material('#f6c65b'), dark: material('#292c26'), bee: material('#f1ba4b'), ink: material('#27291f'),
++    wing: new THREE.MeshStandardMaterial({ color: '#e6e9e4', transparent: true, opacity: 0.7, side: THREE.DoubleSide, flatShading: true }),
++  };
++}
+diff --git a/apps/hive/camera.mjs b/apps/hive/camera.mjs
+new file mode 100644
+index 00000000..93679299
+--- /dev/null
++++ b/apps/hive/camera.mjs
+@@ -0,0 +1,19 @@
++/**
++ * @module apps/hive/camera.mjs
++ * @purpose Computes pure sphere-framed perspective camera stops for chambers or the whole hive.
++ * @inputs Layout, optional component ID and viewport aspect ratio.
++ * @outputs Camera position, target and vertical field of view.
++ * @effects none
++ * @errors None for a nonempty layout and positive aspect.
++ */
++import { STYLE } from './config.mjs';
++export function focus(model, id, aspect = 1) {
++  const bounds = model.chambers.find(c => c.id === id)?.bounds ?? model.bounds;
++  const target = bounds.min.map((v, i) => (v + bounds.max[i]) / 2);
++  const radius = Math.hypot(...bounds.max.map((v, i) => (v - bounds.min[i]) / 2));
++  const vertical = STYLE.fov * Math.PI / 360;
++  const limitingAngle = Math.min(vertical, Math.atan(Math.tan(vertical) * aspect));
++  const distance = radius * STYLE.framePadding / Math.sin(limitingAngle);
++  const direction = [0, STYLE.cameraElevation, 1]; const length = Math.hypot(...direction);
++  return { target, position: target.map((v, i) => v + direction[i] / length * distance), fov: STYLE.fov };
++}
+diff --git a/apps/hive/config.mjs b/apps/hive/config.mjs
+new file mode 100644
+index 00000000..45057aba
+--- /dev/null
++++ b/apps/hive/config.mjs
+@@ -0,0 +1,30 @@
++/**
++ * @module apps/hive/config.mjs
++ * @purpose Seals the hive's rendering vocabulary and visual scale.
++ * @inputs None.
++ * @outputs Named immutable rendering values.
++ * @effects none
++ * @errors None.
++ */
++// chosen (2026-10-29, R-3122): enough visible activity without a swarm hiding a chamber.
++export const BEE_CAP = 12;
++// chosen (2026-10-29, R-3123): six-sided extrusions and a small faceted bee, without subdivision.
++export const CELL_TRIANGLE_BUDGET = 120;
++export const BEE_TRIANGLE_BUDGET = 160;
++// chosen (2026-10-29, R-3128): readable small raster, scaled with nearest-neighbour CSS.
++export const PIXEL_WIDTH = 320;
++export const PIXEL_HEIGHT = 240;
++// chosen (2026-10-29, R-3133): product report's dark background, also the empty-canvas oracle.
++export const HIVE_BACKGROUND = '#171b19';
++// chosen (2026-10-29, R-3134): low-poly honey/wax, muted absent caps, and a green governance rim.
++export const STATUS_COLORS = Object.freeze({ sound: '#e6a83c', partial: '#e6d6a7', gap: '#594438', absent: '#78827d' });
++export const KIND_RIMS = Object.freeze({ workflow: '#926c36', governance: '#86c4a3' });
++// chosen (2026-10-29, R-3134): units keep cells apart, camera padding frames tall bees,
++// and gentle motion preserves reading. Port zero avoids a fixed-port collision locally.
++export const STYLE = Object.freeze({
++  cellWidth: 2, cellStep: 2.4, chamberGap: 4, cellHeight: 1.4,
++  fov: 40, framePadding: 1.25, cameraElevation: 0.9,
++  pixelPadding: 20, beeScale: 0.26, beeHeight: 2.4, beeSpeed: 0.65,
++  cameraDrift: 0.012, focusEase: 0.09, dragScale: 0.008,
++  minZoom: 0.6, maxZoom: 2.5, pixelRatioCap: 2, port: 0,
++});
+diff --git a/apps/hive/index.html b/apps/hive/index.html
+new file mode 100644
+index 00000000..e5a2bf9c
+--- /dev/null
++++ b/apps/hive/index.html
+@@ -0,0 +1,18 @@
++<!doctype html>
++<html lang="en">
++<head>
++<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
++<title>Nana pi · The hive</title>
++<style>
++:root{color-scheme:light dark;--bg:#f4f2ec;--fg:#20231f;--panel:#fff;--line:#d8d7cf;--accent:#326b58;--honey:#e6a83c} @media(prefers-color-scheme:dark){:root{--bg:#171b19;--fg:#e6e9e4;--panel:#222825;--line:#434a45;--accent:#86c4a3}}
++*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 'DM Sans',system-ui,sans-serif}a{color:var(--accent)}header{padding:2rem 4vw 1rem;display:flex;justify-content:space-between;align-items:end;gap:1rem;flex-wrap:wrap;border-bottom:1px solid var(--line)}h1{font-size:clamp(2.4rem,6vw,5rem);font-weight:600;line-height:1;margin:.3rem 0;letter-spacing:-.06em}header p{max-width:28rem;margin:.5rem 0}.eyebrow,.renderer-line,.rail,.scene-caption{font:12px/1.6 'DM Mono',monospace;letter-spacing:.04em}.eyebrow{color:var(--accent);text-transform:uppercase}main{display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,370px);gap:2rem;padding:2rem 4vw;max-width:1600px;margin:auto;align-items:start}.scene-wrap{position:sticky;top:1rem;min-width:0}.stage{position:relative;border:1px solid var(--line);background:#171b19;overflow:hidden;border-radius:3px;height:min(70vh,740px);min-height:280px}canvas{width:100%;height:100%;display:block;touch-action:pan-y}canvas.pixel{image-rendering:pixelated;object-fit:contain}.labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}.label{position:absolute;color:#e6e9e4;font:10px/1.2 'DM Mono',monospace;white-space:nowrap;transform:translate(-50%,-100%);padding:4px 6px;border-left:1px solid #86c4a3;background:#171b19d9}.label::after{content:'';height:18px;border-left:1px solid #86c4a3;position:absolute;left:50%;top:100%}.scene-caption{display:flex;justify-content:space-between;gap:1rem;color:var(--accent);padding:.6rem 0}.scene-caption a{white-space:nowrap}.rail{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 1.6rem}.rail a{border:1px solid var(--line);padding:.4rem .6rem;text-decoration:none}.rail a::before{content:'□ ';color:var(--honey)}.rail a[aria-current]{border-color:var(--accent);background:var(--panel)}.card{background:color-mix(in srgb,var(--panel) 82%,transparent);backdrop-filter:blur(16px);border:1px solid var(--line);padding:1.3rem;margin:1rem 0;border-radius:4px;overflow-wrap:anywhere}.card.active{border-color:var(--accent);box-shadow:inset 3px 0 var(--accent)}.card h2{font-size:1.4rem;line-height:1.2;margin:0 0 1rem;letter-spacing:-.025em}.card p{white-space:pre-line;font-size:.9rem;margin:0;line-height:1.8}.renderer-line{color:var(--accent);margin:0}footer{padding:1rem 4vw 3rem;border-top:1px solid var(--line);font-size:.8rem}#stories{display:flex;flex-direction:column;min-width:0}#stories .renderer-line{order:0}#stories .rail{order:1}#stories .card{order:4}#stories .landing{order:3}#stories .card.active{order:2}button{font:inherit}a:focus-visible{outline:3px solid var(--honey);outline-offset:3px}#error{white-space:pre-line;color:var(--fg)}
++@media(max-width:760px){header{padding:1.4rem 1rem}header p{font-size:.9rem}main{display:block;padding:1rem}.scene-wrap{position:relative;top:0}.stage{height:55svh;max-height:60svh;min-height:240px}.scene-caption{font-size:10px}.card{padding:1.1rem}.label{font-size:8px;padding:2px}.rail{gap:.4rem}footer{padding:1rem}}
++</style>
++</head>
++<body>
++<header><div><span class="eyebrow">Nana pi / a living system</span><h1>The hive.</h1></div><p>A place for every moving part.<br>See what is built, what is missing, and what needs a decision.</p></header>
++<main><section class="scene-wrap" aria-label="Interactive component hive"><div class="stage"><canvas aria-label="Component hive; use the component links for the same information"></canvas><div class="labels" aria-hidden="true"></div></div><div class="scene-caption"><span>TURN · TAP · EXPLORE</span><a href="?view=pixel">Pixel view</a><a href="?still">Hold still</a></div><p id="error" role="alert"></p></section><section id="stories" aria-label="Component stories"><p>Loading the hive…</p></section></main>
++<footer>Separate preview · data: <span id="source">loading</span> · Low-poly study: <a href="https://3dmk.com/">3dmk.com</a> · <a href="../">Product report</a></footer>
++<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
++<script type="module" src="./main.mjs"></script>
++</body></html>
+diff --git a/apps/hive/layout.mjs b/apps/hive/layout.mjs
+new file mode 100644
+index 00000000..f3ca9e19
+--- /dev/null
++++ b/apps/hive/layout.mjs
+@@ -0,0 +1,51 @@
++/**
++ * @module apps/hive/layout.mjs
++ * @purpose Converts ordered components into deterministic disjoint chambers, cells and activity bees.
++ * @inputs A contract-shaped component document.
++ * @outputs A renderer-independent layout with world-space bounds.
++ * @effects none
++ * @errors Invalid document shapes may throw; the boundary checks the contract first.
++ */
++import { BEE_CAP, STYLE } from './config.mjs';
++export function bees(component) {
++  const count = Math.min(component.activity.recentCommits + component.activity.inFlight, BEE_CAP);
++  return Array.from({ length: count }, (_, i) => ({ index: i, kind: i < component.activity.inFlight ? 'inFlight' : 'recent' }));
++}
++export function layout(data) {
++  const side = Math.ceil(Math.sqrt(Math.max(1, ...data.components.map(c => c.features.length))));
++  const half = side * STYLE.cellStep / 2;
++  const radius = Math.SQRT2 * half;
++  const stride = 2 * radius + STYLE.chamberGap;
++  const workflows = data.components.filter(c => c.kind === 'workflow');
++  const governance = data.components.filter(c => c.kind === 'governance');
++  const cols = Math.ceil(Math.sqrt(workflows.length));
++  const centres = new Map(workflows.map((c, i) => [c.id, {
++    x: (i % cols - (cols - 1) / 2) * stride,
++    z: (Math.floor(i / cols) - (Math.ceil(workflows.length / cols) - 1) / 2) * stride,
++  }]));
++  const outerWorkflow = Math.max(0, ...[...centres.values()].map(c => Math.hypot(c.x, c.z) + radius));
++  const ring = Math.max(outerWorkflow + radius + STYLE.chamberGap, governance.length * stride / Math.PI);
++  governance.forEach((c, i) => {
++    const angle = i / governance.length * Math.PI * 2 - Math.PI / 2;
++    centres.set(c.id, { x: Math.cos(angle) * ring, z: Math.sin(angle) * ring });
++  });
++  const chambers = data.components.map(c => {
++    const { x, z } = centres.get(c.id);
++    const features = c.features.length ? c.features : [null];
++    const cellCols = Math.ceil(Math.sqrt(features.length));
++    const cellRows = Math.ceil(features.length / cellCols);
++    return {
++      id: c.id, name: c.name, kind: c.kind, x, z, radius,
++      material: { status: c.status, kind: c.kind }, bees: bees(c),
++      bounds: { min: [x - radius, -0.5, z - radius], max: [x + radius, STYLE.beeHeight + 1, z + radius] },
++      cells: features.map((f, i) => ({ id: f?.id ?? null, dark: !f,
++        x: x + (i % cellCols - (cellCols - 1) / 2) * STYLE.cellStep,
++        z: z + (Math.floor(i / cellCols) - (cellRows - 1) / 2) * STYLE.cellStep,
++        fill: f?.rows ? f.implemented / f.rows : 0,
++      })),
++    };
++  });
++  const min = [0, 1, 2].map(axis => Math.min(...chambers.map(c => c.bounds.min[axis])));
++  const max = [0, 1, 2].map(axis => Math.max(...chambers.map(c => c.bounds.max[axis])));
++  return { cellWidth: STYLE.cellWidth, chambers, bounds: { min, max } };
++}
+diff --git a/apps/hive/main.mjs b/apps/hive/main.mjs
+new file mode 100644
+index 00000000..d26f74b0
+--- /dev/null
++++ b/apps/hive/main.mjs
+@@ -0,0 +1,132 @@
++/**
++ * @module apps/hive/main.mjs
++ * @purpose Connects the static page to the pure hive models, interactive scene and accessible stories.
++ * @inputs Browser document, component JSON, hash, viewport, gestures and motion preference.
++ * @outputs A WebGL or pixel hive, all component cards and a named ready mark after drawing.
++ * @effects network (same-origin data and module fetches), process (browser animation frames and event handlers)
++ * @errors Fetch or incompatible data displays one plain error; WebGL setup failure selects pixel.
++ */
++import { prepare, chooseRenderer, firstFrame, animationStep } from './runtime.mjs';
++import { focus } from './camera.mjs';
++import { textLayer, renderText } from './text-layer.mjs';
++import { pixel, drawPixel } from './pixel.mjs';
++import { buildHive } from './assets/hive.mjs';
++import { buildMaterials } from './assets/materials.mjs';
++import { STYLE, HIVE_BACKGROUND } from './config.mjs';
++const stories = document.querySelector('#stories');
++const stage = document.querySelector('.stage');
++const labels = document.querySelector('.labels');
++let canvas = document.querySelector('canvas');
++const preference = matchMedia('(prefers-reduced-motion: reduce)');
++const still = new URLSearchParams(location.search).has('still');
++let data;
++try {
++  const response = await fetch('components.json'); if (!response.ok) throw new Error(); data = await response.json();
++} catch { document.querySelector('#error').textContent = 'hive: component data could not be loaded'; stories.replaceChildren(); }
++if (data) {
++  const prepared = prepare(data);
++  if (prepared.error) { document.querySelector('#error').textContent = prepared.error; stories.replaceChildren(); }
++  else await start(data, prepared.scene);
++}
++async function start(data, model) {
++  let rendererName = chooseRenderer(() => canvas.getContext('webgl2', { antialias: true, preserveDrawingBuffer: true }), location.search);
++  let THREE, renderer, scene, camera, hive;
++  if (rendererName === 'webgl') {
++    try {
++      THREE = await import('three');
++      renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
++      renderer.setPixelRatio(Math.min(devicePixelRatio, STYLE.pixelRatioCap));
++      renderer.setClearColor(HIVE_BACKGROUND);
++      scene = new THREE.Scene();
++      scene.add(new THREE.HemisphereLight('#fff1cf', '#354a3e', 2.5));
++      const sun = new THREE.DirectionalLight('#ffe2a0', 3); sun.position.set(-8, 14, 10); scene.add(sun);
++      camera = new THREE.PerspectiveCamera(STYLE.fov, 1, 0.1, 10000);
++      hive = buildHive(THREE, model, buildMaterials(THREE)); scene.add(hive);
++    } catch { renderer?.dispose(); renderer = null; rendererName = 'pixel'; }
++  }
++  if (rendererName === 'pixel') {
++    // A canvas with an existing WebGL context cannot later provide a 2D context.
++    const fresh = canvas.cloneNode(); canvas.replaceWith(fresh); canvas = fresh; canvas.classList.add('pixel');
++  }
++  document.querySelector('#source').textContent = data.project;
++  const reading = () => renderText(document, stories, textLayer(data, location.hash, rendererName));
++  reading(); scrollTo(0, 0);
++  const labelNodes = model.chambers.map(c => {
++    const node = document.createElement('span'); node.className = 'label'; node.textContent = c.name; labels.append(node); return node;
++  });
++  const raster = pixel(model); const ctx = rendererName === 'pixel' ? canvas.getContext('2d') : null;
++  if (ctx) { canvas.width = raster.width; canvas.height = raster.height; }
++  let current = focus(model, location.hash.slice(1), stage.clientWidth / stage.clientHeight);
++  let desired = current; let yaw = 0; let zoom = 1;
++  const motion = () => ({ still, reduced: preference.matches });
++  const chooseStop = () => { desired = focus(model, location.hash.slice(1), stage.clientWidth / stage.clientHeight); yaw = 0; zoom = 1; if (still || preference.matches) current = desired; };
++  const draw = () => {
++    const state = animationStep(performance.now() / 1000, motion());
++    if (rendererName === 'webgl') {
++      const ease = still || preference.matches ? 1 : STYLE.focusEase;
++      current = { ...desired, target: current.target.map((v, i) => v + (desired.target[i] - v) * ease), position: current.position.map((v, i) => v + (desired.position[i] - v) * ease) };
++      const vector = current.position.map((v, i) => (v - current.target[i]) * zoom); const angle = yaw + state.camera;
++      camera.position.set(current.target[0] + vector[0] * Math.cos(angle) + vector[2] * Math.sin(angle), current.target[1] + vector[1], current.target[2] + vector[2] * Math.cos(angle) - vector[0] * Math.sin(angle));
++      camera.lookAt(...current.target); camera.updateMatrixWorld();
++      hive.traverse(o => {
++        const bee = o.userData.bee; if (!bee) return;
++        const phase = state.beePhase + bee.index * Math.PI * 2 / STYLE.beeScale;
++        if (bee.kind === 'inFlight') {
++          const mix = (Math.sin(phase) + 1) / 2;
++          o.position.set(bee.x * (1 - mix), STYLE.beeHeight + Math.cos(phase) * STYLE.beeScale, bee.z * (1 - mix) + Math.sin(phase) * STYLE.cellStep);
++        } else o.position.set(bee.x + Math.cos(phase) * STYLE.cellStep, STYLE.beeHeight + Math.sin(phase) * STYLE.beeScale, bee.z + Math.sin(phase) * STYLE.cellStep);
++        o.rotation.y = phase;
++      });
++      renderer.render(scene, camera);
++      model.chambers.forEach((c, i) => {
++        const p = new THREE.Vector3(c.x, STYLE.beeHeight + 1, c.z).project(camera); const node = labelNodes[i];
++        node.hidden = Math.abs(p.x) > 1 || Math.abs(p.y) > 1 || p.z > 1;
++        node.style.left = `${(p.x + 1) / 2 * 100}%`; node.style.top = `${(1 - p.y) / 2 * 100}%`;
++      });
++    } else {
++      drawPixel(ctx, raster);
++      labelNodes.forEach(n => { n.hidden = true; });
++    }
++  };
++  const frame = firstFrame(rendererName, draw, name => { document.documentElement.dataset.hiveReady = name; });
++  const resize = () => {
++    if (renderer) { renderer.setSize(stage.clientWidth, stage.clientHeight, false); camera.aspect = stage.clientWidth / stage.clientHeight; camera.updateProjectionMatrix(); }
++    chooseStop(); frame();
++  };
++  new ResizeObserver(resize).observe(stage); resize();
++  addEventListener('hashchange', () => { reading(); chooseStop(); frame(); scrollTo(0, 0); });
++  preference.addEventListener('change', () => { chooseStop(); frame(); });
++  const pointers = new Map(); let down; let moved = false; let pinch = null;
++  canvas.addEventListener('pointerdown', e => { pointers.set(e.pointerId, [e.clientX, e.clientY]); down = [e.clientX, e.clientY]; moved = false; canvas.setPointerCapture(e.pointerId); });
++  canvas.addEventListener('pointermove', e => {
++    if (!pointers.has(e.pointerId)) return;
++    const previous = pointers.get(e.pointerId); pointers.set(e.pointerId, [e.clientX, e.clientY]);
++    if (pointers.size === 2) {
++      const [a, b] = [...pointers.values()]; const distance = Math.hypot(a[0] - b[0], a[1] - b[1]);
++      if (pinch) zoom = Math.max(STYLE.minZoom, Math.min(STYLE.maxZoom, zoom * pinch / distance)); pinch = distance; moved = true;
++    } else if (down && Math.abs(e.clientX - down[0]) > Math.abs(e.clientY - down[1])) {
++      yaw += (e.clientX - previous[0]) * STYLE.dragScale; moved ||= Math.abs(e.clientX - down[0]) > 5;
++    }
++    frame();
++  });
++  const release = e => {
++    if (!moved && down && e.type === 'pointerup') {
++      const rect = canvas.getBoundingClientRect(); let id;
++      if (rendererName === 'webgl') {
++        const ray = new THREE.Raycaster(); ray.setFromCamera(new THREE.Vector2((e.clientX - rect.left) / rect.width * 2 - 1, 1 - (e.clientY - rect.top) / rect.height * 2), camera);
++        let hit = ray.intersectObject(hive, true)[0]?.object; while (hit && !hit.userData.component) hit = hit.parent; id = hit?.userData.component;
++      } else {
++        // object-fit: contain letterboxes the small fixed raster.
++        const scale = Math.min(rect.width / raster.width, rect.height / raster.height);
++        const x = (e.clientX - rect.left - (rect.width - raster.width * scale) / 2) / scale;
++        const y = (e.clientY - rect.top - (rect.height - raster.height * scale) / 2) / scale;
++        const nearest = [...raster.hexes].sort((a, b) => Math.hypot(a.x - x, a.y - y) - Math.hypot(b.x - x, b.y - y))[0];
++        if (Math.hypot(nearest.x - x, nearest.y - y) < STYLE.pixelPadding) id = nearest.id;
++      }
++      if (id) location.hash = id;
++    }
++    pointers.delete(e.pointerId); pinch = null; down = null;
++  };
++  canvas.addEventListener('pointerup', release); canvas.addEventListener('pointercancel', release);
++  const animate = () => { if (!still && !preference.matches) frame(); requestAnimationFrame(animate); }; requestAnimationFrame(animate);
++}
+diff --git a/apps/hive/pixel.mjs b/apps/hive/pixel.mjs
+new file mode 100644
+index 00000000..68a9f46f
+--- /dev/null
++++ b/apps/hive/pixel.mjs
+@@ -0,0 +1,35 @@
++/**
++ * @module apps/hive/pixel.mjs
++ * @purpose Projects the complete hive to a fixed pixel grid and draws its honey cells.
++ * @inputs Pure world layout and optional explicit 2D drawing context.
++ * @outputs A hex draw list or pixels on the supplied context.
++ * @effects none
++ * @errors None for valid layout and context.
++ */
++import { PIXEL_WIDTH, PIXEL_HEIGHT, STYLE, HIVE_BACKGROUND } from './config.mjs';
++import { STATUS_COLORS, KIND_RIMS } from './assets/materials.mjs';
++export function pixel(model) {
++  const width = PIXEL_WIDTH; const height = PIXEL_HEIGHT;
++  const size = model.bounds.max.map((v, i) => v - model.bounds.min[i]);
++  const scale = Math.min((width - 2 * STYLE.pixelPadding) / size[0], (height - 2 * STYLE.pixelPadding) / size[2]);
++  const offsetX = (width - size[0] * scale) / 2; const offsetY = (height - size[2] * scale) / 2;
++  return { width, height, hexes: model.chambers.flatMap(c => c.cells.map(cell => {
++    const x = (cell.x - model.bounds.min[0]) * scale + offsetX;
++    const y = (cell.z - model.bounds.min[2]) * scale + offsetY;
++    const radius = model.cellWidth / 2 * scale;
++    return { id: c.id, x, y, fill: cell.fill, color: STATUS_COLORS[c.material.status], rim: KIND_RIMS[c.kind],
++      points: Array.from({ length: 6 }, (_, i) => [x + Math.cos(i * Math.PI / 3) * radius, y + Math.sin(i * Math.PI / 3) * radius]),
++    };
++  })) };
++}
++export function drawPixel(ctx, list) {
++  ctx.fillStyle = HIVE_BACKGROUND; ctx.fillRect(0, 0, list.width, list.height);
++  for (const hex of list.hexes) {
++    ctx.beginPath(); hex.points.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.closePath();
++    ctx.fillStyle = hex.color; ctx.fill(); ctx.strokeStyle = hex.rim; ctx.lineWidth = 2; ctx.stroke();
++    ctx.save(); ctx.clip(); ctx.fillStyle = '#f6c65b';
++    const top = Math.min(...hex.points.map(p => p[1])); const bottom = Math.max(...hex.points.map(p => p[1]));
++    ctx.fillRect(Math.min(...hex.points.map(p => p[0])), bottom - (bottom - top) * hex.fill, Math.max(...hex.points.map(p => p[0])) - Math.min(...hex.points.map(p => p[0])), (bottom - top) * hex.fill);
++    ctx.restore();
++  }
++}
+diff --git a/apps/hive/runtime.mjs b/apps/hive/runtime.mjs
+new file mode 100644
+index 00000000..f1a764b6
+--- /dev/null
++++ b/apps/hive/runtime.mjs
+@@ -0,0 +1,26 @@
++/**
++ * @module apps/hive/runtime.mjs
++ * @purpose Keeps renderer selection, data refusal and frame state independent of the browser.
++ * @inputs Component data, context factory, query text, motion options and callbacks.
++ * @outputs Layout or plain error, renderer choice and deterministic animation state.
++ * @effects none
++ * @errors Context creation exceptions fall back to pixel; malformed layout data returns a plain error.
++ */
++import { layout } from './layout.mjs';
++import { STYLE } from './config.mjs';
++export function chooseRenderer(makeContext, query) {
++  if (new URLSearchParams(query).get('view') === 'pixel') return 'pixel';
++  try { return makeContext() ? 'webgl' : 'pixel'; } catch { return 'pixel'; }
++}
++export function prepare(data) {
++  if (data?.contract !== 'nana-components' || data?.version !== 1) return { scene: null, error: 'hive: incompatible component contract' };
++  try { return { scene: layout(data), error: null }; } catch { return { scene: null, error: 'hive: unreadable component data' }; }
++}
++export function firstFrame(renderer, draw, setReady) {
++  let ready = false;
++  return () => { draw(); if (!ready) { setReady(renderer); ready = true; } };
++}
++export function animationStep(seconds, { still = false, reduced = false } = {}) {
++  const t = still || reduced ? 0 : seconds;
++  return { beePhase: t * STYLE.beeSpeed, camera: Math.sin(t * STYLE.cameraDrift) * STYLE.cameraDrift };
++}
+diff --git a/apps/hive/text-layer.mjs b/apps/hive/text-layer.mjs
+new file mode 100644
+index 00000000..e5b7a41e
+--- /dev/null
++++ b/apps/hive/text-layer.mjs
+@@ -0,0 +1,43 @@
++/**
++ * @module apps/hive/text-layer.mjs
++ * @purpose Presents every component's story as a DOM-independent model and text-only rail and cards.
++ * @inputs Component data, hash, renderer name and explicit document/container when rendering.
++ * @outputs A reading model or populated container.
++ * @effects none
++ * @errors None for contract-shaped data.
++ */
++export function textLayer(data, hash, renderer) {
++  const active = data.components.find(c => `#${c.id}` === hash)?.id ?? null;
++  return {
++    active, renderer: `Renderer: ${renderer}`,
++    rail: data.components.map(c => ({ href: `#${c.id}`, name: c.name, active: c.id === active })),
++    cards: data.components.map(c => ({ id: c.id, name: c.name, active: c.id === active,
++      text: [c.metaphor, `${c.kind} · ${c.status}`, c.gap,
++        ...(c.ask ? [`Question: ${c.ask.question}`, `Default: ${c.ask.default}`, `Gains and misses: ${c.ask.gains}`, `Cost: ${c.ask.cost}`, `Otherwise: ${c.ask.otherwise}`] : []),
++        ...c.features.map(f => `${f.label} — ${f.implemented} of ${f.rows}`),
++        !c.features.length ? 'No features recorded · sealed dark cell' : null,
++        `Parts: ${c.parts.join(', ') || 'none'}`, `Evidence: ${c.evidence.join(', ')}`,
++      ].filter(Boolean).join('\n'),
++    })),
++  };
++}
++export function renderText(document, container, model) {
++  const el = (tag, text, parent) => { const n = document.createElement(tag); if (text) n.textContent = text; if (parent) parent.append(n); return n; };
++  container.replaceChildren();
++  const status = el('p', model.renderer, container); status.setAttribute('class', 'renderer-line'); status.setAttribute('role', 'status');
++  const nav = el('nav', '', container); nav.setAttribute('aria-label', 'Components'); nav.setAttribute('class', 'rail');
++  for (const item of model.rail) {
++    const a = el('a', item.name, nav); a.setAttribute('href', item.href);
++    if (item.active) a.setAttribute('aria-current', 'location');
++  }
++  const landing = el('article', '', container); landing.setAttribute('class', model.active ? 'landing card' : 'landing card active');
++  el('h2', 'One hive. Many moving parts.', landing);
++  el('p', 'Chambers are components. Cells are features. Honey is implemented requirements. Dark cells are gaps; grey caps are absent parts. Green rims mark governance homes.', landing);
++  el('p', 'Bees show recent commits and in-flight lanes, not test results. Choose a component to focus. Drag sideways to orbit; swipe vertically to read. Pinch to zoom.', landing);
++  for (const item of model.cards) {
++    const article = el('article', '', container); article.setAttribute('id', item.id); article.setAttribute('class', item.active ? 'card active' : 'card');
++    if (item.active) article.setAttribute('aria-current', 'true');
++    el('h2', item.name, article); el('p', item.text, article);
++  }
++  return container;
++}
+diff --git a/apps/hive/vendor/LICENSE b/apps/hive/vendor/LICENSE
+new file mode 100644
+index 00000000..8ada2a5f
+--- /dev/null
++++ b/apps/hive/vendor/LICENSE
+@@ -0,0 +1,21 @@
++The MIT License
++
++Copyright © 2010-2026 three.js authors
++
++Permission is hereby granted, free of charge, to any person obtaining a copy
++of this software and associated documentation files (the "Software"), to deal
++in the Software without restriction, including without limitation the rights
++to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
++copies of the Software, and to permit persons to whom the Software is
++furnished to do so, subject to the following conditions:
++
++The above copyright notice and this permission notice shall be included in
++all copies or substantial portions of the Software.
++
++THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
++IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
++FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
++AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
++LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
++OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
++THE SOFTWARE.
+diff --git a/apps/hive/vendor/three.core.js b/apps/hive/vendor/three.core.js
+new file mode 100644
+index 00000000..0a1d6cb9
+--- /dev/null
++++ b/apps/hive/vendor/three.core.js
+@@ -0,0 +1,60586 @@
++/**
++ * @license
++ * Copyright 2010-2026 Three.js Authors
++ * SPDX-License-Identifier: MIT
++ */
++const REVISION = '186';
++
++/**
++ * Represents mouse buttons and interaction types in context of controls.
++ *
++ * @type {ConstantsMouse}
++ * @constant
++ */
++const MOUSE = { LEFT: 0, MIDDLE: 1, RIGHT: 2, ROTATE: 0, DOLLY: 1, PAN: 2 };
++
++/**
++ * Represents touch interaction types in context of controls.
++ *
++ * @type {ConstantsTouch}
++ * @constant
++ */
++const TOUCH = { ROTATE: 0, PAN: 1, DOLLY_PAN: 2, DOLLY_ROTATE: 3 };
++
++/**
++ * Disables face culling.
++ *
++ * @type {number}
++ * @constant
++ */
++const CullFaceNone = 0;
++
++/**
++ * Culls back faces.
++ *
++ * @type {number}
++ * @constant
++ */
++const CullFaceBack = 1;
++
++/**
++ * Culls front faces.
++ *
++ * @type {number}
++ * @constant
++ */
++const CullFaceFront = 2;
++
++/**
++ * Culls both front and back faces.
++ *
++ * @type {number}
++ * @constant
++ */
++const CullFaceFrontBack = 3;
++
++/**
++ * Gives unfiltered shadow maps - fastest, but lowest quality.
++ *
++ * @type {number}
++ * @constant
++ */
++const BasicShadowMap = 0;
++
++/**
++ * Filters shadow maps using the Percentage-Closer Filtering (PCF) algorithm.
++ *
++ * @type {number}
++ * @constant
++ */
++const PCFShadowMap = 1;
++
++/**
++ * Filters shadow maps using the Percentage-Closer Filtering (PCF) algorithm with
++ * better soft shadows especially when using low-resolution shadow maps.
++ *
++ * @type {number}
++ * @constant
++ * @deprecated since r186. Use `PCFShadowMap` instead.
++ */
++const PCFSoftShadowMap = 2;
++
++/**
++ * Filters shadow maps using the Variance Shadow Map (VSM) algorithm.
++ * When using VSMShadowMap all shadow receivers will also cast shadows.
++ *
++ * @type {number}
++ * @constant
++ */
++const VSMShadowMap = 3;
++
++/**
++ * Only front faces are rendered.
++ *
++ * @type {number}
++ * @constant
++ */
++const FrontSide = 0;
++
++/**
++ * Only back faces are rendered.
++ *
++ * @type {number}
++ * @constant
++ */
++const BackSide = 1;
++
++/**
++ * Both front and back faces are rendered.
++ *
++ * @type {number}
++ * @constant
++ */
++const DoubleSide = 2;
++
++/**
++ * No blending is performed which effectively disables
++ * alpha transparency.
++ *
++ * @type {number}
++ * @constant
++ */
++const NoBlending = 0;
++
++/**
++ * The default blending.
++ *
++ * @type {number}
++ * @constant
++ */
++const NormalBlending = 1;
++
++/**
++ * Represents additive blending.
++ *
++ * @type {number}
++ * @constant
++ */
++const AdditiveBlending = 2;
++
++/**
++ * Represents subtractive blending.
++ *
++ * @type {number}
++ * @constant
++ */
++const SubtractiveBlending = 3;
++
++/**
++ * Represents multiply blending.
++ *
++ * @type {number}
++ * @constant
++ */
++const MultiplyBlending = 4;
++
++/**
++ * Represents custom blending.
++ *
++ * @type {number}
++ * @constant
++ */
++const CustomBlending = 5;
++
++/**
++ * Represents material blending.
++ *
++ * @type {number}
++ * @constant
++ */
++const MaterialBlending = 6;
++
++/**
++ * A `source + destination` blending equation.
++ *
++ * @type {number}
++ * @constant
++ */
++const AddEquation = 100;
++
++/**
++ * A `source - destination` blending equation.
++ *
++ * @type {number}
++ * @constant
++ */
++const SubtractEquation = 101;
++
++/**
++ * A `destination - source` blending equation.
++ *
++ * @type {number}
++ * @constant
++ */
++const ReverseSubtractEquation = 102;
++
++/**
++ * A blend equation that uses the minimum of source and destination.
++ *
++ * @type {number}
++ * @constant
++ */
++const MinEquation = 103;
++
++/**
++ * A blend equation that uses the maximum of source and destination.
++ *
++ * @type {number}
++ * @constant
++ */
++const MaxEquation = 104;
++
++/**
++ * Multiplies all colors by `0`.
++ *
++ * @type {number}
++ * @constant
++ */
++const ZeroFactor = 200;
++
++/**
++ * Multiplies all colors by `1`.
++ *
++ * @type {number}
++ * @constant
++ */
++const OneFactor = 201;
++
++/**
++ * Multiplies all colors by the source colors.
++ *
++ * @type {number}
++ * @constant
++ */
++const SrcColorFactor = 202;
++
++/**
++ * Multiplies all colors by `1` minus each source color.
++ *
++ * @type {number}
++ * @constant
++ */
++const OneMinusSrcColorFactor = 203;
++
++/**
++ * Multiplies all colors by the source alpha value.
++ *
++ * @type {number}
++ * @constant
++ */
++const SrcAlphaFactor = 204;
++
++/**
++ * Multiplies all colors by 1 minus the source alpha value.
++ *
++ * @type {number}
++ * @constant
++ */
++const OneMinusSrcAlphaFactor = 205;
++
++/**
++ * Multiplies all colors by the destination alpha value.
++ *
++ * @type {number}
++ * @constant
++ */
++const DstAlphaFactor = 206;
++
++/**
++ * Multiplies all colors by `1` minus the destination alpha value.
++ *
++ * @type {number}
++ * @constant
++ */
++const OneMinusDstAlphaFactor = 207;
++
++/**
++ * Multiplies all colors by the destination color.
++ *
++ * @type {number}
++ * @constant
++ */
++const DstColorFactor = 208;
++
++/**
++ * Multiplies all colors by `1` minus each destination color.
++ *
++ * @type {number}
++ * @constant
++ */
++const OneMinusDstColorFactor = 209;
++
++/**
++ * Multiplies the RGB colors by the smaller of either the source alpha
++ * value or the value of `1` minus the destination alpha value. The alpha
++ * value is multiplied by `1`.
++ *
++ * @type {number}
++ * @constant
++ */
++const SrcAlphaSaturateFactor = 210;
++
++/**
++ * Multiplies all colors by a constant color.
++ *
++ * @type {number}
++ * @constant
++ */
++const ConstantColorFactor = 211;
++
++/**
++ * Multiplies all colors by `1` minus a constant color.
++ *
++ * @type {number}
++ * @constant
++ */
++const OneMinusConstantColorFactor = 212;
++
++/**
++ * Multiplies all colors by a constant alpha value.
++ *
++ * @type {number}
++ * @constant
++ */
++const ConstantAlphaFactor = 213;
++
++/**
++ * Multiplies all colors by 1 minus a constant alpha value.
++ *
++ * @type {number}
++ * @constant
++ */
++const OneMinusConstantAlphaFactor = 214;
++
++/**
++ * Never pass.
++ *
++ * @type {number}
++ * @constant
++ */
++const NeverDepth = 0;
++
++/**
++ * Always pass.
++ *
++ * @type {number}
++ * @constant
++ */
++const AlwaysDepth = 1;
++
++/**
++ * Pass if the incoming value is less than the depth buffer value.
++ *
++ * @type {number}
++ * @constant
++ */
++const LessDepth = 2;
++
++/**
++ * Pass if the incoming value is less than or equal to the depth buffer value.
++ *
++ * @type {number}
++ * @constant
++ */
++const LessEqualDepth = 3;
++
++/**
++ * Pass if the incoming value equals the depth buffer value.
++ *
++ * @type {number}
++ * @constant
++ */
++const EqualDepth = 4;
++
++/**
++ * Pass if the incoming value is greater than or equal to the depth buffer value.
++ *
++ * @type {number}
++ * @constant
++ */
++const GreaterEqualDepth = 5;
++
++/**
++ * Pass if the incoming value is greater than the depth buffer value.
++ *
++ * @type {number}
++ * @constant
++ */
++const GreaterDepth = 6;
++
++/**
++ * Pass if the incoming value is not equal to the depth buffer value.
++ *
++ * @type {number}
++ * @constant
++ */
++const NotEqualDepth = 7;
++
++/**
++ * Multiplies the environment map color with the surface color.
++ *
++ * @type {number}
++ * @constant
++ */
++const MultiplyOperation = 0;
++
++/**
++ * Uses reflectivity to blend between the two colors.
++ *
++ * @type {number}
++ * @constant
++ */
++const MixOperation = 1;
++
++/**
++ * Adds the two colors.
++ *
++ * @type {number}
++ * @constant
++ */
++const AddOperation = 2;
++
++/**
++ * No tone mapping is applied.
++ *
++ * @type {number}
++ * @constant
++ */
++const NoToneMapping = 0;
++
++/**
++ * Linear tone mapping.
++ *
++ * @type {number}
++ * @constant
++ */
++const LinearToneMapping = 1;
++
++/**
++ * Reinhard tone mapping.
++ *
++ * @type {number}
++ * @constant
++ */
++const ReinhardToneMapping = 2;
++
++/**
++ * Cineon tone mapping.
++ *
++ * @type {number}
++ * @constant
++ */
++const CineonToneMapping = 3;
++
++/**
++ * ACES Filmic tone mapping.
++ *
++ * @type {number}
++ * @constant
++ */
++const ACESFilmicToneMapping = 4;
++
++/**
++ * Custom tone mapping.
++ *
++ * Expects a custom implementation by modifying shader code of the material's fragment shader.
++ *
++ * @type {number}
++ * @constant
++ */
++const CustomToneMapping = 5;
++
++/**
++ * AgX tone mapping.
++ *
++ * @type {number}
++ * @constant
++ */
++const AgXToneMapping = 6;
++
++/**
++ * Neutral tone mapping.
++ *
++ * Implementation based on the Khronos 3D Commerce Group standard tone mapping.
++ *
++ * @type {number}
++ * @constant
++ */
++const NeutralToneMapping = 7;
++
++/**
++ * The skinned mesh shares the same world space as the skeleton.
++ *
++ * @type {string}
++ * @constant
++ */
++const AttachedBindMode = 'attached';
++
++/**
++ * The skinned mesh does not share the same world space as the skeleton.
++ * This is useful when a skeleton is shared across multiple skinned meshes.
++ *
++ * @type {string}
++ * @constant
++ */
++const DetachedBindMode = 'detached';
++
++/**
++ * Maps textures using the geometry's UV coordinates.
++ *
++ * @type {number}
++ * @constant
++ */
++const UVMapping = 300;
++
++/**
++ * Reflection mapping for cube textures.
++ *
++ * @type {number}
++ * @constant
++ */
++const CubeReflectionMapping = 301;
++
++/**
++ * Refraction mapping for cube textures.
++ *
++ * @type {number}
++ * @constant
++ */
++const CubeRefractionMapping = 302;
++
++/**
++ * Reflection mapping for equirectangular textures.
++ *
++ * @type {number}
++ * @constant
++ */
++const EquirectangularReflectionMapping = 303;
++
++/**
++ * Refraction mapping for equirectangular textures.
++ *
++ * @type {number}
++ * @constant
++ */
++const EquirectangularRefractionMapping = 304;
++
++/**
++ * Reflection mapping for PMREM textures.
++ *
++ * @type {number}
++ * @constant
++ */
++const CubeUVReflectionMapping = 306;
++
++/**
++ * The texture will simply repeat to infinity.
++ *
++ * @type {number}
++ * @constant
++ */
++const RepeatWrapping = 1000;
++
++/**
++ * The last pixel of the texture stretches to the edge of the mesh.
++ *
++ * @type {number}
++ * @constant
++ */
++const ClampToEdgeWrapping = 1001;
++
++/**
++ * The texture will repeats to infinity, mirroring on each repeat.
++ *
++ * @type {number}
++ * @constant
++ */
++const MirroredRepeatWrapping = 1002;
++
++/**
++ * Returns the value of the texture element that is nearest (in Manhattan distance)
++ * to the specified texture coordinates.
++ *
++ * @type {number}
++ * @constant
++ */
++const NearestFilter = 1003;
++
++/**
++ * Chooses the mipmap that most closely matches the size of the pixel being textured
++ * and uses the `NearestFilter` criterion (the texel nearest to the center of the pixel)
++ * to produce a texture value.
++ *
++ * @type {number}
++ * @constant
++ */
++const NearestMipmapNearestFilter = 1004;
++const NearestMipMapNearestFilter = 1004; // legacy
++
++/**
++ * Chooses the two mipmaps that most closely match the size of the pixel being textured and
++ * uses the `NearestFilter` criterion to produce a texture value from each mipmap.
++ * The final texture value is a weighted average of those two values.
++ *
++ * @type {number}
++ * @constant
++ */
++const NearestMipmapLinearFilter = 1005;
++const NearestMipMapLinearFilter = 1005; // legacy
++
++/**
++ * Returns the weighted average of the four texture elements that are closest to the specified
++ * texture coordinates, and can include items wrapped or repeated from other parts of a texture,
++ * depending on the values of `wrapS` and `wrapT`, and on the exact mapping.
++ *
++ * @type {number}
++ * @constant
++ */
++const LinearFilter = 1006;
++
++/**
++ * Chooses the mipmap that most closely matches the size of the pixel being textured and uses
++ * the `LinearFilter` criterion (a weighted average of the four texels that are closest to the
++ * center of the pixel) to produce a texture value.
++ *
++ * @type {number}
++ * @constant
++ */
++const LinearMipmapNearestFilter = 1007;
++const LinearMipMapNearestFilter = 1007; // legacy
++
++/**
++ * Chooses

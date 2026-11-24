@@ -1,0 +1,27 @@
+407775f3adf040d9a01396e13d9656f69067c4f5
+Tue Nov 10 20:34:51 2026 -0500
+Fix retired knowledge invocation and restore build lock safety
+
+Retire R-3540 and replace R-1058's deleted knowledge citation with
+its kept roster check. Remove the Windows test's three retired-command
+executions and their unused rebuild/state helpers.
+
+Return usage with exit 1 for unknown commands and exit 0 for help.
+Name the sources problem in query's incomplete-refresh warning.
+No production callers change: the CLI exit contract changes only for
+unknown commands; repository callers of that retired command are gone.
+
+Replace the inaccurate R-894 claim with R-4053 through R-4058.
+Restore live-owner, dead-owner, exclusion, orphan-sweep and concurrent
+build coverage through build(). History 7c6e4f47 records the observed
+reclaim race behind the latter checks. Keep the winner alive through
+all race decisions rather than relying on a timed hold.
+
+Declare manual CLI/warning contracts in R-4059 through R-4061.
+Correct stale hook comments and the named FEAT-003 bug notes.
+
+Validation: knowledge tests 190 pass, 0 fail, 1 skip; build-busy alone
+13 pass; code-map-launch alone 7 pass; Windows exec test skips off Windows.
+Requirements trace/tree, check:lane, readme:check and map:check pass.
+Manual unknown/retired command, all help forms and broken-sources checks pass.
+

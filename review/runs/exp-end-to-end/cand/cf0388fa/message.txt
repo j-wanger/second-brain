@@ -1,0 +1,15 @@
+cf0388fa4603270febd847a6f3836fe0052c9c78
+Thu Nov 12 04:30:42 2026 -0500
+fix(setup): reserve startup headroom for the late-child launch check
+
+R-2895 now exercises immediate and 2-second delayed wrapper startup.
+Derive the late child delay nearer the poll, keeping the sealed 6-second allowance.
+Add a test-only wrapper delay; observeParentKill forwards it and its R-2895 caller uses it.
+Other observeParentKill callers keep zero-delay defaults; return values are unchanged.
+
+Record unresolved R-2133 relay-signalled lock-cleanup evidence without changing timing.
+
+Validation: original timing passes at delay 0 and fails at 2000 ms; fixed timing passes both.
+A default-poll-only start-wait mutation still fails R-2895.
+Green: pi-launch-limits (19 pass, 2 skip), check:lane, local macOS install-check.
+

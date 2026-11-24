@@ -1,0 +1,557 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 1633fa49..b2922db5 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -1217,7 +1217,7 @@ Purpose: Preserve the tally and log contracts, refuse unsafe output destinations
+ ## FEAT-008 · Integrate and clean up reviewed changes
+ Purpose: Check merge prerequisites, integrate only changes every reviewer accepted, and remove only safe completed worktrees.
+ Status: active
+-Also applies: R-705, R-708, R-717, R-969, R-992, R-1008, R-3960, R-3961, R-3962, R-3963, R-3964
++Also applies: R-705, R-708, R-717, R-969, R-992, R-1008, R-3960, R-3961, R-3963, R-3964
+ Artifact: A-009 · main branch · git ref: refs/heads/main · land: packages/nana-pack/bin/nana-land.mjs
+ Artifact: A-059 · CI run records · clone store: <git common dir>/nana/ci-runs · land: packages/nana-pack/lib/suite-records.mjs
+ Read by: A-059 · code: packages/nana-pack/lib/main-ci.mjs
+@@ -1233,8 +1233,8 @@ Reads: A-022 · packages/nana-pack/bin/nana-land.mjs, packages/nana-pack/lib/lan
+ | R-3993 | WHEN a lane run ends red, nana-ci-wait shall name each failed job and the failing test paths found on its job-log FAIL lines. | implemented | `packages/nana-pack/tests/ci-wait.test.mjs::M8: red lane jobs print FAIL paths across line endings` |
+ | R-3994 | WHEN nana-main-ci --wait selects an explicit SHA or local main tip, it shall await every main push workflow at that SHA under the lane wait deadline, rerun each red leg once at that commit, and report green only after successful reruns and the main report. | implemented | `packages/nana-pack/tests/ci-wait.test.mjs::M9: main wait covers every workflow retries red once and reports persistent red` |
+ | R-3995 | WHEN a main leg passes its retry, the waiter shall record each failing file as a flake in the clone CI records and name files with two distinct flake records as needing a fix lane. | implemented | `packages/nana-pack/tests/ci-wait.test.mjs::M10: successful main retries retain per-file flakes and repeated files need a fix lane` |
+-| R-3935 | WHEN a feature PR conflicts only in the generated land paths, ci-wait shall accept readiness and report the exact tip push run. | implemented | `packages/nana-pack/tests/lane-push-ci.test.mjs::M1: generated-only conflicts wait for exact tip push CI across line transports` |
+-| R-3936 | WHEN any other path conflicts or conflict inspection fails, ci-wait shall refuse with the existing conflict remedy before waiting. | implemented | `packages/nana-pack/tests/lane-push-ci.test.mjs::M2: real conflicts and failed inspection refuse before a run wait` |
++| R-3935 | WHEN a feature PR conflicts only in the generated land paths, ci-wait shall accept readiness and report the exact tip push run. | retired | gen-files lane: generated outputs are untracked and every conflicting PR refuses readiness. |
++| R-3936 | WHEN a PR is CONFLICTING, ci-wait shall refuse with the conflict remedy before waiting or invoking git. | implemented | `packages/nana-pack/tests/lane-push-ci.test.mjs::M2: conflicting PRs refuse without git inspection or a run wait` |
+ | R-3937 | WHEN generated-only conflicts have passing tip push CI, nana-land shall regenerate and clean-merge using the accepted review without new CI or a local suite. | retired | Replaced by R-3960–R-3964: merge in the lane and test that tip. |
+ | R-3938 | Same-repository feature PRs shall skip duplicate jobs while their feature pushes execute CI. | implemented | `packages/nana-pack/tests/lane-push-ci.test.mjs::M4: feature pushes execute while same-repository feature PR duplicates skip` |
+ | R-3939 | Main pushes shall retain all suite shards, install checks, release shard prerequisites and required Windows job gates. | implemented | `packages/nana-pack/tests/lane-push-ci.test.mjs::M5: main retains all legs release prerequisites and required Windows gates` |
+@@ -1279,7 +1279,7 @@ Reads: A-022 · packages/nana-pack/bin/nana-land.mjs, packages/nana-pack/lib/lan
+ | R-976 | The land merge command shall accept only plain ancestor-or-equal reviewed commits with a verified version-2 LAND round for the exact item and revision. | implemented | `packages/nana-pack/tests/land.test.mjs::a reviewed SHA must be ancestor of the source tip and match a LAND record`, `packages/nana-pack/tests/land.test.mjs::uncovered integration commits are refused and named`, `packages/nana-pack/tests/land.test.mjs::main commits outside the reviewed ancestry are not reported as unreviewed`, `packages/nana-pack/tests/land.test.mjs::a LAND round for another item does not authorize this item`, `packages/nana-pack/tests/land.test.mjs::a LAND commit outside the source tip ancestry is refused`, `packages/nana-pack/tests/land.test.mjs::snapshot review revisions are never accepted as plain reviewed commits`, `packages/nana-pack/tests/land.test.mjs::drifted LAND round cannot authorize a merge`, `packages/nana-pack/tests/land.test.mjs::a matching-item LAND round for a different revision cannot authorize a merge`, `packages/nana-pack/tests/land.test.mjs::runLand requires verified reviews` |
+ | R-977 | The land merge command shall run the supplied suite in the source tree when CI cannot stand in on the fast-forward path (R-3430 to R-3432), then recheck immediately before merging that main is clean and on main with HEAD equal to captured main HEAD, run one ff-only merge of the tip containing captured main, and require main to remain current with its ref at the landed commit and clean tracked state before a success report; detected branch switches during merge prevent a success report, while a switch between the final check and merge is not defended. | implemented | `packages/nana-pack/tests/land-merge.test.mjs::successful land updates main checkout files and leaves tracked state clean`, `packages/nana-pack/tests/land-merge.test.mjs::untracked collision refuses land without changing main`, `packages/nana-pack/tests/land-merge.test.mjs::branch switch at merge invocation refuses without a success report`, `packages/nana-pack/tests/land-merge.test.mjs::suite command runs in the source tree`, `packages/nana-pack/tests/land-merge.test.mjs::suite failure leaves main unchanged and prints no success report`, `packages/nana-pack/tests/land-merge.test.mjs::main advancing during suite refuses before merge`, `packages/nana-pack/tests/land-merge.test.mjs::a suite killed by signal refuses and names a nonzero exit` |
+ | R-978 | WHERE an exemption is supplied, the land merge command shall require a nonblank reason and record its trimmed value in the success archive stub instead of requiring reviews. | retired | retired 2026-10-10: the owner ruled that nothing reaches main unless an independent reviewer accepted it; the exemption is removed (R-1003). |
+-| R-1002 | IF any lane-authored commit the land merge command would add to main lacks named reviewed ancestry or computed lane-merge coverage (R-3960–R-3962), THEN the command shall refuse without merging, naming each such commit. | implemented | `packages/nana-pack/tests/land.test.mjs::uncovered integration commits are refused and named` |
++| R-1002 | IF any lane-authored commit the land merge command would add to main lacks named reviewed ancestry or computed lane-merge coverage (R-3960–R-3961), THEN the command shall refuse without merging, naming each such commit. | implemented | `packages/nana-pack/tests/land.test.mjs::uncovered integration commits are refused and named` |
+ | R-1003 | The land merge command shall accept only `--tree`, `--main`, `--suite` and `--reviewed`, refusing any other option by name before running git. | implemented | `packages/nana-pack/tests/land-merge.test.mjs::unknown land options, including either exemption placement, are named before git runs` |
+ | R-1004 | IF any verified round record in the source repository, under any item, for a named reviewed revision or a working-state snapshot of that commit, carries a verdict field whose value is not LAND, an empty value included, THEN the land merge command shall refuse without merging, naming each such record. | implemented | `packages/nana-pack/tests/land.test.mjs::a verified SEND-BACK for another item at the commit refuses land`, `packages/nana-pack/tests/land.test.mjs::a verified SEND-BACK at a working-state snapshot refuses land`, `packages/nana-pack/tests/land.test.mjs::an explicit empty verdict beside LAND refuses land`, `packages/nana-pack/tests/land.test.mjs::a legacy round without verdict does not block a version-2 LAND`, `packages/nana-pack/tests/land.test.mjs::an unverified SEND-BACK beside LAND does not block land` |
+ | R-1005 | The land merge command shall take a second reading of the round records after CI stands in or the local suite passes, under the review ledger's lock, hold that lock through the ff-only merge, and apply R-976, R-1004, R-1006 and R-1011 to that reading. | implemented | `packages/nana-pack/tests/land.test.mjs::final review reading, rechecks and ff-only merge run inside one ledger lock`, `packages/nana-pack/tests/land.test.mjs::a verified SEND-BACK written by the suite refuses before merge` |
+@@ -1304,7 +1304,7 @@ Reads: A-022 · packages/nana-pack/bin/nana-land.mjs, packages/nana-pack/lib/lan
+ | R-3431 | IF passing CI lacks that full-suite proof (macOS proof for nana-pi lanes on Windows seats) or its record read fails or exceeds its budget, THEN nana-land shall run the local suite once and print `suite: local` with the reason, accepting a carried earlier-attempt leg on a successful failed-jobs-only rerun. | implemented | `packages/nana-pack/tests/land-ci-suite.test.mjs::R-3431: unproven full-suite CI falls back once, while a carried rerun leg qualifies`; FEAT-008. |
+ | R-3688 | WHEN main has moved and an accepted tip has passing CI proving its suite, nana-land shall land its eligible clean merge with parents tip then captured main, without merge-tip CI, review or local suite, reporting all three revisions and a landed end record; a tip already contained by descendant main is refused unchanged. | retired | Replaced by R-3960–R-3964: no land-side merge commit. |
+ | R-3689 | WHEN a supported textual merge is clean, nana-land shall preserve independent expected content for separate hunks, rename/edit and main-added files, matching an ordinary git merge. | implemented | `packages/nana-pack/tests/land-clean-merge.test.mjs::M2: clean merge content matches literals and an independent ordinary merge` |
+-| R-3691 | IF git reports a merge conflict outside the sealed generated paths, THEN nana-land shall refuse naming conflicting paths and the merge-review-CI remedy without changing checkouts or refs or running the suite; conflicts only in contract paths are resolved by regeneration. | implemented | `packages/nana-pack/tests/land-clean-merge.test.mjs::M4: conflict names paths and the merge-review-CI remedy before any CI read` |
++| R-3691 | IF git reports any merge conflict, THEN nana-land shall refuse computed merge coverage naming conflicting paths and the merge-review-CI remedy without changing checkouts or refs or running the suite. | implemented | `packages/nana-pack/tests/land-clean-merge.test.mjs::M4: conflict names paths and the merge-review-CI remedy before any CI read` |
+ | R-3690 | IF any path changed on either side, including rename sources and destinations, has a merge attribute in either parent, attributes change, or git merge-tree fails or returns malformed output, THEN nana-land shall refuse naming the cause without changing checkouts or refs or running the suite. | implemented | `packages/nana-pack/tests/land-clean-merge.test.mjs::M3: unsupported attributes and malformed or failing merge-tree refuse unchanged`; `packages/nana-pack/tests/land-clean-merge.test.mjs::M10: rename destination merge driver refuses before merge-tree unchanged` |
+ | R-3692 | IF CI does not apply, cannot prove the suite, or proof paths change in the lane or main contribution, THEN the clean-merge path shall refuse naming the cause and contribution side without changing checkouts or refs or running the suite. | retired | Replaced by R-3960–R-3964: all moved-main tips refuse before CI. |
+ | R-3693 | IF a lane contains an uncovered authored commit or a merge with a hidden edit, THEN nana-land shall refuse naming it. | implemented | `packages/nana-pack/tests/land-clean-merge.test.mjs::M6: uncovered lane commits including a lane-authored merge remain refused` |
+@@ -1312,20 +1312,20 @@ Reads: A-022 · packages/nana-pack/bin/nana-land.mjs, packages/nana-pack/lib/lan
+ | R-3695 | WHEN a supported clean textual merge combines a renamed export with a new caller of the old export, nana-land shall land it under the accepted semantic-breakage policy limit. | retired | Replaced by R-3960–R-3964: CI runs on the lane merge. |
+ | R-3696 | The shared guidance, rendered AGENTS, pack README and dated ruling shall agree on the conflict-free merge exemption including generated files changed on both sides and rebuilt by their own generators, lane-authored later-commit coverage, supported semantics and stop-on-red checklist. | retired | Replaced by R-3960–R-3964: merge-tip CI with computed review coverage. |
+ | R-3828 | WHEN both parents change a contract output in separate hunks, nana-land shall land exact merged-tree generator bytes using only accepted-tip CI and review. | retired | Replaced by R-3960–R-3964: generated merges need merge-tip CI. |
+-| R-3829 | IF a both-sides clean generated change encounters generator failure, timeout or another file changed, THEN nana-land shall refuse with main unchanged. | implemented | `packages/nana-pack/tests/land-regenerate.test.mjs::both-sides clean generator failures timeout and scope changes refuse unchanged` |
+-| R-3830 | Nana-land shall compute ordinary-file clean separate-hunk trees and refuse textual conflicts outside generated paths. | implemented | `packages/nana-pack/tests/land-clean-merge.test.mjs::M2: clean merge content matches literals and an independent ordinary merge`; `packages/nana-pack/tests/land-clean-merge.test.mjs::M4: conflict names paths and the merge-review-CI remedy before any CI read` |
+-| R-3831 | Nana-land shall preserve the existing generated-only conflict cases. | implemented | `packages/nana-pack/tests/land-regenerate.test.mjs::M1: generated-only conflicts land actual generator bytes and preserve the merged sources` |
++| R-3829 | IF a both-sides clean generated change encounters generator failure, timeout or another file changed, THEN nana-land shall refuse with main unchanged. | retired | gen-files lane removes land-side generation of untracked outputs. |
++| R-3830 | Nana-land shall compute clean separate-hunk trees and refuse every textual conflict. | implemented | `packages/nana-pack/tests/land-clean-merge.test.mjs::M2: clean merge content matches literals and an independent ordinary merge`; `packages/nana-pack/tests/land-clean-merge.test.mjs::M4: conflict names paths and the merge-review-CI remedy before any CI read` |
++| R-3831 | Nana-land shall preserve the existing generated-only conflict cases. | retired | gen-files lane removes land-side generation of untracked outputs. |
+ | R-3832 | The 2026-11-02 ruling shall include generated files changed on both sides and rebuilt by their generators in the no-conflict exemption. | retired | Replaced by R-3960–R-3964 and the 2026-11-09 ruling. |
+-| R-3833 | WHEN one generated output conflicts and the other changes cleanly on both sides, nana-land shall compute both independent generator outputs with non-generated content unchanged and no suite run. | implemented | `packages/nana-pack/tests/land-regenerate.test.mjs::mixed conflict and clean both-sides outputs land both generator oracles` |
+-| R-3834 | Nana-land shall compute regenerated trees for both sealed contract paths when their separate hunks merge textually. | implemented | `packages/nana-pack/tests/land-clean-merge.test.mjs::M11: separate-hunk generated changes land exact real-generator bytes` |
+-| R-3706 | WHEN only contract outputs conflict, nana-land shall compute a regenerated merge tree with unchanged non-contract content, passing generator checks and named regenerated paths. | implemented | `packages/nana-pack/tests/land-regenerate.test.mjs::M1: generated-only conflicts land actual generator bytes and preserve the merged sources` |
+-| R-3707 | WHEN a non-contract path conflicts, including a rename destination, nana-land shall refuse unchanged; a contract modify/delete conflict remains eligible for regeneration. | implemented | `packages/nana-pack/tests/land-regenerate.test.mjs::M2: non-contract and rename conflicts refuse while contract modify-delete regenerates` |
+-| R-3708 | IF a generator fails, times out or fails its post-write check, THEN nana-land shall refuse with generatorFailed or generatorCheck and remove its private temporary directory and index without pruning registrations. | implemented | `packages/nana-pack/tests/land-regenerate.test.mjs::M3: failed timed-out and post-write checks refuse and remove only owned temporary state` |
+-| R-3709 | Nana-land shall refuse with generatorScope naming non-contract tracked, index-only, untracked or ignored changes and reject generator output paths outside the contract or source roots outside its temporary directory before execution. | implemented | `packages/nana-pack/tests/land-regenerate.test.mjs::M4: scope guard catches tracked index-only untracked ignored and configured escapes` |
+-| R-3710 | Nana-land shall run contract argv through Node without a shell or npm and replace generated conflict decoys with generator output. | implemented | `packages/nana-pack/tests/land-regenerate.test.mjs::M5: sealed Node argv ignores npm scripts and replaces decoys across line transports` |
+-| R-3711 | Nana-land shall seal the two generated paths, their Node write/check argv, a 30000 ms per-command limit and generatorFailed, generatorCheck and generatorScope refusal vocabulary in land-config with provenance. | implemented | `packages/nana-pack/tests/land-regenerate.test.mjs::M6: generator contract argv timeout and refusal vocabulary are sealed` |
++| R-3833 | WHEN one generated output conflicts and the other changes cleanly on both sides, nana-land shall compute both independent generator outputs with non-generated content unchanged and no suite run. | retired | gen-files lane removes land-side generation of untracked outputs. |
++| R-3834 | Nana-land shall compute regenerated trees for both sealed contract paths when their separate hunks merge textually. | retired | gen-files lane removes land-side generation of untracked outputs. |
++| R-3706 | WHEN only contract outputs conflict, nana-land shall compute a regenerated merge tree with unchanged non-contract content, passing generator checks and named regenerated paths. | retired | gen-files lane removes land-side generation of untracked outputs. |
++| R-3707 | WHEN a non-contract path conflicts, including a rename destination, nana-land shall refuse unchanged; a contract modify/delete conflict remains eligible for regeneration. | retired | gen-files lane removes land-side generation of untracked outputs; R-3691 covers all conflicts. |
++| R-3708 | IF a generator fails, times out or fails its post-write check, THEN nana-land shall refuse with generatorFailed or generatorCheck and remove its private temporary directory and index without pruning registrations. | retired | gen-files lane removes land-side generation of untracked outputs. |
++| R-3709 | Nana-land shall refuse with generatorScope naming non-contract tracked, index-only, untracked or ignored changes and reject generator output paths outside the contract or source roots outside its temporary directory before execution. | retired | gen-files lane removes land-side generation of untracked outputs. |
++| R-3710 | Nana-land shall run contract argv through Node without a shell or npm and replace generated conflict decoys with generator output. | retired | gen-files lane removes land-side generation of untracked outputs. |
++| R-3711 | Nana-land shall seal the two generated paths, their Node write/check argv, a 30000 ms per-command limit and generatorFailed, generatorCheck and generatorScope refusal vocabulary in land-config with provenance. | retired | gen-files lane removes land-side generation of untracked outputs. |
+ | R-3712 | The shared guidance, rendered AGENTS, pack README and ruling shall state that a generated file the land contract names, changed on both sides and rebuilt by its own generator, counts as no conflict. | retired | Replaced by R-3960–R-3964: regenerated trees establish review coverage, not a CI exemption. |
+-| R-3697 | Nana-land shall seal its computed-merge refusal vocabulary, lane remedy, conflict-name cap of 10 and Git settings for no renormalization, built-in text merging and rename detection, plus generated-path policy, in land-config with provenance. | implemented | `packages/nana-pack/tests/land-clean-merge.test.mjs::seal: clean-merge vocabulary and conflict-name cap are declared once`; `packages/nana-pack/tests/land-clean-merge.test.mjs::M11: separate-hunk generated changes land exact real-generator bytes` |
++| R-3697 | Nana-land shall seal its computed-merge refusal vocabulary, lane remedy, conflict-name cap of 10 and Git settings for no renormalization, built-in text merging and rename detection in land-config with provenance. | implemented | `packages/nana-pack/tests/land-clean-merge.test.mjs::seal: clean-merge vocabulary and conflict-name cap are declared once` |
+ | R-3432 | IF the captured-main-to-tip diff names `.github/workflows/` or `scripts/test.mjs`, THEN nana-land shall run the local suite on the fast-forward path with reason `the lane changes the CI workflow or test runner`, but not for other scripts; a source tip not containing main refuses under R-3963. | implemented | `packages/nana-pack/tests/land-ci-suite.test.mjs::R-3432: changed workflow or runner forces local coverage, but other scripts do not`, `packages/nana-pack/tests/land-ci-suite.test.mjs::seal: CI suite prefix, fallback paths and one run-list retry are declared once`; FEAT-008. |
+ | R-3434 | IF CI applies but cannot be read, has no run, or has an unfinished or unsuccessful newest run, THEN nana-land shall refuse before any suite, retrying a nonzero run-list exit once but never a timeout or spawn error. | implemented | `packages/nana-pack/tests/land-ci-suite.test.mjs::R-3434: unreadable, absent, unfinished and unsuccessful CI refuse before any suite`, `packages/nana-pack/tests/land-ci-suite.test.mjs::seal: CI suite prefix, fallback paths and one run-list retry are declared once`; FEAT-008. |
+ | R-3435 | WHEN a land reaches its suite decision, its end record shall name ci or local and the local reason, with no-CI lands local and skipped, every reader showing suite ci for CI lands, zero local suite minutes in their lane totals, and old records rendering unchanged. | implemented | `packages/nana-pack/tests/land-ci-suite.test.mjs::R-3435: land readers distinguish CI, local and legacy suite times without changing old lines`, `packages/nana-pack/tests/land-ci-suite.test.mjs::seal: CI suite prefix, fallback paths and one run-list retry are declared once`; FEAT-008. |
+@@ -3072,7 +3072,7 @@ Reads: A-009 · packages/nana-pack/lib/suite-records.mjs
+ | R-3967 | Every rule removed from the shared working section shall have a named seat-side home or a deletion reason in the lane report. | untested | Manual M3 table in the agents-trim lane report; reviewer verifies against the diff. |
+ | R-3960 | WHEN a lane merges main into a covered first parent with the computed clean-merge tree and passing merge-tip CI, nana-land shall fast-forward to that merge without new review. | implemented | `packages/nana-pack/tests/land-merge.test.mjs::M1: exact lane merges are covered and land with merge-tip CI` |
+ | R-3961 | WHEN a lane merge hides an edit beyond the computed clean-merge tree, nana-land shall refuse naming the uncovered merge commit. | implemented | `packages/nana-pack/tests/land-merge.test.mjs::M2: a hidden merge edit is uncovered and named` |
+-| R-3962 | WHEN a lane merge resolves only generated-file conflicts with the computed regenerated tree over a covered first parent and a second parent in main history, nana-land shall count that merge as covered. | implemented | `packages/nana-pack/tests/land-merge.test.mjs::M3: a generated-conflict lane merge is covered after regeneration` |
++| R-3962 | WHEN a lane merge resolves only generated-file conflicts with the computed regenerated tree over a covered first parent and a second parent in main history, nana-land shall count that merge as covered. | retired | gen-files lane removes generated-conflict coverage; generated outputs are untracked. |
+ | R-3963 | WHEN main is not contained in the source tip, nana-land shall refuse with the merge-in-lane, push and CI remedy without changing main, retaining fast-forward lands otherwise. | implemented | `packages/nana-pack/tests/land-merge.test.mjs::M4: moved main refuses with lane merge remedy and unchanged refs` |
+ | R-3964 | The live ruling shall require merging main in the lane and CI on that merge rather than landing without CI. | implemented | `packages/nana-pack/tests/land-merge.test.mjs::M5: live land guidance requires lane merge CI and computed review coverage` |
+ | R-3928 | The one-time records move check shall protect folders named outside reviews and sessions by full path, folder name, expanded braces or a basename unique to one folder, and folders changed since 2026-11-01 including first-parent merge changes. | implemented | `packages/nana-pack/tests/records-move.test.mjs::M1: derive protections and reject missing or excess folders` |
+diff --git a/packages/nana-pack/bin/nana-land.mjs b/packages/nana-pack/bin/nana-land.mjs
+index a694142b..baa7ea42 100755
+--- a/packages/nana-pack/bin/nana-land.mjs
++++ b/packages/nana-pack/bin/nana-land.mjs
+@@ -9,7 +9,7 @@
+  */
+ import { spawnSync } from "node:child_process";
+ import { randomUUID } from "node:crypto";
+-import { realpathSync, readFileSync, lstatSync, mkdirSync, mkdtempSync, rmSync } from "node:fs";
++import { realpathSync } from "node:fs";
+ import os from "node:os";
+ import path from "node:path";
+ import { fileURLToPath } from "node:url";
+@@ -22,8 +22,7 @@ import { budgetedGh, keepLandCiRecords } from "../lib/land-ci-records.mjs";
+ import { readCiRecords } from "../lib/ci-records.mjs";
+ import { mainCi } from "../lib/main-ci.mjs";
+ import { CI_LANE_PLATFORM, CHILD_OUTPUT_MAX_BYTES, CI_HOST, CI_READ_TIMEOUT_MS, CI_RECORDS_BUDGET_MS, CI_RUN_LIST_RETRIES, SUITE_LINE_PREFIX, CI_REMOTE, CI_RUNS_PAGE_SIZE, CI_RUNS_PATH, CI_WORKFLOW_DIR, CI_ADVISORY_WORKFLOW, CI_DONE_STATUS, CI_PASS_CONCLUSION, TIP_DIGITS, LAND_NOTE_PREFIX, LAND_TIP_ENV } from "../lib/land-config.mjs";
+-import { CLEAN_MERGE_NAME_CAP, CLEAN_MERGE_GENERATED_PATHS, CLEAN_MERGE_GIT_CONFIG, CLEAN_MERGE_REMEDY, CLEAN_MERGE_REASONS } from "../lib/land-config.mjs";
+-import { GENERATOR_CONTRACT, GENERATOR_TIMEOUT_MS, GENERATOR_REASONS } from "../lib/land-config.mjs";
++import { CLEAN_MERGE_NAME_CAP, CLEAN_MERGE_GIT_CONFIG, CLEAN_MERGE_REMEDY, CLEAN_MERGE_REASONS } from "../lib/land-config.mjs";
+ import { CI_RECORDS_KEEP, CI_SLOW_SHARE } from "../lib/suite-records-config.mjs";
+ import { appendLandRecord, landCiWaitMs, landRecordsPath, readLandLedger, renderLandLaneLine, renderLandRecordLine } from "../lib/land-records.mjs";
+ import { LAND_LEDGER_READ_MAX_BYTES, LAND_REASON_MAX_CHARS, LAND_RECORD_LINE_PREFIX, LAND_RECORD_SCHEMA } from "../lib/land-records-config.mjs";
+@@ -53,72 +52,11 @@ const isAncestor = (runner, ancestor, descendent, cwd) => {
+ 	return r.status === 0;
+ };
+ 
+-const mergeRefusal = (reason, detail) => new Error(`${CLEAN_MERGE_REASONS[reason] ?? GENERATOR_REASONS[reason]}${detail ? `: ${detail}` : ""}; ${CLEAN_MERGE_REMEDY}`);
++const mergeRefusal = (reason, detail) => new Error(`${CLEAN_MERGE_REASONS[reason]}${detail ? `: ${detail}` : ""}; ${CLEAN_MERGE_REMEDY}`);
+ const objectId = (value) => /^(?:[0-9a-f]{40}|[0-9a-f]{64})$/i.test(value);
+ 
+-/** Guard generator configuration without loading or executing merged code. */
+-function guardGeneratorConfiguration(folder) {
+- const inside = file => {
+-  if (typeof file !== "string" || !file) throw new Error("invalid source root");
+-  let resolved = path.resolve(folder, file);
+-  // Resolve existing symlink ancestors even for a not-yet-created output or source root.
+-  const suffix = [];
+-  while (true) {
+-   try { lstatSync(resolved); break; }
+-   catch (error) { if (error.code !== "ENOENT") throw error; }
+-   suffix.unshift(path.basename(resolved)); const parent = path.dirname(resolved); if (parent === resolved) break; resolved = parent;
+-  }
+-  resolved = path.resolve(realpathSync(resolved), ...suffix);
+-  const relative = path.relative(realpathSync(folder), resolved);
+-  if (relative === ".." || relative.startsWith(`..${path.sep}`) || path.isAbsolute(relative)) throw new Error(`outside temporary tree: ${file}`);
+- };
+- try {
+-  const config = JSON.parse(readFileSync(path.join(folder, "code-map.config.json"), "utf8"));
+-  if (config.mapPath !== GENERATOR_CONTRACT[0].path) throw new Error(`code-map mapPath: ${config.mapPath}`);
+-  if (!Array.isArray(config.roots) || !config.roots.length) throw new Error("code-map roots missing");
+-  for (const root of config.roots) inside(typeof root === "string" ? root : root?.path);
+-  // requirements-tree has no external output configuration: its target is declared in its script.
+-  const source = readFileSync(path.join(folder, GENERATOR_CONTRACT[1].write[0]), "utf8");
+-  const target = /const\s+target\s*=\s*resolve\(REPO_ROOT,\s*["']([^"']+)["']\s*\)/.exec(source)?.[1];
+-  if (target !== GENERATOR_CONTRACT[1].path) throw new Error(`requirements-tree target: ${target ?? "unrecognized"}`);
+-  for (const entry of GENERATOR_CONTRACT) inside(entry.path);
+- } catch (error) { throw mergeRefusal("generatorScope", error.message); }
+-}
+-
+-/** Rebuild a merged tree in an unregistered checkout and a private index; cleanup owns only this temp folder. */
+-function regenerateTree(runGit, main, mergedTree, generatedPaths, { generatorContract, generatorTimeoutMs, runGenerator }) {
+- const folder = mkdtempSync(path.join(os.tmpdir(), "nana land generated-"));
+- const checkout = path.join(folder, "tree");
+- try {
+-  mkdirSync(checkout);
+-  const env = { ...process.env, GIT_DIR: git(runGit, main, "rev-parse", "--absolute-git-dir"), GIT_WORK_TREE: checkout, GIT_INDEX_FILE: path.join(folder, "index") };
+-  const privateGit = (_cwd, args) => spawnSync("git", ["-c", "core.autocrlf=false", "-c", "core.bare=false", ...args], { cwd: checkout, env, encoding: "utf8", maxBuffer: CHILD_OUTPUT_MAX_BYTES });
+-  const run = (...args) => git(privateGit, checkout, ...args);
+-  run("read-tree", mergedTree); run("checkout-index", "--all", "--force");
+-  guardGeneratorConfiguration(checkout);
+-  const command = (argv, reason) => {
+-   const result = runGenerator(argv, checkout, { env, shell: false, timeout: generatorTimeoutMs, encoding: "utf8", maxBuffer: CHILD_OUTPUT_MAX_BYTES });
+-   // Diagnostics (including HEAD-based deliverable notes) do not validate the merged tree.
+-   if (result.error || result.status !== 0) throw mergeRefusal(reason, `${argv.join(" ")}: exit ${result.status ?? result.signal ?? result.error?.code ?? "unknown"}${resultText(result) ? `: ${resultText(result).slice(0, LAND_REASON_MAX_CHARS).trim()}` : ""}`);
+-  };
+-  for (const entry of generatorContract) if (generatedPaths.includes(entry.path)) command(entry.write, "generatorFailed");
+-  for (const entry of generatorContract) command(entry.check, "generatorCheck");
+-  const allowed = new Set(generatorContract.map(entry => entry.path));
+-  // Check worktree changes before staging: index-only changes are checked separately against mergedTree.
+-  const changed = run("diff", "--name-only", "-z").split("\0").filter(Boolean);
+-  const untracked = run("ls-files", "--others", "-z").split("\0").filter(Boolean); // includes ignored files
+-  const outside = [...changed, ...untracked].filter(file => !allowed.has(file));
+-  if (outside.length) throw mergeRefusal("generatorScope", `generator changed non-generated file: ${outside.join(", ")}`);
+-  run("add", "--", ...generatorContract.map(entry => entry.path));
+-  const finalTree = run("write-tree");
+-  const treeChanges = run("diff", "--no-renames", "--name-only", "-z", mergedTree, finalTree).split("\0").filter(Boolean).filter(file => !allowed.has(file));
+-  if (treeChanges.length) throw mergeRefusal("generatorScope", `generator changed non-generated file: ${treeChanges.join(", ")}`);
+-  return finalTree;
+- } finally { rmSync(folder, { recursive: true, force: true }); }
+-}
+-
+-/** Compute an eligible textual or regenerated merge without touching a ref, shared index or checkout. */
+-export function cleanMergeTree(runGit, main, tip, capturedMain, generators) {
++/** Compute an eligible conflict-free textual merge without touching a ref, shared index or checkout. */
++export function cleanMergeTree(runGit, main, tip, capturedMain) {
+ 	const base = git(runGit, main, "merge-base", tip, capturedMain);
+ 	const changed = (from, to) => git(runGit, main, "diff", "--no-renames", "--name-only", "-z", from, to).split("\0").filter(Boolean);
+ 	const lanePaths = changed(base, tip), mainPaths = changed(base, capturedMain);
+@@ -148,10 +86,7 @@ export function cleanMergeTree(runGit, main, tip, capturedMain, generators) {
+ 		throw mergeRefusal("git", `exit ${result.status ?? result.signal ?? "unknown"}: ${String(result.stderr ?? result.error?.message ?? "malformed output").trim()}`);
+ 	}
+ 	const conflicts = result.status === 1 ? lines.slice(1) : [];
+-	if (conflicts.some(file => !GENERATOR_CONTRACT.some(entry => entry.path === file))) throw mergeRefusal("conflict", `${conflicts.slice(0, CLEAN_MERGE_NAME_CAP).join(", ")}${conflicts.length > CLEAN_MERGE_NAME_CAP ? ", …" : ""}`);
+-	if (generators?.inspectOnly) return { tree: lines[0], base, conflicts };
+-	const generated = [...new Set([...conflicts, ...CLEAN_MERGE_GENERATED_PATHS.filter(file => lanePaths.includes(file) && mainPaths.includes(file))])];
+-	if (generated.length) return { tree: regenerateTree(runGit, main, lines[0], generated, generators), base, regenerated: generated };
++	if (conflicts.length) throw mergeRefusal("conflict", `${conflicts.slice(0, CLEAN_MERGE_NAME_CAP).join(", ")}${conflicts.length > CLEAN_MERGE_NAME_CAP ? ", …" : ""}`);
+ 	return { tree: lines[0], base };
+ }
+ 
+@@ -186,7 +121,7 @@ function reviewedPairs(pairs) {
+ }
+ 
+ /** Run a fail-closed merge; process and state readers are injectable for controlled callers and tests. */
+-function runLandCore({ tree, main, suite, "fixes-red": fixesRed, reviewed = [], home = os.homedir(), runGit = gitDefault, runCommand = commandDefault, runGh = ghDefault({ timeoutMs: CI_READ_TIMEOUT_MS }), withReviewLedgerLock: lockReviews = withReviewLedgerLock, readReleaseStatus = releaseStatus, keepLandCiRecords: keepCiRecords = keepLandCiRecords, platform = process.platform, recordsNow = () => performance.now(), now = () => new Date(), generatorContract = GENERATOR_CONTRACT, generatorTimeoutMs = GENERATOR_TIMEOUT_MS, runGenerator = (argv, cwd, options) => spawnSync(process.execPath, argv, { ...options, cwd }), lifecycle }) {
++function runLandCore({ tree, main, suite, "fixes-red": fixesRed, reviewed = [], home = os.homedir(), runGit = gitDefault, runCommand = commandDefault, runGh = ghDefault({ timeoutMs: CI_READ_TIMEOUT_MS }), withReviewLedgerLock: lockReviews = withReviewLedgerLock, readReleaseStatus = releaseStatus, keepLandCiRecords: keepCiRecords = keepLandCiRecords, platform = process.platform, recordsNow = () => performance.now(), now = () => new Date(), lifecycle }) {
+ 	try {
+ 		tree = path.resolve(tree); main = path.resolve(main);
+ 		const repo = repoKeyOf(tree);
+@@ -226,7 +161,7 @@ function runLandCore({ tree, main, suite, "fixes-red": fixesRed, reviewed = [],
+ 			const parents = git(runGit, tree, "show", "-s", "--format=%P", sha).split(" ");
+ 			if (parents.length !== 2 || uncovered.has(parents[0]) || !isAncestor(runGit, parents[1], capturedMain, main)) continue;
+ 			try {
+-				const computed = cleanMergeTree(runGit, main, parents[0], parents[1], { generatorContract, generatorTimeoutMs, runGenerator });
++				const computed = cleanMergeTree(runGit, main, parents[0], parents[1]);
+ 				if (computed.tree === git(runGit, tree, "rev-parse", `${sha}^{tree}`)) uncovered.delete(sha);
+ 			} catch { /* Unsupported or conflicting trees never earn review coverage. */ }
+ 		}
+diff --git a/packages/nana-pack/lib/ci-wait.mjs b/packages/nana-pack/lib/ci-wait.mjs
+index 6d9590c6..2ba8de8b 100644
+--- a/packages/nana-pack/lib/ci-wait.mjs
++++ b/packages/nana-pack/lib/ci-wait.mjs
+@@ -3,11 +3,10 @@
+  * @purpose Wait immutable lane or main CI, diagnosing failures and recovering bounded cancellations or main reds.
+  * @inputs Origin repository, remote head and tip, injected git and gh, monotonic clock, sleep and tip workflow text.
+  * @outputs Readiness, run classifications and bounded waiter verdicts with failure files, supersession, flake, success and rerun lines.
+- * @effects process, network (through injected git and gh), disk (fetched refs, merge-tree objects and clone CI records); timer waits
++ * @effects process, network (through injected git and gh), disk (clone CI records); timer waits
+  * @errors Invalid evidence, API failures and expiry return named refusals, never success.
+  */
+ import { spawnSync } from 'node:child_process';
+-import { cleanMergeTree } from '../bin/nana-land.mjs';
+ import { ghDefault, ghEnvironment, ghResult } from './gh-runner.mjs';
+ import { githubRepoOf, judgeRuns } from './land-ci.mjs';
+ import { failedJobFiles, mainCi, recordMainFlakes } from './main-ci.mjs';
+@@ -70,25 +69,7 @@ export function ciReadiness(options={}) {
+    if(matches.length!==1 || body.length>=CI_RUNS_PAGE_SIZE) return {ok:false,message:`ambiguous open PRs for ${branch}: ${matches.map(p=>`#${p.number}`).join(', ')}; select one origin head PR`};
+    const p=matches[0];
+    if(p.headRefOid!==tip) return {ok:false,head:p.headRefOid,message:`PR #${p.number} head is ${p.headRefOid}, not ${tip}; push the tip`};
+-   if(p.mergeable==='CONFLICTING') {
+-    const refusal={ok:false,message:`PR #${p.number} conflicts with main; merge main into the lane; GitHub starts no CI for it`};
+-    if(!branch.startsWith('feat/')) return refusal;
+-    try {
+-     const cwd=options.cwd??process.cwd();
+-     const runGit=(root,args)=>{
+-      const left=b.remaining();if(left<1) throw expired();
+-      const settings={timeoutMs:Math.min(CI_READ_TIMEOUT_MS,left)};
+-      const r=options.runGit?options.runGit(root,args,settings):spawnSync('git',args,{cwd:root,encoding:'utf8',timeout:settings.timeoutMs,maxBuffer:CHILD_OUTPUT_MAX_BYTES});
+-      if(b.remaining()<1) throw expired();
+-      return r;
+-     };
+-     // Refresh the base rather than blessing a stale remote-tracking ref.
+-     const fetched=runGit(cwd,['fetch','--no-tags','--no-recurse-submodules','origin','+refs/heads/main:refs/remotes/origin/main']);
+-     if(fetched.error||fetched.status!==0) return refusal;
+-     cleanMergeTree(runGit,cwd,tip,'refs/remotes/origin/main',{inspectOnly:true});
+-     return {ok:true,pr:p};
+-    } catch {return refusal;}
+-   }
++   if(p.mergeable==='CONFLICTING') return {ok:false,message:`PR #${p.number} conflicts with main; merge main into the lane; GitHub starts no PR CI for it`};
+    if(p.mergeable==='MERGEABLE') return {ok:true,pr:p};
+    if(p.mergeable!=='UNKNOWN') throw new Error(`PR #${p.number} has unreadable mergeability`);
+    if(i+1===reads) return {ok:false,unknown:true,message:`PR #${p.number} mergeability is unknown; retry nana-ci-wait after GitHub computes it`};
+diff --git a/packages/nana-pack/lib/land-config.mjs b/packages/nana-pack/lib/land-config.mjs
+index 00454101..38da6a50 100644
+--- a/packages/nana-pack/lib/land-config.mjs
++++ b/packages/nana-pack/lib/land-config.mjs
+@@ -81,26 +81,14 @@ export const SUITE_CHANGED_REASON = "the lane changes the CI workflow or test ru
+ 
+ // chosen 2026-11-02 (R-3697, O2): name ten paths before eliding a long conflict list.
+ export const CLEAN_MERGE_NAME_CAP = 10;
+-// contract (R-3690, R-3697, plan Q3), chosen 2026-11-02: generated outputs need regeneration, not textual merging.
+-export const CLEAN_MERGE_GENERATED_PATHS = Object.freeze(["docs/code-map.md", "docs/requirements-tree.md"]);
+ // contract (R-3689, R-3697, A2), chosen 2026-11-02: repository settings cannot select a default custom driver or disable rename detection.
+ export const CLEAN_MERGE_GIT_CONFIG = Object.freeze(["merge.renormalize=false", "merge.default=text", "merge.renames=true"]);
+ // contract (R-3963), chosen 2026-11-09: test the merged result through existing lane CI.
+-export const CLEAN_MERGE_REMEDY = "run git merge main in the lane; for a generated-file conflict take main's side and rebuild with its generator; push, wait for that tip's CI, then land (other edits need review)";
++export const CLEAN_MERGE_REMEDY = "run git merge main in the lane; push, wait for that tip's CI, then land (conflict resolutions and other edits need review)";
+ export const CLEAN_MERGE_REASONS = Object.freeze({
+ 	conflict: "merge conflict", unsupported: "unsupported merge semantics", git: "git merge-tree failed",
+ });
+ 
+-// contract (R-3711, plan Revision 2), chosen 2026-11-02: only these generated outputs and direct Node argv qualify.
+-export const GENERATOR_CONTRACT = Object.freeze([
+- Object.freeze({ path: "docs/code-map.md", write: Object.freeze(["scripts/code-map.mjs", "--write"]), check: Object.freeze(["scripts/code-map.mjs", "--check"]) }),
+- Object.freeze({ path: "docs/requirements-tree.md", write: Object.freeze(["scripts/requirements-tree.mjs", "--write"]), check: Object.freeze(["scripts/requirements-tree.mjs", "--check"]) }),
+-]);
+-// chosen 2026-11-02 (R-3711): thirty seconds bounds each local generator command, without a shell or npm.
+-export const GENERATOR_TIMEOUT_MS = 30_000;
+-// contract (R-3711): independent vocabulary preserves the existing clean-merge seal.
+-export const GENERATOR_REASONS = Object.freeze({ generatorFailed: "generatorFailed", generatorCheck: "generatorCheck", generatorScope: "generatorScope" });
+-
+ // contract (R-3430, R-3431): one source line on a successful land.
+ export const SUITE_LINE_PREFIX = "suite:";
+ 
+diff --git a/packages/nana-pack/lib/test-packs-config.mjs b/packages/nana-pack/lib/test-packs-config.mjs
+index aa772494..67b35988 100644
+--- a/packages/nana-pack/lib/test-packs-config.mjs
++++ b/packages/nana-pack/lib/test-packs-config.mjs
+@@ -84,7 +84,6 @@ export const TEST_PACKS = Object.freeze({
+   "packages/nana-pack/tests/land-clean-merge.test.mjs": "main",
+   "packages/nana-pack/tests/land-merge.test.mjs": "main",
+   "packages/nana-pack/tests/land-records.test.mjs": "module",
+-  "packages/nana-pack/tests/land-regenerate.test.mjs": "module",
+   "packages/nana-pack/tests/land.test.mjs": "land",
+   "packages/nana-pack/tests/lane-checks.test.mjs": "module",
+   "packages/nana-pack/tests/lane-push-ci.test.mjs": "land",
+diff --git a/packages/nana-pack/tests/land-clean-merge.test.mjs b/packages/nana-pack/tests/land-clean-merge.test.mjs
+index 70b4e45d..f6068974 100644
+--- a/packages/nana-pack/tests/land-clean-merge.test.mjs
++++ b/packages/nana-pack/tests/land-clean-merge.test.mjs
+@@ -10,7 +10,7 @@ import assert from 'node:assert/strict';
+ import fs from 'node:fs';
+ import path from 'node:path';
+ import { check } from './profile-fixture.mjs';
+-import { cleanMergeFixture, executeCleanMerge, computeCleanMerge, mergeSnapshot, commit, git, gitRunner, reviewTip, regenerateFixture, separateGeneratedHunks } from './land-fixtures.mjs';
++import { cleanMergeFixture, executeCleanMerge, computeCleanMerge, mergeSnapshot, commit, git, gitRunner, reviewTip } from './land-fixtures.mjs';
+ import * as C from '../lib/land-config.mjs';
+ 
+ const unchanged = (f, before, out) => {
+@@ -99,19 +99,6 @@ await check('M10: rename destination merge driver refuses before merge-tree unch
+  assert.equal(merges, 0); assert.equal(out.calls.length, 0);
+ });
+ 
+-// req: R-3697, R-3834
+-await check('M11: separate-hunk generated changes land exact real-generator bytes', () => {
+- for (const file of C.CLEAN_MERGE_GENERATED_PATHS) {
+-  const f = regenerateFixture('m11', []);
+-  assert.equal(separateGeneratedHunks(f,[file]).status,0);
+-  const out = computeCleanMerge(f);
+-  assert.equal(out.code,0,out.text); assert.equal(out.suites,0);
+-  assert.equal(gitRunner(f.main,['show',`${out.tree}:${file}`]).stdout,f.expected[file]);
+-  assert(out.text.includes(file));
+- }
+- assert.deepEqual(C.CLEAN_MERGE_GENERATED_PATHS, ['docs/code-map.md', 'docs/requirements-tree.md']);
+-});
+-
+ // req: R-3963
+ await check('M12: descendant main already containing the accepted tip refuses unchanged', () => {
+  const f = cleanMergeFixture('m12');
+@@ -147,7 +134,7 @@ await check('M6: uncovered lane commits including a lane-authored merge remain r
+ // req: R-3697
+ await check('seal: clean-merge vocabulary and conflict-name cap are declared once', () => {
+  assert.equal(C.CLEAN_MERGE_NAME_CAP,10);
+- assert.equal(C.CLEAN_MERGE_REMEDY,"run git merge main in the lane; for a generated-file conflict take main's side and rebuild with its generator; push, wait for that tip's CI, then land (other edits need review)");
++ assert.equal(C.CLEAN_MERGE_REMEDY,"run git merge main in the lane; push, wait for that tip's CI, then land (conflict resolutions and other edits need review)");
+  assert.deepEqual(C.CLEAN_MERGE_GIT_CONFIG,['merge.renormalize=false','merge.default=text','merge.renames=true']);
+  assert.deepEqual(C.CLEAN_MERGE_REASONS,{
+   conflict:'merge conflict', unsupported:'unsupported merge semantics', git:'git merge-tree failed',
+diff --git a/packages/nana-pack/tests/land-fixtures.mjs b/packages/nana-pack/tests/land-fixtures.mjs
+index c678576d..139311ff 100644
+--- a/packages/nana-pack/tests/land-fixtures.mjs
++++ b/packages/nana-pack/tests/land-fixtures.mjs
+@@ -7,9 +7,8 @@
+  * @errors Git, review, and assertion failures escape to the calling test case.
+  */
+ import assert from "node:assert/strict";
+-import { execFileSync, spawnSync } from "node:child_process";
+-import { mkdirSync, writeFileSync, readFileSync, copyFileSync } from "node:fs";
+-import { fileURLToPath } from "node:url";
++import { execFileSync } from "node:child_process";
++import { mkdirSync, writeFileSync } from "node:fs";
+ import { readLandLedger, landRecordsPath } from "../lib/land-records.mjs";
+ import os from "node:os";
+ import path from "node:path";
+@@ -18,7 +17,6 @@ import { runLand, cleanMergeTree } from "../bin/nana-land.mjs";
+ import { admit, complete } from "../bin/review-round.mjs";
+ import { tmpDir } from "./tmp-dir.mjs";
+ import { CI_ARTIFACT_PREFIX } from "../lib/suite-records-config.mjs";
+-import * as landConfig from "../lib/land-config.mjs";
+ 
+ export const git = (cwd, ...args) => execFileSync("git", args[0] === 'clone' ? ['clone', '--config', 'core.autocrlf=false', ...args.slice(1)] : args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
+ 
+@@ -129,97 +127,19 @@ export function executeCleanMerge(f, { records = true, runs = [workflowRun({ pat
+ /** Merge main in the fixture lane, preserving review on the pre-merge first parent. */
+ export function mergeInLane(f) {
+  ensureCiReview(f);
+- const result = gitRunner(f.feature, ['merge', '--no-ff', '--no-edit', f.capturedMain]);
+- if (result.status !== 0) {
+-  const conflicts = git(f.feature, 'diff', '--name-only', '--diff-filter=U').split('\n').filter(Boolean);
+-  assert(conflicts.length && conflicts.every(file => landConfig.CLEAN_MERGE_GENERATED_PATHS.includes(file)), result.stderr);
+-  git(f.feature, 'checkout', '--theirs', '--', ...conflicts);
+-  git(f.feature, 'add', '--', ...conflicts);
+- }
+- for (const entry of landConfig.GENERATOR_CONTRACT) if (f.expected) {
+-  const generated = generatorRun(f.feature, entry.write); assert.equal(generated.status, 0, generated.stderr);
+- }
+- if (f.expected) git(f.feature, 'add', '--', ...landConfig.CLEAN_MERGE_GENERATED_PATHS);
+- if (result.status !== 0) git(f.feature, 'commit', '--no-edit');
+- else if (f.expected) git(f.feature, 'commit', '--amend', '--no-edit');
++ git(f.feature, 'merge', '--no-ff', '--no-edit', f.capturedMain);
+  f.tip = git(f.feature, 'rev-parse', 'HEAD');
+  return f;
+ }
+ 
+ /** Inspect merge eligibility without landing; coverage uses this same public tree computation. */
+-export function computeCleanMerge(f, { runGit = gitRunner, generatorContract = landConfig.GENERATOR_CONTRACT, generatorTimeoutMs = landConfig.GENERATOR_TIMEOUT_MS, runGenerator = (argv, cwd, options) => spawnSync(process.execPath, argv, { ...options, cwd }) } = {}) {
++export function computeCleanMerge(f, { runGit = gitRunner } = {}) {
+  try {
+-  const merged = cleanMergeTree(runGit, f.main, f.tip, f.capturedMain, { generatorContract, generatorTimeoutMs, runGenerator });
+-  return { code: 0, ...merged, text: merged.regenerated ? `regenerated: ${merged.regenerated.join(', ')}` : '', suites: 0, calls: [] };
++  const merged = cleanMergeTree(runGit, f.main, f.tip, f.capturedMain);
++  return { code: 0, ...merged, text: '', suites: 0, calls: [] };
+  } catch (error) { return { code: 1, text: error.message, suites: 0, calls: [] }; }
+ }
+ 
+-/** Copy the real generators and their literal relative-import closure, never seat scripts. */
+-export function copyGenerators(destination) {
+- const root = fileURLToPath(new URL('../../../', import.meta.url)), copied = new Set();
+- const copy = rel => {
+-  if (copied.has(rel)) return; copied.add(rel);
+-  const source = readFileSync(path.join(root, rel), 'utf8');
+-  mkdirSync(path.dirname(path.join(destination, rel)), {recursive:true});
+-  copyFileSync(path.join(root, rel), path.join(destination, rel));
+-  for (const match of source.matchAll(/(?:from\s*|import\s*\()\s*["'](\.[^"']+)["']/g)) {
+-   const dep = path.normalize(path.join(path.dirname(rel), match[1]));
+-   if (/\.(mjs|js|ts)$/.test(dep)) copy(dep);
+-  }
+- };
+- copy('scripts/code-map.mjs'); copy('scripts/requirements-tree.mjs');
+-}
+-
+-export const generatorRun = (cwd, argv, options = {}) => spawnSync(process.execPath, argv, {cwd, encoding:'utf8', timeout:landConfig.GENERATOR_TIMEOUT_MS, ...options});
+-export const fixtureModule = name => `/**\n * @module src/${name}.mjs\n * @purpose Declare ${name}.\n * @inputs none\n * @outputs A named value.\n * @effects none\n * @errors none\n */\nexport const ${name} = 1;\n`;
+-export const fixtureLedger = (main = false, lane = false) => `# CAP-01 · Fixture\nPurpose: Exercise merged rows.\n\n## FEAT-001 · Main\nPurpose: Hold main rows.\nStatus: active\n\n| ID | Requirement | Status | Evidence |\n|---|---|---|---|\n| R-001 | Base shall exist. | planned | |\n${main ? '| R-002 | Main shall exist. | planned | |\n' : ''}\n\n\n\n\n\n\n\n\n\n## FEAT-002 · Lane\nPurpose: Hold lane rows.\nStatus: active\n\n| ID | Requirement | Status | Evidence |\n|---|---|---|---|\n| R-003 | Lane base shall exist. | planned | |\n${lane ? '| R-004 | Lane shall exist. | planned | |\n' : ''}`;
+-
+-/** Real-generator conflicts with main-only tracked content and independently rendered output oracles. */
+-export function regenerateFixture(name, conflicts = ['docs/code-map.md', 'docs/requirements-tree.md']) {
+- const f = cleanMergeFixture(`regenerate-${name}`);
+- git(f.main, 'reset', '--hard', f.base); git(f.feature, 'reset', '--hard', f.base);
+- copyGenerators(f.main);
+- mkdirSync(path.join(f.main, 'src')); mkdirSync(path.join(f.main, 'docs'));
+- writeFileSync(path.join(f.main, 'src/base.mjs'), fixtureModule('base'));
+- writeFileSync(path.join(f.main, 'REQUIREMENTS.md'), fixtureLedger());
+- writeFileSync(path.join(f.main, 'code-map.config.json'), JSON.stringify({mapPath:'docs/code-map.md', roots:['src'], moduleExtensions:['.mjs'], packages:[{name:'fixture',prefix:''}], layers:[{id:'code', title:'Code', blurb:'Fixture', match:'.*'}]}));
+- writeFileSync(path.join(f.main, 'package.json'), JSON.stringify({scripts:{map:'node -e "process.exit(99)"'}}));
+- for (const script of ['code-map','requirements-tree']) assert.equal(generatorRun(f.main,[`scripts/${script}.mjs`,'--write']).status,0);
+- git(f.main,'add','.'); git(f.main,'commit','-m','generator base'); f.base=git(f.main,'rev-parse','HEAD');
+- git(f.feature,'reset','--hard', f.base);
+- // An ordinary clean merge supplies the independent non-contract tree and output oracle.
+- commit(f.feature,'src/lane.mjs',fixtureModule('lane'),'lane module');
+- commit(f.feature,'REQUIREMENTS.md',fixtureLedger(false,true),'lane row');
+- commit(f.main,'src/main.mjs',fixtureModule('main'),'main module');
+- commit(f.main,'REQUIREMENTS.md',fixtureLedger(true,false),'main row');
+- const oracle=path.join(f.root,'oracle'); git(f.root,'clone','--no-hardlinks',f.main,oracle);
+- git(oracle,'config','user.name','Synthetic'); git(oracle,'config','user.email','synthetic@example.invalid');
+- git(oracle,'checkout','--detach',git(f.feature,'rev-parse','HEAD')); git(oracle,'merge','--no-ff','--no-edit',git(f.main,'rev-parse','HEAD'));
+- f.expected = {};
+- for (const script of ['code-map','requirements-tree']) {
+-  const r=generatorRun(oracle,[`scripts/${script}.mjs`,'--write']); assert.equal(r.status,0,r.stderr);
+- }
+- for (const file of ['docs/code-map.md','docs/requirements-tree.md']) {
+-  f.expected[file]=readFileSync(path.join(oracle,file),'utf8');
+-  for (const [dir, side] of [[f.feature,'lane'],[f.main,'main']]) commit(dir,file,conflicts.includes(file)?`${side} hand merge decoy\n`:f.expected[file],`${side} generated decoy`);
+- }
+- f.oracle=oracle; f.tip=git(f.feature,'rev-parse','HEAD'); f.capturedMain=git(f.main,'rev-parse','HEAD');
+- return f;
+-}
+-
+-/** Replace distant generated hunks with decoys and prove git merges them textually. */
+-export function separateGeneratedHunks(f, files = landConfig.CLEAN_MERGE_GENERATED_PATHS) {
+- for (const file of files) {
+-  const base = gitRunner(f.main, ['show', `${f.base}:${file}`]).stdout;
+-  const lines = base.trimEnd().split('\n'); assert(lines.length > 8);
+-  commit(f.feature, file, ['lane decoy', ...lines.slice(1)].join('\n')+'\n', 'lane first generated hunk');
+-  commit(f.main, file, [...lines.slice(0,-1), 'main decoy'].join('\n')+'\n', 'main last generated hunk');
+- }
+- f.tip=git(f.feature,'rev-parse','HEAD'); f.capturedMain=git(f.main,'rev-parse','HEAD');
+- const result=gitRunner(f.main,['merge-tree','--write-tree','--name-only','--no-messages',f.tip,f.capturedMain]);
+- return result;
+-}
+-
+ export const ensureCiReview = (fixture) => {
+ 	if (!fixture.reviewed) { mkdirSync(path.join(fixture.home, ".pi", "agent"), { recursive: true }); fixture.reviewed = [`${reviewTip(fixture.feature, fixture.home)}=item`]; }
+ };
+diff --git a/packages/nana-pack/tests/land-merge.test.mjs b/packages/nana-pack/tests/land-merge.test.mjs
+index c681a106..1f7abc75 100644
+--- a/packages/nana-pack/tests/land-merge.test.mjs
++++ b/packages/nana-pack/tests/land-merge.test.mjs
+@@ -24,7 +24,7 @@ const { LAND_NOTE_PREFIX, LAND_TIP_ENV } = landConfig;
+ import { COMPLETION_FILE, COVERAGE_ENV } from "../lib/runtime-map-config.mjs";
+ import { checkoutDrift, hashFile } from "../lib/runtime-map.mjs";
+ import { check as boundedCheck } from './profile-fixture.mjs';
+-import { cleanMergeFixture, executeCleanMerge, regenerateFixture, mergeSnapshot } from './land-fixtures.mjs';
++import { cleanMergeFixture, executeCleanMerge, mergeSnapshot } from './land-fixtures.mjs';
+ 
+ {
+ const check = boundedCheck;
+@@ -58,29 +58,12 @@ await check('M2: a hidden merge edit is uncovered and named', () => {
+  assert.deepEqual(mergeSnapshot(f), before); assert.equal(out.calls.length, 0);
+ });
+ 
+-// req: R-3962
+-await check('M3: a generated-conflict lane merge is covered after regeneration', () => {
+- const f = regenerateFixture('covered');
+- const accepted = reviewTip(f.feature, f.home); f.reviewed = [`${accepted}=item`];
+- // The oracle independently merged ordinary sources and ran the real generators.
+- git(f.oracle, 'add', '--', ...landConfig.CLEAN_MERGE_GENERATED_PATHS);
+- git(f.oracle, 'commit', '-m', 'independent regenerated oracle');
+- git(f.feature, 'fetch', f.oracle, 'HEAD');
+- const expectedTree = git(f.oracle, 'write-tree');
+- const merged = git(f.feature, 'commit-tree', expectedTree, '-p', accepted, '-p', f.capturedMain, '-m', 'regenerated lane merge');
+- git(f.feature, 'reset', '--hard', merged); f.tip = merged;
+- const out = executeCleanMerge(f);
+- assert.equal(out.code, 0, out.text); assert.equal(out.suites, 0);
+- assert.equal(git(f.main, 'rev-parse', 'HEAD'), merged);
+- for (const [file, expected] of Object.entries(f.expected)) assert.equal(readFileSync(path.join(f.main, file), 'utf8'), expected);
+-});
+-
+ // req: R-3963
+ await check('M4: moved main refuses with lane merge remedy and unchanged refs', () => {
+  const f = cleanMergeFixture('must-merge-in-lane');
+  const before = mergeSnapshot(f), out = executeCleanMerge(f);
+  assert.equal(out.code, 1, out.text); assert.deepEqual(mergeSnapshot(f), before);
+- for (const phrase of ['git merge main', 'push', 'CI', 'generated', 'generator']) assert(out.text.includes(phrase), out.text);
++ for (const phrase of ['git merge main', 'push', 'CI', 'conflict resolutions and other edits need review']) assert(out.text.includes(phrase), out.text);
+  assert.equal(out.suites, 0); assert.equal(out.calls.length, 0);
+  git(f.feature, 'merge', '--no-ff', '--no-edit', 'main');
+  f.tip = git(f.feature, 'rev-parse', 'HEAD');
+diff --git a/packages/nana-pack/tests/land-regenerate.test.mjs b/packages/nana-pack/tests/land-regenerate.test.mjs
+deleted file mode 100644
+index 1c071b68..00000000
+--- a/packages/nana-pack/tests/land-regenerate.test.mjs
++++ /dev/null
+@@ -1,153 +0,0 @@
+-/**
+- * @module packages/nana-pack/tests/land-regenerate.test.mjs
+- * @purpose Pin generated-only merge regeneration, private checkout boundaries and the sealed generator contract.
+- * @inputs Real temporary Git repositories, actual generators and injected generator contracts.
+- * @outputs Awaited bounded PASS/FAIL cases.
+- * @effects disk, process
+- * @errors Assertion failures set exit code one.
+- */
+-import assert from 'node:assert/strict';
+-import fs from 'node:fs';
+-import path from 'node:path';
+-import { check } from './profile-fixture.mjs';
+-import { regenerateFixture, computeCleanMerge, mergeSnapshot, commit, git, gitRunner, generatorRun, separateGeneratedHunks } from './land-fixtures.mjs';
+-import * as C from '../lib/land-config.mjs';
+-
+-const outputs=['docs/code-map.md','docs/requirements-tree.md'];
+-const refresh=f=>{f.tip=git(f.feature,'rev-parse','HEAD');f.capturedMain=git(f.main,'rev-parse','HEAD');};
+-const registrations=f=>git(f.main,'worktree','list','--porcelain');
+-const refuse=(f, reason, options={})=>{
+- const before=mergeSnapshot(f), registered=registrations(f);
+- const out=computeCleanMerge(f,options);
+- assert.equal(out.code,1,out.text); assert.match(out.text,reason);
+- assert.deepEqual(mergeSnapshot(f),before); assert.equal(registrations(f),registered); assert.equal(out.suites,0);
+- return out;
+-};
+-const injected=(write,check='process.exit(0)')=>[{path:outputs[0],write:['-e',write],check:['-e',check]}];
+-const writeOutput=`require('node:fs').writeFileSync('docs/code-map.md','rebuilt\\n');`;
+-const observe=()=>{
+- const dirs=[];
+- return {dirs,runGenerator:(argv,cwd,options)=>{dirs.push(cwd);return generatorRun(cwd,argv,options);}};
+-};
+-const cleaned=o=>{assert(o.dirs.length>0,'generator reached');for(const dir of o.dirs)assert(!fs.existsSync(dir),dir);};
+-
+-// req: R-3706, R-3831
+-await check('M1: generated-only conflicts land actual generator bytes and preserve the merged sources',()=>{
+- for(const conflicts of [[outputs[0]],[outputs[1]],outputs]) {
+-  const f=regenerateFixture('m1',conflicts), registered=registrations(f), source=git(f.feature,'rev-parse','HEAD');
+-  const out=computeCleanMerge(f); a

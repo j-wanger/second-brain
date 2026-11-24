@@ -1,0 +1,297 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 427c8e15..7d6f762d 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -1584,14 +1584,14 @@ Reads: A-080 · packages/nana-setup/lib/steps.mjs, packages/nana-setup/lib/fsops
+ | R-3802 | After setup retirement, the pi gate shall import the shared pipe predicate, which blocks a status-masking commit command and allows its pipe-free equivalent. | implemented | `packages/nana-pack/tests/setup-retire.test.mjs::M4: pi gate imports the shared pipe predicate which blocks masking and allows standalone verification` |
+ | R-3803 | Install shall stop seeding subagent configuration and reviewer definitions, remove unchanged historical seeds, and omit pi-subagents doctor rows and install-check retries. | implemented | `packages/nana-setup/tests/retired-artifacts.test.mjs::M5: install retires unchanged seeds without new seeds doctor rows or vendor retries` |
+ | R-3804 | User and trusted project configuration shall ignore legacy postEdit and handoff sections without errors, warnings or gate fallback. | implemented | `packages/nana-pack/tests/setup-retire.test.mjs::M6: both scopes ignore legacy blocks without warnings errors or gate fallback` |
+-| R-3885 | Shipped skills, templates, READMEs and setup output shall make no claim that post-edit checks run automatically. | implemented | `packages/nana-setup/tests/setup-tail.test.mjs::M1: shipped guidance makes no automatic post-edit claim` |
++| R-3885 | Shipped skills, templates, READMEs, pack launchers and setup output shall make no claim that post-edit checks run automatically. | implemented | `packages/nana-setup/tests/setup-tail.test.mjs::M1: shipped guidance makes no automatic post-edit claim` |
+ | R-3886 | Project setup and check shall need no postEdit config, emit no postEdit judgement and preserve legacy project config bytes. | implemented | `packages/nana-setup/tests/setup-tail.test.mjs::M2: project needs no postEdit and preserves a legacy file` |
+ | R-3887 | Both language scaffolds and copier updates shall omit fresh postEdit blocks while preserving an edited existing pack config or removing only an untouched template copy. | implemented | `packages/nana-setup/tests/setup-tail.test.mjs::M3: fresh scaffolds omit pack config and updates preserve project bytes` |
+ | R-3888 | Install-check matcher tests shall cover pipe and comma lists, anchored regex and a nonmatching word on a live SessionStart hook. | implemented | `packages/nana-setup/tests/install-check.test.mjs::matcher: pipe list admits the live SessionStart hook`, `packages/nana-setup/tests/install-check.test.mjs::matcher: startup, clear admits the live SessionStart hook`, `packages/nana-setup/tests/install-check.test.mjs::matcher: anchored startup regex admits the live SessionStart hook`, `packages/nana-setup/tests/install-check.test.mjs::matcher: NotStartup rejects the live SessionStart hook` |
+ | R-3889 | Uninstall shall remove a dangling retired verifier-hook link into a nana-pi checkout while preserving foreign files and links. | implemented | `packages/nana-setup/tests/setup-tail.test.mjs::M5: uninstall removes only an owned retired verifier link` |
+ | R-3890 | The pack and setup shall omit the unused subagents floor, notify config and handoff prompt-order entry while silently accepting legacy notify config. | implemented | `packages/nana-setup/tests/setup-tail.test.mjs::M6: dead floor notify and prompt order are gone and legacy notify is silent` |
+ | R-3891 | Project setup shall preserve gate plus legacy config bytes and keep project-check, doctor and gate trust behavior. | implemented | `packages/nana-setup/tests/setup-tail.test.mjs::M7: gate plus legacy bytes and project doctor gate trust survive` |
+-| R-3892 | Both rendered templates and adoption instructions shall name manual lint, type, test, map, README and file-length checks that pass clean fixtures and reject broken fixtures including 501-line Python and 301-line TypeScript files. | implemented | `packages/nana-setup/tests/setup-tail.test.mjs::M8: documented manual checks pass clean and reject broken fixtures` |
++| R-3892 | Both rendered templates and adoption instructions shall name manual lint, type, test, map, README and file-length checks that pass clean fixtures and reject broken fixtures including 501-line Python and 301-line TypeScript files; the Windows test launch shall preserve embedded quotes through verbatim cmd arguments. | implemented | `packages/nana-setup/tests/setup-tail.test.mjs::M8: documented manual checks pass clean and reject broken fixtures`; `packages/nana-setup/tests/setup-tail.test.mjs::M8 Windows: manual command argv preserves embedded quotes` |
+ | R-3893 | Uninstall with only an owned dangling retired verifier link shall support a no-write dry run and repeat uninstall while keeping foreign links and refusing a wholly foreign inventory. | implemented | `packages/nana-setup/tests/setup-tail.test.mjs::M9: a sole retired link supports dry run repeat and foreign refusal` |
+ | R-3805 | The runtime table and pack and setup READMEs shall omit removed surfaces, with removed contracts retired and map, README, tree and component checks passing. | implemented | `packages/nana-pack/tests/setup-retire.test.mjs::M7: active docs retired rows artifacts and component status pass the contract checks` |
+ | R-3806 | Retirement shall preserve edited marked seeds, foreign files and symlinks with their targets byte-identical, including dry runs. | implemented | `packages/nana-setup/tests/retired-artifacts.test.mjs::M8: retirement preserves edited marked foreign and linked seeds and their targets including dry runs` |
+diff --git a/docs/reviews/setup-tail-review-1/checks.log b/docs/reviews/setup-tail-review-1/checks.log
+new file mode 100644
+index 00000000..8358afd8
+--- /dev/null
++++ b/docs/reviews/setup-tail-review-1/checks.log
+@@ -0,0 +1,49 @@
++PASS  packages/nana-pack/tests/code-map-launch.test.mjs  12 pass  1.7s
++PASS  packages/nana-pack/tests/worker-lane.test.mjs      68 pass  32.2s
++PASS  packages/nana-setup/tests/setup-tail.test.mjs      9 pass  46.5s
++
++3 files: 3 PASS, 0 FAIL, 0 SKIP, 0 WARN · checks: 89 pass, 0 fail, 0 skip · 81.8s
++targeted exit=0
++
++> nana-pi@0.5.0 map
++> node scripts/code-map.mjs --write
++
++docs/code-map.md: 544 modules
++map exit=0
++
++> nana-pi@0.5.0 map:check
++> node scripts/code-map.mjs --check
++
++code map: 544 modules over scripts, apps/desk, apps/bench, packages/nana-pack/lib, packages/nana-pack/bin, packages/nana-pack/extensions, packages/nana-knowledge/lib, packages/nana-knowledge/bin, packages/nana-knowledge/extensions, packages/nana-stage/lib, packages/nana-stage/extensions, packages/nana-setup/lib, packages/nana-setup/bin, packages/nana-setup/claude/hooks, packages/nana-pack/tests, packages/nana-knowledge/tests, packages/nana-stage/tests, packages/nana-setup/tests, apps/desk/test, apps/bench/test; 0 without a usable contract header; 0 problem(s)
++map:check exit=0
++
++> nana-pi@0.5.0 req:tree
++> node scripts/requirements-tree.mjs --write
++
++requirements tree: 0 problems; rows 2667; features 43
++deliverables: 19 of 21 made and read by code, 12 more parked
++req:tree exit=0
++
++> nana-pi@0.5.0 readme:check
++> node scripts/readme-check.mjs
++
++readme: 846 claims checked; 0 problem(s)
++readme:check exit=0
++pi: ~/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/cli.js
++node: ~/.hermes/node/bin/node
++PASS install
++PASS pi list nana-pack
++PASS pi list nana-knowledge
++PASS pi session
++PASS pi turn
++PASS pi-review
++PASS hook set
++PASS hook memory making
++PASS hook shared memory
++PASS hook roster notice
++PASS hook adoption
++PASS hook objective
++PASS doctor
++PASS pi-worker
++PASS readme checklist
++install-check exit=0
+diff --git a/docs/reviews/setup-tail-review-1/missing-tools.log b/docs/reviews/setup-tail-review-1/missing-tools.log
+new file mode 100644
+index 00000000..b9b89c79
+--- /dev/null
++++ b/docs/reviews/setup-tail-review-1/missing-tools.log
+@@ -0,0 +1,11 @@
++PASS  packages/nana-setup/tests/setup-tail.test.mjs  7 pass, 2 skip  2.9s
++
++1 files: 1 PASS, 0 FAIL, 0 SKIP, 0 WARN · checks: 7 pass, 0 fail, 2 skip · 3.3s
++optional tools exit=0
++FAIL  packages/nana-setup/tests/setup-tail.test.mjs  7 pass, 2 fail  2.4s  — exit 1
++      | FAIL M3: fresh scaffolds omit pack config and updates preserve project bytes uvx unavailable
++      | FAIL M8: documented manual checks pass clean and reject broken fixtures uvx, uv, pnpm unavailable
++
++1 files: 0 PASS, 1 FAIL, 0 SKIP, 0 WARN · checks: 7 pass, 2 fail, 0 skip · 2.8s
++failed: packages/nana-setup/tests/setup-tail.test.mjs
++required tools exit=1 (expected 1)
+diff --git a/docs/reviews/setup-tail-review-1/validation.md b/docs/reviews/setup-tail-review-1/validation.md
+new file mode 100644
+index 00000000..8836afe5
+--- /dev/null
++++ b/docs/reviews/setup-tail-review-1/validation.md
+@@ -0,0 +1,43 @@
++# setup-tail review 1 fixes
++
++## Scope and rows
++
++- R-3885: include pack launchers in the no-automatic-checks claim scan.
++- R-3892: pin Windows manual-command quoting with injected platform and runner; retain the rendered-project checks.
++- R-3887: M3 skips unavailable uvx unless the existing required-tools switch is set.
++- R-3156: record the project JSON-helper loss and the remaining removed doctor-floor imports.
++- No new rows or sealed tunables.
++
++## Files and closures
++
++- `packages/nana-setup/tests/setup-tail.test.mjs`: closes MUST M8 quoting and SHOULD 4 optional tools; widens M1 for SHOULD 2.
++- `packages/nana-pack/bin/pi-worker.mjs`: closes SHOULD 2 by naming ignored project gate configuration, not retired checks.
++- `packages/nana-setup/README.md`: closes SHOULD 1's three stale starter descriptions.
++- `packages/nana-pack/tests/code-map-launch.test.mjs`: closes the named CI edge failure.
++- `REQUIREMENTS.md`: narrows the changed contracts and adds Windows argv evidence.
++
++Existing test edits: M1 includes pack bin files and the retired notice spelling; M3/M8 skip missing tools; M8 uses the injected launch helper; the harness awaits and counts skips. R-3156 adds named losses. Worker-lane's existing trust assertions pin only the notice prefix, so need no edit.
++
++## Wrong-code pairs
++
++1. New `M8 Windows: manual command argv preserves embedded quotes` against the original unwrapped argv without verbatim options: exit 1, 8 pass / 1 fail. Correct quoted argv plus verbatim options: exit 0, 9 setup-tail checks pass.
++2. Widened M1 against the original worker notice: exit 1, M1 fails. Reworded notice: M1 passes.
++3. Existing R-3156 without the named loss: exit 1, reports the project-to-json-text edge. Added loss: that edge passes; the check then exposes removed doctor-floor imports. Recording those losses makes all 12 map-launch checks pass.
++
++The failing assertions stayed unchanged; the old launch and notice were the wrong implementations.
++
++## Precedent
++
++Read both precedent files completely. Followed `win-command.mjs`'s quoted, verbatim cmd launch. Its `winCommand` handles executable/shim argv, not already-authored shell text, so the local test helper builds the requested shell invocation instead of misusing or copying that function. Followed the launch-map test's existing named-loss entries and floor-removal loop.
++
++Scope departure: extended that existing floor-removal loop to the ten other setup tests whose removed imports the same R-3156 check exposed. These imports were already removed before this revision; no product code changed for them.
++
++## Validation
++
++`checks.log` contains the complete touched-test, map, tree, README and local macOS install-check output. Each command exits 0. Touched tests: 3 files, 89 checks pass. README: 846 claims, zero problems. Map and tree generators changed no tracked output.
++
++`missing-tools.log` records PATH-injected unavailable uvx/uv/pnpm probes: optional mode exits 0 with 7 pass and 2 skips; required mode exits 1 with exactly M3/M8 failing. Fixtures and unavailable-tool executables live under `$TMPDIR`.
++
++The root AGENTS says CI covers the full suite; no local full-suite run, push or CI read. Native Windows was unavailable; the new test pins injected win32 argv and options.
++
++Read all of `docs/known-bugs/FEAT-013.md`; none of its recorded bugs is changed by this revision. No known-bug file, HANDOFF or session archive was edited. SHOULD 3's copier floor remains for the seat.
+diff --git a/packages/nana-pack/bin/pi-worker.mjs b/packages/nana-pack/bin/pi-worker.mjs
+index 14038f8a..1b2598d9 100755
+--- a/packages/nana-pack/bin/pi-worker.mjs
++++ b/packages/nana-pack/bin/pi-worker.mjs
+@@ -251,7 +251,7 @@ if (laneMode) {
+ 	if (argvSeparator >= 0) argv.splice(argvSeparator + 1, argv.length, ...builderArgs);
+ 	else argv.push('--', ...builderArgs);
+ 	maxArg = maxSecs;
+-	if (!worktreeTrusted) process.stderr.write(`trust: none for ${cwd} — project post-edit checks are inert (nana-setup trust ${cwd})\n`);
++	if (!worktreeTrusted) process.stderr.write(`trust: none for ${cwd} — project gate configuration is ignored (nana-setup trust ${cwd})\n`);
+ 	function validateLane() {
+ 		try {
+ 			const nowCwd = fsReal(process.cwd());
+diff --git a/packages/nana-pack/tests/code-map-launch.test.mjs b/packages/nana-pack/tests/code-map-launch.test.mjs
+index 42bd9e35..3961ff3d 100644
+--- a/packages/nana-pack/tests/code-map-launch.test.mjs
++++ b/packages/nana-pack/tests/code-map-launch.test.mjs
+@@ -140,6 +140,7 @@ await check("R-3155: repo-code programs require reasoned declarations and remain
+ // req: R-3156
+ await check("R-3156: every fixed-base callee survives or has a named loss reason", () => {
+ 	const losses = new Map([
++		['packages/nana-setup/lib/project.mjs -> packages/nana-pack/lib/json-text.mjs', 'FEAT-013 setup-tail stops seeding postEdit config; project no longer parses user config for the retired shadow guard.'],
+ 		['packages/nana-pack/tests/claude-review.test.mjs -> packages/nana-pack/tests/ledger-repo.mjs', 'R-3766 removes the movement-only repository fixtures from launcher tests.'],
+ 		['packages/nana-pack/tests/immutable-review.test.mjs -> packages/nana-pack/tests/ledger-repo.mjs', 'R-3766 removes movement-only repository fixtures; immutable snapshot checks remain.'],
+ 		...[
+@@ -227,7 +228,7 @@ await check("R-3156: every fixed-base callee survives or has a named loss reason
+ 	losses.set('packages/nana-pack/tests/adoption-producer.test.mjs -> packages/nana-pack/lib/config.ts', 'FEAT-013 adoption now reads only user-scope adoptionSettings; the test still exercises config via its dynamic import.');
+ 	for (const target of ['packages/nana-setup/lib/settings.mjs', 'packages/nana-setup/lib/verifier-hook.mjs', 'packages/nana-pack/lib/pipe-guard.mjs', 'packages/nana-setup/bin/nana-setup.mjs']) losses.set(`packages/nana-setup/tests/verifier-pipe.test.mjs -> ${target}`, 'FEAT-013 retires the Claude wrapper cases, retaining the doctor and pi predicate documentation cases.');
+ 	losses.set('packages/nana-setup/tests/hook-producers.test.mjs -> packages/nana-setup/lib/verifier-hook.mjs', 'FEAT-013 retires the wrapper import-safety case with the library.');
+-	for (const caller of ['lib/install-check.mjs', 'tests/install-check.test.mjs']) losses.set(`packages/nana-setup/${caller} -> packages/nana-setup/lib/doctor.mjs`, 'FEAT-013 removes the delegation-runtime floor import with the vendor install and retry.');
++	for (const caller of ['lib/install-check.mjs', ...['install-check', 'desk-service', 'doctor-fix-line', 'install', 'linked-claude-folder', 'relative-agent-dir', 'rulings-install', 'settings-lock', 'skills-and-standards', 'win32-degrade', 'win32-hook-repair'].map(name => `tests/${name}.test.mjs`)]) losses.set(`packages/nana-setup/${caller} -> packages/nana-setup/lib/doctor.mjs`, 'FEAT-013 removes the delegation-runtime floor import with the vendor install and retry.');
+ 	const retiredTargets = new Map([
+ 		['scripts/requirements-moved.mjs', 'R-3770 rehomes the shared runner in git-runner.mjs and removes movement.'],
+ 		['packages/nana-pack/bin/review-ledger.mjs', 'R-3765 moves execution into review-run.mjs, shared with the test harness.'],
+diff --git a/packages/nana-setup/README.md b/packages/nana-setup/README.md
+index f94c5076..dbe785ad 100644
+--- a/packages/nana-setup/README.md
++++ b/packages/nana-setup/README.md
+@@ -190,7 +190,7 @@ to adopt. A recorded decision is never silently overwritten.
+ | `OBJECTIVE.md`, `HANDOFF.md`, `docs/sessions/README.md` | copied from `templates/_shared/`, with `<date>` filled with today and `<name>` with the project name | any one of them that already exists |
+ | `docs/sessions/<YYYY-MM>.md` | this month's log, header only | it already exists |
+ | `AGENTS.md` + a one-line `CLAUDE.md` import (`@AGENTS.md`, every platform) | a lean stub — name, empty `Layout` and `Rules that don't move`, then the canonical `Working under nana-pi` section inside the exact nana markers | a new stub is created only when neither navigation file exists; an existing regular `AGENTS.md` has only its valid marked region refreshed. Unmarked, malformed, or symlinked files are left alone and reported |
+-| `.pi/nana-pack.json` | `{"postEdit":{"commands":[]}}` — a legacy on-ramp, now ignored by the pack | when it exists, **and** when you have user-scope `postEdit.commands`: project config replaces user config per key group, so an empty project block would shadow your global checks in this repo |
++| `.pi/nana-pack.json` | not seeded; project setup needs no pack config | any existing file stays byte-for-byte unchanged; legacy `postEdit` blocks are ignored |
+ | `nana-knowledge build` | refreshes the index so the new repo's docs are findable at prompt time | when there is no index yet — run `install` first; when another build **holds the lock** (that CLI exits 0 on a held lock so the prompt hook never fails, so the lock message on stderr is the only evidence — reported `skipped (build lock held)`, never "rebuilt"); and on the **60 s deadline** |
+ 
+ The three seeds have ONE source, `templates/_shared/`, and three consumers: this command, the
+@@ -201,7 +201,7 @@ purpose — copier has no date variable — and is filled by this command or by
+ names land literally, including `<date>`, `<name>`, replacement tokens, backticks and shell-looking
+ text; placeholder-looking text inside a name is not filled again.
+ 
+-**Trust is yours to decide, too.** The seeded `.pi/nana-pack.json` is ignored until you decide this folder's trust. Run
++**Trust is yours to decide, too.** Any project `.pi/nana-pack.json` is ignored until you decide this folder's trust. Run
+ `nana-setup trust <dir>` and confirm interactively, or pass `--yes` in a script. The command
+ records through pi's own `ProjectTrustStore` and prints the store path. `pi -a` / `--approve`
+ (and the desk's trust box, which sends `-a`) trusts one run only; it is not a recorded decision.
+@@ -495,5 +495,5 @@ loudly and counted, never silent.
+ | `tests/checkout-converge.test.mjs` | POSIX install convergence for same-checkout skill links, knowledge-hook retirement, foreign-link preservation, and uninstall ownership; the runner skips this file on Windows |
+ | `tests/realpath-fallback.test.mjs` | install, doctor, the stale-copy producer and POSIX uninstall when native realpath fails inside the checkout and typed realpath succeeds |
+ | `tests/skills-and-standards.test.mjs` | the `requirements` skill and the `claude/rules/nana-standards.md` rule: the frontmatter name and every trigger phrase the description must carry, a fresh machine getting both as symlinks into the repo, idempotence, doctor ✓ or ✗ with the fix named, a **regular directory** already at `~/.claude/skills/requirements` reported with install **exit 1** and the owner's file untouched and nothing backed up into the skills dir, a symlink pointing elsewhere relinked, and the forced win32 branch (a real directory of byte-equal copies, a stale copy caught by doctor and refreshed, a hand-written file backed up beside itself); on win32 a folder nana-setup did not make is refused the same way — install and `--dry-run` **exit 1** and leave it byte-identical, doctor reads ✗ — while a `.nana-setup-copy`-marked mirror or a pre-marker shipped SKILL.md (LF or CRLF) keeps refreshing and a fresh mirror gets the marker written |
+-| `tests/project.test.mjs` | `project` on a blank folder (every file, `git init`, the one-line `CLAUDE.md` import, the canonical section verbatim), the same import written with `NANA_SETUP_PLATFORM=win32` forced, the second run changing no bytes, `<date>`/`<name>` filled while the DRAFT placeholders survive, an existing objective, navigation, or sessions README left untouched, a CLAUDE.md-only folder getting no AGENTS.md, the user-scope postEdit shadow guard, `--dry-run` writing nothing, `--check` exit codes — plus the copier renders: both languages emit the three seeds byte-equal to `templates/_shared` (after `<name>`), and adopt mode does not overwrite a pre-existing `OBJECTIVE.md`. nana-pi's own committed `CLAUDE.md`, a regular file holding the import; a **dangling symlink** and a **directory** at a seed path reported as skipped with nothing written through them **and then read ✗ by `--check`**; a project `--name` full of shell and regex metacharacters (`$(…)`, backticks, `$&`) landing LITERALLY in the files with nothing executed; the `adopt-structure` fallback commands taking the name from an env var rather than command text; the CLAUDE.md import reading ✓, and an existing symlink still reading ✓ only when it RESOLVES to this project's AGENTS.md (dangling, `-> missing/AGENTS.md` and a link to another project all ✗, with exit 1); the AGENTS.md placeholder text reading ✗ and a refresh replacing it with the import file without ever writing through a link; `--check` mirroring setup (inside-a-repo ✓, a deliberately omitted pack config ✓); a **held build lock** reported as such and never as a rebuild (a live lock in a temp knowledge home); and the refresh **deadline** against a stub CLI that traps SIGTERM. The copier half SKIPs loudly (or FAILs under `NANA_TEST_REQUIRE_COPIER=1`) when `uvx` is not installed |
++| `tests/project.test.mjs` | `project` on a blank folder (every file, `git init`, the one-line `CLAUDE.md` import, the canonical section verbatim), the same import written with `NANA_SETUP_PLATFORM=win32` forced, the second run changing no bytes, `<date>`/`<name>` filled while the DRAFT placeholders survive, an existing objective, navigation, or sessions README left untouched, a CLAUDE.md-only folder getting no AGENTS.md, no pack config seeded and existing legacy config preserved, `--dry-run` writing nothing, `--check` exit codes — plus the copier renders: both languages emit the three seeds byte-equal to `templates/_shared` (after `<name>`), and adopt mode does not overwrite a pre-existing `OBJECTIVE.md`. nana-pi's own committed `CLAUDE.md`, a regular file holding the import; a **dangling symlink** and a **directory** at a seed path reported as skipped with nothing written through them **and then read ✗ by `--check`**; a project `--name` full of shell and regex metacharacters (`$(…)`, backticks, `$&`) landing LITERALLY in the files with nothing executed; the `adopt-structure` fallback commands taking the name from an env var rather than command text; the CLAUDE.md import reading ✓, and an existing symlink still reading ✓ only when it RESOLVES to this project's AGENTS.md (dangling, `-> missing/AGENTS.md` and a link to another project all ✗, with exit 1); the AGENTS.md placeholder text reading ✗ and a refresh replacing it with the import file without ever writing through a link; `--check` mirroring setup (inside-a-repo ✓, a deliberately omitted pack config ✓); a **held build lock** reported as such and never as a rebuild (a live lock in a temp knowledge home); and the refresh **deadline** against a stub CLI that traps SIGTERM. The copier half SKIPs loudly (or FAILs under `NANA_TEST_REQUIRE_COPIER=1`) when `uvx` is not installed |
+ | `tests/project-odd-seeds.test.mjs` | all seven seed paths as links or folders; files and links on folder paths; by-hand setup and check summaries; the project's own `CLAUDE.md`; literal odd names; and dry-run parity including a missing parent |
+diff --git a/packages/nana-setup/tests/setup-tail.test.mjs b/packages/nana-setup/tests/setup-tail.test.mjs
+index acd72e0a..ccf0fb5d 100644
+--- a/packages/nana-setup/tests/setup-tail.test.mjs
++++ b/packages/nana-setup/tests/setup-tail.test.mjs
+@@ -23,6 +23,7 @@ const repo = path.resolve(fileURLToPath(new URL('../../..', import.meta.url)));
+ const cli = path.join(repo, 'packages/nana-setup/bin/nana-setup.mjs');
+ const piRoot = findPiRoot().root;
+ const cases = [];
++const SKIP = Symbol('skip');
+ const check = (title, fn) => cases.push({ title, fn });
+ function fixture(fn) {
+   const root = tmpDir(path.join(os.tmpdir(), 'setup-tail-'));
+@@ -102,6 +103,32 @@ function command(cmd, args, cwd, expected = 0, options = {}) {
+   else assert.ok(Number.isInteger(result.status) && result.status !== 0, `${cmd} ${args.join(' ')} unexpectedly passed`);
+   return result;
+ }
++function runManual(line, cwd, expected = 0, { platform = process.platform, run = command } = {}) {
++  return platform === 'win32'
++    ? run('cmd.exe', ['/d', '/s', '/c', `"${line}"`], cwd, expected, { windowsVerbatimArguments: true })
++    : run('/bin/sh', ['-c', line], cwd, expected);
++}
++
++// req: R-3892
++check('M8 Windows: manual command argv preserves embedded quotes', () => {
++  for (const line of ['uv run python -c "import sys; sys.exit(0)"', 'node -e "process.exit(0)"']) {
++    const calls = [];
++    runManual(line, 'fixture', 0, { platform: 'win32', run: (...args) => calls.push(args) });
++    assert.deepEqual(calls, [['cmd.exe', ['/d', '/s', '/c', `"${line}"`], 'fixture', 0, { windowsVerbatimArguments: true }]]);
++  }
++});
++
++function toolsAvailable(tools) {
++  const missing = tools.filter(tool => {
++    const result = defaultRun(tool, ['--version'], { cwd: repo, timeout: 15000 });
++    return result.error || result.status !== 0;
++  });
++  if (!missing.length) return true;
++  const reason = `${missing.join(', ')} unavailable`;
++  assert.notEqual(process.env.NANA_TEST_REQUIRE_COPIER, '1', reason);
++  console.log(`tools: ${reason}`);
++  return false;
++}
+ function templateSource(root) {
+   const source = path.join(root, 'source');
+   fs.mkdirSync(source);
+@@ -116,15 +143,16 @@ function render(source, dir, language) {
+ // req: R-3885
+ check('M1: shipped guidance makes no automatic post-edit claim', () => {
+   const files = command('git', ['ls-files'], repo).stdout.trim().split(/\r?\n/).filter(file =>
+-    /(?:SKILL\.md$|README\.md(?:\.jinja)?$|^templates\/|^packages\/nana-setup\/lib\/)/.test(file)
++    /(?:SKILL\.md$|README\.md(?:\.jinja)?$|^templates\/|^packages\/nana-setup\/lib\/|^packages\/nana-pack\/bin\/)/.test(file)
+     && !/(?:\/tests?\/|\/fixtures\/|\/studies\/|\/retired\/)/.test(file));
+-  const claims = /post-edit (?:gate|preset|on-ramp|check runs)|wired into post-edit|every edit fires|format\+lint on\s+every edit|biome fix on every\s+edit/i;
++  const claims = /project post-edit checks are inert|post-edit (?:gate|preset|on-ramp|check runs)|wired into post-edit|every edit fires|format\+lint on\s+every edit|biome fix on every\s+edit/i;
+   const found = files.filter(file => fs.existsSync(path.join(repo, file)) && claims.test(fs.readFileSync(path.join(repo, file), 'utf8')));
+   assert.deepEqual(found, []);
+ });
+ 
+ // req: R-3887
+ check('M3: fresh scaffolds omit pack config and updates preserve project bytes', () => fixture(({ root }) => {
++  if (!toolsAvailable(['uvx'])) return SKIP;
+   const source = path.join(root, 'history');
+   fs.mkdirSync(source);
+   const archive = command('git', ['archive', 'v0.6.51', 'copier.yml', 'templates'], repo, 0, { encoding: null }).stdout;
+@@ -163,6 +191,7 @@ check('M3: fresh scaffolds omit pack config and updates preserve project bytes',
+ 
+ // req: R-3892
+ check('M8: documented manual checks pass clean and reject broken fixtures', () => fixture(({ root }) => {
++  if (!toolsAvailable(['uvx', 'uv', 'pnpm'])) return SKIP;
+   const source = templateSource(root);
+   for (const language of ['python', 'typescript']) {
+     const dir = path.join(root, language);
+@@ -178,7 +207,7 @@ check('M8: documented manual checks pass clean and reject broken fixtures', () =
+     const run = (name, bad = false, file = 'unused') => {
+       const line = checks.get(name).replaceAll('{file}', file);
+       // Commands are shipped shell text; run them in the rendered project's toolchain.
+-      command(process.platform === 'win32' ? 'cmd.exe' : '/bin/sh', process.platform === 'win32' ? ['/d', '/s', '/c', line] : ['-c', line], dir, bad ? 1 : 0);
++      runManual(line, dir, bad ? 1 : 0);
+     };
+     for (const name of ['lint', 'types', 'tests', 'map', 'readme']) run(name);
+     const file = language === 'python' ? 'src/tail/__init__.py' : 'src/index.ts';
+@@ -291,8 +320,8 @@ let failures = 0;
+ for (const { title, fn } of cases) {
+   let timer;
+   try {
+-    await Promise.race([Promise.resolve().then(fn), new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('case deadline')), 300000); })]);
+-    console.log('PASS', title);
++    const result = await Promise.race([Promise.resolve().then(fn), new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('case deadline')), 300000); })]);
++    console.log(result === SKIP ? 'SKIP' : 'PASS', title);
+   } catch (error) { failures++; console.log('FAIL', title, error.message); }
+   finally { clearTimeout(timer); }
+ }

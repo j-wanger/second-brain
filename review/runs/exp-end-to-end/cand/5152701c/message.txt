@@ -1,0 +1,19 @@
+5152701cf46319e57aaf9ce9142f3edc4f875b46
+Thu Nov 12 12:56:15 2026 -0500
+fix(rm-guard): preserve escaped CR before strict target resolution
+
+Clarify R-4261: an escaped CR is a relative filename character on Windows
+as on POSIX, not a drive root. Preserve CR during strict segmentation so
+the existing tokenizer receives it instead of a lone backslash.
+
+Caller changed: nana-rm-guard opts into splitCommand's preserveCR option.
+All other callers keep the default segmentation; gitBashPath is unchanged.
+Extend the existing CRLF assertion with forced-win32 ESM path bindings,
+including trailing whitespace and no-final-newline cases. Use a file URL
+when importing the hook so the replay also runs on native Windows.
+
+Validation: rm-guard; gate-rm-* (25 checks); gate-* (577 checks);
+requirements trace/tree; map; README; install-check; fresh check:lane.
+All passed. Forced-win32 replay reproduced the drive-root denial before
+the fix and returned no decision after it.
+

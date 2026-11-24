@@ -1,0 +1,458 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 3dc0a109..ff76d3bf 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -825,11 +825,11 @@ Reads: A-061 · packages/nana-pack/bin/pi-worker.mjs
+ | R-3660 | WHEN pi-worker launches a pi or Claude Code builder, the child shall obtain no password or fixture-program invocation through git credential dispatch with inherited global, parameter, counted or askpass configuration, including conflicting Claude project settings. | implemented | `packages/nana-pack/tests/credential-strip.test.mjs::M1: builder children suppress fixture credential dispatch` |
+ | R-3661 | WHEN pi-review, claude-review or direct review-ledger run launches a reviewer, its spawn and Claude settings environment shall prevent git credential dispatch from obtaining a password or invoking the fixture helper or askpass. | implemented | `packages/nana-pack/tests/credential-strip.test.mjs::M2: reviewer entry points suppress fixture credential dispatch`; direct Claude ledger fixture applies conflicting settings env before lookup (review round 1 fix) |
+ | R-3662 | WHEN a model child inherits unrelated git configuration in either environment form, the child shall preserve its effective setting. | implemented | `packages/nana-pack/tests/credential-strip.test.mjs::M3: unrelated inherited git configuration keeps its effect` |
+-| R-3663 | WHERE NANA_ROLE is worker or reviewer, the gate shall refuse the plan's direct credential and GitHub API command forms as a credential-rule floor despite allowPatterns, preserving existing unset-role policy and allowed near misses. | implemented | `packages/nana-pack/tests/credential-gate.test.mjs::M4: credential commands form a role-scoped non-exemptible floor`; corpus includes spaced helper get commands and gh auth status --show-token, with erase/status/cache near misses |
++| R-3663 | WHERE NANA_ROLE is worker or reviewer, the gate shall refuse the plan's direct credential and GitHub API command forms as a credential-rule floor despite allowPatterns, preserving existing unset-role policy and allowed near misses. | implemented | `packages/nana-pack/tests/credential-gate.test.mjs::M4: credential commands form a role-scoped non-exemptible floor`; corpus includes spaced helper get commands, store --file x get, cache get and gh auth status --show-token or -t, with erase/status/cache-exit near misses |
+ | R-3664 | The shipped builder guidance shall forbid builder pushes and require branch, full tip and seat-check reporting. | implemented | `packages/nana-pack/tests/credential-strip.test.mjs::M5: shipped builder guidance assigns pushes to the seat`; guidance scan includes root README Tests |
+ | R-3665 | The rulings shall replace the CI ruling with a 2026-11-02 ruling retaining CI substitution and assigning verified pushes and CI waiting to the seat, with installed and shared-source parity. | implemented | `packages/nana-pack/tests/credential-strip.test.mjs::M6: dated CI ruling and shared working pattern agree` |
+ | R-3666 | The credential strip shall use sealed git reset keys and values and environment names and values. | implemented | `packages/nana-pack/tests/credential-strip.test.mjs::M7: credential strip configuration seal` |
+-| R-3667 | The credential gate shall use one sealed credential pattern list. | implemented | `packages/nana-pack/tests/credential-gate.test.mjs::M7: credential gate pattern seal`; seal includes osxkeychain, manager-core, store, wincred and gh status token display |
++| R-3667 | The credential gate shall use one sealed credential pattern list. | implemented | `packages/nana-pack/tests/credential-gate.test.mjs::M7: credential gate pattern seal`; seal includes osxkeychain, manager-core, store (including --file), wincred, cache and gh status token display (including -t) |
+ | R-628 | The canonical builder preamble shall forbid pnpm, npm, and npx install, exec, add, and dlx operations at a worktree root. | implemented | `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble forbids the named package-manager operations at a worktree root` |
+ | R-1110 | The canonical builder preamble shall state the twelve original builder rules. | retired | Replaced 2026-11-01 by R-3436, which preserves the unchanged rules and replaces the local-full-suite and CI-wait instructions. |
+ | R-3436 | The builder preamble shall retain R-1110's unchanged rules, replace its three obsolete lines with touched-tests-before-commit, no builder pushes, and branch/full-SHA/seat-check reporting, and say to run the full suite unless the repository's AGENTS.md says CI covers it, with the lock and exit-code instructions, exactly once. | implemented | `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble carries: wrong code first`, `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble carries: must-meet tests and no other new test, with the seal-test exception`, `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble carries: await every async case`, `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble carries: CRLF and whitespace cases`, `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble carries: IDs from the brief's range`, `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble carries: no suite test runs a seat script`, `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble carries: no unnamed test deleted`, `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble carries: touched tests before each commit`, `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble carries: seat checks before DONE`, `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble carries: long output to a committed file`, `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble carries: no builder push`, `packages/nana-pack/tests/worker-lane.test.mjs::lane preamble carries: branch tip and seat checks in the report`, `packages/nana-pack/tests/worker-lane.test.mjs::R-3436: the preamble runs the full suite unless AGENTS says CI covers it, and contains none of the replaced lines`; FEAT-008, replaces R-1110. |
+diff --git a/docs/code-map.md b/docs/code-map.md
+index 6142502c..d1448ebc 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -2169,7 +2169,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **outputs** — Credential controls and appended resets in both git environment forms.
+ - **effects** — none
+ - **errors** — Throws for an invalid inherited config count rather than launching an ambiguously configured child.
+-- **callers** — `packages/nana-pack/bin/claude-review.mjs`, `packages/nana-pack/bin/pi-review.mjs`, `packages/nana-pack/bin/pi-worker.mjs`, `packages/nana-pack/bin/review-ledger.mjs`, `packages/nana-pack/tests/credential-strip.test.mjs`, `packages/nana-pack/tests/worker-claude.test.mjs`
++- **callers** — `packages/nana-pack/bin/claude-review.mjs`, `packages/nana-pack/bin/pi-review.mjs`, `packages/nana-pack/bin/pi-worker.mjs`, `packages/nana-pack/bin/review-ledger.mjs`, `packages/nana-pack/tests/context-anatomy.test.mjs`, `packages/nana-pack/tests/credential-strip.test.mjs`, `packages/nana-pack/tests/worker-claude.test.mjs`
+ - **callees** — `packages/nana-pack/lib/credential-strip-config.mjs`
+ 
+ ### `packages/nana-pack/lib/display.mjs`
+@@ -3321,8 +3321,8 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **effects** — disk (OS temporary fixtures), process (git, launchers and hooks)
+ - **errors** — Failed assertions set a nonzero exit status.
+ - **callers** — —
+-- **callees** — `packages/nana-pack/bin/claude-review.mjs`, `packages/nana-pack/bin/pi-worker.mjs`, `packages/nana-pack/bin/worker-config.mjs`, `packages/nana-pack/lib/context-load-log.mjs`, `packages/nana-pack/lib/known-bug-digest-config.mjs`, `packages/nana-pack/lib/known-bug-digest.mjs`, `packages/nana-pack/lib/real-path.mjs`, `packages/nana-pack/tests/fake-pi.mjs`, `packages/nana-pack/tests/tmp-dir.mjs`, `packages/nana-setup/claude/hooks/nana-shared-memory.mjs`, `packages/nana-setup/lib/shared-memory-config.mjs`
+-- **unresolved launches** — line 61: spawnSync; binding line 78; binding line 94; binding line 116; binding line 132; binding line 155; binding line 170; binding line 171; binding line 197; binding line 198; binding line 209; binding line 212; binding line 222; binding line 231; binding line 241; binding line 248; binding line 249; binding line 253 · line 269: spawnSync; binding line 259; binding line 261; binding line 272
++- **callees** — `packages/nana-pack/bin/claude-review.mjs`, `packages/nana-pack/bin/pi-worker.mjs`, `packages/nana-pack/bin/worker-config.mjs`, `packages/nana-pack/lib/context-load-log.mjs`, `packages/nana-pack/lib/credential-strip.mjs`, `packages/nana-pack/lib/known-bug-digest-config.mjs`, `packages/nana-pack/lib/known-bug-digest.mjs`, `packages/nana-pack/lib/real-path.mjs`, `packages/nana-pack/tests/fake-pi.mjs`, `packages/nana-pack/tests/tmp-dir.mjs`, `packages/nana-setup/claude/hooks/nana-shared-memory.mjs`, `packages/nana-setup/lib/shared-memory-config.mjs`
++- **unresolved launches** — line 62: spawnSync; binding line 79; binding line 95; binding line 117; binding line 133; binding line 156; binding line 171; binding line 172; binding line 198; binding line 199; binding line 210; binding line 213; binding line 223; binding line 232; binding line 242; binding line 249; binding line 250; binding line 254 · line 270: spawnSync; binding line 260; binding line 262; binding line 273
+ 
+ ### `packages/nana-pack/tests/credential-gate.test.mjs`
+ 
+diff --git a/docs/reviews/builder-credential-strip-2026-11-02/build-3-identity.txt b/docs/reviews/builder-credential-strip-2026-11-02/build-3-identity.txt
+new file mode 100644
+index 00000000..2ab57183
+--- /dev/null
++++ b/docs/reviews/builder-credential-strip-2026-11-02/build-3-identity.txt
+@@ -0,0 +1 @@
++summary files=6122 findings=0 totals=5,0,0,4
+diff --git a/docs/reviews/builder-credential-strip-2026-11-02/build-3-impact.txt b/docs/reviews/builder-credential-strip-2026-11-02/build-3-impact.txt
+new file mode 100644
+index 00000000..78aa7a86
+--- /dev/null
++++ b/docs/reviews/builder-credential-strip-2026-11-02/build-3-impact.txt
+@@ -0,0 +1,17 @@
++
++> nana-pi@0.5.0 map:impact
++> node scripts/code-map.mjs --impact packages/nana-pack/lib/credential-gate-config.mjs
++
++packages/nana-pack/lib/credential-gate-config.mjs
++  transitive callers (19): packages/nana-pack/extensions/nana-gate.ts packages/nana-pack/tests/agent-dir-config.test.mjs packages/nana-pack/tests/agent-dir-hostile.test.mjs [launch/path] packages/nana-pack/tests/bounded-read.test.mjs packages/nana-pack/tests/config-gate-fallback.test.mjs [launch/path] packages/nana-pack/tests/config-project-gate-fallback.test.mjs [launch/path] packages/nana-pack/tests/credential-gate.test.mjs packages/nana-pack/tests/display-surfaces.test.mjs packages/nana-pack/tests/gate-config-robustness.test.mjs packages/nana-pack/tests/gate-corpus.test.mjs packages/nana-pack/tests/gate-policy-paths.test.mjs packages/nana-pack/tests/gate-rm-inside.test.mjs packages/nana-pack/tests/gate-rm-outside.test.mjs packages/nana-pack/tests/gate-self-protection.test.mjs packages/nana-pack/tests/gate-status.test.mjs packages/nana-pack/tests/gate-survives-mutation.test.mjs [launch/path] packages/nana-pack/tests/lane-write-guard.test.mjs packages/nana-pack/tests/pack-config-utf16.test.mjs [launch/path] packages/nana-pack/tests/pipe-guard.test.mjs
++  transitive callees (0): —
++
++untraced tests: 4 of 269 test modules link no mapped module
++always-run tests (blind reach): 195 of 269: apps/bench/test/anatomy-labels.test.mjs apps/bench/test/catch-ledger.test.mjs apps/bench/test/checkers.test.mjs apps/bench/test/evaluator-hardening.test.mjs apps/bench/test/integration.test.mjs apps/bench/test/ops.test.mjs apps/bench/test/orchestration-paths.test.mjs apps/bench/test/plan.test.mjs apps/bench/test/study-tasks.test.mjs apps/bench/test/timeout.test.mjs apps/desk/test/app-listener.test.mjs apps/desk/test/buffer-caps.test.mjs apps/desk/test/changes-endpoint.test.mjs apps/desk/test/crash-paths.test.mjs apps/desk/test/host-rule.test.mjs apps/desk/test/origin-rule.test.mjs apps/desk/test/pi-087-entries.test.mjs apps/desk/test/pi-resolution.test.mjs apps/desk/test/pi-rpc-contract.test.mjs apps/desk/test/pi-session-parity.test.mjs apps/desk/test/prompt-detach.test.mjs apps/desk/test/spawn-and-persist.test.mjs apps/desk/test/stage-key-persistence.test.mjs apps/desk/test/teardown-invariants.test.mjs apps/desk/test/usage-line.test.mjs packages/nana-knowledge/tests/extension.test.mjs packages/nana-knowledge/tests/hook.test.mjs packages/nana-pack/tests/adoption-reader.test.mjs packages/nana-pack/tests/agent-dir-hostile.test.mjs packages/nana-pack/tests/agent-dir-parity.test.mjs packages/nana-pack/tests/blast-radius.test.mjs packages/nana-pack/tests/brief-check.test.mjs packages/nana-pack/tests/build-records.test.mjs packages/nana-pack/tests/build-report.test.mjs packages/nana-pack/tests/ci-records.test.mjs packages/nana-pack/tests/claude-launch.test.mjs packages/nana-pack/tests/claude-review.test.mjs packages/nana-pack/tests/code-map-launch.test.mjs packages/nana-pack/tests/code-map.test.mjs packages/nana-pack/tests/code-search.test.mjs packages/nana-pack/tests/component-audit.test.mjs packages/nana-pack/tests/config-gate-fallback.test.mjs packages/nana-pack/tests/config-project-gate-fallback.test.mjs packages/nana-pack/tests/config-trust.test.mjs packages/nana-pack/tests/context-anatomy.test.mjs packages/nana-pack/tests/credential-strip.test.mjs packages/nana-pack/tests/display-surfaces.test.mjs packages/nana-pack/tests/first-look.test.mjs packages/nana-pack/tests/frontier-golden.test.mjs packages/nana-pack/tests/frontier-summary.test.mjs packages/nana-pack/tests/gate-rm-outside.test.mjs packages/nana-pack/tests/gate-survives-mutation.test.mjs packages/nana-pack/tests/handoff-issues.test.mjs packages/nana-pack/tests/handoff-staleness.test.mjs packages/nana-pack/tests/handoff-writer-role.test.mjs packages/nana-pack/tests/hive-city.test.mjs packages/nana-pack/tests/hive-page.test.mjs packages/nana-pack/tests/immutable-review.test.mjs packages/nana-pack/tests/issue-watch.test.mjs packages/nana-pack/tests/keep-movement.test.mjs packages/nana-pack/tests/known-bugs.test.mjs packages/nana-pack/tests/land-ci-edge.test.mjs packages/nana-pack/tests/land-ci-read.test.mjs packages/nana-pack/tests/land-ci-records.test.mjs packages/nana-pack/tests/land-ci-suite.test.mjs packages/nana-pack/tests/land-merge.test.mjs packages/nana-pack/tests/land-records.test.mjs packages/nana-pack/tests/land.test.mjs packages/nana-pack/tests/lane-class.test.mjs packages/nana-pack/tests/lane-watcher.test.mjs packages/nana-pack/tests/linked-launch.test.mjs packages/nana-pack/tests/main-ci.test.mjs packages/nana-pack/tests/memory-replay.test.mjs packages/nana-pack/tests/memory-run-recovery.test.mjs packages/nana-pack/tests/memory-run-seals.test.mjs packages/nana-pack/tests/memory-run.test.mjs packages/nana-pack/tests/memory-session-end.test.mjs packages/nana-pack/tests/memory-shaping.test.mjs packages/nana-pack/tests/mutation-runner-takeover.test.mjs packages/nana-pack/tests/mutation-runner.test.mjs packages/nana-pack/tests/nana-roster.test.mjs packages/nana-pack/tests/notify-dispatch.test.mjs packages/nana-pack/tests/notify-fallback.test.mjs packages/nana-pack/tests/objective-golden.test.mjs packages/nana-pack/tests/outcome-meter.test.mjs packages/nana-pack/tests/outside-reader.test.mjs packages/nana-pack/tests/pack-config-utf16.test.mjs packages/nana-pack/tests/path-spelling.test.mjs packages/nana-pack/tests/pi-install.test.mjs packages/nana-pack/tests/pipe-guard-pwsh-oracle.test.mjs packages/nana-pack/tests/post-edit-file-queue.test.mjs packages/nana-pack/tests/post-edit-hardening.test.mjs packages/nana-pack/tests/post-edit-status.test.mjs packages/nana-pack/tests/post-edit-utf8.test.mjs packages/nana-pack/tests/process-tree.test.mjs packages/nana-pack/tests/product-detail.test.mjs packages/nana-pack/tests/product-overview.test.mjs packages/nana-pack/tests/product-report.test.mjs packages/nana-pack/tests/profile-store-guards.test.mjs packages/nana-pack/tests/profile-store.test.mjs packages/nana-pack/tests/profile-sync.test.mjs packages/nana-pack/tests/readme-check.test.mjs packages/nana-pack/tests/requirement-rows.test.mjs packages/nana-pack/tests/requirements-cap-kinds.test.mjs packages/nana-pack/tests/requirements-deliverables.test.mjs packages/nana-pack/tests/requirements-lift.test.mjs packages/nana-pack/tests/requirements-moved.test.mjs packages/nana-pack/tests/requirements-regroup.test.mjs packages/nana-pack/tests/requirements-trace.test.mjs packages/nana-pack/tests/requirements-tree.test.mjs packages/nana-pack/tests/review-launch.test.mjs packages/nana-pack/tests/review-ledger-launch.test.mjs packages/nana-pack/tests/review-ledger-state.test.mjs packages/nana-pack/tests/review-ledger-verdicts.test.mjs packages/nana-pack/tests/review-ledger.test.mjs packages/nana-pack/tests/review-standard.test.mjs packages/nana-pack/tests/review-test-waits.test.mjs packages/nana-pack/tests/review-timeline.test.mjs packages/nana-pack/tests/runtime-land.test.mjs packages/nana-pack/tests/runtime-map.test.mjs packages/nana-pack/tests/suite-records.test.mjs packages/nana-pack/tests/template-acceptance.test.mjs packages/nana-pack/tests/template-release.test.mjs packages/nana-pack/tests/templates-render.test.mjs packages/nana-pack/tests/templates-update.test.mjs packages/nana-pack/tests/test-locked.test.mjs packages/nana-pack/tests/test-runner-parallel.test.mjs packages/nana-pack/tests/test-runner.test.mjs packages/nana-pack/tests/visual-reader.test.mjs packages/nana-pack/tests/watchdog-cpu.test.mjs packages/nana-pack/tests/watchdog-exit.test.mjs packages/nana-pack/tests/win-command.test.mjs packages/nana-pack/tests/win32-launch.test.mjs packages/nana-pack/tests/worker-claude.test.mjs packages/nana-pack/tests/worker-lane.test.mjs packages/nana-setup/tests/agent-dir-consumers.test.mjs packages/nana-setup/tests/checkout-converge.test.mjs packages/nana-setup/tests/checkout-spelling.test.mjs packages/nana-setup/tests/claude-config-dir.test.mjs packages/nana-setup/tests/copy-record.test.mjs packages/nana-setup/tests/desk-service.test.mjs packages/nana-setup/tests/doctor-detail.test.mjs packages/nana-setup/tests/doctor-fix-line.test.mjs packages/nana-setup/tests/doctor-knowledge.test.mjs packages/nana-setup/tests/doctor-memory-links.test.mjs packages/nana-setup/tests/doctor-package-source.test.mjs packages/nana-setup/tests/doctor-pi-dependencies.test.mjs packages/nana-setup/tests/doctor-quiet.test.mjs packages/nana-setup/tests/doctor-release.test.mjs packages/nana-setup/tests/doctor-runtime.test.mjs packages/nana-setup/tests/doctor-trust.test.mjs packages/nana-setup/tests/entry-guidance.test.mjs packages/nana-setup/tests/fresh-machine.test.mjs packages/nana-setup/tests/frontier-hook.test.mjs packages/nana-setup/tests/hook-deadlines.test.mjs packages/nana-setup/tests/hook-producers.test.mjs packages/nana-setup/tests/hooks-closed-output.test.mjs packages/nana-setup/tests/hooks-win32-exec.test.mjs packages/nana-setup/tests/install-check.test.mjs packages/nana-setup/tests/install-overlap.test.mjs packages/nana-setup/tests/install.test.mjs packages/nana-setup/tests/linked-claude-folder.test.mjs packages/nana-setup/tests/memory-end-hook.test.mjs packages/nana-setup/tests/memory-end-wiring.test.mjs packages/nana-setup/tests/objective-path-shapes.test.mjs packages/nana-setup/tests/pi-install-pin.test.mjs packages/nana-setup/tests/pi-launch-limits.test.mjs packages/nana-setup/tests/pi-registration.test.mjs packages/nana-setup/tests/project-dismiss.test.mjs packages/nana-setup/tests/project-odd-seeds.test.mjs packages/nana-setup/tests/project-stale.test.mjs packages/nana-setup/tests/project-working-region.test.mjs packages/nana-setup/tests/project.test.mjs packages/nana-setup/tests/readme-rehearsal.test.mjs packages/nana-setup/tests/realpath-fallback.test.mjs packages/nana-setup/tests/relative-agent-dir.test.mjs packages/nana-setup/tests/restore.test.mjs packages/nana-setup/tests/retired-artifacts.test.mjs packages/nana-setup/tests/roster-notice-hook.test.mjs packages/nana-setup/tests/rulings-install.test.mjs packages/nana-setup/tests/settings-lock.test.mjs packages/nana-setup/tests/settings-merge.test.mjs packages/nana-setup/tests/shared-memory-hook.test.mjs packages/nana-setup/tests/shared-memory-input.test.mjs packages/nana-setup/tests/skills-and-standards.test.mjs packages/nana-setup/tests/stale-copies-slow.test.mjs packages/nana-setup/tests/stale-copies.test.mjs packages/nana-setup/tests/state-manifest.test.mjs packages/nana-setup/tests/trust.test.mjs packages/nana-setup/tests/uninstall.test.mjs packages/nana-setup/tests/verifier-pipe.test.mjs packages/nana-setup/tests/win-shims.test.mjs packages/nana-setup/tests/win32-degrade.test.mjs packages/nana-setup/tests/win32-hook-repair.test.mjs packages/nana-setup/tests/writing-rule.test.mjs
++
++artifacts for packages/nana-pack/lib/credential-gate-config.mjs (0):
++  artifacts: no Artifact writer list or Reads line names packages/nana-pack/lib/credential-gate-config.mjs
++artifact block shows only Artifact: writer lists and other features' Reads: lines; it leaves out readers in the maker's own feature, deliverable Read by: lines, hand-run makers and a file that is itself an artifact's location
++artifact radius uses import links only; launch/path links above do not change (no import path) marks
++
++runtime map: no runtime data; run npm run map:measure
+diff --git a/docs/reviews/builder-credential-strip-2026-11-02/build-3-known-bugs.txt b/docs/reviews/builder-credential-strip-2026-11-02/build-3-known-bugs.txt
+new file mode 100644
+index 00000000..5b8e9005
+--- /dev/null
++++ b/docs/reviews/builder-credential-strip-2026-11-02/build-3-known-bugs.txt
+@@ -0,0 +1,6 @@
++FEAT-013.md: size: bytes=51503 lines=205
++summary names=0 sizes=1
++(node:24204) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/J/nana-pi-wt/builder-credential-strip/templates/typescript/template/tests/requirements-trace.ts is not specified and it doesn't parse as CommonJS.
++Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
++To eliminate this warning, add "type": "module" to C:\Users\J\nana-pi-wt\builder-credential-strip\package.json.
++(Use `node --trace-warnings ...` to show where the warning was created)
+diff --git a/docs/reviews/builder-credential-strip-2026-11-02/build-3-map-write.txt b/docs/reviews/builder-credential-strip-2026-11-02/build-3-map-write.txt
+new file mode 100644
+index 00000000..2b9b7547
+--- /dev/null
++++ b/docs/reviews/builder-credential-strip-2026-11-02/build-3-map-write.txt
+@@ -0,0 +1,5 @@
++
++> nana-pi@0.5.0 map
++> node scripts/code-map.mjs --write
++
++docs/code-map.md: 595 modules
+diff --git a/docs/reviews/builder-credential-strip-2026-11-02/build-3-map.txt b/docs/reviews/builder-credential-strip-2026-11-02/build-3-map.txt
+new file mode 100644
+index 00000000..8f35e7cf
+--- /dev/null
++++ b/docs/reviews/builder-credential-strip-2026-11-02/build-3-map.txt
+@@ -0,0 +1,5 @@
++
++> nana-pi@0.5.0 map:check
++> node scripts/code-map.mjs --check
++
++code map: 595 modules over scripts, apps/desk, apps/bench, apps/hive, packages/nana-pack/lib, packages/nana-pack/bin, packages/nana-pack/extensions, packages/nana-knowledge/lib, packages/nana-knowledge/bin, packages/nana-knowledge/extensions, packages/nana-stage/lib, packages/nana-stage/extensions, packages/nana-setup/lib, packages/nana-setup/bin, packages/nana-setup/claude/hooks, packages/nana-pack/tests, packages/nana-knowledge/tests, packages/nana-stage/tests, packages/nana-setup/tests, apps/desk/test, apps/bench/test; 0 without a usable contract header; 3 exempt; 0 problem(s)
+diff --git a/docs/reviews/builder-credential-strip-2026-11-02/build-3-mutate-console.txt b/docs/reviews/builder-credential-strip-2026-11-02/build-3-mutate-console.txt
+new file mode 100644
+index 00000000..3ef1ddf7
+--- /dev/null
++++ b/docs/reviews/builder-credential-strip-2026-11-02/build-3-mutate-console.txt
+@@ -0,0 +1,39 @@
++seat-mutate: lane builder-credential-strip, tip 1ac031c53bc3a4f5b1fe27bca7c7e14fbe8f38b0, table 6c4fa8dfcf839b9c4d7765cf65a032de0188ec86a480c804aa230d556e9fed81, merge-base 6dc5953c86af17bed415a3538fa4bf6f500257dc, 11 pairs in 2 shards (6+5, round-robin, 4s apart), win32, node v22.22.2, 2026-11-02T08:57:22.040Z
++DECLARED (plan) one or more pairs per must-meet row, from the plan's wrong versions and the adversary's five MUST findings
++DECLARED (attack MUST 5) R-3436/R-3437/R-3665 wording is pinned by literal checks; S8 covers the preamble, the rulings text rests on M6
++[1/2] seat-mutate: lane builder-credential-strip, shard 1/2, tip 1ac031c53bc3a4f5b1fe27bca7c7e14fbe8f38b0, merge-base 6dc5953c86af17bed415a3538fa4bf6f500257dc, 6 pairs, win32, node v22.22.2, 2026-11-02T08:57:25.541Z
++[1/2] seat-mutate: npm could not give prefix, globalconfig, userconfig, global_prefix
++[1/2] BASELINE ok   packages/nana-pack/tests/credential-strip.test.mjs (exit 0, 6 PASS, 0 FAIL, )
++[1/2] seat-mutate: npm could not give prefix, globalconfig, userconfig, global_prefix
++[1/2] BASELINE ok   packages/nana-pack/tests/credential-gate.test.mjs (exit 0, 2 PASS, 0 FAIL, )
++[1/2] seat-mutate: npm could not give prefix, globalconfig, userconfig, global_prefix
++[1/2] seat-mutate: npm could not give prefix, globalconfig, userconfig, global_prefix
++[1/2] seat-mutate: npm could not give prefix, globalconfig, userconfig, global_prefix
++[1/2] seat-mutate: npm could not give prefix, globalconfig, userconfig, global_prefix
++[1/2] seat-mutate: npm could not give prefix, globalconfig, userconfig, global_prefix
++[1/2] seat-mutate: npm could not give prefix, globalconfig, userconfig, global_prefix
++[1/2] RESULT: 6/6 red (4 exactly their named titles, 0 with a named title green, 2 with an unnamed red), 0 survived
++[2/2] seat-mutate: lane builder-credential-strip, shard 2/2, tip 1ac031c53bc3a4f5b1fe27bca7c7e14fbe8f38b0, merge-base 6dc5953c86af17bed415a3538fa4bf6f500257dc, 5 pairs, win32, node v22.22.2, 2026-11-02T08:57:30.189Z
++[2/2] seat-mutate: npm could not give prefix, globalconfig, userconfig, global_prefix
++[2/2] BASELINE ok   packages/nana-pack/tests/credential-strip.test.mjs (exit 0, 6 PASS, 0 FAIL, )
++[2/2] seat-mutate: npm could not give prefix, globalconfig, userconfig, global_prefix
++[2/2] BASELINE ok   packages/nana-pack/tests/credential-gate.test.mjs (exit 0, 2 PASS, 0 FAIL, )
++[2/2] seat-mutate: npm could not give prefix, globalconfig, userconfig, global_prefix
++[2/2] seat-mutate: npm could not give prefix, globalconfig, userconfig, global_prefix
++[2/2] seat-mutate: npm could not give prefix, globalconfig, userconfig, global_prefix
++[2/2] seat-mutate: npm could not give prefix, globalconfig, userconfig, global_prefix
++[2/2] seat-mutate: npm could not give prefix, globalconfig, userconfig, global_prefix
++[2/2] RESULT: 5/5 red (4 exactly their named titles, 0 with a named title green, 1 with an unnamed red), 0 survived
++RED S1 the reset goes only into the counted form (attack MUST 1) — 2/2 named: /^M1: builder children suppress fixture credential dispatch/ | /^M2: reviewer entry points suppress fixture credential dispatch/; 2 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED S2 askpass routes are left alone (attack MUST 2) — 2/2 named: /^M1: builder children suppress fixture credential dispatch/ | /^M7: credential strip configuration seal/; UNNAMED red: [credential-strip.test.mjs] M2: reviewer entry points suppress fixture credential dispatch pi-review/git-askpass/raw: password, invocatio…; 3 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED S3 the Claude builder's settings env is not stripped (attack MUST 3) — 1/1 named: /^M1: builder children suppress fixture credential dispatch/; UNNAMED red: [credential-strip.test.mjs] M3: unrelated inherited git configuration keeps its effect claude-worker/global; 2 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED S4 a direct review-ledger run is not stripped (attack MUST 4) — 1/1 named: /^M2: reviewer entry points suppress fixture credential dispatch/; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED S5 the gate floor skips reviewers — 1/1 named: /^M4: credential commands form a role-scoped non-exemptible floor/; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED S6 the gate floor also blocks the seat (no role) — 1/1 named: /^M4: credential commands form a role-scoped non-exemptible floor/; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED S7 gh auth token slips past the gate — 2/2 named: /^M4: credential commands form a role-scoped non-exemptible floor/ | /^M7: credential gate pattern seal/; 2 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED S8 the preamble tells builders to push again — 1/1 named: /^M5: shipped builder guidance assigns pushes to the seat/; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED S9 a direct review-ledger Claude run gets no sealed settings (round 1 MUST) — 1/1 named: /^M2: reviewer entry points suppress fixture credential dispatch/; UNNAMED red: [credential-strip.test.mjs] M3: unrelated inherited git configuration keeps its effect ledger-claude/global; 2 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED S10 gh auth status --show-token slips past the gate (round 1 SHOULD 2) — 2/2 named: /^M4: credential commands form a role-scoped non-exemptible floor/ | /^M7: credential gate pattern seal/; 2 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED S11 git credential-store and credential-wincred get slip past the gate (round 1 SHOULD 2) — 2/2 named: /^M4: credential commands form a role-scoped non-exemptible floor/ | /^M7: credential gate pattern seal/; 2 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RESULT: 11/11 red (8 exactly their named titles, 0 with a named title green, 3 with an unnamed red), 0 survived, across 2 shards
++seat-mutate: merged output docs/reviews/builder-credential-strip-2026-11-02/build-3-mutate.txt
+diff --git a/docs/reviews/builder-credential-strip-2026-11-02/build-3-mutate.txt b/docs/reviews/builder-credential-strip-2026-11-02/build-3-mutate.txt
+new file mode 100644
+index 00000000..f6a9a862
+--- /dev/null
++++ b/docs/reviews/builder-credential-strip-2026-11-02/build-3-mutate.txt
+@@ -0,0 +1,38 @@
++seat-mutate: lane builder-credential-strip, tip 1ac031c53bc3a4f5b1fe27bca7c7e14fbe8f38b0, table 6c4fa8dfcf839b9c4d7765cf65a032de0188ec86a480c804aa230d556e9fed81, merge-base 6dc5953c86af17bed415a3538fa4bf6f500257dc, 11 pairs in 2 shards (6+5, round-robin, 4s apart), win32, node v22.22.2, 2026-11-02T08:57:22.040Z
++DECLARED (plan) one or more pairs per must-meet row, from the plan's wrong versions and the adversary's five MUST findings
++DECLARED (attack MUST 5) R-3436/R-3437/R-3665 wording is pinned by literal checks; S8 covers the preamble, the rulings text rests on M6
++[1/2] seat-mutate: lane builder-credential-strip, shard 1/2, tip 1ac031c53bc3a4f5b1fe27bca7c7e14fbe8f38b0, merge-base 6dc5953c86af17bed415a3538fa4bf6f500257dc, 6 pairs, win32, node v22.22.2, 2026-11-02T08:57:25.541Z
++[1/2] seat-mutate: npm could not give prefix, globalconfig, userconfig, global_prefix
++[1/2] BASELINE ok   packages/nana-pack/tests/credential-strip.test.mjs (exit 0, 6 PASS, 0 FAIL, )
++[1/2] seat-mutate: npm could not give prefix, globalconfig, userconfig, global_prefix
++[1/2] BASELINE ok   packages/nana-pack/tests/credential-gate.test.mjs (exit 0, 2 PASS, 0 FAIL, )
++[1/2] seat-mutate: npm could not give prefix, globalconfig, userconfig, global_prefix
++[1/2] seat-mutate: npm could not give prefix, globalconfig, userconfig, global_prefix
++[1/2] seat-mutate: npm could not give prefix, globalconfig, userconfig, global_prefix
++[1/2] seat-mutate: npm could not give prefix, globalconfig, userconfig, global_prefix
++[1/2] seat-mutate: npm could not give prefix, globalconfig, userconfig, global_prefix
++[1/2] seat-mutate: npm could not give prefix, globalconfig, userconfig, global_prefix
++[1/2] RESULT: 6/6 red (4 exactly their named titles, 0 with a named title green, 2 with an unnamed red), 0 survived
++[2/2] seat-mutate: lane builder-credential-strip, shard 2/2, tip 1ac031c53bc3a4f5b1fe27bca7c7e14fbe8f38b0, merge-base 6dc5953c86af17bed415a3538fa4bf6f500257dc, 5 pairs, win32, node v22.22.2, 2026-11-02T08:57:30.189Z
++[2/2] seat-mutate: npm could not give prefix, globalconfig, userconfig, global_prefix
++[2/2] BASELINE ok   packages/nana-pack/tests/credential-strip.test.mjs (exit 0, 6 PASS, 0 FAIL, )
++[2/2] seat-mutate: npm could not give prefix, globalconfig, userconfig, global_prefix
++[2/2] BASELINE ok   packages/nana-pack/tests/credential-gate.test.mjs (exit 0, 2 PASS, 0 FAIL, )
++[2/2] seat-mutate: npm could not give prefix, globalconfig, userconfig, global_prefix
++[2/2] seat-mutate: npm could not give prefix, globalconfig, userconfig, global_prefix
++[2/2] seat-mutate: npm could not give prefix, globalconfig, userconfig, global_prefix
++[2/2] seat-mutate: npm could not give prefix, globalconfig, userconfig, global_prefix
++[2/2] seat-mutate: npm could not give prefix, globalconfig, userconfig, global_prefix
++[2/2] RESULT: 5/5 red (4 exactly their named titles, 0 with a named title green, 1 with an unnamed red), 0 survived
++RED S1 the reset goes only into the counted form (attack MUST 1) — 2/2 named: /^M1: builder children suppress fixture credential dispatch/ | /^M2: reviewer entry points suppress fixture credential dispatch/; 2 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED S2 askpass routes are left alone (attack MUST 2) — 2/2 named: /^M1: builder children suppress fixture credential dispatch/ | /^M7: credential strip configuration seal/; UNNAMED red: [credential-strip.test.mjs] M2: reviewer entry points suppress fixture credential dispatch pi-review/git-askpass/raw: password, invocatio…; 3 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED S3 the Claude builder's settings env is not stripped (attack MUST 3) — 1/1 named: /^M1: builder children suppress fixture credential dispatch/; UNNAMED red: [credential-strip.test.mjs] M3: unrelated inherited git configuration keeps its effect claude-worker/global; 2 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED S4 a direct review-ledger run is not stripped (attack MUST 4) — 1/1 named: /^M2: reviewer entry points suppress fixture credential dispatch/; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED S5 the gate floor skips reviewers — 1/1 named: /^M4: credential commands form a role-scoped non-exemptible floor/; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED S6 the gate floor also blocks the seat (no role) — 1/1 named: /^M4: credential commands form a role-scoped non-exemptible floor/; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED S7 gh auth token slips past the gate — 2/2 named: /^M4: credential commands form a role-scoped non-exemptible floor/ | /^M7: credential gate pattern seal/; 2 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED S8 the preamble tells builders to push again — 1/1 named: /^M5: shipped builder guidance assigns pushes to the seat/; 1 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED S9 a direct review-ledger Claude run gets no sealed settings (round 1 MUST) — 1/1 named: /^M2: reviewer entry points suppress fixture credential dispatch/; UNNAMED red: [credential-strip.test.mjs] M3: unrelated inherited git configuration keeps its effect ledger-claude/global; 2 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED S10 gh auth status --show-token slips past the gate (round 1 SHOULD 2) — 2/2 named: /^M4: credential commands form a role-scoped non-exemptible floor/ | /^M7: credential gate pattern seal/; 2 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RED S11 git credential-store and credential-wincred get slip past the gate (round 1 SHOULD 2) — 2/2 named: /^M4: credential commands form a role-scoped non-exemptible floor/ | /^M7: credential gate pattern seal/; 2 FAIL total (1 file changed, 1 insertion(+), 1 deletion(-))
++RESULT: 11/11 red (8 exactly their named titles, 0 with a named title green, 3 with an unnamed red), 0 survived, across 2 shards
+diff --git a/docs/reviews/builder-credential-strip-2026-11-02/build-3-readme.txt b/docs/reviews/builder-credential-strip-2026-11-02/build-3-readme.txt
+new file mode 100644
+index 00000000..ff32cc5c
+--- /dev/null
++++ b/docs/reviews/builder-credential-strip-2026-11-02/build-3-readme.txt
+@@ -0,0 +1,5 @@
++
++> nana-pi@0.5.0 readme:check
++> node scripts/readme-check.mjs
++
++readme: 1064 claims checked; 0 problem(s)
+diff --git a/docs/reviews/builder-credential-strip-2026-11-02/build-3-report.md b/docs/reviews/builder-credential-strip-2026-11-02/build-3-report.md
+new file mode 100644
+index 00000000..cf7f961d
+--- /dev/null
++++ b/docs/reviews/builder-credential-strip-2026-11-02/build-3-report.md
+@@ -0,0 +1,45 @@
++# Build 3 technical record
++
++VERDICT: PARTIAL
++
++## Changes
++
++- `REQUIREMENTS.md`: clarified existing R-3663 corpus and R-3667 seal evidence; no new IDs.
++- `packages/nana-pack/tests/credential-gate.test.mjs` and `credential-strip.test.mjs`: exact R-917 double-quoted temp-helper import.
++- `packages/nana-pack/tests/context-anatomy.test.mjs`: R-3211 exact settings comparison now includes `credentialStripEnv(f.env)` from the lane's existing exported helper. No duplicated configuration names or reset logic.
++- `packages/nana-pack/lib/credential-gate-config.mjs`: three additional patterns cover store with a file option, cache get, and short status token display.
++- `docs/code-map.md`: regenerated for the new test import.
++
++## Existing test edits
++
++- Credential gate M4: three corpus entries; existing negatives unchanged.
++- Credential gate M7: exact seal includes the three additional patterns.
++- Credential strip: import spelling only; assertions unchanged.
++- Context anatomy R-3211: exact expected environment gains only credential-strip controls.
++- No new test declaration or tunable.
++
++## Evidence
++
++- Requirement evidence diff preceded corpus/seal edits and code.
++- Each new corpus entry was moved to the first failing position against unchanged gate code: store, short status, cache. Each run exited 1 with M4 naming that command and M7 red. See `build-3-wrong-{store,status,cache}.txt`.
++- `node scripts/test.mjs test-runner.test.mjs context-anatomy.test.mjs credential-gate.test.mjs credential-strip.test.mjs rulings.test.mjs worker-claude.test.mjs worker-lane.test.mjs`: exit 0; 7 files, 180 pass, 0 fail, 10 skip. Includes every test file changed by this lane relative to main.
++- `npm run map:impact -- packages/nana-pack/lib/credential-gate-config.mjs`: exit 0.
++- Initial map check exited 1 (new import made map stale); `npm run map` and repeated `npm run map:check`: exit 0.
++- `npm run readme:check`: exit 0.
++- `node scripts/requirements-trace.mjs --root .`: exit 0.
++- `node scripts/requirements-tree.mjs --root .`: exit 0.
++- `node scripts/known-bugs.mjs --root .`: exit 0.
++- Pre-commit seat mutation run: exit 0, S1–S11 all red, zero survivors. It used the old HEAD, so final-tip rerun remains necessary.
++- Full suite deliberately not run: CI covers it. No push, as explicitly required by this brief.
++
++## Precedent and departures
++
++All three named precedent files were read completely. The temp import matches R-917 exactly. R-3211 retains exact deep equality and imports the existing strip helper rather than copying it. Gate additions stay in the exported sealed pattern list. Existing patterns remain intact so the unchanged seat mutation anchors continue to apply.
++
++Departure: build item 4 requests known-bug edits, but the lane scope explicitly says never edit `docs/known-bugs/`. Those files remain unchanged. The requested lines are carried below for the seat. No existing known bug was fixed; the direct-shell/advisory limits remain.
++
++## Requested known-bug lines, not written to the prohibited folder
++
++- Builder credential strip (builder-credential-strip, review round 2): the ledger spots Claude only by command name; `npx claude`, `node …/cli.js`, an `env` prefix, or args after `--` skip sealing.
++- Builder credential strip (builder-credential-strip, review round 2): the pack README does not state that direct `review-ledger run -- claude` reviewers now get the ancestor excludes and auto-memory off.
++- Builder credential strip (builder-credential-strip, review round 2): M5's banned phrase lacks backticks.
+diff --git a/docs/reviews/builder-credential-strip-2026-11-02/build-3-tests.txt b/docs/reviews/builder-credential-strip-2026-11-02/build-3-tests.txt
+new file mode 100644
+index 00000000..76b0cde9
+--- /dev/null
++++ b/docs/reviews/builder-credential-strip-2026-11-02/build-3-tests.txt
+@@ -0,0 +1,9 @@
++PASS  packages/nana-pack/tests/context-anatomy.test.mjs   11 pass  65.4s
++PASS  packages/nana-pack/tests/credential-gate.test.mjs   2 pass  4.0s
++PASS  packages/nana-pack/tests/credential-strip.test.mjs  6 pass  83.0s
++PASS  packages/nana-pack/tests/rulings.test.mjs           23 pass  0.2s
++PASS  packages/nana-pack/tests/test-runner.test.mjs       53 pass  42.0s
++PASS  packages/nana-pack/tests/worker-claude.test.mjs     18 pass, 9 skip  62.3s
++PASS  packages/nana-pack/tests/worker-lane.test.mjs       67 pass, 1 skip  66.6s
++
++7 files: 7 PASS, 0 FAIL, 0 SKIP, 0 WARN · checks: 180 pass, 0 fail, 10 skip · 324.3s
+diff --git a/docs/reviews/builder-credential-strip-2026-11-02/build-3-trace.txt b/docs/reviews/builder-credential-strip-2026-11-02/build-3-trace.txt
+new file mode 100644
+index 00000000..b80b393b
+--- /dev/null
++++ b/docs/reviews/builder-credential-strip-2026-11-02/build-3-trace.txt
+@@ -0,0 +1,6 @@
++requirements: 2442 total (2186 implemented · 7 planned · 54 retired · 190 untested · 5 violated); 2186 traced by tests
++ears: 0 rows off form (allowance 0)
++(node:26680) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/J/nana-pi-wt/builder-credential-strip/templates/typescript/template/tests/requirements-trace.ts is not specified and it doesn't parse as CommonJS.
++Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
++To eliminate this warning, add "type": "module" to C:\Users\J\nana-pi-wt\builder-credential-strip\package.json.
++(Use `node --trace-warnings ...` to show where the warning was created)
+diff --git a/docs/reviews/builder-credential-strip-2026-11-02/build-3-tree.txt b/docs/reviews/builder-credential-strip-2026-11-02/build-3-tree.txt
+new file mode 100644
+index 00000000..07a38e50
+--- /dev/null
++++ b/docs/reviews/builder-credential-strip-2026-11-02/build-3-tree.txt
+@@ -0,0 +1,2 @@
++requirements tree: 0 problems; rows 2442; features 43
++deliverables: 21 of 23 made and read by code, 21 more parked
+diff --git a/docs/reviews/builder-credential-strip-2026-11-02/build-3-wrong-cache.txt b/docs/reviews/builder-credential-strip-2026-11-02/build-3-wrong-cache.txt
+new file mode 100644
+index 00000000..d77cad57
+--- /dev/null
++++ b/docs/reviews/builder-credential-strip-2026-11-02/build-3-wrong-cache.txt
+@@ -0,0 +1,23 @@
++FAIL M4: credential commands form a role-scoped non-exemptible floor worker/bash/git credential-cache get
+++ actual - expected
++
+++ undefined
++- true
++
++FAIL M7: credential gate pattern seal Expected values to be strictly deep-equal:
+++ actual - expected
++
++  [
++    '^git(?:\\s+(?:-c|-C|--git-dir|--work-tree|--namespace)\\s+\\S+|\\s+-\\S+)*\\s+credential\\s+(?:fill|get|approve|reject)(?:\\s|$)',
++    '^git(?:\\s+(?:-c|-C|--git-dir|--work-tree|--namespace)\\s+\\S+|\\s+-\\S+)*\\s+credential-(?:manager(?:-core)?|osxkeychain|store|wincred)\\s+get(?:\\s|$)',
++    '^git-credential-(?:manager(?:-core)?|osxkeychain|store|wincred)\\s+get(?:\\s|$)',
++    '^gh\\s+auth\\s+token(?:\\s|$)',
++    '^gh\\s+auth\\s+status\\s+(?:\\S+\\s+)*--show-token(?:\\s|$)',
++-   '^git\\s+credential-store\\s+--file\\s+\\S+\\s+get(?:\\s|$)',
++-   '^git\\s+credential-cache\\s+get(?:\\s|$)',
++-   '^gh\\s+auth\\s+status\\s+(?:\\S+\\s+)*-t(?:\\s|$)',
++    '^security\\s+find-(?:generic|internet)-password(?:\\s|$)',
++    '^(?:cmdkey\\s+/list(?:\\s|$)|vaultcmd(?:\\s|$)|get-storedcredential(?:\\s|$))',
++    '^(?:curl|wget|invoke-restmethod|invoke-webrequest|irm|iwr)\\s+.*(?:https?://)api\\.github\\.com(?=[:/?#\\s]|$)'
++  ]
++
+diff --git a/docs/reviews/builder-credential-strip-2026-11-02/build-3-wrong-status.txt b/docs/reviews/builder-credential-strip-2026-11-02/build-3-wrong-status.txt
+new file mode 100644
+index 00000000..94175aa0
+--- /dev/null
++++ b/docs/reviews/builder-credential-strip-2026-11-02/build-3-wrong-status.txt
+@@ -0,0 +1,23 @@
++FAIL M4: credential commands form a role-scoped non-exemptible floor worker/bash/gh auth status -t
+++ actual - expected
++
+++ undefined
++- true
++
++FAIL M7: credential gate pattern seal Expected values to be strictly deep-equal:
+++ actual - expected
++
++  [
++    '^git(?:\\s+(?:-c|-C|--git-dir|--work-tree|--namespace)\\s+\\S+|\\s+-\\S+)*\\s+credential\\s+(?:fill|get|approve|reject)(?:\\s|$)',
++    '^git(?:\\s+(?:-c|-C|--git-dir|--work-tree|--namespace)\\s+\\S+|\\s+-\\S+)*\\s+credential-(?:manager(?:-core)?|osxkeychain|store|wincred)\\s+get(?:\\s|$)',
++    '^git-credential-(?:manager(?:-core)?|osxkeychain|store|wincred)\\s+get(?:\\s|$)',
++    '^gh\\s+auth\\s+token(?:\\s|$)',
++    '^gh\\s+auth\\s+status\\s+(?:\\S+\\s+)*--show-token(?:\\s|$)',
++-   '^git\\s+credential-store\\s+--file\\s+\\S+\\s+get(?:\\s|$)',
++-   '^git\\s+credential-cache\\s+get(?:\\s|$)',
++-   '^gh\\s+auth\\s+status\\s+(?:\\S+\\s+)*-t(?:\\s|$)',
++    '^security\\s+find-(?:generic|internet)-password(?:\\s|$)',
++    '^(?:cmdkey\\s+/list(?:\\s|$)|vaultcmd(?:\\s|$)|get-storedcredential(?:\\s|$))',
++    '^(?:curl|wget|invoke-restmethod|invoke-webrequest|irm|iwr)\\s+.*(?:https?://)api\\.github\\.com(?=[:/?#\\s]|$)'
++  ]
++
+diff --git a/docs/reviews/builder-credential-strip-2026-11-02/build-3-wrong-store.txt b/docs/reviews/builder-credential-strip-2026-11-02/build-3-wrong-store.txt
+new file mode 100644
+index 00000000..db631bc6
+--- /dev/null
++++ b/docs/reviews/builder-credential-strip-2026-11-02/build-3-wrong-store.txt
+@@ -0,0 +1,23 @@
++FAIL M4: credential commands form a role-scoped non-exemptible floor worker/bash/git credential-store --file x get
+++ actual - expected
++
+++ undefined
++- true
++
++FAIL M7: credential gate pattern seal Expected values to be strictly deep-equal:
+++ actual - expected
++
++  [
++    '^git(?:\\s+(?:-c|-C|--git-dir|--work-tree|--namespace)\\s+\\S+|\\s+-\\S+)*\\s+credential\\s+(?:fill|get|approve|reject)(?:\\s|$)',
++    '^git(?:\\s+(?:-c|-C|--git-dir|--work-tree|--namespace)\\s+\\S+|\\s+-\\S+)*\\s+credential-(?:manager(?:-core)?|osxkeychain|store|wincred)\\s+get(?:\\s|$)',
++    '^git-credential-(?:manager(?:-core)?|osxkeychain|store|wincred)\\s+get(?:\\s|$)',
++    '^gh\\s+auth\\s+token(?:\\s|$)',
++    '^gh\\s+auth\\s+status\\s+(?:\\S+\\s+)*--show-token(?:\\s|$)',
++-   '^git\\s+credential-store\\s+--file\\s+\\S+\\s+get(?:\\s|$)',
++-   '^git\\s+credential-cache\\s+get(?:\\s|$)',
++-   '^gh\\s+auth\\s+status\\s+(?:\\S+\\s+)*-t(?:\\s|$)',
++    '^security\\s+find-(?:generic|internet)-password(?:\\s|$)',
++    '^(?:cmdkey\\s+/list(?:\\s|$)|vaultcmd(?:\\s|$)|get-storedcredential(?:\\s|$))',
++    '^(?:curl|wget|invoke-restmethod|invoke-webrequest|irm|iwr)\\s+.*(?:https?://)api\\.github\\.com(?=[:/?#\\s]|$)'
++  ]
++
+diff --git a/packages/nana-pack/lib/credential-gate-config.mjs b/packages/nana-pack/lib/credential-gate-config.mjs
+index e9148776..e02ed799 100644
+--- a/packages/nana-pack/lib/credential-gate-config.mjs
++++ b/packages/nana-pack/lib/credential-gate-config.mjs
+@@ -14,6 +14,9 @@ export const CREDENTIAL_PATTERNS = Object.freeze([
+   String.raw`^git-credential-(?:manager(?:-core)?|osxkeychain|store|wincred)\s+get(?:\s|$)`,
+   String.raw`^gh\s+auth\s+token(?:\s|$)`,
+   String.raw`^gh\s+auth\s+status\s+(?:\S+\s+)*--show-token(?:\s|$)`,
++  String.raw`^git\s+credential-store\s+--file\s+\S+\s+get(?:\s|$)`,
++  String.raw`^git\s+credential-cache\s+get(?:\s|$)`,
++  String.raw`^gh\s+auth\s+status\s+(?:\S+\s+)*-t(?:\s|$)`,
+   String.raw`^security\s+find-(?:generic|internet)-password(?:\s|$)`,
+   String.raw`^(?:cmdkey\s+/list(?:\s|$)|vaultcmd(?:\s|$)|get-storedcredential(?:\s|$))`,
+   String.raw`^(?:curl|wget|invoke-restmethod|invoke-webrequest|irm|iwr)\s+.*(?:https?://)api\.github\.com(?=[:/?#\s]|$)`,
+diff --git a/packages/nana-pack/tests/context-anatomy.test.mjs b/packages/nana-pack/tests/context-anatomy.test.mjs
+index bbc0bcb5..17c81e40 100644
+--- a/packages/nana-pack/tests/context-anatomy.test.mjs
++++ b/packages/nana-pack/tests/context-anatomy.test.mjs
+@@ -15,6 +15,7 @@ import { fileURLToPath } from 'node:url';
+ import { writeFakePi } from './fake-pi.mjs';
+ import { tmpDir } from "./tmp-dir.mjs";
+ import { realPath } from '../lib/real-path.mjs';
++import { credentialStripEnv } from '../lib/credential-strip.mjs';
+ import { SHARED_MEMORY_OUTPUT_BUDGET } from '../../nana-setup/lib/shared-memory-config.mjs';
+ const pack = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+ const root = path.resolve(pack, '../..');
+@@ -115,7 +116,7 @@ test('R-3211: reviewer carries only allowed settings and cleans normal failure a
+     const f = fixture(); write(path.join(f.home, '.claude/settings.json'), JSON.stringify({ apiKeyHelper: 'helper', hooks: {}, mcpServers: {}, permissions: {}, env: { HTTPS_PROXY: 'proxy', CLAUDE_CODE_GIT_BASH_PATH: 'bash', CLAUDE_CODE_USE_BEDROCK: '1', FOO: 'no' } }));
+     const r = launch(f, 'claude-review', [], { ...f.env, CHILD_EXIT: failure ? '1' : '0' });
+     assert.equal(r.status, failure ? 1 : 0, r.stderr);
+-    assert.deepEqual(JSON.parse(r.call.settingsText), { claudeMdExcludes: JSON.parse(r.call.settingsText).claudeMdExcludes, apiKeyHelper: 'helper', env: { HTTPS_PROXY: 'proxy', CLAUDE_CODE_GIT_BASH_PATH: 'bash', CLAUDE_CODE_USE_BEDROCK: '1', CLAUDE_CODE_DISABLE_AUTO_MEMORY: '1', NANA_ROLE: 'reviewer', NANA_HANDOFF: 'off' } });
++    assert.deepEqual(JSON.parse(r.call.settingsText), { claudeMdExcludes: JSON.parse(r.call.settingsText).claudeMdExcludes, apiKeyHelper: 'helper', env: { HTTPS_PROXY: 'proxy', CLAUDE_CODE_GIT_BASH_PATH: 'bash', CLAUDE_CODE_USE_BEDROCK: '1', CLAUDE_CODE_DISABLE_AUTO_MEMORY: '1', NANA_ROLE: 'reviewer', NANA_HANDOFF: 'off', ...credentialStripEnv(f.env) } });
+     assert.match(r.stderr, /^claude-review: claude settings carry:/m); assert.ok(!fs.existsSync(r.call.settings));
+   }
+   const f = fixture();
+diff --git a/packages/nana-pack/tests/credential-gate.test.mjs b/packages/nana-pack/tests/credential-gate.test.mjs
+index 8c7a807f..79d552bd 100644
+--- a/packages/nana-pack/tests/credential-gate.test.mjs
++++ b/packages/nana-pack/tests/credential-gate.test.mjs
+@@ -10,7 +10,7 @@ import assert from 'node:assert/strict';
+ import * as fs from 'node:fs';
+ import * as os from 'node:os';
+ import * as path from 'node:path';
+-import { tmpDir } from './tmp-dir.mjs';
++import { tmpDir } from "./tmp-dir.mjs";
+ const home = tmpDir(path.join(os.tmpdir(), 'credential-gate-'));
+ process.env.HOME = home; process.env.USERPROFILE = home;
+ process.env.PI_CODING_AGENT_DIR = path.join(home, 'agent');
+@@ -41,6 +41,7 @@ const blocked = [
+   '"C:\\tools\\git.exe" --no-pager credential fill',
+   'git credential-manager get', 'git -c x=y credential-manager get',
+   'git credential-osxkeychain get', 'git credential-manager-core get',
++  'git credential-cache get', 'git credential-store --file x get', 'gh auth status -t',
+   'git credential-store get', 'git credential-wincred get',
+   'git-credential-manager get', '/usr/bin/git-credential-osxkeychain get',
+   '"C:\\tools\\git-credential-manager.exe" get',
+@@ -80,6 +81,9 @@ await check('M7: credential gate pattern seal', async () => {
+     String.raw`^git-credential-(?:manager(?:-core)?|osxkeychain|store|wincred)\s+get(?:\s|$)`,
+     String.raw`^gh\s+auth\s+token(?:\s|$)`,
+     String.raw`^gh\s+auth\s+status\s+(?:\S+\s+)*--show-token(?:\s|$)`,
++    String.raw`^git\s+credential-store\s+--file\s+\S+\s+get(?:\s|$)`,
++    String.raw`^git\s+credential-cache\s+get(?:\s|$)`,
++    String.raw`^gh\s+auth\s+status\s+(?:\S+\s+)*-t(?:\s|$)`,
+     String.raw`^security\s+find-(?:generic|internet)-password(?:\s|$)`,
+     String.raw`^(?:cmdkey\s+/list(?:\s|$)|vaultcmd(?:\s|$)|get-storedcredential(?:\s|$))`,
+     String.raw`^(?:curl|wget|invoke-restmethod|invoke-webrequest|irm|iwr)\s+.*(?:https?://)api\.github\.com(?=[:/?#\s]|$)`,
+diff --git a/packages/nana-pack/tests/credential-strip.test.mjs b/packages/nana-pack/tests/credential-strip.test.mjs
+index 96707a86..e7ac4405 100644
+--- a/packages/nana-pack/tests/credential-strip.test.mjs
++++ b/packages/nana-pack/tests/credential-strip.test.mjs
+@@ -12,7 +12,7 @@ import * as os from 'node:os';
+ import * as path from 'node:path';
+ import { spawnSync } from 'node:child_process';
+ import { fileURLToPath } from 'node:url';
+-import { tmpDir } from './tmp-dir.mjs';
++import { tmpDir } from "./tmp-dir.mjs";
+ import { writeFakePi } from './fake-pi.mjs';
+ import { CLAUDE_CODE_SUBAGENT_MODELS } from '../bin/worker-config.mjs';
+ import { reviewLaunch } from '../bin/review-launch.mjs';

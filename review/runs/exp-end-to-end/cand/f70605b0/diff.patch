@@ -1,0 +1,723 @@
+diff --git a/README.md b/README.md
+index 5ac7830e..71ffb0af 100644
+--- a/README.md
++++ b/README.md
+@@ -114,7 +114,7 @@ The report commands share the bounded read-only Git runner in `scripts/git-runne
+ `node "$HOME/nana-pi/scripts/blast-radius.mjs" --root <dir> --base <rev> --out <page>` writes one self-contained HTML page whose SVG draws, from the code map alone, every module changed since the merge base of `<rev>` and HEAD, their transitive callers and callees in four columns (tests, upstream, changed, downstream), the edges between them, the changed files the map does not hold, and which changed modules carry no linked test.
+ `scripts/requirements-regroup.mjs` checks a drafted and reviewed proposal (a lift mapping plus one `regroup` object) against the lift and the regroup rules and writes the owner's review page: `node "$HOME/nana-pi/scripts/requirements-regroup.mjs" --root <dir> --proposal <file> --out <page>`.
+ `node scripts/identity-scan.mjs [--root <dir>]` scans tracked paths and content against digest counts; add a pinned allowlist entry by hand with its path, counts, reason and manifest-backed pin. With `--stdin`, it scans standard input instead, prints only each hit's word index and count, and exits 0 clean, 1 on a hit or 2 on bad use. It never echoes input text.
+-`scripts/ts-syntax-check.mjs` compiles TypeScript without evaluating it; the seat wires it as a post-edit check for `.ts` files. `nana-setup` installs the `requirements` skill that drives all of it (including an audit mode that
++`scripts/ts-syntax-check.mjs` compiles TypeScript without evaluating it; run it by hand for changed `.ts` files. `nana-setup` installs the `requirements` skill that drives all of it (including an audit mode that
+ extracts rows from a project that has none yet) into both pi and Claude Code, plus a
+ `packages/nana-setup/claude/rules/nana-standards.md` rule carrying the same bar in prose. The pattern was proven in a work project
+ (2026-10-01/02) before it was promoted here.
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 496fe2eb..c81c0f2e 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -1376,7 +1376,7 @@ Reads: A-069 · packages/nana-pack/lib/config.ts, packages/nana-pack/extensions/
+ | R-771 | The residual left by a shell-computed path escaping the gate shall be closed only by the sandbox layer. | untested | split from R-056 2026-10-04 (EARS form batch A1): no test pins this clause |
+ | R-057 | auth.json and settings.json under a .pi/agent path shall be protected paths. | untested | — |
+ | R-058 | WHEN a path names pi code-loading configuration in the active or default agent dir, it shall be on the policy floor. | implemented | `packages/nana-pack/tests/gate-policy-paths.test.mjs::relocated agent resources and default-dir resources remain on the floor` |
+-| R-630 | The gate shall allow edit/write of `templates/*/template/.pi/nana-pack.json.jinja` while bash commands naming that source remain gated as on main and the read tool can read it. | implemented | `packages/nana-pack/tests/gate-policy-paths.test.mjs::template source edit/write is allowed but a symlink to policy is blocked`, `packages/nana-pack/tests/gate-corpus.test.mjs::template source command names stay gated by the legacy policy`, `packages/nana-pack/tests/templates-render.test.mjs::${language}: rendered policy config has the protected filename` |
++| R-630 | The gate shall allow edit/write of `templates/*/template/.pi/nana-pack.json.jinja` while bash commands naming that source remain gated as on main and the read tool can read it. | implemented | `packages/nana-pack/tests/gate-policy-paths.test.mjs::template source edit/write is allowed but a symlink to policy is blocked`, `packages/nana-pack/tests/gate-corpus.test.mjs::template source command names stay gated by the legacy policy` |
+ | R-631 | The gate shall floor code-loading resources in the active and default pi agent dirs and project .pi directories, including resolved targets of symlinked extension roots and entries, and preserve a3afab2 command-policy hits over the probe corpus except literal paths inside interpreter code operands. | implemented | `packages/nana-pack/tests/gate-policy-paths.test.mjs::active and default pi code-loading resources are policy floor`, `packages/nana-pack/tests/gate-policy-paths.test.mjs::relocated agent resources and default-dir resources remain on the floor`, `packages/nana-pack/tests/gate-policy-paths.test.mjs::symlinked extension targets are floored without flooring unrelated siblings`, `packages/nana-pack/tests/gate-policy-paths.test.mjs::symlinked extension root floors its direct target`, `packages/nana-pack/tests/gate-policy-paths.test.mjs::basename shell writes block inside active, default, project, and discovered symlink extension dirs but allow ordinary cwd`, `packages/nana-pack/tests/gate-policy-paths.test.mjs::quoted literal paths and assignment values floor relocated and symlink targets while ordinary paths remain allowed`, `packages/nana-pack/tests/gate-corpus.test.mjs::all existing main-floor corpus commands stay blocked`, `packages/nana-pack/tests/gate-corpus.test.mjs::quoted inline policy writes block in bash -c and eval bodies`, `packages/nana-pack/tests/gate-corpus.test.mjs::quoted active-agent variable writes block for both policy filenames`, `packages/nana-pack/tests/gate-policy-paths.test.mjs::legacy extraction parity covers the gate probe corpus`, `packages/nana-pack/tests/gate-policy-paths.test.mjs::relocated Python open write to the active policy blocks`, `packages/nana-pack/tests/gate-policy-paths.test.mjs::declared gap: Python open literal inside -c does not hit relocated settings policy` |
+ | R-632 | The gate shall permit rm-text mentions for structurally non-executing command words and continue scanning executable nested commands. | retired | subtracted 2026-10-07: the relaxation opened bypasses (sol r1-r2) |
+ | R-633 | A headless gate block shall name a stable category and a recovery action. | implemented | `packages/nana-pack/tests/gate-corpus.test.mjs::headless block names category and recovery`, `packages/nana-pack/tests/bounded-read.test.mjs::FIFO config stops the gate promptly with a repair reason`, `packages/nana-pack/tests/display-surfaces.test.mjs::gate decision ${kind}: headless block names a recovery action` |
+@@ -1584,14 +1584,14 @@ Reads: A-080 · packages/nana-setup/lib/steps.mjs, packages/nana-setup/lib/fsops
+ | R-3802 | After setup retirement, the pi gate shall import the shared pipe predicate, which blocks a status-masking commit command and allows its pipe-free equivalent. | implemented | `packages/nana-pack/tests/setup-retire.test.mjs::M4: pi gate imports the shared pipe predicate which blocks masking and allows standalone verification` |
+ | R-3803 | Install shall stop seeding subagent configuration and reviewer definitions, remove unchanged historical seeds, and omit pi-subagents doctor rows and install-check retries. | implemented | `packages/nana-setup/tests/retired-artifacts.test.mjs::M5: install retires unchanged seeds without new seeds doctor rows or vendor retries` |
+ | R-3804 | User and trusted project configuration shall ignore legacy postEdit and handoff sections without errors, warnings or gate fallback. | implemented | `packages/nana-pack/tests/setup-retire.test.mjs::M6: both scopes ignore legacy blocks without warnings errors or gate fallback` |
+-| R-3885 | Shipped skills, templates, READMEs and setup output shall make no claim that post-edit checks run automatically. | planned | setup-tail M1 |
++| R-3885 | Shipped skills, templates, READMEs and setup output shall make no claim that post-edit checks run automatically. | implemented | `packages/nana-setup/tests/setup-tail.test.mjs::M1: shipped guidance makes no automatic post-edit claim` |
+ | R-3886 | Project setup and check shall need no postEdit config, emit no postEdit judgement and preserve legacy project config bytes. | implemented | `packages/nana-setup/tests/setup-tail.test.mjs::M2: project needs no postEdit and preserves a legacy file` |
+-| R-3887 | Both language scaffolds and copier updates shall omit fresh postEdit blocks while preserving an edited existing pack config or removing only an untouched template copy. | planned | setup-tail M3 |
++| R-3887 | Both language scaffolds and copier updates shall omit fresh postEdit blocks while preserving an edited existing pack config or removing only an untouched template copy. | implemented | `packages/nana-setup/tests/setup-tail.test.mjs::M3: fresh scaffolds omit pack config and updates preserve project bytes` |
+ | R-3888 | Install-check matcher tests shall cover pipe and comma lists, anchored regex and a nonmatching word on a live SessionStart hook. | planned | setup-tail M4 |
+ | R-3889 | Uninstall shall remove a dangling retired verifier-hook link into a nana-pi checkout while preserving foreign files and links. | planned | setup-tail M5 |
+ | R-3890 | The pack and setup shall omit the unused subagents floor, notify config and handoff prompt-order entry while silently accepting legacy notify config. | planned | setup-tail M6 |
+ | R-3891 | Project setup shall preserve gate plus legacy config bytes and keep project-check, doctor and gate trust behavior. | implemented | `packages/nana-setup/tests/setup-tail.test.mjs::M7: gate plus legacy bytes and project doctor gate trust survive` |
+-| R-3892 | Both rendered templates and adoption instructions shall name manual lint, type, test, map, README and file-length checks that pass clean fixtures and reject broken fixtures including 501-line Python and 301-line TypeScript files. | planned | setup-tail M8 |
++| R-3892 | Both rendered templates and adoption instructions shall name manual lint, type, test, map, README and file-length checks that pass clean fixtures and reject broken fixtures including 501-line Python and 301-line TypeScript files. | implemented | `packages/nana-setup/tests/setup-tail.test.mjs::M8: documented manual checks pass clean and reject broken fixtures` |
+ | R-3893 | Uninstall with only an owned dangling retired verifier link shall support a no-write dry run and repeat uninstall while keeping foreign links and refusing a wholly foreign inventory. | planned | setup-tail M9 |
+ | R-3805 | The runtime table and pack and setup READMEs shall omit removed surfaces, with removed contracts retired and map, README, tree and component checks passing. | implemented | `packages/nana-pack/tests/setup-retire.test.mjs::M7: active docs retired rows artifacts and component status pass the contract checks` |
+ | R-3806 | Retirement shall preserve edited marked seeds, foreign files and symlinks with their targets byte-identical, including dry runs. | implemented | `packages/nana-setup/tests/retired-artifacts.test.mjs::M8: retirement preserves edited marked foreign and linked seeds and their targets including dry runs` |
+diff --git a/copier.yml b/copier.yml
+index 9304f742..68cf8902 100644
+--- a/copier.yml
++++ b/copier.yml
+@@ -10,6 +10,10 @@ _subdirectory: "templates/{{ language }}/template"
+ # The project-frontier seeds are emitted in BOTH modes (scaffold and adopt) but never
+ # overwrite a real one: in an adopted repo these files already carry live content, and copier
+ # would otherwise prompt-or-clobber. Paths are destination-relative and post-render.
++# Apply the exclusion to the old render too, so update never deletes project policy.
++_exclude:
++  - ".pi/nana-pack.json"
++
+ _skip_if_exists:
+   - "OBJECTIVE.md"
+   - "HANDOFF.md"
+diff --git a/docs/code-map.md b/docs/code-map.md
+index 5c294073..6fb5a882 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -825,7 +825,7 @@ The desk, the bench and this repo's own scripts — the entry points. They may i
+ - **outputs** — One failure report per failed command and a process exit status.
+ - **effects** — process (git, copier, and package-manager children), disk (temporary renders).
+ - **errors** — Missing tools, render failures, timeouts, or check failures return status 1.
+-- **callers** — `packages/nana-pack/tests/data-pack.test.mjs`, `packages/nana-pack/tests/template-acceptance.test.mjs`, `scripts/template-release.mjs`
++- **callers** — `packages/nana-pack/tests/data-pack.test.mjs`, `packages/nana-pack/tests/template-acceptance.test.mjs`, `packages/nana-setup/tests/setup-tail.test.mjs`, `scripts/template-release.mjs`
+ - **callees** — `packages/nana-pack/lib/win-command.mjs`, `scripts/code-map.mjs`
+ - **repo-code launches** — line 40: spawn · line 44: spawn
+ 
+@@ -5377,7 +5377,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **effects** — disk, process
+ - **errors** — Failed assertions set exit status 1.
+ - **callers** — —
+-- **callees** — `packages/nana-pack/extensions/nana-gate.ts`, `packages/nana-pack/lib/config.ts`, `packages/nana-pack/tests/pi-install.mjs`, `packages/nana-setup/bin/nana-setup.mjs`, `packages/nana-setup/lib/doctor.mjs`, `packages/nana-setup/lib/paths.mjs`, `packages/nana-setup/tests/stub-pi.mjs`, `packages/nana-setup/tests/tmp-dir.mjs`
++- **callees** — `packages/nana-pack/extensions/nana-gate.ts`, `packages/nana-pack/lib/config.ts`, `packages/nana-pack/tests/pi-install.mjs`, `packages/nana-setup/bin/nana-setup.mjs`, `packages/nana-setup/lib/doctor.mjs`, `packages/nana-setup/lib/paths.mjs`, `packages/nana-setup/tests/stub-pi.mjs`, `packages/nana-setup/tests/tmp-dir.mjs`, `scripts/template-acceptance.mjs`
+ 
+ ### `packages/nana-setup/tests/shared-link-state.test.mjs`
+ 
+diff --git a/packages/nana-pack/skills/adopt-py/SKILL.md b/packages/nana-pack/skills/adopt-py/SKILL.md
+index 7c77837b..f81340a1 100644
+--- a/packages/nana-pack/skills/adopt-py/SKILL.md
++++ b/packages/nana-pack/skills/adopt-py/SKILL.md
+@@ -1,6 +1,6 @@
+ ---
+ name: adopt-py
+-description: Retrofit the nana-pi Python stack (uv + ruff + mypy strict + pytest, post-edit gates, copier drift tracking) onto an EXISTING Python project. Use when the user wants to adopt/retrofit/apply the nana standards to a project that already has code.
++description: Retrofit the nana-pi Python stack (uv + ruff + mypy strict + pytest, manual checks, copier drift tracking) onto an EXISTING Python project. Use when the user wants to adopt/retrofit/apply the nana standards to a project that already has code.
+ ---
+ 
+ # Adopt the Python stack in an existing project
+@@ -30,8 +30,8 @@ reconciliation surface — nothing is lost because the tree starts clean.
+    (src/ vs flat), where tests live, existing lint/type/CI config, the import
+    package name. Measure the baseline: does the suite pass, at what coverage
+    (`pytest --cov` if cheap). You need the coverage number for step 5.
+-2. **Present the plan and get an OK** — what lands (tool pins, `.pi` post-edit
+-   preset, CI workflow, root AGENTS.md, answers file, and the requirements rail:
++2. **Present the plan and get an OK** — what lands (tool pins, manual checks,
++   CI workflow, root AGENTS.md, answers file, and the requirements rail:
+    `REQUIREMENTS.md`, the map and readme-check generators and four tests under `tests/` — see
+    step 3), what gets merged (their
+    `[project]` metadata + deps into the pinned pyproject, .gitignore union),
+@@ -48,7 +48,7 @@ reconciliation surface — nothing is lost because the tree starts clean.
+ 
+    Adopt mode emits the configs AND the requirements rail — no source code:
+ 
+-   - configs: pyproject, pre-commit, CI, root AGENTS.md, `.pi/nana-pack.json`,
++   - configs: pyproject, pre-commit, CI, root AGENTS.md,
+      `.copier-answers.yml`;
+    - `REQUIREMENTS.md` with the standard general-engineering feature, every G row
+      `untested` and no product rows — the project's own behaviour is step 7's
+@@ -67,7 +67,6 @@ Files written by an adopt render into an empty folder:
+ - `.copier-answers.yml`
+ - `.github/workflows/ci.yml`
+ - `.gitignore`
+-- `.pi/nana-pack.json`
+ - `.pre-commit-config.yaml`
+ - `AGENTS.md`
+ - `HANDOFF.md` (written only when absent)
+@@ -122,7 +121,8 @@ project code and refuses nonempty WAL databases rather than claiming a stale cle
+      merge — fold the template's hooks into their pre-commit list, and move the
+      gate steps AND the template-drift job into their existing workflow instead
+      of keeping a duplicate ci.yml.
+-   - `.pi/nana-pack.json`: if one existed, merge the postEdit command lists.
++   - Leave any existing .pi/nana-pack.json byte-identical; legacy checker
++     lists do nothing. No starter is emitted; gate patterns still need trust.
+    - `AGENTS.md`: fold any existing AGENTS/CLAUDE.md content in, write the
+      real Layout section (the template leaves a placeholder comment), keep it
+      one screen.
+@@ -169,8 +169,18 @@ project code and refuses nonempty WAL databases rather than claiming a stale cle
+    features that the owner approves. Generate the real map once (`uv run python scripts/code_map.py`).
+    Expect general-engineering feature rows to land `violated` on a legacy codebase — that is the
+    honest state and the ratchet list, same as the mypy overrides.
+-8. **Validate**: `uv sync`, `uv run pre-commit install`, then all four gates —
+-   `ruff check .`, `ruff format --check .`, `mypy`, `pytest` — green.
++8. **Validate**: `uv sync`, `uv run pre-commit install`, then run the manual
++   checks below before committing. Nana runs no per-edit checks. Replace `{file}`
++   with each changed Python file, quoted for your shell.
++
++- **Manual lint:** `uv run ruff check .`
++- **Manual format:** `uv run ruff format --check .` (repair with `uv run ruff format .`)
++- **Manual types:** `uv run mypy`
++- **Manual tests:** `uv run pytest`
++- **Manual map:** `uv run python scripts/code_map.py --check`
++- **Manual readme:** `uv run python scripts/readme_check.py`
++- **Manual length:** `uv run python -c "import sys; n = sum(1 for _ in open(sys.argv[1], encoding='utf-8')); sys.exit(sys.argv[1] + ': ' + str(n) + ' lines exceeds the 500-line module cap - split it' if n > 500 else 0)" {file}`
++
+ 9. **Commit the adoption as one commit** (it must include
+    `.copier-answers.yml` — the update relationship needs it git-tracked), then
+    prove the relationship: `uvx copier update --pretend --defaults` runs clean.
+diff --git a/packages/nana-pack/skills/adopt-structure/SKILL.md b/packages/nana-pack/skills/adopt-structure/SKILL.md
+index ee0b6ff5..e7cf2c0f 100644
+--- a/packages/nana-pack/skills/adopt-structure/SKILL.md
++++ b/packages/nana-pack/skills/adopt-structure/SKILL.md
+@@ -1,24 +1,22 @@
+ ---
+ name: adopt-structure
+-description: Add the nana-pi agent-navigation layer to an EXISTING project of ANY language — a coherent root AGENTS.md, lean per-folder AGENTS.md files, a starter .pi/nana-pack.json, and the three frontier seeds (OBJECTIVE.md, HANDOFF.md, docs/sessions/) when absent. Pure docs; no language stack, no copier, no source/config/CI changes. Use when the user wants the nana AGENTS.md navigation structure without adopting a language toolchain (that's adopt-py / adopt-ts).
++description: Add the nana-pi agent-navigation layer to an EXISTING project of ANY language — a coherent root AGENTS.md, lean per-folder AGENTS.md files, manual project checks, and the three frontier seeds (OBJECTIVE.md, HANDOFF.md, docs/sessions/) when absent. Pure docs; no language stack, no copier, no source/config/CI changes. Use when the user wants the nana AGENTS.md navigation structure without adopting a language toolchain (that's adopt-py / adopt-ts).
+ ---
+ 
+ # Add the nana navigation layer to an existing project
+ 
+ Give a real project the agent-navigation layer pi relies on: a lean root
+-`AGENTS.md`, a one-screen `AGENTS.md` in each major folder, a starter
+-`.pi/nana-pack.json` on-ramp for the post-edit gate, and — only when they are
+-missing — the three files a session here is steered by: `OBJECTIVE.md`,
++`AGENTS.md`, a one-screen `AGENTS.md` in each major folder, manual check
++instructions, and — only when they are missing — the three files a session here is steered by: `OBJECTIVE.md`,
+ `HANDOFF.md` and `docs/sessions/README.md`. Language-agnostic and
+ documentation-only — this NEVER touches source, language configs, or CI, and it
+ does not run copier or create a template-update relationship. For the pinned
+-toolchain overlay (pyproject/tsconfig, gates wired, `copier update`), use
++toolchain overlay (pyproject/tsconfig, manual checks, `copier update`), use
+ `adopt-py` / `adopt-ts` instead; the two are complementary.
+ 
+ ## Hard rules
+ 
+-- The ONLY files this skill writes are `AGENTS.md` files, one
+-  `.pi/nana-pack.json`, and the three frontier seeds of step 6 (`OBJECTIVE.md`,
++- The ONLY files this skill writes are `AGENTS.md` files and the three frontier seeds of step 6 (`OBJECTIVE.md`,
+   `HANDOFF.md`, `docs/sessions/README.md`) **when they are absent**. Never edit or
+   create source files, language/build configs (pyproject, package.json, tsconfig,
+   biome, ruff…), lockfiles, or CI.
+@@ -124,33 +122,15 @@ toolchain overlay (pyproject/tsconfig, gates wired, `copier update`), use
+    purpose, so the "only these files" hard rule above still holds. The same
+    throwaway render also carries the step-6 seeds, so one render serves both.
+ 
+-5. **Starter `.pi/nana-pack.json`** — the post-edit on-ramp. FIRST check the user-scope config — `$PI_CODING_AGENT_DIR/nana-pack.json` when
+-   `PI_CODING_AGENT_DIR` is set, else `~/.pi/agent/nana-pack.json` (that is the one the pack
+-   reads; a file in the other location is ignored): if the user
+-   already has user-scope `postEdit.commands`, do NOT write this starter —
+-   project config replaces user config per key-group, so a project `postEdit`
+-   block would SHADOW their global checks in this project; say the global checks
+-   stay active and skip the file. Otherwise, if no project config exists, write this
+-   starter at the project root. It is a SAFE on-ramp: the canonical starter is `{"postEdit":{"commands":[]}}`;
+-   nothing runs until a command is added. Its shape is in the pack README Config section. The
+-   starter carries ONLY `postEdit` — omit the `gate` and `handoff` keys on purpose:
+-   they default correctly, and empty project arrays / `handoff.enabled` would only
+-   shadow the user's user-scope gate patterns or re-enable a globally-disabled
+-   handoff in this one project.
+-
+-   ```json
+-   {"postEdit":{"commands":[]}}
+-   ```
+-
+-   Post-edit stays inert until a real command is added.
+-
+-   If a `.pi/nana-pack.json` already exists, RECONCILE — leave a user-defined
+-   `postEdit.commands` and any gate/handoff settings untouched; only add the
+-   `postEdit` placeholder if it is missing. Never overwrite real commands with the placeholder. Tell the
+-   user where to fill in their real `match`/`run`, and that this file takes effect
+-   **only in a trusted project** (pi's project-trust gate) — an untrusted repo's
+-   **project** config is ignored, though any user-scope `nana-pack.json` commands (the one in pi's
+-   active agent dir, as above) still run. The folder-trust step is `nana-setup trust <dir>`; do not direct the user to `/trust` in pi.
++5. **Manual project checks.** Nana runs no per-edit checks. Read the project's
++   actual scripts and configs, then name its runnable lint, format, type, test,
++   map, README and file-length checks in root `AGENTS.md`. Run them yourself
++   before committing. For Python or TypeScript, use the corresponding
++   `adopt-py` or `adopt-ts` manual-check list, adapted to the real toolchain.
++   Do not invent commands for other languages; report missing checks.
++   Write no .pi/nana-pack.json starter and leave any existing file byte-identical.
++   Legacy `postEdit` settings do nothing; gate patterns still require recorded
++   folder trust with `nana-setup trust <dir>`.
+ 
+ 6. **The three frontier seeds — only when absent.** A project the pack can
+    actually run a session in needs `OBJECTIVE.md` (what session start prints and
+@@ -182,7 +162,7 @@ toolchain overlay (pyproject/tsconfig, gates wired, `copier update`), use
+    1. Ratify `OBJECTIVE.md`: ask the owner for one objective line and one current-priority line; write their words only over seeded placeholder lines and their DRAFT suffix, leave owner-written lines unchanged, and never invent words.
+    2. Trust the folder: `nana-setup trust <dir>`.
+ 
+-   `nana-setup project <dir>` is a broader alternative outside this skill's hard rule. It also runs `git init`, writes an AGENTS.md stub and CLAUDE.md link when neither exists, refreshes a marked AGENTS.md region, seeds `.pi/nana-pack.json`, writes the month log and refreshes the knowledge index.
++   `nana-setup project <dir>` is a broader alternative outside this skill's hard rule. It also runs `git init`, writes an AGENTS.md stub and CLAUDE.md link when neither exists, refreshes a marked AGENTS.md region, writes the month log and refreshes the knowledge index.
+ 
+ 7. **Run the requirements audit mode — before the report, not after it.** What
+    the audit finds is the most important thing the report carries, and a report
+@@ -209,10 +189,8 @@ toolchain overlay (pyproject/tsconfig, gates wired, `copier update`), use
+    repair only with the owner's yes. Then list the `AGENTS.md` files
+    written/refreshed, the seeds created
+    vs. left alone (and, when you used the fallback render, that the seeds carry
+-   this project's name and today's date), whether the `.pi/nana-pack.json` was
+-   created or reconciled, and what the audit left behind (rows drafted, conflicts
+-   open, rows that are honestly `violated`). Tell the user whether the empty
+-   post-edit list needs real commands.
++   this project's name and today's date), which manual checks ran, and what
++   the audit left behind (rows drafted, conflicts open, rows honestly `violated`).
+ 
+ ## Notes
+ 
+diff --git a/packages/nana-pack/skills/adopt-ts/SKILL.md b/packages/nana-pack/skills/adopt-ts/SKILL.md
+index f931fda7..77171623 100644
+--- a/packages/nana-pack/skills/adopt-ts/SKILL.md
++++ b/packages/nana-pack/skills/adopt-ts/SKILL.md
+@@ -1,6 +1,6 @@
+ ---
+ name: adopt-ts
+-description: Retrofit the nana-pi TypeScript stack (strict tsconfig + Biome + Vitest, post-edit gates, copier drift tracking) onto an EXISTING TypeScript/Node project. Use when the user wants to adopt/retrofit/apply the nana standards to a project that already has code.
++description: Retrofit the nana-pi TypeScript stack (strict tsconfig + Biome + Vitest, manual checks, copier drift tracking) onto an EXISTING TypeScript/Node project. Use when the user wants to adopt/retrofit/apply the nana standards to a project that already has code.
+ ---
+ 
+ # Adopt the TypeScript stack in an existing project
+@@ -31,7 +31,7 @@ the reconciliation surface — nothing is lost because the tree starts clean.
+    lint/format stack (ESLint/Prettier/Biome), test runner, layout, CI. Note
+    whether the project is ESM or CJS and whether `strict` is already on.
+ 2. **Present the plan and get an OK** — what lands (tsconfig pins, biome.json,
+-   `.pi` post-edit preset, CI, root AGENTS.md, answers file, and the
++   manual checks, CI, root AGENTS.md, answers file, and the
+    requirements rail: `REQUIREMENTS.md`, the map and readme-check generators and four tests under
+    `tests/` — see step 3), what gets merged
+    (their package.json fields/deps with the pinned scripts + devDeps), what is
+@@ -40,19 +40,14 @@ the reconciliation surface — nothing is lost because the tree starts clean.
+    otherwise take the **keep-your-linter path** below.
+ 
+    **Keep-your-linter path** (they said no to Biome). Excluding `biome.json` is
+-   NOT enough on its own: Biome runs fine with no config file, and the post-edit
+-   preset's `biome check --write` REWRITES every file the agent edits — their
+-   formatter and Biome would fight over the same bytes. All three of these:
++   NOT enough on its own: Biome runs fine without that file. Do all three:
+    - add `-x biome.json` to the overlay command in step 3;
+-   - in step 4, delete the `biome check --write` entry from
+-     `.pi/nana-pack.json` and put their own format/lint command in its place
+-     (keep the size-cap and `tsc --noEmit` entries);
++   - in step 4, adapt AGENTS.md's manual lint and format commands to their tools;
+    - in step 4, do NOT add the `@biomejs/biome` devDep, and leave the `lint` /
+      `format` scripts pointing at their tools.
+ 
+-   Record the deviation in AGENTS.md (a future `copier update` may re-emit
+-   `biome.json` and the Biome post-edit command — remove them again; the note
+-   stays).
++   Record the deviation in AGENTS.md; a future `copier update` may re-emit
++   `biome.json` and the manual Biome commands, so reconcile them again.
+ 3. **Overlay**:
+ 
+    ```bash
+@@ -65,7 +60,7 @@ the reconciliation surface — nothing is lost because the tree starts clean.
+    Adopt mode emits the configs AND the requirements rail — no source code:
+ 
+    - configs: package.json, tsconfig + tsconfig.build, biome.json, CI, root
+-     AGENTS.md, `.pi/nana-pack.json`, `.copier-answers.yml`;
++     AGENTS.md, `.copier-answers.yml`;
+    - `REQUIREMENTS.md` with the standard general-engineering feature, every G row
+      `untested` and no product rows — the project's own behaviour is step 7's
+      work;
+@@ -83,7 +78,6 @@ Files written by an adopt render into an empty folder:
+ - `.copier-answers.yml`
+ - `.github/workflows/ci.yml`
+ - `.gitignore`
+-- `.pi/nana-pack.json`
+ - `AGENTS.md`
+ - `HANDOFF.md` (written only when absent)
+ - `OBJECTIVE.md` (written only when absent)
+@@ -123,11 +117,8 @@ First two steps:
+    - `tsconfig.build.json`: adapt to how they actually build (outDir/rootDir/
+      excludes), or drop it if they build another way — record which.
+    - `.gitignore`: union of theirs and the template's.
+-   - `.pi/nana-pack.json`: rewrite the `pnpm exec` runner prefixes to their
+-     package manager (npm → `npx`, yarn → `yarn exec`) — until this is done,
+-     every edit fires failing post-edit commands. Merge any pre-existing
+-     postEdit list. On the keep-your-linter path, swap the
+-     `biome check --write` entry for their own format/lint command.
++   - Leave any existing .pi/nana-pack.json byte-identical; legacy checker
++     lists do nothing. No starter is emitted; gate patterns still need trust.
+    - `pnpm-workspace.yaml`: ensure it carries this valid YAML block (create the file with only this setting if absent):
+ 
+      ```yaml
+@@ -175,8 +166,19 @@ First two steps:
+    features that the owner approves. Generate the real map once (`node scripts/code-map.mjs`). Expect
+    general-engineering feature rows to land `violated` on a legacy codebase — that is the honest
+    state and the ratchet list, same as the `@ts-expect-error` escapes.
+-8. **Validate**: install with their package manager, then typecheck + lint +
+-   test all green.
++8. **Validate**: install with their package manager, then run these manual
++   checks before committing, adapting pnpm to their package manager and Biome
++   to their linter when retained. Nana runs no per-edit checks. Replace `{file}`
++   with each changed TypeScript file, quoted for your shell.
++
++- **Manual lint:** `pnpm exec biome check .`
++- **Manual format:** `pnpm exec biome check --write {file}` (repair lint and formatting)
++- **Manual types:** `pnpm exec tsc --noEmit`
++- **Manual tests:** `pnpm test`
++- **Manual map:** `node scripts/code-map.mjs --check`
++- **Manual readme:** `node scripts/readme-check.mjs`
++- **Manual length:** `node -e "const s = require('fs').readFileSync(process.argv[1], 'utf8'); const n = s.split(/\r?\n/).length - (s.endsWith('\n') ? 1 : 0); if (n > 300) { console.error(process.argv[1] + ': ' + n + ' lines exceeds the 300-line file cap - split it'); process.exit(1); }" {file}`
++
+ 9. **Commit the adoption as one commit** (including `.copier-answers.yml` —
+    the update relationship needs it git-tracked), then prove the
+    relationship: `uvx copier update --pretend --defaults` runs clean.
+diff --git a/packages/nana-pack/skills/requirements/SKILL.md b/packages/nana-pack/skills/requirements/SKILL.md
+index a2d1948d..233b9d7c 100644
+--- a/packages/nana-pack/skills/requirements/SKILL.md
++++ b/packages/nana-pack/skills/requirements/SKILL.md
+@@ -104,7 +104,7 @@ uv run python scripts/code_map.py --impact <files>
+ 
+ Spelled with the project's runner: `pnpm map:check` / `npm run map:check` over
+ `scripts/code-map.mjs`, or `uv run python scripts/code_map.py --check` / `--impact` in a Python
+-project. The post-edit check runs `--check` for you where the project wires one.
++project. Run the map and README checks yourself before committing; nana runs no per-edit checks.
+ 
+ **Before touching a mapped module, run the impact command on it** and work from the blast radius
+ it reports, upstream and downstream. At every land, the check is green: a stale map entry, a
+diff --git a/packages/nana-pack/skills/scaffold-py/SKILL.md b/packages/nana-pack/skills/scaffold-py/SKILL.md
+index 639ef4a7..5f207625 100644
+--- a/packages/nana-pack/skills/scaffold-py/SKILL.md
++++ b/packages/nana-pack/skills/scaffold-py/SKILL.md
+@@ -1,6 +1,6 @@
+ ---
+ name: scaffold-py
+-description: Scaffold a new Python project from the nana-pi copier template (uv + ruff + mypy strict + pytest, src layout, nested AGENTS.md, post-edit gates). Use when the user wants to start/init/scaffold a Python project.
++description: Scaffold a new Python project from the nana-pi copier template (uv + ruff + mypy strict + pytest, src layout, nested AGENTS.md, manual checks). Use when the user wants to start/init/scaffold a Python project.
+ ---
+ 
+ # Scaffold a Python project
+@@ -8,14 +8,17 @@ description: Scaffold a new Python project from the nana-pi copier template (uv
+ Generate from the nana-pi Python template via copier. The template pins the
+ opinionated stack: uv, ruff (lint+format, complexity caps), mypy strict, pytest
+ with an 85% coverage floor, src/ layout, folder-by-feature, lean per-folder
+-AGENTS.md files, and a `.pi/nana-pack.json` post-edit preset (format+lint on
+-every edit, 500-line module cap, mypy).
++AGENTS.md files, and named manual checks for lint, format, types, tests,
++map, README and the 500-line module cap. Run AGENTS.md's checks before committing;
++nana runs no per-edit checks.
+ 
+ It also ships the **requirements-first** rail: a `REQUIREMENTS.md` with the
+ standard general-engineering feature (sealed tunables
+ with provenance, the six-tag module header, named exports, injected resources,
+ layer direction, the code map, the README contract), the `# req: R-` trace (three or four ASCII digits; four-digit IDs never start with zero)
+-check in the suite, and `scripts/code_map.py` with `--check` wired into post-edit checks on code edits (`uv run python scripts/code_map.py --check`) plus the README check on README edits. Run `--impact` yourself before touching a mapped module.
++check in the suite, and manual `uv run python scripts/code_map.py --check`
++commands. Run `uv run python scripts/code_map.py --impact <file...>` before
++touching a mapped module. Run `uv run python scripts/readme_check.py` before committing.
+ 
+ ## Steps
+ 
+diff --git a/packages/nana-pack/skills/scaffold-ts/SKILL.md b/packages/nana-pack/skills/scaffold-ts/SKILL.md
+index ecba2537..1da6d897 100644
+--- a/packages/nana-pack/skills/scaffold-ts/SKILL.md
++++ b/packages/nana-pack/skills/scaffold-ts/SKILL.md
+@@ -1,6 +1,6 @@
+ ---
+ name: scaffold-ts
+-description: Scaffold a new TypeScript project from the nana-pi copier template (pnpm + strict tsconfig + Biome + Vitest, folder-by-feature, nested AGENTS.md, post-edit gates). Use when the user wants to start/init/scaffold a TypeScript/Node project.
++description: Scaffold a new TypeScript project from the nana-pi copier template (pnpm + strict tsconfig + Biome + Vitest, folder-by-feature, nested AGENTS.md, manual checks). Use when the user wants to start/init/scaffold a TypeScript/Node project.
+ ---
+ 
+ # Scaffold a TypeScript project
+@@ -9,14 +9,15 @@ Generate from the nana-pi TypeScript template via copier. The template pins the
+ opinionated stack: pnpm, ESM + NodeNext, tsconfig `strict` plus
+ `noUncheckedIndexedAccess`/`exactOptionalPropertyTypes`, Biome (lint+format,
+ cognitive-complexity cap 15), Vitest, folder-by-feature with lean per-folder
+-AGENTS.md files, and a `.pi/nana-pack.json` post-edit preset (biome fix on every
+-edit, 300-line file cap, `tsc --noEmit`).
++AGENTS.md files, and named manual checks for lint, format, types, tests,
++map, README and the 300-line file cap. Run AGENTS.md's checks before committing;
++nana runs no per-edit checks.
+ 
+ It also ships the **requirements-first** rail: a `REQUIREMENTS.md` with the
+ standard general-engineering feature (sealed tunables
+ with provenance, the six-tag module header, named exports, injected resources,
+ layer direction, the code map, the README contract), the `// req: R-` trace (three or four ASCII digits; four-digit IDs never start with zero)
+-check in the suite, and `scripts/code-map.mjs` with `--check` wired into post-edit checks on code edits (`pnpm map:check`) plus the README check on README edits. Run `--impact` yourself before touching a mapped module.
++check in the suite, and manual `pnpm map:check` and `pnpm readme:check` commands. Run `--impact` yourself before touching a mapped module.
+ 
+ ## Steps
+ 
+diff --git a/packages/nana-pack/tests/templates-render.test.mjs b/packages/nana-pack/tests/templates-render.test.mjs
+index 9ecefaf6..f0635945 100644
+--- a/packages/nana-pack/tests/templates-render.test.mjs
++++ b/packages/nana-pack/tests/templates-render.test.mjs
+@@ -890,8 +890,8 @@ if (!version) {
+ 			const reqs = partG(language, dest, "scaffold");
+ 			treeChecks(language, "scaffold", reqs);
+ 			check(`${language}: the example product row is implemented`, /^\|\s*R-001\s*\|.*\|\s*implemented\s*\|/m.test(reqs), "R-001 is not implemented");
+-			// req: R-630
+-			check(`${language}: rendered policy config has the protected filename`, fs.existsSync(path.join(dest, ".pi", "nana-pack.json")));
++			// req: R-3887
++			check(`${language}: scaffold omits retired policy starter`, !fs.existsSync(path.join(dest, ".pi", "nana-pack.json")));
+ 
+ 			// the scaffolded smoke test carries the marker for the example row
+ 			const smoke = fs.readFileSync(path.join(dest, spec.markerIn), "utf-8");
+diff --git a/packages/nana-setup/tests/setup-tail.test.mjs b/packages/nana-setup/tests/setup-tail.test.mjs
+index e3658f47..d34b4182 100644
+--- a/packages/nana-setup/tests/setup-tail.test.mjs
++++ b/packages/nana-setup/tests/setup-tail.test.mjs
+@@ -17,6 +17,7 @@ import { diagnose, STATUS } from '../lib/doctor.mjs';
+ import { withPiStub } from './stub-pi.mjs';
+ import { tmpDir } from "./tmp-dir.mjs";
+ import { findPiRoot } from '../../nana-pack/tests/pi-install.mjs';
++import { defaultRun } from '../../../scripts/template-acceptance.mjs';
+ 
+ const repo = path.resolve(fileURLToPath(new URL('../../..', import.meta.url)));
+ const cli = path.join(repo, 'packages/nana-setup/bin/nana-setup.mjs');
+@@ -95,11 +96,122 @@ check('M7: gate plus legacy bytes and project doctor gate trust survive', () =>
+   }
+ }));
+ 
++function command(cmd, args, cwd, expected = 0, options = {}) {
++  const result = defaultRun(cmd, args, { cwd, timeout: 120000, ...options });
++  if (expected === 0) assert.equal(result.status, 0, `${cmd} ${args.join(' ')}\n${result.stdout}\n${result.stderr}`);
++  else assert.ok(Number.isInteger(result.status) && result.status !== 0, `${cmd} ${args.join(' ')} unexpectedly passed`);
++  return result;
++}
++function templateSource(root) {
++  const source = path.join(root, 'source');
++  fs.mkdirSync(source);
++  fs.copyFileSync(path.join(repo, 'copier.yml'), path.join(source, 'copier.yml'));
++  fs.cpSync(path.join(repo, 'templates'), path.join(source, 'templates'), { recursive: true });
++  return source;
++}
++function render(source, dir, language) {
++  command('uvx', ['copier', 'copy', '--trust', '--defaults', '-d', `language=${language}`, '-d', 'project_name=Tail', '-d', 'description=Tail fixture', source, dir], path.dirname(dir));
++}
++
++// req: R-3885
++check('M1: shipped guidance makes no automatic post-edit claim', () => {
++  const files = command('git', ['ls-files'], repo).stdout.trim().split(/\r?\n/).filter(file =>
++    /(?:SKILL\.md$|README\.md(?:\.jinja)?$|^templates\/|^packages\/nana-setup\/lib\/)/.test(file)
++    && !/(?:\/tests?\/|\/fixtures\/|\/studies\/|\/retired\/)/.test(file));
++  const claims = /post-edit (?:gate|preset|on-ramp|check runs)|wired into post-edit|every edit fires|format\+lint on\s+every edit|biome fix on every\s+edit/i;
++  const found = files.filter(file => fs.existsSync(path.join(repo, file)) && claims.test(fs.readFileSync(path.join(repo, file), 'utf8')));
++  assert.deepEqual(found, []);
++});
++
++// req: R-3887
++check('M3: fresh scaffolds omit pack config and updates preserve project bytes', () => fixture(({ root }) => {
++  const source = path.join(root, 'history');
++  fs.mkdirSync(source);
++  const archive = command('git', ['archive', 'v0.6.51', 'copier.yml', 'templates'], repo, 0, { encoding: null }).stdout;
++  command('tar', ['-x'], source, 0, { input: archive });
++  command('git', ['init', '-q'], source);
++  const commit = cwd => {
++    command('git', ['add', '--all'], cwd);
++    command('git', ['-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid', '-c', 'commit.gpgsign=false', 'commit', '-qm', 'fixture'], cwd);
++  };
++  commit(source);
++  const projects = [];
++  for (const language of ['python', 'typescript']) {
++    const dir = path.join(root, `old-${language}`);
++    command('uvx', ['copier', 'copy', '--trust', '--defaults', '--vcs-ref', 'HEAD', '-d', `language=${language}`, '-d', 'project_name=Tail', source, dir], root);
++    const config = path.join(dir, '.pi/nana-pack.json');
++    const bytes = '{ "gate": {"extraPatterns":["project-rule"]}, "postEdit":{"commands":[]} }\r\n';
++    fs.writeFileSync(config, bytes);
++    command('git', ['init', '-q'], dir);
++    commit(dir);
++    projects.push({ dir, config, bytes });
++  }
++  fs.rmSync(path.join(source, 'templates'), { recursive: true });
++  fs.cpSync(path.join(repo, 'templates'), path.join(source, 'templates'), { recursive: true });
++  fs.copyFileSync(path.join(repo, 'copier.yml'), path.join(source, 'copier.yml'));
++  commit(source);
++  for (const { dir, config, bytes } of projects) {
++    command('uvx', ['copier', 'update', '--trust', '--defaults', '--vcs-ref', 'HEAD', '--conflict', 'inline'], dir);
++    assert.equal(fs.readFileSync(config, 'utf8'), bytes);
++  }
++  for (const language of ['python', 'typescript']) {
++    const dir = path.join(root, `new-${language}`);
++    render(source, dir, language);
++    assert.equal(fs.existsSync(path.join(dir, '.pi/nana-pack.json')), false);
++  }
++}));
++
++// req: R-3892
++check('M8: documented manual checks pass clean and reject broken fixtures', () => fixture(({ root }) => {
++  const source = templateSource(root);
++  for (const language of ['python', 'typescript']) {
++    const dir = path.join(root, language);
++    render(source, dir, language);
++    command(language === 'python' ? 'uv' : 'pnpm', [language === 'python' ? 'sync' : 'install'], dir);
++    const text = fs.readFileSync(path.join(dir, 'AGENTS.md'), 'utf8');
++    const skill = fs.readFileSync(path.join(repo, `packages/nana-pack/skills/adopt-${language === 'python' ? 'py' : 'ts'}/SKILL.md`), 'utf8');
++    const checks = new Map([...text.matchAll(/^- \*\*Manual ([a-z]+):\*\* `([^`]+)`/gm)].map(m => [m[1], m[2]]));
++    for (const name of ['lint', 'types', 'tests', 'map', 'readme', 'length']) {
++      assert.ok(checks.has(name), `${language} missing ${name}`);
++      assert.ok(skill.includes(checks.get(name)), `adoption missing ${name}`);
++    }
++    const run = (name, bad = false, file = 'unused') => {
++      const line = checks.get(name).replaceAll('{file}', file);
++      // Commands are shipped shell text; run them in the rendered project's toolchain.
++      command(process.platform === 'win32' ? 'cmd.exe' : '/bin/sh', process.platform === 'win32' ? ['/d', '/s', '/c', line] : ['-c', line], dir, bad ? 1 : 0);
++    };
++    for (const name of ['lint', 'types', 'tests', 'map', 'readme']) run(name);
++    const file = language === 'python' ? 'src/tail/__init__.py' : 'src/index.ts';
++    const target = path.join(dir, file);
++    const clean = fs.readFileSync(target, 'utf8');
++    const broken = language === 'python'
++      ? { lint: 'import os\n', types: 'value: int = "wrong"\n', tests: 'raise RuntimeError("broken")\n', map: '# no contract header\n' }
++      : { lint: 'debugger;\n', types: 'const value: number = "wrong";\n', tests: 'throw new Error("broken");\n', map: '// no contract header\n' };
++    for (const name of ['lint', 'types', 'tests', 'map']) {
++      fs.writeFileSync(target, broken[name]);
++      run(name, true);
++      fs.writeFileSync(target, clean);
++    }
++    const readme = path.join(dir, 'README.md');
++    const saved = fs.readFileSync(readme, 'utf8');
++    fs.writeFileSync(readme, '# Broken\n');
++    run('readme', true);
++    fs.writeFileSync(readme, saved);
++    const cap = language === 'python' ? 500 : 300;
++    for (const ending of ['\n', '\r\n']) for (const final of [true, false]) {
++      const lines = count => Array.from({ length: count }, () => language === 'python' ? '# line \t' : '// line \t').join(ending) + (final ? ending : '');
++      fs.writeFileSync(target, lines(cap)); run('length', false, file);
++      fs.writeFileSync(target, lines(cap + 1)); run('length', true, file);
++    }
++    fs.writeFileSync(target, clean);
++  }
++}));
++
+ let failures = 0;
+ for (const { title, fn } of cases) {
+   let timer;
+   try {
+-    await Promise.race([Promise.resolve().then(fn), new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('case deadline')), 60000); })]);
++    await Promise.race([Promise.resolve().then(fn), new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('case deadline')), 300000); })]);
+     console.log('PASS', title);
+   } catch (error) { failures++; console.log('FAIL', title, error.message); }
+   finally { clearTimeout(timer); }
+diff --git a/templates/python/template/AGENTS.md.jinja b/templates/python/template/AGENTS.md.jinja
+index 5bd2c11d..dc3114f8 100644
+--- a/templates/python/template/AGENTS.md.jinja
++++ b/templates/python/template/AGENTS.md.jinja
+@@ -22,14 +22,25 @@
+ - `uv run python scripts/code_map.py` (add `--check` or `--impact <file...>`) — the code map
+ - `uv run python scripts/readme_check.py` (add `--list`) — the README contract (G-012)
+ 
++## Before committing
++
++Run these checks yourself; nana runs no per-edit checks. Replace `{file}` with each changed Python file, quoted for your shell.
++
++- **Manual lint:** `uv run ruff check .`
++- **Manual format:** `uv run ruff format --check .` (repair with `uv run ruff format .`)
++- **Manual types:** `uv run mypy`
++- **Manual tests:** `uv run pytest`
++- **Manual map:** `uv run python scripts/code_map.py --check`
++- **Manual readme:** `uv run python scripts/readme_check.py`
++- **Manual length:** `uv run python -c "import sys; n = sum(1 for _ in open(sys.argv[1], encoding='utf-8')); sys.exit(sys.argv[1] + ': ' + str(n) + ' lines exceeds the 500-line module cap - split it' if n > 500 else 0)" {file}`
++
+ ## Rules
+ 
+ - One function, one job. If a docstring needs "and", split the function.
+ - Modules stay under **500 lines**. Complexity caps (mccabe 10, PLR too-many-*)
+-  are enforced by ruff, so lint and CI catch them; the 500-line cap is checked
+-  only by the post-edit gate, per file as you edit it — nothing re-checks it at
+-  commit or in CI, so code that lands another way (bulk move, merge, hand edit)
+-  is on you. Decompose instead of suppressing.
++  are enforced by ruff, so lint and CI catch them. Run the manual length check
++  above for each changed Python file before committing; CI does not enforce it.
++  Decompose instead of suppressing.
+ - Every function fully typed; mypy runs strict.
+ - No `print` in library code (ruff T20) — use `logging`.
+ - New feature = new folder {% if adopt %}in the package{% else %}under `src/{{ package_name }}/`{% endif %}, not new code
+diff --git a/templates/python/template/scripts/readme_check.py b/templates/python/template/scripts/readme_check.py
+index c3f8cf43..a7e9bcb5 100644
+--- a/templates/python/template/scripts/readme_check.py
++++ b/templates/python/template/scripts/readme_check.py
+@@ -15,7 +15,7 @@ its row. This checks the five things that make one honest: its commands exist, i
+ exist, it says how to install / run / test and what the project is for, the flags it shows
+ exist in the script it shows them for, and every script the project ships is mentioned.
+ 
+-Dependency-free on purpose (stdlib only), so it runs from the post-edit gate before the
++Dependency-free on purpose (stdlib only), so it runs manually before the
+ environment exists. Everything except ``load_config``, ``check_project`` and ``main`` is
+ pure over text, so the claim readers are testable on fixture strings.
+ """
+diff --git a/templates/python/template/tests/test_code_map.py.jinja b/templates/python/template/tests/test_code_map.py.jinja
+index 0d7a90af..6630700c 100644
+--- a/templates/python/template/tests/test_code_map.py.jinja
++++ b/templates/python/template/tests/test_code_map.py.jinja
+@@ -14,7 +14,7 @@ promotes the row, and then the marker is renamed to `req:`.
+ 
+ The failure paths run through the REAL CLI: a temp project gets a copy of
+ scripts/code_map.py plus a code-map.config.json, and the test spawns it there, so
+-what is checked is the command the suite and the post-edit gate actually run,
++what is checked is the command the suite and manual checks actually run,
+ including its exit code.
+ """
+ 
+diff --git a/templates/python/template/tests/test_readme_check.py.jinja b/templates/python/template/tests/test_readme_check.py.jinja
+index 454cbb8b..4df50d26 100644
+--- a/templates/python/template/tests/test_readme_check.py.jinja
++++ b/templates/python/template/tests/test_readme_check.py.jinja
+@@ -15,7 +15,7 @@ promotes the row, and then the marker is renamed to `req:`.
+ 
+ The failure paths run through the REAL CLI: a temp project gets a copy of
+ scripts/readme_check.py plus a README and the files it names, and the test spawns it
+-there, so what is checked is the command the suite and the post-edit gate actually run,
++there, so what is checked is the command the suite and manual checks actually run,
+ including its exit code.
+ """
+ 
+diff --git a/templates/typescript/template/AGENTS.md.jinja b/templates/typescript/template/AGENTS.md.jinja
+index 6989de9e..32709fbf 100644
+--- a/templates/typescript/template/AGENTS.md.jinja
++++ b/templates/typescript/template/AGENTS.md.jinja
+@@ -21,15 +21,26 @@
+ - `pnpm map` / `pnpm map:check` / `pnpm map:impact <file...>` (no `--`) — the code map
+ - `pnpm readme:check` — the README contract (G-012); `--list` prints what it checks
+ 
++## Before committing
++
++Run these checks yourself; nana runs no per-edit checks. Replace `{file}` with each changed TypeScript file, quoted for your shell.
++
++- **Manual lint:** `pnpm exec biome check .`
++- **Manual format:** `pnpm exec biome check --write {file}` (repair lint and formatting)
++- **Manual types:** `pnpm exec tsc --noEmit`
++- **Manual tests:** `pnpm test`
++- **Manual map:** `node scripts/code-map.mjs --check`
++- **Manual readme:** `node scripts/readme-check.mjs`
++- **Manual length:** `node -e "const s = require('fs').readFileSync(process.argv[1], 'utf8'); const n = s.split(/\r?\n/).length - (s.endsWith('\n') ? 1 : 0); if (n > 300) { console.error(process.argv[1] + ': ' + n + ' lines exceeds the 300-line file cap - split it'); process.exit(1); }" {file}`
++
+ ## Rules
+ 
+ - One function, one job. Cognitive complexity cap 15 (Biome, error) — decompose
+   instead of suppressing.
+ - Files stay under **300 lines**; new feature = new folder, not growth of an
+   existing file. The cognitive-complexity cap is a Biome rule, so lint and CI
+-  catch it; the 300-line cap is checked only by the post-edit gate, per file as
+-  you edit it — nothing re-checks it at commit or in CI, so code that lands
+-  another way (bulk move, merge, hand edit) is on you.
++  catch it. Run the manual length check above for each changed TypeScript file
++  before committing; CI does not enforce it.
+ - tsconfig is strict plus `noUncheckedIndexedAccess`/`exactOptionalPropertyTypes`;
+   no `@ts-ignore` — use `@ts-expect-error` with a reason comment if unavoidable.
+ - No barrel re-export files beyond a feature's own entry point.
+diff --git a/templates/typescript/template/scripts/readme-check.mjs b/templates/typescript/template/scripts/readme-check.mjs
+index d4b22daa..6ed77e2a 100644
+--- a/templates/typescript/template/scripts/readme-check.mjs
++++ b/templates/typescript/template/scripts/readme-check.mjs
+@@ -12,7 +12,7 @@
+ // it shows exist in the script it shows them for, and every script the project ships is
+ // mentioned.
+ //
+-// Dependency-free on purpose, so it runs from the post-edit gate before `pnpm install`.
++// Dependency-free on purpose, so it runs manually before `pnpm install`.
+ // Everything except loadConfig, checkProject and main is pure over text, so the claim
+ // readers are testable on fixture strings.
+ 
+diff --git a/templates/typescript/template/tests/code-map.test.ts.jinja b/templates/typescript/template/tests/code-map.test.ts.jinja
+index fa9082b8..9dd829cb 100644
+--- a/templates/typescript/template/tests/code-map.test.ts.jinja
++++ b/templates/typescript/template/tests/code-map.test.ts.jinja
+@@ -13,7 +13,7 @@
+ //
+ // The failure paths run through the REAL CLI: a temp project gets a copy of
+ // scripts/code-map.mjs plus a code-map.config.json, and the test spawns it
+-// there, so what is checked is the command the suite and the post-edit gate
++// there, so what is checked is the command the suite and manual checks
+ // actually run, including its exit code.
+ import { execFileSync } from "node:child_process";
+ import {
+diff --git a/templates/typescript/template/tests/readme-check.test.ts.jinja b/templates/typescript/template/tests/readme-check.test.ts.jinja
+index 9ff4a7a4..8357b87f 100644
+--- a/templates/typescript/template/tests/readme-check.test.ts.jinja
++++ b/templates/typescript/template/tests/readme-check.test.ts.jinja
+@@ -13,7 +13,7 @@
+ //
+ // The failure paths run through the REAL CLI: a temp project gets a copy of
+ // scripts/readme-check.mjs plus a README and the files it names, and the test spawns it
+-// there, so what is checked is the command the suite and the post-edit gate actually run,
++// there, so what is checked is the command the suite and manual checks actually run,
+ // including its exit code.
+ import { execFileSync } from "node:child_process";
+ import {

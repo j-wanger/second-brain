@@ -1,0 +1,271 @@
+diff --git a/docs/reviews/req-tree-2026-10-09/CHANGE.md b/docs/reviews/req-tree-2026-10-09/CHANGE.md
+index 1b3ba642..d3fba50d 100644
+--- a/docs/reviews/req-tree-2026-10-09/CHANGE.md
++++ b/docs/reviews/req-tree-2026-10-09/CHANGE.md
+@@ -2,7 +2,7 @@
+ 
+ *Lane `req-tree` · branch `feat/req-tree` · worktree `~/nana-pi-wt/req-tree` · base `5b68a91` · 2026-10-09.
+ The first change written in the feature-change format astra proposed and Jake asked the seat to apply.
+-Order: why → plan → Fable consult (`fable-consult.md`) → sol review (r1 and r2 adjudicated in `sol-plan-r1-response.md` and `sol-plan-r2-response.md`; Fable's second opinion in `fable-consult-2.md`) → **checkpoint 1: Jake agrees the
++Order: why → plan → Fable consult (`fable-consult.md`) → sol review (r1–r3 adjudicated in `sol-plan-r1-response.md`, `sol-plan-r2-response.md` and `sol-plan-r3-response.md`; Fable's second opinion in `fable-consult-2.md`) → **checkpoint 1: Jake agrees the
+ outline and this plan** → build → sol + astra → **checkpoint 2: Jake accepts the result**.*
+ 
+ ## 1. Why
+@@ -33,7 +33,7 @@ its own purpose line.
+    leaves a heading without purpose text, reuses an ID, or nests a heading wrongly.
+ 4. `docs/requirements-tree.md`, generated from the ledger, is the permanent outline (every heading,
+    its purpose, its row IDs) and the suite fails when it is stale. A regroup, rename or purpose
+-   change is then a one-line diff there, not a cut-and-paste buried in a 1,400-line ledger diff.
++   change is then a compact diff there, not a cut-and-paste buried in a 1,400-line ledger diff.
+ 
+ **Where it sits.** CAP-07 "Keep code and promises checkable" → FEAT-028 "Maintain requirement
+ identity and trace links"; the first piece of astra's candidate feature "Browse purpose, scope and
+@@ -52,7 +52,7 @@ five rows end FEAT-028's table.
+ | R-288 | Every capability, feature and subgroup heading in REQUIREMENTS.md shall be followed, before any table or heading, by a `Purpose:` line with non-empty text. | implemented |
+ | R-289 | No two capability, feature or subgroup headings in REQUIREMENTS.md shall carry the same ID. | implemented |
+ | R-290 | Every feature heading and subgroup heading in REQUIREMENTS.md shall sit under a heading of the level directly above its own: a capability above a feature, a feature above a subgroup. | implemented |
+-| R-291 | The committed `docs/requirements-tree.md` shall equal the outline that `scripts/requirements-tree.mjs` renders from REQUIREMENTS.md. | implemented |
++| R-291 | The committed `docs/requirements-tree.md` shall equal the outline rendered from REQUIREMENTS.md, which lists for every capability, feature and subgroup heading its ID, label, purpose, parent, row count and row IDs. | implemented |
+ 
+ Deliberately not pinned: a row in the wrong feature (Jake's judgement, not a test); a feature with
+ subgroups that also holds its own table (harmless); a feature with no rows yet (allowed, e.g. a
+@@ -65,7 +65,7 @@ against it. Instead the structure is locked for visibility: `docs/requirements-t
+ generated from the ledger (each capability, feature and subgroup with ID, label, purpose, nesting,
+ row count and row IDs as ranges; no statuses, which churn every lane and `req:rows` already
+ reports) and the suite fails when it is stale (R-291). Any move, rename or purpose change is a
+-one-line diff there. Residual: an agent can regenerate the outline without declaring the change;
++compact diff there. Residual: an agent can regenerate the outline without declaring the change;
+ the control is increment 2's declared feature and the structure diff read at review. Whether that
+ is the governance Jake wants is decision 4 in section 7.
+ 
+@@ -84,6 +84,9 @@ module needs its header and a regenerated map).
+ - `scripts/requirements-tree.mjs` (new, mapped: six-tag header, named exports): parses the ledger's
+   headings and tables, checks R-287–R-290, renders the outline; CLI `--write` and `--check`.
+   `package.json` gains `"req:tree"` (write). `docs/requirements-tree.md` (new, generated).
++- Root `README.md`: one entry naming `npm run req:tree` and `scripts/requirements-tree.mjs`, beside
++  the existing `req:rows` entry (the README check requires every package script and every file
++  under `scripts/` to be documented).
+ - `packages/nana-pack/tests/requirements-tree.test.mjs` (new): pins R-287–R-291 on the real ledger
+   and on fixtures (negative cases), importing the script's exports.
+ - One paragraph in `packages/nana-pack/skills/requirements/SKILL.md`: in a ledger organized by
+@@ -103,13 +106,13 @@ module needs its header and a regenerated map).
+   `scripts/requirements-trace.mjs`), any template or copier file, a file split, extra columns.
+ - Row kind tags, feature scenarios, boundaries or relationships beyond the `Purpose:` line.
+ - An HTML page (HTML pages wait for the writing-trial verdict, 10-18).
+-- `AGENTS.md`, `CLAUDE.md`, READMEs, the lane brief template.
++- `AGENTS.md`, `CLAUDE.md`, any README other than that one root entry, the lane brief template.
+ 
+ **Allowlist.** `REQUIREMENTS.md` · `scripts/requirements-tree.mjs` (new) · `package.json` (the one
+ script entry) · `docs/requirements-tree.md` (new, generated) ·
+ `packages/nana-pack/tests/requirements-tree.test.mjs` (new) ·
+ `packages/nana-pack/skills/requirements/SKILL.md` · `docs/requirements-sections-2026-10-09.md` (new)
+-· `docs/code-map.md` · new files in `docs/reviews/req-tree-2026-10-09/` (`move.mjs`, `prove.mjs`,
++· `docs/code-map.md` · `README.md` (the one entry) · new files in `docs/reviews/req-tree-2026-10-09/` (`move.mjs`, `prove.mjs`,
+ `prove-output.txt`, the builder report).
+ **Frozen at checkpoint 1 (seat-owned; the builder must not edit):** `CHANGE.md`, `tree.json`,
+ `fixed-text.md`, `mapping-astra.json`, `outline.md`. `prove.mjs` reads `tree.json` and
+@@ -226,7 +229,9 @@ Purpose: …
+ 4. Mutation pairs, each red then green again, in the builder report: a row above the first feature
+    heading (R-287); a deleted `Purpose:` line and, separately, an empty one (R-288); a duplicated
+    FEAT ID (R-289); a FEAT heading before any CAP heading and, separately, a SUB heading before any
+-   FEAT heading (R-290); one hand-edited line in `docs/requirements-tree.md` (R-291). For
++   FEAT heading (R-290); one hand-edited line in `docs/requirements-tree.md` (R-291); and, on
++   fixtures, a renderer that omits or alters each outline field in turn (ID, label, purpose,
++   parent, row count, row IDs) fails R-291's field check. For
+    `prove.mjs`: one altered prose byte in place, one extra prose line, one swapped pair of note
+    lines, one deleted blank line and one inserted blank line each make it fail.
+ 
+@@ -263,7 +268,7 @@ Jake at checkpoint 2.
+ 4. **Who governs the tree.** A regroup or rename is an owner act, declared in the lane brief; the
+    suite makes it visible in the generated outline, never red. The alternative (sol's) pins names,
+    grouping and row membership against a committed manifest, so a regroup also needs a manifest
+-   edit. Recommend: visible, not pinned. An agent would edit the manifest too to turn the suite
++   edit. Recommend: visible, not pinned (sol r3 agrees and withdrew its pinning MUST). An agent would edit the manifest too to turn the suite
+    green, so the pin adds owner friction without adding control over sessions.
+ 
+ ## 8. Next increments (not authorized by this declaration)
+diff --git a/docs/reviews/req-tree-2026-10-09/fixed-text.md b/docs/reviews/req-tree-2026-10-09/fixed-text.md
+index c62e64b2..f832adde 100644
+--- a/docs/reviews/req-tree-2026-10-09/fixed-text.md
++++ b/docs/reviews/req-tree-2026-10-09/fixed-text.md
+@@ -11,10 +11,10 @@ product exists; a capability also carries an `Outcome:` line. Every row lives in
+ feature table, or in one subgroup table when its feature is subdivided. Add a new row to the table
+ of the feature it serves; a new capability, feature or subgroup takes the next unused ID and a
+ `Purpose:` line. Capability, feature and subgroup IDs, like row IDs, are never renumbered or
+-reused. R-287 to R-291 pin this structure. `docs/requirements-tree.md` is the outline of the
+-tree (every heading, its purpose and its row IDs), generated by `npm run req:tree`; the suite fails
+-when it is stale, so a moved row, a renamed heading or a changed purpose shows there as a one-line
+-diff. The names and purposes started as astra's 2026-10-09 draft, agreed by Jake; where the old
++reused. R-287 to R-290 check the structure; R-291 keeps the outline current.
++`docs/requirements-tree.md` is the outline of the tree (every heading's ID, label, purpose, parent,
++row count and row IDs), generated by `npm run req:tree`; the suite fails when it is stale, so a
++moved row, a renamed heading or a changed purpose shows there as a compact diff. The names and purposes started as astra's 2026-10-09 draft, agreed by Jake; where the old
+ numbered sections went is in `docs/requirements-sections-2026-10-09.md`.
+ 
+ ## Purpose and outcomes
+diff --git a/docs/reviews/req-tree-2026-10-09/sol-plan-r3-response.md b/docs/reviews/req-tree-2026-10-09/sol-plan-r3-response.md
+new file mode 100644
+index 00000000..150f8011
+--- /dev/null
++++ b/docs/reviews/req-tree-2026-10-09/sol-plan-r3-response.md
+@@ -0,0 +1,10 @@
++# Seat response to sol plan review r3 (LAND-WITH-FIXES, 8/10) — the last round under the cap
++
++The fixes below are sol's own "smallest fix" in each case, applied by the seat; no fourth round.
++
++| Finding | Verdict | Change |
++|---|---|---|
++| MUST 1 — the new package script and `scripts/` file fail the README check, while READMEs are out of scope | Accepted (verified: `templates/typescript/template/scripts/readme-check.mjs:531-543` documents every package script and every `scripts/` file) | Root `README.md` joins the allowlist for one entry naming `npm run req:tree` and `scripts/requirements-tree.mjs`, beside the existing `req:rows` entry; the NOT list now excludes only other README edits. |
++| MUST 2 — R-291 checks freshness, not the outline's contents | Accepted | R-291 now names the fields: every heading's ID, label, purpose, parent, row count and row IDs. Fixture mutations omit or alter each field in turn. Fixed text: "R-287 to R-290 check the structure; R-291 keeps the outline current." |
++| SHOULD 3 — "one-line diff" overstates; a moved row changes two lines | Accepted | "Compact diff" throughout. |
++| SHOULD 4 — keep the generated outline, no manifest; sol withdraws the pinning MUST and recommends "visible, not pinned" to the owner | Noted | Recorded in CHANGE §7 decision 4. |
+diff --git a/docs/reviews/req-tree-2026-10-09/sol-plan-r3.log b/docs/reviews/req-tree-2026-10-09/sol-plan-r3.log
+new file mode 100644
+index 00000000..1ab4d823
+--- /dev/null
++++ b/docs/reviews/req-tree-2026-10-09/sol-plan-r3.log
+@@ -0,0 +1,12 @@
++pi-review: note — --retries 2 = 2 re-attempt(s) after the first (3 attempt(s) total); before T2b it meant 2 attempt(s) total
++pi-review: item "req-tree-plan" (git:/Users/jwang/nana-pi/.git): 2 round(s) used (2 completed, 0 review(s) in flight); admitted as round 3/3 (sol @ 60b0fcab0521)
++[pi-review] attempt 1/3
++  [pi-review a1] cpu=0.89s flat=0/15
++  [pi-review a1] cpu=0.97s flat=0/15
++  [pi-review a1] cpu=1.25s flat=0/15
++  [pi-review a1] cpu=1.56s flat=0/15
++  [pi-review a1] cpu=1.59s flat=0/15
++  [pi-review a1] cpu=1.65s flat=0/15
++  [pi-review a1] cpu=1.66s flat=0/15
++  [pi-review a1] cpu=1.89s flat=0/15
++[pi-review] SUCCESS on attempt 1 (5560 chars → /private/tmp/claude-501/-Users-jwang-nana-pi/dea1c010-278e-4392-a90f-df947a3a8b71/scratchpad/sol-plan-r3.md; round 3)
+diff --git a/docs/reviews/req-tree-2026-10-09/sol-plan-r3.md b/docs/reviews/req-tree-2026-10-09/sol-plan-r3.md
+new file mode 100644
+index 00000000..3f60f61d
+--- /dev/null
++++ b/docs/reviews/req-tree-2026-10-09/sol-plan-r3.md
+@@ -0,0 +1,104 @@
++The plan is close, but two MUST fixes remain before the owner can approve it.
++
++## MUST
++
++### 1. Adding the new command will fail the README check
++
++**Files:** `docs/reviews/req-tree-2026-10-09/CHANGE.md:84-86,99-112`; `templates/typescript/template/scripts/readme-check.mjs:531-543`
++
++**Evidence:** The plan adds both:
++
++- the `req:tree` package script;
++- `scripts/requirements-tree.mjs`.
++
++The README checker requires every package script and every file directly under `scripts/` to appear in a configured README. The allowlist excludes every README, while the NOT list explicitly forbids README changes.
++
++Therefore the declared `npm run test:locked` doneWhen cannot pass.
++
++**Smallest fix:** Add the root README to the allowlist, remove READMEs from the corresponding NOT item, and document both `npm run req:tree` and `scripts/requirements-tree.mjs`.
++
++### 2. R-291 checks freshness but does not preserve the visibility lock’s contents
++
++**Files:** `docs/reviews/req-tree-2026-10-09/CHANGE.md:33-36,55,64-69,84-88,227-231`; `docs/reviews/req-tree-2026-10-09/tree.json:1558-1563`; `docs/reviews/req-tree-2026-10-09/fixed-text.md:14-17`
++
++**Evidence:** R-291 requires only equality between the committed outline and whatever the renderer produces.
++
++A later change can remove row IDs, purposes, parent relationships, or entire headings from the renderer and regenerate the outline. R-291 remains green because both sides still match. R-287–R-290 remain green because the ledger itself is structurally valid.
++
++That mutation removes the compact evidence needed to notice regrouping. The suite then stays green while the declared visibility lock has decayed.
++
++The stated mutation changes only the committed outline. It proves staleness detection, not output completeness.
++
++The fixed text also says all five rows “pin this structure,” although the declaration deliberately leaves names and grouping unpinned.
++
++**Smallest fix:** Make R-291 state the required outline fields: every heading’s ID, label, purpose, parent, row count, and row IDs. Add fixture mutations that omit or alter each field. Change “pin this structure” to “check structural validity and keep the outline current.”
++
++## SHOULD
++
++### 3. Replace the “one-line diff” promise with “compact diff”
++
++**Files:** `docs/reviews/req-tree-2026-10-09/CHANGE.md:35-36,67-68`; `docs/reviews/req-tree-2026-10-09/fixed-text.md:15-17`
++
++**Evidence:** Renaming one heading can produce one changed line. Moving a row normally changes both source and destination membership lines, and may change two counts.
++
++**Smallest fix:** Say that structural changes produce a compact outline diff.
++
++### 4. Keep the generated-outline approach rather than adding a permanent manifest
++
++**Files:** `docs/reviews/req-tree-2026-10-09/CHANGE.md:62-70,260-268`; `docs/reviews/req-tree-2026-10-09/fable-consult-2.md:5-18`
++
++**Evidence:** I withdraw the previous manifest request as a MUST. An editor can update either a manifest or generated outline in the same change. Neither test can distinguish decay from an authorized regroup.
++
++The generated outline supplies the review surface. Increment 2 supplies declared intent and a base-to-tip structure report.
++
++**Recommendation to the owner:** Choose “visible, not pinned,” after the two MUST fixes above. Nothing else makes that governance choice unsafe to build.
++
++## NOTE
++
++### Round-two fixes are verified
++
++**Files:** `docs/reviews/req-tree-2026-10-09/CHANGE.md:115-217`; `docs/reviews/req-tree-2026-10-09/tree.json:1260-1264,1558-1579`
++
++The revised proof now:
++
++- reads the ledger and frozen inputs from the approved commit;
++- accounts for every physical line, including blank lines and the final newline;
++- permits exactly the five declared additions;
++- verifies every old heading, package declaration, row count, and destination;
++- requires blank-line insertion and deletion mutations.
++
++No remaining byte-loss case is apparent in the specified proof.
++
++### Consumers remain layout-independent
++
++**Files:** `templates/typescript/template/tests/requirements-trace.ts:45-46,183-209`; `scripts/requirement-rows.mjs:68-74`; `packages/nana-pack/tests/templates-render.test.mjs:193-222`; `AGENTS.md:7,71`; `code-map.config.json:3-46`
++
++The trace rail parses row lines globally. The row lister joins by ID and searches anchored row text. R-756 scans G rows globally. Startup guidance uses ID lookup. The code map does not inspect ledger headings.
++
++I executed the current trace rail. It reported 1,004 rows, 718 traced rows, and zero EARS-form problems.
++
++I executed the map check. It reported 242 modules and zero problems.
++
++### Counts, mapping, and deviations are accurate
++
++A mechanical comparison found:
++
++- 1,004 unique base rows;
++- 1,009 unique planned rows;
++- exactly R-287 through R-291 added;
++- no missing or duplicated row IDs;
++- eight capabilities, 38 features, and 21 subgroups;
++- 64 old headings declared exactly once and in ledger order;
++- five new rows placed once in FEAT-028.
++
++The previously declared mapping departures remain complete: Part G consolidation, the two post-snapshot rows, and flat subgroup IDs. The five new rows are the declared requirement delta, not an undeclared departure.
++
++### Process and scope
++
++The two checkpoints affect outcomes. Checkpoint 1 approves semantics before movement. Checkpoint 2 presents preservation, implementation, and independent review evidence.
++
++The allowlist is otherwise sufficient, and its entries are necessary for the declared result. The missing README is the only consumer-driven scope addition found.
++
++**Score: 8/10**
++
++VERDICT: LAND-WITH-FIXES
+diff --git a/docs/reviews/req-tree-2026-10-09/tree.json b/docs/reviews/req-tree-2026-10-09/tree.json
+index af8620a7..19c30b70 100644
+--- a/docs/reviews/req-tree-2026-10-09/tree.json
++++ b/docs/reviews/req-tree-2026-10-09/tree.json
+@@ -3,7 +3,7 @@
+   "author": "astra (gpt-6-astra), separate session with Jake, 2026-10-09",
+   "built_at": "e9ecc90b6dca046ade24463b67b293c228172105",
+   "ledger_blob": "3500b86e09f1d2dd87ca339493439dc0b2063a80",
+-  "note": "The tree the move script reads. Derived from mapping-astra.json (astra's draft, unedited) with the seat's declared deviations: (1) all 22 G rows in FEAT-033, R rows first in astra's order then G-001..G-022; (2) R-286 then R-285 appended to FEAT-006; (3) subgroups renumbered flat SUB-001..SUB-021 in tree order; a feature with subgroups carries no ids of its own (the subgroup lists are its rows, in that order). IDs only, never row text. Round-1 additions (sol r1): FEAT-028 ends with R-287..R-290 (text in new_rows, Status/Evidence builder-written); see_also lines, notes_from destinations (declared, not by majority: §13c's majority home is FEAT-002 because of misfiled frontier rows, but its note is about the code map), the one intro_edit, the §10 note to the section map, and the tail heading that keeps `## Open questions` and `## Deliberate omissions` byte-identical. Round-2 addition: old_sections lists every dropped old heading with its declared package; prove.mjs checks the section map against it. Round-2 addition: R-291 (generated outline current) ends FEAT-028 after R-290."
++  "note": "The tree the move script reads. Derived from mapping-astra.json (astra's draft, unedited) with the seat's declared deviations: (1) all 22 G rows in FEAT-033, R rows first in astra's order then G-001..G-022; (2) R-286 then R-285 appended to FEAT-006; (3) subgroups renumbered flat SUB-001..SUB-021 in tree order; a feature with subgroups carries no ids of its own (the subgroup lists are its rows, in that order). IDs only, never row text. Round-1 additions (sol r1): FEAT-028 ends with R-287..R-290 (text in new_rows, Status/Evidence builder-written); see_also lines, notes_from destinations (declared, not by majority: §13c's majority home is FEAT-002 because of misfiled frontier rows, but its note is about the code map), the one intro_edit, the §10 note to the section map, and the tail heading that keeps `## Open questions` and `## Deliberate omissions` byte-identical. Round-2 addition: old_sections lists every dropped old heading with its declared package; prove.mjs checks the section map against it. Round-2 addition: R-291 (generated outline current) ends FEAT-028 after R-290. Sol r3 fix: R-291 names the outline's required fields."
+  },
+  "purpose": "Help a developer turn project goals into useful software through agent work that remains understandable, bounded, verifiable, and reusable across projects.",
+  "outcomes": [
+@@ -1560,7 +1560,7 @@
+   "R-288": "Every capability, feature and subgroup heading in REQUIREMENTS.md shall be followed, before any table or heading, by a `Purpose:` line with non-empty text.",
+   "R-289": "No two capability, feature or subgroup headings in REQUIREMENTS.md shall carry the same ID.",
+   "R-290": "Every feature heading and subgroup heading in REQUIREMENTS.md shall sit under a heading of the level directly above its own: a capability above a feature, a feature above a subgroup.",
+-  "R-291": "The committed `docs/requirements-tree.md` shall equal the outline that `scripts/requirements-tree.mjs` renders from REQUIREMENTS.md."
++  "R-291": "The committed `docs/requirements-tree.md` shall equal the outline rendered from REQUIREMENTS.md, which lists for every capability, feature and subgroup heading its ID, label, purpose, parent, row count and row IDs."
+  },
+  "intro_edit": {
+   "from": "section 13c",

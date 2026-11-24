@@ -1,0 +1,94 @@
+diff --git a/docs/known-bugs/FEAT-013.md b/docs/known-bugs/FEAT-013.md
+index 6ee21c31..b141985c 100644
+--- a/docs/known-bugs/FEAT-013.md
++++ b/docs/known-bugs/FEAT-013.md
+@@ -133,7 +133,6 @@
+ - Lock removal on Windows (win-lock-fix-command, plan): a hidden or read-only lock defeats both Windows lines. Our tools never make such a lock.
+ - Lock removal (win-lock-fix-command, plan, independent check and review): for a lock left as a folder, the printed rm line fails. The Command Prompt del line asks to confirm and, on yes, deletes the files inside that folder. Doctor still reports it without a crash. Our tools never make a folder lock.
+ - Doctor's lock row on Windows (win-lock-fix-command, review): doctor's row puts both Windows commands on one line. The user must select one command, not paste the line. Install's message keeps each command alone on its line.
+-- Product report (win-lock-fix-command, independent check, found before the lane): the stored assessments still list the retired install-lock requirement as untested. The report's staleness view already flags that assessment.
+ - Lock removal checks (win-lock-fix-command): the independent check ran on the second build only. The third build changed only tests and requirement statuses. Nobody re-ran the check on it. The seat's wrong-code pairs ran on macOS only. Nobody ran a wrong PowerShell quote doubling on Windows.
+ - Seat briefs (win-lock-fix-command): the first build brief asked for requirement markers on two rows it also kept untested. The trace rejects that, so the builder reported blocked. The second brief used candidate markers instead, as win-watchdog-cpu-read did. The third build made them full markers after the Windows CI pass.
+ - Independent check (win-lock-fix-command): its probe home used a name shaped like the owner's. The seat's saved copy swapped in a made-up name before commit. A later check could repeat it unless its brief asks for made-up names.
+diff --git a/docs/known-bugs/FEAT-028.md b/docs/known-bugs/FEAT-028.md
+index 6022cc5e..57bba862 100644
+--- a/docs/known-bugs/FEAT-028.md
++++ b/docs/known-bugs/FEAT-028.md
+@@ -2,7 +2,7 @@
+ 
+ *One line per known bug in this feature, moved from HANDOFF.md on 2026-10-21 and kept word for word. A review finding that does not block a land goes here as one line.*
+ 
+-- Tree: existing projects keep their flat ledger until the lift. The report's packets fail for a project in a subfolder of a repo, and its title and default output name still say nana-pi. Projects get no tree gate in their own suites, and nothing flags a seed's DRAFT purposes. The checker skips rows inside code fences, where the rail counts them.
++- Tree: existing projects keep their flat ledger until the lift. The report's title and default output name still say nana-pi. Projects get no tree gate in their own suites, and nothing flags a seed's DRAFT purposes. The checker skips rows inside code fences, where the rail counts them.
+ - Lift: nana-pi's general-engineering rows still sit in its own feature, so the lift's default refuses nana-pi until a later lane decides where they go. Since 2026-10-16 the lift carries shares and changes one only where the mapping declares it. A blank `Also applies:` line survives a lift, though the shares row says no line should stay. A regroup that splits a section with prose between table fragments puts that prose above one table. yokai-world needs a hand fix or a hand-written grouping, and trading-zone keeps its engineering capability mid-file until its regroup. An edit another session makes between the final re-read and the rename is lost; git still holds the pre-lift ledger. On Windows a rename can fail while antivirus holds the new file, and nobody has run the PowerShell form there. The lift refuses some honest shapes rather than lifting them: a flat ledger whose intro has a field-labelled line, a requirement table with a blank line before its first row, and a fenced example holding a sample row. Nineteen secondary checks have no test of their own; an independent check judged each one covered by a pinned check.
+ - Regroup: the page's two long rows list more parts than every test checks; after four builds the seat closed the build list and recorded the rest in `docs/reviews/regroup-2026-10-15/seat-verify-8c7ed24.md`. A merge into a shared row's home, or a row moved into the feature that shares it, needs a share verdict. sol's round-3 plan point was declined: a move the reviewer refused and the drafter turned into a share keeps that history in the share's reason. Its evidence-through-a-link test passes without testing on a Windows machine that cannot create links.
+ - Linked launch (silent-main-guard): the bench's three commands keep the old start check. Started through a linked checkout folder, they still exit without a word (inferred from the same check).
+diff --git a/docs/known-bugs/FEAT-033.md b/docs/known-bugs/FEAT-033.md
+index 47f31279..d829a154 100644
+--- a/docs/known-bugs/FEAT-033.md
++++ b/docs/known-bugs/FEAT-033.md
+@@ -6,7 +6,6 @@
+ - g005-carveout: a project made from the template gets the new export wording at its next template update. Until it copies the wording into its own ledger, its rail prints one drift line that does not fail. trading-zone needs a follow-up lane in its own repo for that copy.
+ - g005-carveout: Python projects carry the pi wording too, where it does not apply. It is harmless.
+ - g005-carveout: on Windows, the rule and skill copies take the new wording only at the next install.
+-- g005-carveout: the product report's assessment of the engineering-standards feature stays out of date until the queued report refresh.
+ - Precedent ruling (audit re-check, 2026-10-22): no test pins the ruling's content, the spec skill reads no code, and lessons and review findings reach no planner.
+ - Shared helpers (shared-helpers, plan): the pid-alive checks keep eight copies with two meanings (dead only on ESRCH, alive or EPERM); merging them would change lock takeover.
+ - Shared helpers (shared-helpers, plan): the mutation runner keeps its own transient code list for lock waits, so the rename codes and the lock-wait codes can differ.
+diff --git a/packages/nana-pack/lib/suite-records-config.mjs b/packages/nana-pack/lib/suite-records-config.mjs
+index 5d1fa2cf..9234864f 100644
+--- a/packages/nana-pack/lib/suite-records-config.mjs
++++ b/packages/nana-pack/lib/suite-records-config.mjs
+@@ -12,7 +12,7 @@ export const RECORD_FILE_ENV = "NANA_SUITE_RECORD_FILE";
+ // contract (R-2546, R-2547): readers skip records from every other schema.
+ export const RECORD_SCHEMA = 1;
+ 
+-// contract (R-2547); chosen: sit beside the runtime map in the git common directory.
++// contract (R-2547); chosen: clone-shared records live in the git common directory.
+ export const STORE_SUBPATH = "nana/suite-runs";
+ 
+ // chosen: keep main's flake records beside, never inside, the local baseline store.
+@@ -24,7 +24,7 @@ export const SUITE_RECORDS_KEEP = 300;
+ // chosen (measurements 2026-10-23): about 100 days at 40 records a day, past GitHub's 90-day retention.
+ export const CI_RECORDS_KEEP = 4_000;
+ 
+-// contract (R-2549 to R-2555): distinguish suite-record output from the runner's verdict lines.
++// contract (R-2549, R-2550, R-2553, R-2554): distinguish suite-record output from verdict lines.
+ export const RECORD_LINE_PREFIX = "suite record:";
+ 
+ // contract (R-2632, R-2634): CI suite-record artifacts share this name prefix.
+diff --git a/packages/nana-pack/tests/test-runner-parallel.test.mjs b/packages/nana-pack/tests/test-runner-parallel.test.mjs
+index d91ff541..d48f0348 100644
+--- a/packages/nana-pack/tests/test-runner-parallel.test.mjs
++++ b/packages/nana-pack/tests/test-runner-parallel.test.mjs
+@@ -1,7 +1,7 @@
+ /**
+  * @module packages/nana-pack/tests/test-runner-parallel.test.mjs
+  * @purpose Pin the test runner's --jobs=N parallel-pool contract and its delayed-start meeting fixtures from OUTSIDE it.
+- * @inputs scripts/test.mjs, every packages/nana-pack/lib/*.mjs module its import lines name, and the suite config's land dependency (copied
++ * @inputs scripts/test.mjs and every packages/nana-pack/lib/*.mjs module its import lines name (copied
+  *  verbatim into each throwaway root, so the real bytes run, read from source), the fixture test files
+  *  this file writes, and env PROBE_OUT it hands each child
+  * @outputs one PASS / FAIL line per check and a non-zero exit when any check failed
+@@ -14,7 +14,7 @@
+ // R-1477 (R-1476 lives in test-locked.test.mjs instead, beside the command it changes).
+ //
+ // mkRoot copies the real scripts/test.mjs plus every packages/nana-pack/lib/*.mjs module ITS OWN import
+-// lines name (parsed from its source) and suite-records-config's required land-config dependency. Fixtures report their observations by writing JSON
++// lines name (parsed from its source). Fixtures report their observations by writing JSON
+ // into $PROBE_OUT rather than printing, and derive overlap from {start, end} timestamps they record
+ // themselves — never from guessing at scheduling.
+ import { tmpDir } from "./tmp-dir.mjs";
+diff --git a/scripts/requirements-lift.mjs b/scripts/requirements-lift.mjs
+index ed40921e..52a30272 100644
+--- a/scripts/requirements-lift.mjs
++++ b/scripts/requirements-lift.mjs
+@@ -561,7 +561,7 @@ function mappingFromBytes(buf, path, text, verify = false) {
+   let raw = buf.toString("utf8");
+   if (raw.startsWith(BOM)) raw = raw.slice(1);
+   let parsed;
+-  try { parsed = JSON.parse(raw); } catch (e) { return { problems: [`${path}${verify ? " " : ": "}not valid JSON (${e.message})`] }; }
++  try { parsed = JSON.parse(raw); } catch (e) { return { problems: [`${path}${verify ? " is " : ": "}not valid JSON (${e.message})`] }; }
+   if (!isPlainObject(parsed)) return { problems: [`${path}: the top level must be an object`] };
+   if (parsed.lift !== MAPPING_FORMAT) return { problems: [`${path}: mapping is lift version ${JSON.stringify(parsed.lift)}, not ${MAPPING_FORMAT}`] };
+   for (const s of stringsOf(parsed)) {

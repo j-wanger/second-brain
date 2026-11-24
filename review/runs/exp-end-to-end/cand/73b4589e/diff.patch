@@ -1,0 +1,146 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 26ecc13e..b4170826 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -1274,8 +1274,9 @@ Reads: A-022 · packages/nana-pack/bin/nana-land.mjs, packages/nana-pack/lib/lan
+ | R-3999 | IF a main wait cannot read a failed job log, it shall print log unavailable and continue with no failing files from that log. | implemented | `packages/nana-pack/tests/ci-wait.test.mjs::M11: recorded main rerun prints recovery and restart never requests a third attempt` |
+ | R-4000 | WHEN a capacity rerun's final readiness read is UNKNOWN at the same remote head, nana-ci-wait shall continue recovery rather than abandon it. | implemented | `packages/nana-pack/tests/ci-wait.test.mjs::R-4000: UNKNOWN readiness at an unchanged head permits the capacity rerun` |
+ | R-3993 | WHEN a lane run ends red, nana-ci-wait shall name each failed job and the failing test paths found on its job-log FAIL lines. | implemented | `packages/nana-pack/tests/ci-wait.test.mjs::M8: red lane jobs print FAIL paths across line endings` |
++| R-4220 | WHEN a main push workflow has concluded, the main CI waiter shall finish without waiting for queued or waiting jobs, while an unconcluded run remains pending. | implemented | `packages/nana-pack/tests/ci-wait.test.mjs::M13: a concluded main run does not wait for its queued release job` |
+ | R-3994 | WHEN nana-main-ci --wait selects an explicit SHA or local main tip, it shall await every main push workflow at that SHA under the lane wait deadline, rerun failed jobs only while GitHub's run_attempt permits the single retry at that commit, and report green after rerun for a successful retried workflow before the main report. | implemented | `packages/nana-pack/tests/ci-wait.test.mjs::M9: main wait covers every workflow retries red once and reports persistent red` |
+-| R-3995 | WHEN a main leg passes its retry, including after a waiter restart at a later attempt, the waiter shall record each failing file, or job: <name> when its log names no file, as a flake in the clone CI records and name entries with two distinct flake records as needing a fix lane. | implemented | `packages/nana-pack/tests/ci-wait.test.mjs::M10: successful main retries retain per-file flakes and repeated files need a fix lane`; recovery-notice deduplication is not directly asserted. |
++| R-3995 | WHEN a main leg passes its retry, including after a waiter restart at a later attempt, the waiter shall record each failing file, or job: <name> when its log names no file, as a flake in the clone CI records and name entries with two distinct flake records as needing a fix lane. | implemented | `packages/nana-pack/tests/ci-wait.test.mjs::M10: successful main retries retain per-file flakes and repeated files need a fix lane`; `packages/nana-pack/tests/ci-wait.test.mjs::M12: attempt 4 restart records the Windows file first failing at attempt 3` closes the run 43093486745 restart gap. Recovery-notice deduplication is not directly asserted. |
+ | R-3935 | — | retired | gen-files lane: generated outputs are untracked and every conflicting PR refuses readiness. (was 371fee63) |
+ | R-3936 | WHEN a PR is CONFLICTING, ci-wait shall refuse with the conflict remedy before waiting or invoking git. | implemented | `packages/nana-pack/tests/lane-push-ci.test.mjs::M2: conflicting PRs refuse without git inspection or a run wait` |
+ | R-3937 | — | retired | Replaced by R-3960–R-3964: merge in the lane and test that tip. (was 371fee63) |
+diff --git a/packages/nana-pack/README.md b/packages/nana-pack/README.md
+index 937f1488..a64e9560 100644
+--- a/packages/nana-pack/README.md
++++ b/packages/nana-pack/README.md
+@@ -655,7 +655,7 @@ node "$HOME/nana-pi/packages/nana-pack/bin/nana-main-ci.mjs" --cwd "<project roo
+ 
+ The command reads only main's push runs of `ci`, choosing the newest run, never an older green run.
+ Without `--wait`, unfinished or cancelled newest runs return 1 and post nothing.
+-`--wait` selects `--sha` or the local main tip and waits for every main push workflow at that commit under the lane waiter's two-hour deadline. It reruns failed jobs once at that same commit, using GitHub's `run_attempt` so a restarted wait never retries attempt 2 again, and then prints the ordinary main report. A restarted wait recovers attempt-1 failed job logs so a passing retry still records its flakes. A passing retry prints `green after rerun`, keeps main green and lands open; a repeated red exits 1 and blocks lands. Each recovered file prints `flake: <file>` and is retained in the clone's CI records; when no failing file was found, the entry is `job: <name>`. An unreadable log prints `log unavailable` and contributes no files. Two distinct flake records for a file print `needs fix lane: <file>`. Job-log `FAIL` lines provide failing paths even without a suite artifact.
++`--wait` selects `--sha` or the local main tip and waits for every main push workflow at that commit under the lane waiter's two-hour deadline. It reruns failed jobs once at that same commit, using GitHub's `run_attempt` so a restarted wait never retries attempt 2 again, and then prints the ordinary main report. A restarted wait recovers failed job logs from every earlier attempt so a passing retry still records its flakes. A concluded workflow no longer waits for queued or waiting jobs; an unconcluded workflow remains pending. A passing retry prints `green after rerun`, keeps main green and lands open; a repeated red exits 1 and blocks lands. Each recovered file prints `flake: <file>` and is retained in the clone's CI records; when no failing file was found, the entry is `job: <name>`. An unreadable log prints `log unavailable` and contributes no files. Two distinct flake records for a file print `needs fix lane: <file>`. Job-log `FAIL` lines provide failing paths even without a suite artifact.
+ It reads finished run records even when green and reports failed files, missing records and failed jobs.
+ Required legs include the macOS suite, Windows shards and both platforms' ceiling and floor install checks.
+ Historical single-job Windows runs remain readable. The report also names advisory Linux and release failures.
+diff --git a/packages/nana-pack/lib/ci-wait.mjs b/packages/nana-pack/lib/ci-wait.mjs
+index 2c952129..672152c0 100644
+--- a/packages/nana-pack/lib/ci-wait.mjs
++++ b/packages/nana-pack/lib/ci-wait.mjs
+@@ -219,10 +219,12 @@ export async function waitForMainCi(options={}) {
+     state.waiting=false;
+     const jobs=ciRunJobs(run,{...options,repository,budget:b,latest:true});
+     if(run.run_attempt>1 && !state.failures.size && !state.recovered) {
+-     const first={...run,run_attempt:1};
+-     const prior=ciRunJobs(first,{...options,repository,budget:b});
+-     for(const job of prior.filter(job=>job.run_attempt===1&&job.status===CI_DONE_STATUS&&![CI_PASS_CONCLUSION,'skipped','neutral'].includes(job.conclusion))) {
+-      state.failures.set(job.name,logFiles(first,job,repository));
++     for(let attempt=1;attempt<run.run_attempt;attempt++) {
++      const earlier={...run,run_attempt:attempt};
++      const prior=ciRunJobs(earlier,{...options,repository,budget:b});
++      for(const job of prior.filter(job=>job.run_attempt===attempt&&job.status===CI_DONE_STATUS&&![CI_PASS_CONCLUSION,'skipped','neutral'].includes(job.conclusion))) {
++       state.failures.set(job.name,[...new Set([...(state.failures.get(job.name)??[]),...logFiles(earlier,job,repository)])]);
++      }
+      }
+      state.recovered=true;
+     }
+@@ -236,7 +238,6 @@ export async function waitForMainCi(options={}) {
+      }
+     }
+     const failed=jobs.filter(job=>job.status===CI_DONE_STATUS&&![CI_PASS_CONCLUSION,'skipped','neutral'].includes(job.conclusion));
+-    if(jobs.some(job=>job.status!==CI_DONE_STATUS)) {pending=true;continue;}
+     if(failed.length && run.run_attempt<=MAIN_CI_RED_RERUNS) {
+      for(const job of failed) {
+       const files=logFiles(run,job,repository);
+diff --git a/packages/nana-pack/tests/ci-wait.test.mjs b/packages/nana-pack/tests/ci-wait.test.mjs
+index b51ec829..c3771631 100644
+--- a/packages/nana-pack/tests/ci-wait.test.mjs
++++ b/packages/nana-pack/tests/ci-wait.test.mjs
+@@ -161,13 +161,14 @@ await check('M8: red lane jobs print FAIL paths across line endings',async()=>{
+  }
+ });
+ 
+-function mainWaitFake({id=101,fail=true,persistent=false,extraPending=false,absent=false,startAttempt=1,failedName='suite (windows-latest)',log='job\tstep\t2026-11-09 FAIL  packages/p/tests/red.test.mjs \t\r\n',logUnavailable=false}={}) {
++function mainWaitFake({id=101,fail=true,persistent=false,extraPending=false,absent=false,startAttempt=1,failedName='suite (windows-latest)',log='job\tstep\t2026-11-09 FAIL  packages/p/tests/red.test.mjs \t\r\n',logUnavailable=false,suiteLegs=['macos-latest','ubuntu-latest','windows-latest'],failedAttempt=a=>a===1||persistent,runConclusion,releaseStatus,runStatus='completed'}={}) {
+  const root=tmpDir(path.join(os.tmpdir(),'main-wait-')),calls=[];
+  let time=0,attempt=startAttempt,reads=0;
+- const run=()=>workflowRun({id,workflow_id:1,head_sha:tip,head_branch:'main',event:'push',path:'.github/workflows/ci.yml',run_attempt:attempt,conclusion:fail&&(attempt===1||persistent)?'failure':'success'});
++ const run=()=>workflowRun({id,workflow_id:1,head_sha:tip,head_branch:'main',event:'push',path:'.github/workflows/ci.yml',run_attempt:attempt,status:runStatus,conclusion:runConclusion?.(attempt)??(fail&&failedAttempt(attempt)?'failure':'success')});
+  const latestJobs=()=>[
+-  ...['macos-latest','ubuntu-latest','windows-latest'].map((leg,i)=>({id:70+i,name:`suite (${leg})`,status:'completed',conclusion:`suite (${leg})`===failedName&&fail&&(attempt===1||persistent)?'failure':'success',run_attempt:attempt})),
+-  ...['macos-latest','windows-latest'].flatMap(os=>['floor','ceiling'].map(pi=>({id:80,name:`install-check (${os}, ${pi})`,status:'completed',conclusion:`install-check (${os}, ${pi})`===failedName&&fail&&(attempt===1||persistent)?'failure':'success',run_attempt:attempt}))),
++  ...suiteLegs.map((leg,i)=>({id:70+i,name:`suite (${leg})`,status:'completed',conclusion:`suite (${leg})`===failedName&&fail&&failedAttempt(attempt)?'failure':'success',run_attempt:attempt})),
++  ...['macos-latest','windows-latest'].flatMap(os=>['floor','ceiling'].map(pi=>({id:80,name:`install-check (${os}, ${pi})`,status:'completed',conclusion:`install-check (${os}, ${pi})`===failedName&&fail&&failedAttempt(attempt)?'failure':'success',run_attempt:attempt}))),
++  ...(releaseStatus?[{id:90,name:'release',status:releaseStatus,conclusion:null,run_attempt:attempt}]:[]),
+  ];
+  const runGit=(_root,args)=>({status:0,stdout:args[0]==='remote'?'https://github.com/example/fixture.git':args.includes('--git-common-dir')?root:tip});
+  const options={cwd:root,tempRoot:root,sha:tip,env:{GH_REPO:'wrong/other',GH_HOST:'wrong.invalid'},runGit,now:()=>time,sleep:ms=>{time+=ms;},runGh:(_root,args,opts)=>{
+@@ -178,17 +179,19 @@ function mainWaitFake({id=101,fail=true,persistent=false,extraPending=false,abse
+    if(args[1]==='view') return logUnavailable?{status:1,stderr:'recorded log unavailable'}:{status:0,stdout:log};
+    const leg=args[args.indexOf('--name')+1].replace('suite-record-','').replace(/-\d+$/,'');
+    const folder=args[args.indexOf('--dir')+1];fs.mkdirSync(folder,{recursive:true});
+-   fs.writeFileSync(path.join(folder,'record.json'),JSON.stringify({schema:RECORD_SCHEMA,platform:leg,exitCode:leg==='windows-latest'&&persistent?1:0,files:[{path:'packages/p/tests/red.test.mjs',label:leg==='windows-latest'&&persistent?'FAIL':'PASS'}]}));
++   const shard=/^(.*)-shard-(\d+)-of-(\d+)$/.exec(leg);
++   fs.writeFileSync(path.join(folder,'record.json'),JSON.stringify({schema:RECORD_SCHEMA,platform:shard?.[1]??leg,...(shard?{filters:[],shard:{index:Number(shard[2]),count:Number(shard[3])}}:{}),exitCode:leg==='windows-latest'&&persistent?1:0,files:[{path:shard?`packages/p/tests/shard-${shard[2]}.test.mjs`:'packages/p/tests/red.test.mjs',label:leg==='windows-latest'&&persistent?'FAIL':'PASS'}]}));
+    return {status:0,stdout:''};
+   }
+   const endpoint=args.at(-1);let body;
+   if(endpoint.includes('/jobs?')) {
+    const saved=attempt;
+-   if(endpoint.includes('/attempts/1/')) attempt=1;
++   const prior=/\/attempts\/(\d+)\//.exec(endpoint);
++   if(prior) attempt=Number(prior[1]);
+    const list=endpoint.includes('/runs/202/')?[{name:'check',status:'completed',conclusion:'success',run_attempt:1}]:latestJobs();
+    attempt=saved;body={total_count:list.length,jobs:list};
+   }
+-  else if(endpoint.includes('/artifacts?')) body={artifacts:['macos-latest','ubuntu-latest','windows-latest'].map((leg,i)=>({id:i+1,name:`suite-record-${leg}-${attempt}`}))};
++  else if(endpoint.includes('/artifacts?')) body={artifacts:suiteLegs.map((leg,i)=>({id:i+1,name:`suite-record-${leg}-${attempt}`}))};
+   else {
+    reads++;
+    body={workflow_runs:absent?[]:[run(),...(extraPending?[workflowRun({id:202,workflow_id:2,path:'.github/workflows/other.yml',head_sha:tip,head_branch:'main',event:'push',status:reads<3?'in_progress':'completed',conclusion:reads<3?null:'success'})]:[])]};
+@@ -255,3 +258,42 @@ await check('M11: recorded main rerun prints recovery and restart never requests
+  const unavailable=mainWaitFake({startAttempt:2,persistent:true,logUnavailable:true});
+  const result=await waitForMainCi(unavailable.options);assert.equal(result.code,1,result.text);assert.match(result.text,/log unavailable/);
+ });
++
++// req: R-3995
++await check('M12: attempt 4 restart records the Windows file first failing at attempt 3',async()=>{
++ const {waitForMainCi}=await api();
++ for(const suffix of ['\n','\r\n',' \t\r\n','']) {
++  // Run 43093486745: attempt 1 lost suite records, attempt 3 failed this shard, attempt 4 passed.
++  const f=mainWaitFake({id:43093486745,startAttempt:4,
++   suiteLegs:['macos-latest','ubuntu-latest',...Array.from({length:3},(_,i)=>`windows-latest-shard-${i+1}-of-3`)],
++   failedName:'suite (windows-latest-shard-2-of-3)',failedAttempt:a=>a===3,
++   runConclusion:a=>a===4?'success':'failure',
++   log:`suite\tstep\t2026-11-11 FAIL packages/nana-pack/tests/lane-push-ci.test.mjs${suffix}`});
++  const out=await waitForMainCi(f.options);
++  const stored=()=>readSuiteRecords({root:f.root,runGit:f.runGit,subpath:CI_STORE_SUBPATH});
++  console.log(`attempt-4 replay: ${out.text.trim()}; flake records: ${stored().length}`);
++  assert.equal(out.code,0,out.text);assert.match(out.text,/green after rerun/);
++  assert.match(out.text,/flake: packages\/nana-pack\/tests\/lane-push-ci.test.mjs/);
++  assert.equal(stored().length,1);assert.equal(stored()[0].flake.file,'packages/nana-pack/tests/lane-push-ci.test.mjs');
++  for(const a of [1,2,3]) assert(f.calls.some(args=>args.at(-1).includes(`/attempts/${a}/jobs?`)));
++  assert.equal(f.calls.filter(a=>a[1]==='rerun').length,0);
++  assert.equal((await waitForMainCi(f.options)).code,0);
++  assert.equal(stored().length,1,'restarted waiters retain one record per identity');
++ }
++});
++
++// req: R-4220
++await check('M13: a concluded main run does not wait for its queued release job',async()=>{
++ const {waitForMainCi}=await api();
++ for(const releaseStatus of ['queued','waiting']) {
++  const f=mainWaitFake({id:43093486745,startAttempt:3,persistent:true,releaseStatus});
++  const out=await waitForMainCi({...f.options,deadline:17});
++  console.log(`concluded-run replay (${releaseStatus}): ${out.text.trim()}; elapsed: ${f.time()}`);
++  assert.equal(out.code,1,out.text);assert.doesNotMatch(out.text,/CI did not finish/);
++  assert.match(out.text,/workflow ci run 43093486745 red/);assert.equal(f.time(),0);
++  assert.equal(f.calls.filter(a=>a[1]==='rerun').length,0);
++ }
++ const active=mainWaitFake({runStatus:'in_progress',releaseStatus:'in_progress'});
++ const pending=await waitForMainCi({...active.options,deadline:17});
++ assert.match(pending.text,/CI did not finish/);assert.equal(active.time(),17);
++});

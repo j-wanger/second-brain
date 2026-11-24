@@ -1,0 +1,31 @@
+32ef165042cf022ac0325ae91b243d8c66c8170a
+Sun Oct 18 00:06:44 2026 -0400
+win-pi-handoff: fix newRoot's mkdirSync return value and the last two handoff-staleness gaps
+
+Per docs/reviews/win-pi-handoff-2026-10-17/build-brief-3.md, reading
+ci-windows-run-2.log (on 35fe370): brief 2's HOME-strip diagnosis for display-surfaces
+was wrong — the failure signature (140 pass, 2 fail, same crash point) is identical
+before and after that fix, and the log's ENOENT path (built from HOME directly, no
+newRoot) has never carried the \\?\ prefix. The real source is newRoot's own
+mkdirSync return value.
+
+- display-surfaces.test.mjs: reverted the now-dead HOME strip from brief 2 (it fixed
+  nothing observable). Fixed newRoot to always return path.join(HOME, name) instead of
+  trusting fs.mkdirSync(..., {recursive:true})'s return value, which comes back
+  \\?\-prefixed on this Windows runner even though HOME itself does not carry that
+  prefix — the actual cause of both post-edit's cmd.exe UNC refusal and the
+  storePathFor ENOENT crash.
+- handoff-staleness.test.mjs:290: "default store" check now expects `~${path.sep}`
+  instead of a hard-coded "~/" — Windows correctly emits `~\...` and pi's own resolver
+  expands it, so only the test's expectation was wrong (same pattern as the other
+  pointer checks fixed in round 1).
+- handoff-staleness.test.mjs: the tab/CR/LF hostile-filename probes (NBSP and narrow
+  NBSP probes untouched) now print a win32 SKIP and continue — NTFS refuses a control
+  character in a filename, so fs.writeFileSync(f, ...) was crashing the file before
+  those three checks (and everything after them) could run.
+
+Both files verified on macOS before and after (counts unchanged): display-surfaces
+181, handoff-staleness 78 — 259 checks. map:check and requirements-trace both exit 0.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+

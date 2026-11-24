@@ -1,0 +1,66 @@
+diff --cc docs/code-map.md
+index dd0a1696,6d8a7f34..4e8c9b62
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@@ -1522,7 -1442,7 +1522,7 @@@ The pi extension pack, the knowledge pu
+  - **effects** — disk (temp HOME, rendered projects), process (spawns the render and check commands in the rendered projects)
+  - **errors** — a failed check prints FAIL with the observed value and the run exits 1; an unexpected throw propagates and fails the run
+  - **callers** — —
+- - **callees** — `packages/nana-pack/tests/tmp-dir.mjs`
+ -- **callees** — `packages/nana-setup/lib/settings.mjs`
+++- **callees** — `packages/nana-pack/tests/tmp-dir.mjs`, `packages/nana-setup/lib/settings.mjs`
+  
+  ### `packages/nana-pack/tests/test-runner.test.mjs`
+  
+diff --cc packages/nana-pack/tests/templates-render.test.mjs
+index eaa1d7b0,f4844857..ba0d4671
+--- a/packages/nana-pack/tests/templates-render.test.mjs
++++ b/packages/nana-pack/tests/templates-render.test.mjs
+@@@ -26,7 -25,8 +26,8 @@@ import { fileURLToPath } from "node:url
+  //     command `--check` is green.
+  // Needs `uvx copier`; without it every row SKIPs. Temp HOME.
+  // Run: node --experimental-strip-types <this file>
++ const { desiredHooks } = await import(new URL("../../nana-setup/lib/settings.mjs", import.meta.url).href);
+ -const NANA_HOME = fs.realpathSync.native(fs.mkdtempSync(path.join(os.tmpdir(), "nana-home-")));
+ +const NANA_HOME = fs.realpathSync.native(tmpDir(path.join(os.tmpdir(), "nana-home-")));
+  process.env.HOME = NANA_HOME;
+  process.env.USERPROFILE = NANA_HOME;
+  
+@@@ -191,26 -194,13 +195,20 @@@ function markerBlock(text) 
+  function checkAgentsMdMirrorsWorkingUnderNanaPi() {
+  	const agents = fs.readFileSync(path.join(REPO, "AGENTS.md"), "utf-8");
+  	const shared = fs.readFileSync(path.join(REPO, "templates", "_shared", "working-under-nana-pi.md"), "utf-8");
++ 	const block = markerBlock(agents);
+  	// req: R-859
+- 	check("AGENTS.md's Working under nana-pi section is byte-identical to the shared file", agents.endsWith(shared));
+- 	const prefix = agents.slice(0, -shared.length);
++ 	check("AGENTS.md marker-owned section is byte-identical to the shared file", block === shared);
++ 	const prefix = agents.slice(0, agents.indexOf("<!-- nana:working-under-nana-pi begin -->"));
+  	const paragraph = prefix.trimEnd().split(/\n\s*\n/).at(-1) ?? "";
+  	// req: R-859
+- 	check("AGENTS.md keeps the complete preamble before the shared section", prefix.endsWith("\n\n") && /[.!?]$/.test(paragraph));
+- 
+- 	// Mutation, in a scratch copy only (the real AGENTS.md is never touched): dropping the
+- 	// final byte must flip the SAME predicate from true to false, proving the check is live
+- 	// rather than vacuously true.
+- 	const scratch = tmpDir(path.join(os.tmpdir(), "nana-agents-mutation-"));
+- 	try {
+- 		const mutatedPath = path.join(scratch, "AGENTS.md");
+- 		fs.writeFileSync(mutatedPath, agents.slice(0, -1));
+- 		const stillMatches = fs.readFileSync(mutatedPath, "utf-8").endsWith(shared);
+- 		// req: R-859
+- 		check("…and a one-byte drift is caught, not silently passed (mutation)", !stillMatches);
+- 	} finally {
+- 		fs.rmSync(scratch, { recursive: true, force: true });
+- 	}
++ 	check("AGENTS.md shared section follows a complete paragraph", prefix.endsWith("\n\n") && /[.!?]$/.test(paragraph));
+++
+++	// Mutation, in memory only (the real AGENTS.md is never touched): dropping one byte from the middle
+++	// of the marker region (both markers intact) must flip the SAME predicate, proving the check is live rather than vacuously true.
+++	const at = agents.indexOf("<!-- nana:working-under-nana-pi begin -->\n") + "<!-- nana:working-under-nana-pi begin -->\n".length + 10;
+++	const mutated = agents.slice(0, at) + agents.slice(at + 1);
+++	// req: R-859
+++	check("…and a one-byte drift is caught, not silently passed (mutation)", markerBlock(mutated) !== shared);
+  }
+  checkAgentsMdMirrorsWorkingUnderNanaPi();
+  

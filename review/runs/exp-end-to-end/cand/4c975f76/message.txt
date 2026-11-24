@@ -1,0 +1,26 @@
+4c975f761d75e5d11990768b2cda083b3056eea6
+Mon Oct 19 10:32:41 2026 -0400
+report-test-details: list each cited test's title, file, GitHub link and run label under every row
+
+Add R-1510 to R-1515 (FEAT-039) so the product report shows, under each requirement
+row, every test its evidence cites in this repository as its own item: title and
+file as separate text, a new-tab GitHub link to that file at the report's commit
+when the origin remote is GitHub, and the file's recorded PASS/FAIL/SKIP label from
+the runtime-map data, marked "changed since" when the file or a file it ran moved.
+A row citing no test in this repository says so. Amend R-1012 to also cover the
+origin remote and runtime data as determinism inputs.
+
+- scripts/product-report.mjs: citedTestsOf (the cited-test rule), githubHref
+  (build-report-side link construction, never in the renderer), origin-remote and
+  runtime-map reads wired into buildReport, tests/files/runtime added to the model.
+- scripts/product-report/template.html: .row-tests CSS.
+- packages/nana-pack/tests/product-report.test.mjs: one vm-based helper every new
+  check renders the generated page through, six new checks, R-1012's fixture
+  widened with an origin and runtime data.
+- REQUIREMENTS.md, docs/requirements-tree.md, docs/code-map.md: new rows flipped to
+  implemented citing their tests; requirements-tree.test.mjs leaf total 1,242 -> 1,248.
+- README.md: documents the per-test title/file/link/label line and the no-test line.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_017csAddct6odxmmjefavpCV
+

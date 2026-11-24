@@ -1,0 +1,391 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index fb09e039..e7eabf62 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -709,7 +709,7 @@ Purpose: Install the shared resources and seed missing private or runtime config
+ | R-964 | nana-setup shall link pi-worker from the pack on PATH and include its correct-link result in doctor output, accepting an identical existing link. | implemented | `packages/nana-setup/tests/install.test.mjs::pi-worker installed as PATH symlink`, `packages/nana-setup/tests/install.test.mjs::doctor reports the installed pi-worker link`, `packages/nana-setup/tests/install.test.mjs::doctor reports an incorrect pi-worker link`, `packages/nana-setup/tests/install.test.mjs::second install keeps the identical pi-worker link` |
+ | R-736 | Every skill shall be a single SKILL.md whose frontmatter carries a name matching its directory and a description stating when to use it and what not to use it for. | untested | — |
+ | R-739 | The requirements skill shall ship in the pack and be installed by nana-setup as ~/.claude/skills/requirements, a symlink to the same directory pi reads. | untested | — |
+-| R-301 | WHERE the platform is not win32, the four Claude Code Node hooks and the four rules (nana-soul.md, nana-standards.md, nana-writing.md, nana-seat.md) shall be installed into ~/.claude/ as symlinks into their source copies. | implemented | `packages/nana-setup/tests/install.test.mjs::hook ${h} is a symlink into the repo`, `packages/nana-setup/tests/install.test.mjs::rule nana-soul.md is a symlink into the repo`, `packages/nana-setup/tests/install.test.mjs::rule nana-standards.md is a symlink into the repo`, `packages/nana-setup/tests/install.test.mjs::rule nana-writing.md is a symlink into the repo (sourced from the pack, not nana-setup's own claude/rules)`, `packages/nana-setup/tests/install.test.mjs::rule nana-seat.md is a symlink into the repo` |
++| R-301 | WHERE the platform is not win32, the five Claude Code Node hooks and the four rules (nana-soul.md, nana-standards.md, nana-writing.md, nana-seat.md) shall be installed into ~/.claude/ as symlinks into their source copies. | implemented | `packages/nana-setup/tests/install.test.mjs::hook ${h} is a symlink into the repo`, `packages/nana-setup/tests/install.test.mjs::rule nana-soul.md is a symlink into the repo`, `packages/nana-setup/tests/install.test.mjs::rule nana-standards.md is a symlink into the repo`, `packages/nana-setup/tests/install.test.mjs::rule nana-writing.md is a symlink into the repo (sourced from the pack, not nana-setup's own claude/rules)`, `packages/nana-setup/tests/install.test.mjs::rule nana-seat.md is a symlink into the repo` |
+ | R-1128 | nana-soul shall carry the shared working pattern's default-pattern and seat land review bullets byte for byte, as the Claude Code seat's copy. | implemented | `packages/nana-pack/tests/templates-render.test.mjs::nana-soul carries the shared default-pattern and seat land review bullets` |
+ | R-357 | The nana-adoption.mjs SessionStart hook shall be installed into ~/.claude/hooks/ as a symlink into the repo's own copy. | implemented | `packages/nana-setup/tests/install.test.mjs::adoption Node hook is installed as a repo symlink` |
+ | R-302 | The requirements skill shall be installed at ~/.claude/skills/requirements as a symlink to the pack skill directory pi already reads, so both runtimes get one source. | implemented | `packages/nana-setup/tests/skills-and-standards.test.mjs::~/.claude/skills/requirements is a symlink to the PACK skill`, `packages/nana-setup/tests/skills-and-standards.test.mjs::pi reads the same file (the pack's skills dir is the pi skills root)`, `packages/nana-setup/tests/install.test.mjs::skill requirements is a symlink to the pack skill` |
+@@ -727,9 +727,9 @@ Purpose: Install the shared resources and seed missing private or runtime config
+ | R-360 | In the pi agent dir, extensions/subagent/config.json shall be seeded from the nana-setup seed only when absent and never rewritten afterwards. | implemented | `packages/nana-setup/tests/install.test.mjs::subagent config seeded when absent`, `packages/nana-setup/tests/install.test.mjs::existing subagent config.json byte-identical after install` |
+ | R-361 | The subagent seed shall set exactly asyncByDefault true, forceTopLevelAsync true and maxSubagentDepth 1 and no other key. | implemented | `packages/nana-setup/tests/doctor-detail.test.mjs::subagent seed: exactly the three keys and values` |
+ | R-363 | In the pi agent dir, agents/reviewer.md shall be seeded from the nana-setup seed only when absent. | implemented | `packages/nana-setup/tests/install.test.mjs::reviewer agent seeded when absent (full byte match with the seed)`, `packages/nana-setup/tests/install.test.mjs::existing reviewer.md untouched`, `packages/nana-setup/tests/install.test.mjs::reviewer agent: valid frontmatter independently parsed (byte 0 is ---, name/description/tools incl. bash)` |
+-| R-1205 | WHEN the roster notice hook has loaded its modules, it shall print exactly one JSON object holding the roster notice as `hookSpecificOutput.additionalContext`, beside `hookEventName` `SessionStart`, whatever source its input holds, if any, and exit 0. | planned | `packages/nana-setup/tests/roster-notice-hook.test.mjs::roster notice hook: one JSON object with the notice as SessionStart context on every source and with no source, and exit 0` |
+-| R-1206 | WHEN the roster notice hook has loaded its modules, it shall also print the roster notice as `systemMessage` only when the input's source is startup, resume, clear or fork, or the hook can read no source from its input, an input read error included. | planned | `packages/nana-setup/tests/roster-notice-hook.test.mjs::roster notice hook: the notice is a user message for startup, resume, clear and fork, for a missing or unreadable source and for an input that fails on read, and not for compact`, `packages/nana-pack/tests/roster-notice.test.mjs::roster notice: sealed values — prefix, size labels, Claude Code mark, default mark, refusal head and cut, change pointer, relative-dir text, shown start sources and widget key` |
+-| R-1207 | IF the roster notice hook cannot load its modules, or throws other than while reading its input, THEN it shall print one JSON object whose `systemMessage` and `hookSpecificOutput.additionalContext` read `nana active · roster notice unavailable (<error code or name>)`, holding no path, and exit 0. | planned | `packages/nana-setup/tests/roster-notice-hook.test.mjs::roster notice hook: a copy that cannot load its modules prints the unavailable notice in both fields with no path, and exits 0` |
++| R-1205 | WHEN the roster notice hook has loaded its modules, it shall print exactly one JSON object holding the roster notice as `hookSpecificOutput.additionalContext`, beside `hookEventName` `SessionStart`, whatever source its input holds, if any, and exit 0. | implemented | `packages/nana-setup/tests/roster-notice-hook.test.mjs::roster notice hook: one JSON object with the notice as SessionStart context on every source and with no source, and exit 0` |
++| R-1206 | WHEN the roster notice hook has loaded its modules, it shall also print the roster notice as `systemMessage` only when the input's source is startup, resume, clear or fork, or the hook can read no source from its input, an input read error included. | implemented | `packages/nana-setup/tests/roster-notice-hook.test.mjs::roster notice hook: the notice is a user message for startup, resume, clear and fork, for a missing or unreadable source and for an input that fails on read, and not for compact`, `packages/nana-pack/tests/roster-notice.test.mjs::roster notice: sealed values — prefix, size labels, Claude Code mark, default mark, refusal head and cut, change pointer, relative-dir text, shown start sources and widget key` |
++| R-1207 | IF the roster notice hook cannot load its modules, or throws other than while reading its input, THEN it shall print one JSON object whose `systemMessage` and `hookSpecificOutput.additionalContext` read `nana active · roster notice unavailable (<error code or name>)`, holding no path, and exit 0. | implemented | `packages/nana-setup/tests/roster-notice-hook.test.mjs::roster notice hook: a copy that cannot load its modules prints the unavailable notice in both fields with no path, and exits 0` |
+ 
+ ### SUB-013 · Connect hooks and packages without duplication
+ Purpose: Recognize equivalent hook commands and package registrations while retaining unrelated settings and entries.
+@@ -756,7 +756,7 @@ Purpose: Recognize equivalent hook commands and package registrations while reta
+ | R-1036 | IF pi is found but its version probe cannot start or exits nonzero, the installer shall report the pi packages step as a problem. | implemented | `packages/nana-setup/tests/pi-registration.test.mjs::win32 found pi with failing version probe is a problem`, `packages/nana-setup/tests/pi-registration.test.mjs::win32 found pi with spawn error is a problem`, `packages/nana-setup/tests/pi-registration.test.mjs::darwin found pi with EACCES is a problem and fails install`, `packages/nana-setup/tests/pi-registration.test.mjs::darwin found pi with nonzero version probe is a problem` |
+ | R-1039 | WHERE the platform is win32 and a located pi ends in `.exe` or `.com`, the installer and doctor shall run it directly with an argument array and without an R-1035 refusal. | implemented | `packages/nana-pack/tests/win-command.test.mjs::exe with metacharacters launches directly`, `packages/nana-setup/tests/pi-registration.test.mjs::win32 executable launches direct`, `packages/nana-setup/tests/doctor-runtime.test.mjs::win32 PI.EXE doctor probe invokes executable directly` |
+ | R-679 | Pi package coverage shall derive root-entry identity from the injected manifest root. | implemented | `packages/nana-setup/tests/pi-registration.test.mjs::fixture manifest root checkout identity covers its extension directories` |
+-| R-1208 | The installer shall add the roster notice hook as one SessionStart entry with no matcher and the timeout of the other SessionStart entries. | planned | `packages/nana-setup/tests/settings-merge.test.mjs::POSIX desiredHooks deep-equals today's fixture` |
++| R-1208 | The installer shall add the roster notice hook as one SessionStart entry with no matcher and the timeout of the other SessionStart entries. | implemented | `packages/nana-setup/tests/settings-merge.test.mjs::POSIX desiredHooks deep-equals today's fixture` |
+ 
+ ### SUB-014 · Preserve files and preview installation changes
+ Purpose: Apply idempotent and atomic writes, report dry runs accurately and refuse unsafe files or conflicting ownership.
+@@ -797,10 +797,10 @@ Purpose: Wire supported Windows integrations in their platform form, skip unsupp
+ | R-936 | WHERE the platform is win32, the knowledge hook shall be wired with no VAR=value prefix. | retired | superseded by R-1050, 2026-10-12: exec form's `command` is exactly `node`, so a prefix cannot appear; the rewritten check moved there. |
+ | R-387 | WHERE the platform is win32, no POSIX Claude Code hook shall enter settings. | retired | superseded by R-1051, 2026-10-12: five entries are now wired on win32, in exec form (R-1050, R-1051); the rewritten checks moved under those rows. |
+ | R-1050 | WHERE the platform is win32, the installer shall write each hook entry it owns in exec form: `command` exactly `node`, `args` holding the script's absolute path unquoted and unescaped, then `hook` for the knowledge pull only, and no `shell` field. | implemented | `packages/nana-setup/tests/settings-merge.test.mjs::win32 desiredHooks: every entry is exec form with no shell key`, `packages/nana-setup/tests/settings-merge.test.mjs::win32 desiredHooks: only the knowledge entry adds hook`, `packages/nana-setup/tests/settings-merge.test.mjs::win32 desiredHooks: the knowledge target is the checkout's own nana-knowledge CLI`, `packages/nana-setup/tests/win32-degrade.test.mjs::win32: exactly one ${w.label} entry, exec form (command "node", args array, no shell key)` |
+-| R-1051 | WHERE the platform is win32, the installer shall wire the objective, adoption, shared-memory and verifier-pipe settings entries to the checkout's own `packages/nana-setup/claude/hooks/<hook>.mjs`. | implemented | `packages/nana-setup/tests/settings-merge.test.mjs::win32 desiredHooks: the four hook entries name packages/nana-setup/claude/hooks/`, `packages/nana-setup/tests/win32-degrade.test.mjs::win32: ${w.label} args[0] is absolute, exists, and ends with the entry's script` |
++| R-1051 | WHERE the platform is win32, the installer shall wire the objective, adoption, shared-memory, roster notice and verifier-pipe settings entries to the checkout's own `packages/nana-setup/claude/hooks/<hook>.mjs`. | implemented | `packages/nana-setup/tests/settings-merge.test.mjs::win32 desiredHooks: the five hook entries name packages/nana-setup/claude/hooks/`, `packages/nana-setup/tests/win32-degrade.test.mjs::win32: ${w.label} args[0] is absolute, exists, and ends with the entry's script` |
+ | R-1053 | WHERE the platform is win32, the installer shall place the verifier-pipe entry in a PreToolUse group whose matcher is `WIN_VERIFIER_MATCHER`. | implemented | `packages/nana-setup/tests/settings-merge.test.mjs::WIN_VERIFIER_MATCHER is Bash-or-PowerShell`, `packages/nana-setup/tests/settings-merge.test.mjs::win32 desiredHooks: the verifier group's matcher is WIN_VERIFIER_MATCHER`, `packages/nana-setup/tests/win32-degrade.test.mjs::win32: the verifier group's matcher is Bash-or-PowerShell` |
+ | R-1058 | WHERE the platform is win32, each hook entry the installer writes, spawned as exec form (its `command` with its `args` and no shell) from a checkout, a home and a project folder whose paths contain a space, `$`, a backtick, `%` and an apostrophe, shall exit 0 within its `timeout` with no module-resolution error on stderr. | implemented | Windows-leg-only; final review r1 build 4 fix (spawned with each entry's own timeout, no added slack, for all five entries); read green on the draft PR's CI run 38347800159 (job 115133128863, 25 pass, 3.7s), the run on the last code commit (be22c5a) (sol SHOULD 2): `packages/nana-setup/tests/hooks-win32-exec.test.mjs::objective: exit 0 within its own timeout, no module-resolution error`, `packages/nana-setup/tests/hooks-win32-exec.test.mjs::adoption: exit 0 within its own timeout, no module-resolution error`, `packages/nana-setup/tests/hooks-win32-exec.test.mjs::shared memory: exit 0 within its own timeout, no module-resolution error`, `packages/nana-setup/tests/hooks-win32-exec.test.mjs::verifier: exit 0 within its own timeout, no module-resolution error`, `packages/nana-setup/tests/hooks-win32-exec.test.mjs::knowledge: exit 0 within its own timeout, no module-resolution error` |
+-| R-1063 | WHERE the platform is win32, when spawned as R-1058 describes with its event's sample stdin, the objective entry shall print a first line starting `[nana:objective]` and no `OBJECTIVE UNAVAILABLE`, the adoption entry no `ADOPTION UNAVAILABLE`, and the shared-memory entry its `[nana:shared-memory]` header and the seeded `- [` index line. | implemented | Windows-leg-only; final review r1 build 4 fix (the shared-memory case now pins the seeded index line itself, not only its description); read green on the draft PR's CI run 38347800159 (job 115133128863, 25 pass, 3.7s), the run on the last code commit (be22c5a) (sol SHOULD 2): `packages/nana-setup/tests/hooks-win32-exec.test.mjs::objective: first line starts [nana:objective], no OBJECTIVE UNAVAILABLE`, `packages/nana-setup/tests/hooks-win32-exec.test.mjs::adoption: exit 0, no ADOPTION UNAVAILABLE`, `packages/nana-setup/tests/hooks-win32-exec.test.mjs::shared memory: exit 0, header and the seeded "- [" index line`, `packages/nana-setup/tests/hooks-win32-exec.test.mjs::shared memory: the project's memory/shared is a link to the shared folder` |
++| R-1063 | WHERE the platform is win32, when spawned as R-1058 describes with its event's sample stdin, the objective entry shall print a first line starting `[nana:objective]` and no `OBJECTIVE UNAVAILABLE`, the adoption entry no `ADOPTION UNAVAILABLE`, the shared-memory entry its `[nana:shared-memory]` header and the seeded `- [` index line, and the roster notice entry one JSON object whose `systemMessage` starts `nana active · roster`. | implemented | Windows-leg-only; final review r1 build 4 fix (the shared-memory case now pins the seeded index line itself, not only its description); read green on the draft PR's CI run 38347800159 (job 115133128863, 25 pass, 3.7s), the run on the last code commit (be22c5a) (sol SHOULD 2): `packages/nana-setup/tests/hooks-win32-exec.test.mjs::objective: first line starts [nana:objective], no OBJECTIVE UNAVAILABLE`, `packages/nana-setup/tests/hooks-win32-exec.test.mjs::adoption: exit 0, no ADOPTION UNAVAILABLE`, `packages/nana-setup/tests/hooks-win32-exec.test.mjs::shared memory: exit 0, header and the seeded "- [" index line`, `packages/nana-setup/tests/hooks-win32-exec.test.mjs::shared memory: the project's memory/shared is a link to the shared folder`, `packages/nana-setup/tests/hooks-win32-exec.test.mjs::roster notice: one JSON object whose user message starts with the roster notice prefix` |
+ | R-350 | WHERE the platform is win32, rules shall be installed as copies matching the repo file, with the same backup guarantee, never writing through a symlink. | implemented | `packages/nana-setup/tests/win32-degrade.test.mjs::win32: nana-soul.md is installed as a copy`, `packages/nana-setup/tests/win32-degrade.test.mjs::win32 collision: the backup keeps the old content`, `packages/nana-setup/tests/win32-degrade.test.mjs::win32 symlink: the link's target is untouched`, `packages/nana-setup/tests/win32-degrade.test.mjs::win32: the copy matches the repo file`, `packages/nana-setup/tests/win32-degrade.test.mjs::win32 collision: a backup is written`, `packages/nana-setup/tests/win32-degrade.test.mjs::win32: nana-seat.md is installed as a copy matching the repo file` |
+ | R-351 | WHERE the platform is win32, the skill shall be mirrored file by file as byte-equal copies. | untested | — |
+ | R-938 | WHERE the platform is win32, a stale copy shall read ✗ naming the file and be refreshed. | untested | split from R-351 2026-10-04 (EARS form batch B): no recorded red mutation per named condition; 6b worklist |
+@@ -938,7 +938,7 @@ Also applies: R-193, R-307, R-347, R-378, R-392, R-589, R-650, R-909, R-959, R-9
+ | R-1072 | WHEN install has exited 0, the install check shall carry out the fresh-machine checklist's later steps against the temporary home (`pi install npm:pi-subagents@` doctor's floor; objective lines carrying the run token; the bin folder first on PATH, except on win32). | implemented | `packages/nana-setup/tests/install-check.test.mjs::checklist: the check writes only the objective lines and one MEMORY.md line, and puts the bin folder first on PATH except on win32`, `packages/nana-setup/tests/install-check.test.mjs::checklist: pi install npm:pi-subagents uses doctor's floor, from the fixture project, launched as install launches pi` |
+ | R-1073 | WHEN install has exited 0, the install check shall report pi registration as FAIL unless `pi list` lists user packages whose resolved paths equal the checkout's `packages/nana-pack` and `packages/nana-knowledge` folders, neither marked `(filtered)`. | implemented | `packages/nana-setup/tests/install-check.test.mjs::pi list resolves both user packages and rejects filtered entries`, `packages/nana-setup/tests/install-check.test.mjs::pi list: colour codes are stripped`, `packages/nana-setup/tests/install-check.test.mjs::pi list: a relative ../../ source still matches`, `packages/nana-setup/tests/install-check.test.mjs::pi list: D:\ matches d:\ on win32`, `packages/nana-setup/tests/install-check.test.mjs::pi list: a (filtered) entry fails`, `packages/nana-setup/tests/install-check.test.mjs::pi list: runs from the fixture project with no PI_CODING_AGENT_DIR` |
+ | R-1074 | The install check shall report the hook set as FAIL unless the temporary home's Claude Code `settings.json` has exactly the sealed entries, groups, allowed keys, timeout, matcher semantics and matcher coverage. | implemented | `packages/nana-setup/tests/install-check.test.mjs::hook set: an exact set passes`, `packages/nana-setup/tests/install-check.test.mjs::hook set: a missing row fails`, `packages/nana-setup/tests/install-check.test.mjs::hook set: a duplicate entry fails`, `packages/nana-setup/tests/install-check.test.mjs::hook set: an unmapped extra entry fails`, `packages/nana-setup/tests/install-check.test.mjs::hook set: a missing type, async true, a shell field, non-string args, or a missing or non-5 timeout each fail`, `packages/nana-setup/tests/install-check.test.mjs::hook set: a group without the matcher-and-hooks nesting fails`, `packages/nana-setup/tests/install-check.test.mjs::matcher: *, empty and omitted admit everything`, `packages/nana-setup/tests/install-check.test.mjs::matcher: list separators admit only the exact listed tools`, `packages/nana-setup/tests/install-check.test.mjs::matcher: ^Bash$ admits Bash`, `packages/nana-setup/tests/install-check.test.mjs::matcher: NotBash does not admit Bash`, `packages/nana-setup/tests/install-check.test.mjs::matcher: a resume SessionStart matcher fails`, `packages/nana-setup/tests/install-check.test.mjs::matcher: win32 requires PowerShell in the verifier matcher`, `packages/nana-setup/tests/install-check.test.mjs::pin R-1074 R-1082: the hook table with its form columns and the allowed entry keys` |
+-| R-1075 | The install check shall run each hook entry as Claude Code's documented dispatch does, with the fixture project as cwd and `CLAUDE_PROJECT_DIR` added to the base environment, and report FAIL unless it exits 0 within its sealed timeout. | implemented | `packages/nana-setup/tests/install-check.test.mjs::dispatch: an entry with args runs as exec form with no shell`, `packages/nana-setup/tests/install-check.test.mjs::dispatch: an entry without args runs /bin/sh -c on POSIX and Git Bash bash -c on win32`, `packages/nana-setup/tests/install-check.test.mjs::dispatch: Git Bash is derived from git.exe in cmd, bin or mingw64\bin, and System32\bash.exe is refused`, `packages/nana-setup/tests/install-check.test.mjs::dispatch: each hook runs in the fixture project with CLAUDE_PROJECT_DIR set to it`, `packages/nana-setup/tests/install-check.test.mjs::dispatch: on win32 Git Bash discovery reads the path variable under any letter case and uses the injected exists`, `packages/nana-setup/tests/install-check.test.mjs::dispatch: the three SessionStart entries start before any of them finishes`, `packages/nana-setup/tests/install-check.test.mjs::dispatch: a hook that runs past its timeout is a FAIL whose reason prints the duration` |
++| R-1075 | The install check shall run each hook entry as Claude Code's documented dispatch does, with the fixture project as cwd and `CLAUDE_PROJECT_DIR` added to the base environment, and report FAIL unless it exits 0 within its sealed timeout. | implemented | `packages/nana-setup/tests/install-check.test.mjs::dispatch: an entry with args runs as exec form with no shell`, `packages/nana-setup/tests/install-check.test.mjs::dispatch: an entry without args runs /bin/sh -c on POSIX and Git Bash bash -c on win32`, `packages/nana-setup/tests/install-check.test.mjs::dispatch: Git Bash is derived from git.exe in cmd, bin or mingw64\bin, and System32\bash.exe is refused`, `packages/nana-setup/tests/install-check.test.mjs::dispatch: each hook runs in the fixture project with CLAUDE_PROJECT_DIR set to it`, `packages/nana-setup/tests/install-check.test.mjs::dispatch: on win32 Git Bash discovery reads the path variable under any letter case and uses the injected exists`, `packages/nana-setup/tests/install-check.test.mjs::dispatch: every SessionStart entry starts before any of them finishes`, `packages/nana-setup/tests/install-check.test.mjs::dispatch: a hook that runs past its timeout is a FAIL whose reason prints the duration` |
+ | R-1076 | WHEN the SessionStart entries run with the SessionStart sample input, the install check shall pass them only when their sealed output and shared-memory link conditions hold and each stdout is within the configured cap. | implemented | `packages/nana-setup/tests/install-check.test.mjs::objective: the failure marker fails even though it starts with [nana:objective]`, `packages/nana-setup/tests/install-check.test.mjs::objective: output without the run token fails`, `packages/nana-setup/tests/install-check.test.mjs::adoption: ADOPTION UNAVAILABLE fails`, `packages/nana-setup/tests/install-check.test.mjs::adoption: output that does not name the project fails`, `packages/nana-setup/tests/install-check.test.mjs::shared memory: output without the seeded '- [' line fails`, `packages/nana-setup/tests/install-check.test.mjs::shared memory: a link at another key or with another target fails`, `packages/nana-setup/tests/install-check.test.mjs::output: a 10,001-character stdout fails` |
+ | R-1077 | The install check shall pass the verifier entry only when each tool's hit sample prints the expected single PreToolUse ask JSON line and its miss sample prints nothing. | implemented | `packages/nana-setup/tests/install-check.test.mjs::verifier: an allow decision fails`, `packages/nana-setup/tests/install-check.test.mjs::verifier: a missing hookEventName fails`, `packages/nana-setup/tests/install-check.test.mjs::verifier: malformed JSON fails`, `packages/nana-setup/tests/install-check.test.mjs::verifier: two JSON lines fail`, `packages/nana-setup/tests/install-check.test.mjs::verifier: a miss sample that prints anything fails` |
+ | R-1079 | WHEN install has exited 0, the install check shall report the pi session as FAIL unless its RPC response lists `reload-runtime`, the pi session receives the base environment plus `NANA_TEST_TEMP_ROOTS` set empty, and the user-scope journal gains a `directory_unadopted` line naming the fixture project. | implemented | `packages/nana-setup/tests/install-check.test.mjs::pi session: runs with NANA_TEST_TEMP_ROOTS set empty`, `packages/nana-setup/tests/install-check.test.mjs::pi session: a get_commands response without reload-runtime prints FAIL pi session`, `packages/nana-setup/tests/install-check.test.mjs::pi session: a journal without a directory_unadopted line for the fixture project prints FAIL pi session`, `packages/nana-setup/tests/install-check.test.mjs::environment: every child gets the base environment plus only its own step's additions (CLAUDE_PROJECT_DIR for each hook, NANA_TEST_TEMP_ROOTS empty for the pi session)`, `packages/nana-setup/tests/install-check.test.mjs::Windows JSON journal path matches parsed cwd and rejects other events or folders`, `packages/nana-setup/tests/install-check.test.mjs::win32 pi command preserves ComSpec verbatim argv launch options` |
+@@ -947,7 +947,7 @@ Also applies: R-193, R-307, R-347, R-378, R-392, R-589, R-650, R-909, R-959, R-9
+ | R-1082 | The install check shall report a hook entry as FAIL when its dispatch form differs from the sealed hook-table form for the running platform. | implemented | `packages/nana-setup/tests/install-check.test.mjs::form: a shell-form entry under win32 fails`, `packages/nana-setup/tests/install-check.test.mjs::form: an exec-form entry under darwin fails`, `packages/nana-setup/tests/install-check.test.mjs::form: each row's form is read from the sealed table, never inferred from args`, `packages/nana-setup/tests/install-check.test.mjs::pin R-1074 R-1082: the hook table with its form columns and the allowed entry keys` |
+ | R-1083 | The install check shall pass the knowledge entry only when its prompt prints a bounded `[nana:knowledge]` block naming the fixture note's file. | implemented | `packages/nana-setup/tests/install-check.test.mjs::knowledge: an empty output fails`, `packages/nana-setup/tests/install-check.test.mjs::knowledge: a win32 ~\notes\docs\install-check.md pointer matches by file name` |
+ | R-1084 | The install check shall start every child process through one spawn function that passes the sanitized base environment plus only the documented additions for that step. | implemented | `packages/nana-setup/tests/install-check.test.mjs::environment: every child gets the base environment plus only its own step's additions (CLAUDE_PROJECT_DIR for each hook, NANA_TEST_TEMP_ROOTS empty for the pi session)`, `packages/nana-setup/tests/install-check.test.mjs::spawn: every child goes through the injected spawn (git init twice, Git Bash discovery, install, pi install, pi list, pi session, each hook hit and miss, doctor)` |
+-| R-1209 | The install check shall pass the roster notice hook only when its stdout is one JSON object whose `systemMessage` starts `nana active · roster` and is not the unavailable notice, and whose `hookSpecificOutput` holds `hookEventName` `SessionStart` and an `additionalContext` that starts `nana active · roster`. | planned | `packages/nana-setup/tests/install-check.test.mjs::roster notice: plain text, two objects, a missing user message, a missing SessionStart context or the unavailable notice each fail` |
++| R-1209 | The install check shall pass the roster notice hook only when its stdout is one JSON object whose `systemMessage` starts `nana active · roster` and is not the unavailable notice, and whose `hookSpecificOutput` holds `hookEventName` `SessionStart` and an `additionalContext` that starts `nana active · roster`. | implemented | `packages/nana-setup/tests/install-check.test.mjs::roster notice: plain text, two objects, a missing user message, a missing SessionStart context or the unavailable notice each fail` |
+ | R-1096 | WHEN any result line is FAIL, the install check shall print, after its result lines, a `settings hooks:` line holding the temporary home's Claude Code settings `hooks` block as one-line JSON and a `last pull.log record:` line holding the last non-blank line of that home's knowledge pull log or `none`, each reading `could not be read (<error code, else error name>)` when its file cannot be read or parsed. | implemented | `packages/nana-setup/tests/install-check.test.mjs::diagnostics: a run with a FAIL line prints the settings hooks block and the last pull.log record after the result lines`, `packages/nana-setup/tests/install-check.test.mjs::diagnostics: missing settings and pull.log files print could-not-be-read lines with their error codes`, `packages/nana-setup/tests/install-check.test.mjs::diagnostics: malformed settings print the error name and an empty pull.log prints none`, `packages/nana-setup/tests/install-check.test.mjs::pin R-1096: the pull.log path under the temporary home` |
+ | R-953 | WHERE the platform is not win32, doctor shall report whether the first executable pi-review on PATH resolves to this checkout's pi-review. | implemented | `packages/nana-setup/tests/doctor-runtime.test.mjs::real pi-review target on PATH passes without a repair remedy`, `packages/nana-setup/tests/doctor-runtime.test.mjs::earlier executable shadow is rejected by realpath`, `packages/nana-setup/tests/doctor-runtime.test.mjs::missing pi-review names the PATH fix`, `packages/nana-setup/tests/doctor-runtime.test.mjs::PATH mismatch under override is informational`, `packages/nana-setup/tests/doctor-runtime.test.mjs::firstOnPath skips empty and non-executable entries` |
+ | R-997 | WHEN a user-scope pi package entry is a remote spelling of this repository or has this repository's identity at a real path outside the checkout doctor runs from, doctor shall report ✗ naming the entry and resolved path. | implemented | `packages/nana-setup/tests/doctor-package-source.test.mjs::remote entry names pi's own managed clone as foreign`, `packages/nana-setup/tests/doctor-package-source.test.mjs::same git identity outside checkout is reported by resolved path` |
+@@ -964,7 +964,7 @@ Also applies: R-193, R-307, R-347, R-378, R-392, R-589, R-650, R-909, R-959, R-9
+ | R-666 | Doctor shall report ✗ for a same-name regular directory shadowing a managed Claude skill and ✓ only for its canonical pack link; on win32, `requirements` retains its existing matching-mirror behavior and the four newly managed skills are skipped rather than mirrored. | implemented | `packages/nana-setup/tests/retired-artifacts.test.mjs::doctor reports a same-name regular skill directory as unhealthy`, `packages/nana-setup/tests/retired-artifacts.test.mjs::doctor reads a canonical pack skill link as healthy`, `packages/nana-setup/tests/retired-artifacts.test.mjs::win32 preserves requirements mirror behavior and doctor skips pi-only skills` |
+ | R-667 | Doctor shall show active legacy enforcement flags and scaffolders as warnings and show ✓ when none are present. | implemented | `packages/nana-setup/tests/retired-artifacts.test.mjs::doctor warns while active enforcement flags and legacy scaffolders remain`, `packages/nana-setup/tests/retired-artifacts.test.mjs::doctor reports absent legacy wiring as healthy`, `packages/nana-setup/tests/retired-artifacts.test.mjs::doctor checks enforcement flags in the selected Claude home` |
+ | R-937 | WHERE the platform is win32, doctor shall mark every win32-skipped line without a ✗ or a non-zero exit from any win32 skip. | implemented | `packages/nana-setup/tests/win32-degrade.test.mjs::win32 doctor exits 0`, `packages/nana-setup/tests/win32-degrade.test.mjs::win32 doctor prints no ✗`, `packages/nana-setup/tests/win32-degrade.test.mjs::win32 doctor: ${label} reads skipped (win32)` (each of the four hook-file rows and the four PATH rows, individually), `packages/nana-setup/tests/win32-degrade.test.mjs::win32 doctor marks the desk service as skipped`, `packages/nana-setup/tests/retired-artifacts.test.mjs::win32 preserves requirements mirror behavior and doctor skips pi-only skills` (the four skill rows: spec, py-lint, py-review, py-test) |
+-| R-1055 | WHERE the platform is win32, doctor shall report each of the five hook settings rows as ✓ only when an entry invoking its script, in exec form or shell form, sits under the expected event and matcher, and every entry under that event invoking the script has an absolute script path that resolves inside the checkout. | implemented | `packages/nana-setup/tests/win32-degrade.test.mjs::win32 doctor: settings ${w.label} is ✓`, `packages/nana-setup/tests/win32-degrade.test.mjs::win32 doctor: a stale ${w.label} target reads ✗`, `packages/nana-setup/tests/win32-degrade.test.mjs::win32 doctor: settings ${w.label} reads ✓ after repair`, `packages/nana-setup/tests/win32-degrade.test.mjs::win32 doctor: a correctly-targeted entry under the wrong matcher reads ✗`, `packages/nana-setup/tests/win32-degrade.test.mjs::win32 doctor: a correctly-targeted entry under the wrong event reads ✗`, `packages/nana-setup/tests/win32-degrade.test.mjs::win32 doctor: a target that exists but resolves outside the checkout reads ✗`, `packages/nana-setup/tests/win32-degrade.test.mjs::win32 doctor: a good entry beside a stale duplicate under the same event reads ✗` |
++| R-1055 | WHERE the platform is win32, doctor shall report each of the six hook settings rows as ✓ only when an entry invoking its script, in exec form or shell form, sits under the expected event and matcher, and every entry under that event invoking the script has an absolute script path that resolves inside the checkout. | implemented | `packages/nana-setup/tests/win32-degrade.test.mjs::win32 doctor: settings ${w.label} is ✓`, `packages/nana-setup/tests/win32-degrade.test.mjs::win32 doctor: a stale ${w.label} target reads ✗`, `packages/nana-setup/tests/win32-degrade.test.mjs::win32 doctor: settings ${w.label} reads ✓ after repair`, `packages/nana-setup/tests/win32-degrade.test.mjs::win32 doctor: a correctly-targeted entry under the wrong matcher reads ✗`, `packages/nana-setup/tests/win32-degrade.test.mjs::win32 doctor: a correctly-targeted entry under the wrong event reads ✗`, `packages/nana-setup/tests/win32-degrade.test.mjs::win32 doctor: a target that exists but resolves outside the checkout reads ✗`, `packages/nana-setup/tests/win32-degrade.test.mjs::win32 doctor: a good entry beside a stale duplicate under the same event reads ✗` |
+ | R-1057 | WHERE the platform is win32, doctor shall run the R-344 Node floor check on the `node` found on PATH instead of reporting it skipped. | implemented | `packages/nana-setup/tests/win32-degrade.test.mjs::win32 doctor: node for the objective hook runs (not skipped)` |
+ | R-1060 | WHERE the platform is win32, doctor shall print a note row stating that the Claude Code hooks need Claude Code `CLAUDE_CODE_EXEC_FLOOR` (2.1.139) or later, without running `claude`. | implemented | `packages/nana-setup/tests/win32-degrade.test.mjs::win32 doctor: a note names the Claude Code exec-form floor`, `packages/nana-setup/tests/win32-degrade.test.mjs::CLAUDE_CODE_EXEC_FLOOR is 2.1.139`, `packages/nana-setup/tests/settings-merge.test.mjs::CLAUDE_CODE_EXEC_FLOOR is 2.1.139`, `packages/nana-setup/tests/win32-degrade.test.mjs::win32 doctor never invokes a recording claude stub on PATH (forced win32)`, `packages/nana-setup/tests/win32-degrade.test.mjs::doctor never invokes a recording claude stub on PATH (host platform)` |
+ | R-393 | Doctor shall report each absolute knowledge-hook script target as unhealthy when it is missing or resolves outside the repository root. | implemented | `packages/nana-setup/tests/doctor-detail.test.mjs::doctor rejects missing and out-of-repo absolute knowledge-hook targets` |
+diff --git a/packages/nana-setup/claude/hooks/nana-roster-notice.mjs b/packages/nana-setup/claude/hooks/nana-roster-notice.mjs
+new file mode 100644
+index 00000000..87c4538e
+--- /dev/null
++++ b/packages/nana-setup/claude/hooks/nana-roster-notice.mjs
+@@ -0,0 +1,72 @@
++#!/usr/bin/env node
++/**
++ * @module packages/nana-setup/claude/hooks/nana-roster-notice.mjs
++ * @purpose Print the roster notice as SessionStart context and, on a session-start-like source
++ *  or a source the hook could not read, also as the Claude Code user message.
++ * @inputs Claude Code SessionStart hook JSON stdin (optional), pi's active agent dir and the
++ *  user-scope nana-pack.json there
++ * @outputs one JSON object on stdout: {systemMessage?, hookSpecificOutput: {hookEventName:
++ *  "SessionStart", additionalContext}}; on a module load failure, or a throw other than while
++ *  reading input, the unavailable notice in both fields with no path
++ * @effects disk (reads the user-scope nana-pack.json), process (reads stdin)
++ * @errors never throws; a load or other failure becomes the unavailable notice, and the hook
++ *  always exits 0
++ */
++import { realpathSync } from 'node:fs';
++import { fileURLToPath } from 'node:url';
++
++/** R-1207: the module error message can hold an absolute path, so the fail-open path never
++ *  reads one — this one constant lives in the hook, since it cannot rely on an import. */
++function unavailablePayload(code) {
++	const notice = `nana active · roster notice unavailable (${code})`;
++	return { systemMessage: notice, hookSpecificOutput: { hookEventName: 'SessionStart', additionalContext: notice } };
++}
++
++/**
++ * Run the hook from an injected input stream (default process.stdin) and write sink (default
++ * process.stdout.write), so a test can feed a stream that fails on read (R-1206, H2) without a
++ * real child process. Never throws; never calls process.exit — the CLI entry below does that.
++ */
++export async function runRosterNoticeHook({ input = process.stdin, write = (text) => process.stdout.write(text) } = {}) {
++	try {
++		const [{ resolveRoster }, { rosterNotice }, { piAgentDir, piAgentDirIsCwdRelative }, { SHOW_SOURCES }] = await Promise.all([
++			import('../../../nana-pack/bin/nana-roster.mjs'),
++			import('../../../nana-pack/lib/roster-notice.mjs'),
++			import('../../../nana-pack/lib/agent-dir.mjs'),
++			import('../../../nana-pack/lib/roster-notice-config.mjs'),
++		]);
++		const { readHookInput } = await import('../../lib/shared-memory-input.mjs');
++		const path = await import('node:path');
++		// R-1206: an input read error counts as no source, the same as a missing or
++		// unreadable one — read inside its OWN try, not the module-load try above, so a read
++		// failure never prints the unavailable notice (pair 65).
++		let source = null;
++		try {
++			const text = await readHookInput(input);
++			if (text) {
++				const parsed = JSON.parse(text);
++				if (typeof parsed?.source === 'string') source = parsed.source;
++			}
++		} catch {
++			source = null;
++		}
++		const agentDir = piAgentDir();
++		const relative = piAgentDirIsCwdRelative();
++		const result = resolveRoster(agentDir);
++		const file = path.join(agentDir, 'nana-pack.json');
++		const notice = rosterNotice(result, file, relative);
++		const showAsMessage = source === null || SHOW_SOURCES.includes(source);
++		const payload = {
++			...(showAsMessage ? { systemMessage: notice } : {}),
++			hookSpecificOutput: { hookEventName: 'SessionStart', additionalContext: notice },
++		};
++		write(`${JSON.stringify(payload)}\n`);
++	} catch (error) {
++		write(`${JSON.stringify(unavailablePayload(error?.code ?? error?.name ?? 'Error'))}\n`);
++	}
++}
++
++if (process.argv[1] && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url))) {
++	await runRosterNoticeHook();
++	process.exit(0);
++}
+diff --git a/packages/nana-setup/lib/doctor.mjs b/packages/nana-setup/lib/doctor.mjs
+index f15ad34b..1239ddc7 100644
+--- a/packages/nana-setup/lib/doctor.mjs
++++ b/packages/nana-setup/lib/doctor.mjs
+@@ -378,9 +378,9 @@ export function diagnose(layout, opts = {}) {
+ 	} catch (err) {
+ 		parseError = err.code === "ENOENT" ? "missing" : `unreadable (${err.message})`;
+ 	}
+-	// R-1055: on win32 every one of the five settings rows is now a real ✓/✗, read the same way —
++	// R-1055: on win32 every one of the six settings rows is now a real ✓/✗, read the same way —
+ 	// the entry sits under the expected event and matcher (hasHook), and every entry that invokes
+-	// its script resolves inside the checkout (hookTargets). On POSIX the four hook rows keep
++	// its script resolves inside the checkout (hookTargets). On POSIX the five hook rows keep
+ 	// hasHook alone and the knowledge row keeps knowledgeHookHealthy, both exactly as on `main`
+ 	// (R-1061).
+ 	const platformValue = win ? "win32" : undefined;
+diff --git a/packages/nana-setup/lib/install-check-config.mjs b/packages/nana-setup/lib/install-check-config.mjs
+index aba45408..30bfdfd9 100644
+--- a/packages/nana-setup/lib/install-check-config.mjs
++++ b/packages/nana-setup/lib/install-check-config.mjs
+@@ -11,9 +11,14 @@ export const HOOKS = [
+   { label: "hook objective", shortLabel: "objective", event: "SessionStart", matcher: "startup", script: "nana-objective.mjs", timeout: 5, form: { darwin: "shell", linux: "shell", win32: "exec" } },
+   { label: "hook adoption", shortLabel: "adoption", event: "SessionStart", matcher: "startup", script: "nana-adoption.mjs", timeout: 5, form: { darwin: "shell", linux: "shell", win32: "exec" } },
+   { label: "hook shared memory", shortLabel: "shared memory", event: "SessionStart", matcher: "startup", script: "nana-shared-memory.mjs", timeout: 5, form: { darwin: "shell", linux: "shell", win32: "exec" } },
++  { label: "hook roster notice", shortLabel: "roster notice", event: "SessionStart", matcher: "startup", script: "nana-roster-notice.mjs", timeout: 5, form: { darwin: "shell", linux: "shell", win32: "exec" } },
+   { label: "hook verifier pipe", shortLabel: "verifier pipe", event: "PreToolUse", matcher: { darwin: "Bash", linux: "Bash", win32: "Bash|PowerShell" }, tools: { darwin: ["Bash"], linux: ["Bash"], win32: ["Bash", "PowerShell"] }, script: "verifier-pipe.mjs", timeout: 5, form: { darwin: "shell", linux: "shell", win32: "exec" } },
+   { label: "hook knowledge pull", shortLabel: "knowledge pull", event: "UserPromptSubmit", matcher: null, script: "nana-knowledge.ts", timeout: 5, form: { darwin: "shell", linux: "shell", win32: "exec" } },
+ ];
++// contract: R-1209 — independent of nana-pack's roster-notice-config.mjs (the install check's
++// own sealed contract), so a notice-config change cannot silently loosen what the check accepts.
++export const ROSTER_NOTICE_PREFIX = "nana active · roster";
++export const ROSTER_NOTICE_UNAVAILABLE_PREFIX = "nana active · roster notice unavailable (";
+ // Contract value: documented command-hook fields, excluding fields which alter dispatch, read 2026-10-12.
+ export const ALLOWED_HOOK_KEYS = ["type", "command", "args", "timeout", "statusMessage"];
+ // Contract values: environment readers in nana-pack, nana-knowledge and nana-setup, audited 2026-10-12.
+@@ -30,7 +35,7 @@ export const KNOWN_RED = {
+ export const DOCTOR_NOTES = {
+   darwin: ["pi agent dir", "pi mcp.json", "desk service", "release status"],
+   linux: ["pi agent dir", "pi mcp.json", "desk service", "release status"],
+-  win32: ["pi agent dir", "pi mcp.json", "desk service", "release status", "PATH pi-review", "PATH pi-worker", "PATH nana-land", "PATH nana-setup", "hook nana-objective.mjs", "hook nana-adoption.mjs", "hook nana-shared-memory.mjs", "hook verifier-pipe.mjs", "Claude Code hooks floor", "skill spec", "skill py-lint", "skill py-review", "skill py-test"],
++  win32: ["pi agent dir", "pi mcp.json", "desk service", "release status", "PATH pi-review", "PATH pi-worker", "PATH nana-land", "PATH nana-setup", "hook nana-objective.mjs", "hook nana-adoption.mjs", "hook nana-shared-memory.mjs", "hook nana-roster-notice.mjs", "hook verifier-pipe.mjs", "Claude Code hooks floor", "skill spec", "skill py-lint", "skill py-review", "skill py-test"],
+ };
+ // Hook input samples and report budget are contract values from Claude Code docs, read 2026-10-12.
+ export const SAMPLE_INPUTS = {
+diff --git a/packages/nana-setup/lib/install-check.mjs b/packages/nana-setup/lib/install-check.mjs
+index 0c375d5d..b939c16b 100644
+--- a/packages/nana-setup/lib/install-check.mjs
++++ b/packages/nana-setup/lib/install-check.mjs
+@@ -9,7 +9,7 @@
+ import fs from "node:fs";
+ import path from "node:path";
+ import { performance } from "node:perf_hooks";
+-import { ALLOWED_HOOK_KEYS, DOCTOR_NOTES, HOOKS, KNOWN_RED, OVERRIDE_ENV, PULL_LOG_PATH, SAMPLE_INPUTS, SPAWN_TIMEOUT_MS } from "./install-check-config.mjs";
++import { ALLOWED_HOOK_KEYS, DOCTOR_NOTES, HOOKS, KNOWN_RED, OVERRIDE_ENV, PULL_LOG_PATH, ROSTER_NOTICE_PREFIX, ROSTER_NOTICE_UNAVAILABLE_PREFIX, SAMPLE_INPUTS, SPAWN_TIMEOUT_MS } from "./install-check-config.mjs";
+ import { PI_SUBAGENTS_FLOOR } from "./doctor.mjs";
+ import { findPi, winCommand } from "../../nana-pack/lib/win-command.mjs";
+ import { projectKey } from "./project-key.mjs";
+@@ -162,6 +162,21 @@ function comparablePath(value, platformName) {
+   try { return fs.realpathSync.native(value); } catch { return path.resolve(value); }
+ }
+ 
++/** R-1209: the roster notice hook's stdout is exactly one JSON object whose systemMessage
++ *  starts the notice prefix and is not the unavailable notice, and whose hookSpecificOutput
++ *  holds hookEventName SessionStart and an additionalContext that starts the notice prefix. */
++export function rosterNoticeOutputOk(stdout) {
++  const lines = String(stdout ?? "").trim().split(/\r?\n/).filter(Boolean);
++  if (lines.length !== 1) return false;
++  let parsed;
++  try { parsed = JSON.parse(lines[0]); } catch { return false; }
++  const message = parsed?.systemMessage;
++  const context = parsed?.hookSpecificOutput?.additionalContext;
++  return typeof message === "string" && message.startsWith(ROSTER_NOTICE_PREFIX) && !message.startsWith(ROSTER_NOTICE_UNAVAILABLE_PREFIX) &&
++    parsed?.hookSpecificOutput?.hookEventName === "SessionStart" &&
++    typeof context === "string" && context.startsWith(ROSTER_NOTICE_PREFIX);
++}
++
+ export function journalHasUnadopted(text, project, platformName = process.platform) {
+   const expected = comparablePath(project, platformName);
+   return String(text).split(/\r?\n/).some((line) => {
+@@ -278,6 +293,7 @@ export async function runInstallCheck({ root, home, platformName, env, spawn, ex
+       let memoryTarget = null; try { memoryTarget = fs.realpathSync(path.join(home, ".claude/nana-memory/shared")); } catch {}
+       passed &&= stdout.includes("[nana:shared-memory]") && stdout.includes(`- [${token}]`) && target === memoryTarget;
+     }
++    if (expected.shortLabel === "roster notice") passed &&= rosterNoticeOutputOk(stdout);
+     if (expected.shortLabel === "knowledge pull") passed &&= stdout.includes("[nana:knowledge]") && stdout.includes("install-check.md");
+     let miss = null;
+     if (expected.shortLabel === "verifier pipe") {
+diff --git a/packages/nana-setup/lib/settings.mjs b/packages/nana-setup/lib/settings.mjs
+index 3d11592d..02fb53f7 100644
+--- a/packages/nana-setup/lib/settings.mjs
++++ b/packages/nana-setup/lib/settings.mjs
+@@ -168,7 +168,7 @@ export const WIN_VERIFIER_MATCHER = "Bash|PowerShell";
+ export const CLAUDE_CODE_EXEC_FLOOR = "2.1.139";
+ 
+ /**
+- * The five active hook entries the nana experience needs, in the order they are added.
++ * The six active hook entries the nana experience needs, in the order they are added.
+  *
+  * When `platform` is absent or not "win32", the output is byte-identical to `main`: every hook
+  * runs in shell form from `hooksDir` (the live symlinks under `~/.claude/hooks`), paths are
+@@ -178,7 +178,7 @@ export const CLAUDE_CODE_EXEC_FLOOR = "2.1.139";
+  * On win32 every entry is written in EXEC form instead — `command: "node"` plus an `args` array,
+  * which Claude Code spawns directly with no shell (hooks#exec-form-and-shell-form). There is
+  * never a usable symlink into `~/.claude/hooks` on this platform (stepHooks skips it), so every
+- * win32 script path names the CHECKOUT's own copy directly: the four hooks under
++ * win32 script path names the CHECKOUT's own copy directly: the five hooks under
+  * `<repoRoot>/packages/nana-setup/claude/hooks/`, the knowledge pull under
+  * `<repoRoot>/packages/nana-knowledge/bin/`. No path is quoted or escaped — exec form passes each
+  * `args` element exactly as written — and the knowledge entry's `args` carries its `hook`
+@@ -201,6 +201,7 @@ export function desiredHooks({ hooksDir, repoRoot, platform }) {
+ 	const objective = nodeHook("nana-objective.mjs", "nana: objective + current priority");
+ 	const adoption = nodeHook("nana-adoption.mjs", "nana: unadopted repositories");
+ 	const shared = nodeHook("nana-shared-memory.mjs", "nana: shared memory index");
++	const rosterNotice = nodeHook("nana-roster-notice.mjs", "nana: roster notice");
+ 	const verifierPipeTarget = hookTarget("verifier-pipe.mjs");
+ 	const verifierPipeSpec = { interpreters: ["node"], script: "verifier-pipe.mjs" };
+ 	const verifierPipeEntry = win32
+@@ -215,6 +216,7 @@ export function desiredHooks({ hooksDir, repoRoot, platform }) {
+ 		{ event: "SessionStart", label: "SessionStart objective", marker: "nana-objective.mjs", spec: objective.spec, entry: objective.entry },
+ 		{ event: "SessionStart", label: "SessionStart adoption", marker: "nana-adoption.mjs", spec: adoption.spec, entry: adoption.entry },
+ 		{ event: "SessionStart", label: "SessionStart shared-memory", marker: "nana-shared-memory.mjs", spec: shared.spec, entry: shared.entry },
++		{ event: "SessionStart", label: "SessionStart roster notice", marker: "nana-roster-notice.mjs", spec: rosterNotice.spec, entry: rosterNotice.entry },
+ 		{
+ 			event: "PreToolUse",
+ 			matcher: win32 ? WIN_VERIFIER_MATCHER : "Bash",
+@@ -413,7 +415,7 @@ export function installerTarget(hook, wanted, platform) {
+ /**
+  * Replace every stale or (on win32) wrongly-shaped repo-anchored entry in place, returning
+  * { [label]: { found, replaced } } for each one R-1056 names: the knowledge pull on every
+- * platform, and all five entries on win32.
++ * platform, and all six entries on win32.
+  *
+  * It scans entries under that entry's event; where the entry has a matcher, it scans only groups
+  * with that matcher, otherwise every group (as the knowledge scan always has). The timeout gate
+diff --git a/packages/nana-setup/lib/shared-memory-input.mjs b/packages/nana-setup/lib/shared-memory-input.mjs
+index 11323f05..ecea5d70 100644
+--- a/packages/nana-setup/lib/shared-memory-input.mjs
++++ b/packages/nana-setup/lib/shared-memory-input.mjs
+@@ -1,6 +1,6 @@
+ /**
+  * @module packages/nana-setup/lib/shared-memory-input.mjs
+- * @purpose Read the bounded JSON payload supplied to the shared-memory SessionStart hook.
++ * @purpose Read the bounded JSON payload supplied to a SessionStart hook (shared memory, roster notice).
+  * @inputs an injectable readable stream with an isTTY flag.
+  * @outputs null for a TTY, otherwise at most STDIN_CAP UTF-8 input bytes.
+  * @effects none (consumes only the supplied stream).
+diff --git a/packages/nana-setup/lib/state-manifest.mjs b/packages/nana-setup/lib/state-manifest.mjs
+index 11cbf1c7..308c4f8d 100644
+--- a/packages/nana-setup/lib/state-manifest.mjs
++++ b/packages/nana-setup/lib/state-manifest.mjs
+@@ -55,7 +55,7 @@ export function stateRows(layout) {
+ 
+   seed("subagent config.json", layout.subagentConfig, SUBAGENT_CONFIG_SEED, "rebuildable");
+   seed("reviewer.md", layout.reviewerAgent, REVIEWER_SEED, "rebuildable");
+-  for (const name of ["nana-objective.mjs", "nana-adoption.mjs", "nana-shared-memory.mjs", "verifier-pipe.mjs"]) rebuild(`hook ${name}`, p(layout.hooksDir, name));
++  for (const name of ["nana-objective.mjs", "nana-adoption.mjs", "nana-shared-memory.mjs", "nana-roster-notice.mjs", "verifier-pipe.mjs"]) rebuild(`hook ${name}`, p(layout.hooksDir, name));
+   for (const name of ["nana-soul.md", "nana-standards.md", "nana-writing.md", "nana-seat.md"]) rebuild(`rule link ${name}`, p(layout.rulesDir, name));
+   for (const name of ["requirements", "spec", "py-lint", "py-review", "py-test"]) rebuild(`skill link ${name}`, p(layout.skillsDir, name));
+   for (const name of ["pi-review", "pi-worker", "nana-land", "nana-setup"]) rebuild(`bin link ${name}`, p(layout.binDir, name));
+diff --git a/packages/nana-setup/lib/steps.mjs b/packages/nana-setup/lib/steps.mjs
+index 9980d791..ebccb992 100644
+--- a/packages/nana-setup/lib/steps.mjs
++++ b/packages/nana-setup/lib/steps.mjs
+@@ -41,7 +41,7 @@ import { pinPiInstall, readPiPin } from "./pi-pin.mjs";
+ 
+ export class SetupError extends Error {}
+ 
+-export const HOOKS = ["nana-objective.mjs", "nana-adoption.mjs", "nana-shared-memory.mjs", "verifier-pipe.mjs"];
++export const HOOKS = ["nana-objective.mjs", "nana-adoption.mjs", "nana-shared-memory.mjs", "nana-roster-notice.mjs", "verifier-pipe.mjs"];
+ const RETIRED_HOOKS = ["nana-objective.sh", "nana-adoption.sh", "nana-shared-memory.sh"];
+ /** The rules installed into ~/.claude/rules, each a symlink into claude/rules/ here —
+  *  except nana-writing.md, sourced from the pack (see ruleSource below; Amendment 1, §A1). */
+@@ -519,7 +519,7 @@ export function stepSettings(layout, o, state) {
+ 	const merge = (settings) => {
+ 		const retiredContext = removeRetiredContextHook(settings, { hooksDir: layout.hooksDir });
+ 		const migratedLegacy = !win() && migrateLegacyHooks(settings, { hooksDir: layout.hooksDir, claudeHome: layout.claudeHome });
+-		// Repo-anchored entries (the knowledge pull on every platform, all five on win32) are
++		// Repo-anchored entries (the knowledge pull on every platform, all six on win32) are
+ 		// repaired in place when stale or (on win32) not yet in exec form (R-1056, R-1059);
+ 		// everything else goes through the ordinary append-if-missing merge.
+ 		const repo = mergeRepoHooks(settings, { repoRoot, wanted, platform: platformValue });
+diff --git a/packages/nana-setup/tests/hooks-win32-exec.test.mjs b/packages/nana-setup/tests/hooks-win32-exec.test.mjs
+index 08bfb302..b316f6fc 100644
+--- a/packages/nana-setup/tests/hooks-win32-exec.test.mjs
++++ b/packages/nana-setup/tests/hooks-win32-exec.test.mjs
+@@ -170,6 +170,15 @@ try {
+ 		// req: R-1064
+ 		check("verifier: a non-matching command gives empty stdout", noMatch.status === 0 && (noMatch.stdout || "") === "", JSON.stringify(noMatch.stdout));
+ 	}
++	{
++		const r = spawnEntry(entries["nana-roster-notice.mjs"].hook, session);
++		// req: R-1058
++		check("roster notice: exit 0 within its own timeout, no module-resolution error", moduleOk(r), detail(r));
++		let parsedNotice = null;
++		try { parsedNotice = JSON.parse((r.stdout || "").trim()); } catch {}
++		// req: R-1063
++		check("roster notice: one JSON object whose user message starts with the roster notice prefix", typeof parsedNotice?.systemMessage === "string" && parsedNotice.systemMessage.startsWith("nana active · roster"), r.stdout + r.stderr);
++	}
+ 	{
+ 		const r = spawnEntry(entries["nana-knowledge.ts"].hook, { hook_event_name: "UserPromptSubmit", prompt: "hello from the windows leg", cwd: project, session_id: "win32-exec" });
+ 		// req: R-1058
+@@ -179,7 +188,7 @@ try {
+ 	const doctorResult = withPiStub(() => spawnSync(process.execPath, [cli, "doctor", "--home", home], { encoding: "utf8", env }));
+ 	// req: R-1055
+ 	check("doctor: exit 0", doctorResult.status === 0, doctorResult.stdout);
+-	for (const label of ["settings SessionStart objective", "settings SessionStart adoption", "settings SessionStart shared-memory", "settings PreToolUse verifier pipe", "settings UserPromptSubmit knowledge pull", "node for the objective hook"]) {
++	for (const label of ["settings SessionStart objective", "settings SessionStart adoption", "settings SessionStart shared-memory", "settings SessionStart roster notice", "settings PreToolUse verifier pipe", "settings UserPromptSubmit knowledge pull", "node for the objective hook"]) {
+ 		const line = doctorResult.stdout.split("\n").find((l) => l.includes(label)) ?? "";
+ 		// req: R-1055
+ 		check(`doctor: "${label}" is ✓`, line.trim().startsWith("✓"), line);
+diff --git a/packages/nana-setup/tests/install-check.test.mjs b/packages/nana-setup/tests/install-check.test.mjs
+index e70085da..9f102b92 100644
+--- a/packages/nana-setup/tests/install-check.test.mjs
++++ b/packages/nana-setup/tests/install-check.test.mjs
+@@ -14,7 +14,7 @@ import os from "node:os";
+ import { EventEmitter } from "node:events";
+ import path from "node:path";
+ import { ALLOWED_HOOK_KEYS, DOCTOR_NOTES, HOOKS, KNOWN_RED, OVERRIDE_ENV, PULL_LOG_PATH } from "../lib/install-check-config.mjs";
+-import { buildEnvironment, classifyResult, createSpawnAdapter, formatResultLine, hookFailureReason, mapHookEntries, parsePiList, hookInvocation, findGitBash, journalHasUnadopted, runInstallCheck } from "../lib/install-check.mjs";
++import { buildEnvironment, classifyResult, createSpawnAdapter, formatResultLine, hookFailureReason, mapHookEntries, parsePiList, hookInvocation, findGitBash, journalHasUnadopted, runInstallCheck, rosterNoticeOutputOk } from "../lib/install-check.mjs";
+ import { projectKey } from "../lib/project-key.mjs";
+ import { tmpDir } from "./tmp-dir.mjs";
+ import { findPi, winCommand } from "../../nana-pack/lib/win-command.mjs";
+@@ -43,12 +43,24 @@ async function runChecks() {
+ 
+ // req: R-1074
+ check("sealed hook table and allowed entry shape", () => {
+-  assert.equal(HOOKS.length, 5);
++  assert.equal(HOOKS.length, 6);
+   assert.deepEqual(ALLOWED_HOOK_KEYS, ["type", "command", "args", "timeout", "statusMessage"]);
+-  assert.deepEqual(HOOKS.map((h) => h.label), ["hook objective", "hook adoption", "hook shared memory", "hook verifier pipe", "hook knowledge pull"]);
++  assert.deepEqual(HOOKS.map((h) => h.label), ["hook objective", "hook adoption", "hook shared memory", "hook roster notice", "hook verifier pipe", "hook knowledge pull"]);
+   assert.ok(HOOKS.every((h) => h.form.darwin && h.form.linux && h.form.win32));
+ });
+ 
++// req: R-1209
++check("roster notice: plain text, two objects, a missing user message, a missing SessionStart context or the unavailable notice each fail", () => {
++  cons

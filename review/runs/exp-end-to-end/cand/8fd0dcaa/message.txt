@@ -1,0 +1,35 @@
+8fd0dcaafe7c91284327b67ca19852c4693b07d2
+Sun Oct 4 08:54:28 2026 -0400
+nana-setup: fix three advisory-review bugs — readlink throw, --home live-machine leak, write-through-symlink
+
+Three unverified claims from the pi-1.0-2026-10-04 review, each reproduced before
+fixing (new tests, red on the prior code, green after, mutation-proven):
+
+- project-key.mjs sharedLinkState: readlinkSync's failure path had no try/catch, so a
+  symlink that vanished (or became unreadable) between lstat and readlink threw past
+  the module's documented no-error contract and would crash doctor. Wrapped it,
+  returning "absent" like a missing link. Added a 4th, optional readlinkSync
+  parameter (default: the real one) purely as a test seam — Node's ESM `import * as
+  fs from "node:fs"` binding is frozen and cannot be monkeypatched from outside.
+
+- paths.mjs resolveLayout: isRealHome's own doc comment says it is false "whenever a
+  --home/--claude-home/--pi-home override is in play", but the code only excluded
+  claudeHome/piHome — an explicit --home that resolves to the same path as the real
+  home (the literal `--home "$HOME"` case) still read isRealHome true, letting pi
+  install / launchctl run against the live machine during what the caller meant as
+  an isolated run. Added the missing `!opts.home` guard.
+
+- fsops.mjs writeIfChanged: read and wrote straight through a symlink, contrary to
+  the module's documented "a symlink ... in the way is returned as SKIPPED and never
+  written through" contract that linkFile/seedFile already hold — it could overwrite
+  a symlink's target or materialize a dangling link's target. Added the same lstat
+  guard the other two primitives use.
+
+New rows R-377/R-378/R-379 (installer block). Rail, map:check and the full suite are
+green; the lone npm test failure (readme-check.test.mjs, 5 problems) is the
+worktree's known environmental gap (no root node_modules, no apps/bench/.ext), not a
+regression.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_017csAddct6odxmmjefavpCV
+

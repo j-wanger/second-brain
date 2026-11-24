@@ -1,0 +1,387 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index ef897d3f..732c71c4 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -1197,6 +1197,13 @@ Also applies: R-193, R-307, R-347, R-378, R-392, R-589, R-650, R-909, R-959, R-9
+ | R-1764 | WHEN the adoption hook runs and doctor would mark every rule, skill, hook link and hook settings row that nana-setup installs for Claude Code ✓ or as a note, THEN the adoption hook shall print no line that starts with the stale prefix or the stale-check unavailable prefix. | implemented | `packages/nana-setup/tests/stale-copies.test.mjs::R-1764: a current install adds no stale or unavailable line to the adoption hook output` |
+ | R-1765 | WHEN the adoption hook runs for a home that holds a nana-setup install record, THEN the adoption hook shall leave every file, folder and link under that home unchanged. | implemented | `packages/nana-setup/tests/stale-copies.test.mjs::R-1765: the adoption hook leaves every file, folder and link in the home unchanged` |
+ | R-1766 | WHEN `nana-setup install --dry-run` refuses a failed Claude Code skill because the Claude home or skills folder is a link, THEN the adoption hook's stale line shall stay on one line, name that linked folder rather than any skill path, name no nonexistent path to move, and include this checkout's install command. | implemented | `packages/nana-setup/tests/stale-copies.test.mjs::R-1766: a linked parent is the existing path to move before install` |
++| R-1990 | WHEN doctor finds at least one ✗ row, the install dry run completes, and install would create or update every ✗ row, THEN the summary shall read `<n> missing — run: nana-setup install`. | implemented | `packages/nana-setup/tests/doctor-fix-line.test.mjs::R-1990: when install repairs every ✗ row, the summary reads n missing — run: nana-setup install` |
++| R-1991 | WHEN doctor finds ✗ rows, the install dry run completes, and install would create or update none of them, THEN the summary shall read `<n> missing — fix by hand as each ✗ line says: <labels>` with the ✗ labels once each in row order. | implemented | `packages/nana-setup/tests/doctor-fix-line.test.mjs::R-1991: when no ✗ row is install's, the summary lists each as a fix by hand and never names install` |
++| R-1992 | WHEN doctor finds ✗ rows, the install dry run completes, and install would create or update some but not all of them, THEN the summary shall list only the remaining ✗ labels once each in row order before `; then run: nana-setup install for the other <m>`, where m is the count install would create or update. | implemented | `packages/nana-setup/tests/doctor-fix-line.test.mjs::R-1992: a refused skill and two missing rules: the summary lists only the skill by hand and gives install the other 2` |
++| R-1993 | WHEN doctor runs as win32 on the real home whose bin folder is not an entry on PATH and `PATH resolves pi-review` is ✗, THEN the summary shall list `PATH resolves pi-review` as a fix by hand. | implemented | `packages/nana-setup/tests/doctor-fix-line.test.mjs::R-1993: on win32's real home with its bin folder off the Path, the summary lists PATH resolves pi-review as a fix by hand` |
++| R-1994 | WHEN doctor finds at least one ✗ row and the install dry run refuses the home with a SetupError, THEN the summary shall read `<n> missing — nana-setup install will not run until this is fixed: <first refusal line>`. | implemented | `packages/nana-setup/tests/doctor-fix-line.test.mjs::R-1994: when install refuses the home, the summary names the refusal instead of telling the user to run install` |
++| R-1995 | WHEN doctor runs on a home that the install dry run would change, THEN doctor shall leave every file, folder and link in that home unchanged. | implemented | `packages/nana-setup/tests/doctor-fix-line.test.mjs::R-1995: doctor on a home install would change leaves every file, folder and link unchanged` |
++| R-1996 | WHEN doctor has w ! rows and prints either by-hand summary form, THEN that summary shall end with ` (and see the <w> ! above)`, where w is the number of ! rows. | implemented | `packages/nana-setup/tests/doctor-fix-line.test.mjs::R-1996: with a ! row, both by-hand summary forms still end with the ! count` |
+ 
+ ## FEAT-016 · Start the local development desk
+ Purpose: Bind the intended pi runtime and run the local desk with appropriate platform and service behavior.
+diff --git a/docs/code-map.md b/docs/code-map.md
+index 90bbcaaa..48d1446b 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -5,7 +5,7 @@ contract header at the top of each module; `npm run map:check` fails when this f
+ and the code disagree (G-009, G-010). `npm run map:impact <file...>` prints a
+ change's transitive callers and callees (G-011).
+ 
+-Covers `scripts`, `apps/desk`, `apps/bench`, `packages/nana-pack/lib`, `packages/nana-pack/bin`, `packages/nana-pack/extensions`, `packages/nana-knowledge/lib`, `packages/nana-knowledge/bin`, `packages/nana-knowledge/extensions`, `packages/nana-stage/lib`, `packages/nana-stage/extensions`, `packages/nana-setup/lib`, `packages/nana-setup/bin`, `packages/nana-setup/claude/hooks`, `packages/nana-pack/tests`, `packages/nana-knowledge/tests`, `packages/nana-stage/tests`, `packages/nana-setup/tests`, `apps/desk/test`, `apps/bench/test` — 331 modules, as declared in
++Covers `scripts`, `apps/desk`, `apps/bench`, `packages/nana-pack/lib`, `packages/nana-pack/bin`, `packages/nana-pack/extensions`, `packages/nana-knowledge/lib`, `packages/nana-knowledge/bin`, `packages/nana-knowledge/extensions`, `packages/nana-stage/lib`, `packages/nana-stage/extensions`, `packages/nana-setup/lib`, `packages/nana-setup/bin`, `packages/nana-setup/claude/hooks`, `packages/nana-pack/tests`, `packages/nana-knowledge/tests`, `packages/nana-stage/tests`, `packages/nana-setup/tests`, `apps/desk/test`, `apps/bench/test` — 332 modules, as declared in
+ `code-map.config.json`.
+ 
+ **Layer direction** (G-007): a module may import from its own layer or the one
+@@ -2498,8 +2498,8 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ 
+ - **purpose** — The nana-setup CLI parses argv, resolves one layout, runs its command and prints results.
+ - **inputs** — argv (`install` | `uninstall` | `doctor` | `project [dir]` | `state` | `trust <dir>`, trust store, plus --home, --claude-home, --pi-home, --paths, --desk, --name, --check, --not-a-project, --dry-run, --yes, -h/--help); process.cwd() for a defaulted project dir; whatever resolveLayout reads (HOME, PI_CODING_AGENT_DIR, NANA_SETUP_PLATFORM); the step and check reports returned by lib/steps, lib/doctor, lib/project.
+-- **outputs** — stdout: the install root / claude home / pi home banner, a "<mark> <label> <status> <detail>" line per result (+ created|updated, · unchanged, – skipped, ✗ problem; ✓/✗/!/· for doctor), a closing summary and the "next:" hint; stderr: the usage text and error messages; doctor's stderr carries no muted warning; process.exitCode.
+-- **effects** — disk (through install / setupProject / dismissProject), process (the child processes those steps spawn; replaces the warning listeners for doctor; sets process.exitCode)
++- **outputs** — stdout: the install root / claude home / pi home banner, a "<mark> <label> <status> <detail>" line per result (+ created|updated, · unchanged, – skipped, ✗ problem; ✓/✗/!/· for doctor), a closing summary and the "next:" hint; doctor's missing summary says install repairs all, lists every by-hand label, combines those two remedies, or names install's refusal; stderr: the usage text and error messages; doctor's stderr carries no muted warning; process.exitCode.
++- **effects** — disk (through install / setupProject / dismissProject; doctor's install dry run writes nothing), process (the child processes those steps spawn; doctor's dry run may start `pi --version`; replaces the warning listeners for doctor; sets process.exitCode)
+ - **errors** — exit 2 for an unknown option or command, no command, a usage SetupError (including a relative ambient PI_CODING_AGENT_DIR, a .nana-not-a-project marker, a missing parent directory, a pi trust store that cannot be loaded from npm's global folder); uninstall operational failures print ✗ and exit 1; exit 1 when any row is ✗ or, for doctor, any ✗/! row, and for an unexpected throw (stack on stderr); exit 0 otherwise
+ - **callers** — —
+ - **callees** — `packages/nana-setup/lib/doctor.mjs`, `packages/nana-setup/lib/npm-root.mjs`, `packages/nana-setup/lib/paths.mjs`, `packages/nana-setup/lib/project.mjs`, `packages/nana-setup/lib/state-manifest.mjs`, `packages/nana-setup/lib/steps.mjs`, `packages/nana-setup/lib/trust-decision.mjs`, `packages/nana-setup/lib/uninstall.mjs`
+@@ -2568,10 +2568,10 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ 
+ - **purpose** — Judge one machine and return an ordered check list covering its setup surfaces and memory links.
+ - **inputs** — a layout from resolveLayout; opts.projectDir (default process.cwd()), opts.releaseRepo and opts.runGit; NANA_SETUP_PLATFORM and PATH; `pi --version`; on disk — <claudeHome>/hooks, rules (incl. nana-personal.md and nana-rulings.md), skills, settings.json, nana-memory/shared/MEMORY.md, projects/<key>/memory, <piHome>/settings.json and nana-pack.json and the objective file it names, <piHome>/nana-rulings.md, cwd/.pi/nana-pack.json and pi's trust store, <piHome>/extensions/subagent/config.json, <piHome>/agents/reviewer.md, <piHome>/npm/node_modules/pi-subagents/package.json, <piHome>/mcp.json, <knowledgeHome>/index.db, <binDir>/pi-review, pi-worker, nana-land and nana-setup, the LaunchAgents plist; `node -p process.versions.node` and `launchctl print`
+-- **outputs** — an array of { status, label, detail } rows, including a win32-only note row naming the Claude Code hooks' CLAUDE_CODE_EXEC_FLOOR; knowledgeIndexState(), memoryLinkState(); STATUS (ok | fail | note | warn); NODE_FLOOR ("22.18"); DESK_NODE_FLOOR ("22.19"); PI_SUBAGENTS_FLOOR ("0.75.0"); parsePlistValues(); nodeMeetsFloor(); versionAtLeast(); skillLinkState() { ok, detail }; projectFileState() { status, kind, detail }; packageSourceState(); firstOnPath(); winShimState()
++- **outputs** — an array of { status, label, detail, installLabel? } rows, including a win32-only note row naming the Claude Code hooks' CLAUDE_CODE_EXEC_FLOOR; knowledgeIndexState(), memoryLinkState(); STATUS (ok | fail | note | warn); NODE_FLOOR ("22.18"); DESK_NODE_FLOOR ("22.19"); PI_SUBAGENTS_FLOOR ("0.75.0"); parsePlistValues(); nodeMeetsFloor(); versionAtLeast(); skillLinkState() { ok, detail }; projectFileState() { status, kind, detail }; packageSourceState(); firstOnPath(); winShimState()
+ - **effects** — disk (reads only), process (spawns node, pi --version and launchctl to probe)
+ - **errors** — none thrown — a missing, unparseable or wrong-kind piece becomes a fail row, a cwd-relative PI_CODING_AGENT_DIR a warn row, and a posix-only piece on win32 a note row
+-- **callers** — `packages/nana-setup/bin/nana-setup.mjs`, `packages/nana-setup/bin/stale-copies.mjs`, `packages/nana-setup/lib/install-check.mjs`, `packages/nana-setup/tests/desk-service.test.mjs`, `packages/nana-setup/tests/doctor-detail.test.mjs`, `packages/nana-setup/tests/doctor-knowledge.test.mjs`, `packages/nana-setup/tests/doctor-memory-links.test.mjs`, `packages/nana-setup/tests/doctor-package-source.test.mjs`, `packages/nana-setup/tests/doctor-release.test.mjs`, `packages/nana-setup/tests/doctor-runtime.test.mjs`, `packages/nana-setup/tests/doctor-trust.test.mjs`, `packages/nana-setup/tests/fresh-machine.test.mjs`, `packages/nana-setup/tests/install-check.test.mjs`, `packages/nana-setup/tests/install.test.mjs`, `packages/nana-setup/tests/relative-agent-dir.test.mjs`, `packages/nana-setup/tests/rulings-install.test.mjs`, `packages/nana-setup/tests/skills-and-standards.test.mjs`, `packages/nana-setup/tests/stale-copies.test.mjs`, `packages/nana-setup/tests/verifier-pipe.test.mjs`, `packages/nana-setup/tests/win32-degrade.test.mjs`, `packages/nana-setup/tests/win32-hook-repair.test.mjs`
++- **callers** — `packages/nana-setup/bin/nana-setup.mjs`, `packages/nana-setup/bin/stale-copies.mjs`, `packages/nana-setup/lib/install-check.mjs`, `packages/nana-setup/tests/desk-service.test.mjs`, `packages/nana-setup/tests/doctor-detail.test.mjs`, `packages/nana-setup/tests/doctor-fix-line.test.mjs`, `packages/nana-setup/tests/doctor-knowledge.test.mjs`, `packages/nana-setup/tests/doctor-memory-links.test.mjs`, `packages/nana-setup/tests/doctor-package-source.test.mjs`, `packages/nana-setup/tests/doctor-release.test.mjs`, `packages/nana-setup/tests/doctor-runtime.test.mjs`, `packages/nana-setup/tests/doctor-trust.test.mjs`, `packages/nana-setup/tests/fresh-machine.test.mjs`, `packages/nana-setup/tests/install-check.test.mjs`, `packages/nana-setup/tests/install.test.mjs`, `packages/nana-setup/tests/relative-agent-dir.test.mjs`, `packages/nana-setup/tests/rulings-install.test.mjs`, `packages/nana-setup/tests/skills-and-standards.test.mjs`, `packages/nana-setup/tests/stale-copies.test.mjs`, `packages/nana-setup/tests/verifier-pipe.test.mjs`, `packages/nana-setup/tests/win32-degrade.test.mjs`, `packages/nana-setup/tests/win32-hook-repair.test.mjs`
+ - **callees** — `packages/nana-pack/lib/json-text.mjs`, `packages/nana-pack/lib/release-status.mjs`, `packages/nana-pack/lib/rulings-config.mjs`, `packages/nana-pack/lib/win-command.mjs`, `packages/nana-setup/lib/hook-health.mjs`, `packages/nana-setup/lib/paths.mjs`, `packages/nana-setup/lib/project-key.mjs`, `packages/nana-setup/lib/settings.mjs`, `packages/nana-setup/lib/stale-copies.mjs`, `packages/nana-setup/lib/steps.mjs`, `packages/nana-setup/lib/win-shims.mjs`
+ 
+ ### `packages/nana-setup/lib/fsops.mjs`
+@@ -2834,6 +2834,16 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **callers** — —
+ - **callees** — `packages/nana-pack/lib/adoption.mjs`, `packages/nana-pack/lib/objective.ts`, `packages/nana-setup/lib/doctor.mjs`, `packages/nana-setup/lib/paths.mjs`, `packages/nana-setup/lib/steps.mjs`, `packages/nana-setup/tests/stub-pi.mjs`, `packages/nana-setup/tests/tmp-dir.mjs`
+ 
++### `packages/nana-setup/tests/doctor-fix-line.test.mjs`
++
++- **purpose** — Pin doctor's final repair line to the changes install's dry run can actually make.
++- **inputs** — The nana-setup CLI, scratch homes and working folders, a pi stub, and PI_SUBAGENTS_FLOOR.
++- **outputs** — PASS/FAIL lines for M1 through M7 and a final failure-count summary.
++- **effects** — disk (temporary fixtures), process (runs install and doctor with sanitized environments).
++- **errors** — Failed assertions print their observed output and make the test process exit nonzero.
++- **callers** — —
++- **callees** — `packages/nana-setup/lib/doctor.mjs`, `packages/nana-setup/tests/stub-pi.mjs`, `packages/nana-setup/tests/tmp-dir.mjs`
++
+ ### `packages/nana-setup/tests/doctor-knowledge.test.mjs`
+ 
+ - **purpose** — Pins that doctor validates the knowledge database by opening it read-only and counting the expected docs table.
+@@ -3201,7 +3211,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **outputs** — withPiStub, which runs one synchronous callback with a pi version stub on PATH.
+ - **effects** — disk (creates a temporary executable), process environment (temporarily sets PATH).
+ - **errors** — propagates temporary-directory and file creation errors.
+-- **callers** — `packages/nana-pack/tests/agent-dir-parity.test.mjs`, `packages/nana-setup/tests/desk-service.test.mjs`, `packages/nana-setup/tests/doctor-detail.test.mjs`, `packages/nana-setup/tests/doctor-knowledge.test.mjs`, `packages/nana-setup/tests/doctor-memory-links.test.mjs`, `packages/nana-setup/tests/doctor-quiet.test.mjs`, `packages/nana-setup/tests/doctor-release.test.mjs`, `packages/nana-setup/tests/doctor-runtime.test.mjs`, `packages/nana-setup/tests/doctor-trust.test.mjs`, `packages/nana-setup/tests/hooks-win32-exec.test.mjs`, `packages/nana-setup/tests/install.test.mjs`, `packages/nana-setup/tests/pi-registration.test.mjs`, `packages/nana-setup/tests/relative-agent-dir.test.mjs`, `packages/nana-setup/tests/restore.test.mjs`, `packages/nana-setup/tests/retired-artifacts.test.mjs`, `packages/nana-setup/tests/rulings-install.test.mjs`, `packages/nana-setup/tests/skills-and-standards.test.mjs`, `packages/nana-setup/tests/stale-copies.test.mjs`, `packages/nana-setup/tests/uninstall.test.mjs`, `packages/nana-setup/tests/verifier-pipe.test.mjs`, `packages/nana-setup/tests/win32-degrade.test.mjs`, `packages/nana-setup/tests/win32-hook-repair.test.mjs`
++- **callers** — `packages/nana-pack/tests/agent-dir-parity.test.mjs`, `packages/nana-setup/tests/desk-service.test.mjs`, `packages/nana-setup/tests/doctor-detail.test.mjs`, `packages/nana-setup/tests/doctor-fix-line.test.mjs`, `packages/nana-setup/tests/doctor-knowledge.test.mjs`, `packages/nana-setup/tests/doctor-memory-links.test.mjs`, `packages/nana-setup/tests/doctor-quiet.test.mjs`, `packages/nana-setup/tests/doctor-release.test.mjs`, `packages/nana-setup/tests/doctor-runtime.test.mjs`, `packages/nana-setup/tests/doctor-trust.test.mjs`, `packages/nana-setup/tests/hooks-win32-exec.test.mjs`, `packages/nana-setup/tests/install.test.mjs`, `packages/nana-setup/tests/pi-registration.test.mjs`, `packages/nana-setup/tests/relative-agent-dir.test.mjs`, `packages/nana-setup/tests/restore.test.mjs`, `packages/nana-setup/tests/retired-artifacts.test.mjs`, `packages/nana-setup/tests/rulings-install.test.mjs`, `packages/nana-setup/tests/skills-and-standards.test.mjs`, `packages/nana-setup/tests/stale-copies.test.mjs`, `packages/nana-setup/tests/uninstall.test.mjs`, `packages/nana-setup/tests/verifier-pipe.test.mjs`, `packages/nana-setup/tests/win32-degrade.test.mjs`, `packages/nana-setup/tests/win32-hook-repair.test.mjs`
+ - **callees** — `packages/nana-setup/tests/tmp-dir.mjs`
+ 
+ ### `packages/nana-setup/tests/tmp-dir.mjs`
+@@ -3211,7 +3221,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **outputs** — The created temporary directory path.
+ - **effects** — disk (creates and removes temporary directories), process (registers exit cleanup)
+ - **errors** — Propagates directory creation errors and ignores cleanup errors.
+-- **callers** — `packages/nana-setup/tests/agent-dir-consumers.test.mjs`, `packages/nana-setup/tests/desk-service.test.mjs`, `packages/nana-setup/tests/doctor-detail.test.mjs`, `packages/nana-setup/tests/doctor-knowledge.test.mjs`, `packages/nana-setup/tests/doctor-memory-links.test.mjs`, `packages/nana-setup/tests/doctor-package-source.test.mjs`, `packages/nana-setup/tests/doctor-quiet.test.mjs`, `packages/nana-setup/tests/doctor-release.test.mjs`, `packages/nana-setup/tests/doctor-runtime.test.mjs`, `packages/nana-setup/tests/doctor-trust.test.mjs`, `packages/nana-setup/tests/entry-guidance.test.mjs`, `packages/nana-setup/tests/fresh-machine.test.mjs`, `packages/nana-setup/tests/fsops.test.mjs`, `packages/nana-setup/tests/hooks-closed-output.test.mjs`, `packages/nana-setup/tests/install-check.test.mjs`, `packages/nana-setup/tests/install.test.mjs`, `packages/nana-setup/tests/pi-install-pin.test.mjs`, `packages/nana-setup/tests/pi-registration.test.mjs`, `packages/nana-setup/tests/project-dismiss.test.mjs`, `packages/nana-setup/tests/project-working-region.test.mjs`, `packages/nana-setup/tests/project.test.mjs`, `packages/nana-setup/tests/readme-rehearsal.test.mjs`, `packages/nana-setup/tests/relative-agent-dir.test.mjs`, `packages/nana-setup/tests/restore.test.mjs`, `packages/nana-setup/tests/retired-artifacts.test.mjs`, `packages/nana-setup/tests/roster-notice-hook.test.mjs`, `packages/nana-setup/tests/rulings-install.test.mjs`, `packages/nana-setup/tests/settings-merge.test.mjs`, `packages/nana-setup/tests/shared-link-state.test.mjs`, `packages/nana-setup/tests/shared-memory-hook.test.mjs`, `packages/nana-setup/tests/shared-memory-input.test.mjs`, `packages/nana-setup/tests/skills-and-standards.test.mjs`, `packages/nana-setup/tests/stale-copies.test.mjs`, `packages/nana-setup/tests/state-manifest.test.mjs`, `packages/nana-setup/tests/stub-pi.mjs`, `packages/nana-setup/tests/trust.test.mjs`, `packages/nana-setup/tests/uninstall.test.mjs`, `packages/nana-setup/tests/verifier-pipe.test.mjs`, `packages/nana-setup/tests/win-shims.test.mjs`, `packages/nana-setup/tests/win32-degrade.test.mjs`, `packages/nana-setup/tests/win32-hook-repair.test.mjs`
++- **callers** — `packages/nana-setup/tests/agent-dir-consumers.test.mjs`, `packages/nana-setup/tests/desk-service.test.mjs`, `packages/nana-setup/tests/doctor-detail.test.mjs`, `packages/nana-setup/tests/doctor-fix-line.test.mjs`, `packages/nana-setup/tests/doctor-knowledge.test.mjs`, `packages/nana-setup/tests/doctor-memory-links.test.mjs`, `packages/nana-setup/tests/doctor-package-source.test.mjs`, `packages/nana-setup/tests/doctor-quiet.test.mjs`, `packages/nana-setup/tests/doctor-release.test.mjs`, `packages/nana-setup/tests/doctor-runtime.test.mjs`, `packages/nana-setup/tests/doctor-trust.test.mjs`, `packages/nana-setup/tests/entry-guidance.test.mjs`, `packages/nana-setup/tests/fresh-machine.test.mjs`, `packages/nana-setup/tests/fsops.test.mjs`, `packages/nana-setup/tests/hooks-closed-output.test.mjs`, `packages/nana-setup/tests/install-check.test.mjs`, `packages/nana-setup/tests/install.test.mjs`, `packages/nana-setup/tests/pi-install-pin.test.mjs`, `packages/nana-setup/tests/pi-registration.test.mjs`, `packages/nana-setup/tests/project-dismiss.test.mjs`, `packages/nana-setup/tests/project-working-region.test.mjs`, `packages/nana-setup/tests/project.test.mjs`, `packages/nana-setup/tests/readme-rehearsal.test.mjs`, `packages/nana-setup/tests/relative-agent-dir.test.mjs`, `packages/nana-setup/tests/restore.test.mjs`, `packages/nana-setup/tests/retired-artifacts.test.mjs`, `packages/nana-setup/tests/roster-notice-hook.test.mjs`, `packages/nana-setup/tests/rulings-install.test.mjs`, `packages/nana-setup/tests/settings-merge.test.mjs`, `packages/nana-setup/tests/shared-link-state.test.mjs`, `packages/nana-setup/tests/shared-memory-hook.test.mjs`, `packages/nana-setup/tests/shared-memory-input.test.mjs`, `packages/nana-setup/tests/skills-and-standards.test.mjs`, `packages/nana-setup/tests/stale-copies.test.mjs`, `packages/nana-setup/tests/state-manifest.test.mjs`, `packages/nana-setup/tests/stub-pi.mjs`, `packages/nana-setup/tests/trust.test.mjs`, `packages/nana-setup/tests/uninstall.test.mjs`, `packages/nana-setup/tests/verifier-pipe.test.mjs`, `packages/nana-setup/tests/win-shims.test.mjs`, `packages/nana-setup/tests/win32-degrade.test.mjs`, `packages/nana-setup/tests/win32-hook-repair.test.mjs`
+ - **callees** — —
+ 
+ ### `packages/nana-setup/tests/trust.test.mjs`
+diff --git a/docs/requirements-tree.md b/docs/requirements-tree.md
+index c08a6ea7..5611d01e 100644
+--- a/docs/requirements-tree.md
++++ b/docs/requirements-tree.md
+@@ -103,7 +103,7 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+     Parent: CAP-03 · Rows: 21 · IDs: R-174–R-188, R-819–R-824
+ - **CAP-04 · Bring nana to each project and maintain it**
+   Purpose: Install the toolkit, adopt projects, diagnose its environment and manage its lifecycle.
+-  Parent: — · Rows: 416 · IDs: R-143–R-158, R-190, R-191, R-194, R-199, R-300–R-346, R-349–R-372, R-377–R-385, R-387–R-404, R-462, R-464, R-468, R-469, R-581, R-582, R-584–R-587, R-589–R-597, R-640, R-645–R-647, R-650–R-654, R-660–R-669, R-673–R-679, R-683, R-684, R-686–R-688, R-736–R-741, R-804, R-809–R-813, R-825, R-827, R-848, R-849, R-858, R-859, R-900–R-909, R-921–R-932, R-936–R-939, R-950–R-959, R-964, R-980, R-985–R-991, R-995–R-999, R-1031–R-1037, R-1039, R-1050, R-1051, R-1053–R-1061, R-1063, R-1064, R-1070–R-1084, R-1090–R-1094, R-1096, R-1100–R-1104, R-1111, R-1126–R-1128, R-1142, R-1150–R-1153, R-1193, R-1205–R-1209, R-1213, R-1214, R-1300, R-1310–R-1313, R-1320, R-1321, R-1330, R-1340, R-1360, R-1420–R-1426, R-1440–R-1443, R-1530, R-1531, R-1540–R-1546, R-1580–R-1586, R-1590–R-1593, R-1600–R-1606, R-1610–R-1618, R-1670, R-1690, R-1713, R-1750–R-1752, R-1760–R-1766, R-1780–R-1782, R-1790–R-1796, R-1810–R-1812, R-1850–R-1855, R-1860, R-1861, R-1870, R-1871, R-1880–R-1889, R-1900–R-1904, R-1930–R-1932, R-1940–R-1944
++  Parent: — · Rows: 423 · IDs: R-143–R-158, R-190, R-191, R-194, R-199, R-300–R-346, R-349–R-372, R-377–R-385, R-387–R-404, R-462, R-464, R-468, R-469, R-581, R-582, R-584–R-587, R-589–R-597, R-640, R-645–R-647, R-650–R-654, R-660–R-669, R-673–R-679, R-683, R-684, R-686–R-688, R-736–R-741, R-804, R-809–R-813, R-825, R-827, R-848, R-849, R-858, R-859, R-900–R-909, R-921–R-932, R-936–R-939, R-950–R-959, R-964, R-980, R-985–R-991, R-995–R-999, R-1031–R-1037, R-1039, R-1050, R-1051, R-1053–R-1061, R-1063, R-1064, R-1070–R-1084, R-1090–R-1094, R-1096, R-1100–R-1104, R-1111, R-1126–R-1128, R-1142, R-1150–R-1153, R-1193, R-1205–R-1209, R-1213, R-1214, R-1300, R-1310–R-1313, R-1320, R-1321, R-1330, R-1340, R-1360, R-1420–R-1426, R-1440–R-1443, R-1530, R-1531, R-1540–R-1546, R-1580–R-1586, R-1590–R-1593, R-1600–R-1606, R-1610–R-1618, R-1670, R-1690, R-1713, R-1750–R-1752, R-1760–R-1766, R-1780–R-1782, R-1790–R-1796, R-1810–R-1812, R-1850–R-1855, R-1860, R-1861, R-1870, R-1871, R-1880–R-1889, R-1900–R-1904, R-1930–R-1932, R-1940–R-1944, R-1990–R-1996
+   - **FEAT-013 · Install and connect harness runtimes**
+     Purpose: Install and identify the intended runtime resources, hooks, skills, commands and configuration while preserving foreign content.
+     Status: active
+@@ -151,7 +151,7 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+     Purpose: Report what is installed, configured or unhealthy with concrete repair guidance and accurate active-source attribution.
+     Status: active
+     Also applies: R-193, R-307, R-347, R-378, R-392, R-589, R-650, R-909, R-959, R-964, R-980, R-985
+-    Parent: CAP-04 · Rows: 96 · IDs: R-341–R-344, R-346, R-362, R-364–R-372, R-377, R-393, R-399, R-586, R-654, R-666, R-667, R-673–R-675, R-937, R-952, R-953, R-990, R-991, R-997–R-999, R-1037, R-1055, R-1057, R-1060, R-1070–R-1077, R-1079–R-1084, R-1096, R-1209, R-1540–R-1545, R-1580–R-1586, R-1600–R-1606, R-1750–R-1752, R-1760–R-1766, R-1790–R-1796, R-1810–R-1812, R-1853–R-1855
++    Parent: CAP-04 · Rows: 103 · IDs: R-341–R-344, R-346, R-362, R-364–R-372, R-377, R-393, R-399, R-586, R-654, R-666, R-667, R-673–R-675, R-937, R-952, R-953, R-990, R-991, R-997–R-999, R-1037, R-1055, R-1057, R-1060, R-1070–R-1077, R-1079–R-1084, R-1096, R-1209, R-1540–R-1545, R-1580–R-1586, R-1600–R-1606, R-1750–R-1752, R-1760–R-1766, R-1790–R-1796, R-1810–R-1812, R-1853–R-1855, R-1990–R-1996
+   - **FEAT-016 · Start the local development desk**
+     Purpose: Bind the intended pi runtime and run the local desk with appropriate platform and service behavior.
+     Status: frozen (Jake 2026-10-10: the desk stays frozen until he reopens it)
+diff --git a/packages/nana-setup/README.md b/packages/nana-setup/README.md
+index 2ade2cd8..277fb7f6 100644
+--- a/packages/nana-setup/README.md
++++ b/packages/nana-setup/README.md
+@@ -263,6 +263,8 @@ Doctor reads the shared auto-memory tier (`~/.claude/nana-memory/shared`) and th
+ 
+ Doctor's `pi executable` row checks `pi --version` and names the shared install hint on failure; `PATH resolves pi-review` checks the first executable match on PATH. `pi package source` compares registered package trees with the checkout supplying hooks and rules. Doctor mutes exactly the SQLite ExperimentalWarning and MODULE_TYPELESS_PACKAGE_JSON warning and prints every other Node warning.
+ 
++Install's dry run decides which ✗ rows doctor's last line gives to `nana-setup install`, and doctor lists the rest by hand. A row with no install step, such as `PATH resolves pi-review`, is listed by hand. The dry run writes nothing. When install refuses the home, doctor prints `<n> missing — nana-setup install will not run until this is fixed: <first refusal line>`.
++
+ Doctor's `release status` row is informational (·). It counts template commits on main since the highest plain vX.Y.Z tag and compares main with origin/main as of the last fetch. It never fetches; the owner decides when to tag and push. The shared reader exports `selectReleaseTag` and `countTemplateCommits` for later release gates.
+ 
+ ## Known limits
+@@ -456,6 +458,7 @@ loudly and counted, never silent.
+ | `tests/readme-rehearsal.test.mjs` | the checklist's `Run`/`then`/`expect` parse grammar, the sealed answer rule, the rehearsal home's environment (no ZDOTDIR, the home npm prefix ahead of PATH, only the clone redirect added), the spawn adapter's configurable output cap, and the stop-at-first-failure verdict (all steps ok, a nonzero exit, a timeout, missing expected text, and no expected text anywhere) |
+ | `tests/doctor-runtime.test.mjs` | pi executable diagnostics and first executable pi-review PATH resolution |
+ | `tests/doctor-quiet.test.mjs` | doctor mutes its SQLite ExperimentalWarning and MODULE_TYPELESS_PACKAGE_JSON warning while preserving unrelated Node warnings |
++| `tests/doctor-fix-line.test.mjs` | doctor's final line gives install only the ✗ rows its dry run repairs, lists the rest by hand, reports a refusal, preserves ! counts, and writes nothing |
+ | `tests/win32-degrade.test.mjs` | every still-posix-only step reporting `skipped (win32)`; install and doctor printing no hook-file row; all eight PATH shim files, install idempotence and collision backup; doctor requiring both shim renderings; the six win32 settings entries wired in exec form with matcher `Bash\|PowerShell`; and the copy path backing up / never writing through a symlink |
+ | `tests/win32-hook-repair.test.mjs` | Windows repair of carried POSIX shell-form hooks and the first unquoted knowledge form; verifier relocation and deduplication; second-install and doctor health; owner look-alikes preserved byte-identically |
+ | `tests/win-shims.test.mjs` | bare-name sh, cmd.exe and Windows PowerShell argument and exit-status handoff; PATH node selection; self-rewrite safety; and Windows PATH-resolution diagnosis |
+diff --git a/packages/nana-setup/bin/nana-setup.mjs b/packages/nana-setup/bin/nana-setup.mjs
+index 1044eaa7..c3e47f87 100755
+--- a/packages/nana-setup/bin/nana-setup.mjs
++++ b/packages/nana-setup/bin/nana-setup.mjs
+@@ -8,10 +8,12 @@
+  *  NANA_SETUP_PLATFORM); the step and check reports returned by lib/steps, lib/doctor, lib/project.
+  * @outputs stdout: the install root / claude home / pi home banner, a "<mark> <label> <status>
+  *  <detail>" line per result (+ created|updated, · unchanged, – skipped, ✗ problem; ✓/✗/!/· for
+- *  doctor), a closing summary and the "next:" hint; stderr: the usage text and error messages;
+- *  doctor's stderr carries no muted warning; process.exitCode.
+- * @effects disk (through install / setupProject / dismissProject), process (the child processes
+- *  those steps spawn; replaces the warning listeners for doctor; sets process.exitCode)
++ *  doctor), a closing summary and the "next:" hint; doctor's missing summary says install repairs
++ *  all, lists every by-hand label, combines those two remedies, or names install's refusal; stderr:
++ *  the usage text and error messages; doctor's stderr carries no muted warning; process.exitCode.
++ * @effects disk (through install / setupProject / dismissProject; doctor's install dry run writes
++ *  nothing), process (the child processes those steps spawn; doctor's dry run may start `pi
++ *  --version`; replaces the warning listeners for doctor; sets process.exitCode)
+  * @errors exit 2 for an unknown option or command, no command, a usage SetupError (including a relative
+  *  ambient PI_CODING_AGENT_DIR, a .nana-not-a-project marker, a missing parent directory, a pi trust
+  *  store that cannot be loaded from npm's global folder); uninstall operational failures print ✗ and exit 1; exit 1
+@@ -343,9 +345,32 @@ function runDoctor(opts) {
+ 	const bad = checks.filter((c) => c.status === STATUS.FAIL);
+ 	// A ! line is never "all good": it means what was checked may not be what pi reads.
+ 	const warn = checks.filter((c) => c.status === STATUS.WARN);
++	let missingSummary;
++	if (bad.length) {
++		let dryRunRows;
++		let refusal;
++		try {
++			refuseCwdRelativePiHome(layout, "this install");
++			dryRunRows = install(layout, { dryRun: true });
++		} catch (err) {
++			if (!(err instanceof SetupError)) throw err;
++			refusal = err.message.split(/\r?\n/, 1)[0];
++		}
++		if (refusal) {
++			missingSummary = `${bad.length} missing — nana-setup install will not run until this is fixed: ${refusal}`;
++		} else {
++			const installLabels = new Set(dryRunRows.filter((row) => row.status === "created" || row.status === "updated").map((row) => row.label));
++			const installCount = bad.filter((row) => installLabels.has(row.installLabel ?? row.label)).length;
++			const byHandLabels = [...new Set(bad.filter((row) => !installLabels.has(row.installLabel ?? row.label)).map((row) => row.label))];
++			if (installCount === bad.length) missingSummary = `${bad.length} missing — run: nana-setup install`;
++			else if (installCount === 0) missingSummary = `${bad.length} missing — fix by hand as each ✗ line says: ${byHandLabels.join(", ")}`;
++			else missingSummary = `${bad.length} missing — fix by hand as each ✗ line says: ${byHandLabels.join(", ")}; then run: nana-setup install for the other ${installCount}`;
++		}
++		if (warn.length) missingSummary += ` (and see the ${warn.length} ! above)`;
++	}
+ 	console.log(
+ 		bad.length
+-			? `\n  ${bad.length} missing — run: nana-setup install${warn.length ? ` (and see the ${warn.length} ! above)` : ""}`
++			? `\n  ${missingSummary}`
+ 			: warn.length
+ 				? `\n  NOT verified — ${warn.length} ! above.`
+ 				: "\n  all good.",
+diff --git a/packages/nana-setup/lib/doctor.mjs b/packages/nana-setup/lib/doctor.mjs
+index ef88ef17..a0330119 100644
+--- a/packages/nana-setup/lib/doctor.mjs
++++ b/packages/nana-setup/lib/doctor.mjs
+@@ -9,7 +9,7 @@
+  *  <piHome>/agents/reviewer.md, <piHome>/npm/node_modules/pi-subagents/package.json,
+  *  <piHome>/mcp.json, <knowledgeHome>/index.db, <binDir>/pi-review, pi-worker, nana-land and nana-setup, the LaunchAgents plist;
+  *  `node -p process.versions.node` and `launchctl print`
+- * @outputs an array of { status, label, detail } rows, including a win32-only note row naming the
++ * @outputs an array of { status, label, detail, installLabel? } rows, including a win32-only note row naming the
+  *  Claude Code hooks' CLAUDE_CODE_EXEC_FLOOR; knowledgeIndexState(), memoryLinkState(); STATUS (ok | fail | note | warn); NODE_FLOOR
+  *  ("22.18"); DESK_NODE_FLOOR ("22.19"); PI_SUBAGENTS_FLOOR ("0.75.0"); parsePlistValues(); nodeMeetsFloor(); versionAtLeast(); skillLinkState()
+  *  { ok, detail }; projectFileState() { status, kind, detail }; packageSourceState(); firstOnPath(); winShimState()
+@@ -303,7 +303,7 @@ export function winShimState(name, source, binDir) {
+ export function diagnose(layout, opts = {}) {
+ 	const win = platform() === "win32";
+ 	const checks = [];
+-	const add = (status, label, detail) => checks.push({ status, label, detail });
++	const add = (status, label, detail, installLabel) => checks.push({ status, label, detail, ...(installLabel === undefined ? {} : { installLabel }) });
+ 
+ 	// --- runtime floor: the `node` the objective hook will run (the one on this PATH) ---
+ 	// R-1057: win32 runs this too now, on whatever `node` doctor's own PATH finds — which may
+@@ -363,6 +363,7 @@ export function diagnose(layout, opts = {}) {
+ 				: pst
+ 					? "private rule is not a regular file — replace with a regular file"
+ 					: "private rule is missing — run `nana-setup install` to seed it",
++		"rule nana-personal.md (private)",
+ 	);
+ 
+ 	for (const name of CLAUDE_SKILLS) {
+@@ -396,7 +397,7 @@ export function diagnose(layout, opts = {}) {
+ 
+ 	// --- two-tier auto-memory ---
+ 	const idx = path.join(layout.sharedMemoryDir, "MEMORY.md");
+-	add(fs.existsSync(idx) ? OK : FAIL, "shared memory index", idx);
++	add(fs.existsSync(idx) ? OK : FAIL, "shared memory index", idx, "shared memory MEMORY.md");
+ 	const project = path.resolve(opts.projectDir || process.cwd());
+ 	const state = sharedLinkState(layout.projectsDir, project, layout.sharedMemoryDir);
+ 	add(
+@@ -425,7 +426,7 @@ export function diagnose(layout, opts = {}) {
+ 	const pf = projectFileState(cfg?.objective?.projectFile);
+ 	add(pf.status, "pi objective.projectFile", pf.detail);
+ 	const objective = objectiveTarget(layout, cfg);
+-	add(fs.existsSync(objective) ? OK : FAIL, "pi objective file", objective);
++	add(fs.existsSync(objective) ? OK : FAIL, "pi objective file", objective, "pi nana-objective.md");
+ 	add(linkOk(layout.piRulings, ruleSource(RULINGS_FILE)) ? OK : FAIL, "pi nana-rulings.md", `-> ${ruleSource(RULINGS_FILE)}`);
+ 	const projectDir = path.resolve(opts.projectDir || process.cwd());
+ 	if (fs.existsSync(path.join(projectDir, ".pi", "nana-pack.json"))) {
+diff --git a/packages/nana-setup/tests/doctor-fix-line.test.mjs b/packages/nana-setup/tests/doctor-fix-line.test.mjs
+new file mode 100644
+index 00000000..3df73d08
+--- /dev/null
++++ b/packages/nana-setup/tests/doctor-fix-line.test.mjs
+@@ -0,0 +1,145 @@
++/**
++ * @module packages/nana-setup/tests/doctor-fix-line.test.mjs
++ * @purpose Pin doctor's final repair line to the changes install's dry run can actually make.
++ * @inputs The nana-setup CLI, scratch homes and working folders, a pi stub, and PI_SUBAGENTS_FLOOR.
++ * @outputs PASS/FAIL lines for M1 through M7 and a final failure-count summary.
++ * @effects disk (temporary fixtures), process (runs install and doctor with sanitized environments).
++ * @errors Failed assertions print their observed output and make the test process exit nonzero.
++ */
++import { spawnSync } from "node:child_process";
++import * as fs from "node:fs";
++import * as os from "node:os";
++import * as path from "node:path";
++import { fileURLToPath } from "node:url";
++import { PI_SUBAGENTS_FLOOR } from "../lib/doctor.mjs";
++import { withPiStub } from "./stub-pi.mjs";
++import { tmpDir } from "./tmp-dir.mjs";
++
++const cli = fileURLToPath(new URL("../bin/nana-setup.mjs", import.meta.url));
++const root = tmpDir(path.join(os.tmpdir(), "nana-doctor-fix-line-"));
++let failures = 0;
++const check = (title, pass, detail = "") => {
++	console.log(pass ? "PASS" : "FAIL", title, pass ? "" : detail);
++	if (!pass) failures++;
++};
++
++function fixtureHome(name, { subagents = true } = {}) {
++	const home = path.join(root, name);
++	fs.mkdirSync(path.join(home, ".pi", "agent", "nana-knowledge"), { recursive: true });
++	fs.writeFileSync(path.join(home, ".pi", "agent", "nana-knowledge", "sources.json"), '{"roots":[]}');
++	if (subagents) {
++		const packageDir = path.join(home, ".pi", "agent", "npm", "node_modules", "pi-subagents");
++		fs.mkdirSync(packageDir, { recursive: true });
++		fs.writeFileSync(path.join(packageDir, "package.json"), JSON.stringify({ name: "pi-subagents", version: PI_SUBAGENTS_FLOOR }));
++	}
++	return home;
++}
++
++function freshCwd(name, projectConfig = false) {
++	const cwd = path.join(root, name);
++	fs.mkdirSync(cwd, { recursive: true });
++	if (projectConfig) {
++		fs.mkdirSync(path.join(cwd, ".pi"), { recursive: true });
++		fs.writeFileSync(path.join(cwd, ".pi", "nana-pack.json"), "{}\n");
++	}
++	return cwd;
++}
++
++function cleanEnv(home, extra = {}) {
++	const env = { ...process.env, HOME: home, USERPROFILE: home, ...extra };
++	for (const name of ["PI_CODING_AGENT_DIR", "CLAUDE_CONFIG_DIR", "NANA_SHARED_MEMORY_DIR", "NANA_KNOWLEDGE_HOME", "NANA_SETUP_PLATFORM"]) delete env[name];
++	return { ...env, ...extra };
++}
++
++function run(args, { home, cwd, extraEnv = {} }) {
++	return withPiStub(() => spawnSync(process.execPath, [cli, ...args], {
++		cwd,
++		env: cleanEnv(home, extraEnv),
++		encoding: "utf8",
++	}));
++}
++
++function summary(result) {
++	return result.stdout.split(/\r?\n/).filter((line) => line.trim()).at(-1)?.trim() ?? "";
++}
++
++function failedLabels(result) {
++	return result.stdout.split(/\r?\n/).flatMap((line) => {
++		const match = /^\s*✗ (.*?)(?: {2}|$)/u.exec(line);
++		return match ? [match[1].trimEnd()] : [];
++	});
++}
++
++function walk(home) {
++	const entries = [];
++	const visit = (dir) => {
++		for (const entry of fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
++			const absolute = path.join(dir, entry.name);
++			const relative = path.relative(home, absolute).split(path.sep).join("/");
++			const stat = fs.lstatSync(absolute);
++			if (stat.isSymbolicLink()) entries.push(["link", relative, fs.readlinkSync(absolute)]);
++			else if (stat.isDirectory()) { entries.push(["directory", relative]); visit(absolute); }
++			else if (stat.isFile()) entries.push(["file", relative, fs.readFileSync(absolute).toString("base64")]);
++			else entries.push(["other", relative]);
++		}
++	};
++	visit(home);
++	return entries;
++}
++
++const emptyHome = fixtureHome("empty-home");
++const emptyCwd = freshCwd("empty-cwd");
++const emptyBefore = JSON.stringify(walk(emptyHome));
++const allInstallable = run(["doctor", "--home", emptyHome], { home: emptyHome, cwd: emptyCwd });
++const allInstallableLabels = failedLabels(allInstallable);
++// req: R-1990
++check("R-1990: when install repairs every ✗ row, the summary reads n missing — run: nana-setup install", allInstallable.status === 1 && allInstallableLabels.length > 0 && summary(allInstallable) === `${allInstallableLabels.length} missing — run: nana-setup install`, `${allInstallable.status}\n${allInstallable.stdout}\n${allInstallable.stderr}`);
++const emptyAfter = JSON.stringify(walk(emptyHome));
++// req: R-1995
++check("R-1995: doctor on a home install would change leaves every file, folder and link unchanged", allInstallable.status === 1 && emptyAfter === emptyBefore, `${allInstallable.status}\nbefore ${emptyBefore}\nafter ${emptyAfter}\n${allInstallable.stdout}\n${allInstallable.stderr}`);
++
++const handHome = fixtureHome("hand-home", { subagents: false });
++const handCwd = freshCwd("hand-cwd");
++const handInstall = run(["install", "--home", handHome], { home: handHome, cwd: handCwd });
++const handDoctor = run(["doctor", "--home", handHome], { home: handHome, cwd: handCwd });
++// req: R-1991
++check("R-1991: when no ✗ row is install's, the summary lists each as a fix by hand and never names install", handInstall.status === 0 && handDoctor.status === 1 && summary(handDoctor) === "1 missing — fix by hand as each ✗ line says: pi pi-subagents", `install ${handInstall.status}\n${handInstall.stdout}\n${handInstall.stderr}\ndoctor ${handDoctor.status}\n${handDoctor.stdout}\n${handDoctor.stderr}`);
++
++const mixedHome = fixtureHome("mixed-home");
++const mixedCwd = freshCwd("mixed-cwd");
++const foreignSkill = path.join(mixedHome, ".claude", "skills", "spec");
++fs.mkdirSync(foreignSkill, { recursive: true });
++fs.writeFileSync(path.join(foreignSkill, "SKILL.md"), "owner's skill\n");
++const mixedInstall = run(["install", "--home", mixedHome], { home: mixedHome, cwd: mixedCwd });
++for (const name of ["nana-soul.md", "nana-standards.md"]) fs.rmSync(path.join(mixedHome, ".claude", "rules", name));
++const mixedDoctor = run(["doctor", "--home", mixedHome], { home: mixedHome, cwd: mixedCwd });
++// req: R-1992
++check("R-1992: a refused skill and two missing rules: the summary lists only the skill by hand and gives install the other 2", mixedInstall.status === 1 && mixedDoctor.status === 1 && summary(mixedDoctor) === "3 missing — fix by hand as each ✗ line says: skill spec; then run: nana-setup install for the other 2", `install ${mixedInstall.status}\n${mixedInstall.stdout}\n${mixedInstall.stderr}\ndoctor ${mixedDoctor.status}\n${mixedDoctor.stdout}\n${mixedDoctor.stderr}`);
++
++const winHome = fixtureHome("win-home");
++const winCwd = freshCwd("win-cwd");
++const winEnv = { NANA_SETUP_PLATFORM: "win32" };
++const winPathEntries = String(process.env.PATH ?? "").split(path.delimiter).map((entry) => path.resolve(entry));
++if (winPathEntries.includes(path.resolve(path.join(winHome, ".local", "bin")))) throw new Error("M4 fixture's home bin unexpectedly appears on PATH");
++const winDoctor = run(["doctor"], { home: winHome, cwd: winCwd, extraEnv: winEnv });
++const winByHand = summary(winDoctor).match(/fix by hand as each ✗ line says: (.*?)(?:; then run:| \(and see|$)/)?.[1]?.split(", ") ?? [];
++// req: R-1993
++check("R-1993: on win32's real home with its bin folder off the Path, the summary lists PATH resolves pi-review as a fix by hand", winDoctor.status === 1 && failedLabels(winDoctor).includes("PATH resolves pi-review") && winByHand.includes("PATH resolves pi-review"), `doctor ${winDoctor.status}\n${winDoctor.stdout}\n${winDoctor.stderr}`);
++
++const refusedHome = fixtureHome("refused-home");
++const refusedCwd = freshCwd("refused-cwd");
++const refusedInstall = run(["install", "--home", refusedHome], { home: refusedHome, cwd: refusedCwd });
++fs.writeFileSync(path.join(refusedHome, ".claude", "settings.json"), '{"hooks": {},}');
++const refusedDoctor = run(["doctor", "--home", refusedHome], { home: refusedHome, cwd: refusedCwd });
++// req: R-1994
++check("R-1994: when install refuses the home, the summary names the refusal instead of telling the user to run install", refusedInstall.status === 0 && refusedDoctor.status === 1 && /^\d+ missing — nana-setup install will not run until this is fixed: .*settings\.json is not valid JSON/.test(summary(refusedDoctor)), `install ${refusedInstall.status}\n${refusedInstall.stdout}\n${refusedInstall.stderr}\ndoctor ${refusedDoctor.status}\n${refusedDoctor.stdout}\n${refusedDoctor.stderr}`);
++
++const handWarnCwd = freshCwd("hand-warn-cwd", true);
++const mixedWarnCwd = freshCwd("mixed-warn-cwd", true);
++const handWarn = run(["doctor", "--home", handHome], { home: handHome, cwd: handWarnCwd });
++const mixedWarn = run(["doctor", "--home", mixedHome], { home: mixedHome, cwd: mixedWarnCwd });
++// req: R-1996
++check("R-1996: with a ! row, both by-hand summary forms still end with the ! count", handWarn.status === 1 && mixedWarn.status === 1 && summary(handWarn) === "1 missing — fix by hand as each ✗ line says: pi pi-subagents (and see the 1 ! above)" && summary(mixedWarn) === "3 missing — fix by hand as each ✗ line says: skill spec; then run: nana-setup install for the other 2 (and see the 1 ! above)", `hand ${handWarn.status}\n${handWarn.stdout}\n${handWarn.stderr}\nmixed ${mixedWarn.status}\n${mixedWarn.stdout}\n${mixedWarn.stderr}`);
++
++console.log(`${failures ? "FAIL" : "PASS"} summary: ${failures} failures`);
++process.exit(failures ? 1 : 0);

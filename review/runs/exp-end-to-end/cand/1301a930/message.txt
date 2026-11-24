@@ -1,0 +1,24 @@
+1301a930ea70264c0ce0d5aa67fa930eb70d793a
+Sat Oct 17 14:43:36 2026 -0400
+runtime-map: final review round 1 fixes (sol MUST 1-3, astra SHOULD 2)
+
+MM2 now includes a failing fixture file (c.test.mjs) and asserts its label is FAIL, and a.test.mjs
+sleeps a known minimum so its recorded seconds can be checked against a lower bound (no upper
+bound) — every runner record forced to {label:"PASS", seconds:0} now reds this check, which
+previously survived it. MM9 now runs the real scripts/code-map.mjs --impact command from the
+fixture's main checkout with no override, in place of calling dataPath/loadRuntime directly —
+a wrong default path in the impact CLI now reds this check too.
+
+hashFile (packages/nana-pack/lib/runtime-map.mjs) returns null instead of throwing when a file
+cannot be read, matching its own header's existing claim; checkoutDrift already treats null as
+never matching a recorded hash, so an unstaged deletion of a tracked file reads as changed
+rather than crashing scripts/code-map.mjs --impact with ENOENT. MM5 gains that fourth case: a
+real tracked file (.gitignore) deleted off disk without staging, backed up and restored in a
+try/finally around the one impact call that needs it gone. MM3's fixture now inserts its two
+test entries shortest-first, so a missing sort reds it (it previously happened to match sorted
+order by insertion). code-map.config.json's ignore list gains the two more fixture-source paths
+MM2's and MM9's new content quotes.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_017csAddct6odxmmjefavpCV
+

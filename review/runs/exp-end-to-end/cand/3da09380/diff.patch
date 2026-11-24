@@ -1,0 +1,229 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 10b8c8f6..79f86d91 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -817,6 +817,7 @@ A bounded read validates only the bytes it reads. Before decoding it trims a tra
+ | R-2502 | The writing rule's Check section shall require a `nana-writing --report` run, by the bare command name, on every report before it is sent. | untested | Shipped rule remains; sealed wording check removed. |
+ | R-2503 | WHEN the suite runs, it shall fail on any sentence over SENTENCE_CAP words or any banned word in this repository's HANDOFF.md sections that the frontier report's live-section names match. | implemented | `packages/nana-pack/tests/writing-check.test.mjs::this repository's HANDOFF.md live sections hold no over-cap sentence and no banned word` |
+ | R-376 | The writing rule shall pass its own checker with zero findings. | implemented | `packages/nana-setup/tests/writing-rule.test.mjs::the rule passes nana-writing with zero findings`. Rule text moved to packages/nana-pack/rules/nana-writing.md (Amendment 1 §A1). Amendment 1 §A3 overrules the earlier config-path wording: the Words bullet now names the banned word in a code span (the owner banned, then the word itself), since a pi session has no memory of a ban and will not open a file the rule merely points at. "A decision point" is now a numbered list (Amendment 1 §A2), ending the 27-word sentence astra r1 found escaping the cap through soft-wrap. Wording per Amendment 1 §A2 and §A3, ratified in land-ruling.md §2 |
++| R-4290 | WHEN a fence holds a shorter marker run than the one that opened it, the writing checker shall keep that line fenced and check the prose after the fence closes. | implemented | `packages/nana-pack/tests/writing-check.test.mjs::R-4290: a shorter marker inside a longer fence stays fenced and the prose after the block is checked` |
+ 
+ # CAP-02 · Deliver controlled changes
+ Purpose: Give builders, reviewers and the integration step separate responsibilities and concrete records.
+diff --git a/docs/known-bugs/FEAT-005.md b/docs/known-bugs/FEAT-005.md
+index f067e192..4c1d02f7 100644
+--- a/docs/known-bugs/FEAT-005.md
++++ b/docs/known-bugs/FEAT-005.md
+@@ -20,7 +20,7 @@
+ - Writing rule (writing-adoption, independent check): a live section that holds only a table fails the HANDOFF check, which wants a sentence there. A banned word inside a link target fails it too.
+ - Writing rule (writing-adoption, wrong-code pairs): the seat's pairs ran on macOS. Only the Windows CI leg shows the `.cmd` shim passing piped text.
+ - HANDOFF writing check (writing-adoption, final review): the test copies nana-frontier's section matching and boundaries. If the frontier's matching changes, the copy drifts, though the found-once check then fails loudly. One exported slicer would remove the copy.
+-- HANDOFF writing check (writing-adoption, land review): the checker toggles on every fence marker. A four-backtick block that holds a triple-backtick example makes it skip the prose after the block. Align its fence parsing with the slicer's.
++- Writing checker (shared-helpers, plan): its fences close only on a bare marker run. frontier-check and the HANDOFF slicer in writing-check.test.mjs also close on a run followed by text.
+ - Writing checker (writing-adoption, final review): no wrong-code pair turns the checker back to a plain file, mode 100644. The install test asserts the mode, and main failed it, so only the pairs record has the gap.
+ - Writing extension (shared-helpers, plan adversary): no check pins the read limit buildBlock passes to lib/bounded-read.mjs. With no limit, all 20 writing-injection checks still pass, because they bound only the decode.
+ - Writing check (park-honestly, plan): the summary line has a park line. The writing rule alone enforces the owner's 2026-10-21 ruling that every report runs the check. No run checks a report before the writer sends it.
+diff --git a/packages/nana-pack/README.md b/packages/nana-pack/README.md
+index 06dcf9a6..2df882c2 100644
+--- a/packages/nana-pack/README.md
++++ b/packages/nana-pack/README.md
+@@ -763,8 +763,9 @@ reports checked, verdict passes, report sentences/over-cap, HANDOFF sentences/ov
+ lost-detail complaint. The trial stopped at day 14 or 20 reports (HANDOFF did not count toward
+ this), whichever came first, or after two lost-detail complaints.
+ 
+-**Markdown-aware splitting (Amendment 1 §A2).** A fence (3+ backticks/tildes) toggles fenced
+-state; every check skips a fenced line, banned included. A heading or a table row (`|`-led)
++**Markdown-aware splitting (Amendment 1 §A2).** A fence opens on 3+ backticks or tildes and
++closes on a run of the same character at least as long with nothing after it
++(`lib/markdown-fence.mjs`); every check skips a fenced line, banned included. A heading or a table row (`|`-led)
+ never becomes a sentence, though the banned scan still reads it. A blank line or a list-item
+ line (`-`, `*`, `+`, or `1.`/`1)`) ends the current paragraph; a list item starts a new one with
+ its marker stripped. Any other line joins the current paragraph with one space (a soft wrap),
+diff --git a/packages/nana-pack/lib/markdown-fence.mjs b/packages/nana-pack/lib/markdown-fence.mjs
+new file mode 100644
+index 00000000..7d137bfe
+--- /dev/null
++++ b/packages/nana-pack/lib/markdown-fence.mjs
+@@ -0,0 +1,29 @@
++/**
++ * @module packages/nana-pack/lib/markdown-fence.mjs
++ * @purpose Mark which Markdown lines belong to a fenced code block, its opening and closing lines included.
++ * @inputs An array of Markdown lines without line endings.
++ * @outputs A boolean mask of fenced lines.
++ * @effects none
++ * @errors none
++ */
++// contract: CommonMark's fenced code block rule — up to three spaces of indent; a
++// closer uses the same character, at least the opening run's length, and no text.
++const FENCE = /^ {0,3}(`{3,}|~{3,})/;
++const CLOSE = /^ {0,3}(`{3,}|~{3,})[ \t]*$/;
++
++export function fenceMask(bareLines) {
++  const mask = Array(bareLines.length).fill(false);
++  let fence = null;
++  for (let i = 0; i < bareLines.length; i++) {
++    const line = bareLines[i];
++    if (fence) {
++      mask[i] = true;
++      const close = CLOSE.exec(line);
++      if (close && close[1][0] === fence.char && close[1].length >= fence.length) fence = null;
++      continue;
++    }
++    const open = FENCE.exec(line);
++    if (open) { mask[i] = true; fence = { char: open[1][0], length: open[1].length }; }
++  }
++  return mask;
++}
+diff --git a/packages/nana-pack/lib/writing-check.mjs b/packages/nana-pack/lib/writing-check.mjs
+index e9312148..d14a4b55 100644
+--- a/packages/nana-pack/lib/writing-check.mjs
++++ b/packages/nana-pack/lib/writing-check.mjs
+@@ -12,11 +12,12 @@
+ // filesystem and no stdin.
+ import { BANNED_WORDS, IDENTIFIER_CODE_SPAN, IDENTIFIER_PATH, MIN_SENTENCE_WORDS, PASSIVE, PASSIVE_EXCEPTIONS, SENTENCE_CAP, VERDICT_WORDS } from "./writing-config.mjs";
+ 
++import { fenceMask } from "./markdown-fence.mjs";
++
+ const URL_RE = /https?:\/\/\S+/g;
+ /** A sentence ends at ., ! or ?, optionally followed by a closing quote or bracket, then
+  *  whitespace or the end (Amendment 1 §A2 rule 6). */
+ const SENTENCE_END = /[.!?](?=["'’”)\]]*(?:\s|$))/g;
+-const FENCE_RE = /^\s{0,3}(`{3,}|~{3,})/;
+ const HEADING_RE = /^\s{0,3}#{1,6}(?:\s|$)/;
+ const TABLE_ROW_RE = /^\s{0,3}\|/;
+ const LIST_RE = /^\s{0,3}(?:[-*+]|\d+[.)])\s+(.*)$/;
+@@ -39,13 +40,13 @@ const escapeRegExp = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  *    become a prose block.
+  *  - bannedLines: every physical line the banned-word scan reads — every line NOT inside a
+  *    fence (fenced lines are skipped by every check; a heading or table row is still read).
+- * A fence toggles on a line of 3+ backticks or tildes (optional up-to-3-space indent).
++ * Fences follow lib/markdown-fence.mjs.
+  */
+ export function extractBlocks(text) {
+ 	const lines = text.split(/\r\n|\r|\n/);
+ 	const proseBlocks = [];
+ 	const bannedLines = [];
+-	let fenced = false;
++	const fenced = fenceMask(lines);
+ 	let current = null; // { segments: [{ line, text }] }
+ 	const flush = () => {
+ 		if (current && current.segments.length) proseBlocks.push(current);
+@@ -53,12 +54,7 @@ export function extractBlocks(text) {
+ 	};
+ 	lines.forEach((raw, i) => {
+ 		const lineNo = i + 1;
+-		if (FENCE_RE.test(raw)) {
+-			fenced = !fenced;
+-			flush();
+-			return;
+-		}
+-		if (fenced) return; // every check skips fenced lines, banned included
++		if (fenced[i]) { flush(); return; } // every check skips fenced lines, banned included
+ 		bannedLines.push({ line: lineNo, text: raw });
+ 		if (BLANK_RE.test(raw) || HEADING_RE.test(raw) || TABLE_ROW_RE.test(raw)) {
+ 			flush();
+diff --git a/packages/nana-pack/tests/requirements-tree.test.mjs b/packages/nana-pack/tests/requirements-tree.test.mjs
+index 832c63a1..86b65114 100644
+--- a/packages/nana-pack/tests/requirements-tree.test.mjs
++++ b/packages/nana-pack/tests/requirements-tree.test.mjs
+@@ -418,7 +418,7 @@ const utf16 = (s) => Buffer.concat([Buffer.from([0xff, 0xfe]), Buffer.from(s, "u
+   mkdirSync(packLibDir, { recursive: true });
+   for (const name of ["requirements-tree.mjs", "requirements-trace.mjs", "git-runner.mjs", "deliverables.mjs", "glob-match.mjs"])
+     copyFileSync(fileURLToPath(new URL(`../../../scripts/${name}`, import.meta.url)), join(scriptsDir, name));
+-  for (const name of ["brief-precedent.mjs", "brief-config.mjs", "frontier-config.mjs", "known-bugs-config.mjs", "markdown-list-sections.mjs", "suite-records-config.mjs", "build-records-config.mjs", "land-config.mjs"])
++  for (const name of ["markdown-fence.mjs", "brief-precedent.mjs", "brief-config.mjs", "frontier-config.mjs", "known-bugs-config.mjs", "markdown-list-sections.mjs", "suite-records-config.mjs", "build-records-config.mjs", "land-config.mjs"])
+     copyFileSync(fileURLToPath(new URL(`../lib/${name}`, import.meta.url)), join(packLibDir, name));
+   copyFileSync(fileURLToPath(new URL("../../../templates/typescript/template/tests/requirements-trace.ts", import.meta.url)), join(traceTemplateDir, "requirements-trace.ts"));
+   const copiedCli = join(scriptsDir, "requirements-tree.mjs");
+diff --git a/packages/nana-pack/tests/writing-check.test.mjs b/packages/nana-pack/tests/writing-check.test.mjs
+index 7b4b6046..e7d732df 100644
+--- a/packages/nana-pack/tests/writing-check.test.mjs
++++ b/packages/nana-pack/tests/writing-check.test.mjs
+@@ -309,6 +309,14 @@ check("seal: VERDICT_WORDS is exactly the named list", JSON.stringify(VERDICT_WO
+ 	check("markdown: heading + table + fence + list gives the sentence count of the prose alone", ok, JSON.stringify(sentences));
+ 	check("markdown: the fenced banned word is never reported (every check skips a fence)", bannedFindings(fixture).length === 0, JSON.stringify(bannedFindings(fixture)));
+ }
++{
++	const long = `${Array.from({ length: SENTENCE_CAP + 2 }, (_, i) => `word${i}`).join(" ")}.`;
++	const text = ["A short sentence opens the text.", "", "````", "```", long, "````", "", long].join("\n");
++	const variants = [text, text.replaceAll("\n", "\r\n"), text.split("\n").map((line) => `${line} \t`).join("\n")];
++	const lines = variants.map((value) => checkText("fence", value).findings.filter((finding) => finding.check === "length").map((finding) => finding.line));
++	// req: R-4290
++	check("R-4290: a shorter marker inside a longer fence stays fenced and the prose after the block is checked", lines.every((value) => JSON.stringify(value) === "[8]"), JSON.stringify(lines));
++}
+ {
+ 	const { bannedLines } = extractBlocks("# Heading with dogfood\n\n| dogfood | b |\n");
+ 	const headingHit = bannedLines.some((l) => l.text.includes("# Heading"));
+diff --git a/scripts/requirements-lift.mjs b/scripts/requirements-lift.mjs
+index 52a30272..9db29036 100644
+--- a/scripts/requirements-lift.mjs
++++ b/scripts/requirements-lift.mjs
+@@ -18,6 +18,7 @@ import {
+ } from "./requirements-tree.mjs";
+ import { requirementRowId, ID } from "./requirements-trace.mjs";
+ import { proveLift } from "./requirements-lift-proof.mjs";
++import { fenceMask } from "../packages/nana-pack/lib/markdown-fence.mjs";
+ 
+ // ---------------------------------------------------------------------- tunables (§3.1)
+ /** Contract: the prefix every default placeholder Purpose/Outcome carries. Sealed by T14. */
+@@ -49,23 +50,6 @@ function segments(text) {
+   return body === "" ? [] : body.split(/(?<=\n)/);
+ }
+ const bare = (seg) => seg.replace(/\r?\n$/, "");
+-const FENCE = /^ {0,3}(`{3,}|~{3,})/;
+-function fenceMask(bareLines) {
+-  const mask = Array(bareLines.length).fill(false);
+-  let fence = null;
+-  for (let i = 0; i < bareLines.length; i++) {
+-    const line = bareLines[i];
+-    if (fence) {
+-      mask[i] = true;
+-      const close = /^ {0,3}(`{3,}|~{3,})[ \t]*$/.exec(line);
+-      if (close && close[1][0] === fence.char && close[1].length >= fence.length) fence = null;
+-      continue;
+-    }
+-    const open = FENCE.exec(line);
+-    if (open) { mask[i] = true; fence = { char: open[1][0], length: open[1].length }; }
+-  }
+-  return mask;
+-}
+ const ATX = /^ {0,3}(#{1,6})(?:[ \t]+(.*))?$/;
+ const SETEXT = /^ {0,3}(=+|-+)[ \t]*$/;
+ const TREE_HEADING = /^(#{1,3}) (CAP-\d{2}|FEAT-\d{3}|SUB-\d{3}) · (.+)$/;
+diff --git a/scripts/requirements-tree.mjs b/scripts/requirements-tree.mjs
+index 83bd90eb..1185445f 100644
+--- a/scripts/requirements-tree.mjs
++++ b/scripts/requirements-tree.mjs
+@@ -12,6 +12,7 @@ import { dirname, resolve } from "node:path";
+ import { fileURLToPath } from "node:url";
+ import { artifactReads, artifactRegistry, checkDeliverables, deliverableReport } from "./deliverables.mjs";
+ import { ID, requirementRowId, WHITESPACE } from "./requirements-trace.mjs";
++import { fenceMask } from "../packages/nana-pack/lib/markdown-fence.mjs";
+ 
+ export const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+ const HEADING = /^(#{1,3}) (CAP-\d{2}|FEAT-\d{3}|SUB-\d{3}) · (.+)$/;
+@@ -29,22 +30,12 @@ export function markdownTableCells(line) {
+   const cells = line.trim().replace(/^\||\|$/g, "").split("|").map((cell) => cell.trim());
+   return cells.length >= 2 ? cells : null;
+ }
+-const FENCE = /^ {0,3}(`{3,}|~{3,})/;
+-
+ function scanBlocks(lines) {
+-  const opaque = Array(lines.length).fill(false);
++  const opaque = fenceMask(lines);
+   const headingsByLine = new Map();
+-  let fence = null;
+   for (let i = 0; i < lines.length; i++) {
+     const line = lines[i];
+-    if (fence) {
+-      opaque[i] = true;
+-      const close = /^ {0,3}(`{3,}|~{3,})[ \t]*$/.exec(line);
+-      if (close && close[1][0] === fence.char && close[1].length >= fence.length) fence = null;
+-      continue;
+-    }
+-    const opener = FENCE.exec(line);
+-    if (opener) { opaque[i] = true; fence = { char: opener[1][0], length: opener[1].length }; continue; }
++    if (opaque[i]) continue;
+     const atx = ATX.exec(line);
+     if (atx) {
+       const structural = HEADING.exec(line);

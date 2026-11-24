@@ -1,0 +1,84 @@
+diff --cc docs/code-map.md
+index 4e8c9b62,babd7324..d90c7265
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@@ -5,7 -5,7 +5,7 @@@ contract header at the top of each modu
+  and the code disagree (G-009, G-010). `npm run map:impact <file...>` prints a
+  change's transitive callers and callees (G-011).
+  
+- Covers `scripts`, `apps/desk`, `apps/bench`, `packages/nana-pack/lib`, `packages/nana-pack/bin`, `packages/nana-pack/extensions`, `packages/nana-knowledge/lib`, `packages/nana-knowledge/bin`, `packages/nana-knowledge/extensions`, `packages/nana-stage/lib`, `packages/nana-stage/extensions`, `packages/nana-setup/lib`, `packages/nana-setup/bin`, `packages/nana-pack/tests`, `packages/nana-knowledge/tests`, `packages/nana-stage/tests`, `packages/nana-setup/tests`, `apps/desk/test`, `apps/bench/test` — 186 modules, as declared in
+ -Covers `scripts`, `apps/desk`, `apps/bench`, `packages/nana-pack/lib`, `packages/nana-pack/bin`, `packages/nana-pack/extensions`, `packages/nana-knowledge/lib`, `packages/nana-knowledge/bin`, `packages/nana-knowledge/extensions`, `packages/nana-stage/lib`, `packages/nana-stage/extensions`, `packages/nana-setup/lib`, `packages/nana-setup/bin`, `packages/nana-pack/tests`, `packages/nana-knowledge/tests`, `packages/nana-stage/tests`, `packages/nana-setup/tests`, `apps/desk/test`, `apps/bench/test` — 175 modules, as declared in
+++Covers `scripts`, `apps/desk`, `apps/bench`, `packages/nana-pack/lib`, `packages/nana-pack/bin`, `packages/nana-pack/extensions`, `packages/nana-knowledge/lib`, `packages/nana-knowledge/bin`, `packages/nana-knowledge/extensions`, `packages/nana-stage/lib`, `packages/nana-stage/extensions`, `packages/nana-setup/lib`, `packages/nana-setup/bin`, `packages/nana-pack/tests`, `packages/nana-knowledge/tests`, `packages/nana-stage/tests`, `packages/nana-setup/tests`, `apps/desk/test`, `apps/bench/test` — 188 modules, as declared in
+  `code-map.config.json`.
+  
+  **Layer direction** (G-007): a module may import from its own layer or the one
+@@@ -1634,14 -1514,24 +1634,24 @@@ The pi extension pack, the knowledge pu
+  - **callers** — `packages/nana-setup/bin/nana-setup.mjs`
+  - **callees** — `packages/nana-setup/lib/fsops.mjs`, `packages/nana-setup/lib/paths.mjs`, `packages/nana-setup/lib/steps.mjs`
+  
++ ### `packages/nana-setup/lib/retired.mjs`
++ 
++ - **purpose** — Describe only legacy artifacts whose exact captured file fingerprints permit safe retirement.
++ - **inputs** — home path and filesystem entries inspected with lstat.
++ - **outputs** — a list of relative paths, expected kinds, and exact provenance predicates.
++ - **effects** — disk (reads artifact contents; callers perform moves).
++ - **errors** — unreadable, linked, or mismatched artifacts are returned as unrecognized, never followed.
++ - **callers** — `packages/nana-setup/lib/steps.mjs`, `packages/nana-setup/tests/retired-artifacts.test.mjs`
++ - **callees** — —
++ 
+  ### `packages/nana-setup/lib/settings.mjs`
+  
+- - **purpose** — Merge the nana hook entries into Claude Code settings while preserving foreign hooks and repairing recognized stale knowledge targets.
++ - **purpose** — Migrate the exact retired context hook and merge active nana hooks while preserving foreign entries.
+  - **inputs** — a parsed settings object (the caller reads and writes the file); { hooksDir, repoRoot }; the command strings already in settings.hooks
+- - **outputs** — shq() single-quoted paths; tokenize() argv or null; commandInvokes() boolean; desiredHooks(); knowledgeHookHealthy(); mergeKnowledgeHook(); validateShape(); hasHook(); mergeHooks() { settings (mutated in place), added labels, changed }; serialize() JSON text
++ - **outputs** — shq() single-quoted paths; tokenize() argv or null; commandInvokes() boolean; desiredHooks(); knowledgeHookHealthy(); mergeKnowledgeHook(); validateShape(); hasHook(); mergeHooks() { settings (mutated in place), added labels, changed }; removeRetiredContextHook(); serialize() JSON text
+  - **effects** — disk (reads only)
+  - **errors** — none thrown — validateShape returns the reason the shape cannot be extended, and any command that is unparseable or carries a shell operator reads as NOT installed
+ -- **callers** — `packages/nana-setup/lib/doctor.mjs`, `packages/nana-setup/lib/steps.mjs`, `packages/nana-setup/tests/install.test.mjs`, `packages/nana-setup/tests/settings-merge.test.mjs`
+ +- **callers** — `packages/nana-pack/tests/templates-render.test.mjs`, `packages/nana-setup/lib/doctor.mjs`, `packages/nana-setup/lib/steps.mjs`, `packages/nana-setup/tests/install.test.mjs`, `packages/nana-setup/tests/settings-merge.test.mjs`
+  - **callees** — —
+  
+  ### `packages/nana-setup/lib/steps.mjs`
+@@@ -1762,11 -1652,21 +1772,21 @@@
+  - **effects** — disk (throwaway home and project dirs), process (sets PI_CODING_AGENT_DIR, spawns the setup CLI)
+  - **errors** — a failed check prints FAIL with the observed value and the run exits 1; an unexpected throw propagates and fails the run
+  - **callers** — —
+ -- **callees** — —
+ +- **callees** — `packages/nana-setup/tests/tmp-dir.mjs`
+  
++ ### `packages/nana-setup/tests/retired-artifacts.test.mjs`
++ 
++ - **purpose** — Verifies safe retirement, provenance preservation, context-hook deregistration, and doctor visibility using isolated home trees.
++ - **inputs** — nana-setup CLI, retirement manifest and throwaway home fixtures.
++ - **outputs** — PASS/FAIL checks on stdout and a nonzero exit when an assertion fails.
++ - **effects** — disk (temporary homes, backups, settings and symlinks), process (installer/doctor subprocesses).
++ - **errors** — unexpected process or filesystem errors fail the test; assertion failures are counted.
++ - **callers** — —
++ - **callees** — `packages/nana-setup/lib/retired.mjs`
++ 
+  ### `packages/nana-setup/tests/settings-merge.test.mjs`
+  
+- - **purpose** — Pins that the settings.json merge ADDS and nothing else — other people's hooks, keys and ordering survive, an unparsable or unrecognised file stops the installer before anything moves, and the write is atomic
++ - **purpose** — Pins that the settings.json merge adds active hooks and removes only the exact retired hook — other people's hooks, keys and ordering survive, an unparsable or unrecognised file stops the installer before anything moves, and the write is atomic
+  - **inputs** — lib/settings.mjs, lib/steps.mjs, bin/nana-setup.mjs, and settings fixtures under a throwaway --home
+  - **outputs** — PASS/FAIL lines per check on stdout, and exit 1 when any check fails
+  - **effects** — disk (throwaway home layouts, settings files and lock files), process (spawns the installer CLI)
+diff --cc packages/nana-setup/tests/settings-merge.test.mjs
+index 60054e56,597cda25..6fef262d
+--- a/packages/nana-setup/tests/settings-merge.test.mjs
++++ b/packages/nana-setup/tests/settings-merge.test.mjs
+@@@ -6,11 -6,10 +6,11 @@@
+   * @effects disk (throwaway home layouts, settings files and lock files), process (spawns the installer CLI)
+   * @errors a failed check prints FAIL with the observed value and the run exits 1; an unexpected throw propagates and fails the run
+   */
+- // Gate: the settings.json merge ADDS and nothing else. Someone else's hooks, someone else's
+- // keys, and someone else's ordering all survive; a file we cannot parse OR cannot understand
++ // Gate: the settings.json merge adds active hooks and removes only the exact retired hook.
++ // Someone else's hooks, keys, and ordering all survive; a file we cannot parse OR cannot understand
+  // stops the installer before anything on disk has moved; the write is atomic and refuses to
+  // clobber a concurrent edit; and a hook counts as installed only when it really is one.
+ +import { tmpDir } from "./tmp-dir.mjs";
+  import { spawnSync } from "node:child_process";
+  import * as fs from "node:fs";
+  import * as os from "node:os";

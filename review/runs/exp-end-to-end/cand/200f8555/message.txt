@@ -1,0 +1,22 @@
+200f85556ba7d1316f23c2705556f0dda46e9063
+Fri Nov 13 05:52:10 2026 -0500
+fix test signal scan gaps and require relay signal evidence
+
+R-4371 scans raw command occurrences without quote pairing, retains split
+literal detection, and catches concatenated shell pids, destructured process
+signals, optional chains and literal template properties. Keep each exception
+single-use and anchored to its source context; declare the helper exclusion.
+
+R-2133 phase two requires killOwned to report exactly the relay pid and exposes
+relaySignalled separately from lock cleanup. Update runCleanupSignalPhase's
+sole caller, the R-2133 phase assertion, for its new return field. No shared
+helper return or exception contracts change. Correct both relay-token comments.
+
+Correct the FEAT-006 scan residual and record the Linux sibling cleanup and
+Windows relay query limits. No product signal paths change.
+
+Validation: test-kills and pi-launch-limits pass on macOS. Temporary-copy
+probes reproduce main's missed command and reject both executable spellings,
+the old scan with the apostrophe fixture, and a null R-2133 relay token.
+Requirements trace/tree, known-bugs, test-packs, map and README checks pass.
+

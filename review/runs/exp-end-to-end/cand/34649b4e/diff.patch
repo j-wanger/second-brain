@@ -1,0 +1,709 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index c9163f4a..4183b677 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -331,6 +331,12 @@ Artifact: A-089 · context load log · user-home store: <pi agent dir>/nana-cont
+ 
+ | ID | Requirement | Status | Evidence |
+ |---|---|---|---|
++| R-3733 | The builder preamble shall end with the frozen bc13 lessons section, delivered to both pi and Claude Code lane builders. | implemented | `packages/nana-pack/tests/builder-context.test.mjs::R-3733: frozen lessons end the preamble and reach both builder runtimes` |
++| R-3734 | The builder private-helper rule shall direct dropping the leading underscore, updating existing callers, importing the public name and never importing a private name from another module, while requiring the brief to name a shared-module move. | implemented | `packages/nana-pack/tests/builder-context.test.mjs::R-3734: private helpers become public without unnamed shared moves` |
++| R-3735 | WHEN a brief carries the line `Card: fix` and omits Precedent, pi-worker shall launch at any lane size with one stderr line naming the exception. | implemented | `packages/nana-pack/tests/builder-context.test.mjs::R-3735: fix cards without precedent launch at every lane size with one exception line` |
++| R-3736 | IF a brief without `Card: fix` omits Precedent, or a fix card has an empty, invalid-none or untracked-path section, THEN the launch check shall preserve today's refusal texts at every lane size. | implemented | `packages/nana-pack/tests/builder-context.test.mjs::R-3736: unmarked and malformed briefs retain exact refusals at every lane size` |
++| R-3737 | The planner prompt shall give the call-symbol helper precedent form, direct small fix briefs to carry `Card: fix`, and repeat the preamble's private-helper sentence verbatim. | implemented | `packages/nana-pack/tests/builder-context.test.mjs::R-3737: planner specifies helper calls fix markers and the identical private clause` |
++| R-3738 | The precedent ruling shall allow `Card: fix` briefs to omit Precedent under the owner's 2026-11-06 decision on #338, while keeping plans and other briefs required. | implemented | `packages/nana-pack/tests/builder-context.test.mjs::R-3738: precedent ruling keeps plans required and exempts marked fix cards` |
+ | R-3210 | WHEN claude-review starts its reviewer, it shall isolate user settings and MCP while passing effort from the exact model settings key, else top-level effort, else no effort flag. | implemented | `packages/nana-pack/tests/context-anatomy.test.mjs::R-3210: reviewer isolation and configured effort preserve exact argv order` |
+ | R-3211 | WHEN either Claude Code launcher builds flag settings, it shall preserve settings-only Bedrock and Vertex credentials, endpoints and auth helpers through the shared allowlists without logging their values; claude-review adds sealed reviewer env, names itself in its carry line, and removes its external file on normal exit, ledger failure and SIGTERM. | implemented | `packages/nana-pack/tests/context-anatomy.test.mjs::R-3211: reviewer carries only allowed settings and cleans normal failure and signal exits`, `packages/nana-pack/tests/context-anatomy.test.mjs::R-3211: cloud carry preserves settings-only logins without exposing values` |
+ | R-3212 | WHEN feature known bugs exceed the digest budget, both builder runtimes shall deliver the unchanged header even when it alone exceeds the budget, then budget the text after it for brief-matched whole lines and last fitting whole lines in file order, with an accurate omitted-lines duty to read the whole file. | implemented | `packages/nana-pack/tests/context-anatomy.test.mjs::R-3212: over-cap builder context keeps header brief matches and maximal whole tail in both runtimes` |
+@@ -822,7 +828,7 @@ Reads: A-061 · packages/nana-pack/bin/pi-worker.mjs
+ | R-733 | pi-worker shall refuse review options before running anything. | implemented | `packages/nana-pack/tests/review-ledger-launch.test.mjs::pi-worker refuses review options (--item)` |
+ | R-734 | A worker shall succeed when pi exits 0 with non-empty output, with no review shape required. | implemented | `packages/nana-pack/tests/review-ledger-state.test.mjs::a worker reply with NO review token succeeds (exit 0, output written)` |
+ | R-735 | A worker shall not be retried by default. | implemented | `packages/nana-pack/tests/review-ledger-state.test.mjs::a failing worker is NOT retried by default (1 attempt, exit 1)` |
+-| R-2578 | IF a lane brief has no Precedent section, its section holds no entry, or an entry is `none:` with no reason, THEN pi-worker shall refuse the lane before it takes the worktree lock or starts pi, naming the Precedent section and both entry forms. | implemented | `packages/nana-pack/tests/worker-lane.test.mjs::R-2578: a lane brief with no Precedent section, an empty one or a reasonless none is refused before the lock and before pi starts` |
++| R-2578 | IF a lane brief without `Card: fix` has no Precedent section, any brief's section holds no entry, or an entry is `none:` with no reason, THEN pi-worker shall refuse the lane before it takes the worktree lock or starts pi, naming the Precedent section and both entry forms. | implemented | `packages/nana-pack/tests/worker-lane.test.mjs::R-2578: a lane brief with no Precedent section, an empty one or a reasonless none is refused before the lock and before pi starts` |
+ | R-3716 | WHEN a Precedent bullet starts with prose and holds a code span naming a tracked path, pi-worker shall select the first whitespace-separated token of its first CommonMark backtick span, accepting bold, wrapped, suffixed and punctuated forms, and launch counting that entry. | implemented | `packages/nana-pack/tests/brief-check.test.mjs::R-3716: prose-first code spans launch with one checked entry` |
+ | R-3717 | IF a selected Precedent path is invalid or untracked, THEN pi-worker and brief-check shall refuse with the same line naming HEAD, the chosen value, the original bullet capped at 160 UTF-16 units including an ellipsis, and the path rule once, without starting pi. | implemented | `packages/nana-pack/tests/brief-check.test.mjs::R-3717: refusals quote the original bullet and rule identically without starting pi` |
+ | R-3718 | The Precedent parser shall preserve parsed values and membership outcomes for backticked-first paths including spans with several line references, bare path-shaped subjects including line suffixes even with later code spans, and reasoned none entries in the fixed compatibility corpus. | implemented | `packages/nana-pack/tests/brief-check.test.mjs::R-3718: literal legacy subjects keep their values and membership outcomes` |
+@@ -831,7 +837,7 @@ Reads: A-061 · packages/nana-pack/bin/pi-worker.mjs
+ | R-2580 | WHEN every Precedent entry is `none:` with a reason or a path tracked at the lane worktree's HEAD, pi-worker shall start pi after a stderr line that starts `pi-worker: precedent: <N> checked at HEAD`, N counting every entry. | implemented | `packages/nana-pack/tests/worker-lane.test.mjs::R-2580: honest Precedent forms pass and the launch line names the checked entry count` |
+ | R-2581 | WHEN a lane brief's first `Feature: FEAT-nnn` line names a feature whose known-bug file is a regular file in the worktree, pi-worker shall pass that file to pi as a third appended system prompt after the brief, and pass no third prompt otherwise. | implemented | `packages/nana-pack/tests/worker-lane.test.mjs::R-2581: the named feature's known-bug file follows the brief as the third prompt, and nothing follows when the feature has none` |
+ | R-2582 | The builder preamble shall state once, on its own line, that a builder reads every file its brief's Precedent section names before designing, follows its pattern, and reports each departure with its reason. | implemented | `packages/nana-pack/tests/worker-lane.test.mjs::R-2582: the builder preamble tells the builder to read its Precedent files first, follow their pattern and report each departure` |
+-| R-2662 | The builder preamble shall carry once, as its own bullet, the rule that a builder imports a function its change needs from the file that has it and never copies it, and reports a departure and stops when that function is private and the brief does not name its move to a shared module. | implemented | `packages/nana-pack/tests/worker-lane.test.mjs::R-2662: the builder preamble tells the builder to import a needed function, never copy it, and stop on a private helper the brief does not move` |
++| R-2662 | The builder preamble shall carry once, as its own bullet, the rule that a builder imports a function its change needs from the file that has it and never copies it, and makes a private helper public in the same change while requiring the brief to name a move to a shared module. | implemented | `packages/nana-pack/tests/worker-lane.test.mjs::R-2662: the builder preamble tells the builder to import a needed function, never copy it, and make a private helper public without an unnamed shared move` |
+ | R-2583 | The builder preamble shall state once, on its own line, that the known bugs following the brief are context, that a builder fixes only those its brief names, and that it reports each one its change touches. | implemented | `packages/nana-pack/tests/worker-lane.test.mjs::R-2583: the builder preamble frames the attached known bugs as context to report, not to fix` |
+ | R-2585 | WHEN brief-check runs on a brief and a worktree, it shall print the refusal or the launch line pi-worker prints for that brief and worktree, and exit 1 or 0 to match, without starting pi. | implemented | `packages/nana-pack/tests/brief-check.test.mjs::R-2585: brief-check prints what pi-worker would print for the same brief and starts nothing` |
+ | R-2596 | WHEN pi-worker lane mode has taken the worktree lock, it shall append, before starting pi, one start record to `nana/build-records.jsonl` under the lane's git common directory holding a new build id, the lane, the brief path, the brief's feature, HEAD's full commit id, the start time, its pid, the lock path, the lane size, the builder slot and its provider, model and thinking, the worktree path, the session folder pi will write to and the output path. | implemented | `packages/nana-pack/tests/build-records.test.mjs::R-2596: a lane build appends one start record under the clone's git folder before pi starts` |
+@@ -844,7 +850,7 @@ Reads: A-061 · packages/nana-pack/bin/pi-worker.mjs
+ | R-2603 | pi-worker shall run a worker under the same watchdog while importing no review-round module and touching no review-ledger file. | implemented | `packages/nana-pack/tests/review-ledger-launch.test.mjs::pi-worker runs a worker under the watchdog (exit 0, output written)`, `packages/nana-pack/tests/review-ledger-launch.test.mjs::pi-worker touched no ledger file`, `packages/nana-pack/tests/review-ledger-launch.test.mjs::pi-worker source never imports the ledger API` |
+ | R-2616 | WHEN a list item of the other marker kind, indented no more than the first entry, follows a plain `Precedent:` label's list with no blank line between, pi-worker shall end the Precedent section before that item. | implemented | `packages/nana-pack/tests/worker-lane.test.mjs::R-2616: a numbered step list straight after a plain Precedent list is not read as entries` |
+ | R-2617 | WHEN a line holds only `**Precedent:**` or `**Precedent**:`, pi-worker shall read the list under it as the Precedent section. | implemented | `packages/nana-pack/tests/worker-lane.test.mjs::R-2617: a bold Precedent label line starts the Precedent section` |
+-| R-2618 | IF a lane brief holds no Precedent section, THEN pi-worker shall refuse it naming both ways to start one: a Precedent heading, or a line holding only `Precedent:`. | implemented | `packages/nana-pack/tests/worker-lane.test.mjs::R-2618: a brief with no Precedent section is told the label stands on a line of its own` |
++| R-2618 | IF a lane brief without `Card: fix` holds no Precedent section, THEN pi-worker shall refuse it naming both ways to start one: a Precedent heading, or a line holding only `Precedent:`. | implemented | `packages/nana-pack/tests/worker-lane.test.mjs::R-2618: a brief with no Precedent section is told the label stands on a line of its own` |
+ | R-2619 | WHEN a Precedent entry writes its path in bold, or follows it with a colon or more than one trailing mark, pi-worker shall check the bare path. | implemented | `packages/nana-pack/tests/worker-lane.test.mjs::R-2619: bold and punctuated Precedent paths are checked as the bare path` |
+ | R-2620 | WHEN a heading's title is Precedent followed by a word, pi-worker shall not read that heading as the Precedent section. | implemented | `packages/nana-pack/tests/worker-lane.test.mjs::R-2620: a heading such as Precedent audit is not read as the Precedent section` |
+ | R-2621 | IF brief-check cannot read its brief, THEN it shall exit 1 naming the absolute path it tried and that a relative `--brief` resolves from `--tree`. | implemented | `packages/nana-pack/tests/brief-check.test.mjs::R-2621: brief-check names the brief path it tried and the base a relative brief resolves from` |
+diff --git a/docs/code-map.md b/docs/code-map.md
+index 90f1e914..baec000e 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -10,7 +10,7 @@ contract header at the top of each module; `npm run map:check` fails when this f
+ and the code disagree (G-009, G-010). `npm run map:impact <file...>` prints a
+ change's transitive callers and callees (G-011).
+ 
+-Covers `scripts`, `apps/desk`, `apps/bench`, `apps/hive`, `packages/nana-pack/lib`, `packages/nana-pack/bin`, `packages/nana-pack/extensions`, `packages/nana-knowledge/lib`, `packages/nana-knowledge/bin`, `packages/nana-knowledge/extensions`, `packages/nana-stage/lib`, `packages/nana-stage/extensions`, `packages/nana-setup/lib`, `packages/nana-setup/bin`, `packages/nana-setup/claude/hooks`, `packages/nana-pack/tests`, `packages/nana-knowledge/tests`, `packages/nana-stage/tests`, `packages/nana-setup/tests`, `apps/desk/test`, `apps/bench/test` — 613 modules, as declared in
++Covers `scripts`, `apps/desk`, `apps/bench`, `apps/hive`, `packages/nana-pack/lib`, `packages/nana-pack/bin`, `packages/nana-pack/extensions`, `packages/nana-knowledge/lib`, `packages/nana-knowledge/bin`, `packages/nana-knowledge/extensions`, `packages/nana-stage/lib`, `packages/nana-stage/extensions`, `packages/nana-setup/lib`, `packages/nana-setup/bin`, `packages/nana-setup/claude/hooks`, `packages/nana-pack/tests`, `packages/nana-knowledge/tests`, `packages/nana-stage/tests`, `packages/nana-setup/tests`, `apps/desk/test`, `apps/bench/test` — 614 modules, as declared in
+ `code-map.config.json`.
+ 
+ **Layer direction** (G-007): a module may import from its own layer or the one
+@@ -1868,7 +1868,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **outputs** — worker output, role/slot load lines, launch and carry diagnostics, and lane-only start/end records and final lane line
+ - **effects** — disk (temporary prompts/settings, output and build records), process (registers no-op start-up signal listeners in lane mode, starts a detached lane watcher, spawns and may kill pi or Claude Code child groups)
+ - **errors** — exit 1 on bad args, invalid lane, refused precedent/roster, failed worker, output failure or ceiling; settings-source and record failures report
+-- **callers** — `packages/nana-pack/tests/brief-check.test.mjs`, `packages/nana-pack/tests/build-records.test.mjs`, `packages/nana-pack/tests/build-report.test.mjs`, `packages/nana-pack/tests/component-audit.test.mjs`, `packages/nana-pack/tests/context-anatomy.test.mjs`, `packages/nana-pack/tests/hive-city.test.mjs`, `packages/nana-pack/tests/lane-class.test.mjs`, `packages/nana-pack/tests/review-ledger-fixture.mjs`, `packages/nana-pack/tests/review-ledger-launch.test.mjs`, `packages/nana-pack/tests/review-ledger-state.test.mjs`, `packages/nana-pack/tests/review-ledger.test.mjs`, `packages/nana-pack/tests/watchdog-cpu.test.mjs`, `packages/nana-pack/tests/watchdog-exit.test.mjs`, `packages/nana-pack/tests/win32-launch.test.mjs`, `packages/nana-pack/tests/worker-claude.test.mjs`, `packages/nana-pack/tests/worker-lane.test.mjs`, `packages/nana-setup/lib/steps.mjs`, `packages/nana-setup/tests/install.test.mjs`
++- **callers** — `packages/nana-pack/tests/brief-check.test.mjs`, `packages/nana-pack/tests/build-records.test.mjs`, `packages/nana-pack/tests/build-report.test.mjs`, `packages/nana-pack/tests/builder-context.test.mjs`, `packages/nana-pack/tests/component-audit.test.mjs`, `packages/nana-pack/tests/context-anatomy.test.mjs`, `packages/nana-pack/tests/hive-city.test.mjs`, `packages/nana-pack/tests/lane-class.test.mjs`, `packages/nana-pack/tests/review-ledger-fixture.mjs`, `packages/nana-pack/tests/review-ledger-launch.test.mjs`, `packages/nana-pack/tests/review-ledger-state.test.mjs`, `packages/nana-pack/tests/review-ledger.test.mjs`, `packages/nana-pack/tests/watchdog-cpu.test.mjs`, `packages/nana-pack/tests/watchdog-exit.test.mjs`, `packages/nana-pack/tests/win32-launch.test.mjs`, `packages/nana-pack/tests/worker-claude.test.mjs`, `packages/nana-pack/tests/worker-lane.test.mjs`, `packages/nana-setup/lib/steps.mjs`, `packages/nana-setup/tests/install.test.mjs`
+ - **callees** — `packages/nana-pack/bin/nana-roster.mjs`, `packages/nana-pack/bin/pi-watchdog.mjs`, `packages/nana-pack/bin/review-launch.mjs`, `packages/nana-pack/bin/worker-config.mjs`, `packages/nana-pack/lib/agent-dir.mjs`, `packages/nana-pack/lib/brief-precedent.mjs`, `packages/nana-pack/lib/build-records-config.mjs`, `packages/nana-pack/lib/build-records.mjs`, `packages/nana-pack/lib/claude-review-config.mjs`, `packages/nana-pack/lib/claude-settings-carry.mjs`, `packages/nana-pack/lib/context-load-log.mjs`, `packages/nana-pack/lib/credential-strip.mjs`, `packages/nana-pack/lib/known-bug-digest.mjs`, `packages/nana-pack/lib/lane-class-config.mjs`, `packages/nana-pack/lib/lane-lock.mjs`, `packages/nana-pack/lib/lane-watcher.mjs`, `packages/nana-pack/lib/objective.ts`, `packages/nana-pack/lib/record-ledger.mjs`, `packages/nana-pack/lib/roster-roles.mjs`, `scripts/lane-class.mjs`
+ - **unresolved launches** — line 91: spawnSync; binding line 214
+ 
+@@ -2101,7 +2101,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **outputs** — Precedent section, none-entry and feature-line tokens, accepted trailing punctuation, and git output cap.
+ - **effects** — none
+ - **errors** — none
+-- **callers** — `packages/nana-pack/lib/brief-precedent.mjs`, `packages/nana-pack/tests/brief-check.test.mjs`, `packages/nana-pack/tests/requirements-regroup.test.mjs`, `packages/nana-pack/tests/worker-lane.test.mjs`
++- **callers** — `packages/nana-pack/lib/brief-precedent.mjs`, `packages/nana-pack/tests/brief-check.test.mjs`, `packages/nana-pack/tests/builder-context.test.mjs`, `packages/nana-pack/tests/requirements-regroup.test.mjs`, `packages/nana-pack/tests/worker-lane.test.mjs`
+ - **callees** — —
+ 
+ ### `packages/nana-pack/lib/brief-precedent.mjs`
+@@ -2111,7 +2111,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **outputs** — Parsed entries, path judgments, or the worker-compatible refusal/launch line and known-bug path.
+ - **effects** — disk (the launch check reads the brief and regular known-bug file metadata)
+ - **errors** — Read and git failures become fail-closed result objects; pure helpers represent malformed entries as data.
+-- **callers** — `apps/bench/lib/anatomy-sessions.mjs`, `packages/nana-pack/bin/brief-check.mjs`, `packages/nana-pack/bin/pi-review.mjs`, `packages/nana-pack/bin/pi-worker.mjs`, `packages/nana-pack/lib/known-bug-digest.mjs`, `packages/nana-pack/tests/brief-check.test.mjs`, `packages/nana-pack/tests/planner-prompt.test.mjs`, `packages/nana-pack/tests/requirements-regroup.test.mjs`, `packages/nana-pack/tests/worker-lane.test.mjs`, `scripts/component-audit.mjs`, `scripts/deliverables.mjs`
++- **callers** — `apps/bench/lib/anatomy-sessions.mjs`, `packages/nana-pack/bin/brief-check.mjs`, `packages/nana-pack/bin/pi-review.mjs`, `packages/nana-pack/bin/pi-worker.mjs`, `packages/nana-pack/lib/known-bug-digest.mjs`, `packages/nana-pack/tests/brief-check.test.mjs`, `packages/nana-pack/tests/builder-context.test.mjs`, `packages/nana-pack/tests/planner-prompt.test.mjs`, `packages/nana-pack/tests/requirements-regroup.test.mjs`, `packages/nana-pack/tests/worker-lane.test.mjs`, `scripts/component-audit.mjs`, `scripts/deliverables.mjs`
+ - **callees** — `packages/nana-pack/lib/brief-config.mjs`, `packages/nana-pack/lib/frontier-config.mjs`, `packages/nana-pack/lib/known-bugs-config.mjs`, `packages/nana-pack/lib/markdown-list-sections.mjs`
+ 
+ ### `packages/nana-pack/lib/build-records-config.mjs`
+@@ -3277,6 +3277,16 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **callees** — `packages/nana-pack/bin/build-report.mjs`, `packages/nana-pack/bin/pi-worker.mjs`, `packages/nana-pack/bin/worker-config.mjs`, `packages/nana-pack/lib/build-records-config.mjs`, `packages/nana-pack/lib/land-records-config.mjs`, `packages/nana-pack/tests/fake-pi.mjs`, `packages/nana-pack/tests/pi-install.mjs`, `packages/nana-pack/tests/process-tree-helper.mjs`, `packages/nana-pack/tests/tmp-dir.mjs`
+ - **unresolved launches** — line 85: spawnSync
+ 
++### `packages/nana-pack/tests/builder-context.test.mjs`
++
++- **purpose** — Pin measured builder lessons, fix-card precedent exceptions and helper guidance.
++- **inputs** — Repository prompts and launchers, OS-temp git worktrees and fake builder commands.
++- **outputs** — Six requirement-tagged checks.
++- **effects** — disk (OS-temp fixtures), process (bounded git and fake worker children).
++- **errors** — Assertion failures exit nonzero; each case has a time limit.
++- **callers** — —
++- **callees** — `packages/nana-pack/bin/pi-worker.mjs`, `packages/nana-pack/lib/brief-config.mjs`, `packages/nana-pack/lib/brief-precedent.mjs`, `packages/nana-pack/tests/fake-pi.mjs`
++
+ ### `packages/nana-pack/tests/ci-records.test.mjs`
+ 
+ - **purpose** — Pin the CI suite-record reader from runner output through fake GitHub responses.
+@@ -3504,7 +3514,7 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **outputs** — the same directory, now holding pi.cmd, its npm package.json and the body as cli.js
+ - **effects** — disk (creates the directory if missing, writes three files under it)
+ - **errors** — none; a write failure throws through node:fs
+-- **callers** — `packages/nana-pack/tests/brief-check.test.mjs`, `packages/nana-pack/tests/build-records.test.mjs`, `packages/nana-pack/tests/build-report.test.mjs`, `packages/nana-pack/tests/context-anatomy.test.mjs`, `packages/nana-pack/tests/credential-strip.test.mjs`, `packages/nana-pack/tests/handoff-writer-role.test.mjs`, `packages/nana-pack/tests/immutable-review.test.mjs`, `packages/nana-pack/tests/land-checks.mjs`, `packages/nana-pack/tests/land-ci-edge.test.mjs`, `packages/nana-pack/tests/land-ci-read.test.mjs`, `packages/nana-pack/tests/land-merge.test.mjs`, `packages/nana-pack/tests/land.test.mjs`, `packages/nana-pack/tests/path-spelling.test.mjs`, `packages/nana-pack/tests/review-ledger-fixture.mjs`, `packages/nana-pack/tests/review-standard.test.mjs`, `packages/nana-pack/tests/watchdog-cpu.test.mjs`, `packages/nana-pack/tests/watchdog-exit.test.mjs`, `packages/nana-pack/tests/worker-claude.test.mjs`, `packages/nana-pack/tests/worker-lane.test.mjs`
++- **callers** — `packages/nana-pack/tests/brief-check.test.mjs`, `packages/nana-pack/tests/build-records.test.mjs`, `packages/nana-pack/tests/build-report.test.mjs`, `packages/nana-pack/tests/builder-context.test.mjs`, `packages/nana-pack/tests/context-anatomy.test.mjs`, `packages/nana-pack/tests/credential-strip.test.mjs`, `packages/nana-pack/tests/handoff-writer-role.test.mjs`, `packages/nana-pack/tests/immutable-review.test.mjs`, `packages/nana-pack/tests/land-checks.mjs`, `packages/nana-pack/tests/land-ci-edge.test.mjs`, `packages/nana-pack/tests/land-ci-read.test.mjs`, `packages/nana-pack/tests/land-merge.test.mjs`, `packages/nana-pack/tests/land.test.mjs`, `packages/nana-pack/tests/path-spelling.test.mjs`, `packages/nana-pack/tests/review-ledger-fixture.mjs`, `packages/nana-pack/tests/review-standard.test.mjs`, `packages/nana-pack/tests/watchdog-cpu.test.mjs`, `packages/nana-pack/tests/watchdog-exit.test.mjs`, `packages/nana-pack/tests/worker-claude.test.mjs`, `packages/nana-pack/tests/worker-lane.test.mjs`
+ - **callees** — `packages/nana-pack/bin/worker-config.mjs`
+ 
+ ### `packages/nana-pack/tests/first-look.test.mjs`
+diff --git a/docs/requirements-tree.md b/docs/requirements-tree.md
+index 55e0b507..94c86ae4 100644
+--- a/docs/requirements-tree.md
++++ b/docs/requirements-tree.md
+@@ -4,7 +4,7 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+ 
+ - **CAP-01 · Maintain direction and useful context**
+   Purpose: Keep the agent aligned with the project and carry useful knowledge between work sessions.
+-  Parent: — · Rows: 466 · IDs: R-001–R-020, R-108–R-138, R-140–R-142, R-189, R-200–R-240, R-244, R-245, R-248, R-347, R-348, R-376, R-386, R-641, R-659, R-682, R-690, R-742–R-755, R-758, R-795–R-803, R-805–R-808, R-828, R-830, R-871–R-897, R-933–R-935, R-1410–R-1418, R-1710–R-1712, R-1910–R-1915, R-1970, R-1971, R-1973, R-2090, R-2092–R-2094, R-2160, R-2283–R-2285, R-2340–R-2346, R-2370–R-2376, R-2400–R-2409, R-2470–R-2473, R-2500–R-2510, R-2606–R-2613, R-2860–R-2863, R-2970–R-2977, R-2979, R-2990–R-2999, R-3188–R-3219, R-3230–R-3269, R-3290–R-3336, R-3340–R-3342, R-3350–R-3362, R-3370–R-3389, R-3410, R-3411, R-3437, R-3470–R-3474, R-3526–R-3529, R-3532–R-3537, R-3560–R-3577, R-3650, R-3698–R-3705
++  Parent: — · Rows: 472 · IDs: R-001–R-020, R-108–R-138, R-140–R-142, R-189, R-200–R-240, R-244, R-245, R-248, R-347, R-348, R-376, R-386, R-641, R-659, R-682, R-690, R-742–R-755, R-758, R-795–R-803, R-805–R-808, R-828, R-830, R-871–R-897, R-933–R-935, R-1410–R-1418, R-1710–R-1712, R-1910–R-1915, R-1970, R-1971, R-1973, R-2090, R-2092–R-2094, R-2160, R-2283–R-2285, R-2340–R-2346, R-2370–R-2376, R-2400–R-2409, R-2470–R-2473, R-2500–R-2510, R-2606–R-2613, R-2860–R-2863, R-2970–R-2977, R-2979, R-2990–R-2999, R-3188–R-3219, R-3230–R-3269, R-3290–R-3336, R-3340–R-3342, R-3350–R-3362, R-3370–R-3389, R-3410, R-3411, R-3437, R-3470–R-3474, R-3526–R-3529, R-3532–R-3537, R-3560–R-3577, R-3650, R-3698–R-3705, R-3733–R-3738
+   Kind: product
+   Deliverables: R-001, R-108, R-873, R-201, R-217, R-749
+   - **FEAT-001 · Keep goals and priorities in view**
+@@ -40,7 +40,7 @@ Generated from `REQUIREMENTS.md`; feature lifecycle and shared requirements are
+     Purpose: Give each launched agent bounded context for its role and record each delivery.
+     Status: active
+     Also applies: R-2560, R-2561, R-2581, R-2646, R-2647, R-2655
+-    Parent: CAP-01 · Rows: 20 · IDs: R-3210–R-3219, R-3526–R-3529, R-3532–R-3537
++    Parent: CAP-01 · Rows: 26 · IDs: R-3210–R-3219, R-3526–R-3529, R-3532–R-3537, R-3733–R-3738
+     Artifacts: A-089
+   - **FEAT-003 · Index and connect existing knowledge sources**
+     Purpose: Discover, index and connect existing knowledge sources so relevant material can be retrieved across projects.
+diff --git a/docs/reviews/builder-context-2026-11-06/build-output.txt b/docs/reviews/builder-context-2026-11-06/build-output.txt
+new file mode 100644
+index 00000000..cf02c5ad
+--- /dev/null
++++ b/docs/reviews/builder-context-2026-11-06/build-output.txt
+@@ -0,0 +1,667 @@
++=== red ===
++TAP version 13
++# Subtest: R-3733: frozen lessons end the preamble and reach both builder runtimes
++not ok 1 - R-3733: frozen lessons end the preamble and reach both builder runtimes
++  ---
++  duration_ms: 0.763
++  type: 'test'
++  location: '<worktree>/packages/nana-pack/tests/builder-context.test.mjs:51:1'
++  failureType: 'testCodeFailure'
++  error: 'lessons heading'
++  code: 'ERR_ASSERTION'
++  name: 'AssertionError'
++  expected: true
++  operator: '=='
++  stack: |-
++    TestContext.<anonymous> (file://<worktree>/packages/nana-pack/tests/builder-context.test.mjs:54:9)
++    Test.runInAsyncScope (node:async_hooks:214:14)
++    Test.run (node:internal/test_runner/test:1047:25)
++    Test.start (node:internal/test_runner/test:944:17)
++    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
++  ...
++# Subtest: R-3734: private helpers become public without unnamed shared moves
++not ok 2 - R-3734: private helpers become public without unnamed shared moves
++  ---
++  duration_ms: 0.125375
++  type: 'test'
++  location: '<worktree>/packages/nana-pack/tests/builder-context.test.mjs:62:1'
++  failureType: 'testCodeFailure'
++  error: 'drop the leading underscore'
++  code: 'ERR_ASSERTION'
++  name: 'AssertionError'
++  expected: true
++  actual: false
++  operator: '=='
++  stack: |-
++    TestContext.<anonymous> (file://<worktree>/packages/nana-pack/tests/builder-context.test.mjs:64:220)
++    Test.runInAsyncScope (node:async_hooks:214:14)
++    Test.run (node:internal/test_runner/test:1047:25)
++    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
++    Test.postRun (node:internal/test_runner/test:1173:19)
++    Test.run (node:internal/test_runner/test:1101:12)
++    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
++  ...
++# Subtest: R-3735: fix cards without precedent launch at every lane size with one exception line
++not ok 3 - R-3735: fix cards without precedent launch at every lane size with one exception line
++  ---
++  duration_ms: 171.503042
++  type: 'test'
++  location: '<worktree>/packages/nana-pack/tests/builder-context.test.mjs:68:1'
++  failureType: 'testCodeFailure'
++  error: |-
++    pi-worker: lane refused: Precedent section needs a Precedent heading, or a line holding only Precedent:, then one entry in either form: - <path> or - none: <reason>
++    
++    
++    1 !== 0
++    
++  code: 'ERR_ASSERTION'
++  name: 'AssertionError'
++  expected: 0
++  actual: 1
++  operator: 'strictEqual'
++  stack: |-
++    TestContext.<anonymous> (file://<worktree>/packages/nana-pack/tests/builder-context.test.mjs:69:196)
++    Test.runInAsyncScope (node:async_hooks:214:14)
++    Test.run (node:internal/test_runner/test:1047:25)
++    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
++    Test.postRun (node:internal/test_runner/test:1173:19)
++    Test.run (node:internal/test_runner/test:1101:12)
++    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
++  ...
++# Subtest: R-3736: unmarked and malformed briefs retain exact refusals at every lane size
++ok 4 - R-3736: unmarked and malformed briefs retain exact refusals at every lane size
++  ---
++  duration_ms: 173.569417
++  type: 'test'
++  ...
++# Subtest: R-3737: planner specifies helper calls fix markers and the identical private clause
++not ok 5 - R-3737: planner specifies helper calls fix markers and the identical private clause
++  ---
++  duration_ms: 2.339041
++  type: 'test'
++  location: '<worktree>/packages/nana-pack/tests/builder-context.test.mjs:82:1'
++  failureType: 'testCodeFailure'
++  error: |-
++    The expression evaluated to a falsy value:
++    
++      assert.ok(text.includes('call <symbol> (<path:lines>) rather than re-implementing it — <what it does>'))
++    
++  code: 'ERR_ASSERTION'
++  name: 'AssertionError'
++  expected: true
++  actual: false
++  operator: '=='
++  stack: |-
++    TestContext.<anonymous> (file://<worktree>/packages/nana-pack/tests/builder-context.test.mjs:84:9)
++    Test.runInAsyncScope (node:async_hooks:214:14)
++    Test.run (node:internal/test_runner/test:1047:25)
++    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
++    Test.postRun (node:internal/test_runner/test:1173:19)
++    Test.run (node:internal/test_runner/test:1101:12)
++    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
++  ...
++# Subtest: R-3738: precedent ruling keeps plans required and exempts marked fix cards
++not ok 6 - R-3738: precedent ruling keeps plans required and exempts marked fix cards
++  ---
++  duration_ms: 0.230875
++  type: 'test'
++  location: '<worktree>/packages/nana-pack/tests/builder-context.test.mjs:89:1'
++  failureType: 'testCodeFailure'
++  error: |-
++    The input did not match the regular expression /Card: fix.*may omit.*owner.*2026-11-06.*#338/. Input:
++    
++    '- 2026-10-22: Every plan and brief names its precedent, the nearest existing code for each part. Builders follow it and report each departure. pi-worker refuses a brief without it.'
++    
++  code: 'ERR_ASSERTION'
++  name: 'AssertionError'
++  expected:
++  actual: '- 2026-10-22: Every plan and brief names its precedent, the nearest existing code for each part. Builders follow it and report each departure. pi-worker refuses a brief without it.'
++  operator: 'match'
++  stack: |-
++    TestContext.<anonymous> (file://<worktree>/packages/nana-pack/tests/builder-context.test.mjs:92:9)
++    Test.runInAsyncScope (node:async_hooks:214:14)
++    Test.run (node:internal/test_runner/test:1047:25)
++    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
++    Test.postRun (node:internal/test_runner/test:1173:19)
++    Test.run (node:internal/test_runner/test:1101:12)
++    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
++  ...
++1..6
++# tests 6
++# suites 0
++# pass 1
++# fail 5
++# cancelled 0
++# skipped 0
++# todo 0
++# duration_ms 395.09475
++
++=== refusal-red ===
++TAP version 13
++# Subtest: R-3736: unmarked and malformed briefs retain exact refusals at every lane size
++not ok 1 - R-3736: unmarked and malformed briefs retain exact refusals at every lane size
++  ---
++  duration_ms: 90.737
++  type: 'test'
++  location: '<worktree>/packages/nana-pack/tests/builder-context.test.mjs:72:1'
++  failureType: 'testCodeFailure'
++  error: |-
++    Expected values to be strictly equal:
++    + actual - expected
++    
++    + 'wrong: accept all briefs'
++    - 'pi-worker: lane refused: Precedent section needs a Precedent heading, or a line holding only Precedent:, then one entry in either form: - <path> or - none: <reason>'
++    
++  code: 'ERR_ASSERTION'
++  name: 'AssertionError'
++  expected: 'pi-worker: lane refused: Precedent section needs a Precedent heading, or a line holding only Precedent:, then one entry in either form: - <path> or - none: <reason>'
++  actual: 'wrong: accept all briefs'
++  operator: 'strictEqual'
++  stack: |-
++    TestContext.<anonymous> (file://<worktree>/packages/nana-pack/tests/builder-context.test.mjs:74:96)
++    Test.runInAsyncScope (node:async_hooks:214:14)
++    Test.run (node:internal/test_runner/test:1047:25)
++    Test.start (node:internal/test_runner/test:944:17)
++    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
++  ...
++1..1
++# tests 1
++# suites 0
++# pass 0
++# fail 1
++# cancelled 0
++# skipped 0
++# todo 0
++# duration_ms 138.030625
++
++=== mutations ===
++TAP version 13
++# Subtest: R-3733: frozen lessons end the preamble and reach both builder runtimes
++not ok 1 - R-3733: frozen lessons end the preamble and reach both builder runtimes
++  ---
++  duration_ms: 0.901125
++  type: 'test'
++  location: '<worktree>/packages/nana-pack/tests/builder-context.test.mjs:52:1'
++  failureType: 'testCodeFailure'
++  error: 'lessons heading'
++  code: 'ERR_ASSERTION'
++  name: 'AssertionError'
++  expected: true
++  operator: '=='
++  stack: |-
++    TestContext.<anonymous> (file://<worktree>/packages/nana-pack/tests/builder-context.test.mjs:55:9)
++    Test.runInAsyncScope (node:async_hooks:214:14)
++    Test.run (node:internal/test_runner/test:1047:25)
++    Test.start (node:internal/test_runner/test:944:17)
++    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
++  ...
++# Subtest: R-3734: private helpers become public without unnamed shared moves
++not ok 2 - R-3734: private helpers become public without unnamed shared moves
++  ---
++  duration_ms: 0.148917
++  type: 'test'
++  location: '<worktree>/packages/nana-pack/tests/builder-context.test.mjs:64:1'
++  failureType: 'testCodeFailure'
++  error: 'drop the leading underscore'
++  code: 'ERR_ASSERTION'
++  name: 'AssertionError'
++  expected: true
++  actual: false
++  operator: '=='
++  stack: |-
++    TestContext.<anonymous> (file://<worktree>/packages/nana-pack/tests/builder-context.test.mjs:66:220)
++    Test.runInAsyncScope (node:async_hooks:214:14)
++    Test.run (node:internal/test_runner/test:1047:25)
++    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
++    Test.postRun (node:internal/test_runner/test:1173:19)
++    Test.run (node:internal/test_runner/test:1101:12)
++    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
++  ...
++# Subtest: R-3735: fix cards without precedent launch at every lane size with one exception line
++not ok 3 - R-3735: fix cards without precedent launch at every lane size with one exception line
++  ---
++  duration_ms: 0.3315
++  type: 'test'
++  location: '<worktree>/packages/nana-pack/tests/builder-context.test.mjs:70:1'
++  failureType: 'testCodeFailure'
++  error: |-
++    Expected values to be strictly equal:
++    + actual - expected
++    
++    + 'Card: feature'
++    - 'Card: fix'
++              ^
++    
++  code: 'ERR_ASSERTION'
++  name: 'AssertionError'
++  expected: 'Card: fix'
++  actual: 'Card: feature'
++  operator: 'strictEqual'
++  stack: |-
++    TestContext.<anonymous> (file://<worktree>/packages/nana-pack/tests/builder-context.test.mjs:71:9)
++    Test.runInAsyncScope (node:async_hooks:214:14)
++    Test.run (node:internal/test_runner/test:1047:25)
++    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
++    Test.postRun (node:internal/test_runner/test:1173:19)
++    Test.run (node:internal/test_runner/test:1101:12)
++    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
++  ...
++# Subtest: R-3736: unmarked and malformed briefs retain exact refusals at every lane size
++not ok 4 - R-3736: unmarked and malformed briefs retain exact refusals at every lane size
++  ---
++  duration_ms: 102.82875
++  type: 'test'
++  location: '<worktree>/packages/nana-pack/tests/builder-context.test.mjs:75:1'
++  failureType: 'testCodeFailure'
++  error: |-
++    Expected values to be strictly equal:
++    + actual - expected
++    
++    + 'wrong: accept all briefs'
++    - 'pi-worker: lane refused: Precedent section needs a Precedent heading, or a line holding only Precedent:, then one entry in either form: - <path> or - none: <reason>'
++    
++  code: 'ERR_ASSERTION'
++  name: 'AssertionError'
++  expected: 'pi-worker: lane refused: Precedent section needs a Precedent heading, or a line holding only Precedent:, then one entry in either form: - <path> or - none: <reason>'
++  actual: 'wrong: accept all briefs'
++  operator: 'strictEqual'
++  stack: |-
++    TestContext.<anonymous> (file://<worktree>/packages/nana-pack/tests/builder-context.test.mjs:77:96)
++    Test.runInAsyncScope (node:async_hooks:214:14)
++    Test.run (node:internal/test_runner/test:1047:25)
++    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
++    Test.postRun (node:internal/test_runner/test:1173:19)
++    Test.run (node:internal/test_runner/test:1101:12)
++    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
++  ...
++# Subtest: R-3737: planner specifies helper calls fix markers and the identical private clause
++not ok 5 - R-3737: planner specifies helper calls fix markers and the identical private clause
++  ---
++  duration_ms: 2.410125
++  type: 'test'
++  location: '<worktree>/packages/nana-pack/tests/builder-context.test.mjs:85:1'
++  failureType: 'testCodeFailure'
++  error: |-
++    The expression evaluated to a falsy value:
++    
++      assert.ok(text.includes('call <symbol> (<path:lines>) rather than re-implementing it — <what it does>'))
++    
++  code: 'ERR_ASSERTION'
++  name: 'AssertionError'
++  expected: true
++  actual: false
++  operator: '=='
++  stack: |-
++    TestContext.<anonymous> (file://<worktree>/packages/nana-pack/tests/builder-context.test.mjs:87:9)
++    Test.runInAsyncScope (node:async_hooks:214:14)
++    Test.run (node:internal/test_runner/test:1047:25)
++    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
++    Test.postRun (node:internal/test_runner/test:1173:19)
++    Test.run (node:internal/test_runner/test:1101:12)
++    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
++  ...
++# Subtest: R-3738: precedent ruling keeps plans required and exempts marked fix cards
++not ok 6 - R-3738: precedent ruling keeps plans required and exempts marked fix cards
++  ---
++  duration_ms: 0.609334
++  type: 'test'
++  location: '<worktree>/packages/nana-pack/tests/builder-context.test.mjs:92:1'
++  failureType: 'testCodeFailure'
++  error: |-
++    The input did not match the regular expression /Card: fix.*may omit.*owner.*2026-11-06.*#338/. Input:
++    
++    '- 2026-10-22: Every plan and brief names its precedent, the nearest existing code for each part. Builders follow it and report each departure. A `Card: fix` brief may omit the section (wrong: unapproved); plans and other briefs still require it. pi-worker refuses an unmarked brief without it.'
++    
++  code: 'ERR_ASSERTION'
++  name: 'AssertionError'
++  expected:
++  actual: '- 2026-10-22: Every plan and brief names its precedent, the nearest existing code for each part. Builders follow it and report each departure. A `Card: fix` brief may omit the section (wrong: unapproved); plans and other briefs still require it. pi-worker refuses an unmarked brief without it.'
++  operator: 'match'
++  stack: |-
++    TestContext.<anonymous> (file://<worktree>/packages/nana-pack/tests/builder-context.test.mjs:95:9)
++    Test.runInAsyncScope (node:async_hooks:214:14)
++    Test.run (node:internal/test_runner/test:1047:25)
++    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
++    Test.postRun (node:internal/test_runner/test:1173:19)
++    Test.run (node:internal/test_runner/test:1101:12)
++    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
++  ...
++1..6
++# tests 6
++# suites 0
++# pass 0
++# fail 6
++# cancelled 0
++# skipped 0
++# todo 0
++# duration_ms 157.990583
++
++=== green ===
++TAP version 13
++# Subtest: R-3733: frozen lessons end the preamble and reach both builder runtimes
++ok 1 - R-3733: frozen lessons end the preamble and reach both builder runtimes
++  ---
++  duration_ms: 1081.130667
++  type: 'test'
++  ...
++# Subtest: R-3734: private helpers become public without unnamed shared moves
++ok 2 - R-3734: private helpers become public without unnamed shared moves
++  ---
++  duration_ms: 0.262541
++  type: 'test'
++  ...
++# Subtest: R-3735: fix cards without precedent launch at every lane size with one exception line
++ok 3 - R-3735: fix cards without precedent launch at every lane size with one exception line
++  ---
++  duration_ms: 2194.7185
++  type: 'test'
++  ...
++# Subtest: R-3736: unmarked and malformed briefs retain exact refusals at every lane size
++ok 4 - R-3736: unmarked and malformed briefs retain exact refusals at every lane size
++  ---
++  duration_ms: 189.427083
++  type: 'test'
++  ...
++# Subtest: R-3737: planner specifies helper calls fix markers and the identical private clause
++ok 5 - R-3737: planner specifies helper calls fix markers and the identical private clause
++  ---
++  duration_ms: 0.360167
++  type: 'test'
++  ...
++# Subtest: R-3738: precedent ruling keeps plans required and exempts marked fix cards
++ok 6 - R-3738: precedent ruling keeps plans required and exempts marked fix cards
++  ---
++  duration_ms: 0.171583
++  type: 'test'
++  ...
++1..6
++# tests 6
++# suites 0
++# pass 6
++# fail 0
++# cancelled 0
++# skipped 0
++# todo 0
++# duration_ms 3515.081
++
++=== worker-lane ===
++PASS non-lane repeated worker options keep the legacy first-occurrence behaviour 
++PASS non-lane usage text remains the legacy form 
++PASS lane options with missing values refuse before pi spawn 
++PASS lane mode refuses the main checkout before starting pi 
++PASS lane mode refuses a nested cwd 
++PASS lane mode refuses a missing brief before starting pi 
++PASS lane mode refuses a brief directory with a named failure 
++PASS lane mode refuses a switched lane branch before starting pi 
++PASS R-2578: a lane brief with no Precedent section, an empty one or a reasonless none is refused before the lock and before pi starts 
++PASS R-2579: Precedent entries not tracked at HEAD are refused, each one named 
++PASS R-2580: honest Precedent forms pass and the launch line names the checked entry count 
++PASS R-2616: a numbered step list straight after a plain Precedent list is not read as entries 
++PASS R-2617: a bold Precedent label line starts the Precedent section 
++PASS R-2618: a brief with no Precedent section is told the label stands on a line of its own 
++PASS R-2619: bold and punctuated Precedent paths are checked as the bare path 
++PASS R-2883: worker-lane's launcher runs a fake pi that holds one second to exit 0 without starting a CPU sampler slower than the child limit, and no other launch finds that sampler 
++PASS seal: worker-lane's launches have a 30-second limit and poll less often than that 
++PASS R-2620: a heading such as Precedent audit is not read as the Precedent section 
++PASS R-2581: the named feature's known-bug file follows the brief as the third prompt, and nothing follows when the feature has none 
++PASS seal: a brief's precedent section is Precedent, its no-precedent entry starts none: and its feature line starts Feature: 
++PASS verified lane passes preamble and validated brief as ordered file paths 
++PASS every pi-worker child receives NANA_ROLE=worker 
++PASS lane preamble forbids the named package-manager operations at a worktree root 
++PASS R-2510: the builder preamble forbids editing HANDOFF.md, the known-bugs folder and session archives 
++PASS R-3650: the builder preamble forbids reading, printing or using a stored credential exactly once 
++PASS R-2582: the builder preamble tells the builder to read its Precedent files first, follow their pattern and report each departure 
++PASS R-2662: the builder preamble tells the builder to import a needed function, never copy it, and make a private helper public without an unnamed shared move 
++PASS R-2583: the builder preamble frames the attached known bugs as context to report, not to fix 
++PASS lane preamble carries: wrong code first 
++PASS lane preamble carries: must-meet tests and no other new test, with the seal-test exception 
++PASS lane preamble carries: await every async case 
++PASS lane preamble carries: CRLF and whitespace cases 
++PASS lane preamble carries: IDs from the brief's range 
++PASS lane preamble carries: no suite test runs a seat script 
++PASS lane preamble carries: no unnamed test deleted 
++PASS lane preamble carries: touched tests before each commit 
++PASS lane preamble carries: seat checks before DONE 
++PASS lane preamble carries: long output to a committed file 
++PASS lane preamble carries: no builder push 
++PASS lane preamble carries: branch tip and seat checks in the report 
++PASS R-3436: the preamble runs the full suite unless AGENTS says CI covers it, and contains none of the replaced lines 
++PASS lane passes only the sealed roster and fixed brief instruction 
++PASS lane mode refuses all caller pi arguments before lock or spawn 
++PASS lane refuses caller tools without edit and write 
++PASS lane refuses tool-control forms -t, --tools, --exclude-tools, --no-tools 
++PASS lane refuses resource-disabling forms -nc, --no-context-files, -ne, --no-extensions, -na, --no-approve 
++PASS lane refuses retries before launch 
++PASS lane passes the machine roster builder to pi, each flag once 
++PASS lane omits --thinking when the machine roster builder thinking is null 
++PASS lane refuses a refused roster before starting pi, naming the file 
++PASS lane ignores a roster in project .pi/nana-pack.json 
++PASS lane prints the resolved builder and roster source on stderr before starting pi 
++PASS lane size larger starts pi with the larger-lane builder's provider, model and thinking, each flag once 
++PASS lane size larger with no larger-lane builder starts pi with the builder 
++PASS lane size small starts pi with the builder even when largerBuilder is set 
++PASS lane size with a missing or unknown value refuses before pi spawn 
++PASS lane size larger prints the larger-lane builder line before starting pi 
++PASS with a larger-lane builder set, a launch with no lane size, the --lane-size=larger form included, is refused before lock or spawn, naming largerBuilder and both sizes 
++(node:98566) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://<worktree>/templates/typescript/template/tests/requirements-trace.ts is not specified and it doesn't parse as CommonJS.
++Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
++To eliminate this warning, add "type": "module" to <worktree>/package.json.
++(Use `node --trace-warnings ...` to show where the warning was created)
++PASS synchronized concurrent lane launchers spawn exactly one pi 
++PASS production lane revalidation refuses changed branch before pi spawn 
++PASS missing trust prints notice before worker attempt 
++PASS affirmative trust record suppresses notice 
++PASS handled worker exit removes its worktree lock 
++PASS unreadable worktree lock is refused 
++PASS existing worktree lock refuses and names path and pid 
++PASS sealed lane ceiling is 28,800 seconds 
++PASS max-secs override kills and names the lane wall-clock ceiling 
++PASS wall-clock ceiling kills the worker process group 
++
++=== worker-claude ===
++PASS R-2803: the hard-kill temp check names every entry left in a case temp folder and calls it empty only when none is left 
++PASS R-2646: lane size larger starts a Claude Code larger-lane builder as claude -p with its model, default permission mode, project settings only, no MCP servers and the builder tools, in the locked worktree 
++PASS R-2647: the Claude Code builder's prompt file holds the rendered preamble, the brief and the feature's known bugs once each in that order, and is gone after the build 
++PASS R-2648: for a Claude Code builder a failing brief is refused with brief-check's line before the lock and claude, and a passing brief prints brief-check's launch line 
++PASS R-2649: a Claude Code larger-lane launch prints one builder line naming claude-code and its model before claude starts 
++SKIP R-2650: Windows: a claude.cmd larger-lane builder starts through cmd.exe with its arguments unchanged and a brief holding quotes, percent, bang and line breaks intact in its prompt file — Windows leg only
++PASS R-2651: a Claude Code builder whose CPU stays flat past the stall limit runs to its end, and the ceiling and SIGTERM still stop it 
++PASS R-2654: a Claude Code builder runs with auto-memory off and the builder Bash limit as both Bash time limits 
++PASS R-2655: a Claude Code builder gets a settings file outside the worktree carrying only the login keys and network env names from the user settings, named in one line without values, and gone after the build 
++PASS R-2664: the builder's settings file holds the sealed builder env whatever the user settings env says 
++PASS R-2665: a missing, unreadable, malformed or non-object user settings file prints one carry line without its content, and the builder still starts with only the sealed env 
++PASS R-2691: in lane mode each review option exits 1 with the review-option line before the brief or the user Claude settings are read or any temp file is written 
++PASS R-2692: a finished build, a held lock, a bad stall option, an unwritable output, the ceiling and, off Windows, SIGTERM and a closed stderr each leave the temp folder empty 
++PASS R-2693: off Windows, SIGINT, SIGTERM or SIGHUP sent once the temp files exist and before the builder starts stops a Claude or pi build with the stop exit code and abort line and leaves no temp file and no lane lock 
++PASS R-2694: off Windows, SIGTERM sent to pi-worker while its trust check, Claude settings read or HEAD read hangs ends it before any temp file or lane lock exists 
++note: R-2694 elapsed 2226 ms
++PASS R-2720: off Windows, SIGKILL of pi-worker, of its process group or of its parent-pid tree while a Claude or pi builder runs leaves no temp file, no lane lock, no builder process group and no watcher 
++SKIP R-2721: Windows: taskkill /F /T of pi-worker's tree while a directly launched builder runs leaves no temp file, no lane lock and no watcher — {"skipped":true}
++PASS R-2722: a hard kill while the lane lock names another process, live or dead, leaves that lock unchanged, the temp folder empty and no watcher 
++PASS R-2723: off Windows, after SIGKILL of pi-worker alone the builder's group is gone while the other members of pi-worker's own process group and an unrelated process keep running 
++PASS R-2724: after a finished build and after the ceiling the watcher exits and the ledger holds that build's one end record 
++PASS R-2726: off Windows, a recorded builder pid now held by a process started after the record is not signalled and the lane lock stays 
++PASS R-2728: a hard kill of one lane's pi-worker while a second lane builds in the same temp folder leaves the second lane's build, files, lock and watcher untouched 
++PASS seal: a Claude Code builder uses default permission mode, project and local settings, a carried settings file, no MCP servers, tools Read,Grep,Glob,Bash,Edit,Write, a prompt file, no stall stop, auto-memory off and the builder Bash limit 
++PASS MM4: role slots launch exact models tools brief and worker env or refuse before side effects 
++PASS MM5: role logs once on spawn including failed children and skips absent or unsafe delivery 
++PASS MM8: role launch lines report resolved pair lineage without swapping entries 
++SKIP MM6: Windows role cmd launch cleans normal ceiling and forced stops without lane state — {"skip":true}
++all passed
++
++=== planner ===
++PASS R-2950: planner prompt names its sources in conflict order and resolves pack paths 
++PASS R-2951: planner prompt requests Questions for the owner in plan-section order 
++PASS R-3030: planner prompt makes Outside precedent part of the required section order 
++PASS R-3031: planner prompt requires a licensed outside project or a located none 
++PASS R-3070: planner prompt specifies the five-line owner-question form, ranking and overflow 
++PASS R-3011: readings put the top questions for each reading in the same message 
++PASS R-2952: without an agreed reading the planner returns readings and no plan 
++PASS R-2953: planner prompt pins its planning and forecast rules without scratch-plan pointers 
++PASS R-2954: a plan in the prompt form passes brief parsing and precedent checking 
++PASS R-3012: seat guide posts one plan-question issue with the build label and default title 
++PASS R-3013: seat guide distinguishes blocking waits, optional defaults and None 
++
++=== brief ===
++PASS R-2585: brief-check prints what pi-worker would print for the same brief and starts nothing 
++PASS R-2670: brief-check and pi-worker give the same line for every brief while a CPU sampler slower than the child limit is first on PATH, and the sampler never runs 
++PASS seal: R-2585's children have a 30-second limit and the worker polls less often than that 
++PASS R-2621: brief-check names the brief path it tried and the base a relative brief resolves from 
++PASS R-3718: literal legacy subjects keep their values and membership outcomes 
++PASS R-3716: prose-first code spans launch with one checked entry 
++PASS R-3717: refusals quote the original bullet and rule identically without starting pi 
++PASS R-3719: planner and README state selection and seal the quote cap 
++
++=== anatomy ===
++PASS R-3210: reviewer isolation and configured effort preserve exact argv order
++PASS R-3219: both Claude launchers exclude ancestor memory while keeping tree instructions eligible
++PASS R-3211: reviewer carries only allowed settings and cleans normal failure and signal exits
++PASS R-3211: cloud carry preserves settings-only logins without exposing values
++PASS R-3212: over-cap builder context keeps header brief matches and maximal whole tail in both runtimes
++PASS R-3213: exactly-at-cap non-ASCII builder files pass unchanged at the original pi path
++PASS R-3214: both reviewers share known bugs with a lead fallback ordered shares and no empty heading
++PASS R-3215: launchers log once before outcomes with exact part counts and default-home resolution
++PASS R-3216: failed unsafe and unavailable logging cannot alter launcher or hook delivery
++PASS R-3217: seat memory log names whole shortened and omitted entries without changing stdout
++PASS R-3218: known-bug digest seal is 6000 UTF-16 units
++
++=== build-records ===
++PASS R-2596: a lane build appends one start record under the clone's git folder before pi starts 
++PASS R-2653: a Claude Code build's start record names provider claude-code, its model and a null thinking 
++PASS R-2597: a lane build that succeeds, fails, reaches the ceiling or is stopped appends one end record naming its start 
++PASS R-2598: the end record sums every usage pi wrote in the build's session file, or names why the cost is unknown 
++PASS R-2599: an unwritable build ledger leaves the build's launch and exit code unchanged and names why in one line 
++PASS R-2602: the build-record stderr line names this build's outcome, minutes and cost and its lane's builds so far; an absent class script prints nothing 
++PASS seal: build records live at nana/build-records.jsonl in schema 1 and their stderr lines start pi-worker: build record: 
++
++=== rulings ===
++PASS install places nana-rulings.md in the pi agent dir (link on POSIX, byte-equal copy on win32) 
++PASS install places nana-rulings.md in the pi agent dir (link on POSIX, byte-equal copy on win32) 
++PASS install places nana-rulings.md in the Claude rules folder (link on POSIX, byte-equal copy on win32) 
++PASS install places nana-rulings.md in the Claude rules folder (link on POSIX, byte-equal copy on win32) 
++PASS doctor marks pi nana-rulings.md ✗ when missing, a POSIX copy or a stale win32 copy, and ✓ after install 
++PASS doctor marks pi nana-rulings.md ✗ when missing, a POSIX copy or a stale win32 copy, and ✓ after install 
++PASS doctor marks pi nana-rulings.md ✗ when missing, a POSIX copy or a stale win32 copy, and ✓ after install 
++PASS doctor marks pi nana-rulings.md ✗ when missing, a POSIX copy or a stale win32 copy, and ✓ after install 
++PASS install installs the pi seat guide and uninstall removes its manifest-owned link 
++PASS install-check seat-guide heading matches the injected guide heading 
++PASS doctor recognizes the installed guide and rejects missing, POSIX-copy and stale Windows forms 
++PASS doctor rejects a stale Windows guide copy on every host 
++
++=== map ===
++
++> nana-pi@0.5.0 map
++> node scripts/code-map.mjs --write
++
++docs/code-map.md: 614 modules
++
++=== tree ===
++
++> nana-pi@0.5.0 req:tree
++> node scripts/requirements-tree.mjs --write
++
++requirements tree: 0 problems; rows 2540; features 43
++deliverables: 21 of 23 made and read by code, 21 more parked
++
++=== map-check ===
++
++> nana-pi@0.5.0 map:check
++> node scripts/code-map.mjs --check
++
++code map: 614 modules over scripts, apps/desk, apps/bench, apps/hive, packages/nana-pack/lib, packages/nana-pack/bin, packages/nana-pack/extensions, packages/nana-knowledge/lib, packages/nana-knowledge/bin, packages/nana-knowledge/extensions, packages/nana-stage/lib, packages/nana-stage/extensions, packages/nana-setup/lib, packages/nana-setup/bin, packages/nana-setup/claude/hooks, packages/n

@@ -1,0 +1,37 @@
+68a6327326540d7ee078eec14bc2d62f6ffbedb3
+Mon Oct 19 11:13:27 2026 -0400
+clean-revision: drop the mtime promise from R-1375 (git freshens re-hashed objects)
+
+Round 1 review (Opus, Fable: both LAND, same SHOULD): the scratch `add -A`
+re-hashes every file against a stat-less index, so git "freshens" (touches
+the mtime of, never adds, removes or resizes) an object it would write that
+already exists in the real store reached through the alternates file. A
+clean derivation touches every unchanged blob and tree; a dirty one also
+touches every other, unedited file's blob. No git setting turns freshening
+off, so R-1375's mtime promise did not hold, and the README's "never writes
+the repository" overclaimed too. The existing check's fixture never had an
+unedited file, so it never saw this.
+
+R-1375 reworded to one `shall` dropping the mtime clause: the derivation
+shall leave the repository's git folder with the same entries, each of the
+same size and mode, and run none of its hooks (EARS form stays 0 off-form).
+review-ledger.test.mjs's extended check gives each of its three fixtures
+(freshening, core.splitIndex, the post-index-change hook) a second,
+never-edited committed file, and derives a clean revision then a dirty one
+through each, asserting the entry set and each entry's size/mode are
+unchanged (no mtime comparison) and the hook log stays empty. README's
+review-round paragraph now says derivation adds and removes nothing and
+runs no hook, and that git may refresh re-hashed objects' timestamps.
+
+Verified red-then-green by hand (restored after each): removing the
+core.splitIndex pin and removing the core.hooksPath pin each turn the
+extended check red; skipping the scratch GIT_OBJECT_DIRECTORY override
+(objects land in the real store instead of behind the alternates file)
+turns it red on the dirty case.
+
+Files: REQUIREMENTS.md, packages/nana-pack/README.md,
+packages/nana-pack/tests/review-ledger.test.mjs,
+docs/reviews/clean-revision-2026-10-18/build-brief-3.md.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+

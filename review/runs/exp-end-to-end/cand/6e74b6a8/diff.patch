@@ -1,0 +1,73 @@
+diff --git a/docs/code-map.md b/docs/code-map.md
+index 7a36a1c9..5c1ac148 100644
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@ -4704,8 +4704,8 @@ The pi extension pack, the knowledge pull, the staged-block layer and the setup
+ - **errors** — failed checks or per-case time limits exit nonzero; unexpected fixture failures throw.
+ - **callers** — —
+ - **callees** — `packages/nana-pack/bin/brief-check.mjs`, `packages/nana-pack/bin/pi-worker.mjs`, `packages/nana-pack/bin/worker-config.mjs`, `packages/nana-pack/lib/claude-review-config.mjs`, `packages/nana-pack/lib/lane-watcher-child.mjs`, `packages/nana-pack/tests/fake-pi.mjs`, `packages/nana-pack/tests/process-tree-helper.mjs`, `packages/nana-pack/tests/tmp-dir.mjs`, `scripts/runtime-measure.mjs`
+-- **unresolved launches** — line 170: spawnSync · line 210: spawn · line 402: spawn · line 876: spawn · line 905: spawn · line 908: spawn
+-- **repo-code launches** — line 759: spawn
++- **unresolved launches** — line 170: spawnSync · line 210: spawn · line 403: spawn · line 878: spawn · line 907: spawn · line 910: spawn
++- **repo-code launches** — line 761: spawn
+ 
+ ### `packages/nana-pack/tests/worker-lane.test.mjs`
+ 
+diff --git a/docs/reviews/signal-test-race-2026-11-01/build-4-load.txt b/docs/reviews/signal-test-race-2026-11-01/build-4-load.txt
+index 51ae70bb..8b393ffc 100644
+--- a/docs/reviews/signal-test-race-2026-11-01/build-4-load.txt
++++ b/docs/reviews/signal-test-race-2026-11-01/build-4-load.txt
+@@ -1,7 +1,7 @@
+ # Build 4 CPU-load probe
+ 
+-- Cause: a missed R-2693 delivery retried without stopping its worker. In the small-builder case, `WC_HOLD_FILE` named a file nobody creates, so fake pi waited until the 10-second wall-clock ceiling. CI run 41367446804 killed the test file after 21.2 seconds, during R-2693; the earlier macOS run failed an assertion instead. Each miss now sends SIGTERM immediately, and the unused hold-file setup is gone.
+-- Suspect (a) ruled out: startupSignalCase signals only the pi-worker child. For cleanup, the small pi fixture is detached and its pid is its group id; the larger fake Claude fixture is not detached, so the negative-pid group lookup misses and fallback kills only its pid. Neither targets the test process.
++- Cause: `stopFixtureBuilder` can read an empty pid file before fake Claude writes its pid. `Number("")` is 0, so `process.kill(-0, "SIGKILL")` targets the test process group. The reviewer places this during R-2692 cleanup, before R-2693, in CI run 41367446804.
++- The small fake pi waits for its configured `WC_HOLD_FILE` to exist. The startup signal case keeps that builder held until pi-worker handles the signal; a missed attempt still sends SIGTERM.
+ - Before fix: worker-claude test under four `yes > /dev/null` CPU loaders — 10 passed, 0 failed.
+ - After fix: worker-claude test under four `yes > /dev/null` CPU loaders — 10 passed, 0 failed.
+ - The R-2693 assertion is unchanged. No product code changed.
+diff --git a/docs/reviews/signal-test-race-2026-11-01/build-5-probe.txt b/docs/reviews/signal-test-race-2026-11-01/build-5-probe.txt
+new file mode 100644
+index 00000000..385de5e6
+--- /dev/null
++++ b/docs/reviews/signal-test-race-2026-11-01/build-5-probe.txt
+@@ -0,0 +1,3 @@
++Probe: empty pid file, each caller is detached into its own process group.
++old: exit=null signal=SIGKILL; stdout=""; stderr=""
++new: exit=0 signal=none; stdout="guard returned without signaling"; stderr=""
+diff --git a/docs/sessions/2026-10.md b/docs/sessions/2026-10.md
+index 4f2f6048..a07e2bd6 100644
+--- a/docs/sessions/2026-10.md
++++ b/docs/sessions/2026-10.md
+@@ -12,7 +12,7 @@ Spend served the current priority (since 2026-10-27). The seat memory push plan
+ 
+ ## 2026-11-01 — signal tests wait for the state they name
+ 
+-Spend served the current priority (since 2026-10-27) by keeping main and lane CI green. Three signal checks failed now and then on hosted macOS and Ubuntu runners, costing re-runs and delayed lands on 2026-11-01. In each, the signal raced the state its row names: a fake build finished before the "before the builder starts" signal, or a child had not yet installed its handler. R-2693 and the locked-suite check now wait for a marker the fixture writes at that state, and the small fake builder is held until signalled. Round 1 caught that a wait added to R-2720 and R-2721 broke R-2721 on Windows and did not match R-2720's Ubuntu failure, which kept a lane lock; build 2 reverted that region, and the lock case is a known bug. No assertion was loosened and no timeout raised; no product code changed. Both test files passed ten runs in a row locally. Build 4's macOS kill came from missed startup-signal retries waiting on a fake pi hold file nobody wrote; each miss now stops its worker immediately.
++Spend served the current priority (since 2026-10-27) by keeping main and lane CI green. Three signal checks failed now and then on hosted macOS and Ubuntu runners, costing re-runs and delayed lands on 2026-11-01. In each, the signal raced the state its row names: a fake build finished before the "before the builder starts" signal, or a child had not yet installed its handler. R-2693 and the locked-suite check now wait for a marker the fixture writes at that state, and the small fake builder is held until signalled. Round 1 caught that a wait added to R-2720 and R-2721 broke R-2721 on Windows and did not match R-2720's Ubuntu failure, which kept a lane lock; build 2 reverted that region, and the lock case is a known bug. No assertion was loosened and no timeout raised; no product code changed. Both test files passed ten runs in a row locally. Build 4's CI kill was likely pid 0 from an empty fake-Claude pid file during R-2692 cleanup; the load runs did not prove a cause. The small fake pi now waits on a configured hold file until signalled.
+ 
+ ## 2026-11-01 — Windows tests wait for their own children before cleanup
+ 
+diff --git a/packages/nana-pack/tests/worker-claude.test.mjs b/packages/nana-pack/tests/worker-claude.test.mjs
+index 0a9494ad..03c4de14 100644
+--- a/packages/nana-pack/tests/worker-claude.test.mjs
++++ b/packages/nana-pack/tests/worker-claude.test.mjs
+@@ -257,6 +257,7 @@ const groupAlive = (pid) => {
+ const stopFixtureBuilder = () => {
+ 	if (process.platform === "win32" || !fs.existsSync(PID_FILE)) return;
+ 	const pid = Number(fs.readFileSync(PID_FILE, "utf8"));
++	if (!Number.isSafeInteger(pid) || pid <= 0) return;
+ 	try { process.kill(-pid, "SIGKILL"); } catch { try { process.kill(pid, "SIGKILL"); } catch {} }
+ };
+ const selectedBriefLine = (stderr) => stderr.split(/\r?\n/).find((line) => line.startsWith("pi-worker: lane refused:") || line.startsWith("pi-worker: precedent:")) ?? null;
+@@ -596,7 +597,8 @@ const startupSignalCase = async ({ signal, laneSize = "larger" }) => {
+ 		removeArtifacts(); fs.rmSync(LOCK, { force: true });
+ 		const root = caseTemp(`startup-${laneSize}-${signal.toLowerCase()}-${attempt}`);
+ 		const marker = laneSize === "small" ? PI_MARKER : PID_FILE;
+-		const run = startWorker({ extra: ["--lane-size", laneSize, "--max-secs", "10", "--stall-secs", "10"], env: tempEnv(root, { WC_SLEEP_MS: "10000" }) });
++		const holdFile = path.join(root, "hold-builder");
++		const run = startWorker({ extra: ["--lane-size", laneSize, "--max-secs", "10", "--stall-secs", "10"], env: tempEnv(root, { WC_SLEEP_MS: "10000", WC_HOLD_FILE: holdFile }) });
+ 		const hasTempFile = await waitFor(() => fs.readdirSync(root).length > 0, run.child, STARTUP_SIGNAL_READY_LIMIT_MS);
+ 		const startedBeforeSignal = fs.existsSync(marker);
+ 		const delivered = hasTempFile && !startedBeforeSignal;

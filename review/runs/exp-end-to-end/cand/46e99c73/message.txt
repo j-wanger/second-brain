@@ -1,0 +1,17 @@
+46e99c73c259231fd80facef7cfbc5216f56bdcc
+Tue Nov 10 04:46:38 2026 -0500
+Wait for bounded check relays to exit before finishing a stop
+
+R-4006: bound stop completion with the existing relay grace and backstop,
+preserve relay exit failures in lane-check end records, and send SIGTERM
+before a forced async relay kill.
+
+Callers updated: lane-checks runCheck, clean status and base-check handling
+carry the new optional relayExitError; pi-worker already awaits checkLane.
+
+Keep fixture action errors when cleanup also fails. Extend stop coverage
+to delayed and over-bound relay exits and all observable Windows parents.
+
+Validation: lane-checks, pi-launch-limits, worker-lane, watchdog-exit,
+map:check, readme:check, requirements-trace, check:lane and install-check pass.
+

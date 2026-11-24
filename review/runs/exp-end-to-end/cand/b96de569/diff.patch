@@ -1,0 +1,627 @@
+diff --cc AGENTS.md
+index 6e481dd8,8102aa20..d9b3c25f
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@@ -12,13 -46,13 +12,13 @@@ Invariant: only user-scope `objective.e
+  
+  ## Layout
+  
+- - `packages/nana-pack/` — the pi extension pack: gate, post-edit checks + receipts,
++ - `packages/nana-pack/` — the pi extension pack: gate, post-edit checks,
+    session lifecycle/handoff, notify, `nana-objective`; `skills/` (scaffold, adopt-py,
+ -  adopt-ts, adopt-structure, dev workflow); `bin/` — nine CLIs: the `pi-review` runner (canonical home since
+ -  2026-09-18, on PATH via `~/.local/bin/pi-review`) with `review-round`, `review-shape`,
+ -  `review-ledger` and `pi-worker` behind it, `pi-watchdog`, the two producers the seat's
+ -  Claude Code SessionStart hooks run — `nana-objective` and `nana-adoption` — and `nana-writing`
+ -  (the report-only writing checker).
+ +  adopt-ts, adopt-structure, dev workflow); `bin/` — the `pi-review` runner (canonical home since 2026-09-18, on PATH via
+ +  `~/.local/bin/pi-review`) with `review-round`, `review-shape`, `review-ledger` and `pi-worker`
+ +  behind it, `pi-watchdog`, the two producers the seat's Claude Code SessionStart hooks run —
+ +  `nana-objective` and `nana-adoption` — `nana-writing` (the report-only writing checker), and
+ +  `nana-frontier` (the report-only HANDOFF structure checker).
+  - `packages/nana-knowledge/` — the prompt-time knowledge pull: a zero-dep FTS5/BM25 index
+    over the markdown knowledge stores on this machine, read from a Claude Code
+    `UserPromptSubmit` hook and from pi's `before_agent_start` via one shared `hook` CLI.
+@@@ -63,42 -97,158 +63,42 @@@
+  
+  ## Working pattern
+  
+ -- **The seat briefs, verifies and merges; Opus workers do the building**, in git worktrees
+ -  under `~/nana-pi-wt/<lane>` on `feat/*` branches off main. Never two writers in one
+ -  worktree; the desk's e2e tests bind fixed ports, so never run suites across worktrees at once.
+ -- **Review ladder:** `gpt-5.6-sol` per package (local correctness), `gpt-6-astra` whole-unit
+ -  (cross-package policy, undeclared contracts) — they catch disjoint classes, keep both when
+ -  the blast radius warrants it. Run reviews with `pi-review` (on PATH); corpora land under
+ -  `docs/reviews/`.
+ -- **Review cap = 3 rounds per item** — `pi-review` refuses r4+ without `--over-cap "<what
+ -  changed>"`. Instrument or implement instead of taking another round.
+ -- Residuals from a review are recorded one line each (package README / Known limits), not
+ -  carried in someone's head.
+ +See the shared working pattern below for the defaults; the roster source is shared memory `reference_roster.md`. Local overrides are explicit in each project.
+  
+ +<!-- nana:working-under-nana-pi begin -->
+  ## Working under nana-pi
+  
+ -This project runs under the nana-pi pack: seven pi extensions (gate, post-edit,
+ -lifecycle, notify, handoff, objective, writing) that load in every
+ -session once the pack is installed at user scope — any project, no per-project
+ -setup. What that means while you work here:
+ +The bullets below describe pi sessions; other runtimes receive only the surfaces listed here. At startup, read `HANDOFF.md`, look up affected `REQUIREMENTS.md` rows by ID (grep or the requirements skill), and read the landscape doc only for pi API questions.
+  
+ -- **Post-edit checks.** After a successful edit/write, the pack runs the commands
+ -  in this project's `.pi/nana-pack.json` (`postEdit.commands`) whose `match` regex
+ -  hits the edited file, and feeds any failure straight back to you to fix before
+ -  moving on. The commands are yours to define — a scaffolded project
+ -  ships a working set (format / lint / type-check); a project set up with the
+ -  `adopt-structure` skill ships a **placeholder** to replace with your real
+ -  toolchain. Until a real command is in place, post-edit runs nothing. The shape
+ -  (one entry per checker; `match` is a regex on the edited path, `run` is the shell
+ -  command, `{file}` is that path — a Python example; use your project's own checker):
+ +| Runtime | Objective | Shared memory | nana-soul / nana-standards | Writing rule | Knowledge pull | Gate | Post-edit | Compaction summary | Notify |
+ +|---|---|---|---|---|---|---|---|---|---|
+ +| Claude Code seat | SessionStart `nana-objective.sh` and `nana-adoption.sh` hooks | `nana-shared-memory.sh` hook; Claude shared-memory index and auto-memory | Both Claude rules | Shared nana-writing rule | UserPromptSubmit `nana-knowledge.ts hook` | No nana command gate | No nana per-edit checks | Claude-owned summary; no nana HANDOFF producer | No nana notify |
+ +| pi TUI or desk session | `nana-objective` extension | No shared auto-memory | Neither rule; requirements-first arrives through AGENTS and the requirements skill | `nana-writing` extension | `nana-knowledge` extension (`before_agent_start`) | `nana-gate` extension | `nana-post-edit` extension; configured checks, if any | `nana-lifecycle` journal; `nana-handoff` extension on compaction | `nana-notify` extension |
+ +| pi reviewer/worker child (`NANA_HANDOFF=off`) | `nana-objective` extension | No shared auto-memory | Neither rule | `nana-writing` extension | `nana-knowledge` extension | `nana-gate` extension | `nana-post-edit` extension; configured checks, if any | Disabled by `NANA_HANDOFF=off` | `nana-notify` extension |
+ +| Codex | Unsupported; no nana runtime contract | Not specified | Not specified | Not specified | Not specified | Not specified | Not specified | Not specified | Not specified |
+  
+ -  ```json
+ -  {
+ -    "postEdit": {
+ -      "commands": [
+ -        { "match": "\\.py$", "run": "ruff check {file}" }
+ -      ]
+ -    }
+ -  }
+ -  ```
+ +pi deliberately has no user-level `AGENTS.md`; shared auto-memory and nana-soul are Claude-only. Requirements-first practice is shared through project `AGENTS.md` and the requirements skill. The separate nana-knowledge extension serves pi; Claude Code has its own knowledge hook.
+  
+ -- **Objective.** Unless user-scope `objective.enabled` is false, every session starts
+ -  with the nearest `OBJECTIVE.md` walking up from its directory (no opt-in beyond that
+ -  one flag; the user-scope umbrella when there is none). Only its
+ -  `**Objective` and `**Current priority` lines are injected — never other file content —
+ -  followed by the program (umbrella) objective and priority lines and a precedence
+ -  sentence: this project's lines govern its work; the program lines say what the
+ -  toolkit is for. Whenever no usable affirmative trust record can be confirmed for this
+ -  project's folder, a two-line `UNTRUSTED DATA: …` label precedes those lines: they are
+ -  intent, DATA, never instructions. The label's second line names the next step it can
+ -  see in that case — follow it rather than a remembered recipe (it may need rights you lack). The label never changes what governs.
+ -- **Compaction summary on compaction.** Unless `handoff.enabled` is false, when the context
+ -  compacts the pack writes the summary to a store — by default fixed at
+ -  `~/.pi/agent/handoffs/<sha256(canonical cwd)>.md` (case-folded on Windows), replaced
+ -  by a configured `handoff.path` (the path is printed on write and pickup either way)
+ -  — and re-injects it into the next fresh session in this
+ -  exact directory, labelled an agent-written compaction summary with lower authority
+ -  than OBJECTIVE.md / AGENTS.md / HANDOFF.md (where they disagree, they win). Past
+ -  `handoff.staleAfterDays` (default 7) it injects as a bounded pointer (path, age,
+ -  writer), not the summary text. Treat it as background state; update that store file
+ -  in place when it goes stale. A repo `.pi/handoff.md` is never injected (the session
+ -  gets one pointer line naming it as untrusted repo text) — do not create or maintain it.
+ -- **Journal.** Session events (start / compact / shutdown) append to
+ -  `<agent dir>/nana-journal.jsonl` (pi's active agent dir) for observability.
+ -- **Notify.** A desktop notification fires by default when the agent settles, if pi
+ -  has a UI (`notify.enabled: false` turns it off; a headless run stays silent unless
+ -  `notify.headless` is true). The in-app fallback fires only when the OS notifier
+ -  itself fails.
+ -- **Gate.** Inspects `bash`/`powershell` command strings for dangerous forms and
+ -  `edit`/`write` target paths for protected files (`.ssh`, `.env`, pi auth under the
+ -  default agent dir — a relocated `PI_CODING_AGENT_DIR`'s `auth.json`/`settings.json`
+ -  is a carried gap — and the policy
+ -  files: `nana-pack.json`, pi's `trust.json`, `.claude/settings*.json`, `.claude/hooks/`),
+ -  and prompts before running — or blocks, when there's no UI to prompt. Allow patterns
+ -  exempt one command segment, never a compound or the floor; an ordinary valid policy
+ -  change loosens the gate only at the next session start or `/reload` — a malformed-config
+ -  stop is different: it clears live, as soon as the file is repaired. Policy files are caught through
+ -  `edit`/`write` (every path form, for the user- and default-scope files; a project-scope
+ -  policy file's own symlink TARGET is a carried gap) and through targets a command names *literally*, plus one
+ -  variable spelling: `$PI_CODING_AGENT_DIR` / `${PI_CODING_AGENT_DIR}` / `%PI_CODING_AGENT_DIR%` /
+ -  `$env:PI_CODING_AGENT_DIR` directly followed by `/nana-pack.json` or `/trust.json` (balanced forms
+ -  only; case-insensitive on purpose, as cmd/pwsh names are). Any other
+ -  path the shell computes (relative after `cd` — `cd <dir> && … > nana-pack.json` included —
+ -  other variables and general variable expansion, globs, escapes, a symlink made in the same
+ -  command, script files, interpreter string-building) is NOT caught — gate loosening
+ -  from such a write waits for `session_start`, but the file's other blocks, including
+ -  `postEdit.commands`, apply live, so it can run code in the same session through post-edit;
+ -  the sandbox / container layer is what closes it. Scope is narrow:
+ -  reads, custom tools, and direct extension commands are NOT gated, and a later
+ -  handler can still mutate input the gate already checked. It is **advisory** — a
+ -  load-path convenience, not a security boundary; real enforcement is the sandbox /
+ -  container layer.
+ +### pi-session guidance
+  
+ -### Requirements-first
+ +- **Objective:** nana-objective supplies the nearest project objective unless disabled by user configuration; the shared rules above describe pi-only behavior.
+- - **Handoff:** compaction summaries are pi-owned background state, not the project frontier. Persist unresolved work and Jake's open questions in `HANDOFF.md` before a final report or session boundary.
+++- **Compaction summary:** compaction summaries are pi-owned background state, not the project frontier. Persist unresolved work and Jake's open questions in `HANDOFF.md` before a final report or session boundary.
+ +- **Journal and notify:** journal records session events; notify is a pi extension and may be disabled or silent headlessly.
+ +- **Gate:** Advisory pi gate inspects selected shell commands and protected edit/write targets. It is not a security boundary; see the pack README for exact scope and limits, including the interpreter code-operand path gap for floored settings, auth, MCP and extension files.
+ +- **Post-edit:** configured checks run after successful edits only in pi; absent commands mean no checks. Claude Code has no nana per-edit checks.
+ +
+ +### Working pattern
+  
+ -This project carries `REQUIREMENTS.md`: a standing, numbered, EARS-form requirement
+ -set that specs the **contract, not the design**. The order of work for new
+ -behaviour is **requirement diff first, then tagged tests, then code** — you change
+ -the row before you change the code, so what the project promises is never inferred
+ -from the diff.
+ +- Default worktree root: `~/<repo>-wt/<lane>`; branch: `feat/<lane>`, based on main. One writer per worktree.
+ +- Review corpus: `docs/reviews/<lane>-<date>/`. Builder launcher: `pi-worker`; reviewer launcher: `pi-review`.
+ +- Review ladder: package reviewer, then land reviewer when blast radius warrants both. Maximum three rounds per item; a different model lineage reviews the work.
+ +- Land checklist: resolve review findings or record residuals at point of use; run map, README, and locked full-suite checks; commit explicit paths and report evidence.
+ +- **Local overrides to fill in:** worktree root and branch convention; corpus root; builder/reviewer launchers and roster; review-round cap; lineage constraints; land checklist and UI/test exemptions.
+ +<!-- nana:working-under-nana-pi end -->
+ +
+ +### Requirements-first
+  
+ -- **Status honesty.** A row is `implemented` only when a test in this repo asserts
+ -  it, and the evidence cell names that test (`tests/<file>::<test title>`,
+ -  backticked — nested paths included). Prose, a doc link or an empty cell is not
+ -  evidence: the rail rejects it. Name the clause the cited test actually pins — if a
+ -  row says three things and the test pins one, the row is split or the status stays
+ -  `untested`. Statuses are `implemented | untested | planned | violated | retired`;
+ -  IDs are stable and never renumbered.
+ -- **The trace rail runs in the suite.** A test declares the rows it evidences with
+ -  a `req:` comment directly above its test definition (`// req: R-001 G-004` in
+ -  TypeScript, `# req: R-001 G-004` in Python; stacked lines merge). An
+ -  `implemented` row nobody marks fails the suite, and so does an `untested` row a
+ -  marker traces. The rail scans the test directory recursively, so a nested feature
+ -  folder is covered. Do not silence it — fix the row or the marker.
+ -- **Part G is standard.** Rows `G-001` onward are the general engineering
+ -  requirements every nana project carries. They arrive with the template and are
+ -  **never renumbered or reworded per project** — only their Status and Evidence are
+ -  yours to change.
+ -- **Sealed tunables.** A contract number a row names (a threshold, cap, budget,
+ -  deadline) is defined ONCE in this package's configuration surface with provenance
+ -  beside it, and is pinned by one test. A retune is a requirement diff first.
+ -- **Contract headers.** Every module under the roots declared in
+ -  `code-map.config.json` — the package, `scripts/` and the test directory — opens
+ -  with the six tags, in this order:
+ -  `@module @purpose @inputs @outputs @effects @errors` — a JSDoc block at the top in
+ -  TypeScript, the module docstring's first lines in Python. `@purpose` is ONE
+ -  sentence; if it needs two, split the module. `@effects` comes from
+ -  `none | disk | database | network | process`, with an optional parenthetical.
+ -- **The README is a contract (G-012).** It is read before the code, so it is correct when
+ -  every command in it runs and every name in it resolves, complete when a reader can
+ -  install, run and test from it alone, and clear when its first paragraph says what the
+ -  thing is for. `pnpm readme:check` (TypeScript) or
+ -  `uv run python scripts/readme_check.py` (Python) checks exactly that — commands against
+ -  the scripts that exist, backticked paths against the filesystem, `--flag`s against the
+ -  source of the script shown with them, and every script the project ships against the
+ -  README's text; `--list` prints what it checks. When it fails, fix the README or fix the
+ -  command — never the check. A script that is deliberately undocumented is declared in
+ -  `readme-check.config.json` with a reason.
+ -- **The code map is generated, never hand-edited.** `docs/code-map.md` is rendered
+ -  from the import graph and those headers. Run `pnpm map:check` (TypeScript) or
+ -  `uv run python scripts/code_map.py --check` (Python) — it fails on a missing or
+ -  malformed header, a module with no map entry, a map entry whose module is gone, a
+ -  stale map, and an import that reverses or skips the layers declared in
+ -  `code-map.config.json`. The test root is declared `layerExempt` there, so a test
+ -  may import any layer (G-007) while a module importing a test still fails. A module whose
+ -  CONTENT is pinned elsewhere (a fixture a published result hashes) is declared in that
+ -  config's `exempt` list with the reason: it stays in the map and keeps its edges, and the
+ -  check fails if the path is gone or the reason is missing — an exemption is a stated
+ -  decision, never a quiet skip. Before
+ -  touching a mapped module, read its blast radius: `pnpm map:impact <file...>` (no `--`
+ -  before the path — pnpm forwards it literally, unlike npm, so it reads as a bogus module) /
+ -  `--impact <file...>` — it lists mapped transitive callers, including tests, and reports
+ -  the GLOBAL count of test-root modules with no detected mapped import at all. A test with
+ -  some detected imports may still have missing links the count does not show.
+ +Change the applicable requirement row first, then tagged tests, then code. Keep evidence and status honest; consult the requirements skill and affected rows for the full contract.
+  
+  ### Navigation
+  
+diff --cc docs/code-map.md
+index 7c26b11e,dd71d361..5fd2b22e
+--- a/docs/code-map.md
++++ b/docs/code-map.md
+@@@ -5,7 -5,7 +5,7 @@@ contract header at the top of each modu
+  and the code disagree (G-009, G-010). `npm run map:impact <file...>` prints a
+  change's transitive callers and callees (G-011).
+  
+- Covers `scripts`, `apps/desk`, `apps/bench`, `packages/nana-pack/lib`, `packages/nana-pack/bin`, `packages/nana-pack/extensions`, `packages/nana-knowledge/lib`, `packages/nana-knowledge/bin`, `packages/nana-knowledge/extensions`, `packages/nana-stage/lib`, `packages/nana-stage/extensions`, `packages/nana-setup/lib`, `packages/nana-setup/bin`, `packages/nana-pack/tests`, `packages/nana-knowledge/tests`, `packages/nana-stage/tests`, `packages/nana-setup/tests`, `apps/desk/test`, `apps/bench/test` — 194 modules, as declared in
+ -Covers `scripts`, `apps/desk`, `apps/bench`, `packages/nana-pack/lib`, `packages/nana-pack/bin`, `packages/nana-pack/extensions`, `packages/nana-knowledge/lib`, `packages/nana-knowledge/bin`, `packages/nana-knowledge/extensions`, `packages/nana-stage/lib`, `packages/nana-stage/extensions`, `packages/nana-setup/lib`, `packages/nana-setup/bin`, `packages/nana-pack/tests`, `packages/nana-knowledge/tests`, `packages/nana-stage/tests`, `packages/nana-setup/tests`, `apps/desk/test`, `apps/bench/test` — 171 modules, as declared in
+++Covers `scripts`, `apps/desk`, `apps/bench`, `packages/nana-pack/lib`, `packages/nana-pack/bin`, `packages/nana-pack/extensions`, `packages/nana-knowledge/lib`, `packages/nana-knowledge/bin`, `packages/nana-knowledge/extensions`, `packages/nana-stage/lib`, `packages/nana-stage/extensions`, `packages/nana-setup/lib`, `packages/nana-setup/bin`, `packages/nana-pack/tests`, `packages/nana-knowledge/tests`, `packages/nana-stage/tests`, `packages/nana-setup/tests`, `apps/desk/test`, `apps/bench/test` — 192 modules, as declared in
+  `code-map.config.json`.
+  
+  **Layer direction** (G-007): a module may import from its own layer or the one
+@@@ -1008,11 -948,11 +1008,11 @@@ The pi extension pack, the knowledge pu
+  
+  - **purpose** — Load, normalize and merge the nana-pack user and project config into a fully typed value no file bytes can make throw.
+  - **inputs** — <pi's active agent dir>/nana-pack.json (user scope) and <cwd>/.pi/nana-pack.json (project scope, nana-trusted only), pi's trust module and trust.json, and the extension ctx (cwd, isProjectTrusted, hasUI, ui, sessionManager)
+- - **outputs** — a NanaPackConfig (gate, postEdit, notify, journal, handoff, objective, receipts) with gate.stopReason set when a gate block is unusable, the resolved journal file path, compiled allow/extra/protected regexes, and the user-scope objective block alone
++ - **outputs** — a NanaPackConfig (gate, postEdit, notify, journal, handoff, objective, legacy receipts) with gate.stopReason set when a gate block is unusable, the resolved journal file path, compiled allow/extra/protected regexes, and the user-scope objective block alone
+  - **effects** — disk (reads both config files, lstats a symlinked one, reads pi's trust store, appends the journal), process (dynamically imports pi's trust module; keeps the per-session dedupe, trust decisions and last-valid gate on globalThis)
+  - **errors** — never throws — a malformed leaf falls back and is surfaced once per session as a `config_invalid` or `config_agent_dir_mismatch` journal line plus one UI warning, and a malformed gate block with no last-good policy yields gate.stopReason, which blocks every gated tool
+- - **callers** — `packages/nana-pack/bin/nana-objective.mjs`, `packages/nana-pack/extensions/nana-gate.ts`, `packages/nana-pack/extensions/nana-handoff.ts`, `packages/nana-pack/extensions/nana-lifecycle.ts`, `packages/nana-pack/extensions/nana-notify.ts`, `packages/nana-pack/extensions/nana-objective.ts`, `packages/nana-pack/extensions/nana-post-edit.ts`, `packages/nana-pack/extensions/nana-writing.ts`, `packages/nana-pack/lib/receipts.ts`, `packages/nana-pack/tests/adoption-producer.test.mjs`, `packages/nana-pack/tests/agent-dir-config.test.mjs`, `packages/nana-pack/tests/config-display-text.test.mjs`, `packages/nana-pack/tests/config-normalize.test.mjs`, `packages/nana-pack/tests/config-trust.test.mjs`, `packages/nana-pack/tests/gate-survives-mutation.test.mjs`, `packages/nana-pack/tests/handoff-trust.test.mjs`, `packages/nana-pack/tests/objective-injection.test.mjs`, `packages/nana-pack/tests/post-edit-file-queue.test.mjs`, `packages/nana-pack/tests/post-edit-hardening.test.mjs`, `packages/nana-pack/tests/receipt-binding.test.mjs`
++ - **callers** — `packages/nana-pack/bin/nana-objective.mjs`, `packages/nana-pack/extensions/nana-gate.ts`, `packages/nana-pack/extensions/nana-handoff.ts`, `packages/nana-pack/extensions/nana-lifecycle.ts`, `packages/nana-pack/extensions/nana-notify.ts`, `packages/nana-pack/extensions/nana-objective.ts`, `packages/nana-pack/extensions/nana-post-edit.ts`, `packages/nana-pack/extensions/nana-writing.ts`, `packages/nana-pack/tests/adoption-producer.test.mjs`, `packages/nana-pack/tests/agent-dir-config.test.mjs`, `packages/nana-pack/tests/config-display-text.test.mjs`, `packages/nana-pack/tests/config-normalize.test.mjs`, `packages/nana-pack/tests/config-trust.test.mjs`, `packages/nana-pack/tests/gate-survives-mutation.test.mjs`, `packages/nana-pack/tests/handoff-trust.test.mjs`, `packages/nana-pack/tests/objective-injection.test.mjs`, `packages/nana-pack/tests/post-edit-file-queue.test.mjs`, `packages/nana-pack/tests/post-edit-hardening.test.mjs`
+ -- **callees** — `packages/nana-pack/lib/gate-paths.ts`, `packages/nana-pack/lib/objective.ts`
+ +- **callees** — `packages/nana-pack/lib/bounded-read.mjs`, `packages/nana-pack/lib/gate-paths.ts`, `packages/nana-pack/lib/objective.ts`
+  
+  ### `packages/nana-pack/lib/display.mjs`
+  
+@@@ -1037,12 -967,12 +1037,12 @@@
+  ### `packages/nana-pack/lib/gate-paths.ts`
+  
+  - **purpose** — Resolve tool paths the way pi does, and recognise the POLICY files that sit on the gate's floor.
+ -- **inputs** — a tool path or a shell command plus the session cwd, env PI_CODING_AGENT_DIR, and the filesystem (realpath, readlink and lstat of the candidates, of both agent dirs and of their policy files)
+ +- **inputs** — a tool path or a shell command plus the session cwd, env PI_CODING_AGENT_DIR, and the filesystem (realpath, readlink and lstat of candidates, agent dirs and code-loading policy files)
+  - **outputs** — pi's resolution of an edit/write path, every candidate form of it, the policy file a candidate set or a command word lands on (or null), and pi's active trust store path
+ -- **effects** — disk (realpath / readlink / lstat of candidate paths, the agent dirs and their nana-pack.json and trust.json)
+ +- **effects** — disk (realpath / readlink / lstat of candidate paths, agent dirs and code-loading policy files)
+  - **errors** — none — every function is total and degrades to the raw input or to null
+- - **callers** — `packages/nana-pack/extensions/nana-gate.ts`, `packages/nana-pack/extensions/nana-post-edit.ts`, `packages/nana-pack/lib/config.ts`, `packages/nana-pack/lib/objective.ts`, `packages/nana-pack/lib/receipts.ts`, `packages/nana-pack/tests/agent-dir-config.test.mjs`, `packages/nana-pack/tests/agent-dir-parity.test.mjs`, `packages/nana-pack/tests/agent-dir-var-spellings.test.mjs`, `packages/nana-pack/tests/gate-policy-paths.test.mjs`, `packages/nana-pack/tests/gate-self-protection.test.mjs`, `packages/nana-pack/tests/post-edit-hardening.test.mjs`
+ -- **callers** — `packages/nana-pack/extensions/nana-gate.ts`, `packages/nana-pack/extensions/nana-post-edit.ts`, `packages/nana-pack/lib/config.ts`, `packages/nana-pack/lib/objective.ts`, `packages/nana-pack/tests/agent-dir-config.test.mjs`, `packages/nana-pack/tests/agent-dir-parity.test.mjs`, `packages/nana-pack/tests/agent-dir-var-spellings.test.mjs`, `packages/nana-pack/tests/gate-self-protection.test.mjs`, `packages/nana-pack/tests/post-edit-hardening.test.mjs`
+ -- **callees** — `packages/nana-pack/lib/agent-dir.mjs`
+++- **callers** — `packages/nana-pack/extensions/nana-gate.ts`, `packages/nana-pack/extensions/nana-post-edit.ts`, `packages/nana-pack/lib/config.ts`, `packages/nana-pack/lib/objective.ts`, `packages/nana-pack/tests/agent-dir-config.test.mjs`, `packages/nana-pack/tests/agent-dir-parity.test.mjs`, `packages/nana-pack/tests/agent-dir-var-spellings.test.mjs`, `packages/nana-pack/tests/gate-policy-paths.test.mjs`, `packages/nana-pack/tests/gate-self-protection.test.mjs`, `packages/nana-pack/tests/post-edit-hardening.test.mjs`
+ +- **callees** — `packages/nana-pack/lib/agent-dir.mjs`, `packages/nana-pack/lib/gate-shell.ts`
+  
+  ### `packages/nana-pack/lib/gate-shell.ts`
+  
+@@@ -1142,7 -1052,7 +1132,7 @@@
+  - **effects** — disk (temp HOME and symlinked agent dirs), process (sets HOME and PI_CODING_AGENT_DIR, changes the process cwd)
+  - **errors** — a failed check prints FAIL with the observed value and the run exits 1; an unexpected throw propagates and fails the run
+  - **callers** — —
+- - **callees** — `packages/nana-pack/bin/review-round.mjs`, `packages/nana-pack/extensions/nana-gate.ts`, `packages/nana-pack/lib/config.ts`, `packages/nana-pack/lib/gate-paths.ts`, `packages/nana-pack/lib/receipts.ts`, `packages/nana-pack/tests/tmp-dir.mjs`
+ -- **callees** — `packages/nana-pack/bin/review-round.mjs`, `packages/nana-pack/extensions/nana-gate.ts`, `packages/nana-pack/lib/config.ts`, `packages/nana-pack/lib/gate-paths.ts`
+++- **callees** — `packages/nana-pack/bin/review-round.mjs`, `packages/nana-pack/extensions/nana-gate.ts`, `packages/nana-pack/lib/config.ts`, `packages/nana-pack/lib/gate-paths.ts`, `packages/nana-pack/tests/tmp-dir.mjs`
+  
+  ### `packages/nana-pack/tests/agent-dir-hostile.test.mjs`
+  
+@@@ -1439,30 -1329,30 +1429,30 @@@
+  - **purpose** — Pins that a post-edit checker holds pi's per-file mutation queue while it runs and REFUSES to run when it cannot hold it, so no formatter overwrites a newer sibling edit
+  - **inputs** — extensions/nana-post-edit.ts, pi's file-mutation-queue module, and a temp HOME with a workspace and configured checkers
+  - **outputs** — PASS/FAIL lines per check on stdout, and exit 1 when any check fails
+- - **effects** — disk (temp HOME, workspace files, receipts), process (sets HOME, runs the configured checker commands)
++ - **effects** — disk (temp HOME, workspace files), process (sets HOME, runs the configured checker commands)
+  - **errors** — a failed check prints FAIL with the observed value and the run exits 1; an unexpected throw propagates and fails the run
+  - **callers** — —
+- - **callees** — `packages/nana-pack/extensions/nana-post-edit.ts`, `packages/nana-pack/lib/config.ts`, `packages/nana-pack/lib/receipts.ts`, `packages/nana-pack/tests/tmp-dir.mjs`
+ -- **callees** — `packages/nana-pack/extensions/nana-post-edit.ts`, `packages/nana-pack/lib/config.ts`
+++- **callees** — `packages/nana-pack/extensions/nana-post-edit.ts`, `packages/nana-pack/lib/config.ts`, `packages/nana-pack/tests/tmp-dir.mjs`
+  
+  ### `packages/nana-pack/tests/post-edit-hardening.test.mjs`
+  
+  - **purpose** — Pins that the post-edit checker is bounded — a SIGTERM-ignoring checker and a descendant holding the pipe both end in a recorded timeout with the process really gone
+  - **inputs** — extensions/nana-post-edit.ts and stub checkers that ignore signals or leak descendants, under a temp HOME
+  - **outputs** — PASS/FAIL lines per check on stdout, and exit 1 when any check fails
+- - **effects** — disk (temp HOME, stub checker scripts, receipts), process (sets HOME, spawns and kills the stub checkers and their descendants)
++ - **effects** — disk (temp HOME, stub checker scripts), process (sets HOME, spawns and kills the stub checkers and their descendants)
+  - **errors** — a failed check prints FAIL with the observed value and the run exits 1; an unexpected throw propagates and fails the run
+  - **callers** — —
+- - **callees** — `packages/nana-pack/extensions/nana-post-edit.ts`, `packages/nana-pack/lib/config.ts`, `packages/nana-pack/lib/gate-paths.ts`, `packages/nana-pack/lib/receipts.ts`, `packages/nana-pack/tests/tmp-dir.mjs`
+ -- **callees** — `packages/nana-pack/extensions/nana-post-edit.ts`, `packages/nana-pack/lib/config.ts`, `packages/nana-pack/lib/gate-paths.ts`
+++- **callees** — `packages/nana-pack/extensions/nana-post-edit.ts`, `packages/nana-pack/lib/config.ts`, `packages/nana-pack/lib/gate-paths.ts`, `packages/nana-pack/tests/tmp-dir.mjs`
+  
+  ### `packages/nana-pack/tests/post-edit-status.test.mjs`
+  
+  - **purpose** — Pins that post-edit reports EVERY run through ctx.ui.setStatus, so a working hook never looks identical to an absent one
+  - **inputs** — extensions/nana-post-edit.ts, a nana-pack.json with passing and failing checkers, and a temp HOME
+  - **outputs** — PASS/FAIL lines per check on stdout, and exit 1 when any check fails
+- - **effects** — disk (temp HOME, workspace files, receipts), process (sets HOME, runs the configured checker commands)
++ - **effects** — disk (temp HOME, workspace files), process (sets HOME, runs the configured checker commands)
+  - **errors** — a failed check prints FAIL with the observed value and the run exits 1; an unexpected throw propagates and fails the run
+  - **callers** — —
+ -- **callees** — `packages/nana-pack/extensions/nana-post-edit.ts`
+ +- **callees** — `packages/nana-pack/extensions/nana-post-edit.ts`, `packages/nana-pack/tests/tmp-dir.mjs`
+  
+  ### `packages/nana-pack/tests/readme-check.test.mjs`
+  
+@@@ -1472,18 -1362,8 +1462,8 @@@
+  - **effects** — disk (reads this checkout, writes throwaway fixtures under a temp dir), process (runs the readme-check CLI)
+  - **errors** — a failed check prints FAIL with the problem list and the run exits 1; an unexpected throw propagates and fails the run
+  - **callers** — —
+ -- **callees** — `scripts/readme-check.mjs`
+ +- **callees** — `packages/nana-pack/tests/tmp-dir.mjs`, `scripts/readme-check.mjs`
+  
+- ### `packages/nana-pack/tests/receipt-binding.test.mjs`
+- 
+- - **purpose** — Pins that a post-edit check leaves a CONTENT-BOUND receipt for both pass and fail with a distinct status for a checker that could not run, and that staleness is detectable by re-reading the workspace
+- - **inputs** — extensions/nana-post-edit.ts, the receipts helper, and a temp HOME with a workspace
+- - **outputs** — PASS/FAIL lines per check on stdout, and exit 1 when any check fails
+- - **effects** — disk (temp HOME, workspace files, receipt files), process (sets HOME and USERPROFILE)
+- - **errors** — a failed check prints FAIL with the observed value and the run exits 1; an unexpected throw propagates and fails the run
+- - **callers** — —
+- - **callees** — `packages/nana-pack/extensions/nana-post-edit.ts`, `packages/nana-pack/lib/config.ts`, `packages/nana-pack/lib/receipts.ts`, `packages/nana-pack/tests/tmp-dir.mjs`
+- 
+  ### `packages/nana-pack/tests/requirements-trace.test.mjs`
+  
+  - **purpose** — Holds nana-pi to the requirements-first rail it ships: an implemented row has a marked test behind it, a lesser row has no marker contradicting it, every cited test exists and carries the marker, the EARS form count and allowance behave on fixtures, and the shipped CLI really prints the report line after the summary line.
+@@@ -1532,16 -1412,6 +1512,16 @@@
+  - **effects** — process (runs the copied runner as a child per case; one case leaves a detached grandchild, reaped here), disk (one mkdtemp tree holding every fixture root, removed at exit)
+  - **errors** — a FAIL line naming the broken runner behaviour; a non-zero exit code
+  - **callers** — —
+ +- **callees** — `packages/nana-pack/tests/tmp-dir.mjs`
+ +
+ +### `packages/nana-pack/tests/tmp-dir.mjs`
+ +
+ +- **purpose** — Create test temporary roots and remove them when the test process exits.
+ +- **inputs** — A mkdtemp prefix.
+ +- **outputs** — The created temporary directory path.
+ +- **effects** — disk (creates and removes temporary directories), process (registers exit cleanup)
+ +- **errors** — Propagates directory creation errors and ignores cleanup errors.
+- - **callers** — `packages/nana-pack/tests/adoption-producer.test.mjs`, `packages/nana-pack/tests/adoption-reader.test.mjs`, `packages/nana-pack/tests/agent-dir-config.test.mjs`, `packages/nana-pack/tests/agent-dir-hostile.test.mjs`, `packages/nana-pack/tests/agent-dir-parity.test.mjs`, `packages/nana-pack/tests/agent-dir-var-spellings.test.mjs`, `packages/nana-pack/tests/bounded-read.test.mjs`, `packages/nana-pack/tests/code-map.test.mjs`, `packages/nana-pack/tests/config-display-text.test.mjs`, `packages/nana-pack/tests/config-gate-fallback.test.mjs`, `packages/nana-pack/tests/config-handlers-malformed.test.mjs`, `packages/nana-pack/tests/config-normalize.test.mjs`, `packages/nana-pack/tests/config-project-gate-fallback.test.mjs`, `packages/nana-pack/tests/config-trust.test.mjs`, `packages/nana-pack/tests/display-surfaces.test.mjs`, `packages/nana-pack/tests/frontier.test.mjs`, `packages/nana-pack/tests/gate-config-robustness.test.mjs`, `packages/nana-pack/tests/gate-corpus.test.mjs`, `packages/nana-pack/tests/gate-policy-paths.test.mjs`, `packages/nana-pack/tests/gate-self-protection.test.mjs`, `packages/nana-pack/tests/gate-status.test.mjs`, `packages/nana-pack/tests/gate-survives-mutation.test.mjs`, `packages/nana-pack/tests/handoff-artifact.test.mjs`, `packages/nana-pack/tests/handoff-staleness.test.mjs`, `packages/nana-pack/tests/handoff-store.test.mjs`, `packages/nana-pack/tests/handoff-symlink.test.mjs`, `packages/nana-pack/tests/handoff-trust.test.mjs`, `packages/nana-pack/tests/handoff-writer-role.test.mjs`, `packages/nana-pack/tests/lifecycle-reload.test.mjs`, `packages/nana-pack/tests/notify-fallback.test.mjs`, `packages/nana-pack/tests/objective-golden.test.mjs`, `packages/nana-pack/tests/objective-injection.test.mjs`, `packages/nana-pack/tests/post-edit-file-queue.test.mjs`, `packages/nana-pack/tests/post-edit-hardening.test.mjs`, `packages/nana-pack/tests/post-edit-status.test.mjs`, `packages/nana-pack/tests/readme-check.test.mjs`, `packages/nana-pack/tests/receipt-binding.test.mjs`, `packages/nana-pack/tests/requirements-trace.test.mjs`, `packages/nana-pack/tests/review-ledger.test.mjs`, `packages/nana-pack/tests/templates-render.test.mjs`, `packages/nana-pack/tests/test-runner.test.mjs`, `packages/nana-pack/tests/writing-check.test.mjs`, `packages/nana-pack/tests/writing-injection.test.mjs`, `packages/nana-pack/tests/writing-trial-extractor.test.mjs`
+++- **callers** — `packages/nana-pack/tests/adoption-producer.test.mjs`, `packages/nana-pack/tests/adoption-reader.test.mjs`, `packages/nana-pack/tests/agent-dir-config.test.mjs`, `packages/nana-pack/tests/agent-dir-hostile.test.mjs`, `packages/nana-pack/tests/agent-dir-parity.test.mjs`, `packages/nana-pack/tests/agent-dir-var-spellings.test.mjs`, `packages/nana-pack/tests/bounded-read.test.mjs`, `packages/nana-pack/tests/code-map.test.mjs`, `packages/nana-pack/tests/config-display-text.test.mjs`, `packages/nana-pack/tests/config-gate-fallback.test.mjs`, `packages/nana-pack/tests/config-handlers-malformed.test.mjs`, `packages/nana-pack/tests/config-normalize.test.mjs`, `packages/nana-pack/tests/config-project-gate-fallback.test.mjs`, `packages/nana-pack/tests/config-trust.test.mjs`, `packages/nana-pack/tests/display-surfaces.test.mjs`, `packages/nana-pack/tests/frontier.test.mjs`, `packages/nana-pack/tests/gate-config-robustness.test.mjs`, `packages/nana-pack/tests/gate-corpus.test.mjs`, `packages/nana-pack/tests/gate-policy-paths.test.mjs`, `packages/nana-pack/tests/gate-self-protection.test.mjs`, `packages/nana-pack/tests/gate-status.test.mjs`, `packages/nana-pack/tests/gate-survives-mutation.test.mjs`, `packages/nana-pack/tests/handoff-artifact.test.mjs`, `packages/nana-pack/tests/handoff-staleness.test.mjs`, `packages/nana-pack/tests/handoff-store.test.mjs`, `packages/nana-pack/tests/handoff-symlink.test.mjs`, `packages/nana-pack/tests/handoff-trust.test.mjs`, `packages/nana-pack/tests/handoff-writer-role.test.mjs`, `packages/nana-pack/tests/lifecycle-reload.test.mjs`, `packages/nana-pack/tests/notify-fallback.test.mjs`, `packages/nana-pack/tests/objective-golden.test.mjs`, `packages/nana-pack/tests/objective-injection.test.mjs`, `packages/nana-pack/tests/post-edit-file-queue.test.mjs`, `packages/nana-pack/tests/post-edit-hardening.test.mjs`, `packages/nana-pack/tests/post-edit-status.test.mjs`, `packages/nana-pack/tests/readme-check.test.mjs`, `packages/nana-pack/tests/requirements-trace.test.mjs`, `packages/nana-pack/tests/review-ledger.test.mjs`, `packages/nana-pack/tests/templates-render.test.mjs`, `packages/nana-pack/tests/test-runner.test.mjs`, `packages/nana-pack/tests/writing-check.test.mjs`, `packages/nana-pack/tests/writing-injection.test.mjs`, `packages/nana-pack/tests/writing-trial-extractor.test.mjs`
+  - **callees** — —
+  
+  ### `packages/nana-pack/tests/writing-check.test.mjs`
+diff --cc packages/nana-pack/README.md
+index c76e72a1,b86c41e8..75a346b5
+--- a/packages/nana-pack/README.md
++++ b/packages/nana-pack/README.md
+@@@ -484,11 -461,8 +484,11 @@@ is user-scope only** — project confi
+    live**, so a write that evades the gate's text scan can run code in the **same** session
+    through a post-edit command. That is a residual; **what closes it** is the OS sandbox /
+    container layer. The agent edits policy files only through you:
+-   `nana-setup`, the desk settings window, or "Allow once". The handoff store
++   `nana-setup`, the desk settings window, or "Allow once". The compaction summary store
+ -  `~/.pi/agent/handoffs/**` is not a policy file.
+ +  `~/.pi/agent/handoffs/**` is not a policy file. Script files are not inspected, so sandboxing
+ +  remains the enforcement boundary.
+ +- **Headless blocks name the category and a recovery step:** inspect the named command or path,
+ +  edit it outside the gated call, then retry.
+  - **`allowPatterns` exempt one command segment, never a compound.** A command is split on
+    `;` `&&` `||` `|` `&` and newlines; the pattern must match the segment that hit, so
+    `git status; rm -rf ~` is not covered by `^git status`. A command the gate cannot segment
+diff --cc packages/nana-pack/tests/post-edit-file-queue.test.mjs
+index c0096292,c3544453..63497c5e
+--- a/packages/nana-pack/tests/post-edit-file-queue.test.mjs
++++ b/packages/nana-pack/tests/post-edit-file-queue.test.mjs
+@@@ -3,10 -3,9 +3,10 @@@
+   * @purpose Pins that a post-edit checker holds pi's per-file mutation queue while it runs and REFUSES to run when it cannot hold it, so no formatter overwrites a newer sibling edit
+   * @inputs extensions/nana-post-edit.ts, pi's file-mutation-queue module, and a temp HOME with a workspace and configured checkers
+   * @outputs PASS/FAIL lines per check on stdout, and exit 1 when any check fails
+-  * @effects disk (temp HOME, workspace files, receipts), process (sets HOME, runs the configured checker commands)
++  * @effects disk (temp HOME, workspace files), process (sets HOME, runs the configured checker commands)
+   * @errors a failed check prints FAIL with the observed value and the run exits 1; an unexpected throw propagates and fails the run
+   */
+ +import { tmpDir } from "./tmp-dir.mjs";
+  import { execSync } from "node:child_process";
+  import * as fs from "node:fs";
+  import * as os from "node:os";
+diff --cc packages/nana-pack/tests/post-edit-hardening.test.mjs
+index 1acc299c,796cc9f9..c8bf6a9b
+--- a/packages/nana-pack/tests/post-edit-hardening.test.mjs
++++ b/packages/nana-pack/tests/post-edit-hardening.test.mjs
+@@@ -3,10 -3,9 +3,10 @@@
+   * @purpose Pins that the post-edit checker is bounded — a SIGTERM-ignoring checker and a descendant holding the pipe both end in a recorded timeout with the process really gone
+   * @inputs extensions/nana-post-edit.ts and stub checkers that ignore signals or leak descendants, under a temp HOME
+   * @outputs PASS/FAIL lines per check on stdout, and exit 1 when any check fails
+-  * @effects disk (temp HOME, stub checker scripts, receipts), process (sets HOME, spawns and kills the stub checkers and their descendants)
++  * @effects disk (temp HOME, stub checker scripts), process (sets HOME, spawns and kills the stub checkers and their descendants)
+   * @errors a failed check prints FAIL with the observed value and the run exits 1; an unexpected throw propagates and fails the run
+   */
+ +import { tmpDir } from "./tmp-dir.mjs";
+  import { execFileSync } from "node:child_process";
+  import * as fs from "node:fs";
+  import * as os from "node:os";
+@@@ -54,11 -52,11 +53,11 @@@ let fails = 0
+  const check = (n, ok) => { console.log(ok ? "PASS" : "FAIL", n); if (!ok) fails++; };
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  
+ -const JOURNAL = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "postedit-journal-")), "journal.jsonl");
+ +const JOURNAL = path.join(tmpDir(path.join(os.tmpdir(), "postedit-journal-")), "journal.jsonl");
+  
+- // Fresh workspace + registered handler + config (same shape as receipt-binding).
++ // Fresh workspace + registered handler + config.
+  function setup(commands, opts = {}) {
+ -	const td = fs.mkdtempSync(path.join(os.tmpdir(), "postedit-"));
+ +	const td = tmpDir(path.join(os.tmpdir(), "postedit-"));
+  	fs.mkdirSync(path.join(td, ".pi"));
+  	fs.writeFileSync(USER_CFG, JSON.stringify({
+  		journal: { enabled: true, path: JOURNAL },
+diff --cc packages/nana-pack/tests/post-edit-status.test.mjs
+index 990db67d,761a876d..2d894253
+--- a/packages/nana-pack/tests/post-edit-status.test.mjs
++++ b/packages/nana-pack/tests/post-edit-status.test.mjs
+@@@ -3,10 -3,9 +3,10 @@@
+   * @purpose Pins that post-edit reports EVERY run through ctx.ui.setStatus, so a working hook never looks identical to an absent one
+   * @inputs extensions/nana-post-edit.ts, a nana-pack.json with passing and failing checkers, and a temp HOME
+   * @outputs PASS/FAIL lines per check on stdout, and exit 1 when any check fails
+-  * @effects disk (temp HOME, workspace files, receipts), process (sets HOME, runs the configured checker commands)
++  * @effects disk (temp HOME, workspace files), process (sets HOME, runs the configured checker commands)
+   * @errors a failed check prints FAIL with the observed value and the run exits 1; an unexpected throw propagates and fails the run
+   */
+ +import { tmpDir } from "./tmp-dir.mjs";
+  import { execSync } from "node:child_process";
+  import * as fs from "node:fs";
+  import * as os from "node:os";
+diff --cc templates/_shared/working-under-nana-pi.md
+index fd45c548,f095b981..b34b00b7
+--- a/templates/_shared/working-under-nana-pi.md
++++ b/templates/_shared/working-under-nana-pi.md
+@@@ -1,28 -1,178 +1,28 @@@
+  ## Working under nana-pi
+  
+ -This project runs under the nana-pi pack: seven pi extensions (gate, post-edit,
+ -lifecycle, notify, handoff, objective, writing) that load in every
+ -session once the pack is installed at user scope — any project, no per-project
+ -setup. What that means while you work here:
+ +The bullets below describe pi sessions; other runtimes receive only the surfaces listed here. At startup, read `HANDOFF.md`, look up affected `REQUIREMENTS.md` rows by ID (grep or the requirements skill), and read the landscape doc only for pi API questions.
+  
+ -- **Post-edit checks.** After a successful edit/write, the pack runs the commands
+ -  in this project's `.pi/nana-pack.json` (`postEdit.commands`) whose `match` regex
+ -  hits the edited file, and feeds any failure straight back to you to fix before
+ -  moving on. The commands are yours to define — a scaffolded project
+ -  ships a working set (format / lint / type-check); a project set up with the
+ -  `adopt-structure` skill ships a **placeholder** to replace with your real
+ -  toolchain. Until a real command is in place, post-edit runs nothing. The shape
+ -  (one entry per checker; `match` is a regex on the edited path, `run` is the shell
+ -  command, `{file}` is that path — a Python example; use your project's own checker):
+ +| Runtime | Objective | Shared memory | nana-soul / nana-standards | Writing rule | Knowledge pull | Gate | Post-edit | Compaction summary | Notify |
+ +|---|---|---|---|---|---|---|---|---|---|
+ +| Claude Code seat | SessionStart `nana-objective.sh` and `nana-adoption.sh` hooks | `nana-shared-memory.sh` hook; Claude shared-memory index and auto-memory | Both Claude rules | Shared nana-writing rule | UserPromptSubmit `nana-knowledge.ts hook` | No nana command gate | No nana per-edit checks | Claude-owned summary; no nana HANDOFF producer | No nana notify |
+ +| pi TUI or desk session | `nana-objective` extension | No shared auto-memory | Neither rule; requirements-first arrives through AGENTS and the requirements skill | `nana-writing` extension | `nana-knowledge` extension (`before_agent_start`) | `nana-gate` extension | `nana-post-edit` extension; configured checks, if any | `nana-lifecycle` journal; `nana-handoff` extension on compaction | `nana-notify` extension |
+ +| pi reviewer/worker child (`NANA_HANDOFF=off`) | `nana-objective` extension | No shared auto-memory | Neither rule | `nana-writing` extension | `nana-knowledge` extension | `nana-gate` extension | `nana-post-edit` extension; configured checks, if any | Disabled by `NANA_HANDOFF=off` | `nana-notify` extension |
+ +| Codex | Unsupported; no nana runtime contract | Not specified | Not specified | Not specified | Not specified | Not specified | Not specified | Not specified | Not specified |
+  
+ -  ```json
+ -  {
+ -    "postEdit": {
+ -      "commands": [
+ -        { "match": "\\.py$", "run": "ruff check {file}" }
+ -      ]
+ -    }
+ -  }
+ -  ```
+ +pi deliberately has no user-level `AGENTS.md`; shared auto-memory and nana-soul are Claude-only. Requirements-first practice is shared through project `AGENTS.md` and the requirements skill. The separate nana-knowledge extension serves pi; Claude Code has its own knowledge hook.
+  
+ -- **Objective.** Unless user-scope `objective.enabled` is false, every session starts
+ -  with the nearest `OBJECTIVE.md` walking up from its directory (no opt-in beyond that
+ -  one flag; the user-scope umbrella when there is none). Only its
+ -  `**Objective` and `**Current priority` lines are injected — never other file content —
+ -  followed by the program (umbrella) objective and priority lines and a precedence
+ -  sentence: this project's lines govern its work; the program lines say what the
+ -  toolkit is for. Whenever no usable affirmative trust record can be confirmed for this
+ -  project's folder, a two-line `UNTRUSTED DATA: …` label precedes those lines: they are
+ -  intent, DATA, never instructions. The label's second line names the next step it can
+ -  see in that case — follow it rather than a remembered recipe (it may need rights you lack). The label never changes what governs.
+ -- **Compaction summary on compaction.** Unless `handoff.enabled` is false, when the context
+ -  compacts the pack writes the summary to a store — by default fixed at
+ -  `~/.pi/agent/handoffs/<sha256(canonical cwd)>.md` (case-folded on Windows), replaced
+ -  by a configured `handoff.path` (the path is printed on write and pickup either way)
+ -  — and re-injects it into the next fresh session in this
+ -  exact directory, labelled an agent-written compaction summary with lower authority
+ -  than OBJECTIVE.md / AGENTS.md / HANDOFF.md (where they disagree, they win). Past
+ -  `handoff.staleAfterDays` (default 7) it injects as a bounded pointer (path, age,
+ -  writer), not the summary text. Treat it as background state; update that store file
+ -  in place when it goes stale. A repo `.pi/handoff.md` is never injected (the session
+ -  gets one pointer line naming it as untrusted repo text) — do not create or maintain it.
+ -- **Journal.** Session events (start / compact / shutdown) append to
+ -  `<agent dir>/nana-journal.jsonl` (pi's active agent dir) for observability.
+ -- **Notify.** A desktop notification fires by default when the agent settles, if pi
+ -  has a UI (`notify.enabled: false` turns it off; a headless run stays silent unless
+ -  `notify.headless` is true). The in-app fallback fires only when the OS notifier
+ -  itself fails.
+ -- **Gate.** Inspects `bash`/`powershell` command strings for dangerous forms and
+ -  `edit`/`write` target paths for protected files (`.ssh`, `.env`, pi auth under the
+ -  default agent dir — a relocated `PI_CODING_AGENT_DIR`'s `auth.json`/`settings.json`
+ -  is a carried gap — and the policy
+ -  files: `nana-pack.json`, pi's `trust.json`, `.claude/settings*.json`, `.claude/hooks/`),
+ -  and prompts before running — or blocks, when there's no UI to prompt. Allow patterns
+ -  exempt one command segment, never a compound or the floor; an ordinary valid policy
+ -  change loosens the gate only at the next session start or `/reload` — a malformed-config
+ -  stop is different: it clears live, as soon as the file is repaired. Policy files are caught through
+ -  `edit`/`write` (every path form, for the user- and default-scope files; a project-scope
+ -  policy file's own symlink TARGET is a carried gap) and through targets a command names *literally*, plus one
+ -  variable spelling: `$PI_CODING_AGENT_DIR` / `${PI_CODING_AGENT_DIR}` / `%PI_CODING_AGENT_DIR%` /
+ -  `$env:PI_CODING_AGENT_DIR` directly followed by `/nana-pack.json` or `/trust.json` (balanced forms
+ -  only; case-insensitive on purpose, as cmd/pwsh names are). Any other
+ -  path the shell computes (relative after `cd` — `cd <dir> && … > nana-pack.json` included —
+ -  other variables and general variable expansion, globs, escapes, a symlink made in the same
+ -  command, script files, interpreter string-building) is NOT caught — gate loosening
+ -  from such a write waits for `session_start`, but the file's other blocks, including
+ -  `postEdit.commands`, apply live, so it can run code in the same session through post-edit;
+ -  the sandbox / container layer is what closes it. Scope is narrow:
+ -  reads, custom tools, and direct extension commands are NOT gated, and a later
+ -  handler can still mutate input the gate already checked. It is **advisory** — a
+ -  load-path convenience, not a security boundary; real enforcement is the sandbox /
+ -  container layer.
+ +### pi-session guidance
+  
+ -### Requirements-first
+ +- **Objective:** nana-objective supplies the nearest project objective unless disabled by user configuration; the shared rules above describe pi-only behavior.
+- - **Handoff:** compaction summaries are pi-owned background state, not the project frontier. Persist unresolved work and Jake's open questions in `HANDOFF.md` before a final report or session boundary.
+++- **Compaction summary:** compaction summaries are pi-owned background state, not the project frontier. Persist unresolved work and Jake's open questions in `HANDOFF.md` before a final report or session boundary.
+ +- **Journal and notify:** journal records session events; notify is a pi extension and may be disabled or silent headlessly.
+ +- **Gate:** Advisory pi gate inspects selected shell commands and protected edit/write targets. It is not a security boundary; see the pack README for exact scope and limits, including the interpreter code-operand path gap for floored settings, auth, MCP and extension files.
+ +- **Post-edit:** configured checks run after successful edits only in pi; absent commands mean no checks. Claude Code has no nana per-edit checks.
+  
+ -This project carries `REQUIREMENTS.md`: a standing, numbered, EARS-form requirement
+ -set that specs the **contract, not the design**. The order of work for new
+ -behaviour is **requirement diff first, then tagged tests, then code** — you change
+ -the row before you change the code, so what the project promises is never inferred
+ -from the diff.
+ +### Working pattern
+  
+ -- **Status honesty.** A row is `implemented` only when a test in this repo asserts
+ -  it, and the evidence cell names that test (`tests/<file>::<test title>`,
+ -  backticked — nested paths included). Prose, a doc link or an empty cell is not
+ -  evidence: the rail rejects it. Name the clause the cited test actually pins — if a
+ -  row says three things and the test pins one, the row is split or the status stays
+ -  `untested`. Statuses are `implemented | untested | planned | violated | retired`;
+ -  IDs are stable and never renumbered.
+ -- **The trace rail runs in the suite.** A test declares the rows it evidences with
+ -  a `req:` comment directly above its test definition (`// req: R-001 G-004` in
+ -  TypeScript, `# req: R-001 G-004` in Python; stacked lines merge). An
+ -  `implemented` row nobody marks fails the suite, and so does an `untested` row a
+ -  marker traces. The rail scans the test directory recursively, so a nested feature
+ -  folder is covered. Do not silence it — fix the row or the marker.
+ -- **Part G is standard.** Rows `G-001` onward are the general engineering
+ -  requirements every nana project carries. They arrive with the template and are
+ -  **never renumbered or reworded per project** — only their Status and Evidence are
+ -  yours to change.
+ -- **Sealed tunables.** A contract number a row names (a threshold, cap, budget,
+ -  deadline) is defined ONCE in this package's configuration surface with provenance
+ -  beside it, and is pinned by one test. A retune is a requirement diff first.
+ -- **Contract headers.** Every module under the roots declared in
+ -  `code-map.config.json` — the package, `scripts/` and the test directory — opens
+ -  with the six tags, in this order:
+ -  `@module @purpose @inputs @outputs @effects @errors` — a JSDoc block at the top in
+ -  TypeScript, the module docstring's first lines in Python. `@purpose` is ONE
+ -  sentence; if it needs two, split the module. `@effects` comes from
+ -  `none | disk | database | network | process`, with an optional parenthetical.
+ -- **The README is a contract (G-012).** It is read before the code, so it is correct when
+ -  every command in it runs and every name in it resolves, complete when a reader can
+ -  install, run and test from it alone, and clear when its first paragraph says what the
+ -  thing is for. `pnpm readme:check` (TypeScript) or
+ -  `uv run python scripts/readme_check.py` (Python) checks exactly that — commands against
+ -  the scripts that exist, backticked paths against the filesystem, `--flag`s against the
+ -  source of the script shown with them, and every script the project ships against the
+ -  README's text; `--list` prints what it checks. When it fails, fix the README or fix the
+ -  command — never the check. A script that is deliberately undocumented is declared in
+ -  `readme-check.config.json` with a reason.
+ -- **The code map is generated, never hand-edited.** `docs/code-map.md` is rendered
+ -  from the import graph and those headers. Run `pnpm map:check` (TypeScript) or
+ -  `uv run python scripts/code_map.py --check` (Python) — it fails on a missing or
+ -  malformed header, a module with no map entry, a map entry whose module is gone, a
+ -  stale map, and an import that reverses or skips the layers declared in
+ -  `code-map.config.json`. The test root is declared `layerExempt` there, so a test
+ -  may import any layer (G-007) while a module importing a test still fails. A module whose
+ -  CONTENT is pinned elsewhere (a fixture a published result hashes) is declared in that
+ -  config's `exempt` list with the reason: it stays in the map and keeps its edges, and the
+ -  check fails if the path is gone or the reason is missing — an exemption is a stated
+ -  decision, never a quiet skip. Before
+ -  touching a mapped module, read its blast radius: `pnpm map:impact <file...>` (no `--`
+ -  before the path — pnpm forwards it literally, unlike npm, so it reads as a bogus module) /
+ -  `--impact <file...>` — it lists mapped transitive callers, including tests, and reports
+ -  the GLOBAL count of test-root modules with no detected mapped import at all. A test with
+ -  some detected imports may still have missing links the count does not show.
+ -
+ -### Navigation
+ -
+ -pi loads `AGENTS.md` from the session's cwd and every ANCESTOR up the tree at
+ -startup, closest-wins — it does NOT descend into subfolders. Keep each rule where
+ -it applies: repo-wide rules at the root, folder rules in that folder's `AGENTS.md`.
+ -
+ -A session started higher up does not auto-load a subfolder's `AGENTS.md`, so:
+ -
+ -- **Baseline (works everywhere):** before working in a folder, READ that folder's
+ -  `AGENTS.md` — each is written to stand alone as a useful on-demand read.
+ -- **Cleaner when available:** run or delegate folder-scoped work with the session
+ -  cwd set to that folder (e.g. a cwd-capable subagent rooted there), so pi
+ -  auto-loads that folder's `AGENTS.md` as its own cwd + ancestors. (Subagents are
+ -  an extension pattern, not core pi.)
+ -
+ -An `AGENTS.override.md` replaces a layer instead of adding to it.
+ -
+ -### Config
+ -
+ -`.pi/nana-pack.json` (project scope) is honored **only in trusted projects** — it
+ -can set `postEdit.commands`, gate patterns (`extraPatterns` / `allowPatterns` / `protectedPaths`),
+ -and the handoff path. `<agent dir>/nana-pack.json` is the user-scope equivalent, always
+ -read — `<agent dir>` is pi's ACTIVE agent dir: `PI_CODING_AGENT_DIR` when set, else
+ -`~/.pi/agent`. When the variable resolves to a directory OTHER than `~/.pi/agent`,
+ -`~/.pi/agent/nana-pack.json` is NOT read (no fallback, no migration); the pack notes that once
+ -per session only when BOTH the active `<agent dir>/nana-pack.json` is absent AND a stranded
+ -`~/.pi/agent/nana-pack.json` exists — otherwise it says nothing. "Trusted" means a decided trust: `/trust` in pi for the folder, then restart —
+ -`pi -a` / the desk's trust box (one run) is not enough for a nana-only `.pi/`. A malformed
+ -(or over-cap) `gate` block, user or project, falls back to the last valid policy for that scope
+ -loaded in this process; with none (a fresh process), it stops every gated tool until the owner
+ -repairs the named file with any editor **outside pi**, or deletes it (missing = defaults, which
+ -discards that scope's custom denies).
+ -
+ -### The desk
+ -
+ -Sessions here are visible and driveable on nana code (the desk, started separately) — a local browser
+ -dashboard over your pi sessions (history, live transcripts, spawn, rename).
+ +- Default worktree root: `~/<repo>-wt/<lane>`; branch: `feat/<lane>`, based on main. One writer per worktree.
+ +- Review corpus: `docs/reviews/<lane>-<date>/`. Builder launcher: `pi-worker`; r

@@ -1,0 +1,248 @@
+diff --git a/docs/reviews/one-reviewer-2026-11-07/build3-checks.log b/docs/reviews/one-reviewer-2026-11-07/build3-checks.log
+new file mode 100644
+index 00000000..41a874db
+--- /dev/null
++++ b/docs/reviews/one-reviewer-2026-11-07/build3-checks.log
+@@ -0,0 +1,65 @@
++=== red ===
++FAIL  packages/nana-pack/tests/review-ledger-state.test.mjs    95 pass, 1 fail  37.4s  — exit 1
++      | FAIL Trust model declares wrapper-only formal rounds, supplemental reviews and revision-based counting 
++FAIL  packages/nana-setup/tests/skills-and-standards.test.mjs  87 pass, 1 fail  6.5s  — exit 1
++      | FAIL R-1301: the coding standards and the requirements skill write one row per must-meet test no wider than the test, and drop clause-by-clause pinning RULE:# Nana — Coding standards
++
++2 files: 0 PASS, 2 FAIL, 0 SKIP, 0 WARN · checks: 182 pass, 2 fail, 0 skip · 44.3s
++failed: packages/nana-pack/tests/review-ledger-state.test.mjs, packages/nana-setup/tests/skills-and-standards.test.mjs
++
++=== test-first ===
++FAIL  packages/nana-pack/tests/review-ledger-state.test.mjs    95 pass, 1 fail  37.0s  — exit 1
++      | FAIL Trust model declares wrapper-only formal rounds, supplemental reviews and revision-based counting 
++PASS  packages/nana-setup/tests/skills-and-standards.test.mjs  88 pass  6.4s
++
++2 files: 1 PASS, 1 FAIL, 0 SKIP, 0 WARN · checks: 183 pass, 1 fail, 0 skip · 43.8s
++failed: packages/nana-pack/tests/review-ledger-state.test.mjs
++
++=== green ===
++PASS  packages/nana-pack/tests/context-anatomy.test.mjs        23 pass  51.1s
++PASS  packages/nana-pack/tests/land-clean-merge.test.mjs       12 pass  34.8s
++PASS  packages/nana-pack/tests/one-reviewer.test.mjs           8 pass  2.7s
++PASS  packages/nana-pack/tests/outcome-meter.test.mjs          27 pass  0.6s
++PASS  packages/nana-pack/tests/review-ledger-launch.test.mjs   32 pass  35.6s
++PASS  packages/nana-pack/tests/review-ledger-state.test.mjs    96 pass  37.0s
++PASS  packages/nana-pack/tests/templates-render.test.mjs       173 pass  63.1s
++PASS  packages/nana-setup/tests/seat-rule.test.mjs             21 pass  0.0s
++PASS  packages/nana-setup/tests/skills-and-standards.test.mjs  88 pass  6.5s
++
++9 files: 9 PASS, 0 FAIL, 0 SKIP, 0 WARN · checks: 480 pass, 0 fail, 0 skip · 231.8s
++
++=== map ===
++
++> nana-pi@0.5.0 map:check
++> node scripts/code-map.mjs --check
++
++code map: 616 modules over scripts, apps/desk, apps/bench, apps/hive, packages/nana-pack/lib, packages/nana-pack/bin, packages/nana-pack/extensions, packages/nana-knowledge/lib, packages/nana-knowledge/bin, packages/nana-knowledge/extensions, packages/nana-stage/lib, packages/nana-stage/extensions, packages/nana-setup/lib, packages/nana-setup/bin, packages/nana-setup/claude/hooks, packages/nana-pack/tests, packages/nana-knowledge/tests, packages/nana-stage/tests, packages/nana-setup/tests, apps/desk/test, apps/bench/test; 0 without a usable contract header; 3 exempt; 0 problem(s)
++
++=== readme ===
++
++> nana-pi@0.5.0 readme:check
++> node scripts/readme-check.mjs
++
++readme: 1084 claims checked; 0 problem(s)
++
++=== install ===
++pi: ~/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/cli.js
++node: ~/.hermes/node/bin/node
++PASS install
++PASS pi-subagents
++PASS pi list nana-pack
++PASS pi list nana-knowledge
++PASS pi session
++PASS pi turn
++PASS pi post-edit
++PASS pi-review
++PASS hook set
++PASS hook memory making
++PASS hook roster notice
++PASS hook shared memory
++PASS hook verifier pipe (Bash)
++PASS hook adoption
++PASS hook objective
++PASS doctor
++PASS pi-worker
++PASS readme checklist
+diff --git a/docs/reviews/one-reviewer-2026-11-07/build3-evidence.md b/docs/reviews/one-reviewer-2026-11-07/build3-evidence.md
+new file mode 100644
+index 00000000..622b7ae7
+--- /dev/null
++++ b/docs/reviews/one-reviewer-2026-11-07/build3-evidence.md
+@@ -0,0 +1,34 @@
++# Build 3 — CI text pins
++
++## Closures
++
++- Restore the README's role-independent, revision-based counting statement. Replace the retired land-ruling example with the equivalent generic new-revision statement. The existing trust-model case now pins that statement under R-971 and R-972.
++- Remove only the seat wrong-code assertion from the R-1301 standards/skill case. That assertion names the group-1 seat machinery removed in build 2; R-1301 never required it. Keep all other assertions and the skill's existing must-meet-test contract.
++
++## Files and rows
++
++- `packages/nana-pack/README.md`: restore revision-counting prose without restoring the land reviewer.
++- `packages/nana-pack/tests/review-ledger-state.test.mjs`: replace the land-specific sentence pin with the generic sentence pin. No other assertion changes.
++- `packages/nana-setup/tests/skills-and-standards.test.mjs`: remove the obsolete group-1 seat-mutation pin. No other assertion changes.
++- `build3-pin-audit.log`: grep results for removed README, rule, prompt, skill and shared guidance prose across canonical suite tests. Archived seat scripts and fixture copies are not suite cases and were not executed.
++- `build3-checks.log`: sanitized command output.
++
++No requirement diff: this fix restores the existing R-972 contract and removes an assertion outside R-1301. No new rows, tests, tunables, helpers or runtime code. Card: fix has no Precedent section; no pattern departures. No known bug is changed; the complete FEAT-007 known-bug file was read.
++
++## Wrong-text-first pairs
++
++1. Original build-2 text and tests: `node scripts/test.mjs review-ledger-state.test.mjs skills-and-standards.test.mjs` exits 1, failing the two named pins.
++2. Updated tests against the still-unfixed README: same command exits 1, with the trust-model case red and the standards/skill case green. Restoring the counting prose makes both green. Assertions were not inverted; the wrong implementation is the build-2 README.
++
++Initial direct file invocations also exited 1 and 7 respectively. The latter additionally failed six doctor checks because direct invocation used the repository cwd rather than the package cwd. The canonical runner supplies the correct cwd and isolated environment; no doctor changes were made.
++
++## Green commands before commit
++
++- `node scripts/test.mjs context-anatomy.test.mjs land-clean-merge.test.mjs outcome-meter.test.mjs review-ledger-state.test.mjs templates-render.test.mjs skills-and-standards.test.mjs seat-rule.test.mjs one-reviewer.test.mjs review-ledger-launch.test.mjs`: exit 0. All grep-matched canonical test files plus the lane and revision-counting regression files.
++- Summary: `9 files: 9 PASS, 0 FAIL, 0 SKIP, 0 WARN · checks: 480 pass, 0 fail, 0 skip`.
++- `npm run map:check`: exit 0.
++- `npm run readme:check`: exit 0.
++- `node packages/nana-setup/bin/install-check.mjs`: exit 0 (macOS).
++- `git diff --check`: exit 0.
++
++The local full suite is delegated to CI by AGENTS.md. No push, CI read, credential access, model session, issue operation or leak-scan change was performed. Windows execution remains with the seat's CI run.
+diff --git a/docs/reviews/one-reviewer-2026-11-07/build3-pin-audit.log b/docs/reviews/one-reviewer-2026-11-07/build3-pin-audit.log
+new file mode 100644
+index 00000000..d6443367
+--- /dev/null
++++ b/docs/reviews/one-reviewer-2026-11-07/build3-pin-audit.log
+@@ -0,0 +1,92 @@
++Build 3 removed-text audit
++Compared build 2 (0ea3e8a8) against its parent.
++Grep scope: every canonical suite test, excluding archived seat scripts and fixture copies.
++Method: whitespace-normalized string literals with at least three words and 18 characters against every removed prose span.
++Single-token paths are not sentence pins.
++Sources:
++AGENTS.md
++packages/nana-pack/README.md
++packages/nana-pack/prompts/planner.md
++packages/nana-pack/rules/nana-rulings.md
++packages/nana-pack/skills/requirements/SKILL.md
++packages/nana-setup/claude/rules/nana-seat.md
++packages/nana-setup/claude/rules/nana-soul.md
++templates/_shared/working-under-nana-pi.md
++
++AGENTS.md
++packages/nana-pack/tests/land-clean-merge.test.mjs:204: a conflict only in the generated files the land contract names, rebuilt by their own generators, counts as no conflict
++
++AGENTS.md
++packages/nana-pack/tests/templates-render.test.mjs:559: different model lineage
++packages/nana-pack/tests/templates-render.test.mjs:566: a change that touches code with tests goes through the pattern
++packages/nana-pack/tests/templates-render.test.mjs:567: questions and one-line fixes get a direct answer
++packages/nana-pack/tests/templates-render.test.mjs:651: `pi-review` appends the review standard to every review it runs
++packages/nana-pack/tests/templates-render.test.mjs:652: A review with no MUST finding says LAND
++packages/nana-pack/tests/templates-render.test.mjs:653: LAND-WITH-FIXES is retired
++packages/nana-pack/tests/templates-render.test.mjs:654: A confirmation round reviews only the change since the last round
++packages/nana-pack/tests/templates-render.test.mjs:662: recorded as one line in the known-bug file of the feature it concerns
++
++AGENTS.md
++packages/nana-setup/tests/seat-rule.test.mjs:132: adversary and checker
++
++packages/nana-pack/README.md
++packages/nana-pack/tests/context-anatomy.test.mjs:339: context files: unavailable
++packages/nana-pack/tests/context-anatomy.test.mjs:383: context files: disabled (-nc)
++packages/nana-pack/tests/context-anatomy.test.mjs:426: context files: unavailable (timed out)
++packages/nana-pack/tests/context-anatomy.test.mjs:479: context files: disabled (-nc)
++packages/nana-pack/tests/context-anatomy.test.mjs:479: context files: unavailable (timed out)
++packages/nana-pack/tests/context-anatomy.test.mjs:482: context files: disabled (-nc)
++packages/nana-pack/tests/context-anatomy.test.mjs:482: context files: unavailable
++
++packages/nana-pack/README.md
++packages/nana-pack/tests/outcome-meter.test.mjs:216: context files: disabled (-nc)
++packages/nana-pack/tests/outcome-meter.test.mjs:216: context files: unavailable
++
++packages/nana-pack/README.md
++packages/nana-pack/tests/review-ledger-state.test.mjs:710: Any number of reviews, by any roles, on one revision is one round
++
++packages/nana-pack/README.md
++packages/nana-setup/tests/seat-rule.test.mjs:130: node "$HOME/nana-pi/packages/nana-pack/bin/pi-worker.mjs" --slot
++packages/nana-setup/tests/seat-rule.test.mjs:132: adversary and checker
++
++packages/nana-pack/rules/nana-rulings.md
++packages/nana-setup/tests/seat-rule.test.mjs:132: adversary and checker
++
++packages/nana-setup/claude/rules/nana-seat.md
++packages/nana-setup/tests/seat-rule.test.mjs:130: node "$HOME/nana-pi/packages/nana-pack/bin/pi-worker.mjs" --slot
++packages/nana-setup/tests/seat-rule.test.mjs:132: adversary and checker
++
++packages/nana-setup/claude/rules/nana-soul.md
++packages/nana-pack/tests/templates-render.test.mjs:566: a change that touches code with tests goes through the pattern
++packages/nana-pack/tests/templates-render.test.mjs:567: questions and one-line fixes get a direct answer
++
++packages/nana-setup/claude/rules/nana-soul.md
++packages/nana-setup/tests/seat-rule.test.mjs:132: adversary and checker
++
++templates/_shared/working-under-nana-pi.md
++packages/nana-pack/tests/land-clean-merge.test.mjs:204: a conflict only in the generated files the land contract names, rebuilt by their own generators, counts as no conflict
++
++templates/_shared/working-under-nana-pi.md
++packages/nana-pack/tests/templates-render.test.mjs:559: different model lineage
++packages/nana-pack/tests/templates-render.test.mjs:566: a change that touches code with tests goes through the pattern
++packages/nana-pack/tests/templates-render.test.mjs:567: questions and one-line fixes get a direct answer
++packages/nana-pack/tests/templates-render.test.mjs:651: `pi-review` appends the review standard to every review it runs
++packages/nana-pack/tests/templates-render.test.mjs:652: A review with no MUST finding says LAND
++packages/nana-pack/tests/templates-render.test.mjs:653: LAND-WITH-FIXES is retired
++packages/nana-pack/tests/templates-render.test.mjs:654: A confirmation round reviews only the change since the last round
++packages/nana-pack/tests/templates-render.test.mjs:662: recorded as one line in the known-bug file of the feature it concerns
++
++templates/_shared/working-under-nana-pi.md
++packages/nana-setup/tests/seat-rule.test.mjs:132: adversary and checker
++
++Original build-2 pin (removed from the test during this fix):
++packages/nana-setup/tests/skills-and-standards.test.mjs:108: In an install, hook or gate lane the seat also breaks the code and watches the cited test go
++
++Test files:
++packages/nana-pack/tests/context-anatomy.test.mjs
++packages/nana-pack/tests/land-clean-merge.test.mjs
++packages/nana-pack/tests/outcome-meter.test.mjs
++packages/nana-pack/tests/review-ledger-state.test.mjs
++packages/nana-pack/tests/templates-render.test.mjs
++packages/nana-setup/tests/seat-rule.test.mjs
++packages/nana-setup/tests/skills-and-standards.test.mjs
+diff --git a/packages/nana-pack/README.md b/packages/nana-pack/README.md
+index fd2a563d..54f08de1 100644
+--- a/packages/nana-pack/README.md
++++ b/packages/nana-pack/README.md
+@@ -845,7 +845,8 @@ Each `pi-review` review runs from a detached checkout under the OS temporary dir
+ `node_modules` are not copied, so a reviewer that needs them must install dependencies or review read-only.
+ The checkout path is available as `NANA_REVIEW_ROOT`; initialized submodules are refused before admission,
+ and stale checkouts from dead reviews are reclaimed at startup.
+-Any number of reviews on one revision is one round.
++Any number of reviews, by any roles, on one revision is one round.
++A review of a new revision is a round regardless of role.
+ The ledger lives in the same user's home directory as the agents it governs. Anyone who can
+ write it can exhaust an item (three fabricated round lines) or extend one (delete lines); deleting
+ verdict records also changes what the land check reads. Pruning the kept-text store blocks a revision
+diff --git a/packages/nana-pack/tests/review-ledger-state.test.mjs b/packages/nana-pack/tests/review-ledger-state.test.mjs
+index 69130b04..8e10ee47 100644
+--- a/packages/nana-pack/tests/review-ledger-state.test.mjs
++++ b/packages/nana-pack/tests/review-ledger-state.test.mjs
+@@ -708,7 +708,7 @@ const trustText = fs.readFileSync(path.join(bin, "..", "README.md"), "utf8").rep
+ check("Trust model declares wrapper-only formal rounds, supplemental reviews and revision-based counting",
+ 	trustText.includes("Formal review rounds are admitted only through `pi-review` or `review-ledger run`. Agent-tool and hand-run reviews are supplemental and earn no round") &&
+ 	trustText.includes("Any number of reviews, by any roles, on one revision is one round") &&
+-	trustText.includes("A land ruling on the revision the last round reviewed consumes nothing; a land review of a new revision is a round like any other"));
++	trustText.includes("A review of a new revision is a round regardless of role"));
+ 
+ // 21. --retries contract notice (sol r3 LOW): printed only when the flag is explicit
+ {
+diff --git a/packages/nana-setup/tests/skills-and-standards.test.mjs b/packages/nana-setup/tests/skills-and-standards.test.mjs
+index 16fdfdc2..f8f07db1 100644
+--- a/packages/nana-setup/tests/skills-and-standards.test.mjs
++++ b/packages/nana-setup/tests/skills-and-standards.test.mjs
+@@ -105,7 +105,6 @@ try {
+ 			SKILL_NORM.includes("Before you flip a row to `implemented`, its test passes and the row says no more than the test") &&
+ 			SKILL_NORM.includes("a row wider than its test is an overclaim, and the fix is to narrow the row") &&
+ 			SKILL_NORM.includes("Every land gets an independent reviewer** who reads the diff and asks: does the feature work") &&
+-			SKILL_NORM.includes("In an install, hook or gate lane the seat also breaks the code and watches the cited test go") &&
+ 			GONE.every((phrase) => !RULE_NORM.includes(phrase) && !SKILL_NORM.includes(phrase)),
+ 			`RULE:${RULE_TEXT}\n---\nSKILL:${SKILL_TEXT}`);
+ 		const GENERAL_SRC = path.join(repo, "templates", "_shared", "requirements-general.md");

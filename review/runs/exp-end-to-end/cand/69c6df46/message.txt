@@ -1,0 +1,28 @@
+69c6df46be004e5671f54027d7c2d9e96a558cd7
+Fri Oct 16 00:30:37 2026 -0400
+regroup: scripts/requirements-regroup.mjs (R-1171 to R-1177, R-1184) and its test file (T2-T23)
+
+New scripts/requirements-regroup.mjs checks a regroup proposal (a lift mapping plus one
+"regroup" object) against the lift's dry run and the regroup rules, then writes the owner's
+review page. Spawns the lift read-only (--root <dir> --mapping <file>, no shell); refuses
+before touching --out when its real path, symlinks followed, is one of the run's inputs
+(ledger, proposal, lift, each evidence path); on a later failure removes an earlier page of
+its own (opens with PAGE_HEAD) and leaves any other file at --out untouched. Checks: a
+placeholder purpose/outcome outside the reserved nodes (R-1172); one reason per line
+detectMoves reports, keyed by old line and node (R-1173); a proposed feature's evidence
+path, "\" read as "/" (R-1174); the review record - one verdict per row, move/share
+targets each resolved exactly once (carried/refuted/asked), same-family declared when
+drafter equals reviewer (R-1175); placed reasons for exactly the text-placed rows (R-1176);
+PROPOSAL_KEYS held at all 18 object levels, capped problem output, question recommendations
+(R-1177); one accept/reject claim per purpose, outcome and reported-line reason outside the
+reserved nodes, a rejected claim named in a question (R-1184). Renders the review page in
+PAGE_SECTIONS order (R-1178, R-1179).
+
+packages/nana-pack/tests/requirements-regroup.test.mjs pins T2-T23 against a flat fixture
+ledger (two sections sharing one heading text) and a hand-built honest proposal; each title
+red at this commit's base (crashed=true: Cannot find module, verified by temporarily
+removing the new script and rerunning), green with the script in place (20/20).
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_017csAddct6odxmmjefavpCV
+

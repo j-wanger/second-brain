@@ -1,0 +1,464 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index 9492846a..256e5f36 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -1272,7 +1272,10 @@ Reads: A-022 · packages/nana-pack/bin/nana-land.mjs, packages/nana-pack/lib/lan
+ 
+ | ID | Requirement | Status | Evidence |
+ |---|---|---|---|
+-| R-3992 | WHEN a capacity-cancelled lane tip is no longer its remote branch head, nana-ci-wait shall exit 1 naming both SHAs without requesting a rerun. | implemented | `packages/nana-pack/tests/ci-wait.test.mjs::M7: superseded capacity waiters never rerun each other` |
++| R-4410 | WHEN a completed job is cancelled with runner_id 0, an empty runner_name and no steps, in an attempt GitHub concluded failure, nana-ci-wait, nana-main-ci and nana-land shall treat it as never started, keeping any other cancelled job a failure that no waiter reruns as never started, including a job with a runner, a step or a missing field, and a job in a cancelled attempt. | implemented | `packages/nana-pack/tests/ci-wait.test.mjs::never-started replay: recorded macOS queue cancels rerun without a flake and cancelled or started jobs stay red` |
++| R-4411 | WHEN every non-passing job of a main run's attempt never started and GitHub's run_attempt is at most CI_CANCEL_RERUNS, nana-main-ci --wait shall rerun them without spending the single red retry and without writing a flake record. | implemented | `packages/nana-pack/tests/ci-wait.test.mjs::never-started replay: recorded macOS queue cancels rerun without a flake and cancelled or started jobs stay red` |
++| R-4412 | WHEN a main run's non-passing jobs never started and no rerun remains, nana-main-ci shall print red: never started for the run and never started for each job, exit 1 under --wait and report the evidence unreadable so nana-land refuses an ordinary land and --fixes-red, and with --post create one issue titled main CI: never started: <job>. | implemented | `packages/nana-pack/tests/ci-wait.test.mjs::never-started replay: recorded macOS queue cancels rerun without a flake and cancelled or started jobs stay red`; `packages/nana-pack/tests/main-ci.test.mjs::never-started main report names the job and refuses fixes-red evidence` |
++| R-3992 | WHEN a never-started or cancelled lane run's tip is no longer its remote branch head, nana-ci-wait shall exit 1 naming both SHAs without requesting a rerun. | implemented | `packages/nana-pack/tests/ci-wait.test.mjs::M7: superseded capacity waiters never rerun each other` |
+ | R-4001 | WHEN a Claude Code reviewer roster entry carries an effort, the roster tools shall preserve that validated level through nana-roster set and print it beside the model in the session-start roster notice. | implemented | `packages/nana-pack/tests/context-anatomy.test.mjs::roster effort: Claude reviewer honors an explicit level without alias expansion` |
+ | R-4007 | WHEN a Claude Code roster slot other than reviewer carries effort, nana-roster set shall refuse it with a message naming that slot, while roster readers ignore it with one warning. | untested | Set refuses unused effort before writing; shared validation removes it from the resolved roster. |
+ | R-4002 | WHEN nana-profile reports a local git failure, it shall print git stderr after the sealed refusal line with nonempty home spellings replaced by ~ (case-insensitive on Windows, including native long, short-name, doubled-backslash and Git Bash paths) and remote URL credentials, token, key, secret, password, sig, X-Amz-Signature, X-Amz-Credential and auth query values, access_token fragments and Authorization header values removed. | implemented | `packages/nana-pack/tests/profile-store-guards.test.mjs::profile git detail redacts home and remote URL credentials after the sealed line` |
+@@ -1280,8 +1283,8 @@ Reads: A-022 · packages/nana-pack/bin/nana-land.mjs, packages/nana-pack/lib/lan
+ | R-4000 | WHEN a capacity rerun's final readiness read is UNKNOWN at the same remote head, nana-ci-wait shall continue recovery rather than abandon it. | implemented | `packages/nana-pack/tests/ci-wait.test.mjs::R-4000: UNKNOWN readiness at an unchanged head permits the capacity rerun` |
+ | R-3993 | WHEN a lane run ends red, nana-ci-wait shall name each failed job and the failing test paths found on its job-log FAIL lines. | implemented | `packages/nana-pack/tests/ci-wait.test.mjs::M8: red lane jobs print FAIL paths across line endings` |
+ | R-4220 | WHEN a main push workflow has concluded, the main CI waiter shall finish without waiting for queued or waiting jobs, while an unconcluded run remains pending. | implemented | `packages/nana-pack/tests/ci-wait.test.mjs::M13: a concluded main run does not wait for its queued release job` |
+-| R-3994 | WHEN nana-main-ci --wait selects an explicit SHA or local main tip, it shall await every main push workflow at that SHA under the lane wait deadline, rerun failed jobs only while GitHub's run_attempt permits the single retry at that commit, and report green after rerun for a successful retried workflow before the main report. | implemented | `packages/nana-pack/tests/ci-wait.test.mjs::M9: main wait covers every workflow retries red once and reports persistent red` |
+-| R-3995 | WHEN a main leg passes its retry, including after a waiter restart at a later attempt, the waiter shall record each failing file, or job: <name> when its log names no file, as a flake in the clone CI records and name entries with two distinct flake records as needing a fix lane. | implemented | `packages/nana-pack/tests/ci-wait.test.mjs::M10: successful main retries retain per-file flakes and repeated files need a fix lane`; `packages/nana-pack/tests/ci-wait.test.mjs::M12: attempt 4 restart records the Windows file first failing at attempt 3` closes the run 43093486745 restart gap. Recovery-notice deduplication is not directly asserted. |
++| R-3994 | WHEN nana-main-ci --wait selects an explicit SHA or local main tip, it shall await every main push workflow at that SHA under the lane wait deadline, rerun started failed jobs only while GitHub's run_attempt permits the single retry at that commit, and report green after rerun for a successful retried workflow before the main report. | implemented | `packages/nana-pack/tests/ci-wait.test.mjs::M9: main wait covers every workflow retries red once and reports persistent red` |
++| R-3995 | WHEN a main leg passes its retry, including after a waiter restart at a later attempt, the waiter shall record each failing file of a job that started, or job: <name> when its log names no file, as a flake in the clone CI records and name entries with two distinct flake records as needing a fix lane. | implemented | `packages/nana-pack/tests/ci-wait.test.mjs::M10: successful main retries retain per-file flakes and repeated files need a fix lane`; `packages/nana-pack/tests/ci-wait.test.mjs::M12: attempt 4 restart records the Windows file first failing at attempt 3` closes the run 43093486745 restart gap. Recovery-notice deduplication is not directly asserted. |
+ | R-3935 | — | retired | gen-files lane: generated outputs are untracked and every conflicting PR refuses readiness. (was 371fee63) |
+ | R-3936 | WHEN a PR is CONFLICTING, ci-wait shall refuse with the conflict remedy before waiting or invoking git. | implemented | `packages/nana-pack/tests/lane-push-ci.test.mjs::M2: conflicting PRs refuse without git inspection or a run wait` |
+ | R-3937 | — | retired | Replaced by R-3960–R-3964: merge in the lane and test that tip. (was 371fee63) |
+@@ -1317,8 +1320,8 @@ Reads: A-022 · packages/nana-pack/bin/nana-land.mjs, packages/nana-pack/lib/lan
+ | R-3826 | In nana-pi, nana-land shall refuse while main's newest push run has a red or missing required leg unless --fixes-red authorizes that run, naming that leg including Windows shards and install checks, and accept once green; the main CI check reports those same required legs. | implemented | `packages/nana-pack/tests/win-main-only.test.mjs::M12: red or missing newest main legs block lands and match the main report`; `packages/nana-pack/tests/win-main-only.test.mjs::seal: toolkit required CI job vocabulary is fixed`; Linux remains advisory for lands. |
+ | R-3827 | The release job shall run only on main pushes after all required legs pass including Windows, with the main-only Windows policy in support text, and an identical shared and AGENTS working region. | implemented | `packages/nana-pack/tests/win-main-only.test.mjs::M13: main-only release still needs Windows and all rule surfaces agree` |
+ | R-3720 | WHEN CI has no run for a tip, nana-land shall diagnose its origin-matched remote PR state without polling or gh writes, while nana-ci-wait checks that state before waiting, refusing missing, non-generated conflicting, stale or ambiguous heads and bounded UNKNOWN mergeability. | implemented | `packages/nana-pack/tests/ci-wait.test.mjs::M1: origin-matched remote PR readiness diagnoses absent CI without gating existing runs` |
+-| R-3721 | WHEN complete attempt-matched jobs show a capacity cancellation, nana-ci-wait shall request failed-job reruns at most twice per workflow, wait for attempt advancement before another request, and report three cancelled attempts as red. | implemented | `packages/nana-pack/tests/ci-wait.test.mjs::M2: capacity retries wait for attempt advancement and stop after two writes per workflow` |
+-| R-3722 | IF a run has blocking failures, timeouts or incomplete job evidence, THEN nana-ci-wait shall refuse without rerunning, allowing skipped and neutral jobs and only the tip workflow's advisory Linux suite failure alongside cancellation. | implemented | `packages/nana-pack/tests/ci-wait.test.mjs::M3: real PR job lists distinguish advisory Linux failure from blocking failures and partial data` |
++| R-3721 | WHEN complete attempt-matched jobs show only never-started cancellations (R-4410), nana-ci-wait shall request failed-job reruns at most twice per workflow, wait for attempt advancement before another request, and report three such attempts as never started. | implemented | `packages/nana-pack/tests/ci-wait.test.mjs::M2: capacity retries wait for attempt advancement and stop after two writes per workflow` |
++| R-3722 | IF a run has blocking failures, timeouts or incomplete job evidence, THEN nana-ci-wait shall refuse without rerunning, allowing skipped and neutral jobs and only the tip workflow's advisory Linux suite failure alongside never-started jobs. | implemented | `packages/nana-pack/tests/ci-wait.test.mjs::M3: real PR job lists distinguish advisory Linux failure from blocking failures and partial data` |
+ | R-3723 | WHILE waiting for CI, nana-ci-wait and nana-main-ci --wait shall bound gh calls and sleeps by their existing monotonic deadline including readiness, jobs and reruns, retry network or timeout failures as not yet known, and report unfinished or absent runs with the last gh error if the budget ends, retaining immediate refusal for other API failures. | implemented | `packages/nana-pack/tests/ci-wait.test.mjs::M4: one deadline bounds readiness jobs reruns pending absent runs and API failures`; `packages/nana-pack/tests/ci-wait.test.mjs::network replay: lane and main waiters poll through gh failures within the original budget` |
+ | R-3724 | WHEN all newest workflow runs pass, nana-ci-wait shall print judgeRuns success lines and each rerun line and exit zero, while nana-land preserves push-only success and no-CI skips. | implemented | `packages/nana-pack/tests/ci-wait.test.mjs::M5: waiter and Node-fake CLI print judgeRuns success lines and rerun notes`; `packages/nana-pack/tests/ci-wait.test.mjs::M1: origin-matched remote PR readiness diagnoses absent CI without gating existing runs` |
+ | R-3725 | The CI waiter shall seal two reruns, three readiness reads separated by 1000 ms, a 10000 ms poll interval, a 7200000 ms deadline, PR fields, attempt-job API path and the tip workflow advisory-failure rule in land-config with provenance. | untested | Coverage removed; behavior stays. |
+diff --git a/docs/known-bugs/FEAT-008.md b/docs/known-bugs/FEAT-008.md
+index 140de9ec..553f2c9e 100644
+--- a/docs/known-bugs/FEAT-008.md
++++ b/docs/known-bugs/FEAT-008.md
+@@ -60,8 +60,10 @@
+ - gh timeout coverage (leftover-cuts): ghDefault's refusal of a zero or fractional timeout has no test since its only check was removed.
+ - Land test split (land-test-split, review round 1): R-3490's 180 s bound is backed only by lane-folder timing records; no tagged check measures time, so a later slowdown goes uncaught.
+ - Main CI wait: failing files come from job-log FAIL text, not CI suite records; a file absent from that text is recorded only by job name.
+-- CI wait (ci-wait-ready, plan): a run cancelled by hand looks like a capacity cancellation, so nana-ci-wait re-runs its cancelled jobs up to twice.
+-- Carry (ci-wait-ready): `ci-wait.mjs` treats a job cancelled at its timeout as capacity-cancelled, potentially rerunning a real hang; live behaviour remains unconfirmed.
++- Never-started jobs (ci-never-started, plan): A missing suite record from a job that ran, sitting beside a never-started job, reads never started rather than plain red. Land still refuses.
++- Never-started jobs (ci-never-started, plan): A started red right after a never-started attempt gets no automatic retry, because the single red retry needs attempt 1.
++- Never-started jobs (ci-never-started, plan): `nana-main-ci --wait` still spends its single red retry on a main run cancelled by hand after its jobs started. This predates the lane.
++- Never-started jobs (ci-never-started, plan): A restarted `nana-ci-wait` counts its never-started reruns from zero again. This predates the lane.
+ - Carry (ci-wait-ready): `bin/nana-ci-wait.mjs` omits the progress callback, buffering rerun notices until the wait ends.
+ - Carry (win-shards): `nana-land.mjs` refuses after one failed CI jobs-list read rather than retrying or falling back locally.
+ - Carry (win-shards): `.github/workflows/ci.yml` can skip release after partial reruns if shard success flags do not carry; this fails safely.
+diff --git a/packages/nana-pack/README.md b/packages/nana-pack/README.md
+index 85411e8c..b32409ea 100644
+--- a/packages/nana-pack/README.md
++++ b/packages/nana-pack/README.md
+@@ -274,7 +274,7 @@ Push-run records use the same proof rules as PR records. Merge main in the lane,
+ Nana-pi generates its map and requirements outline instead of tracking them: `npm run map` writes an optional ignored local `docs/code-map.md`, and `npm run req:tree` writes an optional ignored local `docs/requirements-tree.md`.
+ `npm run map:check` validates the current graph and launch reasons; `node scripts/requirements-tree.mjs --check` validates the ledger and renders its outline. Neither check reads a local output. `npm run map:search -- "<need>"` renders a current map in memory.
+ 
+-`nana-land merge --tree <integration-worktree> --main <main-checkout> --suite "<command>" --reviewed <sha>=<item> [--reviewed <sha>=<item> ...] [--fixes-red <run-id>]` accepts only those options; no option bypasses review. Keep a clean source tree and a clean tracked state in the checkout on `main`; both checkouts must share one Git repository. Every lane-authored commit the merge adds must be covered by a named reviewed revision, and each named revision needs a verified `LAND` review at version 2 for its canonical item and SHA. Any verified non-LAND verdict for a named commit or snapshot refuses the merge, even under another item; an in-flight review also refuses. Where `origin` is on github.com and the tip tracks a workflow under `.github/workflows`, the helper refuses until the newest CI run of each workflow for the tip has passed at its latest attempt. It refuses before the suite when `gh` cannot read the runs, a run is absent or unfinished, or a newest run did not succeed. With no run, it diagnoses the origin-matched upstream PR state. It stays a one-read lane-CI gate, with no polling or gh write. For a capacity-cancelled run it points to `nana-ci-wait --tip <tip>` (`bin/nana-ci-wait.mjs`), the separate bounded waiter; use `--branch <remote-head>` when the source has no origin upstream, and optionally `--repo <owner/repo>` matching origin. The waiter targets github.com and origin explicitly, checks the PR head and mergeability, then polls for up to two hours. It re-runs failed jobs at most twice per workflow only with complete attempt-matched cancellation evidence, waiting for each attempt to advance. Before each rerun it rereads the PR head; a superseded tip exits 1 naming both SHAs without a write. Red runs name each failed job and the test files on its job-log `FAIL` lines. Skipped and neutral jobs are harmless; the tip's `.github/workflows/ci.yml` Linux suite failure is advisory only under its declared continue-on-error rule and a cancelled run. Blocking failures, timeouts and incomplete job evidence never authorize a re-run. A manual cancellation also matches this rule. The command needs Node.js, Git and an authenticated GitHub CLI, like the land tool; its tests inject Node fake gh commands. A successful land prints one `ci:` line per workflow; elsewhere one land note says why CI was not read. The helper retries a nonzero run-list exit once, never a timeout or spawn error. Passing CI stands in for the local suite only when every highest-attempt same-platform leg record from a judged run has an empty `filters` array, final files and exit 0. A pack record must also name complete land and module packs, its module selection and its changed collected nonmanual tests with selection reasons. Shards must agree on that selection, and their union must contain every selected module file and changed test. Ordinary substring-filtered records and pack records missing land or module proof never qualify. On the fast-forward path, missing or old records and failed or over-budget reads require the local suite. A lane changing a workflow or the canonical test runner also requires it, even with passing CI. The helper prints one `suite:` line naming CI's run, attempt and platform, or local with its reason. End records carry `suite` and `suiteWhy`; CI lands have null `suiteMs`, and record readers show `suite ci`. Otherwise the helper runs the suite in the source tree with `NANA_LAND_TIP` set to the source tip's full SHA. After a passing local suite it also writes the product report for the tip and prints a land note naming the page. CI lands refresh neither the land report nor local suite records; fallback lands refresh both. Hand report runs refresh only the hand report. Lines the suite prints with the `[nana-land]` land-note prefix appear in success output too. Immediately before merging it rechecks both checkouts, the verdicts, live reservations and main's captured HEAD under the ledger lock. Kept review text is not a land prerequisite and produces no land notes. It performs one `git merge --ff-only`, verifies containment, and requires the main ref equal to the tip with clean tracked state before success. Do not operate the main checkout during a land: a branch switch in the instant between the final check and merge is not defended, but a detected switch prevents success and the helper refuses afterwards without success records. Git refuses an untracked collision with a landed path. The helper never pushes or writes HANDOFF/session archive text. A legacy version-1 LAND does not authorize a land; every pre-change revision needs a fresh review. On success the helper prints the push command and release status. An attempt that reaches land recording writes a start and, when ended, an end record; an interrupted attempt may leave only its start, while argument refusals and a `--main` outside any repository write nothing, and each ended attempt ends with one `[nana-land] land record:` line. After a successful merge it prints the shared local `releaseStatus` result, which exports `selectReleaseTag` and `releaseSurfaceDiff`, reports main against origin/main as of the last fetch, never fetches, and never runs `git tag` because its named form creates a tag.
++`nana-land merge --tree <integration-worktree> --main <main-checkout> --suite "<command>" --reviewed <sha>=<item> [--reviewed <sha>=<item> ...] [--fixes-red <run-id>]` accepts only those options; no option bypasses review. Keep a clean source tree and a clean tracked state in the checkout on `main`; both checkouts must share one Git repository. Every lane-authored commit the merge adds must be covered by a named reviewed revision, and each named revision needs a verified `LAND` review at version 2 for its canonical item and SHA. Any verified non-LAND verdict for a named commit or snapshot refuses the merge, even under another item; an in-flight review also refuses. Where `origin` is on github.com and the tip tracks a workflow under `.github/workflows`, the helper refuses until the newest CI run of each workflow for the tip has passed at its latest attempt. It refuses before the suite when `gh` cannot read the runs, a run is absent or unfinished, or a newest run did not succeed. With no run, it diagnoses the origin-matched upstream PR state. It stays a one-read lane-CI gate, with no polling or gh write. For a run whose only bad jobs never started (failure conclusion, no runner, no steps) it points to `nana-ci-wait --tip <tip>` (`bin/nana-ci-wait.mjs`), the separate bounded waiter; use `--branch <remote-head>` when the source has no origin upstream, and optionally `--repo <owner/repo>` matching origin. The waiter targets github.com and origin explicitly, checks the PR head and mergeability, then polls for up to two hours. It re-runs failed jobs at most twice per workflow only with complete attempt-matched never-started evidence, waiting for each attempt to advance. Before each rerun it rereads the PR head; a superseded tip exits 1 naming both SHAs without a write. Red runs name each failed job and the test files on its job-log `FAIL` lines. Skipped and neutral jobs are harmless; the tip's `.github/workflows/ci.yml` Linux suite failure is advisory only under its declared continue-on-error rule beside never-started jobs. Blocking failures, timeouts and incomplete job evidence never authorize a re-run. A cancelled run, whether by hand or by a newer push, stays red and is never rerun, and so does a job cancelled after it started. A cancelled run first rereads the PR head and reports a superseded tip. The command needs Node.js, Git and an authenticated GitHub CLI, like the land tool; its tests inject Node fake gh commands. A successful land prints one `ci:` line per workflow; elsewhere one land note says why CI was not read. The helper retries a nonzero run-list exit once, never a timeout or spawn error. Passing CI stands in for the local suite only when every highest-attempt same-platform leg record from a judged run has an empty `filters` array, final files and exit 0. A pack record must also name complete land and module packs, its module selection and its changed collected nonmanual tests with selection reasons. Shards must agree on that selection, and their union must contain every selected module file and changed test. Ordinary substring-filtered records and pack records missing land or module proof never qualify. On the fast-forward path, missing or old records and failed or over-budget reads require the local suite. A lane changing a workflow or the canonical test runner also requires it, even with passing CI. The helper prints one `suite:` line naming CI's run, attempt and platform, or local with its reason. End records carry `suite` and `suiteWhy`; CI lands have null `suiteMs`, and record readers show `suite ci`. Otherwise the helper runs the suite in the source tree with `NANA_LAND_TIP` set to the source tip's full SHA. After a passing local suite it also writes the product report for the tip and prints a land note naming the page. CI lands refresh neither the land report nor local suite records; fallback lands refresh both. Hand report runs refresh only the hand report. Lines the suite prints with the `[nana-land]` land-note prefix appear in success output too. Immediately before merging it rechecks both checkouts, the verdicts, live reservations and main's captured HEAD under the ledger lock. Kept review text is not a land prerequisite and produces no land notes. It performs one `git merge --ff-only`, verifies containment, and requires the main ref equal to the tip with clean tracked state before success. Do not operate the main checkout during a land: a branch switch in the instant between the final check and merge is not defended, but a detected switch prevents success and the helper refuses afterwards without success records. Git refuses an untracked collision with a landed path. The helper never pushes or writes HANDOFF/session archive text. A legacy version-1 LAND does not authorize a land; every pre-change revision needs a fresh review. On success the helper prints the push command and release status. An attempt that reaches land recording writes a start and, when ended, an end record; an interrupted attempt may leave only its start, while argument refusals and a `--main` outside any repository write nothing, and each ended attempt ends with one `[nana-land] land record:` line. After a successful merge it prints the shared local `releaseStatus` result, which exports `selectReleaseTag` and `releaseSurfaceDiff`, reports main against origin/main as of the last fetch, never fetches, and never runs `git tag` because its named form creates a tag.
+ 
+ In nana-pi, lanes wait for selected Windows tests; the full Windows suite runs on main, and red main blocks lands. The fix lands through `nana-land` with `--fixes-red <run-id>`. The option must name the newest completed red push run for captured main, with readable jobs and records; green or unfinished runs refuse. The helper rechecks that run and attempt immediately before the fast-forward, including premerged lane tips. A successful land records its `fixesRed` run ID; every other gate remains unchanged. The toolkit manifest selects this policy; other projects keep their existing workflow contract. The lane requires the macOS suite, both macOS install checks and the windows-selected job. Windows seats use the macOS full-suite proof plus selected Windows tests. Before landing, the helper reads the newest main push run and requires it to match captured main, with every macOS and Windows suite and install-check leg successful. Missing runs or required jobs refuse; Linux remains advisory for lands. Main's report and the land gate share required-job validation and shard completeness checks.
+ 
+@@ -672,7 +672,7 @@ If gh cannot read main evidence because of a network error or timeout, the repor
+ `unreadable: GitHub did not answer; retry`, not red, and prints no post suggestion.
+ The land still refuses with that retry reason. A known failed job, non-success run conclusion
+ or failing record remains red, even if another read failed.
+-`--wait` selects `--sha` or the local main tip and waits for every main push workflow at that commit under the lane waiter's two-hour deadline. It reruns failed jobs once at that same commit, using GitHub's `run_attempt` so a restarted wait never retries attempt 2 again, and then prints the ordinary main report. A restarted wait recovers failed job logs from every earlier attempt so a passing retry still records its flakes. A concluded workflow no longer waits for queued or waiting jobs; an unconcluded workflow remains pending. A passing retry prints `green after rerun`, keeps main green and lands open; a repeated red exits 1 and blocks lands. Each recovered file prints `flake: <file>` and is retained in the clone's CI records; when no failing file was found, the entry is `job: <name>`. An unreadable log prints `log unavailable` and contributes no files. Two distinct flake records for a file print `needs fix lane: <file>`. Job-log `FAIL` lines provide failing paths even without a suite artifact.
++`--wait` selects `--sha` or the local main tip and waits for every main push workflow at that commit under the lane waiter's two-hour deadline. It reruns started failed jobs once at that same commit, using GitHub's `run_attempt` so a restarted wait never retries attempt 2 again, and then prints the ordinary main report. A restarted wait recovers failed job logs from every earlier attempt so a passing retry still records its flakes. A concluded workflow no longer waits for queued or waiting jobs; an unconcluded workflow remains pending. A passing retry prints `green after rerun`, keeps main green and lands open; a repeated red exits 1 and blocks lands. Each recovered file prints `flake: <file>` and is retained in the clone's CI records; when no failing file was found, the entry is `job: <name>`. An unreadable log prints `log unavailable` and contributes no files. Two distinct flake records for a file print `needs fix lane: <file>`. Job-log `FAIL` lines provide failing paths even without a suite artifact. A job that never got a runner prints `never started`; when the run concluded failure, the waiter reruns it while GitHub's attempt is at most 2, without spending the one red retry or writing a flake record. If the job still never starts, the waiter prints `red: never started` and exits 1; ordinary lands and `--fixes-red` stay refused.
+ Both CI waiters treat gh network errors and timeouts as not yet known and keep polling within
+ their existing deadline, including readiness and evidence reads. Deadline expiry names the last
+ gh error; authentication and other non-network failures still refuse immediately. A lost rerun
+@@ -686,7 +686,7 @@ and `.github/workflows/ci.yml`. Adding that line makes no network call or proces
+ `--post` uses the repository owner's local gh account, after scanning the title and body with
+ `../../scripts/identity-scan.mjs`. It creates one `next` issue whose body starts `Seat:` and
+ contains only the run id, short SHA, legs, jobs and paths. An exact open title skips creation.
+-The title names the first failed file or job, not the run id, so repeated failures deduplicate.
++The title names the first failed file or job, not the run id, so repeated failures deduplicate. When the non-passing jobs never started, the title is `main CI: never started: <job>` and the evidence is unreadable for `--fixes-red`.
+ Launcher roles cannot post. An unavailable input or refused scan returns a named error.
+ Without `--post`, the command never writes an issue. A known red returns 0 after reporting it;
+ unavailable data, unfinished or cancelled main, or refused posting returns 1.
+@@ -722,7 +722,7 @@ issue reader; failures drop only that check. Wake reminders come first in the sa
+ A set `NANA_ROLE` or active Stop retry skips all readers and checks.
+ 
+ The waking hook also holds four seat checks:
+-- A verdict-led final message must include the phrase "median lane" for both measures:
++- A final message led by LANDED or YOUR CALL must include the phrase "median lane" for both measures:
+   median lane hours and code removed since 7 November.
+ - A LANDED-led final message must include lines starting `Deferred:` and `Validation:`.
+ - Bash launches of `bin/nana-main-ci.mjs` with `--wait` must include `--post`.
+diff --git a/packages/nana-pack/bin/nana-land.mjs b/packages/nana-pack/bin/nana-land.mjs
+index 6ffadf34..4620ebb6 100755
+--- a/packages/nana-pack/bin/nana-land.mjs
++++ b/packages/nana-pack/bin/nana-land.mjs
+@@ -251,7 +251,7 @@ function runLandCore({ tree, main, suite, "fixes-red": fixesRed, reviewed = [],
+ 						const workflowText = workflow.status === 0 ? workflow.stdout : "";
+ 						kind = classifyRun(run, jobs, { workflowText });
+ 					} catch { /* Missing evidence preserves the original red refusal. */ }
+-					if (kind === "capacity-cancelled") throw new Error(`CI at ${tip.slice(0, TIP_DIGITS)}: ${run.name} run ${run.id} attempt ${run.run_attempt} is ${run.conclusion} (capacity-cancelled); ${remedy}`);
++					if (kind === "capacity-cancelled") throw new Error(`CI at ${tip.slice(0, TIP_DIGITS)}: ${run.name} run ${run.id} attempt ${run.run_attempt} is ${run.conclusion} (never started); ${remedy}`);
+ 				}
+ 				throw new Error(verdict.message);
+ 			}
+diff --git a/packages/nana-pack/lib/ci-wait.mjs b/packages/nana-pack/lib/ci-wait.mjs
+index 95162f4d..6e5b5dbb 100644
+--- a/packages/nana-pack/lib/ci-wait.mjs
++++ b/packages/nana-pack/lib/ci-wait.mjs
+@@ -8,7 +8,7 @@
+  */
+ import { spawnSync } from 'node:child_process';
+ import { ghDefault, ghEnvironment, ghNetworkFailure, ghResult } from './gh-runner.mjs';
+-import { githubRepoOf, judgeRuns } from './land-ci.mjs';
++import { githubRepoOf, judgeRuns, jobNeverStarted, runnerNeverAcquired } from './land-ci.mjs';
+ import { failedJobFiles, mainCi, recordMainFlakes } from './main-ci.mjs';
+ import {
+  CI_HOST, CI_DONE_STATUS, CI_PASS_CONCLUSION, CI_READ_TIMEOUT_MS, CI_RUNS_PATH, CI_RUNS_PAGE_SIZE, CI_CANCEL_RERUNS,
+@@ -103,15 +103,16 @@ export function classifyRun(run,jobs,{workflowText='',complete=true}={}) {
+  if(run.conclusion===CI_PASS_CONCLUSION) return 'passed';
+  if(!complete || !Array.isArray(jobs) || jobs.length===0) return 'failed';
+  const advisory=run.path===CI_ADVISORY_WORKFLOW && CI_ADVISORY_RULE.test(workflowText);
+- let cancelled=false;
++ let unstarted=false;
+  for(const job of jobs) {
+   if(!job || job.status!==CI_DONE_STATUS || job.run_attempt!==run.run_attempt) return 'failed';
+-  if(job.conclusion==='cancelled') {cancelled=true;continue;}
++  if(runnerNeverAcquired(run,job)) {unstarted=true;continue;}
++  if(job.conclusion==='cancelled') return 'failed';
+   if([CI_PASS_CONCLUSION,'skipped','neutral'].includes(job.conclusion)) continue;
+-  if(job.conclusion==='failure' && advisory && job.name===CI_ADVISORY_JOB && run.conclusion==='cancelled') continue;
++  if(job.conclusion==='failure' && advisory && job.name===CI_ADVISORY_JOB) continue;
+   return 'failed';
+  }
+- return cancelled ? 'capacity-cancelled' : 'failed';
++ return unstarted ? 'capacity-cancelled' : 'failed';
+ }
+ 
+ /** Return every job from the exact attempt, failing closed on a partial or changing collection. */
+@@ -164,14 +165,21 @@ export async function waitForCi(options={}) {
+     if(kind!=='capacity-cancelled') {
+      const lines=[];
+      for(const job of jobs.filter(j=>j.status===CI_DONE_STATUS && ![CI_PASS_CONCLUSION,'skipped','neutral'].includes(j.conclusion))) {
++      if(jobNeverStarted(job)) {lines.push(`ci: ${job.name}: never started`);continue;}
+       try {
+        const files=failedJobFiles(run,job,{repository:repoName(repository),call:b.call});
+        lines.push(`ci: ${job.name}: ${files.length?files.join(', '):job.conclusion}`);
+       } catch(error) {lines.push(`ci: ${job.name}: ${job.conclusion}; log unavailable: ${error.message}`);}
+      }
++     if(run.conclusion==='cancelled') {
++      const ready=await b.retry(()=>ciReadiness({...options,reads:1,budget:b}));
++      const head=ready.pr?.headRefOid ?? ready.head;
++      if(head && head!==tip) return finish(1,`ci: superseded at ${tip}: branch now at ${head}`);
++     }
+      return finish(1,[verdict.message,...lines].join('\n'));
+     }
+-    if(state.count>=CI_CANCEL_RERUNS) return finish(1,`${verdict.message}; capacity-cancelled after ${state.count+1} attempts`);
++    const names=jobs.filter(job=>runnerNeverAcquired(run,job)).map(job=>job.name).join(', ');
++    if(state.count>=CI_CANCEL_RERUNS) return finish(1,`${verdict.message}; never started after ${state.count+1} attempts: ${names}`);
+     // Re-read the remote PR immediately before any write: an old waiter must not cancel its successor.
+     const ready=await b.retry(()=>ciReadiness({...options,reads:1,budget:b}));
+     const head=ready.pr?.headRefOid ?? ready.head;
+@@ -181,7 +189,7 @@ export async function waitForCi(options={}) {
+     catch(error) {if(!ghNetworkFailure(error.ghFailure)) return finish(1,`rerun ${run.id} failed: ${error.message}`);}
+     state.requested.add(identity);
+     state.count++;state.id=String(run.id);state.attempt=run.run_attempt;state.waiting=true;
+-    const note=`ci: rerun ${run.id} after capacity-cancelled attempt ${run.run_attempt} (${state.count}/${CI_CANCEL_RERUNS})`;
++    const note=`ci: rerun ${run.id} after never-started attempt ${run.run_attempt}: ${names} (${state.count}/${CI_CANCEL_RERUNS})`;
+     notes.push(note);writeLine(note);
+    }
+    await pause(CI_POLL_INTERVAL_MS);
+@@ -240,7 +248,7 @@ export async function waitForMainCi(options={}) {
+      for(let attempt=1;attempt<run.run_attempt;attempt++) {
+       const earlier={...run,run_attempt:attempt};
+       const prior=await b.retry(()=>ciRunJobs(earlier,{...options,repository,budget:b}));
+-      for(const job of prior.filter(job=>job.run_attempt===attempt&&job.status===CI_DONE_STATUS&&![CI_PASS_CONCLUSION,'skipped','neutral'].includes(job.conclusion))) {
++      for(const job of prior.filter(job=>job.run_attempt===attempt&&job.status===CI_DONE_STATUS&&![CI_PASS_CONCLUSION,'skipped','neutral'].includes(job.conclusion)&&!jobNeverStarted(job))) {
+        state.failures.set(job.name,[...new Set([...(state.failures.get(job.name)??[]),...logFiles(earlier,job,repository)])]);
+       }
+      }
+@@ -256,8 +264,9 @@ export async function waitForMainCi(options={}) {
+      }
+     }
+     const failed=jobs.filter(job=>job.status===CI_DONE_STATUS&&![CI_PASS_CONCLUSION,'skipped','neutral'].includes(job.conclusion));
+-    if(failed.length && run.run_attempt<=MAIN_CI_RED_RERUNS) {
+-     for(const job of failed) {
++    const started=failed.filter(job=>!jobNeverStarted(job));
++    if(started.length && run.run_attempt<=MAIN_CI_RED_RERUNS) {
++     for(const job of started) {
+       const files=logFiles(run,job,repository);
+       state.failures.set(job.name,files);
+       line(`Main CI: ${job.name}: red${files.length?': '+files.join(', '):''}`);
+@@ -268,13 +277,23 @@ export async function waitForMainCi(options={}) {
+      line(`Main CI: rerun ${run.id} at ${sha} (${state.count}/${MAIN_CI_RED_RERUNS})`);
+      continue;
+     }
++    const neverStarted=failed.length>0 && failed.every(job=>runnerNeverAcquired(run,job));
++    if(neverStarted && run.run_attempt<=CI_CANCEL_RERUNS) {
++     for(const job of failed) line(`Main CI: ${job.name}: never started`);
++     try {b.call(['run','rerun',String(run.id),'--failed','--repo',`${CI_HOST}/${repoName(repository)}`]);}
++     catch(error) {if(!ghNetworkFailure(error.ghFailure)) throw error;}
++     state.attempt=run.run_attempt;state.waiting=true;pending=true;
++     line(`Main CI: rerun ${run.id} at ${sha} after never-started job (${run.run_attempt}/${CI_CANCEL_RERUNS})`);
++     continue;
++    }
+     if(failed.length||run.conclusion!==CI_PASS_CONCLUSION) red=true;
+     if(!state.reported) {
+      for(const job of failed) {
++      if(jobNeverStarted(job)) {line(`Main CI: ${job.name}: never started`);continue;}
+       const files=logFiles(run,job,repository);
+       line(`Main CI: ${job.name}: red${files.length?': '+files.join(', '):''}`);
+      }
+-     line(`Main CI: workflow ${run.name??run.path} run ${run.id} ${failed.length||run.conclusion!==CI_PASS_CONCLUSION?'red':run.run_attempt>1?'green after rerun':'green'}`);
++     line(`Main CI: workflow ${run.name??run.path} run ${run.id} ${neverStarted?'red: never started':failed.length||run.conclusion!==CI_PASS_CONCLUSION?'red':run.run_attempt>1?'green after rerun':'green'}`);
+      state.reported=true;
+     }
+    }
+diff --git a/packages/nana-pack/lib/land-ci.mjs b/packages/nana-pack/lib/land-ci.mjs
+index df5b4a9f..35b9463f 100644
+--- a/packages/nana-pack/lib/land-ci.mjs
++++ b/packages/nana-pack/lib/land-ci.mjs
+@@ -10,6 +10,7 @@ import path from "node:path";
+ import { finalFiles } from "./suite-records.mjs";
+ import {
+ 	CI_DONE_STATUS,
++	CI_NEVER_STARTED,
+ 	CI_HOST,
+ 	CI_PASS_CONCLUSION,
+ 	CI_DUPLICATE_TITLE,
+@@ -73,6 +74,20 @@ export function requiredCiJobs(jobs, { main = false } = {}) {
+ 	return { ok: problems.length === 0, problems };
+ }
+ 
++/** Match jobs with no execution evidence; shape alone never authorizes a rerun. */
++export function jobNeverStarted(job) {
++	return job?.status === CI_DONE_STATUS
++		&& job.conclusion === CI_NEVER_STARTED.conclusion
++		&& job.runner_id === CI_NEVER_STARTED.runner_id
++		&& job.runner_name === CI_NEVER_STARTED.runner_name
++		&& Array.isArray(job.steps) && job.steps.length === 0;
++}
++
++/** Distinguish runner acquisition failure from queued jobs stopped by a run cancel. */
++export function runnerNeverAcquired(run, job) {
++	return run?.conclusion === CI_NEVER_STARTED.run_conclusion && jobNeverStarted(job);
++}
++
+ /** Distinguish a complete lane pack proof from ordinary substring-filtered output. */
+ export function suiteScopeProblem(record) {
+ 	if (!Array.isArray(record.filters) || record.filters.length) return "CI suite record does not prove an unfiltered run";
+diff --git a/packages/nana-pack/lib/land-config.mjs b/packages/nana-pack/lib/land-config.mjs
+index 53979b62..48c67553 100644
+--- a/packages/nana-pack/lib/land-config.mjs
++++ b/packages/nana-pack/lib/land-config.mjs
+@@ -27,6 +27,7 @@ export const CI_RUNS_PATH = "repos/<owner>/<repo>/actions/runs";
+ export const CI_RUNS_PAGE_SIZE = 100;
+ 
+ // chosen 2026-11-02 (R-3721, R-3725): two capacity recoveries before asking the seat.
++// measured 2026-11-13 (R-4411): of 19 runs rerun after never-started attempts since 2026-10-30, 15 passed on the first rerun and 4 on the second; none needed a third. The main waiter applies it to GitHub's run_attempt.
+ export const CI_CANCEL_RERUNS = 2;
+ // contract (R-3994, R-3995), owner decision 2026-11-09: one same-commit retry, repeated file flakes need source fixes.
+ export const MAIN_CI_RED_RERUNS = 1;
+@@ -68,6 +69,8 @@ export const CI_RECORDS_BUDGET_MS = 60_000;
+ // contract (R-2586, R-2587): GitHub's passing workflow-run vocabulary.
+ export const CI_DONE_STATUS = "completed";
+ export const CI_PASS_CONCLUSION = "success";
++// contract (R-4410), measured 2026-11-13 over attempts of runs created since 2026-10-30: 35 jobs no hosted runner acquired carry this job shape and the annotation "not acquired by Runner", each in an attempt that concluded failure; 5 queued jobs stopped by a run cancel share the job shape in attempts that concluded cancelled (runs 42689932935, 39627442234).
++export const CI_NEVER_STARTED = Object.freeze({ conclusion: "cancelled", runner_id: 0, runner_name: "", run_conclusion: "failure" });
+ 
+ // contract (R-3944), chosen 2026-11-08: distinguish intentionally skipped same-repository feature PR runs.
+ export const CI_DUPLICATE_TITLE = "ci (duplicate feature PR)";
+diff --git a/packages/nana-pack/lib/main-ci.mjs b/packages/nana-pack/lib/main-ci.mjs
+index 6fbdeffd..34b52a30 100644
+--- a/packages/nana-pack/lib/main-ci.mjs
++++ b/packages/nana-pack/lib/main-ci.mjs
+@@ -2,7 +2,7 @@
+  * @module packages/nana-pack/lib/main-ci.mjs
+  * @purpose Report main push CI failures and retain per-file flake evidence, optionally posting one scanned seat issue.
+  * @inputs Repository cwd, environment, injected gh and optional git runners, job logs, scanner, temporary root, expected main SHA and advisory-Linux land mode.
+- * @outputs A verdict, evidenceReadable flag for completed runs, per-leg failed paths and jobs, network-unreadable retry status, unfinished-run notice and exact posting command.
++ * @outputs A green, red or red: never started verdict, evidenceReadable flag, per-leg failed paths and jobs, network-unreadable retry status, unfinished-run notice and exact posting command.
+  * @effects disk (temporary CI downloads and clone CI flake records), process (local gh and identity scan), network (gh).
+  * @errors Unreadable CI, scan failures, launcher posting and gh failures return code 1 with a named line.
+  */
+@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
+ import { readFileSync } from "node:fs";
+ import path from "node:path";
+ import { readCiRecords } from "./ci-records.mjs";
+-import { ciSuiteLegs, requiredCiJobs, toolkitCi } from "./land-ci.mjs";
++import { ciSuiteLegs, requiredCiJobs, toolkitCi, jobNeverStarted, runnerNeverAcquired } from "./land-ci.mjs";
+ import { finalFiles, readSuiteRecords, storeSuiteRecord } from "./suite-records.mjs";
+ import { ghDefault, ghNetworkFailure, ghResult } from "./gh-runner.mjs";
+ import { CI_HOST, CI_READ_TIMEOUT_MS, CI_DONE_STATUS, CI_PASS_CONCLUSION, CI_ADVISORY_JOB, MAIN_REF, TIP_DIGITS, MAIN_CI_FLAKE_FIX_COUNT } from "./land-config.mjs";
+@@ -91,6 +91,8 @@ export function mainCi({ cwd = process.cwd(), post = false, env = process.env, r
+ 		const networkError = records.ghFailures?.filter(ghNetworkFailure).at(-1);
+ 		const failedJob = records.jobs?.some(({ job }) => job.status === CI_DONE_STATUS && ![CI_PASS_CONCLUSION, "skipped", "neutral"].includes(job.conclusion));
+ 		const failedRecord = selected.records.some(({ record }) => record.exitCode !== 0 || record.unnamedFailures?.length || finalFiles(record).some(file => file.label === "FAIL"));
++		const ranFailed = records.jobs?.some(({ job }) => job.status === CI_DONE_STATUS && ![CI_PASS_CONCLUSION, "skipped", "neutral"].includes(job.conclusion) && !jobNeverStarted(job));
++		const neverStarted = !ranFailed && !failedRecord ? [...new Set((records.jobs ?? []).filter(({ job }) => runnerNeverAcquired(run, job)).map(({ job }) => job.name))] : [];
+ 		if (networkError && run.conclusion === CI_PASS_CONCLUSION && !failedJob && !failedRecord) return unreadable(networkError, run);
+ 		if (!selected.ok) failures.push(selected.reason);
+ 		for (const { leg, record } of selected.records) {
+@@ -102,6 +104,7 @@ export function mainCi({ cwd = process.cwd(), post = false, env = process.env, r
+ 		for (const problem of records.problems ?? []) { line(problem); }
+ 		for (const { job } of records.jobs ?? []) {
+ 			if (job.status === CI_DONE_STATUS && ![CI_PASS_CONCLUSION, "skipped", "neutral"].includes(job.conclusion)) {
++				if (jobNeverStarted(job)) { failures.push(`${job.name}: never started`); continue; }
+ 				failures.push(job.name);
+ 				try {
+ 					const files = failedJobFiles(run, job, { repository, call: args => {
+@@ -115,16 +118,16 @@ export function mainCi({ cwd = process.cwd(), post = false, env = process.env, r
+ 		}
+ 		if (run.conclusion !== CI_PASS_CONCLUSION && !failures.length) failures.push("ci");
+ 		const blocking = (text) => !advisoryLinux || !(text.startsWith("ubuntu-latest:") || text === CI_ADVISORY_JOB || text.startsWith(`${CI_ADVISORY_JOB}:`) || /^run \S+ ubuntu-latest:/.test(text));
+-		const evidenceReadable = records.code === 0 && !records.problems?.length && !records.missingLegs?.length;
++		const evidenceReadable = records.code === 0 && !records.problems?.length && !records.missingLegs?.length && !neverStarted.length;
+ 		const red = run.conclusion !== CI_PASS_CONCLUSION || failures.some(blocking) || Boolean(records.problems?.some(blocking)) || records.code !== 0;
+-		line(`run ${run.id} ${run.head_sha.slice(0, TIP_DIGITS)} ${red ? "red" : "green"}`);
++		line(`run ${run.id} ${run.head_sha.slice(0, TIP_DIGITS)} ${neverStarted.length ? "red: never started" : red ? "red" : "green"}`);
+ 		for (const failure of failures) line(failure);
+ 		if (run.conclusion === "cancelled") { line("cancelled main run; nothing to post"); return { code: 1, red: true, run, evidenceReadable }; }
+ 		if (!red) return { code: 0, red, run, evidenceReadable };
+ 		line(`post: ${mainCiCommand(cwd)} --post`);
+ 		// Missing inputs are not permission to claim a known failure in a public issue.
+ 		if (!failures.length) return { code: 1, red, run, evidenceReadable };
+-		const title = `main CI: ${failures[0].replace(/^[^:]+: /, "")}`;
++		const title = neverStarted.length ? `main CI: never started: ${neverStarted[0]}` : `main CI: ${failures[0].replace(/^[^:]+: /, "")}`;
+ 		const body = `${WATCH_SEAT_MARKER}\nRun: ${run.id}\nSHA: ${run.head_sha.slice(0, TIP_DIGITS)}\n${[...new Set(failures)].join("\n")}`;
+ 		if (!post) return { code: 0, red, run, title, body, evidenceReadable };
+ 		const scanned = scanText(`${title}\n${body}`);
+diff --git a/packages/nana-pack/tests/ci-wait.test.mjs b/packages/nana-pack/tests/ci-wait.test.mjs
+index 6d89bf26..5399da51 100644
+--- a/packages/nana-pack/tests/ci-wait.test.mjs
++++ b/packages/nana-pack/tests/ci-wait.test.mjs
+@@ -24,11 +24,11 @@ const repository = { owner:'example', repo:'fixture' }, tip='a'.repeat(40), bran
+ const pr = (extra={}) => ({number:7, mergeable:'MERGEABLE', headRefName:branch, headRefOid:tip, headRepository:{name:'fixture'}, headRepositoryOwner:{login:'example'}, ...extra});
+ const workflowText = fs.readFileSync(new URL('../../../.github/workflows/ci.yml',import.meta.url),'utf8');
+ const jobs = (attempt=1, extra={}) => [
+- ...['macos-latest','ubuntu-latest','windows-latest'].map(os=>({name:`suite (${os})`,status:'completed',conclusion:os==='macos-latest'?'cancelled':'success',run_attempt:attempt})),
++ ...['macos-latest','ubuntu-latest','windows-latest'].map(os=>({name:`suite (${os})`,status:'completed',conclusion:os==='macos-latest'?'cancelled':'success',run_attempt:attempt,...(os==='macos-latest'?{runner_id:0,runner_name:'',steps:[]}: {})})),
+  ...['macos-latest','windows-latest'].flatMap(os=>['ceiling','floor'].map(pi=>({name:`install-check (${os}, ${pi})`,status:'completed',conclusion:'success',run_attempt:attempt}))),
+  {name:'release',status:'completed',conclusion:'skipped',run_attempt:attempt},
+ ].map(j=>({...j,...(extra[j.name]??{})}));
+-const cancelled = (attempt=1, extra={}) => workflowRun({run_attempt:attempt,conclusion:'cancelled',path:'.github/workflows/ci.yml',...extra});
++const cancelled = (attempt=1, extra={}) => workflowRun({run_attempt:attempt,conclusion:'failure',path:'.github/workflows/ci.yml',...extra});
+ function fake({prs=[pr()], runs=()=>[workflowRun()], jobList=r=>jobs(r.run_attempt), log='', fail, slow}={}) {
+  let time=0, reads=0; const calls=[], sleeps=[], output=[];
+  const options={cwd:process.cwd(),repository,branch,tip,workflowText,env:{GH_HOST:'wrong.invalid',GH_REPO:'wrong/other'},
+@@ -107,7 +107,7 @@ await check('M3: real PR job lists distinguish advisory Linux failure from block
+  for(const list of [[],jobs(2),jobs(1,{'release':{status:'queued',conclusion:null}}),jobs(1,{'suite (windows-latest)':{conclusion:'failure'}}),jobs(1,{'suite (ubuntu-latest)':{conclusion:'timed_out'}}),jobs(1,{'install-check (macos-latest, floor)':{conclusion:'failure'}})]) {
+   assert.equal(classifyRun(cancelled(),list,{workflowText}),'failed');const f=fake({runs:()=>[cancelled()],jobList:()=>list});const out=await waitForCi(f.options);assert.equal(out.code,1);assert.equal(f.reruns().length,0);
+  }
+- const land=ciFixture('capacity-wording');const result=executeCi(land,[cancelled()],{runGh:(_cwd,args)=>({status:0,stdout:args.some(a=>a.includes('/jobs?'))?JSON.stringify({total_count:8,jobs:jobs()}):runList([cancelled()])})});assert.equal(result.code,1);assert.match(result.text,/capacity-cancelled/);assert.match(result.text,new RegExp(`nana-ci-wait --tip ${land.tip}`));
++ const land=ciFixture('capacity-wording');const result=executeCi(land,[cancelled()],{runGh:(_cwd,args)=>({status:0,stdout:args.some(a=>a.includes('/jobs?'))?JSON.stringify({total_count:8,jobs:jobs()}):runList([cancelled()])})});assert.equal(result.code,1);assert.match(result.text,/never started/);assert.match(result.text,new RegExp(`nana-ci-wait --tip ${land.tip}`));
+ });
+ 
+ // req: R-3723
+@@ -142,9 +142,9 @@ await check('M5: waiter and Node-fake CLI print judgeRuns success lines and reru
+ await check('M7: superseded capacity waiters never rerun each other',async()=>{
+  const {waitForCi}=await api();
+  const old='b'.repeat(40), head='c'.repeat(40);
+- for(const waited of [tip,old]) {
++ for(const waited of [tip,old]) for(const conclusion of ['failure','cancelled']) {
+   let reads=0;
+-  const f=fake({prs:()=>[pr({headRefOid:++reads===1?waited:head})],runs:()=>[cancelled()]});
++  const f=fake({prs:()=>[pr({headRefOid:++reads===1?waited:head})],runs:()=>[cancelled(1,{conclusion})]});
+   const out=await waitForCi({...f.options,tip:waited});
+   assert.equal(out.code,1);assert.equal(out.text,`ci: superseded at ${waited}: branch now at ${head}\n`);assert.equal(f.reruns().length,0);
+   console.log(out.text.trim());
+@@ -201,6 +201,78 @@ function mainWaitFake({id=101,fail=true,persistent=false,extraPending=false,abse
+  return {options,calls,root,runGit,time:()=>time};
+ }
+ 
++// req: R-4410 R-4411 R-4412
++await check('never-started replay: recorded macOS queue cancels rerun without a flake and cancelled or started jobs stay red',async()=>{
++ const {classifyRun,waitForCi,waitForMainCi}=await api();
++ const recorded=JSON.parse(fs.readFileSync(new URL('fixtures/ci-never-started/jobs.json',import.meta.url),'utf8')).runs;
++ function replay(id,{root=tmpDir(path.join(os.tmpdir(),'never-started-')),start=1,amend=()=>{},moved=false}={}) {
++  const attempts=structuredClone(recorded[id]);amend(attempts);
++  let attempt=start,time=0,prReads=0;const calls=[];
++  const current=()=>attempts[attempt];
++  const runGit=(_root,args)=>({status:0,stdout:args[0]==='remote'?'https://github.com/example/fixture.git':args.includes('--git-common-dir')?root:current().run.head_sha});
++  const options={cwd:root,tempRoot:root,repository,branch,tip:current().run.head_sha,sha:current().run.head_sha,workflowText,env:{},runGit,now:()=>time,sleep:ms=>{time+=ms;},runGh:(_root,args)=>{
++   calls.push(args);assert(calls.length<2000,'bounded recorded replay');
++   const endpoint=args.at(-1);let body;
++   if(args[0]==='pr') body=[pr({headRefOid:moved&&++prReads>1?'b'.repeat(40):current().run.head_sha})];
++   else if(args[0]==='repo') body={nameWithOwner:'example/fixture'};
++   else if(args[0]==='run') {
++    if(args[1]==='rerun') {attempt++;assert(attempts[attempt],'fixture must contain the next attempt');return {status:0,stdout:''};}
++    if(args[1]==='view') return {status:1,stderr:'log not found'};
++    assert.equal(args[1],'download');
++    const leg=args[args.indexOf('--name')+1].replace('suite-record-','').replace(/-\d+$/,'');
++    const shard=/^(.*)-shard-(\d+)-of-(\d+)$/.exec(leg);
++    const folder=args[args.indexOf('--dir')+1];fs.mkdirSync(folder,{recursive:true});
++    fs.writeFileSync(path.join(folder,'record.json'),JSON.stringify({schema:RECORD_SCHEMA,platform:shard?.[1]??leg,filters:[],...(shard?{shard:{index:Number(shard[2]),count:Number(shard[3])}}:{}),exitCode:0,files:[{path:`tests/${leg}.test.mjs`,label:'PASS'}]}));
++    return {status:0,stdout:''};
++   } else if(endpoint.includes('/jobs?')) {
++    const prior=/\/attempts\/(\d+)\//.exec(endpoint),list=attempts[prior?Number(prior[1]):attempt].jobs;
++    body={total_count:list.length,jobs:list};
++   } else if(endpoint.includes('/artifacts?')) body={artifacts:current().jobs.filter(job=>job.name.startsWith('suite (')&&job.conclusion==='success').map((job,i)=>({id:i+1,name:`suite-record-${job.name.slice(7,-1)}-${attempt}`,created_at:job.completed_at}))};
++   else body={total_count:1,workflow_runs:[current().run]};
++   return {status:0,stdout:JSON.stringify(body)};
++  }};
++  return {options,root,runGit,calls,reruns:()=>calls.filter(a=>a[1]==='rerun')};
++ }
++ const shared=tmpDir(path.join(os.tmpdir(),'never-started-shared-'));
++ for(const [id,count] of [['43255126326',2],['43282727877',1],['43462490949',2],['43470799556',2]]) {
++  const f=replay(id,{root:shared}),out=await waitForMainCi(f.options);
++  console.log(`recorded ${id}: ${out.text.trim()}`);
++  assert.equal(out.code,0,out.text);assert.equal(f.reruns().length,count);
++  assert.match(out.text,/never started/);assert.match(out.text,/after never-started job \(1\/2\)/);
++  if(count===2) assert.match(out.text,/after never-started job \(2\/2\)/);
++  assert.match(out.text,/green after rerun/);assert.doesNotMatch(out.text,/flake:|needs fix lane:/);
++  assert.equal(readSuiteRecords({root:shared,runGit:f.runGit,subpath:CI_STORE_SUBPATH}).length,0);
++  assert(!f.calls.some(a=>a[0]==='run'&&a[1]==='view'));
++ }
++ const exhausted=replay('43462490949',{amend:a=>{a[3]={run:{...a[2].run,run_attempt:3},jobs:a[2].jobs.map(job=>({...job,run_attempt:3}))};}});
++ const red=await waitForMainCi(exhausted.options);assert.equal(red.code,1);assert.equal(exhausted.reruns().length,2);
++ assert.match(red.text,/workflow ci run 43462490949 red: never started/);assert.doesNotMatch(red.text,/flake:/);
++ assert(!exhausted.calls.some(a=>a[0]==='run'&&a[1]==='view'));
++ const restarted=replay('43462490949',{start:2});assert.equal((await waitForMainCi(restarted.options)).code,0);assert.equal(restarted.reruns().length,1);
++ for(const id of ['43463117630','43377827876','39627442234']) {
++  const f=replay(id),out=await waitForCi(f.options),recover=id==='43463117630';
++  assert.equal(out.code,recover?0:1,out.text);assert.equal(f.reruns().length,recover?2:0);
++  assert.equal(classifyRun(recorded[id][1].run,recorded[id][1].jobs,{workflowText}),recover?'capacity-cancelled':'failed');
++  if(recover) assert.match(out.text,/after never-started attempt 2: .*\(2\/2\)/);
++ }
++ const bound=replay('43463117630',{amend:a=>{a[3]={run:{...a[2].run,run_attempt:3},jobs:a[2].jobs.map(job=>({...job,run_attempt:3}))};}});
++ const stopped=await waitForCi(bound.options);assert.equal(stopped.code,1);assert.equal(bound.reruns().length,2);assert.match(stopped.text,/never started after 3 attempts: install-check/);
++ const cancelled=replay('43462490949',{amend:a=>{a[1].run.conclusion='cancelled';}});
++ assert.equal(classifyRun({...recorded['43462490949'][1].run,conclusion:'cancelled'},recorded['43462490949'][1].jobs,{workflowText}),'failed');
++ const cancelOut=await waitForMainCi(cancelled.options);assert.equal(cancelOut.code,1);assert.equal(cancelled.reruns().length,0);assert.match(cancelOut.text,/run 43462490949 .* red$/m);assert.match(cancelOut.text,/cancelled main run; nothing to post/);
++ const superseded=replay('43377827876',{moved:true}),out=await waitForCi(superseded.options);assert.match(out.text,/ci: superseded/);assert.equal(superseded.reruns().length,0);
++ const original=recorded['43462490949'][1],bad=original.jobs.find(job=>job.conclusion==='cancelled');
++ for(const patch of [{runner_name:undefined},{runner_name:null},{runner_id:undefined},{runner_id:null},{runner_id:1},{runner_name:'runner'},{steps:undefined},{steps:null},{steps:[{}]}]) {
++  assert.equal(classifyRun(original.run,original.jobs.map(job=>job===bad?{...job,...patch}:job),{workflowText}),'failed');
++ }
++ const land=ciFixture('recorded-never-started');
++ const refusal=executeCi(land,[recorded['43463117630'][1].run],{runGh:(_cwd,args)=>({status:0,stdout:args.some(a=>a.includes('/jobs?'))?JSON.stringify({total_count:7,jobs:recorded['43463117630'][1].jobs}):runList([recorded['43463117630'][1].run])})});
++ assert.equal(refusal.code,1);assert.match(refusal.text,/\(never started\)/);assert.match(refusal.text,/nana-ci-wait --tip/);
++ const cancelledRun={...recorded['43463117630'][1].run,conclusion:'cancelled'};
++ const cancelledLand=executeCi(land,[cancelledRun],{runGh:(_cwd,args)=>({status:0,stdout:args.some(a=>a.includes('/jobs?'))?JSON.stringify({total_count:7,jobs:recorded['43463117630'][1].jobs}):runList([cancelledRun])})});
++ assert.equal(cancelledLand.code,1);assert.match(cancelledLand.text,/is cancelled; run gh run rerun/);assert.doesNotMatch(cancelledLand.text,/\(never started\)/);
++});
++
+ // req: R-3994
+ await check('M9: main wait covers every workflow retries red once and reports persistent red',async()=>{
+  const {waitForMainCi}=await api();
+diff --git a/packages/nana-pack/tests/fixtures/ci-never-started/jobs.json b/packages/nana-pack/tests/fixtures/ci-never-started/jobs.json
+new file mode 100644
+index 00000000..0487d266
+--- /dev/null
++++ b/packages/nana-pack/tests/fixtures/ci-never-started/jobs.json
+@@ -0,0 +1,13576 @@
++{
++  "_note": "Recorded GitHub Actions run attempts and their jobs (gh api runs/<id>/attempts/<n> and .../jobs), fetched 2026-11-13 by the seat for ci-never-started. Keys: run id, then attempt number. Copy unchanged.",
++  "runs": {
++    "39627442234": {
++      "1": {
++        "run": {
++      

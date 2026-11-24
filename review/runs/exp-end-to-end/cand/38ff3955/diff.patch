@@ -1,0 +1,392 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index a3524219..e03aead9 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -826,11 +826,11 @@ Reads: A-061 · packages/nana-pack/bin/pi-worker.mjs
+ 
+ | ID | Requirement | Status | Evidence |
+ |---|---|---|---|
+-| R-3997 | WHEN a lane builder succeeds and its worktree declares `check:lane`, pi-worker shall run the script with a bounded timeout before ending the build, report its result and failing output, and keep the result in the end record. | implemented | `packages/nana-pack/tests/lane-checks.test.mjs::R-3997: successful fake lane builders check their committed tip and record pass or named failure`; crash and deadline cases in the same file. |
++| R-3997 | WHEN a lane builder succeeds and its worktree declares `check:lane`, pi-worker shall run the script with a bounded timeout through the shared bounded-spawn relay before ending the build, report its result and failing output, and keep the result in the end record. | implemented | `packages/nana-pack/tests/lane-checks.test.mjs::R-3997: successful fake lane builders check their committed tip and record pass or named failure`; crash, deadline, held-pipe and parent-death cases in the same file. |
+ | R-4003 | WHEN a checked lane has tracked or untracked changes, pi-worker shall report `uncommitted` with bounded path output instead of running its lane script. | implemented | `packages/nana-pack/tests/lane-checks.test.mjs::R-4003: tracked and untracked changes fail before the lane script runs` |
+-| R-4004 | WHEN a pi lane check reports `fail` or `uncommitted` and the attempt has a session file, pi-worker shall resume that session once with closed stdin, the failing name and bounded output, under the same watchdog limits, instruct it to fix its own change without editing checks, tests, checker scripts or their configuration to pass (stopping and reporting a suspected wrong check instead), then print the resume commits' changed files and record that list with the resume and re-check result. | implemented | `packages/nana-pack/tests/lane-checks.test.mjs::R-4004: one same-session resume repairs a named failure or dirty single-quote test and commits a clean passing tip` |
++| R-4004 | WHEN a pi lane check reports `fail` or `uncommitted` and the attempt has a session file, pi-worker shall resume that session once with closed stdin, the failing name and bounded output, under the same watchdog limits, instruct it to fix its own change without editing checks, tests, checker scripts or their configuration to pass (stopping and reporting a suspected wrong check instead), then print the resume commits' changed files without rename detection (both paths of a rename) and record that list with the resume and re-check result. | implemented | `packages/nana-pack/tests/lane-checks.test.mjs::R-4004: one same-session resume repairs a named failure or dirty single-quote test and commits a clean passing tip`, `packages/nana-pack/tests/lane-checks.test.mjs::resume rename diagnostics list both test paths` |
+ | R-4005 | WHEN the resumed builder leaves a second lane-check failure, pi-worker shall end the build as failed without another resume. | implemented | `packages/nana-pack/tests/lane-checks.test.mjs::R-4005: a second failure ends the build without a second resume` |
+-| R-4006 | WHEN a stop signal arrives during lane checks, pi-worker shall stop the check process tree, clean up its temporary base checkout and record the build as stopped. | implemented | `packages/nana-pack/tests/lane-checks.test.mjs::R-4006: a stop during tip or base checks kills the check tree and removes the base checkout` |
++| R-4006 | WHEN a stop signal arrives during lane checks, pi-worker shall stop the check process tree through the shared relay, finish any base checkout add before cleanup, clean up its temporary base checkout and record the build as stopped. | implemented | `packages/nana-pack/tests/lane-checks.test.mjs::R-4006: a stop during tip or base checks kills the check tree and removes the base checkout`, `packages/nana-pack/tests/lane-checks.test.mjs::stop during base checkout add lets git finish before removing its worktree entry` |
+ | R-3998 | WHEN a lane check fails at both the built tip and the lane's starting commit with the same check name, pi-worker shall report red on base after checking a temporary detached checkout without changing the lane. | implemented | `packages/nana-pack/tests/lane-checks.test.mjs::R-3998: a named check already red on the starting commit reports red-on-base without another builder` |
+ | R-3996 | The project-owned `check:lane` command shall run requirements trace, requirements-tree check, map check, README check and the recorded lost-round test groups in order, stopping at the first failure and naming it. | untested | Historical-tip replay is seat validation, not suite evidence. |
+ | R-3970 | WHEN a seat stops with an open lane and no recurring wake, the turn-end hook shall exit 0 and block with the lane name and an instruction to arm a recurring wake. | implemented | `packages/nana-setup/tests/waking-stop.test.mjs::R-3970: an open lane without a recurring wake blocks turn end` |
+diff --git a/packages/nana-pack/bin/pi-worker.mjs b/packages/nana-pack/bin/pi-worker.mjs
+index 38218b87..df539cc0 100755
+--- a/packages/nana-pack/bin/pi-worker.mjs
++++ b/packages/nana-pack/bin/pi-worker.mjs
+@@ -424,7 +424,7 @@ try {
+ 					const tipBeforeResume = git('rev-parse', 'HEAD');
+ 					process.stderr.write(`pi-worker: lane checks: resume: ${initial.check}\n`);
+ 					const resumed = await runWatchdog(WORKER_TAG, { ...watchdog, retries: 0, sessionFile: r.sessionFile, piArgs: [...w.piArgs.slice(0, w.piArgs.indexOf('-p') + 1), prompt] });
+-					const changedFiles = git('diff', '--name-only', '-z', `${tipBeforeResume}..HEAD`).split('\0').filter(Boolean);
++					const changedFiles = git('diff', '--name-only', '--no-renames', '-z', `${tipBeforeResume}..HEAD`).split('\0').filter(Boolean);
+ 					process.stderr.write(`pi-worker: lane checks: resume changed files: ${JSON.stringify(changedFiles)}\n`);
+ 					r.text += `\n${resumed.text}`;
+ 					r.ok = resumed.ok;
+diff --git a/packages/nana-pack/lib/lane-checks.mjs b/packages/nana-pack/lib/lane-checks.mjs
+index cd6eca09..63077134 100644
+--- a/packages/nana-pack/lib/lane-checks.mjs
++++ b/packages/nana-pack/lib/lane-checks.mjs
+@@ -7,10 +7,9 @@
+  * @errors Check crashes and base checkout failures become report data; cancellation reports stopped.
+  */
+ import { readFileSync, mkdtempSync, rmSync } from 'node:fs';
+-import { spawn } from 'node:child_process';
++import { boundedSpawn } from '../../nana-setup/lib/bounded-spawn.mjs';
+ import { join } from 'node:path';
+ import { tmpdir } from 'node:os';
+-import { killProcessTree } from './process-tree.mjs';
+ import { reviewLaunch } from '../bin/review-launch.mjs';
+ import { parseJsonBytes } from './json-text.mjs';
+ import { LANE_CHECK_TIMEOUT_MS, LANE_CHECK_OUTPUT_CHARS, LANE_CHECK_GIT_TIMEOUT_MS } from './lane-checks-config.mjs';
+@@ -25,33 +24,6 @@ function declared(cwd) {
+   }
+ }
+ 
+-// Unlike the synchronous relay, this runner keeps the worker's signal listeners live.
+-// Retain only bounded tails, and wait for close after killing the whole process tree.
+-function runChild(command, args, { cwd, env, timeout, signal, ...options }) {
+-  return new Promise(resolve => {
+-    if (signal?.aborted) { resolve({ status: null, signal: signal.reason }); return; }
+-    let stdout = '', stderr = '', error, stopped, timer;
+-    const child = spawn(command, args, { ...options, cwd, env, detached: true, stdio: ['ignore', 'pipe', 'pipe'] });
+-    const stop = reason => {
+-      stopped = reason;
+-      killProcessTree(child.pid, { fallback: name => child.kill(name) });
+-    };
+-    const abort = () => stop(signal.reason);
+-    child.stdout.on('data', data => { stdout = (stdout + data).slice(-LANE_CHECK_OUTPUT_CHARS); });
+-    child.stderr.on('data', data => { stderr = (stderr + data).slice(-LANE_CHECK_OUTPUT_CHARS); });
+-    child.on('error', failure => { error = failure; });
+-    child.once('close', (status, childSignal) => {
+-      clearTimeout(timer);
+-      signal?.removeEventListener('abort', abort);
+-      resolve({ status, signal: stopped ?? childSignal, stdout, stderr, error });
+-    });
+-    signal?.addEventListener('abort', abort, { once: true });
+-    timer = setTimeout(() => {
+-      error = Object.assign(new Error('lane check timed out'), { code: 'ETIMEDOUT' });
+-      stop('SIGKILL');
+-    }, timeout);
+-  });
+-}
+ async function runCheck(cwd, env, run, timeout, signal) {
+   const launch = reviewLaunch(['npm', 'run', '-s', 'check:lane'], { cwd, env });
+   if (launch.refused) return { status: 'error', check: 'check:lane', output: `npm launch refused: ${launch.refused}` };
+@@ -66,7 +38,7 @@ async function runCheck(cwd, env, run, timeout, signal) {
+ }
+ 
+ /** No script means no change to the worker's existing output or record shape. */
+-export async function checkLane({ cwd, base, env, run = runChild, timeout = LANE_CHECK_TIMEOUT_MS, signal }) {
++export async function checkLane({ cwd, base, env, run = boundedSpawn, timeout = LANE_CHECK_TIMEOUT_MS, signal }) {
+   let folder, checkout, result;
+   const git = (args, cleanup = false) => run('git', args, { cwd, env, timeout: LANE_CHECK_GIT_TIMEOUT_MS, signal: cleanup ? undefined : signal });
+   const clean = async () => {
+@@ -85,7 +57,8 @@ export async function checkLane({ cwd, base, env, run = runChild, timeout = LANE
+     if (result.status !== 'fail' || !base) return result;
+     folder = mkdtempSync(join(tmpdir(), 'nana-lane-base-'));
+     checkout = join(folder, 'base');
+-    const added = await git(['worktree', 'add', '--detach', checkout, base]);
++    // Like removal, let git finish its metadata transaction even when a stop is pending.
++    const added = await git(['worktree', 'add', '--detach', checkout, base], true);
+     if (signal?.aborted) return result = { status: 'stopped', check: result.check, output: result.output, signal: signal.reason };
+     if (added.error || added.status !== 0) {
+       result.base = { status: 'error', check: null, output: 'cannot create base checkout' };
+diff --git a/packages/nana-pack/tests/lane-checks.test.mjs b/packages/nana-pack/tests/lane-checks.test.mjs
+index 3102e872..5706e297 100644
+--- a/packages/nana-pack/tests/lane-checks.test.mjs
++++ b/packages/nana-pack/tests/lane-checks.test.mjs
+@@ -18,6 +18,7 @@ import { withinCaseLimit } from './report-fixtures.mjs';
+ import { checkLane, laneCheckLines } from '../lib/lane-checks.mjs';
+ import { buildEndRecord } from '../lib/build-records.mjs';
+ import { pidAlive, killProcessTree } from '../lib/process-tree.mjs';
++import { boundedSpawn, RELAY_PARENT_POLL_MS, RELAY_SIGNAL_GRACE_MS, RELAY_SETTLE_MS } from '../../nana-setup/lib/bounded-spawn.mjs';
+ 
+ const worker = fileURLToPath(new URL('../bin/pi-worker.mjs', import.meta.url));
+ let failures = 0;
+@@ -241,4 +242,82 @@ await check('R-4006: a stop during tip or base checks kills the check tree and r
+     }`;
+   }
+ });
++// req: R-4004
++await check('resume rename diagnostics list both test paths', () => fixture(({ lane, put, launch, git }) => {
++  put(lane, pass);
++  git('config', 'diff.renames', 'true');
++  const r = launch(); assert.equal(r.status, 0, r.stderr);
++  assert.deepEqual(r.end.laneChecks.resume.changedFiles, ['original-test.mjs', 'renamed-test.mjs', 'seed']);
++  assert.match(r.stderr, /resume changed files: \["original-test.mjs","renamed-test.mjs","seed"\]/);
++  assert.match(git('diff', '--name-status', 'HEAD~1', 'HEAD'), /R100\s+original-test.mjs\s+renamed-test.mjs/);
++}, null, {
++  first: "fs.writeFileSync('original-test.mjs', '// unchanged test content\\n');",
++  afterCommit: "fs.writeFileSync('seed', 'uncommitted');",
++  repair: "fs.renameSync('original-test.mjs', 'renamed-test.mjs'); commit();",
++}));
++
++// req: R-4006
++await check('stop during base checkout add lets git finish before removing its worktree entry', () => fixture(async ({ repo, lane, env, base }) => {
++  const controller = new AbortController();
++  let added = false;
++  const run = async (command, args, options) => {
++    if (command === 'git' && args[0] === 'worktree' && args[1] === 'add') {
++      added = true;
++      // Abort exactly at the add boundary; it must not interrupt git's locked metadata transaction.
++      controller.abort('SIGTERM');
++      assert.equal(options.signal, undefined);
++    }
++    return boundedSpawn(command, args, options);
++  };
++  const result = await checkLane({ cwd: lane, env, base, signal: controller.signal, run });
++  assert.equal(added, true); assert.equal(result.status, 'stopped'); assert.equal(result.cleanupError, undefined);
++  const trees = spawnSync('git', ['worktree', 'list', '--porcelain'], { cwd: repo, env, encoding: 'utf8', timeout: 10000 });
++  assert.equal(trees.status, 0); assert.equal((trees.stdout.match(/^worktree /gm) ?? []).length, 2);
++}, red));
++
++// req: R-3997
++await check('a check with an escaped output-pipe holder still returns at the relay deadline', () => fixture(async ({ root, lane, env, put, commit }) => {
++  const marker = join(root, 'pipe-holder');
++  put(lane, `const cp=require('node:child_process'), fs=require('node:fs');
++    const child=cp.spawn(process.execPath, ['-e', 'setTimeout(()=>{},15000)'], {detached:true, stdio:['ignore',1,2]});
++    fs.writeFileSync(${JSON.stringify(marker)}, String(child.pid)); child.unref();`);
++  commit();
++  try {
++    const started = Date.now();
++    const result = await checkLane({ cwd: lane, env, timeout: 1000 });
++    assert.equal(result.status, 'error'); assert.match(result.output, /ETIMEDOUT/);
++    assert.ok(Date.now() - started < 1000 + RELAY_SETTLE_MS + 2500, 'pipe holder delayed the relay result');
++    assert.ok(fs.existsSync(marker), 'the fixture must actually start its pipe holder');
++  } finally {
++    if (fs.existsSync(marker)) killProcessTree(Number(fs.readFileSync(marker, 'utf8')));
++  }
++}));
++
++// req: R-3997
++await check('off Windows, a hard-killed check caller leaves no running check tree', async () => {
++  if (process.platform === 'win32') { console.log('SKIP parent-death relay polling is POSIX-only'); return; }
++  await fixture(async ({ root, lane, env, put, commit }) => {
++    const marker = join(root, 'orphan-check');
++    put(lane, `const cp=require('node:child_process'), fs=require('node:fs');
++      const child=cp.spawn(process.execPath, ['-e', 'setTimeout(()=>{},15000)'], {stdio:'ignore'});
++      fs.writeFileSync(${JSON.stringify(marker)}, JSON.stringify({pid:process.pid, child:child.pid})); setTimeout(()=>{},15000);`);
++    commit();
++    const module = new URL('../lib/lane-checks.mjs', import.meta.url).href;
++    const caller = spawn(process.execPath, ['--input-type=module', '-e', `import {checkLane} from ${JSON.stringify(module)}; await checkLane({cwd:process.cwd(),env:process.env,timeout:10000});`], { cwd: lane, env, stdio: 'ignore' });
++    const ended = new Promise(resolve => caller.once('exit', resolve));
++    let pids;
++    try {
++      const startDeadline = Date.now() + 5000;
++      while (!fs.existsSync(marker) && caller.exitCode === null && Date.now() < startDeadline) await new Promise(resolve => setTimeout(resolve, 20));
++      assert.ok(fs.existsSync(marker), 'check did not start'); pids = JSON.parse(fs.readFileSync(marker, 'utf8'));
++      caller.kill('SIGKILL'); await ended;
++      const deadline = Date.now() + RELAY_PARENT_POLL_MS + RELAY_SIGNAL_GRACE_MS + 2000;
++      while ((pidAlive(pids.pid) || pidAlive(pids.child)) && Date.now() < deadline) await new Promise(resolve => setTimeout(resolve, 20));
++      assert.equal(pidAlive(pids.pid), false); assert.equal(pidAlive(pids.child), false);
++    } finally {
++      if (caller.exitCode === null && caller.signalCode === null) caller.kill('SIGKILL');
++      if (pids) for (const pid of [pids.pid, pids.child]) { try { process.kill(pid, 'SIGKILL'); } catch {} }
++    }
++  });
++});
+ process.exitCode = failures ? 1 : 0;
+diff --git a/packages/nana-setup/lib/bounded-spawn-child.mjs b/packages/nana-setup/lib/bounded-spawn-child.mjs
+index 59a0a43f..4f3092a7 100644
+--- a/packages/nana-setup/lib/bounded-spawn-child.mjs
++++ b/packages/nana-setup/lib/bounded-spawn-child.mjs
+@@ -2,7 +2,7 @@
+ /**
+  * @module packages/nana-setup/lib/bounded-spawn-child.mjs
+  * @purpose Relay one bounded child launch and end its process tree at the deadline, on termination or when its parent dies.
+- * @inputs one JSON launch specification on stdin; relay parent-poll, settle and signal-grace limits; process.env and process.platform
++ * @inputs one JSON launch specification on stdin; optional IPC stop signal; relay parent-poll, settle and signal-grace limits; process.env and process.platform
+  * @outputs one JSON result line on stdout
+  * @effects process (spawns a detached POSIX group or Windows child, kills its tree when required, then exits)
+  * @errors launch and timeout failures are serialized as result.error; malformed specifications become coded relay errors
+@@ -99,6 +99,9 @@ function terminate(signal) {
+ }
+ 
+ for (const signal of ["SIGINT", "SIGTERM", "SIGHUP"]) process.on(signal, () => terminate(signal));
++process.on("message", (message) => {
++	if (message?.type === "bounded-spawn-stop" && ["SIGINT", "SIGTERM", "SIGHUP"].includes(message.signal)) terminate(message.signal);
++});
+ 
+ let spec;
+ try {
+diff --git a/packages/nana-setup/lib/bounded-spawn.mjs b/packages/nana-setup/lib/bounded-spawn.mjs
+index eceb34bb..ab0cbe5d 100644
+--- a/packages/nana-setup/lib/bounded-spawn.mjs
++++ b/packages/nana-setup/lib/bounded-spawn.mjs
+@@ -1,12 +1,12 @@
+ /**
+  * @module packages/nana-setup/lib/bounded-spawn.mjs
+- * @purpose Run a synchronous child launch through an independent POSIX relay that bounds output and ends the launched process tree at its deadline or when its parent dies.
+- * @inputs command, args and spawn options; bounded-spawn-child.mjs; process.env, process.pid and process.platform
+- * @outputs boundedSpawnSync result shaped like child_process.spawnSync; relay parent-poll, result-size, settle, signal-grace and backstop limits
+- * @effects process (synchronously starts the relay, detached on POSIX, and sends its launch specification on stdin)
++ * @purpose Run synchronous and asynchronous child launches through the shared bounded-spawn relay.
++ * @inputs command, args and spawn options including an optional async abort signal; bounded-spawn-child.mjs; process.env, process.pid and process.platform
++ * @outputs boundedSpawnSync result or boundedSpawn Promise shaped like child_process.spawnSync; relay parent-poll, result-size, settle, signal-grace and backstop limits
++ * @effects process (starts the relay detached on POSIX, sends its launch specification on stdin and forwards async stops)
+  * @errors launch, relay and timeout failures are returned in result.error with a code and never thrown
+  */
+-import { spawnSync } from "node:child_process";
++import { spawn, spawnSync } from "node:child_process";
+ import { fileURLToPath } from "node:url";
+ 
+ // chosen 2026-10-20: allow closed child pipes one second to settle before the relay reports its timeout.
+@@ -34,47 +34,119 @@ function resultError(code, message, result = {}) {
+ 	};
+ }
+ 
++function launchSpec(command, args, options, timeout) {
++	return JSON.stringify({
++		command,
++		args,
++		parentPid: process.pid,
++		options: {
++			cwd: options.cwd,
++			timeout: Number.isFinite(timeout) && timeout >= 0 ? timeout : undefined,
++			windowsVerbatimArguments: options.windowsVerbatimArguments,
++		},
++	});
++}
++
++function relayResult(outer) {
++	if (outer.error) return resultError(outer.error.code || "ERELAY", outer.error.message, outer);
++	const line = String(outer.stdout ?? "").trimEnd().split(/\r?\n/).at(-1);
++	if (!line) return resultError("ERELAY", `bounded spawn relay exited ${outer.status ?? "without a status"} without a result`, outer);
++	let parsed;
++	try {
++		parsed = JSON.parse(line);
++	} catch {
++		return resultError("ERELAY", "bounded spawn relay returned a non-JSON result", outer);
++	}
++	if (!parsed || typeof parsed !== "object") return resultError("ERELAY", "bounded spawn relay returned an invalid result", outer);
++	const result = {
++		status: parsed.status ?? null,
++		signal: parsed.signal ?? null,
++		stdout: typeof parsed.stdout === "string" ? parsed.stdout : "",
++		stderr: typeof parsed.stderr === "string" ? parsed.stderr : "",
++	};
++	if (parsed.error) {
++		const code = typeof parsed.error.code === "string" && parsed.error.code ? parsed.error.code : "ERELAY";
++		result.error = Object.assign(new Error(typeof parsed.error.message === "string" ? parsed.error.message : "bounded spawn failed"), { code });
++	}
++	return result;
++}
++
+ export function boundedSpawnSync(command, args, options = {}) {
+ 	try {
+ 		const timeout = Number(options.timeout);
+ 		const outer = spawnSync(process.execPath, [relay], {
+-			input: JSON.stringify({
+-				command,
+-				args,
+-				parentPid: process.pid,
+-				options: {
+-					cwd: options.cwd,
+-					timeout: Number.isFinite(timeout) && timeout >= 0 ? timeout : undefined,
+-					windowsVerbatimArguments: options.windowsVerbatimArguments,
+-				},
+-			}),
++			input: launchSpec(command, args, options, timeout),
+ 			encoding: "utf8",
+ 			env: options.env ?? process.env,
+ 			maxBuffer: RELAY_RESULT_MAX_BYTES,
+ 			...(process.platform === "win32" ? {} : { detached: true }),
+ 			...(Number.isFinite(timeout) && timeout >= 0 ? { timeout: timeout + RELAY_BACKSTOP_MS } : {}),
+ 		});
+-		if (outer.error) return resultError(outer.error.code || "ERELAY", outer.error.message, outer);
+-		const line = String(outer.stdout ?? "").trimEnd().split(/\r?\n/).at(-1);
+-		if (!line) return resultError("ERELAY", `bounded spawn relay exited ${outer.status ?? "without a status"} without a result`, outer);
+-		let parsed;
+-		try {
+-			parsed = JSON.parse(line);
+-		} catch {
+-			return resultError("ERELAY", "bounded spawn relay returned a non-JSON result", outer);
+-		}
+-		if (!parsed || typeof parsed !== "object") return resultError("ERELAY", "bounded spawn relay returned an invalid result", outer);
+-		const result = {
+-			status: parsed.status ?? null,
+-			signal: parsed.signal ?? null,
+-			stdout: typeof parsed.stdout === "string" ? parsed.stdout : "",
+-			stderr: typeof parsed.stderr === "string" ? parsed.stderr : "",
+-		};
+-		if (parsed.error) {
+-			const code = typeof parsed.error.code === "string" && parsed.error.code ? parsed.error.code : "ERELAY";
+-			result.error = Object.assign(new Error(typeof parsed.error.message === "string" ? parsed.error.message : "bounded spawn failed"), { code });
+-		}
+-		return result;
++		return relayResult(outer);
++	} catch (error) {
++		return resultError(error?.code || "ERELAY", error?.message || "bounded spawn relay failed");
++	}
++}
++
++/** Keep the caller responsive while the same relay owns the launched tree. */
++export async function boundedSpawn(command, args, options = {}) {
++	try {
++		if (options.signal?.aborted) return { status: null, signal: options.signal.reason, stdout: "", stderr: "" };
++		const timeout = Number(options.timeout);
++		const input = launchSpec(command, args, options, timeout);
++		return await new Promise((resolve) => {
++			const child = spawn(process.execPath, [relay], {
++				env: options.env ?? process.env,
++				detached: process.platform !== "win32",
++				stdio: ["pipe", "pipe", "pipe", "ipc"],
++			});
++			let stdout = "", stderr = "", bytes = 0, timer, finished = false, stopped;
++			const stop = () => {
++				// Windows cannot deliver catchable POSIX signals; IPC enters the relay's same termination handler.
++				if (process.platform === "win32") {
++					if (child.connected) child.send({ type: "bounded-spawn-stop", signal: "SIGTERM" }, () => {});
++				} else {
++					try { child.kill("SIGTERM"); } catch {}
++				}
++			};
++			const finish = (result) => {
++				if (finished) return;
++				finished = true;
++				clearTimeout(timer);
++				options.signal?.removeEventListener("abort", abort);
++				child.stdin.destroy();
++				child.stdout.destroy();
++				child.stderr.destroy();
++				if (child.connected) child.disconnect();
++				resolve(result);
++			};
++			const abort = () => { stopped = options.signal.reason; stop(); };
++			const collect = (stream) => (chunk) => {
++				bytes += Buffer.byteLength(chunk);
++				if (bytes > RELAY_RESULT_MAX_BYTES) {
++					stop();
++					finish(resultError("ENOBUFS", "bounded spawn relay output exceeded its buffer"));
++				} else if (stream === "stdout") stdout += chunk;
++				else stderr += chunk;
++			};
++			child.stdout.setEncoding("utf8");
++			child.stderr.setEncoding("utf8");
++			child.stdout.on("data", collect("stdout"));
++			child.stderr.on("data", collect("stderr"));
++			child.stdin.on("error", () => {}); // A relay refusal can close stdin before the specification is written.
++			child.once("error", (error) => finish(resultError(error.code || "ERELAY", error.message)));
++			child.once("close", (status, signal) => finish(stopped !== undefined
++				? { status: null, signal: stopped, stdout: "", stderr: "" }
++				: relayResult({ status, signal, stdout, stderr })));
++			options.signal?.addEventListener("abort", abort, { once: true });
++			if (options.signal?.aborted) abort();
++			if (Number.isFinite(timeout) && timeout >= 0) timer = setTimeout(() => {
++				// The relay's own deadline and settle window have already elapsed.
++				try { child.kill("SIGKILL"); } catch {}
++				finish(resultError("ETIMEDOUT", "bounded spawn relay exceeded its backstop"));
++			}, timeout + RELAY_BACKSTOP_MS);
++			child.stdin.end(input);
++		});
+ 	} catch (error) {
+ 		return resultError(error?.code || "ERELAY", error?.message || "bounded spawn relay failed");
+ 	}

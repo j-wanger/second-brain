@@ -1,0 +1,21 @@
+# Search results (raw notes), best first
+/Users/jwang/na-na-research/notes/runs/2026-11-10-r7.md
+/Users/jwang/second-brain/sources/repos/akitaonrails__ai-memory.md
+/Users/jwang/second-brain/sources/repos/QoderAI__better-harness.md
+/Users/jwang/second-brain/sources/repos/razzant__ouroboros.md
+/Users/jwang/second-brain/sources/repos/NousResearch__hermes-agent.md
+/Users/jwang/second-brain/sources/repos/eyuansu62__agent-retrieval-bench.md
+/Users/jwang/second-brain/sources/repos/langfuse__langfuse.md
+/Users/jwang/second-brain/sources/repos/enes-alatas__spool.md
+/Users/jwang/second-brain/sources/repos/thedotmack__claude-mem.md
+/Users/jwang/second-brain/sources/repos/asheshgoplani__agent-deck.md
+/Users/jwang/second-brain/sources/repos/trailofbits__skills.md
+/Users/jwang/second-brain/sources/repos/HKUDS__nanobot.md
+/Users/jwang/second-brain/sources/repos/mem0ai__mem0.md
+/Users/jwang/na-na-research/notes/items/gh-akitaonrails-ai-memory.md
+/Users/jwang/second-brain/sources/repos/langchain-ai__deepagents.md
+/Users/jwang/second-brain/sources/repos/OpenHands__extensions.md
+/Users/jwang/second-brain/sources/repos/FailproofAI__failproofai.md
+/Users/jwang/second-brain/sources/repos/garrytan__gbrain.md
+/Users/jwang/second-brain/sources/repos/cooperbench__CooperBench.md
+/Users/jwang/second-brain/sources/repos/reticlehq__reticle.md

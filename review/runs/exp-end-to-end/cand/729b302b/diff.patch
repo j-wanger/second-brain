@@ -1,0 +1,119 @@
+diff --git a/docs/reviews/win32-hooks-memory/checks.log b/docs/reviews/win32-hooks-memory/checks.log
+new file mode 100644
+index 00000000..a78a6222
+--- /dev/null
++++ b/docs/reviews/win32-hooks-memory/checks.log
+@@ -0,0 +1,32 @@
++SKIP  packages/nana-setup/tests/hooks-win32-exec.test.mjs  runs only on the Windows leg (process.platform !== "win32")
++
++1 files: 0 PASS, 0 FAIL, 1 SKIP, 0 WARN · checks: 0 pass, 0 fail, 0 skip · 0.4s
++settings SessionStart objective
++settings SessionStart adoption
++settings SessionStart shared-memory
++settings SessionStart roster notice
++355:			"node for the objective hook",
++468:		add(FAIL, `settings ${event} retired hook`, /nana-knowledge\.ts|verifier-pipe\.mjs/.test(command) || event === 'SessionEnd'
++469:			? `retired hook still wired: ${command} — run \`nana-setup install\``
++
++> nana-pi@0.5.0 map:check
++> node scripts/code-map.mjs --check
++
++code map: 523 modules over scripts, apps/desk, apps/bench, packages/nana-pack/lib, packages/nana-pack/bin, packages/nana-pack/extensions, packages/nana-knowledge/lib, packages/nana-knowledge/bin, packages/nana-knowledge/extensions, packages/nana-stage/lib, packages/nana-stage/extensions, packages/nana-setup/lib, packages/nana-setup/bin, packages/nana-setup/claude/hooks, packages/nana-pack/tests, packages/nana-knowledge/tests, packages/nana-stage/tests, packages/nana-setup/tests, apps/desk/test, apps/bench/test; 0 without a usable contract header; 0 problem(s)
++
++> nana-pi@0.5.0 req:tree
++> node scripts/requirements-tree.mjs --write
++
++requirements tree: 0 problems; rows 2674; features 43
++deliverables: 18 of 21 made and read by code, 11 more parked
++requirements: 2674 total (1983 implemented · 8 planned · 555 retired · 125 untested · 3 violated); 1996 traced by tests
++ears: 0 rows off form (allowance 0)
++(node:68699) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of templates/typescript/template/tests/requirements-trace.ts is not specified and it doesn't parse as CommonJS.
++Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
++To eliminate this warning, add "type": "module" to package.json.
++(Use `node --trace-warnings ...` to show where the warning was created)
++
++> nana-pi@0.5.0 readme:check
++> node scripts/readme-check.mjs
++
++readme: 781 claims checked; 0 problem(s)
+diff --git a/docs/reviews/win32-hooks-memory/install-check.log b/docs/reviews/win32-hooks-memory/install-check.log
+new file mode 100644
+index 00000000..c764f581
+--- /dev/null
++++ b/docs/reviews/win32-hooks-memory/install-check.log
+@@ -0,0 +1,15 @@
++pi: ~/.local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/cli.js
++node: ~/.hermes/node/bin/node
++PASS install
++PASS pi list nana-pack
++PASS pi session
++PASS pi turn
++PASS pi-review
++PASS hook set
++PASS hook roster notice
++PASS hook shared memory
++PASS hook adoption
++PASS hook objective
++PASS doctor
++PASS pi-worker
++PASS readme checklist
+diff --git a/docs/reviews/win32-hooks-memory/report.md b/docs/reviews/win32-hooks-memory/report.md
+new file mode 100644
+index 00000000..33613805
+--- /dev/null
++++ b/docs/reviews/win32-hooks-memory/report.md
+@@ -0,0 +1,41 @@
++# Windows hook expectation fix
++
++- Branch: `feat/win32-hooks-memory`.
++- Edited existing test: `packages/nana-setup/tests/hooks-win32-exec.test.mjs`, doctor label loop only. Removed the retired SessionEnd memory-making label.
++- Requirement review: R-1055 already specifies active hook settings rows. No requirement change or new ID is needed.
++- Production code: unchanged. No new tests, tunables or mutation pairs.
++- Precedent: fix card; no Precedent section or departures.
++- Read the complete test and `docs/known-bugs/FEAT-013.md`. No listed known bug is changed or claimed closed.
++- The existing knowledge retirement assertion remains correct. The explicit shared knowledge CLI checks do not expect installed wiring. No verifier-pipe expectation remains.
++- Doctor emits a failing retired-hook row only when stale wiring exists. There is no successful retired-hook row to assert after install.
++
++## Label evidence
++
++`checks.log` records `hookSettingsRows` with `NANA_SETUP_PLATFORM=win32` and an injected parse error, which enumerates labels without reading fixtures. Its four settings labels exactly match the remaining expected settings labels. `diagnose` forwards those rows. The same log records grep evidence for the remaining node label and the conditional retired-hook failure row in doctor.
++
++Probe command:
++
++```sh
++NANA_SETUP_PLATFORM=win32 node --input-type=module <<'JS'
++import { hookSettingsRows } from './packages/nana-setup/lib/hook-health.mjs';
++for (const row of hookSettingsRows({ hooksDir: 'fixture/hooks' }, {}, 'injected label-only probe')) console.log(row.label);
++JS
++grep -nE 'node for the objective hook|settings.*retired hook|retired hook still wired' packages/nana-setup/lib/doctor.mjs
++```
++
++Both commands exited 0.
++
++## Checks before commit
++
++All commands exited 0:
++
++- `npm run map:impact -- packages/nana-setup/tests/hooks-win32-exec.test.mjs`
++- `node scripts/test.mjs hooks-win32-exec.test`: 1 file skipped on macOS; no failures. This runner does not execute the skipped file.
++- Win32 row-builder probe and doctor grep above.
++- `npm run map:check`: 523 modules, 0 problems.
++- `npm run req:tree`: 2674 rows, 43 features, 0 problems.
++- `node scripts/requirements-trace.mjs`: 1996 traced requirements; 0 rows off EARS form. Existing module-type warning paths normalized to repo-relative paths in the log.
++- `npm run readme:check`: 781 claims, 0 problems.
++- `node packages/nana-setup/bin/install-check.mjs`: all 14 checks passed; see `install-check.log`.
++
++The full suite is deferred to CI under AGENTS.md. No Windows execution, CI access, push, issue operation or seat script execution occurred. Native Windows validation remains for the seat's main workflow.
+diff --git a/packages/nana-setup/tests/hooks-win32-exec.test.mjs b/packages/nana-setup/tests/hooks-win32-exec.test.mjs
+index 4f88ea91..5c0cd12b 100644
+--- a/packages/nana-setup/tests/hooks-win32-exec.test.mjs
++++ b/packages/nana-setup/tests/hooks-win32-exec.test.mjs
+@@ -251,7 +251,7 @@ try {
+ 	const doctorResult = withPiStub(() => spawnSync(process.execPath, [cli, "doctor", "--home", home], { encoding: "utf8", env }));
+ 	// req: R-1055
+ 	check("doctor: exit 0", doctorResult.status === 0, doctorResult.stdout);
+-	for (const label of ["settings SessionStart objective", "settings SessionStart adoption", "settings SessionStart shared-memory", "settings SessionStart roster notice", "settings SessionEnd memory making", "node for the objective hook"]) {
++	for (const label of ["settings SessionStart objective", "settings SessionStart adoption", "settings SessionStart shared-memory", "settings SessionStart roster notice", "node for the objective hook"]) {
+ 		const line = doctorResult.stdout.split("\n").find((l) => l.includes(label)) ?? "";
+ 		// req: R-1055
+ 		check(`doctor: "${label}" is ✓`, line.trim().startsWith("✓"), line);

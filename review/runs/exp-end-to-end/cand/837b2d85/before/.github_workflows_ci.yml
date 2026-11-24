@@ -1,0 +1,181 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  # chosen 2026-10-23 (R-2711, R-2716): 1.4.0 is the supported ceiling; both CI probes passed.
+  PI_VERSION: 1.4.0
+  # measured 2026-10-23 (R-1091): the scratch install moment of pi 1.4.0; npm --before at this
+  # time reproduced that install's `npm ls -g --all` exactly (262 lines). Move it with PI_VERSION.
+  PI_BEFORE: "2026-10-23T18:35:54Z"
+  # chosen 2026-10-23 (R-2711, R-2712, R-2716): 1.0.3 is the supported floor; both CI probes passed.
+  PI_FLOOR_VERSION: 1.0.3
+  # measured 2026-10-23 (R-2712): inside pi 1.0.3's lockstep publish window; a scratch install
+  # resolved all six scoped pi dependencies at 1.0.3. Move it with PI_FLOOR_VERSION.
+  PI_FLOOR_BEFORE: "2026-10-05T08:40:00Z"
+
+jobs:
+  install-check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest]
+        pi: [ceiling, floor]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm i -g --ignore-scripts @earendil-works/pi-coding-agent@${PI_VERSION} --before="${PI_BEFORE}"
+        if: matrix.pi == 'ceiling'
+      - name: Verify ceiling pi version
+        if: matrix.pi == 'ceiling'
+        run: test "$(pi --version)" = "${PI_VERSION}"
+      - run: npm i -g --ignore-scripts @earendil-works/pi-coding-agent@${PI_FLOOR_VERSION} --before="${PI_FLOOR_BEFORE}"
+        if: matrix.pi == 'floor'
+      - name: Verify floor pi version
+        if: matrix.pi == 'floor'
+        run: test "$(pi --version)" = "${PI_FLOOR_VERSION}"
+      - name: Install check
+        env:
+          TEMP: ${{ runner.temp }}
+          TMP: ${{ runner.temp }}
+        run: node packages/nana-setup/bin/install-check.mjs
+
+  suite:
+    name: suite (${{ matrix.leg }})
+    outputs:
+      shard1: ${{ steps.shard-result.outputs.shard1 }}
+      shard2: ${{ steps.shard-result.outputs.shard2 }}
+      shard3: ${{ steps.shard-result.outputs.shard3 }}
+    strategy:
+      fail-fast: false
+      matrix:
+        # chosen 2026-11-07 (R-3817): three shards from the plan's measured Windows
+        # 1,790–1,860 s at four jobs; ideal 597–620 s leaves room below 20 min for skew.
+        include:
+          - os: macos-latest
+            leg: macos-latest
+            shard: ""
+          - os: ubuntu-latest
+            leg: ubuntu-latest
+            shard: ""
+          - os: windows-latest
+            leg: windows-latest-shard-1-of-3
+            shard: 1/3
+          - os: windows-latest
+            leg: windows-latest-shard-2-of-3
+            shard: 2/3
+          - os: windows-latest
+            leg: windows-latest-shard-3-of-3
+            shard: 3/3
+    runs-on: ${{ matrix.os }}
+    # chosen 2026-10-20 (R-2061): 90 minutes, not GitHub's 360-minute default, so a hung leg stops
+    # within 90 minutes. Measured job wall times, every CI run from 2026-10-16 to 2026-10-20: slowest
+    # finished Windows leg 34.5 min (run 39298256239), macOS 18.7, Linux 14.5. Windows grew about
+    # 5 minutes a day on 2026-10-19 and 2026-10-20 as tests landed. About 2.6 times the slowest leg,
+    # so suite growth and runner variance do not cancel an honest leg; a false time-out blocks release.
+    # Suite legs run four files at a time since this lane.
+    timeout-minutes: 90
+    continue-on-error: ${{ matrix.os == 'ubuntu-latest' }}
+    defaults:
+      run:
+        shell: bash
+    env:
+      NANA_TEST_REQUIRE_COPIER: "1"
+      # chosen; measured clean at 4 against 1 in probe run 39761155058
+      NANA_CI_JOBS: "4"
+      # chosen; about twice review-ledger's projected 412 s at four on Windows (runs 39731735341 and 39761155058)
+      NANA_TEST_TIMEOUT_MS: "900000"
+      # chosen: one stable name in each leg's temporary folder, outside the checkout
+      NANA_CI_RECORD_NAME: "nana-suite-record.json"
+      # contract (R-3820): strictly under 20 minutes; measured per shard, not summed.
+      NANA_CI_SHARD_MAX_SECONDS: "1200"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: astral-sh/setup-uv@v5
+      - run: uvx copier --version
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11
+      - run: npm i -g @earendil-works/pi-coding-agent@${PI_VERSION} --before="${PI_BEFORE}"
+      - name: Verify pi version
+        run: test "$(pi --version)" = "${PI_VERSION}"
+      - run: npm test -- --jobs=${{ env.NANA_CI_JOBS }}
+        if: matrix.os != 'windows-latest'
+        env:
+          NANA_SUITE_RECORD_FILE: ${{ runner.temp }}/${{ env.NANA_CI_RECORD_NAME }}
+      - run: npm test -- --verbose --jobs=${{ env.NANA_CI_JOBS }} --shard=${{ matrix.shard }}
+        if: matrix.os == 'windows-latest'
+        env:
+          NANA_SUITE_RECORD_FILE: ${{ runner.temp }}/${{ env.NANA_CI_RECORD_NAME }}
+      - name: Check Windows shard wall time
+        if: ${{ !cancelled() && matrix.os == 'windows-latest' }}
+        env:
+          NANA_SUITE_RECORD_FILE: ${{ runner.temp }}/${{ env.NANA_CI_RECORD_NAME }}
+        run: |
+          node --input-type=module <<'NODE'
+          // win-shards wall check begin
+          import fs from "node:fs";
+          const record = JSON.parse(fs.readFileSync(process.env.NANA_SUITE_RECORD_FILE, "utf8"));
+          const seconds = record.wallSeconds;
+          const line = `Windows shard ${record.shard?.index}/${record.shard?.count}: ${seconds}s`;
+          console.log(line);
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${line}\n`);
+          if (!Number.isFinite(seconds) || seconds < 0 || !(seconds < Number(process.env.NANA_CI_SHARD_MAX_SECONDS))) process.exitCode = 1;
+          // win-shards wall check end
+          NODE
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        with:
+          name: suite-record-${{ matrix.leg }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/${{ env.NANA_CI_RECORD_NAME }}
+      - name: Record successful Windows shard
+        id: shard-result
+        if: ${{ success() && matrix.os == 'windows-latest' }}
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: echo "shard${SHARD%%/*}=success" >> "$GITHUB_OUTPUT"
+
+  release:
+    needs: [suite, install-check]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.suite.result == 'success' && needs.install-check.result == 'success' && needs.suite.outputs.shard1 == 'success' && needs.suite.outputs.shard2 == 'success' && needs.suite.outputs.shard3 == 'success'
+    permissions:
+      contents: write
+    concurrency:
+      group: template-release
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: astral-sh/setup-uv@v5
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11
+      - run: npm i -g @earendil-works/pi-coding-agent@${PI_VERSION} --before="${PI_BEFORE}"
+      - name: Verify pi version
+        run: test "$(pi --version)" = "${PI_VERSION}"
+      - run: git config user.name "github-actions[bot]"
+      - run: git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - run: node scripts/template-release.mjs --push

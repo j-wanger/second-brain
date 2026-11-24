@@ -1,0 +1,728 @@
+diff --git a/REQUIREMENTS.md b/REQUIREMENTS.md
+index d451a6d1..d1d46141 100644
+--- a/REQUIREMENTS.md
++++ b/REQUIREMENTS.md
+@@ -2019,16 +2019,16 @@ Purpose: Detect eligible repository roots and report actionable adoption candida
+ | R-156 | A printable root shall print as data inside its own code span. | implemented | `packages/nana-pack/tests/adoption-reader.test.mjs::hostile: exactly the one printable repo is listed`, `packages/nana-pack/tests/adoption-reader.test.mjs::hostile: a backslash/markdown name prints verbatim inside one code span`, `packages/nana-pack/tests/display-surfaces.test.mjs::adoption: the clean repo prints in its own code span` |
+ | R-813 | No forged heading shall reach stdout. | implemented | `packages/nana-pack/tests/adoption-reader.test.mjs::hostile: no forged heading reaches stdout` |
+ | R-157 | IF the config is malformed THEN the adoption hook shall use the default journal and exit 0. | implemented | `packages/nana-pack/tests/adoption-reader.test.mjs::fail: malformed nana-pack.json → the default journal, exit 0` |
+-| R-2623 | WHEN the stale-copy producer runs with `--cwd` set to a folder inside a git repository whose root AGENTS.md holds one ordered pair of nana working-region markers outside code fences enclosing text that differs from this checkout's shared working section, it shall print one line that starts with the project-stale prefix and names this checkout's `nana-setup.mjs project` for the canonical root, or `nana-setup project` with no path when the root is not printable or holds a double quote, dollar sign, backtick or percent sign. | implemented | `packages/nana-setup/tests/project-stale.test.mjs::R-2623: a session in a project whose working section differs gets one project-stale line naming nana-setup project for its root` |
++| R-2623 | WHEN the stale-copy producer runs with `--cwd` set to a folder inside a git repository whose root AGENTS.md holds one ordered pair of nana working-region markers outside code fences enclosing text that differs from this checkout's shared working section, it shall print one line that starts with the project-stale prefix and names this checkout's `nana-setup.mjs project` for the canonical root, or `nana-setup project` with no path when the root is not printable or holds a double quote, dollar sign, backtick or percent sign. | retired | Session-start project notice removed; use `nana-setup project --check` on demand. |
+ | R-2624 | — | retired | replaced by R-2762, R-2764 and R-2765 (was 371fee63) |
+-| R-2625 | WHEN a pi session starts for any reason, the nana-rulings extension shall set the project-stale section to the stale-copy producer's project-stale line for that folder exactly when the producer prints one, and leave the section unset otherwise. | implemented | `packages/nana-setup/tests/project-stale.test.mjs::R-2625: a pi session in a drifted project gets the producer's project-stale line as its section, gone after a refresh and a reload` |
+-| R-2626 | WHILE NANA_ROLE is reviewer or worker, the stale-copy producer and the nana-rulings extension shall emit no project-stale line. | implemented | `packages/nana-setup/tests/project-stale.test.mjs::R-2626: reviewer and worker children get no project-stale line in either seat, and the same folder with no role does` |
+-| R-2627 | WHEN the stale-copy producer or the nana-rulings extension decides the project-stale line, it shall start no child process and import no TypeScript module. | untested | Setup test diet: preventive structural-cost probe removed. |
+-| R-2760 | IF a session's repository root holds no OBJECTIVE.md entry and no AGENTS.md that is a regular, valid UTF-8 file within the bounded read cap with a nana working-region marker line outside code fences, THEN the stale-copy producer and the nana-rulings extension shall emit no project-stale line, whatever project --check fails there. | implemented | `packages/nana-setup/tests/project-stale.test.mjs::R-2760: a repository with neither an objective file nor a nana working-region marker gets no project line in either seat, whatever its check fails` |
+-| R-2761 | WHEN the stale-copy producer runs with `--cwd` inside a git repository whose root holds OBJECTIVE.md or a nana working-region marker line and has nothing at OBJECTIVE.md, HANDOFF.md or docs/sessions/README.md, or no regular docs/sessions/YYYY-MM.md file and nothing at this month's log path, it shall print exactly one project-stale line naming each such row by its project --check label in the check's order, followed by the AGENTS.md working section when that also differs, and this checkout's `nana-setup.mjs project` command for the canonical root. | implemented | `packages/nana-setup/tests/project-stale.test.mjs::R-2762: the project line names exactly the file rows project --check marks ✗` |
+-| R-2763 | WHEN a row the project-stale line names is one that project --check's summary lists as a fix by hand, the line shall name it as fixed by hand with this checkout's `nana-setup.mjs project --check` command, name the `nana-setup.mjs project` command only when a row project would fix remains, and carry no text read from the entry the check found. | implemented | `packages/nana-setup/tests/project-stale.test.mjs::R-2763: rows the check leaves to the owner are named as fixes by hand with the check command, and the line carries nothing read from the entry` |
+-| R-2764 | IF the session folder is in no git repository, or its root is a linked worktree, a nana-pi checkout or holds the dismissal marker, THEN the stale-copy producer and the nana-rulings extension shall emit no project-stale line, even when the root holds OBJECTIVE.md and every other file row fails. | implemented | `packages/nana-setup/tests/project-stale.test.mjs::R-2764: no repository, a linked worktree, a nana-pi checkout and a dismissed root get no project line even with every seed missing` |
+-| R-2765 | IF a root that holds OBJECTIVE.md has an AGENTS.md that is a regular file but cannot be read, is not valid UTF-8 or is over the bounded read cap, THEN the project-stale line shall leave out the AGENTS.md working section and still name every other failing file row. | untested | Setup test diet: preventive damaged-input variants removed. |
++| R-2625 | WHEN a pi session starts for any reason, the nana-rulings extension shall set the project-stale section to the stale-copy producer's project-stale line for that folder exactly when the producer prints one, and leave the section unset otherwise. | retired | Session-start project notice removed. |
++| R-2626 | WHILE NANA_ROLE is reviewer or worker, the stale-copy producer and the nana-rulings extension shall emit no project-stale line. | retired | Session-start project notice removed. |
++| R-2627 | WHEN the stale-copy producer or the nana-rulings extension decides the project-stale line, it shall start no child process and import no TypeScript module. | retired | Session-start project notice removed. |
++| R-2760 | IF a session's repository root holds no OBJECTIVE.md entry and no AGENTS.md that is a regular, valid UTF-8 file within the bounded read cap with a nana working-region marker line outside code fences, THEN the stale-copy producer and the nana-rulings extension shall emit no project-stale line, whatever project --check fails there. | retired | Session-start project notice removed. |
++| R-2761 | WHEN the stale-copy producer runs with `--cwd` inside a git repository whose root holds OBJECTIVE.md or a nana working-region marker line and has nothing at OBJECTIVE.md, HANDOFF.md or docs/sessions/README.md, or no regular docs/sessions/YYYY-MM.md file and nothing at this month's log path, it shall print exactly one project-stale line naming each such row by its project --check label in the check's order, followed by the AGENTS.md working section when that also differs, and this checkout's `nana-setup.mjs project` command for the canonical root. | retired | Session-start project notice removed. |
++| R-2763 | WHEN a row the project-stale line names is one that project --check's summary lists as a fix by hand, the line shall name it as fixed by hand with this checkout's `nana-setup.mjs project --check` command, name the `nana-setup.mjs project` command only when a row project would fix remains, and carry no text read from the entry the check found. | retired | Session-start project notice removed. |
++| R-2764 | IF the session folder is in no git repository, or its root is a linked worktree, a nana-pi checkout or holds the dismissal marker, THEN the stale-copy producer and the nana-rulings extension shall emit no project-stale line, even when the root holds OBJECTIVE.md and every other file row fails. | retired | Session-start project notice removed. |
++| R-2765 | IF a root that holds OBJECTIVE.md has an AGENTS.md that is a regular file but cannot be read, is not valid UTF-8 or is over the bounded read cap, THEN the project-stale line shall leave out the AGENTS.md working section and still name every other failing file row. | retired | Session-start project notice removed. |
+ | R-2850 | WHEN the journal is no larger than the journal read cap, the adoption reader shall list every open report inside the 7-day window, the journal's first line included, and print no cut line. | implemented | `packages/nana-pack/tests/adoption-reader.test.mjs::R-2850: a journal of exactly the read cap lists the open report on its first line, six days old, and prints no cut line` |
+ | R-2851 | IF the journal is larger than the journal read cap and no whole line in its last cap bytes parses as JSON with a `ts` that `Date.parse` accepts at or before the 7-day window's start, THEN the adoption reader shall end its stdout, under the `[nana:adoption]` tag, with exactly one line `<ADOPTION_WINDOW_CUT_PREFIX> only the journal's last <cap> bytes were read, back to <ISO>; older reports are not listed.`, where `<ISO>` is the first dated whole line's `ts` as `toISOString()`, or with `<ADOPTION_WINDOW_CUT_PREFIX> only the journal's last <cap> bytes were read, and they hold no dated line; reports may be missing.` when there is none, and exit 0. | implemented | `packages/nana-pack/tests/adoption-reader.test.mjs::R-2851: a seven-day window longer than the read cap prints one cut line naming the cap and the oldest time checked, with or without open roots` |
+ | R-2852 | WHEN the journal is larger than the journal read cap and a whole line in its last cap bytes parses as JSON with a `ts` that `Date.parse` accepts at or before the 7-day window's start, the adoption reader shall print no cut line, whatever undated lines come before that line in the read. | untested | Coverage removed; behavior stays. |
+@@ -2136,7 +2136,7 @@ Purpose: Report structural readiness and require the owner's objective and curre
+ | R-930 | --check shall read ✓ for CLAUDE.md only when it resolves to this project's own AGENTS.md. | implemented | `packages/nana-setup/tests/project.test.mjs::--check: CLAUDE.md -> AGENTS.md resolves to this project and reads ✓`, `packages/nana-setup/tests/project.test.mjs::--check: CLAUDE.md as ${shape} reads ✗ naming the target` |
+ | R-989 | project --check shall compare only the uniquely marked AGENTS.md region to the shared template and name `nana-setup project <dir>` when it differs. | implemented | `packages/nana-setup/tests/project-working-region.test.mjs::check accepts the refreshed region`, `packages/nana-setup/tests/project-working-region.test.mjs::outside edits do not change the region check`, `packages/nana-setup/tests/project-working-region.test.mjs::check fails and names the project refresh fix when region differs`, `packages/nana-setup/tests/project-working-region.test.mjs::missing markers are a ! note` |
+ | R-2628 | — | retired | replaced by R-2762 (was 371fee63) |
+-| R-2762 | WHEN project --check checks the root of a git repository that is not a linked worktree, a nana-pi checkout or dismissed, that holds OBJECTIVE.md or a nana working-region marker line, and whose AGENTS.md, when a regular file, is valid UTF-8 within the bounded read cap, the stale-copy producer shall name, for a session at that root, exactly the rows the check marks ✗ among OBJECTIVE.md, HANDOFF.md, docs/sessions/README.md, docs/sessions/YYYY-MM.md, AGENTS.md working region, AGENTS.md and CLAUDE.md, and print no line when it marks none of them ✗. | implemented | `packages/nana-setup/tests/project-stale.test.mjs::R-2762: the project line names exactly the file rows project --check marks ✗` |
++| R-2762 | WHEN `project --check` checks a project, it shall report the health of OBJECTIVE.md, HANDOFF.md, docs/sessions/README.md, docs/sessions/YYYY-MM.md, the AGENTS.md working region and the AGENTS.md and CLAUDE.md navigation files. | untested | Kept on-demand check; the session-start parity test was removed with the notice. Individual check behaviors retain their existing rows and tests. |
+ | R-2422 | WHEN project --check finds an odd entry at a seed path or on its folder path, it shall name the entry and say to move or remove it by hand. | implemented | `packages/nana-setup/tests/project-odd-seeds.test.mjs::R-2422: --check names the entry at each seed path or on its folder path, CLAUDE.md included, and says to move or remove it` |
+ | R-2423 | WHEN project --check reports ✗ rows, it shall use project's dry run to list rows project leaves alone as fixes by hand and name `nana-setup project` only for the other rows, without writing. | implemented | `packages/nana-setup/tests/project-odd-seeds.test.mjs::R-2423: --check sends each ✗ that project leaves alone to a fix by hand, names nana-setup project only for the other ✗ lines and writes nothing` |
+ | R-395 | project --check shall accept any existing regular docs/sessions/YYYY-MM.md file as the session log. | implemented | `packages/nana-setup/tests/project.test.mjs::project --check accepts an existing prior-month YYYY-MM log` |
+diff --git a/packages/nana-pack/README.md b/packages/nana-pack/README.md
+index 73f3c1f3..061e5c24 100644
+--- a/packages/nana-pack/README.md
++++ b/packages/nana-pack/README.md
+@@ -861,7 +861,7 @@ project config never contributes to either one, trusted or not.
+ - Writing block: `writing.enabled` in the active agent dir's user-scope `nana-pack.json` defaults to true and controls pi only. Boolean false removes the section; project scope cannot. Claude Code keeps its linked rule. As a second way, pi's filter (`-extensions/nana-writing.ts` on the pack's `packages` entry in object form, or `pi config`) removes it, and nana-setup then reads the pack as unregistered until the plain entry is restored.
+ - Writing block: pi launcher roles (`worker` and `reviewer`) receive no writing section. Seat delivery and the user-scope disable remain unchanged. Claude Code rules are unchanged.
+ - Writing checker: it reads any argument except `--report` as a file path, so `--help` prints one error line and an empty summary.
+-- Rulings block: it has no switch of its own, shows a marker on an unusable installed file for seats, omits rulings and the seat guide for pi launcher roles, adds a separate stale-install section when the injected rulings text is not this checkout's current file, and adds `nana-project-stale` for an adopted seat whose objective, frontier, session-log, navigation or refreshable working-section file row fails.
++- Rulings block: it has no switch of its own, shows a marker on an unusable installed file for seats, omits rulings and the seat guide for pi launcher roles, adds a separate stale-install section when the injected rulings text is not this checkout's current file. Use `nana-setup project --check` on demand to check an adopted project's files and working section.
+ 
+ - **One renderer per surface** (`lib/display.mjs`, lane S1). **What it guarantees:** structural
+   protection for INTERPOLATED DISPLAY FIELDS in this package — a repo-controlled value placed into
+diff --git a/packages/nana-pack/extensions/nana-rulings.ts b/packages/nana-pack/extensions/nana-rulings.ts
+index 654b3827..e035633f 100644
+--- a/packages/nana-pack/extensions/nana-rulings.ts
++++ b/packages/nana-pack/extensions/nana-rulings.ts
+@@ -1,9 +1,9 @@
+ /**
+  * @module packages/nana-pack/extensions/nana-rulings.ts
+- * @purpose Append seat-only rulings and guide sections, plus applicable stale-install or adopted-project guidance to the system prompt.
+- * @inputs pi `session_start` and `before_agent_start` events; session cwd and role; an injectable agent dir; rulings, bounded-read and stale-copy helpers.
+- * @outputs rulings and seat-guide text or unavailable markers in their prompt sections, plus independent stale-install and project-stale sections when applicable.
+- * @effects disk (bounded-reads installed rulings and project text, inspects project file rows, and compares shipped sources)
++ * @purpose Append seat-only rulings and guide sections, plus applicable stale-install guidance to the system prompt.
++ * @inputs pi `session_start` and `before_agent_start` events; session role; an injectable agent dir; rulings, bounded-read and stale-copy helpers.
++ * @outputs rulings and seat-guide text or unavailable markers in their prompt sections, plus an independent stale-install section when applicable.
++ * @effects disk (bounded-reads installed rulings and seat guide, and compares shipped sources)
+  * @errors none — the handler swallows everything; an unusable file injects the marker rather
+  *  than throwing, hanging, or exhausting memory
+  */
+@@ -31,9 +31,9 @@ import { fileURLToPath } from "node:url";
+ import { readBounded, readFailureCause } from "../lib/bounded-read.mjs";
+ import { piAgentDir } from "../lib/agent-dir.mjs";
+ import { RULINGS_FILE, RULINGS_HEADING, RULINGS_READ_CAP, RULINGS_SECTION, RULINGS_UNAVAILABLE, SEAT_GUIDE_FILE, SEAT_GUIDE_HEADING, SEAT_GUIDE_READ_CAP, SEAT_GUIDE_SECTION, SEAT_GUIDE_UNAVAILABLE } from "../lib/rulings-config.mjs";
+-import { PROJECT_STALE_SECTION, STALE_SECTION } from "../../nana-setup/lib/stale-copies-config.mjs";
++import { STALE_SECTION } from "../../nana-setup/lib/stale-copies-config.mjs";
+ import { LAUNCHER_ROLES } from "../lib/frontier-summary-config.mjs";
+-import { linkOk, projectStaleLine, staleNotice } from "../../nana-setup/lib/stale-copies.mjs";
++import { linkOk, staleNotice } from "../../nana-setup/lib/stale-copies.mjs";
+ import { pkgRoot } from "../../nana-setup/lib/paths.mjs";
+ 
+ /** One line, addressed to the USER — an agent that reads this tells the user, and never runs
+@@ -80,9 +80,8 @@ export default function (pi: ExtensionAPI, opts: { agentDir?: string; env?: Node
+ 	let seatGuide: string | null = null;
+ 	let staleRulings = false;
+ 	let staleSeatGuide = false;
+-	let projectStale = "";
+ 
+-	pi.on("session_start", async (_event, ctx) => {
++	pi.on("session_start", async (_event, _ctx) => {
+ 		// every reason, deliberately: a reload must re-read the file from disk (R-1410)
+ 		try {
+ 			const agentDir = opts.agentDir ?? piAgentDir();
+@@ -97,11 +96,6 @@ export default function (pi: ExtensionAPI, opts: { agentDir?: string; env?: Node
+ 			staleRulings = false;
+ 			staleSeatGuide = false; // never throw out of a handler
+ 		}
+-		try {
+-			projectStale = projectStaleLine(ctx?.cwd);
+-		} catch {
+-			projectStale = "";
+-		}
+ 	});
+ 
+ 	pi.on("before_agent_start", async (event, _ctx) => {
+@@ -110,7 +104,6 @@ export default function (pi: ExtensionAPI, opts: { agentDir?: string; env?: Node
+ 			if (seatGuide) (event as any).systemPromptOptions.sections[SEAT_GUIDE_SECTION] = seatGuide;
+ 			const staleLabels = [...(staleRulings ? [`pi ${RULINGS_FILE}`] : []), ...(staleSeatGuide ? [`pi ${SEAT_GUIDE_FILE}`] : [])];
+ 			if (staleLabels.length) (event as any).systemPromptOptions.sections[STALE_SECTION] = staleNotice(staleLabels);
+-			if (projectStale) (event as any).systemPromptOptions.sections[PROJECT_STALE_SECTION] = projectStale;
+ 		} catch {
+ 			// A malformed event must not throw out of an extension handler.
+ 		}
+diff --git a/packages/nana-pack/lib/test-packs-config.mjs b/packages/nana-pack/lib/test-packs-config.mjs
+index e0ab8a26..d25389e2 100644
+--- a/packages/nana-pack/lib/test-packs-config.mjs
++++ b/packages/nana-pack/lib/test-packs-config.mjs
+@@ -211,7 +211,6 @@ export const TEST_PACKS = Object.freeze({
+   "packages/nana-setup/tests/project-dismiss.test.mjs": "module",
+   "packages/nana-setup/tests/project-key.test.mjs": "land",
+   "packages/nana-setup/tests/project-odd-seeds.test.mjs": "module",
+-  "packages/nana-setup/tests/project-stale.test.mjs": "module",
+   "packages/nana-setup/tests/project-working-region.test.mjs": "land",
+   "packages/nana-setup/tests/project.test.mjs": "main",
+   "packages/nana-setup/tests/readme-rehearsal.test.mjs": "module",
+diff --git a/packages/nana-setup/README.md b/packages/nana-setup/README.md
+index b61fd6da..b750ac66 100644
+--- a/packages/nana-setup/README.md
++++ b/packages/nana-setup/README.md
+@@ -123,7 +123,7 @@ repository root and nothing else — commit it, so every clone inherits the deci
+ reason. `project` on a folder holding the marker **refuses** (exit 2), naming the marker: delete it
+ to adopt. A recorded decision is never silently overwritten.
+ 
+-`dir` defaults to the current directory, the name to its basename. Seed steps are idempotent and never overwrite existing files. The exception is the explicitly marked working section in a regular `AGENTS.md`: `project` refreshes only the bytes between exactly one ordered pair of `<!-- nana:working-under-nana-pi begin -->` / `<!-- nana:working-under-nana-pi end -->` markers. It never guesses the bounds of an unmarked copy. Add the two markers around that section once; malformed pairs and symlinked `AGENTS.md` files are reported and left alone. `--dry-run` reports the refresh without writing. A second run with a current section reports `unchanged`. At session start, an adopted repository gets one project-stale line for any failing file rows, in the check's order, with project-fixable and by-hand remedies kept distinct.
++`dir` defaults to the current directory, the name to its basename. Seed steps are idempotent and never overwrite existing files. The exception is the explicitly marked working section in a regular `AGENTS.md`: `project` refreshes only the bytes between exactly one ordered pair of `<!-- nana:working-under-nana-pi begin -->` / `<!-- nana:working-under-nana-pi end -->` markers. It never guesses the bounds of an unmarked copy. Add the two markers around that section once; malformed pairs and symlinked `AGENTS.md` files are reported and left alone. `--dry-run` reports the refresh without writing. A second run with a current section reports `unchanged`. Run `nana-setup project --check` on demand to check project files and the working section, with project-fixable and by-hand remedies kept distinct.
+ 
+ | Step | What | When it is skipped |
+ |---|---|---|
+@@ -418,7 +418,6 @@ loudly and counted, never silent.
+ | `tests/win32-hook-repair.test.mjs` | Windows repair of carried POSIX shell-form hooks and the first unquoted knowledge form; retired verifier cleanup; second-install and doctor health; owner look-alikes preserved byte-identically; doctor naming dead entries install leaves, and tolerating refused settings shapes |
+ | `tests/win-shims.test.mjs` | bare-name sh, cmd.exe and Windows PowerShell argument and exit-status handoff; PATH node selection; self-rewrite safety; and Windows PATH-resolution diagnosis |
+ | `tests/stale-copies.test.mjs` | Claude Code and pi stale-copy notices on POSIX and win32; exact doctor-label parity across hook links, hook settings, rules and skills; blocked skill paths or their linked parent to move; repair clearing the line; a byte-unchanged home; silence when current; and the checker failure marker |
+-| `tests/project-stale.test.mjs` | both seats' shared project-stale line; adopted-root, repository and launcher-role guards; exact file-row and by-hand parity with `project --check`; safe command fallbacks; and reload clearing |
+ | `tests/linked-claude-folder.test.mjs` | a Claude home or skills folder that is a link, before or after install: no retired row for an absent retired path or a skill link or copy install made; a present retired artifact reported ✗ and left byte-for-byte untouched (an unlinked home still gets it moved or unlinked); doctor's ✗ skill rows naming the linked folder to move aside, matching the session-start line exactly; legacy rows naming every refused path to move by hand; ✓ skill and legacy rows matching an unlinked home; an unreachable Claude, rules, shared-memory or off-win32 hooks link refusing before any write while broken skills and win32 hooks links do not; and doctor's final line listing skill rows by hand when the dry run completes or naming that refusal |
+ | `tests/checkout-spelling.test.mjs` | install, doctor and stale-copy identity across the checkout's on-disk spelling and an available case, drive-letter or 8.3 spelling, including homes written by an earlier spelling |
+ | `tests/checkout-converge.test.mjs` | POSIX install convergence for same-checkout skill links and foreign-link preservation; the runner skips this file on Windows |
+diff --git a/packages/nana-setup/bin/stale-copies.mjs b/packages/nana-setup/bin/stale-copies.mjs
+index 411e13b1..05bd8faa 100644
+--- a/packages/nana-setup/bin/stale-copies.mjs
++++ b/packages/nana-setup/bin/stale-copies.mjs
+@@ -1,9 +1,9 @@
+ #!/usr/bin/env node
+ /**
+  * @module packages/nana-setup/bin/stale-copies.mjs
+- * @purpose Report an adopted session project's failing file rows and unhealthy installed Claude Code hooks, rules, skills or settings.
+- * @inputs argv (`--cwd <dir>`), the default active-home layout, its Claude settings, shared hook-health rows, managed rule and skill lists, filesystem state and NANA_SETUP_PLATFORM.
+- * @outputs an optional project-stale line before one optional installed-copy notice, including blocked skill paths to move.
++ * @purpose Report unhealthy installed Claude Code hooks, rules, skills or settings.
++ * @inputs the default active-home layout, its Claude settings, shared hook-health rows, managed rule and skill lists, filesystem state and NANA_SETUP_PLATFORM.
++ * @outputs one optional installed-copy notice, including blocked skill paths to move.
+  * @effects disk (reads installed and source files; runs install's skill step in dry-run mode), process (writes stdout).
+  * @errors unexpected failures reach the launcher, which emits the unavailable marker.
+  */
+@@ -12,14 +12,10 @@ import * as path from "node:path";
+ import { skillLinkState } from "../lib/doctor.mjs";
+ import { hookLinkRows, hookSettingsRows } from "../lib/hook-health.mjs";
+ import { resolveLayout } from "../lib/paths.mjs";
+-import { hasAdoptionInstallRecord, linkOk, projectStaleLine, staleNotice } from "../lib/stale-copies.mjs";
++import { hasAdoptionInstallRecord, linkOk, staleNotice } from "../lib/stale-copies.mjs";
+ import { CLAUDE_RULES, CLAUDE_SKILLS, PACK_SKILLS_DIR, linkedSkillFolder, ruleSource, stepSkills } from "../lib/steps.mjs";
+ 
+ const layout = resolveLayout();
+-const cwdIndex = process.argv.indexOf("--cwd");
+-const sessionDir = cwdIndex >= 0 ? process.argv[cwdIndex + 1] : undefined;
+-const projectNotice = projectStaleLine(sessionDir);
+-if (projectNotice) process.stdout.write(`${projectNotice}\n`);
+ 
+ function existingPath(candidate) {
+ 	try {
+diff --git a/packages/nana-setup/lib/stale-copies-config.mjs b/packages/nana-setup/lib/stale-copies-config.mjs
+index f0a9d2f5..182c688b 100644
+--- a/packages/nana-setup/lib/stale-copies-config.mjs
++++ b/packages/nana-setup/lib/stale-copies-config.mjs
+@@ -1,8 +1,8 @@
+ /**
+  * @module packages/nana-setup/lib/stale-copies-config.mjs
+- * @purpose Declare the stable install-copy and project-working-section notice text and section keys.
++ * @purpose Declare the stable installed-copy notice text and section key.
+  * @inputs none.
+- * @outputs install and project stale prefixes, labels, section keys and fallback phrase.
++ * @outputs installed-copy stale and unavailable prefixes and section key.
+  * @effects none
+  * @errors none.
+  */
+@@ -12,13 +12,3 @@ export const STALE_PREFIX = "[nana:install] INSTALL STALE:";
+ export const STALE_UNAVAILABLE_PREFIX = "[nana:install] STALE-COPY CHECK UNAVAILABLE:";
+ /** chosen: keep stale-install guidance separate from the rulings text it diagnoses. */
+ export const STALE_SECTION = "nana-install-stale";
+-/** chosen: STALE_PREFIX's shape with a distinct tag keeps install-stale scans separate (R-2623). */
+-export const PROJECT_STALE_PREFIX = "[nana:project] PROJECT STALE:";
+-/** chosen: parallel the installed-copy section without merging independent remedies (R-2625). */
+-export const PROJECT_STALE_SECTION = "nana-project-stale";
+-/** chosen: double quote ends the quote; POSIX sh expands dollar and backtick in double quotes; cmd.exe expands percent. */
+-export const PROJECT_STALE_NO_PATH_CHARS = '"$`%';
+-/** chosen: staleNotice's label-then-remedy sentence names the exact marker-owned surface. */
+-export const PROJECT_STALE_LABEL = "AGENTS.md working section";
+-/** chosen: the safe fallback tells the user where a path-free command applies. */
+-export const PROJECT_STALE_ROOT_PHRASE = "in the project root";
+diff --git a/packages/nana-setup/lib/stale-copies.mjs b/packages/nana-setup/lib/stale-copies.mjs
+index 2af1c43e..555c4b0e 100644
+--- a/packages/nana-setup/lib/stale-copies.mjs
++++ b/packages/nana-setup/lib/stale-copies.mjs
+@@ -1,27 +1,19 @@
+ /**
+  * @module packages/nana-setup/lib/stale-copies.mjs
+- * @purpose Compare installed copies and report an adopted session project's failing file rows with their safe remedies.
+- * @inputs installed and source paths, stale doctor labels, optional blocked skill paths, a session folder and environment,
++ * @purpose Compare installed copies and render their stale-install notice.
++ * @inputs installed and source paths, stale doctor labels, optional blocked skill paths,
+  *  the active platform and package root, and the active Claude settings entry that records nana-setup's adoption-hook install.
+- * @outputs LAUNCHER_ROLES, linkOk(), hasAdoptionInstallRecord(), staleNotice(labels, movePaths) and projectStaleLine(sessionDir, options).
+- * @effects disk (lstat, realpath, directory listing and bounded byte reads).
+- * @errors comparison or settings-read failures return false or an empty project line; notice rendering is total.
++ * @outputs linkOk(), hasAdoptionInstallRecord() and staleNotice(labels, movePaths).
++ * @effects disk (lstat, realpath and file reads).
++ * @errors comparison or settings-read failures return false; notice rendering is total.
+  */
+ import * as fs from "node:fs";
+ import * as path from "node:path";
+-import { REVIEWER_CHILD_ENV } from "../../nana-pack/bin/worker-config.mjs";
+-import { MARKER, canonicalCwd, printable, repoRootOf } from "../../nana-pack/lib/adoption.mjs";
+-import { readBounded } from "../../nana-pack/lib/bounded-read.mjs";
+ import { codeSpan } from "../../nana-pack/lib/display.mjs";
+ import { realPath } from "../../nana-pack/lib/real-path.mjs";
+ import { pkgRoot, platform, repoRoot } from "./paths.mjs";
+-import { lstat, projectFileRows } from "./project-rows.mjs";
+ import { hasHook, desiredHooks } from "./settings.mjs";
+-import { PROJECT_STALE_LABEL, PROJECT_STALE_NO_PATH_CHARS, PROJECT_STALE_PREFIX, PROJECT_STALE_ROOT_PHRASE, STALE_PREFIX } from "./stale-copies-config.mjs";
+-import { WORKING_FILE, markerLines } from "./working-region.mjs";
+-
+-/** Reviewer comes from the sealed review child environment; worker is the pi-worker contract. */
+-export const LAUNCHER_ROLES = Object.freeze([REVIEWER_CHILD_ENV.NANA_ROLE, "worker"]);
++import { STALE_PREFIX } from "./stale-copies-config.mjs";
+ 
+ /**
+  * ✓ means "this file is the repo's file". On posix that is a symlink and nothing else — a
+@@ -58,62 +50,6 @@ export function hasAdoptionInstallRecord(layout, parsedSettings) {
+ 	}
+ }
+ 
+-export function projectStaleLine(sessionDir, { env = process.env } = {}) {
+-	try {
+-		if (LAUNCHER_ROLES.includes(env?.NANA_ROLE)) return "";
+-		const session = canonicalCwd(sessionDir);
+-		const root = repoRootOf(session);
+-		if (!root) return "";
+-		const git = fs.lstatSync(path.join(root, ".git"));
+-		if (git.isFile()) return "";
+-		try {
+-			fs.lstatSync(path.join(root, "templates", "_shared", WORKING_FILE));
+-			return "";
+-		} catch { /* not this checkout */ }
+-		try {
+-			fs.lstatSync(path.join(root, MARKER));
+-			return "";
+-		} catch { /* not dismissed */ }
+-		const agents = path.join(root, "AGENTS.md");
+-		let agentsText = null;
+-		const agentsState = lstat(agents);
+-		if (agentsState?.isFile() && !agentsState.isSymbolicLink()) {
+-			try {
+-				agentsText = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(readBounded(agents));
+-			} catch { /* an unreadable AGENTS.md cannot supply the marker gate or a region row */ }
+-		}
+-		const hasObjectiveEntry = Boolean(lstat(path.join(root, "OBJECTIVE.md")));
+-		const hasMarker = agentsText !== null && markerLines(agentsText).length > 0;
+-		if (!hasObjectiveEntry && !hasMarker) return "";
+-		const readText = (file) => {
+-			if (file === agents) return agentsText;
+-			try {
+-				return new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(readBounded(file));
+-			} catch {
+-				return null;
+-			}
+-		};
+-		const failing = projectFileRows(root, { readText }).filter((row) => row.ok === false && !row.note);
+-		if (!failing.length) return "";
+-		const labels = failing.map((row) => row.label === "AGENTS.md working region" ? PROJECT_STALE_LABEL : row.label);
+-		const byHand = failing.filter((row) => row.byHand).map((row) => row.label === "AGENTS.md working region" ? PROJECT_STALE_LABEL : row.label);
+-		const command = (check) => {
+-			let rendered = null;
+-			if (![...PROJECT_STALE_NO_PATH_CHARS].some((character) => root.includes(character)) && printable(root)) {
+-				rendered = codeSpan(`node "${path.join(pkgRoot, "bin", "nana-setup.mjs")}" project "${root}"${check ? " --check" : ""}`);
+-			}
+-			return rendered ?? `\`nana-setup project${check ? " --check" : ""}\` ${PROJECT_STALE_ROOT_PHRASE}`;
+-		};
+-		let remedy;
+-		if (!byHand.length) remedy = `they fix it with ${command(false)}`;
+-		else if (byHand.length === failing.length) remedy = `they fix it by hand as ${command(true)} says`;
+-		else remedy = `they fix ${byHand.join(", ")} by hand as ${command(true)} says, then the rest with ${command(false)}`;
+-		return `${PROJECT_STALE_PREFIX} ${labels.join(", ")} — tell the user; ${remedy}`;
+-	} catch {
+-		return "";
+-	}
+-}
+-
+ export function staleNotice(labels, movePaths = []) {
+ 	if (!labels.length) return "";
+ 	const command = `node "${path.join(pkgRoot, "bin", "nana-setup.mjs")}" install`;
+diff --git a/packages/nana-setup/tests/project-stale.test.mjs b/packages/nana-setup/tests/project-stale.test.mjs
+deleted file mode 100644
+index 3d6dab77..00000000
+--- a/packages/nana-setup/tests/project-stale.test.mjs
++++ /dev/null
+@@ -1,503 +0,0 @@
+-/**
+- * @module packages/nana-setup/tests/project-stale.test.mjs
+- * @purpose Pin the shared adopted-project file-row notice in the Claude Code and pi session-start seats.
+- * @inputs the real adoption hook and stale-copy producer, nana-rulings, project helpers, shared working text, and temporary repositories.
+- * @outputs PASS/FAIL/SKIP lines and a summary; a nonzero exit when a contract case fails.
+- * @effects disk (OS temporary fixtures only), process (spawns hook CLIs and temporarily patches child_process and NANA_ROLE).
+- * @errors fixture errors fail their case; every asynchronous handler is bounded by the per-case limit.
+- */
+-import { spawnSync } from "node:child_process";
+-import * as fs from "node:fs";
+-import * as os from "node:os";
+-import * as path from "node:path";
+-import { fileURLToPath } from "node:url";
+-import { tmpDir } from "./tmp-dir.mjs";
+-import { BOUNDED_READ_CAP } from "../../nana-pack/lib/bounded-read.mjs";
+-import { CODE_SPAN_CAP, codeSpan } from "../../nana-pack/lib/display.mjs";
+-import { MARKER, canonicalCwd, printable, repoRootOf } from "../../nana-pack/lib/adoption.mjs";
+-import { RULINGS_FILE, RULINGS_SECTION } from "../../nana-pack/lib/rulings-config.mjs";
+-import { REVIEWER_CHILD_ENV } from "../../nana-pack/bin/worker-config.mjs";
+-import rulingsExtension from "../../nana-pack/extensions/nana-rulings.ts";
+-import { CLAUDE_IMPORT, SHARED_DIR, WORKING_BEGIN, WORKING_END, checkProject, refreshWorkingRegion } from "../lib/project.mjs";
+-import { pkgRoot } from "../lib/paths.mjs";
+-import * as staleConfig from "../lib/stale-copies-config.mjs";
+-import * as staleCopies from "../lib/stale-copies.mjs";
+-
+-delete process.env.NANA_ROLE;
+-
+-const here = path.dirname(fileURLToPath(import.meta.url));
+-const hook = path.join(here, "..", "claude", "hooks", "nana-adoption.mjs");
+-const producer = path.join(here, "..", "bin", "stale-copies.mjs");
+-const cli = path.join(here, "..", "bin", "nana-setup.mjs");
+-const shared = fs.readFileSync(path.join(SHARED_DIR, "working-under-nana-pi.md"), "utf8").replace(/\r\n/g, "\n");
+-const base = tmpDir(path.join(os.tmpdir(), "nana-project-stale-"));
+-const home = path.join(base, "home");
+-const agentDir = path.join(home, ".pi", "agent");
+-fs.mkdirSync(agentDir, { recursive: true });
+-fs.writeFileSync(path.join(agentDir, RULINGS_FILE), "# Fixture rulings\n\n- Keep the fixture bounded.\n");
+-
+-// Chosen to bound every child beyond the installed 5 s hook limit, following hooks-closed-output.test.mjs.
+-const CASE_LIMIT_MS = 15_000;
+-const FILE_LABELS = ["OBJECTIVE.md", "HANDOFF.md", "docs/sessions/README.md", "docs/sessions/YYYY-MM.md", "AGENTS.md working region", "AGENTS.md", "CLAUDE.md"];
+-const PRIOR_MONTH = "2000-01.md";
+-let passes = 0;
+-let fails = 0;
+-let skips = 0;
+-const check = (title, ok, detail = "") => {
+-	console.log(ok ? "PASS" : "FAIL", title, ok ? "" : detail);
+-	if (ok) passes++;
+-	else fails++;
+-};
+-const skip = (reason) => { console.log("SKIP", reason); skips++; };
+-
+-async function within(label, fn) {
+-	let timer;
+-	try {
+-		return await Promise.race([
+-			Promise.resolve().then(fn),
+-			new Promise((_, reject) => { timer = setTimeout(() => reject(new Error(`${label} exceeded ${CASE_LIMIT_MS}ms`)), CASE_LIMIT_MS); }),
+-		]);
+-	} finally {
+-		clearTimeout(timer);
+-	}
+-}
+-
+-function childEnv(extra = {}) {
+-	const env = { ...process.env, HOME: home, USERPROFILE: home, ...extra };
+-	for (const key of ["NANA_ROLE", "PI_CODING_AGENT_DIR", "CLAUDE_CONFIG_DIR", "NANA_TEST_TEMP_ROOTS"]) delete env[key];
+-	if (Object.hasOwn(extra, "NANA_ROLE")) env.NANA_ROLE = extra.NANA_ROLE;
+-	if (Object.hasOwn(extra, "NANA_TEST_TEMP_ROOTS")) env.NANA_TEST_TEMP_ROOTS = extra.NANA_TEST_TEMP_ROOTS;
+-	return env;
+-}
+-
+-function child(script, args = [], options = {}) {
+-	return spawnSync(process.execPath, [...(options.nodeArgs ?? []), script, ...args], {
+-		cwd: options.cwd ?? base,
+-		env: options.env ?? childEnv(),
+-		encoding: "utf8",
+-		timeout: CASE_LIMIT_MS,
+-	});
+-}
+-
+-function seedFrontier(root, { objective = true } = {}) {
+-	if (objective) fs.writeFileSync(path.join(root, "OBJECTIVE.md"), "# Objective\n");
+-	fs.writeFileSync(path.join(root, "HANDOFF.md"), "# Handoff\n");
+-	fs.mkdirSync(path.join(root, "docs", "sessions"), { recursive: true });
+-	fs.writeFileSync(path.join(root, "docs", "sessions", "README.md"), "# Sessions\n");
+-	fs.writeFileSync(path.join(root, "docs", "sessions", PRIOR_MONTH), "# Prior month\n");
+-}
+-
+-function repository(name, body = null, { seeds = true, objective = true } = {}) {
+-	const root = path.join(base, name);
+-	fs.mkdirSync(path.join(root, ".git"), { recursive: true });
+-	if (seeds) seedFrontier(root, { objective });
+-	if (body !== null) fs.writeFileSync(path.join(root, "AGENTS.md"), body);
+-	return root;
+-}
+-
+-const marked = (inside, { crlf = false, bom = false, suffix = "" } = {}) => {
+-	const text = `${WORKING_BEGIN}\n${inside}${WORKING_END}\n${suffix}`;
+-	return `${bom ? "\uFEFF" : ""}${crlf ? text.replace(/\n/g, "\r\n") : text}`;
+-};
+-const drifted = () => marked(shared.replace("## Working under nana-pi", "## Working under nana-pi changed"));
+-const producerRun = (cwd, options = {}) => child(producer, ["--cwd", cwd], options);
+-const projectLines = (result) => String(result.stdout ?? "").split(/\r?\n/).filter((line) => typeof staleConfig.PROJECT_STALE_PREFIX === "string" && line.startsWith(staleConfig.PROJECT_STALE_PREFIX));
+-
+-function commandSpan(root, checkOnly = false) {
+-	const command = `node "${path.join(pkgRoot, "bin", "nana-setup.mjs")}" project "${root}"${checkOnly ? " --check" : ""}`;
+-	const rendered = ![...staleConfig.PROJECT_STALE_NO_PATH_CHARS].some((character) => root.includes(character)) && printable(root) ? codeSpan(command) : null;
+-	return rendered ?? `\`nana-setup project${checkOnly ? " --check" : ""}\` ${staleConfig.PROJECT_STALE_ROOT_PHRASE}`;
+-}
+-
+-function displayLabel(label) {
+-	return label === "AGENTS.md working region" ? staleConfig.PROJECT_STALE_LABEL : label;
+-}
+-
+-function expectedLine(sessionDir, labels = ["AGENTS.md working region"], byHand = []) {
+-	const root = canonicalCwd(repoRootOf(canonicalCwd(sessionDir)));
+-	const shown = labels.map(displayLabel);
+-	const hand = byHand.map(displayLabel);
+-	const project = commandSpan(root, false);
+-	const projectCheck = commandSpan(root, true);
+-	let remedy;
+-	if (hand.length === 0) remedy = `they fix it with ${project}`;
+-	else if (hand.length === shown.length) remedy = `they fix it by hand as ${projectCheck} says`;
+-	else remedy = `they fix ${hand.join(", ")} by hand as ${projectCheck} says, then the rest with ${project}`;
+-	return `${staleConfig.PROJECT_STALE_PREFIX} ${shown.join(", ")} — tell the user; ${remedy}`;
+-}
+-
+-function labelsFromLine(line) {
+-	if (!line?.startsWith(`${staleConfig.PROJECT_STALE_PREFIX} `)) return [];
+-	return line.slice(staleConfig.PROJECT_STALE_PREFIX.length + 1).split(" —", 1)[0].split(", ").map((label) => label === staleConfig.PROJECT_STALE_LABEL ? "AGENTS.md working region" : label);
+-}
+-
+-async function sectionsFor(cwd, reason = "startup") {
+-	const handlers = {};
+-	rulingsExtension({ on: (name, handler) => { handlers[name] = handler; } }, { agentDir });
+-	await within(`rulings ${reason} session_start`, () => handlers.session_start({ reason }, cwd === undefined ? {} : { cwd }));
+-	const event = { systemPromptOptions: { sections: {} } };
+-	await within(`rulings ${reason} before_agent_start`, () => handlers.before_agent_start(event, cwd === undefined ? {} : { cwd }));
+-	return event.systemPromptOptions.sections;
+-}
+-
+-function oneProjectLine(result, expected) {
+-	const lines = projectLines(result);
+-	return result.status === 0 && lines.length === 1 && lines[0] === expected;
+-}
+-
+-async function seatState(root) {
+-	const result = producerRun(root);
+-	const sections = await sectionsFor(root);
+-	return { result, lines: projectLines(result), section: sections[staleConfig.PROJECT_STALE_SECTION] };
+-}
+-
+-function removePath(target) {
+-	fs.rmSync(target, { recursive: true, force: true });
+-}
+-
+-function checkFileLabels(rows) {
+-	return rows.filter((row) => FILE_LABELS.includes(row.label) && !row.ok && !row.note).map((row) => row.label);
+-}
+-
+-function parseByHand(stdout) {
+-	const match = /fix by hand as each ✗ line says: ([^\n]+?)(?:; then run:|$)/m.exec(stdout);
+-	if (!match) return [];
+-	return match[1].split(", ").filter((label) => FILE_LABELS.includes(label));
+-}
+-
+-const r2623Facts = [];
+-{
+-	const ordinary = repository("r2623-ordinary", drifted(), { seeds: false });
+-	const sub = path.join(ordinary, "subfolder");
+-	fs.mkdirSync(sub);
+-	fs.writeFileSync(path.join(sub, "AGENTS.md"), "# Local instructions without markers\n");
+-	const outside = path.join(base, "outside");
+-	fs.mkdirSync(outside);
+-	const expected = expectedLine(ordinary, ["OBJECTIVE.md", "HANDOFF.md", "docs/sessions/README.md", "docs/sessions/YYYY-MM.md", "AGENTS.md working region"]);
+-	const hookRoot = child(hook, [], { cwd: outside, env: childEnv({ CLAUDE_PROJECT_DIR: ordinary }) });
+-	r2623Facts.push(["hook root", oneProjectLine(hookRoot, expected), hookRoot]);
+-	const hookSub = child(hook, [], { cwd: outside, env: childEnv({ CLAUDE_PROJECT_DIR: sub }) });
+-	r2623Facts.push(["hook subfolder", oneProjectLine(hookSub, expected), hookSub]);
+-	const direct = producerRun(ordinary);
+-	r2623Facts.push(["producer", oneProjectLine(direct, expected), direct]);
+-	for (const [label, name] of [["space", "r2623 with space"], ["backtick", "r2623-`-tick"], ["dollar sign", "r2623-$-dollar"], ["percent sign", "r2623-%-percent"]]) {
+-		const root = repository(name, drifted());
+-		const result = producerRun(root);
+-		r2623Facts.push([label, oneProjectLine(result, expectedLine(root)), result]);
+-	}
+-	if (process.platform === "win32") skip("R-2623 double-quote root is illegal on win32");
+-	else {
+-		const root = repository('r2623-"-quote', drifted());
+-		const result = producerRun(root);
+-		r2623Facts.push(["double quote", oneProjectLine(result, expectedLine(root)), result]);
+-	}
+-	const journal = path.join(agentDir, "nana-journal.jsonl");
+-	fs.writeFileSync(journal, `${JSON.stringify({ ts: new Date().toISOString(), event: "directory_unadopted", cwd: ordinary, has: {} })}\n`);
+-	const childTemp = path.join(base, "child-os-temp");
+-	fs.mkdirSync(childTemp);
+-	const withAdoption = child(hook, [], { cwd: outside, env: childEnv({ CLAUDE_PROJECT_DIR: ordinary, TMPDIR: childTemp, TMP: childTemp, TEMP: childTemp, NANA_TEST_TEMP_ROOTS: "" }) });
+-	const outputLines = withAdoption.stdout.trimEnd().split(/\r?\n/);
+-	r2623Facts.push(["adoption block whole", withAdoption.status === 0 && outputLines[0] === "[nana:adoption]" && outputLines.at(-1) === expected && projectLines(withAdoption).length === 1, withAdoption]);
+-}
+-// req: R-2623
+-check("R-2623: a session in a project whose working section differs gets one project-stale line naming nana-setup project for its root", r2623Facts.every(([, ok]) => ok), JSON.stringify(r2623Facts.map(([name, ok, result]) => ({ name, ok, status: result.status, stdout: result.stdout, stderr: result.stderr }))));
+-
+-const r2760Facts = [];
+-await within("R-2760", async () => {
+-	async function quiet(name, setup) {
+-		const root = repository(name, null, { seeds: false });
+-		setup(root);
+-		const state = await seatState(root);
+-		r2760Facts.push({ name, ok: state.lines.length === 0 && state.section === undefined, stdout: state.result.stdout });
+-	}
+-	const ordinary = (root) => {
+-		fs.writeFileSync(path.join(root, "AGENTS.md"), "# nana instructions without markers\n");
+-		fs.writeFileSync(path.join(root, "CLAUDE.md"), "# Project Claude instructions\n");
+-	};
+-	await quiet("mentions nana and own Claude", ordinary);
+-	await quiet("own handoff without sessions", (root) => { ordinary(root); fs.writeFileSync(path.join(root, "HANDOFF.md"), "# Own frontier\n"); });
+-	await quiet("own sessions README", (root) => { ordinary(root); fs.mkdirSync(path.join(root, "docs", "sessions"), { recursive: true }); fs.writeFileSync(path.join(root, "docs", "sessions", "README.md"), "# Own sessions\n"); });
+-	await quiet("fenced markers", (root) => fs.writeFileSync(path.join(root, "AGENTS.md"), `\`\`\`md\n${WORKING_BEGIN}\nstale\n${WORKING_END}\n\`\`\`\n`));
+-	await quiet("over-cap marked file", (root) => fs.writeFileSync(path.join(root, "AGENTS.md"), `${drifted()}${"x".repeat(BOUNDED_READ_CAP)}`));
+-	if (process.platform === "win32") skip("R-2760 symlinked AGENTS.md requires symlink privilege and is covered off Windows");
+-	else await quiet("linked marked file", (root) => { fs.writeFileSync(path.join(root, "target.md"), drifted()); fs.symlinkSync("target.md", path.join(root, "AGENTS.md")); });
+-	await quiet("invalid UTF-8 marked file", (root) => {
+-		const text = drifted();
+-		const at = text.indexOf("changed");
+-		fs.writeFileSync(path.join(root, "AGENTS.md"), Buffer.concat([Buffer.from(text.slice(0, at)), Buffer.from([0x96]), Buffer.from(text.slice(at))]));
+-	});
+-	for (const kind of ["directory", "dangling link"]) {
+-		if (kind === "dangling link" && process.platform === "win32") { skip("R-2760 dangling OBJECTIVE.md link requires symlink privilege and is covered off Windows"); continue; }
+-		const root = repository(`r2760-objective-${kind.replace(" ", "-")}`, "# no markers\n", { seeds: false });
+-		seedFrontier(root, { objective: false });
+-		fs.writeFileSync(path.join(root, "CLAUDE.md"), CLAUDE_IMPORT);
+-		if (kind === "directory") fs.mkdirSync(path.join(root, "OBJECTIVE.md"));
+-		else fs.symlinkSync("missing-objective", path.join(root, "OBJECTIVE.md"));
+-		const expected = expectedLine(root, ["OBJECTIVE.md"], ["OBJECTIVE.md"]);
+-		const state = await seatState(root);
+-		r2760Facts.push({ name: `objective ${kind}`, ok: oneProjectLine(state.result, expected) && state.section === expected, stdout: state.result.stdout });
+-	}
+-	const marker = repository("r2760-marker-control", drifted(), { objective: false });
+-	fs.writeFileSync(path.join(marker, "CLAUDE.md"), CLAUDE_IMPORT);
+-	const markerExpected = expectedLine(marker, ["OBJECTIVE.md", "AGENTS.md working region"]);
+-	const markerState = await seatState(marker);
+-	r2760Facts.push({ name: "marker control exact line", ok: oneProjectLine(markerState.result, markerExpected) && markerState.section === markerExpected, stdout: markerState.result.stdout });
+-});
+-// req: R-2760
+-check("R-2760: a repository with neither an objective file nor a nana working-region marker gets no project line in either seat, whatever its check fails", r2760Facts.length >= (process.platform === "win32" ? 8 : 10) && r2760Facts.every((fact) => fact.ok), JSON.stringify(r2760Facts));
+-
+-const r2762Facts = [];
+-await within("R-2762", async () => {
+-	const fixtures = [];
+-	const add = (name, body = marked(shared), mutate = () => {}) => fixtures.push({ name, body, mutate });
+-	add("matching LF");
+-	add("matching CRLF", marked(shared, { crlf: true }));
+-	add("matching without final newline", `${WORKING_BEGIN}\n${shared}${WORKING_END}`);
+-	add("one byte differs", drifted());
+-	add("trailing spaces", marked(shared.replace("## Working under nana-pi", "## Working under nana-pi  ")));
+-	add("trailing tab", marked(shared.replace("## Working under nana-pi", "## Working under nana-pi\t")));
+-	add("extra blank line", marked(`${shared}\n`));
+-	add("no pair", shared);
+-	add("malformed pair", `${WORKING_BEGIN}\n${WORKING_BEGIN}\nstale\n${WORKING_END}\n`);
+-	add("fence-only pair", `\`\`\`md\n${WORKING_BEGIN}\nstale\n${WORKING_END}\n\`\`\`\n`);
+-	add("matching CRLF with BOM", `\uFEFF# Fixture\r\n${marked(shared, { crlf: true })}`);
+-	add("outside prose differs", marked(shared, { suffix: "changed outside\n" }));
+-	for (const rel of ["OBJECTIVE.md", "HANDOFF.md", "docs/sessions/README.md", `docs/sessions/${PRIOR_MONTH}`]) {
+-		add(`${rel} absent`, marked(shared), (root) => removePath(path.join(root, ...rel.split("/"))));
+-		add(`${rel} directory`, marked(shared), (root) => { const target = path.join(root, ...rel.split("/")); removePath(target); fs.mkdirSync(target); });
+-	}
+-	add("docs is a file", marked(shared), (root) => { removePath(path.join(root, "docs")); fs.writeFileSync(path.join(root, "docs"), "mine\n"); });
+-	add("prior month only");
+-	add("several in check order", drifted(), root => {
+-		for (const rel of ["HANDOFF.md", "docs/sessions/README.md", `docs/sessions/${PRIOR_MONTH}`]) removePath(path.join(root, ...rel.split("/")));
+-	});
+-	add("AGENTS absent", null, (root) => removePath(path.join(root, "AGENTS.md")));
+-	add("AGENTS absent with own CLAUDE", null, (root) => { removePath(path.join(root, "AGENTS.md")); fs.writeFileSync(path.join(root, "CLAUDE.md"), "# own\n"); });
+-	add("CLAUDE import", marked(shared), (root) => fs.writeFileSync(path.join(root, "CLAUDE.md"), CLAUDE_IMPORT));
+-	add("CLAUDE placeholder", marked(shared), (root) => fs.writeFileSync(path.join(root, "CLAUDE.md"), "AGENTS.md\n"));
+-	add("CLAUDE own file", marked(shared), (root) => fs.writeFileSync(path.join(root, "CLAUDE.md"), "# own\n"));
+-	add("CLAUDE BOM import", marked(shared), (root) => fs.writeFileSync(path.join(root, "CLAUDE.md"), `\uFEFF${CLAUDE_IMPORT}`));
+-	add("BOM directly before begin", `\uFEFF${drifted()}`, (root) => fs.writeFileSync(path.join(root, "CLAUDE.md"), CLAUDE_IMPORT));
+-	if (process.platform !== "win32") {
+-		add("CLAUDE link to AGENTS", marked(shared), (root) => fs.symlinkSync("AGENTS.md", path.join(root, "CLAUDE.md")));
+-		add("dangling CLAUDE link", marked(shared), (root) => fs.symlinkSync("missing", path.join(root, "CLAUDE.md")));
+-		add("linked AGENTS", null, (root) => { fs.writeFileSync(path.join(root, "target.md"), drifted()); fs.symlinkSync("target.md", path.join(root, "AGENTS.md")); });
+-	} else skip("R-2762 symlink fixtures require symlink privilege and are covered off Windows");
+-
+-	const childLabels = new Set();
+-	for (let i = 0; i < fixtures.length; i++) {
+-		const fixture = fixtures[i];
+-		const root = repository(`r2762-${i}`, fixture.body);
+-		fixture.mutate(root);
+-		const rows = await checkProject(root);
+-		const expectedLabels = checkFileLabels(rows);
+-		const line = staleCopies.projectStaleLine(root, { env: {} });
+-		const actualLabels = labelsFromLine(line);
+-		const state = await seatState(root);
+-		let childrenOk = state.lines.length === (line ? 1 : 0) && (line ? oneProjectLine(state.result, line) && state.section === line : state.section === undefined);
+-		for (const label of expectedLabels) {
+-			if (childLabels.has(label)) continue;
+-			childLabels.add(label);
+-			const sub = path.join(root, `sub-${childLabels.size}`);
+-			fs.mkdirSync(sub, { recursive: true });
+-			fs.writeFileSync(path.join(sub, "AGENTS.md"), "# local unmarked\n");
+-			childrenOk = childrenOk && projectLines(producerRun(root))[0] === line && projectLines(producerRun(sub))[0] === line;
+-			if (label === "HANDOFF.md") childrenOk = childrenOk && oneProjectLine(child(hook, [], { env: childEnv({ CLAUDE_PROJECT_DIR: sub }) }), line);
+-		}
+-		r2762Facts.push({ name: fixture.name, expectedLabels, actualLabels, ok: JSON.stringify(actualLabels) === JSON.stringify(expectedLabels) && childrenOk && (expectedLabels.length > 0 || line === "") });
+-	}
+-	if (process.platform === "win32") skip("R-2762 unreadable AGENTS.md check assertion is POSIX-only");
+-	else {
+-		const root = repository("r2762-check-eacces", marked(shared));
+-		const target = path.join(root, "AGENTS.md");
+-		fs.chmodSync(target, 0o000);
+-		let readable = true;
+-		try { fs.readFileSync(target); } catch { readable = false; }
+-		if (readable) { fs.chmodSync(target, 0o600); skip("R-2762 EACCES fixture remains readable under this user"); }
+-		else {
+-			let rejected = false;
+-			try { await checkProject(root); } catch (error) { rejected = error?.code === "EACCES" || error?.code === "EPERM"; }
+-			fs.chmodSync(target, 0o600);
+-			r2762Facts.push({ name: "check preserves AGENTS read error", ok: rejected });
+-		}
+-	}
+-});
+-// req: R-2761 R-2762
+-check("R-2762: the project line names exactly the file rows project --check marks ✗", r2762Facts.length >= (process.platform === "win32" ? 28 : 31) && r2762Facts.every((fact) => fact.ok), JSON.stringify(r2762Facts));
+-
+-const r2763Facts = [];
+-await within("R-2763", async () => {
+-	async function byHandCase(name, root, forbidden = []) {
+-		const cliResult = child(cli, ["project", root, "--check", "--home", home]);
+-		const rows = await checkProject(root);
+-		const labels = checkFileLabels(rows);
+-		const byHand = parseByHand(cliResult.stdout);
+-		const line = staleCopies.projectStaleLine(root, { env: {} });
+-		const expected = expectedLine(root, labels, byHand);
+-		const remaining = labels.filter((label) => !byHand.includes(label));
+-		const checkCommand = commandSpan(root, true);
+-		const projectCommand = commandSpan(root, false);
+-		const bound = staleConfig.PROJECT_STALE_PREFIX.length + labels.concat(byHand).reduce((n, label) => n + displayLabel(label).length + 2, 0) + (2 * CODE_SPAN_CAP) + 240;
+-		const ok = cliResult.status === 1 && line === expected && byHand.every((label) => labels.includes(label))
+-			&& (byHand.length ? line.includes(checkCommand) : !line.includes(checkCommand))
+-			&& (remaining.length ? line.includes(projectCommand) : !line.includes(`then the rest with ${projectCommand}`))
+-			&& !line.includes("\n") && forbidden.every((text) => !line.includes(text)) && line.length <= bound;
+-		r2763Facts.push({ name, labels, byHand, ok, line, summary: cliResult.stdout.split(/\r?\n/).slice(-4).join("\n") });
+-	}
+-
+-	{
+-		const root = repository("r2763-objective-dir", marked(shared));
+-		fs.writeFileSync(path.join(root, "CLAUDE.md"), CLAUDE_IMPORT);
+-		removePath(path.join(root, "OBJECTIVE.md")); fs.mkdirSync(path.join(root, "OBJECTIVE.md"));
+-		await byHandCase("OBJECTIVE directory", root);
+-	}
+-	{
+-		const root = repository("r2763-handoff-odd", marked(shared));
+-		fs.writeFileSync(path.join(root, "CLAUDE.md"), CLAUDE_IMPORT);
+-		removePath(path.join(root, "HANDOFF.md"));
+-		if (process.platform === "win32") fs.mkdirSync(path.join(root, "HANDOFF.md"));
+-		else {
+-			const target = `secret-line\n${"x".repeat(600)}`;
+-			fs.symlinkSync(target, path.join(root, "HANDOFF.md"));
+-			await byHandCase("HANDOFF dangling newline link", root, ["secret-line", "x".repeat(40)]);
+-		}
+-		if (process.platform === "win32") await byHandCase("HANDOFF directory", root);
+-	}
+-	{
+-		const root = repository("r2763-docs-file", marked(shared));
+-		fs.writeFileSync(path.join(root, "CLAUDE.md"), CLAUDE_IMPORT);
+-		removePath(path.join(root, "docs")); fs.writeFileSync(path.join(root, "docs"), "private-entry-text\n");
+-		await byHandCase("docs file", root, ["private-entry-text"]);
+-	}
+-	for (const [name, content] of [["own file", "# own\n"], ["placeholder", "AGENTS.md\n"]]) {
+-		const root = repository(`r2763-claude-${name.replace(" ", "-")}`, marked(shared));
+-		fs.writeFileSync(path.join(root, "CLAUDE.md"), content);
+-		await byHandCase(`CLAUDE ${name}`, root, [content.trim()]);
+-	}
+-	{
+-		const root = repository("r2763-mixed", marked(shared));
+-		fs.writeFileSync(path.join(root, "CLAUDE.md"), CLAUDE_IMPORT);
+-		removePath(path.join(root, "HANDOFF.md")); fs.mkdirSync(path.join(root, "HANDOFF.md"));
+-		removePath(path.join(root, "docs", "sessions", "README.md"));
+-		await byHandCase("mixed by-hand and project", root);
+-	}
+-	{
+-		const root = repository("r2763-no-agents-claude-dir", null);
+-		fs.mkdirSync(path.join(root, "CLAUDE.md"));
+-		await byHandCase("AGENTS absent with CLAUDE directory", root);
+-	}
+-	if (process.platform === "win32") skip("R-2763 live CLAUDE.md link requires symlink privilege and is covered off Windows");
+-	else {
+-		const root = repository("r2763-no-agents-claude-link", null);
+-		fs.writeFileSync(path.join(root, "other.md"), "# other\n");
+-		fs.symlinkSync("other.md", path.join(root, "CLAUDE.md"));
+-		await byHandCase("AGENTS absent with live CLAUDE link", root);
+-	}
+-	for (const [label, leaf] of [["backtick", "r2763-`-root"], ["dollar", "r2763-$-root"], ["quote", 'r2763-"-root']]) {
+-		if (label === "quote" && process.platform === "win32") { skip("R-2763 double-quote root is illegal on win32"); continue; }
+-		const root = repository(leaf, marked(shared));
+-		fs.writeFileSync(path.join(root, "CLAUDE.md"), CLAUDE_IMPORT);
+-		removePath(path.join(root, "OBJECTIVE.md")); fs.mkdirSync(path.join(root, "OBJECTIVE.md"));
+-		removePath(path.join(root, "HANDOFF.md"));
+-		await byHandCase(`${label} root uses both fallbacks`, root);
+-	}
+-	{
+-		const before = new Date();
+-		const month = `${before.getFullYear()}-${String(before.getMonth() + 1).padStart(2, "0")}.md`;
+-		const root = repository("r2763-month-directory", marked(shared));
+-		fs.writeFileSync(path.join(root, "CLAUDE.md"), CLAUDE_IMPORT);
+-		removePath(path.join(root, "docs", "sessions", PRIOR_MONTH));
+-		fs.mkdirSync(path.join(root, "docs", "sessions", month));
+-		const after = new Date();
+-		if (before.getFullYear() !== after.getFullYear() || before.getMonth() !== after.getMonth()) skip("R-2763 month changed during the this-month-directory case");
+-		else await byHandCase("this mo
