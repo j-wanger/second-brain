@@ -8,7 +8,7 @@
 # chosen 8 push the body over its 250-word cap, the longest chosen lines are swapped for shorter ones of the same tier.
 import sys, os, re
 sys.path.insert(0, os.path.dirname(__file__)); from store import *
-SRC = re.compile(r'- (?:bound: )?((?:notes/items|sources/repos|sources/runs|sources/owner)/[\w.-]+\.md)')
+SRC = re.compile(r'- (?:bound: )?((?:notes/items|sources/repos|sources/runs|sources/owner|sources/web)/[\w.-]+\.md)')
 def tier(l):
     if l.startswith('- bound:'): return 1
     if re.search(r'\([^()]*\bthe case to avoid\b', l): return 2
