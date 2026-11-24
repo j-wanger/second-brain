@@ -1,88 +1,207 @@
 {
-  "updated": "2026-11-24",
-  "note": "Atlas-ready owner question cards. Answers are stored in the Atlas db (key q:<id>) and pulled into sources/owner/<date>-<topic>.md, which counts as a source. Nothing waits on these. Source of record for the history: review/lenses/OWNER-QUESTIONS.md.",
-  "questions": [
+ "updated": "2026-11-24 (after independent review)",
+ "note": "Atlas-ready owner question cards. Answers are stored in the Atlas db (key q:<id>) and pulled into sources/owner/<date>-<topic>.md, which counts as a source. Nothing waits on these. Source of record for the history: review/lenses/OWNER-QUESTIONS.md.",
+ "questions": [
+  {
+   "id": "single-report-is-a-finding",
+   "from": "OWNER-QUESTIONS 1 (b178, log 23064-23065)",
+   "decision": "evaluation",
+   "question": "Is one reported failure (one user's reproduction in a changelog) an observed result?",
+   "context": "The same batch filed one single-report case as a finding and another as an unmeasured line. Both verifiers asked for one rule. Independent reviewer (Codex, not you): A with qualification \u2014 store it as 'reported observation, n=1, unverified', conditions unknown; classifying evidence and the bar for adopting a general rule are separate questions, and two reports are not automatically reliable.",
+   "options": [
     {
-      "id": "single-report-is-a-finding",
-      "from": "OWNER-QUESTIONS 1 (b178, log 23064-23065)",
-      "decision": "evaluation",
-      "question": "Is one reported failure (one user's reproduction in a changelog) an observed result?",
-      "context": "The same batch filed one single-report case as a finding and another as an unmeasured line. Both verifiers asked for one rule.",
-      "options": [
-        {"key": "a", "label": "Yes: any reported observed failure is a finding; its limits say \"one report\"."},
-        {"key": "b", "label": "No: a single report is an unmeasured case until a second report or a measurement.", "recommended": true, "why": "A finding should carry a count or an outcome someone observed under known conditions; one changelog line rarely says which conditions. (b) also matches the two-source admission rule."}
-      ]
+     "key": "a",
+     "label": "Yes, as a finding labelled 'reported observation, n=1, unverified', with unknown conditions stated.",
+     "recommended": true,
+     "why": "Changed after the independent review: keep the classification honest ('reported observation, n=1, unverified') and keep the bar for a general rule separate (two independent sources for an idea)."
     },
     {
-      "id": "rerank-blend-not-a-signal",
-      "from": "OWNER-QUESTIONS 3 (b177, hybrid-retrieval@b177)",
-      "decision": "agent-memory",
-      "question": "Accept the rewording of hybrid-retrieval (\"Measure the combination: an added signal can also lower results\") with two findings behind it instead of three?",
-      "context": "One finding blends a reranker's order with the first-pass order, which is the technique position-aware-rerank-blend, not an independent signal; the fix moves it there. Two findings remain (graph expansion lowering BM25 recall; hybrid trailing bare vector on concepts).",
-      "options": [
-        {"key": "a", "label": "Accept the rewording with the two remaining findings.", "recommended": true, "why": "Two independent findings meet the admission bar on their own."},
-        {"key": "b", "label": "Reject; keep the current statement."}
-      ]
-    },
-    {
-      "id": "strong-models-rarely-complete-injections",
-      "from": "OWNER-QUESTIONS 4 (b177, log 23073)",
-      "decision": "agent-boundaries",
-      "question": "Does \"strong models rarely completed injections\" limit the case for defending by construction?",
-      "context": "Filed as mixed on frontier-reference-near-zero-injection-completion. If it is not a limit it becomes supporting evidence.",
-      "options": [
-        {"key": "a", "label": "Not a limit: rare is not never, and construction is for the rare case. Make it supporting evidence.", "recommended": true, "why": "Under map/3 safety controls do not retire because a model got better; a low completion rate argues for cheap construction, not against it."},
-        {"key": "b", "label": "A limit: keep it as mixed evidence."}
-      ]
-    },
-    {
-      "id": "limits-detail-same-item",
-      "from": "OWNER-QUESTIONS 5 (b177, log 23076)",
-      "decision": "agent-boundaries",
-      "question": "Is a detail from an item's limits line part of the same item, or may it be filed separately?",
-      "context": "pi-warden item 16 is a finding; a detail from its limits (in 5 runs the agent edited the guard's config) was also added as a case-to-avoid line on guard-the-boundary-out-of-reach. PROCESS.md allows one outcome per item.",
-      "options": [
-        {"key": "a", "label": "Same item: remove the second line.", "recommended": true, "why": "One outcome per item keeps counts honest; the detail can live in the finding's statement."},
-        {"key": "b", "label": "A separate observed outcome: keep both, and allow this in PROCESS.md."}
-      ]
-    },
-    {
-      "id": "notes-and-word-cap",
-      "from": "OWNER-QUESTIONS 6 (b182, log 23357)",
-      "decision": "map",
-      "question": "controls-follow-cost-level is at its 250-word cap because of your Notes, so new evidence cannot be added. What gives?",
-      "options": [
-        {"key": "a", "label": "Exempt owner Notes from the cap.", "recommended": true, "why": "The cap exists to stop agents bloating statements; your Notes are rulings, not agent text."},
-        {"key": "b", "label": "Move the Notes to sources/owner/ and link them."},
-        {"key": "c", "label": "Trim the Notes (you rewrite them)."}
-      ]
-    },
-    {
-      "id": "theme-cite-gate",
-      "from": "OWNER-QUESTIONS 7 (b182, log 23347)",
-      "decision": "agent-memory",
-      "question": "Lint blocks more supporting evidence on write-provenance-gate until the agreed agent-memory theme cites one of its findings; editing the theme resets its sign-off. Keep the gate?",
-      "context": "Now that you read decisions rather than themes, this gate protects a reading you no longer do.",
-      "options": [
-        {"key": "a", "label": "Drop the gate: themes no longer gate evidence; decisions are audited instead.", "recommended": true, "why": "Follows the 2026-11-24 ruling that decisions govern and audits replace reading below them."},
-        {"key": "b", "label": "Keep it; regenerate the theme reading from decisions (resets its sign-off)."}
-      ]
-    },
-    {
-      "id": "interrupt-mode-is-steer",
-      "from": "OWNER-QUESTIONS 9 (b181)",
-      "decision": "harness-engineering",
-      "question": "Is Hermes's default \"interrupt\" mode (restart generation mid-turn) a steer at a safe point?",
-      "options": [
-        {"key": "a", "label": "Yes: the turn restarts at a model-call boundary, which is a safe point."},
-        {"key": "b", "label": "No: restarting discards the turn's work; a steer delivers input without discarding.", "recommended": true, "why": "busy-agent-input-steered-or-queued is about delivering input to a running turn; throwing the turn away is a third behaviour, closer to cancel-and-requeue."}
-      ]
+     "key": "b",
+     "label": "No: a single report is an unmeasured case until a second report or a measurement."
     }
-  ],
-  "closed_or_moot": [
-    {"from": "OWNER-QUESTIONS 2", "why": "The v2 draft of agent-boundaries/2 states \"an agent never holds more authority than whoever it acts for\", which covers actions, not only reads. Settled when you accept v2."},
-    {"from": "OWNER-QUESTIONS 8", "why": "v2 retires the decision plans-open-top-down sat under (old verification/8)."},
-    {"from": "OWNER-QUESTIONS 10", "why": "Ideas no longer need your reading; it is governed through evaluation/9."},
-    {"from": "OWNER-QUESTIONS 11", "why": "For information only (manifest amended with the reason recorded)."}
-  ]
+   ]
+  },
+  {
+   "id": "rerank-blend-not-a-signal",
+   "from": "OWNER-QUESTIONS 3 (b177, hybrid-retrieval@b177)",
+   "decision": "agent-memory",
+   "question": "Accept the rewording of hybrid-retrieval (\"Measure the combination: an added signal can also lower results\") with two findings behind it instead of three?",
+   "context": "One finding blends a reranker's order with the first-pass order, which is the technique position-aware-rerank-blend, not an independent signal; the fix moves it there. Two findings remain (graph expansion lowering BM25 recall; hybrid trailing bare vector on concepts). Independent reviewer (Codex): accept, with the two remaining findings (different projects); would also open the idea with 'Add signals when they improve the relevant task metric against the simpler baseline.'",
+   "options": [
+    {
+     "key": "a",
+     "label": "Accept the rewording with the two remaining findings.",
+     "recommended": true,
+     "why": "Two independent findings meet the admission bar on their own."
+    },
+    {
+     "key": "b",
+     "label": "Reject; keep the current statement."
+    }
+   ]
+  },
+  {
+   "id": "strong-models-rarely-complete-injections",
+   "from": "OWNER-QUESTIONS 4 (b177, log 23073)",
+   "decision": "agent-boundaries",
+   "question": "Does \"strong models rarely completed injections\" limit the case for defending by construction?",
+   "context": "Filed as mixed on frontier-reference-near-zero-injection-completion. If it is not a limit it becomes supporting evidence. Independent reviewer (Codex): keep it mixed. A low completion rate does not measure what a built-in defence adds; 'rare is not never' can justify a precautionary policy but cannot flip the evidence's direction. Payloads were non-adaptive and counts are missing.",
+   "options": [
+    {
+     "key": "a",
+     "label": "Not a limit: rare is not never, and construction is for the rare case. Make it supporting evidence."
+    },
+    {
+     "key": "b",
+     "label": "A limit: keep it as mixed evidence.",
+     "recommended": true,
+     "why": "Changed after the independent review: Claude's earlier recommendation (a) misread what the study measures; a low completion rate says nothing about what a built-in defence adds."
+    }
+   ]
+  },
+  {
+   "id": "limits-detail-same-item",
+   "from": "OWNER-QUESTIONS 5 (b177, log 23076)",
+   "decision": "agent-boundaries",
+   "question": "Is a detail from an item's limits line part of the same item, or may it be filed separately?",
+   "context": "pi-warden item 16 is a finding; a detail from its limits (in 5 runs the agent edited the guard's config) was also added as a case-to-avoid line on guard-the-boundary-out-of-reach. PROCESS.md allows one outcome per item. Independent reviewer (Codex): A for this duplicate; in general distinct outcomes from one source may be stored separately as long as they are not counted as independent support.",
+   "options": [
+    {
+     "key": "a",
+     "label": "Same item: remove the second line.",
+     "recommended": true,
+     "why": "One outcome per item keeps counts honest; the detail can live in the finding's statement."
+    },
+    {
+     "key": "b",
+     "label": "A separate observed outcome: keep both, and allow this in PROCESS.md."
+    }
+   ]
+  },
+  {
+   "id": "notes-and-word-cap",
+   "from": "OWNER-QUESTIONS 6 (b182, log 23357)",
+   "decision": "map",
+   "question": "controls-follow-cost-level is at its 250-word cap because of your Notes, so new evidence cannot be added. What gives?",
+   "options": [
+    {
+     "key": "a",
+     "label": "Exempt owner Notes from the cap."
+    },
+    {
+     "key": "b",
+     "label": "Move the Notes to sources/owner/ and link them.",
+     "recommended": true,
+     "why": "Changed after the independent review: a short operative statement stays visible and the full ruling stays one click away, without exempting anything from the reading budget."
+    },
+    {
+     "key": "c",
+     "label": "Trim the Notes (you rewrite them)."
+    }
+   ],
+   "context": "Independent reviewer (Codex): prefer B \u2014 move the full ruling to a linked owner source and keep a short operative statement; unlimited exemptions undermine the reading budget."
+  },
+  {
+   "id": "theme-cite-gate",
+   "from": "OWNER-QUESTIONS 7 (b182, log 23347)",
+   "decision": "agent-memory",
+   "question": "Lint blocks more supporting evidence on write-provenance-gate until the agreed agent-memory theme cites one of its findings; editing the theme resets its sign-off. Keep the gate?",
+   "context": "Now that you read decisions rather than themes, this gate protects a reading you no longer do. Independent reviewer (Codex): A, provided the decision-level audit really replaces the gate; changes that alter a decision's scope or justification should still trigger review.",
+   "options": [
+    {
+     "key": "a",
+     "label": "Drop the gate: themes no longer gate evidence; decisions are audited instead.",
+     "recommended": true,
+     "why": "Follows the 2026-11-24 ruling that decisions govern and audits replace reading below them."
+    },
+    {
+     "key": "b",
+     "label": "Keep it; regenerate the theme reading from decisions (resets its sign-off)."
+    }
+   ]
+  },
+  {
+   "id": "interrupt-mode-is-steer",
+   "from": "OWNER-QUESTIONS 9 (b181)",
+   "decision": "harness-engineering",
+   "question": "Is Hermes's default \"interrupt\" mode (restart generation mid-turn) a steer at a safe point?",
+   "options": [
+    {
+     "key": "a",
+     "label": "Steer at a safe point."
+    },
+    {
+     "key": "b",
+     "label": "Not a steer: it restarts generation."
+    },
+    {
+     "key": "c",
+     "label": "A third mode, redirect: restart generation with completed work and reasoning preserved; running terminal work continues in the background. Record it as its own delivery semantics.",
+     "recommended": true,
+     "why": "Claude's earlier recommendation (b) said interrupt discards the turn's work; the source says completed work is preserved. Corrected after the independent review."
+    }
+   ],
+   "context": "Independent reviewer (Codex): neither answer is accurate as written. Interrupt is a distinct redirect: completed work and displayed reasoning are preserved and running terminal work continues in the background (source: sources/repos/NousResearch__hermes-agent.md item 19). Record its delivery semantics as a third mode."
+  },
+  {
+   "id": "scope-of-decision-signoff",
+   "from": "Independent review (Codex), 2026-11-24",
+   "decision": "map",
+   "question": "Should agreeing a decision keep vouching for everything filed under it, including evidence attached after you agreed?",
+   "context": "Your 2026-11-24 ruling: agreeing a decision vouches for its ideas, findings and techniques. The reviewer notes that in the Atlas the coverage is computed from current placement, so material attached after you agreed is covered too, without the decision text changing. The reviewer suggests separating 'policy adopted', 'evidence assessed' and 'implementation verified', and binding approval to a versioned bundle. This would change your ruling, so it is yours.",
+   "options": [
+    {
+     "key": "a",
+     "label": "Keep the ruling as is: agreeing a decision covers whatever is filed under it now and later; periodic audits govern additions."
+    },
+    {
+     "key": "b",
+     "label": "Bind it to what was there: agreeing covers the ideas and evidence filed when you agreed; later additions show as \"added since you agreed\" until the next audit run passes them.",
+     "recommended": true,
+     "why": "Keeps your reading load the same (decisions only) while making clear what your signature covered; audits already exist to pass new material."
+    },
+    {
+     "key": "c",
+     "label": "Split it three ways as the reviewer suggests: policy adopted (you), evidence assessed (verifiers/audits), implementation verified (feature checks)."
+    }
+   ]
+  },
+  {
+   "id": "severity-exception-for-harness-trials",
+   "from": "Independent review (Codex), 2026-11-24; your production-loop ruling of 2026-11-19",
+   "decision": "improving-the-harness",
+   "question": "Your production-loop ruling says one failure is a note and a second independent one earns a process trial. Should one credible high-consequence failure be enough?",
+   "context": "Independent reviewer (Codex): waiting for recurrence prevents overfitting to ordinary incidents, but one credible irreversible or compounding failure should justify containment and a trial; requiring recurrence can be expensive. The decision agent declined to add this itself because the rule is your signed ruling (sources/owner/2026-11-19-production-loop.md). Bugs in harness code are already fixed on sight, and irreversible actions are already gated per action.",
+   "options": [
+    {
+     "key": "a",
+     "label": "Keep the ruling: two independent occurrences before a process trial."
+    },
+    {
+     "key": "b",
+     "label": "Add a severity exception: one credible failure at cost level A (irreversible) or B (compounding) starts containment and a trial at once; level C still waits for a second occurrence.",
+     "recommended": true,
+     "why": "Matches your own cost-of-error principle (map/2): the cost of waiting is highest exactly where one failure is already expensive."
+    }
+   ]
+  }
+ ],
+ "closed_or_moot": [
+  {
+   "from": "OWNER-QUESTIONS 2",
+   "why": "The v2 draft of agent-boundaries/2 states \"an agent never holds more authority than whoever it acts for\", which covers actions, not only reads. Settled when you accept v2."
+  },
+  {
+   "from": "OWNER-QUESTIONS 8",
+   "why": "v2 retires the decision plans-open-top-down sat under (old verification/8)."
+  },
+  {
+   "from": "OWNER-QUESTIONS 10",
+   "why": "Ideas no longer need your reading; it is governed through evaluation/9."
+  },
+  {
+   "from": "OWNER-QUESTIONS 11",
+   "why": "For information only (manifest amended with the reason recorded)."
+  }
+ ]
 }

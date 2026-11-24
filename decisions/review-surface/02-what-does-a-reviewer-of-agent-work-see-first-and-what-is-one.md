@@ -3,7 +3,7 @@ id: review-surface/2
 theme: review-surface
 question: What does a reviewer of agent work see first, and what is one step deeper?
 principle: 'Present agent work for review in layers: the decision-relevant summary first and short, the full steps or trace one obvious step away.'
-check: 'Open five review items in the product as a reviewer, and one item carrying a machine-made fix as both its author and a reviewer. Met: the first screen shows a short decision-relevant summary with the evidence decision 1 requires; the full steps or trace open in one visible action from that screen; steps that depend on each other appear together; the fix appears in the author''s view and only behind an on-request control in the reviewer''s. Partial: layers exist but the trace takes more than one action or a separate tool, the first layer lacks the evidence, dependent steps are split, or reviewers see fixes by default. Gap: only a summary with no reachable trace, or only the full trace with no summary.'
+check: 'Open five review items in the product as a reviewer, and one item carrying a machine-made fix as both its author and a reviewer. Met: the first screen shows a short decision-relevant summary with the evidence decision 1 requires; the full steps or trace open in one visible action from that screen; steps that depend on each other appear together. Partial: layers exist but the trace takes more than one action or a separate tool, the first layer lacks the evidence, dependent steps are split, or only the full trace is shown with no summary. Gap: only a summary with no reachable trace. Noted, not scored: whether machine-made fixes reach reviewers only on request (one deployment).'
 status: proposed
 ideas:
 - layer-review-content
@@ -14,7 +14,7 @@ loose:
 audit: open
 ---
 **Default:** Present agent work for review in layers: the decision-relevant summary first and short, the full steps or trace one obvious step away. The first layer carries the checkable evidence required by [decision: "What does a sign-off item or approval prompt show beside the agent's output?"], which takes precedence over brevity, since a summary is the agent's own account and can hide execution errors. The way to the deeper layer is visible on the first, and steps a reviewer must alternate between stay on one layer. A machine-made fix is shown to the party who will act on it, such as the author; reviewers reach it on request.
-**Why:** In one web-agent study (n=12), step-level traces detailed enough to surface errors were overwhelmingly verbose while a high-level summary could hide execution errors, and progressive-disclosure guidance (unmeasured) adds that the split must be right, the way deeper obvious, and interdependent steps not split. No study compared layered with flat review content, and the fix-routing rule rests on one code-review deployment that hid machine fixes from reviewers because they felt bound to vet them.
+**Why:** In one web-agent study (n=12), step-level traces detailed enough to surface errors were overwhelmingly verbose while a high-level summary could hide execution errors, and progressive-disclosure guidance (unmeasured) adds that the split must be right, the way deeper obvious, and interdependent steps not split. The layered-versus-flat comparison is unmeasured: no study compared layered with flat review content. The fix-routing rule rests on one code-review deployment that hid machine fixes from reviewers because they felt bound to vet them.
 **Changes when:** A reviewer-accuracy test on your surface ([decision: "How is a review surface tested?"]) shows reviewers accepting more wrong items with the trace one step away than with it shown in full: show it in full for that item type.
 
 ## Open
@@ -26,3 +26,5 @@ audit: open
 
 ## History
 - 2026-11-24: v2 (owner shape, FRAMEWORK §8d); refuting check: open
+- 2026-11-24: corrected after independent review: check: fix routing (one deployment) noted, not scored; a trace with no summary is partial, not gap, since layering was never compared with flat content
+- 2026-11-24: second correction after review check: the check scores the layering itself (summary first, trace one visible action away); only fix routing (one deployment) stays noted, not scored; Why says the layered-versus-flat comparison is unmeasured

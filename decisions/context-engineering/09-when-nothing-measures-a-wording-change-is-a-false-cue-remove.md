@@ -11,7 +11,7 @@ loose: []
 audit: open
 ---
 **Default:** When nothing measures how a wording change alters behaviour, fix a failure caused by a false cue by removing the cue, not by adding an instruction. A false cue is wording that steers the agent wrong, such as an ambiguous clause, or naming a tool the agent should avoid, which raises its salience. The removal is still a cut and passes [decision: "Who may delete or cut instruction text, and on what evidence?"]: with no behaviour check available, a person approves it, and the cue's target failure is recorded in the maintainer notes that decision requires.
-**Why:** Removing a cue cannot induce new behaviour, while an added instruction can. One subagent status note had two tried instructions cut and never names the tool the parent is steered away from, since naming it raises its salience; in one workflow tool, models read help text as skill calls because of an ambiguous clause, and the fix removed the clause rather than adding guidance (both unmeasured).
+**Why:** An added instruction brings new wording that can steer the agent in ways nobody checked, while a removal takes away wording already traced to steering it wrong. A removal is not behaviourally safe: it changes the input too and can drop a constraint or a useful distinction, which is why it still passes the deletion gate. One subagent status note had two tried instructions cut and never names the tool the parent is steered away from, since naming it raises its salience; in one workflow tool, models read help text as skill calls because of an ambiguous clause, and the fix removed the clause rather than adding guidance (both unmeasured).
 **Changes when:** A behaviour check measures the wording change: test the added instruction and keep it on its result rather than preferring removal; the deletion gate still holds.
 
 ## Open
@@ -21,3 +21,4 @@ audit: open
 
 ## History
 - 2026-11-24: v2 (owner shape, FRAMEWORK §8d); refuting check: open
+- 2026-11-24: corrected after independent review: dropped the claim that removing a cue cannot induce new behaviour; the preference for removal over addition stays, with the removal's own risk stated and left to the deletion gate

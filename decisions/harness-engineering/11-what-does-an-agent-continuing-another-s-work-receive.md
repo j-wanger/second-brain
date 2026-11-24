@@ -3,7 +3,7 @@ id: harness-engineering/11
 theme: harness-engineering
 question: What does an agent continuing another's work receive?
 principle: Give an agent that continues another's work the earlier turns and tool calls verbatim, not a summary or only the task message.
-check: 'Inspect the payload each successor (resume, takeover, downshift, handoff) receives, and how specialists are invoked. PASS: each successor gets the predecessor''s turns and tool calls verbatim, except a stronger model (original task) or a run flagged fixated (short note); consulted specialists are called as tools and return a result; checker agents receive no maker trace. PARTIAL: a successor''s tool results are dropped or summarized. GAP: a successor gets only a task message or one summary.'
+check: 'Inspect the payload each successor (resume, takeover, downshift, handoff) receives, and how specialists are invoked. Met: each successor gets the predecessor''s turns and tool calls verbatim, except a stronger model (original task) or a run flagged fixated (short note); consulted specialists are called as tools and return a result; checker agents receive no maker trace. Partial: a successor gets anything less than the verbatim turns and tool calls (a summary, only the task message, or dropped tool results) with the full trace reachable on request; or a specialist or checker is set up otherwise than Met says. Gap: a successor gets anything less than verbatim with no trace reachable. A summary with the trace reachable is Partial rather than Gap because the verbatim trace rests on one handoff study.'
 status: proposed
 ideas:
 - share-full-traces-between-agents
@@ -20,3 +20,6 @@ audit: passes
 
 ## History
 - 2026-11-24: v2 (owner shape, FRAMEWORK §8d); refuting check: passes
+- 2026-11-24: corrected after independent review: check scores a summarized handoff with the trace reachable as partial, not gap, since verbatim handoff rests on one study
+- 2026-11-24: second correction after review check: Met/Partial/Gap now cover every case: verbatim turns and tool calls is Met, a summary with the trace reachable on request is Partial, a summary or task message with no trace reachable is Gap; the "noted, not a gap" wording replaced by Partial
+- 2026-11-24: check closed per review checker: Partial and Gap now cover every less-than-verbatim payload

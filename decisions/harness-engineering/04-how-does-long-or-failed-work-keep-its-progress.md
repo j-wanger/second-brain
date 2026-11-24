@@ -3,7 +3,7 @@ id: harness-engineering/4
 theme: harness-engineering
 question: How does long or failed work keep its progress?
 principle: 'Keep accepted work outside any one session and redo only what failed: long work runs as listed units, one per fresh session, each accepted only by a check.'
-check: 'Pick a task that exceeded one context window and inject one transient and one deterministic failure. PASS: a file or tracker outside the session lists units with done flags; each session log shows one unit taken; each flag flip follows a passing harness check, including pre-merge tests, run before that session closed; the retry path records a cause class from evidence, retries only the transient failure after rechecking target state, in a fresh process under a hard cap, caches nothing from the failed attempt and leaves accepted units untouched; a reopened unit''s session receives the raw failure log; killing the sandbox loses no session state and the next tool call recreates it. PARTIAL: an outside list exists but the agent sets flags itself or takes several units per session, retries are scoped to the failed part but no cause is classified, or a killed sandbox needs a manual step to come back. GAP: one long compacting session with no outside list, whole-run blind retries, a live
+check: 'Pick a task that exceeded one context window and inject one transient and one deterministic failure. Noted, not scored: whether each session takes one unit (fresh session per unit rests on one run per condition). PASS: a file or tracker outside the session lists units with done flags; each flag flip follows a passing harness check, including pre-merge tests, run before that session closed; the retry path records a cause class from evidence, retries only the transient failure after rechecking target state, in a fresh process under a hard cap, caches nothing from the failed attempt and leaves accepted units untouched; a reopened unit''s session receives the raw failure log; killing the sandbox loses no session state and the next tool call recreates it. PARTIAL: an outside list exists but the agent sets flags itself, retries are scoped to the failed part but no cause is classified, or a killed sandbox needs a manual step to come back. GAP: one long compacting session with no outside list, whole-run blind retries, a live
   run cold-restarted on a predicted failure, or killing the sandbox loses session state.'
 status: proposed
 ideas:
@@ -29,3 +29,4 @@ audit: open
 
 ## History
 - 2026-11-24: v2 (owner shape, FRAMEWORK §8d); refuting check: open
+- 2026-11-24: corrected after independent review: check notes one unit per fresh session as recommended, not required, since it rests on one run per condition

@@ -1,0 +1,162 @@
+{
+ "fix": {
+  "changed": [
+   "decisions/harness-engineering/08-how-do-agents-running-at-once-on-separate-tasks-avoid-confli.md (point 1): only generated views that the project's own tools read stay uncommitted. A derived file that a foreign tool reads from disk, such as a lockfile, stays committed, and one owner regenerates it after merge. This follows the idea's own bound and the protobuf and named-owner lines. The check was updated to match, and whether the cap is tied to the scarcest resource is now noted, not scored (point 9).",
+   "decisions/context-engineering/09-when-nothing-measures-a-wording-change-is-a-false-cue-remove.md (point 2): Why no longer says removal cannot induce new behaviour. It now says removal changes the input and can drop a constraint or distinction, which is why it still passes the deletion gate. The preference for removal over addition is kept.",
+   "decisions/verification/11-when-is-a-check-or-exception-entry-reworded-demoted-or-retir.md (point 3): the principle, Default, Why and check now track the valid, worth-acting-on and acted-on shares separately. A check is demoted only where its unacted findings are also judged low-value. The security/logic exception is kept. Support comes from the idea's bound lines (a right finding can be rejected) and the property-testing line that reports valid and worth-reporting shares separately.",
+   "decisions/agent-memory/03-which-candidate-entries-are-worth-admitting-to-memory.md (point 4): the principle and Default now count a record as showing a fact only where the agent would actually look. Indexes, summaries and current-state views rebuilt from the record are allowed, and the record stays the authority. Check test (a) exempts these rebuilt views.",
+   "decisions/agent-memory/05-how-is-memory-changed-and-how-are-outdated-entries-kept-from.md (point 4): entries and their revision history are the authority. Derived layers may be rebuilt whole from the entries, but not revised step by step from their own last version, and never in place of the entries. The check's Partial now scores only that case.",
+   "decisions/improving-the-harness/04-what-is-the-proposer-told-about-the-task-and-about-how-candi.md (point 5): the principle, Default and check now state the real objective and quality criteria to the proposer. Only held-out cases, their answers and exploitable grader details (benchmark identity, scoring code, test cases) are withheld. Why now says all of it rests on unmeasured implementations, and cites Harness2's yardstick and FrugalEvo's evaluator readout.",
+   "decisions/review-surface/03-how-is-a-review-queue-ordered-and-sized-for-the-reviewer-wor.md (point 7): the principle is kept. Session bound, spacing, streak flags, rotation and trend display are now experiments to measure, not requirements. Slices of one change stay together when spacing is tried. The check requires logging and drift measurement or a trial, notes non-adoption without scoring it, and keeps the gated-irreversible rule.",
+   "decisions/agent-memory/02-which-sources-may-write-to-memory-and-how-are-entries-from-u.md (point 8): down-ranking at retrieval is no longer treated as protection. Exclusion is the fallback, and Why cites evidence/provenance-downweight-no-better-than-none (one preprint, one implementation).",
+   "decisions/harness-engineering/11-what-does-an-agent-continuing-another-s-work-receive.md (point 9): a summarized handoff with the full trace reachable is now Partial, not Gap. Gap is now only a task message with no trace reachable.",
+   "decisions/harness-engineering/04-how-does-long-or-failed-work-keep-its-progress.md (point 9): one unit per fresh session is now noted, not scored (one run per condition).",
+   "decisions/verification/07-what-does-a-revision-loop-get-back-from-a-check-and-what-dec.md (point 9): for a one-off task whose cost level under map/2 needs no independent check, missing held-out checker tests are noted, not scored.",
+   "decisions/review-surface/02-what-does-a-reviewer-of-agent-work-see-first-and-what-is-one.md (point 9): routing machine-made fixes (one deployment) and the layering itself are noted, not scored. A full trace with no summary is now Partial, not Gap.",
+   "decisions/review-surface/04-how-does-a-running-agent-show-its-state-to-a-person-waiting.md (point 9): showing steps and intermediate results is noted, not required (one in-car study on perceived measures, plus unmeasured guidelines).",
+   "decisions/agent-boundaries/08-who-may-write-the-instructions-config-and-code-an-agent-load.md (point 9): the publish-date cutoff for third-party items is noted, not scored (protection inferred from one incident).",
+   "Each edited file got a History line: '- 2026-11-24: corrected after independent review: <what>'."
+  ],
+  "declined": [
+   {
+    "point": "6: improving-the-harness/1 severity exception (one credible high-consequence failure starts containment and a trial)",
+    "why": "The rule comes from the close-the-production-loop idea, whose only source is an owner-signed decision (sources/owner/2026-11-19-production-loop.md). Jake answered 'As proposed': one occurrence is a note, a second independent occurrence earns a trial, ranked by cost level with level A first. That decision has no severity exception and no idea in the decision supports one, so adding it would override an owner decision. Two existing paths already cover part of the concern: the decision fixes harness-code bugs when found, and map/2 gates irreversible actions per action. Whether to add the exception is for Jake to decide."
+   },
+   {
+    "point": "9: context-engineering/2 (behaviour check with a weaker model for every instruction cut) and the matching clause in improving-the-harness/5",
+    "why": "context-engineering/2 says its gate is a settled owner rule. Both checks already accept a named person's approval instead of the weaker-model test, so a cheap cut is never forced into model testing. Not softened."
+   }
+  ],
+  "checks_softened": [
+   "harness-engineering/8: cap tied to the scarcest resource noted, not scored (inferred from a human-team case)",
+   "harness-engineering/11: verbatim handoff; a summary with the trace reachable is Partial, not Gap (one handoff study)",
+   "harness-engineering/4: one unit per fresh session noted, not scored (one run per condition)",
+   "verification/7: held-out checker tests for a low-cost one-off task noted, not scored (cost level set by map/2)",
+   "review-surface/3: reshaping rules made trials; not adopting them is noted, not scored (untested)",
+   "review-surface/2: fix routing and layering noted; a full trace with no summary is Partial, not Gap (one deployment; no layered-vs-flat comparison)",
+   "review-surface/4: step and intermediate-result display noted, not required (one in-car study, perceived measures only)",
+   "agent-boundaries/8: publish-date cutoff noted, not scored (protection inferred from one incident)"
+  ],
+  "notes": "I fixed points 1-5, 7 and 8 and declined point 6. Point 6's rule comes from an owner-signed decision that has no severity exception, so changing it is Jake's call. Every question text is unchanged, and each Default still opens with its principle. Nothing outside decisions/ was edited, and I did not run git. ./sb decisions check: 72 files, 0 errors. ./sb lint: 0 errors, 107 warnings. Every warning shown in the output is an A3 'one independent source' warning on a concepts/ file, outside what I may edit. Some '## Open' items in review-surface/3 and context-engineering/9 describe problems these edits may have addressed: the interleaving-vs-verification/8 conflict and the untested-rule checker notes. I left them in place because Open is not one of the sections the task lets me edit, so both decisions stay at audit: open until a re-audit. For point 9 I left two checks unchanged: context-engineering/2 is a settled owner rule, and evaluation/9's planted-fault rule has a principle-level check that I judged not to be a hardened tentative default."
+ },
+ "check": {
+  "checks": [
+   {
+    "id": "harness-engineering/8",
+    "ok": true,
+    "problems": [
+     "Minor: the idea's own statement still says 'Keep derived files uncommitted' with lockfiles as an example. The decision now relies on the idea's bound line (nx: commit when a foreign tool reads it from disk) and the protobuf and named-owner lines. That is fair, but the lockfile example in the Default comes from the reviewer, not from an idea line.",
+     "The principle still says 'capped at the scarcest shared resource', but the check no longer scores tying the cap to a resource. Point 9 allows this; noting the gap between principle and check."
+    ]
+   },
+   {
+    "id": "context-engineering/9",
+    "ok": true,
+    "problems": [
+     "Point 2 is addressed: Why now says a removal changes the input and can drop a constraint, and the removal goes to the deletion gate. Pre-existing Open items (Met accepts 'reworded'; the conflict with improving-the-harness/1) were not touched by this correction."
+    ]
+   },
+   {
+    "id": "verification/11",
+    "ok": true,
+    "problems": [
+     "Point 3 is addressed and the change is supported by the idea lines: the arxiv 2508-18771 bound (a right finding can be rejected) and the property-testing line (valid share and worth-reporting share reported apart).",
+     "Possible over-hardening (point 9): PASS now requires labelled or sampled validity and value shares for every check that reports findings. No idea line shows this done for every check; only the property-testing case did it, for one tool."
+    ]
+   },
+   {
+    "id": "agent-memory/3",
+    "ok": false,
+    "problems": [
+     "The principle and the check now disagree. The principle counts a fact as shown only by a record 'the agent would consult' (the Default adds 'at the cost of a lookup'). Check test (a) still fails an entry when 'a text search of the code, repository docs or logs would find' its content. A hand-admitted entry restating a fact buried in a log the agent would not consult passes the principle but fails (a).",
+     "Test (a) exempts 'an index, summary or current-state view rebuilt from the record', but nothing checks that the view really is rebuilt from the record rather than hand-edited. A hand-maintained summary can claim the exemption.",
+     "The claim that 'a fact sitting somewhere in a long log is not shown to an agent that would not find it at the cost of a lookup' has no idea line behind it. It is the reviewer's argument, and no measurement is cited."
+    ]
+   },
+   {
+    "id": "agent-memory/5",
+    "ok": false,
+    "problems": [
+     "The History line says only 'step-by-step model revision of a derived layer' is scored down. The check's Partial clause says 'revised step by step from its own previous version rather than rebuilt from the entries' and never says 'model'. Under that wording, a code-maintained index updated incrementally (for example a vector index receiving new entries) scores Partial. That is the implementation prescriptiveness point 4 objected to, and the evidence cited (model consolidation over time; whole-profile merging at 0.454 vs 0.503) is about model rewriting, not incremental code updates."
+    ]
+   },
+   {
+    "id": "improving-the-harness/4",
+    "ok": false,
+    "problems": [
+     "Why misquotes Harness\u00b2. The idea line says Harness\u00b2 refuses the words 'benchmark, evaluation, grader, rubric and score'. Why lists only 'benchmark, grader and score', which hides that Harness\u00b2 refuses rubric words. The new Default asks the decision to state 'quality criteria', which is close to a rubric. The main idea (optimizer-prompts-omit-measurement) says the opposite of the new principle. The only support for stating criteria is the FrugalEvo bound line, so Why should state that conflict rather than leave it out.",
+     "FrugalEvo tells the strategist what the evaluator rewards 'weights included'. Weights are grader details, and the Default says exploitable grader details are withheld. The decision cites FrugalEvo as support without settling whether weights count as exploitable.",
+     "Changes-when is now almost the same as the Default: the Default already states the real objective. Changes-when no longer names a real alternative condition.",
+     "Point 5 is otherwise addressed: held-out cases, answers and exploitable details are kept private, and Why now says all of it rests on unmeasured implementations."
+    ]
+   },
+   {
+    "id": "review-surface/3",
+    "ok": true,
+    "problems": [
+     "Point 7 is addressed: the reshaping rules are now trials, non-adoption is noted and not scored, and slices of one change stay together. The check is concrete.",
+     "Stale Open items remain: checker notes about interleaving and session-bound scoring that no longer apply, and the verification/8 conflict, which 'slices of one change stay together' now resolves. The map/2 conflict over second-look flags adding approval volume is still unresolved for a streak-flag trial.",
+     "Met can be reached by logging and measuring drift alone, without shaping the queue. The principle ('Shape a ... queue') now says more than the check requires. This is acceptable given the evidence, but worth noting."
+    ]
+   },
+   {
+    "id": "agent-memory/2",
+    "ok": true,
+    "problems": [
+     "Point 8 is addressed and the Why cites the preprint with its limits (one preprint, one implementation). Minor: the Default still says 'where label and rank are not enough', which keeps rank as a component even though the evidence found down-weighting no better than no defence. Also, the evidence did not test labels shown to the model, so 'label ... is enough' is still unmeasured."
+    ]
+   },
+   {
+    "id": "improving-the-harness/1",
+    "ok": false,
+    "problems": [
+     "Point 6 was not addressed: the file is unchanged (no git diff and no History correction line). The Default still requires 'a second independent occurrence' before a trial. Ranking irreversible trials first applies only after a trial has opened. There is no exception letting one credible irreversible or compounding failure (per map/2) open containment and a trial."
+    ]
+   },
+   {
+    "id": "harness-engineering/11",
+    "ok": false,
+    "problems": [
+     "The check now has a hole. Old Gap covered 'only a task message or one summary'. New Partial requires the trace to be openable, and new Gap covers only 'the task message, with no earlier turns or trace reachable'. A summary-only handoff with no trace reachable now fits neither, yet the Why calls exactly that 'the case to avoid'.",
+     "Inconsistent terms: the check scores a summary with the trace reachable as PARTIAL, then says it 'is noted, not a gap'. In this framework 'noted' means not scored. It should say Partial, not Gap."
+    ]
+   },
+   {
+    "id": "harness-engineering/4",
+    "ok": true,
+    "problems": [
+     "The principle and Default still state 'one per fresh session' as the rule, while the check notes it and does not score it. Point 9 allows this, but the Default reads as a requirement the check no longer enforces."
+    ]
+   },
+   {
+    "id": "verification/7",
+    "ok": true,
+    "problems": [
+     "The exemption tied to cost level appears only in the check. The Default still says that for a one-off task the held-out set is the checker's tests, with no cost-level condition. map/2 does support it: reversible actions get 'a default with measured outcomes', not an independent check. Minor mismatch between Default and check."
+    ]
+   },
+   {
+    "id": "review-surface/2",
+    "ok": false,
+    "problems": [
+     "The check contradicts itself. It says 'Noted, not scored: ... the layering itself, which no study compared with flat content', yet Met requires a short summary on the first screen with the trace one visible action away. That is the layering. Partial and Gap also score layering failures (a trace with no summary; a summary with no trace).",
+     "The principle is the layering. If layering is 'noted, not scored', the check no longer tests the principle. The note should be limited to fix routing, or should say only that the layered-vs-flat choice is unmeasured, without exempting it from scoring."
+    ]
+   },
+   {
+    "id": "review-surface/4",
+    "ok": true,
+    "problems": [
+     "The principle and Default still require showing 'its steps or intermediate results', while the check now notes this and does not score it. Point 9 permits this given weak support, but the principle claims a rule the check does not test. Consider softening the principle or Default to match."
+    ]
+   },
+   {
+    "id": "agent-boundaries/8",
+    "ok": true,
+    "problems": [
+     "The Default still lists 'a publish-date cutoff' as an admission condition, with '(protection inferred from one incident)'. The check now notes it and does not score it. This is consistent with point 9, and the Default already flags the weak support."
+    ]
+   }
+  ]
+ }
+}

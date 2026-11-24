@@ -3,7 +3,7 @@ id: review-surface/4
 theme: review-surface
 question: How does a running agent show its state to a person waiting on or working beside it?
 principle: While a person waits on or works beside an agent, show its current state and its steps or intermediate results, rather than silence until the final answer.
-check: 'Run one multi-step task with a person watching the product''s UI, and trigger one question from the agent mid-run. Met: at every point the UI shows one of thinking, executing, waiting for input or finished matching the agent''s actual state (waiting for input appears when the question fires), and steps or intermediate results appear before the final answer; when the person leaves, nothing beyond the alerts allowed by the message-delivery decision is pushed. Partial: a generic busy indicator without distinct states, or states shown without steps or intermediate results. Gap: nothing is shown until the final answer.'
+check: 'Run one multi-step task with a person watching the product''s UI, and trigger one question from the agent mid-run. Met: at every point the UI shows one of thinking, executing, waiting for input or finished matching the agent''s actual state (waiting for input appears when the question fires); when the person leaves, nothing beyond the alerts allowed by the message-delivery decision is pushed. Partial: a generic busy indicator without distinct states. Noted, not scored: steps or intermediate results shown before the final answer (support is one in-car study on perceived measures and unmeasured guidelines). Gap: nothing is shown until the final answer.'
 status: proposed
 ideas:
 - show-agent-state-while-attended
@@ -22,3 +22,4 @@ audit: open
 
 ## History
 - 2026-11-24: v2 (owner shape, FRAMEWORK §8d); refuting check: open
+- 2026-11-24: corrected after independent review: check: step and intermediate-result display noted, not required, given its weak support
