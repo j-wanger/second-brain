@@ -297,12 +297,12 @@
   - judge-criteria-over-judge-model
   - measure-checker-on-a-panel
     - behaviour-coverage-against-intent
+    - judge-review-surface-by-reviewer-accuracy
     - remeasure-checker-on-change
   - self-correction-needs-external-signal
     - flaky-results-mislead-agents
     - refine-to-green-overfits
     - revise-self-tests-or-code
-- judge-review-surface-by-reviewer-accuracy
 - keep-detectors-out-of-the-objective
 - layer-review-content
 - more-findings-dilute-each

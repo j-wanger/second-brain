@@ -18,7 +18,6 @@ Count a human approval as oversight only when it rests on an independent prior e
 - sources/repos/binwiederhier__ntfy.md: a maintainer shipped a large AI-written backend only after weeks of repeated diff reading, AI-made before-and-after comparisons, load tests and manual regression tests (unmeasured)
 - sources/repos/binwiederhier__ntfy.md: a contributor policy accepts AI-assisted pull requests only if the submitter reviewed and tested them first, and closes ones that look unreviewed (unmeasured)
 - sources/repos/tanjalshukla__HedwigCLI.md: an approval policy counts approvals under 5 s at half weight as rubber stamps and adds trust for slow, deliberate reviews (unmeasured)
-- bound: sources/web/anthropic-com-research-ai-assistance-coding-skills.md: a sign-off that leans on the reviewer's debugging skill counts for less when that skill was learned with AI assistance, which cut comprehension most on debugging; the link to validation is the authors' 'may' (unmeasured)
 
 ## History
 - 2026-11-17 f-b87: created (verifier b87, log 13081): b87 filed this as an Implementations line on fixed-boundary-over-approvals, but Agile V keeps its gates and states when an approval counts, a different idea; the line moved here, overlaps relation on both sides
@@ -29,3 +28,4 @@ Count a human approval as oversight only when it rests on an independent prior e
 - 2026-11-18 b161: refined with the revdiff repo note; statement unchanged
 - 2026-11-18 f-b161: verifier b161 (log 21432): sources/repos/umputun__revdiff.md line removed: an empty review not authorizing later changes is not about whether an approval was a real check; it fits consent-names-the-dangerous-step, whose counted body is at 242 of 250 words with 7 counted lines, so the line is held for an owner ruling (precedent f-b122, f-b148); statement unchanged
 - 2026-11-24 b187: bound line from the AI-assistance learning RCT (resolves hold log 23466); statement unchanged
+- 2026-11-24 f-b187: verifier b187 (log 23548): bound line from the AI-assistance learning RCT removed and hold log 23466 kept; the source never measures sign-offs, and a skill loss is not a case where this idea fails
