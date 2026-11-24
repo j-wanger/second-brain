@@ -2,7 +2,7 @@
 name: Switching between comparable models per step can beat either alone
 aliases: [model roulette, per-step model switching]
 kind: pattern
-parent: null
+parent: mix-models-only-of-comparable-quality
 theme: harness-engineering
 hubs:
   - {hub: wasted-model-calls, role: primary}
@@ -18,3 +18,4 @@ Switching between two models of similar strength across the steps of one agent r
 ## History
 - 2026-11-17 b100: created from the SWE-ABS repo study (vendored mini-swe-agent posts); no idea covered mixing models within one run
 - 2026-11-17 b104: refined with the mini-swe-agent repo study; statement unchanged
+- 2026-11-24 b187: parent set to mix-models-only-of-comparable-quality, its general case (which models a multi-model component combines); statement unchanged

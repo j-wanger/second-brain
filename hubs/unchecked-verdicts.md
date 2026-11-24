@@ -26,7 +26,9 @@ When the agent that did the work, or an unaudited model judge, decides whether i
 - grow-the-harness-from-agent-asks
 - independent-verifier
 - judge-criteria-over-judge-model
+- judge-review-surface-by-reviewer-accuracy
 - keep-detectors-out-of-the-objective
+- layer-review-content
 - measure-checker-on-a-panel
 - more-findings-dilute-each
 - no-silent-failure
@@ -47,6 +49,8 @@ When the agent that did the work, or an unaudited model judge, decides whether i
 - run-the-change-to-verify
 - scope-model-reviewer-to-narrow-checks
 - self-correction-needs-external-signal
+- shape-review-queue-for-reviewer-state
+- show-checkable-evidence-not-explanations
 - show-machine-fix-to-who-acts
 - small-diffs-for-review
 - union-of-checkers-catches-more

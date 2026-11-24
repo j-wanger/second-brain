@@ -4,6 +4,7 @@ kind: finding
 attached_to:
   - {to: fixed-boundary-over-approvals, as: evidence+}
   - {to: review-only-the-anomalies, as: evidence+}
+  - {to: shape-review-queue-for-reviewer-state, as: evidence+}
 ---
 Per reviewer, approval of agent pull requests rose from 30.1% to 36.8% early versus late (27.9% to 42.4% across deciles); change requests fell from 11.2% to 5.6%, comments per review 22% and words 28%.
 
@@ -16,3 +17,4 @@ Per reviewer, approval of agent pull requests rose from 30.1% to 36.8% early ver
 - 2026-11-16 b42: created from the reviewer habituation study
 - 2026-11-16 b42: controls from the same source added
 - 2026-11-16 b42: per-reviewer correlation from the same source added
+- 2026-11-24 b187: also attached to shape-review-queue-for-reviewer-state (b187 promotion pass); kept on its earlier idea(s)

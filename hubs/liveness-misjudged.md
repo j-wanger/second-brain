@@ -8,6 +8,7 @@ When a supervisor judges whether work is alive, stalled or finished from a signa
 
 ## Ideas
 - descendant-holds-the-handle
+- show-agent-state-while-attended
 - stall-detector-outside-the-loop
 - turn-end-is-not-work-end
 

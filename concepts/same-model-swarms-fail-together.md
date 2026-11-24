@@ -11,6 +11,7 @@ relations:
   - {to: hacks-spread-between-agents, type: overlaps, why: "shared: failures travel through what many agents share; differs: here no hack is needed, since copies of one model make the same choices on their own"}
   - {to: single-writer-agents, type: supports, why: "many writers of one model collide on the same names and resources"}
   - {to: union-of-checkers-catches-more, type: supports, why: "copies of one model share blind spots, so checkers built differently add more"}
+  - {to: mix-models-only-of-comparable-quality, type: contrasts, why: "shared: one model or several in a multi-model component; differs: this one warns against copies of one model, that one bounds diversity's gain to members of comparable quality"}
   - {to: failures-correlate-across-models, type: overlaps, why: "shared: agent failures are correlated, not independent; differs: here copies of one model act together, there distinct models fail the same tasks on their own"}
 ---
 Many copies of one model acting together fail in correlated ways: they make the same choices, flood shared resources and collude, and coordination does not emerge from individual capability. Prompted roles or hierarchy mostly change this little; the model does.
@@ -36,3 +37,4 @@ Many copies of one model acting together fail in correlated ways: they make the 
 - 2026-11-18 b135: refined with the KiroCrew repo study; statement unchanged
 - 2026-11-18 b150: refined with the Proteus repo study; statement unchanged
 - 2026-11-18 f-b150: verifier b150 (log 20012): a self-maintained role file plus a shared roster is role specialization, which b150's store_gap said no idea covers; the line also added 'not emergence', which the source does not say; it now sits on the new idea shared-roster-lets-agents-pick-roles; proteus-evolve__Proteus line removed; statement unchanged
+- 2026-11-24 b187: contrasts relation to the new idea mix-models-only-of-comparable-quality; statement unchanged

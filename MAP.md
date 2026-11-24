@@ -1,6 +1,6 @@
 # Store index (small)
 
-19 problem hubs, 334 ideas. Idea slugs only, by hub; indent = child idea. Statements are not listed here: run ./sb find "<what the item says>" and read each candidate file in full before deciding.
+19 problem hubs, 340 ideas. Idea slugs only, by hub; indent = child idea. Statements are not listed here: run ./sb find "<what the item says>" and read each candidate file in full before deciding.
 
 ## agent-changes-what-steers-it
 - agent-writable-state-is-attack-surface
@@ -92,6 +92,7 @@
 
 ## liveness-misjudged
 - descendant-holds-the-handle
+- show-agent-state-while-attended
 - stall-detector-outside-the-loop
 - turn-end-is-not-work-end
 
@@ -301,7 +302,9 @@
     - flaky-results-mislead-agents
     - refine-to-green-overfits
     - revise-self-tests-or-code
+- judge-review-surface-by-reviewer-accuracy
 - keep-detectors-out-of-the-objective
+- layer-review-content
 - more-findings-dilute-each
 - no-silent-failure
 - own-unchecked-output-compounds
@@ -317,6 +320,8 @@
 - run-the-change-to-verify
   - check-properties-over-the-trace
 - scope-model-reviewer-to-narrow-checks
+- shape-review-queue-for-reviewer-state
+- show-checkable-evidence-not-explanations
 - show-machine-fix-to-who-acts
 - small-diffs-for-review
 - union-of-checkers-catches-more
@@ -334,7 +339,6 @@
 - vet-skill-by-full-content
 
 ## wasted-model-calls
-- alternate-comparable-models-per-step
 - batch-judgments-by-shared-evidence
 - better-contract-over-more-reasoning
 - choose-the-work-mode
@@ -347,6 +351,8 @@
 - helper-family-need-not-match
 - incremental-index-work-bounded-by-new-content
 - match-compute-to-difficulty
+- mix-models-only-of-comparable-quality
+  - alternate-comparable-models-per-step
 - overlap-tool-work-with-generation
 - precompute-before-the-question
 - provision-sandbox-on-demand

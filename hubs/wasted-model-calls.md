@@ -20,6 +20,7 @@ When a model call does work that code, or idle time before the question, could d
 - helper-family-need-not-match
 - incremental-index-work-bounded-by-new-content
 - match-compute-to-difficulty
+- mix-models-only-of-comparable-quality
 - overlap-tool-work-with-generation
 - precompute-before-the-question
 - provision-sandbox-on-demand
