@@ -1,0 +1,59 @@
+{
+ "source": "sources/repos/Dicklesworthstone__mcp_agent_mail_rust.md",
+ "in_scope": true,
+ "summary": "coverage lens (b182): only items 25-27 of this study note are new; earlier items were ingested before. Resolve only these.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "mcp_agent_mail's search-engine migration gates on shadow metrics (equivalent \u226575%, V3 errors <1%, overlap \u226570%), then a compare phase serves the new V3 results while the old FTS5 engine still runs for comparison",
+   "quote": "Restart server. Users now receive V3 results, but FTS5 still runs for comparison.",
+   "limits": null,
+   "note_item": 25,
+   "lens": "coverage",
+   "candidates": [
+    "stage-harness-change-live",
+    "consolidate-tools-by-task",
+    "durable-writes-run-by-the-harness",
+    "small-gaps-need-intervals",
+    "coordinate-for-agent-death",
+    "tool-interface-is-context"
+   ],
+   "decision": "improving-the-harness/6 (mechanism): Carries out shadow, then promotion on live numbers, then cutover with a way back. Adds an in-between stage that serves new results while the old path keeps running for comparison."
+  },
+  {
+   "kind": "technique",
+   "text": "mcp_agent_mail's ATC rollback runbook triggers on send_message p95 more than 5% over baseline: drop to shadow write mode first, then use the full kill switch if p95 is still elevated after 2 minutes",
+   "quote": "## Scenario 2: Performance Regression \u2014 send_message Latency Above Budget",
+   "limits": null,
+   "note_item": 26,
+   "lens": "coverage",
+   "candidates": [
+    "send-pre-turn-questions-at-arrival",
+    "durable-writes-run-by-the-harness",
+    "turn-end-is-not-work-end",
+    "shared-work-view-carries-coordination",
+    "snapshot-before-destructive-action",
+    "stage-harness-change-live"
+   ],
+   "decision": "improving-the-harness/6 (mechanism): A guard metric with a numeric trigger and a rollback path. Shadow serves as a partial rollback step before full disable."
+  },
+  {
+   "kind": "technique",
+   "text": "mcp_agent_mail stages its supervisor's go-live by effect risk: shadow emits no messages or releases, canary sends advisories and probes, only live may force-release file reservations, and unknown mode values fall back to shadow",
+   "quote": "    /// releases are emitted. Requiring an explicit Live/Canary opt-in prevents",
+   "limits": null,
+   "note_item": 27,
+   "lens": "coverage",
+   "candidates": [
+    "stage-harness-change-live",
+    "send-pre-turn-questions-at-arrival",
+    "block-only-high-risk-actions",
+    "durable-writes-run-by-the-harness",
+    "delegation-never-raises-authority",
+    "deliver-messages-when-agent-idle"
+   ],
+   "decision": "improving-the-harness/6 (mechanism): Adds a canary stage between shadow and active that lets only the low-risk effects act. Fails closed to shadow."
+  }
+ ],
+ "none_reason": null
+}

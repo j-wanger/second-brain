@@ -1,0 +1,42 @@
+{
+ "source": "sources/repos/perplexityai__SPACE.md",
+ "in_scope": true,
+ "summary": "coverage lens (b182): only items 18-19 of this study note are new; earlier items were ingested before. Resolve only these.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "SPACE keeps pre-booted paused-VM sandboxes in a warm pool because a cold Kubernetes create costs seconds on the request path; the cold on-demand create stays the correctness path and every miss falls back to it (unmeasured)",
+   "quote": "The pool is an optimization only. The cold, on-demand create path stays the",
+   "limits": null,
+   "note_item": 18,
+   "lens": "coverage",
+   "candidates": [
+    "warm-cache-only-when-it-pays",
+    "provision-sandbox-on-demand",
+    "fork-state-per-stage",
+    "keep-failed-outputs-out-of-the-cache",
+    "test-under-users-conditions",
+    "spend-before-the-run"
+   ],
+   "decision": "harness-engineering/11 (condition): Creating the sandbox only on demand changes when cold creation costs seconds on the request path: pre-boot a pool, keeping on-demand creation as the fallback."
+  },
+  {
+   "kind": "technique",
+   "text": "SPACE sizes each warm sandbox pool from demand: one ready slot per 10 sandboxes in the last 24 hours, between a per-release floor and ceiling, with a 10-sandbox threshold so one-off templates create no floor",
+   "quote": "   `target = min(max_ready_slots, max(min_ready_slots, ceil(demand / 10)))`.",
+   "limits": null,
+   "note_item": 19,
+   "lens": "coverage",
+   "candidates": [
+    "warm-cache-only-when-it-pays",
+    "provision-sandbox-on-demand",
+    "fork-state-per-stage",
+    "agent-drafts-own-boundary-change",
+    "small-model-for-narrow-helpers",
+    "gate-writes-by-expected-lifespan"
+   ],
+   "decision": "harness-engineering/11 (mechanism): Keeping resources warm is bounded by observed demand, the same pay-only-when-likely-used rule as cache warming applied to sandboxes."
+  }
+ ],
+ "none_reason": null
+}

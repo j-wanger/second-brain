@@ -1,0 +1,59 @@
+{
+ "source": "sources/repos/narumiruna__pi-extensions.md",
+ "in_scope": true,
+ "summary": "coverage lens (b182): only items 29-31 of this study note are new; earlier items were ingested before. Resolve only these.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "pi-goal carries current token-budget usage in each newly appended Goal prompt rather than rewriting leading system instructions, and its persisted goal contract excludes mutable token, iteration and elapsed-time counters",
+   "quote": "The contract explicitly supersedes earlier Goal contracts, excludes mutable token, iteration, and elapsed-time counters, and stays at its appended history position.",
+   "limits": null,
+   "note_item": 29,
+   "lens": "coverage",
+   "candidates": [
+    "instruction-position-in-long-prompt",
+    "state-budget-standing-each-cycle",
+    "append-only-memory",
+    "memory-fit-for-use",
+    "build-on-the-surviving-parent",
+    "edit-upstream-text-only-at-exact-anchors"
+   ],
+   "decision": "context-engineering/8 (mechanism): Shows where a per-cycle budget line goes so it does not break the cache: in the appended prompt, never in the stable prefix."
+  },
+  {
+   "kind": "finding",
+   "text": "Secondhand (ASB, arXiv 2410.02644v4): memory poisoning averaged 7.92% attack success across 13 models, and a memory-poisoning detector had false-negative rate 0.660 and false-positive rate 0.200",
+   "quote": "**Synthesis:** Sign or explicitly approve tool registries, preserve provenance for persistent memory, and prevent repository content or retrieved memory from registering executable tools.",
+   "limits": "Secondhand summary of a paper inside a research note; simulated fixed-output tools, parameter-free attack tools, attack success = selecting an attacker tool; refusal and low ASR mix security with incapability.",
+   "note_item": 30,
+   "lens": "coverage",
+   "candidates": [
+    "hacks-spread-between-agents",
+    "reading-is-a-stage",
+    "failures-correlate-across-models",
+    "agent-writable-state-is-attack-surface",
+    "test-defenses-against-adaptive-attackers",
+    "self-correction-needs-external-signal"
+   ],
+   "decision": "agent-memory/3 (supports): A content detector missed two in three poisoned memories, so screening entries cannot stand in for recording origin and gating writes by source."
+  },
+  {
+   "kind": "finding",
+   "text": "pi-lsp starts language servers per tool call and shuts them down after; across 28 server profiles (three fresh erroneous, three clean projects each) 19 passed with default waits, eight needed custom grace, and Kotlin on a cold project missed even with 15, 25 and 35 s repolls",
+   "quote": "- Starts servers only for tool calls, shuts them down afterward, and shows activity only while they run.",
+   "limits": "One dated run on Docker Desktop Linux x86_64 with Pi 0.82.0; three erroneous and three clean projects per profile; no comparison against a kept-alive server.",
+   "note_item": 31,
+   "lens": "coverage",
+   "candidates": [
+    "bound-helper-process-footprint",
+    "provision-sandbox-on-demand",
+    "raw-value-summary-key",
+    "promote-actions-the-harness-must-see",
+    "subset-stratified-by-past-outcome",
+    "persist-state-before-context-loss"
+   ],
+   "decision": "harness-engineering/11 (condition): Restarting helpers on demand works for most servers, but a cold start can miss results for slow-warming ones such as Kotlin, where a kept-warm server would differ."
+  }
+ ],
+ "none_reason": null
+}

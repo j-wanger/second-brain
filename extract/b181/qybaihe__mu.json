@@ -1,0 +1,76 @@
+{
+ "source": "sources/repos/qybaihe__mu.md",
+ "in_scope": true,
+ "summary": "coverage lens (b181): only items 49-52 of this study note are new; earlier items were ingested before. Resolve only these.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "In mu/kyrn, a replay of real sessions found 15 test logs from two days of one developer's work and produced 0 candidates for the shadow-mode judge. Its promotion waits on real-session data that the authors say may take a long time",
+   "quote": "**Why there are 0 judge candidates.** These runs all used the default reporter on specific files: a passing file gets one line, and only failing files are expanded. The passing records and passing-test stdout I targeted with the synthetic samples",
+   "limits": "15 Vitest logs from one person over two days. The judge was never called in the replay. Neither shadow accuracy nor a promotion was measured.",
+   "note_item": 49,
+   "lens": "coverage",
+   "candidates": [
+    "wait-on-the-condition-not-time",
+    "working-time-limit-needs-clock-limit",
+    "test-model-output-readers-with-real-shapes",
+    "delegation-never-raises-authority",
+    "run-the-change-to-verify",
+    "select-changes-with-the-deployed-agent"
+   ],
+   "decision": "improving-the-harness/6 (condition): Promoting on real-session numbers stalls when real traffic rarely reaches the decision point. In this case the synthetic and real distributions differed."
+  },
+  {
+   "kind": "instance",
+   "text": "In one mu hive run, steering peer messages straight into sub-agents re-woke ones that had finished: one report became a single 'Acknowledged\u2026' line and another agent ran 3 extra rounds; delivery moved to an inbox released only at turn ends with tool calls (unmeasured)",
+   "quote": "| `browser-code` \u7684\u62a5\u544a\u53d8\u6210\u4e86\u4e00\u53e5 \"Acknowledged. The decisive path is fully established\u2026\"\uff1b`pi-delta` \u5728 **Found** \u4e4b\u540e\u53c8\u591a\u8dd1\u4e86 3 \u8f6e\"\u8865\u5145\uff1a\u2026\" | \u6295\u9012\u7528 steer \u5373\u65f6\u6ce8\u5165\uff1bagent \u5faa\u73af\u5728**\u6700\u540e\u4e00\u8f6e\u4e4b\u540e**\u4e5f\u4f1a\u53d6 steer \u961f\u5217\uff0c\u4e8e\u662f\u6536\u5de5\u7684\u8702\u88ab\u665a\u5230\u7684\u6d88\u606f\u91cd\u65b0\u5524\u9192\uff0c\u591a\u8dd1\u51e0\u8f6e\uff0c\u800c\u8fd4\u56de\u7ed9\u4e3b\u6a21\u578b\u7684\u662f\"\u6700\u540e\u4e00\u6761\u6d88\u606f\" |",
+   "limits": null,
+   "note_item": 50,
+   "lens": "coverage",
+   "candidates": [
+    "busy-agent-input-steered-or-queued",
+    "deliver-messages-when-agent-idle",
+    "notify-owner-only-when-needed-or-ended",
+    "durable-writes-run-by-the-harness",
+    "answers-code-reads-go-through-typed-tools",
+    "count-feedback-rounds"
+   ],
+   "decision": "harness-engineering/9 (condition): Steering into an agent on its final turn re-wakes it and overwrites its result; steer only at a step that will continue, otherwise hold the message."
+  },
+  {
+   "kind": "finding",
+   "text": "In one mu hive run, the call returned at 551 s although two sub-agents finished at 266 s and 397 s, because it waited for the slowest with no time budget; mu added a per-agent budget (default 10 minutes) that first asks for the report",
+   "quote": "| `pi-delta` 266 s \u6536\u5de5\u3001`judge-code` 397 s \u6536\u5de5\uff0c\u6574\u4e2a hive \u5230 551 s \u624d\u8fd4\u56de\uff08`jev-web` \u5728\u88ab\u53cd\u722c\u62e6\u4f4f\u7684\u641c\u7d22\u9875\u4e0a\u53cd\u590d\u8bd5\uff09 | \u53ea\u7b49\u6700\u6162\u7684\u4e00\u53ea\uff1b\u6ca1\u6709\u65f6\u95f4\u9884\u7b97 | \u6bcf\u53ea\u8702 `beeMinutes`\uff08\u9ed8\u8ba4 10\uff09\u5230\u70b9\u5148**\u8bf7\u5b83\u4ea4\u62a5\u544a**\uff1b",
+   "limits": "One user-reported run reconstructed from logs; the slow agent was retrying a blocked search page; no before/after timing for the fix.",
+   "note_item": 51,
+   "lens": "coverage",
+   "candidates": [
+    "ask-before-acting-when-ambiguous",
+    "finish-unblocked-work-before-asking",
+    "report-the-tail-beside-the-median",
+    "small-model-for-narrow-helpers",
+    "size-search-budget-in-proposals",
+    "agent-predicts-own-remaining-cost"
+   ],
+   "decision": "harness-engineering/10 (condition): Parallel dispatch makes the delay the slowest call, so one stuck call sets the whole latency; a per-call deadline that asks for a partial answer bounds it."
+  },
+  {
+   "kind": "finding",
+   "text": "mu sub-agents took 5\u20137 s from start to first model call and lingered 3.3 s after finishing; skipping the child preflight and exiting 1.5 s after the settled signal brought 3 delegate sub-agents back in 15 s in one measured run",
+   "quote": "| \u6bcf\u53ea\u8702\u542f\u52a8\u5230\u7b2c\u4e00\u6b21\u6a21\u578b\u8c03\u7528 5\u20137 s\uff0c\u7ed3\u675f\u540e\u8fdb\u7a0b\u8fd8\u8981\u62d6 3.3 s | \u5b50\u8fdb\u7a0b\u4e5f\u8dd1 preflight\uff08\u8fd8\u4f1a\u8986\u76d6\u7236\u8fdb\u7a0b\u8def\u7531\u597d\u7684\u601d\u8003\u5f3a\u5ea6\uff09\uff1b\u7ed3\u675f\u540e undici keep-alive \u8fde\u63a5\u628a\u8fdb\u7a0b\u6302\u4f4f | \u5b50\u8fdb\u7a0b\u8df3\u8fc7 preflight\uff1b\u4ee5 `agent_settled` \u4e3a\u5b8c\u6210\u4fe1\u53f7\uff0c1.5 s \u540e\u4e3b\u52a8\u7ed3\u675f\u8fdb\u7a0b\u3002\u5b9e\u6d4b 3 \u53ea delegate \u5b50\u4ee3\u7406\uff1a\u5168\u90e8\u8fd4\u56de\u7528\u65f6 15 s |",
+   "limits": "Single measured run after the fix; no matched before-run of the same delegate task; tasks not described.",
+   "note_item": 52,
+   "lens": "coverage",
+   "candidates": [
+    "delegation-never-raises-authority",
+    "agent-predicts-own-remaining-cost",
+    "score-decisions-with-probabilities",
+    "task-hardness-by-spent-budget",
+    "one-unit-per-fresh-session",
+    "busy-agent-input-steered-or-queued"
+   ],
+   "decision": "harness-engineering/10 (supports): Counting every wait from arrival exposes non-model overhead (preflight, process exit) that can rival model latency."
+  }
+ ],
+ "none_reason": null
+}

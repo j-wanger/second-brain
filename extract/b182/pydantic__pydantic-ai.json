@@ -1,0 +1,59 @@
+{
+ "source": "sources/repos/pydantic__pydantic-ai.md",
+ "in_scope": true,
+ "summary": "coverage lens (b182): only items 19-21 of this study note are new; earlier items were ingested before. Resolve only these.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "pydantic-ai Code Mode can speculatively start named side-effect-free tool calls while the model is still streaming the code, overlapping tool latency with generation; the docs warn read-only is not sufficient and say to compare total latency with speculation on and off",
+   "quote": "`hidden_ms` is **not measured end-to-end time saved**: calls can overlap, and it includes time",
+   "limits": null,
+   "note_item": 19,
+   "lens": "coverage",
+   "candidates": [
+    "capture-now-organize-later",
+    "search-memory-as-tested-factors",
+    "consolidate-tools-by-task",
+    "check-a-setting-by-its-effect",
+    "tool-output-states-its-limits",
+    "memory-timing-schedule"
+   ],
+   "decision": "harness-engineering/10 (condition): Starting work early is safe only for calls whose results stay acceptable if launched early or never used; otherwise early starts cost or mislead."
+  },
+  {
+   "kind": "instance",
+   "text": "pydantic-ai's test guide says to snapshot a projection of the outbound request body (content_blocks, message_shape, cache_breakpoints), not the whole body, so the fields a claim rests on are pinned without churn from unrelated changes (unmeasured)",
+   "quote": "**An httpx request hook \u2014 the boundary tap, and the first reach.** Request the `request_capture` fixture from `tests/conftest.py`, route the provider through `request_capture.client`, and assert on `request_capture.body(path_suffix)`; see `test_anthropic_code_execution_tool_container_reuse` in `tests/models/test_anthropic.py`. For an Anthropic model the `anthropic_model` factory does the",
+   "limits": null,
+   "note_item": 20,
+   "lens": "coverage",
+   "candidates": [
+    "assert-the-whole-assembled-prompt",
+    "model-history-changed-only-where-content-enters",
+    "lethal-trifecta",
+    "stable-prefix-for-cache",
+    "check-a-setting-by-its-effect",
+    "flag-unrequested-changes"
+   ],
+   "decision": "harness-engineering/12 (condition): A stated case where a test pins a projection, not the whole payload: whole-body snapshots churn on unrelated shape changes."
+  },
+  {
+   "kind": "instance",
+   "text": "pydantic-ai: a snapshot of the request a VCR cassette holds does not catch drift, because the frozen recording keeps passing after live code stops sending a field; a request hook at the send boundary does (unmeasured)",
+   "quote": "**Snapshot the request body \u2014 the review surface.** `single_request_body` in `tests/cassette_utils.py` decodes the request the *cassette* holds, so `assert single_request_body(vcr) == snapshot({...})` puts the whole outbound payload in the test body instead of leaving it buried in a long YAML.",
+   "limits": null,
+   "note_item": 21,
+   "lens": "coverage",
+   "candidates": [
+    "remeasure-checker-on-change",
+    "pin-live-answers-in-time",
+    "capture-now-organize-later",
+    "model-history-changed-only-where-content-enters",
+    "notify-owner-only-when-needed-or-ended",
+    "derived-knowledge-checkable-against-origin"
+   ],
+   "decision": "harness-engineering/12 (condition): Recorded real shapes are not enough on their own: the assertion must sit at the binding the live code uses, or a replayed fixture hides drift."
+  }
+ ],
+ "none_reason": null
+}

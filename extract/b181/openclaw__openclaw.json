@@ -1,0 +1,59 @@
+{
+ "source": "sources/repos/openclaw__openclaw.md",
+ "in_scope": true,
+ "summary": "coverage lens (b181): only items 18-20 of this study note are new; earlier items were ingested before. Resolve only these.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "OpenClaw steering never interrupts a running tool: after a sequential call finishes, a waiting steer skips the unstarted sequential tail, each skipped call gets a synthetic 'Skipped to process an incoming message.' result, and parallel batches are never skipped",
+   "quote": "5. Every skipped call receives paired tool start/end events and a synthetic result (`Skipped to process an incoming message.`), in assistant source order. The result tells the model that the tool did not run, and the Control UI labels it",
+   "limits": null,
+   "note_item": 18,
+   "lens": "coverage",
+   "candidates": [
+    "deliver-messages-when-agent-idle",
+    "busy-agent-input-steered-or-queued",
+    "notify-owner-only-when-needed-or-ended",
+    "cap-parallel-agents-at-the-constraint",
+    "exceptions-retire-by-check",
+    "model-history-changed-only-where-content-enters"
+   ],
+   "decision": "harness-engineering/9 (mechanism): Defines the 'safe point' for steering concretely: between tool calls, dropping the not-yet-started plan, with paired synthetic results so the transcript stays valid."
+  },
+  {
+   "kind": "instance",
+   "text": "OpenClaw notes that steering another person's message into a running turn lets them act with the turn owner's permissions; with collaborative steering off and quiet fallback selected, that input queues as a separate turn under its sender's identity and policy (unmeasured)",
+   "quote": "`messages.queue.allowCollaborativeSteering` defaults to `true`. Operators can set it to `false` to keep participants\u2019 executions separate. When Bob's admitted human input joins Alice's active turn in the same conversation, the execution keeps Alice's identity and prepared permissions. Bob can influence actions",
+   "limits": null,
+   "note_item": 19,
+   "lens": "coverage",
+   "candidates": [
+    "deliver-messages-when-agent-idle",
+    "busy-agent-input-steered-or-queued",
+    "agent-reads-with-askers-access",
+    "notify-owner-only-when-needed-or-ended",
+    "human-authors-agent-commits",
+    "send-pre-turn-questions-at-arrival"
+   ],
+   "decision": "harness-engineering/9 (condition): Gives a condition under which steering should give way to queueing: when the sender is not the principal whose permissions the running turn holds."
+  },
+  {
+   "kind": "instance",
+   "text": "OpenClaw returns a steer to the follow-up queue after its 120-second delivery deadline only if it proves the message was withdrawn unconsumed; otherwise it is not replayed. A steer waiting when the model request fails runs later as its own turn (unmeasured)",
+   "quote": "If the built-in runtime reaches its 120-second transcript-delivery deadline and proves that it removed the exact queued message before submission, that input returns to followup custody in its original queue position. Younger steers already accepted by the active run stay",
+   "limits": null,
+   "note_item": 20,
+   "lens": "coverage",
+   "candidates": [
+    "busy-agent-input-steered-or-queued",
+    "deliver-messages-when-agent-idle",
+    "notify-owner-only-when-needed-or-ended",
+    "send-pre-turn-questions-at-arrival",
+    "keep-own-reasoning-in-turn-history",
+    "keep-failed-outputs-out-of-the-cache"
+   ],
+   "decision": "harness-engineering/9 (condition): Refines 'never dropped when a steer fails': fall back to the queue only when the steer provably was not consumed, so the message is not delivered twice."
+  }
+ ],
+ "none_reason": null
+}

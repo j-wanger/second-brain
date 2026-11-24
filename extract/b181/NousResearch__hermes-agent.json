@@ -1,0 +1,246 @@
+{
+ "source": "sources/repos/NousResearch__hermes-agent.md",
+ "in_scope": true,
+ "summary": "coverage lens (b181): only items 16-29 of this study note are new; earlier items were ingested before. Resolve only these.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "By default Hermes lets the agent write skills freely, including from its background self-improvement review. Approval-staging of each skill write is opt-in, suggested for small models that misjudge what they learned and for secure environments (unmeasured)",
+   "quote": "self-improvement review](./memory.md#controlling-memory-writes-write_approval)",
+   "limits": null,
+   "note_item": 16,
+   "lens": "coverage",
+   "candidates": [
+    "learned-context-states-facts-not-advice",
+    "agent-drafts-own-boundary-change",
+    "size-search-budget-in-proposals",
+    "agent-writable-state-is-attack-surface",
+    "independent-verifier",
+    "self-correction-needs-external-signal"
+   ],
+   "decision": "improving-the-harness/6 (against): A shipped self-improving agent puts harness changes live with no shadow stage. It names the conditions (small models, secure settings) under which a gate should be added."
+  },
+  {
+   "kind": "technique",
+   "text": "Before a curator pass rewrites skills in place, Hermes snapshots the live skills tree. One command restores it, and Hermes snapshots again before a rollback so the rollback can itself be undone",
+   "quote": "Before a consolidation pass (`consolidate: true`, the only pass that rewrites skill content in place), Hermes takes a tar.gz snapshot of `~/.hermes/skills/` at `~/.hermes/skills/.curator_backups/<utc-iso>/skills.tar.gz`. The snapshot covers the live skill tree only: `.archive/`, the audit ledger, `.hub/`, and the backups",
+   "limits": null,
+   "note_item": 17,
+   "lens": "coverage",
+   "candidates": [
+    "snapshot-before-destructive-action",
+    "append-only-memory",
+    "improve-scaffold-before-weights",
+    "bind-check-to-hash",
+    "gate-writes-by-expected-lifespan",
+    "pin-live-answers-in-time"
+   ],
+   "decision": "improving-the-harness/6 (mechanism): Carries out the 'way back' part of the Default for agent-written skill changes, without a shadow stage or an automatic trigger."
+  },
+  {
+   "kind": "instance",
+   "text": "Hermes resolves auto-loaded skills once, when a session's system prompt is first built, and reuses those bytes for the whole conversation so prompt caching stays intact. Config edits reach only the next session (unmeasured)",
+   "quote": "Each entry is a skill name. The list is resolved once when a session's system prompt is first built and the rendered bytes are reused for the life of the conversation (model switches, compression), so prompt caching stays intact; config",
+   "limits": null,
+   "note_item": 18,
+   "lens": "coverage",
+   "candidates": [
+    "stable-prefix-for-cache",
+    "check-own-instructions-current",
+    "edit-upstream-text-only-at-exact-anchors",
+    "agent-writable-state-is-attack-surface",
+    "persist-state-before-context-loss",
+    "gate-writes-by-expected-lifespan"
+   ],
+   "decision": "improving-the-harness/6 (condition): Bears on check-own-instructions-current. Keeping a running session's instructions current costs the prompt cache, and here that cost was chosen against."
+  },
+  {
+   "kind": "instance",
+   "text": "Hermes Agent's default busy-input mode is interrupt, not steer or queue: a mid-run message redirects the active turn and moves a running foreground terminal command to the background; steer falls back to queue when images are attached or the agent has not started (unmeasured)",
+   "quote": "| `\"interrupt\"` (default) | Your message redirects the active turn. Model generation restarts with displayed reasoning and completed work preserved. A running foreground terminal command is moved to the background (not killed \u2014 you get a completion notification) so your",
+   "limits": null,
+   "note_item": 19,
+   "lens": "coverage",
+   "candidates": [
+    "deliver-messages-when-agent-idle",
+    "busy-agent-input-steered-or-queued",
+    "notify-owner-only-when-needed-or-ended",
+    "finish-unblocked-work-before-asking",
+    "turn-end-is-not-work-end",
+    "send-pre-turn-questions-at-arrival"
+   ],
+   "decision": "harness-engineering/9 (against): The Default offers only steer-at-safe-point or queue; this product defaults to a third option, interrupting and restarting generation, and names when steer must degrade to queue."
+  },
+  {
+   "kind": "instance",
+   "text": "Hermes gateway steer and redirect controls never create a queued admission or silently fall back to a new turn; a steer that misses the correction window comes back `rejected` to the caller, and ambiguous replies are not retried automatically (unmeasured)",
+   "quote": "steer uses the ordinary correction drain; redirect cancels an active model request",
+   "limits": null,
+   "note_item": 20,
+   "lens": "coverage",
+   "candidates": [
+    "busy-agent-input-steered-or-queued",
+    "model-history-changed-only-where-content-enters",
+    "deliver-messages-when-agent-idle",
+    "remove-false-cue-before-adding-instruction",
+    "retry-only-on-the-cause",
+    "stage-harness-change-live"
+   ],
+   "decision": "harness-engineering/9 (against): Default says a failed steer is queued, never dropped; here an explicit steer that misses its window is refused back to the sender instead of becoming a new turn."
+  },
+  {
+   "kind": "technique",
+   "text": "For runs under a hard external ceiling (e.g. 900-second per task), Hermes's optional wall-clock budget caps each provider call's stale timeout at max(60, remaining budget \u00d7 0.5), so one hung call cannot use up the rest of the run",
+   "quote": "Separate from the iteration budget, you can give each conversation run an optional **wall-clock** budget. This is designed for one-shot and eval-harness invocations that run under a hard external ceiling (e.g. a 900-second per-task limit): without it, a run can",
+   "limits": null,
+   "note_item": 21,
+   "lens": "coverage",
+   "candidates": [
+    "time-bound-measures-the-platform",
+    "state-budget-standing-each-cycle",
+    "limits-outside-the-agent",
+    "pull-status-not-pushed-nudges",
+    "spend-before-the-run",
+    "isolate-the-retry"
+   ],
+   "decision": "harness-engineering/10 (mechanism): Keeping an agent under a fixed latency bound needs per-call timeouts derived from the remaining deadline, not fixed ones."
+  },
+  {
+   "kind": "instance",
+   "text": "Hermes Agent removed mid-task iteration-budget warnings to the model at 70% and 90% (default budget 500 turns), saying they made models abandon complex tasks prematurely; intermediate context-pressure warnings were removed for the same reason (unmeasured)",
+   "quote": "When the agent is working on a complex task with many tool calls, it can burn through its iteration budget (default: 500 turns). Hermes does **not** inject mid-task pressure warnings \u2014 earlier builds warned the model at 70%/90% budget, which",
+   "limits": null,
+   "note_item": 22,
+   "lens": "coverage",
+   "candidates": [
+    "share-full-traces-between-agents",
+    "state-budget-standing-each-cycle",
+    "same-model-swarms-fail-together",
+    "assemble-one-shot-prompt-by-part",
+    "scaffolding-expires-with-the-model",
+    "agent-writes-programs-over-tools"
+   ],
+   "decision": "context-engineering/8 (against): Evidence against pushing budget standing to the model: pushed budget warnings led models to quit complex work early."
+  },
+  {
+   "kind": "technique",
+   "text": "Hermes keeps one opt-in budget checkpoint, appended once to the newest tool result so cached turns stay untouched; it is on by default only for dispatcher-owned Kanban workers, at 0.9 of the iteration budget",
+   "quote": "    # Only the current tool-result tail is mutable; an older turn may already be cached.",
+   "limits": null,
+   "note_item": 23,
+   "lens": "coverage",
+   "candidates": [
+    "stable-prefix-for-cache",
+    "state-budget-standing-each-cycle",
+    "model-history-changed-only-where-content-enters",
+    "snapshot-before-destructive-action",
+    "warm-cache-only-when-it-pays",
+    "deliver-messages-when-agent-idle"
+   ],
+   "decision": "context-engineering/8 (condition): Narrows when budget standing is pushed: once, late, and by default only for unattended workers that must leave a handoff before the cap."
+  },
+  {
+   "kind": "instance",
+   "text": "Under an optional wall-clock run budget, Hermes pushes one notice at 80% elapsed telling the model to stop discovery and deliver, appended to the newest tool result, with no repeated pressure warnings (unmeasured)",
+   "quote": "1. **Wrap-up notice at 80%.** When 80% of the budget has elapsed, Hermes injects a **one-time** notice (delivered cache-safely, appended to the newest tool result like `/steer` messages) telling the model to stop new discovery/verification work and produce the final",
+   "limits": null,
+   "note_item": 24,
+   "lens": "coverage",
+   "candidates": [
+    "state-budget-standing-each-cycle",
+    "time-bound-measures-the-platform",
+    "pull-status-not-pushed-nudges",
+    "stop-search-when-evidence-suffices",
+    "deliver-before-the-human-acts",
+    "tool-output-states-its-limits"
+   ],
+   "decision": "context-engineering/8 (condition): States when pushing standing is kept: a hard external deadline, as a single late wrap-up order rather than a per-cycle line."
+  },
+  {
+   "kind": "instance",
+   "text": "Hermes shows context pressure (how close the conversation is to compaction) to the user only; it does not modify the message stream or inject anything into the model's context (unmeasured)",
+   "quote": "Context pressure is automatic \u2014 no configuration needed. It fires purely as a user-facing notification and does not modify the message stream or inject anything into the model's context.",
+   "limits": null,
+   "note_item": 25,
+   "lens": "coverage",
+   "candidates": [
+    "stable-prefix-for-cache",
+    "persist-state-before-context-loss",
+    "measure-oversight-in-deployment",
+    "content-keeps-its-trust-tier",
+    "write-provenance-gate",
+    "share-full-traces-between-agents"
+   ],
+   "decision": "context-engineering/8 (against): For context fullness, this harness neither pushes nor offers a pull tool: standing goes to the human, and compaction acts without telling the model."
+  },
+  {
+   "kind": "instance",
+   "text": "Hermes dropped its 300 s, later 600 s, wall-clock cap on sub-agents because it killed busy children mid-task; it now warns a child once at about 80% of an idle window, through its steer channel, to return its summary (unmeasured)",
+   "quote": "By default there is **no wall-clock timeout** on subagents. Children fail only from what they're actually doing \u2014 API errors, tool errors, or hitting their iteration budget \u2014 never from a delegation-level stopwatch. Earlier releases shipped a hard cap (300s,",
+   "limits": null,
+   "note_item": 26,
+   "lens": "coverage",
+   "candidates": [
+    "deliver-messages-when-agent-idle",
+    "busy-agent-input-steered-or-queued",
+    "time-bound-measures-the-platform",
+    "turn-end-is-not-work-end",
+    "notify-owner-only-when-needed-or-ended",
+    "state-budget-standing-each-cycle"
+   ],
+   "decision": "context-engineering/8 (condition): Standing worth pushing is measured against inactivity, not elapsed time; the agent is told only when it nears a cutoff it can act on."
+  },
+  {
+   "kind": "instance",
+   "text": "Hermes docs: with max_concurrent_children set to 15, reasoning models routinely trim a 13- or 15-task delegate batch to 5, 8, 9 or 10 and blame a runtime cap that did not fire (unmeasured)",
+   "quote": "(e.g. \"I set max_concurrent_children: 15 but only 9 ran\"), there are exactly",
+   "limits": null,
+   "note_item": 27,
+   "lens": "coverage",
+   "candidates": [
+    "size-the-step-cap",
+    "limits-outside-the-agent",
+    "better-contract-over-more-reasoning",
+    "share-full-traces-between-agents",
+    "authorize-tool-calls-as-a-set",
+    "delegation-never-raises-authority"
+   ],
+   "decision": "harness-engineering/8 (condition): When a model picks the fan-out, the configured cap is not the effective cap; the doc's fix is to build the task list deterministically."
+  },
+  {
+   "kind": "instance",
+   "text": "Hermes's agent test rule: assert message-shape invariants (alternation, byte-stable system prompt) rather than snapshotting prompt text, and patch the binding the phase actually reads (unmeasured)",
+   "quote": "Loop/phase tests go in `tests/agent/`; patch the binding the phase actually reads (siblings often",
+   "limits": null,
+   "note_item": 28,
+   "lens": "coverage",
+   "candidates": [
+    "stable-prefix-for-cache",
+    "test-model-output-readers-with-real-shapes",
+    "assert-the-whole-assembled-prompt",
+    "controlled-language-for-agent-read-text",
+    "edit-upstream-text-only-at-exact-anchors",
+    "write-provenance-gate"
+   ],
+   "decision": "harness-engineering/12 (against): Unit tests here deliberately avoid whole-prompt text assertions in favour of invariants; they do agree with putting fakes at the real binding."
+  },
+  {
+   "kind": "technique",
+   "text": "Hermes commits the rendered prompt surface (system prompt plus tools[]) for nine surfaces, with clock, OS, network and paths pinned; CI fails a stale snapshot, posts token deltas, and fixture changes need core approval",
+   "quote": "- `scripts/ci/prompt_surface.py render` builds the surface through the production assembly code (`build_system_prompt_parts` and the agent's own `tools[]`) and writes it to `tests/fixtures/prompt_surface/`. It renders nine surfaces: `cli` with four model families (the model name gates guidance and the patch dialect),",
+   "limits": null,
+   "note_item": 29,
+   "lens": "coverage",
+   "candidates": [
+    "bind-check-to-hash",
+    "fixed-boundary-over-approvals",
+    "assert-the-whole-assembled-prompt",
+    "agent-drafts-own-boundary-change",
+    "stable-prefix-for-cache",
+    "scope-permission-wording"
+   ],
+   "decision": "harness-engineering/12 (mechanism): Carries out whole-prompt assertion, extended to the tools array and to each model-gated variant, as a review gate rather than a unit test."
+  }
+ ],
+ "none_reason": null
+}

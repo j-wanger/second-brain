@@ -1,0 +1,42 @@
+{
+ "source": "sources/repos/eous__turnstone-memory.md",
+ "in_scope": true,
+ "summary": "coverage lens (b182): only items 45-46 of this study note are new; earlier items were ingested before. Resolve only these.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "In Turnstone, the mid-turn interjection queue silently truncated messages over 2000 characters and could not carry attachments, so oversized or attachment-bearing messages now skip it and wait for a fresh turn instead (unmeasured)",
+   "quote": "`defer_fidelity=True` refuses the interjection fallback for oversized (>2000 silently truncates!) / attachment entries INSIDE _enqueue (atomic under ws._lock) \u2192 wait-for-slot \u2192 fresh spawn; NO give-up bound (queued ack never silently dropped while ws lives)",
+   "limits": null,
+   "note_item": 45,
+   "lens": "coverage",
+   "candidates": [
+    "deliver-messages-when-agent-idle",
+    "busy-agent-input-steered-or-queued",
+    "model-history-changed-only-where-content-enters",
+    "turn-end-is-not-work-end",
+    "send-pre-turn-questions-at-arrival",
+    "tool-output-states-its-limits"
+   ],
+   "decision": "harness-engineering/9 (condition): A condition for choosing queue over steer: the steer channel may lose fidelity (length cap, no attachments), so such messages must wait for a full turn."
+  },
+  {
+   "kind": "instance",
+   "text": "A Turnstone memory note cites the Sonnet 5.5 prompting guide: user text placed inside a tool_result block is where the model most often reads injected text, so mid-turn user input belongs in a user-turn text block after the last tool_result (unmeasured)",
+   "quote": "shape for mid-turn user input, a user-turn text block after the last `tool_result`, is not",
+   "limits": null,
+   "note_item": 46,
+   "lens": "coverage",
+   "candidates": [
+    "instruction-position-in-long-prompt",
+    "content-keeps-its-trust-tier",
+    "stable-prefix-for-cache",
+    "model-history-changed-only-where-content-enters",
+    "memory-timing-schedule",
+    "persist-state-before-context-loss"
+   ],
+   "decision": "harness-engineering/9 (condition): How a steer is placed matters: steering by appending to the last tool result (as some harnesses do) risks the model treating the user's message as injected text."
+  }
+ ],
+ "none_reason": null
+}

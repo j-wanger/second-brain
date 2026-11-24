@@ -1,0 +1,42 @@
+{
+ "source": "sources/repos/VectorSpaceLab__AgentSWE.md",
+ "in_scope": true,
+ "summary": "coverage lens (b181): only items 18-19 of this study note are new; earlier items were ingested before. Resolve only these.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "An AgentSWE editing task's hidden cases each inject one adversity, such as a start response dropped after acceptance, a late callback, or a cold restart, and score its handling on a 0-15 dimension",
+   "quote": "| test_002 | idempotent retry after a lost response plus operation-identity conflict detection | first start response is dropped after product acceptance; a later command reuses the caller-stable operation identity with different content | one runner invocation, same session recovered,",
+   "limits": null,
+   "note_item": 18,
+   "lens": "coverage",
+   "candidates": [
+    "spend-before-the-run",
+    "fork-state-per-stage",
+    "bound-helper-process-footprint",
+    "retrieve-by-current-step",
+    "refine-to-green-overfits",
+    "memory-timing-schedule"
+   ],
+   "decision": "evaluation/8 (mechanism): Plants a fault on purpose so the retry and recovery path runs and gets scored, instead of waiting for it to fail naturally."
+  },
+  {
+   "kind": "instance",
+   "text": "AgentSWE caps live runs per host at 4 (AGENTSWE_MAX_CONCURRENT_RUNS) because more concurrent Optimization runs created enough per-case Docker networks to trigger a udevd storm (unmeasured)",
+   "quote": "`AGENTSWE_MAX_CONCURRENT_RUNS` (default 4) caps live runs per `AGENTSWE_HOME` on a host, Editing runs included; more",
+   "limits": null,
+   "note_item": 19,
+   "lens": "coverage",
+   "candidates": [
+    "fixed-boundary-over-approvals",
+    "agent-output-is-hostile-at-copy-out",
+    "limits-outside-the-agent",
+    "fork-state-per-stage",
+    "size-search-budget-in-proposals",
+    "lethal-trifecta"
+   ],
+   "decision": "harness-engineering/8 (supports): A cap set by the scarcest shared host resource (Docker network creation and udev), not by free slots."
+  }
+ ],
+ "none_reason": null
+}

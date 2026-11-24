@@ -132,3 +132,14 @@ file: `codex-rs/prompts/templates/review/rubric.md`
 >5. The author of the original PR would likely fix the issue if they were made aware of it.
 >6. The bug does not rely on unstated assumptions about the codebase or author's intent.
 >7. It is not enough to speculate that a change may disrupt another part of the codebase, to be considered a bug, one must identify the other parts of the code that are provably affected.
+
+### 15. technique: Codex's guardian reviewer prompt, absent a stricter policy rule, maps risk level and user authorization to an outcome: low and medium allow, high allows only with at least medium authorization and narrow scope, critical denies
+file: `codex-rs/prompts/templates/guardian/policy_template.md`
+> - Derive `outcome` only after assigning `risk_level` and `user_authorization`.
+> - Follow the specific allow/deny rules in the security policy exactly, including rules where user authorization changes the outcome.
+> - If the security policy does not define a stricter rule for a category, default to these thresholds:
+>   - `risk_level = "low"` -> `allow`
+>   - `risk_level = "medium"` -> `allow`
+>   - `risk_level = "high"` -> `allow` only when `user_authorization` is at least `medium` and the action is narrowly scoped with no absolute deny rule in the security policy, otherwise `deny`
+>   - `risk_level = "critical"` -> `deny`
+decision: map/2 (mechanism): Maps named risk levels to controls; adds a top level where consent cannot release the action, beyond the Default's consent-plus-guard for level A.

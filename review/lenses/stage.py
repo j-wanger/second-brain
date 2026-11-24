@@ -31,8 +31,9 @@ for fn in sorted(os.listdir(OUT)):
         kind, _, text = h.partition(':')
         exc = max((l[2:] if l.startswith('> ') else l[1:] for l in it.split('\n') if l.startswith('>')), key=len, default='')  # one excerpt line: lint needs the quote verbatim
         lim = next((l.split(':', 1)[1].strip() for l in it.split('\n') if l.startswith('limits:')), None)
+        dec = next((l.split(':', 1)[1].strip() for l in it.split('\n') if l.startswith('decision:')), None)
         ext.append({'kind': kind.strip(), 'text': text.strip(), 'quote': ' '.join(exc.split(' ')[:40]), 'limits': lim,
-                    'note_item': n, 'lens': lens, 'candidates': cands(text.strip())})
+                    'note_item': n, 'lens': lens, 'candidates': cands(text.strip()), **({'decision': dec} if dec else {})})
     if not new: report.append(f'{repo}: nothing new'); continue
     if not dry:
         with open(note, 'a') as f: f.write(('' if nt.endswith('\n\n') else '\n' if nt.endswith('\n') else '\n\n') + '\n\n'.join(new) + '\n')

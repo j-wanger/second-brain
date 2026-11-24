@@ -1,0 +1,110 @@
+{
+ "source": "sources/repos/kirodotdev__KiroCrew.md",
+ "in_scope": true,
+ "summary": "coverage lens (b181): only items 35-40 of this study note are new; earlier items were ingested before. Resolve only these.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "KiroCrew's lesson-recall golden set (40 rules, 30 requests) splits queries into failure-targeted classes; vector recall_any@3 was 0.967 against 0.800 on words alone, a gap almost all in the paraphrase class (0.833 against 0.167)",
+   "quote": "**Lesson ranking has a labelled recall set.** `kirocrew bench lesson-recall` writes a frozen golden set (`src/kiro_crew/eval/bench/data/lesson_golden_v1.json`: 40 hand-authored rules, 30 requests, each labelled with the rules it needs) into a throwaway `VectorMemoryStore` through `write_lesson`, ranks every rule for each request",
+   "limits": "Hand-authored set of 30 requests; one embedding model (qwen3-embedding:0.6b); single run, no intervals; classes per-query sizes not stated here.",
+   "note_item": 35,
+   "lens": "coverage",
+   "candidates": [
+    "structured-synthetic-eval-inputs",
+    "agent-search-over-memory-backend",
+    "lesson-states-the-class-not-the-case",
+    "separate-retrieval-from-use",
+    "match-instruction-form-to-failure",
+    "fix-the-flaky-head"
+   ],
+   "decision": "evaluation/8 (supports): Inputs built over failure-targeted dimensions (paraphrase, common-word trap) exposed where the gap lay, which a pooled score would have blurred."
+  },
+  {
+   "kind": "finding",
+   "text": "Kiro Crew measured Node/V8 MCP helpers reserving about 2 GB virtual memory for 4 idle worker threads and 3.4 GB for 8, so even a 4 GB address-space cap killed normal MCP-heavy sessions; it caps resident memory by cgroup instead",
+   "quote": "  and Node/V8 (kiro-cli, every npm MCP server) reserves huge virtual mappings far exceeding",
+   "limits": "Rough single measurements, no runs or platforms stated beyond Node/V8 and one GraalVM CLI.",
+   "note_item": 36,
+   "lens": "coverage",
+   "candidates": [
+    "bound-helper-process-footprint",
+    "deliver-messages-when-agent-idle",
+    "turn-end-is-not-work-end",
+    "share-memory-as-widely-as-users-expect",
+    "fix-the-class-at-a-shared-point",
+    "limits-outside-the-agent"
+   ],
+   "decision": "harness-engineering/11 (condition): How to cap a helper's footprint: a virtual-memory limit kills healthy Node-based helpers, so the cap must be on resident memory."
+  },
+  {
+   "kind": "technique",
+   "text": "Kiro Crew puts every agent-influenced spawn tree in its own cgroup scope and all of them under one slice capped at 80% of host RAM, so many scopes at 65% each cannot jointly exceed the host",
+   "quote": "| cgroup v2 slice (aggregate across concurrent spawns) | `sandbox_slice.py` (`ensure_agents_slice_limits`), applied at gateway startup | ALL concurrent agent scopes together (they are siblings under `kirocrew-agents.slice`) | `memory.max=80% of host RAM` (`MemoryMax`, `MemorySwapMax=0`) plus `pids.max=32768` (`TasksMax`) on the slice, via",
+   "limits": null,
+   "note_item": 37,
+   "lens": "coverage",
+   "candidates": [
+    "review-whole-change-after-slices",
+    "agent-output-is-hostile-at-copy-out",
+    "authorize-tool-calls-as-a-set",
+    "tool-output-states-its-limits",
+    "lethal-trifecta",
+    "delegation-never-raises-authority"
+   ],
+   "decision": "harness-engineering/11 (mechanism): Carries out capping what helper processes hold, per tree and in aggregate, enforced by the kernel rather than the agent."
+  },
+  {
+   "kind": "instance",
+   "text": "Kiro Crew decided macOS gets no agent-tree memory ceiling: no cgroup or Job-object equivalent exists, so the only lever is recycling idle sessions that grew large, never one mid-turn (unmeasured)",
+   "quote": "- The candidates that do exist are not ceilings. macOS accepts `RLIMIT_AS` without enforcing it, and it caps virtual memory, which Node/V8 (kiro-cli and every npm MCP server) overshoots by design. Jetsam is per-process, not per-subtree, and its control interface",
+   "limits": null,
+   "note_item": 38,
+   "lens": "coverage",
+   "candidates": [
+    "deliver-messages-when-agent-idle",
+    "share-memory-as-widely-as-users-expect",
+    "notify-owner-only-when-needed-or-ended",
+    "small-model-for-narrow-helpers",
+    "delegation-never-raises-authority",
+    "busy-agent-input-steered-or-queued"
+   ],
+   "decision": "harness-engineering/11 (condition): Where the platform offers no per-tree cap, the Default's cap clause cannot hold; only idle-time release remains, and the decision says so rather than faking a ceiling."
+  },
+  {
+   "kind": "technique",
+   "text": "Kiro Crew kills orphaned MCP server processes in a sweep about every 5 minutes and expires idle sessions after a configured timeout (60 s minimum), shutting their provider down",
+   "quote": "| Idle session expiry | `session_parts/sweeps.py` | All sessions | `session.timeout_secs`, clamped up to a 60s minimum; `0` disables the sweep but keeps process hygiene | Yes, runs in `_cleanup_loop` (~5 min interval) | Calls `provider.shutdown()`, removes the session |",
+   "limits": null,
+   "note_item": 39,
+   "lens": "coverage",
+   "candidates": [
+    "bound-helper-process-footprint",
+    "agent-inherits-ambient-capabilities",
+    "warm-cache-only-when-it-pays",
+    "deliver-messages-when-agent-idle",
+    "limits-outside-the-agent",
+    "turn-end-is-not-work-end"
+   ],
+   "decision": "harness-engineering/11 (mechanism): Carries out shutting helpers down after inactivity, and reaps helper processes whose owning session is gone."
+  },
+  {
+   "kind": "technique",
+   "text": "KiroCrew's frame-replay corpus marks each fixture live or synthesized: a synthesized one only locks dispatch against refactoring and does not prove the backend emits those shapes. An adapter version bump fails a pin test until re-captured",
+   "quote": "  captures carry no name. For an adapter pinned in `test/real_adapters/package.json`,",
+   "limits": null,
+   "note_item": 40,
+   "lens": "coverage",
+   "candidates": [
+    "test-model-output-readers-with-real-shapes",
+    "pin-live-answers-in-time",
+    "concurrent-agents-conflict-through-reads",
+    "checker-sees-intent-not-code",
+    "remeasure-checker-on-change",
+    "bad-runs-become-regression-cases"
+   ],
+   "decision": "harness-engineering/12 (mechanism): Keeps fakes on real response shapes by recording provenance and forcing a re-capture when the real backend version moves."
+  }
+ ],
+ "none_reason": null
+}

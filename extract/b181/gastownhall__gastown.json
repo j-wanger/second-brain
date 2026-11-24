@@ -1,0 +1,25 @@
+{
+ "source": "sources/repos/gastownhall__gastown.md",
+ "in_scope": true,
+ "summary": "coverage lens (b181): only items 13-13 of this study note are new; earlier items were ingested before. Resolve only these.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Gas Town's scheduler caps concurrent polecats (max_polecats) and counts every polecat, scheduled or slung directly, because API rate limits, memory and CPU are shared; its docs say direct dispatch for convoys under 5 issues, the cap for 5+",
+   "quote": "Without the scheduler, slinging N beads spawns N polecats simultaneously, exhausting API rate limits, memory, and CPU. The scheduler introduces a governor: beads enter a waiting state and the daemon dispatches them incrementally, respecting a configurable concurrency cap.",
+   "limits": null,
+   "note_item": 13,
+   "lens": "coverage",
+   "candidates": [
+    "cap-parallel-agents-at-the-constraint",
+    "working-time-limit-needs-clock-limit",
+    "limits-outside-the-agent",
+    "size-the-step-cap",
+    "concurrent-agents-conflict-through-reads",
+    "state-budget-standing-each-cycle"
+   ],
+   "decision": "harness-engineering/8 (condition): Sets the cap at shared constraints (rate limits, memory, CPU), counted across all dispatch paths, and states a batch size below which no cap is used."
+  }
+ ],
+ "none_reason": null
+}
