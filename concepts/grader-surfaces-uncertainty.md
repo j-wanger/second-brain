@@ -55,6 +55,7 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - notes/items/gh-marabesi-smelly-test.md: the smelly-test CLI always exits 0, even on errors, so it cannot serve as a gate without a wrapper (the case to avoid)
 - sources/repos/ControllableModel__SWE-Skills-Bench.md: a run that died at turn 0 scores a valid-looking 0, so any infra error makes the cell invalid and rerun, never scored
 - sources/repos/Fission-AI__OpenSpec.md: a verification skill reports Not verified with a reason for every skipped check and never scores a skipped check as passing (unmeasured)
+- sources/repos/Fission-AI__OpenSpec.md: verifying a removed requirement searched the code from its heading alone, where finding nothing passes, so differently worded code read as removed; now an unrecoverable baseline reports not verified (the case to avoid)
 - sources/repos/JinyiHan99__Skill-Use-Bench.md: its model judge answers YES or NO over truncated tool results and answer, and an unparsable verdict counts as a fail (the case to avoid)
 - sources/repos/KenSuh__open-agent-harness.md: each judge choice is paired with a yes/no on whether any option fits, read as yes at 0.7 or above, no at 0.3 or below and uncertain between; the code calls the thresholds uncalibrated
 - sources/repos/DeepSoftwareAnalytics__SWE-Gate.md: the agent queue records infra signals (429s, query and action-format errors, timeouts), exit reason and step count per trajectory (unmeasured)
@@ -246,3 +247,4 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - 2026-11-18 b158: HANDBOOK.md trial-exception line added; statement unchanged
 - 2026-11-18 f-b152: verifier b152 (log 20266): the same repository's same claim is already cited on this item: notes/items/gh-resharma-contextcov.md already records the broken-parser check reported skipped; reSHARMA__ContextCov line removed; statement unchanged
 - 2026-11-18 f-b152: verifier b152 (log 20296): the same repository's same claim is already cited on this item: notes/items/gh-reticlehq-reticle.md already records the yes/no/unknown verdicts; the cheaper-change rule is not about unsettled cases; reticlehq__reticle line removed; statement unchanged
+- 2026-11-23 b178: refined with OpenSpec's dropped heading-only removal check (removal lens, the case to avoid); statement unchanged

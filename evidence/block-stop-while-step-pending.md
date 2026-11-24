@@ -11,3 +11,4 @@ A stop hook checks the workflow state; if the agent stops while a step is still 
 
 ## History
 - 2026-11-18 b144: created from the nirecom/agents repo
+- 2026-11-23 b178: finding stop-block-on-pending-plan-overreached attached as evidence- (planning-with-files removal lens)

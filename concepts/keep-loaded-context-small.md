@@ -110,6 +110,8 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - sources/repos/vincentkoc__tokenjuice.md: a hook that only adds a compacted summary beside the original tool result keeps the original, so it saves no tokens; compaction must replace the result or rewrite the command (unmeasured)
 - bound: sources/repos/zealgoswami-lab__skillreducer.md: shrinking a skill's loaded text does not fix wrong procedures in it; that needs revision from traces, a separate tool (unmeasured)
 - sources/repos/zilliztech__claude-context.md: search returns at most 50 hits, each snippet cut to 5000 characters with its file path and line range, so the agent reads more only on demand (unmeasured)
+- sources/repos/nicobailon__pi-subagents.md: companion-package recommendations shown in session-start messages and subagent list output were removed one release later as too noisy for context (unmeasured; the case to avoid)
+- bound: sources/repos/reticlehq__reticle.md: a capabilities tool reachable only through an extra hop the agent had to know about went uncalled, so it is now advertised by default at about 325 tokens, as a stated bet (unmeasured)
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of small-always-loaded-layer and bounded-recent-memory (their overlaps relation named it: "what is loaded every turn stays small because of context cost")
@@ -361,3 +363,6 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-18 c: cut-refetchable-context-first demoted to technique cut-refetchable-context-first, attached here ('Applied to shrinking history: cut tool output first' is one way to carry out 'whatever is loaded into context on every turn stays small'; one source (Gemini CLI).)
 - 2026-11-18 c: unrequested-context-gets-tighter-budget demoted to technique unrequested-context-gets-tighter-budget, attached here ('Applied to injected text: ... gets a tighter size cap... the full text stays in a file' is one way to carry out 'whatever is loaded into context on every turn stays small'.)
 - 2026-11-18 c: small-always-loaded-layer demoted to technique small-always-loaded-layer, attached here (owner accepted in chat 2026-11-18 (consolidation, governing-level test))
+- 2026-11-23 b178: refined with pi-subagents' dropped in-context package recommendations (removal lens, the case to avoid); statement unchanged
+- 2026-11-23 b178: trimmed-subagent-schema-cut-13-percent (evidence+) attached from the pi-subagents repo study; statement unchanged
+- 2026-11-23 b178: bounded with Reticle's dropped unadvertised capabilities tool (removal lens); statement unchanged

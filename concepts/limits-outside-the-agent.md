@@ -81,6 +81,7 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - sources/repos/tejasvi__self-improving-agents-textbook-baselines.md: repo study: a host-side proxy enforces per-token and global USD budgets, clamps max_tokens per run, and answers a spent budget with a synthetic end_turn (read in code)
 - sources/repos/rsi-gear__gear.md: a runner that cannot pre-reserve quota before every call refuses a hard token or dollar budget rather than treat after-the-fact counts as a hard limit, and keeps token totals null when any turn is incomplete (unmeasured)
 - sources/repos/umputun__revmux.md: review sub-agents run as OS subprocesses so the supervisor, not the session, owns the watchdog, kill, retry, progress and run archive; the author says this buys control, not speed (unmeasured)
+- sources/repos/openclaw__openclaw.md: an unknown-tool loop guard was opt-in, so by default a hallucinated or removed tool looped 'not found' calls until the full run timeout; now always on, threshold 10 (unmeasured; the case to avoid)
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -236,3 +237,4 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - 2026-11-18 b161: refined with the revmux repo note; statement unchanged
 - 2026-11-18 f-b156: repair-needing-new-mechanism-blocks (technique) attached from the code-quality repo study (verifier b156, missed item); statement unchanged
 - 2026-11-18 c: cancel-token-does-not-bound-work demoted to technique cancel-token-does-not-bound-work, attached here (Fails (4): 'a deadline that only sets a cancel flag' is a limit the work itself must honour; routing past a cap 'to a killable path' is how to make a stop limit actually held 'outside the agent'.)
+- 2026-11-23 b178: refined with OpenClaw's dropped opt-in unknown-tool loop guard (removal lens, the case to avoid); statement unchanged

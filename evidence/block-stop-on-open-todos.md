@@ -11,3 +11,4 @@ A stop hook reads the latest todo state from the transcript and blocks stopping 
 
 ## History
 - 2026-11-17 b117: created from the claudekit repo study
+- 2026-11-23 b178: finding stop-block-on-pending-plan-overreached attached as evidence- (planning-with-files removal lens)

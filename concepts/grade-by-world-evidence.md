@@ -137,6 +137,7 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - sources/repos/voidzero-dev__vite-plus.md: a verify stage judges bug versus intended behaviour from docs, tests and history without assuming the reporter is right, rating confidence high only for direct evidence (unmeasured)
 - sources/repos/wanshuiyin__Auto-claude-code-research-in-sleep.md: a citation rule forbids writing a 'citations verified' line in the output, so verification shows only in tool traces and audit artifacts (unmeasured)
 - sources/repos/langchain-ai__skills-benchmarks.md: bug-fix tasks are validated by importing and invoking the agent's code, not by reading its source text (unmeasured)
+- bound: sources/repos/nicobailon__pi-subagents.md: a completion guard that guessed from task wording whether edits were required failed tasks solely for finishing without edits; dropped for the process result plus explicitly configured output and acceptance checks (one user's reproduction)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -391,3 +392,4 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-18 f-assess: pattern-monitor-in-reward-cut-hacks (evidence-) attached (assessment item 6): a passing test state hid hacked work until commands were checked; statement unchanged
 - 2026-11-18 f-assess: exit-code-gate-stripped-real-repros (evidence-) attached (assessment item 6): an exit-code gate stripped reproductions whose output showed the bug; statement unchanged
 - 2026-11-18 f-assess: unrelated-error-flipped-reviewer (evidence-) attached (assessment item 6): one unrelated execution error made a reviewer reject 4 of 5 correct patches; statement unchanged
+- 2026-11-23 b178: bounded with pi-subagents' dropped edit-requirement guess (removal lens): the expected state must be configured, not inferred from wording; statement unchanged
