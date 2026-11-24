@@ -35,3 +35,4 @@ Prescribing how a capable model works a problem (fixed procedures, stages, role 
 - 2026-11-17 b102: refined with the Claude Code system-prompts archive; statement unchanged
 - 2026-11-18 b152: harness-delegation-found-fewer-defects (evidence+) attached from the Reticle repo study; statement unchanged
 - 2026-11-23 b178: numbered-coordination-workflow-beat-awareness-prompt (evidence-) attached from the CooperBench repo study; statement unchanged, since it says only that prescribing can do worse
+- 2026-11-24 f-b188: self-chosen-roles-beat-designed-coordination re-marked mixed, not evidence+ (verifier b188, log 23574): a fixed agent order beat full autonomy by 44% and rigid structure won for weaker models; statement unchanged, since 'capable model' and 'can do worse' already allow both
