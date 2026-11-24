@@ -138,6 +138,7 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - sources/repos/wanshuiyin__Auto-claude-code-research-in-sleep.md: a citation rule forbids writing a 'citations verified' line in the output, so verification shows only in tool traces and audit artifacts (unmeasured)
 - sources/repos/langchain-ai__skills-benchmarks.md: bug-fix tasks are validated by importing and invoking the agent's code, not by reading its source text (unmeasured)
 - bound: sources/repos/nicobailon__pi-subagents.md: a completion guard that guessed from task wording whether edits were required failed tasks solely for finishing without edits; dropped for the process result plus explicitly configured output and acceptance checks (one user's reproduction)
+- sources/web/openai-com-index-introducing-codex.md: Codex presents finished work with citations of terminal logs and test outputs and states uncertainty or test failures, so users can verify its outputs (vendor design, unmeasured)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -395,3 +396,4 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-23 b178: bounded with pi-subagents' dropped edit-requirement guess (removal lens): the expected state must be configured, not inferred from wording; statement unchanged
 - 2026-11-23 b177: structured-evidence-fixed-stuck-judge (evidence+) attached from pi-warden; statement unchanged
 - 2026-11-23 b180: page-end-text-called-broken-checkout-met (evidence+) attached from Reticle (removal lens); statement unchanged
+- 2026-11-24 b186: refined with OpenAI's Codex launch post; statement unchanged
