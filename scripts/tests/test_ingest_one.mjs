@@ -14,7 +14,7 @@ const cases = [
   ['both verifiers missing', by({ resolve: ok, fix: ok }), r => r.ok === false && /1, 2/.test(r.stopReason)],
   ['fixer returns nothing', by({ resolve: ok, verify: v }), r => r.ok === false && /fix agent returned nothing/.test(r.stopReason)],
   ['fixer reports no commit', by({ resolve: ok, verify: v, fix: { ...ok, commit: '' } }), r => r.ok === false && /fix agent/.test(r.stopReason)],
-  ['all succeed: still pending audit, never plain success', by({ resolve: ok, verify: v, fix: ok }), r => r.ok === 'pending-audit' && r.next === './sb batch audit bT'],
+  ['all succeed: ok stays false (status pending-audit) until the orchestrator audit passes', by({ resolve: ok, verify: v, fix: ok }), r => r.ok === false && r.status === 'pending-audit' && r.next === './sb batch audit bT'],
 ]
 let pass = 0
 for (const [name, impl, want] of cases) { const r = await run(impl); const good = want(r); pass += good; console.log((good ? 'ok   ' : 'FAIL ') + name + (good ? '' : ' -> ' + JSON.stringify(r).slice(0, 200))) }

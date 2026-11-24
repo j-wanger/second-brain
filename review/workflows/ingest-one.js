@@ -26,4 +26,4 @@ phase('Fix')
 const f = await agent(`You are the fix agent for batch ${B} in the main store, working directory ${ROOT}. First run: ./sb batch vmerge ${B}. Then follow FIX.md exactly over review/verify-${B}.jsonl: fix every "wrong", log with batch "f-${B}" via ./sb log; settle "unclear" ones a source read can settle (sources are notes in sources/; do not fetch the web); leave owner rulings and say why. Run ./sb lint and finish with zero errors. Do not run git; do not edit scripts/, site/ or decisions/. Then run: ./sb batch fix ${B} "<one-line report>" and return its commit and lint_ok. new_ideas: any idea you created (usually none).`, { label: `fix ${B}`, phase: 'Fix', schema: OUT })
 if (!f) return { ok: false, stopReason: 'fix agent returned nothing', resolve: r, verify: [v1, v2], fix: f }
 if (!f.lint_ok || !f.commit) return { ok: false, stopReason: 'fix agent reported lint failure or no commit', resolve: r, verify: [v1, v2], fix: f }
-return { ok: 'pending-audit', next: `./sb batch audit ${B}`, resolve: r, verify: [v1, v2], fix: f }
+return { ok: false, status: 'pending-audit', next: `./sb batch audit ${B}`, resolve: r, verify: [v1, v2], fix: f }
