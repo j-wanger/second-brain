@@ -123,7 +123,7 @@ When a supervisor judges whether work is alive, stalled or finished from a signa
 When an agent draws on stored memory, it misses the relevant item, gets it at the wrong moment, or is misled by what it got.
 
 - durable-writes-run-by-the-harness: Run a write that must persist, such as saving a memory, as a command the harness runs, not as a tool the model calls. A model's tool call can go missing by mode or model, silently losing the write. [evidence: 5]
-- hybrid-retrieval: Rank stored items by several signals at once (keyword match, embedding similarity, shared entities) rather than one, since each can miss what the others catch. [evidence: 32]
+- hybrid-retrieval: Rank stored items by several signals at once (keyword match, embedding similarity, shared entities) rather than one, since each can miss what the others catch. [evidence: 31]
 - memory-index-retrieve-read: Any memory system splits into a few operations: form (what unit, what key), evolve (consolidate, update, forget), retrieve (what query, when), read, and govern (validate, audit, roll back). Placing designs on these makes them comparable. [evidence: 20]
   - agent-search-over-memory-backend: Applied to retrieve: how the agent runs it (writing its own queries, searching until it can answer) can matter more than the store behind it: graph, vector or files. Compare designs with plain search by the same agent. [evidence: 12]
   - reading-is-a-stage: Retrieving the right item does not mean using it: irrelevant neighbours can mislead, and more retrieved items can hurt. How the agent reads retrieved material (filter it, note each item, allow "nothing relevant") is a design choice of its own. [evidence: 46]

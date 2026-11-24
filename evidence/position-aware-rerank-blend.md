@@ -11,3 +11,4 @@ Blend a fused retrieval rank with an LLM reranker's score, giving retrieval weig
 
 ## History
 - 2026-11-18 b160: created from the qmd repo study
+- 2026-11-23 f-b177: rrf-of-reranker-and-first-pass-lowered-recall (evidence-) attached, moved from hybrid-retrieval (verifier b177, log 23115): equal-weight fusion of reranker and first-pass orders lowered recall; statement unchanged
