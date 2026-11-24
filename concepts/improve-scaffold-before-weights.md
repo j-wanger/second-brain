@@ -18,6 +18,7 @@ When an agent improves itself from its own runs, scaffold edits (prompts, memory
 - sources/repos/Infini-AI-Lab__hermit.md: Hermit trains a harness adapter (instructions, skills, memory, tools, sub-agents) deployed through the host's extension points, leaving the harness and model unchanged (unmeasured)
 - sources/repos/QoderAI__better-harness.md: self-evolution of prompts, memory, tools or skills changes scaffold artifacts, not model capability, so a scaffold gain is never reported as a capability gain (unmeasured)
 - sources/repos/quqxui__RSI-Flow.md: RSI-Flow edits prompts and harness artifacts in separate execution, proposal and evaluation components, compares original and candidate under a fixed protocol, and keeps rollback (unmeasured)
+- sources/repos/stanfordnlp__dspy.md: the optimizer guide calls fine-tuning the last lever, its lift over prompt optimizers usually small, sometimes negative, at much larger cost; switch only once prompt-only plateaus and the model is tunable (unmeasured)
 
 ## History
 - 2026-11-16 b67: created from the self-improving agents survey; no idea compared improving the scaffold with improving the weights
@@ -35,3 +36,4 @@ When an agent improves itself from its own runs, scaffold edits (prompts, memory
 - 2026-11-17 f-b126: agent-eval-harness line removed (verifier b126, log 17424): holding the model fixed and editing docs compares no scaffold edit with a weight edit; statement unchanged
 - 2026-11-18 b150: refined with the RSI-Flow repo study; statement unchanged
 - 2026-11-18 c: scaffold-self-improvement-varies-by-task demoted to finding scaffold-self-improvement-varies-by-task, attached here (A measured result ("gain on multi-step coding tasks yet give little on reasoning benchmarks") that limits the scaffold lever improve-scaffold-before-weights prefers; it decides no choice itself.)
+- 2026-11-23 b181: refined with the DSPy repo study (cost reason; plateau and tunable-model conditions for switching); statement unchanged

@@ -19,6 +19,7 @@ Do not stop a live run on a predicted failure to cold-restart it; within a hard 
 - notes/items/gh-championswimmer-pi-subagent-manager.md: interrupted child agents come back paused, never auto-restarted, and report-only timeouts wake the parent without killing the child (unmeasured)
 - notes/items/nullprogram-com-blog-2026-10-31.md: when a response breaks after text has streamed, Prospero keeps the partial text and tells the agent to continue (unmeasured)
 - notes/items/anthropic-com-engineering-multi-agent-research-system.md: errors compound in stateful agent runs, so a failed run resumes from a checkpoint instead of restarting (unmeasured)
+- sources/repos/NousResearch__hermes-agent.md: a 300 s, later 600 s, wall-clock cap on sub-agents was dropped as it killed busy children mid-task; an idle child is warned once, at about 80% of its idle window, to return its summary (unmeasured)
 
 ## History
 - 2026-11-16 b10: created from the continue-or-restart paper; wasted-model-calls is the closest hub
@@ -39,3 +40,4 @@ Do not stop a live run on a predicted failure to cold-restart it; within a hard 
 - 2026-11-17 f-b75: most-agent-failures-sudden detached (verifier b75, log 11554): it has no continue-versus-restart arm; statement unchanged
 - 2026-11-17 b118: refined with the pi-subagent-manager repo study; statement unchanged
 - 2026-11-17 f-b118: pi-subagent-manager repo line removed (verifier b118: the b14 note line already records the same report-only timeouts); statement unchanged
+- 2026-11-23 b181: refined with the Hermes Agent repo study; statement unchanged

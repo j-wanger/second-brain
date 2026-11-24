@@ -20,6 +20,7 @@ Pre-deployment evals do not show how much autonomy people actually give agents o
 - sources/repos/Arize-ai__phoenix.md: tools emit an approval marker and a deterministic code evaluator scores each manual accept or reject per tool span, excluding automatic accepts (unmeasured)
 - sources/repos/FailproofAI__failproofai.md: messages people type to agents are scored for correcting, frustrated or doubtful signals and flagged at 35 of 100; scheduled, injected, sub-agent and scripted prompts are not scored (unmeasured)
 - sources/repos/SALT-NLP__SWE-chat.md: labels each real session by the agent-authored share of committed code, computed from commits: 0% human-only, 99% or more agent-only, otherwise collaborative
+- sources/repos/Aider-AI__aider.md: counts each release's new source-code lines by git blame, crediting the agent when a commit subject starts 'aider:' or carries a co-authored-by aider trailer; docs and prompt files excluded (unmeasured)
 
 ## History
 - 2026-11-17 b76: created from Anthropic's Measuring AI agent autonomy in practice; no idea covered field measurement of oversight
@@ -27,3 +28,4 @@ Pre-deployment evals do not show how much autonomy people actually give agents o
 - 2026-11-17 b93: refined, Implementations line from the failproofai repo study
 - 2026-11-17 b103: refined with the SWE-chat repo study; statement unchanged
 - 2026-11-19 b175: overlaps relation to close-the-production-loop added, the other side of the new idea's overlap; statement unchanged
+- 2026-11-23 b181: refined with the aider repo study (release authorship share from git attribution); statement unchanged

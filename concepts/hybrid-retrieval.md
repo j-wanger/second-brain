@@ -66,3 +66,4 @@ Rank stored items by several signals at once (keyword match, embedding similarit
 - 2026-11-23 b177: best-retriever-flips-by-task-family, seven-retrievers-jointly-missed-few (evidence+), graph-expansion-lowered-bm25-recall (evidence-) and bm25-dense-fusion-traded-recall-for-mrr (mixed) attached from Agent Retrieval Bench; statement unchanged
 - 2026-11-23 b177: rrf-of-reranker-and-first-pass-lowered-recall, hybrid-trailed-bare-vector-on-concepts (evidence-) and typed-links-beat-grep-on-multi-hop (evidence+) attached from gbrain; statement unchanged
 - 2026-11-23 f-b177: rrf-of-reranker-and-first-pass-lowered-recall (evidence-) detached and moved to the technique position-aware-rerank-blend (verifier b177, log 23115): a reranker reading first-pass candidates is not an independent signal of the kind this idea names; statement unchanged
+- 2026-11-23 b181: lesson-recall-gap-in-paraphrase-class attached as evidence+ from the KiroCrew repo study; statement unchanged

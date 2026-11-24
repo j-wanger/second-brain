@@ -19,6 +19,7 @@ Limiting agent lanes in flight can help through queueing at shared constraints, 
 - sources/repos/BretFisher__agent-concurrency.md: agents open stacked PRs faster than CI finishes, so a 10-PR stack runs 10 copies of one workflow; the action cancels runs on lower PRs to cut queueing (unmeasured)
 - sources/repos/mikolalysenko__instant-factory.md: in one agent factory CI capacity and GitHub reliability bounded output; running agents more often only grew the queue of issues and PRs (unmeasured)
 - sources/repos/peteromallet__desloppify.md: run review subagents in waves of 3-5 and retry only failed batches; launching 20+ at once can exhaust API quota and return nothing usable (unmeasured)
+- sources/repos/VectorSpaceLab__AgentSWE.md: live runs per host are capped at 4 by default because more concurrent runs created enough per-case Docker networks to trigger a udevd storm (unmeasured)
 
 ## History
 - 2026-11-16 b48: created from a note on the BBC Worldwide lean case study; no idea covered how many agent lanes to run at once; no hub fits (closest wasted-model-calls), added to the work-split-across-agents proposal
@@ -29,3 +30,4 @@ Limiting agent lanes in flight can help through queueing at shared constraints, 
 - 2026-11-18 f-b142: verifier b142 (log 19295): Implementations line from the instant-factory repo study, moved from review-only-the-anomalies; statement unchanged
 - 2026-11-18 b149: refined with the Desloppify repo study; statement unchanged
 - 2026-11-18 b156: admit-by-model-on-shared-router (technique) attached from the Prospero repo study; statement unchanged
+- 2026-11-23 b181: refined with the AgentSWE repo study; statement unchanged

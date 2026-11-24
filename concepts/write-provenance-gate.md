@@ -84,3 +84,4 @@ Record where each memory entry came from. Accept writes only from trusted source
 - 2026-11-16 p: owner accepted proposal write-provenance-gate@b126; statement replaced
 - 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed
 - 2026-11-23 b180: demoted-quotes-became-memory (evidence+) attached from gbrain (removal lens); statement unchanged
+- 2026-11-23 b181: remembered-framing-kept-wrong-memory attached as evidence+ from the admit-only-what-rederives repo study; statement unchanged

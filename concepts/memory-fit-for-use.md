@@ -31,6 +31,7 @@ A stored memory is valid for a query only if it is current, true and applies to 
 - sources/repos/getzep__graphiti.md: the contradiction prompt forbids marking a fact contradicted unless the new fact explicitly makes it false, never from recency, dates or status-update headings alone (unmeasured)
 - sources/repos/getzep__graphiti.md: a planned or promised future fact is valid from the statement's reference time, and a soft deadline is not an invalidation time (unmeasured)
 - sources/repos/rsi-gear__gear.md: evolved workflow guidance reconciles instructions by authority, applicability, effective date and explicit supersession, so a newer message does not automatically override the controlling procedure or user constraints (unmeasured)
+- sources/repos/avtak__divan.md: the deadlines file holds only absolute dates, never a countdown, since 'tomorrow' is true for one day; a session-start hook computes today, tomorrow, in N days or overdue fresh (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from MemConflict as the general case of drop-stale-before-exposure, which covers only true updates
@@ -62,3 +63,4 @@ A stored memory is valid for a query only if it is current, true and applies to 
 - 2026-11-18 c: reverify-memory-by-drift-and-cost demoted to technique reverify-memory-by-drift-and-cost, attached here ('Re-check a remembered fact before using it when it is likely to drift and cheap to verify' is how to test the 'current' condition in 'a stored memory is valid for a query only if it is current, true and applies'.)
 - 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed
 - 2026-11-23 b178: timeless-contradiction-judge-flagged-updates (evidence+) attached from the gbrain repo study; statement unchanged
+- 2026-11-23 b181: refined with the divan repo study; statement unchanged

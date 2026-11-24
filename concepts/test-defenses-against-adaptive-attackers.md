@@ -34,3 +34,4 @@ Judge a defense against injection, jailbreaks or sandbox escape by an attacker w
 - 2026-11-17 b92: refined with the PBT-Bench repo study; statement unchanged
 - 2026-11-18 b135: refined with the cc-safety-net repo study; statement unchanged
 - 2026-11-18 b149: syntax-allow-list-evaluator-escaped (evidence+) attached from the benchmark-test-weakening repo study; statement unchanged
+- 2026-11-23 b181: signed-memory-lineage-zero-asr-finite-harness attached as evidence+ from the gh-cao repo study; statement unchanged

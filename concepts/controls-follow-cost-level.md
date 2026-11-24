@@ -38,3 +38,4 @@ Control an agent action by its cost level. Irreversible actions, so classed by a
 - 2026-11-19 f-b173: spec-harness Implementations line removed: the rule is already stored as technique gate-admission-four-questions, not attached here since its real-failure condition gates guards on past incidents, not cost level (verifier b173, log 23001)
 - 2026-11-19 f-b173: trial priority stays a Note here, not its own idea (owner ruling 2026-11-19; verifier b173, missed item)
 - 2026-11-19 f-b173: fixed-boundary relation reason no longer claims most actions run inside a fixed boundary (not decided by the owner)
+- 2026-11-23 b181: models-misjudged-own-command-risk attached as evidence+ from the ClayBuddy repo study; statement unchanged

@@ -19,6 +19,9 @@ Input sent to an agent while it works is either steered into the running turn at
 - sources/repos/langchain-ai__open-swe.md: follow-ups and event notes wait in a thread inbox read before each model call; they stay owed until the run confirms the call went ahead, so a run that ends first leaves them for the next (unmeasured)
 - sources/repos/langchain-ai__open-swe.md: an explicit mention interrupts the current run, while untagged follow-ups and automation notifications enqueue behind it (unmeasured)
 - sources/repos/omnara-ai__omnara.md: input to a busy agent is queued for new work or steered in at the next model call ahead of queued input; at most 50 pending, with subagent and process notices exempt (unmeasured)
+- bound: sources/repos/NousResearch__hermes-agent.md: a gateway steer missing its window returns rejected, never queued (unmeasured)
+- bound: sources/repos/openclaw__openclaw.md: a steer past its 120-second deadline is requeued only if proven unconsumed, else not replayed; another person's steer can act with the turn owner's permissions, so an option queues it under its sender (unmeasured)
+- bound: sources/repos/qybaihe__mu.md: in one hive run, peer messages steered into sub-agents re-woke finished ones, one report became an 'Acknowledged' line and another ran 3 extra rounds; delivery moved to an inbox released only at turn ends with tool calls
 
 ## History
 - 2026-11-17 f-b97: created (verifier b97, log 14120): steering input into the running turn is what deliver-messages-when-agent-idle forbids, so steer-or-queue-never-drop could not be its technique; new idea under work-split-across-agents with a contrasts relation
@@ -28,3 +31,6 @@ Input sent to an agent while it works is either steered into the running turn at
 - 2026-11-18 b137: refined with the open-swe repo study (inbox); statement unchanged
 - 2026-11-18 b137: refined with the open-swe repo study (urgency routing); statement unchanged
 - 2026-11-18 b145: refined with the Omnara repo study; statement unchanged
+- 2026-11-23 b181: bound line from the Hermes Agent repo study (a late gateway steer is rejected to the caller, not queued); statement unchanged
+- 2026-11-23 b181: bound line from the OpenClaw repo study (replay only a provably unconsumed steer; steering by a non-owner); steer-skips-unstarted-tool-tail attached as technique; statement unchanged
+- 2026-11-23 b181: bound line from the mu repo study (a final turn is not a safe point to steer into); statement unchanged

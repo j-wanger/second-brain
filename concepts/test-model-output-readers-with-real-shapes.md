@@ -21,6 +21,7 @@ Code that consumes model output is a large, weakly tested share of agent harness
 - sources/repos/skillberry-ai__cap-evolve.md: optimizer code parsing tool returns assumed the original shape, so a candidate that changed it produced phantom defects (unmeasured)
 - sources/repos/slopus__happy.md: real captured fixtures, never hand-edited (unmeasured)
 - sources/repos/review-bench__ReviewBench.md: an agent contract says to cap findings and check the model's JSON reply parses before exiting; truncation lost one pull request (unmeasured)
+- sources/repos/kirodotdev__KiroCrew.md: each frame-replay fixture is marked live or synthesized, since a synthesized one only locks dispatch against refactoring and does not prove the backend emits those shapes; an adapter version bump fails a pin test until re-captured (unmeasured)
 
 ## History
 - 2026-11-16 b42: created from the LLM-dependent harness testing paper as a child of answers-code-reads-go-through-typed-tools (adds: how to test the reading code, with contract-faithful fakes)
@@ -38,3 +39,4 @@ Code that consumes model output is a large, weakly tested share of agent harness
 - 2026-11-18 b156: Implementations line from the Happy repo study; statement unchanged
 - 2026-11-18 f-b152: Implementations line from the ReviewBench repo study (verifier b152 missed item, log 20327): the agent-contract advice to cap findings and check the model's JSON parses was folded into another line's quote and never stored; statement unchanged
 - 2026-11-18 f-b138: langfuse__langfuse line moved to the new idea dry-run-without-the-model (verifier b138, log 18854): the source emits synthetic output, so it does not show fakes keeping real response shapes
+- 2026-11-23 b181: refined with the KiroCrew repo study; statement unchanged
