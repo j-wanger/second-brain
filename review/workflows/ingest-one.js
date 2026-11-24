@@ -1,0 +1,21 @@
+export const meta = {
+  name: 'ingest-one',
+  description: 'Ingest one preregistered batch: resolve and close, two independent verifiers, merge, fix. args: {batch, sources}',
+  phases: [{ title: 'Resolve' }, { title: 'Verify' }, { title: 'Fix' }],
+}
+const ROOT = '/Users/jwang/second-brain'
+const B = args.batch
+const SRC = args.sources
+const OUT = { type: 'object', properties: { report: { type: 'string' }, new_ideas: { type: 'array', items: { type: 'string' } }, commit: { type: 'string' }, lint_ok: { type: 'boolean' } }, required: ['report', 'new_ideas', 'commit', 'lint_ok'] }
+const VOUT = { type: 'object', properties: { counts: { type: 'string' }, report: { type: 'string' } }, required: ['counts', 'report'] }
+phase('Resolve')
+const r = await agent(`You are the resolver (ingest agent) for batch ${B} in the main store, working directory ${ROOT}. Follow PROCESS.md exactly. Extraction files: extract/${B}/ (one per source); manifest runs/${B}.json; process its sources in order; every source needs at least one log line with batch "${B}".
+${SRC} Decide by PROCESS.md: a condition under which a rule changes is usually a bound or mixed evidence on the idea that states it; a mechanism is a technique; a measured result is its own finding.
+Lessons from this week's verifiers: a finding's name AND statement keep every scope qualifier the source gives (model, task set, runs, product) and every hedge ("can", "in our setting"); names were the most common error; a caveat names which number it hedges; never attach an item that fits only by widening an idea's scope: hold it with a store_gap.
+If you create a new idea, list its slug in new_ideas (do not edit decisions/; the orchestrator places it). Run ./sb lint --agent after each source; finish with zero errors in store paths. Do not run git and do not edit scripts/, site/, decisions/ or review/. When done, run: ./sb batch close ${B} "<one-line report>" and return its commit and lint_ok. report: counts and judgement calls a verifier may question.`, { label: `resolve ${B}`, phase: 'Resolve', schema: OUT })
+phase('Verify')
+const vp = k => `You are the verifier for batch ${B}. Working directory ${ROOT}. Follow VERIFY.md exactly for batch ${B}. Find its ingest commit: git log --format='%h %s' | grep '${B}: ingest' | head -1; judge by git show of it and read files as of it. ${SRC} Judge against the source notes; do not fetch the web. Check finding names as well as statements for dropped scope qualifiers and hedges. Cite log_line as the line number in log.jsonl now. Write only review/verify-${B}.${k}.jsonl. Do not run git commands that change anything. counts: "correct/wrong/unclear".`
+const [v1, v2] = await parallel([() => agent(vp(1), { label: `verify ${B} #1`, phase: 'Verify', schema: VOUT }), () => agent(vp(2), { label: `verify ${B} #2`, phase: 'Verify', schema: VOUT })])
+phase('Fix')
+const f = await agent(`You are the fix agent for batch ${B} in the main store, working directory ${ROOT}. First run: ./sb batch vmerge ${B}. Then follow FIX.md exactly over review/verify-${B}.jsonl: fix every "wrong", log with batch "f-${B}" via ./sb log; settle "unclear" ones a source read can settle (sources are notes in sources/; do not fetch the web); leave owner rulings and say why. Run ./sb lint and finish with zero errors. Do not run git; do not edit scripts/, site/ or decisions/. Then run: ./sb batch fix ${B} "<one-line report>" and return its commit and lint_ok. new_ideas: any idea you created (usually none).`, { label: `fix ${B}`, phase: 'Fix', schema: OUT })
+return { resolve: r, verify: [v1, v2], fix: f }
