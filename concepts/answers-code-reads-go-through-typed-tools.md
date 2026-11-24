@@ -154,3 +154,4 @@ When code consumes an agent's short answer (a verdict, a question with options),
 - 2026-11-18 f-b136: langchain-ai__agent-inbox line removed (verifier b136, log 18737): the b72 note line already holds the same typed response contract
 - 2026-11-19 f-owner: lens recheck 2026-11-19 (exp-verifier-lenses-fresh, log 21267): child-told-final-message-is-return-value (technique) moved here from keep-loaded-context-small, scoped as the text route for schema-less children that the tintinweb line files as the case to avoid; statement unchanged
 - 2026-11-16 p: owner accepted proposal answers-code-reads-go-through-typed-tools@f-b87; statement replaced
+- 2026-11-23 b177: native-tool-calls-beat-text-actions (evidence+) attached from SimGlot; statement unchanged

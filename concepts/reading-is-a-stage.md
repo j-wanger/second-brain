@@ -47,3 +47,5 @@ Retrieving the right item does not mean using it: irrelevant neighbours can misl
 - 2026-11-18 b160: Implementations line from the qmd repo study; statement unchanged
 - 2026-11-16 p: owner accepted proposal reading-is-a-stage@f-b158; statement replaced
 - 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed
+- 2026-11-23 b177: hybrid-memory-low-precision-fewer-repeats (mixed) attached from DreamBench-SWE; statement unchanged
+- 2026-11-23 b177: reader-wrong-with-complete-evidence (evidence+) attached from gbrain; statement unchanged

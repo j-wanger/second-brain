@@ -69,3 +69,4 @@ When instruction files, or an instruction file and the existing code, can confli
 - 2026-11-18 f-b135: kenryu42__cc-safety-net line removed (verifier b135, log 18600): a code guard merging user and project policy files is not instruction files loaded into one context (precedent f-b121)
 - 2026-11-16 p: owner accepted proposal state-precedence-between-instruction-files@b52; statement replaced
 - 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed
+- 2026-11-23 b177: judge-rubric-scale-beat-system-prompt (mixed) attached from agent-eval-harness; statement unchanged

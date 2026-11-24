@@ -104,3 +104,5 @@ Report a result per question or task class, not as one combined score. Weights a
 - 2026-11-17 f-b125: verifier b125 (log 17390): tinyBenchmarks repo line removed; the balancing weights are already stored from this repository on anchor-items-by-clustering, and equal subject weighting is not the combined score this idea warns against; statement unchanged
 - 2026-11-17 b134: refined with the agentsview repo study; statement unchanged
 - 2026-11-18 b164: refined with the mergetrain repo study; statement unchanged
+- 2026-11-23 b177: best-retriever-flips-by-task-family (evidence+) attached from Agent Retrieval Bench; statement unchanged
+- 2026-11-23 b177: reflection-memory-led-only-on-clean-starts (evidence+) attached from DreamBench-SWE; statement unchanged

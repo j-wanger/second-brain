@@ -11,3 +11,4 @@ A pre-tool hook denies the first edit of each file and the first shell command u
 
 ## History
 - 2026-11-17 b110: created from the ECC repo study
+- 2026-11-23 b177: reworked-fact-gate-asked-fewer-irrelevant (finding) attached to this technique

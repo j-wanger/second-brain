@@ -18,3 +18,4 @@ Reduce bulky tool output or raw input, such as a log, data array, web page or im
 ## History
 - 2026-11-19 b169: created by the catch-all consolidation of keep-loaded-context-small (review/consolidate/keep-loaded-context-small.json): per-call reduction of bulky input is not what is loaded every turn (verifier b162), and no idea held it; admission rechecked
 - 2026-11-19 f-b169: verifier b169 (log 22530): kept as its own idea (admission passes); resolved as partial: overlaps relation added to model-history-changed-only-where-content-enters on both files; statement unchanged
+- 2026-11-23 b177: trimming-low-score-blocks-non-inferior and autocut-halved-window-lost-multi-session (mixed) attached from gbrain; statement unchanged

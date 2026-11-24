@@ -26,3 +26,4 @@ Applied to evals where true labels are costly: score every item with a cheap sur
 - 2026-11-17 b78: refined with prediction-powered inference (Science 2023), the general case of CELEUS; statement reworded to name random gold sampling and a judge, since targeted sampling is CELEUS's variant; ppi-mean-with-tuned-weight and ppi-budget-planner (technique), ppi-intervals-held-coverage (evidence+) attached
 - 2026-11-17 b78: overlaps relation from the new idea anchor-subset-predicts-full-eval
 - 2026-11-17 b110: refined with ppi_py repo study (another implementation)
+- 2026-11-23 b177: model-severity-labels-skewed-low (evidence+) attached from ReviewBench; statement unchanged

@@ -8,6 +8,8 @@ Across 18 cells, reflection from one cached sample gave mean change −2.66 and 
 
 ## Sources
 - sources/repos/microsoft__SkillOpt.md: docs/sleep/RESULTS.md; reflection relies on contrast between independent rollouts; the authors treat gaps under about 1.5 points as noise
+- sources/repos/microsoft__SkillOpt.md: the worst cell alone: with diverse rollouts the same gate-free cell went 0.554 to 0.586 (+2.7) instead of 0.554 to 0.026; one cell, single seed
 
 ## History
 - 2026-11-18 b141: created from the SkillOpt repo study
+- 2026-11-23 b177: Sources line from the SkillOpt note's measurement items (the worst cell fixed); statement unchanged

@@ -168,3 +168,4 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - 2026-11-18 b160: Implementations line from the narc repo study; statement unchanged
 - 2026-11-18 b163: refined with a second code-review-benchmark (withmartian) repo study; statement unchanged
 - 2026-11-18 f-b159: verifier b159 (log 21169): sources/repos/terzioglub__invoices-api.md line removed: a prompt requiring input, path and harm before a finding does not realize counting unacted findings per check; it realizes material-finding-test-for-reviewer, which is at its body cap, so the instance is left unstored (store_gap); statement unchanged
+- 2026-11-23 b177: replayed-rule-change-cut-false-steers (evidence+) attached from pi-warden; statement unchanged

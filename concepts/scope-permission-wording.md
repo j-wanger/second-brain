@@ -30,3 +30,4 @@ State exactly which actions need approval. Vague wording such as "some actions n
 - 2026-11-18 f-b158: verifier b158 (log 20971): microsandbox AGENTS.md line moved here from flag-unrequested-changes, as was done for StrictDoc's equivalent line; statement unchanged
 - 2026-11-18 f-b160: verifier b160 (log 21312): the mewt line said the guidelines name one action that needs asking; the note names two (schema changes and deleting todo files), line corrected; statement unchanged
 - 2026-11-18 f-b160: refined with the coop repo study (missed item, verifier b160): an exact list of the changes that need approval; statement unchanged
+- 2026-11-23 b177: bare-continue-nudge-passed-sign-off and scoped-escalation-clause-fixed-done-branch (evidence+) attached from turnstone-memory; statement unchanged

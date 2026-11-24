@@ -248,3 +248,4 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - 2026-11-18 f-b152: verifier b152 (log 20266): the same repository's same claim is already cited on this item: notes/items/gh-resharma-contextcov.md already records the broken-parser check reported skipped; reSHARMA__ContextCov line removed; statement unchanged
 - 2026-11-18 f-b152: verifier b152 (log 20296): the same repository's same claim is already cited on this item: notes/items/gh-reticlehq-reticle.md already records the yes/no/unknown verdicts; the cheaper-change rule is not about unsettled cases; reticlehq__reticle line removed; statement unchanged
 - 2026-11-23 b178: refined with OpenSpec's dropped heading-only removal check (removal lens, the case to avoid); statement unchanged
+- 2026-11-23 b177: duplicate-judge-misses-were-deferrals (evidence+) attached from gbrain; statement unchanged

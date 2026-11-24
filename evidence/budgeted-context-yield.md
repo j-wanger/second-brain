@@ -11,3 +11,4 @@ Render each ranked file as a path header plus content, pack greedily by rank und
 
 ## History
 - 2026-11-17 b124: created from the Agent Retrieval Bench repo study
+- 2026-11-23 b177: recall-missed-budgeted-yield-gap (finding) attached to this technique

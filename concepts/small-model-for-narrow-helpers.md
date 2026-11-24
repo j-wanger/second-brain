@@ -53,3 +53,4 @@ A helper doing one narrow job for a main agent, such as returning the line range
 - 2026-11-18 b152: trained-small-flagger-beat-prompted-base (evidence+ and evidence-) attached from the Governance-Agents repo study; statement unchanged
 - 2026-11-18 c: cheapen-mechanics-not-judgment demoted to technique cheapen-mechanics-not-judgment, attached here ("Applied to cutting cost: move to a cheaper model only mechanical decisions" is the criterion for carrying out small-model-for-narrow-helpers's "Size models per role"; the per-role sizing choice is decided by the parent.)
 - 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed
+- 2026-11-23 b177: table-repair-false-accepts-by-model (mixed) attached from gbrain; statement unchanged

@@ -366,3 +366,4 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-23 b178: refined with pi-subagents' dropped in-context package recommendations (removal lens, the case to avoid); statement unchanged
 - 2026-11-23 b178: trimmed-subagent-schema-cut-13-percent (evidence+) attached from the pi-subagents repo study; statement unchanged
 - 2026-11-23 b178: bounded with Reticle's dropped unadvertised capabilities tool (removal lens); statement unchanged
+- 2026-11-23 b177: grouped-skill-index-beat-flat-list (mixed) attached from gbrain; statement unchanged

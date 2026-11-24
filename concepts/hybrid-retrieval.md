@@ -63,3 +63,5 @@ Rank stored items by several signals at once (keyword match, embedding similarit
 - 2026-11-18 b165: Implementations line from the claude-context repo study; statement unchanged
 - 2026-11-16 p: owner accepted proposal hybrid-retrieval@b102; statement replaced
 - 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed
+- 2026-11-23 b177: best-retriever-flips-by-task-family, seven-retrievers-jointly-missed-few (evidence+), graph-expansion-lowered-bm25-recall (evidence-) and bm25-dense-fusion-traded-recall-for-mrr (mixed) attached from Agent Retrieval Bench; statement unchanged
+- 2026-11-23 b177: rrf-of-reranker-and-first-pass-lowered-recall, hybrid-trailed-bare-vector-on-concepts (evidence-) and typed-links-beat-grep-on-multi-hop (evidence+) attached from gbrain; statement unchanged

@@ -116,3 +116,4 @@ When an agent fails, check first whether it found the needed information and the
 - 2026-11-18 b155: retrieval-metrics-rose-reward-barely-moved (evidence+) attached from the engineering-reliable-coding-agents repo study; statement unchanged
 - 2026-11-18 b158: StrictDoc check-in line added; statement unchanged
 - 2026-11-18 f-b137: Implementations line from the skills-benchmarks repo study (verifier b137, log 18827), moved from plant-convention-classify-by-code
+- 2026-11-23 b177: reader-wrong-with-complete-evidence (evidence+) attached from gbrain; statement unchanged

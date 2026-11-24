@@ -73,3 +73,4 @@ In retrieval, return the raw text. Summaries and extracted facts lose informatio
 - 2026-11-18 f-b136: kunchenguid__backpass distill.js line removed (verifier b136, log 18708): the earlier note line already holds code distillation with the raw path appended
 - 2026-11-18 f-b136: kunchenguid__backpass reduction-claim line removed (verifier b136, log 18709): the earlier note line already records the unverified 96-99% claim
 - 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed
+- 2026-11-23 b177: raw-memory-led-synthesis-pilot (evidence+) attached from DreamBench-SWE; statement unchanged

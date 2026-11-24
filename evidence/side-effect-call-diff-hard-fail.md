@@ -13,3 +13,4 @@ Without a model, diff the multiset of non-read tool calls between a recorded run
 ## History
 - 2026-11-17 b68: created from Ratchet
 - 2026-11-18 b138: Sources line from the Ratchet repo study; statement unchanged
+- 2026-11-23 b177: level0-diff-off-left-recall-unchanged (finding) attached to this technique

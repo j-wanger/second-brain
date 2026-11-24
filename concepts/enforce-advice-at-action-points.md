@@ -355,3 +355,4 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - 2026-11-18 b160: Implementations line from the trailofbits mewt repo study; statement unchanged
 - 2026-11-18 b161: refined with the revdiff repo note; statement unchanged
 - 2026-11-18 b165: Implementations line from the claude-context repo study; statement unchanged
+- 2026-11-23 b177: guard-pooled-no-clear-gain-over-prose (evidence-), guard-halved-violations-on-one-model, weak-model-guard-gain-with-noisy-steers and early-guard-batches-split-by-model (mixed) attached from pi-warden; statement unchanged

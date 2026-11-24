@@ -112,3 +112,4 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 
 ## History
 - 2026-11-18 c: demoted from idea small-always-loaded-layer: owner accepted in chat 2026-11-18 (consolidation, governing-level test)
+- 2026-11-23 b177: compressed-index-needs-drill-down-prompt (finding) attached to this technique

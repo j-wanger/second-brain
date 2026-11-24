@@ -16,3 +16,4 @@ Before reporting or comparing a score, write down its definition: what is counte
 
 ## History
 - 2026-11-19 b169: created by the catch-all consolidation of check-the-scoring-instrument (review/consolidate/check-the-scoring-instrument.json): a definition chosen differently, not code failing silently, moves these numbers; admission rechecked
+- 2026-11-23 b177: token-and-dollar-memory-cost-disagreed (evidence+) attached from DreamBench-SWE; statement unchanged

@@ -30,3 +30,5 @@ If an eval environment also offers an easier route to the goal than the skill it
 - 2026-11-18 b145: refined with the AgentCompass repo study; statement unchanged
 - 2026-11-18 f-b145: open-compass__AgentCompass line removed (verifier b145, log 19588): the codebook labels detected hacks after a run, part of the detector already held from the SWE-Bench Pro Verified paper; it closes no route
 - 2026-11-18 b155: retrieval-reward-f1-by-default and flag-tool-reaching-oracle-backend (technique) attached from the codeprobe repo study; statement unchanged
+- 2026-11-23 b177: recall-heavy-traps-favoured-verbatim-memory (evidence+) attached from DreamBench-SWE; statement unchanged
+- 2026-11-23 b177: answer-id-leak-moved-one-question (mixed) attached from gbrain; statement unchanged

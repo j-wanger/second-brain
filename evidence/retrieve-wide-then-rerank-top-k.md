@@ -11,3 +11,4 @@ Let a first-stage retriever return candidates, then re-score only the top k by f
 
 ## History
 - 2026-11-17 b116: created from the BEIR repo note
+- 2026-11-23 b177: llm-rerank-of-lexical-shortlist-lifted-mrr (finding) attached to this technique

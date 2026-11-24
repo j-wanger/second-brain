@@ -11,3 +11,4 @@ Before calling a replay difference a regression, search for up to four volatile 
 
 ## History
 - 2026-11-18 b138: created from the Ratchet repo study
+- 2026-11-23 b177: drift-check-off-raised-recall-and-false-blocks (finding) attached to this technique
