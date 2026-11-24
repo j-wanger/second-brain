@@ -32,6 +32,7 @@ Applied to the tool set: offer a few tools, each matching a task the agent does,
 - sources/repos/akitaonrails__ai-memory.md: lessons drawn from earlier memory systems' trackers: 50+ tool-server tools burn context and confuse agents (unmeasured)
 - sources/repos/kirodotdev__KiroCrew.md: a conductor that only analyzes, dispatches and organizes mounts only the platform's own servers and named skills; every new server or skill goes to workers (a design decision, unmeasured)
 - sources/repos/skillberry-ai__cap-evolve.md: pitfalls.md: when an agent analyzes but never calls the write tool, move the action into a composite write tool and remove the raw primitives, since a wrapper beside its primitive leaves the failing path open (unmeasured)
+- sources/web/engineering-atspotify-com-2025-11-context-engineering-background-coding-agents-p.md: a background migration agent is kept to very few tools and hooks, since each tool adds a dimension of unpredictability; git is exposed only as chosen subcommands, never push (unmeasured)
 
 ## History
 - 2026-11-16 b49: created from Anthropic's writing-tools post as a child of tool-interface-is-context
@@ -59,3 +60,4 @@ Applied to the tool set: offer a few tools, each matching a task the agent does,
 - 2026-11-18 b156: Implementations line from the cap-evolve repo study; statement unchanged
 - 2026-11-18 f-old: persistent-human-tool-test (technique) attached from the grep-vs-embeddings note (verifier b5, missed); statement unchanged
 - 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed
+- 2026-11-24 b185: refined with Spotify's background-agent context-engineering post; statement unchanged

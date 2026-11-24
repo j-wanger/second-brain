@@ -20,6 +20,7 @@ Choose a work mode by asking in order: is the premise right, can code do it, can
 
 ## Implementations
 - sources/owner/2026-11-19-choosing-the-work.md: owner decision setting the question order, checkability at the cost level as the gate on delegation, judging a mode by rework and escaped defects, no work reserved for the owner, and when a standing loop goes up or down (owner-signed policy)
+- sources/web/cognition-com-blog-devin-annual-performance-review-2025.md: agent suits upfront-scoped, verifiable tasks (vendor, unmeasured)
 
 ## Notes
 - Modes, lowest to highest: do not do it; code; assist (the person stays the author); delegate (end to end behind checks, the person reviews results); standing loop (no per-task review).
@@ -32,3 +33,4 @@ Choose a work mode by asking in order: is the premise right, can code do it, can
 - 2026-11-19 b174: created from the owner's choosing-the-work decision record; the loop promotion and demotion rule kept in Notes, since it only refines when the top rung applies
 - 2026-11-19 f-b174: overlaps relation to cost-beside-accuracy removed (the owner did not decide that running cost is part of choosing a mode)
 - 2026-11-19 b175: open note on the person's understanding replaced by the owner's decision in the production-loop record: the knowledge store is the learning channel, so the work policy need not protect understanding
+- 2026-11-24 b185: experienced-developers-kept-control-of-agents and staff-fully-delegated-a-small-share attached (evidence+); refined with Cognition's Devin annual review; statement unchanged
