@@ -116,6 +116,7 @@ details summary { cursor: pointer; font-family: var(--f-mono); font-size: 10.5px
   .controls { order: 4; gap: 6px 10px; } .controls > span:first-child { display: none; }
   .progress { order: 2; margin-left: auto; }
   .tomap { display: inline-flex !important; }
+  .app.v-themes .controls { display: none; }  /* colour and layer controls act on the graph only; on a phone they push the reading below the fold */
 }
 .tomap { display: none; position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; margin: -6px 0 10px; font: 500 12.5px var(--f-body); padding: 6px 12px; border-radius: 6px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
@@ -157,6 +158,24 @@ details summary { cursor: pointer; font-family: var(--f-mono); font-size: 10.5px
 .reader a.cite.signed { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
 .reader .back { font: 500 13px var(--f-body); background: none; border: 0; color: var(--accent); cursor: pointer; padding: 0; }
 .reader .hist { font: 11px var(--f-mono); color: var(--ink-3); margin-top: 30px; border-top: 1px solid var(--line); padding-top: 10px; }
+/* Decisions view (FRAMEWORK 8d): the opening page, one short section per theme, one row per decision */
+.reader .dl { max-width: 760px; margin: 0 auto; }
+.reader .dl > h1 { font: 500 28px/1.15 var(--f-display); margin: 4px 0 6px; letter-spacing: -.015em; }
+.reader .dsum { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font: 12.5px var(--f-mono); color: var(--ink-2); margin: 0 0 22px; font-variant-numeric: tabular-nums; }
+.reader .dsum b { font-weight: 500; color: var(--ink); }
+.reader .dsec { margin: 0 0 24px; }
+.reader .dsec h2 { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font: 500 19px/1.25 var(--f-display); margin: 0 0 4px; letter-spacing: -.01em; }
+.reader .dsec h2 small { font: 11px var(--f-mono); color: var(--ink-3); white-space: nowrap; letter-spacing: 0; }
+.reader .drow { display: block; width: 100%; box-sizing: border-box; text-align: left; font: inherit; color: var(--ink); background: none; border: 0; border-top: 1px solid var(--line); padding: 10px 6px; cursor: pointer; overflow-wrap: anywhere; }
+.reader .drow:hover { background: var(--panel); }
+.reader .drow .dq { display: block; font-size: 12px; line-height: 1.4; color: var(--ink-3); }
+.reader .drow .dp { display: block; font-size: 15px; line-height: 1.45; margin: 2px 0 6px; }
+.reader .drow .dm { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font: 11px var(--f-mono); color: var(--ink-3); }
+.reader .st { font: 500 10.5px var(--f-mono); padding: 1px 6px; border-radius: 4px; border: 1px solid var(--line); color: var(--ink-2); white-space: nowrap; }
+.reader .st.agreed { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
+.reader .st.reworded { color: var(--read); border-color: var(--read); }
+.reader .st.open { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 50%, var(--line)); }
+.reader .ebanner { font-size: 13px; color: var(--ink-2); background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--read); border-radius: 6px; padding: 7px 10px; margin: 10px 0 0; }
 .reader .qcard { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin: 0 0 14px; }
 .reader .qcard.on { border-color: var(--read); box-shadow: 0 0 0 1px var(--read); }
 .reader .qcard.done { opacity: .85; }
@@ -190,7 +209,7 @@ details summary { cursor: pointer; font-family: var(--f-mono); font-size: 10.5px
 <div class="app v-themes" id="app">
   <header>
     <h1>Concept Atlas <small id="built"></small></h1>
-    <div class="seg" role="group" aria-label="View"><button id="vThemes" class="on">Themes</button><button id="vQuestions">Questions</button><button id="vGraph">Graph</button></div>
+    <div class="seg" role="group" aria-label="View"><button id="vDecisions" class="on">Decisions</button><button id="vQuestions">Questions</button><button id="vThemes">Theme essays</button><button id="vGraph">Graph</button></div>
     <div class="search"><input id="q" type="search" placeholder="Find a concept, hub or source" autocomplete="off" aria-label="Search"><div class="results" id="results" hidden></div></div>
     <div class="controls">
       <span>Color</span>
@@ -214,7 +233,7 @@ details summary { cursor: pointer; font-family: var(--f-mono); font-size: 10.5px
       </div>
     </div>
     <aside class="sheet" id="sheet" aria-live="polite"></aside>
-    <section class="reader" id="reader" aria-label="Themes"></section>
+    <section class="reader" id="reader" aria-label="Reader"></section>
   </div>
 </div>
 
@@ -502,13 +521,15 @@ function queue() {
 // the queue item the reader is on: the open question, the open decision, or the selected node in the graph
 function curItem() {
   if (view === 'questions') return openQuestion ? 'q:' + openQuestion : null;
-  if (view === 'themes') return openDecision ? 'decision:' + openDecision : null;
+  if (view === 'themes' || view === 'decisions') return openDecision && decView === view ? 'decision:' + openDecision : null;
   return selected;
 }
+// A decision opens in the Decisions view, or inside Theme essays when the reader is in an essay; its back link returns there.
 function openItem(id) {
   if (id.startsWith('decision:')) { const d = decById.get(id.slice(9)); if (!d) return;
-    openTheme = d.theme; openDecision = d.id; setView('themes'); document.getElementById('reader').scrollTop = 0;
-    if (matchMedia('(max-width: 820px)').matches) document.getElementById('reader').scrollIntoView({ block: 'start' }); return; }
+    const v = view === 'themes' && openTheme ? 'themes' : 'decisions';
+    if (v === 'decisions' && !(view === 'decisions' && openDecision)) listScroll = readerScroll();
+    openDecision = d.id; decView = v; setView(v); toReaderTop(); return; }
   if (id.startsWith('q:')) { openQuestion = id.slice(2); setView('questions');
     const c = document.querySelector(`#reader .qcard[data-qid="${CSS.escape(openQuestion)}"]`); if (c) c.scrollIntoView({ block: 'start' }); return; }
   goNode(id);  // goNode switches to the graph first; select() alone left the Themes view showing
@@ -655,16 +676,42 @@ function select(id, pan = true) {
   if (pan && n && n.x != null) { const t = d3.zoomTransform(svg.node()); const [w, h] = size(); svg.transition().duration(400).call(zoom.translateTo, n.x, n.y); }
   if (matchMedia('(max-width: 820px)').matches && id) document.getElementById('sheet').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
-function renderAll() { paint(); renderSheet(); renderProgress(); if (view === 'themes') renderThemes(); else if (view === 'questions') renderQuestions(); }
+function renderAll() { paint(); renderSheet(); renderProgress(); renderReader(); }
+function renderReader() { if (view === 'decisions') renderDecisions(); else if (view === 'themes') renderThemes(); else if (view === 'questions') renderQuestions(); }
 
-// ---------- themes: the top layer, one reading per theme ----------
-let view = 'themes', openTheme = null, openDecision = null, openQuestion = null;
+// ---------- views: Decisions (the default), Questions, Theme essays, Graph ----------
+// openDecision is shown only in the view it was opened from (decView), so a tab switch never lands on a stale page.
+let view = 'decisions', openTheme = null, openDecision = null, decView = null, openQuestion = null, listScroll = 0;
 const THEMES = DATA.themes || [];
+const VIEW_KEY = 'atlas.view.v2';  // bumped from atlas.view: an old remembered view still opens on Decisions once
+const PHONE = () => matchMedia('(max-width: 820px)').matches;
+const readerScroll = () => PHONE() ? window.scrollY : document.getElementById('reader').scrollTop;
+function toReaderTop() { const r = document.getElementById('reader'); r.scrollTop = 0; if (PHONE()) r.scrollIntoView({ block: 'start' }); }
 function setView(v, keepView = false) {
   if (v !== 'graph') svg.interrupt();  // a pan still running when the graph is hidden computes against a 0-size box (NaN transform)
-  view = v; document.getElementById('app').classList.toggle('v-themes', v !== 'graph');  // Themes and Questions both read in the reader pane
-  for (const [id, w] of [['vThemes', 'themes'], ['vQuestions', 'questions'], ['vGraph', 'graph']]) document.getElementById(id).classList.toggle('on', v === w);
-  if (v === 'themes') renderThemes(); else if (v === 'questions') renderQuestions(); else if (!keepView) fitTo(nodes.filter(visible));
+  view = v; document.getElementById('app').classList.toggle('v-themes', v !== 'graph');  // every view but the graph reads in the reader pane
+  for (const [id, w] of [['vDecisions', 'decisions'], ['vThemes', 'themes'], ['vQuestions', 'questions'], ['vGraph', 'graph']]) document.getElementById(id).classList.toggle('on', v === w);
+  if (v !== 'graph') renderReader(); else if (!keepView) fitTo(nodes.filter(visible));
+}
+function pickView(v) {  // a tab click: remembered for the next visit; the Decisions tab from a decision page returns to the list
+  if (v === 'decisions' && view === 'decisions' && openDecision) { openDecision = null; decView = null; }
+  setView(v); try { localStorage.setItem(VIEW_KEY, v); } catch (e) {}
+}
+const DEC_CHIP = { agreed: ['agreed', 'Agreed'], reworded: ['reworded', 'Rewritten since agreed'], read: ['', 'Proposed · read'], proposed: ['', 'Proposed'] };
+function renderDecisions() {
+  const el = document.getElementById('reader');
+  const dec = openDecision && decView === 'decisions' && decById.get(openDecision);
+  if (dec) { const y = el.scrollTop; el.innerHTML = decisionHtml(dec, '← All decisions'); bindReader(el, dec); el.scrollTop = y; return; }
+  const agreedN = DECISIONS.filter(d => stateOf(d).k === 'agreed').length, qOpen = QUESTIONS.filter(q => !answerOf(q)).length, q = queue();
+  el.innerHTML = `<div class="dl"><h1>Decisions</h1>
+    <p class="dsum"><span><b>${agreedN}</b> of ${DECISIONS.length} decisions agreed</span> <span>·</span> <a class="nl" href="#" data-toq><b>${qOpen}</b> question${qOpen === 1 ? '' : 's'} open</a> ${q.length ? '<span>· <button class="next" data-start>Start reading →</button></span>' : '<span>· Nothing left to read</span>'}</p>
+    ${THEMES.filter(t => (t.decisions || []).length).map(t => `<section class="dsec" data-dtheme="${esc(t.slug)}"><h2><span>${esc(t.name)}</span><small>${t.decisions.filter(d => stateOf(d).k === 'agreed').length}/${t.decisions.length} agreed</small></h2>
+      ${t.decisions.map(d => { const [c, lab] = DEC_CHIP[stateOf(d).k] || DEC_CHIP.proposed; const n = decIdeas(d).length;
+        return `<button class="drow" data-did="${esc(d.id)}"><span class="dq">${esc(d.question)}</span><span class="dp">${esc(d.principle || d.question)}</span>
+          <span class="dm"><span class="st ${c}">${lab}</span>${d.openHtml ? '<span class="st open" title="This decision carries an open audit note">Open note</span>' : ''}<span>${n} idea${n === 1 ? '' : 's'}</span></span></button>`; }).join('')}</section>`).join('')}</div>`;
+  el.querySelectorAll('[data-did]').forEach(b => b.onclick = () => openItem('decision:' + b.dataset.did));
+  el.querySelectorAll('[data-start]').forEach(b => b.onclick = () => { const q = queue(); if (q.length) openItem(q[0].id); });
+  el.querySelectorAll('[data-toq]').forEach(b => b.onclick = ev => { ev.preventDefault(); pickView('questions'); });
 }
 // Make a node drawn before opening it: hubs exist only in hub colouring, most ideas are hidden in project colouring,
 // evidence and sources need their toggles. Switching the colouring for a link does not change the saved preference.
@@ -688,21 +735,10 @@ function themeState(t, what = 'theme') {
     ${st.k !== 'proposed' ? `<button data-tst="proposed" ${dis}>Reset</button>` : ''}
     ${stateNote ? `<div class="note">${esc(stateNote)}</div>` : ''}</div>`;
 }
-function renderThemes() {
-  const el = document.getElementById('reader'); const y = el.scrollTop;
-  const t = THEMES.find(x => x.slug === openTheme);
-  if (!t) {
-    const ideas = THEMES.reduce((s, x) => s + x.ideas, 0); const nThemes = THEMES.filter(x => !x.isMap).length;
-    el.innerHTML = `<div class="wrap"><p class="intro">${nThemes} themes condense ${DATA.hubs.length} problem hubs and ${ideas} ideas. Each is one reading: the strategy the ideas under it add up to, where they pull against each other, and where our projects stand. Open one to read it; every idea it cites opens in the graph.</p>
-      <div class="cards">${THEMES.map(x => { const k = stateOf(x).k; return `<button class="card" data-theme="${esc(x.slug)}">
-        <h2>${esc(x.name)}</h2><p>${esc(x.summary)}</p>
-        <div class="chips">${x.hubs.slice(0, 3).map(h => `<span class="chip">${esc(h)}</span>`).join('')}${x.hubs.length > 3 ? `<span class="chip">+${x.hubs.length - 3} hubs</span>` : ''}</div>
-        <div class="meta"><span>${x.isMap ? 'Above the seven: who owns which decision' : `${x.ideas} ideas, ${x.signedIdeas} signed`}</span><span>${x.cites} cited</span><span>${x.words} words</span><span class="badge ${k}">${k}</span></div></button>`; }).join('')}</div></div>`;
-  } else {
-    const dec = openDecision && (t.decisions || []).find(d => d.id === openDecision);
-    if (dec) {
-      const projs = Object.keys(dec.roll || {}).sort();
-      el.innerHTML = `<article><button class="back" data-dback>← ${esc(t.name)}</button>
+// the decision page, shown from the Decisions list or from an essay; data-dback returns to whichever it came from
+function decisionHtml(dec, back) {
+  const projs = Object.keys(dec.roll || {}).sort();
+  return `<article><button class="back" data-dback>${esc(back)}</button>
         <div class="chips" style="margin:6px 0"><span class="chip">Decision ${esc(dec.id)}</span></div>
         <h1>${esc(dec.question)}</h1>
         ${dec.principle ? `<p class="principle">${esc(dec.principle)}</p>` : ''}
@@ -713,10 +749,34 @@ function renderThemes() {
         <h3>How our projects stand</h3>${projs.length ? `<table class="dec"><thead><tr><th>Project</th><th>Met</th><th>Partial</th><th>Gap</th></tr></thead><tbody>${projs.map(p => `<tr><td>${esc(p)}</td><td>${dec.roll[p].met}</td><td>${dec.roll[p].partial}</td><td>${dec.roll[p].gap}</td></tr>`).join('')}</tbody></table><p class="note">Counts are feature checks citing this decision's ideas.</p>` : '<p class="empty">No feature cites these ideas yet.</p>'}
         ${(li => `<h3>Ideas (${dec.ideas.length})</h3><ul>${dec.ideas.map(li).join('')}</ul>${(dec.loose || []).length ? `<h3>Placed loosely (${dec.loose.length})</h3><ul>${dec.loose.map(li).join('')}</ul>` : ''}`)(s => { const n = nodeById.get('c:' + s); return `<li><a class="nl" href="#" data-go="c:${esc(s)}">${esc(n ? n.label : s)}</a>${n && stateOf(n).k === 'agreed' ? ` <span class="empty">(${stateOf(n).covered ? 'covered' : 'agreed'})</span>` : ''}</li>`; })}
         <div class="hist">${(dec.history || []).map(esc).join('<br>')}</div></article>`;
-    } else {
+}
+function bindReader(el, signTarget) {
+  el.querySelectorAll('[data-dback]').forEach(b => b.onclick = () => { const v = decView; openDecision = null; decView = null; renderReader();
+    if (v === 'decisions') { const y = listScroll; if (PHONE()) window.scrollTo(0, y); else el.scrollTop = y; } else el.scrollTop = 0; });
+  el.querySelectorAll('[data-odec]').forEach(b => b.onclick = ev => { ev.preventDefault(); openItem('decision:' + b.dataset.odec); });
+  el.querySelectorAll('[data-go]').forEach(b => b.onclick = ev => { ev.preventDefault(); goNode(b.dataset.go); });
+  el.querySelectorAll('[data-next]').forEach(b => b.onclick = nextToRead);
+  el.querySelectorAll('[data-tst]').forEach(b => b.onclick = () => setState(signTarget, b.dataset.tst));
+}
+const ESSAY_BANNER = 'Written before the v2 decisions (2026-11-24); the decisions are the governing text.';
+function renderThemes() {
+  const el = document.getElementById('reader'); const y = el.scrollTop;
+  const t = THEMES.find(x => x.slug === openTheme);
+  const dec = openDecision && decView === 'themes' && decById.get(openDecision);
+  if (dec) {
+    el.innerHTML = decisionHtml(dec, '← ' + (t ? t.name : 'All theme essays'));
+  } else if (!t) {
+    const ideas = THEMES.reduce((s, x) => s + x.ideas, 0); const nThemes = THEMES.filter(x => !x.isMap).length;
+    el.innerHTML = `<div class="wrap"><p class="intro">${nThemes} themes condense ${DATA.hubs.length} problem hubs and ${ideas} ideas. Each is one reading: the strategy the ideas under it add up to, where they pull against each other, and where our projects stand. Open one to read it; every idea it cites opens in the graph.</p>
+      <div class="cards">${THEMES.map(x => { const k = stateOf(x).k; return `<button class="card" data-theme="${esc(x.slug)}">
+        <h2>${esc(x.name)}</h2><p>${esc(x.summary)}</p>
+        <div class="chips">${x.hubs.slice(0, 3).map(h => `<span class="chip">${esc(h)}</span>`).join('')}${x.hubs.length > 3 ? `<span class="chip">+${x.hubs.length - 3} hubs</span>` : ''}</div>
+        <div class="meta"><span>${x.isMap ? 'Above the seven: who owns which decision' : `${x.ideas} ideas, ${x.signedIdeas} signed`}</span><span>${x.cites} cited</span><span>${x.words} words</span><span class="badge ${k}">${k}</span></div></button>`; }).join('')}</div></div>`;
+  } else {
     const decs = t.decisions || [];
     const sum = d => Object.values(d.roll || {}).reduce((a, r) => ({ met: a.met + r.met, partial: a.partial + r.partial, gap: a.gap + r.gap }), { met: 0, partial: 0, gap: 0 });
-    el.innerHTML = `<article><button class="back" data-back>← All themes</button>
+    el.innerHTML = `<article><button class="back" data-back>← All theme essays</button>
+      ${t.slug === 'review-surface' ? '' : `<p class="ebanner">${esc(ESSAY_BANNER)}</p>`}
       <h1>${esc(t.name)}</h1><p class="lede">${esc(t.summary)}</p>
       <div class="chips" style="margin:0 0 14px">${t.hubs.map(h => `<a class="chip" href="#" data-go="hub:${esc(h)}">${esc(h)}</a>`).join('')}</div>
       ${themeState(t)}
@@ -724,18 +784,12 @@ function renderThemes() {
         return `<tr><td><a class="nl" href="#" data-dec="${esc(d.id)}">${esc(d.question)}</a>${d.principle ? `<div class="dprin">${esc(d.principle)}</div>` : ''}</td><td>${decIdeas(d).length}</td><td>${c.met + c.partial + c.gap ? `${c.met} / ${c.partial} / ${c.gap}` : '<span class="empty">none yet</span>'}</td><td><span class="badge ${k}">${k}</span></td></tr>`; }).join('')}</tbody></table>` : ''}
       ${t.html}
       <div class="hist">${t.history.map(esc).join('<br>')}</div></article>`;
-    }
   }
-  el.querySelectorAll('[data-theme]').forEach(b => b.onclick = () => { openTheme = b.dataset.theme; openDecision = null; renderThemes(); el.scrollTop = 0; });
+  el.querySelectorAll('[data-theme]').forEach(b => b.onclick = () => { openTheme = b.dataset.theme; openDecision = null; renderThemes(); toReaderTop(); });
   el.querySelectorAll('[data-back]').forEach(b => b.onclick = () => { openTheme = null; openDecision = null; renderThemes(); el.scrollTop = 0; });
-  el.querySelectorAll('[data-dec]').forEach(b => b.onclick = ev => { ev.preventDefault(); openDecision = b.dataset.dec; renderThemes(); el.scrollTop = 0; });
-  el.querySelectorAll('[data-dback]').forEach(b => b.onclick = () => { openDecision = null; renderThemes(); el.scrollTop = 0; });
-  el.querySelectorAll('[data-odec]').forEach(b => b.onclick = ev => { ev.preventDefault(); openItem('decision:' + b.dataset.odec); });
-  el.querySelectorAll('[data-go]').forEach(b => b.onclick = ev => { ev.preventDefault(); goNode(b.dataset.go); });
-  el.querySelectorAll('[data-next]').forEach(b => b.onclick = nextToRead);
-  const dec = t && openDecision && (t.decisions || []).find(d => d.id === openDecision);
-  el.querySelectorAll('[data-tst]').forEach(b => b.onclick = () => setState(dec || t, b.dataset.tst));
-  if (t) el.scrollTop = y;
+  el.querySelectorAll('[data-dec]').forEach(b => b.onclick = ev => { ev.preventDefault(); openDecision = b.dataset.dec; decView = 'themes'; renderThemes(); toReaderTop(); });
+  bindReader(el, dec || t);
+  if (t || dec) el.scrollTop = y;
 }
 // ---------- questions: owner question cards (review/owner-questions.json); an answer is db doc q:<id> in the state collection ----------
 const qDraft = {};  // unsent notes survive re-renders
@@ -773,9 +827,10 @@ async function answerQuestion(q, key, note) {
   try { const ref = db.collection('state').doc(k); doc ? await ref.set(doc) : await ref.delete(); }
   catch (e) { if (prev) STATE[k] = prev; else delete STATE[k]; stateNote = 'Could not save: ' + (e.message || e.code); renderAll(); }
 }
-document.getElementById('vQuestions').onclick = () => setView('questions');
-document.getElementById('vThemes').onclick = () => setView('themes');
-document.getElementById('vGraph').onclick = () => setView('graph');
+document.getElementById('vDecisions').onclick = () => pickView('decisions');
+document.getElementById('vQuestions').onclick = () => pickView('questions');
+document.getElementById('vThemes').onclick = () => pickView('themes');
+document.getElementById('vGraph').onclick = () => pickView('graph');
 
 // ---------- search ----------
 const q = document.getElementById('q'), res = document.getElementById('results'); let hits = [], hi = 0;
@@ -847,4 +902,5 @@ for (let i = 0; i < 260; i++) sim.tick();
 sim.alpha(.05).restart();
 fitTo(nodes.filter(visible), 0);
 renderAll();
+try { const v = localStorage.getItem(VIEW_KEY); if (v === 'questions' || v === 'themes' || v === 'graph') setView(v); } catch (e) {}
 </script>

@@ -1,6 +1,7 @@
 // atlas_actions.mjs: drives every control on the built Atlas page (site/index.html + detail.json) in headless Chromium
 // and checks the visible effect of each, on a desktop and a phone viewport, for each colour mode.
-//   node scripts/atlas_actions.mjs [--only phone|desktop] [--shots DIR]
+//   node scripts/atlas_actions.mjs [--only phone|desktop] [--shots DIR] [--opening-shots DIR]
+// --opening-shots saves the opening view of each viewport (first colour mode) as DIR/atlas-decisions-<desktop|phone>.png.
 // The page runs as in the claude.ai viewer: window.claude is replaced by an in-memory db and an owner user, seeded from
 // consumption/agreed.json. d3 comes from a local copy (the sandbox has no network). Exit code 1 if any check fails.
 import { chromium, devices } from 'playwright';
@@ -10,6 +11,7 @@ const SITE = path.join(ROOT, 'site');
 const D3 = process.env.D3_JS || '/Users/jwang/na-na-research/.repos/aaif-goose__goose/crates/goose-mcp/src/autovisualiser/templates/assets/d3.min.js';
 const args = process.argv.slice(2); const only = args.includes('--only') ? args[args.indexOf('--only') + 1] : null;
 const shots = args.includes('--shots') ? args[args.indexOf('--shots') + 1] : null; if (shots) fs.mkdirSync(shots, { recursive: true });
+const openingShots = args.includes('--opening-shots') ? args[args.indexOf('--opening-shots') + 1] : null; if (openingShots) fs.mkdirSync(openingShots, { recursive: true });
 const FAILDIR = path.join(process.env.TMPDIR || '/tmp', 'atlas-fail'); fs.mkdirSync(FAILDIR, { recursive: true });
 const agreed = fs.readFileSync(path.join(ROOT, 'consumption/agreed.json'), 'utf8');
 
@@ -31,7 +33,8 @@ async function run(label, viewport, colorMode) {
   const browser = await chromium.launch(process.env.ATLAS_MULTI ? {} : { args: ['--single-process', '--no-zygote'] });  // single-process: the macOS sandbox blocks Chromium's child-process handshake
   const ctx = await browser.newContext(viewport);
   await ctx.addInitScript(MOCK);
-  await ctx.addInitScript(`try { localStorage.setItem('atlas.color', ${JSON.stringify(colorMode)}); } catch (e) {}`);
+  // atlas.view holds a view remembered under the old key: the page must still open on Decisions
+  await ctx.addInitScript(`try { localStorage.setItem('atlas.color', ${JSON.stringify(colorMode)}); localStorage.setItem('atlas.view', 'themes'); } catch (e) {}`);
   const page = await ctx.newPage();
   const errors = []; page.on('pageerror', e => errors.push(e.message)); page.on('console', m => { if (m.type() === 'error' && !/fonts|ERR_/.test(m.text())) errors.push(m.text()); });
   await page.route('**/*', r => {
@@ -44,7 +47,7 @@ async function run(label, viewport, colorMode) {
     return r.abort();
   });
   await page.goto('http://atlas.test/index.html');
-  await page.waitForFunction(() => typeof selected !== 'undefined' && document.querySelector('#reader .card'));
+  await page.waitForFunction(() => typeof selected !== 'undefined' && document.querySelector('#reader .drow'));
   await page.waitForTimeout(400);
   const tap = phone => async loc => { await loc.scrollIntoViewIfNeeded(); phone ? await loc.tap({ timeout: 3000 }) : await loc.click({ timeout: 3000 }); await page.waitForTimeout(450); };
   const isPhone = !!viewport.isMobile; const act = tap(isPhone);
@@ -63,10 +66,10 @@ async function run(label, viewport, colorMode) {
   };
   const queue = () => page.evaluate(() => queue().map(n => n.id)); const g_ = () => g();
   const cur = () => page.evaluate(() => curItem());
-  // the queue item now open must be on screen: a proposal in the graph sheet, a decision in Themes, a question card in Questions
+  // the queue item now open must be on screen: a proposal in the graph sheet, a decision in Decisions (or Themes from an essay), a question card in Questions
   const shownItem = async id => {
     if (id.startsWith('decision:')) { const s = await page.evaluate(() => ({ view, openDecision, h1: document.querySelector('#reader article h1')?.textContent })); const d = await page.evaluate(id => decById.get(id).question, id.slice(9));
-      return s.view !== 'themes' ? `view is ${s.view}` : s.h1 !== d ? `reader shows "${s.h1}"` : ''; }
+      return s.view !== 'decisions' && s.view !== 'themes' ? `view is ${s.view}` : s.h1 !== d ? `reader shows "${s.h1}"` : ''; }
     if (id.startsWith('q:')) { const s = await page.evaluate(id => ({ view, card: (() => { const c = document.querySelector(`#reader .qcard[data-qid="${id}"]`); if (!c) return null; const r = c.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; })() }), id.slice(2));
       return s.view !== 'questions' ? `view is ${s.view}` : !s.card ? 'question card not on screen' : ''; }
     return needShown(await g());
@@ -74,6 +77,65 @@ async function run(label, viewport, colorMode) {
   const nextLoc = async () => page.locator((await page.evaluate(() => view)) === 'graph' ? '#sheet [data-next]' : '#reader [data-next]').first();
   const needShown = s => s.k != null && !(s.k > .05) ? `graph zoom is ${s.k} (graph invisible)` : !s.selected ? 'nothing selected' : s.view !== 'graph' ? `view is ${s.view}` : !s.sheetOnScreen ? 'item panel not on screen' : !s.drawn ? `node ${s.selected} not drawn in the graph (hidden in ${s.colorBy} mode)` : '';
 
+  const noHScroll = () => page.evaluate(() => { const w = document.documentElement.scrollWidth; return w > innerWidth + 1 ? `page is ${w}px wide in a ${innerWidth}px viewport (horizontal scroll)` : ''; });
+  await check('opens on Decisions (an old remembered view is ignored)', async () => {
+    const r = await page.evaluate(() => ({ view, on: document.getElementById('vDecisions').classList.contains('on'), first: document.querySelector('header .seg button').id,
+      tabs: [...document.querySelectorAll('header .seg')].shift().textContent, rows: document.querySelectorAll('#reader .drow').length }));
+    if (r.view !== 'decisions' || !r.on) return `opening view is ${r.view}`;
+    if (r.first !== 'vDecisions') return `first tab is ${r.first}`;
+    if (!/Decisions.*Questions.*Theme essays.*Graph/.test(r.tabs)) return 'tabs read ' + r.tabs;
+    if (openingShots && colorMode === 'cluster') await page.screenshot({ path: path.join(openingShots, `atlas-decisions-${label.split('/')[0]}.png`) });
+    return !r.rows ? 'no decision rows' : noHScroll();
+  });
+  await check('Decisions list: every decision, grouped by theme in reading order', async () => {
+    const r = await page.evaluate(() => {
+      const want = THEMES.filter(t => (t.decisions || []).length).map(t => [t.slug, t.decisions.map(d => d.id)]);
+      const got = [...document.querySelectorAll('#reader .dsec')].map(s => [s.dataset.dtheme, [...s.querySelectorAll('.drow')].map(b => b.dataset.did)]);
+      const rows = [...document.querySelectorAll('#reader .drow')];
+      const bad = rows.find(b => { const d = decById.get(b.dataset.did); return !d || b.querySelector('.dq')?.textContent !== d.question || b.querySelector('.dp')?.textContent !== (d.principle || d.question)
+        || !/^(Agreed|Proposed|Proposed · read|Rewritten since agreed)$/.test(b.querySelector('.st')?.textContent || '') || !(b.querySelector('.dm')?.textContent || '').includes(decIdeas(d).length + ' idea')
+        || !!d.openHtml !== !!b.querySelector('.st.open'); });
+      const agreedN = DECISIONS.filter(d => stateOf(d).k === 'agreed').length, qOpen = QUESTIONS.filter(q => !answerOf(q)).length;
+      return { want: JSON.stringify(want), got: JSON.stringify(got), n: rows.length, total: DECISIONS.length, first: want[0] && want[0][0], last: want.length && want[want.length - 1][0],
+        bad: bad && bad.dataset.did, sum: document.querySelector('#reader .dsum')?.textContent.replace(/\s+/g, ' ').trim(), agreedN, qOpen,
+        start: !!document.querySelector('#reader .dsum [data-start]') };
+    });
+    if (r.got !== r.want) return 'sections/rows differ from theme order: ' + r.got.slice(0, 160);
+    if (r.n !== r.total) return `${r.n} rows for ${r.total} decisions`;
+    if (r.first !== 'map' || r.last !== 'review-surface') return `order runs ${r.first} … ${r.last}`;
+    if (r.bad) return `row ${r.bad} lacks its question, principle, status chip or idea count`;
+    if (!r.sum.startsWith(`${r.agreedN} of ${r.total} decisions agreed · ${r.qOpen} question`) || !r.start) return 'summary line reads: ' + r.sum;
+    return noHScroll();
+  });
+  await check('Decisions row opens its decision page; Back returns to the list', async () => {
+    const row = page.locator('#reader .drow').nth(12); const id = await row.getAttribute('data-did'); await act(row);
+    const s = await page.evaluate(() => ({ view, openDecision, h1: document.querySelector('#reader article h1')?.textContent, back: document.querySelector('#reader [data-dback]')?.textContent }));
+    const q = await page.evaluate(id => decById.get(id).question, id);
+    if (s.view !== 'decisions' || s.openDecision !== id) return `opened ${s.openDecision} in ${s.view}`;
+    if (s.h1 !== q) return `page shows "${s.h1}"`;
+    if (!/All decisions/.test(s.back || '')) return 'back link reads ' + s.back;
+    const m = await noHScroll(); if (m) return 'decision page: ' + m;
+    await act(page.locator('#reader [data-dback]'));
+    const b = await page.evaluate(id => { const r = document.querySelector(`#reader .drow[data-did="${id}"]`)?.getBoundingClientRect(); return { view, openDecision, rows: document.querySelectorAll('#reader .drow').length, onScreen: !!r && r.top < innerHeight && r.bottom > 0 }; }, id);
+    return b.view !== 'decisions' || b.openDecision || !b.rows ? `after Back: view ${b.view}, open ${b.openDecision}, ${b.rows} rows` : !b.onScreen ? 'the row read is not on screen after Back' : '';
+  });
+  await check('"Start reading" from the Decisions list', async () => {
+    const q = await queue(); await act(page.locator('#reader .dsum [data-start]')); const c = await cur();
+    const m = c !== q[0] ? `on ${c}, expected ${q[0]}` : await shownItem(q[0]);
+    await page.evaluate(() => { openDecision = null; decView = null; openQuestion = null; selected = null; setView('decisions'); });  // the queue checks below start from the list
+    await page.waitForTimeout(200); return m;
+  });
+  await check('decision opened from an essay: Back returns to the essay', async () => {
+    await act(page.locator('#vThemes')); await page.evaluate(() => { openTheme = THEMES.find(t => !t.isMap && (t.decisions || []).length).slug; openDecision = null; renderThemes(); });
+    const banner = await page.locator('#reader .ebanner').textContent().catch(() => '');
+    if (!banner.includes('Written before the v2 decisions (2026-11-24); the decisions are the governing text.')) return 'essay banner reads: ' + banner;
+    const l = page.locator('#reader [data-dec]').first(); const id = await l.getAttribute('data-dec'); await act(l);
+    const s = await page.evaluate(() => ({ view, openDecision, openTheme })); if (s.view !== 'themes' || s.openDecision !== id) return `opened ${s.openDecision} in ${s.view}`;
+    await act(page.locator('#reader [data-dback]'));
+    const b = await page.evaluate(() => ({ view, openDecision, essay: !!document.querySelector('#reader [data-back]') && !!document.querySelector('#reader .ebanner') }));
+    await page.evaluate(() => { openTheme = null; setView('decisions'); }); await page.waitForTimeout(200);
+    return b.view !== 'themes' || b.openDecision || !b.essay ? `after Back: view ${b.view}, open ${b.openDecision}, essay shown ${b.essay}` : '';
+  });
   await check('queue holds proposals, decisions and questions, no ideas or hubs', async () => {
     const r = await page.evaluate(() => { const q = queue(); const props = new Set(pendingProps().map(p => 'c:' + p.concept));
       const rank = x => ({ proposal: 0, decision: 1, question: 2 })[x.kind];
