@@ -22,3 +22,6 @@ Replaces exp-end-to-end as the primary evaluation (that study's halt and history
 
 ## Call budget (cumulative, every agent call counts, including failures, retries and checks)
 Spent before this design: 7 (exp-end-to-end selection: 1 blocked, 2, 4). Planned: packet reconstruction 2, packet neutrality/leak check 1, planning arms 4 (2 checkpoints x 2), technical check 2 = 16 cumulative (checkpoint 20: stop and report). Consequence stage: implementation 2, representative-use runs about 6, technical judging 2, retries about 4 = about 30 cumulative (checkpoint 50: stop and report). Setup checks are scripted where possible; contaminated defect tasks are not run unless a named execution uncertainty needs them.
+
+## Rule added 2026-11-25 (after step 2)
+The access audit is a gate, not a log: a run with any flagged access outside its allowed paths is excluded from comparisons before scoring, and the flag's disposition (content read, listing, or allowed) is written next to the run. Step 2 recorded flags without applying the rule; see step2/RESULTS.md corrections.
