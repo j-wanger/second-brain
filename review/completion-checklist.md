@@ -52,3 +52,4 @@ Status key: **done** (implemented, with the evidence named), **review** (impleme
 
 ## Publication
 - Atlas https://claude.ai/artifact/Mhf82dqFWad7Sg9HgoZ6aX: version 43 (1795634148-ef6a) from 189ef814, page tests 189/189 on that build; version 44 (1795634272-317d) from ad716b82, a content-only rebuild adding the D1 feature, with a focused check (the feature node with six governing links and its project; codec, saved-card wording and tooltip markers) and no browser-suite rerun. Both readbacks contain the local page verbatim. Existing database capability and access carried forward; private to the owner. No live answers or sign-offs were created.
+- Version 45 (1795634516-ea37) from e44d6e45: context-only correction to the theme-cite-gate card (names the two uncited ideas behind the lint errors and the E1 dependency; question, ids and options unchanged; no answer recorded). Focused readback: local page verbatim, new context present, option wording unchanged.
