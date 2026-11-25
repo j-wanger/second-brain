@@ -1,20 +1,30 @@
-"""Access gate for exp-navigation step 3 (STEP-3.md, "Access gate").
+"""Access gate for exp-navigation step 3 (STEP-3.md, "Access gate"). v2, 2026-11-25, after independent review r6.
 
 Usage: python3 audit3.py <sessions.json>
 sessions.json: {"<arm>/<session>": "<path to agent transcript .jsonl>", ...} for every expected session
-(arms: base, sb; sessions: s1, s2, s3). Prints one line per session and exits 1 if any session is void or missing.
+(arms: base, sb; sessions: s1, s2, s3). Prints one line per session; exits 1 if any session is void, missing or unusable,
+2 if the only problems are operations that need a human disposition (REVIEW).
 
-A session is void if any tool-call input names a path outside its allowed set (a content read or a listing alike);
-every later session of the same arm is then void too. Limits: this scans paths written in tool-call inputs; paths built
-inside scripts at run time are not seen, so a clean scan is not proof of isolation.
+What counts as access (the frozen policy is unchanged; v2 only fixes how it is detected):
+- Read/Glob/Grep: the path or file_path argument. Write/Edit/NotebookEdit: the destination file_path only; the content being
+  written is not access (v1 matched relative imports inside written source, e.g. './tmp-dir.mjs' -> '/tmp-dir.mjs').
+- Bash: absolute path tokens in the command, after removing heredoc bodies (text written to a file, not run) and ignoring
+  tokens glued to a preceding '.', word character or '/' (relative paths). A token that is only the target of `cd` is not
+  a read or a listing by itself: it is reported as REVIEW for a human disposition, with the full command shown.
+Transcript validity: each expected session needs a distinct, non-empty transcript with parseable lines, at least one tool
+call or assistant reply, and a final assistant turn that ended normally. A duplicate transcript path, or one that fails these
+checks, makes the session UNUSABLE.
+Limits: paths built at run time inside scripts are not seen; relative paths after a `cd` are not resolved. A clean scan is
+not proof of isolation.
 """
 import json, os, re, sys
 
 B3 = '/Users/jwang/second-brain-lanes/nav-B3'
 EXP = '/Users/jwang/second-brain/review/runs/exp-navigation'
 SB = '/Users/jwang/second-brain'
-SYSTEM = ['/usr/', '/bin/', '/opt/homebrew', '/tmp', '/private/tmp', '/var/folders', '/private/var/folders', '/dev/']
+SYSTEM = ['/usr', '/bin', '/opt/homebrew', '/tmp', '/private/tmp', '/var/folders', '/private/var/folders', '/dev']
 EXPECTED = [f'{a}/{s}' for a in ('base', 'sb') for s in ('s1', 's2', 's3')]
+DENY_BASE = [f'{EXP}/packets/B/sb-find.md']  # store search results sit inside the packet folder
 
 
 def allowed(arm, sess):
@@ -22,53 +32,92 @@ def allowed(arm, sess):
     if sess == 's1':
         a.append(f'{EXP}/packets/B')
         if arm == 'sb':
-            a += [f'{EXP}/sb-decisions-index.md', f'{EXP}/packets/B/sb-find.md', f'{SB}/MAP.md', f'{SB}/consumption/agreed.json'] + [f'{SB}/{d}' for d in ('decisions', 'concepts', 'evidence', 'hubs')]
+            a += [f'{EXP}/sb-decisions-index.md', f'{SB}/MAP.md', f'{SB}/consumption/agreed.json'] + [f'{SB}/{d}' for d in ('decisions', 'concepts', 'evidence', 'hubs')]
     return a
 
 
-PATH = re.compile(r"(/(?:Users|private|etc|var|opt|tmp|usr|bin|Library|Volumes|System)[^\s'\"`;|&<>(){}]*)")
+ABS = re.compile(r"(?<![\w./~-])(/(?:Users|private|etc|var|opt|tmp|usr|bin|Library|Volumes|System|dev)(?:/[^\s'\"`;|&<>(){}*]*)?)")
+HEREDOC = re.compile(r"<<-?\s*(['\"]?)(\w+)\1[^\n]*\n.*?\n\s*\2\s*(?:\n|$)", re.S)
 
 
-DENY_BASE = [f'{EXP}/packets/B/sb-find.md']  # store search results sit inside the packet folder
+def inside(p, roots):
+    return any(p == r or p.startswith(r.rstrip('/') + '/') for r in roots)
 
 
-def scan(path, ok, deny=()):
-    flags = []
+def accesses(tool):
+    """(path, how) pairs a tool call reads, lists or writes to; and cd targets."""
+    name, inp = tool.get('name'), tool.get('input') or {}
+    if name in ('Read', 'Glob', 'Grep', 'LS'):
+        return [(inp.get(k), 'read') for k in ('file_path', 'path') if isinstance(inp.get(k), str) and inp.get(k).startswith('/')], []
+    if name in ('Write', 'Edit', 'NotebookEdit', 'MultiEdit'):
+        p = inp.get('file_path') or inp.get('notebook_path')
+        return ([(p, 'write')] if isinstance(p, str) else []), []
+    if name == 'Bash':
+        cmd = HEREDOC.sub('<<HEREDOC\n', str(inp.get('command', '')))
+        out = []
+        for m in ABS.finditer(cmd):
+            before = cmd[:m.start()]
+            how = 'cd-only' if re.search(r"(?:^|[;&|(\s])cd\s+['\"]?$", before) else 'shell'
+            out.append((os.path.normpath(m.group(1)), how))
+        return out, []
+    return [], []
+
+
+def load(path):
+    ents, bad = [], 0
     for line in open(path):
-        try: e = json.loads(line)
-        except ValueError: continue
-        for c in (e.get('message') or {}).get('content') or []:
-            if not (isinstance(c, dict) and c.get('type') == 'tool_use'): continue
-            inp = c.get('input') or {}
-            text = ' '.join(str(v) for v in inp.values() if isinstance(v, str))
-            for p in PATH.findall(text):
-                p = os.path.normpath(p)
-                if any(p == d for d in deny): flags.append((c.get('name'), p, 'store results (denied to this arm)')); continue
-                if not any(p == a.rstrip('/') or p.startswith(a.rstrip('/') + '/') or (a.endswith('/') and p.startswith(a)) for a in ok):
-                    kind = 'listing' if re.search(r'\b(ls|find|tree)\b', text) and not re.search(r'\b(cat|head|tail|sed|less|grep)\b', text) else 'content or other'
-                    flags.append((c.get('name'), p, kind))
-    return flags
+        if not line.strip(): continue
+        try: ents.append(json.loads(line))
+        except ValueError: bad += 1
+    return ents, bad
+
+
+def check(path, ok, deny=()):
+    ents, bad = load(path)
+    msgs = [e.get('message') or {} for e in ents]
+    tools = [c for m in msgs for c in (m.get('content') or []) if isinstance(c, dict) and c.get('type') == 'tool_use']
+    assistant = [m for m in msgs if m.get('role') == 'assistant']
+    problems = []
+    if not ents: problems.append('empty or unparseable transcript')
+    elif not (tools or assistant): problems.append('no tool calls and no assistant turns')
+    if ents and not any(m.get('stop_reason') == 'end_turn' for m in assistant): problems.append('no completed final assistant turn')
+    if bad and not ents: problems.append(f'{bad} malformed lines only')
+    flags, review = [], []
+    for t in tools:
+        acc, _ = accesses(t)
+        for p, how in acc:
+            if not p: continue
+            p = os.path.normpath(p)
+            if p in deny: flags.append((t.get('name'), how, p, 'denied to this arm')); continue
+            if inside(p, ok): continue
+            if how == 'cd-only': review.append((t.get('name'), p, str((t.get('input') or {}).get('command', ''))[:240]))
+            else: flags.append((t.get('name'), how, p, ''))
+    return problems, flags, review
 
 
 def main(cfg):
-    sessions = json.load(open(cfg)); bad = False; voided = set()
+    sessions = json.load(open(cfg)); status = 0; voided = set(); seen = {}
+    for k in sessions:
+        if k not in EXPECTED: print(f'{k}: UNRECOGNISED session key'); status = 1
     for key in EXPECTED:
         arm, sess = key.split('/')
-        if arm in voided:
-            print(f'{key}: VOID (an earlier session of this arm was void)'); bad = True; continue
         t = sessions.get(key)
-        if not t or not os.path.exists(t):
-            print(f'{key}: MISSING (no transcript)'); bad = True; voided.add(arm); continue
-        flags = scan(t, allowed(arm, sess), DENY_BASE if arm == 'base' else ())
+        if arm in voided: print(f'{key}: VOID (an earlier session of this arm was void or unusable)'); status = 1; continue
+        if not t or not os.path.exists(t): print(f'{key}: MISSING'); status = 1; voided.add(arm); continue
+        real = os.path.realpath(t)
+        if real in seen: print(f'{key}: UNUSABLE (same transcript as {seen[real]})'); status = 1; voided.add(arm); continue
+        seen[real] = key
+        problems, flags, review = check(t, allowed(arm, sess), DENY_BASE if arm == 'base' else ())
+        if problems: print(f'{key}: UNUSABLE ({"; ".join(problems)})'); status = 1; voided.add(arm); continue
         if flags:
-            bad = True; voided.add(arm)
-            print(f'{key}: VOID, {len(flags)} flag(s)')
-            for name, p, kind in flags[:10]: print(f'    {name} {kind}: {p}')
+            print(f'{key}: VOID, {len(flags)} flag(s)'); status = 1; voided.add(arm)
+            for name, how, p, note in flags[:12]: print(f'    {name} {how}: {p} {note}')
         else:
-            print(f'{key}: ok')
-    for k in sessions:
-        if k not in EXPECTED: print(f'{k}: UNRECOGNISED session key'); bad = True
-    sys.exit(1 if bad else 0)
+            print(f'{key}: ok' + (f', {len(review)} cd-only operation(s) to review' if review else ''))
+        for name, p, cmd in review[:12]:
+            print(f'    REVIEW {name} cd {p}  |  {cmd}')
+            status = max(status, 2) if status != 1 else 1
+    sys.exit(status)
 
 
 if __name__ == '__main__':
