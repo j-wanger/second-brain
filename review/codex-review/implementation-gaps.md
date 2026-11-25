@@ -23,4 +23,4 @@ Closed (with tests):
 Open (not yet done; do not mark the review closed):
 - The workflow does not execute the audit itself (workflow scripts cannot run commands); completion depends on the orchestrator running `./sb batch audit` and reading its exit code (review/e1-runbook.md step 4 records it). No trusted execution boundary enforces that.
 - First-stage `unclear` verdicts on legacy batches are only counted; snapshot-v1 batches list them as unresolved.
-- No real snapshot-v1 batch yet (E1, review/e1-runbook.md). It is blocked at close by 2 lint errors until the owner answers theme-cite-gate.
+- No real snapshot-v1 batch yet (E1, review/e1-runbook.md). It is unstarted: the runbook's lint preflight stops it before `batch open` while the 2 theme-cite-gate errors remain, so no batch id is used and no agent runs until the owner answers.
