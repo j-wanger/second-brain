@@ -235,14 +235,10 @@ for _f in sorted(glob.glob(P('themes', '*.md'))):
         continue
     _cites = set(re.findall(r'\[\[([a-z0-9-]+)\]\]', _d.text))
     for _c in sorted(_cites - _live_items): err(_f, f'[[{_c}]] is not a live idea or evidence item')
-    for _s, _c in C.items():
-        if _c.live and AG.get(_s, {}).get('state') == 'agreed' and _tp.theme_of(_c) == _t and _s not in _cites:
-            err(_f, f'signed idea {_s} (theme {_t}) is not cited')
-    for _s, _c in C.items():  # a signed idea with real support is never shown only through its limits (theme second checks, 2026-11-18)
-        if not (_c.live and AG.get(_s, {}).get('state') == 'agreed' and _tp.theme_of(_c) == _t): continue
-        _sup = {k for k, v in V.items() if v.live and any(a.get('to') == _s and a.get('as') in ('evidence+', 'mixed') for a in v.fm.get('attached_to') or [])}
-        _lim = {k for k, v in V.items() if v.live and any(a.get('to') == _s and a.get('as') == 'evidence-' for a in v.fm.get('attached_to') or [])}
-        if len(_sup) >= 3 and (_lim & _cites) and not (_sup & _cites): err(_f, f'signed idea {_s} is shown only through its limits: {len(_lim & _cites)} finding(s) against cited, none of its {len(_sup)} supporting findings; cite one beside them')
+    # Themes no longer gate ideas or evidence (owner answer theme-cite-gate = a, 2026-11-25,
+    # sources/owner/2026-11-25-answer-theme-cite-gate-answered-cfc741868f06.md): the two admission gates (every signed idea
+    # cited by its theme; a signed idea never shown only through its limits) are removed. Decisions govern and are audited
+    # instead (./sb decisions check, decisions/*/ audit fields); signed-text protection is unchanged.
     _brain = _d.text.split('\n## Where our projects stand')[0]
     if re.search(PROJECT_WORDS, _brain): err(_f, f'project or person name outside "Where our projects stand": "{re.search(PROJECT_WORDS, _brain).group(0)}"')
 for _s, _c in C.items():  # every live idea names one theme (owner decision 2026-11-18)
