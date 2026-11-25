@@ -1,0 +1,110 @@
+diff -ruN -x node_modules -x *.db /Users/jwang/second-brain-lanes/nav-B/S/AGENTS.md /Users/jwang/second-brain-lanes/nav-B/run-S/AGENTS.md
+--- /Users/jwang/second-brain-lanes/nav-B/S/AGENTS.md	2026-11-24 19:04:31
++++ /Users/jwang/second-brain-lanes/nav-B/run-S/AGENTS.md	2026-11-24 20:13:44
+@@ -4,6 +4,8 @@
+ 
+ Support: macOS tested; Linux and Windows run in hosted CI, where the Windows suite leg blocks release and the Linux suite leg does not; Linux has no recorded machine install; on Windows the Claude Code hooks run from the checkout and need Claude Code 2.1.139 or later, the pack's PATH commands are shims that need the bin folder on PATH, and the review and builder launchers run through node from the checkout with an npm-installed pi; launchd is macOS-only.
+ 
++Orientation: every role (seat, builder, reviewer) reads `docs/orientation.md` first: what nana-pi is for now, where decisions live, and its own role's section.
++
+ Startup: read `HANDOFF.md`; look up only affected `REQUIREMENTS.md` rows by ID (grep or requirements skill). Read the landscape document only for pi API questions.
+ 
+ ## Objective contract
+diff -ruN -x node_modules -x *.db /Users/jwang/second-brain-lanes/nav-B/S/HANDOFF.md /Users/jwang/second-brain-lanes/nav-B/run-S/HANDOFF.md
+--- /Users/jwang/second-brain-lanes/nav-B/S/HANDOFF.md	2026-11-24 19:04:31
++++ /Users/jwang/second-brain-lanes/nav-B/run-S/HANDOFF.md	2026-11-24 20:16:00
+@@ -2,17 +2,18 @@
+ 
+ *Frontier only; the narrative lives in `docs/sessions/`. One line per live decision: rewrite, don't accumulate. The live sections come first, then Landed, then the Known bugs pointer.*
+ 
+-**No `OBJECTIVE.md` here.** nana-pi's objective is the umbrella one, `~/nana-agent-loop/OBJECTIVE.md`. Both runtimes print it and the current priority at session start.
++**Objective and priority live in `OBJECTIVE.md` (since 2026-11-02).** Session start prints them, then the program lines from `~/nana-agent-loop/OBJECTIVE.md`.
+ 
+ ## Where things stand
+ 
+ - **The desk = "nana code"** (`apps/desk`), :7317 via `com.nana.pi-desk`, plus the two dashboards (:7320 / :7321). Frozen by the owner on 2026-10-10 until the owner reopens it; its two signing-key violations stay declared limits meanwhile. The seat parked its eight deliverables on 2026-10-22; reopening the desk deletes their park lines.
+-- **Current priority: discovery (the owner, 2026-10-27).** The owner and the seat find and improve what to build, and carry what they learn into the work. Review on 2026-11-10.
++- **Current priority: craft each role's context by design, builder first, measured by drop tests (the owner, 2026-11-02).** Review on 2026-11-16. It replaced the discovery priority of 2026-10-27. Source: `OBJECTIVE.md`.
+ - **UI build briefs (2026-11-05).** A lane that builds a page a person looks at writes its brief from the UI brief template. The template rests on the laptop seat's experiments; the owner chose a rule only.
+ - **Builder context (2026-11-06).** Builders get four lessons lines; fix briefs marked `Card: fix` may skip Precedent. Plans state each caller's observable contract.
+ - **Load log (2026-11-06).** Each pi builder and pi reviewer launch now logs the context files pi loads, the pi version and the roster slot. Claude Code launches still log no context files.
+ - **Seat knowledge lookup retired (2026-11-06).** Claude Code seats no longer get per-prompt knowledge pointers; `nana-knowledge query` stays. Re-run `nana-setup install` to remove the hook.
+ - **Leak guard (2026-11-07).** Before every lane push the seat runs `leak-scan.mjs` chained with `&&`; builds warn on leaked paths.
++- **Orientation page (2026-11-07).** `docs/orientation.md` orients the seat, builders and reviewers; `AGENTS.md` points every role to it. A cold seat session followed it on 2026-11-07; its findings are in `docs/sessions/2026-11.md`. No builder, reviewer or drop test has seen it yet.
+ - **Lanes in flight.** The memory factory runs as lanes under its design document. Seat memory delivery is building.
+ 
+ ## Next
+diff -ruN -x node_modules -x *.db /Users/jwang/second-brain-lanes/nav-B/S/docs/orientation.md /Users/jwang/second-brain-lanes/nav-B/run-S/docs/orientation.md
+--- /Users/jwang/second-brain-lanes/nav-B/S/docs/orientation.md	1969-12-31 19:00:00
++++ /Users/jwang/second-brain-lanes/nav-B/run-S/docs/orientation.md	2026-11-24 20:16:03
+@@ -0,0 +1,46 @@
++# Orientation — nana-pi
++
++Every role reads this first: the seat, builders and reviewers. Read the top two sections, then your role's section.
++This page is a map, not a copy. Each line points at the file that holds the decision. When this page and its source disagree, the source wins. The seat fixes this page; a builder or reviewer reports the mismatch.
++
++## What nana-pi is for right now
++
++- **Objective:** the shared toolkit and experience for building products with agents. It covers the pi pack, the seat and its helpers, setup, the desk and the templates.
++- **Current priority (since 2026-11-02, review 2026-11-16):** craft each role's context by design, builder first, measured by drop tests. Memory delivery stays held until the replay test and curation say what to deliver.
++- **Frozen:** the desk (`apps/desk`), until the owner reopens it.
++- Source for all three: `OBJECTIVE.md` and `packages/nana-pack/rules/nana-rulings.md`.
++
++## Where decisions live
++
++| What | Where |
++|---|---|
++| Standing rulings, dated; a new ruling replaces the old one in place | `packages/nana-pack/rules/nana-rulings.md` |
++| Objective, priority, how a lane opens | `OBJECTIVE.md` |
++| How work runs: lanes, reviews, lands | `AGENTS.md` "Working under nana-pi" |
++| What a lane decided and why | `docs/reviews/<lane>-<date>/plan.md` (questions, defaults, owner consults) |
++| Requirements | `REQUIREMENTS.md` rows by ID with grep (never read the whole file); the tree in `docs/requirements-tree.md` |
++| Known bugs | `docs/known-bugs/<FEAT>.md`, one line each |
++| Code layout | `AGENTS.md` "Layout"; module map `docs/code-map.md` |
++
++## Seat
++
++- After this page, read `HANDOFF.md` (live state, one line per decision). Your guide is `packages/nana-setup/claude/rules/nana-seat.md`.
++- Open questions and the owner's answers are GitHub issues with the `ask` label; next items carry `next`. Read replies with `gh issue view <n> --comments` before acting.
++- The owner's own words on past decisions: `nana-knowledge query "<topic>"`. History: `docs/sessions/`, one file per month.
++- When `HANDOFF.md` and a source it summarises disagree, the source wins; rewrite the HANDOFF line.
++- Search before you propose. If the owner already decided, follow it; reopen only with new evidence, and say so. Bring disagreeing sources to the owner with their dates.
++- Say which objective or priority line your spend serves. Models for each role: `node packages/nana-pack/bin/nana-roster.mjs`.
++
++## Builder
++
++- Your brief and the builder preamble (`packages/nana-pack/prompts/builder-preamble.md`) bind you. This page adds no rule to them.
++- The decisions that bind your change are in the brief: its requirement rows, its Precedent files and its feature's known bugs. A `Card: fix` brief may have no Precedent. Read the rulings as background.
++- Your lane's plan sits in `docs/reviews/<lane>-<date>/plan.md`; read it when the brief leaves a choice unclear.
++- The seat carries the owner's decisions into your brief. When the brief conflicts with a ruling, a row or the plan, report the conflict instead of choosing.
++
++## Reviewer
++
++- Your bar is the review standard the launcher appends (`packages/nana-pack/prompts/review-standard.md`). Your brief names the threat model and lane class.
++- Judge against the brief and the plan in `docs/reviews/<lane>-<date>/plan.md`, plus the rows and rulings they name.
++- Read every feature the tree movement in your prompt names, and the known bugs the launcher appends.
++- Your checkout is the reviewed revision; read files there, not in other worktrees.
+diff -ruN -x node_modules -x *.db /Users/jwang/second-brain-lanes/nav-B/S/docs/sessions/2026-11.md /Users/jwang/second-brain-lanes/nav-B/run-S/docs/sessions/2026-11.md
+--- /Users/jwang/second-brain-lanes/nav-B/S/docs/sessions/2026-11.md	1969-12-31 19:00:00
++++ /Users/jwang/second-brain-lanes/nav-B/run-S/docs/sessions/2026-11.md	2026-11-24 20:16:25
+@@ -0,0 +1,20 @@
++# Sessions — 2026-11
++
++## 2026-11-07 (later) — a cold seat follows the orientation page
++
++Spend served the current priority (craft each role's context by design), on the seat's context rather than the builder's. Score: STRETCH, because the priority puts the builder first.
++
++The owner: "Continue the orientation work from where the last session stopped." The only trace of the last session is HANDOFF's orientation line; no November session entry existed. This session started cold and followed `docs/orientation.md` as written. It is one observation, not a drop test.
++
++**What the cold read found.**
++- `HANDOFF.md` contradicted `OBJECTIVE.md` twice. It said nana-pi has no `OBJECTIVE.md`, and it named discovery (2026-10-27, review 11-10) as the current priority. `OBJECTIVE.md` exists since 2026-11-02 and names context craft (review 11-16). The page sends the seat to HANDOFF next. So a seat got two current priorities. The seat rewrote both HANDOFF lines to match `OBJECTIVE.md`.
++- Every other pointer on the page resolves: the rulings, the seat guide, the builder preamble, the review standard, the roster command and the `AGENTS.md` sections. The reviewer claims match `pi-review.mjs` and `claude-review.mjs`. Both append the review standard, the tree movement and the known bugs. The reviewer runs in a checkout of the reviewed revision.
++- The builder line named "Precedent files" without the `Card: fix` exception (ruling 2026-10-22, owner 2026-11-06). Added.
++- The page sent the seat to `docs/sessions/` for history, but November had no file. This file starts it.
++- The seat section depends on GitHub issues (`ask`, `next`). This session had no network, so it read no issue and no reply. This session did not see a decision that lives only in an issue.
++
++**Page changes.** Builder line: the `Card: fix` exception. Seat section: sessions are one file per month; when HANDOFF and its source disagree, the source wins and the seat rewrites the HANDOFF line. Both files pass `nana-writing`.
++
++**Open for the owner.** Knowledge entry 17 (2026-11-03) records "we are pausing nana-pi development" to design na-na. It also records "start real runs and not fall into more machineries". HANDOFF lines dated 11-05 to 11-07 show nana-pi work after that pause. Neither the page nor HANDOFF says whether the pause ended. The page does not mention it.
++
++**Next for this page.** No builder or reviewer has read it. The cheapest real run is the next lane: its builder and reviewer each name any page line they could not act on. A drop test of the page waits for the builder-drop harness.

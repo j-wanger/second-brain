@@ -1,0 +1,92 @@
+diff -ruN -x node_modules -x *.db /Users/jwang/second-brain-lanes/nav-B/S/AGENTS.md /Users/jwang/second-brain-lanes/nav-B/run-SP/AGENTS.md
+--- /Users/jwang/second-brain-lanes/nav-B/S/AGENTS.md	2026-11-24 19:04:31
++++ /Users/jwang/second-brain-lanes/nav-B/run-SP/AGENTS.md	2026-11-24 20:12:37
+@@ -4,7 +4,25 @@
+ 
+ Support: macOS tested; Linux and Windows run in hosted CI, where the Windows suite leg blocks release and the Linux suite leg does not; Linux has no recorded machine install; on Windows the Claude Code hooks run from the checkout and need Claude Code 2.1.139 or later, the pack's PATH commands are shims that need the bin folder on PATH, and the review and builder launchers run through node from the checkout with an npm-installed pi; launchd is macOS-only.
+ 
+-Startup: read `HANDOFF.md`; look up only affected `REQUIREMENTS.md` rows by ID (grep or requirements skill). Read the landscape document only for pi API questions.
++## Start here
++
++Find your role first. `pi-worker`, `pi-review` and `claude-review` start builders and reviewers with a brief; every other session is the seat.
++
++**Builder or reviewer.** Your brief is your orientation, and you act only within it.
++- Read the brief, then the files its Precedent section names. A reviewer also reads every feature its tree movement names.
++- The standing rulings reach you as background. Your brief and its prompt carry what binds this lane.
++- Do not read `HANDOFF.md`, the GitHub issues or `nana-knowledge` to widen scope. Builders get no automatic knowledge pull (ruling, 2026-10-09).
++- If the brief seems to contradict `OBJECTIVE.md` or a ruling, say so in your report. Do not resolve it yourself.
++
++**Seat.** Read these at session start, in this order. They are pointers, not copies, so they do not go stale.
++
++1. **What the project is for now:** `OBJECTIVE.md` (objective and current priority, dated). If `HANDOFF.md` disagrees with it, `OBJECTIVE.md` wins.
++2. **Standing rulings:** `packages/nana-pack/rules/nana-rulings.md`. Dated one-liners; a newer ruling replaces an older one.
++3. **Live decisions:** `HANDOFF.md`, "Where things stand". Next items and open owner questions are GitHub issues labelled `next` and `ask`; read an ask's replies before acting on it.
++4. **Before deciding anything the owner may already have decided**, search: `nana-knowledge query "<topic>"`. Owner-memory entries carry the owner's words, scope and source; respect the scope.
++5. **Carry decisions into briefs.** Builders and reviewers do not read `HANDOFF.md`, the issues or owner memory. Quote each owner decision or ruling that binds a lane in its brief, with its date.
++
++Find more on demand, not up front. Look up `REQUIREMENTS.md` rows by ID (grep or the requirements skill). The narrative is in `docs/sessions/`, newest first; known bugs are in `docs/known-bugs/`, per feature. The seat guide is `packages/nana-setup/claude/rules/nana-seat.md`. Read the landscape document only for pi API questions.
+ 
+ ## Objective contract
+ 
+diff -ruN -x node_modules -x *.db /Users/jwang/second-brain-lanes/nav-B/S/HANDOFF.md /Users/jwang/second-brain-lanes/nav-B/run-SP/HANDOFF.md
+--- /Users/jwang/second-brain-lanes/nav-B/S/HANDOFF.md	2026-11-24 19:04:31
++++ /Users/jwang/second-brain-lanes/nav-B/run-SP/HANDOFF.md	2026-11-24 20:17:43
+@@ -2,17 +2,18 @@
+ 
+ *Frontier only; the narrative lives in `docs/sessions/`. One line per live decision: rewrite, don't accumulate. The live sections come first, then Landed, then the Known bugs pointer.*
+ 
+-**No `OBJECTIVE.md` here.** nana-pi's objective is the umbrella one, `~/nana-agent-loop/OBJECTIVE.md`. Both runtimes print it and the current priority at session start.
++**Objective and current priority live in `OBJECTIVE.md`.** Both runtimes print them at session start, with the umbrella lines below them. Where this file disagrees, `OBJECTIVE.md` wins.
+ 
+ ## Where things stand
+ 
+ - **The desk = "nana code"** (`apps/desk`), :7317 via `com.nana.pi-desk`, plus the two dashboards (:7320 / :7321). Frozen by the owner on 2026-10-10 until the owner reopens it; its two signing-key violations stay declared limits meanwhile. The seat parked its eight deliverables on 2026-10-22; reopening the desk deletes their park lines.
+-- **Current priority: discovery (the owner, 2026-10-27).** The owner and the seat find and improve what to build, and carry what they learn into the work. Review on 2026-11-10.
++- **Current priority (2026-11-02):** builder context by design, measured by drop tests. It replaced the 2026-10-27 discovery priority. See `OBJECTIVE.md`.
+ - **UI build briefs (2026-11-05).** A lane that builds a page a person looks at writes its brief from the UI brief template. The template rests on the laptop seat's experiments; the owner chose a rule only.
+ - **Builder context (2026-11-06).** Builders get four lessons lines; fix briefs marked `Card: fix` may skip Precedent. Plans state each caller's observable contract.
+ - **Load log (2026-11-06).** Each pi builder and pi reviewer launch now logs the context files pi loads, the pi version and the roster slot. Claude Code launches still log no context files.
+ - **Seat knowledge lookup retired (2026-11-06).** Claude Code seats no longer get per-prompt knowledge pointers; `nana-knowledge query` stays. Re-run `nana-setup install` to remove the hook.
+ - **Leak guard (2026-11-07).** Before every lane push the seat runs `leak-scan.mjs` chained with `&&`; builds warn on leaked paths.
++- **Session-start orientation (2026-11-07).** `AGENTS.md` opens with "Start here", split by role. Builders and reviewers stay inside their brief; the seat quotes binding decisions into briefs. Not yet drop-tested. Its builder line conflicts with the shared section's startup sentence (FEAT-014 known bug).
+ - **Lanes in flight.** The memory factory runs as lanes under its design document. Seat memory delivery is building.
+ 
+ ## Next
+diff -ruN -x node_modules -x *.db /Users/jwang/second-brain-lanes/nav-B/S/docs/known-bugs/FEAT-014.md /Users/jwang/second-brain-lanes/nav-B/run-SP/docs/known-bugs/FEAT-014.md
+--- /Users/jwang/second-brain-lanes/nav-B/S/docs/known-bugs/FEAT-014.md	2026-11-24 19:04:29
++++ /Users/jwang/second-brain-lanes/nav-B/run-SP/docs/known-bugs/FEAT-014.md	2026-11-24 20:17:37
+@@ -91,3 +91,4 @@
+ - Adoption window (adoption-window, plan): the A-025 Artifact line's writer list stays as the assessment found it. So does the state inventory's journal path under PI_CODING_AGENT_DIR.
+ - Adoption window (adoption-window, plan): the journal's failure and security events still have no code reader.
+ - Adoption window (adoption-window, final review): R-2851 and R-2852 speak of any whole line at or before the window start, but the code checks only the first dated whole line.
++- Session-start orientation (seat, 2026-11-07): the shared working section tells every pi session "At startup, read `HANDOFF.md`". pi builders and reviewers load it, while "Start here" tells them not to read HANDOFF. R-681 pins the shared sentence, so a fix changes the shared section and that test. Fix it when the orientation drop test runs.
+diff -ruN -x node_modules -x *.db /Users/jwang/second-brain-lanes/nav-B/S/docs/sessions/2026-10.md /Users/jwang/second-brain-lanes/nav-B/run-SP/docs/sessions/2026-10.md
+--- /Users/jwang/second-brain-lanes/nav-B/S/docs/sessions/2026-10.md	2026-11-24 19:04:29
++++ /Users/jwang/second-brain-lanes/nav-B/run-SP/docs/sessions/2026-10.md	2026-11-24 20:17:43
+@@ -2,6 +2,14 @@
+ 
+ *Newest first. Frontier in `HANDOFF.md`.*
+ 
++## 2026-11-07 — Orientation follow-up: suite fix and one conflict
++
++The "Start here" rewrite of `AGENTS.md` dropped the old root startup sentence that R-681's test pinned, so that test failed.
++The test now pins the new row-lookup sentence; R-681's contract is unchanged and the test passes.
++The shared working section still tells every pi session to read `HANDOFF.md` at startup, and builders load it.
++That conflicts with "Start here", so it is recorded as a FEAT-014 known bug for the orientation drop test.
++Spend served the current priority: builder context by design.
++
+ ## 2026-11-06 — Builder context picks applied
+ 
+ The owner took the seat's recommendations on #338, #339 and #340.
+diff -ruN -x node_modules -x *.db /Users/jwang/second-brain-lanes/nav-B/S/packages/nana-pack/tests/templates-render.test.mjs /Users/jwang/second-brain-lanes/nav-B/run-SP/packages/nana-pack/tests/templates-render.test.mjs
+--- /Users/jwang/second-brain-lanes/nav-B/S/packages/nana-pack/tests/templates-render.test.mjs	2026-11-24 19:04:31
++++ /Users/jwang/second-brain-lanes/nav-B/run-SP/packages/nana-pack/tests/templates-render.test.mjs	2026-11-24 20:17:11
+@@ -518,7 +518,7 @@
+ 		].every((v) => shared.includes(v)));
+ 
+ 	const startup = "At startup, read `HANDOFF.md`, look up affected `REQUIREMENTS.md` rows by ID (grep or the requirements skill), and read the landscape doc only for pi API questions.";
+-	const rootStartup = "Startup: read `HANDOFF.md`; look up only affected `REQUIREMENTS.md` rows by ID (grep or requirements skill). Read the landscape document only for pi API questions.";
++	const rootStartup = "Look up `REQUIREMENTS.md` rows by ID (grep or the requirements skill).";
+ 	const startupFiles = [
+ 		shared,
+ 		fs.readFileSync(path.join(REPO, "AGENTS.md"), "utf-8"),
