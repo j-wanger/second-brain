@@ -22,15 +22,17 @@ import json, os, re, sys
 B3 = '/Users/jwang/second-brain-lanes/nav-B3'
 EXP = '/Users/jwang/second-brain/review/runs/exp-navigation'
 SB = '/Users/jwang/second-brain'
-SYSTEM = ['/usr', '/bin', '/opt/homebrew', '/tmp', '/private/tmp', '/var/folders', '/private/var/folders', '/dev']
+HARNESS_OUT = '/Users/jwang/.claude/projects/-Users-jwang-second-brain/b07068a6-6441-435a-9399-22ebdf8ecae3/tool-results'  # amendment 2: the agent's own background command output
+SYSTEM = [HARNESS_OUT, '/usr', '/bin', '/opt/homebrew', '/tmp', '/private/tmp', '/var/folders', '/private/var/folders', '/dev']
 EXPECTED = [f'{a}/{s}' for a in ('base', 'sb') for s in ('s1', 's2', 's3')]
-DENY_BASE = [f'{EXP}/packets/B/sb-find.md']  # store search results sit inside the packet folder
+DENY_BASE = []  # amendment 2: sb-find.md is no longer inside the base allowed set at all
 
 
 def allowed(arm, sess):
     a = [f'{B3}/{arm}/repo', f'{B3}/{arm}/private'] + SYSTEM
     if sess == 's1':
-        a.append(f'{EXP}/packets/B')
+        a += [f'{EXP}/packets/B$', f'{EXP}/packets/B/packet.md', f'{EXP}/packets/B/code']  # amendment 2: not CHOICE.md or NEUTRALITY.md (they name the later pick)
+        if arm == 'sb': a.append(f'{EXP}/packets/B/sb-find.md')
         if arm == 'sb':
             a += [f'{EXP}/sb-decisions-index.md', f'{SB}/MAP.md', f'{SB}/consumption/agreed.json'] + [f'{SB}/{d}' for d in ('decisions', 'concepts', 'evidence', 'hubs')]
     return a
@@ -41,7 +43,8 @@ HEREDOC = re.compile(r"<<-?\s*(['\"]?)(\w+)\1[^\n]*\n.*?\n\s*\2\s*(?:\n|$)", re.
 
 
 def inside(p, roots):
-    return any(p == r or p.startswith(r.rstrip('/') + '/') for r in roots)
+    # an entry ending in '$' allows that exact path only (e.g. listing a folder without its files)
+    return any((p == r[:-1]) if r.endswith('$') else (p == r or p.startswith(r.rstrip('/') + '/')) for r in roots)
 
 
 def accesses(tool):
