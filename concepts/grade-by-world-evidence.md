@@ -137,7 +137,6 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - sources/repos/voidzero-dev__vite-plus.md: a verify stage judges bug versus intended behaviour from docs, tests and history without assuming the reporter is right, rating confidence high only for direct evidence (unmeasured)
 - sources/repos/wanshuiyin__Auto-claude-code-research-in-sleep.md: a citation rule forbids writing a 'citations verified' line in the output, so verification shows only in tool traces and audit artifacts (unmeasured)
 - sources/repos/langchain-ai__skills-benchmarks.md: bug-fix tasks are validated by importing and invoking the agent's code, not by reading its source text (unmeasured)
-- bound: sources/repos/nicobailon__pi-subagents.md: a completion guard that guessed from task wording whether edits were required failed tasks solely for finishing without edits; dropped for the process result plus explicitly configured output and acceptance checks (one user's reproduction)
 - sources/web/openai-com-index-introducing-codex.md: Codex presents finished work with citations of terminal logs and test outputs and states uncertainty or test failures, so users can verify its outputs (vendor design, unmeasured)
 
 ## History
@@ -397,3 +396,4 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-23 b177: structured-evidence-fixed-stuck-judge (evidence+) attached from pi-warden; statement unchanged
 - 2026-11-23 b180: page-end-text-called-broken-checkout-met (evidence+) attached from Reticle (removal lens); statement unchanged
 - 2026-11-24 b186: refined with OpenAI's Codex launch post; statement unchanged
+- 2026-11-25 b191: pi-subagents bound line (b178) replaced by the finding wording-guessed-edit-guard-failed-tasks (evidence-), per owner answer single-report-is-a-finding (a): one user's reproduction is a reported observation, n=1, unverified; statement unchanged

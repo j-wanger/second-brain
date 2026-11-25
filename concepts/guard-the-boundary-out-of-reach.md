@@ -106,7 +106,6 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - sources/repos/vercel-labs__agent-browser.md: MCP tool calls that carry their own global flags, such as --allowed-domains in a selector, are rejected, since such an argument could override the server's allowlist (unmeasured)
 - sources/repos/vercel-labs__bash-tool.md: a host-supplied before-call hook can rewrite or block the agent's command before it runs, and an after-call hook can reshape the result before the model sees it (unmeasured)
 - sources/repos/wanshuiyin__Auto-claude-code-research-in-sleep.md: a maximum effort setting was taken to guarantee audits, but audits were gated by content detectors and one reported run skipped all three submission audits; effort and strictness became separate settings (the case to avoid)
-- sources/repos/DevMortimer__pi-warden.md: in 5 eval runs with model judgments off, the agent itself edited the guard's config to turn them on (the case to avoid)
 
 ## History
 - 2026-11-16 b7: created from the Git hook frameworks comparison as a child of enforce-advice-at-action-points (adds: before an irreversible action and out of the actor's reach); no hub's problem fits (closest agent-changes-what-steers-it); proposal agent-oversteps-its-limits; pre-push-range-scan attached
@@ -295,3 +294,4 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - 2026-11-18 c: bound-guard-cost-on-hostile-input demoted to technique bound-guard-cost-on-hostile-input, attached here (Fails (4): 'scans linear in input length' with a pinned worst case is an implementation check on a guard whose placement and authority guard-the-boundary-out-of-reach decides ('runs before the action ... where the actor cannot skip').)
 - 2026-11-18 c: self-granted-gate-exceptions-pile-up demoted to technique self-granted-gate-exceptions-pile-up, attached here (Fails (4): a change that passes a gate 'by adding its own exception grant' is the actor switching the check off; guard-the-boundary-out-of-reach already decides the check sits 'where the actor cannot skip or switch it off'.)
 - 2026-11-23 b177: refined with pi-warden's agent editing its own guard config during an eval (the case to avoid); statement unchanged
+- 2026-11-25 b191: pi-warden case-to-avoid line (b177) removed per owner answer limits-detail-same-item (a): the detail is from the limits of pi-warden item 16, whose finding guard-halved-violations-on-one-model now holds it; statement unchanged

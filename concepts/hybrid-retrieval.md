@@ -9,7 +9,7 @@ hubs:
 relations:
   - {to: memory-index-retrieve-read, type: supports, why: a choice at the retrieve step}
 ---
-Rank stored items by several signals at once (keyword match, embedding similarity, shared entities) rather than one, since each can miss what the others catch.
+Rank stored items by several signals at once (keyword match, embedding similarity, shared entities) rather than one, since each can miss what the others catch. Measure the combination: an added signal can also lower results.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2504-19413.md: Mem0 search fuses semantic similarity, BM25 over lemmatised text and an entity-match boost
@@ -67,3 +67,4 @@ Rank stored items by several signals at once (keyword match, embedding similarit
 - 2026-11-23 b177: rrf-of-reranker-and-first-pass-lowered-recall, hybrid-trailed-bare-vector-on-concepts (evidence-) and typed-links-beat-grep-on-multi-hop (evidence+) attached from gbrain; statement unchanged
 - 2026-11-23 f-b177: rrf-of-reranker-and-first-pass-lowered-recall (evidence-) detached and moved to the technique position-aware-rerank-blend (verifier b177, log 23115): a reranker reading first-pass candidates is not an independent signal of the kind this idea names; statement unchanged
 - 2026-11-23 b181: lesson-recall-gap-in-paraphrase-class attached as evidence+ from the KiroCrew repo study; statement unchanged
+- 2026-11-25 b191: statement reworded to the accepted proposal hybrid-retrieval@b177 (owner answer rerank-blend-not-a-signal = a, with the two remaining findings): an added signal can also lower results

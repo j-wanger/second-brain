@@ -25,14 +25,7 @@ Control an agent action by its cost level. Irreversible actions, so classed by a
 - sources/repos/openai__codex.md: a reviewer model's named risk level sets the outcome: low and medium allow, high needs authorization, critical always denies (unmeasured)
 
 ## Notes
-- Level A, irreversible (publish, merge, delete, send, change permissions): the agent proposes, a person consents to the named step, behind a guard out of the agent's reach, held by a permission.
-- Level B, compounding (memory writes, checker changes, verdicts): the agent acts; an independent checker, re-measured on change, in code.
-- Level C, loud and reversible (tool count, wording, retrieval depth): the agent acts on a default; outcomes measured.
-- Named levels, never a weighted score.
-- Keep level A small, since approvers stop reading: block only high-risk actions.
-- Trial priority is cost level times uncertainty: a contested level B default gets a trial before adoption.
-- Human attention goes to the premise at plan time, level A actions and anomalies.
-- Silence is no level: no-silent-failure holds at all levels.
+- Owner notes, kept verbatim: sources/owner/2026-11-25-controls-follow-cost-level-notes.md
 
 ## History
 - 2026-11-19 b173: created from the owner's cost-of-error decision record
@@ -43,3 +36,4 @@ Control an agent action by its cost level. Irreversible actions, so classed by a
 - 2026-11-23 b181: models-misjudged-own-command-risk attached as evidence+ from the ClayBuddy repo study; statement unchanged
 - 2026-11-24 b182: refined with the Claude Code system-prompts archive (reversibility and blast radius decide confirmation; a user setting moves merge below the ask line); statement unchanged
 - 2026-11-24 b182: refined with the OpenAI Codex repo study; statement unchanged
+- 2026-11-25 b191: Notes moved verbatim to sources/owner/2026-11-25-controls-follow-cost-level-notes.md and linked, per owner answer notes-and-word-cap (b), to free room under the word cap; statement unchanged

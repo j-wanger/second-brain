@@ -1,26 +1,27 @@
 ---
-name: Real-use failures are captured automatically; a second independent one earns a trial
+name: Real-use failures are captured automatically; a repeat, or one irreversible or compounding failure, earns a trial
 aliases: [production loop, failure signals feed back, close the production loop]
 kind: process
 parent: null
 theme: improving-the-harness
-io: {input: "failure signals from real use", operation: "capture each automatically; one occurrence becomes a note; a second independent occurrence opens a trial, ranked by cost level times uncertainty, level A first", output: "a note, or a ranked trial of a change"}
+io: {input: "failure signals from real use", operation: "capture each automatically; one occurrence becomes a note; a second independent occurrence opens a trial, ranked by cost level times uncertainty, level A first; one credible level A or B failure starts containment and a trial at once", output: "a note, or containment and a ranked trial of a change"}
 hubs:
   - {hub: repeated-mistakes, role: primary}
   - {hub: self-improvement-stalls, role: also}
 relations:
   - {to: no-silent-failure, type: borrows_from, why: "capture is automatic only, since a signal that depends on someone remembering to tag it fails silently"}
-  - {to: lesson-reach-needs-independent-cases, type: borrows_from, why: "one occurrence earns a note, and only a second independent occurrence earns a trial"}
+  - {to: lesson-reach-needs-independent-cases, type: borrows_from, why: "one occurrence earns a note and a second independent occurrence earns a trial; the exception is one credible failure at cost level A or B"}
   - {to: controls-follow-cost-level, type: borrows_from, why: "trials are ranked by cost level times uncertainty, level A first; level B process changes run in shadow, level C ones go live"}
   - {to: stage-harness-change-live, type: borrows_from, why: "a level B process change runs in shadow for one batch, both ways, before switching"}
   - {to: choose-the-work-mode, type: supports, why: "captures the rework and escaped defects by which a work mode is judged"}
   - {to: measure-oversight-in-deployment, type: overlaps, why: "shared: signals come from real use, counted by code rather than by someone's recall; differs: that builds a baseline of how people oversee agents, this turns failure signals into notes and trials"}
   - {to: no-silent-failure, type: overlaps, why: "shared: failures in real use are recorded as they happen; differs: there the agent reports on set triggers, here failure signals are captured automatically and a repeat escalates to a trial"}
 ---
-Capture failure signals from real use automatically only: rework, escaped defects, and an agent acting against a signed-off rule. One occurrence is a note; a second independent one earns a trial, ranked by cost level times uncertainty, level A first.
+Capture real-use failures automatically only: rework, escaped defects, agents acting against signed-off rules. One occurrence is a note and a second independent one earns a trial; one credible irreversible or compounding failure starts containment and a trial at once.
 
 ## Implementations
 - sources/owner/2026-11-19-production-loop.md: owner decision setting the failure signals, automatic-only capture, note at one occurrence and trial at a second independent one, trial ranking, shadow for level B process changes and anomaly reporting (owner-signed policy)
+- sources/owner/2026-11-25-answer-severity-exception-for-harness-trials-answered-3a505200b4db.md: owner-answered severity exception for one credible level A/B failure
 
 ## Notes
 - Failure signals: rework, escaped defects, and an agent's action contradicting a signed-off rule. A rejected sign-off or reworded statement was offered as a signal and not chosen.
@@ -31,3 +32,4 @@ Capture failure signals from real use automatically only: rework, escaped defect
 
 ## History
 - 2026-11-19 b175: created from the owner's production-loop decision record; theme improving-the-harness (learning from repeated failures at the level of the system); the level B shadow rule kept as a note, not its own idea (admission parts 2 and 4)
+- 2026-11-25 b191: refined per owner answer severity-exception-for-harness-trials (b): one credible level A or B failure starts containment and a trial at once, level C still waits for a second occurrence; ranking kept in io, dropped from the statement to fit the cap

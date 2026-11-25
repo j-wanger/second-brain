@@ -1,6 +1,6 @@
 ---
-name: Input sent to a busy agent is steered or queued, never dropped
-aliases: [steer or queue, mid-turn input delivery]
+name: Input sent to a busy agent is steered, queued or redirects the turn, never dropped
+aliases: [steer or queue, mid-turn input delivery, redirect mode]
 kind: pattern
 parent: null
 theme: harness-engineering
@@ -9,7 +9,7 @@ hubs:
 relations:
   - {to: deliver-messages-when-agent-idle, type: contrasts, why: "that one holds every message until the agent is idle; this one also allows steering input into the running turn at a safe point"}
 ---
-Input sent to an agent while it works is either steered into the running turn at a safe point or queued for after the turn, and never dropped, even when a steer fails.
+Input sent to a working agent is steered into the running turn at a safe point, queued for after it, or redirects it keeping completed work, and never dropped, even when a steer fails.
 
 ## Implementations
 - sources/repos/K9i-0__ccpocket.md: source of the steer-or-queue-never-drop technique; no separate instance
@@ -40,3 +40,4 @@ Input sent to an agent while it works is either steered into the running turn at
 - 2026-11-24 f-b181: verifier b181 (log 23303): mu line changed from bound to the case to avoid: steering after the last turn is steering at an unsafe point, and the inbox fix realizes the idea; statement unchanged
 - 2026-11-24 f-b182: verifier b182 (log 23342): turnstone-memory line scoped to the fold path, where the source places the tool_result folding; statement unchanged
 - 2026-11-24 b183: mid-task-goal-additions-mostly-lost (evidence-) attached from InterventionBench, statement unchanged, since the study did not compare steering with queueing the change after the turn; queue-interrupts-inside-call-block (technique) attached from AsyncLM; bound line from OpenAI's Realtime API reference
+- 2026-11-25 b191: statement and name add a third delivery mode, redirect (generation restarts with completed work kept), per owner answer interrupt-mode-is-steer (c); redirect-restarts-turn-keeping-work attached as technique from the Hermes Agent repo study (note item 19)
