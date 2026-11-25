@@ -63,7 +63,7 @@ function startExtract(b) {
 // p: {id} for a batch, or {id, commit} for a fix or merge-repair commit
 const verifier = (p, k) => agent(p.commit
   ? `You are the verifier for ${p.id}, commit ${p.commit}. Working directory ${ROOT}. Follow ${ROOT}/VERIFY.md, section "Fix and repair commits". Judge from the diff and the notes. Cite log_line as the line number in ${ROOT}/log.jsonl now. Write only ${ROOT}/review/verify-${p.id}.${k}.jsonl (JSON lines as VERIFY.md describes). Do not run git commands that change anything.`
-  : `You are the verifier for batch ${p.id}. Working directory ${ROOT}. Follow ${ROOT}/VERIFY.md exactly for batch ${p.id}. Start commit: start_commit in runs/${p.id}.json. End commit: the commit whose subject starts "${p.id}: ingest" (git log --all --format='%H %s'). Read files as of the end commit. Cite log_line as the line number in ${ROOT}/log.jsonl now. Write only ${ROOT}/review/verify-${p.id}.${k}.jsonl (JSON lines as VERIFY.md describes). Do not run git commands that change anything.`,
+  : `You are the verifier for batch ${p.id}. Working directory ${ROOT}. Follow ${ROOT}/VERIFY.md exactly for batch ${p.id}. Start commit: start_commit in runs/${p.id}.json. End commit: the review target, the full hash in review/targets/${p.id}.json on branch lane-${p.id} (git show lane-${p.id}:review/targets/${p.id}.json), written by ./sb batch close. Read files as of it, and put "snapshot": "<that full hash>" on every line you write. Cite log_line as the line number in ${ROOT}/log.jsonl now. Write only ${ROOT}/review/verify-${p.id}.${k}.jsonl (JSON lines as VERIFY.md describes). Do not run git commands that change anything.`,
   { label: `verify ${p.id} #${k}`, phase: 'Verify', schema: VREPORT })
 
 const out = { rounds: [], stopReason: null }

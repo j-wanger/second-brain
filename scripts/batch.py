@@ -190,32 +190,56 @@ def merge_rows(runs):  # two runs -> merged rows: wrong if either says wrong; ev
         ok = len(vs) == len(runs) and all(v.get('verdict') == 'accept' for v in vs)
         out.append({**vs[0], 'verdict': 'accept' if ok else ('unclear' if any(v.get('verdict') == 'accept' for v in vs) else vs[0].get('verdict')), 'votes': [v.get('verdict') for v in vs]})
     return out, both, agree
-def bind_rows(out, end, source):
+def bind_rows(out, end, source, strict=False):
+    """Attach to each judgment the file and blob it judged, as of commit `end`. With strict (snapshot-v1), a judgment on a
+    log line takes its target from the pinned log line itself, not from the verifier's own concept field: a differing
+    concept, or a target that does not resolve at `end`, is a problem, except a logged merge, whose idea file can be gone
+    (recorded as absent). Missed items name no existing file and get no file binding. Returns the problems."""
+    probs, logged = [], {}
+    if strict and end:
+        for n, l in enumerate(sh('git', 'show', f'{end}:log.jsonl').stdout.split('\n'), 1):
+            try: logged[n] = json.loads(l) if l.strip() else {}
+            except ValueError: logged[n] = {}
     for v in out:
-        c = v.get('concept')
-        if not end or not c or v.get('action') == 'hub': continue
+        if not end or v.get('action') == 'hub': continue
+        if strict and v.get('action') == 'missed' and v.get('log_line') is None: continue
+        n = v.get('log_line'); entry = logged.get(n) if strict and isinstance(n, int) else None
+        c = (entry or {}).get('concept') if strict else v.get('concept')
+        if strict and entry is None: probs.append(f'line {n}: no log line {n} at {end[:12]}'); continue
+        if strict and v.get('concept') and v['concept'] != c: probs.append(f'line {n}: judgment names concept {v["concept"]!r}, but the pinned log line names {c!r}'); continue
+        if not c:
+            if strict: probs.append(f'line {n}: the pinned log line names no concept to bind')
+            continue
         for kind in ('concepts', 'evidence'):
             r = sh('git', 'rev-parse', f'{end}:{kind}/{c}.md', check=False)
             if r.returncode == 0: v['judged'] = {'commit': end, 'file': f'{kind}/{c}.md', 'blob': r.stdout.strip(), 'source': source}; break
-    return out
+        else:
+            if strict and (entry or {}).get('action') == 'merge': v['judged'] = {'commit': end, 'file': None, 'absent': f'{c} (merged away)', 'source': source}
+            elif strict: probs.append(f'line {n}: target {c!r} does not resolve to a concept or evidence file at {end[:12]}')
+    return probs
 def merged_check(B, runs, mat, S):
-    """The merged file review/verify-B.jsonl must be exactly what vmerge computes from the two runs at the pinned snapshot:
-    one row per material log line, with the same verdict, votes, should_be(s) and judged commit/file/blob."""
+    """The merged file review/verify-B.jsonl must equal what vmerge computes from the two runs at the pinned snapshot: every
+    row (material verdicts, missed items, hub judgments), each the same number of times, field for field."""
     try: got = [json.loads(l) for l in open(P('review', f'verify-{B}.jsonl')) if l.strip()]
     except (OSError, ValueError): return ['merged file missing or unreadable']
-    norm = lambda x: json.loads(json.dumps(x))
-    exp = {v['log_line']: norm(v) for v in bind_rows(merge_rows(runs)[0], S, 'runs') if v.get('log_line') in mat}
+    norm = lambda x: json.dumps(x, sort_keys=True, ensure_ascii=False)
+    exp_rows = merge_rows(runs)[0]; probs = bind_rows(exp_rows, S, 'runs', strict=True)
+    import collections
+    E, G = collections.Counter(map(norm, exp_rows)), collections.Counter(map(norm, json.loads(json.dumps(got))))
+    lost, extra = E - G, G - E
     rows = {}
     for v in got:
         if v.get('log_line') in mat: rows.setdefault(v['log_line'], []).append(v)
-    probs = []
     miss = sorted(mat - set(rows)); dup = sorted(k for k, v in rows.items() if len(v) > 1)
     if miss: probs.append(f'merged file lacks verdicts for material lines {miss[:5]}')
     if dup: probs.append(f'merged file repeats material lines {dup[:5]}')
-    for k in sorted(set(rows) & set(exp)):
-        g, e = rows[k][0], exp[k]
-        bad = [f for f in ('verdict', 'votes', 'should_be', 'should_be_by_run', 'judged') if g.get(f) != e.get(f)]
+    el = {v['log_line']: json.loads(json.dumps(v)) for v in exp_rows if v.get('log_line') in mat}
+    for k in sorted(set(rows) & set(el)):
+        bad = [f for f in sorted(set(rows[k][0]) | set(el[k])) if rows[k][0].get(f) != el[k].get(f)]
         if bad: probs.append(f'line {k}: merged {", ".join(bad)} differ from the runs at {S[:12]}')
+    if lost or extra:
+        desc = lambda c: [(json.loads(k).get('action'), json.loads(k).get('log_line'), json.loads(k).get('concept')) for k in list(c.elements())[:5]]
+        probs.append(f'merged file differs from the runs at {S[:12]}: {sum(lost.values())} expected row(s) missing or altered {desc(lost)}, {sum(extra.values())} row(s) not produced by the runs {desc(extra)}')
     return probs
 def runs_check(B, single=False):
     """The verifier run files of batch B: both review/verify-B.1.jsonl and .2.jsonl (one with single), every line valid
@@ -386,7 +410,8 @@ elif cmd == 'vmerge':  # two independent verifier runs -> one verdict file: wron
     # bind-check-to-hash: each verdict names the blob of the file it judged, as of the pinned snapshot (snapshot-v1);
     # legacy batches fall back to the commit found by its "B: ingest" subject, and say so
     end = S or next((l.split(' ', 1)[0] for l in sh('git', 'log', '--format=%H %s').stdout.split('\n') if l.split(' ', 1)[-1].startswith(f'{B}: ingest')), None)
-    bind_rows(out, end, 'runs' if S else 'legacy-subject')
+    bp = bind_rows(out, end, 'runs' if S else 'legacy-subject', strict=bool(S))
+    if bp: print(json.dumps({'batch': B, 'ok': False, 'problems': bp})); sys.exit(f'vmerge {B} refused: ' + '; '.join(bp))
     with open(P('review', f'verify-{B}.jsonl'), 'w') as f:
         for v in out: f.write(json.dumps({**v, 'mode': 'single'} if single else v, ensure_ascii=False) + '\n')
     print(json.dumps({'batch': B, 'ok': True, 'runs': '1 (single mode)' if single else len(runs), 'material_lines': len(mat), 'lines_both': both, 'agreement': round(agree / both, 3) if both else None, 'bound_to_blob': sum(1 for v in out if v.get('judged')), 'snapshot': S, 'binding': 'snapshot-v1' if S else 'legacy (judged commit found by subject)'}))
@@ -443,7 +468,7 @@ elif cmd == 'merge':
     ALLOWED = _re.compile(r'^(concepts/|evidence/|hubs/|consumption/projects/[\w-]+/applies\.md$|log\.jsonl$|INDEX\.md$|MAP\.md$|runs/[\w-]+\.json$|review/rewording-proposals\.jsonl$)')
     for n in list(names):
         mb = sh('git', 'merge-base', 'HEAD', f'lane-{n}').stdout.strip()
-        bad = [f for f in sh('git', 'diff', '--name-only', mb, f'lane-{n}').stdout.split() if not ALLOWED.match(f) or (f.startswith('runs/') and f != f'runs/{n}.json')]
+        bad = [f for f in sh('git', 'diff', '--name-only', mb, f'lane-{n}').stdout.split() if f != f'review/targets/{n}.json' and (not ALLOWED.match(f) or (f.startswith('runs/') and f != f'runs/{n}.json'))]
         if bad: failed.append({'lane': n, 'why': f'touches paths outside the store: {bad[:10]}'}); names.remove(n); continue
         if not n.startswith('fix-'):
             r = sh('git', 'show', f'lane-{n}:runs/{n}.json', check=False)
