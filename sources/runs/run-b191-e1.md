@@ -1,13 +1,17 @@
 ---
 type: run
 id: run-b191-e1
-preregistered: true
+preregistered: false
+retrospective: true
+provenance: "post-run write-up and analysis, made after ./sb batch audit b191 passed; nothing here was predeclared. The underlying batch b191 was itself preregistered (runs/b191.json, sources named on the command line before open, start commit 3a486089); this record's findings, counts and limits were not."
 tests: [own-unchecked-output-compounds, bind-check-to-hash, grade-by-world-evidence, guard-fails-closed]
 feature: repair-completion
 artifacts: [runs/b191.json, review/runs/b191-audit-1.json, review/runs/b191-audit-2.json, review/runs/b191-raw/, review/runs/b191-verifier-format-correction.json, review/verify-b191.jsonl, review/verify-b191.final.jsonl, review/targets/b191.json, review/targets/b191.final.json]
 status: done
 ---
 ## Question
+Retrospective record (written after the run, not preregistered); the batch it describes was preregistered in runs/b191.json.
+
 Does one real snapshot-v1 batch, run through the active single-batch path (review/workflows/ingest-one.js), reach a passing ./sb batch audit with its repairs judged at the exact repaired commit? This is the measured feedback for the repair-completion feature. It is a reviewed and amended real run, not a blind accuracy experiment.
 
 ## Design
