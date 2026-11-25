@@ -10,7 +10,7 @@ governed_by:
   - {concept: guard-fails-closed, status: met, how: "A missing, misspelt or unknown binding or retrieval field fails the audit unless the batch is listed as an explicit exemption; a git command that cannot read a commit raises instead of reading as no change.", check: "scripts/tests/test_batch.py"}
   - {concept: grader-surfaces-uncertainty, status: met, how: "An unclear original judgment stays unresolved after a no-op repair (unresolved_original); the Atlas shows verifier: unclear, never fixed.", check: "scripts/tests/test_batch.py"}
   - {concept: tool-output-states-its-limits, status: met, how: "batch_status states its scope (lint, fixgap and retrieval packets run only by ./sb batch audit, not at build); the Atlas chip says repair confirmed at this build and not a full audit; retrieval packets say they are material supplied, not proof of reading.", check: "scripts/tests/test_batch.py"}
-  - {concept: own-unchecked-output-compounds, status: partial, how: "A fixer's repairs are judged by a final-state verifier before the batch counts as complete; but that verifier is the same model family, and no real batch has yet run the final stage.", check: "none until E1 (review/completion-checklist.md)"}
+  - {concept: own-unchecked-output-compounds, status: partial, how: "A fixer's repairs are judged by a final-state verifier before the batch counts as complete. One real batch has run the final stage (b191: 2 obligations, both resolved, audit exit 0), but that verifier is the same model family as the fixer, and in b191 it confirmed a repair both original verifiers had already described, so it has not yet been shown to catch anything they missed.", check: "sources/runs/run-b191-e1.md"}
 ---
 A batch's repairs count as complete only when a final-state check, bound to the exact repaired commit, resolves every recomputed obligation and nothing it judged has changed since; otherwise they read as recorded, failed or unclear.
 
@@ -26,10 +26,13 @@ A batch's repairs count as complete only when a final-state check, bound to the 
 - scripts/tests/test_batch.py, orchestrator's runs: 141/141, exit 0, at 9dd37676; 142/142, exit 0, at ee44b4c9 (cases final:, r16, r17, unclear original, r12 #3, retrieval fail-closed, batch_status scope and git failure).
 - Reviewer (R22), independently at 9dd37676: 140/141. The one failure was a test assertion still expecting the old batch_status scope wording; it passed in a focused rerun of that case. Not one uninterrupted 141/141 run.
 - scripts/tests/test_ingest_one.mjs: 13/13, exit 0, at 9dd37676; reviewer re-run 13/13.
-- All of the above are fixture tests of the mechanism. No real batch has run the final stage yet; the measured feedback this feature needs comes from E1's audit, which has not run (review/e1-runbook.md).
+- All of the above are fixture tests of the mechanism.
+- Real run: b191 (E1), sources/runs/run-b191-e1.md: final stage run on 2 obligations, both resolved at 899c0871; ./sb batch audit b191 exit 0, every check ok (review/runs/b191-audit-2.json). Reviewed and amended before verification; n = 1.
+- scripts/tests/test_batch.py 160/160 exit 0 at 90562387 (adds content coverage, material freshness footprint and fail-closed start-commit controls); test_ingest_one.mjs 17/17 (resume cases).
 
 ## Gaps
-- own-unchecked-output-compounds: the final-state verifier is the same model family as the fixer, and no real batch has run the final stage yet (E1 in review/completion-checklist.md). The measured result of that run goes back to the store as a separate retrospective own-run record, not as E1's input.
+- own-unchecked-output-compounds: the final-state verifier is the same model family as the fixer; one real batch (b191) ran the final stage and it caught nothing the original verifiers had not; no rate can be estimated from one batch.
 
 ## History
 - 2026-11-25: created as the self-application example (review/completion-checklist.md D1), following the project-use sequence in consumption/README.md
+- 2026-11-25: measured feedback from b191 (sources/runs/run-b191-e1.md); content coverage and the material freshness footprint added (90562387)

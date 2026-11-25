@@ -1,4 +1,4 @@
-# E1: the owner-answer batch b191 (prepared 2026-11-25; not yet opened)
+# E1: the owner-answer batch b191 (run 2026-11-25; audit exit 0)
 
 Purpose: the first real snapshot-v1 batch, through the active single-batch path, implementing the store changes six owner answers of 2026-11-25 require, with the audit deciding completion. It replaces the earlier prepared input (sources/runs/exp-verifier-remeasure.md), which was the orchestrator's choice, not an owner-mandated source; b191 was never opened, so no id or history is reused.
 
@@ -29,3 +29,9 @@ Purpose: the first real snapshot-v1 batch, through the active single-batch path,
 ## Success and honest failure
 - Success: audit exit 0 with every check ok.
 - Honest failure: any check failing, recorded with its JSON; the batch stays open and nothing is claimed implemented on its strength.
+
+## Outcome (2026-11-25)
+./sb batch audit b191 exit 0, every check ok (review/runs/b191-audit-2.json; reviewer's independent audit identical). First audit exit 1 kept (review/runs/b191-audit-1.json). Run history: runs/b191.json amendments and audit; review/owner-answers-2026-11-25.md; sources/runs/run-b191-e1.md.
+
+## Brief for later batches (after b191)
+The orchestrator's sources text must not widen the verifier's scope: ask for one verdict row per material log line (new, refine, partial, attach, merge), none for move, parent or none, while every content change is still inspected. b191's brief said "judge every b191 log line", which produced rows for a move line (review/runs/b191-verifier-format-correction.json).

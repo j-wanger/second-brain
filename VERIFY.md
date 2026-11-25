@@ -42,7 +42,8 @@ You may be given a commit instead of a batch: a fixer's commit (`verifier fixes 
 
 End with a short report: counts by verdict and failure, the three most important wrong decisions, and what in PROCESS.md would have prevented them.
 
-## Two extra checks (apply to every log line, in addition to VERIFY.md)
+## Extra lenses (apply to every material log line: new, refine, partial, attach, merge)
+Write one verdict row per material log line and none for move, parent or none lines; still inspect every content change the batch made, and when a non-material line changed content that no material line covers, report it as missed rather than judging that line.
 
 **Scope lens.** For every evidence statement the batch created or changed, list the qualifiers the source places on the result: number of seeds or runs, which models, which tasks or benchmark, under what condition or prompt ("when asked", "on Python tasks"), sample size, and whether it was measured or inferred. Check each qualifier against the statement: a qualifier the source states and the statement drops, so that the statement claims more than the source (it widens which models, tasks, runs or conditions the result covers), makes the line wrong with failure "support". A setup detail that does not widen the claim may stay on the Sources line (exp-verifier-lenses-fresh). Quote the source qualifier. Apply the same check to the evidence's `name`: it is derived from the statement and may leave out detail, but a name that says more than its statement (drops who or which model, a hedge or "self-reported"; adds an absolute, a cause or a stronger comparison) is wrong with failure "support" (PROCESS.md, naming a finding).
 
