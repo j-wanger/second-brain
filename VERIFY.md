@@ -30,7 +30,9 @@ Also check, per source: did the batch miss an idea the source states plainly? Lo
 
 Write one JSON line per judgment to `review/verify-<B>.jsonl`:
 
-`{"batch": "<B>", "log_line": <line number in log.jsonl>, "concept": "<slug>", "action": "<as logged>", "verdict": "correct|wrong|unclear", "failure": "<kind or null>", "should_be": "<the right outcome, or null>", "quote": "<verbatim from the source or file that settles it>", "why": "<one sentence>"}`
+`{"batch": "<B>", "log_line": <line number in log.jsonl>, "concept": "<slug>", "action": "<as logged>", "verdict": "correct|wrong|unclear", "failure": "<kind or null>", "should_be": "<the right outcome, or null>", "quote": "<verbatim from the source or file that settles it>", "why": "<one sentence>", "snapshot": "<full 40-character hash of the commit you judged>"}`
+
+`snapshot` is the commit you were told to judge (revision binding, 2026-11-25): copy its full hash unchanged onto every line. `./sb batch vmerge` refuses a run whose lines name no commit, an abbreviated hash, or a different commit from the other run, and checks that the commit holds the batch's log lines and none of its fix lines.
 
 You are measured by how rarely you pass a wrong decision. A wrong `correct` is worse than an `unclear`.
 

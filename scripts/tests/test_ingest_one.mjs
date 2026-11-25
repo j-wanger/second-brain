@@ -5,10 +5,11 @@ import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url
 const src = fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '../../review/workflows/ingest-one.js'), 'utf8').replace('export const meta', 'const meta')
 const run = (agentImpl) => new Function('args', 'agent', 'parallel', 'phase', `return (async () => {${src}})()`)(
   { batch: 'bT', sources: '' }, agentImpl, fs => Promise.all(fs.map(f => f())), () => {})
-const ok = { report: 'r', new_ideas: [], commit: 'abc', lint_ok: true }, v = { counts: '1/0/0', report: 'r' }
+const ok = { report: 'r', new_ideas: [], commit: 'abc', snapshot: 'a'.repeat(40), lint_ok: true }, v = { counts: '1/0/0', report: 'r' }
 const by = m => async (p, o) => { const l = o.label; for (const [k, val] of Object.entries(m)) if (l.startsWith(k)) return typeof val === 'function' ? val(l) : val; return null }
 const cases = [
   ['all agents return nothing', async () => null, r => r.ok === false && /resolver/.test(r.stopReason)],
+  ['resolver returns no full snapshot hash', by({ resolve: { ...ok, snapshot: 'abc' } }), r => r.ok === false && /snapshot/.test(r.stopReason)],
   ['resolver reports lint failure', by({ resolve: { ...ok, lint_ok: false } }), r => r.ok === false && /lint/.test(r.stopReason)],
   ['one verifier missing', by({ resolve: ok, 'verify bT #1': v, 'verify bT #2': null, fix: ok }), r => r.ok === false && /verifier run\(s\) returned nothing: 2/.test(r.stopReason)],
   ['both verifiers missing', by({ resolve: ok, fix: ok }), r => r.ok === false && /1, 2/.test(r.stopReason)],
