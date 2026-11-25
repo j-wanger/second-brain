@@ -285,22 +285,110 @@ function decOf(n, depth = 0) {
   if (n.type === 'idea') return homeDec.get(n.slug) || null;
   const a = (n.attachedTo || [])[0]; return a ? decOf(byId.get('c:' + a.to), depth + 1) : null;
 }
+// Decision sign-off bundles (owner answer scope-of-decision-signoff = b; scripts/coverage.py is the same rule, parity tested):
+// agreeing a decision records what the page shows under it (each item's full-content rev and placement); coverage holds only
+// for those items while unchanged. Additions and changes read added/changed since agreed, or assessed since agreed when a
+// passing audit recorded a receipt bound to this exact agreement event (DATA.assessed). A bundle that is missing, partial
+// or malformed covers nothing.
+const HEX16 = /^[0-9a-f]{16}$/, HEX40 = /^[0-9a-f]{40}$/, ISO = /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?Z$/, KINDS = ['idea', 'evidence', 'technique'];
+const canonical = v => v === null || typeof v !== 'object' ? JSON.stringify(v) : Array.isArray(v) ? '[' + v.map(canonical).join(',') + ']'
+  : '{' + Object.keys(v).sort().map(k => JSON.stringify(k) + ':' + canonical(v[k])).join(',') + '}';
+// SHA-256 in plain JavaScript (synchronous; crypto.subtle is unavailable outside secure contexts), first 16 hex digits
+function sha256hex(str) {
+  const K = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  const bytes = new TextEncoder().encode(str), l = bytes.length, n = ((l + 9 + 63) >> 6) << 6, m = new Uint8Array(n);
+  m.set(bytes); m[l] = 0x80; const dv = new DataView(m.buffer); dv.setUint32(n - 4, l * 8 >>> 0); dv.setUint32(n - 8, Math.floor(l / 0x20000000));
+  const H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19], W = new Uint32Array(64), r = (x, k) => (x >>> k) | (x << (32 - k));
+  for (let o = 0; o < n; o += 64) {
+    for (let i = 0; i < 16; i++) W[i] = dv.getUint32(o + i * 4);
+    for (let i = 16; i < 64; i++) W[i] = (r(W[i-15], 7) ^ r(W[i-15], 18) ^ (W[i-15] >>> 3)) + W[i-16] + (r(W[i-2], 17) ^ r(W[i-2], 19) ^ (W[i-2] >>> 10)) + W[i-7] >>> 0;
+    let [a, b, c, d, e, f, g, h] = H;
+    for (let i = 0; i < 64; i++) {
+      const t1 = h + (r(e, 6) ^ r(e, 11) ^ r(e, 25)) + ((e & f) ^ (~e & g)) + K[i] + W[i] >>> 0, t2 = (r(a, 2) ^ r(a, 13) ^ r(a, 22)) + ((a & b) ^ (a & c) ^ (b & c)) >>> 0;
+      h = g; g = f; f = e; e = d + t1 >>> 0; d = c; c = b; b = a; a = t1 + t2 >>> 0;
+    }
+    H[0] = H[0] + a >>> 0; H[1] = H[1] + b >>> 0; H[2] = H[2] + c >>> 0; H[3] = H[3] + d >>> 0; H[4] = H[4] + e >>> 0; H[5] = H[5] + f >>> 0; H[6] = H[6] + g >>> 0; H[7] = H[7] + h >>> 0;
+  }
+  return H.map(x => x.toString(16).padStart(8, '0')).join('');
+}
+const h16 = text => sha256hex(text).slice(0, 16);
+const bundleFp = b => h16(canonical(Object.fromEntries(Object.entries(b).filter(([k]) => k !== 'fp'))));
+const FPOK = new Map();  // canonical bundle text -> whether its fingerprint matches (cached; bundles are small and few)
+const fpOk = b => { const c = canonical(b); if (!FPOK.has(c)) FPOK.set(c, typeof b.fp === 'string' && bundleFp(b) === b.fp); return FPOK.get(c); };
+function bundleProblem(b, rec) {
+  if (!b || typeof b !== 'object' || Array.isArray(b)) return 'agreed without a recorded bundle';
+  if (b.v !== 1) return 'unknown bundle version';
+  if (typeof rec.at !== 'string' || !ISO.test(rec.at)) return 'agreement record has no valid time';
+  if (typeof b.build !== 'string' || !HEX40.test(b.build)) return 'bundle has no valid build commit';
+  if (typeof b.built !== 'string' || !/^\d{4}-\d\d-\d\d$/.test(b.built)) return 'bundle has no valid build date';
+  if (typeof b.decision_rev !== 'string' || !HEX16.test(b.decision_rev)) return 'bundle has no valid decision_rev';
+  if (!Array.isArray(b.items)) return 'bundle has no item list';
+  const keys = e => Object.keys(e).sort().join(',');
+  if (!b.items.every(e => e && typeof e === 'object' && !Array.isArray(e) && keys(e) === 'id,kind,rev,via' && ['id', 'kind', 'rev', 'via'].every(k => typeof e[k] === 'string' && e[k])
+      && KINDS.includes(e.kind) && HEX16.test(e.rev))) return 'bundle has a malformed item';
+  const ids = b.items.map(e => e.id); if (new Set(ids).size !== ids.length) return 'bundle lists an item twice';
+  const ideasIn = new Set(b.items.filter(e => e.kind === 'idea').map(e => e.id));
+  if (b.items.some(e => e.kind === 'idea' ? !['idea', 'loose'].includes(e.via) : !ideasIn.has(e.via))) return 'bundle has an inconsistent placement';
+  if (!fpOk(b)) return 'bundle fingerprint missing or mismatched';
+  return null;
+}
+const viaOf = n => { if (n.type === 'idea') { const d = homeDec.get(n.slug); return d ? ((d.ideas || []).includes(n.slug) ? 'idea' : 'loose') : null; } return ((n.attachedTo || [])[0] || {}).to || null; };
+function bundleOf(d) {  // [bundle, null] when d is agreed with its current text and holds a valid bundle; else [null, why]
+  if (stateOf(d).k !== 'agreed') return [null, 'decision not agreed with its current text'];
+  const rec = STATE[skey(d)] || {}, why = bundleProblem(rec.bundle, rec);
+  if (why) return [null, why];
+  if (rec.bundle.decision_rev !== d.rev) return [null, 'bundle decision_rev does not match the decision text'];
+  return [rec.bundle, null];
+}
+// a rewording the owner accepted in a question answer (DATA.answerApps, frozen proposal): valid while the live q:<id> record
+// still has that answer, answer time and option wording, and no direct action on the item is newer than the answer
+function answerAcceptance(n, s) {
+  const app = n.type === 'idea' && (DATA.answerApps || []).find(a => a.concept === n.slug); if (!app) return null;
+  const q = STATE['q:' + app.question];
+  if (!q || q.answer !== app.answer || q.at !== app.answer_at || !q.card || q.card.option !== app.option) return null;
+  if (s.statement !== app.before || n.statement !== app.after || typeof s.at !== 'string' || !(s.at < app.answer_at)) return null;
+  return app;
+}
 const stateOf = n => {
   const s = STATE[skey(n)];
   if (!s) {
     if (n.signed) return { k: 'agreed' };
     const d = n.type === 'idea' || n.type === 'evidence' || n.type === 'technique' ? decOf(n) : null;
-    if (d && stateOf(d).k === 'agreed') return { k: 'agreed', covered: d };
-    return { k: 'proposed' };
+    if (!d || stateOf(d).k !== 'agreed') return { k: 'proposed' };
+    const [b, why] = bundleOf(d);
+    if (!b) return { k: 'proposed', bundleProblem: why, dec: d };
+    const e = b.items.find(x => x.id === n.slug), via = viaOf(n);
+    if (e && e.kind === n.type && e.rev === n.rev && e.via === via) return { k: 'agreed', covered: d };
+    const rec = STATE[skey(d)];
+    const r = (DATA.assessed || []).find(x => x.decision === d.id && x.item === n.slug && x.rev === n.rev && x.via === via && x.decision_rev === d.rev && x.bundle_at === rec.at && x.bundle_fp === b.fp);
+    if (r) return { k: 'assessed_since_agreed', assessed: r, dec: d };
+    return { k: e ? 'changed_since_agreed' : 'added_since_agreed', dec: d };
   }
   if (s.state === 'agreed' && s.statement !== n.statement && (DATA.proposals || []).some(p => p.concept === n.slug && DEC[p.id] && DEC[p.id].decision === 'accepted' && p.after === s.statement && p.before === n.statement))
     return { k: 'agreed', s, applying: true };
-  if (s.state === 'agreed' && s.statement !== n.statement) return { k: 'reworded', s };
+  if (s.state === 'agreed' && s.statement !== n.statement) { const app = answerAcceptance(n, s); return app ? { k: 'agreed', s, acceptedInAnswer: app } : { k: 'reworded', s }; }
   return { k: s.state, s };
 };
+// the bundle the page records when the owner agrees decision d: what it shows under d (coverage.make_bundle is the same)
+async function makeBundle(d) {
+  const filed = new Set(decIdeas(d)), items = [];
+  for (const [list, via] of [[d.ideas || [], 'idea'], [d.loose || [], 'loose']]) for (const s of list) { const n = byId.get('c:' + s); if (n && n.rev) items.push({ id: s, kind: 'idea', rev: n.rev, via }); }
+  for (const n of DATA.nodes) if ((n.type === 'evidence' || n.type === 'technique') && n.rev && (n.attachedTo || [])[0] && filed.has(n.attachedTo[0].to)) items.push({ id: n.slug, kind: n.type, rev: n.rev, via: n.attachedTo[0].to });
+  items.sort((x, y) => x.id < y.id ? -1 : x.id > y.id ? 1 : 0);
+  const b = { v: 1, build: DATA.buildCommit, built: DATA.built, decision_rev: d.rev, items };
+  b.fp = bundleFp(b); return b;
+}
 async function setState(n, k) {
   const key = skey(n); const prev = STATE[key];
+  const isDec = key.startsWith('decision:');
+  if (isDec && k === 'agreed' && !(typeof DATA.buildCommit === 'string' && HEX40.test(DATA.buildCommit))) {
+    stateNote = 'This page was built from uncommitted content, so an agreement here could not record what it covers. Rebuild the Atlas from a commit, then agree.'; renderAll(); return;
+  }
   const doc = k === 'proposed' ? null : { state: k, statement: n.statement, at: new Date().toISOString() };
+  if (doc && isDec && k === 'agreed') doc.bundle = await makeBundle(n);
   if (doc) STATE[key] = doc; else delete STATE[key];
   renderAll();
   if (!db) return;
@@ -578,11 +666,17 @@ function proposalBox(n) {
 }
 function stateBox(n) {
   const st = stateOf(n); const dis = (db && !canWrite) ? 'disabled' : '';
-  const lab = st.covered ? `Covered by decision <a class="nl" href="#" data-odec="${esc(st.covered.id)}">${esc(st.covered.question)}</a> (agreed). Signing or marking it yourself overrides that.` : st.applying ? 'Agreed: you accepted a new wording; the store applies it at the next round.' : { proposed: 'Proposed. You have not read this yet.', read: 'Read. Not yet agreed.', agreed: 'Agreed. You signed off on this wording.', reworded: 'Reworded since you agreed. Back to Read until you agree again.' }[st.k];
+  const dlink = d => `<a class="nl" href="#" data-odec="${esc(d.id)}">${esc(d.question)}</a>`;
+  const inh = st.k === 'added_since_agreed' ? `Added under decision ${dlink(st.dec)} after you agreed it. Your agreement does not cover it; an audit that judges it to fit can mark it assessed, and you can agree it yourself.`
+    : st.k === 'changed_since_agreed' ? `Changed (its text, sources or placement) since you agreed decision ${dlink(st.dec)}. Your agreement covered the earlier version only.`
+    : st.k === 'assessed_since_agreed' ? `Added or changed after you agreed decision ${dlink(st.dec)}; audit ${esc(st.assessed.batch)} judged it correct and fitting that decision. This is the audit's assessment, not your agreement.`
+    : st.bundleProblem && st.dec ? `Decision ${dlink(st.dec)} is agreed, but its agreement did not record what it covers (${esc(st.bundleProblem)}), so it covers nothing. Agree the decision again to bind it.`
+    : st.acceptedInAnswer ? `Rewording accepted in owner answer (${esc(st.acceptedInAnswer.question)}, ${esc(String(st.acceptedInAnswer.answer_at).slice(0, 10))}). Your own sign-off record still holds the earlier wording.` : '';
+  const lab = inh ? inh : st.covered ? `Covered by decision <a class="nl" href="#" data-odec="${esc(st.covered.id)}">${esc(st.covered.question)}</a> (agreed). Signing or marking it yourself overrides that.` : st.applying ? 'Agreed: you accepted a new wording; the store applies it at the next round.' : { proposed: 'Proposed. You have not read this yet.', read: 'Read. Not yet agreed.', agreed: 'Agreed. You signed off on this wording.', reworded: 'Reworded since you agreed. Back to Read until you agree again.' }[st.k];
   return `<div class="state"><span class="lab">${lab}</span>
-    ${st.k === 'proposed' || st.covered ? `<button data-st="read" ${dis}>Mark read</button>` : ''}
-    ${st.k !== 'agreed' || st.covered ? `<button class="primary" data-st="agreed" ${dis}>Agree${st.covered ? ' myself' : ''}</button>` : ''}
-    ${st.k !== 'proposed' && !st.covered ? `<button data-st="proposed" ${dis}>Reset</button>` : ''}
+    ${st.k === 'proposed' || st.covered || (st.dec && !st.s) ? `<button data-st="read" ${dis}>Mark read</button>` : ''}
+    ${st.k !== 'agreed' || st.covered || st.acceptedInAnswer ? `<button class="primary" data-st="agreed" ${dis}>Agree${st.covered || st.dec ? ' myself' : ''}</button>` : ''}
+    ${st.k !== 'proposed' && !st.covered && !(st.dec && !st.s) ? `<button data-st="proposed" ${dis}>Reset</button>` : ''}
     ${nextBtn(n.id)}
     ${st.k === 'reworded' ? `<div class="diff">${wordDiff(st.s.statement, n.statement)}</div>` : ''}
     ${stateNote ? `<div class="note">${esc(stateNote)}</div>` : ''}</div>`;
@@ -627,7 +721,7 @@ function renderSheet() {
     const cls = n.type === 'idea' ? (n.cls === 'metric' ? 'evaluation idea' : 'idea') : n.type;
     h = `<div class="chips"><span class="chip">${esc(cls)}</span>${n.new ? `<span class="chip">new in ${esc(n.new)}</span>` : ''}
         ${n.intent && n.intent !== 'kept' ? `<span class="chip warn">intent ${esc(n.intent)}</span>` : ''}${n.framing ? '<span class="chip warn">source framing</span>' : ''}${n.vstate === 'wrong' ? '<span class="chip warn" title="The latest verifier judgment of a change to this item says the change was wrong, and no repair has been recorded yet.">verifier: wrong, unrepaired</span>' : n.vstate === 'unclear' ? '<span class="chip warn" title="The latest verifier judgment could not settle whether the change was right; it stays unresolved until a person or a source settles it.">verifier: unclear</span>' : n.vstate === 'repair_failed' ? '<span class="chip warn" title="A repair was recorded, and the final-state check judged it not resolved.">repair failed final check</span>' : n.vstate === 'repair_recorded' ? `<span class="chip" title="${esc(n.vstatus || 'A repair was recorded; its final state has not been verified.')}">repair recorded, not verified</span>` : n.vstate === 'repair_confirmed' ? '<span class="chip" title="At this build, the final-state check confirmed this batch\'s repairs at the pinned final commit and found no later change. Not a full audit: lint, fixgap and retrieval packets run only in ./sb batch audit, not at build.">repair confirmed</span>' : ''}
-        ${(() => { const st = stateOf(n), s = st.k; return s === 'proposed' ? '' : `<span class="chip ${s === 'agreed' ? 'agreed' : 'read'}">${st.covered ? 'agreed via decision' : s}</span>`; })()}${n.slug && pendingProps(n.slug).length ? '<span class="chip warn">rewording proposed</span>' : ''}${(n.reread || []).length && stateOf(n).k === 'agreed' ? '<span class="chip warn">re-read suggested</span>' : ''}</div>
+        ${(() => { const st = stateOf(n), s = st.k; return s === 'proposed' ? '' : `<span class="chip ${s === 'agreed' ? 'agreed' : 'read'}">${st.covered ? 'agreed via decision' : st.acceptedInAnswer ? 'rewording accepted in answer' : s === 'added_since_agreed' ? 'added since you agreed' : s === 'changed_since_agreed' ? 'changed since you agreed' : s === 'assessed_since_agreed' ? 'assessed since you agreed' : s}</span>`; })()}${n.slug && pendingProps(n.slug).length ? '<span class="chip warn">rewording proposed</span>' : ''}${(n.reread || []).length && stateOf(n).k === 'agreed' ? '<span class="chip warn">re-read suggested</span>' : ''}</div>
       <h2>${esc(n.label)}</h2><p class="statement">${esc(n.statement)}</p>
       ${n.problem ? `<p class="problem">${esc(n.problem)}</p>` : ''}
       ${proposalBox(n)}

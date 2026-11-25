@@ -5,7 +5,7 @@
 // The page runs as in the claude.ai viewer: window.claude is replaced by an in-memory db and an owner user, seeded from
 // consumption/agreed.json. d3 comes from a local copy (the sandbox has no network). Exit code 1 if any check fails.
 import { chromium, devices } from 'playwright';
-import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
+import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url'; import { execFileSync } from 'node:child_process';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = path.join(ROOT, 'site');
 const D3 = process.env.D3_JS || '/Users/jwang/na-na-research/.repos/aaif-goose__goose/crates/goose-mcp/src/autovisualiser/templates/assets/d3.min.js';
@@ -18,6 +18,13 @@ const agreed = fs.readFileSync(path.join(ROOT, 'consumption/agreed.json'), 'utf8
 // the mock database holds what the live one would: sign-offs under database ids ('/' stored as '~') and the owner's proposal decisions
 const decided = fs.existsSync(path.join(ROOT, 'review/proposal-decisions.json')) ? fs.readFileSync(path.join(ROOT, 'review/proposal-decisions.json'), 'utf8') : '{}';
 
+// the process's bundle for one decision with ideas and evidence (coverage.make_bundle), to compare with what the page records
+const BUNDLE_BUILD = 'b'.repeat(40);
+const PYB = JSON.parse(execFileSync('uv', ['run', '-q', '--offline', '--with', 'pyyaml', 'python', '-c',
+  "import sys, json; sys.path.insert(0, 'scripts'); import coverage as c; cv = c.Coverage(ag={}, receipts=[], acceptances={}); " +
+  "ag = c.agreed(); did = next(d for d in sorted(cv.decisions) if sum(1 for s in cv.decisions[d]['ideas'] if s not in ag) >= 2); " +
+  "built = __import__('datetime').date.today().isoformat(); " +
+  "print(json.dumps({'did': did, 'b': c.make_bundle(cv, did, '" + 'b'.repeat(40) + "', built)}))"], { cwd: ROOT, encoding: 'utf8' }).trim().split('\n').pop());
 const MOCK = `(() => {
   const seed = ${agreed};
   const store = { state: Object.fromEntries(Object.entries(seed).map(([k, v]) => [k.split('/').join('~'), v])), proposals: Object.assign({}, ${decided}) }; const subs = { state: [], proposals: [] };
@@ -199,12 +206,74 @@ async function run(label, viewport, colorMode) {
       STATE['q:' + q.id] = { answer: q.options[0].key, note: '', at: '2026-11-20T00:00:00Z', by: 'owner-test',
         card: { question: 'An older question text', option: 'An older option label', options: [{ key: q.options[0].key, label: 'An older option label' }] } };
       STATE['q:' + q2.id] = { answer: q2.options[0].key, note: '', at: '2026-11-20T00:00:00Z', by: 'owner-test' };
-      pickView('questions'); const c1 = document.querySelector(`#reader .qcard[data-qid="${q.id}"] .ans`), c2 = document.querySelector(`#reader .qcard[data-qid="${q2.id}"] .ans`);
+      qFilter = 'all'; pickView('questions'); const c1 = document.querySelector(`#reader .qcard[data-qid="${q.id}"] .ans`), c2 = document.querySelector(`#reader .qcard[data-qid="${q2.id}"] .ans`);
       const out = { t1: c1 && c1.textContent, old: !!(c1 && c1.querySelector('[data-qold]')), t2: c2 && c2.textContent, legacy: !!(c2 && c2.querySelector('[data-qlegacy]')), today: q.options[0].label };
       [STATE['q:' + q.id], STATE['q:' + q2.id]] = keep; for (const k of ['q:' + q.id, 'q:' + q2.id]) if (STATE[k] === undefined) delete STATE[k]; renderAll(); return out; });
     if (!r.t1 || !r.t1.includes('An older option label') || r.t1.includes(r.today) || !r.old) return 'older card answer reads: ' + r.t1;
     if (!r.legacy || !/not captured/.test(r.t2 || '')) return 'legacy answer reads: ' + r.t2;
     return '';
+  });
+  await check('C1: agreeing a decision records the same bundle the process computes (items, revs, placement, fingerprint); its items read agreed via the decision', async () => {
+    const r = await page.evaluate(async ({ did, build }) => {
+      const d = decById.get(did); const key = skey(d), keep = STATE[key], bc = DATA.buildCommit; DATA.buildCommit = build;
+      await setState(d, 'agreed'); const doc = window.__store.state[dbId(key)] || STATE[key];
+      const free = d.ideas.filter(x => !STATE[x]), ideaN = byId.get('c:' + free[0]), ev = DATA.nodes.find(n => (n.type === 'evidence' || n.type === 'technique') && !STATE[n.slug] && (n.attachedTo || [])[0] && d.ideas.includes(n.attachedTo[0].to));
+      const out = { bundle: doc && doc.bundle, idea: stateOf(ideaN).k, cov: !!stateOf(ideaN).covered, ev: ev ? stateOf(ev).k : 'none',
+        changed: ev ? stateOf({ ...ev, rev: '0'.repeat(16) }).k : 'none',
+        added: stateOf({ type: 'evidence', slug: 'zz-new-item', rev: '1'.repeat(16), attachedTo: [{ to: d.ideas[0], as: 'evidence+' }], statement: 'x' }).k };
+      if (keep) await setState(d, keep.state); else await setState(d, 'proposed'); DATA.buildCommit = bc; return out; }, { did: PYB.did, build: BUNDLE_BUILD });
+    if (!r.bundle) return 'no bundle recorded';
+    if (JSON.stringify(r.bundle) !== JSON.stringify(PYB.b)) return `page bundle differs from coverage.make_bundle (fp ${r.bundle.fp} vs ${PYB.b.fp}; items ${r.bundle.items.length} vs ${PYB.b.items.length})`;
+    if (r.idea !== 'agreed' || !r.cov || r.ev !== 'agreed') return `covered items read ${r.idea}/${r.ev}`;
+    return r.changed !== 'changed_since_agreed' ? 'changed item reads ' + r.changed : r.added !== 'added_since_agreed' ? 'added item reads ' + r.added : '';
+  });
+  await check('C1: an agreement record without a bundle covers nothing, and a page built from uncommitted content refuses to agree a decision', async () => {
+    const r = await page.evaluate(async did => {
+      const d = decById.get(did), key = skey(d), keep = STATE[key];
+      STATE[key] = { state: 'agreed', statement: d.statement, at: '2026-12-01T00:00:00Z' };
+      const st = stateOf(byId.get('c:' + d.ideas.find(x => !STATE[x])));
+      if (keep) STATE[key] = keep; else delete STATE[key];
+      const bc = DATA.buildCommit; DATA.buildCommit = null; const w0 = window.__writes.length; await setState(d, 'agreed');
+      const refused = window.__writes.length === w0 && !STATE[key] && /uncommitted/.test(stateNote); DATA.buildCommit = bc; stateNote = ''; renderAll();
+      return { k: st.k, why: st.bundleProblem, refused }; }, PYB.did);
+    if (r.k !== 'proposed' || r.why !== 'agreed without a recorded bundle') return 'bundle-less agreement reads ' + JSON.stringify(r);
+    return r.refused ? '' : 'agreeing from an uncommitted build was not refused';
+  });
+  await check('C1: a bundle replaced in a live snapshot with the same time and fingerprint but other items is rechecked and covers nothing', async () => {
+    const r = await page.evaluate(async ({ did, build }) => {
+      const d = decById.get(did), key = skey(d), keep = STATE[key], bc = DATA.buildCommit; DATA.buildCommit = build;
+      await setState(d, 'agreed'); const idea = byId.get('c:' + d.ideas.find(x => !STATE[x])); const before = stateOf(idea).k;
+      const forged = JSON.parse(JSON.stringify(STATE[key])); forged.bundle.items.find(e => e.id === idea.slug).rev = '9'.repeat(16);
+      STATE[key] = forged; const after = stateOf(idea);
+      if (keep) await setState(d, keep.state); else await setState(d, 'proposed'); DATA.buildCommit = bc;
+      return { before, after: after.k, why: after.bundleProblem }; }, { did: PYB.did, build: BUNDLE_BUILD });
+    return r.before !== 'agreed' ? 'valid bundle reads ' + r.before : r.after !== 'proposed' || !/fingerprint/.test(r.why || '') ? 'replaced bundle reads ' + JSON.stringify(r) : '';
+  });
+  await check('Answer mappings embedded in the page all match their proposal exactly; a mapping whose proposal wording changed is not accepted', async () => {
+    const props = fs.readFileSync(path.join(ROOT, 'review/rewording-proposals.jsonl'), 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l));
+    const apps = await page.evaluate(() => DATA.answerApps || []);
+    const bad = apps.filter(a => !props.some(p => p.id === a.proposal && p.concept === a.concept && p.before === a.before && p.after === a.after));
+    if (!apps.length || bad.length) return `${bad.length} of ${apps.length} embedded mappings do not match a proposal exactly`;
+    const r = await page.evaluate(() => { const app = DATA.answerApps[0], keep = DATA.answerApps, n = { ...byId.get('c:' + app.concept), statement: app.after + ' (edited)' };
+      const qk = 'q:' + app.question, kq = STATE[qk], ks = STATE[app.concept];
+      STATE[qk] = { answer: app.answer, at: app.answer_at, card: { option: app.option } }; STATE[app.concept] = { state: 'agreed', statement: app.before, at: '2026-11-20T00:00:00Z' };
+      const k = stateOf(n).k; if (kq) STATE[qk] = kq; else delete STATE[qk]; if (ks) STATE[app.concept] = ks; else delete STATE[app.concept]; return k; });
+    return r === 'reworded' ? '' : 'text other than the frozen after reads ' + r;
+  });
+  await check('Rewording accepted in an owner answer: valid only while the live answer record matches and no later sign-off exists', async () => {
+    const r = await page.evaluate(() => {
+      const app = (DATA.answerApps || [])[0]; if (!app) return { none: true };
+      const n = { ...byId.get('c:' + app.concept), statement: app.after }, qk = 'q:' + app.question, keepQ = STATE[qk], keepS = STATE[app.concept];
+      STATE[app.concept] = { state: 'agreed', statement: app.before, at: '2026-11-20T00:00:00Z' };
+      STATE[qk] = { answer: app.answer, at: app.answer_at, card: { option: app.option } }; const ok = stateOf(n);
+      delete STATE[qk]; const gone = stateOf(n).k;
+      STATE[qk] = { answer: 'b', at: app.answer_at, card: { option: app.option } }; const other = stateOf(n).k;
+      STATE[qk] = { answer: app.answer, at: app.answer_at, card: { option: app.option } }; STATE[app.concept] = { ...STATE[app.concept], at: '2026-11-26T00:00:00Z' }; const later = stateOf(n).k;
+      if (keepQ) STATE[qk] = keepQ; else delete STATE[qk]; if (keepS) STATE[app.concept] = keepS; else delete STATE[app.concept];
+      return { k: ok.k, acc: !!ok.acceptedInAnswer, gone, other, later }; });
+    if (r.none) return 'no answer mapping embedded';
+    if (r.k !== 'agreed' || !r.acc) return 'accepted rewording reads ' + r.k;
+    return r.gone !== 'reworded' ? 'answer withdrawn still accepted: ' + r.gone : r.other !== 'reworded' ? 'changed answer still accepted' : r.later !== 'reworded' ? 'later sign-off did not supersede' : '';
   });
   await check('Questions: All questions shows every question, blocking first; Blocking hides the others again; a note draft survives switching', async () => {
     await act(page.locator('#vQuestions'));

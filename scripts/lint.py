@@ -131,7 +131,7 @@ for k, d in FT.items():
         # Signed-text protection (below and in propose/consolidate) stays direct only.
         _e = _COV.of(c)
         if (_e.get('direct') or {}).get('state') == 'reworded': warn(f, f'{c} was reworded since sign-off; re-check this feature against the new text')
-        elif _e.get('effective') != 'agreed': warn(f, f'governed by {c}, which is not signed off (directly or by an agreed decision)')
+        elif _e.get('effective') not in _covmod.EFFECTIVE_ELIGIBLE: warn(f, f'governed by {c}, which is not signed off (directly, by an agreed decision\'s bundle, or assessed since)' + (f' [{_e.get("effective")}]' if _e.get('effective') not in ('proposed', None) else ''))
         if g.get('status') == 'met' and check_kind(g.get('check'), os.path.expanduser(PJ[fm['project']].fm.get('repo') or '') if fm.get('project') in PJ else None) != 'code': warn(f, f'{c}: met, but the check is not code ("{g.get("check")}"): a claim, not a verification')
         if g.get('status') != 'met' and not any(l.startswith(f'- {c}:') for l in d.lines('Gaps')): err(f, f'{c} is {g.get("status")} but has no line under ## Gaps')
     if fm.get('status') == 'built':
@@ -274,9 +274,13 @@ for s, d in C.items():
 
 # --- agreed statements: a change needs a logged before/after, and resets Jake's sign-off
 AG = agreed()
+import coverage as _covacc; _ACC = _covacc.answer_acceptances(); _ACCOV = _covacc.Coverage(ag=AG, acceptances=_ACC)
 for s, a in AG.items():
     if a.get('state') != 'agreed' or s not in C: continue
-    if C[s].statement != a.get('statement'):
+    _acc = _ACC.get(s)  # a rewording the owner accepted in a question answer: the one predicate coverage.direct applies
+    if C[s].statement != a.get('statement') and _acc and (_ACCOV.direct(s, C[s].statement, s) or {}).get('accepted_in_answer'):
+        W.append(f'{C[s].path}: statement is the rewording the owner accepted in answer {_acc["question"]} ({_acc["source"]}); the owner record keeps the old text')
+    elif C[s].statement != a.get('statement'):
         err(C[s].path, 'signed-off statement changed: restore the signed text exactly and file the new wording with ./sb propose (the owner accepts or rejects it)')
         for c, d in C.items():
             if d.live and d.fm.get('parent') == s and AG.get(c, {}).get('state') == 'agreed':

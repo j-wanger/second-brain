@@ -258,7 +258,7 @@ elif cmd == 'pull':  # ./sb batch pull DIR: DIR holds the Atlas database export 
     if why: print(json.dumps({'ok': False, 'why': why, 'changed': 'nothing'})); sys.exit(f'pull refused: {why}; caches, ledger and owner sources unchanged')
     for f in sorted(glob.glob(os.path.join(d, 'state', '*.json'))):
         j = json.load(open(f)); j = j.get('data', j)
-        if j.get('state'): ag[os.path.basename(f)[:-5].replace('~', '/')] = {k: j.get(k) for k in ('at', 'state', 'statement')}  # '~' in a db id stands for '/' (decision:<theme>/<n>)
+        if j.get('state'): ag[os.path.basename(f)[:-5].replace('~', '/')] = {k: j.get(k) for k in ('at', 'state', 'statement', 'bundle') if k in j or k != 'bundle'}  # a decision's bundle is kept exactly as the Atlas recorded it  # '~' in a db id stands for '/' (decision:<theme>/<n>)
     for f in sorted(glob.glob(os.path.join(d, 'proposals', '*.json'))):
         j = json.load(open(f)); j = j.get('data', j); dec[os.path.basename(f)[:-5]] = j
     if not ag: print(json.dumps({'ok': False, 'why': 'no state documents found'})); sys.exit(1)
@@ -509,5 +509,8 @@ elif cmd == 'audit':  # ./sb batch audit B: the trusted check after an ingest wo
     ck['owner_questions'] = {'ok': True, 'unclear_waiting_for_owner': gj.get('unclear_waiting_for_owner')}  # reported, not a repair
     lint = sb('lint'); ck['lint'] = {'ok': lint.returncode == 0, 'tail': [t for t in lint.stdout.strip().split('\n')[-1:] + lint.stderr.strip().split('\n')[-1:] if t]}
     allok = all(v['ok'] for v in ck.values())
+    if allok and mode == 'snapshot-v1':  # owner answer scope-of-decision-signoff = b: record assessed additions (never a signature)
+        try: ck['assessed_additions'] = {'ok': True, **record_assessed(B)}
+        except Exception as e: ck['assessed_additions'] = {'ok': False, 'problems': [f'could not compute assessed additions: {e}']}; allok = False
     print(json.dumps({'batch': B, 'ok': allok, 'failed': [k for k, v in ck.items() if not v['ok']], 'checks': ck}))
     sys.exit(0 if allok else 1)

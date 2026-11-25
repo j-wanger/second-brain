@@ -14,6 +14,8 @@ const cases = [
     r => r.ok === false && r.status === 'needs-placement' && r.new_ideas[0] === 'a-new-idea' && /retarget/.test(r.next)],
   ['verifier prompts point at the retrieval packets as supplied material', async (p, o) => { if (o.label.startsWith('verify')) globalThis.__vp = p; return o.label.startsWith('resolve') ? ok : null },
     r => /review\/retrieval\/bT\//.test(globalThis.__vp || '')],
+  ['verifier prompts ask for the decision-fit judgment on every material line', async (p, o) => { if (o.label.startsWith('verify')) globalThis.__vp2 = p; return o.label.startsWith('resolve') ? ok : null },
+    r => /decision-fit lens/.test(globalThis.__vp2 || '') && /scope_unchanged/.test(globalThis.__vp2 || '')],
   ['resolver reports lint failure', by({ resolve: { ...ok, lint_ok: false } }), r => r.ok === false && /lint/.test(r.stopReason)],
   ['one verifier missing', by({ resolve: ok, 'verify bT #1': v, 'verify bT #2': null, fix: ok }), r => r.ok === false && /verifier run\(s\) returned nothing: 2/.test(r.stopReason)],
   ['both verifiers missing', by({ resolve: ok, fix: ok }), r => r.ok === false && /1, 2/.test(r.stopReason)],

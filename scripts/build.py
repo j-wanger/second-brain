@@ -61,7 +61,14 @@ import completion; _rs = {}
 import coverage as _cov  # effective sign-off coverage (existing owner rule), the process's view; the page computes its own and a page test compares them
 _C = _cov.Coverage()
 for _n in nodes.values():
-    if _n.get('type') in ('idea', 'evidence', 'technique') and _n.get('slug') in _C.items: _n['cov'] = _C.of(_n['slug'])['effective']
+    if _n.get('type') in ('idea', 'evidence', 'technique') and _n.get('slug') in _C.items: _n['cov'] = _C.of(_n['slug'])['effective']; _n['rev'] = _C.items[_n['slug']]['rev']
+# a decision agreement binds to this build only when the content it shows is exactly a commit: buildCommit is HEAD when the
+# inputs are clean, else null (the Atlas then refuses to record a bundle and says why)
+_dirty = subprocess.run(['git', 'status', '--porcelain', '--untracked-files=all', '--', 'concepts', 'evidence', 'decisions', 'hubs', 'themes', 'consumption/projects',
+                         'review/owner-questions.json', 'review/answer-applications.json', 'review/assessed-additions.jsonl', 'review/rewording-proposals.jsonl'],
+                        cwd=ROOT, capture_output=True, text=True).stdout.strip()
+_build_commit = None if _dirty else subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+_assessed, _answer_apps = _C.receipts, [e for e in _cov.load_applications() if _cov.proposal_frozen(e, _C.proposals)]  # the Atlas checks the live answer record itself
 def repair_status(b):
     if b not in _rs: _rs[b] = completion.batch_status(b)
     return _rs[b]
@@ -174,7 +181,7 @@ for s, d in V.items():
         t_ev, t_sig = ts(created.get(f'evidence/{s}.md') or ''), ts(AG[a['to']].get('at') or '')
         n = nodes.get('c:' + a['to'])
         if n is not None and t_ev and t_sig and t_ev > t_sig: n.setdefault('reread', []).append(s)
-data = {'built': __import__('datetime').date.today().isoformat(), 'nodes': list(nodes.values()), 'edges': edges, 'proposals': props,
+data = {'built': __import__('datetime').date.today().isoformat(), 'buildCommit': _build_commit, 'assessed': _assessed, 'answerApps': _answer_apps, 'nodes': list(nodes.values()), 'edges': edges, 'proposals': props,
         'clusters': clusters, 'hubs': [{'slug': s, 'problem': d.statement, 'ideas': [i for i, c in C.items() if primary_hub(c) == s]} for s, d in sorted(H.items())],
         'dropped': [f"{d.fm.get('name')} ({s}): {d.fm.get('dropped_why')}" for s, d in load('concepts')[0].items() if d.fm.get('status') == 'dropped']}
 # shape: per hub, how many ideas and evidence items it holds, how much is own-run evidence, and which projects cite it
@@ -263,7 +270,7 @@ for _id, _x in _decs.items():
     _pr = _x.get('principle') or ''; _ck = _x.get('check') or ''
     # the signed text: principle, Default / Why / Changes when, check (audit notes under "## Open" are not signed text)
     _stmt = '\n'.join(t for t in (_pr, _main, ('**Check:** ' + _ck) if _ck else '') if t)
-    _dec_by[_x['theme']].append({'id': _id, 'sk': 'decision:' + _id, 'question': _x['question'], 'principle': _pr, 'statement': _stmt,
+    _dec_by[_x['theme']].append({'id': _id, 'sk': 'decision:' + _id, 'question': _x['question'], 'principle': _pr, 'statement': _stmt, 'rev': _cov.h16(_stmt),
                                  'html': _dmd(re.sub(r'\n(?=\*\*(Default|Why|Changes when|Exception):)', '\n\n', _main)),
                                  'check': _dmd(_ck) if _ck else '', 'audit': _x.get('audit'), 'openHtml': _dmd(_open) if _open else '',
                                  'ideas': _ids, 'loose': _loose, 'governing': sum(1 for _s in _ids + _loose if _s in _gov), 'roll': dict(_roll), 'status': _x.get('status'),

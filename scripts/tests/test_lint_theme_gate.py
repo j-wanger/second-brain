@@ -2,11 +2,11 @@
 # lint on a disposable copy of the committed store plus the working lint.py: an agreed idea its theme does not cite is not an
 # error; a theme link to an item that does not exist still is (link integrity is not an admission gate).
 #   python3 scripts/tests/test_lint_theme_gate.py
-import os, sys, json, shutil, subprocess, tempfile, re
+import os, sys, json, shutil, subprocess, tempfile, re, glob
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
 T = tempfile.mkdtemp(prefix='sb-themegate-', dir=os.environ.get('TMPDIR'))
 subprocess.run(['tar', '-x', '-C', T], input=subprocess.run(['git', 'archive', 'HEAD'], cwd=ROOT, capture_output=True).stdout, check=True)
-shutil.copy(os.path.join(ROOT, 'scripts', 'lint.py'), os.path.join(T, 'scripts', 'lint.py'))
+for f in glob.glob(os.path.join(ROOT, 'scripts', '*.py')): shutil.copy(f, os.path.join(T, 'scripts', os.path.basename(f)))  # the working scripts, on the committed store
 lint = lambda: subprocess.run(['uv', 'run', '-q', '--offline', '--with', 'pyyaml', 'python', os.path.join(T, 'scripts', 'lint.py')], cwd=T, capture_output=True, text=True, env={**os.environ, 'SB_ROOT': T})
 res = []
 def check(name, cond, got=''): res.append(bool(cond)); print(('ok   ' if cond else 'FAIL ') + name + ('' if cond else f'\n     {got}'))

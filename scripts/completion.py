@@ -1,7 +1,8 @@
 # completion.py: the trusted completion state of a batch, shared by `./sb batch` (vmerge, fix, audit) and the Atlas build.
 # Revision binding mode, pinned review and final targets, the repair obligations (recomputed, never self-reported) and the
-# final-state check. Read-only: nothing here writes the store.
-import re, os, json, subprocess, glob
+# final-state check. Read-only with one exception: record_assessed, run by `./sb batch audit` only after every check passes,
+# appends receipts to review/assessed-additions.jsonl (never agreed.json or any owner record). Nothing here writes the store.
+import re, os, json, subprocess, glob, datetime, tempfile, shutil
 from store import *
 class GitError(Exception): pass
 def sh(*a, check=True):  # fail closed: a failed command raises (empty output on failure never reads as "nothing changed")
@@ -374,13 +375,13 @@ def _fm(path):
     except yaml.YAMLError: fm = {}
     return (fm if isinstance(fm, dict) else {}), parts[2]
 
-def retrieval_items(B, snap):
+def retrieval_items(B, snap, actions=RET_ACTIONS):
     """[(log line number at S, row, [item paths])] for B's lines that need retrieval evidence. An attach line names either
     the evidence item (concept = evidence slug) or the idea it was attached to (concept = idea slug: the items are the
     evidence files at S attached to that idea whose History records batch B and whose Sources cite the line's source)."""
     out = []
     for n, r in _rows(os.path.join(snap, 'log.jsonl')):
-        if r.get('batch') != B or r.get('action') not in RET_ACTIONS or not r.get('concept'): continue
+        if r.get('batch') != B or r.get('action') not in actions or not r.get('concept'): continue
         c = r['concept']; items = []
         if r['action'] == 'attach' and not os.path.exists(os.path.join(snap, 'evidence', c + '.md')):
             for f in sorted(glob.glob(os.path.join(snap, 'evidence', '*.md'))):
@@ -434,3 +435,55 @@ def retrieval_check(B):
         if not os.path.exists(f): probs.append(f'missing packet {name}')
         elif open(f).read() != text: probs.append(f'packet {name} differs from find at the pinned target')
     return probs
+
+
+def record_assessed(B):
+    """After a fully passing audit of snapshot-v1 batch B: append to review/assessed-additions.jsonl a receipt for each item
+    added or changed since an agreed decision's bundle that the verifiers judged to fit that decision, at exactly the item
+    revision, home decision, decision revision and placement they saw (coverage.receipts_for). Candidates: items B's log
+    lines created or changed (judged by both ingest runs at the review target) and items in the repair's change:<path>
+    obligations (judged by the final-state verifier at the final target). An item an original judgment left unclear is
+    never promoted. With no agreed decision holding a valid bundle (the live state today), nothing is materialized."""
+    import coverage as cvm
+    cov = cvm.Coverage()
+    if not cvm.any_valid_bundle(cov): return {'recorded': [], 'note': 'no agreed decision with a valid bundle: no additions to assess'}
+    S = target(B)['snapshot']; ft = target(B, f'{B}.final'); F = (ft or {}).get('snapshot')
+    snap = tempfile.mkdtemp(prefix=f'sb-assess-{S[:8]}-', dir=os.environ.get('TMPDIR'))
+    try:
+        if not materialize(S, snap): raise GitError(f'could not materialize {S[:12]}')
+        found = retrieval_items(B, snap, MATERIAL)  # every material action (new, refine, partial, attach, merge)
+        lines = [(n, os.path.basename(it)[:-3]) for n, r, its in found for it in its]
+        unidentified = [n for n, r, its in found if not its]  # reported, never promoted
+    finally: shutil.rmtree(snap, ignore_errors=True)
+    rows = lambda f: [json.loads(l) for l in open(f) if l.strip()] if os.path.exists(f) else []
+    merged = {v.get('log_line'): v.get('verdict') for v in rows(P('review', f'verify-{B}.jsonl'))}
+    blocked = {s for n, s in lines if merged.get(n) != 'correct' and merged.get(n) != 'wrong'}  # unclear or unjudged originals
+    changes = [(o['id'], re.fullmatch(r'change:(?:concepts|evidence)/([a-z0-9-]+)\.md', o['id']).group(1)) for o in (ft or {}).get('obligations') or []
+               if isinstance(o, dict) and re.fullmatch(r'change:(?:concepts|evidence)/([a-z0-9-]+)\.md', str(o.get('id')))]
+    touched = [('ingest', n, s) for n, s in lines] + [('final', k, s) for k, s in changes]
+    def judged_at(C, slugs):  # what a judge at commit C saw for each item: rev, home decision, decision rev, placement
+        d = tempfile.mkdtemp(prefix=f'sb-judged-{C[:8]}-', dir=os.environ.get('TMPDIR'))
+        try:
+            if not materialize(C, d): raise GitError(f'could not materialize {C[:12]}')
+            r = subprocess.run(['uv', 'run', '-q', '--offline', '--with', 'pyyaml', 'python', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'coverage.py'), '--judged', *slugs],
+                               cwd=d, capture_output=True, text=True, env={**os.environ, 'SB_ROOT': d})
+            if r.returncode: raise GitError(f'coverage --judged failed at {C[:12]}: {r.stderr[-300:]}')
+            return json.loads(r.stdout.strip().split('\n')[-1])
+        finally: shutil.rmtree(d, ignore_errors=True)
+    sets = {'ingest': {'snapshot': S, 'judged': judged_at(S, sorted({s for _, s in lines})), 'min_runs': 2,
+                       'runs': {k: [{**r, 'key': r.get('log_line')} for r in rows(P('review', f'verify-{B}.{k}.jsonl'))] for k in (1, 2)},
+                       'key_ok': {n: merged.get(n) == 'correct' for n, _ in lines}}}
+    if F and changes:
+        fin = [{**r, 'key': r.get('obligation')} for r in rows(P('review', f'verify-{B}.final.jsonl'))]
+        sets['final'] = {'snapshot': F, 'judged': judged_at(F, sorted({s for _, s in changes})), 'min_runs': 1, 'runs': {'final': fin},
+                         'key_ok': {k: any(r['key'] == k and r.get('verdict') == 'resolved' and r.get('snapshot') == F for r in fin) for k, _ in changes}}
+    got = cvm.receipts_for(cov, B, touched, sets, sh('git', 'rev-parse', 'HEAD').stdout.strip(),
+                           datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds'), blocked)
+    f = P('review', 'assessed-additions.jsonl')
+    key = lambda r: json.dumps({k: v for k, v in r.items() if k not in ('audit_commit', 'audit_at')}, sort_keys=True)
+    seen = {key(x) for x in rows(f)}; new = [r for r in got if key(r) not in seen]
+    if new:
+        with open(f, 'a') as fh:
+            for r in new: fh.write(json.dumps(r) + '\n')
+    return {'candidates': len(touched), 'blocked_unclear': sorted(blocked), 'unidentified_lines': unidentified, 'recorded': [(r['decision'], r['item'], r['stage']) for r in new],
+            'note': 'receipts are not owner signatures; commit review/assessed-additions.jsonl with the batch record' if new else 'none qualified'}

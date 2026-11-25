@@ -17,7 +17,7 @@ results = []
 def repo(log):
     T = tempfile.mkdtemp(prefix='sb-batchtest-', dir=os.environ.get('TMPDIR'))
     os.makedirs(os.path.join(T, 'scripts')); os.makedirs(os.path.join(T, 'review')); os.makedirs(os.path.join(T, 'runs'))
-    for f in ('batch.py', 'store.py', 'completion.py'): shutil.copy(os.path.join(SCRIPTS, f), os.path.join(T, 'scripts', f))
+    for f in ('batch.py', 'store.py', 'completion.py', 'coverage.py', 'decisions.py'): shutil.copy(os.path.join(SCRIPTS, f), os.path.join(T, 'scripts', f))
     for n, src in STUBS.items(): open(os.path.join(T, 'scripts', n + '.py'), 'w').write(src)
     open(os.path.join(T, 'log.jsonl'), 'w').write(''.join(json.dumps(x) + '\n' for x in log))
     json.dump(['bX', 'bY', 'bZ'], open(os.path.join(T, 'runs', 'legacy-binding.json'), 'w'))  # explicit legacy ids for the fixture
@@ -559,6 +559,11 @@ json.dump({'state': 'agreed', 'statement': 'Decision text as signed', 'at': '202
 manifest(X); r = batch(T, 'pull', X); ag = json.load(open(os.path.join(T, 'consumption', 'agreed.json')))
 check("pull: a decision sign-off exported as decision:agent-memory~2 is cached under its canonical key decision:agent-memory/2, with its signed text",
       r.returncode == 0 and ag.get('decision:agent-memory/2', {}).get('statement') == 'Decision text as signed' and 'decision:agent-memory~2' not in ag and len(ag) == 2, r)
+BUN = {'v': 1, 'build': 'f' * 40, 'built': '2026-12-01', 'decision_rev': '0' * 16, 'items': [{'id': 'x', 'kind': 'idea', 'rev': '1' * 16, 'via': 'idea'}], 'fp': '2' * 16}
+json.dump({'state': 'agreed', 'statement': 'Decision text as signed', 'at': '2026-12-01T00:00:00Z', 'bundle': BUN}, open(os.path.join(X, 'state', 'decision:agent-memory~3.json'), 'w'))
+manifest(X); r = batch(T, 'pull', X); ag = json.load(open(os.path.join(T, 'consumption', 'agreed.json')))
+check('pull: a decision agreement keeps its bundle exactly as exported; records without one get no bundle key',
+      r.returncode == 0 and ag.get('decision:agent-memory/3', {}).get('bundle') == BUN and 'bundle' not in ag.get('decision:agent-memory/2', {}), r)
 shutil.rmtree(T, ignore_errors=True)
 # pull stages only what it wrote: unrelated store drafts are neither committed nor lost; dirty owned files refuse first
 T, X = answers_repo()
@@ -649,6 +654,40 @@ import datetime as _dt
 check('open: manifest has today, the single-batch mode, completion.py among its hashes, snapshot-v1 and packets-v1, and says the sources were named',
       r.returncode == 0 and m.get('created') == _dt.date.today().isoformat() and m['harness']['mode'].startswith('single') and 'scripts/completion.py' in m['harness']['sha256']
       and m.get('binding') == 'snapshot-v1' and m.get('retrieval') == 'packets-v1' and m.get('selection') == 'named on the command line', r)
+shutil.rmtree(T, ignore_errors=True)
+# C1 through the real ./sb batch audit: a decision agreed with a bundle, then a batch attaching new evidence under it.
+# A failing audit records no receipt; a passing one records exactly one, bound to the agreement; agreed.json untouched.
+def assessed_repo():
+    T = repo([{'batch': 'b0', 'action': 'none'}])
+    w = lambda p, x: (os.makedirs(os.path.dirname(os.path.join(T, p)), exist_ok=True), open(os.path.join(T, p), 'w').write(x))
+    ev = lambda slug, b: f'---\nname: {slug}\nkind: finding\nattached_to:\n  - {{to: idea-a, as: evidence+}}\n---\nA finding {slug}.\n\n## Sources\n- sources/web/x.md: one run\n\n## History\n- 2026-12-01 {b}: created\n'
+    w('concepts/idea-a.md', '---\nname: idea a\nkind: principle\nhubs:\n  - {hub: h, role: primary}\n---\nIdea A says.\n\n## History\n- 2026-11-01 b0: created\n')
+    w('evidence/ev-old.md', ev('ev-old', 'b0'))
+    w('decisions/t/01-q.md', '---\nid: t/1\ntheme: t\nquestion: Q?\nprinciple: Do A.\nstatus: proposed\nideas: [idea-a]\nloose: []\n---\n**Default:** Do A.\n')
+    json.dump(['bS', 'b191', 'bA'], open(os.path.join(T, 'runs', 'retrieval-exempt.json'), 'w'))  # this fixture tests receipts, not packets
+    git(T, 'add', '-A'); git(T, 'commit', '-qm', 'base')
+    r = subprocess.run(['uv', 'run', '-q', '--offline', '--with', 'pyyaml', 'python', '-c', "import sys, json; sys.path.insert(0, 'scripts'); import coverage as c; cv = c.Coverage(ag={}); "
+                        "print(json.dumps({'decision:t/1': {'state': 'agreed', 'statement': cv.decisions['t/1']['statement'], 'at': '2026-12-01T00:00:00Z', 'bundle': c.make_bundle(cv, 't/1', '" + 'f' * 40 + "', '2026-12-01')}}))"],
+                       cwd=T, capture_output=True, text=True, env={**ENV, 'SB_ROOT': T})
+    os.makedirs(os.path.join(T, 'consumption'), exist_ok=True); open(os.path.join(T, 'consumption', 'agreed.json'), 'w').write(r.stdout.strip().split('\n')[-1])
+    json.dump({'batch': 'bA', 'binding': 'snapshot-v1', 'retrieval': 'packets-v1', 'sources': []}, open(os.path.join(T, 'runs', 'bA.json'), 'w'))
+    git(T, 'add', '-A'); git(T, 'commit', '-qm', 'bA: preregister')
+    w('evidence/ev-new.md', ev('ev-new', 'bA'))
+    open(os.path.join(T, 'log.jsonl'), 'a').write(json.dumps({'batch': 'bA', 'source': 'sources/web/x.md', 'action': 'attach', 'concept': 'ev-new'}) + '\n')
+    snap = last_json(batch(T, 'close', 'bA', 'report')).get('snapshot')
+    row = lambda: {'log_line': 2, 'verdict': 'correct', 'snapshot': snap, 'concept': 'ev-new', 'action': 'attach', 'fit': {'decision': 't/1', 'item': 'ev-new', 'verdict': 'fits', 'scope_unchanged': True}}
+    runfile(T, 'bA', 1, [row()]); runfile(T, 'bA', 2, [row()])
+    batch(T, 'vmerge', 'bA'); git(T, 'add', '-A'); git(T, 'commit', '-qm', 'bA: merged verdicts')
+    batch(T, 'fix', 'bA', 'nothing to repair')  # pins the final target (no obligations) and commits f-bA
+    return T
+T = assessed_repo(); ag0 = open(os.path.join(T, 'consumption', 'agreed.json')).read(); rf = os.path.join(T, 'review', 'assessed-additions.jsonl')
+a = batch(T, 'audit', 'bA', STUB_UNANSWERED='1'); out = last_json(a)
+check('C1 audit: an audit that fails a check records no assessed addition', a.returncode != 0 and not os.path.exists(rf) and 'assessed_additions' not in out.get('checks', {}), a)
+a = batch(T, 'audit', 'bA'); out = last_json(a); rows = [json.loads(l) for l in open(rf)] if os.path.exists(rf) else []
+check('C1 audit: a passing audit of a batch that added an item under an agreed bundle records one receipt bound to that agreement',
+      a.returncode == 0 and len(rows) == 1 and rows[0]['item'] == 'ev-new' and rows[0]['decision'] == 't/1' and rows[0]['bundle_at'] == '2026-12-01T00:00:00Z'
+      and out['checks'].get('assessed_additions', {}).get('recorded') == [['t/1', 'ev-new', 'ingest']], a)
+check('C1 audit: agreed.json is untouched', open(os.path.join(T, 'consumption', 'agreed.json')).read() == ag0)
 shutil.rmtree(T, ignore_errors=True)
 # r12 #3: an unsupported or missing binding fails closed; it never downgrades a new batch to legacy
 T, pre, snap = bound_repo()
