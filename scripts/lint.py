@@ -308,7 +308,26 @@ if batch:
         done = {x.get('source') for x in L if x.get('batch') == batch}
         for s in man['sources']:
             if s not in done: err(f'runs/{batch}.json', f'source {s} has no log line')
-        for s in sorted(x for x in done - set(man['sources']) if x):
+        # dependency sources: notes a batch must cite to carry out its preregistered sources (an owner answer naming the note
+        # it acts on). Each must be added by a documented amendment that says where it was named before the batch opened;
+        # the preregistered sources list itself is never rewritten.
+        def _git(*a): return subprocess.run(['git', '-C', ROOT, *a], capture_output=True, text=True)
+        def _amendment_ok(a):
+            # the evidence, not the claim: the declaring file existed at the batch's start commit (or an ancestor of it), names
+            # each dependency path, and each dependency note existed there too
+            pr = a.get('preregistered_in') if isinstance(a, dict) else None
+            deps_ = (a.get('added') or {}).get('dependency_sources') if isinstance(a, dict) and isinstance(a.get('added'), dict) else None
+            if not (isinstance(pr, dict) and re.fullmatch(r'[0-9a-f]{40}', str(pr.get('commit', ''))) and isinstance(pr.get('path'), str) and pr['path']
+                    and a.get('retrospective') is True and a.get('reason') and isinstance(deps_, list) and deps_): return set()
+            start = man.get('start_commit') or ''
+            if not re.fullmatch(r'[0-9a-f]{40}', start) or _git('merge-base', '--is-ancestor', pr['commit'], start).returncode != 0: return set()
+            blob = _git('show', f"{pr['commit']}:{pr['path']}")
+            if blob.returncode != 0: return set()
+            return {d for d in deps_ if isinstance(d, str) and d in blob.stdout and _git('cat-file', '-e', f"{pr['commit']}:{d}").returncode == 0}
+        amended = set().union(*[_amendment_ok(a) for a in man.get('amendments') or []]) if man.get('amendments') else set()
+        deps = set(man.get('dependency_sources') or [])
+        for s in sorted(deps - amended): err(f'runs/{batch}.json', f'dependency source {s} has no valid amendment: a retrospective record whose preregistered_in {{commit, path}} is the start commit or its ancestor, names this path, and where the note existed')
+        for s in sorted(x for x in done - set(man['sources']) - (deps & amended) if x):
             err(f'runs/{batch}.json', f'log lines cite {s}, which is not in the manifest (preregister it, or log it in its own batch)')
 
 # --- Implementations and Sources lines (derived-knowledge-checkable-against-origin, append-only-memory)

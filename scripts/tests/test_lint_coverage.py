@@ -34,7 +34,10 @@ check('a direct record on older text warns as reworded, not as current agreement
 # coverage.direct applies, so a sign-off newer than the answer supersedes it
 app = json.load(open(os.path.join(ROOT, 'review', 'answer-applications.json')))['applications'][0]
 shutil.copy(os.path.join(ROOT, 'review', 'answer-applications.json'), os.path.join(T, 'review', 'answer-applications.json'))
-cf = os.path.join(T, 'concepts', app['concept'] + '.md'); txt = open(cf).read(); open(cf, 'w').write(txt.replace(app['before'], app['after'], 1))
+cf = os.path.join(T, 'concepts', app['concept'] + '.md'); txt = open(cf).read()
+# set the statement block exactly (the committed file may already hold the after text, of which before is a prefix)
+_h, _fm, _body = txt.split('---\n', 2); _rest = _body.lstrip('\n').split('\n## ', 1)
+open(cf, 'w').write(f"{_h}---\n{_fm}---\n\n{app['after']}\n" + (f"\n## {_rest[1]}" if len(_rest) > 1 else ''))
 def lint_signed(at):
     json.dump({**base, app['concept']: {'state': 'agreed', 'statement': app['before'], 'at': at}}, open(agf, 'w')); r = run('lint.py')
     return r, [l for l in r.stdout.split('\n') if app['concept'] + '.md' in l and ('signed-off statement changed' in l or 'accepted in answer' in l)]

@@ -59,6 +59,22 @@ def judged_paths(B):
     try: rows = [json.loads(l) for l in open(P('review', f'verify-{B}.jsonl')) if l.strip()]
     except (OSError, ValueError): return None
     return sorted({(v.get('judged') or {}).get('file') for v in rows if (v.get('judged') or {}).get('file')})
+def material_paths(B, S):
+    """Content paths the batch's review covered at S: every item path its material log lines resolve to (an attach line naming
+    the parent idea resolves to the evidence it created) and every concepts/ or evidence/ file changed from the manifest's
+    start commit to S. None when it cannot be computed (fail closed)."""
+    import tempfile, shutil
+    snap = tempfile.mkdtemp(prefix=f'sb-foot-{S[:8]}-', dir=os.environ.get('TMPDIR'))
+    try:
+        if not materialize(S, snap): return None
+        paths = {it for _, _, its in retrieval_items(B, snap, MATERIAL) for it in its}
+        try: start = json.load(open(os.path.join(snap, 'runs', f'{B}.json'))).get('start_commit')
+        except (OSError, ValueError): start = None
+    finally: shutil.rmtree(snap, ignore_errors=True)
+    if not (start and re.fullmatch(r'[0-9a-f]{40}', start)) or sh('git', 'merge-base', '--is-ancestor', start, S, check=False).returncode != 0:
+        return None  # an incomplete footprint is never accepted (batch_status for the Atlas has no content_coverage check)
+    paths |= {l.split('\t')[-1] for l in sh('git', 'diff', '--name-status', '--no-renames', start, S, '--', 'concepts', 'evidence').stdout.split('\n') if l.strip()}
+    return sorted(paths)
 def obligation_paths(obs):
     return sorted({o['path'] for o in obs if o.get('path')} | {o['judged_file'] for o in obs if o.get('judged_file')})
 def fresh(F, paths):
@@ -101,7 +117,9 @@ def final_check(B):
     # freshness footprint: every originally judged file (correct ones too) and every repair path; later bytes, committed or
     # not, are unreviewed and cannot inherit the verified status (their state at S and F stays on record)
     jp = judged_paths(B) or []
-    foot = sorted(set(jp) | set(obligation_paths(obs))); res['footprint'] = len(foot)
+    mp = material_paths(B, it['snapshot'])  # the material items themselves (an attach judged by its parent covers its evidence)
+    if mp is None: return {**res, 'status': 'the review footprint at the review target could not be computed', 'confirmed': False}
+    foot = sorted(set(jp) | set(mp) | set(obligation_paths(obs))); res['footprint'] = len(foot)
     stale = fresh(F, foot)
     if stale: return {**res, 'status': 'stale: files changed after the final verification', 'stale_files': stale[:20], 'confirmed': False}
     note = f'; {len(res["unresolved_original"])} original judgment(s) still unclear (not confirmed correct)' if res.get('unresolved_original') else ''
@@ -422,6 +440,45 @@ def retrieval_packets(B, S):
                     f'# query: {q}\n\n## find output\n{fo.stdout.rstrip()}\n\n## candidate text at the snapshot ({len(texts)})\n' + '\n\n'.join(texts) + '\n')
     finally: shutil.rmtree(snap, ignore_errors=True)
     return packets, probs
+
+def content_coverage(B):
+    """Problems, [] when every concepts/ or evidence/ file that differs between the manifest's start commit and the pinned
+    review target (created, changed or removed) is judged by a material log line of B, whatever action label the agent used.
+    A line covers only the exact item paths retrieval_items resolves for it at the target; a path absent at the target is
+    covered only by a logged merge of that slug whose file existed at the start. start_commit must be an ancestor of the
+    target. Git failures are reported as problems, never raised."""
+    t = target(B)
+    if not t: return ['no pinned review target']
+    S = t['snapshot']
+    try:
+        raw = sh('git', 'show', f'{S}:runs/{B}.json', check=False)
+        try: start = json.loads(raw.stdout).get('start_commit') if raw.returncode == 0 else None
+        except ValueError: start = None
+        if not start or not re.fullmatch(r'[0-9a-f]{40}', start): return [f'runs/{B}.json at the pinned target has no start_commit']
+        if sh('git', 'merge-base', '--is-ancestor', start, S, check=False).returncode != 0:
+            return [f'start_commit {start[:12]} is not an ancestor of the review target {S[:12]}']
+        changed = [l.split('\t')[-1] for l in sh('git', 'diff', '--name-status', '--no-renames', start, S, '--', 'concepts', 'evidence').stdout.split('\n') if l.strip()]
+        if not changed: return []
+        import tempfile, shutil
+        snap = tempfile.mkdtemp(prefix=f'sb-cov-{S[:8]}-', dir=os.environ.get('TMPDIR'))
+        try:
+            if not materialize(S, snap): return [f'could not materialize {S[:12]}']
+            found = retrieval_items(B, snap, MATERIAL)
+        finally: shutil.rmtree(snap, ignore_errors=True)
+        judged, amb = set(), []
+        for n, r, its in found:  # a non-attach line names one slug: it covers that one file; a slug present as both kinds is ambiguous and covers neither
+            if r.get('action') != 'attach' and len(its) > 1: amb.append(f'log line {n} ({r["action"]} {r["concept"]}) resolves to more than one file ({", ".join(its)}); it covers none of them'); continue
+            judged.update(its)
+        at = lambda c, p: sh('git', 'cat-file', '-e', f'{c}:{p}', check=False).returncode == 0
+        for _, r, _ in found:
+            if r.get('action') != 'merge': continue
+            for k in ('concepts', 'evidence'):
+                p = f'{k}/{r["concept"]}.md'
+                if at(start, p) and not at(S, p): judged.add(p)
+        miss = [f'{p} changed between the start commit and the review target but no material log line of {B} judges it' for p in changed if p not in judged]
+        return miss + (amb if miss else [])
+    except GitError as e: return [f'content coverage could not be computed: {e}']
+
 
 def retrieval_check(B):
     """Recompute B's packets at the pinned review target and compare with review/retrieval/B/ byte for byte."""

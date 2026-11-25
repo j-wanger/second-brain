@@ -6,7 +6,7 @@ import os, sys, json, shutil, subprocess, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__)); SCRIPTS = os.path.dirname(HERE)
 ENV = {**os.environ, 'GIT_AUTHOR_NAME': 't', 'GIT_AUTHOR_EMAIL': 't@t', 'GIT_COMMITTER_NAME': 't', 'GIT_COMMITTER_EMAIL': 't@t'}
 STUBS = {
-    'lint': "import os, sys\nrc = int(os.environ.get('STUB_LINT_RC', '0'))\nexp = os.environ.get('STUB_LINT_EXPECT')\nif exp is not None:\n    f = os.path.join(os.environ['SB_ROOT'], 'concepts', 'c.md'); got = open(f).read() if os.path.exists(f) else None\n    open(os.environ['STUB_LINT_LOG'], 'a').write(repr(got) + '\\n'); rc = rc or int(got != exp)\nrej = os.environ.get('STUB_LINT_REJECT')\nif rej is not None:\n    f = os.path.join(os.environ['SB_ROOT'], 'concepts', 'c.md'); rc = rc or int(os.path.exists(f) and open(f).read() == rej)\nprint('ERROR x: stub error' if rc else '', f'\\nlint: {rc} errors')\nsys.exit(rc)\n",
+    'lint': "import os, sys\nrc = int(os.environ.get('STUB_LINT_RC', '0'))\nexp = os.environ.get('STUB_LINT_EXPECT')\nif exp is not None:\n    f = os.path.join(os.environ['SB_ROOT'], 'concepts', 'c.md'); got = open(f).read() if os.path.exists(f) else None\n    open(os.environ['STUB_LINT_LOG'], 'a').write(repr(got) + '\\n'); rc = rc or int(got != exp)\nif os.environ.get('STUB_LINT_FAIL_BATCH') and '--batch' in sys.argv: rc = 1\nrej = os.environ.get('STUB_LINT_REJECT')\nif rej is not None:\n    f = os.path.join(os.environ['SB_ROOT'], 'concepts', 'c.md'); rc = rc or int(os.path.exists(f) and open(f).read() == rej)\nprint('ERROR x: stub error' if rc else '', f'\\nlint: {rc} errors')\nsys.exit(rc)\n",
     'index': "import os\nopen(os.path.join(os.environ['SB_ROOT'], 'INDEX.md'), 'a').write('i\\n')\nv = os.environ.get('STUB_INDEX_WRITES_C')\nif v: open(os.path.join(os.environ['SB_ROOT'], 'concepts', 'c.md'), 'w').write(v)\n",
     'fitcap': "import os, subprocess\nm = os.environ.get('STUB_MOVE_MAIN')\nif m: subprocess.run(['git', '-C', os.environ['STUB_ROOT'], 'update-ref', 'refs/heads/main', m], check=True)\n",
     'signals': "print('signals: ok')\n",
@@ -32,7 +32,7 @@ def runfile(T, B, k, lines):
     open(os.path.join(T, 'review', f'verify-{B}.{k}.jsonl'), 'w').write(''.join((l if isinstance(l, str) else json.dumps(l)) + '\n' for l in lines))
 def check(name, cond, r=None):
     results.append((name, bool(cond)))
-    print(('ok   ' if cond else 'FAIL ') + name + ('' if cond or r is None else f'\n     exit {r.returncode}\n     {r.stdout[-600:]}\n     {r.stderr[-600:]}'))
+    print(('ok   ' if cond else 'FAIL ') + name + ('' if cond or r is None else f'\n     exit {r.returncode}\n     {r.stdout[-6000:]}\n     {r.stderr[-600:]}'))
 
 LOG = [{'batch': 'bX', 'action': 'new', 'concept': 'a'}, {'batch': 'bX', 'action': 'none'},
        {'batch': 'bX', 'action': 'attach', 'concept': 'a'}, {'batch': 'bY', 'action': 'refine', 'concept': 'b'}]
@@ -188,7 +188,7 @@ shutil.rmtree(T, ignore_errors=True)
 # --- revision binding (snapshot-v1): the review target is pinned at close; runs and the merged file must match it
 def bound_repo():
     T = repo([{'batch': 'b0', 'action': 'none'}])
-    json.dump({'batch': 'bS', 'binding': 'snapshot-v1', 'sources': []}, open(os.path.join(T, 'runs', 'bS.json'), 'w'))
+    json.dump({'batch': 'bS', 'binding': 'snapshot-v1', 'sources': [], 'start_commit': head(T)}, open(os.path.join(T, 'runs', 'bS.json'), 'w'))
     git(T, 'add', '-A'); git(T, 'commit', '-qm', 'bS: preregister'); pre = head(T)
     os.makedirs(os.path.join(T, 'concepts')); open(os.path.join(T, 'concepts', 'a.md'), 'w').write('a v1\n')
     open(os.path.join(T, 'log.jsonl'), 'a').write(json.dumps({'batch': 'bS', 'action': 'new', 'concept': 'a'}) + '\n' + json.dumps({'batch': 'bS', 'action': 'attach', 'concept': 'a'}) + '\n')
@@ -337,7 +337,7 @@ shutil.rmtree(T, ignore_errors=True)
 # r13 #3 (lane path, inactive): a closed snapshot-v1 lane carries its own review target; merge accepts that path only
 T = repo([{'batch': 'b0', 'action': 'none'}])
 git(T, 'checkout', '-qb', 'lane-b191')
-json.dump({'batch': 'b191', 'binding': 'snapshot-v1', 'sources': []}, open(os.path.join(T, 'runs', 'b191.json'), 'w'))
+json.dump({'batch': 'b191', 'binding': 'snapshot-v1', 'sources': [], 'start_commit': head(T)}, open(os.path.join(T, 'runs', 'b191.json'), 'w'))
 os.makedirs(os.path.join(T, 'concepts')); open(os.path.join(T, 'concepts', 'c.md'), 'w').write('x\n')
 open(os.path.join(T, 'log.jsonl'), 'a').write(json.dumps({'batch': 'b191', 'action': 'new', 'concept': 'c'}) + '\n')
 rc = batch(T, 'close', 'b191', 'r'); git(T, 'checkout', '-q', 'main'); r = batch(T, 'merge', 'b191'); out = last_json(r)
@@ -598,7 +598,7 @@ def ret_repo():
     os.makedirs(os.path.join(T, 'concepts')); os.makedirs(os.path.join(T, 'evidence'))
     idea = lambda s, st: open(os.path.join(T, 'concepts', s + '.md'), 'w').write(f'---\nname: {s}\n---\n{st}\n\n## History\n- 2026-11-01 b0: created\n')
     idea('cache-the-plan', 'Cache the agent plan between runs so it is not rebuilt.'); idea('verify-before-merge', 'Verify every change before it merges into main.')
-    json.dump({'batch': 'bR', 'binding': 'snapshot-v1', 'retrieval': 'packets-v1', 'sources': []}, open(os.path.join(T, 'runs', 'bR.json'), 'w'))
+    json.dump({'batch': 'bR', 'binding': 'snapshot-v1', 'retrieval': 'packets-v1', 'sources': [], 'start_commit': head(T)}, open(os.path.join(T, 'runs', 'bR.json'), 'w'))
     git(T, 'add', '-A'); git(T, 'commit', '-qm', 'bR: preregister')
     idea('plan-reuse-saves-tokens', 'Reusing a cached plan saves tokens across agent runs.')
     open(os.path.join(T, 'evidence', 'cached-plan-cut-cost.md'), 'w').write('---\nname: cached plan cut cost\nkind: finding\nattached_to:\n  - {to: cache-the-plan, as: evidence+}\n---\nIn one run, a cached plan cut cost by a third.\n\n## Sources\n- sources/web/x.md: one run\n\n## History\n- 2026-11-25 bR: created from x\n')
@@ -625,7 +625,7 @@ shutil.rmtree(T, ignore_errors=True)
 def ret_mode(field):
     T, _ = ret_repo() if field == 'packets-v1' else (None, None)
     if T: return T
-    T = repo([{'batch': 'b0', 'action': 'none'}]); m = {'batch': 'bQ', 'binding': 'snapshot-v1', 'sources': []}
+    T = repo([{'batch': 'b0', 'action': 'none'}]); m = {'batch': 'bQ', 'binding': 'snapshot-v1', 'sources': [], 'start_commit': head(T)}
     if field is not None: m['retrieval'] = field
     json.dump(m, open(os.path.join(T, 'runs', 'bQ.json'), 'w')); git(T, 'add', '-A'); git(T, 'commit', '-qm', 'bQ: preregister')
     open(os.path.join(T, 'log.jsonl'), 'a').write(json.dumps({'batch': 'bQ', 'action': 'none', 'concept': None}) + '\n'); batch(T, 'close', 'bQ', 'report')
@@ -635,7 +635,7 @@ for field, name in ((None, 'missing'), ('packets-v2', 'unknown version'), ('pack
     check(f'retrieval: a snapshot-v1 batch whose pinned manifest has a {name} retrieval field fails closed', ret.get('ok') is False and a.returncode != 0, a)
     shutil.rmtree(T, ignore_errors=True)
 T = ret_mode(None)
-json.dump({'batch': 'bQ', 'binding': 'snapshot-v1', 'retrieval': 'packets-v1', 'sources': []}, open(os.path.join(T, 'runs', 'bQ.json'), 'w'))
+json.dump({'batch': 'bQ', 'binding': 'snapshot-v1', 'retrieval': 'packets-v1', 'sources': [], 'start_commit': head(T)}, open(os.path.join(T, 'runs', 'bQ.json'), 'w'))
 a = batch(T, 'audit', 'bQ'); ret = (json.loads(a.stdout) if a.stdout.strip() else {}).get('checks', {}).get('retrieval', {})
 check('retrieval: editing the working-tree manifest after the pin does not change the requirement (the pinned manifest decides)', ret.get('ok') is False, a)
 shutil.rmtree(T, ignore_errors=True)
@@ -657,7 +657,7 @@ check('open: manifest has today, the single-batch mode, completion.py among its 
 shutil.rmtree(T, ignore_errors=True)
 # C1 through the real ./sb batch audit: a decision agreed with a bundle, then a batch attaching new evidence under it.
 # A failing audit records no receipt; a passing one records exactly one, bound to the agreement; agreed.json untouched.
-def assessed_repo():
+def assessed_repo(attach_to='ev-new'):
     T = repo([{'batch': 'b0', 'action': 'none'}])
     w = lambda p, x: (os.makedirs(os.path.dirname(os.path.join(T, p)), exist_ok=True), open(os.path.join(T, p), 'w').write(x))
     ev = lambda slug, b: f'---\nname: {slug}\nkind: finding\nattached_to:\n  - {{to: idea-a, as: evidence+}}\n---\nA finding {slug}.\n\n## Sources\n- sources/web/x.md: one run\n\n## History\n- 2026-12-01 {b}: created\n'
@@ -670,12 +670,12 @@ def assessed_repo():
                         "print(json.dumps({'decision:t/1': {'state': 'agreed', 'statement': cv.decisions['t/1']['statement'], 'at': '2026-12-01T00:00:00Z', 'bundle': c.make_bundle(cv, 't/1', '" + 'f' * 40 + "', '2026-12-01')}}))"],
                        cwd=T, capture_output=True, text=True, env={**ENV, 'SB_ROOT': T})
     os.makedirs(os.path.join(T, 'consumption'), exist_ok=True); open(os.path.join(T, 'consumption', 'agreed.json'), 'w').write(r.stdout.strip().split('\n')[-1])
-    json.dump({'batch': 'bA', 'binding': 'snapshot-v1', 'retrieval': 'packets-v1', 'sources': []}, open(os.path.join(T, 'runs', 'bA.json'), 'w'))
+    json.dump({'batch': 'bA', 'binding': 'snapshot-v1', 'retrieval': 'packets-v1', 'sources': [], 'start_commit': head(T)}, open(os.path.join(T, 'runs', 'bA.json'), 'w'))
     git(T, 'add', '-A'); git(T, 'commit', '-qm', 'bA: preregister')
     w('evidence/ev-new.md', ev('ev-new', 'bA'))
-    open(os.path.join(T, 'log.jsonl'), 'a').write(json.dumps({'batch': 'bA', 'source': 'sources/web/x.md', 'action': 'attach', 'concept': 'ev-new'}) + '\n')
+    open(os.path.join(T, 'log.jsonl'), 'a').write(json.dumps({'batch': 'bA', 'source': 'sources/web/x.md', 'action': 'attach', 'concept': attach_to}) + '\n')
     snap = last_json(batch(T, 'close', 'bA', 'report')).get('snapshot')
-    row = lambda: {'log_line': 2, 'verdict': 'correct', 'snapshot': snap, 'concept': 'ev-new', 'action': 'attach', 'fit': {'decision': 't/1', 'item': 'ev-new', 'verdict': 'fits', 'scope_unchanged': True}}
+    row = lambda: {'log_line': 2, 'verdict': 'correct', 'snapshot': snap, 'concept': attach_to, 'action': 'attach', 'fit': {'decision': 't/1', 'item': 'ev-new', 'verdict': 'fits', 'scope_unchanged': True}}
     runfile(T, 'bA', 1, [row()]); runfile(T, 'bA', 2, [row()])
     batch(T, 'vmerge', 'bA'); git(T, 'add', '-A'); git(T, 'commit', '-qm', 'bA: merged verdicts')
     batch(T, 'fix', 'bA', 'nothing to repair')  # pins the final target (no obligations) and commits f-bA
@@ -688,6 +688,72 @@ check('C1 audit: a passing audit of a batch that added an item under an agreed b
       a.returncode == 0 and len(rows) == 1 and rows[0]['item'] == 'ev-new' and rows[0]['decision'] == 't/1' and rows[0]['bundle_at'] == '2026-12-01T00:00:00Z'
       and out['checks'].get('assessed_additions', {}).get('recorded') == [['t/1', 'ev-new', 'ingest']], a)
 check('C1 audit: agreed.json is untouched', open(os.path.join(T, 'consumption', 'agreed.json')).read() == ag0)
+shutil.rmtree(T, ignore_errors=True)
+# freshness covers the material items themselves: an attach line naming the parent idea is judged at the parent, but the
+# evidence it created is in the footprint, so later edits to it, uncommitted or committed, make the completion stale
+T = assessed_repo('idea-a'); evp = os.path.join(T, 'evidence', 'ev-new.md')
+a = batch(T, 'audit', 'bA'); fc = last_json(a).get('checks', {}).get('completion', {})
+check('freshness: an attach judged at its parent idea passes, with the created evidence in the footprint', a.returncode == 0 and fc.get('ok') is True and fc.get('footprint', 0) >= 2, a)
+open(evp, 'a').write('\nunreviewed text\n')
+a = batch(T, 'audit', 'bA'); fc = last_json(a).get('checks', {}).get('completion', {})
+check('freshness: an uncommitted edit to that evidence makes the completion stale', a.returncode != 0 and 'evidence/ev-new.md' in (fc.get('stale_files') or []), a)
+git(T, 'add', '-A'); git(T, 'commit', '-qm', 'unreviewed edit')
+a = batch(T, 'audit', 'bA'); fc = last_json(a).get('checks', {}).get('completion', {})
+check('freshness: the same edit committed is stale too', a.returncode != 0 and 'evidence/ev-new.md' in (fc.get('stale_files') or []), a)
+shutil.rmtree(T, ignore_errors=True)
+# fail closed: without a valid start commit in the pinned manifest the footprint is incomplete, so completion is not confirmed
+T = assessed_repo(); mf = os.path.join(T, 'runs', 'bA.json'); m = json.load(open(mf))
+git(T, 'checkout', '-q', '--orphan', 'other'); git(T, 'commit', '-qm', 'unrelated root'); bad = head(T); git(T, 'checkout', '-q', '-f', 'main')
+for nm, v in (('missing', None), ('malformed', 'abc'), ('not an ancestor', bad)):
+    mm = {k: x for k, x in m.items() if k != 'start_commit'} | ({'start_commit': v} if v else {}); json.dump(mm, open(mf, 'w'))
+    git(T, 'add', '-A'); git(T, 'commit', '-qm', f'start {nm}'); batch(T, 'retarget', 'bA', head(T), f'start commit {nm}')
+    r = subprocess.run(['uv', 'run', '-q', '--offline', '--with', 'pyyaml', 'python', '-c', "import sys, json; sys.path.insert(0, 'scripts'); import completion as c; print(json.dumps(c.final_check('bA')))"],
+                       cwd=T, capture_output=True, text=True, env={**ENV, 'SB_ROOT': T})
+    fc = json.loads((r.stdout.strip().split('\n') or ['{}'])[-1] or '{}')
+    check(f'freshness: a {nm} start commit leaves the footprint incomplete, so final_check (shared with the Atlas) is not confirmed', fc.get('confirmed') is False and 'footprint' in fc.get('status', ''), r)
+shutil.rmtree(T, ignore_errors=True)
+# the audit runs batch-scoped lint (manifest and quote checks that close runs), and every content file the batch changed
+# must be judged by a material line, whatever its action label
+T = assessed_repo()
+a = batch(T, 'audit', 'bA', STUB_LINT_FAIL_BATCH='1'); out = last_json(a)
+check('audit: lint runs with --batch B, so a batch-scoped lint failure (e.g. a manifest mismatch) rejects completion', a.returncode != 0 and 'lint' in out.get('failed', []) and out['checks']['lint'].get('scope') == 'lint --batch bA', a)
+shutil.rmtree(T, ignore_errors=True)
+def cov_repo():
+    T = repo([{'batch': 'b0', 'action': 'none'}])
+    for d in ('evidence', 'concepts'): os.makedirs(os.path.join(T, d), exist_ok=True)
+    for k, n in (('evidence', 'e'), ('evidence', 'old'), ('concepts', 'k')):
+        open(os.path.join(T, k, n + '.md'), 'w').write(f'---\nname: {n}\nkind: finding\nattached_to: []\n---\n{n}.\n')
+    json.dump(['bS', 'b191', 'bA', 'bM'], open(os.path.join(T, 'runs', 'retrieval-exempt.json'), 'w')); git(T, 'add', '-A'); git(T, 'commit', '-qm', 'base')
+    json.dump({'batch': 'bM', 'binding': 'snapshot-v1', 'retrieval': 'packets-v1', 'sources': [], 'start_commit': head(T)}, open(os.path.join(T, 'runs', 'bM.json'), 'w'))
+    git(T, 'add', '-A'); git(T, 'commit', '-qm', 'bM: preregister'); return T
+def cov_after(T, edit, rows):
+    edit(T)
+    open(os.path.join(T, 'log.jsonl'), 'a').write(''.join(json.dumps({'batch': 'bM', 'source': 'sources/web/x.md', **r}) + '\n' for r in rows))
+    batch(T, 'close', 'bM', 'report'); a = batch(T, 'audit', 'bM'); return a, last_json(a).get('checks', {}).get('content_coverage', {})
+app = lambda p, t='\nmore\n': (lambda T: open(os.path.join(T, p), 'a').write(t))
+rm = lambda p: (lambda T: os.remove(os.path.join(T, p)))
+probs = lambda cc: cc.get('problems', [])
+T = cov_repo(); a, cc = cov_after(T, app('evidence/e.md'), [])
+check('content coverage: an unlogged edit fails', cc.get('ok') is False and any('evidence/e.md' in p for p in probs(cc)), a); shutil.rmtree(T, ignore_errors=True)
+T = cov_repo(); a, cc = cov_after(T, app('evidence/e.md'), [{'action': 'move', 'concept': 'e'}])
+check('content coverage: a file changed under a non-material action (move) fails', cc.get('ok') is False and any('evidence/e.md' in p for p in probs(cc)), a)
+open(os.path.join(T, 'log.jsonl'), 'a').write(json.dumps({'batch': 'bM', 'source': 'sources/web/x.md', 'action': 'refine', 'concept': 'e', 'why': 'records the moved content'}) + '\n')
+git(T, 'add', '-A'); git(T, 'commit', '-qm', 'appended refine'); batch(T, 'retarget', 'bM', head(T), 'refine line appended for the moved content')
+a = batch(T, 'audit', 'bM'); cc = last_json(a).get('checks', {}).get('content_coverage', {})
+check('content coverage: an appended material line after a deliberate retarget covers it', cc.get('ok') is True, a); shutil.rmtree(T, ignore_errors=True)
+T = cov_repo(); a, cc = cov_after(T, rm('evidence/old.md'), [{'action': 'refine', 'concept': 'old'}])
+check('content coverage: a deletion without a logged merge fails', cc.get('ok') is False and any('evidence/old.md' in p for p in probs(cc)), a); shutil.rmtree(T, ignore_errors=True)
+def merge_away(T): os.remove(os.path.join(T, 'evidence', 'old.md')); open(os.path.join(T, 'evidence', 'e.md'), 'a').write('\nabsorbed old\n')
+T = cov_repo(); a, cc = cov_after(T, merge_away, [{'action': 'merge', 'concept': 'old'}, {'action': 'refine', 'concept': 'e'}])
+check('content coverage: a logged merge that removes a file present at start is covered', cc.get('ok') is True, a); shutil.rmtree(T, ignore_errors=True)
+T = cov_repo(); a, cc = cov_after(T, lambda T: (app('concepts/e.md', 'a concept with the same slug\n')(T), app('evidence/e.md')(T)), [{'action': 'refine', 'concept': 'e'}])
+check('content coverage: a line whose slug exists as both kinds covers neither (a judgment of one kind never covers the other)',
+      cc.get('ok') is False and any('concepts/e.md' in p and 'no material' in p for p in probs(cc)) and any('more than one file' in p for p in probs(cc)), a); shutil.rmtree(T, ignore_errors=True)
+T = cov_repo(); m = json.load(open(os.path.join(T, 'runs', 'bM.json')))
+git(T, 'checkout', '-q', '--orphan', 'other'); git(T, 'commit', '-qm', 'unrelated root'); m['start_commit'] = head(T); git(T, 'checkout', '-q', 'main')
+json.dump(m, open(os.path.join(T, 'runs', 'bM.json'), 'w')); git(T, 'add', '-A'); git(T, 'commit', '-qm', 'manifest with an unrelated start')
+a, cc = cov_after(T, app('evidence/e.md'), [{'action': 'refine', 'concept': 'e'}])
+check('content coverage: a start commit that is not an ancestor of the target fails the check (no exception)', cc.get('ok') is False and any('ancestor' in p for p in probs(cc)) and 'Traceback' not in a.stderr, a)
 shutil.rmtree(T, ignore_errors=True)
 # r12 #3: an unsupported or missing binding fails closed; it never downgrades a new batch to legacy
 T, pre, snap = bound_repo()

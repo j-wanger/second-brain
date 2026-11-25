@@ -6,7 +6,7 @@
 #   uv run --with pyyaml python scripts/tests/test_coverage.py
 import os, sys, copy
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
-from coverage import Coverage, bundle_fp, h16, answer_acceptances, receipts_for, any_valid_bundle
+from coverage import Coverage, bundle_fp, h16, answer_acceptances, receipts_for, any_valid_bundle, accepted_rewordings_now
 D0 = {'mem/2': {'statement': 'Decision text v1', 'ideas': ['idea-a', 'idea-b'], 'loose': ['idea-l']}, 'mem/3': {'statement': 'Other', 'ideas': ['idea-c'], 'loose': []}}
 I0 = {'idea-a': {'kind': 'idea', 'statement': 'A says', 'attached_to': [], 'rev': 'a111111111111111'}, 'idea-b': {'kind': 'idea', 'statement': 'B says', 'attached_to': [], 'rev': 'b111111111111111'},
       'idea-l': {'kind': 'idea', 'statement': 'L says', 'attached_to': [], 'rev': 'c111111111111111'}, 'idea-c': {'kind': 'idea', 'statement': 'C says', 'attached_to': [], 'rev': 'd111111111111111'},
@@ -145,4 +145,11 @@ check('R: a complete bundle with no items is valid: it covers nothing, and a fir
 ag_noat = signed(B); ag_noat['decision:mem/2'].pop('at')
 check('R: an agreement record without a valid time covers nothing', E(cv(ag_noat), 'idea-a') == 'proposed')
 check('any_valid_bundle: false with no decision sign-offs (the live state), true with a valid bundle', not any_valid_bundle(cv({})) and any_valid_bundle(cv(signed(B))) and not any_valid_bundle(cv(signed(None))))
+IA = copy.deepcopy(I0); IA['idea-a']['statement'] = 'A says'
+def arn(ledger, at='T0'):
+    acc = answer_acceptances(APP, ledger, PP)
+    return accepted_rewordings_now(Coverage(ag={'idea-a': {'state': 'agreed', 'statement': 'A says, old', 'at': at}}, decisions=copy.deepcopy(D0), items=copy.deepcopy(IA), proposals=PP, decided={}, receipts=[], acceptances=acc))
+check('signals predicate: a valid answer acceptance is accepted now', arn(L()) == {'idea-a': ('A says', 'T1')})
+check('signals predicate: a withdrawn or changed answer is not', arn(L(event='withdrawn')) == {} and arn(L(answer='b')) == {})
+check('signals predicate: a later explicit sign-off overrides the answer', arn(L(), at='T2') == {})
 print(f'{sum(res)}/{len(res)} cases pass'); sys.exit(0 if all(res) else 1)

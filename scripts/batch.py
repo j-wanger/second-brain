@@ -485,6 +485,8 @@ elif cmd == 'audit':  # ./sb batch audit B: the trusted check after an ingest wo
         if S: sp += validate_runs(runs, mat, S) + merged_check(B, runs, mat, S)
         t = target(B); ck['revision_binding'] = {'ok': not sp, 'snapshot': S, 'target_version': (t or {}).get('version'), 'problems': sp}
     else: ck['revision_binding'] = {'ok': True, 'binding': 'legacy: not checked (known legacy batch, opened before revision binding)'}
+    if mode == 'snapshot-v1':  # every content file the batch changed has a required judgment, whatever its action label
+        cp = content_coverage(B); ck['content_coverage'] = {'ok': not cp, 'problems': cp}
     if mode == 'snapshot-v1':  # required retrieval evidence (VERIFY.md attachment lens); fail closed on the pinned manifest
         rmode, rerr = retrieval_mode(B)
         if rerr: ck['retrieval'] = {'ok': False, 'problems': [rerr]}
@@ -507,7 +509,7 @@ elif cmd == 'audit':  # ./sb batch audit B: the trusted check after an ingest wo
         ck['completion'] = {'ok': fc['confirmed'], **fc}
     else: ck['completion'] = {'ok': True, 'status': 'legacy: final state not verified (batch opened before revision binding)'}
     ck['owner_questions'] = {'ok': True, 'unclear_waiting_for_owner': gj.get('unclear_waiting_for_owner')}  # reported, not a repair
-    lint = sb('lint'); ck['lint'] = {'ok': lint.returncode == 0, 'tail': [t for t in lint.stdout.strip().split('\n')[-1:] + lint.stderr.strip().split('\n')[-1:] if t]}
+    lint = sb('lint', '--batch', B); ck['lint'] = {'ok': lint.returncode == 0, 'scope': f'lint --batch {B}', 'tail': [t for t in lint.stdout.strip().split('\n')[-1:] + lint.stderr.strip().split('\n')[-1:] if t]}
     allok = all(v['ok'] for v in ck.values())
     if allok and mode == 'snapshot-v1':  # owner answer scope-of-decision-signoff = b: record assessed additions (never a signature)
         try: ck['assessed_additions'] = {'ok': True, **record_assessed(B)}

@@ -98,6 +98,21 @@ def bundle_problem(b, rec):
     return None
 
 
+def accepted_rewordings_now(cov=None):
+    """{concept: (after text, answer time)} for answer-accepted rewordings that the shared predicate accepts now
+    (coverage.direct accepted_in_answer: frozen proposal, exact answer event, owner record older than the answer). The
+    signals anomaly check uses this, so it, lint and the Atlas agree."""
+    if cov is None:
+        acc = answer_acceptances()
+        if not acc: return {}
+        cov = Coverage(acceptances=acc)
+    out = {}
+    for slug, e in cov.acceptances.items():
+        it = cov.items.get(slug)
+        if it and (cov.direct(slug, it['statement'], slug) or {}).get('accepted_in_answer'): out[slug] = (e['after'], e['answer_at'])
+    return out
+
+
 class Coverage:
     def __init__(self, ag=None, decisions=None, items=None, proposals=None, decided=None, receipts=None, acceptances=None):
         """ag: sign-off cache {key: {state, statement, at, bundle?}}; decisions: {id: {statement, ideas, loose, rev?}};

@@ -8,8 +8,10 @@
 #                    outside bN's own fix batch (f-bN). Heuristic: it can miss corrections that cite no batch, and it
 #                    only informs, so it may under-approximate (approximate-toward-the-cheap-error).
 #   against-signed   a commit changes the statement of an idea the owner had signed, to text he did not accept (git history)
-# Escalation: one batch with a class is a note; a second independent batch with the same class makes it a trial candidate,
-# ranked by cost level (A irreversible, B compounding, C reversible; controls-follow-cost-level), level A first.
+# Escalation (scripts/production_loop.py route): one batch at level C is a note; one batch at level A or B is a candidate for
+# a credibility check, and once confirmed credible (review/signals/credible.jsonl) starts containment and a trial at once
+# (owner answer severity-exception-for-harness-trials = b); a second independent batch makes a trial candidate. Ranked by
+# cost level (A irreversible, B compounding, C reversible; controls-follow-cost-level), level A first.
 # Uncertainty, the other ranking factor, is not measured yet: the digest says so instead of inventing it.
 # No silent failure (no-silent-failure): the digest records when capture last ran and what each source returned; a source
 # that cannot be read is an error, not zero signals.
@@ -89,6 +91,14 @@ accepted = collections.defaultdict(set)
 for k, v in json.load(open(P('review', 'proposal-decisions.json'))).items():
     if v.get('decision') == 'accepted':  # (text, epoch accepted): an acceptance excuses only edits made after it
         accepted[k.split('@')[0]].add(((v.get('after') or '').strip(), datetime.datetime.fromisoformat(v['at'].replace('Z', '+00:00')).timestamp() if v.get('at') else 0))
+# a rewording the owner accepted in a question answer (review/answer-applications.json) counts as accepted from the answer's
+# time, but only while the shared predicate (coverage.direct accepted_in_answer: frozen proposal, exact answer event, no
+# later direct sign-off) holds now; lint and the Atlas apply the same one
+try:
+    import coverage as _cv
+    for _slug, (_after, _at) in _cv.accepted_rewordings_now().items():
+        accepted[_slug].add((_after.strip(), datetime.datetime.fromisoformat(_at.replace('Z', '+00:00')).timestamp()))
+except Exception as e: errors.append(f'answer acceptances: {e}')
 def ok_text(slug, text, when=float('inf')): return any(t == text and at <= when for t, at in accepted[slug])
 na = nc = 0
 # Signed when: a sign-off's own time ('at'), from every committed version of agreed.json and the current one, so an edit
@@ -108,7 +118,8 @@ else:
 take(json.load(open(P('consumption', 'agreed.json'))))
 def signed_then(slug, text, when): return any(t <= when and st == text for t, st in signs.get(slug, []))
 cache_f = os.path.join(OUT, 'signed-history.json'); cache = json.load(open(cache_f)) if os.path.exists(cache_f) else {}
-key = f'{sum(len(v) for v in signs.values())}/{sum(len(v) for v in accepted.values())}'  # recompute when new sign-off records arrive
+from production_loop import history_key, route, confirmed_signals
+key = history_key(signs, accepted)  # recompute when any sign-off record or accepted text changes, not only their number
 if cache.get('_signs') != key: cache = {'_signs': key}
 r = subprocess.run(['git', '-C', P(), 'log', '--format=C %H %ct %P', '--name-only', '--', 'concepts/'], capture_output=True, text=True)
 if r.returncode: errors.append('git log concepts/ failed: ' + r.stderr.strip()[:200])
@@ -146,8 +157,8 @@ old = json.load(open(STATE)) if os.path.exists(STATE) else None
 seen = set(old['seen']) if old else set()
 classes = {}
 for s in sig:
-    c = classes.setdefault(s['class'], {'level': s['level'], 'batches': set(), 'n': 0, 'examples': []})
-    c['n'] += 1; c['batches'].add(s['batch'])
+    c = classes.setdefault(s['class'], {'level': s['level'], 'batches': set(), 'n': 0, 'examples': [], 'ids': set()})
+    c['n'] += 1; c['batches'].add(s['batch']); c['ids'].add(s['id'])
     if len(c['examples']) < 3: c['examples'].append(s['what'])
 # Escalation (owner rule 2026-11-19, rate rule accepted 2026-11-21): a class seen in one batch is a note; its second
 # independent batch makes it a trial candidate. A class already established (in two or more batches before the recent
@@ -168,7 +179,9 @@ def denom(cls, nums):
     return sum(v for b, v in src.items() if bnum(b) in nums)
 def status(c, cls=None):
     nums = {bnum(b) for b in c['batches'] if bnum(b) is not None}
-    if len(c['batches']) < 2: return 'note'
+    c['confirmed'] = sorted(c['ids'] & CONFIRMED)
+    r0 = route(c['level'], len(c['batches']), bool(c['confirmed']))
+    if r0 != 'trial': return r0
     base_b = nums - recent
     if cls is None or len(base_b) < 2 or c['level'] == 'A': return 'trial'
     kr = sum(1 for s in sig if s['class'] == cls and bnum(s['batch']) in recent)
@@ -176,12 +189,16 @@ def status(c, cls=None):
     nr, nb = denom(cls, recent), denom(cls, set(order) - recent)
     c['rate'] = {'recent': [kr, nr], 'baseline': [kb, nb]}
     return 'trial' if nr and wilson(kr, nr)[0] > wilson(kb, nb)[1] else 'established'
+_cf = os.path.join(OUT, 'credible.jsonl')
+CONFIRMED = confirmed_signals([json.loads(l) for l in open(_cf) if l.strip()] if os.path.exists(_cf) else [], {s['id'] for s in sig})
 for k, c in classes.items(): c['status'] = status(c, k)
 anoms = []
 if old is not None:
     for s in sig:
         if s['id'] not in seen and s['level'] == 'A': anoms.append(f"level A {s['class']}: {s['what']}")
     for k, c in classes.items():
+        if c['status'] in ('credibility_check', 'requires_containment_trial') and old['status'].get(k) != c['status']:
+            anoms.append(f"{k}: level {c['level']} {'confirmed credible signal(s) ' + ', '.join(c['confirmed']) + ': requires containment and a trial' if c['status'] == 'requires_containment_trial' else 'single occurrence: requires a credibility check (review/signals/credible.jsonl)'}")
         if c['status'] == 'trial' and old['status'].get(k) != 'trial': anoms.append(f"{k}: now a trial candidate ({'rate above its baseline' if c.get('rate') else 'second independent batch'})")
     new = [s for s in sig if s['id'] not in seen]
 else:
@@ -193,7 +210,7 @@ with open(os.path.join(OUT, 'new.jsonl'), 'a') as fh:
     for s in new: fh.write(json.dumps({**s, 'captured': now}) + '\n')
 
 # digest
-rank = sorted(classes.items(), key=lambda kv: (kv[1]['status'] != 'trial', kv[1]['level'], -len(kv[1]['batches'])))
+rank = sorted(classes.items(), key=lambda kv: (kv[1]['status'] not in ('trial', 'requires_containment_trial', 'credibility_check'), kv[1]['level'], -len(kv[1]['batches'])))
 d = [f'# Signals digest', f'Captured {now}{" (baseline: first run)" if old is None else ""}. Errors: {len(errors)}.', '',
      '## Sources read', *[f'- {k}: {v}' for k, v in sources.items()], *[f'- ERROR {e}' for e in errors], '',
      f'## New since last run: {len(new)}', *[f"- [{s['level']}] {s['class']} ({s['batch']}): {s['what'][:160]}" for s in new[:40]], '',
@@ -205,5 +222,6 @@ d = [f'# Signals digest', f'Captured {now}{" (baseline: first run)" if old is No
 open(os.path.join(OUT, 'digest.md'), 'w').write('\n'.join(d) + '\n')
 for a in anoms: print('ANOMALY', a)
 for e in errors: print('SIGNALS ERROR', e)
-print(f"signals: {len(sig)} total, {len(new)} new, {len(anoms)} anomalies, {len(errors)} errors; digest review/signals/digest.md")
+_as = sorted(x['id'] for x in sig if x['class'] == 'against-signed')
+print(f"signals: {len(sig)} total, {len(new)} new, {len(anoms)} anomalies, {len(errors)} errors; against-signed active {len(_as)} ({', '.join(_as) or 'none'}); digest review/signals/digest.md")
 sys.exit(1 if errors else 0)
