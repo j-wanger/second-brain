@@ -28,6 +28,53 @@ def commit(paths, msg):
     if sh('git', 'diff', '--cached', '--quiet', check=False).returncode == 0: return 'nothing to commit'
     sh('git', 'commit', '-q', '-m', msg + TRAILER)
     return sh('git', 'rev-parse', '--short', 'HEAD').stdout.strip()
+
+import glob, shutil, tempfile
+def sb_at(root, *a):  # run this checkout's tools against another root (the candidate clone or an export)
+    return subprocess.run(['uv', 'run', '-q', '--offline', '--with', 'pyyaml', 'python', os.path.join(HERE, a[0] + '.py'), *a[1:]],
+                          cwd=root, capture_output=True, text=True, env={**os.environ, 'SB_ROOT': root})
+def preflight():  # the live checkout must be on a branch with no uncommitted tracked change; untracked files are left alone
+    if sh('git', 'status', '--porcelain', '--untracked-files=no').stdout.strip():
+        sys.exit('merge: tracked files have uncommitted changes; commit or stash them first (main is unchanged)')
+    ref = sh('git', 'symbolic-ref', '-q', 'HEAD', check=False).stdout.strip()
+    if not ref: sys.exit('merge: HEAD is detached; check out the branch to merge into (main is unchanged)')
+    return ref
+def promote(C, old, main_ref, res):
+    """Validate commit C's exact tree, then move main_ref from old to C by compare-and-swap. Returns None or why it refused."""
+    tree = sh('git', 'rev-parse', f'{C}^{{tree}}').stdout.strip()
+    V = tempfile.mkdtemp(prefix='sb-validate-')
+    arch = subprocess.run(['git', 'archive', C], cwd=ROOT, capture_output=True)
+    untar = subprocess.run(['tar', '-x', '-C', V], input=arch.stdout, capture_output=True)
+    lint = sb_at(V, 'lint') if arch.returncode == 0 and untar.returncode == 0 else None
+    shutil.rmtree(V, ignore_errors=True)
+    res.update({'validated_commit': C, 'validated_tree': tree, 'lint_ok': bool(lint and lint.returncode == 0), 'lint': errs(lint) if lint else ['export failed']})
+    if not res['lint_ok']: return 'lint errors on the exported candidate tree' if lint else 'could not export the candidate tree'
+    if sh('git', 'rev-parse', f'{C}^{{tree}}').stdout.strip() != tree: return 'the candidate tree changed during validation'
+    if sh('git', 'status', '--porcelain', '--untracked-files=no').stdout.strip(): return 'tracked files changed in the live checkout during validation'
+    # untracked files in the live checkout at paths the merge writes: identical copies are replaced by the commit, others refuse
+    paths = [f for f in sh('git', 'diff', '--name-only', old, C).stdout.split('\n') if f]
+    untracked = set(sh('git', 'ls-files', '--others', '--', *paths).stdout.split('\n')) - {''} if paths else set()
+    clash = [f for f in sorted(untracked) if open(P(f), 'rb').read() != subprocess.run(['git', 'show', f'{C}:{f}'], cwd=ROOT, capture_output=True).stdout]
+    if clash: res['untracked_clash'] = clash[:20]; return 'untracked files in the live checkout differ from what the merge writes at the same paths'
+    cas = sh('git', 'update-ref', '-m', f'batch merge: validated {C[:12]}', main_ref, C, old, check=False)
+    if cas.returncode: return f'{main_ref} moved after the candidate was built; the candidate is stale'
+    for f in untracked: os.remove(P(f))
+    rt = sh('git', 'read-tree', '-m', '-u', old, C, check=False)
+    if rt.returncode: res['checkout_error'] = (rt.stdout + rt.stderr)[-400:]; res['recover'] = f'{main_ref} is at the validated {C[:12]}; bring the files up with: git read-tree -m -u {old[:12]} {C[:12]}'
+    return None
+def finish(res, why, main_ref, cand, merged, base):
+    res['main'] = sh('git', 'rev-parse', main_ref).stdout.strip()
+    if why:
+        res.update({'why': why, 'main_unchanged': res['main'] == base, 'lanes_kept': [f'lane-{n}' for n in merged]})
+        if cand: res['candidate_kept'] = cand
+        print(json.dumps(res))
+        sys.exit(f'merge: {why}. {main_ref} is unchanged at {res["main"][:12]}' + (f'; the candidate is kept as branch {cand} (repair there, then ./sb batch merge-resume {cand})' if cand else '') + '.')
+    if cand: sh('git', 'branch', '-D', cand, check=False)
+    for n in merged:  # lane worktrees and branches are recovery state: removed only once main holds the validated merge
+        wt = os.path.join(os.path.dirname(ROOT), 'second-brain-lanes', n)
+        sh('git', 'worktree', 'remove', '--force', wt, check=False); sh('git', 'branch', '-D', f'lane-{n}', check=False)
+    print(json.dumps(res))
+    sys.exit(0 if not res.get('failed') else 2)
 cmd, B = sys.argv[1], sys.argv[2]
 MATERIAL = ('new', 'refine', 'partial', 'attach', 'merge')  # log actions a verifier must judge
 VERDICTS = {'correct', 'wrong', 'unclear', 'accept', 'reject'}  # VERIFY.md: line verdicts, and accept/reject/unclear for hub proposals
@@ -119,8 +166,10 @@ elif cmd == 'fix':
     sg = signals(); print(json.dumps({'commit': h, 'lint_ok': lint.returncode == 0, 'lint': errs(lint), 'signals': sg, 'changed_since_judged': moved})); sys.exit(0 if lint.returncode == 0 and sg['ok'] else 1)
 # --- parallel lanes (git worktrees under ../second-brain-lanes/<name>, branch lane-<name>)
 #   ./sb batch lane NAME [B]      create the worktree from main HEAD; with B, also preregister B inside it
-#   ./sb batch merge NAME ...     merge lane branches into main (union merge for store text), commit extracts
-#                                 and verifier files, regenerate INDEX, lint; remove merged worktrees
+#   ./sb batch merge NAME ...     build a candidate in an isolated clone (lane merges, dedupe, fitcap, INDEX, this round's
+#                                 extracts and verifier files), lint an export of its exact tree, then move main to it by
+#                                 compare-and-swap; on failure main is unchanged and the candidate is kept as a unique branch
+#   ./sb batch merge-resume CAND  validate and promote a kept (possibly repaired) candidate branch
 elif cmd == 'commit':
     lint = sb('lint')
     h = commit(STORE + ['review'], ' '.join(sys.argv[2:])[:1500] or 'store commit')
@@ -271,69 +320,78 @@ elif cmd == 'merge':
             r = sh('git', 'show', f'lane-{n}:runs/{n}.json', check=False)
             if r.returncode or json.loads(r.stdout).get('outcome', {}).get('status') != 'complete':
                 failed.append({'lane': n, 'why': 'manifest outcome is not complete (lane not closed with clean lint)'}); names.remove(n)
-    # validate-before-main (implementation gap 2026-11-24): every merge, dedupe, regeneration and lint runs on a candidate
-    # branch; main moves only to the exact commit that passed, and only if main still points where the merge started
-    if sh('git', 'status', '--porcelain', '--untracked-files=no').stdout.strip():
-        sys.exit('merge: tracked files have uncommitted changes; commit or stash them first (main is unchanged)')
-    main_ref = sh('git', 'symbolic-ref', '-q', 'HEAD', check=False).stdout.strip()
-    if not main_ref: sys.exit('merge: HEAD is detached; check out the branch to merge into (main is unchanged)')
-    cand = f'merge-candidate-{base[:12]}'
-    sh('git', 'checkout', '-q', '-B', cand, base)
+    # validate-before-main (implementation gap; v2 after review r10). The candidate is built in an isolated local clone, so
+    # untracked files and hooks of the live checkout never reach it; only named extras are copied in. Lint runs on a fresh
+    # export of the exact committed candidate tree; main moves by compare-and-swap to that same commit, and only then is the
+    # live checkout brought to it. A failed or stale candidate is kept under a unique ref and main is unchanged.
+    main_ref = preflight()
+    if not names:
+        print(json.dumps({'merged': [], 'failed': failed, 'base': base})); sys.exit(f'merge: no lane can be merged; {main_ref} is unchanged')
+    tmp = tempfile.mkdtemp(prefix='sb-merge-'); D = os.path.join(tmp, 'cand')
+    def g(*a, check=True):  # git in the isolated clone; hooks never run there
+        r = subprocess.run(['git', '-c', 'core.hooksPath=/dev/null', *a], cwd=D, capture_output=True, text=True)
+        if check and r.returncode: shutil.rmtree(tmp, ignore_errors=True); sys.exit(f'merge (candidate clone): git {" ".join(a)} failed: {r.stdout}{r.stderr} ({main_ref} is unchanged)')
+        return r
+    sh('git', 'clone', '-q', '--no-checkout', ROOT, D)
+    g('checkout', '-q', '-b', 'candidate', base)
     for n in names:
-        r = sh('git', 'merge', '--no-ff', '-q', '-m', f'merge lane {n}' + TRAILER, f'lane-{n}', check=False)
+        r = g('merge', '--no-ff', '-q', '-m', f'merge lane {n}' + TRAILER, f'origin/lane-{n}', check=False)
         if r.returncode:
             # a hub proposal promoted or rejected by the fix lane while a batch lane edited it: keep the move
-            conf = [l[3:] for l in sh('git', 'status', '--porcelain').stdout.split('\n') if l[:2] in ('UD', 'DU', 'UU', 'AA', 'DD', 'AU', 'UA')]
+            conf = [l[3:] for l in g('status', '--porcelain').stdout.split('\n') if l[:2] in ('UD', 'DU', 'UU', 'AA', 'DD', 'AU', 'UA')]
             if conf and all(c.startswith('hubs/proposed/') for c in conf):
-                for c in conf: sh('git', 'rm', '-q', '--', c, check=False)
-                sh('git', 'commit', '-q', '--no-edit', check=False); merged.append(n); resolved_props.extend(conf)
-            else: sh('git', 'merge', '--abort', check=False); failed.append({'lane': n, 'why': (r.stdout + r.stderr)[-600:]})
+                for c in conf: g('rm', '-q', '--', c, check=False)
+                g('commit', '-q', '--no-edit', check=False); merged.append(n); resolved_props.extend(conf)
+            else: g('merge', '--abort', check=False); failed.append({'lane': n, 'why': (r.stdout + r.stderr)[-600:]})
         else: merged.append(n)
     # union merges repeat a line both lanes added: drop exact duplicates under Implementations/Sources (never History)
     deduped = []
     for f in overlap:
-        if not os.path.exists(P(f)): continue
+        fp = os.path.join(D, f)
+        if not os.path.exists(fp): continue
         out, sec, seen, changed = [], None, set(), False
-        for l in open(P(f)).read().split('\n'):
+        for l in open(fp).read().split('\n'):
             if l.startswith('## '): sec, seen = l[3:].strip(), set()
             if sec in ('Implementations', 'Sources') and l.startswith('- '):
                 if l in seen: changed = True; continue
                 seen.add(l)
             out.append(l)
-        if changed: open(P(f), 'w').write('\n'.join(out)); deduped.append(f)
-    sb('fitcap'); sb('index'); lint = sb('lint')
-    extra = [f'extract/{n}' for n in merged] + ['review']
-    h = commit(STORE + extra, 'round: merged ' + ', '.join(merged) + '; INDEX regenerated' + ('' if lint.returncode == 0 else ' (lint errors; candidate only)'))
-    lint_ok = lint.returncode == 0
-    validated = sh('git', 'rev-parse', 'HEAD').stdout.strip()
-    # the bytes lint saw must be the bytes committed: any tracked change or untracked store file left over means they differ
-    leftover = (sh('git', 'status', '--porcelain', '--untracked-files=no').stdout + sh('git', 'status', '--porcelain', '--', *STORE, *extra).stdout).split('\n')
-    leftover = sorted({l[3:] for l in leftover if l.strip()})
-    res = {'merged': merged, 'failed': failed, 'base': base, 'promoted_while_edited': resolved_props, 'candidate': cand, 'candidate_commit': validated,
-           'commit': h, 'overlap': overlap, 'deduped': deduped, 'lint_ok': lint_ok, 'lint': errs(lint), 'uncommitted_after_validation': leftover[:20]}
-    why = None
-    if not merged: why = 'no lane merged'
-    elif not lint_ok: why = 'lint errors on the merged candidate'
-    elif leftover: why = 'files changed after the candidate was validated, so the validated bytes are not what was committed'
-    else:  # compare-and-swap: main moves to the validated commit only if it still points at base
-        cas = sh('git', 'update-ref', '-m', f'batch merge: {", ".join(merged)} (validated {validated[:12]})', main_ref, validated, base, check=False)
-        if cas.returncode: why = f'{main_ref} moved after the merge started; the candidate is stale and must be rebuilt from the new main'
-    if why and leftover: sh('git', 'stash', 'push', '-q', '-u', '-m', f'batch merge: unvalidated leftovers on {cand}', check=False); res['leftovers_stashed'] = True
-    sh('git', 'checkout', '-q', main_ref.removeprefix('refs/heads/'))
-    res['main'] = sh('git', 'rev-parse', 'HEAD').stdout.strip()
-    if why:
-        res['main_unchanged'] = res['main'] == base
-        res['lanes_kept'] = [f'lane-{n}' for n in merged]; res['why'] = why
-        if not merged: sh('git', 'branch', '-D', cand, check=False)
-        else: res['candidate_kept'] = cand
-        print(json.dumps(res))
-        sys.exit(f'merge: {why}. {main_ref} is unchanged at {res["main"][:12]}' + (f'; repair on branch {cand} and re-run, or delete it' if merged else '') + '.')
-    sh('git', 'branch', '-D', cand, check=False)
-    for n in merged:  # lane worktrees and branches are recovery state: removed only once main holds the validated merge
-        wt = os.path.join(os.path.dirname(ROOT), 'second-brain-lanes', n)
-        sh('git', 'worktree', 'remove', '--force', wt, check=False); sh('git', 'branch', '-D', f'lane-{n}', check=False)
-    print(json.dumps(res))
-    sys.exit(0 if not failed else 2)
+        if changed: open(fp, 'w').write('\n'.join(out)); deduped.append(f)
+    sb_at(D, 'fitcap'); sb_at(D, 'index')
+    # the only files taken from the live checkout: this round's extraction folders and verifier files, named one by one
+    copied = []
+    for n in merged:
+        for rel in [f'extract/{n}'] + sorted(os.path.relpath(f, ROOT) for f in glob.glob(P('review', f'verify-{n}.jsonl')) + glob.glob(P('review', f'verify-{n}.*.jsonl'))):
+            src = P(rel)
+            if os.path.isdir(src):
+                for dp, _, fs in os.walk(src):
+                    for fn in fs: copied.append(os.path.relpath(os.path.join(dp, fn), ROOT))
+            elif os.path.isfile(src): copied.append(rel)
+    for rel in copied: os.makedirs(os.path.dirname(os.path.join(D, rel)), exist_ok=True); shutil.copy2(P(rel), os.path.join(D, rel))
+    g('add', '-A', '--', *[p for p in STORE if os.path.exists(os.path.join(D, p)) or g('ls-files', '--', p).stdout.strip()], *copied)
+    if g('diff', '--cached', '--quiet', check=False).returncode: g('commit', '-q', '-m', 'round: merged ' + ', '.join(merged) + '; INDEX regenerated' + TRAILER)
+    C = g('rev-parse', 'HEAD').stdout.strip()
+    cand = None
+    if merged:  # keep the candidate in the live repository under a ref no earlier attempt holds (never reset or overwritten)
+        k = 1
+        while sh('git', 'rev-parse', '--verify', '-q', f'refs/heads/merge-candidate-{base[:12]}-{k}', check=False).returncode == 0: k += 1
+        cand = f'merge-candidate-{base[:12]}-{k}'
+        sh('git', 'fetch', '-q', D, f'candidate:refs/heads/{cand}')
+    shutil.rmtree(tmp, ignore_errors=True)
+    res = {'merged': merged, 'failed': failed, 'base': base, 'promoted_while_edited': resolved_props, 'overlap': overlap, 'deduped': deduped,
+           'copied_from_live_checkout': copied, 'candidate': cand, 'candidate_commit': C}
+    why = 'no lane merged' if not merged else promote(C, base, main_ref, res)
+    finish(res, why, main_ref, cand, merged, base)
+elif cmd == 'merge-resume':  # ./sb batch merge-resume CANDIDATE: validate and promote a kept (possibly repaired) candidate
+    cand = B; main_ref = preflight()
+    C = sh('git', 'rev-parse', '--verify', '-q', f'refs/heads/{cand}', check=False).stdout.strip()
+    if not C: sys.exit(f'merge-resume: no branch {cand}')
+    old = sh('git', 'rev-parse', main_ref).stdout.strip()
+    if sh('git', 'merge-base', '--is-ancestor', old, C, check=False).returncode:
+        sys.exit(f'merge-resume: {cand} does not descend from the current {main_ref} ({old[:12]}); rebuild it with ./sb batch merge (main is unchanged)')
+    merged = [l[len('merge lane '):] for l in sh('git', 'log', '--format=%s', f'{old}..{C}').stdout.split('\n') if l.startswith('merge lane ')]
+    res = {'resumed': cand, 'merged': merged, 'base': old, 'candidate': cand, 'candidate_commit': C}
+    finish(res, promote(C, old, main_ref, res), main_ref, cand, merged, old)
 elif cmd == 'audit':  # ./sb batch audit B: the trusted check after an ingest workflow, in place of agents' reported commit/lint_ok
     ck = {}
     ing = commit_with(f'{B}: ingest'); ck['ingest_commit'] = {'ok': bool(ing), 'commit': ing[0][:12] if ing else None}

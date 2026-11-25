@@ -6,9 +6,9 @@ import os, sys, json, shutil, subprocess, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__)); SCRIPTS = os.path.dirname(HERE)
 ENV = {**os.environ, 'GIT_AUTHOR_NAME': 't', 'GIT_AUTHOR_EMAIL': 't@t', 'GIT_COMMITTER_NAME': 't', 'GIT_COMMITTER_EMAIL': 't@t'}
 STUBS = {
-    'lint': "import os, sys\nrc = int(os.environ.get('STUB_LINT_RC', '0'))\nprint('ERROR x: stub error' if rc else '', f'\\nlint: {rc} errors')\nsys.exit(rc)\n",
-    'index': "import os\nif os.environ.get('STUB_DIRTY'): open('notes.txt', 'a').write('changed after commit selection\\n')\n",
-    'fitcap': "import os, subprocess\nm = os.environ.get('STUB_MOVE_MAIN')\nif m: subprocess.run(['git', 'update-ref', 'refs/heads/main', m], check=True)\n",
+    'lint': "import os, sys\nrc = int(os.environ.get('STUB_LINT_RC', '0'))\nexp = os.environ.get('STUB_LINT_EXPECT')\nif exp is not None:\n    f = os.path.join(os.environ['SB_ROOT'], 'concepts', 'c.md'); got = open(f).read() if os.path.exists(f) else None\n    open(os.environ['STUB_LINT_LOG'], 'a').write(repr(got) + '\\n'); rc = rc or int(got != exp)\nprint('ERROR x: stub error' if rc else '', f'\\nlint: {rc} errors')\nsys.exit(rc)\n",
+    'index': "import os\nopen(os.path.join(os.environ['SB_ROOT'], 'INDEX.md'), 'a').write('i\\n')\nv = os.environ.get('STUB_INDEX_WRITES_C')\nif v: open(os.path.join(os.environ['SB_ROOT'], 'concepts', 'c.md'), 'w').write(v)\n",
+    'fitcap': "import os, subprocess\nm = os.environ.get('STUB_MOVE_MAIN')\nif m: subprocess.run(['git', '-C', os.environ['STUB_ROOT'], 'update-ref', 'refs/heads/main', m], check=True)\n",
     'signals': "print('signals: ok')\n",
     'fixgap': "import os, sys, json\nu = int(os.environ.get('STUB_UNANSWERED', '0'))\nprint(json.dumps({'unanswered': u, 'unclear_waiting_for_owner': 0}))\nsys.exit(1 if u else 0)\n",
 }
@@ -96,26 +96,57 @@ check('a passing merge moves main to exactly the validated candidate commit', ou
 check('a passing merge deletes the candidate branch and leaves main checked out',
       git(T, 'rev-parse', '--verify', '-q', out.get('candidate', '-')).returncode != 0 and git(T, 'symbolic-ref', '--short', 'HEAD').stdout.strip() == 'main', r)
 shutil.rmtree(T, ignore_errors=True)
-# main moves while the candidate is being validated (the stub fitcap advances main): the stale candidate is refused
+# main moves while the candidate is being built (the stub fitcap advances the live main): the stale candidate is refused
 T, base = lane_repo()
 git(T, 'commit', '-q', '--allow-empty', '-m', 'other work'); other = head(T); git(T, 'reset', '-q', '--hard', base)
-r = batch(T, 'merge', 'bL', STUB_MOVE_MAIN=other); out = last_json(r)
-check('a candidate validated against an old main is refused and main keeps the newer commit',
-      r.returncode != 0 and head(T, 'main') == other and 'moved after the merge started' in out.get('why', ''), r)
+r = batch(T, 'merge', 'bL', STUB_MOVE_MAIN=other, STUB_ROOT=T); out = last_json(r)
+check('a candidate built against an old main is refused and main keeps the newer commit', r.returncode != 0 and head(T, 'main') == other and 'stale' in out.get('why', ''), r)
 shutil.rmtree(T, ignore_errors=True)
-# lint saw bytes that were not committed (the stub index writes a tracked file outside the store paths): refused
+# r10 #1: what lint checked is exactly what main receives. A pre-commit hook in the live repository rewrites the file;
+# and in a second case the content changes before the commit (the stub index writes it), so lint must see the committed bytes
+T, base = lane_repo(); LOGF = os.path.join(T, '..', os.path.basename(T) + '-lint.log')
+hook = os.path.join(T, '.git', 'hooks', 'pre-commit'); open(hook, 'w').write('#!/bin/sh\nprintf "UNVALIDATED\\n" > concepts/c.md 2>/dev/null; git add concepts/c.md 2>/dev/null; exit 0\n'); os.chmod(hook, 0o755)
+r = batch(T, 'merge', 'bL', STUB_LINT_EXPECT='x\n', STUB_LINT_LOG=LOGF); out = last_json(r)
+checked = open(LOGF).read().split('\n')[-2] if os.path.exists(LOGF) else None
+promoted = git(T, 'show', 'main:concepts/c.md').stdout
+check('the content lint checked equals the content promoted to main (a live-repo commit hook cannot alter it)',
+      r.returncode == 0 and checked == repr(promoted) and promoted == 'x\n' and out.get('validated_tree') == git(T, 'rev-parse', 'main^{tree}').stdout.strip(), r)
+shutil.rmtree(T, ignore_errors=True); os.path.exists(LOGF) and os.remove(LOGF)
+T, base = lane_repo(); LOGF = os.path.join(T, '..', os.path.basename(T) + '-lint.log')
+r = batch(T, 'merge', 'bL', STUB_LINT_EXPECT='x\n', STUB_LINT_LOG=LOGF, STUB_INDEX_WRITES_C='UNVALIDATED\n'); out = last_json(r)
+check('content changed before the commit is what lint checks: it fails and main is unchanged',
+      r.returncode != 0 and head(T, 'main') == base and open(LOGF).read().strip().endswith(repr('UNVALIDATED\n')), r)
+shutil.rmtree(T, ignore_errors=True); os.path.exists(LOGF) and os.remove(LOGF)
+# r10 #2: a retry never resets a kept candidate; the repaired candidate can be validated and promoted with merge-resume
 T, base = lane_repo()
-r = batch(T, 'merge', 'bL', STUB_DIRTY='1'); out = last_json(r)
-check('a candidate whose validated bytes were not all committed is refused and main is unchanged',
-      r.returncode != 0 and head(T, 'main') == base and 'notes.txt' in out.get('uncommitted_after_validation', []), r)
+r1 = batch(T, 'merge', 'bL', STUB_LINT_RC='1'); c1 = last_json(r1).get('candidate_kept', '-')
+git(T, 'checkout', '-q', c1); open(os.path.join(T, 'concepts', 'repair.md'), 'w').write('repair\n'); git(T, 'add', '-A'); git(T, 'commit', '-qm', 'repair'); repaired = head(T)
+git(T, 'checkout', '-q', 'main')
+r2 = batch(T, 'merge', 'bL', STUB_LINT_RC='1'); c2 = last_json(r2).get('candidate_kept', '-')
+check('a retry keeps the earlier candidate and its committed repair (new unique candidate ref)',
+      r2.returncode != 0 and c1 != c2 and head(T, c1) == repaired and git(T, 'cat-file', '-e', f'{c1}:concepts/repair.md').returncode == 0, r2)
+r3 = batch(T, 'merge-resume', c1); out = last_json(r3)
+check('merge-resume validates the repaired candidate and moves main to exactly that commit',
+      r3.returncode == 0 and head(T, 'main') == repaired and os.path.exists(os.path.join(T, 'concepts', 'repair.md')) and git(T, 'rev-parse', '--verify', '-q', c1).returncode != 0, r3)
 shutil.rmtree(T, ignore_errors=True)
-# uncommitted tracked changes before the merge: refused before anything runs
+# r10 #3: unrelated untracked work in the live checkout is never swept into main; this round's verifier file is carried
 T, base = lane_repo()
-open(os.path.join(T, 'notes.txt'), 'w').write('edited\n')
-r = batch(T, 'merge', 'bL')
-check('merge refuses to start with uncommitted tracked changes', r.returncode != 0 and 'uncommitted changes' in (r.stdout + r.stderr) and head(T, 'main') == base, r)
+os.makedirs(os.path.join(T, 'evidence'), exist_ok=True); open(os.path.join(T, 'evidence', 'unrelated-draft.md'), 'w').write('draft\n')
+open(os.path.join(T, 'review', 'verify-bL.jsonl'), 'w').write('{}\n'); open(os.path.join(T, 'review', 'unrelated.txt'), 'w').write('keep out\n')
+r = batch(T, 'merge', 'bL'); out = last_json(r)
+in_main = lambda f: git(T, 'cat-file', '-e', f'main:{f}').returncode == 0
+check('an unrelated untracked draft stays out of main and stays on disk',
+      r.returncode == 0 and not in_main('evidence/unrelated-draft.md') and os.path.exists(os.path.join(T, 'evidence', 'unrelated-draft.md')) and not in_main('review/unrelated.txt'), r)
+check("this round's verifier file is committed to main and the checkout is clean afterwards",
+      in_main('review/verify-bL.jsonl') and in_main('concepts/c.md') and not git(T, 'status', '--porcelain', '--untracked-files=no').stdout.strip(), r)
 shutil.rmtree(T, ignore_errors=True)
-
+# an untracked file at a path the merge writes, with different content, refuses before main moves
+T, base = lane_repo()
+open(os.path.join(T, 'concepts_dummy'), 'w').write(''); os.makedirs(os.path.join(T, 'concepts'), exist_ok=True); open(os.path.join(T, 'concepts', 'c.md'), 'w').write('local draft\n')
+r = batch(T, 'merge', 'bL'); out = last_json(r)
+check('an untracked file that differs from what the merge writes at its path refuses, main unchanged, file kept',
+      r.returncode != 0 and head(T, 'main') == base and open(os.path.join(T, 'concepts', 'c.md')).read() == 'local draft\n', r)
+shutil.rmtree(T, ignore_errors=True)
 # --- item 7: audit checks commits, verifier coverage, merged file, fixgap and lint
 T = repo(LOG)
 git(T, 'commit', '-q', '--allow-empty', '-m', 'bX: ingest 1 sources')
