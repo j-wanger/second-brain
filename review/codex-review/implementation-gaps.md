@@ -13,3 +13,4 @@ Open (not yet done; do not mark the review closed):
 - batch fix's moved-blob check is diagnostic, checks HEAD not the repair bytes, and nothing verifies the final fixed state (fix commits are only re-verified when a fix verifier is run).
 - batch audit should report unclear judgments as unresolved, separate from confirmed-correct work (it lists unclear-waiting-for-owner counts but does not mark the batch as carrying them).
 - Historical measure outputs before 112b4f72 used tokens per correct-or-unclear; label them historical where quoted.
+- (found 2026-11-25 in b190) vmerge keeps one `should_be` per judged line, so a second run's different `should_be` never reaches `verify-B.jsonl` and the fixer cannot see it. Separately, `batch audit` cannot tell whether verifiers ran the `find` checks VERIFY.md requires (b190's first pass did not, and the audit passed).
