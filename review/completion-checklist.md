@@ -43,7 +43,7 @@ Status key: **done** (implemented, with the evidence named), **review** (impleme
 ## E. One meaningful real run
 | # | Item | Status | Acceptance |
 |---|---|---|---|
-| E1 | A real snapshot-v1 batch through the active workflow on a meaningful source | prepared, blocked on C2 | review/e1-runbook.md: b191 on sources/runs/exp-verifier-remeasure.md (never ingested; bears on independent-verifier, agreed). With theme-cite-gate unanswered, close reports lint_ok false and ingest-one stops before verification. No gate is dropped and no approval removed to get a green run |
+| E1 | A real snapshot-v1 batch through the active workflow on a meaningful source | prepared, unstarted (blocked on C2) | review/e1-runbook.md: b191 on sources/runs/exp-verifier-remeasure.md (never ingested; bears on independent-verifier, agreed). Unstarted: the runbook's lint preflight stops it before open while the 2 theme-cite-gate errors remain, so no resolver run is spent rediscovering them. No gate is dropped and no approval removed to get a green run |
 
 ## Outside current operation (explicit)
 - Parallel lanes (scripts/workflows/lanes-ingest.js): inactive; the sandbox blocks worktrees; the full flow is not integration-tested.
