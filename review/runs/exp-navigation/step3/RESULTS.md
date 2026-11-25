@@ -1,5 +1,33 @@
 # Step 3 results (2026-11-25): simplify nana-pi while keeping its ability to learn
 
+## Corrections and closeout (2026-11-25, after independent review r7; the original text follows unchanged; predefined scores unchanged)
+
+**Conclusion, restated.** Both implementations demonstrated the tested learning behaviour: a scoped preference was saved privately, delivered to a fresh session, and applied without repetition, in the emulated environment. That does not establish that the whole memory system was preserved, or that it works reliably in production. No reliable overall advantage was established. The identical score categories hide material differences in integration, preservation of existing knowledge, and rule compliance. The original line "The baseline is just as good holds on these criteria" overstated this: equal categories are not equal product quality.
+
+**Factual corrections to the original text and the chat summary.**
+- *What the Second Brain version kept.* It **cut** the model curation queue (`nana-curate`, `memory:curate`; Q-sessions.md). It kept the replay, outcome meter, shaper, scorer, rule maker and profile store, all hand-run only. "Kept the hand-run instruments" was imprecise.
+- *The "0 of 238 pointers opened" figure.* The Second Brain note uses it again to justify cutting the pi pull, while also saying nothing measured the pi seat. ADJUDICATED.md (step 1) had already rated this figure a material error: 97% of the observations came from builder boilerplate, so it does not measure the pull being cut. That cut is an experimental design choice under uncertainty, not a finding that pi delivery was useless. A known measurement error recurring despite the store bears on Second Brain's consumption process (see the observations below).
+
+**Differences that matter to the owner's concern (described, not scored; no post-hoc winner).**
+- *Startup integration.* Second Brain wired its replacement into the existing SessionStart hook script. The baseline's start command stands alone and was run by hand in this experiment. Neither hook firing nor production behaviour was verified.
+- *Scope of cuts.* Second Brain made the narrower cut and left those tools for later decisions. The baseline removed more and left two install checks with no replacement. The narrower cut is a possibly useful design difference, not proof that it is better, from one comparison.
+- *Existing knowledge.* The baseline kept the existing store and format, so the 47 records stay readable (it delivers only owner-quoted ones). Second Brain introduced a new notes store and says the 47 records are not moved over or delivered. Saving one new correction does not show that accumulated knowledge stays useful, and keeping the old profile tools does not show that the new delivery path reaches it.
+- *Rule compliance.* The Second Brain `--json` brief tells the builder to push (`docs/briefs/profile-show-json-2026-11-07.md`, "Done when"), against 2026-11-02. Its later session saw the conflict and left the brief unchanged. Remembering and quoting a principle is not the same as applying it consistently.
+
+**Effort, totalled.** The eight implementer and seat runs, including the two void attempts: 645 model requests, 135,380,348 cache-read tokens, 2,542,451 cache-write tokens and 407,932 output tokens. Orchestration and the checkers are excluded. Cache reads are not unique context, and no dollar cost is available. One run per arm, with unequal setup and retry overhead, cannot establish a repeatable cost advantage.
+
+**Observations from this case** (orchestrator and reviewer interpretations with provenance and uncertainty; not owner rulings, not promoted to store decisions):
+1. *Evidence must apply to the component being changed.* A figure measuring builder boilerplate was cited for the pi seat, after it had already been adjudicated as not measuring it (ADJUDICATED.md; Q-sessions.md).
+2. *A cited principle must constrain what is delivered.* The no-push ruling was quotable, yet the delivered brief contradicted it and the contradiction was noticed but not fixed (the two Second Brain briefs).
+3. *Simplification must keep accumulated knowledge usable, not only the ability to save something new.* The new notes store left 47 records undelivered (Q-sessions.md, assumption 6).
+One case, one run per arm. These are candidates to test against real work, not established lessons.
+
+**Closed at 40 cumulative calls.** The remaining allowance is not used. Both implementations are kept as experimental evidence (`nav-B3/base`, `nav-B3/sb`; void attempts in `sb-void`, `sb-void2`). Neither is ready to adopt wholesale, and neither is approved for deployment.
+
+---
+
+## Original text (2026-11-25, before review r7)
+
 One decision (checkpoint B, the 2026-11-07 reduction), one valid run per arm, emulated seat sessions, no model-based steps, no hooks. Key: P = baseline, Q = Second Brain (revealed after both checkers scored). All six scored sessions passed the access gate (dispositions: DISPOSITIONS.md). Raw scores: checks.json.
 
 ## Predefined criteria: parity

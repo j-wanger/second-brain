@@ -60,3 +60,6 @@ One decision, one run per arm, emulated seat sessions, no model-based steps, no 
 - **Allowed set corrected for future runs:** in session 1 only `packets/B/packet.md` and `packets/B/code/`, plus listing the folder itself (file names, no contents), not `CHOICE.md` or `NEUTRALITY.md`. The Second Brain arm also gets `packets/B/sb-find.md`. Added: the agent's own harness output folder. The baseline's three sessions pass under the corrected set (it read neither file and had no harness-output read), and also passed under the rule in force when they ran.
 - **One more re-run** of Second Brain session 1 in a fresh copy. The prompt names only `packet.md` and `code/` as packet inputs. Retry count: 2. Cumulative calls after it: 36.
 - Gate tests: 26/26.
+
+## Closed (2026-11-25, after independent review r7)
+Closed at 40 cumulative calls, with no further model runs. Corrections, an exact account of what each version kept, and the case observations are at the top of step3/RESULTS.md. The original scores and text are kept below them.
