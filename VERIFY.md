@@ -49,3 +49,20 @@ End with a short report: counts by verdict and failure, the three most important
 **Attachment and duplicate lens.** For every attach or new line: (1) run `./sb find "<the item's statement>"` and read the top idea hits; if another idea's statement fits the item's claim more exactly than the one it was attached to, the line is wrong with failure "use", naming that idea; (2) read the top evidence hits; if an existing evidence item states the same result or technique and is not the item itself, the line is wrong with failure "retrieval", naming it, whether or not it was in the extraction candidates.
 
 (Added 2026-11-18 from exp-verifier-lenses: caught 3 of 4 plants that six plain runs missed, at most 1 false alarm per run.)
+
+## Final-state check (after the fix; batches opened with revision binding)
+
+A separate, later stage. `./sb batch fix` pins the repaired commit as the final target in `review/targets/<B>.final.json`, with its list of `obligations`: every finding the merged verdicts judged wrong (a log line, or a missed item), with its `should_be` and, where the runs differed, `should_be_by_run`. The ingest review target (`review/targets/<B>.json`) and its history stay as they were.
+
+You judge the repaired state, not the original decisions. For each obligation: read the files as of the final target (`git show <final>:<path>`), the batch's fix lines in `log.jsonl` (`"batch": "f-<B>"`; they say which suggestion the fixer followed and why), and the source note. Decide:
+- `resolved`: the final files do what the finding required, and the source supports the result;
+- `not_resolved`: they do not, or the fix introduced a new error (say which);
+- `unclear`: the source does not settle it; say what would.
+
+Where the obligation has `should_be_by_run`, say in `suggestions` which run's suggestion the final state follows, and whether the other was rightly set aside or still needs doing.
+
+Write one JSON line per obligation to `review/verify-<B>.final.jsonl`:
+
+`{"obligation": "<id from the final target>", "verdict": "resolved|not_resolved|unclear", "snapshot": "<the final target's full hash>", "suggestions": "<only where should_be_by_run exists>", "quote": "<verbatim from the file or source that settles it>", "why": "<one sentence>"}`
+
+`./sb batch audit` reports the batch as complete only when every obligation is judged `resolved` at exactly the final target and none of the judged files has changed since. Otherwise it says whether the repairs are recorded but not verified, failed, unsettled (for a person) or stale.

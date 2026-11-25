@@ -134,17 +134,64 @@ def binding_mode(B):
     if b is None and known_legacy: return 'legacy', None
     if b is None: return None, f'manifest runs/{B}.json declares no binding and {B} is not a known legacy batch'
     return None, f'unsupported binding {b!r} in runs/{B}.json'
-def target(B):  # the pinned review target written by batch close (or batch retarget): review/targets/B.json
-    try: t = json.load(open(P('review', 'targets', f'{B}.json')))
+def target(B, name=None):  # a pinned target: review/targets/B.json (ingest review, from close/retarget) or B.final.json (after the fix)
+    try: t = json.load(open(P('review', 'targets', f'{name or B}.json')))
     except (OSError, ValueError): return None
     return t if isinstance(t, dict) and re.fullmatch(r'[0-9a-f]{40}', str(t.get('snapshot', ''))) else None
-def pin_target(B, C, how, why=''):
-    f = P('review', 'targets', f'{B}.json'); os.makedirs(os.path.dirname(f), exist_ok=True)
-    old = target(B); hist = (old or {}).get('history', [])
+def pin_target(B, C, how, why='', name=None, extra=None):
+    name = name or B; f = P('review', 'targets', f'{name}.json'); os.makedirs(os.path.dirname(f), exist_ok=True)
+    old = target(B, name); hist = (old or {}).get('history', [])
     t = {'batch': B, 'version': (old or {}).get('version', 0) + 1, 'snapshot': C, 'tree': sh('git', 'rev-parse', f'{C}^{{tree}}').stdout.strip(),
-         'set_by': how, 'history': hist + [{'version': (old or {}).get('version', 0) + 1, 'snapshot': C, 'set_by': how, 'why': why, 'date': TODAY}]}
+         'set_by': how, **(extra or {}), 'history': hist + [{'version': (old or {}).get('version', 0) + 1, 'snapshot': C, 'set_by': how, 'why': why, 'date': TODAY}]}
     json.dump(t, open(f, 'w'), indent=1); open(f, 'a').write('\n')
-    return t, commit([f'review/targets/{B}.json'], f'{B}: review target v{t["version"]} = {C[:12]} ({how})')
+    return t, commit([f'review/targets/{name}.json'], f'{B}: {"final" if name != B else "review"} target v{t["version"]} = {C[:12]} ({how})')
+def obligations(B):
+    """What the fix had to do: every merged row judged wrong (a material line, or a missed item), with every run's
+    suggestion. Read from the merged file, whose integrity audit checks against the runs."""
+    try: rows = [json.loads(l) for l in open(P('review', f'verify-{B}.jsonl')) if l.strip()]
+    except (OSError, ValueError): return None
+    out, m = [], 0
+    for v in rows:
+        if v.get('verdict') != 'wrong': continue
+        if v.get('action') == 'missed': m += 1; oid = f'missed-{m}'
+        elif v.get('log_line') is not None: oid = f'line-{v["log_line"]}'
+        else: continue
+        out.append({'id': oid, 'log_line': v.get('log_line'), 'concept': v.get('concept'), 'failure': v.get('failure'), 'should_be': v.get('should_be'),
+                    'should_be_by_run': v.get('should_be_by_run'), 'judged_file': (v.get('judged') or {}).get('file')})
+    return out
+FINAL_VERDICTS = {'resolved', 'not_resolved', 'unclear'}
+def final_check(B):
+    """Completion of the repair stage (snapshot-v1): 'confirmed' only when the final target pins a commit that holds the fix,
+    a final verifier judged every obligation at exactly that commit as resolved, and no judged file changed since.
+    Otherwise the repair is recorded but its result is not confirmed, and the status says why."""
+    t = target(B, f'{B}.final')
+    if not t: return {'status': 'repairs not recorded as a final target (run ./sb batch fix)', 'confirmed': False}
+    F, obs = t['snapshot'], t.get('obligations') or []
+    res = {'final_target': F, 'final_version': t.get('version'), 'obligations': len(obs)}
+    fx = [l for l in open(P('log.jsonl')) if f'"batch": "f-{B}"' in l]
+    then = sh('git', 'show', f'{F}:log.jsonl', check=False).stdout
+    if sh('git', 'merge-base', '--is-ancestor', F, 'HEAD', check=False).returncode or any(l.rstrip('\n') not in then for l in fx):
+        return {**res, 'status': 'final target does not hold the current fix lines (re-run ./sb batch fix)', 'confirmed': False}
+    if not obs: return {**res, 'status': 'confirmed (no wrong or missed findings to repair)', 'confirmed': True}
+    try: rows = [json.loads(l) for l in open(P('review', f'verify-{B}.final.jsonl')) if l.strip()]
+    except OSError: return {**res, 'status': 'repairs recorded; final state not verified (no review/verify-B.final.jsonl)', 'confirmed': False}
+    except ValueError: return {**res, 'status': 'final verification file unreadable', 'confirmed': False}
+    byid = {}
+    for v in rows: byid.setdefault(v.get('obligation'), []).append(v)
+    ids = [o['id'] for o in obs]
+    probs = [f'{i}: not judged' for i in ids if i not in byid] + [f'{i}: judged {len(byid[i])} times' for i in ids if len(byid.get(i, [])) > 1]
+    probs += [f'{k}: not an obligation of this batch' for k in byid if k not in ids]
+    probs += [f'{v.get("obligation")}: judged {str(v.get("snapshot"))[:12]}, not the final target {F[:12]}' for v in rows if v.get('snapshot') != F]
+    probs += [f'{v.get("obligation")}: verdict {v.get("verdict")!r}' for v in rows if v.get('verdict') not in FINAL_VERDICTS]
+    multi = {o['id'] for o in obs if o.get('should_be_by_run')}
+    probs += [f'{v.get("obligation")}: the runs suggested different repairs; say which were applied or why one was not (suggestions)' for v in rows if v.get('obligation') in multi and not v.get('suggestions')]
+    if probs: return {**res, 'status': 'final verification incomplete or not bound to the final target', 'problems': probs[:20], 'confirmed': False}
+    stale = sorted({o['judged_file'] for o in obs if o.get('judged_file') and sh('git', 'rev-parse', f'{F}:{o["judged_file"]}', check=False).stdout.strip() != sh('git', 'rev-parse', f'HEAD:{o["judged_file"]}', check=False).stdout.strip()})
+    if stale: return {**res, 'status': 'stale: files changed after the final verification', 'stale_files': stale[:20], 'confirmed': False}
+    bad = [v['obligation'] for v in rows if v['verdict'] == 'not_resolved']; unc = [v['obligation'] for v in rows if v['verdict'] == 'unclear']
+    if bad: return {**res, 'status': 'final verification failed: repairs not resolved', 'not_resolved': bad, 'unclear': unc, 'confirmed': False}
+    if unc: return {**res, 'status': 'not confirmed: final verifier could not settle some repairs (a person must)', 'unclear': unc, 'confirmed': False}
+    return {**res, 'status': 'confirmed: every repair judged resolved at the final target', 'confirmed': True}
 def snapshot_check(B, runs, mat):
     """Revision binding: every judgment in every run names one full commit hash ("snapshot"); it resolves to a commit that
     is an ancestor of HEAD; log.jsonl at it holds every material line of B with today's content (so it is after the
@@ -363,11 +410,18 @@ elif cmd == 'fix':
         v = json.loads(l) if l.strip() else {}
         j = v.get('judged')
         if v.get('verdict') != 'wrong' or not j: continue
+        if not j.get('file'): continue
         r = sh('git', 'rev-parse', f'HEAD:{j["file"]}', check=False)
         if r.returncode == 0 and not r.stdout.strip().startswith(j['blob']): moved.append(f'{j["file"]} (log {v.get("log_line")})')
     sb('index'); lint = sb('lint')
     h = commit(STORE + [f'review/verify-{B}.jsonl'], f'f-{B}: verifier {B} fixes\n\n' + ' '.join(sys.argv[3:])[:1500] + (f'\n\nJudged files changed since verification: {", ".join(moved[:20])}' if moved else ''))
-    sg = signals(); print(json.dumps({'commit': h, 'lint_ok': lint.returncode == 0, 'lint': errs(lint), 'signals': sg, 'changed_since_judged': moved})); sys.exit(0 if lint.returncode == 0 and sg['ok'] else 1)
+    fin = {}
+    if binding_mode(B)[0] == 'snapshot-v1':  # the repaired state becomes its own target; the ingest review target is not touched
+        obs = obligations(B) or []
+        full = sh('git', 'rev-parse', 'HEAD').stdout.strip()
+        ft, _ = pin_target(B, full, 'fix', ' '.join(sys.argv[3:])[:300], name=f'{B}.final', extra={'kind': 'final', 'obligations': obs})
+        fin = {'final_snapshot': full, 'final_version': ft['version'], 'obligations': len(obs)}
+    sg = signals(); print(json.dumps({'commit': h, 'lint_ok': lint.returncode == 0, 'lint': errs(lint), 'signals': sg, 'changed_since_judged': moved, **fin})); sys.exit(0 if lint.returncode == 0 and sg['ok'] else 1)
 # --- parallel lanes (git worktrees under ../second-brain-lanes/<name>, branch lane-<name>)
 #   ./sb batch lane NAME [B]      create the worktree from main HEAD; with B, also preregister B inside it
 #   ./sb batch merge NAME ...     build a candidate in an isolated clone (lane merges, dedupe, fitcap, INDEX, this round's
@@ -602,6 +656,10 @@ elif cmd == 'audit':  # ./sb batch audit B: the trusted check after an ingest wo
     try: gj = json.loads(g.stdout.strip().split('\n')[-1])
     except (ValueError, IndexError): gj = {}
     ck['fixgap'] = {'ok': g.returncode == 0 and gj.get('unanswered') == 0, 'unanswered': gj.get('unanswered'), 'unclear_waiting_for_owner': gj.get('unclear_waiting_for_owner')}
+    if mode == 'snapshot-v1':
+        fc = final_check(B); ck['completion'] = {'ok': fc['confirmed'], **fc}
+    else: ck['completion'] = {'ok': True, 'status': 'legacy: final state not verified (batch opened before revision binding)'}
+    ck['owner_questions'] = {'ok': True, 'unclear_waiting_for_owner': gj.get('unclear_waiting_for_owner')}  # reported, not a repair
     lint = sb('lint'); ck['lint'] = {'ok': lint.returncode == 0, 'tail': [t for t in lint.stdout.strip().split('\n')[-1:] + lint.stderr.strip().split('\n')[-1:] if t]}
     allok = all(v['ok'] for v in ck.values())
     print(json.dumps({'batch': B, 'ok': allok, 'failed': [k for k, v in ck.items() if not v['ok']], 'checks': ck}))

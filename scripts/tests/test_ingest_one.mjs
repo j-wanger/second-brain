@@ -15,7 +15,10 @@ const cases = [
   ['both verifiers missing', by({ resolve: ok, fix: ok }), r => r.ok === false && /1, 2/.test(r.stopReason)],
   ['fixer returns nothing', by({ resolve: ok, verify: v }), r => r.ok === false && /fix agent returned nothing/.test(r.stopReason)],
   ['fixer reports no commit', by({ resolve: ok, verify: v, fix: { ...ok, commit: '' } }), r => r.ok === false && /fix agent/.test(r.stopReason)],
-  ['all succeed: ok stays false (status pending-audit) until the orchestrator audit passes', by({ resolve: ok, verify: v, fix: ok }), r => r.ok === false && r.status === 'pending-audit' && r.next === './sb batch audit bT'],
+  ['fixer returns no full final snapshot', by({ resolve: ok, verify: v, fix: { ...ok, final_snapshot: 'abc', obligations: 1 } }), r => r.ok === false && /final_snapshot/.test(r.stopReason)],
+  ['final-state verifier returns nothing when there are obligations', by({ resolve: ok, verify: v, fix: { ...ok, final_snapshot: 'b'.repeat(40), obligations: 2 } }), r => r.ok === false && /final-state verifier returned nothing/.test(r.stopReason)],
+  ['no obligations: no final verifier is run, and the result still waits for the audit', by({ resolve: ok, verify: v, fix: { ...ok, final_snapshot: 'b'.repeat(40), obligations: 0 } }), r => r.ok === false && r.status === 'pending-audit' && r.final === null],
+  ['all succeed: ok stays false (status pending-audit) until the orchestrator audit passes', by({ resolve: ok, verify: v, fix: { ...ok, final_snapshot: 'b'.repeat(40), obligations: 1 }, final: v }), r => r.ok === false && r.status === 'pending-audit' && r.next === './sb batch audit bT' && !!r.final],
 ]
 let pass = 0
 for (const [name, impl, want] of cases) { const r = await run(impl); const good = want(r); pass += good; console.log((good ? 'ok   ' : 'FAIL ') + name + (good ? '' : ' -> ' + JSON.stringify(r).slice(0, 200))) }
