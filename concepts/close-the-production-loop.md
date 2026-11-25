@@ -1,5 +1,5 @@
 ---
-name: Real-use failures are captured automatically; a repeat, or one irreversible or compounding failure, earns a trial
+name: Real-use failures are captured automatically; a second independent one, or one credible irreversible or compounding failure, earns a trial
 aliases: [production loop, failure signals feed back, close the production loop]
 kind: process
 parent: null
@@ -33,3 +33,4 @@ Capture real-use failures automatically only: rework, escaped defects, agents ac
 ## History
 - 2026-11-19 b175: created from the owner's production-loop decision record; theme improving-the-harness (learning from repeated failures at the level of the system); the level B shadow rule kept as a note, not its own idea (admission parts 2 and 4)
 - 2026-11-25 b191: refined per owner answer severity-exception-for-harness-trials (b): one credible level A or B failure starts containment and a trial at once, level C still waits for a second occurrence; ranking kept in io, dropped from the statement to fit the cap
+- 2026-11-25 f-b191: verifier b191 (log 23641): name restored the statement's qualifiers ('a repeat' -> 'a second independent one', 'one' -> 'one credible'), since the name alone read wider than the statement and the owner answer; both runs' suggested name applied; statement, io and relations unchanged
