@@ -292,6 +292,47 @@ check('r13 #2: duplicating a row fails the audit', rb.get('ok') is False, a)
 open(vf, 'w').write(full); a, rb = audit_rb(T)
 check('r13 #2: the untouched merged file with its missed item audits clean', rb.get('ok') is True, a)
 shutil.rmtree(T, ignore_errors=True)
+# r14 #1: every original judgment in each run is validated before merging, so neither run order nor the kept row matters
+def edit_run(T, k, fn):
+    f = os.path.join(T, 'review', f'verify-bS.{k}.jsonl'); rows = [json.loads(l) for l in open(f)]; fn(rows)
+    open(f, 'w').write(''.join(json.dumps(v) + '\n' for v in rows))
+def bad_first(rows): rows[0]['concept'] = 'zzz'
+T, pre, snap = bound_repo(); sruns(T, snap, snap); edit_run(T, 2, bad_first); r = batch(T, 'vmerge', 'bS')
+check('r14 #1: a wrong target in run 2 only (the row the merge would drop) is refused', r.returncode != 0 and "run 2 row 1: line 2 names concept 'zzz'" in r.stdout, r)
+f1, f2 = (os.path.join(T, 'review', f'verify-bS.{k}.jsonl') for k in (1, 2)); a1, a2 = open(f1).read(), open(f2).read()
+open(f1, 'w').write(a2); open(f2, 'w').write(a1); r = batch(T, 'vmerge', 'bS')
+check('r14 #1: the same runs swapped are refused the same way', r.returncode != 0 and "run 1 row 1: line 2 names concept 'zzz'" in r.stdout, r)
+shutil.rmtree(T, ignore_errors=True)
+T, pre, snap = bound_repo(); sruns(T, snap, snap); r, a, rb = fixed_audit(T)
+edit_run(T, 2, bad_first); a, rb = audit_rb(T)
+check('r14 #1: audit validates the original runs too (a bad run 2 fails even when the merged file is unchanged)', rb.get('ok') is False and any("run 2 row 1" in p for p in rb.get('problems', [])), a)
+shutil.rmtree(T, ignore_errors=True)
+# r14 #2: rows that judge a material line cannot exempt themselves by calling themselves hub or missed
+T, pre, snap = bound_repo()
+hubrows = [{'log_line': 2, 'verdict': 'accept', 'snapshot': snap, 'concept': 'a', 'action': 'hub'}, {'log_line': 3, 'verdict': 'accept', 'snapshot': snap, 'concept': 'zzz', 'action': 'hub'}]
+runfile(T, 'bS', 1, hubrows); runfile(T, 'bS', 2, hubrows); r = batch(T, 'vmerge', 'bS')
+check('r14 #2: material lines judged by rows calling themselves hub are refused', r.returncode != 0 and 'judges material line 2 but calls itself hub' in r.stdout, r)
+miss = [{'log_line': 2, 'verdict': 'wrong', 'snapshot': snap, 'action': 'missed', 'should_be': 'x'}, {'log_line': 3, 'verdict': 'correct', 'snapshot': snap}]
+runfile(T, 'bS', 1, miss); runfile(T, 'bS', 2, miss); r = batch(T, 'vmerge', 'bS')
+check('r14 #2: a material line judged by a row calling itself missed is refused', r.returncode != 0 and 'calls itself missed' in r.stdout, r)
+shutil.rmtree(T, ignore_errors=True)
+# genuine extra rows stay supported: a hub judgment on an existing proposal and a missed item, beside full material coverage
+T, pre, snap = bound_repo()
+os.makedirs(os.path.join(T, 'hubs', 'proposed')); open(os.path.join(T, 'hubs', 'proposed', 'hp.md'), 'w').write('proposal\n')
+git(T, 'add', '-A'); git(T, 'commit', '-qm', 'proposal'); batch(T, 'retarget', 'bS', head(T), 'hub proposal added'); snap2 = head(T, 'HEAD~1')
+extra = lambda s: [{'log_line': 2, 'verdict': 'correct', 'snapshot': s}, {'log_line': 3, 'verdict': 'correct', 'snapshot': s},
+                   {'action': 'hub', 'concept': 'hp', 'verdict': 'accept', 'snapshot': s}, {'action': 'missed', 'concept': None, 'verdict': 'wrong', 'should_be': 'add y', 'snapshot': s}]
+runfile(T, 'bS', 1, extra(snap2)); runfile(T, 'bS', 2, extra(snap2)); r = batch(T, 'vmerge', 'bS')
+merged = [json.loads(l) for l in open(os.path.join(T, 'review', 'verify-bS.jsonl'))] if r.returncode == 0 else []
+check('r14 control: genuine hub and missed rows beside full material coverage are accepted and kept',
+      r.returncode == 0 and any(v.get('action') == 'hub' for v in merged) and any(v.get('action') == 'missed' for v in merged), r)
+bad_hub = lambda s: extra(s)[:2] + [{'action': 'hub', 'concept': 'nope', 'verdict': 'accept', 'snapshot': s}]
+runfile(T, 'bS', 1, bad_hub(snap2)); runfile(T, 'bS', 2, bad_hub(snap2)); r = batch(T, 'vmerge', 'bS')
+check('r14: a hub judgment on a proposal that does not exist at the target is refused', r.returncode != 0 and "hub proposal 'nope' does not exist" in r.stdout, r)
+odd = lambda s: extra(s)[:2] + [{'action': 'attach', 'concept': 'a', 'verdict': 'correct', 'snapshot': s}]
+runfile(T, 'bS', 1, odd(snap2)); runfile(T, 'bS', 2, odd(snap2)); r = batch(T, 'vmerge', 'bS')
+check('r14: a row with no log_line that is neither hub nor missed is refused', r.returncode != 0 and ('must be a hub judgment or a missed item' in r.stdout or 'without a numeric log_line' in r.stdout), r)
+shutil.rmtree(T, ignore_errors=True)
 # r13 #3 (lane path, inactive): a closed snapshot-v1 lane carries its own review target; merge accepts that path only
 T = repo([{'batch': 'b0', 'action': 'none'}])
 git(T, 'checkout', '-qb', 'lane-b191')

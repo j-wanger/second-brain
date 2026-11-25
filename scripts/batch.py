@@ -217,6 +217,38 @@ def bind_rows(out, end, source, strict=False):
             if strict and (entry or {}).get('action') == 'merge': v['judged'] = {'commit': end, 'file': None, 'absent': f'{c} (merged away)', 'source': source}
             elif strict: probs.append(f'line {n}: target {c!r} does not resolve to a concept or evidence file at {end[:12]}')
     return probs
+def validate_runs(runs, mat, S):
+    """Every original judgment in every run, checked against the pinned log at S before any merging (snapshot-v1), so the
+    result cannot depend on run order or on which row the merge keeps. A row with a numeric log_line judges that log line:
+    it must be a material line of the batch, carry a line verdict, not call itself hub or missed, match the logged action and
+    concept where it names them, and its target must resolve at S (a logged merge may be gone). Extra rows: a hub judgment
+    has no log_line, a hub verdict and an existing proposal file at S; a missed item has no log_line and a should_be."""
+    probs, logged = [], {}
+    for n, l in enumerate(sh('git', 'show', f'{S}:log.jsonl').stdout.split('\n'), 1):
+        try: logged[n] = json.loads(l) if l.strip() else {}
+        except ValueError: logged[n] = {}
+    exists = lambda path: sh('git', 'cat-file', '-e', f'{S}:{path}', check=False).returncode == 0
+    for k, run in enumerate(runs, 1):
+        for i, v in enumerate(run, 1):
+            where, n, act = f'run {k} row {i}', v.get('log_line'), v.get('action')
+            if n is not None:
+                if not str(n).isdigit() or int(n) not in mat: probs.append(f'{where}: log_line {n} is not a material line of this batch'); continue
+                e = logged.get(int(n)) or {}
+                if act in ('hub', 'missed'): probs.append(f'{where}: judges material line {n} but calls itself {act}'); continue
+                if v.get('verdict') not in ('correct', 'wrong', 'unclear'): probs.append(f'{where}: line {n} needs a line verdict (correct, wrong, unclear), not {v.get("verdict")!r}')
+                if act and act != e.get('action'): probs.append(f'{where}: line {n} names action {act!r}, the pinned log line is {e.get("action")!r}')
+                if v.get('concept') and v['concept'] != e.get('concept'): probs.append(f'{where}: line {n} names concept {v["concept"]!r}, the pinned log line names {e.get("concept")!r}')
+                c = e.get('concept')
+                if not c: probs.append(f'{where}: the pinned log line {n} names no concept')
+                elif not (exists(f'concepts/{c}.md') or exists(f'evidence/{c}.md') or e.get('action') == 'merge'):
+                    probs.append(f'{where}: line {n} target {c!r} does not resolve at {S[:12]}')
+            elif act == 'hub':
+                if v.get('verdict') not in ('accept', 'reject', 'unclear'): probs.append(f'{where}: a hub judgment needs accept, reject or unclear')
+                if not v.get('concept') or not exists(f'hubs/proposed/{v["concept"]}.md'): probs.append(f'{where}: hub proposal {v.get("concept")!r} does not exist at {S[:12]}')
+            elif act == 'missed':
+                if not v.get('should_be'): probs.append(f'{where}: a missed item needs a should_be')
+            else: probs.append(f'{where}: a row with no log_line must be a hub judgment or a missed item')
+    return probs
 def merged_check(B, runs, mat, S):
     """The merged file review/verify-B.jsonl must equal what vmerge computes from the two runs at the pinned snapshot: every
     row (material verdicts, missed items, hub judgments), each the same number of times, field for field."""
@@ -405,6 +437,7 @@ elif cmd == 'vmerge':  # two independent verifier runs -> one verdict file: wron
     if merr: probs.append(merr)
     if not probs and mode == 'snapshot-v1':
         sp, S = snapshot_check(B, runs, mat); probs += sp
+        if S: probs += validate_runs(runs, mat, S)  # every original judgment, before merging
     if probs: print(json.dumps({'batch': B, 'ok': False, 'missing': not runs, 'problems': probs})); sys.exit(f'vmerge {B} refused: ' + '; '.join(probs))
     out, both, agree = merge_rows(runs)
     # bind-check-to-hash: each verdict names the blob of the file it judged, as of the pinned snapshot (snapshot-v1);
@@ -556,7 +589,7 @@ elif cmd == 'audit':  # ./sb batch audit B: the trusted check after an ingest wo
     if merr: ck['revision_binding'] = {'ok': False, 'problems': [merr]}
     elif mode == 'snapshot-v1':
         sp, S = snapshot_check(B, runs, mat) if not probs else (['verifier runs unusable'], None)
-        if S: sp += merged_check(B, runs, mat, S)
+        if S: sp += validate_runs(runs, mat, S) + merged_check(B, runs, mat, S)
         t = target(B); ck['revision_binding'] = {'ok': not sp, 'snapshot': S, 'target_version': (t or {}).get('version'), 'problems': sp}
     else: ck['revision_binding'] = {'ok': True, 'binding': 'legacy: not checked (known legacy batch, opened before revision binding)'}
     vf = P('review', f'verify-{B}.jsonl'); ok = os.path.exists(vf)
