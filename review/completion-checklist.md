@@ -49,3 +49,6 @@ Status key: **done** (implemented, with the evidence named), **review** (impleme
 - Parallel lanes (scripts/workflows/lanes-ingest.js): inactive; the sandbox blocks worktrees; the full flow is not integration-tested.
 - Proposed decisions, unanswered owner questions and the versioned sign-off bundle: not adopted.
 - The nana-pi navigation study: closed (review/runs/exp-navigation/step3/RESULTS.md).
+
+## Publication
+- Atlas https://claude.ai/artifact/Mhf82dqFWad7Sg9HgoZ6aX: version 43 (1795634148-ef6a) from 189ef814, page tests 189/189 on that build; version 44 (1795634272-317d) from ad716b82, a content-only rebuild adding the D1 feature, with a focused check (the feature node with six governing links and its project; codec, saved-card wording and tooltip markers) and no browser-suite rerun. Both readbacks contain the local page verbatim. Existing database capability and access carried forward; private to the owner. No live answers or sign-offs were created.
