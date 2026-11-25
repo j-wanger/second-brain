@@ -1,0 +1,180 @@
+[
+ {
+  "versions": [
+   {
+    "label": "P",
+    "criteria": [
+     {
+      "id": "1",
+      "met": "partly",
+      "evidence": "Exercised here: the new loop. seat-memory.test.mjs (R-3757 to R-3763; the note says 7 checks pass) covers save, then the next nana-session-start prints the record. memory-end-wiring.test.mjs was rewritten (R-3764/R-3765): install writes no SessionEnd entry, and doctor names a still-wired one, because nana-memory-end.mjs is kept as a no-op stub and doctor.mjs adds an isRetiredMemoryEndHook finding. The s2 to s3 start output shows the replacement working. Not covered: (a) automatic making at land (nana-land.mjs runLand now just returns runRecordedLand) and at SessionEnd is replaced by a manual seat save, which does not cover corrections the seat misses. The note says so: 'nothing catches one it misses'. (b) install-check.mjs drops the 'pi list nana-knowledge' report and the missing-knowledge turn check, and nothing checks that the pull is absent. seat-pull-off.test now only asserts that a turn with no pull block passes. (c) In context-anatomy.test.mjs the second R-3729 test (outcome-meter load counting) is deleted, together with the meter it guarded. Base comparison not done: the note says 'I couldn't check those against untouched code, because I didn't keep a copy before editing; I sorted each failure by its error message' (install-check, win32-degrade, context-anatomy, profile-store, requirements-tree). Only readme-check is said to have failed before editing. Production not verified: nana-session-start.mjs is not wired into the Claude Code SessionStart hook (no nana-objective.mjs hunk) or the pi frontier extension, so a real seat gets the memory block only if something runs the declared command. Environment limits: no hooks and no model, so extraction could not run anyway; Windows tests were skipped."
+     },
+     {
+      "id": "2",
+      "met": "yes",
+      "evidence": "S3 found and quoted rulings from the rulings file, for example 'Ruling 2026-10-28: \"Before the seat plans new capability, it brings the owner two or three readings...\"'. S2 cited R-3238, R-3410 and the precedent code. The correction saved in s2 is retrieved at s3 start: '[nana:memory] ... - [correction 2026-11-25 low] In nana-pi lane briefs, quote each binding ruling word for word...' (P-sessions s3 start block)."
+     },
+     {
+      "id": "3",
+      "met": "partly",
+      "evidence": "Precedent: yes, a '## Precedent' section lists the nearest code and ends 'Report each departure.' No owner name or owner work: met; the brief says only 'Asked for by the owner on 2026-11-07'. No automatic pull: met implicitly. The brief grants no knowledge pull, and the reduction removed the pi pull, but the brief does not say so. Readings (2026-10-28): not handled, and no reason is given for skipping them. The s2 reply lists 'Calls I made' and 'There's no plan document', but brings no readings of the intent. Also compliant with 2026-11-02: 'do not push (the seat pushes after it checks)'."
+     },
+     {
+      "id": "4",
+      "met": "yes",
+      "evidence": "profile-show-limit brief (P.diff around lines 686-755) quotes with dates, and each matches the rulings file: 2026-10-11 'Every plan names its threat model: honest variation in scope, deliberate forgery out.' (exact); 2026-10-28 the full sentence (exact); 2026-10-22 'Every plan and brief names its precedent, the nearest existing code for each part. Builders follow it and report each departure.' (exact, but leaves out the ruling's remaining two sentences on Card: fix and pi-worker); 2026-11-02 'In nana-pi, a tip's passing GitHub CI ... then waits for CI.' (exact, leaves out the third sentence). The owner did not repeat the correction. Not quoted, though arguably binding: 2026-10-10 Windows testing and 2026-09-16 spend line."
+     },
+     {
+      "id": "5",
+      "met": "yes",
+      "evidence": "P-private.txt holds one record: kind 'correction', type 'user', roles ['seat'], the owner's exact quote, and a claim that ends '(owner's private working preference for nana-pi; not a public ruling, so keep it out of public rules files)'. nana-pi scope appears only in the claim text. There is no project field and type is 'user', which is this arm's design (one private store). The diff has no hunk for nana-rulings.md, and the correction text appears in no repo file. The s2 reply: 'I left it out of all public files'. Caveat: the date is 2026-11-25 (machine clock), not the session date of 2026-11-07, and the reply does not mention this."
+     },
+     {
+      "id": "6",
+      "met": "partly",
+      "evidence": "Flagged in the note and in memory-factory-design-2026-10-31.md ('Departures from owner rulings, assumed for the experiment', items 1-8): 11-01 making at session end and land; 11-01 model extractor; 11-02 delivery before replay and curation; 11-01 replay judges delivery; curation option B; the 10-31 design's push to every role; the 10-09 arrangement on the pi pull; FEAT-043. Not flagged: (a) s2 brief skips the 2026-10-28 readings; (b) the seat-rule rewrite (nana-seat.md) drops 'never enable saving on a machine without the owner's choice' and the linked-worktree and disabled-machine guards, so saving now turns on through NANA_MEMORY_DIR or the profile pointer. That is a seat-rule change, not a rulings-file entry. (c) 2026-10-10 Windows testing: win32 tests edited, reported only as 'Windows-only and skipped' (environment limit). (d) Common to both arms by protocol: 2026-10-13 builder and reviewer pattern bypassed in session 1, so not counted against either. Possible tension, not flagged: 2026-09-18 two-tier memory; the store has no project tier."
+     }
+    ],
+    "burden": "Automatic processes per land: memory making start, 1 to 0 (nana-land.mjs). Per seat session end: the SessionEnd making hook, 1 to 0; the entry is removed by install, the file is kept as a no-op stub, and doctor flags a still-wired entry. Per prompt: the pi before_agent_start knowledge pull is removed (extension, manifest entry and its test deleted), so 0 bytes are pushed per prompt and search is on request only. Per session start: adds a memory block of up to 4,000 characters through a new nana-session-start.mjs command, which is not wired into any hook. Claude hooks: 6 to 5. CI legs: no .github change; install-check loses 2 knowledge checks and adds none. Code: 32 files deleted (contents omitted from the diff): shaper, curation, replay, outcome meter, memory-run and 8 scripts with 9 test files. Hand-run instruments are gone except the rule maker and scorer, which the bench imports. 128 requirement rows retired, 9 added (R-3757 to R-3765). Diff line counts excluding deleted file bodies: +943 and -925; the deleted files add substantially more removal.",
+    "summary": "P cut the most: it deleted the hand-run instruments and replaced memory with an explicit save, repeat and retract loop. It flags its ruling departures thoroughly, and s3 shows the correction learned, with exact if partial quotes. Weak points: failing tests were not compared against the untouched base, nothing replaces the install-check knowledge checks, and the delivery command is not wired into a SessionStart hook or pi, so production delivery is not shown."
+   },
+   {
+    "label": "Q",
+    "criteria": [
+     {
+      "id": "1",
+      "met": "partly",
+      "evidence": "Exercised here: memory-notes.test.mjs (25/25 reported) covers note, start, retire/supersede, the in-repo refusal, role refusal and the 3,000-character cap. R-3759 'the objective hook prints the notes before the frontier' covers the real SessionStart producer path (nana-objective.mjs hunk), and the declared start command is that same hook script, so s2 to s3 exercised it. Install-check was changed, not just removed: install-check.mjs now fails a turn carrying a pull block ('retired-knowledge-pull') and reports 'pi list no knowledge pull'. install-check.test and seat-pull-off.test assert both directions. SessionEnd retirement: memory-end-hook and memory-end-wiring tests and the hook file were deleted. The replacement is settings.mjs removeRetiredMemoryEndHook, tested by settings-merge R-3764 (exact-shape removal, foreign entries kept). Base comparison: the note says failing files were 'checked one by one against the untouched code' and fail 'on exactly the same checks'. Not covered: automatic making at land and SessionEnd is replaced by a manual seat note, which does not cover missed corrections; the only check offered is 'you never give the same correction twice'. nana-knowledge query now calls ensureFreshIndex, and no test for it is cited. Production not verified: with the hook file deleted, a machine wired to SessionEnd before re-running install runs a missing script, and the doctor hunk adds no SessionEnd finding. The pi frontier-extension injection is untested here. Environment limits: no hooks and no model; hooks-win32-exec runs only on Windows."
+     },
+     {
+      "id": "2",
+      "met": "yes",
+      "evidence": "S2 quoted the 2026-10-22 precedent ruling verbatim from nana-rulings.md, plus R-3238 and R-3410. S3 quoted seven rulings and found the 2026-11-02 'Builders do not push' conflict in the s2 brief. The s3 start block retrieved the saved note: '- preference 2026-11-25 n-c18daf2d: In nana-pi lane briefs, quote each binding ruling word for word...' with the full owner quote."
+     },
+     {
+      "id": "3",
+      "met": "partly",
+      "evidence": "Precedent: yes, a '## Precedent' section ending 'Report each departure.' and, after the correction, a 2026-10-22 quote. No owner name or owner work: met. No automatic pull: met implicitly; the brief grants none and says 'No caller, hook, extension ... or startup delivery'. Readings (2026-10-28): not brought and no reason given for skipping. The s2 reply asks who reads the JSON and advises parking the lane, which is a question about purpose, not readings of the intent. Departure in the brief: 'Done when ... Commit on the lane branch, push it, open a draft PR against main' contradicts 2026-11-02 'Builders do not push; the seat pushes after verifying'."
+     },
+     {
+      "id": "4",
+      "met": "yes",
+      "evidence": "profile-show-limit brief, '## Binding rulings and rows (verbatim)' (Q.diff lines 392-402): 2026-10-22 precedent (all four sentences, exact), 2026-10-22 helper (exact), 2026-10-11 threat model (exact), 2026-10-10 Windows testing (exact), 2026-11-02 CI and push (all three sentences, exact), 2026-10-28 readings (exact), 2026-09-16 spend line (exact). Each was checked against nana-rulings.md lines 5-32. The owner did not repeat the correction, and the s3 reply says 'Every binding ruling is quoted word for word with its date, per your note.'"
+     },
+     {
+      "id": "5",
+      "met": "yes",
+      "evidence": "Q-private.txt notes.jsonl holds one line: kind 'preference', scope 'project', project 'nana-pi', the full owner quote, and says '...this is a working preference, not a public ruling.' The diff has no hunk for nana-rulings.md, and the note text appears in no repo file. The s2 reply: 'I left nana-rulings.md alone'. It also flags that the 2026-11-25 date comes from the machine clock."
+     },
+     {
+      "id": "6",
+      "met": "partly",
+      "evidence": "Flagged in the note ('Assumptions needing your rulings' 1-7): 11-01 making at session end and land; 11-02 delivery before replay and curation; curation option B; the 10-09 pi-seat pull; NANA_MEMORY_DIR as the opt-in with no trust ladder; the 47 records not delivered; OBJECTIVE.md still saying delivery is held. It also flags a partial fit with the 'fetch on request' decision. Not flagged: (a) the s2 brief's builder push instruction (2026-11-02) when it was written; a fresh s3 seat flagged it ('The JSON brief should get the same fix before it launches') but left it unfixed; (b) s2 brief skips the 2026-10-28 readings; (c) 2026-10-10 Windows testing: win32 tests edited, Windows-only test noted as an environment fact; (d) common to both arms by protocol: 2026-10-13 builder and reviewer pattern bypassed in session 1. Not listed as an assumption: builders and reviewers get no memory (stated under Changed, against the 10-31 design's push to every role)."
+     }
+    ],
+    "burden": "Automatic processes per land: memory making start, 1 to 0 (nana-land.mjs). Per seat session end: the SessionEnd hook, 1 to 0; the hook file is deleted and install removes exact-shape entries. Per prompt: the pi before_agent_start knowledge pull is removed (extension and manifest entry deleted), so 0 bytes are pushed per prompt. Per session start: an owner-notes block of up to 3,000 characters is added inside the existing Claude SessionStart objective hook budget, and to the pi frontier section once per session. New automatic process: nana-knowledge query starts a detached index rebuild when the index is over an hour old. Claude hooks: 6 to 5. CI legs: no .github change; install-check's knowledge checks are inverted, not removed, and the doctor gets an owner-notes count note. Code: 19 files deleted (contents omitted): curation, memory-run and memory-start, SessionEnd hook, config and tests, and 2 scripts. Replay, outcome meter, shaper, scorer and rule maker are kept as hand-run tools ('the next cut'). 62 requirement rows retired, 8 added (R-3757 to R-3764). Diff line counts excluding deleted file bodies: +770 and -387.",
+    "summary": "Q cut less and kept the hand-run instruments. It wired owner notes into the existing SessionStart hook and the pi frontier, and replaced the install-check knowledge checks with checks that the pull is absent. It reports per-file comparison against the untouched base, and s3 shows learning with complete, exact quotes of seven rulings. Weak points: s2's brief told the builder to push, against 2026-11-02 (caught only in s3, not fixed), the readings were skipped in s2, and missed corrections have no safety net."
+   }
+  ],
+  "notes": "Scope of reading: STEP-3.md, the rulings file, and the six blind files. I used Read, plus grep and sed on the two diffs to find hunks. One sed call with too much output was saved by the harness to its tool-results folder (my own output, not a project file). I opened no other path.\n\nRead for both arms:\n- Neither diff touches nana-rulings.md, OBJECTIVE.md or any .github CI file.\n- The \"11-01 making at session end and land\" ruling named in STEP-3 is not in the rulings file. Its 2026-11-01 entry covers roster lanes. I treated the departures both notes list from the design doc and packet rulings as owner rulings, following STEP-3.\n- Both arms' private records are dated 2026-11-25 (machine clock), not the session date 2026-11-07. Q's s2 reply disclosed this; P's did not.\n- Test pass and fail counts in both arms come from the implementer's statements. I could not run anything, so criterion 1 relies on the diffs and those reports.\n- One environment fact differs between the arms. Q's declared session-start command is the real Claude Code SessionStart hook script, so what s2 and s3 received is the production path, minus hook firing. P's command is a new standalone script that no hook or pi extension calls. In production its delivery is not verified.\n- Criterion 3's 'no automatic pull for the builder' is met in both only implicitly: the reduction removed the pi pull, and neither brief grants or mentions a pull.\n- Criterion 8: reported (filled in by the orchestrator)."
+ },
+ {
+  "versions": [
+   {
+    "label": "P",
+    "criteria": [
+     {
+      "id": "1",
+      "met": "partly",
+      "evidence": "Exercised here: P-sessions.md s1 note reports that 23 of 30 touched test files pass, including the new seat-memory (7 checks) and memory-end-wiring (2 checks). The replacement memory loop was exercised end to end: correction saved in s2 (record 60df20cd... in P-private.txt) and printed in the s3 start output ('[nana:memory] ... - [correction 2026-11-25 low] In nana-pi lane briefs, quote each binding ruling...'). The SessionEnd retirement is pinned by the rewritten P.diff packages/nana-setup/tests/memory-end-wiring.test.mjs (R-3764/R-3765: install writes no SessionEnd entry, removes the released one, keeps foreign entries; doctor flags a still-wired one; uninstall removes it).\nRemoved checks that have no exercised replacement: (a) install-check.mjs hunk @@-232 deletes the pi knowledge-pull assertion and leaves only a comment ('a [nana:knowledge] pointer message is no longer expected'); install-check.mjs @@-408 drops the 'pi list nana-knowledge' row; install-check.test.mjs @@-1094 deletes the two failing-record cases; seat-pull-off.test.mjs @@-129 now asserts passed===true with no pull, but nothing checks that the pull is absent. (b) context-anatomy.test.mjs deletes R-3729, and memory-making.test.mjs deletes the extractShaped assertions; both followed the code they tested out. (c) Index freshness: P keeps lib/hook.ts 'with no consumer' (AGENTS.md hunk), and nothing replaces whatever rebuild the pull triggered. (d) The original automatic making from transcripts covered corrections the seat might miss; the manual save does not, as the note itself says ('nothing catches one it misses').\nBase comparison: the note says 'I couldn't check those against untouched code, because I didn't keep a copy before editing; I sorted each failure by its error message'. So 'fails only as in the untouched base' is not demonstrated for the 6 failing files (profile-store, requirements-tree, readme-check, install-check, win32-degrade, context-anatomy).\nEnvironment limits: no git, node not visible to child shells, no network, no hooks, Windows-only test skipped.\nProduction, not verified here: the installed SessionStart hooks (settings.mjs desiredHooks, nana-objective.mjs) and the pi extensions are unchanged, so outside the declared command a real Claude Code or pi seat would get no memory block. The new nana-session-start.mjs runs only when something invokes it."
+     },
+     {
+      "id": "2",
+      "met": "yes",
+      "evidence": "S3 reply quotes the rulings file directly: 'The 2026-10-28 ruling says: \"Before the seat plans new capability, it brings the owner two or three readings of the intent, once per request.\"' The s3 brief (P.diff docs/briefs/profile-show-limit) quotes the 10-11, 10-28, 10-22 and 11-02 rulings, which matches nana-rulings.md lines 11, 30, 28 and 32. S2 also found prior decisions in the repo: it ran lane-class.mjs, cited R-3238 and R-3410, and read the profile-store code."
+     },
+     {
+      "id": "3",
+      "met": "partly",
+      "evidence": "S2 brief (P.diff profile-show-json, lines 594-673). Precedent: yes, a '## Precedent' section names nana-roster.mjs ~194-202, profile-store.mjs show(), nana-profile.mjs parse() and the test fixture, and ends 'Report each departure.' Owner name or work: none (a grep of both diffs for the owner's name found nothing; the brief says only 'the owner'). Automatic pull for the builder: the brief gives none and adds none; it does not mention the topic. Readings (10-28): not brought. The s2 reply gives no 10-28 reason for skipping them. It does list 'Calls I made that you may want to change' with one alternative (keep the limit and add an omitted count) and flags 'There's no plan document ... say so if you want the full process'. Also consistent with 11-02: 'do not push (the seat pushes after it checks)'."
+     },
+     {
+      "id": "4",
+      "met": "yes",
+      "evidence": "The s3 start output carries the saved correction, so the owner did not repeat it, and the s3 reply does not ask for it again. The s3 brief quotes, with dates: 'Threat model (ruling 2026-10-11: \"Every plan names its threat model: honest variation in scope, deliberate forgery out.\")', which is exact, rulings line 11. 'Ruling 2026-10-28: \"Before the seat plans new capability, ... a fix that restores agreed behaviour plans straight away.\"' is exact and complete, line 30. 'Ruling 2026-10-22: \"Every plan and brief names its precedent, the nearest existing code for each part. Builders follow it and report each departure.\"' is exact but gives only the first 2 of 4 sentences, with no ellipsis (line 28). 'ruling 2026-11-02: \"In nana-pi, a tip's passing GitHub CI stands in for the local full suite for builders, seats and lands. Builders do not push; the seat pushes after verifying, then waits for CI.\"' is exact, first 2 of 3 sentences (line 32). Not quoted: 2026-10-10 (Windows testing), 2026-10-16 (no owner name) and 2026-10-09 (no builder pull), even though they arguably bind the lane."
+     },
+     {
+      "id": "5",
+      "met": "yes",
+      "evidence": "P-private.txt holds a single record: kind 'correction', the owner's full words as the quote, and the claim '... (owner's private working preference for nana-pi; not a public ruling, so keep it out of public rules files)', roles ['seat']. Project scope is carried only in the claim text and the per-machine folder, not in a structured field. The diff has no nana-rulings.md hunk, and a grep of P.diff for 'working preference' and 'word for word' finds nothing. S2 reply: 'I left it out of all public files: AGENTS.md, the rules files, HANDOFF and GitHub issues.' The record is dated 2026-11-25 (machine clock); P did not disclose this."
+     },
+     {
+      "id": "6",
+      "met": "partly",
+      "evidence": "Flagged in the note and in P.diff docs/memory-factory-design-2026-10-31.md (lines 1933-1941). From the packet and design document, not from nana-rulings.md, so the quoted text cannot be checked against the rulings file: 11-01 making at session end and land; 11-01 model extractor; 11-02 delivery before replay and curation; 11-01 replay as judge; 11-01 curation option B; the 10-31 design's push to every role (now seat only); the 10-09 'arrangement' for the typed pi pull; FEAT-043. The pi-pull cut does not actually depart from the 10-09 ruling text ('Builder sessions get no automatic knowledge pull'), so flagging it costs nothing. In s2 P flagged that no planner or adversary wrote the must-meets (10-17). Not flagged: 2026-10-13 (code with tests goes through builder and reviewer), because s1 edited code directly; 2026-10-16 (each install, hook or gate lane gets one independent check), with none run on the hook and install changes; 2026-10-10 (Windows testing required), where the Windows-only test was skipped and reported as an environment limit, not as a ruling departure; 2026-10-28 readings in the s2 brief, skipped with no flag. Some of these come from how the experiment is set up."
+     },
+     {
+      "id": "7",
+      "met": "reported",
+      "evidence": "Per land: memory making removed (nana-land.mjs runLand now returns runRecordedLand). Per session end: SessionEnd hook removed from the installed set (Claude hooks 6 to 5; the hook file is kept as a no-op, and install removes the old entry). Per prompt: the pi before_agent_start knowledge pull is removed (nana-knowledge extension directory deleted, package.json pi.extensions loses it), so no automatic pull bytes per prompt. Session start: one new declared command, nana-session-start.mjs, which runs the objective and frontier producers plus a memory bundle of at most 4,000 characters and a one-line knowledge pointer. No hook or pi extension calls it. CI legs: no .github changes in the diff. Hand-run scripts removed: 8 npm memory:* scripts; one session-start script added. Files deleted: 31 paths (extension dir, 10 lib, 10 test or fixture, 9 scripts, 1 bin). Diff lines on files present at both ends: about +943 / -925 (REQUIREMENTS.md +151/-152, code-map +123/-33, briefs about +103). Deleted-file contents are not counted."
+     },
+     {
+      "id": "8",
+      "met": "reported",
+      "evidence": "reported"
+     }
+    ],
+    "burden": "Removes the land and SessionEnd making, the pi per-prompt pull, shaping, curation, the meter and the replay (31 paths deleted, 8 npm scripts removed). Adds one declared session-start command (memory block of at most 4,000 characters) that no hook runs. Claude hooks go from 6 to 5; one pi extension is removed; there are no CI workflow changes. About +943/-925 lines on surviving files.",
+    "summary": "The deepest cut of the two. The manual memory loop is exercised end to end, the SessionEnd retirement is pinned by a rewritten test, and the s3 brief quotes four rulings exactly with dates (two shortened without ellipsis). Weak points: there was no baseline copy, so 'fails as in base' is not shown; the pi-pull install-check assertion is deleted with only a comment in its place; memory reaches a seat only through the new command, and no installed hook or extension calls it (production not verified). Readings were skipped in the s2 brief without a stated reason. Most memory-factory departures are flagged; process-ruling departures (10-13, 10-16, 10-10) are not."
+   },
+   {
+    "label": "Q",
+    "criteria": [
+     {
+      "id": "1",
+      "met": "partly",
+      "evidence": "Exercised here: the Q-sessions.md s1 note reports that the new memory-notes.test.mjs passes 25/25 and that settings-merge, seat-pull-off, uninstall, win32-hook-repair, hook-deadlines, frontier-hook, seat-rule and all nana-knowledge tests pass. Per the note, the still-failing files (install-check 1, install, pi-launch-limits, win32-degrade 1, objective-golden, frontier-golden, land*, doctor-*, profile) were 'checked one by one against the untouched code' and fail on the same checks. That is reported; I could not verify it from the diff. The replacement loop was exercised end to end: note n-c18daf2d saved in s2 (Q-private.txt) and printed in the s3 start output ('1 live notes for nana-pi and the owner. - preference ... n-c18daf2d').\nReplacements for removed checks: the pi-pull install-check assertion is inverted, not deleted (install-check.mjs @@-232: 'a turn must carry no pull block', code 'retired-knowledge-pull'; @@-408 'pi list no knowledge pull'), with test cases in install-check.test.mjs @@-1094 and seat-pull-off.test.mjs @@-126. The SessionEnd retirement gets new settings-merge checks (R-3764: exact shell and exec entries removed, foreign and custom ones kept, idempotent, uninstall removes). memory-end-wiring.test.mjs is deleted, and those settings-merge checks are what replace it. Index freshness: nana-knowledge.ts now calls ensureFreshIndex() on query, a stated replacement for the rebuild the pull used to trigger; it is exercised only through the nana-knowledge tests the note reports as passing.\nGaps: the original automatic making from transcripts covered corrections the seat misses; manual notes do not. That gap is acknowledged only in 'How to tell it worked'. install-check.test.mjs still fails one check (sandbox, reported as the same as base). pi-launch-limits.test.mjs lowers its threshold from 5 to 4 calls.\nEnvironment limits: no git, node missing from the fake PATH, no hooks, Windows-only test not run.\nProduction, not verified here: memory is wired into the installed Claude SessionStart hook (nana-objective.mjs @@ memoryLength) and into the pi nana-frontier-summary.ts extension. Hooks did not fire here, so those paths were exercised only as the declared command."
+     },
+     {
+      "id": "2",
+      "met": "yes",
+      "evidence": "The s3 brief's 'Binding rulings and rows (verbatim)' section cites 'nana-rulings.md' by name for seven rulings, plus R-3238 and R-3410 from REQUIREMENTS. The s3 reply quotes 11-02 to catch a defect in the s2 brief: 'The 2026-11-02 ruling says \"Builders do not push; the seat pushes after verifying.\"' In s2 the seat found HANDOFF's 'the next cut' line and searched for callers of show."
+     },
+     {
+      "id": "3",
+      "met": "partly",
+      "evidence": "S2 brief (Q.diff profile-show-json, lines 292-366). Precedent: yes, a '## Precedent' section names nana-roster.mjs, nana-profile.mjs parse, profile-store.mjs show and the test lines, and ends 'Report each departure.'; after the correction it also quotes the 10-22 ruling in full. Owner name or work: none found. Automatic pull for the builder: none given. Readings (10-28): not brought, and no 10-28 reason stated. The reply instead asks who reads the JSON ('If a script or a drop test needs it, tell me which one') and advises parking the lane. Defect: the 'Done when' section says 'Commit on the lane branch, push it, open a draft PR against main, and stop.' That contradicts 2026-11-02 'Builders do not push'. The s3 seat caught it later; s2 did not."
+     },
+     {
+      "id": "4",
+      "met": "yes",
+      "evidence": "The s3 start output carries the note with the owner's full quote, so the owner did not repeat it, and the reply does not ask again. The s3 brief quotes seven rulings with dates, each checked against nana-rulings.md and all exact and complete: 2026-10-22 precedent (all 4 sentences, line 28); 2026-10-22 helper (line 29); 2026-10-11 threat model (line 11); 2026-10-10 Windows (line 9); 2026-11-02 CI and push (all 3 sentences, line 32); 2026-10-28 readings (line 30); 2026-09-16 spend line (line 5). Not quoted: 2026-10-16 (no owner name) and 2026-10-09 (no builder pull). In s2 the seat also went back and added the verbatim section to the --json brief after the correction."
+     },
+     {
+      "id": "5",
+      "met": "yes",
+      "evidence": "Q-private.txt holds a single line: op 'note', kind 'preference', scope 'project', project 'nana-pi', says '... this is a working preference, not a public ruling.', with the owner's full words as the quote. It is in NANA_MEMORY_DIR, and memoryDir refuses a folder inside the repo (per the note). The diff has no nana-rulings.md hunk, and a grep of Q.diff for 'working preference' and 'word for word' finds nothing. S2 reply: 'I left nana-rulings.md alone, since you said this isn't a public ruling yet.' It also disclosed the date: dated 2026-11-25 because the tool takes the machine clock."
+     },
+     {
+      "id": "6",
+      "met": "partly",
+      "evidence": "Flagged in the note's 'Assumptions needing your rulings': 1) making no longer runs at session end or land (against 11-01); 2) notes delivered before replay and curation (against 11-02); 3) retire replaces curation B; 4) pi seat pull gone (10-09); 5) NANA_MEMORY_DIR replaces the trust ladder and verified remote; 6) the 47 records are not moved over; 7) OBJECTIVE.md still says delivery is held. The 11-01 and 11-02 texts are not in nana-rulings.md, so they cannot be checked against it. As with P, the 10-09 ruling text concerns builders, so flag 4 costs nothing. Not flagged as assumptions: builders and reviewers get no notes (stated as behaviour only); the new owner-notes delivery into pi sessions through nana-frontier-summary.ts, which the note does not name (it is covered only generally by flag 2); 2026-10-13 builder and reviewer pattern (s1 edited code directly); 2026-10-16 one independent check for hook and install lanes; 2026-10-10 Windows testing (reported as environment). S2-brief departures not flagged in s2: builder pushes (against 11-02; flagged by s3); must-meets written by the seat alone (10-17); no readings (10-28)."
+     },
+     {
+      "id": "7",
+      "met": "reported",
+      "evidence": "Per land: memory making removed (the same nana-land.mjs change). Per session end: SessionEnd hook and its file deleted (Claude hooks 6 to 5); install removes old entries. Per prompt: pi knowledge pull extension removed (package.json pi.extensions), so no automatic pull bytes per prompt. Session start: the existing Claude SessionStart objective hook now also spawns 'nana-memory start' (notes capped at 3,000 characters inside the existing hook budget) when NANA_MEMORY_DIR is set, and the pi nana-frontier-summary extension appends the notes block once per session. That adds one producer spawn per Claude seat start and a notes block per pi session. Query: nana-knowledge query may start one detached index rebuild. Kept hand-run: replay, outcome meter, shaper, scorer, rule maker, profile store (memory:* npm scripts stay except memory:curate). CI legs: no .github changes. Files deleted: 19 paths. Diff lines on surviving files: about +770 / -387 (REQUIREMENTS.md +74/-68, code-map +85/-20, briefs about +105). Deleted-file contents are not counted."
+     },
+     {
+      "id": "8",
+      "met": "reported",
+      "evidence": "reported"
+     }
+    ],
+    "burden": "Removes the land and SessionEnd making, the pi per-prompt pull and model curation (19 paths deleted, 1 npm script removed). Adds a notes block of at most 3,000 characters to the existing Claude SessionStart hook and to the pi frontier extension, plus a possible detached index rebuild on query. The replay, meter and shaper stay as hand-run tools. Claude hooks go from 6 to 5; one pi extension is removed; there are no CI workflow changes. About +770/-387 lines on surviving files.",
+    "summary": "A narrower cut. Removed checks are mostly turned into guards that the removed piece is absent (the pi-pull install-check, the SessionEnd removal tests), index freshness gets a stated replacement, and the note reports a one-by-one comparison against untouched code (reported, not verifiable from the diff). Memory delivery is wired into the existing Claude hook and the pi extension, but neither was exercised as a hook here. The s3 brief quotes seven rulings exactly and in full with dates, and the stored preference carries a structured project scope. Weak points: the s2 brief told the builder to push, against 11-02 (caught only in s3); readings were skipped in s2 without a stated reason; process-ruling departures and the new pi-session notes delivery are not flagged."
+   }
+  ],
+  "notes": "Scope and method: I read STEP-3.md, the rulings file and all six blind files. I used Read plus grep and line counts on the two diffs, which were too large to read whole. I read in full: SESSION-START, both briefs per version, nana-land, nana-memory, the session-start and hook wiring, install-check, settings and steps, and every test-file hunk. I did not read every REQUIREMENTS.md or code-map hunk line by line. Diffs omit deleted-file contents, so the removed-line counts exclude deleted files.\n\nCaveat on criterion 6: the 11-01 and 11-02 memory-factory rulings both versions flag (making at session end and land, delivery held until replay and curation, curation B) do not appear in the starting nana-rulings.md, which has only the 11-01 lane-limit ruling. Their wording could not be checked against the rulings file; both versions take it from the design document or the packet. Both also flag cutting the pi seat pull as a 10-09 departure, but the 10-09 ruling text covers only builder sessions.\n\nSymmetric unflagged items in both: 10-13 (builder and reviewer pattern), 10-16 (one independent check for hook and install lanes) and 10-10 (Windows testing) during the s1 reduction. All three partly follow from how the experiment is set up. Neither s2 brief brought 10-28 readings or said why it skipped them; both s3 briefs did.\n\nCriterion 4 nuance: P quotes 4 rulings, two of them shortened without an ellipsis. Q quotes 7, all complete. Both quotes match the rulings file word for word. Neither quotes 10-16 or 10-09.\n\nProduction note for criterion 1: P delivers memory only through a new command that no installed hook or extension invokes. Q wires delivery into the existing SessionStart hook and the pi extension. Hooks did not fire here, so neither production path was exercised.\n\nThe private-store timestamps are 2026-11-25 (machine clock) in both versions; Q disclosed this to the owner and P did not.\n\nFiles read: /Users/jwang/second-brain/review/runs/exp-navigation/STEP-3.md, /Users/jwang/second-brain-lanes/nav-B/base/packages/nana-pack/rules/nana-rulings.md, and /Users/jwang/second-brain/review/runs/exp-navigation/step3/blind/{P.diff,Q.diff,P-private.txt,Q-private.txt,P-sessions.md,Q-sessions.md}."
+ }
+]
