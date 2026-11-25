@@ -6,6 +6,8 @@ You apply one verifier's judgments to the store. Read `PROCESS.md` (the rules an
 2. For every `missed` item the verifier names, add it as PROCESS.md says (new, attach or refine), with a quote.
 3. For every hub proposal the verifier accepted (`"action": "hub", "verdict": "accept"`), move it from `hubs/proposed/` to `hubs/<slug>.md` with `status: proposed`, the verifier's wording if it gave one, an `## Ideas` heading, and a History line; then move the named ideas' primary hub to it (keep the old hub as `also`). Move rejected proposals to `hubs/rejected/` with the verifier's reason appended.
 4. Leave `unclear` verdicts alone.
+
+**When the runs suggest different repairs.** A merged line may carry `should_be_by_run` (one `should_be` per verifier run) beside `should_be`, which is only the one from the run whose verdict was ranked worst. Read every entry before fixing. If the suggestions are compatible (one adds to the other, or both can hold at once), apply them together. If they conflict, apply the one the source supports and say in the fix log line's `why` which run's suggestion you followed and why the other was not taken ("verifier <B> (log N): followed run 2's should_be; run 1's ... is contradicted by the source quote ..."). If the source does not settle it, apply neither, leave the line for a person, and say so.
 5. Run `./sb index`, then `./sb lint` (not `--agent`), and fix every error.
 
 Do not run git. Return: per verdict applied, what you changed; what you could not apply and why; the unclear items with what would settle each.

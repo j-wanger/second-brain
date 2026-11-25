@@ -1,6 +1,8 @@
 # batch.py: the clerk steps of a batch, as code.
 #   ./sb batch open  B [src ...]        (sources default to runs/plan.json) write runs/B.json (sources, process sha, start commit) and commit it
-#   ./sb batch close B "report"        regenerate INDEX, lint --batch B, record the outcome, commit the batch
+#   ./sb batch close B "report"        regenerate INDEX, lint --batch B, record the outcome, commit the batch; for a
+#                                      snapshot-v1 batch, pin that commit as the review target (review/targets/B.json)
+#   ./sb batch retarget B C "why"      set a new review target version deliberately (verifiers must re-judge it)
 #   ./sb batch fix   B "report"        regenerate INDEX, lint, commit the verifier fixes (batch f-B) and review/verify-B.jsonl
 #   ./sb batch vmerge B [--single]     merge verify-B.1/.2.jsonl into verify-B.jsonl; fails unless both runs judge every material line
 #   ./sb batch audit B                 trusted end-of-workflow check: ingest and fix commits, verifier coverage, fixgap, lint (JSON; exit 1 on failure)
@@ -117,10 +119,32 @@ def finish(res, why, main_ref, cand, merged, base):
 cmd, B = sys.argv[1], sys.argv[2]
 MATERIAL = ('new', 'refine', 'partial', 'attach', 'merge')  # log actions a verifier must judge
 VERDICTS = {'correct', 'wrong', 'unclear', 'accept', 'reject'}  # VERIFY.md: line verdicts, and accept/reject/unclear for hub proposals
-def bound(B):  # batches opened with binding snapshot-v1 must name the reviewed commit in every verifier line
-    mp_ = P('runs', f'{B}.json')
-    try: return json.load(open(mp_)).get('binding') == 'snapshot-v1'
-    except (OSError, ValueError): return False
+LEGACY_THROUGH = 190  # batches b1-b190 were opened before revision binding; any other id must declare a supported binding
+def binding_mode(B):
+    """('snapshot-v1' | 'legacy', None) or (None, why). Fails closed: a missing, unreadable or unsupported binding is an error
+    unless B is a known legacy batch (b1-b190, or listed in runs/legacy-binding.json)."""
+    try: listed = set(json.load(open(P('runs', 'legacy-binding.json'))))
+    except (OSError, ValueError): listed = set()
+    mm = re.fullmatch(r'b(\d+)', B); known_legacy = B in listed or bool(mm and int(mm.group(1)) <= LEGACY_THROUGH)
+    try: m = json.load(open(P('runs', f'{B}.json')))
+    except OSError: return ('legacy', None) if known_legacy else (None, f'no manifest runs/{B}.json, and {B} is not a known legacy batch')
+    except ValueError: return None, f'manifest runs/{B}.json is not valid JSON'
+    b = m.get('binding') if isinstance(m, dict) else None
+    if b == 'snapshot-v1': return 'snapshot-v1', None
+    if b is None and known_legacy: return 'legacy', None
+    if b is None: return None, f'manifest runs/{B}.json declares no binding and {B} is not a known legacy batch'
+    return None, f'unsupported binding {b!r} in runs/{B}.json'
+def target(B):  # the pinned review target written by batch close (or batch retarget): review/targets/B.json
+    try: t = json.load(open(P('review', 'targets', f'{B}.json')))
+    except (OSError, ValueError): return None
+    return t if isinstance(t, dict) and re.fullmatch(r'[0-9a-f]{40}', str(t.get('snapshot', ''))) else None
+def pin_target(B, C, how, why=''):
+    f = P('review', 'targets', f'{B}.json'); os.makedirs(os.path.dirname(f), exist_ok=True)
+    old = target(B); hist = (old or {}).get('history', [])
+    t = {'batch': B, 'version': (old or {}).get('version', 0) + 1, 'snapshot': C, 'tree': sh('git', 'rev-parse', f'{C}^{{tree}}').stdout.strip(),
+         'set_by': how, 'history': hist + [{'version': (old or {}).get('version', 0) + 1, 'snapshot': C, 'set_by': how, 'why': why, 'date': TODAY}]}
+    json.dump(t, open(f, 'w'), indent=1); open(f, 'a').write('\n')
+    return t, commit([f'review/targets/{B}.json'], f'{B}: review target v{t["version"]} = {C[:12]} ({how})')
 def snapshot_check(B, runs, mat):
     """Revision binding: every judgment in every run names one full commit hash ("snapshot"); it resolves to a commit that
     is an ancestor of HEAD; log.jsonl at it holds every material line of B with today's content (so it is after the
@@ -132,7 +156,9 @@ def snapshot_check(B, runs, mat):
         snaps |= {v['snapshot'] for v in run if v.get('snapshot')}
     if len(snaps) > 1: probs.append(f'the runs judged different commits: {sorted(s[:12] for s in snaps)}')
     if probs or not snaps: return probs or ['no snapshot named'], None
-    S = snaps.pop()
+    S = snaps.pop(); t = target(B)
+    if not t: return [f'no pinned review target review/targets/{B}.json (written by ./sb batch close)'], None
+    if S != t['snapshot']: return [f'the runs judged {S[:12]}, but the pinned review target v{t["version"]} is {t["snapshot"][:12]} (re-run the verifiers on it, or set a new target with ./sb batch retarget)'], None
     full = sh('git', 'rev-parse', '--verify', '-q', f'{S}^{{commit}}', check=False).stdout.strip()
     if not full or not re.fullmatch(r'[0-9a-f]{40}', S) or full != S: return [f'snapshot {S[:12]} is not a full commit hash in this repository'], None
     if sh('git', 'merge-base', '--is-ancestor', S, 'HEAD', check=False).returncode: return [f'snapshot {S[:12]} is not an ancestor of HEAD'], None
@@ -141,6 +167,56 @@ def snapshot_check(B, runs, mat):
     if gone: probs.append(f'snapshot {S[:12]} does not hold material lines {gone[:5]} as they are now (judged before the ingest, or the lines changed)')
     if any(f'"batch": "f-{B}"' in l for l in then): probs.append(f'snapshot {S[:12]} already contains fix lines of f-{B} (judged after the fix)')
     return probs, S
+def merge_rows(runs):  # two runs -> merged rows: wrong if either says wrong; every run's distinct should_be kept
+    RANK = {'wrong': 2, 'unclear': 1, 'correct': 0}
+    judged, other = {}, []
+    for k, run in enumerate(runs, 1):
+        for v in run:
+            if v.get('action') in ('missed', 'hub') or v.get('log_line') is None: other.append({**v, 'run': k}); continue
+            judged.setdefault(v['log_line'], []).append({**v, 'run': k})
+    out, agree, both = [], 0, 0
+    for key, vs in sorted(judged.items(), key=lambda kv: kv[0]):
+        best = max(vs, key=lambda v: RANK.get(v.get('verdict'), 0))
+        if len(vs) > 1: both += 1; agree += len({v.get('verdict') for v in vs}) == 1
+        row = {**best, 'runs': len(vs), 'votes': {v['run']: v.get('verdict') for v in vs}}
+        sbs = {v['run']: v.get('should_be') for v in vs if v.get('should_be')}
+        if len(set(sbs.values())) > 1: row['should_be_by_run'] = sbs
+        out.append(row)
+    hubs = {}
+    for v in other:
+        if v.get('action') == 'hub': hubs.setdefault(v.get('concept'), []).append(v)
+        else: out.append(v)
+    for c, vs in hubs.items():
+        ok = len(vs) == len(runs) and all(v.get('verdict') == 'accept' for v in vs)
+        out.append({**vs[0], 'verdict': 'accept' if ok else ('unclear' if any(v.get('verdict') == 'accept' for v in vs) else vs[0].get('verdict')), 'votes': [v.get('verdict') for v in vs]})
+    return out, both, agree
+def bind_rows(out, end, source):
+    for v in out:
+        c = v.get('concept')
+        if not end or not c or v.get('action') == 'hub': continue
+        for kind in ('concepts', 'evidence'):
+            r = sh('git', 'rev-parse', f'{end}:{kind}/{c}.md', check=False)
+            if r.returncode == 0: v['judged'] = {'commit': end, 'file': f'{kind}/{c}.md', 'blob': r.stdout.strip(), 'source': source}; break
+    return out
+def merged_check(B, runs, mat, S):
+    """The merged file review/verify-B.jsonl must be exactly what vmerge computes from the two runs at the pinned snapshot:
+    one row per material log line, with the same verdict, votes, should_be(s) and judged commit/file/blob."""
+    try: got = [json.loads(l) for l in open(P('review', f'verify-{B}.jsonl')) if l.strip()]
+    except (OSError, ValueError): return ['merged file missing or unreadable']
+    norm = lambda x: json.loads(json.dumps(x))
+    exp = {v['log_line']: norm(v) for v in bind_rows(merge_rows(runs)[0], S, 'runs') if v.get('log_line') in mat}
+    rows = {}
+    for v in got:
+        if v.get('log_line') in mat: rows.setdefault(v['log_line'], []).append(v)
+    probs = []
+    miss = sorted(mat - set(rows)); dup = sorted(k for k, v in rows.items() if len(v) > 1)
+    if miss: probs.append(f'merged file lacks verdicts for material lines {miss[:5]}')
+    if dup: probs.append(f'merged file repeats material lines {dup[:5]}')
+    for k in sorted(set(rows) & set(exp)):
+        g, e = rows[k][0], exp[k]
+        bad = [f for f in ('verdict', 'votes', 'should_be', 'should_be_by_run', 'judged') if g.get(f) != e.get(f)]
+        if bad: probs.append(f'line {k}: merged {", ".join(bad)} differ from the runs at {S[:12]}')
+    return probs
 def runs_check(B, single=False):
     """The verifier run files of batch B: both review/verify-B.1.jsonl and .2.jsonl (one with single), every line valid
     JSON with a verdict, each run non-empty, and EACH run judging every material log line of B (log_line = 1-based line
@@ -211,8 +287,16 @@ elif cmd == 'close':
                     'agent_report': ' '.join(sys.argv[3:])[:1500]}
     json.dump(m, open(mp, 'w'), indent=1); open(mp, 'a').write('\n')
     h = commit(STORE + [f'runs/{B}.json', f'extract/{B}'], f'{B}: ingest {len(m["sources"])} sources')
-    full = sh('git', 'rev-parse', 'HEAD').stdout.strip() if h != 'nothing to commit' else None
+    full = sh('git', 'rev-parse', 'HEAD').stdout.strip()
+    if binding_mode(B)[0] == 'snapshot-v1': pin_target(B, full, 'close')  # the review target is fixed here, before any verifier runs
     sg = signals(); print(json.dumps({'commit': h, 'snapshot': full, 'lint_ok': lint.returncode == 0, 'lint': errs(lint), 'signals': sg})); sys.exit(0 if lint.returncode == 0 and sg['ok'] else 1)
+elif cmd == 'retarget':  # ./sb batch retarget B COMMIT "why": a deliberate new review target (new version); old runs no longer match
+    C = sh('git', 'rev-parse', '--verify', '-q', f'{sys.argv[3]}^{{commit}}', check=False).stdout.strip() if len(sys.argv) > 3 else ''
+    why = ' '.join(sys.argv[4:]).strip()
+    if not C or not why: sys.exit('retarget: usage ./sb batch retarget B COMMIT "why"')
+    if binding_mode(B)[0] != 'snapshot-v1': sys.exit(f'retarget: {B} is not a snapshot-v1 batch')
+    if sh('git', 'merge-base', '--is-ancestor', C, 'HEAD', check=False).returncode: sys.exit(f'retarget: {C[:12]} is not an ancestor of HEAD')
+    t, h = pin_target(B, C, 'retarget', why); print(json.dumps({'batch': B, 'version': t['version'], 'snapshot': C, 'commit': h}))
 elif cmd == 'fix':
     gap = sb('fixgap', B)  # completeness-query-before-work: every wrong or missed verdict has a fix line
     if gap.returncode and os.environ.get('SB_FIXGAP_OK') != '1': sys.exit('unanswered verifier judgments (set SB_FIXGAP_OK=1 to commit anyway):\n' + gap.stdout)
@@ -293,42 +377,16 @@ elif cmd == 'vmerge':  # two independent verifier runs -> one verdict file: wron
     # log line of B; --single merges one run on purpose and says so in the output
     single = '--single' in sys.argv[3:]
     probs, runs, mat = runs_check(B, single)
-    S = None
-    if not probs and bound(B):
+    S = None; mode, merr = binding_mode(B)
+    if merr: probs.append(merr)
+    if not probs and mode == 'snapshot-v1':
         sp, S = snapshot_check(B, runs, mat); probs += sp
     if probs: print(json.dumps({'batch': B, 'ok': False, 'missing': not runs, 'problems': probs})); sys.exit(f'vmerge {B} refused: ' + '; '.join(probs))
-    RANK = {'wrong': 2, 'unclear': 1, 'correct': 0}
-    judged, other = {}, []
-    for k, run in enumerate(runs, 1):
-        for v in run:
-            if v.get('action') in ('missed', 'hub') or v.get('log_line') is None: other.append({**v, 'run': k}); continue
-            key = v['log_line']; v = {**v, 'run': k}
-            judged.setdefault(key, []).append(v)
-    out, agree, both = [], 0, 0
-    for key, vs in sorted(judged.items(), key=lambda kv: kv[0]):
-        best = max(vs, key=lambda v: RANK.get(v.get('verdict'), 0))
-        if len(vs) > 1:
-            both += 1; agree += len({v.get('verdict') for v in vs}) == 1
-        row = {**best, 'runs': len(vs), 'votes': {v['run']: v.get('verdict') for v in vs}}
-        sbs = {v['run']: v.get('should_be') for v in vs if v.get('should_be')}
-        if len(set(sbs.values())) > 1: row['should_be_by_run'] = sbs  # keep every run's repair, not only the chosen one
-        out.append(row)
-    hubs = {}
-    for v in other:
-        if v.get('action') == 'hub': hubs.setdefault(v.get('concept'), []).append(v)
-        else: out.append(v)
-    for c, vs in hubs.items():
-        ok = len(vs) == len(runs) and all(v.get('verdict') == 'accept' for v in vs)
-        out.append({**vs[0], 'verdict': 'accept' if ok else ('unclear' if any(v.get('verdict') == 'accept' for v in vs) else vs[0].get('verdict')), 'votes': [v.get('verdict') for v in vs]})
-    # bind-check-to-hash: each verdict names the blob of the file it judged, as of the commit the runs say they judged
-    # (snapshot-v1); legacy batches fall back to the commit found by its "B: ingest" subject, and say so
+    out, both, agree = merge_rows(runs)
+    # bind-check-to-hash: each verdict names the blob of the file it judged, as of the pinned snapshot (snapshot-v1);
+    # legacy batches fall back to the commit found by its "B: ingest" subject, and say so
     end = S or next((l.split(' ', 1)[0] for l in sh('git', 'log', '--format=%H %s').stdout.split('\n') if l.split(' ', 1)[-1].startswith(f'{B}: ingest')), None)
-    for v in out:
-        c = v.get('concept')
-        if not end or not c or v.get('action') == 'hub': continue
-        for kind in ('concepts', 'evidence'):
-            r = sh('git', 'rev-parse', f'{end}:{kind}/{c}.md', check=False)
-            if r.returncode == 0: v['judged'] = {'commit': end, 'file': f'{kind}/{c}.md', 'blob': r.stdout.strip(), 'source': 'runs' if S else 'legacy-subject'}; break
+    bind_rows(out, end, 'runs' if S else 'legacy-subject')
     with open(P('review', f'verify-{B}.jsonl'), 'w') as f:
         for v in out: f.write(json.dumps({**v, 'mode': 'single'} if single else v, ensure_ascii=False) + '\n')
     print(json.dumps({'batch': B, 'ok': True, 'runs': '1 (single mode)' if single else len(runs), 'material_lines': len(mat), 'lines_both': both, 'agreement': round(agree / both, 3) if both else None, 'bound_to_blob': sum(1 for v in out if v.get('judged')), 'snapshot': S, 'binding': 'snapshot-v1' if S else 'legacy (judged commit found by subject)'}))
@@ -469,14 +527,13 @@ elif cmd == 'audit':  # ./sb batch audit B: the trusted check after an ingest wo
     ck = {}
     ing = commit_with(f'{B}: ingest'); ck['ingest_commit'] = {'ok': bool(ing), 'commit': ing[0][:12] if ing else None}
     probs, runs, mat = runs_check(B); ck['verifier_runs'] = {'ok': not probs, 'material_lines': len(mat), 'problems': probs}
-    if bound(B):
-        sp, S = snapshot_check(B, runs, mat) if not probs else (['runs unusable'], None)
-        try: vl0 = [json.loads(l) for l in open(P('review', f'verify-{B}.jsonl')) if l.strip()]
-        except (OSError, ValueError): vl0 = []
-        unbound = [v.get('log_line') for v in vl0 if v.get('log_line') in mat and (v.get('judged') or {}).get('commit') != S]
-        if S and unbound: sp.append(f'merged verdicts not bound to snapshot {S[:12]}: {unbound[:5]}')
-        ck['revision_binding'] = {'ok': not sp, 'snapshot': S, 'problems': sp}
-    else: ck['revision_binding'] = {'ok': True, 'binding': 'legacy: not checked (batch not opened with snapshot-v1)'}
+    mode, merr = binding_mode(B)
+    if merr: ck['revision_binding'] = {'ok': False, 'problems': [merr]}
+    elif mode == 'snapshot-v1':
+        sp, S = snapshot_check(B, runs, mat) if not probs else (['verifier runs unusable'], None)
+        if S: sp += merged_check(B, runs, mat, S)
+        t = target(B); ck['revision_binding'] = {'ok': not sp, 'snapshot': S, 'target_version': (t or {}).get('version'), 'problems': sp}
+    else: ck['revision_binding'] = {'ok': True, 'binding': 'legacy: not checked (known legacy batch, opened before revision binding)'}
     vf = P('review', f'verify-{B}.jsonl'); ok = os.path.exists(vf)
     if ok:
         try: vl = [json.loads(l) for l in open(vf) if l.strip()]; ok = bool(vl) or not mat

@@ -20,6 +20,7 @@ def repo(log):
     for f in ('batch.py', 'store.py'): shutil.copy(os.path.join(SCRIPTS, f), os.path.join(T, 'scripts', f))
     for n, src in STUBS.items(): open(os.path.join(T, 'scripts', n + '.py'), 'w').write(src)
     open(os.path.join(T, 'log.jsonl'), 'w').write(''.join(json.dumps(x) + '\n' for x in log))
+    json.dump(['bX', 'bY', 'bZ'], open(os.path.join(T, 'runs', 'legacy-binding.json'), 'w'))  # explicit legacy ids for the fixture
     git(T, 'init', '-q', '-b', 'main'); git(T, 'add', '-A'); git(T, 'commit', '-qm', 'init')
     return T
 def git(T, *a): return subprocess.run(['git', *a], cwd=T, capture_output=True, text=True, env=ENV)
@@ -183,49 +184,78 @@ r = batch(T, 'merge', 'bL', STUB_LINT_REJECT='x\n'); out = last_json(r)
 check('an export-ignore attribute does not hide the committed file from lint: the bad content is seen and main is unchanged',
       r.returncode != 0 and head(T, 'main') == base and out.get('lint_ok') is False, r)
 shutil.rmtree(T, ignore_errors=True)
-# --- revision binding (snapshot-v1): verifier runs name the commit they judged; vmerge and audit check it explicitly
+# --- revision binding (snapshot-v1): the review target is pinned at close; runs and the merged file must match it
 def bound_repo():
     T = repo([{'batch': 'b0', 'action': 'none'}])
     json.dump({'batch': 'bS', 'binding': 'snapshot-v1', 'sources': []}, open(os.path.join(T, 'runs', 'bS.json'), 'w'))
     git(T, 'add', '-A'); git(T, 'commit', '-qm', 'bS: preregister'); pre = head(T)
     os.makedirs(os.path.join(T, 'concepts')); open(os.path.join(T, 'concepts', 'a.md'), 'w').write('a v1\n')
     open(os.path.join(T, 'log.jsonl'), 'a').write(json.dumps({'batch': 'bS', 'action': 'new', 'concept': 'a'}) + '\n' + json.dumps({'batch': 'bS', 'action': 'attach', 'concept': 'a'}) + '\n')
-    git(T, 'add', '-A'); git(T, 'commit', '-qm', 'store work with no special subject'); snap = head(T)
+    r = batch(T, 'close', 'bS', 'report'); snap = json.loads(r.stdout.strip().split('\n')[-1]).get('snapshot') if r.stdout.strip() else None
     return T, pre, snap
 def sruns(T, s1, s2, sb2=None):
     l = lambda s, sb=None: [{'log_line': 2, 'verdict': 'wrong', 'failure': 'use', 'should_be': sb or 'fix A', 'snapshot': s, 'concept': 'a', 'action': 'new'}, {'log_line': 3, 'verdict': 'correct', 'snapshot': s, 'concept': 'a', 'action': 'attach'}]
     runfile(T, 'bS', 1, [{k: v for k, v in x.items() if v is not None} for x in l(s1)]); runfile(T, 'bS', 2, [{k: v for k, v in x.items() if v is not None} for x in l(s2, sb2)])
+def audit_rb(T):
+    r = batch(T, 'audit', 'bS'); out = json.loads(r.stdout) if r.stdout.strip() else {}
+    return r, out.get('checks', {}).get('revision_binding', {})
 T, pre, snap = bound_repo()
+tg = (lambda f: json.load(open(f)) if os.path.exists(f) else {})(os.path.join(T, 'review', 'targets', 'bS.json'))
+check('binding: close pins the review target (full hash, version 1) and commits it', snap and tg.get('snapshot') == snap and tg.get('version') == 1 and git(T, 'cat-file', '-e', 'HEAD:review/targets/bS.json').returncode == 0)
 sruns(T, None, None); r = batch(T, 'vmerge', 'bS')
 check('binding: vmerge refuses runs that do not name the commit they judged', r.returncode != 0 and 'name no snapshot' in r.stdout, r)
-git(T, 'commit', '-q', '--allow-empty', '-m', 'later'); later = head(T)
+open(os.path.join(T, 'concepts', 'a.md'), 'w').write('a v2, changed after close\n'); git(T, 'add', '-A'); git(T, 'commit', '-qm', 'change a'); later = head(T)
 sruns(T, snap, later); r = batch(T, 'vmerge', 'bS')
 check('binding: vmerge refuses runs that judged different commits', r.returncode != 0 and 'judged different commits' in r.stdout, r)
+sruns(T, later, later); r = batch(T, 'vmerge', 'bS')
+check('binding (r12 #1): runs on a later commit inside the post-ingest, pre-fix window are refused: not the pinned target', r.returncode != 0 and 'pinned review target v1' in r.stdout, r)
 sruns(T, pre, pre); r = batch(T, 'vmerge', 'bS')
-check('binding: vmerge refuses a snapshot from before the ingest', r.returncode != 0 and 'judged before the ingest' in r.stdout, r)
+check('binding: vmerge refuses a snapshot from before the ingest', r.returncode != 0, r)
 sruns(T, snap[:12], snap[:12]); r = batch(T, 'vmerge', 'bS')
-check('binding: vmerge refuses an abbreviated hash', r.returncode != 0 and 'not a full commit hash' in r.stdout, r)
+check('binding: vmerge refuses an abbreviated hash', r.returncode != 0, r)
 sruns(T, snap, snap, sb2='fix B'); r = batch(T, 'vmerge', 'bS')
 merged = [json.loads(l) for l in open(os.path.join(T, 'review', 'verify-bS.jsonl'))] if r.returncode == 0 else []
-check('binding: vmerge binds verdicts to the named snapshot (not to a commit found by subject)',
-      r.returncode == 0 and json.loads(r.stdout).get('binding') == 'snapshot-v1' and all(v.get('judged', {}).get('commit') == snap and v['judged'].get('source') == 'runs' for v in merged), r)
-check("vmerge keeps both runs' different should_be", any(v.get('should_be_by_run') == {'1': 'fix A', '2': 'fix B'} or v.get('should_be_by_run') == {1: 'fix A', 2: 'fix B'} for v in merged), r)
-git(T, 'add', '-A'); git(T, 'commit', '-qm', 'bS: ingest marker'); 
-open(os.path.join(T, 'log.jsonl'), 'a').write(json.dumps({'batch': 'f-bS', 'action': 'refine', 'concept': 'a', 'why': 'verifier bS (log 2): fixed'}) + '\n')
+check('binding: vmerge binds verdicts to the pinned snapshot (file and blob as of that commit)',
+      r.returncode == 0 and json.loads(r.stdout).get('binding') == 'snapshot-v1' and all(v.get('judged', {}).get('commit') == snap and v['judged'].get('blob') == head(T, f'{snap}:concepts/a.md') for v in merged), r)
+check("vmerge keeps both runs' different should_be", any(v.get('should_be_by_run') in ({'1': 'fix A', '2': 'fix B'}, {1: 'fix A', 2: 'fix B'}) for v in merged), r)
+git(T, 'add', '-A'); open(os.path.join(T, 'log.jsonl'), 'a').write(json.dumps({'batch': 'f-bS', 'action': 'refine', 'concept': 'a', 'why': 'verifier bS (log 2): fixed'}) + '\n')
 git(T, 'add', '-A'); git(T, 'commit', '-qm', 'f-bS: verifier bS fixes'); fixed = head(T)
-r = batch(T, 'audit', 'bS'); out = json.loads(r.stdout) if r.stdout.strip() else {}
-check('binding: audit passes revision binding for runs and merged file bound to one pre-fix snapshot', out.get('checks', {}).get('revision_binding', {}).get('ok') is True and out['checks']['revision_binding'].get('snapshot') == snap, r)
-vf = os.path.join(T, 'review', 'verify-bS.jsonl'); rows = [json.loads(l) for l in open(vf)]
-for v in rows: v.setdefault('judged', {})['commit'] = later
-open(vf, 'w').write(''.join(json.dumps(v) + '\n' for v in rows))
-r = batch(T, 'audit', 'bS'); out = json.loads(r.stdout) if r.stdout.strip() else {}
-check('binding: audit fails a merged file whose verdicts are bound to another commit', 'revision_binding' in out.get('failed', []), r)
+vf = os.path.join(T, 'review', 'verify-bS.jsonl'); good = open(vf).read()
+r, rb = audit_rb(T)
+check('binding: audit passes a complete merged file bound to the pinned target', rb.get('ok') is True and rb.get('snapshot') == snap and rb.get('target_version') == 1, r)
+rows = [json.loads(l) for l in good.splitlines()]
+for v in rows: v['judged']['file'] = 'evidence/nonexistent.md'; v['judged']['blob'] = '0' * 40
+open(vf, 'w').write(''.join(json.dumps(v) + '\n' for v in rows)); r, rb = audit_rb(T)
+check('binding (r12 #2): audit fails merged rows whose file/blob do not match the pinned commit', rb.get('ok') is False and any('judged' in p for p in rb.get('problems', [])), r)
+open(vf, 'w').write(good.splitlines()[0] + '\n'); r, rb = audit_rb(T)
+check('binding (r12 #2): audit fails a merged file missing a material verdict', rb.get('ok') is False and any('lacks verdicts for material lines [3]' in p for p in rb.get('problems', [])), r)
+rows = [json.loads(l) for l in good.splitlines()]; rows[0]['verdict'] = 'correct'; rows[0]['votes'] = {'1': 'correct', '2': 'correct'}
+open(vf, 'w').write(''.join(json.dumps(v) + '\n' for v in rows)); r, rb = audit_rb(T)
+check('binding: audit fails a merged verdict that disagrees with the runs', rb.get('ok') is False and any('verdict' in p for p in rb.get('problems', [])), r)
+open(vf, 'w').write(good)
 sruns(T, fixed, fixed); r = batch(T, 'vmerge', 'bS')
-check('binding: vmerge refuses a snapshot that already holds the fix lines', r.returncode != 0 and 'judged after the fix' in r.stdout, r)
+check('binding: vmerge refuses runs on a commit after the fix', r.returncode != 0, r)
+r = batch(T, 'retarget', 'bS', later, 'a.md was revised on purpose'); tg = (lambda f: json.load(open(f)) if os.path.exists(f) else {})(os.path.join(T, 'review', 'targets', 'bS.json'))
+sruns(T, later, later); r2 = batch(T, 'vmerge', 'bS')
+check('binding: an explicit retarget makes a new target version, and runs on it are then accepted', r.returncode == 0 and tg.get('version') == 2 and tg.get('snapshot') == later and r2.returncode == 0, r2)
+shutil.rmtree(T, ignore_errors=True)
+# r12 #3: an unsupported or missing binding fails closed; it never downgrades a new batch to legacy
+T, pre, snap = bound_repo()
+m = json.load(open(os.path.join(T, 'runs', 'bS.json'))); m['binding'] = 'snapshot-v1-typo'; json.dump(m, open(os.path.join(T, 'runs', 'bS.json'), 'w'))
+git(T, 'add', '-A'); git(T, 'commit', '-qm', 'typo')
+runfile(T, 'bS', 1, [{'log_line': 2, 'verdict': 'correct'}, {'log_line': 3, 'verdict': 'correct'}]); runfile(T, 'bS', 2, [{'log_line': 2, 'verdict': 'correct'}, {'log_line': 3, 'verdict': 'correct'}])
+r = batch(T, 'vmerge', 'bS')
+check('binding (r12 #3): vmerge refuses an unsupported binding value', r.returncode != 0 and 'unsupported binding' in r.stdout, r)
+r, rb = audit_rb(T)
+check('binding (r12 #3): audit fails an unsupported binding value instead of reporting legacy', r.returncode != 0 and rb.get('ok') is False and 'unsupported binding' in ' '.join(rb.get('problems', [])), r)
+m.pop('binding'); json.dump(m, open(os.path.join(T, 'runs', 'bS.json'), 'w')); r, rb = audit_rb(T)
+check('binding: a new batch whose manifest declares no binding fails closed', rb.get('ok') is False and 'not a known legacy batch' in ' '.join(rb.get('problems', [])), r)
+os.remove(os.path.join(T, 'runs', 'bS.json')); r, rb = audit_rb(T)
+check('binding: a new batch with no manifest fails closed', rb.get('ok') is False, r)
 shutil.rmtree(T, ignore_errors=True)
 T = repo(LOG); git(T, 'commit', '-q', '--allow-empty', '-m', 'bX: ingest 1 sources'); runfile(T, 'bX', 1, OK1); runfile(T, 'bX', 2, OK1)
 r = batch(T, 'vmerge', 'bX'); out = json.loads(r.stdout) if r.returncode == 0 else {}
-check('a legacy batch (no snapshot-v1) still merges and says its binding is legacy', r.returncode == 0 and out.get('binding', '').startswith('legacy'), r)
+check('a known legacy batch still merges and says its binding is legacy', r.returncode == 0 and out.get('binding', '').startswith('legacy'), r)
 shutil.rmtree(T, ignore_errors=True)
 # --- item 7: audit checks commits, verifier coverage, merged file, fixgap and lint
 T = repo(LOG)
