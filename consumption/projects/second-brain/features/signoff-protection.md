@@ -23,3 +23,4 @@ A copy of the sign-off state lets code fail any change to a signed statement. Ag
 - 2026-11-18 r1: re-modelled as built: reword is now a lint error; rewording proposals (propose.py, batch pull) and per-round sign-off pull added
 - 2026-11-22 r: propagate-invalidation partial to met: attached evidence and applies lines now flagged
 - 2026-11-22 r: drop-stale-before-exposure: failed pull now stops the run; stays partial
+- 2026-11-25: batch pull replaces the sign-off cache and proposal decisions only from a complete Atlas snapshot (export.json with matching collection counts; review/atlas-pulls/README.md); a partial export is refused and changes nothing. Owner answers to question cards are pulled into review/owner-answers.jsonl and flat owner sources; withdrawals only from a complete snapshot.
