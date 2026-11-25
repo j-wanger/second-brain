@@ -23,9 +23,10 @@ A batch's repairs count as complete only when a final-state check, bound to the 
 - Agreed versus proposed: all six governing ideas are directly agreed with their current text (./sb coverage, 2026-11-25). Their home decisions (verification/4, verification/5, verification/7, agent-boundaries/6, context-engineering/5) are proposed, not agreed.
 
 ## Check runs
-- scripts/tests/test_batch.py: 142/142, exit 0, at ee44b4c9 (cases final:, r16, r17, unclear original, r12 #3, retrieval fail-closed, batch_status scope and git failure); 141/141 independently re-run by the reviewer at 9dd37676 (R22).
+- scripts/tests/test_batch.py, orchestrator's runs: 141/141, exit 0, at 9dd37676; 142/142, exit 0, at ee44b4c9 (cases final:, r16, r17, unclear original, r12 #3, retrieval fail-closed, batch_status scope and git failure).
+- Reviewer (R22), independently at 9dd37676: 140/141. The one failure was a test assertion still expecting the old batch_status scope wording; it passed in a focused rerun of that case. Not one uninterrupted 141/141 run.
 - scripts/tests/test_ingest_one.mjs: 13/13, exit 0, at 9dd37676; reviewer re-run 13/13.
-- These are fixture tests of the mechanism. No real batch has run the final stage yet.
+- All of the above are fixture tests of the mechanism. No real batch has run the final stage yet; the measured feedback this feature needs comes from E1's audit, which has not run (review/e1-runbook.md).
 
 ## Gaps
 - own-unchecked-output-compounds: the final-state verifier is the same model family as the fixer, and no real batch has run the final stage yet (E1 in review/completion-checklist.md). The measured result of that run goes back to the store as a separate retrospective own-run record, not as E1's input.
