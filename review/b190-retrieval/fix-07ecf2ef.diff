@@ -1,0 +1,65 @@
+commit 07ecf2ef1cf041cbb24960e5c8ee8d59634ba0d0
+Author: Jian Wang <jwang@Jians-MacBook-Pro.local>
+Date:   Wed Nov 25 07:55:51 2026 -0500
+
+    f-b190: verifier b190 fixes
+    
+    2 wrong fixed: mixed->evidence+ on evaluate-memory-over-time (both runs); score-definition case-to-avoid line removed and held as a store gap (stricter of two run verdicts); applies lines logged separately; 1 correct (enforce-advice-at-action-points)
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+    Claude-Session: https://claude.ai/code/session_0132anUgQYP28SY4EPmxDRH5
+
+diff --git a/concepts/state-the-score-definition.md b/concepts/state-the-score-definition.md
+index f0a6b6f3..691ac49e 100644
+--- a/concepts/state-the-score-definition.md
++++ b/concepts/state-the-score-definition.md
+@@ -13,8 +13,8 @@ Before reporting or comparing a score, write down its definition: what is counte
+ ## Implementations
+ - notes/items/gh-boyter-scc.md: a reported lines-removed measure had two written definitions in force and no script computing it; the recommended fix is one pinned definition
+ - notes/items/arxiv-org-abs-2603-24755.md: the benchmark pins its metric tool's version because rule-set changes make its verbosity score incomparable across runs
+-- sources/runs/exp-navigation.md: a count of pointers opened, 97% of them from one role's boilerplate, was cited to cut another role's delivery path after it had been rated as not measuring that path (the case to avoid)
+ 
+ ## History
+ - 2026-11-19 b169: created by the catch-all consolidation of check-the-scoring-instrument (review/consolidate/check-the-scoring-instrument.json): a definition chosen differently, not code failing silently, moves these numbers; admission rechecked
+ - 2026-11-23 b177: token-and-dollar-memory-cost-disagreed (evidence+) attached from DreamBench-SWE; statement unchanged
++- 2026-11-25 f-b190: verifier b190 (log 23635): removed the exp-navigation case-to-avoid line, which matched this idea by topic, not its claim (no two numbers were compared); held as a store gap
+diff --git a/consumption/projects/second-brain/applies.md b/consumption/projects/second-brain/applies.md
+index 9e200186..2e23664a 100644
+--- a/consumption/projects/second-brain/applies.md
++++ b/consumption/projects/second-brain/applies.md
+@@ -1,3 +1,2 @@
+ - enforce-advice-at-action-points: the one content check that matched a real, recurring ingest error (an item attached although no idea covers it) is now enforced where the item is written, as the hold action; its effect is not yet measured
+ - union-of-checkers-catches-more: a second model family (gpt-6-astra via pi) is not used as a verifier run: plain it added 0.012 over a same-family pair (exp-verifier-cross-family); with the same lenses it caught same-family misses but at 4-8 rechecked false alarms per run (exp-verifier-lens-cross-family). Revisit as an extra finder behind a cheap recheck (untested). (2026-11-19)
+-- state-the-score-definition: exp-navigation (2026-11-25): an implementer consulting the store reused a usage figure already rated as not measuring the component it cut; holding the idea did not reach use (gap, one case)
+diff --git a/evidence/one-new-correction-carried-old-records-untested.md b/evidence/one-new-correction-carried-old-records-untested.md
+index 4e4314f6..792ca3ae 100644
+--- a/evidence/one-new-correction-carried-old-records-untested.md
++++ b/evidence/one-new-correction-carried-old-records-untested.md
+@@ -2,12 +2,13 @@
+ name: One new correction carried across sessions in an emulated test; existing records went untested
+ kind: finding
+ attached_to:
+-  - {to: evaluate-memory-over-time, as: mixed}
++  - {to: evaluate-memory-over-time, as: evidence+}
+ ---
+ In one emulated three-session test of two simplified memory designs, both carried one newly saved, scoped correction into a fresh session that applied it unprompted. The test added one fact; one design left 47 existing records undelivered.
+ 
+ ## Sources
+-- sources/runs/exp-navigation.md: own run, preregistered, one run per arm; no model-based memory steps, hooks did not fire
++- sources/runs/exp-navigation.md: own run, preregistered, one run per arm; no network, no model API, hooks did not fire
+ 
+ ## History
+ - 2026-11-25 b190: created from own run exp-navigation
++- 2026-11-25 f-b190: verifier b190 (log 23633): evidence+ not mixed (the untested existing records support the evaluation rule; the carried correction is a result about the systems, not a limit on it); Sources gloss aligned with the source
+diff --git a/log.jsonl b/log.jsonl
+index 20ec87c6..44b66589 100644
+--- a/log.jsonl
++++ b/log.jsonl
+@@ -23633,3 +23633,7 @@
+ {"batch": "b190", "source": "sources/runs/exp-navigation.md", "concept": "evaluate-memory-over-time", "action": "attach", "candidates_checked": ["evaluate-memory-over-time", "write-provenance-gate", "drop-stale-before-exposure"], "why": "new finding one-new-correction-carried-old-records-untested (mixed): the multi-session test showed a new correction carried forward, but added one fact only and did not test delivery of existing records, which one design dropped", "quote": "The test added one new fact; it did not test changing, ageing out or delivering existing facts.", "store_gap": null}
+ {"batch": "b190", "source": "sources/runs/exp-navigation.md", "concept": "enforce-advice-at-action-points", "action": "attach", "candidates_checked": ["enforce-advice-at-action-points", "separate-retrieval-from-use", "state-precedence-between-instruction-files"], "why": "new finding quotable-rule-contradicted-in-one-brief (evidence+): a rule available in the rules file, and later quoted, was not applied where the brief was written", "quote": "Its session 3, which quoted rulings word for word, noticed the conflict and left the brief unchanged.", "store_gap": null}
+ {"batch": "b190", "source": "sources/runs/exp-navigation.md", "concept": "state-the-score-definition", "action": "refine", "candidates_checked": ["state-the-score-definition", "remeasure-checker-on-change"], "why": "Implementations line (the case to avoid): a figure counting one role was cited for another role after being rated as not measuring it; one unmeasured instance, so not a finding; applies lines added to nana-pi (2) and second-brain (1)", "quote": "Step 1 had already rated that figure a material error: 97% of those pointers came from builder boilerplate.", "store_gap": null}
++{"batch": "f-b190", "source": "sources/runs/exp-navigation.md", "concept": "evaluate-memory-over-time", "action": "move", "why": "verifier b190 (log 23633): one-new-correction-carried-old-records-untested moved from mixed to evidence+ (both runs: the coverage gap supports the evaluation rule and nothing limits it); Sources gloss aligned with the source", "store_gap": null}
++{"batch": "f-b190", "source": "sources/runs/exp-navigation.md", "concept": "state-the-score-definition", "action": "hold", "why": "verifier b190 (log 23635): case-to-avoid line removed from state-the-score-definition and the matching second-brain applies line removed; run 1: matched by topic, not by the idea's claim; run 2 accepted the target but found the gloss misstated; the stricter verdict applied", "store_gap": "no idea says that evidence cited for a change must measure the component being changed; one own-run case, labelled as interpretation in the source"}
++{"batch": "f-b190", "source": "sources/runs/exp-navigation.md", "concept": "evaluate-memory-over-time", "action": "refine", "why": "verifier b190 (log 23635): applies line only, logged on its own: consumption/projects/nana-pi/applies.md (a reduction must also test delivery of existing records)", "store_gap": null}
++{"batch": "f-b190", "source": "sources/runs/exp-navigation.md", "concept": "enforce-advice-at-action-points", "action": "refine", "why": "verifier b190 (log 23635): applies line only, logged on its own: consumption/projects/nana-pi/applies.md (rulings are not checked where briefs are written)", "store_gap": null}
