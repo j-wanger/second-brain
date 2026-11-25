@@ -58,3 +58,6 @@ Cumulative top-level calls so far: 16.
 
 ## Limits
 One checkpoint, one case, an emulated seat (agent sessions given the arm's delivery, not the owner's live pi or Claude Code sessions), a fixture instead of the owner's real store. Case evidence about memory-delivery design. It does not show by itself that Second Brain helps navigate product evolution.
+
+## Amendment 1 (2026-11-24, before any run)
+The 17 fixture entries come to about 4,450 characters of owner words, over the existing 4,000-character startup budget. Dropping whole entries from the end would make the preload a selection S does not have; raising the budget would change the product constraint the plans relied on. Rule adopted instead (content-blind, fixed now): the preload carries every non-struck entry as date, source and scope plus the excerpt's opening words, each excerpt truncated to the same per-entry character allowance so the bundle fits 4,000 with the pointer list, ending "… (full entry: nana-knowledge query "<entry tag>")". The full entries stay searchable exactly as in S. This matches the plan's own shape (small trusted preload, search for the rest).
