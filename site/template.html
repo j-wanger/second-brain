@@ -266,6 +266,8 @@ document.getElementById('built').textContent = 'built ' + DATA.built;
 // ---------- state (consumption layer) ----------
 let STATE = {}; let db = null; let canWrite = false; let userId = null; let stateNote = 'Connecting to your sign-off store…';
 const skey = n => n.sk || n.slug;
+// database ids cannot contain '/', which separates path segments; decision keys (decision:<theme>/<n>) are stored with '~'
+const dbId = k => String(k).replace(/\//g, '~'), fromDbId = id => String(id).replace(/~/g, '/');
 let DEC = {};
 const pendingProps = slug => (DATA.proposals || []).filter(p => (!slug || p.concept === slug) && !DEC[p.id]);
 // Decisions (FRAMEWORK 8d): agreeing a decision vouches for the ideas filed under it, and for the evidence and
@@ -298,7 +300,7 @@ async function setState(n, k) {
   if (doc) STATE[key] = doc; else delete STATE[key];
   renderAll();
   if (!db) return;
-  try { const ref = db.collection('state').doc(key); doc ? await ref.set(doc) : await ref.delete(); }
+  try { const ref = db.collection('state').doc(dbId(key)); doc ? await ref.set(doc) : await ref.delete(); }
   catch (e) { if (prev) STATE[key] = prev; else delete STATE[key]; stateNote = 'Could not save: ' + (e.message || e.code); renderAll(); }
 }
 (async () => {
@@ -312,7 +314,7 @@ async function setState(n, k) {
     db.collection('proposals').onSnapshot(snap => { DEC = {}; snap.docs.forEach(d => { DEC[d.id] = d.data(); }); renderAll(); }, () => {});
     db.collection('state').onSnapshot(snap => {
       clearTimeout(timer); STATE = {};
-      snap.docs.forEach(d => { STATE[d.id] = d.data(); });
+      snap.docs.forEach(d => { STATE[fromDbId(d.id)] = d.data(); });
       stateNote = canWrite ? '' : 'Read-only: only the owner can sign off.';
       renderAll();
     }, e => { clearTimeout(timer); stateNote = 'Sign-off store error: ' + e.message; renderSheet(); });
@@ -615,7 +617,7 @@ function renderSheet() {
     const under = attachedUnder.get(n.id) || [];
     const cls = n.type === 'idea' ? (n.cls === 'metric' ? 'evaluation idea' : 'idea') : n.type;
     h = `<div class="chips"><span class="chip">${esc(cls)}</span>${n.new ? `<span class="chip">new in ${esc(n.new)}</span>` : ''}
-        ${n.intent && n.intent !== 'kept' ? `<span class="chip warn">intent ${esc(n.intent)}</span>` : ''}${n.framing ? '<span class="chip warn">source framing</span>' : ''}${n.vstate === 'wrong' ? '<span class="chip warn" title="The latest verifier judgment of a change to this item says the change was wrong, and no repair has been recorded yet.">verifier: wrong, unrepaired</span>' : n.vstate === 'unclear' ? '<span class="chip warn" title="The latest verifier judgment could not settle whether the change was right; it stays unresolved until a person or a source settles it.">verifier: unclear</span>' : n.vstate === 'repair_failed' ? '<span class="chip warn" title="A repair was recorded, and the final-state check judged it not resolved.">repair failed final check</span>' : n.vstate === 'repair_recorded' ? `<span class="chip" title="${esc(n.vstatus || 'A repair was recorded; its final state has not been verified.')}">repair recorded, not verified</span>` : n.vstate === 'repair_confirmed' ? '<span class="chip" title="At this build, the final-state check confirmed this batch\'s repairs at the pinned final commit and found no later change. Not a full audit: lint and fixgap run only in ./sb batch audit.">repair confirmed</span>' : ''}
+        ${n.intent && n.intent !== 'kept' ? `<span class="chip warn">intent ${esc(n.intent)}</span>` : ''}${n.framing ? '<span class="chip warn">source framing</span>' : ''}${n.vstate === 'wrong' ? '<span class="chip warn" title="The latest verifier judgment of a change to this item says the change was wrong, and no repair has been recorded yet.">verifier: wrong, unrepaired</span>' : n.vstate === 'unclear' ? '<span class="chip warn" title="The latest verifier judgment could not settle whether the change was right; it stays unresolved until a person or a source settles it.">verifier: unclear</span>' : n.vstate === 'repair_failed' ? '<span class="chip warn" title="A repair was recorded, and the final-state check judged it not resolved.">repair failed final check</span>' : n.vstate === 'repair_recorded' ? `<span class="chip" title="${esc(n.vstatus || 'A repair was recorded; its final state has not been verified.')}">repair recorded, not verified</span>` : n.vstate === 'repair_confirmed' ? '<span class="chip" title="At this build, the final-state check confirmed this batch\'s repairs at the pinned final commit and found no later change. Not a full audit: lint, fixgap and retrieval packets run only in ./sb batch audit, not at build.">repair confirmed</span>' : ''}
         ${(() => { const st = stateOf(n), s = st.k; return s === 'proposed' ? '' : `<span class="chip ${s === 'agreed' ? 'agreed' : 'read'}">${st.covered ? 'agreed via decision' : s}</span>`; })()}${n.slug && pendingProps(n.slug).length ? '<span class="chip warn">rewording proposed</span>' : ''}${(n.reread || []).length && stateOf(n).k === 'agreed' ? '<span class="chip warn">re-read suggested</span>' : ''}</div>
       <h2>${esc(n.label)}</h2><p class="statement">${esc(n.statement)}</p>
       ${n.problem ? `<p class="problem">${esc(n.problem)}</p>` : ''}
@@ -800,6 +802,16 @@ function renderThemes() {
 }
 // ---------- questions: owner question cards (review/owner-questions.json); an answer is db doc q:<id> in the state collection ----------
 const qDraft = {};  // unsent notes survive re-renders
+// what the owner answered, in the card's wording at answer time when it was saved with the answer (a.card);
+// an answer to an earlier version of the card says so; legacy answers say their original wording was not captured
+function answerText(q, a, ch) {
+  const when = a.at ? ' on ' + esc(String(a.at).slice(0, 10)) : '', note = a.note ? '. Note: ' + esc(a.note) : '';
+  if (a.card) {
+    const changed = (a.card.question || '') !== (q.question || '') || (ch ? ch.label : '') !== (a.card.option || '');
+    return `Answered ${esc(a.answer)}: ${esc(a.card.option || '')}${when}${note}` + (changed ? `<span class="qold" data-qold> This answers an earlier version of the card: “${esc(a.card.question || '')}”. The card has been reworded since; the current wording above is not what you saw.</span>` : '');
+  }
+  return `Answered ${esc(ch ? ch.key + ': ' + ch.label : a.answer)}${when}${note}<span class="qold" data-qlegacy> (The card's wording when you answered was not captured; the option is shown in today's wording.)</span>`;
+}
 function renderQuestions() {
   const el = document.getElementById('reader'); const y = el.scrollTop; const dis = (db && !canWrite) ? 'disabled' : '';
   const themeName = s => (THEMES.find(t => t.slug === s) || {}).name || s;
@@ -810,7 +822,7 @@ function renderQuestions() {
       <h2>${esc(q.question)}</h2>${q.context ? `<p class="ctx">${esc(q.context)}</p>` : ''}
       ${(q.options || []).map(o => `<button class="qopt${a && a.answer === o.key ? ' chosen' : ''}" data-qans="${esc(o.key)}" ${dis}><span class="k">${esc(o.key)}</span>${esc(o.label)}${o.recommended ? '<span class="rec">recommended</span>' : ''}${o.recommended && o.why ? `<span class="why">${esc(o.why)}</span>` : ''}</button>`).join('')}
       <textarea data-qnote placeholder="Optional note with your answer" aria-label="Note" ${dis}>${esc(qDraft[q.id] ?? (a && a.note) ?? '')}</textarea>
-      ${a ? `<div class="ans">Answered ${esc(ch ? ch.key + ': ' + ch.label : a.answer)}${a.at ? ' on ' + esc(String(a.at).slice(0, 10)) : ''}${a.note ? '. Note: ' + esc(a.note) : ''}</div><button class="back" data-qreset ${dis}>Withdraw answer</button>` : ''}
+      ${a ? `<div class="ans">${answerText(q, a, ch)}</div><button class="back" data-qreset ${dis}>Withdraw answer</button>` : ''}
     </section>`; };
   const closed = DATA.questionsClosed || [];
   el.innerHTML = `<article><h1>Questions</h1><p class="lede">${open.length ? `${open.length} open question${open.length > 1 ? 's' : ''} for you.` : 'No open questions.'} Pick an option; the note is optional. Answers are saved to your sign-off store and pulled into the store as owner sources.</p>
@@ -827,7 +839,10 @@ function renderQuestions() {
 }
 async function answerQuestion(q, key, note) {
   const k = 'q:' + q.id, prev = STATE[k];
-  const doc = key ? { answer: key, note: (note || '').trim(), at: new Date().toISOString(), by: userId } : null;
+  // the card as shown when answered travels with the answer, so its meaning does not depend on later edits to the card
+  const opt = key ? (q.options || []).find(o => o.key === key) : null;
+  const doc = key ? { answer: key, note: (note || '').trim(), at: new Date().toISOString(), by: userId,
+    card: { question: q.question || '', option: opt ? opt.label : '', options: (q.options || []).map(o => ({ key: o.key, label: o.label })) } } : null;
   if (doc) STATE[k] = doc; else delete STATE[k];
   delete qDraft[q.id]; renderAll();
   if (!db) return;

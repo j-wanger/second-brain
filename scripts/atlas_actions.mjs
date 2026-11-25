@@ -14,17 +14,19 @@ const shots = args.includes('--shots') ? args[args.indexOf('--shots') + 1] : nul
 const openingShots = args.includes('--opening-shots') ? args[args.indexOf('--opening-shots') + 1] : null; if (openingShots) fs.mkdirSync(openingShots, { recursive: true });
 const FAILDIR = path.join(process.env.TMPDIR || '/tmp', 'atlas-fail'); fs.mkdirSync(FAILDIR, { recursive: true });
 const agreed = fs.readFileSync(path.join(ROOT, 'consumption/agreed.json'), 'utf8');
+// the mock database holds what the live one would: sign-offs under database ids ('/' stored as '~') and the owner's proposal decisions
+const decided = fs.existsSync(path.join(ROOT, 'review/proposal-decisions.json')) ? fs.readFileSync(path.join(ROOT, 'review/proposal-decisions.json'), 'utf8') : '{}';
 
 const MOCK = `(() => {
   const seed = ${agreed};
-  const store = { state: Object.assign({}, seed), proposals: {} }; const subs = { state: [], proposals: [] };
+  const store = { state: Object.fromEntries(Object.entries(seed).map(([k, v]) => [k.split('/').join('~'), v])), proposals: Object.assign({}, ${decided}) }; const subs = { state: [], proposals: [] };
   window.__writes = []; window.__store = store;
   const snap = c => ({ docs: Object.entries(store[c]).map(([id, v]) => ({ id, data: () => v })) });
   const fire = c => subs[c].forEach(cb => setTimeout(() => cb(snap(c)), 0));
   const db = { collection: c => ({
     onSnapshot: (cb) => { (subs[c] = subs[c] || []).push(cb); setTimeout(() => cb(snap(c)), 0); return () => {}; },
-    doc: id => ({ set: async v => { window.__writes.push([c, id, v && (v.state || v.decision || v.answer)]); (store[c] = store[c] || {})[id] = v; fire(c); },
-                  delete: async () => { window.__writes.push([c, id, 'deleted']); delete store[c][id]; fire(c); } }) }) };
+    doc: id => { if (String(id).includes('/')) throw new Error('invalid document id (contains /): ' + id); return ({ set: async v => { window.__writes.push([c, id, v && (v.state || v.decision || v.answer)]); (store[c] = store[c] || {})[id] = v; fire(c); },
+                  delete: async () => { window.__writes.push([c, id, 'deleted']); delete store[c][id]; fire(c); } }); } }) };
   window.claude = { use: async name => name === 'db' ? db : name === 'user' ? { isOwner: () => true, canEdit: () => true, id: async () => 'owner-test' } : null };
 })();`;
 
@@ -174,6 +176,19 @@ async function run(label, viewport, colorMode) {
     await page.evaluate(() => { openTheme = null; openDecision = null; openQuestion = null; });  // later checks expect the theme list
     return c !== q[0] ? `Next from the last item opened ${c}, expected ${q[0]}` : '';
   });
+  await check('an answer saved with an older card shows that card, not today\'s wording; a legacy answer says its wording was not captured', async () => {
+    const r = await page.evaluate(() => {
+      const q = QUESTIONS[0], q2 = QUESTIONS[1]; const keep = [STATE['q:' + q.id], STATE['q:' + q2.id]];
+      STATE['q:' + q.id] = { answer: q.options[0].key, note: '', at: '2026-11-20T00:00:00Z', by: 'owner-test',
+        card: { question: 'An older question text', option: 'An older option label', options: [{ key: q.options[0].key, label: 'An older option label' }] } };
+      STATE['q:' + q2.id] = { answer: q2.options[0].key, note: '', at: '2026-11-20T00:00:00Z', by: 'owner-test' };
+      pickView('questions'); const c1 = document.querySelector(`#reader .qcard[data-qid="${q.id}"] .ans`), c2 = document.querySelector(`#reader .qcard[data-qid="${q2.id}"] .ans`);
+      const out = { t1: c1 && c1.textContent, old: !!(c1 && c1.querySelector('[data-qold]')), t2: c2 && c2.textContent, legacy: !!(c2 && c2.querySelector('[data-qlegacy]')), today: q.options[0].label };
+      [STATE['q:' + q.id], STATE['q:' + q2.id]] = keep; for (const k of ['q:' + q.id, 'q:' + q2.id]) if (STATE[k] === undefined) delete STATE[k]; renderAll(); return out; });
+    if (!r.t1 || !r.t1.includes('An older option label') || r.t1.includes(r.today) || !r.old) return 'older card answer reads: ' + r.t1;
+    if (!r.legacy || !/not captured/.test(r.t2 || '')) return 'legacy answer reads: ' + r.t2;
+    return '';
+  });
   await check('answering a question stores q:<id> and leaves the queue', async () => {
     const qid = await page.evaluate(() => (queue().find(x => x.kind === 'question') || {}).id); if (!qid) return 'no open question';
     await page.evaluate(id => openItem(id), qid); await page.waitForTimeout(300);
@@ -274,6 +289,21 @@ async function run(label, viewport, colorMode) {
     const k0 = await page.evaluate(() => d3.zoomTransform(svg.node()).k); await act(page.locator('#zin')); await page.waitForTimeout(400);
     const k1 = await page.evaluate(() => d3.zoomTransform(svg.node()).k); await act(page.locator('#zfit')); await page.waitForTimeout(800);
     return k1 <= k0 ? 'zoom in did not zoom' : '';
+  });
+  await check('agreeing a decision stores it under a db id with ~ for / and reads it back under decision:<theme>/<n>', async () => {
+    const r = await page.evaluate(async () => {
+      const d = DECISIONS.find(x => x.id.includes('/')); const key = skey(d); const prev = STATE[key];
+      await setState(d, 'agreed'); const raw = Object.keys(window.__store.state).filter(k => k.startsWith('decision:'));
+      const out = { key, stored: raw.includes(key.split('/').join('~')), slashStored: raw.includes(key), st: STATE[key] && STATE[key].state, text: STATE[key] && STATE[key].statement === d.statement };
+      await setState(d, prev ? prev.state : 'proposed'); return out; });
+    if (!r.stored || r.slashStored) return 'db ids: ' + JSON.stringify(r);
+    return r.st !== 'agreed' || !r.text ? 'read back ' + JSON.stringify(r) : '';
+  });
+  await check('the page\'s sign-off state equals the process\'s effective coverage (scripts/coverage.py) for every idea, evidence and technique', async () => {
+    const r = await page.evaluate(() => { const bad = []; let n = 0;
+      for (const x of nodes) { if (!x.cov) continue; n++; const k = stateOf(x).k; if (k !== x.cov) bad.push(`${x.slug}: page ${k}, process ${x.cov}`); }
+      return { n, bad: bad.slice(0, 5), nb: bad.length }; });
+    return !r.n ? 'no coverage values in the build' : r.nb ? `${r.nb} of ${r.n} differ: ${r.bad.join('; ')}` : '';
   });
   await check('Themes view: open a theme, sign it, back', async () => {
     await act(page.locator('#vThemes')); if ((await g()).view !== 'themes') return 'Themes button did not switch';

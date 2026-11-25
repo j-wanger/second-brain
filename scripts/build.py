@@ -58,6 +58,10 @@ for f in sorted(x for x in glob.glob(P('review', 'verify-*.jsonl')) if not re.se
         if n is not None: n.setdefault('verify', []).append({k: v.get(k) for k in ('batch', 'action', 'verdict', 'failure', 'should_be', 'why', 'log_line')})
 fixed = {(x.get('concept'), x['batch'][2:]) for x in log() if str(x.get('batch', '')).startswith('f-')}
 import completion; _rs = {}
+import coverage as _cov  # effective sign-off coverage (existing owner rule), the process's view; the page computes its own and a page test compares them
+_C = _cov.Coverage()
+for _n in nodes.values():
+    if _n.get('type') in ('idea', 'evidence', 'technique') and _n.get('slug') in _C.items: _n['cov'] = _C.of(_n['slug'])['effective']
 def repair_status(b):
     if b not in _rs: _rs[b] = completion.batch_status(b)
     return _rs[b]
