@@ -641,6 +641,15 @@ check('retrieval: retarget to the commit with the compact line succeeds', rt.ret
 r = batch(T, 'retrieval', 'bR'); pk = sorted(os.listdir(os.path.join(T, 'review', 'retrieval', 'bR')))
 check('retrieval: compact JSON rows count, and an attach line naming the evidence slug gets its packet', r.returncode == 0 and 'L5-cached-plan-cut-cost.txt' in pk, r)
 shutil.rmtree(T, ignore_errors=True)
+# open: the preregistered manifest records today, the active single-batch path, its file hashes and snapshot-v1 + packets-v1
+T = repo([{'batch': 'b0', 'action': 'none'}]); os.makedirs(os.path.join(T, 'sources', 'runs')); open(os.path.join(T, 'sources', 'runs', 'x.md'), 'w').write('---\ntype: run\n---\nbody\n')
+git(T, 'add', '-A'); git(T, 'commit', '-qm', 'src'); r = batch(T, 'open', 'bO', 'sources/runs/x.md', SB_NO_SANDBOX='1')
+m = json.load(open(os.path.join(T, 'runs', 'bO.json'))) if os.path.exists(os.path.join(T, 'runs', 'bO.json')) else {}
+import datetime as _dt
+check('open: manifest has today, the single-batch mode, completion.py among its hashes, snapshot-v1 and packets-v1, and says the sources were named',
+      r.returncode == 0 and m.get('created') == _dt.date.today().isoformat() and m['harness']['mode'].startswith('single') and 'scripts/completion.py' in m['harness']['sha256']
+      and m.get('binding') == 'snapshot-v1' and m.get('retrieval') == 'packets-v1' and m.get('selection') == 'named on the command line', r)
+shutil.rmtree(T, ignore_errors=True)
 # r12 #3: an unsupported or missing binding fails closed; it never downgrades a new batch to legacy
 T, pre, snap = bound_repo()
 m = json.load(open(os.path.join(T, 'runs', 'bS.json'))); m['binding'] = 'snapshot-v1-typo'; json.dump(m, open(os.path.join(T, 'runs', 'bS.json'), 'w'))

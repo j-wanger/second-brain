@@ -187,10 +187,11 @@ if cmd == 'open':
     srcs = sys.argv[3:] or next(b['sources'] for b in json.load(open(P('runs', 'plan.json'))) if b['id'] == B)
     missing = [s for s in srcs if note_text(s) is None]
     if missing: sys.exit(f'sources not found: {missing}')
-    harness = {f: sha(f) for f in ('PROCESS.md', 'EXTRACT.md', 'VERIFY.md', 'FIX.md', 'scripts/lint.py', 'scripts/batch.py', 'scripts/store.py', 'scripts/workflows/lanes-ingest.js')}
-    m = {'batch': B, 'created': '2026-11-16', 'process': f'PROCESS.md sha256:{harness["PROCESS.md"]}; EXTRACT.md two-stage',
-         'harness': {'mode': os.environ.get('SB_MODE', 'lanes'), 'model': os.environ.get('SB_MODEL', 'claude-opus-5-5 (inherited)'), 'sha256': harness},
-         'selection': 'remaining coverage.jsonl notes, verdict not skip, ordered by relevance then verdict',
+    harness = {f: sha(f) for f in ('PROCESS.md', 'EXTRACT.md', 'VERIFY.md', 'FIX.md', 'scripts/lint.py', 'scripts/batch.py', 'scripts/store.py',
+                                   'scripts/completion.py', 'scripts/find.py', 'review/workflows/ingest-one.js') if os.path.exists(P(f))}
+    m = {'batch': B, 'created': TODAY, 'process': f'PROCESS.md sha256:{harness.get("PROCESS.md")}; EXTRACT.md two-stage',
+         'harness': {'mode': os.environ.get('SB_MODE', 'single (review/workflows/ingest-one.js)'), 'model': os.environ.get('SB_MODEL', 'claude-opus-5-5 (inherited)'), 'sha256': harness},
+         'selection': os.environ.get('SB_SELECTION') or ('named on the command line' if sys.argv[3:] else 'runs/plan.json entry for this batch'),
          'start_commit': sh('git', 'rev-parse', 'HEAD').stdout.strip(), 'binding': 'snapshot-v1', 'retrieval': 'packets-v1', 'sources': srcs}
     json.dump(m, open(mp, 'w'), indent=1); open(mp, 'a').write('\n')
     print(B, 'opened at', commit([f'runs/{B}.json'], f'{B}: preregister {len(srcs)} sources'))
