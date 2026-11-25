@@ -1,6 +1,6 @@
 # Second brain: progress and framework
 
-Started 2026-11-15; this is the dated design record, including later owner rulings and unresolved proposals. The store and tools are now built. Read `HANDOFF.md` for current operational status and `consumption/README.md` for applying the brain to a project; older next steps below describe their original stage.
+Started 2026-11-15; this is the dated design record, including later owner rulings and unresolved proposals. The store and tools are built. The nine Atlas answers of 25 November have been applied, and the amended real batch b191 passed its independently reproduced audit; this does not resolve every historical proposal below. Read `HANDOFF.md` for current operational status and `consumption/README.md` for applying the brain to a project; older next steps below describe their original stage.
 
 Each item is marked by how firm it is:
 
