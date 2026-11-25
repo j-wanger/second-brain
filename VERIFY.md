@@ -52,10 +52,10 @@ End with a short report: counts by verdict and failure, the three most important
 
 ## Final-state check (after the fix; batches opened with revision binding)
 
-A separate, later stage. `./sb batch fix` pins the repaired commit as the final target in `review/targets/<B>.final.json`, with its list of `obligations`: every finding the merged verdicts judged wrong (a log line, or a missed item), with its `should_be` and, where the runs differed, `should_be_by_run`. The ingest review target (`review/targets/<B>.json`) and its history stay as they were.
+A separate, later stage. `./sb batch fix` pins the repaired commit as the final target in `review/targets/<B>.final.json`, with its list of `obligations`. They are recomputed by `./sb batch audit`, never taken on trust: every finding the merged verdicts judged wrong (a log line, or a missed item), with its `should_be` and, where the runs differed, `should_be_by_run`; and every content file that differs between the ingest review target and the final target (`change:<path>`: repaired, created, moved or deleted, including changes made while settling an unclear finding). The ingest review target (`review/targets/<B>.json`) and its history stay as they were.
 
 You judge the repaired state, not the original decisions. For each obligation: read the files as of the final target (`git show <final>:<path>`), the batch's fix lines in `log.jsonl` (`"batch": "f-<B>"`; they say which suggestion the fixer followed and why), and the source note. Decide:
-- `resolved`: the final files do what the finding required, and the source supports the result;
+- `resolved`: the final files do what the finding required, and the source supports the result; for a `change:<path>` obligation, the change serves a finding or a settled unclear one, the source supports it, and it breaks nothing it touches;
 - `not_resolved`: they do not, or the fix introduced a new error (say which);
 - `unclear`: the source does not settle it; say what would.
 
@@ -65,4 +65,4 @@ Write one JSON line per obligation to `review/verify-<B>.final.jsonl`:
 
 `{"obligation": "<id from the final target>", "verdict": "resolved|not_resolved|unclear", "snapshot": "<the final target's full hash>", "suggestions": "<only where should_be_by_run exists>", "quote": "<verbatim from the file or source that settles it>", "why": "<one sentence>"}`
 
-`./sb batch audit` reports the batch as complete only when every obligation is judged `resolved` at exactly the final target and none of the judged files has changed since. Otherwise it says whether the repairs are recorded but not verified, failed, unsettled (for a person) or stale.
+`./sb batch audit` reports the batch as complete only when every obligation is judged `resolved` at exactly the final target and none of the obligation paths differs from the final target in later commits, the index or the working tree. Otherwise it says whether the repairs are recorded but not verified, failed, unsettled (for a person) or stale.

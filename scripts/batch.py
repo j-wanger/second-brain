@@ -145,9 +145,14 @@ def pin_target(B, C, how, why='', name=None, extra=None):
          'set_by': how, **(extra or {}), 'history': hist + [{'version': (old or {}).get('version', 0) + 1, 'snapshot': C, 'set_by': how, 'why': why, 'date': TODAY}]}
     json.dump(t, open(f, 'w'), indent=1); open(f, 'a').write('\n')
     return t, commit([f'review/targets/{name}.json'], f'{B}: {"final" if name != B else "review"} target v{t["version"]} = {C[:12]} ({how})')
-def obligations(B):
-    """What the fix had to do: every merged row judged wrong (a material line, or a missed item), with every run's
-    suggestion. Read from the merged file, whose integrity audit checks against the runs."""
+CONTENT = [p for p in STORE if p not in ('log.jsonl', 'INDEX.md', 'MAP.md')]  # store paths a repair can change (generated files excluded)
+def obligations(B, S=None, F=None):
+    """The trusted expected obligations of the repair stage, recomputed, never read from a self-reported list:
+    (1) every merged row judged wrong (a material line or a missed item), with every run's suggestion, from the merged file
+    whose integrity audit checks against the runs; (2) with S (the pinned ingest review target) and F (the final target),
+    every content path that differs between them (added, modified, deleted or renamed), so that any repaired, created,
+    moved or deleted output and any change made while settling an unclear finding is judged in the final state.
+    Returns None when the merged file is missing or unreadable."""
     try: rows = [json.loads(l) for l in open(P('review', f'verify-{B}.jsonl')) if l.strip()]
     except (OSError, ValueError): return None
     out, m = [], 0
@@ -158,21 +163,49 @@ def obligations(B):
         else: continue
         out.append({'id': oid, 'log_line': v.get('log_line'), 'concept': v.get('concept'), 'failure': v.get('failure'), 'should_be': v.get('should_be'),
                     'should_be_by_run': v.get('should_be_by_run'), 'judged_file': (v.get('judged') or {}).get('file')})
+    if S and F:
+        for l in sh('git', 'diff', '--name-status', '--no-renames', S, F, '--', *CONTENT).stdout.split('\n'):
+            if not l.strip(): continue
+            st, path = l.split('\t', 1)
+            blob = sh('git', 'rev-parse', f'{F}:{path}', check=False).stdout.strip() if st[0] != 'D' else None
+            out.append({'id': f'change:{path}', 'path': path, 'status': st[0], 'blob': blob})
     return out
+def obligation_paths(obs):
+    return sorted({o['path'] for o in obs if o.get('path')} | {o['judged_file'] for o in obs if o.get('judged_file')})
+def fresh(F, paths):
+    """Paths whose bytes differ from the final target F: in HEAD, in the index or in the working tree (absent counts)."""
+    if not paths: return []
+    bad = set()
+    for p in paths:
+        a = sh('git', 'rev-parse', f'{F}:{p}', check=False).stdout.strip() if sh('git', 'cat-file', '-e', f'{F}:{p}', check=False).returncode == 0 else None
+        h = sh('git', 'rev-parse', f'HEAD:{p}', check=False).stdout.strip() if sh('git', 'cat-file', '-e', f'HEAD:{p}', check=False).returncode == 0 else None
+        if a != h: bad.add(p)
+    for l in sh('git', 'status', '--porcelain', '--untracked-files=all', '--', *paths).stdout.split('\n'):
+        if l.strip(): bad.add(l[3:].split(' -> ')[-1])
+    return sorted(bad)
 FINAL_VERDICTS = {'resolved', 'not_resolved', 'unclear'}
 def final_check(B):
     """Completion of the repair stage (snapshot-v1): 'confirmed' only when the final target pins a commit that holds the fix,
     a final verifier judged every obligation at exactly that commit as resolved, and no judged file changed since.
     Otherwise the repair is recorded but its result is not confirmed, and the status says why."""
-    t = target(B, f'{B}.final')
+    t = target(B, f'{B}.final'); it = target(B)
     if not t: return {'status': 'repairs not recorded as a final target (run ./sb batch fix)', 'confirmed': False}
-    F, obs = t['snapshot'], t.get('obligations') or []
-    res = {'final_target': F, 'final_version': t.get('version'), 'obligations': len(obs)}
+    if not it: return {'status': 'no pinned ingest review target, so the repair delta cannot be computed', 'confirmed': False}
+    F = t['snapshot']; res = {'final_target': F, 'final_version': t.get('version')}
+    if not isinstance(t.get('obligations'), list): return {**res, 'status': 'final target has no obligations list (malformed)', 'confirmed': False}
     fx = [l for l in open(P('log.jsonl')) if f'"batch": "f-{B}"' in l]
     then = sh('git', 'show', f'{F}:log.jsonl', check=False).stdout
     if sh('git', 'merge-base', '--is-ancestor', F, 'HEAD', check=False).returncode or any(l.rstrip('\n') not in then for l in fx):
         return {**res, 'status': 'final target does not hold the current fix lines (re-run ./sb batch fix)', 'confirmed': False}
-    if not obs: return {**res, 'status': 'confirmed (no wrong or missed findings to repair)', 'confirmed': True}
+    exp = obligations(B, it['snapshot'], F)
+    if exp is None: return {**res, 'status': 'merged verdicts unreadable, so the expected obligations cannot be computed', 'confirmed': False}
+    key = lambda o: json.dumps(o, sort_keys=True)
+    if sorted(map(key, exp)) != sorted(map(key, t['obligations'])):
+        ids = lambda xs: sorted(o.get('id', '?') for o in xs)
+        return {**res, 'status': 'the final target\'s obligations do not match those recomputed from the verdicts and the repair delta',
+                'expected': ids(exp), 'recorded': ids(t['obligations']), 'confirmed': False}
+    obs = exp; res['obligations'] = len(obs)
+    if not obs: return {**res, 'status': 'confirmed (no wrong or missed findings and no content change to repair)', 'confirmed': True}
     try: rows = [json.loads(l) for l in open(P('review', f'verify-{B}.final.jsonl')) if l.strip()]
     except OSError: return {**res, 'status': 'repairs recorded; final state not verified (no review/verify-B.final.jsonl)', 'confirmed': False}
     except ValueError: return {**res, 'status': 'final verification file unreadable', 'confirmed': False}
@@ -186,7 +219,7 @@ def final_check(B):
     multi = {o['id'] for o in obs if o.get('should_be_by_run')}
     probs += [f'{v.get("obligation")}: the runs suggested different repairs; say which were applied or why one was not (suggestions)' for v in rows if v.get('obligation') in multi and not v.get('suggestions')]
     if probs: return {**res, 'status': 'final verification incomplete or not bound to the final target', 'problems': probs[:20], 'confirmed': False}
-    stale = sorted({o['judged_file'] for o in obs if o.get('judged_file') and sh('git', 'rev-parse', f'{F}:{o["judged_file"]}', check=False).stdout.strip() != sh('git', 'rev-parse', f'HEAD:{o["judged_file"]}', check=False).stdout.strip()})
+    stale = fresh(F, obligation_paths(obs))
     if stale: return {**res, 'status': 'stale: files changed after the final verification', 'stale_files': stale[:20], 'confirmed': False}
     bad = [v['obligation'] for v in rows if v['verdict'] == 'not_resolved']; unc = [v['obligation'] for v in rows if v['verdict'] == 'unclear']
     if bad: return {**res, 'status': 'final verification failed: repairs not resolved', 'not_resolved': bad, 'unclear': unc, 'confirmed': False}
@@ -417,8 +450,9 @@ elif cmd == 'fix':
     h = commit(STORE + [f'review/verify-{B}.jsonl'], f'f-{B}: verifier {B} fixes\n\n' + ' '.join(sys.argv[3:])[:1500] + (f'\n\nJudged files changed since verification: {", ".join(moved[:20])}' if moved else ''))
     fin = {}
     if binding_mode(B)[0] == 'snapshot-v1':  # the repaired state becomes its own target; the ingest review target is not touched
-        obs = obligations(B) or []
-        full = sh('git', 'rev-parse', 'HEAD').stdout.strip()
+        full = sh('git', 'rev-parse', 'HEAD').stdout.strip(); it = target(B)
+        obs = obligations(B, it['snapshot'], full) if it else None
+        if obs is None: sys.exit(f'fix: cannot compute the repair obligations of {B} (no pinned review target or unreadable merged verdicts); the fix commit {h} stands, no final target was pinned')
         ft, _ = pin_target(B, full, 'fix', ' '.join(sys.argv[3:])[:300], name=f'{B}.final', extra={'kind': 'final', 'obligations': obs})
         fin = {'final_snapshot': full, 'final_version': ft['version'], 'obligations': len(obs)}
     sg = signals(); print(json.dumps({'commit': h, 'lint_ok': lint.returncode == 0, 'lint': errs(lint), 'signals': sg, 'changed_since_judged': moved, **fin})); sys.exit(0 if lint.returncode == 0 and sg['ok'] else 1)
