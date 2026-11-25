@@ -6,7 +6,7 @@ import os, sys, json, shutil, subprocess, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__)); SCRIPTS = os.path.dirname(HERE)
 ENV = {**os.environ, 'GIT_AUTHOR_NAME': 't', 'GIT_AUTHOR_EMAIL': 't@t', 'GIT_COMMITTER_NAME': 't', 'GIT_COMMITTER_EMAIL': 't@t'}
 STUBS = {
-    'lint': "import os, sys\nrc = int(os.environ.get('STUB_LINT_RC', '0'))\nexp = os.environ.get('STUB_LINT_EXPECT')\nif exp is not None:\n    f = os.path.join(os.environ['SB_ROOT'], 'concepts', 'c.md'); got = open(f).read() if os.path.exists(f) else None\n    open(os.environ['STUB_LINT_LOG'], 'a').write(repr(got) + '\\n'); rc = rc or int(got != exp)\nprint('ERROR x: stub error' if rc else '', f'\\nlint: {rc} errors')\nsys.exit(rc)\n",
+    'lint': "import os, sys\nrc = int(os.environ.get('STUB_LINT_RC', '0'))\nexp = os.environ.get('STUB_LINT_EXPECT')\nif exp is not None:\n    f = os.path.join(os.environ['SB_ROOT'], 'concepts', 'c.md'); got = open(f).read() if os.path.exists(f) else None\n    open(os.environ['STUB_LINT_LOG'], 'a').write(repr(got) + '\\n'); rc = rc or int(got != exp)\nrej = os.environ.get('STUB_LINT_REJECT')\nif rej is not None:\n    f = os.path.join(os.environ['SB_ROOT'], 'concepts', 'c.md'); rc = rc or int(os.path.exists(f) and open(f).read() == rej)\nprint('ERROR x: stub error' if rc else '', f'\\nlint: {rc} errors')\nsys.exit(rc)\n",
     'index': "import os\nopen(os.path.join(os.environ['SB_ROOT'], 'INDEX.md'), 'a').write('i\\n')\nv = os.environ.get('STUB_INDEX_WRITES_C')\nif v: open(os.path.join(os.environ['SB_ROOT'], 'concepts', 'c.md'), 'w').write(v)\n",
     'fitcap': "import os, subprocess\nm = os.environ.get('STUB_MOVE_MAIN')\nif m: subprocess.run(['git', '-C', os.environ['STUB_ROOT'], 'update-ref', 'refs/heads/main', m], check=True)\n",
     'signals': "print('signals: ok')\n",
@@ -146,6 +146,42 @@ open(os.path.join(T, 'concepts_dummy'), 'w').write(''); os.makedirs(os.path.join
 r = batch(T, 'merge', 'bL'); out = last_json(r)
 check('an untracked file that differs from what the merge writes at its path refuses, main unchanged, file kept',
       r.returncode != 0 and head(T, 'main') == base and open(os.path.join(T, 'concepts', 'c.md')).read() == 'local draft\n', r)
+shutil.rmtree(T, ignore_errors=True)
+# r11 #1: merge-resume run from the repaired candidate branch refuses (the destination is never inferred from HEAD)
+T, base = lane_repo()
+c1 = last_json(batch(T, 'merge', 'bL', STUB_LINT_RC='1')).get('candidate_kept', '-')
+git(T, 'checkout', '-q', c1); open(os.path.join(T, 'concepts', 'repair.md'), 'w').write('repair\n'); git(T, 'add', '-A'); git(T, 'commit', '-qm', 'repair'); repaired = head(T)
+r = batch(T, 'merge-resume', c1)
+check('merge-resume from the candidate branch refuses, names the checkout to use, and leaves main and the candidate alone',
+      r.returncode != 0 and 'git checkout main' in (r.stdout + r.stderr) and head(T, 'main') == base and head(T, c1) == repaired, r)
+git(T, 'checkout', '-q', 'main'); r = batch(T, 'merge-resume', c1)
+check('the same resume from main then promotes exactly the repaired commit', r.returncode == 0 and head(T, 'main') == repaired, r)
+shutil.rmtree(T, ignore_errors=True)
+# --into names another destination; it must be the checked-out branch
+T, base = lane_repo()
+git(T, 'branch', 'release', base)
+r = batch(T, 'merge', 'bL', '--into', 'release')
+check('--into a branch that is not checked out refuses and changes nothing', r.returncode != 0 and head(T, 'release') == base and head(T, 'main') == base, r)
+git(T, 'checkout', '-q', 'release'); r = batch(T, 'merge', 'bL', '--into', 'release'); out = last_json(r)
+check('--into the checked-out branch promotes that branch only', r.returncode == 0 and head(T, 'release') == out.get('validated_commit') and head(T, 'main') == base, r)
+shutil.rmtree(T, ignore_errors=True)
+# r11 #2: the ref is promoted but the checkout cannot follow (index locked): a nonzero PARTIAL result, recovery state kept
+T, base = lane_repo()
+open(os.path.join(T, '.git', 'index.lock'), 'w').write('')
+r = batch(T, 'merge', 'bL'); out = last_json(r)
+check('a checkout failure after promotion exits nonzero as PARTIAL, says main moved, and keeps candidate and lane',
+      r.returncode != 0 and 'PARTIAL' in (r.stdout + r.stderr) and out.get('main_unchanged') is False and head(T, 'main') == out.get('validated_commit')
+      and git(T, 'rev-parse', '--verify', '-q', out.get('candidate_kept') or '-').returncode == 0 and git(T, 'rev-parse', '--verify', '-q', 'lane-bL').returncode == 0, r)
+os.remove(os.path.join(T, '.git', 'index.lock'))
+rec = git(T, 'read-tree', '-m', '-u', base, out.get('validated_commit', 'HEAD'))
+check('the printed recovery brings the checkout to the promoted commit', rec.returncode == 0 and os.path.exists(os.path.join(T, 'concepts', 'c.md')) and not git(T, 'status', '--porcelain', '--untracked-files=no').stdout.strip(), rec)
+shutil.rmtree(T, ignore_errors=True)
+# r11 #3: export attributes cannot hide a file from validation (the tree is written out from its blobs)
+T, base = lane_repo()
+open(os.path.join(T, '.gitattributes'), 'w').write('concepts/c.md export-ignore\n'); git(T, 'add', '-A'); git(T, 'commit', '-qm', 'attrs'); base = head(T)
+r = batch(T, 'merge', 'bL', STUB_LINT_REJECT='x\n'); out = last_json(r)
+check('an export-ignore attribute does not hide the committed file from lint: the bad content is seen and main is unchanged',
+      r.returncode != 0 and head(T, 'main') == base and out.get('lint_ok') is False, r)
 shutil.rmtree(T, ignore_errors=True)
 # --- item 7: audit checks commits, verifier coverage, merged file, fixgap and lint
 T = repo(LOG)
