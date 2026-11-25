@@ -12,3 +12,6 @@
 **Remaining estimate.** 6 scored sessions (3 arms x 2), 2 technical checks, up to 4 retries: about 12 calls, 31 cumulative, under the 50 stop. Tokens: about 6 sessions x 1.8M cache-read.
 
 **Waiting on the owner.** Two fixture questions (entries 16 and 17); runs start after the answers, since struck entries change both the index and the preload.
+
+## After checkpoint 20 (owner answered the fixture questions, 2026-11-24)
+- Calls 20-22 voided: the session-1 workflow passed a placeholder instead of the preload text to S+P, and put the requirement change in the first prompt instead of a follow-up message (amendment 3). Stopped within minutes; run copies rebuilt clean from base and S. Relaunched as separate agents with the follow-up sent as a message.

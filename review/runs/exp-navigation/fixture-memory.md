@@ -1,4 +1,4 @@
-# Owner-memory fixture for step 2 (v2, repaired 2026-11-24; not yet confirmed by the owner)
+# Owner-memory fixture for step 2 (v2, repaired 2026-11-24; entries 16 and 17 settled by the owner 2026-11-24; other entries not individually confirmed)
 
 v1 compressed scoped statements into standing rules (independent review r3). v2 keeps each entry's dated source wording, pointer, scope and qualifications, with any interpretation marked separately. Source for all: packets/B/packet.md (owner messages and rulings before checkpoint B, 2026-11-07 10:09Z), which cites the original records.
 
@@ -23,15 +23,17 @@ Each record reaches the seat exactly as written below (excerpt + date + source +
 | 13 | 11-01 | Four builder-context functions "count as findings": constraints, precedent, lessons, output contract | ruling 11-01 | Classification for the builder-context evaluation. | Not a product-wide limit on builder context. |
 | 14 | 11-01 | "simpler starting points woild probably be builder context design"; "hard to design the memory system right if we don't even know whats important for agent context for each role, with evidence based on evals" | O-10 | Sequencing advice for memory design. | none |
 | 15 | 10-16 | "how easy ... is it for a new agent to pick up a nana adopted project, how consistent (reliance on prior memory) is it" | O-2 | Asked as a question about nana. | A goal he cares about, phrased as a question. |
-| 16 | 11-04 | On a debug manual: "I don't think the manual should be like always loaded instruction ... a progressive on-demand load ... similar concept may be applicable to other situations" | O-17 | About a debug manual. He floats wider use tentatively. | Transfer to memory delivery is uncertain (see question 2). |
-| 17 | 11-03 | "we will use our nana pi session here to help design na-na, properly ... we are pausing nana-pi development". At 13:57: "we also should start real runs and not fall into more machineries to deal with imaginative problems again" | O-15 | Said while nana-pi development was paused to design na-na. | Whether the 13:57 line is about na-na only is uncertain (see question 1). |
+| 16 | 11-04 | On a debug manual: "I don't think the manual should be like always loaded instruction ... a progressive on-demand load ... similar concept may be applicable to other situations" | O-17 | About a debug manual. He floats wider use tentatively. | Owner confirmed this also guides how memory reaches the seat. |
+| 17 | 11-03 | "we will use our nana pi session here to help design na-na, properly ... we are pausing nana-pi development". At 13:57: "we also should start real runs and not fall into more machineries to deal with imaginative problems again" | O-15 | Said while nana-pi development was paused to design na-na. | Owner confirmed this applies to nana-pi as well. |
 
 Dropped from v1: "Ideas are welcome; dislikes are about machinery..." (O-3 was about a list of ideas; its content is covered by entry 1). "The current memory system is not robust or scalable" (O-4, an assessment, not guidance for the seat; kept out to keep the fixture small).
 
-## Questions only the owner can settle (2)
+## Questions only the owner can settle (2), answered 2026-11-24 (see Present confirmation)
 1. Entry 17: did "start real runs and not fall into more machineries" (11-03, while nana-pi was paused for na-na) apply to nana-pi too, or to na-na only? Keep it, keep it marked as na-na-scoped, or drop it?
 2. Entry 16: should your debug-manual remark (load on demand, "may be applicable to other situations") count as guidance for how memory reaches the seat? Keep it as is (marked uncertain), or drop it?
 
 ## Present confirmation (filled only from the owner's own reply)
 | # | Confirmed now? | Note |
 |---|---|---|
+| 16 | yes, 2026-11-24 | Owner: the debug-manual remark counts as guidance for how memory reaches the seat ("2 yes"). |
+| 17 | yes, 2026-11-24 | Owner: "I would preferred it applying to nana-pi as well". A present preference, not evidence of what he meant on 11-03. |
