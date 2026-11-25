@@ -81,7 +81,7 @@ def bundle_problem(b, rec):
     missing or malformed field: the agreement event time, the build commit, the build date, the decision rev, the items
     (each {id, kind, rev, via}, ids unique, ideas via idea|loose, others via an idea in the bundle) and the fingerprint."""
     if not isinstance(b, dict): return 'agreed without a recorded bundle'
-    if b.get('v') != BUNDLE_V: return f'unknown bundle version {b.get("v")!r}'
+    if type(b.get('v')) is not int or b['v'] != BUNDLE_V: return f'unknown bundle version {b.get("v")!r}'  # an int 1, never True
     if not isinstance(rec.get('at'), str) or not ISO.fullmatch(rec['at']): return 'agreement record has no valid time (at)'
     if not isinstance(b.get('build'), str) or not HEX40.fullmatch(b['build']): return 'bundle has no valid build commit'
     if not isinstance(b.get('built'), str) or not re.fullmatch(r'\d{4}-\d\d-\d\d', b['built']): return 'bundle has no valid build date'

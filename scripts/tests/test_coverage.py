@@ -139,6 +139,7 @@ for name, b in (('no build commit', partial('build')), ('no build date', partial
     try: e = E(cv(signed(b)), 'idea-a'); ok = e == 'proposed'
     except Exception as x: ok = False; e = repr(x)
     check(f'R: a partial or malformed bundle ({name}) covers nothing and does not crash', ok, e)
+check('R: version True (equal to 1 in Python) is not version 1: covers nothing, as in the Atlas', E(cv(signed(partial(v=True))), 'idea-a') == 'proposed' and E(cv(signed(partial(v=1.0))), 'idea-a') == 'proposed')
 B0 = bundle(items=[]); c0 = cv(signed(B0))
 check('R: a complete bundle with no items is valid: it covers nothing, and a first addition reads added_since_agreed', c0.bundle('mem/2')[0] is not None and E(c0, 'idea-a') == 'added_since_agreed')
 ag_noat = signed(B); ag_noat['decision:mem/2'].pop('at')
