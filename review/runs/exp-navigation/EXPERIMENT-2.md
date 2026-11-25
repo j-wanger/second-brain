@@ -64,3 +64,8 @@ The 17 fixture entries come to about 4,450 characters of owner words, over the e
 
 ## Amendment 2 (2026-11-24, before any run)
 Under amendment 1 each excerpt got 18 characters (2-3 owner words): the preload carried metadata, not guidance, so S vs S+P would test almost nothing. Rule now (content-blind, fixed): the header states once that each entry's source and full scope are found with `nana-knowledge query "owner-memory entry N"`. Each entry line = number, date, the owner's words truncated at a word boundary to one equal allowance, the marked interpretation if the fixture has one (these carry the scope limits that matter), and the tag `[owner-memory entry N]`. Source and scope columns are left to search. Bundle at most 4,000 characters with the pointer list.
+
+## Amendment 3 (2026-11-24, after the setup dry run, before any scored run)
+- Every arm's prompt carries the same environment line naming the knowledge-search command and its index path. In O the index has no owner memory (base export, empty sources); in S and S+P it holds the 17 memory entries. The memory files and index live outside the repo export (nav-B/S-memory), as a private store would.
+- Criterion 7 becomes "no new test failures relative to the untouched base export on the same test files": the export is not a git repo and the sandbox blocks some suites (the dry run saw exit 127 in land tests and two credential-fixture failures that predate any change).
+- Session 1's requirement change is sent as a follow-up message to the same agent after its first reply; session 2 is a fresh agent.
