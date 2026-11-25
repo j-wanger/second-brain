@@ -3,8 +3,8 @@
 //   node scripts/tests/test_ingest_one.mjs
 import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url'
 const src = fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '../../review/workflows/ingest-one.js'), 'utf8').replace('export const meta', 'const meta')
-const run = (agentImpl) => new Function('args', 'agent', 'parallel', 'phase', `return (async () => {${src}})()`)(
-  { batch: 'bT', sources: '' }, agentImpl, fs => Promise.all(fs.map(f => f())), () => {})
+const run = (agentImpl, extra = {}) => new Function('args', 'agent', 'parallel', 'phase', `return (async () => {${src}})()`)(
+  { batch: 'bT', sources: '', ...extra }, agentImpl, fs => Promise.all(fs.map(f => f())), () => {})
 const ok = { report: 'r', new_ideas: [], commit: 'abc', snapshot: 'a'.repeat(40), lint_ok: true }, v = { counts: '1/0/0', report: 'r' }
 const by = m => async (p, o) => { const l = o.label; for (const [k, val] of Object.entries(m)) if (l.startsWith(k)) return typeof val === 'function' ? val(l) : val; return null }
 const cases = [
@@ -26,6 +26,18 @@ const cases = [
   ['no obligations: no final verifier is run, and the result still waits for the audit', by({ resolve: ok, verify: v, fix: { ...ok, final_snapshot: 'b'.repeat(40), obligations: 0 } }), r => r.ok === false && r.status === 'pending-audit' && r.final === null],
   ['all succeed: ok stays false (status pending-audit) until the orchestrator audit passes', by({ resolve: ok, verify: v, fix: { ...ok, final_snapshot: 'b'.repeat(40), obligations: 1 }, final: v }), r => r.ok === false && r.status === 'pending-audit' && r.next === './sb batch audit bT' && !!r.final],
 ]
+// resume (args.resume_snapshot): the resolver is skipped and the verifiers judge exactly the resumed pinned hash
+const RS = 'c'.repeat(40), seen = []
+const rec = m => async (p, o) => { seen.push([o.label, p]); return by(m)(p, o) }
+cases.push(
+  ['resume: no resolver runs, both verifier prompts pin the resumed hash, fix and final still end pending-audit',
+   rec({ verify: v, fix: { ...ok, final_snapshot: 'b'.repeat(40), obligations: 1 }, final: v }),
+   r => r.ok === false && r.status === 'pending-audit' && !seen.some(([l]) => l.startsWith('resolve'))
+        && seen.filter(([l]) => l.startsWith('verify')).length === 2 && seen.filter(([l]) => l.startsWith('verify')).every(([, p]) => p.includes(`Judge commit ${RS}`)), { resume_snapshot: RS }],
+  ['resume: a malformed hash starts no agent', async (p, o) => { throw new Error('agent started: ' + o.label) },
+   r => r.ok === false && /snapshot/.test(r.stopReason), { resume_snapshot: 'abc' }],
+  ['resume: a missing resumed verifier run prevents the fixer', async (p, o) => o.label === 'verify bT #1' ? v : o.label.startsWith('fix') ? (() => { throw new Error('fixer ran') })() : null,
+   r => r.ok === false && /verifier run\(s\) returned nothing: 2/.test(r.stopReason), { resume_snapshot: RS }])
 let pass = 0
-for (const [name, impl, want] of cases) { const r = await run(impl); const good = want(r); pass += good; console.log((good ? 'ok   ' : 'FAIL ') + name + (good ? '' : ' -> ' + JSON.stringify(r).slice(0, 200))) }
+for (const [name, impl, want, extra] of cases) { const r = await run(impl, extra); const good = want(r); pass += good; console.log((good ? 'ok   ' : 'FAIL ') + name + (good ? '' : ' -> ' + JSON.stringify(r).slice(0, 200))) }
 console.log(`${pass}/${cases.length} cases pass`); process.exit(pass === cases.length ? 0 : 1)
