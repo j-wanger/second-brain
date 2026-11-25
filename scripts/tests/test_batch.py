@@ -575,6 +575,17 @@ answer(X, 'a', at='2026-11-27T00:00:00Z'); manifest(X); r = batch(T, 'pull', X)
 check('pull: an uncommitted change to a file pull writes refuses before any write (no commit, no ledger event)',
       r.returncode != 0 and 'uncommitted changes' in r.stdout and git(T, 'rev-parse', 'HEAD').stdout == before and len(ledger(T)) == 1, r)
 shutil.rmtree(T, ignore_errors=True)
+# pull refuses when anything is already staged (a commit would carry it), including a staged deletion of an owned file
+T, X = answers_repo(); answer(X, 'b'); manifest(X)
+open(os.path.join(T, 'unrelated.txt'), 'w').write('staged\n'); git(T, 'add', 'unrelated.txt'); before = git(T, 'rev-parse', 'HEAD').stdout
+r = batch(T, 'pull', X)
+check('pull: an unrelated staged file refuses the pull before any write; nothing is committed and the file stays staged',
+      r.returncode != 0 and 'already staged' in r.stdout and git(T, 'rev-parse', 'HEAD').stdout == before and 'unrelated.txt' in git(T, 'diff', '--cached', '--name-only').stdout and not ledger(T), r)
+git(T, 'reset', '-q', 'unrelated.txt'); r = batch(T, 'pull', X)
+check('pull: once unstaged, the pull runs and leaves the untracked file out of its commit', r.returncode == 0 and 'unrelated.txt' not in git(T, 'show', '--name-only', '--format=', 'HEAD').stdout and os.path.exists(os.path.join(T, 'unrelated.txt')), r)
+git(T, 'rm', '-q', 'consumption/agreed.json'); answer(X, 'a', at='2026-11-28T00:00:00Z'); manifest(X); r = batch(T, 'pull', X)
+check('pull: a staged deletion of an owned file refuses too', r.returncode != 0 and 'already staged' in r.stdout, r)
+shutil.rmtree(T, ignore_errors=True)
 # r12 #3: an unsupported or missing binding fails closed; it never downgrades a new batch to legacy
 T, pre, snap = bound_repo()
 m = json.load(open(os.path.join(T, 'runs', 'bS.json'))); m['binding'] = 'snapshot-v1-typo'; json.dump(m, open(os.path.join(T, 'runs', 'bS.json'), 'w'))

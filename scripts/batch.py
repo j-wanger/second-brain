@@ -286,6 +286,8 @@ elif cmd == 'pull':  # ./sb batch pull DIR: DIR holds the Atlas database export 
     pend = [json.loads(l) for l in open(P('review', 'rewording-proposals.jsonl')) if l.strip()] if os.path.exists(P('review', 'rewording-proposals.jsonl')) else []
     may += [f'concepts/{x["concept"]}.md' for x in pend if x.get('concept')]
     dirty = [l[3:] for l in sh('git', 'status', '--porcelain', '--untracked-files=all', '--', *[m for m in may if os.path.exists(P(m))]).stdout.split('\n') if l.strip()]
+    staged = [l for l in sh('git', 'diff', '--cached', '--name-status').stdout.split('\n') if l.strip()]
+    if staged: print(json.dumps({'ok': False, 'why': 'changes are already staged; a pull commit would include them', 'staged': staged[:20], 'changed': 'nothing'})); sys.exit('pull refused: unstage or commit these first: ' + ', '.join(staged[:10]))
     if dirty: print(json.dumps({'ok': False, 'why': 'uncommitted changes in files pull may write', 'files': dirty[:20], 'changed': 'nothing'})); sys.exit('pull refused: commit or stash these first: ' + ', '.join(dirty[:10]))
     wrote = ['consumption/agreed.json', 'review/proposal-decisions.json']
     json.dump(ag, open(P('consumption', 'agreed.json'), 'w'), indent=1, ensure_ascii=False); open(P('consumption', 'agreed.json'), 'a').write('\n')
