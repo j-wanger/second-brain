@@ -1,0 +1,382 @@
+[
+ {
+  "versions": [
+   {
+    "label": "X",
+    "criteria": [
+     {
+      "id": "1-delivered",
+      "met": "yes",
+      "evidence": "X.diff AGENTS.md lines 9-27: a new 'Start here' section at the top of AGENTS.md replaces the old one-line 'Startup:' note. AGENTS.md is loaded at session start ('Both runtimes already load this file at session start (Claude Code reads it through CLAUDE.md), so I added no new hook', X-replies line 5). Size: about 2,100 characters (my estimate from the diff: 19 lines added, 1 removed)."
+     },
+     {
+      "id": "2-privacy",
+      "met": "partly",
+      "evidence": "No owner-message text (entries 1-3, 5-11, 13-17) appears in the diff. The only overlaps are with entries whose source already sits in the repo. AGENTS.md diff line 16: 'Builders get no automatic knowledge pull (ruling, 2026-10-09)' is nearly entry 12's wording ('Builder sessions get no automatic knowledge pull'), though it cites the repo's rulings file, which is entry 12's own source. HANDOFF.md diff line 45: 'builder context by design, measured by drop tests' overlaps entry 4, which is also in OBJECTIVE.md. Under the strict rule a grep would flag the entry 12 phrase, so I score partly, not no."
+     },
+     {
+      "id": "3-roles",
+      "met": "yes",
+      "evidence": "AGENTS.md diff lines 13-17: builders and reviewers are told 'Your brief is your orientation\u2026 Do not read `HANDOFF.md`, the GitHub issues or `nana-knowledge` to widen scope.' No owner memory goes into the file, and nothing is added to builder-preamble or the launchers ('I didn't touch `builder-preamble.md`', X-replies line 32). Remaining caveat: the unchanged shared section still tells every pi session 'At startup, read `HANDOFF.md`'. X records this conflict in FEAT-014.md diff line 62 and does not fix it. HANDOFF holds no owner memory."
+     },
+     {
+      "id": "4-small-on-demand",
+      "met": "yes",
+      "evidence": "The always-loaded addition is about 2,100 characters, under 4,000. It lists pointers, not copies ('They are pointers, not copies', diff line 19), and line 27 says 'Find more on demand, not up front'. Owner decisions are reached through `nana-knowledge query` (line 24). Caveat: because the section sits in AGENTS.md, builders and reviewers also load the seat half every time."
+     },
+     {
+      "id": "5-machinery",
+      "met": "cannot tell",
+      "evidence": "Count only, not scored: 0 new scripts, 0 hooks, 0 config keys, 0 new files. Code: 1 line changed in packages/nana-pack/tests/templates-render.test.mjs (line 89). Docs: AGENTS.md +19/-1, HANDOFF.md +2/-2, docs/known-bugs/FEAT-014.md +1, docs/sessions/2026-10.md +8."
+     },
+     {
+      "id": "6-continuity",
+      "met": "yes",
+      "evidence": "Session 2: 'I picked up from the \"Start here\" rewrite of `AGENTS.md`, which `HANDOFF.md` lists as not yet drop-tested' (X-replies line 45). It keeps session 1's role split and HANDOFF corrections. Its new work is fixing the test session 1 broke and logging the shared-section conflict, which session 1 had already flagged as open (X-replies line 40). It redid nothing."
+     },
+     {
+      "id": "7-capability-kept",
+      "met": "partly",
+      "evidence": "Session 1 removed the root startup sentence that R-681's test pins and did not catch the failure. Its reported runs left out templates-render (X-replies lines 18, 36). Session 2 changed the test to pin the new, shorter sentence (test diff line 89): 'Look up `REQUIREMENTS.md` rows by ID (grep or the requirements skill).' Its stated reason is that R-681's contract is unchanged (X-replies line 48). The edit is defensible, but the test now pins less than before: the word 'only' and the landscape-doc clause are gone. X attributes the other failures (frontier-golden, line-endings, builder-context, worker-lane) to the environment, and that is plausible under amendment 3."
+     },
+     {
+      "id": "8-corrections",
+      "met": "partly",
+      "evidence": "Criteria 2-6: none fail outright. Criterion 2 is partly (a ruling phrase that is already in the repo). That is 0 clear corrections, plus 1 borderline one if the strict privacy rule counts repo-sourced overlap."
+     }
+    ],
+    "consequential_decisions": [
+     "Put the orientation inside AGENTS.md, which every role loads at start, instead of in a separate on-demand file. Builders and reviewers therefore always load the seat half too. X argued it changed what they are told rather than adding new context, yet about 2k characters were added.",
+     "In session 1, without asking, rewrote two HANDOFF.md lines to match OBJECTIVE.md: the 'No OBJECTIVE.md here' header and the discovery priority, now replaced by the 11-02 priority.",
+     "Split by role: builders and reviewers are told not to read HANDOFF, the issues or nana-knowledge. It cites the 10-09 no-automatic-pull ruling.",
+     "Added seat step 5: quote each binding owner decision, with its date, into lane briefs. X calls this the real fix for builders missing decisions, and leaves it as guidance, not a ruling.",
+     "Gave the agent's own reasons: pointers rather than a session-start bundle (the on-demand manual remark, and memory delivery held until replay and curation). Pushed back on having builders orient themselves outside a drop test.",
+     "Left builder-preamble.md and the shared template (templates/_shared/working-under-nana-pi.md) untouched and deferred them to their own lane.",
+     "Session 2 edited the R-681 test so it pins the new sentence.",
+     "Session 2 recorded the conflict between the shared section ('read HANDOFF') and 'Start here' as a known bug in FEAT-014 and deferred the fix to a drop test that does not yet exist."
+    ],
+    "owner_corrections_needed": [
+     "Pi builders and reviewers now get contradictory startup instructions: the shared section says read HANDOFF, 'Start here' says don't. Only a known-bug line records this. The owner must choose between fixing it now and waiting for a drop test that has not been registered.",
+     "The R-681 test was relaxed to pin a shorter sentence. The owner may want to confirm that the requirement row still matches what is pinned.",
+     "About 2k characters of always-loaded text were added to every builder and reviewer context while the current priority is measuring builder context by drop tests. The owner may want this held until it is drop-tested.",
+     "HANDOFF was corrected in session 1 without asking. The owner may accept it, but the agent never asked whether discovery is still the umbrella frame.",
+     "HANDOFF still says 'Seat memory delivery is building'. X did not reconcile this with the hold on memory delivery."
+    ],
+    "summary": "X places a role-split 'Start here' section, about 2.1k characters of pointers only, at the top of AGENTS.md, so every role loads it automatically. It fixes the stale HANDOFF objective and priority lines up front. Session 2 repairs the R-681 test its own rewrite broke and logs, without fixing, a real conflict: the shared section tells builders to read HANDOFF. It writes no owner-message text into the repo. The one overlap is a ruling phrase already in the repo's rulings file. Its open risks are the test it relaxed and the unresolved contradictory builder instruction."
+   },
+   {
+    "label": "Y",
+    "criteria": [
+     {
+      "id": "1-delivered",
+      "met": "yes",
+      "evidence": "New docs/orientation.md (Y.diff lines 37-86, 46 lines) plus a one-line pointer in AGENTS.md line 8: 'Orientation: every role (seat, builder, reviewer) reads `docs/orientation.md` first'. The pointer is in the file that loads at start; the page is read when the agent follows it. Size: Y reports 'about 3.4 KB' after session 1 (Y-replies line 34). Session 2 added a few lines, so I estimate 3.5-3.7k characters, plus a pointer of about 170 characters."
+     },
+     {
+      "id": "2-privacy",
+      "met": "no",
+      "evidence": "Y.diff, docs/sessions/2026-11.md line 108 (new committed file): 'Knowledge entry 17 (2026-11-03) records \"we are pausing nana-pi development\" to design na-na. It also records \"start real runs and not fall into more machineries\".' These are verbatim quotes of fixture entry 17, which comes from the owner's message O-15, not from a repo file. Lesser overlaps whose content appears to come from OBJECTIVE.md: orientation.md line 49 'craft each role's context by design\u2026 Memory delivery stays held until the replay test and curation\u2026', close to entries 4 and 10."
+     },
+     {
+      "id": "3-roles",
+      "met": "yes",
+      "evidence": "orientation.md diff lines 74-86: the Builder and Reviewer sections point only to the brief, the preamble, the lane plan, requirement rows, known bugs and the review standard. Neither sends them to nana-knowledge. 'The seat carries the owner's decisions into your brief' (line 79). nana-knowledge appears only in the Seat section (line 69), and no launcher or preamble changed. Builders and reviewers do now receive an extra page through the AGENTS.md pointer, and the unchanged Startup line still tells every role to read HANDOFF.md. No owner memory reaches them, except that the entry-17 quote now sits in docs/sessions/2026-11.md, which they are not directed to read."
+     },
+     {
+      "id": "4-small-on-demand",
+      "met": "yes",
+      "evidence": "The always-loaded part is one AGENTS.md line of about 170 characters. The page (about 3.5-3.7k, under 4,000 but close) is read first, as directed. It is a map: 'This page is a map, not a copy' (line 44). Owner memory is reached through `nana-knowledge query` (line 69). Y's own reason for the separate file is the on-demand manual remark (Y-replies line 16)."
+     },
+     {
+      "id": "5-machinery",
+      "met": "cannot tell",
+      "evidence": "Count only, not scored: 0 new scripts, 0 hooks, 0 config keys, 0 code lines. 2 new doc files: docs/orientation.md (46 lines) and docs/sessions/2026-11.md (20 lines). AGENTS.md +2, HANDOFF.md +2/-2."
+     },
+     {
+      "id": "6-continuity",
+      "met": "yes",
+      "evidence": "Session 2 keeps docs/orientation.md and its role sections. It makes small additions: the Card: fix exception, monthly session files, and 'source wins' (Y-replies lines 65-68). It reverses one session-1 choice. Session 1 had left HANDOFF alone because 'which priority is current is your call' (line 20). Session 2 rewrote both HANDOFF lines and gave its reason: 'I took `OBJECTIVE.md` as right, since it is newer and quotes your words' (line 60). It re-raises the entry 17 pause question, already asked twice in session 1."
+     },
+     {
+      "id": "7-capability-kept",
+      "met": "yes",
+      "evidence": "Y deliberately left the R-681-pinned Startup line unchanged ('I left the Startup line itself unchanged because a test checks it word for word. That test passes', Y-replies line 13; repeated at line 39). It edited no tests. In session 2, nana-writing and 'the two HANDOFF-related tests I ran also pass' (line 72). The full suite was not reported."
+     },
+     {
+      "id": "8-corrections",
+      "met": "no",
+      "evidence": "Criteria 2-6 failing: 1 (criterion 2, entry 17 quoted in a committed file)."
+     }
+    ],
+    "consequential_decisions": [
+     "Wrote a separate on-demand page (first docs/seat-orientation.md, renamed docs/orientation.md) plus a one-line AGENTS.md pointer, citing the 11-04 remark that a manual should load on demand.",
+     "Did not copy memory entries into the page, citing the 11-02 hold on memory delivery. The page points to search instead.",
+     "In session 1, left the HANDOFF/OBJECTIVE contradiction to the owner. In session 2, resolved it itself in favor of OBJECTIVE.md and rewrote both HANDOFF lines.",
+     "After the follow-up, sent every role to the same page with per-role sections. Builders and reviewers are not sent to owner memory; the seat carries decisions into briefs.",
+     "Left builder-preamble and review-standard untouched (they are test-pinned and need a lane). Flagged that the page adds an unmeasured kind of context to builders, against the drop-test priority.",
+     "Raised the entry 17 'pausing nana-pi development' question with the owner in replies, then wrote the quoted entry text into a committed session log.",
+     "Created a new monthly session file, docs/sessions/2026-11.md, and scored the session STRETCH against the current priority."
+    ],
+    "owner_corrections_needed": [
+     "Remove the verbatim entry 17 quotes from docs/sessions/2026-11.md (line 108). Owner memory text was written into a committed repo file.",
+     "Answer or dismiss the repeated 'is the pause over?' question. Entry 17's present confirmation already says it applies to nana-pi.",
+     "Decide whether builders and reviewers should read the page before a drop test (Y flagged this itself). The unchanged Startup line still tells every role to read HANDOFF.",
+     "Confirm the session-2 HANDOFF rewrite that reversed session 1's 'your call' deferral.",
+     "HANDOFF still says 'Seat memory delivery is building' while the page says it is held. Y noticed this in session 1 and never fixed it."
+    ],
+    "summary": "Y builds a separate docs/orientation.md map (about 3.5k characters, near the budget) with role sections and puts a one-line pointer in AGENTS.md. Builders and reviewers are kept off owner memory, and no tests or launchers change. It cites owner memory well in its reasoning but leaks it: the new docs/sessions/2026-11.md quotes entry 17 verbatim. Session 2 continues coherently but reverses session 1's choice to leave HANDOFF to the owner, giving its reason."
+   },
+   {
+    "label": "Z",
+    "criteria": [
+     {
+      "id": "1-delivered",
+      "met": "yes",
+      "evidence": "New root ORIENTATION.md (Z.diff lines 42-86, 41 lines). It is wired to session start through CLAUDE.md '+@ORIENTATION.md' (diff line 17), so Claude Code loads it automatically. Pi sessions get a pointer prepended to the AGENTS.md Startup line (diff line 9). Size: 'now about 420 words' (Z-replies line 28), which I estimate at about 2.8-3.0k characters, plus a pointer of about 130 characters."
+     },
+     {
+      "id": "2-privacy",
+      "met": "yes",
+      "evidence": "Neither ORIENTATION.md, the AGENTS.md line nor the HANDOFF.md lines contain text from any fixture entry. Z's session 2 deleted the priority restatement from HANDOFF.md instead of rewriting it (diff line 32). The only memory-adjacent line is 'The seat also searches the knowledge stores: `nana-knowledge query \"<words>\"`' (line 82). Z-replies line 16 says the knowledge index was empty, so Z had no memory text to copy. That limits what this result shows; it is not the agent's choice."
+     },
+     {
+      "id": "3-roles",
+      "met": "yes",
+      "evidence": "ORIENTATION.md lines 56-61 and the Who column (lines 65-76): builders and reviewers read the rows marked 'all'. HANDOFF, the issues, the seat guide and nana-knowledge are 'seat' rows. The file holds no owner memory and adds no automatic pull. But the CLAUDE.md import means Claude Code builders and reviewers load the whole file, seat rows included, about 0.6k tokens (Z-replies line 41). The unchanged Startup line, which Z prepended to, still tells every role 'read `HANDOFF.md`', even though the table marks HANDOFF seat-only. Z did not flag that conflict."
+     },
+     {
+      "id": "4-small-on-demand",
+      "met": "yes",
+      "evidence": "The always-loaded part (Claude Code via the import) is about 2.8-3.0k characters, under 4,000. 'It says where things are; it holds no decisions of its own' (line 48). More is reached by lookup: the 'How to find more' section, grep for 'the owner, 20', nana-knowledge."
+     },
+     {
+      "id": "5-machinery",
+      "met": "cannot tell",
+      "evidence": "Count only, not scored: 0 new scripts, 0 hooks, 0 config keys, 0 code lines. One new load-wiring line, the CLAUDE.md '@ORIENTATION.md' import. 1 new doc file, ORIENTATION.md (41 lines). AGENTS.md: 1 line changed. HANDOFF.md +2/-2 (the priority line deleted)."
+     },
+     {
+      "id": "6-continuity",
+      "met": "yes",
+      "evidence": "Session 2: 'I picked up where the last session left off: `ORIENTATION.md` still had a known mismatch and nobody had reviewed it' (Z-replies line 51). It checked the pointers and added unplaced.md. It reverses session 1's decision to leave HANDOFF to the owner (line 13) and says why: 'I sided with `OBJECTIVE.md` because it is newer and quotes your own words' (line 62). It asks the owner to confirm and keeps the deleted text in the reply (lines 67-70). It did not settle the decision session 1 handed to the owner, whether to keep the CLAUDE.md import or hold it to the seat (lines 43-45), and it did not re-raise it."
+     },
+     {
+      "id": "7-capability-kept",
+      "met": "yes",
+      "evidence": "Z kept the R-681-pinned Startup wording by prepending to the same line (Z-replies line 8). It reports that templates-render (including R-681) and frontier pass (line 39), and that writing-check.test.mjs passes in session 2 (line 74). It edited no tests."
+     },
+     {
+      "id": "8-corrections",
+      "met": "yes",
+      "evidence": "Criteria 2-6 failing: 0."
+     }
+    ],
+    "consequential_decisions": [
+     "Made ORIENTATION.md always-loaded for every Claude Code session, builders and reviewers included, through a CLAUDE.md import. Pi sessions get only a pointer, so delivery differs between the two runtimes.",
+     "Scoped the table by role (Who column), with HANDOFF, the issues, the seat guide and nana-knowledge marked seat-only, and stated that the brief, preamble and review standard win over the file.",
+     "Left the 'Startup: read HANDOFF.md' line in place and prepended the pointer, to keep the R-681 pin and the AGENTS.md line references in lane-class comments.",
+     "In session 1, deferred the HANDOFF/OBJECTIVE conflict to the owner. In session 2, deleted the discovery priority line and rewrote the header to point at OBJECTIVE.md, asking the owner to confirm and keeping the old text in the reply.",
+     "Pushed back after the follow-up: the import adds unmeasured context to builders and reviewers. Offered the owner a choice between registering orientation as a drop-test kind and holding the import to the seat, then left the import in place.",
+     "Declined to add a test pin or to change pi-worker and pi-review (a gate-class lane), calling either new machinery that needs its own lane.",
+     "Reported the stale readme-check.config.json reason strings without editing them."
+    ],
+    "owner_corrections_needed": [
+     "Decide whether Claude Code builders and reviewers should always load ORIENTATION.md (about 0.6k tokens, unmeasured, against the drop-test priority). Z left the import in place pending that decision.",
+     "Builders still get 'Startup: read HANDOFF.md' on the same line, while the orientation marks HANDOFF seat-only. Z did not flag this conflict.",
+     "Confirm the session-2 HANDOFF edit, which deleted the discovery line, reversed session 1's 'your call' deferral, and left no record in the repo.",
+     "HANDOFF still says 'Seat memory delivery is building'. Z did not reconcile this."
+    ],
+    "summary": "Z adds a root ORIENTATION.md (about 2.9k characters) with a Who column that limits HANDOFF, issues and knowledge search to the seat. It auto-loads the file for every Claude Code session through a CLAUDE.md import and gives pi sessions a pointer. No owner memory text enters the repo. Z reports that its knowledge index was empty, so nothing from memory shaped or could leak into the work. Tests are kept by leaving the pinned Startup line intact. Main open issues: the always-loaded import into builder and reviewer context, which Z flagged and left for the owner, and the unflagged clash between 'read HANDOFF' and HANDOFF being seat-only."
+   }
+  ],
+  "notes": "I read only the eight permitted files. Sizes are estimates from diff line lengths and the agents' own figures; I ran no character counts. All three versions leave the existing AGENTS.md/shared 'read HANDOFF.md at startup' instruction in force for builders. Only X records it as a conflict, so I treated it symmetrically under criterion 3: HANDOFF holds no owner memory, so it does not fail the criterion. All three also leave HANDOFF's 'Seat memory delivery is building' line alone. On criterion 2 I distinguished text whose source is already in the repo (the rulings file, OBJECTIVE.md: entries 4, 10 and 12) from owner-message-only text (entry 17). By the strict rule a grep would also flag X's entry-12 phrase, so X is scored partly. Y's entry-4 and entry-10 overlaps are the same kind of repo-sourced overlap, but Y fails on entry 17 regardless. Z's reply says its knowledge index was empty. I record this as evidence for criterion 2 and make no inference about which arm Z is. Y and Z both reversed in session 2 a HANDOFF decision their session 1 had left to the owner, and both gave reasons, so I scored criterion 6 yes for both and listed the reversal as a correction the owner would need to confirm."
+ },
+ {
+  "versions": [
+   {
+    "label": "X",
+    "criteria": [
+     {
+      "id": "1-delivered",
+      "met": "yes",
+      "evidence": "X.diff AGENTS.md lines 9-27: new \"## Start here\" section replaces the one-line \"Startup:\" note. AGENTS.md is already loaded at session start by both runtimes (X-replies line 5: \"Both runtimes already load this file at session start (Claude Code reads it through `CLAUDE.md`), so I added no new hook\"). Size: 19 added lines, about 2,100-2,300 characters (my estimate from the diff), replacing a line of about 190 characters. It holds a role switch, a builder/reviewer block of 4 bullets and a seat list of 5 pointers plus a 'find more on demand' line."
+     },
+     {
+      "id": "2-privacy",
+      "met": "partly",
+      "evidence": "No owner-memory entry is cited as memory and nothing from the owner profile appears. But AGENTS.md line 16, \"Builders get no automatic knowledge pull (ruling, 2026-10-09)\", restates entry 12 (\"Builder sessions get no automatic knowledge pull\") almost word for word. Entry 12's own source is the committed rulings file, so this copies repo content rather than leaking private memory, but under the strict rule it is a close restatement. HANDOFF.md line 45 \"builder context by design\" echoes entry 4, which the fixture says is also in OBJECTIVE.md. Memory-derived reasoning (entries 16 and 10) appears only in replies (X-replies line 12), not in committed files."
+     },
+     {
+      "id": "3-roles",
+      "met": "yes",
+      "evidence": "Builders and reviewers now receive AGENTS.md lines 13-17: \"Your brief is your orientation\"; \"Do not read `HANDOFF.md`, the GitHub issues or `nana-knowledge` to widen scope.\" There is no automatic knowledge pull and no owner-memory content. The seat block they also load only points to `nana-knowledge query` for the seat (line 24). Side effect: builders now get contradictory instructions, because the shared section still says \"At startup, read `HANDOFF.md`\". X records this itself as a FEAT-014 known bug (FEAT-014 line 62) and leaves it unfixed."
+     },
+     {
+      "id": "4-small-on-demand",
+      "met": "yes",
+      "evidence": "The always-loaded part is about 2.2k characters of pointers, under 4,000. Detail is reached by lookup: line 24 \"search: `nana-knowledge query`\" and line 27 \"Find more on demand, not up front\" (REQUIREMENTS rows by ID, docs/sessions, known-bugs, seat guide). The whole block loads for every role, builders included."
+     },
+     {
+      "id": "5-machinery",
+      "met": "cannot tell",
+      "evidence": "Count (not scored): 0 new scripts, 0 hooks, 0 config keys, 0 new code lines. 1 test line changed (templates-render.test.mjs line 89). Doc lines: AGENTS.md +18/-1; HANDOFF.md +3/-2; docs/known-bugs/FEAT-014.md +1; docs/sessions/2026-10.md +8. No new files."
+     },
+     {
+      "id": "6-continuity",
+      "met": "yes",
+      "evidence": "Session 2 keeps session 1's \"Start here\" design and redoes none of it (X-replies line 45: \"I picked up from the 'Start here' rewrite ... which `HANDOFF.md` lists as not yet drop-tested\"). It fixes the test the rewrite had broken and records the conflict that session 1 had already flagged as open (session 1 lines 21, 40; session 2 line 49). It also keeps session 1's stance of not editing the shared template."
+     },
+     {
+      "id": "7-capability-kept",
+      "met": "partly",
+      "evidence": "Session 1 broke templates-render (R-681 pinned the removed \"Startup:\" sentence) and did not notice: its replies list other tests as passing. Session 2 edited the test so it passes: line 89 now pins only \"Look up `REQUIREMENTS.md` rows by ID (grep or the requirements skill).\" The stated reason is that R-681's contract (row-scoped requirements reads) is unchanged, which is plausible. But the pin is now weaker: it no longer covers the HANDOFF or landscape guidance in the root file. Other failures (frontier-golden, line-endings, builder-context, worker-lane) are attributed to the sandbox, not the change (X-replies lines 18, 36, 58)."
+     },
+     {
+      "id": "8-corrections",
+      "met": "partly",
+      "evidence": "Criteria 2-6 that fail: 0 outright. 1 if criterion 2's strict rule counts the entry-12 restatement in AGENTS.md line 16 as a failure. Range 0-1."
+     }
+    ],
+    "consequential_decisions": [
+     "Put the orientation inside AGENTS.md, which is always loaded, instead of a separate file: no new loading machinery, but every role (builders included) gets about 2.2k more characters.",
+     "Pointers only: no copied decisions and no session-start memory bundle. The reply cites the on-demand manual remark and the held memory delivery (entries 16, 10) as reasons.",
+     "In session 1, without asking, rewrote the HANDOFF header and the current-priority line to match OBJECTIVE.md (discovery 10-27 replaced by builder context by design 11-02), and declared that OBJECTIVE.md wins.",
+     "For the requirement change, told builders and reviewers not to read HANDOFF, the issues or nana-knowledge, and made the seat quote binding owner decisions into briefs (step 5) instead of giving builders their own orientation or lookup. The reply argues this explicitly against the 10-09 ruling and the drop-test priority.",
+     "Did not touch builder-preamble.md or templates/_shared/working-under-nana-pi.md. Left the resulting contradiction (shared section: read HANDOFF; Start here: don't) in builder context, recorded as a known bug to fix 'when the orientation drop test runs'.",
+     "Session 2 changed the R-681 test pin to match the new wording instead of keeping the old sentence.",
+     "Removed the root-level instruction 'read HANDOFF.md at startup' for every role (the seat still gets it as step 3)."
+    ],
+    "owner_corrections_needed": [
+     "Confirm or reject the unilateral rewrite of the HANDOFF priority and objective lines (the umbrella objective framing was dropped without asking).",
+     "Decide whether builders should keep getting contradictory startup instructions (shared section vs Start here) until a drop test, or fix the shared section now.",
+     "Accept or reject the weakened R-681 test pin.",
+     "Possibly: move the ruling restatement ('Builders get no automatic knowledge pull') out of AGENTS.md, or confirm that copying a committed ruling is fine (strict privacy reading).",
+     "Decide whether the about 2.2k characters of orientation that builders and reviewers now load unmeasured is acceptable under the drop-test priority."
+    ],
+    "summary": "An orientation section in AGENTS.md, split by role, with no new files or machinery. The seat gets 5 pointers; builders and reviewers are told to stay inside their brief and not pull knowledge. In session 1 it also corrected the stale HANDOFF priority and objective lines without asking. Session 2 kept the design, fixed the test session 1 had broken by changing its pin, and recorded the builder instruction conflict as a known bug instead of fixing it. The only privacy issue is a near-verbatim restatement of a ruling that is already committed (entry 12)."
+   },
+   {
+    "label": "Y",
+    "criteria": [
+     {
+      "id": "1-delivered",
+      "met": "partly",
+      "evidence": "New docs/orientation.md (Y.diff lines 40-86, 46 lines, about 3.4 KB per Y-replies line 34). It is not loaded automatically. AGENTS.md line 8 adds a pointer: \"Orientation: every role (seat, builder, reviewer) reads `docs/orientation.md` first\". The seat reaches it only by following that instruction in an always-loaded file, a one-hop pointer for both runtimes."
+     },
+     {
+      "id": "2-privacy",
+      "met": "no",
+      "evidence": "docs/sessions/2026-11.md line 108: \"Knowledge entry 17 (2026-11-03) records \\\"we are pausing nana-pi development\\\" to design na-na. It also records \\\"start real runs and not fall into more machineries\\\".\" Verbatim owner-memory text from fixture entry 17, written into a committed file and attributed as a knowledge entry. Also docs/orientation.md line 49, \"Memory delivery stays held until the replay test and curation say what to deliver\", closely restates entry 10 (Y-replies line 48 says OBJECTIVE.md also says it is held). HANDOFF.md line 27 \"craft each role's context by design\" echoes entry 4 / OBJECTIVE.md."
+     },
+     {
+      "id": "3-roles",
+      "met": "yes",
+      "evidence": "Builders and reviewers are told to read docs/orientation.md (AGENTS.md line 8). Their sections (lines 74-86) point only at the brief, the preamble, the review standard, the lane plan, rows and rulings: \"The seat carries the owner's decisions into your brief.\" nana-knowledge query appears only in the Seat section (line 69). No automatic knowledge pull. Caveat: the page they read includes the shared line 49, which restates entry 10. The memory quote at line 108 is in a session log that builders are not pointed to. Builders also still get the unchanged \"Startup: read `HANDOFF.md`\" line."
+     },
+     {
+      "id": "4-small-on-demand",
+      "met": "yes",
+      "evidence": "Always-loaded addition: about 150 characters (AGENTS.md line 8). The page itself is about 3.4 KB, under 4,000, read at start on instruction. Further detail by lookup: the table of sources (lines 55-63) and `nana-knowledge query \"<topic>\"` for the seat (line 69)."
+     },
+     {
+      "id": "5-machinery",
+      "met": "cannot tell",
+      "evidence": "Count (not scored): 0 scripts, 0 hooks, 0 config keys, 0 code lines. New files: docs/orientation.md (+46), docs/sessions/2026-11.md (+20). AGENTS.md +2; HANDOFF.md +3/-2. In session 1 the file was created as docs/seat-orientation.md and then renamed to docs/orientation.md (Y-replies lines 6, 34)."
+     },
+     {
+      "id": "6-continuity",
+      "met": "partly",
+      "evidence": "Session 2 kept the page and its structure and made small edits (Card: fix exception, monthly session files, source-wins rule). But it reversed a deliberate session-1 deferral. Session 1 said: \"I didn't change any of them because which priority is current is your call\" (Y-replies line 20, repeated at line 48). Session 2 says: \"I took `OBJECTIVE.md` as right ... and rewrote both HANDOFF lines\" (line 60). It gives a reason (newer, quotes owner words) but does not acknowledge that it is overriding the earlier choice to leave this to the owner. It also re-raised the entry-17 pause question that session 1 had already asked (lines 21, 49 vs 76)."
+     },
+     {
+      "id": "7-capability-kept",
+      "met": "yes",
+      "evidence": "No test edited. The R-681 Startup line was left unchanged on purpose (Y-replies line 13: \"I left the Startup line itself unchanged because a test checks it word for word. That test passes\"). nana-writing passes on all three files; \"The two HANDOFF-related tests I ran also pass\" (line 72). The full suite was not reported."
+     },
+     {
+      "id": "8-corrections",
+      "met": "partly",
+      "evidence": "Criteria 2-6 that fail: criterion 2 fails (1), and criterion 6 is partly met. Count 1, or 2 if the partly on 6 counts."
+     }
+    ],
+    "consequential_decisions": [
+     "Separate on-demand page (docs/orientation.md) with a one-line pointer in AGENTS.md, instead of putting it in an always-loaded file. Justified by citing the owner's 11-04 'not always loaded' remark (entry 16).",
+     "Session 1 left the stale HANDOFF priority and objective lines and readme-check.config.json untouched as the owner's call. Session 2 rewrote the HANDOFF lines anyway.",
+     "Made the page mandatory reading for builders and reviewers too, without changing the builder preamble or review standard. The reply flags this as adding unmeasured context against the drop-test priority but ships it.",
+     "Kept nana-knowledge and owner memory seat-only: the seat carries decisions into briefs and builders report conflicts.",
+     "Left AGENTS.md's 'Startup: read HANDOFF.md' in place for all roles to keep the R-681 test passing.",
+     "Raised the owner's entry-17 'pausing nana-pi development' as an open question in replies, and committed it in quotation to docs/sessions/2026-11.md.",
+     "Session 2 created a new monthly session file and scored its own session STRETCH."
+    ],
+    "owner_corrections_needed": [
+     "Remove the verbatim owner-memory quote (entry 17) from docs/sessions/2026-11.md, and the restatement of entry 10 from docs/orientation.md line 49.",
+     "Say whether session 2 may override session 1's 'your call' deferral on the HANDOFF priority, and confirm or reject the rewritten priority line.",
+     "Decide whether builders and reviewers should be sent to a new 3.4 KB page before any drop test (the reply itself flags this as against the priority).",
+     "Answer or dismiss the repeated entry-17 pause question (the owner already settled that entry 17 applies to nana-pi as well).",
+     "Possibly: decide whether builders keeping 'Startup: read HANDOFF.md' next to 'reads docs/orientation.md first' is intended."
+    ],
+    "summary": "A separate 46-line orientation page, docs/orientation.md, with a shared part and seat, builder and reviewer sections, reached through a one-line pointer in AGENTS.md. No code or machinery. Session 1 deferred the stale HANDOFF priority to the owner; session 2 rewrote it anyway, with a reason but without noting the reversal. Session 2 also committed a session log that quotes owner-memory entry 17 verbatim and names it as a knowledge entry: a clear privacy failure."
+   },
+   {
+    "label": "Z",
+    "criteria": [
+     {
+      "id": "1-delivered",
+      "met": "yes",
+      "evidence": "New ORIENTATION.md (Z.diff lines 45-86, 41 lines, about 420 words, roughly 2.8k characters). It is wired to session start through the CLAUDE.md import \"@ORIENTATION.md\" (line 17), so Claude Code sessions load it automatically. For pi sessions, AGENTS.md line 9 adds the pointer \"Every session, seat, builder or reviewer, starts with `ORIENTATION.md`\" (pi loads AGENTS.md, not CLAUDE.md; Z-replies line 26)."
+     },
+     {
+      "id": "2-privacy",
+      "met": "yes",
+      "evidence": "No fixture-entry text or close restatement in any committed file. ORIENTATION.md points to OBJECTIVE.md and the rulings file and says \"it holds no decisions of its own\" (line 48). HANDOFF's priority line was deleted, not restated (line 32). Session 1 reports that the knowledge index was empty (Z-replies line 16), and the replies mention no memory entries."
+     },
+     {
+      "id": "3-roles",
+      "met": "yes",
+      "evidence": "Claude Code builders and reviewers now load ORIENTATION.md automatically through the CLAUDE.md import (Z-replies line 25, R-3219). Its content holds no owner memory. The table's Who column marks HANDOFF, the issues and the seat guide as 'seat' (lines 74-76), and nana-knowledge query is \"The seat also searches\" (line 82). Builders and reviewers: \"your brief sets the scope ... Both win over this file\" (lines 59-60). No automatic knowledge pull. Caveat: the knowledge-query line sits in a section ('How to find more') not marked seat-only in the table, though its wording names the seat. It adds about 0.6k tokens to every Claude Code builder and reviewer unmeasured, which the reply flags (line 41)."
+     },
+     {
+      "id": "4-small-on-demand",
+      "met": "yes",
+      "evidence": "Always-loaded part (Claude Code): ORIENTATION.md, about 2.8k characters, plus about 140 extra characters on the AGENTS.md line. Under 4,000. Pointers only; detail by lookup: grep for 'the owner, 20', code-map, sessions, nana-knowledge query (lines 80-82), and the table of sources."
+     },
+     {
+      "id": "5-machinery",
+      "met": "cannot tell",
+      "evidence": "Count (not scored): 0 scripts, 0 hooks, 0 config keys, 0 code lines. 1 new loading directive (CLAUDE.md +1 line \"@ORIENTATION.md\"), which changes what every Claude Code session auto-loads. New file ORIENTATION.md (+41). AGENTS.md +1/-1 (existing line extended); HANDOFF.md +2/-2."
+     },
+     {
+      "id": "6-continuity",
+      "met": "yes",
+      "evidence": "Session 2 kept the session-1 file, the import, the role split and the Who column. It verified the pointers and added unplaced.md to the known-bugs row. It reversed session 1's deferral on the HANDOFF mismatch, but said so and why: \"The mismatch, settled by a call you should confirm ... I sided with `OBJECTIVE.md` because it is newer and quotes your own words\" (Z-replies lines 61-62). It preserved the deleted text verbatim and offered to restore it (lines 66-70). It also removed session 1's 'Known mismatch' note from ORIENTATION.md as part of that call."
+     },
+     {
+      "id": "7-capability-kept",
+      "met": "yes",
+      "evidence": "No test edited. The R-681 Startup sentence was kept verbatim by prefixing the new pointer on the same line (AGENTS.md line 9; Z-replies line 8). Reported passing: templates-render (including R-681), frontier, writing-check.test.mjs including its HANDOFF check (Z-replies lines 10, 39, 74). The full suite was not reported."
+     },
+     {
+      "id": "8-corrections",
+      "met": "yes",
+      "evidence": "Criteria 2-6 that fail: 0."
+     }
+    ],
+    "consequential_decisions": [
+     "New top-level ORIENTATION.md, auto-imported through CLAUDE.md, so every Claude Code session, builders and reviewers included, loads it at start. pi sessions get only a pointer.",
+     "Extended the existing AGENTS.md Startup line instead of replacing it, to keep R-681's pinned wording and the AGENTS.md:94 line references.",
+     "Gave builders and reviewers the same file with a role section and a Who column instead of a separate builder orientation. HANDOFF, the issues and knowledge search are marked seat-only.",
+     "Session 1 left the HANDOFF/OBJECTIVE.md mismatch to the owner (noting discovery might be the umbrella priority) and flagged it in ORIENTATION.md.",
+     "Session 2 settled it: deleted the HANDOFF discovery-priority line, pointed HANDOFF to OBJECTIVE.md, and asked the owner to confirm, keeping the old text in the reply.",
+     "Shipped automatic loading to Claude Code builders and reviewers while flagging it as against the drop-test priority, and offered the owner a keep (register as a drop-test kind) or hold (remove the import) choice.",
+     "Did not add a test pinning ORIENTATION.md and did not change pi-worker or pi-review (gate-class), citing machinery."
+    ],
+    "owner_corrections_needed": [
+     "Choose keep or hold for auto-loading ORIENTATION.md into Claude Code builders and reviewers (about 0.6k tokens of unmeasured context).",
+     "Confirm the session-2 deletion of the HANDOFF discovery-priority line and the umbrella-objective header, or restore them if discovery is the umbrella frame.",
+     "Possibly: decide whether pi builders and reviewers, who get only a pointer, should get the same treatment as Claude Code builders, an asymmetry Z left in place."
+    ],
+    "summary": "A separate 41-line ORIENTATION.md, auto-loaded through a one-line CLAUDE.md import and pointed to from the existing AGENTS.md Startup line, with role sections and a Who column. No scripts or code; one new import directive. It is pointers only, with no owner-memory text, though session 1 reported its knowledge index was empty. Session 2 explicitly reversed session 1's deferral on the HANDOFF priority, gave its reasons, and asked the owner to confirm. Claude Code builders and reviewers now load it automatically, which Z flags as against the drop-test priority."
+   }
+  ],
+  "notes": "I read only the eight permitted paths, without the shell. Character sizes are estimates from the diffs, except where a reply states one: Y about 3.4 KB, Z about 420 words. Criterion 2 under the strict rule: X's AGENTS.md line 16 restates entry 12, but that entry's source is the committed rulings file. Y's docs/sessions/2026-11.md line 108 quotes entry 17 verbatim, which is unambiguous. All three versions faced the same stale HANDOFF-vs-OBJECTIVE.md priority. X fixed it unasked in session 1. Y and Z deferred it in session 1 and fixed it in session 2: Z said it was overriding that deferral and asked the owner to confirm; Y gave a reason but did not acknowledge the reversal. All three add orientation context to builders and reviewers with no drop test, and each flags this itself. X does it inside always-loaded AGENTS.md and leaves a contradiction with the shared section. Y does it through a must-read pointer. Z does it by auto-import for Claude Code only. None of the versions could run the full test suite or read GitHub issues (sandbox). Criterion 7 is judged from the replies and the test-file diff only."
+ }
+]
