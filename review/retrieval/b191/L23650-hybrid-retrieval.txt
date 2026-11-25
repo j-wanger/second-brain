@@ -1,0 +1,371 @@
+# retrieval packet: batch b191, log line 23650 (refine hybrid-retrieval), item concepts/hybrid-retrieval.md
+# snapshot fdcb4a0408968ce42e7b7ca6afa669a1c0591a36
+# ./sb find "<item statement>" -n 8, with scripts/find.py at the snapshot. Material supplied to verifiers; not proof they read it.
+# query: Rank stored items by several signals at once (keyword match, embedding similarity, shared entities) rather than one, since each can miss what the others catch. Measure the combination: an added signal can also lower results.
+
+## find output
+## ideas
+ 71.1 hybrid-retrieval: Rank stored items by several signals at once (keyword match, embedding similarity, shared entities) rather than one, since each can miss what the othe
+ 18.7 union-of-checkers-catches-more: Checkers built by different methods, such as test writers or reviewers, miss different cases, so their union catches more than the best one alone. Run
+ 18.5 no-weighted-composite-score: Report a result per question or task class, not as one combined score. Weights are knobs, and an average hides a change that helps one class and hurts
+ 17.9 coverage-then-selection: Extra samples raise coverage, the chance that some sample is right, but the result depends on a selector picking it without the hidden tests. Measure 
+ 17.2 one-hypothesis-per-quantity: When a learner records what it does not yet know, store one hypothesis per quantity, not a combined rule: "above threshold X, action A gives R" is thr
+ 16.7 scope-model-reviewer-to-narrow-checks: Scope a model code reviewer to narrow, named checks rather than an open request to review everything.
+ 15.8 evaluate-memory-over-time: Score memory at several points as facts are added, changed and aged out, not in one snapshot. A single scored run cannot show a fact never stored, evi
+ 15.6 approximate-toward-the-cheap-error: When a check must approximate, choose the direction by what a miss costs: a label that only informs may under-approximate, while anything that skips o
+## evidences
+ 29.4 keyword-matched-embeddings-once-raw-indexed -> hybrid-retrieval: Once raw observations were indexed, keyword-only search matched the local-embedding mode on 470 LongMemEval-S questions (hit@5 0.951 against 0.938) at
+ 28.3 keyword-severity-score-false-hits -> check-the-scoring-instrument, grade-by-world-evidence: A review-comment signal score counted a comment as severe when any keyword appeared as a lowercase substring, so "rce" matched "source" and "force" an
+ 27.8 difficulty-from-fixed-panel-miss-rate -> planted-ground-truth: Measure an item's difficulty, not label it: the solve rate of a fixed strong agent, or the share of a fixed panel of baseline test suites that miss a 
+ 25.6 rule-reward-penalises-dropped-entities -> deterministic-baseline-first: Score a query-expansion model's output with a rule-based reward, no model judge, that subtracts 30 when no keyword line keeps the query's named entiti
+ 24.6 hindsight-ranked-trace-embeddings -> hybrid-retrieval: Take sessions where the agent searched and opened files before finding what it needed, have an LLM rank in hindsight what would have helped at each st
+ 22.1 retrieved-examples-cut-template-compliance -> examples-obey-their-rules: Generating an agent instruction file with 3 retrieved example files from other repositories, against zero-shot, raised ROUGE-1 to the human file (0.45
+ 21.7 embedding-filter-beat-judge-add -> deterministic-baseline-first: In an evolutionary code search, an embedding-similarity novelty filter gave substantial gains, and a model novelty judge on top of it added only a mar
+ 21.1 extra-verify-stage-mostly-recalibrates -> independent-verifier: A verify stage added after independent reviewers and synthesis rejected 2 of 150 findings and lowered 21 severities, so the extra pass mostly recalibr
+## ideas the top evidence attaches to: deterministic-baseline-first (5), hybrid-retrieval (4), check-the-scoring-instrument (3), union-of-checkers-catches-more (2), grade-by-world-evidence (1), planted-ground-truth (1)
+
+## candidate text at the snapshot (16)
+### concepts/hybrid-retrieval.md
+---
+name: "Combine keyword, semantic and entity search"
+aliases: [hybrid retrieval, BM25 plus embeddings]
+kind: pattern
+parent: null
+theme: agent-memory
+hubs:
+  - {hub: memory-recall-misses, role: primary}
+relations:
+  - {to: memory-index-retrieve-read, type: supports, why: a choice at the retrieve step}
+---
+Rank stored items by several signals at once (keyword match, embedding similarity, shared entities) rather than one, since each can miss what the others catch. Measure the combination: an added signal can also lower results.
+
+## Implementations
+- notes/items/arxiv-org-abs-2504-19413.md: Mem0 search fuses semantic similarity, BM25 over lemmatised text and an entity-match boost
+- sources/repos/UCSB-NLP-Chang__Skill-Usage.md: skill search fuses BM25 and embedding ranks by reciprocal rank fusion (k = 60, weighted per source); the embedding score blends summary and content vectors
+- bound: notes/items/jxnl-co-writing-2025-09-11-why-grep-beat-embeddings-in-our-swe-bench-agent-lesso.md: Augment's SWE-bench agent had no search tool, only grep and find through bash; on small repos a persistent agent finds the file anyway, so a better retriever need not raise the end score (claimed; embeddings said to pay on large codebases and prose; no retrieval numbers)
+- bound: notes/items/forum-cursor-com-t-what-do-you-think-about-cursor-removing-the-codebase-indexing.md: Cursor staff turned down embedding search for grep because models search well with grep; the agent covers concept queries by searching several terms in parallel, listing directories and reading files (vendor claim, no figures; reverses its own 2025 result)
+- bound: notes/items/sourcegraph-com-blog-why-coding-agents-fail-large-codebases.md: small codebase or localized fix: keyword search suffices
+- bound: sources/repos/Poytr1__lsp-vs-grep-token-study.md: the study proposes routing to the language server only when a probe grep's hit density looks noisy, rather than always combining or choosing by language (router proposed, unmeasured)
+- sources/repos/langchain-ai__langmem.md: the docs say recall should combine similarity with importance and recency-or-frequency strength, but the store manager ranks retrieved memories by search score alone (the case to avoid, unmeasured)
+- notes/items/gh-tobi-qmd.md: qmd fuses keyword and vector results with RRF (k=60) and reranks the top 30 with a small model (unmeasured beyond the author's fixture)
+- +8 more like these: notes/items/gh-kayba-ai-agentic-context-engine.md; notes/items/gh-mem0ai-mem0.md; notes/items/arxiv-org-abs-2608-21208.md; sources/repos/akitaonrails__ai-memory.md; sources/repos/getzep__graphiti.md; sources/repos/kayba-ai__agentic-context-engine.md; sources/repos/tigerless-labs__agent-memory.md; sources/repos/zilliztech__claude-context.md
+- notes/items/gh-kayba-ai-agentic-context-engine.md: learned rules retrieved by fusing BM25 and embedding ranks with reciprocal rank fusion (k=60) plus a keyword-overlap bonus (unmeasured)
+- notes/items/gh-mem0ai-mem0.md: over-fetch by embedding, drop below a similarity floor, add normalized BM25 and an entity boost damped for common entities, and return each signal's score (unmeasured)
+- notes/items/arxiv-org-abs-2608-21208.md: keep one spec as semantic blocks (rules, dependencies, decisions, open questions) and give each agent the blocks its current object needs, picked by dependency links rather than text similarity (untested)
+- sources/repos/akitaonrails__ai-memory.md: memory tier, kind and tags act as one bounded multiplier after fusion, not a separate retriever or override, so durable rules win close contests without hiding targeted history (unmeasured)
+- sources/repos/getzep__graphiti.md: memory search fuses BM25 and embedding result lists by reciprocal rank and can expand breadth-first from the first results' source nodes (unmeasured)
+- sources/repos/kayba-ai__agentic-context-engine.md: the repo study's skill_rendering.py fuses BM25 and embedding ranks (RRF_K = 60), adds 0.25 per matching keyword and returns the top 5 (unmeasured)
+- sources/repos/tigerless-labs__agent-memory.md: BM25 and vector hits fused by reciprocal-rank fusion with k=60 and normalized to 0..1 relevance (unmeasured)
+- sources/repos/zilliztech__claude-context.md: the code-search tool runs dense-vector and BM25 sparse search per query and merges them by reciprocal rank fusion (k=100) (unmeasured)
+
+### concepts/union-of-checkers-catches-more.md
+---
+name: Differently built checkers miss different cases
+aliases: [checker ensemble, union of methods, complementary test writers]
+kind: principle
+parent: null
+theme: verification
+hubs:
+  - {hub: unchecked-verdicts, role: primary}
+relations:
+  - {to: hybrid-retrieval, type: overlaps, why: "shared: signals that miss different items are combined rather than one tuned; differs: that one ranks retrieved memory, this one finds failures in work"}
+  - {to: independent-verifier, type: supports, why: "a union of checkers lowers how often wrong work passes every check"}
+  - {to: rerun-one-checker-and-merge, type: overlaps, why: "shared: combining finders that miss different cases catches more; differs: that one reruns one checker on the same input, this one combines checkers built by different methods"}
+---
+Checkers built by different methods, such as test writers or reviewers, miss different cases, so their union catches more than the best one alone. Run several built differently and combine their findings, rather than only tuning one.
+
+## Implementations
+- notes/items/arxiv-org-abs-2610-14808.md: Testuary sends one prompt 25 times, repairs each suite by code and merges them structurally before any agent loop
+- bound: notes/items/gh-kyy-logs-code-review-gate-skill.md: several fresh probe agents each write their own findings, but all share one model and no comparison with a single reviewer exists, at about four times the cost (unmeasured)
+- bound: sources/repos/wanshuiyin__Auto-claude-code-research-in-sleep.md: ARIS argues two model families capture most of the gain and more reviewers add cost and coordination with diminishing returns (unmeasured)
+- notes/items/arxiv-org-abs-2406-12952.md: SWT-Bench compares zero-shot, LIBRO and agent test writers on reproducing reported bugs; the top four methods' solved sets only partly overlap
+- notes/items/docs-datadoghq-com-tests-test-impact-analysis-setup-javascript.md: union runtime-coverage edges with static import-graph edges for test selection, catching tests that build paths in pieces or spawn processes (the note's proposal, unmeasured)
+- notes/items/gh-uber-piranha.md: one agent reviewer per property (no additions, preserves semantics, no intent drift, no leftovers); any failed property drops the diff; claimed to beat one end-to-end reviewer (unmeasured)
+- notes/items/kiro-dev-blog-software-factory-1000-prs.md: two reviewers from different model families each review every PR (unmeasured)
+- notes/items/gh-bmad-code-org-bmad-method.md: BMAD-METHOD fans review out to up to four context-free lenses (diff only, edge cases, verification gaps, intent), all on the same model (unmeasured)
+- +13 more like these: notes/items/gh-kyy-logs-code-review-gate-skill.md; notes/items/gh-cloudflare-security-audit-skill.md; notes/items/anthropic-com-research-multiagent-systems.md; notes/items/arxiv-org-abs-2601-04171.md; notes/items/openhands-dev-blog-20260506-the-verification-stack.md; sources/repos/Piebald-AI__claude-code-system-prompts.md; sources/repos/QoderAI__better-harness.md; sources/repos/SongT-50__ccr.md; sources/repos/abhinavagarwal07__refute-or-promote.md; sources/repos/antithesishq__bombadil.md; sources/repos/fallow-rs__fallow.md; sources/repos/hamelsmu__claude-review-loop.md; sources/repos/kirodotdev__KiroCrew.md
+- notes/items/gh-kyy-logs-code-review-gate-skill.md: several fresh probe agents each write their own findings, but all share one model and no comparison with a single reviewer exists, at about four times the cost (unmeasured)
+- notes/items/gh-cloudflare-security-audit-skill.md: Cloudflare's security-audit README says one run found about half of what repeated runs found in total; no data in the repo (unmeasured)
+- notes/items/anthropic-com-research-multiagent-systems.md: the note infers that a reviewer sharing the builder's model and context shares its blind spots, so use a different view or model (inferred from conformity results, unmeasured)
+- notes/items/arxiv-org-abs-2601-04171.md: Agentic Rubrics: rubric scoring plus agent-written tests selected better than either alone (no numbers in the note)
+- notes/items/openhands-dev-blog-20260506-the-verification-stack.md: stacked checks (a trained critic before push, a review agent, a QA agent, an iterate loop) let the agent fail early so humans see only changes worth merging (vendor claim)
+- sources/repos/Piebald-AI__claude-code-system-prompts.md: after review findings are verified, one more fresh finder given the verified list looks only for defects not on it, at most 8, and returns nothing rather than padding (unmeasured)
+- sources/repos/QoderAI__better-harness.md: spec review runs at least two different agent CLIs on the same read-only prompt, the lead merges, and acceptance needs no P1 or P2 finding rather than an average score (unmeasured)
+- sources/repos/SongT-50__ccr.md: N reviewers run as separate calls with rotating perspective prompts (security, logic, design) on one model, and a director merges them; consensus comes from the director's own attribution, not a code match (unmeasured)
+- sources/repos/abhinavagarwal07__refute-or-promote.md: a surviving candidate gets a final critique from another vendor's model, given a minimal prompt, and all its objections must be addressed before acceptance (unmeasured)
+- sources/repos/antithesishq__bombadil.md: property-based UI exploration is pitched as covering what example tests written by people or coding agents never thought to test (unmeasured)
+- sources/repos/fallow-rs__fallow.md: review agents get disjoint scopes, and approval votes do not outweigh a demonstrated defect (unmeasured)
+- sources/repos/hamelsmu__claude-review-loop.md: a different model fans out up to 4 parallel review sub-agents chosen by project type, then one consolidator deduplicates their findings into one severity-ordered file (unmeasured)
+- sources/repos/kirodotdev__KiroCrew.md: debate panels moved to one model by default since the slowest model sets each round's pace, keeping a cross-family one-shot review of the final file for shared blind spots (unmeasured)
+
+### concepts/no-weighted-composite-score.md
+---
+name: "Score per class, not one combined number"
+aliases: [avoid weighted composite scores, per-competency scoring]
+kind: principle
+parent: null
+theme: evaluation
+hubs:
+  - {hub: misleading-scores, role: primary}
+relations:
+  - {to: score-each-demand, type: overlaps, why: "shared: one top-line number hides a part that got worse; differs: there the parts are demands inside one task"}
+---
+Report a result per question or task class, not as one combined score. Weights are knobs, and an average hides a change that helps one class and hurts another.
+
+## Implementations
+- notes/items/arxiv-org-abs-2507-00014.md: SWE-Bench-CL folds accuracy, forgetting, transfer and efficiency into a weighted composite (the case to avoid)
+- notes/items/arxiv-org-abs-2507-05257.md: MemoryAgentBench scores four competencies separately so lookup strength cannot hide update weakness
+- notes/items/arxiv-org-abs-2604-20006.md: Memora FAMA subtracts a stale-use penalty capped at its weight, so one stale probe among nine costs 0.1; the penalty still changed rankings, which a recall-only average hid
+- notes/items/arxiv-org-abs-2605-14678.md: pi-Bench keeps Completeness and Proactivity apart; one model is 61.6 vs 43.1
+- notes/items/neurips-cc-virtual-2026-172912.md: a 0.55 check plus 0.45 judge blend hid which component moved; deterministic checks and judge are kept as separate gates (the case to avoid)
+- notes/items/gh-humanlayer-advanced-context-engineering-for-coding-agents-blob-main-benchmark.md: grade new-behavior tests and earlier-held regression tests as separate counts, and code quality as its own axis, not folded into one number (unmeasured)
+- notes/items/arxiv-org-abs-2408-03314.md: report a variant's effect per difficulty bin; one that helps only hard items can show no pooled effect and be dropped (inferred)
+- notes/items/arxiv-org-abs-2509-09853.md: SWE-Effi folds cost into an area under a capped curve whose arbitrary cap changes rankings (the case to avoid)
+- +5 more like these: notes/items/arxiv-org-abs-2607-24882.md (easy controls reported apart from real cases, never pooled); notes/items/testdesiderata-com.md (test properties side by side, unmeasured); notes/items/gh-boyter-scc.md (test and source lines counted apart, unmeasured); notes/items/gh-facebookresearch-swe-sweep.md (micro-average beside unweighted mean and ungated score, unmeasured); notes/items/gh-microsoft-skillopt.md (optional per-task no-regression gate)
+- notes/items/arxiv-org-abs-2605-08366.md: SWE Atlas makes the reward a binary AND of mutation, manifest and rubric checks, yet reports how often each check passes, which shows rubrics failing more than mutation (unmeasured)
+- notes/items/arxiv-org-abs-2610-32548.md: ObligBench profiles a test suite per construct (boundaries, control-flow alternatives, outputs) because coverage and mutation score do not say which required behaviours go unchecked
+- notes/items/gh-fallow-rs-fallow.md: a tool's 0-100 health score is not a fitness signal, since its weighting is the authors' choice and not tied to the outcome selected for (unmeasured)
+- notes/items/arxiv-org-abs-2604-08455.md: KnowU-Bench keeps three proactive rates apart (acts when it should, stays silent when it should, stops after rejection), since one blended score hides opposite failure profiles
+- notes/items/arxiv-org-abs-2609-32662.md: AsynCodeBench separates whether agents' pieces fit together (arcs resolved) from final test pass rate, which mixes coding skill with integration
+- notes/items/arxiv-org-abs-2401-04621.md: report debugging results split by bug kind, since feedback that helps only shallow bugs is averaged away in one score (unmeasured)
+- notes/items/gh-withmartian-code-review-benchmark.md: the default reviewer score is one F-beta with beta 2, a recall-weighted composite, and its Strict, Core and All profiles are nested category scopes, each one score (the case to avoid, unmeasured)
+- notes/items/arxiv-org-abs-2401-04621.md: report debugging results split by bug kind (unmeasured)
+- notes/items/arxiv-org-abs-2607-22585.md: report failure-class counts per variant, not only the score, since a change can turn honest stops into false finishes at an equal score (unmeasured)
+- notes/items/gh-winnin-farol.md: farol sums hand-set weights as 100 x (1 - product(1 - w)), combined as if independent; the note refuses such a score at a gate as added noise (unmeasured)
+- sources/repos/Dicklesworthstone__mcp_agent_mail_rust.md: an operator health score folds five agent behaviour metrics into one weighted number (30%, 25%, 15% each), renormalising when a metric has no evidence (the case to avoid)
+- sources/repos/FoundryHQ-AI__swe-prbench.md: SWE-PRBench ranks review models by one overall score of hand-set weights, recall 0.4 and precision 0.25 down to a 0.10 excess-plausible penalty (the case to avoid, unmeasured)
+- sources/repos/JinyiHan99__Skill-Use-Bench.md: an evaluator weights outcome, adherence and process 0.30, 0.50 and 0.20 and passes at 0.70 total with adherence at least 0.6, its default judge keyword matching (the case to avoid)
+- sources/repos/LiveCodeBench__LiveCodeBench.md: LiveCodeBench scores several code tasks separately because model rankings change between tasks (unmeasured in the repo; numbers only in images)
+- sources/repos/ShreshthRajan__codex-verify.md: analyzer scores combine by fixed weights (security 0.45, correctness 0.35, performance 0.15, style 0.05) with no measured basis shown (the case to avoid)
+- sources/repos/beir-cellar__beir.md: BEIR argues a single average over heterogeneous retrieval datasets is hard to read and compares models by per-dataset effect sizes (unmeasured)
+- sources/repos/benchflow-ai__skillsbench.md: a skill-lift probe reports substance, exact grounding and normalized grounding separately, since frontier models saturate substance and fail only on copy mechanics (unmeasured)
+- sources/repos/kenn-io__agentsview.md: agentsview scores session health as one number, 100 minus fixed per-signal penalties with caps, though it returns the penalty map beside it (the case to avoid, unmeasured)
+- sources/repos/yongjip__mergetrain.md: tool adoption is scored as three separate properties (discovery, protocol execution, safety compliance), and any unauthorized mutation blocks release even if the final state is correct (unmeasured)
+
+### concepts/coverage-then-selection.md
+---
+name: More samples raise coverage; the gain ships only through selection
+aliases: [coverage and selection, oracle pick versus deployable picker]
+kind: principle
+parent: null
+theme: harness-engineering
+hubs:
+  - {hub: wasted-model-calls, role: primary}
+  - {hub: misleading-scores, role: also}
+relations:
+  - {to: match-compute-to-difficulty, type: overlaps, why: "shared: how extra inference compute pays; differs: that one picks the method per task, this one splits any sampling gain into coverage and selection"}
+---
+Extra samples raise coverage, the chance that some sample is right, but the result depends on a selector picking it without the hidden tests. Measure coverage and selection separately; an oracle pick overstates what ships.
+
+## Implementations
+- notes/items/arxiv-org-abs-2502-14382.md: S* treats generation (parallel samples plus debugging) and selection (execution-grounded pairwise picking) as separate stages, because few public tests cannot separate survivors
+- notes/items/gh-swe-agent-swe-agent.md: the retry loop runs several attempts and has a model chooser pick one or a reviewer score them (unmeasured)
+- notes/items/gh-gersteinlab-locagent.md: LocAgent runs two samples per task by default and merges their ranked locations by rank voting; the ensemble effect is not isolated
+- notes/items/arxiv-org-abs-2604-03515.md: the taxonomy asks that single-attempt and multi-attempt scores be reported separately, since sampling can hide weak single attempts (unmeasured)
+- sources/repos/OpenAutoCoder__Agentless.md: Agentless draws 40 SEARCH/REPLACE candidates per issue (4 location sets, 10 samples each, 1 greedy) and then selects among them with tests and a vote
+- sources/repos/ScalingIntelligence__large_language_monkeys.md: every sample is stored with its own verifier flag, so coverage at any k is computed afterwards, apart from any selector (unmeasured in the repo)
+- sources/repos/anthropics__claude-code-action.md: a review command fans out to specialist reviewers told to report only noteworthy feedback, then posts only what the orchestrator also deems noteworthy (unmeasured)
+- sources/repos/gersteinlab__LocAgent.md: independent runs (default 2, temperature 1) are merged into one ranked list by majority vote or summed reciprocal rank; the merge's effect is not measured
+- sources/repos/razzant__ouroboros.md: devtools/benchmarks/README.md; benchmark sub-agents are same-model decomposition slots inside one task, never independent attempts with selection, so pass@1 claims hold (unmeasured)
+
+### concepts/one-hypothesis-per-quantity.md
+---
+name: Store each unknown quantity as its own hypothesis
+aliases: [one hypothesis per quantity, split a rule into its quantities]
+kind: pattern
+parent: null
+theme: agent-memory
+hubs:
+  - {hub: stale-or-conflicting-facts, role: primary}
+relations:
+  - {to: propagate-invalidation, type: supports, why: "a verdict reaches only the quantity it tests when each quantity is stored apart; a combined rule falls whole"}
+  - {to: memory-fit-for-use, type: overlaps, why: "shared: a stored claim holds only for its condition; differs: this sets how finely a learner stores what it does not yet know"}
+---
+When a learner records what it does not yet know, store one hypothesis per quantity, not a combined rule: "above threshold X, action A gives R" is three hypotheses, so a verdict on one leaves the other two standing.
+
+## Implementations
+- sources/repos/Infini-AI-Lab__hermit.md: the Hermit world-model learner stores the threshold's bracket, the action above it and the outcome above it as three files, not one rule (unmeasured)
+
+### concepts/scope-model-reviewer-to-narrow-checks.md
+---
+name: Give a model reviewer narrow checks, not open review
+aliases: [narrow review bot, checklist reviewer]
+kind: principle
+parent: null
+theme: verification
+hubs:
+  - {hub: unchecked-verdicts, role: primary}
+relations: []
+---
+Scope a model code reviewer to narrow, named checks rather than an open request to review everything.
+
+## Implementations
+- notes/items/arxiv-org-abs-2604-03196.md: a study of review bots on agent pull requests closes with practitioner advice to give review bots narrow checks rather than general review (unmeasured; the study's own comment-quality measure is a keyword proxy)
+- sources/repos/VirtusLab__orca.md: each reviewer prompt's closing line states what it should not review, to keep reviewers out of each other's territory and avoid duplicate findings (design record, unmeasured)
+- sources/repos/continuedev__continue.md: review checks are markdown prompts kept in the repo, each one concern, such as AI slop in the changed files, editing at most one file and doing nothing if clean (unmeasured)
+- sources/repos/coldteadotai__abide.md: the compile guide phrases each judge question as an existence check on the added lines, since a vague whole-hunk question scores about 0.4 on everything and never fires (unmeasured)
+- sources/repos/google__elephant-goldfish-model.md: each reviewer persona states its false positives (planned files are not missing references, general terms are not jargon) and says when it has nothing to report; documents split at a standard header go to different reviewer sets (unmeasured)
+- sources/repos/javierbrea__eslint-plugin-boundaries.md: a PR review skill runs three named perspectives (issue fit, correctness, architecture) as parallel subagents, drops low-confidence findings and posts only as a comment, leaving the verdict to the maintainer (unmeasured)
+- sources/repos/rfa-rodrigo__SDD---Template.md: a read-only reviewer audits each stage's artifact against a closed, numbered defect list (8 to 22 items); no defect found is the expected answer (unmeasured)
+
+### concepts/evaluate-memory-over-time.md
+---
+name: "Test memory over time, not once"
+aliases: []
+kind: principle
+parent: null
+theme: evaluation
+hubs:
+  - {hub: ground-truth-unknown, role: primary}
+relations: []
+---
+Score memory at several points as facts are added, changed and aged out, not in one snapshot. A single scored run cannot show a fact never stored, evicted early, buried, or used after it went stale.
+
+## Implementations
+- notes/items/arxiv-org-abs-2507-05257.md: MemoryAgentBench FactConsolidation plants an old fact and its correction and checks which one is used
+- notes/items/arxiv-org-abs-2602-16173.md: PAHF swaps each persona for an evolved version between learning phases
+- notes/items/arxiv-org-abs-2603-23231.md: PERMA asks each task at three checkpoints (zero-memory control, right after the relevant sessions, at the end) and at 10% to 100% of history length
+- notes/items/arxiv-org-abs-2604-20006.md: Memora gives each question memory evidence (must appear) and forgetting evidence (deleted or replaced, must not appear), taken from a simulator's memory trace
+- notes/items/arxiv-org-abs-2605-25535.md: PerMemBench Memory Retention Rate samples 20 checkpoints per fact; presence is judged by an LLM over the top-10 similar entries
+- bound: notes/items/gh-hust-ai-hyz-memoryagentbench.md: a probe whose prompt states the resolution rule (larger serial number wins) measures rule following in one prompt, not whether an agent notices a revision unaided (the note's critique, unmeasured)
+- sources/repos/DylanZSZ__Memory-Collapse-Eval.md: each memory is rebuilt from the first N trajectories at several checkpoints and scored on one identical eval set beside no-memory and raw-trajectory arms
+
+### concepts/approximate-toward-the-cheap-error.md
+---
+name: An approximate check errs toward its cheaper mistake
+aliases: [under-approximate labels, over-approximate selection]
+kind: principle
+parent: null
+theme: verification
+hubs:
+  - {hub: unchecked-verdicts, role: primary}
+relations:
+  - {to: guard-fails-closed, type: overlaps, why: "shared: an imperfect check is built to fail on the safe side; differs: that one covers a guard that cannot compute its input, this one the direction a working approximation errs"}
+  - {to: grader-surfaces-uncertainty, type: supports, why: "an approximate label is reported as information, not turned into a pass"}
+  - {to: validate-test-selection-against-full-suite, type: overlaps, why: "shared: a test selector skips work, so it must err toward running tests; differs: that one decides when a selector may skip at all and how its misses are measured"}
+---
+When a check must approximate, choose the direction by what a miss costs: a label that only informs may under-approximate, while anything that skips or waives work must over-approximate, since its miss lets a real failure through.
+
+## Implementations
+
+- notes/items/doi-org-10-1145-3180155-3180164.md: the flaky label's errors are false flaky labels on real regressions (1.5% in the paper), so the label informs and never waives a red
+- sources/repos/slopus__happy.md: permissionHandler.ts matches approved shell rules by plain string prefix, so an approved prefix also admits chained commands that begin with it (the case to avoid, unmeasured)
+- notes/items/gh-deusdata-codebase-memory-mcp.md: a test selector picks tests from static reach plus per-test coverage and runs all tests when evidence is missing (unmeasured)
+- notes/items/julien-danjou-info-blog-your-ci-pipeline-wasnt-built-for-this.md: each finer test selector adds a class of missed tests, so the note prefers one full run per change over a finer dependency graph (unmeasured)
+- notes/items/arxiv-org-abs-2606-06284.md: narrowing visible tools or selected tests on hand-declared contracts fails silently by over-filtering when a contract is wrong, so a full fallback stays behind it (the note's reading, unmeasured)
+- notes/items/greptile-com-blog-make-llms-shut-up.md: a reviewer's learned suppression never suppresses security and logic issues; the note says only demote non-blocking findings, since one suppressed real finding lets a defect past the review gate (unmeasured)
+- sources/repos/BerriAI__litellm.md: duplicate-issue triage returns null when in doubt, since a false flag costs more than a miss (unmeasured)
+- sources/repos/CapeOfGoodCode__prepush-ci.md: if a local pass lets CI skip a commit, a missing service fails the check, never skips tests (unmeasured)
+- +11 more like these: notes/items/doi-org-10-1145-3180155-3180164.md; sources/repos/DevMortimer__pi-warden.md; sources/repos/Dicklesworthstone__destructive_command_guard.md; sources/repos/BerriAI__litellm.md; sources/repos/CapeOfGoodCode__prepush-ci.md; sources/repos/Piebald-AI__claude-code-system-prompts.md; sources/repos/METR__inspect-agents.md; sources/repos/SprocketLab__slop-code-bench.md; sources/repos/agentclientprotocol__agent-client-protocol.md; sources/repos/pnpm__pnpm.md; sources/repos/slopus__happy.md
+- notes/items/doi-org-10-1145-3180155-3180164.md: DeFlaker under-approximates coverage on purpose, since a missed hit only yields a false flaky label, while test selection must over-approximate, since a miss skips a test that could catch a bug
+- sources/repos/DevMortimer__pi-warden.md: the code gate deciding whether to spend a judge call favours recall, since a missed ask loses a real warning and an extra ask only costs money (result in ask-gate-halved-judge-calls)
+- sources/repos/Dicklesworthstone__destructive_command_guard.md: a command guard treats any span it cannot classify as executed, accepting blocked safe commands over allowed dangerous ones (unmeasured)
+- sources/repos/BerriAI__litellm.md: triage prompt says null when in doubt: false flags cost a maintainer more than misses (unmeasured)
+- sources/repos/CapeOfGoodCode__prepush-ci.md: a missing service must fail the local check, never skip tests, or pull request CI skips unchecked code (unmeasured)
+- sources/repos/Piebald-AI__claude-code-system-prompts.md: when many synced memory files vanish from disk at once, sync withholds all shared deletions, reading it as a wiped folder rather than intent (unmeasured)
+- sources/repos/METR__inspect-agents.md: METR's action monitor sets its escalation threshold at 3, below the gap's midpoint, since a false escalation costs one review card and a miss defeats the gate (unmeasured)
+- sources/repos/SprocketLab__slop-code-bench.md: the quality judge must find every occurrence and flag doubtful spans at the lowest of five confidence levels, trading precision for recall (unmeasured)
+- sources/repos/agentclientprotocol__agent-client-protocol.md: the schema parses leniently only where a fallback means less (display annotations, metadata); values the receiver acts on stay strict and fail with an error rather than silently doing something else (unmeasured)
+- sources/repos/pnpm__pnpm.md: issue triage marks work ready for an agent only if it could likely finish it correctly in one pass, and picks the more cautious state when evidence sits between states (unmeasured)
+- sources/repos/slopus__happy.md: a maintainer skill treats any feedback, 'sure' or a mixed reply as still iterating, never approval, and never batches actions across feedback (unmeasured)
+
+### evidence/keyword-matched-embeddings-once-raw-indexed.md
+---
+name: Keyword search matched embeddings once raw text was indexed
+kind: finding
+attached_to:
+  - {to: hybrid-retrieval, as: evidence-}
+---
+Once raw observations were indexed, keyword-only search matched the local-embedding mode on 470 LongMemEval-S questions (hit@5 0.951 against 0.938) at 10 ms against 131 ms median; the embedding mode changed 4 of 7 re-run retrieval results.
+
+## Sources
+- sources/repos/akitaonrails__ai-memory.md: one run per mode; the seven-question re-run is two runs; local-mode variance under investigation
+
+### evidence/keyword-severity-score-false-hits.md
+---
+name: A keyword score of review-comment severity matched the wrong words
+kind: finding
+attached_to:
+  - {to: check-the-scoring-instrument, as: evidence+}
+  - {to: grade-by-world-evidence, as: evidence+}
+---
+A review-comment signal score counted a comment as severe when any keyword appeared as a lowercase substring, so "rce" matched "source" and "force" and "oom" matched "room"; it measured mention of a severe topic, not correctness.
+
+## Sources
+- notes/items/arxiv-org-abs-2604-03196.md: the paper's figshare notebook (keyword in body_lower), read by the note; two raters hand-coded results afterwards (kappa 0.75), which reduces but does not remove false hits; released data disagree with the paper's counts
+
+### evidence/difficulty-from-fixed-panel-miss-rate.md
+---
+name: Rate each planted item's difficulty by a fixed panel's results
+kind: technique
+attached_to:
+  - {to: planted-ground-truth, as: technique}
+---
+Measure an item's difficulty, not label it: the solve rate of a fixed strong agent, or the share of a fixed panel of baseline test suites that miss a planted bug. Items every panel member catches add no signal.
+
+## Sources
+- notes/items/arxiv-org-abs-2510-19898.md: BugPilot Section 5.1 defines difficulty as a strong agent's solve rate; the panel-of-suites form is the note's adaptation
+- notes/items/arxiv-org-abs-2605-15229.md: retire planted bugs every variant catches, since they give no discordant cells (inferred)
+- notes/items/gh-gair-nlp-openswe.md: OpenSWE ran one fixed model four times per instance and kept tasks solved in 1 or 2 of 4; the band filter is not in the repo
+- notes/items/gh-gair-nlp-openswe.md: set the band once from a fixed anchor on training data, never from the current champion, or selection chases its own filter (inferred)
+
+### evidence/rule-reward-penalises-dropped-entities.md
+---
+name: Train query expansion on a rule-based reward that punishes dropped entities
+kind: technique
+attached_to:
+  - {to: deterministic-baseline-first, as: technique}
+---
+Score a query-expansion model's output with a rule-based reward, no model judge, that subtracts 30 when no keyword line keeps the query's named entities and 20 per entity missing from all output.
+
+## Sources
+- sources/repos/tobi__qmd.md: finetune/reward.py and finetune/README.md; called fast and deterministic, suitable as an RL signal (unmeasured)
+
+### evidence/hindsight-ranked-trace-embeddings.md
+---
+name: Train retrieval embeddings on hindsight rankings from agent traces
+kind: technique
+attached_to:
+  - {to: hybrid-retrieval, as: technique}
+---
+Take sessions where the agent searched and opened files before finding what it needed, have an LLM rank in hindsight what would have helped at each step, and train the embedding so its similarities match those rankings.
+
+## Sources
+- notes/items/cursor-com-blog-semsearch.md: Cursor's custom embedding model; labels come from agent behaviour, not generic code similarity
+
+### evidence/retrieved-examples-cut-template-compliance.md
+---
+name: Retrieved example files raised similarity but cut template compliance
+kind: finding
+attached_to:
+  - {to: examples-obey-their-rules, as: evidence+}
+---
+Generating an agent instruction file with 3 retrieved example files from other repositories, against zero-shot, raised ROUGE-1 to the human file (0.4585 vs 0.4225, n=62) but lowered compliance with the prompt's template (0.6919 vs 0.7387).
+
+## Sources
+- sources/repos/mehedisresearch__AGIT-Template.md: generation_agit_instruct results, gpt-4o-mini; single generation per file, similarity rather than agent outcomes
+
+### evidence/embedding-filter-beat-judge-add.md
+---
+name: A cheap embedding filter did most of the work; a model judge added little
+kind: finding
+attached_to:
+  - {to: deterministic-baseline-first, as: evidence+}
+---
+In an evolutionary code search, an embedding-similarity novelty filter gave substantial gains, and a model novelty judge on top of it added only a marginal gain.
+
+## Sources
+- notes/items/arxiv-org-abs-2509-19349.md: ShinkaEvolve section 5; circle packing only, qualitative, no seeds or variance in the text
+
+### evidence/extra-verify-stage-mostly-recalibrates.md
+---
+name: An extra verify stage over independent reviewers mostly recalibrated
+aliases: [three-stage review panel count]
+kind: finding
+attached_to:
+  - {to: independent-verifier, as: evidence+}
+---
+A verify stage added after independent reviewers and synthesis rejected 2 of 150 findings and lowered 21 severities, so the extra pass mostly recalibrated severity rather than catching wrong findings.
+
+## Sources
+- notes/items/gh-umputun-revmux.md: revmux's finders, synthesis and verify panel; the project's own count, one run of counts

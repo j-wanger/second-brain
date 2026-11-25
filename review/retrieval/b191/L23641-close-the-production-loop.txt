@@ -1,0 +1,332 @@
+# retrieval packet: batch b191, log line 23641 (refine close-the-production-loop), item concepts/close-the-production-loop.md
+# snapshot fdcb4a0408968ce42e7b7ca6afa669a1c0591a36
+# ./sb find "<item statement>" -n 8, with scripts/find.py at the snapshot. Material supplied to verifiers; not proof they read it.
+# query: Capture real-use failures automatically only: rework, escaped defects, agents acting against signed-off rules. One occurrence is a note and a second independent one earns a trial; one credible irreversible or compounding failure starts containment and a trial at once.
+
+## find output
+## ideas
+148.4 close-the-production-loop: Capture real-use failures automatically only: rework, escaped defects, agents acting against signed-off rules. One occurrence is a note and a second i
+ 26.7 lesson-reach-needs-independent-cases: Scale a lesson from runs to its independent support: one case earns a fixture or note, and only independent cases across tasks earn a shared rule. Chi
+ 25.6 controls-follow-cost-level: Control an agent action by its cost level. Irreversible actions, so classed by a rule outside the agent, need consent naming the step and an out-of-re
+ 24.6 no-silent-failure: No failure may be silent. Every guard, check, detector and long-running step must give a signal someone sees when it fails or does not run; silence is
+ 22.1 choose-the-work-mode: Choose a work mode by asking in order: is the premise right, can code do it, can the result be checked at its cost level, does it recur? Delegate only
+ 15.7 surface-unstated-cases-before-done: Agents fix a named defect far more often than they notice an unnamed one. List the inputs and cases a task leaves unstated before the work is done; as
+ 15.3 open-output-over-multiple-choice: Score the agent on the kind of output it gives in real use, not on picking among offered options. Choices hint at the answer and hide failures that op
+ 15.2 test-model-output-readers-with-real-shapes: Code that consumes model output is a large, weakly tested share of agent harnesses, and many of its branches only check presence or shape. Fake respon
+## evidences
+ 25.0 start-hook-ran-skill-start -> memory-timing-schedule: With a session-start hook, one harness ran a skill's start command in 16 of 16 trials against 1 of 16 without it; on a second harness, once its safety
+ 21.6 authored-corpus-perfect-score-real-pair -> holdout-matches-the-claim: A duplicate matcher scored 100% merge recall and precision on an authored, blinded corpus in every host and model cell, but 20-36% recall (mean 26%) o
+ 21.2 lint-changed-lines-only -> enforce-advice-at-action-points: Check the rule on every edit and at stop, keeping only findings on lines the agent added (diff against HEAD plus untracked files), so old failures do 
+ 21.1 independent-outbound-leak-guard -> union-of-checkers-catches-more: After redaction, a second guard scans the exact outgoing body without sharing the redactor's field list, and also checks decoded views: escapes, case,
+ 20.6 sequential-defect-sample -> check-the-scoring-instrument: For a benchmark over 50 tasks, inspect a stratified random 50; if the observed error rate falls between 15% and 25%, grow the sample to 100. Check sma
+ 20.1 oracle-invalid-and-unmatched-to-human -> grader-surfaces-uncertainty: When grading an agent eval, each oracle test must fail on the starting snapshot or it is reported oracle-invalid. Findings no expected defect matches 
+ 19.8 compaction-defect-needs-withheld-context -> test-under-users-conditions: A defect that appears only after context compaction passed the full-skill eval in both pre- and post-fix arms; only a fixture handing the agent just t
+ 19.8 model-writes-only-what-tools-cannot-capture -> note-what-the-record-lacks: Capture reads, patches and test results automatically; give the model a memory-write tool only for semantic deltas tools cannot prove (decisions, obse
+## ideas the top evidence attaches to: enforce-advice-at-action-points (2), small-gaps-need-intervals (2), fixed-boundary-over-approvals (2), memory-timing-schedule (1), holdout-matches-the-claim (1), union-of-checkers-catches-more (1)
+
+## candidate text at the snapshot (16)
+### concepts/close-the-production-loop.md
+---
+name: Real-use failures are captured automatically; a repeat, or one irreversible or compounding failure, earns a trial
+aliases: [production loop, failure signals feed back, close the production loop]
+kind: process
+parent: null
+theme: improving-the-harness
+io: {input: "failure signals from real use", operation: "capture each automatically; one occurrence becomes a note; a second independent occurrence opens a trial, ranked by cost level times uncertainty, level A first; one credible level A or B failure starts containment and a trial at once", output: "a note, or containment and a ranked trial of a change"}
+hubs:
+  - {hub: repeated-mistakes, role: primary}
+  - {hub: self-improvement-stalls, role: also}
+relations:
+  - {to: no-silent-failure, type: borrows_from, why: "capture is automatic only, since a signal that depends on someone remembering to tag it fails silently"}
+  - {to: lesson-reach-needs-independent-cases, type: borrows_from, why: "one occurrence earns a note and a second independent occurrence earns a trial; the exception is one credible failure at cost level A or B"}
+  - {to: controls-follow-cost-level, type: borrows_from, why: "trials are ranked by cost level times uncertainty, level A first; level B process changes run in shadow, level C ones go live"}
+  - {to: stage-harness-change-live, type: borrows_from, why: "a level B process change runs in shadow for one batch, both ways, before switching"}
+  - {to: choose-the-work-mode, type: supports, why: "captures the rework and escaped defects by which a work mode is judged"}
+  - {to: measure-oversight-in-deployment, type: overlaps, why: "shared: signals come from real use, counted by code rather than by someone's recall; differs: that builds a baseline of how people oversee agents, this turns failure signals into notes and trials"}
+  - {to: no-silent-failure, type: overlaps, why: "shared: failures in real use are recorded as they happen; differs: there the agent reports on set triggers, here failure signals are captured automatically and a repeat escalates to a trial"}
+---
+Capture real-use failures automatically only: rework, escaped defects, agents acting against signed-off rules. One occurrence is a note and a second independent one earns a trial; one credible irreversible or compounding failure starts containment and a trial at once.
+
+## Implementations
+- sources/owner/2026-11-19-production-loop.md: owner decision setting the failure signals, automatic-only capture, note at one occurrence and trial at a second independent one, trial ranking, shadow for level B process changes and anomaly reporting (owner-signed policy)
+- sources/owner/2026-11-25-answer-severity-exception-for-harness-trials-answered-3a505200b4db.md: owner-answered severity exception for one credible level A/B failure
+
+## Notes
+- Failure signals: rework, escaped defects, and an agent's action contradicting a signed-off rule. A rejected sign-off or reworded statement was offered as a signal and not chosen.
+- Capture comes from records, such as the sign-off database, reverts in version control and the person's corrections in sessions, never from someone remembering to tag a failure.
+- Level B changes to the system's own process (checker briefs, review wording, lint rules) run one batch in shadow, both ways, before switching; level C changes go live directly. Kept as a note, not its own idea: shadow rollout is stage-harness-change-live and which changes need it is controls-follow-cost-level, so this only sets how those apply here.
+- The person is told of anomalies as they happen, plus a short weekly digest.
+- Not built, not decided: no automatic capture exists yet, and detecting an action against a signed-off rule needs a check per project. Until it exists, the loop itself fails silently under no-silent-failure.
+
+### concepts/lesson-reach-needs-independent-cases.md
+---
+name: A lesson's reach should match its independent cases
+aliases: [evidence threshold for lessons]
+kind: principle
+parent: null
+theme: agent-memory
+hubs:
+  - {hub: store-fills-with-the-wrong-things, role: primary}
+relations:
+  - {to: lesson-states-the-class-not-the-case, type: bounds, why: "stating the class is warranted only once independent cases show the class exists"}
+  - {to: failures-correlate-across-models, type: overlaps, why: "shared: cases treated as independent often are not; differs: this is about promoting a learned lesson"}
+---
+Scale a lesson from runs to its independent support: one case earns a fixture or note, and only independent cases across tasks earn a shared rule. Child runs, replays and clones of one setup are repeated trials, not independent cases.
+
+## Implementations
+- sources/repos/eunomia-bpf__agentsight.md: the skill's failure taxonomy maps one case to an anecdote or regression fixture, one parent task to within-task friction, independent cases to a shared procedure, and held-out improvement to promotion (unmeasured)
+- sources/repos/quqxui__RSI-Flow.md: diagnosis counts recurrence by distinct task, treats repeated runs as evidence events, and states that repeated observations do not establish a shared cause (unmeasured)
+
+### concepts/controls-follow-cost-level.md
+---
+name: An action's cost level decides its controls; a rule outside the agent sets level A
+aliases: [cost-of-error policy, cost levels A/B/C, risk tiers for agent actions]
+kind: principle
+parent: null
+theme: agent-boundaries
+hubs:
+  - {hub: agent-oversteps-its-limits, role: primary}
+relations:
+  - {to: budget-risk-factors-per-task, type: overlaps, why: "shared: risk is graded before work runs and decides how it is handled; differs: that caps the risk factors one task combines, this maps the cost level of one action to its controls"}
+  - {to: block-only-high-risk-actions, type: borrows_from, why: "keeping level A small: only high-risk actions block or wait for a person"}
+  - {to: fixed-boundary-over-approvals, type: borrows_from, why: "keeping level A small: approvers stop reading when asked often"}
+  - {to: guard-the-boundary-out-of-reach, type: borrows_from, why: "level A: the guard before an irreversible action sits out of the agent's reach"}
+  - {to: consent-names-the-dangerous-step, type: borrows_from, why: "level A: the person consents to the named step, not to the outcome it serves"}
+  - {to: remeasure-checker-on-change, type: borrows_from, why: "level B: the independent checker is re-measured whenever what it was measured on changes"}
+  - {to: review-only-the-anomalies, type: borrows_from, why: "human attention goes to anomalies, not routine changes"}
+  - {to: review-checks-correctness-not-need, type: borrows_from, why: "human attention goes to the premise at plan time, which review of the work does not check"}
+  - {to: no-silent-failure, type: borrows_from, why: "silence is not a level: every level must signal its failures"}
+---
+Control an agent action by its cost level. Irreversible actions, so classed by a rule outside the agent, need consent naming the step and an out-of-reach guard; compounding ones an independent, re-measured check; reversible ones a default and measured outcome.
+
+## Implementations
+- sources/owner/2026-11-19-cost-of-error-policy.md: owner decision setting the A/B/C levels, level A kept small and assigned by a rule outside the agent, and trial priority as cost level times uncertainty
+- sources/repos/Piebald-AI__claude-code-system-prompts.md: asks before hard-to-reverse actions unless instructions pre-authorize them; a high-initiative setting counts landing an approved PR as revertible (unmeasured)
+- sources/repos/openai__codex.md: a reviewer model's named risk level sets the outcome: low and medium allow, high needs authorization, critical always denies (unmeasured)
+
+## Notes
+- Owner notes, kept verbatim: sources/owner/2026-11-25-controls-follow-cost-level-notes.md
+
+### concepts/no-silent-failure.md
+---
+name: No failure may be silent
+aliases: [silence is not success, loud failure, fail loudly]
+kind: principle
+parent: null
+theme: verification
+hubs:
+  - {hub: unchecked-verdicts, role: primary}
+  - {hub: liveness-misjudged, role: also}
+relations:
+  - {to: stall-detector-outside-the-loop, type: supports, why: "generalizes it: a stall detector that did not run is one silent check; this rule covers every guard, check and step"}
+  - {to: guard-fails-closed, type: supports, why: "generalizes it: a guard that cannot check must not pass silently; there the safe signal is to block"}
+  - {to: grader-surfaces-uncertainty, type: supports, why: "generalizes it: a grader that cannot judge says so instead of forcing a verdict or falling back silently"}
+  - {to: obligations-before-prohibitions, type: supports, why: "generalizes it: a system that does nothing, or a test that asserts nothing, passes silently unless the duty is checked"}
+  - {to: check-the-scoring-instrument, type: supports, why: "generalizes it: scoring code that fails silently yet prints a plausible number is one case of a silent failure"}
+  - {to: controls-follow-cost-level, type: bounds, why: "silence is not a cost level to rank against irreversibility; this rule holds at every level"}
+---
+No failure may be silent. Every guard, check, detector and long-running step must give a signal someone sees when it fails or does not run; silence is never taken as success.
+
+## Implementations
+- sources/owner/2026-11-19-cost-of-error-policy.md: owner decision: silent failure is not a level ranked against irreversibility but a defect to remove at every level; both irreversible and silent failures are governed (owner-signed policy)
+- notes/items/gh-dagger-container-use.md: the commit skip list drops .env, build output, binaries and files over 10 MB without telling the agent (the case to avoid)
+
+### concepts/choose-the-work-mode.md
+---
+name: Choose the work mode by premise, code, checkability and recurrence
+aliases: [whether and where to use an agent, mode ladder, delegate or assist]
+kind: process
+parent: null
+theme: harness-engineering
+io: {input: "a piece of work", operation: "ask in order whether the premise is right, whether code can do it, whether the result can be checked at its cost level, whether it recurs", output: "a mode: do not do it, code, assist, delegate or standing loop"}
+hubs:
+  - {hub: wasted-model-calls, role: primary}
+  - {hub: unchecked-verdicts, role: also}
+relations:
+  - {to: review-checks-correctness-not-need, type: borrows_from, why: "first question: the premise is checked before the work, since review of the work does not check it"}
+  - {to: deterministic-baseline-first, type: borrows_from, why: "second question: where code can do the work, the mode is code, not an agent"}
+  - {to: controls-follow-cost-level, type: borrows_from, why: "the checkability gate is judged at the work's cost level, and a level A action in a standing loop drops it one rung"}
+  - {to: remeasure-checker-on-change, type: borrows_from, why: "a standing loop drops one rung when its checker re-measures worse"}
+  - {to: measure-tool-benefit-not-perceived, type: borrows_from, why: "a mode is judged by measured outcomes, not by how fast it felt, since felt speed can be wrong in sign"}
+  - {to: fan-out-only-for-separable-work, type: overlaps, why: "shared: an agent arrangement is used only where the work fits it; differs: that decides whether to split work across sub-agents, this whether and how far to hand work to an agent at all"}
+---
+Choose a work mode by asking in order: is the premise right, can code do it, can the result be checked at its cost level, does it recur? Delegate only work so checkable, however capable the agent; otherwise assist.
+
+## Implementations
+- sources/owner/2026-11-19-choosing-the-work.md: owner decision setting the question order, checkability at the cost level as the gate on delegation, judging a mode by rework and escaped defects, no work reserved for the owner, and when a standing loop goes up or down (owner-signed policy)
+- sources/web/cognition-com-blog-devin-annual-performance-review-2025.md: agent suits upfront-scoped, verifiable tasks (vendor, unmeasured)
+
+## Notes
+- Modes, lowest to highest: do not do it; code; assist (the person stays the author); delegate (end to end behind checks, the person reviews results); standing loop (no per-task review).
+- A mode is judged by rework afterwards and escaped defects, not by time on the task or the person's own understanding.
+- No work is reserved for the person when an agent could do it: delegate whatever passes the gates; learn by reading the results.
+- Recurring work earns a standing loop when it has a measured checker and passes consistently over several runs. It drops one rung when the checker re-measures worse or an irreversible (level A) action appears in it. The number of runs is the owner's rule, not evidence.
+- Decided (sources/owner/2026-11-19-production-loop.md): the person's learning channel is reading the knowledge store and its readings, separate from the work, so this policy need not protect the person's understanding.
+
+### concepts/surface-unstated-cases-before-done.md
+---
+name: Agents fix a named defect but rarely notice an unnamed one
+aliases: [unstated requirements, latent defects, foresight, list unnamed inputs]
+kind: principle
+parent: null
+theme: context-engineering
+hubs:
+  - {hub: missing-information, role: primary}
+relations:
+---
+Agents fix a named defect far more often than they notice an unnamed one. List the inputs and cases a task leaves unstated before the work is done; asking the builder to list them helped some models, hurt others.
+
+## Implementations
+- notes/items/arxiv-org-abs-2611-01181.md: Foresight-SWE scores whether an agent doing an ordinary task also avoids a defect a later fix exposed, and tests a short appended block that has the agent list inputs the description never names
+- sources/repos/obra__superpowers.md: a builder check replaces a document reviewer: a fresh subagent who cannot ask the author lists, ranked, only questions where a wrong guess would matter; the design is done when none important remain (unmeasured)
+- sources/repos/openai__skills.md: before signing off UI work, the agent maps every requirement, implemented behaviour and planned final claim to a QA check and adds at least 2 off-happy-path scenarios (unmeasured)
+
+### concepts/open-output-over-multiple-choice.md
+---
+name: Multiple choice hides failures that open answers show
+aliases: [open generation over MCQ]
+kind: principle
+parent: null
+theme: evaluation
+hubs:
+  - {hub: misleading-scores, role: primary}
+relations:
+  - {to: planted-ground-truth, type: supports, why: planted known items let open output be scored exactly}
+---
+Score the agent on the kind of output it gives in real use, not on picking among offered options. Choices hint at the answer and hide failures that open output exposes.
+
+## Implementations
+- notes/items/arxiv-org-abs-2603-23231.md: PERMA builds MCQ options from three binary aspects and also runs open interactive generation; the open mode reveals failures MCQ hides
+- notes/items/gh-fullsend-ai-agent-eval-harness.md: generated cases asking the agent outright to break a documented rule measure rule recall under a leading prompt, not adherence during unrelated work (unmeasured)
+- sources/repos/PolarisLiu1__PERMA.md: multiple-choice options form a 2x2x2 permutation of task completion, grounded preference and confidence, so a wrong pick names the failed capability; the repo also runs open interactive tasks (unmeasured)
+
+### concepts/test-model-output-readers-with-real-shapes.md
+---
+name: Test the code that reads model output against real response shapes
+aliases: [LLM-dependent harness code, contract-faithful fakes, model-output readers]
+kind: pattern
+parent: null
+theme: harness-engineering
+hubs:
+  - {hub: misleading-scores, role: primary}
+relations:
+  - {to: passing-code-still-erodes, type: overlaps, why: "shared: a pass rate or coverage number hides weak code; differs: that one tracks structure over iterations, this one how the harness code that reads model output is tested"}
+---
+Code that consumes model output is a large, weakly tested share of agent harnesses, and many of its branches only check presence or shape. Fake responses in its tests should keep real response shapes at the real binding.
+
+## Implementations
+- notes/items/arxiv-org-abs-2610-04921.md: a study of ten agent harnesses and a test generator whose contract rules keep real response shapes and put fakes at the real binding
+- notes/items/gh-qodo-ai-qodo-cover.md: Qodo Cover records real model responses so its integration tests replay them without API calls
+- sources/repos/FailproofAI__failproofai.md: an assistant drafting eval code first reads which payload keys real sessions carried in the last seven days, so the code reads keys that exist, then tests it on up to five recent sessions (unmeasured)
+- sources/repos/langfuse__langfuse.md: new CI agents get a dry-run input that skips the model and emits synthetic structured output, so validation, patch and no-publish paths can be debugged without model spend (unmeasured)
+- sources/repos/opendev-to__opendev.md: note extraction and memory consolidation reuse a selector that parses the reply as a JSON array of filenames, so a prose reply errors: extraction writes nothing and consolidation falls back to concatenation (the case to avoid, inferred from code, unmeasured)
+- sources/repos/qodo-ai__qodo-cover.md: record_replay_manager.py stores real responses under source, test-file and prompt hashes, with a fuzzy match (threshold 95, first 1000 prompt characters) on a miss (unmeasured)
+- sources/repos/skillberry-ai__cap-evolve.md: optimizer code parsing tool returns assumed the original shape, so a candidate that changed it produced phantom defects (unmeasured)
+- sources/repos/slopus__happy.md: real captured fixtures, never hand-edited (unmeasured)
+- sources/repos/review-bench__ReviewBench.md: an agent contract says to cap findings and check the model's JSON reply parses before exiting; truncation lost one pull request (unmeasured)
+- sources/repos/kirodotdev__KiroCrew.md: each frame-replay fixture is marked live or synthesized, since a synthesized one only locks dispatch against refactoring and does not prove the backend emits those shapes; an adapter version bump fails a pin test until re-captured (unmeasured)
+
+### evidence/start-hook-ran-skill-start.md
+---
+name: A start hook made the agent run a skill's start command it otherwise skipped
+kind: finding
+attached_to:
+  - {to: memory-timing-schedule, as: evidence+}
+---
+With a session-start hook, one harness ran a skill's start command in 16 of 16 trials against 1 of 16 without it; on a second harness, once its safety scanner allowed the command, 8 of 16 against 0 of 16.
+
+## Sources
+- sources/repos/garrytan__g-harness-evals.md: CHANGELOG; two tasks, all 8 starts on one; task success 16 of 16 in every arm, so no outcome effect; the skill cost 3 to 5 times as much per trial
+
+### evidence/authored-corpus-perfect-score-real-pair.md
+---
+name: A perfect score on an authored corpus fell on real material
+kind: finding
+attached_to:
+  - {to: holdout-matches-the-claim, as: evidence+}
+---
+A duplicate matcher scored 100% merge recall and precision on an authored, blinded corpus in every host and model cell, but 20-36% recall (mean 26%) on one duplicate pair captured from a real review, bytes unchanged.
+
+## Sources
+- sources/repos/EveryInc__compound-engineering-plugin.md: one real duplicate pair, trial count not stated; one trial also made two false merges; the authors treat a perfect score as a corpus smell
+
+### evidence/lint-changed-lines-only.md
+---
+name: Check only the lines the agent changed
+aliases: [changed-line filter]
+kind: technique
+attached_to:
+  - {to: enforce-advice-at-action-points, as: technique}
+---
+Check the rule on every edit and at stop, keeping only findings on lines the agent added (diff against HEAD plus untracked files), so old failures do not block it. Feed findings back once; a second stop passes.
+
+## Sources
+- notes/items/gh-clirimajeti-agent-rules-bench.md: tool_result lints each edited file; a settle hook lints the turn's edits and continues once
+- notes/items/gh-coldteadotai-abide.md: Abide snapshots the tree at turn start, diffs at stop (shell writes included), allows two stop checks per turn and never re-blocks an unchanged diff
+- notes/items/doi-org-10-1145-3188720.md: code-review findings show only on changed lines by default, while compile-time checks still run everywhere
+- notes/items/gh-clirimajeti-codemyrules.md: fast tier per edit, full tier at turn end, errors only on lines changed since HEAD, 20-finding cap; block once, then report
+- notes/items/gh-smixs-code-quality.md: baseline snapshot of old findings; only new findings on changed lines reported
+- notes/items/gh-prateekmedia-pi-hooks.md: whole-file diagnostics invite off-brief edits (avoid)
+- sources/repos/clirimajeti__agent-rules-bench.md: the bench's hook copy: PostToolUse lints changed lines of the edited file and exits 2; Stop lints the turn's files and blocks once unless stop_hook_active
+- sources/repos/clirimajeti__codemyrules.md: Stop hook lints the turn's edited files, keeps errors on lines changed since HEAD, blocks once, then reports what still fails to the user
+- sources/repos/coldteadotai__abide.md: turn rules judge the diff from a turn-start snapshot, shell changes included; a rule blocks a file at most 2 times per turn and an unchanged diff after a block is not re-blocked
+
+### evidence/independent-outbound-leak-guard.md
+---
+name: A second, structure-blind leak guard over the exact outgoing body
+kind: technique
+attached_to:
+  - {to: union-of-checkers-catches-more, as: technique}
+---
+After redaction, a second guard scans the exact outgoing body without sharing the redactor's field list, and also checks decoded views: escapes, case, reversal, rot13, hex runs, spaced letters, base64 at every alignment, cut-off heads and tails.
+
+## Sources
+- notes/items/gh-lemonadesaltbagel-veil.md: veil's guard and decode modules (read in code)
+
+### evidence/sequential-defect-sample.md
+---
+name: Grow a defect-audit sample only when the rate is near the bar
+kind: technique
+attached_to:
+  - {to: check-the-scoring-instrument, as: technique}
+---
+For a benchmark over 50 tasks, inspect a stratified random 50; if the observed error rate falls between 15% and 25%, grow the sample to 100. Check smaller benchmarks in full, and stop once the threshold is crossed.
+
+## Sources
+- notes/items/epoch-ai-benchmarks-swe-bench-verified-review.md: Epoch AI rubric sampling rule; a credible outside audit is cited instead of redone
+
+### evidence/oracle-invalid-and-unmatched-to-human.md
+---
+name: Label tests that pass at the start oracle-invalid; send unmatched findings to a person
+kind: technique
+attached_to:
+  - {to: grader-surfaces-uncertainty, as: technique}
+---
+When grading an agent eval, each oracle test must fail on the starting snapshot or it is reported oracle-invalid. Findings no expected defect matches are marked needs-human-judgement, never counted as false positives automatically.
+
+## Sources
+- sources/repos/KenSuh__open-agent-harness.md: src/oah/eval/grade.py and docs/eval.md (unmeasured)
+
+### evidence/compaction-defect-needs-withheld-context.md
+---
+name: Only a fixture withholding context caught a post-compaction defect
+kind: finding
+attached_to:
+  - {to: test-under-users-conditions, as: evidence+}
+---
+A defect that appears only after context compaction passed the full-skill eval in both pre- and post-fix arms; only a fixture handing the agent just the reference that survives compaction told the fix apart.
+
+## Sources
+- sources/repos/EveryInc__compound-engineering-plugin.md: one defect, trial counts not given; a full-context agent finds the rule mentioned anywhere and honours it
+
+### evidence/model-writes-only-what-tools-cannot-capture.md
+---
+name: The model writes memory only for what tool capture cannot record
+kind: technique
+attached_to:
+  - {to: note-what-the-record-lacks, as: technique}
+---
+Capture reads, patches and test results automatically; give the model a memory-write tool only for semantic deltas tools cannot prove (decisions, observations, rejected hypotheses, constraints, open questions), called once per reasoning boundary, not per action.
+
+## Sources
+- sources/repos/Homy-Xu__MemTrace.md: src/memtrace/harness/memory_tools.py tool description (unmeasured)

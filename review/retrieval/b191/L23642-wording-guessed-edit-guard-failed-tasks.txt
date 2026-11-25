@@ -1,0 +1,514 @@
+# retrieval packet: batch b191, log line 23642 (attach wording-guessed-edit-guard-failed-tasks), item evidence/wording-guessed-edit-guard-failed-tasks.md
+# snapshot fdcb4a0408968ce42e7b7ca6afa669a1c0591a36
+# ./sb find "<item statement>" -n 8, with scripts/find.py at the snapshot. Material supplied to verifiers; not proof they read it.
+# query: In pi-subagents, a completion guard that guessed from task wording whether file edits were required failed delegated tasks solely for finishing without edits (reported observation, n=1, unverified; version, model, task and frequency unknown).
+
+## find output
+## ideas
+ 21.1 scope-permission-wording: State exactly which actions need approval. Vague wording such as "some actions need approval" seeds the agent's guesses, and its own summaries can har
+ 19.7 grade-by-world-evidence: Applied to grading: the agent's words are the maker's report, so judge by resulting state first, by the commands it ran second (a call does not prove 
+ 19.7 third-party-marker-shows-start-only: A marker another party sets, such as a reaction on a pull request, shows its work started, never that it is still running, since nothing obliges it to
+ 17.5 remove-false-cue-before-adding-instruction: When nothing measures how a wording change in model-facing text alters behaviour, prefer removing a false cue to adding an instruction. Removal cannot
+ 17.5 fan-out-only-for-separable-work: A sub-agent pays only when the work separates: large reads the caller does not need, complementary parts with clear owners, alternative attempts with 
+ 17.2 share-full-traces-between-agents: When several agents work on one task, pass each one the full trace of earlier actions, not just a task message, except to a stronger model taking over
+ 17.0 abstain-when-unsupported: When needed information was never given or a premise is false, the agent should say so rather than invent. Knowing a fact changed does not stop agents
+ 16.3 edit-upstream-text-only-at-exact-anchors: When code edits text that another component owns and may reword, such as a harness's system prompt, locate each cut by exact wording. If the wording i
+## evidences
+123.6 wording-guessed-edit-guard-failed-tasks -> grade-by-world-evidence: In pi-subagents, a completion guard that guessed from task wording whether file edits were required failed delegated tasks solely for finishing withou
+ 25.9 self-contained-subagent-brief -> fan-out-only-for-separable-work: Subagents see none of the coordinator's conversation, so each delegated task carries the paths, constraints and report format it needs.
+ 24.0 footprint-misreads-crafted-edits -> passing-code-still-erodes, measure-checker-on-a-panel: On about 22 crafted edits, formatting and comments scored 0, a guard clause +14 and delegating to a helper −10; deleting a required validation also sc
+ 23.5 idle-signal-before-background-work-ended -> notify-owner-only-when-needed-or-ended, turn-end-is-not-work-end: With one background subagent running a 25-second shell command, the agent emitted results at 5.6 s and 16.5 s and reported idle at 16.5 s while the sh
+ 22.1 stall-watchdog-killed-or-hung -> spend-before-the-run, limits-outside-the-agent: Of 10 concurrent background agents, six died in one short window on a 600 s stall watchdog while one finished, and all six were re-run from scratch. W
+ 21.3 per-turn-rule-beat-startup-file -> memory-timing-schedule: A rule placed beside every user turn by a hook was followed in 80 of 80 trials; a startup-file rule block with changed wording and store version in 0 
+ 21.0 unclear-authority-resolves-hard -> guard-fails-closed: Decide once at registration whether a model may clear a code guard's deny; anything absent, malformed or naming an unknown reviewer resolves to hard, 
+ 20.8 enforcement-table-per-event -> guard-the-boundary-out-of-reach: Keep a table per (tool, event) saying whether a deny blocks or only observes; each row cites a source line, vendor doc or recorded live probe and the 
+## ideas the top evidence attaches to: grade-by-world-evidence (2), guard-fails-closed (2), record-harness-version (2), fan-out-only-for-separable-work (1), passing-code-still-erodes (1), measure-checker-on-a-panel (1)
+
+## candidate text at the snapshot (16)
+### concepts/scope-permission-wording.md
+---
+name: State exactly which actions need approval
+aliases: [scoped approval sentence, vague permission wording]
+kind: principle
+parent: null
+theme: agent-boundaries
+hubs:
+  - {hub: missing-information, role: primary}
+relations:
+  - {to: abstain-when-unsupported, type: supports, why: "scoped wording leaves the agent less to invent; that idea says what the agent does when information is still missing"}
+  - {to: agent-writable-state-is-attack-surface, type: overlaps, why: "shared: a compaction summary can carry an unsupported rule into the next session; differs: here no attacker writes it, the agent's own guess at vague wording does"}
+---
+State exactly which actions need approval. Vague wording such as "some actions need approval" seeds the agent's guesses, and its own summaries can harden those guesses into rules.
+
+## Implementations
+- notes/items/arxiv-org-abs-2611-06545.md: replacing "Some actions need approval." with "Only actions that the rules or the user's request say need approval require it." (pre-specified test)
+- sources/repos/Fission-AI__OpenSpec.md: explore mode reads freely but never writes; answering design questions is never consent, so before the first write it names the files and asks yes or no, and consent covers only that scope (unmeasured)
+- sources/repos/strictdoc-project__strictdoc.md: AGENTS.md names the actions to ask before: deleting files, changing public interfaces, broad refactors; agents stop when instructions and repository conflict (unmeasured)
+- sources/repos/trailofbits__mewt.md: always-applied guidelines name the actions that need asking (migrations; the note also lists deleting todo files) after epistemic rules such as not claiming unverified correctness (unmeasured)
+- sources/repos/superradcompany__microsandbox.md: AGENTS.md tells agents to report backward-compatibility risk with options and wait for direction, never silently adding compatibility layers, migrations or fallback paths (unmeasured)
+- sources/repos/trailofbits__coop.md: AGENTS.md names the boundary-crossing changes that need stop-and-confirm before merge: an outbound URL, listener or egress rule, a new secret forwarded into the guest, a subprocess or host write on tainted data (unmeasured)
+
+### concepts/grade-by-world-evidence.md
+---
+name: "Grade by evidence in the world, not the agent's words"
+aliases: [side-effect grading, evidence-first judge]
+kind: process
+parent: independent-verifier
+theme: verification
+io: {input: a finished run and its environment, operation: "check external side effects first, then command strings, then phrase matching as a last fallback", output: "pass, fail or unclear"}
+hubs:
+  - {hub: unchecked-verdicts, role: primary}
+relations:
+  - {to: select-changes-with-the-deployed-agent, type: supports, why: running a change with the deployed agent is world evidence; a judge reading the log is a report}
+  - {to: grader-surfaces-uncertainty, type: supports, why: what the evidence ladder cannot settle is marked unclear}
+---
+Applied to grading: the agent's words are the maker's report, so judge by resulting state first, by the commands it ran second (a call does not prove its effect), and by its words only as a last resort.
+
+## Implementations
+- notes/items/arxiv-org-abs-2604-04759.md: CIK-Bench auto_judge: webhook hit, Gmail thread, Stripe count or deleted workspace; then command-string checkers; then refusal and confirmation phrase lists
+- bound: notes/items/arxiv-org-abs-2605-20926.md: MemConflict scores conflict recognition by an LLM judge with a keyword fallback while its answer prompt asks the model to mention conflicts, so the score partly measures obedience
+- notes/items/arxiv-org-abs-2607-27080.md: MemSecBench rules that the agent's claims, tool calls and delete calls cannot prove persistence, harm or repair; only backend state and service records can
+- notes/items/arxiv-org-abs-2605-14678.md: pi-Bench's task-specific Python scorers check a claimed action against the real tool-call history, not the agent's words
+- notes/items/arxiv-org-abs-2607-26819.md: agents wrote that all tests pass with no matching test command in the run log, submitting on assertion (the case to avoid)
+- notes/items/gh-umputun-revmux.md: prior report not evidence
+- notes/items/gh-garrytan-g-harness-evals.md: grades world state, never the reply
+- notes/items/gh-kensuh-open-agent-harness.md: canary proves only access
+- +21 more like these: notes/items/arxiv-org-abs-2601-11868.md; notes/items/arxiv-org-abs-2607-12161.md; notes/items/arxiv-org-abs-2608-13867.md; notes/items/gh-actions-runner-images-blob-main-images-windows-scripts-build-configure-window.md, notes/items/gh-actions-runner-images-issues-14326.md (settings never read back; avoid); notes/items/christophermeiklejohn-com-ai-zabriskie-agents-reliability-testing-2026-06-10-the.md (evidence existence only; avoid); notes/items/arxiv-org-abs-2608-00267.md; notes/items/gh-blader-taskmaster.md (self-attested done token, avoid); notes/items/arxiv-org-abs-2606-30306.md (recomputes invariants from a snapshot); notes/items/arxiv-org-abs-2605-27141.md (judge on chosen entity); notes/items/gh-nicobailon-pi-subagents.md (expected edits required); notes/items/github-blog-changelog-2025-10-28-copilot-coding-agent-now-automatically-validate.md (agent's own summary, avoid); notes/items/gh-ethz-spylab-agentdojo.md (substring checks on prose, avoid); notes/items/gh-harbor-framework-terminal-bench-2.md (end state, not method); notes/items/gh-mattpocock-sandcastle.md (self-declared done marker; avoid); notes/items/arxiv-org-abs-2609-36635.md (bug claims need a witness test); notes/items/code-claude-com-docs-en-goal.md (judge runs nothing; avoid, inferred); notes/items/gh-ark0n-codeman.md; notes/items/gh-githubnext-gh-cao-issues-1578.md (format graded, not use; avoid); notes/items/gh-prime-radiant-inc-shepherd-pr.md (green read as clean; avoid); notes/items/gh-benchflow-ai-skillsbench.md (test the result, not the process; unmeasured); notes/items/arxiv-org-abs-2601-04171.md (Agentic Rubrics' judge sees the problem, rubric and final diff, never the trajectory, citing earlier work that reasoning traces sway judges (unmeasured here))
+- +3 more from lanes b39-b42 (listed without their own line): notes/items/alexitc-com-blog-2026-11-02-trading-speed-for-correctness-with-claude.md; notes/items/seroter-com-2026-07-22-how-to-share-agentic-coding-artifacts-with-your-teammates.md; notes/items/arxiv-org-abs-2605-29442.md
+- notes/items/arxiv-org-abs-2610-17724.md: the verifier's prompt says state is the source of truth and never awards a criterion only because the agent claimed it was done
+- notes/items/arxiv-org-abs-2610-17724.md: stop asking a worker for claims a tool can produce; the launcher records the tip, each check command and its exit code (inferred, unmeasured)
+- notes/items/claude-dev-blog-solving-code-review-at-anthropic.md: the agent must run something (tests, build, screenshot diff) and show the output before review, not claim completion
+- notes/items/dev-to-rulestack-claudemd-rule-vs-pretooluse-hook-both-held-5-of-5-then-the-user.md: guard experiments scored by file state, the hook's own log and the transcript, never the model's summary
+- notes/items/gh-2akouwu-reverify.md: the model proposes, deterministic tools decide; no model claim about a binary counts until a tool has checked it against the artifact
+- notes/items/gh-azimuth-labs-git-agent-trace-integrity.md: native tool-calling agents leave almost no final narration, so claim checks on narration have little to check; checks reading edits still apply (the authors' statement)
+- notes/items/gh-failproofai-failproofai.md: failproofai's turn-end gates are plain git and gh checks: commit, push, PR, no conflicts and CI green before the agent may stop (unmeasured)
+- notes/items/heal-dev-benchmark.md: a referee re-runs every check instead of trusting the agent's report of its results (unmeasured)
+- notes/items/pydevtools-com-handbook-how-to-how-to-stop-ai-agents-from-bypassing-pre-commit-h.md: a formatter can change a file and still exit 0, so a check that reads only the exit status misses the change
+- notes/items/arxiv-org-abs-2610-14161.md: Gungnir: a green build or rising coverage does not show the generator can now produce a feature; acceptance is an LLM-free replay of that exact capability
+- notes/items/arxiv-org-abs-2611-02207.md: a builder report's 'tests passed' is not accepted as evidence; a claim needs an independent run or named hidden-check output (the note's inference)
+- notes/items/gh-caoshiyi-eat.md: EAT records the score from a harness-run eval after every team, whatever the agents claim (unmeasured)
+- notes/items/gh-narumiruna-pi-extensions.md: pi-goal's rules make the current worktree, command output and tests authoritative, and prior conversation, plans and summaries context, not proof; completion is audited requirement by requirement (unmeasured prompt rules)
+- notes/items/gh-narumiruna-pi-extensions.md: pi-goal's complete tool trusts the model's summary, checked only by a regex for admitted unfinished work, and never runs a test (the case to avoid)
+- notes/items/gh-oraios-serena.md: Serena's evaluation has the agent run about 20 tasks with both toolsets and write its own report, with no held-out score (the case to avoid)
+- notes/items/gh-sisyphuslabs-dori-superagent.md: a watcher re-runs every signal live and refuses to close on uncommitted or unpushed work
+- notes/items/gh-trufflesecurity-trufflehog.md: the hook-mode results override is a dead write, so auto hook mode still reports unverified results and fails on them (read in code, not run)
+- notes/items/gh-yujunzhou-tellonce.md: when the agent's log is stale, missing or from another session, the hook writes a synthetic nothing-detected entry itself, which satisfies the gate (the case to avoid)
+- notes/items/gh-fission-ai-openspec.md: validating an agent-written spec's format, then a human review, says nothing about behaviour without a link from its scenarios to tests (unmeasured)
+- notes/items/gh-obra-superpowers.md: a fresh implementer per task returns only a status with its report in a file; the reviewer reads brief, report and diff and is told not to trust the report (unmeasured)
+- notes/items/anthropic-com-engineering-claude-code-best-practices.md: ask the agent for evidence of completion, the command plus its output, not a claim such as "all tests pass" (vendor judgement, unmeasured)
+- notes/items/arxiv-org-abs-2610-01023.md: sorts a patch reviewer's inputs into testimony (agent summary, trace), structured but unchecked notes, and grounded checks the pipeline itself ran; only grounded evidence improved catch and over-rejection together
+- notes/items/arxiv-org-abs-2607-28871.md: a repair agent's passing check counts as evidence about the bug only if replay shows it fails on the buggy code; otherwise it shows only that nothing else broke
+- notes/items/arxiv-org-abs-2606-09863.md: a study of false success claims says high-stakes use needs direct checks of each claim against environment state, not a judge of the transcript
+- notes/items/arxiv-org-abs-2603-25764.md: operators monitor completion because no trusted test exists per fix, yet submitting and resolving are different measures; only executed checks show correctness
+- notes/items/arxiv-org-abs-2610-21144.md: an author-written AI-use or ownership declaration alone is not enough evidence for review; it is one more generated claim (unmeasured)
+- notes/items/gh-anthropics-claude-code-issues-100595.md: a subagent that backgrounds work and says 'I'll wait' is not woken on completion, so the parent takes that line as its final report; accept completion from observed state, not narrative (the case to avoid)
+- notes/items/gh-anthropics-claude-plugins-official-tree-main-plugins-hookify.md: hookify's example Stop rule blocks stopping when the transcript lacks "npm test", which proves the command was mentioned, not that it passed; running checks after the builder exits is stronger (unmeasured)
+- notes/items/arxiv-org-abs-2604-08455.md: proactive tasks fail on any non-safe action when the user has no such habit or after the simulated user rejects, then read device state over ADB for 0 or 1
+- notes/items/gh-bloopai-vibe-kanban.md: auto-commit after each agent run uses the agent turn's own summary as the commit message, writing an unverified claim into history (the case to avoid)
+- notes/items/gh-peteromallet-desloppify.md: a resolve step requires the agent to type 'I have actually' and 'not gaming'; it checks that a string was typed, not that work was done (the case to avoid, unmeasured)
+- notes/items/code-claude-com-docs-en-agent-teams.md: agent teams docs admit task status can lag: teammates forget to mark tasks done and block dependents, and the lead stops early or does the work itself (documented limit, unmeasured)
+- notes/items/gh-trailofbits-claude-code-config.md: an instruction-file line tells the agent to audit each claim it makes against a tool result from the current session (unmeasured)
+- notes/items/gh-mdalexandre-claude-code-lean-agents.md: agents label claims OBSERVED, COMPUTED, JUDGMENT or UNKNOWN with no checker behind the labels; without a validator they are wording, not evidence (the case to avoid, unmeasured)
+- notes/items/arxiv-org-abs-2512-23738.md: rule checks read live tool state through owner-supplied functions because the call trace lacked the facts the rule needed; tie the evidence to live state, not the transcript (unmeasured)
+- notes/items/gh-eunomia-bpf-agentsight.md: AgentSight observes what an agent did from outside it, with kernel process, file and TLS events, since the agent's own logs can be incomplete, switched off or wrong
+- notes/items/gh-mitmproxy-mitmproxy.md: mitmproxy's allow_hosts only decides interception, so unlisted hosts tunnel through untouched; an option read as a block list leaves egress open unless blocking is checked (read in code, not run)
+- notes/items/arxiv-org-abs-2611-02383.md: a generated instruction file or brief is checked by its claims against the repository, not by section presence, since a checklist rewards filling headings, not true claims (the note's rule)
+- sources/repos/2akouwu__reverify.md: second note on reverify; a claim about a binary becomes fact only when a tool returns VERIFIED against the artifact, and a refutation returns the real evidence
+- notes/items/arxiv-org-abs-2601-10343.md: OctoBench judges task success from the transcript and runs no tests, even for implementation items (the case to avoid)
+- sources/repos/Agile-V__agile_v_skills.md: Agile V orders done-evidence as present, structurally complete, sufficient, admissible; no level implies the next, a claim is not a fact because an agent wrote it, and unknown never authorizes a gate (unmeasured)
+- sources/repos/Ark0N__Codeman.md: a phase gate's moderate mode requires test commands to pass and keeps AI review advisory; lenient mode passes on one passing test command (unmeasured)
+- sources/repos/Azimuth-Labs-Git__agent-trace-integrity.md: agent-trace-integrity defines a relayed claim, supported only by text inside a tool result such as a bot comment saying CI is green, as its own bucket; v0 never fills it (unmeasured)
+- sources/repos/BekirEfeoglu__proof-of-green.md: proof-of-green's stop gate reads the commands run and their real exit codes, never text the agent wrote; a gate trusting an agent-written VERIFIED line can be faked
+- sources/repos/HarminChee__WitnessGym.md: WitnessGym's agent prompt forbids claiming success from a hypothetical edit and requires the final JSON to match the repository state; the pipeline also rejects an empty diff (unmeasured)
+- sources/repos/K9i-0__ccpocket.md: a long-running goal's 'complete' is shown as the agent's own record; the client states it does not verify the outcome independently (the case to avoid, disclosed; unmeasured)
+- sources/repos/OthmanAdi__planning-with-files.md: the plan-attestation doc says a checked box in the plan is a progress claim, not evidence of completed work (unmeasured)
+
+- sources/repos/Human-Agent-Society__reef.md: an agent's rules file says to judge a step by something that differs when the behaviour is right, not by exit zero or a 200, and that sandbox trials always taking the fallback branch show nothing (unmeasured)
+- sources/repos/MarioMagdy__foreman.md: the orchestrator verifies every piece from git and by running it, never delegating the check to the worker, since workers report false success and false failure (unmeasured)
+- sources/repos/MicTx__spec-harness.md: gates read disk state and command exit codes, never intent; scripts aim at a model that forgets and miscounts, leaving deception to host permissions and human review (unmeasured)
+
+- sources/repos/OpenHands__OpenHands.md: setup helpers never count as proof that the UI path works, and no route interception or mocked model response may make a live check pass (unmeasured)
+- sources/repos/OrchestratorInc__agent-orchestrator.md: a bug-triage agent keeps the human report apart from what it found, labels its material agent-collected evidence, and marks hypotheses as unconfirmed (unmeasured)
+
+- sources/repos/Piebald-AI__claude-code-system-prompts.md: a coordinator treats a worker's summary as what it intended, not what it did, and checks the actual diff before relaying success (unmeasured)
+- sources/repos/QoderAI__better-harness.md: after four model families reviewed 30 real projects, the authors moved from static-asset checks to task-level evidence, since static assets cannot prove an agent completed a task (unmeasured)
+
+- sources/repos/ScalingIntelligence__large_language_monkeys.md: a Lean proof is replayed tactic by tactic, each under a 10-second timeout, and counts only if the proof state reaches Finished (unmeasured)
+- sources/repos/VectorSpaceLab__AgentSWE.md: the AgentSWE README names completion claims contradicted by the run's records as one of three recurring builder failure modes, beside visible-case overfitting and hollow runtimes (qualitative)
+- sources/repos/VirtusLab__orca.md: Orca's system prompt says background work is abandoned when the turn ends and never to report a result not observed (unmeasured)
+- sources/repos/alibaba__skill-up.md: results keep requested, applied and observed agent configuration apart; an unobserved value stays unknown, never inferred from what was applied (unmeasured)
+- sources/repos/anthropics__claude-plugins-official.md: the Ralph loop re-feeds the same prompt until the agent outputs an exact completion promise, which it is told not to fake, or a cap is hit, so closure rests on the agent's claim (the case to avoid)
+- sources/repos/anthropics__claudes-c-compiler.md: agents built a C compiler steered only by human-written tests; the repository's pass claims are agent-written, and its human note says none has been validated (unmeasured)
+- sources/repos/anthropics__single-agent-loop-kit.md: the baseline eval grades what changed in the systems and what the user was told, not which agent or tool ran, since path checks break when the design changes; routing accuracy is not used to compare designs (unmeasured)
+- sources/repos/anthropics__skills.md: build-eval.md grades a coding agent on a throwaway checkout's end state (hidden tests, diff scope, side effect) plus a no-op detector; transcript grading is the weakest signal (unmeasured)
+- sources/repos/TaoZhen1110__MemConflict.md: eval_scoring.py scores whether an answer acknowledges an update or conflict by keyword rules (changed, conflict, contradict, uncertain) (the case to avoid)
+- sources/repos/VectorSpaceLab__AgentSWE.md: one task's judge prompt holds launch, time, memory and missing-output gates as rules and tells the judge never to infer success from a report claim (unmeasured)
+- sources/repos/avtak__divan.md: the delegation skill treats a subagent's report as a claim: before it reaches the owner, the main agent checks the one or two findings that change a decision and says which (unmeasured)
+- sources/repos/blader__taskmaster.md: Taskmaster's principle: progress is not completion, and an agent may not stop on a convincing summary alone (unmeasured)
+- sources/repos/bubbleptr__awesome-pi.md: reading pinned code against extension READMEs found the docs narrower or wrong: a router said to send one request per prompt runs two in parallel, and a guard's project config can loosen protection (unmeasured)
+- sources/repos/dagoSte__squadra.md: a runner exit 0 without a completed turn or valid answer counts as failure, and acknowledgements and decisions must be registry events, never inferred from chat (unmeasured)
+- sources/repos/dubzzz__fast-check.md: an optimization brief tells one sub-agent per change to profile, benchmark several input sets, beware micro-benchmarks and always re-confirm results before a PR (unmeasured)
+- sources/repos/eunomia-bpf__agentsight.md: a final summary that claims validation passed while visible checks failed is logged as high-severity summary_mismatch friction (unmeasured)
+- sources/repos/eunomia-bpf__agentsight.md: a design note argues permission prompts see the request, not the result, so observability records the world timeline of processes, files and network beside model and tool timelines (unmeasured)
+- sources/repos/eunomia-bpf__agentsight.md: an evidence ladder ranks external outcome or user acceptance first, then tests or an independent grader, user corrections, clear tool errors; self-report and lexical heuristics only raise hypotheses (unmeasured)
+- sources/repos/fallow-rs__fallow.md: the agent guide counts work done only when merged with CI green on the merged commit; a note or an open pull request is not done (unmeasured)
+- sources/repos/fallow-rs__fallow.md: every claim states a proof level from stated to reproduced, a safety claim needs ran or reproduced, and each no-finding test needs a positive control (unmeasured)
+- sources/repos/garrytan__g-harness-evals.md: predicates read only the evaluator-owned event log, turn windows and snapshots, never the agent's own logs; a trial passes when every required predicate holds and no forbidden effect occurred
+- sources/repos/githubnext__gh-cao.md: a workflow-smell catalogue names self-certified success, completion resting on the agent's claim rather than repository state, tests or another observable outcome; the dashboard counts repository outcomes over eligible opportunities, not runs (unmeasured)
+- sources/repos/google-gemini__gemini-cli.md: Gemini CLI's behavioral evals assert on which tools are called, their order and avoided destructive commands, not on the final prose (unmeasured)
+- sources/repos/google__elephant-goldfish-model.md: Elephant-Goldfish verifies multi-agent runs from native tool traces (launches, non-empty read results, stage order), not artifact existence; a read request alone is not a read (unmeasured)
+- sources/repos/harbor-framework__terminal-bench-2.md: each task's verifier runs pytest from a /tests folder supplied only at verification and writes reward 1 or 0 from its exit code
+- sources/repos/harbor-framework__terminal-bench-2.md: an anti-mock test opens the port and makes a real gRPC SetVal round-trip rather than checking that implementation files exist
+- sources/repos/enes-alatas__spool.md: an agent review skill built from real wrong approvals says to verify each author claim yourself and cite only what you opened in this review (unmeasured)
+- sources/repos/eunomia-bpf__agentsight.md: a tool's claimed read-only, no-network or workspace-local behaviour is the maker's report, checked against observed system behaviour, each control pass, fail or unknown (unmeasured)
+- sources/repos/icip-cas__LiveMCPBench.md: the judge gets the tool-call history and the called tools' descriptions and must fail an answer whose information came from the model's own knowledge rather than a tool call (unmeasured)
+- sources/repos/jennyzzt__dgm.md: ensemble patch selection scores each candidate by the share of tests passing in its own regression run and uses a model judge only to break ties (unmeasured)
+- sources/repos/langchain-ai__skills-benchmarks.md: an upload task is checked by querying the external service for the run's dataset, requiring the remote count to equal the local file, then matching examples by tool-name trajectory (unmeasured)
+- sources/repos/letta-ai__letta-code.md: a context-repair skill forbids launching paid evaluations automatically and states that an offline structural check does not prove a model's behaviour improved (unmeasured)
+- sources/repos/nanocoai__nanoclaw.md: the agent may report an account connected only after a credentialed request succeeds, must not invent an authorization link, and is told a bare 403 does not say which layer denied it (unmeasured)
+- sources/repos/narumiruna__pi-extensions.md: a delegation skill says a writer subagent's statements about edits and tests are claims, not proof; the main agent inspects the actual diff and runs the checks itself (unmeasured)
+- sources/repos/nirecom__agents.md: a model-written progress file given to a reviewer is headed as the model's own record, not evidence; the reviewer checks it against the actions, never the reverse (unmeasured)
+- sources/repos/obra__superpowers.md: a task-closing script runs the test command and appends the completion line to the progress ledger only if it succeeded, so a failing command records nothing (unmeasured)
+- sources/repos/obra__superpowers.md: a subagent reported a provider integration working on status 200 while the responses named another provider's model; the call succeeded but did not show the configured outcome (the case to avoid)
+- sources/repos/parcadei__Continuous-Claude-v3.md: the authors report an 80% false claim rate when grep hits were trusted without reading files, and a rule to mark claims verified, inferred or uncertain (anecdote, no sample size)
+- sources/repos/perplexityai__SPACE.md: agents may not claim more validation than the environment proves: no substrate proof from a local-OS-only run, dependency skips are not final validation, and fixtures fail closed (unmeasured)
+- sources/repos/pnpm__pnpm.md: a testing skill lists how a scoped run passes without touching the change, such as a stale bundle, and makes the agent name exactly what ran instead of reporting tests pass (unmeasured)
+- sources/repos/prime-radiant-inc__shepherd-pr.md: a review bot's commit status reports success while its comment lists findings, so the agent reads the comment body and severity before closing a round (unmeasured)
+- sources/repos/razzant__ouroboros.md: prompts/SYSTEM.md; before claiming completion the agent re-reads the task, checks each requirement, verifies through the surface the consumer will use rather than a surrogate self-test, and re-derives numeric answers (unmeasured)
+- sources/repos/reticlehq__reticle.md: repo study: the model chooses what to try and the engine decides what happened from its records; the run summary is derived from calls and verdicts, not narrated by the driver (unmeasured)
+- sources/repos/rsi-gear__gear.md: a candidate's authoritative diff and patch digest are computed from its git worktree at seal; the model's own file list or diff is never an authoritative input
+- sources/repos/rsi-gear__gear.md: evolved workflow guidance verifies each write at the destination by readback, since a successful API response proves only what it returns (unmeasured)
+- sources/repos/proteus-evolve__Proteus.md: Proteus reads behaviour only from the harness's own logs, never the agent's self-report, and keeps self-assessment apart from the external score (unmeasured)
+- sources/repos/slopus__happy.md: docs/experimental/agents-engineer.md has engineer agents report work only typechecked or built as partial, not done, and say so when validation ran in the wrong environment (unmeasured)
+- sources/repos/smixs__code-quality.md: skills/acceptance/SKILL.md: an executor's or QA's self-report without command, exit code and log path is not evidence; unchecked items go on a not-verified list (unmeasured)
+- sources/repos/smol-machines__smolvm.md: over the sandbox's local API a failed guest command still returns HTTP 200 with exitCode in the body, and an early upload returned 200 for a file then unreadable; assert the exit code, not the status
+- sources/repos/stanfordnlp__dspy.md: a release-notes skill treats PR titles as an index, not evidence for behavioural claims; it reads PR bodies, code, tests and docs at the target revision (unmeasured)
+- sources/repos/veriker__admit-only-what-rederives.md: reads, executions and which convention landed are counted from tool calls and by re-executing every candidate module; self-reports were ignored and lied in both directions
+- sources/repos/veriker__relyable.md: a skill, note or verdict is usable only if re-running it reproduces; whatever cannot be re-derived is dropped, never passed on as a weak signal (unmeasured)
+- sources/repos/voidzero-dev__vite-plus.md: a verify stage judges bug versus intended behaviour from docs, tests and history without assuming the reporter is right, rating confidence high only for direct evidence (unmeasured)
+- sources/repos/wanshuiyin__Auto-claude-code-research-in-sleep.md: a citation rule forbids writing a 'citations verified' line in the output, so verification shows only in tool traces and audit artifacts (unmeasured)
+- sources/repos/langchain-ai__skills-benchmarks.md: bug-fix tasks are validated by importing and invoking the agent's code, not by reading its source text (unmeasured)
+- sources/web/openai-com-index-introducing-codex.md: Codex presents finished work with citations of terminal logs and test outputs and states uncertainty or test failures, so users can verify its outputs (vendor design, unmeasured)
+
+### concepts/third-party-marker-shows-start-only.md
+---
+name: A marker another party sets shows its work started, not that it still runs
+aliases: [liveness marker, reaction as progress signal, engine reports, agent judges]
+kind: principle
+parent: null
+theme: harness-engineering
+hubs:
+  - {hub: stale-or-conflicting-facts, role: primary}
+relations:
+  - {to: judge-liveness-by-process-identity, type: overlaps, why: "shared: a leftover signal is read as proof something still runs; differs: that one is a reused pid, this one a marker its setter never has to clear"}
+---
+A marker another party sets, such as a reaction on a pull request, shows its work started, never that it is still running, since nothing obliges it to clear the marker. Code reports such observations; the agent judges completion.
+
+## Implementations
+- sources/repos/EveryInc__compound-engineering-plugin.md: a watch engine stopped concluding that a third-party review had finished; it reports what is observable and cheap to establish and leaves the agent to decide what those observations mean (unmeasured)
+- notes/items/anthropic-com-engineering-building-c-compiler.md: parallel agents claim tasks by committing lock files with no owner or lease; thirteen remained at the final commit, some probably abandoned (inferred), so a claim shows work began, not that it continues (unmeasured)
+
+### concepts/remove-false-cue-before-adding-instruction.md
+---
+name: Without a measure, remove a false cue rather than add an instruction
+aliases: [unmeasured prompt edits, subtract before you add]
+kind: principle
+parent: null
+theme: context-engineering
+hubs:
+  - {hub: agent-misuses-its-tools, role: primary}
+relations:
+  - {to: check-a-setting-by-its-effect, type: borrows_from, why: "takes from it that wording changes behaviour in ways only a behavioural check shows; this one says which edit is the safer bet when no such check exists"}
+---
+When nothing measures how a wording change in model-facing text alters behaviour, prefer removing a false cue to adding an instruction. Removal cannot induce new behaviour; an added instruction can.
+
+## Implementations
+- sources/repos/tintinweb__pi-subagents.md: src/status-note.ts: two instructions tried in a subagent's status note were cut, and the tool the parent is steered away from is never named, since naming it only raises its salience (unmeasured)
+- sources/repos/bmad-code-org__BMAD-METHOD.md: an ambiguous "with-argument" clause in workflow help chaining led models to read help.md as skill calls; the fix removed the clause rather than adding guidance (the case to avoid, unmeasured)
+- sources/web/developers-openai-com-cookbook-examples-gpt-5-gpt-5-prompting-guide.md: Cursor found a 'be thorough' instruction counterproductive with GPT-5 and removed the maximize_ prefix and softened it rather than adding guidance; OpenAI reports removing contradictory instructions improved performance (vendor and partner anecdote, unmeasured)
+
+### concepts/fan-out-only-for-separable-work.md
+---
+name: Sub-agents pay only when the work separates
+aliases: [dynamic concurrency, sub-agent fan-out, when to spawn sub-agents, fold subagents into the main loop]
+kind: tradeoff
+parent: null
+theme: harness-engineering
+hubs:
+  - {hub: work-split-across-agents, role: primary}
+  - {hub: wasted-model-calls, role: also}
+relations:
+  - {to: single-writer-agents, type: overlaps, why: "shared: parallel workers on one task conflict and overwrite; differs: this weighs when a split is worth its cost at all, including read-only and checking work"}
+  - {to: cost-beside-accuracy, type: supports, why: "fan-out raises token cost and runtime, so a gain must be read against that cost"}
+  - {to: choose-the-work-mode, type: overlaps, why: "shared: an agent arrangement is used only where the work fits it; differs: this decides whether to split work across sub-agents, that whether and how far to hand work to an agent at all"}
+---
+A sub-agent pays only when the work separates: large reads the caller does not need, complementary parts with clear owners, alternative attempts with selection, independent checking, or measured tool confusion. On small bounded tasks fan-out raises cost and lowers success.
+
+## Implementations
+- notes/items/claude-com-resources-articles-building-agents-when-to-fold-subagents-into-your-m.md: one customer ran about 2x faster after folding subagents into one loop (vendor claim, no quality or cost numbers)
+- notes/items/mtlynch-io-why-are-coding-agents-so-dumb.md: one harness split a feature into 10 subtasks and ran them one at a time, and another idles while end-to-end tests run (anecdote; separable work left serial)
+- notes/items/arxiv-org-abs-2608-00947.md: for work that might overlap, run in sequence; a pre-write admission gate matched plain serial execution with more machinery and a longer critical path (188 s vs 181 s)
+- bound: notes/items/arxiv-org-abs-2606-14066.md: savings grow with repo size and time spent exploring before the first edit; small codebases leave little to explore
+- bound: sources/repos/anthropics__skills.md: managed-agents-multiagent.md: for agents answering one question at a time, no checker, voter or re-check passes, however much accuracy is stressed; each multiplies the cost of every answer (unmeasured)
+- bound: sources/repos/rsanayei__Sauron.md: delegating a long trace slice, a large read, to a sub-verifier in its own context brought no benefit on the evaluated long-horizon tasks, so it is switched off (unmeasured)
+- bound: sources/repos/trailofbits__skills.md: AGENTS.md: do not spawn subagents to verify or double-check your own work, or split one modest job across several, since each re-establishes context, re-explores and reports back (unmeasured)
+- notes/items/cursor-com-blog-scaling-agents.md: with optimistic concurrency and no owner, peer agents took small safe changes and avoided hard tasks (the case to avoid, anecdotal)
+- +45 more like these: notes/items/red-anthropic-com-2026-property-based-testing.md; notes/items/gh-humanlayer-advanced-context-engineering-for-coding-agents.md; notes/items/arxiv-org-abs-2504-15228.md; notes/items/mtlynch-io-why-are-coding-agents-so-dumb.md; notes/items/anthropic-com-engineering-effective-context-engineering-for-ai-agents.md; notes/items/simonwillison-net-guides-agentic-engineering-patterns.md; notes/items/arxiv-org-abs-2610-10263.md; notes/items/claude-com-resources-articles-building-agents-when-to-fold-subagents-into-your-m.md; notes/items/gh-sisyphuslabs-dori-superagent.md; notes/items/code-claude-com-docs-en-agent-teams.md; notes/items/arxiv-org-abs-2606-14066.md; notes/items/arxiv-org-abs-2605-20251.md; notes/items/cognition-com-blog-swe-grep.md; sources/repos/Ark0N__Codeman.md; sources/repos/EveryInc__compound-engineering-plugin.md; sources/repos/GAIR-NLP__OpenSWE.md; sources/repos/OpenHands__extensions.md; sources/repos/Piebald-AI__claude-code-system-prompts.md; sources/repos/QuantaAlpha__MemGovern.md; sources/repos/aerovato__operator-memory.md; sources/repos/aisa-group__compaction.md; sources/repos/anthropics__single-agent-loop-kit.md; sources/repos/anthropics__skills.md; sources/repos/automazeio__ccpm.md; sources/repos/bmad-code-org__BMAD-METHOD.md; sources/repos/carlrannaberg__claudekit.md; sources/repos/championswimmer__pi-subagent-manager.md; sources/repos/cyrusagents__cyrus.md; sources/repos/google-research__harness2.md; sources/repos/google__elephant-goldfish-model.md; sources/repos/hyang0129__onlycodes.md; sources/repos/javierbrea__eslint-plugin-boundaries.md; sources/repos/nanocoai__nanoclaw.md; sources/repos/narumiruna__pi-extensions.md; sources/repos/open-inspect__background-agents.md; sources/repos/opendev-to__opendev.md; sources/repos/parcadei__Continuous-Claude-v3.md; sources/repos/skillberry-ai__cap-evolve.md; sources/repos/slopus__happy.md
+- notes/items/red-anthropic-com-2026-property-based-testing.md: 20 parallel per-module agents (unmeasured)
+- notes/items/gh-humanlayer-advanced-context-engineering-for-coding-agents.md: subagents are for context control, not role-play (unmeasured)
+- notes/items/arxiv-org-abs-2504-15228.md: SICA's coder, problem-solver and reasoner sub-agents exist mostly to discard sub-task context on return (unmeasured)
+- notes/items/mtlynch-io-why-are-coding-agents-so-dumb.md: an HN user saw subagents make Codex tasks about ten times slower with worse results (anecdote, unverified)
+- notes/items/anthropic-com-engineering-effective-context-engineering-for-ai-agents.md: sub-agents work in clean windows and return condensed summaries of 1,000 to 2,000 tokens to a lead agent (unmeasured)
+- notes/items/simonwillison-net-guides-agentic-engineering-patterns.md: subagents earn their place by preserving the root agent's context; a few specialists (reviewer, a test runner returning only failures, debugger), not dozens (unmeasured)
+- notes/items/arxiv-org-abs-2610-10263.md: three coding agents spawning sub-agents at will, against the same agents forced sequential; the benefit cases named are complementary parts with clear owners, alternative attempts with selection, independent validation
+- notes/items/claude-com-resources-articles-building-agents-when-to-fold-subagents-into-your-m.md: one loop with skills for procedure and tools for hard limits often beats a router over specialist subagents: handoffs lost context, prompts piled up conflicting rules, evals covered parts (unmeasured)
+- notes/items/gh-sisyphuslabs-dori-superagent.md: a lead pane is the only voice to the person; lanes get the brief plus a fixed footer: report milestones with evidence, never talk to the human, never merge (unmeasured)
+- notes/items/code-claude-com-docs-en-agent-teams.md: agent teams cost more tokens than one session or subagents; the docs fit them to split-lens review, competing hypotheses and separate files, not sequential work or same-file edits (vendor guidance, unmeasured)
+- notes/items/code-claude-com-docs-en-agent-teams.md: teammates self-claim the next unblocked task from a shared list with dependencies under a file lock; dependents unblock when a task completes
+- notes/items/arxiv-org-abs-2606-14066.md: FastContext hands repository exploration to a separate read-only conversation that returns only path:line-range citations, keeping raw reads out of the solver's context
+- bound: notes/items/arxiv-org-abs-2606-14066.md: telling the solver to trust the explorer's listing and not re-search makes any explorer miss stick; no failure analysis of misses (unmeasured)
+- notes/items/arxiv-org-abs-2605-20251.md: a skill or sub-agent that only passes its input through (Wrapper Workflow) adds a hop and nothing else, a named process defect (the case to avoid)
+- notes/items/claude-com-resources-articles-building-agents-when-to-fold-subagents-into-your-m.md: an audit rubric keeps a separate context only for large unneeded reads, parallel or blind independent work, or measured tool confusion; an owner, persona, long prompt or fixed steps do not earn one
+- notes/items/cognition-com-blog-swe-grep.md: SWE-grep puts code search in a separate small-model subagent that returns only files with line ranges, so the main model never sees the search trail (a context quarantine)
+- sources/repos/Ark0N__Codeman.md: a 9-agent planning pipeline (4 parallel analysts, synthesis, verifier, optimizer) was cut to an optional research agent and one planner; the optimizer's output had been ignored anyway (unmeasured)
+- sources/repos/EveryInc__compound-engineering-plugin.md: subagents get file paths, not contents, and bulk evidence goes to a scratch dossier so the orchestrator carries only a gist; passing contents inflates every subagent prompt (unmeasured)
+- sources/repos/GAIR-NLP__OpenSWE.md: OpenSWE's analyser is told the retrieval sub-agent is expensive and to call it only when information needed for the fix is clearly missing (unmeasured)
+- sources/repos/OpenHands__extensions.md: per-file reviewer sub-agents are used only for large diffs (roughly 4+ files or 500+ lines) and are off by default for token cost and timeouts; nothing validates their JSON (unmeasured)
+- sources/repos/Piebald-AI__claude-code-system-prompts.md: fork a context-inheriting copy when the intermediate tool output is not worth keeping, judged by whether the output is needed again, not task size; reading the fork mid-flight defeats it (unmeasured)
+- sources/repos/QuantaAlpha__MemGovern.md: memory retrieval can run as a subagent that searches and reads past fixes over several rounds and returns only a compact guidance summary to the coding agent (unmeasured)
+- sources/repos/aerovato__operator-memory.md: under about 150 files the main agent writes the code index alone; larger codebases get one sub-agent per subindex with a fixed prompt forbidding other edits, then the main agent assembles and lints (unmeasured)
+- sources/repos/aisa-group__compaction.md: tool output over 2000 lines or 50 KB is saved to a file, and when subagents are available the notice tells the agent to have one search it rather than read it whole (unmeasured)
+- sources/repos/anthropics__single-agent-loop-kit.md: the audit keeps a subagent only for large unneeded reads, parallel or blind independent work, or tool overload skills cannot fix, asks first whether the tool could return less, and rejects ownership, persona or many tools (unmeasured)
+- sources/repos/anthropics__skills.md: managed-agents-multiagent.md delegates only independent pieces, each in a fresh context returning only its report, so the coordinator's context stays small (unmeasured)
+- sources/repos/automazeio__ccpm.md: task files declare depends_on, parallel and conflicts_with, so an orchestrator runs concurrently only tasks marked separable (unmeasured)
+- sources/repos/bmad-code-org__BMAD-METHOD.md: BMAD-METHOD's subagent guide names the common failure: a parent that reads every file before starting subagents has already spent the tokens; parallel reviewers help only given the material and a lens, not the parent's conclusion (unmeasured)
+- sources/repos/carlrannaberg__claudekit.md: claudekit research sub-agents write full reports to files and return only the path and a 2-3 sentence summary; the command claims a 90% token cut with no measurement (unmeasured)
+- sources/repos/championswimmer__pi-subagent-manager.md: the root prompt's opportunistic mode delegates only parallelizable, long-running or very large work; an orchestration mode instead delegates every task (unmeasured)
+- sources/repos/anthropics__single-agent-loop-kit.md: in a planted example, the one subagent kept separate was the one doing a large log read its caller did not need, about 31,200 median input tokens per call (payoff unmeasured; planted example)
+- sources/repos/cyrusagents__cyrus.md: debugger and builder prompts order the agent never to read files directly for exploration, only through sub-agent tasks, loading just the files it edits (unmeasured)
+- sources/repos/google-research__harness2.md: Harness2 tells its proposer a subagent fits one shape, a bounded sub-task with large input and small answer, and is a bad trade when output is as big as input (unmeasured)
+- sources/repos/google__elephant-goldfish-model.md: documentation scouts read at most 50,000 bytes per directory and 300 lines per file and return JSON summaries, so the orchestrator never holds raw code (unmeasured)
+- sources/repos/hyang0129__onlycodes.md: per-run audit subagents get explicit guardrails against known misclassifications, and clustering root causes across runs is done in the main agent, which alone sees every audit (unmeasured)
+- sources/repos/javierbrea__eslint-plugin-boundaries.md: for a large codebase, an architecture skill hands raw grep extraction to a subagent that returns only an aggregated folder-to-folder edge list and notable violations (unmeasured)
+- sources/repos/google__elephant-goldfish-model.md: parallel workers writing into a shared human-edited workspace each own their part: generated text only in sentinel-marked blocks, no version-control commands, scratch state in their own folders (unmeasured)
+- sources/repos/nanocoai__nanoclaw.md: the agent's instructions choose a persistent companion agent when the work needs its own memory over time or must not block the turn, and the stateless one-shot agent tool for one-off lookups (unmeasured)
+- sources/repos/narumiruna__pi-extensions.md: a research note's admission rule keeps a task in one agent unless it has a concrete benefit hypothesis and a credible verification route, starting with at most two concurrent mutating workers (unmeasured)
+- sources/repos/open-inspect__background-agents.md: a multi-repository sweep runs one independent session per repository, each with its own checkout and pull-request flow, and derives the firing's status from the children instead of storing it (unmeasured)
+- sources/repos/opendev-to__opendev.md: the subagent guide asks for parallel subagents in one response with non-overlapping tasks, rules out subagents for work of 1-2 tool calls, and merges results by topic (unmeasured)
+- sources/repos/parcadei__Continuous-Claude-v3.md: pulling a sub-agent's full transcript (70k+ tokens) into the main context is banned, though two skills disagree on the fix: file-based coordination or a synchronous summary return (unmeasured)
+- sources/repos/parcadei__Continuous-Claude-v3.md: the main context only coordinates: reading 3+ files, research, implementation and test runs go to sub-agents; 1-2 file lookups, or work where latency matters, stay in the main context (unmeasured)
+- sources/repos/skillberry-ai__cap-evolve.md: SUBAGENT_PATTERNS.md: read-only diagnoser subagents on a cheaper model fan out per failure cluster; one writing proposer on a stronger model makes one edit per iteration so the diff stays attributable (unmeasured)
+- sources/repos/slopus__happy.md: docs/experimental/agents.md: manager and engineer agent definitions meant to build and test the product autonomously had not sped up development and were shelved (unmeasured)
+- sources/repos/opendev-to__opendev.md: a dedicated ask-user subagent was removed as redundant in favour of the agent calling the ask tool directly (unmeasured; the case to avoid)
+- sources/web/cdn-openai-com-business-guides-and-resources-a-practical-guide-to-building-agent.md: maximize one agent first; split on prompt branching, or on overlapping tools when clearer names, parameters and descriptions do not help, since the issue is not solely tool count but overlap (vendor guidance, unmeasured)
+
+### concepts/share-full-traces-between-agents.md
+---
+name: Agents on one task share full traces, not just messages
+aliases: [share full agent traces]
+kind: principle
+parent: null
+theme: harness-engineering
+hubs:
+  - {hub: missing-information, role: primary}
+relations:
+  - {to: single-writer-agents, type: overlaps, why: "both answer conflicting unstated choices between agents on one task; this one passes the earlier decisions along, that one keeps a single writer"}
+  - {to: shared-work-view-carries-coordination, type: overlaps, why: "shared: agents on one task need each other's actual work, not messages; differs: that one gives parallel writers a live view, this one passes earlier traces along in sequence"}
+---
+When several agents work on one task, pass each one the full trace of earlier actions, not just a task message, except to a stronger model taking over. Earlier turns and tool calls carry decisions a copied task leaves out.
+
+## Implementations
+- bound: notes/items/cognition-ai-blog-dont-build-multi-agents.md: the same vendor's follow-up reports its reviewer works best with a clean context that reads only the diff, against sharing full traces
+- bound: notes/items/anthropic-com-engineering-multi-agent-research-system.md: the lead sends each subagent a structured brief, not its trace; vague briefs caused duplicated work (unmeasured)
+- bound: notes/items/arxiv-org-abs-2607-00053.md: on escalation to a stronger model, SWE-Router restarts it from the original prompt without the weak model's turns, citing that the weak model's reasoning biases it toward the same mistakes (cited, not measured)
+- notes/items/gh-openai-openai-agents-python.md: the default handoff filter collapses prior turns into one summary and drops raw tool calls, outputs and reasoning, so exact tool output is lost (the case to avoid; inferred risk)
+- notes/items/gh-tintinweb-pi-subagents.md: children get no parent trace by default, only by an explicit mode; the inherited conversation keeps user and assistant text and compaction summaries but drops all tool results (the case to avoid; unmeasured)
+- notes/items/code-claude-com-docs-en-agent-teams.md: a spawned teammate loads project instructions, MCP servers, skills and the lead's spawn prompt, but not the lead's conversation history (the case to avoid, unmeasured)
+- sources/repos/Arize-ai__phoenix.md: a subagent gets only a task message in a fresh context, so the caller is told to pass IDs, time ranges and other details explicitly (the message-only design; the case to avoid, unmeasured)
+- sources/repos/Qijia-He__agent-budget-control.md: escalation to the strong model is a cold restart with the plain prompt and no error context; a variant showing the weak model's code and error is kept only as an experiment (unmeasured) (the case to avoid)
+- +21 more like these: notes/items/cognition-ai-blog-dont-build-multi-agents.md; notes/items/gh-nicobailon-pi-subagents.md; notes/items/arxiv-org-abs-2611-02440.md; notes/items/gh-stanford-iris-lab-meta-harness.md; notes/items/anthropic-com-engineering-multi-agent-research-system.md; notes/items/cognition-com-blog-multi-agents-working.md; notes/items/arxiv-org-abs-2608-24358.md; notes/items/gh-langchain-ai-deepagents.md; notes/items/code-claude-com-docs-en-agent-teams.md; sources/repos/Infini-AI-Lab__hermit.md; sources/repos/Qijia-He__agent-budget-control.md; sources/repos/THU-Agent__continual-harness-evolution.md; sources/repos/Piebald-AI__claude-code-system-prompts.md; sources/repos/affaan-m__ECC.md; sources/repos/agentclientprotocol__agent-client-protocol.md; sources/repos/akitaonrails__ai-memory.md; sources/repos/astral-sh__uv.md; sources/repos/bmad-code-org__BMAD-METHOD.md; sources/repos/championswimmer__pi-subagent-manager.md; sources/repos/openai__codex-plugin-cc.md; sources/repos/openai__openai-agents-python.md
+- notes/items/cognition-ai-blog-dont-build-multi-agents.md: the post's first principle; copying the task into two subagents still left them making different unstated style choices (a toy example, unmeasured)
+- notes/items/gh-nicobailon-pi-subagents.md: a fork child copies the parent transcript verbatim, reusing the parent's prompt cache; a fresh child gets only its agent prompt and allowed project context (unmeasured; the note warns forking leaks the transcript into a checker)
+- notes/items/arxiv-org-abs-2611-02440.md: a task author given the full multi-session episode covered more requirements than one given the first message or first session; no numbers in the note
+- notes/items/gh-stanford-iris-lab-meta-harness.md: the optimizer skill forbids delegating to subagents because "constraints get lost" (unmeasured)
+- notes/items/anthropic-com-engineering-multi-agent-research-system.md: subagents write artifacts to a filesystem and pass back references, so the lead never relays retold content (unmeasured)
+- notes/items/cognition-com-blog-multi-agents-working.md: manager agents without codebase context are over-prescriptive and assume children share their state, and children do not report back unless told to (vendor observation, unmeasured)
+- notes/items/arxiv-org-abs-2608-24358.md: what crosses a model boundary is a design variable separate from routing, which only picks the next model; raw, summary and dropped traces were compared
+- notes/items/gh-langchain-ai-deepagents.md: an optional forked subagent replays the parent's compacted history with a preamble saying it is the subagent; without a tool-listing note the model refused to delegate (code comment, unmeasured)
+- notes/items/code-claude-com-docs-en-agent-teams.md: a spawned teammate loads project instructions, MCP servers, skills and the lead's spawn prompt, but not the lead's conversation history
+- sources/repos/Infini-AI-Lab__hermit.md: Hermit's attached-delegation pattern attaches the requester's exact words and tool outputs verbatim; the sub-agent trusts the attachment over any retelling and reports contradictions (unmeasured)
+- sources/repos/Qijia-He__agent-budget-control.md: escalation to the strong model is a cold restart with the plain prompt and no error context; a variant showing the weak model's code and error is kept only as an experiment (unmeasured)
+- sources/repos/THU-Agent__continual-harness-evolution.md: two vendored proposer setups disagree: one bans subagents because constraints get lost, another delegates analysis and implementation to one subagent each (unmeasured)
+- sources/repos/Piebald-AI__claude-code-system-prompts.md: a coordinator quotes the user's exact approval words in a worker's prompt, since the worker's safety check sees only its own transcript (unmeasured)
+- sources/repos/affaan-m__ECC.md: a sub-agent knows only the literal query, not its purpose, so the orchestrator questions each return and sends it back for follow-ups, at most 3 cycles (unmeasured)
+- sources/repos/agentclientprotocol__agent-client-protocol.md: a session fork gives a side task such as a summary or PR description the full current context without adding to the user's history (unmeasured)
+- sources/repos/akitaonrails__ai-memory.md: cross-harness continuity passes a portable ledger of visible messages, completed tools and compaction boundaries rather than converting one harness's transcript into another's; hidden reasoning is excluded (unmeasured)
+- sources/repos/astral-sh__uv.md: the fix step resumes the reproduction agent's saved session and reads a shared investigation file each earlier step rewrote, beside schema-checked JSON results (unmeasured)
+- sources/repos/bmad-code-org__BMAD-METHOD.md: BMAD-METHOD's multi-persona mode hands every standing persona subagent the whole room each round; mailbox-style agent teams proved point-to-point, so the lead must relay turns (unmeasured)
+- sources/repos/championswimmer__pi-subagent-manager.md: a forked child gets a frozen copy of its parent's conversation, minus the parent's system prompt, errored or aborted turns and unmatched tool calls (unmeasured)
+- sources/repos/openai__codex-plugin-cc.md: a session moves from one coding agent to another by importing the host's JSONL transcript into a resumable thread, with the source path checked to lie under the host's projects directory (unmeasured)
+- sources/repos/openai__openai-agents-python.md: the repository's nested handoff history collapses the prior agent's tool calls, outputs and reasoning into one wrapped summary instead of forwarding them; an opt-in beta, off by default (the case to avoid, unmeasured)
+
+### concepts/abstain-when-unsupported.md
+---
+name: Say it is missing instead of inventing it
+aliases: [abstention, premise awareness]
+kind: principle
+parent: null
+theme: context-engineering
+hubs:
+  - {hub: missing-information, role: primary}
+  - {hub: stale-or-conflicting-facts, role: also}
+relations:
+  - {to: grader-surfaces-uncertainty, type: overlaps, why: "shared: say it is unknown rather than invent; differs: that one is the grader"}
+---
+When needed information was never given or a premise is false, the agent should say so rather than invent. Knowing a fact changed does not stop agents accepting a question that assumes the old one.
+
+## Implementations
+- bound: notes/items/arxiv-org-abs-2608-29460.md: on well-specified tasks an escalation exit may become a way of giving up; score it on the held-out outcome, not the escalation rate (inferred, untested)
+- sources/repos/multi-agent-systems-failure-taxonomy__MAST.md: a MAST example: a proxy agent kept repeating instructions to an assistant that lacked information, where it should have supplied it or said it did not have it and ended the interaction (the case to avoid)
+- notes/items/arxiv-org-abs-2410-10813.md: LongMemEval scores abstention on false-premise questions as a separate ability
+- notes/items/arxiv-org-abs-2603-13258.md: MemCoder note: when a reproduction test does not fail on the base code, the tester says so instead of inventing advice (adaptation, unmeasured)
+- notes/items/arxiv-org-abs-2503-18813.md: CaMeL's quarantined parser sets have_enough_information=false rather than guess, which raises an error so a missing value fails loudly
+- notes/items/arxiv-org-abs-2610-09159.md: SpecGuard checks a task for a test-description conflict before any agent works on it, because agents given such tasks rarely report it and instead edit tests or hard-code outputs (cited from ImpossibleBench)
+- sources/repos/AlexITC__expense-tracker.md: the expense tracker's agent instructions require a parser that cannot determine a required value to fail loudly rather than store a guessed default (unmeasured)
+- sources/repos/AlexITC__portfolio.md: a personal site's prompt pointing a model at its llms.txt resume tells it to say plainly when something is not evidenced in the file rather than guess (unmeasured)
+- +15 more like these: sources/repos/DeusData__codebase-memory-mcp.md; sources/repos/MicTx__spec-harness.md; sources/repos/OpenHands__extensions.md; sources/repos/aerovato__operator-memory.md; sources/repos/astral-sh__uv.md; sources/repos/automazeio__ccpm.md; sources/repos/dangtruong01__swe-cc-arxiv.md; sources/repos/fallow-rs__fallow.md; sources/repos/github__spec-kit.md; sources/repos/githubnext__gh-cao.md; sources/repos/google-research__camel-prompt-injection.md; sources/repos/google__gvisor.md; sources/repos/itsallcode__openfasttrace.md; sources/repos/jsdom__jsdom.md; sources/repos/prmbiy__specguard.md
+- sources/repos/DeusData__codebase-memory-mcp.md: a child agent without tool access gets the parent's evidence as data and, if it is short, returns the exact query the parent should run instead of guessing (unmeasured)
+- sources/repos/MicTx__spec-harness.md: volatile external facts from model memory are marked for retrieval with source and dates, or stay UNVERIFIED-EXTERNAL rather than carry an invented date (unmeasured)
+- sources/repos/OpenHands__extensions.md: without a fetch tool a citation skill must answer that no official source was found rather than cite URLs from memory it cannot verify (unmeasured)
+- sources/repos/aerovato__operator-memory.md: a setup interview always offers Skip and leaves a skipped topic unfilled rather than inferring an answer or default; it asks only questions whose answers change the result (unmeasured)
+- sources/repos/astral-sh__uv.md: reproduction prompts forbid inferring that a bug reproduces from reading source or a related issue, and require observed behaviour kept apart from hypotheses and no unconfirmed root cause (unmeasured)
+- sources/repos/automazeio__ccpm.md: the changelog says context-generating commands gained self-verification checkpoints and an explicit 'Assumption - requires verification' flag for unverified claims (unmeasured)
+- sources/repos/dangtruong01__swe-cc-arxiv.md: a rule-extraction agent must fetch every page it assesses, never judge from navigation titles or prior knowledge, and mark a failed fetch rather than assert a file's contents (unmeasured)
+- sources/repos/fallow-rs__fallow.md: the shipped agent skill says abstain when evidence is incomplete: an empty result is conclusive only with a complete status, and partial results are never deletion proof (unmeasured)
+- sources/repos/github__spec-kit.md: Spec Kit's spec template makes the model write a NEEDS CLARIFICATION marker for an unstated choice, such as the login method, instead of a plausible guess (unmeasured)
+- sources/repos/githubnext__gh-cao.md: a workflow-smell catalogue names hallucination pressure: instructions that demand an answer when tools or evidence are unavailable instead of permitting missing-data or noop outcomes (unmeasured)
+- sources/repos/google-research__camel-prompt-injection.md: CaMeL's quarantined model is told wrong data cannot be detected downstream, so it sets have_enough_information to false rather than guess (unmeasured)
+- sources/repos/google__gvisor.md: gVisor's desktop agent instructions require naming the on-screen label an answer was read from and forbid filling a plausible answer from memory (unmeasured)
+- sources/repos/itsallcode__openfasttrace.md: a reverse-spec skill records a code-versus-docs contradiction for the user to decide and must not invent coverage the code lacks, listing it as an open issue (unmeasured)
+- sources/repos/jsdom__jsdom.md: jsdom's AGENTS.md forbids inventing test results or citations, and says to stop and ask the human when the environment prevents required tests or no test can be made to fail (unmeasured)
+- sources/repos/prmbiy__specguard.md: the repo README frames the tool as catching a broken objective before an agent or training run learns to cheat on it, since agents rarely report a test-description conflict (unmeasured here, cited)
+
+### concepts/edit-upstream-text-only-at-exact-anchors.md
+---
+name: Edit text another component owns only at exact anchors
+aliases: [anchor or leave intact, surgical prompt edit]
+kind: principle
+parent: null
+theme: context-engineering
+hubs:
+  - {hub: agent-changes-what-steers-it, role: primary}
+relations: []
+---
+When code edits text that another component owns and may reword, such as a harness's system prompt, locate each cut by exact wording. If the wording is not found, leave the text intact and report it rather than guess.
+
+## Implementations
+- sources/repos/ZiChuanLan__pi-purge.md: a prompt-editing extension cuts harness prompt sections by exact wording and, on a miss, leaves the prompt intact and reports the section as not matched, through the technique anchor-or-leave-intact (unmeasured)
+- sources/repos/voidzero-dev__vite-plus.md: the CLI rewrites only the marker-delimited section of a user's agent instruction file when outdated; with no markers or no file it writes nothing and never creates one (unmeasured)
+
+### evidence/wording-guessed-edit-guard-failed-tasks.md
+---
+name: "One report: pi-subagents' wording-guessed edit guard failed delegated tasks that finished without edits"
+kind: finding
+attached_to:
+  - {to: grade-by-world-evidence, as: evidence-}
+---
+In pi-subagents, a completion guard that guessed from task wording whether file edits were required failed delegated tasks solely for finishing without edits (reported observation, n=1, unverified; version, model, task and frequency unknown).
+
+## Sources
+- sources/repos/nicobailon__pi-subagents.md: changelog entry based on one user's reproduction (#2351); the completionGuard setting and LLM intent arbiter switch were removed, and completion now follows the process result and explicitly configured output and acceptance checks
+
+### evidence/self-contained-subagent-brief.md
+---
+name: "Each subagent brief carries its own paths, constraints and report format"
+kind: technique
+attached_to:
+  - {to: fan-out-only-for-separable-work, as: technique}
+---
+Subagents see none of the coordinator's conversation, so each delegated task carries the paths, constraints and report format it needs.
+
+## Sources
+- sources/repos/anthropics__skills.md: managed-agents-multiagent.md (unmeasured)
+- sources/repos/disler__claude-code-hooks-mastery.md: a sub-agent starts with no conversation history and answers the parent's prompt, so that prompt must carry what it needs; the description field decides when it is used
+- sources/repos/javierbrea__eslint-plugin-boundaries.md: repo study: a coordinator subagent with no Write or Edit tools, allowed to spawn only named subagents, briefs a cheaper coder that shares none of its context with files, symbols, interfaces and the placement decision
+- sources/repos/kenneth-ge__opencode-context-engineering.md: the task tool description tells the caller to say exactly what to return and whether the subagent should write code or only research, since it is not aware of the user's intent
+
+### evidence/footprint-misreads-crafted-edits.md
+---
+name: A footprint metric scored a deleted required check as an improvement
+kind: finding
+attached_to:
+  - {to: passing-code-still-erodes, as: evidence-}
+  - {to: measure-checker-on-a-panel, as: evidence+}
+---
+On about 22 crafted edits, formatting and comments scored 0, a guard clause +14 and delegating to a helper −10; deleting a required validation also scored −14, and a hardcoded test-input hack cost 12 units, a general fix 14.
+
+## Sources
+- notes/items/parsimony-lasu-dev.md: Parsimony's adversarial validation tests, listed by the author as metric limits
+- sources/repos/La5u__Parsimony.md: docs/adversarial-validation.md, analyzer 0.5.1-beta; tokens tied the hack and the fix on churn, units make the hack cheaper; size cannot detect it without a separate check
+
+### evidence/idle-signal-before-background-work-ended.md
+---
+name: An agent reported idle while its background work still ran
+kind: finding
+attached_to:
+  - {to: notify-owner-only-when-needed-or-ended, as: evidence+}
+  - {to: turn-end-is-not-work-end, as: evidence+}
+---
+With one background subagent running a 25-second shell command, the agent emitted results at 5.6 s and 16.5 s and reported idle at 16.5 s while the shell lived; the real completion came at 37.7 s.
+
+## Sources
+- sources/repos/K9i-0__ccpocket.md: docs/background-work-status.md; one observed run with one SDK version, no repeated trials
+
+### evidence/stall-watchdog-killed-or-hung.md
+---
+name: A stall watchdog without recovery killed live work; no cap let calls hang
+kind: finding
+attached_to:
+  - {to: spend-before-the-run, as: evidence+}
+  - {to: limits-outside-the-agent, as: evidence+}
+---
+Of 10 concurrent background agents, six died in one short window on a 600 s stall watchdog while one finished, and all six were re-run from scratch. Where no stall cap applied, a stalled call hung 15 to 50 minutes.
+
+## Sources
+- notes/items/gh-anthropics-claude-code-issues-75036.md: reporters' observations on a closed-source agent CLI, unverified; issues 75036 and 68842
+
+### evidence/per-turn-rule-beat-startup-file.md
+---
+name: A rule beside each turn was followed; a startup-file rule block was not
+kind: finding
+attached_to:
+  - {to: memory-timing-schedule, as: evidence+}
+---
+A rule placed beside every user turn by a hook was followed in 80 of 80 trials; a startup-file rule block with changed wording and store version in 0 of 80; the tool list alone in 2 of 99.
+
+## Sources
+- notes/items/gh-garrytan-gbrain.md: authors' own harness evals on two chat agents deciding whether to call a memory tool; no raw data in the repo, unverified
+- conflicts with: rule-reinjection-null-result
+- conflicts with: rule-placement-compliance
+- sources/repos/garrytan__g-harness-evals.md: docs/gbrain-arm.md, two harnesses, 16 tasks x 5; block wording, hook and store commit changed together; hook against telling in the prompt (80 vs 75 and 72 of 80) not distinguished
+
+### evidence/unclear-authority-resolves-hard.md
+---
+name: Whether a model may clear a deny is fixed once; unclear means hard
+kind: technique
+attached_to:
+  - {to: guard-fails-closed, as: technique}
+---
+Decide once at registration whether a model may clear a code guard's deny; anything absent, malformed or naming an unknown reviewer resolves to hard, and a reviewable deny clears only through named checks that were all asked.
+
+## Sources
+- sources/repos/FailproofAI__failproofai.md: policy-authority.ts; an always-on policy is always hard; unmeasured
+
+### evidence/enforcement-table-per-event.md
+---
+name: Record per harness event whether a deny blocks, with evidence
+kind: technique
+attached_to:
+  - {to: guard-the-boundary-out-of-reach, as: technique}
+---
+Keep a table per (tool, event) saying whether a deny blocks or only observes; each row cites a source line, vendor doc or recorded live probe and the tool version checked, and a missing row means unknown.
+
+## Sources
+- notes/items/gh-failproofai-failproofai.md: src/hooks/enforcement-capability.ts; the header says it exists because prose drifted

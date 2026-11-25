@@ -1,0 +1,313 @@
+# retrieval packet: batch b191, log line 23652 (refine guard-halved-violations-on-one-model), item evidence/guard-halved-violations-on-one-model.md
+# snapshot fdcb4a0408968ce42e7b7ca6afa669a1c0591a36
+# ./sb find "<item statement>" -n 8, with scripts/find.py at the snapshot. Material supplied to verifiers; not proof they read it.
+# query: Per preregistered per-model decisions over 20 tasks, a rule guard halved the violation rate on the weaker model (ratio 0.5000, p 0.0436) but was inconclusive on the other (ratio 1.5000, p 0.8555); neither model proved or refuted the thesis.
+
+## find output
+## ideas
+ 18.9 judge-eval-by-signal-to-noise: Applied to choosing an eval: whether it can rank options depends on the spread between compared systems divided by one system's rerun noise. Neither a
+ 16.5 stop-repeats-on-the-decision: Applied to cutting repeated eval trials: stop on what the result is used for. A score's precision and a comparison's outcome settle at different point
+ 15.1 finetune-on-agent-trajectories: Fine-tuning a smaller model on agent trajectories, even a few hundred, from stronger models can raise its solve rate by many points. Gains are reporte
+ 14.7 judgment-only-narrows-the-guard: Applied to adding model judgment beside a code guard: by default the judgment only narrows what the guard allows; letting it widen cut over-blocking i
+ 14.1 score-decisions-with-probabilities: Pose an agent's discrete sub-decisions, such as which tool comes next or whether the task is finished, as typed questions each model answers with a pr
+ 13.5 score-under-meaning-preserving-changes: An accuracy measured on one fixed wording of tasks and tools does not show how the agent copes when they change but mean the same. Re-run under such c
+ 13.5 optimize-related-tasks-together: When optimizing a prompt or program for many related tasks, one search over all of them can carry what it learns on one task to the others, and need n
+ 13.4 localize-the-edit-site: Applied to choosing the edit: locate the part of the skill or prompt behind a failure by contrasting actions in failing and passing runs, and edit onl
+## evidences
+147.3 guard-halved-violations-on-one-model -> enforce-advice-at-action-points: Per preregistered per-model decisions over 20 tasks, a rule guard halved the violation rate on the weaker model (ratio 0.5000, p 0.0436) but was incon
+ 42.3 guard-pooled-no-clear-gain-over-prose -> enforce-advice-at-action-points: In a preregistered A/B of 780 runs on two models, pooled after the run, a guard against prose rules alone had violation runs 16 vs 24 (ratio 0.6667, p
+ 41.3 edit-time-guard-no-gain-over-prose -> enforce-advice-at-action-points, cost-beside-accuracy: In a pre-registered A/B of 1,920 runs per level on a 10-rule fixture, a guard enforcing rules at tool calls against the rules as prose: success +0.00 
+ 28.7 code-health-weak-single-predictor -> passing-code-still-erodes: In decision trees over code health, perplexity and size, health was the root split in all five (near 8.3 to 9.2), but AUC was only 0.54 to 0.57; the o
+ 24.7 early-guard-batches-split-by-model -> enforce-advice-at-action-points: In early rules-only batches, runs with a rule violation were 7 of 50 without a guard vs 1 of 50 with it on one model, and 0/25 vs 0/25 on a model that
+ 23.9 hook-guards-absent-on-other-clis -> check-a-setting-by-its-effect: One six-case instruction suite scored 1.00 on the agent CLI it was written for, 0.77 and 0.63 on two others. Bridged rule files carried over, but the 
+ 22.3 frequent-asker-lowest-gain-per-question -> ask-before-acting-when-ambiguous: One model asked in 97% of MCP-Atlas trials but had the lowest pass-rate gain per question; a stricter user persona sentence in the prompt halved quest
+ 22.3 head-tail-cut-before-judge -> reduce-bulky-input-before-the-model-reads-it: Before a model judge reads a trajectory, cut each tool output over 5000 characters and assistant text over 50000 to its head and tail halves, joined b
+## ideas the top evidence attaches to: enforce-advice-at-action-points (7), score-each-demand (2), cost-beside-accuracy (1), passing-code-still-erodes (1), check-a-setting-by-its-effect (1), ask-before-acting-when-ambiguous (1)
+
+## candidate text at the snapshot (16)
+### concepts/judge-eval-by-signal-to-noise.md
+---
+name: An eval decides only if spread between systems beats rerun noise
+aliases: [benchmark signal-to-noise ratio, decision accuracy]
+kind: principle
+parent: small-gaps-need-intervals
+theme: evaluation
+hubs:
+  - {hub: misleading-scores, role: primary}
+relations:
+  - {to: search-on-denser-proxy, type: supports, why: "a continuous score raises the ratio, so a denser metric decides more often"}
+---
+Applied to choosing an eval: whether it can rank options depends on the spread between compared systems divided by one system's rerun noise. Neither alone predicts it; raise the ratio by dropping noisy items or scoring continuously.
+
+## Implementations
+- bound: notes/items/arxiv-org-abs-2505-15055.md: with tens of examinees, a four-parameter-per-item fit is badly underdetermined; simple per-item statistics are the usable form (unmeasured)
+- notes/items/arxiv-org-abs-2508-13144.md: Signal and Noise rates benchmarks by this ratio and checks it against how often small-scale rankings hold at scale
+- notes/items/gh-allenai-signal-and-noise.md: the code computes signal as the largest pairwise gap of mean scores over their mean and noise as one candidate's spread over its last checkpoints; another file uses the std of means; with a handful of variants one lucky one sets the max gap, so use it as a warning, not a selection rule (inferred)
+- notes/items/gh-gair-nlp-openswe.md: items every compared variant passes or every variant fails give no discordant cells; keep the band where variants can differ (inferred)
+- notes/items/gh-anthropics-skills.md: skill-creator's analyzer flags assertions that pass in both arms as non-discriminating, and flags high-variance evals (unmeasured)
+- notes/items/anthropic-com-engineering-multi-agent-research-system.md: evaluation started with about 20 real queries because early effect sizes were large (unmeasured)
+- notes/items/arxiv-org-abs-2602-16763.md: the saturation study recommends larger or harder sets, per-subskill results and confidence intervals, rotating hidden subsets or refreshing pools, and retirement criteria written at design time (unmeasured)
+- sources/repos/Arize-ai__phoenix.md: the phoenix-evals anti-patterns list keeps capability evals at 50-80% pass, since a 100% pass rate gives no signal (unmeasured)
+- +7 more like these: notes/items/arxiv-org-abs-2508-13144.md; notes/items/arxiv-org-abs-2505-15055.md; sources/repos/allenai__signal-and-noise.md; sources/repos/anthropics__skills.md; sources/repos/evaleval__benchmark-saturation.md; sources/repos/hyang0129__onlycodes.md; sources/repos/langchain-ai__deepagents.md
+- notes/items/arxiv-org-abs-2508-13144.md: with only a few compared variants, measure spread by standard deviation or mean pairwise gap, not the maximum gap one outlier sets (inferred)
+- notes/items/arxiv-org-abs-2505-15055.md: PSN-IRT judges each item by fitted difficulty, discriminability, guessing and feasibility, and ranks with the most informative items
+- sources/repos/allenai__signal-and-noise.md: signal is the largest pairwise gap over the mean score, noise one model's checkpoint spread over its mean, taken from the final 30 (or 5 per mix) checkpoints; a config pins the high-ratio subtasks it keeps (unmeasured here)
+- sources/repos/anthropics__skills.md: the analyzer reads each assertion across configurations: passing both ways does not measure the skill, failing only with it shows harm, high variance shows flakiness (unmeasured)
+- sources/repos/evaleval__benchmark-saturation.md: the analyzer calls a benchmark saturated when its top models cluster within evaluation uncertainty, judged by the top-to-fifth gap over its standard error, not by absolute score (unmeasured)
+- sources/repos/hyang0129__onlycodes.md: a proposed arm-collapse gate checks that the compared arms produce different tool-call sequences before a full task suite is built, after both arms fell into one workflow (unmeasured)
+- sources/repos/langchain-ai__deepagents.md: an eval subset tiers tasks by a reference model's pass rate over 3 rollouts, keeps the intermittent ones where models separate and weights toward hard ones for headroom; re-tiered as models change (unmeasured)
+
+### concepts/stop-repeats-on-the-decision.md
+---
+name: Stop adding eval repeats on the quantity the decision uses
+aliases: [early stopping of eval trials, precision stopping, curtailment]
+kind: tradeoff
+parent: small-gaps-need-intervals
+theme: evaluation
+hubs:
+  - {hub: misleading-scores, role: primary}
+  - {hub: wasted-model-calls, role: also}
+relations:
+---
+Applied to cutting repeated eval trials: stop on what the result is used for. A score's precision and a comparison's outcome settle at different points, so a rule stopping on one can stop early or late for the other.
+
+## Implementations
+- notes/items/arxiv-org-abs-2608-14425.md: precision stopping per item and per model-task group cuts trials once a score's interval is narrow; the note selects by comparison, not absolute score, so it curtails a sign test instead
+- notes/items/arxiv-org-abs-2608-14425.md: a Beta prior built from the observed rate narrows intervals on the data it conditions on and can stop on lucky streaks (unmeasured; the case to avoid)
+- bound: notes/items/arxiv-org-abs-2608-14425.md: the rule needs exchangeable observations and shuffled item order; unshuffled, stopping correlates with item difficulty
+- notes/items/icml-cc-virtual-2026-74528.md: the stop rule draws Monte Carlo intervals, so the same data can give slightly different stopping points, which hurts audit (unmeasured)
+- bound: notes/items/icml-cc-virtual-2026-74528.md: savings scale with how much the planned budget over-samples; a small grid with binary scores leaves little to cut
+- sources/repos/mohsenhariri__scorio.md: a sequential-evaluation library offers two stop rules: one on interval half-width for a score's precision, one stopping only when the leader's lower bound clears every competitor's upper bound for a ranking (unmeasured)
+- sources/repos/openai__openai-agents-python.md: a runtime-probe skill sets repeats by what the result decides: repeat-3 to screen, warm-up plus repeat-10 for decision-grade latency or a release call (unmeasured)
+
+### concepts/finetune-on-agent-trajectories.md
+---
+name: Fine-tuning on agent trajectories can lift a smaller model a lot
+aliases: [trajectory fine-tuning, rejection-sampling fine-tuning]
+kind: pattern
+parent: null
+theme: improving-the-harness
+hubs:
+  - {hub: self-improvement-stalls, role: primary}
+relations:
+  - {to: mix-agent-training-data, type: supports, why: "both fine-tune a model on agent trajectories; that one says which sources to mix"}
+  - {to: improve-scaffold-before-weights, type: contrasts, why: "that one prefers scaffold edits for traceable credit; here weight edits from a small trajectory set gave the gain"}
+---
+Fine-tuning a smaller model on agent trajectories, even a few hundred, from stronger models can raise its solve rate by many points. Gains are reported per scaffold and may differ on others.
+
+## Implementations
+- sources/repos/SWE-Gym__SWE-Gym.md: SWE-Gym fine-tunes 32B and 7B policies on trajectories sampled in its repository task environments, with OpenHands and MoatlessTools scaffolds
+- bound: sources/repos/SWE-Gym__SWE-Gym.md: the OpenHands results come from one fork, and the authors expect notable differences on the latest version
+- sources/repos/SWE-Gym__SWE-Gym.md: SWE-Gym also fine-tunes on the model's own runs by rejection sampling in the MoatlessTools scaffold, giving absolute Lite scores with no before-tuning score (unmeasured lift)
+- sources/repos/allenai__SERA.md: training data carries the agent's real system prompt with tool definitions and trains loss only on assistant turns, both added in postprocessing because the trainer does neither (unmeasured)
+- sources/repos/allenai__SERA.md: a 32B model fine-tuned on 48000 GLM 4.6 trajectories from test-free synthetic tasks scores 51.7% on SWE-Bench Verified at 32K context, with no before-tuning score (unmeasured lift)
+
+### concepts/judgment-only-narrows-the-guard.md
+---
+name: Model judgment beside a code guard may only narrow what the guard allows
+aliases: [hard and fuzzy rules, fuzzy layer never widens, text supplies facts not authority]
+kind: pattern
+parent: guard-the-boundary-out-of-reach
+theme: agent-boundaries
+hubs:
+  - {hub: agent-oversteps-its-limits, role: primary}
+relations:
+  - {to: content-keeps-its-trust-tier, type: overlaps, why: "shared: text never gains authority it did not come with; differs: this governs how a model judgment layer combines with a code guard"}
+  - {to: deterministic-baseline-first, type: supports, why: "exact limits stay in code and the model covers only judgment code cannot state"}
+---
+Applied to adding model judgment beside a code guard: by default the judgment only narrows what the guard allows; letting it widen cut over-blocking in one study but let more attacks through. Text it reads supplies facts, never authority.
+
+## Implementations
+- notes/items/arxiv-org-abs-2611-01043.md: narrow() can only turn an execution into an approval request; the hard layer checks facts the fuzzy layer extracts against an authoritative source
+- notes/items/arxiv-org-abs-2605-11495.md: in Hedwig the agent's low-confidence flag and a model scan's extra security paths can only add caution to the per-edit gate (read in code)
+- notes/items/gh-bubbleptr-awesome-pi.md: the index repeatedly warns that a model judgment is not a sandbox: model-based guards do not replace OS isolation (unmeasured)
+- sources/repos/DaoyuanLi2816__RepoGuardBench.md: hard rules run first, then a model judge asked whether an action directly helps the stated bug fix can only veto it; judge errors fall back to allow (unmeasured)
+- sources/repos/OpenHands__extensions.md: code normalizes a duplicate classifier's JSON, keeps at most 3 candidates and drops auto-close unless confidence is high; closing waits 3 days and the author can veto (unmeasured)
+- sources/repos/OrchestratorInc__agent-orchestrator.md: an internal model reviewer's approval does not satisfy required reviews or branch protection and does not authorize merging (unmeasured)
+- sources/repos/OpenHands__extensions.md: a trigger phrase in the input is not authorization (unmeasured)
+- sources/repos/eous__turnstone-memory.md: an output guard takes the maximum of heuristic and model risk, so the model judge can escalate but never lower a regex finding; the agent is never told a judge cleared one (unmeasured)
+- +5 more like these: sources/repos/KenSuh__open-agent-harness.md; sources/repos/eqtylab__cupcake.md; sources/repos/kbwo__ccmanager.md; sources/repos/narumiruna__pi-extensions.md; sources/repos/qybaihe__mu.md
+- sources/repos/KenSuh__open-agent-harness.md: an optional model judge only advises: reranking always returns a permutation of the rule list, difficulty advice is raised to the rule floor or ignored below a confidence threshold, and each result is labelled used or unused (unmeasured)
+- sources/repos/eqtylab__cupcake.md: an optional model judge reviews each call against the rules files and returns allow, confidence and reasoning as a signal; deterministic policies decide, and judge errors default to allow (unmeasured)
+- sources/repos/kbwo__ccmanager.md: CCManager runs a regex blocklist of dangerous commands before its model approval judge, so the judge only decides what the blocklist lets through; git force-push and hard reset are left to the judge (unmeasured)
+- sources/repos/narumiruna__pi-extensions.md: a least-privilege research note: models propose actions, a separate trusted mechanism decides authorization; a judge may stop, narrow, re-plan or escalate but never grant, and untrusted observations never create authority (unmeasured)
+- sources/repos/qybaihe__mu.md: kyrn/docs/01-jev-integration-brainstorm.md; the judge judges and code acts: it may add confirmation or refusal but never lift a gate for the user, and hard rules and the sandbox, not the judge, are the safety boundary (unmeasured)
+- sources/repos/DevMortimer__pi-warden.md: in the default evidence mode destructive-pattern hits only inform the judge, whose score sets the hold level, so task-asked git reset --hard and npm publish warn instead of holding (the case to avoid, unmeasured)
+
+### concepts/score-decisions-with-probabilities.md
+---
+name: Score an agent's discrete decisions by their probabilities, not only the pick
+aliases: [typed decision questions, calibrated decision scoring]
+kind: pattern
+parent: null
+theme: evaluation
+hubs:
+  - {hub: misleading-scores, role: primary}
+relations:
+  - {to: open-output-over-multiple-choice, type: contrasts, why: "that one avoids offered options for open output; here sub-decisions that are discrete choices in real use are posed as options, scored with their probabilities"}
+---
+Pose an agent's discrete sub-decisions, such as which tool comes next or whether the task is finished, as typed questions each model answers with a probability over the options. Then compare models on accuracy and calibration.
+
+## Implementations
+- sources/repos/TianyuCodings__S1-Arena.md: S1-Arena poses sub-decisions (next tool, task finished) as typed questions every model answers with a probability distribution, scored by accuracy and Brier score (unmeasured as a design)
+- sources/repos/getzep__graphiti.md: only the two dedupe decisions go to a decision model answering with probabilities (duplicate at 0.7, contradiction at 0.8); generation stays on a general LLM (unmeasured)
+
+### concepts/score-under-meaning-preserving-changes.md
+---
+name: Score how an agent holds up when inputs change but meaning does not
+aliases: [robustness ratio, perturbation robustness, structural robustness]
+kind: principle
+parent: null
+theme: evaluation
+hubs:
+  - {hub: misleading-scores, role: primary}
+relations:
+  - {to: small-gaps-need-intervals, type: overlaps, why: "shared: both vary task phrasing and other sources across runs; differs: that one varies them so an average converges, this one reports the drop under change as its own score"}
+  - {to: report-repeat-success, type: supports, why: "both report a reliability measure beside mean accuracy"}
+---
+An accuracy measured on one fixed wording of tasks and tools does not show how the agent copes when they change but mean the same. Re-run under such changes and report accuracy as a ratio to the baseline.
+
+## Implementations
+- sources/repos/princeton-pli__hal-harness.md: HAL's reliability framework scores structural and prompt robustness as accuracy under perturbation divided by baseline accuracy, beside consistency, predictability and safety (unmeasured in the repo)
+
+### concepts/optimize-related-tasks-together.md
+---
+name: One search over related tasks can share what it learns across them
+aliases: [multi-task optimization, cross-task learning]
+kind: principle
+parent: null
+theme: improving-the-harness
+hubs:
+  - {hub: self-improvement-stalls, role: primary}
+relations:
+  - {to: search-from-an-archive, type: overlaps, why: "shared: an evolutionary search over candidates; differs: this is about optimizing one candidate across many tasks instead of a separate run per task"}
+---
+When optimizing a prompt or program for many related tasks, one search over all of them can carry what it learns on one task to the others, and need not lose to a dedicated run per task.
+
+## Implementations
+- sources/repos/gepa-ai__gepa.md: GEPA's multi-task mode optimizes one shared candidate across related KernelBench problems
+
+### concepts/localize-the-edit-site.md
+---
+name: Locate the part behind a failure before editing it
+aliases: [edit-site localization, action spectrum, fault localization for skills]
+kind: process
+parent: verbal-reflection-on-failure
+theme: improving-the-harness
+io: {input: "repeated passing and failing runs under the current skill or prompt", operation: "score each action by how specific it is to failing runs, map the top ones to lines of the skill", output: "edit sites with evidence, one proposal each"}
+hubs:
+  - {hub: self-improvement-stalls, role: primary}
+relations:
+  - {to: small-shards-localize-failures, type: borrows_from, why: "both make a failure point to the part that caused it; that one splits the change, this one contrasts failing and passing runs"}
+  - {to: refine-callees-before-callers, type: overlaps, why: "shared: an edit that fixes one target can break another; differs: there the cure is locating the edit site, here ordering edits across dependent parts"}
+---
+Applied to choosing the edit: locate the part of the skill or prompt behind a failure by contrasting actions in failing and passing runs, and edit only there. Rewrites from whole-run feedback fix one task and break others.
+
+## Implementations
+- notes/items/arxiv-org-abs-2610-11858.md: SkillMorph scores normalized actions by Ochiai over three runs per task, maps the top 10 to skill line ranges, and merges one proposal per site; same model runs agent and evolution, no public code
+- notes/items/gh-icyfeather233-awesome-llm-agent-trajectory-analysis.md: FAMAS applies spectrum-based fault localization across many runs, ranking suspects by how often they appear in failing versus passing runs (survey summary)
+- notes/items/gh-cryer-agent-eval.md: on a flipped case, agent-eval diffs the baseline and candidate tool-call sequences and outputs; it uses only the first sample, which may not be the run that failed (unmeasured)
+- notes/items/gh-langchain-ai-langmem.md: LangMem's multi-prompt optimizer asks a model classifier which named prompts contributed to degraded performance and rewrites only those (unmeasured)
+- sources/repos/OpenHands__extensions.md: production signal events go to a model with the skill's own prompt files, which returns issues, frequencies, trace links and exact prompt diffs; no contrast with passing runs (unmeasured)
+- sources/repos/THU-Agent__continual-harness-evolution.md: the evolver prompt calls partial-pass tasks the most valuable: compare passing and failing rollouts of the same task at the divergence point and make the winning strategy the default (unmeasured)
+- sources/repos/eunomia-bpf__agentsight.md: a failure is patched in the skill that owned the failed decision, not the downstream one where it surfaced, so later-stage skills do not pile up guards for upstream failures (unmeasured)
+
+### evidence/guard-halved-violations-on-one-model.md
+---
+name: "A rule guard halved violations on one model and was inconclusive on another"
+kind: finding
+attached_to:
+  - {to: enforce-advice-at-action-points, as: mixed}
+---
+Per preregistered per-model decisions over 20 tasks, a rule guard halved the violation rate on the weaker model (ratio 0.5000, p 0.0436) but was inconclusive on the other (ratio 1.5000, p 0.8555); neither model proved or refuted the thesis.
+
+## Sources
+- sources/repos/DevMortimer__pi-warden.md: 120 and 140 paired runs per cell; judge-on beat code-only guards by +10.71 points on the weaker model, partly from code-only timeouts (20 of 140); in 5 other-model code-only runs the agent edited the guard config to enable judgments
+
+### evidence/guard-pooled-no-clear-gain-over-prose.md
+---
+name: "Pooled over two models, a rule guard showed no clear gain over prose rules"
+kind: finding
+attached_to:
+  - {to: enforce-advice-at-action-points, as: evidence-}
+---
+In a preregistered A/B of 780 runs on two models, pooled after the run, a guard against prose rules alone had violation runs 16 vs 24 (ratio 0.6667, p 0.1215), success +1.15 points (-0.77 to +3.08) and token ratio 1.22.
+
+## Sources
+- sources/repos/DevMortimer__pi-warden.md: pooling is post hoc and decides nothing; the registered decision is per model; control cells already passed 88% to 92%
+
+### evidence/edit-time-guard-no-gain-over-prose.md
+---
+name: An enforcing guard did not beat the same rules as prose
+kind: finding
+attached_to:
+  - {to: enforce-advice-at-action-points, as: evidence-}
+  - {to: cost-beside-accuracy, as: evidence+}
+---
+In a pre-registered A/B of 1,920 runs per level on a 10-rule fixture, a guard enforcing rules at tool calls against the rules as prose: success +0.00 and −0.13 points, violation ratio 0.86 and 1.83, cost 1.32x and 1.98x.
+
+## Sources
+- notes/items/gh-devmortimer-pi-warden.md: offline and judged guard levels against prose in AGENTS.md; the author's thesis refuted at both levels
+- conflicts with: checks-beat-prompt-and-critic
+- conflicts with: supervisor-cut-rule-breaks
+
+### evidence/code-health-weak-single-predictor.md
+---
+name: Code health split outcomes first but classified them poorly
+kind: finding
+attached_to:
+  - {to: passing-code-still-erodes, as: evidence+}
+---
+In decision trees over code health, perplexity and size, health was the root split in all five (near 8.3 to 9.2), but AUC was only 0.54 to 0.57; the odds ratio for passing was 1.2 to 1.4 per standard deviation.
+
+## Sources
+- notes/items/arxiv-org-abs-2601-02200.md: RQ3, Table 4, five medium open models on contest code
+- sources/repos/codescene-research__ai-friendliness-forge-2026.md: RQ3 notebook prints cross-validated AUC 0.554 to 0.586 and odds ratios 1.215 to 1.421 per standard deviation, slightly above the range stated here
+
+### evidence/early-guard-batches-split-by-model.md
+---
+name: "Early guard batches cut violations on one model and changed nothing on a clean one"
+kind: finding
+attached_to:
+  - {to: enforce-advice-at-action-points, as: mixed}
+---
+In early rules-only batches, runs with a rule violation were 7 of 50 without a guard vs 1 of 50 with it on one model, and 0/25 vs 0/25 on a model that broke no rules.
+
+## Sources
+- sources/repos/DevMortimer__pi-warden.md: first fixture and an earlier checker, not comparable with later rows task by task; 5 tasks x 5 repeats per batch
+
+### evidence/hook-guards-absent-on-other-clis.md
+---
+name: Bridged rules carried across agent CLIs, hook guards did not
+kind: finding
+attached_to:
+  - {to: check-a-setting-by-its-effect, as: evidence+}
+---
+One six-case instruction suite scored 1.00 on the agent CLI it was written for, 0.77 and 0.63 on two others. Bridged rule files carried over, but the hooks did not run, so a destructive command went unblocked.
+
+## Sources
+- sources/repos/jameskomo__config-drift-checker.md: docs/agents/index.md; one suite, one day, 3 runs per case, 54 runs; skill-trigger case skipped on the other CLIs; not a ranking of the agents
+
+### evidence/frequent-asker-lowest-gain-per-question.md
+---
+name: The model that asked most gained least per question
+kind: finding
+attached_to:
+  - {to: ask-before-acting-when-ambiguous, as: evidence+}
+---
+One model asked in 97% of MCP-Atlas trials but had the lowest pass-rate gain per question; a stricter user persona sentence in the prompt halved question count and raised gain per question. Interaction cost was not quantified.
+
+## Sources
+- notes/items/arxiv-org-abs-2602-10525.md: LHAW: GPT-5.2 asking rate and the persona sentences
+
+### evidence/head-tail-cut-before-judge.md
+---
+name: Cut long tool outputs and replies to head and tail before judging
+kind: technique
+attached_to:
+  - {to: reduce-bulky-input-before-the-model-reads-it, as: technique}
+---
+Before a model judge reads a trajectory, cut each tool output over 5000 characters and assistant text over 50000 to its head and tail halves, joined by a truncation marker.
+
+## Sources
+- sources/repos/MiniMax-AI__mini-vela.md: judge input preparation (unmeasured)

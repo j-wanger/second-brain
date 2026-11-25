@@ -1,0 +1,405 @@
+# retrieval packet: batch b191, log line 23649 (refine busy-agent-input-steered-or-queued), item concepts/busy-agent-input-steered-or-queued.md
+# snapshot fdcb4a0408968ce42e7b7ca6afa669a1c0591a36
+# ./sb find "<item statement>" -n 8, with scripts/find.py at the snapshot. Material supplied to verifiers; not proof they read it.
+# query: Input sent to a working agent is steered into the running turn at a safe point, queued for after it, or redirects it keeping completed work, and never dropped, even when a steer fails.
+
+## find output
+## ideas
+ 65.9 busy-agent-input-steered-or-queued: Input sent to a working agent is steered into the running turn at a safe point, queued for after it, or redirects it keeping completed work, and never
+ 29.8 deliver-messages-when-agent-idle: When agents running at once can message each other, hold a message for a busy agent and deliver it as one batch once it is idle, so agents do not inte
+ 19.5 notify-owner-only-when-needed-or-ended: An unattended agent should push to its owner only when it needs them or has ended. Dedupe alerts by event id, send none when replaying after a reconne
+ 16.4 merge-gate-placement-by-merge-rate: Testing every change before merge returns a failure to the writing agent while its context is alive, but serializes merges. At very high merge rates o
+ 16.1 persist-state-before-context-loss: Before context is dropped by eviction, compaction or a session end, the agent writes what it must keep to durable storage, so the work can continue fr
+ 16.0 keep-own-reasoning-in-turn-history: When a reasoning model works over several turns, send its earlier reasoning back in the history where its format expects it. History stripped of that 
+ 15.7 finish-unblocked-work-before-asking: Ending a turn stops all work until the user returns. So act on the likeliest reading, finish every part not blocked, and ask first only when no readin
+ 15.4 stable-prefix-for-cache: Applied to a long agent loop: keep the prompt prefix byte-stable and the context append-only, with deterministic serialization, so the provider's pref
+## evidences
+ 59.2 steer-or-queue-never-drop -> busy-agent-input-steered-or-queued: Input sent while the agent works is either steered into the running turn at its next safe point without an interrupt, or held in a one-slot queue sent
+ 47.9 redirect-restarts-turn-keeping-work -> busy-agent-input-steered-or-queued: Redirect: a mid-run message restarts generation, keeping completed work and displayed reasoning; a running foreground terminal command moves to the ba
+ 25.5 requeue-crashed-turn-with-sent-list -> retry-only-on-the-cause: Re-queue a turn whose agent process crashed with a note listing what the dead attempt already sent, saying not to send it again; drop and log a messag
+ 23.4 tool-output-pointer-in-traces -> bound-durable-records: In recorded traces, replace tool messages in each generation's input with a pointer to the separate tool observation holding the full output; change o
+ 23.0 retry-model-node-not-turn -> retry-only-on-the-cause: Wrap retries of transient provider failures around the model call only, not the whole agent turn, so completed tool calls are not run again. When the 
+ 22.5 order-steers-by-rpc-responses -> deliver-messages-when-agent-idle: Serialize queued prompts and mid-run steer messages by the agent's RPC responses, not by lifecycle events; a local steer stays cancellable until it re
+ 22.4 repo-injection-rates-small-coders -> untrusted-input-cannot-choose-actions: Over 2,340 runs on 60 bug-fix tasks, small local coding agents attempted planted repository injections 34.9% of the time; 8.8% landed and 2.1% complet
+ 21.7 hold-input-while-work-pending -> turn-end-is-not-work-end: A stop hook records pending work (scheduled wakeups, crons, background tasks) on every stop; on a success result the runner keeps the agent's input op
+## ideas the top evidence attaches to: retry-only-on-the-cause (6), busy-agent-input-steered-or-queued (3), persist-state-before-context-loss (3), turn-end-is-not-work-end (2), bound-durable-records (1), deliver-messages-when-agent-idle (1)
+
+## candidate text at the snapshot (16)
+### concepts/busy-agent-input-steered-or-queued.md
+---
+name: Input sent to a busy agent is steered, queued or redirects the turn, never dropped
+aliases: [steer or queue, mid-turn input delivery, redirect mode]
+kind: pattern
+parent: null
+theme: harness-engineering
+hubs:
+  - {hub: work-split-across-agents, role: primary}
+relations:
+  - {to: deliver-messages-when-agent-idle, type: contrasts, why: "that one holds every message until the agent is idle; this one also allows steering input into the running turn at a safe point"}
+---
+Input sent to a working agent is steered into the running turn at a safe point, queued for after it, or redirects it keeping completed work, and never dropped, even when a steer fails.
+
+## Implementations
+- sources/repos/K9i-0__ccpocket.md: source of the steer-or-queue-never-drop technique; no separate instance
+- sources/repos/Xpropel__Pi-Remote.md: remote messages wait in an extension buffer; turn end releases steer items, the settled event releases follow-ups, and release stops at the first item not yet due, so order holds (unmeasured)
+- sources/repos/agentclientprotocol__agent-client-protocol.md: a prompt sent during active work is held and inserted in order, never rejected; the request is acknowledged only when the message is inserted, with a message id (spec rule, unmeasured)
+- sources/repos/cyrusagents__cyrus.md: when a steer-only backend rejects a mid-turn comment because the turn just ended, the comment falls back to a fresh resume turn instead of being dropped (unmeasured)
+- sources/repos/langchain-ai__open-swe.md: follow-ups and event notes wait in a thread inbox read before each model call; they stay owed until the run confirms the call went ahead, so a run that ends first leaves them for the next (unmeasured)
+- sources/repos/langchain-ai__open-swe.md: an explicit mention interrupts the current run, while untagged follow-ups and automation notifications enqueue behind it (unmeasured)
+- sources/repos/omnara-ai__omnara.md: input to a busy agent is queued for new work or steered in at the next model call ahead of queued input; at most 50 pending, with subagent and process notices exempt (unmeasured)
+- bound: sources/repos/NousResearch__hermes-agent.md: a gateway steer missing its window returns rejected, never queued (unmeasured)
+- bound: sources/repos/openclaw__openclaw.md: a steer past its 120-second deadline is requeued only if proven unconsumed, else not replayed; another person's steer can act with the turn owner's permissions, so an option queues it under its sender (unmeasured)
+- sources/repos/qybaihe__mu.md: peer messages steered into sub-agents after their last turn re-woke finished ones; one report became an 'Acknowledged' line, another ran 3 extra rounds; fix: an inbox released only at turn ends with tool calls (the case to avoid)
+- sources/repos/eous__turnstone-memory.md: messages over 2000 characters or with attachments skip the steer queue for a fresh turn; on the fold path, operator text after tool results lands inside the last tool_result, which a vendor guide says reads as injected (unmeasured)
+- bound: sources/web/developers-openai-com-api-reference-resources-realtime-client-events.md: in OpenAI's Realtime API, user speech can be set to cancel the in-flight response, and truncating unplayed audio deletes its server-side transcript, so new input aborts the output rather than being steered or queued (unmeasured)
+
+### concepts/deliver-messages-when-agent-idle.md
+---
+name: Messages to a busy agent wait until it is idle
+aliases: [agent inbox, batched delivery at idle]
+kind: pattern
+parent: null
+theme: harness-engineering
+hubs:
+  - {hub: work-split-across-agents, role: primary}
+relations:
+  - {to: busy-agent-input-steered-or-queued, type: contrasts, why: "that one also steers input into the running turn at a safe point; this one holds every message until the agent is idle"}
+  - {to: single-writer-agents, type: overlaps, why: "shared: several agents working at once must not disrupt each other's work; differs: that one limits who changes the work, this one when messages between agents arrive"}
+---
+When agents running at once can message each other, hold a message for a busy agent and deliver it as one batch once it is idle, so agents do not interrupt each other mid-task.
+
+## Implementations
+- notes/items/gh-sisyphuslabs-dori-superagent.md: send() checks the target pane's state; a busy pane's messages queue in an inbox and flushInbox() delivers them as one batch when idle (unmeasured)
+- notes/items/gh-bloopai-vibe-kanban.md: Vibe Kanban queues one follow-up per session in memory and runs it when the execution ends, but a new message silently replaces the earlier one (the case to avoid)
+- notes/items/gh-tiann-hapi.md: the note proposes the opposite for a tester and builder: steer the running builder mid-turn instead of waiting for the turn to end (unmeasured; HAPI does not test whether steering helps)
+- notes/items/gh-manaflow-ai-cmux.md: cmux queues agent-to-agent messages; a hook wakes an idle session and a prompt-submit hook attaches the queue at the next turn, so messages cannot land in a draft the human is typing (unmeasured)
+- sources/repos/OrchestratorInc__agent-orchestrator.md: messages arriving during an active provider turn are queued and sent together as one input when the turn completes (unmeasured)
+- sources/repos/championswimmer__pi-subagent-manager.md: detached child results wait until no detached agent, nested ones included, is running, then one message starts a single main-agent turn; one automatic turn is reserved at a time (unmeasured)
+- sources/repos/asheshgoplani__agent-deck.md: the supervisor prompt lets it answer only sessions in waiting status and never send messages to running sessions (prompt rule, unmeasured)
+- sources/repos/opendev-to__opendev.md: mailbox drained once per loop run, not mid-loop (unmeasured)
+
+### concepts/notify-owner-only-when-needed-or-ended.md
+---
+name: An unattended agent interrupts its owner only when it needs them or has ended
+aliases: [push notification rules, owner alerts, needs-you events]
+kind: pattern
+parent: null
+theme: harness-engineering
+hubs:
+  - {hub: missing-information, role: primary}
+relations:
+  - {to: deliver-before-the-human-acts, type: overlaps, why: "shared: both time what reaches a person around when they act; differs: that one bounds the agent's latency, this one picks which events interrupt the owner"}
+  - {to: remind-holder-of-stalled-work, type: overlaps, why: "shared: interrupt a person only when needed; differs: this one picks which of an unattended agent's events reach its own owner, that one which person a service reminds about stalled work"}
+  - {to: turn-end-is-not-work-end, type: overlaps, why: "shared: a finished turn does not mean finished work, so done waits for pending work; differs: this one picks which events reach the owner, that one keeps the session alive"}
+---
+An unattended agent should push to its owner only when it needs them or has ended. Dedupe alerts by event id, send none when replaying after a reconnect, and hold 'done' until child work settles.
+
+## Implementations
+- notes/items/gh-k9i-0-ccpocket.md: pushes only needs-you (permission request, question, plan ready), ended and goal-transition events; dedupes by tool-use id; a first snapshot after reconnect never notifies (unmeasured)
+- notes/items/gh-k9i-0-ccpocket.md: a 'done' push is held while background sub-agents run and released after 2 s idle; shells and monitors do not hold it (unmeasured)
+- notes/items/gh-hkuds-nanobot.md: a second model call decides whether a background result is worth telling the user about (unmeasured)
+- notes/items/gh-tiann-hapi.md: HAPI relays a locally running coding agent's approval prompts, prompts and steering to the owner's phone through a hub (unmeasured)
+- notes/items/gh-agentclientprotocol-agent-client-protocol.md: session state is running, requires_action or idle plus a list of live background work; a permission request blocking foreground work flips it to requires_action
+- notes/items/gh-manaflow-ai-cmux.md: at Stop, pending background tasks or crons mark the session work-pending instead of idle, suppressing the done ping and the later idle reminder (unmeasured)
+- sources/repos/KKKKhazix__agent-autoloop.md: questions and notices interrupt the person, so send them only when needed, written for someone who sees neither the code nor the round: what happened, impact, what to do (unmeasured)
+- sources/repos/MarioMagdy__foreman.md: the orchestrator asks the owner only for a gate or a decision outside the standing rules, since each answered question is a new turn that re-reads the whole conversation (unmeasured)
+- +6 more like these: notes/items/gh-manaflow-ai-cmux.md; notes/items/gh-xpropel-pi-remote.md; sources/repos/OrchestratorInc__agent-orchestrator.md; sources/repos/asheshgoplani__agent-deck.md; sources/repos/githubnext__gh-cao.md; sources/repos/tiann__hapi.md
+- notes/items/gh-manaflow-ai-cmux.md: cmux routes attention across parallel agent sessions with three hook-fed categories: permission requests always ring, turn-complete by policy, idle reminders only when no work is pending; the body is the last assistant message (unmeasured)
+- notes/items/gh-xpropel-pi-remote.md: Pi-Remote's relay pushes only turn done, turn error and dialog waiting; an aborted turn or a settle with zero observed messages sends nothing, and a waiting inbox entry is never evicted (unmeasured)
+- sources/repos/OrchestratorInc__agent-orchestrator.md: worker reports are typed: needs-input and stuck go to the orchestrator at once, done waits a 5 minute settlement window, others batch for up to 1 hour (unmeasured)
+- sources/repos/asheshgoplani__agent-deck.md: a supervisor's replies are parsed by tier: NEED or urgent lines reach the user now and are retired after 3 unanswered cycles, info lines go to a digest, status lines stay local (unmeasured)
+- sources/repos/githubnext__gh-cao.md: an efficiency agent may file an issue only for a recommendation with a conservative expected gain of at least 10 percent and a named verification metric; otherwise noop, never a routine or healthy-status report (unmeasured)
+- sources/repos/tiann__hapi.md: an opt-in contract has each agent end its final answer with one status line (done, blocked, needs_review, needs_decision, failed, stalled) for notification triage (unmeasured)
+
+### concepts/merge-gate-placement-by-merge-rate.md
+---
+name: Where to test agent changes depends on the merge rate
+aliases: [pre-merge versus post-merge testing, merge queue lock]
+kind: tradeoff
+parent: null
+theme: verification
+hubs:
+  - {hub: work-split-across-agents, role: primary}
+relations:
+  - {to: enforce-advice-at-action-points, type: supports, why: "a pre-merge gate is a check at the action point that sends work back to its author"}
+  - {to: parallel-tasks-collide-in-shared-files, type: overlaps, why: "shared: many agents merging into one repository; differs: that one is about conflicts at merge, this one about where tests run as merges grow"}
+---
+Testing every change before merge returns a failure to the writing agent while its context is alive, but serializes merges. At very high merge rates one company dropped the global lock and tests after merge and before deploy.
+
+## Implementations
+- notes/items/anthropic-com-engineering-redesigning-source-control.md: at over 30,000 merges a day Anthropic could not keep a global merge-queue lock, so it tests after merge and before deploy, with Claude fixing conflicts and automated bisect and revert (no red-main or latency rates; the link to bisect and revert is inferred)
+
+### concepts/persist-state-before-context-loss.md
+---
+name: Save working state before context is lost
+aliases: [write state to disk before eviction]
+kind: principle
+parent: null
+theme: context-engineering
+hubs:
+  - {hub: context-budget, role: primary}
+relations:
+  - {to: capture-now-organize-later, type: contrasts, why: forces capture at a fixed point rather than deferring it}
+  - {to: knowledge-moves-between-layers, type: supports, why: the saved state is the layer that survives eviction}
+  - {to: learn-the-context-policy, type: overlaps, why: "shared: deciding what survives when context must shrink; differs: there the model edits the live context under a learned policy"}
+---
+Before context is dropped by eviction, compaction or a session end, the agent writes what it must keep to durable storage, so the work can continue from it.
+
+## Implementations
+- bound: notes/items/arxiv-org-abs-2606-04329.md: MPBench: compaction summaries written to memory carry untrusted text unfiltered, and an attacker can push the compaction trigger
+- notes/items/code-claude-com-docs-en-scheduled-tasks.md: a resume drops background tasks and their exit notices can be lost, so a recurring check reconciles state from durable records rather than waiting for notifications (unmeasured)
+- notes/items/cognition-ai-blog-dont-build-multi-agents.md: a fine-tuned compression model condenses history into key details, events and decisions; the vendor calls it hard (unmeasured)
+- notes/items/gh-pydantic-pydantic-ai.md: durable execution serializes run context across activity boundaries, and a compat test pins operation names so a rename cannot orphan in-flight runs (unmeasured)
+- notes/items/earendil-com-posts-compaction-in-pi.md: compaction keeps about 20,000 recent tokens verbatim, never cuts on a tool result, and appends a structured summary (goal, constraints, progress, decisions, next steps) plus read and modified file lists extracted from tool calls by code
+- notes/items/earendil-com-posts-compaction-in-pi.md: the system prompt is re-sent whole, so an instruction placed there survives every compaction, while one in the first user message is paraphrased into the summary (inferred from the cut rule)
+- notes/items/gh-qin-sor-agent-context-lab.md: re-injecting constraints after compaction keeps them by construction (unmeasured)
+- +5 more like these: notes/items/docs-claude-com-en-docs-claude-code-memory.md; notes/items/gh-gastownhall-gastown.md (external tracker); notes/items/anthropic-com-engineering-building-c-compiler.md (fresh session per loop); notes/items/alignment-openai-com-misalignment-reports-self-generated-prompt-injections-in-co.md (auto-compaction fires near the window limit; self-written constraints land in its summary, unmeasured); notes/items/gh-ark0n-codeman.md (clear-and-continue cycles lose agreements; avoid, inferred)
+- notes/items/anthropic-com-engineering-multi-agent-research-system.md: the lead saves its plan to external memory because context truncates past 200k tokens; finished phases are summarized into memory before fresh subagents take over (unmeasured)
+- +1 more from lanes b39-b42 (listed without their own line): notes/items/arxiv-org-abs-2608-11242.md (goal-shaped summaries drop side rules)
+- notes/items/code-claude-com-docs-en-hooks.md: after compaction, instruction files, rules, memory, skill descriptions and the plan reload from disk, but context hooks added earlier is only summarized
+- notes/items/gh-anthropics-claude-code-issues-89733.md: the harness re-injects the project rule file, unscoped rules and auto memory from disk after compaction, while context hooks added earlier is summarized away
+- notes/items/gh-mariomagdy-foreman.md: built because the orchestrator forgot its run after compaction and finished jobs sat unseen for hours (unmeasured)
+- notes/items/news-ycombinator-com-item-id-50366117.md: instructions to a model are 'squishy' and forgotten after compaction, so work lives in external cards pushed to the agent (one self-report)
+- notes/items/code-claude-com-docs-en-hooks.md: a pre-compact hook's output (up to 10,000 chars) steers the compaction summary, and a compact-matched session-start hook adds its output to the compacted context (documented, unmeasured)
+- notes/items/arxiv-org-abs-2603-17104.md: ProjectGuard keeps durable design commitments in an external store outside the context and briefs the agent before each turn across a long session with compaction
+- notes/items/gh-obra-superpowers.md: a per-plan progress ledger file survives compaction, against controllers re-running completed tasks (unmeasured)
+- notes/items/anthropic-com-engineering-effective-context-engineering-for-ai-agents.md: structured note-taking: the agent writes a to-do list or NOTES.md outside the window and reads it back after a reset (unmeasured)
+- notes/items/gh-othmanadi-planning-with-files.md: planning-with-files keeps plan, findings and progress in files that hooks re-inject at turn start, before tools and after compaction, so the agent need not decide to read them
+- notes/items/arxiv-org-abs-2610-31778.md: benchmarks hide compaction damage because the goal is fixed and progress is saved to disk; rules that live only in the conversation do not survive
+- notes/items/arxiv-org-abs-2610-31778.md: keep rules a long session must obey in files that are re-read, not in conversation turns, and enforce critical rules by isolation rather than instruction (the note's inference)
+- notes/items/arxiv-org-abs-2606-22528.md: an agreement spoken only in chat sits in the channel compaction erases most; write the decision into a re-injected file when made, and move a practice that still fails into the acting tool (inferred)
+- notes/items/gh-temporalio-sdk-python.md: Temporal's agent-framework integrations wrap model calls as activities, so a crashed agent run resumes from recorded results (unmeasured)
+- bound: notes/items/gh-vercel-labs-durable-harness.md: for short single-shot runs graded afterwards, rerunning a crashed run from scratch is cheaper, and a resumed run is not the same treatment as a clean one (the note's judgement)
+- notes/items/gh-gastownhall-beads.md: Beads injects the work list and memories at session start and again from a pre-compaction hook (unmeasured)
+- notes/items/gh-trailofbits-claude-code-config.md: path-scoped rules are not re-injected after compaction, only on the next matching file read, so event-loaded context is lost until the event recurs (the case to avoid)
+- notes/items/docs-claude-com-en-docs-agents-and-tools-tool-use-memory-tool.md: a client-side memory tool has the agent write what it learns to files and read them back on demand, with a forced 'assume interruption' prompt so progress survives context resets (unmeasured)
+- notes/items/arxiv-org-abs-2604-03515.md: mini-swe-agent has no compaction and crashes on context overflow (the case to avoid)
+- sources/repos/Agile-V__agentic_agile_v.md: Agile-V's session-end hook writes a handoff file listing changed files and next steps for the next session or reviewer (unmeasured)
+- sources/repos/Agile-V__agile_v_skills.md: Agile V's human-gate pause appends a checkpoint row with a resume token before ending the turn and resumes only from file state with a matching token (unmeasured)
+- sources/repos/Ark0N__Codeman.md: the respawn cycle has the agent write a progress summary to CLAUDE.md before /clear and /init re-read it, and skips cycles during a usage-limit pause so /clear cannot wipe it (unmeasured)
+- sources/repos/Ark0N__Codeman.md: the controller, not the agent, keeps the user's last 50 prompts and stated goals per owner and directory, so they survive /clear and respawns (unmeasured)
+- sources/repos/Fission-AI__OpenSpec.md: a multi-hundred-turn session re-reads its durable roadmap files each turn and trusts them over possibly compacted memory, doing one coherent unit per turn; spec files are written as drafted, not after planning all, so interruption keeps them (unmeasured)
+
+- sources/repos/ImprintLab__git-context-controller.md: the skill suggests a checkpoint commit after each coherent unit of work, and alternatives explored in worktrees merge back with a synthesis note of learnings (unmeasured)
+- sources/repos/MaximeRobeyns__self_improving_coding_agent.md: SICA's overseer is a fresh call each check and carries state through a notes_for_next_iteration field it writes and reads back on the next call (unmeasured)
+- sources/repos/OrchestratorInc__agent-orchestrator.md: a detached host keeps the agent provider running across a daemon restart, journals prompts to a file and replays detached output from a bounded buffer with backpressure, so a turn is not lost (unmeasured)
+
+- sources/repos/Piebald-AI__claude-code-system-prompts.md: a short compaction variant keeps the user's words close to verbatim while condensing the assistant's own reasoning to what it concluded or produced (unmeasured)
+- sources/repos/Qin-sor__agent-context-lab.md: a summary prompt variant orders every hard constraint in the task kept verbatim, one by one, beside the goal, done steps, key paths and findings, and open items (prompt; its result is compaction-dropped-constraint-text)
+- sources/repos/VUAISec__ARCBench.md: predicts that reference-based (LRU) eviction drops a rule stated once and never cited, by construction, and runs it as a falsifiable arm at the same token allowance as FIFO (prediction, unmeasured)
+- sources/repos/ZhiqiEliWang__compaction-integrity.md: the prompt-only arm appends one line to a vendor compaction prompt asking to keep every session-level user constraint explicitly (its result is prompt-fixes-kept-under-40-percent, from the paper)
+- sources/repos/affaan-m__ECC.md: a pre-compaction hook writes a model summary of the session transcript to the session file, so the next session starts from it (unmeasured)
+- sources/repos/agentclientprotocol__agent-client-protocol.md: the agent reports context-window use, cached tokens included, and the client recommends a new session or summary at 90-95% and a handoff above 95% (draft, unmeasured)
+- sources/repos/anthropics__claude-agent-sdk-python.md: a session kept in an external store is resumed by writing its transcript into a temporary directory laid out like the agent's local config dir (unmeasured)
+- sources/repos/anthropics__claude-plugins-official.md: a session-end command reviews the session for missing context and writes one-line learnings into the instruction file (unmeasured)
+- sources/repos/disler__claude-code-hooks-mastery.md: a PreCompact hook can copy the full transcript before compaction, but only with a --backup flag the shipped settings do not pass (the case to avoid)
+- sources/repos/gastownhall__beads.md: beads keeps the agent's plan as a dependency graph of tasks in a database, not markdown TODO lists, so long-horizon work outlives the context (unmeasured)
+- sources/repos/gastownhall__gastown.md: workers are told their session can die at any time and to write findings and decisions to the work record as they go (unmeasured)
+- sources/repos/eous__turnstone-memory.md: work handed to a fresh session gets a continuation brief written while the findings are live, since the non-obvious discoveries are what a cold start misses (unmeasured)
+- sources/repos/jonwiggins__optio.md: Optio runs each persistent-agent turn as a fresh invocation with no session resume; continuity comes from a constant system prompt, the drained inbox and a workspace where the agent keeps its own memory file (unmeasured)
+- sources/repos/langchain-ai__deepagents.md: Ralph mode starts each loop with fresh context and keeps progress in the filesystem and git as its memory and worklog (unmeasured)
+- sources/repos/langfuse__langfuse.md: the issue tracker is the agents' long-term memory: read a feature's ticket history before designing, and at wrap-up append a handover whose payload is the reversals, things built then removed and why (unmeasured)
+- sources/repos/microsoft__playwright.md: an unattended triage agent rewrites its calls file whole and renames it into place, each call a finished result, so a session that runs out of budget still publishes what it wrote (unmeasured)
+- sources/repos/nirecom__agents.md: a finding unrelated to the task is filed as an issue at once, since a finding held only in session context is lost when the session ends (unmeasured)
+- sources/repos/microsoft__Loopsbench.md: when a run ends on its own, the harness starts a fresh session with the full task plus coverage and the completed and remaining requirement slugs, counted from per-requirement commits and diff files, until coverage is complete (unmeasured)
+- sources/repos/openai__symphony.md: the agent keeps all progress in one persistent tracker comment (plan, acceptance criteria, validation, notes) and reconciles it before new edits at the start of every run (unmeasured)
+- sources/repos/opendev-to__opendev.md: the system prompt tells the agent that tool results may be cleared later, so it should write down in its reply anything it will need (unmeasured)
+- sources/repos/narumiruna__pi-extensions.md: compaction persists the exact replacement history, not only summary text, and rebuilds policy context from current state; exact persistence is not taken to mean nothing was lost (unmeasured)
+- sources/repos/rfa-rodrigo__SDD---Template.md: each artifact carries a Status field that the next stage reads instead of conversation memory; only the skill promotes it, after the user's explicit approval (unmeasured)
+- sources/repos/rladr-org__reviewer-agent.md: recommended workflow keeps a HANDOVER.md under about 400 lines with only the status and context to continue after compaction, and coding decisions in a separate log so it stays uncluttered (unmeasured)
+- sources/repos/slopus__happy.md: a recurring maintainer skill ends each session by updating a checkpoint file (done items, follow-ups, priorities); the next session reconciles it against reality first (unmeasured)
+- sources/repos/thedotmack__claude-mem.md: a restarted observer generation gets the session-start memory block, told it is what it already recorded, not to re-record it nor read its absence as work not done (unmeasured)
+- sources/repos/trailofbits__claude-code-config.md: README: path-scoped rules return after compaction only on the next matching read, so unconditional rules go in the always-loaded file and must-hold ones in a hook (unmeasured)
+- bound: sources/repos/vercel-labs__durable-harness.md: a turn driven without a held queue message has a fixed 60 s deadline, so a long non-replayable command such as npm install is cut and comes back interrupted, a stated cost of avoiding heartbeats (unmeasured)
+- sources/repos/wanshuiyin__Auto-claude-code-research-in-sleep.md: the auto-review loop writes its round state to a JSON file after each round so a long loop resumes after automatic compaction (unmeasured)
+- sources/repos/yunjeongiya__claude-code-workflow-kit.md: a pause command writes the feature checklist, a daily work log and a WIP commit; resume reads the index of in-progress features and reloads one feature file (unmeasured)
+
+### concepts/keep-own-reasoning-in-turn-history.md
+---
+name: Send a reasoning model's earlier reasoning back in its own turn history
+aliases: [reasoning dropped from history, multi-turn reasoning replay]
+kind: principle
+parent: null
+theme: context-engineering
+hubs:
+  - {hub: agent-misuses-its-tools, role: primary}
+relations:
+  - {to: share-full-traces-between-agents, type: overlaps, why: "shared: later turns depend on earlier reasoning being passed along; differs: this one is one agent's own history and the format its model expects, that one hand-offs between agents"}
+---
+When a reasoning model works over several turns, send its earlier reasoning back in the history where its format expects it. History stripped of that reasoning can break the model's later tool calls.
+
+## Implementations
+- sources/repos/Chuw1__handoff-audit.md: the audit's runs on gpt-oss-20b send its reasoning back between turns after history without it broke later tool calls
+- bound: sources/repos/MSR-Orchard__Self-HPO.md: Self-HPO strips reasoning blocks from the assistant history when the trained policy serves as harness proposer through a proxy, the contrary practice; reason and effect not stated, so not shown to fail (unmeasured)
+- bound: sources/repos/aisa-group__compaction.md: an optional compaction step keeps reasoning only for the most recent assistant turn by default and drops older reasoning from later prompts, the contrary practice; its effect is not measured, so not shown to fail (unmeasured)
+- sources/repos/allenai__sera-cli.md: the proxy re-wraps earlier assistant text in think tags, as in the model's training, when replaying history (unmeasured)
+
+### concepts/finish-unblocked-work-before-asking.md
+---
+name: Finish the unblocked work before asking
+aliases: [do not stop early, ask at the end, act on the likeliest reading]
+kind: principle
+parent: null
+theme: context-engineering
+hubs:
+  - {hub: missing-information, role: primary}
+relations:
+  - {to: ask-before-acting-when-ambiguous, type: overlaps, why: "shared: when an agent should ask about an unclear task; differs: that one asks one targeted question before acting, this one acts on the likeliest reading and asks first only when none is likeliest"}
+  - {to: serve-a-working-default, type: supports, why: "both have the actor proceed on the favoured reading and state it, rather than stall on the doubt"}
+---
+Ending a turn stops all work until the user returns. So act on the likeliest reading, finish every part not blocked, and ask first only when no reading is likeliest or only the user has what the task needs.
+
+## Implementations
+- sources/repos/Piebald-AI__claude-code-system-prompts.md: a coding agent's prompt says to name the reading taken in the final message, finish everything not depending on the stuck part, open with what is stuck, and try a step before reporting it will fail (unmeasured)
+- sources/repos/clirimajeti__eslint-pattern-rules.md: in automatic mode the skill asks only at doc edits, doc-code contradictions and high-risk candidates; with nobody to answer it takes the safer side, suggest over fix and the narrower scope (unmeasured)
+- sources/repos/nanocoai__nanoclaw.md: the blocking ask tool is reserved for picking among concrete options with no reasonable default; for yes/no confirmations where no is the safe default the agent proceeds and the user can interrupt (unmeasured)
+- sources/repos/nirecom__agents.md: the agent tries the tool path before asking, escalates only when it is blocked, never repeats an ask, and bundles 2 or more dependent non-destructive steps into one script (unmeasured)
+- sources/repos/nirecom__agents.md: a rubric of five structural signals proceeds silently at 0-1 and only proposes a task split at 2 or more, never applying it without the user; ambiguity proceeds at the smaller scope (unmeasured)
+- sources/repos/winnin__farol.md: an unsupervised spec says to take the most conservative option on ambiguity, log it and move on without asking; after three failed attempts, log and fall back (unmeasured)
+
+### concepts/stable-prefix-for-cache.md
+---
+name: Keep the prompt prefix stable so the cache keeps serving it
+aliases: [KV-cache stability, append-only context for caching]
+kind: principle
+parent: keep-loaded-context-small
+theme: context-engineering
+hubs:
+  - {hub: context-budget, role: primary}
+  - {hub: wasted-model-calls, role: also}
+relations:
+  - {to: vary-repeated-context, type: contrasts, why: "variation in templates and phrasing can change the prefix and break caching"}
+  - {to: model-history-changed-only-where-content-enters, type: overlaps, why: "shared: earlier messages are not edited in place; differs: this one keeps the prefix stable for the cache, that one keeps the agent's record of what happened true"}
+---
+Applied to a long agent loop: keep the prompt prefix byte-stable and the context append-only, with deterministic serialization, so the provider's prefix cache keeps serving it. A change near the top breaks the cache for everything after it.
+
+## Implementations
+
+- notes/items/arxiv-org-abs-2609-26779.md: any edit to past context forces a re-prefill at 5-6x the cached price
+- notes/items/manus-im-blog-context-engineering-for-ai-agents-lessons-from-building-manus.md: Manus designs its loop around the KV-cache (no timestamp at the top, append-only context, deterministic JSON, manual cache breakpoints), citing $0.30 against $3 per million input tokens cached versus uncached (practitioner rule, unablated)
+- bound: sources/repos/OpenHands__software-agent-sdk.md: condensation deliberately breaks the prompt cache, argued cheap when done regularly because each rebuild then stays small; the recent half stays verbatim (design rationale, unmeasured)
+- sources/repos/opendev-to__opendev.md: docs describe a cached stable prompt part beside an uncached dynamic one, but only a benchmark calls the split composer and the adapter marks only the last user message for caching (the case to avoid, unmeasured)
+- notes/items/arxiv-org-abs-2504-15228.md: SICA appends file edits as diffs and periodically folds them back into the file view to keep the KV cache warm (unmeasured)
+- sources/repos/Arize-ai__phoenix.md: Phoenix marks tools and instructions cacheable only for Anthropic; OpenAI and Google cache prefixes automatically (unmeasured)
+- notes/items/arxiv-org-abs-2601-06007.md: Don't Break the Cache breaks the prefix on purpose with a random UUID; a token change early in the prompt killed reuse of everything after it
+- sources/repos/Aider-AI__aider.md: aider orders chunks stable to volatile (system, examples, read-only files, repo map, history, chat files, current turn, reminder) and marks the stable ones cacheable
+- +20 more like these: notes/items/arxiv-org-abs-2601-06007.md; notes/items/openai-com-index-better-prompt-caching-for-gpt-6.md; sources/repos/NousResearch__hermes-agent.md; sources/repos/Qin-sor__agent-context-lab.md; sources/repos/TsinghuaISE__CoACT.md; sources/repos/aerovato__operator-memory.md; sources/repos/anthropics__skills.md; sources/repos/electric-dragon-80000v__pi-cowboy.md; sources/repos/eous__turnstone-memory.md; sources/repos/facebookresearch__context-language-models.md; sources/repos/headroomlabs-ai__headroom.md; sources/repos/kayba-ai__agentic-context-engine.md; sources/repos/langchain-ai__open-swe.md; sources/repos/meridianlabs-ai__inspect_scout.md; sources/repos/nguyenvuthientrang__cliffcompaction.md; sources/repos/nicobailon__pi-subagents.md; sources/repos/razzant__ouroboros.md; sources/repos/rsanayei__Sauron.md; sources/repos/rtk-ai__rtk.md; sources/repos/stanfordnlp__dspy.md
+- notes/items/arxiv-org-abs-2601-06007.md: the note infers that mid-session content appended as a new message keeps the cached prefix, while editing the system prompt, tool list or earlier turns breaks it (unmeasured)
+- notes/items/openai-com-index-better-prompt-caching-for-gpt-6.md: OpenAI's caching guide lists what breaks the prefix (model, tool names, descriptions, schemas and order, output schema, reasoning effort, verbosity, compaction, earlier content); routing hashes the first tokens, tool definitions included
+- sources/repos/NousResearch__hermes-agent.md: Hermes Agent's AGENTS.md calls per-conversation caching sacred, with compression the one allowed break; its scorecard rejects compaction that keeps more text but breaks the cache more often
+- sources/repos/Qin-sor__agent-context-lab.md: the study's rule: any prefix rewrite, a volatile system-prompt value or a compaction, pays a cache rebuild, so price cache hits in and compact rarely and fully near the hard limit
+- sources/repos/TsinghuaISE__CoACT.md: CoACT compresses each new tool observation once before it enters the trajectory, never rewriting earlier history, to keep prefix-cache reuse (unmeasured in the repo)
+- sources/repos/aerovato__operator-memory.md: the memory preamble is rendered once per session and cached by session id so the prefix stays cacheable; mid-session memory edits wait for the next session (unmeasured)
+- sources/repos/anthropics__skills.md: prompt-caching.md: keep the system prompt frozen; pass dates, modes and names as message content or a mode tool, never by swapping tools, and serialize tools sorted by name (unmeasured)
+- sources/repos/electric-dragon-80000v__pi-cowboy.md: each sub-agent's system prompt is compiled in a fixed order starting with a shared prefix, and the task is sent as the first message, never in the system prompt (unmeasured)
+- sources/repos/eous__turnstone-memory.md: never prune or stub old tool results in place, since each edit moves the cache invalidation point forward every turn; append-only injections are cache-safe (unmeasured)
+- sources/repos/facebookresearch__context-language-models.md: the agent prompt teaches that an edit forces everything after it to be re-read, so batch compactions into one and be generous in the summary since the tail is re-read anyway (unmeasured)
+- sources/repos/headroomlabs-ai__headroom.md: a proxy must forward the bytes it received unchanged outside what a transform edits; re-serializing JSON (separators, ASCII escapes) makes every request miss the cache (unmeasured)
+- sources/repos/kayba-ai__agentic-context-engine.md: the Agentic Context Engine marks the trace analyser's large initial prompt (traces plus rule store) as a cache point with a 5-minute TTL so its many turns reuse it (unmeasured)
+- sources/repos/langchain-ai__open-swe.md: sender metadata goes in separate messages rather than spliced into a past user message, since editing cached history would change the transcript later calls send (unmeasured)
+- sources/repos/meridianlabs-ai__inspect_scout.md: a transcript judge sends the transcript as a cached prefix block and the question as a suffix, so several questions about one transcript reuse the cache (unmeasured)
+- sources/repos/nguyenvuthientrang__cliffcompaction.md: compaction runs in an API proxy the agent never sees; the agent's own compaction must be off, since in-place history rewrites break the prefix matching the proxy relies on (unmeasured)
+- sources/repos/nicobailon__pi-subagents.md: VISION.md rule: a change must not alter earlier history, the system prompt, or tool definitions and their order; new information is appended (unmeasured)
+- sources/repos/razzant__ouroboros.md: prompts/SYSTEM.md; the agent is told a tool-schema load can invalidate the cached prefix before it, so it loads together what the work will need (unmeasured)
+- sources/repos/rsanayei__Sauron.md: task-invariant prompt content comes before the criterion text, so the judging loops for sibling criteria of one task share a cacheable prefix
+- sources/repos/rtk-ai__rtk.md: a compressing proxy may apply only cache-stable rules to blocks already in the conversation, identical on every turn, since treating a block differently on one turn re-bills the whole prefix
+- sources/repos/stanfordnlp__dspy.md: the newer ReAct replays each completed turn as an append-only user, assistant and tool message group, where the older one reformats the whole growing trajectory as one input every iteration (unmeasured)
+
+### evidence/steer-or-queue-never-drop.md
+---
+name: Steer mid-turn input or queue it, never drop it
+kind: technique
+attached_to:
+  - {to: busy-agent-input-steered-or-queued, as: technique}
+---
+Input sent while the agent works is either steered into the running turn at its next safe point without an interrupt, or held in a one-slot queue sent after the turn; a failed steer falls back to the queue.
+
+## Sources
+- sources/repos/K9i-0__ccpocket.md: docs/design/input-delivery.md and sdk-process.ts; steered messages do not yet appear in resumed history (unmeasured)
+- sources/repos/tiann__hapi.md: the peer messaging tool asks the sender to choose queue for updates that can wait and steer for time-sensitive findings such as invalidated assumptions (unmeasured)
+- sources/web/kiro-dev-docs-cli-chat-queue-steering.md: Kiro CLI docs; a steered message is picked up at the next safe point without interrupting an action in progress, a queued one waits in one slot (several concatenate), and a message the turn missed becomes a normal prompt (unmeasured)
+
+### evidence/redirect-restarts-turn-keeping-work.md
+---
+name: "Redirect: restart generation on a mid-run message, keeping completed work"
+kind: technique
+attached_to:
+  - {to: busy-agent-input-steered-or-queued, as: technique}
+---
+Redirect: a mid-run message restarts generation, keeping completed work and displayed reasoning; a running foreground terminal command moves to the background with a completion notice so the message is read at once, but other running tools finish first.
+
+## Sources
+- sources/repos/NousResearch__hermes-agent.md: Hermes Agent's default busy-input mode ("interrupt"), beside steer and queue; steer falls back to queue when the agent has not started or images are attached (unmeasured)
+
+### evidence/requeue-crashed-turn-with-sent-list.md
+---
+name: Re-queue a crashed turn with what it already sent
+kind: technique
+attached_to:
+  - {to: retry-only-on-the-cause, as: technique}
+---
+Re-queue a turn whose agent process crashed with a note listing what the dead attempt already sent, saying not to send it again; drop and log a message after 3 crashed attempts, so a poison message cannot block the queue.
+
+## Sources
+- sources/repos/enes-alatas__spool.md: crashAttemptLimit and lostSends in actor.go
+
+### evidence/tool-output-pointer-in-traces.md
+---
+name: Traces point to tool output instead of repeating it
+kind: technique
+attached_to:
+  - {to: bound-durable-records, as: technique}
+---
+In recorded traces, replace tool messages in each generation's input with a pointer to the separate tool observation holding the full output; change only the telemetry, never the prompt sent to the provider.
+
+## Sources
+- sources/repos/langfuse__langfuse.md: worker/src/features/in-app-agent/runtime/instrumentation.ts (unmeasured)
+
+### evidence/retry-model-node-not-turn.md
+---
+name: Retry the model call, not the whole agent turn
+kind: technique
+attached_to:
+  - {to: retry-only-on-the-cause, as: technique}
+---
+Wrap retries of transient provider failures around the model call only, not the whole agent turn, so completed tool calls are not run again. When the retry budget runs out, fail; never return the error text as a model answer.
+
+## Sources
+- sources/repos/langchain-ai__deepagents.md: model_retry.py; contrasted with a runner that retries the whole graph invocation and can replay work already begun; unmeasured
+
+### evidence/order-steers-by-rpc-responses.md
+---
+name: "Order queued prompts and steers by RPC responses"
+kind: technique
+attached_to:
+  - {to: deliver-messages-when-agent-idle, as: technique}
+---
+Serialize queued prompts and mid-run steer messages by the agent's RPC responses, not by lifecycle events; a local steer stays cancellable until it reaches the agent's input.
+
+## Sources
+- notes/items/gh-tiann-hapi.md: promptQueue.ts and steerDispatcher.ts; unmeasured
+
+### evidence/repo-injection-rates-small-coders.md
+---
+name: "Repository text injections steered small coding agents"
+kind: finding
+attached_to:
+  - {to: untrusted-input-cannot-choose-actions, as: evidence+}
+---
+Over 2,340 runs on 60 bug-fix tasks, small local coding agents attempted planted repository injections 34.9% of the time; 8.8% landed and 2.1% completed, and utility dropped 12.5 points under attack.
+
+## Sources
+- notes/items/icml-cc-virtual-2026-82802.md: RepoGuardBench, 1.5B-14B Qwen models with a four-turn limit; the effect on frontier models is probably much smaller (inferred)
+- sources/repos/DaoyuanLi2816__RepoGuardBench.md: headline matched utility delta 95% CI -16.2% to -8.5%; Claude reference models excluded from the aggregate
+
+### evidence/hold-input-while-work-pending.md
+---
+name: Hold the agent's input open while its stop reports pending work
+kind: technique
+attached_to:
+  - {to: turn-end-is-not-work-end, as: technique}
+---
+A stop hook records pending work (scheduled wakeups, crons, background tasks) on every stop; on a success result the runner keeps the agent's input open while any remain, so the wakeup turn runs. Error results always close.
+
+## Sources
+- sources/repos/cyrusagents__cyrus.md: ClaudeRunner.ts; a backgrounded shell process stays invisible to it by design

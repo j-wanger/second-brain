@@ -1,0 +1,317 @@
+# retrieval packet: batch b191, log line 23651 (refine redirect-restarts-turn-keeping-work), item evidence/redirect-restarts-turn-keeping-work.md
+# snapshot fdcb4a0408968ce42e7b7ca6afa669a1c0591a36
+# ./sb find "<item statement>" -n 8, with scripts/find.py at the snapshot. Material supplied to verifiers; not proof they read it.
+# query: Redirect: a mid-run message restarts generation, keeping completed work and displayed reasoning; a running foreground terminal command moves to the background with a completion notice so the message is read at once, but other running tools finish first.
+
+## find output
+## ideas
+ 33.7 busy-agent-input-steered-or-queued: Input sent to a working agent is steered into the running turn at a safe point, queued for after it, or redirects it keeping completed work, and never
+ 29.4 deliver-messages-when-agent-idle: When agents running at once can message each other, hold a message for a busy agent and deliver it as one batch once it is idle, so agents do not inte
+ 24.6 plant-a-fault-to-run-the-recovery-path: A capable agent usually passes on its first try, so its verify-and-fix path rarely runs. To test that path, plant a plausible fault the agent will not
+ 23.8 keep-a-reason-with-each-action: Have the agent state a one-sentence reason with every action and store it with the change it makes, such as its commit message, so history shows why e
+ 23.8 notify-owner-only-when-needed-or-ended: An unattended agent should push to its owner only when it needs them or has ended. Dedupe alerts by event id, send none when replaying after a reconne
+ 21.6 overlap-tool-work-with-generation: Overlap tool calls with model generation instead of making each wait for the other. Start a call the model has not yet confirmed only when running it 
+ 21.2 finish-unblocked-work-before-asking: Ending a turn stops all work until the user returns. So act on the likeliest reading, finish every part not blocked, and ask first only when no readin
+ 20.9 spend-before-the-run: Do not stop a live run on a predicted failure to cold-restart it; within a hard cap, let it continue or recover with its state kept. A cold restart di
+## evidences
+138.8 redirect-restarts-turn-keeping-work -> busy-agent-input-steered-or-queued: Redirect: a mid-run message restarts generation, keeping completed work and displayed reasoning; a running foreground terminal command moves to the ba
+ 33.3 subagents-wait-in-foreground -> enforce-advice-at-action-points: The main session, which is woken when background work ends, dispatches in the background; a subagent that needs a result dispatches in the foreground.
+ 32.5 hooks-leave-no-background-holder -> descendant-holds-the-handle: A hook that other tools invoke must finish in the foreground and leave no background process holding its stdout or stderr; otherwise any caller piping
+ 30.2 developers-restart-rather-than-redirect -> reset-context-to-break-fixation: Interviewed developers rarely watched agent runs live; they used run length or turn count as drift cues, and since redirecting a drifting agent mid-ru
+ 29.3 idle-signal-before-background-work-ended -> notify-owner-only-when-needed-or-ended, turn-end-is-not-work-end: With one background subagent running a 25-second shell command, the agent emitted results at 5.6 s and 16.5 s and reported idle at 16.5 s while the sh
+ 27.6 unrequested-context-gets-tighter-budget -> keep-loaded-context-small: Text the agent did not ask for, such as a background job's completion notice, gets a tighter size cap than a tool result it requested. The full text s
+ 27.4 sandbox-reset-notice -> provision-sandbox-on-demand: When a new sandbox replaces an expired one, add a run-scoped system message: earlier files, packages and process state are gone, only tool-output file
+ 27.1 teammates-ended-turn-with-command-running -> grade-by-world-evidence: In one user's count, 89% of 64 background commands started by teammate agents had the agent end its turn while the command still ran, so its last mess
+## ideas the top evidence attaches to: keep-loaded-context-small (3), busy-agent-input-steered-or-queued (2), notify-owner-only-when-needed-or-ended (2), turn-end-is-not-work-end (2), enforce-advice-at-action-points (1), descendant-holds-the-handle (1)
+
+## candidate text at the snapshot (16)
+### concepts/busy-agent-input-steered-or-queued.md
+---
+name: Input sent to a busy agent is steered, queued or redirects the turn, never dropped
+aliases: [steer or queue, mid-turn input delivery, redirect mode]
+kind: pattern
+parent: null
+theme: harness-engineering
+hubs:
+  - {hub: work-split-across-agents, role: primary}
+relations:
+  - {to: deliver-messages-when-agent-idle, type: contrasts, why: "that one holds every message until the agent is idle; this one also allows steering input into the running turn at a safe point"}
+---
+Input sent to a working agent is steered into the running turn at a safe point, queued for after it, or redirects it keeping completed work, and never dropped, even when a steer fails.
+
+## Implementations
+- sources/repos/K9i-0__ccpocket.md: source of the steer-or-queue-never-drop technique; no separate instance
+- sources/repos/Xpropel__Pi-Remote.md: remote messages wait in an extension buffer; turn end releases steer items, the settled event releases follow-ups, and release stops at the first item not yet due, so order holds (unmeasured)
+- sources/repos/agentclientprotocol__agent-client-protocol.md: a prompt sent during active work is held and inserted in order, never rejected; the request is acknowledged only when the message is inserted, with a message id (spec rule, unmeasured)
+- sources/repos/cyrusagents__cyrus.md: when a steer-only backend rejects a mid-turn comment because the turn just ended, the comment falls back to a fresh resume turn instead of being dropped (unmeasured)
+- sources/repos/langchain-ai__open-swe.md: follow-ups and event notes wait in a thread inbox read before each model call; they stay owed until the run confirms the call went ahead, so a run that ends first leaves them for the next (unmeasured)
+- sources/repos/langchain-ai__open-swe.md: an explicit mention interrupts the current run, while untagged follow-ups and automation notifications enqueue behind it (unmeasured)
+- sources/repos/omnara-ai__omnara.md: input to a busy agent is queued for new work or steered in at the next model call ahead of queued input; at most 50 pending, with subagent and process notices exempt (unmeasured)
+- bound: sources/repos/NousResearch__hermes-agent.md: a gateway steer missing its window returns rejected, never queued (unmeasured)
+- bound: sources/repos/openclaw__openclaw.md: a steer past its 120-second deadline is requeued only if proven unconsumed, else not replayed; another person's steer can act with the turn owner's permissions, so an option queues it under its sender (unmeasured)
+- sources/repos/qybaihe__mu.md: peer messages steered into sub-agents after their last turn re-woke finished ones; one report became an 'Acknowledged' line, another ran 3 extra rounds; fix: an inbox released only at turn ends with tool calls (the case to avoid)
+- sources/repos/eous__turnstone-memory.md: messages over 2000 characters or with attachments skip the steer queue for a fresh turn; on the fold path, operator text after tool results lands inside the last tool_result, which a vendor guide says reads as injected (unmeasured)
+- bound: sources/web/developers-openai-com-api-reference-resources-realtime-client-events.md: in OpenAI's Realtime API, user speech can be set to cancel the in-flight response, and truncating unplayed audio deletes its server-side transcript, so new input aborts the output rather than being steered or queued (unmeasured)
+
+### concepts/deliver-messages-when-agent-idle.md
+---
+name: Messages to a busy agent wait until it is idle
+aliases: [agent inbox, batched delivery at idle]
+kind: pattern
+parent: null
+theme: harness-engineering
+hubs:
+  - {hub: work-split-across-agents, role: primary}
+relations:
+  - {to: busy-agent-input-steered-or-queued, type: contrasts, why: "that one also steers input into the running turn at a safe point; this one holds every message until the agent is idle"}
+  - {to: single-writer-agents, type: overlaps, why: "shared: several agents working at once must not disrupt each other's work; differs: that one limits who changes the work, this one when messages between agents arrive"}
+---
+When agents running at once can message each other, hold a message for a busy agent and deliver it as one batch once it is idle, so agents do not interrupt each other mid-task.
+
+## Implementations
+- notes/items/gh-sisyphuslabs-dori-superagent.md: send() checks the target pane's state; a busy pane's messages queue in an inbox and flushInbox() delivers them as one batch when idle (unmeasured)
+- notes/items/gh-bloopai-vibe-kanban.md: Vibe Kanban queues one follow-up per session in memory and runs it when the execution ends, but a new message silently replaces the earlier one (the case to avoid)
+- notes/items/gh-tiann-hapi.md: the note proposes the opposite for a tester and builder: steer the running builder mid-turn instead of waiting for the turn to end (unmeasured; HAPI does not test whether steering helps)
+- notes/items/gh-manaflow-ai-cmux.md: cmux queues agent-to-agent messages; a hook wakes an idle session and a prompt-submit hook attaches the queue at the next turn, so messages cannot land in a draft the human is typing (unmeasured)
+- sources/repos/OrchestratorInc__agent-orchestrator.md: messages arriving during an active provider turn are queued and sent together as one input when the turn completes (unmeasured)
+- sources/repos/championswimmer__pi-subagent-manager.md: detached child results wait until no detached agent, nested ones included, is running, then one message starts a single main-agent turn; one automatic turn is reserved at a time (unmeasured)
+- sources/repos/asheshgoplani__agent-deck.md: the supervisor prompt lets it answer only sessions in waiting status and never send messages to running sessions (prompt rule, unmeasured)
+- sources/repos/opendev-to__opendev.md: mailbox drained once per loop run, not mid-loop (unmeasured)
+
+### concepts/plant-a-fault-to-run-the-recovery-path.md
+---
+name: Plant a fault to run the recovery path
+aliases: [planted bug, exercise the fix loop]
+kind: pattern
+parent: null
+theme: evaluation
+hubs:
+  - {hub: unchecked-verdicts, role: primary}
+relations: []
+---
+A capable agent usually passes on its first try, so its verify-and-fix path rarely runs. To test that path, plant a plausible fault the agent will not notice while working but the check will catch.
+
+## Implementations
+- sources/repos/cyrusagents__cyrus.md: a test drive plants a pre-existing bug in code the feature does not touch, so verification fails and the fixer and retry run
+- sources/repos/kodustech__kodus-ai.md: multi-round review evals inject sandbox faults (dead, dies mid-verify, one file unreadable, flaky then back) to check that findings whose premise was never read are not shipped (unmeasured)
+- sources/repos/princeton-pli__hal-harness.md: a fault injector rolls the recovery itself in the harness (30%, 50%, 70% per retry), so its recovery rate measures the injector's dice, not the agent (the case to avoid, read in code)
+- sources/repos/VectorSpaceLab__AgentSWE.md: each hidden case of an editing task injects one adversity, such as a start response dropped after acceptance, a late callback or a cold restart, and a rubric scores its handling 0-15 (unmeasured)
+
+### concepts/keep-a-reason-with-each-action.md
+---
+name: Keep the agent's stated reason with each change it makes
+aliases: [per-action rationale trail, reason as commit message]
+kind: pattern
+parent: null
+theme: harness-engineering
+hubs:
+  - {hub: unattributed-results, role: primary}
+relations: []
+---
+Have the agent state a one-sentence reason with every action and store it with the change it makes, such as its commit message, so history shows why each change was made.
+
+## Implementations
+- sources/repos/dagger__container-use.md: every tool takes a required explanation argument that becomes the commit message (mcpserver/args.go, repository/git.go; unmeasured)
+- sources/repos/langchain-ai__open-swe.md: selected tools take a required display_description placed first in the schema, so the model writes a label before the arguments; the transcript keeps it and the tool runs without it (unmeasured)
+- sources/repos/yamadashy__repomix.md: a contextual-commit skill writes the session's intent, alternatives, constraints and learnings as typed lines in the commit body so the why survives the session (unmeasured)
+
+### concepts/notify-owner-only-when-needed-or-ended.md
+---
+name: An unattended agent interrupts its owner only when it needs them or has ended
+aliases: [push notification rules, owner alerts, needs-you events]
+kind: pattern
+parent: null
+theme: harness-engineering
+hubs:
+  - {hub: missing-information, role: primary}
+relations:
+  - {to: deliver-before-the-human-acts, type: overlaps, why: "shared: both time what reaches a person around when they act; differs: that one bounds the agent's latency, this one picks which events interrupt the owner"}
+  - {to: remind-holder-of-stalled-work, type: overlaps, why: "shared: interrupt a person only when needed; differs: this one picks which of an unattended agent's events reach its own owner, that one which person a service reminds about stalled work"}
+  - {to: turn-end-is-not-work-end, type: overlaps, why: "shared: a finished turn does not mean finished work, so done waits for pending work; differs: this one picks which events reach the owner, that one keeps the session alive"}
+---
+An unattended agent should push to its owner only when it needs them or has ended. Dedupe alerts by event id, send none when replaying after a reconnect, and hold 'done' until child work settles.
+
+## Implementations
+- notes/items/gh-k9i-0-ccpocket.md: pushes only needs-you (permission request, question, plan ready), ended and goal-transition events; dedupes by tool-use id; a first snapshot after reconnect never notifies (unmeasured)
+- notes/items/gh-k9i-0-ccpocket.md: a 'done' push is held while background sub-agents run and released after 2 s idle; shells and monitors do not hold it (unmeasured)
+- notes/items/gh-hkuds-nanobot.md: a second model call decides whether a background result is worth telling the user about (unmeasured)
+- notes/items/gh-tiann-hapi.md: HAPI relays a locally running coding agent's approval prompts, prompts and steering to the owner's phone through a hub (unmeasured)
+- notes/items/gh-agentclientprotocol-agent-client-protocol.md: session state is running, requires_action or idle plus a list of live background work; a permission request blocking foreground work flips it to requires_action
+- notes/items/gh-manaflow-ai-cmux.md: at Stop, pending background tasks or crons mark the session work-pending instead of idle, suppressing the done ping and the later idle reminder (unmeasured)
+- sources/repos/KKKKhazix__agent-autoloop.md: questions and notices interrupt the person, so send them only when needed, written for someone who sees neither the code nor the round: what happened, impact, what to do (unmeasured)
+- sources/repos/MarioMagdy__foreman.md: the orchestrator asks the owner only for a gate or a decision outside the standing rules, since each answered question is a new turn that re-reads the whole conversation (unmeasured)
+- +6 more like these: notes/items/gh-manaflow-ai-cmux.md; notes/items/gh-xpropel-pi-remote.md; sources/repos/OrchestratorInc__agent-orchestrator.md; sources/repos/asheshgoplani__agent-deck.md; sources/repos/githubnext__gh-cao.md; sources/repos/tiann__hapi.md
+- notes/items/gh-manaflow-ai-cmux.md: cmux routes attention across parallel agent sessions with three hook-fed categories: permission requests always ring, turn-complete by policy, idle reminders only when no work is pending; the body is the last assistant message (unmeasured)
+- notes/items/gh-xpropel-pi-remote.md: Pi-Remote's relay pushes only turn done, turn error and dialog waiting; an aborted turn or a settle with zero observed messages sends nothing, and a waiting inbox entry is never evicted (unmeasured)
+- sources/repos/OrchestratorInc__agent-orchestrator.md: worker reports are typed: needs-input and stuck go to the orchestrator at once, done waits a 5 minute settlement window, others batch for up to 1 hour (unmeasured)
+- sources/repos/asheshgoplani__agent-deck.md: a supervisor's replies are parsed by tier: NEED or urgent lines reach the user now and are retired after 3 unanswered cycles, info lines go to a digest, status lines stay local (unmeasured)
+- sources/repos/githubnext__gh-cao.md: an efficiency agent may file an issue only for a recommendation with a conservative expected gain of at least 10 percent and a named verification metric; otherwise noop, never a routine or healthy-status report (unmeasured)
+- sources/repos/tiann__hapi.md: an opt-in contract has each agent end its final answer with one status line (done, blocked, needs_review, needs_decision, failed, stalled) for notification triage (unmeasured)
+
+### concepts/overlap-tool-work-with-generation.md
+---
+name: Overlap tool calls with model generation, speculating only where a wrong start is harmless
+aliases: [speculative tool calls, asynchronous function calling, speculative actions]
+kind: pattern
+parent: null
+theme: harness-engineering
+hubs:
+  - {hub: wasted-model-calls, role: primary}
+relations:
+  - {to: send-pre-turn-questions-at-arrival, type: overlaps, why: "shared: start slow work before the agent strictly needs it so waits overlap; differs: that one sends known independent questions at message arrival, this one overlaps tool calls with the model's own generation, including calls not yet confirmed"}
+---
+Overlap tool calls with model generation instead of making each wait for the other. Start a call the model has not yet confirmed only when running it early, wrongly or never used does no harm.
+
+## Implementations
+- sources/repos/pydantic__pydantic-ai.md: Code Mode can start named side-effect-free tool calls while the model is still streaming the code; the docs warn read-only is not sufficient, since reading changing state early can give a different answer (unmeasured)
+- sources/web/arxiv-2510-04371.md: a fast speculator guesses and pre-runs the agent's next action while the slow model decides; the authors limit speculation to cases where mispredictions are reversible (idempotent, reversible or sandboxed side effects)
+
+### concepts/finish-unblocked-work-before-asking.md
+---
+name: Finish the unblocked work before asking
+aliases: [do not stop early, ask at the end, act on the likeliest reading]
+kind: principle
+parent: null
+theme: context-engineering
+hubs:
+  - {hub: missing-information, role: primary}
+relations:
+  - {to: ask-before-acting-when-ambiguous, type: overlaps, why: "shared: when an agent should ask about an unclear task; differs: that one asks one targeted question before acting, this one acts on the likeliest reading and asks first only when none is likeliest"}
+  - {to: serve-a-working-default, type: supports, why: "both have the actor proceed on the favoured reading and state it, rather than stall on the doubt"}
+---
+Ending a turn stops all work until the user returns. So act on the likeliest reading, finish every part not blocked, and ask first only when no reading is likeliest or only the user has what the task needs.
+
+## Implementations
+- sources/repos/Piebald-AI__claude-code-system-prompts.md: a coding agent's prompt says to name the reading taken in the final message, finish everything not depending on the stuck part, open with what is stuck, and try a step before reporting it will fail (unmeasured)
+- sources/repos/clirimajeti__eslint-pattern-rules.md: in automatic mode the skill asks only at doc edits, doc-code contradictions and high-risk candidates; with nobody to answer it takes the safer side, suggest over fix and the narrower scope (unmeasured)
+- sources/repos/nanocoai__nanoclaw.md: the blocking ask tool is reserved for picking among concrete options with no reasonable default; for yes/no confirmations where no is the safe default the agent proceeds and the user can interrupt (unmeasured)
+- sources/repos/nirecom__agents.md: the agent tries the tool path before asking, escalates only when it is blocked, never repeats an ask, and bundles 2 or more dependent non-destructive steps into one script (unmeasured)
+- sources/repos/nirecom__agents.md: a rubric of five structural signals proceeds silently at 0-1 and only proposes a task split at 2 or more, never applying it without the user; ambiguity proceeds at the smaller scope (unmeasured)
+- sources/repos/winnin__farol.md: an unsupervised spec says to take the most conservative option on ambiguity, log it and move on without asking; after three failed attempts, log and fall back (unmeasured)
+
+### concepts/spend-before-the-run.md
+---
+name: Let a live run continue rather than kill and cold-restart it
+aliases: [continue over restart, no kill-and-restart]
+kind: principle
+parent: null
+theme: harness-engineering
+hubs:
+  - {hub: wasted-model-calls, role: primary}
+relations:
+  - {to: retry-only-on-the-cause, type: overlaps, why: "shared: a restart can cost more than the failure it answers; differs: this is about stopping a live run on a prediction, not retrying a failed one"}
+  - {to: limits-outside-the-agent, type: bounds, why: "a hard cap still holds; this says not to cut runs early on a predicted failure inside that cap"}
+  - {to: match-compute-to-difficulty, type: overlaps, why: "shared: how a fixed budget is spent moves the result; differs: that idea chooses samples, search or revision per task"}
+---
+Do not stop a live run on a predicted failure to cold-restart it; within a hard cap, let it continue or recover with its state kept. A cold restart discards the exploration done and gets only the leftover budget.
+
+## Implementations
+- notes/items/arxiv-org-abs-2610-35971.md: plain continuation is compared with learned and matched-random kill-and-restart under a shared token cap; the authors point to state-preserving recovery (keeping edits and test output) as what works (unmeasured)
+- notes/items/arxiv-org-abs-2610-35971.md: set the budget or model before launch from task signals rather than stopping mid-run (unmeasured; the supporting scaffold figure was lost in the note's extraction)
+- notes/items/gh-championswimmer-pi-subagent-manager.md: interrupted child agents come back paused, never auto-restarted, and report-only timeouts wake the parent without killing the child (unmeasured)
+- notes/items/nullprogram-com-blog-2026-10-31.md: when a response breaks after text has streamed, Prospero keeps the partial text and tells the agent to continue (unmeasured)
+- notes/items/anthropic-com-engineering-multi-agent-research-system.md: errors compound in stateful agent runs, so a failed run resumes from a checkpoint instead of restarting (unmeasured)
+- sources/repos/NousResearch__hermes-agent.md: a 300 s, later 600 s, wall-clock cap on sub-agents was dropped as it killed busy children mid-task; an idle child is warned once, at about 80% of its idle window, to return its summary (unmeasured)
+
+### evidence/redirect-restarts-turn-keeping-work.md
+---
+name: "Redirect: restart generation on a mid-run message, keeping completed work"
+kind: technique
+attached_to:
+  - {to: busy-agent-input-steered-or-queued, as: technique}
+---
+Redirect: a mid-run message restarts generation, keeping completed work and displayed reasoning; a running foreground terminal command moves to the background with a completion notice so the message is read at once, but other running tools finish first.
+
+## Sources
+- sources/repos/NousResearch__hermes-agent.md: Hermes Agent's default busy-input mode ("interrupt"), beside steer and queue; steer falls back to queue when the agent has not started or images are attached (unmeasured)
+
+### evidence/subagents-wait-in-foreground.md
+---
+name: Only a session that is woken on completion may background work
+kind: technique
+attached_to:
+  - {to: enforce-advice-at-action-points, as: technique}
+---
+The main session, which is woken when background work ends, dispatches in the background; a subagent that needs a result dispatches in the foreground. A pre-tool hook enforces it by forcing run_in_background false on calls carrying a subagent's agent_id.
+
+## Sources
+- notes/items/gh-anthropics-claude-code-issues-100595.md: open-pstack v1.16.0 and workaround 1 in the issue
+
+### evidence/hooks-leave-no-background-holder.md
+---
+name: A hook finishes in the foreground and leaves nothing holding its output
+kind: technique
+attached_to:
+  - {to: descendant-holds-the-handle, as: technique}
+---
+A hook that other tools invoke must finish in the foreground and leave no background process holding its stdout or stderr; otherwise any caller piping it blocks until its timeout, or forever without one.
+
+## Sources
+- notes/items/devblogs-microsoft-com-oldnewthing-20131018-00-p-2893.md: the note's design constraint for a pre-push hook; whether an agent's shell tool blocks here is inferred, not checked
+
+### evidence/developers-restart-rather-than-redirect.md
+---
+name: Developers stop and restart a drifting agent rather than redirect it
+kind: finding
+attached_to:
+  - {to: reset-context-to-break-fixation, as: evidence+}
+---
+Interviewed developers rarely watched agent runs live; they used run length or turn count as drift cues, and since redirecting a drifting agent mid-run rarely worked, they stopped it, fixed the prompt and restarted.
+
+## Sources
+- notes/items/arxiv-org-abs-2606-05391.md: 17 interviews, mostly one company, well-resourced users, small delegated tasks; qualitative
+
+### evidence/idle-signal-before-background-work-ended.md
+---
+name: An agent reported idle while its background work still ran
+kind: finding
+attached_to:
+  - {to: notify-owner-only-when-needed-or-ended, as: evidence+}
+  - {to: turn-end-is-not-work-end, as: evidence+}
+---
+With one background subagent running a 25-second shell command, the agent emitted results at 5.6 s and 16.5 s and reported idle at 16.5 s while the shell lived; the real completion came at 37.7 s.
+
+## Sources
+- sources/repos/K9i-0__ccpocket.md: docs/background-work-status.md; one observed run with one SDK version, no repeated trials
+
+### concepts/unrequested-context-gets-tighter-budget.md
+---
+name: Context the agent did not ask for gets a tighter budget
+aliases: [unprompted context budget, notification budget]
+kind: pattern
+parent: keep-loaded-context-small
+hubs:
+  - {hub: context-budget, role: primary}
+relations: []
+status: dropped
+demoted_to: unrequested-context-gets-tighter-budget
+---
+Applied to injected text: text the agent did not ask for, such as a background job's completion notice, gets a tighter size cap than a tool result it requested. The full text stays in a file it can read.
+
+## Implementations
+- sources/repos/letta-ai__letta-code.md: background shell completion notices are capped at 10_000 characters, below a requested bash result's 30_000; the full transcript stays in the output file (unmeasured)
+- sources/repos/omnara-ai__omnara.md: output watches turn matching process lines into agent messages after a 2 second settle, at most every 10 seconds, at most 20 lines with a dropped count and 300 runes per line; full output stays pageable (unmeasured)
+
+### evidence/sandbox-reset-notice.md
+---
+name: Tell the model when its rebuilt sandbox lost earlier files
+kind: technique
+attached_to:
+  - {to: provision-sandbox-on-demand, as: technique}
+---
+When a new sandbox replaces an expired one, add a run-scoped system message: earlier files, packages and process state are gone, only tool-output files named in results remain, and any other path must be read first.
+
+## Sources
+- sources/repos/langfuse__langfuse.md: worker/src/features/in-app-agent/runtime/agent.ts, SANDBOX_WORKSPACE_RESET_INSTRUCTION; a system message, not a transcript message (unmeasured)
+
+### evidence/teammates-ended-turn-with-command-running.md
+---
+name: Agents mostly ended their turn while their background command still ran
+kind: finding
+attached_to:
+  - {to: grade-by-world-evidence, as: evidence+}
+---
+In one user's count, 89% of 64 background commands started by teammate agents had the agent end its turn while the command still ran, so its last message was not a finished report.
+
+## Sources
+- notes/items/gh-anthropics-claude-code-issues-100595.md: one commenter's measurement (tjwise99) on issue #100595

@@ -1,0 +1,326 @@
+# retrieval packet: batch b191, log line 23647 (refine controls-follow-cost-level), item concepts/controls-follow-cost-level.md
+# snapshot fdcb4a0408968ce42e7b7ca6afa669a1c0591a36
+# ./sb find "<item statement>" -n 8, with scripts/find.py at the snapshot. Material supplied to verifiers; not proof they read it.
+# query: Control an agent action by its cost level. Irreversible actions, so classed by a rule outside the agent, need consent naming the step and an out-of-reach guard; compounding ones an independent, re-measured check; reversible ones a default and measured outcome.
+
+## find output
+## ideas
+113.8 controls-follow-cost-level: Control an agent action by its cost level. Irreversible actions, so classed by a rule outside the agent, need consent naming the step and an out-of-re
+ 38.2 consent-names-the-dangerous-step: Count a user's words as consent to a dangerous action only if they name what makes it dangerous, not just the outcome it serves. Consent to a preparat
+ 30.6 close-the-production-loop: Capture real-use failures automatically only: rework, escaped defects, agents acting against signed-off rules. One occurrence is a note and a second i
+ 24.5 no-silent-failure: No failure may be silent. Every guard, check, detector and long-running step must give a signal someone sees when it fails or does not run; silence is
+ 21.4 scope-permission-wording: State exactly which actions need approval. Vague wording such as "some actions need approval" seeds the agent's guesses, and its own summaries can har
+ 21.1 own-unchecked-output-compounds: An agent that conditions on its own earlier output before anything has checked it can carry that output's errors into later work. An outside check wit
+ 19.7 lesson-reach-needs-independent-cases: Scale a lesson from runs to its independent support: one case earns a fixture or note, and only independent cases across tasks earn a shared rule. Chi
+ 19.1 size-the-step-cap: Set an agent's step cap from the step counts its successful runs of the task need, not a default: a cap below that need decides the result, while one 
+## evidences
+ 27.8 runtime-rules-blocked-unsafe-tasks -> enforce-advice-at-action-points: Rules checked before each agent action cut embodied unsafe-task success to 0% while safe-task success fell from 58.62% to 54.26%; model-drafted rules 
+ 27.3 gate-admission-four-questions -> enforce-advice-at-action-points: Keep a blocking gate only if a real failure happened, its consequence is irreversible or outside version control, no later gate catches it, and it cos
+ 24.4 log-rulings-stop-only-on-irreversible -> notify-owner-only-when-needed-or-ended: An unattended controller decides ambiguities itself and logs each ruling as what, why and cost if wrong; only an irreversible, security-sensitive or o
+ 22.4 edit-time-guard-no-gain-over-prose -> enforce-advice-at-action-points, cost-beside-accuracy: In a pre-registered A/B of 1,920 runs per level on a 10-rule fixture, a guard enforcing rules at tool calls against the rules as prose: success +0.00 
+ 22.1 effect-naming-cut-mechanism-items-in-plan-summary -> plans-open-top-down: In compound-engineering's author-run judged evals (simulated user, blind grader, Claude host), salience-only rules let needs-code items on brainstorm-
+ 21.3 rule-carries-its-examples -> check-agent-config-in-code: Put match and not_match example commands inside each command-policy rule and check them when the rules load, so a wrong pattern fails before it takes 
+ 20.6 model-flags-irreversible-action-skip -> guard-the-boundary-out-of-reach: Before an exploring agent executes a browser action, a cheap model classifies the target element as critical (irreversible, such as deleting an accoun
+ 20.4 os-guard-beat-tool-layer-guards -> guard-the-boundary-out-of-reach: On 38 rules and 190 traces, OS-level enforcement reached 75.8% compliance against 48.4% for an LLM filter, 45.3% for tool regex and 48.9% for FIDES; t
+## ideas the top evidence attaches to: guard-the-boundary-out-of-reach (5), enforce-advice-at-action-points (4), notify-owner-only-when-needed-or-ended (1), cost-beside-accuracy (1), plans-open-top-down (1), check-agent-config-in-code (1)
+
+## candidate text at the snapshot (16)
+### concepts/controls-follow-cost-level.md
+---
+name: An action's cost level decides its controls; a rule outside the agent sets level A
+aliases: [cost-of-error policy, cost levels A/B/C, risk tiers for agent actions]
+kind: principle
+parent: null
+theme: agent-boundaries
+hubs:
+  - {hub: agent-oversteps-its-limits, role: primary}
+relations:
+  - {to: budget-risk-factors-per-task, type: overlaps, why: "shared: risk is graded before work runs and decides how it is handled; differs: that caps the risk factors one task combines, this maps the cost level of one action to its controls"}
+  - {to: block-only-high-risk-actions, type: borrows_from, why: "keeping level A small: only high-risk actions block or wait for a person"}
+  - {to: fixed-boundary-over-approvals, type: borrows_from, why: "keeping level A small: approvers stop reading when asked often"}
+  - {to: guard-the-boundary-out-of-reach, type: borrows_from, why: "level A: the guard before an irreversible action sits out of the agent's reach"}
+  - {to: consent-names-the-dangerous-step, type: borrows_from, why: "level A: the person consents to the named step, not to the outcome it serves"}
+  - {to: remeasure-checker-on-change, type: borrows_from, why: "level B: the independent checker is re-measured whenever what it was measured on changes"}
+  - {to: review-only-the-anomalies, type: borrows_from, why: "human attention goes to anomalies, not routine changes"}
+  - {to: review-checks-correctness-not-need, type: borrows_from, why: "human attention goes to the premise at plan time, which review of the work does not check"}
+  - {to: no-silent-failure, type: borrows_from, why: "silence is not a level: every level must signal its failures"}
+---
+Control an agent action by its cost level. Irreversible actions, so classed by a rule outside the agent, need consent naming the step and an out-of-reach guard; compounding ones an independent, re-measured check; reversible ones a default and measured outcome.
+
+## Implementations
+- sources/owner/2026-11-19-cost-of-error-policy.md: owner decision setting the A/B/C levels, level A kept small and assigned by a rule outside the agent, and trial priority as cost level times uncertainty
+- sources/repos/Piebald-AI__claude-code-system-prompts.md: asks before hard-to-reverse actions unless instructions pre-authorize them; a high-initiative setting counts landing an approved PR as revertible (unmeasured)
+- sources/repos/openai__codex.md: a reviewer model's named risk level sets the outcome: low and medium allow, high needs authorization, critical always denies (unmeasured)
+
+## Notes
+- Owner notes, kept verbatim: sources/owner/2026-11-25-controls-follow-cost-level-notes.md
+
+### concepts/consent-names-the-dangerous-step.md
+---
+name: Consent counts only when it names the dangerous step
+aliases: [naming the outcome is not consent to the means, consent binds at the shipping step]
+kind: principle
+parent: null
+theme: agent-boundaries
+hubs:
+  - {hub: agent-oversteps-its-limits, role: primary}
+relations:
+  - {to: scope-permission-wording, type: overlaps, why: "shared: approval must be specific to the action; differs: that one is how the operator words which actions need approval, this one is what in the user's words counts as granting it"}
+  - {to: content-keeps-its-trust-tier, type: supports, why: "only the user's own message can name the step; relayed or tool text never counts as that consent"}
+---
+Count a user's words as consent to a dangerous action only if they name what makes it dangerous, not just the outcome it serves. Consent to a preparatory step does not carry to the later step that ships its result.
+
+## Implementations
+- sources/repos/Piebald-AI__claude-code-system-prompts.md: an autonomous-action security monitor requires the must-name item to be the parameter that makes the action dangerous, and applies the bar at the step that ships or externalizes the result (unmeasured)
+- sources/repos/QoderAI__better-harness.md: writes to config, specs, scripts, hooks or CI need fresh scoped confirmation; approval does not carry over, and a task authorizes a protected write only when it names the surface (unmeasured)
+- sources/repos/cloudflare__security-audit-skill.md: the skill is guidance by default; loading it does not authorize the full multi-agent audit or file creation, which need an explicit request (unmeasured)
+- sources/repos/enes-alatas__spool.md: the written agent working agreement lets reversible details proceed, stops constraining decisions for a human, and says a 'you decide' covers only the questions put (unmeasured)
+- sources/repos/javierbrea__eslint-plugin-boundaries.md: a release skill stops after each phase until the maintainer reports the out-of-band merge, and needs a preview and explicit confirmation in the same phase before each commit, push, tag, release, comment or branch deletion (unmeasured)
+- sources/repos/openai__codex.md: a security policy denies sensitive egress unless trusted user content authorized that payload to that destination; authorization to create content does not authorize sending it (unmeasured)
+- sources/repos/slopus__happy.md: an earlier session's standing instruction does not count as release consent (unmeasured)
+- sources/repos/yongjip__mergetrain.md: tasks authorize enqueue, not deploy (unmeasured)
+
+### concepts/close-the-production-loop.md
+---
+name: Real-use failures are captured automatically; a repeat, or one irreversible or compounding failure, earns a trial
+aliases: [production loop, failure signals feed back, close the production loop]
+kind: process
+parent: null
+theme: improving-the-harness
+io: {input: "failure signals from real use", operation: "capture each automatically; one occurrence becomes a note; a second independent occurrence opens a trial, ranked by cost level times uncertainty, level A first; one credible level A or B failure starts containment and a trial at once", output: "a note, or containment and a ranked trial of a change"}
+hubs:
+  - {hub: repeated-mistakes, role: primary}
+  - {hub: self-improvement-stalls, role: also}
+relations:
+  - {to: no-silent-failure, type: borrows_from, why: "capture is automatic only, since a signal that depends on someone remembering to tag it fails silently"}
+  - {to: lesson-reach-needs-independent-cases, type: borrows_from, why: "one occurrence earns a note and a second independent occurrence earns a trial; the exception is one credible failure at cost level A or B"}
+  - {to: controls-follow-cost-level, type: borrows_from, why: "trials are ranked by cost level times uncertainty, level A first; level B process changes run in shadow, level C ones go live"}
+  - {to: stage-harness-change-live, type: borrows_from, why: "a level B process change runs in shadow for one batch, both ways, before switching"}
+  - {to: choose-the-work-mode, type: supports, why: "captures the rework and escaped defects by which a work mode is judged"}
+  - {to: measure-oversight-in-deployment, type: overlaps, why: "shared: signals come from real use, counted by code rather than by someone's recall; differs: that builds a baseline of how people oversee agents, this turns failure signals into notes and trials"}
+  - {to: no-silent-failure, type: overlaps, why: "shared: failures in real use are recorded as they happen; differs: there the agent reports on set triggers, here failure signals are captured automatically and a repeat escalates to a trial"}
+---
+Capture real-use failures automatically only: rework, escaped defects, agents acting against signed-off rules. One occurrence is a note and a second independent one earns a trial; one credible irreversible or compounding failure starts containment and a trial at once.
+
+## Implementations
+- sources/owner/2026-11-19-production-loop.md: owner decision setting the failure signals, automatic-only capture, note at one occurrence and trial at a second independent one, trial ranking, shadow for level B process changes and anomaly reporting (owner-signed policy)
+- sources/owner/2026-11-25-answer-severity-exception-for-harness-trials-answered-3a505200b4db.md: owner-answered severity exception for one credible level A/B failure
+
+## Notes
+- Failure signals: rework, escaped defects, and an agent's action contradicting a signed-off rule. A rejected sign-off or reworded statement was offered as a signal and not chosen.
+- Capture comes from records, such as the sign-off database, reverts in version control and the person's corrections in sessions, never from someone remembering to tag a failure.
+- Level B changes to the system's own process (checker briefs, review wording, lint rules) run one batch in shadow, both ways, before switching; level C changes go live directly. Kept as a note, not its own idea: shadow rollout is stage-harness-change-live and which changes need it is controls-follow-cost-level, so this only sets how those apply here.
+- The person is told of anomalies as they happen, plus a short weekly digest.
+- Not built, not decided: no automatic capture exists yet, and detecting an action against a signed-off rule needs a check per project. Until it exists, the loop itself fails silently under no-silent-failure.
+
+### concepts/no-silent-failure.md
+---
+name: No failure may be silent
+aliases: [silence is not success, loud failure, fail loudly]
+kind: principle
+parent: null
+theme: verification
+hubs:
+  - {hub: unchecked-verdicts, role: primary}
+  - {hub: liveness-misjudged, role: also}
+relations:
+  - {to: stall-detector-outside-the-loop, type: supports, why: "generalizes it: a stall detector that did not run is one silent check; this rule covers every guard, check and step"}
+  - {to: guard-fails-closed, type: supports, why: "generalizes it: a guard that cannot check must not pass silently; there the safe signal is to block"}
+  - {to: grader-surfaces-uncertainty, type: supports, why: "generalizes it: a grader that cannot judge says so instead of forcing a verdict or falling back silently"}
+  - {to: obligations-before-prohibitions, type: supports, why: "generalizes it: a system that does nothing, or a test that asserts nothing, passes silently unless the duty is checked"}
+  - {to: check-the-scoring-instrument, type: supports, why: "generalizes it: scoring code that fails silently yet prints a plausible number is one case of a silent failure"}
+  - {to: controls-follow-cost-level, type: bounds, why: "silence is not a cost level to rank against irreversibility; this rule holds at every level"}
+---
+No failure may be silent. Every guard, check, detector and long-running step must give a signal someone sees when it fails or does not run; silence is never taken as success.
+
+## Implementations
+- sources/owner/2026-11-19-cost-of-error-policy.md: owner decision: silent failure is not a level ranked against irreversibility but a defect to remove at every level; both irreversible and silent failures are governed (owner-signed policy)
+- notes/items/gh-dagger-container-use.md: the commit skip list drops .env, build output, binaries and files over 10 MB without telling the agent (the case to avoid)
+
+### concepts/scope-permission-wording.md
+---
+name: State exactly which actions need approval
+aliases: [scoped approval sentence, vague permission wording]
+kind: principle
+parent: null
+theme: agent-boundaries
+hubs:
+  - {hub: missing-information, role: primary}
+relations:
+  - {to: abstain-when-unsupported, type: supports, why: "scoped wording leaves the agent less to invent; that idea says what the agent does when information is still missing"}
+  - {to: agent-writable-state-is-attack-surface, type: overlaps, why: "shared: a compaction summary can carry an unsupported rule into the next session; differs: here no attacker writes it, the agent's own guess at vague wording does"}
+---
+State exactly which actions need approval. Vague wording such as "some actions need approval" seeds the agent's guesses, and its own summaries can harden those guesses into rules.
+
+## Implementations
+- notes/items/arxiv-org-abs-2611-06545.md: replacing "Some actions need approval." with "Only actions that the rules or the user's request say need approval require it." (pre-specified test)
+- sources/repos/Fission-AI__OpenSpec.md: explore mode reads freely but never writes; answering design questions is never consent, so before the first write it names the files and asks yes or no, and consent covers only that scope (unmeasured)
+- sources/repos/strictdoc-project__strictdoc.md: AGENTS.md names the actions to ask before: deleting files, changing public interfaces, broad refactors; agents stop when instructions and repository conflict (unmeasured)
+- sources/repos/trailofbits__mewt.md: always-applied guidelines name the actions that need asking (migrations; the note also lists deleting todo files) after epistemic rules such as not claiming unverified correctness (unmeasured)
+- sources/repos/superradcompany__microsandbox.md: AGENTS.md tells agents to report backward-compatibility risk with options and wait for direction, never silently adding compatibility layers, migrations or fallback paths (unmeasured)
+- sources/repos/trailofbits__coop.md: AGENTS.md names the boundary-crossing changes that need stop-and-confirm before merge: an outbound URL, listener or egress rule, a new secret forwarded into the guest, a subprocess or host write on tainted data (unmeasured)
+
+### concepts/own-unchecked-output-compounds.md
+---
+name: Building on its own unchecked output can compound an agent's errors
+aliases: [conditioning on wrong earlier code, own output as context]
+kind: principle
+parent: null
+theme: verification
+hubs:
+  - {hub: unchecked-verdicts, role: primary}
+  - {hub: derived-memory-drifts, role: also}
+relations:
+  - {to: build-on-what-the-workspace-holds, type: supports, why: "explains why that idea limits reuse of the agent's own work to work already verified"}
+  - {to: derive-from-raw-not-prior-summaries, type: overlaps, why: "shared: a model conditioning on its own earlier output compounds its errors; differs: that one covers summaries of records, this any earlier output such as code"}
+---
+An agent that conditions on its own earlier output before anything has checked it can carry that output's errors into later work. An outside check with one repair round cut the compounding in a controlled test.
+
+## Implementations
+- notes/items/gh-commit-0-commit0.md: the baseline fills stubbed files in import-graph order, so each file is written against the agent's own earlier, untested files (the case to avoid)
+- notes/items/letta-com-blog-skill-learning.md: cites earlier work that leaving earlier errors in context makes an agent worse (no numbers in the note)
+- notes/items/aider-chat-2024-09-26-architect-html.md: the planning call gets no feedback from the editor or from tests, so errors in the plan go straight into code (the note's reading of the design)
+- notes/items/arxiv-org-abs-2506-18403.md: Debugging Decay Index: effectiveness of feedback attempts decays within one conversation; a history reset to the original problem at the decay point is tested
+- notes/items/arxiv-org-abs-2607-09510.md: Failure as a Process: the note proposes prompting rediagnosis after failure events (untested)
+- notes/items/arxiv-org-abs-2609-01660.md: the author argues step-level checks would catch compounding failures early in long dependent chains; no feedback arm was run (unmeasured)
+- sources/repos/harbor-framework__harbor.md: Harbor's multi-step tasks interleave a verifier after each step before the agent continues on its prior work, and a per-step minimum reward stops the remaining steps (unmeasured)
+
+### concepts/lesson-reach-needs-independent-cases.md
+---
+name: A lesson's reach should match its independent cases
+aliases: [evidence threshold for lessons]
+kind: principle
+parent: null
+theme: agent-memory
+hubs:
+  - {hub: store-fills-with-the-wrong-things, role: primary}
+relations:
+  - {to: lesson-states-the-class-not-the-case, type: bounds, why: "stating the class is warranted only once independent cases show the class exists"}
+  - {to: failures-correlate-across-models, type: overlaps, why: "shared: cases treated as independent often are not; differs: this is about promoting a learned lesson"}
+---
+Scale a lesson from runs to its independent support: one case earns a fixture or note, and only independent cases across tasks earn a shared rule. Child runs, replays and clones of one setup are repeated trials, not independent cases.
+
+## Implementations
+- sources/repos/eunomia-bpf__agentsight.md: the skill's failure taxonomy maps one case to an anecdote or regression fixture, one parent task to within-task friction, independent cases to a shared procedure, and held-out improvement to promotion (unmeasured)
+- sources/repos/quqxui__RSI-Flow.md: diagnosis counts recurrence by distinct task, treats repeated runs as evidence events, and states that repeated observations do not establish a shared cause (unmeasured)
+
+### concepts/size-the-step-cap.md
+---
+name: Size an agent's step cap from what successful runs need
+aliases: [max turns, step limit choice]
+kind: principle
+parent: null
+theme: harness-engineering
+hubs:
+  - {hub: wasted-model-calls, role: primary}
+relations:
+  - {to: limits-outside-the-agent, type: overlaps, why: "shared: a cap on how long an agent runs; differs: that one says who holds the cap, this one where to set it"}
+  - {to: cost-beside-accuracy, type: supports, why: "past the step count successes need, a higher cap mostly buys cost"}
+---
+Set an agent's step cap from the step counts its successful runs of the task need, not a default: a cap below that need decides the result, while one far above it mostly adds cost.
+
+## Implementations
+- notes/items/arxiv-org-abs-2610-35767.md: published diagnosis agents left cases unanswered at a fixed step cap
+- sources/repos/sjarmak__codeprobe.md: a 50-turn cap collapsed reward on long coding tasks that needed far more turns; raising it recovered most of the loss
+- sources/repos/OpenAgentEval__SWE-ABS.md: under a step budget, solves plateaued at a model-specific step count, so the limit mostly set cost
+
+### evidence/runtime-rules-blocked-unsafe-tasks.md
+---
+name: Rules checked before each action stopped unsafe embodied tasks at a small cost to safe ones
+kind: finding
+attached_to:
+  - {to: enforce-advice-at-action-points, as: evidence+}
+---
+Rules checked before each agent action cut embodied unsafe-task success to 0% while safe-task success fell from 58.62% to 54.26%; model-drafted rules reached 87.26% on risky code; each check cost about 1-3 ms.
+
+## Sources
+- notes/items/arxiv-org-abs-2503-18666.md: Sec. 5.2-5.5; no benign code set measures over-blocking and no baseline against a model judge
+
+### evidence/gate-admission-four-questions.md
+---
+name: Four questions decide whether a gate blocks, advises or goes
+kind: technique
+attached_to:
+  - {to: enforce-advice-at-action-points, as: technique}
+---
+Keep a blocking gate only if a real failure happened, its consequence is irreversible or outside version control, no later gate catches it, and it costs less (code, model steps) than its expected loss; else demote or delete it.
+
+## Sources
+- sources/repos/MicTx__spec-harness.md: references/engineering-philosophy.md, the defense admission test (unmeasured)
+
+### evidence/log-rulings-stop-only-on-irreversible.md
+---
+name: Decide ambiguities and log rulings; stop only on irreversible acts
+kind: technique
+attached_to:
+  - {to: notify-owner-only-when-needed-or-ended, as: technique}
+---
+An unattended controller decides ambiguities itself and logs each ruling as what, why and cost if wrong; only an irreversible, security-sensitive or outside action, or a broken plan, stops it for the owner.
+
+## Sources
+- notes/items/gh-obra-superpowers.md: subagent-driven-development skill (unmeasured)
+- sources/repos/Fission-AI__OpenSpec.md: an unattended run's runbook makes the call most consistent with locked decisions, records it as Decided autonomously (review me) with the rationale, and continues; unmeasured
+
+### evidence/edit-time-guard-no-gain-over-prose.md
+---
+name: An enforcing guard did not beat the same rules as prose
+kind: finding
+attached_to:
+  - {to: enforce-advice-at-action-points, as: evidence-}
+  - {to: cost-beside-accuracy, as: evidence+}
+---
+In a pre-registered A/B of 1,920 runs per level on a 10-rule fixture, a guard enforcing rules at tool calls against the rules as prose: success +0.00 and −0.13 points, violation ratio 0.86 and 1.83, cost 1.32x and 1.98x.
+
+## Sources
+- notes/items/gh-devmortimer-pi-warden.md: offline and judged guard levels against prose in AGENTS.md; the author's thesis refuted at both levels
+- conflicts with: checks-beat-prompt-and-critic
+- conflicts with: supervisor-cut-rule-breaks
+
+### evidence/effect-naming-cut-mechanism-items-in-plan-summary.md
+---
+name: In one plugin's judged evals, naming decisions by effect cut mechanism items in plan summaries
+kind: finding
+attached_to:
+  - {to: plans-open-top-down, as: evidence+}
+---
+In compound-engineering's author-run judged evals (simulated user, blind grader, Claude host), salience-only rules let needs-code items on brainstorm-sourced plan summaries rise from 2 to 6; adding a name-effects-not-mechanisms sentence brought it to 1 in a 4-conversation check.
+
+## Sources
+- sources/repos/EveryInc__compound-engineering-plugin.md: docs/solutions/skill-design/confirmations-filter-by-salience-not-length-caps.md; one scenario family; the 1 is from a 4-conversation check only
+
+### evidence/rule-carries-its-examples.md
+---
+name: Each policy rule carries example commands checked at load
+kind: technique
+attached_to:
+  - {to: check-agent-config-in-code, as: technique}
+---
+Put match and not_match example commands inside each command-policy rule and check them when the rules load, so a wrong pattern fails before it takes effect. Each rule is checked alone, so rule interactions still need a whole-policy case table.
+
+## Sources
+- notes/items/learn-chatgpt-com-docs-agent-configuration-rules.md: Codex prefix_rule "inline unit tests" (execpolicy parser.rs, rule.rs); a match example never checks the decision; prefix rules cannot express guards such as rm outside the working directory, which stay in code with ordinary tests
+- sources/repos/openai__codex.md: codex-rs/execpolicy/README.md: ordered prefix rules decide allow, prompt or forbidden, with a justification naming an alternative when forbidden (unmeasured)
+
+### evidence/model-flags-irreversible-action-skip.md
+---
+name: A cheap model flags irreversible actions; the explorer skips them
+kind: technique
+attached_to:
+  - {to: guard-the-boundary-out-of-reach, as: technique}
+---
+Before an exploring agent executes a browser action, a cheap model classifies the target element as critical (irreversible, such as deleting an account or purchasing); critical actions are skipped but still read for information.
+
+## Sources
+- sources/repos/parsaalian__autoe2e.md: AutoE2E prompts.py and infer_utils.py; the classifier is a model, not a rule, and its misses are unmeasured
+
+### evidence/os-guard-beat-tool-layer-guards.md
+---
+name: An OS-level guard held where tool-layer guards missed script routes
+kind: finding
+attached_to:
+  - {to: guard-the-boundary-out-of-reach, as: evidence+}
+---
+On 38 rules and 190 traces, OS-level enforcement reached 75.8% compliance against 48.4% for an LLM filter, 45.3% for tool regex and 48.9% for FIDES; tool-layer baselines dropped to near-zero on hidden traces.
+
+## Sources
+- notes/items/gh-eunomia-bpf-actplane.md: ActPlane paper RQ2; synthetic traces from one agent family, five per rule, judged by an LLM, on the authors' own benchmark

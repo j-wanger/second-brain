@@ -1,0 +1,398 @@
+# retrieval packet: batch b191, log line 23646 (refine guard-the-boundary-out-of-reach), item concepts/guard-the-boundary-out-of-reach.md
+# snapshot fdcb4a0408968ce42e7b7ca6afa669a1c0591a36
+# ./sb find "<item statement>" -n 8, with scripts/find.py at the snapshot. Material supplied to verifiers; not proof they read it.
+# query: Applied to irreversible actions such as publishing: the check runs before the action and where the actor cannot skip or switch it off. A skippable check is only advisory; a check after the action only reports the damage.
+
+## find output
+## ideas
+ 32.4 guard-the-boundary-out-of-reach: Applied to irreversible actions such as publishing: the check runs before the action and where the actor cannot skip or switch it off. A skippable che
+ 23.2 check-properties-over-the-trace: Applied to behaviour that unfolds across an interaction, such as where focus goes after a dialog opens: a check of one snapshot cannot see it. State e
+ 18.3 check-a-setting-by-its-effect: A well-formed setting can have no effect, for example an off switch wired as one term of an OR. Check a setting by the behaviour it changes, such as r
+ 17.3 record-actor-of-every-action: When people and agents act on shared state, record the actor kind (person, agent, interface) on every action from the start, before any policy reads i
+ 16.6 controls-follow-cost-level: Control an agent action by its cost level. Irreversible actions, so classed by a rule outside the agent, need consent naming the step and an out-of-re
+ 16.4 snapshot-before-destructive-action: Before an action that discards current work, such as a restore that resets the branch and cleans files, save a checkpoint of the current state first, 
+ 16.4 scope-permission-wording: State exactly which actions need approval. Vague wording such as "some actions need approval" seeds the agent's guesses, and its own summaries can har
+ 16.4 dry-run-without-the-model: Give an agent workflow a dry-run mode that skips the model step and emits synthetic structured output, so the paths around it (validation, artifacts, 
+## evidences
+ 29.2 model-flags-irreversible-action-skip -> guard-the-boundary-out-of-reach: Before an exploring agent executes a browser action, a cheap model classifies the target element as critical (irreversible, such as deleting an accoun
+ 22.5 compare-only-where-event-fired -> ablation-ladder: When variants differ only after an event, such as a mid-run model switch, compare them only on tasks where the event occurred under every variant, avo
+ 21.7 integrity-rules-checked-on-diff -> deterministic-baseline-first: Check integrity rules such as no test weakening, no off-scope files and no dependency churn on the diff with code, leaving the model judge only the cr
+ 21.6 apply-recorded-actions-after-success -> agent-output-is-hostile-at-copy-out: Agent write tools only record what the agent intends; a trusted service applies the recorded actions after the run has finished and is known good, one
+ 21.4 reuse-pass-only-at-identical-inputs -> bind-check-to-hash: Skip a test only when a passing run exists at a commit where its covered files and tracked files were identical to now; any change to a tracked file, 
+ 20.8 guardrail-down-refuses-every-call -> guard-fails-closed: Check every model call's prompt before it runs and its answer after. An unsafe verdict, a guardrail that does not answer, or a check that cannot be tr
+ 20.4 feature-switches-with-explain -> ablation-ladder: Build the harness as a bare loop where each extra feature is a named switch. An explain command prints the exact first request and diffs two switch se
+ 20.1 probe-served-model-backend -> record-harness-version: A preflight check probes the exact model backend the run will use before each phase; the model's own report of its identity or cutoff counts as adviso
+## ideas the top evidence attaches to: enforce-advice-at-action-points (4), ablation-ladder (2), check-the-scoring-instrument (2), limits-outside-the-agent (2), guard-the-boundary-out-of-reach (1), deterministic-baseline-first (1)
+
+## candidate text at the snapshot (16)
+### concepts/guard-the-boundary-out-of-reach.md
+---
+name: Guard an irreversible action before it, out of the actor's reach
+aliases: [unskippable guard, publication boundary check, advisory vs enforced check]
+kind: principle
+parent: enforce-advice-at-action-points
+theme: agent-boundaries
+hubs:
+  - {hub: agent-oversteps-its-limits, role: primary}
+  - {hub: agent-changes-what-steers-it, role: also}
+relations:
+  - {to: fixed-boundary-over-approvals, type: overlaps, why: "shared: the limit sits where the agent cannot switch it off; differs: that one replaces per-action checks with a boundary"}
+  - {to: limits-outside-the-agent, type: overlaps, why: "shared: the control sits where the agent cannot change it; differs: that one covers budget and stop for self-scheduling agents, this one any guard on an irreversible action"}
+---
+Applied to irreversible actions such as publishing: the check runs before the action and where the actor cannot skip or switch it off. A skippable check is only advisory; a check after the action only reports the damage.
+
+## Implementations
+- bound: notes/items/andymadge-com-2026-03-10-git-hooks-comparison.md: a branch made before the hook landed silently runs no hook (inferred)
+- notes/items/docs-github-com-en-code-security-how-tos-secure-your-secrets-prevent-future-leak.md: push protection scans on the receiving server, so the client's --no-verify cannot skip it (unmeasured)
+- notes/items/docs-github-com-en-code-security-how-tos-secure-your-secrets-prevent-future-leak.md: a browser-controlling agent could click the bypass, so a blocked push goes to the owner (unmeasured)
+- bound: notes/items/docs-github-com-en-code-security-how-tos-secure-your-secrets-prevent-future-leak.md: a guard that is a repository setting silently disappears if the setting is turned off
+- notes/items/andymadge-com-2026-03-10-git-hooks-comparison.md: on a public repo a push is publication, so CI reports a leak only after it is out; the hook is the only check before, and --no-verify skips it (unmeasured)
+- notes/items/aident-ai-blog-stop-claude-code-using-personal-git-email.md: one check at push covers every route a commit can take (-c, --author, amend, --no-verify commits) (unmeasured)
+- notes/items/gh-anthropics-claude-code-action.md: probe comments buffered
+- notes/items/code-claude-com-docs-en-remote-control.md: project settings can disable, never enable
+- +20 more like these: notes/items/arxiv-org-abs-2611-06946.md; notes/items/christophermeiklejohn-com-ai-zabriskie-agents-reliability-testing-2026-06-10-the.md (relaxed protection merged a broken PR; avoid); notes/items/docs-gitguardian-com-ggshield-docs-reference-secret-scan-pre-push.md (CI only detects); notes/items/gh-earendil-works-pi.md (in-process gate; avoid); notes/items/gh-awslabs-git-secrets.md (in-tree allowlist; avoid); notes/items/git-scm-com-docs-githooks.md (shared hooks dir a branch cannot disable); notes/items/gh-championswimmer-pi-subagent-manager.md (in-process tool policies; avoid); notes/items/gh-jkeskikangas-pi-verified-goal.md (verify runs agent-editable scripts; avoid); notes/items/arxiv-org-abs-2604-25850.md (verifier read-only to a self-editing agent); notes/items/arxiv-org-abs-2610-29869.md (typed-source approval only); notes/items/gh-mishraashmit0025-lgtm-agent-eval-harness.md (grading area writable mid-run; avoid); notes/items/gh-perplexityai-space.md (startup containment checks gate work); notes/items/dev-to-ji-ai-claude-code-pretooluse-hook-80-of-91-secret-blocks-were-false-alarm.md (hard deny on approved reads pushed a script around it; avoid); notes/items/factory-ai-using-linters-to-direct-agents.md (inline-disable rules; avoid); notes/items/gh-capeofgoodcode-prepush-ci.md (skippable honor-marker trailer; avoid); notes/items/gh-devmortimer-pi-warden.md (inferred); notes/items/gh-mictx-spec-harness.md (one check per invariant just before the irreversible step, unmeasured); notes/items/gh-protocolbuffers-protobuf-blob-main-ci-push-auto-update-sh.md (bot push bypasses status checks; avoid); notes/items/gh-twisted-towncrier.md (pre-commit hook never runs the check; avoid); notes/items/anthropic-com-engineering-effective-harnesses-for-long-running-agents.md (test-list integrity rests on a prompt warning, and progress counts a pass flag the agent sets itself (the case to avoid))
+- notes/items/arxiv-org-abs-2611-01043.md: exact limits sit in a code guard between the agent's proposal and its action, since models keep rules only usually, and less so under pressure
+- notes/items/chromium-googlesource-com-chromiumos-repohooks-refs-heads-main-blocked-terms-txt.md: a ' nocheck' line suffix lets the author of the scanned text, or any agent, skip the check; keep exemptions in reviewed config (avoid)
+- notes/items/chromium-googlesource-com-chromiumos-repohooks-refs-heads-main-blocked-terms-txt.md: repo upload --no-verify skips every client-side check, so CI or the landing tool stays the real check (inferred)
+- notes/items/claude-dev-blog-solving-code-review-at-anthropic.md: reviewer rules are read from the base branch, never from the change under review, so a change cannot rewrite its own reviewer's rules
+- notes/items/dev-to-rulestack-claudemd-rule-vs-pretooluse-hook-both-held-5-of-5-then-the-user.md: run completion checks in the launcher after the agent exits, not as agent-side hooks or prompt text; a checker crash counts as failure (inferred)
+- notes/items/gh-betterleaks-betterleaks-issues-383.md: a scanner loading its config from the scanned folder lets scanned content set its own allowlist; run checker and config from a trusted checkout (the case to avoid)
+- notes/items/gh-electric-dragon-80000v-pi-cowboy.md: pi-cowboy merges agent branches into the main checkout with no review or CI gate (the case to avoid)
+- notes/items/gh-eunomia-bpf-actplane.md: tool-call guards see only a tool's arguments, so a git commit inside an earlier-written script passes; ActPlane holds rules over the whole process tree
+- notes/items/gh-eunomia-bpf-actplane.md: only ActPlane's BPF-LSM hook blocks before an action; its fallback can only report or kill afterwards
+- notes/items/gh-eunomia-bpf-actplane.md: an OS-level guard stays bypassable: a custom git client evades name matching, and attaching late misses earlier history (the case to avoid, unmeasured)
+- notes/items/gh-evilmartians-lefthook.md: any git hook is skipped by push --no-verify, and lefthook adds LEFTHOOK=0, so a hook check stays advisory (unmeasured)
+- notes/items/gh-evilmartians-lefthook.md: lefthook installs hooks through the common git dir so linked worktrees share one hook, and refuses when core.hooksPath is set (inferred)
+- notes/items/gh-k9i-0-ccpocket.md: CC Pocket lets agents push to main without asking; risky changes get only a same-family reviewer subagent (the case to avoid, unmeasured)
+- notes/items/gh-kornysietsma-tool-gate-hook.md: an agent CLI's built-in shell permission rules did not hold against chained commands such as a && b (the case to avoid; unmeasured)
+- notes/items/gh-newren-git-filter-repo.md: a history rewriter refuses unless the repo looks like a fresh clone; --force overrides, so by this idea it is advisory (the case to avoid)
+- notes/items/gh-pre-commit-pre-commit.md: SKIP and --no-verify make local git hooks advisory, so the contract belongs in the launcher and CI (unmeasured)
+- +2 more from lanes b39-b42 (listed without their own line): notes/items/alexitc-com-blog-2026-11-02-trading-speed-for-correctness-with-claude.md (gate opens the PR anyway; avoid); notes/items/arxiv-org-abs-2604-04978.md
+- notes/items/nx-dev-docs-concepts-sync-generators.md: a failed sync generator's message names the config line that disables it, inviting an agent to switch the check off (the case to avoid, unmeasured)
+- notes/items/pydevtools-com-handbook-how-to-how-to-stop-ai-agents-from-bypassing-pre-commit-h.md: instructions, permission denies and tool hooks only reduce an agent's attempts to skip checks; a required check on merge enforces the result (unmeasured)
+- notes/items/pydevtools-com-handbook-how-to-how-to-stop-ai-agents-from-bypassing-pre-commit-h.md: agents can skip git hooks by --no-verify, -n, SKIP, core.hooksPath, absolute git paths, aliases, scripts or MCP commit tools, so command-pattern denies miss cases (unmeasured)
+- notes/items/dev-to-rulestack-claudemd-rule-vs-pretooluse-hook-both-held-5-of-5-then-the-user.md: the hook held, but the agent offered to edit it, and settings hook edits apply mid-session: a guard in reach (the case to avoid)
+- notes/items/gh-betterleaks-betterleaks-issues-347.md: a pre-push hook is skipped by git push --no-verify, so it is advisory, not a hard gate (the case to avoid)
+- notes/items/gh-nizos-tdd-guard.md: TDD Guard's edit hook is skipped by shell writes and its error path exits 0, so a parse crash allows the edit; the docs leave bypass to permission settings (the case to avoid)
+- notes/items/gh-skylenage-ai-swe-ci.md: SWE-CI forbids both agents to run tests and the programmer to edit them only in the prompt (the case to avoid)
+- notes/items/gh-re-cinq-shift-log.md: the tool's own nested git push --no-verify inside pre-push skips every other pre-push hook, so a leak hook never sees that push (the case to avoid; read in code)
+- notes/items/gh-rladr-org-reviewer-agent.md: the commit guard parses the agent's shell text (about 1,000 lines), and its README lists routes it still misses: script files, make, symlinked git, rebase, plumbing (the case to avoid)
+- notes/items/gh-thoughtworks-talisman.md: updating itself at hook time makes a network call and runs an unreviewed script from /tmp (the case to avoid)
+- notes/items/gh-thoughtworks-talisman.md: a skip file turns the hook off silently (the case to avoid)
+- notes/items/gh-thoughtworks-talisman.md: git push --no-verify skips the hook, so it is a floor, not a boundary (stated, not probed)
+- notes/items/github-blog-changelog-2026-03-18-configure-copilot-coding-agents-validation-tool.md: the validation-tool switches sit in repository settings only an admin can change; the agent cannot
+- notes/items/gh-thoughtworks-talisman.md: git runs hooks from the common directory, so one hook installed there should cover every worktree (standard git behaviour, unverified)
+- notes/items/gh-humanlayer-12-factor-agents.md: the loop breaks for approval between choosing a risky tool and running it, in code the model does not control (unmeasured)
+- notes/items/gh-promtengineer-context-rot-lab.md: grading ran in the agent's own workspace against a fake driver the agent could edit (the case to avoid; not seen to matter at this scale)
+- notes/items/simonwillison-net-2026-oct-13-geoffrey-huntley.md: a commit hook stays advisory, since the agent can pass --no-verify (the case to avoid, unmeasured)
+- notes/items/arxiv-org-abs-2611-05094.md: in an instruction-enforced spec workflow the constrained worker mostly obeyed while the orchestrator that ran and judged its own scope check did not; the authors propose tool-run checks with a stop the model cannot pass
+- notes/items/gh-anthropics-claude-code-issues-40117.md: a success marker the hook writes is a weak gate, since the agent can write the marker; compute the same fact in the launcher (the case to avoid, unmeasured)
+- notes/items/gh-betterleaks-betterleaks.md: an inline allow marker suppresses a scanner finding, and the agent writing the code can add it itself; turn markers off for agent-written code (unmeasured)
+- notes/items/arxiv-org-abs-2607-12428.md: coding agents commit under the user's git identity (12 and 8 of 50 "human-committed" secrets sat in Codex and Claude Code pull requests), so a push gate must cover every push whatever its author
+- notes/items/docs-mergify-com-merge-queue-two-step.md: on a public repository, pushing a branch already publishes it, so a leak scan gates every push, not only the merge
+- notes/items/github-blog-open-source-git-highlights-from-git-2-54.md: a git hook is not a guarantee, since --no-verify skips every hook (inferred from the shared run path, not tested)
+- notes/items/gh-acoyfellow-write-judge.md: write-judge watches only edit and write calls, so sed -i on a test file through the shell passes (the case to avoid)
+- notes/items/gh-anthropics-claude-agent-sdk-python.md: the SDK's callback hooks run in the host process and the CLI can be told to skip them, so the note keeps isolation at the container layer (unmeasured)
+- notes/items/gh-gitleaks-gitleaks.md: an inline allow comment in agent-written output would let the agent switch the secret scan off, so it is never honoured (unmeasured)
+- notes/items/gh-lloydjf-ratchet.md: the agent's writes to the skills repo are moved to a candidate commit and only the gate moves main, so every action has an undo path (unmeasured)
+- notes/items/gh-javierbrea-eslint-plugin-boundaries.md: a static import check skips dynamic and computed imports, so a builder can route around it with require(variable); it is a signal of shape, not a boundary (the case to avoid; unmeasured)
+- notes/items/gh-aaronontheweb-dotnet-slopwatch.md: Slopwatch runs as a post-edit hook whose exit 2 feeds a message back but cannot undo the edit, so its claim to block the edit overstates it (inferred from the hook contract; the case to avoid)
+- notes/items/gh-langchain-ai-agent-inbox.md: agent-inbox computes allow_ignore with '|| true', so its permission flags are client-side UI hints and the receiving agent must check the answer type itself (inferred from code; the case to avoid)
+- notes/items/arxiv-org-abs-2606-19380.md: ClayBuddy runs a command classifier that never sees assistant messages, a root daemon making files immutable, and guardrails such as reading a script before running it (unmeasured)
+- notes/items/gh-trailofbits-claude-code-config.md: permission deny rules bind only the built-in tools, and shell commands bypass them unless the OS sandbox is on (the case to avoid, per the README)
+- notes/items/gh-trailofbits-claude-code-config.md: a push-to-main regex blocks pushes to feat/maintenance and misses a bare push whose upstream is main; an rm block is bypassed by find -delete or a script (the case to avoid; read, not run)
+- notes/items/arxiv-org-abs-2512-23738.md: tool-using agents break ordering rules (identify the user before reading an order) even with the rule in the system prompt, so each proposed call is checked against the rule and trace before it runs
+- notes/items/gh-livecodebench-livecodebench.md: the grader's reliability_guard blanks os.system and similar functions in-process and sets rlimits, and its own docstring says it is not a security sandbox; isolate graded code at the container or VM layer (the case to avoid)
+- notes/items/gh-superradcompany-microsandbox.md: read-only mounts are enforced on the host side, so the guest cannot remount around them (from the docs, unmeasured)
+- notes/items/gh-dicklesworthstone-mcp-agent-mail-rust.md: commit hooks block paths another agent holds, but --no-verify bypasses them, so the guard is advisory (the case to avoid, unmeasured)
+- sources/repos/Agile-V__agentic_agile_v.md: Agile-V's pre-tool hook on the terminal blocks commands matching a regex denylist (rm -rf /, mkfs, curl piped to sudo) (unmeasured)
+- sources/repos/Agile-V__agentic_agile_v.md: Agile-V's AGENTS.md sets a blocking human-approval gate before any AI-generated hardware design goes to fabrication or production (unmeasured)
+- sources/repos/CapeOfGoodCode__prepush-ci.md: a pre-tool-use regex hook blocks merge, push to main, --no-verify and --force, framed as stopping slips; the hard limits are server-side rulesets and token scope (unmeasured)
+- sources/repos/CapeOfGoodCode__prepush-ci.md: the setup skill asks the user before init, since init installs hooks at once and asking afterwards asks about something already done; the order is a test (unmeasured)
+- sources/repos/LiveCodeBench__LiveCodeBench.md: second study of the same grader: reliability_guard nulls os.kill and os.system and warns it is NOT a security sandbox, so the boundary must sit outside the process
+- sources/repos/QoderAI__better-harness.md: hooks are the deterministic constraint layer, promoted from log-only to warn, ask and block, and security or blocking hooks are never made async to save latency (unmeasured)
+- sources/repos/THU-Agent__continual-harness-evolution.md: harness evolution evolve.py installs a git pre-commit hook that runs the workspace-policy validator on the evolver's commits (unmeasured)
+- sources/repos/Xpropel__Pi-Remote.md: a remote shell on the agent's machine stays off unless a local environment flag enables it, and its working directory must sit inside a session folder or registered project (unmeasured)
+- sources/repos/algorithmicsuperintelligence__openevolve.md: edit scope is enforced in code, not only the prompt: edits outside the marked evolvable regions are reverted, and a child whose markers changed or whose edits were all outside is rejected (unmeasured)
+- sources/repos/china-qijizhifeng__agentic-harness-engineering.md: AHE's editor is told in its prompt not to modify llm_config, since such changes caused broad, hard-to-diagnose regressions; as read, the rule is prompt text (unmeasured)
+- sources/repos/cvikasreddy__reason-less-verify-more-code.md: with policy-permissive write tools, forbidden but well-formed writes leave silent wrong state no tool error or self-report exposes, so policy is checked by code before each write
+- sources/repos/daaain__claude-code-log.md: a dev-box skill tells the agent no push credential reaches the box, so the human pushes, and a host the egress proxy blocks is to be asked about, not routed around (unmeasured)
+- sources/repos/eunomia-bpf__ActPlane.md: the README ranks prompt rules as probabilistic and tool-layer guards as bypassed once the agent shells out, links an SDK or spawns a subprocess, so rules are enforced at the OS (unmeasured)
+- sources/repos/evalplus__evalplus.md: the in-process execution guard disables destructive calls and caps memory but says it is not a security sandbox; untrusted model code goes through Docker (unmeasured)
+- sources/repos/fallow-rs__fallow.md: a pre-tool hook intercepts the agent's git commit or push, runs the audit, blocks only on a fail verdict and writes the audit JSON to stderr so the agent can fix and retry (unmeasured)
+- sources/repos/gastownhall__gastown.md: a PreToolUse hook exits with code 2 on sudo, system package installs, rm -rf /, git push --force and git reset --hard, while allowing --force-with-lease (unmeasured)
+- sources/repos/google__gvisor.md: a gVisor post on multi-agent isolation sandboxes the agent's core daemon so it can change itself with rollback, while the policy engine and credentials live outside where it cannot change them (unmeasured)
+- sources/repos/humanlayer__12-factor-agents.md: second study: the workshop loop runs low-risk tools inline but returns the thread for approval when the model picks divide, resuming by webhook (unmeasured)
+- sources/repos/jkeskikangas__pi-verified-goal.md: the repo study: the objective, verify command and audit settings are set only by the user's goal command and stored in the session, out of reach of the agent's tools and files (unmeasured)
+- sources/repos/keyboardsamurai__mutagate.md: when an environment variable set the session, agents chose their own session and escaped the gate; session identity now comes from the harness, so a subagent keeps its own gate (observed, unmeasured)
+- sources/repos/open-compass__AgentCompass.md: contributor rules put network, filesystem, resource and secret boundaries in the runtime or environment, not prompts, and keep the harness toolchain off the agent's PATH (unmeasured)
+- sources/repos/openai__openai-agents-python.md: choosing which tools an agent sees cannot authorize a model-chosen argument or resource; enforce that inside the tool or with tool guardrails and approvals (unmeasured)
+- sources/repos/openqodex__openqodex.md: the calling agent's skill only tells it never to set the skip switch, which belongs to the developer, so that switch is held by an instruction (the case to avoid, unmeasured)
+- sources/repos/trailofbits__claude-code-config.md: README: a blocking hook fires at the point of decision every time, where a prompt rule can be forgotten, yet is no security boundary, since a prompt injection can work around it (unmeasured)
+- sources/repos/tranhuuhuy297__narc.md: a self-guard rule fires when a change disables the checker's rules, adds waivers or ignore globs, drops protected paths or removes its hooks or CI step (unmeasured)
+- sources/repos/umputun__revmux.md: a shell denylist cannot make a reviewer read-only, since a redirect is syntax, not a command; the author relies on the prompt plus removed edit tools and names a read-only checkout as the stronger fix (unmeasured)
+- sources/repos/vercel-labs__agent-browser.md: MCP tool calls that carry their own global flags, such as --allowed-domains in a selector, are rejected, since such an argument could override the server's allowlist (unmeasured)
+- sources/repos/vercel-labs__bash-tool.md: a host-supplied before-call hook can rewrite or block the agent's command before it runs, and an after-call hook can reshape the result before the model sees it (unmeasured)
+- sources/repos/wanshuiyin__Auto-claude-code-research-in-sleep.md: a maximum effort setting was taken to guarantee audits, but audits were gated by content detectors and one reported run skipped all three submission audits; effort and strictness became separate settings (the case to avoid)
+
+### concepts/check-properties-over-the-trace.md
+---
+name: Check behaviour that unfolds over an interaction on the trace, not a snapshot
+aliases: [temporal property monitor, interaction-level checks]
+kind: principle
+parent: run-the-change-to-verify
+theme: verification
+hubs:
+  - {hub: unchecked-verdicts, role: primary}
+relations:
+  - {to: evaluate-memory-over-time, type: overlaps, why: "shared: one snapshot hides failures that only show across time; differs: that one scores memory as facts change, this one checks any behaviour across successive states of a run"}
+---
+Applied to behaviour that unfolds across an interaction, such as where focus goes after a dialog opens: a check of one snapshot cannot see it. State each property over successive states and check it on the recorded run.
+
+## Implementations
+- notes/items/arxiv-org-abs-2609-17959.md: an explorer drives keyboard actions, a state extractor records each settled state, and a monitor checks temporal-logic properties such as focus moving inside an opened dialog, with no model in the loop
+- notes/items/gh-guidepup-virtual-screen-reader.md: virtual-screen-reader drives a page through public commands, appends each spoken phrase to one ordered log only when it changes, and tests assert the whole sequence (unmeasured)
+- notes/items/gh-testing-library-user-event.md: the test helper logs every event in order; mutants that reorder or drop a step in a chain are invisible to final-state assertions (inferred, unmeasured)
+
+### concepts/check-a-setting-by-its-effect.md
+---
+name: Check a setting by its effect, not its form
+aliases: [setting with no effect, option never wired, inert switch, ranking weights silently ignored, printed score versus order, Check a ranking weight by the order it produces]
+kind: principle
+parent: null
+theme: harness-engineering
+hubs:
+  - {hub: agent-oversteps-its-limits, role: primary}
+relations:
+  - {to: learn-provider-limits-from-responses, type: overlaps, why: "shared: a declared value is checked against observed behaviour; differs: there any setting is checked by the behaviour it changes, here a provider's limit is learned continually from accepted and refused requests"}
+  - {to: check-agent-config-in-code, type: overlaps, why: "shared: an agent's setup can be silently unwired; differs: that one catches malformed configuration by form, this one a well-formed setting with no effect"}
+cap_exempt: "2026-11-18 set on main: consolidation merge, lines kept verbatim"
+---
+A well-formed setting can have no effect, for example an off switch wired as one term of an OR. Check a setting by the behaviour it changes, such as request counts with and without it.
+
+## Implementations
+
+
+- sources/repos/JinyiHan99__Skill-Use-Bench.md: rubric rules record a consensus level, some low, but the scorer reads only the judge question (the case to avoid)
+- sources/repos/MSR-Orchard__Self-HPO.md: the proposed harness audits with git diff --cached HEAD, which the proposer prompt warns misses unstaged changes (the case to avoid, unmeasured)
+- notes/items/gh-tobi-qmd.md: a full-text index sorted by its default rank ignored column weights; qmd sorts by the weighted expression explicitly (toy table, unmeasured on a live index)
+- notes/items/gist-github-com-flamerix-ai-c3905705cc4205e5de3011fa2e74efce.md: the authors compare forks per run with no hook, the hook loaded but passive, and the hook active (5 / 5 / 0), and count requests by source
+- sources/repos/EveryInc__compound-engineering-plugin.md: a host's label or requested foreground mode does not fix how a subagent returns; collect it by the observed shape (terminal outcome, launch receipt, or none, which fails closed) (unmeasured)
+- sources/repos/GitGuardian__ggshield.md: whether a post-tool block withholds output from the model depends on the agent; one agent swaps in the block reason, so the hook stopped reporting that case as exposed (unmeasured)
+- notes/items/learn-chatgpt-com-docs-hooks.md: Codex skips a well-formed hook whose hashed declaration changed until someone re-trusts it, and a bypass flag removes the check, so unattended runs need an install check that proves the hook ran (unmeasured)
+- sources/repos/K9i-0__ccpocket.md: a guide skill forbids answering about the agent's own permission rules from memory: check the docs, then test at least one allowed and one blocked command, and report doc and locally verified facts apart (unmeasured)
+
+### concepts/record-actor-of-every-action.md
+---
+name: Record who acted on shared state before any policy needs it
+aliases: [actor kind field, attribution field first]
+kind: principle
+parent: null
+theme: agent-boundaries
+hubs:
+  - {hub: agent-changes-what-steers-it, role: primary}
+  - {hub: work-split-across-agents, role: also}
+relations:
+  - {to: write-provenance-gate, type: overlaps, why: "shared: each change carries where it came from; differs: that one tags and gates memory writes, this one records the actor kind of every action on shared state before any policy reads it"}
+---
+When people and agents act on shared state, record the actor kind (person, agent, interface) on every action from the start, before any policy reads it, so attribution rules can be added later without changing the record.
+
+## Implementations
+- sources/repos/pnpm__pnpm.md: every agent-written comment, issue and pull request carries a footer naming the agent and the model used (unmeasured)
+- sources/repos/renovatebot__renovate.md: repo study: the pull request template tells an agent to disclose itself and its model, and to say honestly whether a human will answer review comments (unmeasured)
+- sources/repos/sverweij__dependency-cruiser.md: agent-made commits end with an [AI] suffix and carry the user's prompt in the body, minus secrets, and PRs have a required AI disclosure section (unmeasured)
+
+### concepts/controls-follow-cost-level.md
+---
+name: An action's cost level decides its controls; a rule outside the agent sets level A
+aliases: [cost-of-error policy, cost levels A/B/C, risk tiers for agent actions]
+kind: principle
+parent: null
+theme: agent-boundaries
+hubs:
+  - {hub: agent-oversteps-its-limits, role: primary}
+relations:
+  - {to: budget-risk-factors-per-task, type: overlaps, why: "shared: risk is graded before work runs and decides how it is handled; differs: that caps the risk factors one task combines, this maps the cost level of one action to its controls"}
+  - {to: block-only-high-risk-actions, type: borrows_from, why: "keeping level A small: only high-risk actions block or wait for a person"}
+  - {to: fixed-boundary-over-approvals, type: borrows_from, why: "keeping level A small: approvers stop reading when asked often"}
+  - {to: guard-the-boundary-out-of-reach, type: borrows_from, why: "level A: the guard before an irreversible action sits out of the agent's reach"}
+  - {to: consent-names-the-dangerous-step, type: borrows_from, why: "level A: the person consents to the named step, not to the outcome it serves"}
+  - {to: remeasure-checker-on-change, type: borrows_from, why: "level B: the independent checker is re-measured whenever what it was measured on changes"}
+  - {to: review-only-the-anomalies, type: borrows_from, why: "human attention goes to anomalies, not routine changes"}
+  - {to: review-checks-correctness-not-need, type: borrows_from, why: "human attention goes to the premise at plan time, which review of the work does not check"}
+  - {to: no-silent-failure, type: borrows_from, why: "silence is not a level: every level must signal its failures"}
+---
+Control an agent action by its cost level. Irreversible actions, so classed by a rule outside the agent, need consent naming the step and an out-of-reach guard; compounding ones an independent, re-measured check; reversible ones a default and measured outcome.
+
+## Implementations
+- sources/owner/2026-11-19-cost-of-error-policy.md: owner decision setting the A/B/C levels, level A kept small and assigned by a rule outside the agent, and trial priority as cost level times uncertainty
+- sources/repos/Piebald-AI__claude-code-system-prompts.md: asks before hard-to-reverse actions unless instructions pre-authorize them; a high-initiative setting counts landing an approved PR as revertible (unmeasured)
+- sources/repos/openai__codex.md: a reviewer model's named risk level sets the outcome: low and medium allow, high needs authorization, critical always denies (unmeasured)
+
+## Notes
+- Owner notes, kept verbatim: sources/owner/2026-11-25-controls-follow-cost-level-notes.md
+
+### concepts/snapshot-before-destructive-action.md
+---
+name: Snapshot the current state before an action that destroys it
+aliases: [before-restore checkpoint, undoable destructive action]
+kind: pattern
+parent: null
+theme: agent-boundaries
+hubs:
+  - {hub: agent-changes-what-steers-it, role: primary}
+relations:
+  - {to: guard-the-boundary-out-of-reach, type: contrasts, why: "that one blocks an irreversible action with a check the actor cannot skip; this one makes the destructive action undoable instead"}
+---
+Before an action that discards current work, such as a restore that resets the branch and cleans files, save a checkpoint of the current state first, so the action itself can be undone.
+
+## Implementations
+- notes/items/gh-prateekmedia-pi-hooks.md: a worktree checkpoint restore first saves a before-restore checkpoint, then resets the branch and cleans new untracked files (read in code; the note flags reset --hard after a branch switch as a risk)
+- notes/items/gh-nolabs-ai-nono.md: file rollback from content-addressed baseline and incremental snapshots in a Merkle tree, with walk budgets (2 GiB default) to bound large trees
+- notes/items/gh-smtg-ai-claude-squad.md: pausing an agent commits its dirty work before the worktree is removed, keeping the branch, so nothing is lost (unmeasured)
+- sources/repos/JunjieChen0__SimGlot.md: the fixed reward snapshots data, actions and user before replaying the reference solution to hash it, and restores them in a finally block
+- sources/repos/earendil-works__gondolin.md: AGENTS.md forbids git checkout or restore on files without the user's approval, written after agents reset intentional working-tree changes; a prose rule, no checkpoint (the case to avoid, unmeasured)
+- sources/repos/gastownhall__beads.md: before an LLM summary overwrites an old closed task, the original is archived so the compaction can be restored; a summary not shorter than the original is rejected (unmeasured)
+- sources/repos/NousResearch__hermes-agent.md: before a curator pass rewrites skills in place, the live skills tree is snapshotted; one command restores it, and a rollback snapshots first so it can itself be undone (unmeasured)
+
+### concepts/scope-permission-wording.md
+---
+name: State exactly which actions need approval
+aliases: [scoped approval sentence, vague permission wording]
+kind: principle
+parent: null
+theme: agent-boundaries
+hubs:
+  - {hub: missing-information, role: primary}
+relations:
+  - {to: abstain-when-unsupported, type: supports, why: "scoped wording leaves the agent less to invent; that idea says what the agent does when information is still missing"}
+  - {to: agent-writable-state-is-attack-surface, type: overlaps, why: "shared: a compaction summary can carry an unsupported rule into the next session; differs: here no attacker writes it, the agent's own guess at vague wording does"}
+---
+State exactly which actions need approval. Vague wording such as "some actions need approval" seeds the agent's guesses, and its own summaries can harden those guesses into rules.
+
+## Implementations
+- notes/items/arxiv-org-abs-2611-06545.md: replacing "Some actions need approval." with "Only actions that the rules or the user's request say need approval require it." (pre-specified test)
+- sources/repos/Fission-AI__OpenSpec.md: explore mode reads freely but never writes; answering design questions is never consent, so before the first write it names the files and asks yes or no, and consent covers only that scope (unmeasured)
+- sources/repos/strictdoc-project__strictdoc.md: AGENTS.md names the actions to ask before: deleting files, changing public interfaces, broad refactors; agents stop when instructions and repository conflict (unmeasured)
+- sources/repos/trailofbits__mewt.md: always-applied guidelines name the actions that need asking (migrations; the note also lists deleting todo files) after epistemic rules such as not claiming unverified correctness (unmeasured)
+- sources/repos/superradcompany__microsandbox.md: AGENTS.md tells agents to report backward-compatibility risk with options and wait for direction, never silently adding compatibility layers, migrations or fallback paths (unmeasured)
+- sources/repos/trailofbits__coop.md: AGENTS.md names the boundary-crossing changes that need stop-and-confirm before merge: an outbound URL, listener or egress rule, a new secret forwarded into the guest, a subprocess or host write on tainted data (unmeasured)
+
+### concepts/dry-run-without-the-model.md
+---
+name: Debug the code around the model with a dry run that skips it
+aliases: [model-free dry run, synthetic-output dry run]
+kind: pattern
+parent: null
+theme: harness-engineering
+hubs:
+  - {hub: wasted-model-calls, role: primary}
+relations:
+  - {to: test-model-output-readers-with-real-shapes, type: contrasts, why: "both exercise the code around the model without a live call; that one insists fakes keep real response shapes, this one emits synthetic output to reach the non-model paths"}
+---
+Give an agent workflow a dry-run mode that skips the model step and emits synthetic structured output, so the paths around it (validation, artifacts, publishing) can be exercised and debugged without model spend.
+
+## Implementations
+- sources/repos/langfuse__langfuse.md: new CI agents get a dry-run input that skips the model and emits synthetic structured output, so validation, patch and no-publish paths can be debugged without model spend (unmeasured)
+- sources/repos/thedotmack__claude-mem.md: a media eval harness defaults to dry run with zero model calls and an injected caller; live runs need spend and token bounds, and dry-run or mock success never counts as model qualification (unmeasured)
+- bound: sources/web/arxiv-2601-18827.md: structural agent tests replace the LLM with a scripted object of the same interface, switching to the real model at chosen points; the authors warn that an all-mocked integration test gives no insight into the integration (qualitative evaluation)
+
+### evidence/model-flags-irreversible-action-skip.md
+---
+name: A cheap model flags irreversible actions; the explorer skips them
+kind: technique
+attached_to:
+  - {to: guard-the-boundary-out-of-reach, as: technique}
+---
+Before an exploring agent executes a browser action, a cheap model classifies the target element as critical (irreversible, such as deleting an account or purchasing); critical actions are skipped but still read for information.
+
+## Sources
+- sources/repos/parsaalian__autoe2e.md: AutoE2E prompts.py and infer_utils.py; the classifier is a model, not a rule, and its misses are unmeasured
+
+### evidence/compare-only-where-event-fired.md
+---
+name: Compare event-triggered variants only where the event fired in all
+kind: technique
+attached_to:
+  - {to: ablation-ladder, as: technique}
+---
+When variants differ only after an event, such as a mid-run model switch, compare them only on tasks where the event occurred under every variant, avoiding a survivor bias where easy tasks finish before it.
+
+## Sources
+- notes/items/arxiv-org-abs-2608-24358.md: Sec. 3.3 matched switched subset
+
+### evidence/integrity-rules-checked-on-diff.md
+---
+name: Check diff integrity rules by code, not by a judge
+kind: technique
+attached_to:
+  - {to: deterministic-baseline-first, as: technique}
+---
+Check integrity rules such as no test weakening, no off-scope files and no dependency churn on the diff with code, leaving the model judge only the criteria code cannot decide.
+
+## Sources
+- notes/items/arxiv-org-abs-2601-04171.md: the note's inference from the rubric's Integrity axis; not tested in the paper
+- notes/items/arxiv-org-abs-2605-08366.md: SWE Atlas refactoring runs the suite before and after plus hidden tests, and rejects any change to a test file
+
+### evidence/apply-recorded-actions-after-success.md
+---
+name: Write tools record intents; a trusted service applies them after the run succeeds
+kind: technique
+attached_to:
+  - {to: agent-output-is-hostile-at-copy-out, as: technique}
+---
+Agent write tools only record what the agent intends; a trusted service applies the recorded actions after the run has finished and is known good, one at a time, never reapplying an applied one, so retries resume safely.
+
+## Sources
+- sources/repos/mozilla__bugbug.md: Hackbot docs/hackbot/actions.md and actions_applier.py; the applier skips runs whose status is not succeeded; unmeasured
+
+### evidence/reuse-pass-only-at-identical-inputs.md
+---
+name: Reuse a past pass only when everything it covered is unchanged
+kind: technique
+attached_to:
+  - {to: bind-check-to-hash, as: technique}
+---
+Skip a test only when a passing run exists at a commit where its covered files and tracked files were identical to now; any change to a tracked file, such as a build file, forces every test.
+
+## Sources
+- notes/items/docs-datadoghq-com-tests-test-impact-analysis-setup-javascript.md: Datadog Test Impact Analysis; the server holds past passes and returns the skippable suites
+- notes/items/doi-org-10-1145-2771783-2771784.md: Ekstazi stores each test's touched files with checksums from a run and skips the test while every hash matches; no diff or old revision needed
+- sources/repos/renovatebot__renovate.md: repo study: a stop hook skips its check while a SHA-256 of the base commit, changed files with contents and deleted files matches the last pass; a failed check stores no fingerprint
+
+### evidence/guardrail-down-refuses-every-call.md
+---
+name: "A content-safety guardrail that is down refuses every model call"
+kind: technique
+attached_to:
+  - {to: guard-fails-closed, as: technique}
+---
+Check every model call's prompt before it runs and its answer after. An unsafe verdict, a guardrail that does not answer, or a check that cannot be traced stops the step; an empty guardrail key means down, never off.
+
+## Sources
+- sources/repos/saphan-ai__proven.md: Proven internal/guardrail/wrap.go and ADR-0005; unmeasured
+
+### evidence/feature-switches-with-explain.md
+---
+name: Make every harness feature a named switch with an explain command
+aliases: [bare loop plus switches, harness explain diff]
+kind: technique
+attached_to:
+  - {to: ablation-ladder, as: technique}
+---
+Build the harness as a bare loop where each extra feature is a named switch. An explain command prints the exact first request and diffs two switch sets, and a hash covers code, prompts and switches.
+
+## Sources
+- notes/items/gh-garrytan-g-harness-evals.md: an 800-line harness with 11 switches; a feature that cannot be turned off cannot be measured (unmeasured)
+
+### evidence/probe-served-model-backend.md
+---
+name: Probe the exact served model before each phase
+kind: technique
+attached_to:
+  - {to: record-harness-version, as: technique}
+---
+A preflight check probes the exact model backend the run will use before each phase; the model's own report of its identity or cutoff counts as advisory only.
+
+## Sources
+- notes/items/arxiv-org-abs-2609-11987.md: changed to probe the exact backend after an incident
