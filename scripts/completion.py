@@ -1,7 +1,7 @@
 # completion.py: the trusted completion state of a batch, shared by `./sb batch` (vmerge, fix, audit) and the Atlas build.
 # Revision binding mode, pinned review and final targets, the repair obligations (recomputed, never self-reported) and the
 # final-state check. Read-only: nothing here writes the store.
-import re, os, json, subprocess
+import re, os, json, subprocess, glob
 from store import *
 class GitError(Exception): pass
 def sh(*a, check=True):  # fail closed: a failed command raises (empty output on failure never reads as "nothing changed")
@@ -297,7 +297,7 @@ def batch_status(B):
     the recorded inputs (binding mode, both verifier runs, the pinned target, each original judgment, the merged file,
     the final state and its freshness), not lint or fixgap, which run only in the audit. Never raises: a failed git
     command or unreadable input makes the status unconfirmed. Returns {'scope', 'mode', 'confirmed', 'status', ...}."""
-    scope = 'binding, verifier runs, merged verdicts, final state and freshness (lint and fixgap: audit only)'
+    scope = 'binding, verifier runs, merged verdicts, final state and freshness (lint, fixgap and retrieval packets: run only by ./sb batch audit, not at build)'
     try:
         mode, merr = binding_mode(B)
         if merr: return {'scope': scope, 'mode': None, 'confirmed': False, 'status': merr}
@@ -311,3 +311,126 @@ def batch_status(B):
         return {'scope': scope, 'mode': mode, **fc}
     except (GitError, OSError, ValueError, KeyError) as e:
         return {'scope': scope, 'mode': None, 'confirmed': False, 'status': f'could not be checked: {e}'[:300]}
+
+
+def materialize(C, V):
+    """Write commit C's tree into V byte for byte from its blobs: no export-ignore, export-subst, eol or filter conversion."""
+    ents = []
+    for e in subprocess.run(['git', 'ls-tree', '-r', '-z', '--full-tree', C], cwd=ROOT, capture_output=True).stdout.split(b'\0'):
+        if not e: continue
+        meta, path = e.split(b'\t', 1); mode, kind, sha = meta.split(b' ')
+        if kind == b'blob': ents.append((mode, sha, path.decode()))
+        elif kind == b'commit': os.makedirs(os.path.join(V, path.decode()), exist_ok=True)  # a submodule: an empty folder, as in a checkout
+    cat = subprocess.run(['git', 'cat-file', '--batch'], cwd=ROOT, input=b''.join(sha + b'\n' for _, sha, _ in ents), capture_output=True)
+    if cat.returncode: return False
+    buf, i = cat.stdout, 0
+    for mode, sha, path in ents:
+        j = buf.index(b'\n', i); size = int(buf[i:j].split(b' ')[2]); data = buf[j + 1:j + 1 + size]; i = j + 1 + size + 1
+        f = os.path.join(V, path); os.makedirs(os.path.dirname(f), exist_ok=True)
+        if mode == b'120000': os.symlink(data.decode(), f)
+        else:
+            open(f, 'wb').write(data)
+            if mode == b'100755': os.chmod(f, 0o755)
+    return True
+
+
+# --- retrieval packets (VERIFY.md attachment and duplicate lens). For each new, refine, partial or attach line of B at
+# the pinned review target S: the item(s) the line created or changed, the actual `./sb find` output on each item's
+# statement (S's own find.py, run on a blob-exact copy of S), and the full text at S of every candidate it lists.
+# Written by `./sb batch retrieval B` to review/retrieval/B/; the audit recomputes every packet at S and compares.
+# A packet records what retrieval returned and what material was supplied; it does not prove a verifier read it.
+RET_ACTIONS = ('new', 'refine', 'partial', 'attach')
+
+def retrieval_mode(B):
+    """('packets-v1' | 'exempt', None) or (None, why), from the manifest runs/B.json AT THE PINNED REVIEW TARGET. A
+    snapshot-v1 batch must declare retrieval packets-v1 there, or be listed in runs/retrieval-exempt.json; anything else
+    (missing, misspelt, unknown version) fails closed."""
+    try: ex = set(json.load(open(P('runs', 'retrieval-exempt.json'))))
+    except (OSError, ValueError): ex = set()
+    if B in ex: return 'exempt', None
+    t = target(B)
+    if not t: return None, 'no pinned review target'
+    raw = sh('git', 'show', f'{t["snapshot"]}:runs/{B}.json', check=False)
+    try: m = json.loads(raw.stdout) if raw.returncode == 0 else None
+    except ValueError: m = None
+    if not isinstance(m, dict): return None, f'no readable runs/{B}.json at the pinned target'
+    if m.get('retrieval') == 'packets-v1': return 'packets-v1', None
+    return None, f'runs/{B}.json at the pinned target declares retrieval {m.get("retrieval")!r}; a snapshot-v1 batch needs packets-v1 (or an entry in runs/retrieval-exempt.json)'
+
+def _rows(path):
+    out = []
+    for n, l in enumerate(open(path), 1):
+        if not l.strip(): continue
+        try: r = json.loads(l)
+        except ValueError: continue
+        if isinstance(r, dict): out.append((n, r))
+    return out
+
+def _fm(path):
+    import yaml
+    parts = open(path).read().split('---', 2)
+    if len(parts) < 3: return {}, ''
+    try: fm = yaml.safe_load(parts[1]) or {}
+    except yaml.YAMLError: fm = {}
+    return (fm if isinstance(fm, dict) else {}), parts[2]
+
+def retrieval_items(B, snap):
+    """[(log line number at S, row, [item paths])] for B's lines that need retrieval evidence. An attach line names either
+    the evidence item (concept = evidence slug) or the idea it was attached to (concept = idea slug: the items are the
+    evidence files at S attached to that idea whose History records batch B and whose Sources cite the line's source)."""
+    out = []
+    for n, r in _rows(os.path.join(snap, 'log.jsonl')):
+        if r.get('batch') != B or r.get('action') not in RET_ACTIONS or not r.get('concept'): continue
+        c = r['concept']; items = []
+        if r['action'] == 'attach' and not os.path.exists(os.path.join(snap, 'evidence', c + '.md')):
+            for f in sorted(glob.glob(os.path.join(snap, 'evidence', '*.md'))):
+                fm, body = _fm(f)
+                if any(isinstance(a, dict) and a.get('to') == c for a in fm.get('attached_to') or []) \
+                   and re.search(rf'^- \S+ {re.escape(B)}: ', body, re.M) and r.get('source') and r['source'] in body:
+                    items.append(os.path.relpath(f, snap))
+        else:
+            for k in ('concepts', 'evidence'):
+                if os.path.exists(os.path.join(snap, k, c + '.md')): items.append(f'{k}/{c}.md')
+        out.append((n, r, items))
+    return out
+
+def _statement(path):
+    return _fm(path)[1].strip().split('\n## ')[0].strip()
+
+def retrieval_packets(B, S):
+    """({name: text} for every packet B needs at S, [problems]); a line with no identifiable item is a problem."""
+    import tempfile, shutil
+    snap = tempfile.mkdtemp(prefix=f'sb-snap-{S[:8]}-', dir=os.environ.get('TMPDIR')); packets, probs = {}, []
+    try:
+        if not materialize(S, snap): raise GitError(f'could not materialize {S[:12]}')
+        for n, r, items in retrieval_items(B, snap):
+            if not items: probs.append(f'log line {n} ({r["action"]} {r["concept"]}): no item it created or changed was found at {S[:12]}'); continue
+            for it in items:
+                q = _statement(os.path.join(snap, it))
+                fo = subprocess.run(['uv', 'run', '-q', '--offline', '--with', 'pyyaml', 'python', os.path.join(snap, 'scripts', 'find.py'), q, '-n', '8'],
+                                    cwd=snap, capture_output=True, text=True, env={**os.environ, 'SB_ROOT': snap})
+                if fo.returncode: probs.append(f'log line {n}: find failed on {it}'); continue
+                texts = []
+                for c in dict.fromkeys(re.findall(r'^\s*[\d.]+ ([a-z0-9-]+)', fo.stdout, re.M)):
+                    for k in ('concepts', 'evidence'):
+                        p = os.path.join(snap, k, c + '.md')
+                        if os.path.exists(p): texts.append(f'### {k}/{c}.md\n' + open(p).read().split('\n## History')[0].rstrip()); break
+                packets[f'L{n}-{os.path.basename(it)[:-3]}.txt'] = (
+                    f'# retrieval packet: batch {B}, log line {n} ({r["action"]} {r["concept"]}), item {it}\n# snapshot {S}\n'
+                    f'# ./sb find "<item statement>" -n 8, with scripts/find.py at the snapshot. Material supplied to verifiers; not proof they read it.\n'
+                    f'# query: {q}\n\n## find output\n{fo.stdout.rstrip()}\n\n## candidate text at the snapshot ({len(texts)})\n' + '\n\n'.join(texts) + '\n')
+    finally: shutil.rmtree(snap, ignore_errors=True)
+    return packets, probs
+
+def retrieval_check(B):
+    """Recompute B's packets at the pinned review target and compare with review/retrieval/B/ byte for byte."""
+    t = target(B)
+    if not t: return ['no pinned review target']
+    try: want, probs = retrieval_packets(B, t['snapshot'])
+    except GitError as e: return [str(e)]
+    d = P('review', 'retrieval', B)
+    for name, text in want.items():
+        f = os.path.join(d, name)
+        if not os.path.exists(f): probs.append(f'missing packet {name}')
+        elif open(f).read() != text: probs.append(f'packet {name} differs from find at the pinned target')
+    return probs

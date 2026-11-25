@@ -59,7 +59,10 @@ class Coverage:
         s = self.ag.get(key)
         if not s: return None
         match = s.get('statement') == statement
-        applying = (s.get('state') == 'agreed' and not match and any(
+        # only a proposal the Atlas can see counts: its concept is a live idea and its 'before' is that idea's current text
+        # (build.py keeps exactly these); a proposal filed for a former idea never makes a demoted item agreed
+        eligible = slug is not None and (self.items.get(slug) or {}).get('kind') == 'idea'
+        applying = (eligible and s.get('state') == 'agreed' and not match and any(
             p.get('concept') == slug and (self.decided.get(p['id']) or self.decided.get(p['id'].replace('@', '__')) or {}).get('decision') == 'accepted'
             and p.get('after') == s.get('statement') and p.get('before') == statement for p in self.proposals))
         state = s.get('state') if match or s.get('state') != 'agreed' else ('agreed' if applying else 'reworded')

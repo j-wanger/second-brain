@@ -10,6 +10,10 @@ const by = m => async (p, o) => { const l = o.label; for (const [k, val] of Obje
 const cases = [
   ['all agents return nothing', async () => null, r => r.ok === false && /resolver/.test(r.stopReason)],
   ['resolver returns no full snapshot hash', by({ resolve: { ...ok, snapshot: 'abc' } }), r => r.ok === false && /snapshot/.test(r.stopReason)],
+  ['resolver reports new ideas: stop before verification (placement is by hand, not automated)', async (p, o) => o.label.startsWith('resolve') ? { ...ok, new_ideas: ['a-new-idea'] } : o.label.startsWith('verify') ? (() => { throw new Error('verifier ran') })() : null,
+    r => r.ok === false && r.status === 'needs-placement' && r.new_ideas[0] === 'a-new-idea' && /retarget/.test(r.next)],
+  ['verifier prompts point at the retrieval packets as supplied material', async (p, o) => { if (o.label.startsWith('verify')) globalThis.__vp = p; return o.label.startsWith('resolve') ? ok : null },
+    r => /review\/retrieval\/bT\//.test(globalThis.__vp || '')],
   ['resolver reports lint failure', by({ resolve: { ...ok, lint_ok: false } }), r => r.ok === false && /lint/.test(r.stopReason)],
   ['one verifier missing', by({ resolve: ok, 'verify bT #1': v, 'verify bT #2': null, fix: ok }), r => r.ok === false && /verifier run\(s\) returned nothing: 2/.test(r.stopReason)],
   ['both verifiers missing', by({ resolve: ok, fix: ok }), r => r.ok === false && /1, 2/.test(r.stopReason)],

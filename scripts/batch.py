@@ -53,25 +53,6 @@ def preflight(dest, avoid=None):  # the destination must be checked out, with no
     if sh('git', 'status', '--porcelain', '--untracked-files=no').stdout.strip():
         sys.exit(f'merge: tracked files have uncommitted changes; commit or stash them first ({d} is unchanged)')
     return dest
-def materialize(C, V):
-    """Write commit C's tree into V byte for byte from its blobs: no export-ignore, export-subst, eol or filter conversion."""
-    ents = []
-    for e in subprocess.run(['git', 'ls-tree', '-r', '-z', '--full-tree', C], cwd=ROOT, capture_output=True).stdout.split(b'\0'):
-        if not e: continue
-        meta, path = e.split(b'\t', 1); mode, kind, sha = meta.split(b' ')
-        if kind == b'blob': ents.append((mode, sha, path.decode()))
-        elif kind == b'commit': os.makedirs(os.path.join(V, path.decode()), exist_ok=True)  # a submodule: an empty folder, as in a checkout
-    cat = subprocess.run(['git', 'cat-file', '--batch'], cwd=ROOT, input=b''.join(sha + b'\n' for _, sha, _ in ents), capture_output=True)
-    if cat.returncode: return False
-    buf, i = cat.stdout, 0
-    for mode, sha, path in ents:
-        j = buf.index(b'\n', i); size = int(buf[i:j].split(b' ')[2]); data = buf[j + 1:j + 1 + size]; i = j + 1 + size + 1
-        f = os.path.join(V, path); os.makedirs(os.path.dirname(f), exist_ok=True)
-        if mode == b'120000': os.symlink(data.decode(), f)
-        else:
-            open(f, 'wb').write(data)
-            if mode == b'100755': os.chmod(f, 0o755)
-    return True
 def promote(C, old, main_ref, res):
     """Validate commit C's exact tree, then move main_ref from old to C by compare-and-swap. Returns None or why it refused."""
     tree = sh('git', 'rev-parse', f'{C}^{{tree}}').stdout.strip()
@@ -210,7 +191,7 @@ if cmd == 'open':
     m = {'batch': B, 'created': '2026-11-16', 'process': f'PROCESS.md sha256:{harness["PROCESS.md"]}; EXTRACT.md two-stage',
          'harness': {'mode': os.environ.get('SB_MODE', 'lanes'), 'model': os.environ.get('SB_MODEL', 'claude-opus-5-5 (inherited)'), 'sha256': harness},
          'selection': 'remaining coverage.jsonl notes, verdict not skip, ordered by relevance then verdict',
-         'start_commit': sh('git', 'rev-parse', 'HEAD').stdout.strip(), 'binding': 'snapshot-v1', 'sources': srcs}
+         'start_commit': sh('git', 'rev-parse', 'HEAD').stdout.strip(), 'binding': 'snapshot-v1', 'retrieval': 'packets-v1', 'sources': srcs}
     json.dump(m, open(mp, 'w'), indent=1); open(mp, 'a').write('\n')
     print(B, 'opened at', commit([f'runs/{B}.json'], f'{B}: preregister {len(srcs)} sources'))
 elif cmd == 'close':
@@ -486,6 +467,12 @@ elif cmd == 'merge-resume':  # ./sb batch merge-resume CANDIDATE: validate and p
     merged = [l[len('merge lane '):] for l in sh('git', 'log', '--format=%s', f'{old}..{C}').stdout.split('\n') if l.startswith('merge lane ')]
     res = {'resumed': cand, 'merged': merged, 'base': old, 'candidate': cand, 'candidate_commit': C}
     finish(res, promote(C, old, main_ref, res), main_ref, cand, merged, old)
+elif cmd == 'retrieval':  # ./sb batch retrieval B: write review/retrieval/B/ packets at the pinned review target (after close)
+    t = target(B)
+    if not t: sys.exit(f'retrieval: {B} has no pinned review target (run ./sb batch close {B} first)')
+    pk, probs = retrieval_packets(B, t['snapshot']); d = P('review', 'retrieval', B); os.makedirs(d, exist_ok=True)
+    for name, text in pk.items(): open(os.path.join(d, name), 'w').write(text)
+    print(json.dumps({'ok': not probs, 'snapshot': t['snapshot'], 'packets': sorted(pk), 'problems': probs}, indent=1)); sys.exit(1 if probs else 0)
 elif cmd == 'audit':  # ./sb batch audit B: the trusted check after an ingest workflow, in place of agents' reported commit/lint_ok
     ck = {}
     ing = commit_with(f'{B}: ingest'); ck['ingest_commit'] = {'ok': bool(ing), 'commit': ing[0][:12] if ing else None}
@@ -497,6 +484,12 @@ elif cmd == 'audit':  # ./sb batch audit B: the trusted check after an ingest wo
         if S: sp += validate_runs(runs, mat, S) + merged_check(B, runs, mat, S)
         t = target(B); ck['revision_binding'] = {'ok': not sp, 'snapshot': S, 'target_version': (t or {}).get('version'), 'problems': sp}
     else: ck['revision_binding'] = {'ok': True, 'binding': 'legacy: not checked (known legacy batch, opened before revision binding)'}
+    if mode == 'snapshot-v1':  # required retrieval evidence (VERIFY.md attachment lens); fail closed on the pinned manifest
+        rmode, rerr = retrieval_mode(B)
+        if rerr: ck['retrieval'] = {'ok': False, 'problems': [rerr]}
+        elif rmode == 'exempt': ck['retrieval'] = {'ok': True, 'status': 'exempt: listed in runs/retrieval-exempt.json'}
+        else:
+            rp = retrieval_check(B); ck['retrieval'] = {'ok': not rp, 'problems': rp, 'scope': 'find output and candidate text recomputed at the pinned target: material supplied, not proof a verifier read it'}
     vf = P('review', f'verify-{B}.jsonl'); ok = os.path.exists(vf)
     if ok:
         try: vl = [json.loads(l) for l in open(vf) if l.strip()]; ok = bool(vl) or not mat

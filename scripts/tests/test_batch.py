@@ -21,6 +21,7 @@ def repo(log):
     for n, src in STUBS.items(): open(os.path.join(T, 'scripts', n + '.py'), 'w').write(src)
     open(os.path.join(T, 'log.jsonl'), 'w').write(''.join(json.dumps(x) + '\n' for x in log))
     json.dump(['bX', 'bY', 'bZ'], open(os.path.join(T, 'runs', 'legacy-binding.json'), 'w'))  # explicit legacy ids for the fixture
+    json.dump(['bS', 'b191'], open(os.path.join(T, 'runs', 'retrieval-exempt.json'), 'w'))  # binding/completion fixtures exempt from retrieval packets, explicitly
     git(T, 'init', '-q', '-b', 'main'); git(T, 'add', '-A'); git(T, 'commit', '-qm', 'init')
     return T
 def git(T, *a): return subprocess.run(['git', *a], cwd=T, capture_output=True, text=True, env=ENV)
@@ -475,7 +476,7 @@ def status(T):
     except (ValueError, IndexError): return {'_err': r.stderr[-300:]}
 T, snap, fx = fixed_bound(); F = fx.get('final_snapshot', ''); final_rows(T, resolved(F, IDS))
 st = status(T)
-check('batch_status: a valid repaired batch is confirmed, with its scope stated', st.get('confirmed') is True and 'lint and fixgap: audit only' in st.get('scope', ''), None)
+check('batch_status: a valid repaired batch is confirmed, with its scope stated', st.get('confirmed') is True and 'lint, fixgap and retrieval packets: run only by ./sb batch audit, not at build' in st.get('scope', ''), None)
 vf = os.path.join(T, 'review', 'verify-bS.jsonl'); good = open(vf).read()
 open(vf, 'w').write(good.replace('"wrong"', '"correct"', 1)); st = status(T)
 check('batch_status: a merged file that disagrees with the runs is not confirmed, even though final_check alone reads it', st.get('confirmed') is False and 'do not pass' in st.get('status', ''), None)
@@ -585,6 +586,60 @@ git(T, 'reset', '-q', 'unrelated.txt'); r = batch(T, 'pull', X)
 check('pull: once unstaged, the pull runs and leaves the untracked file out of its commit', r.returncode == 0 and 'unrelated.txt' not in git(T, 'show', '--name-only', '--format=', 'HEAD').stdout and os.path.exists(os.path.join(T, 'unrelated.txt')), r)
 git(T, 'rm', '-q', 'consumption/agreed.json'); answer(X, 'a', at='2026-11-28T00:00:00Z'); manifest(X); r = batch(T, 'pull', X)
 check('pull: a staged deletion of an owned file refuses too', r.returncode != 0 and 'already staged' in r.stdout, r)
+shutil.rmtree(T, ignore_errors=True)
+# retrieval packets (A5): real find.py at the pinned target; the audit recomputes them; an edited, missing or stale packet fails
+def ret_repo():
+    T = repo([{'batch': 'b0', 'action': 'none'}]); shutil.copy(os.path.join(SCRIPTS, 'find.py'), os.path.join(T, 'scripts', 'find.py'))
+    os.makedirs(os.path.join(T, 'concepts')); os.makedirs(os.path.join(T, 'evidence'))
+    idea = lambda s, st: open(os.path.join(T, 'concepts', s + '.md'), 'w').write(f'---\nname: {s}\n---\n{st}\n\n## History\n- 2026-11-01 b0: created\n')
+    idea('cache-the-plan', 'Cache the agent plan between runs so it is not rebuilt.'); idea('verify-before-merge', 'Verify every change before it merges into main.')
+    json.dump({'batch': 'bR', 'binding': 'snapshot-v1', 'retrieval': 'packets-v1', 'sources': []}, open(os.path.join(T, 'runs', 'bR.json'), 'w'))
+    git(T, 'add', '-A'); git(T, 'commit', '-qm', 'bR: preregister')
+    idea('plan-reuse-saves-tokens', 'Reusing a cached plan saves tokens across agent runs.')
+    open(os.path.join(T, 'evidence', 'cached-plan-cut-cost.md'), 'w').write('---\nname: cached plan cut cost\nkind: finding\nattached_to:\n  - {to: cache-the-plan, as: evidence+}\n---\nIn one run, a cached plan cut cost by a third.\n\n## Sources\n- sources/web/x.md: one run\n\n## History\n- 2026-11-25 bR: created from x\n')
+    open(os.path.join(T, 'log.jsonl'), 'a').write(json.dumps({'batch': 'bR', 'source': 'sources/web/x.md', 'action': 'new', 'concept': 'plan-reuse-saves-tokens'}) + '\n'
+        + json.dumps({'batch': 'bR', 'source': 'sources/web/x.md', 'action': 'attach', 'concept': 'cache-the-plan'}) + '\n' + json.dumps({'batch': 'bR', 'source': 'sources/web/x.md', 'action': 'none', 'concept': None}) + '\n')
+    r = batch(T, 'close', 'bR', 'report')
+    return T, r
+T, rc = ret_repo(); r = batch(T, 'retrieval', 'bR'); out = last_json(r); d = os.path.join(T, 'review', 'retrieval', 'bR')
+pk = sorted(os.listdir(d)) if os.path.isdir(d) else []
+txt = open(os.path.join(d, pk[0])).read() if pk else ''
+check('retrieval: one packet per new/attach item (the new idea; the evidence the attach line created), none for a none line',
+      r.returncode == 0 and pk == ['L2-plan-reuse-saves-tokens.txt', 'L3-cached-plan-cut-cost.txt'], r)
+check('retrieval: a packet holds the snapshot, the query, real find output and the full candidate text at the snapshot',
+      out.get('snapshot', 'x') in txt and '## find output' in txt and 'cache-the-plan' in txt and '### concepts/cache-the-plan.md' in txt and 'Cache the agent plan between runs' in txt)
+a = batch(T, 'audit', 'bR'); ret = (json.loads(a.stdout) if a.stdout.strip() else {}).get('checks', {}).get('retrieval', {})
+check('retrieval: the audit recomputes the packets at the pinned target and accepts matching ones', ret.get('ok') is True, a)
+open(os.path.join(d, pk[0]), 'a').write('\nI read this.\n')
+a = batch(T, 'audit', 'bR'); ret = (json.loads(a.stdout) if a.stdout.strip() else {}).get('checks', {}).get('retrieval', {})
+check('retrieval: an edited packet fails the audit', ret.get('ok') is False and any('differs' in p for p in ret.get('problems', [])), a)
+os.remove(os.path.join(d, pk[0])); os.remove(os.path.join(d, pk[1]))
+a = batch(T, 'audit', 'bR'); ret = (json.loads(a.stdout) if a.stdout.strip() else {}).get('checks', {}).get('retrieval', {})
+check('retrieval: missing packets fail the audit (a batch opened with retrieval packets-v1 must supply them)', ret.get('ok') is False and sum('missing packet' in p for p in ret.get('problems', [])) == 2 and a.returncode != 0, a)
+shutil.rmtree(T, ignore_errors=True)
+def ret_mode(field):
+    T, _ = ret_repo() if field == 'packets-v1' else (None, None)
+    if T: return T
+    T = repo([{'batch': 'b0', 'action': 'none'}]); m = {'batch': 'bQ', 'binding': 'snapshot-v1', 'sources': []}
+    if field is not None: m['retrieval'] = field
+    json.dump(m, open(os.path.join(T, 'runs', 'bQ.json'), 'w')); git(T, 'add', '-A'); git(T, 'commit', '-qm', 'bQ: preregister')
+    open(os.path.join(T, 'log.jsonl'), 'a').write(json.dumps({'batch': 'bQ', 'action': 'none', 'concept': None}) + '\n'); batch(T, 'close', 'bQ', 'report')
+    return T
+for field, name in ((None, 'missing'), ('packets-v2', 'unknown version'), ('packet-v1', 'misspelt')):
+    T = ret_mode(field); a = batch(T, 'audit', 'bQ'); ret = (json.loads(a.stdout) if a.stdout.strip() else {}).get('checks', {}).get('retrieval', {})
+    check(f'retrieval: a snapshot-v1 batch whose pinned manifest has a {name} retrieval field fails closed', ret.get('ok') is False and a.returncode != 0, a)
+    shutil.rmtree(T, ignore_errors=True)
+T = ret_mode(None)
+json.dump({'batch': 'bQ', 'binding': 'snapshot-v1', 'retrieval': 'packets-v1', 'sources': []}, open(os.path.join(T, 'runs', 'bQ.json'), 'w'))
+a = batch(T, 'audit', 'bQ'); ret = (json.loads(a.stdout) if a.stdout.strip() else {}).get('checks', {}).get('retrieval', {})
+check('retrieval: editing the working-tree manifest after the pin does not change the requirement (the pinned manifest decides)', ret.get('ok') is False, a)
+shutil.rmtree(T, ignore_errors=True)
+T, _ = ret_repo()
+open(os.path.join(T, 'log.jsonl'), 'a').write('{"batch":"bR","source":"sources/web/x.md","action":"attach","concept":"cached-plan-cut-cost"}\n')
+git(T, 'add', '-A'); git(T, 'commit', '-qm', 'compact line'); rt = batch(T, 'retarget', 'bR', head(T), 'a compact attach line added after close')
+check('retrieval: retarget to the commit with the compact line succeeds', rt.returncode == 0, rt)
+r = batch(T, 'retrieval', 'bR'); pk = sorted(os.listdir(os.path.join(T, 'review', 'retrieval', 'bR')))
+check('retrieval: compact JSON rows count, and an attach line naming the evidence slug gets its packet', r.returncode == 0 and 'L5-cached-plan-cut-cost.txt' in pk, r)
 shutil.rmtree(T, ignore_errors=True)
 # r12 #3: an unsupported or missing binding fails closed; it never downgrades a new batch to legacy
 T, pre, snap = bound_repo()

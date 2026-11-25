@@ -33,4 +33,8 @@ c = cv({'idea-a': {'state': 'agreed', 'statement': 'A says, reworded'}}, proposa
 check('an accepted rewording not yet applied stays agreed (applying), as in the Atlas', c.of('idea-a')['effective'] == 'agreed' and c.of('idea-a')['direct']['applying'] is True)
 c = cv({'decision:mem~2': {'state': 'agreed', 'statement': 'Decision text v1'}})
 check('only the canonical key decision:<theme>/<n> counts; a raw database id with ~ is not a sign-off', c.of('idea-a')['effective'] == 'proposed')
+P2 = [{'id': 'tech-c@b9', 'concept': 'tech-c', 'before': 'do', 'after': 'do, reworded'}]
+c = cv({'tech-c': {'state': 'agreed', 'statement': 'do, reworded'}}, proposals=P2, decided={'tech-c__b9': {'decision': 'accepted'}})
+check('R21: an accepted proposal for a slug that is no longer a live idea (a demoted technique) does not make it agreed; it reads reworded',
+      c.of('tech-c')['effective'] == 'reworded' and c.of('tech-c')['direct']['applying'] is False)
 print(f'{sum(res)}/{len(res)} cases pass'); sys.exit(0 if all(res) else 1)
