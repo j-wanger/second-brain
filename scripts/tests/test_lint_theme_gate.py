@@ -14,8 +14,8 @@ ag = json.load(open(os.path.join(T, 'consumption', 'agreed.json')))
 th = open(os.path.join(T, 'themes', 'agent-boundaries.md')).read()
 uncited = 'controls-follow-cost-level'
 check('fixture: an agreed idea its theme does not cite', ag.get(uncited, {}).get('state') == 'agreed' and f'[[{uncited}]]' not in th)
-out = lint().stdout
-check('an agreed idea its theme does not cite is not a lint error', 'is not cited' not in out and 'shown only through its limits' not in out, [l for l in out.split('\n') if 'cited' in l][:3])
+r0 = lint(); out = r0.stdout
+check('an agreed idea its theme does not cite is not a lint error: lint exits 0, with neither removed gate message', r0.returncode == 0 and 'is not cited' not in out and 'shown only through its limits' not in out and 'lint: 0 errors' in out, (r0.returncode, out[-300:], r0.stderr[-300:]))
 open(os.path.join(T, 'themes', 'agent-boundaries.md'), 'w').write(th.replace('\n## ', '\nSee [[no-such-item-anywhere]].\n\n## ', 1))
 out = lint()
 check('a theme link to a missing item is still an error', out.returncode != 0 and '[[no-such-item-anywhere]] is not a live idea or evidence item' in out.stdout, out.stdout[-400:])
