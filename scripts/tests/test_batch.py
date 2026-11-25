@@ -492,7 +492,7 @@ batch(T, 'fix', 'bS', 'nothing to fix'); r, out, c = completion(T)
 check('unclear original: a no-op repair reports the original judgment as still unclear, never as confirmed correct',
       c.get('unresolved_original') == ['line-2'] and 'still unclear (not confirmed correct)' in c.get('status', '') and 'none were needed' in c.get('status', ''), r)
 shutil.rmtree(T, ignore_errors=True)
-# owner answers to question cards: pulled into an append-only ledger and owner sources; replay-idempotent; changes and withdrawals honest
+# owner answers to question cards: append-only ledger plus flat owner sources; replay-idempotent; honest changes and withdrawals
 def answers_repo():
     T = repo([{'batch': 'b0', 'action': 'none'}]); os.makedirs(os.path.join(T, 'consumption'))
     json.dump({'questions': [{'id': 'scope-of-decision-signoff', 'question': 'Q?', 'options': [{'key': 'a', 'label': 'Keep'}, {'key': 'b', 'label': 'Bind it'}]}]},
@@ -501,28 +501,79 @@ def answers_repo():
     X = os.path.join(T, 'export'); os.makedirs(os.path.join(X, 'state')); os.makedirs(os.path.join(X, 'proposals'))
     json.dump({'state': 'agreed', 'statement': 'an idea', 'at': '2026-11-20T00:00:00Z'}, open(os.path.join(X, 'state', 'some-idea.json'), 'w'))
     return T, X
-def answer(X, key, note='', at='2026-11-25T10:00:00Z'):
+def manifest(X, complete=True):
+    n = len(glob.glob(os.path.join(X, 'state', '*.json')))
+    json.dump({'complete': complete, 'state_documents': n, 'proposals_documents': len(glob.glob(os.path.join(X, 'proposals', '*.json'))), 'source': 'fixture'}, open(os.path.join(X, 'export.json'), 'w'))
+def answer(X, key, note='', at='2026-11-25T10:00:00Z', card=None):
     f = os.path.join(X, 'state', 'q:scope-of-decision-signoff.json')
     if key is None: os.path.exists(f) and os.remove(f)
-    else: json.dump({'answer': key, 'note': note, 'at': at, 'by': 'u_fixture'}, open(f, 'w'))
+    else: json.dump({'answer': key, 'note': note, 'at': at, 'by': 'u_fixture', **({'card': card} if card else {})}, open(f, 'w'))
 def ledger(T):
     f = os.path.join(T, 'review', 'owner-answers.jsonl'); return [json.loads(l) for l in open(f)] if os.path.exists(f) else []
-T, X = answers_repo(); answer(X, 'b', 'my note')
-r = batch(T, 'pull', X); L = ledger(T)
-src = L[0].get('source') if L else ''
-check('answers: a pulled answer is recorded with its option meaning, note, time, attribution and an owner source',
-      r.returncode == 0 and len(L) == 1 and L[0]['event'] == 'answered' and L[0]['option'] == 'Bind it' and L[0]['note'] == 'my note' and L[0]['by'] == 'u_fixture'
-      and git(T, 'cat-file', '-e', f'HEAD:{src}').returncode == 0 and 'Bind it' in open(os.path.join(T, src)).read(), r)
+import glob, re as _re
+OWNER_SRC = _re.compile(r'sources/owner/[\w.-]+\.md$')  # the flat pattern store.Doc.sources and showcase.py recognize
+T, X = answers_repo(); answer(X, 'b', 'my note'); manifest(X)
+r = batch(T, 'pull', X); L = ledger(T); src = L[0].get('source', '') if L else ''
+check('answers: a pulled answer is recorded with option, note, time, attribution and a flat owner source',
+      r.returncode == 0 and len(L) == 1 and L[0]['event'] == 'answered' and L[0]['note'] == 'my note' and L[0]['by'] == 'u_fixture'
+      and OWNER_SRC.match(src) and git(T, 'cat-file', '-e', f'HEAD:{src}').returncode == 0, r)
+check('answers: without a card snapshot, the option wording is labelled as the current card, not the owner\'s wording at answer time',
+      L and L[0]['option'] == 'Bind it' and 'wording at answer time unavailable' in L[0]['option_meaning_from'] and 'wording at answer time unavailable' in open(os.path.join(T, src)).read())
 check('answers: the ordinary sign-off is still cached', json.load(open(os.path.join(T, 'consumption', 'agreed.json'))).get('some-idea', {}).get('state') == 'agreed')
 r = batch(T, 'pull', X)
 check('answers: replaying the same export appends nothing', r.returncode == 0 and len(ledger(T)) == 1, r)
-answer(X, 'a', 'changed my mind', at='2026-11-26T09:00:00Z'); r = batch(T, 'pull', X); L = ledger(T)
-check('answers: a changed answer is a new "changed" event; the first record stays', len(L) == 2 and L[1]['event'] == 'changed' and L[1]['option'] == 'Keep' and L[0]['answer'] == 'b', r)
-answer(X, None); r = batch(T, 'pull', X); L = ledger(T)
-check('answers: a removed answer is recorded as withdrawn, and replaying the withdrawal appends nothing', len(L) == 3 and L[2]['event'] == 'withdrawn' and (batch(T, 'pull', X), len(ledger(T)))[1] == 3, r)
-answer(X, 'z'); r = batch(T, 'pull', X); L = ledger(T)
-check('answers: an answer key that is not a card option is recorded and flagged, not dropped', L[-1]['event'] == 'answered' and L[-1]['known_option'] is False, r)
+answer(X, 'b', 'note two', at='2026-11-25T10:00:05Z'); batch(T, 'pull', X); answer(X, 'b', 'note three', at='2026-11-25T10:00:05Z'); r = batch(T, 'pull', X); L = ledger(T)
+check('answers (r19 #1): two note changes in the same second get distinct sources, each holding its own note',
+      len(L) == 3 and L[1]['source'] != L[2]['source'] and 'note two' in open(os.path.join(T, L[1]['source'])).read() and 'note three' in open(os.path.join(T, L[2]['source'])).read(), r)
+answer(X, None); manifest(X); r = batch(T, 'pull', X); L = ledger(T)
+check('answers: absence from a complete export is a withdrawal; replaying it appends nothing', L[-1]['event'] == 'withdrawn' and len(L) == 4 and (batch(T, 'pull', X), len(ledger(T)))[1] == 4, r)
+answer(X, 'a', at='2026-11-25T11:00:00Z'); manifest(X); batch(T, 'pull', X); answer(X, None); manifest(X); r = batch(T, 'pull', X); L = ledger(T)
+check('answers (r19 #1): withdraw, re-answer, withdraw again on one day: every event has its own source', len({e['source'] for e in L}) == len(L) == 6, r)
+shutil.rmtree(T, ignore_errors=True)
+T, X = answers_repo(); answer(X, 'b'); manifest(X); batch(T, 'pull', X)
+agreed0 = open(os.path.join(T, 'consumption', 'agreed.json')).read()
+answer(X, None); os.remove(os.path.join(X, 'state', 'some-idea.json')); r = batch(T, 'pull', X); out = last_json(r)
+check('pull: without a manifest for the new export it refuses and changes nothing (no cache, ledger or source change)',
+      r.returncode != 0 and out.get('changed') == 'nothing' and len(ledger(T)) == 1 and open(os.path.join(T, 'consumption', 'agreed.json')).read() == agreed0, r)
+os.remove(os.path.join(X, 'export.json')); r = batch(T, 'pull', X)
+check('pull: an export with no manifest at all is refused', r.returncode != 0, r)
+manifest(X, complete=False); r = batch(T, 'pull', X)
+check('pull: a manifest that says incomplete is refused; the direct sign-off and the answer stand',
+      r.returncode != 0 and 'some-idea' in json.load(open(os.path.join(T, 'consumption', 'agreed.json'))) and len(ledger(T)) == 1, r)
+manifest(X); json.dump({'state': 'agreed', 'statement': 'extra'}, open(os.path.join(X, 'state', 'late.json'), 'w')); r = batch(T, 'pull', X)
+check('pull: a state count that does not match the manifest is refused', r.returncode != 0 and 'does not match' in r.stdout, r)
+shutil.rmtree(T, ignore_errors=True)
+T, X = answers_repo()
+answer(X, 'b', card={'question': 'Q as shown then', 'option': 'Bind it (wording then)', 'options': [{'key': 'b', 'label': 'Bind it (wording then)'}]}); manifest(X)
+r = batch(T, 'pull', X); L = ledger(T)
+check('answers (r19 #4): a card snapshot in the answer record is the option meaning, and it says so',
+      L and L[0]['option'] == 'Bind it (wording then)' and L[0]['question'] == 'Q as shown then' and L[0]['option_meaning_from'].startswith('answer record'), r)
+answer(X, 'z', at='2026-11-26T00:00:00Z'); manifest(X); r = batch(T, 'pull', X); L = ledger(T)
+check('answers: an answer key that is not a card option is recorded and flagged, not dropped', L[-1]['event'] == 'changed' and L[-1]['known_option'] is False, r)
 check('answers: no concept or signed statement file was edited by answers', git(T, 'log', '--format=%s', '--', 'concepts').stdout.strip() == '')
+shutil.rmtree(T, ignore_errors=True)
+# decision sign-offs: the db id encodes '/' as '~'; pull restores the canonical decision:<theme>/<n> key and counts it
+T, X = answers_repo()
+json.dump({'state': 'agreed', 'statement': 'Decision text as signed', 'at': '2026-11-25T12:00:00Z'}, open(os.path.join(X, 'state', 'decision:agent-memory~2.json'), 'w'))
+manifest(X); r = batch(T, 'pull', X); ag = json.load(open(os.path.join(T, 'consumption', 'agreed.json')))
+check("pull: a decision sign-off exported as decision:agent-memory~2 is cached under its canonical key decision:agent-memory/2, with its signed text",
+      r.returncode == 0 and ag.get('decision:agent-memory/2', {}).get('statement') == 'Decision text as signed' and 'decision:agent-memory~2' not in ag and len(ag) == 2, r)
+shutil.rmtree(T, ignore_errors=True)
+# pull stages only what it wrote: unrelated store drafts are neither committed nor lost; dirty owned files refuse first
+T, X = answers_repo()
+os.makedirs(os.path.join(T, 'concepts')); open(os.path.join(T, 'concepts', 'tracked.md'), 'w').write('v1\n'); git(T, 'add', '-A'); git(T, 'commit', '-qm', 'tracked')
+open(os.path.join(T, 'concepts', 'tracked.md'), 'w').write('local edit\n')
+os.makedirs(os.path.join(T, 'evidence')); open(os.path.join(T, 'evidence', 'draft.md'), 'w').write('untracked draft\n')
+answer(X, 'b'); manifest(X); r = batch(T, 'pull', X); out = last_json(r)
+committed = git(T, 'show', '--name-only', '--format=', 'HEAD').stdout.split()
+check('pull: an unrelated modified file and an untracked draft are neither committed nor lost',
+      r.returncode == 0 and 'concepts/tracked.md' not in committed and 'evidence/draft.md' not in committed and 'consumption/agreed.json' in committed
+      and open(os.path.join(T, 'concepts', 'tracked.md')).read() == 'local edit\n' and open(os.path.join(T, 'evidence', 'draft.md')).read() == 'untracked draft\n', r)
+before = git(T, 'rev-parse', 'HEAD').stdout
+open(os.path.join(T, 'consumption', 'agreed.json'), 'a').write(' ')
+answer(X, 'a', at='2026-11-27T00:00:00Z'); manifest(X); r = batch(T, 'pull', X)
+check('pull: an uncommitted change to a file pull writes refuses before any write (no commit, no ledger event)',
+      r.returncode != 0 and 'uncommitted changes' in r.stdout and git(T, 'rev-parse', 'HEAD').stdout == before and len(ledger(T)) == 1, r)
 shutil.rmtree(T, ignore_errors=True)
 # r12 #3: an unsupported or missing binding fails closed; it never downgrades a new batch to legacy
 T, pre, snap = bound_repo()

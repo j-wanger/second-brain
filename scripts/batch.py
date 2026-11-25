@@ -126,48 +126,68 @@ def pin_target(B, C, how, why='', name=None, extra=None):
     json.dump(t, open(f, 'w'), indent=1); open(f, 'a').write('\n')
     return t, commit([f'review/targets/{name}.json'], f'{B}: {"final" if name != B else "review"} target v{t["version"]} = {C[:12]} ({how})')
 def pull_answers(d):
-    """Owner answers to question cards (Atlas db docs q:<id> in the state collection, shape {answer, note, at, by}) become
-    an append-only ledger review/owner-answers.jsonl and one owner source per event under sources/owner/. Each pull compares
-    the live answers with the ledger's latest state per question and appends only real events: answered, changed (a
-    different answer, note or time) or withdrawn (the doc is gone). Replaying the same export appends nothing. The option
-    key keeps its meaning from review/owner-questions.json; an unknown question or key is recorded as such, not dropped.
-    Nothing here edits a signed statement or applies a policy: an answer is a source for a later decision step."""
+    """Owner answers to question cards (Atlas db docs q:<id> in the state collection) become an append-only ledger
+    review/owner-answers.jsonl and one owner source per event, sources/owner/<date>-answer-<id>-<event>-<digest>.md (the
+    flat owner-source layout every consumer reads). Each pull compares the live answers with the ledger's latest state per
+    question and appends only real events: answered, changed (different answer, note or time) or withdrawn. A withdrawal is
+    inferred only from an export whose manifest (DIR/export.json) says it is a complete snapshot of the state collection
+    with a matching document count; otherwise a missing answer is reported as unconfirmed and the last answer stands.
+    The digest covers the whole event and the previous event, so every event has its own immutable source, and replaying
+    the same export appends nothing. Option meaning: the card snapshot saved in the answer record when present; else
+    today's card label, marked as such (the owner's wording at answer time is unavailable). Never edits signed text."""
     try: qs = {q['id']: q for q in json.load(open(P('review', 'owner-questions.json'))).get('questions', [])}
     except (OSError, ValueError): qs = {}
+    files = sorted(glob.glob(os.path.join(d, 'state', '*.json')))
     live = {}
-    for f in sorted(glob.glob(os.path.join(d, 'state', 'q:*.json'))):
-        j = json.load(open(f)); j = j.get('data', j); live[os.path.basename(f)[2:-5]] = j
+    for f in files:
+        if os.path.basename(f).startswith('q:'):
+            j = json.load(open(f)); j = j.get('data', j); live[os.path.basename(f)[2:-5]] = j
+    try: man = json.load(open(os.path.join(d, 'export.json')))
+    except (OSError, ValueError): man = {}
+    complete = man.get('complete') is True and man.get('state_documents') == len(files)
     lf = P('review', 'owner-answers.jsonl')
     last = {}
     for l in (open(lf) if os.path.exists(lf) else []):
         if l.strip(): e = json.loads(l); last[e['id']] = e
-    events, paths = [], []
+    events, paths, unconfirmed = [], [], []
     def rec(qid, kind, a):
-        q = qs.get(qid); opt = next((o for o in (q or {}).get('options', []) if o.get('key') == (a or {}).get('answer')), None)
-        e = {'id': qid, 'event': kind, 'answer': (a or {}).get('answer'), 'option': opt.get('label') if opt else None,
-             'note': (a or {}).get('note') or '', 'at': (a or {}).get('at'), 'by': (a or {}).get('by'), 'question': (q or {}).get('question'),
-             'known_question': bool(q), 'known_option': bool(opt) or kind == 'withdrawn', 'pulled': TODAY, 'export': os.path.relpath(os.path.abspath(d), ROOT)}
-        stamp = re.sub(r'[^0-9]', '', str(e['at'] or TODAY))[:14] or TODAY.replace('-', '')
-        src = f'sources/owner/answers/{stamp}-{qid}-{kind}.md'
-        body = (f"---\ntype: owner-answer\nid: {qid}\nevent: {kind}\nat: {e['at']}\nby: {e['by']}\npulled: {TODAY}\nexport: {e['export']}\n---\n"
+        q = qs.get(qid); a = a or {}
+        snap = a.get('card') if isinstance(a.get('card'), dict) else None
+        if snap: opt_label, meaning = snap.get('option'), 'answer record (card as shown when answered)'
+        else:
+            opt = next((o for o in (q or {}).get('options', []) if o.get('key') == a.get('answer')), None)
+            opt_label, meaning = (opt or {}).get('label'), 'current card (wording at answer time unavailable)'
+        prev = last.get(qid)
+        e = {'id': qid, 'event': kind, 'answer': a.get('answer'), 'option': opt_label if kind != 'withdrawn' else None,
+             'option_meaning_from': meaning if kind != 'withdrawn' else None, 'note': a.get('note') or '', 'at': a.get('at'), 'by': a.get('by'),
+             'question': (snap or {}).get('question') or (q or {}).get('question'), 'known_question': bool(q),
+             'known_option': kind == 'withdrawn' or bool(opt_label), 'prior': (prev or {}).get('digest'), 'pulled': TODAY,
+             'export': os.path.relpath(os.path.abspath(d), ROOT), 'export_complete': complete}
+        e['digest'] = hashlib.sha256(json.dumps({k: e[k] for k in ('id', 'event', 'answer', 'option', 'note', 'at', 'by', 'prior')}, sort_keys=True).encode()).hexdigest()[:12]
+        day = str(e['at'] or TODAY)[:10] if kind != 'withdrawn' else TODAY
+        src = f'sources/owner/{day}-answer-{qid}-{kind}-{e["digest"]}.md'
+        body = (f"---\ntype: owner-answer\nid: {qid}\nevent: {kind}\nat: {e['at']}\nby: {e['by']}\ndigest: {e['digest']}\nprior: {e['prior']}\npulled: {TODAY}\nexport: {e['export']}\n---\n"
                 f"# Owner answer: {qid} ({kind})\n\nQuestion: {e['question'] or '(not in review/owner-questions.json)'}\n\n"
-                + (f"Answer: {e['answer']}: {e['option'] or '(key not among the card options)'}\n\nNote (verbatim): {e['note'] or '(none)'}\n" if kind != 'withdrawn' else
-                   f"The answer recorded earlier ({(last.get(qid) or {}).get('answer')}, {(last.get(qid) or {}).get('at')}) was withdrawn in the Atlas.\n")
+                + (f"Answer: {e['answer']}: {e['option'] or '(key not among the card options)'} (option wording from: {meaning})\n\nNote (verbatim): {e['note'] or '(none)'}\n" if kind != 'withdrawn' else
+                   f"The answer recorded earlier ({(prev or {}).get('answer')}, {(prev or {}).get('at')}) is absent from a complete export of the Atlas state, so it was withdrawn there.\n")
                 + "\nThis records the owner's answer as a source. It does not by itself change any signed statement or policy.\n")
-        os.makedirs(os.path.dirname(P(src)), exist_ok=True)
-        if not os.path.exists(P(src)): open(P(src), 'w').write(body)
-        e['source'] = src; events.append(e); paths.append(src)
+        if os.path.exists(P(src)) and open(P(src)).read() != body: sys.exit(f'pull: {src} exists with different content; refusing to overwrite an owner source')
+        os.makedirs(os.path.dirname(P(src)), exist_ok=True); open(P(src), 'w').write(body)
+        e['source'] = src; events.append(e); paths.append(src); last[qid] = e
     for qid, a in sorted(live.items()):
         prev = last.get(qid)
         if not prev or prev['event'] == 'withdrawn': rec(qid, 'answered', a)
         elif (prev.get('answer'), prev.get('note'), prev.get('at')) != (a.get('answer'), (a.get('note') or ''), a.get('at')): rec(qid, 'changed', a)
     for qid, prev in sorted(last.items()):
-        if qid not in live and prev['event'] != 'withdrawn': rec(qid, 'withdrawn', None)
+        if qid in live or prev['event'] == 'withdrawn': continue
+        if complete: rec(qid, 'withdrawn', None)
+        else: unconfirmed.append(qid)  # not evidence of a withdrawal: the last answer stands
     if events:
         with open(lf, 'a') as fh:
             for e in events: fh.write(json.dumps(e, ensure_ascii=False) + '\n')
         paths.append('review/owner-answers.jsonl')
-    return {'events': [(e['id'], e['event'], e['answer']) for e in events], 'paths': paths}
+    return {'events': [(e['id'], e['event'], e['answer']) for e in events], 'paths': paths,
+            'absent_unconfirmed': unconfirmed, 'export_complete': complete}
 def commit_with(prefix):
     return next((l.split(' ', 1) for l in sh('git', 'log', '--format=%H %s').stdout.split('\n') if ' ' in l and l.split(' ', 1)[1].startswith(prefix)), None)
 mp = P('runs', f'{B}.json')
@@ -244,12 +264,30 @@ elif cmd == 'commit':
     print(json.dumps({'commit': h, 'lint_ok': lint.returncode == 0, 'lint': errs(lint)})); sys.exit(0 if lint.returncode == 0 else 1)
 elif cmd == 'pull':  # ./sb batch pull DIR: DIR holds the Atlas database export (state/*.json, proposals/*.json)
     d = B; ag, dec = {}, {}
+    # authoritative replacement needs a complete snapshot: DIR/export.json says complete, with document counts that match
+    # the files present for both collections; otherwise nothing is changed (a missing approval in a partial export must not
+    # remove signed-text protection). See review/atlas-pulls/README.md for how an export is made.
+    try: man = json.load(open(os.path.join(d, 'export.json')))
+    except (OSError, ValueError): man = None
+    ns, npr = len(glob.glob(os.path.join(d, 'state', '*.json'))), len(glob.glob(os.path.join(d, 'proposals', '*.json')))
+    why = ('no export manifest DIR/export.json' if man is None else 'the export manifest does not say complete: true' if man.get('complete') is not True else
+           f'state count {ns} does not match the manifest ({man.get("state_documents")})' if man.get('state_documents') != ns else
+           f'proposals count {npr} does not match the manifest ({man.get("proposals_documents")})' if man.get('proposals_documents') != npr else None)
+    if why: print(json.dumps({'ok': False, 'why': why, 'changed': 'nothing'})); sys.exit(f'pull refused: {why}; caches, ledger and owner sources unchanged')
     for f in sorted(glob.glob(os.path.join(d, 'state', '*.json'))):
         j = json.load(open(f)); j = j.get('data', j)
-        if j.get('state'): ag[os.path.basename(f)[:-5]] = {k: j.get(k) for k in ('at', 'state', 'statement')}
+        if j.get('state'): ag[os.path.basename(f)[:-5].replace('~', '/')] = {k: j.get(k) for k in ('at', 'state', 'statement')}  # '~' in a db id stands for '/' (decision:<theme>/<n>)
     for f in sorted(glob.glob(os.path.join(d, 'proposals', '*.json'))):
         j = json.load(open(f)); j = j.get('data', j); dec[os.path.basename(f)[:-5]] = j
     if not ag: print(json.dumps({'ok': False, 'why': 'no state documents found'})); sys.exit(1)
+    # owned changes (single writer, as in merge): refuse before any write if a file pull may write already has uncommitted
+    # changes, so nothing of someone else's is overwritten or committed under this pull; afterwards stage only what it wrote
+    may = ['consumption/agreed.json', 'review/proposal-decisions.json', 'log.jsonl', 'INDEX.md', 'MAP.md', 'review/owner-answers.jsonl', 'themes', 'hubs']
+    pend = [json.loads(l) for l in open(P('review', 'rewording-proposals.jsonl')) if l.strip()] if os.path.exists(P('review', 'rewording-proposals.jsonl')) else []
+    may += [f'concepts/{x["concept"]}.md' for x in pend if x.get('concept')]
+    dirty = [l[3:] for l in sh('git', 'status', '--porcelain', '--untracked-files=all', '--', *[m for m in may if os.path.exists(P(m))]).stdout.split('\n') if l.strip()]
+    if dirty: print(json.dumps({'ok': False, 'why': 'uncommitted changes in files pull may write', 'files': dirty[:20], 'changed': 'nothing'})); sys.exit('pull refused: commit or stash these first: ' + ', '.join(dirty[:10]))
+    wrote = ['consumption/agreed.json', 'review/proposal-decisions.json']
     json.dump(ag, open(P('consumption', 'agreed.json'), 'w'), indent=1, ensure_ascii=False); open(P('consumption', 'agreed.json'), 'a').write('\n')
     json.dump(dec, open(P('review', 'proposal-decisions.json'), 'w'), indent=1, ensure_ascii=False)
     # apply proposals the owner accepted: the signed text is now the proposal's wording
@@ -267,14 +305,14 @@ elif cmd == 'pull':  # ./sb batch pull DIR: DIR holds the Atlas database export 
         if cur == pr['after']: continue
         if cur != pr['before']: continue
         body = body.replace(cur, pr['after'], 1).rstrip('\n') + f"\n- {TODAY} p: owner accepted proposal {pr['id']}; statement replaced\n"
-        open(cf, 'w').write('---' + head + '---' + body)
+        open(cf, 'w').write('---' + head + '---' + body); wrote += [os.path.relpath(cf, ROOT), 'log.jsonl']
         with open(P('log.jsonl'), 'a') as fh: fh.write(json.dumps({'batch': 'p', 'source': None, 'concept': pr['concept'], 'action': 'refine', 'why': f"owner accepted rewording proposal {pr['id']} in the Atlas", 'statement_before': pr['before'], 'statement_after': pr['after'], 'store_gap': None}, ensure_ascii=False) + '\n')
         applied.append(pr['id'])
     for k, a in ag.items():
         if k.startswith('hub:') and a.get('state') == 'agreed' and os.path.exists(P('hubs', k[4:] + '.md')):
             hf = P('hubs', k[4:] + '.md'); ht = open(hf).read()
             if 'status: proposed' in ht:
-                open(hf, 'w').write(ht.replace('status: proposed', 'status: agreed', 1).rstrip('\n') + f"\n- {TODAY} p: signed off in the Atlas\n"); hubs_signed.append(k)
+                open(hf, 'w').write(ht.replace('status: proposed', 'status: agreed', 1).rstrip('\n') + f"\n- {TODAY} p: signed off in the Atlas\n"); wrote.append(os.path.relpath(hf, ROOT)); hubs_signed.append(k)
     themes_signed = []
     for tf in glob.glob(P('themes', '*.md')):  # a theme is agreed only while its text is the one the owner signed
         tt = open(tf).read(); body = tt.split('\n---\n', 1)[-1].split('\n## History')[0].strip()
@@ -282,16 +320,16 @@ elif cmd == 'pull':  # ./sb batch pull DIR: DIR holds the Atlas database export 
         want = 'agreed' if a.get('state') == 'agreed' and a.get('statement') == body else 'proposed'
         if f'status: {want}' not in tt:
             other = 'proposed' if want == 'agreed' else 'agreed'
-            open(tf, 'w').write(tt.replace(f'status: {other}', f'status: {want}', 1).rstrip('\n') + f'\n- {TODAY} p: {"signed off in the Atlas" if want == "agreed" else "text changed since sign-off; back to proposed"}\n')
+            wrote.append(os.path.relpath(tf, ROOT)); open(tf, 'w').write(tt.replace(f'status: {other}', f'status: {want}', 1).rstrip('\n') + f'\n- {TODAY} p: {"signed off in the Atlas" if want == "agreed" else "text changed since sign-off; back to proposed"}\n')
             themes_signed.append((os.path.basename(tf)[:-3], want))
     answers = pull_answers(d)
     sb('index'); lint = sb('lint')
-    sh('git', 'add', '-A', '--', *[x for x in ('consumption/agreed.json', 'themes', 'review/proposal-decisions.json', *STORE, *answers['paths']) if os.path.exists(P(x))])
+    sh('git', 'add', '-A', '--', *[x for x in dict.fromkeys(wrote + ['INDEX.md', 'MAP.md'] + answers['paths']) if os.path.exists(P(x)) or sh('git', 'ls-files', '--', x).stdout.strip()])
     h = 'nothing to commit'
     if sh('git', 'diff', '--cached', '--quiet', check=False).returncode:
         sh('git', 'commit', '-q', '-m', f'p: sign-offs pulled ({sum(1 for a in ag.values() if a["state"] == "agreed")} agreed); proposals applied: {", ".join(applied) or "none"}' + TRAILER)
         h = sh('git', 'rev-parse', '--short', 'HEAD').stdout.strip()
-    print(json.dumps({'ok': lint.returncode == 0, 'agreed': sum(1 for a in ag.values() if a['state'] == 'agreed'), 'applied': applied, 'hubs_signed': hubs_signed, 'themes': themes_signed, 'answers': answers['events'], 'commit': h, 'lint': errs(lint)}))
+    print(json.dumps({'ok': lint.returncode == 0, 'agreed': sum(1 for a in ag.values() if a['state'] == 'agreed'), 'applied': applied, 'hubs_signed': hubs_signed, 'themes': themes_signed, 'answers': answers['events'], 'answers_absent_unconfirmed': answers['absent_unconfirmed'], 'export_complete': answers['export_complete'], 'commit': h, 'lint': errs(lint)}))
     sys.exit(0 if lint.returncode == 0 else 1)
 elif cmd == 'vmerge':  # two independent verifier runs -> one verdict file: wrong if either says wrong (audit: one run catches ~7/10)
     # ./sb batch vmerge B [--single]: fails unless both runs exist, parse, have verdicts and together judge every material
