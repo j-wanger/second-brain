@@ -119,13 +119,19 @@ for k, d in FT.items():
     if fm.get('status') not in ('built', 'partial', 'planned'): err(f, 'status must be built, partial or planned')
     if words(d.statement) > 40: err(f, f'statement {words(d.statement)} words (cap 40)')
     gov = fm.get('governed_by') or []
+    if '_COV' not in globals():
+        import coverage as _covmod; _COV = _covmod.Coverage(ag=AG)
     if not gov: warn(f, 'governed by no idea')
     for g in gov:
         c = g.get('concept')
         if c not in live: err(f, f'governed by "{c}", which is not a live idea'); continue
         if g.get('status') not in GOV: err(f, f'governance status "{g.get("status")}" not in {sorted(GOV)}')
-        if AG.get(c, {}).get('state') != 'agreed': warn(f, f'governed by {c}, which is not signed off')
-        elif AG[c].get('statement') != C[c].statement: warn(f, f'{c} was reworded since sign-off; re-check this feature against the new text')
+        # effective coverage under the existing owner rule (scripts/coverage.py): a direct sign-off on the current text, or an
+        # agreed decision covering the idea, makes it eligible; a direct record on older text is not current agreement.
+        # Signed-text protection (below and in propose/consolidate) stays direct only.
+        _e = _COV.of(c)
+        if (_e.get('direct') or {}).get('state') == 'reworded': warn(f, f'{c} was reworded since sign-off; re-check this feature against the new text')
+        elif _e.get('effective') != 'agreed': warn(f, f'governed by {c}, which is not signed off (directly or by an agreed decision)')
         if g.get('status') == 'met' and check_kind(g.get('check'), os.path.expanduser(PJ[fm['project']].fm.get('repo') or '') if fm.get('project') in PJ else None) != 'code': warn(f, f'{c}: met, but the check is not code ("{g.get("check")}"): a claim, not a verification')
         if g.get('status') != 'met' and not any(l.startswith(f'- {c}:') for l in d.lines('Gaps')): err(f, f'{c} is {g.get("status")} but has no line under ## Gaps')
     if fm.get('status') == 'built':

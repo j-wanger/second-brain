@@ -9,6 +9,11 @@
 # Not implementation results: whether a feature meets an idea is its governed_by status in consumption/, a separate thing.
 # Not a versioned bundle: whether coverage should bind to what was filed when the owner agreed is an open owner question
 # (review/owner-questions.json, scope-of-decision-signoff); this module applies the rule as it stands.
+# Consumers. Effective coverage: lint's feature-governance check (lint.py, governed_by) and the Atlas state (parity tested).
+# Direct signature only, on purpose (exact signed text, not coverage): lint's signed-text protection and theme citation,
+# propose.py (a rewording proposal is needed only for directly signed text), consolidate.signed / consolidate_plan (do not
+# merge a signed idea), and build.py's signed counts and evidence-after-signature flags. Whether covered children get the
+# same text protection is owner question scope-of-decision-signoff; nothing here extends it.
 #   ./sb coverage SLUG ...     print the three notions for each item (idea, evidence, technique, decision:<theme>/<n>)
 import json, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
