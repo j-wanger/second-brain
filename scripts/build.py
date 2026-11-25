@@ -55,14 +55,27 @@ for f in sorted(x for x in glob.glob(P('review', 'verify-*.jsonl')) if not re.se
     for l in open(f):
         if not l.strip(): continue
         v = json.loads(l); n = nodes.get('c:' + str(v.get('concept')))
-        if n is not None: n.setdefault('verify', []).append({k: v.get(k) for k in ('batch', 'action', 'verdict', 'failure', 'should_be', 'why')})
+        if n is not None: n.setdefault('verify', []).append({k: v.get(k) for k in ('batch', 'action', 'verdict', 'failure', 'should_be', 'why', 'log_line')})
 fixed = {(x.get('concept'), x['batch'][2:]) for x in log() if str(x.get('batch', '')).startswith('f-')}
+import completion; _rs = {}
+def repair_status(b):
+    if b not in _rs: _rs[b] = completion.batch_status(b)
+    return _rs[b]
 def bnum(b): m = re.match(r'b(\d+)$', b or ''); return int(m.group(1)) if m else -1
 for n in nodes.values():
     vs = sorted(n.get('verify') or [], key=lambda v: bnum(v.get('batch')))
     if not vs: continue
     last = vs[-1]
-    n['vstate'] = None if last['verdict'] == 'correct' else 'fixed' if (n.get('slug'), last.get('batch')) in fixed else last['verdict']
+    if last['verdict'] == 'correct': n['vstate'] = None
+    elif last['verdict'] == 'wrong' and (n.get('slug'), last.get('batch')) in fixed:
+        # a fix line means the repair was recorded, not that it was verified: the label comes from the trusted completion
+        # status (completion.batch_status, the audit's checks except lint and fixgap); legacy batches were never verified
+        st = repair_status(last.get('batch'))
+        mine = {f'line-{v.get("log_line")}' for v in [last] if v.get('log_line') is not None}
+        n['vstate'] = ('repair_failed' if set(st.get('not_resolved') or []) & mine or (st.get('not_resolved') and not mine) else
+                       'repair_confirmed' if st.get('confirmed') else 'repair_recorded')
+        n['vstatus'] = st.get('status')
+    else: n['vstate'] = last['verdict']
     # page size: keep wrong/unclear verdicts in full, count the correct ones
     n['vcorrect'] = sum(1 for v in vs if v.get('verdict') == 'correct')
     n['verify'] = [v for v in vs if v.get('verdict') != 'correct']
