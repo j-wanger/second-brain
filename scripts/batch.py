@@ -125,6 +125,49 @@ def pin_target(B, C, how, why='', name=None, extra=None):
          'set_by': how, **(extra or {}), 'history': hist + [{'version': (old or {}).get('version', 0) + 1, 'snapshot': C, 'set_by': how, 'why': why, 'date': TODAY}]}
     json.dump(t, open(f, 'w'), indent=1); open(f, 'a').write('\n')
     return t, commit([f'review/targets/{name}.json'], f'{B}: {"final" if name != B else "review"} target v{t["version"]} = {C[:12]} ({how})')
+def pull_answers(d):
+    """Owner answers to question cards (Atlas db docs q:<id> in the state collection, shape {answer, note, at, by}) become
+    an append-only ledger review/owner-answers.jsonl and one owner source per event under sources/owner/. Each pull compares
+    the live answers with the ledger's latest state per question and appends only real events: answered, changed (a
+    different answer, note or time) or withdrawn (the doc is gone). Replaying the same export appends nothing. The option
+    key keeps its meaning from review/owner-questions.json; an unknown question or key is recorded as such, not dropped.
+    Nothing here edits a signed statement or applies a policy: an answer is a source for a later decision step."""
+    try: qs = {q['id']: q for q in json.load(open(P('review', 'owner-questions.json'))).get('questions', [])}
+    except (OSError, ValueError): qs = {}
+    live = {}
+    for f in sorted(glob.glob(os.path.join(d, 'state', 'q:*.json'))):
+        j = json.load(open(f)); j = j.get('data', j); live[os.path.basename(f)[2:-5]] = j
+    lf = P('review', 'owner-answers.jsonl')
+    last = {}
+    for l in (open(lf) if os.path.exists(lf) else []):
+        if l.strip(): e = json.loads(l); last[e['id']] = e
+    events, paths = [], []
+    def rec(qid, kind, a):
+        q = qs.get(qid); opt = next((o for o in (q or {}).get('options', []) if o.get('key') == (a or {}).get('answer')), None)
+        e = {'id': qid, 'event': kind, 'answer': (a or {}).get('answer'), 'option': opt.get('label') if opt else None,
+             'note': (a or {}).get('note') or '', 'at': (a or {}).get('at'), 'by': (a or {}).get('by'), 'question': (q or {}).get('question'),
+             'known_question': bool(q), 'known_option': bool(opt) or kind == 'withdrawn', 'pulled': TODAY, 'export': os.path.relpath(os.path.abspath(d), ROOT)}
+        stamp = re.sub(r'[^0-9]', '', str(e['at'] or TODAY))[:14] or TODAY.replace('-', '')
+        src = f'sources/owner/answers/{stamp}-{qid}-{kind}.md'
+        body = (f"---\ntype: owner-answer\nid: {qid}\nevent: {kind}\nat: {e['at']}\nby: {e['by']}\npulled: {TODAY}\nexport: {e['export']}\n---\n"
+                f"# Owner answer: {qid} ({kind})\n\nQuestion: {e['question'] or '(not in review/owner-questions.json)'}\n\n"
+                + (f"Answer: {e['answer']}: {e['option'] or '(key not among the card options)'}\n\nNote (verbatim): {e['note'] or '(none)'}\n" if kind != 'withdrawn' else
+                   f"The answer recorded earlier ({(last.get(qid) or {}).get('answer')}, {(last.get(qid) or {}).get('at')}) was withdrawn in the Atlas.\n")
+                + "\nThis records the owner's answer as a source. It does not by itself change any signed statement or policy.\n")
+        os.makedirs(os.path.dirname(P(src)), exist_ok=True)
+        if not os.path.exists(P(src)): open(P(src), 'w').write(body)
+        e['source'] = src; events.append(e); paths.append(src)
+    for qid, a in sorted(live.items()):
+        prev = last.get(qid)
+        if not prev or prev['event'] == 'withdrawn': rec(qid, 'answered', a)
+        elif (prev.get('answer'), prev.get('note'), prev.get('at')) != (a.get('answer'), (a.get('note') or ''), a.get('at')): rec(qid, 'changed', a)
+    for qid, prev in sorted(last.items()):
+        if qid not in live and prev['event'] != 'withdrawn': rec(qid, 'withdrawn', None)
+    if events:
+        with open(lf, 'a') as fh:
+            for e in events: fh.write(json.dumps(e, ensure_ascii=False) + '\n')
+        paths.append('review/owner-answers.jsonl')
+    return {'events': [(e['id'], e['event'], e['answer']) for e in events], 'paths': paths}
 def commit_with(prefix):
     return next((l.split(' ', 1) for l in sh('git', 'log', '--format=%H %s').stdout.split('\n') if ' ' in l and l.split(' ', 1)[1].startswith(prefix)), None)
 mp = P('runs', f'{B}.json')
@@ -241,13 +284,14 @@ elif cmd == 'pull':  # ./sb batch pull DIR: DIR holds the Atlas database export 
             other = 'proposed' if want == 'agreed' else 'agreed'
             open(tf, 'w').write(tt.replace(f'status: {other}', f'status: {want}', 1).rstrip('\n') + f'\n- {TODAY} p: {"signed off in the Atlas" if want == "agreed" else "text changed since sign-off; back to proposed"}\n')
             themes_signed.append((os.path.basename(tf)[:-3], want))
+    answers = pull_answers(d)
     sb('index'); lint = sb('lint')
-    sh('git', 'add', '--', 'consumption/agreed.json', 'themes', 'review/proposal-decisions.json', *STORE)
+    sh('git', 'add', '-A', '--', *[x for x in ('consumption/agreed.json', 'themes', 'review/proposal-decisions.json', *STORE, *answers['paths']) if os.path.exists(P(x))])
     h = 'nothing to commit'
     if sh('git', 'diff', '--cached', '--quiet', check=False).returncode:
         sh('git', 'commit', '-q', '-m', f'p: sign-offs pulled ({sum(1 for a in ag.values() if a["state"] == "agreed")} agreed); proposals applied: {", ".join(applied) or "none"}' + TRAILER)
         h = sh('git', 'rev-parse', '--short', 'HEAD').stdout.strip()
-    print(json.dumps({'ok': lint.returncode == 0, 'agreed': sum(1 for a in ag.values() if a['state'] == 'agreed'), 'applied': applied, 'hubs_signed': hubs_signed, 'themes': themes_signed, 'commit': h, 'lint': errs(lint)}))
+    print(json.dumps({'ok': lint.returncode == 0, 'agreed': sum(1 for a in ag.values() if a['state'] == 'agreed'), 'applied': applied, 'hubs_signed': hubs_signed, 'themes': themes_signed, 'answers': answers['events'], 'commit': h, 'lint': errs(lint)}))
     sys.exit(0 if lint.returncode == 0 else 1)
 elif cmd == 'vmerge':  # two independent verifier runs -> one verdict file: wrong if either says wrong (audit: one run catches ~7/10)
     # ./sb batch vmerge B [--single]: fails unless both runs exist, parse, have verdicts and together judge every material

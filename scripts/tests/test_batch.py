@@ -492,6 +492,38 @@ batch(T, 'fix', 'bS', 'nothing to fix'); r, out, c = completion(T)
 check('unclear original: a no-op repair reports the original judgment as still unclear, never as confirmed correct',
       c.get('unresolved_original') == ['line-2'] and 'still unclear (not confirmed correct)' in c.get('status', '') and 'none were needed' in c.get('status', ''), r)
 shutil.rmtree(T, ignore_errors=True)
+# owner answers to question cards: pulled into an append-only ledger and owner sources; replay-idempotent; changes and withdrawals honest
+def answers_repo():
+    T = repo([{'batch': 'b0', 'action': 'none'}]); os.makedirs(os.path.join(T, 'consumption'))
+    json.dump({'questions': [{'id': 'scope-of-decision-signoff', 'question': 'Q?', 'options': [{'key': 'a', 'label': 'Keep'}, {'key': 'b', 'label': 'Bind it'}]}]},
+              open(os.path.join(T, 'review', 'owner-questions.json'), 'w'))
+    git(T, 'add', '-A'); git(T, 'commit', '-qm', 'questions')
+    X = os.path.join(T, 'export'); os.makedirs(os.path.join(X, 'state')); os.makedirs(os.path.join(X, 'proposals'))
+    json.dump({'state': 'agreed', 'statement': 'an idea', 'at': '2026-11-20T00:00:00Z'}, open(os.path.join(X, 'state', 'some-idea.json'), 'w'))
+    return T, X
+def answer(X, key, note='', at='2026-11-25T10:00:00Z'):
+    f = os.path.join(X, 'state', 'q:scope-of-decision-signoff.json')
+    if key is None: os.path.exists(f) and os.remove(f)
+    else: json.dump({'answer': key, 'note': note, 'at': at, 'by': 'u_fixture'}, open(f, 'w'))
+def ledger(T):
+    f = os.path.join(T, 'review', 'owner-answers.jsonl'); return [json.loads(l) for l in open(f)] if os.path.exists(f) else []
+T, X = answers_repo(); answer(X, 'b', 'my note')
+r = batch(T, 'pull', X); L = ledger(T)
+src = L[0].get('source') if L else ''
+check('answers: a pulled answer is recorded with its option meaning, note, time, attribution and an owner source',
+      r.returncode == 0 and len(L) == 1 and L[0]['event'] == 'answered' and L[0]['option'] == 'Bind it' and L[0]['note'] == 'my note' and L[0]['by'] == 'u_fixture'
+      and git(T, 'cat-file', '-e', f'HEAD:{src}').returncode == 0 and 'Bind it' in open(os.path.join(T, src)).read(), r)
+check('answers: the ordinary sign-off is still cached', json.load(open(os.path.join(T, 'consumption', 'agreed.json'))).get('some-idea', {}).get('state') == 'agreed')
+r = batch(T, 'pull', X)
+check('answers: replaying the same export appends nothing', r.returncode == 0 and len(ledger(T)) == 1, r)
+answer(X, 'a', 'changed my mind', at='2026-11-26T09:00:00Z'); r = batch(T, 'pull', X); L = ledger(T)
+check('answers: a changed answer is a new "changed" event; the first record stays', len(L) == 2 and L[1]['event'] == 'changed' and L[1]['option'] == 'Keep' and L[0]['answer'] == 'b', r)
+answer(X, None); r = batch(T, 'pull', X); L = ledger(T)
+check('answers: a removed answer is recorded as withdrawn, and replaying the withdrawal appends nothing', len(L) == 3 and L[2]['event'] == 'withdrawn' and (batch(T, 'pull', X), len(ledger(T)))[1] == 3, r)
+answer(X, 'z'); r = batch(T, 'pull', X); L = ledger(T)
+check('answers: an answer key that is not a card option is recorded and flagged, not dropped', L[-1]['event'] == 'answered' and L[-1]['known_option'] is False, r)
+check('answers: no concept or signed statement file was edited by answers', git(T, 'log', '--format=%s', '--', 'concepts').stdout.strip() == '')
+shutil.rmtree(T, ignore_errors=True)
 # r12 #3: an unsupported or missing binding fails closed; it never downgrades a new batch to legacy
 T, pre, snap = bound_repo()
 m = json.load(open(os.path.join(T, 'runs', 'bS.json'))); m['binding'] = 'snapshot-v1-typo'; json.dump(m, open(os.path.join(T, 'runs', 'bS.json'), 'w'))
