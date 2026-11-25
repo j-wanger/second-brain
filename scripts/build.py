@@ -274,6 +274,9 @@ data['themes'] = _themes
 # owner question cards (review/owner-questions.json): answered in the Atlas, stored as db doc q:<id> in the state collection
 _oq = json.load(open(P('review', 'owner-questions.json'))) if os.path.exists(P('review', 'owner-questions.json')) else {}
 data['questions'] = [q for q in _oq.get('questions') or [] if q.get('status') in (None, 'open')]
+# priority is explicit on every card: blocking (something waits on the answer) or can-wait; anything else stops the build
+_bad = [q.get('id') for q in data['questions'] if q.get('priority') not in ('blocking', 'can-wait')]
+if _bad: sys.exit(f'review/owner-questions.json: priority must be blocking or can-wait on every open question; missing or unknown on {_bad}')
 data['questionsClosed'] = _oq.get('closed_or_moot') or []
 data['shape'] = {'projects': _projs, 'rows': sorted((_hub_row(h) for h in H), key=lambda r: -r['ideas'])}
 os.makedirs(P('site'), exist_ok=True)

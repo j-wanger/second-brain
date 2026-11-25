@@ -1,6 +1,6 @@
 // atlas_actions.mjs: drives every control on the built Atlas page (site/index.html + detail.json) in headless Chromium
 // and checks the visible effect of each, on a desktop and a phone viewport, for each colour mode.
-//   node scripts/atlas_actions.mjs [--only phone|desktop] [--shots DIR] [--opening-shots DIR]
+//   node scripts/atlas_actions.mjs [--only phone|desktop] [--grep TEXT] [--shots DIR] [--opening-shots DIR]
 // --opening-shots saves the opening view of each viewport (first colour mode) as DIR/atlas-decisions-<desktop|phone>.png.
 // The page runs as in the claude.ai viewer: window.claude is replaced by an in-memory db and an owner user, seeded from
 // consumption/agreed.json. d3 comes from a local copy (the sandbox has no network). Exit code 1 if any check fails.
@@ -10,6 +10,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = path.join(ROOT, 'site');
 const D3 = process.env.D3_JS || '/Users/jwang/na-na-research/.repos/aaif-goose__goose/crates/goose-mcp/src/autovisualiser/templates/assets/d3.min.js';
 const args = process.argv.slice(2); const only = args.includes('--only') ? args[args.indexOf('--only') + 1] : null;
+const grep = args.includes('--grep') ? args[args.indexOf('--grep') + 1] : null;  // run only the checks whose name contains this text (focused reruns)
 const shots = args.includes('--shots') ? args[args.indexOf('--shots') + 1] : null; if (shots) fs.mkdirSync(shots, { recursive: true });
 const openingShots = args.includes('--opening-shots') ? args[args.indexOf('--opening-shots') + 1] : null; if (openingShots) fs.mkdirSync(openingShots, { recursive: true });
 const FAILDIR = path.join(process.env.TMPDIR || '/tmp', 'atlas-fail'); fs.mkdirSync(FAILDIR, { recursive: true });
@@ -58,6 +59,7 @@ async function run(label, viewport, colorMode) {
     sheetOnScreen: (() => { const r = document.getElementById('sheet').getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0 && r.height > 0 && getComputedStyle(document.getElementById('sheet')).display !== 'none'; })(),
     writes: window.__writes.length, k: d3.zoomTransform(svg.node()).k }));
   const check = async (name, fn) => {
+    if (grep && !name.includes(grep)) return;
     const e0 = errors.length;
     try { const msg = await fn(); results.push({ run: label, name, ok: !msg, msg: msg || '' }); }
     catch (e) { const why = e.message.split('\n').filter(l => /intercepts|not visible|outside of the viewport|not stable|detached|waiting for/.test(l)).slice(-3).map(l => l.trim()).join(' / ');
@@ -88,6 +90,21 @@ async function run(label, viewport, colorMode) {
     if (!/Decisions.*Questions.*Theme essays.*Graph/.test(r.tabs)) return 'tabs read ' + r.tabs;
     if (openingShots && colorMode === 'cluster') await page.screenshot({ path: path.join(openingShots, `atlas-decisions-${label.split('/')[0]}.png`) });
     return !r.rows ? 'no decision rows' : noHScroll();
+  });
+  await check('Questions: on first entry from a fresh page, Blocking is the default filter; it shows only blocking questions, with counts on both buttons', async () => {
+    await act(page.locator('#vQuestions'));
+    const r = await page.evaluate(() => { const ids = [...document.querySelectorAll('#reader .qcard')].map(c => c.dataset.qid);
+      const b = id => document.querySelector(`#reader [data-qfilter="${id}"]`);
+      const blk = QUESTIONS.filter(isBlocking).map(q => q.id), openAll = QUESTIONS.filter(q => !answerOf(q)).length, openBlk = QUESTIONS.filter(q => isBlocking(q) && !answerOf(q)).length;
+      return { ids, blk, pressed: b('blocking')?.getAttribute('aria-pressed'), tb: b('blocking')?.textContent, ta: b('all')?.textContent, openAll, openBlk,
+        lede: document.querySelector('#reader .lede')?.textContent || '' }; });
+    if (r.pressed !== 'true') return 'Blocking is not the pressed default';
+    if (JSON.stringify(r.ids) !== JSON.stringify(r.blk)) return `shown ${r.ids.join(',')}, expected only blocking ${r.blk.join(',')}`;
+    if (!r.blk.includes('theme-cite-gate') || r.blk.length !== 1) return 'blocking set is ' + r.blk.join(',');
+    if (r.tb !== `Blocking (${r.openBlk} open)` || r.ta !== `All questions (${r.openAll} open)`) return `button counts read "${r.tb}" / "${r.ta}"`;
+    const ledeOk = /blocking question/.test(r.lede) && /can wait/.test(r.lede);
+    await act(page.locator('#vDecisions'));  // leave the page as the following checks expect it
+    return ledeOk ? '' : 'lede reads ' + r.lede;
   });
   await check('Decisions list: every decision, grouped by theme in reading order', async () => {
     const r = await page.evaluate(() => {
@@ -188,6 +205,44 @@ async function run(label, viewport, colorMode) {
     if (!r.t1 || !r.t1.includes('An older option label') || r.t1.includes(r.today) || !r.old) return 'older card answer reads: ' + r.t1;
     if (!r.legacy || !/not captured/.test(r.t2 || '')) return 'legacy answer reads: ' + r.t2;
     return '';
+  });
+  await check('Questions: All questions shows every question, blocking first; Blocking hides the others again; a note draft survives switching', async () => {
+    await act(page.locator('#vQuestions'));
+    const ta = page.locator('#reader .qcard[data-qid="theme-cite-gate"] [data-qnote]'); await ta.fill('draft kept');
+    await act(page.locator('#reader [data-qfilter="all"]'));
+    const r = await page.evaluate(() => ({ ids: [...document.querySelectorAll('#reader .qcard')].map(c => c.dataset.qid), all: QUESTIONS.map(q => q.id),
+      pressed: document.querySelector('#reader [data-qfilter="all"]').getAttribute('aria-pressed'), firstBlk: document.querySelector('#reader .qcard')?.dataset.qid,
+      draft: document.querySelector('#reader .qcard[data-qid="theme-cite-gate"] [data-qnote]')?.value }));
+    if (r.pressed !== 'true') return 'All not pressed after clicking it';
+    if (r.ids.length !== r.all.length || r.all.some(id => !r.ids.includes(id))) return `All shows ${r.ids.length} of ${r.all.length}`;
+    if (r.firstBlk !== 'theme-cite-gate') return 'first card under All is ' + r.firstBlk;
+    if (r.draft !== 'draft kept') return 'note draft lost on switching to All: ' + r.draft;
+    await act(page.locator('#reader [data-qfilter="blocking"]'));
+    const n = await page.evaluate(() => ({ ids: [...document.querySelectorAll('#reader .qcard')].map(c => c.dataset.qid), draft: document.querySelector('#reader .qcard[data-qid="theme-cite-gate"] [data-qnote]')?.value }));
+    await page.evaluate(() => { delete qDraft['theme-cite-gate']; renderQuestions(); });
+    return n.ids.join(',') !== 'theme-cite-gate' ? 'Blocking after All shows ' + n.ids.join(',') : n.draft !== 'draft kept' ? 'draft lost switching back' : '';
+  });
+  await check('Questions: opening a can-wait question directly (queue or link) switches to All and puts its card on screen', async () => {
+    await act(page.locator('#vQuestions')); await page.evaluate(() => { qFilter = 'blocking'; renderQuestions(); });
+    const id = await page.evaluate(() => QUESTIONS.find(q => !isBlocking(q) && !answerOf(q))?.id); if (!id) return 'no open can-wait question';
+    await page.evaluate(i => openItem('q:' + i), id); await page.waitForTimeout(300);
+    const r = await page.evaluate(i => { const c = document.querySelector(`#reader .qcard[data-qid="${i}"]`); const b = c && c.getBoundingClientRect();
+      return { f: qFilter, card: !!c, on: !!c?.classList.contains('on'), vis: !!b && b.top < innerHeight && b.bottom > 0 }; }, id);
+    await page.evaluate(() => { qFilter = 'blocking'; renderQuestions(); });
+    return r.f !== 'all' ? 'filter stayed ' + r.f : !r.card ? 'card not rendered' : !r.on ? 'card not marked open' : !r.vis ? 'card not on screen' : '';
+  });
+  await check('Questions: with no blocking question open, Blocking says so, keeps the answered one listed, and offers all questions', async () => {
+    const r = await page.evaluate(() => { const k = 'q:theme-cite-gate', keep = STATE[k];
+      STATE[k] = { answer: 'a', note: '', at: '2026-11-25T00:00:00Z', by: 'owner-test' }; qFilter = 'blocking'; pickView('questions');
+      const out = { empty: !!document.querySelector('#reader [data-qempty]'), text: document.querySelector('#reader [data-qempty]')?.textContent || '',
+        answered: !!document.querySelector('#reader .qcard.done[data-qid="theme-cite-gate"]'), tb: document.querySelector('#reader [data-qfilter="blocking"]')?.textContent };
+      document.querySelector('#reader [data-qshowall]')?.click();
+      out.after = { f: qFilter, n: document.querySelectorAll('#reader .qcard').length, all: QUESTIONS.length };
+      if (keep === undefined) delete STATE[k]; else STATE[k] = keep; qFilter = 'blocking'; renderAll(); return out; });
+    if (!r.empty || !/No blocking questions are open/.test(r.text)) return 'no empty-state message: ' + r.text;
+    if (!r.answered) return 'answered blocking card not listed under Blocking';
+    if (r.tb !== 'Blocking (0 open)') return 'Blocking button reads ' + r.tb;
+    return r.after.f !== 'all' || r.after.n !== r.after.all ? 'show-all link gave ' + JSON.stringify(r.after) : '';
   });
   await check('answering a question stores q:<id> and leaves the queue', async () => {
     const qid = await page.evaluate(() => (queue().find(x => x.kind === 'question') || {}).id); if (!qid) return 'no open question';

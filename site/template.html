@@ -179,6 +179,10 @@ details summary { cursor: pointer; font-family: var(--f-mono); font-size: 10.5px
 .reader .qcard { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin: 0 0 14px; }
 .reader .qcard.on { border-color: var(--read); box-shadow: 0 0 0 1px var(--read); }
 .reader .qcard.done { opacity: .85; }
+.reader .qfilter { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
+.reader .qfilter button { font: inherit; font-size: 13.5px; min-height: 36px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--ink-2); cursor: pointer; }
+.reader .qfilter button[aria-pressed="true"] { border-color: var(--read); color: var(--ink); box-shadow: 0 0 0 1px var(--read); font-weight: 600; }
+.reader .qempty { color: var(--ink-2); }
 .reader .qcard h2 { font: 500 19px/1.3 var(--f-display); margin: 4px 0 8px; letter-spacing: -.01em; }
 .reader .qcard .ctx { color: var(--ink-2); font-size: 13.5px; margin: 0 0 10px; }
 .reader .qopt { display: block; width: 100%; text-align: left; font: inherit; font-size: 13.5px; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; margin: 0 0 6px; cursor: pointer; }
@@ -515,7 +519,10 @@ function wordDiff(a, b) {
 // Reading queue (FRAMEWORK 8d: the owner signs decisions, not ideas): proposed rewordings of signed text first,
 // then decisions not yet agreed in theme reading order, then owner questions not yet answered. Each item has an id:
 // c:<concept> (a proposal, opened in the graph), decision:<id> (opened in Themes), q:<id> (opened in Questions).
-const QUESTIONS = DATA.questions || [];
+// blocking questions first everywhere (view and queue); order within each group as filed
+const isBlocking = q => q.priority === 'blocking';
+const QUESTIONS = (DATA.questions || []).map((q, i) => [q, i]).sort((a, b) => (isBlocking(b[0]) - isBlocking(a[0])) || a[1] - b[1]).map(x => x[0]);
+let qFilter = 'blocking';  // the Questions view shows blocking questions by default; 'all' shows every question, blocking first
 const answerOf = q => STATE['q:' + q.id] || null;
 function queue() {
   const props = [...new Set(pendingProps().map(p => p.concept))].map(c => nodeById.get('c:' + c)).filter(Boolean)
@@ -537,7 +544,9 @@ function openItem(id) {
     const v = view === 'themes' && openTheme ? 'themes' : 'decisions';
     if (v === 'decisions' && !(view === 'decisions' && openDecision)) listScroll = readerScroll();
     openDecision = d.id; decView = v; setView(v); toReaderTop(); return; }
-  if (id.startsWith('q:')) { openQuestion = id.slice(2); setView('questions');
+  if (id.startsWith('q:')) { openQuestion = id.slice(2);
+    const oq = QUESTIONS.find(x => x.id === openQuestion); if (oq && !isBlocking(oq)) qFilter = 'all';  // an explicitly opened question is always shown
+    setView('questions');
     const c = document.querySelector(`#reader .qcard[data-qid="${CSS.escape(openQuestion)}"]`); if (c) c.scrollIntoView({ block: 'start' }); return; }
   goNode(id);  // goNode switches to the graph first; select() alone left the Themes view showing
 }
@@ -815,17 +824,24 @@ function answerText(q, a, ch) {
 function renderQuestions() {
   const el = document.getElementById('reader'); const y = el.scrollTop; const dis = (db && !canWrite) ? 'disabled' : '';
   const themeName = s => (THEMES.find(t => t.slug === s) || {}).name || s;
-  const open = QUESTIONS.filter(q => !answerOf(q)), done = QUESTIONS.filter(q => answerOf(q));
+  const shown = qFilter === 'all' ? QUESTIONS : QUESTIONS.filter(isBlocking);
+  const open = shown.filter(q => !answerOf(q)), done = shown.filter(q => answerOf(q));
+  const openAll = QUESTIONS.filter(q => !answerOf(q)), openBlk = openAll.filter(isBlocking), openWait = openAll.length - openBlk.length;
+  const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
   const card = q => { const a = answerOf(q); const ch = a && (q.options || []).find(o => o.key === a.answer);
     return `<section class="qcard${openQuestion === q.id ? ' on' : ''}${a ? ' done' : ''}" data-qid="${esc(q.id)}">
-      <div class="chips">${q.decision ? `<span class="chip">${esc(themeName(q.decision))}</span>` : ''}${q.from ? `<span class="chip">${esc(q.from)}</span>` : ''}${a ? '<span class="chip">answered</span>' : ''}</div>
-      <h2>${esc(q.question)}</h2>${q.context ? `<p class="ctx">${esc(q.context)}</p>` : ''}
+      <div class="chips">${isBlocking(q) ? '<span class="chip warn">blocking</span>' : '<span class="chip">can wait</span>'}${q.decision ? `<span class="chip">${esc(themeName(q.decision))}</span>` : ''}${q.from ? `<span class="chip">${esc(q.from)}</span>` : ''}${a ? '<span class="chip">answered</span>' : ''}</div>
+      <h2>${esc(q.question)}</h2>${q.blocks ? `<p class="ctx"><b>Waiting on this:</b> ${esc(q.blocks)}</p>` : ''}${q.context ? `<p class="ctx">${esc(q.context)}</p>` : ''}
       ${(q.options || []).map(o => `<button class="qopt${a && a.answer === o.key ? ' chosen' : ''}" data-qans="${esc(o.key)}" ${dis}><span class="k">${esc(o.key)}</span>${esc(o.label)}${o.recommended ? '<span class="rec">recommended</span>' : ''}${o.recommended && o.why ? `<span class="why">${esc(o.why)}</span>` : ''}</button>`).join('')}
       <textarea data-qnote placeholder="Optional note with your answer" aria-label="Note" ${dis}>${esc(qDraft[q.id] ?? (a && a.note) ?? '')}</textarea>
       ${a ? `<div class="ans">${answerText(q, a, ch)}</div><button class="back" data-qreset ${dis}>Withdraw answer</button>` : ''}
     </section>`; };
   const closed = DATA.questionsClosed || [];
-  el.innerHTML = `<article><h1>Questions</h1><p class="lede">${open.length ? `${open.length} open question${open.length > 1 ? 's' : ''} for you.` : 'No open questions.'} Pick an option; the note is optional. Answers are saved to your sign-off store and pulled into the store as owner sources.</p>
+  const lede = !openAll.length ? 'No open questions.'
+    : `${plural(openBlk.length, 'blocking question')} open${openWait ? `; ${plural(openWait, 'more question')} can wait` : ''}.`;
+  const empty = qFilter === 'blocking' && !openBlk.length && openWait ? `<p class="qempty" data-qempty>No blocking questions are open. ${plural(openWait, 'question')} can wait; <a href="#" data-qshowall>show all questions</a>.</p>` : '';
+  el.innerHTML = `<article><h1>Questions</h1><p class="lede">${lede} Pick an option; the note is optional. Answers are saved to your sign-off store and pulled into the store as owner sources.</p>
+    <div class="qfilter" role="group" aria-label="Which questions to show"><button type="button" data-qfilter="blocking" aria-pressed="${qFilter === 'blocking'}">Blocking (${openBlk.length} open)</button><button type="button" data-qfilter="all" aria-pressed="${qFilter === 'all'}">All questions (${openAll.length} open)</button></div>${empty}
     ${stateNote ? `<p class="note">${esc(stateNote)}</p>` : ''}<p>${nextBtn(curItem())}</p>
     ${open.map(card).join('')}
     ${done.length ? `<h3>Answered (${done.length})</h3>${done.map(card).join('')}` : ''}
@@ -835,6 +851,8 @@ function renderQuestions() {
     c.querySelectorAll('[data-qans]').forEach(b => b.onclick = () => answerQuestion(q, b.dataset.qans, ta.value));
     const r = c.querySelector('[data-qreset]'); if (r) r.onclick = () => answerQuestion(q, null); });
   el.querySelectorAll('[data-next]').forEach(b => b.onclick = nextToRead);
+  el.querySelectorAll('[data-qfilter]').forEach(b => b.onclick = () => { qFilter = b.dataset.qfilter; renderQuestions(); });
+  el.querySelectorAll('[data-qshowall]').forEach(a => a.onclick = ev => { ev.preventDefault(); qFilter = 'all'; renderQuestions(); });
   el.scrollTop = y;
 }
 async function answerQuestion(q, key, note) {
