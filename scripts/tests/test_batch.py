@@ -17,7 +17,7 @@ results = []
 def repo(log):
     T = tempfile.mkdtemp(prefix='sb-batchtest-', dir=os.environ.get('TMPDIR'))
     os.makedirs(os.path.join(T, 'scripts')); os.makedirs(os.path.join(T, 'review')); os.makedirs(os.path.join(T, 'runs'))
-    for f in ('batch.py', 'store.py'): shutil.copy(os.path.join(SCRIPTS, f), os.path.join(T, 'scripts', f))
+    for f in ('batch.py', 'store.py', 'completion.py'): shutil.copy(os.path.join(SCRIPTS, f), os.path.join(T, 'scripts', f))
     for n, src in STUBS.items(): open(os.path.join(T, 'scripts', n + '.py'), 'w').write(src)
     open(os.path.join(T, 'log.jsonl'), 'w').write(''.join(json.dumps(x) + '\n' for x in log))
     json.dump(['bX', 'bY', 'bZ'], open(os.path.join(T, 'runs', 'legacy-binding.json'), 'w'))  # explicit legacy ids for the fixture
@@ -438,6 +438,59 @@ runfile(T, 'bS', 1, ok2); runfile(T, 'bS', 2, ok2); batch(T, 'vmerge', 'bS'); gi
 open(os.path.join(T, 'log.jsonl'), 'a').write(json.dumps({'batch': 'f-bS', 'action': 'none', 'why': 'verifier bS: nothing to fix'}) + '\n')
 batch(T, 'fix', 'bS', 'nothing to fix'); r, out, c = completion(T)
 check('final: a batch with no wrong findings and no content change is confirmed without a final verifier', r.returncode == 0 and c.get('confirmed') is True and c.get('obligations') == 0, r)
+shutil.rmtree(T, ignore_errors=True)
+# r17: originally judged files that needed no repair are in the freshness footprint too, checked before the no-op success
+T, pre, snap = bound_repo()
+ok2 = [{'log_line': 2, 'verdict': 'correct', 'snapshot': snap}, {'log_line': 3, 'verdict': 'correct', 'snapshot': snap}]
+runfile(T, 'bS', 1, ok2); runfile(T, 'bS', 2, ok2); batch(T, 'vmerge', 'bS'); git(T, 'add', '-A'); git(T, 'commit', '-qm', 'merged')
+open(os.path.join(T, 'log.jsonl'), 'a').write(json.dumps({'batch': 'f-bS', 'action': 'none', 'why': 'verifier bS: nothing to fix'}) + '\n')
+batch(T, 'fix', 'bS', 'nothing to fix'); r, out, c = completion(T)
+check('r17 control: no findings and no delta confirms', r.returncode == 0 and c.get('confirmed') is True, r)
+open(os.path.join(T, 'concepts', 'a.md'), 'w').write('unreviewed edit\n'); r, out, c = completion(T)
+check('r17: an uncommitted edit to an originally judged-correct file makes a no-op batch stale', r.returncode != 0 and c.get('stale_files') == ['concepts/a.md'], r)
+git(T, 'add', '-A'); git(T, 'commit', '-qm', 'unreviewed commit'); r, out, c = completion(T)
+check('r17: the same edit committed is stale too', r.returncode != 0 and c.get('stale_files') == ['concepts/a.md'], r)
+shutil.rmtree(T, ignore_errors=True)
+# an originally correct file beside a repaired one: editing the correct file after the final check is stale
+T, pre, snap = bound_repo()
+open(os.path.join(T, 'concepts', 'b.md'), 'w').write('b v1\n')
+open(os.path.join(T, 'log.jsonl'), 'a').write(json.dumps({'batch': 'bS', 'action': 'new', 'concept': 'b'}) + '\n')
+git(T, 'add', '-A'); git(T, 'commit', '-qm', 'b'); batch(T, 'retarget', 'bS', head(T), 'added b'); s2 = head(T, 'HEAD~1')
+rows = lambda s: [{'log_line': 2, 'verdict': 'wrong', 'failure': 'use', 'should_be': 'fix a', 'snapshot': s}, {'log_line': 3, 'verdict': 'correct', 'snapshot': s}, {'log_line': 4, 'verdict': 'correct', 'snapshot': s}]
+runfile(T, 'bS', 1, rows(s2)); runfile(T, 'bS', 2, rows(s2)); batch(T, 'vmerge', 'bS'); git(T, 'add', '-A'); git(T, 'commit', '-qm', 'merged')
+open(os.path.join(T, 'concepts', 'a.md'), 'w').write('a repaired\n')
+open(os.path.join(T, 'log.jsonl'), 'a').write(json.dumps({'batch': 'f-bS', 'action': 'refine', 'concept': 'a', 'why': 'verifier bS (log 2): fixed'}) + '\n')
+F = last_json(batch(T, 'fix', 'bS', 'fixed a')).get('final_snapshot', '')
+final_rows(T, resolved(F, ['change:concepts/a.md', 'line-2'])); r, out, c = completion(T)
+check('r17 control: repaired a with b judged correct confirms', r.returncode == 0 and c.get('confirmed') is True, r)
+open(os.path.join(T, 'concepts', 'b.md'), 'w').write('b edited later\n'); git(T, 'add', '-A'); git(T, 'commit', '-qm', 'edit b'); r, out, c = completion(T)
+check('r17: editing the originally correct file beside a repair makes completion stale', r.returncode != 0 and c.get('stale_files') == ['concepts/b.md'], r)
+shutil.rmtree(T, ignore_errors=True)
+# completion.py used directly (the Atlas): batch_status runs the prerequisite checks too, and git failures fail closed
+def status(T):
+    r = subprocess.run(['uv', 'run', '-q', '--offline', '--with', 'pyyaml', 'python', '-c',
+                        "import sys, json; sys.path.insert(0, 'scripts'); import completion; print(json.dumps(completion.batch_status('bS')))"],
+                       cwd=T, capture_output=True, text=True, env={**ENV, 'SB_ROOT': T})
+    try: return json.loads(r.stdout.strip().split('\n')[-1])
+    except (ValueError, IndexError): return {'_err': r.stderr[-300:]}
+T, snap, fx = fixed_bound(); F = fx.get('final_snapshot', ''); final_rows(T, resolved(F, IDS))
+st = status(T)
+check('batch_status: a valid repaired batch is confirmed, with its scope stated', st.get('confirmed') is True and 'lint and fixgap: audit only' in st.get('scope', ''), None)
+vf = os.path.join(T, 'review', 'verify-bS.jsonl'); good = open(vf).read()
+open(vf, 'w').write(good.replace('"wrong"', '"correct"', 1)); st = status(T)
+check('batch_status: a merged file that disagrees with the runs is not confirmed, even though final_check alone reads it', st.get('confirmed') is False and 'do not pass' in st.get('status', ''), None)
+open(vf, 'w').write(good)
+ftf = os.path.join(T, 'review', 'targets', 'bS.final.json'); t0 = json.load(open(ftf)); t0['snapshot'] = 'f' * 40; open(ftf, 'w').write(json.dumps(t0)); st = status(T)
+check('batch_status: a final target naming a commit git cannot read is not confirmed (git failure is not "no change")', st.get('confirmed') is False, None)
+shutil.rmtree(T, ignore_errors=True)
+# an original unclear judgment stays unresolved: a no-op repair confirms the repairs only, and says so
+T, pre, snap = bound_repo()
+uc = [{'log_line': 2, 'verdict': 'unclear', 'snapshot': snap}, {'log_line': 3, 'verdict': 'correct', 'snapshot': snap}]
+runfile(T, 'bS', 1, uc); runfile(T, 'bS', 2, uc); batch(T, 'vmerge', 'bS'); git(T, 'add', '-A'); git(T, 'commit', '-qm', 'merged')
+open(os.path.join(T, 'log.jsonl'), 'a').write(json.dumps({'batch': 'f-bS', 'action': 'none', 'why': 'verifier bS: unclear left for a person'}) + '\n')
+batch(T, 'fix', 'bS', 'nothing to fix'); r, out, c = completion(T)
+check('unclear original: a no-op repair reports the original judgment as still unclear, never as confirmed correct',
+      c.get('unresolved_original') == ['line-2'] and 'still unclear (not confirmed correct)' in c.get('status', '') and 'none were needed' in c.get('status', ''), r)
 shutil.rmtree(T, ignore_errors=True)
 # r12 #3: an unsupported or missing binding fails closed; it never downgrades a new batch to legacy
 T, pre, snap = bound_repo()
