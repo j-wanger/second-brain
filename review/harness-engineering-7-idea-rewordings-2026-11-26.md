@@ -19,3 +19,6 @@ Source: sources/owner/2026-11-26-walkthrough-harness-engineering-7-delegation-an
 - Draft wording (36 words): "Agents sharing a model, prompts, context or tests can fail in correlated ways: the same choices, shared-resource floods, collusion. Agreement is not independent evidence by itself, and different models or role prompts do not guarantee independence."
 - Display name: "Shared models, prompts or context can make agents fail together" (slug kept).
 - Path at closeout: direct statement edit with a History line (the store's path for unsigned ideas), before the decision bundle is planned.
+
+## Closeout queue
+- The reviewer accepted all three drafts as faithful (review/codex-review/harness-engineering-7-audit-2026-11-26.md); all three are queued for the theme closeout: single-writer-agents through an owner-accepted rewording proposal and pull (signed), and fan-out-only-for-separable-work and same-model-swarms-fail-together through direct statement edits with History lines (unsigned), before final bundling. Nothing is applied now.
