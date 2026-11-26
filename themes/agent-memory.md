@@ -1,16 +1,16 @@
 ---
 name: Agent memory
-status: agreed
+status: proposed
 ---
-Build memory only where it beats sending the raw history to the same reader. Treat every note as a bet: write few, only what the record cannot show, only from trusted sources. Raw records stay the authority; summaries serve as keys. Change the store by appending and marking entries invalid. Retire stale facts before an agent sees them, and propagate the change. Guard provenance, invalidation and cleanup hardest; retrieval tuning is cheap.
+Design memory for what the product carries forward; add machinery for a needed capability or a meaningful quality, cost or speed gain. Treat every note as a bet: write few, only what the record cannot show, only from trusted sources. Raw records stay the authority; summaries serve as keys. Change the store by appending and marking entries invalid. Retire stale facts before an agent sees them, and propagate the change. Guard provenance, invalidation and cleanup hardest; retrieval tuning is cheap.
 
 ## Strategy
 
 Any memory design is a set of choices on five operations: form, evolve, retrieve, read and govern [[memory-index-retrieve-read]]. The decisions below take them in a builder's order. Context engineering owns what enters the window; this theme owns the durable store and the recall candidates it offers. A lesson with independent support goes on to improving the harness. Evaluation owns how a store is measured over time: updates, eviction and stale use.
 
-### 1. Whether to build memory
-**Default:** While the history fits the window, send it whole by default; build a store only if it beats that on the same reader [[memory-must-beat-raw-history]]. Beyond the window, or where cost decides, price the build with its break-even number of uses [[price-build-with-break-even]].
-**Why:** While history fits, raw history usually matches or beats memory on accuracy. One memory build cost more than a whole full-context rollout and paid back only after hundreds of questions [[memory-build-pays-back-late]].
+### 1. What memory must enable, and the simplest adequate design
+**Default:** State what the product must carry across sessions or projects; where existing records meet it, no additional system is required. Add a summary, index, digest or store where it delivers a needed capability or a meaningful gain in quality, total cost or response time over feasible simpler alternatives, keeping required quality, traceability and boundaries; full permitted history and simple search are baselines, not loading rules; one call's contents are context engineering's. Where cost decides, price the build with its break-even number of uses [[price-build-with-break-even]].
+**Why:** In recall over conversation history, raw history usually matched or beat memory on accuracy while it fit [[memory-must-beat-raw-history]], and one build paid back only after hundreds of questions [[memory-build-pays-back-late]]; precomputed knowledge helped in some code and documentation settings, with stated limits [[precompute-before-the-question]]. Benefit across projects is unmeasured.
 **Changes when:** History outgrows the window: memory agents beat full context truncated to a budget on weekly recall [[memory-agents-beat-truncated-full-context]], though the gain depends on the task [[full-context-beat-memory-agents-on-recommending]]. A strong retriever can beat full context even when it fits [[rag-ties-full-context]].
 
 ### 2. What to write
@@ -49,13 +49,13 @@ Ranked by cost:
 2. **Stale facts and unpropagated invalidation (decision 6).** Silent: after a schema drift, stored lessons scored zero [[stream-memory-helped-but-went-stale]], and a deleted fact survives in summaries built from it [[propagate-invalidation]].
 3. **Destructive change: rewriting in place, consolidation, cleanup (decisions 4, 6).** Irreversible once the origin is gone: consolidation lost solved tasks [[consolidation-lost-solved-tasks]], and cleanups delete good entries [[selective-repair]]. Appending and keeping raw records keep it reversible.
 4. **Case-shaped lessons (decision 7).** Silent until a sibling case arrives [[lesson-states-the-class-not-the-case]].
-5. **Building a store (decision 1).** Expensive but reversible: the build can cost more than the raw alternative and pay back only after many uses [[memory-build-pays-back-late]]; price it with its break-even before committing [[price-build-with-break-even]].
+5. **Adding memory machinery (decision 1).** Expensive but reversible: the build can cost more than the raw alternative and pay back only after many uses [[memory-build-pays-back-late]]; price it with its break-even before committing [[price-build-with-break-even]].
 6. **Cheap and reversible:** what to write while the raw record stays, the recall schedule and ranking. Default, check against raw history on task outcomes, move on.
 
 ## What to try next
 1. **Warning-only invalidation against retire-and-propagate,** across a stream of updates and deletions. One arm only warns on a changed fact; the other retires stale entries before exposure and marks dependents stale. Score both sides: stale entries that still steer, and required good entries lost [[selective-repair]]. If warning matches on both, it becomes an accepted alternative to retirement; if not, retirement and propagation are required. Settles [[drop-stale-before-exposure]] and [[propagate-invalidation]] against an in-place warning [[code-wins-sentence-fixed-stale-docs]]; evaluation owns the measurement design.
 2. **Raw against distilled, same reader, per domain.** A domain where distilled form wins on unseen tasks gets distilled values, raw kept as source. Settles when [[raw-value-summary-key]] yields to distilled form ([[distilled-lessons-beat-raw-trajectories]] against [[agents-on-raw-history-beat-memory-stores]]).
-3. **Memory against raw history as history grows,** priced with break-even. The crossover length becomes the build threshold. Finds where [[memory-must-beat-raw-history]] flips the default to building.
+3. **Memory against raw history as history grows,** priced with break-even. The crossover length becomes the build threshold. Finds where added machinery beats the simpler adequate design for recall over a growing history [[memory-must-beat-raw-history]].
 4. **One lesson admitted two ways,** as a memory note and through the improvement acceptance step, scored on unseen siblings. If the paths score alike, one admission rule serves both. Settles whether factual memory and learned steering need separate admission rules [[lesson-states-the-class-not-the-case]] [[learned-context-states-facts-not-advice]].
 5. **Retire by outcome against never prune,** on one task stream. If never pruning wins, retirement waits for a measured bad-outcome rule. Settles the retire clause of [[note-is-a-bet]], which [[pruning-trailed-unpruned-memory]] contests.
 
@@ -85,3 +85,4 @@ Ranked by cost:
 - 2026-11-19 t3: rewritten to the v3 format (strategy, cost of error, trials; counts removed)
 - 2026-11-19 t3b: fixes from the accuracy check and the outside fit review
 - 2026-11-18 p: signed off in the Atlas
+- 2026-11-26: opening sentence, Strategy section 1 and its two references (risk item 5, trial 3) reframed under the owner's walkthrough answer on agent-memory/1 (sources/owner/2026-11-26-walkthrough-agent-memory-1-purpose-and-design.md); the rest unchanged. Status back to proposed until the Agent memory theme closeout records the new text; the 2026-11-22 signed record is preserved (review/themes/agent-memory-theme-delta-2026-11-26.md).
