@@ -2,6 +2,7 @@
 
 Source: sources/owner/2026-11-26-walkthrough-agent-memory-1-purpose-and-design.md (owner answer "Agree with this principle and framing", which authorizes replacing the raw-history-first rule in decision 1 and the matching theme framing, preserving the previous signed record as history).
 Also: sources/owner/2026-11-26-walkthrough-agent-memory-2-source-trust.md (owner answer "Agree with these refinements" on decision 2), for the opening clause on sources, Strategy section 3's trust rule and Changes when, and the matching tension line.
+Also: sources/owner/2026-11-26-walkthrough-agent-memory-3-what-to-keep.md (owner answer "Agree with these refinements" on decision 3), for the opening clause on what to keep and Strategy section 2's selection rules.
 
 ## The previous signed record (preserved, unchanged)
 - consumption/agreed.json key theme:agent-memory, state agreed, at 2026-11-22T00:45:22.467Z; statement SHA-256 c2172fe14dd3ec8f76c816dbeb2016bddfa89f2ae262a2d77e76f7438106da77, equal byte for byte to the theme body before this change.
@@ -24,7 +25,7 @@ Only the lines below; every other line of the reading is unchanged. Status goes 
 
   After:
 
-      Design memory for what the product carries forward; add machinery for a needed capability or a meaningful quality, cost or speed gain. Treat every note as a bet: write few, only what the record cannot show, keeping sources. Raw records stay the authority; summaries serve as keys. Change the store by appending and marking entries invalid. Retire stale facts before an agent sees them, and propagate the change. Guard provenance, invalidation and cleanup hardest; retrieval tuning is cheap.
+      Design memory for what the product carries forward; add machinery for a needed capability or a meaningful quality, cost or speed gain. Treat every note as a bet: keep what has a plausible future use, sourced. Raw records stay the authority; summaries serve as keys. Change the store by appending and marking entries invalid. Retire stale facts before an agent sees them, and propagate the change. Guard provenance, invalidation and cleanup hardest; retrieval tuning is cheap.
 
 - Before:
 
@@ -37,6 +38,22 @@ Only the lines below; every other line of the reading is unchanged. Status goes 
       ### 1. What memory must enable, and the simplest adequate design
       **Default:** State what the product must carry across sessions or projects; where existing records meet it, no additional system is required. Add a summary, index, digest or store where it delivers a needed capability or a meaningful gain in quality, total cost or response time over feasible simpler alternatives, keeping required quality, traceability and boundaries; full permitted history and simple search are feasible candidate baselines, not loading rules; one call's contents are context engineering's. Where cost decides, price the build by its break-even uses [[price-build-with-break-even]].
       **Why:** In recall over conversation history, raw history usually matched or beat memory on accuracy while it fit [[memory-must-beat-raw-history]], and one build paid back only after hundreds of questions [[memory-build-pays-back-late]]; precomputed knowledge helped in some code and documentation settings, with stated limits [[precompute-before-the-question]]. General cross-project benefit is unproved.
+
+- Before:
+
+      **Default:** Write few notes, each a bet that it will be useful later [[note-is-a-bet]], and skip material unlikely to be needed again for this user [[gate-writes-by-expected-lifespan]]. Where a full record exists, rebuild views from it and note only what it cannot show, such as rejected alternatives [[note-what-the-record-lacks]]. A hand-written note keeps what rarely changes: the coarse map, boundaries, invariants; fast detail is generated from the record or checked against it [[hand-notes-hold-what-rarely-changes]]. Factual notes admit only claims the environment can confirm [[learned-context-states-facts-not-advice]]; advice on how to behave is steering, which goes through improving the harness's acceptance step, not into memory (map); routines go by decision 7. Capture cheaply while working and organize in a later pass [[capture-now-organize-later]]. Record what is not yet known as one hypothesis per quantity, so a verdict on one leaves the rest standing [[one-hypothesis-per-quantity]] (unmeasured).
+
+  After:
+
+      **Default:** Write few notes, each a bet that it will be useful later [[note-is-a-bet]], kept in the scope and lifetime its use needs [[gate-writes-by-expected-lifespan]]. Prefer a pointer or view of an existing record; a sourced copy or summary where it materially aids access or continuity; keep rejected alternatives [[note-what-the-record-lacks]]. A hand-written note keeps what rarely changes: the coarse map, boundaries, invariants; fast detail is generated from the record or checked against it [[hand-notes-hold-what-rarely-changes]]. Factual notes keep their status, a hypothesis marked as one [[learned-context-states-facts-not-advice]]; advice on how to behave is steering, which goes through improving the harness's acceptance step, not into memory (map); routines go by decision 7. Capture cheaply while working and organize in a later pass [[capture-now-organize-later]]. Record what is not yet known as one hypothesis per quantity, so a verdict on one leaves the rest standing [[one-hypothesis-per-quantity]] (unmeasured).
+
+- Before:
+
+      **Changes when:** More notes keep paying: a playbook that kept accumulating bullets beat a concise optimized prompt [[playbook-beat-prompt-optimizer]]. The signed statement also warns that a gate guessing poorly does worse than storing everything; nothing has measured that yet.
+
+  After:
+
+      **Changes when:** More notes keep paying: a playbook that kept accumulating bullets beat a concise optimized prompt [[playbook-beat-prompt-optimizer]]. The idea's warning that a poorly guessing gate does worse than storing everything is unmeasured.
 
 - Before:
 
@@ -82,3 +99,4 @@ Only the lines below; every other line of the reading is unchanged. Status goes 
 - agent-memory/1 replaced per the same answer (question, principle, Default, Why, Changes when, check; audit open); its id and file name are unchanged.
 - Cross-references reconciled minimally: context-engineering/1 and agent-memory/6 no longer defer raw-history loading to agent-memory/1, and agent-memory/6's not-applicable case no longer mentions raw history sent whole; neither decision's own policy is adopted or otherwise changed.
 - agent-memory/2 replaced per its answer (principle, Default, Why, Changes when, check; audit open); its question title is kept because agent-boundaries/8's recorded statement cites it.
+- agent-memory/3 replaced per its answer (principle, Default, Why, Changes when, check; audit open); question title kept, since other decisions cite it. agent-memory/2's selection reference no longer says "still pending".
