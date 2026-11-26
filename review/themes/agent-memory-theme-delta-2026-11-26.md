@@ -51,7 +51,7 @@ Only the lines below; every other line of the reading is unchanged. Status goes 
 
   After:
 
-      3. **Memory against raw history as history grows,** priced with break-even. The crossover length becomes the build threshold. Finds where added machinery beats the simpler adequate design for recall over a growing history [[memory-must-beat-raw-history]].
+      3. **Memory against raw history as history grows,** priced with break-even. The crossover length becomes a candidate threshold for that recall task and design only. Finds where added machinery beats the simpler adequate design for recall over a growing history [[memory-must-beat-raw-history]].
 
 ## Related decision changes
 - agent-memory/1 replaced per the same answer (question, principle, Default, Why, Changes when, check; audit open); its id and file name are unchanged.

@@ -16,12 +16,16 @@ loose: []
 from:
 - context-engineering/1
 - context-engineering/2
-audit: passes
+audit: open
 ---
 **Default:** Load every turn only instructions, which instruction source wins, pointers to the rest and, under a step or spend cap, used-against-cap; the agent fetches everything else through tools. Keep a written list of must-hold rules and load each of them inline, never behind a pointer, and keep the loaded total below the effective context length measured on your own workload. State the budget line as counts used of the cap (steps, tool calls, fixes or spend), appended after the cached prefix described in [decision: "How does the running context change as a session goes on, fills up or fixates?"]; never push standing against the context window, and serve time left and hardware use through a status tool, not timed reminders. The budget line only informs: the cap is enforced under [decision: "Where do the agent's restraints, budget, stop switch and authority ceiling live?"], what persists across sessions, and the memory design behind it, follows [decision: "What must memory enable across sessions or projects, and what is the simplest design that meets those needs?"], and any memory-derived per-turn line follows [decision: "How does memory enter the agent's context, and through what search?"].
 **Why:** Every-turn content is paid on each turn and its errors spread to everything the agent does, while a rule file the agent had to open itself was almost never opened and one sentence saying the code wins moved most stale-doc choices to the code. A per-iteration tool-call budget block matched baseline accuracy at a tenth of the budget, whereas reminders pushed at fixed shares of the budget hurt against a pulled status tool and a model shown its context-window standing wrapped up early.
 **Changes when:** A task fails because an item behind a pointer was never opened: move that item inline. Runs stop with budget left and work unfinished once the budget line appears (one harness removed 70%/90% warnings for this, unmeasured): replace the per-cycle line with one late notice.
 
+## Open
+- Cross-reference changed 2026-11-26 for the reframed agent-memory/1 (sources/owner/2026-11-26-walkthrough-agent-memory-1-purpose-and-design.md): raw-history loading is no longer deferred there, and the earlier audit does not cover the changed precedence text. Re-audit of that change pending (audit open); owner adoption of this decision's policy is still pending.
+
 ## History
 - 2026-11-24: v2 (owner shape, FRAMEWORK §8d); refuting check: passes
 - 2026-11-26: cross-reference updated for the reframed agent-memory/1 (owner walkthrough): that decision no longer governs loading raw session history into a turn; no other change to this decision.
+- 2026-11-26: audit passes -> open for the cross-reference change only.
