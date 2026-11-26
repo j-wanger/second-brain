@@ -48,3 +48,6 @@ Source: sources/owner/2026-11-26-walkthrough-harness-engineering-8-concurrent-wo
 ## Unchanged
 - concurrent-agents-conflict-through-reads (no direct record): compatible; it matches the decision's read-dependency and combined-result rules.
 - hacks-spread-between-agents (direct record: read 2026-11-16T20:47:16.933Z): preserved as it stands, with its read record and source unchanged and no upgrade to agreed through any bundle. Its categorical propagation claim is not endorsed by this review; the decision's own bound is that shared work is information to check, not authority or proof.
+
+## Closeout queue
+- The reviewer accepted all seven drafts as faithful (review/codex-review/harness-engineering-8-audit-2026-11-26.md); all seven are queued for the theme closeout: parallel-tasks-collide-in-shared-files through an owner-accepted rewording proposal, export and pull (signed), and agent-per-working-copy, coordinate-for-agent-death, cap-parallel-agents-at-the-constraint, shared-work-view-carries-coordination, shared-roster-lets-agents-pick-roles and discount-restated-contributions through direct statement edits with History lines (unsigned), before final bundling. concurrent-agents-conflict-through-reads stays unchanged; hacks-spread-between-agents stays a direct read, neither endorsed nor upgraded. Nothing is applied now.
