@@ -79,7 +79,7 @@ Only the lines below; every other line of the reading is unchanged. Status goes 
 
   After:
 
-      **Default:** Search for the task and role; stop when support suffices and further search, including verification, is unlikely to repay its cost [[stop-search-when-evidence-suffices]]. Assess what results support before relying on them; allow a scoped "nothing relevant" [[reading-is-a-stage]]. Give tool results a task-fit form, reducing only where useful, keeping needed results, errors, status [[reduce-bulky-input-before-the-model-reads-it]]; derived text stays traceable to source and version, recoverable where needed; raw is not thereby true, current or authoritative [[derived-knowledge-checkable-against-origin]]. Transform the working view traceably, keeping originals [[model-history-changed-only-where-content-enters]], and keep the structure the model interface requires, including earlier reasoning where expected [[keep-own-reasoning-in-turn-history]]. Limits (scope, pagination, truncation, estimates) show in text or fields the agent receives, with recovery where needed [[tool-output-states-its-limits]]. Tool interfaces and prompt data are written for the model and tuned on held-out tasks [[tool-interface-is-context]] [[represent-prompt-data-for-the-model]].
+      **Default:** Search for the task and role; stop when support suffices and further search, including verification, is unlikely to repay its cost [[stop-search-when-evidence-suffices]]. Assess what results support before relying on them; allow a scoped "nothing relevant" [[reading-is-a-stage]]. Give tool results a task-fit form, reducing only where useful, keeping needed results, errors, status [[reduce-bulky-input-before-the-model-reads-it]]; derived text stays traceable to source and version, recoverable where needed; raw is not thereby true, current or authoritative [[derived-knowledge-checkable-against-origin]]. Transform the working view traceably, keeping needed originals under access and retention rules [[model-history-changed-only-where-content-enters]], and the structure the model interface requires, including expected earlier reasoning [[keep-own-reasoning-in-turn-history]]. Limits (scope, pagination, truncation, estimates) show in text or fields the agent receives, with recovery where needed [[tool-output-states-its-limits]]. Tool interfaces and prompt data are written for the model and tuned on held-out tasks [[tool-interface-is-context]] [[represent-prompt-data-for-the-model]].
 
 - Before:
 
@@ -96,7 +96,7 @@ Only the lines below; every other line of the reading is unchanged. Status goes 
 
   After:
 
-      **Default:** Raw history is one option; masking and summaries scored below it in one setup [[context-management-lost-to-raw-once]]. Coordinate limits and compaction with compatible current measures, leaving room to finish and recover [[one-fullness-measure-for-context-actions]]. Before dropping still-needed context, keep a usable continuation state (existing records can serve) and reconcile it on resume [[persist-state-before-context-loss]]. Diagnose stalls and recover in proportion; a note-based restart is one option [[reset-context-to-break-fixation]], keeps accepted stages [[freeze-accepted-stages]] and renews no permission or budget.
+      **Default:** Raw history is one option; masking and summaries scored below it in one setup [[context-management-lost-to-raw-once]]. Coordinate limits and compaction with compatible current measures and headroom [[one-fullness-measure-for-context-actions]]. Before dropping still-needed context, keep a usable continuation state (existing records can serve) and reconcile it on resume [[persist-state-before-context-loss]]. Diagnose stalls and recover in proportion; a note-based restart is one option [[reset-context-to-break-fixation]], keeps accepted stages [[freeze-accepted-stages]] and renews no permission or budget.
       **Why:** Aside rules were lost in the hardest cell of one compaction probe [[aside-rules-lost-in-compaction]], though lost text did not always change behaviour. In one incident split measures cut tool output while compaction never fired [[split-fullness-measures-dead-zone]]: limits must cooperate, not share one number. Restart evidence is mixed by task and model.
 
 - Before:
@@ -124,8 +124,8 @@ Only the lines below; every other line of the reading is unchanged. Status goes 
 
   After:
 
-      - **Stable history against edited working views:** editing broke the cache and lowered serving throughput in one setup [[suffix-cache-reuse-throughput-drop]] [[context-editing-cost-more-than-saved]]; originals are kept either way, and which view wins is open.
-      - **Stable prefix against varied context:** uniform rhythms got imitated [[vary-repeated-context]]; variation is not required, and how to vary where needed without breaking the cache is open.
+      - **Stable history against edited working views:** reported cache, cost and throughput trade-offs depend on setup [[suffix-cache-reuse-throughput-drop]] [[context-editing-cost-more-than-saved]]; needed originals are kept either way, and which view wins is open.
+      - **Stable prefix against varied context:** rhythm imitation is a proposed reason to vary [[vary-repeated-context]]; variation is an option, not required, and how to vary without breaking the cache is open.
 
 - Before:
 
