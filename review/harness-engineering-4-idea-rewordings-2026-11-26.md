@@ -52,5 +52,5 @@ Source: sources/owner/2026-11-26-walkthrough-harness-engineering-4-recovery.md (
 - Display name: "Choose continuation, reset or restart from evidence" (slug kept).
 - Path at closeout: file with ./sb propose, publish so the page shows it, record the owner-accepted proposal decision and the idea's state (guarded by its current version), export, and pull so the statement is replaced with a History line; the old statement stays in log.jsonl, the snapshots and git history.
 
-## Recommendation on the signed retry-only-on-the-cause
-- The narrowest reading (a classification may be "unknown") is compatible, but its name and first clause read as requiring a known cause before any retry, which the owner's answer rejects ("a proven root cause is not always available first"). Recommended: queue the proposal; the reviewer may instead keep it unchanged with this note.
+## Closeout queue
+- The reviewer accepted all eight drafts as faithful implementation (review/codex-review/harness-engineering-4-audit-2026-11-26.md); all eight are queued for the theme closeout: retry-only-on-the-cause, freeze-accepted-stages and spend-before-the-run through owner-accepted rewording proposals (signed), and one-unit-per-fresh-session, refine-callees-before-callers, isolate-the-retry, keep-failed-outputs-out-of-the-cache and provision-sandbox-on-demand through direct statement edits with History lines (unsigned), before final bundling. Nothing is applied now.
