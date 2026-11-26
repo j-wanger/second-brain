@@ -51,3 +51,4 @@ Only the lines below; every other line of the reading is unchanged. Status goes 
 - context-engineering/1 replaced per its answer (principle, Default, Why, Changes when, check; audit open); question title kept; its agent-memory/1 and /6 cross-references kept.
 - context-engineering/2 replaced per its answer (principle, Default, Why, Changes when, check; audit open); question title kept; stale Open note on the exact-anchor idea repaired. No particular cut approved.
 - context-engineering/3: its check's cross-reference to /2 corrected (no per-line note required there); its remaining per-line-reason scoring flagged for its own turn, not adopted.
+- context-engineering/9: its Default's cross-reference to /2 corrected (no per-line note required there); its per-edit failure-note scoring flagged for its own turn; the removal-first policy not adopted.
