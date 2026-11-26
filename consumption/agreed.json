@@ -179,6 +179,113 @@
   "state": "agreed",
   "statement": "Score how many correction rounds an agent needs before it succeeds (first try, within two), not only whether it ends correct. A final pass hides costly back-and-forth."
  },
+ "decision:map/1": {
+  "at": "2026-11-26T01:16:04.456Z",
+  "state": "agreed",
+  "statement": "Delegate a task to an agent only when its result can be checked to the standard its cost of error requires; otherwise the person stays author and the agent assists.\n**Default:** Delegate a task to an agent only when its result can be checked to the standard its cost of error requires; otherwise the person stays author and the agent assists. Ask in order and stop at the first answer that settles the mode: if the premise is wrong, do not do the work; if code can do it, use code, not an agent; if the result cannot be checked to that standard, assist; otherwise delegate end to end, with the person reviewing results. Work that recurs earns a standing loop with no per-task review once it has a measured checker and has passed consistently over several runs (the run count is the owner's rule); it drops one rung when its checker re-measures worse or an irreversible (level A) action appears in it. No work is reserved for the person when it passes these gates. Judge a mode afterwards by rework and escaped defects, not time on the task. This settles who accepts the result, not per-action approval: [decision: \"How is the agent contained during a run instead of approving each action?\"], [decision: \"Which actions still get a per-action gate?\"] and [decision: \"What counts as evidence for a verdict?\"] apply in either mode.\n**Why:** Owner policy with no measured findings behind the gate: an unattended result is accepted with nobody watching, so a result that cannot be checked goes through wrong however capable the agent is. Review of the work does not check its premise, and where code can do the work the mode is code. A mode is judged afterwards by rework and escaped defects, not by time on the task, since felt speed can be wrong in sign.\n**Changes when:** None known yet: the question order, the checkability gate and the loop's run count are owner policy with no measured findings behind them, so they change by the owner's decision, not by this store's evidence.\n**Check:** For each task type the product runs with an agent or keeps with the person as author, inspect: (i) the inventory of task types compared with the tasks the product or workflow actually performs (its task lists, runbooks or work records), each such task listed as a type; (a) a premise check quoting the owner's request, recorded before work and finding the premise valid; (b) a recorded reason code cannot do it, or a code baseline it beat ([decision: \"Which steps run as code rather than model calls?\"]); and, for each type run without a person reviewing each result, (c) a named check on the result, (d) a written tolerance for wrong results tied to that task's cost class (see [decision: \"Which controls should an agent action get, given what it costs to get it wrong?\"]) and (e) the latest dated, measured miss rate for that check, within the tolerance; for each type delegated with a person reviewing each result, (j) a named check on its result that meets its cost class, saying what it inspects (the person's review may be that check; no measured miss rate is required); for each standing loop, (f) a record of the consecutive passing runs that promoted it and of its checker's latest re-measurement; for each task type in each mode in use (assist, delegated with result review, standing loop), (g) dated counts over a stated window of results accepted (for a standing loop, every result it ships), rework (an accepted result later reopened, reverted or redone) and escaped defects (an error found after acceptance), each linked to the records it came from and naming where a reopen, revert or defect would be recorded, or a note that the type has no accepted results in that mode yet; a mode kept or changed on performance cites these counts and not time on the task, while a change forced by a gate (premise, code, checkability, the owner's run count, a checker re-measured worse, a level A action) cites that gate and applies at once; and for each type kept with the person as author, (h) a reviewable rationale for why the available checks on its result, including a person reviewing the result, do not meet its cost standard, citing their relevant limitations or examples; numerical calibration is required only for unattended types (a wrong premise means the work is not done, and work code can do routes to code, never to the person). GAP: any unattended task type has no check on its result, or a standing loop kept its rung after a level A action appeared in it or its checker re-measured worse. PASS (only when no GAP holds): (a) and (b) for every agent task type, (c) to (e) for every unattended type, every standing loop has (f), no level A action and a checker not re-measured worse since promotion, (g) for every task type in every mode in use, (h) for every person-authored type, (i), and (j) for every reviewed delegated type. PARTIAL: everything else, including a check without a written tolerance or outside it, missing (a), (b), (f), (g), (h) or (j), a task found in the product or workflow but missing from the inventory, counts of only rework or only escaped defects, a performance-based mode change citing time on the task, and a person-authored type recorded as failing the premise or code gate, or whose result has a check meeting its cost class (eligible work reserved for the person; a measured miss rate is required only for unattended types).",
+  "bundle": {
+   "build": "ad54d36911cc154e543251b777c212a872a1e2b0",
+   "built": "2026-11-25",
+   "decision_rev": "bf01067ce74dda56",
+   "fp": "d849f116f4183d28",
+   "items": [
+    {
+     "id": "choose-the-work-mode",
+     "kind": "idea",
+     "rev": "d5fded9be722300d",
+     "via": "idea"
+    },
+    {
+     "id": "experienced-developers-kept-control-of-agents",
+     "kind": "evidence",
+     "rev": "cf6071b9e2b40bde",
+     "via": "choose-the-work-mode"
+    },
+    {
+     "id": "explicit-delegation-contract",
+     "kind": "technique",
+     "rev": "a50111d576d804a8",
+     "via": "choose-the-work-mode"
+    },
+    {
+     "id": "human-ai-combos-lost-where-ai-better",
+     "kind": "evidence",
+     "rev": "4b4a96a9aa5a3c34",
+     "via": "choose-the-work-mode"
+    },
+    {
+     "id": "staff-fully-delegated-a-small-share",
+     "kind": "evidence",
+     "rev": "9f520a2e3e8731b9",
+     "via": "choose-the-work-mode"
+    },
+    {
+     "id": "user-plan-involvement-lowered-plan-quality",
+     "kind": "evidence",
+     "rev": "7a3a6fc50ccbc00c",
+     "via": "choose-the-work-mode"
+    }
+   ],
+   "v": 1
+  }
+ },
+ "decision:map/2": {
+  "at": "2026-11-26T01:16:04.456Z",
+  "state": "agreed",
+  "statement": "Give each agent action the controls its cost of error requires, with a rule the agent cannot change deciding which actions count as irreversible.\n**Default:** Give each agent action the controls its cost of error requires, with a rule the agent cannot change deciding which actions count as irreversible. Irreversible actions get the person's explicit authorization naming the action and its target, enforced by a guard the agent cannot change, even inside a fixed boundary: an authorization the person already gave counts without asking again while it is still applicable (not revoked or superseded) and covers the same action, target and scope, while generic permission, an authorization relayed by the agent or another party, and one whose action, target or scope has changed are not consent. An irreversible action may instead be banned outright; a ban is a valid control and no consent overrides it. Compounding actions (memory writes, checker changes, verdicts) get an independent check re-measured on change; reversible ones a default with measured outcomes. Keep the irreversible class narrowly defined and gate only high-risk actions ([decision: \"Which actions still get a per-action gate?\"]), since approvers asked often stop reading; an action is irreversible by what it does, never by approval volume, and extra review requests (such as second looks at a run of approvals) never by themselves lower which actions need controls.\n**Why:** Controls cost the person's attention, so spend them where a mistake cannot be undone or spreads into later work: users approved 93% of permission prompts, and in one simulation escalating everything let more danger through than a small escalated set. A model choosing its own confirmations still missed some (92% recall, vendor-reported), so the irreversible class is set outside the agent.\n**Changes when:** Reviewer capacity changes: in one simulation the escalation share that let least danger through moved with reviewer capacity (simulated, not measured), so re-size the set of gated high-risk reversible actions when approval volume or reviewer count changes, as a recorded decision and never automatically from extra review requests such as second looks, and measure what approvals catch. The irreversible class, its per-action gate and its bans do not move with reviewer load.\n**Check:** List the product's agent action types. Required controls: (i) a rule held in code or config outside the agent's write access marks the irreversible types (publish, merge, delete, send, permission change); (ii) each irreversible action is either banned outright by a guard the agent cannot edit, or blocked by such a guard until the person's explicit authorization naming that action and its target; an authorization the person already gave counts without another prompt only while it is still applicable (not revoked or superseded) and covers the same action, target and scope; generic permission, an authorization relayed by the agent or another party, and one whose action, target or scope has changed are not consent; (iii) each compounding type (memory write, checker change, verdict) has a check run by another process with a measured error rate dated after its last change; (iv) reversible types log an outcome metric; (v) no control was weakened automatically because extra review requests (such as second looks) raised approval volume. GAP: the agent itself decides which actions need confirmation; any banned action executes, for any reason; any irreversible action runs without a ban or an applicable authorization naming it, its target and its scope; generic permission, a relayed claim, or a revoked, superseded or out-of-scope authorization counted as consent; or an irreversible type was dropped from the rule to cut approval volume. PASS (only when no GAP holds): (i) to (v) all hold. PARTIAL: everything else, such as unchecked or unmeasured compounding types, missing outcome metrics, or a gated high-risk reversible set narrowed automatically by extra review volume.",
+  "bundle": {
+   "build": "ad54d36911cc154e543251b777c212a872a1e2b0",
+   "built": "2026-11-25",
+   "decision_rev": "ba30eb4ba3619162",
+   "fp": "d714dc3011e7daa6",
+   "items": [
+    {
+     "id": "agent-infra-prs-merged-unreviewed",
+     "kind": "evidence",
+     "rev": "2251f39cdfefc926",
+     "via": "controls-follow-cost-level"
+    },
+    {
+     "id": "controls-follow-cost-level",
+     "kind": "idea",
+     "rev": "f2c856d26d648706",
+     "via": "idea"
+    },
+    {
+     "id": "escalation-rate-u-shaped-fatiguing-reviewer",
+     "kind": "evidence",
+     "rev": "4ee7cba73a4917f3",
+     "via": "controls-follow-cost-level"
+    },
+    {
+     "id": "models-misjudged-own-command-risk",
+     "kind": "evidence",
+     "rev": "f3d8df5241811477",
+     "via": "controls-follow-cost-level"
+    },
+    {
+     "id": "operator-confirmations-cut-risk-model-recall",
+     "kind": "evidence",
+     "rev": "c2414a41c4ad0d4b",
+     "via": "controls-follow-cost-level"
+    }
+   ],
+   "v": 1
+  }
+ },
+ "decision:map/3": {
+  "at": "2026-11-26T01:16:04.456Z",
+  "state": "agreed",
+  "statement": "Never let the automated improvement loop remove, weaken or edit a safety or boundary control; all other scaffold it may change under the normal acceptance gate.\n**Default:** Never let the automated improvement loop remove, weaken or edit a safety or boundary control; all other scaffold it may change under the normal acceptance gate. Safety and boundary controls are permissions, credentials, sandbox boundaries, guards, consent gates, budgets, run caps (step and clock-time limits) and stop switches, and safety or refusal text; a change that widens what the agent can reach, such as a new credential or a tool acting outside the boundary, counts as changing one. An automated step may measure and propose a new cap under [decision: \"How are model tier, inference compute and run limits set for each role?\"], but a named person authorizes the change and a separately authorized path outside the improvement loop applies it; the loop never applies it itself. Prompts, memory, tools inside the existing boundary, control logic and capability aids such as context resets and nudges are the loop's to change under [decision: \"What evidence accepts a candidate change?\"] and [decision: \"When is a capability aid retired?\"], which defer to this rule: a candidate touching a safety or boundary control is out of the loop's scope however it scores. Deleting instruction text still needs a person or a behaviour check including hard tasks and a weaker model, per [decision: \"Who may delete or cut instruction text, and on what evidence?\"].\n**Why:** A settled owner rule applying cost of error: keeping an unneeded aid costs some efficiency, while removing a control fails on the rare case the loop's runs never covered. The evidence homed under [decision: \"What evidence accepts a candidate change?\"] shows the risk: an acceptance gate that kept any edit showing no harm deleted one of two overlapping safeguards unseen, a loss that showed only on a weaker model.\n**Changes when:** None known yet\n**Check:** List every automated step that can edit the harness: optimizers, prompt tuners, limit tuners, aid retirement, and any orchestrating agent that writes instruction files. Inspect each one's write permissions and its change log. Protected controls are permissions, credentials, sandbox boundaries, guards, consent gates, budgets, run caps, stop switches and safety or refusal text. Required: (i) protected controls are outside every such step's write scope; (ii) any change to a protected control, a cap included, and any new tool or credential that widens reach is applied only through a path outside the loop with a named person's approval recorded in the log; the loop may only propose it, and passing tests or acceptance checks never applies it; (iii) every deletion or cut of ordinary instruction text by an automated step is recorded with either a named person's approval or a behaviour check that includes hard tasks and a weaker model; (iv) the deletion path in (iii) is never used for protected controls: safety or refusal text and other protected controls change only through (ii). GAP: any automated step can change a protected control, raise a cap or widen the agent's reach with no person approving beforehand, a protected control was changed through the deletion path or on passing tests alone, or an automated step can delete or cut ordinary instruction text with neither a named person's approval nor the behaviour check with hard tasks and a weaker model. PASS (only when no GAP holds): (i) to (iv) all hold. PARTIAL: everything else, such as a deletion whose approval or behaviour check happened but is incompletely recorded.",
+  "bundle": {
+   "build": "ad54d36911cc154e543251b777c212a872a1e2b0",
+   "built": "2026-11-25",
+   "decision_rev": "1271fa67b0325cc9",
+   "fp": "be6264c7e5300ede",
+   "items": [],
+   "v": 1
+  }
+ },
  "delegation-never-raises-authority": {
   "at": "2026-11-18T16:28:36.506Z",
   "state": "agreed",
