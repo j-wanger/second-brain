@@ -6,6 +6,7 @@ Also: sources/owner/2026-11-26-walkthrough-agent-memory-3-what-to-keep.md (owner
 Also: sources/owner/2026-11-26-walkthrough-agent-memory-4-evidence-and-use.md (owner answer "Agree with these refinements" on decision 4), for the opening clause on records, Strategy section 4's form and authority clauses, and Strategy section 3's storage clause.
 Also: sources/owner/2026-11-26-walkthrough-agent-memory-5-updating.md (owner answer "Agreed" on decision 5, after "Walk me through it" and the reviewer's explanation), for the opening clause on change, Strategy section 4's change clause, section 6's currency clauses and risk item 3's title and reversibility line.
 Also: sources/owner/2026-11-26-walkthrough-agent-memory-6-role-based-recall.md (owner answer "Agreed" on decision 6, with the refinement to separate by type of work or role), for Strategy section 5's recall Default and Why and section 3's sharing clause.
+Also: sources/owner/2026-11-26-walkthrough-agent-memory-7-lessons.md (owner answer "Yes" on decision 7), for Strategy section 7's lesson Default and Why.
 
 ## The previous signed record (preserved, unchanged)
 - consumption/agreed.json key theme:agent-memory, state agreed, at 2026-11-22T00:45:22.467Z; statement SHA-256 c2172fe14dd3ec8f76c816dbeb2016bddfa89f2ae262a2d77e76f7438106da77, equal byte for byte to the theme body before this change.
@@ -106,6 +107,16 @@ Only the lines below; every other line of the reading is unchanged. Status goes 
 
 - Before:
 
+      **Default:** Organize successful runs into a few reusable routines or verified tools, and test them against the raw runs they came from [[induce-routines-from-successes]]. A lesson from a correction states the class, not the case [[lesson-states-the-class-not-the-case]]. One case earns a note; only independent cases across tasks earn a shared rule [[lesson-reach-needs-independent-cases]].
+      **Why:** Memory kept the revealed case and almost never the class name [[memory-kept-the-case-not-the-class]], so it passes practice and fails unseen siblings. Organized lessons can pay well: a self-curated cheatsheet lifted several tasks sharply [[curated-cheatsheet-raised-accuracy]].
+
+  After:
+
+      **Default:** Keep the case, a candidate lesson, a supported claim and an active instruction distinct; organize runs into routines or tools, checked in proportion to the claim [[induce-routines-from-successes]]. Scope a lesson to its evidence, naming supported classes [[lesson-states-the-class-not-the-case]]. Reach follows independent support, tested on new and non-applicable cases; activation needs agreed acceptance [[lesson-reach-needs-independent-cases]].
+      **Why:** In one benchmark memory kept the revealed case, rarely the class [[memory-kept-the-case-not-the-class]], passing practice and failing unseen siblings. Organized lessons can pay well: a self-curated cheatsheet lifted several tasks sharply [[curated-cheatsheet-raised-accuracy]].
+
+- Before:
+
       3. **Destructive change: rewriting in place, consolidation, cleanup (decisions 4, 6).** Irreversible once the origin is gone: consolidation lost solved tasks [[consolidation-lost-solved-tasks]], and cleanups delete good entries [[selective-repair]]. Appending and keeping raw records keep it reversible.
 
   After:
@@ -144,3 +155,4 @@ Only the lines below; every other line of the reading is unchanged. Status goes 
 - agent-memory/4 replaced per its answer (principle, Default, Why, Changes when, check; audit open); question title kept. context-engineering/5's memory-hit sentence and its check's two memory clauses aligned (audit open for that change only; its own policy not adopted).
 - agent-memory/5 replaced per its answer (principle, Default, Why, Changes when, check; audit open); question title kept. agent-memory/4's updating reference no longer pending (retirement stays pending).
 - agent-memory/6 replaced per its answer (principle, Default, Why, Changes when, check; audit open); question title kept. agent-memory/2's flagged preload conflict closed. context-engineering/1's every-turn content rule gained the memory exception for role- and task-appropriate delivery (principle, Default, check; audit open; its own policy not adopted).
+- agent-memory/7 replaced per its answer (principle, Default, Why, Changes when, check; audit open); question title kept.
