@@ -1,5 +1,5 @@
 # Harness engineering/4: faithful rewordings of its governing ideas (drafts for review, 2026-11-26)
-Source: sources/owner/2026-11-26-walkthrough-harness-engineering-4-recovery.md (owner answer "Yes"), which replaced the fixed fresh-session recipe, the mandatory component order, the mandatory fresh process for every retry, the mandatory raw-log handoff and the blanket cache rule for failed or empty outputs. These drafts only implement that answer. Nothing is filed or applied: concepts/ and consumption/ are unchanged during the decision's review. Each statement is kept under the 40-word cap.
+Source: sources/owner/2026-11-26-walkthrough-harness-engineering-4-recovery.md (owner answer "Yes"), which replaced the fixed fresh-session recipe, the mandatory component order, the mandatory fresh process for every retry, the mandatory raw-log handoff and the blanket cache rule for failed or empty outputs. These drafts only implement that answer: three signed replacements (retry-only-on-the-cause, freeze-accepted-stages, spend-before-the-run) and five unsigned ones; the spend-before-the-run draft and the provision-sandbox-on-demand display name follow the reviewer's corrections. Nothing is filed or applied: concepts/ and consumption/ are unchanged during the decision's review. Each statement is kept under the 40-word cap.
 
 ## freeze-accepted-stages (signed; conflict: freezing omits reopening on change)
 - Current signed record: consumption/agreed.json, agreed 2026-11-16T21:12:54.720Z; also in every Atlas pull snapshot.
@@ -42,12 +42,15 @@ Source: sources/owner/2026-11-26-walkthrough-harness-engineering-4-recovery.md (
 ## provision-sandbox-on-demand (no direct record, not yet covered by any agreed bundle; conflict: mandates on-demand provisioning as the mechanism)
 - Current statement: "Keep the session's state outside the execution sandbox and create the sandbox only when a tool call needs one, so the agent starts without waiting for it and a dead sandbox is rebuilt without losing the session."
 - Draft wording (35 words): "Keep the records a session needs to recover outside the execution environment that may crash. Rebuild the environment when needed, check what survived, and never let a rebuild undo a stop or revive expired authority."
-- Display name: "Recover the execution environment without losing the session" (slug kept).
+- Display name: "Restore execution using preserved recovery records" (slug kept).
 - Path at closeout: direct statement edit with a History line (the store's path for unsigned ideas), before the decision bundle is planned.
 
-## spend-before-the-run (signed 2026-11-16T21:25:43.539Z; compatible, unchanged)
+## spend-before-the-run (signed; conflict: its absolute rule can forbid a diagnosed reset before a terminal failure)
+- Current signed record: consumption/agreed.json, agreed 2026-11-16T21:25:43.539Z; also in every Atlas pull snapshot.
 - Current statement: "Do not stop a live run on a predicted failure to cold-restart it; within a hard cap, let it continue or recover with its state kept. A cold restart discards the exploration done and gets only the leftover budget."
-- It forbids killing a live run on a predicted failure, within a hard cap; recovery chosen by what actually happened, including a diagnosed reset under context-engineering/7, is outside that scope, so it stays unchanged.
+- Draft wording (40 words): "Decide whether a live run continues, resets or restarts from evidence of what happened, its valid state and cost, within the hard cap. A prediction alone does not prove restarting helps; a cold restart can lose useful exploration and budget."
+- Display name: "Choose continuation, reset or restart from evidence" (slug kept).
+- Path at closeout: file with ./sb propose, publish so the page shows it, record the owner-accepted proposal decision and the idea's state (guarded by its current version), export, and pull so the statement is replaced with a History line; the old statement stays in log.jsonl, the snapshots and git history.
 
 ## Recommendation on the signed retry-only-on-the-cause
 - The narrowest reading (a classification may be "unknown") is compatible, but its name and first clause read as requiring a known cause before any retry, which the owner's answer rejects ("a proven root cause is not always available first"). Recommended: queue the proposal; the reviewer may instead keep it unchanged with this note.
