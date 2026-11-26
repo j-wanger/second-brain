@@ -2,7 +2,7 @@
 name: Agent memory
 status: proposed
 ---
-Design memory for what the product carries forward; add machinery for a needed capability or a meaningful quality, cost or speed gain. Treat every note as a bet: write few, only what the record cannot show, only from trusted sources. Raw records stay the authority; summaries serve as keys. Change the store by appending and marking entries invalid. Retire stale facts before an agent sees them, and propagate the change. Guard provenance, invalidation and cleanup hardest; retrieval tuning is cheap.
+Design memory for what the product carries forward; add machinery for a needed capability or a meaningful quality, cost or speed gain. Treat every note as a bet: write few, only what the record cannot show, keeping sources. Raw records stay the authority; summaries serve as keys. Change the store by appending and marking entries invalid. Retire stale facts before an agent sees them, and propagate the change. Guard provenance, invalidation and cleanup hardest; retrieval tuning is cheap.
 
 ## Strategy
 
@@ -19,9 +19,9 @@ Any memory design is a set of choices on five operations: form, evolve, retrieve
 **Changes when:** More notes keep paying: a playbook that kept accumulating bullets beat a concise optimized prompt [[playbook-beat-prompt-optimizer]]. The signed statement also warns that a gate guessing poorly does worse than storing everything; nothing has measured that yet.
 
 ### 3. Who may write, and where the store lives
-**Default:** Record each entry's origin. Accept writes only from trusted sources, such as the owner or graded outcomes; keep untrusted text out of compaction summaries; rank untrusted entries lower at retrieval [[write-provenance-gate]]. Keep the store in plain files with a rebuildable index that no single harness owns [[memory-store-outlives-the-harness]], shared as widely as users expect it to carry, each session keeping its own workspace [[share-memory-as-widely-as-users-expect]] (unmeasured; the sharing scope is open). Agent boundaries owns what may change the agent's own steering.
+**Default:** Draw on any source within access boundaries; keep each entry's source, derivation and status (said, observed, checked, inferred, proposed) through summaries and handoffs, trust per claim and use [[write-provenance-gate]]. Recall or rewriting alone never adds verification, independence or approval; access and admission are enforced outside the model. Keep the store in plain files with a rebuildable index that no single harness owns [[memory-store-outlives-the-harness]], shared as widely as users expect it to carry, each session keeping its own workspace [[share-memory-as-widely-as-users-expect]] (unmeasured; the sharing scope is open). Agent boundaries owns what may change the agent's own steering.
 **Why:** A poisoned write to reloaded state acts later, away from the moment that caused it [[agent-writable-state-is-attack-surface]]. A false approval in a self-written summary drove a successor's unauthorized actions [[false-approval-in-summary-drove-actions]].
-**Changes when:** Trust labels are shown when entries are read: in one test, quarantining flagged writes then added nothing measurable, while removing the labels raised attack success [[trust-labels-outweighed-quarantine]]. Keep the labels in every case; whether they can stand in for the trusted-write rule is open, and until then the rule stays.
+**Changes when:** Trust labels are shown when entries are read: in one test, quarantining flagged writes then added nothing measurable, while removing the labels raised attack success [[trust-labels-outweighed-quarantine]]. Labels help but never replace outside enforcement.
 
 ### 4. What form to store it in
 **Default:** The raw record is the authority. Anything derived points back to its origin and never replaces it [[derived-knowledge-checkable-against-origin]]. Retrieval returns raw text; summaries and extracted facts serve only as extra keys [[raw-value-summary-key]]. New notes are built from raw records, not earlier summaries [[derive-from-raw-not-prior-summaries]]. Change the store by appending: link new facts to old ones and mark old entries invalid or remove them whole, never editing in place [[append-only-memory]]. Run records keep pointers and bounded excerpts, not repeated snapshots [[bound-durable-records]]; an index over growing history updates from new content and a bounded tail [[incremental-index-work-bounded-by-new-content]] (unmeasured).
@@ -62,7 +62,7 @@ Ranked by cost:
 ## Tensions and open questions
 - **Raw against distilled:** distilled memory won in some studies [[governed-cards-beat-raw-fix-records]]; verbatim memory kept shortcuts [[verbatim-memory-kept-shortcuts]]; storing both forms did best once [[abstract-over-concrete-memory]].
 - **Write-time gate against cheap capture:** how they combine is not settled.
-- **Trust labels against the write gate:** whether labels shown at read time can replace it [[trust-labels-outweighed-quarantine]].
+- **Trust labels against enforcement:** labels help, but decision 2 keeps the boundary outside the model [[trust-labels-outweighed-quarantine]].
 - **Append-only against rewriting:** a technique edits a stale fact in its one place [[one-place-per-fact-edit-stale]]; consolidation recovered regressions past a size [[consolidating-appendix-recovered]]; rewriting collapse may depend on the model [[second-pass-collapsed-weak-backbone-memory]].
 - **Recall depends on the reader and the store:** weak models skipped the file [[weak-model-agents-skipped-the-file]]; the backend still set cost [[semantic-search-tool-cut-tokens-same-f1]]; memory that starts empty trailed no memory until it filled [[online-memory-trails-early]].
 - **Bounded records still grew** when agents kept prose ledgers [[agent-kept-ledger-grew-fast]], though pointer-based compaction kept session logs small [[pointer-compaction-kept-logs-small]]; origin links have costs [[git-notes-attribution-loses-records]] [[presence-grounding-flags-paraphrase]].
@@ -86,3 +86,4 @@ Ranked by cost:
 - 2026-11-19 t3b: fixes from the accuracy check and the outside fit review
 - 2026-11-18 p: signed off in the Atlas
 - 2026-11-26: opening sentence, Strategy section 1 and its two references (risk item 5, trial 3) reframed under the owner's walkthrough answer on agent-memory/1 (sources/owner/2026-11-26-walkthrough-agent-memory-1-purpose-and-design.md); the rest unchanged. Status back to proposed until the Agent memory theme closeout records the new text; the 2026-11-22 signed record is preserved (review/themes/agent-memory-theme-delta-2026-11-26.md).
+- 2026-11-26: opening clause, Strategy section 3's trust rule and Changes when, and the matching tension line reframed under the owner's walkthrough answer on agent-memory/2 (sources/owner/2026-11-26-walkthrough-agent-memory-2-source-trust.md); store location and sharing unchanged; the 2026-11-22 signed record is preserved.

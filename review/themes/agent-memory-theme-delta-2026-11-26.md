@@ -1,6 +1,7 @@
-# Agent memory theme: framing change of 2026-11-26
+# Agent memory theme: framing changes of 2026-11-26
 
 Source: sources/owner/2026-11-26-walkthrough-agent-memory-1-purpose-and-design.md (owner answer "Agree with this principle and framing", which authorizes replacing the raw-history-first rule in decision 1 and the matching theme framing, preserving the previous signed record as history).
+Also: sources/owner/2026-11-26-walkthrough-agent-memory-2-source-trust.md (owner answer "Agree with these refinements" on decision 2), for the opening clause on sources, Strategy section 3's trust rule and Changes when, and the matching tension line.
 
 ## The previous signed record (preserved, unchanged)
 - consumption/agreed.json key theme:agent-memory, state agreed, at 2026-11-22T00:45:22.467Z; statement SHA-256 c2172fe14dd3ec8f76c816dbeb2016bddfa89f2ae262a2d77e76f7438106da77, equal byte for byte to the theme body before this change.
@@ -23,7 +24,7 @@ Only the lines below; every other line of the reading is unchanged. Status goes 
 
   After:
 
-      Design memory for what the product carries forward; add machinery for a needed capability or a meaningful quality, cost or speed gain. Treat every note as a bet: write few, only what the record cannot show, only from trusted sources. Raw records stay the authority; summaries serve as keys. Change the store by appending and marking entries invalid. Retire stale facts before an agent sees them, and propagate the change. Guard provenance, invalidation and cleanup hardest; retrieval tuning is cheap.
+      Design memory for what the product carries forward; add machinery for a needed capability or a meaningful quality, cost or speed gain. Treat every note as a bet: write few, only what the record cannot show, keeping sources. Raw records stay the authority; summaries serve as keys. Change the store by appending and marking entries invalid. Retire stale facts before an agent sees them, and propagate the change. Guard provenance, invalidation and cleanup hardest; retrieval tuning is cheap.
 
 - Before:
 
@@ -36,6 +37,22 @@ Only the lines below; every other line of the reading is unchanged. Status goes 
       ### 1. What memory must enable, and the simplest adequate design
       **Default:** State what the product must carry across sessions or projects; where existing records meet it, no additional system is required. Add a summary, index, digest or store where it delivers a needed capability or a meaningful gain in quality, total cost or response time over feasible simpler alternatives, keeping required quality, traceability and boundaries; full permitted history and simple search are feasible candidate baselines, not loading rules; one call's contents are context engineering's. Where cost decides, price the build by its break-even uses [[price-build-with-break-even]].
       **Why:** In recall over conversation history, raw history usually matched or beat memory on accuracy while it fit [[memory-must-beat-raw-history]], and one build paid back only after hundreds of questions [[memory-build-pays-back-late]]; precomputed knowledge helped in some code and documentation settings, with stated limits [[precompute-before-the-question]]. General cross-project benefit is unproved.
+
+- Before:
+
+      **Default:** Record each entry's origin. Accept writes only from trusted sources, such as the owner or graded outcomes; keep untrusted text out of compaction summaries; rank untrusted entries lower at retrieval [[write-provenance-gate]]. Keep the store in plain files with a rebuildable index that no single harness owns [[memory-store-outlives-the-harness]], shared as widely as users expect it to carry, each session keeping its own workspace [[share-memory-as-widely-as-users-expect]] (unmeasured; the sharing scope is open). Agent boundaries owns what may change the agent's own steering.
+
+  After:
+
+      **Default:** Draw on any source within access boundaries; keep each entry's source, derivation and status (said, observed, checked, inferred, proposed) through summaries and handoffs, trust per claim and use [[write-provenance-gate]]. Recall or rewriting alone never adds verification, independence or approval; access and admission are enforced outside the model. Keep the store in plain files with a rebuildable index that no single harness owns [[memory-store-outlives-the-harness]], shared as widely as users expect it to carry, each session keeping its own workspace [[share-memory-as-widely-as-users-expect]] (unmeasured; the sharing scope is open). Agent boundaries owns what may change the agent's own steering.
+
+- Before:
+
+      **Changes when:** Trust labels are shown when entries are read: in one test, quarantining flagged writes then added nothing measurable, while removing the labels raised attack success [[trust-labels-outweighed-quarantine]]. Keep the labels in every case; whether they can stand in for the trusted-write rule is open, and until then the rule stays.
+
+  After:
+
+      **Changes when:** Trust labels are shown when entries are read: in one test, quarantining flagged writes then added nothing measurable, while removing the labels raised attack success [[trust-labels-outweighed-quarantine]]. Labels help but never replace outside enforcement.
 
 - Before:
 
@@ -53,6 +70,15 @@ Only the lines below; every other line of the reading is unchanged. Status goes 
 
       3. **Memory against raw history as history grows,** priced with break-even. The crossover length becomes a candidate threshold for that recall task and design only. Finds where added machinery beats the simpler adequate design for recall over a growing history [[memory-must-beat-raw-history]].
 
+- Before:
+
+      - **Trust labels against the write gate:** whether labels shown at read time can replace it [[trust-labels-outweighed-quarantine]].
+
+  After:
+
+      - **Trust labels against enforcement:** labels help, but decision 2 keeps the boundary outside the model [[trust-labels-outweighed-quarantine]].
+
 ## Related decision changes
 - agent-memory/1 replaced per the same answer (question, principle, Default, Why, Changes when, check; audit open); its id and file name are unchanged.
 - Cross-references reconciled minimally: context-engineering/1 and agent-memory/6 no longer defer raw-history loading to agent-memory/1, and agent-memory/6's not-applicable case no longer mentions raw history sent whole; neither decision's own policy is adopted or otherwise changed.
+- agent-memory/2 replaced per its answer (principle, Default, Why, Changes when, check; audit open); its question title is kept because agent-boundaries/8's recorded statement cites it.
