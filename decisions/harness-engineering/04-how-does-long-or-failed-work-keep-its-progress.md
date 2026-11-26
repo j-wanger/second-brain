@@ -23,6 +23,7 @@ audit: open
 **Changes when:** The work fits one context window with room for its checks: run one session, since the list is overhead; most unit-loop implementations are unmeasured, so a measured comparison on your tasks between one compacting session and the unit loop overrides this default. The failure cannot be classified (most failures left no usable symptom): label it unknown and do not retry blind; no retry rule for that case is known yet.
 
 ## Open
+- Cross-reference note 2026-11-26 for the owner-approved harness-engineering/3 (sources/owner/2026-11-26-walkthrough-harness-engineering-3-working-method.md): that decision chooses units by task, dependencies, checking, recovery and resources and does not make a fresh session automatic for every unit, while this decision's text still runs long work as listed units, one per fresh session. Flagged for this decision's own turn, not adopted here; its substantive policy is unchanged and pending.
 - Cross-reference note 2026-11-26 for the owner-approved context-engineering/7 (sources/owner/2026-11-26-walkthrough-context-engineering-7-session-continuity.md): this decision's text says that decision takes precedence for a fixated run and that the restart carries a short note, but context-engineering/7 no longer makes a short-note reset the default for fixation; a reset is one proportionate recovery option, chosen after diagnosis. Flagged for this decision's own turn, not adopted here; its substantive policy is unchanged and pending.
 - Checker: The check does not test 'takes interdependent units callees first' (refine-callees-before-callers), so that listed idea has no pass/fail test. It also does not test 'orients from the outside list and
 - Checker: 'A warm pool of pre-booted sandboxes may serve first' is a start-latency option. It does not serve 'keep accepted work outside any one session and redo only what failed'. It reads as a bound on the on
@@ -32,3 +33,4 @@ audit: open
 - 2026-11-24: v2 (owner shape, FRAMEWORK §8d); refuting check: open
 - 2026-11-24: corrected after independent review: check notes one unit per fresh session as recommended, not required, since it rests on one run per condition
 - 2026-11-26: Open note added on the changed context-engineering/7 fixation default; body and audit unchanged.
+- 2026-11-26: Open note added on the owner-approved harness-engineering/3; body and audit unchanged.
