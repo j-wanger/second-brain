@@ -22,3 +22,6 @@ Source: sources/owner/2026-11-26-walkthrough-harness-engineering-10-supervision-
 - turn-end-is-not-work-end (no direct record): matches accounting for pending work before closing.
 - judge-liveness-by-process-identity (no direct record): pid plus start time as one example of a distinguishing identity.
 - descendant-holds-the-handle (no direct record): matches accounting for descendants and shared handles.
+
+## Closeout queue
+- The reviewer accepted both drafts as faithful (review/codex-review/harness-engineering-10-audit-2026-11-26.md); both are queued for the theme closeout: bound-helper-process-footprint through an owner-accepted rewording proposal, export and pull (signed), and third-party-marker-shows-start-only through a direct statement edit with a History line (unsigned), before final bundling. The seven compatible ideas above stay unchanged. Nothing is applied now.
