@@ -1,16 +1,16 @@
 ---
 name: Context engineering
-status: agreed
+status: proposed
 ---
-Load little, keep it stable, fetch the rest. The always-loaded layer holds instructions, which file wins on a conflict, and pointers; facts the agent would otherwise guess are handed in; bulky material is reduced where it enters, never afterwards; tool text says what it left out. Before dropping anything, write down what must survive; restart a fixated run from a note. When information is missing, say so. Check hardest for lost constraints and confident claims; token savings are cheap.
+Load little, keep it stable, fetch the rest. Each step gets the instructions, requirements, state and evidence it needs; facts the agent would otherwise guess are handed in; bulky material is reduced where it enters, never afterwards; tool text says what it left out. Before dropping anything, write down what must survive; restart a fixated run from a note. When information is missing, say so. Check hardest for lost constraints and confident claims; token savings are cheap.
 
 ## Strategy
 
 This is the default context policy, in the order a window is built. The signed view is that every fixed policy fails on some task and the policy should be learned from runs [[learn-the-context-policy]]; until a learned policy beats this one on the same tasks, an agent applies the defaults below. Agent memory owns what persists across runs; harness engineering owns which tools exist and when to retry; agent boundaries owns which sources may enter at all, their trust tier and keeping secrets out.
 
-### 1. What loads on every turn
-**Default:** Instructions, a stated order of precedence between instruction files, and one-line pointers to everything else [[keep-loaded-context-small]] [[state-precedence-between-instruction-files]]. Knowledge moves up into this layer as it proves useful and back down to a pointer when it stops being needed [[knowledge-moves-between-layers]]. Keep the prefix byte-stable and the history append-only, so the provider's cache keeps serving it [[stable-prefix-for-cache]].
-**Why:** This layer costs tokens every turn and its errors spread to everything the agent does; the best pass rates came from files holding a few content categories, not all of them [[agents-md-category-subsets-flat]]. Files with no stated order leave the agent to pick either rule; one sentence naming the winner moved most stale-doc choices to the code [[code-wins-sentence-fixed-stale-docs]].
+### 1. What each step gets, and what it fetches
+**Default:** Give each step the instructions, requirements, current state and evidence it needs, keeping recurring context focused, with clear pointers and usable tools for the rest [[keep-loaded-context-small]]; deliver what must not be missed before the relevant action. Make authority and applicability clear: code shows current behaviour, an approved spec may require different behaviour, and retrieved text grants no permission [[state-precedence-between-instruction-files]]. Knowledge moves up into this layer as it proves useful and back down to a pointer when it stops being needed [[knowledge-moves-between-layers]]. Keep the prefix byte-stable and the history append-only, so the provider's cache keeps serving it [[stable-prefix-for-cache]].
+**Why:** This layer costs tokens every turn and its errors spread to everything the agent does; in one study the best pass rates came from files holding a few content categories, with mixed effects [[agents-md-category-subsets-flat]]. Files with no stated order leave the agent to pick either rule; one sentence naming the winner moved most choices to the code where the docs were the stale side [[code-wins-sentence-fixed-stale-docs]].
 **Changes when:** The task uses more than you loaded. Cutting tools below the set the task actually uses, or deferring all of them, hurt [[below-hot-set-tool-cuts-hurt]]. How small is small depends on the model's measured effective context length on your workload, not its advertised window [[measure-effective-context-length]].
 
 ### 2. How instruction text is worded
@@ -85,3 +85,4 @@ Ranked by cost:
 - 2026-11-18 p: signed off in the Atlas
 - 2026-11-21 t3c: cites newly signed ideas (lint)
 - 2026-11-21 p: signed off in the Atlas
+- 2026-11-26: the opening clause on loaded context and Strategy section 1's heading, Default and Why reframed under the owner's walkthrough answer on context-engineering/1 (sources/owner/2026-11-26-walkthrough-context-engineering-1-what-the-agent-needs.md). Status back to proposed until the theme closeout records the new text; the 2026-11-22 signed record is preserved (review/themes/context-engineering-theme-delta-2026-11-26.md).
