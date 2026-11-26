@@ -1,6 +1,6 @@
 # Context engineering theme: framing changes of 2026-11-26
 
-Sources: sources/owner/2026-11-26-walkthrough-context-engineering-1-what-the-agent-needs.md (owner answer "Yes" on decision 1), for the opening clause on loaded context and Strategy section 1's heading, Default, Why and Changes when; sources/owner/2026-11-26-walkthrough-context-engineering-2-editing-instructions.md (owner answer "Agreed" on decision 2), for Strategy section 2's sentences on reasons, the deletion path and exact anchors; sources/owner/2026-11-26-walkthrough-context-engineering-3-instruction-wording.md (owner answer "Yes" on decision 3), for Strategy section 2's wording, examples and Why clauses and the Tensions ordering line.
+Sources: sources/owner/2026-11-26-walkthrough-context-engineering-1-what-the-agent-needs.md (owner answer "Yes" on decision 1), for the opening clause on loaded context and Strategy section 1's heading, Default, Why and Changes when; sources/owner/2026-11-26-walkthrough-context-engineering-2-editing-instructions.md (owner answer "Agreed" on decision 2), for Strategy section 2's sentences on reasons, the deletion path and exact anchors; sources/owner/2026-11-26-walkthrough-context-engineering-3-instruction-wording.md (owner answer "Yes" on decision 3), for Strategy section 2's wording, examples and Why clauses and the Tensions ordering line; sources/owner/2026-11-26-walkthrough-context-engineering-4-task-context.md (owner answer "Yes" on decision 4), for Strategy section 3's Default and Changes when.
 
 ## The previous signed record (preserved, unchanged)
 - consumption/agreed.json key theme:context-engineering, state agreed, at 2026-11-22T02:37:40.015Z; statement SHA-256 592a58fefc641bcaac8c8ff7672b5e2d204a4cf4a3d18df2b9021bb1b02a8ff7, equal byte for byte to the theme body before this change.
@@ -51,6 +51,22 @@ Only the lines below; every other line of the reading is unchanged. Status goes 
 
 - Before:
 
+      **Default:** Hand over what is already known and would otherwise be guessed: the edit's exact location and extent [[give-the-located-target]], the fixtures and helpers to build on [[build-on-what-the-workspace-holds]], and which tests failed before work began [[tell-agent-pre-existing-failures]]. When the context is known before the question, digest it in idle time [[precompute-before-the-question]]. For a single generation call, budget each part of the prompt on its own [[assemble-one-shot-prompt-by-part]].
+
+  After:
+
+      **Default:** Start from goal, requirements, scope and criteria, gathered within authority. Give locations at the precision needed, as leads to validate [[give-the-located-target]]; suitable existing work [[build-on-what-the-workspace-holds]]; and an honest baseline: passed, failed, unrun or unknown [[tell-agent-pre-existing-failures]]. When the context is known before the question, digest it in idle time [[precompute-before-the-question]]. Per-part budgets are an option for a single generation call [[assemble-one-shot-prompt-by-part]].
+
+- Before:
+
+      **Changes when:** The model re-explores and ignores the location, or the target is a whole path rather than a line: then naming it did not help and often hurt [[location-answers-helped-weak-models]] [[naming-target-path-hurt-most]]. A digest must repay its build [[memory-build-pays-back-late]].
+
+  After:
+
+      **Changes when:** Completed work shows a handoff misses requirements or adds needless changes. Oracle location answers helped weak models, one re-exploring and ignoring them [[location-answers-helped-weak-models]]; naming a test's execution path helped little [[naming-target-path-hurt-most]]. A digest must repay its build [[memory-build-pays-back-late]].
+
+- Before:
+
       - **Ordering beyond one rule:** an instruction goes with the other instructions, before long reference text [[instruction-position-in-long-prompt]]; other ordering choices are open.
 
   After:
@@ -63,3 +79,4 @@ Only the lines below; every other line of the reading is unchanged. Status goes 
 - context-engineering/3: its check's cross-reference to /2 corrected (no per-line note required there); its remaining per-line-reason scoring flagged for its own turn, not adopted.
 - context-engineering/9: its Default's cross-reference to /2 corrected (no per-line note required there); its per-edit failure-note scoring flagged for its own turn; the removal-first policy not adopted.
 - context-engineering/3 replaced per its answer (principle, Default, Why, Changes when, check; audit open); question title kept; its earlier cross-reference and checker Open notes superseded.
+- context-engineering/4 replaced per its answer (principle, Default, Why, Changes when, check); its 2026-11-24 audit pass reopened for the new text; question title kept.
