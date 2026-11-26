@@ -20,5 +20,9 @@ audit: passes
 **Why:** Model reviewers check whether code is correct, not whether it should exist, so a wrong premise passes every later review. Agents fix a named defect far more often than they notice an unnamed one, and make changes the task did not ask for.
 **Changes when:** Asking the maker to list unstated cases hurts a given model on your runs (it helped some models and hurt others): drop that step for that model.
 
+## Open
+- Cross-reference note 2026-11-26 for the owner-approved context-engineering/8 (sources/owner/2026-11-26-walkthrough-context-engineering-8-missing-information.md): that decision now governs missing or ambiguous information found before work starts as well as mid-run, and this decision's pending agreement does not impose a new record or form on it or block a default it permits. Flagged for this decision's own turn, not adopted here; its substantive policy is unchanged and pending.
+
 ## History
 - 2026-11-24: v2 (owner shape, FRAMEWORK §8d); refuting check: passes
+- 2026-11-26: Open note added on the owner-approved context-engineering/8; body and audit unchanged.
