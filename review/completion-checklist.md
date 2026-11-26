@@ -42,7 +42,7 @@ Source of truth for status: review/owner-answers-2026-11-25.md (one row per answ
 
 ## Outside current operation (explicit)
 - Parallel lanes (scripts/workflows/lanes-ingest.js): inactive.
-- Proposed decisions (72, none agreed) are proposals; an agreement now records a bundle.
+- Decisions: 72 in all, 61 proposed and 11 agreed through the guided walkthrough (map/1-3 and agent-boundaries/1-8, each with a recorded bundle); proposed decisions remain proposals, and an agreement records a bundle.
 - The nana-pi navigation study: closed.
 
 ## Publication
