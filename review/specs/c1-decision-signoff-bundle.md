@@ -29,6 +29,8 @@ Out: who signs what; decision text drift (unchanged: a drifted decision covers n
 - An unrelated batch's audit, a static `audit: passes` field or a final "resolved" without a fit judgment never promotes anything.
 - Python and the Atlas agree item for item (browser parity check on every built item).
 
+- Recording workflow exception (owner instruction, 2026-11-25, sources/owner/2026-11-25-walkthrough-recording-authorization.md): in the guided walkthrough, the orchestrator may write a decision agreement on the owner's behalf, after the owner explicitly agrees that decision, with the page's record shape `{state, statement, at, bundle}` and the bundle derived from the served build (cross-checked with make_bundle). This later instruction supersedes "no owner record is created by code" for that workflow only; speculative or test agreements stay forbidden. First use: map/1, map/2, map/3 at build ad54d369 (review/atlas-pulls/2026-11-25-3/).
+
 ## Success Vision
 The owner agrees a decision; everything shown under it reads agreed. A finding attached later reads "added since you agreed"; after the batch that added it passes its audit with both verifiers judging it fits, it reads "assessed since you agreed (audit bN)". Editing the decision text, or changing a covered item's file, takes the coverage away from what changed.
 
@@ -41,4 +43,4 @@ Met at 13f99e29 / build cf089eb2: test_coverage.py (bundle match, addition, cont
 ## Assumptions
 - "The next audit run passes them" means a passing `./sb batch audit` of the batch that added or changed the item, with a decision-fit judgment; decision-level audit fields do not promote items.
 - "Filed when you agreed" includes evidence and techniques first attached to the decision's ideas, as the Atlas shows them under the decision.
-- Until a decision is agreed in the live Atlas, the coverage-binding branch is exercised by fixtures and the mock database only; E1 does not exercise it.
+- The live coverage-binding branch is exercised since 2026-11-25 by map/1 to map/3 (owner-authorized recording). Assessed-addition promotion (receipts) has not yet been exercised by a real audit.

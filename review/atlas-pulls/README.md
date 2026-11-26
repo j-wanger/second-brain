@@ -9,3 +9,6 @@
 3. Run `./sb batch pull DIR`. It refuses (exit 1, nothing changed) when the manifest is missing, does not say `complete: true`, or its counts do not match the files present.
 
 Each export is kept here, committed, as the source record of what was pulled.
+
+## Connector file names (ids containing `~`)
+The artifact database connector saves each document as `<doc id>.json` but spells a `~` in an id as `@` in the file name (it says so in its result). Decision records use `~` for `/` (`decision:map~1`), so they arrive as `decision:map@1.json`, while `./sb batch pull` reads the id from the file name. Keep the raw export unchanged; make a separate normalized pull copy in which only the files whose live ids are proven to contain `~` (from the connector's own listing of document ids) are renamed back to those ids, and say which files were renamed in that copy's `export.json`. Never convert `@` generally: proposal ids contain a real `@`. First case: `2026-11-25-3` (raw snapshots in ~/second-brain-lanes/atlas-record-maps-2026-11-25/before and after).
