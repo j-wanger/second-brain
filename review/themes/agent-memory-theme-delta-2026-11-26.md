@@ -93,7 +93,7 @@ Only the lines below; every other line of the reading is unchanged. Status goes 
 
   After:
 
-      **Default:** Fit delivery to the work and role [[memory-timing-schedule]]: planning draws on relevant goals, principles, rationale and experience, carrying what execution needs into the spec; spec-led execution works from the spec and live artifacts, recovering only missing or stale requirements; review recovers intent to judge independently. Deliver at start, on change, at checkpoints or on request; an always-on block mostly restated itself at high cost once [[always-on-memory-restated]]. Use the simplest adequate search, measuring any combination [[hybrid-retrieval]] [[fused-semantic-and-structural-ranks]], comparing a backend with the same agent's plain search [[agent-search-over-memory-backend]].
+      **Default:** Fit delivery to the work and role [[memory-timing-schedule]]: planning draws on relevant goals, principles, rationale and experience, carrying what execution needs into the spec; spec-led execution uses the spec and live artifacts, with targeted recovery for relevant gaps or changes; review recovers intent to judge independently. Deliver at start, on change, at checkpoints or on request; an always-on block mostly restated itself at high cost once [[always-on-memory-restated]]. Use the simplest adequate search, measuring any combination [[hybrid-retrieval]] [[fused-semantic-and-structural-ranks]], with plain search one feasible comparison [[agent-search-over-memory-backend]].
       **Why:** Agent search beat one-shot retrieval over the same store [[agentic-card-search-beat-one-shot-rag]].
 
 - Before:
