@@ -5,7 +5,8 @@
 # orchestrator writes the files with the artifact database connector afterwards (review/walkthrough-recording-runbook.md).
 #   uv run --with pyyaml python scripts/plan_decision_records.py SERVED_INDEX_HTML OUT_DIR AT_ISO DECISION_ID...
 # Exit 1, writing nothing, if the served build is not a full commit hash, a decision is missing from the served page,
-# the two derivations differ, or a bundle has a problem.
+# the two derivations differ, the served statement differs from the decision text at the served build, or a bundle has
+# a problem.
 import json, os, sys, tempfile, shutil, importlib
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import completion, coverage as cv
@@ -47,6 +48,7 @@ def main(html, out, at, ids):
         for i in ids:
             pb = page_bundle(d, decs[i]); pyb = cv.make_bundle(cov, i, build, d['built'])
             if cv.canonical(pb) != cv.canonical(pyb): sys.exit(f'{i}: page and make_bundle derivations differ')
+            if decs[i]['statement'] != cov.decisions[i]['statement']: sys.exit(f'{i}: served statement differs from the decision at the served build')
             rec = {'state': 'agreed', 'statement': decs[i]['statement'], 'at': at, 'bundle': pb}
             prob = cv.bundle_problem(pb, rec)
             if prob: sys.exit(f'{i}: bundle problem {prob}')
