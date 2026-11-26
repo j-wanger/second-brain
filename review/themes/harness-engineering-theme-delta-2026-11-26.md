@@ -1,6 +1,6 @@
 # Harness engineering theme: framing changes of 2026-11-26
 
-Source: sources/owner/2026-11-26-walkthrough-harness-engineering-1-code-and-model.md (owner answer "agreed" on decision 1), for the opening's code-or-model clause, the code-or-model section's Default, Why and Changes when, and the opening of the second-brain project paragraph; sources/owner/2026-11-26-walkthrough-harness-engineering-2-model-output-contracts.md (owner answer "yes" on decision 2), for the opening's answer clause, the section's answer-contract and reader-testing sentences, trial 1, the typed-answer tension and the nana-pi verdict observation (marked as prior, not rechecked; no project rerun or code change); sources/owner/2026-11-26-walkthrough-harness-engineering-3-working-method.md (owner answer "Yes" on decision 3), for the opening's investigation clause and the loop-and-unit section's Default, Why and Changes when. Compared with themes/harness-engineering.md at 70910d48.
+Source: sources/owner/2026-11-26-walkthrough-harness-engineering-1-code-and-model.md (owner answer "agreed" on decision 1), for the opening's code-or-model clause, the code-or-model section's Default, Why and Changes when, and the opening of the second-brain project paragraph; sources/owner/2026-11-26-walkthrough-harness-engineering-2-model-output-contracts.md (owner answer "yes" on decision 2), for the opening's answer clause, the section's answer-contract and reader-testing sentences, trial 1, the typed-answer tension and the nana-pi verdict observation (marked as prior, not rechecked; no project rerun or code change); sources/owner/2026-11-26-walkthrough-harness-engineering-3-working-method.md (owner answer "Yes" on decision 3), for the opening's investigation clause and the loop-and-unit section's Default, Why and Changes when; sources/owner/2026-11-26-walkthrough-harness-engineering-4-recovery.md (owner answer "Yes" on decision 4), for the opening's failure clause, the when-work-fails section's Default, Why and Changes when, trial 3 and two tensions. Compared with themes/harness-engineering.md at 70910d48.
 
 ## The previous signed record (preserved, unchanged)
 - consumption/agreed.json key theme:harness-engineering, state agreed, at 2026-11-22T02:37:51.500Z; statement SHA-256 7f3c278136e6f8b850b721847f06c3f59db588b4b353c7c806b54a1835db05aa, equal byte for byte to the theme body at 70910d48.
@@ -23,7 +23,7 @@ Only the lines below; every other line of the reading is unchanged. Status goes 
 
   After:
 
-      Choose code or a model per step by need; give answers software acts on a validated contract. Give a capable model a small, task-shaped tool set and the simplest adequate workflow. Size compute and step caps from the task, not defaults. Split work only where it separates, with one writer per change. Supervise from outside the loop, never from silence. When work fails, retry only on a diagnosed cause, keep the run's state, and freeze what was accepted.
+      Choose code or a model per step by need; give answers software acts on a validated contract. Give a capable model a small, task-shaped tool set and the simplest adequate workflow. Size compute and step caps from the task, not defaults. Split work only where it separates, with one writer per change. Supervise from outside the loop, never from silence. When work fails, recover by what happened and what remains valid, within limits and authority.
 
 - Before:
 
@@ -51,6 +51,18 @@ Only the lines below; every other line of the reading is unchanged. Status goes 
 
 - Before:
 
+      **Default:** a retry classifies the failure from evidence and checks the world has not moved [[retry-only-on-the-cause]]; it runs in a fresh, isolated process [[isolate-the-retry]], and failed outputs stay out of caches [[keep-failed-outputs-out-of-the-cache]]. A fresh process is not a cold task: within a hard cap, a live run continues or recovers with its state [[spend-before-the-run]] [[continuation-dominates-restart]]. In a pipeline, check each stage when it finishes and freeze it once accepted [[freeze-accepted-stages]] [[freezing-stages-beat-final-check]]; whether a stage is right is verification's decision, freezing it is this one. A stall can lack a hypothesis rather than information; an answer-free question can supply one [[steer-stalls-with-questions]].
+      **Why:** blind retries burned hours for zero output [[blind-retries-of-stalled-agent]]; a cold restart discards the exploration done.
+      **Changes when:** the model is weak or fixated: clearing history helped weak models [[fresh-start-helped-weak-models]]; resetting context from a written note is context engineering's call [[reset-context-to-break-fixation]].
+
+  After:
+
+      **Default:** keep the continuation state the work needs in durable records, and choose continuation, resume, reset or restart by what happened and what remains valid. Retry from evidence after rechecking the target, keeping an unknown cause unknown; a bounded, safe diagnostic retry may help [[retry-only-on-the-cause]]. Protect recovery records from the component that may crash, using a fresh or isolated process where needed [[isolate-the-retry]], and never reuse a failed output as a valid result [[keep-failed-outputs-out-of-the-cache]]. Within the limits, a live run need not be cold-restarted on a prediction [[spend-before-the-run]] [[continuation-dominates-restart]]. Keep accepted stages and reopen them when their inputs change [[freeze-accepted-stages]] [[freezing-stages-beat-final-check]]; whether a stage is right is verification's decision. Treat an unconfirmed action as an unknown outcome, and keep stops and authority across sessions and rebuilds. A stall can lack a hypothesis rather than information; an answer-free question can supply one [[steer-stalls-with-questions]].
+      **Why:** in reported cases, blind retries burned hours for zero output [[blind-retries-of-stalled-agent]]; a cold restart can discard useful exploration, and an interrupted call may have succeeded externally.
+      **Changes when:** recovery tests show lost progress, wrongly reused work or duplicate effects. Clearing history helped weak models [[fresh-start-helped-weak-models]]; a reset for a diagnosed fixation is context engineering's call [[reset-context-to-break-fixation]].
+
+- Before:
+
       1. Replace a reviewer verdict parsed from its last text line with a typed tool result, with prose-then-convert as a third arm [[answer-in-prose-then-convert]]; compare misread verdicts and review quality. If typed verdicts lose review quality and prose-then-convert does not, that arm becomes the default for verdicts [[answers-code-reads-go-through-typed-tools]] [[code-in-json-scored-lower]].
 
   After:
@@ -59,11 +71,35 @@ Only the lines below; every other line of the reading is unchanged. Status goes 
 
 - Before:
 
+      3. Under one hard cap, compare continuation, cold restart and a reset from a written note, on strong and weak models. If restart or a note-reset wins on strong models, continuation stops being the default [[spend-before-the-run]] [[fresh-start-helped-weak-models]].
+
+  After:
+
+      3. Under one hard cap, compare continuation, cold restart and a reset from a written note, on strong and weak models, to inform which recovery fits which failure [[spend-before-the-run]] [[fresh-start-helped-weak-models]].
+
+- Before:
+
       - Typed answers can lower answer quality: code in JSON scored lower and JSON mode skipped reasoning [[json-mode-skipped-reasoning]]; text drift was rare and repairable [[json-format-reask-rare]]. Which consumers need typed fields is open.
 
   After:
 
       - Format effects are task- and model-dependent: code in JSON scored lower and JSON mode skipped reasoning in some setups [[json-mode-skipped-reasoning]]; format re-asks were rare in one [[json-format-reask-rare]]. Which consumers need typed fields rather than validated text is open; a typed shape does not prove correct judgment.
+
+- Before:
+
+      - Larger generation units and one unit per session pull opposite ways; callee-first ordering helped in one study and hurt in another [[refine-callees-before-callers]] [[own-earlier-code-order-hurt]].
+
+  After:
+
+      - Callee-first ordering helped in one study and hurt in another, so order follows actual dependencies [[refine-callees-before-callers]] [[own-earlier-code-order-hurt]].
+
+- Before:
+
+      - In one CI system most test failures lacked a usable symptom, so cause-based retry may often be unable to classify [[most-failures-lack-a-symptom]]; what a retry does then has no idea yet.
+
+  After:
+
+      - In one CI system most test failures lacked a usable symptom, so cause-based retry may often be unable to classify [[most-failures-lack-a-symptom]]; a bounded diagnostic retry with the cause labelled unknown is allowed, but no idea yet says when it pays.
 
 - Before:
 
@@ -84,5 +120,7 @@ Only the lines below; every other line of the reading is unchanged. Status goes 
 - Governing-idea flag for harness-engineering/2: answers-code-reads-go-through-typed-tools (direct signed record 2026-11-18T14:49:53.770Z) and assert-the-whole-assembled-prompt (no direct record, not yet covered by any agreed bundle) state replaced rules; test-model-output-readers-with-real-shapes and dry-run-without-the-model get clarifications; all four drafts accepted by the reviewer and queued for the closeout. Drafts in review/harness-engineering-2-idea-rewordings-2026-11-26.md, not filed or applied.
 - The pending harness-engineering/4 and /5 cross-references in harness-engineering/2 do not import their unapproved prescriptions.
 - harness-engineering/3 replaced per its answer (principle, Default, Why, Changes when, check); its 2026-11-24 audit pass reopened for the new text; question title kept.
-- harness-engineering/4: Open note added that harness-engineering/3 makes no fresh session automatic for every unit, while its own text still runs long work one unit per fresh session; its body, audit and policy unchanged and pending, and that prescription is not imported.
+- harness-engineering/4 replaced per its answer (principle, Default, Why, Changes when, check); its earlier harness-engineering/3 and context-engineering/7 cross-reference notes resolved and removed; audit open; question title kept.
 - Governing-idea flag for harness-engineering/3: dont-prescribe-the-investigation and the loose seed-the-loop-with-a-draft (both no direct record, not yet covered by any agreed bundle) state replaced rules; drafts in review/harness-engineering-3-idea-rewordings-2026-11-26.md, not applied, for direct statement edits at the closeout. The signed generation-unit-size-matters is compatible and stays unchanged.
+- Pending conflicts flagged in harness-engineering/4, not imported: harness-engineering/11 (verbatim predecessor turns and tool calls) and verification/5 (a reopened unit's fresh session carrying the failure).
+- Governing-idea flag for harness-engineering/4: five unsigned ideas and the signed freeze-accepted-stages and retry-only-on-the-cause get drafts in review/harness-engineering-4-idea-rewordings-2026-11-26.md, not filed or applied; the signed spend-before-the-run is compatible and stays unchanged.
