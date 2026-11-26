@@ -1,6 +1,6 @@
 # Context engineering theme: framing changes of 2026-11-26
 
-Source: sources/owner/2026-11-26-walkthrough-context-engineering-1-what-the-agent-needs.md (owner answer "Yes" on decision 1), for the opening clause on loaded context and Strategy section 1's heading, Default, Why and Changes when.
+Sources: sources/owner/2026-11-26-walkthrough-context-engineering-1-what-the-agent-needs.md (owner answer "Yes" on decision 1), for the opening clause on loaded context and Strategy section 1's heading, Default, Why and Changes when; sources/owner/2026-11-26-walkthrough-context-engineering-2-editing-instructions.md (owner answer "Agreed" on decision 2), for Strategy section 2's sentences on reasons, the deletion path and exact anchors.
 
 ## The previous signed record (preserved, unchanged)
 - consumption/agreed.json key theme:context-engineering, state agreed, at 2026-11-22T02:37:40.015Z; statement SHA-256 592a58fefc641bcaac8c8ff7672b5e2d204a4cf4a3d18df2b9021bb1b02a8ff7, equal byte for byte to the theme body before this change.
@@ -39,5 +39,15 @@ Only the lines below; every other line of the reading is unchanged. Status goes 
       **Why:** This layer costs tokens every turn and its errors spread to everything the agent does; in one study the best pass rates came from files holding a few content categories, with mixed effects [[agents-md-category-subsets-flat]]. Files with no stated order leave the agent to pick either rule; one sentence naming the winner moved most choices to the code where the docs were the stale side [[code-wins-sentence-fixed-stale-docs]].
       **Changes when:** The task uses more than you loaded. Cutting tools below the set the task actually uses, or deferring all of them, hurt [[below-hot-set-tool-cuts-hurt]]. Adequate size depends on model, configuration and workload, checked in proportion on completed work, not set by a universal cutoff or the advertised window [[measure-effective-context-length]].
 
+- Before:
+
+      **Default:** Pick the form by the failure: a ban for a discrete action, a recipe for a wrong output shape, a required slot for an omission [[match-instruction-form-to-failure]]. Worked examples obey the rules beside them, since agents copy examples more closely than prose [[examples-obey-their-rules]]. Remove a false cue before adding an instruction [[remove-false-cue-before-adding-instruction]]. Record why each line exists where maintainers see it [[record-why-each-instruction-exists]], and keep a person in the deletion path: a comment-driven deletion protocol emptied prompts and scored worse [[deletion-protocol-emptied-prompts]]. Code edits another component's text only at exact wording, else leaves it intact and reports [[edit-upstream-text-only-at-exact-anchors]].
+
+  After:
+
+      **Default:** Pick the form by the failure: a ban for a discrete action, a recipe for a wrong output shape, a required slot for an omission [[match-instruction-form-to-failure]]. Worked examples obey the rules beside them, since agents copy examples more closely than prose [[examples-obey-their-rules]]. Remove a false cue before adding an instruction [[remove-false-cue-before-adding-instruction]]. Keep traceable reasons reviewers can reach, marking missing history honestly [[record-why-each-instruction-exists]]. Cuts need approval or hard-task, weaker-model checks, and rewrites never bypass them: one deletion protocol emptied 12.1% of prompts against 2.4% [[deletion-protocol-emptied-prompts]]. Edit at exact anchors; leave drifted targets intact and report [[edit-upstream-text-only-at-exact-anchors]].
+
 ## Related decision changes
 - context-engineering/1 replaced per its answer (principle, Default, Why, Changes when, check; audit open); question title kept; its agent-memory/1 and /6 cross-references kept.
+- context-engineering/2 replaced per its answer (principle, Default, Why, Changes when, check; audit open); question title kept; stale Open note on the exact-anchor idea repaired. No particular cut approved.
+- context-engineering/3: its check's cross-reference to /2 corrected (no per-line note required there); its remaining per-line-reason scoring flagged for its own turn, not adopted.
