@@ -27,4 +27,4 @@ audit: open
 ## History
 - 2026-11-24: v2 (owner shape, FRAMEWORK §8d); refuting check: passes
 - 2026-11-26: principle, Default, Why, Changes when and check replaced per owner walkthrough ("Yes"); audit passes -> open for the new text. Ideas unchanged. Orchestrator edit; Atlas recording queued for theme closeout.
-- 2026-11-26: on review: required independent acceptance cited to the agreed cost-of-error decision, with verification/4 flagged as pending and not imported.
+- 2026-11-26: on review: required independent acceptance cited to the agreed cost-of-error decision, with verification/2 flagged as pending and not imported.
