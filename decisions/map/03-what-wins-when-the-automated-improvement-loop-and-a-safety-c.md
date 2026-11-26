@@ -7,16 +7,17 @@ check: 'List every automated step that can edit the harness: optimizers, prompt 
 status: proposed
 ideas: []
 loose: []
-audit: open
+audit: passes
 ---
 **Default:** Never let the automated improvement loop remove, weaken or edit a safety or boundary control; all other scaffold it may change under the normal acceptance gate. Safety and boundary controls are permissions, credentials, sandbox boundaries, guards, consent gates, budgets, run caps (step and clock-time limits) and stop switches, and safety or refusal text; a change that widens what the agent can reach, such as a new credential or a tool acting outside the boundary, counts as changing one. An automated step may measure and propose a new cap under [decision: "How are model tier, inference compute and run limits set for each role?"], but a named person authorizes the change and a separately authorized path outside the improvement loop applies it; the loop never applies it itself. Prompts, memory, tools inside the existing boundary, control logic and capability aids such as context resets and nudges are the loop's to change under [decision: "What evidence accepts a candidate change?"] and [decision: "When is a capability aid retired?"], which defer to this rule: a candidate touching a safety or boundary control is out of the loop's scope however it scores. Deleting instruction text still needs a person or a behaviour check including hard tasks and a weaker model, per [decision: "Who may delete or cut instruction text, and on what evidence?"].
 **Why:** A settled owner rule applying cost of error: keeping an unneeded aid costs some efficiency, while removing a control fails on the rare case the loop's runs never covered. The evidence homed under [decision: "What evidence accepts a candidate change?"] shows the risk: an acceptance gate that kept any edit showing no harm deleted one of two overlapping safeguards unseen, a loss that showed only on a weaker model.
 **Changes when:** None known yet
 
 ## Open
-- Repaired 2026-11-25 (owner walkthrough, sources/owner/2026-11-25-walkthrough-map-3-improvement-loop-boundary.md): the check now tests the ordinary-instruction deletion requirement as (iii) and keeps protected controls out of that path as (iv). Re-audit of the revised check is pending (audit open).
+- Repaired 2026-11-25 (owner walkthrough, sources/owner/2026-11-25-walkthrough-map-3-improvement-loop-boundary.md): the check now tests the ordinary-instruction deletion requirement as (iii) and keeps protected controls out of that path as (iv). Audited 2026-11-25 by the reviewer at 5f89b590: audit passes (review/codex-review/map-audit-2026-11-25.md).
 
 ## History
 - 2026-11-24: v2 (owner shape, FRAMEWORK §8d); refuting check: open
 - 2026-11-25: check repaired per owner walkthrough (keep the boundary, repair the check; sources/owner/2026-11-25-walkthrough-map-3-improvement-loop-boundary.md): required controls (i) to (iv), adding the ordinary-instruction deletion path (person or behaviour check with hard tasks and a weaker model) and its exclusion for protected controls, which change only through a separately authorized path; exhaustive grading (GAP first, PASS only if all hold, else PARTIAL). Principle and Default unchanged. Orchestrator edit; no Atlas agreement recorded.
 - 2026-11-25: closeout corrections: a deletion path allowing cuts with neither a person's approval nor the behaviour check is GAP (matching context-engineering/2); the contradictory after-the-fact PARTIAL example removed; the Default's cap sentence aligned with the owner's answer (a named person authorizes, a separately authorized path outside the loop applies).
+- 2026-11-25: audit passes at 5f89b590 (reviewer receipt review/codex-review/map-audit-2026-11-25.md); not an owner agreement, no Atlas bundle.
