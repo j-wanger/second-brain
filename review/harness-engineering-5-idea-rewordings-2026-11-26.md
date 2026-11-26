@@ -42,3 +42,6 @@ Source: sources/owner/2026-11-26-walkthrough-harness-engineering-5-tool-choices.
 ## tool-exposure-timing (signed 2026-11-18T16:09:28.238Z; compatible, unchanged)
 - Current statement: "Applied to tools: the same tool given from the first step can hurt, while given after an event, such as repeated failed attempts, it can help."
 - A can-help claim about timing, with repeated failures as one example event, not a universal trigger; compatible, so it stays unchanged.
+
+## Closeout queue
+- The reviewer accepted all six drafts as faithful implementation (review/codex-review/harness-engineering-5-audit-2026-11-26.md); all six are queued for the theme closeout: consolidate-tools-by-task and agent-writes-programs-over-tools through owner-accepted rewording proposals (signed), and promote-actions-the-harness-must-see, write-tools-during-the-task, keep-agent-operated-processes-as-code and extension-placement-sets-its-reach through direct statement edits with History lines (unsigned), before final bundling. tool-exposure-timing stays unchanged. Nothing is applied now.
