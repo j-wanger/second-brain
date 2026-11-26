@@ -3,6 +3,7 @@
 Source: sources/owner/2026-11-26-walkthrough-agent-memory-1-purpose-and-design.md (owner answer "Agree with this principle and framing", which authorizes replacing the raw-history-first rule in decision 1 and the matching theme framing, preserving the previous signed record as history).
 Also: sources/owner/2026-11-26-walkthrough-agent-memory-2-source-trust.md (owner answer "Agree with these refinements" on decision 2), for the opening clause on sources, Strategy section 3's trust rule and Changes when, and the matching tension line.
 Also: sources/owner/2026-11-26-walkthrough-agent-memory-3-what-to-keep.md (owner answer "Agree with these refinements" on decision 3), for the opening clause on what to keep and Strategy section 2's selection rules.
+Also: sources/owner/2026-11-26-walkthrough-agent-memory-4-evidence-and-use.md (owner answer "Agree with these refinements" on decision 4), for the opening clause on records and Strategy section 4's form and authority clauses.
 
 ## The previous signed record (preserved, unchanged)
 - consumption/agreed.json key theme:agent-memory, state agreed, at 2026-11-22T00:45:22.467Z; statement SHA-256 c2172fe14dd3ec8f76c816dbeb2016bddfa89f2ae262a2d77e76f7438106da77, equal byte for byte to the theme body before this change.
@@ -25,7 +26,7 @@ Only the lines below; every other line of the reading is unchanged. Status goes 
 
   After:
 
-      Design memory for what the product carries forward; add machinery for a needed capability or a meaningful quality, cost or speed gain. Treat every note as a bet: keep what has a plausible future use, sourced. Raw records stay the authority; summaries serve as keys. Change the store by appending and marking entries invalid. Retire stale facts before an agent sees them, and propagate the change. Guard provenance, invalidation and cleanup hardest; retrieval tuning is cheap.
+      Design memory for what the product carries forward; add machinery for a needed capability or a meaningful quality, cost or speed gain. Treat every note as a bet: keep what has a plausible future use, sourced. Originals stay the record; summaries stay traceable to them. Change the store by appending and marking entries invalid. Retire stale facts before an agent sees them, and propagate the change. Guard provenance, invalidation and cleanup hardest; retrieval tuning is cheap.
 
 - Before:
 
@@ -73,6 +74,18 @@ Only the lines below; every other line of the reading is unchanged. Status goes 
 
 - Before:
 
+      **Default:** The raw record is the authority. Anything derived points back to its origin and never replaces it [[derived-knowledge-checkable-against-origin]]. Retrieval returns raw text; summaries and extracted facts serve only as extra keys [[raw-value-summary-key]]. New notes are built from raw records, not earlier summaries [[derive-from-raw-not-prior-summaries]]. Change the store by appending: link new facts to old ones and mark old entries invalid or remove them whole, never editing in place [[append-only-memory]]. Run records keep pointers and bounded excerpts, not repeated snapshots [[bound-durable-records]]; an index over growing history updates from new content and a bounded tail [[incremental-index-work-bounded-by-new-content]] (unmeasured).
+      **Why:** Summaries lose information and summaries of summaries compound errors. Agents searching a raw history file outscored memory stores on one long conversation [[agents-on-raw-history-beat-memory-stores]]; a lean compaction plus one search into the archive recalled more than a larger summary [[compaction-recovery-beat-larger-summary]]. Repeated consolidation lost tasks a model had already solved [[consolidation-lost-solved-tasks]].
+      **Changes when:** The domain favours distilled form: experiential memory beat raw history on one benchmark, and its authors conclude the effect depends on the domain [[experiential-memory-beat-raw-on-tau2]]. Even then, keep the raw record as source and test the distilled form against it.
+
+  After:
+
+      **Default:** A source shows what was said or observed, not that it is true, current or an instruction; derived knowledge stays traceable to its source and version and never silently replaces it [[derived-knowledge-checkable-against-origin]]. Retrieval returns the form the task needs, checking exact wording and disputed details against the original [[raw-value-summary-key]]; summaries may be reused while trail and meaning survive [[derive-from-raw-not-prior-summaries]]. Change the store by appending: link new facts to old ones and mark old entries invalid or remove them whole, never editing in place [[append-only-memory]]. Shared material is stored once, referenced, not copied into every record [[bound-durable-records]]; an index over growing history updates from new content and a bounded tail [[incremental-index-work-bounded-by-new-content]] (unmeasured).
+      **Why:** Summaries can lose information: raw-history search beat memory stores on one conversation [[agents-on-raw-history-beat-memory-stores]], archive search beat a larger summary [[compaction-recovery-beat-larger-summary]], and repeated consolidation lost solved tasks [[consolidation-lost-solved-tasks]].
+      **Changes when:** The domain favours distilled form: experiential memory beat raw history on one benchmark, and its authors conclude the effect depends on the domain [[experiential-memory-beat-raw-on-tau2]]. Even then, keep the originals and test the distilled form against them.
+
+- Before:
+
       5. **Building a store (decision 1).** Expensive but reversible: the build can cost more than the raw alternative and pay back only after many uses [[memory-build-pays-back-late]]; price it with its break-even before committing [[price-build-with-break-even]].
 
   After:
@@ -100,3 +113,4 @@ Only the lines below; every other line of the reading is unchanged. Status goes 
 - Cross-references reconciled minimally: context-engineering/1 and agent-memory/6 no longer defer raw-history loading to agent-memory/1, and agent-memory/6's not-applicable case no longer mentions raw history sent whole; neither decision's own policy is adopted or otherwise changed.
 - agent-memory/2 replaced per its answer (principle, Default, Why, Changes when, check; audit open); its question title is kept because agent-boundaries/8's recorded statement cites it.
 - agent-memory/3 replaced per its answer (principle, Default, Why, Changes when, check; audit open); question title kept, since other decisions cite it. agent-memory/2's selection reference no longer says "still pending".
+- agent-memory/4 replaced per its answer (principle, Default, Why, Changes when, check; audit open); question title kept. context-engineering/5's memory-hit sentence aligned (audit open for that change only; its own policy not adopted).

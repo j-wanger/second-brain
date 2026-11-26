@@ -13,11 +13,15 @@ loose:
 - tool-interface-is-context
 from:
 - context-engineering/6
-audit: passes
+audit: open
 ---
-**Default:** Before the model reads tool or search output, reduce it to what the task needs, keep errors and edges, and mark every cap, cut or estimate in the text. A reduced view keeps a pointer to the full raw output, which the agent can fetch. Retrieved memory is only clipped to bounded raw excerpts, never swapped for a summary, as [decision: "What form is memory kept in, and what is the authority?"] requires; that decision governs memory hits.
+**Default:** Before the model reads tool or search output, reduce it to what the task needs, keep errors and edges, and mark every cap, cut or estimate in the text. A reduced view keeps a pointer to the full raw output, which the agent can fetch. Retrieved memory takes the form [decision: "What form is memory kept in, and what is the authority?"] chooses for the task; that decision governs memory hits.
 **Why:** Agents and model verifiers repeat whatever scope or certainty tool text claims; a language server returned a third of the references with nothing marking it partial. The raw CI log was among the worst contexts at the highest cost, yet a very lossy cut made the model confidently wrong.
 **Changes when:** The reducer can drop the deciding line: keep a reducer only if the agent's next action matches under raw and reduced input, otherwise pass raw text.
 
+## Open
+- Cross-reference changed 2026-11-26 for the revised agent-memory/4 (sources/owner/2026-11-26-walkthrough-agent-memory-4-evidence-and-use.md): memory hits are no longer limited to raw excerpts here; the earlier audit does not cover the changed text. Re-audit of that change pending (audit open); owner adoption of this decision's policy is still pending.
+
 ## History
 - 2026-11-24: v2 (owner shape, FRAMEWORK §8d); refuting check: passes
+- 2026-11-26: memory-hit sentence aligned with the revised agent-memory/4; audit passes -> open for that change only.
