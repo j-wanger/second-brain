@@ -1,6 +1,6 @@
 ---
 name: Context engineering
-status: proposed
+status: agreed
 ---
 Fit context to the task: focused, stable where that helps, fetch the rest. Each step gets the instructions, requirements, state and evidence it needs; facts the agent would otherwise guess are handed in; tool results take the form the task needs, with status and limits visible. Before dropping still-needed context, keep a usable continuation state; recover from stalls in proportion. When information is missing, say so. Check hardest for lost constraints and confident claims; token savings are cheap.
 
@@ -94,3 +94,4 @@ Ranked by cost:
 - 2026-11-26: the opening's continuation sentence, the Strategy introduction's learned-policy framing, section 1's cache sentence, section 4's history and reasoning sentence, section 5, trials 2 and 5 and the two history and variation tensions reframed under the owner's walkthrough answer on context-engineering/7 (sources/owner/2026-11-26-walkthrough-context-engineering-7-session-continuity.md); status stays proposed until the theme closeout.
 - 2026-11-26: Strategy section 7, trial 3, the ask-or-act tension and the nana-pi missing-information observation (kept as a prior recorded observation, marked for recheck) aligned under the owner's walkthrough answer on context-engineering/8 (sources/owner/2026-11-26-walkthrough-context-engineering-8-missing-information.md); status stays proposed until the theme closeout.
 - 2026-11-26: Strategy section 2's false-cue sentence and Changes when aligned with the owner's walkthrough answer on context-engineering/9 (sources/owner/2026-11-26-walkthrough-context-engineering-9-instruction-repair.md). Closeout consistency pass under the reviewer's direction: the opening and Strategy introduction made task-fit with no fixed assembly order; section 6 and trial 4 aligned with task-fit failure evidence; the risk list's legacy decision numbers mapped to the current ones; both project paragraphs marked as prior recorded observations not checked against the revised decisions. Status stays proposed until the theme closeout records the new text.
+- 2026-11-26 p: signed off in the Atlas
