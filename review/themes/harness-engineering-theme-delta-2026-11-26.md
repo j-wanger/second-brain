@@ -43,7 +43,7 @@ Only the lines below; every other line of the reading is unchanged. Status goes 
 
   After:
 
-      1. Replace a reviewer verdict parsed from its last text line with a validated contract (a typed tool result or validated constrained text), with prose-then-convert as a third arm [[answer-in-prose-then-convert]]; compare misread verdicts and review quality. If typed verdicts lose review quality and prose-then-convert does not, that arm becomes the default for verdicts [[answers-code-reads-go-through-typed-tools]] [[code-in-json-scored-lower]].
+      1. Where useful, compare suitable contracts for a reviewer verdict now parsed from its last text line: an adequate existing grammar, a typed tool result, validated constrained text, or prose-then-convert [[answer-in-prose-then-convert]]; score misread verdicts, review quality, authority and total cost. The result picks among them; no extra call becomes the default automatically [[answers-code-reads-go-through-typed-tools]] [[code-in-json-scored-lower]].
 
 - Before:
 
@@ -51,7 +51,7 @@ Only the lines below; every other line of the reading is unchanged. Status goes 
 
   After:
 
-      - Typed answers can lower answer quality: code in JSON scored lower and JSON mode skipped reasoning [[json-mode-skipped-reasoning]]; text drift was rare and repairable [[json-format-reask-rare]]. Which consumers need typed fields rather than validated text is open; a typed shape does not prove correct judgment.
+      - Format effects are task- and model-dependent: code in JSON scored lower and JSON mode skipped reasoning in some setups [[json-mode-skipped-reasoning]]; format re-asks were rare in one [[json-format-reask-rare]]. Which consumers need typed fields rather than validated text is open; a typed shape does not prove correct judgment.
 
 - Before:
 

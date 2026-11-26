@@ -47,14 +47,14 @@ Cheaper to get wrong: tool set size, generation unit, compute method and helper 
 
 ## What to try next
 Ordered by expected value: the cost ranking above, weighed with where the projects are exposed now.
-1. Replace a reviewer verdict parsed from its last text line with a validated contract (a typed tool result or validated constrained text), with prose-then-convert as a third arm [[answer-in-prose-then-convert]]; compare misread verdicts and review quality. If typed verdicts lose review quality and prose-then-convert does not, that arm becomes the default for verdicts [[answers-code-reads-go-through-typed-tools]] [[code-in-json-scored-lower]].
+1. Where useful, compare suitable contracts for a reviewer verdict now parsed from its last text line: an adequate existing grammar, a typed tool result, validated constrained text, or prose-then-convert [[answer-in-prose-then-convert]]; score misread verdicts, review quality, authority and total cost. The result picks among them; no extra call becomes the default automatically [[answers-code-reads-go-through-typed-tools]] [[code-in-json-scored-lower]].
 2. Park a guarded loop with the inside detector live and an outside detector beside it; record whether the inside one fires. Silence inside with detection outside confirms [[stall-detector-outside-the-loop]], which rests on one incident; an inside detector that fires weakens it.
 3. Under one hard cap, compare continuation, cold restart and a reset from a written note, on strong and weak models. If restart or a note-reset wins on strong models, continuation stops being the default [[spend-before-the-run]] [[fresh-start-helped-weak-models]].
 4. Vary parallel lanes and record queueing at the reviewer, verifier and merge repair. If lead time stops improving at the scarcest one's capacity, the cap follows it [[cap-parallel-agents-at-the-constraint]].
 5. On long tasks, run one writer against lease-claimed parallel writers. If parallel writers finish faster at equal merged quality, [[single-writer-agents]] gains a long-task exception [[subagent-gains-only-on-longest-tasks]].
 
 ## Tensions and open questions
-- Typed answers can lower answer quality: code in JSON scored lower and JSON mode skipped reasoning [[json-mode-skipped-reasoning]]; text drift was rare and repairable [[json-format-reask-rare]]. Which consumers need typed fields rather than validated text is open; a typed shape does not prove correct judgment.
+- Format effects are task- and model-dependent: code in JSON scored lower and JSON mode skipped reasoning in some setups [[json-mode-skipped-reasoning]]; format re-asks were rare in one [[json-format-reask-rare]]. Which consumers need typed fields rather than validated text is open; a typed shape does not prove correct judgment.
 - When staging beats an open loop is undecided [[minimal-agent-trails-on-swe-bench]] [[one-unit-per-fresh-session]].
 - Larger generation units and one unit per session pull opposite ways; callee-first ordering helped in one study and hurt in another [[refine-callees-before-callers]] [[own-earlier-code-order-hurt]].
 - Restart with the stopped run's edits as an overlay raised resolve at a token cost [[overlay-restart-raised-resolve-at-token-cost]]; whether it beats continuation for fixed runs is open.
