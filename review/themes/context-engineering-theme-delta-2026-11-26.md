@@ -55,7 +55,7 @@ Only the lines below; every other line of the reading is unchanged. Status goes 
 
   After:
 
-      **Default:** Start from goal, requirements, scope and criteria, gathered within authority. Give locations at the precision needed, as leads to validate [[give-the-located-target]]; suitable existing work [[build-on-what-the-workspace-holds]]; and an honest baseline: passed, failed, unrun or unknown [[tell-agent-pre-existing-failures]]. When the context is known before the question, digest it in idle time [[precompute-before-the-question]]. Per-part budgets are an option for a single generation call [[assemble-one-shot-prompt-by-part]].
+      **Default:** Start from goal, requirements, scope and criteria, gathered within authority. Give known targets, or labelled leads, at the precision needed, validated at use [[give-the-located-target]]; suitable existing work [[build-on-what-the-workspace-holds]]; and an honest baseline: passed, failed, unrun or unknown [[tell-agent-pre-existing-failures]]. When the context is known before the question, digest it in idle time [[precompute-before-the-question]]. Per-part budgets are an option for a single generation call [[assemble-one-shot-prompt-by-part]].
 
 - Before:
 
@@ -63,7 +63,7 @@ Only the lines below; every other line of the reading is unchanged. Status goes 
 
   After:
 
-      **Changes when:** Completed work shows a handoff misses requirements or adds needless changes. Oracle location answers helped weak models, one re-exploring and ignoring them [[location-answers-helped-weak-models]]; naming a test's execution path helped little [[naming-target-path-hurt-most]]. A digest must repay its build [[memory-build-pays-back-late]].
+      **Changes when:** Completed work shows a handoff misses requirements or adds needless changes. File-location answers helped weak models, one re-exploring and ignoring them [[location-answers-helped-weak-models]]; naming a test's execution path helped little [[naming-target-path-hurt-most]]. A digest must repay its build [[memory-build-pays-back-late]].
 
 - Before:
 
