@@ -22,6 +22,7 @@ Source: sources/owner/2026-11-26-walkthrough-harness-engineering-1-code-and-mode
 - Conflict: map/1 is stricter than the approved harness-engineering/1. Its check (b) requires a recorded reason code cannot do the work or a code baseline the agent beat, and its Default and Why say to use code whenever code can do the work; harness-engineering/1 now also allows a model for a needed capability or a worthwhile benefit over feasible code, judged in proportion.
 - Scope: only the code-versus-model clauses change. The principle, the question order otherwise, task-type traceability and inventory (i), the premise check (a), checkability and result checks (c) to (e) and (j), cost-of-error tolerances, standing-loop controls (f), counts (g), person-authored rationale (h), the gate list and all grading are unchanged. This reconciles today's explicit owner choice and broadens no control.
 - Path at closeout: exact reviewer review, then an actual replacement of map/1's agreed record and bundle in the Atlas, with the old record preserved, alongside the idea corrections.
+- Still a draft: nothing here is applied. At the closeout, the matching code-first clauses in map/1's governing idea (choose-the-work-mode) and in themes/map.md are inventoried for the same alignment, without widening today's scope or applying them now.
 
 ### Check (b)
 - Current: "(b) a recorded reason code cannot do it, or a code baseline it beat ([decision: "Which steps run as code rather than model calls?"])"
@@ -29,7 +30,7 @@ Source: sources/owner/2026-11-26-walkthrough-harness-engineering-1-code-and-mode
 
 ### Check, closing parenthesis
 - Current: "work code can do routes to code, never to the person"
-- Draft: "work a simpler adequate code method meets routes to code, never to the person"
+- Draft: "work whose chosen adequate method is code routes to code, never to the person"
 
 ### Default
 - Current: "if code can do it, use code, not an agent;"
