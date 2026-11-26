@@ -1,6 +1,6 @@
 # Context engineering theme: framing changes of 2026-11-26
 
-Sources: sources/owner/2026-11-26-walkthrough-context-engineering-1-what-the-agent-needs.md (owner answer "Yes" on decision 1), for the opening clause on loaded context and Strategy section 1's heading, Default, Why and Changes when; sources/owner/2026-11-26-walkthrough-context-engineering-2-editing-instructions.md (owner answer "Agreed" on decision 2), for Strategy section 2's sentences on reasons, the deletion path and exact anchors.
+Sources: sources/owner/2026-11-26-walkthrough-context-engineering-1-what-the-agent-needs.md (owner answer "Yes" on decision 1), for the opening clause on loaded context and Strategy section 1's heading, Default, Why and Changes when; sources/owner/2026-11-26-walkthrough-context-engineering-2-editing-instructions.md (owner answer "Agreed" on decision 2), for Strategy section 2's sentences on reasons, the deletion path and exact anchors; sources/owner/2026-11-26-walkthrough-context-engineering-3-instruction-wording.md (owner answer "Yes" on decision 3), for Strategy section 2's wording, examples and Why clauses and the Tensions ordering line.
 
 ## The previous signed record (preserved, unchanged)
 - consumption/agreed.json key theme:context-engineering, state agreed, at 2026-11-22T02:37:40.015Z; statement SHA-256 592a58fefc641bcaac8c8ff7672b5e2d204a4cf4a3d18df2b9021bb1b02a8ff7, equal byte for byte to the theme body before this change.
@@ -42,13 +42,24 @@ Only the lines below; every other line of the reading is unchanged. Status goes 
 - Before:
 
       **Default:** Pick the form by the failure: a ban for a discrete action, a recipe for a wrong output shape, a required slot for an omission [[match-instruction-form-to-failure]]. Worked examples obey the rules beside them, since agents copy examples more closely than prose [[examples-obey-their-rules]]. Remove a false cue before adding an instruction [[remove-false-cue-before-adding-instruction]]. Record why each line exists where maintainers see it [[record-why-each-instruction-exists]], and keep a person in the deletion path: a comment-driven deletion protocol emptied prompts and scored worse [[deletion-protocol-emptied-prompts]]. Code edits another component's text only at exact wording, else leaves it intact and reports [[edit-upstream-text-only-at-exact-anchors]].
+      **Why:** An instruction that fights the model's training fails on its own, and repetition and all-caps are the signal [[instruction-fights-the-weights]]; all-caps wording pushed agents to retry a broken tool until context ran out [[all-caps-tool-push-death-spiral]].
 
   After:
 
-      **Default:** Pick the form by the failure: a ban for a discrete action, a recipe for a wrong output shape, a required slot for an omission [[match-instruction-form-to-failure]]. Worked examples obey the rules beside them, since agents copy examples more closely than prose [[examples-obey-their-rules]]. Remove a false cue before adding an instruction [[remove-false-cue-before-adding-instruction]]. Keep reasons traceable [[record-why-each-instruction-exists]]. Ordinary instruction cuts need approval or hard-task, weaker-model checks; protected controls keep separate authorization; rewrites bypass neither (one protocol emptied 12.1% of prompts, against 2.4%) [[deletion-protocol-emptied-prompts]]. Bind edits by exact anchors or reliable structured locations; report drifted targets, untouched [[edit-upstream-text-only-at-exact-anchors]].
+      **Default:** State conditions, outcome and constraints plainly and consistently, in a fitting form (rule, prohibition, field, template, procedure) [[match-instruction-form-to-failure]]. Recommended examples obey their rules; labelled bad ones may show pitfalls [[examples-obey-their-rules]]. Make guidance findable before acting and consequential factual claims checkable. Remove a false cue before adding an instruction [[remove-false-cue-before-adding-instruction]]. Keep reasons traceable [[record-why-each-instruction-exists]]. Ordinary instruction cuts need approval or hard-task, weaker-model checks; protected controls keep separate authorization; rewrites bypass neither (one protocol emptied 12.1% of prompts, against 2.4%) [[deletion-protocol-emptied-prompts]]. Bind edits by exact anchors or reliable structured locations; report drifted targets, untouched [[edit-upstream-text-only-at-exact-anchors]].
+      **Why:** Evidence is model- and task-bounded. That instructions fighting the model's training fail is an unmeasured hypothesis [[instruction-fights-the-weights]]; separately, all-caps wording once pushed agents to retry a broken tool until context ran out [[all-caps-tool-push-death-spiral]].
+
+- Before:
+
+      - **Ordering beyond one rule:** an instruction goes with the other instructions, before long reference text [[instruction-position-in-long-prompt]]; other ordering choices are open.
+
+  After:
+
+      - **Ordering:** an addendum after long policy text was ignored once [[instruction-position-in-long-prompt]]; no universal position is measured, so placement stays task-fit.
 
 ## Related decision changes
 - context-engineering/1 replaced per its answer (principle, Default, Why, Changes when, check; audit open); question title kept; its agent-memory/1 and /6 cross-references kept.
 - context-engineering/2 replaced per its answer (principle, Default, Why, Changes when, check; audit open); question title kept; stale Open note on the exact-anchor idea repaired. No particular cut approved.
 - context-engineering/3: its check's cross-reference to /2 corrected (no per-line note required there); its remaining per-line-reason scoring flagged for its own turn, not adopted.
 - context-engineering/9: its Default's cross-reference to /2 corrected (no per-line note required there); its per-edit failure-note scoring flagged for its own turn; the removal-first policy not adopted.
+- context-engineering/3 replaced per its answer (principle, Default, Why, Changes when, check; audit open); question title kept; its earlier cross-reference and checker Open notes superseded.
