@@ -52,3 +52,6 @@ Source: sources/owner/2026-11-26-walkthrough-harness-engineering-6-models-effort
 - working-time-limit-needs-clock-limit: matches "working-time allowances alone do not bound elapsed time".
 - learn-provider-limits-from-responses: an accepted request only raises a lower bound on the provider's limit; it is not about protected caps.
 - warm-cache-only-when-it-pays: a benefit-versus-cost condition, as the decision requires.
+
+## Closeout queue
+- The reviewer accepted all seven drafts as faithful implementation (review/codex-review/harness-engineering-6-audit-2026-11-26.md); all seven are queued for the theme closeout: match-compute-to-difficulty through an owner-accepted rewording proposal and pull (signed), and size-the-step-cap, deliver-before-the-human-acts, mix-models-only-of-comparable-quality, alternate-comparable-models-per-step, overlap-tool-work-with-generation and send-pre-turn-questions-at-arrival through direct statement edits with History lines (unsigned), before final bundling. The seven compatible ideas above stay unchanged. Nothing is applied now.
