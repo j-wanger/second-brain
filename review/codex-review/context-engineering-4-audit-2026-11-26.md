@@ -9,13 +9,13 @@ Reviewer: Codex (independent reviewer). Revision audited: 82453ff601906f70c49b88
 
 ## Read
 - The current decision; the 5 governing idea bodies and their recorded implementation bounds; all 56 finding statements; 24 selected source and limit records (23 findings, 1 technique) listed in HANDOFF.md.
-- extract/b49/arxiv-org-abs-2502-13069.json: the historical source note is missing, but the extract records the simulated user being given the files to modify, so there is no contrary primary-source claim.
+- extract/b49/arxiv-org-abs-2502-13069.json: the historical source note is missing; the extract reports the simulated user being given the files to modify, which was not independently verified against the original paper or code.
 
 ## Manual cases
 - An adequate spec against broader planning, with no new form; the agent gathers context within its authority.
 - Suitable current reuse against wrong, obsolete or overcomplicated work, and the no-library case.
 - A version- and environment-tied baseline distinguishing passed, failed, unrun and unknown; no fabricated green or pre-existing claim; no blanket full suite or unrelated repair.
-- A sufficient file, symbol, selector or span; a known target against a suspected lead, validated at use; a pointer grants no access or edit permission and is not the complete scope.
+- A sufficient file, symbol, selector or span; a known target against a suspected lead, validated at use; a pointer grants no access or edit permission and does not by itself establish the complete scope.
 - Must-not-miss information before the action, inline or by accessible reference, keeping source and uncertainty.
 - Proportionate outcomes and full cost for recurring methods; an ordinary pointer needs no ablation.
 - A bounded benefit from a supplied location is allowed; an unsupported real-work finding claim fails.
