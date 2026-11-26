@@ -1,5 +1,5 @@
 # Harness engineering/8: faithful rewordings of its governing ideas (drafts for review, 2026-11-26)
-Source: sources/owner/2026-11-26-walkthrough-harness-engineering-8-concurrent-work.md (owner answer "Agreed"), which replaced the mandatory separate working copies, the blanket generated-file rules and the mandatory expiring leases. These drafts only implement that answer, for actual conflicts only: one signed replacement and six unsigned ones. Nothing is filed or applied: concepts/ and consumption/ are unchanged during the decision's review. Each statement is kept under the 40-word cap.
+Source: sources/owner/2026-11-26-walkthrough-harness-engineering-8-concurrent-work.md (owner answer "Agreed"), which replaced the mandatory separate working copies, the blanket generated-file rules and the mandatory expiring leases. These drafts only implement that answer, for actual conflicts only (the agent-per-working-copy wording follows the reviewer's correction): one signed replacement and six unsigned ones. Nothing is filed or applied: concepts/ and consumption/ are unchanged during the decision's review. Each statement is kept under the 40-word cap.
 
 ## parallel-tasks-collide-in-shared-files (signed; conflict: a blanket rule to keep derived files uncommitted)
 - Current signed record: consumption/agreed.json, agreed 2026-11-17T00:18:58.604Z; also in every Atlas pull snapshot.
@@ -10,8 +10,9 @@ Source: sources/owner/2026-11-26-walkthrough-harness-engineering-8-concurrent-wo
 
 ## agent-per-working-copy (no direct record, not yet covered by any agreed bundle; conflict: a working copy mandated for every parallel agent)
 - Current statement: "Give each agent working in parallel a small subtask in its own working copy and branch, untracked files included, so each result can be reviewed and merged on its own. Copy-on-write clones keep such copies cheap."
-- Draft wording (39 words): "Separate working copies and branches, untracked files included, help independent parallel changes be reviewed and merged on their own; copy-on-write clones keep them cheap. They are not required for every agent, and a branch does not isolate shared services."
-- Display name: "Separate working copies help independent changes" (slug kept).
+- Draft wording (37 words): "Fit isolation to the work: a separate working copy, holding only permitted, needed files, helps independent parallel changes be reviewed and merged alone; a reliably coordinated shared workspace can also serve, and neither isolates remaining shared state."
+- Display name: "Fit isolation to the work" (slug kept).
+- Supporting text, not part of the statement: copy-on-write clones kept separate copies cheap in one repository on one platform (APFS); that is a bounded observation, not a general cost claim.
 - Path at closeout: direct statement edit with a History line (the store's path for unsigned ideas), before the decision bundle is planned.
 
 ## coordinate-for-agent-death (no direct record, not yet covered by any agreed bundle; conflict: mandatory expiring leases and no single coordinator)
@@ -44,6 +45,6 @@ Source: sources/owner/2026-11-26-walkthrough-harness-engineering-8-concurrent-wo
 - Display name: "Restating others' work is not new progress by itself" (slug kept).
 - Path at closeout: direct statement edit with a History line (the store's path for unsigned ideas), before the decision bundle is planned.
 
-## Compatible, unchanged
-- concurrent-agents-conflict-through-reads (no direct record): matches the decision's read-dependency and combined-result rules.
-- hacks-spread-between-agents (direct record: read 2026-11-16T20:47:16.933Z): a loose idea about possible propagation through shared work; compatible, kept with its read record unchanged, and not upgraded to agreed through any bundle.
+## Unchanged
+- concurrent-agents-conflict-through-reads (no direct record): compatible; it matches the decision's read-dependency and combined-result rules.
+- hacks-spread-between-agents (direct record: read 2026-11-16T20:47:16.933Z): preserved as it stands, with its read record and source unchanged and no upgrade to agreed through any bundle. Its categorical propagation claim is not endorsed by this review; the decision's own bound is that shared work is information to check, not authority or proof.
