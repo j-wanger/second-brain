@@ -112,8 +112,8 @@ Only the lines below; every other line of the reading is unchanged. Status goes 
 
   After:
 
-      **Default:** Keep the case, a candidate lesson, a supported claim and an active instruction distinct; organize runs into routines or tools, checked in proportion to the claim [[induce-routines-from-successes]]. Scope a lesson to its evidence, naming supported classes [[lesson-states-the-class-not-the-case]]. Reach follows independent support, tested on new and non-applicable cases; activation needs agreed acceptance [[lesson-reach-needs-independent-cases]].
-      **Why:** In one benchmark memory kept the revealed case, rarely the class [[memory-kept-the-case-not-the-class]], passing practice and failing unseen siblings. Organized lessons can pay well: a self-curated cheatsheet lifted several tasks sharply [[curated-cheatsheet-raised-accuracy]].
+      **Default:** Keep the case, a candidate lesson, a supported claim and an active instruction distinct; one case stays useful as attributed, tentative data [[lesson-states-the-class-not-the-case]]. Organize runs into routines or tools where useful [[induce-routines-from-successes]]. A claim of transfer needs independent support, tested on new and non-applicable cases; activation needs agreed acceptance [[lesson-reach-needs-independent-cases]].
+      **Why:** In one benchmark memory kept the revealed case, rarely the class [[memory-kept-the-case-not-the-class]], passing practice and failing unseen siblings. Lessons can pay: a self-curated cheatsheet, learned online over scored queries, lifted several tasks [[curated-cheatsheet-raised-accuracy]].
 
 - Before:
 
