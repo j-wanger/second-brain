@@ -71,7 +71,7 @@ Only the lines below; every other line of the reading is unchanged. Status goes 
 
   After:
 
-      **Default:** Admit material in this order. Search only for a missing required fact; polishing wording, adding examples or citing nonessential detail does not justify another search [[stop-search-when-evidence-suffices]]. Read retrieved items as their own stage, which may answer "nothing relevant" [[reading-is-a-stage]]. Give tool results a task-fit form, reducing bulky input only where useful and keeping needed results, errors and execution status [[reduce-bulky-input-before-the-model-reads-it]]; the raw record stays the authority that derived text points back to [[derived-knowledge-checkable-against-origin]]. Change content only where it enters, never history the model already saw [[model-history-changed-only-where-content-enters]], and keep a reasoning model's earlier reasoning where its format expects it [[keep-own-reasoning-in-turn-history]]. Limits (scope, pagination, truncation, estimates) show in text or fields the agent receives, with a recovery route [[tool-output-states-its-limits]]. Tool interfaces and prompt data are written for the model and tuned on held-out tasks [[tool-interface-is-context]] [[represent-prompt-data-for-the-model]].
+      **Default:** Admit material in this order. Search only for a missing required fact; polishing wording, adding examples or citing nonessential detail does not justify another search [[stop-search-when-evidence-suffices]]. Read retrieved items as their own stage, which may answer "nothing relevant" [[reading-is-a-stage]]. Give tool results a task-fit form, reducing bulky input only where useful and keeping needed results, errors and execution status [[reduce-bulky-input-before-the-model-reads-it]]; the raw record stays the authority that derived text points back to [[derived-knowledge-checkable-against-origin]]. Change content only where it enters, never history the model already saw [[model-history-changed-only-where-content-enters]], and keep a reasoning model's earlier reasoning where its format expects it [[keep-own-reasoning-in-turn-history]]. Limits (scope, pagination, truncation, estimates) show in text or fields the agent receives, with recovery where needed [[tool-output-states-its-limits]]. Tool interfaces and prompt data are written for the model and tuned on held-out tasks [[tool-interface-is-context]] [[represent-prompt-data-for-the-model]].
 
 - Before:
 
@@ -79,7 +79,7 @@ Only the lines below; every other line of the reading is unchanged. Status goes 
 
   After:
 
-      **Changes when:** A view loses needed information: use a fuller or targeted one. A lossy log reducer gave confident errors in one small study [[lossy-reducer-confident-errors]]; a next-action match is a diagnostic, not proof [[shortened-context-keeps-next-action]].
+      **Changes when:** A view loses needed information: use a fuller or targeted one. A lossy log reducer gave confident errors in one 35-case study [[lossy-reducer-confident-errors]]; a next-action match is a diagnostic, not proof [[shortened-context-keeps-next-action]].
 
 - Before:
 
