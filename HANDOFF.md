@@ -12,6 +12,12 @@ The implementation map is `review/owner-answers-2026-11-25.md`. Theme-citation g
 
 Agreement-time coverage (C1) is implemented; see `review/specs/c1-decision-signoff-bundle.md`. Bundles bind decision text, full item contents and placement at agreement. Later changes are labelled separately; assessed additions require a passing audit and fit judgments bound to the agreement and judged revisions. Unclear items are not promoted, and explicit item choices override inheritance. The hybrid-retrieval answer accepts only the frozen exact rewording while that answer remains applicable. The old signed record is preserved.
 
+## Guided decision walkthrough (in progress)
+
+The owner requested a theme-by-theme walkthrough of all 72 decisions. The three foundational policies (`map/1`–`map/3`) are confirmed in chat, with exact answers in `sources/owner/2026-11-25-walkthrough-map-*.md`. Their checks were repaired and independently reviewed; receipt: `review/codex-review/map-audit-2026-11-25.md`, reviewed revision `5f89b590`, audit stamps `ad54d369`. Atlas version 49 serves that final content. The owner-approved clarification that a still-applicable explicit authorization counts without asking again has also been reconciled into `agent-boundaries/4`; its unrelated audit issues remain open.
+
+These chat confirmations and reviewer acceptance have not yet been recorded as live decision agreements. The final Atlas recording step is pending; do not report three decisions signed or invent bundles in the cached owner state. Current bundles would contain six items under `map/1`, five under `map/2`, and none under `map/3`. After recording, verify live records against the served build and pull a complete snapshot. Continue with Agent boundaries (eight decisions) next; 69 decision policies remain to walk through. Do not ask the owner to decide the already-settled authorization clarification again.
+
 ## Real batch and verification evidence
 
 **b191 passed the actual audit.** Codex independently ran `./sb batch audit b191`, obtained exit 0, and matched its JSON exactly to `review/runs/b191-audit-2.json`. It reports 11 material judgments, all checks passing, two repair obligations resolved, a nine-file freshness footprint, no unresolved original judgments and no owner questions. Review target: `fdcb4a0408968ce42e7b7ca6afa669a1c0591a36` (v4). Final target: `899c08712716e531cf35af60d2f5cb44f8891ff9`. Completion receipt: `1cedc244`.
