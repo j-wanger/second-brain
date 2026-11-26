@@ -14,16 +14,15 @@ Source: sources/owner/2026-11-26-walkthrough-harness-engineering-2-model-output-
 - Display name: "Test the parts of the assembled prompt that matter" (slug kept).
 - Path at closeout: direct statement edit with a History line (the store's path for unsigned ideas), before the decision bundle is planned.
 
-## test-model-output-readers-with-real-shapes (no direct record, not yet covered by any agreed bundle; optional clarification)
+## test-model-output-readers-with-real-shapes (no direct record, not yet covered by any agreed bundle; clarification, queued)
 - Current statement: "Code that consumes model output is a large, weakly tested share of agent harnesses, and many of its branches only check presence or shape. Fake responses in its tests should keep real response shapes at the real binding."
 - Draft wording (36 words): "Test model-output readers and the paths that use their results with fixtures faithful to the actual interface, recorded or constructed. Check important resulting actions and state, and keep assumptions in fakes distinct from observed behaviour."
 - Path at closeout: direct statement edit with a History line (the store's path for unsigned ideas), before the decision bundle is planned.
 
-## dry-run-without-the-model (no direct record, not yet covered by any agreed bundle; optional clarification)
+## dry-run-without-the-model (no direct record, not yet covered by any agreed bundle; clarification, queued)
 - Current statement: "Give an agent workflow a dry-run mode that skips the model step and emits synthetic structured output, so the paths around it (validation, artifacts, publishing) can be exercised and debugged without model spend."
 - Draft wording (29 words): "Use model-free tests or safe dry runs with contract-faithful synthetic outputs to check surrounding software without unintended external actions. Their success does not establish model judgment or live-integration behaviour."
 - Path at closeout: direct statement edit with a History line (the store's path for unsigned ideas), before the decision bundle is planned.
 
-## Why the two clarifications are optional
-- test-model-output-readers-with-real-shapes already allows constructed fixtures if "real response shapes" is read as faithful to the interface; the draft removes the reading that every fake must be a recorded real response.
-- dry-run-without-the-model is compatible; the draft drops the reading that every workflow needs a dedicated dry-run mode (existing adequate mechanisms may serve, with no new mode or extra model call required) and adds what a model-free check does not prove. Either may be left unchanged at the closeout if the reviewer prefers.
+## Closeout queue
+- The reviewer accepted all four drafts as faithful to the owner's answer; all four are queued for the theme closeout: answers-code-reads-go-through-typed-tools through an owner-accepted rewording proposal (signed), and assert-the-whole-assembled-prompt, test-model-output-readers-with-real-shapes and dry-run-without-the-model through direct statement edits with History lines (unsigned), before the decision bundle is planned. Nothing is applied now.
