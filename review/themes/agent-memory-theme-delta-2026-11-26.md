@@ -4,7 +4,7 @@ Source: sources/owner/2026-11-26-walkthrough-agent-memory-1-purpose-and-design.m
 Also: sources/owner/2026-11-26-walkthrough-agent-memory-2-source-trust.md (owner answer "Agree with these refinements" on decision 2), for the opening clause on sources, Strategy section 3's trust rule and Changes when, and the matching tension line.
 Also: sources/owner/2026-11-26-walkthrough-agent-memory-3-what-to-keep.md (owner answer "Agree with these refinements" on decision 3), for the opening clause on what to keep and Strategy section 2's selection rules.
 Also: sources/owner/2026-11-26-walkthrough-agent-memory-4-evidence-and-use.md (owner answer "Agree with these refinements" on decision 4), for the opening clause on records, Strategy section 4's form and authority clauses, and Strategy section 3's storage clause.
-Also: sources/owner/2026-11-26-walkthrough-agent-memory-5-updating.md (owner answer "Agreed" on decision 5, after "Walk me through it" and the reviewer's explanation), for the opening clause on change, Strategy section 4's change clause, section 6's currency clause and risk item 3's reversibility line.
+Also: sources/owner/2026-11-26-walkthrough-agent-memory-5-updating.md (owner answer "Agreed" on decision 5, after "Walk me through it" and the reviewer's explanation), for the opening clause on change, Strategy section 4's change clause, section 6's currency clauses and risk item 3's title and reversibility line.
 
 ## The previous signed record (preserved, unchanged)
 - consumption/agreed.json key theme:agent-memory, state agreed, at 2026-11-22T00:45:22.467Z; statement SHA-256 c2172fe14dd3ec8f76c816dbeb2016bddfa89f2ae262a2d77e76f7438106da77, equal byte for byte to the theme body before this change.
@@ -91,7 +91,7 @@ Only the lines below; every other line of the reading is unchanged. Status goes 
 
   After:
 
-      **Default:** A memory is valid for a query only if it is current, true and applies to the query's condition; newest wins only for real updates, and conditional values coexist [[memory-fit-for-use]]. Keep known invalid or superseded claims out of current work by default, retrievable as dated history [[drop-stale-before-exposure]]. Record dependencies, and mark dependents stale, or unknown when nothing replaces them [[propagate-invalidation]]. Retire notes whose use leads to bad results [[note-is-a-bet]]. Score every cleanup on both sides: the bad entry stops guiding, and every required good entry survives [[selective-repair]].
+      **Default:** A claim is used as a current fact only if it is current, true and applies to the query's condition, while marked historical or contested data serves its purpose; newest wins only for real updates, and conditional values coexist [[memory-fit-for-use]]. Keep known invalid or superseded claims out of current work by default, retrievable as dated history [[drop-stale-before-exposure]]. Record dependencies, and mark dependents stale, or unknown when nothing replaces them [[propagate-invalidation]]. Retire notes whose use leads to bad results [[note-is-a-bet]]. Score every cleanup on both sides: the bad entry stops guiding, and every required good entry survives [[selective-repair]].
 
 - Before:
 
@@ -99,7 +99,7 @@ Only the lines below; every other line of the reading is unchanged. Status goes 
 
   After:
 
-      3. **Destructive change: rewriting in place, consolidation, cleanup (decisions 4, 6).** Irreversible once the origin is gone: consolidation lost solved tasks [[consolidation-lost-solved-tasks]], and cleanups delete good entries [[selective-repair]]. Recoverable history and kept originals keep it reversible.
+      3. **Change that loses evidence or history: edits, consolidation, cleanup (decisions 4, 6).** Irreversible once the origin is gone: consolidation lost solved tasks [[consolidation-lost-solved-tasks]], and cleanups delete good entries [[selective-repair]]. Recoverable history and kept originals keep it reversible.
 
 - Before:
 
