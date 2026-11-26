@@ -1,5 +1,5 @@
 # Harness engineering/5: faithful rewordings of its governing ideas (drafts for review, 2026-11-26)
-Source: sources/owner/2026-11-26-walkthrough-harness-engineering-5-tool-choices.md (owner answer "Agreed"), which replaced the blanket requirements for separate structured tools, no overlapping tools, measured benefit before any scripting, and processes stored only as editable files. These drafts only implement that answer: two signed replacements and four unsigned ones. Nothing is filed or applied: concepts/ and consumption/ are unchanged during the decision's review. Each statement is kept under the 40-word cap.
+Source: sources/owner/2026-11-26-walkthrough-harness-engineering-5-tool-choices.md (owner answer "Agreed"), which replaced the blanket requirements for separate structured tools, no overlapping tools, measured benefit before any scripting, and processes stored only as editable files. These drafts only implement that answer (the extension-placement wording follows the reviewer's qualifier): two signed replacements and four unsigned ones. Nothing is filed or applied: concepts/ and consumption/ are unchanged during the decision's review. Each statement is kept under the 40-word cap.
 
 ## consolidate-tools-by-task (signed; narrow conflict: "a few tools" reads as a count goal)
 - Current signed record: consumption/agreed.json, agreed 2026-11-18T16:06:34.568Z; also in every Atlas pull snapshot.
@@ -35,7 +35,7 @@ Source: sources/owner/2026-11-26-walkthrough-harness-engineering-5-tool-choices.
 
 ## extension-placement-sets-its-reach (no direct record, not yet covered by any agreed bundle; narrow: an absolute claim about tool servers, and no admission or provenance)
 - Current statement: "An extension placed between the client and the agent can change what the agent sees: its context, its tools and the responses it gets. A tool server behind the agent can only answer the calls the agent makes."
-- Draft wording (34 words): "An extension between client and agent can change what the agent sees: its context, tools and results. Admit it under the same authority checks, and keep the source, status and failure information it handles."
+- Draft wording (35 words): "An extension between client and agent can change what the agent sees: its context, tools and results. Admit it under the same authority checks, and preserve the relevant source, status and failure information it handles."
 - Display name: "An extension that changes what the agent sees needs admission" (slug kept).
 - Path at closeout: direct statement edit with a History line (the store's path for unsigned ideas), before the decision bundle is planned.
 
