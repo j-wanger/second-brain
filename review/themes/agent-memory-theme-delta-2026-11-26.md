@@ -34,8 +34,8 @@ Only the lines below; every other line of the reading is unchanged. Status goes 
   After:
 
       ### 1. What memory must enable, and the simplest adequate design
-      **Default:** State what the product must carry across sessions or projects; where existing records meet it, no additional system is required. Add a summary, index, digest or store where it delivers a needed capability or a meaningful gain in quality, total cost or response time over feasible simpler alternatives, keeping required quality, traceability and boundaries; full permitted history and simple search are baselines, not loading rules; one call's contents are context engineering's. Where cost decides, price the build with its break-even number of uses [[price-build-with-break-even]].
-      **Why:** In recall over conversation history, raw history usually matched or beat memory on accuracy while it fit [[memory-must-beat-raw-history]], and one build paid back only after hundreds of questions [[memory-build-pays-back-late]]; precomputed knowledge helped in some code and documentation settings, with stated limits [[precompute-before-the-question]]. Benefit across projects is unmeasured.
+      **Default:** State what the product must carry across sessions or projects; where existing records meet it, no additional system is required. Add a summary, index, digest or store where it delivers a needed capability or a meaningful gain in quality, total cost or response time over feasible simpler alternatives, keeping required quality, traceability and boundaries; full permitted history and simple search are candidate baselines where feasible, not loading rules; one call's contents are context engineering's. Where cost decides, price the build with its break-even number of uses [[price-build-with-break-even]].
+      **Why:** In recall over conversation history, raw history usually matched or beat memory on accuracy while it fit [[memory-must-beat-raw-history]], and one build paid back only after hundreds of questions [[memory-build-pays-back-late]]; precomputed knowledge helped in some code and documentation settings, with stated limits [[precompute-before-the-question]]. General cross-project benefit is unproved.
 
 - Before:
 
@@ -43,7 +43,7 @@ Only the lines below; every other line of the reading is unchanged. Status goes 
 
   After:
 
-      5. **Adding memory machinery (decision 1).** Expensive but reversible: the build can cost more than the raw alternative and pay back only after many uses [[memory-build-pays-back-late]]; price it with its break-even before committing [[price-build-with-break-even]].
+      5. **Adding memory machinery (decision 1).** Expensive but reversible: the build can cost more than the raw alternative and pay back only after many uses [[memory-build-pays-back-late]]; where it is justified by cost savings, price it with its break-even before committing [[price-build-with-break-even]], and count full lifecycle cost either way.
 
 - Before:
 
