@@ -29,4 +29,4 @@ I would replace the draft’s automatic “silence means failure,” universal p
 Yes
 
 ## Scope
-Adoption in chat of this decision only; harness-engineering/11 remains pending. The owner's earlier no-silent-failure rule (sources/owner/2026-11-19-production-loop.md) stays in force. This does not authorize disabling live safeguards. Not yet recorded in the Atlas (theme closeout).
+Adoption in chat of this decision only; harness-engineering/11 remains pending. The owner's earlier no-silent-failure rule (sources/owner/2026-11-19-cost-of-error-policy.md, answer 2) stays in force. This does not authorize disabling live safeguards. Not yet recorded in the Atlas (theme closeout).
