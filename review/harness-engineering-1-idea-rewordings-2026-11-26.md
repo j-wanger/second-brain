@@ -17,3 +17,25 @@ Source: sources/owner/2026-11-26-walkthrough-harness-engineering-1-code-and-mode
 ## Display names (proposed with the rewordings)
 - deterministic-baseline-first: "Choose code or a model by what the step needs" (slug kept).
 - durable-writes-run-by-the-harness: "Required writes are ensured and verified by the workflow" (slug kept).
+
+## map/1 (owner-agreed decision; minimal alignment draft, not applied)
+- Conflict: map/1 is stricter than the approved harness-engineering/1. Its check (b) requires a recorded reason code cannot do the work or a code baseline the agent beat, and its Default and Why say to use code whenever code can do the work; harness-engineering/1 now also allows a model for a needed capability or a worthwhile benefit over feasible code, judged in proportion.
+- Scope: only the code-versus-model clauses change. The principle, the question order otherwise, task-type traceability and inventory (i), the premise check (a), checkability and result checks (c) to (e) and (j), cost-of-error tolerances, standing-loop controls (f), counts (g), person-authored rationale (h), the gate list and all grading are unchanged. This reconciles today's explicit owner choice and broadens no control.
+- Path at closeout: exact reviewer review, then an actual replacement of map/1's agreed record and bundle in the Atlas, with the old record preserved, alongside the idea corrections.
+
+### Check (b)
+- Current: "(b) a recorded reason code cannot do it, or a code baseline it beat ([decision: "Which steps run as code rather than model calls?"])"
+- Draft: "(b) a recorded reason for using an agent rather than code under [decision: "Which steps run as code rather than model calls?"]: code cannot do the work reliably, or the agent supplies a needed capability or a worthwhile benefit over a simpler adequate code method, judged in proportion on quality, reliability, total cost, response time and maintenance"
+
+### Check, closing parenthesis
+- Current: "work code can do routes to code, never to the person"
+- Draft: "work a simpler adequate code method meets routes to code, never to the person"
+
+### Default
+- Current: "if code can do it, use code, not an agent;"
+- Draft: "if a simpler adequate code method meets the need, use code, not an agent, unless the agent supplies a needed capability or a worthwhile benefit judged in proportion under [decision: "Which steps run as code rather than model calls?"];"
+
+### Why
+- Current: "and where code can do the work the mode is code."
+- Draft: "and where a simpler adequate code method meets the need, without an agent's needed capability or worthwhile benefit, the mode is code."
+
