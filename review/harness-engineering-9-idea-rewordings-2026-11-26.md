@@ -27,3 +27,6 @@ Source: sources/owner/2026-11-26-walkthrough-harness-engineering-9-messages-and-
 
 ## Compatible, unchanged
 - steer-stalls-with-questions (no direct record): a can-supply claim; the decision keeps a focused question as one recovery option, not a required template.
+
+## Closeout queue
+- The reviewer accepted all four drafts as faithful (review/codex-review/harness-engineering-9-audit-2026-11-26.md); busy-agent-input-steered-or-queued, deliver-messages-when-agent-idle, notify-owner-only-when-needed-or-ended and remind-holder-of-stalled-work are queued for the theme closeout as direct statement edits with History lines (unsigned), before final bundling. steer-stalls-with-questions stays unchanged. Nothing is applied now.
