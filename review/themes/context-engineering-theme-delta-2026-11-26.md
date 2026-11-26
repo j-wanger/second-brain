@@ -31,7 +31,7 @@ Only the lines below; every other line of the reading is unchanged. Status goes 
 
   After:
 
-      This is the default context policy, grouped by concern, with no fixed assembly order. One signed idea holds that fixed policies fail on some task and should be learned from runs [[learn-the-context-policy]]; fixed, task-based and learned policies are all options, chosen by need or by benefit worth full cost. Agent memory owns what persists across runs; harness engineering owns which tools exist and when to retry; agent boundaries owns which sources may enter at all, their trust tier and keeping secrets out.
+      Defaults are grouped by concern, not assembly order. One signed idea holds that fixed policies fail on some task and should be learned from runs [[learn-the-context-policy]]; fixed, task-based and learned policies are all options, chosen by need or by benefit worth full cost. Agent memory owns what persists across runs; harness engineering owns which tools exist and when to retry; agent boundaries owns which sources may enter at all, their trust tier and keeping secrets out.
 
 - Before:
 
@@ -57,7 +57,7 @@ Only the lines below; every other line of the reading is unchanged. Status goes 
 
       **Default:** State conditions, outcome and constraints plainly and consistently, in a fitting form (rule, prohibition, field, template, procedure) [[match-instruction-form-to-failure]]. Recommended examples obey their rules; labelled bad ones may show pitfalls [[examples-obey-their-rules]]. Make guidance findable before acting and consequential factual claims checkable. Repair diagnosed misleading wording at its source by removal, rewording or addition, keeping required constraints [[remove-false-cue-before-adding-instruction]]. Keep reasons traceable [[record-why-each-instruction-exists]]. Ordinary instruction cuts need approval or hard-task, weaker-model checks; protected controls keep separate authorization; rewrites bypass neither (one protocol emptied 12.1% of prompts, against 2.4%) [[deletion-protocol-emptied-prompts]]. Bind edits by exact anchors or reliable structured locations; report drifted targets, untouched [[edit-upstream-text-only-at-exact-anchors]].
       **Why:** Evidence is model- and task-bounded. That instructions fighting the model's training fail is an unmeasured hypothesis [[instruction-fights-the-weights]]; separately, all-caps wording once pushed agents to retry a broken tool until context ran out [[all-caps-tool-push-death-spiral]].
-      **Changes when:** A behaviour comparison is feasible: assess the repair and regressions with it; otherwise state the limit, as no edit is proven safe by default [[remove-false-cue-before-adding-instruction]].
+      **Changes when:** A behaviour comparison is feasible: use it for the repair and regressions; otherwise state the limit, as no edit is proven safe [[remove-false-cue-before-adding-instruction]].
 
 - Before:
 
@@ -104,18 +104,14 @@ Only the lines below; every other line of the reading is unchanged. Status goes 
 - Before:
 
       **Default:** A short diagnosis, written by the agent, of why the attempt failed, given alongside the raw log, not the log alone [[verbal-reflection-on-failure]].
-
-  After:
-
-      **Default:** Give the next attempt the failure evidence it needs: relevant raw output, an existing diagnosis, or a short new one where useful [[verbal-reflection-on-failure]].
-
-- Before:
-
+      **Why:** Without it, the agent repeats the same mistake or re-derives the same fix; a diagnosed tool flaw written into its description made later agents faster [[agent-rewritten-tool-description-faster]].
       **Changes when:** The extra call does not pay: with information held equal, the lesson did not beat the transcript [[lesson-did-not-beat-transcript]]; then give the log alone. Storing the lesson for later runs is agent memory's decision.
 
   After:
 
-      **Changes when:** A diagnosis costs more than it adds (with information held equal, one lesson did not beat the transcript [[lesson-did-not-beat-transcript]]): skip it. Storing the lesson for later runs is agent memory's decision.
+      **Default:** Give the next attempt the failure evidence it needs: relevant raw output, a traceable excerpt or summary, an existing diagnosis, or a short new one [[verbal-reflection-on-failure]].
+      **Why:** Failure evidence can prevent repeats; a vendor reported, without counts or baseline, that a diagnosed tool flaw written into its description sped later agents [[agent-rewritten-tool-description-faster]].
+      **Changes when:** A diagnosis costs more than it adds (within one retry study, a lesson was no better than the transcript [[lesson-did-not-beat-transcript]]): skip it, keeping the needed evidence. Storing the lesson for later runs is agent memory's decision.
 
 - Before:
 
