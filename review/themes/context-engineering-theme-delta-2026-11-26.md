@@ -1,6 +1,6 @@
 # Context engineering theme: framing changes of 2026-11-26
 
-Sources: sources/owner/2026-11-26-walkthrough-context-engineering-1-what-the-agent-needs.md (owner answer "Yes" on decision 1), for the opening clause on loaded context and Strategy section 1's heading, Default, Why and Changes when; sources/owner/2026-11-26-walkthrough-context-engineering-2-editing-instructions.md (owner answer "Agreed" on decision 2), for Strategy section 2's sentences on reasons, the deletion path and exact anchors; sources/owner/2026-11-26-walkthrough-context-engineering-3-instruction-wording.md (owner answer "Yes" on decision 3), for Strategy section 2's wording, examples and Why clauses and the Tensions ordering line; sources/owner/2026-11-26-walkthrough-context-engineering-4-task-context.md (owner answer "Yes" on decision 4), for Strategy section 3's Default and Changes when; sources/owner/2026-11-26-walkthrough-context-engineering-5-tool-results.md (owner answer "Yes" on decision 5), for the opening clause on tool output, Strategy section 4's reducer, limits and Changes when sentences, and trial 1.
+Sources: sources/owner/2026-11-26-walkthrough-context-engineering-1-what-the-agent-needs.md (owner answer "Yes" on decision 1), for the opening clause on loaded context and Strategy section 1's heading, Default, Why and Changes when; sources/owner/2026-11-26-walkthrough-context-engineering-2-editing-instructions.md (owner answer "Agreed" on decision 2), for Strategy section 2's sentences on reasons, the deletion path and exact anchors; sources/owner/2026-11-26-walkthrough-context-engineering-3-instruction-wording.md (owner answer "Yes" on decision 3), for Strategy section 2's wording, examples and Why clauses and the Tensions ordering line; sources/owner/2026-11-26-walkthrough-context-engineering-4-task-context.md (owner answer "Yes" on decision 4), for Strategy section 3's Default and Changes when; sources/owner/2026-11-26-walkthrough-context-engineering-5-tool-results.md (owner answer "Yes" on decision 5), for the opening clause on tool output, Strategy section 4's reducer, raw-record, limits and Changes when sentences, and trial 1.
 
 ## The previous signed record (preserved, unchanged)
 - consumption/agreed.json key theme:context-engineering, state agreed, at 2026-11-22T02:37:40.015Z; statement SHA-256 592a58fefc641bcaac8c8ff7672b5e2d204a4cf4a3d18df2b9021bb1b02a8ff7, equal byte for byte to the theme body before this change.
@@ -23,7 +23,7 @@ Only the lines below; every other line of the reading is unchanged. Status goes 
 
   After:
 
-      Load little, keep it stable, fetch the rest. Each step gets the instructions, requirements, state and evidence it needs; facts the agent would otherwise guess are handed in; tool results take the form the task needs, with status and limits visible; Before dropping anything, write down what must survive; restart a fixated run from a note. When information is missing, say so. Check hardest for lost constraints and confident claims; token savings are cheap.
+      Load little, keep it stable, fetch the rest. Each step gets the instructions, requirements, state and evidence it needs; facts the agent would otherwise guess are handed in; tool results take the form the task needs, with status and limits visible. Before dropping anything, write down what must survive; restart a fixated run from a note. When information is missing, say so. Check hardest for lost constraints and confident claims; token savings are cheap.
 
 - Before:
 
@@ -71,7 +71,7 @@ Only the lines below; every other line of the reading is unchanged. Status goes 
 
   After:
 
-      **Default:** Admit material in this order. Search only for a missing required fact; polishing wording, adding examples or citing nonessential detail does not justify another search [[stop-search-when-evidence-suffices]]. Read retrieved items as their own stage, which may answer "nothing relevant" [[reading-is-a-stage]]. Give tool results a task-fit form, reducing bulky input only where useful and keeping needed results, errors and execution status [[reduce-bulky-input-before-the-model-reads-it]]; the raw record stays the authority that derived text points back to [[derived-knowledge-checkable-against-origin]]. Change content only where it enters, never history the model already saw [[model-history-changed-only-where-content-enters]], and keep a reasoning model's earlier reasoning where its format expects it [[keep-own-reasoning-in-turn-history]]. Limits (scope, pagination, truncation, estimates) show in text or fields the agent receives, with recovery where needed [[tool-output-states-its-limits]]. Tool interfaces and prompt data are written for the model and tuned on held-out tasks [[tool-interface-is-context]] [[represent-prompt-data-for-the-model]].
+      **Default:** Admit material in this order. Search only for a missing required fact; polishing wording, adding examples or citing nonessential detail does not justify another search [[stop-search-when-evidence-suffices]]. Read retrieved items as their own stage, which may answer "nothing relevant" [[reading-is-a-stage]]. Give tool results a task-fit form, reducing only where useful, keeping needed results, errors, status [[reduce-bulky-input-before-the-model-reads-it]]; derived text stays traceable to source and version, recoverable where needed; raw is not thereby true, current or authoritative [[derived-knowledge-checkable-against-origin]]. Change content only where it enters, never history the model already saw [[model-history-changed-only-where-content-enters]], and keep a reasoning model's earlier reasoning where its format expects it [[keep-own-reasoning-in-turn-history]]. Limits (scope, pagination, truncation, estimates) show in text or fields the agent receives, with recovery where needed [[tool-output-states-its-limits]]. Tool interfaces and prompt data are written for the model and tuned on held-out tasks [[tool-interface-is-context]] [[represent-prompt-data-for-the-model]].
 
 - Before:
 
@@ -79,7 +79,7 @@ Only the lines below; every other line of the reading is unchanged. Status goes 
 
   After:
 
-      **Changes when:** A view loses needed information: use a fuller or targeted one. A lossy log reducer gave confident errors in one 35-case study [[lossy-reducer-confident-errors]]; a next-action match is a diagnostic, not proof [[shortened-context-keeps-next-action]].
+      **Changes when:** A view loses needed information: widen or retarget it. A lossy log reducer gave confident errors in one 35-case study [[lossy-reducer-confident-errors]]; a next-action match is a diagnostic, not proof [[shortened-context-keeps-next-action]].
 
 - Before:
 
