@@ -21,7 +21,7 @@ An agent picks the wrong tool, passes malformed arguments, floods its context wi
 
 - agent-writes-programs-over-tools: Let an agent write and run a small program over its tools each turn, sequencing, looping and combining calls, instead of one tool call per model turn, so the model is not in every iteration of a loop. [evidence: 16]
 - keep-own-reasoning-in-turn-history: When a reasoning model works over several turns, send its earlier reasoning back in the history where its format expects it. History stripped of that reasoning can break the model's later tool calls. [evidence: 4]
-- remove-false-cue-before-adding-instruction: When nothing measures how a wording change in model-facing text alters behaviour, prefer removing a false cue to adding an instruction. Removal cannot induce new behaviour; an added instruction can. [evidence: 2]
+- remove-false-cue-before-adding-instruction: When nothing measures how a wording change in model-facing text alters behaviour, repair a misleading cue at its source where practical; removal, rewording and addition can all alter behaviour, so none is proven safe by default. [evidence: 2]
 - represent-prompt-data-for-the-model: Data and schemas placed in a prompt are written for the model, not copied from the code: small integer IDs for UUIDs, plain words for types. Compact formats trade tokens against accuracy by model and data shape; measure both. [evidence: 7]
 - see-the-set-before-a-sweeping-action: Before an agent acts on a set picked by a sweep, such as committing everything staged by one pattern, have it see that set first. A sweep chained with its action in one call acts on a set never rendered. [evidence: 2]
 - (memory-timing-schedule: memory-recall-misses)

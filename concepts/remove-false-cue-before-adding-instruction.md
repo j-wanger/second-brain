@@ -9,7 +9,7 @@ hubs:
 relations:
   - {to: check-a-setting-by-its-effect, type: borrows_from, why: "takes from it that wording changes behaviour in ways only a behavioural check shows; this one says which edit is the safer bet when no such check exists"}
 ---
-When nothing measures how a wording change in model-facing text alters behaviour, prefer removing a false cue to adding an instruction. Removal cannot induce new behaviour; an added instruction can.
+When nothing measures how a wording change in model-facing text alters behaviour, repair a misleading cue at its source where practical; removal, rewording and addition can all alter behaviour, so none is proven safe by default.
 
 ## Implementations
 - sources/repos/tintinweb__pi-subagents.md: src/status-note.ts: two instructions tried in a subagent's status note were cut, and the tool the parent is steered away from is never named, since naming it only raises its salience (unmeasured)
@@ -20,3 +20,4 @@ When nothing measures how a wording change in model-facing text alters behaviour
 - 2026-11-18 b160: created from the pi-subagents repo study
 - 2026-11-23 b180: refined with the BMAD-METHOD repo study's dropped ambiguous clause (removal lens, note item 33); statement unchanged
 - 2026-11-24 b189: refined with the GPT-5 prompting guide (Cursor's softened thoroughness instruction); statement unchanged
+- 2026-11-26 p: owner accepted proposal remove-false-cue-before-adding-instruction@ce9-walkthrough-2026-11-26; statement replaced
