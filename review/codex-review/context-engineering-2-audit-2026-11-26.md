@@ -11,7 +11,7 @@ Reviewer: Codex (independent reviewer). Revision audited: 15a81bf398c120f438e1e3
 - The full current decision and all 17 filed items (2 ideas, including the loose exact-anchor idea, 12 findings and 3 techniques): main content and recorded source and limit annotations.
 
 ## Reviewed
-- Gate: an ordinary cut needs the owner's approval or hard-task and weaker-model checks, plus the applicable acceptance; protected controls keep their separate path.
+- Gate: an ordinary cut needs an authorized person's approval or hard-task and weaker-model checks, plus the applicable acceptance; protected controls keep their separate path.
 - Purpose-based traceable reasons with no per-line form; the full relevant maintenance history allowed where needed, with no automatic preload.
 - Binding to source, version and target by exact anchors or reliable structured locations; drift or ambiguity leaves the text intact; the actual diff is reviewed.
 - Drafts distinguished from activation; candidate defects caught in review count as successful review; both the intended improvement and the survival of required guidance checked; no particular cut authorized.
