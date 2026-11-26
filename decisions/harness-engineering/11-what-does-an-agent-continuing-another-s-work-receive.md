@@ -16,6 +16,7 @@ audit: passes
 **Changes when:** The successor is a stronger model taking over: start it from the original task (one router does this, citing that the weaker model's reasoning biases it toward the same mistakes; cited, not measured). The run being continued is fixated on one hypothesis or subtask: [decision: "How does the running context change as a session goes on, fills up or fixates?"] takes precedence and the successor starts from a short note.
 
 ## Open
+- Cross-reference note 2026-11-26 for the owner-approved context-engineering/7 (sources/owner/2026-11-26-walkthrough-context-engineering-7-session-continuity.md): this decision's text says that decision takes precedence for a fixated run and that the restart carries a short note, but context-engineering/7 no longer makes a short-note reset the default for fixation; a reset is one proportionate recovery option, chosen after diagnosis. Flagged for this decision's own turn, not adopted here; its substantive policy is unchanged and pending.
 - Conflict (harness-engineering/4 vs harness-engineering/11): A unit's pre-merge check fails after its session has ended, and the unit is reopened. harness-engineering/4 (and verification/5) give the fresh session the raw failure. harness-engineering/11 treats resume as continuing another's work and requires the predecessor's turns and tool calls verbatim, grading a successor without them as PARTIAL or GAP. new-1 exempts only a new listed unit and a fixated run, not a reopened one, so the same handoff passes one check and fails the other.
 
 ## History
@@ -23,3 +24,4 @@ audit: passes
 - 2026-11-24: corrected after independent review: check scores a summarized handoff with the trace reachable as partial, not gap, since verbatim handoff rests on one study
 - 2026-11-24: second correction after review check: Met/Partial/Gap now cover every case: verbatim turns and tool calls is Met, a summary with the trace reachable on request is Partial, a summary or task message with no trace reachable is Gap; the "noted, not a gap" wording replaced by Partial
 - 2026-11-24: check closed per review checker: Partial and Gap now cover every less-than-verbatim payload
+- 2026-11-26: Open note added on the changed context-engineering/7 fixation default; body and audit unchanged.

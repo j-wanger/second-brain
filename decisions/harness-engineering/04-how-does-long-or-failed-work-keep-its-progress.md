@@ -23,6 +23,7 @@ audit: open
 **Changes when:** The work fits one context window with room for its checks: run one session, since the list is overhead; most unit-loop implementations are unmeasured, so a measured comparison on your tasks between one compacting session and the unit loop overrides this default. The failure cannot be classified (most failures left no usable symptom): label it unknown and do not retry blind; no retry rule for that case is known yet.
 
 ## Open
+- Cross-reference note 2026-11-26 for the owner-approved context-engineering/7 (sources/owner/2026-11-26-walkthrough-context-engineering-7-session-continuity.md): this decision's text says that decision takes precedence for a fixated run and that the restart carries a short note, but context-engineering/7 no longer makes a short-note reset the default for fixation; a reset is one proportionate recovery option, chosen after diagnosis. Flagged for this decision's own turn, not adopted here; its substantive policy is unchanged and pending.
 - Checker: The check does not test 'takes interdependent units callees first' (refine-callees-before-callers), so that listed idea has no pass/fail test. It also does not test 'orients from the outside list and
 - Checker: 'A warm pool of pre-booted sandboxes may serve first' is a start-latency option. It does not serve 'keep accepted work outside any one session and redo only what failed'. It reads as a bound on the on
 - Conflict (harness-engineering/4 vs harness-engineering/11): A unit's pre-merge check fails after its session has ended, and the unit is reopened. harness-engineering/4 (and verification/5) give the fresh session the raw failure. harness-engineering/11 treats resume as continuing another's work and requires the predecessor's turns and tool calls verbatim, grading a successor without them as PARTIAL or GAP. new-1 exempts only a new listed unit and a fixated run, not a reopened one, so the same handoff passes one check and fails the other.
@@ -30,3 +31,4 @@ audit: open
 ## History
 - 2026-11-24: v2 (owner shape, FRAMEWORK §8d); refuting check: open
 - 2026-11-24: corrected after independent review: check notes one unit per fresh session as recommended, not required, since it rests on one run per condition
+- 2026-11-26: Open note added on the changed context-engineering/7 fixation default; body and audit unchanged.

@@ -1,6 +1,6 @@
 # Context engineering theme: framing changes of 2026-11-26
 
-Sources: sources/owner/2026-11-26-walkthrough-context-engineering-1-what-the-agent-needs.md (owner answer "Yes" on decision 1), for the opening clause on loaded context and Strategy section 1's heading, Default, Why and Changes when; sources/owner/2026-11-26-walkthrough-context-engineering-2-editing-instructions.md (owner answer "Agreed" on decision 2), for Strategy section 2's sentences on reasons, the deletion path and exact anchors; sources/owner/2026-11-26-walkthrough-context-engineering-3-instruction-wording.md (owner answer "Yes" on decision 3), for Strategy section 2's wording, examples and Why clauses and the Tensions ordering line; sources/owner/2026-11-26-walkthrough-context-engineering-4-task-context.md (owner answer "Yes" on decision 4), for Strategy section 3's Default and Changes when; sources/owner/2026-11-26-walkthrough-context-engineering-5-tool-results.md (owner answer "Yes" on decision 5), for the opening clause on tool output, Strategy section 4's reducer, raw-record, limits and Changes when sentences, and trial 1; sources/owner/2026-11-26-walkthrough-context-engineering-6-retrieval-and-stopping.md (owner answer "Yes" on decision 6), for Strategy section 4's opening, search and reading sentences.
+Sources: sources/owner/2026-11-26-walkthrough-context-engineering-1-what-the-agent-needs.md (owner answer "Yes" on decision 1), for the opening clause on loaded context and Strategy section 1's heading, Default, Why and Changes when; sources/owner/2026-11-26-walkthrough-context-engineering-2-editing-instructions.md (owner answer "Agreed" on decision 2), for Strategy section 2's sentences on reasons, the deletion path and exact anchors; sources/owner/2026-11-26-walkthrough-context-engineering-3-instruction-wording.md (owner answer "Yes" on decision 3), for Strategy section 2's wording, examples and Why clauses and the Tensions ordering line; sources/owner/2026-11-26-walkthrough-context-engineering-4-task-context.md (owner answer "Yes" on decision 4), for Strategy section 3's Default and Changes when; sources/owner/2026-11-26-walkthrough-context-engineering-5-tool-results.md (owner answer "Yes" on decision 5), for the opening clause on tool output, Strategy section 4's reducer, raw-record, limits and Changes when sentences, and trial 1; sources/owner/2026-11-26-walkthrough-context-engineering-6-retrieval-and-stopping.md (owner answer "Yes" on decision 6), for Strategy section 4's opening, search and reading sentences; sources/owner/2026-11-26-walkthrough-context-engineering-7-session-continuity.md (owner answer "Yes" on decision 7), for the opening's continuation sentence, the Strategy introduction's learned-policy framing, section 1's cache sentence, section 4's history and reasoning sentence, section 5, trials 2 and 5, and the two history and variation tensions.
 
 ## The previous signed record (preserved, unchanged)
 - consumption/agreed.json key theme:context-engineering, state agreed, at 2026-11-22T02:37:40.015Z; statement SHA-256 592a58fefc641bcaac8c8ff7672b5e2d204a4cf4a3d18df2b9021bb1b02a8ff7, equal byte for byte to the theme body before this change.
@@ -23,7 +23,15 @@ Only the lines below; every other line of the reading is unchanged. Status goes 
 
   After:
 
-      Load little, keep it stable, fetch the rest. Each step gets the instructions, requirements, state and evidence it needs; facts the agent would otherwise guess are handed in; tool results take the form the task needs, with status and limits visible. Before dropping anything, write down what must survive; restart a fixated run from a note. When information is missing, say so. Check hardest for lost constraints and confident claims; token savings are cheap.
+      Load little, keep it stable, fetch the rest. Each step gets the instructions, requirements, state and evidence it needs; facts the agent would otherwise guess are handed in; tool results take the form the task needs, with status and limits visible. Before dropping still-needed context, keep a usable continuation state; recover from stalls in proportion. When information is missing, say so. Check hardest for lost constraints and confident claims; token savings are cheap.
+
+- Before:
+
+      This is the default context policy, in the order a window is built. The signed view is that every fixed policy fails on some task and the policy should be learned from runs [[learn-the-context-policy]]; until a learned policy beats this one on the same tasks, an agent applies the defaults below. Agent memory owns what persists across runs; harness engineering owns which tools exist and when to retry; agent boundaries owns which sources may enter at all, their trust tier and keeping secrets out.
+
+  After:
+
+      This is the default context policy, in the order a window is built. One signed idea holds that fixed policies fail on some task and should be learned from runs [[learn-the-context-policy]]; fixed, task-based and learned policies are all options, chosen by need or by benefit worth full cost. Agent memory owns what persists across runs; harness engineering owns which tools exist and when to retry; agent boundaries owns which sources may enter at all, their trust tier and keeping secrets out.
 
 - Before:
 
@@ -35,7 +43,7 @@ Only the lines below; every other line of the reading is unchanged. Status goes 
   After:
 
       ### 1. What each step gets, and what it fetches
-      **Default:** Give each step the instructions, requirements, state and evidence it needs, with focused recurring context and pointers or tools for the rest [[keep-loaded-context-small]]; deliver must-not-miss items before the action. Make authority clear: code shows current behaviour, an approved spec may differ, and retrieval adds no authority [[state-precedence-between-instruction-files]]. Give accurate limit and resource information when it helps; limits are enforced outside the agent. Knowledge moves up into this layer as it proves useful and back down to a pointer when it stops being needed [[knowledge-moves-between-layers]]. Keep the prefix byte-stable and the history append-only, so the provider's cache keeps serving it [[stable-prefix-for-cache]].
+      **Default:** Give each step the instructions, requirements, state and evidence it needs, with focused recurring context and pointers or tools for the rest [[keep-loaded-context-small]]; deliver must-not-miss items before the action. Make authority clear: code shows current behaviour, an approved spec may differ, and retrieval adds no authority [[state-precedence-between-instruction-files]]. Give accurate limit and resource information when it helps; limits are enforced outside the agent. Knowledge moves up into this layer as it proves useful and back down to a pointer when it stops being needed [[knowledge-moves-between-layers]]. Keep the prefix stable where that helps the cache without costing correctness or current information [[stable-prefix-for-cache]].
       **Why:** This layer costs tokens every turn and its errors spread to everything the agent does; in one study the best pass rates came from files holding a few content categories, with mixed effects [[agents-md-category-subsets-flat]]. Files with no stated order leave the agent to pick either rule; one sentence naming the winner moved most choices to the code where the docs were the stale side [[code-wins-sentence-fixed-stale-docs]].
       **Changes when:** The task uses more than you loaded. Cutting tools below the set the task actually uses, or deferring all of them, hurt [[below-hot-set-tool-cuts-hurt]]. Adequate size depends on model, configuration and workload, checked in proportion on completed work, not set by a universal cutoff or the advertised window [[measure-effective-context-length]].
 
@@ -71,7 +79,7 @@ Only the lines below; every other line of the reading is unchanged. Status goes 
 
   After:
 
-      **Default:** Search for the task and role; stop when support suffices and further search, including verification, is unlikely to repay its cost [[stop-search-when-evidence-suffices]]. Assess what results support before relying on them; allow a scoped "nothing relevant" [[reading-is-a-stage]]. Give tool results a task-fit form, reducing only where useful, keeping needed results, errors, status [[reduce-bulky-input-before-the-model-reads-it]]; derived text stays traceable to source and version, recoverable where needed; raw is not thereby true, current or authoritative [[derived-knowledge-checkable-against-origin]]. Change content only where it enters, never history the model already saw [[model-history-changed-only-where-content-enters]], and keep a reasoning model's earlier reasoning where its format expects it [[keep-own-reasoning-in-turn-history]]. Limits (scope, pagination, truncation, estimates) show in text or fields the agent receives, with recovery where needed [[tool-output-states-its-limits]]. Tool interfaces and prompt data are written for the model and tuned on held-out tasks [[tool-interface-is-context]] [[represent-prompt-data-for-the-model]].
+      **Default:** Search for the task and role; stop when support suffices and further search, including verification, is unlikely to repay its cost [[stop-search-when-evidence-suffices]]. Assess what results support before relying on them; allow a scoped "nothing relevant" [[reading-is-a-stage]]. Give tool results a task-fit form, reducing only where useful, keeping needed results, errors, status [[reduce-bulky-input-before-the-model-reads-it]]; derived text stays traceable to source and version, recoverable where needed; raw is not thereby true, current or authoritative [[derived-knowledge-checkable-against-origin]]. Transform the working view traceably, keeping originals [[model-history-changed-only-where-content-enters]], and keep the structure the model interface requires, including earlier reasoning where expected [[keep-own-reasoning-in-turn-history]]. Limits (scope, pagination, truncation, estimates) show in text or fields the agent receives, with recovery where needed [[tool-output-states-its-limits]]. Tool interfaces and prompt data are written for the model and tuned on held-out tasks [[tool-interface-is-context]] [[represent-prompt-data-for-the-model]].
 
 - Before:
 
@@ -83,11 +91,41 @@ Only the lines below; every other line of the reading is unchanged. Status goes 
 
 - Before:
 
+      **Default:** While the window holds, keep raw history; masking and summaries both scored below it in one setup [[context-management-lost-to-raw-once]]. Every reaction to fullness reads one shared measure [[one-fullness-measure-for-context-actions]]. Before anything is dropped, the agent writes what must survive to durable storage [[persist-state-before-context-loss]]. On a run fixated on a hypothesis or subtask past its use, clear the context and restart from a short note, keeping the environment [[reset-context-to-break-fixation]] and accepted stages [[freeze-accepted-stages]].
+      **Why:** In the hardest cell of a stress probe, rules stated as asides did not survive one compaction [[aside-rules-lost-in-compaction]]. With split measures, tool output was cut while compaction never fired, and the agent stalled [[split-fullness-measures-dead-zone]]. Compaction keeps the work driving a fixation.
+
+  After:
+
+      **Default:** Raw history is one option; masking and summaries scored below it in one setup [[context-management-lost-to-raw-once]]. Coordinate limits and compaction with compatible current measures, leaving room to finish and recover [[one-fullness-measure-for-context-actions]]. Before dropping still-needed context, keep a usable continuation state (existing records can serve) and reconcile it on resume [[persist-state-before-context-loss]]. Diagnose stalls and recover in proportion; a note-based restart is one option [[reset-context-to-break-fixation]], keeps accepted stages [[freeze-accepted-stages]] and renews no permission or budget.
+      **Why:** Aside rules were lost in the hardest cell of one compaction probe [[aside-rules-lost-in-compaction]], though lost text did not always change behaviour. In one incident split measures cut tool output while compaction never fired [[split-fullness-measures-dead-zone]]: limits must cooperate, not share one number. Restart evidence is mixed by task and model.
+
+- Before:
+
       1. **What a reducer must keep.** Errors-and-edges reduction against raw input, scored on confident errors and next-action match. If reduced input matches raw on next actions with no added confident errors, reduction stays the default for that input kind; otherwise that kind goes in raw. What the reducer must keep verbatim becomes its contract. Settles the open limit of [[reduce-bulky-input-before-the-model-reads-it]].
+      2. **Constraint survival on long tasks.** Where constrained actions come after compaction, persisting rules before the drop against compaction alone, scored by next actions that keep each rule [[agreement-held-by-next-actions]]. If violations do not differ, persisting rules becomes optional; if they do, it is a launch check. Settles [[persist-state-before-context-loss]] against [[constraint-text-loss-no-violations]].
 
   After:
 
       1. **What a reducer must keep.** Errors-and-edges reduction against raw input, scored on work quality, missed needs, confident errors and total cost, with next-action match as a diagnostic only. Where reduction holds up, it stays an option for that input kind; otherwise use fuller or targeted views. What the reducer must keep verbatim becomes its contract. Settles the open limit of [[reduce-bulky-input-before-the-model-reads-it]].
+      2. **Constraint survival on long tasks.** Where constrained actions come after compaction, persisting rules before the drop against compaction alone, scored by next actions that keep each rule [[agreement-held-by-next-actions]]. If violations do not differ, persisting can be lighter, though required state must still survive; if they do, it is a launch check. Settles [[persist-state-before-context-loss]] against [[constraint-text-loss-no-violations]].
+
+- Before:
+
+      5. **Note-reset against continuation on fixated runs,** with or without compaction, same budget cap, environment kept. A reset that wins stays the default response to fixation; a loss hands it back to continuation. Settles [[reset-context-to-break-fixation]] against [[continuation-dominates-restart]].
+
+  After:
+
+      5. **Note-reset against continuation on fixated runs,** with or without compaction, same budget cap, environment kept. The result guides recovery for that kind of stall; neither becomes automatic. Settles [[reset-context-to-break-fixation]] against [[continuation-dominates-restart]].
+
+- Before:
+
+      - **Append-only history against self-edited context:** editing breaks the cache and lowered serving throughput [[suffix-cache-reuse-throughput-drop]] [[context-editing-cost-more-than-saved]]; which wins is not decided.
+      - **Stable prefix against varied context:** uniform rhythms get imitated [[vary-repeated-context]]; how to vary without breaking the cache is open.
+
+  After:
+
+      - **Stable history against edited working views:** editing broke the cache and lowered serving throughput in one setup [[suffix-cache-reuse-throughput-drop]] [[context-editing-cost-more-than-saved]]; originals are kept either way, and which view wins is open.
+      - **Stable prefix against varied context:** uniform rhythms got imitated [[vary-repeated-context]]; variation is not required, and how to vary where needed without breaking the cache is open.
 
 - Before:
 
@@ -106,3 +144,5 @@ Only the lines below; every other line of the reading is unchanged. Status goes 
 - context-engineering/4 replaced per its answer (principle, Default, Why, Changes when, check); its 2026-11-24 audit pass reopened for the new text; question title kept.
 - context-engineering/5 replaced per its answer (principle, Default, Why, Changes when, check; audit open); question title kept; its agent-memory/4 link kept. The harness-engineering/7 and agent-memory/4 pointers to it still hold.
 - context-engineering/6 replaced per its answer (principle, Default, Why, Changes when, check); its 2026-11-24 audit pass reopened for the new text; question title kept.
+- context-engineering/7 replaced per its answer (principle, Default, Why, Changes when, check); its 2026-11-24 audit pass reopened for the new text; question title kept.
+- harness-engineering/4 and /11: Open notes added that context-engineering/7 no longer makes a short-note reset the default for fixation; their bodies, audits and substantive policies unchanged and pending.
