@@ -159,8 +159,8 @@ Only the lines below; every other line of the reading is unchanged. Status goes 
   After:
 
       3. **Memory against raw history as history grows,** priced with break-even. The crossover length becomes a candidate threshold for that recall task and design only. Finds where added machinery beats the simpler adequate design for recall over a growing history [[memory-must-beat-raw-history]].
-      4. **One lesson admitted two ways,** as a memory note and through the improvement acceptance step, scored on unseen siblings. Compare usefulness within each path; equal scores never merge factual admission with instruction authority. Settles whether factual memory and learned steering need separate admission rules [[lesson-states-the-class-not-the-case]] [[learned-context-states-facts-not-advice]].
-      5. **Retire by outcome against never prune,** on one task stream. If never pruning wins, prune less there; known false, superseded or expired material still leaves current use. Settles the retire clause of [[note-is-a-bet]], which [[pruning-trailed-unpruned-memory]] contests.
+      4. **One lesson admitted two ways,** as a memory note and through the improvement acceptance step, scored on unseen siblings. Compare usefulness within each path; equal scores never merge factual admission with instruction authority. Tests the relative usefulness of each form while its own authority and admission rules remain [[lesson-states-the-class-not-the-case]] [[learned-context-states-facts-not-advice]].
+      5. **Retire by outcome against never prune,** for otherwise valid entries of uncertain usefulness, on one task stream. If never pruning wins, prune less there; known false, superseded or expired material still leaves current use. Settles the retire clause of [[note-is-a-bet]], which [[pruning-trailed-unpruned-memory]] contests.
 
 - Before:
 
@@ -180,12 +180,12 @@ Only the lines below; every other line of the reading is unchanged. Status goes 
 
 - Before:
 
-      
+
 
   After:
 
       *Historical pack assessment (2026-11-19), not current runtime validation; a gap named here, such as starting from summaries or keyword-only search, is not by itself a failure under the revised decisions.*
-      
+
 
 ## Related decision changes
 - agent-memory/1 replaced per the same answer (question, principle, Default, Why, Changes when, check; audit open); its id and file name are unchanged.
@@ -197,3 +197,4 @@ Only the lines below; every other line of the reading is unchanged. Status goes 
 - agent-memory/6 replaced per its answer (principle, Default, Why, Changes when, check; audit open); question title kept. agent-memory/2's flagged preload conflict closed. context-engineering/1's every-turn content rule gained the memory exception for role- and task-appropriate delivery (principle, Default, check; audit open; its own policy not adopted).
 - agent-memory/7 replaced per its answer (principle, Default, Why, Changes when, check; audit open); question title kept.
 - agent-memory/8 replaced per its answer (principle, Default, Why, Changes when, check; audit open); question title kept. agent-memory/4 and /5 no longer call retirement pending.
+- themes/map.md (proposed, unsigned): a dated memory note saying agent-memory decisions 1 to 8 govern its memory clauses, and three superseded memory clauses shortened or removed to fit its 900-word cap; the rest of the map, its status and the recorded map decisions unchanged.
