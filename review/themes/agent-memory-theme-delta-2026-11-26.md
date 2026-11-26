@@ -5,6 +5,7 @@ Also: sources/owner/2026-11-26-walkthrough-agent-memory-2-source-trust.md (owner
 Also: sources/owner/2026-11-26-walkthrough-agent-memory-3-what-to-keep.md (owner answer "Agree with these refinements" on decision 3), for the opening clause on what to keep and Strategy section 2's selection rules.
 Also: sources/owner/2026-11-26-walkthrough-agent-memory-4-evidence-and-use.md (owner answer "Agree with these refinements" on decision 4), for the opening clause on records, Strategy section 4's form and authority clauses, and Strategy section 3's storage clause.
 Also: sources/owner/2026-11-26-walkthrough-agent-memory-5-updating.md (owner answer "Agreed" on decision 5, after "Walk me through it" and the reviewer's explanation), for the opening clause on change, Strategy section 4's change clause, section 6's currency clauses and risk item 3's title and reversibility line.
+Also: sources/owner/2026-11-26-walkthrough-agent-memory-6-role-based-recall.md (owner answer "Agreed" on decision 6, with the refinement to separate by type of work or role), for Strategy section 5's recall Default and Why and section 3's sharing clause.
 
 ## The previous signed record (preserved, unchanged)
 - consumption/agreed.json key theme:agent-memory, state agreed, at 2026-11-22T00:45:22.467Z; statement SHA-256 c2172fe14dd3ec8f76c816dbeb2016bddfa89f2ae262a2d77e76f7438106da77, equal byte for byte to the theme body before this change.
@@ -63,7 +64,7 @@ Only the lines below; every other line of the reading is unchanged. Status goes 
 
   After:
 
-      **Default:** Draw on any source within access boundaries; keep each entry's source, derivation and status (said, observed, checked, inferred, proposed) through summaries and handoffs, trust per claim and use [[write-provenance-gate]]. Recall or rewriting alone never adds verification, independence or approval; access and admission are enforced outside the model. Choose storage and portability by the product's needs [[memory-store-outlives-the-harness]], shared as widely as users expect it to carry, each session keeping its own workspace [[share-memory-as-widely-as-users-expect]] (unmeasured; the sharing scope is open). Agent boundaries owns what may change the agent's own steering.
+      **Default:** Draw on any source within access boundaries; keep each entry's source, derivation and status (said, observed, checked, inferred, proposed) through summaries and handoffs, trust per claim and use [[write-provenance-gate]]. Recall or rewriting alone never adds verification, independence or approval; access and admission are enforced outside the model. Choose storage and portability by the product's needs [[memory-store-outlives-the-harness]], shared by intended use and authorized access, never leaking across users or consuming an unrelated session's handoff [[share-memory-as-widely-as-users-expect]] (unmeasured). Agent boundaries owns what may change the agent's own steering.
 
 - Before:
 
@@ -84,6 +85,16 @@ Only the lines below; every other line of the reading is unchanged. Status goes 
       **Default:** A source shows what was said or observed, not that it is true, current or an instruction; derived knowledge stays traceable to its source and version and never silently replaces it [[derived-knowledge-checkable-against-origin]]. Retrieval returns the form the task needs, checking exact wording and disputed details against the original [[raw-value-summary-key]]; summaries may be reused while trail and meaning survive [[derive-from-raw-not-prior-summaries]]. Change it by corrections, versioned edits or merges that keep the evidence and recoverable history [[append-only-memory]]. Shared material is stored once where practical and referenced, raw logs and needed snapshots allowed [[bound-durable-records]]; an index over growing history updates from new content and a bounded tail [[incremental-index-work-bounded-by-new-content]] (unmeasured).
       **Why:** Summaries can lose information: raw-history search beat memory stores on one conversation [[agents-on-raw-history-beat-memory-stores]], lean compaction plus archive search beat a larger summary [[compaction-recovery-beat-larger-summary]], and repeated consolidation lost solved tasks [[consolidation-lost-solved-tasks]].
       **Changes when:** The domain favours distilled form: experiential memory beat raw history on one benchmark, and its authors conclude the effect depends on the domain [[experiential-memory-beat-raw-on-tau2]]. Even then, keep the originals and test the distilled form against them.
+
+- Before:
+
+      **Default:** Choose the recall schedule on its own [[memory-timing-schedule]]. Start with task recall at start plus search on the agent's request: in one test an always-on block mostly restated itself at much higher cost [[always-on-memory-restated]]. Rank by several signals at once (keyword, embedding, shared entities) [[hybrid-retrieval]]; fusing two rankers raised recall [[fused-semantic-and-structural-ranks]]. Let the agent write its own queries and search until it can answer, and compare any backend with plain search by the same agent [[agent-search-over-memory-backend]].
+      **Why:** Each signal misses what the others catch. Agent search beat one-shot retrieval over the same store [[agentic-card-search-beat-one-shot-rag]].
+
+  After:
+
+      **Default:** Fit delivery to the work and role [[memory-timing-schedule]]: planning draws on relevant goals, principles, rationale and experience, carrying what execution needs into the spec; spec-led execution works from the spec and live artifacts, recovering only missing or stale requirements; review recovers intent to judge independently. Deliver at start, on change, at checkpoints or on request; an always-on block mostly restated itself at high cost once [[always-on-memory-restated]]. Use the simplest adequate search, measuring any combination [[hybrid-retrieval]] [[fused-semantic-and-structural-ranks]], comparing a backend with the same agent's plain search [[agent-search-over-memory-backend]].
+      **Why:** Agent search beat one-shot retrieval over the same store [[agentic-card-search-beat-one-shot-rag]].
 
 - Before:
 
@@ -132,3 +143,4 @@ Only the lines below; every other line of the reading is unchanged. Status goes 
 - agent-memory/3 replaced per its answer (principle, Default, Why, Changes when, check; audit open); question title kept, since other decisions cite it. agent-memory/2's selection reference no longer says "still pending".
 - agent-memory/4 replaced per its answer (principle, Default, Why, Changes when, check; audit open); question title kept. context-engineering/5's memory-hit sentence and its check's two memory clauses aligned (audit open for that change only; its own policy not adopted).
 - agent-memory/5 replaced per its answer (principle, Default, Why, Changes when, check; audit open); question title kept. agent-memory/4's updating reference no longer pending (retirement stays pending).
+- agent-memory/6 replaced per its answer (principle, Default, Why, Changes when, check; audit open); question title kept. agent-memory/2's flagged preload conflict closed. context-engineering/1's every-turn content rule gained the memory exception for role- and task-appropriate delivery (principle, Default, check; audit open; its own policy not adopted).
