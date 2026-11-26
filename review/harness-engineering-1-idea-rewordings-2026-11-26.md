@@ -38,4 +38,3 @@ Source: sources/owner/2026-11-26-walkthrough-harness-engineering-1-code-and-mode
 ### Why
 - Current: "and where code can do the work the mode is code."
 - Draft: "and where a simpler adequate code method meets the need, without an agent's needed capability or worthwhile benefit, the mode is code."
-
