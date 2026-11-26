@@ -13,3 +13,6 @@ Source: sources/owner/2026-11-26-walkthrough-harness-engineering-11-handoffs-and
 - Draft wording (37 words): "Make responsibility clear when a specialist joins: it can return a bounded result while the caller stays responsible, or a successor can take ownership. Tools, messages or shared records can support either; no calling mechanism is required."
 - Display name: "Make responsibility clear when a specialist joins" (slug kept).
 - Path at closeout: direct statement edit with a History line (the store's path for unsigned ideas), before the decision bundle is planned.
+
+## Closeout queue
+- The reviewer accepted both drafts (review/codex-review/harness-engineering-11-audit-2026-11-26.md); both are queued for the theme closeout: share-full-traces-between-agents through an owner-accepted rewording proposal and pull (signed), and agent-as-tool-or-handoff-by-turn-owner through a direct statement edit with a History line (unsigned), before final bundling. Nothing is applied now.
