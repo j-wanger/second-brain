@@ -1,6 +1,6 @@
 ---
 name: Agent memory
-status: proposed
+status: agreed
 ---
 Design memory for what the product carries forward; add machinery for a needed capability or a meaningful quality, cost or speed gain. Treat every note as a bet: keep what has a plausible future use, sourced. Originals stay the record; summaries stay traceable to them. Change memory with recoverable history; keep superseded facts out of current work, and propagate the change. Guard provenance, invalidation and cleanup hardest; retrieval tuning is cheap.
 
@@ -95,3 +95,4 @@ Ranked by cost:
 - 2026-11-26: Strategy section 5's recall Default and Why, and section 3's sharing clause, reframed under the owner's walkthrough answer on agent-memory/6 (sources/owner/2026-11-26-walkthrough-agent-memory-6-role-based-recall.md), including the owner's split by type of work and role; the 2026-11-22 signed record is preserved.
 - 2026-11-26: Strategy section 7's lesson Default and Why reframed under the owner's walkthrough answer on agent-memory/7 (sources/owner/2026-11-26-walkthrough-agent-memory-7-lessons.md); the 2026-11-22 signed record is preserved.
 - 2026-11-26: Strategy section 6's retirement clauses reframed under the owner's walkthrough answer on agent-memory/8 (sources/owner/2026-11-26-walkthrough-agent-memory-8-retirement.md); cumulative reconciliation with decisions 1 to 8: the Strategy intro on lessons, risk items 1 and 6 and their section labels, trials 1, 4 and 5, the open question on retirement, and a dated label on Where our projects stand; the 2026-11-22 signed record is preserved.
+- 2026-11-26 p: signed off in the Atlas
