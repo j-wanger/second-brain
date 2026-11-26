@@ -7,6 +7,7 @@ Also: sources/owner/2026-11-26-walkthrough-agent-memory-4-evidence-and-use.md (o
 Also: sources/owner/2026-11-26-walkthrough-agent-memory-5-updating.md (owner answer "Agreed" on decision 5, after "Walk me through it" and the reviewer's explanation), for the opening clause on change, Strategy section 4's change clause, section 6's currency clauses and risk item 3's title and reversibility line.
 Also: sources/owner/2026-11-26-walkthrough-agent-memory-6-role-based-recall.md (owner answer "Agreed" on decision 6, with the refinement to separate by type of work or role), for Strategy section 5's recall Default and Why and section 3's sharing clause.
 Also: sources/owner/2026-11-26-walkthrough-agent-memory-7-lessons.md (owner answer "Yes" on decision 7), for Strategy section 7's lesson Default and Why.
+Also: sources/owner/2026-11-26-walkthrough-agent-memory-8-retirement.md (owner answer "Agreed" on decision 8), for Strategy section 6's retirement clauses; and a cumulative reconciliation of existing lines with the eight approved decisions, identified in the reviewer's cumulative read (the Strategy intro on lessons, risk items 1 and 6 and their section labels, trials 1, 4 and 5, the open question on retirement, and a dated historical label on Where our projects stand). No new policy choice is introduced.
 
 ## The previous signed record (preserved, unchanged)
 - consumption/agreed.json key theme:agent-memory, state agreed, at 2026-11-22T00:45:22.467Z; statement SHA-256 c2172fe14dd3ec8f76c816dbeb2016bddfa89f2ae262a2d77e76f7438106da77, equal byte for byte to the theme body before this change.
@@ -30,6 +31,14 @@ Only the lines below; every other line of the reading is unchanged. Status goes 
   After:
 
       Design memory for what the product carries forward; add machinery for a needed capability or a meaningful quality, cost or speed gain. Treat every note as a bet: keep what has a plausible future use, sourced. Originals stay the record; summaries stay traceable to them. Change memory with recoverable history; keep superseded facts out of current work, and propagate the change. Guard provenance, invalidation and cleanup hardest; retrieval tuning is cheap.
+
+- Before:
+
+      Any memory design is a set of choices on five operations: form, evolve, retrieve, read and govern [[memory-index-retrieve-read]]. The decisions below take them in a builder's order. Context engineering owns what enters the window; this theme owns the durable store and the recall candidates it offers. A lesson with independent support goes on to improving the harness. Evaluation owns how a store is measured over time: updates, eviction and stale use.
+
+  After:
+
+      Any memory design is a set of choices on five operations: form, evolve, retrieve, read and govern [[memory-index-retrieve-read]]. The decisions below take them in a builder's order. Context engineering owns what enters the window; this theme owns the durable store and the recall candidates it offers. Lessons reach improving the harness as candidates; decision 7 governs activation. Evaluation owns how a store is measured over time: updates, eviction and stale use.
 
 - Before:
 
@@ -103,7 +112,7 @@ Only the lines below; every other line of the reading is unchanged. Status goes 
 
   After:
 
-      **Default:** A claim is used as a current fact only if it is current, true and applies to the query's condition, while marked historical or contested data serves its purpose; newest wins only for real updates, and conditional values coexist [[memory-fit-for-use]]. Keep known invalid or superseded claims out of current work by default, retrievable as dated history [[drop-stale-before-exposure]]. Record dependencies, and mark dependents stale, or unknown when nothing replaces them [[propagate-invalidation]]. Retire notes whose use leads to bad results [[note-is-a-bet]]. Score every cleanup on both sides: the bad entry stops guiding, and every required good entry survives [[selective-repair]].
+      **Default:** A claim is used as a current fact only if it is current, true and applies to the query's condition, while marked historical or contested data serves its purpose; newest wins only for real updates, and conditional values coexist [[memory-fit-for-use]]. Keep known invalid or superseded claims out of current work by default, retrievable as dated history [[drop-stale-before-exposure]]. Record dependencies, and mark dependents stale, or unknown when nothing replaces them [[propagate-invalidation]]. Retire wrong, superseded or expired notes from current use without awaiting harm [[note-is-a-bet]]; repair narrowly, checking that unwanted material stops guiding and required information survives [[selective-repair]].
 
 - Before:
 
@@ -117,27 +126,41 @@ Only the lines below; every other line of the reading is unchanged. Status goes 
 
 - Before:
 
+      1. **Untrusted or false writes (decision 3).** Silent and delayed: the write steers later runs [[agent-writable-state-is-attack-surface]], and a false approval in a summary drove unauthorized actions [[false-approval-in-summary-drove-actions]]. Spend provenance checks and human review here.
+      2. **Stale facts and unpropagated invalidation (decision 6).** Silent: after a schema drift, stored lessons scored zero [[stream-memory-helped-but-went-stale]], and a deleted fact survives in summaries built from it [[propagate-invalidation]].
       3. **Destructive change: rewriting in place, consolidation, cleanup (decisions 4, 6).** Irreversible once the origin is gone: consolidation lost solved tasks [[consolidation-lost-solved-tasks]], and cleanups delete good entries [[selective-repair]]. Appending and keeping raw records keep it reversible.
+      4. **Case-shaped lessons (decision 7).** Silent until a sibling case arrives [[lesson-states-the-class-not-the-case]].
+      5. **Building a store (decision 1).** Expensive but reversible: the build can cost more than the raw alternative and pay back only after many uses [[memory-build-pays-back-late]]; price it with its break-even before committing [[price-build-with-break-even]].
+      6. **Cheap and reversible:** what to write while the raw record stays, the recall schedule and ranking. Default, check against raw history on task outcomes, move on.
 
   After:
 
-      3. **Change that loses evidence or history: edits, consolidation, cleanup (decisions 4, 6).** Irreversible once the origin is gone: consolidation lost solved tasks [[consolidation-lost-solved-tasks]], and cleanups delete good entries [[selective-repair]]. Recoverable history and kept originals keep it reversible.
+      1. **Untrusted or false writes (section 3).** Silent and delayed: the write steers later runs [[agent-writable-state-is-attack-surface]], and a false approval in a summary drove unauthorized actions [[false-approval-in-summary-drove-actions]]. Spend the required provenance and admission controls, with proportionate review, here.
+      2. **Stale facts and unpropagated invalidation (section 6).** Silent: after a schema drift, stored lessons scored zero [[stream-memory-helped-but-went-stale]], and a deleted fact survives in summaries built from it [[propagate-invalidation]].
+      3. **Change that loses evidence or history: edits, consolidation, cleanup (sections 4, 6).** Irreversible once the origin is gone: consolidation lost solved tasks [[consolidation-lost-solved-tasks]], and cleanups delete good entries [[selective-repair]]. Recoverable history and kept originals keep it reversible.
+      4. **Case-shaped lessons (section 7).** Silent until a sibling case arrives [[lesson-states-the-class-not-the-case]].
+      5. **Adding memory machinery (section 1).** Expensive but reversible: the build can cost more than the raw alternative and pay back only after many uses [[memory-build-pays-back-late]]; where it is justified by cost savings, price it with its break-even before committing [[price-build-with-break-even]], and count full lifecycle cost either way.
+      6. **Cheap and reversible:** what to write while the raw record stays, the recall schedule and ranking. Default, compare with raw history or another simpler alternative where useful, move on.
 
 - Before:
 
-      5. **Building a store (decision 1).** Expensive but reversible: the build can cost more than the raw alternative and pay back only after many uses [[memory-build-pays-back-late]]; price it with its break-even before committing [[price-build-with-break-even]].
+      1. **Warning-only invalidation against retire-and-propagate,** across a stream of updates and deletions. One arm only warns on a changed fact; the other retires stale entries before exposure and marks dependents stale. Score both sides: stale entries that still steer, and required good entries lost [[selective-repair]]. If warning matches on both, it becomes an accepted alternative to retirement; if not, retirement and propagation are required. Settles [[drop-stale-before-exposure]] and [[propagate-invalidation]] against an in-place warning [[code-wins-sentence-fixed-stale-docs]]; evaluation owns the measurement design.
 
   After:
 
-      5. **Adding memory machinery (decision 1).** Expensive but reversible: the build can cost more than the raw alternative and pay back only after many uses [[memory-build-pays-back-late]]; where it is justified by cost savings, price it with its break-even before committing [[price-build-with-break-even]], and count full lifecycle cost either way.
+      1. **Warning-only invalidation against retire-and-propagate,** across a stream of updates and deletions. One arm only warns on a changed fact; the other retires stale entries before exposure and marks dependents stale. Score both sides: stale entries that still steer, and required good entries lost [[selective-repair]]. If warning matches on both, it may serve where decision 5 allows, never keeping known invalid claims as current facts; if not, retirement and propagation are required. Settles [[drop-stale-before-exposure]] and [[propagate-invalidation]] against an in-place warning [[code-wins-sentence-fixed-stale-docs]]; evaluation owns the measurement design.
 
 - Before:
 
       3. **Memory against raw history as history grows,** priced with break-even. The crossover length becomes the build threshold. Finds where [[memory-must-beat-raw-history]] flips the default to building.
+      4. **One lesson admitted two ways,** as a memory note and through the improvement acceptance step, scored on unseen siblings. If the paths score alike, one admission rule serves both. Settles whether factual memory and learned steering need separate admission rules [[lesson-states-the-class-not-the-case]] [[learned-context-states-facts-not-advice]].
+      5. **Retire by outcome against never prune,** on one task stream. If never pruning wins, retirement waits for a measured bad-outcome rule. Settles the retire clause of [[note-is-a-bet]], which [[pruning-trailed-unpruned-memory]] contests.
 
   After:
 
       3. **Memory against raw history as history grows,** priced with break-even. The crossover length becomes a candidate threshold for that recall task and design only. Finds where added machinery beats the simpler adequate design for recall over a growing history [[memory-must-beat-raw-history]].
+      4. **One lesson admitted two ways,** as a memory note and through the improvement acceptance step, scored on unseen siblings. Compare usefulness within each path; equal scores never merge factual admission with instruction authority. Settles whether factual memory and learned steering need separate admission rules [[lesson-states-the-class-not-the-case]] [[learned-context-states-facts-not-advice]].
+      5. **Retire by outcome against never prune,** on one task stream. If never pruning wins, prune less there; known false, superseded or expired material still leaves current use. Settles the retire clause of [[note-is-a-bet]], which [[pruning-trailed-unpruned-memory]] contests.
 
 - Before:
 
@@ -146,6 +169,23 @@ Only the lines below; every other line of the reading is unchanged. Status goes 
   After:
 
       - **Trust labels against enforcement:** labels help, but decision 2 keeps the boundary outside the model [[trust-labels-outweighed-quarantine]].
+
+- Before:
+
+      - **Open:** when use counts as a bad outcome for retiring a note; how wide sharing should be and how sessions are isolated.
+
+  After:
+
+      - **Open:** how to judge usefulness when it is uncertain; how wide sharing should be and how sessions are isolated.
+
+- Before:
+
+      
+
+  After:
+
+      *Historical pack assessment (2026-11-19), not current runtime validation; a gap named here, such as starting from summaries or keyword-only search, is not by itself a failure under the revised decisions.*
+      
 
 ## Related decision changes
 - agent-memory/1 replaced per the same answer (question, principle, Default, Why, Changes when, check; audit open); its id and file name are unchanged.
@@ -156,3 +196,4 @@ Only the lines below; every other line of the reading is unchanged. Status goes 
 - agent-memory/5 replaced per its answer (principle, Default, Why, Changes when, check; audit open); question title kept. agent-memory/4's updating reference no longer pending (retirement stays pending).
 - agent-memory/6 replaced per its answer (principle, Default, Why, Changes when, check; audit open); question title kept. agent-memory/2's flagged preload conflict closed. context-engineering/1's every-turn content rule gained the memory exception for role- and task-appropriate delivery (principle, Default, check; audit open; its own policy not adopted).
 - agent-memory/7 replaced per its answer (principle, Default, Why, Changes when, check; audit open); question title kept.
+- agent-memory/8 replaced per its answer (principle, Default, Why, Changes when, check; audit open); question title kept. agent-memory/4 and /5 no longer call retirement pending.
