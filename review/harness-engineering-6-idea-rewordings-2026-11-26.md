@@ -1,5 +1,5 @@
 # Harness engineering/6: faithful rewordings of its governing ideas (drafts for review, 2026-11-26)
-Source: sources/owner/2026-11-26-walkthrough-harness-engineering-6-models-effort-and-limits.md (owner answer "Yes"), which replaced the strongest-model default, mandatory fixed effort without a validated router, the successful-run percentile rule, alert-only use of estimates and the blanket claim that late work has no value. These drafts only implement that answer, for actual conflicts only: one signed replacement and six unsigned ones. Nothing is filed or applied: concepts/ and consumption/ are unchanged during the decision's review. Each statement is kept under the 40-word cap.
+Source: sources/owner/2026-11-26-walkthrough-harness-engineering-6-models-effort-and-limits.md (owner answer "Yes"), which replaced the strongest-model default, mandatory fixed effort without a validated router, the successful-run percentile rule, alert-only use of estimates and the blanket claim that late work has no value. These drafts only implement that answer, for actual conflicts only (the model-mix wording follows the reviewer's correction): one signed replacement and six unsigned ones. Nothing is filed or applied: concepts/ and consumption/ are unchanged during the decision's review. Each statement is kept under the 40-word cap.
 
 ## match-compute-to-difficulty (signed; conflict: one fixed method called wasteful; per-task choice required)
 - Current signed record: consumption/agreed.json, agreed 2026-11-18T14:49:57.330Z; also in every Atlas pull snapshot.
@@ -22,7 +22,7 @@ Source: sources/owner/2026-11-26-walkthrough-harness-engineering-6-models-effort
 
 ## mix-models-only-of-comparable-quality (no direct record, not yet covered by any agreed bundle; conflict: mixing allowed only at comparable quality)
 - Current statement: "Combine different models in one system, by aggregating their outputs or switching per step, only when they are of comparable quality; a weaker member pulls the result down, so otherwise sample the best model repeatedly."
-- Draft wording (36 words): "Different models can be combined in one system, by aggregating outputs or switching per step; a weaker member can pull the result down. Judge the combination on representative work against repeated sampling of the best model."
+- Draft wording (39 words): "Different models can be combined in one system, by aggregating outputs or switching per step; a weaker member can pull the result down. Judge the combination on representative work against suitable simpler alternatives, such as repeatedly sampling one model."
 - Display name: "Judge a model mix as a combination" (slug kept).
 - Path at closeout: direct statement edit with a History line (the store's path for unsigned ideas), before the decision bundle is planned.
 
